@@ -9,7 +9,7 @@
 | Stage | Complete / applicable | Complete % | Active | Partial | Pending | Blocked | Paused | N/A |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Typesetting | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
-| Astra (local) | 75 / 304 | 24.7% | 1 | 0 | 228 | 0 | 0 | 0 |
+| Astra (local) | 79 / 304 | 26.0% | 1 | 0 | 224 | 0 | 0 | 0 |
 | Proofreading on main | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
 | Solutions | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
@@ -97,11 +97,11 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM070](ConvertedLatex%28EN%29/GTM070/) | Singular Homology Theory | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM071](ConvertedLatex%28EN%29/GTM071/) | Riemann Surfaces | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM072](ConvertedLatex%28EN%29/GTM072/) | Classical Topology and Combinatorial Group Theory | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM073](ConvertedLatex%28EN%29/GTM073/) | Algebra | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
-| [GTM074](ConvertedLatex%28EN%29/GTM074/) | Multiplicative Number Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM075](ConvertedLatex%28EN%29/GTM075/) | Basic Theory of Algebraic Groups and Lie Algebras | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM076](ConvertedLatex%28EN%29/GTM076/) | Algebraic Geometry | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM077](ConvertedLatex%28EN%29/GTM077/) | Lectures on the Theory of Algebraic Numbers | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | — |
+| [GTM073](ConvertedLatex%28EN%29/GTM073/) | Algebra | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM074](ConvertedLatex%28EN%29/GTM074/) | Multiplicative Number Theory | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM075](ConvertedLatex%28EN%29/GTM075/) | Basic Theory of Algebraic Groups and Lie Algebras | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM076](ConvertedLatex%28EN%29/GTM076/) | Algebraic Geometry | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM077](ConvertedLatex%28EN%29/GTM077/) | Lectures on the Theory of Algebraic Numbers | ✅ | 🔵 | ⬜ | ⬜ | ⬜ | ⬜ | Astra (review) |
 | [GTM078](ConvertedLatex%28EN%29/GTM078/) | A Course in Universal Algebra | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM079](ConvertedLatex%28EN%29/GTM079/) | An Introduction to Ergodic Theory | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | — |
 | [GTM080](ConvertedLatex%28EN%29/GTM080/) | A Course in the Theory of Groups | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
