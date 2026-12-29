@@ -9,7 +9,7 @@
 | Stage | Complete / applicable | Complete % | Active | Partial | Pending | Blocked | Paused | N/A |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Typesetting | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
-| Astra (local) | 285 / 304 | 93.8% | 2 | 0 | 17 | 0 | 0 | 0 |
+| Astra (local) | 290 / 304 | 95.4% | 2 | 0 | 12 | 0 | 0 | 0 |
 | Proofreading on main | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
 | Solutions | 9 / 304 | 3.0% | 0 | 1 | 294 | 0 | 0 | 0 |
@@ -310,13 +310,13 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM282](ConvertedLatex%28EN%29/GTM282/) | Measure, Integration & Real Analysis | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM283](ConvertedLatex%28EN%29/GTM283/) | Basic Representation Theory of Algebras | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM284](ConvertedLatex%28EN%29/GTM284/) | Spectral Theory | ✅ | ✅ | ⬜ | 🟡 | ✅ | ⬜ | — |
-| [GTM285](ConvertedLatex%28EN%29/GTM285/) | An Invitation to Unbounded Representations of ∗-Algebras on Hilbert Space | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
-| [GTM286](ConvertedLatex%28EN%29/GTM286/) | Lectures on Convex Geometry | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
-| [GTM287](ConvertedLatex%28EN%29/GTM287/) | Explorations in Complex Functions | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM288](ConvertedLatex%28EN%29/GTM288/) | Quaternion Algebras | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM289](ConvertedLatex%28EN%29/GTM289/) | Ergodic Dynamics | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM290](ConvertedLatex%28EN%29/GTM290/) | Lessons in Enumerative Combinatorics | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM291](ConvertedLatex%28EN%29/GTM291/) | Mathematical Logic | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM285](ConvertedLatex%28EN%29/GTM285/) | An Invitation to Unbounded Representations of ∗-Algebras on Hilbert Space | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM286](ConvertedLatex%28EN%29/GTM286/) | Lectures on Convex Geometry | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM287](ConvertedLatex%28EN%29/GTM287/) | Explorations in Complex Functions | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM288](ConvertedLatex%28EN%29/GTM288/) | Quaternion Algebras | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM289](ConvertedLatex%28EN%29/GTM289/) | Ergodic Dynamics | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM290](ConvertedLatex%28EN%29/GTM290/) | Lessons in Enumerative Combinatorics | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
+| [GTM291](ConvertedLatex%28EN%29/GTM291/) | Mathematical Logic | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
 | [GTM292](ConvertedLatex%28EN%29/GTM292/) | Random Walk, Brownian Motion, and Martingales | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM293](ConvertedLatex%28EN%29/GTM293/) | Stationary Processes and Discrete Parameter Markov Processes | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM294](ConvertedLatex%28EN%29/GTM294/) | Partial Differential Equations | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
