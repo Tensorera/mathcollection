@@ -9,7 +9,7 @@
 | Stage | Complete / applicable | Complete % | Active | Partial | Pending | Blocked | Paused | N/A |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Typesetting | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
-| Astra (local) | 109 / 304 | 35.9% | 1 | 0 | 194 | 0 | 0 | 0 |
+| Astra (local) | 112 / 304 | 36.8% | 1 | 0 | 191 | 0 | 0 | 0 |
 | Proofreading on main | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
 | Solutions | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
@@ -131,10 +131,10 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM103](ConvertedLatex%28EN%29/GTM103/) | Complex Analysis | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM104](ConvertedLatex%28EN%29/GTM104/) | Modern Geometry — Methods and Applications II | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM105](ConvertedLatex%28EN%29/GTM105/) | SL2(ℝ) | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | — |
-| [GTM106](ConvertedLatex%28EN%29/GTM106/) | The Arithmetic of Elliptic Curves | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
-| [GTM107](ConvertedLatex%28EN%29/GTM107/) | Applications of Lie Groups to Differential Equations | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM108](ConvertedLatex%28EN%29/GTM108/) | Holomorphic Functions and Integral Representations in Several Complex Variables | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM109](ConvertedLatex%28EN%29/GTM109/) | Univalent Functions and Teichmüller Spaces | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | — |
+| [GTM106](ConvertedLatex%28EN%29/GTM106/) | The Arithmetic of Elliptic Curves | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM107](ConvertedLatex%28EN%29/GTM107/) | Applications of Lie Groups to Differential Equations | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM108](ConvertedLatex%28EN%29/GTM108/) | Holomorphic Functions and Integral Representations in Several Complex Variables | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM109](ConvertedLatex%28EN%29/GTM109/) | Univalent Functions and Teichmüller Spaces | ✅ | 🔵 | ⬜ | ⬜ | ⬜ | ⬜ | Astra (review) |
 | [GTM110](ConvertedLatex%28EN%29/GTM110/) | Algebraic Number Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM111](ConvertedLatex%28EN%29/GTM111/) | Elliptic Curves | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM112](ConvertedLatex%28EN%29/GTM112/) | Elliptic Functions | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
