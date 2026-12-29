@@ -9,7 +9,7 @@
 | Stage | Complete / applicable | Complete % | Active | Partial | Pending | Blocked | Paused | N/A |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Typesetting | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
-| Astra (local) | 106 / 304 | 34.9% | 1 | 0 | 197 | 0 | 0 | 0 |
+| Astra (local) | 109 / 304 | 35.9% | 1 | 0 | 194 | 0 | 0 | 0 |
 | Proofreading on main | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
 | Solutions | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
@@ -128,10 +128,10 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM100](ConvertedLatex%28EN%29/GTM100/) | Harmonic Analysis on Semigroups | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM101](ConvertedLatex%28EN%29/GTM101/) | Galois Theory | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM102](ConvertedLatex%28EN%29/GTM102/) | Lie Groups, Lie Algebras, and Their Representations | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM103](ConvertedLatex%28EN%29/GTM103/) | Complex Analysis | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
-| [GTM104](ConvertedLatex%28EN%29/GTM104/) | Modern Geometry — Methods and Applications II | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM105](ConvertedLatex%28EN%29/GTM105/) | SL2(ℝ) | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | — |
-| [GTM106](ConvertedLatex%28EN%29/GTM106/) | The Arithmetic of Elliptic Curves | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM103](ConvertedLatex%28EN%29/GTM103/) | Complex Analysis | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM104](ConvertedLatex%28EN%29/GTM104/) | Modern Geometry — Methods and Applications II | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM105](ConvertedLatex%28EN%29/GTM105/) | SL2(ℝ) | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | — |
+| [GTM106](ConvertedLatex%28EN%29/GTM106/) | The Arithmetic of Elliptic Curves | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
 | [GTM107](ConvertedLatex%28EN%29/GTM107/) | Applications of Lie Groups to Differential Equations | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM108](ConvertedLatex%28EN%29/GTM108/) | Holomorphic Functions and Integral Representations in Several Complex Variables | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM109](ConvertedLatex%28EN%29/GTM109/) | Univalent Functions and Teichmüller Spaces | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | — |
