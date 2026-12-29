@@ -9,7 +9,7 @@
 | Stage | Complete / applicable | Complete % | Active | Partial | Pending | Blocked | Paused | N/A |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Typesetting | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
-| Astra (local) | 50 / 304 | 16.4% | 1 | 0 | 253 | 0 | 0 | 0 |
+| Astra (local) | 52 / 304 | 17.1% | 1 | 0 | 251 | 0 | 0 | 0 |
 | Proofreading on main | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
 | Solutions | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
@@ -72,9 +72,9 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM045](ConvertedLatex%28EN%29/GTM045/) | Probability Theory I | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM046](ConvertedLatex%28EN%29/GTM046/) | Probability Theory II | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM047](ConvertedLatex%28EN%29/GTM047/) | Geometric Topology in Dimensions 2 and 3 | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM048](ConvertedLatex%28EN%29/GTM048/) | General Relativity for Mathematicians | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
-| [GTM049](ConvertedLatex%28EN%29/GTM049/) | Linear Geometry | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM050](ConvertedLatex%28EN%29/GTM050/) | Fermat’s Last Theorem | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM048](ConvertedLatex%28EN%29/GTM048/) | General Relativity for Mathematicians | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM049](ConvertedLatex%28EN%29/GTM049/) | Linear Geometry | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM050](ConvertedLatex%28EN%29/GTM050/) | Fermat’s Last Theorem | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
 | [GTM051](ConvertedLatex%28EN%29/GTM051/) | A Course in Differential Geometry | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM052](ConvertedLatex%28EN%29/GTM052/) | Algebraic geometry | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM053](ConvertedLatex%28EN%29/GTM053/) | A Course in Mathematical Logic for Mathematicians | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
