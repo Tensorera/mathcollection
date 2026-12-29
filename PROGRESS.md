@@ -9,7 +9,7 @@
 | Stage | Complete / applicable | Complete % | Active | Partial | Pending | Blocked | Paused | N/A |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Typesetting | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
-| Astra (local) | 260 / 304 | 85.5% | 2 | 0 | 42 | 0 | 0 | 0 |
+| Astra (local) | 265 / 304 | 87.2% | 2 | 0 | 37 | 0 | 0 | 0 |
 | Proofreading on main | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
 | Solutions | 9 / 304 | 3.0% | 0 | 1 | 294 | 0 | 0 | 0 |
@@ -285,13 +285,13 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM257](ConvertedLatex%28EN%29/GTM257/) | Deformation Theory | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM258](ConvertedLatex%28EN%29/GTM258/) | Foundations of Optimization | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM259](ConvertedLatex%28EN%29/GTM259/) | Ergodic Theory: With a View Towards Number Theory | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM260](ConvertedLatex%28EN%29/GTM260/) | Monomial Ideals | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
-| [GTM261](ConvertedLatex%28EN%29/GTM261/) | Probability and Stochastics | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
-| [GTM262](ConvertedLatex%28EN%29/GTM262/) | Essentials of Integration Theory for Analysis | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM263](ConvertedLatex%28EN%29/GTM263/) | Analysis on Fock Spaces | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM264](ConvertedLatex%28EN%29/GTM264/) | Functional Analysis, Calculus of Variations and Optimal Control | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM265](ConvertedLatex%28EN%29/GTM265/) | Unbounded Self-adjoint Operators on Hilbert Space | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM266](ConvertedLatex%28EN%29/GTM266/) | Calculus Without Derivatives | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM260](ConvertedLatex%28EN%29/GTM260/) | Monomial Ideals | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM261](ConvertedLatex%28EN%29/GTM261/) | Probability and Stochastics | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM262](ConvertedLatex%28EN%29/GTM262/) | Essentials of Integration Theory for Analysis | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM263](ConvertedLatex%28EN%29/GTM263/) | Analysis on Fock Spaces | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM264](ConvertedLatex%28EN%29/GTM264/) | Functional Analysis, Calculus of Variations and Optimal Control | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM265](ConvertedLatex%28EN%29/GTM265/) | Unbounded Self-adjoint Operators on Hilbert Space | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
+| [GTM266](ConvertedLatex%28EN%29/GTM266/) | Calculus Without Derivatives | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
 | [GTM267](ConvertedLatex%28EN%29/GTM267/) | Quantum Theory for Mathematicians | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM268](ConvertedLatex%28EN%29/GTM268/) | Geometric Analysis of the Bergman Kernel and Metric | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM269](ConvertedLatex%28EN%29/GTM269/) | Locally Convex Spaces | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
