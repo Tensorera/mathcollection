@@ -1,16 +1,16 @@
 ---
-name: 分册任务
-about: 划分校订范围，记录协作交接
-title: "[GTMxxx] 阶段及章节范围"
+name: Volume assignment
+about: Define the review scope and coordinate handoff
+title: "[GTMxxx] Stage and chapter range"
 ---
 
-- 册号、版本及阶段
-- 基线提交
-- 允许修改的文件
-- 原件物理页和待查问题
-- 本地 Astra 进展及是否已合并
-- 维护者分配状态（待确认 / 可认领 / 处理中 / 待复核 / 已合并）
-- 认领者、分支和关联 PR
-- 核实结果与待处理事项
+- Volume, edition, and stage
+- Base commit
+- Files in scope
+- Physical source pages and questions to investigate
+- Local Astra review status and whether revisions have been merged
+- Assignment status (Pending / Available / In progress / Awaiting review / Merged)
+- Contributor, branch, and linked pull request
+- Findings and remaining work
 
-请只描述页码与定位信息，勿上传原件或本地访问凭据。
+Use page numbers and file paths to identify the material. Keep original PDFs and credentials private.

@@ -1,10 +1,17 @@
-关联 Issue、册号、阶段和起始提交
+## Scope
 
-程序扫描范围 / 目视核过的原件物理页
+Linked issue, volume, stage, and base commit
 
-| 原页 | 输出页 | 文件 | 改前 → 改后 | 原图依据 | fixed / open / printed |
+## Coverage
+
+- Automated checks and scope
+- Physical source pages inspected visually
+
+| Source page | Output page | File | Before → After | Evidence from original | Status (fixed / open / printed) |
 | --- | --- | --- | --- | --- | --- |
 
-双遍编译、第二遍警告、变更页渲染及目录书签检查结果
+## Verification
 
-未决事项与交接
+- Two-pass build and second-pass warnings
+- Changed pages, table of contents, and bookmarks
+- Skipped checks, open questions, and handoff

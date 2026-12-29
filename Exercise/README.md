@@ -1,11 +1,28 @@
-# 习题归档状态
+# Exercise archive
 
-各册目录当前仅占位。英文题面随各册章节源码提交，独立 Markdown 题库尚未整理。下方统计对应初排稿，不代表逐题验收结果。
+English exercise statements are in the chapter sources. The volume directories here are placeholders for the future Markdown archive.
 
-[逐册检查表](coverage.csv) 中的 archived 是本地工作区提取的 TeX 片段数，in_tex 是单个章节文件内成对的 exercise 环境数。unmatched 和 extra 分别为两边按章节名和原文比对后单侧剩余的片段数。empty 统计空环境，multi_item 统计含多个 item 的片段，可能是同题小问。
+The first extraction produced **76,464 nonempty TeX fragments across 290 volumes**. Another 14 volumes yielded no fragments. Check the originals before concluding that those books contain no exercises.
 
-- 290 册提取了 76,464 个非空片段。14 册提取数为零，需结合原书判断有没有独立习题。
-- GTM009 原件物理页 43–44 的第 5 题分布在 ch03-ex037 和 ch03-ex038，应将 (a) 到 (d) 归为同一道题。GTM146 的 ch06-s031 存在版本差异，需查原页。
-- GTM019 初排提取 253 个片段。校订记录确认 250 个正式题号分别对应提示与解答，另有 3 个示例。片段数量不能作为独立题数。
+## Read the [coverage report](coverage.csv)
 
-分工及交付路径见 [协作说明](../AGENTS.md)。归档前先按原题号合并跨节内容，分开示例和正式题目。不得补写答案。
+The report compares the initial English drafts with the local extraction by chapter filename and exact text.
+
+| Column | Meaning |
+| --- | --- |
+| `archived` | TeX fragments extracted locally |
+| `in_tex` | Complete `exercise` environments contained within a single chapter file |
+| `unmatched` | Fragments found only in the local extraction |
+| `extra` | Environments found only in the chapter sources |
+| `empty` | Empty extracted environments |
+| `multi_item` | Fragments with multiple `\\item` commands, possibly subparts of one problem |
+
+## Check problem boundaries
+
+Fragment counts alone cannot establish the number of distinct problems.
+
+- **GTM009** — Problem 5 spans physical pages 43–44 and files `ch03-ex037` and `ch03-ex038`. Keep parts (a) through (d) together.
+- **GTM019** — The 253 fragments include 250 numbered problems and three examples. Reviewers matched each numbered problem to its hint and solution.
+- **GTM146** — The versions of `ch06-s031` differ. Check the original page before archiving.
+
+Follow the [contributor guide](../AGENTS.md) for assignments and file paths. Join fragments by original problem number, separate examples from exercises, and never supply missing answers.

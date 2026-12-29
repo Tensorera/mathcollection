@@ -1,29 +1,37 @@
 # mathcollection
 
-GTM 英文排版与校订协作库。303 个编号、304 份英文初排稿，GTM095 分为 GTM095-1、GTM095-2。初排稿仍可能存在 OCR 和排版错误。本地 Astra 校订独立进行，结果由维护者按册合并。
+A collaborative LaTeX edition of *Graduate Texts in Mathematics* (GTM). The collection contains 304 English drafts across 303 series numbers. GTM095 spans two volumes, `GTM095-1` and `GTM095-2`.
 
-| 路径 | 内容 |
+The drafts may contain OCR and typesetting errors. Astra reviews the books locally. Maintainers merge those revisions one volume at a time.
+
+| Directory | Contents |
 | --- | --- |
-| [ConvertedLatex(EN)](ConvertedLatex%28EN%29/) | 每册的 main.tex、纯书名页、章节、正文引用的插图和原页定位信息 |
-| [ConvertedLatex(CN)](ConvertedLatex%28CN%29/) | 按册预留的中文译稿目录，尚未开工 |
-| [Exercise](Exercise/) | 含逐册提取统计，独立题库待整理 |
+| [ConvertedLatex(EN)](ConvertedLatex%28EN%29/) | English sources, title-only opening pages, chapters, figures, and source-page mappings |
+| [ConvertedLatex(CN)](ConvertedLatex%28CN%29/) | Reserved for Chinese translations. Work has yet to begin. |
+| [Exercise](Exercise/) | Extraction statistics by volume. The standalone Markdown archive is pending. |
 
-## 编译一册
+## Build a volume
 
-安装 Bash、XeLaTeX 和 Latin Modern Roman / Math 字体。推荐完整 TeX Live，确保 fontconfig 能找到上述字体。仓库根目录执行以下命令。
+Install Bash, XeLaTeX, Latin Modern Roman, and Latin Modern Math. A full TeX Live installation is recommended. Make sure fontconfig can find both fonts. Run this command from the repository root.
 
 ```bash
 bash build.sh GTM001
 ```
 
-脚本关闭 shell escape，运行两遍。打开 `ConvertedLatex(EN)/GTM001/build/main.pdf`，检查第二遍日志和实际渲染页面。书名取自原件目录并做了清理，仍待核实。原件、扫描开篇、编译产物和工作日志留在本地。页码以本次编译为准。
+The script runs XeLaTeX twice with shell escape disabled. Open `ConvertedLatex(EN)/GTM001/build/main.pdf` and inspect the rendered pages alongside `build/pass-2.log` in the same volume directory. Output page numbers can change between builds.
 
-## 参与校订
+Titles were cleaned up from the source catalog and still need verification. Original PDFs, scanned opening pages, build outputs, and work logs stay local.
 
-先读 [AGENTS.md](AGENTS.md)。在 Issues 认领维护者开放的范围，用独立分支提交 PR。本仓库公开可读。请勿在 Issue、PR 或分支中上传原件、私人资料或凭据。原著权利归相应权利人所有。
+## Contribute
 
-## 初排基线检查
+Read [AGENTS.md](AGENTS.md), then claim an available task in [Issues](https://github.com/Tensorera/mathcollection/issues). Work on a separate branch and submit a pull request. Use English for repository documentation, issues, and pull requests.
 
-[逐册编译记录](build-audit.csv) 汇总首次公开协作版本的本地双遍编译。304 册全部生成 PDF，首页均有文字、没有图片。第二遍日志有 36 册报告 Overfull，仍须核查实际版面。表内 pages 为本次输出页数，title 为首页提取的文字。missing_chars、undefined_refs、overfull 按第二遍日志中相应警告统计，不代表逐页目视验收。后续 PR 请单独记录所改册次的复测结果。
+This repository is public. Keep source PDFs, private information, and credentials out of branches, issues, and pull requests. Rights to the original works remain with their respective holders.
 
-[习题提取情况](Exercise/README.md) 说明题面片段与独立题目的差别。
+## Initial build results
+
+All 304 volumes compiled locally in two passes. Every first page contained text and no images. **36 volumes reported overfull boxes** on the second pass and need visual inspection.
+
+The [build audit](build-audit.csv) records the output page count (`pages`), text extracted from the first page (`title`), and second-pass warning counts (`missing_chars`, `undefined_refs`, `overfull`). These automated checks leave page-by-page visual review outstanding. Report fresh results for changed volumes in each pull request.
+
+See the [exercise extraction report](Exercise/README.md) for how fragments relate to individual problems.
