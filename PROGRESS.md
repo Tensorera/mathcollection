@@ -12,7 +12,7 @@
 | Astra (local) | 37 / 304 | 12.2% | 1 | 0 | 266 | 0 | 0 | 0 |
 | Proofreading on main | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
-| Solutions | 6 / 304 | 2.0% | 0 | 1 | 297 | 0 | 0 | 0 |
+| Solutions | 7 / 304 | 2.3% | 0 | 1 | 296 | 0 | 0 | 0 |
 | Chinese translation | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 
 ## Volumes
@@ -106,7 +106,7 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM079](ConvertedLatex%28EN%29/GTM079/) | An Introduction to Ergodic Theory | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | — |
 | [GTM080](ConvertedLatex%28EN%29/GTM080/) | A Course in the Theory of Groups | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM081](ConvertedLatex%28EN%29/GTM081/) | Lectures on Riemann Surfaces | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM082](ConvertedLatex%28EN%29/GTM082/) | Differential Forms in Algebraic Topology | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM082](ConvertedLatex%28EN%29/GTM082/) | Differential Forms in Algebraic Topology | ✅ | ⬜ | ⬜ | 🟡 | ✅ | ⬜ | — |
 | [GTM083](ConvertedLatex%28EN%29/GTM083/) | Introduction to Cyclotomic Fields | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM084](ConvertedLatex%28EN%29/GTM084/) | A Classical Introduction to Modern Number Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM085](ConvertedLatex%28EN%29/GTM085/) | Fourier Series A Modern Introduction Volume 2 | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
