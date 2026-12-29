@@ -12,7 +12,7 @@
 | Astra (local) | 37 / 304 | 12.2% | 1 | 0 | 266 | 0 | 0 | 0 |
 | Proofreading on main | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
-| Solutions | 4 / 304 | 1.3% | 0 | 1 | 299 | 0 | 0 | 0 |
+| Solutions | 5 / 304 | 1.6% | 0 | 1 | 298 | 0 | 0 | 0 |
 | Chinese translation | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 
 ## Volumes
@@ -207,7 +207,7 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM179](ConvertedLatex%28EN%29/GTM179/) | Banach Algebra Techniques in Operator Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM180](ConvertedLatex%28EN%29/GTM180/) | A Course on Borel Sets | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM181](ConvertedLatex%28EN%29/GTM181/) | Numerical Analysis | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM182](ConvertedLatex%28EN%29/GTM182/) | Ordinary Differential Equations | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM182](ConvertedLatex%28EN%29/GTM182/) | Ordinary Differential Equations | ✅ | ⬜ | ⬜ | 🟡 | ✅ | ⬜ | — |
 | [GTM183](ConvertedLatex%28EN%29/GTM183/) | An Introduction to Banach Space Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM184](ConvertedLatex%28EN%29/GTM184/) | Modern Graph Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM185](ConvertedLatex%28EN%29/GTM185/) | Using Algebraic Geometry | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |

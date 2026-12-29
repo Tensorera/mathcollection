@@ -6,10 +6,11 @@ Worked solutions to exercises of the volumes in this repository. They are origin
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | [GTM051](GTM051/README.md) | A Course in Differential Geometry | 43 | 33 | 0 | 0 | 10 | [21](GTM051/CORRECTIONS.md) |
 | [GTM090](GTM090/README.md) | An Introduction to Convex Polytopes | 72 | 72 | 0 | 0 | 0 | [5](GTM090/CORRECTIONS.md) |
+| [GTM182](GTM182/README.md) | Ordinary Differential Equations | 119 | 113 | 0 | 0 | 6 | [20](GTM182/CORRECTIONS.md) |
 | [GTM214](GTM214/README.md) | Partial Differential Equations | 67 | 66 | 1 | 0 | 0 | [15](GTM214/CORRECTIONS.md) |
 | [GTM270](GTM270/README.md) | Fundamentals of Algebraic Topology | 86 | 86 | 0 | 0 | 0 | [14](GTM270/CORRECTIONS.md) |
 | [GTM284](GTM284/README.md) | Spectral Theory | 72 | 72 | 0 | 0 | 0 | [17](GTM284/CORRECTIONS.md) |
-| **Total** | | 340 | 329 | 1 | 0 | 10 | 72 |
+| **Total** | | 459 | 442 | 1 | 0 | 16 | 92 |
 
 ## Layout
 
