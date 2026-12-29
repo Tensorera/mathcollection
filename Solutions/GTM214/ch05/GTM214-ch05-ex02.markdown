@@ -1,0 +1,28 @@
+# GTM214 · 5.2
+
+- **Statement:** [ch05-s04-ex01-exercises.tex](../../../ConvertedLatex%28EN%29/GTM214/chapters/ch05-s04-ex01-exercises.tex)
+- **Status:** Solved
+
+Let $\Omega$ be a bounded domain for which the divergence theorem holds, and let $u$ solve $u_t=\Delta u$ in $\Omega_T$, with $u$, $Du$, $D^2u$ and $u_t$ continuous on $\bar\Omega\times[0,T]$. Recall $K(x,y,t)=(4\pi t)^{-d/2}e^{-|x-y|^2/4t}$.
+
+**Formula.** For $x\in\Omega$, $0\lt t\le T$,
+
+```math
+u(x,t)=\int_\Omega K(x,y,t)\,u(y,0)\,dy+\int_0^t\!\int_{\partial\Omega}\Bigl(K(x,y,t-s)\frac{\partial u}{\partial\nu}(y,s)-\frac{\partial K}{\partial\nu_y}(x,y,t-s)\,u(y,s)\Bigr)do(y)\,ds .
+```
+
+*Proof.* For $0\lt s\lt t$ the function $(y,s)\mapsto K(x,y,t-s)$ satisfies $\partial_sK(x,y,t-s)=-\Delta_yK(x,y,t-s)$. So by Green's formula
+
+```math
+\frac d{ds}\int_\Omega K(x,y,t-s)u(y,s)\,dy=\int_\Omega\bigl(K\,\Delta u-u\,\Delta_yK\bigr)dy=\int_{\partial\Omega}\Bigl(K\frac{\partial u}{\partial\nu}-u\frac{\partial K}{\partial\nu_y}\Bigr)do(y).
+```
+
+Integrate over $s\in(0,t-\varepsilon)$:
+
+```math
+\int_\Omega K(x,y,\varepsilon)u(y,t-\varepsilon)\,dy=\int_\Omega K(x,y,t)u(y,0)\,dy+\int_0^{t-\varepsilon}\!\int_{\partial\Omega}(\cdots)\,do\,ds .
+```
+
+Let $\varepsilon\to0$. On the left, $x$ is an interior point, $\int_{\mathbb R^d}K(x,y,\varepsilon)dy=1$, and the mass of $K(x,\cdot,\varepsilon)$ outside any ball about $x$ tends to 0, so the integral tends to $u(x,t)$ (as $u(\cdot,t-\varepsilon)\to u(\cdot,t)$ uniformly). On the right the integrand stays bounded for $s\to t$, because $|x-y|\ge\mathop{\mathrm{dist}}(x,\partial\Omega)\gt 0$ on $\partial\Omega$. $\square$
+
+If $q$ is the heat kernel of $\Omega$ (which vanishes for $y\in\partial\Omega$) instead of $K$, the same computation removes the term with $\partial u/\partial\nu$, which is in general unknown, and gives $u(x,t)=\int_\Omega q(x,y,t)u(y,0)dy-\int_0^t\int_{\partial\Omega}\frac{\partial q}{\partial\nu_y}(x,y,t-s)u(y,s)\thinspace do\thinspace ds$.
