@@ -9,7 +9,7 @@
 | Stage | Complete / applicable | Complete % | Active | Partial | Pending | Blocked | Paused | N/A |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Typesetting | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
-| Astra (local) | 200 / 304 | 65.8% | 2 | 0 | 102 | 0 | 0 | 0 |
+| Astra (local) | 205 / 304 | 67.4% | 2 | 0 | 97 | 0 | 0 | 0 |
 | Proofreading on main | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
 | Solutions | 9 / 304 | 3.0% | 0 | 1 | 294 | 0 | 0 | 0 |
@@ -224,13 +224,13 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM196](ConvertedLatex%28EN%29/GTM196/) | Basic Homological Algebra | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM197](ConvertedLatex%28EN%29/GTM197/) | The Geometry of Schemes | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM198](ConvertedLatex%28EN%29/GTM198/) | A Course in p-adic Analysis | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM199](ConvertedLatex%28EN%29/GTM199/) | Theory of Bergman Spaces | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
-| [GTM200](ConvertedLatex%28EN%29/GTM200/) | An Introduction to Riemann-Finsler Geometry | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
-| [GTM201](ConvertedLatex%28EN%29/GTM201/) | Diophantine Geometry | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM202](ConvertedLatex%28EN%29/GTM202/) | Introduction to Topological Manifolds | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM203](ConvertedLatex%28EN%29/GTM203/) | The Symmetric Group | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM204](ConvertedLatex%28EN%29/GTM204/) | Galois Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM205](ConvertedLatex%28EN%29/GTM205/) | Rational Homotopy Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM199](ConvertedLatex%28EN%29/GTM199/) | Theory of Bergman Spaces | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM200](ConvertedLatex%28EN%29/GTM200/) | An Introduction to Riemann-Finsler Geometry | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM201](ConvertedLatex%28EN%29/GTM201/) | Diophantine Geometry | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM202](ConvertedLatex%28EN%29/GTM202/) | Introduction to Topological Manifolds | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM203](ConvertedLatex%28EN%29/GTM203/) | The Symmetric Group | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM204](ConvertedLatex%28EN%29/GTM204/) | Galois Theory | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
+| [GTM205](ConvertedLatex%28EN%29/GTM205/) | Rational Homotopy Theory | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
 | [GTM206](ConvertedLatex%28EN%29/GTM206/) | Problems in Analytic Number Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM207](ConvertedLatex%28EN%29/GTM207/) | Algebraic Graph Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM208](ConvertedLatex%28EN%29/GTM208/) | Analysis for Applied Mathematics | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
