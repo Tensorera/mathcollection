@@ -1,0 +1,53 @@
+% Source PDF p. 221
+
+\subsubsection*{4.2.5 Computing $(\mathbb{Z}_K / \mathfrak{m})^*$}
+
+Using Algorithm 4.2.2, we can now put everything together and obtain the algorithmic description of the group $(\mathbb{Z}_{K}/\mathfrak{m})^{*}$, in the sense of Definition 4.1.4. Thanks to the representation explained above, the algorithms are very easy to implement (they would be much more painful if we used the one-element representation).
+
+Call s the signature homomorphism from $K^{*}$ to $F_{2}^{m\infty}$ defined by
+\[
+\fitvolume{$\displaystyle s (\alpha) = \left(\operatorname{sign} (v (\alpha))\right) _ {v \in \mathfrak {m} _ {\infty}}.$}
+\]
+Denote by 0 the zero vector in $\mathbb{F}_2^{\mathfrak{m}\infty}$. We will apply our exact sequence techniques to the split exact sequence
+\[
+\fitvolume{$\displaystyle 0 \longrightarrow \mathbb {F} _ {2} ^ {\mathfrak {m} _ {\infty}} \longrightarrow (\mathbb {Z} _ {K} / \mathfrak {m}) ^ {*} \longrightarrow (\mathbb {Z} _ {K} / \mathfrak {m} _ {0}) ^ {*} \longrightarrow 1.$}
+\]
+For $1 \leq j \leq |\mathfrak{m}_{\infty}|$, set $\varepsilon_j = (\overline{1}, e_j) \in (\mathbb{Z}_K / \mathfrak{m})^*$, where $e_j$ denotes the $j$ th canonical basis element of $\mathbb{F}_2^{\mathfrak{m}_{\infty}}$. The $\varepsilon_j$ form a generating set for $\mathbb{F}_2^{\mathfrak{m}_{\infty}}$, and the matrix of relations between them is clearly equal to twice the identity matrix of order $k = |\mathfrak{m}_{\infty}|$. If $(C, D_C)$ are generators and relations for $(\mathbb{Z}_K / \mathfrak{m}_0)^*$ with $C = (\overline{\gamma_i})$, we lift the $\overline{\gamma_i}$ to $\gamma_i' = (\overline{\gamma_i}, 0)$ (this is the reason the sequence is split). The $\gamma_i'$ together with the $\varepsilon_j$ form a generating set for $(\mathbb{Z}_K / \mathfrak{m})^*$ whose relation matrix is equal to $\left( \begin{array}{cc}D_C & 0 \\ 0 & 2I_k \end{array} \right)$ and we conclude as usual with a Smith normal form computation.
+
+Combining all this with the methods of Sections 4.1.3 and 4.1.4, we obtain the following algorithm for computing $(\mathbb{Z}_{K}/\mathfrak{m})^{*}$.
+
+\noindent\textbf{Algorithm 4.2.21} (Computation of $(\mathbb{Z}_K / \mathfrak{m})^*)$. Given a modulus $\mathfrak{m} = \mathfrak{m}_0\mathfrak{m}_{\infty}$, this algorithm computes the SNF $(\mathbb{Z}_K / \mathfrak{m})^* = (Z, D_Z)$. The entries $\zeta_i$ of $Z$ will be represented as pairs $(\overline{\gamma_i}, v_i)$, where $\overline{\gamma_i}$ denotes the class modulo $\mathfrak{m}_0$ of an element coprime to $\mathfrak{m}_0$ and $v_i \in \mathbb{F}_2^{\mathfrak{m}_\infty}$. The algorithm also outputs some additional information necessary for computing discrete logarithms.
+
+1. [Factor $m_0$ ] Using Algorithm 2.3.22, find distinct prime ideals $p$ and exponents $v_p$ such that $m_0 = \prod_p p^{v_p}$.
+
+2. [Compute the $(\mathbb{Z}_K / \mathfrak{p}^{v_{\mathfrak{p}}})^*)$ For each $\mathfrak{p}$ dividing $\mathfrak{m}_0$, apply Algorithm 4.2.17, thus finding integers $d_{\mathfrak{p},i}$ and elements $\delta_{\mathfrak{p},i}$ of $\mathbb{Z}_K$ coprime to $\mathfrak{p}$ such that $(\mathbb{Z}_K / \mathfrak{p}^{v_{\mathfrak{p}}})^* = \bigoplus_i (\mathbb{Z} / d_{\mathfrak{p},i}\mathbb{Z})\overline{\delta_{\mathfrak{p},i}}$, and let $n_{\mathfrak{p}}$ be the number of cyclic components in this sum. For future use output the auxiliary matrix $U_{\mathfrak{p}}$ also given by this algorithm.
+
+3. [Modify generators] For each $\mathfrak{p}$ dividing $\mathfrak{m}_0$ do the following. Using Lemma 4.2.1 applied to $\mathfrak{a} = \mathfrak{p}^{v_{\mathfrak{p}}}$ and $\mathfrak{c} = \mathfrak{m}_0 / \mathfrak{a}$, compute elements $a_{\mathfrak{p}} \in \mathfrak{a}$ and $c_{\mathfrak{p}} \in \mathfrak{c}$ such that $a_{\mathfrak{p}} + c_{\mathfrak{p}} = 1$. Then for all $i$, set $\varepsilon_{\mathfrak{p},i} \leftarrow (c_{\mathfrak{p}}\delta_{\mathfrak{p},i} + a_{\mathfrak{p}}, 0) \in (\mathbb{Z}_K / \mathfrak{m})^*$ (these generators are coprime to $\mathfrak{m}_0$, and they are still congruent to the initial $\delta_{\mathfrak{p},i}$ modulo $\mathfrak{p}^{v_{\mathfrak{p}}}$ ).
+
+4. [Deal with $\mathfrak{m}_{\infty}$ ] Set $n_{\infty} \leftarrow |\mathfrak{m}_{\infty}|$, and for $i = 1$ to $i = n_{\infty}$ set $d_{\infty, i} \leftarrow 2$ and $\varepsilon_{\infty, i} \leftarrow (\overline{1}, e_j)$, where $e_j$ is the $j$ th canonical basis vector of $\mathbb{F}_2^{\mathfrak{m}_{\infty}}$.
+
+% Source PDF p. 222
+
+5. [Compute big matrix $M$ ] Let $S$ be the set formed by all prime ideals dividing $\mathfrak{m}_0$ and the symbol $\infty$. In this step, we will create a square $h \times h$ matrix $M$, where $h = \sum_{\mathfrak{p} \in S} n_{\mathfrak{p}}$. It is convenient to index the rows and columns of $M$ by the pairs $(\mathfrak{p}, i)$ as for the generators. Then set $M_{(\mathfrak{p}, i), (\mathfrak{q}, j)} \leftarrow 0$ if $(\mathfrak{q}, j) \neq (\mathfrak{p}, i)$, $M_{(\mathfrak{p}, i), (\mathfrak{p}, i)} \leftarrow d_{\mathfrak{p}, i}$ otherwise.
+
+6. [Terminate] Let G be the row vector of the $\varepsilon_{p,i}$, and let M be the matrix whose columns are the $M_{p,i}$. Apply Algorithm 4.1.3 to the system of generators and relations $(G,M)$, output the SNF $(Z,D_{Z})$ and the auxiliary matrix $U_{a}$ obtained in that algorithm, and terminate the algorithm.
+
+It will be useful to compute discrete logarithms for elements of $K^{*}$ coprime to m which are not necessarily in $Z_{K}$ (see Definition 3.2.1). For this, we need the following subalgorithm.
+
+\noindent\textbf{Algorithm 4.2.22} (Coprime Representative Computation). Given a nonzero integral ideal $\alpha$ and an element $\beta$ of $K^{*}$ coprime to $\mathfrak{a}$, this algorithm computes elements $\alpha$ and $\gamma$ of $\mathbb{Z}_K$ coprime to $\mathfrak{a}$ such that $\beta = \alpha / \gamma$. We assume $\beta$ given by its coordinates on an integral basis of $K$.
+
+1. [Trivial case] Let $d$ be the lowest common multiple of the denominators of the coordinates of $\beta$, and set $\mathfrak{b} \leftarrow d\mathbb{Z}_K + \mathfrak{a}$. If $\mathfrak{b} = \mathbb{Z}_K$, set $\gamma \leftarrow d$, set $\alpha \leftarrow d\beta$, and terminate the algorithm.
+
+2. [Compute exponent] Let $\mathfrak{b} = \prod_{\mathfrak{p}} \mathfrak{p}^{v_{\mathfrak{p}}}$ be the prime ideal decomposition of $\mathfrak{b}$. Denote by $e(\mathfrak{p})$ the ramification index of $\mathfrak{p}$. Compute
+\[
+\fitvolume{$\displaystyle k \leftarrow \sup _ {\mathfrak {p} | \mathfrak {b}} \lfloor v _ {p} (d) e (\mathfrak {p}) / v _ {\mathfrak {p}} \rfloor + 1,$}
+\]
+where $v_{p}(d)$ denotes the ordinary exponent of p in d and p is the prime number below p.
+
+3. [Compute $\mathfrak{d}^{-1}$ ] Using standard ideal operations, compute the ideal $\mathfrak{d} \leftarrow d\mathbb{Z}_K + b^k$ and the inverse ideal $\mathfrak{d}^{-1}$.
+
+4. [Terminate] (Here $d\mathfrak{d}^{-1}$ and $\mathfrak{b}^k\mathfrak{d}^{-1}$ are coprime integral ideals.) Using Algorithm 1.3.2, compute $a$ and $c$ such that $a \in d\mathfrak{d}^{-1}$, $c \in \mathfrak{b}^k\mathfrak{d}^{-1}$, and $a + c = 1$. Output $\alpha \leftarrow a\beta$ and $\gamma \leftarrow a$, and terminate the algorithm.
+
+We leave to the reader the (easy) proof of this algorithm's validity (Exercise 24). Note that steps 3 and 4 are applications of Theorem 1.3.3. $\square$
+
+In the important special case where $a = mZ_{K}$ is a principal ideal generated by an element of Z, we have the following proposition whose proof can of course be immediately made into an algorithm (compare also with Lemma 1.2.31).

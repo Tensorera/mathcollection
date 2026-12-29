@@ -1,0 +1,19 @@
+% Source PDF p. 168
+
+Finally, for completeness, we will look at Turing's original model of computation [101]. A Turing machine has a tape with infinitely many cells $T(0), T(1), T(2), \ldots$. At any stage each cell contains either a 0 or a 1. There is a tape head that is a number $h$, and we think of the head as pointing to the cell $T(h)$. There is a finite set of states $S$ including a designated starting state $s_0$ and a halting state $s_{\mathrm{halt}}$. Finally, there is a transition function $\delta$ that, depending on your current state and the contents of the cell where the tape head is pointing, tells you i) what to write in that cell, ii) whether to keep the tape head in the same position or move the tape head left or right, and iii) what state to go to next. Specifically, $\delta: S \times \{0,1\} \to \{0,1\} \times \{-1,0,1\} \times S$ with the condition that $\delta(s_{\mathrm{halt}}, x) = (x,0,s_{\mathrm{halt}})$, i.e., once we reach the halt state, we stay there, do not move the tape, and do not change anything on the tape.
+
+The machine operates as follows. We are given some initial configuration of the tape.
+
+\noindent\textbullet\enspace We begin in state 0 with tape head $h = 0$.
+
+\noindent\textbullet\enspace If we are in state $s$ with tape head $h$ and $\delta(i,s) = (i',j,s')$,
+
+\noindent\textbullet\enspace $T(h) \leftarrow i'$, i.e., we write $i'$ in the current cell.
+
+\noindent\textbullet\enspace $h \leftarrow h + j$ unless $h = 0$ and $j = -1$, i.e., we move the tape head according to $j$, but if we are already pointing at $T(0)$, we cannot move to the left.
+
+We move to state $s'$.
+
+We can think of the machine as computing a partial function $f : N \to N$ by starting with on input n with $T(0) = 1, \ldots, T(n-1) = 1$ and $T(i) = 0$ for i > n. The machine then follows the instructions given by $\delta$. If the machine eventually reaches state $s_{h}$, then n is in the domain of f. We let the output be the maximum m such that $T(i) = 1$ for all i < m.
+
+We say that $f : N \to N$ is Turing machine computable if there is a Turing machine such that we start with the tape configuration n 1s followed by all 0s, and we halt with $f(n)$ 1s followed by all 0s.

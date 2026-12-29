@@ -1,0 +1,265 @@
+% Source PDF p. 111
+
+\begin{exercise}
+\textbf{(6.16)} Let $\Gamma, \Gamma'$ be complexity measures such that $\gamma_i'(n) \leq \gamma_i(n)$ for all $i$ and for all $n \in \operatorname{domain}(\varphi_i)$, and let $C_f'$ denote the corresponding complexity class associated with $f$. Prove that for each total computable function $t: \mathbf{N} \to \mathbf{N}$ there exists a total computable function $f: \mathbf{N} \to \mathbf{N}$ such that (i) $f(n) \geq t(n)$ almost everywhere and (ii) $C_f = C_f'$. (Hint: Use Theorems (6.4) and (6.13).)
+\end{exercise}
+
+The last exercise has an interpretation in which we consider $\gamma_{i}(n)$ and $\gamma_{i}^{\prime}(n)$ to be the respective times required to compute $\varphi_{i}(n)$ by implementing simulations of $M_{i}$ on two different computers C and $C^{\prime}$: however fast the processor of $C^{\prime}$ is, compared with that of C, there exist arbitrarily large total computable functions whose associated complexity classes with respect to C and $C^{\prime}$ are the same. In other words, increasing the speed of a processor will not necessarily augment the class of partial functions that can be computed within a given time.
+
+If we consider the complexity class of a cost function $\gamma_{i}$, then the picture presented by the gap theorem is totally transformed: a consequence of the following Compression Theorem is that there exists a total computable function F of two variables such that if the complexity bound is increased from $\gamma_{i}$ to $F(\cdot, \gamma_{i}(\cdot))$, then the class of partial functions that can be computed in practice is enlarged to include a computable partial function that is relatively small (in that it is bounded by the identity function throughout its domain) and for which each algorithm costs more almost everywhere than $\gamma_{i}$.
+
+\noindent\textbf{(6.17) Theorem.} There exist total computable functions $s: \mathbf{N} \to \mathbf{N}$ and $F: \mathbf{N}^2 \to \mathbf{N}$ such that for each $i$,
+
+(i) domain $(\varphi_{i}) =$ domain $(\varphi_{s(i)})$;
+
+(ii) $\varphi_{s(i)}(n)\leq n$ for each $n\in$ domain $(\varphi_i)$;
+
+(iii) for each $j \in \mathbf{IND}(\varphi_{s(i)})$, $\gamma_j(n) > \gamma_i(n)$ almost everywhere;
+
+(iv) $\gamma_{s(i)}(n)\leq F(n,\gamma_i(n))$ almost everywhere.
+
+\textit{Proof.} Define predicates $P$ and $Q$ by
+
+\[
+P (i, j, n) \Leftrightarrow j <   n \text{ and } \gamma_{j} (n) \leq \gamma_{i} (n),
+\]
+
+$Q(i,k,n)\Leftrightarrow k\neq \varphi_{j}(n)$ for all $j$ such that $P(i,j,n)$.
+
+You are invited, in Exercise (6.19), to show that
+
+\[
+\begin{array}{r c l l}
+\Psi (i, n) & = & \min \{k: Q (i, k, n) \} & \text{ if } \varphi_{i} (n) \text{ is defined }, \\
+& = & \text{ undefined } & \text{ otherwise }
+\end{array}
+\]
+
+defines a computable partial function on $\mathbf{N}^2$, and that if $\Psi(i,n)$ is defined, then $\Psi(i,n) \leq n$. Using the $s - m - n$ theorem, construct a total computable function $s: \mathbf{N} \to \mathbf{N}$ such that $\varphi_{s(i)} = \Psi(i, \cdot)$ for each $i$. Clearly, both (i) and (ii) hold.
+
+% Source PDF p. 112
+
+Let $j \in \mathbf{IND}(\varphi_{s(i)})$, and consider any $n > j$ such that
+
+\[
+\varphi_{j} (n) = \varphi_{s (i)} (n) = \Psi (i, n)
+\]
+
+is defined. The definition of $\Psi$ ensures that $Q(i, \varphi_j(n), n)$. It follows from the definition of $Q$ that $\neg P(i, j, n)$; whence $\gamma_j(n) > \gamma_i(n)$. This proves (iii).
+
+For all i, n, and k, axiom B2 enables us to decide whether or not $\gamma_{i}(n)$ equals k; if $\gamma_{i}(n) = k$, then, by axiom B1, $\varphi_{i}(n)$ is defined; whence, by the foregoing and B1, both $\varphi_{s(i)}(n)$ and are defined. Thus
+
+\[
+\begin{array}{r c l l}
+H (i, n, k) & = & \gamma_{s (i)} (n) & \text{ if } \gamma_{i} (n) = k, \\
+& = & 0 & \text{ otherwise }
+\end{array}
+\]
+
+defines a total computable function $H: \mathbf{N}^3 \to \mathbf{N}$. Now define a total computable function $F: \mathbf{N}^2 \to \mathbf{N}$ by
+
+\[
+F (n, k) \equiv \max \{H (i, n, k): i \leq n \}.
+\]
+
+Consider any $i$ and $n$ with $n \geq i$. From the foregoing we see that $\gamma_i(n)$ is defined if and only if $\gamma_{s(i)}(n)$ is defined; in which case,
+
+\[
+\gamma_{s (i)} (n) = H (i, n, \gamma_{i} (n)) \leq F (n, \gamma_{i} (n)).
+\]
+
+Thus (iv) obtains, and our proof is complete. $\square$
+
+\noindent\textbf{(6.18) Corollary.} Under the hypotheses of Theorem (6.17),
+
+\[
+C_{\gamma_{i}} \subset C_{F \circ (P_{1} ^{1}, \gamma_{i})} \quad\text{and } C_{\gamma_{i}} \neq C_{F \circ (P_{1} ^{1}, \gamma_{i})}
+\]
+
+for each $i \in \mathbf{N}$.
+
+\textit{Proof.} It follows from (iii) and (iv) of Theorem (6.17) that for each i,
+
+\[
+C_{\gamma_{i}} \subset C_{F \circ (P_{1} ^{1}, \gamma_{i})}
+\]
+
+and
+
+\[
+\varphi_{s (i)} \in C_{F \circ (P_{1} ^{1}, \gamma_{i})} \backslash C_{\gamma_{i}}. \quad \square
+\]
+
+\subsection*{(6.19) Exercise}
+
+\begin{exercise}
+\textbf{(6.19)} Show that, in the proof of (6.17), the function $\Psi$ is computable, and that if $\Psi(i,n)$ is defined, then $\Psi(i,n) \leq n$.
+\end{exercise}
+
+% Source PDF p. 113
+
+We end this chapter by discussing the most famous and startling result of Blum's complexity theory:
+
+\noindent\textbf{(6.20) The Speed-up Theorem [7].} If $F : \mathbf{N}^{2} \to  \mathbf{N}$ is a total computable function such that $F(m, n) \leq F(m, n + 1)$ for all m and n, then there exists a total computable function $f : \mathbf{N} \to  \mathbf{N}$ that satisfies $f(n) \leq n$ for each n and that has the following speed-up property: for each $i \in \mathbf{IND}(f)$ there exists $j \in \mathbf{IND}(f)$ such that $F(n, \gamma_{j}(n)) \leq \gamma_{i}(n)$ almost everywhere.
+
+In interpreting this theorem we will find it helpful to think of $F(m,n)$ as a very rapidly growing function of its second argument n, and of $\gamma_{i}(n)$, when defined, as measuring the time taken by $M_{i}$ to compute $\varphi_{i}(n)$. The theorem then says that there exists a total computable function f of one variable, such that, whatever Turing machine $M_{i}$ we choose to compute f, there always exists a Turing machine $M_{j}$ that computes f and almost everywhere does so in a time $\gamma_{j}(n)$ that satisfies $F(n,\gamma_{j}(n))\leq\gamma_{i}(n)$. So there is no algorithm that, for this particular function f and infinitely many values of n, computes the value $f(n)$ more rapidly than any other algorithm.
+
+For example, taking $F(m,n) \equiv 2^{n}$, we obtain a total computable function $f : \mathbf{N} \to  \mathbf{N}$ and a sequence $i_{0}, i_{1}, \ldots$ in $\mathbf{IND}(f)$, such that for each k, $\gamma_{i_{k+1}}(n) \leq \log_{2}\gamma_{i_{k}}(n)$ almost everywhere. Thus
+
+\[
+\begin{array}{r c l}
+\gamma_{i_{1}} (n) & \leq & \log_{2} \gamma_{i_{0}} (n) \quad \text{almost everywhere}, \\
+\gamma_{i_{2}} (n) & \leq & \log_{2} \log_{2} \gamma_{i_{0}} (n) \quad \text{almost everywhere}, \\
+\gamma_{i_{3}} (n) & \leq & \log_{2} \log_{2} \log_{2} \gamma_{i_{0}} (n) \quad \text{almost everywhere},
+\end{array}
+\]
+
+and so on.
+
+There is another way of looking at the Speed-up Theorem. Consider, for example, two computers, one of which runs a million times as fast as the other. Applying the Speed-up Theorem with $F(m,n) \equiv 10^{6}n$, we obtain a total computable function f with the following property: to each program P that computes f there corresponds another program $P'$ that computes f, such that for almost all values of n it is at least as quick to compute $f(n)$ using program $P'$ on the slower computer as using program P on the faster one.
+
+The proof of the Speed-up Theorem depends on the following preliminary result known as the Pseudo-speed-up Theorem.
+
+\noindent\textbf{(6.21) Theorem.} Let $F: \mathbf{N}^2 \to \mathbf{N}$ be a total computable function, and fix a total computable function $s: \mathbf{N} \to \mathbf{N}$ such that
+
+\[
+\varphi_{s (i, j)} = \varphi_{i} ^{(2)} (j, \cdot) \quad (i, j \in \mathbf{N}).
+\]
+
+% Source PDF p. 114
+
+Then there exists an index $e$ such that, with
+
+\[
+f \equiv \varphi_{e} ^{(2)} (0, \cdot), \qquad f_{i} \equiv \varphi_{e} ^{(2)} (i, \cdot) \quad (i \in \mathbf{N}),\tag{6.1}
+\]
+
+the following properties hold:
+
+(i) $\varphi_e^{(2)}$ is a total function on $\mathbf{N}^2$, and $\varphi_e^{(2)}(i,n) \leq n$ for all $i,n$;
+
+(ii) for each $i$, $f_{i} = f$ almost everywhere;
+
+(iii) if $i \in \mathbf{IND}(f)$, then $s(e, i + 1) \in \mathbf{IND}(f_{i+1})$, and
+
+\[
+F (n, \gamma_{s (e, i + 1)} (n)) \leq \gamma_{i} (n) \quad\text{for all } n > i.
+\]
+
+\textit{Proof.} To begin with, we define a partial function C from $\mathbf{N}^{3}$ into $\mathcal{P}(\mathbf{N})$ (the power set of N) as follows. For each $(e,i,n)\in\mathbf{N}^{3}$, if $i\geq n$, then $\mathcal{C}(e,i,n)$ is defined to be $\emptyset$. If i<n, if $\mathcal{C}(e,i,m)$ is defined whenever $0\leq m<n$, and if $\gamma_{s(e,j+1)}(n)$ is defined whenever $i\leq j<n$, then
+
+\[
+\begin{array}{r c l}
+\mathcal{C} (e, i, n) & \equiv & \{j \in \mathbf{N}: i \leq j <   n,   j \notin \bigcup_{m = 0} ^{n - 1} \mathcal{C} (e, i, m), \\
+& & \text{ and }   \gamma_{j} (n) <   F (n, \gamma_{s (e, j + 1)} (n) \}.
+\end{array}
+\]
+
+Otherwise, $\mathcal{C}(e,i,n)$ is undefined.\footnote[3]{A common name for $\mathcal{C}(e,i,n)$ in the literature of complexity theory is the set of indices cancelled at stage n by e and i.} We note the following facts about C whose proofs are left to Exercises (6.22):
+
+\begin{itemize}
+\item If $\mathcal{C}(e, i, n)$ is defined, then it is a finite recursive set.
+
+\item If $n \geq 0$, and $\mathcal{C}(e, i, n)$ is defined, then
+
+\[
+\mathcal{C} (e, i, n) = \mathcal{C} (e, 0, n) \cap \{i, i + 1, \dots , n - 1 \}.
+\]
+
+\end{itemize}
+
+If $\mathcal{C}(e,i,n)$ is defined and empty, set $\Phi(e,i,n) \equiv 0$; if $\mathcal{C}(e,i,n)$ is defined and nonempty, set
+
+\[
+\Phi (e, i, n) \equiv \min \{m: \forall j \in \mathcal{C} (e, i, n) (m \neq \varphi_{j} (n)) \};
+\]
+
+otherwise, $\Phi(e,i,n)$ undefined. We prove that the partial function $\Phi:\mathbf{N}^{3}\to  \mathbf{N}$ is computable. Clearly, in seeking to compute $\Phi(e,i,n)$ we may assume that $0\leq i<n$. Noting that $\Phi(e,i,0)=0$, and that if $\Phi(e,i,n)$ is defined, then so are the values $\Phi(e,i,0),\ldots,\Phi(e,i,n-1)$, suppose that these values are defined and have been computed. We compute $\Phi(e,i,n)$ by following these instructions:
+
+$\triangleright$ Run the Turing machines $\mathcal{M}_{s(e,j + 1)}$ ($i \leq j < n$) simultaneously on the input $n$.
+% Source PDF p. 115
+$\triangleright$ If each of these computations is completed, then use Exercise (6.1.4) to check whether
+
+\[
+\gamma_{j} (n) <   F(n, \gamma_{s(e,j+1)}(n)) \quad (i \leq j <   n).\tag{6.2}
+\]
+
+$\triangleright$ If condition (6.2) is not satisfied, then $\Phi(e, i, n)$ is undefined.
+
+$\triangleright$ If condition (6.2) is satisfied, then from those $j$ such that $i \leq j < n$ and $\gamma_j(n) < F(n, \gamma_{s(e,j+1)}(n))$, select those that do not belong to $\bigcup_{m=0}^{n-1} \mathcal{C}(e,i,m)$. (This selection can be done algorithmically, since $\mathcal{C}(e,i,m)$ is a recursive set for $0 \leq m < n$.)
+
+$\triangleright$ If there are no such j, then output $\Phi(e,i,n)=0$. Otherwise, compute $\varphi_{j}(n)$ for each of the selected j, compute the least natural number m distinct from each of those values $\varphi_{j}(n)$, and output $\Phi(e,i,n)=m$. (For each selected j, $\varphi_{j}(n)$ is defined in view of axiom B1.)
+
+If $\Phi(e, i, n)$ is defined, then it is at most $n$, since there are at most $n$ values $\varphi_j(n)$ with $j \in \mathcal{C}(e, i, n)$.
+
+Using the $s - m - n$ theorem and the Recursion Theorem, we now fix the value of $e$ as one satisfying
+
+\[
+\Phi (e, \cdot , \cdot) = \varphi_{e} ^{(2)}.
+\]
+
+The foregoing shows that $\varphi_e^{(2)}(i,n) \leq n$ for all $i,n$. Define $f$ and $f_i$ ($i \geq 0$) as in equation (6.1). In proving that $f$ is total we actually prove that for each $n$,
+
+\[
+\varphi_{e} ^{(2)} (i, m) \text{ is defined for all } i \text{ and for } 0 \leq m \leq n.\tag{6.3}
+\]
+
+This is trivially true for $n = 0$: in fact, $\varphi_e^{(2)}(i,0) = 0$, as $\mathcal{C}(e,i,0)$ is defined but empty. Assume, for the purpose of induction, that condition (6.3) holds for all $n < \nu$, and consider the case $n = \nu$. If $i \geq \nu$, then $\mathcal{C}(e,i,\nu)$ is defined and empty, so $\varphi_e^{(2)}(i,\nu)$ is defined and equals 0. If $i < \nu$, then, noting that $\varphi_e^{(2)}(\nu,\nu)$ is defined, suppose that
+
+\[
+\varphi_{e} ^{(2)} (k + 1, \nu) = \varphi_{s (e, k + 1)} (\nu) \text{ is defined for } i \leq k <   \nu .
+\]
+
+Axiom B1 then ensures that $\gamma_{s(e,k+1)}(\nu)$ is defined for $i \leq k < \nu$. Since, as readily follows from our original induction hypothesis, $\mathcal{C}(e,i,m)$ is defined for $0 \leq m \leq \nu - 1$, we now see that $\mathcal{C}(e,i,\nu)$ is defined; whence $\Phi(e,i,\nu)$ —that is, $\varphi_e^{(2)}(i,\nu)$ —is defined. This completes the (forwards and backwards) inductive proof that $\varphi_e^{(2)}: \mathbf{N}^2 \to \mathbf{N}$ is total.
+
+It now follows that $\mathcal{C}(e,i,n)$ is defined, and therefore a finite recursive set, for all $i,n$. Since, by construction,
+
+\[
+\mathcal{C} (e, 0, m) \cap \mathcal{C} (e, 0, n) = \emptyset \quad (0 \leq m <   n),
+\]
+% Source PDF p. 116
+for each j there exists at most one n such that $j \in \mathcal{C}(e,0,n)$. Hence for each i there exists\footnote[4]{As will be shown below, we may not be able to compute this value $N_{i}$.} $N_{i}$ such that if $0 \leq j < i$ and $j \in \mathcal{C}(e,0,n)$, then $n \leq N_{i}$. So if $n > N_{i}$, then
+
+\[
+\mathcal{C} (e, 0, n) \subset \{i, i + 1, \dots , n - 1 \}
+\]
+
+and therefore
+
+\[
+\mathcal{C} (e, i, n) = \mathcal{C} (e, 0, n) \cap \{i, i + 1, \dots , n - 1 \} = \mathcal{C} (e, 0, n).
+\]
+
+It follows from our choice of $e$, and the relevant definitions, that
+
+\[
+f_{i} (n) = \Phi (e, i, n) = \Phi (e, 0, n) = f_{0} (n) \quad (n > N_{i}),
+\]
+
+so conclusion (ii) of Theorem (6.21) holds.
+
+It remains to prove (iii). Given an index $i$ for $f$, we have
+
+\[
+\varphi_{s (e, i + 1)} = \varphi_{e} ^{(2)} (i + 1, \cdot) = f_{i + 1},
+\]
+
+so $s(e,i + 1) \in \mathbf{IND}(f_{i + 1})$. Suppose that $F(n,\gamma_{s(e,i + 1)}(n)) > \gamma_i(n)$ for some $n > i$, and consider the least such value of $n$. If $i \in \mathcal{C}(e,0,m)$ for some $m < n$, then, by the definition of $\mathcal{C}(e,0,m)$, $i < m < n$ and $F(n,\gamma_{s(e,i + 1)}(m)) > \gamma_i(m)$, which contradicts our choice of $n$. Thus
+
+\[
+i \notin \mathcal{C} (e, 0, m) \quad (m <   n).
+\]
+
+Our choice of $n$ now ensures that $i \in \mathcal{C}(e,0,n)$; whence
+
+\[
+f (n) = \varphi_{e} ^{(2)} (0, n) = \Phi (e, 0, n) \neq \varphi_{i} (n),
+\]
+
+by the definition of $\Phi$. This contradicts our choice of $i$ as an index of $f$, so we must have
+
+\[
+F (n, \gamma_{s (e, i + 1)} (n)) \leq \gamma_{i} (n) \quad (n > i).
+\]
+
+Our proof of the Pseudo-speed-up Theorem is now complete. $\square$

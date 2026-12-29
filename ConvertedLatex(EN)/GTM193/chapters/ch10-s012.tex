@@ -1,0 +1,55 @@
+% Source PDF p. 317
+
+\subsubsection*{6.2.1 Finding a Suitable Extension N/K}
+
+Let $\Gamma = \operatorname{Gal}(L / K)$ be the Galois group of $L / K$ (isomorphic to $Cl_{\mathfrak{m}}(K) / \overline{C}$ ). If $\Gamma$ is not cyclic, we can build $L / K$ as the compositum of cyclic extensions $L_i / K$ corresponding to the cyclic components of $\Gamma$ (see step 1 of Algorithm 6.2.6 below). Thus, we may reduce to the case where $\Gamma$ is cyclic (this is, of course, a completely general reduction that is valid in all class field constructions and not only here). We therefore assume from now on that $\Gamma = \operatorname{Gal}(L/K)$ is cyclic.
+
+% Source PDF p. 318
+
+In this case, it easy to prove that N always exists and furthermore that one can construct such an extension by setting $N = L(\sqrt{\alpha})$, where $\alpha$ is a suitable element of the base field K (more generally, the existence of N is guaranteed under much weaker conditions; see [Rob1] for details).
+
+There are two methods for constructing N. The first one is to choose at random elements $\alpha \in K$ of small norm until an $\alpha$ is found of negative norm. Indeed, if $\mathcal{N}(\alpha) < 0$, we clearly have $\tau_{1}(\alpha) < 0$ and $\tau_{2}(\alpha) > 0$ by suitably ordering the embeddings $\tau_{1}$ and $\tau_{2}$. As we shall see later, it is essential to choose $\alpha$ such that the conductor of the extension $K(\sqrt{\alpha})$ has the smallest possible norm. Since the norm of this conductor is closely linked to the norm of $\alpha$, if we choose $\alpha$ of small norm, we can hope for a small conductor. In particular, if the fundamental unit of K has norm -1, we may choose $\alpha$ equal to this fundamental unit. However, if an extension constructed by this method is easily seen to satisfy conditions (1) and (2) of Proposition 6.1.2, it will still be necessary to check condition (3) (see below).
+
+The second method, which is, in general, preferable, is as follows. Using Algorithm 2.3.23, compute the list of all integral ideals of K of norm less than or equal to a given bound B. For each such ideal a, set $f_{0} = ma$ and compute the ray class number modulo $f = f_{0}\tau_{1}$. If this class number is an even multiple of the ray class number $h_{\mathfrak{m},C}(K)$, compute the kernel $\overline{K}$ of the natural map from $Cl_{\mathfrak{f}}(K)$ to $Cl_{\mathfrak{m}}(K)/\overline{C}$. For every subgroup D of K of index 2, check whether $\tau_{1}$ divides the conductor of (f, D). If this is the case, the fixed field by $\overline{D}$ of the ray class field of conductor f is a quadratic extension of L that satisfies conditions (1) and (2) of Proposition 6.1.2. We then use the method described below to check condition (3). If the bound B is not sufficient to find N, we increase it and continue. Note that an extension N computed by this method is not necessarily of the form $N = L(\sqrt{\alpha})$ with $\alpha \in K$, hence in general this method gives better results than the first method, and we are certain to obtain a modulus of smallest norm. The disadvantage is that the ray class group computations may take some time.
+
+In any case we need to be able to test whether or not a given quadratic extension N/L also satisfies condition (3) of Proposition 6.1.2. Hence, for each prime ideal p dividing m (in other words, ramified in L/K), we must compute the number $g_{p}$ of prime ideals in L above p, and the number $G_{p}$ of prime ideals in N above p. Condition (3) is satisfied if and only if $G_{p} = g_{p}$ for each such prime ideal. These numbers are easily computed using Theorem 3.5.3.
+
+We now give a formal write-up of the second method.
+
+Subalgorithm 6.2.1 (Compute Splitting of a Prime Ideal). Let N/K be an Abelian extension defined by $(\mathfrak{f}, D)$, where D is a congruence subgroup of K of conductor f. Let p be a prime ideal of K. This algorithm computes the number of prime ideals in N above p. We assume that the ray class group $Cl_{f}(K)$ is given by its SNF $(A, D_{A})$ with $A = (\overline{a_{1}}, \ldots, \overline{a_{r}})$ and the subgroup $\overline{D}$ by an HNF matrix H.
+
+% Source PDF p. 319
+
+1. [Get prime to p-part] Set $v \leftarrow v_{\mathfrak{p}}(f)$ and set $n \leftarrow p^{-v}f$. Using Algorithm 4.3.1, compute the SNF $(B, D_B)$ of the ray class group $Cl_{n}(K)$.
+
+2. [Compute $DP_{n}/P_{n}$ ] Using Algorithm 4.3.2, compute the matrix M whose columns are given by the discrete logarithms of the ideals $a_{i}$ on the generators B of the ray class group $Cl_{n}(K)$. Let $M_{2}$ be the HNF of the matrix $(MH|D_{B})$.
+
+3. [Compute $G_{p}$ ] Apply Algorithm 4.1.3 to the system of generators and relations $(B, M_{2})$, thus obtaining the SNF $(Q, D_{Q})$ of the quotient group $Cl_{\mathfrak{n}}(K)/\overline{DP_{\mathfrak{n}}}$. Let f be the order of the ideal class of p in this group, output $\det(M_{2})/f$, and terminate the algorithm.
+
+Subalgorithm 6.2.2 (Find Suitable $(\mathfrak{f}, D)$ ). Let $K$ be a real quadratic field. Denote by $\tau_1$ one of the embeddings of $K$ in $\mathbb{R}$. This algorithm computes a small modulus $\mathfrak{f} = \mathfrak{f}_0 \tau_1$ (where $\mathfrak{f}_0$ is a multiple of $\mathfrak{m}$ ) and a congruence subgroup $D$ modulo $\mathfrak{f}$ such that $\mathfrak{f}$ is the conductor of $(\mathfrak{f}, D)$ and the corresponding field $N$ satisfies the properties of Proposition 6.1.2.
+
+1. [Initialize] Set $h \leftarrow h_{\mathfrak{m},C}(K)$, $B \leftarrow 50$, $b \leftarrow 1$ (we will look at all ideals of norm between $b + 1$ and $B$ ). Let $\mathfrak{p}_1, \ldots, \mathfrak{p}_t$ be the prime ideals dividing $\mathfrak{m}$. Using Subalgorithm 6.2.1, for $1 \leq i \leq t$ compute the number $g_i$ of ideals above $\mathfrak{p}_i$ in the Abelian extension defined by the congruence subgroup $(\mathfrak{m}, C)$.
+
+2. [Compute ideal list] Using Algorithm 2.3.23, compute the list L of integral ideals of absolute norm less than or equal to B (where $L_{n}$ contains the list of ideals of norm equal to n), and set $n \leftarrow b$.
+
+3. [Next ideal norm] Set $n \leftarrow n + 1$. If $n > B$, set $b \leftarrow B$, set $B \leftarrow 2B$, and go to step 2. Otherwise, set $\mathcal{I} \leftarrow \mathcal{L}_n$, let $k$ be the number of elements of $\mathcal{I}$, and set $j \leftarrow 0$ ( $j$ will be a pointer to the list $\mathcal{I}$ ).
+
+4. [Next ideal] Set $j \leftarrow j + 1$. If $j > k$, go to step 3. Otherwise, let $c$ be the $j$ th element of $\mathcal{I}$, set $f_0 \leftarrow mc$, and set $f \leftarrow f_0\tau_1$. Using Algorithm 4.3.1, compute the SNF $(B, D_B)$ of the ray class group $Cl_f(K)$ and let $D_B = \text{diag}(b_1, \ldots, b_s)$.
+
+5. [Ideal possibly suitable?] If the ray class number (the product of the $b_{i}$ ) is not a multiple of $2h$, go to step 4.
+
+6. [Compute kernel] Using Algorithm 4.1.11, compute the HNF matrix $H$ corresponding to the kernel of the natural map from $Cl_{\mathfrak{f}}(K)$ to $Cl_{\mathfrak{m}}(K)/\overline{C}$. Let $S$ be the SNF of $H^{-1}D_B$ and $U$ and $V$ be unimodular matrices such that $UH^{-1}D_B V = S$ (we can discard the matrix $V$ ). Finally, let $R$ be the largest index $i$ such that $2 \mid S_{i,i}$, and set $r \leftarrow 0$.
+
+7. [Next row] Set $r \leftarrow r + 1$. If $r > R$, go to step 4. Otherwise, set $c \leftarrow -1$.
+
+% Source PDF p. 320
+
+8. [Next subgroup] Set $c \leftarrow c + 1$. If $c \geq 2^{R - r}$, go to step 7. Otherwise, let $H_{Q} = (h_{i,j})$ be the $s \times s$ upper-triangular matrix built as follows. The diagonal entries $h_{i,i}$ are all equal to 1 except for $h_{r,r}$, which is equal to 2. The off-diagonal entries $h_{i,j}$ are all equal to 0 except perhaps those where $i = r$ and $j > r$, for which $h_{i,j}$ is equal to 1 if and only if bit number $j - r - 1$ of $c$ is equal to 1.
+
+9. [Is subgroup suitable?] Let $H_D$ be the HNF of the matrix $(HU^{-1}H_Q|D_B)$. Using Algorithm 4.4.2, test if the conductor of the subgroup of $Cl_{\mathfrak{f}}(K)$ corresponding to the matrix $H_D$ is indeed equal to $\mathfrak{f}$. If this is not the case, then go to step 8. Otherwise, using Subalgorithm 6.2.1, for $1 \leq i \leq t$ compute the number $G_i$ of ideals above $\mathfrak{p}_i$ in the field corresponding to $(\mathfrak{f}, H_D)$. If for all $i$, $g_i = G_i$, output the conductor $\mathfrak{f}$ and the congruence subgroup $D$ of $I_{\mathfrak{f}}$ (represented by the matrix $H_D$ ), and terminate the algorithm. Otherwise, go to step 8.
+
+\noindent\textbf{Proof.} We want to find $(\mathfrak{f}, D)$ such that the corresponding extension N/K satisfies the properties of Proposition 6.1.2 and such that f has minimum norm. The field N must be a quadratic extension of L, so by class field theory this means that the congruence subgroup modulo f corresponding to the extension N/K must have index 2 in the congruence subgroup modulo f corresponding to the extension L/K. But this group is also the kernel of the canonical surjection from $Cl_{\mathfrak{f}}(K)$ to $Cl_{\mathfrak{m}}(K)/\overline{C}$ that is computed in step 6 of the algorithm.
+
+Steps 7 and 8 are the exact algorithmic translation of Proposition 4.1.19 and give a systematic list of congruence subgroups of index 2 using the binary bits of c. They are, in fact, a summary of Algorithm 4.1.20 for $\ell = 2$.
+
+Finally, step 9 checks whether or not f is the conductor and if condition (3) is also satisfied. If f is indeed the conductor, then $\tau_{1}$ is ramified in N/L and, since we have taken the moduli in order of increasing norm, this condition is also sufficient for f to be minimal, since otherwise we would have found a suitable f earlier. \ensuremath{\square}

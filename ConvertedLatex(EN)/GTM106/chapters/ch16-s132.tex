@@ -1,0 +1,57 @@
+% Source PDF p. 386
+
+\noindent\textbf{Example 2.5.} We use Lenstra's algorithm to factor $N = 6887$. We randomly select $P = (1512, 3166)$ and $A = 14$, and we set
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle B \equiv 3166 ^ {2} - 1512 ^ {3} - 14 \cdot 1512 \equiv 19 (\mathrm{mod} 6887),$}
+\]
+
+so P is a mod N point on the elliptic curve
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle E: Y ^ {2} = X ^ {3} + 14 X + 19.$}
+\]
+
+We compute successively (always working modulo 6887)
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle [ 2 ] P \equiv (3466, 2996),$}
+\]
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle [ 3! ] P = [ 3 ] ([ 2 ] P) \equiv (3067, 396),$}
+\]
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle [ 4! ] P = [ 4 ] ([ 3! ] P) \equiv (6507, 2654),$}
+\]
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle [ 5! ] P = [ 5 ] ([ 4! ] P) \equiv (2783, 6278),$}
+\]
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle [ 6! ] P = [ 6 ] ([ 5! ] P) \equiv (6141, 5581).$}
+\]
+
+These values are not, themselves, of any intrinsic interest. To ease notation, we let $Q = [6!]P = (6141, 5581)$. We use the double-and-add algorithm (XI.1.1) to compute $[7]Q = [7!]P$. Thus
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle Q \equiv (6141, 5881), \quad [ 2 ] Q \equiv (5380, 174), \quad [ 4 ] Q \equiv [ 2 ] ([ 2 ] Q) \equiv (203, 2038),$}
+\]
+
+and
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \begin{array}{l} 7 Q \equiv (Q + [ 2 ] Q) + [ 4 ] Q \\ \quad \equiv ((6141, 5581) + (5380, 174)) + (203, 2038) \\ \quad \equiv (984, 589) + (203, 2038) \\ \quad \equiv ??? \end{array}$}
+\]
+
+When we attempt to perform the final addition, we need the inverse of 203 - 984 modulo 6887, but
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \operatorname * {g c d} (203 - 984, 6887) = \operatorname * {g c d} (- 781, 6887) = 71.$}
+\]
+
+Thus 71 | 6887, and we find the factorization $6887 = 71 \cdot 97$.
+
+It turns out that in $E(\mathbb{F}_{71})$, the point P satisfies $[63]P \equiv \mathcal{O} \pmod{71}$, while in $E(\mathbb{F}_{97})$, the point P satisfies $[107]P \equiv \mathcal{O} \pmod{97}$. The reason that we succeed in factoring 6887 using $[7!]P$, but not with a smaller multiple of P, is due to the fact that 7! is the smallest factorial that is divisible by 63 (and because 7! is not divisible by 107).

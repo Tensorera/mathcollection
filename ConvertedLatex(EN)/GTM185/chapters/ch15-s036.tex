@@ -1,0 +1,111 @@
+% Source PDF p. 529
+
+Our final goal in this section is to explain the overall structure of the BMS algorithm. As already mentioned, the algorithm will use the sets $\delta_{k}$ and $\sigma_{k}$. But recall that each $s \in \sigma_{k}$ is of the form $s = o(f)$ where $\text{fail}_{e}(f) > k$. We need such elements of R in the data structure, so we will include a function
+
+\[
+F _ {k}: \sigma_ {k} \to R \setminus \{0 \}\tag{2.17}
+\]
+
+such that for each $s \in \sigma_k$ we have $o(F_k(s)) = s$ and $\text{fail}_e(F_k(s)) > k$.
+
+% Source PDF p. 530
+
+We want similar data for $\delta_{k}$. The precise description is a function
+
+\[
+G _ {k}: \delta_ {k} \to R \setminus \{0 \}
+\]
+
+such that for each $c \in \delta_k$ we have $\mathrm{span}_e(G_k(c)) = c$, $\mathrm{fail}_e(G_k(c)) \leq k$, and the normalization $S_e(G_k(c)z_c) = 1$. Existence of such $G_{k}(c)$ follows from (2.14) above.
+
+The data structure we will use in the BMS algorithm consists of two pieces. The first is
+
+\[
+\operatorname{Info} (k) = (\sigma_ {k}, F _ {k}, \delta_ {k}, G _ {k})
+\]
+
+corresponding to the sets and maps defined above. The second is
+
+\[
+\operatorname{Syn} (k) = \left(S _ {e} \left(z _ {0}\right), \dots , S _ {e} \left(z _ {k}\right)\right),
+\]
+
+where $\{z_i\}$ is our chosen normalized basis of $R$. This enables us to compute $S_e(f)$ for any $f \in L_k$.
+
+In (2.18), we give a rudimentary outline of the BMS algorithm. We ignore issues such as stopping criteria for the loop in step 2 for the moment. The notation FRMV refers to the Feng-Rao majority voting procedure for computing previously unknown syndromes mentioned before, and InfoUpdate refers to the procedure that computes Info(k) in terms of Info $(k-1)$ and Syn $(k)$. Both procedures and the stopping criteria will be described in detail in §3. As above, $\{z_{i}\}$ is the normalized basis of R.
+
+(2.18) BMS Decoding Algorithm (Overall Structure). Consider the decoding problem for the $C_{a}$ code from an order domain R.
+
+Input: $R$, $\{z_i\}$, $S_e$ computing syndromes of elements of $L_a$, the received word $y = x + e$.
+
+Output: the decoded word x.
+
+1. Initialize
+
+\[
+\begin{array}{l} \text { Info } (- 1) := (\sigma_ {- 1} = \{0 \}, F _ {- 1} (0) = 1, \delta_ {- 1} = \emptyset , G _ {- 1} = \emptyset) \\ \text { Syn } (- 1) := () \end{array}
+\]
+
+2. FOR $k \in Z_{\geq 0}$ DO
+
+\[
+\begin{array}{l} \text{IF }k\leq a\text{ THEN} \\ \quad \text{compute }S_{e} (z_{k}) = S_{y} (z_{k})\text{ from y} \\ \text {ELSE} \\ \quad \quad \quad \quad \quad \quad \quad \quad S _ {e} (z _ {k}) := F R M V (\text {Info} (k - 1), \text {Syn} (k - 1)) \\ Syn(k) := \text{append }S_{e} (z_{k})\text{ to Syn}(k - 1) \\ \text {Info(k) := InfoUpdate(Info(k- 1),Syn(k))}. \end{array}
+\]
+
+We will see that $\operatorname{Info}(k)$ converges to $\operatorname{Info} = (\sigma, F, \delta, G)$ after a finite number of steps.
+
+% Source PDF p. 531
+
+3. Compute Error Locations = \{P $\in$ S : F(s)(P) = 0 for all s $\in$ $\sigma$\}.
+
+4. Compute error values, e.g., by generalized Forney formulas as in [Leo] or [Lit] to get $e$, and subtract $e$ from $y$ to recover $x$.
+
+The precise meaning of termination is that there is k such that
+
+\[
+\operatorname{Info} (k) = \operatorname{Info} (k + 1) = \operatorname{Info} (k + 2) = \dots .
+\]
+
+This gives what we call Info = ($\sigma$, F, $\delta$, G). Since $\Delta_{k} = \{c \in Z_{\geq 0} : c \ll d \text{ for some } d \in \delta_{k}\}$, termination implies that
+
+\[
+\Delta_ {k} = \Delta_ {k + 1} = \Delta_ {k + 2} = \dots .
+\]
+
+We showed earlier that $\Delta_{\ell} = \Delta(e)$ for $\ell$ sufficiently large. It follows that
+
+\[
+\Delta (e) = \{c \in \mathbb {Z} _ {\geq 0}: c \ll d \text {   for   some   } d \in \delta \}
+\]
+
+\[
+\Sigma (e) = \{t \in \mathbb {Z} _ {\geq 0}: t \gg s \text {   for   some   } s \in \sigma \}.
+\]
+
+Furthermore, if $s \in \sigma$, then $\sigma = \sigma_{\ell}$ and $F = F_{\ell}$ for $\ell \geq k$ imply that $o(F(s)) = s$ and $\text{fail}_{e}(F(s)) > \ell$ for all $\ell \geq k$. Thus $\text{fail}_{e}(F(s)) = +\infty$, so that $F(s)$ is an element of the error locator ideal $I_{e}$. Moreover, we know from (2.13) that $\Sigma(e) = \{s \in \mathbb{Z}_{\geq 0} : s = o(f) \text{ for some } f \in I_{e}\}$.
+
+We can also view the $F(s)$ as polynomials in $\mathbb{F}_q[x_1, \ldots, x_t]$ via $\phi: \mathbb{F}_q[x_1, \ldots, x_t] \to R$, and we claim that they, together with the elements of a Gröbner basis for $I$, form a Gröbner basis for the ideal $J_e = \phi^{-1}(I_e)$ with respect to the $>_{(\rho, \succ), \tau}$ order associated with $R$. This is a consequence of the following result.
+
+\textbf{(2.19) Theorem.} Let $\mathcal{G}$ be a Gröbner basis for $I$ with respect to $>(\rho, \succ), \tau$ and let $F: \sigma \to J_e$ satisfy $o(F(s)) = s$ for all $s \in \sigma$. Then
+
+\[
+\mathcal {G} \cup \{F (s): s \in \sigma \}
+\]
+
+is a Gröbner basis for $J_{e}$ with respect to $>(\rho, \succ), \tau$.
+
+\textbf{PROOF.} We abbreviate $>_{(\rho, \succ), \tau}$ by $>$ in the following. Let $f \in J_e$ be nonzero. It suffices to show that $\mathrm{LM}_>(f)$ is divisible by either some $\mathrm{LM}_>(g)$, $g \in \mathcal{G}$, or some $\mathrm{LM}_>(F(s))$, $s \in \sigma$.
+
+If $f \in I$, then $\mathrm{LM}_{>} (f)$ is divisible by some $\mathrm{LM}_{>} (g)$, $g \in \mathcal{G}$, since $\mathcal{G}$ is a Gröbner basis of $I$ with respect to $>$. On the other hand, if $f \notin I$, then $f$ gives a nonzero element of $R = \mathbb{F}_q[x_1, \ldots, x_t] / I$ which lies in $I_e$. By definition, this implies $o(f) \in \Sigma(e)$, and since $\sigma = \min_{\gg} (\Sigma(e))$, we have $o(f) \gg s$ for some $s \in \sigma$. Since $s = o(F(s))$, Lemma (2.2) implies that $\mathrm{LM}_{>} (f)$ is divisible by $\mathrm{LM}_{>} (F(s))$. This completes the proof.
+
+In the next section we will present the details of the FRMV and InfoUpdate procedures, and derive the following consequence.
+
+% Source PDF p. 532
+
+\textbf{(2.20) Theorem.} The BMS algorithm applied to the $C_{a}$ code correctly decodes all received words $y = x + e$ for which
+
+\[
+\operatorname{wt} (e) \leq \left\lfloor \left(d _ {F R} \left(C _ {a}\right) - 1\right) / 2 \right\rfloor .
+\]
+
+Proposition (2.1) of Chapter 9 implies that if a code C has minimum distance d, then all error vectors satisfying $\mathrm{wt}(e) \leq \left\lfloor \frac{d-1}{2} \right\rfloor$ can be corrected by nearest neighbor decoding. This theorem says that BMS decoding for the $C_{a}$ codes will correctly decode errors whose weight is bounded by a similar expression but with d replaced by the lower bound $d_{FR}(C_{a}) \leq d$. Even though $d_{FR}(C_{a})$ often agrees with $d(C_{a})$, $d_{FR}(C_{a})$ can be strictly less than $d(C_{a})$. If that is true the theorem gives no guarantee that BMS takes full advantage of the error-correcting capacity of the code. However, it is often true that BMS will correct errors of weight larger than the bound in Theorem (2.20). See Exercise 6 in §3 below. BMS is an efficient method using the algebraic structure of the $C_{a}$ codes and it performs very well on many interesting examples, such as the $C_{a}$ codes from Hermitian curves.

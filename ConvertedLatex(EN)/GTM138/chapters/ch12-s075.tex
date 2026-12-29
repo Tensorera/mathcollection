@@ -1,0 +1,41 @@
+% Source PDF p. 293
+
+\subsection*{5.7.3 Computation of the Regulator}
+
+We have already mentioned that the fundamental unit $\varepsilon$ itself can involve huge coefficients, and that what one usually needs is only the regulator to a reasonable degree of accuracy. Note first that for all $i \geq 1$, we have $a_{i}/b_{i} > 0$. This is an amusing exercise left to the reader (hint: consider separately the four cases a > 0 and a < 0, and $2|a| < \sqrt{D}$, $2|a| > \sqrt{D}$). Hence we have
+
+\[
+\fitformula{R (D) = \ln \varepsilon = \ln \left(\frac {| a _ {k} + b _ {k} \sqrt {D} |}{| 2 a |}\right) = \sum_ {i = 0} ^ {k - 1} \ln \left(\frac {| a _ {i + 1} + b _ {i + 1} \sqrt {D} |}{| a _ {i} + b _ {i} \sqrt {D} |}\right),}
+\]
+
+so by Proposition 5.7.3,
+
+\[
+\fitformula{R (D) = \sum_ {i = 0} ^ {k - 1} \ln \left(\frac {p _ {i + 1} + \sqrt {D}}{| q _ {i} |}\right) = \sum_ {i = 1} ^ {k} \ln \left(\frac {p _ {i} + \sqrt {D}}{| q _ {i} |}\right),}
+\]
+
+since $q_{k} = q_{0} = 2a$, and since the $p_{i}$ and $|q_{i}|$ are always small (less than $2\sqrt{D}$), this enables us to compute the regulator to any given accuracy without handling huge numbers. The computation of a logarithm is a time consuming operation however, and hence it is preferable to write
+
+\[
+\fitformula{R (D) = \ln \left(\prod_ {i = 1} ^ {k} \frac {p _ {i} + \sqrt {D}}{| q _ {i} |}\right),}
+\]
+
+the product being computed to a given numerical accuracy. In most cases, this method will again not work, because the exponents of the floating point numbers become too large. The trick is to keep the exponent in a separate variable which is updated either at each multiplication, or as soon as there is the risk of having an exponent overflow in the multiplication. Note that we have the trivial inequality $(p_{i} + \sqrt{D})/|q_{i}| < \sqrt{D}$, hence exponent overflow can easily be checked. This leads to the following algorithm, analogous to Algorithm 5.7.1.
+
+\par\medskip\noindent\textbf{Algorithm 5.7.10} (Regulator). Given a quadratic irrational $\tau = \frac{-b + \sqrt{D}}{2a}$ where $4a \mid (D - b^2)$ and $a > 0$, corresponding to a reduced form $(a, b, (b^2 -$
+
+% Source PDF p. 294
+
+$D)/(4a)$, this algorithm computes the regulator $R(D)$ of $\mathbb{Q}(\sqrt{D})$ using the ordinary continued fraction expansion of $-\sigma(\tau)$.
+
+\par\noindent\textbf{1. [Initialize]} Precompute $f \leftarrow \sqrt{D}$ to the desired accuracy, and set $d \leftarrow \lfloor f \rfloor$, $e \leftarrow 0$, $R \leftarrow 1$, $p \leftarrow b$, $q \leftarrow 2a$, and $q_{1} \leftarrow (D - p^{2})/q$. Finally, let $2^{L}$ be the highest power of 2 such that $2^{L}f$ does not give an exponent overflow.
+
+\par\noindent\textbf{2. [Euclidean step]} Let $p + d = qA + r$ with $0 \leq r < |q|$ be the Euclidean division of $p + d$ by $q$, and set $p_1 \leftarrow p, p \leftarrow d - r, t \leftarrow q, q \leftarrow q_1 - A(p - p_1), q_1 \leftarrow t$ and $R \leftarrow R(p + f)/q$. If $R \geq 2^L$, set $R \leftarrow R/2^L, e \leftarrow e + 1$.
+
+\par\noindent\textbf{3. [End of period?]} If $q = 2a$ and $p \equiv b \pmod{2a}$, output $R(D) \leftarrow \ln R + eL \ln 2$ and terminate the algorithm. Otherwise, go to step 2.
+
+In the case where we start with the unit form, we can use the symmetry of the period to obtain an algorithm similar to Algorithm 5.7.2. We leave this as an exercise for the reader (Exercise 23). We can also modify the algorithm so that it works for reduced forms with a < 0.
+
+The running time of this algorithm is $O(D^{1/2+\epsilon})$ for all $\epsilon > 0$, but here this corresponds to the actual behavior since no multi-precision variables are being used. Although this is reasonable, we will now see that we can adapt Shanks baby-step giant-step method to obtain an algorithm in $O(D^{1/4+\epsilon})$, bringing down the computation time to one similar to the case of imaginary quadratic fields.
+
+\par\medskip\noindent\textbf{Remark.} If the regulator is computed to sufficient accuracy and is not too large, we can recover the fundamental unit by exponentiating. It is clear that it is impossible to find a sub-exponential algorithm for the fundamental unit in general, since, except when the regulator is very small, it already takes exponential time just to print it in the form $\epsilon = a + b\sqrt{D}$. It is possible however to write down explicitly the fundamental unit itself if we use a different representation, which H. Williams calls a compact representation. We will see in Section 5.8.3 how this is achieved.

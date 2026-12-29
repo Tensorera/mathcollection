@@ -1,0 +1,49 @@
+% Source PDF p. 84
+
+\noindent\textbf{Theorem 1} (Max-Flow Min-Cut Theorem.) The maximal flow value from $s$ to $t$ is equal to the minimum of the capacities of cuts separating $s$ from $t$.
+
+\noindent\textbf{Proof.} We have remarked already that there is a flow $f$ with maximal value, say $v$, and the capacity of every cut is at least v. Thus, in order to prove the theorem we have to show that there is a cut with capacity v. We shall, in fact, do considerably more than this: we shall give a very simple procedure for constructing such a cut from a flow $f$ with maximal value.
+
+Define a subset $S \subset V$ recursively as follows. Let $s \in S$. If $x \in S$, and
+
+\[
+\fitformula{c (x, y) > f (x, y)}
+\]
+
+or
+
+\[
+\fitformula{f (y, x) > 0,}
+\]
+
+then let $y \in S$.
+
+We claim that $\vec{E}(S,\overline{S})$ is a cut separating $s$ from $t$ with capacity $v=v(f)$. Let us see first why $t$ cannot belong to S. If $t$ belongs to $S$, we can find vertices $x_{0}=s,x_{1},\ldots,x_{\ell}=t$ such that
+
+\[
+\fitformula{\varepsilon_ {i} = \max \left\{c \left(x _ {i}, x _ {i + 1}\right) - f \left(x _ {i}, x _ {i + 1}\right), f \left(x _ {i + 1}, x _ {i}\right) \right\} > 0}
+\]
+
+for every $i, 0 \leq i \leq l - 1$. Put $\varepsilon = \min_{i} \varepsilon_{i}$. Then $f$ can be augmented to a flow $f^{*}$ in the following way: if $\varepsilon_{i} > f(x_{i+1}, x_{i})$ then increase the flow in $\overrightarrow{x_{i}x_{i+1}}$ by $\varepsilon$; otherwise, decrease the flow in $\overrightarrow{x_{i+1}x_{i}}$ by $\varepsilon$. Clearly, $f^{*}$ is a flow and its value is $v(f^{*}) = v(f) + \varepsilon$, contradicting the maximality of $f$. This shows that $t \notin S$ so $\vec{E}(S, \overline{S})$ is a cut separating $s$ from $t$.
+
+Now, $v(f)$ is equal to the value of the flow from $S$ to $\overline{S}$ defined in the obvious way:
+
+\[
+\fitformula{\sum_ {x \in S, y \in \overline {{{S}}}} f (x, y) - \sum_ {x \in \overline {{{S}}}, y \in S} f (x, y).}
+\]
+
+% Source PDF p. 85
+
+By the definition of $S$ the first sum is exactly
+
+\[
+\fitformula{\sum_ {x \in S, y \in \overline {{S}}} c (x, y) = c (S, \overline {{S}}),}
+\]
+
+and each summand in the second sum is zero. Hence $c(S, \overline{S}) = v(f)$, as required.
+
+The max-flow min-cut theorem is the cornerstone of the theory to be presented in this chapter. Note that the theorem remains valid (with exactly the same proof) if some of the edges have infinite capacity but the maximal flow value is finite.
+
+The above proof of the theorem also provides a surprisingly efficient algorithm for finding a flow with maximal value if the capacity function is integral, that is, if $c(x, y)$ is an integer for every edge $\overrightarrow{xy}$. We start with the identically zero flow: $f_0(x, y) = 0$ for every $\overrightarrow{xy} \in \overrightarrow{E}$. We shall construct an increasing sequence of flows $f_0, f_1, f_2, \ldots$ that has to terminate in a maximal flow. Suppose we have constructed $f_i$. As in the proof above, we find the set $S$ belonging to $f_i$. Now, if $t \notin S$ then $f_i$ is a maximal flow (and $E(S, \overline{S})$ is a minimal cut) so we terminate the sequence. If, on the other hand, $t \in S$, then $f_i$ can be augmented to a flow $f_{i+1}$ by increasing the flow along a path from $s$ to $t$, precisely as in the proof. Since each $v(f_i)$ is an integer, we have $v(f_{i+1}) \geq v(f_i) + 1$, and the sequence must end in at most $\sum_{x,y} c(x, y)$ steps.
+
+Moreover, if $c$ is integral then the algorithm constructs a maximal flow which is also integral, that is, a flow whose value is an integer in every edge. Indeed, $f_{0}$ is integral, and if $f_{i}$ is integral then so is $f_{i+1}$, since it is obtained from $f_{i}$ by increasing the flow in a path by a value that is the minimum of a set of positive integers. This result is often called the integrality theorem.

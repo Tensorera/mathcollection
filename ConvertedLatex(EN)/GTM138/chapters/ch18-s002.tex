@@ -1,0 +1,31 @@
+% Source PDF p. 432
+
+Since Fermat, it is known that the problem of decomposing a positive integer N into the product of its prime factors splits in fact in three subproblems. The first problem is to decide quickly whether N is composite or probably prime. Such tests, giving a correct answer when N is composite, but no real answer when N is prime, will be called compositeness tests (and certainly not primality tests). We will study them in Section 8.2. The second problem is, if one is almost sure that N is prime, to prove that it is indeed prime. Methods used before 1980 to do this will be studied in Section 8.3. Modern methods are the subject matter of Chapter 9. The third problem is that once one knows that N is composite, to factor N. Methods used before the 1960's (i.e. in the dark ages) will be studied starting at Section 8.4. Modern methods are the subject matter of Chapter 10.
+
+Note that factoring/primality testing is usually a recursive process. Given a composite number N, a factoring method will not in general give the complete factorization of N, but only a non-trivial factor d, i.e. such that 1 < d < N. One then starts working on the two pieces d and N/d. Finding a non-trivial divisor d of N will be called splitting N, or even sometimes by abuse of language, factoring N.
+
+Before going to the next section, it should be mentioned that the most naïve method of trial division (which simultaneously does factoring and primality testing) deserves a paragraph. Indeed, in most factoring methods, it usually never hurts to trial divide up to a certain bound to remove small factors. Now we want to divide N by primes up to the square root of N. For this, we may or may not have at our disposal a sufficiently large table of primes. If this is not the case, it is clear that we can divide N by numbers d in given congruence classes, for example 1 and 5 modulo 6, or 1, 7, 11, 13, 17, 19, 23, 29 modulo 30. We will then make unnecessary divisions (by composite numbers), but the result will still be correct. Hence we may for instance use the following algorithm.
+
+% Source PDF p. 433
+
+\par\medskip\noindent\textbf{Algorithm 8.1.1} (Trial Division). We assume given a table of prime numbers $p[1] = 2$, $p[2] = 3, \ldots, p[k]$, with $k > 3$, an array $t \leftarrow [6, 4, 2, 4, 2, 4, 6, 2]$, and an index $j$ such that if $p[k] \mod 30$ is equal to 1, 7, 11, 13, 17, 19, 23 or 29 then $j$ is set equal to equal to 0, 1, 2, 3, 4, 5, 6 or 7 respectively. Finally, we give ourselves an upper bound $B$ such that $B \geq p[k]$, essentially to avoid spending too much time.
+
+Then given a positive integer N, this algorithm tries to factor (or split N), and if it fails, N will be free of prime factors less than or equal to B.
+
+\par\noindent\textbf{1. [Initialize]} If $N \leq 5$, output the factorization 1 = 1, 2 = 2, 3 = 3, $4 = 2^{2}$, 5 = 5 corresponding to the value of N, and terminate the algorithm. Otherwise, set $i \leftarrow -1$, $m \leftarrow 0$, $l \leftarrow \lfloor \sqrt{N} \rfloor$.
+
+\par\noindent\textbf{2. [Next prime]} Set $m \leftarrow m + 1$. If m > k set $i \leftarrow j - 1$ and go to step 5, otherwise set $d \leftarrow p[m]$.
+
+\par\noindent\textbf{3. [Trial divide]} Set $r \leftarrow N \mod d$. If r = 0, then output d as a non-trivial divisor of N and terminate the algorithm (or set $N \leftarrow N/d$, $l \leftarrow \lfloor \sqrt{N} \rfloor$ and repeat step 3 if we want to continue finding factors of N).
+
+\par\noindent\textbf{4. [Prime?]} If $d \geq l$, then if N > 1 output a message saying that the remaining N is prime and terminate the algorithm. Otherwise, if i < 0 go to step 2.
+
+\par\noindent\textbf{5. [Next divisor]} Set $i \leftarrow i + 1 \mod 8$, $d \leftarrow d + t[i]$. If d > B, then output a message saying that the remaining prime divisors of N are greater than B, otherwise go to step 3.
+
+Note that we have i = -1 as long as we are using our prime number table, $i \geq 0$ if not.
+
+This test should not be used for factoring completely, except when N is very small (say $N < 10^{8}$) since better methods are available for that purpose. On the other hand, it is definitely useful for removing small factors.
+
+Implementation Remark. I suggest using a table of primes up to 500000, if you can spare the memory (this represents 41538 prime numbers). Trial division up to this limit usually never takes more than a few seconds on modern computers. Furthermore, only the difference of the primes (or even half of these differences) should be stored and not the primes themselves, since $p[k] - p[k - 1]$ can be held in one byte instead of four when $p[k] \leq 1872851947$ (and $(p[k] - p[k - 1])/2$ can be held in one byte if $p[k] \leq 1999066711391$).
+
+Also, I suggest not doing any more divisions after exhausting the table of primes since there are better methods to remove small prime factors. Finally, note that it is not really necessary to compute $l \leftarrow \lfloor \sqrt{N} \rfloor$ in the initialization step, since the test $d \geq l$ in step 4 can be replaced by the test $q \leq l$, where q is the Euclidean quotient of N by d usually computed simultaneously with the remainder in step 3.

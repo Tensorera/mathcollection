@@ -1,0 +1,69 @@
+% Source PDF p. 130
+
+\subsection*{3.1.3 Division of Polynomials}
+
+We assume here that the polynomials involved have coefficients in a field K, (or at least that all the divisions which occur make sense. Note that if the coefficients belong to an integral domain, one can extend the scalars and assume that they in fact belong to the quotient field). The ring $K[X]$ is then a Euclidean domain, and this means that given two polynomials A and B with $B \neq 0$, there exist unique polynomials Q and R such that
+
+\[
+\fitformula{A = B Q + R, \quad \text { with } \deg (R) <   \deg (B)}
+\]
+
+(where as usual we set $\deg(0) = -\infty$). As we will see in the next section, this means that most of the algorithms described in Chapter 1 for the Euclidean domain Z can be applied here as well.
+
+First however we must describe algorithms for computing Q and R. The straightforward method can easily be implemented as follows. For a non-zero polynomial Z, recall that $\ell(Z)$ is the leading coefficient of Z. Then:
+
+\par\medskip\noindent\textbf{Algorithm 3.1.1} (Euclidean Division). Given two polynomials A and B in K[X] with $B \neq 0$, this algorithm finds Q and R such that $A = BQ + R$ and $\deg(R) < \deg(B)$.
+
+\par\noindent\textbf{1. [Initialize]} Set $R \leftarrow A$, $Q \leftarrow 0$.
+
+\par\noindent\textbf{2. [Finished?]} If $\deg(R) < \deg(B)$ then terminate the algorithm.
+
+\par\noindent\textbf{3. [Find coefficient]} Set
+
+\[
+\fitformula{S \leftarrow \frac {\ell (R)}{\ell (B)} X ^ {\deg (R) - \deg (B)},}
+\]
+
+then $Q \leftarrow Q + S$, $R \leftarrow R - S \cdot B$ and got to step 2.
+
+Note that the multiplication $S \cdot B$ in step 3 is not really a polynomial multiplication, but simply a scalar multiplication followed by a shift of coefficients. Also, if division is much slower than multiplication, it is worthwhile to compute only once the inverse of $\ell(B)$, so as to have only multiplications in step 3. The running time of this algorithm is hence
+
+\[
+\fitformula{O (\deg (B) (\deg (Q) + 1) T (M)),}
+\]
+
+\[
+\fitformula{(\text {   of   course,   } \deg (Q) = \deg (A) - \deg (B) \text {   if   } \deg (A) \geq \deg (B)).}
+\]
+
+\par\medskip\noindent\textbf{Remark.} The subtraction $R \leftarrow R - S \cdot B$ in step 3 of the algorithm must be carefully written: by definition of S, the coefficient of $X^{\deg R}$ must become exactly zero, so that the degree of R decreases. If however the base field is for example R or C, the elements of K will only be represented with finite precision, and in general the operation $\ell(R) - \ell(B)(\ell(R)/\ell(B))$ will not give exactly zero but a very small number. Hence it is absolutely necessary to set it exactly equal to zero when implementing the algorithm.
+
+% Source PDF p. 131
+
+Note that the assumption that K is a field is not strictly necessary. Since the only divisions which take place in the algorithm are divisions by the leading coefficient of B, it is sufficient to assume that this coefficient is invertible in K, as for example is the case if B is monic. We will see an example of this in Algorithm 3.5.5 below (see also Exercise 3).
+
+The abstract value $T(M)$ does not reflect correctly the computational complexity of the situation. In the case of multiplication, the abstract $T(M)$ used made reasonable sense. For example, if the base ring K was Z, then $T(M)$ would be the time needed to multiply two integers whose size was bounded by the coefficients of the polynomials A and B. On the contrary, in Algorithm 3.1.1 the coefficients explode, as can easily be seen, hence this abstract measure of complexity $T(M)$ does not make sense, at least in Z or Q. On the other hand, in a field like $F_{p}$, $T(M)$ does make sense.
+
+Now these theoretical considerations are in fact very important in practice: Among the most used base fields (or rings), there can be no coefficient explosion in $F_{p}$ (or more generally any finite field), or in R or C (since in that case the coefficients are represented as limited precision quantities). On the other hand, in the most important case of Q or Z, such an explosion does take place, and one must be ready to deal with it.
+
+There is however one other important special case where no explosion takes place, that is when B is a monic polynomial $(\ell(B)=1)$, and A and B are in Z[X]. In this case, there is no division in step 3 of the algorithm.
+
+In the general case, one can avoid divisions by multiplying the polynomial A by $\ell(B)^{\deg(A)-\deg(B)+1}$. This gives an algorithm which is not really more efficient than Algorithm 3.1.1, but which is neater and will be used in the next section. Knuth calls it “pseudo-division” of polynomials. It is as follows:
+
+\par\medskip\noindent\textbf{Algorithm 3.1.2} (Pseudo-Division). Let K be a ring, A and B be two polynomials in $K[X]$ with $B \neq 0$, and set $m \leftarrow \deg(A)$, $n \leftarrow \deg(B)$, $d \leftarrow \ell(B)$. Assume that $m \geq n$. This algorithm finds Q and R such that $d^{m-n+1}A = BQ + R$ and $\deg(R) < \deg(B)$.
+
+\par\noindent\textbf{1. [Initialize]} Set $R \leftarrow A$, $Q \leftarrow 0$, $e \leftarrow m - n + 1$.
+
+\par\noindent\textbf{2. [Finished?]} If $\deg(R) < \deg(B)$ then set $q \leftarrow d^{e}$, $Q \leftarrow qQ$, $R \leftarrow qR$ and terminate the algorithm.
+
+\par\noindent\textbf{3. [Find coefficient]} Set
+
+\[
+\fitformula{S \leftarrow \ell (R) X ^ {\deg (R) - \deg (B)},}
+\]
+
+\[
+\fitformula{\text { then } Q \leftarrow d \cdot Q + S, R \leftarrow d \cdot R - S \cdot B, e \leftarrow e - 1 \text { and   go   to   step } 2.}
+\]
+
+Since the algorithm does not use any division, we assume only that K is a ring, for example one can have $K = Z$. Note also that the final multiplication by $q = d^{e}$ is needed only to get the exact power of d, and this is necessary for some applications such as the sub-resultant algorithm (see 3.3). If it is only necessary to get some constant multiple of Q and R, one can dispense with e and q entirely.

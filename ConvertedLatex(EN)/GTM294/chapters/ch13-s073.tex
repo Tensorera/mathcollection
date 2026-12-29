@@ -1,0 +1,103 @@
+% Source PDF p. 377
+
+To this end we discretize the time derivative $\dot{u}$ using the forward difference operator $D_{\Delta t}^{+}$ and arrive at the explicit Euler method:
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+D _ {\Delta t} ^ {+} U _ {i} ^ {k} = D _ {h} ^ {2} U _ {i} ^ {k}, \qquad 1 \leq i \leq M - 1, 0 \leq k \leq N,
+$}\tag{9.50a}
+\]
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+U _ {0} ^ {k} = U _ {M} ^ {k} = 0, \qquad 0 \leq k \leq N,
+$}\tag{9.50b}
+\]
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+U _ {i} ^ {0} = u _ {0, i} = u _ {0} (x _ {i}), 0 \leq i \leq M.
+$}\tag{9.50c}
+\]
+
+This system of equations for the unknowns $U_{i}^{k} \in \mathbb{R}$ can be easily solved. Firstly, (9.50a) reads
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\Delta t ^ {- 1} (U _ {i} ^ {k + 1} - U _ {i} ^ {k}) = h ^ {- 2} (U _ {i + 1} ^ {k} - 2 U _ {i} ^ {k} + U _ {i - 1} ^ {k});
+$}
+\]
+
+if we introduce the abbreviation
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\lambda := \frac {\Delta t}{h ^ {2}},
+$}
+\]
+
+then (9.50a) becomes
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+U _ {i} ^ {k + 1} = \lambda U _ {i + 1} ^ {k} + (1 - 2 \lambda) U _ {i} ^ {k} + \lambda U _ {i - 1} ^ {k} =: (E _ {\lambda} U ^ {k}) _ {i},
+$}
+\]
+
+complemented by the boundary conditions $U_{0}^{k+1} = U_{M}^{k+1} = 0$. We can now recognize the origin of the name “explicit”. Starting with the known initial condition (9.50c) we can calculate $U^{k+1} := (U_{i}^{k+1})_{0 \leq i \leq M} \in \mathbb{R}^{M+1}$ directly from $U^{k}$, that is, $U^{k+1}$ is given explicitly in terms of $U^{k}$. In order to analyze (9.50) we (re-)introduce the discrete maximum norm (in the space variables):
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\| U ^ {k} \| _ {h, \infty} := \max _ {0 \leq j \leq M} | U _ {j} ^ {k} | \quad (\text { recall   } h = \frac {1}{M}).
+$}
+\]
+
+We suppose for the meantime that
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+0 <   \lambda = \frac {\Delta t}{h ^ {2}} \leq \frac {1}{2}, \quad \text { that   is, } \Delta t \leq \frac {1}{2} h ^ {2}.
+$}\tag{9.51}
+\]
+
+Then $1 - 2\lambda \geq 0$, and it follows that
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\begin{array}{r l} & {\| E _ {\lambda} U ^ {k} \| _ {h, \infty} = \| U ^ {k + 1} \| _ {h, \infty} \leq \lambda \| U ^ {k} \| _ {h, \infty} + | 1 - 2 \lambda | \| U ^ {k} \| _ {h, \infty} + \lambda \| U ^ {k} \| _ {h, \infty}} \\ & {\qquad = \| U ^ {k} \| _ {h, \infty} \leq \dots \leq \| U ^ {0} \| _ {h, \infty} \leq \| u _ {0} \| _ {\infty}.} \end{array}
+$}
+\]
+
+% Source PDF p. 378
+
+Hence the operator $E_{\lambda}$ is bounded (i.e. stable), with $\| E_{\lambda}\| \leq 1$, in the case where $\lambda \leq \frac{1}{2}$.
+
+\textbf{Remark 9.47} It is not hard to see that the condition $\lambda \leq \frac{1}{2}$ is necessary for the stability of the operator. To show this, choose the initial condition $u_0$ so that $U_i^0 = (-1)^i \sin(i h \pi)$, $0 \leq i \leq M$. Then
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\begin{array}{l} U _ {i} ^ {1} = \lambda U _ {i + 1} ^ {0} + (1 - 2 \lambda) U _ {i} ^ {0} + \lambda U _ {i - 1} ^ {0} \\ \quad = (- 1) ^ {i} \{- \lambda \sin ((i + 1) h \pi) + (1 - 2 \lambda) \sin (i h \pi) - \lambda \sin ((i - 1) h \pi) \} \\ \quad = (- 1) ^ {i} \sin (i h \pi) \{- \lambda \cos (h \pi) + (1 - 2 \lambda) - \lambda \cos (h \pi) \} \\ \quad + (- 1) ^ {i} \{- \lambda \cos (i h \pi) \sin (h \pi) + \lambda \cos (i h \pi) \sin (h \pi) \} \\ \quad = (1 - 2 \lambda - 2 \lambda \cos (h \pi)) U _ {i} ^ {0} \end{array}
+$}
+\]
+
+and, by induction $U_{i}^{k} = (1 - 2\lambda - 2\lambda \cos(h\pi))^{k} U_{i}^{0}$. Now, for every $\lambda > \frac{1}{2}$ we can choose h so small that $|1 - 2\lambda - 2\lambda \cos(h\pi)| = 2\lambda (\cos(h\pi) + 1) - 1 > 1$, and so $U^{k}$ diverges as $k \to \infty$.
+
+\textbf{Remark 9.48} The condition (9.51) expresses the relationship between the respective step sizes in time and space. Such a condition arises in general in the context of numerical methods for time-dependent problems, not only parabolic ones (see Section 9.5 below for the wave equation, a hyperbolic problem). It is often called a Courant–Friedrichs–Lewy (CFL) condition. In the above case $\lambda$ is also called the CFL number.
+
+Analogously to the FDM for elliptic problems we define the local discretization error as follows:
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+\tau_ {i} ^ {k} := D _ {\Delta t} ^ {+} u _ {i} ^ {k} - D _ {h} ^ {2} u _ {i} ^ {k}, \qquad u _ {i} ^ {k} := u (t ^ {k}, x _ {i}).
+$}\tag{9.52}
+\]
+
+For the analysis of the error $\tau^{k}$ we will require the following seminorm for functions $v \in C^{4}([0,1])$:
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+| v | _ {C ^ {4}} := \sup _ {x \in (0, 1)} | v _ {x x x x} (x) | = \sup _ {x \in (0, 1)} \left| \frac {d ^ {4}}{d x ^ {4}} v (x) \right| = \sup _ {x \in (0, 1)} | v ^ {(4)} (x) |.
+$}\tag{9.53}
+\]
+
+We now have the following consistency estimate.

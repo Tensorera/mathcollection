@@ -1,0 +1,145 @@
+% Source PDF p. 392
+
+\noindent\textbf{Example 4.1.} Each group G has its own discrete logarithm problem. In the next section we describe a collision algorithm (XI.5.2) that takes $O(\sqrt{\#G})$ steps to solve the DLP in virtually any group G. However, this square root estimate is only an upper bound for the computational complexity of the DLP. It turns out that the DLP is significantly easier in some groups than it is in others. We mention three examples in increasing order of difficulty.
+
+(a) The Additive Group $F_{q}^{+}$. The DLP for the additive group of a finite field $F_{q}$ asks for a solution m to the linear equation xm = y for given $x, y \in F_{q}$. To solve this equation, we need only find the multiplicative inverse of x in $F_{q}$, which takes $O(\log q)$ steps using the Euclidean algorithm. Thus the DLP in $F_{q}^{+}$ is a very easy problem.
+
+(b) The Multiplicative Group $\mathbb{F}_q^*$. The DLP for the multiplicative group of a finite field $\mathbb{F}_q$ asks for a solution $m$ to the exponential equation $x^{m} = y$ for given $x, y \in \mathbb{F}_q^*$. As already noted, the DLP in any group of order $O(q)$ can be solved in $O(\sqrt{q})$ steps, but there are algorithms for the DLP in $\mathbb{F}_q^*$ that are much faster, taking fewer than $O(q^{\epsilon})$ steps for every $\epsilon > 0$. These go by the general name of index calculus methods, and they solve the DLP in $\mathbb{F}_q^*$ in
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \exp \left(c \sqrt [ 3 ]{(\log q) (\log \log q) ^ {2}}\right) \mathrm{steps},$}
+\]
+
+where c is a small absolute constant. Thus the index calculus is a subexponential algorithm. We note that it is not a coincidence that the running time of the number field sieve and the index calculus have the same form, since both rely on the distribution of smooth numbers. For further information about the index calculus, see for example $[116, \S3.8]$ or $[277, \S6.2.4]$.
+
+(c) An Elliptic Curve $E(\mathbb{F}_{q})$. The elliptic curve discrete logarithm problem, which is abbreviated ECDLP, asks for a solution m to the equation $[m]P = Q$ for given points $P, Q \in E(\mathbb{F}_{q})$. Despite extensive research since the mid-1980s, the fastest known algorithms to solve the ECDLP on general curves are collision algorithms taking $O(\sqrt{q})$ steps. Thus the best known algorithms to solve the ECDLP in $E(\mathbb{F}_{q})$ take exponential time, i.e., the running time is exponential in $\log q$. This fact is the primary attraction for using elliptic curves in cryptography.
+
+There is a key exchange system based on the DLP that is due to Diffie and Hellman and a public key cryptosystem based on the DLP that is due to ElGamal. These systems work, mutatis mutandis, for any group and are typically applied to (subgroups) of either $F_{q}^{*}$ or $E(\mathbb{F}_{q})$. In keeping with the primary subject of this book, we describe these systems in terms of elliptic curves. As already noted, the primary advantage of using elliptic curves is that at present, it is much harder to solve the ECDLP in $E(\mathbb{F}_{q})$ than it is to solve the DLP in $F_{q}^{*}$. This means that elliptic curve cryptography has key and message sizes that are 5 to 10 times smaller than those for other systems, including RSA and $F_{q}^{*}$-based DLP systems.
+
+The first algorithm that we describe allows Alice and Bob to securely exchange a piece of information whose value neither one of them knows in advance. We discuss later (XI.4.3.3) why this might be useful.
+
+% Source PDF p. 393
+
+Diffie–Hellman Key Exchange 4.2. The following procedure allows Alice and Bob to securely exchange the value of a point on an elliptic curve, although neither of them initially knows the value of the point:
+
+(1) Alice and Bob agree on a finite field $\mathbb{F}_q$, an elliptic curve $E / \mathbb{F}_q$, and a point $P \in E(\mathbb{F}_q)$.
+
+(2) Alice selects a secret integer $a$ and computes the point $A = [a]P \in E(\mathbb{F}_q)$.
+
+(3) Bob selects a secret integer $b$ and computes the point $B = [b]P \in E(\mathbb{F}_q)$.
+
+(4) Alice and Bob exchange the values of A and B over a possibly insecure communication line.
+
+(5) Alice computes $[a]B$ and Bob computes $[b]A$. They have now shared the value of the point $[ab]P$.
+
+We briefly mention a few of the many issues that must be addressed before this rough outline of Diffie–Hellman key exchange becomes a usable system.
+
+\noindent\textbf{Remark 4.3.1.} Typically, the finite field $\mathbb{F}_q$, the elliptic curve $E / \mathbb{F}_q$, and the point $P \in E(\mathbb{F}_q)$ are preselected and published by a standards body. See (XI.4.7).
+
+\noindent\textbf{Remark 4.3.2.} It is essential that the order of P be divisible by a large prime, because a Chinese remainder algorithm due to Pohlig and Hellman [205] shows that the solution time of the ECDLP depends only on the largest prime dividing the order of P. For this and other reasons, it is generally advisable to use a point P of prime order. For details of the Pohlig–Hellman algorithm, see [116, § 2.9], [277, §5.1.1], or Exercise 11.9.
+
+\noindent\textbf{Remark 4.3.3.} Diffie–Hellman key exchange allows Alice and Bob to exchange a piece of data that neither knows in advance. This may not seem very useful. However, it is useful, because they can use this “random” piece of data as the secret key for a private key cryptosystem such as the advanced encryption standard (AES).
+
+\noindent\textbf{Remark 4.3.4.} Alice and Bob's adversary Eve knows the values of $P$, $A = [a]P$, and $B = [b]P$, so if Eve can solve the ECDLP, then she can find $a$ (or $b$ ) and recover Alice and Bob's secret value. However, in principle, Eve does not need to find $a$ or $b$. What Eve needs to do is to solve the following problem:
+
+Elliptic Curve Diffie–Hellman Problem
+Given three points P, [a]P, and [b]P in  $E(\mathbb{F}_{q})$, compute the point [ab]P.
+
+At present, the only way known to solve the elliptic curve Diffie-Hellman problem is to solve the associated elliptic curve discrete logarithm problem, i.e., no one knows how to compute $[ab]P$ from P, $[a]P$, and $[b]P$ without knowing one of a or b.
+
+\noindent\textbf{Remark 4.3.5.} There is clearly no need for Alice and Bob to exchange both the $x$ and $y$ coordinates of a point, since the $x$-coordinate alone determines $y$ up to $\pm 1$. Thus given Bob's $x$ value, Alice can determine $\pm y$ by computing a square root in $\mathbb{F}_q$. (See Exercise 11.8.) It thus suffices for Bob to send the value of $x$ and one additional bit that specifies which square root to take for $y$. In cryptographic circles, the idea of sending the $x$-coordinate plus one extra bit is known as point compression.
+
+% Source PDF p. 394
+
+Diffie–Hellman key exchange allows Alice and Bob to exchange a random bit string, but a true public key cryptosystem such as RSA allows Bob to send a specific message to Alice. A public key cryptosystem based on the discrete logarithm problem in $F_{q}^{*}$ was proposed in 1985 by ElGamal [74]. Here is an elliptic curve version.
+
+ElGamal Public Key Cryptosystem 4.4. The following procedure allows Bob to securely send a message to Alice without any previous communication.
+
+(1) Alice and Bob agree on a finite field $\mathbb{F}_q$, an elliptic curve $E / \mathbb{F}_q$, and a point $P \in E(\mathbb{F}_q)$.
+
+(2) Alice selects a secret integer $a$ and computes the point $A = [a]P \in E(\mathbb{F}_q)$.
+
+(3) Alice publishes the point $A$. This is her public key. The secret multiplier $a$ is her private key.
+
+(4) Bob chooses a plaintext (i.e., a message) $M \in E(\mathbb{F}_q)$ and a random integer $k$. He computes the two points
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle B _ {1} = [ k ] P \in E (\mathbb {F} _ {q}) \quad \text { and } \quad B _ {2} = M + [ k ] A \in E (\mathbb {F} _ {q}).$}
+\]
+
+(5) Bob sends the ciphertext $(B_{1}, B_{2})$ to Alice over a potentially insecure communication line.
+
+(6) Alice uses her secret key $a$ to compute $B_2 - [a]B_1 \in E(\mathbb{F}_q)$. This value is equal to Bob's plaintext $M$.
+
+There is much to say about the ElGamal cryptosystem, but we content ourselves with a few brief remarks.
+
+\noindent\textbf{Remark 4.5.1.} It is easy to verify that Alice recovers Bob's plaintext. Thus
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle B _ {2} - [ a ] B _ {1} = (M + [ k ] A) - [ a ] [ k ] P = M + [ k ] [ a ] P - [ a ] [ k ] P = M.$}
+\]
+
+Notice how Bob's random integer $k$ disappears from the calculation.
+
+\noindent\textbf{Remark 4.5.2.} Just as with Diffie–Hellman key exchange, the field $F_{q}$, curve $E/F_{q}$, and point $P \in E(\mathbb{F}_{q})$ are typically chosen from a list published by some trusted authority; see (XI.4.7). We also note that Alice may choose her private key (step 2) and publish her public key (step 3) without knowing who is planning to send messages to her, nor when those messages will be sent.
+
+\noindent\textbf{Remark 4.5.3.} An ElGamal plaintext is a point $M \in E(\mathbb{F}_{q})$, while an ElGamal ciphertext is a pair of points $B_{1}, B_{2} \in E(\mathbb{F}_{q})$. Thus even with point compression (XI.4.3.5), Bob has to send two bits of information to Alice for every one bit in his message. We say that ElGamal has 2-to-1 message expansion. This is less efficient than the RSA cryptosystem, whose plaintexts and ciphertexts are the same size.
+
+\noindent\textbf{Remark 4.5.4.} In practice, there is no natural way to assign a message written in, say, English, to a point $M \in E(\mathbb{F}_p)$. A variant of the ElGamal system due to Menezes and Vanstone uses the coordinates of a point in $E$ as a mask for the actual message; see Exercise 11.10. We also note that if ElGamal is used in the raw state described in (XI.4.4), then it is subject to various sorts of attacks. All practical secure implementations of modern public key cryptosystems include some sort of internal message structure that allows Alice to verify that Bob's message was properly encrypted.
+
+% Source PDF p. 395
+
+An example of such a method is the Integrated Encryption Scheme (IES) due to Abdalla, Bellare, and Rogaway $[1]$. We briefly describe the elliptic curve variant of IES in Exercise 11.11.
+
+\noindent\textbf{Remark 4.5.5.} As with Diffie–Hellman key exchange, the ElGamal cryptosystem can be broken by solving the Diffie–Hellman problem (XI.4.3.4). Thus Eve knows $A = [a]P$ and $B_1 = [k]P$, so if she can solve the Diffie–Hellman problem, then she can compute $[ak]P = [k]A$. Since she also knows $B_2$, she is then able to compute $B_2 - [k]A = M$.
+
+A public key cryptosystem allows Bob and Alice to exchange information. A digital signature scheme has a different purpose. It allows Alice to use a private key to sign a digital document, e.g., a computer file, in such a way that Bob can use Alice's public key to verify the validity of the signature. There are a number of practical digital signature algorithms; see for example $[116, 169, 277]$. We describe one such algorithm that uses elliptic curves.
+
+Elliptic Curve Digital Signature Algorithm (ECDSA) 4.6. The following procedure allows Alice to sign a digital document and Bob to verify that the signature is valid:
+
+(1) Alice and Bob agree on a finite field $\mathbb{F}_p$, an elliptic curve $E / \mathbb{F}_p$, and a point $P \in E(\mathbb{F}_p)$ of (prime) order $N$.
+
+(2) Alice selects a secret integer $a$ and computes the point $A = [a]P \in E(\mathbb{F}_p)$.
+
+(3) Alice publishes the point $A$. This is her public verification key. The secret multiplier $a$ is her private signing key.
+
+(4) Alice chooses a digital document d mod N to sign. $^{6}$ She also chooses a random integer k mod N. Alice computes $[k]P$ and sets
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle s _ {1} \equiv x ([ k ] P) \pmod {N} \quad \text { and } \quad s _ {2} \equiv (d + a s _ {1}) k ^ {- 1} \pmod {N}.$}
+\]
+
+(Here $x([k]P)$ is only in $\mathbb{F}_p$, but we choose an integer representative between 0 and $p - 1$.) Alice publishes the signature $(s_1, s_2)$ for the document $d$.
+
+(5) Bob computes
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle v _ {1} \equiv d s _ {2} ^ {- 1} \pmod {N} \quad \text { and } \quad v _ {2} \equiv s _ {1} s _ {2} ^ {- 1} \pmod {N}.$}
+\]
+
+He then computes $[v_1]P + [v_2]A\in E(\mathbb{F}_p)$ and verifies that
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle x \big ([ v _ {1} ] P + [ v _ {2} ] A \big) \equiv s _ {1} \pmod {N}.$}
+\]
+
+PROOF. We need to check that if Alice follows the procedure described in step (4), then Bob's verification in step (5) works. The point that Bob computes in step (5) is
+
+% Page note
+\footnotetext[6]{In practice, Alice applies a hash function to her actual document in order to obtain an integer d mod N. This allows her to sign long documents and prevents various types of attacks. For information about hash functions and their use in cryptography, see for example [51, §§1.6.3, 24.2.5], [116, §8.1], or [169, Chapter 9].}
+
+% Source PDF p. 396
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \begin{array}{r l} [ v _ {1} ] P + [ v _ {2} ] A = [ d s _ {2} ^ {- 1} ] P + [ s _ {1} s _ {2} ^ {- 1} ] [ a ] P & \text { using   the   values   of } s _ {1}, s _ {2}, \text { and } A, \\ = \big [ s _ {2} ^ {- 1} (d + a s _ {1}) \big ] P \\ = [ k ] P & \text { using   the   value   of } s _ {2}. \end{array}$}
+\]
+
+Hence
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle x \big ([ v _ {1} ] P + [ v _ {2} ] A \big) = x \big ([ k ] P \big) \equiv s _ {1} \pmod {N}$}
+\]
+
+by definition of $s_1$.
+
+\noindent\textbf{Remark 4.7.} Before using elliptic curves to exchange keys or messages or to sign documents, Alice and Bob need to choose a finite field $\mathbb{F}_q$, an elliptic curve $E / \mathbb{F}_q$, and a point $P \in E(\mathbb{F}_q)$ having large prime order. This selection process can be time consuming, but there is no need for every Alice and every Bob to choose their own individual fields, curves, and points. The only secret personal information utilized by Alice and Bob consists of the multipliers they use to form multiples of $P$. In order to make Alice and Bob's life easier, the United States National Institute of Standards and Technology (NIST) published a list [191] of fifteen fields, curves, and points for Alice and Bob to use. For each of five different security levels, NIST gives one curve $E / \mathbb{F}_p$ with $p$ a large prime, one curve $E / \mathbb{F}_{2^k}$, and one Koblitz curve $E / \mathbb{F}_2$ as in (XI.1.5) with a point $P \in E(\mathbb{F}_{2^k})$.

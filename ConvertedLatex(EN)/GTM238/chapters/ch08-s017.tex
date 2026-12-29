@@ -1,0 +1,129 @@
+% Source PDF p. 160
+
+Lemma 4.2 implies then $g(n) = 1$, and we are through.
+
+Proof of A. Let $h(n) = \gcd(g(n), d(n-1))$. Then we have $h(n) \mid g(n)$, hence $h(n+1) \mid g(n+1) \mid d(n+j+1)$ and $h(n+1) \mid d(n)$. Thus $h(n) = 1$ by (5). Looking at equation (6), we infer from $g(n) \mid d(n)$ that $g(n) \mid q(n+1)$ holds (since $g(n)$ is relatively prime to $d(n-1)$ and $c(n)$), and therefore $g(n-1) \mid q(n)$.
+
+Proof of B. Let $k(n) = \gcd(g(n - j - 1), d(n))$. Then we have $k(n + j + 1) \mid g(n) \mid d(n)$ and also $k(n + j + 1) \mid d(n + j + 1)$, and so $k(n) = 1$ by (5). Furthermore, $g(n) \mid d(n + j)$ implies $g(n - j - 1) \mid d(n - 1)$. Looking again at equation (6), this gives $g(n - j - 1) \mid r(n)c(n - 1)d(n)$. Since $g(n - j - 1)$ and $d(n)$ are relatively prime, we have $g(n - j - 1) \mid r(n)c(n - 1)$. Since $g(n - j - 1) \mid d(n - 1)$, and $d(n - 1), c(n - 1)$ are relatively prime, we have, in fact, $g(n - j - 1) \mid r(n)$ or $g(n - 1) \mid r(n + j)$. This proves B, and thus the lemma. $\square$
+
+Now we are all set for the algorithm of Gosper.
+
+Input. A closed form $(a(n))$.
+
+(I) Set $\frac{a(n)}{a(n - 1)} = \frac{p(n)}{p(n - 1)}\frac{q(n)}{r(n)}, p(n)$ of maximal degree.
+
+(II) Write $f(n) = \sum_{i=0}^{L} f_i n^i$ in indeterminates $f_i$, and solve the equation
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle q (n + 1) f (n) - r (n) f (n - 1) = p (n).$}
+\]
+
+If no solution exists, then $(S(n))$ is not a closed form.
+
+(III) Otherwise,
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle S (n + 1) = \frac {a (n) q (n + 1)}{p (n)} f (n)$}
+\]
+
+is the desired indefinite sum with $a(n) = S(n + 1) - S(n)$. For the definite sum we thus obtain
+
+% Source PDF p. 161
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \sum_ {i = 0} ^ {n} a (i) = S (n + 1) - S (1) + a (0)$}
+\]
+
+or
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \sum_ {i = r} ^ {n} a (i) = S (n + 1) - S (r + 1) + a (r)$}
+\]
+
+for some starting index r.
+
+Two remarks are in order:
+
+1. In the proof of Lemma 4.4 we need that $q(n)$ and $r(n + j)$ are relatively prime for all $j \geq 0$. One way to check this is to use resultants, known from linear algebra.
+
+2. How large is the degree $L$ of $f(n)$? Equation (3) implies $L = \deg p(n) - \max(\deg q(n), \deg r(n))$, except when the highest coefficients of $q(n + 1)$ and $r(n)$ cancel. Then a larger $L$ may exist. Now it's time for examples.
+
+\textbf{Example.} $a(n) = (n^{2} + n - 1)(n - 1)!, n \geq 1$.
+
+(I) $\frac{a(n)}{a(n - 1)} = \frac{n^2 + n - 1}{(n - 1)^2 + (n - 1) - 1} \cdot \frac{n - 1}{1}, q(n) = n - 1, r(n) = 1.$
+
+(II) $nf(n) - f(n - 1) = n^{2} + n - 1$; hence $\deg f(n) = 1$, $f(n) = f_{0} + f_{1}n$. Comparing coefficients gives the system of equations
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \begin{array}{l} n ^ {0}: - f _ {0} + f _ {1} = - 1, \\ n ^ {1}: \quad f _ {0} - f _ {1} = \quad 1, \\ n ^ {2}: \qquad f _ {1} = \quad 1, \end{array}$}
+\]
+
+with solution $f_0 = 2$, $f_1 = 1$.
+
+(III) $S(n + 1) = (n - 1)!n(n + 2) = (n + 2)n!$, and hence
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \sum_ {i = 1} ^ {n} a (i) = (n + 2) n! - 2.$}
+\]
+
+\textbf{Example.} Is the sum $\sum_{i=0}^{n} i!$ a closed form? Here we have $a(n) = n!$, and thus
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \frac {a (n)}{a (n - 1)} = n,$}
+\]
+
+$p(n) = 1, q(n) = n, r(n) = 1$. The functional equation is
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle (n + 1) f (n) - f (n - 1) = 1,$}
+\]
+
+% Source PDF p. 162
+
+and this clearly has no solution. Hence $(S(n))$ is not a closed form.
+
+\textbf{Example.} Let us now look at the partial sums of binomial coefficients. We have already raised the question in Section 1.2 whether the following partial sums are closed forms:
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \sum_ {i = 0} ^ {n} (- 1) ^ {i} \binom {m} {i} \text {   and   } \sum_ {i = 0} ^ {n} \binom {m} {i}, m \geq 0.$}
+\]
+
+In the first case we find for $a(n) = (-1)^n \binom{m}{n}$
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle {\frac {a (n)}{a (n - 1)}} = - {\frac {m - n + 1}{n}} = {\frac {n - m - 1}{n}},$}
+\]
+
+$p(n) = 1$, $q(n) = n - m - 1$, $r(n) = n$. Note that $n - m - 1$ and $n + j$ are relatively prime for all $j \geq 0$. The equation is
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle (n - m) f (n) - n f (n - 1) = 1.$}
+\]
+
+Here we encounter the special case that the highest coefficients of $q(n+1)=n-m$ and $r(n)=n$ cancel. Setting $f(n)=f_{0}$, we obtain as solution $f_{0}=-\frac{1}{m}$, and thus
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle S (n + 1) = (- 1) ^ {n} \binom {m} {n} (n - m) \left(- \frac {1}{m}\right) = (- 1) ^ {n} \binom {m - 1} {n},$}
+\]
+
+and with $S(1) = a(0) = 1$,
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \sum_ {i = 0} ^ {n} (- 1) ^ {i} \binom {m} {i} = (- 1) ^ {n} \binom {m - 1} {n}.$}
+\]
+
+In the second case, $a(n) = \binom{m}{n}$,
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle {\frac {a (n)}{a (n - 1)}} = {\frac {m - n + 1}{n}},$}
+\]
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle p (n) = 1, q (n) = m - n + 1, r (n) = n,$}
+\]
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle (m - n) f (n) - n f (n - 1) = 1.$}
+\]
+
+Since the highest coefficients of $q(n+1)$ and $r(n)$ do not cancel out, there is no solution, and $(S(n))$ is not a closed form.

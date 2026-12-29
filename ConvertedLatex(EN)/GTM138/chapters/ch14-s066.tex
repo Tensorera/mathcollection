@@ -1,0 +1,41 @@
+% Source PDF p. 368
+
+\subsection*{6.5.2 Computing the Relation Matrix}
+
+As in the quadratic case we choose a suitable integer L such that non-inert prime ideals of norm less than or equal to L generate the class group. The GRH implies that we can take $L = 12 \ln^{2} |D|$ where D is the discriminant of K (see [Bach]). This is only twice the special value used for quadratic fields. However, if we allow ourselves to be not completely rigorous, we could choose a lower value.
+
+To obtain relations, we will compute random products $I$ of powers of prime ideals. Let $J = I / \alpha$ be an LLL-reduced ideal along a certain direction $v$, obtained using Algorithm 6.5.5. If $J$ factors on a given factor base, as in the quadratic case we will obtain a relation of the type $\prod_{i} \mathfrak{p}_{i}^{x_{i}} = \alpha \mathbb{Z}_{K}$. This relation will be stored in two parts. The non-Archimedean information $(x_{i})$ will be stored as a column of an integral relation matrix $M$. The Archimedean information $\alpha$ will be stored as an $r_1 + r_2$-component column vector, by using the complex logarithmic embedding $L_{C}(\alpha) - \frac{\ln(\mathcal{N}(\alpha))}{n} V$ defined in Section 5.8.4.
+
+% Source PDF p. 369
+
+Note that, by definition, the sum of the $r_{1} + r_{2}$ components of this vector is an integral multiple of $2i\pi$.
+
+We now give the algorithm which computes the factor bases and the relation matrix.
+
+\par\medskip\noindent\textbf{Algorithm 6.5.6} (Computation of the Relation Matrix). Given a number field K as above, this algorithm computes integers k and $k_{2}$ with $k_{2} > k$, a $k \times k_{2}$ integral relation matrix M, a $(r_{1} + r_{2}) \times k_{2}$ complex logarithm matrix $M_{C}$ and an Euler product z. These objects will be needed in the class group and unit Algorithm 6.5.9 below. We set $r_{u} \leftarrow r_{1} + r_{2}$ (this is equal to the unit rank plus one). We choose at will a positive real number $B_{1}$ and we set $B_{2} \leftarrow 12$.
+
+\par\noindent\textbf{1. [Compute integral basis and limits]} Using Algorithm 6.1.8 compute the field discriminant $D = D(K)$ and an integral basis $\omega_1 = 1, \ldots, \omega_n$. Set $L_1 \leftarrow B_1 \ln^2 |D|$, $L_2 \leftarrow B_2 \ln^2 |D|$ and $L_s \leftarrow (4/\pi)^{r_2} n! / n^n \sqrt{|D|}$.
+
+\par\noindent\textbf{2. [Compute small factor base]} Set $u \leftarrow 1$, $S \leftarrow \emptyset$ and for each prime $p$ such that $p \nmid D$ (i.e. $p$ unramified) do the following until $u > L_s$. Let $p\mathbb{Z}_K = \prod_{1 \leq i \leq g} \mathfrak{p}_i^{e_i}$ be the prime ideal decomposition of $p\mathbb{Z}_K$ obtained using Algorithm 6.2.9. For each $i \leq g - 1$ such that $\mathcal{N}(\mathfrak{p}_i) \leq L_2$, set $S \leftarrow S \cup \{\mathfrak{p}_i\}$ and $u \leftarrow u\mathcal{N}(\mathfrak{p}_i)$. Then $S$ will be a set of prime ideals which we call the small factor base. Let $s$ be its cardinality.
+
+\par\noindent\textbf{3. [Compute and store powers]} For each $p \in S$ and each integer e such that $0 \leq e \leq 20$, compute and store an LLL-reduced ideal equivalent to $p^{e}$, where the reduction is done using Algorithm 6.5.5 with the zero vector. Note that the Archimedean information must also be stored, using the function $L_{C}$ as explained above.
+
+\par\noindent\textbf{4. [Compute factor bases and Euler product]} For all primes $p \leq L_{2}$ compute the prime ideal decomposition of $pZ_{K}$ using Algorithm 6.2.9, and let the large factor base LFB be the list of all non-inert prime ideals of norm less than or equal to $L_{2}$ (where if necessary we also add the elements of S), and let the factor base FB be the subset of LFB containing only those primes of norm less than or equal to $L_{1}$ as well as the elements of S. Set k equal to the cardinality of FB, and set $k_{2} \leftarrow k + r_{u} + 10$. Finally, using the prime ideal decompositions, compute the Euler product
+
+\[
+\fitformula{z \leftarrow \prod_ {p \leq L _ {2}} \frac {1 - 1 / p}{\prod_ {\mathfrak {p} | p} (1 - 1 / \mathcal {N} (\mathfrak {p}))}.}
+\]
+
+\par\noindent\textbf{5. [Store trivial relations]} Set $m \leftarrow 0$. For each $p \leq L_1$ such that all the prime ideals above $\mathfrak{p}$ are in FB, set $m \leftarrow m + 1$ and store the relation $p\mathbb{Z}_K = \prod_{1 \leq i \leq g} \mathfrak{p}_i^{e_i}$ found in step 5 as the $m$-th column of the matrices $M$ and $M_C$ as explained above.
+
+\par\noindent\textbf{6. [Generate random power products]} Call $S_{i}$ the elements of the small factor base $S$. Let $q$ be the ideal number $m + 1 \mod k$ in $FB$. Choose random nonnegative integers $v_{i} \leq 20$ for $i \leq s + r_{u}$, set $v_{i + r_2} \leftarrow v_i$ for $s < i \leq s + r_u$, compute the ideal $I \leftarrow q \prod_{1 \leq i \leq s} S_i^{v_i}$ and let $J = I/\alpha$ be the ideal obtained by LLL-reducing I along the direction determined by the $v_i$ for $s < i \leq s + n$ using Algorithm 6.5.5. Note that the $S_i^{v_i}$ have been precomputed in step 4.
+
+% Source PDF p. 370
+
+\par\noindent\textbf{7. [Relation found?]} Using Algorithm 4.8.17, try to factor $\alpha$ (or equivalently the ideal $J$) on the factor base FB. If it factors, set $m \leftarrow m + 1$ and store the relation $IJ^{-1} = \alpha \mathbb{Z}_K$ as the $m$-th column of the matrices $M$ and $M_C$ as explained above.
+
+\par\noindent\textbf{8. [Enough relations?]} If $m \leq k_{2}$ go to step 6.
+
+\par\noindent\textbf{9. [Be honest]} For all prime ideals q in the large factor base LFB and not belonging to FB, do as follows. Choose randomly integers $v_{i}$ as in step 6, compute $I \leftarrow q \prod_{1 \leq i \leq s} S_{i}^{v_{i}}$ and let $J = I/\alpha$ be the ideal obtained by LLL-reducing I along the direction determined by the $v_{i}$ for $s \leq s + n$. If all the prime ideals dividing J belong to FB or have been already checked in this test, then q is OK, otherwise choose other random integers $v_{i}$ until q passes this test.
+
+\par\noindent\textbf{10. [Eliminate spurious factors]} For each ramified prime ideal q which belongs to the factor base FB, check whether the GCD of the coefficients occurring in the matrix M in the row corresponding to q is equal to 1 (this is always true if q is unramified). If not, as in step 10, choose random $v_{i}$, compute $I \leftarrow q \prod_{1 \leq i \leq s} S_{i}^{v_{i}}$, LLL-reduce along the $v_{i}$ for i > s and see if the resulting ideal factors on FB. If it does, add the relation to the matrices M and MC, set $k_{2} \leftarrow k_{2} + 1$, and continue doing this until the GCD of the coefficients occurring in the row corresponding to q is equal to 1.

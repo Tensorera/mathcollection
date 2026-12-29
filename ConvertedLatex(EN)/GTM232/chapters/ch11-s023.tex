@@ -1,0 +1,55 @@
+% Source PDF p. 256
+
+\textbf{Theorem 12.11.} C(find gcd(a, b)) = O((log a) $^{3}$ ).
+
+PROOF. Each step involves a simple division of integers that are less than $a$, so each step has complexity $\mathrm{O}\left((\log a)^2\right)$. We need to estimate how many steps are taken before the algorithm terminates. Since the remainders $r_i$ are nonnegative integers, the number of steps can be bounded if we know that the remainders $r_{i}$ are decreasing rapidly. We claim that
+
+% Source PDF p. 257
+
+\[
+r _ {i + 2} \leqslant \frac {1}{2} r _ {i} \text { for } i = 1, 2, \dots .\tag{12.2}
+\]
+
+There are two ways to see this. The claim follows by noticing that every two steps, the bit length of the remainders must go down by at least 1. This becomes clear with an explicit approach to long division; if after one step the bit length has not gone down, then the next step involves dividing two binary integers of the same bit length, and hence the quotient is 1 and the remainder must be shortened.
+
+To prove this in a more rigorous manner, consider the following possibilities for a fixed i. If
+
+\[
+r _ {i + 1} \leqslant \frac {1}{2} r _ {i},\tag{12.3}
+\]
+
+then $r_{i + 2} < r_{i + 1} \leqslant \frac{1}{2} r_i$, as required. If the inequality (12.3) does not hold, then
+
+\[
+r _ {i + 1} > \frac {1}{2} r _ {i}.\tag{12.4}
+\]
+
+Now
+
+\[
+r _ {i} = r _ {i + 1} q _ {i + 2} + r _ {i + 2},
+\]
+
+so if $q_{i+2} \geqslant 2$ then $r_{i} \geqslant 2r_{i+1} + r_{i+2} \geqslant 2r_{i+1}$, which contradicts the inequality (12.4). It follows that $q_{i+2} = 1$ (as we predicted), so
+
+\[
+r _ {i + 2} = r _ {i} - r _ {i + 1} <   r _ {i} - \frac {1}{2} r _ {i} = \frac {1}{2} r _ {i},
+\]
+
+proving the inequality (12.2).
+
+The inequality (12.2) gives the following rapid decay in the size of the remainders:
+
+\[
+\begin{array}{c} r _ {3} <   \frac {1}{2} r _ {1}, \\ r _ {5} <   \frac {1}{2} r _ {3} <   \frac {1}{4} r _ {1}, \\ \vdots \\ r _ {2 n + 1} <   \frac {1}{2 ^ {n}} r _ {1}. \end{array}
+\]
+
+It follows that
+
+\[
+n > \frac {\log a}{\log 2} \implies \frac {1}{2 ^ {n}} r _ {1} <   \frac {1}{2 ^ {n}} a <   1 \implies r _ {2 n + 1} = 0,
+\]
+
+so the number of steps is $n = \mathrm{O}(\log a)$.
+
+Thus, the total time taken to complete the algorithm is $\mathrm{O}\big((\log a)^{3}\big)$. \ensuremath{\square}

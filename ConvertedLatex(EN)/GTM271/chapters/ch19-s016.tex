@@ -1,0 +1,37 @@
+% Source PDF p. 374
+
+\textbf{Lemma 9.11.} Let $A \in \mathbb{Q}^{m \times n}$, $b \in \mathbb{Q}^m$, $\alpha \in \mathbb{Z}^n$, $\beta \in \mathbb{Z}$ be such that the entries of $\alpha$ are relatively prime. There exists a matrix $D \in \mathbb{Z}^{n \times (n-1)}$ and a vector $b' \in \mathbb{Q}^m$ such that the system $Ax \leq b$, $\alpha x = \beta$ has an integral solution if and only if the system $ADy \leq b'$ has an integral solution.
+
+% Source PDF p. 375
+
+\emph{Proof.} Since all entries of $\alpha$ are relatively prime, by Corollary 1.9, $\alpha x = \beta$ has an integral solution $\bar{x}$, and there exists a unimodular matrix U such that $\alpha U = e^{1}$, where $e^{1}$ denotes the first unit vector in $R^{n}$. If we define D as the $n \times (n - 1)$ matrix formed by the last n - 1 columns of U, we have that $\{x \in Z^{n} : \alpha x = \beta\} = \{\bar{x} + Dy : y \in Z^{n-1}\}$. Therefore, if we let $b' = b - A\bar{x}$, we have
+
+\[
+\{x \in \mathbb {Z} ^ {n}: A x \leq b, \alpha x = \beta \} = \{\bar {x} + D y: A D y \leq b ^ {\prime}, y \in \mathbb {Z} ^ {n - 1} \}.\tag{9.9}
+\]
+
+In particular $Ax \leq b$, $\alpha x = \beta$ has an integral solution if and only if $ADy \leq b'$ has an integral solution.
+
+Note that the matrix $D$ and vector $b'$ in the statement of Lemma 9.11 can be computed in polynomial time by Remark 1.13. It thus follows from the above discussion that one can reduce to the case where $P$ is full-dimensional. We are now ready to formally present Lenstra's algorithm.
+
+Lenstra's Algorithm
+
+Input: A matrix $A \in \mathbb{Q}^{m \times n}$ and a vector $b \in \mathbb{Q}^m$ such that $P := \{x \in \mathbb{R}^n : Ax \leq b\}$ is a full-dimensional polytope.
+
+Output: “Yes” if P contains an integral point, “No” otherwise.
+
+Apply the algorithm of Theorem 9.10.
+
+If the outcome is an integral point in P, then output “Yes.”
+
+If the outcome is a vector $d \in \mathbb{Z}^n$ such that $w_{d}(P) \leq n(n + 1)2^{(n(n - 1) / 4)}$, do the following;
+
+If $\lceil \min_{x\in P}d^T x\rceil >\lfloor \max_{x\in P}d^T x\rfloor$, output "No."
+
+Else, for $k = \lceil \min_{x\in P}d^{T}x\rceil ,\ldots ,\lfloor \max_{x\in P}d^{T}x\rfloor$,
+
+Compute a matrix $D \in \mathbb{Z}^{n \times (n-1)}$ and a vector $b' \in Q^{m}$ such that the system $Ax \leq b$, $d^{T}x = k$ has an integral solution if and only if the system $ADy \leq b'$ has an integral solution.
+
+Apply Lenstra's algorithm recursively to the system $ADy \leq b'$.
+
+Lenstra $[256]$ observed that the above algorithm can be modified to solve mixed integer linear programming problems with a fixed number of integer variables (and arbitrarily many continuous variables) in polynomial time.

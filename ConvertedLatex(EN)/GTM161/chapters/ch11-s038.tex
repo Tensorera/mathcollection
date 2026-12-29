@@ -1,0 +1,221 @@
+% Source PDF p. 366
+
+Polynomials lend themselves to computation perhaps more than any other object of analysis. Algorithms that involve special functions, differential equations, series, and the like usually must reduce at some point to a finite polynomial or rational approximation or truncation. This often allows analytic problems to be reduced to algebraic ones. This appendix will present, as a series of exercises, some of the principal algorithmic concerns. The reader is encouraged to experiment with the algorithms. With current technology this is most comfortably done in any of the large symbolic manipulation packages available. Code, actual or schematic, is not presented. Indeed, methods rather than algorithms are presented. Current “practical” best methods date quickly in this rapidly evolving area. It is also the authors’ belief that today’s theoretical curiosities may be vital for tomorrow’s algorithms as larger instances are calculated on faster machines. Historically we have already seen this happen repeatedly with algorithms such as the fast Fourier transform algorithm.
+
+% Source PDF p. 367
+
+One of the most interesting lessons to be learned from the last few decades of revitalized interest in computational mathematics is that many of the most familiar mathematical algorithms, such as how to multiply large numbers, were very poorly understood, and indeed, still are incompletely analyzed. Very many of the familiar processes of mathematics, such as multiplication of large numbers or computation of determinants, can be computed far more expeditiously than allowed by the usual “school” algorithms. See, for example, Aho, Hopcroft, and Ullman $[74]$; Bini and Pan $[92]$; Borodin and Munro $[75]$; Borwein and Borwein $[87]$; Brent $[74]$; Knuth $[81]$; Pan $[92]$; Smale $[85]$; and Wilf $[86]$ for the complexity side of the following exercises.\footnotemark
+
+\begin{exercise}
+
+\textbf{E.1} Complexity and Recursion. We are concerned with measuring the size of an algorithm given an input of a certain length. Unfortunately, there are many different ways of measuring this. (One could, for example, use the length of the tapes of some well-defined instantiation of a Turing machine.) We will settle for less. The measure of input size will usually be chosen to be a natural one, so for polynomials of degree n, the measure will often be n. The complexity measure then depends a bit on the problem. For example, it might count the number of additions of coefficients (we do not distinguish subtraction from addition) and multiplications of coefficients required to evaluate the polynomial at a point. (So, for example, by Horner's rule $O(n)$ operations suffice.) Care is already required to count naturally. Note that we have not specified the size of the coefficients (this may or may not be reasonable) and so we could cheat on addition of coefficients by doing two additions as one addition of twice the length. (Since $a + b$ and $c + d$ can be decoded from $(10^{m}a + c) + (10^{m}b + d)$, where m is larger than the number of digits in any of a, b, c, or d.) It is more reasonable in this context to fix a precision (or to think of working to infinite precision or over some polynomial ring). Our cases are fairly simple, and the measures should be clear in context.
+
+We adopt the following notations:
+
+\[
+\fitformula{1}{f (n) = O (g (n)) \quad \text { means } \quad \limsup _ {n \to \infty} \frac {f (n)}{g (n)} <   \infty}
+\]
+
+and
+
+\[
+\fitformula{1}{f (n) = \varOmega (g (n)) \quad \text { means } \quad \limsup _ {n \to \infty} \frac {g (n)}{f (n)} <   \infty  .}
+\]
+
+\footnotetext{Parts of these exercises are reprinted from Borwein and Borwein [87], with permission from Wiley.}
+
+% Source PDF p. 368
+
+So the first measure gives an upper bound, while the second gives a lower bound.
+
+Many algorithms are analyzed recursively. For example, addition of two polynomials of degree at most 2n reduces to two additions of polynomials of degree at most n, plus perhaps an “overhead” for reassembling the pieces. In other words, for the complexity of addition, we have
+
+\[
+\fitformula{1}{A (2 n) \leq 2 A (n) + c,}
+\]
+
+from which one can deduce that
+
+\[
+\fitformula{1}{A (n) = O (n).}
+\]
+
+This general recursive strategy of breaking a problem in half is often called “divide and conquer.”
+
+We introduce the following functions. Here n is the maximum degree of the polynomials p and q. Additions, multiplications, and so on are performed in the underlying field of coefficients (in our case C or R) and are all performed to some predetermined fixed precision (possibly infinite).
+
+$A(n) := \text{the maximum number of } \pm, \times, \div, \text{ to compute } p \pm q;$
+
+$M(n):=\text{the maximum number of}\pm,\times,\div,\text{to compute}pq;$
+
+$e(n):=\text{the maximum number of}\pm,\times,\div,\text{to evaluate}$
+
+$p(\alpha)$ for an arbitrary fixed $\alpha \in \mathbb{C}$;
+
+$E(n):=\text{the maximum number of}\pm,\times,\div,\text{to evaluate}$
+
+\[
+\fitformula{1}{p \left(\alpha_ {1}\right), \dots , p \left(\alpha_ {n}\right) \text {   for   arbitrary   fixed   } \alpha_ {1}, \dots , \alpha_ {n} \in \mathbb {C}.}
+\]
+
+These are the complexity functions for polynomial addition, polynomial multiplication, polynomial evaluation at a single point, and polynomial evaluation at n points, respectively. The input for the computation is the coefficients (and the evaluation points for $e(n)$ and $E(n)$). So the input may be considered to be in $C^{n+1}$ (or more generally an $(n+1)$-dimensional vector space over an infinite field). In the first two cases the output is the sequence of coefficients. In the last two cases, respectively, the output is the evaluation and the sequence of evaluations.
+
+\textbf{a]} Show that usual algorithms give
+
+\[
+\fitformula{1}{\begin{array}{r l} & A (n) \leq 2 n + 2 = O (n), \\ & M (n) = O (n ^ {2}), \\ & e (n) = O (n) \quad \text {(Horner's rule)}, \\ & E (n) = O (n ^ {2}). \end{array}}
+\]
+
+E.2 and E.3 of this appendix provide better upper bounds for the last three functions above.
+
+% Source PDF p. 369
+
+\textbf{b]} Show that
+
+\[
+\fitformula{1}{\begin{array}{r} A (n) \geq n + 1, \\ M (n) \geq n + 1, \\ e (n) \geq n + 1, \\ E (n) \geq n + 1. \end{array}}
+\]
+
+\textit{Hint:} In all cases this is a uniqueness argument. At least one operation must be performed for each coefficient, otherwise the algorithm will not distinguish various different sequences of input. \(\square\)
+
+\textbf{c]} Some Recursive Bounds. Let $a, b > 0$ and $c, d > 1$. Suppose that $f$ is monotone on $(0, \infty)$.
+
+If $f(n) \leq af(n / c) + bn$, then
+
+\[
+\fitformula{1}{\begin{array}{l l} f (n) = O (n) & \text {if a <   c ,} \\ f (n) = O (n \log n) & \text {if a = c ,} \\ f (n) = O (n ^ {\log_ {c} a}) & \text {if a > c .} \end{array}}
+\]
+
+\[
+\fitformula{1}{\begin{array}{c} \text {If} f (n) \leq d f (n / d) + b n (\log n) ^ {c - 1}, \text {then} \\ f (n) = O (n (\log n) ^ {c}). \end{array}}
+\]
+
+\textit{Hint:} Analyze the equality case. Then establish the general principle that the equality solution is the maximal solution. \(\square\)
+
+\end{exercise}
+
+\begin{exercise}
+
+\textbf{E.2} The (Finite) Fast Fourier Transform (FFT). This is undoubtedly one of the most widely used algorithms. It has, in its various forms, tremendous practical and theoretical applications.
+
+Let w be a primitive $(n+1)$ th root of unity in either C or a finite field $F_{m}$, that is, $w^{n+1}=1$ and $w^{k}\neq1$ for $k=1,2,\ldots,n$. In the complex case we may take $w:=e^{2\pi i/(n+1)}$. Consider the following two problems.
+
+Interpolation Problem. Given $n+1$ numbers, $\alpha_{0},\alpha_{1},\ldots,\alpha_{n}$, find the coefficients of the unique polynomial
+
+\[
+\fitformula{1}{p (z) := a _ {0} + a _ {1} z + \dots + a _ {n} z ^ {n}}
+\]
+
+of degree $n$ that satisfies
+
+\[
+\fitformula{1}{p (w ^ {k}) = \alpha_ {k}, \qquad k = 0, 1, \dots , n.}
+\]
+
+Evaluation Problem. Given the coefficients of a polynomial $p_{n}$ of degree at most n, calculate the $n + 1$ values
+
+\[
+\fitformula{1}{p (w ^ {k}), \qquad k = 0, 1, \ldots , n.}
+\]
+
+% Source PDF p. 370
+
+These are the two directions of the (finite) Fourier transform. The classical approaches to either part of the Fourier transform problem have complexity at least $cn^{2}$. This is the complexity, for example, of evaluating $p_{n}$ at $n+1$ points using Horner's rule. Both directions can, however, be solved with complexity $O(n \log n)$.
+
+\textbf{a]} If $n + 1 = 2^{m}$, then both the interpolation and the evaluation problem have complexity $O(n \log n)$. (Here we are counting the number of additions and multiplications in the underlying coefficient field, which for most of our purposes is C.)
+
+\textit{Outline.} We treat the evaluation first. Suppose
+
+\[
+\fitformula{1}{p (x) := a _ {0} + a _ {1} x + \dots + a _ {n} x ^ {n}.}
+\]
+
+Let
+
+\[
+\fitformula{1}{q (x ^ {2}) := a _ {0} + a _ {2} x ^ {2} + a _ {4} x ^ {4} + \dots + a _ {n - 1} x ^ {n - 1}}
+\]
+
+and
+
+\[
+\fitformula{1}{x r \left(x ^ {2}\right) := x \left(a _ {1} + a _ {3} x ^ {2} + \dots + a _ {n} x ^ {n - 1}\right).}
+\]
+
+Then, with $y := x^{2}$,
+
+\[
+\fitformula{1}{p (x) = x r (y) + q (y),}
+\]
+
+where r and q are both polynomials of degree at most $2^{m-1}-1$. The observation that makes the proof work is that for w an $(n+1)$ th root of unity,
+
+\[
+\fitformula{1}{\left(w ^ {k}\right) ^ {2} = \left(w ^ {(n + 1) / 2 + k}\right) ^ {2}.}
+\]
+
+Hence, evaluating $p(x)$ at the $n+1$ roots of unity reduces to evaluating r and q each at the $\frac{1}{2}(n+1)$ points $(w^{2})^{1}, (w^{2})^{2}, \ldots, (w^{2})^{(n+1)/2}$ and amalgamating the results. Observe that $w^{2}$ is a primitive $(2^{m-1})$ th root of unity, so we can iterate this process. Let $F(2^{m})$ be the number of additions and multiplications required to evaluate a polynomial of degree at most $2^{m}-1$ at the $2^{m}$ points $w^{k}, k=1,2,\ldots,2^{m}$, where w is a primitive $(2^{m})$ th root of unity. Then
+
+\[
+\fitformula{1}{F (1) = 1 \qquad \text {and} \qquad F (2 ^ {m}) = 2 F (2 ^ {m - 1}) + 2 \cdot 2 ^ {m}, \qquad m = 1, 2, \ldots .}
+\]
+
+The second term comes from the single addition and multiplication required to calculate each $p(w^k)$ from $r(w^{2k})$ and $q(w^{2k})$. This recursion solves as
+
+\[
+\fitformula{1}{F (2 ^ {m}) = 2 ^ {m + 1} m,}
+\]
+
+and the bound for the evaluation problem is established.
+
+The interpolation problem is equivalent to evaluation. This can be seen as follows. Let w be a primitive $(n+1)$ th root of unity, and let
+
+% Source PDF p. 371
+
+\[
+\fitformula{1}{W := \left( \begin{array}{c c c c c} 1 & 1 & 1 & \ldots & 1 \\ 1 & w & w ^ {2} & \ldots & w ^ {n} \\ 1 & w ^ {2} & w ^ {4} & \ldots & w ^ {2 n} \\ \vdots & \vdots & \vdots & \ddots & \vdots \\ 1 & w ^ {n} & w ^ {2 n} & \ldots & w ^ {n ^ {2}} \end{array} \right).}
+\]
+
+Then
+
+\[
+\fitformula{1}{W ^ {- 1} = \frac {1}{n + 1} \left( \begin{array}{c c c c c} 1 & 1 & 1 & \ldots & 1 \\ 1 & w ^ {- 1} & w ^ {- 2} & \ldots & w ^ {- n} \\ 1 & w ^ {- 2} & w ^ {- 4} & \ldots & w ^ {- 2 n} \\ \vdots & \vdots & \vdots & \ddots & \vdots \\ 1 & w ^ {- n} & w ^ {- 2 n} & \ldots & w ^ {- n ^ {2}} \end{array} \right)}
+\]
+
+and $w^{-1}$ is also a primitive $(n + 1)$ th root of unity. The interpolation problem can be formulated as follows. Find $(a_0, \ldots, a_n)$ so that
+
+\[
+\fitformula{1}{W (a _ {0}, a _ {1}, \dots , a _ {n}) = (\alpha_ {0}, \alpha_ {1}, \dots , \alpha_ {n}).}
+\]
+
+However, this can be solved by
+
+\[
+\fitformula{1}{W ^ {- 1} (\alpha_ {0}, \alpha_ {1}, \ldots , \alpha_ {n}) = (a _ {0}, a _ {1}, \ldots , a _ {n}),}
+\]
+
+which is exactly the evaluation problem.
+
+See Borodin and Munro [75] and Borwein and Borwein [87]. Versions of FFT exist in a plethora of shapes and sizes. We have just exposed the tip of the iceberg.
+
+As an application we construct a fast polynomial multiplication.
+
+\textbf{b]} Fast Polynomial Multiplication. Suppose the polynomials p, q of degree at most n-1 are given. Compute the coefficients of the product pq as follows: b1] Use an FFT to evaluate p and q at the primitive $(2n)$ th roots of unity $w^{1}, w^{2}, \ldots, w^{2n}$.
+
+b2] Form
+
+\[
+\fitformula{1}{p (w ^ {k}) q (w ^ {k}), \qquad k = 1, 2, \ldots , 2 n.}
+\]
+
+b3] Find the coefficients of the product pq by solving the interpolation problem once again by using the FFT. Show that this algorithm requires
+
+\[
+\fitformula{1}{O (n \log n)}
+\]
+
+additions, multiplications, and divisions (of complex numbers) and therefore $M(n) = O(n \log n)$.
+
+This is the best-known upper bound on the serial complexity of polynomial multiplication. The only known lower bound is the trivial one $O(n)$. In parallel (on a PRAM) polynomial multiplication can be done in $O(\log n)$ time on $O(N)$ processors; see Pan [92]. The same bounds apply for the FFT in a].
+
+\end{exercise}

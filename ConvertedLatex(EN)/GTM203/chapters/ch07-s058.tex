@@ -1,0 +1,165 @@
+% Source PDF p. 137
+
+\medskip\noindent\textbf{Theorem 3.10.2}\quad  (Hook Formula [FRT 54]) If $\lambda \vdash n$, then
+
+\[
+f ^ {\lambda} = \frac {n !}{\prod_ {(i , j) \in \lambda} h _ {i , j}}.
+\]
+
+Before proving this theorem, let us pause for an example and an anecdote. Suppose we wish to calculate the number of standard Young tableaux of shape $\lambda = (2, 2, 1) \vdash 5$. The hooklengths are given in the array
+
+\[
+\begin{array}{c c} \hline 4 & 2 \\ \hline 3 & 1 \\ \hline 1 & \\ \hline \end{array} ,
+\]
+
+where $h_{i,j}$ is placed in cell $(i,j)$. Thus
+
+\[
+f ^ {(2, 2, 1)} = \frac {5 !}{4 \cdot 3 \cdot 2 \cdot 1 ^ {2}} = 5.
+\]
+
+% Source PDF p. 138
+
+This result can be verified by listing all possible tableaux:
+
+\[
+\begin{array}{c c c c c cc} 1 & 2 & 1 & 2 & 1 & 3 \\ 3 & 4, & 3 & 5, & 2 & 4, \\ 5 & & 4 & & 5 & & 4 \end{array} , \quad \begin{array}{c c c c c c} 1 & 3 & 1 & 3 & 1 & 4 \\ 2 & 5, & 2 & 5, & 2 & 5. \\ 4 & & 4 & & 3 \end{array} .
+\]
+
+The tale of how the hook formula was born is an amusing one. One Thursday in May of 1953, Robinson was visiting Frame at Michigan State University. Discussing the work of Staal [Sta 50] (a student of Robinson), Frame was led to conjecture the hook formula. At first Robinson could not believe that such a simple formula existed, but after trying some examples he became convinced, and together they proved the identity. On Saturday they went to the University of Michigan, where Frame presented their new result after a lecture by Robinson. This surprised Thrall, who was in the audience, because he had just proved the same result on the same day!
+
+There are many different bijective proofs of the hook formula. Franzblau and Zeilberger [F-Z 82] were the first to come up with a (complicated) bijection. Later, Zeilberger [Zei 84] gave a bijective version of a probabilistic proof of Greene, Nijenhuis, and Wilf [GNW 79] (see Exercise 17). But the map was still fairly complex. Also, Remmel [Rem 82] used the Garsia-Milne involution principle [G-M 81] to produce a bijection as a composition of maps. It was not until the 1990s that a truly straightforward one-to-one correspondence was found (even though the proof that it is correct is still somewhat involved), and that is the one we will present here. The algorithm was originally outlined by Pak and Stoyanovskii [PS 92], and then a complete proof was given by these two authors together with Novelli [NPS 97]. (A generalization of this method can be found in the work of Krattenthaler [Kra pr].)
+
+To get the hook formula in a form suitable for bijective proof, we rewrite it as
+
+\[
+n! = f ^ {\lambda} \prod_ {(i, j) \in \lambda} h _ {i, j}.
+\]
+
+So it suffices to find a bijection
+
+\[
+T \stackrel {{\mathrm{N} - \mathrm{P} - \mathrm{S}}} {{\longleftrightarrow}} (P, J),
+\]
+
+where $\operatorname{sh} T = \operatorname{sh} P = \operatorname{sh} J = \lambda$, T is an arbitrary Young tableau, P is a standard tableau, and J is an array such that the number of choices for the entry $J_{i,j}$ is $h_{i,j}$. More specifically, define the arm and leg of $H_{i,j}$ to be
+
+\[
+A _ {i, j} = \{(i, j ^ {\prime}): j ^ {\prime} > j \} \quad \text { and } \quad L _ {i, j} = \{(i ^ {\prime}, j): i ^ {\prime} > i \},
+\]
+
+respectively, with corresponding arm length and leg length
+
+\[
+a l _ {i, j} = | A _ {i, j} | \quad \text { and } \quad l l _ {i, j} = | L _ {i, j} |.
+\]
+
+In the previous example with $\lambda = (4^2, 3^3, 1)$ we have
+
+\[
+\begin{array}{l l} {A _ {2, 2} = \{(2, 3), (2, 4) \},} & {a l _ {2, 2} = 2;} \\ {L _ {2, 2} = \{(3, 2), (4, 2), (5, 2) \};} & {l l _ {2, 2} = 3.} \end{array}
+\]
+
+% Source PDF p. 139
+
+Note that $h_{i,j} = al_{i,j} + ll_{i,j} + 1$. So our requirement on the array $J$ will be
+
+\[
+- l l _ {i, j} \leq J _ {i, j} \leq a l _ {i, j},\tag{3.18}
+\]
+
+and we will call $J$ a hook tableau.
+
+“ $T \stackrel{\mathrm{N}-\mathrm{P}-\mathrm{S}}{\longrightarrow}(P,J)$ ” The basic idea behind this map is simple. We will use a modified jeu de taquin to unscramble the numbers in T so that rows and columns increase to form P. The hook tableau, J, will keep track of the unscrambling process so that T can be reconstructed from P.
+
+We first need to totally order the cells of $\lambda$ by defining
+
+\[
+(i, j) \leq (i ^ {\prime}, j ^ {\prime}) \quad \text { if   and   only   if } \quad j > j ^ {\prime} \text {   or   } j = j ^ {\prime} \text {   and   } i \geq i ^ {\prime}.
+\]
+
+Label the cells of $\lambda$ in the given order
+
+\[
+c _ {1} <   c _ {2} <   \dots <   c _ {n}.
+\]
+
+So, for example, if $\lambda = (3,3,2)$, then the ordering is
+
+\begin{center}\begin{adjustbox}{max width=\linewidth}\begin{tabular}{ccc}
+$c_{8}$ & $c_{5}$ & $c_{2}$ \\
+$c_{7}$ & $c_{4}$ & $c_{1}$ \\
+$c_{6}$ & $c_{3}$ &  \\
+\end{tabular}\end{adjustbox}\end{center}
+
+Now if T is a $\lambda$-tableau and c is a cell, we let $T^{\leq c}$ (respectively, $T^{<c}$) be the tableau containing all cells b of T with $b \leq c$ (respectively, b < c). Continuing our example, if
+
+\[
+T = \begin{array}{c c c} 3 & 2 & 7 \\ 6 & 1 & 8 \\ 4 & 5 \end{array} , \quad \text {then} \quad T _ {\leq c _ {6}} = \begin{array}{c c c} & 2 & 7 \\ & 1 & 8 \\ 4 & 5 \end{array} .
+\]
+
+Given T, we will construct a sequence of pairs
+
+\[
+(T _ {1}, J _ {1}) = (T, 0), (T _ {2}, J _ {2}), (T _ {3}, J _ {3}), \dots , (T _ {n}, J _ {n}) = (P, J),\tag{3.19}
+\]
+
+where 0 is the tableau of all zeros and for all $k$ we have that $T_{k}^{\leq c_k}$ is standard, and that $J_{k}$ is a hook tableau which is zero outside $J_{k}^{\leq c_k}$.
+
+If $T$ is a tableau and $c$ is a cell of $T$, then we perform a modified forward slide to form a new tableau $j^c(T)$ as follows.
+
+NPS1 Pick c such that $T^{<c}$ is standard.
+
+NPS2 While $T^{\leq c}$ is not standard do
+
+NPSa If $c = (i,j)$, then let $c'$ be the cell of $\min\{T_{i+1,j}, T_{i,j+1}\}$.
+
+NPSb Exchange $T_{c}$ and $T_{c'}$ and let $c := c'$.
+
+It is easy to see that the algorithm will terminate since $T^{\leq c}$ will eventually become standard, in the worst case when c reaches an inner corner of $\lambda$. We call the sequence, p, of cells that c passes through the path of c. To illustrate, if
+
+% Source PDF p. 140
+
+\[
+T = \begin{array}{l l l l} 9 & 6 & 1 & 5 \\ 8 & 2 & 3 & 7 \\ 4 \end{array}
+\]
+
+and $c = (1,2)$, then here is the computation of $j^{c}(T)$, where the moving element is in boldface:
+
+\[
+T = \begin{array}{c c c c c} 9 & \mathbf {6} & 1 & 5 \\ 8 & 2 & 3 & 7 \\ 4 \end{array} , \quad \begin{array}{c c c c c} 9 & 1 & \mathbf {6} & 5 \\ 8 & 2 & 3 & 7 \\ 4 \end{array} , \quad \begin{array}{c c c c c} 9 & 1 & 3 & 5 \\ 8 & 2 & \mathbf {6} & 7 \\ 4 \end{array} = j ^ {c} (T).
+\]
+
+So in this case the path of $c$ is
+
+\[
+p = ((1, 2), (1, 3), (2, 3)).
+\]
+
+We can now construct the sequence (3.19). The initial pair $(T_{1}, J_{1})$ is already defined. Assuming that we have $(T_{k-1}, J_{k-1})$ satisfying the conditions after (3.19), then let
+
+\[
+T _ {k} = j ^ {c _ {k}} (T _ {k - 1}).
+\]
+
+Furthermore, if $j^{c_k}$ starts at $c_k = (i,j)$ and ends at $(i',j')$, then $J_{k} = J_{k - 1}$ except for the values
+
+\[
+(J _ {k}) _ {h, j} = \left\{ \begin{array}{l l} (J _ {k - 1}) _ {h + 1, j} - 1 & \text { for } i \leq h <   i ^ {\prime}, \\ j ^ {\prime} - j & \text { for } h = i ^ {\prime}. \end{array} \right.
+\]
+
+It is not hard to see that if $J_{k-1}$ was a hook tableau, then $J_k$ will still be one. Starting with the tableau
+
+\[
+T = \begin{array}{l l} 6 & 2 \\ 4 & 3 \\ 5 & 1 \end{array} ,
+\]
+
+here is the whole algorithm.
+
+\[
+T _ {k}: \begin{array}{c c c c c c c c c c c c c c} 6 & 2 & 6 & 2 & 6 & 1 & 6 & 1 & 6 & 1 & 1 & 4 \\ 4 & 3, & 4 & 1, & 4 & 2, & 4 & 2, & 2 & 4, & 2 & 5 \\ 5 & 1 & 5 & 3 & 5 & 3 & 3 & 5 & 3 & 5 & 3 & 6 \end{array} = P,
+\]
+
+\[
+J _ {k}: \begin{array}{c c c c c c c c c c c c c} 0 & 0 & 0 & 0 & 0 & - 2 & 0 & - 2 & 0 & - 2 & 0 & - 2 \\ 0 & 0, & 0 & - 1, & 0 & 0, & 0 & 0, & 1 & 0, & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 1 & 0 & 1 & 0 \end{array} = J.
+\]

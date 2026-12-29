@@ -1,0 +1,45 @@
+% Source PDF p. 339
+
+The above error analysis gives us the error arising from the discretization. However, this implicitly assumes that we have an exact solution of the system $L_{h}u_{h} = f_{h}$. In the one-dimensional case under consideration this is indeed possible (up to machine precision), since the matrix $A_{h}$ in the linear system $A_{h}u_{h} = \tilde{f}_{h}$ has a special form, as we saw in (9.9). Indeed, $A_{h}$ is a symmetric tridiagonal matrix, for which the entries off the main diagonal are constant. (We recall that a matrix is called tridiagonal if all entries are zero except those on the main diagonal and the two adjacent diagonals, above and below it.) A square matrix of size N which has at most c nonzero entries in each row is called sparse. Here $0 < c \ll N$ is a fixed (small) constant. For tridiagonal matrices we obviously have c = 3; for such matrices it is possible to derive a special Cholesky decomposition, which in turn leads to a recursion scheme, see e.g. [52, Ch. 3.7.1]. One can thus solve the linear system with linear cost, that is, with $O(N)$ operations, where $N \in N$ is the dimension of the system.
+
+\textbf{Remark 9.12} (a) When working with non-equidistant grids one uses specially adapted difference quotients; in this case, the matrix $A_{h}$ is generally no longer symmetric, but still tridiagonal.
+
+(b) The tridiagonality is a consequence of the use of second-order difference operators. If one uses formulae of higher order, then the matrix will no longer have just three nontrivial diagonals, but rather a band structure.
+
+(c) It is easy to see that in the case of Dirichlet boundary conditions it is sufficient to restrict to the treatment of homogeneous boundary conditions, cf. Section 6.8. Other boundary conditions (Neumann, Robin) need special treatment; one needs to adjust the difference quotients at the boundary. Variable coefficients may be treated with special FDMs. We refer to the numerical mathematics literature [16, 35, 46, 52].
+
+% Source PDF p. 340
+
+To summarize, the advantage of the FDM in dimension one is its simplicity, especially as regards the actual implementation. The greatest disadvantage is perhaps the assumption of Theorem 9.11, that $f \in C^2([0,1])$, which is a very restrictive demand.
+
+We finish by describing a numerical experiment. Why an “experiment”?
+
+On the one hand, the error analysis described above is of asymptotic nature, that is, the statements are valid in the regime $h \rightarrow 0+$, in other words, under the assumption that h is “sufficiently small”. It could be the case that the method does not actually have the desired convergence properties for “reasonable” step sizes h (that is, which do not lead to unmanageably large systems). Whether this is actually the case, can often only be established through experiments.
+
+Another point of interest is the constants in the error estimates. In the above analysis we could determine these explicitly $\left(\frac{1}{8}\text{ and }\frac{1}{96}\right)$ thanks to the discrete Green's functions and explicit knowledge of the solutions. But in the case of variable coefficients, or in higher dimensions, this is often impossible; one can merely show that such constants exist. If one wishes to estimate their size, then this is generally only possible via numerical experiments. The same is true for the computational cost of a method, which in the theorems is expressed as an O-term. But the precise constants that these terms hide can have an enormous influence on runtime.
+
+Additionally, when analyzing the method we always assumed that the linear systems which appear can always be solved exactly; the influence of roundoff errors, for example, was always neglected.
+
+Finally, in the error analysis of a numerical method one always makes certain assumptions, which may not be satisfied in a given application. Even if one cannot actually apply the theory in such a case, there is at least a chance that the assumptions made were too restrictive and the method still delivers the desired result. This can only be established by suitable experimentation.
+
+We now wish to describe such an experiment. In the case of FDMs the assumption that $f \in C^{2}([0,1])$ is extremely restrictive for the solution of the boundary value problem; we wish to see to what extent the one-dimensional FDM also works for less regular functions. We will consider two different right-hand sides. Firstly, we choose the function $u_{\sin}(x) := \sin(2\pi x)$, which is clearly $C^{\infty}$, and set $f_{\sin} := -u_{\sin}^{\prime\prime}$. For this example, we expect quadratic convergence $(O(h^{2}))$, since the assumptions of the above theorems are satisfied. We also define
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+f _ {\alpha} (x) := \left\{ \begin{array}{l l} 1, & 0 \leq x \leq \alpha , \\ - 1, & \alpha <   x \leq 1, \end{array} \right.
+$}\tag{9.15}
+\]
+
+which has a discontinuity at the point $\alpha\in(0,1)$. Here we will take $\alpha=0.5$; the solution is thus no longer $C^{2}$. One can show in an analogous fashion to above that the FDM still converges in this case, but only linearly $(O(h))$ and not quadratically; see Exercise 9.1.
+
+In Figure 9.2 we give a log–log plot of the convergence history (that is, the error in dependence on the dimension of the linear system, the number of unknowns).
+
+% Source PDF p. 341
+
+This permits us to read off the order of convergence as the (negative) gradient of the line, which is taken as a linear least squares fit to the data. As expected, we obtain quadratic convergence for $u_{sin}$. For $u_{\alpha}, \alpha = 0.5$, we obtain linear convergence, that is, a line with slope -1. We see that the error analysis is “sharp” in this case, that is, we obtain linear convergence and nothing more.
+
+\par\noindent\begin{adjustbox}{max width=.94\linewidth,max height=.58\textheight,center}\includegraphics{images/54c0776e226173a799394f8694161c7b4e2d58ee8dd3548cfa44c80683244537.jpg}\end{adjustbox}\par\nopagebreak
+
+{\small\noindent Fig. 9.2 Convergence history for the FDM, for the right-hand side $f_{\alpha}$ in (9.15) (dashed) and $f_{\mathrm{sin}}$ (solid line). In each case the error $\| u - u_h\|_{h,\infty}$ is plotted as a function of the number of mesh points $N$, as a log-log plot. The linear convergence for $f_{\alpha}$ and the quadratic convergence for $f_{\mathrm{sin}}$ are clearly recognizable.\par}
+
+This, and all further numerical examples in this chapter, were written in MATLAB (Mathworks\textregistered{}) and tested with version R2020a.

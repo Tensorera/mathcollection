@@ -1,0 +1,37 @@
+% Source PDF p. 109
+
+\subsection*{2.6.2 The LLL Algorithm with Deep Insertions}
+
+A modification of the LLL algorithm due to Schnorr and Euchner ([Schn-Euc]) is the following. It may be argued that the Lovász condition $B_{k} \geq (0.75 - \mu_{k,k-1}^{2})B_{k-1}$ (in addition to the requirement $\mu_{k,j} \leq 1/2$) should be strengthened, taking into account the earlier $B_{j}$. If this is done rashly however, it leads to a non-polynomial time algorithm, both in theory and in practice. This is, of course, one of the reasons for the choice of a weaker condition. Schnorr and Euchner (loc. cit.) have observed however that one can strengthen the above condition without losing much on the practical speed of the algorithm, although in the worst case the resulting algorithm is no longer polynomial time. They report that in many cases, this leads to considerably shorter lattice vectors than the basic LLL algorithm.
+
+% Source PDF p. 110
+
+The idea is as follows. If $b_{k}$ is inserted between $b_{i-1}$ and $b_{i}$ for some i < k, then (Exercise 22) the new $B_{i}$ will become
+
+\[
+\fitformula{\mathbf {b} _ {k} \cdot \mathbf {b} _ {k} - \sum_ {1 \leq j <   i} \mu_ {k, j} ^ {2} B _ {j} = B _ {k} + \sum_ {i \leq j <   k} \mu_ {k, j} ^ {2} B _ {j}.}
+\]
+
+If this is significantly smaller than the old $B_{i}$ (say at most $\frac{3}{4}B_{i}$ as in our initial version of LLL), then it is reasonable to do this insertion. Note that the case i = k - 1 of this test is exactly the original LLL condition. For these tests to make sense, Algorithm RED(k, l) must be executed before the test for all l < k and not only for l = k - 1 as in Algorithm 2.6.3.
+
+Inserting $b_{k}$ just after $b_{i-1}$ for some i < k will be called a deep insertion. After such an insertion, k must be set back to $\max(i - 1, 2)$, and the $\mu_{j,l}$ and $B_{j}$ must be updated. When i < k - 1 however, the formulas become complicated and it is probably best to recompute the new Gram-Schmidt coefficients instead of updating them. One consequence of this is that we do not need to keep track of the largest value $k_{max}$ that k has attained.
+
+This leads to the following algorithm, due in essence to Schnorr and Euchner ([Schn-Euc]).
+
+\par\medskip\noindent\textbf{Algorithm 2.6.4} (LLL Algorithm with Deep Insertions). Given a basis $b_{1}$, $b_{2}$, $\ldots$, $b_{n}$ of a lattice $(L, q)$ (either by coordinates in the canonical basis of $R^{m}$ for some $m \geq n$ or by its Gram matrix), this algorithm transforms the vectors $b_{i}$ so that when the algorithm terminates, the $b_{i}$ form an LLL-reduced basis. In addition, the algorithm outputs a matrix H giving the coordinates of the LLL-reduced basis in terms of the initial basis. As usual we will denote by $H_{i}$ the columns H.
+
+\par\noindent\textbf{1. [Initialize]} Set $k \leftarrow 1$ and $H \leftarrow I_n$.
+
+\par\noindent\textbf{2. [Incremental Gram-Schmidt]} Set $\mathbf{b}_k^* \leftarrow \mathbf{b}_k$, then for $j = 1, \ldots, k - 1$ set $\mu_{k,j} \leftarrow \mathbf{b}_k \cdot \mathbf{b}_j^* / B_j$ and $\mathbf{b}_k^* \leftarrow \mathbf{b}_k^* - \mu_{k,j} \mathbf{b}_j^*$. Then set $B_k \leftarrow \mathbf{b}_k^* \cdot \mathbf{b}_k^*$. If $B_k = 0$ output an error message saying that the $\mathbf{b}_i$ did not form a basis and terminate the algorithm. Finally, if $k = 1$, set $k \leftarrow 2$ and go to step 5.
+
+\par\noindent\textbf{3. [Initialize test]} For $l = k - 1, k - 2, \ldots, 1$ execute Sub-algorithm RED(k, l) above. Set $B \leftarrow \mathbf{b}_k \cdot \mathbf{b}_k$ and $i \leftarrow 1$.
+
+\par\noindent\textbf{4. [Deep LLL test]} If $i = k$, set $k \leftarrow k + 1$ and go to step 5. Otherwise, do as follows. If $\frac{3}{4} B_i \leq B$ set $B \leftarrow B - \mu_{k,i}^2 B_i$, $i \leftarrow i + 1$ and go to step 4.
+
+% Source PDF p. 111
+
+Otherwise, execute Algorithm INSERT(k,i) below. If $i \geq 2$ set $k \leftarrow i - 1$, $B \leftarrow b_{k} \cdot b_{k}$, $i \leftarrow 1$ and go to step 4. If i = 1, set $k \leftarrow 1$ and go to step 2.
+
+\par\noindent\textbf{5. [Finished?]} If $k \leq n$, then go to step 2. Otherwise, output the LLL reduced basis $b_{i}$, the transformation matrix $H \in \mathrm{GL}_{n}(\mathbb{Z})$ and terminate the algorithm.
+
+Sub-algorithm INSERT(k, i). Set $b \leftarrow b_{k}$, $V \leftarrow H_{k}$, for $j = k, k-1, \ldots, i + 1$ set $b_{j} \leftarrow b_{j-1}$ and $H_{j} \leftarrow H_{j-1}$, and finally set $b_{i} \leftarrow b$ and $H_{i} \leftarrow V$. Terminate the sub-algorithm.

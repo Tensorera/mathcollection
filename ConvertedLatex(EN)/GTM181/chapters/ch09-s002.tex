@@ -1,0 +1,80 @@
+% Source PDF p. 188
+
+\noindent\textbf{Theorem 8.33} Let $f:[a,b] \to \mathbb{R}$ be twice continuously differentiable and let $s \in S_3^n$ be the uniquely determined cubic spline satisfying the interpolation and boundary conditions of Lemma 8.28. Then
+\[
+\| f - s \|_{\infty} \leq \frac{h^{3 / 2}}{2} \| f^{\prime \prime} \|_{2} \quad \text{and} \quad \| f^{\prime} - s^{\prime} \|_{\infty} \leq h^{1 / 2} \| f^{\prime \prime} \|_{2},
+\]
+where $h := \max_{j=1,\ldots,n} |x_j - x_{j-1}|$.
+
+\noindent\emph{Proof.} The error function $r := f - s$ has $n + 1$ zeros $x_0, \ldots, x_n$. Hence, the distance between two consecutive zeros of $r$ is less than or equal to $h$. By Rolle's theorem, the derivative $r'$ has $n$ zeros with distance less than or equal to $2h$. Choose $z \in [a, b]$ such that $|r'(z)| = \|r'\|_{\infty}$. Then the closest zero $\zeta$ of $r'$ has distance $|\zeta - z| \leq h$, and by the Cauchy-Schwarz inequality we can estimate
+\[
+\| r^{\prime} \|_{\infty}^{2} = \left| \int_{\zeta}^{z} r^{\prime \prime} (y) d y \right|^{2} \leq h \left| \int_{\zeta}^{z} [ r^{\prime \prime} (y) ]^{2} d y \right| \leq h \int_{a}^{b} [ r^{\prime \prime} (y) ]^{2} d y.
+\]
+From this, using Lemma 8.28 we obtain $\| r'\|_{\infty} \leq \sqrt{h}\| f''\|_2$.
+
+% Source PDF p. 189
+
+Choose $x \in [a, b]$ such that $|r(x)| = \| r \|_{\infty}$. Then the closest zero $\xi$ of $r$ has distance $|\xi - x| \leq h / 2$, and we can estimate
+\[
+\| r \|_{\infty} = \left| \int_{\xi}^{x} r^{\prime} (y) d y \right| \leq \frac{h}{2} \| r^{\prime} \|_{\infty} \leq \frac{h \sqrt{h}}{2} \| f^{\prime \prime} \|_{2},
+\]
+which concludes the proof.
+
+$\square$
+
+If we assume more regularity on f, we can improve on the order of convergence. For this we need to derive an estimate on the second derivative of the interpolating spline. From (8.36) it follows that
+\[
+B_{3}^{\prime \prime} (0) = - 2 \quad \text{ and } \quad B_{3}^{\prime \prime} (\pm 1) = 1.
+\]
+Hence, the cubic spline (8.40) has second derivatives given by the difference formula
+\[
+s^{\prime \prime} (x_{j}) = \frac{1}{h^{2}} [ \alpha_{j - 1} - 2 \alpha_{j} + \alpha_{j + 1} ], j = 0, \ldots , n.\tag{8.42}
+\]
+From this we deduce that
+\[
+\begin{array}{r l} h^{2} [ s^{\prime \prime} (x_{j - 1}) + 4 s^{\prime \prime} (x_{j}) + s^{\prime \prime} (x_{j + 1}) ] & = [ \alpha_{j - 2} + 4 \alpha_{j - 1} + \alpha_{j} ] \\ & \quad - 2 [ \alpha_{j - 1} + 4 \alpha_{j} + \alpha_{j + 1} ] \\ & \quad + [ \alpha_{j} + 4 \alpha_{j + 1} + \alpha_{j + 2} ] \end{array}
+\]
+for $j = 1, \ldots, n - 1$,
+\[
+\begin{array}{c} h^{2} [ 4 s^{\prime \prime} (x_{0}) + 2 s^{\prime \prime} (x_{1}) ] = 6 [ \alpha_{- 1} - \alpha_{1} ] - 2 [ \alpha_{- 1} + 4 \alpha_{0} + \alpha_{1} ] \\ + 2 [ \alpha_{0} + 4 \alpha_{1} + \alpha_{2} ], \end{array}
+\]
+and
+\[
+\begin{array}{r l} & h^{2} [ 2 s^{\prime \prime} (x_{n - 1}) + 4 s^{\prime \prime} (x_{n}) ] = 2 [ \alpha_{n - 2} + 4 \alpha_{n - 1} + \alpha_{n} ] \\ & \qquad - 2 [ \alpha_{n - 1} + 4 \alpha_{n} + \alpha_{n + 1} ] - 6 [ \alpha_{n - 1} - \alpha_{n + 1} ]. \end{array}
+\]
+From this and the linear system (8.41), for the special case of the interpolation conditions (8.26) and the boundary conditions (8.27), it follows that the $n + 1$ values of $s''$ at the grid points satisfy the system
+\[
+\begin{array}{c} {4 s^{\prime \prime} (x_{0}) + 2 s^{\prime \prime} (x_{1}) = F_{0},} \\ {s^{\prime \prime} (x_{j - 1}) + 4 s^{\prime \prime} (x_{j}) + s^{\prime \prime} (x_{j + 1}) = F_{j}, \quad j = 1, \ldots , n - 1,} \\ {2 s^{\prime \prime} (x_{n - 1}) + 4 s^{\prime \prime} (x_{n}) = F_{n},} \end{array}\tag{8.43}
+\]
+% Source PDF p. 190
+
+of $n + 1$ linear equations with right-hand sides
+\[
+F_{0} := \frac{12}{h^{2}} \left[ - f (x_{0}) + f (x_{1}) - h f^{\prime} (x_{0}) \right],
+\]
+\[
+F_{j} := \frac{6}{h^{2}} [ f (x_{j - 1}) - 2 f (x_{j}) + f (x_{j + 1}) ], \quad j = 1, \dots , n - 1,
+\]
+\[
+F_{n} := \frac{12}{h^{2}} [ f (x_{n - 1}) - f (x_{n}) + h f^{\prime} (x_{n}) ].
+\]
+From the system (8.43) we can conclude that
+\[
+4 | s^{\prime \prime} (x_{j}) | \leq | F_{j} | - 2 \max_{k = 0, \dots , n} | s^{\prime \prime} (x_{k}) |, \quad j = 0, \dots , n,
+\]
+and therefore
+\[
+\max_{j = 0, \dots , n} | s^{\prime \prime} (x_{j}) | \leq \frac{1}{2} \max_{j = 0, \dots , n} | F_{j} |.\tag{8.44}
+\]
+If $f$ is twice continuously differentiable, by Taylor's formula we can estimate
+\[
+\max \{| F_{0} |, | F_{n} | \} \leq 6 \| f^{\prime \prime} \|_{\infty}.
+\]
+From Example 8.12, applied to the remainder in the linear interpolation of $f(x_{j})$ from $f(x_{j - 1})$ and $f(x_{j + 1})$, we obtain
+\[
+\left| F_{j} \right| = \frac{6}{h^{2}} \left| f \left(x_{j - 1}\right) - 2 f \left(x_{j}\right) + f \left(x_{j + 1}\right) \right| \leq 6 \| f^{\prime \prime} \|_{\infty}, \quad j = 1, \dots , n - 1.
+\]
+Hence, since $s''$ is piecewise linear, from (8.44) it follows that
+\[
+\| s^{\prime \prime} \|_{\infty} \leq 3 \| f^{\prime \prime} \|_{\infty}.\tag{8.45}
+\]

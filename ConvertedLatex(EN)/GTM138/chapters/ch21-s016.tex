@@ -1,0 +1,41 @@
+% Source PDF p. 504
+
+\subsection*{10.4.2 The Multiple Polynomial Quadratic Sieve}
+
+There is however a specific improvement to the quadratic sieve which explains the first two words of the complete name of the method (MPQS). The polynomial $Q(a)$ introduced above is nice, but unfortunately it stands all alone, hence the values of $Q(a)$ increase faster than we would like. The idea of the Multiple Polynomial Quadratic Sieve is to use several polynomials Q so that the size of $Q(a)$ can be kept as small as possible. The following idea is due to P. Montgomery.
+
+We will take quadratic polynomials of the form $Q(x) = Ax^{2} + 2Bx + C$ with A > 0, $B^{2} - AC > 0$ and such that $N \mid B^{2} - AC$. This gives congruences just as nicely as before since
+
+\[
+\fitformula{A Q (x) = (A x + B) ^ {2} - (B ^ {2} - A C) \equiv (A x + B) ^ {2} \pmod {N}.}
+\]
+
+% Source PDF p. 505
+
+In addition, we want the values of $Q(x)$ to be as small as possible on the sieving interval. If we want to sieve on an interval of length 2M, it is therefore natural to center the interval at the minimum of the function Q, i.e. to sieve in the interval
+
+\[
+\fitformula{I = \left[ - B / A - M, - B / A + M \right].}
+\]
+
+Then, for $x \in I$, we have $Q(-B/A) \leq Q(x) \leq Q(-B/A + M)$. Therefore to minimize the absolute value of $Q(x)$ we ask that $Q(-B/A) \approx -Q(-B/A + M)$, which is equivalent to $A^{2}M^{2} \approx 2(B^{2} - AC)$ i.e. to
+
+\[
+\fitformula{A \approx \frac {\sqrt {2 (B ^ {2} - A C)}}{M}}
+\]
+
+and we will have
+
+\[
+\fitformula{\max _ {x \in I} | Q (x) | \approx \frac {B ^ {2} - A C}{A} \approx M \sqrt {(B ^ {2} - A C) / 2}.}
+\]
+
+Since we want this to be as small as possible, but still have $N \mid B^{2} - AC$, we will choose A, B and C such that $B^{2} - AC = N$ itself, and the maximum of $|Q(x)|$ will then be approximately equal to $M\sqrt{N/2}$.
+
+This is of the same order of magnitude (in fact even slightly smaller) than the size of the values of our initial polynomial $Q(x)$, but now we have the added freedom to change polynomials as soon as the size of the residues become too large for our taste.
+
+To summarize, we first choose an appropriate sieving length M. Then we choose A close to $\sqrt{2N}/M$ such that A is prime and $\left(\frac{N}{A}\right)=1$. Using Algorithm 1.5.1 we find B such that $B^{2} \equiv N \pmod{A}$ and finally we set $C = (B^{2}-N)/A$.
+
+Now as in the ordinary quadratic sieve, we must compute for each prime power $p^{k}$ in our factor base the values $a_{p^{k}}(Q)$ and $b_{p^{k}}(Q)$ with which we will initialize our sieve. These are simply the roots mod $p^{k}$ of $Q(a)=0$. Hence, since the discriminant of Q has been chosen equal to N, they are equal to $(-B+a_{p^{k}})/A$ and $(-B+b_{p^{k}})/A$, where $a_{p^{k}}$ and $b_{p^{k}}$ denote the square roots of N modulo $p^{k}$ which should be computed once and for all. The division by A (which is the only time-consuming part of the operation) is understood modulo $p^{k}$.
+
+As for the basic quadratic sieve, heuristically the expected running time of MPQS is $O(L(N)^{1+o(1)})$, as for the class group method and ECM. However, as already mentioned above, the basic operation being so simple, MPQS is much faster than these other methods on numbers which are difficult to factor (numbers equal to a product of two primes having the same order of magnitude).

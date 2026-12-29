@@ -1,0 +1,27 @@
+% Source PDF p. 69
+
+\subsection*{2.2.3 Computing Determinants}
+
+To compute determinants, we can simply use Gaussian elimination as in Algorithm 2.2.1. Since the final matrix is triangular, the determinant is trivial to compute. This gives the following algorithm.
+
+\par\medskip\noindent\textbf{Algorithm 2.2.3} (Determinant, Using Ordinary Elimination). Let M be an $n \times n$ matrix. This algorithm outputs the determinant of M. We use an auxiliary column vector C.
+
+% Source PDF p. 70
+
+\par\noindent\textbf{1. [Initialize]} Set $j \leftarrow 0$, $x \leftarrow 1$.
+
+\par\noindent\textbf{2. [Finished?]} Let $j \leftarrow j + 1$. If j > n output x and terminate the algorithm.
+
+\par\noindent\textbf{3. [Find non-zero entry]} If $m_{i,j} = 0$ for all $i \geq j$, output 0 and terminate the algorithm. Otherwise, let $i \geq j$ be some index such that $m_{i,j} \neq 0$.
+
+\par\noindent\textbf{4. [Swap?]} If $i > j$, for $l = j, \ldots, n$ exchange $m_{i,l}$ and $m_{j,l}$, and set $x \leftarrow -x$.
+
+\par\noindent\textbf{5. [Eliminate]} (Here $m_{j,j} \neq 0$.) Set $d \leftarrow m_{j,j}^{-1}$ and for all $k > j$ set $c_k \leftarrow dm_{k,j}$. Then for all $k > j$ and $l > j$ set $m_{k,l} \leftarrow m_{k,l} - c_k m_{j,l}$. (Note that we do not need to compute this for $l = j$ since it is equal to zero.) Finally, set $x \leftarrow x \cdot m_{j,j}$ and go to step 2.
+
+The number of multiplications/divisions needed in this algorithm is clearly of the same order as Algorithm 2.2.1, i.e. asymptotic to $n^{3}/3$ in general.
+
+Very often, this algorithm will be used in the case where the matrix M has entries in Z or some polynomial ring. In this case, the elimination step will introduce denominators, and these have a tendency to get very large. Furthermore, the coefficients of the intermediate matrices will be in Q (or some rational function field), and hence large GCD computations will be necessary which will slow down the algorithm even more. All this is of course valid for the other straightforward elimination algorithms that we have seen.
+
+On the other hand, if the base field is a finite field $F_{q}$, we do not have such problems. If the base field is inexact, like the real or complex numbers or the p-adic numbers, care must be taken for numerical stability. For example, numerical analysis books advise taking the largest non-zero entry (in absolute value) and not the first non-zero one found. We refer to [Gol-Van], [PFTV] for more details on these stability problems.
+
+To overcome the problems that we encounter when the matrix M has integer coefficients, several methods can be used (and similarly when M has coefficients in a polynomial ring). The first method is to compute $\det(M)$ modulo sufficiently many primes (using Algorithm 2.2.3 which is efficient here), and then use the Chinese remainder Theorem 1.3.9 to obtain the exact value of $\det(M)$. This can be done as soon as we know an a priori upper bound for $|\det(M)|$. (We then simply choose sufficiently many primes $p_{i}$ so that the product of the $p_{i}$ is greater than twice the upper bound.) Such an upper bound is given by Hadamard's inequality which we will prove below (Corollary 2.5.5; note that this corollary is proved in the context of real matrices, i.e. Euclidean vector spaces, but its proof is identical for Hermitian vector spaces).

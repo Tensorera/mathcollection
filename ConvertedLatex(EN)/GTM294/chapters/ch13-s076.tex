@@ -1,0 +1,51 @@
+% Source PDF p. 380
+
+A major disadvantage of the explicit Euler method is the stability condition $\Delta t \leq \frac{1}{2} h^{2}$ (CFL), which in practice often leads to excessively small step sizes. Replacing (9.50a) by
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+D _ {\Delta t} ^ {-} U _ {i} ^ {k + 1} = D _ {h} ^ {2} U _ {i} ^ {k + 1}, \quad 1 \leq i \leq M - 1,   0 \leq k \leq N - 1,
+$}\tag{9.54}
+\]
+
+leads to the implicit Euler method, which in full reads as follows $\Delta t^{-1}(U_i^{k + 1} - U_i^k) = h^2 (U_{i + 1}^{k + 1} - 2U_i^{k + 1} + U_{i - 1}^{k + 1})$, that is,
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+(1 + 2 \lambda) U _ {i} ^ {k + 1} - \lambda U _ {i + 1} ^ {k + 1} - \lambda U _ {i - 1} ^ {k + 1} = U _ {i} ^ {k}.
+$}\tag{9.55}
+\]
+
+We thus obtain a linear system of equations involving a tridiagonal matrix whose main diagonal entries are all $1 + 2\lambda$, and the entries of the respective off-diagonals above and below it are all $-\lambda$. In this case, $U^{k+1}$ is only implicitly given in terms of $U^{k}$, even if the linear system may be simply solved in $O(M)$ operations. We may write (9.55) in matrix form as
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+B _ {\lambda} U ^ {k + 1} = U ^ {k}, \quad B _ {\lambda} \in \mathbb {R} ^ {M \times M},
+$}
+\]
+
+where $B_{\lambda}$ is the symmetric tridiagonal matrix just described. Thus, for an appropriate index $i_0$, we get by (9.55)
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\begin{array}{r l} & {\| U ^ {k + 1} \| _ {h, \infty} = | U _ {i _ {0}} ^ {k + 1} | = \frac {1}{1 + 2 \lambda} \left| U _ {i _ {0}} ^ {k} + \lambda U _ {i _ {0} + 1} ^ {k + 1} + \lambda U _ {i _ {0} - 1} ^ {k + 1} \right|} \\ & {\qquad \leq \frac {1}{1 + 2 \lambda} \left(| U _ {i _ {0}} ^ {k} | + \lambda | U _ {i _ {0} + 1} ^ {k + 1} | + \lambda | U _ {i _ {0} - 1} ^ {k + 1} |\right)} \end{array}
+$}
+\]
+
+% Source PDF p. 381
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\leq \frac {2 \lambda}{1 + 2 \lambda} \| U ^ {k + 1} \| _ {h, \infty} + \frac {1}{1 + 2 \lambda} \| U ^ {k} \| _ {h, \infty}.
+$}
+\]
+
+Hence, we get $\|U^{k+1}\|_{h,\infty} \leq \|U^{k}\|_{h,\infty}$ for all $\lambda \geq 0$, which means that the method is stable without any restriction on $\lambda$. A corresponding convergence result may be obtained analogously to the one above; the error estimate in this case reads
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\| U ^ {k} - u ^ {k} \| _ {h, \infty} \leq c   t _ {k} (h ^ {2} + \Delta t) \max _ {0 \leq t \leq t ^ {k}} | u (t, \cdot) | _ {C ^ {4}},
+$}
+\]
+
+meaning the method is of first order with respect to the time variable. If one wishes for a higher order in time, one may consider, for example, the Crank–Nicolson method or a Runge–Kutta method. We will not go into details here.

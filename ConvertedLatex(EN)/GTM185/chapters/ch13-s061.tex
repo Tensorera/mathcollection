@@ -1,0 +1,15 @@
+% Source PDF p. 447
+
+One interesting application of the Gröbner fan is a general Gröbner basis conversion algorithm known as the Gröbner Walk. As we saw in the discussion of the FGLM algorithm in Chapter 2, to find a Gröbner basis with respect to an “expensive” monomial order such as a lex order or another elimination order, it is often simpler to find some other Gröbner basis first, then convert it to a basis with respect to the desired order. The algorithm described in Chapter 2 does this using linear algebra in the quotient algebra $k[x_{1},\ldots,x_{n}]/I$, so it applies only to zero-dimensional ideals.
+
+In this section, we will present the Gröbner Walk introduced by Collart, Kalkbrener, and Mall in [ColKM]. This method converts a Gröbner basis for any ideal $I \subset k[x_{1}, \ldots, x_{n}]$ with respect to any one monomial order into a Gröbner basis with respect to any other monomial order. We will also give examples showing how the walk applies to elimination problems encountered in implicitization.
+
+The basic idea of the Gröbner Walk is pleasingly simple. Namely, we assume that we have a marked Gröbner basis G for I, say the marked Gröbner basis with respect to some monomial order $>_{s}$. We call $>_{s}$ the starting order for the walk, and we will assume that we have some matrix $M_{s}$ with first row $w_{s}$ representing $>_{s}$. By the results of the previous section, G corresponds to a cone $C_{G}$ in the Gröbner fan of I.
+
+The goal is to compute a Gröbner basis for I with respect to some other given target order $>_{t}$. This monomial order can be represented by some matrix $M_{t}$ with first row $w_{t}$. Consider a “nice” (e.g., piecewise linear) path from $w_{s}$ to $w_{t}$ lying completely in the positive orthant in $R^{n}$. For instance, since the positive orthant is convex, we could use the straight line segment between the two points, $(1 - u)\mathbf{w}_{s} + u\mathbf{w}_{t}$ for $u \in [0, 1]$, though this is not always the best choice. The Gröbner Walk consists of two basic steps:
+
+• Crossing from one cone to the next;
+
+\noindent\textbullet Computing the Gröbner basis of $I$ corresponding to the new cone.
+
+These steps are done repeatedly until the end of the path is reached, at which point we have the Gröbner basis with respect to the target order. We will discuss each step separately.

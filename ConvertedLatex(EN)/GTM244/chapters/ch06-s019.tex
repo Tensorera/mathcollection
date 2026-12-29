@@ -1,0 +1,63 @@
+% Source PDF p. 154
+
+INPUT: a weighted connected graph $(G, w)$
+
+OUTPUT: an optimal tree T of G with predecessor function p, and its weight $w(T)$
+
+\noindent 1:\quad set $p(v) := \emptyset$ and $c(v) := \infty$, $v \in V$, and $w(T) := 0$
+
+\noindent 2:\quad choose any vertex r (as root)
+
+\noindent 3:\quad replace c(r) by 0
+
+\noindent 4:\quad while there is an uncoloured vertex do
+
+\noindent 5:\quad choose such a vertex u of minimum cost c(u)
+
+\noindent 6:\quad colour u black
+
+\noindent 7:\quad for each uncoloured vertex v such that w(uv) < c(v) do
+
+\noindent 8:\quad replace $p(v)$ by u and $c(v)$ by $w(uv)$
+
+\noindent 9:\quad replace $w(T)$ by $w(T) + c(u)$
+
+\noindent 10:\quad end for
+
+\noindent 11:\quad end while
+
+\noindent 12:\quad return $(p, w(T))$
+
+% Source PDF p. 155
+
+In practice, the set of uncoloured vertices and their costs are kept in a structure called a priority queue. Although this is not strictly a queue as defined earlier, the vertex of minimum cost is always located at the head of the queue (hence the 'priority') and can therefore be accessed immediately. Furthermore, the 'queue' is structured so that it can be updated rather quickly when this vertex is removed (coloured black), or when the costs are modified (as in line 9 of the Jarník–Prim Algorithm). As to how this can be achieved is outlined in Section 6.4.
+
+We call a rooted spanning tree output by the Jarník–Prim Algorithm a Jarník–Prim tree. The construction of such a tree in the electric grid graph is illustrated (not to scale) in Figure 6.6, the edges being numbered according to the order in which they are added.
+
+In step 1, Yichang (Y) is chosen as the root. No vertex has yet been coloured. Because $c(Y)=0$, and $c(v)=\infty$ for every other vertex v, vertex Y is chosen as u in step 2, and coloured black. All uncoloured vertices are assigned Y as predecessor, and their costs are reduced to:
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle c (B) = 1 1 1 7, c (C) = 4 7 3, c (G) = 8 6 7$}\]
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle c (N) = 7 2 7, c (S) = 9 6 2, c (T) = 1 0 8 0, c (W) = 2 8 5$}\]
+
+The weight of the tree $T$ remains zero.
+
+In the second iteration of step 2, W is selected as the vertex u and coloured black. The predecessors of the uncoloured vertices, and their costs, become:
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle p (B) = W, p (C) = Y, p (G) = W, p (N) = W, p (S) = W, p (T) = W$}\]
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle c (B) = 1 0 5 7, c (C) = 4 7 3, c (G) = 8 3 7, c (N) = 4 5 9, c (S) = 6 8 1, c (T) = 9 8 8$}\]
+
+and $w(T)$ is increased to 285.
+
+In the third iteration of step 2, N is selected as the vertex u and coloured black. The predecessors of the uncoloured vertices, and their costs, become:
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle p (B) = N, p (C) = Y, p (G) = W, p (S) = N, p (T) = N$}\]
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle c (B) = 9 0 1, \quad c (C) = 4 7 3, \quad c (G) = 8 3 7, \quad c (S) = 2 6 7, \quad c (T) = 8 0 0$}\]
+
+and $w(T)$ is increased to $285 + 459 = 744$.
+
+This procedure continues until all the vertices are coloured black. The total length of the grid thereby constructed is 3232 kilometres.
+
+The following theorem shows that the algorithm runs correctly.

@@ -1,0 +1,106 @@
+% Source PDF p. 430
+
+\begingroup\small\singlespacing\parindent=0pt\relax
+Algorithm REALZEROES\par
+\textbf{Specification:}  $M \leftarrow \text{REALZEROES}(F)$\par
+Computation of real zeroes of  $\text{Id}(F)$\par
+\textbf{Given:} F = a finite subset of Q[X] with  $\text{Id}(F)$  zero-dimensional\par
+\textbf{Find:} a set M of n-tuples of pairs of rational numbers  $(a, b)$  such that M has properties (i)–(iii) as stated in Theorem 8.123\par
+\textbf{begin}\par
+$H \leftarrow \text{ZRADICAL}(F)$\par
+for i = 1 to n do\par
+$f_i \leftarrow \text{the monic generator of } \text{Id}(H) \cap K[X_i]$\par
+(provided by ZRADICAL)\par
+$R_i \leftarrow \text{ISOLATE}(f_i)$\par
+$d_i \leftarrow \min\{\text{dist}([a, b], [c, d]) \mid (a, b), (c, d) \in R_i \text{ with } (a, b) \neq (c, d)\}$\par
+\textbf{end}\par
+$G \leftarrow \text{NORMPOS}(H)$, say  $G = \{g, X_1 - g_1, \ldots, X_n - g_n\}$\par
+$R \leftarrow \text{ISOLATE}(g)$\par
+$M \leftarrow \emptyset$\par
+\textbf{while}  $R \neq \emptyset$  do\par
+select  $(a, b)$  from R\par
+$R \leftarrow R \setminus \{(a, b)\}$\par
+for i = 1 to n do\par
+$(a, b) \leftarrow \text{SQUEEZE}(a, b, g, g_i, d_i/2)$\par
+\textbf{end}\par
+$M \leftarrow M \cup \{((a_1, b_1), \ldots, (a_n, b_n))\}$, where  $((a_1, b_1), \ldots, (a_n, b_n))$\par
+is the element of  $R_1 \times \cdots \times R_n$  that satisfies\par
+$\text{dist}(g_i(a), [a_i, b_i]) = \min\{\text{dist}(g_i(a), [c, d]) | (c, d) \in R_i\}$\par
+for  $1 \leq i \leq n$\par
+\textbf{end}\par
+\textbf{end} REALZEROES\par
+\endgroup
+
+% Source PDF p. 431
+
+\noindent\textit{Proof} It is clear that $\operatorname{Id}(F)$ and $\operatorname{rad}(\operatorname{Id}(F))$ have the same zeroes in $R^{n}$, and so passage to the radical is legitimate. Furthermore, our ground field Q satisfies the hypothesis of Theorem 8.22, so that the application of ZRADICAL does indeed yield a basis H of the radical of $\operatorname{Id}(F)$. Next, we observe that Q also satisfies the hypothesis of Theorem 8.81. The algorithm NORMPOS will therefore compute a Gröbner basis of the extended ideal
+
+\[
+\fitformula{J = \operatorname{Id} (H, Z - X _ {1} - c _ {2} X _ {2} - \dots - c _ {n} X _ {n}) \quad (c _ {2}, \dots , c _ {n} \in \mathbb {Q})}
+\]
+
+which is of the form
+
+\[
+\fitformula{G = \left\{g, X _ {1} - g _ {1}, \dots , X _ {n} - g _ {n} \right\}}
+\]
+
+with $g, g_1, \ldots, g_n \in \mathbb{Q}[Z]$. Lemma 8.73 (ii) tells us that $J \cap \mathbb{Q}[\underline{X}] = \operatorname{Id}(H)$, so that at this point, $f_i$ is the unique monic generator of $J \cap \mathbb{Q}[X_i]$ for $1 \leq i \leq n$. From the fact that
+
+\[
+\fitformula{\left\{g, X _ {1} - g _ {1}, \dots , X _ {n} - g _ {n} \right\} \quad \text { and } \quad H \cup \left\{Z - X _ {1} - c _ {2} X _ {2} - \dots - c _ {n} X _ {n} \right\}}
+\]
+
+are bases of $J$ and that $J \cap \mathbb{Q}[\underline{X}] = \operatorname{Id}(H)$, it is easy to see that the zeroes of $\operatorname{Id}(H)$ —which are the same as those of $\operatorname{Id}(F)$ —are given by
+
+\[
+\fitformula{\left\{\left(g _ {1} (\alpha), \dots , g _ {n} (\alpha)\right) \mid \alpha \in \mathbb {R}, g (\alpha) = 0 \right\}.}
+\]
+
+The zeroes of g are given to us by their isolating intervals which are collected in R. Moreover, whenever a zero $\alpha$ of g has been chosen, then $g_{i}(\alpha)$ is a zero of $f_{i}$ and thus lies in exactly one interval $[a_{i}, b_{i}]$ with $(a_{i}, b_{i}) \in R_{i}$ for $1 \leq i \leq n$. The task of one run through the while-loop is to determine the n-tuple
+
+\[
+\fitformula{\left(\left(a _ {1}, b _ {1}\right), \ldots , \left(a _ {n}, b _ {n}\right)\right) \in R _ {1} \times \dots \times R _ {n}}
+\]
+
+that satisfies $g_{i}(\alpha) \in [a_{i}, b_{i}]$ for $1 \leq i \leq n$, and then to place this $n$-tuple in the output set $M$. Here, the zero $\alpha$ of $g$ is given by an isolating interval $[a, b]$ which is selected from the set $R$.
+
+To see that the while-loop performs its task correctly, let $(a,b)\in R$, and let $\alpha$ be the zero of g that is isolated by the interval $[a,b]$. The application of SQUEEZE shrinks $[a,b]$ in such a way that it is still an isolating interval for the zero $\alpha$ of g, and that
+
+\[
+\fitformula[4em]{\max \left\{\left| g _ {i} \left(\alpha_ {2}\right) - g _ {i} \left(\alpha_ {1}\right) \right| \mid \alpha_ {1}, \alpha_ {2} \in [ a, b ] \right\} <   \frac {d _ {i}}{2} \quad \text { for } \quad 1 \leq i \leq n,}\tag{*}
+\]
+
+where $d_{i}$ is the minimal distance between any two different intervals in $R_{i}$. For $1 \leq i \leq n$, let now $(a_{i}, b_{i})$ be the element of $R_{i}$ that the algorithm is supposed to determine, i.e., the one with $g_{i}(\alpha) \in [a_{i}, b_{i}]$. We must show that $[a_{i}, b_{i}]$ is the interval in $R_{i}$ that $g_{i}(a)$ is closest to, i.e., that
+
+\[
+\fitformula{\operatorname{dist} \left(g _ {i} (a), [ a _ {i}, b _ {i} ]\right) <   \operatorname{dist} \left(g _ {i} (a), [ c, d ]\right)}
+\]
+
+% Source PDF p. 432
+
+for all $(c,d)\in R_i$ with $(c,d)\neq (a_i,b_i)$. Assume for a contradiction that there exists $(c,d)\in R_i$ with $(c,d)\neq (a_i,b_i)$ and
+
+\[
+\fitformula{\left. \operatorname{dist} \left(g _ {i} (a), [ c, d ]\right) \leq \operatorname{dist} \left(g _ {i} (a), \left[ a _ {i}, b _ {i} \right]\right). \right.}
+\]
+
+It follows that there exists $\beta \in [c,d]$ with
+
+\[
+\fitformula{\left| \beta - g _ {i} (a) \right| \leq \operatorname{dist} \left(g _ {i} (a), \left[ a _ {i}, b _ {i} \right]\right).}
+\]
+
+From the inequality (*) and the fact that $a, \alpha \in [a, b]$ and $g_i(\alpha) \in [a_i, b_i]$, we conclude that
+
+\[
+\fitformula{\left. \operatorname{dist} \left(g _ {i} (a), [ a _ {i}, b _ {i} ]\right) \leq \left| g _ {i} (a) - g _ {i} (\alpha) \right| <   \frac {d _ {i}}{2}. \right.}
+\]
+
+Using the last two inequalities, we see that
+
+\[
+\fitformula{\begin{array}{r c l} | \beta - g _ {i} (\alpha) | & = & \left| \left(\beta - g _ {i} (a)\right) + \left(g _ {i} (a) - g _ {i} (\alpha)\right) \right| \\ & \leq & | \beta - g _ {i} (a) | + | g _ {i} (a) - g _ {i} (\alpha) | \\ & <   & \frac {d _ {i}}{2} + \frac {d _ {i}}{2} = d _ {i}, \end{array}}
+\]
+
+from which it follows that $\text{dist}([c,d],[a_{i},b_{i}]) < d_{i}$, a contradiction. We have proved that the while-loop makes all the right choices for elements of M. Property (iii) of the theorem and the uniqueness properties in (i) and (ii) are easy consequences of the fact that M is a subset of $R_{1} \times \cdots \times R_{n}$. $□$

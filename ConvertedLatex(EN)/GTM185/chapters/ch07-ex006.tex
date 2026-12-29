@@ -1,0 +1,67 @@
+% Source PDF p. 43
+
+\begin{exercise}
+\textbf{Exercise 4.} Find approximate values for all other real solutions of this system by the same method.
+
+\end{exercise}
+In considering what we did here, one potential pitfall of this approach should be apparent. Namely, since our solutions of the one-variable equation are only approximate, when we substitute and try to extend, the remaining polynomials to be solved for x and y are themselves only approximate. Once we substitute approximate values for one of the variables, we are in effect solving a system of equations that is different from the one we started with, and there is little guarantee that the solutions of this new system are close to the solutions of the original one. Accumulated errors after several approximation and extension steps can build up quite rapidly in systems in larger numbers of variables, and the effect can be particularly severe if equations of high degree are present.
+
+To illustrate how bad things can get, we consider a famous cautionary example due to Wilkinson, which shows how much the roots of a polynomial can be changed by very small changes in the coefficients.
+
+Wilkinson's example involves the following polynomial of degree 20:
+
+\[
+p (x) = (x + 1) (x + 2) \dots (x + 2 0) = x ^ {2 0} + 2 1 0 x ^ {1 9} + \dots + 2 0!.
+\]
+
+The roots are the 20 integers $x = -1, -2, \ldots, -20$. Suppose now that we “perturb” just the coefficient of $x^{19}$, adding a very small number. We carry 20 decimal digits in all calculations. First we construct $p(x)$ itself:
+
+\begin{Verbatim}[fontsize=\small,breaklines,breakanywhere]
+Digits := 20:
+p := 1:
+for k to 20 do p := p*(x+k) end do:
+\end{Verbatim}
+
+Printing expand(p) out at this point will show a polynomial with some large coefficients indeed! But the polynomial we want is actually this:
+
+\[
+\begin{array}{l} \text { q   : = expand(p   +   .000000001*x\textasciicircum{}19):} \\ \text { fsolve(q,x,complex);} \end{array}
+\]
+
+% Source PDF p. 44
+
+The approximate roots of $q = p + .000000001 x^{19}$ (truncated for simplicity) are:
+
+\[
+- 2 0. 0 3 8 9 9, - 1 8. 6 6 9 8 3 -. 3 5 0 6 4 I, - 1 8. 6 6 9 8 3 +. 3 5 0 6 4 I,
+\]
+
+\[
+- 1 6. 5 7 1 7 3 -. 8 8 3 3 1 I, - 1 6. 5 7 1 7 3 +. 8 8 3 3 1 I,
+\]
+
+\[
+- 1 4. 3 7 3 6 7 -. 7 7 3 1 6 I, - 1 4. 3 7 3 6 7 +. 7 7 3 1 6 I,
+\]
+
+\[
+- 1 2. 3 8 3 4 9 -. 1 0 8 6 6 I, - 1 2. 3 8 3 4 9 +. 1 0 8 6 6 I,
+\]
+
+\[
+- 1 0. 9 5 6 6 0, - 1 0. 0 0 7 7 1, - 8. 9 9 9 1 6, - 8. 0 0 0 0 5,
+\]
+
+\[
+- 6. 9 9 9 9 9 7, - 6. 0 0 0 0 0 0, - 4. 9 9 9 9 9, - 4. 0 0 0 0 0,
+\]
+
+\[
+- 2. 9 9 9 9 9 9, - 2. 0 0 0 0 0 0, - 1. 0 0 0 0 0.
+\]
+
+Instead of 20 real roots, the new polynomial has 12 real roots and 4 complex conjugate pairs of roots. Note that the imaginary parts are not even especially small!
+
+While this example is admittedly pathological, it indicates that we should use care in finding roots of polynomials whose coefficients are only approximately determined. (The reason for the surprisingly bad behavior of this $p$ is essentially the equal spacing of the roots! We refer the interested reader to Wilkinson's paper [Wil] for a full discussion.)
+
+Along the same lines, even if nothing this spectacularly bad happens, when we take the approximate roots of a one-variable polynomial and try to extend to solutions of a system, the results of a numerical calculation can still be unreliable. Here is a simple example illustrating another situation that causes special problems.

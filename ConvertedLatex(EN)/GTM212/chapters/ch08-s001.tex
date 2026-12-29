@@ -1,0 +1,55 @@
+% Source PDF p. 364
+
+We recall that a metric space is a pair $(X,\rho)$, where X is a set and $\rho:X\times X\to[0,\infty)$ is a metric, satisfying the following axioms: $\rho(x,y)=0$ if and only if x=y, $\rho(x,y)=\rho(y,x)$, and $\rho(x,y)+\rho(y,z)\geq\rho(x,z)$.
+
+A metric $\rho$ on an n-point set X can be specified by an $n\times n$ matrix of real numbers (actually $\binom{n}{2}$ numbers suffice because of the symmetry). Such tables really arise, for example, in microbiology: X is a collection of bacterial strains, and for every two strains, one can obtain their dissimilarity, which is some measure of how much they differ. Dissimilarity can be computed by assessing the reaction of the considered strains to various tests, or by comparing their DNA, and so on.\footnote[1]{There are various measures of dissimilarity, and not all of them yield a metric, but many do.} It is difficult to see any structure in a large table of numbers, and so we would like to represent a given metric space in a more comprehensible way.
+
+For example, it would be very nice if we could assign to each $x \in X$ a point $f(x)$ in the plane in such a way that $\rho(x, y)$ equals the Euclidean distance of $f(x)$ and $f(y)$. Such representation would allow us to see the structure of the metric space: tight clusters, isolated points, and so on. Another advantage would be that the metric would now be represented by only 2n real numbers, the coordinates of the n points in the plane, instead of $\binom{n}{2}$ numbers as before. Moreover, many quantities concerning a point set in the plane can be computed by efficient geometric algorithms, which are not available for an arbitrary metric space.
+
+% Source PDF p. 365
+
+This sounds very good, and indeed it is too good to be generally true: It is easy to find examples of small metric spaces that cannot be represented in this way by a planar point set. One example is 4 points, each two of them at distance 1; such points cannot be found in the plane. On the other hand, they exist in 3-dimensional Euclidean space.
+
+Perhaps less obviously, there are 4-point metric spaces that cannot be represented (exactly) in any Euclidean space. Here are two examples:
+
+\begin{center}\includegraphics[width=.75\linewidth,height=.34\textheight,keepaspectratio]{images/ec7f81938936bc1230a95a2f90f531b08c83ea63c2e1324f36844e5fbd0bd504.jpg}\end{center}
+
+The metrics on these 4-point sets are given by the indicated graphs; that is, the distance of two points is the number of edges of a shortest path connecting them in the graph. For example, in the second picture, the center has distance 1 from the leaves, and the mutual distances of the leaves are 2.
+
+So far we have considered isometric embeddings. A mapping $f: X \to Y$, where X is a metric space with a metric $\rho$ and Y is a metric space with a metric $\sigma$, is called an isometric embedding if it preserves distances, i.e., if $\sigma(f(x), f(y)) = \rho(x, y)$ for all $x, y \in X$. But in many applications we need not insist on preserving the distance exactly; rather, we can allow some distortion, say by 10\%. A notion of an approximate embedding is captured by the following definition.
+
+\noindent\textbf{15.1.1 Definition (D-embedding of metric spaces).} A mapping $f: X \to Y$, where X is a metric space with a metric $\rho$ and Y is a metric space with a metric $\sigma$, is called a D-embedding, where $D \geq 1$ is a real number, if there exists a number r > 0 such that for all $x, y \in X$,
+
+\[
+r \cdot \rho (x, y) \leq \sigma (f (x), f (y)) \leq D \cdot r \cdot \rho (x, y).
+\]
+
+The infimum of the numbers $D$ such that $f$ is a $D$-embedding is called the distortion of $f$.
+
+Note that this definition permits scaling of all distances in the same ratio r, in addition to the distortion of the individual distances by factors between 1 and D. If Y is a Euclidean space (or a normed space), we can rescale the image at will, and so we can choose the scaling factor r at our convenience.
+
+Mappings with a bounded distortion are sometimes called bi-Lipschitz mappings. This is because the distortion of f can be equivalently defined using the Lipschitz constants of f and of the inverse mapping $f^{-1}$. Namely, if we define the Lipschitz norm of f by $\|f\|_{Lip} = \sup\{\sigma(f(x), f(y))/\rho(x, y): x, y \in X, x \neq y\}$, then the distortion of f equals $\|f\|_{Lip} \cdot \|f^{-1}\|_{Lip}$.
+
+We are going to study the possibility of D-embedding of n-point metric spaces into Euclidean spaces and into various normed spaces. As usual, we cover only a small sample of results. Many of them are negative, showing that certain metric spaces cannot be embedded too well. But in Section 15.2 we start on an optimistic note: We present a surprising positive result of considerable theoretical and practical importance. Before that, we review a few definitions concerning $\ell_{p}$-spaces.
+
+% Source PDF p. 366
+
+The spaces $\ell_p$ and $\ell_p^d$. For a point $x \in \mathbf{R}^d$ and $p \in [1, \infty)$, let
+
+\[
+\| x \| _ {p} = \left(\sum_ {i = 1} ^ {d} | x _ {i} | ^ {p}\right) ^ {1 / p}
+\]
+
+denote the $\ell_p$-norm of $x$. Most of the time, we will consider the case $p = 2$, i.e., the usual Euclidean norm $\| x \|_2 = \| x \|$. Another particularly important case is $p = 1$, the $\ell_1$-norm (sometimes called the Manhattan distance). The $\ell_\infty$-norm, or maximum norm, is given by $\| x \|_\infty = \max_i |x_i|$. It is the limit of the $\ell_p$-norms as $p \to \infty$.
+
+Let $\ell_p^d$ denote the space $\mathbf{R}^d$ equipped with the $\ell_p$-norm. In particular, we write $\ell_2^d$ in order to stress that we mean $\mathbf{R}^d$ with the usual Euclidean norm.
+
+Sometimes we are interested in embeddings into some space $\ell_p^d$, with $p$ given but without restrictions on the dimension $d$; for example, we can ask whether there exists some Euclidean space into which a given metric space embeds isometrically. Then it is convenient to speak about $\ell_p$, which is the space of all infinite sequences $x = (x_1, x_2, \ldots)$ of real numbers with $\|x\|_p < \infty$, where $\|x\|_p = \left(\sum_{i=1}^{\infty}|x_i|^p\right)^{1/p}$. In particular, $\ell_2$ is the (separable) Hilbert space. The space $\ell_p$ contains each $\ell_p^d$ isometrically, and it can be shown that any finite metric space isometrically embeddable into $\ell_p$ can be isometrically embedded into $\ell_p^d$ for some $d$. (In fact, every $n$-point subspace of $\ell_p$ can be isometrically embedded into $\ell_p^d$ with $d \leq \binom{n}{2}$; see Exercise 15.5.2.)
+
+Although the spaces $\ell_p$ are interesting mathematical objects, we will not really study them; we only use embeddability into $\ell_p$ as a convenient shorthand for embeddability into $\ell_p^d$ for some $d$.
+
+\noindent\textbf{Bibliography and remarks.} This chapter aims at providing an overview of important results concerning low-distortion embeddings of finite metric spaces. The scope is relatively narrow, and we almost do not discuss even closely related areas, such as isometric embeddings. Another recent survey, with fewer proofs and mainly focused on algorithmic aspects, is Indyk [Ind01].
+
+For studying approximate embeddings, it may certainly be helpful to understand isometric embeddings, and here extensive theory is available. For example, several ingenious characterizations of isometric embeddability into $\ell_{2}$ can be found in old papers of Schoenberg (e.g., [Sch38], building on the work of mathematicians like Menger and von Neumann). A recent book concerning isometric embeddings, and embeddings into $\ell_{1}$ in particular, is Deza and Laurent [DL97].
+
+Another closely related area is the investigation of bi-Lipschitz maps, usually $(1+\varepsilon)$-embeddings with $\varepsilon > 0$ small, defined on an open subset of a Euclidean space (or a Banach space) and being local homeomorphisms. These mappings are called quasi-isometries (the definition of a quasi-isometry is slightly more general, though), and the main question is how close to an isometry such a mapping has to be, in terms of the dimension and $\varepsilon$; see Benyamini and Lindenstrauss [BL99], Chapters 14 and 15, for an introduction.

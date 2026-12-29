@@ -1,0 +1,52 @@
+% Source PDF p. 124
+
+\noindent\textbf{Example 6.23} For the polynomial $p(x) := x^3 - x^2 + 3x - 5$ the Horner scheme
+
+\begin{center}\begin{adjustbox}{max width=\linewidth}\begin{tabular}{ccccc}\toprule
+z & 1 & -1 & 3 & -5 \\
+2 & 1 & 1 & 5 & 5 \\
+2 & 1 & 3 & 11 &  \\
+2 & 1 & 5 &  &  \\
+2 & 1 &  &  &  \\\bottomrule\end{tabular}\end{adjustbox}\end{center}
+
+for $z = 2$ leads to $p(2) = 5$, $p'(2) = 11$, $p''(2) = 10$, $p'''(2) = 6$.
+
+We continue by outlining how to compute all the zeros of a polynomial $p$ of degree $n$ with real coefficients. We first assume that $p$ has only simple real zeros and proceed as follows:
+
+1. Either from analytic considerations or by plotting a graph of the polynomial we obtain a rough estimate of the location of the zeros $z_{n} < z_{n-1} < \cdots < z_{2} < z_{1}$.
+
+2. Starting with some $x_0 > z_1$, by Newton iteration we compute the largest zero $z_1$. The global convergence of Newton's method in this case follows from monotonicity arguments (see Problem 6.13).
+
+3. By the Horner scheme we divide p by the linear factor $x - z_{1}$ and carry out step two for the reduced polynomial to compute $z_{2}$. Repeating this procedure, we successively obtain approximations for all zeros.
+
+4. In order to improve the accuracy, for all zeros Newton's method is applied to the full polynomial $p$ with the starting points of the iteration given by the approximations obtained in step three.
+
+% Source PDF p. 125
+
+Now we consider the case of multiple real zeros. If z is a zero of order m, then we can write
+\[
+p (x) = (x - z)^{m} q (x),\tag{6.12}
+\]
+where the polynomial q of degree n - m has a value $q(z) \neq 0$. To see the effect of (6.12) on Newton's method we consider it as a fixed-point iteration $x_{\nu+1} := g(x_{\nu})$ with g defined by
+\[
+g (x) := x - \frac{p (x)}{p^{\prime} (x)}.
+\]
+Using (6.12), by elementary differentiation we obtain
+\[
+g^{\prime} (z) = 1 - \frac{1}{m}.
+\]
+Therefore, by Theorem 6.2, at a multiple zero Newton's method is locally convergent. Obviously, the convergence at a multiple zero is only linear. However, one can modify Newton's method for multiple zeros such that the quadratic convergence is preserved (see Problem 6.14).
+
+For finding complex zeros, in principle one can apply Newton's method in C. For this one has to keep in mind that for polynomials with real coefficients, the starting values need to be complex, since otherwise Newton's method would produce only real approximations. For the conjugate complex zeros of a polynomial with real coefficients Bairstow's method avoids working in the complex plane by using the fact that for two conjugate zeros, the product of the linear factors $(x - z)(x - \bar{z})$ is a polynomial of degree two with real coefficients. The basic idea is to write the polynomial p of degree n in the form
+\[
+p (x) = \left(x^{2} - u x - v\right) q (x) + a (x - u) + b,
+\]
+where $q$ is a polynomial of degree $n - 2$, and $a$ and $b$ are constants depending on $u, v \in \mathbb{R}$. The factor $x^2 - ux - v$ corresponds to two conjugate complex zeros of $p$ if the pair $u, v$ solves the nonlinear system $a(u, v) = 0$, $b(u, v) = 0$. The latter can be solved by Newton's method, and once the solution $u, v$ is known, the two zeros of $p$ are obtained by solving the quadratic equation $x^2 - ux - v = 0$.
+
+We conclude this section with some consideration of the question of stability. In particular, we show that the zeros of polynomials can be quite sensitive to small changes in the coefficients even if all the zeros are simple and well separated from each other.
+
+Let $p$ and $q$ be polynomials of degree $n$ and assume that $z_0$ is a simple zero of $p$. Consider the perturbed polynomial
+\[
+p (\cdot , \varepsilon) := p + \varepsilon q,
+\]
+where $\varepsilon$ is small. Using the theory of functions of a complex variable, it can be shown that in a neighborhood of $\varepsilon = 0$ the zero $z(\varepsilon)$ depends analytically

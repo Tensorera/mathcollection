@@ -1,0 +1,129 @@
+% Source PDF p. 243
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 5.72} We mentioned at the end of Section 5.3 that the plain algorithm GRÖBNER, when applied to univariate polynomials, is an unnecessarily blown-up version of the Euclidean algorithm. Show the following:
+
+(i) When GRÖBNERNEW1 is applied to univariate polynomials $f$ and $g$, it will perform the exact same back-and-forth divisions as the Euclidean algorithm.
+
+(ii) When GRÖBNERNEW1 is applied to a finite set of more than two univariate polynomials, it will act like a recursive application of the Euclidean algorithm in the sense of Lemma 1.79, proceeding by ascending degrees of the input polynomials.
+
+\end{exercise}
+
+Instead of applying REDUCTION at the beginning GRÖBNERNEW1, one may prefer to do top reductions only (or nothing at all, for that matter), but this decision does not seem to influence the computation in a major way in general.
+
+% Source PDF p. 244
+
+The normal strategy for the selection of critical pairs from B which GRÖBNERNEW1 employs has turned out to be a good one in practice, but the problem of finding the optimal strategy is not really considered settled. Another one which is often preferred will be described at the end of Section 10.3. A disadvantage of GRÖBNERNEW1 is that one is forced to adhere to the normal strategy in the following sense. The correctness of the algorithm is independent of the strategy, simply because the strategy was never mentioned in the correctness proof. If one switches to a different strategy, however, the algorithm may miss out on instances of Buchberger's second criterion. To see this, assume that at some point during computation, the pair $\{g_{1}, g_{2}\}$ is selected from B, and there is, at this time, $p \in G$ with
+
+\[
+\fitformula{\mathrm{HT} (p) \mid \operatorname{lcm} \left(\mathrm{HT} \left(g _ {1}\right), \mathrm{HT} \left(g _ {2}\right)\right).}
+\]
+
+Then Buchberger's second criterion tells us that we should treat the pairs $(g_1, p)$ and $(p, g_2)$ and test out $(g_1, g_2)$. If $g_i$ and $p$ have disjoint head terms, then we trivially have $M(g_i, p) = \mathbf{true}$ for $i = 1, 2$ and so $\{g_1, g_2\}$ is tested out. If $\operatorname{lcm}(\mathrm{HT}(g_i), \mathrm{HT}(p))$ properly divides $\operatorname{lcm}(\mathrm{HT}(g_1), \mathrm{HT}(g_2))$, then the same is true as one easily sees from the way the normal strategy works. Finally, assume that
+
+\[
+\fitformula{\operatorname{lcm} \left(\mathrm{HT} \left(g _ {1}\right), \mathrm{HT} (p)\right) = \operatorname{lcm} \left(\mathrm{HT} \left(g _ {1}\right), \mathrm{HT} \left(g _ {2}\right)\right).}
+\]
+
+Then $\mathrm{HT}(g_{2})|\mathrm{lcm}(\mathrm{HT}(g_{1}),\mathrm{HT}(p))$, and we may just as well treat the pair $\{g_{1},g_{2}\}$ first because $\{g_{1},p\}$ will test out by means of $g_{2}$. The same is true for the case
+
+\[
+\fitformula{\operatorname{lcm} \left(\mathrm{HT} (p), \mathrm{HT} (g _ {2})\right) = \operatorname{lcm} \left(\mathrm{HT} (g _ {1}), \mathrm{HT} (g _ {2})\right).}
+\]
+
+It should be clear now how the algorithm misses instances of the second criterion when a different strategy is used; it thus does not allow a fair comparison of different strategies. This problem is overcome by the second implementation GRÖBNERNEW2 of the improved Buchberger algorithm which we discuss next.
+
+The main difference between GRÖBNERNEW1 and GRÖBNERNEW2 is as follows. GRÖBNERNEW1 waits until a critical pair is up for treatment before it makes the decision whether or not that pair may be deleted on the basis of Buchberger's second criterion. GRÖBNERNEW2, by contrast, tries to eliminate critical pairs as early as possible. Moreover, it even deletes certain polynomials from the set G en route, knowing that every critical pair that they will henceforth occur in is superfluous, and that these polynomials themselves will be superfluous in the output set. The mechanisms that achieve these deletions of critical pairs and polynomials are placed in the main while-loop at the point where a new non-zero normal form h of an S-polynomial has been found and the sets B and G are about to be updated. We formulate this process as a subalgorithm named UPDATE (Table 5.7) to be called by GRÖBNERNEW2. The reason for this is that the exact same procedure is used at the beginning of GRÖBNERNEW2 for the initialization of B and G: the polynomials from the input set will be treated exactly as if they were new polynomials found by a run through the while-loop. (Here, it is of course assumed that K is computable and the term order $≤$ is decidable.)
+
+% Source PDF p. 245
+
+Before we give the algorithm GRÖBNERNEW2 and prove its correctness, we will, for a better understanding, discuss on an intuitive level why the eliminations performed by UPDATE are appropriate. If $g_{1}, h, g_{2} \in K[\underline{X}]$ are such that the equivalent conditions
+
+\[
+\fitformula{\begin{array}{l} \mathrm{HT} (h) \mid \operatorname{lcm} \bigl (\mathrm{HT} (g _ {1}), \mathrm{HT} (g _ {2}) \bigr), \\ \operatorname{lcm} \bigl (\mathrm{HT} (g _ {1}), \mathrm{HT} (h) \bigr) \mid \operatorname{lcm} \bigl (\mathrm{HT} (g _ {1}), \mathrm{HT} (g _ {2}) \bigr), \quad \text {and} \\ \operatorname{lcm} \bigl (\mathrm{HT} (h), \mathrm{HT} (g _ {2}) \bigr) \mid \operatorname{lcm} \bigl (\mathrm{HT} (g _ {1}), \mathrm{HT} (g _ {2}) \bigr) \end{array}}
+\]
+
+are satisfied, then we will refer to $(g_{1}, h, g_{2})$ as a Buchberger triple. Proposition 5.70 together with Theorem 5.64 tells us that if a Buchberger triple $(g_{1}, h, g_{2})$ shows up in a Buchberger algorithm and the pairs $\{g_{1}, h\}$ and $\{h, g_{2}\}$ have been taken care of, then the pair $\{g_{1}, g_{2}\}$ need not be treated. Now consider the special case where two of the three lcm's of head terms involved are equal, say
+
+\[
+\fitformula{\operatorname{lcm} \left(\mathrm{HT} (g _ {1}), \mathrm{HT} (h)\right) = \operatorname{lcm} \left(\mathrm{HT} (g _ {1}), \mathrm{HT} (g _ {2})\right).}
+\]
+
+Then both $(g_{1}, h, g_{2})$ and $(h, g_{2}, g_{1})$ are Buchberger triples, and we can choose either one of $\{g_{1}, g_{2}\}$ and $\{h, g_{1}\}$ for deletion. What makes the implementation of the criterion difficult is the danger of erroneously deleting both of these, first $\{g_{1}, g_{2}\}$ on account of h and then $\{h, g_{1}\}$ on account of $g_{2}$. The version GRÖBNERNEW1 solves this “two-out-of-three problem” by convincing itself explicitly, before deleting a pair, that the two other ones involved have been dealt with otherwise, either by reduction of the S-polynomial or by another instance of the criterion.
+
+Now let us look at the first while-loop of UPDATE. The loop looks at each element $\{h, g_{1}\}$ on the list of new critical pairs and tries to find another one $\{h, g_{2}\}$ still on the list such that
+
+\[
+\fitformula{\operatorname{lcm} \left(\mathrm{HT} (h), \mathrm{HT} \left(g _ {2}\right)\right) \mid \operatorname{lcm} \left(\mathrm{HT} (h), \mathrm{HT} \left(g _ {1}\right)\right).}
+\]
+
+If this is the case, then $\{h,g_{1}\}$ is deleted. This is possible because here, $(h,g_{2},g_{1})$ is a Buchberger triple. Moreover, the third pair $\{g_{1},g_{2}\}$ is not present on this list at all, and therefore the two-out-of-three trap is disabled at this point. This while-loop does, however, keep all pairs $(h,g)$ where h and g have disjoint head terms. These are all thrown out by the next while-loop on the basis of Buchberger's first criterion. The reason for keeping all of them during the first while-loop is this: If two or more pairs in C have the same lcm of head terms, so that there is a choice as to which one(s) should be deleted, then it is advantageous to try and keep one where the head terms are disjoint; that way, one eventually gets rid of all of them.
+
+% Source PDF p. 246
+
+\begingroup\small\singlespacing\parindent=0pt\relax
+\textbf{Specification:}  $(G_{\text{new}}, B_{\text{new}}) \leftarrow \text{UPDATE}(G_{\text{old}}, B_{\text{old}}, h)$\par
+Update of critical pair list and ideal basis as required by GRÖBNERNEW2\par
+\textbf{Given:} a finite subset  $G_{old}$  of  $K[\underline{X}]$, a finite set  $B_{old}$  of pairs of elements of  $K[\underline{X}]$, and  $0 \neq h \in K[\underline{X}]$\par
+\textbf{Find:} updates  $G_{new}$  of  $G_{old}$  and  $B_{new}$  of  $B_{old}$\par
+\textbf{begin}\par
+$C \leftarrow \{\{h, g\} \mid g \in G_{old}\}; \quad D \leftarrow \emptyset$\par
+\textbf{while}  $C \neq \emptyset$  do\par
+select  $\{h, g_1\}$  from C;  $C \leftarrow C \setminus \{\{h, g_1\}\}$\par
+\textbf{if}  $HT(h)$  and  $HT(g_1)$  are disjoint or\par
+(\par
+$\operatorname{lcm}(\operatorname{HT}(h), \operatorname{HT}(g_2))$  $\nmid$ $\operatorname{lcm}(\operatorname{HT}(h), \operatorname{HT}(g_1))$ for all  $\{h, g_2\} \in C$\par
+and\par
+$\operatorname{lcm}(\operatorname{HT}(h), \operatorname{HT}(g_2))$  $\nmid$ $\operatorname{lcm}(\operatorname{HT}(h), \operatorname{HT}(g_1))$ for all  $\{h, g_2\} \in D$\par
+then  $D \leftarrow D \cup \{\{h, g_1\}\}$  end\par
+\textbf{end}\par
+$E \leftarrow \emptyset$\par
+\textbf{while}  $D \neq \emptyset$  do\par
+select  $\{h, g\}$  from D;  $D \leftarrow D \setminus \{\{h, g\}\}$\par
+\textbf{if}  $HT(h)$  and  $HT(g)$  are not disjoint then\par
+$E \leftarrow E \cup \{\{h, g\}\}$  end\par
+\textbf{end}\par
+$B_{new} \leftarrow \emptyset$\par
+\textbf{while}  $B_{old} \neq \emptyset$  do\par
+select  $\{g_1, g_2\}$  from  $B_{old}; B_{old} \leftarrow B_{old} \setminus \{\{g_1, g_2\}\}$\par
+\textbf{if}  $HT(h) \nmid \operatorname{lcm}(\operatorname{HT}(g_1), \operatorname{HT}(g_2))$  or\par
+$\operatorname{lcm}(\operatorname{HT}(g_1), \operatorname{HT}(h))$ = $\operatorname{lcm}(\operatorname{HT}(g_1), \operatorname{HT}(g_2))$ or\par
+$\operatorname{lcm}(\operatorname{HT}(h), \operatorname{HT}(g_2))$ = $\operatorname{lcm}(\operatorname{HT}(g_1), \operatorname{HT}(g_2))$ then\par
+$B_{new} \leftarrow B_{new} \cup \{\{g_1, g_2\}\}$  end\par
+\textbf{end}\par
+$B_{new} \leftarrow B_{new} \cup E; G_{new} \leftarrow \emptyset$\par
+\textbf{while}  $G_{old} \neq \emptyset$  do\par
+select g from  $G_{old}; G_{old} \leftarrow G_{old} \setminus \{g\}$\par
+\textbf{if}  $HT(h) \nmid HT(g)$  then  $G_{new} \leftarrow G_{new} \cup \{g\}$  end\par
+\textbf{end}\par
+$G_{new} \leftarrow G_{new} \cup \{h\}$\par
+return($G_{new}, B_{new}$)\par
+\textbf{end} UPDATE\par
+\endgroup
+
+% Source PDF p. 247
+
+The third while-loop eliminates from the list $B_{old}$ of old pairs those pairs $\{g_{1}, g_{2}\}$ where $(g_{1}, h, g_{2})$ is a Buchberger triple. Here, UPDATE protects itself from the two-out-of-three error by dropping only those triples $(g_{1}, h, g_{2})$ where the two divisibilities
+
+\[
+\fitformula{\begin{array}{l l} \operatorname{lcm} \big (\mathrm{HT} (g _ {1}), \mathrm{HT} (h) \big) \mid \operatorname{lcm} \big (\mathrm{HT} (g _ {1}), \mathrm{HT} (g _ {2}) \big) & \text { and } \\ \operatorname{lcm} \big (\mathrm{HT} (h), \mathrm{HT} (g _ {2}) \big) \mid \operatorname{lcm} \big (\mathrm{HT} (g _ {1}), \mathrm{HT} (g _ {2}) \big) \end{array}}
+\]
+
+are proper. Using Exercise 5.69, one easily proves that then there cannot have been a divisibility between
+
+\[
+\fitformula{\operatorname{lcm} \left(\mathrm{HT} \left(g _ {1}\right), \mathrm{HT} (h)\right) \quad \text { and } \quad \operatorname{lcm} \left(\mathrm{HT} (h), \mathrm{HT} \left(g _ {2}\right)\right),}
+\]
+
+and so none of $\{h, g_1\}$ and $\{h, g_2\}$ was tested out by means of the other during the first while-loop.
+
+Next, the updated lists of the old and the new pairs are united and assigned to the output $B_{new}$. Finally, UPDATE eliminates from $G_{old}$ all those polynomials g whose head term is a multiple of the head term of h. This is legitimate for two reasons. Firstly, $\mathrm{HT}(h)|\mathrm{HT}(g)$ implies
+
+\[
+\fitformula{\mathrm{HT} (h) \mid \operatorname{lcm} (\mathrm{HT} (g), \mathrm{HT} (f))}
+\]
+
+for arbitrary $f \in K[\underline{X}]$, and so $(g, h, f)$ is a Buchberger triple for any future arrival f in G. Moreover, g will not be missed at the end because in a Gröbner basis, polynomials whose head terms are multiples of others are superfluous.
+
+Let us emphasize again that the above informal discussion of UPDATE is very far from being a correctness proof of anything.

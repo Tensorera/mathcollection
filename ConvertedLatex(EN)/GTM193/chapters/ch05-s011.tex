@@ -1,0 +1,71 @@
+% Source PDF p. 71
+
+\noindent\textbf{Proposition 2.1.7.} Let $L_{1} = K(\theta_{1})$ and $L_{2} = K(\theta_{2})$ be two number fields defined over $K$, and let $T_{1}$ (resp., $T_{2}$ ) be the minimal monic polynomial of $\theta_{1}$ (resp., $\theta_{2}$ ) over $K$. Set
+\[
+\fitvolume{$\displaystyle R (X, Z) \leftarrow \mathcal {R} _ {Y} (T _ {1} (Y), T _ {2} (X - Z Y)) ,$}
+\]
+where $R_{Y}$ denotes the resultant with respect to Y. Then we have the following.
+
+(1) There exists an integer $k \in \mathbb{Z}$ such that the polynomial $R(X, k)$ is square-free.
+
+(2) If $k$ is chosen as in (1), then the compositum $L = L_{1}L_{2}$ is given by $L = K(\theta)$ with $\theta = \theta_{2} + k\theta_{1}$, and the minimal polynomial $T(X)$ of $\theta$ is one of the irreducible factors of $R(X, k)$ in $K[X]$.
+
+(3) If $k$ and $\theta$ are as in (1) and (2), we have
+\[
+\fitvolume{$\displaystyle \theta_ {1} = - \frac {R _ {Z} ^ {\prime}}{R _ {X} ^ {\prime}} (\theta , k), \quad \theta_ {2} = \theta - k \theta_ {1}, \quad w i t h \quad R _ {Z} ^ {\prime} = \frac {\partial R}{\partial Z}, R _ {X} ^ {\prime} = \frac {\partial R}{\partial X}.$}
+\]
+\noindent\textbf{Proof.} By definition, $L = K(\theta_1, \theta_2)$. By the proof of Lemma 2.1.4, there exists $k \in \mathbb{Z}$ such that $R(X, k)$ is squarefree, and if $\theta = \theta_2 + k\theta_1$, then $L = K(\theta)$ with $\theta$ a root of $R(X, k) = 0$. Since $L$ is a field, the minimal polynomial of $\theta$ is an irreducible factor of $R(X, k)$ in $K[X]$. Finally, in that proof, we have also seen that $\theta_1 R_X'(\theta, k) + R_Z'(\theta, k) = 0$, and since we are in a field and $R(X, k)$ is squarefree, we obtain the formula for $\theta_1$, hence for $\theta_2$, given in the proposition.
+
+% Source PDF p. 72
+
+In practice, a number field is often given only up to isomorphism, and thus it is not possible to specify a specific root $\theta_{1}$, but only the polynomial $T_{1}(X)$ of which it is a root. In that case, all irreducible factors of the resultant $R(X,k)$ give a possible compositum, and it makes perfectly good sense to consider them all. In fact, since $R(X,k)$ is squarefree, $K[X]/R(X,k)K[X]$ is an étale algebra that is isomorphic to the product of all possible compositums of the number fields $L_{1}$ and $L_{2}$ defined by $T_{1}$ and $T_{2}$. It is reasonable to call this algebra the compositum of the number fields defined by $T_{1}$ and $T_{2}$. Thus, we are led to the following algorithm.
+
+\noindent\textbf{Algorithm 2.1.8} (Compositum of Two Number Fields). Given two irreducible polynomials $T_{1}$ and $T_{2}$ in K[X], this algorithm computes the relative defining polynomials for all possible compositums $L = K(\theta)$ of the number fields determined by $T_{1}$ and $T_{2}$, respectively, and expresses the generic roots $\theta_{1}$ and $\theta_{2}$ of $T_{1}$ and $T_{2}$ in terms of $\theta$.
+
+1. [Compute resultant] Using, for example, the subresultant algorithm ([Coh0, Algorithm 3.3.7]) over the ring $K[X,Z]$, compute
+\[
+\fitvolume{$\displaystyle R (X, Z) \leftarrow \mathcal {R} _ {Y} (T _ {1} (Y), T _ {2} (X - Z Y)) ,$}
+\]
+where X and Z are formal variables. We denote as above by $R'_{X}$ (resp., $R'_{Z}$ ) the partial derivative of $R(X, Z)$ with respect to X (resp., Z).
+
+2. [Find integer $k$ ] For $k = \pm 1, \pm 2, \ldots$, compute $s \leftarrow \gcd(R(X, k), R_X'(X, k))$ until $s = 1$.
+
+3. [Compute $\theta_1$ ] (Here $R(X, k)$ is squarefree.) Using the extended Euclidean algorithm, compute polynomials $U$ and $V$ in $K[X]$ such that $U(X)R_X'(X, k) + V(X)R(X, k) = 1$, and set $A_1(X) \leftarrow -U(X)R_Z'(X, k) \mod R(X, k)$.
+
+4. [Factor $R(X, k)$ ] Using, for example, [Coh0, Algorithm 3.5.7] if $K = \mathbb{Q}$ and [Coh0, Algorithm 3.6.4] otherwise, factor $R(X, k)$ in $K[X]$ as $R(X, k) = \prod_{1 \leq i \leq g} R_i(X)$ (we already know that $R(X, k)$ is squarefree).
+
+5. [Terminate] For i = 1 to i = g, output $R_{i}(X)$ as the irreducible relative defining polynomial of a compositum of number fields determined by $T_{1}$ and $T_{2}$, output $\theta_{1} \leftarrow A_{1}(X) \mod R_{i}(X)$, $\theta_{2} \leftarrow X - kA_{1}(X) \mod R_{i}(X)$ as roots of $T_{1}$ and $T_{2}$, respectively, and terminate the algorithm.
+
+Remark. The polynomials $R_{i}(X)$ output by the above algorithm often have large coefficients, hence it is almost always necessary to modify them before doing further work. For this, if the base field K is equal to Q, we use a polynomial reduction algorithm such as the one in [Coh0, Algorithm 4.4.12].
+
+% Source PDF p. 73
+
+In the general case, we have to use relative polynomial reduction algorithms which will be described in Section 2.4.2. In any case, we obtain a polynomial $B_{i}(X)$ such that the minimal monic polynomial over $K$ of $\eta = B_{i}(\theta)$ is a polynomial $S_{i}(X)$ that is hopefully simpler than $R_{i}(X)$ (up to a multiplicative constant, we have $S_{i}(X) = \mathcal{R}_{Y}(R_{i}(Y), X - B_{i}(Y))$ ). Since we now work with $S_{i}(X)$ and its root $\eta$, we must express $\theta_{1}$ and $\theta_{2}$ in terms of $\eta$. Using Algorithm 2.1.12 below, we can compute a polynomial $B_{i}^{-1}$ such that $\theta = B_{i}^{-1}(\eta)$; hence $\theta_{1} = C_{1}(\eta)$ and $\theta_{2} = C_{2}(\eta)$ with
+\[
+\fitvolume{$\displaystyle \begin{array}{l} C _ {1} (X) = A _ {1} (B _ {i} ^ {- 1} (X)) \bmod S _ {i} (X) \quad \text { and } \\ C _ {2} (X) = B _ {i} ^ {- 1} (X) - k A _ {1} (B _ {i} ^ {- 1} (X)) \bmod S _ {i} (X). \end{array}$}
+\]
+Another way to obtain smaller polynomials is to modify the type of elements chosen in Algorithm 2.1.8. Instead of trying elements of the form $\theta = \theta_{2} + k\theta_{1}$, we may try more generally any polynomial in $\theta_{1}$ and $\theta_{2}$ with rational coefficients. This usually leads to rather complicated computations unless the polynomials are very simple, such as the linear polynomials we have just chosen. But it is also reasonable to look at $\theta = \theta_{1}\theta_{2} + k_{1}\theta_{1} + k_{2}\theta_{2}$ for small integers $k_{1}$ and $k_{2}$. This means that instead of computing $R(X,k) = \mathcal{R}_Y(T_1(Y),T_2(X - kY))$, we compute
+\[
+\fitvolume{$\displaystyle R (X, k _ {1}, k _ {2}) = \mathcal {R} _ {Y} (T _ {1} (Y - k _ {2}), T _ {2} ((X - k _ {1} Y + k _ {1} k _ {2}) / Y) Y ^ {n _ {2}})$}
+\]
+with $n_{2} = \deg(T_{2})$. As usual, if this polynomial is squarefree it defines the compositum of the number fields defined by $T_{1}$ and $T_{2}$ as an étale algebra. We can also recover $\theta_{1}$ and $\theta_{2}$ by proving a proposition analogous to Proposition 2.1.7 (see Exercise 8). It is, however, much better in this case to use the direct method explained in Section 2.1.4.
+
+Very often we can simply take $k_{1} = k_{2} = 0$, hence $\theta = \theta_{1}\theta_{2}$, and in this case it frequently happens that the polynomial $R(X, 0, 0)$ is simpler than the polynomial output by Algorithm 2.1.8.
+
+We give an example. Assume that $K = \mathbb{Q}$ and that $T_{1}(X) = T_{2}(X) = X^{3} - 2$. We apply Algorithm 2.1.8. After step 1, we find that
+\[
+\fitvolume{$\displaystyle R (X, Z) = X ^ {9} - 6 (Z ^ {3} + 1) X ^ {6} + 1 2 (Z ^ {6} - 7 Z ^ {3} + 1) X ^ {3} - 8 (Z ^ {3} + 1) ^ {3}.$}
+\]
+In step 2, k = 1 and k = -1 do not work, but both $k = \pm 2$ work, so we choose k = 2, for example, so $R(X, 2) = X^{9} - 54X^{6} + 108X^{3} - 5832$. In step 3, we obtain $A_{1}(X) = (X^{7} - 63X^{4} + 1242X)/2268$. In step 4, we get the factorization into irreducibles in Q[X] as $R(X, 2) = (X^{3} - 54)(X^{6} + 108)$. In step 5, we first output $R_{1}(X) = X^{3} - 54$, which is the trivial compositum of the field $\mathbb{Q}(2^{1/3})$ with itself, and $\theta_{1} \leftarrow A_{1}(X) \mod R_{1}(X)$ gives X/3 mod $R_{1}(X)$, which is indeed the change of variable necessary to transform $R_{1}(X)$ into the initial polynomial $X^{3} - 2$. Note that $\theta_{2} = X - 2\theta_{1}$ is also equal to X/3, as it should be.
+
+% Source PDF p. 74
+
+We then output $R_{2}(X)=X^{6}+108$, which is the nontrivial compositum of $\mathbb{Q}(2^{1/3})$ with itself, hence its Galois closure, as well as $\theta_{1}=-X^{4}/36+X/2\mod R_{2}(X)$ and $\theta_{2}=X^{4}/18\mod R_{2}(X)$. Note that these formulas for $\theta_{1}$ and $\theta_{2}$ come immediately from the algorithm but would not have been so simple to obtain directly. The reader can check that $\theta_{1}^{3}\equiv\theta_{2}^{3}\equiv2\pmod{X^{6}+108}$.
+
+A polynomial reduction algorithm such as [Coh0, Algorithm 4.4.11] gives the new polynomial $S_{2}(X) = X^{6} - 3X^{5} + 5X^{3} - 3X + 1$ (whose discriminant is more than $10^{10}$ times smaller than that of $R_{2}(X)$ ) and the polynomial $B_{2}(X) = -X^{5} / 54 - X^{3} / 36 + X / 3 + 1 / 2$. Algorithm 2.1.12 gives us $B_{2}^{-1}(X) = 4X^{5} - 10X^{4} - 6X^{3} + 19X^{2} + 11X - 9$, and so we obtain finally $C_{1}(X) = 2X^{5} - 5X^{4} - 3X^{3} + 10X^{2} + 5X - 5$ and $C_{2}(X) = -X^{2} + X + 1$.
+
+On the other hand, if we want to use $\theta = \theta_{1}\theta_{2} + k_{1}\theta_{1} + k_{2}\theta_{2}$, we find that $(k_{1}, k_{2}) = (0, 0)$ does not work (it will never work when $T_{1} = T_{2}$; see Exercise 10), but $(k_{1}, k_{2}) = (-1, 0)$ works and gives
+\[
+\fitvolume{$\displaystyle \begin{array}{r l} & {R (X, - 1, 0) = X ^ {9} - 6 X ^ {6} + 2 2 8 X ^ {3} - 8} \\ & {\qquad = (X ^ {3} + 6 X - 2) (X ^ {6} - 6 X ^ {4} - 4 X ^ {3} + 3 6 X ^ {2} + 1 2 X + 4).} \end{array}$}
+\]
+The third degree factor defines as usual the same number field defined by $T_{1}$ and $T_{2}$, and the sixth degree factor defines its Galois closure. Although more coefficients are nonzero, it is a slightly simpler polynomial than the polynomial $X^{6} + 108$ (for example, its discriminant is 144 times smaller), and of course polynomial reduction leads to the same polynomial as the one found above.

@@ -1,0 +1,82 @@
+% Source PDF p. 443
+
+\begingroup\small\singlespacing\parindent=0pt\relax
+\textbf{Specification:}  $(F, R) \leftarrow \text{CONVGRÖBNER}(G)$\par
+Conversion of an arbitrary Gröbner basis of a zero-dimensional ideal to one w.r.t.  $\leq$\par
+\textbf{Given:} a Gröbner basis G w.r.t. some decidable term order  $\leq'$  such that  $\text{Id}(G)$  is zero-dimensional, and a new term order  $\leq$  that satisfies (D)\par
+\textbf{Find:} the reduced Gröbner basis F of  $\text{Id}(G)$  w.r.t.  $\leq$  and the set R of reduced terms w.r.t.  $\text{Id}(G)$  and  $\leq$\par
+\textbf{begin}\par
+$F \leftarrow \emptyset; H \leftarrow \emptyset$\par
+$t \leftarrow 1; R \leftarrow \{t\}$\par
+create a new indeterminate  $Y_1$\par
+$Y \leftarrow \{Y_1\}; q \leftarrow Y_1$\par
+\textbf{while} MINTERM(H,t) $≠$ false do\par
+$t \leftarrow u$  where MINTERM(H,t) = (true,u)\par
+$h \leftarrow$  a normal form of t modulo G w.r.t. the old term order  $\leq'$\par
+$p \leftarrow h + q$\par
+$C \leftarrow$  the set of coefficients in  $K[\underline{Y}]$  of\par
+$p \in K[\underline{Y}][X_1, \ldots, X_n]$\par
+\textbf{if} the system  $S = \{f = 0 \mid f \in C\}$  of linear equations in the indeterminates Y has a solution then\par
+$\{c_s \in K \mid s \in R\} \leftarrow$  a solution of S\par
+$g \leftarrow t + \sum_{s \in R} c_s s$\par
+$H \leftarrow H \cup \{t\}$\par
+$F \leftarrow F \cup \{g\}$\par
+\textbf{else}  $R \leftarrow R \cup \{t\}$\par
+create a new indeterminate  $Y_t$\par
+$Y \leftarrow Y \cup \{Y_t\}$\par
+$q \leftarrow Y_t h + q$\par
+\textbf{end}\par
+\textbf{end}\par
+return(F,R)\par
+\textbf{end} CONVGRÖBNER\par
+\endgroup
+
+order that they are placed into $H$. Then by the way MINTERM chooses the $t_k$, the infinite sequence $\{t_k\}_{k \in \mathbb{N}}$ would have the property that $t_i \nmid t_j$ for all $i < j$, contradicting Dickson's lemma. Now assume the else-condition is satisfied infinitely many times. Note that the following invariant holds at the end of each run through the while-loop:
+
+\[
+\fitformula{q = \sum_ {s \in R} Y _ {s} h _ {s} \quad (h _ {s} \text {   the   normal   form   of   } s \text {   modulo   } G).}
+\]
+
+% Source PDF p. 444
+
+Now let $\{s_{k}\}_{k\in N}$ be the terms in R indexed in the order that they are placed into R. Then by Lemma 9.5 and the fact that the if-condition was false when $s_{k}$ was placed into R, the ideal $\operatorname{Id}(G)$ contains no polynomial of the form
+
+\[
+\fitformula{f _ {k} = s _ {k} + \sum_ {i = 1} ^ {k - 1} a _ {i} s _ {i} \quad (k \in \mathbb {N}).}
+\]
+
+From this we easily conclude that $\overline{s_i} \neq \overline{s_j}$ for $i \neq j$, and that $\{\overline{s_k} \mid k \in \mathbb{N}\}$ is linearly independent in $K[\underline{X}] / \mathrm{Id}(G)$, contradicting the zero-dimensionality of $\mathrm{Id}(G)$.
+
+\noindent\textit{Correctness:} We will repeatedly make use of the fact that the sequence of terms chosen by MINTERM in the successive runs through the while-loop is strictly ascending. A moment's thought shows that the following are invariants that hold at the end of each run through the while-loop:
+
+(i) $F \subseteq \operatorname{Id}(G)$, and
+
+(ii) $R = \{v\in T\mid v\leq t,$ and $s\nmid v$ for all $s\in H\}$.
+
+Now let the output set F consist of the polynomials $\{g_{1},\ldots,g_{m}\}$ indexed in the order of their placement into F, let $s_{i}$ be the value of t at the time when $g_{i}$ was placed into F, and let $H_{i}$ and $R_{i}$ be the values of H and R, respectively, at that point in time. Then clearly
+
+\[
+\fitformula{H _ {i} = \{s _ {1}, \dots , s _ {i} \}.}
+\]
+
+Also, $s_{1} < \cdots < s_{m}$, and $s_{j} \nmid s_{k}$ for j < k. It follows that there are no divisibilities among the $s_{i}$ at all. Furthermore,
+
+\[
+\fitformula{T (g _ {i}) \setminus \{s _ {i} \} \subseteq R _ {i} \quad (1 \leq i \leq m)}
+\]
+
+by the construction of $g_i$, and so $s_i = \mathrm{HT}(g_i)$ w.r.t. $\leq$ because the elements of $R_i$ are earlier choices made by MINTERM. Moreover, the invariant (ii) above implies that $g_i$ is in normal form modulo $\{g_1, \ldots, g_{i-1}\}$ and thus modulo $F \setminus \{g_i\}$.
+
+We have proved that $F$ is reduced. By (i) above, we also have $F \subseteq I$, where $I = \operatorname{Id}(G)$. To see that it is a Gröbner basis of $I$, we show that for every $s \in \mathrm{HT}(I)$, there exists $1 \leq i \leq m$ with $s_i | s$. Assume for a contradiction that this is not the case for some $s = \mathrm{HT}(f)$ with $f \in I$. We may assume w.l.o.g. that $f$ is in normal form modulo $F$. Now $s$ cannot be above the value of $t$ in the last run through the loop because then the algorithm would have continued to run. Hence $s$ must satisfy
+
+\[
+\fitformula{t _ {1} <   s \leq t _ {2}}
+\]
+
+for two successive values $t_1$ and $t_2$ of $t$. Since it is not divisible by any $s_j$ ($1 \leq j \leq m$) at all, $s$ is not divisible by any element of the value of $H$ at the time when $t_{2}$ was chosen by MINTERM. It follows that $t_{2} = s$. Let $s' \in T(f) \setminus \{s\}$. Then $s' < s$, and $s'$ is not divisible by anything in $\mathrm{HT}(F)$, hence not by anything in the current value of H. Everything that is strictly between $t_{1}$ and s is divisible by something in that value of H by the choices that MINTERM makes. We see that $s' \leq t_{1}$, and thus $s'$ is in the current value of R by (ii) above. It now follows that the if-condition must detect f and place s into H, a contradiction.
+
+% Source PDF p. 445
+
+It remains to prove that the final value of $R$ equals $\mathrm{RT}(I)$ w.r.t. $\leq$. This is immediate from (ii) above together with the fact that all terms above the final value of $t$ are multiples of $H_m = \mathrm{HT}(F)$.
+
+We will now prove that the lexicographical term order satisfies (D) and give the algorithm MINTERM for this special case. We need a combinatorial lemma.

@@ -1,0 +1,35 @@
+% Source PDF p. 167
+
+\textbf{Theorem 4.25.} Let $G = (V, E)$ be a graph. The spanning tree polytope of G is described by the following inequalities
+
+\[
+\begin{array}{r c l l} \sum_ {e \in E [ S ]} x _ {e} & \leq & | S | - 1 & \emptyset \neq S \subset V \\ \sum_ {e \in E} x _ {e} & = & | V | - 1 \\ x _ {e} & \geq & 0 & e \in E. \end{array}\tag{4.20}
+\]
+
+\emph{Proof.} The statement is true if $G$ is not connected, since in that case the spanning tree polytope is empty and the system (4.20) is infeasible. Indeed, given a connected component $S \neq \emptyset$, we have that $\sum_{e \in E} x_e = \sum_{e \in E[S]} x_e + \sum_{e \in E[V \setminus S]} x_e \leq (|S| - 1) + (|V \setminus S| - 1) = |V| - 2$.
+
+Hence we assume that G is connected. It suffices to show that, for every $c \in R^{E}$, the linear programming problem $\max\{cx : x \text{ satisfies (4.20)}\}$ has an optimal solution that is the incidence vector of a spanning tree. In order to show this, we present an algorithm that constructs such a tree. We refer to $c_{e}$ as the cost of edge $e \in E$.
+
+Let $F_0 := \emptyset$. For $i = 1, \ldots, n - 1$, let $e_i$ be an edge of maximum cost among all edges with endnodes in distinct connected components of $(V, F_{i-1})$, and let $F_i := F_{i-1} \cup \{e_i\}$.
+
+Clearly, $F_{n-1}$ is a spanning tree, and therefore its incidence vector $x^{*}$ is a feasible solution to (4.20). To show that it is an optimal solution to the linear program, we give a feasible dual solution $y^{*}$ such that $x^{*}, y^{*}$ satisfy complementary slackness (Theorem 3.8). The dual is
+
+\[
+\begin{array}{r c l l} \min \sum_ {\emptyset \neq S \subseteq V} (| S | - 1) y _ {S} \\ \sum_ {S: e \in E [ S ]} y _ {S} & \geq & c _ {e} & e \in E \\ y _ {S} & \geq & 0 & \emptyset \neq S \subset V. \end{array}\tag{4.21}
+\]
+
+Note that the variable $y_{V}$ is unrestricted in sign.
+
+% Source PDF p. 168
+
+For $i = 1, \ldots, n - 1$, let $S_{i}$ be the connected component of $(V, F_{i})$ containing both endnodes of $e_{i}$. Note that $S_{n-1} = V$. For $i = 1, \ldots, n - 2$, we define $y_{S_{i}}^{*} := c_{e_{i}} - c_{e_{j}}$, where j is the smallest index in $\{i + 1, \ldots, n - 1\}$ such that $S_{i} \subset S_{j}$. Let $y_{V}^{*} = c_{e_{n-1}}$ and $y_{S}^{*} = 0$ for all $S \subset V$ such that $S \neq S_{1}, \ldots, S_{n-1}$. Note that $c_{e_{1}} \geq c_{e_{2}} \geq \ldots \geq c_{e_{n-1}}$, therefore $y_{S}^{*}$ is nonnegative for every $S \subset V$.
+
+We show that $y^{*}$ is a feasible dual solution. Consider $e \in E$ and let $I := \{i : e \in E[S_i]\}$. Assume $I = \{j_1, j_2, \ldots, j_k\}$ where $j_1 \leq j_2 \leq \ldots \leq j_k$. Clearly $j_k = n - 1$. By definition both edges e and $e_{j_1}$ have endnodes in distinct components of $(V, F_{j_1 - 1})$, hence by the algorithm described above $c_{e_{j_1}} \geq c_e$. Therefore
+
+\[
+\sum_ {S: e \in E [ S ]} y _ {S} ^ {*} = \sum_ {i = 1} ^ {k} y _ {S _ {j _ {i}}} ^ {*} = \sum_ {i = 1} ^ {k - 1} (c _ {e _ {j _ {i}}} - c _ {e _ {j _ {i + 1}}}) + c _ {e _ {n - 1}} = c _ {e _ {j _ {1}}} \geq c _ {e}.
+\]
+
+This shows that $y^{*}$ is feasible and that, for $i = 1, \ldots, n - 1$, the dual constraint corresponding to edge $e_{i}$ is satisfied at equality. Thus, in order to prove that $x^{*}$ and $y^{*}$ satisfy complementary slackness, we only need to observe that, for $i = 1, \ldots, n - 1$, $|F_{i} \cap E[S_{i}]| = |S_{i}| - 1$, which implies that $\sum_{e \in E[S_{i}]} x_{e}^{*} = |S_{i}| - 1$.
+
+The algorithm presented in the proof of Theorem 4.25 solves the problem of computing a maximum cost spanning tree in a graph with costs on the edges. The algorithm is due to Kruskal [244]. It can be modified in a straightforward way to compute also a minimum cost spanning tree.

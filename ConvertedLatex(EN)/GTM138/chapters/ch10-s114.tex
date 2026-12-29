@@ -1,0 +1,67 @@
+% Source PDF p. 228
+
+\par\medskip\noindent\textbf{Definition 4.9.8.} The volume of this lattice, i.e. the absolute value of the determinant of any Z-basis of the above defined lattice is called the regulator of K and denoted $R(K)$. If $u_{1}, \ldots, u_{r}$ is a system of fundamental units of K (where $r = r_{1} + r_{2} - 1$), $R(K)$ can also be defined as the absolute value of the determinant of any of the $r \times r$ matrices extracted from the $r \times (r + 1)$ matrix
+
+\[
+\fitformula{\ln \left\| \sigma_ {j} (u _ {i}) \right\| _ {1 \leq i \leq r, 1 \leq j \leq r + 1},}
+\]
+
+where $\| x\|$ denotes the absolute value of $x$ if $x$ is real and the square of the modulus of $x$ if $x$ is complex (note that $L(x) = (\ln \| \sigma_i(x)\|)_{1\leq i\leq r + 1}$).
+
+The problem of computing regulators (or fundamental units) is closely linked to the problem of computing class numbers, and is one of the other main tasks of computational algebraic number theory.
+
+On the other hand, the problem of computing the subgroup of roots of unity $\symbf{\mu}(K)$ is not difficult. Note, for example, that if $r_{1} > 0$ then $\symbf{\mu}(K) = \{\pm 1\}$ since all other roots of unity are non-real. Hence, we can assume $r_{1} = 0$, and by the above theorem we must find integers $x_{i}$ such that for every $j$, $|\sigma_j(\sum_{1\leq i\leq n}x_i\omega_i)|^2 = 1$ where $\omega_{i}$ is an integral basis of $\mathbb{Z}_K$. If we set $\mathbf{x} = (x_1,\ldots ,x_n)$, this implies that
+
+% Source PDF p. 229
+
+\[
+\fitformula{Q (\mathbf {x}) = \sum_ {j} | \sigma_ {j} (\sum_ {1 \leq i \leq n} x _ {i} \omega_ {i}) | ^ {2} = n.}
+\]
+
+Conversely, the inequality between arithmetic and geometric mean shows that if $\rho \in \mathbb{Z}_K \setminus \{0\}$, then
+
+\[
+\fitformula{\sum_ {j} | \sigma_ {j} (\rho) | ^ {2} \geq n (\prod_ {j} | \sigma_ {j} (\rho) |) ^ {2 / n} \geq n}
+\]
+
+with equality if and only if all $|\sigma_{j}(\rho)|^{2}$ are equal. It follows that n is the minimum non-zero value of the quadratic form Q on $Z^{n}$, and that this minimum is attained when $|\sigma_{j}(\rho)| = 1$ for all j, where $\rho = \sum_{i} x_{i} \omega_{i}$. Finally, Theorem 4.9.7 (2) tells us that such a $\rho$ is a root of unity (see Exercise 25). Hence, the computation of the minimal vectors of the lattice $(\mathbb{Z}^{n}, Q)$ using, for example, the Fincke-Pohst Algorithm 2.7.7, will give us quite rapidly the set of roots of unity in K. Thus we have the following algorithm.
+
+\par\medskip\noindent\textbf{Algorithm 4.9.9} (Roots of Unity Using Fincke-Pohst). Let $K = \mathbb{Q}(\theta)$ be a number field of degree $n$ and $T$ the minimal monic polynomial of $\theta$ over $\mathbb{Q}$. This algorithm computes the order $w(K)$ of the group of roots of unity $\symbf{\mu}(K)$ of $K$ (hence $\symbf{\mu}(K)$ will be equal to the set of powers of a primitive $w(K)$-th root of unity).
+
+\par\noindent\textbf{1. [Initialize]} Using Algorithm 4.1.11 compute the signature $(r_1, r_2)$ of $K$. If $r_1 > 0$, output $w(K) = 2$ and terminate the algorithm. Otherwise, using Algorithm 6.1.8 of Chapter 6, compute an integral basis $\omega_1, \ldots, \omega_n$ of $K$ as polynomials in $\theta$.
+
+\par\noindent\textbf{2. [Compute matrix]} Using Algorithm 3.6.6, compute a reasonably accurate value of $\theta$ and its conjugates $\sigma_{j}(\theta)$ as the roots of $T$, then the numerical values of $\sigma_{j}(\omega_{k})$. Finally, compute a reasonably accurate approximation to
+
+\[
+\fitformula{a _ {i, j} \leftarrow \sum_ {1 \leq k \leq n} \sigma_ {k} (\omega_ {i}) \overline {{\sigma_ {k}}} (\omega_ {j})}
+\]
+
+(note that this will be a real number), and let $A$ be the symmetric matrix $A = (a_{i,j})_{1\leq i,j\leq n}$.
+
+\par\noindent\textbf{3. [Apply Fincke-Pohst]} Apply Algorithm 2.7.7 to the matrix $A$ and the constant $C = n + 0.1$.
+
+\par\noindent\textbf{4. [Final check]} Set $s \leftarrow 0$. For each pair $(\mathbf{x}, -\mathbf{x})$ with $(x_1, \ldots, x_n)$ which is output by Algorithm 2.7.7, set $\rho \leftarrow \sum_{1 \leq i \leq n} x_i \omega_i$, and set $s \leftarrow s + 1$ if $\rho$ is a root of unity (this can be checked exactly in several easy ways, see Exercise 26).
+
+5. Output $w(K) \leftarrow 2s$ and terminate the algorithm.
+
+% Source PDF p. 230
+
+\par\medskip\noindent\textbf{Remark.} The quadratic form Q considered here is, not surprisingly, the same as the one that we used for the polynomial reduction Algorithm 4.4.11. Note however that in POLRED we only wanted small vectors in the lattice, corresponding to algebraic numbers of degree exactly equal to n, while here we want the smallest vectors, and they correspond in general to algebraic numbers of degree less than n. Note also that in practice all the vectors output in step 4 correspond to roots of unity.
+
+We can also give an algorithm based on those of Section 4.5.3 as follows.
+
+\par\medskip\noindent\textbf{Algorithm 4.9.10} (Roots of Unity Using the Subfield Problem). Let $K = \mathbb{Q}(\theta)$ be a number field of degree n and T the minimal monic polynomial of $\theta$ over Q. This algorithm computes the order $w(K)$ of the group of roots of unity $\symbf{\mu}(K)$ of K (hence $\symbf{\mu}(K)$ will be equal to the set of powers of a primitive $w(K)$-th root of unity).
+
+\par\noindent\textbf{1. [Initialize]} Using Algorithm 4.1.11 compute the signature $(r_1, r_2)$ of $K$. If $r_1 > 0$, output $w(K) = 2$ and terminate the algorithm. Otherwise, using Algorithm 6.1.8 of Chapter 6, compute the discriminant $d(K)$ of $K$, and set $w \leftarrow 1$.
+
+\par\noindent\textbf{2. [Compute primes]} Let L be the list of primes p such that $(p-1) \mid n$ (since n is very small, L can be simply obtained by trial division). Let c be the number of elements of L, and set $i \leftarrow 0$.
+
+\par\noindent\textbf{3. [Get next prime and exponent]} Set $i \leftarrow i + 1$. If i > c output w and terminate the algorithm. Otherwise, let p be the i-th element in the list L, set
+
+\[
+\fitformula{k \leftarrow \left\lfloor \frac {v _ {p} (d (K))}{n} + \frac {1}{p - 1} \right\rfloor ,}
+\]
+
+and set $j \leftarrow 0$.
+
+\par\noindent\textbf{4. [Test cyclotomic polynomials]} Set $j \leftarrow j + 1$. If $j > k$, go to step 3. Otherwise, applying Algorithm 4.5.4 to $A(X) = \Phi_{p^j}(X)$ and $B(X) = T(X)$ (where $\Phi_{p^j}(X) = \sum_{i=0}^{p-1} X^{ip^{j-1}}$ is the $p^j$-th cyclotomic polynomial) determine whether $K$ has a subfield isomorphic to $\mathbb{Q}(\zeta_{p^j})$ (where $\zeta_{p^j}$ is some root of $\Phi_{p^j}(X)$, i.e. a primitive $p^j$-th root of unity). If it does, go to step 4, and if not, set $w \leftarrow wp^{j-1}$ and go to step 3.

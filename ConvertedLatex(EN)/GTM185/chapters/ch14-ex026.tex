@@ -1,0 +1,49 @@
+% Source PDF p. 476
+
+\begin{exercise}
+\textbf{Exercise 9.} Compute the table of coset leaders for the [7,4,3] Hamming code from (2.2). Use syndrome decoding to decode the received word (1, 1, 0, 1, 1, 1, 0).
+
+% Source PDF p. 477
+
+\end{exercise}
+Here is another example of a linear code, this time over the field $F_{4} = F_{2}[\alpha]/\langle\alpha^{2} + \alpha + 1\rangle$. Consider the code C with n = 8, k = 3 over $F_{4}$ defined by the generator matrix:
+
+\[
+G = \left( \begin{array}{c c c c c c c c} 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 \\ 0 & 0 & 1 & 1 & \alpha & \alpha & \alpha^ {2} & \alpha^ {2} \\ 0 & 1 & \alpha & \alpha^ {2} & \alpha & \alpha^ {2} & \alpha & \alpha^ {2} \end{array} \right).\tag{2.4}
+\]
+
+Note that G does not have the systematic form we saw above for the Hamming code's generator matrix. Though this is not an impediment to encoding, we can also obtain a systematic generator matrix for C by row-reduction (Gauss-Jordan elimination). This corresponds to changing basis in C; the image of the encoding map $E : F_{4}^{3} \to F_{4}^{8}$ is not changed. It is a good exercise in finite field arithmetic to perform this computation by hand. It can also be done in Maple as follows. For simplicity, we will write a for $\alpha$ within Maple. To work in $F_{4}$ we begin by defining a as a root of the polynomial $x^{2} + x + 1$ as above.
+
+\[
+\text { alias } (a = \text { RootOf } (x ^ {2} + x + 1)):
+\]
+
+The generator matrix G is entered as
+
+\[
+\begin{array}{l} \text {m} := \text {array} (1.. 3, 1.. 8, [ [ 1, 1, 1, 1, 1, 1, 1, 1, 1 ], \\ \qquad [ 0, 0, 1, 1, a, a, a ^ {\wedge} 2, a ^ {\wedge} 2 ], [ 0, 1, a, a ^ {\wedge} 2, a, a ^ {\wedge} 2, a, a ^ {\wedge} 2 ] ]) \end{array} :
+\]
+
+Then the command
+
+\[
+\mathrm{mr} := \text { Gaussjord } (\mathrm{m}) \mod 2;
+\]
+
+will perform Gauss-Jordan elimination with coefficients treated as elements of $\mathbb{F}_4$. (Recall Maple's capitalization convention for unevaluated function calls, discussed in §1.) The result should be
+
+\[
+\left( \begin{array}{c c c c c c c c} 1 & 0 & 0 & 1 & a & a + 1 & 1 & 0 \\ 0 & 1 & 0 & 1 & 1 & 0 & a + 1 & a \\ 0 & 0 & 1 & 1 & a & a & a + 1 & a + 1 \end{array} \right).
+\]
+
+Note that $a^{2}$ is replaced by its reduced form $a + 1$ everywhere here.
+
+In the reduced matrix, the second row has five nonzero entries. Hence the minimum distance d for this code is $\leq 5$. By computing all $4^{3}-1=63$ nonzero codewords, it can be seen that d=5. It is often quite difficult to determine the exact minimum distance of a code (especially when the number of nonzero codewords, $q^{k}-1$, is large).
+
+To conclude this section, we will develop a relationship between the minimum distance of a linear code and the form of parity check matrices for the code.
+
+\textbf{(2.5) Proposition.} Let C be a linear code with parity check matrix H. If no collection of $\delta - 1$ distinct rows of H is a linearly dependent subset of $F_{q}^{n-k}$, then the minimum distance d of C satisfies $d \geq \delta$.
+
+% Source PDF p. 478
+
+\textbf{PROOF.} We use the result of Exercise 4. Let $x \in C$ be a nonzero codeword. From the equation xH = 0 in $F_{q}^{n-k}$, we see that the components of x are the coefficients in a linear combination of the rows of H summing to the zero vector. If no collection of $\delta - 1$ distinct rows is linearly dependent, then x must have at least $\delta$ nonzero entries. Hence $d \geq \delta$. \ensuremath{\square}

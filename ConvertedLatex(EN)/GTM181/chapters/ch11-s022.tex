@@ -1,0 +1,67 @@
+% Source PDF p. 255
+
+\noindent\textbf{Definition 10.27} Multistep methods for the approximate solution of the initial value problem
+\[
+u^{\prime} = f (x, u), \quad u (x_{0}) = u_{0},
+\]
+construct approximations $u_{j}$ to the exact solution $u(x_{j})$ at the equidistant grid points
+\[
+x_{j} := x_{0} + j h, \quad j = 1, 2, \dots ,
+\]
+with step size $h$ by
+\[
+u_{j + r} + a_{r - 1} u_{j + r - 1} + \dots + a_{0} u_{j} = h \varphi (x_{j}, u_{j}, \ldots , u_{j + r - 1}; h)
+\]
+for $j = 0,1,\ldots$. Here $\varphi$ is a function of $r + 2$ variables given in terms of $f$, and $a_0,\ldots ,a_{r - 1}$ are constants.
+
+% Source PDF p. 256
+
+To start such a multistep method involving r steps, r starting values $u_{0}, u_{1}, \ldots, u_{r-1}$ are required. For example, these can be approximately computed from the initial value $u_{0}$ by a single-step method such as the Runge–Kutta method.
+
+A particular class of multistep methods is obtained by approximating the integral in
+\[
+u (x_{j + r}) - u (x_{j + r - k}) = \int_{x_{j + r - k}}^{x_{j + r}} f (\xi , u (\xi)) d \xi
+\]
+with $1 \leq k \leq r$ by an interpolatory quadrature, i.e., by
+\[
+\int_{x_{j + r - k}}^{x_{j + r}} f (\xi , u (\xi)) d \xi \approx \int_{x_{j + r - k}}^{x_{j + r}} p (\xi) d \xi ,
+\]
+where $p \in P_s$ with $0 \leq s \leq r$ is the uniquely determined polynomial with the interpolation property
+\[
+p (x_{j + m}) = f (x_{j + m}, u_{j + m}), \quad m = 0, \dots , s,
+\]
+i.e., by setting
+\[
+u_{j + r} - u_{j + r - k} = \int_{x_{j + r - k}}^{x_{j + r}} p (\xi) d \xi .\tag{10.21}
+\]
+Integrating the Lagrange representation (8.2) of the interpolation polynomial shows that these multistep methods are of the form
+\[
+u_{j + r} - u_{j + r - k} = h \sum_{m = 0}^{s} b_{m} f (x_{j + m}, u_{j + m})
+\]
+with coefficients $b_0, \ldots, b_s$ depending on $r, k$, and $s$.
+
+From (10.21) we can generate a variety of methods by choosing the number of steps r, the number $s + 1$ of interpolation points, and the number k of integration intervals appropriately. We briefly report on some of these methods.
+
+The Adams-Bashforth method, introduced by Adams and Bashforth in 1883, is obtained by taking $k = 1$ and $s = r - 1$. For $r = 1$ the interpolation polynomial is a constant, and therefore
+\[
+u_{j + 1} = u_{j} + h f (x_{j}, u_{j}).\tag{10.22}
+\]
+For $r = 2$ the interpolation is linear and leads to
+\[
+u_{j + 2} = u_{j + 1} + \frac{h}{2} [ 3 f (x_{j + 1}, u_{j + 1}) - f (x_{j}, u_{j}) ]\tag{10.23}
+\]
+(see Problem 10.12). The Adams–Bashforth method is explicit. Clearly. (10.22) coincides with the Euler method from Definition 10.8.
+
+% Source PDF p. 257
+
+The Adams–Moulton method, devised by Moulton during World War I, is given by k = 1 and s = r. For r = 1 the interpolation is linear, whence
+\[
+u_{j + 1} = u_{j} + \frac{h}{2} [ f (x_{j + 1}, u_{j + 1}) + f (x_{j}, u_{j}) ].\tag{10.24}
+\]
+For $r = 2$ the interpolation is quadratic, leading to
+\[
+u_{j + 2} = u_{j + 1} + \frac{h}{12} \left[ 5 f (x_{j + 2}, u_{j + 2}) + 8 f (x_{j + 1}, u_{j + 1}) - f (x_{j}, u_{j}) \right]\tag{10.25}
+\]
+(see Problem 10.12). The Adams–Moulton method is implicit. One iteration step for the solution of the nonlinear equation for $u_{j+r}$ starting with the approximation given by the corresponding Adams–Bashforth method leads to a predictor corrector method. Clearly, (10.24) coincides with the implicit Euler method from Definition 10.10.
+
+The explicit method for k = 2 and s = r - 1 is known as the Nyström method, and the implicit method for k = 2 and s = r is called the Milne-Thomson method (see Problem 10.14).

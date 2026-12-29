@@ -1,0 +1,61 @@
+% Source PDF p. 184
+
+\noindent\textbf{Theorem 8.30} Let $m = 2\ell - 1$ with $\ell \in \mathbb{N}$ and $\ell \geq 2$. Then, given $n + 1$ values $y_0, \ldots, y_n$ and $m - 1$ boundary data $a_1, \ldots, a_{\ell-1}$ and $b_1, \ldots, b_{\ell-1}$, there exists a unique spline $s \in S_m^n$ satisfying the interpolation conditions
+\[
+s (x_{j}) = y_{j}, \quad j = 0, \dots , n,\tag{8.29}
+\]
+and the boundary conditions
+\[
+s^{(j)} (a) = a_{j}, \quad s^{(j)} (b) = b_{j}, \quad j = 1, \dots , \ell - 1.\tag{8.30}
+\]
+\noindent\emph{Proof.} Representing the spline in the form (8.25), i.e.,
+\[
+s (x) = \sum_{k = 0}^{m} \alpha_{k} u_{k} + \sum_{k = 1}^{n - 1} \beta_{k} v_{k},\tag{8.31}
+\]
+% Source PDF p. 185
+
+it follows that the interpolation conditions (8.29) and boundary conditions (8.30) are satisfied if and only if the $m + n$ coefficients $\alpha_0, \ldots, \alpha_m$ and $\beta_1, \ldots, \beta_{n-1}$ solve the system
+\[
+\sum_{k = 0}^{m} \alpha_{k} u_{k} (x_{j}) + \sum_{k = 1}^{n - 1} \beta_{k} v_{k} (x_{j}) = y_{j}, \quad j = 0, \ldots , n,
+\]
+\[
+\sum_{k = 0}^{m} \alpha_{k} u_{k}^{(j)} (a) + \sum_{k = 1}^{n - 1} \beta_{k} v_{k}^{(j)} (a) = a_{j}, \quad j = 1, \ldots , \ell - 1,\tag{8.32}
+\]
+\[
+\sum_{k = 0}^{m} \alpha_{k} u_{k}^{(j)} (b) + \sum_{k = 1}^{n - 1} \beta_{k} v_{k}^{(j)} (b) = b_{j}, \quad j = 1, \dots , \ell - 1,
+\]
+of $m + n$ linear equations. By Lemma 8.29 the homogeneous form of the system (8.32) has only the trivial solution. Therefore, the inhomogeneous system (8.32) is uniquely solvable, and the proof is finished. $\square$
+
+In principle, for the actual computation of the interpolating spline, it is possible to use the linear system (8.32). However, as a consequence of the global nature of the basis functions (8.24), this system turns out to be ill-conditioned. Therefore, it is preferable to use the corresponding linear system derived from another set of basis functions known as basic splines, or simply B-splines. As opposed to the splines (8.24), the B-splines have local support, i.e., they differ from zero only within $m + 1$ neighboring subintervals.
+
+For the sake of simplicity we confine our analysis of B-splines to the case of an equidistant subdivision of step length h. We set
+\[
+B_{0} (x) := \left\{ \begin{array}{l l} 1, & | x | \leq 0. 5, \\ 0, & | x | > 0. 5, \end{array} \right.
+\]
+and define recursively
+\[
+B_{m + 1} (x) := \int_{x - \frac{1}{2}}^{x + \frac{1}{2}} B_{m} (y) d y, \quad x \in \mathbb{R}, \quad m = 0, 1, \dots .\tag{8.33}
+\]
+Then, by induction, it can be seen that the $B_{m}$ are $(m-1)$ -times continuously differentiable and nonnegative, vanish outside the interval $[-m/2-1/2,m/2+1/2]$, and reduce to a polynomial of degree m in each of the intervals $[i,i+1]$ for m odd and $[i-1/2,i+1/2]$ for m even for i an integer; i.e., the $B_{m}$ are splines of order m on an integer grid if m is odd and on a half integer grid if m is even.
+
+% Source PDF p. 186
+
+Elementary integrations show that
+\[
+B_{1} (x) = \left\{ \begin{array}{l l} 1 - | x |, & | x | \leq 1, \\ 0, & | x | \geq 1, \end{array} \right.\tag{8.34}
+\]
+\[
+B_{2} (x) = \frac{1}{2} \left\{ \begin{array}{l l} 2 - (| x | - 0. 5)^{2} - (| x | + 0. 5))^{2}, & | x | \leq 0. 5, \\ (| x | - 1. 5)^{2}, & 0. 5 \leq | x | \leq 1. 5, \\ 0, & | x | \geq 1. 5, \end{array} \right.\tag{8.35}
+\]
+\[
+B_{3} (x) = \frac{1}{6} \left\{ \begin{array}{l l} (2 - | x |)^{3} - 4 (1 - | x |)^{3}, & | x | \leq 1, \\ (2 - | x |)^{3}, & 1 \leq | x | \leq 2, \\ 0, & | x | \geq 2. \end{array} \right.\tag{8.36}
+\]
+Graphs of these B-splines are given in Figure 8.1.
+
+\begin{center}\includegraphics[width=.72\linewidth,height=.39\textheight,keepaspectratio]{images/5711283b71ab631aba65e6985199818f3dc8506320281fcfc6d461cadfd2b0e1.jpg}\end{center}
+
+\begin{center}\includegraphics[width=.72\linewidth,height=.39\textheight,keepaspectratio]{images/48594e7158a1a07cbb822a9591fce4faf7dca1af968e2e43f5afac5d9a7ad65a.jpg}\end{center}
+
+\begin{center}\includegraphics[width=.72\linewidth,height=.39\textheight,keepaspectratio]{images/2bdf1f0768e86ff11e44fead537ff2d98d6b0bb6a50fad85d85fd90e14ebaeb7.jpg}\end{center}
+
+\noindent\textbf{FIGURE 8.1.} B-splines $B_{1}, B_{2}$, and $B_{3}$

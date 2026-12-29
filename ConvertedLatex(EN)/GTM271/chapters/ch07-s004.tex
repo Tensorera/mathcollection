@@ -1,0 +1,63 @@
+% Source PDF p. 59
+
+\textbf{Proposition 2.1.} The sets K and $K^{C}$ coincide.
+
+\emph{Proof.} It suffices to show that (i) if C is a minimal cover of K, the inequality $\sum_{i\in C}x_{i}\leq|C|-1$ is valid for K and (ii) the inequality $\sum_{i=1}^{n}a_{i}x_{i}\leq b$ is valid for $K^{C}$. The first statement follows from the fact that the knapsack cannot contain all the items in a minimal cover.
+
+Let $\bar{x}$ be a vector in $K^{C}$ and let $J := \{j : \bar{x}_{j} = 1\}$. Suppose $\sum_{i=1}^{n} a_{i} \bar{x}_{i} > b$ or equivalently $\sum_{i \in J} a_{i} > b$. Let C be a minimal subset of J such that $\sum_{i \in C} a_{i} > b$. Then obviously C is a minimal cover and $\sum_{i \in C} \bar{x}_{i} = |C|$. This contradicts the assumption $\bar{x} \in K^{C}$ and the second statement is proved.
+
+So the 0,1 knapsack problem $\max\{cx : x \in K\}$ can also be formulated as $\max\{cx : x \in K^{C}\}$. The constraints that define K and $K^{C}$ look quite different. The set K is defined by a single inequality with nonnegative integer coefficients whereas $K^{C}$ is defined by many inequalities (their number may be exponential in n) whose coefficients are 0,1. Which of the two formulations is “better”? This question has great computational relevance and the answer depends on the method used to solve the problem. In this book we focus on algorithms based on linear programming relaxations (remember Sect. 1.2) and for these algorithms, the answer can be stated as follows:
+
+% Source PDF p. 60
+
+Assume that $\{(x,y):A_1x + G_1y\leq b_1,x\text{ integral}\}$ and $\{(x,y):A_2x + G_2y\leq b_2,x\text{ integral}\}$ represent the same mixed integer set $S$ and consider their linear relaxations $P_{1} = \{(x,y):A_{1}x + G_{1}y\leq b_{1}\}$, $P_{2} = \{(x,y):A_{2}x + G_{2}y\leq b_{2}\}$. If $P_{1}\subset P_{2}$ the first representation is better. If $P_{1} = P_{2}$ the two representations are equivalent and if $P_{1}\setminus P_{2}$ and $P_{2}\setminus P_{1}$ are both nonempty, the two representations are incomparable.
+
+Next we discuss how to compare the two linear relaxations $P_{1}$ and $P_{2}$. If, for every inequality $a_{2}x + g_{2}y \leq \beta_{2}$ in $A_{2}x + G_{2}y \leq b_{2}$, the system
+
+\[
+u A _ {1} = a _ {2}, u G _ {1} = g _ {2}, u b _ {1} \leq \beta_ {2}, u \geq 0
+\]
+
+admits a solution $u \in R^{m}$, where m is the number of components of $b_{1}$, then every inequality defining $P_{2}$ is implied by the set of inequalities that define $P_{1}$ and therefore $P_{1} \subseteq P_{2}$. Indeed, every point in $P_{1}$ satisfies the inequality $(uA_{1})x + (uG_{1})y \leq ub_{1}$ for every nonnegative $u \in R^{m}$; so in particular every point in $P_{1}$ satisfies $a_{2}x + g_{2}y \leq \beta_{2}$ whenever u satisfies the above system.
+
+Farkas's lemma, an important result that will be proved in Chap. 3, implies that the converse is also true if $P_{1}$ is nonempty. That is
+
+Assume $P_{1} \neq \emptyset$. $P_{1} \subseteq P_{2}$ if and only if for every inequality $a_{2}x + g_{2}y \leq \beta_{2}$ in $A_{2}x + G_{2}y \leq b_{2}$ the system $uA_{1} = a_{2}$, $uG_{1} = g_{2}$, $ub_{1} \leq \beta_{2}$, $u \geq 0$ is feasible.
+
+This fact is of fundamental importance in comparing the tightness of different linear relaxations of a mixed integer set. These conditions can be checked by solving linear programs, one for each inequality in $A_{2}x + G_{2}y \leq b_{2}$.
+
+We conclude this section with two examples of 0, 1 knapsack sets, one where the minimal cover formulation is better than the knapsack formulation and another where the reverse holds. Consider the following 0, 1 knapsack set
+
+\[
+K := \{x \in \{0, 1 \} ^ {3}: 3 x _ {1} + 3 x _ {2} + 3 x _ {3} \leq 5 \}.
+\]
+
+Its minimal cover formulation is
+
+\[
+K ^ {C} := \left\{x \in \{0, 1 \} ^ {3}: \begin{array}{c c c c} x _ {1} & + x _ {2} & & \leq 1 \\ x _ {1} & & + x _ {3} & \leq 1 \\ & x _ {2} & + x _ {3} & \leq 1 \end{array} \right\}.
+\]
+
+% Source PDF p. 61
+
+The corresponding linear relaxations are the sets
+
+\[
+P := \{x \in [ 0, 1 ] ^ {3}: 3 x _ {1} + 3 x _ {2} + 3 x _ {3} \leq 5 \}, \text {   and   }
+\]
+
+\[
+P ^ {C} := \left\{x \in [ 0, 1 ] ^ {3}: \begin{array}{c c c c} x _ {1} & + x _ {2} & & \leq 1 \\ x _ {1} & & + x _ {3} & \leq 1 \\ & x _ {2} & + x _ {3} & \leq 1 \end{array} \right\}.
+\]
+
+respectively. By summing up the three inequalities in $P^C$ we get
+
+\[
+2 x _ {1} + 2 x _ {2} + 2 x _ {3} \leq 3
+\]
+
+which implies $3x_{1} + 3x_{2} + 3x_{3} \leq 5$. Thus $P^{C} \subseteq P$. The inclusion is strict since, for instance $(1, \frac{2}{3}, 0) \in P \setminus P^{C}$. In other words, the minimal cover formulation is strictly better than the knapsack formulation in this case.
+
+Now consider a slightly modified example. The knapsack set $K := \{x \in \{0,1\}^{3} : x_{1} + x_{2} + x_{3} \leq 1\}$ has the same minimal cover formulation $K^{C}$ as above, but this time the inclusion is reversed: We have $P := \{x \in [0,1]^{3} : x_{1} + x_{2} + x_{3} \leq 1\} \subseteq P^{C}$. Furthermore $(\frac{1}{2}, \frac{1}{2}, \frac{1}{2}) \in P^{C} \setminus P$. In other words, the knapsack formulation is strictly better than the minimal cover formulation in this case.
+
+One can also construct examples where neither formulation is better (Exercise 2.2). In Sect. 7.2.1 we will show how to improve minimal cover inequalities through a procedure called lifting.

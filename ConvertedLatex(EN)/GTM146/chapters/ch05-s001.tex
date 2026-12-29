@@ -1,0 +1,57 @@
+% Source PDF p. 49
+
+To encode M, first form the string
+
+\[
+N / \delta (0, 0) / \delta (0, 1) / \delta (0, \mathbf{B}) / \delta (1, 0) / \delta (1, 1) / \delta (1, \mathbf{B}) / \dots / \delta (N - 1, \mathbf{B})\tag{3.2}
+\]
+
+and then encode it by concatenating the codings of its various parts. This defines a mapping $\gamma$ from the set of normalised binary Turing machines into N, where
+
+\[
+\begin{array}{r c l}
+\gamma (\mathcal{M}) & \equiv & \operatorname{code} (N) \cdot \operatorname{code} (/) \cdot \operatorname{code} (\delta (0, 0)) \cdot \operatorname{code} (/) \\
+& & \cdot \operatorname{code} (\delta (0, 1)) \cdot \operatorname{code} (/) \dots \operatorname{code} (\delta (N - 1, \mathbf{B})).
+\end{array}
+\]
+
+For a given nonnegative integer $\nu$ we can decide whether or not $\nu$ belongs to $\operatorname{range}(\gamma)$; in other words, $\operatorname{range}(\gamma)$ is a recursive set. To make this decision, we first note that 0 is not in the range of $\gamma$, since all our encodings have leftmost bit equal to 1; so we may assume that $\nu \geq 1$. Identifying $\nu$ with its minimal binary representation (the one with the fewest bits), we check whether the number of bits of $\nu$ is a multiple of 5; if it is not, then $\nu$ cannot belong to $\operatorname{range}(\gamma)$. If the number of bits of $\nu$ is a multiple of 5, we split $\nu$ into 5-bit blocks and attempt to decode each of these blocks using the inverse of the map code($\cdot$) defined above. If the attempt succeeds, and if the resulting string has the form (3.2) for some nonnegative integer N, then $\nu = \gamma(\mathcal{M})$ for the normalised binary Turing machine $\mathcal{M} \equiv (\mathcal{Q}, \delta, 0, N)$, where $\mathcal{Q} \equiv \{0,1,\ldots,N\}$ and the transition function (3.1) is given by the values $\delta(i, j)$ ($0 \leq i \leq N - 1$) read from (3.2); otherwise, $\nu \notin \operatorname{range}(\gamma)$.
+
+From now on, we identify $\mathcal{N}$ with $\operatorname{range}(\gamma)$ whenever it is convenient to do so. Accordingly, we say that a partial function $\varphi : \mathbf{N} \to  \mathbf{N}$ (respectively $\psi : \mathbf{N} \to  \mathbf{N}$) is computable if the partial function $\gamma \circ \varphi : \mathbf{N} \to  \mathbf{N}$ (respectively $\psi \circ \gamma^{-1} : \mathbf{N} \to  \mathbf{N}$) is computable. In line with the definition on page 35, a total computable function $f : \mathbf{N} \to  \mathbf{N}$ is also called an effective enumeration of the subset $\operatorname{range}(f)$ of N.
+
+\noindent\textbf{(3.6) Theorem.} There exists a one-one effective enumeration of $\mathcal{N}$ with computable inverse.
+
+\textit{Proof.} By Exercise (3.5.1), there is a strictly increasing total computable function f from N onto the (clearly infinite) recursive set range($\gamma$). The composite function $\gamma^{-1} \circ f$ is a one-one effective enumeration of $\mathcal{N}$. Moreover,
+
+\[
+\begin{array}{r c l l}
+\varphi (n) & = & f^{- 1} (n) & \text{ if } n \in \operatorname{range} (\gamma), \\
+& = & \text{ undefined } & \text{ if } n \notin \operatorname{range} (\gamma)
+\end{array}
+\]
+
+defines a computable partial function $\varphi : \mathbf{N} \to \mathbf{N}$, so the inverse $\varphi \circ \gamma$ of $\gamma^{-1} \circ f$ is a total computable function from $\mathcal{N}$ onto $\mathbf{N}$.
+
+In the remainder of this book, $n \mapsto M_{n}$ will denote a fixed one-one total computable function from $\mathbf{N}$ onto $\mathcal{N}$ with computable inverse; thus
+
+% Source PDF p. 50
+
+\[
+\mathcal{M} _{0}, \mathcal{M} _{1}, \mathcal{M} _{2}, \ldots
+\]
+
+is an effective enumeration of $\mathcal{N}$. The inverse of this mapping corresponds to an algorithm which, applied to any given normalised binary Turing machine M, produces a unique natural number $\nu$, called the index of M, such that $M = M_{\nu}$.
+
+By renaming the states, we can turn any given binary Turing machine into a normalised one. Denoting by $\varphi_{i}^{(n)}$ the partial function from $\mathbf{N}^{n}$ to N computed by $M_{i}$, and invoking the Church-Markov-Turing thesis, we therefore see that
+
+\[
+\varphi_{0} ^{(n)}, \varphi_{1} ^{(n)}, \varphi_{2} ^{(n)}, \dots\tag{3.3}
+\]
+
+is an enumeration, which we call the canonical enumeration, of the set of all computable partial functions from $\mathbf{N}^n$ to $\mathbf{N}$. For convenience, we usually denote $\varphi_i^{(1)}$ by $\varphi_i$.
+
+The natural number $\nu$ is known as an index of $\varphi_{\nu}^{(n)}$. Note that to each Turing machine computable partial function $\varphi: \mathbf{N}^n \to \mathbf{N}$ there correspond infinitely many distinct indices $i$ such that $\varphi = \varphi_i^{(n)}$. For, given a normalised binary Turing machine $\mathcal{M}$ that computes $\varphi$, we can construct, as follows, distinct normalised binary Turing machines $\mathcal{T}_0 \equiv \mathcal{M}$, $\mathcal{T}_1, \mathcal{T}_2, \ldots$, each of which computes $\varphi$: if the halt state of $\mathcal{T}_i$ is $m$, rename $m$ as $m + 1$, adapt the state transition function of $\mathcal{T}_i$ accordingly, and adjoin to $\mathcal{T}_i$ a new state $m$ that cannot be entered from any other state; the resulting normalised binary Turing machine is $\mathcal{T}_{i+1}$.
+
+The canonical enumeration (3.3) is effective in the informal sense that for each $n \geq 1$ there is an algorithm which, applied to an input pair $(i, u) \in \mathbf{N} \times \mathbf{N}^{n}$, computes $\varphi_{i}^{(n)}(u)$: simply run $M_{i}$ on the input $u_{1}0u_{2}0 \ldots 0u_{n}$, where $u \equiv (u_{1}, u_{2}, \ldots, u_{n})$. Thus the enumeration (3.3) should be the prime example of any satisfactory formal notion of an effective enumeration of a set of computable partial functions.
+
+Let $i \mapsto \theta_i$ be an enumeration of a set $S$ of computable partial functions from $\mathbf{N}^n$ into $N$; we say that this is an effective enumeration of $S$ if there exists a total computable function $f: \mathbf{N} \to  \mathbf{N}$ such that $\theta_i = \varphi_{f(i)}^{(n)}$ for each $i$. Taking $f(i) \equiv i$, we see immediately that the canonical enumeration is, indeed, effective in this formal sense.

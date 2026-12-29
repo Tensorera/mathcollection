@@ -1,0 +1,95 @@
+% Source PDF p. 398
+
+\noindent\textbf{Lemma 8.76} tells us that there exists $c \in C$ such that $J'$ is in normal position w.r.t. $Z$. We may now conclude from Proposition 8.77 that $J'$ contains polynomials $h_1$ and $h_2$ of the form
+
+\[
+\fitformula{h _ {1} = X _ {i _ {1}} - p _ {1} \quad \text { and } \quad h _ {2} = X _ {\imath_ {2}} - p _ {2}}
+\]
+
+with $p_1, p_2 \in K[Z]$. We see that the head terms of $h_1$ and $h_2$ w.r.t. $\leq$ are $X_{i_1}$ and $X_{i_2}$, respectively. The claim now follows from $J' \subseteq J$ together with (i) of the previous lemma.
+
+It is clear that when actually looking for the c of the lemma, we do not need to know what the bound k for the maximal number of unsuccessful tries is. It suffices to try different c until a hit is scored.
+
+We will now give an informal description of the modified algorithm ZPRIMDEC, proving correctness and termination as we go along. Suppose the field K satisfies the requirements of the algorithm ZPRIMDEC. Let F be a finite subset of $K[\underline{X}]$ such that $\operatorname{Id}(F)$ is zero-dimensional. Assume that F has already been preprocessed by PREDEC combined with a computation of the radical, so that all generators of univariate elimination ideals are irreducible. (It should be clear by now how the primary decomposition of the original ideal can be recovered.) Then one may proceed as follows:
+
+% Source PDF p. 399
+
+(1) Compute a reduced Gröbner basis of $\operatorname{Id}(F)$ w.r.t. some term order. If, possibly after renumbering variables, $G$ is of the form
+
+\[
+\fitformula{G = \left\{g _ {1}, X _ {2} - g _ {2}, \dots , X _ {n} - g _ {n} \right\}}
+\]
+
+with $g_{1}, \ldots, g_{n} \in K[X_{1}]$, then by Lemma 8.79, I in normal position w.r.t. $X_{1}$, and no further action is necessary. If G is not of this form, then, in view of (ii) of the lemma before the last one, there must be two variables $X_{i_{1}}$ and $X_{i_{2}}$ that do not occur as linear head terms in G. By the previous lemma, there exists $c \in K$ such that the ideal
+
+\[
+\fitformula{J = \operatorname{Id} (I, Z _ {1} + X _ {i _ {1}} + c X _ {i _ {2}})}
+\]
+
+contains polynomials $g_{1}$ and $g_{2}$ with $\mathrm{HT}(g_{1}) = X_{i_{1}}$ and $\mathrm{HT}(g_{2}) = X_{i_{2}}$. Furthermore, such a c can be found by trial and error, varying c and inspecting Gröbner bases of J w.r.t. a term order that satisfies $\{Z_{1}\} \ll \{X_{i_{1}}, X_{i_{2}}\}$. Inspection of the proof of Lemma 8.73 (ii) shows that we again have $J \cap K[\underline{X}] = I$.
+
+(2) When step (1) has been performed, the generator $f$ of $J \cap K[Z_1]$ is visible. This generator should now be factored and $J$ should be decomposed according to Lemma 8.5. There is no point in applying PREDEC to its full extent because the generators of all other univariate elimination ideals were already irreducible, so they cannot have changed. Note also that the prime factors of $f$ all have multiplicity 1 because $J$ is radical.
+
+(3) Now if we look at any one constituent $I'$ of the intersection obtained in step (2), then $I'$ is an ideal of $K[\underline{X}, Z_1]$ that has the same properties as the input ideal $\operatorname{Id}(F)$ had as an ideal of $K[\underline{X}]$. We have one more variable, but since $g_1, g_2 \in I'$, we know that there are at least two more variables that occur as linear head terms. It follows that the number of variables that do not occur as linear head terms has decreased by at least one. At most $n$ repetitions of the process will therefore take us to ideal bases $H$ in $K[Z_1, \ldots, Z_r, \underline{X}]$ of the form
+
+\[
+\fitformula{H = \left\{g _ {r}, Z _ {r - 1} - h _ {r - 1}, \dots , Z _ {1} - h _ {1}, X _ {1} - g _ {1}, \dots , X _ {n} - g _ {n} \right\}}
+\]
+
+with $h_1, \ldots, h_{r-1}, g_1, \ldots, g_n \in K[Z_r]$. The set $H$ is clearly a Gröbner basis w.r.t. any term order with
+
+\[
+\fitformula{\left\{Z _ {r} \right\} \ll \left\{Z _ {1}, \dots Z _ {r - 1}, X _ {1}, \dots X _ {n} \right\},}
+\]
+
+because that way, the head terms remain pairwise disjoint. Placing $Z_{1}, \ldots, Z_{r-1}$ lexicographically high, we may therefore conclude that
+
+\[
+\fitformula{\operatorname{Id} (H) \cap K [ Z _ {r}, \underline {{{X}}} ] = \left\{g _ {r}, X _ {1} - g _ {1}, \dots , X _ {n} - g _ {n} \right\}.}
+\]
+
+% Source PDF p. 400
+
+We see that this ideal is in normal position w.r.t. $Z_{r}$, and since in the last run through step (2), we have already decomposed so as to make $g_{r}$ irreducible, we see that this last ideal is already primary, i.e., it is prime in this case because everything was done on the level of the radical. It is now not hard to see that the intersection of the elimination ideals w.r.t. $\{X_{1},\ldots,X_{n}\}$ of the ideals that we have computed equals $\operatorname{Id}(F)$. This means that these elimination ideals are the primary components of $\operatorname{Id}(F)$.
+
+We mention that the choice between NORMPOS and the above step-by-step version involves yet another trade-off. On the one hand, the step-by-step version requires Gröbner basis computations with up to 2n variables as opposed to $n+1$ in NORMPOS. On the other hand, the maximal number of unsuccessful tries in each of the at most n steps of the step-by-step version is
+
+\[
+\fitformula{k = \binom {m _ {1} m _ {2}} {2},}
+\]
+
+where $m_{1}$ and $m_{2}$ are the degrees of two univariate polynomials in the respective ideal. Comparison with NORMPOS shows that there, the number of tries is, in the worst case, by orders of magnitude larger. This is a kind of situation that occurs quite frequently when Gröbner basis computations are involved: even the most sophisticated complexity theory is—at least at present—not strong enough to allow a clear decision between the two possible versions of the algorithm. One has therefore to rely on practical experience, and it is not impossible for different people to arrive at different conclusions.
+
+We will now show how at least in principle, we can compute zero-dimensional primary decompositions over finite fields. Let K be a computable finite field and I a zero-dimensional ideal of $K[\underline{X}]$. We first note that all finite fields allow, at least in principle, effective univariate factorization because there are only finitely many polynomials of each degree. Furthermore, all finite fields are perfect, and so we may, as before, pass to the radical of I, find its primary decomposition, and then recover the one of I using the univariate exponent of I. So let us assume that I is a zero-dimensional radical ideal.
+
+It is easy to see from Lemma 8.60 (vi) that the primary components of I have been found as soon as we have found pairwise different prime ideals $P_{1}, \ldots, P_{r}$ with
+
+\[
+\fitformula{I = P _ {1} \cap \dots \cap P _ {r}.}
+\]
+
+The strategy that we will describe arises from a careful analysis of the proof of Lemma 8.13. We begin by factoring the monic generator of $I \cap K[X_{1}]$ into its pairwise relatively prime factors and apply Lemma 8.5 to obtain a decomposition
+
+\[
+\fitformula{I = \bigcap_ {i = 1} ^ {r} (I, p _ {i})}
+\]
+
+% Source PDF p. 401
+
+with $p_{i} \in K[X_{1}]$ irreducible for $1 \leq i \leq r$. It is clear that it now suffices to decompose each one of the radical ideals that occur in the intersection into prime ideals. We are left with the task of finding the primary decomposition of a radical ideal I such that the monic generator $f_{1}$ of $I \cap K[X_{1}]$ is irreducible.
+
+In the remarks following Corollary 7.10, we have proved that the field $K[X_{1}]/\mathrm{Id}(f_{1})$ is again computable. It is clear that it is also finite, because a system of unique representatives for its elements is given by
+
+\[
+\fitformula{\left\{h \in K [ X _ {1} ] \mid \deg (h) <   \deg (f _ {1}) \right\},}
+\]
+
+and this is clearly a finite set. We may thus call the entire procedure recursively on the image of I under the map
+
+\[
+\fitformula{\varphi : K [ X _ {1} ] [ X _ {2}, \dots , X _ {n} ] \longrightarrow K [ X _ {1} ] / \operatorname{Id} (f _ {1}) [ X _ {2}, \dots , X _ {n} ]}
+\]
+
+of the proof of Lemma 8.13. (It was proved there that this image is again a zero-dimensional radical ideal.) If $M_1, \ldots, M_r$ are the prime ideals that this recursive call returns, then again by the proof of Lemma 8.13, their inverse images $\varphi^{-1}(M_1), \ldots, \varphi^{-1}(M_r)$ are the primary components of $I$ that we are looking for. The $M_i$ are given to us by finite bases $G_i$, and each element of $G_i$ comes as a representative in $K[\underline{X}]$ of its residue class modulo $\ker(\varphi)$. So in practice, we have $G_i \subseteq K[\underline{X}]$, and it is now easy to see that bases $H_i$ of $\varphi^{-1}(M_i)$ are given by $H_i = G_i \cup \{f_1\}$ for $1 \leq i \leq r$. Correctness of the entire procedure now follows from the fact that it does the right thing in the univariate case.
+
+To conclude this section, we point out how a special case of a classical result on field extensions, namely, the theorem on the primitive element, can be deduced from the theory behind the algorithm PRIMDEC. (In its full strength, the theorem is not limited to infinite fields, and a weaker assumption than perfectness of K is used.)

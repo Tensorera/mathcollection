@@ -1,0 +1,33 @@
+% Source PDF p. 50
+
+\par\medskip\noindent\textbf{Lemma 1.4.11.} If $a$ and $b$ are odd integers with $b > 0$ (but not necessarily $a > 0$), then we have
+
+\[
+\fitformula{\left(\frac {a}{b}\right) = (- 1) ^ {(a - 1) (b - 1) / 4} \left(\frac {b}{| a |}\right).}
+\]
+
+(3) We may want to avoid cleaning out the powers of 2 in step 2 at each pass through the loop. We can do this by slightly changing step 4 so as to always end up with an odd value of b. This however may have disastrous effects on the running time, which may become exponential instead of polynomial time (see [Bac-Sha] and Exercise 24).
+
+Note that Algorithm 1.4.10 can be slightly improved (by a small constant factor) by adding the following statement at the end of the assignments of step 4, before going back to step 3: If $a > r/2$, then $a = a - r$. This simply means that we ask, not for the residue of $a \mod r$ which is between 0 and $r - 1$, but for the one which is least in absolute value, i.e. between $-r/2$ and $r/2$. This modification could also be used in Euclid's algorithms if desired, if tests suggest that it is faster in practice.
+
+One can also use the binary version of Euclid's algorithm to compute Kronecker symbols. Since, in any case, the prime 2 plays a special role, this does not really increase the complexity, and gives the following algorithm.
+
+\par\medskip\noindent\textbf{Algorithm 1.4.12} (Kronecker-Binary). Given $a, b \in Z$, this algorithm computes the Kronecker symbol $\left(\frac{a}{b}\right)$ (hence the Legendre symbol when b is an odd prime).
+
+\par\noindent\textbf{1. [Test b = 0]} If b = 0 then output 0 if $|a| \neq 1$, 1 if $|a| = 1$ and terminate the algorithm.
+
+\par\noindent\textbf{2. [Remove 2's from b]} If a and b are both even, output 0 and terminate the algorithm. Otherwise, set $v \leftarrow 0$ and while b is even set $v \leftarrow v + 1$ and $b \leftarrow b/2$. Then if v is even set $k \leftarrow 1$, otherwise set $k \leftarrow (-1)^{(a^{2}-1)/8}$ (by table lookup, not by computing $(a^{2}-1)/8$). Finally, if b < 0 set $b \leftarrow -b$, and if in addition a < 0 set $k \leftarrow -k$.
+
+\par\noindent\textbf{3. [Reduce size once]} (Here b is odd and b > 0.) Set $a \leftarrow a \mod b$.
+
+\par\noindent\textbf{4. [Finished?]} If a = 0, output 0 if b > 1, k if b = 1, and terminate the algorithm.
+
+\par\noindent\textbf{5. [Remove powers of 2]} Set $v \leftarrow 0$ and, while $a$ is even, set $v \leftarrow v + 1$ and $a \leftarrow a / 2$. If $v$ is odd, set $k \leftarrow (-1)^{(b^2 - 1) / 8} k$.
+
+\par\noindent\textbf{6. [Subtract and apply reciprocity]} (Here $a$ and $b$ are odd.) Set $r \leftarrow b - a$. If $r > 0$, then set $k \leftarrow (-1)^{(a - 1)(b - 1) / 4} k$ (using if statements), $b \leftarrow a$ and $a \leftarrow r$, else set $a \leftarrow -r$. Go to step 4.
+
+Note that we cannot immediately reduce a modulo b at the beginning of the algorithm. This is because when b is even the Kronecker symbol $\left(\frac{a}{b}\right)$ is not periodic of period b in general, but only of period 4b. Apart from this remark, the proof of the validity of this algorithm follows immediately from Theorem 1.4.10 and the validity of the binary algorithm. $\square$
+
+% Source PDF p. 51
+
+The running time of all of these Legendre symbol algorithms has the same order of magnitude as Euclid's algorithm, i.e. $O(\ln^{2}N)$ when carefully programmed, where N is an upper bound on the size of the inputs a and b. Note however that the constants will be different because of the special treatment of even numbers.

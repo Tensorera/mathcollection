@@ -1,0 +1,73 @@
+% Source PDF p. 355
+
+\noindent\textbf{Theorem 6.3.24}, in the case where we will apply Theorem 6.3.23 we will take e = 1 so the coefficients will be as small as possible.
+
+Thanks to this theorem, which complements Schertz's Theorem 6.3.23, we can now write an algorithm for computing ray class fields of imaginary quadratic fields. For simplicity, we will assume with Schertz that his theorem is still true if we remove the restriction that the class of $\lambda \mathbb{Z}_K$ is not of order 3 in the class group (we still assume that it is not of order 1, however; otherwise, the result is definitely not true in general). If by any chance this technical conjecture was false, the defining polynomial we would find at the end of Algorithm 6.3.27 below either would not have coefficients in $\mathbb{Z}_K$ or would not define $K(\mathfrak{f}) / K(1)$, and this can easily be checked. In addition, if we do not want to depend on this assumption, it is easily seen that it suffices to add a finite number of special cases in Theorem 6.3.24 (see Exercise 26).
+
+\noindent\textbf{Algorithm 6.3.27} (Ray Class Field Using $\sigma(z, L)$ ). Given an imaginary quadratic field $K = \mathbb{Q}(\sqrt{D})$ of discriminant $D$ and a conductor $f$, this algorithm returns an irreducible polynomial $P \in K[X]$ such that the extension of $K$ defined by a root of $P$ is the full ray class field of $K$ of conductor $f$. We let $(1, \omega)$ be an integral basis of $K$ and $f$ be the positive generator of $f \cap \mathbb{Z}$.
+
+1. [Compute $K(1)$ ] Using Algorithm 6.3.8, compute a defining polynomial $P_{1}(X)$ for the Hilbert class field $K(1)$ of $K$. If $f = \mathbb{Z}_K$, output $P_{1}$ and terminate the algorithm.
+
+2. [Special cases] If the pair $(D,f)$ is in one of the special cases of Theorem 6.3.24 (1), (2), or (3), compute $P(X)$ either directly or as a compositum of $P_{1}(X)$ with a suitable cyclotomic polynomial using the remarks made after the theorem, and terminate the algorithm.
+
+3. [Choose $\lambda$ ] For $a = 0, \ldots, 2f - 1$ and $b = 0, \ldots, 2f - 1$, set $\lambda \leftarrow a\omega + b$. If $\mathcal{N}_{K/\mathbb{Q}}(\lambda) = \lambda \overline{\lambda}$ is congruent to 1 modulo $2f$, test whether $\lambda - \varepsilon \in f$ for one of the 2 (if $D < -4$ ), 4 (if $D = -4$ ), or 6 (if $D = -3$ ) units $\varepsilon$ of $K$. As soon as this is not the case, go to step 4 (by Theorem 6.3.24, such a $\lambda$ will exist).
+
+4. [Compute $Cl_{\mathfrak{f}}(K)$ ] Using Subalgorithm 6.3.28 below, compute a list $\mathcal{R}$ of primitive ideals coprime to $f$ whose classes give the ray class group $Cl_{\mathfrak{f}}(K)$, and set $n \leftarrow |Cl_{\mathfrak{f}}(K)| = |\mathcal{R}|$.
+
+5. [Initialize $P_{2}(X)$ ] Set $P_{2}(X) \leftarrow 1$ and $j \leftarrow 0$ (j will be a pointer to the list R).
+
+6. [Loop in $Cl_{\mathfrak{f}}(K)$ ] Set $j \leftarrow j + 1$. If $j > n$, go to step 9. Otherwise, let $\mathfrak{c}$ be the $j$ th element of $\mathcal{R}$.
+
+7. [Compute lattice basis of $fc^{-1}$ ] Let $(\omega_{1},\omega_{2})$ be an oriented Z-basis of the ideal $fc^{-1}$ (for example, the HNF basis in reverse order to have the correct orientation, but any basis will do).
+
+8. [Compute $\phi^{*}$ values] Using Algorithm 6.3.19 and the improvements suggested afterwards, compute $s \leftarrow \phi^{*}(\lambda, L)/\phi^{*}(1, L)$, where $L$ is the complex lattice with basis $(\omega_{1}, \omega_{2})$, set $P_{2}(X) \leftarrow (X - s)P_{2}(X)$, and go to step 6.
+
+% Source PDF p. 356
+
+9. [Round to algebraic] Write $P_2(X) = \sum_{0 \leq i \leq n} \beta_i X^i$, where the $\beta_i$ are complex approximations to algebraic integers. For each $i$, use Subalgorithm 6.3.29 below to compute $\gamma_i \in \mathbb{Z}_K$, which closely approximate the $\beta_i$. If that algorithm fails for some $i$, the accuracy used was not sufficient. In that case, double the accuracy and go to step 5. Otherwise, set $P_2(X) \leftarrow \sum_{0 \leq i \leq n} \gamma_i X^i \in \mathbb{Z}_K[X]$.
+
+10. [Terminate] Using [Coh0, Algorithm 3.6.4], check if $P_2(X)$ is irreducible in $K[X]$. If it is, output $P_2(X)$ as a defining polynomial for $K(\mathfrak{f}) / K$. Otherwise, using Algorithm 2.1.8, compute the compositum of the extensions defined by $P_1(X)$ and $P_2(X)$, output the polynomial $P(X) \in K[X]$ defining this extension as a defining polynomial for $K(\mathfrak{f}) / K$, and terminate the algorithm.
+
+Remark. In step 3, we use a naive enumerative method to find a suitable value of $\lambda$. This is perfectly reasonable if f is rather small but may become slow if f is large, although the proof of Theorem 6.3.24 shows that many suitable $\lambda$ will exist so the number of trials should be substantially lower than $4f^{2}$. An improvement on this naive method would be to use the proof of Theorem 6.3.24, which implies that in most cases we can take $\lambda = (t + \sqrt{D})/(t - \sqrt{D})$ for a suitable value of t and even gives a recipe for computing t. As in the proof, this involves looking at quite a number of special cases, so the details are left to the industrious reader (Exercise 29).
+
+In step 4, we need to compute a list of primitive ideals coprime to $\mathcal{N}(\mathfrak{f})$ (or, equivalently, to $f$ ) whose classes enumerate the ray class group. There are at least two methods for doing this. The first one is to compute some integral ideals coprime to $\mathfrak{f}$ which enumerate the ray class group (this is easily done from the SNF), and then multiply these ideals by some $\alpha \equiv 1 \pmod{\mathfrak{f}}$ so as to make them primitive and coprime to $f$. Experiment shows that the ideals obtained in this manner are usually very large, so this method should not be used.
+
+The second method is simply to compute the discrete logarithms in $Cl_{\mathfrak{f}}(K)$ of the primitive ideals of K coprime to f by increasing norm until all possible values have been obtained. Although this may take some time if f and D are large, we must keep in mind that we perform this computation in order to compute a ray class field defining polynomial, hence that it is unreasonable to do this computation explicitly if f and D are too large. We thus use the following algorithm.
+
+Subalgorithm 6.3.28 (Primitive Representatives of Ray Class Group). Let K be an imaginary quadratic field, let f be a conductor of K, let f be the positive generator of $f \cap Z$, and let
+\[
+\fitvolume{$\displaystyle C l _ {\mathfrak {f}} (K) = \bigoplus_ {1 \leq i \leq r} (\mathbb {Z} / d _ {i} \mathbb {Z}) \overline {{\mathfrak {a} _ {i}}}$}
+\]
+be the SNF of the ray class group modulo f. This algorithm computes a list R of ideals c that are primitive and coprime to f and whose classes form exactly the ray class group $Cl_{f}(K)$ (so that, in particular, $|\mathcal{R}| = |Cl_{f}(K)|$ ).
+
+% Source PDF p. 357
+
+1. [Initialize] Set $\mathcal{R} \leftarrow \varnothing$, $n \leftarrow |Cl_{f}(K)|$, $B \leftarrow 10n$, $b \leftarrow 0$, $L \leftarrow (0, \ldots, 0)$ (vector with $n$ components initialized to 0), and $l \leftarrow 0$.
+
+2. [Compute ideal list] Using Algorithm 2.3.23, compute the list L of ideals of K of norm less than or equal to B (where $L_{j}$ contains the list of ideals of norm equal to j), and set $j \leftarrow b$.
+
+3. [Loop on ideal norms] Set $j \leftarrow j + 1$. If j > B, set $B \leftarrow 2B$, set $b \leftarrow B$, and go to step 2. Otherwise, if $\gcd(f, j) > 1$, go to step 3, and if not, set $S \leftarrow L_j$, $s \leftarrow |S|$, and $k \leftarrow 0$ (k will be a pointer to the list S).
+
+4. [Loop on elements of S] Set $k \leftarrow k + 1$. If k > s, go to step 3. Otherwise, let c be the kth element of S, given in HNF. If the bottom-right entry of the HNF of c is not equal to 1 (in other words, if c is not a primitive ideal), go to step 4.
+
+5. [Compute discrete logarithm] (Here c is a primitive ideal coprime to f.) Using Algorithm 4.3.2, compute the discrete logarithm $X = (x_{1}, \ldots, x_{r})^{t}$ of the ideal c in the ray class group $Cl_{f}(K)$, with $0 \leq x_{i} < d_{i}$.
+
+6. [Compute index and loop] Set
+\[
+\fitvolume{$\displaystyle m \leftarrow 1 + x _ {r} + d _ {r} (x _ {r - 1} + d _ {r - 1} (\cdot \cdot \cdot x _ {2} + d _ {2} x _ {1})) .$}
+\]
+If the mth entry of the vector L is not equal to 0, go to step 4.
+
+7. [Increase list R] Set the mth entry of L equal to 1, set $R \leftarrow R \cup \{c\}$, and set $l \leftarrow l + 1$. If l < n, go to step 4; otherwise, output the list R and terminate the subalgorithm.
+
+Remark. There are still other methods for performing the above task. One is to take only prime ideals above prime numbers not dividing f. A better method is to compute a special list of ideals which directly computes primitive ideals coprime to f, and to compute discrete logarithms on the fly by computing only the discrete logarithms of the prime ideal factors. We leave the details to the reader (Exercise 27). Since the time for performing this computation is rather small compared to the time for computing the values of the function $\phi^{*}$ in Algorithm 6.3.27, it is probably not worthwhile to take the trouble of doing this.
+
+Finally, we use the following simple algorithm for detecting whether a complex number is close to an element of $Z_{K}$. Evidently this algorithm is much simpler than the corresponding algorithms in the real quadratic case given in Exercises 3 and 5.
+
+Subalgorithm 6.3.29 (Is $\beta \in \mathbb{Z}_K$?). Let $K$ be an imaginary quadratic field of discriminant $D$, and let $\beta$ be given by a complex numerical approximation $\beta = x + iy$. This algorithm says whether or not it is plausible that $\beta \in \mathbb{Z}_K$; if it is, it outputs $(a, b) \in \mathbb{Z}^2$ such that $\beta = (a + b\sqrt{D}) / 2$.
+
+1. [Compute $a$ and $b$ ] Set $a_0 \leftarrow 2x$, $a \leftarrow \lfloor a_0 \rfloor$, $b_0 \leftarrow 2y / \sqrt{|D|}$, and $b \leftarrow \lfloor b_0 \rfloor$.
+
+% Source PDF p. 358
+
+2. [Check and terminate] If $|a - a_{0}| > 10^{-5}$ or $|b - b_{0}| > 10^{-5}$ or a - bD is odd, output a message saying that $\beta \notin Z_{K}$. Otherwise, output $(a, b)$ and terminate the subalgorithm.

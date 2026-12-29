@@ -1,0 +1,39 @@
+% Source PDF p. 62
+
+The material of this lecture is classical — our discussion is inspired by Grötschel's treatment in [245].
+
+We recommend Schrijver's book [484, Sect. 12.2] for more historical comments, as a superb guide to the historical sources, with references to the original papers by Fourier, Dines, and Motzkin, and also those by Minkowski, Weyl, Farkas, Carathéodory, and others.
+
+The elimination method was developed by Motzkin in his 1936 doctoral thesis [414]. We quote from Dantzig \& Eaves [175]:
+
+For years the method was referred to as the Motzkin Elimination Method. However, because of the odd grave-digging custom of looking for artifacts in long forgotten papers, it is now known as the Fourier-Motzkin Elimination Method and perhaps will eventually be known as the Fourier-Dines-Motzkin Elimination Method.
+
+The Fourier-Motzkin elimination method is not only a theoretical tool — with some care it can also be used for computations. “In practice,” however, one has to deal with an effect known as combinatorial explosion: every elimination step may transform m inequalities into up to $\lfloor m^{2}/4\rfloor$ new ones, which means that after a few steps the number of inequalities in the system can increase dramatically. However, many of the inequalities we get by elimination are redundant: they can be deleted without changing the polyhedron that is described by the system. Thus it is important to eliminate redundant inequalities from the system, and in fact to detect many of them quickly, in order to keep the problem size and the computation times down.
+
+% Source PDF p. 63
+
+Now detecting whether an inequality is redundant for an $\mathcal{H}$-polyhedron is a nontrivial problem — it is equivalent to a linear programming feasibility problem. However, one can do better if during the elimination process, a complete description in both the H- and the V-versions are maintained. That is, at every stage we assume that the polyhedron P is given in the form
+
+\[
+\polyformula{P = P (A, \symbf{z}) = \operatorname{conv} (V),}
+\]
+
+and from this both types of descriptions are obtained for $\operatorname{proj}_{j}(P)$ respectively $P \cap H_{j}$. Given both V and $(A, z)$, there are several different possible criteria to decide whether an inequality is redundant, plus extra heuristics that can be used to find some redundant inequalities fast.
+
+This is the key to the double description method of Motzkin, Raiffa, Thompson \& Thrall [416]. The basic redundancy test, in the projection version and in the intersection version, were discovered and rediscovered by various authors; the main references we know after Motzkin et al. [414, 416] are Burger [140], Chernikova [148, 149], Tschernikow [548, Chs. III and V], Christof [150, 151], Padberg [434, Sect. 7.4], and Le Verge [360]. We give an account of the basic criteria in Exercises 2.15 and 2.16.
+
+There are several efficient codes available for experiments, see Le Verge $[360, 361]$, Wilde $[565]$, Fukuda $[212]$, and Alevras, Cramer \& Padberg $[7]$. Several of them are integrated in the POLYMAKE system $[225, 226, 227]$, which is highly recommended as a tool for the computation and the combinatorial analysis of example polytopes. You should get hands-on experience with all the examples appearing in this book, by generating, viewing, and analyzing them in the POLYMAKE framework! In Example 0.6 we have used the older C program PORTA by Christof $[151]$. With respect to the basic version of the algorithm described above, PORTA uses a few extra tricks:
+
+1. rational arithmetic (where the denominator and numerator may be arbitrarily long integers) is used to guarantee correct results,
+
+2. the new inequalities are checked for irredundancy — using criteria as in Exercises 2.15 and 2.16 — before they are generated explicitly, thus saving time and space,
+
+3. the same routine is used to convert $\mathcal{V}$-polytopes into $\mathcal{H}$-polytopes (the “convex hull problem”) and for the opposite conversion (the “vertex enumeration problem”) — using polarity; see Section 2.3.
+
+The vertex enumeration problem problem have been investigated thoroughly in computational geometry. Very recently it has been shown by Khachiyan et al. $[320]$ that vertex enumeration is, indeed, theoretically hard. Many alternatives to Fourier-Motzkin elimination have been suggested and studied. See for example Chazelle $[147]$, Seidel's algorithm based on shelling $[489]$, and the surveys in Mattheiss \& Rubin $[384]$, Christof $[150]$, and Borgwardt $[126]$. However, it seems that for high-dimensional problems, as studied in polytope theory, Fourier-Motzkin elimination is hard to beat.
+
+% Source PDF p. 64
+
+A different, strikingly elegant, “reverse search” enumeration method was very recently described by Avis \& Fukuda $[31]$. If we choose any generic linear function, then the simplex algorithm (cf. Section 3.2) with “Bland’s rule” finds a path from every vertex of the polytope to the maximal vertex of the polytope. Now if we have a simple polytope, these paths form a tree that connects the vertices, and which can be searched easily. This yields a very effective algorithm — try Avis $[27, 28]$. In the nonsimple case, one has to search a tree on the (huge) set of all feasible bases; with some extra care one can detect those bases that are lexicographically first at a vertex. (See also Rote $[466]$.) Avis $[27]$ has reported the successful solution of very large convex hull problems with reverse search; see also $[144]$.
+
+Avis, Bremner \& Seidel [29, 30, 131], however, construct and analyze classes of “bad” test examples for different types of convex hull algorithms. In particular, products of cyclic polytopes of the form $C_{d}(n)^{d}$ seem to be “universally” bad for all known types of convex hull algorithms.

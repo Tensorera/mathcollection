@@ -1,0 +1,91 @@
+% Source PDF p. 261
+
+\par\medskip\noindent\textbf{Definition 5.4.6.} Let $f_{1} = (a_{1}, b_{1}, c_{1})$ and $f_{2} = (a_{2}, b_{2}, c_{2})$ be two quadratic forms of the same discriminant $D$. Set $s = (b_{1} + b_{2}) / 2$, $n = (b_{1} - b_{2}) / 2$ and let $u, v, w$ and $d$ be such that
+
+\[
+\fitformula{u a _ {1} + v a _ {2} + w s = d = \operatorname * {g c d} (a _ {1}, a _ {2}, s)}
+\]
+
+(obtained by two applications of Euclid's extended algorithm), and let $d_0 = \gcd(d, c_1, c_2, n)$. We define the composite of the two forms $f_1$ and $f_2$ as the form
+
+\[
+\fitformula{(a _ {3}, b _ {3}, c _ {3}) = \left(d _ {0} \frac {a _ {1} a _ {2}}{d ^ {2}}, b _ {2} + \frac {2 a _ {2}}{d} (v (s - b _ {2}) - w c _ {2}), \frac {b _ {3} ^ {2} - D}{4 a _ {3}}\right).}
+\]
+
+modulo the action of $\Gamma_{\infty}$, i.e. viewed as a form in the set $F$ introduced in Section 5.2.
+
+Since composition comes from the product of ideals, using the isomorphism given in Section 5.2, it is clear that the class in F of $(a_{3}, b_{3}, c_{3})$ does not depend on the particular choices of u, v and w. This can of course also be checked directly (see Exercise 12). Note that if we do not take the class modulo $\Gamma_{\infty}$, the result is not at all canonical. Therefore when we speak of composition of quadratic forms we will always implicitly assume that we are working modulo the action of $\Gamma_{\infty}$, i.e. in the set F, and not on quadratic forms themselves.
+
+To obtain the reduced composite of two forms, it is usually necessary to reduce the form obtained by composition. By abuse of language, in the case of negative discriminants we will also call this reduced form the composite of the two forms. (In the case of positive discriminants, there is in general more than one reduced form equivalent to a given form, hence this abuse of language is not permitted.)
+
+Although the raw formulas given in the definition can be used directly, they can be improved by careful rearrangements. This leads to the following algorithm, due to Shanks [Sha1]. Since imprimitive forms are almost never used, for the sake of efficiency we will restrict to the case of primitive forms. Note also that the composite of two primitive forms is still primitive (Exercise 9).
+
+% Source PDF p. 262
+
+\par\medskip\noindent\textbf{Algorithm 5.4.7} (Composition of Positive Definite Forms). Given two primitive positive definite quadratic forms $f_{1} = (a_{1}, b_{1}, c_{1})$ and $f_{2} = (a_{2}, b_{2}, c_{2})$ with the same discriminant, this algorithm computes the composite $f_{3} = (a_{3}, b_{3}, c_{3})$ of $f_{1}$ and $f_{2}$.
+
+\par\noindent\textbf{1. [Initialize]} If $a_1 > a_2$ exchange $f_1$ and $f_2$. Then set $s \leftarrow \frac{1}{2}(b_1 + b_2)$, $n \leftarrow b_2 - s$.
+
+\par\noindent\textbf{2. [First Euclidean step]} If $a_1 \mid a_2$, set $y_1 \leftarrow 0$ and $d \leftarrow a_1$. Otherwise, using Euclid's extended algorithm compute $(u, v, d)$ such that $ua_2 + va_1 = d = \gcd(a_2, a_1)$, and set $y_1 \leftarrow u$.
+
+\par\noindent\textbf{3. [Second Euclidean step]} If $d \mid s$, set $y_2 \leftarrow -1$, $x_2 \leftarrow 0$ and $d_1 \leftarrow d$. Otherwise, using Euclid's extended algorithm compute $(u, v, d_1)$ such that $us + vd = d_1 = \gcd(s, d)$, and set $x_2 \leftarrow u$, $y_2 \leftarrow -v$.
+
+\par\noindent\textbf{4. [Compose]} Set $v_{1} \leftarrow a_{1}/d_{1}$, $v_{2} \leftarrow a_{2}/d_{1}$, $r \leftarrow (y_{1}y_{2}n - x_{2}c_{2} \mod v_{1})$, $b_{3} \leftarrow b_{2} + 2v_{2}r$, $a_{3} \leftarrow v_{1}v_{2}$, $c_{3} \leftarrow (c_{2}d_{1} + r(b_{2} + v_{2}r))/v_{1}$ (or $c_{3} \leftarrow (b_{3}^{2} - D)/(4a_{3})$), then reduce the form $f = (a_{3}, b_{3}, c_{3})$ using Algorithm 5.4.2, output the result and terminate the algorithm.
+
+Note that this algorithm should be implemented as written: in step 2 we first consider the special case $a_1 \mid a_2$ because it occurs very often (at least each time one squares a form, and this is the most frequent operation when one raises a form to a power.) Therefore, it should be considered separately for efficiency's sake, although the general Euclidean step would give the same result. Similarly, in step 3 it often happens that $d \mid s$ because $d = 1$ also occurs quite often. Finally, note that the computation of $c_3$ in step 4 can be done using any of the two formulas given.
+
+The generalization of this algorithm to imprimitive forms is immediate (see Exercise 10).
+
+Since we have $|b_{3}| \leq a_{3} \leq \sqrt{|D|/3}$ and since $c_{3}$ can be computed from $a_{3}$ and $b_{3}$, it seems plausible that one can make most of the computations in Algorithm 5.4.7 using numbers only of size $O(\sqrt{|D|})$ and not $O(D)$ or worse. That this is the case was noticed comparatively recently by Shanks and published only in 1989 [Sha2]. The improvement is considerable since in multi-precision situations it may gain up to a factor of 4, while in the case where $\sqrt{|D|}$ is single precision while D is not, the gain is even larger.
+
+This modified algorithm (called NUCOMP by Shanks) was modified again by Atkin [Atk1]. As mentioned above, squaring of a form is important and simpler, so Atkin gives two algorithms, one for duplication and one for composition.
+
+% Source PDF p. 263
+
+\par\medskip\noindent\textbf{Algorithm 5.4.8} (NUDUPL). Given a primitive positive definite quadratic form $f = (a, b, c)$ of discriminant $D$, this algorithm computes the square $f^2 = f_2 = (a_2, b_2, c_2)$ of $f$. We assume that the constant $L = \lfloor |D/4|^{1/4} \rfloor$ has been precomputed.
+
+\par\noindent\textbf{1. [Euclidean step]} Using Euclid's extended algorithm, compute $(u,v,d_1)$ such that $ub + va = d_1 = \gcd(b,a)$. Then set $A \leftarrow a / d_1$, $B \leftarrow b / d_1$, $C \leftarrow (-cu \bmod A)$, $C_1 \leftarrow A - C$ and if $C_1 < C$, set $C \leftarrow -C_1$.
+
+\par\noindent\textbf{2. [Partial reduction]} Execute Sub-algorithm PARTEUCL(A, C) below (this is an extended partial Euclidean algorithm).
+
+\par\noindent\textbf{3. [Special case]} If $z = 0$, set $g \leftarrow (Bv_3 + c) / d$, $a_2 \leftarrow d^2$, $c_2 \leftarrow v_3^2$, $b_2 \leftarrow b + (d + v_3)^2 - a_2 - c_2$, $c_2 = c_2 + gd_1$, reduce the form $f_2 = (a_2, b_2, c_2)$, output the result and terminate the algorithm.
+
+\par\noindent\textbf{4. [Final computations]} Set $e \leftarrow (cv + Bd) / A$, $g \leftarrow (ev_2 - B) / v$ (these divisions are both exact and $v = 0$ has been dealt with in step 2), then $b_2 \leftarrow ev_2 + vg$. Then, if $d_1 > 1$, set $b_2 \leftarrow d_1b_2$, $v \leftarrow d_1v$, $v_2 \leftarrow d_1v_2$. Finally, in order, set $a_2 \leftarrow d^2$, $c_2 \leftarrow v_3^2$, $b_2 \leftarrow b_2 + (d + v_3)^2 - a_2 - c_2$, $a_2 \leftarrow a_2 + ev$, $c_2 \leftarrow c_2 + gv_2$, reduce the form $f_2 = (a_2, b_2, c_2)$, output the result and terminate the algorithm.
+
+Sub-algorithm PARTEUCL(a,b). This algorithm does an extended partial Euclidean algorithm on a and b, but uses the variables v and $v_{2}$ instead of u and $v_{1}$ in Algorithm 1.3.6.
+
+\par\noindent\textbf{1. [Initialize]} Set $v \leftarrow 0$, $d \leftarrow a$, $v_{2} \leftarrow 1$, $v_{3} \leftarrow b$, $z \leftarrow 0$.
+
+\par\noindent\textbf{2. [Finished?]} If $|v_3| > L$ go to step 3. Otherwise, if $z$ is odd, set $v_2 \leftarrow -v_2$ and $v_3 \leftarrow -v_3$. Terminate the sub-algorithm.
+
+\par\noindent\textbf{3. [Euclidean step]} Let $q \leftarrow \lfloor d/v_{3} \rfloor$ and simultaneously $t_{3} \leftarrow d \mod v_{3}$. Then set $t_{2} \leftarrow v - qv_{2}$, $v \leftarrow v_{2}$, $d \leftarrow v_{3}$, $v_{2} \leftarrow t_{2}$, $v_{3} \leftarrow t_{3}$, $z \leftarrow z + 1$ and go to step 2.
+
+I have given the gory details in steps 3 and 4 of Algorithm 5.4.8 just to show how a careful implementation can save time: the formula for $b_{2}$ in step 4 could have simply been written $b_{2} \leftarrow b_{2} + 2dv_{3}$. This would involve one multiplication and 2 additions. Since we need the quantities $d^{2}$ and $v_{3}^{2}$ for $a_{2}$ and $c_{2}$ anyway, the way we have written the formula involves 3 additions and one squaring. By a suitable implementation of a method analogous to the splitting method for polynomials explained in Chapter 3, this will be faster than 2 additions and one multiplication. Of course the gain is slight and the lazy reader may implement this in the more straightforward way, but it should be remembered that we are programming a basic operation in a group which will be used a large number of times, so any gain, even small, is worth taking.
+
+Note also that the final reduction of $f_{2}$ will be very short, usually one or two Euclidean steps at most.
+
+% Source PDF p. 264
+
+The proof of the validity of the algorithm is not difficult (see [Sha2]) and is left to the reader. It can also be checked that all the iterations (Euclid and reductions) are done on numbers less than $O(\sqrt{|D|})$, and that only a small and fixed number of operations are done on larger numbers.
+
+Let us now look at the general algorithm for composition.
+
+\par\medskip\noindent\textbf{Algorithm 5.4.9} (NUCOMP). Given two primitive positive definite quadratic forms with the same discriminant $f_{1} = (a_{1}, b_{1}, c_{1})$ and $f_{2} = (a_{2}, b_{2}, c_{2})$, this algorithm computes the composite $f_{3} = (a_{3}, b_{3}, c_{3})$ of $f_{1}$ and $f_{2}$. As in NUDUPL (Algorithm 5.4.8) we assume already precomputed the constant $L = \lfloor |D / 4|^{1/4} \rfloor$. Note that the values of $a_{1}$ and $a_{2}$ may get changed, so they should be preserved if needed.
+
+\par\noindent\textbf{1. [Initialize]} If $a_1 < a_2$ exchange $f_1$ and $f_2$. Then set $s \leftarrow \frac{1}{2}(b_1 + b_2)$, $n \leftarrow b_2 - s$.
+
+\par\noindent\textbf{2. [First Euclidean step]} Using Euclid's extended algorithm, compute $(u, v, d)$ such that $ua_2 + va_1 = d = \gcd(a_1, a_2)$. If $d = 1$, set $A \leftarrow -un$, $d_1 \leftarrow d$ and go to step 5. If $d \mid s$ but $d \neq 1$, set $A \leftarrow -un$, $d_1 \leftarrow d$, $a_1 \leftarrow a_1 / d_1$, $a_2 \leftarrow a_2 / d_1$, $s \leftarrow s / d_1$ and go to step 5.
+
+\par\noindent\textbf{3. [Second Euclidean step]} (here $d \nmid s$) Using Euclid's extended algorithm again, compute $(u_1, v_1, d_1)$ such that $u_1s + v_1d = d_1 = \gcd(s, d)$. Then, if $d_1 > 1$, set $a_1 \leftarrow a_1 / d_1$, $a_2 \leftarrow a_2 / d_1$, $s \leftarrow s / d_1$ and $d \leftarrow d / d_1$.
+
+\par\noindent\textbf{4. [Initialization of reduction]} Compute $l \leftarrow -u_{1}(uc_{1} + vc_{2}) \mod d$ by first reducing $c_{1}$ and $c_{2}$ (which are large) modulo d (which is small), doing the operation, and reducing again. then set $A \leftarrow -u(n/d) + l(a_{1}/d)$.
+
+\par\noindent\textbf{5. [Partial reduction]} Set $A \leftarrow (A \bmod a_1)$, $A_1 \leftarrow a_1 - A$ and if $A_1 < A$ set $A \leftarrow -A_1$, then execute Sub-algorithm PARTEUCL($a_1, A$) above.
+
+\par\noindent\textbf{6. [Special case]} If $z = 0$, set $Q_{1} \leftarrow a_{2}v_{3}$, $Q_{2} \leftarrow Q_{1} + n$, $f \leftarrow Q_{2} / d$, $g \leftarrow (v_{3}s + c_{2}) / d$, $a_{3} \leftarrow da_{2}$, $c_{3} \leftarrow v_{3}d + gd_{1}$, $b_{3} \leftarrow 2Q_{1} + b_{2}$, reduce the form $f_{3} = (a_{3}, b_{3}, c_{3})$, output the result and terminate the algorithm.
+
+\par\noindent\textbf{7. [Final computations]} Set $b \leftarrow (a_2d + nv) / a_1$, $Q_1 \leftarrow bv_3$, $Q_2 \leftarrow Q_1 + n$, $f \leftarrow Q_2 / d$, $e \leftarrow (sd + c_2v) / a_1$, $Q_3 \leftarrow ev_2$, $Q_4 \leftarrow Q_3 - s$, $g \leftarrow Q_4 / v$ (the case $v = 0$ has been dealt with in step 6), and if $d_1 > 1$ set $v_2 \leftarrow d_1v_2$, $v \leftarrow d_1v$. Finally, set $a_3 \leftarrow db + ev$, $c_3 \leftarrow v_3f + gv_2$, $b_3 \leftarrow Q_1 + Q_2 + d_1(Q_3 + Q_4)$, reduce the form $f_3 = (a_3, b_3, c_3)$, output the result and terminate the algorithm.
+
+Note that all the divisions which are performed in this algorithm are exact, and that the final reduction step, as in NUDUPL, will be very short, usually one or two Euclidean steps at most. As for NUDUPL, we leave to the reader the proof of the validity of this algorithm.
+
+Implementation Remark. We have used the basic Algorithm 1.3.6 as a template for Sub-algorithm PARTEUCL. In practice, when dealing with multi-precision numbers, it is preferable to use one of its variants such as Algorithm 1.3.7 or 1.3.8.

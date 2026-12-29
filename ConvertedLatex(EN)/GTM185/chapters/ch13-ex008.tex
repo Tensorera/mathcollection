@@ -1,0 +1,69 @@
+% Source PDF p. 396
+
+\begin{exercise}
+\textbf{Exercise 6.} Why did the lex order used to compute the Gröbner basis in (1.9) correctly find the maximum value of $11A + 15B$ in our example problem (1.1)? Explain, using Theorem (1.11). (Recall, $w_{4}$ and $w_{3}$ corresponding to the slack variables were taken greater than $w_{2}, w_{1}$ .)
+
+\end{exercise}
+Theorem (1.11) yields a Gröbner basis algorithm for solving integer programming problems with all $a_{ij}, b_i \geq 0$:
+
+Input: A, b from (1.4), an adapted monomial order >
+
+Output: a solution of $(1.4)$, if one exists
+
+\[
+f _ {j} := \prod_ {i = 1} ^ {m} z _ {i} ^ {a _ {i j}}
+\]
+
+\[
+I := \left\langle f _ {1} - w _ {1}, \dots , f _ {n} - w _ {n} \right\rangle
+\]
+
+% Source PDF p. 397
+
+$\mathcal{G}:= \text{Gröbner basis of } I \text{ with respect to } >$
+
+\[
+\begin{array}{l} f := \prod_ {i = 1} ^ {m} z _ {i} ^ {b _ {i}} \\ g := \overline {{f}} ^ {\mathcal {G}} \\ \text {IF} g \in k [ w _ {1}, \ldots , w _ {n} ] \text {THEN} \\ \text {its exponent vector gives a solution} \\ \text {ELSE} \\ \text {there is no solution} \end{array}
+\]
+
+Monomial orders satisfying both the elimination and compatibility properties from $(1.10)$ can be specified in the following ways.
+
+First, assume that all $c_{j} \geq 0$. Then it is possible to define a weight order $>_{\ell}$ on the w-variables using the linear function $\ell$ (see [CLO], Chapter 2, §4, Exercise 12). Namely order monomials in the w-variables alone first by $\ell$-values:
+
+\[
+w _ {1} ^ {A _ {1}} \dots w _ {n} ^ {A _ {n}} > _ {\ell} w _ {1} ^ {A _ {1} ^ {\prime}} \dots w _ {n} ^ {A _ {n} ^ {\prime}}
+\]
+
+if $\ell(A_1, \ldots, A_n) > \ell(A_1', \ldots, A_n')$ and break ties using any other fixed monomial order on $k[w_1, \ldots, w_n]$. Then incorporate this order into a product order on $k[z_1, \ldots, z_m, w_1, \ldots, w_n]$ with the $z$-variables greater than all the $w$-variables, to ensure that the elimination property from (1.10) holds.
+
+If some $c_{j} < 0$, then the recipe above produces a total ordering on monomials in $k[z_{1}, \ldots, z_{m}, w_{1}, \ldots, w_{n}]$ that is compatible with multiplication and that satisfies the elimination property. But it will not be a well-ordering. So in order to apply the theory of Gröbner bases with respect to monomial orders, we will need to be more clever in this case. We begin with the following observation.
+
+In $k[z_{1},\ldots,z_{m},w_{1},\ldots,w_{n}]$, define a (non-standard) degree for each variable by setting $\deg(z_{i})=1$ for all $i=1,\ldots,m$, and $\deg(w_{j})=d_{j}=\sum_{i=1}^{m}a_{ij}$ for all $j=1,\ldots,n$. Each $d_{j}$ must be strictly positive, since otherwise the constraint equations would not depend on $A_{j}$. We say a polynomial $f\in k[z_{1},\ldots,z_{m},w_{1},\ldots,w_{n}]$ is homogeneous with respect to these degrees if all the monomials $z^{\alpha}w^{\beta}$ appearing in f have the same (non-standard) total degree $|\alpha|+\sum_{j}d_{j}\beta_{j}$.
+
+\textbf{(1.12) Lemma.} With respect to the degrees $d_j$ on $w_j$, the following statements hold.
+
+a. The ideal $I = \langle f_1 - w_1, \ldots, f_n - w_n \rangle$ is homogeneous.
+
+b. Every reduced Gröbner basis for the ideal $I$ consists of homogeneous polynomials.
+
+% Source PDF p. 398
+
+\textbf{PROOF.} Part a follows since the given generators are homogeneous for these degrees—since $f_{j} = \prod_{i=1}^{m} z_{i}^{a_{ij}}$, the two terms in $f_{j} - w_{j}$ have the same degree.
+
+Part b follows in the same way as for ideals that are homogeneous in the usual sense. The proof of Theorem 2 of Chapter 8, §3 of [CLO] goes over to non-standard assignments of degrees as well.
+
+For instance, in the lex Gröbner basis given in (1.9) above, it is easy to check that all the polynomials are homogeneous with respect to the degrees $\deg(z_{i}) = 1$, $\deg(w_{1}) = 6$, $\deg(w_{2}) = 8$, and $\deg(w_{3}) = \deg(w_{4}) = 1$.
+
+Since $d_j > 0$ for all $j$, given the $c_j$ from $\ell$ and $\mu > 0$ sufficiently large, all the entries of the vector
+
+\[
+(c _ {1}, \dots , c _ {n}) + \mu (d _ {1}, \dots , d _ {n})
+\]
+
+will be positive. Let $\mu$ be any fixed number for which this is true. Consider the $(m+n)$-component weight vectors $u_{1}, u_{2}$:
+
+\[
+\begin{array}{l} u _ {1} = (1, \ldots , 1, 0, \ldots , 0) \\ u _ {2} = (0, \ldots , 0, c _ {1}, \ldots , c _ {n}) + \mu (0, \ldots , 0, d _ {1}, \ldots , d _ {n}). \end{array}
+\]
+
+Then all entries of $u_{2}$ are nonnegative, and hence we can define a weight order $>_{u_{1},u_{2},\sigma}$ by comparing $u_{1}$-weights first, then comparing $u_{2}$-weights if the $u_{1}$-weights are equal, and finally breaking ties with any other monomial order $>_{\sigma}$.

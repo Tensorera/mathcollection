@@ -1,0 +1,95 @@
+% Source PDF p. 178
+
+\noindent\textbf{Theorem 10.8} The set of valid sentences of first order logic is not computable. $^{4}$
+
+\noindent\textit{Proof} For any program P and any natural number n, we will give a sentence $\theta_{n}^{P}$ such that $\theta_{n}^{P}$ is valid if and only if P halts on input n. If we had a program to decide if a sentence is valid, then we would have an algorithm to decide the halting problem. Suppose P uses registers $R_{1},\ldots,R_{m}$. Let $P=I_{1},\ldots,I_{s}$. Let $L=\{0,s,R\}$, where s is a unary function symbol and R is an $m+1$-ary
+
+\footnotetext[4]{Here we are thinking informally about machines that take sentences as input. To make this completely precise, we need the machinery of Gödel codes from Chap. 13.}
+
+% Source PDF p. 179
+
+predicate. We use $s^n(x)$ to denote
+
+\[
+\underbrace {s \big (s (\ldots (x) \ldots) \big)} _ {n \mathrm{times}}.
+\]
+
+Our interpretation is that $s^{n}(0)=n$ and $R(s^{n_{1}}(0),\ldots,s^{n_{m}}(0),s^{j}(0))$ holds if and only if one possible configuration of the machine is that $R_{i}$ is $n_{i}$ and the next instruction is j.
+
+For each instruction $I_{i}$, we write down an axiom $\tau_{i}$ where:
+
+(i) If $I_{i}$ is $Z(l)$, then $\tau_{i}$ is
+
+\[
+\forall x _ {1}, \dots , x _ {m} (R (\overline {{x}}, s ^ {i} (0)) \rightarrow R (x _ {1}, \dots , x _ {l - 1}, 0, x _ {l + 1}, \dots , x _ {m}, s ^ {i + 1} (0))).
+\]
+
+(ii) If $I_{i}$ is $S(l)$, then $\tau_{i}$ is
+
+\[
+\forall x _ {1}, \dots , x _ {m} (R (\overline {{x}}, s ^ {i} (0)) \rightarrow R (x _ {1}, \dots , x _ {l - 1}, s (x _ {l}), x _ {l + 1}, \dots , x _ {m}, s ^ {i + 1} (0))).
+\]
+
+(iii) If $I_{i}$ is $T(i,l)$, then $\tau_{i}$ is
+
+\[
+\forall x _ {1}, \dots , x _ {m} (R (\overline {{x}}, s ^ {i} (0)) \rightarrow R (x _ {1}, \dots , x _ {l - 1}, x _ {i}, x _ {l + 1}, \dots , x _ {m}, s ^ {i + 1} (0))).
+\]
+
+(iv) If $I_{i}$ is $J(i,l,j)$, then $\tau_{i}$ is
+
+\[
+\begin{array}{c} \forall x _ {1}, \ldots , x _ {m} (R (\overline {{x}}, s ^ {i} (0)) \to ((x _ {i} = x _ {l} \to R (\overline {{x}}, s ^ {j} (0))) \wedge \\ (x _ {i} \neq x _ {l} \to R (\overline {{x}}, s ^ {i + 1} (0))). \end{array}
+\]
+
+(v) If $I_{i}$ is HALT, then $\tau_{i}$ is
+
+\[
+\forall \overline {{x}} R (\overline {{x}}, s ^ {i} (0)) \to R (\overline {{x}}, 0).
+\]
+
+The sentence
+
+\[
+R (s ^ {n} (0), 0, \dots , 0, s (0))
+\]
+
+corresponds to the initial configuration on input n.
+
+Let $\theta_{n}^{P}$ be
+
+\[
+(R (s ^ {n} (0), 0, \dots , 0, s (0)) \wedge \bigwedge_ {i = 1} ^ {s} \tau_ {i}) \rightarrow \exists x R (\overline {{x}}, 0).
+\]
+
+% Source PDF p. 180
+
+Suppose P halts on input n. Suppose
+
+\[
+\mathcal {M} \models R (s ^ {n} (0), 0, \dots , 0, s (0)) \land \bigwedge_ {i = 1} ^ {s} \tau_ {i}.
+\]
+
+An easy induction shows that if at some stage in the computation of P on input n, our register machine has configuration $(k_{1},\ldots,k_{m})$ and the next instruction is $I_{j}$, then
+
+\[
+\mathcal {M} \models R (s ^ {k _ {1}} (0), \dots , s ^ {k _ {m}} (0), s ^ {j} (0).
+\]
+
+In particular, we reach the HALT instruction, so $\mathcal{M} \models R(s^{l_{1}},\ldots,s^{l_{m}},0)$, where $(l_{1},\ldots,l_{m})$ are the contents of the registers when P halts. Thus $M \models \theta_{n}^{P}$. It follows that $\theta_{n}^{P}$ is valid.
+
+On the other hand, suppose $\theta_{n}^{P}$ is valid. Let M be the L-structure with universe N, where $s^{\mathcal{M}}(n)=n+1$ and $R(k_{1},\ldots,k_{m},j)$ if and only if j>0, and at some stage in the computation the registers hold $(k_{1},\ldots,k_{m})$, and the next instruction is j or j=0 and the halting configuration is $(k_{1},\ldots,k_{m})$. Then
+
+\[
+\mathcal {M} \models R (s ^ {n} (0), 0, \dots , 0, s (0)) \land \bigwedge_ {i = 1} ^ {s} \tau_ {i}.
+\]
+
+So
+
+\[
+\mathcal {M} \models \exists \overline {{x}} R (\overline {{x}}, 0)
+\]
+
+and $P$ halts on input $n$. Thus $P$ halts on input $n$.
+
+Thus P halts on input n if and only if $\theta_{n}^{P}$ is valid. If validity were decidable, then we could decide the halting problem. $□$

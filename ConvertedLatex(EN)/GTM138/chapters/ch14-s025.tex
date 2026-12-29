@@ -1,0 +1,55 @@
+% Source PDF p. 334
+
+\subsection*{6.2.5 Detailed Description of the Algorithm for Prime Decomposition}
+
+We can summarize the preceding discussions in the following algorithm
+
+\par\medskip\noindent\textbf{Algorithm 6.2.9} (Prime Decomposition). Let $K = \mathbb{Q}(\theta)$ be a number field given by an algebraic integer $\theta$ as root of its minimal monic polynomial T of degree n. We assume that we have already computed an integral basis $\omega_{1} = 1, \ldots, \omega_{n}$ and the discriminant $d(K)$ of K, for example, by using the round 2 Algorithm 6.1.8.
+
+Given a prime number $p$, this algorithm outputs the decomposition $p\mathbb{Z}_K = \prod_{1 \leq i \leq g} \mathfrak{p}_i^{e_i}$ by giving for each $i$ the values of $e_i$, $f_i = \deg(\mathfrak{p}_i)$ and a two-element representation $\mathfrak{p}_i = (p, \alpha_i)$. All the ideals $I$ which we will use (except for the final $\mathfrak{p}_i$) will be represented by $\mathbb{F}_p$ bases of $I/p\mathcal{O}$.
+
+\par\noindent\textbf{1. [Check if easy]} If $p \nmid \text{disc}(T)/d(K)$, then by applying the algorithms of Section 3.4 factor the polynomial $T(X)$ modulo p, output the decomposition of $pZ_{k}$ given by Theorem 4.8.13 and terminate the algorithm.
+
+\par\noindent\textbf{2. [Compute radical]} Set $q \leftarrow p$, and while $q < n$ set $q \leftarrow qp$. Now compute the $n \times n$ matrix $A = (a_{i,j})$ over $\mathbb{F}_p$ such that $\omega_j^q \equiv \sum_{1 \leq i \leq n} a_{i,j} \omega_i$. Note that the matrix of the $\omega_i$ will stay triangular, so the $a_{i,j}$ are easy to compute.
+
+Finally, using Algorithm 2.3.1, compute a basis $\overline{\beta_1},\ldots ,\overline{\beta_l}$ of the kernel of the matrix $A$ over $\mathbb{F}_p$ (this will be a basis of $I_{p} / p\mathcal{O}$). (Note that this step has already been performed as step 7 of the round 2 algorithm, so if the result has been kept it is not necessary to recompute this again.)
+
+% Source PDF p. 335
+
+3. [Compute $\overline{K_i}$ ] Set $\overline{K_1} \leftarrow I_p / p\mathcal{O}$ (computed in step 2), $i \leftarrow 1$ and while $\overline{K_i} \neq \{0\}$ set $i \leftarrow i + 1$ and $\overline{K_i} \leftarrow \overline{K_1 K_{i-1}}$ computed using Algorithm 6.2.5.
+
+4. [Compute $\overline{J_j}$ ] Set $\overline{J_1} \leftarrow \overline{K_1}$ and for $j = 2, \ldots, i$ set $\overline{J_j} \leftarrow \overline{K_j K_{j-1}^{-1}}$ using Algorithm 6.2.7.
+
+5. [Compute $\overline{H_j}$ ] For $j = 1, \ldots, i - 1$ set $\overline{H_j} \leftarrow J_j J_{j+1}^{-1}$ using Algorithm 6.2.7, and set $\overline{H_i} \leftarrow \overline{J_i}$.
+
+\par\noindent\textbf{6. [Initialize loop]} Set $j \leftarrow 0$, $c \leftarrow 0$.
+
+\par\noindent\textbf{7. [Finished?]} If $c = 0$ do the following: if $j = i$ terminate the algorithm, otherwise set $j \leftarrow j + 1$ and if $\dim_{\mathbb{F}_p}(\overline{H_j}) < n$ set $\mathcal{L} \leftarrow \{\overline{H_j}\}$ and $c \leftarrow 1$, else go to step 7 ($\mathcal{L}$ will be a list of $c$ ideals of $\mathcal{O}/p\mathcal{O}$).
+
+8. [Compute separable algebra $A$ ] Let $\overline{H}$ be an element of $\mathcal{L}$. Compute an $\mathbb{F}_{p}$-basis of $A = \mathcal{O}/H = (\mathcal{O}/p\mathcal{O})/(H/p\mathcal{O})$ in the following way. If $\beta_{1}, \ldots, \beta_{r}$ is the given $\mathbb{F}_{p}$-basis of $\overline{H}$, set $\beta_{r+1} \leftarrow (1,0,\ldots,0)^{t}$ (which will be linearly independent of the $\beta_{i}$ for $i \leq r$ since $1 \notin H$), supplement this family of vectors using Algorithm 2.3.6 to a basis $\beta_{1}, \ldots, \beta_{n}$ of $\mathcal{O}/p\mathcal{O}$. Then, as an $\mathbb{F}_{p}$-basis of $A$, take $\beta_{r+1}, \ldots, \beta_{n}$. (This insures that the first vector of our basis of $A$ is always $(1,0,\ldots,0)^{t}$, which would not be the case if we applied Algorithm 2.3.6 directly.)
+
+\par\noindent\textbf{9. [Compute multiplication table]} Denote by $\gamma_1, \ldots, \gamma_s$ the $\mathbb{F}_p$-basis of $A$ just obtained (hence $\gamma_i = \beta_{r+i}$ and $s = n - r$). By using the multiplication table of the $\omega_i$ and Algorithm 2.3.5, compute elements $a_{i,j,k}$ and $b_{i,j,k}$ in $\mathbb{F}_p$ such that
+
+\[
+\fitformula{\gamma_ {i} \gamma_ {j} = \sum_ {1 \leq j \leq s} a _ {i, j, k} \gamma_ {j} + \sum_ {1 \leq j \leq r} b _ {i, j, k} \beta_ {j}.}
+\]
+
+The multiplication table of the $\gamma_{i}$ (which will be used implicitly from now on) is given by the $a_{i,j,k}$ (we can forget the $b_{i,j,k}$).
+
+10. [Compute $V = \ker(\phi)$ ] Let $M$ be the matrix of the map $\alpha \mapsto \alpha^p - \alpha$ from $A$ to $A$ on the $\mathbb{F}_p$ basis that we have found. Compute a basis $M_1$ of the kernel of $M$ using Algorithm 2.3.1. Note that if some other algorithm is used to find the kernel, we should nonetheless insure that the first column of $M_1$ is equal to $(1, 0, \ldots, 0)^t$.
+
+\par\noindent\textbf{11. [Do we have a field?]} If $M_{1}$ has at least two columns (i.e. if the kernel of M is not one-dimensional), go to step 12. Otherwise, set $f \leftarrow \dim_{\mathbb{F}_{p}}(A)$, let $(p, \alpha)$ be the two-element representation of H obtained by applying Algorithm 4.7.10 to $\overline{H}$. Output j as ramification index, f as residual degree of H, and the prime ideal $(p, \alpha)$. Then remove H from the list L, set $c \leftarrow c - 1$ and go to step 7.
+
+12. [Find $m(X)$ ] Let $\alpha \in A$ correspond to a column of $M_{1}$ which is not proportional to $(1,0,\ldots,0)^{t}$. By computing the successive powers of $\alpha$ in A, let $m(X) \in \mathbb{F}_{p}[X]$ be the minimal monic polynomial of $\alpha$ in A.
+
+% Source PDF p. 336
+
+13. [Factor $m(X)$ ] (We know that $m(X)$ is a squarefree product of linear polynomials) By using one of the final splitting methods described in section 3.4, or simply by trial and error if p is small, find a linear (or at least a non-trivial) factor $m_{1}(X)$ of $m(X)$, and let $m_{2}(X) \leftarrow m(X)/m_{1}(X)$.
+
+\par\noindent\textbf{14. [Split H]} Set $\beta_{1} \leftarrow m_{1}(\alpha)$, $\beta_{2} \leftarrow m_{2}(\alpha)$. Let $d = \dim_{F_{p}} \overline{H}$, and for r = 1, 2 let $M_{r}$ be the $n \times (d + n)$ matrix over $F_{p}$ whose first d columns give the basis of $\overline{H}$ and the last n express $\omega_{i}\beta_{r}$ on the integral basis. Let $\overline{H_{r}}$ be the image of $M_{r}$ computed using Algorithm 2.3.2.
+
+\par\noindent\textbf{15. [Update list]} Remove $\overline{H}$ and add $\overline{H_{1}}$ and $\overline{H_{2}}$ to the list L, set $c \leftarrow c + 1$ and go to step 8.
+
+The dimension condition in step 7 was added so as to avoid considering values of j such that there are no prime ideals over p whose ramification index is equal to j.
+
+\par\medskip\noindent\textbf{Remark.} If we want to avoid writing routines for ideal multiplication and division, we can also proceed as follows. After step 2 of the above algorithm set $L \leftarrow \{\overline{I_{p}}\}$ and go directly to step 8 to compute the decomposition of the separable algebra $A = O/I_{p}$. In step 11, we must compute the ramification index j of each prime ideal found, and this is easily done by using Algorithm 4.8.17. We leave the details of these modifications to the reader (Exercise 11). This method is in practice much faster than the method using ideal multiplication and division.

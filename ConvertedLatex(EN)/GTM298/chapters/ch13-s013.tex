@@ -1,0 +1,123 @@
+% Source PDF p. 302
+
+\par\noindent\textbf{Proposition 12.3.1.} Suppose that $f$ is normal. The $n$ -th convergent of the continued fraction (12.3.3) is the $[n, n]$ Padé approximant of $f$ if $n$ is odd, and the $[n - 1, n]$ approximant if $n$ is even.
+
+\par\noindent\textbf{Proof.} As we showed in Section 12.2, the n convergent is $P_{n}/Q_{n}$, where
+
+\[
+P _ {- 1} = 0, \quad P _ {0} = c _ {0}, \quad P _ {n} (z) = P _ {n - 1} (z) + c _ {n} z P _ {n - 2} (z);\tag{12.3.4}
+\]
+
+\[
+Q _ {- 1} = 1, \quad Q _ {0} = 1, \quad Q _ {n} (z) = Q _ {n - 1} (z) + c _ {n} z Q _ {n - 2} (z).\tag{12.3.5}
+\]
+
+It follows inductively that for $n \geq 0$, $P_{2m+1}$ and $Q_{2m+1}$ have degrees n and $n + 1$, respectively, while $P_{2m+2}$ and $Q_{2m+2}$ have degrees $n + 1$ and $n + 2$, respectively. Thus $Q_{n}Q_{n-1}$ has degree n, and the argument in Proposition 12.2.4 shows that the n-th convergent agrees with f to $O(z^{-2n})$. \ensuremath{\square}
+
+For convenience, we introduce the notation $R_{n}^{m}(z)$ for the $[m, n]$ Padé approximant to the function (12.3.1).
+
+\[
+R _ {n} ^ {m} (z) = \frac {P _ {m} (z)}{Q _ {n} (z)} = \frac {\sum_ {k = 0} ^ {m} p _ {k} z ^ {k}}{\sum_ {k = 0} ^ {n} q _ {k} z ^ {k}}.\tag{12.3.6}
+\]
+
+% Source PDF p. 303
+
+Consider the Padé approximants $R_{m}^{m}(z)$ and $R_{m+1}^{m}(z)$. The Padé sequence $R_{0}^{0}(z)$, $R_{1}^{0}(z)$, $R_{1}^{1}(z)$, $R_{2}^{1}(z)$, $R_{2}^{2}(z)$, $P_{3}^{2}(z)$, $\ldots$, is said to be normal if every member of the sequence exists and no two members are identically equal. This sequence is normal if and only if the function f is normal; see Exercise 8. The coefficients $\{c_{k}\}$ are the same for every term of the Padé sequence. Thus, $R_{m+1}^{m}$, $m \geq 1$, is obtained from $R_{m}^{m}$ by simply replacing $c_{n}z$ by $c_{n}z/(1 + c_{n+1}z)$ where n = 2m and $R_{m+1}^{m+1}$, $m \geq 0$, is obtained from $R_{m+1}^{m}$ by replacing $c_{n}z$ by $c_{n}z/(1 + c_{n+1}z)$, where $n = 2m + 1$.
+
+Note that when Padé approximants are written as ratios of polynomials, every coefficient in the rational fraction must be recomputed as we go from one member of the normal sequence to the next. However, the entire normal sequence may be rewritten as a simple continued fraction and only one new coefficient needs to be computed as we go from one member to the next. Moreover, as we mentioned above, there is a simple algorithm for computing the $c_{n}$. Then the iterations (12.3.4), (12.3.5) yield the polynomials $P_{n}, Q_{n}$.
+
+The algorithm for computing the $c_{n}$ proceeds as follows. Let us write the functions $f_{n}$ in the construction (12.3.2) as quotients:
+
+\[
+f _ {k} (z) = \frac {a ^ {(k)}}{b ^ {(k)}} = \frac {\sum_ {n = 0} ^ {\infty} a _ {n} ^ {(k)} z ^ {n}}{\sum_ {n = 0} ^ {\infty} b _ {n} ^ {(k)} z ^ {n}}.
+\]
+
+In particular we take
+
+\[
+a ^ {(0)} = f _ {0}, \quad b ^ {(0)} = 1.\tag{12.3.7}
+\]
+
+Given any such power series $d(z) = \sum_{n=0}^{\infty} d_n z^n$ with leading coefficient $d(0) = d_0$, let us write $\widetilde{d}(z) = d(z)/d(0)$ for the normalized series with leading term 1. Then the algorithm (12.3.2) can be written as
+
+\[
+\begin{array}{c} \frac {a ^ {(k + 1)}}{b ^ {(k + 1)}} = \left[ \frac {\widetilde {b} ^ {(k)}}{\widetilde {a} ^ {(k)}} - 1 \right] \cdot \frac {1}{z} \\ = \frac {\widetilde {b} ^ {(k)} - \widetilde {a} ^ {(k)}}{\widetilde {a} ^ {(k)}} \cdot \frac {1}{z}. \end{array}\tag{12.3.8}
+\]
+
+Thus we may define $b^{(k)}$ and $a^{(k)}$ recursively from (12.3.8) by
+
+\[
+b ^ {(k + 1)} (z) = \widetilde {a} ^ {(k)} (z), \quad a ^ {(k + 1)} = \frac {\widetilde {b} ^ {(k)} - \widetilde {a} ^ {(k)}}{z}.
+\]
+
+Then $\widetilde{b}^{(k)} = b^{(k)}$ for all $k$. Since $c_{k}$ is the constant term of $f_{k} = a^{(k)} / b^{(k)}$, we have
+
+\[
+c _ {k} = a ^ {(k)} (0).\tag{12.3.9}
+\]
+
+In fact we may eliminate the $b^{(k)}$ entirely by setting
+
+\[
+a ^ {(- 1)} = 1, \quad a ^ {(0)} = f, \quad a ^ {(k + 1)} (z) = \frac {\widetilde {a} ^ {(k - 1)} (z) - \widetilde {a} ^ {(k)} (z)}{z}, k \geq 0,\tag{12.3.10}
+\]
+
+% Source PDF p. 304
+
+where again $\widetilde{a}^{(k)}(z) = a^{(k)}(z) / a^{(k)}(0)$.
+
+This method can be extended to derive a continued fraction expansion for other Padé approximants $R_{m}^{n}(z)$ for f. Given J > 0, the Padé approximants $R_{k}^{J+k}$, $R_{k+1}^{J+k}$ of the function f of (12.3.1) can be represented as convergents of
+
+\[
+\sum_ {k = 0} ^ {J - 1} a _ {k} z ^ {k} + \frac {c _ {0} z ^ {J}}{1 + \frac {c _ {1} z}{1 + \frac {c _ {2} z}{1 + \ddots \frac {c _ {2 n} z}{1 + \ldots}}}}\tag{12.3.11}
+\]
+
+provided that the Padé sequence $R_{0}^{J}$, $R_{1}^{J}$, $R_{1}^{J+1}$, $R_{2}^{J+1}$, … is normal, i.e. no two members of the sequence are identically equal, so that all the coefficients $c_{n}$ are non-zero. Any convergent of the form (12.3.11) is the ratio of a polynomial of degree $J + m$ to a polynomial of degree $J + m$ or $J + m + 1$. The coefficients of $z^{p}$ in the expansion of the convergent whose last denominator is $c_{n}z$ are $a_{p}$ for $p = 0, 1, \cdots, J - 1$. The coefficients $c_{p}$ involve only the coefficients of $z^{k}$ for $k = J, J + 1, \cdots, J + p$. Thus, the coefficients $c_{p}$ can be determined by a slight modification of the formulas in (12.3.9).
+
+To represent the members of the Padé sequence $R_{J}^{0}$, $R_{J}^{1}$, $R_{J+1}^{1}$, $R_{J+1}^{2}$, $R_{J+2}^{2}$, $\cdots$ with $J \geq 0$ as continued fractions, we only need to observe that the $R_{m}^{n}$ Padé approximant to $1/f(z)$ is identical to the $R_{n}^{m}$ Padé approximant to f, evaluated at 1/z; see Exercise 7. Therefore, assuming normality, the desired sequence of Padé approximants can be represented as the inverse of the expressions (12.3.11) with the coefficients $a_{k}$ of $f(z)$ replaced by the expansion coefficients of $1/f(z)$.
+
+Let us consider the question of convergence of the convergents of the continued fraction (12.3.3) in the special case when the $c_{n}$ are equal:
+
+\[
+f (z) \sim \frac {c}{1 + \frac {c z}{1 + \frac {c z}{1 + \ddots \frac {c z}{1 + \ldots}}}}\tag{12.3.12}
+\]
+
+If there is convergence, then
+
+\[
+f (z) = \frac {c}{1 + z f (z)}.\tag{12.3.13}
+\]
+
+This gives a quadratic equation in $f(z)$, and considering $z \to 0$ identifies the solution as
+
+\[
+f (z) = \frac {\sqrt {1 + 4 c z} - 1}{2 z}.\tag{12.3.14}
+\]
+
+% Source PDF p. 305
+
+We know that the convergents have the form $P_{n}/Q_{n}$, where
+
+\[
+\begin{array}{l l} P _ {- 1} = 0, & P _ {0} = c, \quad P _ {n} (z) = P _ {n - 1} (z) + c z P _ {n - 2} (z); \\ Q _ {- 1} = 1, & Q _ {0} = 1, \quad Q _ {n} (z) = Q _ {n - 1} (z) + c z Q _ {n - 2} (z). \end{array}
+\]
+
+Writing $S$ for the shift operator on sequences $\mathbf{x} = \{x_{n}\}$, $S\mathbf{x} = \{x_{n + 1}\}$, the sequences $\{P_n\}$ and $\{Q_n\}$ are solutions of $(S^2 - S - cz)\mathbf{x} = 0$. Now
+
+\[
+S ^ {2} - S - c z \mathbf {1} = (S - \lambda_ {+} \mathbf {1}) (S - \lambda_ {-} \mathbf {1}), \quad \lambda_ {\pm} = \frac {1}{2} \pm \frac {1}{2} \sqrt {1 + 4 c z}.
+\]
+
+(Here we take the branch of the square root that is positive for $cz > 0$ and holomorphic on the complement of $\{z : \operatorname{Re} cz \leq 0\}$.) Therefore the sequences $\{P_n\}$ and $\{Q_n\}$ are linear combinations of the sequences $\{\lambda_{+}^{n+1}\}, \{\lambda_{-}^{n+1}\}$. Taking into account the initial conditions at $n = -1$, $n = 0$, we find that
+
+\[
+P _ {n} (z) = \frac {c}{2 \sqrt {1 + 4 c z}} [ \lambda_ {+} ^ {n + 1} - \lambda_ {1} ^ {n + 1} ]; Q _ {n} (z) = \frac {1}{2 \sqrt {1 + 4 c z}} [ \lambda_ {+} ^ {n + 2} - \lambda_ {-} ^ {n + 2} ].
+\]
+
+Now throughout the sector on which we have defined $\lambda_{\pm}$, the principal branch of $\log \lambda_{\pm}$ is positive for $\lambda_{+}$ and negative for $\lambda_{-}$, so $\lambda_{-}^{n}$ is exponentially small as $n \to \infty$. Therefore, since $\lambda_{+}\lambda_{-} = -cz$,
+
+\[
+\frac {P _ {n} (z)}{Q _ {n} (z)} \sim \frac {c}{\lambda_ {+}} = - \frac {\lambda_ {-}}{z} = \frac {\sqrt {1 + 4 c z} - 1}{2 z}.
+\]
+
+Thus we have proved convergence and verified (12.3.14).

@@ -1,0 +1,137 @@
+% Source PDF p. 78
+
+Here we explain another proof of the upper bound $I(n,n)=O(n^{4/3})$ for point-line incidences. The technique is quite different. It leads to an efficient algorithm and seems more generally applicable than the one with the crossing number theorem.
+
+\noindent\textbf{4.5.1 Lemma (A worse but useful bound).}
+
+\[
+I (m, n) = O (n \sqrt {m} + m),\tag{4.2}
+\]
+
+\[
+I (m, n) = O (m \sqrt {n} + n).\tag{4.3}
+\]
+
+\noindent\textit{Proof.} There are at most $\binom{n}{2}$ crossing pairs of lines in total. On the other hand, a point $p_{i} \in P$ with $d_{i}$ incidences “consumes” $\binom{d_{i}}{2}$ crossing pairs (their intersections all lie at $p_{i}$). Therefore, $\sum_{i=1}^{m}\binom{d_{i}}{2} \leq \binom{n}{2}$.
+
+We want to bound $\sum_{i=1}^{m} d_i$ from above. Since points with no incidences can be deleted from $P$ in advance, we may assume $d_i \geq 1$ for all $i$, and then we have $\binom{d_i}{2} \geq (d_i - 1)^2 / 2$. By the Cauchy-Schwarz inequality,
+
+\[
+\sum_ {i = 1} ^ {m} (d _ {i} - 1) \leq \sqrt {m \sum_ {i = 1} ^ {m} (d _ {i} - 1) ^ {2}} \leq \sqrt {2 {\binom {n} {2}} m},
+\]
+
+and hence $\sum d_i = O(n\sqrt{m} + m)$.
+
+The other inequality in the lemma can be proved similarly by looking at pairs of points on each line. Alternatively, the equality $I(n,m)=I(m,n)$ for all m,n follows using the geometric duality introduced in Section 5.1. $\square$
+
+\noindent\textbf{Forbidden subgraph arguments.} For integers $r, s \geq 1$, let $K_{r,s}$ denote the complete bipartite graph on $r + s$ vertices; the picture shows $K_{3,4}$:
+
+\begin{center}\includegraphics[width=.75\linewidth,height=.34\textheight,keepaspectratio]{images/705a5a73b0b47b7703ca7192b9f23e6731ffe3e1fd54c15ef91edda19b4db594.jpg}\end{center}
+
+% Source PDF p. 79
+
+The above proof can be expressed using graphs with forbidden $K_{2,2}$ as a subgraph and thus put into the context of extremal graph theory.
+
+A typical question in extremal graph theory is the maximum possible number of edges of a (simple) graph on n vertices that does not contain a given forbidden subgraph, such as $K_{2,2}$. Here the subgraph is understood in a noninduced sense: For example, the complete graph $K_{4}$ does contain $K_{2,2}$ as a subgraph. More generally, one can forbid all subgraphs from a finite or infinite family F of graphs, or consider “containment” relations other than being a subgraph, such as “being a minor.”
+
+If the forbidden subgraph H is not bipartite, then, for example, the complete bipartite graph $K_{n,n}$ has 2n vertices, $n^{2}$ edges, and no subgraph isomorphic to H. This shows that forbidding a nonbipartite H does not reduce the maximum number of edges too significantly, and the order of magnitude remains quadratic.
+
+On the other hand, forbidding $K_{r,s}$ with some fixed r and s decreases the exponent of n, and forbidden bipartite subgraphs are the key to many estimates in incidence problems and elsewhere.
+
+\noindent\textbf{4.5.2 Theorem (Kövári–Sós–Turán theorem).} Let $r \leq s$ be fixed natural numbers. Then any graph on n vertices containing no $K_{r,s}$ as a subgraph has at most $O(n^{2-1/r})$ edges.
+
+If G is a bipartite graph with color classes of sizes m and n containing no subgraph $K_{r,s}$ with the r vertices in the class of size m and the s vertices in the class of size n, then
+
+\[
+| E (G) | = O \left(\min (m n ^ {1 - 1 / r} + n, m ^ {1 - 1 / s} n + m)\right).
+\]
+
+(In both parts, the constant of proportionality depends on $r$ and $s$.)
+
+Note that in the second part of the theorem, the situation is not symmetric: By forbidding the “reverse” placement of $K_{r,s}$, we get a different bound in general.
+
+The upper bound in the theorem is suspected to be tight, but a matching lower bound is known only for some special values of r and s, in particular for $r \leq 3$ (and all $s \geq r$).
+
+To see the relevance of forbidden $K_{2,2}$ to the point–line incidences, we consider a set P of points and a set L of lines and we define a bipartite graph with vertex set $P \cup L$ and with edges corresponding to incidences. An edge $\{p, \ell\}$ means that the point p lies on the line $\ell$. So the number of incidences equals the number of edges. Since two points determine a line, this graph contains no $K_{2,2}$ as a subgraph: Its presence would mean that two distinct lines both contain the same two distinct points. The Kővári-Sós-Turán theorem thus immediately implies Lemma 4.5.1, and the above proof of this lemma is the usual proof of that theorem, for the special case r = s = 2, rephrased in terms of points and lines.
+
+% Source PDF p. 80
+
+As was noted above, for arbitrary bipartite graphs with forbidden $K_{2,2}$, not necessarily being incidence graphs of points and lines in the plane, the bound in the Kővári–Sós–Turán theorem cannot be improved. So, in order to do better for point-line incidences, one has to use some more geometry than just the excluded $K_{2,2}$. In fact, this was one of the motivations of the problem of point-line incidences: In a finite projective plane of order q, we have $n = q^{2} + q + 1$ points, n lines, and $(q + 1)n \approx n^{3/2}$ incidences, and so the Szemerédi–Trotter theorem strongly distinguishes the Euclidean plane from finite projective planes in a combinatorial sense.
+
+Proof of the Szemerédi–Trotter theorem (Theorem 4.1.1) for m = n. The bound from Lemma 4.5.1 is weaker than the tight Szemerédi–Trotter bound, but it is tight if $n^{2} \leq m$ or $m^{2} \leq n$. The idea of the present proof is to convert the “balanced” case (n points and n lines) into a collection of “unbalanced” subproblems, for which Lemma 4.5.1 is optimal. We apply the following important result:
+
+\noindent\textbf{4.5.3 Lemma (Cutting lemma).} Let L be a set of n lines in the plane, and let r be a parameter, 1 < r < n. Then the plane can be subdivided into t generalized triangles (this means intersections of three half-planes) $\Delta_{1}, \Delta_{2}, \ldots, \Delta_{t}$ in such a way that the interior of each $\Delta_{i}$ is intersected by at most $\frac{n}{r}$ lines of L, and we have $t \leq Cr^{2}$ for a certain constant C independent of n and r.
+
+Such a collection $\Delta_1, \ldots, \Delta_t$ may look like this, for example:
+
+\begin{center}\includegraphics[width=.75\linewidth,height=.34\textheight,keepaspectratio]{images/c89cb83a13696c80155cd35e289c9570cd72502a874380ddd37bfad3b2107dc0.jpg}\end{center}
+
+The lines of $L$ are not shown.
+
+In order to express ourselves more economically, we introduce the following terminology. A cutting is a subdivision of the plane into finitely many generalized triangles. (We sometimes omit the adjective “generalized” in the sequel.) A given cutting is a $\frac{1}{r}$-cutting for a set L of n lines if the interior of each triangle of the cutting is intersected by at most $\frac{n}{r}$ lines of L.
+
+Proofs of the cutting lemma will be discussed later, and now we continue the proof of the Szemerédi–Trotter theorem.
+
+Let P be the considered n-point set, L the set of n lines, and $I(P,L)$ the number of their incidences. We fix a “magic” value $r = n^{1/3}$, and we divide the plane into $t = O(r^{2}) = O(n^{2/3})$ generalized triangles $\Delta_{1}, \ldots, \Delta_{t}$ so that the interior of each $\Delta_{i}$ is intersected by at most $n/r = n^{2/3}$ lines of L, according to the cutting lemma.
+
+% Source PDF p. 81
+
+Let $P_{i}$ denote the points of $P$ lying inside $\Delta_{i}$ or on its boundary but not at the vertices of $\Delta_{i}$, and let $L_{i}$ be the set of lines of $L$ intersecting the interior of $\Delta_{i}$. The pairs $(L_{i}, P_{i})$ define the desired “unbalanced” subproblems. We have $|L_{i}| \leq n^{2/3}$, and while the size of the $P_{i}$ may vary, the average $|P_{i}|$ is $\frac{n}{t} \approx n^{1/3}$, which is about the square root of the size of $L_{i}$.
+
+We have to be a little careful, since not all incidences of L and P are necessarily included among the incidences of some $L_{i}$ and $P_{i}$. One exceptional case is a point $p \in P$ not appearing in any of the $P_{i}$.
+
+\begin{center}\includegraphics[width=.75\linewidth,height=.34\textheight,keepaspectratio]{images/f0458dc210409a01d2203e3967b1aa98e161ed849e03a5308530d6d892fcddb1.jpg}\end{center}
+
+Such a point has to be the vertex of some $\Delta_{i}$, and so there are no more than 3t such exceptional points. These points have at most $I(n,3t)$ incidences with the lines of L. Another exceptional case is a line of L containing a side of $\Delta_{i}$ but not intersecting its interior and therefore not included in $L_{i}$, although it may be incident with some points on the boundary of $\Delta_{i}$.
+
+\begin{center}\includegraphics[width=.75\linewidth,height=.34\textheight,keepaspectratio]{images/bc405d4ffe2cc9267586483bbb29b7cfb9c751334c00ea873b0064132b9f9838.jpg}\end{center}
+
+There are at most $3t$ such exceptional lines, and they have at most $I(3t,n)$ incidences with the points of $P$. So we have
+
+\[
+I (L, P) \leq I (n, 3 t) + I (3 t, n) + \sum_ {i = 1} ^ {t} I (L _ {i}, P _ {i}).
+\]
+
+By Lemma 4.5.1, $I(n,3t)$ and $I(3t,n)$ are both bounded by $O(t\sqrt{n} + n) = O(n^{7/6}) \ll n^{4/3}$, and it remains to estimate the main term. We have $|L_i| \leq n^{2/3}$ and $\sum_{i=1}^{t} |P_i| \leq 2n$, since each point of $P$ goes into at most two $P_i$. Using the bound (4.2) for each $I(L_i, P_i)$ we obtain
+
+\[
+\begin{array}{l} \sum_ {i = 1} ^ {t} I (L _ {i}, P _ {i}) \leq \sum_ {i = 1} ^ {t} I (n ^ {2 / 3}, | P _ {i} |) = \sum_ {i = 1} ^ {t} O (| P _ {i} | n ^ {1 / 3} + n ^ {2 / 3}) \\ \qquad = O (n ^ {1 / 3}) \bigg (\sum_ {i = 1} ^ {t} | P _ {i} | \bigg) + O (t n ^ {2 / 3}) = O (n ^ {4 / 3}). \end{array}
+\]
+
+% Source PDF p. 82
+
+This finally shows that $I(n,n) = O(n^{4/3})$.
+
+\noindent\textbf{Bibliography and remarks.} The bound in Lemma 4.5.1 using excluded $K_{2,2}$ is due to Erdős [Erd46].
+
+Determining the maximum possible number of edges in a $K_{r,s}$-free bipartite graph with given sizes of the two color classes is known as the Zarankiewicz problem. The general upper bound given in the text was shown by Kővári, Sós, and Turán [KST54]. For a long time, matching lower bounds (constructions) were known only for $r \leq 3$ and all $s \geq r$ (in these cases, even the constant in the leading term is known exactly; see Füredi [Für96] for some of these results and references). In particular, $K_{2,2}$-free graphs on n vertices with $\Omega(n^{3/2})$ edges are provided by incidence graphs of finite projective planes, and $K_{3,3}$-free graphs on n vertices with $\Omega(n^{5/3})$ edges were obtained by Brown [Bro66]. His construction is the “distance-k graph” in the 3-dimensional affine space over finite fields of order $q \equiv -1 \mod 4$, for a suitable $k = k(q)$. Recently, Kollár, Rónyai, and Szabó [KRS96] constructed asymptotically optimal $K_{r,s}$-free graphs for s very large compared to r, namely $s \geq r!+1$, using results of algebraic geometry. This was slightly improved by Alon, Rónyai, and Szabó [ARS99] to $s \geq (r-1)!+1$. They also obtained an alternative to Brown’s construction of $K_{3,3}$-free graphs with a better constant, and asymptotically tight lower bounds for some “asymmetric” instances of the Zarankiewicz problem, where one wants a $K_{r,s}$-free bipartite graph with color classes of sizes n and m (with the “orientation” of the forbidden $K_{r,s}$ fixed).
+
+The approach to incidence problems using cuttings first appeared in a seminal paper of Clarkson, Edelsbrunner, Guibas, Sharir, and Welzl $[CEG^{+}90]$, based on probabilistic methods developed in computational geometry ([Cla87], [HW87], and [CS89] are among the most influential papers in this development). Clarkson et al. did not use cuttings in our sense but certain “cuttings on the average.” Namely, if $n_{i}$ is the number of lines intersecting the interior of $\Delta_{i}$, then their cuttings have $t = O(r^{2})$ triangles and satisfy $\sum_{i=1}^{t} n_{i}^{c} \leq C(c) \cdot r^{2}(\frac{n}{r})^{c}$, where $c \geq 1$ is an integer constant, which can be selected as needed for each particular application, and $C(c)$ is a constant depending on c. This means that the cth degree average of the $n_{i}$ is, up to a constant, the same as if all the $n_{i}$ were $O(\frac{n}{r})$. Technically, these “cuttings on the average” can replace the optimal $\frac{1}{r}$-cuttings in most applications. Clarkson et al. $[CEG^{+}90]$ proved numerous results on various incidence problems and many-cells problems by this method; see the notes to Section 4.1.
+
+The cutting lemma was first proved by Chazelle and Friedman [CF90] and, independently, by Matoušek [Mat90a]. The former proof yields an optimal cutting lemma in every fixed dimension and will be discussed in Section 6.5, while the latter proof applies only to planar cutting and is presented in Section 4.7. A third, substantially different, proof was discovered by Chazelle [Cha93a].
+
+% Source PDF p. 83
+
+Yet another proof of the Szemerédi-Trotter theorem was recently found by Aronov and Sharir (it is a simplification of the techniques in [AS01a]). It is based on the case $d=2$ of the following partition theorem of Matoušek [Mat92]: For every $n$-point set $X\subset\mathbf{R}^{d}$, $d$ fixed, and every $r$, $1\leq r\leq n$, there exists a partition $X=X_{1}\cup X_{2}\cup\cdots\cup X_{t}$, $t=O(r)$, such that $\frac{n}{r}\leq|X_{i}|\leq\frac{2n}{r}$ for all $i$ and no hyperplane $h$ crosses more than $O(r^{1-1/d})$ of the sets $X_{i}$. Here $h$ crossing $X_{i}$ means that $X_{i}$ is not completely contained in one of the open half-spaces defined by $h$ or in $h$ itself.\footnote[1]{A slightly stronger result is proved in [Mat92]: For every $X_{i}$ we can choose a relatively open simplex $\sigma_{i} \supseteq X_{i}$, and no h crosses more than $O(r^{1-1/d})$ of the $\sigma_{i}$.} This result is proved using the $d$-dimensional cutting lemma (see Section 4.6). The bound $O(r^{1-1/d})$ is asymptotically the best possible in general.
+
+To use this result for bounding $I(L, P)$, where L is a set of n lines and P a set of n points in the plane, we let $X = \mathcal{D}_{0}(L)$ be the set of points dual to the lines of L (see Section 5.1). We apply the partition theorem to X with $r = n^{2/3}$ and dualize back, which yields a partition $L = L_{1} \cup L_{2} \cup \cdots \cup L_{t}$, $t = O(r)$, with $|L_{i}| \approx \frac{n}{r} = n^{1/3}$. The crossing condition implies that no point p is incident to lines from more than $O(\sqrt{r})$ of the $L_{i}$, not counting the pathological $L_{i}$ where p is common to all the lines of $L_{i}$.
+
+We consider the incidences of a point $p \in P$ with the lines of $L_{i}$. The i where p lies on at most one line of $L_{i}$ contribute at most $O(\sqrt{r})$ incidences, which gives a total of $O(n\sqrt{r}) = O(n^{4/3})$ for all $p \in P$. On the other hand, if p lies on at least two lines of $L_{i}$ then it is a vertex of the arrangement of $L_{i}$. As is easy to show, the number of incidences of k lines with the vertices of their arrangement is $O(k^{2})$ (Exercise 6.1.6), and so the total contribution from these cases is $O(\sum |L_{i}|^{2}) = O(n^{2}/r) = O(n^{4/3})$. This proves the balanced case of Szemerédi–Trotter, and the unbalanced case works in the same way with an appropriate choice of r. Unlike the previous proofs, this one does not directly apply with pseudolines instead of lines.
+
+\noindent\textbf{Improved point-circle incidences.} A similar method also proves that $I_{\mathrm{circ}}(n,n)=O(n^{1.4})$ (see Exercise 4.4.2 for another proof). Circles are dualized to points and points to surfaces of cones in $R^{3}$, and the appropriate partition theorem holds as well, with no surface of a cone crossing more than $O(r^{2/3})$ of the subsets $X_{i}$.
+
+Aronov and Sharir [AS01a] improved the bound to $I_{\mathrm{circ}}(m,n)=O(m^{2/3}n^{2/3}+m)$ for large m, namely $m\geq n^{(5-3\varepsilon)/(4-9\varepsilon)}$, and to $I_{\mathrm{circ}}(m,n)=O(m^{(6+3\varepsilon)/11}n^{(9-\varepsilon)/11}+n)$ for the smaller m (here, as usual, $\varepsilon>0$ can be chosen arbitrarily small, influencing the constants of proportionality). Agarwal et al. [AAS01] obtained almost the same bounds for the maximum complexity of m cells in an arrangement of n circles.
+
+% Page note fragment: $X_{i}$
+
+% Page note fragment: $\sigma_{i}$
+
+% Page note fragment: $\sigma_{i}\supseteq X_{i}$
+
+% Page note fragment: $O(r^{1 - 1 / d})$
+
+% Source PDF p. 84
+
+A key ingredient in the Aronov–Sharir proof are results on the following question of independent interest. Given a family of n curves in the plane, into how many pieces (“pseudosegments”) must we cut them, in the worst case, so that no two pieces intersect more than once? This problem, first studied by Tamaki and Tokuyama [TT98], will be briefly discussed in the notes to Section 11.1. For the curves being circles, Aronov and Sharir [AS01a] obtained the estimate $O(n^{3/2+\varepsilon})$, improving on several previous results.
+
+To bound the number $I(P,C)$ of incidences of an m-point set P and a set C of n circles, we delete the circles containing at most 2 points, we cut the circles into $O(n^{3/2+\varepsilon})$ pieces as above, and we define a graph with vertex set P and with edges being the circle arcs that connect consecutive points along the pieces. The number of edges is at least $I(P,C)-O(n^{3/2+\varepsilon})$. The crossing number theorem applies (since the graph is simple) and yields $I(P,C)=O(m^{2/3}n^{2/3}+n^{3/2+\varepsilon})$, which is tight for m about $n^{5/4}$ and larger. For smaller m, Aronov and Sharir use the method with partition in the dual space outlined above to divide the original problem into smaller subproblems, and for these they use the bound just mentioned.

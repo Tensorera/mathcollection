@@ -1,0 +1,87 @@
+% Source PDF p. 399
+
+Let $G$ be a group and let $x, y \in G$. Our goal is to compute an integer $m$ satisfying $x^{m} = y$. We will use (XI.5.3) to find integers $i, j, k, \ell$ such that
+
+% Source PDF p. 400
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle x ^ {i} y ^ {j} = x ^ {k} y ^ {\ell}.$}
+\]
+
+Then $x^{i-k}=y^{j-\ell}$, and assuming that $j-\ell$ is relatively prime to the order n of $x,^{7}$ we can solve for y as a power of x.
+
+It is not clear how to define a function $f : G \to G$ that is complicated enough to provide good mixing, yet simple enough to keep track of its orbits. Pollard [206] suggests splitting G into a disjoint union of three sets of approximately equal size,
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle G = A \cup B \cup C,$}
+\]
+
+and using the function
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle f (z) = \left\{ \begin{array}{l l} x z & \text {if} z \in A, \\ z ^ {2} & \text {if} z \in B, \\ y z & \text {if} z \in C. \end{array} \right.$}
+\]
+
+(See Exercise 11.13 for an elliptic curve example.) Such functions work reasonably well in practice, although more complicated functions with better mixing properties are known [293, 294].
+
+Consider the outcome when we repeatedly apply $f$ to the initial point $z_0 = 1$. After $i$ iterations we arrive at a point
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle z _ {i} = \underbrace {f \circ f \circ \cdots \circ f} _ {i \text { iterations   of } f} (1) = x ^ {\alpha_ {i}} y ^ {\beta_ {i}}$}
+\]
+
+for certain integers $\alpha_{i}$ and $\beta_{i}$. It is difficult to predict, a priori, the values of $\alpha_{i}$ and $\beta_{i}$, but we can compute them at the same time that we compute $z_{1}, z_{2}, \ldots$ by starting with $\alpha_{0} = \beta_{0} = 0$ and using the iterative formulas
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \alpha_ {i + 1} = \left\{ \begin{array}{l l} \alpha_ {i} + 1 & \text {if} z _ {i} \in A, \\ 2 \alpha_ {i} & \text {if} z _ {i} \in B, \\ \alpha_ {i} & \text {if} z _ {i} \in C, \end{array} \right. \qquad \beta_ {i + 1} = \left\{ \begin{array}{l l} \beta_ {i} & \text {if} z _ {i} \in A, \\ 2 \beta_ {i} & \text {if} z _ {i} \in B, \\ \beta_ {i} + 1 & \text {if} z _ {i} \in C. \end{array} \right.$}
+\]
+
+Note that we need only keep track of $\alpha_{i}$ and $\beta_{i}$ modulo $n$, since $x^{n} = 1$. This keeps the values of $\alpha_{i}$ and $\beta_{i}$ at a manageable size.
+
+In a similar fashion we compute the sequence of points
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle w _ {0} = 1 \quad \text { and } \quad w _ {i + 1} = f (f (w _ {i})).$}
+\]
+
+Then
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle w _ {i} = z _ {2 i} = x ^ {\gamma_ {i}} y ^ {\delta_ {i}},$}
+\]
+
+where $\gamma_{i}$ and $\delta_{i}$ can be computed from $\gamma_{i-1}$ and $\delta_{i-1}$ using two repetitions of the recurrences for $\alpha_{i}$ and $\beta_{i}$. Of course, the first time we use $w_{i} = z_{2i}$ to determine which case to apply, and the second time we use $f(w_{i}) = z_{2i+1}$ to decide. See Exercise 11.12.
+
+% Page note
+$j - \ell$
+
+% Page note
+\footnotetext[7]{In practical applications, the element x usually has prime order (XI.4.3.2), in which case $j - \ell$ is almost certainly prime to n. The general case is discussed later in this section.}
+
+% Source PDF p. 401
+
+We now compute $(z_{1}, w_{1})$, $(z_{2}, w_{2})$, $(z_{3}, w_{3})$, … until we find a pair whose coordinates are the same. Note that each successive $(z_{i}, w_{i})$ may be computed solely in terms of the previous $(z_{i-1}, w_{i-1})$, so we never need to store more than a few numbers. Assuming that A, B, and C are sufficiently good at mixing the elements of G, our analysis in (XI.5.3) says that we will find a match
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle z _ {i} = w _ {i} = z _ {2 i}$}
+\]
+
+in $O(\sqrt{n})$ steps. The equality $z_{i} = w_{i}$ implies that
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle x ^ {\alpha_ {i} - \gamma_ {i}} = y ^ {\delta_ {i} - \beta_ {i}}.$}
+\]
+
+If $\gcd (\delta_i - \beta_i,n) = 1$, as is typically the case in applications where $n$ is prime, then
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle m \equiv (\alpha_ {i} - \gamma_ {i}) (\delta_ {i} - \beta_ {i}) ^ {- 1} \pmod {n}$}
+\]
+
+solves $x^{m} = y$.
+
+In general, if $d = \gcd(\delta_i - \beta_i, n) > 1$, then we can express $y^d$ as a power of x, say $y^d = x^e$. Then y is equal to one of the elements $x^{(e+nu)/d}$ with $0 \leq u < d$. So if d is not too large, this solves the DLP, and if d is large, we can rerun Pollard's algorithm to find another relation between x and y.
+
+\noindent\textbf{Remark 5.4.1.} The proof of (XI.5.3) and its subsequent application to Pollard's $\rho$ algorithm (XI.5.4) rely on two heuristic assumptions. First, they assume that iterations of certain self-maps behave as if they were random mixing maps. Second, they assume that the resulting collision is nondegenerate, e.g., in the notation of (XI.5.4), if $n \mid \delta_i - \beta_i$, then the algorithm yields no information. For a proof that the running time of Pollard's algorithm is $O(\sqrt{n})$, see [126, 174], and for a rigorous analysis of the nondegeneracy assumption, see [175].
+
+\noindent\textbf{Remark 5.4.2.} Shanks's and Pollard's algorithms (XI.5.2), (XI.5.4) apply to (virtually) any group and show that the DLP in a cyclic group $G$ of order $n$ can be solved in $O(\sqrt{n})$ steps. Now imagine that you are given a black box that performs the group operations in $G$. This means that you may feed any two group elements $x_{1}$ and $x_{2}$ into the box and it will compute for you the value of their product $x_{1}x_{2}$, but you have no knowledge of how the computation is performed. In this situation Shoup [253] has shown that any algorithm that solves the DLP in $G$ takes on average at least $O(\sqrt{n})$ steps. Thus despite the fact that the group law on an elliptic curve is far from being a black box, the best known algorithms to solve the ECDLP are qualitatively no better than a black box algorithm.

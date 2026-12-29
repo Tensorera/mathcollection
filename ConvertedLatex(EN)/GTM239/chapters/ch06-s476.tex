@@ -1,0 +1,39 @@
+% Source PDF p. 617
+
+This is probably the most important improvement to the basic algorithm, since it can be applied in complete generality, while the Atkin–Lehner operators can be applied only when the conductor has several distinct prime factors, and the CM method can be applied only to complex multiplication curves and/or to quadratic twists.
+
+We first remark that the x-coordinate of an element of $E(\mathbb{Q})$ is of the form $n/d^{2}$ for some coprime integers n and d. This is a very special form for rational numbers. Nonetheless, in the basic algorithm this is not used at all, and the rational number is recognized via continued fractions as any other rational number with a similar but nonsquare denominator. This seems like a waste, because intuitively one would like to make the computations to approximately one half of the accuracy so as to recognize d, which would both increase considerably the speed (by a factor of 4 approximately) and also decrease the number of necessary coefficients in the sum. Unfortunately, as far as the author is aware, there is no LLL-like recognition algorithm specific to rational numbers of the form $n/d^{2}$.
+
+The very clever idea of Cremona, based on a paper of Silverman, is to use as much as possible all available information on the point $P = (x, y) \in E(\mathbb{Q})$ computed by the Heegner point method.
+
+% Source PDF p. 618
+
+\par\noindent\textbullet\enspace First of all, thanks to the Heegner point computation, we know a real approximation to $x$.
+
+\par\noindent\textbullet\enspace Second, thanks to the Gross–Zagier theorem, we know the canonical height $\widehat{h}(P)$ of P.
+
+\par\noindent\textbullet\enspace For every prime $p \mid N$ and for $p = \infty$ it is possible to define a local height $\widehat{h}_p(P)$, which will be a rational multiple of $\log(p)$, and if $x = n / d^2$ as before, we have
+
+\[
+\VolumeMath{2\log (d) = \widehat{h} (P) - \widehat{h}_{\infty}(P) - \sum_{\substack{p|N\\ p^{2}|\operatorname{disc}(E)\\ p\nmid d}}\widehat{h}_{p}(P)}
+\]
+
+(as we shall see, the fact that the right-hand side depends on d should not worry us). The main points are now the following.
+
+\par\noindent\textbullet\enspace First of all, the height at infinity $\widehat{h}_{\infty}(P)$ can easily be computed knowing only a real approximation to $x$ (see for instance [Coh0], Algorithm 7.5.7; note that this algorithm also needs a real approximation to $y$, which is easily obtained from the equation of the curve).
+
+\par\noindent\textbullet\enspace Second, the number of possibilities for $\widehat{h}_p(P)$ is finite and can easily be given explicitly. Since we do not know in advance whether $p \nmid d$, it is sufficient to include systematically 0 in the list of possible $\widehat{h}_p(P)$ that will be given below.
+
+Thus, by looping through all possibilities for $\widehat{h}_{p}(P)$, we find a finite number of possibilities for d, and n is recovered thanks to $n = \lfloor d^{2}x \rceil$. In practice, this allows us to work as we wanted, with an accuracy slightly more than half of the accuracy used in the basic algorithm.
+
+The list of possible values for $\widehat{h}_{p}(P)$ depends on the Kodaira type K of the elliptic curve, which is easily computed thanks to Tate's algorithm. It is of the form $V\log(p)$, where V is a list of rational numbers given as follows (see [Cre-Pri-Sik] for proofs and more details):
+
+(1) If $K = I_m$, let $n = v_p(\mathrm{disc}(E))$, then $V = \{j^2 / (n - j), 0 \leqslant j \leqslant \lfloor m / 2 \rfloor\}$.
+
+(2) If $K = I_{m}^{*}$, then $V = \{0, -1, -1 - m / 4\}$.
+
+(3) If $K = II$, $K = II^{*}$, or $K = I_{0}^{*}$, then $V = \{0\}$.
+
+(4) If $K = III$, then $V = \{0, -1/2\}$, and if $K = III^*$, then $V = \{0, -3/2\}$.
+
+(5) If $K = IV$, then $V = \{0, -2/3\}$, and if $K = IV^*$, then $V = \{0, -4/3\}$.

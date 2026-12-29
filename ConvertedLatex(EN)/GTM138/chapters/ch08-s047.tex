@@ -1,0 +1,23 @@
+% Source PDF p. 163
+
+\par\medskip\noindent\textbf{Lemma 3.6.3.} Assume that $A(X) \in K[X]$ and $\mathcal{N}(A)(X) \in \mathbb{Q}[X]$ are both squarefree. Let $\mathcal{N}(A) = \prod_{1 \leq i \leq g} N_i$ be the factorization of $\mathcal{N}(A)$ into irreducible factors in $\mathbb{Q}[X]$. Then $A = \prod_{1 \leq i \leq g} \gcd(A, N_i)$ is a factorization of $A$ into irreducible factors in $K[X]$.
+
+\par\medskip\noindent\textbf{Proof.} Let $A = \prod_{1 \leq i \leq h} A_i$ be the factorization of $A$ into irreducible factors in $K[X]$. Since $\mathcal{N}(A)$ is squarefree, $\mathcal{N}(A_i)$ also hence by Lemma 3.6.1 $\mathcal{N}(A_i) = N_{j(i)}$ for some $j(i)$. Furthermore since for $j \neq i$, $\mathcal{N}(A_i A_j) \mid \mathcal{N}(A)$ hence is squarefree, $\mathcal{N}(A_i)$ is coprime to $\mathcal{N}(A_j)$. So by suitable reordering, we obtain $\mathcal{N}(A_i) = N_i$ and also $g = h$. Finally, since for $j \neq i$, $A_j$ is coprime to $N_i$ it follows that $A_{i} = \gcd(A, N_{i})$ in $K[X]$ (as usual up to multiplicative constants), and the lemma follows.
+
+% Source PDF p. 164
+
+With these lemmas, it is now easy to give an algorithm for the factorization of $A \in K[X]$.
+
+\par\medskip\noindent\textbf{Algorithm 3.6.4} (Polynomial Factorization over Number Fields). Let $K = \mathbb{Q}(\theta)$ be a number field, $T \in Q[X]$ the minimal monic polynomial of $\theta$. Let $A(X)$ be a non-zero polynomial in $K[X]$. This algorithm finds a complete factorization of A in $K[X]$.
+
+\par\noindent\textbf{1. [Reduce to squarefree]} Set $U \leftarrow A/(A, A')$ where $(A, A')$ is computed in $K[X]$ using the sub-resultant Algorithm 3.3.1. (Now U will be a squarefree primitive polynomial. In this step, we could also use the squarefree decomposition Algorithm 3.4.2 to reduce still further the degree of U).
+
+\par\noindent\textbf{2. [Initialize search]} Let $U(X) = \sum_{0 \leq i \leq m} u_i X^i \in K[X]$ and write $u_i = g_i(\theta)$ for some polynomial $g_i \in \mathbb{Q}[X]$. Set $G(X, Y) \leftarrow \sum_{0 \leq i \leq m} g_i(Y) X^i \in \mathbb{Q}[X, Y]$ and $k \leftarrow 0$.
+
+\par\noindent\textbf{3. [Search for squarefree norm]} Using the sub-resultant Algorithm 3.3.7 over the UFD Q[Y], compute $N(X) \leftarrow R_{Y}(T(Y), G(X - kY, Y))$ where $R_{Y}$ denotes the resultant with respect to the variable Y. If $N(X)$ is not squarefree (tested using Algorithm 3.3.1), set $k \leftarrow k + 1$ and go to step 3.
+
+\par\noindent\textbf{4. [Factor norm]} (Here $N(X)$ is squarefree) Using Algorithm 3.5.7, let $N \leftarrow \prod_{1 \leq i \leq g} N_i$ be a factorization of $N$ in $\mathbb{Q}[X]$.
+
+\par\noindent\textbf{5. [Output factorization]} For $i = 1, \ldots, g$ set $A_i(X) \leftarrow \gcd(U(X), N_i(X + k\theta))$ computed in K[X] using Algorithm 3.3.1, output $A_i$ and the exponent of $A_i$ in A (obtained simply by replacing A by $A/A_i$ as long as $A_i \mid A$). Terminate the algorithm.
+
+\par\medskip\noindent\textbf{Proof.} The lemmas that we have given above essentially prove the validity of this algorithm, apart from the easily checked fact that the sub-resultant computed in step 3 indeed gives the norm of the polynomial U. $\square$

@@ -1,0 +1,77 @@
+% Source PDF p. 99
+
+\noindent\textbf{Theorem 5.9} Let $A$ be an $m \times n$ matrix and let $\alpha > 0$. Then for each $y \in \mathbb{C}^m$ there exists a unique $x_{\alpha} \in \mathbb{C}^n$ such that
+\[
+\left\| A x_{\alpha} - y \right\|_{2}^{2} + \alpha \left\| x_{\alpha} \right\|_{2}^{2} = \inf_{x \in \mathbb{C}^{n}} \left\{\left\| A x - y \right\|_{2}^{2} + \alpha \left\| x \right\|_{2}^{2} \right\}.\tag{5.20}
+\]
+The minimizing vector $x_{\alpha}$ is given by the unique solution of the linear system (5.18).
+
+\noindent\emph{Proof.} (Compare to the proof of Theorem 3.51.) We first note the relation
+\[
+\begin{array}{r l} & {\| A x - y \|_{2}^{2} + \alpha \| x \|_{2}^{2} = \| A x_{\alpha} - y \|_{2}^{2} + \alpha \| x_{\alpha} \|_{2}^{2}} \\ & {\qquad + 2 \operatorname{Re} \left(x - x_{\alpha}, \alpha x_{\alpha} + A^{*} A x_{\alpha} - A^{*} y\right)} \\ & {\qquad + \| A x - A x_{\alpha} \|_{2}^{2} + \alpha \| x - x_{\alpha} \|_{2}^{2},} \end{array}\tag{5.21}
+\]
+which is valid for all $x, x_{\alpha} \in \mathbb{C}^n$. From this it is obvious that the solution $x_{\alpha}$ of (5.18) satisfies (5.20).
+
+Conversely, let $x_{\alpha}$ be a solution of (5.20) and assume that
+\[
+\alpha x_{\alpha} + A^{*} A x_{\alpha} \neq A^{*} y.
+\]
+Then, setting $z := \alpha x_{\alpha} + A^{*}Ax_{\alpha} - A^{*}y$, for $x := x_{\alpha} - \varepsilon z$ with $\varepsilon \in \mathbb{R}$ from (5.21) we have
+\[
+\| A x - y \|_{2}^{2} + \alpha \| x \|_{2}^{2} = \| A x_{\alpha} - y \|_{2}^{2} + \alpha \| x_{\alpha} \|_{2}^{2} - 2 \varepsilon a + \varepsilon^{2} b,
+\]
+where
+\[
+a := \| z \|_{2}^{2} \quad \text{ and } \quad b := \| A z \|_{2}^{2} + \alpha \| z \|_{2}^{2}
+\]
+are both positive. By choosing $\varepsilon = a / b$ we obtain
+\[
+\| A x - y \|_{2}^{2} + \alpha \| x \|_{2}^{2} <   \| A x_{\alpha} - y \|_{2}^{2} + \alpha \| x \|_{2}^{2},
+\]
+which contradicts (5.20).
+
+The interpretation of Tikhonov regularization through the above Theorem 5.9 indicates that it keeps the residual $\|Ax_{\alpha}-y\|_{2}^{2}$ small and stabilizes by preventing $x_{\alpha}$ from becoming large through the penalty term $\alpha\|x_{\alpha}\|_{2}^{2}$.
+
+% Source PDF p. 100
+
+From the proof of Theorem 5.7 we know that the eigenvalues of the Hermitian matrix $\alpha I + A^{*}A$ are given by $\alpha + \mu_{j}^{2}, j = 1, \ldots, n$. Hence by Theorem 3.27 we have that
+\[
+\operatorname{cond}_{2} \left(\alpha I + A^{*} A\right) = \frac{\alpha + \mu_{1}^{2}}{\alpha + \mu_{n}^{2}} \leq \frac{2 \mu_{1}^{2}}{\alpha}, \quad 0 <   \alpha \leq \mu_{1}^{2}.\tag{5.22}
+\]
+Therefore stability of the linear system (5.18) requires the regularization parameter $\alpha$ to be fairly large. On the other hand, in order to keep the system (5.18) reasonably close to the original system Ax = y, we expect that $\alpha$ needs to be small. This observation is made more precise through the following considerations on the error occurring in Tikhonov regularization.
+
+\begin{center}\includegraphics[width=.72\linewidth,height=.39\textheight,keepaspectratio]{images/d83ca566a9368c9d108e85247d406e39e17c0db6e4bf1ba191c2e8f947a6a221.jpg}\end{center}
+
+\noindent\textbf{FIGURE 5.1.} Total error for Tikhonov regularization
+
+Given an erroneous right-hand side $y^{\delta}$ with error level $\|y^{\delta}-y\|_{2}\leq\delta$, the Tikhonov regularization approximates the solution $x=A^{\dagger}y$ of Ax=y by the solution $x_{\alpha}$ of the regularized linear system
+\[
+\alpha x_{\alpha} + A^{*} A x_{\alpha} = A^{*} y^{\delta}.\tag{5.23}
+\]
+Then, for the total error, writing
+\[
+x_{\alpha} - x = (\alpha I + A^{*} A)^{- 1} A^{*} (y^{\delta} - y) + (\alpha I + A^{*} A)^{- 1} A^{*} y - A^{\dagger} y,
+\]
+by the triangle inequality we have the estimate
+\[
+\left\| x_{\alpha} - x \right\|_{2} \leq \left\| \left(\alpha I + A^{*} A\right)^{- 1} A^{*} \right\|_{2} \delta + \left\| \left(\alpha I + A^{*} A\right)^{- 1} A^{*} y - A^{\dagger} y \right\|_{2}.
+\]
+This decomposition shows that the total error consists of two parts:
+\[
+E_{\text{ total }} \leq E_{\text{ data }} + E_{\text{ approx }}.
+\]
+The first term, with the aid of Theorem 3.31, can be estimated by
+\[
+E_{\mathrm{data}} = \| (\alpha I + A^{*} A)^{- 1} A^{*} \|_{2} \delta \geq \frac{\mu_{r}}{\alpha + \mu_{r}^{2}} \delta .
+\]
+% Source PDF p. 101
+
+It reflects the influence of the incorrect data and, for fixed $\delta$, becomes large as $\alpha \rightarrow 0$, if the smallest positive singular value $\mu_{r}$ is close to zero (see also Problem 5.16). The second term,
+\[
+E_{\text{ a   p   p   r   o   x }} = \left\| \left(\alpha I + A^{*} A\right)^{- 1} A^{*} y - A^{\dagger} y \right\|_{2},
+\]
+describes the approximation error due to the replacement of Ax = y by the regularized equation (5.23), and by Corollary 5.8, it goes to zero as $\alpha \rightarrow 0$. This error behavior is illustrated in Figure 5.1.
+
+On one hand, in view of (5.22) the stability of the system requires a large regularization parameter $\alpha$ to keep $E_{data}$ small, i.e., to keep the influence of the data error $\|y^{\delta}-y\|_{2}$ small. On the other hand, keeping $E_{approx}$ small asks for a small parameter $\alpha$.
+
+Obviously, the choice of the parameter $\alpha$ has to be made through a compromise between accuracy and stability. An efficient strategy to achieve this is again provided by the discrepancy principle. In the following theorem we need to assume that Ax = y is solvable.

@@ -1,0 +1,21 @@
+% Source PDF p. 117
+
+\begin{exercise}
+2. At first glance, it may seem that we could use the cyclic group $(\mathbf{Z} / p^{\alpha}\mathbf{Z})^{*}$ (see Exercise 2(a) in §II.1) instead of $\mathbf{F}_q^*$ as a setting for the discrete logarithm problem. However, the discrete log problem for $(\mathbf{Z} / p^{\alpha}\mathbf{Z})$ for $\alpha > 1$ turns out to be essentially no more time-consuming (even if $\alpha$ is fairly large) than for $\alpha = 1$ (i.e., $\mathbf{F}_p$). More precisely, using the same technique that is given below in this exercise, one can prove that, once one solves the discrete log problem modulo $p$, going the rest of the way (i.e., solving it modulo $p^{\alpha}$) takes polynomial time in $\log(p^{\alpha}) = \alpha \log p$. (Recall that no algorithm is known which solves the discrete log problem modulo $p$ for large $p$ in polynomial time in $\log p$; and experts doubt that such an algorithm exists.) In this exercise, we show that in the case $p = 3$ there's a straightforward algorithm which solves the discrete log problem modulo $3^{\alpha}$ in time which is polynomial in $\alpha$.
+
+Thus, suppose we take $g = 2$ (it is easy to show that 2 is a generator of $(\mathbf{Z} / 3^{\alpha}\mathbf{Z})^{*}$ for any $\alpha$), we have some integer $a$ not divisible by 3, and we want to solve the congruence $2^{x} \equiv a \mod 3^{\alpha}$. Prove that the following algorithm always finds x and takes polynomial time in $\alpha$, and estimate (using the O-notation) the number of bit operations required to find x:
+
+% Source PDF p. 118
+
+(i) Show that the discrete log problem is equivalent to the congruence with a moved to the left (i.e., $2^{x}a \equiv 1$). Next, show that without loss of generality we may assume that $a \equiv 1 \mod 3$ and x is even. Thus, we can replace our original congruence with the congruence $4^{x}a \equiv 1 \mod 3^{\alpha}$. (ii) Write $x = x_{0} + 3x_{1} + \cdots + 3^{\alpha - 2}x_{\alpha - 2}$, where the $x_{j}$ are base-3 digits. Take $x_{-1} = 0$. Then the congruence
+
+\[
+4 ^ {x _ {0} + 3 x _ {1} + \dots + 3 ^ {j - 2} x _ {j - 2}} a \equiv 1 \text {   mod   } 3 ^ {j}\tag*{$(*)_{j}$}
+\]
+
+holds for $j = 1$. Set $g_1 = 4$. In the course of the algorithm as a by-product we will compute $g_j = 4^{3^{j-1}} \mod 3^\alpha$. Set $a_1 = a$, and for $j > 1$ define $a_j$ to be the least positive residue mod $3^\alpha$ of $4^{x_0 + 3x_1 + \cdots + 3^{j-2}x_{j-2}}a$; we will compute $a_j$ below as we go along.
+
+(iii) Suppose that $j > 1$ and we have found $x_0, \ldots, x_{j-3}$ such that the congruence $(*)_{j-1}$ holds (i.e., $(*)$ with $j-1$ in place of $j$). Further suppose that we have computed $g_{j-1} = 4^{3^{j-2}} \mod 3^\alpha$ and also $a_{j-1}$. First set $x_{j-2}$ equal to $(1 - a_{j-1})/3^{j-1}$ modulo 3. (Notice that $a_{j-1} \equiv 1 \mod 3^{j-1}$ because of $(*)_{j-1}$.) Next, compute $a_j = g_{j-1}^{x_{j-2}} a_{j-1} \mod 3^\alpha$. Finally, if $j < \alpha$, compute $g_j$ by raising $g_{j-1}$ to the 3-rd power, working modulo $3^\alpha$:
+
+(iv) When you reach $j = \alpha$, you're done.
+\end{exercise}

@@ -1,0 +1,95 @@
+% Source PDF p. 379
+
+Let E/K be an elliptic curve and let $P \in E(K)$ be a point on E. Suppose that we need to compute $[n]P$ for some large value of n. An obvious way to do this is to compute successively
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle P, \quad [ 2 ] P = P + P, \quad [ 3 ] P = [ 2 ] P + P, \quad \ldots \quad [ n ] P = [ n - 1 ] P + P.$}
+\]
+
+This naive algorithm takes n - 1 steps, where a “step” consists of adding two points. If n is large, the naive algorithm is completely useless. All practical applications of elliptic curves over large finite fields rely on the following exponential improvement.
+
+Double-and-Add Algorithm 1.1. Let E/K be an elliptic curve, let $P \in E(K)$, and let $n \geq 2$ be an integer. The algorithm described in Figure 11.1 computes [n]P using no more than $\log_{2}(n)$ point doublings and no more than $\log_{2}(n)$ point additions.
+
+PROOF. During the $i^{th}$ iteration of the loop, the value of Q is $[2^{i}]P$. Since R is incremented by Q if and only if $\epsilon_{i}=1$, the final value of R is
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \sum_ {i \text {with} \epsilon_ {i} = 1} [ 2 ^ {i} ] P = \sum_ {i = 0} ^ {t} [ \epsilon_ {i} 2 ^ {i} ] P = \left[ \sum_ {i = 0} ^ {i} \epsilon_ {i} 2 ^ {i} \right] P = [ n ] P.$}
+\]
+
+Each iteration of the loop requires one point duplication and at most one point addition, and since $t \leq \log_{2} n$, the running time of the algorithm is as stated. \ensuremath{\square} (1) Write the binary expansion of n as
+
+% Source PDF p. 380
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \begin{array}{c} n = \epsilon_ {0} + \epsilon_ {1} \cdot 2 + \epsilon_ {2} \cdot 2 ^ {2} + \epsilon_ {3} \cdot 2 ^ {3} + \dots + \epsilon_ {t} \cdot 2 ^ {t} \\ \text {with} \epsilon_ {0}, \ldots , \epsilon_ {t} \in \{0, 1 \} \text {and} \epsilon_ {t} = 1. \end{array}$}
+\]
+
+(2) Set $Q = P$ and $R = \left\{ \begin{array}{ll}O & \text{if } \epsilon_0 = 0,\\ P & \text{if } \epsilon_0 = 1. \end{array} \right.$
+
+(3) Loop $i = 1, 2, \ldots, t$.
+
+(4) Set $Q = [2]Q$.
+
+(5) If $\epsilon_{i} = 1$, set $R = R + Q$.
+
+(6) End Loop
+
+(7) Return R, which is equal to $[n]P$.
+
+\noindent\textbf{Figure 11.1:} The double-and-add algorithm.
+
+\noindent\textbf{Remark 1.2.} The double-and-add algorithm (XI.1.1) is not unique to elliptic curves; it is applicable to any group. Thus if G is a group and $g \in G$, we use the binary expansion $n = \sum \epsilon_{i} 2^{i}$ to compute $g^{n}$ as $g^{n} = \prod (g^{2^{i}})^{\epsilon_{i}}$. This requires at most $\log_{2} n$ group squarings and at most $\log_{2} n$ group multiplications. When the group law in G is written multiplicatively, for example for $G = F_{q}^{*}$, the double-and-add algorithm is instead called the square-and-multiply algorithm.
+
+\noindent\textbf{Remark 1.3.} The double-and-add algorithm is most often applied to a finite group such as $E(\mathbb{F}_q)$ or $\mathbb{F}_q^*$, rather than to an infinite group such as $E(\mathbb{Q})$. To see why, note that if $P \in E(\mathbb{Q})$, then the theory of canonical heights (VIII §9) says that it takes $O(n^2)$ bits to write down the coordinates of $[n]P$. Thus it is not feasible to compute $[n]P$ for, say, $n > 2^{80}$. On the other hand, the double-and-add algorithm allows us to easily compute $[n]P$ in $E(\mathbb{F}_q)$ when, say, $q$ and $n$ are as large as $2^{1000}$. Of course, when we say that the computation is easy, we mean on a computer, not with paper and pencil!
+
+\noindent\textbf{Remark 1.4.} The average running time of the double-and-add algorithm to compute $[n]P$ is $\log_2 n$ doublings and $\frac{1}{2} \log_2 n$ additions, since the binary expansion of a random integer $n$ has an equal number of 1's and 0's. We can reduce the average running time by using a ternary expansion of $n$,
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \begin{array}{c} n = \epsilon_ {0} + \epsilon_ {1} \cdot 2 + \epsilon_ {2} \cdot 2 ^ {2} + \epsilon_ {3} \cdot 2 ^ {3} + \dots + \epsilon_ {t} \cdot 2 ^ {t} \\ \text {with} \epsilon_ {1}, \ldots , \epsilon_ {t} \in \{- 1, 0, 1 \} \text {and} \epsilon_ {t} = \pm 1. \end{array}$}
+\]
+
+The only changes in (XI.1.1) are in step (2), where we set $R = -P$ if $\epsilon_0 = -1$, and in step (5), where we set $R = R \pm Q$ if $\epsilon_i = \pm 1$. It is not hard to show that every integer has a unique ternary expansion in which no two consecutive coefficients are nonzero; see Exercise 11.2.
+
+There are two complementary reasons why ternary expansions are advantageous for computing $[n]P$ in $E(\mathbb{F}_{q})$. First, ternary expansions tend to have significantly fewer nonzero $\epsilon_{i}$, so the number of point additions is reduced. Second, and equally important, the negation operation in $E(\mathbb{F}_{q})$ is computationally trivial, so subtraction is no more difficult than addition. This is in marked contrast to $F_{q}^{*}$, where group negation (inversion) is much slower than group addition (multiplication).
+
+% Source PDF p. 381
+
+\noindent\textbf{Remark 1.5.} Koblitz has suggested using the Frobenius map to further speed the computation of $[n]P$. The idea is to use an elliptic curve $E / \mathbb{F}_p$ with $p$ small and to take a point $P \in E(\mathbb{F}_{p^r})$. Then we replace the doubling map with the easier-to-compute Frobenius map. As a practical matter, Koblitz's idea works especially well for $p = 2$, so for concreteness we illustrate using the curve $E / \mathbb{F}_2$ given by the equation
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle E: y ^ {2} + x y = x ^ {3} + 1.$}
+\]
+
+We have $E(\mathbb{F}_2) = \mathbb{Z} / 4\mathbb{Z}$, so $E / \mathbb{F}_2$ is ordinary and
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle p + 1 - \# E (\mathbb {F} _ {p}) = 2 + 1 - 4 = - 1.$}
+\]
+
+We use (V.2.3.1) to deduce that the Frobenius map
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \tau : E (\mathbb {F} _ {2 ^ {r}}) \longrightarrow E (\mathbb {F} _ {2 ^ {r}}), \qquad (x, y) \longmapsto (x ^ {2}, y ^ {2}),$}
+\]
+
+satisfies
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \tau^ {2} + \tau + 2 = 0.$}
+\]
+
+Using this relation, it is easy to write any integer n in the form
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle n = \epsilon_ {0} + \epsilon_ {1} \tau + \epsilon_ {2} \tau^ {2} + \dots + \epsilon_ {t} \tau^ {t} \quad \text { with } \epsilon_ {0}, \ldots , \epsilon_ {t} \in \{- 1, 0, 1 \},$}
+\]
+
+where $t \approx 2 \log_{2}(n)$ and at most one-third of the $\epsilon_{i}$ are nonzero. (With somewhat more work, the length of the expansion can be reduced to $t \approx \log_{2}(n)$; see Exercise 11.3.) Then [n]P can be computed via
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle [ n ] P = \epsilon_ {0} P + \epsilon_ {1} \tau (P) + \epsilon_ {2} \tau^ {2} (P) + \dots + \epsilon_ {t} \tau^ {t} (P).$}
+\]
+
+This is generally faster than using the binary or ternary expansion of n, because the Frobenius map on E is far easier to compute than the duplication map.
+
+\noindent\textbf{Remark 1.6.} There are many variants of the basic double-and-add method that are used to make it more efficient in various situations. See for example [22, Chapter IV], [51, §9], and Exercise 11.4.

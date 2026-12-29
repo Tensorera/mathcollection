@@ -1,0 +1,33 @@
+% Source PDF p. 195
+
+\par\medskip\noindent\textbf{Proposition 4.5.3.} Let $\alpha$ and $\beta$ be algebraic numbers with minimal polynomials $A(X)$ and $B(X)$ respectively. Set $K = \mathbb{Q}(\alpha)$, $L = \mathbb{Q}(\beta)$, and let
+
+% Source PDF p. 196
+
+$A = \prod_{1 \leq i \leq g} A_i$ be a factorization of $A$ into irreducible factors in $L[X]$. There is a one-to-one correspondence between the $A_i$ of degree equal to one and the conjugates of $\alpha$ belonging to $L$. In particular, $L$ contains a subfield isomorphic to $K$ if and only if at least one of the $A_i$ is of degree equal to one.
+
+This immediately leads to the following algorithm. Note that we keep the same first three steps of the preceding algorithm.
+
+\par\medskip\noindent\textbf{Algorithm 4.5.4} (Subfield Problem Using Factorization of Polynomials). Let $A(X)$ and $B(X)$ be primitive irreducible polynomials in Z[X] of degree m and n respectively defining number fields K and L. This algorithm determines whether or not K is isomorphic to a subfield of L, and if it is, gives an explicit isomorphism.
+
+\par\noindent\textbf{1. [Trivial check]} If $m \nmid n$, output NO and terminate the algorithm.
+
+\par\noindent\textbf{2. [Reduce to algebraic integers]} Set $a \leftarrow \ell(A)$, $b \leftarrow \ell(B)$ (the leading terms of $A$ and $B$), and set $A(X) \leftarrow a^{m-1}A(X/a)$ and $B(X) \leftarrow b^{n-1}B(X/b)$.
+
+\par\noindent\textbf{3. [Check discriminants]} For every odd prime p such that $v_{p}(d(A))$ is odd, check that $p^{n/m} \mid d(B)$ (where $d(A)$ and $d(B)$ are computed using Algorithm 3.3.7). If this is not the case, output NO and terminate the algorithm. If for some reason $d(K)$ and $d(L)$ are known or cheaply computed, replace these checks by the single check $d(K)^{n/m} \mid d(L)$.
+
+4. [Factor in $L[X]$ ] Using Algorithm 3.6.4, let $A = \prod_{1 \leq i \leq g} A_i$ be a factorization of $A$ into irreducible factors in $L[X]$, where without loss of generality we may assume the $A_i$ monic.
+
+\par\noindent\textbf{5. [Conclude]} If no $A_{i}$ is of degree equal to 1, then output NO otherwise output YES, and if we write $A_{i} = X - g_{i}(\beta)$ where $\beta$ is a root of B such that $L = \mathbb{Q}(\beta)$, output also the polynomial $g_{i}(bX)/a$ which gives explicitly the isomorphism. Terminate the algorithm.
+
+Conclusion. With three different algorithms to solve the subfield problem, it is now necessary to give some practical advice. These remarks are, of course, also valid for the applications of the subfield problem that we will see in the next section, such as the field isomorphism problem.
+
+1) Start by executing steps 1 to 3 of Algorithm 4.5.2. These tests are fast and will eliminate most cases when K is not isomorphic to a subfield of L. If these tests go through, there is now a distinct possibility that the answer to the subfield problem is yes.
+
+2) Apply the LLL method (using the remark made at the end). This is also quite fast, and will give good results if K is indeed isomorphic to a subfield of L. Note that sufficient accuracy should be used in computing the roots of $A(X)$ and $B(X)$ otherwise LLL may miss a dependency. If LLL fails to detect a relation, then especially if the computation has been done to high accuracy it is almost certain that K is not isomorphic to a subfield of L.
+
+% Source PDF p. 197
+
+An alternate method which is numerically more stable is to use Algorithm 4.5.2. However this algorithm is much slower than LLL as soon as n is at all large, hence should be used only for these very small values of n.
+
+3) In the remaining cases, apply Algorithm 4.5.4 which is slow but sure.

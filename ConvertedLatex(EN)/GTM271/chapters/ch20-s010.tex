@@ -1,0 +1,45 @@
+% Source PDF p. 383
+
+Integer programming solvers try to tighten and simplify the formulation before launching into a full-fledged branch-and-cut. These preprocessing steps can also be performed when subproblems are created in the course of the enumeration process. They involve simple cleaning operations: identifying infeasibilities or redundancies in the constraints, improving bounds on the variables, improving constraint coefficients, fixing variables, and identifying logical implications. We give a sample of such steps. Let
+
+\[
+\sum_ {j \in B} a _ {j} x _ {j} + \sum_ {j \in C} g _ {j} y _ {j} \leq b\tag{9.11}
+\]
+
+be a constraint of the integer programming formulation where B denotes the set of 0,1 variables and C denotes the set of remaining variables (both the continuous variables and the general integer variables). Let $B_{+} := \{j \in B : a_j > 0\}$, $B_{-} := \{j \in B : a_j < 0\}$, $C_{+} := \{j \in C : g_j > 0\}$ and $C_{-} := \{j \in C : g_j < 0\}$. Assume that the variables in $C$ are bounded:
+
+% Source PDF p. 384
+
+\[
+\ell_ {j} \leq y _ {j} \leq u _ {j} \quad \text { for } j \in C.
+\]
+
+The smallest and largest values that the LHS of $(9.11)$ can take are, respectively,
+
+\[
+L _ {\min} := \sum_ {j \in B _ {-}} a _ {j} + \sum_ {j \in C _ {-}} g _ {j} u _ {j} + \sum_ {j \in C _ {+}} g _ {j} l _ {j}
+\]
+
+\[
+L _ {\max} := \sum_ {j \in B _ {+}} a _ {j} + \sum_ {j \in C _ {-}} g _ {j} l _ {j} + \sum_ {j \in C _ {+}} g _ {j} u _ {j}.
+\]
+
+We can now perform the following checks:
+
+\par\noindent\textbullet\enspace If $L_{\min} > b$, infeasibility has been identified,
+
+\par\noindent\textbullet\enspace If $L_{\max} \leq b$, redundancy has been identified,
+
+\par\noindent\textbullet\enspace If $u_{k} > \frac{b - L_{\min} + g_{k}\ell_{k}}{g_{k}}$ for some $k \in C_{+}$, then the bound $u_{k}$ can be improved to the RHS value,
+
+\par\noindent\textbullet\enspace If $l_k < \frac{b - L_{\min} + g_k u_k}{g_k}$ for some $k \in C_-$, then the bound $\ell_k$ can be improved to the RHS value,
+
+\par\noindent\textbullet\enspace If $L_{\min} + a_k > b$ for some $k \in B_+$, then $x_k = 0$ (variable fixing),
+
+\par\noindent\textbullet\enspace If $L_{\min} - a_k > b$ for some $k \in B_-$, then $x_k = 1$ (variable fixing),
+
+\par\noindent\textbullet\enspace If $a_{k} > L_{\max} - b$, for some $k \in B_{+}$, then the constraint coefficient $a_{k}$ and the RHS $b$ can both be reduced by $a_{k} - (L_{\max} - b)$,
+
+\par\noindent\textbullet\enspace If $a_k < b - L_{\max}$, for some $k \in B_-$, then the constraint coefficient $a_k$ can be increased to the RHS value $b - L_{\max}$.
+
+Performing these checks on all the constraints in the formulation only takes linear time. Whenever some improvement is discovered, an additional pass through the constraints is performed. Other standard preprocessing steps are typically applied, such as reduced cost fixing (Exercise 9.18), implication based fixing, and identification of clique inequalities (Exercise 9.19). We refer the reader to the presentation of Savelsbergh [321] for additional details. Preprocessing is surprisingly effective in practice as can be seen from the table given in Sect. 5.3.

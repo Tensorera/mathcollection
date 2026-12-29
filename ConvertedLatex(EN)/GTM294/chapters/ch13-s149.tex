@@ -1,0 +1,83 @@
+% Source PDF p. 430
+
+Here we consider the initial value problem for the heat equation, cf. Example 3.60. We wish to solve this problem with the help of Fourier transforms; for this, we consider the Maple\textregistered{} worksheet HeatExFourier (Worksheet 10.3 on page 416). We are already familiar with the definition of the differential equation; the definition of the initial conditions is, again, largely self-explanatory. Note that at this point in time the function $f(x)$ is still unknown. Here we assume asymptotic boundary conditions in space, that is, that the solution decays as $x \to \pm\infty$. Only afterwards (under point 1.) do we define the initial value $f(x)$ as the characteristic function $\mathbb{1}_{(0,1)}$ of the unit interval. In order to be able to use the integral transformations that Maple\textregistered{} can perform, we need to load the corresponding package.
+
+Under 2. we first express the function f as a linear combination of Heaviside functions, which are known to Maple\textregistered{}. The reason for doing so is that Maple\textregistered{} also
+
+% Source PDF p. 431
+
+\begingroup\small\singlespacing\ttfamily\raggedright
+
+\noindent File: HeatExFourier.mw\par
+
+\noindent > restart;\par
+
+\noindent > eq:=diff(u(t,x),t)-a\textasciicircum{}2*diff(u(t,x),x,x)=0;\par
+
+\noindent > ICs:=u(0,x)=f(x);\par
+
+\noindent eq := $\frac{\partial}{\partial t} u(t,x) - a^2\frac{\partial^2}{\partial x^2} u(t,x) = 0$\par
+
+\noindent ICs := u(0,x) = f(x)\par
+
+\noindent — 1. \_\_\_\_\par
+
+\noindent > a:=1;\par
+
+\noindent > f:=x->piecewise(x<0,0,x<1,1,0):\par
+
+\noindent > 'f(x)'=f(x);\par
+
+\noindent a := 1\par
+
+\noindent f(x) = \{0 x<0\par
+
+\noindent 1 x<1\par
+
+\noindent 0 otherwise\par
+
+\noindent > with(inttrans):\par
+
+\noindent — 2. \_\_\_\_\par
+
+\noindent > f:=unapply(convert(f(x),Heaviside),x);\par
+
+\noindent f := x $\mapsto$ Heaviside(x) - Heaviside(-1+x)\par
+
+\noindent > assume(t>0);\par
+
+\noindent — 3. \_\_\_\_\par
+
+\noindent > fourier(eq,x,w);\par
+
+\noindent w²fourier(u(t,x),x,w) + $\frac{\partial}{\partial t}$fourier(u(t,x),x,w) = 0\par
+
+\noindent — 4. \_\_\_\_\par
+
+\noindent > ode:=subs(fourier(u(t,x),x,w)=s(t),\%);\par
+
+\noindent ode := w²s(t) + $\frac{d}{dt}s(t) = 0$\par
+
+\noindent — 5. \_\_\_\_\par
+
+\noindent > dsolve(\{ode,s(0)=fourier(f(x),x,w)\},s(t));\par
+
+\noindent s(t) = $\frac{i(e^{-i w}-1)e^{-w^2 t}}{w}$\par
+
+\noindent — 6. \_\_\_\_\par
+
+\noindent > sol:=invfourier(rhs(\%),w,x);\par
+
+\noindent sol := -1/2 erf (1/2 $\frac{-1+x}{\sqrt{t}}$) + 1/2 erf (1/2 $\frac{x}{\sqrt{t}}$)\par
+
+\noindent > plot3d(sol,x=-1..2,t=0..1,orientation=[50,40],\par
+
+\noindent > numpoints=2000,axes=framed,color="gray");\par
+
+\noindent — 7. \_\_\_\_\par
+
+\noindent > pdetest(u(t,x)=sol,eq);\par
+
+\noindent 0\par
+
+\par\endgroup

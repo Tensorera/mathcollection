@@ -1,0 +1,53 @@
+% Source PDF p. 304
+
+\subsection*{5.9.1 Outline of the Algorithm}
+
+We will follow very closely Algorithm 5.5.2, and use the distance function $\delta$ and not Shanks's distance $\delta'$ which we used in Algorithm 5.8.5.
+
+As we have already explained, in the quadratic case it is simpler to work with forms instead of directly with ideals. Note however that because of Theorem 5.2.9, we will be computing the narrow ideal class group and the regulator in the narrow sense, since this is the natural correspondence with quadratic forms. If, on the other hand, we want the ideal class group and the regulator in the ordinary sense, then, according to Proposition 5.6.1, we will have to identify the form $(a,b,c)$ with the form $(-a,b,-c)$. (This is implicitly what we did in Algorithm 5.8.5.) Although it is very easy to combine both procedures into a single algorithm, note that the computations are independent. More precisely, to the best of my knowledge it does not seem to be easy, given the ideal class group and regulator in one sense (narrow or ordinary) to deduce the ideal class group and regulator in the other sense, although of course only a factor of 2 is involved. We will describe the algorithm for the class group and regulator in the ordinary sense, leaving to the reader the simple modifications that must be made to obtain the class group and regulator in the narrow sense (see Exercise 26).
+
+We now describe the outline of the algorithm. As in Algorithm 5.8.5, we keep track of the distance function as a pair $(e,R)$, but this time we will keep all three coefficients of the quadratic form. Also, we are going to use the distance $\delta$ instead of $\delta'$, and since there is a factor 1/2 in the definition of $\delta$, we will use the correspondence $\delta(\mathbf{1},f)=(eL\ln2+\ln R)/2$.
+
+In other words, in this section a quadratic form of positive discriminant will be a quintuplet $f = (a, b, c, e, R)$ where a, b, c and e are integers and R is a real number such that $1 \leq R < 2^{L}$.
+
+We can compose two such forms by using the following algorithm, which is a trivial modification of Algorithm 5.8.6.
+
+\par\medskip\noindent\textbf{Algorithm 5.9.1} (Composition of Indefinite Forms with Distance Function). Given two primitive quadratic forms $(a_{1}, b_{1}, c_{1}, e_{1}, R_{1})$ and $(a_{2}, b_{2}, c_{2}, e_{2}, R_{2})$ as above, this algorithm computes the composition
+
+\[
+\fitformula{(a _ {3}, b _ {3}, c _ {3}, e _ {3}, R _ {3}) = (a _ {1}, b _ {1}, c _ {1}, e _ {1}, R _ {1}) \cdot (a _ {2}, b _ {2}, c _ {2}, e _ {2}, R _ {2}).}
+\]
+
+We assume $f \leftarrow \sqrt{D}$ already computed to sufficient accuracy.
+
+\par\noindent\textbf{1. [Initialize]} If $|a_1| > |a_2|$ exchange the quintuplets. Then set $s \leftarrow \frac{1}{2}(b_1 + b_2)$, $n \leftarrow b_2 - s$.
+
+\par\noindent\textbf{2. [First Euclidean step]} If $a_1 \mid a_2$, set $y_1 \leftarrow 0$ and $d \leftarrow |a_1|$. Otherwise, using Euclid's extended algorithm, compute $u, v$ and $d$ such that $ua_2 + va_1 = d = \gcd(a_2, a_1)$ and set $y_1 \leftarrow u$.
+
+\par\noindent\textbf{3. [Second Euclidean step]} If $d \mid s$, set $y_2 \leftarrow -1$, $x_2 \leftarrow 0$ and $d_1 \leftarrow d$. Otherwise, again using Euclid's extended algorithm, compute $(u, v, d_1)$ such that $us + vd = d_1 = \gcd(s, d)$, and set $x_2 \leftarrow u$ and $y_2 \leftarrow -v$.
+
+% Source PDF p. 305
+
+\par\noindent\textbf{4. [Compose]} Set $v_{1} \leftarrow a_{1}/d_{1}$, $v_{2} \leftarrow a_{2}/d_{1}$, $r \leftarrow (y_{1}y_{2}n - x_{2}c_{2} \mod v_{1})$, $b_{3} \leftarrow b_{2} + 2v_{2}r$ and $a_{3} \leftarrow v_{1}v_{2}$.
+
+\par\noindent\textbf{5. [Initialize reduction]} Set $e_3 \leftarrow e_1 + e_2$, $R_3 \leftarrow R_1R_2$. If $R_3 \geq 2^L$, set $R_3 \leftarrow R_3/2^L$ and $e_3 \leftarrow e_3 + 1$.
+
+\par\noindent\textbf{6. [Reduced?]} If $|f - 2|a_{3}| < b_{3} < f$, then output $(a_{3}, b_{3}, c_{3}, e_{3}, R_{3})$ and terminate the algorithm.
+
+7. [Apply $\rho$ ] Set $R_{3} \leftarrow R_{3}|(b_{3} + f) / (b_{3} - f)|$ and if $R_{3} \geq 2^{L}$, set $R_{3} \leftarrow R_{3} / 2^{L}$ and $e_{3} \leftarrow e_{3} + 1$. Then set $a_{3} \leftarrow c_{3}$, $b_{3} \leftarrow r(-b_{3}, c_{3})$, $c_{3} \leftarrow (b_{3}^{2} - D) / a_{3}$ and go to step 6.
+
+Note that, apart from some absolute value signs, steps 1 to 4 are identical to the corresponding steps in Algorithm 5.4.7, but the reduction operation is quite different since it involves iterating the function $\rho$ in step 7 of the algorithm and the bookkeeping necessary for the distance function.
+
+Returning to Buchmann's algorithm, what we will do is essentially, instead of keeping track only of $f_{p} = (p, b_{p}, (b_{p}^{2} - D) / (4p))$, we also keep track of the distance function. Hence, in step 3 of Algorithm 5.5.2, we compute the product $\prod_{p \leq P} f_{p}^{e_{p}}$, doing the reduction at each product (of course the reduction being non-unique), and keeping track of the distance function thanks to Theorem 5.8.4. In this way we obtain a reduced form $f = (a, b, c)$ equivalent to the above product, and also the value of $\delta(\mathbf{1}, f)$. Since we identify $(a, b, c)$ with $(-a, b, -c)$, we will replace $(a, b, c)$ by $(|a|, b, -|c|)$.
+
+If a does not factor easily, in step 5 we have the option of doing more reduction steps instead of going back to step 4 in the hope of getting an easily factorable a. Since this is much faster than recomputing a new product, we will use this method as much as possible. Note that, although we have extra computations to make because of the distance function, the basic computational steps will be faster than in the imaginary quadratic case, hence this algorithm will be faster than the corresponding one for imaginary quadratic fields.
+
+This behavior is to be expected since on heuristic and experimental grounds class numbers of real quadratic fields are much smaller than those of imaginary quadratic fields.
+
+Finally, if $a$ factors easily, in step 5 we compute not only $a_{i,k}$ for $1 \leq i \leq n$, but also $a_{n+1,k} \leftarrow \delta(\mathbf{1}, fg^{-1})$ where $g = \prod_{p \leq P} f_p^{v_p}$ and $\delta(\mathbf{1}, fg^{-1})$ is computed as usual at the same time as the product is done, using Theorem 5.8.4. Since $fg^{-1}$ is not only in the principal cycle, but equivalent to $\mathbf{1}$ modulo $\begin{pmatrix} 1 & \mathbb{Z} \\ 0 & 1 \end{pmatrix}$, it follows that for all $k$, $a_{n+1,k}$ will be a multiple of the regulator $R(D)$. Furthermore, if $n$ columns among $k$ are linearly independent in their first $n$ rows, it follows that the GCD of the corresponding $a_{n+1,i}$ will be exactly equal to $R(D)$, in a certain sense. This is exactly what Hermite reduction does for us. Since we are dealing with non-exact real numbers, we must be careful.
+
+The problem is that we have a matrix with $n+1$ rows and k columns, and all the coefficients are integers, except the coefficients of the last row, which are real numbers. Hence, it is not possible to apply Hermite reduction directly. Buchmann suggests two ways to solve this problem. The first one is to use rational approximations to the real numbers (for example by numbers of the form $a/2^{q}$), perform Hermite reduction on the first n rows (but keeping track of what happens in the last row), and finally doing a Hermite reduction on the last row multiplied by a common denominator. The second method is again to perform Hermite reduction on the first n rows, and then to perform the LLL Algorithm 2.6.3 on the last row to obtain a small integral linear combination. The value of this linear combination will then be the regulator.
+
+% Source PDF p. 306
+
+The rest of the algorithm will compute the class group structure in essentially the same way, except of course that in step 1 one must use the analytic class number formula for positive discriminants (Proposition 5.6.9).

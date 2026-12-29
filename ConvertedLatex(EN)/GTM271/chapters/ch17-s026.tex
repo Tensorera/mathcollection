@@ -1,0 +1,33 @@
+% Source PDF p. 349
+
+To solve the Dantzig–Wolfe reformulation, one can apply the branch-and-bound procedure, solving the Dantzig–Wolfe relaxation by column generation to compute a bound at each node. This approach is known as branch-and-price. We describe it in the context of the Dantzig–Wolfe reformulation (8.13), (8.14) of the integer program (8.1). It can be specialized to problems with a block-diagonal structure using reformulations based on (8.17) or (8.18).
+
+\par\noindent\textbullet\enspace Given an optimal solution $(\lambda^{*},\mu^{*})$ to the Dantzig-Wolfe relaxation (8.13) at a given node of the branch-and-bound tree, let $x^{*}$ be the corresponding solution to the linear programming relaxation of (8.1), that is, $x^{*} = \sum_{k\in K}v^{k}\lambda_{k}^{*} + \sum_{h\in H}r^{h}\mu_{h}^{*}$.
+
+\par\noindent\textbullet\enspace If $x^{*}$ satisfies the integrality constraints $x_{j}^{*} \in \mathbb{Z}$, $j = 1, \ldots, p$, then prune the current node.
+
+\par\noindent\textbullet\enspace Otherwise, select a fractional entry $x_{j}^{*}$, for some $j \in \{1, \ldots, p\}$, and branch on $x_{j}^{*}$ by creating two new nodes relative to the disjunction
+
+\[
+\sum_ {k \in K} v _ {j} ^ {k} \lambda_ {k} + \sum_ {h \in H} r _ {j} ^ {h} \mu_ {h} \leq \left\lfloor x _ {j} ^ {*} \right\rfloor \quad \text {or} \quad \sum_ {k \in K} v _ {j} ^ {k} \lambda_ {k} + \sum_ {h \in H} r _ {j} ^ {h} \mu_ {h} \geq \lceil x _ {j} ^ {*} \rceil .\tag{8.24}
+\]
+
+Each node is obtained by including one of the two inequalities (8.24) in the Dantzig–Wolfe relaxation (8.13).
+
+Several variations on the above scheme have been considered. For the pure integer case when $\text{conv}(Q)$ is a bounded set, if we choose $\{v^{k}\}_{k\in K}$ to be the whole set Q, then by Remark 8.13 enforcing the integrality conditions on the original variables $x_{j}, j = 1, \ldots, n$, is equivalent to enforcing the conditions $\lambda_{k} \in \{0,1\}$, $k \in K$. One might be tempted to branch directly on a variable $\lambda_{k}$, rather than on the original variables. This is usually not advisable. The reason is that enforcing the condition $\lambda_{k} = 0$ is typically difficult. To illustrate this, consider the generalized assignment problem, and the solution of its Dantzig–Wolfe reformulation by column generation discussed in Example 8.14. Suppose we intend to fix variable $\lambda_{v}^{j}$ to 0. When solving the pricing problem (8.23) it could be the case that the optimal solution will be point v, meaning that the variable $\lambda_{v}^{j}$ should be included in the master problem. In this case, then, one should look for the second best solution of (8.23), which increases the computational burden of the pricing problem.
+
+% Source PDF p. 350
+
+Another option that one can consider when generating the subproblems is, instead of including the constraint $\sum_{k\in K}v_{j}^{k}\lambda_{k}+\sum_{h\in H}r_{j}^{h}\mu_{h}\leq\lfloor x_{j}^{*}\rfloor$ or $\sum_{k\in K}v_{j}^{k}\lambda_{k}+\sum_{h\in H}r_{j}^{h}\mu_{h}\geq\lceil x_{j}^{*}\rceil$ in the reformulation, to enforce the constraint $x_{j}\leq\lfloor x_{j}^{*}\rfloor$ or $x_{j}\geq\lceil x_{j}^{*}\rceil$ directly on the set Q,
+
+\[
+Q _ {0} := Q \cap \{x: x _ {j} \leq \lfloor x _ {j} ^ {*} \rfloor \}, \quad Q _ {1} := Q \cap \{x: x _ {j} \geq \lceil x _ {j} ^ {*} \rceil \}.
+\]
+
+The two subproblems will then be, for $t = 0,1$,
+
+\[
+\begin{array}{r c l} \max \sum_ {v \in V ^ {t}} (c v) \lambda_ {v} + \sum_ {r \in R ^ {t}} (c r) \mu_ {r} \\ \sum_ {v \in V ^ {t}} (A _ {1} v) \lambda_ {v} + \sum_ {r \in R ^ {t}} (A _ {1} r) \mu_ {r} & \leq & b ^ {1} \\ \sum_ {v \in V ^ {t}} \lambda_ {v} & = & 1 \\ \lambda \in \mathbb {R} _ {+} ^ {V ^ {t}},   \mu \in \mathbb {R} _ {+} ^ {R ^ {t}}, \end{array}\tag{8.25}
+\]
+
+where $V^{t}$ is a finite set including the vertices of $\text{conv}(Q_{t})$ and $R^{t}$ is a finite set including its extreme rays. Note that the linear programming bound given by (8.25), for t = 0,1, is tighter than the relaxation obtained by enforcing the constraint $\sum_{k\in K} v_{j}^{k} \lambda_{k} + \sum_{h\in H} r_{j}^{h} \mu_{h} \leq \lfloor x_{j}^{*} \rfloor$ and $\sum_{k\in K} v_{j}^{k} \lambda_{k} + \sum_{h\in H} r_{j}^{h} \mu_{h} \geq \lceil x_{j}^{*} \rceil$, respectively, on (8.13). However, while it is assumed that linear optimization over Q is easy, enforcing further constraints on Q might make the pricing problem for (8.25) harder or even intractable, thus solving (8.25) by column generation might be impractical.

@@ -1,0 +1,221 @@
+% Source PDF p. 31
+
+\begin{exercise}
+\textbf{(2.1.1)} Design a Turing machine that computes the empty partial function $\epsilon : \{0,1\}^{*} \to \{0,1\}^{*}$, where
+
+\[
+\epsilon (s) \equiv \text{ undefined for all } s.
+\]
+\end{exercise}
+
+\begin{exercise}
+\textbf{(2.1.2)} Design a Turing machine that computes the partial function erase: $\{0,1\}^{*}\rightarrow\{0,1\}^{*}$, defined by
+
+\[
+\operatorname{erase} (s) \equiv \Lambda \text{ for all } s.
+\]
+\end{exercise}
+
+\begin{exercise}
+\textbf{(2.1.3)} Design Turing machines that compute the Boolean functions $\wedge, \vee$, and $\neg$ on $\{0,1\}^{*}$, where for each $w \in \{0,1\}^{*}$,
+
+\[
+\begin{array}{r c l l}
+\wedge (w) & = & 1 & \text{if each bit of }w\text{ is }1\text{,} \\
+& = & 0 & \text{otherwise ;} \\
+\vee (w) & = & 1 & \text{if some bit of }w\text{ is }1\text{,} \\
+& = & 0 & \text{otherwise ;}
+\end{array}
+\]
+
+and $\neg$ is defined inductively by the relations
+
+\[
+\begin{array}{r c l}
+\neg (\Lambda) & = & \Lambda , \\
+\neg (w 0) & = & (\neg w) 1, \\
+\neg (w 1) & = & (\neg w) 0.
+\end{array}
+\]
+\end{exercise}
+
+\begin{exercise}
+\textbf{(2.1.4)*} Design a Turing machine that computes the multiplication function times : N $\times$ $\mathbf{N} \to \mathbf{N}$, defined by
+
+\[
+\mathbf{times} (m, n) \equiv m \times n.
+\]
+\end{exercise}
+
+\begin{exercise}
+\textbf{(2.1.5)*} Design a Turing machine $\mathcal{M}$ that adds two natural numbers in the following way: if the numbers have binary representations
+
+\[
+a \equiv \sum_{k = 0} ^{N} a_{k} 2^{k} \text{ and } b \equiv \sum_{k = 0} ^{N} b_{k} 2^{k},
+\]
+
+and if M is started with the input word $a_{0}b_{0}a_{1}b_{1}\ldots a_{N}b_{N}$ on the left of the tape, then it completes a computation with output $c_{0}c_{1}\ldots c_{K}$, where $a + b = \sum_{j=0}^{K} c_{j}2^{j}$.
+\end{exercise}
+
+The computation of plus : $\mathbf{N}^{2} \rightarrow  \mathbf{N}$ preceding Exercises (2.1) typifies our approach to the computation of partial functions from $\mathbf{N}^{n}$ to N. Identifying
+
+N with $1\{1\}^{*}$,
+
+\[
+\mathbf{N} ^{n} \text{ with } 1 \{1 \} ^{*} 01 \{1 \} ^{*} 0 \dots 01 \{1 \} ^{*},
+\]
+% Source PDF p. 32
+we say that a partial function $\varphi: \mathbf{N}^{n} \to  \mathbf{N}$ is Turing machine computable if it is the partial function from $\mathbf{N}^{n}$ to N computed by some binary Turing machine M. If m > 1, we say that a partial function $\varphi: \mathbf{N}^{n} \to \mathbf{N}^{m}$ is Turing machine computable if the functions $P_{k}^{m} \circ \varphi: \mathbf{N}^{n} \to  \mathbf{N}$ ($k = 1, \ldots, m$) are Turing machine computable.
+
+Our definition of Turing machine computable partial function from $\mathbf{N}^{n}$ to $\mathbf{N}^{m}$ is not as restrictive as it may seem: the following lemma will enable us to prove that a partial function $\varphi : \mathbf{N}^{n} \to \mathbf{N}^{m}$ is Turing machine computable if it is computed by some Turing machine whose input alphabet includes $\{0,1\}$.
+
+\noindent\textbf{(2.2) Lemma.} If M is a Turing machine whose input alphabet X contains at least two elements, then there is a Turing machine that computes the same partial functions as M and that has input alphabet X and tape alphabet $X \cup \{B\}$.
+
+\textit{Proof.} We illustrate the proof by sketching the argument in the case where $X = \{0,1\}$ and the tape alphabet $Y$ of $\mathcal{M}$ is $\{0,1,2,\mathbf{B}\}$. Let
+
+\[
+\mathcal{Q} \equiv \{q_{0}, q_{1}, \dots , q_{F} \}
+\]
+
+be the set of states of M, where $q_{0}$ is the start state and $q_{F}$ the halt state. The idea of the proof is to design a Turing machine $M'$, with input alphabet X and tape alphabet $X \cup \{B\}$, that mimics the action of M on any string over Y by operating on a binary encoding of that string. The set $Q'$ of states of $M'$ will include Q as a proper subset.
+
+When started in its start state, with the input word
+
+\[
+w \equiv x_{1} \dots x_{N} \in X^{*}
+\]
+
+in the cells on the left of the tape, and with the read/write head against the leftmost cell, $M'$ first encodes w according to the following scheme:
+
+\[
+\begin{array}{r c l}
+\operatorname{code}(0) & = & 00, \\
+\operatorname{code}(1) & = & 01, \\
+\operatorname{code}(2) & = & 10, \\
+\operatorname{code}(wx) & = & \operatorname{code}(w)\cdot \operatorname{code}(x) \quad (w \in (Y \backslash \{\mathbf{B} \}) ^{*}, x \in Y \backslash \{\mathbf{B} \}),
+\end{array}
+\]
+
+where the symbol $\cdot$ denotes the concatenation operation on strings. To do so, $M'$ first moves the entire input string two places to the right and writes blank symbols in the leftmost two cells. It then moves $x_{2},\ldots,x_{N}$ one space right and writes B in the cell to the right of $x_{1}$; moves $x_{3},\ldots,x_{N}$ one space right and writes B in the cell to the right of $x_{2}$; and so on, until the string on the left of the input tape is
+
+\[
+\mathbf{B} \mathbf{B} x_{1} \mathbf{B} x_{2} \mathbf{B} x_{3} \mathbf{B} \dots \mathbf{B} x_{N}
+\]
+% Source PDF p. 33
+and the read/write head is against $x_{N}$. Next, the read/write head
+
+moves left until it has read two successive blanks, moves two cells right, and reads $x_{1}$.
+
+Using states to “memorise” that it read $x_{1}$, $M'$ next
+
+writes B,
+moves left, and
+writes the right bit of code $(x_{1})$.
+
+The string on the tape at this stage is
+
+\[
+\mathbf{B} r \mathbf{B} \mathbf{B} x_{2} \mathbf{B} x_{3} \dots \mathbf{B} x_{N}
+\]
+
+where r is the right bit of $\operatorname{code}(x_{1})$ in the cell being scanned by the read/write head. $M'$ now
+
+moves the read/write head three cells to the right,
+
+reads $x_{2}$ (and memorises this by entering the appropriate state),
+
+writes B,
+
+moves two cells left,
+
+writes the left bit of $\operatorname{code}(x_2)$,
+
+moves right, and
+
+writes the right bit of $\operatorname{code}(x_{2})$.
+
+The string on the tape is now
+
+\[
+\mathbf{B} r \cdot \operatorname{code} (x_{2}) \cdot \mathbf{B B} x_{3} \mathbf{B} x_{4} \dots \mathbf{B} x_{N}
+\]
+
+and the read/write head lies against the right bit of $\operatorname{code}(x_{2})$. Carrying on in this way, we arrive at a configuration with the string
+
+\[
+\mathbf{B} r \cdot \operatorname{code} (x_{2}) \dots \operatorname{code} (x_{N})
+\]
+
+in the leftmost cells of the input tape, and the read/write head against the right bit of $\operatorname{code}(x_{N})$. $M'$ then reads the blanks in the three cells to the right of $\operatorname{code}(x_{N})$; these three blanks indicate that it should complete its task by moving the read/write head left until it reads the leftmost B, at which point it writes the left bit of $\operatorname{code}(x_{1})$ and enters the state $q_{0}$.\footnote[2]{Note that at each stage the module stores relevant information by means of the state the machine enters. For example, when the read/write head reads $x_{1}$ prior to moving left and writing the right bit of $\operatorname{code}(x_{1})$, the machine enters a different state for each of the possible values of $x_{1}$.}
+
+% Source PDF p. 34
+
+Renaming the states of $\mathcal{M}'$ used so far, we can ensure that none of those states except $q_0$ belongs to $\mathcal{Q}$.
+
+We next arrange for $M'$ to imitate the passage from one configuration of M to the next. If
+
+\[
+\delta : \mathcal{Q} \times Y \rightarrow \mathcal{Q} \times Y \times \{L, R, \Lambda \}
+\]
+
+is the state transition function of $\mathcal{M}$, $\mathcal{M}'$ imitates the transition represented by $\delta(q, y) = (q', y', D)$ as follows. Suppose that $\mathcal{M}'$ is in the state $q$, that $y \in \{0, 1, 2\}$, and that the read/write head of $\mathcal{M}'$ lies against the left bit of $\operatorname{code}(y)$. $\mathcal{M}'$ reads that bit, moves right (using states as memory), and registers that the two bits just read form $\operatorname{code}(y)$; it then moves left, writes
+
+\[
+\begin{array}{l}
+\mathbf{B} \text{ if } y^{\prime} = \mathbf{B}, \\
+\text{the left bit of code} (y^{\prime}) \text{ if } y^{\prime} \in Y \backslash \{\mathbf{B} \},
+\end{array}
+\]
+
+and uses states to remember $q', y'$, and D. $M'$ then moves right, reads the right bit of $\operatorname{code}(y)$, writes
+
+\begin{quote}\raggedright
+$\mathbf{B}$ if $y^\prime = \mathbf{B}$,\par
+the right bit of $\operatorname{code}(y')$ if $y^\prime \in Y \setminus \{\mathbf{B}\}$,\par
+\end{quote}
+
+moves
+
+\begin{quote}\raggedright
+three places left if $D = L$, one place left if $D = \Lambda$, one place right if $D = R$,\par
+\end{quote}
+
+and passes to the state $q'$.
+
+If, on the other hand, y = B and $M'$ is in the state q with the read/write head against B, then $M'$ proceeds as follows. It reads B, moves right (using states as memory), and registers that the symbol against the read/write head is B. $M'$ then moves left, writes
+
+\begin{quote}\raggedright
+B if  $y' = B$,\par
+the left bit of  $\operatorname{code}(y')$  if  $y' \in Y \setminus \{B\}$,\par
+\end{quote}
+
+and uses states to remember $q^{\prime},y^{\prime}$, and $D$. $\mathcal{M}$ then and passes to the state $q'$. Finally, if $q' = q_{N}$, the halt state of M, we require $M'$ to halt on entering $q'$. $\square$
+
+\begin{quote}\raggedright
+moves right,\par
+reads B,\par
+writes\par
+\hspace*{1em}B if  $y' = B$,\par
+\hspace*{1em}the right bit of code($y'$) if  $y' \in Y \setminus \{B\}$,\par
+moves\par
+\hspace*{1em}three places left if D = L,\par
+\hspace*{1em}one place left if D =  $\Lambda$,\par
+\hspace*{1em}one place right if D = R,\par
+\end{quote}
+
+% Source PDF p. 35
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.92\linewidth,height=.67\textheight,keepaspectratio]{images/0ff450d7064de3e80c7c9202e088d9b36a442e9941e8eb64c5335d1e0ea0d78f.jpg}\par\smallskip
+{\small \textsc{FIGURE 9.} The Turing machine M in Exercise (2.4.1).\par}
+\end{figure}
+
+\noindent\textbf{(2.3) Proposition.} If $\varphi$ is a partial function from $\mathbf{N}^{n}$ to N that is computed by some Turing machine whose input alphabet contains $\{0,1\}$, then $\varphi$ is Turing machine computable.
+
+\textit{Proof.} To make sense of this proposition we must remember that we are identifying each natural number with its unary representation. Given a Turing machine M, with input alphabet $X \supset \{0,1\}$ and start state $q_{0}$, that computes $\varphi$, we construct a binary Turing machine $M'$ as follows. First, we delete from the state diagram of M any arrows representing transitions of the form
+
+\[
+\delta (q_{0}, y) = (q^{\prime}, y^{\prime}, D)
+\]
+
+with $y \in X \setminus \{0,1\}$. Next, we restrict the input alphabet to $\{0,1\}$, and use Lemma (2.2) to construct a binary Turing machine $M'$ that computes the same partial functions from $\{0,1\}^{*}$ to $\{0,1\}^{*}$ as does M. In particular, when started in its start state with the input word $k_{0}0k_{1}0\ldots0k_{n}$ on the left of the tape, where $k_{i} \in  \mathbf{N}$ for each i, $M'$ completes a computation with output $\varphi(k_{1},\ldots,k_{n})$. $\square$

@@ -1,0 +1,105 @@
+% Source PDF p. 507
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 10.65} Write an algorithm for the computation of the set of solutions of a system of linear equations over a computable field based on the last two lemmas.
+
+\end{exercise}
+
+We will now discuss a type of system of linear equations where Gröbner basis techniques are truly appropriate. It is the case where R is a polynomial ring over a field, say $R = K[X_{1}, \ldots, X_{r}]$, which, as usual, will be denoted by $K[\underline{X}]$. Here, we will move constant coefficients to the right-hand side, so that we are trying to solve a system of the form
+
+\[
+\fitformula{\begin{array}{r c l} a _ {1 1} Y _ {1} + a _ {1 2} Y _ {2} + \dots + a _ {1 n} Y _ {n} & = & b _ {1} \\ a _ {2 1} Y _ {1} + a _ {2 2} Y _ {2} + \dots + a _ {2 n} Y _ {n} & = & b _ {2} \\ & \vdots & (a _ {j i}, b _ {j} \in K [ \underline {{X}} ]). \\ a _ {m 1} Y _ {1} + a _ {n 2} Y _ {2} + \dots + a _ {m n} Y _ {n} & = & b _ {m} \end{array}}
+\]
+
+The case $m = 1$ of one linear equation has been discussed already in Section 6.1. If $m > 1$, then we consider the $K[\underline{X}]$-module $(K[\underline{X}])^m$, which we will once again denote by $M_{mr}^{K}$. For $1 \leq i \leq n$, we define an element $a_j$ of $M_{mr}^{K}$ by setting
+
+\[
+\fitformula{\boldsymbol {a} _ {i} = (a _ {1 i}, \dots , a _ {m i}),}
+\]
+
+% Source PDF p. 508
+
+and we let $\pmb{b} = (b_1, \ldots, b_m)$. Solving the system of linear equations above then amounts to finding values in $K[\underline{X}]$ for the unknowns $Y_1, \ldots, Y_n$ such that the equation
+
+\[
+\fitformula[4em]{Y _ {1} \cdot \boldsymbol {a} _ {1} + \dots + Y _ {n} \cdot \boldsymbol {a} _ {n} = \boldsymbol {b}}\tag{*}
+\]
+
+holds in the module $M_{mr}^{K}$. Such values obviously exist if and only if b lies in the linear span $\text{lin}(a_{1},\ldots,a_{n})$ of $a_{1},\ldots,a_{n}$ in the module $M_{mr}^{K}$. Let us recall from the previous section how this condition can be decided. We let $Z_{1},\ldots,Z_{m}$ be new indeterminates and consider the polynomial ring
+
+\[
+\fitformula{K [ \underline {{{X}}}, \underline {{{Z}}} ] = K [ X _ {1}, \dots , X _ {r}, Z _ {1}, \dots , Z _ {m} ].}
+\]
+
+We then let $\Gamma$ be the grading on $K[\underline{X},\underline{Z}]$ that assigns weight 0 to $X_{1}$, ..., $X_{r}$ and weight 1 to $Z_{1},\ldots,Z_{m}$. We denote by $H_{1}(K[\underline{X},\underline{Z}])$ the subset of $K[\underline{X},\underline{Z}]$ consisting of 0 and all homogeneous polynomials of $\Gamma$-degree 1, i.e.,
+
+\[
+\fitformula{H _ {1} (K [ \underline {{{X}}}, \underline {{{Z}}} ]) = \left\{h _ {1} \cdot Z _ {1} + \dots + h _ {m} \cdot Z _ {m} \mid h _ {1}, \dots , h _ {m} \in K [ \underline {{{X}}} ] \right\}.}
+\]
+
+Then $H_{1}(K[\underline{X},\underline{Z}])$ is a $K[\underline{X}]$-module under the obvious operations, and it is naturally isomorphic to $M_{mr}^{K}$ under the map
+
+\[
+\fitformula{\begin{array}{c c c c} \varphi : & M _ {m r} ^ {K} & \longrightarrow & H _ {1} (K [ \underline {{X}}, \underline {{Z}} ]) \\ & (h _ {1}, \ldots , h _ {m}) & \longmapsto & h _ {1} Z _ {1} + \dots + h _ {m} Z _ {m}. \end{array}}
+\]
+
+In order to decide the condition
+
+\[
+\fitformula{\varphi (\boldsymbol {b}) \in \operatorname{lin} \left(\varphi (\boldsymbol {a} _ {1}), \dots , \varphi (\boldsymbol {a} _ {n})\right),}
+\]
+
+we must compute a 1-Gröbner basis $G$ of $\operatorname{Id}(\varphi(a_1), \ldots, \varphi(a_n))$ in $K[\underline{X}, \underline{Z}]$ and test whether $\varphi(\boldsymbol{b}) \xrightarrow[G]{*} 0$. A positive answer is equivalent to the solvability of (*). If this is the case, then values for $Y_1, \ldots, Y_n$ can be found as follows. For the computation of the 1-Gröbner basis $G = \{g_1, \ldots, g_s\}$, we may employ a truncated version of the extended Gröbner basis algorithm so that for $1 \leq j \leq s$, we obtain representations
+
+\[
+\fitformula{g _ {j} = \sum_ {i = 1} ^ {n} c _ {j i} \cdot \varphi (\boldsymbol {a} _ {i}) \quad (c _ {j i} \in K [ \underline {{{X}}}, \underline {{{Z}}} ]).}
+\]
+
+Moreover, when reducing $\varphi(\boldsymbol{b})$ to 0 modulo $G$, we may let the algorithm REDPOL provide $q_1, \ldots, q_s \in K[\underline{X}, \underline{Z}]$ with
+
+\[
+\fitformula{\varphi (\boldsymbol {b}) = q _ {1} g _ {1} + \dots + q _ {s} g _ {s},}
+\]
+
+and it follows easily that
+
+\[
+\fitformula{\sum_ {j = 1} ^ {s} q _ {j} c _ {j 1} \cdot \varphi (\boldsymbol {a} _ {1}) + \dots + \sum_ {j = 1} ^ {s} q _ {j} c _ {j n} \cdot \varphi (\boldsymbol {a} _ {n}) = \varphi (\boldsymbol {b}).}
+\]
+
+% Source PDF p. 509
+
+We have already mentioned in the previous section that all monomials that occur in the formation of S-polynomials and in reduction steps when computing the 1-Gröbner basis in the present situation are actually in $K[\underline{X}]$, and the same holds true for the monomials that occur in the reduction steps of $\varphi(\boldsymbol{b}) \xrightarrow[G]{*} 0$. This means that for $1 \leq i \leq n$, we have
+
+\[
+\fitformula{\sum_ {j = 1} ^ {s} q _ {j} c _ {j i} \in K [ \underline {{X}} ],}
+\]
+
+and this together with the fact that $\varphi$ is an isomorphism of $K[\underline{X}]$-modules shows that
+
+\[
+\fitformula{Y _ {i} = \sum_ {j = 1} ^ {s} q _ {j} c _ {j i} \quad (1 \leq i \leq n)}
+\]
+
+solves the equation (*).
+
+It remains to discuss the solution of the equation
+
+\[
+\fitformula{Y _ {1} \cdot \boldsymbol {a} _ {1} + \dots + Y _ {n} \cdot \boldsymbol {a} _ {n} = 0,}
+\]
+
+which of course corresponds to the homogeneous system associated to our original system of linear equations over $K[\underline{X}]$. Once again, we use the fact that $\varphi$ is an isomorphism of modules and investigate the equation
+
+\[
+\fitformula[4em]{Y _ {1} \cdot \varphi (\boldsymbol {a} _ {1}) + \dots + Y _ {n} \cdot \varphi (\boldsymbol {a} _ {n}) = 0}\tag{**}
+\]
+
+instead. The $\varphi(a_i)$ are elements of $K[\underline{X},\underline{Z}]$. The results of Section 6.1 tell us how to find the set of all solutions of (**) in $K[\underline{X},\underline{Z}]$: this is precisely the module of syzygies of
+
+\[
+\fitformula{\left(\varphi (\boldsymbol {a} _ {1}), \dots , \varphi (\boldsymbol {a} _ {n})\right)}
+\]
+
+in $K[\underline{X}, \underline{Z}]$. What we are looking for is the intersection of this module with $H_1(K[\underline{X}, \underline{Z}])$. It is now a matter of retracing the proofs of Proposition 6.1 and Theorem 6.4 to see that the following holds. The set of solutions in $K[\underline{X}]$ of (**) is obtained by essentially the same procedure that lead to Theorem 6.4. Instead of a full Gröbner basis computation, however, one uses the truncated one that computes the 1-Gröbner basis w.r.t. $\Gamma$. The elements of $A$ of Theorem 6.4 will then come out to be in $K[\underline{X}]$. As for $B^*$ of the same theorem, one must include in the set $B$ of Proposition 6.1—which $B^*$ is a transformation of—only those $r_{ij}$ that correspond to S-polynomials of $\Gamma$-degree 1.

@@ -1,0 +1,56 @@
+% Source PDF p. 437
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 9.3} Draw the first quadrant of a Cartesian coordinate system, and label the points 0–10 on each axis. Draw horizontal and vertical lines through
+
+% Source PDF p. 438
+
+these points. Consider the set
+
+\[
+\fitformula{G = \{X ^ {5}, X ^ {4} Y, X ^ {3} Y ^ {2}, X Y ^ {3}, Y ^ {4} \} \subseteq \mathbb {Q} [ X, Y ],}
+\]
+
+and let $I = \operatorname{Id}(G)$. Then $G$ is the reduced Gröbner basis of $I$ w.r.t. every term order because it consists of monomials with no divisibilities between them. We see that $G = \operatorname{HT}(G)$. Identifying the term $X^i Y^j$ with the point $(i,j)$, draw $G$ into your coordinate system. Following the algorithm REDTERMS, determine RT(I) and add it into the picture. Now shade every square in your grid that has a point drawn at each of its corners. Point out where the set $\text{mult}(\text{HT}(G)) = \text{HT}(I)$ is. If you had to make up a terminology for the set of head terms of the reduced Gröbner basis of an ideal w.r.t. a term order, what would you choose?
+
+\end{exercise}
+
+\begingroup\small\singlespacing\parindent=0pt\relax
+\textbf{Specification:}  $R \leftarrow \text{REDTERMS}(G, (k_1, \ldots, k_n))$\par
+Construction of the set R of reduced terms\par
+$t \in \text{RT}(I(G))$  such that  $\deg_{X_i}(t) \leq k_i$  for  $1 \leq i \leq n$\par
+\textbf{Given:} a Gröbner basis G for a proper ideal  $I(G)$  and  $k_1, \ldots, k_n \in N$\par
+\textbf{Find:} the set R of reduced terms  $t \in \text{RT}(I(G))$\par
+such that  $\deg_{X_i}(t) \leq k_i$  for  $1 \leq i \leq n$\par
+\textbf{begin}\par
+$R \leftarrow \{1\}$\par
+for i = 1 to n do\par
+$S \leftarrow R$\par
+\textbf{while}  $S \neq \emptyset$  do\par
+$t \leftarrow$  some element of S\par
+$S \leftarrow S \setminus \{t\}$\par
+for l = 1 to  $k_i$  do\par
+$t \leftarrow t \cdot X_i$\par
+\textbf{if} t is in normal form modulo G then\par
+$R \leftarrow R \cup \{t\}$  end\par
+\textbf{end}\par
+\textbf{end}\par
+\textbf{end}\par
+\textbf{end}\par
+\textbf{end} REDTERMS\par
+\endgroup
+
+The stairs $\operatorname{st}(I)$ of I is the unique minimal finite basis of the set $\operatorname{HT}(I)$ w.r.t. the divisibility relation on T. Recall that the unique reduced Gröbner basis G of I (w.r.t. $\leq$) satisfies $\operatorname{HT}(G) = \operatorname{st}(I)$. Moreover, each $g \in G$ is monic by our definition of the reduced Gröbner basis, so that in fact $\operatorname{HM}(G) = \operatorname{st}(I)$.
+
+If I is not zero-dimensional, i.e., the dimension of $K[X]/I$ is infinite, then the algorithm REDTERMS computes a basis of the subspace
+
+$\{\overline{f} \in K[\underline{X}] / I \mid f \text{ in normal form mod } G \text{ and } \deg_{X_i}(f) \leq k_i\}$ of $K[\underline{X}]/I$. We will now look at a dual problem: it is easy to see that the ideal $I$ itself is a subspace of the $K$-vector space $K[\underline{X}]$, and so is
+
+% Source PDF p. 439
+
+\[
+\fitformula{I _ {k} = \{0 \neq f \in I | \deg (f) \leq k \} \cup \{0 \}}
+\]
+
+for each $k \in N$.

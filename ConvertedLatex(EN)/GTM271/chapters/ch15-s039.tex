@@ -1,0 +1,27 @@
+% Source PDF p. 321
+
+\textbf{Theorem 7.22.} The ellipsoid algorithm terminates with a correct output if $E_{0}$ and $t^{*}$ are chosen large enough. Furthermore this choice can be made so that the number of iterations is polynomial.
+
+% Source PDF p. 322
+
+The following observations about volumes are key to proving that only a polynomial number of iterations are required. We state them without proof.
+
+\par\noindent\textbullet\enspace The smallest ellipsoid $E_{t+1}$ containing $E_t \cap \{a^i x \leq b_i\}$ can be computed in closed form.
+
+\par\noindent\textbullet\enspace $\operatorname{Vol}(E_{t+1}) \leq \rho \operatorname{Vol}(E_t)$, where $\rho < 1$ is a constant that depends only on $n$.
+
+\par\noindent\textbullet\enspace There exists $\epsilon > 0$, whose encoding size is polynomial in $n$ and in the size of the coefficients of $(A, b)$, such that either $P$ has no interior, or $\operatorname{Vol}(P) \geq \epsilon$.
+
+\par\noindent\textbullet\enspace $\operatorname{Vol}(E_0) \leq \Delta$, where the encoding size of $\Delta$ is polynomial in $n$ and in the size of the coefficients of $(A, b)$.
+
+Since $\operatorname{Vol}(E_{t}) \leq \rho^{t}\operatorname{Vol}(E_{0})$, the ellipsoid algorithm requires at most $t^{*} = \log \frac{\Delta}{\epsilon}$ iterations before one can conclude that P has an empty interior. Thus the number of iterations is polynomial. To turn the ellipsoid algorithm into a polynomial algorithm, one needs to keep a polynomial description of the ellipsoids used in the algorithm. This can be achieved by working with slightly larger ellipsoids, instead of the family $E_{t}$ defined above. We skip the details.
+
+The ellipsoid algorithm returns a point in P whenever P is full dimensional. Dealing with non-full dimensional polyhedra is tricky. Grötschel et al. [187] describe a polynomial-time algorithm that, upon termination of the ellipsoid algorithm with the outcome that P is not full-dimensional, determines an equation $\alpha x = \beta$ satisfied by all $x \in P$. Once such equation is known, one can reduce the dimension of the problem by one, and iterate. A detailed description can be found in [188].
+
+Another issue is the optimization of a linear function cx over P, instead of just finding a feasible point, as described in the above algorithm. This can be done in polynomial time by using binary search on the objective value, or a “sliding objective.” Again, we refer to $[188]$ for a description of these techniques.
+
+Finally, we note a beautiful aspect of the ellipsoid algorithm: It does not require an explicit description of P as $\{x \in R^{n} : Ax \leq b\}$, but instead it can rely on a separation algorithm that, given the point $x^{t}$, either shows that this point is in P, or produces a valid inequality $a^{i}x \leq b_{i}$ for P such that $a^{i}x^{t} > b_{i}$.
+
+% Source PDF p. 323
+
+As a consequence, if we have a separation algorithm at our disposal, the ellipsoid algorithm with a sliding objective solves the optimization problem.

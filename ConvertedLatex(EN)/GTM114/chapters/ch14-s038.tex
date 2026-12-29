@@ -1,0 +1,17 @@
+% Source PDF p. 122
+
+\textit{Example 1.} The 5-tuple $(2,3,7,15,31)$ is a superincreasing sequence.
+
+It is known that the general knapsack problem is in a very difficult class of problems, called “NP-complete” problems. This means that it is equivalent in difficulty to the notorious “traveling salesman problem.” In particular, if the central conjecture in complexity theory is true, as most everyone believes it is, then there does not exist an algorithm which solves an arbitrary knapsack problem in time polynomial in k and $\log B$, where B is a bound on the size of V and the $v_{i}$.
+
+However, the superincreasing knapsack problem is much, much easier to solve. Namely, we look down the $v_{i}$, starting with the largest, until we get to the first one that is $\leq V$. We include the corresponding i in our subset I (i.e., we take $\epsilon_{i}=1$), replace V by $V-v_{i}$, and then continue down the list of $v_{i}$ until we find one that is less than or equal to this difference. Continuing in this way, we eventually either obtain a subset of $\{v_{i}\}$ which sums to V, or else we exhaust all of $\{v_{i}\}$ without getting $V-\sum_{i\in I}v_{i}$ equal to 0, in which case there is no solution. We now write the algorithm in a more formal way that could be easily converted to a computer program.
+
+The following polynomial time algorithm solves the knapsack problem for a given superincreasing k-tuple $\{v_{i}\}$ and integer V:
+
+1. Set $W$ equal to $V$, and set $j = k$.
+
+2. Starting with $\epsilon_{j-1}$ and decreasing the index of $\epsilon$, choose all of the $\epsilon_i$ equal to 0 until you get to the first $i$ — call it $i_0$ — such that $v_{i_0} \leq W$. Set $\epsilon_{i_0} = 1$.
+
+3. Replace $W$ by $W - v_{i_0}$, set $j = i_0$, and, if $W > 0$, go back to step 2.
+
+4. If $W = 0$, you're done. If $W > 0$, and all of the remaining $v_i$ are $> W$, then you know there is no solution $n = (\epsilon_{k-1} \cdots \epsilon_0)_2$ to the problem. Notice that the solution (if there is one) is unique.

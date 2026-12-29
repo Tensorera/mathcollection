@@ -1,0 +1,23 @@
+% Source PDF p. 540
+
+An algebraic proof of Hoffman's Circulation Theorem (20.9) is given in the inset. Here, we describe a constructive proof of this theorem based on network flows.
+
+\textbf{Proof} We show how to find a feasible circulation in any network satisfying the necessary condition (20.6). For clarity of presentation, we assume that both b and c are integer-valued functions on A. Our proof may be adapted to the general case in a straightforward manner (Exercise 20.3.1).
+
+Let f be a real-valued function on A satisfying the lower and upper bounds $b(a) \leq f(a) \leq c(a)$ for all $a \in A$. We define a vertex v to be positive, balanced, or negative according as the net flow $f^{+}(v) - f^{-}(v)$ out of v is positive, zero, or negative. Because $\sum_{v \in V} (f^{+}(v) - f^{-}(v)) = 0$ (Exercise 7.1.1a), either all vertices are balanced, in which case f is a feasible circulation, or there are both positive and negative vertices.
+
+Let us call the quantity $\sum_{v\in V}|f^{+}(v)-f^{-}(v)|$ the excess of f. If not all vertices are balanced, the excess is positive. In this case, we show how f can be modified to a flow $f'$ which also satisfies the lower and upper bounds, but which has a smaller excess. Repeating this procedure results in a feasible circulation.
+
+Consider a negative vertex x. By analogy with the notion of an f-augmenting path in the Max-Flow Min-Cut Algorithm (7.9), call an x-path P in D an f-improving path if $f(a) < c(a)$ for each forward arc a of P, and $f(a) > b(a)$ for each reverse arc a of P. Let X be the set of all vertices reachable from x by f-improving paths. Then $f(a) = c(a)$ for each arc $a \in \partial^{+}(X)$ and $f(a) = b(a)$ for each arc $a \in \partial^{-}(X)$. Therefore, applying Exercise 7.1.2,
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle \sum_ {v \in X} (f ^ {+} (v) - f ^ {-} (v)) = f ^ {+} (X) - f ^ {-} (X) = c ^ {+} (X) - b ^ {-} (X) \geq 0$}\]
+
+% Source PDF p. 541
+
+Because X includes a negative vertex, namely x, we deduce that X also includes a positive vertex y, so there exists an f-improving path xPy. Let $f'$ be the function on A defined by:
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle f ^ {\prime} (a) = \left\{ \begin{array}{l l} f (a) + 1 & \text { if   a   is   a   forward   arc   of   P } \\ f (a) - 1 & \text { if   a   is   a   reverse   arc   of   P } \\ f (a) & \text { otherwise } \end{array} \right.$}\]
+
+It is straightforward to verify that $b(a) \leq f'(a) \leq c(a)$ for all $a \in A$, and that the excess of $f'$ is two less than the excess of f. \(\square\)
+
+We remark that the above constructive proof can be adapted easily to an algorithm which accepts as input a network N with lower and upper bounds b and c, and returns either a feasible circulation in N or a set X violating condition $(20.6)$.

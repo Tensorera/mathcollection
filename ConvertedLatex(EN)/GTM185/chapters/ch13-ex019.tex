@@ -1,0 +1,62 @@
+% Source PDF p. 405
+
+\begin{exercise}
+\textbf{Exercise 3.}
+
+a. Show that the $3 \times 3$ nonnegative integer magic squares are exactly the solutions of the system of linear equations (2.2) with matrix $A_{3}$ given in (2.3).
+
+b. What is the minimal number of linear equations needed to define the corresponding space of $n \times n$ magic squares? Describe an explicit way to produce a matrix $A_{n}$ as above.
+
+\end{exercise}
+As in the discussion following (1.4) of this chapter, the set $\{\vec{m}: A_{3}\vec{m}=0\}$ is a polyhedral region in $R^{3\times3}$. However, there are three important differences between our situation here and the optimization problems considered in §1. First, there is no linear function to be optimized. Instead, we are mainly interested in understanding the structure of the entire set of integer points in a polyhedral region. Second, unlike the regions considered in the examples in §1, the region in this case is unbounded, and there are infinitely many integer points. Finally, we have a homogeneous system of equations rather than an inhomogeneous system, so the points of interest are elements of the kernel of the matrix $A_{n}$. In the following, we will write
+
+\[
+K _ {n} = \ker (A _ {n}) \cap \mathbb {Z} _ {\geq 0} ^ {n \times n}
+\]
+
+for the set of all nonnegative integer $n \times n$ magic squares. We begin with a few simple observations.
+
+% Source PDF p. 406
+
+\textbf{(2.4) Proposition.} For each $n$,
+
+a. $K_{n}$ is closed under vector sums in $\mathbb{Z}^{n\times n}$, and contains the zero vector.
+b. The set $\mathcal{C}_n$ of solutions of $A_{n}\vec{m} = 0$ satisfying $\vec{m} \in \mathbb{R}_{\geq 0}^{n\times n}$ forms a convex polyhedral cone in $\mathbb{R}^{n\times n}$, with vertex at the origin.
+
+\textbf{PROOF.} Part a follows by linearity. For part b, recall that a convex polyhedral cone with vertex at the origin is the intersection of finitely many half-spaces containing the origin. Then $C_{n}$ is polyhedral since the defining equations are the linear equations $A_{n}\vec{m}=0$ and the linear inequalities $m_{ij}\geq0\in R$. It is a cone since any positive real multiple of a point in $C_{n}$ is also in $C_{n}$. Finally, it is convex since if $\vec{m}$ and $\vec{m}'$ are two points in $C_{n}$, any linear combination $x=r\vec{m}+(1-r)\vec{m}'$ with $r\in[0,1]$ also satisfies the equations $A_{n}x=0$ and has nonnegative entries, hence lies in $C_{n}$. \ensuremath{\square}
+
+A set M with a binary operation is said to be a monoid if the operation is associative and possesses an identity element in M. For example $Z_{\geq0}^{n\times n}$ is a monoid under vector addition. In this language, part a of the proposition says that $K_{n}$ is a submonoid of $Z_{>0}^{n\times n}$.
+
+To understand the structure of the submonoid $K_{n}$, we will seek to find a minimal set of additive generators to serve as building blocks for all the elements of $K_{n}$. The appropriate notion is given by the following definition.
+
+\textbf{(2.5) Definition.} Let $K$ be any submonoid of the additive monoid $\mathbb{Z}_{\geq 0}^{N}$. A finite subset $\mathcal{H} \subset K$ is said to be a Hilbert basis for $K$ if it satisfies the following two conditions.
+
+a. For every $k \in K$ there exist $h_i \in \mathcal{H}$ and nonnegative integers $c_i$ such that $k = \sum_{i=1}^{q} c_i h_i$, and
+
+b. H is minimal with respect to inclusion.
+
+It is a general fact that Hilbert bases exist and are unique for all submonoids $K \subset Z_{\geq0}^{N}$. Instead of giving an existence proof, however, we will present a Gröbner basis algorithm for finding the Hilbert basis for the submonoid $K = \ker(A)$ in $Z_{\geq0}^{N}$ for any integer matrix with N columns. (This comes from [Stu1], §1.4.) As in §1, we translate our problem from the context of integer points to Laurent polynomials. Given an integer matrix $A = (a_{ij})$ with N columns and m rows say, we introduce an indeterminate $z_{i}$ for each row, $i = 1, \ldots, m$, and consider the ring of Laurent polynomials:
+
+\[
+k [ z _ {1} ^ {\pm 1}, \ldots , z _ {m} ^ {\pm 1} ] \cong k [ z _ {1}, \ldots , z _ {m}, t ] / \langle t z _ {1} \dots z _ {m} - 1 \rangle .
+\]
+
+(See §1 of this chapter and Exercise 15 of Chapter 7, §1.) Define a mapping
+
+\[
+\psi : k [ v _ {1}, \ldots , v _ {N}, w _ {1}, \ldots , w _ {N} ] \to k [ z _ {1} ^ {\pm 1}, \ldots , z _ {m} ^ {\pm 1} ] [ w _ {1}, \ldots , w _ {N} ]\tag{2.6}
+\]
+
+as follows. First take
+
+\[
+\psi (v _ {j}) = w _ {j} \cdot \prod_ {i = 1} ^ {m} z _ {i} ^ {a _ {i j}}\tag{2.7}
+\]
+
+% Source PDF p. 407
+
+{\emergencystretch=10em and $\psi(w_j) = w_j$ for each $j = 1, \ldots, N$, then extend to polynomials in $k[v_1, \ldots, v_N, w_1, \ldots, w_N]$ so as to make $\psi$ a ring homomorphism.\par}
+
+The purpose of $\psi$ is to detect elements of the kernel of A.
+
+\textbf{(2.8) Proposition.} A vector $\alpha^{T} \in \ker(A)$ if and only if $\psi(v^{\alpha} - w^{\alpha}) = 0$, that is if and only if $v^{\alpha} - w^{\alpha}$ is in the kernel of the homomorphism $\psi$.

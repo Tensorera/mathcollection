@@ -1,0 +1,57 @@
+% Source PDF p. 147
+
+\par\medskip\noindent\textbf{Proposition 3.4.7.} Set
+
+\[
+\fitformula{U (X) = X + X ^ {2} + X ^ {4} + \dots + X ^ {2 ^ {d - 1}}.}
+\]
+
+If $p = 2$ and $A$ is as above, then for any polynomial $T \in \mathbb{F}_2[X]$ we have the identity
+
+\[
+\fitformula{A = (A, U \circ T) \cdot (A, U \circ T + 1).}
+\]
+
+% Source PDF p. 148
+
+\par\medskip\noindent\textbf{Proof.} Note that $(U \circ T)^{2} = T^{2} + T^{4} + \cdots + T^{2^{d}}$, hence $(U \circ T) \cdot (U \circ T + 1) = T^{2^{d}} - T$ (remember that we are in characteristic 2). By the proof of Proposition 3.4.5 we know that this is a multiple of A, and the identity follows. $\square$
+
+Exactly as in the case of p = 2, one can show that the probability that $(A, U \circ T)$ is a non-trivial factor of A is close to 1/2, hence essentially the same algorithm as Algorithm 3.4.6 can be used. Simply replace in step 2 $B \leftarrow (A, T^{(p^{d}-1)/2} - 1)$ by $B \leftarrow (A, U \circ T)$. Here, however, we can do better than choosing random polynomials T in step 2 as follows.
+
+\par\medskip\noindent\textbf{Algorithm 3.4.8} (Split for p = 2). Given $A \in F_{2}[X]$ as above, this algorithm outputs its irreducible factors (which are all of degree d). This algorithm will be called recursively.
+
+\par\noindent\textbf{1. [Initialize]} Set $k \leftarrow \deg(A)/d$. If $k = 1$, output $A$ and terminate the algorithm, otherwise set $T \leftarrow X$.
+
+2. [Test $T$ ] Set $C \leftarrow T$, $D \leftarrow T$, and then repeat $d - 1$ times $D \leftarrow D^2 \mod A$ and $C \leftarrow C + D$. Then set $B \leftarrow (A, C)$. If $\deg(B) = 0$ or $\deg(B) = \deg(A)$ then set $T \leftarrow T \cdot X^2$ and go to step 2.
+
+\par\noindent\textbf{3. [Recurse]} Factor B and A/B using the present algorithm recursively, and terminate the algorithm.
+
+\par\medskip\noindent\textbf{Proof.} If this algorithm terminates, it is clear that the output is a factorization of A, hence the algorithm is correct. We must show that it terminates. Notice first that the computation of C done in step 2 is nothing but the computation of $U \circ T$ (note that on page 630 of [Knu2], Knuth gives simply $C \leftarrow (C + C^{2} \mod A)$ repeated d - 1 times, but this is clearly false when d is not equal to a power of 2).
+
+Now, since for any $T \in \mathbb{F}_2[X]$, we have by Proposition 3.4.7 $U(T) \cdot (U(T) + 1) \equiv 0 \pmod{A}$, it is clear that $(U(T), A) = 1$ is equivalent to $U(T) \equiv 1 \pmod{A}$. Furthermore, one immediately checks that $U(T^2) \equiv U(T) \pmod{A}$, and that $U(T_1 + T_2) = U(T_1) + U(T_2)$.
+
+Now I claim that the algorithm terminates when $T = X^{e}$ in step 2 for some odd value of e such that $e \leq 2d - 1$. Indeed, assume the contrary. Then we have for every odd $e \leq 2d - 1$, $(U(X^{e}), A) = 1$ or A, hence $U(X^{e}) \equiv 0$ or 1 modulo A. Since $U(T^{2}) \equiv U(T) \pmod{A}$, this is true also for even values of $e \leq 2d$, and the linearity of U implies that this is true for every polynomial of degree less than or equal to 2d. Now U is a polynomial of degree $2^{d-1}$, and has at most (in fact exactly, see Exercise 15) $2^{d-1}$ roots in $F_{2^{d}}$. Let $\beta \in F_{2^{d}}$ not a root of U. The number of irreducible factors of A is at least equal to 2 (otherwise we would have stopped at step 1), and let $A_{1}$ and $A_{2}$ be two such factors, both of degree d. Let $\alpha$ be a root of $A_{2}$ in $F_{2^{d}}$ (notice that all the roots of $A_{2}$ are in $F_{2^{d}}$). Since $A_{2}$ is irreducible, $\alpha$ generates $F_{2^{d}}$ over $F_{2}$. Hence, there exists a polynomial $P \in F_{2}[X]$ such that $\beta = P(\alpha)$.
+
+By the Chinese remainder theorem, since $A_{1}$ and $A_{2}$ are coprime we can choose a polynomial $T$ such that $T \equiv 0 \pmod{A_{1}}$ and $T \equiv P \pmod{A_{2}}$, and
+
+% Source PDF p. 149
+
+$T$ is defined modulo the product $A_{1}A_{2}$. Hence, we can choose $T$ of degree less than $2d$. But
+
+\[
+\fitformula{U (T) \equiv U (0) \equiv 0 \pmod {A _ {1}}}
+\]
+
+and
+
+\[
+\fitformula{U (T) \equiv U (P) \not \equiv 0 \pmod {A _ {2}}}
+\]
+
+since
+
+\[
+\fitformula{U (P (\alpha)) = U (\beta) \neq 0.}
+\]
+
+This contradicts $U(T) \equiv 0$ or 1 modulo A, thus proving the validity of the algorithm. The same proof applied to $T^{p^{d}} - T$ instead of $U(T)$ explains why one can limit ourselves to $\deg(T) \leq 2d - 1$ in Algorithm 3.4.6. $\square$

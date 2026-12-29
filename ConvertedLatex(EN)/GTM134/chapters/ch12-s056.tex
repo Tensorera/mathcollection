@@ -1,0 +1,261 @@
+% Source PDF p. 470
+
+Let us now describe an algorithm for factoring polynomials, known as Berlekamp's algorithm. As we will see, this algorithm is most suited to the case where the base field $F_{q}$ is small, since it requires the taking of q greatest common divisors.
+
+We begin with a preliminary result, known as the Chinese remainder theorem.
+
+Theorem A.4.1 (Chinese Remainder Theorem) Let $f_{1}(x),\ldots,f_{n}(x)$ be nonzero polynomials over $F_{q}$ that are pairwise relatively prime, and let $p_{1}(x),\ldots,p_{n}(x)$ be arbitrary polynomials over $F_{q}$. Then the simultaneous congruences
+
+(A.4.3)
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \begin{array}{c} \mathbf {a (x)} \equiv \mathbf {p _ {1}} (\mathbf {x}) \bmod \mathbf {f _ {1}} (\mathbf {x}) \\ \vdots \\ \mathbf {a (x)} \equiv \mathbf {p _ {n}} (\mathbf {x}) \bmod \mathbf {f _ {n}} (\mathbf {x}) \end{array}$}
+\]
+
+Have a solution $\mathbf{a}(\mathbf{x})$, which is unique modulo the product $\mathbf{f}(\mathbf{x}) = \mathbf{f}_{1}(\mathbf{x}) \cdots \mathbf{f}_{n}(\mathbf{x})$.
+
+Proof. As for the uniqueness, suppose that $a(x)$ and $b(x)$ are solutions to (A.4.3). Then
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \mathrm{a} (\mathrm{x}) \equiv \mathrm{b} (\mathrm{x}) \bmod (\mathrm{f} _ {\mathrm{i}} (\mathrm{x}))$}
+\]
+
+for all i, and so
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \mathrm{f} _ {\mathrm{i}} (\mathrm{x}) \mid \mathrm{a} (\mathrm{x}) - \mathrm{b} (\mathrm{x})$}
+\]
+
+which implies, since the polynomials $f_{i}(x)$ are pairwise relatively prime, that
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \mathbf {f} (\mathbf {x}) \mid \mathbf {a} (\mathbf {x}) - \mathbf {b} (\mathbf {x})$}
+\]
+
+Thus, $a(x) \equiv b(x) \mod (f(x))$.
+
+Now let
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \widehat {f} _ {i} (x) = \frac {f (x)}{f _ {i} (x)}$}
+\]
+
+Then since $\widehat{\mathbf{f}}_{\mathbf{i}}(\mathbf{x})$ and $\mathbf{f}_{\mathbf{i}}(\mathbf{x})$ are relatively prime, there exist polynomials $\mathbf{u}_{\mathbf{i}}(\mathbf{x})$ and $\mathbf{v}_{\mathbf{i}}(\mathbf{x})$ for which
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \mathbf {u} _ {\mathbf {i}} (\mathbf {x}) \widehat {\mathbf {f}} _ {\mathbf {i}} (\mathbf {x}) + \mathbf {v} _ {\mathbf {i}} (\mathbf {x}) \mathbf {f} _ {\mathbf {i}} (\mathbf {x}) = 1$}
+\]
+
+In particular, $u_{i}(x)$ is the inverse of $\widehat{f}_i(x)$ modulo $f_i(x)$. Finally, if
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \mathbf {a} (\mathbf {x}) = \mathbf {u _ {1}} (\mathbf {x}) \widehat {\mathbf {f}} _ {1} (\mathbf {x}) \mathbf {p _ {1}} (\mathbf {x}) + \dots + \mathbf {u _ {n}} (\mathbf {x}) \widehat {\mathbf {f}} _ {n} (\mathbf {x}) \mathbf {p _ {n}} (\mathbf {x})$}
+\]
+
+then since $f_{i}(x) \mid \widehat{f}_{j}(x)$ for $j \neq i$, we have
+
+% Source PDF p. 471
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \mathrm{a} (\mathbf {x}) \equiv \mathrm{u} _ {\mathbf {i}} (\mathbf {x}) \widehat {\mathrm{f}} _ {\mathbf {i}} (\mathbf {x}) \mathrm{p} _ {\mathbf {i}} (\mathbf {x}) \equiv \mathrm{p} _ {\mathbf {i}} (\mathbf {x}) \bmod (\mathrm{f} _ {\mathbf {i}} (\mathbf {x}))$}
+\]
+
+which shows that $a(x)$ is a solution to (A.4.3).
+
+Now we are ready to describe Berlekamp's algorithm. Let $f(x)$ be a monic polynomial of degree n over $F_{q}$. The first step is to compute
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \mathbf {g} (\mathbf {x}) = \operatorname * {g c d} (\mathbf {f} (\mathbf {x}), \mathbf {f} ^ {\prime} (\mathbf {x}))$}
+\]
+
+where $f'(x)$ is the derivative of $f(x)$. If $g(x)$ has positive degree, then it is a factor of $f(x)$, and we can apply the algorithm to $g(x)$ and $f(x)/g(x)$ separately. On the other hand, if $g(x)$ is a constant, then $f(x)$ has no multiple roots in any extension, and so it must factor into the product
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \mathbf {f} (\mathbf {x}) = \mathbf {f _ {1}} (\mathbf {x}) \dots \mathbf {f _ {k}} (\mathbf {x})$}
+\]
+
+of k distinct irreducible polynomials $f_{i}(x)$.
+
+Thus, we may reduce the factorization problem to one of factoring polynomials with distinct irreducible factors, and so we assume from now on that $f(x)$ has only distinct irreducible factors.
+
+The basis for Berlekamp's algorithm is the following result.
+
+Theorem A.4.2 Let $f(x)$ be a monic polynomial over $F_{q}$. If $h(x) \in F_{q}[x]$ has the property that
+
+\[
+\adjustbox{max width=.82\linewidth}{$\displaystyle \mathrm{h} ^ {\mathbf {q}} (\mathbf {x}) \equiv \mathrm{h} (\mathbf {x}) \bmod (\mathrm{f} (\mathbf {x}))$}\tag{A.4.4}
+\]
+
+then
+
+\[
+\adjustbox{max width=.82\linewidth}{$\displaystyle \mathrm{f} (\mathbf {x}) = \prod_ {\mathbf {c} \in \mathrm{F} _ {\mathbf {q}}} \operatorname * {g c d} (\mathrm{f} (\mathbf {x}), \mathrm{h} (\mathbf {x}) - \mathbf {c})$}\tag{A.4.5}
+\]
+
+Proof. Certainly, each polynomial $\gcd(f(x), h(x) - c)$ divides $f(x)$, and since the polynomials $h(x) - c$ are pairwise relatively prime, we deduce that the product on the right side of (A.4.5) divides $f(x)$.
+
+On the other hand, since
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \mathbf {x} ^ {\mathbf {q}} - \mathbf {x} = \prod_ {\mathbf {c} \in \mathrm{F} _ {\mathbf {q}}} (\mathbf {x} - \mathbf {c})$}
+\]
+
+we have
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \mathrm{h} ^ {\mathbf {q}} (\mathbf {x}) - \mathrm{h} (\mathbf {x}) = \prod_ {\mathbf {c} \in \mathrm{F} _ {\mathbf {q}}} (\mathrm{h} (\mathbf {x}) - \mathbf {c})$}
+\]
+
+and so
+
+\[
+\adjustbox{max width=.82\linewidth}{$\displaystyle \mathrm{f} (\mathbf {x}) \Big | \prod_ {\mathbf {c} \in \mathrm{F} _ {\mathbf {q}}} (\mathrm{h} (\mathbf {x}) - \mathbf {c})$}\tag{A.4.6}
+\]
+
+% Source PDF p. 472
+
+which implies that $f(x)$ divides the right-hand side of (A.4.5). Hence, the two sides of (A.4.5) divide each other, and since they are both monic, they must be equal.
+
+Unfortunately, (A.4.5) does not always give a complete factorization of $f(x)$, since the polynomial $\gcd(f(x), h(x) - c)$ may be reducible. Furthermore, if $h(x) \equiv c \mod (f(x))$ for some $c \in F_q$, then
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \mathbf {g c d} (\mathbf {f} (\mathbf {x}), \mathbf {h} (\mathbf {x}) - \mathbf {c}) = \mathbf {f} (\mathbf {x})$}
+\]
+
+and so (A.4.5) is the trivial factorization of $f(x)$.
+
+On the other hand, if $h(x)$ has the property that (A.4.5) gives a nontrivial factorization of $f(x)$, we refer to $h(x)$ as an f-reducing polynomial. Certainly, any nonconstant $h(x)$ satisfying (A.4.4) and $\deg(h(x)) < n$ is f-reducing.
+
+So, let us consider the congruence
+
+\[
+\adjustbox{max width=.82\linewidth}{$\displaystyle \mathbf {h} ^ {\mathbf {q}} (\mathbf {x}) \equiv \mathbf {h} (\mathbf {x}) \bmod (\mathbf {f} (\mathbf {x})), \quad \deg (\mathbf {h} (\mathbf {x})) <   \mathbf {n}$}\tag{A.4.7}
+\]
+
+Before attempting to solve this congruence, we determine the number of solutions.
+
+If $h(x)$ is a solution to (A.4.7), then according to (A.4.6), every irreducible factor $f_i(x)$ of $f(x)$ is a factor of $h(x) - c_i$, for some $c_i \in F_q$. Hence, we have
+
+\[
+\adjustbox{max width=.82\linewidth}{$\displaystyle \mathrm{h} (\mathrm{x}) \equiv \mathrm{c} _ {\mathrm{i}} \bmod (\mathrm{f} _ {\mathrm{i}} (\mathrm{x})), \quad \deg (\mathrm{h} (\mathrm{x})) <   \mathrm{n}$}\tag{A.4.8}
+\]
+
+where $(\mathbf{c}_1,\dots ,\mathbf{c}_k)$ is some $k$-tuple over $\mathbf{F}_{\mathbf{q}}$
+
+On the other hand, since the polynomials $f_{i}(x)$ are pairwise relatively prime, the Chinese remainder theorem tells us that, for any k-tuple $(c_{1},\ldots,c_{k})$ over $F_{q}$, there is a unique solution $h(x)$ of the system (A.4.8). Furthermore, this solution has the property that
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \mathrm{h} ^ {\mathbf {q}} (\mathbf {x}) \equiv \mathrm{c} _ {\mathbf {i}} ^ {\mathbf {q}} \equiv \mathrm{c} _ {\mathbf {i}} \equiv \mathrm{h} (\mathbf {x}) \bmod (\mathrm{f} _ {\mathbf {i}} (\mathbf {x}))$}
+\]
+
+and so it satisfies (A.4.7).
+
+Thus, we see that there is a one-to-one correspondence between solutions to (A.4.7) and (A.4.8), and since there is a unique solution to (A.4.8) for every ordered k-tuple $(c_{1},\ldots,c_{k})$ over $F_{q}$, we conclude that there are precisely $q^{k}$ solutions of (A.4.7).
+
+Furthermore, if we denote this correspondence by
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \sigma (\mathrm{h} (\mathbf {x})) = (c _ {\mathbf {1}}, \dots , c _ {\mathbf {k}})$}
+\]
+
+then $\sigma$ is a vector space isomorphism from the vector space of all solutions to (A.4.7) to the vector space $V(k,q)$.
+
+To solve (A.4.7), we begin by constructing the $n \times n$ matrix $A = (a_{i,j})$ defined by the congruences
+
+% Source PDF p. 473
+
+\[
+\adjustbox{max width=.82\linewidth}{$\displaystyle \mathbf {x} ^ {\mathrm{iq}} \equiv \sum_ {\mathrm{j} = 0} ^ {\mathrm{n} - 1} a _ {\mathrm{i}, \mathrm{j}} x ^ {\mathrm{j}} \bmod (\mathrm{f} (x)), \quad 0 \leq \mathrm{i} \leq \mathrm{n} - 1$}\tag{A.4.9}
+\]
+
+If $h(x) = h_{0} + h_{1}x + \cdots + h_{n-1}x^{n-1}$ is a solution to (A.4.7), then since $h_{i}^{q}=h_{i}$, we have
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \begin{array}{r l} & {\mathbf {h} (\mathbf {x}) \equiv \mathbf {h} ^ {\mathbf {q}} (\mathbf {x}) \equiv \left(\sum_ {\mathbf {i} = 0} ^ {\mathbf {n} - 1} \mathbf {h} _ {\mathbf {i}} \mathbf {x} ^ {\mathbf {i}}\right) ^ {\mathbf {q}} = \sum_ {\mathbf {i} = 0} ^ {\mathbf {n} - 1} \mathbf {h} _ {\mathbf {i}} \mathbf {x} ^ {\mathbf {i q}}} \\ & {\qquad = \sum_ {\mathbf {i} = 0} ^ {\mathbf {n} - 1} \mathbf {h} _ {\mathbf {i}} \sum_ {\mathbf {j} = 0} ^ {\mathbf {n} - 1} a _ {\mathbf {i}, \mathbf {j}} \mathbf {x} ^ {\mathbf {j}} = \sum_ {\mathbf {j} = 0} ^ {\mathbf {n} - 1} \left(\sum_ {\mathbf {i} = 0} ^ {\mathbf {n} - 1} a _ {\mathbf {i}, \mathbf {j}} h _ {\mathbf {i}}\right) \mathbf {x} ^ {\mathbf {j}}} \end{array}$}
+\]
+
+Comparing coefficients of the last expression with those of $h(x)$ gives
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \mathrm {h_ {j}} = \sum_ {\mathrm{i=0}} ^ {\mathrm{n-1}} a _ {\mathrm{i,j}} \mathrm {h_ {i}}$}
+\]
+
+for all $j = 0, \dots, n-1$. In matrix terms, this is equivalent to
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle (h _ {0}, \dots , h _ {n - 1}) A = (h _ {0}, \dots , h _ {n - 1})$}
+\]
+
+or
+
+\[
+\adjustbox{max width=.82\linewidth}{$\displaystyle (\mathrm{h} _ {0}, \dots , \mathrm{h} _ {\mathbf {n - 1}}) (\mathrm{A} - \mathbf {I} _ {\mathbf {n}}) = \mathbf {0} _ {\mathbf {n}}$}\tag{A.4.10}
+\]
+
+We have seen that the solution space of this matrix equation has dimension k over $F_{q}$, and so the matrix $A - I_{n}$ has rank r = n - k.
+
+Thus, once the matrix A is constructed, we determine its rank r. This tells us that the polynomial $f(x)$ factors into k = n - r distinct irreducible factors. Hence, if k = 1, we may conclude that $f(x)$ is irreducible and stop the algorithm. If k > 1, then we find a basis
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \mathrm{h} _ {\mathbf {1}} (\mathbf {x}), \dots , \mathrm{h} _ {\mathbf {k}} (\mathbf {x})$}
+\]
+
+for the solution space of (A.4.10), by column reducing the matrix $A - I_{n}$. The first basis polynomial may be taken to be $h_{1}(x) = 1$, which is always a solution to (A.4.10). The polynomial $h_{2}(x)$ is a nontrivial solution $h(x)$ of degree at most n - 1, which is therefore an f-reducing polynomial. Then we may apply Theorem A.4.2.
+
+If this does not give all k factors of $f(x)$, we can then apply Theorem A.4.2 to the factors that we do get, this time using the f-reducing polynomial $h_{3}(x)$.
+
+To see that this will eventually produce a complete factorization of $f(x)$, we show that for any pair of distinct irreducible factors $f_{u}(x)$ and $f_{v}(x)$, there is a j for which
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \mathrm{f} _ {\mathrm{i}} (\mathrm{x}) \mid \mathrm{h} _ {\mathrm{j}} (\mathrm{x}) - \mathrm{c} \quad \text {but} \quad \mathrm{f} _ {\mathrm{j}} (\mathrm{x}) / \mathrm{h} _ {\mathrm{j}} (\mathrm{x}) - \mathrm{c}$}
+\]
+
+% Source PDF p. 474
+
+for some $c \in F_{q}$. This will show that, by the time we have used $h_{j}(x)$ in Theorem A.4.2, we will have separated $f_{u}(x)$ and $f_{v}(x)$ into distinct factors of $f(x)$.
+
+Recall that the map
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \sigma (\mathrm{h} (\mathbf {x})) = (c _ {1}, \dots , c _ {\mathbf {k}})$}
+\]
+
+defined earlier, is a vector space isomorphism. This implies that the vectors
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \sigma (\mathrm{h} _ {\mathbf {j}} (\mathrm{x})) = \mathbf {c} _ {\mathbf {j}} = (\mathrm{c} _ {\mathbf {j}, 1}, \dots , \mathrm{c} _ {\mathbf {j}, \mathbf {k}})$}
+\]
+
+form a basis for $V(k,q)$. This implies that, for any $1 \leq u, v \leq k$, we cannot have $c_{j,u} = c_{j,v}$ for all j, for then the $c_{j}$ would not span $F_{q}^{k}$.
+
+Let us assume that $c_{j,u} \neq c_{j,v}$. Then since
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \mathrm{h} _ {\mathrm{j}} (\mathrm{x}) \equiv \mathrm{c} _ {\mathrm{j}, \mathrm{u}} \bmod (\mathrm{f} _ {\mathrm{u}} (\mathrm{x}))$}
+\]
+
+and
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \mathrm{h} _ {\mathbf {j}} (\mathbf {x}) \equiv \mathrm{c} _ {\mathbf {j}, \mathbf {v}} \bmod (\mathrm{f} _ {\mathbf {v}} (\mathbf {x}))$}
+\]
+
+we cannot have
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \mathrm{h} _ {\mathbf {j}} (\mathrm{x}) \equiv \mathrm{c} _ {\mathbf {j}, \mathbf {u}} \bmod (\mathrm{f} _ {\mathbf {v}} (\mathrm{x}))$}
+\]
+
+for that would imply that
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \mathbf {c} _ {\mathbf {j}, \mathbf {u}} \equiv \mathbf {c} _ {\mathbf {j}, \mathbf {v}} \bmod (\mathbf {f} _ {\mathbf {v}} (\mathbf {x}))$}
+\]
+
+which is equivalent to $c_{j,u} = c_{j,v}$. Therefore,
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle f _ {u} (x) \mid h _ {j} (x) - c _ {j, u} \quad \text {but} \quad f _ {v} (x) / h _ {j} (x) - c _ {j, u}$}
+\]
+
+Thus, we conclude that sufficient applications of Theorem A.4.2, using the basis polynomials $h_{2}(x),\ldots,h_{k}(x)$, will eventually produce a complete factorization of $f(x)$.

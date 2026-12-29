@@ -1,0 +1,79 @@
+% Source PDF p. 339
+
+\subsection*{6.3.3 Degree 4}
+
+In degree 4, there are (up to conjugacy) five transitive subgroups of $S_{4}$. These are $C_{4}$ (the cyclic group), $V_{4} = C_{2}^{2}$ (the Klein 4-group), $D_{4}$ (the dihedral group of order 8, group of isometries of the square), $A_{4}$ and $S_{4}$.
+
+Some inclusions are $V_{4} \subset D_{4} \cap A_{4}$, and $C_4 \subset D_4$.
+
+Important remark: note that although we consider the groups only up to conjugacy, the notion of inclusion for two groups $G_{1}$ and $G_{2}$ can reasonably be defined by saying that $G_{1} \subset G_{2}$ only when $G_{1}$ is a subgroup of some conjugate of $G_{2}$. On the other hand, when we consider abstract groups such as $V_{4}$, $D_{4}$, etc ..., the notion of inclusion is much more delicate since some subgroups of $S_{n}$ can be isomorphic as abstract groups but not conjugate in $S_{n}$. In this case, we write $G_{1} \subset G_{2}$ only if this is valid for all conjugacy classes isomorphic to $G_{1}$ and $G_{2}$ respectively.
+
+A simple algorithm is as follows.
+
+\par\medskip\noindent\textbf{Algorithm 6.3.6} (Galois Group for Degree 4). Given an irreducible monic polynomial $T \in \mathbb{Z}[X]$ of degree 4, this algorithm computes its Galois group.
+
+\par\noindent\textbf{1. [Compute resolvent]} Using Algorithm 3.6.6, compute the roots $\theta_{i}$ of $T$ in $\mathbb{C}$. Let
+
+\[
+\fitformula{F \leftarrow X _ {1} X _ {2} ^ {2} + X _ {2} X _ {3} ^ {2} + X _ {3} X _ {4} ^ {2} + X _ {4} X _ {1} ^ {2}}
+\]
+
+% Source PDF p. 340
+
+and let $R \leftarrow R(F, T)$, where a system of representatives of G/H is given by
+
+\[
+\fitformula{G / H = \{I, (1 2), (1 3), (1 4), (2 3), (3 4) \}.}
+\]
+
+Then round the coefficients of R to the nearest integer (note that the roots $\theta_{i}$ must be computed to a sufficient accuracy for this rounding to be correct, and the needed accuracy is easily determined, see Exercise 13).
+
+\par\noindent\textbf{2. [Squarefree?]} Compute $V \leftarrow (R, R')$ using the Euclidean algorithm. If V is non-constant, replace T by the polynomial obtained by applying a Tschirnhausen transformation using Algorithm 6.3.4 and go to step 1.
+
+\par\noindent\textbf{3. [Factor resolvent]} Using Algorithm 3.5.7, factor $R$ over $\mathbb{Z}$. Let $L$ be the list of the degrees of the irreducible factors sorted in increasing order.
+
+\par\noindent\textbf{4. [Conclude]} If $R$ is irreducible, i.e. if $L = (6)$, then output $(A_4, +)$ or $(S_4, -)$ depending on whether $\operatorname{disc}(T)$ is a perfect square or not. Otherwise, output $(C_4, -)$, $(V_4, +)$ or $(D_4, -)$ depending on whether $L = (1, 1, 4)$, $L = (2, 2, 2)$ or $L = (2, 4)$ respectively. Terminate the algorithm.
+
+Note that with this choice of resolvent, we have $H = C_{4} = < (1234) >$, the group of cyclic permutations, but this fact is needed in checking the correctness of the algorithm, not in the algorithm itself, where only G/H is used.
+
+Another algorithm which is computationally slightly simpler is as follows. We give it also to illustrate the importance of the root ordering.
+
+\par\medskip\noindent\textbf{Algorithm 6.3.7} (Galois Group for Degree 4). Given an irreducible monic polynomial $T \in \mathbb{Z}[X]$ of degree 4, this algorithm computes its Galois group.
+
+\par\noindent\textbf{1. [Compute resolvent]} Using Algorithm 3.6.6, compute the roots $\theta_{i}$ of $T$ in $\mathbb{C}$. Let
+
+\[
+\fitformula{F \gets X _ {1} X _ {3} + X _ {2} X _ {4}}
+\]
+
+and let $R \leftarrow R(F, T)$, where a system of representatives of G/H is given by
+
+\[
+\fitformula{G / H = \{I, (1 2), (1 4) \}.}
+\]
+
+Round the coefficients of R to the nearest integer.
+
+\par\noindent\textbf{2. [Squarefree?]} Compute $V \leftarrow (R, R')$ using the Euclidean algorithm. If V is non-constant, replace T by the polynomial obtained by applying a Tschirnhausen transformation using Algorithm 6.3.4 and go to step 1.
+
+\par\noindent\textbf{3. [Integral root?]} Check whether R has an integral root by explicitly computing them in terms of the $\theta_{i}$. (This is usually much faster than using the general factoring procedure 3.5.7.)
+
+\par\noindent\textbf{4. [Can one conclude?]} If R does not have an integral root (so R is irreducible), then output $(A_{4}, +)$ or $(S_{4}, -)$ depending on whether $\text{disc}(T)$ is a perfect square or not and terminate the algorithm. Otherwise, if $\text{disc}(T)$ is a square, output $(V_{4}, +)$ and terminate the algorithm.
+
+% Source PDF p. 341
+
+\par\noindent\textbf{5. [Renumber]} (Here R has an integral root and $\operatorname{disc}(T)$ is not a square. The Galois group must be isomorphic either to $C_{4}$ or to $D_{4}$.) Let $\sigma$ be the element of $S_{4}$ corresponding to the integral root of R, and set $(t_{i}) \leftarrow (t_{\sigma(i)})$ (i.e. we renumber the roots of T according to $\sigma$).
+
+\par\noindent\textbf{6. [Use new resolvent]} Set
+
+\[
+\fitformula{d \leftarrow ((\theta_ {1} - \theta_ {3}) (\theta_ {2} - \theta_ {4}) (\theta_ {1} + \theta_ {3} - \theta_ {2} - \theta_ {4})) ^ {2}}
+\]
+
+rounded to the nearest integer (with the same remarks as before about the accuracy needed for the $\theta_{i}$). If $d \neq 0$, output $(C_{4}, -)$ or $(D_{4}, -)$ depending on whether d is a perfect square or not and terminate the algorithm.
+
+\par\noindent\textbf{7. [Replace]} (Here $d = 0$.) Replace $T$ by the polynomial obtained by applying a Tschirnhausen transformation $A$ using Algorithm 6.3.4. Set $\theta_{i} \leftarrow A(\theta_{i})$ (which will be the roots of the new $T$). Reorder the $\theta_{i}$ so that $\theta_{1}\theta_{3} + \theta_{2}\theta_{4} \in \mathbb{Z}$, (only the 3 elements of $G/H$ given in step 1 need to be tried), then go to step 6.
+
+In principle, this algorithm involves factoring polynomials of degree 3, hence is computationally simpler than the preceding algorithm, although its structure is more complicated due to the implicit use of two different resolvents. The first resolvent corresponds to $G = S_4$ and $H = D_4 = < (1234), (13) >$. The second resolvent corresponds to $F = X_1X_2^2 + X_2X_3^2 + X_3X_4^2 + X_4X_1^2$, $G = D_4$, $H = C_4$ and $G / H = \{I, (13)\}$, hence the polynomial of degree 2 need not be explicitly computed in order to find its arithmetic structure.
+
+\par\medskip\noindent\textbf{Remark.} (This remark is valid in any degree.) As can be seen from the preceding algorithm, it is not really necessary to compute the resolvent polynomial R explicitly, but only a sufficiently close approximation to its roots (which are known explicitly by definition). To check whether R is squarefree or not can also be done by simply checking that R does not have any multiple root (to sufficient accuracy). In fact, we have the following slight strengthening of Theorem 6.3.3 which can be proved in the same way.

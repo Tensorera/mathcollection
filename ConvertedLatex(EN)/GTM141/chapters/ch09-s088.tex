@@ -1,0 +1,39 @@
+% Source PDF p. 197
+
+\noindent\textbf{Example 4.84} The situation of the previous example is given whenever R is a computable Euclidean domain and an ideal I of R is given by a generating element $0 \neq b \in R$: for $a \in R$, we then have $a \in I$ iff every remainder of a upon division by b is zero iff some such remainder is zero (cf. Proposition 2.39). By assumption, we can compute such a remainder r, and r = 0 iff $r + r = r$. If b is a prime element of R, e.g., a prime number in Z, then R/I is even a computable field: if $a + I \neq I$, then $\gcd(a, b) = 1$ (cf. Exercise 2.46), so the extended Euclidean algorithm computes s, $t \in R$ with $1 = as + bt$, and we see that $(a + I)(s + I) = 1 + I$ since $bt \in I$.
+
+If, in the situation of the above example, remainders in R are either unique, or the division algorithm deterministically computes a specific one for each pair of dividend and divisor, then the elements of R/I can even be uniquely represented by the set of these remainders: clearly, $a + I = r + I$ if $a = qb + r$ for some $q \in R$. This is the case in Z, where remainders can be specified to be in a certain range like $[0, b)$ or $[-b/2, b/2)$. It is also the case in univariate polynomial rings over fields, where remainders are unique to begin with. In this case, the set of unique remainders is a system of unique representatives for the partition $\{a + I \mid a \in R\}$ of R.
+
+Throughout Chapter 2, we have been assuming that polynomial rings over computable rings are again computable. The rest of this section is devoted to a rigorous argument for this on the basis of our definition of computability. Let $X_{1}, \ldots, X_{n}$ be indeterminate symbols and
+
+\[
+\fitformula{T = T (X _ {1}, \dots , X _ {n})}
+\]
+
+the set of all terms, i.e., power products, in these indeterminates. Recall that T is a multiplicative Abelian monoid which is isomorphic to the additive monoid $N^{n}$ under the exponent map. An element of T can thus be uniquely represented as the n-tuple of its exponents, and under this representation, multiplication of terms is simply componentwise addition of n-tuples of natural numbers. We see that T with this multiplication is a computable monoid.
+
+Now, in addition, let R be a computable ring. We proved that every monomial in the polynomial ring $R[X_{1},\ldots,X_{n}]$ has a unique representation of the form at with $a \in R$ and $t \in T$. This means that the elements of M can be uniquely represented as ordered pairs with one entry from R and one from T, and these are multiplied componentwise: $(a, s)(b, t) = (ab, st)$. We have demonstrated that M is a computable monoid.
+
+% Source PDF p. 198
+
+Back in Section 2.1, we argued further that every polynomial has a unique representation as the sum of its monomials. So the obvious thing to do is to represent every polynomial as an ordered m-tuple (or a list, as the programmer would say) of monomials:
+
+\[
+\fitformula[4em]{\left(a _ {1} t _ {1}, \dots , a _ {m} t _ {m}\right) \quad \text { represents } \quad \sum_ {i = 1} ^ {m} a _ {i} t _ {i}.}\tag{*}
+\]
+
+Contrary to the rigorous mathematical definition, we will, in this context, allow “monomials” of the form $0 \cdot t$ with $t \in T$ and refer to these as dummy monomials. It is clear that under the representation (*), polynomials can be added by appending lists, the negative of a polynomial is obtained by taking the negative of each monomial in the list, and the product of two polynomials
+
+\[
+\fitformula{\left(a _ {1} s _ {1}, \dots , a _ {k} s _ {k}\right) \quad \text { and } \quad \left(b _ {1} t _ {1}, \dots , b _ {m} t _ {m}\right)}
+\]
+
+is obtained by appending the lists
+
+\[
+\fitformula{((a _ {i} b _ {1}) (s _ {i} t _ {1}), \dots , (a _ {i} b _ {m}) (s _ {i} t _ {m}))}
+\]
+
+for $1 \leq i \leq k$. The obvious problem that remains to be solved is decidability. The representation of a polynomial as a sum of monomials is unique only when the monomials have pairwise different terms (see Section 2.1), and since we are using lists, this uniqueness is only up to the order of the summands. So what we need is an algorithm that effectively decides whether or not the polynomials represented by two lists are equal in $R[X_{1}, \ldots, X_{n}]$. We are going to show that we can even compute normal forms of lists in such a way that two normal forms are equal iff they represent the same polynomial. Rather obviously, a normal form will be a list where all like terms have been combined, all dummy monomials have been dropped, and the monomials are arranged in some specified order by their terms.
+
+Orders on T will play a crucial role in the theory of Gröbner bases, and the more important ones will be decidable. For the moment, it suffices to note that there is at least one decidable order on T: given $s \neq t \in T$, look through their representations $(\mu_{1}, \ldots, \mu_{n})$ and $(\nu_{1}, \ldots, \nu_{n})$ as n-tuples of exponents by increasing indices, stop at the first index i where $\mu_{i} \neq \nu_{i}$, and declare s < t iff $\mu_{i} < \nu_{i}$.

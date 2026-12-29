@@ -1,0 +1,25 @@
+% Source PDF p. 385
+
+Some problems in integer programming have a highly symmetric structure. This means that there are ways of permuting the variables and constraints that leave the formulation invariant. This implies that the feasible region of the linear programming relaxation is also symmetric. This can be a major issue in branch-and-cut algorithms, since they may end up solving many subproblems that are essentially identical. For example, in the operating room scheduling problem (2.17) in Sect. 2.8 with n identical operating rooms, permuting the indices in $\{1,\ldots,n\}$ does not change the structure of the constraints. So, for each solution y of the linear programming relaxation, there are $n!$ equivalent solutions, one for each permutation $\pi$, obtained by setting $y_{ij}^{\prime}=y_{i\pi(j)}$.
+
+Various approaches have been tried to break the symmetry in branch-and-cut, such as perturbing the coefficients in the formulation or adding symmetry breaking constraints. The most successful approach to date is to ensure that only one isomorphic copy of each node is kept in the enumeration tree. A way of efficiently constructing such a tree was presented by Margot $[267]$ in the context of integer programming. We will present some of these ideas in this section. To simplify the treatment, we will only present it in the context of pure 0,1 programs.
+
+Before doing this we need to introduce some basic terminology about permutations. A permutation on n-elements is a bijection $\pi : \{1, \ldots, n\} \to \{1, \ldots, n\}$. We denote by $\Sigma_{n}$ the set of all permutations on n elements.
+
+% Source PDF p. 386
+
+We will represent $\pi$ by the n-vector $(\pi(1),\ldots,\pi(n))$. Given $S \subseteq \{1,\ldots,n\}$, we denote by $\pi(S) = \{\pi(i) : i \in S\}$ the image of S under $\pi$. Given $v \in R^{n}$, we denote by $\pi(v)$ the vector $(v_{\pi(1)},\ldots,v_{\pi(n)})$. Given a matrix $A \in R^{m \times n}$ and permutations $\pi \in \Sigma_{n}, \sigma \in \Sigma_{m}$, we denote by $A(\pi, \sigma)$ the matrix obtained by permuting the columns of A according to $\pi$ and the rows according to $\sigma$.
+
+Consider a pure 0,1 linear program (BIP)
+
+\[
+\begin{array}{l l} \max & c x \\ & A x \leq b \\ & x \in \{0, 1 \} ^ {n}. \end{array}\tag{9.12}
+\]
+
+The set of permutations
+
+\[
+\Gamma = \{\pi \in \Sigma_ {n}: \exists \sigma \in \Sigma_ {m} \mathrm{suchthat} \pi (c) = c, \sigma (b) = b, A (\pi , \sigma) = A \}\tag{9.13}
+\]
+
+is called the symmetry group of (BIP). It is not difficult to show that $\Gamma$ is indeed a group, that is, (i) the identity is in $\Gamma$, (ii) if $\pi \in \Gamma$, then $\pi^{-1} \in \Gamma$, (iii) if $\pi^{1}, \pi^{2} \in \Gamma$, then $\pi^{1} \circ \pi^{2} \in \Gamma$. Note that, for every feasible solution $\bar{x}$ of the linear programming relaxation of (9.12), and for every $\pi \in \Gamma$, $\pi(\bar{x})$ is also feasible and it has the same objective value. The vectors $\bar{x}$ and $\pi(\bar{x})$ are said to be isomorphic solutions. Observe that the definition of $\Gamma$ depends on the choice of formulation, and not only on the geometry of the linear programming relaxation. For example, multiplying a constraint by a positive number, adding or removing redundant constraints may change the symmetry group.

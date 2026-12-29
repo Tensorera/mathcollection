@@ -1,0 +1,53 @@
+% Source PDF p. 442
+
+INPUT: a graph G, a matching M in G, and an uncovered vertex u of G
+
+OUTPUT: a matching M with one more edge than the input matching, or an APS-tree T with root $u(T)$, a bipartition $(R(T), B(T))$ of T, and the set $M(T)$ of matching edges in T
+
+\noindent 1:\quad set $V(T) := \{u\}$, $E(T) := \emptyset$, $R(T) := \{u\}$
+
+\noindent 2:\quad while there is an edge $xy$ with $x \in R(T)$ and $y \in V(G) \setminus V(T)$.
+
+\noindent 3:\quad replace $V(T)$ by $V(T) \cup \{y\}$ and $E(T)$ by $E(T) \cup \{xy\}$.
+
+\noindent 4:\quad if y is not covered by M then
+
+\noindent 5:\quad replace M by $M \triangle E(P)$, where $P := uTy$
+
+\noindent 6:\quad return M
+
+\noindent 7:\quad else
+
+\noindent 8:\quad replace $V(T)$ by $V(T) \cup \{z\}$, $E(T)$ by $E(T) \cup \{yz\}$, and $R(T)$ by $R(T) \cup \{z\}$, where $yz \in M$
+
+\noindent 9:\quad end if
+
+\noindent 10:\quad end while
+
+\noindent 11:\quad set: $T := (V(T), E(T))$, $u(T) := u$, $B(T) := V(T) \setminus R(T)$, and $M(T) := M \cap E(T)$
+
+\noindent 12:\quad return $(T, u(T), R(T), B(T), M(T))$
+
+In the event that APS outputs an APS-tree T, we note for future reference that:
+
+% Source PDF p. 443
+
+$\triangleright$ because $T$ is $M$-covered, the vertices of $R(T) \setminus u(T)$ are matched with the vertices of $B(T)$, so
+
+\[\adjustbox{max width=.87\linewidth}{$\displaystyle | B (T) | = | R (T) | - 1$}\tag{16.5}\]
+
+and
+
+\[\adjustbox{max width=.87\linewidth}{$\displaystyle B (T) \subseteq N (R (T))$}\tag{16.6}\]
+
+(where $N(R(T))$ denotes the set of neighbours of $R(T)$ in G).
+
+$\triangleright$ because $T$ is maximal, no vertex of $R(T)$ is adjacent in $G$ to any vertex of $V(G) \setminus V(T)$; that is,
+
+\[\adjustbox{max width=.87\linewidth}{$\displaystyle N (R (T)) \subseteq R (T) \cup B (T)$}\tag{16.7}\]
+
+If APS finds an M-augmenting path uPy, well and good. We simply apply APS once more, replacing M by the augmented matching $M \triangle E(P)$ returned by APS. But what if APS returns an APS-tree T? Can we then be sure that G contains no M-augmenting u-path? Unfortunately we cannot, as the example in Figure 16.11b illustrates. However, if it so happens that no two red vertices of T are adjacent in G, that is, if $N(R(T)) \cap R(T) = \emptyset$, then (16.6) and (16.7) imply that
+
+\[\adjustbox{max width=.87\linewidth}{$\displaystyle N (R (T)) = B (T)$}\tag{16.8}\]
+
+In this case, we may restrict our search for an M-augmenting path to the subgraph G - T. Indeed, the following stronger statement is true (Exercise 16.5.3).

@@ -1,0 +1,71 @@
+% Source PDF p. 264
+
+\noindent\textbf{Theorem 10.38} Assume that the function $\varphi$ describing the multistep method is continuous and satisfies a Lipschitz condition; i.e.,
+\[
+\left| \varphi (x, u_{0}, u_{1}, \dots , u_{r - 1}; h) - \varphi (x, v_{0}, v_{1}, \dots , v_{r - 1}; h) \right| \leq M \sum_{m = 0}^{r - 1} \left| u_{m} - v_{m} \right|
+\]
+for all $(x,u_{0}),\ldots,(x,u_{r-1})(x,v_{0}),\ldots,(x,v_{r-1})\in G$, all (sufficiently small) h, and a Lipschitz constant M. Furthermore, assume that the multistep method is consistent and stable and that the starting values are consistent. Then the multistep method is convergent. If both the multistep method and the starting values have consistency order p, then the convergence also is of order p.
+
+\noindent\emph{Proof.} (Compare to the proof of Theorem 10.22.) For the errors
+\[
+e_{j} := u_{j} - u (x_{j})
+\]
+we obtain
+\[
+\begin{array}{r l} e_{j + r} + \sum_{m = 0}^{r - 1} a_{m} e_{j + m} & = u_{j + r} + \sum_{m = 0}^{r - 1} a_{m} u_{j + m} - u (x_{j + r}) - \sum_{m = 0}^{r - 1} a_{m} u (x_{j + m}) \\ & = h \varphi (x_{j}, u_{j}, \dots , u_{j + r - 1}; h) - h \Delta (x_{j}, u (x_{j}); h) \\ & \quad - h \varphi (x_{j}, u (x_{j}), \dots , u (x_{j + r - 1}); h). \end{array}
+\]
+We rewrite this into the form
+\[
+e_{j + r} + \sum_{m = 0}^{r - 1} a_{m} e_{j + m} = h c_{j + r}, \quad j = 0, 1, \dots ,\tag{10.39}
+\]
+% Source PDF p. 265
+
+where
+\[
+\begin{array}{c} c_{j + r} := \varphi (x_{j}, u_{j}, \ldots , u_{j + r - 1}; h) - \Delta (x_{j}, u (x_{j}); h) \\ - \varphi (x_{j}, u (x_{j}), \ldots , u (x_{j + r - 1}); h). \end{array}
+\]
+We can estimate the right-hand side by
+\[
+\left| c_{j + r} \right| \leq M \sum_{m = 0}^{r - 1} \left| e_{j + m} \right| + c (h), \quad j = 0, 1, \dots ,\tag{10.40}
+\]
+where
+\[
+c (h) = \max_{a \leq x \leq b} | \Delta (x, u (x); h) |
+\]
+satisfies $c(h) \to 0$, $h \to 0$, since we assume consistency. By Lemma 10.34 we can express the solution of (10.39) in the form
+\[
+e_{j + r} = \sum_{k = 0}^{r - 1} e_{k} u_{j + r, k} + h \sum_{k = 0}^{j} c_{k + r} u_{j + r - k - 1, r - 1}, \quad j = 0, 1, \dots .
+\]
+From this, since we assume stability, we can estimate
+\[
+\left| e_{j + r} \right| \leq N \left\{d (h) + h \sum_{k = 0}^{j} \left| c_{k + r} \right| \right\}, \quad j = 0, 1, \dots ,
+\]
+for some constant $N$ and
+\[
+d (h) := \sum_{k = 0}^{r - 1} | e_{k} |.
+\]
+We note that $d(h) \to 0$, $h \to 0$, since the starting values are assumed to be consistent. Inserting (10.40) into the last inequality now yields
+\[
+\left| e_{j + r} \right| \leq N \left\{d (h) + h M \sum_{k = 0}^{j} \sum_{m = 0}^{r - 1} \left| e_{k + m} \right| + (j + 1) h c (h) \right\}, \quad j = 0, 1, \dots .
+\]
+Because of
+\[
+\sum_{k = 0}^{j} \sum_{m = 0}^{r - 1} | e_{k + m} | = \sum_{m = 0}^{r - 1} \sum_{k = m}^{m + j} | e_{k} | \leq r \sum_{k = 0}^{r + j - 1} | e_{k} | = r \sum_{k = r}^{r + j - 1} | e_{k} | + r d (h)
+\]
+and $(j + 1)h\leq x_{j + 1} - x_0\leq 2(b - a)$ we obtain that $|e_r|\leq C\gamma (h)$ and
+\[
+\left| e_{j + r} \right| \leq C \left\{\gamma (h) + h \sum_{k = r}^{r + j - 1} \left| e_{k} \right| \right\}, \quad j = 1, 2, \dots ,
+\]
+% Source PDF p. 266
+
+for some constant $C$ and $\gamma(h) := d(h) + c(h)$. Now Lemma 10.37 implies that
+\[
+\left| e_{j + r} \right| \leq C \left[ \left| e_{r} \right| h + \gamma (h) \right] e^{(j - 1) C h} \leq C (1 + C h) \gamma (h) e^{\left(x_{j} - x_{0}\right) C}, \quad j = 1, 2, \dots ,
+\]
+whence
+\[
+E (h) \leq C (1 + C h) \gamma (h) e^{(b - a) C} \to 0, \quad h \to 0,
+\]
+follows, since $\gamma(h) \to 0$, $h \to 0$. For consistency order $p$ we have that $\gamma(h) = O(h^p)$; i.e., the convergence is also of order $p$.
+
+The basic advantage of multistep methods results from the fact that for arbitrary convergence order, in each step only one new evaluation of the function f is required. In contrast, for single-step methods the number of function evaluations required in each step is equal, in general, to the convergence order. Therefore, multistep methods are much faster than single-step methods. However, it should be noted that readjusting the step size during the computation is more involved due to the need to recompute the corresponding starting values for the new step size.

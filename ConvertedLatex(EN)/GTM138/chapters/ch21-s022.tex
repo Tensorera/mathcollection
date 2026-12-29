@@ -1,0 +1,81 @@
+% Source PDF p. 513
+
+\subsection*{10.5.4 Description of the General NFS}
+
+The initial ideas of the general NFS are due to Buhler and Pomerance (unpublished). We do not assume anymore that K is a simple field. Hence it is out of the question to compute explicit generators for prime ideals of small norm, a system of fundamental units, etc ... Hence, we must work with ideals (and not with algebraic numbers) as long as possible.
+
+So we proceed as before, but instead of keeping relations between elements (which is not possible anymore), we keep relations between the prime ideals themselves. As usual in our factor base we take the prime ideals of degree 1 whose norm is less than or equal to B and the prime ideals of norm less than or equal to B which divide the index f; since the index may not be easy to compute, we can use instead the prime ideals above primes $p \leq B$ such that $p^{2}$ divides the discriminant of the polynomial T).
+
+After the usual Gaussian elimination step over $\mathbb{Z} / 2\mathbb{Z}$, we will obtain algebraic numbers of the form
+
+\[
+\fitformula{y = \prod (a + b \theta) ^ {\varepsilon_ {a, b}}}
+\]
+
+where without loss of generality we may assume that $\varepsilon_{a,b}=0$ or 1, such that
+
+\[
+\fitformula{\phi (y) = \prod_ {p \leq B} p ^ {v _ {p}} \quad (\text { i   .   e   . } \phi (y) \text { is } B \text {-smooth}), \text { and }}
+\]
+
+\[
+\fitformula{y \mathbb {Z} _ {K} = \prod_ {\mathfrak {p}} \mathfrak {p} ^ {2 v _ {\mathfrak {p}}} ,}
+\]
+
+this last product being over the prime ideals of our factor base. Although the principal ideal $yZ_{K}$ is equal to the square of an ideal, this does not imply that it is equal to the square of a principal ideal. Fortunately, this difficulty can easily be overcome by using a trick due to L. Adleman (unpublished).
+
+Let us say that a non-zero algebraic number $y \in K$ is singular if $yZ_{K}$ is the square of a fractional ideal. Let S be the multiplicative group of singular numbers. If $U(K)$ is the group of units of K, it is easy to check that we have an exact sequence
+
+\[
+\fitformula{1 \longrightarrow U (K) / U (K) ^ {2} \longrightarrow S / K ^ {* 2} \longrightarrow C l (K) [ 2 ] \longrightarrow 1,}
+\]
+
+where for any Abelian group $G$, $G[2]$ is the subgroup of elements of $G$ whose square is equal to the identity (see Exercise 9). This exact sequence can be considered as an exact sequence of vector spaces over $\mathbb{F}_2 = \mathbb{Z}/2\mathbb{Z}$. Furthermore, using Dirichlet's Theorem 4.9.5 and the parity of the number $w(K)$ of roots of unity in $K$, it is clear that
+
+\[
+\fitformula{\dim_ {\mathbb {F} _ {2}} U (K) / U (K) ^ {2} = r _ {1} + r _ {2}.}
+\]
+
+For any finite Abelian group G, the exact sequence
+
+% Source PDF p. 514
+
+\[
+\fitformula{1 \longrightarrow G [ 2 ] \longrightarrow G \longrightarrow G \longrightarrow G / G ^ {2} \longrightarrow 1,}
+\]
+
+where the map from $G$ to $G$ is squaring, shows that $|G[2]| = |G / G^2|$ hence
+
+\[
+\fitformula{\dim_ {\mathbb {F} _ {2}} G [ 2 ] = r k _ {2} (G),}
+\]
+
+where the 2-rank $rk_{2}(G)$ of G is by definition equal to $\dim_{F_{2}} G/G^{2}$ (and also to the number of even factors in the decomposition of G into a direct product of cyclic factors). Putting all this together, we obtain
+
+\[
+\fitformula{\dim_ {\mathbb {F} _ {2}} (S / K ^ {* 2}) = r _ {1} + r _ {2} + r k _ {2} (C l (K)).}
+\]
+
+Hence, if we obtain more than $e = r_{1} + r_{2} + rk_{2}(Cl(K))$ singular numbers which are algebraic integers, a suitable multiplicative combination with coefficients 0 or 1 will give an element of $Z_{K} \cap K^{*2}$, i.e. a square of $Z_{K}$, as in the special NFS, hence a true relation of the form we are looking for. Since e is very small, this simply means that instead of stopping at the first singular integer that we find, we wait till we have at least $e + 1$ more relations than the cardinality of our factor base. Note that it is not necessary (and in practice not possible) to compute $rk_{2}(Cl(K))$. Any guess is sufficient, since afterwards we will have to check that we indeed obtain a square with a suitable combination, and if we do not obtain a square, this simply means that our guess is not large enough.
+
+To find a suitable combination, following Adleman we proceed as follows. Choose a number r of prime ideals p which do not belong to our factor base. A reasonable choice is $r = 3e$, where e can (and must) be replaced by a suitable upper bound. For example, we can choose for p ideals of degree 1 above primes which are larger than B. Then $\mathfrak{p} = (p, \theta - c_{p})$. We could also choose prime ideals of degree larger than 1 above primes (not dividing the index) less than B.
+
+Whatever choice is made, the idea is then to compute a generalized Legendre symbol $\left(\frac{a+b\theta}{\mathfrak{p}}\right)$ (see Exercise 19 of Chapter 4) for every $a+b\theta$ which is kept after the sieving process. Hence each relation will be stored as a vector over Z/2Z with $|E|+|\mathcal{P}|+r$ components, where E is the set of prime ideals in our factor base. As soon as we have more relations than components, by Gaussian elimination over Z/2Z we can find an algebraic number x which is a singular integer and which is a quadratic residue modulo our r extra primes p. It follows that x is quite likely a square.
+
+Assuming this to be the case, one of the most difficult problems of the general number field sieve, which is not yet satisfactorily solved at the time of this writing, is the problem of finding an algorithm to compute a square root y of x. Note that in practice x will be a product of thousands of $a + b\theta$, hence will be an algebraic number with coefficients (as polynomials in $\theta$, say) having several hundred thousand decimal digits. Although feasible in principle, it does not seem that the explicit computation of x as a polynomial in $\theta$ will be of much help because of the size of the coefficients involved. Similarly for any other practical representation of x, for example by its minimal polynomial.
+
+% Source PDF p. 515
+
+Let us forget this practical difficulty for the moment. We would like an algorithm which, given an algebraic integer x of degree d, either finds $y \in Q[x]$ such that $y^{2} = x$, or says that such a y does not exist. A simple-minded algorithm to achieve this is as follows.
+
+\par\medskip\noindent\textbf{Algorithm 10.5.2} (Square Root in a Number Field). Given an algebraic integer x by its minimal monic polynomial $A(X) \in \mathbb{Z}[X]$ of degree d, this algorithm finds a y such that $y^{2} = x$ and $y \in Q[x]$, or says that such a y does not exist. (If x is given in some other way than by its minimal polynomial, compute the minimal polynomial first.) We let $K = Q[x]$.
+
+1. [Factor $A(X^{2})$ ] Factor the polynomial $A(X^{2})$ in Z[X]. If $A(X^{2})$ is irreducible, then y does not exist and terminate the algorithm. Otherwise, let $A(X^{2}) = S(X)S(-X)$ for some monic polynomial $S \in Z[X]$ of degree d be the factorization of $A(X^{2})$ (it is necessarily of this form with S irreducible, see Exercise 10).
+
+\par\noindent\textbf{2. [Reduce to degree 1]} Let $S(X) = (X^2 - x)Q(X) + R(X)$ be the Euclidean division of $S(X)$ by $X^2 - x$ in $K[X]$. If $R(X)$ is constant, $y$ does not exist and terminate the algorithm.
+
+\par\noindent\textbf{3. [Output result]} Write $R(X) = aX + b$ with a and b in K and $a \neq 0$. Output $y \leftarrow -b/a$ and terminate the algorithm.
+
+The proof of the validity of this algorithm is easy and left to the reader (Exercise 10).
+
+Unfortunately, in our case, simply computing the polynomial $A(X)$ is already not easy, and factoring $A(X^{2})$ will be even more difficult (although it will be a polynomial of degree 10 for example, but with coefficients having several hundred thousand digits). So a new idea is needed at this point. For example, H. W. Lenstra has suggested looking for y of the form $y = \prod(a + b\theta)$, the product being over coprime pairs $(a, b)$ such that $a + b\theta$ is smooth, but not necessarily $a + bm$. This has the advantage that many more pairs $(a, b)$ are available, and also leads to a linear system over Z/2Z. Future work will tell whether this method or similar ones are sufficiently practical.

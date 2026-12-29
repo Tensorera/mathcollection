@@ -1,0 +1,29 @@
+% Source PDF p. 99
+
+\noindent\textbf{5.20 Corollary:} If $n > 2$ and $p \in \mathcal{H}_m(\mathbb{R}^n)$, then
+\[
+p = K [ p (D) | x |^{2 - n} ] / c_{m}.
+\]
+Recall from Theorem 5.7 that for $p \in \mathcal{P}_m(\mathbf{R}^n)$, there is a unique decomposition of the form
+\[
+p = p_{m} + | x |^{2} p_{m - 2} + \dots + | x |^{2 k} p_{m - 2 k},
+\]
+where $k = \left[\frac{m}{2}\right]$ and each $p_{j} \in \mathcal{H}_{j}(\mathbf{R}^{n})$. Recall also that the solution to the Dirichlet problem for $B$ with boundary data $p|_{S}$ equals
+\[
+p_{m} + p_{m - 2} + \dots + p_{m - 2 k}.
+\]
+Part (a) of the previous theorem gives a fast algorithm for computing $p_{m}, p_{m-2}, \ldots, p_{m-2k}$ and thus for computing the Poisson integral of any polynomial. Specifically, $p_{m}$ can be computed from the formula $p_{m} = K[p(D)|x|^{2-n}] / c_{m}$. Use this to then solve for $q \in \mathcal{P}_{m-2}(\mathbf{R}^{n})$ in the decomposition $p = p_{m} + |x|^{2}q$. To find $p_{m-2}$, repeat this procedure with $q$ in place of $p$ and $m$ - 2 in place of $m$. Continue in this fashion, finding $p_{m}, p_{m-2}, \ldots, p_{m-2k}$.
+
+The algorithm for computing the Poisson integral of a polynomial described in the paragraph above relies on differentiation rather than integration. We have found it typically to be several orders of magnitude faster than algorithms involving integration. The next theorem gives another algorithm, also using only differentiation, for the exact computation of Poisson integrals of polynomials. We have found it to be even faster than the algorithm described in the paragraph above, typically by a factor of about 2.
+
+% Source PDF p. 100
+
+The algorithm described by the next theorem is used by the software discussed in Appendix $B$. This software shows, for example, that if $n = 5$ then the Poisson integral of $x_{1}^{5}x_{2}$ equals
+\[
+x_{1}^{5} x_{2} - \frac{10 x_{1}^{3} x_{2} | x |^{2}}{13} + \frac{15 x_{1} x_{2} | x |^{4}}{143} + \frac{10 x_{1}^{3} x_{2}}{13} - \frac{10 x_{1} x_{2} | x |^{2}}{39} + \frac{5 x_{1} x_{2}}{33}.
+\]
+Note that in the solution above, the homogeneous part $p_{6}$ of highest order (the first three terms above) consists of the original function $x_{1}^{5}x_{2}$ plus a polynomial multiple of $|x|^{2}$. This is expected, as we know that $p_{6}=x_{1}^{5}x_{2}-|x|^{2}q$ for some $q\in\mathcal{P}_{4}(\mathbf{R}^{5})$.
+
+Finally, we need one bit of notation. Define $\Delta^{0}p = p$, and then for i a positive integer inductively define $\Delta^{i}p = \Delta(\Delta^{i-1}p)$.
+
+In the theorem below, we could have obtained a formula for $c_{i,j}$ in closed form. However, in the inductive formulas given here are more efficient for computation. These formulas come from [4], which in turn partially based its derivation on ideas from [6].

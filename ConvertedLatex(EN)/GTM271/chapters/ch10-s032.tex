@@ -1,0 +1,27 @@
+% Source PDF p. 162
+
+Let $G = (V, E)$ be a graph with weights $w_e$, $e \in E$ on the edges. The minimum weight perfect matching problem is to determine a perfect matching $M$ of minimum total weight $w(M) := \sum_{e \in M} w_e$. In this section, we assume that $G$ is bipartite and we let $U$ and $W$ be the sides of the bipartition. Clearly, in order for a perfect matching to exist, $U$ and $W$ must have the same cardinality, say $n$. A matching $M$ in $G$ is perfect if and only if it has cardinality $n$. The minimum weight perfect matching problem in a bipartite graph is also known under the name of assignment problem (recall (1.4)).
+
+By Corollary 4.19, the minimum weight perfect matching can be determined by solving the linear program $\min\{\sum_{e\in E}w_{e}x_{e}:A_{G}x=1,x\geq0\}$. Next we present an “ad-hoc” algorithm to solve the minimum weight perfect matching problem, which is known in the literature as the Hungarian method [245].
+
+The Hungarian method consists of at most n iterations. At the kth iterations, $0 \leq k \leq n - 1$, we have a matching M of cardinality k such that $w(M)$ is minimum among all matchings of cardinality k. We want to compute a minimum weight matching of cardinality $k + 1$. We reduce this problem to a shortest path problem.
+
+Construct the auxiliary digraph $D_M = (V, A_M)$ relative to $M$, where $A_M = \overrightarrow{A}_M \cup \overleftarrow{A}_M$, and $\overrightarrow{A}_M, \overleftarrow{A}_M$ are defined in (4.15). Define a length $\ell_e$ for each arc $e \in A_M$ by
+
+\[
+\ell_ {e} = w _ {e} \mathrm{forall} e \in \overrightarrow {A} _ {M}, \quad \ell_ {e} = - w _ {e} \mathrm{forall} e \in \overleftarrow {A} _ {M}.
+\]
+
+\textbf{Observation 4.21.} $D_{M}$ does not contain any negative-length circuit.
+
+\emph{Proof.} By contradiction, suppose there exists a circuit C of $D_{M}$ with $\ell(C) < 0$. Since C is a circuit, the arcs in C alternate between arcs in $\overrightarrow{A}_{M}$ and arcs in $\overleftarrow{A}_{M}$. That is, the edges in C alternate between edges in M and edges in $E \setminus M$. Thus, the set $M' = M \triangle C$ is a matching of cardinality k. We have that $w(M') = w(M) - w(M \cap C) + w(C \setminus M) = w(M) + \ell(C) < w(M)$, contradicting the fact that M has minimum weight among all matchings of cardinality k. $\square$
+
+% Source PDF p. 163
+
+Let S denote the set of nodes of U that are not covered by M, and let T be the set of nodes of W not covered by M. By Theorem 4.20, G has a matching of cardinality $k + 1$ if and only if G has an M-augmenting path. As seen in the previous section, this is the case if and only if there exists a directed path in $D_{M}$ between a node of S and a node of T. If no such path exists, then we conclude that G has no perfect matching, otherwise we choose a shortest such path P with respect to the length $\ell$.
+
+Such a path can be computed in polynomial time with Bellman–Ford's algorithm (Sect. 4.3.2), because there are no negative-length circuits in $D_{M}$. Let $N := M \triangle P$. Then N is a matching of cardinality $k + 1$ and $w(N) = w(M) + w(P \setminus M) - w(P \cap M) = w(M) + \ell(P)$.
+
+\textbf{Observation 4.22.} N has minimum weight among all matchings of G of cardinality $k + 1$.
+
+\emph{Proof.} Consider a matching $N'$ of G with $|N'| = k + 1$. We need to show that $w(N') \geq w(N)$. Since $|N'| > |M|$, it follows that $M \triangle N'$ contains an M-augmenting path $P'$. By the choice of P, we have $\ell(P) \leq \ell(P')$. Let $M' := N' \triangle P'$. Since $P'$ is an M-augmenting path contained in $M \triangle N'$, it follows that $P'$ is $N'$ -alternating and that its endnodes are covered by $N'$, hence $M'$ is a matching of cardinality k. Since M has minimum weight among all matchings of cardinality k, we have $w(M) \leq w(M')$. Finally, observe that $w(N') = w(M') + \ell(P') \geq w(M) + \ell(P) = w(N)$, where the inequality follows from the facts that $w(M) \leq w(M')$ and $\ell(P) \leq \ell(P')$. $\square$

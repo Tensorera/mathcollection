@@ -1,0 +1,132 @@
+% Source PDF p. 389
+
+\noindent\textbf{Lemma 14.19.} If f and $x^{*}$ are as in the above theorem, then
+
+\[
+\fitformula{f (x) = \int_ {0} ^ {1} D f (x ^ {*} + t (x - x ^ {*})) (x - x ^ {*}) d t.}
+\]
+
+% Source PDF p. 390
+
+\emph{Proof.} For the coordinate function $f_{i}$, define $\alpha(t) = f_{i}(x^{*} + t(x - x^{*}))$. We have $\alpha'(t) = \langle \nabla f_{i}(x^{*} + t(x - x^{*})), x - x^{*} \rangle$ by the chain rule. Since $\alpha(1) - \alpha(0) = \int_{0}^{1} \alpha'(t) dt$ by the fundamental theorem of calculus, and $\alpha(1) = f_{i}(x)$, $\alpha(0) = f_{i}(x^{*}) = 0$, we have
+
+\[
+\fitformula{f _ {i} (x) = \int_ {0} ^ {1} \langle \nabla f _ {i} (x ^ {*} + t (x - x ^ {*})), x - x ^ {*} \rangle d t, \quad i = 1, \ldots , n;}
+\]
+
+the lemma follows when we write these equations in matrix notation. $\square$
+
+We now prove Theorem 14.18.
+
+\emph{Proof.} We calculate
+
+\[
+\fitformula{\begin{array}{l} x _ {k + 1} - x ^ {*} \\ = x _ {k} - x ^ {*} - D f (x _ {k}) ^ {- 1} f (x _ {k}) \\ = D f (x _ {k}) ^ {- 1} \Big (D f (x _ {k}) (x _ {k} - x ^ {*}) - f (x _ {k}) \Big) \\ = D f (x _ {k}) ^ {- 1} \Big (D f (x _ {k}) (x _ {k} - x ^ {*}) - \int_ {0} ^ {1} D f (x ^ {*} + t (x _ {k} - x ^ {*})) (x _ {k} - x ^ {*})   d t \Big) \\ = D f (x _ {k}) ^ {- 1} \int_ {0} ^ {1} \left[ D f (x _ {k}) - D f (x ^ {*} + t (x _ {k} - x ^ {*})) \right] \cdot (x _ {k} - x ^ {*})   d t. \end{array}}
+\]
+
+This implies
+
+\[
+\fitformula{\begin{array}{c} \| x _ {k + 1} - x ^ {*} \| \leq \| D f (x _ {k}) ^ {- 1} \| \cdot \| x _ {k} - x ^ {*} \| \\ \times \int_ {0} ^ {1} \| D f (x _ {k}) - D f (x ^ {*} + t (x _ {k} - x ^ {*})) \|   d t. \end{array}}
+\]
+
+If $\|Df(x)^{-1}\|\leq M$ on B, and $\delta$ defining $B=B_{\delta}(x^{*})$ is small enough that $\|Df(x_{k})-Df(x^{*}+t(x_{k}-x^{*}))\|<1/2M$, then $\|x_{k+1}-x^{*}\|<\|x_{k}-x^{*}\|/2$ and all Newton's iterates $\{x_{k}\}_{0}^{\infty}$ stay in B and converge to $x^{*}$ geometrically. Since
+
+\[
+\fitformula{\frac {\| x _ {k + 1} - x ^ {*} \|}{\| x _ {k} - x ^ {*} \|} \leq M \int_ {0} ^ {1} \| D f (x _ {k}) - D f (x ^ {*} + t (x _ {k} - x ^ {*})) \| d t,}\tag{14.33}
+\]
+
+and the integrand above will be as small as desired as $k \to \infty$, we see that (14.30) holds.
+
+If $Df$ is Lipschitz continuous, then (14.31) and (14.33) imply
+
+\[
+\fitformula{\begin{array}{l} \frac {\| x _ {k + 1} - x ^ {*} \|}{\| x _ {k} - x ^ {*} \|} \leq M \int_ {0} ^ {1} L \| x _ {k} - (x ^ {*} + t (x _ {k} - x ^ {*})) \|   d t \\ \qquad = M L \| x _ {k} - x ^ {*} \| \int_ {0} ^ {1} (1 - t)   d t \\ \qquad = \frac {M L}{2} \| x _ {k} - x ^ {*} \|; \end{array}}
+\]
+
+% Source PDF p. 391
+
+setting K = ML/2, we obtain
+
+\[
+\fitformula{\| x _ {k + 1} - x ^ {*} \| \leq K \| x _ {k} - x ^ {*} \| ^ {2}.}
+\]
+
+This proves the theorem.
+
+\ensuremath{\square}
+
+Here is a numerical example illustrating the quadratic convergence of the method for a function of two variables. Let us try to compute a solution to the system of equations
+
+\[
+\fitformula{\begin{array}{c} {3 x ^ {2} y + y ^ {2} = 1,} \\ {x ^ {4} + x y ^ {3} = 1.} \end{array}}
+\]
+
+We apply Newton's method to the function
+
+\[
+\fitformula{f (x, y) = \left(3 x ^ {2} y + y ^ {2} - 1, x ^ {4} + x y ^ {3} - 1\right):}
+\]
+
+\begin{center}\small\begin{tabular}{lll}\toprule
+k &  $(x_{k}, y_{k})$  &  $(x_{k} - x^{*}, y_{k} - x^{*})$  \\ \midrule0 & (.98, .32) & (-.01277, .0135) \\
+1 & (.99309, .3060802) & (.00031, -.00036) \\
+2 & (.9927801, .3064402) &  $(.18 \times 10^{-6}, -.21 \times 10^{-6})$  \\
+3 & (.9927799948, .306440465) &  $(10^{-10}, 10^{-10})$  \\
+4 & (.9927799949, .306440466) & (0, 0) \\ \bottomrule\end{tabular}\end{center}
+
+Let us point out the use of Newton's method in optimization. Let $f: U \to \mathbb{R}$ be a function with continuous second partial derivatives $\partial^2 f / \partial x_i \partial x_j$. A local minimizer (or a maximizer) $x^* \in U$ is a critical point, that is, $\nabla f(x^*) = 0$, which means that $x^*$ is a root of the map $F: U \to \mathbb{R}^n$,
+
+\[
+\fitformula{F (x) = \nabla f (x).}
+\]
+
+Newton's method applied to $F(x) = 0$ is given by
+
+\[
+\fitformula{x _ {k + 1} = x _ {k} - D F (x _ {k}) ^ {- 1} F (x _ {k}).}
+\]
+
+Since $F(x_{k}) = \nabla f(x_{k})$ and
+
+\[
+\fitformula{\begin{array}{c} D F (x) = \left[ \begin{array}{c} \nabla F _ {1} (x) ^ {T} \\ \vdots \\ \nabla F _ {n} (x) ^ {T} \end{array} \right] = \left[ \begin{array}{c c c} \frac {\partial}{\partial x _ {1}} (\frac {\partial f (x)}{\partial x _ {1}}) & \dots & \frac {\partial}{\partial x _ {n}} (\frac {\partial f (x)}{\partial x _ {1}}) \\ \vdots & \vdots & \vdots \\ \frac {\partial}{\partial x _ {1}} (\frac {\partial f (x)}{\partial x _ {n}}) & \dots & \frac {\partial}{\partial x _ {n}} (\frac {\partial f (x)}{\partial x _ {n}}) \end{array} \right] \\ = \left[ \begin{array}{c c c} \frac {\partial^ {2} f (x)}{\partial x _ {1} ^ {2}} & \dots & \frac {\partial^ {2} f (x)}{\partial x _ {n} \partial x _ {1}} \\ \vdots & \vdots & \vdots \\ \frac {\partial^ {2} f (x)}{\partial x _ {1} \partial x _ {n}} & \dots & \frac {\partial^ {2} f (x)}{\partial x _ {n} ^ {2}} \end{array} \right] = H f (x), \end{array}}
+\]
+
+Newton's method for finding a critical point of $f$ becomes
+
+% Source PDF p. 392
+
+\[
+\fitformula{x _ {k + 1} = x _ {k} - H F (x _ {k}) ^ {- 1} \nabla f (x _ {k}).}
+\]
+
+This Newton's method is also connected with Taylor's series:
+
+\[
+\fitformula{\begin{array}{l} f (x) \approx f (x _ {k}) + \nabla f (x _ {k}) (x - x _ {k}) + \frac {1}{2} (x - x _ {k}) ^ {T} H f (x _ {k}) (x - x _ {k}) \\ =: q (x), \end{array}}
+\]
+
+and the quadratic function $q(x)$ has the gradient
+
+\[
+\fitformula{\nabla q (x) = \nabla f (x _ {k}) + H f (x _ {k}) (x - x _ {k}),}
+\]
+
+and the critical point $\overline{x}$ satisfies $\nabla f(x_{k}) + Hf(x_{k})(\overline{x} - x_{k}) = 0$, that is,
+
+\[
+\fitformula{H f (x _ {k}) ^ {- 1} \nabla f (x _ {k}) + \overline {{x}} - x _ {k} = 0.}
+\]
+
+Therefore,
+
+\[
+\fitformula{\overline {{x}} = x _ {k} - H f (x _ {k}) ^ {- 1} \nabla f (x _ {k}) = x _ {k + 1},}
+\]
+
+that is, $x_{k+1}$ is the critical point of the second-order Taylor approximation
+
+\[
+\fitformula{f (x _ {k}) + \nabla f (x _ {k}) (x - x _ {k}) + \frac {1}{2} (x - x _ {k}) H f (x _ {k}) (x - x _ {k}).}
+\]

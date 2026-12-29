@@ -1,0 +1,141 @@
+% Source PDF p. 219
+
+In propositional logic we consider formulas which are built up from atoms, the so-called propositional variables, only using connectives. The propositional variables are interpreted by the truth-values T (for “true”) and F (for “false”) (cf. Section III.2).
+
+\par\medskip\noindent \textbf{4.1 Definition.} Let $A_{a}$ be the alphabet $\{\neg,\vee,),(\}\cup\{p_{0},p_{1},p_{2},\ldots\}$. We define the formulas of the language of propositional logic (the propositional formulas) to be the strings over $A_{a}$ which are obtained by means of the following rules:
+
+% Source PDF p. 220
+
+\[
+\logicdisplay{\frac {}{p _ {i}} \quad (i \in \mathbb {N}), \qquad \frac {\alpha}{\neg \alpha}, \qquad \frac {\alpha , \beta}{(\alpha \vee \beta)}.}
+\]
+
+Again, $(\alpha \land \beta)$, $(\alpha \rightarrow \beta)$, and $(\alpha \leftrightarrow \beta)$ are abbreviations for $\neg(\neg\alpha \lor \neg\beta)$, $(\neg\alpha \lor \beta)$, and $(\neg(\alpha \lor \beta) \lor \neg(\neg\alpha \lor \neg\beta))$, respectively. For propositional variables we often use the letters $p, q, r, \ldots$, for propositional formulas the letters $\alpha, \beta, \ldots$. By PF we denote the set of propositional formulas. For $\alpha \in PF$ let $\text{pvar}(\alpha)$ be the set of propositional variables occurring in $\alpha$,
+
+\[
+\logicdisplay{\operatorname{pvar} (\alpha) := \{p \mid p \text {   occurs   in   } \alpha \}.}
+\]
+
+Furthermore, for $n \geq 1$ we set
+
+\[
+\logicdisplay{P F _ {n} := \{\alpha \in P F \mid \operatorname{pvar} (\alpha) \subseteq \{p _ {0}, \dots , p _ {n - 1} \} \}.}
+\]
+
+A (propositional) assignment is a map $b \colon \{p_i \mid i \in \mathbb{N}\} \to \{T, F\}$. The other semantic notions are defined as in the first-order case:
+
+The truth-value $\alpha[b]$ of a propositional formula $\alpha$ under the assignment b is defined inductively by $^{3}$
+
+\[
+\logicdisplay{\begin{array}{r c l} p _ {i} [ b ] & := & b (p _ {i}) \\ \neg \alpha [ b ] & := & \dot {\neg} (\alpha [ b ]) \\ (\alpha \lor \beta) [ b ] & := & \dot {\vee} (\alpha [ b ], \beta [ b ]) \end{array}}
+\]
+
+(cf. Section III.2 for the definition of $\dot{\neg}$ and $\dot{\vee}$). If $\alpha[b]=T$ we say that b is a model of $\alpha$ or satisfies $\alpha$. The assignment b is a model of the set of formulas $\Delta\subseteq PF$ if b is a model of each formula in $\Delta$.
+
+Similar to the Coincidence Lemma III.4.6 of first-order logic, the truth-value $\alpha[b]$ depends only on the assignment of the propositional variables occurring in the formula $\alpha$:
+
+\par\medskip\noindent \textbf{4.2 Coincidence Lemma of Propositional Logic.} Let $\alpha$ be a propositional formula and let b and $b'$ be assignments with $b(p) = b'(p)$ for all $p \in \text{pvar}(\alpha)$. Then $\alpha[b] = \alpha[b']$.
+
+The easy proof is left to the reader.
+
+By this lemma, for $\alpha\in PF_{n+1}$ and $b_{0},\ldots,b_{n}\in\{T,F\}$ it makes sense to write
+
+\[
+\logicdisplay{\alpha [ b _ {0}, \ldots , b _ {n} ]}
+\]
+
+for the truth-value $\alpha[b]$ where b is any assignment for which $b(p_{i}) = b_{i}$ for $i \leq n$. If $\alpha[b_{0}, \ldots, b_{n}] = T$, we say that “b satisfies $\alpha$.”
+
+We define:
+
+\par\noindent\textendash\enspace $\alpha$ is a consequence of $\Delta$ (written: $\Delta \models \alpha$) : iff every model of $\Delta$ is a model of $\alpha$;
+
+\par\noindent\textendash\enspace $\alpha$ is valid (written: $\models \alpha$) :iff $\alpha$ holds under all assignments;
+
+\footnotetext[3]{Inductive proofs and definitions on propositional formulas can be justified as those for first-order logic in Section II.4.}
+
+% Source PDF p. 221
+
+\par\noindent\textendash\enspace $\Delta$ is satisfiable (written: Sat $\Delta$) :iff there is an assignment which is a model of $\Delta$;
+
+\par\noindent\textendash\enspace $\alpha$ is satisfiable (written: Sat $\alpha$) :iff Sat $\{\alpha\}$;
+
+\par\noindent\textendash\enspace $\alpha$ and $\beta$ are logically equivalent :iff $\models (\alpha \leftrightarrow \beta)$.
+
+Some essential aspects of logic programming can better be explained on the level of propositional logic; we will do so in the next section. The results obtained there have to be transferred to first-order language. Let us consider a technique for such a transfer. It is based on the intuitively evident fact that an equality-free formula such as $((Rxy \land Ryfx) \lor (\neg Rzz \land Rxy))$ has the “same models” as the propositional formula $((p_{0} \land p_{1}) \lor (\neg p_{2} \land p_{0}))$.
+
+Let $S$ be an at most countable symbol set containing at least one relation symbol. Then the set
+
+\[
+\logicdisplay{A ^ {S} := \left\{R t _ {1} \dots t _ {n} \mid R \in S n - \text { ary }, t _ {1}, \dots , t _ {n} \in T ^ {S} \right\}}
+\]
+
+of equality-free atomic S-formulas is countable. Furthermore let
+
+\[
+\logicdisplay{\pi_ {0} \colon A ^ {S} \to \{p _ {i} \mid i \in \mathbb {N} \}}
+\]
+
+be a bijection. We extend $\pi_{0}$ to a map $\pi$ which is defined on the set of S-formulas which are both equality-free and quantifier-free, by setting:
+
+\[
+\logicdisplay{\begin{array}{r c l} \pi (\varphi) & := & \pi_ {0} (\varphi) \text {   for   } \varphi \in A ^ {S} \\ \pi (\neg \varphi) & := & \neg \pi (\varphi) \\ \pi (\varphi \lor \psi) & := & (\pi (\varphi) \lor \pi (\psi)). \end{array}}
+\]
+
+Then the following holds:
+
+\par\medskip\noindent \textbf{4.3.} The map $\varphi\mapsto\pi(\varphi)$ is a bijection from the set of equality-free and quantifier-free S-formulas onto PF.
+
+\emph{Proof.} We define a map $\rho: PF \to L^{S}$ by
+
+\[
+\logicdisplay{\begin{array}{r c l} \rho (p) & := & \pi_ {0} ^ {- 1} (p) \\ \rho (\neg \alpha) & := & \neg \rho (\alpha) \\ \rho (\alpha \lor \beta) & := & (\rho (\alpha) \lor \rho (\beta)). \end{array}}
+\]
+
+By induction on $\varphi$ and $\alpha$, respectively, one can easily show:
+
+$\rho(\pi(\varphi)) = \varphi$ for equality-free and quantifier-free $\varphi$,
+
+\[
+\logicdisplay{\pi (\rho (\alpha)) = \alpha \text {   for   } \alpha \in P F.}
+\]
+
+Hence $\pi$ is a bijection and $\rho = \pi^{-1}$.
+
+\par\medskip\noindent \textbf{4.4 Lemma.} If $\Phi \cup \{\varphi, \psi\}$ is a set of equality-free and quantifier-free $S$-formulas, then the following holds:
+
+(a) Sat $\Phi$ iff Sat $\pi(\Phi)$.
+
+(b) $\Phi \models \varphi$ iff $\pi(\Phi) \models \pi(\varphi)$.
+
+(c) $\varphi$ and $\psi$ are logically equivalent iff $\pi(\varphi)$ and $\pi(\psi)$ are logically equivalent.
+
+% Source PDF p. 222
+
+\emph{Proof.} Since (b) follows immediately from (a) and (c) follows immediately from (b), we only have to show (a). For the implication from left to right let $\mathfrak{I}$ be an $S$-interpretation with $\mathfrak{I} \models \Phi$. We define a propositional assignment $b$ by
+
+\[
+\logicdisplay{b (p _ {i}) := \left\{ \begin{array}{l l} T & \text { if } \Im \models \rho (p _ {i}) \\ F & \text { otherwise } \end{array} \right.}
+\]
+
+for $i \in \mathbb{N}$. Using induction on propositional formulas one can easily show that for all $\alpha \in PF$
+
+\[
+\logicdisplay{\alpha [ b ] = T \quad \text { iff } \quad \mathfrak {I} \models \rho (\alpha).}
+\]
+
+Since $\mathfrak{I} \models \Phi$ the assignment $b$ is a model of $\pi(\Phi)$.
+
+For the other direction, let $\pi(\Phi)$ be satisfiable and $b$ be a model of $\pi(\Phi)$. It suffices to find an $S$-interpretation $\mathfrak{I}$ with
+
+\[
+\logicdisplay{\Im \models \varphi \quad \text { iff } \quad \pi (\varphi) [ b ] = T}\tag{*}
+\]
+
+for all $\varphi\in A^{S}$. Then a proof by induction shows that $\mathfrak{I}\models\Phi$. We define $\mathfrak{I}=(\mathfrak{A},\beta)$ by (cf. Lemma 3.2):
+
+\[
+\logicdisplay{\begin{array}{r c l} A & := & T ^ {S}; \\ f ^ {\mathfrak {A}} (t _ {1}, \ldots , t _ {n}) & := & f t _ {1} \ldots t _ {n} \text { for } n \text {-ary} f \in S \text { and } t _ {1}, \ldots , t _ {n} \in T ^ {S}; \\ c ^ {\mathfrak {A}} & := & c \text { for } c \in S; \\ \beta (x) & := & x; \\ P ^ {\mathfrak {A}} t _ {1} \ldots t _ {n} & : \text { iff } & \pi (P t _ {1} \ldots t _ {n}) [ b ] = T \text { for } n \text {-ary} P \in S \text { and } t _ {1}, \ldots , t _ {n} \in T ^ {S}. \end{array}}
+\]
+
+Then obviously (*) holds.

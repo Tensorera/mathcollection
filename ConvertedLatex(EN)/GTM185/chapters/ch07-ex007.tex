@@ -1,0 +1,77 @@
+% Source PDF p. 44
+
+\begin{exercise}
+\textbf{Exercise 5.} Verify that if x > y, then
+
+\[
+G = [ x ^ {2} + 2 x + 3 + y ^ {5} - y, y ^ {6} - y ^ {2} + 2 y ]
+\]
+
+is a lex Gröbner basis for the ideal that G generates in $R[x, y]$.
+
+\end{exercise}
+We want to find all real points $(x, y) \in \mathbf{V}(G)$. Begin with the equation
+
+\[
+y ^ {6} - y ^ {2} + 2 y = 0,
+\]
+
+which has exactly two real roots. One is y = 0, and the second is in the interval $[-2, -1]$ because the polynomial changes sign on that interval. Hence there must be a root there by the Intermediate Value Theorem from calculus. Using fsolve to find an approximate value, we find the nonzero root is
+
+\[
+- 1. 2 6 7 1 6 8 3 0 5\tag{1.4}
+\]
+
+to 10 decimal digits. Substituting this approximate value for y into G yields
+
+\[
+[ x ^ {2} + 2 x +. 9 9 9 9 9 9 9 9 5,. 7 * 1 0 ^ {- 8} ].
+\]
+
+% Source PDF p. 45
+
+Then use
+
+\[
+\text { fsolve } (x ^ {2} + 2 * x +. 9 9 9 9 9 9 9 9 5);
+\]
+
+to obtain
+
+\[
+- 1. 0 0 0 0 7 0 7 1 1, -. 9 9 9 9 2 9 2 8 9 3.
+\]
+
+Clearly these are both close to x = -1, but they are different. Taken uncritically, this would seem to indicate two distinct real values of x when y is given by (1.4).
+
+Now, suppose we used an approximate value for y with fewer decimal digits, say $y \doteq -1.2671683$. Substituting this value for y gives us the quadratic
+
+\[
+x ^ {2} + 2 x + 1. 0 0 0 0 0 0 0 5 4.
+\]
+
+This polynomial has no real roots at all. Indeed, using the complex option in fsolve, we obtain two complex values for x:
+
+\[
+- 1. -. 0 0 0 2 3 2 3 7 9 0 0 0 8 I, \quad - 1. +. 0 0 0 2 3 2 3 7 9 0 0 0 8 I.
+\]
+
+To see what is really happening, note that the nonzero real root of $y^{6} - y^{2} + 2y = 0$ satisfies $y^{5} - y + 2 = 0$. When the exact root is substituted into G, we get
+
+\[
+[ x ^ {2} + 2 x + 1, 0 ]
+\]
+
+and the resulting equation has a double root $x = -1$.
+
+The conclusion to be drawn from this example is that equations with double roots, such as the exact equation
+
+\[
+x ^ {2} + 2 x + 1 = 0
+\]
+
+we got above, are especially vulnerable to the errors introduced by numerical root-finding. It can be very difficult to tell the difference between a pair of real roots that are close, a real double root, and a pair of complex conjugate roots.
+
+From these examples, it should be clear that finding solutions of polynomial systems is a delicate task in general, especially if we ask for information about how many real solutions there are. For this reason, numerical methods, for all their undeniable usefulness, are not the whole story. And they should never be applied blindly. The more information we have about the structure of the set of solutions of a polynomial system, the better a chance we have to determine those solutions accurately. For this reason, in §2 and §3 we will go to the algebraic setting of the quotient ring $k[x_{1},\ldots,x_{n}]/I$ to obtain some additional tools for this problem. We will apply those tools in §4 and §5 to give better methods for finding solutions.
+
+For completeness, we conclude with a few additional words about the numerical methods for equation solving that we have used. First, if $\overline{z}$ is a multiple root of $p(z) = 0$, then the convergence of the Newton-Raphson sequence $z_{k}$ can be quite slow, and a large number of steps and high precision may be required to get really close to a root (though we give a method for avoiding this difficulty in Exercise 8). Second, there are some choices of $z_{0}$ where the sequence $z_{k}$ will fail to converge to a root of $p(z)$. See Exercise 9 below for some simple examples. Finally, the location of $\overline{z}$ in relation to $z_{0}$ can be somewhat unpredictable. There could be other roots lying closer to $z_{0}$. These last two problems are related to the fractal pictures associated to the Newton-Raphson method over C—see, for example, [PR]. We should also mention that there are multivariable versions of Newton-Raphson for systems of equations and other iterative methods that do not depend on elimination. These have been much studied in numerical analysis. For more details on these and other numerical root-finding methods, see [BuF] and [Act]. Also, we will discuss homotopy continuation methods in Chapter 7, §5 of this book.

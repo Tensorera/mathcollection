@@ -1,0 +1,44 @@
+% Source PDF p. 425
+
+\noindent\textbf{Lemma 8.118} Let $a, b \in \mathbb{Q}$ with $a \leq b$ and $f \in \mathbb{Q}[X]$, say $f = \sum_{i=0}^{m} a_i X^i$.
+
+% Source PDF p. 426
+
+\begingroup\small\singlespacing\parindent=0pt\relax
+\textbf{Specification:}  $R \leftarrow \text{ISOREC}(a, b, F, S)$\par
+Isolation of real zeroes on an interval\par
+\textbf{Given:}  $a, b \in Q$  with  $a \leq b$,  $F \in Q[X]$  squarefree, and a Sturm sequence S for F and  $[a, b]$\par
+\textbf{Find:} a set R of pairs of rational numbers from the interval  $[a, b]$  such that the intervals corresponding to the pairs in R can be elements of a set of isolating intervals for the zeroes of F, covering the zeroes lying in  $]a, b[$, except that two intervals  $[u_1, v_1]$  and  $[u_2, v_2]$  with  $(u_1, v_1)$  and  $(u_2, v_2)$  two different elements of R may still be overlapping by a single point\par
+Comment: The arguments F and S are understood to be called by reference. This means that any change that ISOREC makes to F and S affects the value of F and S in the procedure that is making the present call of ISOREC\par
+\textbf{begin}\par
+$R \leftarrow \emptyset$\par
+$v \leftarrow \text{VARSIGN}((f_0(a), \ldots, f_r(a))) - \text{VARSIGN}((f_0(b), \ldots, f_r(b)))$, where  $S = (f_0, \ldots, f_r)$\par
+\textbf{if} v = 0 then return(R) end\par
+\textbf{if} v = 1 then return(R $∪$ \{(a, b)\}) end\par
+$c \leftarrow (a + b)/2$\par
+\textbf{if}  $(X - c)|F$  then\par
+$F \leftarrow F/(X - c)$\par
+$R \leftarrow R \cup \{(c, c)\}$\par
+\textbf{if} F is constant then return(R) end\par
+$S \leftarrow \text{STURMSEQ}(F)$\par
+$F \leftarrow \text{the first entry of }S$\par
+\textbf{end}\par
+$R \leftarrow R \cup \text{ISOREC}(a, c, F, S) \cup \text{ISOREC}(c, b, F, S)$\par
+\textbf{end} ISOREC\par
+\endgroup
+
+If we set $M = \max \{|a|, |b|\}$, then
+
+\[
+\fitformula{| f (\alpha) | \leq \sum_ {i = 0} ^ {m} | a _ {i} | \cdot M ^ {i}}
+\]
+
+for all $\alpha \in [a,b]$.
+
+\noindent\textit{Proof} The statement of the lemma is immediate from the inequality
+
+\[
+\fitformula{\left| \sum_ {i = 0} ^ {m} a _ {i} \alpha^ {i} \right| \leq \sum_ {i = 0} ^ {m} | a _ {i} \alpha^ {i} | = \sum_ {i = 0} ^ {m} | a _ {i} | | \alpha | ^ {i} \leq \sum_ {i = 0} ^ {m} | a _ {i} | \cdot M ^ {i}}
+\]
+
+which holds for all $\alpha \in [a,b]$. $\square$

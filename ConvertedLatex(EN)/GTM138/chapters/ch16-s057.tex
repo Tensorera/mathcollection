@@ -1,0 +1,21 @@
+% Source PDF p. 416
+
+\subsection*{7.4.3 Algorithms for Elliptic Curves over $\mathbb{F}_p$}
+
+The only algorithms which we will need here are algorithms which count the number of points of an elliptic curve over $F_{p}$, or equivalently the numbers $a_{p}$ such that $|E(\mathbb{F}_{p})| = p + 1 - a_{p}$. We first describe the naïve algorithm which expresses $a_{p}$ as a sum of Legendre symbols, then give a much faster algorithm using Shanks's baby-step giant-step method and a trick of Mestre.
+
+Counting the number of points over $F_{2}$ or $F_{3}$ is trivial, so we assume that $p \geq 5$. In particular, we may simplify the Weierstraß equation, i.e. assume that $a_{1} = a_{2} = a_{3} = 0$, so the equation of the curve is of the form $y^{2} = x^{3} + ax + b$. The curve has one point at infinity (0 : 1 : 0), and then for every $x \in F_{p}$, there are $1 + \left(\frac{x^{3} + ax + b}{p}\right)$ values of y. Hence we have $N_{p} = p + 1 + \sum_{x \in F_{p}} \left(\frac{x^{3} + ax + b}{p}\right)$, thus giving the formula
+
+\[
+\fitformula{a _ {p} = - \sum_ {x \in \mathbb {F} _ {p}} \left(\frac {x ^ {3} + a x + b}{p}\right).}
+\]
+
+This formula gives a $O(p^{1 + o(1)})$ time algorithm for computing $a_{p}$, and this is reasonable when $p$ does not exceed 10000, say.
+
+However we can use Shanks's baby step-giant step method to obtain a much better algorithm. By Hasse's theorem, we know that $p + 1 - 2\sqrt{p} <$
+
+% Source PDF p. 417
+
+$N_{p} < p + 1 + 2\sqrt{p}$, hence we can apply Algorithm 5.4.1 with $C = p + 1 - 2\sqrt{p}$ and $B = p + 1 + 2\sqrt{p}$. This will give an algorithm which runs in time $(B - C)^{1/2 + o(1)} = p^{1/4 + o(1)}$, and so will be much faster for large p. Now the reader will recall that one problem with Shanks's method is that if our group is not cyclic, or if we do not start with a generator of the group, we need to do some extra work which is not so easy to implement. There is a nice trick due, I believe to Mestre, which tells us how to do this extra work in a very simple manner.
+
+If one considers all the curves over $F_{p}$ defined by $y^{2}=x^{3}+ad^{2}x+bd^{3}$ with $d\neq0$, then there are exactly two isomorphism classes of such curves: those for which $\left(\frac{d}{p}\right)=1$ are all isomorphic to the initial curve correspond to d=1, and those for which $\left(\frac{d}{p}\right)=-1$ are also all isomorphic, but to another curve. Call $E'$ one of these other curves. Then one has the following proposition.

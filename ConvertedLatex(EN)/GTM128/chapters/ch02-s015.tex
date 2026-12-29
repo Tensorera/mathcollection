@@ -1,0 +1,69 @@
+% Source PDF p. 19
+
+Theorem 2 (Cauchy). If G is real analytic on a neighborhood of $(0, u_{0}, \ldots, u_{m-1})$, then the Taylor series computed above converges on a neighborhood of t = 0 to a real analytic solution to the initial value problem (1), (2).
+
+A second approach to constructing a solution is to march forward in time in steps $\Delta t \equiv h$, and then take the limit $h \to 0$. More precisely, given $h > 0$, let
+
+\[
+t_{n} \equiv n h, \quad n = 0, 1, \dots .
+\]
+
+With h fixed we construct an approximation to $u(nh)$. At the same time, we construct approximations to the derivatives $u^{(v)}(nh)$ for $v = 1, 2, \ldots, m - 1$. The notation $U_{n}^{v}$ is used for the approximation to $u^{v}(nh)$. The values of $U_{n+1}^{v}$ are computed from the values of $U_{n}^{v}$ according to Euler's scheme:
+
+\[
+U_{n + 1}^{\nu} = U_{n}^{\nu} + h U_{n}^{\nu + 1}, \quad \nu \leq m - 2,
+\]
+
+\[
+\fitformula{U_{n + 1}^{m - 1} = U_{n}^{m - 1} + h G (t_{n}, U_{n}^{0}, \dots , U_{n}^{m - 1}).}
+\]
+
+The last expression comes from the approximation
+
+\[
+\fitformula{u^{(m)} (n h) = G \left(t_{n}, u^{0} (n h), \dots , u^{m - 1} (n h)\right) \cong G \left(t_{n}, U_{n}^{0}, \dots , U_{n}^{m - 1}\right).}
+\]
+
+Note that to continue this process one needs to know that $t_n, U_n^0, \ldots, U_n^{m-1}$ remains in the domain of definition of $G$. Thus, the $U$ may only be defined for a finite set of $n$. For $h = \Delta t$ fixed, let $g_h(t)$ be the piecewise linear function which is linear on each interval $[t_n, t_{n+1}]$, and is equal to $G(t_n, U_n^0, \ldots, U_n^{m-1})$ at time $t_n$. Then $g_h$ is an approximation to $u^m(t)$. Let $I: C([0, \infty[: \mathbb{R}) \to C^1([0, \infty[: \mathbb{R}) \text{ be the integration operator}$
+
+\[
+(I f) (t) \equiv \int_{0}^{t} f (s) d s.
+\]
+
+A reasonable approximation for $u$ is then
+
+\[
+\fitformula{u_{h} (t) \equiv \sum_{0}^{m - 1} \frac{u^{(v)} (0) t^{v}}{v !} + I^{m} (g_{h}).}
+\]
+
+One hopes or expects that, as h tends to zero, $\lim u_{h}(t)$ exists and gives a solution. Note that $u_{h}$ is defined on an h-dependent interval, so part of this expressed optimism is that the interval does not shrink to $\{0\}$ as h decreases. In fact, all goes well.
+
+Existence Theorem 3 (Peano). If $G \in C(\Omega)$, then there exists $T > 0$ and a sequence $h_n \to 0$ such that, as $n \to \infty$, $u_{h_n}(t)$ converges in $C^m([0, T] : \mathbb{R})$ to a solution of the initial value problem (1), (2).
+
+To guarantee uniqueness of solutions, G must be more regular. Lipshitz continuity as a function of its arguments is sufficient.
+
+Uniqueness Theorem 4 (Picard). Suppose $\Omega$ is an open neighborhood of $(0, \allowbreak u_0, \ldots, u_{m-1})$ in $\mathbb{R}^{m+1}$ and $G \in C^1(\Omega)$. If $u$ and $v \in C^m([0, T] : \mathbb{R})$ are solutions of the initial value problem (1), (2), then $u = v$ provided that $(t, u, u^{(1)}, \ldots, u^{(m-1)})$ and $(t, v, v^{(1)}, \ldots, v^{(m-1)})$ lie in $\Omega$ for $0 \leq t \leq T$.
+
+% Source PDF p. 20
+
+Picard proved both existence and uniqueness in this setting by recasting the initial value problem in the form of a fixed point equation, Mu = u, where M is the operator
+
+\[
+\fitformula{M v (t) \equiv \sum_{0}^{m - 1} \frac{u^{\nu} (0) t^{\nu}}{v !} + I^{m} (G (t, v (t), \dots , v^{m - 1} (t))).}
+\]
+
+Picard's proof marked a watershed in the theory of differential equations as it established existence and uniqueness in cases where no reasonable formula for a solution exists. His argument is a model for all later results. Existence is proved by demonstrating the convergence of a sequence of approximate solutions, called "Picard iterates". These are defined by $u_{n+1} \equiv Mu_n$. This idea, called fixed point iteration, is an effective numerical method, though for this initial value problem there are much better techniques. Picard's proof is now the industry standard and can be found in many texts on ordinary differential equations as well as in Picard's elegant Traité d'Analyse [P].
+
+Euler's method relies on a finite difference replacement of the differential equation based on
+
+\[
+\fitformula{\frac{u^{m - 1} (t_{n + 1}) - u^{m - 1} (t_{n})}{h} \cong u^{m} (t_{n}) \cong G (t_{n}, u (t_{n}), \dots , u^{m - 1} (t_{n})),}
+\]
+
+\[
+\fitformula{\frac{u^{j} (t_{n + 1}) - u^{j} (t_{n})}{h} \cong u^{j + 1} (t_{n}), \quad j = 0, 1, \dots , m - 2.}
+\]
+
+Experience from §1.1 should have left you wary of such algorithms, but in this circumstance, it converges to a solution (see Problem 2).
+
+When $G \in C^{1}$, the error in Euler's method is $O(h)$ in $C^{m}$ norm. Proofs can be found in texts on numerical analysis which address the approximate solution of ordinary differential equations. The best approximate methods are refinements of Euler's method. One can also find in such texts a discussion of fixed point iteration, as a method for solving linear and nonlinear equations.

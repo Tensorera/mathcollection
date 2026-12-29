@@ -1,0 +1,35 @@
+% Source PDF p. 346
+
+Column generation is a general technique to solve linear programming problems with a very large number of variables, which is typically the case for the Dantzig–Wolfe relaxation of an integer program. At each iteration, the method keeps a manageable subset of the variables, solves the linear programming problem restricted to these variables, and either concludes that the optimal solution of the restricted problem corresponds to an optimal solution of the whole problem, or finds one or more “candidate variables” to improve the current solution.
+
+We describe the method in the context of the Dantzig–Wolfe relaxation (8.13). The extension to relaxations (8.17) and (8.18) for problems with a block diagonal structure is straightforward. Suppose we have determined subsets $K' \subseteq K$, $H' \subseteq H$ such that the problem
+
+\[
+\begin{array}{r l r l} \max & \sum_ {k \in K ^ {\prime}} (c v ^ {k}) \lambda_ {k} & + \sum_ {h \in H ^ {\prime}} (c r ^ {h}) \mu_ {h} \\ & \sum_ {k \in K ^ {\prime}} (A _ {1} v ^ {k}) \lambda_ {k} & + \sum_ {h \in H ^ {\prime}} (A _ {1} r ^ {h}) \mu_ {h} & \leq b ^ {1} \\ & \sum_ {k \in K ^ {\prime}} \lambda_ {k} & & = 1 \\ & \lambda \in \mathbb {R} _ {+} ^ {K ^ {\prime}}, & \mu \in \mathbb {R} _ {+} ^ {H ^ {\prime}} \end{array}\tag{8.20}
+\]
+
+is feasible. Problem (8.20) is referred to as the master problem. If (8.20) is unbounded, then the Dantzig–Wolfe relaxation (8.13) is also unbounded. Otherwise, let $(\bar{\lambda},\bar{\mu})$ be an optimal solution of (8.20), and let $(\bar{\pi},\bar{\sigma})\in\mathbb{R}^{m}\times\mathbb{R}$ be an optimal solution to its dual, which is
+
+% Source PDF p. 347
+
+\[
+\begin{array}{r c l c l} \min & \pi b ^ {1} & + \sigma \\ & \pi (A _ {1} v ^ {k}) & + \sigma & \geq & c v ^ {k} \quad k \in K ^ {\prime} \\ & \pi (A _ {1} r ^ {h}) & & \geq & c r ^ {h} \quad h \in H ^ {\prime} \\ & \pi \geq 0. \end{array}\tag{8.21}
+\]
+
+\par\noindent\textbullet\enspace Observe that the reduced cost of variable $\lambda_{k}$, $k \in K$, is equal to $\bar{c}_{k} = cv^{k} - \bar{\pi}(A_{1}v^{k}) - \bar{\sigma}$, while the reduced cost of variable $\mu_{h}$, $h \in H$, is $\bar{c}_{h} = cr^{h} - \bar{\pi}(A_{1}r^{h})$.
+
+\par\noindent\textbullet\enspace If $\bar{c}_k \leq 0$ for all $k \in K$ and $\bar{c}_h \leq 0$ for all $h \in H$, then $(\bar{\lambda}, \bar{\mu})$ is an optimal solution to the Dantzig-Wolfe relaxation (8.13), where the values of the variables $\lambda_k$, $k \in K \setminus K'$, and $\mu_h$, $h \in H \setminus H'$, are set to 0. Otherwise, we include one or more variables with positive reduced cost in the restricted problem (8.20).
+
+\par\noindent\textbullet\enspace A variable with positive reduced cost, if any exists, can be computed as follows. Solve the integer program, known as the pricing problem,
+
+\[
+\zeta := - \bar {\sigma} + \max _ {x \in Q} (c - \bar {\pi} A _ {1}) x\tag{8.22}
+\]
+
+\par\noindent\textbullet\enspace Problem (8.22) is unbounded if and only if there exists an extreme ray $r^h$ of $\text{conv}(Q)$ such that $(c - \bar{\pi} A_1)r^h > 0$, that is, if variable $\mu_h$ has a positive reduced cost. Note that, by Meyer's theorem (Theorem 4.30), the recession cone of $\text{conv}(Q)$ is $\{y \in \mathbb{R}_+^n : A_2y \leq 0\}$, thus such an extreme ray can be computed by linear programming.
+
+\par\noindent\textbullet\enspace If (8.22) is bounded and $\zeta > 0$, then there exists a vertex $v^k$ of $\mathrm{conv}(Q)$ such that $cv^k - \bar{\pi}(A_1 v^k) - \bar{\sigma} > 0$, that is, variable $\lambda_k$ has a positive reduced cost. Here we assume that the constraints $A_2 x \leq b^2$ were chosen so that (8.22) can be solved efficiently.
+
+\par\noindent\textbullet\enspace Finally, if (8.22) is bounded and $\zeta \leq 0$, then there is no variable of positive reduced cost.
+
+Note that the pricing problem $(8.22)$ has the same form as the Lagrangian subproblem $(8.2)$.

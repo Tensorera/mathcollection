@@ -1,0 +1,139 @@
+% Source PDF p. 408
+
+\noindent\textbf{Theorem 8.1.} Let $E$ be an elliptic curve given by a Weierstrass equation
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle E: y ^ {2} + a _ {1} x y + a _ {3} y = x ^ {3} + a _ {2} x ^ {2} + a _ {4} x + a _ {6},$}
+\]
+
+and let $P = (x_{P}, y_{P})$ and $Q = (x_{Q}, y_{Q})$ be nonzero points on E.
+
+% Source PDF p. 409
+
+(1) Set $T = P$ and $f = 1$
+
+(2) Loop i = t - 1 down to 0
+
+(3) Set $f = f^{2} \cdot h_{T,T}$
+
+(4) Set $T = 2T$
+
+(5) If $\epsilon_{i} = 1$
+
+(6) Set $f = f \cdot h_{T,P}$
+
+(7) Set $T = T + P$
+
+(8) End If
+
+(9) End i Loop
+
+(10) Return the value f
+
+\noindent\textbf{Figure 11.6:} Miller's algorithm.
+
+(a) Let $\lambda$ be the slope of the line connecting $P$ and $Q$, or the slope of the tangent line to $E$ at $P$ if $P = Q$. (If the line is vertical, set $\lambda = \infty$.) Define a function $h_{P,Q}$ on $E$ as follows:
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle h _ {P, Q} = \left\{ \begin{array}{l l} \frac {y - y _ {P} - \lambda (x - x _ {P})}{x + x _ {P} + x _ {Q} - \lambda^ {2} - a _ {1} \lambda + a _ {2}} & \text {if} \lambda \neq \infty , \\ x - x _ {P} & \text {if} \lambda = \infty , \\ 1 & \text {if} P = O \text {or} Q = O. \end{array} \right.$}
+\]
+
+Then
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \operatorname{div} (h _ {P, Q}) = (P) + (Q) - (P + Q) - (O).$}
+\]
+
+(b) Miller's algorithm. Let $N \geq 1$ and write the binary expansion of $N$ as
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle N = \epsilon_ {0} + \epsilon_ {1} \cdot 2 + \epsilon_ {2} \cdot 2 ^ {2} + \dots + \epsilon_ {t} \cdot 2 ^ {t} \quad w i t h \epsilon_ {i} \in \{0, 1 \} a n d \epsilon_ {t} \neq 0.$}
+\]
+
+The algorithm described in Figure 11.6 returns a function $f_{P}$ whose divisor satisfies
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \operatorname{div} \left(f _ {P}\right) = N (P) - ([ N ] P) - (N - 1) (O),$}
+\]
+
+where the functions $h_{T,T}$ and $h_{T,P}$ used by the algorithm are as defined in (a). In particular, if $P \in E[N]$, then $\text{div}(f_P) = N(P) - N(O)$.
+
+PROOF. (a) Suppose first that $\lambda \neq \infty$, and let $y = \lambda x + \nu$ be the line through $P$ and $Q$, or the tangent line at $P$ if $P = Q$. This line intersects $E$ at the three points $P, Q$, and $-P - Q$, so
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \operatorname{div} (y - \lambda x - \nu) = (P) + (Q) + (- P - Q) - 3 (O).$}
+\]
+
+Vertical lines intersect E at points and their negatives, so
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \operatorname{div} (x - x _ {P + Q}) = (P + Q) + (- P - Q) - 2 (O).$}
+\]
+
+% Source PDF p. 410
+
+It follows that
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle h _ {P, Q} = \frac {y - \lambda x - \nu}{x - x _ {P + Q}}$}
+\]
+
+has the divisor stated in (a). Finally, the addition formula (III.2.3d) tells us that $x_{P + Q} = \lambda^2 + a_1\lambda - a_2 - x_P - x_Q$, and we can eliminate $\nu$ from the numerator of $h_{P,Q}$ using $y_P = \lambda x_P + \nu$.
+
+If $\lambda = \infty$, then $P + Q = O$, so we need $h_{P,Q}$ to have divisor $(P) + (-P) - 2(O)$. The function $x - x_P$ has this divisor.
+
+(b) This is a standard double-and-add algorithm, similar to (XI.1.1). The key to analyzing the algorithm comes from (a), which tells us that the functions $h_{T,T}$ and $h_{T,P}$ used in steps (3) and (6) have divisors
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \begin{array}{l} \operatorname{div} (h _ {T, T}) = 2 (T) - (2 T) - (O), \\ \operatorname{div} (h _ {T, P}) = (T) + (P) - (T + P) - (O). \end{array}$}
+\]
+
+We consider the effect of executing the i loop, steps (2)–(9), for a given value of i. At the start of the loop the variables T and f have initial values $T_{i}^{start}$ and $f_{i}^{start}$, and at the end of (one execution of) the loop they have final values $T_{i}^{end}$ and $f_{i}^{end}$. We start with T. During the loop, the value of T is doubled and then, if $\epsilon_{i}=1$, the value is incremented by P. This gives the relation
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle T _ {i} ^ {\mathrm{end}} = 2 T _ {i} ^ {\mathrm{start}} + \epsilon_ {i} P.$}
+\]
+
+Similarly, the value of f is squared, multiplied by $h_{T,T}$, and then, if $\epsilon_{i}=1$, it is multiplied by $h_{2T,P}$. (Note that the value of T has been doubled in step (4) before it is used in step (6).) This yields
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle f _ {i} ^ {\text { end }} = (f _ {i} ^ {\text { start }}) ^ {2} \cdot h _ {T _ {i} ^ {\text { start }}, T _ {i} ^ {\text { start }}} \cdot h _ {2 T _ {i} ^ {\text { start }}, P} ^ {\epsilon_ {i}}.$}
+\]
+
+Hence the divisors of $f_{i}^{\mathrm{start}}$ and $f_{i}^{\mathrm{end}}$ are related by
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \begin{array}{l} \operatorname{div} (f _ {i} ^ {\text { end }}) = 2 \operatorname{div} (f _ {i} ^ {\text { start }}) + \operatorname{div} (h _ {T _ {i} ^ {\text { start }}, T _ {i} ^ {\text { start }}}) + \epsilon_ {i} \operatorname{div} (h _ {2 T _ {i} ^ {\text { start }}, P}) \\ \qquad = 2 \operatorname{div} (f _ {i} ^ {\text { start }}) + \big (2 (T _ {i} ^ {\text { start }}) - (2 T _ {i} ^ {\text { start }}) - (O) \big) \\ \qquad \qquad + \epsilon_ {i} \big ((2 T _ {i} ^ {\text { start }}) + (P) - (2 T _ {i} ^ {\text { start }} + P) - (O) \big) \\ \qquad = 2 \operatorname{div} (f _ {i} ^ {\text { start }}) + 2 (T _ {i} ^ {\text { start }}) - (2 T _ {i} ^ {\text { start }} + \epsilon_ {i} P) + \epsilon_ {i} (P) - (1 + \epsilon_ {i}) (O) \\ \qquad \qquad \qquad \qquad \qquad \qquad \qquad \qquad \qquad \qquad \qquad \qquad \text { since   } \epsilon_ {i} \in \{0, 1 \}, \\ \qquad = 2 \operatorname{div} (f _ {i} ^ {\text { start }}) + 2 (T _ {i} ^ {\text { start }}) - (T _ {i} ^ {\text { end }}) + \epsilon_ {i} (P) - (1 + \epsilon_ {i}) (O). \end{array}$}
+\]
+
+Of course, the final values of T and f after a given iteration of the i loop are the initial values for the next iteration, i.e., $T_{i}^{end} = T_{i-1}^{start}$ and $f_{i}^{end} = f_{i-1}^{start}$. (Note that the i loop decrements from t - 1 to 0.) This allows us to rewrite the recurrences for T and f as
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \begin{array}{c} T _ {i - 1} ^ {\text {start}} - 2 T _ {i} ^ {\text {start}} = \epsilon_ {i} P, \\ \operatorname{div} (f _ {i - 1} ^ {\text {start}}) - 2 \operatorname{div} (f _ {i} ^ {\text {start}}) = 2 (T _ {i} ^ {\text {start}}) - (T _ {i - 1} ^ {\text {start}}) + \epsilon_ {i} (P) - (1 + \epsilon_ {i}) (O). \end{array}$}
+\]
+
+% Source PDF p. 411
+
+These formulas are designed to telescope when they are summed. For example, when the algorithm terminates, the final value of $T$ is
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \begin{array}{l l} T _ {0} ^ {\text { end }} = \epsilon_ {0} P + 2 T _ {0} ^ {\text { start }} \\ = \epsilon_ {0} P + \left[ \sum_ {i = 1} ^ {t - 1} 2 ^ {i} (T _ {i - 1} ^ {\text { start }} - 2 T _ {i} ^ {\text { start }}) \right] + 2 ^ {t} T _ {t - 1} ^ {\text { start }} \\ = \epsilon_ {0} P + \sum_ {i = 1} ^ {t - 1} 2 ^ {i} \epsilon_ {i} P + 2 ^ {t} T _ {t - 1} ^ {\text { start }} & \text { using   the   recurrence   for } T _ {i} ^ {\text { start }}, \\ = \sum_ {i = 0} ^ {t} 2 ^ {i} \epsilon_ {i} P & \text { since } T _ {t - 1} ^ {\text { start }} = P \text { and } \epsilon_ {t} = 1, \\ = N P. & \text { since } N = \sum \epsilon_ {i} 2 ^ {i}. \end{array}$}
+\]
+
+Finally, we compute the divisor of the function $f$ returned by Miller's algorithm:
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \begin{array}{l} \operatorname{div} (f _ {0} ^ {\text { end }}) \\ = 2 \operatorname{div} (f _ {0} ^ {\text { start }}) + 2 (T _ {0} ^ {\text { start }}) - (T _ {0} ^ {\text { end }}) + \epsilon_ {0} (P) - (1 + \epsilon_ {0}) (O) \\ = \left[ \sum_ {i = 1} ^ {t - 1} 2 ^ {i} \big (\operatorname{div} (f _ {i - 1} ^ {\text { start }}) - 2 \operatorname{div} (f _ {i} ^ {\text { start }}) \big) \right] + 2 (T _ {0} ^ {\text { start }}) - (N P) + \epsilon_ {0} (P) - (1 + \epsilon_ {0}) (O) \\ \qquad \qquad \qquad \qquad \qquad \qquad \qquad \qquad \text { since } f _ {t - 1} ^ {\text { start }} = 1 \text { and } T _ {0} ^ {\text { end }} = N P, \\ = \left[ \sum_ {i = 1} ^ {t - 1} 2 ^ {i} \big (2 (T _ {i} ^ {\text { start }}) - (T _ {i - 1} ^ {\text { start }}) + \epsilon_ {i} (P) - (1 + \epsilon_ {i}) (O) \big) \right] + 2 (T _ {0} ^ {\text { start }}) \\ \qquad \qquad \qquad - (N P) + \epsilon_ {0} (P) - (1 + \epsilon_ {0}) (O) \\ = 2 ^ {t} (T _ {t - 1} ^ {\text { start }}) + \sum_ {i = 0} ^ {t - 1} 2 ^ {i} \epsilon_ {i} (P) - \sum_ {i = 0} ^ {t - 1} 2 ^ {i} (1 + \epsilon_ {i}) (O) - (N P) \\ = N (P) - (N - 1) (O) - (N P) \qquad \text { since } T _ {t - 1} ^ {\text { start }} = P,   \epsilon_ {t} = 1,   \text { and }   N = \sum \epsilon_ {i} 2 ^ {i}. \end{array}$}
+\]
+
+This completes the proof that the function returned by Miller's algorithm has the stated divisor.
+
+\noindent\textbf{Remark 8.2.} Let $P \in E[N](K)$. Miller's algorithm (XI.8.1b) tells us how to compute a function $f_P \in K(E)$ with divisor $N(P) - N(O)$. Further, if $R \in E$ is any point, we can use Miller's algorithm to directly evaluate $f_P(R)$ by evaluating the functions $h_{T,T}(R)$ and $h_{T,P}(R)$ in steps (3) and (6). This allows us to compute the Weil pairing $e_N(P,Q)$ via the alternative definition of $e_N(P,Q)$ from Exercise 3.16. We choose any point $S \in E$ not in the subgroup generated by $P$ and $Q$, and then
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle e _ {N} (P, Q) = \frac {f _ {P} (Q + S)}{f _ {P} (S)} \Bigg / \frac {f _ {Q} (P - S)}{f _ {Q} (- S)}.$}
+\]
+
+% Source PDF p. 412
+
+The right-hand side of this formula can be computed using four applications of Miller's algorithm (XI.8.1b). For added efficiency, the two values $f_{P}(Q + S)$ and $f_{P}(S)$ of $f_{P}$ may be computed simultaneously, and similarly for $f_{Q}(P - S)$ and $f_{Q}(-S)$.

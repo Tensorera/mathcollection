@@ -1,0 +1,55 @@
+% Source PDF p. 397
+
+\textbf{Theorem 9.63} (Consistency) Suppose the CFL condition $\lambda \leq c^{-1}$ holds, and let $u \in C^{4,4}([0,T] \times [0,1])$ be the unique solution of (9.75) and $U$ the solution of (9.76) with (9.77) and $U_i^0 := u_0(x_i)$. Then $\| \tau^k \|_{h,\infty} \leq \frac{c^2}{12} h^2 |u|_{C^4}$.
+
+Proof By assumption,
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\begin{array}{r l} & {\tau_ {i} ^ {k} = (\ddot {u} (t ^ {k}, x _ {i}) - c ^ {2} u _ {x x} (t ^ {k}, x _ {i})) - (D _ {\Delta t} ^ {2} u _ {i} ^ {k} - c ^ {2} D _ {h} ^ {2} u _ {i} ^ {k})} \\ & {\quad = (\ddot {u} (t ^ {k}, x _ {i}) - D _ {\Delta t} ^ {2} u _ {i} ^ {k}) - c ^ {2} (u _ {x x} (t ^ {k}, x _ {i}) - D _ {h} ^ {2} u _ {i} ^ {k})} \\ & {\quad = \frac {(\Delta t) ^ {2}}{1 2} u _ {t t t t} (\sigma^ {k}, x _ {i}) - c ^ {2} \frac {h ^ {2}}{1 2} u _ {x x x x} (t ^ {k}, \xi_ {i})} \end{array}
+$}
+\]
+
+for some points $\sigma^k\in (t^{k - 1},t^{k + 1})$ and $\xi_{i}\in (x_{i - 1},x_{i + 1})$ (cf. the proof of Theorem 9.49). Since $u_{tttt} = c^2 u_{xxtt} = c^4 u_{xxxx}$, we also have that
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\begin{array}{l} | \tau_ {i} ^ {k} | \leq \frac {c ^ {2}}{1 2} | c ^ {2} (\Delta t) ^ {2} - h ^ {2} | \max _ {(t, x) \in (t ^ {k - 1}, t ^ {k + 1}) \times (x _ {i - 1}, x _ {i + 1})} | u _ {x x x x} (t, x) | \\ \leq \frac {c ^ {2}}{1 2} | 1 - c \lambda | h ^ {2} | u | _ {C ^ {4}}. \end{array}
+$}
+\]
+
+The claim now follows immediately, since $1 - c\lambda \leq 1$ if $\lambda \leq c^{-1}$.
+
+Note that $\tau_{i}^{k}=0$ in the case $\lambda=c^{-1}$, meaning that the method is exact in this case. The name “leapfrog method” is derived from the image depicted in Figure 9.19 (left). In the literature the name is also used to describe central difference methods in space and time for first order problems. In this case, the central point $(t^{k},x_{i})$ would be missing from Figure 9.19 (left).
+
+\par\noindent\begin{adjustbox}{max width=.94\linewidth,max height=.58\textheight,center}\includegraphics{images/ece9059fcdf41db56e0ba8eabe90a462243d644b4b1eb525358a3d25b6edce81.jpg}\end{adjustbox}\par\nopagebreak
+
+\par\noindent\begin{adjustbox}{max width=.94\linewidth,max height=.58\textheight,center}\includegraphics{images/7d7e3bea214813e0d89443bb6102dc5677811e266833f8d94bc884dd7945d519.jpg}\end{adjustbox}\par\nopagebreak
+
+{\small\noindent Fig. 9.19 Left: an explanation for the name “leapfrog” method. The value at $(t^{k+1}, x_{i})$ is determined from the other four. Right: difference stencil for the implicit method with $\theta = 1/2$.\par}
+
+We shall now prove that the leapfrog method converges; for this we will impose a number of assumptions on the data. To simplify the presentation we will use the same notation as in Section 9.1.1. Setting $U^{k} := (U_{i}^{k})_{i=1,\ldots,M-1}$, we denote the difference operator in the space variable by (see Definition 9.3)
+
+% Source PDF p. 398
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+c ^ {2} (L _ {h} U ^ {k}) _ {i} = - \left(\frac {c}{h}\right) ^ {2} (U _ {i - 1} ^ {k} - 2 U _ {i} ^ {k} + U _ {i + 1} ^ {k}), \qquad i = 1, \ldots , M - 1.
+$}
+\]
+
+Then (9.76) reads $(\Delta t)^{-2}(U^{k}-2U^{k-1}+U^{k-2})+c^{2}L_{h}U^{k-1}=f^{k}$, where $f^{k} := (f_{i}^{k})_{i=1,\ldots,M-1}$. Setting $U^{\Delta t} := (U^{k})_{k=0,\ldots,N}$, the leapfrog method (9.76) reads
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+(\mathcal {L} ^ {\Delta t} \mathcal {U} ^ {\Delta t}) _ {k} := U ^ {k} - (2 I - (\Delta t) ^ {2} L _ {h}) U ^ {k - 1} + U ^ {k - 2} = (\Delta t) ^ {2} f ^ {k}.
+$}\tag{9.79}
+\]
+
+Recall from Lemma 9.6 that $L_{h}$ is bounded, symmetric and positive definite with respect to the discrete inner product $(\cdot,\cdot)_{h}$ of Definition 9.5. We will perform the stability analysis with respect to the (discrete) $L_{2}$ -norm in time, i.e.,
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\| \mathcal {U} ^ {\Delta t} \| _ {L _ {2}} ^ {2} := \sum_ {k = 0} ^ {N} \| U ^ {k} \| _ {h} ^ {2}.
+$}
+\]

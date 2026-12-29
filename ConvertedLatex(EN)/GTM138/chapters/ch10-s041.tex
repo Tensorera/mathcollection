@@ -1,0 +1,21 @@
+% Source PDF p. 192
+
+\subsection*{4.5.1 The Subfield Problem Using the LLL Algorithm}
+
+Let $\beta$ be an arbitrary, but fixed root of the polynomial $B$ in $\mathbb{C}$. If $K$ is conjugate to a subfield of $L$, then some root $\alpha_{i}$ of $A$ is of the form $P(\beta)$ for some $P \in \mathbb{Q}[X]$ of degree less than $n$. In other words, the complex numbers $1, \beta, \ldots, \beta^{n-1}, \alpha_{i}$ are $\mathbb{Z}$-linearly dependent. To check this, use the LLL algorithm or one of its variations, as described in Section 2.7.2 on each root of $A$ (or on the root we are specifically interested in as the case may be). Then two things may happen. Either the algorithm gives a linear combination which is not very small in appearance, or it seems to find something reasonable. The reader will notice that in none of these cases have we proved anything. If, however, we are in the situation where LLL apparently found a nice relation, this can now be proved: assume the relation gives $\alpha_{i} = P(\beta)$ for some polynomial $P$ with rational coefficients. (Note that the coefficient of $\alpha_{i}$ in the linear combination which has been found must be non-zero, otherwise this would mean that the minimal polynomial of $\beta$ is not irreducible.) To test whether this relation is true, it is now necessary simply to check that
+
+\[
+\fitformula{A \circ P \equiv 0 {\pmod {B}},}
+\]
+
+% Source PDF p. 193
+
+where A and B are the minimal polynomials of $\alpha$ and $\beta$ respectively. Indeed, if this is true, this means that $P(\beta)$ is a root of A, i.e. a conjugate of $\alpha_{i}$, hence is $\alpha_{i}$ itself since LLL told us that it was numerically very close to $\alpha_{i}$.
+
+To compute $C = A \circ P \pmod{B}$, we use a form of Horner's rule for evaluating polynomials: if $A(X) = \sum_{i=0}^{m} a_i X^i$, then we set $C \leftarrow a_m$, and for $i = m-1, m-2, \ldots, 0$ we compute $C \leftarrow (a_i + P(X)C \bmod{B})$.
+
+In the implausible case where one finds that $A \circ P \not\equiv 0 \pmod{B}$, then we must again test for linear dependence with higher precision used for $\alpha_{i}$ and $\beta$.
+
+\par\medskip\noindent\textbf{Remark.} There is a better way to test whether each conjugate $\alpha_{i}$ is or is not a Q-linear combination of 1, $\beta$, $\ldots$, $\beta^{n-1}$ than to apply LLL to each $\alpha_{i}$, each time LLL reducing an $(n+2)\times(n+1)$ matrix (or equivalently a quadratic form in $n+1$ variables). Indeed, keeping with the notations of Remark (2) at the end of Section 2.7.2, the first n columns of that matrix, which correspond to the powers of $\beta$, will always be the same. Only the last column depends on $\alpha_{i}$. But in LLL reduction, almost all the work is spent LLL reducing the first n columns, the $n+1$-st is done last. Hence, we should first LLL reduce the $(n+2)\times n$ matrix corresponding to the powers of $\beta$. Then, for each $\alpha_{i}$ to be tested, we can now start from the already reduced basis and just add an extra column vector, and since the first n vectors are already LLL reduced, the amount of work which remains to be done to account for the last column will be very small compared to a full LLL reduction. We leave the details to the reader.
+
+If LLL tells us that apparently there is no linear relation, then we suspect that $\alpha\notin\mathbb{Q}(\beta)$. To prove it, the best way is probably to apply one of the two other methods which we are going to explain.

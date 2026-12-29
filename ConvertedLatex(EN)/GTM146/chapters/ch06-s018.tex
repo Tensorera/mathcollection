@@ -1,0 +1,60 @@
+% Source PDF p. 106
+
+\begin{exercise}
+\textbf{(6.9)} Construct a total computable function $v : \mathbf{N} \to  \mathbf{N}$ such that for each $k \in  \mathbf{N}$ there are infinitely many values of n with $v(n) = k$. Given a total computable function $t : \mathbf{N} \to  \mathbf{N}$, define a total function $f : \mathbf{N} \to  \mathbf{N}$ as follows:
+
+\[
+\begin{array}{r c l l}
+f (n) & = & \varphi_{v (n)} (n) + 1 & \text{ if } \gamma_{v (n)} (n) \leq t (n), \\
+& = & 0 & \text{ otherwise }.
+\end{array}
+\]
+
+Prove that $f$ is computable and that $\gamma_{v(n)}(n) > t(n)$ whenever $v(n) \in \mathbf{IND}(f)$.
+\end{exercise}
+
+The next result is a strengthening of the preceding exercise.
+
+\noindent\textbf{(6.10) Theorem.} Let $t: \mathbf{N} \to \mathbf{N}$ be a total computable function. Then there exists a total computable function $f: \mathbf{N} \to \{0,1\}$ such that for each $i \in \mathbf{IND}(f)$, $\gamma_i(n) > t(n)$ almost everywhere.
+
+\textit{Proof.} For each pair j, n of natural numbers and each partial function $\varphi : \mathbf{N} \to  \mathbf{N}$ define the property P as follows:
+
+\[
+\begin{array}{r c l}
+P (j, n, \varphi) & \Leftrightarrow & \gamma_{j} (n) \leq t (n) \text{ and there is no } k <   n \text{ such that } \\
+& & \gamma_{j} (k) \leq t (k) \text{ and } \varphi_{j} (k) \neq \varphi (k).
+\end{array}
+\]
+
+% Source PDF p. 107
+
+Note that $P(j,n,\varphi_{j})$ if and only if $\gamma_{j}(n)\leq t(n)$. Now define a partial function $\theta:\mathbf{N}\to  \mathbf{N}$ and a total function $f:\mathbf{N}\to\{0,1\}$ simultaneously by the following conditions:
+
+\[
+\begin{array}{r c l l}
+\theta (n) & = & 0 & \text{if }n = 0\text{and }\gamma_{0} (0)\leq t(0), \\
+& = & \text{undefined} & \text{if }n=0\text{ and }\neg(\gamma_0(0)\leq t(0))\text{,} \\
+& = & \min \{j \leq n: P (j, n, f) \} & \text{if }n\geq 1,
+\end{array}
+\]
+
+and
+
+\[
+\begin{array}{r c l}
+f (n) & = & 0 \quad \text{ if } n \in \operatorname{domain} (\theta) \text{ and } \varphi_{\theta (n)} (n) = 1, \\
+& = & 1 \quad \text{ otherwise }.
+\end{array}
+\]
+
+Then domain($\theta$) is a recursive set, by Exercise (6.1.4), and $\theta$ is a computable partial function on N. Moreover, the definition of $\theta$ ensures that if $\theta(n)$ is defined, then so are $\gamma_{\theta(n)}(n)$ and (by axiom B1) $\varphi_{\theta(n)}(n)$; in which case we can decide whether $\varphi_{\theta(n)}(n)$ equals 1, so that $f(n)$ is defined. On the other hand, if $n \notin \operatorname{domain}(\theta)$, then $f(n) = 1$, by definition. Hence f is a total computable function on N.
+
+We claim that $\theta$ is injective. Indeed, if $\theta$ is not injective, then there exist m, n in domain($\theta$) with the following properties: m < n, $\theta(m) = \theta(n)$, $\gamma_{\theta(m)}(m) \leq t(m)$, $\gamma_{\theta(n)}(n) \leq t(n)$, and there is no k < n such that $\gamma_{\theta(n)}(k) \leq t(k)$ and $\varphi_{\theta(n)}(k) \neq f(k)$. It follows that
+
+\[
+\varphi_{\theta (m)} (m) = \varphi_{\theta (n)} (m) = f (m),
+\]
+
+which contradicts the definition of $f(m)$.
+
+Now assume that there exists $i \in \mathbf{IND}(f)$ such that $\gamma_{i}(n) \leq t(n)$ infinitely often. Then $P(i, n, f)$ holds for infinitely many values of n, since $f = \varphi_{i}$. For each such n we have $\theta(n) \leq i$, by the definition of $\theta$; but this is absurd, since $\theta$ is injective. Hence, in fact, $\gamma_{i}(n) > t(n)$ for all sufficiently large n. $\square$

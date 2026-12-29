@@ -1,0 +1,31 @@
+% Source PDF p. 397
+
+\noindent\textbf{Proposition 5.2.} (Shanks's Babystep-Giantstep Algorithm) Let $G$ be a group, let $x, y \in G$, and let $n$ be the order of $x$. Then the following algorithm solves the DLP in $O(\sqrt{n})$ steps with $O(\sqrt{n})$ storage:
+
+(1) Let $N = \lceil \sqrt{n} \rceil$ be the "ceiling" of $n$, i.e., $N$ is the smallest integer that is greater than or equal to $\sqrt{n}$.
+
+(2) Make a list of the elements (these are the babysteps)
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle x, x ^ {2}, x ^ {3}, \ldots , x ^ {N}.$}
+\]
+
+(3) Let $z = (x^{N})^{-1}$ and make a list of the elements (these are the giantsteps)
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle y z, y z ^ {2}, y z ^ {3}, \ldots , y z ^ {N}.$}
+\]
+
+(4) Look for a match between the lists in steps (2) and (3). If there is a match, say $x^{i} = yz^{j}$, then $y = x^{i + jN}$; otherwise $y$ is not a power of $x$.
+
+PROOF. Suppose that $y$ is equal to a power of $x$, say $y = x^{m}$ with $0 \leq m < n$. We write $m = jN + i$ with $0 \leq i < N$, so
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle 0 \leq j = (m - i) / N \leq N, \quad \text { since } m \leq n \text { and } N \geq \sqrt {n}.$}
+\]
+
+It follows that $x^{i}$ is in the first list and $yz^{j}=yx^{-jN}$ is in the second list, so there is a match $x^{i}=yz^{j}$. Hence $y=x^{i}z^{-j}=x^{i}(x^{-N})^{-j}=x^{i+jN}$.
+
+We note that there are many ways to check for matches in step (4). For example, we can sort the elements $x, x^2, \ldots, x^N$ in step (2) in $O(N \log N)$ steps, and then it takes $O(\log N)$ steps to check whether any particular element $yz^i$ from step (3) is in the list. So Shanks's algorithm really takes $O\left(\sqrt{n} (\log n)^2\right)$ steps (or a bit less, using fancier sorting algorithms), but as noted earlier, we will ignore the log factors.
+
+The babystep–giantstep algorithm (XI.5) requires a considerable amount of storage. An alternative collision algorithm, due to Pollard, takes approximately the same number of steps and reduces the storage to essentially nothing. Pollard's algorithm and its variants, which are the most practical methods currently known for solving the ECDLP, rely on the following collision theorem that describes the likelihood of finding terms satisfying $x_{2i} = x_i$ in an iterative sequence $x_0, x_1, x_2, \ldots$.

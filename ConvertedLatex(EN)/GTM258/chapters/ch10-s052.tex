@@ -1,0 +1,81 @@
+% Source PDF p. 306
+
+Here we consider how to formulate a dual problem to the minimization problem
+
+\[
+\fitformula{\min _ {x \in R ^ {n}} \| x - a _ {1} \| + \dots + \| x - a _ {k} \|, \quad (P)}\tag{11.11}
+\]
+
+where $\{a_{i}\}_{i=1}^{k}$ are given vectors in $R^{n}$ and $\|\cdot\|$ is the Euclidean norm.
+
+The case n = 3 is called the Fermat–Torricelli–Steiner problem and has a distinguished history.
+
+This type of problem occurs in plant location problems, for example. The vectors $a_{i}$ could then be the locations of existing plants, and we may want to locate a new plant at x such that the sum of the distances from the new plant to the existing ones is as short as possible.
+
+It is a fact of life that most problems cannot be dualized easily in the sense that the dual problem cannot be given explicitly (or computed easily). Here, too, there does not seem to be a straightforward approach to dualize the problem.
+
+The following trick permits us to obtain a workable dual problem. Observe that $\|u\| = \max_{\|y\| \leq 1} \langle u, y \rangle$ for any vector $u \in R^{n}$. Thus, we can write $(P)$ as the minimax problem
+
+\[
+\fitformula{\min _ {x \in \mathbb {R} ^ {n}} \max _ {\| y _ {i} \| \leq 1} \sum_ {i = 1} ^ {k} \langle a _ {i} - x, y _ {i} \rangle ,}\tag{11.12}
+\]
+
+with the Lagrangian function
+
+\[
+\fitformula{L (x, y) = L \left(x, y _ {1}, \dots , y _ {k}\right) := \sum_ {i = 1} ^ {k} \left\langle a _ {i} - x, y _ {i} \right\rangle .}
+\]
+
+Clearly, the objective function $f(x) := \|x - a_{1}\| + \cdots + \|x - a_{k}\|$ of the primal problem is coercive, and we may assume that x lies in a compact set, say in $\{x : f(x) \leq f(0) = \|a_{1}\| + \cdots + \|a_{k}\|\}$. By von Neumann's minimax theorem, Theorem 11.1, there exists a saddle point $(x^{*}, y_{1}^{*}, \ldots, y_{k}^{*})$. Therefore, we have
+
+\[
+\fitformula{\min _ {x \in \mathbb {R} ^ {n}} \max _ {\| y _ {i} \| \leq 1} L (x, y) = \max _ {\| y _ {i} \| \leq 1} \min _ {x \in \mathbb {R} ^ {n}} L (x, y),}
+\]
+
+and we can regard the maximin problem on the right-hand side as the dual problem to $(P)$. When simplified, the dual problem becomes
+
+\[
+\fitformula{\max \Bigl \{\sum_ {i = 1} ^ {k} \langle a _ {i}, y _ {i} \rangle : \| y _ {i} \| \leq 1, 1 \leq i \leq k, \sum_ {i = 1} ^ {k} y _ {i} = 0 \Bigr \}.}\tag{D}
+\]
+
+(11.13)
+
+Observe that the knowledge of a dual optimal solution $y^{*} = (y_{1}^{*},\dots ,y_{k}^{*})$ does not help us determine the primal one $x^{*}$, since the problem $\min_xL(x,y^*)$
+
+% Source PDF p. 307
+
+becomes vacuous. However, if we have a primal optimal solution $x^{*}$, then we can explicitly compute $y^{*}$ by solving the simple optimization problem
+
+\[
+\fitformula{\max _ {\| y _ {i} \| \leq 1} \sum_ {i = 1} ^ {k} \left\langle a _ {i} - x ^ {*}, y _ {i} \right\rangle .}
+\]
+
+The dual problem $(D)$ has a nice form that can be exploited in numerical algorithms. Indeed, if it did not have the coupling constraint $\sum_{i=1}^{k} y_{i} = 0$, then $(D)$ would be separated into k simple subproblems. There exist algorithms that exploit this fact and try to solve $(D)$ in parallel. There are also algorithms that try to solve $(P)$ and $(D)$ together, using proximal-point methods.
+
+Interior-point methods can be used to solve $(P)$. We reformulate $(P)$:
+
+\[
+\fitformula{\begin{array}{l l} \min & \sum_ {i = 1} ^ {k} t _ {i} \\ \text {s.t.} & \| x - a _ {i} \| \leq t _ {i}, i = 1, \ldots , k. \end{array}}
+\]
+
+Each constraint may be written as $x - a_{i} \in K$, where
+
+\[
+\fitformula{K := \{(x, t) \in \mathbb {R} ^ {n} \times \mathbb {R}: \| x \| \leq t \}}
+\]
+
+is the second-order, or Lorentz, cone. Thus, $(P)$ reduces to a second-order cone problem
+
+\[
+\fitformula{\begin{array}{l l} \min & \sum_ {i = 1} ^ {k} t _ {i} \\ \text {s.t.} & (x - a _ {i}, t _ {i}) \in K, i = 1, \ldots , k. \end{array}}
+\]
+
+Its standard dual is also a second-order cone program. The primal, dual, or primal-dual pair can be solved in polynomial time. See [269] for more details.
+
+\begin{center}\includegraphics[width=.72\linewidth,height=.38\textheight,keepaspectratio]{images/73cf801c3c080aa106e567aca9a454a7dfa92201ea2886dd1883562b5b62f88c.jpg}\end{center}
+
+\noindent\textbf{Fig. 11.1.} Torricelli point of a triangle.
+
+% Source PDF p. 308
+
+\noindent\textbf{Remark 11.25.} When n = 2 and k = 3, and $\{a_{i}\}$ form the vertices of a triangle T whose angles at the vertices are smaller than $120^{\circ}$, then the optimal solution $x^{*}$ is the Torricelli point, which is the point inside T such that the angle between the two lines connecting $x^{*}$ to any two vertices of T is $120^{\circ}$; see Figure 11.1. Also, the dual problem is equivalent to determining the largest equilateral triangle circumscribing the given triangle; see [71], pp. 325–326. This dual problem was apparently known to Torricelli as early as 1810–1811.

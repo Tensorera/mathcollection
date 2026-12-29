@@ -1,0 +1,21 @@
+% Source PDF p. 145
+
+\subsection*{3.4.3 Distinct Degree Factorization}
+
+We can now assume that we have a squarefree polynomial A and we want to group factors of A of the same degree d. This procedure is known as distinct degree factorization and is quite simple. We first need to recall some results about finite fields. Let $P \in F_{p}[X]$ be an irreducible polynomial of degree d. Then the field $K = \mathbb{F}_{p}[X]/P(X)\mathbb{F}_{p}[X]$ is a finite field with $p^{d}$ elements. Hence, every element x of the multiplicative group $K^{*}$ satisfies the equation $x^{p^{d}-1} = 1$, therefore every element of K satisfies $x^{p^{d}} = x$. This shows that P is a divisor of the polynomial $X^{p^{d}} - X$ in $F_{p}[X]$. Conversely, every irreducible factor of $X^{p^{d}} - X$ which is not a factor of $X^{p^{e}} - X$ for e < d has degree exactly d. This leads to the following algorithm.
+
+\par\medskip\noindent\textbf{Algorithm 3.4.3} (Distinct Degree Factorization). Given a squarefree polynomial $A \in F_{p}[X]$, this algorithm finds for each d the polynomial $A_{d}$ which is the product of the irreducible factors of A of degree d.
+
+\par\noindent\textbf{1. [Initialize]} Set $V \leftarrow A$, $W \leftarrow X$, $d \leftarrow 0$.
+
+\par\noindent\textbf{2. [Finished?]} Set $e \leftarrow \deg(V)$. If $d + 1 > \frac{1}{2}e$, then if $e > 0$ set $A_e = V$, $A_i = 1$ for all other $i > d$, and terminate the algorithm. If $d + 1 \leq \frac{1}{2}e$, set $d \leftarrow d + 1$, $W \leftarrow W^p \mod V$.
+
+3. [Output $A_{d}$ ] Output $A_{d} = (W - X, V)$. If $A_{d} \neq 1$, set $V \leftarrow V/A_{d}$, $W \leftarrow W \mod V$ and go to step 2.
+
+Once the $A_{d}$ have been found, it remains to factor them. We already know the number of irreducible factors of $A_{d}$, which is equal to $\deg(A_{d})/d$. In particular, if $\deg(A_{d}) = d$, then $A_{d}$ is irreducible.
+
+Note that the distinct degree factorization algorithm above succeeds in factoring A completely quite frequently. With reasonable assumptions, it can be shown that the irreducible factors of A modulo p will have distinct degrees with probability close to $e^{-\gamma} \approx 0.56146$, where $\gamma$ is Euler's constant, where we assume the degree of A to be large (see Knu2]).
+
+% Source PDF p. 146
+
+As a corollary to the above discussion and algorithm, we see that it is easy to determine whether a polynomial is irreducible in $F_{p}[X]$. More precisely, we have:

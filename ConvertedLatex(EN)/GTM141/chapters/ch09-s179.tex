@@ -1,0 +1,63 @@
+% Source PDF p. 253
+
+Let us once more compare the algorithm GRÖBNER to the Euclidean algorithm. If we use the latter to compute the gcd d of univariate polynomials f and g (or of more than two by an iterated application), then we have found the reduced Gröbner basis of $\operatorname{Id}(f,g)$. But we can do more than that: if we use the extended Euclidean algorithm, then we also obtain a representation of d as a sum of multiples of f and g. This raises the question if, in the multivariate case, we can effectively express each element of the (reduced) Gröbner basis that we have computed as a sum of multiples of the input polynomials. In this section, we show how this can be achieved. An important application will be discussed in Section 6.1.
+
+Let $K[\underline{X}]$, T, and $\leq$ be as in the previous section. Suppose F is a finite subset of $K[\underline{X}]$ and $G = \text{GRÖBNER}(F)$. We wish to extend the algorithm GRÖBNER in such a way that it provides a family
+
+\[
+\fitformula[4em]{\left\{\left\{q _ {g f} \right\} _ {f \in F} \right\} _ {g \in G}}\tag{*}
+\]
+
+of families $\{q_{gf}\}_{f\in F}$ of polynomials $q_{gf}$ such that
+
+\[
+\fitformula{g = \sum_ {f \in F} q _ {g f} f}
+\]
+
+% Source PDF p. 254
+
+for all $g \in G$. This is quite easily achieved. The algorithm GRÖBNER starts out with G = F, and it is clear that then the polynomials $q_{gf} = \delta_{gf}$ have the required property, where
+
+\[
+\fitformula{\delta_ {g f} = \left\{ \begin{array}{l l} 1 & \text { if } \quad f = g \\ 0 & \text { otherwise } \end{array} \right.}
+\]
+
+is the Kronecker symbol. Now suppose that we are about to enter a run through the while-loop, and the family (*) has been computed for the current value of G. If nothing is being added to G during that run, then there is nothing that needs to be done. Otherwise, the newly added polynomial h is a normal form modulo G of an S-polynomial of a pair of elements of G. This means that $g \xrightarrow{*} g$ where
+
+\[
+\fitformula{g = m _ {1} g _ {1} - m _ {2} g _ {2} = \operatorname{spol} (g _ {1}, g _ {2})}
+\]
+
+for a pair of elements $g_{1}, g_{2} \in G$ and certain monomials $m_{1}$ and $m_{2}$. The algorithm has determined what the monomials $m_{1}$ and $m_{2}$ are, and it has performed the reduction of g to h by means of the algorithm REDPOL. It may therefore provide itself with a family $\{q_{f}\}_{f \in F}$ of polynomials such that
+
+\[
+\fitformula{h - g = \sum_ {p \in G} q _ {p} p.}
+\]
+
+We then have
+
+\[
+\fitformula{\begin{array}{r c l} h & = & g + \sum_ {p \in G} q _ {p} p \\ & = & m _ {1} g _ {1} - m _ {2} g _ {2} + \sum_ {p \in G} q _ {p} p \\ & = & \sum_ {f \in F} m _ {1} q _ {g _ {1} f} f - \sum_ {f \in F} m _ {2} q _ {g _ {2} f} f + \sum_ {p \in G} q _ {p} \sum_ {f \in F} q _ {p f} f \\ & = & \sum_ {f \in F} \left(m _ {1} q _ {g _ {1} f} - m _ {2} q _ {g _ {2} f} + \sum_ {p \in G} q _ {p} q _ {p f}\right) f. \end{array}}
+\]
+
+If we now set
+
+\[
+\fitformula{q _ {h f} = m _ {1} q _ {g _ {1} f} - m _ {2} q _ {g _ {2} f} + \sum_ {p \in G} q _ {p} q _ {p f},}
+\]
+
+then we see that $\{q_{hf}\}_{f\in F}$ is the family by which the family (*) must be enlarged to achieve our purpose. (Note that $h$, being a normal form modulo $G$, is necessarily different from each element of $G$, and so there is no conflict with existing elements of the family (*).)
+
+In connection with representations of elements of G as sums of multiples of elements of F, one often needs the reverse transformation too, i.e., representations of elements of F as sums of multiples of elements of G.
+
+% Source PDF p. 255
+
+This is even easier to achieve: since G is a Gröbner basis of $\operatorname{Id}(F)$, we have $f \xrightarrow{*} G \to 0$ for all $f \in F$, and so the desired representations can be obtained immediately by running the algorithm REDPOL on $(f, G)$. Moreover, they even come out as standard representations.
+
+We have actually proved the correctness of the algorithm EXTGRÖBNER of the theorem below. Termination is trivial because the mechanism of the while-loop is the same as in the algorithm GRÖBNER. Before we state the algorithm, a remark on the assignments involving families is in order. If A is a set, then formally, a family $F = \{a_i\}_{i \in I}$ of elements of A is a function from the index set I to A, which in turn is a set of ordered pairs, namely,
+
+\[
+\fitformula{\mathcal {F} = \{a _ {i} \} _ {i \in I} = \{(i, a _ {i}) | i \in I \}.}
+\]
+
+So if we enlarge the index set I by a new element j, and we wish to enlarge the family F accordingly by an element $a_{j}$, then this is achieved by the assignment $\mathcal{F} \leftarrow \mathcal{F} \cup \{(j, a_{j})\}$.

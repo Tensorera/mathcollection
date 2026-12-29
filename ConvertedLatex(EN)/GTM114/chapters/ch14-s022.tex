@@ -1,0 +1,65 @@
+% Source PDF p. 113
+
+\textit{Example 4.} Find the discrete log of 28 to the base 2 in $\mathbf{F}_{37}^{*}$ using the Silver-Pohlig-Hellman algorithm. (2 is a generator of $\mathbf{F}_{37}^{*}$.)
+
+\textit{Solution.} Here $37 - 1 = 2^{2} \cdot 3^{2}$. We compute $2^{18} \equiv 1 \pmod{37}$, and so $r_{2,0} = 1$, $r_{2,1} = -1$. (For p = 2, always $\{r_{2,j}\} = \{\pm 1\}$.) Next, $2^{36/3} \equiv 26$, $2^{2 \cdot 36/3} \equiv 10 \pmod{37}$, and so $\{r_{3,j}\} = \{1, 26, 10\}$. Now let $28 \equiv 2^{x} \pmod{37}$. We first take p = 2 and find x mod 4, which we write as $x_{0} + 2x_{1}$. We compute $28^{36/2} \equiv 1 \pmod{37}$, and hence $x_{0} = 0$. We then compute $28^{36/4} \equiv -1 \pmod{37}$, and hence $x_{1} = 1$, i.e., $x \equiv 2 \pmod{4}$. Next we take p = 3 and find x mod 9, which we write as $x_{0} + 3x_{1}$. (Of course, for each p the $x_{i}$ are defined differently.) To find $x_{0}$, we compute $28^{36/3} \equiv 26 \pmod{37}$, and so $x_{0} = 1$. We then compute $(28/2)^{36/9} = 14^{4} \equiv 10 \pmod{37}$; thus, $x_{1} = 2$, and so $x \equiv 1 + 2 \cdot 3 = 7 \pmod{9}$. It remains to find the unique x mod 36 such that $x \equiv 2 \pmod{4}$ and $x \equiv 7 \pmod{9}$. This is x = 34. Thus, $28 = 2^{34}$ in $F_{37}^{*}$.
+
+The index–calculus algorithm for discrete logs. The reader may want to skip this subsection for now, or read it lightly, and come back to it for a closer examination while reading §V.3, since the index–calculus algorithm for computing discrete logs in finite fields has much in common with the factor–base method for factoring large integers.
+
+Here we shall suppose that $q = p^n$ is a fairly large power of a small prime $p$, and $b$ is a generator of $\mathbf{F}_q^*$. The index-calculus algorithm finds for any $y \in \mathbf{F}_q^*$ the value of $x \mod q - 1$ such that $y = b^x$.
+
+Let $f(X) \in \mathbf{F}_p[X]$ be any irreducible polynomial of degree $n$; then $\mathbf{F}_q$ is isomorphic to the residue ring $\mathbf{F}_p[X]/f(X)$. Any element $a \in \mathbf{F}_q = \mathbf{F}_p[X]/f(X)$ can be written (uniquely) as a polynomial $a(X) \in \mathbf{F}_p[X]$ of degree at most $n-1$. In particular, our base $b = b(X)$ is such a polynomial. The “constants” are the elements of $\mathbf{F}_p \subset \mathbf{F}_q$.
+
+% Source PDF p. 114
+
+We first note that $b' = b^{(q-1)/(p-1)}$ is a generator of $F_{p}^{*}$ (see Exercise 17 of §II.1). Thus, we immediately know the discrete logs to the base b of these constants once we solve the discrete log problem in $F_{p}^{*}$ (to the base $b'$). But we have assumed that p is small, and so a table of such discrete logs can easily be constructed. In the important special case p = 2, in fact, the only nonzero constant is 1, whose discrete log to any base is 0. In what follows we shall suppose that we can easily find the discrete log of a constant.
+
+For the rest of this section we shall let $ind(a(X))$ (from the word “index”) denote the discrete log of $a(X) \in \mathbf{F}_{q}^{*}$ to the base $b(X)$. The base $b(X)$ is fixed throughout the discussion, and so will not be indicated in the notation.
+
+There are two basic stages of the index–calculus algorithm. The first stage is called a “precomputation,” because it does not depend on the element $y(X) \in \mathbf{F}_{q}^{*}$ whose discrete log we ultimately want to determine. It has only to be carried out once, and can then be used for many computations of various discrete logs to the fixed base $b(X)$. (Recall that there was also an analogous precomputation stage in the Silver–Pohlig–Hellman algorithm, namely, the compilation of the table of $\{r_{p,j}\}$.)
+
+We first choose a subset $B \subset F_{q}$ which will serve as our “basis.” Usually B consists of all monic irreducible polynomials over $F_{p}$ of degree $\leq m$, where m < n is determined in some optimal way so that the set B has a suitable size $h = \#(B)$ of intermediate magnitude between $p = \#(\mathbf{F}_{p})$ and $q = p^{n} = \#(\mathbf{F}_{q})$. The precomputation stage consists in determining the discrete logs of all $a(X) \in B$, as follows.
+
+Choose a random integer $t$ between 1 and $q - 2$, and compute $b^t \in \mathbf{F}_q$, i.e., compute the polynomial $c(X) \in \mathbf{F}_p[X]$ of degree $< n$ such that
+
+\[
+c (X) \equiv b (X) ^ {t} \mod f (X).
+\]
+
+(Here one uses the repeated squaring method, at each step reducing modulo $f(X)$.) Factor out the leading coefficient $c_{0}$ from $c(x)$, and determine whether or not the resulting monic polynomial can be written as a product of the $a(X) \in B$, i.e., whether or not $c(X)$ can be written in the form
+
+\[
+c (X) = c _ {0} \prod_ {a \in B} a (X) ^ {\alpha_ {c, a}}.
+\]
+
+One way to determine this is to run through all $a(X) \in B$ and divide $c(X)$ successively by $a(X)^{\alpha_{c,a}}$ (where $\alpha_{c,a}$ is the highest power of $a(X)$ which divides $c(X)$ in $\mathbf{F}_p[X]$). If the constant $c_0$ is all that remains after dividing by powers of all of the $a(X) \in B$, then $c(X)$ has the above form; otherwise, start over again at the beginning of this paragraph with a different random integer $t$. (A second way — in some cases quicker — to determine whether $c(X)$ factors into a product of $a(X) \in B$ is simply to factor $c(X)$ using an algorithm for factoring elements of $\mathbf{F}_p[X]$. For a description of a good algorithm for this purpose (due to Berlekamp), see Volume II of Knuth, §4.6.2.)
+
+% Source PDF p. 115
+
+Now suppose that we have found a $c(X) \equiv b(X)^{t} \mod f(X)$ which has the desired type of factorization. Taking the discrete log of both sides of the above equality, we obtain
+
+\[
+i n d (c (X)) - i n d (c _ {0}) = \sum_ {a \in B} \alpha_ {c, a} i n d (a (X)),
+\]
+
+where equality here should be interpreted as congruence modulo q-1 (since the discrete log is defined only modulo q-1). The left side of this equality is known, since $ind(c(X)) = t$ and the discrete logs of constants are assumed to be known. The coefficients $\alpha_{c,a}$ on the right are also known. The unknowns are the h values $ind(a(X))$, $a(X) \in B$, on the right.
+
+Thus, we have obtained a linear equation in $\mathbf{Z}/(q-1)\mathbf{Z}$ with h unknowns. Now suppose we continue to choose random integers t until we obtain a large number of different $c(X)$ 's which factor into a product of $a(X)$ 's. As soon as we obtain h independent congruences of the type
+
+\[
+t - i n d (c _ {0}) \equiv \sum_ {a \in B} \alpha_ {c, a} i n d (a (X)) \mod q - 1
+\]
+
+(here “independent” means that the determinant of the coefficient matrix $\{\alpha_{c,a}\}$ is prime to q-1), then we can solve the system for the unknowns modulo q-1. (See §III.2 for a discussion of linear algebra modulo N=q-1.) This completes the first stage of the index–calculus algorithm. The precomputation has given us a large “data-base,” namely the discrete logs of all $a(X)\in B$, from which to compute any discrete log we are interested in.
+
+Before proceeding to a description of the second stage of the index-calculus algorithm, we should comment on the choice of m, which was not specified when we described $B \subset F_{p}[X]$ as the set of all monic irreducible polynomials of degree $\leq m$. The size h of the set B grows rapidly as m increases. For example, if m is prime, then we saw (Corollary to Proposition II.1.8) that in degree m alone there are $(p^{m}-p)/m$ monic irreducible polynomials. Since we are required to find at least h different $c(X)$ 's which give us the $h \times h$ system of independent linear congruences in the h unknowns $ind(a(X))$, and then we have to solve the system, it would be helpful if h were not too large, i.e., if m were not too large. On the other hand, if m is small, then a “typical” monic polynomial $c_{0}^{-1}c(X)$ of degree $\leq n-1$ is not likely to factor into a product of $a(X)$ of degree $\leq m$; it is more likely to have at least one irreducible factor of degree > m. That is, if m is small, it will take us an inordinate amount of time to make even a single lucky random choice of t for which $c(X) \equiv b(X)^{t} \mod f(X)$ has the desired type of factorization. Thus, m must be not too small, though quite a bit smaller than n. The optimal choice of m — depending, of course, on p and n — requires a lengthy analysis of probabilities and time estimates, which go beyond the scope of this book. For example, when p = 2 and n = 127, the best choice turns out to be m = 17 (in which case h = 16510). The value $q = 2^{127}$ is a popular choice, because $\#(\mathbf{F}_{2^{127}}^{*}) = 2^{127} - 1$ is a Mersenne prime.
+
+% Source PDF p. 116
+
+We now return to the index–calculus algorithm, and describe the final stage. Here we suppose that $y(X) \in \mathbf{F}_{q}^{*}$ is the element whose discrete log we wish to compute, and that stage one has already given us the values of $ind(a(X))$ for all $a(X) \in B$. We again choose a random t between 1 and q - 2, and compute $y_{1} = y b^{t}$, i.e., the unique polynomial $y_{1}(X) \in \mathbf{F}_{p}[X]$ of degree < n satisfying $y_{1}(X) \equiv y(X)b(X)^{t} \mod f(X)$. As in the first stage of the algorithm, we test whether $y_{1}(X)$ factors into a constant $y_{0}$ times a product of powers of $a(X)$, $a(X) \in B$. If not, we choose another random t, and so on, until we finally have an integer t such that $y_{1}(X) \equiv y_{0} \prod_{a \in B} a(X)^{\alpha_{a}}$. As soon as this happens, we are done, because $ind(y) = ind(y_{1}) - t$, by the definition of $y_{1}$; and $ind(y_{1}) = ind(y_{0}) + \sum \alpha_{a} ind(a(X))$, in which we know all of the terms on the right. This completes the description of the index–calculus algorithm.
+
+It should be mentioned that in the popular case p = 2, an improved method due to D. Coppersmith has significantly speeded up the process of finding discrete logs. For this reason, a discrete log cryptosystem using $F_{2^{n}}^{*}$ is no longer regarded as secure unless n is of the order of 1000. Despite this, these fields $F_{2^{n}}$ remain popular because they lend themselves to efficient programming. For a good survey (covering what was known as of 1985), the reader is referred to A. Odlyzko's article (see References below).
+
+If $q = p^{n}$ is an odd prime power which is k bits long, it turns out that, roughly speaking, the order of magnitude of time needed to solve the discrete log problem in $F_{q}^{*}$ is comparable to what is needed to factor a k-bit integer. That is, from an empirical point of view, the discrete log problem seems to be about as difficult as factoring (though no one has been able to prove a theorem to this effect). In fact, when we discuss factoring algorithms and time estimates for them in the next chapter, we will see that one of the fundamental methods of factoring large integers bears a striking resemblance to the index–calculus algorithm for finding discrete logs.
+
+Thus, at this point it is too early to say whether the public key cryptosystems of the RSA type (based on the difficulty of factoring integers) or the discrete log cryptosystems will eventually prove to be the more secure.

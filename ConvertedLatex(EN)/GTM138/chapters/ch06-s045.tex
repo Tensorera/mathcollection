@@ -1,0 +1,117 @@
+% Source PDF p. 104
+
+\par\medskip\noindent\textbf{Theorem 2.6.2.} Let $\mathbf{b}_1, \mathbf{b}_2, \ldots, \mathbf{b}_n$ be an LLL-reduced basis of a lattice $L$. Then
+
+(1)
+
+\[
+d (L) \leq \prod_ {i = 1} ^ {n} | \mathbf {b} _ {i} | \leq 2 ^ {n (n - 1) / 4} d (L),\tag{2}
+\]
+
+\[
+| \mathbf {b} _ {j} | \leq 2 ^ {(i - 1) / 2} | \mathbf {b} _ {i} ^ {*} |, \quad i f 1 \leq j \leq i \leq n,\tag{3}
+\]
+
+\[
+\fitformula{\left| \mathbf {b} _ {1} \right| \leq 2 ^ {(n - 1) / 4} d (L) ^ {1 / n},}
+\]
+
+(4) For every $\mathbf{x} \in L$ with $\mathbf{x} \neq \mathbf{0}$ we have
+
+\[
+\fitformula{| \mathbf {b} _ {1} | \leq 2 ^ {(n - 1) / 2} | \mathbf {x} |,}
+\]
+
+(5) More generally, for any linearly independent vectors $\mathbf{x}_1, \ldots, \mathbf{x}_t \in L$ we have
+
+\[
+\fitformula{\left| \mathbf {b} _ {j} \right| \leq 2 ^ {(n - 1) / 2} \max \left(\left| \mathbf {x} _ {1} \right|, \dots , \left| \mathbf {x} _ {t} \right|\right) \quad f o r 1 \leq j \leq t.}
+\]
+
+% Source PDF p. 105
+
+We see that the vector $b_{1}$ in a reduced basis is, in a very precise sense, not too far from being the shortest non-zero vector of L. In fact, it often is the shortest, and when it is not, one can, most of the time, work with $b_{1}$ instead of the actual shortest vector.
+
+\par\medskip\noindent\textbf{Notation.} In the rest of this chapter, we will use the notation $x \cdot y$ instead of $b(\mathbf{x}, \mathbf{y})$ where b is the bilinear form associated to q, and write $x^{2}$ instead of $\mathbf{x} \cdot \mathbf{x} = q(\mathbf{x})$.
+
+\par\medskip\noindent\textbf{Proof.} As in Corollary 2.5.5, we set $B_{i} = |\mathbf{b}_{i}^{*}|^{2}$. The first inequality of (1) is Corollary 2.5.5, Since the $\mathbf{b}_i$ are LLL-reduced, we have $B_{i} \geq (3/4 - \mu_{i,i-1}^{2})B_{i-1} \geq B_{i-1}/2$ since $|\mu_{i,i-1}| \leq 1/2$. By induction, this shows that $B_{j} \leq 2^{i-j}B_{i}$ for $i \geq j$, hence
+
+\[
+\fitformula{\mathbf {b} _ {i} ^ {2} \leq \frac {2 ^ {i - 1} + 1}{2} B _ {i},}
+\]
+
+and this trivially implies Theorem 2.6.2 (1), in fact with a slightly better exponent of 2. Combining the two inequalities which we just obtained, we get for all $j \leq i$, $\mathbf{b}_j^2 \leq (2^{i-2} + 2^{i-j-1})B_i$ which implies (2). If we set $j = 1$ in (2) and take the product of (2) for $i = 1$ to $i = n$, we obtain $(\mathbf{b}_1^2)^n \leq 2^{n(n-1)/2} \prod_{1 \leq i \leq n} B_i = 2^{n(n-1)/2} d(L)^2$, proving (3). For (4), there exists an $i$ such that $\mathbf{x} = \sum_{1 \leq j \leq i} r_j \mathbf{b}_j = \sum_{1 \leq j \leq i} s_j \mathbf{b}_j^*$ and $r_i \neq 0$, where $r_j \in \mathbb{Z}$ and $s_j \in \mathbb{R}$. It is clear from the definition of the $\mathbf{b}_j^*$ that $r_i = s_i$, hence
+
+\[
+\fitformula{| \mathbf {x} | ^ {2} \geq s _ {i} ^ {2} B _ {i} = r _ {i} ^ {2} B _ {i} \geq B _ {i}}
+\]
+
+since $r_{i}$ is a non-zero integer, and since by (2) we know that $B_{i} \geq 2^{1-i} |b_{1}|^{2} \geq 2^{1-n} |b_{1}|^{2}$, (4) is proved. (5) is proved by a generalization of the present argument and is left to the reader. $\square$
+
+\par\medskip\noindent\textbf{Remark.} Although we have lost a little in the exponent of 2 in Theorem 2.6.2 (1), the proof shows that even using the optimal value given in our proof would not improve the estimate in (4). On the other hand, we have not completely used the full LLL-reduction inequalities. In particular, the inequalities on the $\mu_{i,j}$ can be weakened to $\mu_{i,j}^{2} \leq 1/2$ for all j < i - 1 and $|\mu_{i,i-1}| \leq 1/2$. This can be used to speed up the reduction algorithm which follows.
+
+As has already been mentioned, what makes all these notions and theorems so valuable is that there is a very simple and efficient algorithm to find a reduced basis in a lattice. We now describe this algorithm in its simplest form. The idea is as follows. Assume that the vectors $b_{1}, \ldots, b_{k-1}$ are already LLL-reduced (i.e. form an LLL-reduced basis of the lattice they generate). This will be initially the case for k = 2. The vector $b_{k}$ first needs to be reduced so that $|\mu_{k,j}| \leq 1/2$ for all j < k (some authors call this size reduction). This is done by replacing $b_{k}$ by $b_{k} - \sum_{j<k} a_{j} b_{j}$ for some $a_{j} \in Z$ in the following way. Assume that $|\mu_{k,j}| \leq 1/2$ for l < j < k (initially with l = k). Then, if $q = \lfloor \mu_{k,l} \rfloor$ is the nearest integer to $\mu_{k,l}$, and, if we replace $\mathbf{b}_k$ by $\mathbf{b}_k - q\mathbf{b}_l$, then $\mu_{k,j}$ is not modified for $j > l$ (since $\mathbf{b}_j^*$ is orthogonal to $\mathbf{b}_l$ for $l < j$), and $\mu_{k,l}$ is replaced by $\mu_{k,l} - q$ (since $\mathbf{b}_l \cdot \mathbf{b}_l^* = \mathbf{b}_l^* \cdot \mathbf{b}_l^*$) and $|\mu_{k,l} - q| \leq 1/2$ hence the modified $\mu_{k,j}$ satisfy $|\mu_{k,j}| \leq 1/2$ for $l - 1 < j < k$.
+
+% Source PDF p. 106
+
+Now that size reduction is done for the vector $b_{k}$, we also need to satisfy the so-called Lovász condition, i.e. $B_{k} \geq (3/4 - \mu_{k,k-1}^{2})B_{k-1}$. If this condition is satisfied, we increase k by 1 and start on the next vector $b_{k}$ (if there is one). If it is not satisfied, we exchange the vectors $b_{k}$ and $b_{k-1}$, but then we must decrease k by 1 since we only know that $b_{1}, \ldots, b_{k-2}$ is LLL-reduced. A priori it is not clear that this succession of increments and decrements of k will ever terminate, but we will prove that this is indeed the case (and that the number of steps is not large) after giving the algorithm.
+
+We could compute all the Gram-Schmidt coefficients $\mu_{k,j}$ and $B_{k}$ at the beginning of the algorithm, and then update them during the algorithm. After each exchange step however, the coefficients $\mu_{i,k}$ and $\mu_{i,k-1}$ for i > k must be updated, and this is usually a waste of time since they will probably change before they are used. Hence, it is a better idea to compute the Gram-Schmidt coefficients as needed, keeping in a variable $k_{max}$ the maximal value of k that has been attained.
+
+Another improvement on the basic idea is to reduce only the coefficient $\mu_{k,k-1}$ and not all the $\mu_{k,l}$ for l < k during size-reduction, since this is the only coefficient which must be less than 1/2 in absolute value before testing the Lovász condition. All this leads to the following algorithm.
+
+\par\medskip\noindent\textbf{Algorithm 2.6.3} (LLL Algorithm). Given a basis $b_{1}, b_{2}, \ldots, b_{n}$ of a lattice $(L, q)$ (either by coordinates on the canonical basis of $R^{m}$ for some $m \geq n$ or by its Gram matrix), this algorithm transforms the vectors $b_{i}$ so that when the algorithm terminates, the $b_{i}$ form an LLL-reduced basis. In addition, the algorithm outputs a matrix H giving the coordinates of the LLL-reduced basis in terms of the initial basis. As usual we will denote by $H_{i}$ the columns of H.
+
+\par\noindent\textbf{1. [Initialize]} Set $k \leftarrow 2$, $k_{\max} \leftarrow 1$, $\mathbf{b}_1^* \leftarrow \mathbf{b}_1$, $B_1 \leftarrow \mathbf{b}_1 \cdot \mathbf{b}_1$ and $H \leftarrow I_n$.
+
+\par\noindent\textbf{2. [Incremental Gram-Schmidt]} If $k \leq k_{\max}$ go to step 3. Otherwise, set $k_{\max} \leftarrow k$, $\mathbf{b}_k^* \leftarrow \mathbf{b}_k$, then for $j = 1, \ldots, k - 1$ set $\mu_{k,j} \leftarrow \mathbf{b}_k \cdot \mathbf{b}_j^* / B_j$ and $\mathbf{b}_k^* \leftarrow \mathbf{b}_k^* - \mu_{k,j} \mathbf{b}_j^*$. Finally, set $B_k \leftarrow \mathbf{b}_k^* \cdot \mathbf{b}_k^*$ (see Remark (2) below for the corresponding step if only the Gram matrix of the $\mathbf{b}_i$ is given). If $B_k = 0$ output an error message saying that the $\mathbf{b}_i$ did not form a basis and terminate the algorithm.
+
+\par\noindent\textbf{3. [Test LLL condition]} Execute Sub-algorithm RED(k, k-1) below. If $B_{k} < (0.75 - \mu_{k,k-1}^{2})B_{k-1}$, execute Sub-algorithm SWAP(k) below, set $k \leftarrow \max(2, k-1)$ and go to step 3. Otherwise, for l = k-2, k-3, ..., 1 execute Sub-algorithm RED(k, l), then set $k \leftarrow k+1$.
+
+\par\noindent\textbf{4. [Finished?]} If $k \leq n$, then go to step 2. Otherwise, output the LLL reduced basis $\mathbf{b}_i$, the transformation matrix $H \in \mathrm{GL}_n(\mathbb{Z})$ and terminate the algorithm.
+
+Sub-algorithm RED $(k,l)$. If $|\mu_{k,l}|\leq0.5$ terminate the sub-algorithm. Otherwise, let q be the integer nearest to $\mu_{k,l}$, i.e.
+
+% Source PDF p. 107
+
+\[
+\fitformula{q \leftarrow \lfloor \mu_ {k, l} \rceil = \lfloor 0. 5 + \mu_ {k, l} \rfloor .}
+\]
+
+Set $b_{k} \leftarrow b_{k} - qb_{l}, H_{k} \leftarrow H_{k} - qH_{l}, \mu_{k,l} \leftarrow \mu_{k,l} - q,$ for all i such that $1 \leq i \leq l - 1$, set $\mu_{k,i} \leftarrow \mu_{k,i} - q\mu_{l,i}$ and terminate the sub-algorithm.
+
+Sub-algorithm SWAP(k). Exchange the vectors $b_{k}$ and $b_{k-1}$, $H_{k}$ and $H_{k-1}$, and if k > 2, for all j such that $1 \leq j \leq k - 2$ exchange $\mu_{k,j}$ with $\mu_{k-1,j}$. Then set $\mu \leftarrow \mu_{k,k-1}$, $B \leftarrow B_{k} + \mu^{2}B_{k-1}$, $\mu_{k,k-1} \leftarrow \mu B_{k-1}/B$, $B_{k} \leftarrow B_{k-1}B_{k}/B$ and $B_{k-1} \leftarrow B$. Finally, for $i = k + 1, k + 2, \ldots, k_{\max}$ set (in this order) $t \leftarrow \mu_{i,k}$, $\mu_{i,k} \leftarrow \mu_{i,k-1} - \mu t$, $\mu_{i,k-1} \leftarrow t + \mu_{k,k-1}\mu_{i,k}$ and terminate the sub-algorithm.
+
+\par\medskip\noindent\textbf{Proof.} It is easy to show that at the beginning of step 4, the LLL conditions of Definition 2.6.1 are valid for $i \leq k - 1$. Hence, if k > n, we have indeed obtained an LLL-reduced family, and since it is clear that the operations which are performed on the $b_{i}$ are of determinant $\pm 1$, this family is a basis of L, hence the output of the algorithm is correct. What we must show is that the algorithm does in fact terminate.
+
+If we set for $0 \leq i \leq n$
+
+\[
+\fitformula{d _ {i} = \det \left(\left(\mathbf {b} _ {r} \cdot \mathbf {b} _ {s}\right) _ {1 \leq r, s \leq i}\right),}
+\]
+
+we easily check that
+
+\[
+\fitformula{d _ {i} = \prod_ {1 \leq j \leq i} B _ {j},}
+\]
+
+where as usual $B_{i} = |b_{i}^{*}|^{2}$, and in particular $d_{i} > 0$, and it is clear from this that $d_{0} = 1$ and $d_{n} = d(L)^{2}$. Set
+
+\[
+\fitformula{D = \prod_ {1 \leq i \leq n - 1} d _ {i}.}
+\]
+
+This can change only if some $B_{i}$ changes, and this can occur only in Sub-algorithm SWAP. In that sub-algorithm the $d_{i}$ are unchanged for i < k - 1 and for $i \geq k$, and by the condition of step 3, $d_{k-1}$ is multiplied by a factor at most equal to 3/4. Hence D is also reduced by a factor at most equal to 3/4. Let $L_{i}$ be the lattice of dimension i generated by the $b_{j}$ for $j \leq i$, and let $s_{i}$ be the smallest non-zero value of the quadratic form q in $L_{i}$. Using Proposition 6.4.1 which we will give in Chapter 6, we obtain
+
+\[
+\fitformula{d _ {i} \geq s _ {i} ^ {i} \gamma_ {i} ^ {- i} \geq s _ {n} ^ {i} \gamma_ {i} ^ {- i},}
+\]
+
+and since $s_{n}$ is the smallest non-zero value of $q(x)$ on L, this last expression depends only on i but not on the $b_{j}$. It follows that $d_{i}$ is bounded from below by a positive constant depending only on i and L. Hence D is bounded from below by a positive constant depending only on L, and this shows that the number of times that Sub-algorithm SWAP is executed must be finite.
+
+% Source PDF p. 108
+
+Since this is the only place where k can decrease (after execution of the sub-algorithm) the algorithm must terminate, and this finishes the proof of its validity. $\square$
+
+A more careful analysis shows that the running time of the LLL algorithm is at most $O(n^{6}\ln^{3}B)$, if $|b_{i}|^{2} \leq B$ for all i. In practice however, this upper bound is quite pessimistic.

@@ -1,0 +1,65 @@
+% Source PDF p. 199
+
+In the proof for triangles shown in the previous section, if we leave a vertex on the lower envelope along an edge of level 1, we cannot come back to the lower envelope before one of the events (i) or (ii) occurs. Once we start considering lower envelopes of curved surfaces, such as graphs of polynomials of degree s for some fixed s, this is no longer true: The edge can immediately go back to another vertex on the lower envelope. Then we would be trying to charge one vertex of the lower envelope to another. This can be done, but one must define an “order” for each vertex, and charge envelope vertices of order i only to vertices of order smaller than i or to vertices of significantly higher levels.
+
+% Source PDF p. 200
+
+We show this for the case of curves in the plane. This example is artificial, since using Davenport–Schinzel sequences leads to much sharper bounds. But we can thus demonstrate the ideas of the higher-dimensional proof, while avoiding many technicalities. We remark that this proof is not really an upgrade of the one for triangles: Here we aim at a much cruder bound, and so some of the subtleties in the proof for triangles can be neglected.
+
+We consider n planar curves as discussed in Section 7.1: They are graphs of continuous functions $R \rightarrow R$, and every two intersect at most s times. Moreover, we assume for convenience that the curves cross at each intersection and no 3 curves have a common point.
+
+\noindent\textbf{7.6.1 Proposition.} The maximum possible number of vertices on the lower envelope of a set H of n curves as above is at most $O(n^{1+\varepsilon})$ for every fixed $\varepsilon > 0$. That is, for every s and every $\varepsilon > 0$ there exists C such that the bound is at most $Cn^{1+\varepsilon}$ for all n.
+
+\noindent\textit{Proof.} Let v be a vertex of the arrangement of H. We say that v has order i if it is the ith leftmost intersection of the two curves defining it. So the order is an integer between 1 and s.
+
+Let $f_{\leq k}^{(i)}(H)$ denote the number of vertices of order $i$ and level at most $k$ in the arrangement of $H$. Let $f_{\leq k}^{(i)}(n)$ be the maximum of this quantity over all $n$-element sets $H$ of curves as in the proposition. Further, we write $f_{\leq k}(H) = \sum_{i=1}^{s} f_{\leq k}^{(i)}(H)$ for the total number of vertices of level at most $k$. For $k = 0$ we write just $f$ instead of $f_{\leq 0}$ and similarly for $f^{(i)}$.
+
+Let v be a vertex of order i on the lower envelope. We define a charging scheme; that is, we describe who is going to pay for v. We start walking from v to the left along the curve h passing through v and not being on the lower envelope on the left of v. If $k_{i}$ vertices are encountered, without returning to the lower envelope or escaping to $-\infty$, then we charge each of these $k_{i}$ vertices $\frac{1}{k_{i}}$ units. Here $k_{1}, k_{2}, \ldots, k_{s}$ are integer parameters whose values will be fixed later, but one can think of them as very large constants.
+
+If we end up at $-\infty$ before encountering $k_{i}$ vertices, we charge 1 to the curve h itself. Finally, if we are back at the lower envelope without having passed at least $k_{i}$ vertices, then, crucially, we must have crossed the second curve $h'$ defining the vertex v again, at a vertex $v'$ of order i-1, and this $v'$ pays 1 for v. A picture illustrates these three cases of charging:
+
+\begin{center}\includegraphics[width=.75\linewidth,height=.34\textheight,keepaspectratio]{images/c1c8489ba81a9da7622c6c7dc7b9f98683641e33001cabf220709a7b50765048.jpg}\end{center}
+
+% Source PDF p. 201
+
+We see that v can charge a curve or a vertex of a smaller order significantly, or it can charge many vertices of arbitrary orders, but each of them just a little.
+
+We do this charging for all vertices v of order i on the lower envelope. A given vertex $v'$ of the arrangement can be charged only if it has level at most $k_{i}$, and it can be charged at most twice: The vertices of the lower envelope that might possibly charge $v'$ can be found by following the two curves passing through $v'$ to the right. So if $v'$ has order different from i-1, then it pays at most $\frac{2}{k_{i}}$, and if it has order i-1, then it can be charged 1 extra. Finally, each curve pays at most 1. Since at least 1 unit was paid for each vertex of order i on the lower envelope, we obtain
+
+\[
+f ^ {(i)} (n) \leq n + \frac {2}{k _ {i}} f _ {\leq k _ {i}} (n) + f _ {\leq k _ {i}} ^ {(i - 1)} (n).\tag{7.2}
+\]
+
+Next, we want to convert this into a recurrence involving only $f$ and $f^{(i)}$. To this end, we estimate $f_{\leq k}^{(i)}$ by following the proof of Clarkson's theorem on levels almost literally (as for the case of segments in Exercise 7.5.2). We obtain
+
+\[
+f _ {\leq k} ^ {(i)} (n) = O \Big (k ^ {2} f ^ {(i)} (\lfloor \frac {n}{k} \rfloor) \Big).
+\]
+
+By substituting this bound (and its analogue for $f_{\leq k}$) into the right-hand side of (7.2), we arrive at the system of inequalities
+
+\[
+f ^ {(i)} (n) \leq n + C \cdot \left(k _ {i} f (\lfloor \frac {n}{k _ {i}} \rfloor) + k _ {i} ^ {2} f ^ {(i - 1)} (\lfloor \frac {n}{k _ {i}} \rfloor)\right), \quad i = 1, 2, \dots , s,\tag{7.3}
+\]
+
+where C is a suitable constant and where we put $f^{(0)} = 0$. We also have $f \leq f^{(1)} + \cdots + f^{(s)}$.
+
+It remains to derive the bound $f(n) = O(n^{1 + \varepsilon})$ from this recurrence, which is not really difficult but still somewhat interesting. It is essential that $f(\lfloor \frac{n}{k_i} \rfloor)$ appears only with the coefficient $k_i$ on the right-hand side, in contrast to $f^{(i - 1)}(\lfloor \frac{n}{k_i} \rfloor)$, which has coefficient $k_i^2$.
+
+Let $\varepsilon > 0$ be small but fixed. Let us see what happens if we try to prove the bounds $f^{(i)}(n) \leq A_i n^{1 + \varepsilon}$ and $f(n) \leq An^{1 + \varepsilon}$ by induction on $n$ using (7.3), where the $A_i$ are suitable (large) constants and $A = \sum_{i=1}^{s} A_i$. The term $n$ on the right-hand side of (7.3) is small compared to $n^{1 + \varepsilon}$, and so we ignore it for the moment. We also neglect the floor functions. By substituting the inductive hypothesis $f^{(i)}(\lfloor \frac{n}{k_i} \rfloor) \leq A_i(\frac{n}{k_i})^{1 + \varepsilon}$ into the right-hand side of (7.3), we obtain roughly
+
+\[
+n ^ {1 + \varepsilon} (C A k _ {i} ^ {- \varepsilon} + C A _ {i - 1} k _ {i} ^ {1 - \varepsilon}) \leq n ^ {1 + \varepsilon} (C A k _ {i} ^ {- \varepsilon} + C A _ {i - 1} k _ {i}).
+\]
+
+For the induction to work, $A_{i}$ must be larger than the expression in parentheses. To make $A_{i}$ bigger than the second term in parentheses, we can set $A_{i} = 3Ck_{i}A_{i-1}$, say (the constant 3 is chosen to leave enough room for the other terms). Then $A_{i} = A_{1}C_{1}^{i-1}k_{2}k_{3}\cdots k_{i}$, with $C_{1} = 3C$. These $A_{i}$ grow fast, and so $A \approx A_{s}$. Then the requirement that $A_{i}$ be larger than the first term in parentheses yields, after a little simplification,
+
+% Source PDF p. 202
+
+\[
+k _ {i} ^ {\varepsilon} \geq C _ {1} ^ {s - i + 1} k _ {i + 1} k _ {i + 2} \dots k _ {s}.
+\]
+
+Therefore, the $k_{i}$ should decrease very fast with i. We can set $k_{s} = C_{1}^{1/\varepsilon}$ and $k_{i} = (C_{1}^{s-i+1}k_{i+1}k_{i+2}\cdots k_{s})^{1/\varepsilon}$. Now setting $A_{1}$, which is still a free parameter, sufficiently (enormously) large, we can make sure that the desired bounds $f^{(i)}(n) \leq A_{i}n^{1+\varepsilon}$ hold at least up to $n = k_{1}$, so that we can really use the recurrence (7.3) in the induction with the $k_{i}$ defined above. These considerations indicate that the induction works; to be completely sure, one should perform it once more in detail. But we leave this to the reader's diligence and declare Proposition 7.6.1 proved.
+
+\noindent\textbf{Bibliography and remarks.} The method shown in this section first appeared in Halperin and Sharir [HS94], who considered lower envelopes of curved objects in $R^{3}$.

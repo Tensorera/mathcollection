@@ -1,0 +1,69 @@
+% Source PDF p. 406
+
+\noindent\textbf{Example 7.1.} Let E be the elliptic curve $y^{2} = x^{3} + x$ having complex multiplication by Z[i], and let $\phi$ be the isogeny
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \phi : E \longrightarrow E, \quad \phi (x, y) = [ i ] (x, y) = (- x, i y).$}
+\]
+
+Then $\phi$ is a distortion map on E[N] for all primes N satisfying $N \equiv 3 \pmod{4}$. To see this, let $T \in E[N]$ be a point of exact order N, and suppose that some linear combination of T and $\phi(T)$ is zero. Then
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \begin{array}{r c l} [ a ] T + [ b ] \phi (T) = O & \Longleftrightarrow & [ a + b i ] (T) = O \\ & \Longrightarrow & [ a ^ {2} + b ^ {2} ] (T) = O \\ & \Longrightarrow & a ^ {2} + b ^ {2} \equiv 0 \pmod {N} \\ & \Longrightarrow & a \equiv b \equiv 0 \pmod {N}, \end{array}$}
+\]
+
+where the last line follows from the assumption that $N \equiv 3 \pmod{4}$. (See Exercise 3.26 for another example of a distortion map.)
+
+An alternative to the modified Weil pairing is the Tate–Lichtenbaum pairing
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \tau : E (K) / N E (K) \times E (K) [ N ] \longrightarrow K ^ {*} / (K ^ {*}) ^ {N},$}
+\]
+
+which we discuss in (XI §9). If $K$ is a finite (or local) field, then under appropriate conditions the Tate-Lichtenbaum pairing is nondegenerate, in which case we can define a nondegenerate pairing by
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \langle \cdot , \cdot \rangle : E (\mathbb {F} _ {q}) [ N ] \times E (\mathbb {F} _ {q}) [ N ] \longrightarrow \boldsymbol {\mu} _ {N}, \quad \langle P, Q \rangle = \tau (P, Q) ^ {(q - 1) / N}.$}
+\]
+
+From a practical perspective, the primary advantage of the Tate–Lichtenbaum pairing over the Weil pairing is that the former can be computed in roughly half the time that it takes to compute the latter (XI.9.3.2). In any case, there is a double-and-add algorithm for both pairings, so they are both easy to compute; see (XI §8) for details.
+
+Tripartite Diffie–Hellman Key Exchange 7.2. (Joux [120]) The following procedure allows Alice, Bob, and Carl to securely exchange a piece of information whose value none of them knows in advance:
+
+(1) Alice, Bob, and Carl agree on a finite field $\mathbb{F}_q$, an elliptic curve $E / \mathbb{F}_q$, a prime $N$, and a point $T \in E(\mathbb{F}_q)[N]$ such that there is a bilinear pairing
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \langle \cdot , \cdot \rangle : E (\mathbb {F} _ {q}) [ N ] \times E (\mathbb {F} _ {q}) [ N ] \longrightarrow \boldsymbol {\mu} _ {N}$}
+\]
+
+with the property that $\langle T, T \rangle$ is a primitive $N^{th}$ root of unity.
+
+(2) Alice, Bob, and Carl choose secret integers $a$, $b$, and $c$, respectively, and they compute
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \overbrace {A = [ a ] T} ^ {\text { Alice   computes   this }} \qquad \overbrace {B = [ b ] T} ^ {\text { Bob   computes   this }} \qquad \overbrace {C = [ c ] T} ^ {\text { Carl   computes   this }}.$}
+\]
+
+% Source PDF p. 407
+
+(3) Alice, Bob, and Carl publish the values of A, B, and C.
+
+(4) Alice, Bob, and Carl compute, respectively,
+
+\begin{center}\begin{adjustbox}{max totalsize={\linewidth}{.85\textheight}}\begin{tabular}{ccc}
+Alice computes this $\overbrace{\langle B,C\rangle^{a}}$, & Bob computes this $\overbrace{\langle A,C\rangle^{b}}$, & Carl computes this $\overbrace{\langle A,B\rangle^{c}}$. \\
+\end{tabular}\end{adjustbox}\end{center}
+
+(5) Alice, Bob, and Carl have now shared the value $\langle T, T \rangle^{abc}$.
+
+\noindent\textbf{Remark 7.3.} If Eve can solve the ECDLP, then she can certainly break tripartite Diffie–Hellman key exchange, since for example she can recover Alice's secret multiplier a from the publicly available points T and $A = [a]T$. However, Eve can also break the system if she can solve the discrete logarithm problem in the multiplicative group $F_{q}^{*}$. Thus Eve knows the values of T, A, and B, so if she can solve the DLP
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \langle T, T \rangle^ {m} = \langle A, B \rangle$}
+\]
+
+in $\mathbb{F}_q^*$, she recovers the value $m = ab$. From this she obtains Alice, Bob, and Carl's shared value by computing $\langle T, C \rangle^{ab}$.
+
+The DLP in $F_{q}^{*}$ can be solved in subexponential time (XI.4.1b), so it is currently significantly easier to solve the DLP in $F_{q}^{*}$ than it is to solve the ECDLP in $E(\mathbb{F}_{q})$. Thus tripartite Diffie–Hellman key exchange and other pairing-based cryptographic algorithms require that q be sufficiently large to preclude the solution of the DLP in $F_{q}^{*}$.
+
+Another cryptographic application of pairings on elliptic curves is a digital signature scheme that has extremely short signatures, as described in the following result of Boneh, Lynn, and Shacham [24]; see also [51, §24.1.3].

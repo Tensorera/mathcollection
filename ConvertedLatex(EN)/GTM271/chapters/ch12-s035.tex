@@ -1,0 +1,41 @@
+% Source PDF p. 232
+
+Gomory presented his results on fractional cuts in 1958 and it had an enormous immediate impact: reducing integer linear programming to a sequence of linear programs was a great theoretical breakthrough. However, when Gomory programmed his fractional cutting plane algorithm later that year, he was disappointed by the computational results. Convergence was often very slow.
+
+Gomory $[176]$ extended his approach to mixed integer linear programs in 1960, inventing the Gomory mixed integer cuts. Three years later, in 1963, Gomory $[177]$ states that these cuts were “almost completely computationally untested.” Surprisingly this statement was still true three decades later! During that period, the general view was that the Gomory cuts are mathematically elegant but impractical, even though there was scant evidence in the literature to justify this negative attitude. Gomory's mixed integer cuts were revived in 1996 [30], based on an implementation that added several cuts from the optimal simplex tableau at a time (instead of just one cut, as tried by Gomory when testing fractional cuts), reoptimized the resulting strengthened linear program, performed a few rounds of such cut generation, and incorporated this procedure in a branch-and-cut framework (instead of applying a pure cutting plane approach as Gomory had done). Incorporated in this way, Gomory's mixed integer cuts became an attractive component of integer programming solvers. In addition, linear programming solvers had become more stable by the 1990s.
+
+% Source PDF p. 233
+
+Commercial integer programming solvers, such as Cplex, started incorporating the Gomory mixed integer cuts in 1999. Bixby et al. [57] give a fascinating account of the evolution of the Cplex solver. They view 1999 as the transition year from the “old generation” of Cplex to the “new generation.” Their paper lists some of the key features in a 2002 “new generation” solver and compares the speedup in computing time obtained by enabling one feature versus disabling it, while keeping everything else unchanged. The average speedups obtained for each feature on a set of 106 instances are summarized in the next table (we refer the reader to [57] for information on the choice of the test set).
+
+\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{ll}
+Feature & Speedup factor \\
+Cuts & 54 \\
+Preprocessing & 11 \\
+Branching variable selection & 3 \\
+Heuristics & 1.5 \\
+\end{tabular}\end{center}
+
+The clear winner in these tests was cutting planes. Eight types of cutting planes were implemented in Cplex in 2002. Performing a similar experiment, disabling only one of the cut generators at a time, they obtained the following speedups in computing time.
+
+\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{ll}
+Cut type & Speedup factor \\
+Gomory mixed integer & 2.5 \\
+Mixed integer rounding & 1.8 \\
+Knapsack cover & 1.4 \\
+Flow cover & 1.2 \\
+Implied bounds & 1.2 \\
+Path & 1.04 \\
+Clique & 1.02 \\
+GUB cover & 1.02 \\
+\end{tabular}\end{center}
+
+% Source PDF p. 234
+
+Even when all the other cutting planes are used in Cplex (2002 version), the addition of Gomory mixed integer cuts by itself produces a solver that is two and a half times faster! As Bixby and his co-authors conclude “Gomory cuts are the clear winner by this measure.” In the above table, the Gomory mixed integer cuts are those generated from rows of optimal simplex tableaux. Note also the excellent performance of the mixed integer rounding inequalities. These are obtained using formula $(5.16)$ where the inequality $(5.15)$ is obtained by aggregating the constraints in $Ax \leq b$ using various heuristics. Knapsack cover and flow cover inequalities will be presented in Chap. 7.
+
+Note, however, that the textbook formulas for generating Gomory mixed integer and mixed integer rounding cuts are not used directly in open-source and commercial software that use finite numerical precision in the computations. These solvers perform additional steps to avoid the generation of invalid cuts, and of cuts that could substantially slow down the solution of the linear programs. These steps come in two flavors: some modify the cut coefficients slightly while others simply discard the cut. We will discuss briefly both types of steps, starting with the first type. Consider a bounded variable $x_{j}$ with upper and lower bounds no greater than L in absolute value (for example $L = 10^{4}$ ). When the coefficient of $x_{j}$ has a very small absolute value (say below $10^{-12}$ ) in a Gomory mixed integer cut, such a coefficient is set to 0 and the right-hand side of the cut is adjusted accordingly (using the upper bound when the coefficient of $x_{j}$ is positive, and the lower bound when it is negative). The resulting inequality is a slight weakening of the Gomory mixed integer cut, but it is numerically more stable. For the second issue, several parameters of a Gomory mixed integer cut are checked before adding it to the formulation. One such parameter is the value of f in formula (5.13): if f or 1 - f is too small, the cut is discarded. A reasonable cut off point is $10^{-2}$, i.e., only add Gomory mixed integer cuts for which $0.01 \leq f \leq 0.99$. One also usually discards cuts that have too large a ratio between the absolute values of the largest and smallest nonzero coefficients (this ratio is sometimes called the dynamism of the cut). A reasonable rule might be to discard Gomory mixed integer cuts with a dynamism in excess of $10^{6}$. Furthermore, in order to avoid fill-in of the basis inverse when solving the linear programming relaxations, one also discards cuts that are too dense. The first two parameters help reduce the generation of invalid cuts while the third helps solving the linear programs. A paper of Cook et al. [88] addresses the issue of always rounding coefficients in the “right” direction to keep valid cuts. Despite the various steps to make the Gomory mixed integer cut generation safer, it should be clear that any integer programming solver based on finite precision arithmetic will fail on some instances.
+
+% Source PDF p. 235
+
+Another issue that has attracted attention but still needs further investigation is the choice of the equations used to generate the Gomory mixed integer cuts: Gomory proposed to use the rows of the optimal simplex tableau but other equations can also be used. Balas and Saxena $[34]$, and Dash et al. $[107]$ showed that integer programming formulations can typically be strengthened very significantly by generating Gomory cuts from a well chosen set of equations. However, finding such a good family of equations efficiently remains a challenge.

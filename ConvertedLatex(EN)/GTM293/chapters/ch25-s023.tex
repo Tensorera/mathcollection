@@ -1,0 +1,57 @@
+% Source PDF p. 397
+
+\noindent\textbf{Theorem 24.10} (Holley's Inequalities). Let $\mu_1, \mu_2$ be probability densities on the finite poset $(S, \preceq)$, above. Suppose that $\mu_2$ is relatively log-convex with respect to $\mu_1$. Then $\mu_1 \leq^s \mu_2$.
+
+\noindent\textit{Proof.} The idea is to construct a monotone coupling of Markov chains having invariant probabilities with densities $\mu_{1}$, $\mu_{2}$, in a manner similar to that used in Markov Chain Monte Carlo (MCMC) simulations such as Propp-Wilson algorithm and the Gibbs sampler considered in Chapter 19. From here the result follows from Strassen's theorem for Markov chains (Theorem 24.8).
+
+We will employ the representation of configurations in $S = \{0,1\}^{\Lambda}$ as functions $\omega : \Lambda \to \{0,1\}$, with the coordinatewise partial order $\preceq$. The proof that $\mu_1 \leq^s \mu_2$ is achieved by constructing a monotone coupling $(\widetilde{X}, \widetilde{Y}) = \{(\widetilde{X}_n, \widetilde{Y}_n) : n \geq 0\}$ of aperiodic, irreducible Markov chains $X = \{X_n : n \geq 0\}$ and $Y = \{Y_n : n \geq 0\}$ on $S$ having stochastically ordered transition probabilities and invariant probabilities with densities $\mu_1, \mu_2$. The one-step transitions will involve simultaneous single coordinate changes designed so that an increase in a coordinate of $\widetilde{X}$ does not occur with a decrease in the same coordinate of $\widetilde{Y}$.
+
+For $\omega \in S$, $m \in \Lambda$, let $\omega^m$ denote the configuration obtained from $\omega$ by flipping the value of $\omega$ at $m$ from $\omega_m$ to $1 - \omega_m$.
+
+Let $N = |\Lambda|$, and let $p_1, p_2 \in (0, 1)$ to be determined. To construct a Markov chain with invariant probability density $\mu_1$, consider transitions with positive probability of the form $\omega \to \omega^m$ with one-step transition probabilities defined accordingly by
+
+\[
+\fitformula[.85\linewidth]{p (\omega , \omega^{m}) = \left\{ \begin{array}{l l} \frac{1}{N} p_{1} p_{2} & \mathrm{if} \omega_{m} = 0 \\ \frac{1}{N} p_{1} p_{2} \frac{\mu_{1} (\omega^{m})}{\mu_{1} (\omega)} & \mathrm{if} \omega_{m} = 1, \end{array} \right.}\tag{24.14}
+\]
+
+and $p(\omega,\omega)=1-\sum_{\eta:|\eta-\omega|_{1}=1}p(\omega,\eta)$, where $|\omega|_{1}=\sum_{m\in\Lambda}|\omega_{m}|$. The transition probability $q(\omega,\eta)$ is defined the same way with $\mu_{1}$ replaced by $\mu_{2}$. Naturally, $p_{1}$ must be sufficiently small to make $p(\omega,\omega)$, $q(\omega,\omega)$ both nonnegative. The parameter $p_{2}$ will be further restricted for the coupling construction. It is straightforward to check that $p(\omega,\eta)$ and $q(\omega,\eta)$ are aperiodic, with irreducible transition probabilities having time-reversible invariant probability densities $\mu_{1}\leq^{s}\mu_{2}$, respectively, e.g., using $(\omega^{m})^{m}=\omega$, $p(\omega,\omega^{m})\mu_{1}(\omega)=p(\omega^{m},\omega)\mu_{1}(\omega^{m})$.
+
+To show that for $\omega \preceq \eta$ one has $p(\omega, \cdot) \leq^{s} q(\eta, \cdot)$ it suffices by Theorem 24.8 to construct a monotone coupling. For this it will be useful to note that if $\mu_{2}$ is log-convex with respect to $\mu_{1}$ and $\omega \preceq \eta$, then when $\omega_{m} = 1$ and $\eta_{m} = 1$, one has $\omega \vee \eta^{m} = \eta$, and $\omega \wedge \eta^{m} = \omega^{m}$, $\mu_{2}(\eta)\mu_{1}(\omega^{m}) \geq \mu_{2}(\eta^{m})\mu_{1}(\omega)$. In particular,
+
+\[
+\fitformula[.85\linewidth]{\frac{\mu_{1} (\omega^{m})}{\mu_{1} (\omega)} \geq \frac{\mu_{2} (\eta^{m})}{\mu_{2} (\eta)}.}\tag{24.15}
+\]
+
+% Source PDF p. 398
+
+The coupling construction is as follows.
+
+Coupling Algorithm $^{9}$ Let $\omega \preceq \eta$.
+
+1. Toss a coin with probability $p_1$ for heads, $1 - p_1$ for tails. On the event $T$ that tail occurs, $(\omega, \eta) \to (\omega, \eta)$.
+
+2. Otherwise, on the event H that head occurs, independently select $M = m \in \Lambda$ (uniformly) with probability $\frac{1}{N}$, and make a transition from $(\omega, \eta)$ by a double or single coordinate flip according to the following conditional probabilities given $H \cap [M = m]$ depending on $(\omega, \eta)$:
+
+3. If $(\omega_{m},\eta_{m}) = (0,0)$, then for $0 < p_2$ sufficiently small for positivity of the indicated conditional probabilities,
+
+\[
+\fitformula{(\omega , \eta) \to \left\{ \begin{array}{l l} (\omega^{m}, \eta^{m}) & \text{ with   conditional   probability } p_{2} \\ (\omega , \eta) & \text{ with   conditional   probability } 1 - p_{2}. \end{array} \right.}
+\]
+
+4. If $(\omega_{m},\eta_{m}) = (1,1)$, then
+
+\[
+\fitformula{(\omega , \eta) \to \left\{ \begin{array}{l l} (\omega^{m}, \eta^{m}) & \text{ with   conditional   probability } p_{2} \frac{\mu_{2} (\eta^{m})}{\mu_{2} (\eta)} \\ (\omega^{m}, \eta) & \text{ with   conditional   probability } p_{2} (\frac{\mu_{1} (\omega^{m})}{\mu_{1} (\omega)} - \frac{\mu_{2} (\eta^{m})}{\mu_{2} (\eta)}) \\ (\omega , \eta) & \text{ with   conditional   probability } 1 - p_{2} \frac{\mu_{1} (\omega^{m})}{\mu_{1} (\omega)}. \end{array} \right.}
+\]
+
+5. If $(\omega_{m},\eta_{m}) = (0,1)$, then
+
+\[
+\fitformula{(\omega , \eta) \to \left\{ \begin{array}{l l} (\omega^{m}, \eta) & \text{ with   conditional   probability } p_{2} \\ (\omega , \eta^{m}) & \text{ with   conditional   probability } p_{2} \frac{\mu_{2} (\eta^{m})}{\mu_{2} (\eta)} \\ (\omega , \eta) & \text{ with   conditional   probability } 1 - p_{2} \{1 + \frac{\mu_{2} (\eta^{m})}{\mu_{2} (\eta)} \}. \end{array} \right.}
+\]
+
+It is straightforward to check, for example, that unconditionally on $H \cap [M = m]$, if $\omega_m = 0$, $\eta_m = 0$, then $p(\omega, \omega^m) = P_{(\omega, \eta)}(\tilde{X}_1 = \omega^m) = P_{(\omega, \eta)}(\tilde{X}_1 = \omega^m, \tilde{Y}_1 = \eta^m) = \frac{1}{N} p_1 p_2 = q(\eta, \eta^m) = P_{(\omega, \eta)}(\tilde{Y}_1 = \eta^m)$. Similarly, if $\omega_m = 1$, $\eta_m = 1$, then $p(\omega, \omega^m) = P_{(\omega, \eta)}(\tilde{X}_1 = \omega^m, \tilde{Y}_1 = \eta^m) + P_{(\omega, \eta)}(\tilde{X}_1 = \omega^m, \tilde{Y}_1 = \eta) = \frac{1}{N} p_1 p_2 \frac{\mu_2(\eta^m)}{\mu_2(\eta)} + \frac{1}{N} p_1 \left\{ \frac{\mu_1(\omega^m)}{\mu_1(\omega)} - \frac{\mu_2(\omega^m)}{\mu_2(\omega)} \right\} = \frac{1}{N} p_1 p_2 \frac{\mu_1(\omega^m)}{\mu_1(\omega)} \leq \frac{1}{N} p_1 p_2 \frac{\mu_2(\eta^m)}{\mu_2(\eta)} = q(\eta, \eta^m) = P_{(\omega, \eta)}(\tilde{Y}_1 = \eta^m)$, and so on.
+
+It follows from Strassen's theorem that for $\omega \preceq \eta$, $p(\omega, \cdot) \leq^{s} q(\eta, \cdot)$. Since $\mu_{1}$ and $\mu_{2}$ are densities of (time-reversible) invariant initial probabilities, for $p$ and $q$, respectively, it follows that $\mu_{1} \leq^{s} \mu_{2}$ by Theorem 24.8.
+
+\footnotetext[9]{The original coupling construction by Holley (1974) involved a monotone coupling of continuous parameter Markov chains. Converting it to a discrete parameter coupling was inspired by Roch (2020).}

@@ -1,0 +1,128 @@
+% Source PDF p. 157
+
+\textit{Example 9.} Let us factor n = 1829 by taking for $b_{i}$ all integers of the form $\left[\sqrt{1829k}\right]$ and $\left[\sqrt{1829k}\right] + 1$, $k = 1, 2, \ldots$, such that $b_{i}^{2} \mod n$ is a product of primes less than 20. For such $b_{i}$ we write $b_{i}^{2} \mod n = \prod_{j} p_{j}^{\alpha_{ij}}$ and tabulate the $\alpha_{ij}$. After taking k = 1, 2, 3, 4, we have the following table, in which the number at the top of the j-th column is $p_{j}$ and the entry in the i-th row beneath $p_{j}$ is the power of $p_{j}$ which occurs in $b_{i}^{2} \mod n$:
+
+\[
+\begin{array}{cccccccc} b_i & -1 & 2 & 3 & 5 & 7 & 11 & 13 \\ \hline
+ 42 & 1 & - & - & 1 & - & - & 1 \\ 43 & - & 2 & - & 1 & - & - & - \\ 61 & - & - & 2 & - & 1 & - & - \\ 74 & 1 & - & - & - & - & 1 & - \\ 85 & 1 & - & - & - & 1 & - & 1 \\ 86 & - & 4 & - & 1 & - & - & - \end{array}
+\]
+
+We now look for a subset of rows whose entries sum to an even number in each column. We see at a glance that the 2nd and 6th rows sum to the even row - 6 - 2 - - - . This leads to the congruence $(b_{2} \cdot b_{6})^{2} \equiv (2^{6/2} \cdot 5^{2/2})^{2} \mod n$, i.e., $(43 \cdot 86)^{2} \equiv 40^{2} \mod 1829$. But since
+
+% Source PDF p. 158
+
+$43 \cdot 86 \equiv 40 \mod 1829$, we have found only a trivial relationship. Thus, we have to look for another subset of rows which sum to a row of even numbers. We notice that the sum of the first three rows and the fifth row is $2 \cdot 2 \cdot 2 \cdot 2 - 2$, and this gives the congruence $(42 \cdot 43 \cdot 61 \cdot 85)^{2} \equiv (2 \cdot 3 \cdot 5 \cdot 7 \cdot 13)^{2} \mod n$, i.e., $1459^{2} \equiv 901^{2} \mod 1829$. We conclude that a factor of 1829 is $g.c.d.(1459 + 901, 1829) = 59$.
+
+\textit{Factor base algorithm.} We now summarize a systematic method to factor a very large $n$ using a random choice of the $b_i$. Choose an integer $y$ of intermediate size, for example, if $n$ is a 50-decimal-digit integer, we might choose $y$ to be a number with 5 or 6 decimal digits. Let $B$ consist of $-1$ and all primes $\leq y$. Choose a large number of random $b_i$, and try to express $b_i^2 \mod n$ (least absolute residue) as a product of the primes in $B$. Once you obtain a large quantity of $B$-numbers $b_i^2 \mod n (\pi(y) + 2$ is enough, where $\pi(y)$ denotes the number of primes $\leq y$), take the corresponding vectors in $\mathbf{F}_2^h$ (where $h = \pi(y) + 1$) and by row-reduction determine a subset of the $b_i$ whose corresponding $\overrightarrow{\epsilon}_i$ sum to zero. Then form $b = \prod b_i \mod n$ and $c = \prod p_j^{\gamma_j} \mod n$, as described above. Then $b^2 \equiv c^2 \mod n$. If $b \equiv \pm c \mod n$, start again with a new random collection of $B$-numbers (or, to be more efficient, choose a different subset of rows in the matrix of $\overrightarrow{\epsilon}$ 's which sum to zero, if necessary finding a few more $B$-numbers and their corresponding rows). When you finally obtain $b^2 \equiv c^2 \mod n$ and $b \not\equiv \pm c \mod n$, compute $g.c.d.(b + c,n)$, which will be a nontrivial factor of $n$.
+
+\textit{Heuristic time estimate.} We now give a very rough derivation of an estimate for the number of bit operations it takes to find a factor of a very large n using the algorithm described above. We shall use several simplifying assumptions and approximations, and in any case the result will only be a probabilistic estimate. If we are very unlucky in our random choice of $b_{i}$, then the algorithm will take longer.
+
+We shall need the following preliminary facts:
+
+Fact 1 (Stirling's formula). $\log(n!)$ is approximately $n \log n - n$.
+
+By “approximately,” we mean that the difference grows much more slowly than n as $n \longrightarrow \infty$. This can be proved by observing that $\log(n!)$ is the right-endpoint Riemann sum (with endpoints at 1, 2, 3, …) for the definite integral $\int_{1}^{n} \log x \, dx = n \log n - n + 1$.
+
+Fact 2. Given a positive integer $N$ and a positive number $u$, the total number of nonnegative integer $N$-tuples $\alpha_{j}$ such that $\sum_{j=1}^{N} \alpha_{j} \leq u$ is the binomial coefficient $\binom{[u]+N}{N}$.
+
+Here [ ] denotes the greatest integer function. Fact 2 can be proved by letting each $N$-tuple solution $\alpha_{j}$ correspond to the following choice of $N$ integers $\beta_{j}$ from among $1,2,\ldots,[u]+N$. Let $\beta_{1}=\alpha_{1}+1$, and for $j\geq1$ let $\beta_{j+1}=\beta_{j}+\alpha_{j+1}+1$, i.e., we choose the $\beta_{j}$ 's so that there are $\alpha_{j}$ numbers between $\beta_{j-1}$ and $\beta_{j}$. This gives a 1-to-1 correspondence between the number of solutions and the number of ways of choosing $N$ numbers from a set of $[u]+N$ numbers.
+
+% Source PDF p. 159
+
+Now, in order to estimate the time our algorithm takes, a crucial step is to estimate the probability that a random number less than x will be a product of primes less than y (where y is a number much less than x). To do this, we first let u denote the ratio $\frac{\log x}{\log y}$. That is, if x is an r-bit integer and y is an s-bit integer, then u is approximately the ratio of digits r/s.
+
+In the course of the computations, we shall want to make some simplifications by ignoring smaller terms. We shall do this under the assumption that u is much smaller than y. We let $\pi(y)$, as usual, denote the number of prime numbers which are $\leq y$. Since $\pi(y)$ is approximately equal to $y/\log y$, by the Prime Number Theorem, we are also assuming that we are working with values of u which are much smaller than $\pi(y)$. In a typical practical application of the algorithm, we might take y, u, x of approximately the following sizes:
+
+\[
+\begin{array}{l l} y \approx 10 ^ {6} & \text {(so that} \pi (y) \approx 7 \cdot 10 ^ {4} \text {and} \log y \approx 14); \\ u \approx 8; \\ x \approx 10 ^ {48}. \end{array}
+\]
+
+It is customary to let $\Psi(x, y)$ denote the number of integers $\leq x$ which are not divisible by any prime greater than $y$, i.e., the number of integers which can be written as a product $\prod p_j^{\alpha_j} \leq x$, where the product is over all primes $\leq y$ and the $\alpha_j$ are nonnegative integers. There is obviously a 1-to-1 correspondence between $\pi(y)$-tuples of nonnegative integers $\alpha_j$ for which $\prod_j p_j^{\alpha_j} \leq x$ and integers $\leq x$ which are not divisible by any prime greater than $y$. Thus, $\Psi(x, y)$ is equal to the number of integer solutions $\alpha_j$ to the inequality $\sum_{j=1}^{\pi(y)} \alpha_j \log p_j \leq \log x$, as we see by taking logarithms. We now observe that most of the $p_j$ 's have logarithms not too much less than $\log y$. This is because most of the primes less than $y$ have almost the same number of digits as $y$; only relatively few have many fewer digits and hence a much smaller logarithm. Thus, we shall allow ourselves to replace $\log p_j$ by $\log y$ in the previous inequality. Dividing both sides of the resulting inequality by $\log y$ and replacing $\log x / \log y$ by $u$, we can say that $\Psi(x, y)$ is approximately equal to the number of solutions of the inequality $\sum_{j=1}^{\pi(y)} \alpha_j \leq u$.
+
+We now make another important simplification, replacing the number of variables $\pi(y)$ by y. This might appear at first to be a rather reckless modification of our problem. And in fact, replacing $\pi(y)$ by y does introduce nontrivial terms; however, it turns out that those terms cancel, and the net result is the same as one would get by a much more careful approximation of $\Psi(x,y)$. Thus, we shall suppose that $\Psi(x,y)$ is roughly equal to the number of y-tuple nonnegative integer solutions to the inequality $\sum_{j=1}^{y}\alpha_{j}\leq u$.
+
+But, by Fact 2 (with $N = y$), this means that $\Psi(x, y)$ is approximately $\binom{[u]+y}{y}$. We now estimate $\log\left(\frac{\Psi(x, y)}{x}\right)$, which is the logarithm of the probability that a random integer between 1 and $x$ is a product of primes $\leq y$.
+
+% Source PDF p. 160
+
+Notice that $\log x = u \log y$, by the definition of u. We use the approximation for $\Psi(x, y)$ and Fact 1:
+
+\[
+\begin{array}{r l} & {\log \Big (\frac {\varPsi (x , y)}{x} \Big) \approx \log \Big (\frac {([ u ] + y) !}{[ u ] ! y !} \Big) - u \log y} \\ & {\qquad \approx ([ u ] + y) \log ([ u ] + y) - ([ u ] + y) -} \\ & {\qquad - ([ u ] \log [ u ] - [ u ]) - (y \log y - y) - u \log y.} \end{array}
+\]
+
+We now make some further approximations. First, we replace $[u]$ by u. Next, we note that, because u is assumed to be much smaller than y, we can replace $\log(u + y)$ by log y. After cancellation we obtain
+
+\[
+l o g \Big (\frac {\varPsi (x , y)}{x} \Big) \approx - u \log u,
+\]
+
+i.e.,
+
+\[
+\frac {\Psi (x , y)}{x} \approx u ^ {- u}.
+\]
+
+For example, this says that if $x \approx 10^{48}$ and $y \approx 10^{6}$ as above, then the probability that a random number between 1 and x is a product of primes $\leq y$ is about 1 out of $8^{8}$.
+
+We are now ready to estimate the number of bit operations required to carry out the factor base algorithm described above, where for simplicity we shall suppose that our factor base B consists of the first $h = \pi(y)$ primes, i.e., all primes $\leq y$. To make our analysis easier, we shall suppose that B does not include -1, and that we consider the least positive residue (rather than the least absolute residue) of $b_{i}^{2} \mod n$.
+
+Thus, we estimate the number of bit operations required to carry out the following steps: (1) choose random numbers $b_{i}$ between 1 and $n$ and express the least positive residue of $b_{i}^{2}$ modulo $n$ as a product of primes $\leq y$ if it can be so expressed, continuing until you have $\pi(y) + 1$ different $b_{i}$ 's for which $b_{i}^{2} \mod n$ is written as such a product; (2) find a set of linearly dependent rows in the corresponding $((\pi(y) + 1) \times \pi(y))$-matrix of zeros and ones to obtain a congruence of the form $b^{2} \equiv c^{2} \mod n$; (3) if $b \equiv \pm c \mod n$, repeat (1) and (2) with new $b_{i}$ until you obtain $b^{2} \equiv c^{2} \mod n$ with $b \not\equiv \pm c \mod n$, at which point find a nontrivial factor of $n$ by computing $g.c.d.(b + c, n)$.
+
+Assuming that the $b_{i}^{2} \mod n$ (meaning least positive residue of $b_{i}^{2}$ modulo n) are randomly distributed between 1 and n, by the argument above we expect that it will take approximately $u^{u}$ tries before we find a $b_{i}$ such that $b_{i}^{2} \mod n$ is a product of primes $\leq y$, where $u = \log n / \log y$. We will later decide how to choose y so as to minimize the length of time. The point is that choosing y large would make $u^{u}$ small, and so we would frequently encounter $b_{i}$ such that $b_{i}^{2} \mod n$ is a product of primes $\leq y$. However, in that case the factorization of $b_{i}^{2} \mod n$ into a product involving all of those primes — which we would have to do $\pi(y) + 1$ times — and
+
+% Source PDF p. 161
+
+then the row reduction of the matrix would all be very time consuming. Conversely, if we choose y fairly small, then the latter tasks would be easy, but it would take us a very long time to find any $b_{i}$ 's for which $b_{i}^{2} \mod n$ is divisible only by primes $\leq y$, because in that case $u^{u}$ would be very large. So y should be chosen in some intermediate range, as a compromise between these two extremes.
+
+In order to decide how y should be chosen, we first make a very rough estimate in terms of y (and n, of course) of the number of bit operations. We then minimize this with respect to y (using first year calculus and some simplifying approximations), and find our time estimate with y chosen so that the time is minimized.
+
+Suppose that $n$ is an $r$-bit integer and $y$ is an $s$-bit integer; then $u$ is very close to $r / s$. First of all, how many bit operations are needed for each test of a randomly chosen $b_{i}$? We claim that the number of operations is polynomial in $r$ and $y$, i.e., it is $O(r^{l}e^{ks})$ for some (fairly small) integers $k$ and $l$. It takes a fixed amount of time to generate a random bit, and so $O(r)$ bit operations to generate a random integer $b_{i}$ between 1 and $n$. Next, computing $b_{i}^{2} \mod n$ takes $O(r^{2})$ bit operations. We must then divide $b_{i}^{2} \mod n$ successively by all primes $\leq y$ which divide it evenly (and by any power of the prime that divides it evenly), hoping that when we're done we'll be left with 1. A simple way to do this (though not the most efficient) would be to divide successively by 2 and by all odd integers $p$ from 3 to $y$, recording as we go along what power of $p$ divides $b_{i}^{2} \mod n$ evenly. Notice that if $p$ is not prime, then it will not divide evenly, since we will have already removed from $b_{i}^{2} \mod n$ all of the factors of $p$. Since a division of an integer of $\leq r$ bits by an integer of $\leq s$ bits takes time $O(rs)$, we see that each test of a randomly chosen $b_{i}$ takes $O(rsy)$ bit operations.
+
+To complete step (1) requires testing approximately $u^{u}(\pi(y)+1)$ values of $b_{i}$, in order to find $\pi(y)+1$ values for which $b_{i}^{2} \mod n$ is a product of primes $\leq y$. Since $\pi(y)\approx\frac{y}{\log y}=O(y/s)$, this means that step (1) takes $O(u^{u}ry^{2})$ bit operations.
+
+Step (2) then involves operations which are polynomial in y and r (such as matrix reduction and finding b and c modulo n). Thus, step (2) takes $O(y^{j}r^{h})$ bit operations for some integers j and h. Each time we perform steps (1)–(2) there is at least a 50\% chance of success, i.e., of finding that $b \not\equiv \pm c \mod n$. More precisely, the chance of success is 50\% if n is divisible by only two distinct primes, and is greater if n is divisible by more primes. Thus, if we are satisfied with, say, a $1 - 2^{-50}$ probability of finding a non-trivial factor of n, it suffices to go through the steps 50 times. Taking this as good enough for all practical purposes, we end up with the estimate
+
+\[
+O (50 (u ^ {u} r ^ {2} y ^ {2} + y ^ {j} r ^ {h})) = O (r ^ {h} u ^ {u} y ^ {j}) = O (r ^ {h} u ^ {u} e ^ {k s}) = O (r ^ {h} (r / s) ^ {r / s} e ^ {k s}),
+\]
+
+for suitable integers $h$ and $k$.
+
+We now find y — equivalently, s — for which this time estimate is minimal. Since r, the number of bits in n, is fixed, this means minimizing $(r / s)^{r / s}e^{ks}$ with respect to $s$, or equivalently, minimizing its log, which is $\frac{r}{s}\log \frac{r}{s} + ks$. Thus, we set
+
+% Source PDF p. 162
+
+\[
+0 = \frac {d}{d s} \left(\frac {r}{s} \log \frac {r}{s} + k s\right) = - \frac {r}{s ^ {2}} \left(\log \frac {r}{s} + 1\right) + k \approx - \frac {r}{s ^ {2}} \log \frac {r}{s} + k,
+\]
+
+i.e., we choose s in such a way that ks is approximately equal to $\frac{r}{s}\log\frac{r}{s}$, in other words, in such a way that the two factors in $(r/s)^{r/s}e^{ks}$ are approximately equal. Because k is a constant, it follows from the above approximate equality that $s^{2}$ has the same order of magnitude as $r\log(r/s)=r(\log r-\log s)$, which means that s has order of magnitude between $\sqrt{r}$ and $\sqrt{r\log r}$. But this means that log s is approximately $\frac{1}{2}\log r$, and so, making the substitution $\log s\approx\frac{1}{2}\log r$, we transform the above relation to:
+
+\[
+0 \approx - \frac {r}{2 s ^ {2}} \log r + k, \quad \text { i   .   e   . }, \quad s \approx \sqrt {\frac {r}{2 k} \log r}.
+\]
+
+With this value of s, we now estimate the time. Since the two factors $(r/s)^{r/s}$ and $e^{ks}$ are approximately equal for our optimally chosen s, the time estimate simplifies to $O(e^{2ks}) = O(e^{\sqrt{2k} \sqrt{r \log r}})$. Replacing the constant $\sqrt{2k}$ by C, we finally obtain the following estimate for the number of bit operations required to factor an r-bit integer n:
+
+\[
+O \left(e ^ {C \sqrt {r \log r}}\right).
+\]
+
+The above argument was very rough. We made no attempt to justify our simplifications or bound the error in our approximate equalities. In addition, both our algorithm and our estimate of its running time are probabilistic.
+
+Until the advent of the number field sieve very recently (see the remark at the end of §5), all analyses of the running time of the best general-purpose factoring algorithms known led to estimates of the form $O\left(e^{C\sqrt{r\log r}}\right)$. In some cases, the estimates were proved rigorously, and in other cases they relied upon plausible but unproved conjectures. The main difference between the time estimates for the various competing algorithms was the constant C in the exponent. In this respect the factoring problem has had a history quite different from the primality problem considered in §1, where improvements in running time (especially of deterministic primality tests) have been dramatic. For a detailed survey and comparison of the factoring algorithms that were known in the early 1980's, see Pomerance's 1982 article cited in the references below.
+
+\textit{Remark.} Since $r = O(\log n)$, the above time estimate can also be expressed in the form
+
+\[
+\operatorname{Time} (\text { Factor } n) = O \left(e ^ {C \sqrt {\log n \log \log n}}\right).
+\]
+
+% Source PDF p. 163
+
+Except for the number field sieve, all of the asymptotically fast general factoring algorithms have conjectured running times of the above form with $C = 1 + \epsilon$ for $\epsilon$ arbitrarily small.
+
+\textit{Implications for RSA.} Recall that the security of the RSA public key cryptosystem (see §IV.2) depends upon the circumstance that factoring a very large integer of the form $n = pq$ is much more time consuming than the various tasks which legitimate users of the system must perform, tasks which are polynomial time or near-polynomial time (primality testing) as functions of the number $r$ of bits in $n$. We have just seen why time estimates $C_{\nu} \sqrt{r \log r}$.
+
+of the form $O(e^{C\sqrt{r\log r}})$ tend to arise when analyzing factoring algorithms. Since a polynomial function of $r$ can be written in the form $O(e^{C\log r})$, we see that for large $r$ the time required for factorization is indeed much larger than for polynomial time or near-polynomial time algorithms. (However, the

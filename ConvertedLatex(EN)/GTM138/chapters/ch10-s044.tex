@@ -1,0 +1,31 @@
+% Source PDF p. 194
+
+(1) The number of maps from $[1, n]$ to $[1, m]$ which are $n/m$-to-one is equal to $n! / ((n/m)!)^m$ hence can be quite large, especially when $m = n$ (which corresponds to the very important isomorphism problem). This is to be compared to the number of trials to be done with the LLL method, which is only equal to $m$. Hence, although LLL is slow, except when $n$ is very small (say $n \leq 4$), we suggest starting with the LLL method. If the answer is positive, which will in practice happen quite often, we can stop. If not, use the present method (or the purely algebraic method which is explained below).
+
+(2) To check that $s_h \in \mathbb{Z}$ we must of course compute the roots of $A(X)$ and $B(X)$ sufficiently accurately. Now however the error estimates are trivial (compared to the ones we would need using LLL), and if $s_h$ is sufficiently far away from an integer, it is very easy to prove rigorously that it is so.
+
+(3) We start of course by checking whether $s_1 \in \mathbb{Z}$, since this will eliminate most candidates for $\phi$.
+
+The above leads to the following algorithm.
+
+\par\medskip\noindent\textbf{Algorithm 4.5.2} (Subfield Problem Using Linear Algebra). Let $A(X)$ and $B(X)$ be primitive irreducible polynomials in Z[X] of degree m and n respectively defining number fields K and L. This algorithm determines whether or not K is isomorphic to a subfield of L, and if it is, gives an explicit isomorphism.
+
+% Source PDF p. 195
+
+\par\noindent\textbf{1. [Trivial check]} If $m \nmid n$, output NO and terminate the algorithm.
+
+\par\noindent\textbf{2. [Reduce to algebraic integers]} Set $a \leftarrow \ell(A)$, $b \leftarrow \ell(B)$ (the leading terms of $A$ and $B$), and set $A(X) \leftarrow a^{m-1}A(X/a)$ and $B(X) \leftarrow b^{n-1}B(X/b)$.
+
+\par\noindent\textbf{3. [Check discriminants]} For every odd prime p such that $v_{p}(d(A))$ is odd, check that $p^{n/m} \mid d(B)$ (where $d(A)$ and $d(B)$ are computed using Algorithm 3.3.7). If this is not the case, output NO and terminate the algorithm. If for some reason $d(K)$ and $d(L)$ are known or cheaply computed, replace these checks by the single check $d(K)^{n/m} \mid d(L)$.
+
+\par\noindent\textbf{4. [Compute roots]} Using Algorithm 3.6.6, compute the complex roots $\alpha_{i}$ and $\beta_{i}$ of $A(X)$ and $B(X)$ to a reasonable accuracy (it may be necessary to have more accuracy in the later steps).
+
+5. [Loop on $\phi$ ] For each $n/m$ to one map $\phi$ from $[1, n]$ to $[1, m]$ execute steps 6 and 7. If all the maps have been examined without termination of the algorithm, output NO and terminate the algorithm.
+
+6. [Check $s_1 \in \mathbb{Z}$ ] Let $s_1 \leftarrow \sum_{1 \leq i \leq n} \alpha_{\phi(i)} \beta_i$. If $s_1$ is not close to an integer (this is a rigorous statement, since it depends only on the chosen approximations to the roots), take the next map $\phi$ in step 5.
+
+Otherwise, check whether $s_{h} \leftarrow \sum_{1 \leq i \leq n} \alpha_{\phi(i)} \beta_{i}^{h}$ are also close to an integer for $h = 2, \ldots, n - 1$. As soon as this is not the case, take the next map $\phi$ in step 5.
+
+\par\noindent\textbf{7. [Compute polynomial]} (Here the $s_h$ are all close to integers.) Set $s_h \leftarrow \lfloor s_h \rfloor$ (the nearest integer to $s_h$). Compute by induction $t_k \leftarrow \operatorname{Tr}_{L/\mathbb{Q}}(\beta_1^k)$ for $0 \leq k \leq 2n - 2$, and using Algorithm 2.2.1 or a Gauss-Bareiss variant, find the unique solution to the linear system $\sum_{0 \leq j < n} x_j t_{j + h} = s_h$ for $0 \leq h < n$ (note that we know that $d(B)x_j \in \mathbb{Z}$ so we can avoid rational arithmetic), and set $P(X) \leftarrow \sum_{0 \leq j < n} x_j X^j$.
+
+\par\noindent\textbf{8. [Finished?]} Using the variant of Horner's rule explained in Section 4.5.1, check whether $A(P(X)) \equiv 0 \pmod{B(X)}$. If this is the case, then output YES, output also the polynomial $P(bX) / a$ which gives the isomorphism explicitly, and terminate the algorithm. Otherwise, using Algorithm 3.6.6 (or, even more simply, a few Newton iterations to obtain a higher precision) recompute the roots $\alpha_{i}$ and $\beta_{i}$ to a greater accuracy and go to step 6.

@@ -1,0 +1,116 @@
+% Source PDF p. 178
+
+\noindent\textbf{Theorem 8.25} There exists a unique trigonometric polynomial
+\[
+q_{n} (t) = \frac{a_{0}}{2} + \sum_{k = 1}^{n - 1} [ a_{k} \cos k t + b_{k} \sin k t ] + \frac{a_{n}}{2} \cos n t
+\]
+satisfying the interpolation property
+\[
+q_{n} \left(\frac{\pi j}{n}\right) = y_{j}, \quad j = 0, \dots , 2 n - 1.
+\]
+Its coefficients are given by
+\[
+a_{k} = \frac{1}{n} \sum_{j = 0}^{2 n - 1} y_{j} \cos \frac{\pi j k}{n}, \quad k = 0, \dots , n,
+\]
+\[
+b_{k} = \frac{1}{n} \sum_{j = 0}^{2 n - 1} y_{j} \sin \frac{\pi j k}{n}, \quad k = 1, \dots , n - 1.
+\]
+Obviously, the trigonometric interpolation polynomials of Theorems 8.24 and 8.25 may be viewed as discretized versions of the Fourier series, where the integrals giving the coefficients of the Fourier series (see Problem 3.20) are approximated by the rectangular quadrature rule at an equidistant grid (see Corollary 9.27). Therefore, trigonometric interpolation on an equidistant grid is also known as the discrete Fourier transform.
+
+An effective numerical evaluation of trigonometric polynomials can be done analogously to the Horner scheme for algebraic polynomials. For the polynomial
+\[
+p (z) = \sum_{k = 0}^{n} c_{k} z^{k}
+\]
+the recursion (6.10) of the Horner scheme has the form
+\[
+b_{k - 1} = b_{k} z + c_{k - 1}, \quad k = n, \dots , 1,
+\]
+starting with $b_{n}=c_{n}$, and it delivers $p(z)=b_{0}$. Assuming that the coefficients $c_{k}$ are real, we substitute $z=e^{it}$ and separate into real and imaginary parts, $b_{k}=u_{k}+iv_{k}$, to obtain $u_{n}=c_{n}$, $v_{n}=0$, and the recursion
+\[
+u_{k - 1} = u_{k} \cos t - v_{k} \sin t + c_{k - 1}, \quad v_{k - 1} = u_{k} \sin t + v_{k} \cos t,
+\]
+for $k = n - 1, \ldots, 1$. From this we find
+\[
+u_{0} = \sum_{k = 0}^{n} c_{k} \cos k t, \quad v_{0} = \sum_{k = 1}^{n} c_{k} \sin k t;
+\]
+i.e., the evaluation of a trigonometric polynomial at a point t can be reduced to the evaluation of $\sin t$ and $\cos t$ and $O(n)$ additions and multiplications.
+
+% Source PDF p. 179
+
+To compute all the coefficients $a_{k}$ and $b_{k}$ in Theorem 8.24 or 8.25 by this approach requires $O(n^{2})$ additions and multiplications.
+
+By the fast Fourier transform, which is attributed to Cooley and Tukey (1965) and which was known already to Gauss, the computational costs can be reduced even further. The main idea is to exploit the symmetries of $e^{2\pi ij/n}$ if n is a power of two, say $n = 2^{p}$ with $p \in N$. We briefly explain the fast Fourier transform algorithm for the evaluation of the discrete Fourier transform in the complex form
+\[
+c_{k} = \frac{1}{n} \sum_{j = 0}^{n - 1} y_{j} e^{- \frac{2 \pi i}{n} k j}, \quad k = 0, \dots , n - 1.\tag{8.22}
+\]
+Let $m := n/2 = 2^{p-1}$ and $\omega := e^{-2\pi i/n}$. Then $\omega^n = 1$, $\omega^m = -1$, and (8.22) reads
+\[
+c_{k} = \frac{1}{n} \sum_{j = 0}^{n - 1} y_{j} \omega^{k j}, \quad k = 0, \dots , n - 1.
+\]
+Now, the basic idea of the Cooley–Tukey algorithm is to break this sum into two parts for j even and j odd; i.e.,
+\[
+c_{k} = \frac{1}{2} \gamma_{k} + \frac{1}{2} \omega^{k} \delta_{k}, \quad k = 0, \dots , n - 1,
+\]
+where
+\[
+\gamma_{k} := \frac{1}{m} \sum_{j = 0}^{m - 1} y_{2 j} \omega^{2 j k}, \quad \delta_{k} := \frac{1}{m} \sum_{j = 0}^{m - 1} y_{2 j + 1} \omega^{2 j k}, \quad k = 0, \dots , n - 1.
+\]
+Since $\omega^2 = e^{-2\pi i / m}$, we have $\gamma_{k + m} = \gamma_k$ and $\delta_{k + m} = \delta_k$, and therefore
+\[
+c_{k} = \frac{1}{2} \gamma_{k} + \frac{1}{2} \omega^{k} \delta_{k}, c_{k + m} = \frac{1}{2} \gamma_{k} - \frac{1}{2} \omega^{k} \delta_{k}, k = 0, \dots , m - 1.
+\]
+Obviously, the $\gamma_{k}, \delta_{k}, k = 0, \ldots, m - 1$, represent a discrete Fourier transform of length m = n/2. Hence, the discrete Fourier transform of length n is reduced to two discrete Fourier transforms of length n/2 followed by n multiplications and n additions. If this is done recursively, we arrive at the following operation count. Assuming that the $\omega^{k}, k = 1, \ldots, m - 1$, are precomputed, let $M_{p}$ denote the number of additions and multiplications needed for the Fourier transform of length $n = 2^{p}$. Then,
+\[
+M_{p} = 2 M_{p - 1} + 2^{p + 1}
+\]
+with $M_{0}=0$. From this, by induction, it follows that
+\[
+M_{p} = p 2^{p + 1} = 2 n \log_{2} n,
+\]
+% Source PDF p. 180
+
+i.e., that the computational cost is reduced significantly from order $O(n^{2})$ to order $O(n \log_{2} n)$.
+
+The actual numerical implementation is based on writing the indices k and j in a binary representation
+\[
+k = \left[ k_{0}, \dots , k_{p - 1} \right] = \sum_{q = 0}^{p - 1} k_{q} 2^{q}, \quad j = \left[ j_{0}, \dots , j_{p - 1} \right] = \sum_{q = 0}^{p - 1} j_{q} 2^{q}
+\]
+with $k_q, j_q \in \{0, 1\}$ for $q = 0, \ldots, p - 1$. Then
+\[
+e^{- \frac{2 \pi i}{n} k j} = \prod_{q = 0}^{p - 1} e^{- \frac{2 \pi i j_{q}}{2 p - q} [ k_{0}, \dots , k_{p - q - 1} ]},
+\]
+since
+\[
+e^{- 2 \pi i j_{q} k_{r} 2^{q + r - p}} = 1
+\]
+for $q + r \geq p$. Inserting this into (8.22), we can split the long sum into $p$ nested short sums, and the Fourier transform becomes
+\[
+c_{k} = \frac{1}{n} \sum_{j_{0} = 0}^{1} e^{- \frac{2 \pi i j_{0}}{2^{p}} [ k_{0}, \dots , k_{p - 1} ]} \times \sum_{j_{1} = 0}^{1} e^{- \frac{2 \pi i j_{1}}{2^{p} - 1} [ k_{0}, \dots , k_{p - 2} ]}
+\]
+\[
+\times \dots \times \sum_{j_{p - 1} = 0}^{1} e^{- \frac{2 \pi i j_{p - 1}}{2} k_{0}} y_{[ j_{0}, \dots , j_{p - 1} ]}.
+\]
+Define the intermediate sums
+\[
+S_{[ j_{0}, \dots , j_{p - q - 1}, k_{q - 1}, \dots , k_{0} ]}^{q} := \sum_{j_{p - q} = 0}^{1} e^{- \frac{2 \pi i j_{p - q}}{2 p - q} [ k_{0}, \dots , k_{q - 1} ]}
+\]
+\[
+\times \dots \times \sum_{j_{p - 1} = 0}^{1} e^{- \frac{2 \pi i j_{p - 1}}{2} k_{0}} y_{[ j_{0}, \dots , j_{p - 1} ]}
+\]
+for $q = 1,\dots ,p$ and $j_0,\ldots ,j_{p - q - 1},k_{q - 1},\ldots ,k_0\in \{0,1\}$. Then clearly,
+\[
+c_{[ k_{0}, \dots , k_{p - 1} ]} = \frac{1}{n} S_{[ k_{p - 1}, \dots , k_{0} ]}^{p},\tag{8.23}
+\]
+and setting
+\[
+S_{[ j_{0}, \dots , j_{p - 1} ]}^{0} = y_{[ j_{0}, \dots , j_{p - 1} ]},
+\]
+we have the recursive relation
+\[
+\begin{array}{r l} S_{[ j_{0}, \ldots , j_{p - q - 1}, k_{q - 1}, \ldots , k_{0} ]}^{q} = S_{[ j_{0}, \ldots , j_{p - q - 1}, 0, k_{q - 2}, \ldots , k_{0} ]}^{q - 1} \\ & + S_{[ j_{0}, \ldots , j_{p - q - 1}, 1, k_{q - 2}, \ldots , k_{0} ]}^{q - 1} e^{- \frac{2 \pi i}{2 p - q} [ k_{0}, \ldots , k_{q - 1} ]} \end{array}
+\]
+% Source PDF p. 181
+
+for $q = 1, \ldots, p$. Each step of these p recursions requires n additions and n multiplications. Hence, the total computational cost is indeed of order $O(n \log_{2} n)$. For more details of the actual numerical implementation and, in particular, on how to effectively perform the so-called bit reversal in order to arrange the result (8.23) in the natural order, we refer to [45].
+
+The error analysis for trigonometric interpolation is more complicated than the error analysis of the previous section for polynomial interpolation. Denote by $L_{n}: C[0,2\pi] \to T_{n}$ the trigonometric interpolation operator that maps the function f onto its trigonometric interpolation polynomial $L_{n}f$. For equidistant grids, by Problems 8.12 and 8.13 we have convergence $\|L_{n}f - f\|_{2} \to 0$, $n \to \infty$, for each continuous $2\pi$ -periodic function f and $\|L_{n}f - f\|_{\infty} \to 0$, $n \to \infty$, for each continuously differentiable $2\pi$ -periodic function f. For a detailed error analysis we refer to [49].

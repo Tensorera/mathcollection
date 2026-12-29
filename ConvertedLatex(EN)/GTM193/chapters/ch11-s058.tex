@@ -1,0 +1,31 @@
+% Source PDF p. 397
+
+(1) Note that this subalgorithm can be used only in very small cases (say, $|G| \leq 24$ ) because of the difficulty of computing $Cl_i(N / K)$ when $|G| = [N : K]$ is large. This is in marked contrast to the Galois case.
+
+(2) To compute the Galois group G, it is easy to adapt the methods given in [Coh0, Section 6.3] to the relative case (Exercise 12). Since [Coh0] treats only degrees up to 7, we refer to [Eic-Oli] and [Gei] for degrees up to 12. Note that here the degree refers to the degree of L/K and not, of course, to the degree of N/K.
+
+We can now write the main algorithm for solving norm equations, whose proof is immediate from the results of the preceding sections.
+
+\noindent\textbf{Algorithm 7.5.15} (Solving Relative Norm Equations). Let L/K be an extension of number fields and $a \in K^{*}$. This algorithm finds an $x \in L^{*}$ such that $a = \mathcal{N}_{L/K}(x)$, or outputs a message saying that x does not exist.
+
+1. [Compute $S_0$ ] Using either Algorithm 7.5.13 if $L / K$ is Galois or Algorithm 7.5.14 if $L / K$ is non-Galois, compute a suitable set $S_0$ of prime ideals of $K$.
+
+2. [Compute $S$ ] Set $S \leftarrow S_0$. Using Algorithm 2.3.22, factor the ideal $a\mathbb{Z}_K$ into a power product of prime ideals, and for every $\mathfrak{p} \mid a$, set $S \leftarrow S \cup \{\mathfrak{p}\}$.
+
+3. [Compute $S$-units] Using Algorithm 7.4.8, compute $S$-units $\varepsilon_0, \ldots, \varepsilon_s$ of $K$ and $S$-units $\eta_0, \ldots, \eta_t$ of $L$ such that
+\[
+\fitvolume{$\displaystyle U _ {S} (K) = (\mathbb {Z} / w (K) \mathbb {Z}) \varepsilon_ {0} \oplus \bigoplus_ {1 \leq i \leq s} \mathbb {Z} \varepsilon_ {i}$}
+\]
+and
+\[
+\fitvolume{$\displaystyle U _ {S} (L) = (\mathbb {Z} / w (L) \mathbb {Z}) \eta_ {0} \oplus \bigoplus_ {1 \leq j \leq t} \mathbb {Z} \eta_ {j}.$}
+\]
+% Source PDF p. 398
+
+4. [Compute discrete logarithms] Using a discrete logarithm algorithm in $U_{S}(K)$ (Exercise 13), compute exponents $y_{i}$ and $p_{i,j}$ such that
+\[
+\fitvolume{$\displaystyle a = \prod_ {0 \leq i \leq s} \varepsilon_ {i} ^ {y _ {i}} \quad \text { and } \quad \mathcal {N} _ {L / K} (\eta_ {j}) = \prod_ {0 \leq i \leq s} \varepsilon_ {i} ^ {p _ {i, j}}.$}
+\]
+5. [Solve system] Using Algorithm 4.1.23, look if there exists a solution $X = (x_{j})$ to the mixed system of linear equations and congruences $\sum_{0 \leq j \leq t} p_{i,j} x_{j} = y_{i}$ for $1 \leq i \leq s$ and $\sum_{0 \leq j \leq t} p_{0,j} x_{j} \equiv y_{0} (\text{mod } w(K))$. If such a solution does not exist, our norm equation has no solution, so terminate the algorithm.
+
+6. [Terminate] Output $x \leftarrow \prod_{0 \leq j \leq t} \eta_{j}^{x}$, as a solution of our norm equation and terminate the algorithm.

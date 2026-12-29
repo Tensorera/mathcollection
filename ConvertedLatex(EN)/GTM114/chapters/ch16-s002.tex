@@ -1,0 +1,43 @@
+% Source PDF p. 149
+
+\textit{Example 1.} Let us factor 91 by choosing $f(x) = x^2 + 1$, $x_0 = 1$. Then we have $x_1 = 2$, $x_2 = 5$, $x_3 = 26$, etc. We find that $g.c.d.(x_3 - x_2, n) = g.c.d.(21, 91) = 7$, so 7 is a factor. Of course, this is a trivial example: we could have found the factor 7 faster by trial division.
+
+In the rho method it is important to choose a polynomial $f(x)$ which maps Z/nZ to itself in a rather disjointed, “random” way. For example, we shall later see that $f(x)$ must not be a linear polynomial, and in fact, should not give a 1-to-1 map.
+
+Let us suppose that $f(x)$ is a “random” map from Z/nZ to itself, and compute how long we expect to have to wait before we have two iterations $x_{j}$ and $x_{k}$ such that $x_{j} - x_{k}$ has a nontrivial common factor with n. We do this by finding for a fixed divisor r of n (which, in practice, is not yet known to us) the average (taken over all maps from Z/nZ to itself and over all values $x_{0}$) of the first index k such that there exists j < k with $x_{j} \equiv x_{k} \mod r$. In other words, we regard $f(x)$ as a map from Z/rZ to itself and ask how many iterations are required before we encounter the first repetition of values $x_{k} = x_{j}$ in Z/rZ.
+
+\textit{Proposition V.2.1.} Let S be a set of r elements. Given a map f from S to S and an element $x_{0} \in S$, let $x_{j+1} = f(x_{j})$ for $j = 0, 1, 2, \ldots$. Let $\lambda$ be a positive real number, and let $\ell = 1 + [\sqrt{2\lambda r}]$. Then the proportion of pairs $(f, x_{0})$ for which $x_{0}, x_{1}, \ldots, x_{\ell}$ are distinct, where f runs over all maps from S to S and $x_{0}$ runs over all elements of S, is less than $e^{-\lambda}$.
+
+\textit{Proof.} The total number of pairs is $r^{r+1}$, because there are r choices of $x_{0}$, and for each of the r different $x \in S$ there are r choices of $f(x)$. How many pairs $(f, x_{0})$ are there for which $x_{0}, x_{1}, \ldots, x_{\ell}$ are distinct? There are r choices for $x_{0}$, there are r-1 choices for $f(x_{0}) = x_{1}$ (since this cannot equal $x_{0}$), there are r-2 choices for $f(x_{1}) = x_{2}$, and so on, until $f(x)$ has been defined for $x = x_{0}, x_{1}, \ldots, x_{\ell-1}$. Then the value of $f(x)$ for each of the $r - \ell$ remaining x is arbitrary, i.e., there are $r^{r-\ell}$ possibilities for those values. Hence, the total number of possible ways of choosing $x_{0}$ and assigning the values $f(x)$ so that $x_{0}, \ldots, x_{\ell}$ are distinct is:
+
+% Source PDF p. 150
+
+\[
+r ^ {r - \ell} \prod_ {j = 0} ^ {\ell} (r - j),
+\]
+
+and the proportion of pairs having the stated property (i.e., the above number divided by $r^{r+1}$) is
+
+\[
+r ^ {- \ell - 1} \prod_ {j = 0} ^ {\ell} (r - j) = \prod_ {j = 1} ^ {\ell} \left(1 - \frac {j}{r}\right).
+\]
+
+The proposition states that the log of this is less than $-\lambda$ (where $\ell = 1 + [\sqrt{2\lambda r}]$). To prove the proposition, then, we take the log of the product on the right, and use the fact that $\log(1-x) < -x$ for 0 < x < 1 (geometrically, this is simply the fact that the logarithm curve remains under the line which is tangent to it at the point $(1,0)$). Using the formula for the sum of the first $\ell$ integers, we have:
+
+\[
+\log \left(\prod_ {j = 1} ^ {\ell} \left(1 - \frac {j}{r}\right)\right) <   \sum_ {j = 1} ^ {\ell} - \frac {j}{r} = \frac {- \ell (\ell + 1)}{2 r} <   \frac {- \ell^ {2}}{2 r} <   \frac {- (\sqrt {2 \lambda r}) ^ {2}}{2 r} = - \lambda ,
+\]
+
+as required. This completes the proof of the proposition.
+
+The significance of Proposition V.2.1 is that it gives an estimate for the probable length of time of the rho method, provided that we assume that our polynomial behaves like an average map from Z/rZ to itself. Before explaining this estimate, we make a slight refinement of the rho method in the interest of efficiency.
+
+Recall that the rho method works by successively computing $x_{k} = f(x_{k-1})$ and comparing $x_{k}$ with the earlier $x_{j}$ until we find a pair satisfying $g.c.d.(x_{k} - x_{j}, n) = r > 1$. But as k becomes large, it becomes very time-consuming to have to compute $g.c.d.(x_{k} - x_{j}, n)$ for each j < k. We now describe a way to carry out the algorithm so as to make only one g.c.d. computation for each k. First, observe that, once there is a $k_{0}$ and $j_{0}$ such that $x_{k_{0}} \equiv x_{j_{0}} \mod r$ for some divisor $r|n$, we then have the same relation $x_{k} \equiv x_{j} \mod r$ for any pair of indices j, k having the same difference $k - j = k_{0} - j_{0}$. To see this, simply set $k = k_{0} + m$, $j = j_{0} + m$, and apply the polynomial f to both sides of the congruence $x_{k_{0}} \equiv x_{j_{0}} \mod r$ repeatedly, i.e., m times.
+
+We now describe how the rho algorithm works. We successively compute the $x_{k}$, and for each k we proceed as follows. Suppose k is an $(h+1)$-bit integer, i.e., $2^{h} \leq k < 2^{h+1}$. Let j be the largest h-bit integer: $j = 2^{h} - 1$. We compare $x_{k}$ with this particular $x_{j}$, i.e., we compute g.c.d. $(x_{k} - x_{j}, n)$. If this g.c.d. gives a nontrivial factor of n, we stop; otherwise we move on to $k + 1$.
+
+This modified approach has the advantage that we compute only one g.c.d. for each k. It has the disadvantage that we probably will not detect the first time there is a $k_{0}$ such that g.c.d. $(x_{k_{0}}-x_{j_{0}},n)=r>1$ for some $j_{0}<k_{0}$.
+
+% Source PDF p. 151
+
+However, before long we will detect such a pair $x_{k}$, $x_{j}$ whose difference has a common factor with n. Namely, suppose that $k_{0}$ has $h + 1$ bits. Set $j = 2^{h+1} - 1$ and $k = j + (k_{0} - j_{0})$, in which case j is the largest $(h + 1)$-bit integer and k is an $(h + 2)$-bit integer such that g.c.d. $(x_{k} - x_{j}, n) > 1$. Notice that we have $k < 2^{h+2} = 4 \cdot 2^{h} \leq 4k_{0}$.

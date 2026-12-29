@@ -1,0 +1,87 @@
+% Source PDF p. 280
+
+\begin{exercise}
+\textbf{Exercise 3.} Suppose that M is a finitely generated R-module. As usual, $M_{t}$ denotes the set of homogeneous elements of M of degree t.
+
+a. Prove that $M_{t}$ is a finite dimensional vector space over the field $k$ and that $M_{t} = \{0\}$ for $t \ll 0$. Hint: Use the surjective map $\varphi$ constructed above.
+
+b. Let $\psi : M \to M$ be a graded homomorphism of degree zero. Prove that $\psi$ is an isomorphism if and only if $\psi : M_t \to M_t$ is onto for every $t$. Conclude that $\psi$ is an isomorphism if and only if it is onto.
+
+\end{exercise}
+Another example of a graded homomorphism is given by an $m \times p$ matrix A all of whose entries are homogeneous polynomials of degree d in the ring R. Then A defines a graded homomorphism $\varphi$ of degree d by matrix multiplication
+
+\[
+\varphi : R ^ {p} \to R ^ {m}
+\]
+
+\[
+f \mapsto A f.
+\]
+
+If desired, we can also consider A as defining a graded homomorphism of degree zero from the shifted module $R(-d)^{p}$ to $R^{m}$. Similarly, if the entries of the jth column are all homogeneous polynomials of degree $d_{j}$, but the degree varies with the column, then A defines a graded homomorphism of degree zero
+
+\[
+R (- d _ {1}) \oplus \dots \oplus R (- d _ {p}) \rightarrow R ^ {m}.
+\]
+
+Still more generally, a graded homomorphism of degree zero
+
+\[
+R (- d _ {1}) \oplus \dots \oplus R (- d _ {p}) \rightarrow R (- c _ {1}) \oplus \dots \oplus R (- c _ {m})
+\]
+
+is defined by an $m \times p$ matrix A where the ij entry $a_{ij} \in R$ is homogeneous of degree $d_{j} - c_{i}$ for all i, j. We will call a matrix A satisfying this condition for some collection $d_j$ of column degrees and some collection $c_i$ of row degrees a graded matrix over $R$.
+
+% Source PDF p. 281
+
+The reason for discussing graded matrices in detail is that these matrices appear in free resolutions of graded modules over R. For example, consider the resolution of the homogeneous ideal
+
+\[
+M = \langle z ^ {3} - y w ^ {2}, y z - x w, y ^ {3} - x ^ {2} z, x z ^ {2} - y ^ {2} w \rangle
+\]
+
+in $R = k[x, y, z, w]$ from (1.13) of this chapter, computed using Macaulay 2. The ideal itself is the image of a graded homomorphism of degree zero
+
+\[
+R (- 3) \oplus R (- 2) \oplus R (- 3) ^ {2} \rightarrow R,
+\]
+
+where the shifts are just the negatives of the degrees of the generators, ordered as above. The next matrix in the resolution:
+
+\[
+A = \left( \begin{array}{c c c c} - y ^ {2} & - x z & - y w & - z ^ {2} \\ z & w & 0 & 0 \\ x & y & - z & - w \\ 0 & 0 & x & y \end{array} \right)
+\]
+
+(whose columns generate the module of syzygies on the generators of M) defines a graded homomorphism of degree zero
+
+\[
+R (- 4) ^ {4} \xrightarrow {A} R (- 2) \oplus R (- 3) ^ {3}.
+\]
+
+In other words, $d_{j} = 4$ for all j, and $c_{2} = c_{3} = c_{4} = 3$, $c_{1} = 2$ in the notation as above, so all entries on rows 2, 3, 4 of A are homogeneous of degree 4 - 3 = 1, while those on row 1 have degree 4 - 2 = 2. The whole resolution can be written in the form
+
+\[
+0 \to R (- 5) \to R (- 4) ^ {4} \to R (- 2) \oplus R (- 3) ^ {3} \to M \to 0,\tag{3.6}
+\]
+
+where all the arrows are graded homomorphisms of degree zero.
+
+Here is the precise definition of a graded resolution.
+
+\textbf{(3.7) Definition.} If $M$ is a graded $R$-module, then a graded resolution of $M$ is a resolution of the form
+
+\[
+\dots \to F _ {2} \stackrel {\varphi_ {2}} {\to} F _ {1} \stackrel {\varphi_ {1}} {\to} F _ {0} \stackrel {\varphi_ {0}} {\to} M \to 0,
+\]
+
+where each $F_{\ell}$ is a twisted free graded module $R(-d_{1}) \oplus \cdots \oplus R(-d_{p})$ and each homomorphism $\varphi_{\ell}$ is a graded homomorphism of degree zero (so that the $\varphi_{\ell}$ are given by graded matrices as defined above).
+
+The resolution given in (3.6) is clearly a graded resolution. What's nice is that every finitely generated graded $R$-module has a graded resolution of finite length.
+
+% Source PDF p. 282
+
+\textbf{(3.8) Theorem} (Graded Hilbert Syzygy Theorem). Let $R = k[x_{1}, \ldots, x_{n}]$. Then every finitely generated graded R-module has a finite graded resolution of length at most n.
+
+\textbf{PROOF.} This follows from the proof of Theorem (2.1) (the Syzygy Theorem in the ungraded case) with minimal changes. The reason is that by Proposition (3.3) and the generalization given in Exercise 2, if we apply Schreyer's theorem to find generators for the module of syzygies on a homogeneous ordered Gröbner basis $(g_{1},\ldots,g_{s})$ for a graded submodule of $R(-d_{1})\oplus\cdots\oplus R(-d_{p})$, then the syzygies $s_{ij}$ are also homogeneous and "live" in another graded submodule of the same form. We leave the details of the proof as Exercise 5 below. \ensuremath{\square}
+
+The resolution command in Macaulay 2 will compute a finite graded resolution using the method outlined in the proof of Theorem (3.8). However, the resolutions produced by Macaulay 2 are of a very special sort.

@@ -1,0 +1,43 @@
+% Source PDF p. 61
+
+A paper mill produces large rolls of paper of width W, which are then cut into rolls of various smaller widths in order to meet demand. Let m be the number of different widths that the mill produces. The mill receives an order for $b_{i}$ rolls of width $w_{i}$ for $i = 1, \ldots, m$, where $w_{i} \leq W$. How many of the large rolls are needed to meet the order?
+
+To formulate this problem, we may assume that an upper bound p is known on the number of large rolls to be used. We introduce variables $j = 1, \ldots, n$, which take value 1 if large roll j is used and 0 otherwise. Variables $z_{ij}, i = 1, \ldots, m, j = 1, \ldots, p$, indicate the number of small rolls of width $w_i$ to be cut out of roll j. Using these variables, one can formulate the cutting stock problem as follows:
+
+% Source PDF p. 62
+
+\[
+\begin{array}{r l r l} \min & \sum_ {j = 1} ^ {p} y _ {j} \\ & \sum_ {i = 1} ^ {m} w _ {i} z _ {i j} \leq W y _ {j} & j = 1, \ldots , p \\ & \sum_ {j = 1} ^ {p} z _ {i j} \geq b _ {i} & i = 1, \ldots , m \\ & y _ {j} \in \{0, 1 \} & j = 1, \ldots , p \\ & z _ {i j} \in \mathbb {Z} _ {+} & i = 1, \ldots , m, j = 1, \ldots , p. \end{array}\tag{2.1}
+\]
+
+The first set of constraints ensures that the sum of the widths of the small rolls cut out of a large roll does not exceed W, and that a large roll is used whenever a small roll is cut out of it. The second set ensures that the numbers of small rolls that are cut meets the demands. Computational experience shows that this is not a strong formulation: The bound provided by the linear programming relaxation is rather distant from the optimal integer value.
+
+A better formulation is needed. Let us consider all the possible different cutting patterns. Each pattern is represented by a vector $s \in Z^{m}$ where component i represents the number of rolls of width $w_{i}$ cut out of the big roll. The set of cutting patterns is therefore $S := \{s \in Z^{n} : \sum_{i=1}^{m} w_{i}s_{i} \leq W, s \geq 0\}$. Note that S is a knapsack set. For example, if W = 5, and the order has rolls of 3 different widths $w_{1} = 2.1$, $w_{2} = 1.8$ and $w_{3} = 1.5$, a possible cutting pattern consists of 3 rolls of width 1.5, i.e., $\left( \begin{array}{c}0\\ 0\\ 3 \end{array} \right)$, another
+
+consists of one roll of width 2.1 and one of width 1.8, i.e., $\left( \begin{array}{c}1\\ 1\\ 0 \end{array} \right)$, etc.
+
+If we introduce integer variables $x_{s}$ representing the number of rolls cut according to pattern $s \in S$, the cutting stock problem can be formulated as
+
+\[
+\begin{array}{l} \min \sum_ {s \in \mathcal {S}} x _ {s} \\ \sum_ {s \in \mathcal {S}} s _ {i} x _ {s} \geq b _ {i} i = 1, \ldots , m \\ x \geq 0 \text {integral.} \end{array}\tag{2.2}
+\]
+
+% Source PDF p. 63
+
+This is an integer programming formulation in which the columns of the constraint matrix are all the feasible solutions of a knapsack set. The number of these columns (i.e., the number of possible patterns) is typically enormous, but this is a strong formulation in the sense that the bound provided by the linear programming relaxation is usually close to the optimal value of the integer program. A good solution to the integer program can typically be obtained by simply rounding the linear programming solution. However, solving the linear programming relaxation of $(2.2)$ is challenging. This is best done using column generation, as first proposed by Gilmore and Gomory $[168]$. We briefly outline this technique here. We will return to it in Sect. 8.2.2. We suggest that readers not familiar with linear programming duality (which will be discussed later in Sect. 3.3) skip directly to Sect. 2.4.
+
+The dual of the linear programming relaxation of $(2.2)$ is:
+
+\[
+\begin{array}{l l} \max & \sum_ {i = 1} ^ {m} b _ {i} u _ {i} \\ & \sum_ {i = 1} ^ {m} s _ {i} u _ {i} \leq 1 s \in \mathcal {S} \\ & u \geq 0. \end{array}\tag{2.3}
+\]
+
+Let $S'$ be a subset of $S$, and consider the cutting stock problem (2.2) restricted to the variables indexed by $S'$. The dual is the problem defined by the inequalities from (2.3) indexed by $S'$. Let $\bar{x}$, $\bar{u}$ be optimal solutions to the linear programming relaxations of (2.2) and (2.3) restricted to $S'$. By setting $\bar{x}_s = 0$, $s \in S \setminus S'$, $\bar{x}$ can be extended to a feasible solution of the linear relaxation of (2.2). By strong duality $\bar{x}$ is an optimal solution of the linear relaxation of (2.2) if $\bar{u}$ provides a feasible solution to (2.3) (defined over $S$ ). The solution $\bar{u}$ is feasible for (2.3) if and only if $\sum_{i=1}^{m} s_i \bar{u}_i \leq 1$ for every $s \in S$ or equivalently if and only if the value of the following knapsack problem is at most equal to 1.
+
+\[
+\max \{\sum_ {i = 1} ^ {m} \bar {u} _ {i} s _ {i}: s \in \mathcal {S} \}
+\]
+
+If the value of this knapsack problem exceeds 1, let $s^{*}$ be an optimal solution. Then $s^{*}$ corresponds to a constraint of (2.3) that is most violated by $\bar{u}$, and $s^{*}$ is added to $S'$, thus enlarging the set of candidate patterns.
+
+This is the column generation scheme, where variables of a linear program with exponentially many variables are generated on the fly when strong duality is violated, by solving an optimization problem (knapsack, in our case).

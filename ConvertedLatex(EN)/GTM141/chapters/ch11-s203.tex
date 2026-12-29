@@ -1,0 +1,84 @@
+% Source PDF p. 410
+
+\noindent\textbf{Theorem 8.101} Assume that K is computable, and suppose that for any finite set $\{U_{1},\ldots,U_{r}\}$ of indeterminates, the rational function field $K(\underline{U})$ is infinite and perfect and allows effective factorization of univariate polynomials. Suppose F is a finite subset of $K[\underline{X}]$ which generates a proper ideal. Then the algorithm PRIMDEC of Table 8.10 computes a finite set of primary ideals with intersection $\operatorname{Id}(F)$ as well as the corresponding associated primes.
+
+\noindent\textit{Proof} Termination: The proof is essentially the same as in the case of RADICAL. We have $\operatorname{Id}(F) \cap K[\underline{U}] = \{0\}$ while $f \in K[\underline{U}]$, and so the inclusion $\operatorname{Id}(F) \subseteq \operatorname{Id}(F, f^s)$ is proper. An infinite sequence of recursive calls would thus contradict the fact that $K[\underline{X}]$ is noetherian.
+
+\noindent\textit{Correctness:} The structure of the proof is again similar to that of the correctness proof for RADICAL. Correctness is trivial if $1 \in \text{Id}(F)$. Now let $\text{Id}(F)$ be proper, and assume that correctness is guaranteed for all sets that generate a strictly larger ideal. We begin by proving properties (i) and (iii) as stated in the algorithm. We must show that after the algorithm has performed its tasks, the following hold:
+
+(1) For all $(G, H) \in C$, the ideal $\operatorname{Id}(G)$ is primary with associated prime $\operatorname{Id}(H)$.
+
+\[
+\fitformula{\text {(2)} \operatorname{Id} (F) = \operatorname{Id} (F, f ^ {s}) \cap \bigcap_ {(G, H) \in C} \operatorname{Id} (G).}
+\]
+
+% Source PDF p. 411
+
+\begingroup\small\singlespacing\parindent=0pt\relax
+\textbf{Specification:} $P \leftarrow \text{PRIMDEC}(F)$\par
+Computation of primary decomposition\par
+\textbf{Given:} a finite subset $F$ of $K[\underline{X}]$\par
+\textbf{Find:} a set $P$ of pairs $(G, H)$ of finite subsets of $K[\underline{X}]$ such that $P = \emptyset$\par
+\textbf{if} $1 \in \text{Id}(F)$, while otherwise\par
+(i) for all $(G, H) \in P$, the ideal $\text{Id}(G)$ is primary with associated prime $\text{Id}(H)$,\par
+(ii) $\text{Id}(G_1) \neq \text{Id}(G_2)$ and $\text{Id}(H_1) \neq \text{Id}(H_2)$ whenever\par
+$(G_1, H_1), (G_2, H_2) \in P$ with $(G_1, H_1) \neq (G_2, H_2)$, and\par
+(iii) $\text{Id}(F) = \bigcap_{(G, H) \in P} \text{Id}(G)$.\par
+\textbf{begin}\par
+$P \leftarrow \emptyset$\par
+\textbf{if} $1 \notin \text{Id}(F)$ then\par
+$\{U_1, \ldots, U_r\} \leftarrow \text{a maximally independent set modulo } \text{Id}(F)$\par
+$Q \leftarrow \text{ZPRIMDEC}(F)$, computed in $K(\underline{U})[\underline{X} \setminus \underline{U}]$\par
+$C \leftarrow \emptyset$\par
+\textbf{while} $Q \neq \emptyset$ do\par
+select $(A, B)$ from $Q$\par
+$Q \leftarrow Q \setminus \{(A, B)\}$\par
+$G \leftarrow \text{CONT}(A, \underline{U})$\par
+$H \leftarrow \text{CONT}(B, \underline{U})$\par
+$C \leftarrow C \cup \{(G, H)\}$\par
+\textbf{end}\par
+$(f, s) \leftarrow \text{EXTCONT}(F)$\par
+$P \leftarrow C \cup \text{PRIMDEC}(F \cup \{f^s\})$\par
+\textbf{end}\par
+\textbf{end} PRIMDEC\par
+\endgroup
+
+Recall that Lemma 1.122 (i) implies that $F$, when viewed as a subset of $K(\underline{U})[\underline{X} \setminus \underline{U}]$, generates the ideal $(\operatorname{Id}(F))^{\mathbf{e}}$ of $K(\underline{U})[\underline{X} \setminus \underline{U}]$. The application of ZPRIMDEC yields a set $Q$ of pairs of finite subsets of $K(\underline{U})[\underline{X} \setminus \underline{U}]$ such that
+
+\[
+\fitformula{\{A \mid (A, B) \in Q \text {   for   some   } B \}}
+\]
+
+is the set of primary components of the zero-dimensional ideal $(\operatorname{Id}(F))^{\mathbf{e}}$, and $(A, B) \in Q$ means that
+
+\[
+\fitformula{\operatorname{Id} (B) = \operatorname{rad} (\operatorname{Id} (A)).}
+\]
+
+The while-loop contracts the elements of the pairs in Q to $K[\underline{X}]$ and assembles them into pairs again. These are then collected in the set C. Property (1) above is now an immediate consequence of Lemma 8.97 (i)
+
+% Source PDF p. 412
+
+and (iii). Furthermore, Lemma 8.97 (iv) tells us that
+
+\[
+\fitformula{\begin{array}{r c l} \big (\operatorname{Id} (F) \big) ^ {\mathrm{ec}} & = & \bigg (\bigcap_ {(A, B) \in Q} \operatorname{Id} (A) \bigg) ^ {\mathrm{c}} \\ & = & \bigcap_ {(A, B) \in Q} \big (\operatorname{Id} (A) \big) ^ {\mathrm{c}} \\ & = & \bigcap_ {(G, H) \in C} \operatorname{Id} (G). \end{array}}
+\]
+
+Finally, $f$ and $s$ are computed such that $\operatorname{Id}(F) = \operatorname{Id}(F, f^s) \cap (\operatorname{Id}(F))^{\mathrm{ec}}$. Together, we obtain
+
+\[
+\fitformula{\begin{array}{r c l} \operatorname{Id} (F) & = & \operatorname{Id} (F, f ^ {s}) \cap \bigl (\operatorname{Id} (F) \bigr) ^ {\mathbf {e c}} \\ & = & \operatorname{Id} (F, f ^ {s}) \cap \bigcap_ {(G, H) \in C} \operatorname{Id} (G). \end{array}}
+\]
+
+It remains to prove that property (ii) as stated under “Find” holds for the output P. To this end, we first prove that it is true for any two different pairs in C. Let $(G_{1}, H_{1})$, $(G_{2}, H_{2}) \in C$ be different pairs. We first note that since ZPRIMDEC computes primary decompositions, $(A_{1}, B_{1})$, $(A_{2}, B_{2}) \in Q$ with $(A_{1}, B_{1}) \neq (A_{2}, B_{2})$ implies that $\operatorname{Id}(A_{1}) \neq \operatorname{Id}(A_{2})$ since otherwise the decomposition would be redundant, and thus $\operatorname{Id}(B_{1}) \neq \operatorname{Id}(B_{2})$ because otherwise the associated primes of two different primary ideals of the decomposition would coincide. From the construction of C as the “contraction of Q” we see that there must exist two different pairs $(A_{1}, B_{1})$, $(A_{2}, B_{2}) \in Q$ with
+
+\[
+\fitformula{\operatorname{Id} (G _ {i}) = \left(\operatorname{Id} (A _ {i})\right) ^ {\mathrm{c}} \quad \text { and } \quad \operatorname{Id} (H _ {i}) = \left(\operatorname{Id} (B _ {i})\right) ^ {\mathrm{c}} \quad \text { for   } i = 1, 2.}
+\]
+
+Now $\operatorname{Id}(A_1)$ and $\operatorname{Id}(A_2)$ are two different ideals of $K(\underline{U})[\underline{X} \setminus \underline{U}]$, and so their contractions $G_1$ and $G_2$ must be different by Lemma 1.124 (ii). Similarly, we must have $H_1 \neq H_2$.
+
+Finally, suppose $(G_1, H_1) \in C$ and $(G_2, H_2) \in \text{PRIMDEC}(F, f^s)$. Then $f^s \notin \operatorname{Id}(G_1)$ and $f \notin \operatorname{Id}(H_1)$ because both ideals are contractions of proper ideals of $K(\underline{U})[\underline{X} \backslash \underline{U}]$, while $f^s, f \in K[\underline{U}]$. On the other hand, $f^s \in \operatorname{Id}(G_2)$ because $G_2$ is an ideal that contains $\operatorname{Id}(F, f^s)$, and $f \in \operatorname{Id}(H_2)$ because the latter ideal is the radical of $\operatorname{Id}(G_1)$. We see that once again, $\operatorname{Id}(G_1) \neq \operatorname{Id}(G_2)$ and $\operatorname{Id}(H_1) \neq \operatorname{Id}(H_2)$.
+
+If the maximally independent set that PRIMDEC chooses at the beginning of the if-block is empty, then we may, in analogy to the same situation in the algorithm RADICAL, let PRIMDEC return ZPRIMDEC(F).

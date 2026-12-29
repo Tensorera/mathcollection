@@ -1,0 +1,81 @@
+% Source PDF p. 227
+
+\noindent\textbf{Theorem 3.} Problems (14) and (15) are equivalent.
+
+\noindent\textbf{Proof.} We proceed as in the proof of Theorem 1, which concerns the “undiscretized” problems. The rôle of the second derivative is now played by a set of linear functionals $L_{i}$ defined on $R^{n+2}$ by the equation
+
+\[
+\fitformula{L _ {i} (z) = h ^ {- 2} [ z _ {i - 1} - 2 z _ {i} + z _ {i + 1} ] \quad 1 \leqslant i \leqslant n}\tag{16}
+\]
+
+Here $z$ is an arbitrary element of $\mathbb{R}^{n + 2}$ written in the form $z = (z_0, z_1, \ldots, z_{n + 1})$. Now let $(y_0, \ldots, y_{n + 1})$ be arbitrary, and let $z$ be defined by
+
+\[
+\fitformula{z _ {i} = - h \sum_ {j = 1} ^ {n} G (t _ {i}, t _ {j}) f (t _ {j}, y _ {j}) \quad 0 \leqslant i \leqslant n + 1}\tag{17}
+\]
+
+We assert that $L_{i}z = f(t_{i},y_{i})$ for $i = 1,2,\ldots ,n$. In order to prove this, apply $L_{i}$ to $z$, using the linearity of $L_{i}$. The result is
+
+\[
+\fitformula{L _ {i} z = - h \sum_ {j = 1} ^ {n} f (t _ {j}, y _ {j}) L _ {i} G (\cdot , t _ {j})}\tag{18}
+\]
+
+Now $G(t, s)$ is a linear function of $t$ in each of the two intervals $0 \leqslant t \leqslant s$ and $s \leqslant t \leqslant 1$. Thus $L_i G(\cdot, t_j) = 0$ unless $i = j$. In the case $i = j$ we have
+
+\[
+\fitformula{\begin{array}{r l} & L _ {i} G (\cdot , t _ {i}) = h ^ {- 2} \big [ G (t _ {i - 1}, t _ {i}) - 2 G (t _ {i}, t _ {i}) + G (t _ {i + 1}, t _ {i}) \big ] \\ & \qquad = h ^ {- 2} \big [ t _ {i - 1} (1 - t _ {i}) - 2 t _ {i} (1 - t _ {i}) + t _ {i} (1 - t _ {i + 1}) \big ] \\ & \qquad = h ^ {- 2} \big [ (1 - t _ {i}) (t _ {i - 1} - t _ {i}) + t _ {i} (1 - t _ {i + 1} - 1 + t _ {i}) \big ] \\ & \qquad = h ^ {- 2} \big [ - h (1 - t _ {i}) - h t _ {i} \big ] = - h ^ {- 1} \end{array}}
+\]
+
+% Source PDF p. 228
+
+Thus from Equation (18) we have, as asserted,
+
+\[
+\fitformula{L _ {i} z = - h f (t _ {i}, y _ {i}) (- h ^ {- 1}) = f (t _ {i}, y _ {i})}
+\]
+
+Now suppose that $(y_{0},\ldots,y_{n+1})$ solves the equations in (15). Then $z_{i}=y_{i}$ for $0\leqslant i\leqslant n+1$. Consequently, $L_{i}y=L_{i}z=f(t_{i},y_{i})$. Since $z_{0}=z_{n+1}=0$, from (17), we have also $y_{0}=y_{n+1}=0$. Thus y solves the equations in (14).
+
+Conversely, if y solves the equations in (14), then $L_{i}y = f(t_{i}, y_{i}) = L_{i}z$. Since the second divided differences of y and z are equal, these two vectors can differ only by an arithmetic progression. But $y_{n+1} = z_{n+1}$ and $y_{0} = z_{0}$, so the vectors are in fact identical. Thus y satisfies the equations in (15).
+
+Now reconsider the integral equation (13), which is equivalent to the boundary-value problem (12). One advantage of the integral equation is that many different numerical quadrature formulas can be applied to it. The most accurate of these formulas do not employ equally spaced nodes. The idea of using unequally spaced points in the discretized problem of (14) would not normally be entertained, as that would only complicate matters without producing any obvious advantage in precision. The quadrature formulas of maximal accuracy are well known, however, and are certainly to be recommended in the numerical solution of integral equations, in spite of their involving unequally spaced nodes.
+
+A quadrature formula of the type needed here will have the form
+
+\[
+\fitformula{\int_ {0} ^ {1} g (s) d s \approx \sum_ {j = 1} ^ {n} A _ {j} g (s _ {j})}\tag{19}
+\]
+
+in which $g \in C[0,1]$, $0 \leqslant s_{j} \leqslant 1$, and the $A_{j}$ are coefficients, often called weights. The Riemann sums employed in Equation (15) are obviously obtained by a formula of the type in (19). However, there are other formulas that are markedly superior. The result of using formula (19) to discretize the integral equation (13) is
+
+\[
+\fitformula{y (t) = - \sum A _ {j} G (t, s _ {j}) f \left(s _ {j}, y (s _ {j})\right)}
+\]
+
+Notice that this equation can be used in a practical way in functional iteration. We can start with any $y_{0}$ in C[0,1] and define inductively
+
+\[
+\fitformula{y _ {m + 1} (t) = - \sum_ {j = 1} ^ {n} A _ {j} G (t, s _ {j}) f (s _ {j}, y _ {m} (s _ {j}))}
+\]
+
+The right-hand side of this equation is certainly computable. It is a linear combination of sections $G^{sj}$. One can also use collocation at the points $s_{i}$ to proceed. This will lead to
+
+\[
+\fitformula{y _ {i} = - \sum_ {j = 1} ^ {n} A _ {j} G (s _ {i}, s _ {j}) f (s _ {j}, y _ {j}) \quad (1 \leqslant i \leqslant n)}\tag{20}
+\]
+
+In this equation, $y_{i}$ is an approximation to $x(s_{i})$. In general, Equation (20) will represent a system of n nonlinear equations in the n unknowns $(y_{1},\ldots,y_{n})$. The solution of such a system may be a difficult matter, but for the moment we shall suppose that a solution $y = (y_{1}, \ldots, y_{n})$ has been obtained. Let us use x to denote the solution function for the integral equation (13). It is to be hoped that $|y_{i} - x(s_{i})|$ will be small. Here the nodes of the quadrature formula are $s_{1}, \ldots, s_{n}$. Two functions that enter the theorem are
+
+% Source PDF p. 229
+
+(21)
+
+\[
+\fitformula{u (t) = \int_ {0} ^ {1} G (t, s) f (s, x (s)) d s - \sum_ {j = 1} ^ {n} A _ {j} G (t, s _ {j}) f (s _ {j}, x (s _ {j}))}\tag{22}
+\]
+
+\[
+\fitformula{v (t) = \int_ {0} ^ {1} G (t, s) d s - \sum_ {j = 1} ^ {n} A _ {j} G (t, s _ {j})}
+\]
+
+If the quadrature formula is a good one, these functions will be small in norm. We continue to assume the Lipschitz inequality (8) on $f$.

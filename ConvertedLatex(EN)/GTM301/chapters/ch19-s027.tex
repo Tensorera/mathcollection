@@ -1,0 +1,111 @@
+% Source PDF p. 272
+
+Our goal for the rest of the chapter is to sketch the proof of Theorem 15.15. Gentzen [27] was the first to recognize the importance of $\epsilon_0$. He showed that if one adds to PA an axiom asserting transfinite induction on $\epsilon_0$, then the consistency of PA is provable. $^6$ Kreisel [56] introduced the concept of proof mining arguing that a proof of $\phi$ gives us more information that just knowing $\phi$ is true. He extended Gentzen's ideas to show that if $f: \mathbb{N} \to \mathbb{N}$ is computable and Peano Arithmetic proves that $f$ is total, then $f$ is computable by “$\alpha$-recursion” for some $\alpha < \epsilon_0$. Wainer [103] refined these ideas, found the close connections with the Hardy hierarchy, and proved Theorem 15.15. Detailed modern proofs can be found in [25, 91], or [105], but I will closely follow the compelling presentation recently given by Henry Towsner [100]. $^7$
+
+To formalize and extend Gentzen's ideas, Schütte expanded the notion of proof systems to allow “infinite proofs.” As a warm up, we will introduce a proof system $Z_{\infty}$. This system will be much too powerful, and we will later need to add some restrictions.
+
+\footnotetext[7]{For Towsner's lectures, see \url{https://www.youtube.com/playlist?list=PLQ3mfuGfIEgKKVPy1mipMr3ofutgLnTU5}.}
+
+\footnotetext[6]{We will say more about Gentzen's results in the remarks at the end of the chapter.}
+
+% Source PDF p. 273
+
+We will work in a language $L^{+}$ where we add to the usual language of arithmetic $L = \{+, \cdot, <\}$ constant symbols for each natural number and function symbols f for all primitive recursive functions. Our theory $PA^{+}$ will contain all universal $L^{+}$-sentences true in N together with induction axioms
+
+\[
+\forall \overline {{y}} [ (\phi (0, \overline {{y}}) \land \forall x (\phi (x, \overline {{y}}) \rightarrow \phi (x + 1, \overline {{y}}))) \rightarrow \forall y x \phi (x, \overline {{y}}) ]
+\]
+
+for all $L^{+}$-formulas $\phi$. We will prove Theorem 15.15 by proving that if $f(x,y)$ is primitive recursive, $\mathrm{PA}^{+} \vdash \forall x \exists y f(x,y) = 0$, and $F(x) = \text{least } y f(x,y) = 0$, then F is majorized by $H_{\alpha}$ for some $\alpha < \epsilon_{0}$. If $\phi_{e}$ is a total recursive function, let f be the primitive recursive function such that $f(x,y) = 0$ if and only if program $P_{e}$ halts on input x by step y. Let $F(x) = \mu y f(x,y) = 0$. Note that $\phi_{e}(x) \leq F(x) + x$, because the most we can do is increment register $R_{1}$ at each step. Thus if F is bounded by some $H_{\alpha}$ for $\alpha < \epsilon_{0}$, then so is $\phi_{e}$.
+
+We will consider $L^{+}$-formulas built up using $\wedge, \vee, \neg, \exists$, and $\forall$, but we will restrict attention to sentences in negation normal form. Recall from Chapter 1 that a formula $\phi$ is in negation normal form if we only apply $\neg$ to atomic formulas, i.e., if $\neg\psi$ is a subformula of $\phi$, then $\psi$ is atomic.
+
+Suppose $\Gamma$ is a finite multiset of $\mathcal{L}^{+}$-sentences in negation normal form. We will write $Z_{\infty} \vdash \Gamma$ to assert there is a $Z_{\infty}$-deduction that at least one of the sentences in $\Gamma$ is true. $^{8}$ Here, saying that $\Gamma$ is a multiset means that we allow the possibility that $\Gamma$ may have repeated entries. So we think of $\{\phi, \phi, \psi\}$ as being distinct from $\{\phi, \psi\}$. When we say that $\Delta \subseteq \Gamma$, we will mean that each $\phi$ in $\Delta$ is repeated at least as many times as in $\Gamma$. If $\Gamma$ and $\Delta$ are multisets of $\mathcal{L}^{+}$-sentences, we write $Z_{\infty} \vdash \Gamma, \Delta$ for $Z_{\infty} \vdash \Gamma \cup \Delta$ and $Z_{\infty} \vdash \Gamma$, $\phi$ for $Z_{\infty} \vdash \Gamma \cup \{\phi\}$.
+
+Already, there are several ways in which $Z_{\infty}$ is different from the proof system we used in Chap. 3.
+
+\noindent\textbullet\enspace In $Z_{\infty}$ we only consider sentences, while in Chap. 3 we allowed, and exploited, the use of free variables in proofs.
+
+\noindent\textbullet\enspace We only consider sentences in negation normal form.
+
+\noindent\textbullet\enspace In Chap. 3 we allowed finite sets of premises $\Gamma \vdash \phi$, but if $\Gamma = \{\psi_1, \ldots, \psi_n\}$ we could think of this as saying that we could prove the disjunction of $\sim \psi_1, \ldots, \sim \psi_n, \phi$.
+
+As in Chap. 3, we write proof rules in the form
+
+\[
+\frac {Z _ {\infty} \vdash \Delta_ {1} Z _ {\infty} \vdash \Delta_ {2} \ldots Z _ {\infty} \vdash \Delta_ {n} \ldots}{Z _ {\infty} \vdash \Gamma}
+\]
+
+% OCR page-note fragment: $Z_{\infty}$
+
+\footnotetext[8]{We say “deduction” instead of “proof” to distinguish proofs in $Z_{\infty}$ from proofs as defined in Chap. 3.}
+
+% Source PDF p. 274
+
+to mean that if we have deductions of $\Delta_{1},\Delta_{2},\ldots,\Delta_{n}$, then we also have a deduction of $\Gamma$. Another big difference is that we allow the possibility that our derivation has infinitely many premises.
+
+\noindent\textbullet\enspace (truth) If $\phi$ is an atomic or negated atomic sentence, $\mathbb{N} \models \phi$, and $\phi \in \Gamma$, then $Z_{\infty} \vdash \Gamma$.
+
+\noindent\textbullet\enspace ($\wedge$-introduction)
+
+\[
+\frac {Z _ {\infty} \vdash \Gamma , \phi \qquad Z _ {\infty} \vdash \Gamma , \psi}{Z _ {\infty} \vdash \Gamma , \phi \wedge \psi}.
+\]
+
+\noindent\textbullet\enspace (V-introduction)
+
+\[
+\frac {Z _ {\infty} \vdash \Gamma , \phi}{Z _ {\infty} \vdash \Gamma , \phi \vee \psi} \quad \frac {Z _ {\infty} \vdash \Gamma , \psi}{Z _ {\infty} \vdash \Gamma , \phi \vee \psi}.
+\]
+
+\textbullet{} (weakening) Suppose $\Delta \subseteq \Gamma$.
+
+\[
+\frac {Z _ {\infty} \vdash \Delta}{Z _ {\infty} \vdash \Gamma}.
+\]
+
+\noindent\textbullet\enspace (contraction)
+
+\[
+\frac {Z _ {\infty} \vdash \Gamma , \phi , \phi}{Z _ {\infty} \vdash \Gamma , \phi}.
+\]
+
+\textbullet{} (cut)
+
+\[
+\frac {Z _ {\infty} \vdash \Gamma , \phi \quad Z _ {\infty} \vdash \Gamma , \sim \phi}{Z _ {\infty} \vdash \Gamma}.
+\]
+
+The cut rule replaces “proof by cases” and the “contradiction rule” from our Chap. 3 proof system.
+
+\noindent\textbullet\enspace ($\forall$-introduction)
+
+\[
+\frac {Z _ {\infty} \vdash \Gamma , \phi (0) \quad Z _ {\infty} \vdash \Gamma , \phi (1) , \quad \ldots \quad Z _ {\infty} \vdash \Gamma , \phi (n) \ldots}{Z _ {\infty} \vdash \Gamma , \forall x \phi (x)}.
+\]
+
+This is our one proof rule with infinitely many premises.
+
+\noindent\textbullet\enspace ($∃$-introduction) Suppose $t$ is a closed term, i.e., a term with no variables,
+
+\[
+\frac {Z _ {\infty} \vdash \Gamma , \phi (t)}{Z _ {\infty} \vdash \Gamma , \exists x \phi (x)}.
+\]
+
+Because of the $\forall$-introduction rule, deductions may be infinite. Rather than talking about the length of a proof, we will define a notion of the ordinal height of a deduction. If $Z_{\infty} \vdash \Gamma$ is an instance of the truth rule, then it has height 0. Otherwise, if the last step in a deduction is obtained from the rule
+
+% Source PDF p. 275
+
+\[
+\frac {Z _ {\infty} \vdash \Delta_ {1} Z _ {\infty} \vdash \Delta_ {2} \dots Z _ {\infty} \vdash \Delta_ {n} \dots}{Z _ {\infty} \vdash \Gamma}
+\]
+
+and the deduction of $Z_{\infty} \vdash \Delta_{i}$ has height $\alpha_{i}$, then the deduction of $Z_{\infty} \vdash \Gamma$ has height $\sup(\alpha_{i} + 1)$. For example, if we have a height $d_{1}$ derivation of $Z_{\infty} \vdash \Gamma$, $\phi$ and a height $d_{2}$ derivation of $Z_{\infty} \vdash \Gamma$, $\psi$, then we have a height $\max(d_{1}, d_{2}) + 1$ derivation of $Z_{\infty} \vdash \Gamma$, $\phi \wedge \psi$. The most interesting case is when we use $\forall$-introduction. We could, for example, have derivations of $Z_{\infty} \vdash \Gamma$, $\phi(i)$ of height i. In this case $\forall$-introduction can be used to prove a derivation of height $\omega$.
+
+It is useful to think of a derivation of $Z_{\infty} \vdash \Gamma$ as tree where the root is $Z_{\infty} \vdash \Gamma$, and if the last step of the derivation is
+
+\[
+\frac {Z _ {\infty} \vdash \Delta_ {1} Z _ {\infty} \vdash \Delta_ {2} \ldots Z _ {\infty} \vdash \Delta_ {n} \ldots}{Z _ {\infty} \vdash \Gamma},
+\]
+
+then the successor of $Z_{\infty} \vdash \Gamma$ is the $Z_{\infty} \vdash \Delta_{i}$. Each node in the tree may have 0, 1, 2, or a countably infinite number of successors. Since the depth of the successor is less than the depth of a node, there are no infinite branches through the tree, so the tree is well founded.

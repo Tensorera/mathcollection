@@ -1,0 +1,185 @@
+% Source PDF p. 469
+
+In our proof of the König–Frobenius theorem, we were not concerned with the problem of actually constructing minimal plank covers or maximal rook placements. Of course these configurations could, in principle, be produced by an exhaustive search through all possibilities. However, we can do much better than that. More precisely, in this section, we shall present an algorithm that produces, given an $n \times n$ binary matrix $[a_{i,j}]$ with N ones, a maximal rook placement in a number of operations which grows only linearly as a function of the product nN.
+
+To facilitate our exposition, we shall carry out our presentation in the setting of the example we have used before. Namely, let A and J denote, respectively, the collections of “applicants” and “jobs” that we are given. Let us also say that an applicant a and a job j form a compatible pair if and only if the applicant a is suitable to perform the job j. The whole situation can then be represented by a bipartite graph P with vertex set $A + J$ and edge set E consisting of all compatible pairs $\{a, j\}$.
+
+We shall change our point of view slightly here and our problem will be to find a compatible job for each and every one of the applicants. Given an applicant $a \in A$, it will be convenient to denote by $J(a)$ the collection of jobs that are compatible with a. More generally, given a subset $A_{0} \subseteq A$, we denote by $J(A_{0})$ the collection of jobs that are compatible with at least one of the applicants in $A_{0}$. Thus
+
+\[
+\fitformula{J (A _ {0}) = \bigcup_ {a \in A _ {0}} J (a)  .}
+\]
+
+% Source PDF p. 470
+
+So our problem is then to find for each $a \in A$ a job $j(a) \in J(a)$. Since an applicant can only be assigned one job, we see that we are in fact looking for a set of distinct representatives for the collection of subsets $\{J(a)\}_{a \in A}$. We shall refer to any solution of this problem as a perfect matching (PM). From our previous considerations, we know that a PM is possible if and only if for every set $A_{0} \subseteq A$, we have
+
+\[
+\fitformula[.85\linewidth]{\left| A _ {0} \right| \leq \left| J (A _ {0}) \right|.}\tag{9.13}
+\]
+
+This is the Hall condition in our setting.
+
+The algorithm we present here can be used without previous knowledge of whether or not a PM is possible. Indeed, when carried out in full, it will either construct the desired PM or produce a set of applicants $A_{0}$ for which (9.13) is violated.
+
+Our first step is to choose a linear order for the applicants and the jobs. We are not to be concerned here with the manner in which this order is to be chosen, even though a judicious choice may sometimes lead to a further reduction in computation.
+
+This given, the algorithm proceeds in the most naive and optimistic way. We simply process the applicants one by one in the given order, each time matching an applicant with the first “available” compatible job. Proceeding in such a blind manner will in great probability lead to a state where all compatible jobs of the next applicant a to be processed have already been assigned and are not any more available. At this point, however, we follow a correcting procedure that will seek to produce a job for a by performing a few rematches. The crucial feature of the algorithm is that when a match is possible, the procedure will always succeed.
+
+To give a more precise description of the algorithm, let us denote by
+
+\[
+\fitformula{a _ {1}, a _ {2}, \ldots , a _ {n}}
+\]
+
+the 1st, 2nd, ..., nth applicant in the given order. Let us suppose also that after the first i - 1 steps of the algorithm, we have matched the applicants
+
+\[
+\fitformula{a _ {1}, a _ {2}, \ldots , a _ {i - 1}}
+\]
+
+with the jobs
+
+\[
+\fitformula{j (a _ {1}), j (a _ {2}), \dots , j (a _ {i - 1})}
+\]
+
+satisfying the requirements
+
+\[
+\fitformula{j (a _ {k}) \in J (a _ {k}) \text { for } k = 1, 2, \dots , i - 1.}
+\]
+
+This given, at the $i$ th step of the algorithm, we find a match for $a_{i}$ according to the following procedure.
+
+% Source PDF p. 471
+
+We construct first the set $R(a_{i})$ obtained by removing from $J(a_{i})$ all of the jobs that have already been assigned. In symbols,
+
+\[
+\fitformula{R (a _ {i}) = J (a _ {i}) - \{j (a _ {1}), j (a _ {2}), \ldots , j (a _ {i - 1}) \}.}
+\]
+
+If $R(a_{i})$ is not empty, we simply let $j(a_{i})$ be the first job in $R(a_{i})$, assign this job to applicant $a_{i}$, and go on to process $a_{i+1}$.
+
+If $R(a_{i})$ is empty, we look for rematches that will produce a compatible job for $a_{i}$ in the following manner.
+
+We construct a tree-like structure T with $a_{i}$ as the root. The descendants of $a_{i}$ in T are simply taken to be the jobs in $J(a_{i})$ (see Figure 9.4). This set of jobs forms what we call the first “layer” of nodes of T. We shall denote it by $J_{1}$.
+
+\begin{center}\adjustbox{max width=.95\linewidth,max totalheight=.72\textheight}{\includegraphics[scale=.42]{images/b1a2e487dd0ca844befb03901f6cb23968cffbfb9e7e7f402a274a58dc674883.jpg}}\end{center}
+
+{\small\noindent Fig. 9.4 The descendants of $a_{i}$.\par}
+
+By our assumptions, all of the jobs in $J_{1}$ have been matched. We then let each job in $J_{1}$ have the applicant it has been matched with as its only successor in T. This adds a second layer of nodes to T, namely the set $A_{1}$ of the applicants of the jobs in $J_{1}$ (see Figure 9.5 where the matchings are depicted by heavy lines).
+
+\begin{center}\adjustbox{max width=.95\linewidth,max totalheight=.72\textheight}{\includegraphics[scale=.42]{images/9fd0faef0c3f74ff807baea61c561d9ef230f10af325e16c87cfaae9108fc9aa.jpg}}\end{center}
+
+{\small\noindent Fig. 9.5 The second layer and the matchings.\par}
+
+We go next through the applicants in $A_{1}$ one by one in the given order, and for each $a' \in A_{1}$, we place in T, as descendants of $a'$, all the jobs in $J(a')$ which are not already placed in T. After we process all the jobs in $A_{1}$ in this manner, we obtain a set of jobs $J_{2}$ which will be the third layer of nodes in T (see Figure 9.6).
+
+Now, something very interesting can happen. It may be that as we construct the descendants of a job $a' \in A_{1}$, we may find that one of the jobs $j'$ we are to place in $J_{2}$ is actually not matched. Such a circumstance (depicted in Figure 9.7) can save the situation. Indeed, by breaking the match made of $a'$ to $j(a')$, we can make this job available to $a_{i}$. We can thus match $a_{i}$ to $j(a')$, and in order not to lose ground, we now match $a'$ to $j'$. This done we can go on to process $a_{i+1}$.
+
+% Source PDF p. 472
+
+\begin{center}\adjustbox{max width=.95\linewidth,max totalheight=.72\textheight}{\includegraphics[scale=.42]{images/1509d70d2c4e3c33fde4059d272afd8ca49db98643073757b6e0e6f4f83251f6.jpg}}\end{center}
+
+{\small\noindent Fig. 9.6 Third layer of nodes in T.\par}
+
+\begin{center}\adjustbox{max width=.95\linewidth,max totalheight=.72\textheight}{\includegraphics[scale=.42]{images/e655b6e3ceb574201f7f28967df0821622f3c494b0bc6d561bb4e1bcbbe85b30.jpg}}\end{center}
+
+{\small\noindent Fig. 9.7 Rematching.\par}
+
+However, we must take account of the possibility that all of the jobs in $J_{2}$ have already been matched. In this case we build up the fourth layer of T by adding to it the set of nodes $A_{2}$ consisting of the matched applicants of all the jobs in $J_{2}$. Of course, again we let the successor of a job in $J_{2}$ be the applicant matched to that job. We thus reach the configuration illustrated in Figure 9.8.
+
+We repeat this process and construct successive sets of jobs and applicants
+
+\[
+\fitformula{J _ {1}, A _ {1}; J _ {2}, A _ {2}; \dots ; J _ {s}, A _ {s}; J _ {s + 1}, \dots ,}
+\]
+
+where $A_{s}$ is the set of applicants matched with the jobs in $J_{s}$ and $J_{s+1}$ consists of the jobs that are compatible with some applicant in $A_{s}$ and who do not already appear in the tree. Using our notation, this latter set of jobs can be described by the formula
+
+\[
+\fitformula[.85\linewidth]{J _ {s + 1} = J (A _ {s}) - J _ {1} - J _ {2} - \dots - J _ {s}.}\tag{9.14}
+\]
+
+% Source PDF p. 473
+
+\begin{center}\adjustbox{max width=.95\linewidth,max totalheight=.72\textheight}{\includegraphics[scale=.42]{images/1b740183e7e27200f73c9f940c45f31becc6bb500460d0f7eb9cfb8e44db247d.jpg}}\end{center}
+
+{\small\noindent Fig. 9.8 The next layer in $T$.\par}
+
+This process cannot go on forever, eventually we should run out of people, and the whole thing must come to a stop. However, this can happen in one and only one of the two ways.
+
+(A) In the process of constructing $A_{s+1}$, we discover that one of the jobs in $J_{s+1}$ has not been matched.
+
+We have depicted such a situation in Figure 9.9 when s = 3, the unmatched job being $j''$. We have also labeled all the nodes we encounter as we go down T along the path that leads from $j''$ to the root $a_{i}$. These are
+
+$a''$ the predecessor of $j''$ in T,
+
+$j(a'')$ the job matched with $a''$,
+
+$a'$ the predecessor of $j(a'')$ in T, and finally
+
+$j(a')$ the job matched with $a'$.
+
+Under these circumstances, we break up the two matches $a'' \rightarrow j(a'')$ and $a' \rightarrow j(a')$. This frees $j(a')$ for $a_i$. We then match $a_i$ to $j(a')$ and rematch $a'$ to $j(a'')$ and $a''$ to $j''$. We are thus done processing $a_i$ and we can stop the construction of T. However, in the alternative that all the jobs in $J_{s+1}$ are matched, we can increase T by adding to it all the applicants matched with the jobs in $J_{s+1}$. There is only one circumstance that can force us to stop the construction of T this way. That happens when after having constructed $A_s$ we discover that
+
+(B) The set $J_{s + 1}$ given by (9.14) turns out to be empty.
+
+If this is the case, let $A_{0}$ and $J_{0}$ denote, respectively, the sets of applicants and jobs appearing in T. In symbols,
+
+\[
+\fitformula{A _ {0} = \{a _ {i} \} + A _ {1} + A _ {2} + \dots + A _ {s},}
+\]
+
+\[
+\fitformula{J _ {0} = J _ {1} + J _ {2} + \dots + J _ {s}.}
+\]
+
+% Source PDF p. 474
+
+\begin{center}\adjustbox{max width=.95\linewidth,max totalheight=.72\textheight}{\includegraphics[scale=.42]{images/16a21212e4043300af024e751504d3c810b687a0ed0b78bde90ce56b32d2426a.jpg}}\end{center}
+
+{\small\noindent Fig. 9.9 The job $j''$ is unmatched.\par}
+
+Now, it is easy to see that we have
+
+\[
+\fitformula[.85\linewidth]{J _ {0} = J (A _ {0}).}\tag{9.15}
+\]
+
+Indeed, let j be any job that is compatible with an applicant in $A_{0}$. If j is compatible with $a_{i}$, then it must be in $J_{1}$ since $J_{1} = J(a_{i})$. On the other hand, if j is compatible with some applicant in $A_{k}$ for some $k \leq s$, then j must appear in one of the sets
+
+\[
+\fitformula{J _ {1}, J _ {2}, \dots , J _ {k}, J _ {k + 1}.}
+\]
+
+This is because the way T is constructed, if j was not placed in $J_{k+1}$, it is simply because this job had already been placed in one of the earlier sets
+
+\[
+\fitformula{J _ {1}, J _ {2}, \ldots , J _ {k}.}
+\]
+
+However, note now that for each $k = 1,2,\ldots ,s$, the sets $A_{k}$ and $J_{k}$ have the same number of elements, and this gives that
+
+\[
+\fitformula{\begin{array}{c} | A _ {0} | = 1 + | A _ {1} | + | A _ {2} | + \dots + | A _ {s} | \\ = 1 + | J _ {1} | + | J _ {2} | + \dots + | J _ {s} | = 1 + | J _ {0} |. \end{array}}
+\]
+
+Combining this with (9.15), we must conclude that
+
+% Source PDF p. 475
+
+\[
+\fitformula{\left| A _ {0} \right| > \left| J (A _ {0}) \right|.}
+\]
+
+This of course contradicts (9.13).
+
+Thus if a PM is possible, case B) can never occur during the construction of the tree T, and we will be able to process each and every one of the applicants.
+
+To summarize, we see that the algorithm we have just presented will, in any case, either construct a PM or produce a set of applicants who simply do not have a sufficiently numerous set of compatible jobs among them.
+
+The reader should find it challenging to estimate the number of operations that will be needed to carry out this algorithm in the worst possible case.

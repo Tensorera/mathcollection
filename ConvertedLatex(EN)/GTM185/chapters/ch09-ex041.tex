@@ -1,0 +1,281 @@
+% Source PDF p. 175
+
+\begin{exercise}
+\textbf{Exercise 6.} Show that in this case too, $f$ and $g$ generate the same ideal in $k[[x]]$ or $k[x]_{\langle x\rangle}$.
+
+% Source PDF p. 176
+
+\end{exercise}
+Reducing f by g and then subsequently reducing the results by $f_{0} = f$ gives the sequence
+
+\[
+f _ {1} = \operatorname{Red} (f, g) = x ^ {2} - x ^ {3} - x ^ {5}
+\]
+
+\[
+f _ {2} = \operatorname{Red} \left(f _ {1}, f\right) = - 2 x ^ {3} - x ^ {5}
+\]
+
+\[
+f _ {3} = \operatorname{Red} \left(f _ {2}, f\right) = 2 x ^ {4} - x ^ {5}
+\]
+
+\[
+f _ {4} = \operatorname{Red} \left(f _ {3}, f\right) = - 3 x ^ {5}
+\]
+
+\[
+f _ {5} = \mathrm{Red} (f _ {4}, f) = 3 x ^ {6}
+\]
+
+\[
+f _ {6} = \mathrm{Red} (f _ {5}, f) = - 3 x ^ {7},
+\]
+
+and so on, which again clearly does not terminate. However, we get something which does terminate by reducing $f_{5}$ by $f_{4}$:
+
+\[
+\begin{array}{l} {f _ {5} = \operatorname{Red} (f _ {4}, f) = 3 x ^ {6}} \\ {\tilde {f} _ {6} = \operatorname{Red} (f _ {5}, f _ {4}) = 0.} \end{array}
+\]
+
+From this, we can easily give an expression for f:
+
+\[
+f = 1 \cdot g + (x - 2 x ^ {2} + 2 x ^ {3} - 3 x ^ {4}) \cdot f + f _ {5}.
+\]
+
+However, we also have
+
+\[
+f _ {5} = 3 x ^ {6} = 3 x ^ {5} \cdot x = 3 x ^ {5} \cdot \frac {x + x ^ {2}}{1 + x} = \frac {3 x ^ {5}}{1 + x} f.
+\]
+
+Backsubstituting this into the previous equation for f and multiplying by $1 + x$, we obtain
+
+\[
+(1 + x) f = (1 + x) g + (1 + x) (x - 2 x ^ {2} + 2 x ^ {3} - 3 x ^ {4}) f + 3 x ^ {5} f.
+\]
+
+Then moving $xf$ to the right-hand side gives an equation of the form
+
+\[
+f = (\text { unit }) \cdot g + (\text { polynomial   vanishing   at } 0) \cdot f.
+\]
+
+This, of course, is what we want according to Exercise 6; upon transposing and solving for $f$, we have $f = (\mathrm{unit}) \cdot g$.
+
+Our presentation will now follow the recent book [GrP], which describes the algorithms underlying the latest version of the computer algebra system Singular. We will introduce this system in the next section. Since we deal with orders that are not well-orderings, the difficult part is to give a division process that is guaranteed to terminate. The algorithm and termination proof from [GrP] use a clever synthesis of ideas due to Lazard and Mora, but the proof is (rather amazingly) both simpler and more general than Mora's original one. Using reductions by results of previous reductions as above, Mora developed a division process for polynomials based on a local order. His proof used a notion called the écart of a polynomial, a measurement of the failure of the polynomial to be homogeneous, and the strategy in the division process was to perform reductions that decrease the écart. This is described, for instance, in [MPT]. Also see Exercise 11 below for the basics of this approach. Lazard had shown how to do the same sort of division by homogenizing the polynomials and using an appropriate monomial order defined using the local order. In implementing Singular, the authors of [GrP] found that Mora's algorithm could be made to work for any semigroup order. The same result was found independently by Gräbe (see [Grä]). Theorem (3.10) below gives the precise statement.
+
+% Source PDF p. 177
+
+To prepare, we need to describe Lazard's idea mentioned above. We will specify the algorithm by using the homogenizations of $f$ and the $f_{i}$ with respect to a new variable $t$. If $g \in k[x_1, \ldots, x_n]$ is any polynomial, we will write $g^{h}$ for the homogenization of $g$ with respect to $t$. That is, if $g = \sum_{\alpha} c_{\alpha} x^{\alpha}$ and $d$ is the total degree of $g$, then
+
+\[
+g ^ {h} = \sum_ {\alpha} c _ {\alpha} t ^ {d - | \alpha |} x ^ {\alpha}.
+\]
+
+\textbf{(3.6) Definition.} Each semigroup order $>$ on monomials in the $x_{i}$ extends to a semigroup order $>'$ on monomials in $t, x_{1}, \ldots, x_{n}$ in the following way. We define $t^{a}x^{\alpha} >'t^{b}x^{\beta}$ if either $a + |\alpha| > b + |\beta|$, or $a + |\alpha| = b + |\beta|$ and $x^{\alpha} > x^{\beta}$.
+
+In Exercise 12 below, you will show that $>'$ is actually a monomial order on $k[t, x_1, \ldots, x_n]$.
+
+By the definition of $>'$, it follows that if $t^a > t^{a'} x^\beta$ for some $a, a', \beta$ with $a = a' + |\beta|$, then $1 > x^\beta$. Hence, writing $R = \operatorname{Loc}_> (k[x_1, \ldots, x_n])$,
+
+\[
+t ^ {a} > t ^ {a ^ {\prime}} x ^ {\beta} \text { and } a = a ^ {\prime} + | \beta | \Rightarrow 1 + x ^ {\beta} \text { is   a   unit   in } R.\tag{3.7}
+\]
+
+It is also easy to see from the definition that if $g \in k[x_{1}, \ldots, x_{n}]$, then homogenization takes the >-leading term of g to the $>'$-leading term of $g^{h}$ —that is, $\mathrm{LT}_{>'}(g^{h}) = t^{a}\mathrm{LT}_{>}(\mathfrak{g})$, where $a = d - |\mathrm{multideg}_{>}(\mathfrak{g})|$. Conversely, if G is homogeneous in $k[t, x_{1}, \ldots, x_{n}]$, then dehomogenizing (setting t = 1) takes the leading term $\mathrm{LT}_{>'}(\mathfrak{G})$ to $\mathrm{LT}_{>}(\mathfrak{g})$, where $g = G|_{t=1}$.
+
+Given polynomials $f, f_1, \ldots, f_s$ and a semigroup order $>$, we want to show that there is an algorithm (called Mora's normal form algorithm) for producing polynomials $h, u, a_1, \ldots, a_s \in k[x_1, \ldots, x_n]$, where $u = 1 + g$ and $\mathrm{LT}(g) < 1$ (so $u$ is a unit in $\mathrm{Loc}_> (k[x_1, \ldots, x_n])$), such that
+
+\[
+u \cdot f = a _ {1} f _ {1} + \dots + a _ {s} f _ {s} + h,\tag{3.8}
+\]
+
+where $\mathrm{LT}(a_{i})\mathrm{LT}(f_{i})\leq\mathrm{LT}(f)$ for all i, and either h=0, or $\mathrm{LT}(h)\leq\mathrm{LT}(f)$ and $\mathrm{LT}(h)$ is not divisible by any of $\mathrm{LT}(f_{1}),\ldots,\mathrm{LT}(f_{s})$.
+
+Several comments are in order here. First, note that the inputs $f, f_{1}, \ldots, f_{s}$, the remainder h, the unit u, and the quotients $a_{1}, \ldots, a_{s}$ in (3.8) are all polynomials. The equation (3.8) holds in $k[x_{1}, \ldots, x_{n}]$, and as we will see, all the computations necessary to produce it also take place in a polynomial ring. We get a corresponding statement in $\operatorname{Loc}_{>} (k[x_{1}, \ldots, x_{n}])$
+
+% Source PDF p. 178
+
+by multiplying both sides by 1/u:
+
+\[
+f = (a _ {1} / u) f _ {1} + \dots + (a _ {s} / u) f _ {s} + (h / u).
+\]
+
+By Exercise 11 of §1, restricting to ideals generated by polynomials entails no loss of generality when we are studying ideals in $k[x_1, \ldots, x_n]_{\langle x_1, \ldots, x_n \rangle} = \text{Loc}_> (k[x_1, \ldots, x_n])$ for a local order $>$. But the major reason for restricting the inputs to be polynomials is that that allows us to specify a completely algorithmic (i.e., finite) division process. In $k[[x_1, \ldots, x_n]]$ or $k\{x_1, \ldots, x_n\}$, even a single reduction—computing Red $(f, g)$ —would take infinitely many computational steps if $f$ or $g$ were power series with infinitely many non-zero terms.
+
+Second, when dividing f by $f_{1},\ldots,f_{s}$ as in (3.8), we get a “remainder” h whose leading term is not divisible by any of the $\mathrm{LT}(f_{i})$. In contrast, if we divide using the division algorithm of Chapter 1, §2, we get a remainder containing no terms divisible by any of the $\mathrm{LT}(f_{i})$. Conceptually, there would be no problem with removing a term not divisible by any of the $\mathrm{LT}(f_{i})$ and continuing to divide. But as in the first comment, this process may not be finite.
+
+On the surface, these differences make the results of the Mora normal form algorithm seem weaker than those of the division algorithm. Even so, we will see in the next section that the Mora algorithm is strong enough for many purposes, including local versions of Buchberger's criterion and Buchberger's algorithm.
+
+Instead of working with the $f, f_i, h, a_i$, and $u$ directly, our statement of the algorithm will work with their homogenizations, and with the order $>'$ from Definition (3.6). Let $F = f^h$ and $F_i = f_i^h$ for $i = 1, \ldots, s$. We first show that there are homogeneous polynomials $U, A_1, \ldots, A_n$ such that
+
+\[
+U \cdot F = A _ {1} F _ {1} + \dots + A _ {s} F _ {s} + H,\tag{3.9}
+\]
+
+where $\operatorname{LT}(U) = t^a$ for some $a$,
+
+\[
+a + \deg (F) = \deg (A _ {i}) + \deg (F _ {i}) = \deg (H)
+\]
+
+whenever $A_{i}, H \neq 0$. Note that since U is homogeneous, if $\operatorname{LT}(U) = t^{a}$, then by (3.7) when we set t = 1, the dehomogenization u is a unit in $\operatorname{Loc}_{>} (k[x_{1}, \ldots, x_{n}])$. The other conditions satisfied by $U, A_{1}, \ldots, A_{s}, H$ are described in the following theorem.
+
+\textbf{(3.10) Theorem} (Homogeneous Mora Normal Form Algorithm). Given nonzero homogeneous polynomials $F, F_1, \ldots, F_s$ in $k[t, x_1, \ldots, x_n]$ and the monomial order $>'$ extending the semigroup order $>$ on monomials in the $x_i$, there is an algorithm for producing homogeneous polynomials $U, A_1, \ldots, A_s, H \in k[t, x_1, \ldots, x_n]$ satisfying
+
+\[
+U \cdot F = A _ {1} F _ {1} + \dots + A _ {s} F _ {s} + H,
+\]
+
+% Source PDF p. 179
+
+where $\operatorname{LT}(U) = t^a$ for some $a$,
+
+\[
+a + \deg (F) = \deg (A _ {i}) + \deg (F _ {i}) = \deg (H)
+\]
+
+whenever $A_i, H \neq 0$, $t^a_{\mathrm{LT}}(F) \geq'$ $\mathrm{LT}(A_i)_{\mathrm{LT}}(F_i)$, and no $\mathrm{LT}(F_i)$ divides $t^b_{\mathrm{LT}}(H)$ for any $b \geq 0$.
+
+\textbf{PROOF.} We give below the algorithm for computing the remainder H. (The computation of the $A_{i}$ and U is described in the correctness argument below.) An important component of the algorithm is a set L consisting of possible divisors for reduction steps. As the algorithm proceeds, this set records the results of previous reductions for later use, according to Mora's idea.
+
+Input: $F, F_{1}, \ldots, F_{s} \in k[t, x_{1}, \ldots, x_{n}]$ homogeneous and nonzero
+
+Output: H as in the statement of Theorem (3.10)
+
+\[
+\begin{array}{l} H := F; L := \{F _ {1}, \ldots , F _ {s} \}; M := \{G \in L: \operatorname{LT} (G) | \operatorname{LT} (t ^ {a} H) \text {for some} a \} \\ \text {WHILE} (H \neq 0 \text {AND} M \neq \emptyset) \text {DO} \\ \text {SELECT} G \in M \text {with} a \text {minimal} \\ \text {IF} a > 0 \text {THEN} \\ \quad L := L \cup \{H \} \\ H := \operatorname{Red} (t ^ {a} H, G) \\ \text {IF} H \neq 0 \text {THEN} \\ \quad M := \{G \in L: \operatorname{LT} (G) | \operatorname{LT} (t ^ {a} H) \text {for some} a \} \end{array}
+\]
+
+We claim that the algorithm terminates on all inputs and correctly computes H as described in the statement of the theorem.
+
+To prove termination, let $M_{j}$ denote the monomial ideal
+
+\[
+\langle \mathrm{LT} (L) \rangle = \langle \mathrm{LT} (G): G \in L \rangle \subset k [ t, x _ {1}, \ldots , x _ {n} ]
+\]
+
+after the jth pass through the WHILE loop $(j \geq 0)$. The loop either leaves L unchanged or adds the polynomial H. Thus
+
+\[
+\mathcal {M} _ {j} \subset \mathcal {M} _ {j + 1}.
+\]
+
+Notice that when H is added to L, $\operatorname{LT}(H)$ does not lie in $M_{j}$, for if it did, then we would have
+
+\[
+\operatorname{LT} (G) | \operatorname{LT} (H)
+\]
+
+for some $G \in L$. Thus $\mathrm{LT}(G)|\mathrm{LT}(t^{0}H)$, which would contradict our choice of H since a was chosen to be minimal, yet adding H to L requires a > 0. It follows that $M_{j} \subset M_{j+1}$ is a strict inclusion when a new element is added to L during the jth pass.
+
+Since the polynomial ring $k[t, x_{1}, \ldots, x_{n}]$ satisfies the ascending chain condition on ideals, there is some N such that $M_{N} = M_{N+1} = \cdots$. By what we just proved, it follows that no new elements are added to L after the Nth pass through the WHILE loop. Thus, from this point on, the algorithm continues with a fixed set of divisors L, and at each step a reduction takes place decreasing the $>'$-leading term of $H$. Since $>'$ is a monomial order on $k[t, x_1, \ldots, x_n]$, the process must terminate as in the proof of the usual division algorithm.
+
+% Source PDF p. 180
+
+To prove correctness, observe that the algorithm terminates when $H = 0$ or $M = \emptyset$. In the latter case, $\{F_1, \ldots, F_s\} \subset L$ tells us that $\mathrm{LT}(F_i)$ doesn't divide $\mathrm{LT}(t^b H) = t^b \mathrm{LT}(H)$ for any $1 \leq i \leq s$ and $b \geq 0$. Thus $H$ has the correct divisibility properties when it is nonzero.
+
+It remains to show that H satisfies an identity of the form (3.9) with $\operatorname{LT}(U) = t^{a}$. We will count passes through the WHILE loop starting at j = 0 and let $H_{j}$ be the value of H at the beginning of the jth pass through the loop (so $H_{0} = F$ at the start of the 0th pass). We will prove by induction on $j \geq 0$ that we have identities of the form
+
+\[
+U _ {k} F = A _ {1, k} F _ {1} + \dots + A _ {s, k} F _ {s} + H _ {k}, \quad 0 \leq k \leq j,\tag{3.11}
+\]
+
+where $U_{k}$ and $A_{i,k}$ are homogeneous with
+
+\[
+\mathrm{LT} (U _ {k}) = t ^ {a _ {k}}
+\]
+
+such that $a_{k} + \deg (F) = \deg (A_{i,k}) + \deg (F_{i}) = \deg (H_{k})$ and, for $0 < k\leq j$
+
+\[
+a _ {k - 1} \leq a _ {k} \quad \text { and } \quad t ^ {a _ {k}} \mathrm{LT} (H _ {k - 1}) > ^ {\prime} t ^ {a _ {k - 1}} \mathrm{LT} (H _ {k}).\tag{3.12}
+\]
+
+Since $H_{0} = F$, setting $U_{0} = 1$ and $A_{l,0} = 0$ for all l shows that everything works for j = 0. Now assume j > 0. We need to prove that the polynomial $H_{j+1}$ produced by the jth pass through the loop satisfies the above conditions.
+
+If no $\mathrm{LT}(G)$ divides $t^{b}\mathrm{LT}(H_{j})$ for any $b \geq 0$ and $G \in L$, then the algorithm terminates with $H_{j}$ and we are done. Otherwise some $G \in L$ satisfies $\mathrm{LT}(G)|_{\mathrm{LT}}(t^{a}H_{j})$ with a minimal. Hence there is a term M such that
+
+\[
+\mathrm{LT} (t ^ {a} H _ {j}) = \mathrm{MLT} (G).
+\]
+
+There are two possibilities to consider: either $G = F_{i}$ for some $i$, or $G = H_{\ell}$ for some $\ell < j$.
+
+If $G = F_{i}$ for some $i$, and $a$ is chosen as above, then $H_{j+1} = \operatorname{Red}(t^{a}H_{j},F_{i})$ means that
+
+\[
+t ^ {a} H _ {j} = \mathrm{M} F _ {i} + H _ {j + 1}.
+\]
+
+If we multiply the equation (3.11) with $k = j$ by $t^a$ and substitute, then we obtain
+
+\[
+\begin{array}{c} t ^ {a} U _ {j} F = t ^ {a} A _ {1, j} F _ {1} + \dots + t ^ {a} A _ {s, j} F _ {s} + t ^ {a} H _ {j} \\ = t ^ {a} A _ {1, j} F _ {1} + \dots + t ^ {a} A _ {s, j} F _ {s} + \mathrm{M} F _ {i} + H _ {j + 1}. \end{array}
+\]
+
+Taking $U_{j+1} = t^{a}U_{j}$ and
+
+\[
+A _ {l, j + 1} = \left\{ \begin{array}{l l} t ^ {a} A _ {l, j} & \text{if }l\neq i \\ t ^ {a} A _ {l, j} + \mathrm{M} & \text {if l = i}, \end{array} \right.
+\]
+
+% Source PDF p. 181
+
+we get an expression of the form (3.11) with $k = j + 1$. Also note that $\mathrm{LT}(U_{j + 1}) = t^{a + a_j}$.
+
+On the other hand, if $G$ is a result $H_{\ell}$ of a previous reduction, then $H_{j + 1} = \operatorname{Red}(t^a H_j, H_{\ell})$ means that
+
+\[
+t ^ {a} H _ {j} = \mathrm{M} H _ {\ell} + H _ {j + 1}.
+\]
+
+Now take (3.11) with $k = j$ (resp. $k = \ell$) and multiply by $t^a$ (resp. M). Subtracting gives the equation
+
+\[
+(t ^ {a} U _ {j} - \mathrm{M} U _ {\ell}) F = (t ^ {a} A _ {1, j} - \mathrm{M} A _ {1, \ell}) F _ {1} + \dots + (t ^ {a} A _ {s, j} - \mathrm{M} A _ {s, \ell}) F _ {s} + H _ {j + 1}.
+\]
+
+Setting $U_{j + 1} = t^a U_j - \mathrm{M}U_\ell$ and $A_{l,j + 1} = t^a A_{l,j} - \mathrm{M}A_{l,\ell}$, we see that (3.11) holds for $k = j + 1$. As for $\mathrm{LT}(U_{j + 1})$, note that (3.12) implies $t^{a_j}\mathrm{LT}(H_\ell) > t^{a_\ell}\mathrm{LT}(H_j)$ since $\ell < j$. Thus
+
+\[
+t ^ {a + a _ {j}} \mathrm{LT} (H _ {\ell}) = t ^ {a} t ^ {a _ {j}} \mathrm{LT} (H _ {\ell}) > ^ {\prime} t ^ {a} t ^ {a _ {\ell}} \mathrm{LT} (H _ {j}) = t ^ {a _ {\ell}} \mathrm{LT} (t ^ {a} H _ {j}) = t ^ {a _ {\ell}} \mathrm{MLT} (H _ {\ell}),
+\]
+
+which gives $t^{a+a_{j}} >' t^{a_{\ell}}M$. Using $\mathrm{LT}(U_{j}) = t^{a_{j}}$ and $\mathrm{LT}(U_{\ell}) = t^{a_{\ell}}$, we obtain
+
+\[
+\operatorname{LT} \left(U _ {j + 1}\right) = \operatorname{LT} \left(t ^ {a} U _ {j} - \mathrm{M} U _ {\ell}\right) = t ^ {a + a _ {j}}.
+\]
+
+Finally, note that $\mathrm{LT}(U_{j + 1}) = t^{a + a_j}$ in both cases, so that $a_{j + 1} = a + a_j\geq a_j$. Also
+
+\[
+\mathrm{LT} (t ^ {a} H _ {j}) > ^ {\prime} \mathrm{LT} (H _ {j + 1})
+\]
+
+since $H_{j+1}$ is a reduction of $t^{a}H_{j}$. From here, it is straightforward to show that (3.12) holds for $k = j + 1$. This completes the induction and shows that H has the required properties.
+
+To finish the proof, we need to show that
+
+\[
+a + \deg (F) = \deg (A _ {i}) + \deg (F _ {i}) \quad \text { and } \quad t ^ {a} \mathrm{LT} (F) \geq^ {\prime} \mathrm{LT} (A _ {i}) \mathrm{LT} (F _ {i})
+\]
+
+when $A_{i} \neq 0$. You will do this in Exercise 13.
+
+Next, we claim that after homogenizing, applying the homogeneous Mora normal form algorithm, and dehomogenizing, we obtain an expression $(3.8)$ satisfying the required conditions. Here is the precise result.
+
+\textbf{(3.13) Corollary} (Mora Normal Form Algorithm). Suppose that $f, f_{1}, \ldots, f_{s} \in k[x_{1}, \ldots, x_{n}]$ are nonzero and > is a semigroup order on monomials in the $x_{i}$. Then there is an algorithm for producing polynomials $u, a_{1}, \ldots, a_{s}, h \in k[x_{1}, \ldots, x_{n}]$ such that
+
+\[
+u f = a _ {1} f _ {1} + \dots + a _ {s} f _ {s} + h,
+\]
+
+where $\mathrm{LT}(u) = 1$ (so $u$ is a unit in $\mathrm{Loc}_>(k[x_1, \ldots, x_n])$), $\mathrm{LT}(a_i)\mathrm{LT}(f_i) \leq \mathrm{LT}(f)$ for all $i$ with $a_i \neq 0$, and either $h = 0$, or $\mathrm{LT}(h)$ is not divisible by any $\mathrm{LT}(f_i)$.
+
+\textbf{PROOF.} See Exercise 14.

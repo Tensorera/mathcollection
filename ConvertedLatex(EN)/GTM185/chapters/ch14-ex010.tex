@@ -1,0 +1,29 @@
+% Source PDF p. 467
+
+\begin{exercise}
+\textbf{Exercise 8.} Suppose that $\beta \in \mathbb{F}_{p^n}$ is neither 0 nor 1. Then show that $\sum_{j=0}^{p^n - 2} \beta^j = 0$. Hint: What is $(x^{p^n - 1} - 1) / (x - 1)$?
+
+\end{exercise}
+To conclude this section, we indicate one direct method for performing finite field arithmetic in Maple. Maple provides a built-in facility (via the mod operator) by which polynomial division, row operations on matrices, resultant computations, etc. can be done using coefficients in finite fields. When we construct a quotient ring $F_{p}[x]/\langle g\rangle$ the coset of x becomes a root of the equation g = 0 in the quotient. In Maple, the elements of a finite field can be represented as (cosets of) polynomials in RootOf expressions (see Chapter 2, §1). For example, to declare the field $F_{8} = F_{2}[x]/\langle x^{3} + x + 1\rangle$, we could use
+
+% Source PDF p. 468
+
+\[
+\text { alias } (\text { alpha } = \text { RootOf } (x ^ {\wedge} 3 + x + 1));
+\]
+
+Then polynomials in alpha represent elements of the field $F_{8}$ as before. Arithmetic in the finite field can be performed as follows. For instance, suppose we want to compute $b^{3} + b$, where $b = \alpha + 1$. Entering
+
+\[
+\begin{array}{l} \text {b := alpha + 1;} \\ \text {Normal(b\textasciicircum{}3 + b) mod 2;} \end{array}
+\]
+
+yields
+
+\[
+a l p h a ^ {2} + a l p h a + 1.
+\]
+
+The Normal function computes the normal form for the element of the finite field by expanding out $b^{3} + b$ as a polynomial in $\alpha$, then finding the remainder on division by $\alpha^{3} + \alpha + 1$, using coefficients in $F_{2}$.
+
+A technical point: You may have noticed that the Normal function name here is capitalized. There is also an uncapitalized normal function in Maple which can be used for algebraic simplification of expressions. We do not want that function here, however, because we want the function call to be passed unevaluated to mod, and all the arithmetic to be performed within the mod environment. Maple uses capitalized names consistently for unevaluated function calls in this situation. Using the command normal(b\textasciicircum{}3 + b) mod 2 would instruct Maple to simplify $b^3 + b$, then reduce mod 2, which does not yield the correct result in this case. Try it!

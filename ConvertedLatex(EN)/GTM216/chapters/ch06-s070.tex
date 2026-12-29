@@ -1,0 +1,61 @@
+% Source PDF p. 68
+
+\subsection*{3.10.1 The Algorithm of Leverrier}
+
+Let $K$ be a field of characteristic 0 and $M \in \mathbf{M}_n(K)$ be given. Let us denote by $\lambda_1, \ldots, \lambda_n$ the eigenvalues of $M$, counted with multiplicity. We define two lists of $n$ numbers.
+
+Elementary symmetric polynomials
+
+% Source PDF p. 69
+
+\[
+\begin{array}{c} \sigma_ {1} := \lambda_ {1} + \dots + \lambda_ {n} = \operatorname{Tr} M, \\ \sigma_ {2} := \sum_ {j <   k} \lambda_ {j} \lambda_ {k}, \\ \vdots \\ \sigma_ {r} := \sum_ {j _ {1} <   \dots <   j _ {r}} \lambda_ {j _ {1}} \dots \lambda_ {j _ {r}}, \\ \vdots \\ \sigma_ {n} := \prod_ {j} \lambda_ {j} = \det M. \end{array}
+\]
+
+Newton sums
+
+\[
+s _ {m} := \sum_ {j} \lambda_ {j} ^ {m}, \quad 1 \leq m \leq n.
+\]
+
+Because of $P_{M}(X)=\prod_{j}(X-\lambda_{j})$, the numbers $(-1)^{j}\sigma_{j}$ are the coefficients of the characteristic polynomial of M:
+
+\[
+P _ {M} (X) = X ^ {n} - \sigma_ {1} X ^ {n - 1} + \sigma_ {2} X ^ {n - 2} - \dots + (- 1) ^ {n} \sigma_ {n}.
+\]
+
+The $s_{m}$ are the traces of the powers $M^{m}$. One can obtain them by computing $M^{2},\ldots,M^{n}$. Each of these matrices is obtained in $O(n^{3})$ elementary operations.\footnotemark[2] In all, the computation of $s_{1},\ldots,s_{n}$ is done $O(n^{4})$ operations when n is large.
+
+The passage from Newton sums to elementary symmetric polynomials is done through Newton's formulae. If $\Sigma_{j}=(-1)^{j}\sigma_{j}$ and $\Sigma_{0}:=1$, we have
+
+\[
+m \Sigma_ {m} + \sum_ {k = 1} ^ {m} s _ {k} \Sigma_ {m - k} = 0, \quad 1 \leq m \leq n.
+\]
+
+One uses these formulae in increasing order, beginning with $\Sigma_{1} = -s_{1}$. When $\Sigma_{1},\ldots ,\Sigma_{m - 1}$ are known, one computes
+
+\[
+\Sigma_ {m} = - \frac {1}{m} (s _ {1} \Sigma_ {m - 1} + \dots + s _ {m} \Sigma_ {0}).\tag{3.22}
+\]
+
+This computation, which needs only $O(n^{2})$ operations, has a negligible cost, compared to the $O(n^{4})$ above.
+
+In conclusion, the algorithm reads as follows.
+
+\textendash{} Compute $M^2, \ldots, M^n$,
+
+\textendash{} Compute the traces of $M, M^2, \ldots, M^n$, whence $s_1, \ldots, s_n$,
+
+\textbullet{} Derive the $\sigma_{1},\ldots,\sigma_{n}$,
+
+\textendash{} Form $P_M$.
+
+\footnotetext[2]{An elementary operation is a sum or a product in K.}
+
+% Source PDF p. 70
+
+Besides the high cost (in $n^{4}$ ) of this method, its instability is unfortunate when k = R or k = C: when n is large, $s_{k}$ has to be computed for large values of k. But then $s_{k}$ is dominated by the powers $\lambda^{k}$ of a few eigenvalues only, those of largest modulus. Thus a lot of information, corresponding to the smaller eigenvalues, is lost in the roundoff. This is even worse because of the large number of operations, which multiplies the roundoff errors.
+
+This is the reason why, on the analytical side, the Leverrier's algorithm is rarely used.
+
+When the field is of nonzero characteristic p, Leverrier method may be employed only if n < p. Because $s_{p} = \sigma_{1}^{p}$, the computation of the $s_{m}s$ for $m \geq p$ does not bring any new information about the $\sigma_{j}s$.

@@ -1,0 +1,33 @@
+% Source PDF p. 415
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 8.105} Write an algorithm that computes the set of all rational zeroes of $\operatorname{Id}(F)$ for any given finite subset $F$ of $\mathbb{Q}[\underline{X}]$. Prove correctness and termination.
+
+\end{exercise}
+
+In order to understand the problem of finding the real zeroes of a polynomial ideal over Q, we must first clarify what happens in the univariate case. So let $f \in Q[X]$, and suppose we want to know for which $\alpha \in R$ we have $f(\alpha) = 0$. There is an algorithm which for those f with $\deg(f) \leq 4$ computes all real zeroes of f in terms of radicals depending on the coefficients of f. (This was essentially known in the sixteenth century.) One of the major achievements of modern mathematics is the proof—given by N.H. Abel (1802–1829)—that there cannot exist such an algorithm for any degree greater than or equal to 5. There is, however, a host of numerical methods for the approximation of real zeroes of univariate polynomials. One might therefore consider to simply imitate the procedure for the computation of rational zeroes as described above, working with approximations instead of precise solutions. To see where the catch lies, suppose we have computed an approximation $q \in Q$ of a zero $\alpha \in R$ of a univariate polynomial in $X_{1}$ and are now substituting q into a bivariate polynomial g in $X_{1}$ and $X_{2}$ with the intention of computing approximations of the zeroes of $g(q, X_{2})$. The fact that q was no more than an approximation will of course lead to an error propagation. Much worse, however, the variation of the coefficients of $g(q, X_{2})$ which is caused by the shift from $\alpha$ to q may radically and uncontrollably change the behavior of $g(q, X_{2})$ as far as real zeroes are concerned. It could for example happen that the number of such zeroes changes from many to none, thus rendering any result of the procedure meaningless. (See also the Notes to this chapter on p. 419.)
+
+The aim of this section is to demonstrate that there is a method to determine the real zeroes of a zero-dimensional ideal over $\mathbb{Q}$ to a degree of "certainty" which, in view of Abel's result on unsolvability, cannot be further improved. We will first exhibit an algebraic method of approximating the real zeroes of a univariate polynomial $f$ in the following sense: we will show how one can compute the rational endpoints of pairwise disjoint intervals on the real line such that each interval contains exactly one real zero of f, and every real zero of f lies in one of the intervals. Moreover, the maximal length of these intervals can be prescribed to be arbitrarily small. Such a set of intervals will be called a set of isolating intervals for the real zeroes of f. For a multivariate zero-dimensional ideal I, we must first recall that rather obviously, the set of real zeroes of I is a subset of the set
+
+% Source PDF p. 416
+
+\[
+\fitformula{N = \left\{\left(\alpha_ {1}, \dots \alpha_ {n}\right) \in \mathbb {R} ^ {n} \mid f _ {i} (\alpha_ {i}) = 0 \text {   for   } 1 \leq i \leq n \right\},}
+\]
+
+where $f_{i}$ is a generator of $I \cap Q[X_{i}]$ for $1 \leq i \leq n$. We will first compute sets $R_{1}, \ldots, R_{n}$ of isolating intervals for the real zeroes of $f_{1}, \ldots, f_{n}$, respectively. Then there is an obvious bijection between N and the set
+
+\[
+\fitformula{M = \left\{\left([ q _ {1}, r _ {1} ], \dots , [ q _ {n}, r _ {n} ]\right) \mid [ q _ {i}, r _ {i} ] \in R _ {i} \text {   for   } 1 \leq i \leq n \right\}.}
+\]
+
+We will solve the problem of finding the real zeroes of f by giving an algorithm that selects those n-tuples from M whose corresponding element of N is in fact a zero of I. We mention that due to its practical importance, the problem of solving polynomial systems efficiently is the object of vigorous mathematical research; here, we propose to prove no more than the non-trivial fact that the problem is solvable at all.
+
+We begin by discussing the univariate case, i.e., the computation of the real zeroes of a univariate polynomial over $\mathbb{Q}$ in terms of isolating intervals as described above. The algorithm that achieves this rests upon a classical result known as Sturm's theorem, which we will now discuss. Sturm's theorem will allow us to compute the number of real zeroes of a polynomial in a given interval. We use the notation for intervals that distinguishes open intervals from pairs:
+
+\[
+\fitformula{[ \alpha , \beta ] = \{\gamma \in \mathbb {R} \mid \alpha \leq \gamma \leq \beta \} \quad \text { and } \quad ] \alpha , \beta [ = \{\gamma \in \mathbb {R} \mid \alpha <   \gamma <   \beta \}.}
+\]
+
+We will use several results from calculus, namely, the continuity of polynomials as functions from R to R, the intermediate value theorem, and, later on, the mean value theorem.

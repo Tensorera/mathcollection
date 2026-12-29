@@ -1,0 +1,33 @@
+% Source PDF p. 223
+
+\par\medskip\noindent\textbf{Theorem 4.8.20.} The prime ideals dividing the different are exactly the ramified prime ideals, i.e. the prime ideals whose ramification index is greater than 1.
+
+To compute the inverse of an ideal, we can thus proceed as follows. We compute first the different $\mathfrak{d}(K)$. Then, for any ideal I, using Proposition 4.8.19 we easily compute $J = I^{-1}\mathfrak{d}(K)^{-1}$ and we recover the inverse of I by using ideal multiplication (see Section 4.7.2) and the formula $I^{-1} = J\mathfrak{d}(K)$.
+
+% Source PDF p. 224
+
+There remains the problem of computing $\mathfrak{d}(K)$ itself. Notice that we already know its inverse by Proposition 4.8.19 applied to $I = Z_{K}$. We suggest the following algorithm.
+
+\par\medskip\noindent\textbf{Algorithm 4.8.21} (Different). Given an integral basis $\omega_{i}$ of a number field K, this algorithm computes the HNF of the different $\mathfrak{d}(K)$ of K in the basis $\omega_{i}$.
+
+\par\noindent\textbf{1. [Compute matrix]} Compute the $n \times n$ matrix $T = (t_{i,j})$ such that $t_{i,j} = \operatorname{Tr}_{K/\mathbb{Q}}(\omega_i \omega_j)$.
+
+2. [Compute $d(K)\mathfrak{d}(K)^{-1}$ ] Set $d \leftarrow \det(T)$ (this is the discriminant $d(K)$ of $K$ hence is usually available with the $\omega_i$ already). Let $M$ be the Hermite Normal Form of the integral matrix $dT^{-1}$. ($M$ is now the HNF of $J = d(K)\mathfrak{d}(K)^{-1}$.) Finally, set $I \leftarrow \mathbb{Z}_K$.
+
+\par\noindent\textbf{3. [Loop on ramified primes]} For each prime number $p$ dividing $d$, do as follows. Set $v \leftarrow v_{p}(d)$ and let $p\mathbb{Z}_{K} = \prod_{i}\mathfrak{p}_{i}^{e_{i}}$ be the prime decomposition of $p\mathbb{Z}_{K}$ obtained using Theorem 4.8.13 (or Algorithm 6.2.9 if $p$ divides the index). For each $i$ such that $e_{i} > 1$, compute $v_{i} \leftarrow v_{\mathfrak{p}_{i}}(J)$ using Algorithm 4.8.17 (where $J$ is the ideal whose HNF is the matrix $M$), set $m \leftarrow ve_{i} - v_{i}$ and $I \leftarrow I \cdot \mathfrak{p}_{i}^{m}$ using the ideal multiplication operations described in Section 4.7.2.
+
+\par\noindent\textbf{4. [Terminate]} Output the ideal I and terminate the algorithm.
+
+It should be stressed that the ideal products of Step 3 should be done using the two-element representations of the prime ideals $p_{i}$, since this involves Hermite-reducing $n \times 2n$ matrices instead of $n \times n^{2}$ matrices. Hence, even though we have written $I \leftarrow I \cdot p_{i}^{m}$ which tempts us to use the binary powering algorithms of Chapter 1, it is usually preferable to perform m times the multiplication by the prime ideal $p_{i}$ given by its two-element representation.
+
+The proof of the validity of the algorithm (i.e. of the formula giving m) is easy and left to the reader. $\square$
+
+Now that we know how to compute the inverse of an ideal, we can give an algorithm to compute intersections. This is based on the following formula, which is valid if I and J are integral ideals of $Z_{K}$:
+
+\[
+\fitformula{I \cap J = I \cdot J \cdot (I + J) ^ {- 1}.}
+\]
+
+This corresponds to the usual formula $\operatorname{lcm}(a,b)=a\cdot b\cdot(\gcd(a,b))^{-1}$. We have seen above how to compute the HNF of sums and products of modules, and in particular of ideals, knowing the HNF of each operand. Since we have just seen an algorithm to compute the inverse of an ideal, this gives an algorithm for the intersection of two ideals.
+
+However, a more direct (and usually better) way to compute the intersection of two ideals is described in Exercise 18.

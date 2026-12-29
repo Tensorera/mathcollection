@@ -1,0 +1,53 @@
+% Source PDF p. 67
+
+\subsection*{2.2.2 Gaussian Elimination and Solving Linear Systems}
+
+The basic operation which is used in linear algebra algorithms is that of Gaussian elimination, sometimes also known as Gaussian pivoting. This consists in replacing a column (resp. a row) C by some linear combination of all the columns (resp. rows) where the coefficient of C must be non-zero, so that (for example) some coefficient becomes equal to zero. Another operation is that of exchanging two columns (resp. rows). Together, these two basic types of operations (which we will call elementary operations on columns or rows) will allow us to perform all the tasks that we will need in linear algebra. Note that they do not change the vector space spanned by the columns (resp. rows). Also, in matrix terms, performing a series of elementary operations on columns (resp. rows) is equivalent to right (resp. left) multiplication by an invertible square matrix of the appropriate size. Conversely, one can show (see Exercise 1) that an invertible square matrix is equal to a product of matrices corresponding to elementary operations.
+
+The linear algebra algorithms that we give are simply adaptations of these basic principles to the specific problems that we must solve, but the underlying strategy is always the same, i.e. reduce a matrix to some simpler form (i.e. with many zeros at suitable places) so that the problem can be solved very simply. The proofs of the algorithms are usually completely straightforward, hence will be given only when really necessary. We will systematically use the following notation: if M is a matrix, $M_{j}$ denotes its j-th column, $M_{i}^{\prime}$ its i-th row, and $m_{i,j}$ the entry at row i and column j. If B is a (column or row) vector, $b_{i}$ will denote its i-th coordinate.
+
+Perhaps the best way to see Gaussian elimination in action is in solving square linear systems of equations.
+
+\par\medskip\noindent\textbf{Algorithm 2.2.1} (Square Linear System). Let M be an $n \times n$ matrix and B a column vector. This algorithm either outputs a message saying that M is not invertible, or outputs a column vector X such that MX = B. We use an auxiliary column vector C.
+
+% Source PDF p. 68
+
+\par\noindent\textbf{1. [Initialize]} Set $j \leftarrow 0$.
+
+\par\noindent\textbf{2. [Finished?]} Let $j \leftarrow j + 1$. If j > n go to step 6.
+
+\par\noindent\textbf{3. [Find non-zero entry]} If $m_{i,j} = 0$ for all $i \geq j$, output a message saying that M is not invertible and terminate the algorithm. Otherwise, let $i \geq j$ be some index such that $m_{i,j} \neq 0$.
+
+\par\noindent\textbf{4. [Swap?]} If $i > j$, for $l = j, \ldots, n$ exchange $m_{i,l}$ and $m_{j,l}$, and exchange $b_i$ and $b_j$.
+
+\par\noindent\textbf{5. [Eliminate]} (Here $m_{j,j} \neq 0$.) Set $d \leftarrow m_{j,j}^{-1}$ and for all $k > l$ set $c_k \leftarrow dm_{k,j}$. Then, for all $k > j$ and $l > j$ set $m_{k,l} \leftarrow m_{k,l} - c_k m_{j,l}$. (Note that we do not need to compute this for $l = j$ since it is equal to zero.) Finally, for $k > j$ set $b_k \leftarrow b_k - c_k b_j$ and go to step 2.
+
+\par\noindent\textbf{6. [Solve triangular system]} (Here $M$ is an upper triangular matrix.) For $i = n, n - 1, \ldots, 1$ (in that order) set $x_i \leftarrow (b_i - \sum_{i < j \leq n} m_{i,j} x_j) / m_{i,i}$, output $X = (x_i)_{1 \leq i \leq n}$ and terminate the algorithm.
+
+Note that steps 4 and 5 (the swap and elimination operations) are really row operations, but we have written them as working on entries since it is not necessary to take into account the first j - 1 columns.
+
+Note also in step 5 that we start by computing the inverse of $m_{j,j}$ since in fields like $F_{p}$ division is usually much more time-consuming than multiplication.
+
+The number of necessary multiplications/divisions in this algorithm is clearly asymptotic to $n^{3}/3$ in the general case. Note however that this does not represent the true complexity of the algorithm, which should be counted in bit operations. This of course depends on the base field (see Section 1.1.3). This remark also applies to all the other linear algebra algorithms given in this chapter.
+
+Inverting a square matrix M means solving the linear systems $MX = E_{i}$, where the $E_{i}$ are the canonical basis vectors of $K^{n}$, hence one can achieve this by successive applications of Algorithm 2.2.1. Clearly, it is a waste of time to use Gaussian elimination on the matrix for each linear system. (More generally, this is true when we must solve several linear systems with the same matrix M but different right hand sides B.) We should compute the inverse of M, and then the solution of a linear system requires only a simple matrix times vector multiplication requiring $n^{2}$ field multiplications.
+
+To obtain the inverse of M, only a slight modification of Algorithm 2.2.1 is necessary.
+
+\par\medskip\noindent\textbf{Algorithm 2.2.2} (Inverse of a Matrix). Let M be an $n \times n$ matrix. This algorithm either outputs a message saying that M is not invertible, or outputs the inverse of M. We use an auxiliary column vector C and we recall that $B_{i}^{\prime}$ (resp. $X_{i}^{\prime}$) denotes the i-th row of B (resp. X).
+
+% Source PDF p. 69
+
+\par\noindent\textbf{1. [Initialize]} Set $j \leftarrow 0$, $B \leftarrow I_{n}$, where $I_{n}$ is the $n \times n$ identity matrix.
+
+\par\noindent\textbf{2. [Finished?]} Let $j \leftarrow j + 1$. If j > n, go to step 6.
+
+\par\noindent\textbf{3. [Find non-zero entry]} If $m_{i,j} = 0$ for all $i \geq j$, output a message saying that M is not invertible and terminate the algorithm. Otherwise, let $i \geq j$ be some index such that $m_{i,j} \neq 0$.
+
+\par\noindent\textbf{4. [Swap?]} If $i > j$, for $l = j, \ldots, n$ exchange $m_{i,l}$ and $m_{j,l}$, and exchange the rows $B_i'$ and $B_j'$.
+
+\par\noindent\textbf{5. [Eliminate]} (Here $m_{j,j} \neq 0$.) Set $d \leftarrow m_{j,j}^{-1}$ and for all $k > j$ set $c_k \leftarrow dm_{k,j}$. Then for all $k > j$ and $l > j$ set $m_{k,l} \leftarrow m_{k,l} - c_k m_{j,l}$. (Note that we do not need to compute this for $l = j$ since it is equal to zero.) Finally, for all $k > j$ set $B_k' \leftarrow B_k' - c_k B_j'$ and go to step 2.
+
+\par\noindent\textbf{6. [Solve triangular system]} (Here $M$ is an upper triangular matrix.) For $i = n, n - 1, \ldots, 1$ (in that order) set $X_i' \leftarrow (B_i' - \sum_{i < j \leq n} m_{i,j} X_j') / m_{i,i}$, output the matrix $X$ and terminate the algorithm.
+
+It is easy to check that the number of multiplications/divisions needed is asymptotic to $4n^{3}/3$ in the general case. This is only four times longer than the number required for solving a single linear system. Thus as soon as more than four linear systems with the same matrix need to be solved, it is worthwhile to compute the inverse matrix.

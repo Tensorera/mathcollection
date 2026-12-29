@@ -1,0 +1,157 @@
+% Source PDF p. 372
+
+\[
+\fitformula{1}{f (x) = \sum_ {k = 0} ^ {\infty} a _ {k} x ^ {k}, \qquad a _ {0} \neq 0}
+\]
+
+% Source PDF p. 373
+
+be a formal power series with given coefficients. Show that the first n coefficients of the formal Taylor expansion of 1/f can be computed in $O(n \log n)$ additions, multiplications, and divisions (of complex numbers).
+
+\textbf{c]} Fast Polynomial Expansion. Given $\alpha_{1},\alpha_{2},\ldots,\alpha_{n}$ show that the coefficients of $\prod_{i=1}^{n}(x-\alpha_{i})$ can all be calculated in $O(n(\log n)^{2})$ additions, multiplications, and divisions (of complex numbers).
+
+\textit{Hint:} Proceed recursively by dividing the problem into two parts of roughly half the size. Recombine the pieces using part b] of the previous exercise.
+
+\(\square\)
+
+\textbf{d]} Fast Polynomial Expansion at Arbitrary Points. Given a polynomial $p$ of degree at most $n$, and $n + 1$ distinct points $x_0, x_1, \ldots, x_n$, show that $p(x_0), p(x_1), \ldots, p(x_n)$ can all be evaluated in $O(n(\log n)^2)$ multiplications and additions.
+
+\textit{Hint:} Let
+
+\[
+\fitformula{1}{q _ {1} (x) := \prod_ {i = 0} ^ {\lfloor n / 2 \rfloor - 1} \left(x - x _ {i}\right)}
+\]
+
+and let $r_1$ be the remainder on dividing $p$ by $q_1$. Note that $r_1(x_i) = p(x_i)$ for each $i < n/2$. Similarly, use
+
+\[
+\fitformula{1}{q _ {2} (x) := \prod_ {\lfloor n / 2 \rfloor} ^ {n} \left(x - x _ {i}\right).}
+\]
+
+Thus two divisions reduce the problem to two problems of half the size. \(\square\) e] Extend d] to rational functions.
+
+\textbf{f]} Evaluation of $x^{n}$. The S-and-X binary method for calculating $x^{n}$ is the following algorithm. Suppose n has binary representation $\delta_{0}\delta_{1}\delta_{2}\ldots\delta_{k}$ with $\delta_{0}=1$. Given symbols S and X, define
+
+\[
+\fitformula{1}{S _ {i} := \left\{ \begin{array}{l l} S X & \text { if } \delta_ {i} = 1 \\ S & \text { if } \delta_ {i} = 0 \end{array} \right.}
+\]
+
+and construct the rule
+
+\[
+\fitformula{1}{S _ {1} S _ {2} \dots S _ {k}.}
+\]
+
+Now let S be the operation of squaring, and let X be the operation of multiplying by x. Let $S_{1}S_{2}\cdots S_{k}$ operate from left to right beginning with x. For example, for n=27,
+
+\[
+\fitformula{1}{\delta_ {0} \delta_ {1} \delta_ {2} \delta_ {3} \delta_ {4} = 11011}
+\]
+
+and
+
+\[
+\fitformula{1}{S _ {1} S _ {2} S _ {3} S _ {4} = (S X) (S) (S X) (S X).}
+\]
+
+% Source PDF p. 374
+
+The sequence of calculations of $x^{27}$ is then
+
+\[
+\fitformula{1}{x \rightarrow x ^ {2} \rightarrow x ^ {3} \rightarrow x ^ {6} \rightarrow x ^ {12} \rightarrow x ^ {13} \rightarrow x ^ {26} \rightarrow x ^ {27}.}
+\]
+
+f1] Prove that the above method computes $x^{n}$ and observe that it only requires storing x, n, and one partial product.
+
+f2] Show that the number of multiplications in the $S$-and- $X$ method is less than $2\lfloor \log_2 n \rfloor$.
+
+f3] Show that the S-and-X method is optimal for computation of $x^{2m}$ (considering only multiplications).
+
+f4] Show that the $S$-and- $X$ method is not optimal for computing $x^{15}$.
+
+An extended discussion of this interesting and old problem is presented in Knuth [81].
+
+Much further material on the complexity of polynomial operations and complexity generally may be found in Aho, Hopcroft, and Ulman [74]; Borodin and Munro [75]; Pan [92]; and Wilf [86].
+
+\end{exercise}
+
+\begin{exercise}
+
+\textbf{E.4} Newton's Method. One of the very useful algorithms, both in theory and practice, for zero finding is Newton's method.
+
+\textbf{a]} Suppose $f$ is analytic in a (complex) neighborhood of $z_0$, and suppose $f(z_0) = 0$ and $f'(z_0) \neq 0$. Show that the iteration
+
+\[
+\fitformula{1}{x _ {n + 1} := x _ {n} - \frac {f (x _ {n})}{f ^ {\prime} (x _ {n})}}
+\]
+
+converges locally uniformly quadratically, that is, with a constant $c$ independent of $n$,
+
+\[
+\fitformula{1}{\left| x _ {n + 1} - z _ {0} \right| <   c \left| x _ {n} - z _ {0} \right| ^ {2}}
+\]
+
+for initial values $x_{0}$ in some neighborhood of $z_{0}$. As before, we call this locally quadratic convergence.
+
+\textit{Hint:} Note that
+
+\[
+\fitformula{1}{f (x _ {n}) = f (z _ {0}) + (x _ {n} - z _ {0}) f ^ {\prime} (z _ {0}) + O ((x _ {n} - z _ {0}) ^ {2}),}
+\]
+
+which implies
+
+\[
+\fitformula{1}{x _ {n + 1} - z _ {0} = (x _ {n} - z _ {0}) \left[ \frac {f ^ {\prime} (x _ {n}) - f ^ {\prime} (z _ {0})}{f ^ {\prime} (x _ {n})} \right] + O ((x _ {n} - z _ {0}) ^ {2}).}
+\]
+
+\(\square\)
+
+% Source PDF p. 375
+
+\textbf{b]} Show that the iteration
+
+\[
+\fitformula{1}{x _ {n + 1} := x _ {n} + \frac {f (x _ {n})}{f ^ {\prime} (x _ {n})}}
+\]
+
+converges locally quadratically to the simple poles of a meromorphic function $f$. Note that this is Newton's method with the sign changed.
+
+\textbf{c]} The iteration
+
+\[
+\fitformula{1}{x _ {n + 1} := x _ {n} - \frac {f (x _ {n}) f ^ {\prime} (x _ {n})}{f ^ {\prime} (x _ {n}) ^ {2} - f (x _ {n}) f ^ {\prime \prime} (x _ {n})}}
+\]
+
+converges locally quadratically to a zero of an analytic f independent of its multiplicity; see Henrici [74].
+
+\textbf{d]} Let $g := f^{-1}$. The iteration
+
+\[
+\fitformula{1}{x _ {n + 1} := x _ {n} + (n + 1) \frac {g ^ {(n)} \left(x _ {n}\right)}{g ^ {(n + 1)} \left(x _ {n}\right)}}
+\]
+
+converges locally uniformly to a zero of an analytic function $f$ with $(n + 2)$ th order. Newton's method is $n := 0$; Halley's method is $n := 1$ (see Householder [70]).
+
+Newton's method and its variants work tremendously well provided that a good starting value can be found. This is a problem. On a real interval a bisection method can be used initially to localize the zeros. In the plane, life is more complicated as is seen in the next exercise. Another drawback to Newton's method is the need to compute the derivative. Of course, this is not a problem for polynomials, but in a general setting it is usually replaced by an approximation such as
+
+\[
+\fitformula{1}{\frac {f (x _ {n}) - f (x _ {n - 1})}{x _ {n} - x _ {n - 1}}}
+\]
+
+(which yields the so-called secant method).
+
+\textbf{e]} Consider Newton's method for computing $\sqrt{x}$ starting with $x_0 := 1$. This gives
+
+\[
+\fitformula{1}{x _ {n + 1} := \frac {1}{2} \left(x _ {n} + \frac {x}{x _ {n}}\right).}
+\]
+
+Show that $r_{n}(x) := x_{n+1}$ is a rational function in x with numerator of degree $2^{n}$ and denominator of degree $2^{n}-1$. Show that $r_{n}(x) - \sqrt{x}$ has a zero of order $2^{n+1}$ at 1. So $r_{n}$ is in fact the $(2^{n}, 2^{n}-1)$ Padé approximant to $\sqrt{x}$. (This implies, though not obviously, that $r_{n}$ has all real negative roots and poles.)
+
+% Source PDF p. 376
+
+An attractive feature of Newton's method is that it is “self-correcting.” So, for example, to compute a root to a large precision, one can start at a small precision and double the precision at each iteration. This is a substantial savings both practically and theoretically. The same feature applies to Newton's method solutions over formal power series, as in E.3 a]. This allows for doubling the number of terms used at each stage. Much additional material on Newton's method is available in Borwein and Borwein [87], Henrici [74], Householder [70], and Traub [82].
+
+\end{exercise}

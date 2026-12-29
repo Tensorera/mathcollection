@@ -1,0 +1,103 @@
+% Source PDF p. 373
+
+\noindent\textbf{15.3.2 Lemma.} For all $\ell \geq 3$ and $n \geq 2$, we have
+
+\[
+m (\ell , n) \geq \frac {1}{9} n ^ {1 + 1 / (\ell - 1)}.
+\]
+
+Of course, for odd $\ell$ we obtain an $\Omega(n^{1+1/(\ell-2)})$ bound by using the lemma for $\ell-1$.
+
+\noindent\textit{Proof.} First we note that we may assume $n \geq 4^{\ell - 1} \geq 16$, for otherwise, the bound in the lemma is verified by a path, say.
+
+We consider the random graph $G(n,p)$ with n vertices, where each of the $\binom{n}{2}$ possible edges is present with probability p, 0 < p < 1, and these choices are mutually independent. The value of p is going to be chosen later.
+
+Let $E$ be the set of edges of $G(n, p)$ and let $F \subseteq E$ be the edges contained in cycles of length $\ell$ or shorter. By deleting all edges of $F$ from $G(n, p)$, we obtain a graph with no cycles of length $\ell$ or shorter. If we manage to show, for some $m$, that the expectation $\mathbf{E}[|E \setminus F|]$ is at least $m$, then there is an instance of $G(n, p)$ with $|E \setminus F| \geq m$, and so there exists a graph with $n$ vertices, $m$ edges, and of girth greater than $\ell$.
+
+We have $\mathbf{E}[|E|] = \binom{n}{2}p$. What is the probability that a fixed pair $e = \{u, v\}$ of vertices is an edge of $F$? First, $e$ must be an edge of $G(n, p)$, which has probability $p$, and second, there must be path of length between 2 and $\ell-1$ connecting $u$ and $v$. The probability that all the edges of a given potential path of length $k$ are present is $p^k$, and there are fewer than $n^{k-1}$ possible paths from $u$ to $v$ of length $k$. Therefore, the probability of $e \in F$ is at most $\sum_{k=2}^{\ell-1} p^{k+1} n^{k-1}$, which can be bounded by $2p^\ell n^{\ell-2}$, provided that $np \geq 2$. Then $\mathbf{E}[|F|] \leq \binom{n}{2} \cdot 2p^\ell n^{\ell-2}$, and by the linearity of expectation, we have
+
+\[
+\mathbf {E} [ | E \setminus F | ] = \mathbf {E} [ | E | ] - \mathbf {E} [ | F | ] \geq \binom {n} {2} p (1 - 2 p ^ {\ell - 1} n ^ {\ell - 2}).
+\]
+
+Now, we maximize this expression as a function of $p$; a somewhat rough but simple choice is $p = \frac{n^{1 / (\ell - 1)}}{2n}$, which leads to $\mathbf{E}[|E \setminus F|] \geq \frac{1}{9} n^{1 + 1 / (\ell - 1)}$ (the constant can be improved somewhat). The assumption $np \geq 2$ follows from $n \geq 4^{\ell - 1}$. Lemma 15.3.2 is proved.
+
+There are several ways of proving a lower bound for $m(\ell, n)$ similar to that in Lemma 15.3.2, i.e., roughly $n^{1+1/\ell}$; one of the alternatives is indicated in Exercise 1 below. But obtaining a significantly better bound in an elementary way and improving on the best known bounds (of roughly $n^{1+4/3\ell}$) remain challenging open problems.
+
+We now use the knowledge about graphs without short cycles in lower bounds for distortion.
+
+\noindent\textbf{15.3.3 Proposition (Distortion versus dimension).} Let Z be a d-dimensional normed space, such as some $\ell_{p}^{d}$, and suppose that all n-point metric spaces can be D-embedded into Z. Let $\ell$ be an integer with $D < \ell \leq 5D$ (it is essential that $\ell$ be strictly larger than D, while the upper bound is only for technical convenience). Then
+
+% Source PDF p. 374
+
+\[
+d \geq \frac {1}{\log_ {2} \frac {1 6 D \ell}{\ell - D}} \cdot \frac {m (\ell , n)}{n}.
+\]
+
+\noindent\textit{Proof.} Let G be a graph with vertex set $V = \{v_{1}, v_{2}, \ldots, v_{n}\}$ and with $m = m(\ell, n)$ edges. Let G denote the set of all subgraphs $H \subseteq G$ obtained from G by deleting some edges (but retaining all vertices). For each $H \in G$, we define a metric $\rho_{H}$ on the set V by $\rho_{H}(u, v) = \min(\ell, d_{H}(u, v))$, where $d_{H}(u, v)$ is the length of a shortest path connecting u and v in H.
+
+The idea of the proof is that G contains many essentially different metric spaces, and if the dimension of Z were small, then there would not be sufficiently many essentially different placements of n points in Z.
+
+Suppose that for every $H \in \mathcal{G}$ there exists a $D$-embedding $f_{H} \colon (V, \rho_{H}) \to Z$. By rescaling, we make sure that $\frac{1}{D} \rho_{H}(u, v) \leq \| f_{H}(u) - f_{H}(v) \|_{Z} \leq \rho_{H}(u, v)$ for all $u, v \in V$. We may also assume that the images of all points are contained in the $\ell$-ball $B_{Z}(0, \ell) = \{x \in Z : \| x \|_{Z} \leq \ell\}$.
+
+Set $\beta = \frac{1}{4} (\frac{\ell}{D} - 1)$. We have $0 < \beta \leq 1$. Let $N$ be a $\beta$-net in $B_Z(0, \ell)$. The notion of $\beta$-net was defined above Lemma 13.1.1, and that lemma showed that a $\beta$-net in the $(d-1)$-dimensional Euclidean sphere has cardinality at most $(\frac{4}{\beta})^d$. Exactly the same volume argument proves that in our case $|N| \leq (\frac{4\ell}{\beta})^d$.
+
+For every $H \in \mathcal{G}$, we define a new mapping $g_{H}: V \to N$ by letting $g_{H}(v)$ be the nearest point to $f_{H}(v)$ in $N$ (ties resolved arbitrarily). We prove that for distinct $H_{1}, H_{2} \in \mathcal{G}$, the mappings $g_{H_{1}}$ and $g_{H_{2}}$ are distinct.
+
+The edge sets of $H_{1}$ and $H_{2}$ differ, so we can choose a pair u, v of vertices that form an edge in one of them, say in $H_{1}$, and not in the other one ( $H_{2}$). We have $\rho_{H_{1}}(u,v)=1$, while $\rho_{H_{2}}(u,v)=\ell$, for otherwise, a u-v path in $H_{2}$ of length smaller than $\ell$ and the edge $\{u,v\}$ would induce a cycle of length at most $\ell$ in G. Thus
+
+\[
+\left\| g _ {H _ {1}} (u) - g _ {H _ {1}} (v) \right\| _ {Z} <   \left\| f _ {H _ {1}} (u) - f _ {H _ {1}} (v) \right\| _ {Z} + 2 \beta \leq 1 + 2 \beta
+\]
+
+and
+
+\[
+\| g _ {H _ {2}} (u) - g _ {H _ {2}} (v) \| _ {Z} > \| f _ {H _ {2}} (u) - f _ {H _ {2}} (v) \| _ {Z} - 2 \beta \geq \frac {\ell}{D} - 2 \beta = 1 + 2 \beta .
+\]
+
+Therefore, $g_{H_1}(u) \neq g_{H_2}(u)$ or $g_{H_1}(v) \neq g_{H_2}(v)$.
+
+We have shown that there are at least $|\mathcal{G}|$ distinct mappings $V \to N$. The number of all mappings $V \to N$ is $|N|^n$, and so
+
+\[
+| \mathcal {G} | = 2 ^ {m} \leq | N | ^ {n} \leq \left(\frac {4 \ell}{\beta}\right) ^ {n d}.
+\]
+
+The bound in the proposition follows by calculation.
+
+\noindent\textbf{15.3.4 Corollary (“Incompressibility” of general metric spaces).} If Z is a normed space such that all n-point metric spaces can be D-embedded into Z, where D > 1 is considered fixed and $n \to \infty$, then we have
+
+% Source PDF p. 375
+
+\textendash{} $\dim Z = \Omega(n)$ for $D < 3$,
+
+\textendash{} $\dim Z = \Omega (\sqrt{n})$ for $D < 5$,
+
+\textendash{} $\dim Z = \Omega(n^{1/3})$ for $D < 7$.
+
+This follows from Proposition 15.3.3 by substituting the asymptotically optimal bounds for $m(3,n)$, $m(5,n)$, and $m(7,n)$. The constant of proportionality in the first bound goes to 0 as $D \to 3$, and similarly for the other bounds.
+
+The corollary shows that there is no normed space of dimension significantly smaller than n in which one could represent all n-point metric spaces with distortion smaller than 3. So, for example, one cannot save much space by representing a general n-point metric space by the coordinates of points in some suitable normed space.
+
+It is very surprising that, as we will see later, it is possible to 3-embed all n-point metric spaces into a particular normed space of dimension close to $\sqrt{n}$. So the value 3 for the distortion is a real threshold! Similar thresholds occur at the values 5 and 7. Most likely this continues for all odd integers D, but we cannot prove this because of the lack of tight bounds for the number of edges in graphs without short cycles.
+
+Another consequence of Proposition 15.3.3 concerns embedding into Euclidean spaces, without any restriction on dimension.
+
+\noindent\textbf{15.3.5 Proposition (Lower bound on embedding into Euclidean spaces).} For all n, there exist n-point metric spaces that cannot be embedded into $\ell_{2}$ (i.e., into any Euclidean space) with distortion smaller than $c \log n / \log \log n$, where c > 0 is a suitable positive constant.
+
+\noindent\textit{Proof.} If an n-point metric space is D-embedded into $\ell_{2}^{n}$, then by the Johnson–Lindenstrauss flattening lemma, it can be $(2D)$-embedded into $\ell_{2}^{d}$ with $d \leq C \log n$ for some specific constant C.
+
+For contradiction, suppose that $D \leq c_{1} \log n / \log \log n$ with a sufficiently small $c_{1} > 0$. Set $\ell = 4D$ and assume that $\ell$ is an integer. By Lemma 15.3.2, we have $m(\ell, n) \geq \frac{1}{9} n^{1+1/(\ell-1)} \geq C_{1} n \log n$, where $C_{1}$ can be made as large as we wish by adjusting $c_{1}$. So Proposition 15.3.3 gives $d \geq \frac{C_{1}}{5} \log n$. If $C_{1} > 5C$, we have a contradiction.
+
+In the subsequent sections the lower bound in Proposition 15.3.5 will be improved to $\Omega(\log n)$ by a completely different method, and then we will see that this latter bound is tight.
+
+\noindent\textbf{Bibliography and remarks.} The problem of constructing small graphs with given girth and minimum degree has a rich history; see, e.g., Bollobás [Bol85] for most of the earlier results.
+
+In the proof of Lemma 15.3.1 we have derived that any graph of minimum degree $\delta$ and girth $2k + 1$ has at least $1 + \delta \sum_{i=0}^{k-1} (\delta - 1)^i$ vertices, and a similar lower bound for girth $2k$ is $2 \sum_{i=0}^{k-1} (\delta - 1)^i$. Graphs attaining these bounds (they are called Moore graphs for odd girth and generalized polygon graphs for even girth) are known to exist only in very few cases (see, e.g., Biggs [Big93] for a nice exposition). Alon, Hoory, and Linial [AHL01] proved by a neat argument using random walks that the same formulas still bound the number of vertices from below if $\delta$ is the average degree (rather than minimum degree) of the graph. But none of this helps improve the bound on $m(\ell,n)$ by any substantial amount.
+
+% Source PDF p. 376
+
+The proof of Lemma 15.3.2 is a variation on well known proofs by Erdős.
+
+The constructions mentioned in the text attaining the asymptotically optimal value of $m(\ell,n)$ for several small $\ell$ are due to Benson [Ben66] (constructions with similar properties appeared earlier in Tits [Tit59], where they were investigated for different reasons). As for the other $\ell$, graphs with the parameters given in the text were constructed by Lazebnik, Ustimenko, and Woldar [LUW95], [LUW96] by algebraic methods, improving on earlier bounds (such as those in Lubotzky, Phillips, Sarnak [LPS88]; also see the notes to Section 15.5).

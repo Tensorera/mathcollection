@@ -1,0 +1,47 @@
+% Source PDF p. 398
+
+\textbf{Theorem 9.64} (Stability) Suppose that the CFL condition $\lambda = \frac{\Delta t}{h} \leq c^{-1}$ is satisfied. Then the leapfrog method is $L_2$ -stable for the homogeneous problem ( $f \equiv 0$) in the following sense: if $\mathcal{L}^{\Delta t}\mathcal{U}^{\Delta t} = 0$, then there exists a constant $C > 0$ independent of $\Delta t$ such that $\| \mathcal{U}^{\Delta t} \|_{L_2} \leq C(\| U^0 \|_h + \| U^1 \|_h)$.
+
+Proof By Lemma 9.6, there exists an orthonormal basis $\{e^1,\dots,e^{M - 1}\}$ of eigenvectors of $L_{h}$ corresponding to the positive eigenvalues $\mu_{i} = \frac{4}{h^{2}}\sin^{2}(\frac{i\pi h}{2}), i = 1,\dots,M - 1$. We may expand each $U^{k}$ in this basis, i.e., $U^{k} = \sum_{i = 1}^{M - 1}\alpha_{i}^{k}e^{i}$, so that $\mathcal{L}^{\Delta t}\mathcal{U}^{\Delta t} = 0$ can be rewritten as
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\alpha_ {i} ^ {k} - \left(2 - c ^ {2} (\Delta t) ^ {2} \mu_ {i}\right) \alpha_ {i} ^ {k - 1} + \alpha_ {i} ^ {k - 2} = 0, k = 2, \dots , N, i = 1, \dots , M - 1.
+$}
+\]
+
+For every i, this is a second order linear difference equation complemented by the initial conditions $\alpha_{i}^{0} = \alpha_{i,0}$ and $\alpha_{i}^{1} = \alpha_{i,1}$. The usual ansatz to solve such equations is $\alpha_{i}^{k} = c_{i,1}(\zeta_{i,1})^{k} + c_{i,2}(\zeta_{2,i})^{k}$ for $\zeta_{i,1/2}$ and $c_{i,1/2}$ to be determined. This leads to the characteristic equation $\varrho_{i}(\zeta) := \zeta^{2} - \sigma_{i} \zeta + 1 = 0$, where $\sigma_{i} := 2 - c^{2}(\Delta t)^{2} \mu_{i}$, with roots $\zeta_{i,1/2} = \frac{\sigma_{i}}{2} \pm (\frac{\sigma_{i}^{2}}{4} - 1)^{1/2}$. Finally, $c_{i,1}, c_{i,2} \in R$ are determined in such a way as to satisfy the initial conditions, namely
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+c _ {i, 1} = \frac {\alpha_ {i} ^ {1} - \alpha_ {i} ^ {0} \zeta_ {i , 2}}{\zeta_ {i , 1} - \zeta_ {i , 2}}, c _ {i, 2} = \frac {\alpha_ {i} ^ {0} \zeta_ {i , 1} - \alpha_ {i} ^ {1}}{\zeta_ {i , 1} - \zeta_ {i , 2}}.
+$}
+\]
+
+Moreover, it is readily seen that $c_{i,1}^{2} + c_{i,2}^{2} \leq C_{0}\{(\alpha_{i}^{0})^{2} + (\alpha_{i}^{1})^{2}\}$ for some constant $C_{0} > 0$. This leads to
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\| \mathcal {L} ^ {\Delta t} \mathcal {U} ^ {\Delta t} \| _ {L _ {2}} ^ {2} = \sum_ {k = 0} ^ {N} \| U ^ {k} \| _ {h} ^ {2} = \sum_ {k = 0} ^ {N} \left\| \sum_ {i = 1} ^ {M - 1} \alpha_ {i} ^ {k} e ^ {i} \right\| _ {h} ^ {2} = \sum_ {k = 0} ^ {N} \sum_ {i = 1} ^ {M - 1} | \alpha_ {i} ^ {k} | ^ {2}
+$}
+\]
+
+% Source PDF p. 399
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\begin{array}{l} = \sum_ {k = 0} ^ {N} \sum_ {i = 1} ^ {M - 1} | c _ {i, 1} \zeta_ {i, 1} ^ {k} + c _ {i, 2} \zeta_ {i, 2} ^ {k} | ^ {2} \\ \leq 2 \sum_ {k = 0} ^ {N} \sum_ {i = 1} ^ {M - 1} \Big (c _ {i, 1} ^ {2} | \zeta_ {i, 1} | ^ {2 k} + c _ {i, 2} ^ {2} | \zeta_ {i, 2} ^ {k} | ^ {2 k} \Big). \end{array}
+$}
+\]
+
+This term is bounded as $N \to \infty (\Delta t \to 0)$ if and only if $|\zeta_{i,1/2}| \leq 1$, which holds if $|\sigma_i| \leq 2$, i.e., $|2 - c^2(\Delta t)^2\mu_i| \leq 2$. By Lemma 9.6 (e), we have $0 < \mu_i \leq \frac{4}{h^2}$, so that the CFL condition in fact ensures that $|\zeta_{i,1/2}| \leq 1$. This implies that there is a constant $\hat{C} > 0$ independent of $N$ such that
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\begin{array}{l} \| \mathcal {L} ^ {\Delta t} \mathcal {U} ^ {\Delta t} \| _ {L _ {2}} ^ {2} \leq 2   \hat {C} \sum_ {i = 1} ^ {M - 1} \left(c _ {i, 1} ^ {2} + c _ {i, 2} ^ {2}\right) \leq 2   \hat {C}   C _ {0} \sum_ {i = 1} ^ {M - 1} \left((\alpha_ {i} ^ {0}) ^ {2} + (\alpha_ {i} ^ {1}) ^ {2}\right) \\ = 2   \hat {C}   C _ {0} (\| U ^ {0} \| _ {h} ^ {2} + \| U ^ {1} \| _ {h} ^ {2}), \end{array}
+$}
+\]
+
+as claimed.
+
+We can now formulate the convergence theorem announced earlier. In order to do so, we introduce some further useful notation. We set $\mathcal{F}^{\Delta t} := ((\Delta t)^{2} f^{k})_{k=0,\ldots,N}$, $u^{k} := (u(t^{k}, x_{i}))_{i=1,\ldots,M-1}$, $U^{\Delta t} := (u^{k})_{k=0,\ldots,N}$, $\tau^{k} := (\tau_{i}^{k})_{i=1,\ldots,M-1}$ and $T^{\Delta t} := (\tau^{k})_{k=0,\ldots,N}$. Then $L^{\Delta t} U^{\Delta t} = F^{\Delta t}$ and $T^{\Delta t} = F^{\Delta t} - L^{\Delta t} U^{\Delta t}$.

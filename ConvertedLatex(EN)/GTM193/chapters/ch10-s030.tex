@@ -1,0 +1,67 @@
+% Source PDF p. 334
+
+\noindent\textbf{Theorem 6.3.7} (Schertz). Let $(\mathfrak{a}_i)_{1\leq i\leq h(K)}$ be a system of representatives of the ideal classes of $K = \mathbb{Q}\big(\sqrt{D}\big)$, chosen to be primitive. Let $\mathfrak{p}$ and $\mathfrak{q}$ be ideals of $K$ of norm $p$ and $q$, respectively. Assume that
+
+(1) the ideals $\mathfrak{p}$ and $\mathfrak{q}$ are primitive ideals that are nonprincipal;
+
+(2) if both classes of $\mathfrak{p}$ and $\mathfrak{q}$ are of order 2 in the class group, these classes are equal;
+
+(3) for all $i$, $\mathfrak{pq}\mathfrak{a}_i$ is a primitive ideal;
+
+(4) $e$ is a positive integer chosen such that 24 | $e(p - 1)(q - 1)$.
+
+Set
+\[
+\fitvolume{$\displaystyle P _ {\mathfrak {p}, \mathfrak {q}, e} (X) = \prod_ {1 \leq i \leq h (K)} \left(X - g _ {\mathfrak {p}, \mathfrak {q}, e} (\mathfrak {a} _ {i})\right) = \prod_ {1 \leq i \leq h (K)} \left(X - \left(\frac {\eta (\tau_ {i} / p) \eta (\tau_ {i} / q)}{\eta (\tau_ {i} / p q) \eta (\tau_ {i})}\right) ^ {e}\right),$}
+\]
+% Source PDF p. 335
+
+where $\mathfrak{a}_i\mathfrak{p}\mathfrak{q} = a_i(pq\mathbb{Z} + \tau_i\mathbb{Z})$
+
+Then $P_{\mathfrak{p},\mathfrak{q},e}(X) \in \mathbb{Z}[X]$, it is irreducible in $\mathbb{Z}[X]$ and in $K[X]$, its constant term is equal to $\pm 1$, and the field obtained by adjoining to $K$ a root of $P_{\mathfrak{p},\mathfrak{q},e}$ is the Hilbert class field $K(1)$ of $K$.
+
+We refer to [Sch1] for the proof. The statement (and the proof) given by Schertz is slightly incorrect because of the omission of condition (2) above on classes of order 2. An example is $K = \mathbb{Q}(\sqrt{-30})$, which has class group isomorphic to $(\mathbb{Z}/2\mathbb{Z})^2$, with $\mathfrak{p}$ an ideal above 11, $\mathfrak{q}$ an ideal above 37, and $e = 1$. The polynomial $P_{\mathfrak{p},\mathfrak{q},e}$ found in this case is the square of an irreducible polynomial in $\mathbb{Z}[X]$. However, it is easy to correct the statement and proof as above, as was remarked by the author and Schertz himself (see [Sch4]).
+
+Remark. Using the complete determination of imaginary quadratic fields of class number 2, one can prove that the exponent e can always be chosen equal to 1 except in the following cases:
+
+\noindent\quad-- for $D = -20, -52$, and $-148$, where $e = 2$ is possible;
+
+\noindent\quad-- for $D = -15, -24, -51, -123$, and $-267$, where $e = 3$ is possible.
+
+These are exactly the discriminants $D < 0$ for which $h(D) = 2$ and $D \equiv 4 \pmod{8}$ or $D \equiv 0 \pmod{3}$, respectively.
+
+If $\overline{C}$ is a subgroup of $Cl(K)$, it is easily shown that one of the symmetric functions from $K(1)$ to $K(1)^{C}$ of $g_{\mathfrak{p},\mathfrak{q},e}(\mathfrak{a}_{i})$ (for any $i$ ) generates the field $K(1)^{C}$. In practice, the trace defined by
+\[
+\fitvolume{$\displaystyle \operatorname{Tr} _ {K (1) / K (1) ^ {C}} \left(g _ {\mathfrak {p}, \mathfrak {q}, e} (\mathfrak {a} _ {i})\right) = \sum_ {\overline {{c}} \in \overline {{C}}} g _ {\mathfrak {p}, \mathfrak {q}, e} \left(\mathfrak {a} _ {i} c ^ {- 1}\right)$}
+\]
+always works (no counterexample has been found), but I do not know if this can be proven. In the algorithm given below, we will assume that this is the case. If not, the necessary modifications are immediate and left to the reader.
+
+We can now easily transform [Coh0, Algorithm 7.6.1], which computes the minimal polynomial of the j-function, into an algorithm that computes the minimal polynomial of the function $g_{p,q,e}$. Contrary to that algorithm, however, it is necessary to precompute all the reduced forms before choosing p and q since we must have $a_{i}pq$ primitive. Another possibility would be to choose p and q first and then multiply any reduced form by suitable elements to make it coprime to pq. This is probably more expensive. The algorithm is thus as follows.
+
+\noindent\textbf{Algorithm 6.3.8} (Unramified Abelian Extensions Using CM). Given an imaginary quadratic field $K = \mathbb{Q}(\sqrt{D})$ and a subgroup $\overline{C}$ of the class group $Cl(K)$ of cardinality equal to $m$, this algorithm returns a polynomial $P \in \mathbb{Z}[X]$, irreducible in $K[X]$, such that the extension of $K$ defined by $P$ is the fixed field by $\overline{C}$ of the Hilbert class field of $K$.
+
+% Source PDF p. 336
+
+1. [Compute reduced forms] If $D \geq -11$, set $P(X) \leftarrow X$ and terminate. Otherwise, using Subalgorithm 6.3.9 below, compute the list L of reduced forms of discriminant D, as well as the auxiliary numbers h and z.
+
+2. [Partition $\mathcal{L}$ ] Partition $\mathcal{L}$ as a disjoint union of cosets
+\[
+\fitvolume{$\displaystyle \mathcal {L} = \bigcup_ {1 \leq j \leq h / m} \mathcal {L} _ {j}$}
+\]
+under the multiplicative action of the group $\overline{C}$. If h/m = 1, output $P(X) \leftarrow X$ and terminate the algorithm.
+
+3. [Find p and q] Using Subalgorithm 6.3.10 below, find two suitable ideals p and q of norms p and q, respectively, and a positive exponent e. Let $pqZ \oplus ((-u + \sqrt{D})/2)Z$ be the HNF of the ideal pq.
+
+4. [Initialize loop on cosets] Set $j \leftarrow 0$, $P(X) \leftarrow 1$.
+
+5. [Loop on cosets] Set $j \leftarrow j + 1$. If j > h/m, round the coefficients of $P(X)$ to the nearest integer, output $P(X)$, and terminate the algorithm.
+
+6. [Initialize loop on forms] Set $i \leftarrow 0$, $s \leftarrow 0$.
+
+7. [Loop on forms] Set $i \leftarrow i + 1$. If $i > m$, set $P(X) \leftarrow (X - s)P(X)$ and go to step 5. Otherwise, let $(a, b)$ be the $i$ th element of $\mathcal{L}_j$. By the Chinese remainder theorem, find $w$ such that $w \equiv -b \pmod{2a}$ and $w \equiv u \pmod{2pq}$, and set $\alpha \leftarrow (-w + \sqrt{D}) / 2a$.
+
+8. [Compute $g_{\mathfrak{p},\mathfrak{q},e}(\alpha)$ ] Using Algorithm 6.3.2, compute
+\[
+\fitvolume{$\displaystyle g _ {\mathfrak {p}, \mathfrak {q}, e} (\alpha) \leftarrow \left(\frac {\eta (\alpha / p) \eta (\alpha / q)}{\eta (\alpha / p q) \eta (\alpha)}\right) ^ {e},$}
+\]
+set $s \leftarrow s + g_{\mathfrak{p},\mathfrak{q},e}(\alpha)$, and go to step 7.

@@ -1,0 +1,15 @@
+% Source PDF p. 396
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 8.84} Let I be the ideal $\operatorname{Id}(X^{2}-2,Y^{2}-2)$ of Example 8.66. Use the algorithm ZPRIMDEC to confirm the result of Example 8.66. (Hint: You have done part of the work in Exercise 8.82.)
+
+\end{exercise}
+
+% Source PDF p. 397
+
+We mention that in the presence of effective primary decomposition and radical test, one also obtains, at least in principle, a primality test for ideals: it is easy to see that an ideal is prime if and only if it has one primary component that is radical. In a situation where the algorithm ZPRIMDEC is applicable, $\operatorname{Id}(F)$ is thus prime iff $\operatorname{Id}(F)$ is radical and the univariate polynomial in Z in NORMPOS(F) is irreducible.
+
+The most expensive part of the algorithm ZPRIMDEC in terms of time and space is the application of NORMPOS. The fact that a large number of Gröbner bases may have to be computed until a normal position is found often makes inputs of no more than moderate size impossible to handle. For those with an interest in performance, we will now discuss a variant of the algorithm that has turned out to generally improve the running time in practice. The underlying principle here is that it seems to be more advantageous in general to do some univariate factoring and then compute many Gröbner bases of ideals with “small” univariate polynomials than it is to compute fewer Gröbner bases of ideals with “large” univariate polynomials. What this means in this case is that one should first decompose a given ideal I by means of the algorithm PREDEC of Lemma 8.6, then compute the primary decompositions of the non-trivial constituents of that decomposition, and finally collect all primary ideals thus obtained. It is clear that the passage to the radical that ZPRIMDEC calls for can be combined with the application of PREDEC: if PREDEC uses the squarefree parts of those univariate polynomials which it would otherwise use, then it has automatically passed to the radical of I.
+
+The idea that we have just described can actually be exploited further. To this end, we now show how the action of NORMPOS of getting the extended ideal J of Theorem 8.81 into normal position w.r.t. the new variable Z can be broken up into smaller steps so that one can try to apply PREDEC in between the steps. We begin with two observations that are almost trivial.

@@ -1,0 +1,29 @@
+% Source PDF p. 219
+
+\begingroup\small\singlespacing\parindent=0pt\relax
+\textbf{Specification:}  $Q \leftarrow \text{REDUCTION}(P)$\par
+Construction of a finite reduced set Q\par
+such that  $\text{Id}(Q) = \text{Id}(P)$\par
+\textbf{Given:} P = a finite subset of  $K[\underline{X}]$\par
+\textbf{Find:} Q = a finite reduced set in  $K[\underline{X}]$  with  $\text{Id}(Q) = \text{Id}(P)$\par
+\textbf{begin}\par
+$Q \leftarrow P$\par
+\textbf{while} there is  $p \in Q$  which is reducible modulo  $Q \setminus \{p\}$  do\par
+select  $p \in Q$  which is reducible modulo  $Q \setminus \{p\}$\par
+$Q \leftarrow Q \setminus \{p\}$\par
+$h \leftarrow$  some normal form of p modulo Q\par
+\textbf{if}  $h \neq 0$  then  $Q \leftarrow Q \cup \{h\}$  end\par
+\textbf{end}\par
+$Q \leftarrow \{(\text{HC}(q))^{-1} \cdot q \mid q \in Q\}$\par
+\textbf{end} REDUCTION\par
+\endgroup
+
+\noindent\textit{Proof} It is an easy exercise to show that $\operatorname{Id}(Q)=\operatorname{Id}(P)$ is a loop invariant of the while-loop. Correctness of the algorithm is now immediate from the while-clause. To prove termination, let $P=\{p_{1},\ldots,p_{m}\}$ be any input set. We may regard P as an ordered m-tuple $(p_{1},\ldots,p_{m})$ rather than a set. If some $p_{i}$ ($1\leq i\leq m$) is selected in the while-loop, then we replace it by its normal form h even if h=0 (rather than throwing it out). Let now $Q_{i}$ be the m-tuple thus obtained after the ith run through the loop. Assume that the algorithm does not terminate. Since at least one entry of the m-tuple $Q_{i}$ is changed when passing from $Q_{i}$ to $Q_{i+1}$, there must be $1\leq k\leq m$ such that the kth entry changes infinitely many times. But a zero entry never changes back to something non-zero, and all other changes replace some $p$ by $h < p$. Hence we are looking at a strictly descending chain w.r.t. the induced quasi-order on $K[\underline{X}]$, which is impossible.
+
+% Source PDF p. 220
+
+It is clear that for an actual implementation of the above algorithm, one must find some way to test the while-clause without redundancy.
+
+It is interesting to see what REDUCTION does when applied to a set of polynomials of total degree at most 1. Let F be a finite subset of $K[\underline{X}]$ where each $f \in F$ has total degree at most 1. If we apply the algorithm REDUCTION to F, then it will subtract constant multiples of polynomials from others until no two polynomials have the same variable as their head term and no variable that is a head term of some polynomial occurs in any other polynomial. This is precisely what (a certain version of) the so-called Gaussian elimination algorithm for the solution of a system of linear equations does. This connection will be explained in detail in Section 10.5.
+
+Another special case that is worth mentioning is that of two univariate polynomials f and g. If we modify REDUCTION in such a way that it performs top reduction only, then it is easy to see that when applied to $\{f,g\}$, it will perform the same “back and forth divisions” as the Euclidean algorithm and eventually output $\{\gcd(f,g)\}$.

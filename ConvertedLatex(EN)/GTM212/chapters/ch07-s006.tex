@@ -1,0 +1,119 @@
+% Source PDF p. 325
+
+The theorem in this section can be regarded as a variation on one of the “paradoxes of high dimension” mentioned in the previous section, namely, that the volume of the ball inscribed in the unit cube becomes negligible as the dimension grows. The theorem addresses a dual situation: the volume of a convex polytope inscribed in the unit ball.
+
+\noindent\textbf{13.2.1 Theorem.} Let $B^n$ denote the unit ball in $\mathbf{R}^n$, and let $P$ be a convex polytope contained in $B^n$ and having at most $N$ vertices. Then
+
+\[
+\frac {\operatorname{vol} (P)}{\operatorname{vol} \left(B ^ {n}\right)} \leq \left(\frac {C \ln \left(\frac {N}{n} + 1\right)}{n}\right) ^ {n / 2}.
+\]
+
+with an absolute constant $C$.
+
+Thus, unless the number of vertices is exponential in $n$, the polytope is very tiny compared to the ball.
+
+For $N > ne^{n/C}$, the bound in the theorem is greater than 1, and so it makes little sense, since we always have $\operatorname{vol}(P) \leq \operatorname{vol}(B^n)$. Thus, a reasonable range of N is $n+1 \leq N \leq c^N$ for some positive constant c > 0. It turns out that the bound is tight in this range, up to the value of C, as discussed in the next section. This may be surprising, since the elementary proof below makes seemingly quite rough estimates.
+
+Let us remark that the weaker bound
+
+\[
+\frac {\operatorname{vol} (P)}{\operatorname{vol} \left(B ^ {n}\right)} \leq \left(\frac {C \ln N}{n}\right) ^ {n / 2}\tag{13.1}
+\]
+
+is somewhat easier to prove than the one in Theorem 13.2.1. The difference between these two bounds is immaterial for $N > n^{2}$, say. It becomes significant, for example, for comparing the largest possible volume of a polytope in $B^{n}$ with $n \log n$ vertices with the volume of the largest simplex in $B^{n}$.
+
+Application to hardness of volume approximation. Computing or estimating the volume of a given convex body in $R^{n}$, with n large, is a fundamental algorithmic problem. Many combinatorial counting problems can be reduced to it, such as counting the number of linear extension of a given poset, as we saw in Section 12.3. Since many of these counting problems are computationally intractable, one cannot expect to compute the volume precisely, and so approximation up to some multiplicative factor is sought.
+
+% Source PDF p. 326
+
+It turns out that no polynomial-time deterministic algorithm can generally achieve approximation factor better than exponential in the dimension. A concrete lower bound, derived with help of Theorem 13.2.1, is $(cn/\log n)^{n}$. This can also be almost achieved: An algorithm is known with factor $(c'n)^{n}$.
+
+In striking contrast to this, there are randomized polynomial-time algorithms that can approximate the volume within a factor of $(1+\varepsilon)$ for each fixed $\varepsilon > 0$ with high probability. Here “randomized” means that the algorithm makes random decisions (like coin tosses) during its computation; it does not imply any randomness of the input. These are marvelous developments, but they are not treated in this book. We only briefly explain the relation of Theorem 13.2.1 to the deterministic volume approximation.
+
+To understand this connection, one needs to know how the input convex body is presented to an algorithm. A general convex body cannot be exactly described by finitely many parameters, so caution is certainly necessary. One way of specifying certain convex bodies, namely, convex polytopes, is to give them as convex hulls of finite point sets (V-presentation) or as intersections of finite sets of half-spaces (H-presentation). But there are many other computationally important convex bodies that are not polytopes, or have no polynomial-size V-presentation or H-presentation. We will meet an example in Section 15.5, where the convex body lives in the space of $n \times n$ real matrices and is the intersection of a polytope with the cone consisting of all positive semidefinite matrices.
+
+In order to abstract the considerations from the details of the presentation of the input body, the oracle model was introduced for computation with convex bodies. If $K \subset R^{n}$ is a convex body, a membership oracle for K is, roughly speaking, an algorithm (subroutine, black box) that for any given input point $x \in R^{n}$ outputs YES if $x \in K$ and NO if $x \notin K$.
+
+This is simplified, because in order to be able to compute with the body, one needs to assume more. Namely, K should contain a ball $B(0,r)$ and be contained in a ball $B(0,R)$, where R and r > 0 are written using at most polynomially many digits. On the other hand, the oracle need not (and often cannot) be exact, so a wrong answer is allowed for points very close to the boundary. These are important but rather technical issues, and we will ignore them. Let us note that a polynomial-time membership oracle can be constructed for both V-presented and H-presented polytopes, as well as for many other bodies.
+
+Let us now assume that a deterministic algorithm approximates the volume of each convex body given by a suitable membership oracle. First we call the algorithm with $K = B^{n}$, the unit ball. The algorithm asks the oracle about some points $\{x_1, x_2, \ldots, x_N\}$, gets the correct answers, and outputs an estimate for $\mathrm{vol}(B^n)$. Next, we call the algorithm with the body $K = \mathrm{conv}(\{x_1, x_2, \ldots, x_N\} \cap B^n)$. The answers of the oracle are exactly the same, and since the algorithm has no other information about the body $K$ and it is deterministic, it has to output the same volume estimate as it did for $B^n$. But by Theorem 13.2.1, $\mathrm{vol}(B^n) / \mathrm{vol}(K) \geq (cn / \ln(N/n+1))^{n/2}$, and so the error of the approximation must be at least this factor. If $N$, the number of oracle calls, is polynomial in $n$, it follows that the error is at least $(c'n / \log n)^{n/2}$.
+
+% Source PDF p. 327
+
+By more refined consideration, one can improve the lower bound to approximately the square of the quantity just given. The idea is to input the dual body $K^{*}$ into the algorithm, too, for which it gets the same answers, and then use a deep result (the inverse Blaschke–Santaló inequality) stating that $\text{vol}(K)\text{vol}(K^{*}) \geq c^{n}/n!$ for any centrally symmetric n-dimensional convex body K, with an absolute constant c > 0 (some technical steps are omitted here). This improvement is interesting because, as was remarked above, for symmetric convex bodies it almost matches the performance of the best known algorithm.
+
+Idea of the proof of Theorem 13.2.1. Let V be the set of vertices of the polytope $P \subset B^{n}$, $|V| = N$. We choose a suitable parameter k < n and prove that for every $x \in P$, there is a k-tuple J of points of V such that x is close to $\text{conv}(J)$. Then $\text{vol}(P)$ is simply estimated as $\binom{N}{k}$ times the maximum possible volume of the appropriate neighborhood of the convex hull of k points in $B^{n}$. Here is the first step towards realizing this program.
+
+\noindent\textbf{13.2.2 Lemma.} Let $S$ in $\mathbf{R}^n$ be an $n$-dimensional simplex, i.e., the convex hull of $n + 1$ affinely independent points, and let $R = R(S)$ and $\rho = \rho(S)$ be the circumradius and inradius of $S$, respectively, that is, the radius of the smallest enclosing ball and of the largest inscribed ball. Then $\frac{R}{\rho} \geq n$.
+
+\noindent\textit{Proof.} We first sketch the proof of an auxiliary claim: Among all simplices contained in $B^{n}$, the regular simplex inscribed in $B^{n}$ has the largest volume. The volume of a simplex is proportional to the $(n-1)$-dimensional volume of its base times the corresponding height. It follows that in a maximum-volume simplex S inscribed in $B^{n}$, the hyperplane passing through a vertex v of S and parallel to the facet of S not containing v is tangent to $B^{n}$, for otherwise, v could be moved to increase the height:
+
+\begin{center}\includegraphics[width=.75\linewidth,height=.34\textheight,keepaspectratio]{images/00ceed2a97f84848715af606fdaeaf5250477f92d57026f95b551ad7c6c2497b.jpg}\end{center}
+
+It can be easily shown (Exercise 2) that this property characterizes the regular simplex (so the regular simplex is even the unique maximum).
+
+% Source PDF p. 328
+
+Another, slightly more difficult, argument shows that if S is a simplex of minimum volume circumscribed about $B^{n}$, then each facet of S touches $B^{n}$ at its center of gravity (Exercise 3), and it follows that the volume is minimized by the regular simplex circumscribed about $B^{n}$.
+
+Let $S_0 \subset B^n$ be a simplex. We consider two auxiliary regular simplices $S_1$ and $S_2$, where $S_1$ is inscribed in $B^n$ and $S_2$ satisfies $\operatorname{vol}(S_2) = \operatorname{vol}(S_0)$. Since $\operatorname{vol}(S_1) \geq \operatorname{vol}(S_0) = \operatorname{vol}(S_2)$, $S_1$ is at least as big as $S_2$, and so $\rho(S_0) \leq \rho(S_2) \leq \rho(S_1)$. A calculation shows that $\rho(S_1) = \frac{1}{n}$ (Exercise 1(a)).
+
+Let $F$ be a $j$-dimensional simplex in $\mathbf{R}^n$. We define the orthogonal $\rho$-neighborhood $F_{\rho}$ of $F$ as the set of all $x \in \mathbf{R}^n$ for which there is a $y \in F$ such that the segment $xy$ is orthogonal to $F$ and $\| x - y \| \leq \rho$. The next drawing shows orthogonal neighborhoods in $\mathbf{R}^3$ of a 1-simplex and of a 2-simplex:
+
+\begin{center}\includegraphics[width=.75\linewidth,height=.34\textheight,keepaspectratio]{images/544112919e9f008d7ac5bda6c3b37e21ab7f99348aee3f4b4bb90df177702a99.jpg}\end{center}
+
+The orthogonal $\rho$-neighborhood of $F$ can be expressed as the Cartesian product of $F$ with a $\rho$-ball of dimension $n-j$, and so $\operatorname{vol}_n(F_\rho) = \operatorname{vol}_j(F) \cdot \rho^{n-j} \cdot \operatorname{vol}_{n-j}(B^{n-j})$.
+
+\noindent\textbf{13.2.3 Lemma.} Let $S$ be an $n$-dimensional simplex contained in $B^n$, let $x \in S$, and let $k$ be an integer parameter, $1 \leq k \leq n$. Then there is a $k$-tuple $J$ of affinely independent vertices of $S$ such that $x$ lies in the orthogonal $\rho$-neighborhood of $\text{conv}(J)$, where
+
+\[
+\rho = \rho (n, k) = \left(\sum_ {i = k} ^ {n} \frac {1}{i ^ {2}}\right) ^ {1 / 2}.
+\]
+
+\noindent\textit{Proof.} We proceed by induction on $n - k$. For $n = k$, this is Lemma 13.2.2: Consider the largest ball centered at $x$ and contained in $S$; it has radius at most $\frac{1}{n}$, it touches some facet $F$ of $S$ at a point $y$, and the segment $xy$ is perpendicular to $F$, witnessing $x \in F_{1/n}$.
+
+For k < n, using the case k = n, let $S'$ be a facet of S and $x' \in S'$ a point at distance at most $\frac{1}{n}$ from $S'$ with $xx' \perp S'$. By the inductive assumption, we find a $(k-1)$-face F of $S'$ and a point $y \in F$ with $\|x' - y\| \leq \rho(n-1, k)$ and $x'y \perp F$. Here is an illustration for n = 3 and k = 2:
+
+\begin{center}\includegraphics[width=.75\linewidth,height=.34\textheight,keepaspectratio]{images/a788aae93b14a1b0b185392805c07c069ee16aa61117cd5c7452e2a8a01445b4.jpg}\end{center}
+
+% Source PDF p. 329
+
+Then $xx' \perp x'y$ (because the whole of $S'$ is perpendicular to $xx'$), and so $\|x - y\|^2 = \|x - x'\|^2 + \|x' - y\|^2 \leq \rho(n, k)^2$. Finally, $xy \perp F$, since both the vectors $x' - y$ and $x - x'$ lie in the orthogonal complement of the linear subspace generated by $F - y$.
+
+\noindent\textit{Proof of Theorem 13.2.1.} By Carathéodory's theorem and Lemma 13.2.3, $P = \text{conv}(V)$ is covered by the union of all the orthogonal $\rho$-neighborhoods $\text{conv}(J)_\rho$, $J \in \binom{V}{k}$, where $\rho = \rho(n, k)$ is as in the lemma. The maximum $(k-1)$-dimensional volume of $\text{conv}(J)$ is no larger than the $(k-1)$-dimensional volume of the regular $(k-1)$-simplex inscribed in $B^{k-1}$, which is
+
+\[
+M (k - 1) = \left(\frac {k}{k - 1}\right) ^ {(k - 1) / 2} \frac {\sqrt {k}}{(k - 1) !};
+\]
+
+see Exercise 1(b). (If we only want to prove the weaker estimate (13.1) and do not care about the value of C, then $M(k-1)$ can also be trivially estimated by $\operatorname{vol}_{k-1}(B^{k-1})$ or even by $2^{k-1}$.)
+
+What remains is calculation. We have
+
+\[
+\frac {\operatorname{vol} (P)}{\operatorname{vol} (B ^ {n})} \leq \binom {N} {k} \cdot M (k - 1) \cdot \rho (n, k) ^ {n - k + 1} \cdot \frac {\operatorname{vol} _ {n - k + 1} (B ^ {n - k + 1})}{\operatorname{vol} (B ^ {n})}.\tag{13.2}
+\]
+
+We first estimate
+
+\[
+\rho (n, k) ^ {2} = \sum_ {i = k} ^ {n} \frac {1}{i ^ {2}} \leq \sum_ {i = k} ^ {n} \frac {1}{i (i - 1)} = \sum_ {i = k} ^ {n} \left(\frac {1}{i - 1} - \frac {1}{i}\right) = \frac {1}{k - 1} - \frac {1}{n} \leq \frac {1}{k - 1}.
+\]
+
+We now set
+
+\[
+k = \left\lfloor \frac {n}{\ln (\frac {N}{n} + 1)} \right\rfloor
+\]
+
+(for obtaining the weaker estimate (13.1), the simpler value $k = \left\lfloor \frac{n}{\ln N} \right\rfloor$ is more convenient). We may assume that $\ln N$ is much smaller than n, for otherwise, the bound in the theorem is trivially valid, and so k is larger than any suitable constant. In particular, we can ignore the integer part in the definition of k.
+
+For estimating the various terms in (13.2), it is convenient to work with the natural logarithm of the quantities. The logarithm of the bound we are heading for is $\frac{n}{2}(\ln\ln(\frac{N}{n}+1)-\ln n+O(1))$, and so terms up to $O(n)$ can be ignored if we do not care about the value of the constant C. Further, we find that $k\ln k=k\ln n-k\ln\ln(\frac{N}{n}+1)=k\ln n+O(n)$. This is useful for estimating $\ln(k!)=k\ln k-O(k)=k\ln n-O(n)$.
+
+Now, we can bound the logarithms of the terms in (13.2) one by one. We have $\ln\binom{N}{k} \leq k \ln N - \ln(k!) = k(\ln(\frac{N}{n}) + \ln n) - \ln(k!) \leq n + k \ln n - k \ln n + O(n) = O(n)$; this term is negligible. Next, $\ln M(k-1)$ contributes about $-\ln(k!) = -k \ln n + O(n)$. The main contribution comes from the term $\ln \rho(n,k)^{n-k+1} \leq -(n-k) \ln \sqrt{k} + O(n) = \frac{n}{2}(-\ln n + \ln \ln(\frac{N}{n}+1)) + \frac{k}{2} \ln n +$
+
+% Source PDF p. 330
+
+$O(n)$. Finally $\ln(\text{vol}_{n-k+1}(B^{n-k+1})/\text{vol}(B^n)) = \ln(\Gamma(\frac{n}{2}+1)/\Gamma(\frac{n-k+1}{2}+1)) + O(n) \leq \ln n^{k/2} + O(n) = \frac{k}{2}\ln n + O(n)$. The term $-k\ln n$ originating from $M(k-1)$ cancels out nicely with the two terms $\frac{k}{2}\ln n$, and altogether we obtain $\frac{n}{2}(-\ln n + \ln\ln(\frac{N}{n}+1) + O(1))$ as claimed in the theorem.
+
+\noindent\textbf{Bibliography and remarks.} Our presentation of Theorem 13.2.1 mostly follows Bárány and Füredi [BF87]. They pursued the hardness of deterministic volume approximation, inspired by an earlier result of Elekes [Ele86] (see Exercise 5). They proved the weaker bound (13.1); the stronger bound in Theorem 13.2.1, in a slightly different form, was obtained in their subsequent paper [BF88].

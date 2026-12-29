@@ -1,0 +1,111 @@
+% Source PDF p. 149
+
+\par\medskip\noindent\textbf{Proposition 3.4.9.} Let $A \in \mathbb{F}_p[X]$ be a squarefree polynomial, and let
+
+\[
+\fitformula{A (X) = \prod_ {1 \leq i \leq r} A _ {i} (X)}
+\]
+
+be its decomposition into irreducible factors. The polynomials $T \in F_{p}[X]$ with $\deg(T) < \deg(A)$ for which for each i with $1 \leq i \leq r$ there exist $s_{i} \in F_{p}$ such that $T(X) \equiv s_{i} \pmod{A_{i}(X)}$, are exactly the $p^{r}$ polynomials T such that $\deg(T) < \deg(A)$ and $T(X)^{p} \equiv T(X) \pmod{A(X)}$.
+
+\par\medskip\noindent\textbf{Proof.} By the Chinese remainder Theorem 1.3.9 generalized to the Euclidean ring $F_{p}[X]$, for each of the $p^{r}$ possible choices of $s_{i} \in F_{p}$ ($1 \leq i \leq r$), there exists a unique polynomial $T \in F_{p}[X]$ such that $\deg(T) < \deg(A)$ and for each i
+
+\[
+\fitformula{T (X) \equiv s _ {i} \pmod {A _ {i} (X)}.}
+\]
+
+Now if $T$ is a solution of such a system, we have
+
+\[
+\fitformula{T (X) ^ {p} \equiv s _ {i} ^ {p} = s _ {i} \equiv T (X) \pmod {A _ {i} (X)}}
+\]
+
+for each $i$, hence
+
+\[
+\fitformula{T (X) ^ {p} \equiv T (X) \pmod {A (X)}.}
+\]
+
+Conversely, note that we have in $\mathbb{F}_p[X]$ the polynomial identity $X^p - X = \prod_{0 \leq s \leq p-1}(X - s)$, hence
+
+% Source PDF p. 150
+
+\[
+\fitformula{T (X) ^ {p} - T (X) = \prod_ {0 \leq s \leq p - 1} (T (X) - s).}
+\]
+
+Hence, if $T(X)^p \equiv T(X) \pmod{A(X)}$, we have for all $i$
+
+\[
+\fitformula{A _ {i} (X) \mid \prod_ {0 \leq s \leq p - 1} (T (X) - s),}
+\]
+
+and since the $A_{i}$ are irreducible this means that $A_{i}(X) \mid T(X) - s_{i}$ for some $s_{i} \in F_{p}$ thus proving the proposition. $\square$
+
+The relevance of this proposition to our splitting problem is the following. If T is a solution of such a system of congruences with, say, $s_{1} \neq s_{2}$, then $\gcd(A(X), T(X) - s_{1})$ will be divisible by $A_{1}$ and not by $A_{2}$, hence it will be a non-trivial divisor of A. The above proposition tells us that to look for such nice polynomials T it is not necessary to know the $A_{i}$, but simply to solve the congruence $T(X)^{p} \equiv T(X) \pmod{A(X)}$.
+
+To solve this, write $T(X) = \sum_{0 \leq j < n} t_j X^j$, where $n = \deg(A)$, with $t_j \in \mathbb{F}_p$. Then $T(X)^p = \sum_j t_j X^{pj}$, hence if we set
+
+\[
+\fitformula{X ^ {p k} \equiv \sum_ {0 \leq i <   n} q _ {i, k} X ^ {i} \pmod {A (X)}}
+\]
+
+we have
+
+\[
+\fitformula{T (X) ^ {p} \equiv \sum_ {j} t _ {j} \sum_ {i} q _ {i, j} X ^ {i} \pmod {A (X)}}
+\]
+
+so the congruence $T(X)^p \equiv T(X) \pmod{A(X)}$ is equivalent to
+
+\[
+\fitformula{\sum_ {j} t _ {j} q _ {i, j} = t _ {i} \quad \text { for } \quad 1 \leq i <   n.}
+\]
+
+If, in matrix terms, we set $Q = (q_{i,j})$, $V = (t_j)$ (column vector), and I the identity matrix, this means that QV = V. In other words $(Q - I)V = 0$, so V belongs to the kernel of the matrix Q - I.
+
+\par\medskip\noindent\textbf{Algorithm 2.3.1} will allow us to compute this kernel, and it is especially efficient since we work in a finite field where no coefficient explosion or instability occurs.
+
+Thus we will obtain a basis of the kernel of Q-I, which will be of dimension r by Proposition 3.4.9. Note that trivially $q_{i,0} = 0$ if i > 0 and $q_{0,0} = 1$, hence the column vector $(1,0,\ldots,0)^{t}$ will always be an element of the kernel, corresponding to the trivial choice $T(X) = 1$. Any other basis element of the kernel will be useful. If $T(X)$ is the polynomial corresponding to a V in the kernel of Q-I, we compute $(A(X),T(X)-s)$ for $0 \leq s \leq p-1$. Since by Proposition 3.4.9 there exists an s such that $T(X) \equiv s \pmod{A_{1}(X)}$, there will exist an s which will give a non-trivial GCD, hence a splitting of A. We apply this to all values of s and all basis vectors of the kernel until the r irreducible factors of A have been isolated (note that it is better to proceed in this way than to use the algorithm recursively once a split is found as in Algorithm 3.4.6 since it avoids the recomputation of Q and of the kernel of Q - I).
+
+% Source PDF p. 151
+
+This leads to the following algorithm.
+
+\par\medskip\noindent\textbf{Algorithm 3.4.10} (Berlekamp for Small p). Given a squarefree polynomial $A \in F_{p}[X]$ of degree n, this algorithm computes the factorization of A into irreducible factors.
+
+1. [Compute $Q$ ] Compute inductively for $0 \leq k < n$ the elements $q_{i,k} \in \mathbb{F}_p$ such that
+
+\[
+\fitformula{X ^ {p k} \equiv \sum_ {0 \leq i <   n} q _ {i, k} X ^ {i}.}
+\]
+
+\par\noindent\textbf{2. [Compute kernel]} Using Algorithm 2.3.1, find a basis $V_{1}, \ldots, V_{r}$ of the kernel of $Q - I$. Then $r$ will be the number of irreducible factors of $A$, and $V_{1} = (1,0,\ldots,0)^{t}$. Set $E \leftarrow \{A\}$, $k \leftarrow 1$, $j \leftarrow 1$ ($E$ will be a set of polynomials whose product is equal to $A$, $k$ its cardinality and $j$ is the index of the vector of the kernel which we will use).
+
+\par\noindent\textbf{3. [Finished?]} If $k = r$, output $E$ as the set of irreducible factors of $A$ and terminate the algorithm. Otherwise, set $j \leftarrow j + 1$, and let $T(X)$ be the polynomial corresponding to the vector $V_{j}$ (i.e. $T(X) \leftarrow \sum_{0 \leq i < n}(V_{j})_{i} X^{i}$).
+
+\par\noindent\textbf{4. [Split]} For each element $B \in E$ such that $\deg(B) > 1$ do the following. For each $s \in \mathbb{F}_p$ compute $(B(X), T(X) - s)$. Let $F$ be the set of such GCD's whose degree is greater or equal to 1. Set $E \leftarrow (E \setminus \{B\}) \cup F$ and $k \leftarrow k - 1 + |F|$. If in the course of this computation we reach $k = r$, output $E$ and terminate the algorithm. Otherwise, go to step 3.
+
+The main drawback of this algorithm is that the running time of step 4 is proportional to p, and this is slower than Algorithm 3.4.6 as soon as p gets above 100 say. On the other hand, if p is small, a careful implementation of this algorithm will be faster than Algorithm 3.4.6. This is important, since in many applications such as factoring polynomials over Z, we will first factor the polynomial over a few fields $F_{p}$ for small primes p where Berlekamp's algorithm is superior.
+
+If we use the idea of the Cantor-Zassenhaus split, we can however improve considerably Berlekamp's algorithm when p is large. In steps 3 and 4, instead of considering the polynomials corresponding to the vectors $V_{j}-sV_{1}$ for $2 \leq j \leq r$ and $s \in F_{p}$, we instead choose a random linear combination $V = \sum_{i=1}^{r} a_{i} V_{i}$ with $a_{i} \in F_{p}$ and compute $(B(X), T(X)^{(p-1)/2} - 1)$, where T is the polynomial corresponding to V. It is easy to show that this GCD will give a non-trivial factor of $B(X)$ with probability greater than or equal to 4/9 when $p \geq 3$ and B is reducible (see Exercise 17 and [Knu2] p. 429). This gives the following algorithm.
+
+% Source PDF p. 152
+
+\par\medskip\noindent\textbf{Algorithm 3.4.11} (Berlekamp). Given a squarefree polynomial $A \in F_{p}[X]$ of degree n, this algorithm computes the factorization of A into irreducible factors.
+
+1. [Compute $Q$ ] Compute inductively for $0 \leq k < n$ the elements $q_{i,k} \in \mathbb{F}_p$ such that
+
+\[
+\fitformula{X ^ {p k} \equiv \sum_ {0 \leq i <   n} q _ {i, k} X ^ {i}.}
+\]
+
+\par\noindent\textbf{2. [Compute kernel]} Using Algorithm 2.3.1, find a basis $V_{1}, \ldots, V_{r}$ of the kernel of $Q - I$, and let $T_{1}, \ldots, T_{r}$ be the corresponding polynomials. Then $r$ will be the number of irreducible factors of $A$, and $V_{1} = (1,0,\ldots,0)^{t}$ hence $T_{1} = 1$. Set $E \leftarrow \{A\}$, $k \leftarrow 1$, ($E$ will be a set of polynomials whose product is equal to $A$ and $k$ its cardinality).
+
+\par\noindent\textbf{3. [Finished?]} If $k = r$, output $E$ as the set of irreducible factors of $A$ and terminate the algorithm. Otherwise, choose $r$ random elements $a_i \in \mathbb{F}_p$, and set $T(X) \leftarrow \sum_{1 < i < r} a_i T_i(X)$.
+
+\par\noindent\textbf{4. [Split]} For each element $B \in E$ such that $\deg(B) > 1$ do the following. Let $D(X) \leftarrow (B(X), T(X)^{(p-1)/2} - 1)$. If $\deg(D) > 1$ and $\deg(D) < \deg(B)$, set $E \leftarrow (E \setminus \{B\}) \cup \{D, B/D\}$ and $k \leftarrow k + 1$. If in the course of this computations we reach $k = r$, output $E$ and terminate the algorithm. Otherwise, go to step 3.
+
+Note that if we precede any of these two Berlekamp algorithms by the distinct degree factorization procedure (Algorithm 3.4.3), we should replace the condition $\deg(B) > 1$ of step 4 by $\deg(B) > d$, since we know that all the irreducible factors of A have degree d.
+
+Using the algorithms of this section, we now have at our disposal several efficient methods for completely factoring polynomials modulo a prime p. We will now consider the more difficult problem of factoring over Z.

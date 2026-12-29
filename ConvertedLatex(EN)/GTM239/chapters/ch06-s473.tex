@@ -1,0 +1,113 @@
+% Source PDF p. 612
+
+\subsection*{8.6.4 Practical Use of the Heegner Point Method}
+
+The most lengthy computations will be the evaluations of $\phi((-B+\sqrt{D})/(2A))$ for the $|Cl(K)|$ classes of quadratic forms $(A,B,C)$. Two remarks must be made.
+
+Remarks. (1) Since the convergence of the series for $\phi(\tau)$ is essentially that of a geometric series with ratio $\exp(-2\pi\Im(\tau)) = \exp(-2\pi\sqrt{|D|}/(2A))$, and since $N \mid A$, it will be particularly slow when N is large. The method will thus be inapplicable for large conductors, say $N > 10^{8}$.
+
+(2) Thanks to the relation $\overline{\varphi((\beta, [\mathfrak{a}]))} = \varphi((\beta, [\mathfrak{a}^{-1}\mathfrak{n}]))$, which we have used above, we need to compute only approximately half of the necessary values of $\phi$: indeed, if [a] corresponds to the class of the form $(A, B, C)$, then $[\mathfrak{a}^{-1}\mathfrak{n}]$ corresponds to the class of the form $(CN, B, A/N)$, so the value of $\phi$ on $(CN, B, A/N)$ is simply the conjugate of $\phi((A, B, C))$ modulo the lattice $\Lambda$.
+
+We give the method as an algorithm, and then apply it to a reasonably large example.
+
+\noindent\textbf{Algorithm 8.6.11} (Heegner Point Method) Let E be an elliptic curve defined over Q with conductor N, and assume that E has analytic rank 1, in other words that $\varepsilon(E) = -1$ and $L'(E, 1) \neq 0$. We assume that E is given by a minimal Weierstrass equation $y^{2} + a_{1}xy + a_{3}y = x^{3} + a_{2}x^{2} + a_{4}x + a_{6}$ with integer coefficients. This algorithm outputs a nontorsion rational point in $E(\mathbb{Q})$.
+
+% Source PDF p. 613
+
+We assume computed the standard values associated with E, and in particular we denote by $\omega_{1}(E)$ and $\omega_{2}(E)$ standard Z-generators of the period lattice $\Lambda$ of E with $\omega_{1}(E) \in \mathbb{R}_{>0}$, and by $\operatorname{Vol}(E)$ the area of the fundamental parallelogram.
+
+1. [Compute necessary accuracy] Compute the product $\left|\mathrm{III}(E)\right|R(E)$ thanks to the BSD formula
+
+\[
+\VolumeMath{| \mathrm{III} (E) | R (E) = \frac {| E _ {t} (\mathbb {Q}) | ^ {2} L ^ {\prime} (E , 1)}{c (E) \omega_ {1} (E)},}
+\]
+
+where $L'(E,1)$ is computed thanks to Corollary 8.5.14. Compute the height difference bound HB given by Theorem 8.1.18, in other words compute $HB = h(j(E))/12 + \mu(E) + 1.946$, where $\mu(E)$ is given by the above-mentioned theorem, and finally set $d = 2(|\mathrm{III}(E)|R(E) + HB)$. All computations will now be done with a default accuracy of $dd = \lceil d/\log(10)\rceil + 10$ decimal digits, and in particular recompute all the floating-point quantities such as $\omega_i(E)$ and $\mathrm{Vol}(E)$ to that accuracy.
+
+2. [Loop on fundamental discriminants] For each successive negative fundamental discriminant $D = -3, -4$, etc., execute the rest of the algorithm until a nontorsion point of $E(\mathbb{Q})$ is found. Check that $D$ is a square modulo $4N$, that $a_p = -1$ for each $p \mid \gcd(D, N)$, and by computing
+
+\[
+\VolumeMath{L (E _ {D}, 1) = 2 \sum_ {n \geqslant 1} \frac {a _ {n}}{n} \bigg (\frac {D}{n} \bigg) \exp \left(\frac {- 2 \pi n}{\sqrt {N D ^ {2} / \operatorname* {g c d} (D , N)}}\right)}
+\]
+
+check that $L(E_{D},1)$ is numerically not equal to 0. If any of these conditions is not satisfied, choose the next fundamental discriminant. Otherwise fix $\beta\in\mathbb{Z}/(2N)\mathbb{Z}$ such that $D\equiv\beta^{2}\pmod{4N}$ and compute m>0 such that
+
+\[
+\VolumeMath{m ^ {2} = \omega_ {1} (E) \frac {c (E) \sqrt {| D |} (w (D) / 2) ^ {2}}{4 \operatorname{Vol} (E) | E _ {t} (\mathbb {Q}) | ^ {2}} 2 ^ {\omega (\operatorname * {g c d} (D, N))} L (E _ {D}, 1)  .}
+\]
+
+This m should be very close to an integer, or at least to a rational number with small denominator.
+
+3. [Find List of Forms] Using Subalgorithm 8.6.12 below, compute a list L of $|Cl(K)|$ representatives $(A, B, C)$ of classes of positive definite quadratic forms of discriminant D, where A must be chosen divisible by N and minimal, and $B \equiv \beta \pmod{2N}$ (this is always possible). Whenever possible pair elements $(A, B, C)$ and $(A', B', C')$ of this list such that $(A', B', C')$ is equivalent to $(CN, B, A/N)$ by computing the unique canonical reduced form equivalent to each.
+
+4. [Main Computation] Compute the complex number
+
+\[
+\VolumeMath{z = \sum_ {(A, B, C) \in \mathcal {L}} \phi \left(\frac {- B + \sqrt {D}}{2 A}\right) \in \mathbb {C}  ,}
+\]
+
+% Source PDF p. 614
+
+using the formula $\phi(\tau)=\sum_{n\geqslant1}(a_{n}/n)q^{n}$ (with $q=e^{2i\pi\tau}$) given above and the fact that $\phi((-B'+\sqrt{D})/(2A'))=\overline{\phi((-B+\sqrt{D})/(2A))}$, where $(A',B',C')$ is paired with $(A,B,C)$ as in Step 3. The number z should be computed to at least dd decimal digits of accuracy. This means that the number of terms to be taken in the series for $\phi((-B+\sqrt{D})/(2A))$ should be a little more than $Ad/(\pi\sqrt{|D|})$.
+
+5. [Find Rational Point] Let $e$ be the exponent of the group $E_{t}(\mathbb{Q})$, let $\ell = \gcd(e, m^{\infty}) = \gcd(e, m^{3})$, and $m' = m\ell$. For each pair $(u, v) \in [0, m' - 1]^2$, set $z_{u,v} = (\ell z + u\omega_1(E) + v\omega_2(E)) / m'$. Compute $x = \wp(z_{u,v})$, where $(\wp, \wp')$ is the isomorphism from $\mathbb{C} / \Lambda$ to $E(\mathbb{C})$. For each $(u, v)$ such that the corresponding point $(x, y) \in E(\mathbb{C})$ has real coordinates (in fact, we can know in advance which of these $m$ or $2m$ points are real; see the remarks below), test whether $x$ is close to a rational number with a square denominator $f^2$. If the computation has been performed with sufficient accuracy, at least one of these points $x$ must be a rational number. Otherwise, we must slightly increase the accuracy used in the computations. Once $x$ is found corresponding to a nontorsion point, compute $y$ using the equation of the curve (which must be a rational number whose denominator is equal to $f^3$) and terminate the algorithm.
+
+To compute the list of forms necessary in Step 3, we could use a sophisticated method. However, since the time spent on doing this is completely negligible compared to the time spent in the main computation of Step 4, the following naïve algorithm is sufficient.
+
+Subalgorithm 8.6.12 (Compute list of forms) Given a fundamental negative discriminant D and $\beta$ such that $\beta^{2} \equiv D \pmod{4N}$, this subalgorithm computes a list L of forms as in Step 3 above.
+
+1. [Initialize] Using any method (since D is small), compute the number $h(D)$ of classes of forms of discriminant D, set $L \leftarrow \emptyset$, $L_{r} \leftarrow \emptyset$, and let b be such that $b \equiv \beta \pmod{2N}$.
+
+2. [Fill lists] Set $R \leftarrow (b^2 - D) / (4N)$, and for all positive divisors $d$ of $R$ do as follows: set $f \leftarrow (dN, b, R/d)$ and let $f_r$ be the unique reduced quadratic form $(A, B, C)$ equivalent to $f$ (in other words $|B| \leqslant A \leqslant C$ and $B \geqslant 0$ if either $|B| = A$ or $A = C$). If $f_r \notin \mathcal{L}_r$, set $\mathcal{L}_r \leftarrow \mathcal{L}_r \cup \{f_r\}$, using Subalgorithm 8.6.13 below, find a form $f' = (A', B', C')$ equivalent to $f$ still with $N \mid A'$ and $B' \equiv \beta \pmod{2N}$, but with $A'$ minimal, and set $\mathcal{L} \leftarrow \mathcal{L} \cup \{f'\}$.
+
+3. [Finished?] If $|\mathcal{L}| < h(D)$ set $b \leftarrow b + 2N$ and go to Step 2; otherwise, terminate the subalgorithm.
+
+In Step 2 the reduction from $f$ to $f_r$ is done using a standard algorithm such as Algorithm 5.4.2 of [Coh0]. The reduction of $f$ to $f'$ is done as follows.
+
+Subalgorithm 8.6.13 (Compute minimal A) Given a positive definite form $f = (A, B, C)$ of discriminant D < 0 with $N \mid A$, this algorithm finds a form $f' = (A', B', C')$ equivalent to $f$ with $N \mid A'$ and $B' \equiv B \pmod{2N}$ with $A'$ minimal.
+
+% Source PDF p. 615
+
+1. [Initialize] Set $u \leftarrow -B / (2A / N)$, $v_{2} \leftarrow |D| / (2A / N)^{2}$. By any reasonable method (see below) find some $(c_{0}, d_{0})$ with $\gcd(c_{0}N, d_{0}) = 1$ and such that $(c_{0}u + d_{0})^{2} + c_{0}^{2}v_{2} = m_{0}$ is as small as possible by the chosen method. Note that we can always set $c_{0} \leftarrow 0$, $d_{0} \leftarrow 1$, and $m_{0} \leftarrow 1$. Set $L \leftarrow \sqrt{m_{0} / v_{2}}$. If $L \leqslant 1$, output $(A, B, C)$ and terminate the algorithm; otherwise, set $c \leftarrow 0$.
+
+2. [Loop on $c$ ] Set $c \leftarrow c + 1$, and if $c \geqslant L$ go to Step 3. Otherwise, set $d \leftarrow \lfloor -cu \rceil^{*}$ (the nearest integer to $-cu$ prime to $cN$) and set $r \leftarrow (cu + d)^{2} + c^{2}v_{2}$. If $r < m_{0}$, set $m_{0} \leftarrow r$, $c_{0} \leftarrow c$, $d_{0} \leftarrow d$, and $L \leftarrow \sqrt{m_{0}/v_{2}}$. Go to Step 2.
+
+3. [Find form] If $m_{0} = 1$, output $(A, B, C)$. Otherwise, using the extended Euclidean algorithm, compute $a_{0}$ and $b_{0}$ such that $a_{0}d_{0} - b_{0}Nc_{0} = 1$, let $f' = (A', B', C')$ be the form $f(a_{0}x + b_{0}y, Nc_{0}x + d_{0}y)$ and output $f'$. Terminate the subalgorithm.
+
+\noindent\emph{Proof.} If we write $\tau = (-B + \sqrt{D}) / (2A) = x + iy$, then $x = \Re(\tau) = -B / (2A)$ and $y = \Im(\tau) = \sqrt{|D|} / (2A)$. It follows that finding a minimal $A'$ is equivalent to finding the corresponding $\tau'$ with the largest imaginary part. It is immediately checked that the relations $N \mid A'$ and $B' \equiv B \pmod{2N}$ are preserved by $\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \mathrm{SL}_2(\mathbb{Z})$ (for all forms $f$) if and only if $\gamma \in \Gamma_0(N)$, so we write $Nc$ instead of $c$. Finally, it is clear that
+
+\[
+\VolumeMath{\Im (\gamma (\tau)) = \frac {\Im (\tau)}{| N c \tau + d | ^ {2}},}
+\]
+
+so we must make $|Nc\tau + d|^{2}$ minimal, where
+
+\[
+\VolumeMath{| N c \tau + d | ^ {2} = (N c x + d) ^ {2} + N ^ {2} c ^ {2} y ^ {2} = (c u + d) ^ {2} + c ^ {2} v _ {2}}
+\]
+
+using the notation of the algorithm. This quantity can trivially be made equal to $m_{0}$ by choosing $(c,d)=(c_{0},d_{0})$ of Step 1. Hence if we want it to be strictly less than $m_{0}$ we must have $c<\sqrt{m_{0}/v_{2}}=L$, and c being fixed, the optimal value of d is the one making $|cu+d|$ minimal, in other words the nearest integer to -cu coprime to cN, since we must apply the extended Euclidean algorithm in Step 3.
+
+To find a good $(c_{0}, d_{0})$ in Step 1 of the above subalgorithm, we can, for example, either use a continued fraction approximation to $-Nx \approx d_{0}/c_{0}$, or use Gaussian reduction of the quadratic form $(c, d) \mapsto (cu + d)^{2} + c^{2}v_{2}$ in order to find small vectors. Having a small $m_{0}$ in Step 1 is important for the efficiency of Step 3.
+
+Remarks. (1) As already mentioned, the above two subalgorithms are not at all optimal. However, since the time spent in computing the necessary forms is negligible compared to the time spent in computing the values of $\phi$, it does not matter at all. What is essential is that we choose a representative $(A', B', C')$ with a minimal $A'$; otherwise, the computation of $\phi$ will be much longer.
+
+% Source PDF p. 616
+
+(2) Since by Proposition 7.3.1 we have $x = n / f^2$ and $y = n' / f^3$, the detection of $y$ as a rational number is much more costly than that of $x$, so it is preferable to compute $x$ first, then $y$. This proposition also explains the choice of the accuracy $d$ made in Step 1 of the main algorithm.
+
+(3) The default accuracy $d$ should depend not only on $E$, but also very slightly on the chosen discriminant $D$. If the choice of $D$ is reasonable (say $|D| < 10^6$), the added constant 10 more than compensates for this dependence.
+
+(4) We could directly compute $(\wp(z), \wp'(z))$, which will be a nontorsion point of $E(\mathbb{Q})$, and identify its coordinates as rational numbers. However, in general we need very high accuracy for doing this computation, so this can be done only on small examples (see below). The use of the integer $m$ in the above algorithm considerably reduces the necessary accuracy.
+
+(5) If $P$ denotes the point of $E(\mathbb{Q})$ corresponding to $z \in \mathbb{C} / \Lambda$, we have $P = mG + T$, where $G$ is a nontorsion point and $T \in E_t(\mathbb{Q})$. If the order of $T$ is prime to $m$ we can also write $P = mG + mT'$ for a suitable $T' \in E_t(\mathbb{Q})$, so the point $G + T'$ will correspond to $z / m + \omega$ for some $\omega \in \Lambda / m$. Unfortunately, the order of $T$ may not be prime to $m$. Nevertheless, we have $\ell P = m'G + \ell T$ and the order of $\ell T$ is prime to $m'$, so that we can apply the previous case with $\ell z$ instead of $z$. Note that Mazur's Theorem 8.1.16 implies that $\gcd(e, m^\infty) = \gcd(e, m^3)$, where we recall that $\gcd(e, m^\infty) = \lim_{n \to \infty} \gcd(e, m^n)$.
+
+(6) A point $z = \lambda_1\omega_1(E) + \lambda_2\omega_2(E)$ will correspond to a real point if and only if $\lambda_2 \in \mathbb{Z}$ if $\Delta < 0$, or $\lambda_2 \in \frac{1}{2}\mathbb{Z}$ if $\Delta > 0$. It is therefore easy to find for which $(u, v) \in [0, m' - 1]^2$ the point $z_{u,v}$ corresponds to a real point.
+
+(7) Even after dividing by $m'$ as in $z_{u,v}$ above, the point that we will obtain may be a large multiple of the Mordell-Weil generator; more precisely, it will be equal to $\sqrt{|\mathrm{III}(E)|} G + T$ for some torsion point $T$. Thus, this will occur when $\mathrm{III}(E)$ is nontrivial. In this case we can either increase the accuracy of the computations, or choose small multiples of $m$ instead of $m$ itself.
+
+(8) The number of coefficients $a_{n}$ that must be used in the series for $\phi$ can well exceed the capacity of a computer. In this case they must be computed inductively; see [Buh-Gro] for one way of doing this.
+
+(9) As noted above, it may happen that the so-called Manin constant of the curve is not equal to 1. In that case we must on the contrary multiply the values $z_{u,v}$ by a small constant, which technically is the degree of the isogeny between $E$ and the strong Weil curve in its isogeny class.
+
+(10) Although the main algorithm suggests choosing discriminants $D$ in increasing absolute value, it is clear that the best choice is to choose $D$ for which the smallest value of $\sqrt{|D|} / A$ in Step 4 is as large as possible. The smallest $|D|$ is not always the best for this.

@@ -1,0 +1,27 @@
+% Source PDF p. 450
+
+The idea of combining Augmenting Path Search with blossom-shrinking is due to Edmonds (1965d). It leads to a polynomial-time algorithm for finding a maximum matching in an arbitrary graph, in much the same way as Augmenting Path Search leads to Egerváry's Algorithm for finding a maximum matching in a bipartite graph.
+
+In searching for a maximum matching of a graph G, we start with an arbitrary matching M of G, and apply $APS^{+}$ to search for an M-augmenting u-path in G, where u is an uncovered vertex. If such a path P is found, $APS^{+}$ returns the larger matching $M\triangle E(P)$; if not, $APS^{+}$ returns an APS-tree T rooted at u. In the former case, we apply $APS^{+}$ starting with an uncovered vertex of G with respect to the new matching M, if there is one. In the latter eventuality, in continuing our search for an M-augmenting path, we restrict our attention to the subgraph $G - V(T)$ (where, by $V(T)$, we mean the set of blue vertices of T together with the set of vertices of G included in the flowers of T). In this case, we record the set $M(T) := M \cap E(T)$ (this set will be part of our maximum matching), replace the matching M by the residual matching $M \setminus E(T)$ and the graph G by the subgraph $G - V(T)$, and then apply APS $^{+}$ once more, starting with an uncovered vertex of G with respect to this new matching, if there is one. We proceed in this way until the graph F we are left with has no uncovered vertices (and thus has a perfect matching).
+
+% Source PDF p. 451
+
+For example, after having found the APS-tree in Figure 16.15g, there remains one uncovered vertex, namely j. The APS-tree grown from this vertex is just the trivial APS-tree. The subgraph F consists of the vertices y and z, together with the edge linking them. The red and blue vertices in the two APS-trees are indicated in Figure 16.15h.
+
+The output of Edmonds' Algorithm is as follows.
+
+$\triangleright$ A set $\mathcal{T}$ of pairwise disjoint APS-trees.
+
+$\triangleright$ A set $R:=\cup\{R(T):T\in\mathcal{T}\}$ of red vertices.
+
+$\triangleright$ A set $B := \cup \{B(T) : T \in \mathcal{T}\}$ of blue vertices.
+
+$\triangleright$ A subgraph $F := G - (R \cup B)$ of $G$ with a perfect matching $M(F)$.
+
+$\triangleright$ A matching $M^{*}:= \cup \{M(T):T\in \mathcal{T}\} \cup M(F)$ of $G$.
+
+$\triangleright$ A set $U := \{u(T) : T \in \mathcal{T}\}$ of vertices not covered by $M^{*}$.
+
+(As in Egerváry's Algorithm, when the initial matching $M$ is perfect, $\mathcal{T} = R = B = \emptyset$, $F = G$, $M^{*} = M$, and $U = \emptyset$.)
+
+The proof that Edmonds' Algorithm does indeed return a maximum matching closely resembles the proof of Theorem 16.21. We leave it as an exercise (16.5.9).

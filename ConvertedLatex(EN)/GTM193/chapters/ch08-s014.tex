@@ -1,0 +1,41 @@
+% Source PDF p. 189
+
+\subsubsection*{4.1.7 Left Four-Term Exact Sequences}
+
+In Chapter 7, we will also use left four-term exact sequences. More precisely, assume that we have an exact sequence of the form
+\[
+\fitvolume{$\displaystyle 1 \longrightarrow \mathcal {E} \stackrel {\rho} {\longrightarrow} \mathcal {A} \stackrel {\psi} {\longrightarrow} \mathcal {B} \stackrel {\phi} {\longrightarrow} \mathcal {C}.$}
+\]
+We assume that we know the groups $\mathcal{E}=(E,D_{E})$, $\mathcal{B}=(B,D_{B})$, and $\mathcal{C}=(C,D_{C})$, and we want to compute A. In the application we have in mind, E, A, and B will in general be infinite, and in that case the diagonal entries of the corresponding SNFs are equal to 0 for each infinite cyclic component, but apart from this everything that we have done remains valid.
+
+The above left four-term exact sequence could as usual be treated as a concatenation of shorter exact sequences, but we prefer to treat it directly as a left four-term exact sequence. We will combine the ideas of Sections 4.1.6 and 4.1.4.
+
+% Source PDF p. 190
+
+We first compute the kernel of $\phi$, which is equal to the image of $\psi$, by using Section 4.1.6. Following Algorithm 4.1.11 (with $A = \{1_{C}\}$ ), we first compute an integral matrix P such that $\phi(B) = CP$. Using an HNF algorithm, we compute a unimodular matrix $U = \begin{pmatrix} U_{1} & U_{2} \\ U_{3} & U_{4} \end{pmatrix}$ such that $(P|D_{C})U = (0|H)$ is in HNF. We let $H_{B}$ be the HNF of the matrix $(U_{1}|D_{B})$, so that $H_{B}$ is a left divisor of $D_{B}$ such that $BH_{B}$ is a generating system for $\operatorname{Ker}(\phi) = \operatorname{Im}(\psi)$.
+
+We now follow Section 4.1.4. Let $A'$ be such that $\psi(A') = BH_B$, which is possible since the entries of $BH_B$ are in $\operatorname{Im}(\psi)$. Then as in Section 4.1.4, $(\rho(E)|A')$ forms a generating set for $\mathcal{A}$. Let us find the relations between these generators. If $R = \left(\frac{X}{Y}\right)$ is such a relation, we have $\rho(E)X + A'Y = 1_{\mathcal{A}}$. Applying $\psi$ to this relation, we obtain $\psi(A')Y = BH_B Y = 1_{\mathcal{B}}$, hence $H_B Y = D_B Y_1$ for a certain integer vector $Y_1$. Since $H_B$ is a left divisor of $D_B$, this gives $Y = H_B^{-1}D_B Y_1$. Thus, we have $\rho(E)X + A'H_B^{-1}D_B Y_1 = 1_{\mathcal{A}}$. Set $A'' = A'H_B^{-1}D_B$. Then $\psi(A'') = \psi(A')H_B^{-1}D_B = BD_B = 1_{\mathcal{B}}$. Thus the entries of $A''$ are in $\operatorname{Ker}(\psi) = \operatorname{Im}(\rho)$, and since we have a discrete logarithm algorithm in $\mathcal{E}$, we can find a matrix $Q$ such that $A'' = \rho(EQ) = \rho(E)Q$. Thus, the equation for our relation is
+\[
+\fitvolume{$\displaystyle \begin{array}{r l} \rho (E) X + \rho (E) Q Y _ {1} = 1 _ {\mathcal {A}} & \Longleftrightarrow \rho (E) (X + Q Y _ {1}) = 1 _ {\mathcal {A}} \\ & \Longleftrightarrow E (X + Q Y _ {1}) = 1 _ {\mathcal {E}} \\ & \Longleftrightarrow X + Q Y _ {1} \in \mathrm{Im} D _ {E} \Longleftrightarrow X + Q Y _ {1} = D _ {E} T \end{array}$}
+\]
+for some integer vector $T$ (note that here we have used the injectivity of $\rho$ ). In other words, $R = \left(\frac{X}{Y}\right)$ is a relation if and only if we have
+\[
+\fitvolume{$\displaystyle R = \left( \begin{array}{c c} D _ {E} & - Q \\ 0 & H _ {B} ^ {- 1} D _ {B} \end{array} \right) \binom{T}{Y _ {1}}$}
+\]
+for some integer vectors T and $Y_{1}$. We then obtain the SNF as before by applying Algorithm 4.1.3. Formally, this gives the following.
+
+\noindent\textbf{Algorithm 4.1.13} (Left Four-Term Exact Sequences). Given three Abelian groups $\mathcal{E} = (E, D_E)$, $\mathcal{B} = (B, D_B)$, and $\mathcal{C} = (C, D_C)$ in SNF and an exact sequence $1 \longrightarrow \mathcal{E} \xrightarrow{\rho} \mathcal{A} \xrightarrow{\psi} \mathcal{B} \xrightarrow{\phi} \mathcal{C}$ with $\rho, \psi$, and $\phi$ effective, this algorithm computes the SNF $(A, D_A)$ of the group $\mathcal{A}$.
+
+1. [Compute $P$ ] Using the discrete logarithm algorithm in $\mathcal{C}$, compute an integral matrix $P$ such that $\phi(B) = CP$.
+
+2. [Compute $\operatorname{Ker}(\phi)$ ] Apply an HNF algorithm to the matrix $(P|D_C)$, let $U = \begin{pmatrix} U_1 & U_2 \\ U_3 & U_4 \end{pmatrix}$ be a unimodular matrix and $H$ an HNF matrix such that $(P|D_C)U = (0|H)$, and finally let $H_B$ be the HNF of the matrix $(U_1|D_B)$. We can discard all the matrices computed up to now except $H_B$.
+
+3. [Compute generators] Compute $A'$ such that $\psi(A') = BH_{B}$ (which can be done since $\psi$ is effective), and compute $\rho(E)$.
+
+% Source PDF p. 191
+
+4. [Compute Q] Set $A'' \leftarrow A'H_{B}^{-1}D_{B}$ and let $E''$ be such that $A'' = \rho(E'')$ ( $A''$ is in the image of $\rho$ and $E''$ can be found since $\rho$ is effective). Using the discrete logarithm algorithm in E, compute an integral matrix Q such that $E'' = EQ$.
+
+5. [Terminate] Set $G \leftarrow (\rho(E)|A')$ and $M \leftarrow \begin{pmatrix} D_E & -Q \\ 0 & H_B^{-1}D_B \end{pmatrix}$. Apply Algorithm 4.1.3 to the system of generators and relations $(G, M)$, output the SNF $(A, D_A)$ of $A$ and the auxiliary matrix $U_a$, and terminate the algorithm.
+
+As usual, it is easy to obtain a corresponding discrete logarithm algorithm. Let $\alpha \in A$. Using the discrete logarithm algorithm in B, we can find Y such that $\psi(\alpha) = BY$. Since $\psi(\alpha) \in \operatorname{Ker}(\phi)$, the vector $Z = H_{B}^{-1}Y$ has integral entries (see Exercise 6). Thus, $\psi(\alpha - A'Z) = BY - BH_{B}Z = 0$, so $\alpha - A'Z \in \operatorname{Ker}(\psi) = \operatorname{Im}(\rho)$, and hence we can find an integral vector T such that $\alpha - A'Z = \rho(E)T$. Hence $\alpha = \rho(E)T + A'Z = G\left(\frac{T}{Z}\right)$, and the discrete logarithm of $\alpha$ with respect to the generators A is equal to $U_{a}\left(\frac{T}{Z}\right)$.

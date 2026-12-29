@@ -1,0 +1,33 @@
+% Source PDF p. 196
+
+\noindent\textbf{Example 3.} Another important application of the Neumann series occurs in a process called iterative refinement. Suppose that we wish to solve an operator equation Ax = v. If A is invertible, the solution is $x = A^{-1}v$. Suppose now that we are in possession of an approximate right inverse of A. We mean by that an operator B such that $\|I - AB\| < 1$. Can we use B to solve the problem? It is amazing that the answer is “Yes.” Obviously, $x_{0} = Bv$ is a first approximation to x. By the Neumann theorem, we know that AB is invertible and that
+
+% Source PDF p. 197
+
+\[
+\fitformula{(A B) ^ {- 1} = \sum_ {k = 0} ^ {\infty} (I - A B) ^ {k}}
+\]
+
+It is clear that the vector $x = B(AB)^{-1}v$ is a solution, because $Ax = AB(AB)^{-1}v = v$. Hence $x =$
+
+\[
+\fitformula{B (A B) ^ {- 1} v = B \sum_ {k = 0} ^ {\infty} (I - A B) ^ {k} v = B v + B (I - A B) v + B (I - A B) ^ {2} v + \dots}
+\]
+
+\noindent\textbf{Theorem.} The partial sums in the series of Equation (8) can be computed by the algorithm $x_{0}=Bv$, $x_{n+1}=x_{n}+B(v-Ax_{n})$.
+
+\noindent\textbf{Proof.} Let the sequence $[x_{n}]$ be defined by the algorithm, and let
+
+\[
+\fitformula{y _ {n} = B \sum_ {k = 0} ^ {n} (I - A B) ^ {k} v}
+\]
+
+We wish to prove that $x_{n} = y_{n}$ for all $n$. For $n = 0$, we have $y_{0} = Bv = x_{0}$. Now assume that for some $n, x_{n} = y_{n}$. We shall prove that $x_{n+1} = y_{n+1}$. Put $S_{n} = \sum_{k=0}^{n}(I - AB)^{k}$, so that $y_{n} = BS_{n}v$. Then
+
+\[
+\fitformula{\begin{array}{r l} x _ {n + 1} & = x _ {n} + B (v - A x _ {n}) = y _ {n} + B v - B A y _ {n} \\ & = B S _ {n} v + B v - B A B S _ {n} v = B (S _ {n} + I - A B S _ {n}) v \\ & = B \bigl [ (I - A B) S _ {n} + I \bigr ] v = B \left[ \sum_ {k = 0} ^ {n} (I - A B) ^ {k + 1} + I \right] v \\ & = B S _ {n + 1} v = y _ {n + 1} \end{array}}
+\]
+
+The algorithm in the preceding theorem is known as iterative refinement. The vector $v - Ax_{n}$ is called the residual vector associated with $x_{n}$. If the hypothesis $\|I - AB\| < 1$ is fulfilled, the Neumann series converges, the partial sums in Equation (8) converge, and by the theorem, the sequence $[x_{n}]$ converges to the solution of the problem. The residuals therefore converge to zero.
+
+The method of iterative refinement is commonly applied in numerically solving systems of linear equations. Let such a system be written in the form Ax = v, in which A is an $N \times N$ matrix, assumed invertible. The numerical solution of such a system on a computer involves a finite sequence of linear operations being applied to v to produce the numerical solution $x_{0}$. Thus (since every linear operator on $R^{n}$ is effected by a matrix) we have $x_{0} = Bv$, in which B is a certain $N \times N$ matrix. Ideally, B would equal $A^{-1}$ and $x_{0}$ would be the correct solution. Because of roundoff errors (which are inevitable), B is only an approximate inverse of A. If, in fact, $\|I - AB\| < 1$, then the theory outlined previously applies. Thus the initial approximation $x_{0} = Bv$ can be “refined” by adding $Br_{0}$ to it, where $r_{0}$ is the residual corresponding to $x_{0}$. Thus $r_{0} = v - Ax_{0}$. From $x_{1} = x_{0} + Br_{0}$ further refinement is possible by adding $Br_{1}$, and so on. The numerical success of this process depends upon the residuals being computed with higher precision than is used in the remaining calculations.

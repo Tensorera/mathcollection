@@ -1,0 +1,49 @@
+% Source PDF p. 242
+
+\begin{exercise}
+\textbf{Exercise 6.}
+
+a. Using Propositions (3.8) and (3.11) and the previous exercise, develop an algorithm for computing a set of generators for $M \cap N$.
+
+b. In the ideal case $(m = 1)$, show that if a POT extension of a monomial order > on R is used and G is a Gröbner basis for the syzygy module S from Proposition (3.11), then the first components of the vectors in G give a Gröbner basis for $I \cap J$ with respect to >.
+
+\end{exercise}
+Macaulay 2 has a built-in command syz for computing the module of syzygies on the columns of a matrix using the method developed here. For instance, with the matrix
+
+\[
+M = \left( \begin{array}{c c c} a ^ {2} + b ^ {2} & a ^ {3} - 2 b c d & a - b \\ c ^ {2} - d ^ {2} & b ^ {3} + a c d & c + d \end{array} \right),
+\]
+
+from the examples in §2, we could use: syz M to compute syzygies. Note: this produces a set of generators for the syzygies on the columns of the original matrix M, not the Gröbner basis for the module they generate. Try it! Your output should be:
+
+\begin{Verbatim}[fontsize=\small,breaklines,breakanywhere]
+i7 : syz M
+\end{Verbatim}
+
+\begin{Verbatim}[fontsize=\small,breaklines,breakanywhere]
+o7 = {2} | -ab3+b4+a3c+a3d-a2cd+abcd-2bc2d-2bcd2
+{3} | -a2c-b2c+ac2-bc2-a2d-b2d-ad2+bd2
+{1} | a2b3+b5-a3c2+a3cd+ab2cd+2bc3d+a3d2-2bcd3
+\end{Verbatim}
+
+\begin{Verbatim}[fontsize=\small,breaklines,breakanywhere]
+3 1
+o7 : Matrix R <--- R
+\end{Verbatim}
+
+One can also use Singular (or CoCoA or CALI) to compute modules of syzygies. To do this in Singular define R and M as in Exercise 9 of §2, we enter $\mathbf{syz}(\mathbb{M})$; at the prompt >. Depending on how wide your screen size is set, your output will be:
+
+\begin{Verbatim}[fontsize=\small,breaklines,breakanywhere]
+> syz(M);
+_[1]=a2b3*gen(3)+b5*gen(3)+a3c2*gen(3)+a3cd*gen(3)+ab2cd*gen(3)+2bc3d*gen(3)+a3d2*gen(3)-2bcd3*gen(3)-ab3*gen(1)+b4*gen(1)+a3c*gen(1)+a3d*gen(1)-a2cd*gen(1)+abcd*gen(1)-2bc2d*gen(1)-2bcd2*gen(1)-a2c*gen(2)-b2c*gen(2)+ac2*gen(2)-bc2*gen(2)-a2d*gen(2)-b2d*gen(2)-ad2*gen(2)+bd2*gen(2)
+\end{Verbatim}
+
+Note that Singular uses the notation $\text{gen}(1)$, $\text{gen}(2)$, ... to refer to the module elements $e_{1}$, $e_{2}$, ... There are a range of options for formatting output. To get output in a format closer to that given by Macaulay 2 above, change the ordering on the module to POT, upward. That is, define the ring $R$ using the command
+
+% Source PDF p. 243
+
+\[
+\text { ring   } R = 0, (a, b, c, d), (c, d p);
+\]
+
+Try it.

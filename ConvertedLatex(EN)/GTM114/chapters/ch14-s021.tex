@@ -1,0 +1,65 @@
+% Source PDF p. 109
+
+\textit{Example 3.} Suppose we're using a shift encryption of single-letter message units in the 26-letter alphabet (see Example 1 of §III.1): $C \equiv P + B \mod 26$. (We're using $B$ rather than $b$ to denote the shift key so as not to confuse it with the $b$ in the last paragraph.) To choose $B$, take the least nonnegative residue modulo 26 of a random element in $\mathbf{F}_{53}$. Let $g = 2$ (which is a generator of $\mathbf{F}_{53}$). Suppose Aïda picked at random $a = 29$, and looked up Bernardo's public $2^b$, which is, say, $12 \in \mathbf{F}_{53}$. She then knows that the enciphering key is $12^{29} = 21 \in \mathbf{F}_{53}$, i.e., $B = 21$. Meanwhile, she has made public $2^{29}=45$, and so Bernardo can also find the key B=21 by raising 45 to the b-th power (his secret exponent is b=19). Of course, there is no security in working with such a small field; an outsider could easily find the discrete logarithm to the base 2 of 12 or 45 modulo 53. And in any case there is no security in using a shift encryption of single-letter message units. But this example illustrates the mechanics of the Diffie–Hellman key exchange system.
+
+% Source PDF p. 110
+
+The Massey–Omura cryptosystem for message transmission. We suppose that everyone has agreed upon a finite field $F_{q}$, which is fixed and publicly known. Each user of the system secretly selects a random integer e between 0 and q-1 such that $g.c.d.(e,q-1)=1$ and, using the Euclidean algorithm, computes its inverse $d=e^{-1}\mod q-1$, i.e., $de\equiv1\mod q-1$. If user A (Alice) wants to send a message P to Bob, first she sends him the element $P^{e_{A}}$. This means nothing to Bob, who, not knowing $d_{A}$ (or $e_{A}$, for that matter), cannot recover P. But, without attempting to make sense of it, he raises it to his $e_{B}$, and sends $P^{e_{A}e_{B}}$ back to Alice. The third step is for Alice to unravel the message part of the way by raising to the $d_{A}$-th power; because $P^{d_{A}e_{A}}=P$ (by Proposition II.1.1), this means that she returns $P^{e_{B}}$ to Bob, who can read the message by raising this to the $d_{B}$-th power.
+
+The idea behind this system is rather simple, and it can be generalized to settings where one is using other processes besides exponentiation in finite fields. However, some words of caution are in order. First of all, notice that it is absolutely necessary to use a good signature scheme along with the Massey–Omura system. Otherwise, any person C who is not supposed to know the message P could pretend to be Bob, returning to Alice $P^{e_{A}e_{C}}$; not knowing that an intruder was using his own $e_{C}$, she would proceed to raise to the $d_{A}$ and make it possible for C to read the message. Thus, the message $P^{e_{A}e_{B}}$ from Bob to Alice must be accompanied by some authentication, i.e., some message in some signature scheme which only Bob could have sent.
+
+In the second place, it is important that, after a user such as B or C has deciphered various messages P, and so knows various pairs $(P, P^{e_{A}})$, he cannot use that information to determine $e_{A}$. That is, suppose Bob could solve the discrete log problem in $F_{q}^{*}$, thereby determining from P and $P^{e_{A}}$ what $e_{A}$ must be. In that case he could quickly compute $d_{A} = e_{A}^{-1} \mod q - 1$ and then intercept and read all future messages from Alice, whether intended for him or not.
+
+\textit{The ElGamal cryptosystem.} We start by fixing a very large finite field $F_{q}$ and an element $g \in F_{q}^{*}$ (preferably, but not necessarily, a generator). We suppose that we are using plaintext message units with numerical equivalents P in $F_{q}$. Each user A randomly chooses an integer $a = a_{A}$, say in the range 0 < a < q - 1. This integer a is the secret deciphering key. The public enciphering key is the element $g^{a} \in F_{q}$.
+
+To send a message P to the user A, we choose an integer k at random,
+
+% Source PDF p. 111
+
+and then send $A$ the following pair of elements of $\mathbf{F}_q$:
+
+\[
+(g ^ {k}, P g ^ {a k}).
+\]
+
+Notice that we can compute $g^{ak}$ without knowing a, simply by raising $g^{a}$ to the k-th power. Now A, who knows a, can recover P from this pair by raising the first element $g^{k}$ to the a-th power and dividing the result into the second element (or, equivalently, raising $g^{k}$ to the $(q-1-a)$-th power and multiplying by the second element). In other words, what we send A consists of a disguised form of the message — P is “wearing a mask” $g^{ak}$ — along with a “clue,” namely $g^{k}$, which can be used to take off the mask (but the clue can be used only by someone who knows a).
+
+Someone who can solve the discrete log problem in $F_{q}$ breaks the cryptosystem by finding the secret deciphering key a from the public enciphering key $g^{a}$. In theory, there could be a way to use knowledge of $g^{k}$ and $g^{a}$ to find $g^{ak}$ — and hence break the cipher — without solving the discrete log problem. However, as we mentioned in our discussion of the Diffie–Hellman key exchange system, it is conjectured that there is no way to go from $g^{k}$ and $g^{a}$ to $g^{ak}$ without essentially solving the discrete logarithm problem.
+
+\textit{The Digital Signature Standard.} In 1991 the U.S. government's National Institute of Standards and Technology (NIST) proposed a Digital Signature Standard (DSS). The role of DSS is expected to be analogous to that of the much older Data Encryption Standard (DES), i.e., it is supposed to provide a standard digital signature method for use by government and commercial organizations. But while DES is a classical (“private key”) cryptosystem, in order to construct digital signatures it is necessary to use public key cryptography. NIST chose to base their signature scheme on the discrete log problem in a prime finite field. The DSS is very similar to a signature scheme that was originally proposed by Schnorr (see the references below). It is also similar to a signature scheme of ElGamal (see Exercise 9 below). We now describe how the DSS works.
+
+To set up the scheme (in order later to be able to sign messages), each user Alice proceeds as follows: (1) she chooses a prime q of about 160 bits (to do this, she uses a random number generator and a primality test); (2) she then chooses a second prime p that is $\equiv 1 \pmod{q}$ and has about 512 bits; (3) she chooses a generator of the unique cyclic subgroup of $F_{p}^{*}$ of order q (by computing $g_{0}^{(p-1)/q} \pmod{p}$) for a random integer $g_{0}$; if this number is $\neq 1$, it will be a generator); (4) she takes a random integer x in the range 0 < x < q as her secret key, and sets her public key equal to $y = g^{x} \pmod{p}$.
+
+Now suppose that Alice wants to sign a message. She first applies a hash function to her plaintext (see §1), obtaining an integer h in the range 0 < h < q. She next picks a random integer k in the same range, computes $g^{k} \pmod{p}$, and sets r equal to the least nonnegative residue modulo q of the latter number (i.e., $g^{k}$ is first computed modulo p, and the result is then reduced modulo the smaller prime q). Finally, Alice finds an integer s such that $sk \equiv h + xr \pmod{q}$. Her signature is then the pair $(r, s)$ of integers modulo q.
+
+% Source PDF p. 112
+
+To verify the signature, the recipient Bob computes $u_1 = s^{-1}h \pmod{q}$ and $u_2 = s^{-1}r \pmod{q}$. He then computes $g^{u_1}y^{u_2} \pmod{p}$. If the result agrees modulo $q$ with $r$, he is satisfied. (Note that $g^{u_1}y^{u_2} = g^{s^{-1}(h + xr)} = g^k \pmod{p}$.)
+
+This signature scheme has the advantage that signatures are fairly short, consisting of two 160-bit numbers (the magnitude of q). On the other hand, the security of the system seems to depend upon intractability of the discrete log problem in the multiplicative group of the rather large field $F_{p}$. Although to break the system it would suffice to find discrete logs in the smaller subgroup generated by g, in practice this seems to be no easier than finding arbitrary discrete logarithms in $F_{p}^{*}$. Thus, the DSS seems to have attained a fairly high level of security without sacrificing small signature storage and implementation time.
+
+Algorithms for finding discrete logs in finite fields. We first suppose that all of the prime factors of q-1 are small. In this case we sometimes say that q-1 is “smooth.” With this assumption there is a fast algorithm for finding the discrete log of an element $y \in F_{q}^{*}$ to the base b. For simplicity, we shall suppose that b is a generator of $F_{q}^{*}$. We now describe this algorithm, which is due to Silver, Pohlig and Hellman.
+
+First, for each prime $p$ dividing $q - 1$, we compute the $p$-th roots of unity $r_{p,j} = b^{j(q - 1) / p}$ for $j = 0, 1, \ldots, p - 1$. (As usual, we use the repeated squaring method to raise $b$ to a large power.) With our table of $\{r_{p,j}\}$ we are ready to compute the discrete log of any $y \in \mathbf{F}_q^*$. (Note that, if $b$ is fixed, this first computation needs only be done once, after which the same table is used for any $y$.)
+
+Our object is to find $x, 0 \leq x < q - 1$, such that $b^x = y$. If $q - 1 = \prod_p p^\alpha$ is the prime factorization of $q - 1$, then it suffices to find $x \mod p^\alpha$ for each $p$ dividing $q - 1$; from this $x$ is uniquely determined using the algorithm in the proof of the Chinese Remainder Theorem (Proposition I.3.3). So we now fix a prime $p$ dividing $q - 1$, and show how to determine $x \mod p^\alpha$.
+
+Suppose that $x \equiv x_{0} + x_{1}p + \cdots + x_{\alpha-1}p^{\alpha-1} \pmod{p^{\alpha}}$ with $0 \leq x_{i} < p$. To find $x_{0}$ we compute $y^{(q-1)/p}$. We get a p-th root of 1, since $y^{q-1} = 1$. Since $y = b^{x}$, it follows that $y^{(q-1)/p} = b^{x(q-1)/p} = b^{x_{0}(q-1)/p} = r_{p,x_{0}}$. Thus, we compare $y^{(q-1)/p}$ with the $\{r_{p,j}\}_{0 \leq j < p}$ and set $x_{0}$ equal to the value of j for which $y^{(q-1)/p} = r_{p,j}$.
+
+Next, to find $x_{1}$, we replace y by $y_{1}=y/b^{x_{0}}$. Then $y_{1}$ has discrete $\log x-x_{0}\equiv x_{1}p+\cdots x_{\alpha-1}p^{\alpha-1}$ (mod $p^{\alpha}$). Since $y_{1}$ is a p-th power, we have $y_{1}^{(q-1)/p}=1$ and $y_{1}^{(q-1)/p^{2}}=b^{(x-x_{0})(q-1)/p^{2}}=b^{(x_{1}+x_{2}p+\cdots)(q-1)/p}=b^{x_{1}(q-1)/p}=r_{p,x_{1}}$. So we can compare $y_{1}^{(q-1)/p^{2}}$ with $\{r_{p,j}\}$ and set $x_{1}$ equal to the value of j for which $y_{1}^{(q-1)/p^{2}}=r_{p,j}$.
+
+It should now be clear how we can proceed inductively to find all $x_0, x_1$,
+
+% Source PDF p. 113
+
+$\ldots, x_{\alpha - 1}$. Namely, for each $i = 1, 2, \ldots, \alpha - 1$ set
+
+\[
+y _ {i} = y / b ^ {x _ {0} + x _ {1} p + \dots + x _ {i - 1} p ^ {i - 1}},
+\]
+
+which has discrete log congruent $mod p^{\alpha}$ to $x_{i}p^{i}+\cdots+x_{\alpha-1}p^{\alpha-1}$. Since $y_{i}$ is a $p^{i}$-th power, we have $y_{i}^{(q-1)/p^{i}}=1$ and $y_{i}^{(q-1)/p^{i+1}}=b^{(x_{i}+x_{i+1}p+\cdots)(q-1)/p}=b^{x_{i}(q-1)/p}=r_{p,x_{i}}$. So we set $x_{i}$ equal to the value of j for which $y_{i}^{(q-1)/p^{i+1}}=r_{p,j}$.
+
+When we are done we will have $x \mod p^{\alpha}$. After doing this for each $p|q - 1$, we finally use the Chinese Remainder Theorem to find $x$.
+
+This algorithm works well when all of the primes dividing q - 1 are small. But clearly the computation of the table of $\{r_{p,j}\}$ and the comparison of the $y_{i}^{(q-1)/p^{i+1}}$ with this table will take a long time if q - 1 is divisible by a large prime. (By “large” we mean of at least about 20 digits. If $p|q - 1$ is smaller than about $10^{20}$, then one can combine the Silver–Pohlig–Hellman algorithm with Shanks’ “giant step — baby step” method; see pp. 9, 575–576 of Knuth, Vol. 2.)

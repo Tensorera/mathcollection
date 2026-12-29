@@ -1,0 +1,35 @@
+% Source PDF p. 330
+
+We now turn to an important application of semidefinite programming, namely optimization of a polynomial over a given (semialgebraic) set. A key technique for this task is the moment relaxation approach, and we are going to describe it in detail. Under Archimedean conditions, we will prove strong convergence results.
+
+% Source PDF p. 331
+
+\par\smallskip\noindent\textbf{8.5.1} Let $M \subseteq \mathbb{R}^n$ be a given semialgebraic set. Optimizing a polynomial $f \in \mathbb{R}[x] = \mathbb{R}[x_1, \ldots, x_n]$ over $M$ is the task of finding the infimum $f^* := \inf_{\xi \in M} f(\xi)$ of $f$ over $M$. When the infimum is known to be a minimum (e.g. when $M$ is compact), one may in addition ask for an explicit optimizer, namely a point $u \in M$ with $f^* = f(u)$.
+
+In principle one could hope to proceed as follows, using semidefinite optimization. Let $f = \sum_{|\alpha| \leq d} c_{\alpha} x^{\alpha}$ with $d = \deg(f)$, and let $v: R^{n} \to R^{N}$ be the Veronese map $v(\xi) = (\xi^{\alpha})_{|\alpha| \leq d}$ with $N = \binom{n+d}{d}$. Replacing the set M with its image $S := v(M) \subseteq R^{N}$, we have linearized the objective function, since $f^{*}$ is the infimum of the linear function
+
+\begin{equation*}
+z = (z _ {\alpha}) _ {| \alpha | \leq d} \mapsto \sum_ {\alpha} c _ {\alpha} z _ {\alpha}
+\end{equation*}
+
+over $S = v(M)$, or equivalently, over the convex hull $K = \text{conv}(S)$ of S. Assuming that we know how to represent K as a spectrahedral shadow, the original problem has been transformed into a semidefinite program, and as such can be solved.
+
+All practical problems notwithstanding that come with such an approach, there remains a serious theoretical issue: In general, the convex hull $K = \text{conv}(S)$ will not allow any semidefinite representation. This question will be taken up in detail in Section 8.7.
+
+\par\smallskip\noindent\textbf{8.5.2} Instead there exists a much more manageable and explicit approach. Generally known as the moment relaxation method, it was developed around the turn of the millennium by Lasserre, and also independently by Parrilo. The basic idea is as follows. Using a Veronese-type argument as before, we may assume that the problem is to optimize a linear polynomial $f \in R[x]$ over a semialgebraic set $S \subseteq R^{n}$, or equivalently, over its convex hull $K = \text{conv}(S)$. Assuming that the set S is basic closed (which is essentially harmless), one constructs a decreasing sequence $K_{1} \supseteq K_{2} \supseteq \cdots \supseteq K$ of convex outer approximations of K, together with an explicit semidefinite representation for each $K_{d}$. Under suitable assumptions (see below), every neighborhood of K contains some $K_{d}$, and under still stronger assumptions, the convex hull $K = \text{conv}(S)$ even coincides with some $K_{d}$. Since each set $K_{d}$ comes with an explicit semidefinite representation, we may find $f_{(d)}^{*} := \inf_{\xi \in K_{d}} f(\xi)$ for each d by an explicit semidefinite program. We thus get a hierarchy of semidefinite programs, often referred to as the Lasserre hierarchy. Under favorable conditions as above, the sequence $f_{(1)}^{*} \leq f_{(2)}^{*} \leq \cdots$ of their optima will converge to $f^{*} = \inf_{\xi \in S} f(\xi)$. Responsible for this are the fundamental results discussed in Chapter 5, and in particular, the positivstellensätze of Schmudgen and Putinar.
+
+Usually, with d increasing, the complexity of the semidefinite programs in the Lasserre hierarchy grows rapidly. Therefore, when d gets too large, performing a semidefinite program over $K_{d}$ tends to become too expensive, or even practically infeasible altogether. Still, moment relaxation has become an indispensable tool, both in practice (with many refinements and ramifications in detail), and also for theoretical questions, as we will see.
+
+\par\smallskip\noindent\textbf{8.5.3} Now the details. Let $S \subseteq \mathbb{R}^n$ be a semialgebraic set and let $I \subseteq \mathbb{R}[x] = \mathbb{R}[x_1, \ldots, x_n]$ be the full vanishing ideal of $S$ (or of the Zariski closure of $S$). By
+
+% Source PDF p. 332
+
+$L = \mathbb{R}[x]_{\leq 1}$ we denote the space of linear polynomials. Let $g_0 = 1$, fix a tuple $\symbfit{g} = (g_1, \ldots, g_r)$ of polynomials in $\mathbb{R}[x]$ with $g_i \geq 0$ on $S$, and let $U, W_0, \ldots, W_r \subseteq \mathbb{R}[x]$ be linear subspaces of finite dimension such that $L \subseteq U$ and $g_i W_i W_i \subseteq U$ holds for $i = 0, \ldots, r$. For a standard choice of such $U$ and $W_i$ see Remark 8.5.7 below. Consider the convex cone
+
+\begin{equation*}
+P _ {U} = g _ {0} \cdot \Sigma W _ {0} ^ {2} + \dots + g _ {r} \cdot \Sigma W _ {r} ^ {2} + (I \cap U)\tag{8.20}
+\end{equation*}
+
+in $U$, where $\Sigma W_i^2$ denotes the cone of sums of squares of elements of $W_i$. Note that $P_U$ consists of polynomials that are non-negative on $S$. As usual let $P_U^* = \{\mu \in U^\vee : \mu(f) \geq 0 \text{ for every } f \in P_U\}$ denote the dual cone of $P_U$, contained in the dual linear space $U^\vee$ of $U$.
+
+Comparing $P_{U}$ against the quadratic module $M = Q M(g_{1}, \ldots, g_{r}) + I$ in R[x], we observe that $P_{U} \subseteq M \cap U$ holds by construction. Usually this inclusion will be strict. We are going to use the cone $P_{U}$ for constructing an explicit outer spectrahedral shadow approximation $K_{U}$ of $K = \text{conv}(S)$.

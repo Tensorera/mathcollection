@@ -1,0 +1,78 @@
+% Source PDF p. 95
+
+\par\medskip\noindent\textbf{Lemma 3.5.4.} Any graph H with $\delta(H) \geqslant 8k \geqslant |H|/2$ has a k-linked subgraph.
+
+\[
+s _ {1}, t _ {1}
+\]
+
+\noindent\textit{Proof.} If H itself is k-linked there is nothing to show, so suppose not. Then we can find a set X of 2k vertices $s_{1},\ldots,s_{k},t_{1},\ldots,t_{k}$ that cannot be linked in H by disjoint paths $P_{i}=s_{i}\ldots t_{i}$. Let P be a set of as many such paths as possible, without inner vertices in X and all of length at most 7. If there are several such sets P, we choose one with $|U P|$ minimum. We may assume that P contains no path from $s_{1}$ to $t_{1}$. Let J be the subgraph of H induced by X and all the vertices on the paths in P, and let K := H - J.
+
+Note that each vertex $v \in K$ has at most three neighbours on any given $P_{i} \in P$: if it had four, then replacing the segment $uP_{i}w$ between its first and its last neighbour on $P_{i}$ by the path uvw would reduce $|\bigcup P|$ and thus contradict our choice of P. So v has at most 3 neighbours in J for every $i = 1, \ldots, k$, at most 3k in total. As $\delta(H) \geqslant 8k$ by assumption, as well as $|H| \leqslant 16k$ and $|X| = 2k$, we deduce that
+
+\[
+\delta (K) \geqslant 5 k \quad \text { and } \quad | K | \leqslant 1 4 k.\tag{1}
+\]
+
+Our next aim is to show that $K$ is disconnected. Since each of the paths in $\mathcal{P}$ has at most eight vertices, we have $|J - \{s_1, t_1\}| \leqslant 8(k-1)$. Therefore $s_1$ has a neighbour $s$ in $K$, and $t_1$ has a neighbour $t$ in $K$. Put $S := \{s' \in K \mid d_K(s, s') \leqslant 2\}$ and $T := \{t' \in K \mid d_K(t, t') \leqslant 2\}$. Since $H - \bigcup \mathcal{P}$ contains no $s_1 - t_1$ path of length at most 7, we have $S \cap T = \emptyset$, and there is no $S-T$ edge in $K$. To prove that $K$ is disconnected, it thus suffices to show that $V(K) = S \cup T$. But for any vertex $v \in K - (S \cup T)$ the sets $N_K(s)$, $N_K(t)$ and $N_K(v)$ are disjoint and each have size at least $5k$, contradicting (1).
+
+So $K$ is disconnected; let $C$ be its smaller component. By (1),
+
+\[
+2 \delta (C) \geqslant 2 \delta (K) \geqslant 7 k + 3 k \geqslant \frac {1}{2} | K | + 3 k \geqslant | C | + 3 k.\tag{2}
+\]
+
+We complete the proof by showing that C is k-linked. As $\delta(C) \geqslant 5k$, we have $|C| \geqslant 2k$. Let Y be a set of at most 2k vertices in C. By (2), every two vertices in Y have at least 3k common neighbours, at least k of which lie outside Y. We can therefore link any desired $\ell \leqslant k$ pairs of vertices in Y inductively by paths of length 2 whose inner vertex lies outside Y. \ensuremath{\square}
+
+X
+P
+
+% Source PDF p. 96
+
+Before we launch into the proof of Theorem 3.5.3, let us look at its main ideas. To prove that G is k-linked, we have to consider a given set X of up to 2k vertices and show that X is linked in G. Ideally, we would like to use Lemma 3.5.4 to find a linked subgraph L somewhere in G, and then use our assumption of $\kappa(G) \geqslant 2k$ to obtain a set of $|X|$ disjoint X-L paths by Menger's theorem (3.3.1). Then X could be linked via these paths and L, completing the proof.
+
+Unfortunately, we cannot expect to find a subgraph H such that $\delta(H) \geqslant 8k$ and $|H| \leqslant 16k$ (in which L could be found by Lemma 3.5.4); cf. Corollary 11.2.3. However, it is not too difficult to find a minor $H \preccurlyeq G$ that has such a subgraph (Ex. 21, Ch. 7), even so that the vertices of X come to lie in distinct branch sets of H. We may then regard X as a subset of $V(H)$, and Lemma 3.5.4 provides us with a linked subgraph L of H. The only problem now is that H need no longer be 2k-connected, that is, our assumption of $\kappa(G) \geqslant 2k$ will not ensure that we can link X to L by $|X|$ disjoint paths in H.
+
+And here comes the clever bit of the proof: it relaxes the assumption of $\kappa \geqslant 2k$ to a weaker assumption that does get passed on to H. This weaker assumption is that if we can separate X from another part of G (or H) by fewer than $|X|$ vertices, then this other part must be ‘light’: roughly, its own value of $\varepsilon$ must not exceed 8k. If X then fails to link to L by $|X|$ disjoint paths, and hence H has a separation $\{A, B\}$ with $X \subseteq A$ and $L \subseteq B$ and $|A \cap B| < |X|$, we know that $\varepsilon$ is still at least 8k on H[A], because the B-part of H was light.
+
+The idea now is to continue the proof inside $H' := H[A]$ by induction. This still needs some ingenuity, since it is not enough that $\varepsilon$ is large on $H'$: we also need that for every low-order separation $(A', B')$ of $H'$ with $X \subseteq A'$ the $B'$-part is light. That need not be true. But when it fails, we shall be able to use induction on $H'[B']$ to show that $A' \cap B'$ is linked in $H'[B']$, and use this for our proof that X is linked in H.
+
+Given $k \in \mathbb{N}$, a graph $G$, and $A, B, X \subseteq V(G)$, call the ordered pair $(A, B)$ an $X$-separation of $G$ if $\{A, B\}$ is a proper separation of $G$ of order at most $|X|$ and $X \subseteq A$. An $X$-separation $(A, B)$ is small if $|A \cap B| < |X|$, and linked if $A \cap B$ is linked in $G[B]$.
+
+Call a set $U \subseteq V(G)$ light in G if $\|U\|^{+} \leqslant 8k |U|$, where $\|U\|^{+}$ denotes the number of edges of G with at least one end in U. A set of vertices is heavy if it is not light.
+
+Proof of Theorem 3.5.3. We shall prove the following, for fixed $k \in \mathbb{N}$:
+
+Let $G = (V, E)$ be a graph and $X \subseteq V$ a set of at most $2k$
+
+vertices. If $V \smallsetminus X$ is heavy and for every small X-separ-
+
+$(*)$
+
+ation $(A,B)$ the set $B\smallsetminus A$ is light, then $X$ is linked in $G$.
+
+To see that (*) implies the theorem, assume that $\kappa(G) \geqslant 2k$ and $\varepsilon(G) \geqslant 8k$, and let X be a set of exactly 2k vertices. Then G has no small X-separation. And $V \setminus X$ is heavy, since
+
+X-separation small/linked
+
+% Source PDF p. 97
+
+\[
+\| V \smallsetminus X \| ^ {+} \geqslant \| G \| - \binom {2 k} {2} > 8 k   | V | - 1 6 k ^ {2} = 8 k   | V \smallsetminus X |.
+\]
+
+By (*), X is linked in G, completing the proof that G is k-linked.
+
+We prove (*) by induction on $|G|$, and for each value of $|G|$ by induction on $\|V \setminus X\|^{+}$. If $|G| = 1$ then X is linked in G. For the induction step, let G and X be given as in (*). We first prove the following:
+
+We may assume that $G$ has no linked $X$-separation.
+
+(1)
+
+$(A,B)$
+
+For our proof of (1), suppose that G has a linked X-separation $(A, B)$. Let us choose one with A minimal, and put $S := A \cap B$.
+
+We first consider the case that $|S| = |X|$. If G[A] contains $|X|$ disjoint X-S paths, then X is linked in G because $(A, B)$ is linked, completing the proof of (*). If not, then by Menger's theorem (3.3.1) G[A] has a small X-separation $(A', B')$ such that $B' \supseteq S$. If we choose this of minimum order, i.e. with $|A' \cap B'|$ minimum, we can link $A' \cap B'$ to S in G[B'] by $|A' \cap B'|$ disjoint paths, again by Menger's theorem. But then $(A', B' \cup B)$ is a linked X-separation of G that contradicts the choice of $(A, B)$.
+
+So $|S| < |X|$. Let $G'$ be obtained from $G[A]$ by adding any missing edges on $S$, so that $G'[S]$ is a complete subgraph of $G'$. As $(A, B)$ is now a small $X$-separation, our assumption in (*) says that $B \setminus A$ is light in $G$. Thus, $G'$ arises from $G$ by deleting $|B \setminus A|$ vertices outside $X$ and at most $8k|B \setminus A|$ edges, and possibly adding some edges. As $V \setminus X$ is heavy in $G$, this implies that

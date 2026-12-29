@@ -1,0 +1,59 @@
+% Source PDF p. 19
+
+\noindent\textbf{Example 2.2} We now consider the discretization of the boundary value problem for the elliptic partial differential equation
+\[
+- \triangle u (x) = f (x, u (x)), \quad x \in D,\tag{2.4}
+\]
+with Dirichlet boundary condition
+\[
+u (x) = 0, \quad x \in \partial D.\tag{2.5}
+\]
+% Source PDF p. 20
+
+Here, $D\subset \mathbb{R}^2$ is a bounded domain, $\Delta$ denotes the Laplacian
+\[
+\triangle u := \frac{\partial^{2} u}{\partial x_{1}^{2}} + \frac{\partial^{2} u}{\partial x_{2}^{2}},
+\]
+$f : D \times R \to R$ is a given continuous function, and we are looking for a solution $u : \bar{D} \to R$ that is continuous in $\bar{D}$ and twice continuously differentiable in $D$. Boundary value problems of this type arise, for example, in potential theory and in heat conduction problems. The theory of elliptic partial differential equations (see [24]) provides conditions on the given function $f$ that ensure existence and uniqueness of a solution $u$.
+
+For describing a numerical approximation method we restrict ourselves to the case of the square $D = (0,1) \times (0,1)$. We choose an equidistant quadratic grid with grid points
+\[
+x_{i j} = (i h, j h), \quad i, j = 0, \dots , n + 1,
+\]
+where the step size again is given by $h = 1/(n+1)$ with $n \in N$. Analogously to the previous example, at the internal grid points $x_{ij}, i, j = 1, \ldots, n$, we replace the Laplacian by the Laplace difference operator
+\[
+\triangle u (x_{i, j}) \approx \frac{1}{h^{2}} \left[ u (x_{i + 1, j}) + u (x_{i - 1, j}) + u (x_{i, j + 1}) + u (x_{i, j - 1}) - 4 u (x_{i j}) \right].
+\]
+Obviously, for each point $x_{ij}$, this difference operator has nonvanishing weights only at the four neighboring points on the vertical and horizontal line through $x_{ij}$. This observation also illustrates why the set of grid points with nonvanishing weights is called the star associated with the Laplace difference operator. Using this difference approximation leads to the system of equations
+\[
+\frac{1}{h^{2}} \left[ 4 u_{i j} - u_{i + 1, j} - u_{i - 1, j} - u_{i, j + 1} - u_{i, j - 1} \right] = f (x_{i j}, u_{i j}), \quad i, j = 1, \dots , n,
+\]
+for approximate values $u_{ij}$ to the exact solution $u(x_{ij})$. This system has to be complemented by the boundary conditions
+\[
+u_{0, j} = u_{n + 1, j} = 0, \quad j = 0, \dots , n + 1,
+\]
+at the grid points on the vertical parts and
+\[
+u_{i, 0} = u_{i, n + 1} = 0, \quad i = 1, \dots , n,
+\]
+at the grid points on the horizontal parts of the boundary $\partial D$. In order to write this system in matrix form we rearrange the unknowns by ordering them row by row and setting
+\[
+u_{1} = u_{11}, u_{2} = u_{21}, \dots , u_{n} = u_{n, 1}, u_{n + 1} = u_{12}, \dots , u_{m} = u_{n n},
+\]
+% Source PDF p. 21
+
+where $m = n^{2}$. Furthermore, we introduce an $m \times m$ matrix A in the form of an $n \times n$ block tridiagonal matrix
+\[
+A = \frac{1}{h^{2}} \left( \begin{array}{c c c c c c} B & - I & & & & \\ - I & B & - I & & & \\ & - I & B & - I & & \\ . & . & . & . & . & . \\ & & & - I & B & - I \\ & & & & - I & B \end{array} \right),
+\]
+where $I$ denotes the $n \times n$ identity matrix and $B$ is the $n \times n$ tridiagonal matrix
+\[
+B = \left( \begin{array}{c c c c c c} 4 & - 1 & & & & \\ - 1 & 4 & - 1 & & & \\ & - 1 & 4 & - 1 & & \\ . & . & . & . & . & . \\ & & & - 1 & 4 & - 1 \\ & & & & - 1 & 4 \end{array} \right).
+\]
+After introducing the vectors U and $F(U)$ analogously to Example 2.1, we can rewrite the system of equations in the short form
+\[
+A U = F (U),\tag{2.6}
+\]
+which also includes the boundary conditions.
+
+Again we postpone the questions of unique solvability of the system (2.6) and the problem of convergence and error estimates for later parts of the book (see Chapter 11). Here, we conclude the example with the observation that the system has $n^{2}$ unknowns, where n will be fairly large if the step size h is sufficiently small in order to achieve a reasonably accurate approximation to the solution of the boundary value problem. These large systems of equations arising in the discretization of partial differential equations call for efficient solution methods. $\square$

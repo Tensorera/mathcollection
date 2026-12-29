@@ -1,0 +1,95 @@
+% Source PDF p. 363
+
+\begin{exercise}
+\textbf{Exercise 7.} Suppose that the equations of (5.1) are $f_{1} = f_{2} = 0$.
+
+a. Show that generically, the equations $f_{1} = x f_{2} = 0$ have 18 solutions in $(\mathbb{C}^{*})^{2}$ and 20 solutions in $\mathbb{C}^2$. Also show that
+
+\[
+M V _ {2} (\mathrm{NP} (f _ {1}), \mathrm{NP} (x f _ {2})) = 1 8.
+\]
+
+\textbf{Hint:} Mixed volume is unaffected by translation.
+
+% Source PDF p. 364
+
+b. Show that generically, the equations $y f_{1} = x f_{2} = 0$ have 18 solutions in $(\mathbb{C}^{*})^{2}$ and 21 solutions in $C^{2}$. Also show that
+
+\[
+M V _ {2} (\mathrm{NP} (y f _ {1}), \mathrm{NP} (x f _ {2})) = 1 8.
+\]
+
+This exercise illustrates that multiplying $f_{1}$ and $f_{2}$ by monomials changes neither the solutions in $(\mathbb{C}^{*})^{2}$ nor the mixed volume, while the number of solutions in $C^{2}$ can change. There are also examples, not obtained by multiplying by monomials, which have more solutions in $C^{n}$ than in $(\mathbb{C}^{*})^{n}$ (see Exercise 13 below). The consequence is that the mixed volume is really tied to the solutions in $(\mathbb{C}^{*})^{n}$. In general, finding the generic number of solutions in $C^{n}$ is a more subtle problem. For some recent progress in this area, see [HuS2], [LW], [Roj1], [Roj3], and [RW]. An analysis of genericity conditions for solutions in $C^{n}$ appears in [Roj3] and an expository account of recent work in this area (including proofs) can be found in [Roj5].
+
+\end{exercise}
+We will conclude this section with some remarks on how the BKK bound can be combined with numerical methods to actually find the solutions of equations like (5.1). First, recall that for (5.1), Bézout's Theorem gives the upper bound of 25 for the number of solutions, while the BKK bound of 18 is smaller (and gives the exact number generically). For the task of computing numerically all complex solutions of (5.1), the better upper bound 18 is useful information to have, since once we have found 18 solutions, there are no others, and whatever method we are using can terminate.
+
+But what sort of numerical method should we use? Earlier, we discussed methods based on Gröbner bases and resultants. Now we will say a few words about numerical homotopy continuation methods, which give another approach to practical polynomial equation solving. The method we will sketch is especially useful for systems whose coefficients are known only in some finite precision approximations, or whose coefficients vary widely in size. Our presentation follows [VVC].
+
+We begin with a point we did not address in the proof of Theorem (5.4): exactly how do we extend a solution $(y_{1},\ldots,y_{n})$ of (5.12) to a parametric solution $(y_{1}(t),\ldots,y_{n}(t))$ of the deformed equations (5.11)? In general, the problem is to “track” solutions of systems of equations such as (5.11) where the coefficients depend on a parameter t, and the solutions are thought of as functions of t. General methods for doing this were developed by numerical analysts independently, at about the same time as the BKK bound. See [AG] and [Dre] for general discussion of these homotopy continuation methods. The idea is the following. For brevity, we will write a system of equations
+
+\[
+f _ {1} (x _ {1}, \ldots , x _ {n}) = \dots = f _ {n} (x _ {1}, \ldots , x _ {n}) = 0
+\]
+
+more compactly as $f(x) = 0$. To solve $f(x) = 0$, we start with a second system $g(x) = 0$ whose solutions are known in advance. In some versions of this approach, $g(x)$ might have a simpler form than $f(x)$. In others, as we will do below, one takes a known system which we expect has the same number of solutions as $f(x) = 0$.
+
+% Source PDF p. 365
+
+Then we consider the continuous family of systems
+
+\[
+0 = h (x, t) = c (1 - t) g (x) + t f (x),\tag{5.13}
+\]
+
+depending on a parameter t, where $c \in C$ is some constant which is chosen generically to avoid possible bad special behavior.
+
+When t = 0, we get the known system $g(x) = 0$ (up to a constant). Indeed, $g(x) = 0$ is often called the start system and (5.13) is called a homotopy or continuation system. As t changes continuously from 0 to 1 along the real line (or more generally along a path in the complex plane), suppose the rank of the Jacobian matrix of $h(x, t)$ with respect to x:
+
+\[
+J (x, t) = \Big (\frac {\partial h _ {i}}{\partial x _ {j}} (x, t) \Big)
+\]
+
+is n for all values of t. Then, by the Implicit Function Theorem, if $x_{0}$ is a solution of $g(x) = 0$, we obtain a solution curve $x(t)$ with $x(0) = x_{0}$ that is parametrized by algebraic functions of t. The goal is to determine the values of $x(t)$ at t = 1, since these will yield the solutions of the system $f(x) = 0$ we are interested in.
+
+To find these parametrized solutions, we proceed as follows. Since we want $h(x(t), t)$ to be identically zero as a function of t, its derivative $\frac{d}{dt}h(x(t), t)$ should also vanish identically. By the multivariable chain rule, we see that the solution functions $x(t)$ satisfy
+
+\[
+0 = \frac {d}{d t} h (x (t), t) = J (x (t), t) \frac {d x (t)}{d t} + \frac {\partial h}{\partial t} (x (t), t),
+\]
+
+which gives a system of ordinary differential equations (ODEs):
+
+\[
+J (x (t), t) \frac {d x (t)}{d t} = - \frac {\partial h}{\partial t} (x (t), t)
+\]
+
+for the solution functions $x(t)$. Since we also know the initial value $x(0) = x_{0}$, one possible approach is to use the well-developed theory of numerical methods for ODE initial value problems to construct approximate solutions, continuing this process until approximations to the solution $x(1)$ are obtained.
+
+Alternatively, we could apply an iterative numerical root-finding method (such as the Newton-Raphson method) to solve $(5.13)$. The idea is to take a known solution of $(5.13)$ for t = 0 and propagate it in steps of size $\Delta t$ until t = 1. Thus, if we start with a solution $x_{0} = x(0)$ for t = 0, we can use it as the initial guess for solving
+
+\[
+h (x (\Delta t), \Delta t) = 0
+\]
+
+% Source PDF p. 366
+
+using our given numerical method. Then, once we have $x(\Delta t)$, we use it as the initial guess for solving
+
+\[
+h (x (2 \Delta t), 2 \Delta t) = 0
+\]
+
+by our chosen method. We continue in this way until we have solved $h(x(1), 1) = 0$, which will give the desired solution. This method works because $x(t)$ is a continuous function of t, so that at the step with $t = (k + 1)\Delta t$, we will generally have fairly good estimates for initial points from the results of the previous step (i.e., for $t = k\Delta t$), provided $\Delta t$ is sufficiently small.
+
+When homotopy continuation methods were first developed, the best commonly known bound on the number of expected solutions was the Bézout theorem bound. A common choice for $g(x)$ was a random dense system with equations of the same total degrees as $f(x)$. But many polynomial systems (for instance (5.1)) have fewer solutions than general dense systems of the same total degrees! When this is true, some of the numerically generated approximate solution paths diverge to infinity as $t \to 1$. This is because the start equations $g(x) = 0$ would typically have many more solutions than the sparse system $f(x) = 0$. Much computational effort can be wasted trying to track them accurately.
+
+As a result, the more refined BKK bound is an important tool in applying homotopy continuation methods. Instead of a random dense start system $g(x) = 0$, a much better choice in many cases is a randomly chosen start system for which the $g_{i}$ have the same Newton polytopes as the corresponding $f_{i}$:
+
+\[
+\mathrm{NP} (g _ {i}) = \mathrm{NP} (f _ {i}).
+\]
+
+Of course, the solutions of $g(x) = 0$ must be determined as well. Unless solutions of some specific system with precisely these Newton polytopes is known, some work must be done to solve the start system before the homotopy continuation method can be applied. For this, the authors of [VVC] propose adapting the deformations used in the proof of Bernstein's theorem, and applying a continuation method again to determine the solutions of $g(x) = 0$. A closely related method, described in [HuS1] and [VGC], uses the mixed subdivisions to be defined in §6. Also, some interesting numerical issues are addressed in [HV]. Some other recent papers on this subject include [DKK], [Li], and [Ver2]. The software PHCpack described in [Ver1] solves systems of equations using the polynomial homotopy continuation method described here. This package is available at http://www2.math.uic.edu/\\textasciitilde{}jan/PHCpack/phcpack.html. Other software for polynomial homotopies is described in [Li].
+
+The geometry of polytopes provides powerful tools for understanding sparse systems of polynomial equations. The mixed volume is an efficient bound for the number of solutions, and homotopy continuation methods give practical methods for finding the solutions. This is an active area of research, and further progress is likely in the future.

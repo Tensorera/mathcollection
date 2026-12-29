@@ -1,0 +1,33 @@
+% Source PDF p. 60
+
+In this section, we will use linear algebra in $A = k[x_{1}, \ldots, x_{n}] / I$ to show that a Gröbner basis G for a zero-dimensional ideal I with respect to one monomial order can be converted to a Gröbner basis $G'$ for the same ideal with respect to any other monomial order. The process is sometimes called Gröbner basis conversion, and the idea comes from a paper of Faugère, Gianni, Lazard, and Mora [FGLM]. We will illustrate the method by converting from an arbitrary Gröbner basis G to a lex Gröbner basis $G_{lex}$ (using any ordering on the variables). The Gröbner basis conversion method is often used in precisely this situation, so that a more favorable monomial order (such as grevlex) can be used in the application of Buchberger's algorithm, and the result can then be converted into a form more suited for equation solving via elimination. For another discussion of this topic, see [BW], §1 of Chapter 9.
+
+The basic idea of the Faugère-Gianni-Lazard-Mora algorithm is quite simple. We start with a Gröbner basis G for a zero-dimensional ideal I, and we want to convert G to a lex Gröbner basis $G_{lex}$ for some lex order. The algorithm steps through monomials in $k[x_{1},\ldots,x_{n}]$ in increasing lex order. At each step of the algorithm, we have a list $G_{lex}=\{g_{1},\ldots,g_{k}\}$ of elements in I (initially empty, and at each stage a subset of the eventual lex Gröbner basis), and a list $B_{lex}$ of monomials (also initially empty, and at each stage a subset of the eventual lex monomial basis for A). For each input monomial $x^{\alpha}$ (initially 1), the algorithm consists of three steps:
+
+% Source PDF p. 61
+
+(3.1) Main Loop. Given the input $x^{\alpha}$, compute $\overline{x^{\alpha}}^{G}$. Then:
+
+a. If $\overline{x^{\alpha}}^G$ is linearly dependent on the remainders (on division by $G$) of the monomials in $B_{lex}$, then we have a linear combination
+
+\[
+\overline {{x ^ {\alpha}}} ^ {G} - \sum_ {j} c _ {j} \overline {{x ^ {\alpha (j)}}} ^ {G} = 0,
+\]
+
+where $x^{\alpha (j)}\in B_{lex}$ and $c_{j}\in k$. This implies that
+
+\[
+g = x ^ {\alpha} - \sum_ {j} c _ {j} x ^ {\alpha (j)} \in I.
+\]
+
+We add $g$ to the list $G_{lex}$ as the last element. Because the $x^{\alpha}$ are considered in increasing lex order (see (3.3) below), whenever a polynomial $g$ is added to $G_{lex}$, its leading term is $\mathrm{LT}(g) = x^{\alpha}$ with coefficient 1.
+
+b. If $\overline{x^{\alpha}}^G$ is linearly independent from the remainders (on division by $G$) of the monomials in $B_{lex}$, then we add $x^{\alpha}$ to $B_{lex}$ as the last element.
+
+After the Main Loop acts on the monomial $x^{\alpha}$, we test $G_{lex}$ to see if we have the desired Gröbner basis. This test needs to be done only if we added a polynomial g to $G_{lex}$ in part a of the Main Loop.
+
+(3.2) Termination Test. If the Main Loop added a polynomial g to $G_{lex}$, then compute $\mathrm{LT}(g)$. If $\mathrm{LT}(g)$ is a power of $x_{1}$, where $x_{1}$ is the greatest variable in our lex order, then the algorithm terminates.
+
+The proof of Theorem (3.4) below will explain why this is the correct way to terminate the algorithm. If the algorithm does not stop at this stage, we use the following procedure to find the next input monomial for the Main Loop:
+
+(3.3) Next Monomial. Replace $x^{\alpha}$ with the next monomial in lex order which is not divisible by any of the monomials $\operatorname{LT}(g_{i})$ for $g_{i} \in G_{lex}$.

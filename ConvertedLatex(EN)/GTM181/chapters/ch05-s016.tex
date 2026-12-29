@@ -1,0 +1,155 @@
+% Source PDF p. 80
+
+Consider the linear system
+\[
+A x = y\tag{4.12}
+\]
+with a nonsingular matrix A, and assume that we already have an approximate solution $x_{0}$ available with a residual, or defect,
+\[
+r_{0} := y - A x_{0},
+\]
+for which, in general, $r_0 \neq 0$. Then we try to improve on the accuracy by writing
+\[
+x_{1} = x_{0} + \delta_{0}\tag{4.13}
+\]
+with some correction term $\delta_{0}$. Substituting this into (4.12) we obtain that $\delta_{0}$ has to satisfy the defect correction equation
+\[
+A \delta_{0} = r_{0}
+\]
+% Source PDF p. 81
+
+in order that $x_{1}$ satisfy (4.12). We observe that the correction term $\delta_{0}$ will, in general, be small compared to $x_{0}$, and therefore it is unnecessary to solve the defect correction equation exactly. Hence we write
+\[
+\delta_{0} = A_{\mathrm{approx}}^{- 1} r_{0},
+\]
+where $A_{\mathrm{approx}}^{-1}$ is some approximation for the inverse $A^{-1}$ of $A$. Substituting this into (4.13) we obtain
+\[
+x_{1} = x_{0} + A_{\mathrm{approx}}^{- 1} [ y - A x_{0} ] = (I - A_{\mathrm{approx}}^{- 1} A) x_{0} + A_{\mathrm{approx}}^{- 1} y\tag{4.14}
+\]
+as our new approximate solution to (4.12). This procedure is known as the defect correction principle.
+
+Repeating this process yields the defect correction iteration defined by
+\[
+x_{\nu + 1} := x_{\nu} + A_{\mathrm{approx}}^{- 1} [ y - A x_{\nu} ], \quad \nu = 0, 1, 2, \dots ,\tag{4.15}
+\]
+for the solution of (4.12). By Theorem 4.1, the iteration (4.15) converges to the unique solution x of $A_{approx}^{-1}[y - Ax] = 0$, provided that the spectral radius of the iteration matrix $I - A_{approx}^{-1}A$ is less than one. Since the unique solution x of Ax = y trivially satisfies $A_{approx}^{-1}[y - Ax] = 0$, we then have convergence of the scheme (4.15) to the unique solution of (4.12). For a rapid convergence it is desirable that the spectral radius be close to zero, which will be the case if $A_{approx}^{-1}$ is a reasonable approximation to $A^{-1}$. For a more complete introduction to the defect correction principle we refer to [56].
+
+Here we wish to indicate briefly two applications. Firstly, the defect correction principle (4.14) can be used to improve on the accuracy of an approximate solution $x_{0}$, obtained for example by Gaussian elimination. Then, in principle, the computation of $x_{0}$ corresponds to some approximation $x_{0} = A_{approx}^{-1}y$ obtained from an LR decomposition. This means that evaluating $\delta_{0} = A_{approx}^{-1}r_{0}$ is achieved by applying again the same elimination algorithm to the defect correction equation. This way, the defect correction principle provides a simple tool to improve on the accuracy of a solution to a linear system obtained by elimination.
+
+Secondly, we would like to illustrate the more systematic use of the defect correction principle for the development of multigrid methods as a powerful tool for the fast iterative solution of linear systems arising in the discretization of differential and integral equations. For the sake of simplicity we will confine ourselves to the case of two-grid iterations.
+
+The basic idea of two-grid methods is to use the defect correction principle with the approximate inverse $A_{approx}^{-1}$ for the matrix $A_{fine}$ of a large linear system corresponding to a fine approximation grid given simply by the exact inverse of the matrix $A_{coarse}$ of a smaller linear system, corresponding to a coarse approximation grid. Of course, a number of mathematical problems arise in the design of such methods concerning the appropriate relation between the fine and coarse grid and the transfer between the two grids. We will outline some ideas on the structure of two-grid methods by again considering the simple model problem from Example 2.1 as a typical case.
+
+% Source PDF p. 82
+
+Recall that the solution vector $U^{(h)} \in \mathbb{R}^n$ of the linear system
+\[
+A^{(h)} U^{(h)} = F^{(h)}\tag{4.16}
+\]
+with the $n\times n$ tridiagonal matrix
+\[
+A^{(h)} = \frac{1}{h^{2}} \left( \begin{array}{c c c c c c} 2 & - 1 & & & & \\ - 1 & 2 & - 1 & & & \\ & - 1 & 2 & - 1 & & \\ . & . & . & . & . & . \\ & & & - 1 & 2 & - 1 \\ & & & & - 1 & 2 \end{array} \right)
+\]
+corresponds to approximate values $u_{j}^{(h)} \approx u(jh)$, $j = 1, \ldots, n$, for the solution u of the boundary value problem (2.1)–(2.2) at the internal grid points. Since we want to make use of two different grids in our analysis, we indicate the dependence on the mesh width
+\[
+h = \frac{1}{n + 1}
+\]
+in the matrix $A^{(h)}$ and the solution $U^{(h)}$. We assume that $n$ is odd because later we want to choose the coarser grid by doubling the mesh width.
+
+We start from the Jacobi iteration with relaxation
+\[
+U_{\nu + 1}^{(h)} = U_{\nu}^{(h)} - \omega [ D^{(h)} ]^{- 1} [ A^{(h)} U_{\nu}^{(h)} - F^{(h)} ], \quad \nu = 0, 1, 2, \ldots ,\tag{4.17}
+\]
+as introduced in Definition 4.8. From our analysis in Example 4.17 we deduce that $A^{(h)}$ has the $n$ eigenvalues
+\[
+\mu_{j} = \frac{4}{h^{2}} \sin^{2} \frac{\pi j h}{2}, \quad j = 1, \ldots , n,\tag{4.18}
+\]
+and associated eigenvectors $v_{j}^{(h)}$ with components
+\[
+v_{j, k}^{(h)} = \sin (\pi j k h), \quad k = 1, \dots , n, \quad j = 1, \dots , n.\tag{4.19}
+\]
+Note that by Theorem 3.29, the eigenvectors of the Hermitian matrix $A^{(h)}$ form an orthogonal basis for $\mathbb{R}^n$ (see Problem 4.18). The $v_j^{(h)}, j = 1, \ldots, n$, are also eigenvectors of the Jacobi matrix $I - [D^{(h)}]^{-1}A^{(h)}$, with eigenvalues
+\[
+\lambda_{j} = \cos (\pi j h), \quad j = 1, \dots , n.
+\]
+% Source PDF p. 83
+
+From Theorem 4.9 we observe that $\omega = 1$ is the optimal choice for the Jacobi iteration with relaxation. However, it will turn out that in the context of two-grid methods the damped, or underrelaxed, Jacobi method with $0 < \omega < 1$ is more important. This is due to the following observation. Since the $v_{j}^{(h)}, j = 1, \ldots, n$, provide a basis for $\mathbb{R}^n$, we can represent the difference between the exact solution $U^{(h)}$ and the $\nu$ th iteration $U_{\nu}$ in the form
+\[
+U^{(h)} - U_{\nu} = \sum_{j = 1}^{n} \alpha_{j, \nu} v_{j}^{(h)}.
+\]
+From the fact that
+\[
+\{I - \omega [ D^{(h)} ]^{- 1} A^{(h)} \} v_{j}^{(h)} = \left\{1 - 2 \omega \sin^{2} \frac{\pi j h}{2} \right\} v_{j}^{(h)}, \quad j = 1, \dots , n,
+\]
+we derive the recurrence relation
+\[
+\alpha_{j, \nu + 1} = \left\{1 - 2 \omega \sin^{2} \frac{\pi j h}{2} \right\} \alpha_{j, \nu}, \quad j = 1, \dots , n,
+\]
+for the coefficients $\alpha_{j,\nu}$. In particular, if we choose $\omega = 0.5$, we have that
+\[
+\alpha_{j, \nu + 1} = \cos^{2} \frac{\pi j h}{2} \alpha_{j, \nu}, \quad j = 1, \dots , n.\tag{4.20}
+\]
+From this we observe that even though convergence of the iterations (4.17) becomes slower when we decrease $\omega$, for $\omega = 0.5$ the convergence restricted to the subspace
+\[
+W_{n} := \operatorname{span} \left\{v_{\frac{n + 1}{2}}, \dots , v_{n} \right\}
+\]
+of high frequencies is dramatically accelerated, since in this case from (4.20) we have that
+\[
+| \alpha_{j, \nu + 1} | \leq \frac{1}{2} | \alpha_{j, \nu} |, j = \frac{n + 1}{2}, \dots , n.
+\]
+This fact can be expressed by saying that the damped Jacobi iteration is a smoothing iteration. In the sequel we will consider only the damping factor $\omega = 0.5$.
+
+The slow convergence with respect to low frequencies will now be taken care of by the defect correction principle through incorporating a so-called coarse grid correction on the grid with mesh width 2h. For this we need to transfer vectors corresponding to the fine grid to vectors corresponding to the coarse grid and vice versa. The transfer from the fine grid to the coarse grid requires a restriction and corresponds to a mapping $R^{(h)} : \mathbb{R}^{n} \to \mathbb{R}^{\frac{n-1}{2}}$. Note that we only need to consider this mapping for the interior grid points. Instead of choosing the restriction $(R^{(h)}y)_{k} = y_{2k}$, $k = 1, \ldots, \frac{n-1}{2}$, for $y \in R^{n}$ it turns out to be advantageous to also incorporate information contained in the odd nodal points of the fine grid by using the restriction
+
+% Source PDF p. 84
+\[
+(R^{(h)} y)_{k} = \frac{1}{4} [ y_{2 k - 1} + 2 y_{2 k} + y_{2 k + 1} ], \quad k = 1, \dots , \frac{n - 1}{2},
+\]
+as illustrated in Figure 4.2.
+
+\begin{center}\includegraphics[width=.72\linewidth,height=.39\textheight,keepaspectratio]{images/21c4768f421e8de953c0ae09ee1720ee77242126678e505dcf24905fbec55252.jpg}\end{center}
+
+\noindent\textbf{FIGURE 4.2.} Restriction operator of the two-grid method for $n = 7$
+
+The corresponding matrix is
+\[
+R^{(h)} = \frac{1}{4} \left( \begin{array}{c c c c c c c c c c c c} 1 & 2 & 1 & & & & & & & & \\ & & 1 & 2 & 1 & & & & & \\ . & . & . & . & . & . & . & . & . & . & . \\ & & & & & & 1 & 2 & 1 & \\ & & & & & & & & 1 & 2 & 1 \end{array} \right).
+\]
+With the aid of elementary trigonometric manipulations one can establish the relation
+\[
+R^{(h)} v_{j}^{(h)} = c_{j}^{2} v_{j}^{(2 h)}, \quad R^{(h)} v_{n + 1 - j}^{(h)} = - s_{j}^{2} v_{j}^{(2 h)}, \quad j = 1, \ldots , \frac{n - 1}{2},\tag{4.21}
+\]
+between the eigenvectors (4.19) for the fine and the coarse grid (see Problem 4.19). Here we have set
+\[
+c_{j} = \cos \frac{j \pi h}{2}, \quad s_{j} = \sin \frac{j \pi h}{2}, \quad j = 1, \dots , \frac{n - 1}{2}.
+\]
+The transfer from the coarse grid to the fine grid is called prolongation and corresponds to a mapping $P^{(h)} : \mathbb{R}^{\frac{n-1}{2}} \to \mathbb{R}^{n}$. The simplest choice for $P^{(h)}$ is given by the piecewise linear interpolation (see Chapter 8)
+\[
+(P^{(h)} y)_{2 k} = y_{k},
+\]
+\[
+k = 1, \ldots , \frac{n - 1}{2},
+\]
+\[
+(P^{(h)} y)_{2 k - 1} = \frac{1}{2} [ y_{k} + y_{k - 1} ], \quad k = 1, \dots , \frac{n + 1}{2},
+\]
+% Source PDF p. 85
+
+for $y \in \mathbb{R}^{\frac{n-1}{2}}$, as illustrated in Figure 4.3. The corresponding matrix is given by $P^{(h)} = 2R^{(h)\perp}$. Either by direct computation or from (4.21) and the fact that the matrices $P^{(h)}$ and $2R^{(h)}$ are adjoint one can establish that (see Problem 4.19)
+\[
+P^{(h)} v_{j}^{(2 h)} = c_{j}^{2} v_{j}^{(h)} - s_{j}^{2} v_{n + 1 - j}^{(h)}, \quad j = 1, \dots , \frac{n - 1}{2}.\tag{4.22}
+\]
+\begin{center}\includegraphics[width=.72\linewidth,height=.39\textheight,keepaspectratio]{images/7e401d27c3e63f041da8fd3ff1f0a97f8264d6ac5eeb853a1179955edef07cc2.jpg}\end{center}
+
+\noindent\textbf{FIGURE 4.3.} Prolongation operator of the two-grid method for $n = 7$
+
+Now we are in a position to use the $n \times n$ matrix $P^{(h)}[A^{(2h)}]^{-1}R^{(h)}$ as the coarse-grid correction. Computing $P^{(h)}[A^{(2h)}]^{-1}R^{(h)}y$ corresponds to first restricting the vector $y \in R^{n}$ to $R^{(h)}y \in R^{\frac{n-1}{2}}$, then solving the $\frac{n-1}{2} \times \frac{n-1}{2}$ system $A^{(2h)}z = R^{(h)}y$ by an elimination method, and finally prolonging the solution $z \in R^{\frac{n-1}{2}}$ to $P^{(h)}z \in R^{n}$. Combining this coarse-grid correction with N steps of the damped Jacobi iteration in the sense of (4.14) now yields one step of the two-grid iteration scheme
+\[
+U_{\nu + 1} = J_{N} (U_{\nu}, F^{(h)}) - P^{(h)} [ A^{(2 h)} ]^{- 1} R^{(h)} [ A^{(h)} J_{N} (U_{\nu}, F^{(h)}) - F^{(h)} ],
+\]
+where $J_{N}(U_{\nu}, F^{(h)})$ denotes the result of N steps of the damped Jacobi iterations (4.17) with starting element $U_{\nu}$. Obviously, the iteration matrix corresponding to this two-grid method is given by
+\[
+T_{N} = \left\{I - P^{(h)} [ A^{(2 h)} ]^{- 1} R^{(h)} A^{(h)} \right\} \left\{I - \frac{1}{2} [ D^{(h)} ]^{- 1} A^{(h)} \right\}^{N}.\tag{4.23}
+\]
+For an investigation of the convergence for our two-grid iteration scheme we need to determine the spectral radius of $T_{N}$. For simplicity we confine ourselves to the case where N = 1; i.e., one step of the damped Jacobi iteration on the fine grid alternates with a coarse-grid correction by elimination on the coarse grid. We set $T_{1} = T$.

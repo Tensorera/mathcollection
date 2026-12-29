@@ -1,0 +1,49 @@
+% Source PDF p. 257
+
+\textbf{Example 6.10.} (Gomory's Mixed Integer Cuts from the Tableau)
+
+We already mentioned that split cuts are intersection cuts. We can interpret the formula of a Gomory mixed integer cut derived from a row of the simplex tableau (6.2) in the context of an intersection cut defined by a split set. The argument is as follows. Consider a simplex tableau (6.2), the corresponding basic solution $\bar{x}$, and the corner polyhedron corner(B) described by the system (6.3). Let $x_{i} = \bar{b}_{i} - \sum_{j \in N} \bar{a}_{ij} x_{j}$ be an equation where $\bar{b}_{i}$ is fractional. Let $f := \bar{b}_{i} - \lfloor \bar{b}_{i} \rfloor$ and $f_{j} := \bar{a}_{ij} - \lfloor \bar{a}_{ij} \rfloor$ for $j \in N \cap \{1, \ldots, p\}$. Define $\pi_{0} := \lfloor \bar{b}_{i} \rfloor$, and for $j = 1, \ldots, p$, define
+
+\[
+\pi_ {j} := \left\{ \begin{array}{c l} \lfloor \bar {a} _ {i j} \rfloor & \text{if }j\in N\text{ and }f_{j} \leq f, \\ \lceil \bar {a} _ {i j} \rceil & \text{if }j\in N\text{ and }f_{j} >f, \\ 1 & \text {if j = i}, \\ 0 & \text {otherwise}. \end{array} \right.\tag{6.13}
+\]
+
+For $j = p + 1, \ldots, n$, define $\pi_j := 0$. Note that $\pi_0 < \pi \bar{x} < \pi_0 + 1$.
+
+Next we derive the intersection cut from the split set $C := \{x \in R^{n} : \pi_{0} \leq \pi x \leq \pi_{0} + 1\}$ following Example 6.9. We will compute $\alpha_{j}$ for $j \in N$ using formula (6.11). To do this, we need to compute $\epsilon$ and $\pi\bar{r}^{j}$.
+
+% Source PDF p. 258
+
+\[
+\epsilon = \pi \bar {x} - \pi_ {0} = \sum_ {i \in B} \pi_ {i} \bar {x} _ {i} - \pi_ {0} = \bar {x} _ {i} - \left\lfloor \bar {x} _ {i} \right\rfloor = f.
+\]
+
+Let $j \in N$. Using (6.4) and (6.13), we get $\pi \bar{r}^j = \sum_{h \in N} \pi_h \bar{r}_h^j + \sum_{h \in B} \pi_h \bar{r}_h^j = \pi_j \bar{r}_j^j + \pi_i \bar{r}_i^j$ because $\bar{r}_h^j = 0$ for all $h \in N \setminus \{j\}$ and $\pi_h = 0$ for all $h \in B \setminus \{i\}$. This gives us
+
+\[
+\pi \bar {r} ^ {j} = \left\{ \begin{array}{r l r} \lfloor \bar {a} _ {i j} \rfloor - \bar {a} _ {i j} & = - f _ {j} & \text{if }1\leq j\leq p\text{ and }f_{j} \leq f, \\ \lceil \bar {a} _ {i j} \rceil - \bar {a} _ {i j} & = 1 - f _ {j} & \text{if }1\leq j\leq p\text{ and }f_{j} >f, \\ - \bar {a} _ {i j} & & \text{if }j\geq p + 1. \end{array} \right.\tag{6.14}
+\]
+
+Now $\alpha_{j}$ follows from formula (6.11). Therefore the intersection cut (6.12) defined by the split set $C$ is
+
+\[
+\sum_{\substack{j\in N,  j\leq p\\ f_{j}\leq f}}\frac{f_{j}}{f} x_{j} + \sum_{\substack{j\in N,  j\leq p\\ f_{j} > f}}\frac{1 - f_{j}}{1 - f} x_{j} + \sum_{\substack{p + 1\leq j\leq n\\ \bar{a}_{ij} > 0}}\frac{\bar{a}_{ij}}{f} x_{j} - \sum_{\substack{p + 1\leq j\leq n\\ \bar{a}_{ij} <   0}}\frac{\bar{a}_{ij}}{1 - f} x_{j}\geq 1.\tag{6.15}
+\]
+
+This is exactly the Gomory mixed integer cut (5.31).
+
+The Gomory formula looks complicated, and it may help to think of it as an inequality of the form
+
+\[
+\sum_ {j = 1} ^ {p} \pi (- \bar {a} _ {i j}) x _ {j} + \sum_ {j = p + 1} ^ {n} \psi (- \bar {a} _ {i j}) x _ {j} \geq 1
+\]
+
+where the functions $\pi$ and $\psi$, associated with the integer and continuous variables, respectively, are defined by
+
+\[
+\pi (r) := \min \left\{\frac {r - \lfloor r \rfloor}{1 - f}, \frac {1 + \lfloor r \rfloor - r)}{f} \right\}, \quad \psi (r) := \max \left\{\frac {r}{1 - f}, \frac {- r}{f} \right\}.\tag{6.16}
+\]
+
+These two functions are illustration in Fig. 6.5. They produce the Gomory mixed integer cut. Section 6.3.3 studies properties that general functions $\pi$ and $\psi$ must satisfy in order to produce valid inequalities for corner $(B)$.
+
+The next example shows that intersection cuts can be much stronger than split inequalities.

@@ -1,0 +1,139 @@
+% Source PDF p. 236
+
+\begin{exercise}
+\textbf{Exercise 2.} Verify that the order $>_{G}$ introduced in the statement of the theorem is a monomial order on $R^{m}$.
+
+\end{exercise}
+Theorem (3.3) gives the outline for an algorithm for computing $\operatorname{Syz}(\mathbf{g}_{1},\ldots,\mathbf{g}_{s})$ for any Gröbner basis $G=\{\mathbf{g}_{1},\ldots,\mathbf{g}_{s}\}$ using the division algorithm. Hence we have a solution of Problem (2.1) b in the special case of computing syzygies for Gröbner bases. Using this, we will see how to compute the module of syzygies on any set of generators $\{f_{1},\ldots,f_{t}\}$ for a submodule of $R^{m}$.
+
+So suppose that we are given $f_{1},\ldots,f_{t}\in R^{m}$, and that we compute a Gröbner basis $G=\{g_{1},\ldots,g_{s}\}$ for $M=\langle f_{1},\ldots,f_{t}\rangle=\langle G\rangle$. Let $F=(f_{1},\ldots,f_{t})$ and $G=(g_{1},\ldots,g_{s})$ be the $m\times t$ and $m\times s$ matrices in which the $f_{i}$ 's and $g_{i}$ 's are columns, respectively. Since the columns of F and G generate the same module, there are a $t\times s$ matrix A and an $s\times t$ matrix B, both with entries in R, such that G=FA and F=GB. The matrix B can be computed by applying the division algorithm with respect to G, expressing each $f_{i}$ in terms of the $g_{j}$. The matrix A can be generated as a byproduct of the computation of G. This is because each S-vector remainder that is added to G in the basic Buchberger algorithm, Theorem (2.11), comes with an expression in terms of the $f_{i}$, computed by division and substitution. However, the matrix A can also be computed in an ad hoc way as in simple examples such as the following.
+
+Suppose, for example, that $m = 1$, so that $M$ is an ideal, say $M = \langle f_1, f_2 \rangle$ in $R = k[x, y]$, where
+
+\[
+f _ {1} = x y + x, \qquad f _ {2} = y ^ {2} + 1.
+\]
+
+Using the lex monomial order with x > y, the reduced Gröbner basis for M consists of
+
+\[
+g _ {1} = x, \qquad g _ {2} = y ^ {2} + 1.
+\]
+
+Then it is easy to check that
+
+\[
+\begin{array}{l} f _ {1} = (y + 1) g _ {1} \\ g _ {1} = - (1 / 2) (y - 1) f _ {1} + (1 / 2) x f _ {2}, \end{array}
+\]
+
+so that
+
+\[
+G = (g _ {1}, g _ {2}) = (f _ {1}, f _ {2}) \left( \begin{array}{c c} - (y - 1) / 2 & 0 \\ x / 2 & 1 \end{array} \right) = F A\tag{3.5}
+\]
+
+% Source PDF p. 237
+
+and
+
+\[
+F = (f _ {1}, f _ {2}) = (g _ {1}, g _ {2}) \left( \begin{array}{c c} y + 1 & 0 \\ 0 & 1 \end{array} \right) = G B.\tag{3.6}
+\]
+
+If we express G in terms of F using the equation G = FA then substitute F = GB on the right, we obtain an equation G = GBA. Similarly, F = FAB. What we have done here is analogous to changing from one basis to another in a vector space, then changing back to the first basis. However, in the general R-module case, it is not necessarily true that AB and BA equal identity matrices of the appropriate sizes. This is another manifestation of the fact that a module need not have a basis over R. For instance, in the example from (3.5) and (3.6) above, we have
+
+\[
+A B = \left( \begin{array}{c c} - (y ^ {2} - 1) / 2 & 0 \\ (x y + x) / 2 & 1 \end{array} \right),
+\]
+
+and
+
+\[
+B A = \left( \begin{array}{c c} - (y ^ {2} - 1) / 2 & 0 \\ x / 2 & 1 \end{array} \right).
+\]
+
+In addition to connecting $F$ with $G$, the matrices $A$ and $B$ also connect the syzygies on $F$ and $G$ in the following ways.
+
+\textbf{(3.7) Lemma.}
+
+a. Let $\mathbf{s} \in R^s$ (a column vector) be an element of $\operatorname{Syz}(\mathbf{g}_1, \ldots, \mathbf{g}_s)$, then the matrix product As is an element of $\operatorname{Syz}(\mathbf{f}_1, \ldots, \mathbf{f}_t)$.
+
+b. Similarly, if $\mathbf{t} \in R^t$ (also a column vector) is an element of $\operatorname{Syz}(\mathbf{f}_1, \ldots, \mathbf{f}_t)$, then $B\mathbf{t} \in R^s$ is an element of $\operatorname{Syz}(\mathbf{g}_1, \ldots, \mathbf{g}_s)$.
+
+c. Each column of the matrix $I_{t} - AB$ also defines an element of $\operatorname{Syz}(\mathbf{f}_1, \ldots, \mathbf{f}_t)$.
+
+\textbf{PROOF.} Take the matrix equation G = FA and multiply on the right by the column vector $\mathbf{s} \in \operatorname{Syz}(\mathbf{g}_{1}, \ldots, \mathbf{g}_{s})$. Since matrix multiplication is associative, we get the equation
+
+\[
+\mathbf {0} = G \mathbf {s} = F A \mathbf {s} = F (A \mathbf {s}).
+\]
+
+Hence As is an element of $\operatorname{Syz}(\mathbf{f}_{1},\ldots,\mathbf{f}_{t})$. Part b is proved similarly, starting from the equation F = GB. Finally, F = FAB implies
+
+\[
+F (I _ {t} - A B) = F - F A B = F - F = 0,
+\]
+
+and part c follows immediately.
+
+Our next result gives the promised solution to the problem of computing syzygies for a general ordered t-tuple $F = (\mathbf{f}_{1}, \ldots, \mathbf{f}_{t})$ of elements of $R^{m}$ (not necessarily a Gröbner basis).
+
+% Source PDF p. 238
+
+\textbf{(3.8) Proposition.} Let $F = (\mathbf{f}_{1}, \ldots, \mathbf{f}_{t})$ be an ordered t-tuple of elements of $R^{m}$, and let $G = (\mathbf{g}_{1}, \ldots, \mathbf{g}_{s})$ be an ordered Gröbner basis for $M = \langle F \rangle$ with respect to any monomial order in $R^{m}$. Let A and B be the matrices introduced above, and let $s_{ij}, 1 \leq i, j, \leq s$ be the basis for $\operatorname{Syz}(\mathbf{g}_{1}, \ldots, \mathbf{g}_{s})$ given by Theorem (3.3) or (3.2). Finally, let $S_{1}, \ldots, S_{t}$ be the columns of the $t \times t$ matrix $I_{t} - AB$. Then
+
+\[
+\operatorname{Syz} \left(\mathbf {f} _ {1}, \dots , \mathbf {f} _ {t}\right) = \langle A \mathbf {s} _ {i j}, \mathbf {S} _ {1}, \dots , \mathbf {S} _ {t} \rangle .
+\]
+
+\textbf{PROOF.} $\langle As_{ij}, S_{1}, \ldots, S_{t} \rangle$ is a submodule of $\operatorname{Syz}(\mathbf{f}_{1}, \ldots, \mathbf{f}_{t})$, so to prove the proposition, we must show that every syzygy on F can be expressed as an R-linear combination of the $As_{ij}$ and the $S_{k}$. To see this, let t be any element of $\operatorname{Syz}(\mathbf{f}_{1}, \ldots, \mathbf{f}_{t})$. By part b of Lemma (3.7), Bt is an element of $\operatorname{Syz}(\mathbf{g}_{1}, \ldots, \mathbf{g}_{s})$. Since the $s_{ij}$ are a Gröbner basis for that module, and hence a generating set for $\operatorname{Syz}(\mathbf{g}_{1}, \ldots, \mathbf{g}_{s})$, there are $a_{ij} \in R$ such that
+
+\[
+B \mathbf {t} = \sum_ {i j} a _ {i j} \mathbf {s} _ {i j}.
+\]
+
+But multiplying both sides by A on the left, this implies
+
+\[
+A B \mathbf {t} = \sum_ {i j} a _ {i j} A \mathbf {s} _ {i j},
+\]
+
+so that
+
+\[
+\begin{array}{l} \mathbf {t} = ((I _ {t} - A B) + A B) \mathbf {t} \\ = (I _ {t} - A B) \mathbf {t} + \sum_ {i j} a _ {i j} A \mathbf {s} _ {i j}. \end{array}
+\]
+
+The first term on the right in the last equation is an R-linear combination of the columns $S_{1},\ldots,S_{t}$ of $(I_{t}-AB)$, hence $t\in\langle A s_{ij},S_{1},\ldots,S_{t}\rangle$. Since this is true for all t, the proposition is proved. \ensuremath{\square}
+
+Note that the hypothesis in Proposition (3.8) above that G is a Gröbner basis is needed only to ensure that the $g_{i}$ generate and that the $s_{ij}$ are a basis for the module of syzygies. More generally, if we have any set of generators for a module M, and a set of generators for the module of syzygies of that set of generators, then we can find a generating set of syzygies on any other generating set of M.
+
+\textbf{(3.9) Corollary.} Let the notation be as above, but assume only that $G = (\mathbf{g}_{1}, \ldots, \mathbf{g}_{s})$ is a set of generators for M and that D is a matrix presenting M, so the columns of D generate $\text{Syz}(\mathbf{g}_{1}, \ldots, \mathbf{g}_{s})$. Then the block matrix
+
+\[
+\left( \begin{array}{c c} A G & I _ {t} - A B \end{array} \right)
+\]
+
+presents M with respect to the generating set $f_{1},\ldots,f_{t}$.
+
+% Source PDF p. 239
+
+\textbf{PROOF.} This follows immediately from the proof of Proposition (3.8) above. We have also seen this result in part c of Exercise 31 in §1. \ensuremath{\square}
+
+As an example of Proposition (3.8), we use the $F, G, A, B$ from (3.5) and (3.6) and proceed as follows. Since
+
+\[
+S (g _ {1}, g _ {2}) = y ^ {2} g _ {1} - x g _ {2} = - x = - g _ {1},
+\]
+
+by Theorem (3.3) we have that
+
+\[
+\mathbf {s} _ {1 2} = \binom{y ^ {2} + 1}{- x}
+\]
+
+generates $\mathrm{Syz}(g_1,g_2)$. Multiplying by $A$ we get
+
+\[
+\begin{array}{c} A \mathbf {s} _ {1 2} = \left( \begin{array}{c c} - (y - 1) / 2 & 0 \\ x / 2 & 1 \end{array} \right) \binom{y ^ {2} + 1}{- x} \\ = \binom{- (y ^ {3} - y ^ {2} + y - 1) / 2}{(x y ^ {2} - x) / 2}. \end{array}
+\]

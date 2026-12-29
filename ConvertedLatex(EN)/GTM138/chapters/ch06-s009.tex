@@ -1,0 +1,71 @@
+% Source PDF p. 73
+
+\par\medskip\noindent\textbf{Lemma 2.2.8.} Let M be an $n \times n$ matrix, $A(X)$ be the adjoint matrix of $XI_{n}-M$, and $P(X)$ the characteristic polynomial of M. We have the identity
+
+\[
+\fitformula{\operatorname{Tr} (A (X)) = P ^ {\prime} (X) .}
+\]
+
+\par\medskip\noindent\textbf{Proof.} Recall that the determinant is multilinear, hence the derivative of an $n \times n$ determinant is equal to the sum of the n determinants obtained by replacing the j-th column by its derivative, for $1 \leq j \leq n$. In our case, calling
+
+% Source PDF p. 74
+
+$E_{j}$ the columns of the identity matrix (i.e. the canonical basis of $K^{n}$), we have, after expanding the determinants along the j-th column
+
+\[
+\fitformula{P ^ {\prime} (X) = (\det (X I - M)) ^ {\prime} = \sum_ {1 \leq j \leq n} A _ {j, j} (X)}
+\]
+
+where $A_{j,j}(X)$ is the $n-1 \times n-1$ sub-determinant of XI-M obtaining by removing row and column j, i.e. $A_{j,j}$ is the coefficient of row and column j of the adjoint matrix $A(X)$, and this proves the lemma. $\square$
+
+\par\medskip\noindent\textbf{Proof} of the Algorithm. Call $A(X)$ the adjoint matrix of $XI_{n} - M$. We can write $A(X) = \sum_{0\leq i\leq n - 1}C_{i}X^{n - i - 1}$ with constant matrices $C_i$. From the lemma, it follows that if $P(X) = \sum_{0\leq i\leq n}a_{i}X^{n - i}$ we have
+
+\[
+\fitformula{(n - i) a _ {i} = \operatorname{Tr} (C _ {i}).}
+\]
+
+On the other hand, since $P(X)I_{n} = (XI_{n} - M)A(X)$, we obtain by comparing coefficients $C_0 = I_n$ and for $i \geq 1$
+
+\[
+\fitformula{C _ {i} = M C _ {i - 1} + a _ {i} I _ {n}.}
+\]
+
+Taking traces, this gives $(n-i)a_{i}=\mathrm{Tr}(MC_{i-1})+na_{i}$, i.e. $a_{i}=-\mathrm{Tr}(MC_{i-1})/i$. Finally, it is clear that $A(0)=C_{n-1}$ is the adjoint matrix of -M, hence $(-1)^{n-1}C_{n-1}$ is the adjoint matrix of M, thus showing the validity of the algorithm. $\square$
+
+The total number of operations is easily seen to be asymptotic to $n^{4}$ multiplications, and this may seem slower (by a factor of 3) than the method based on Lagrange interpolation. However, since no divisions are required the basic multiplication/division time is reduced considerably—especially when the matrix M has integral entries, and hence this algorithm is in fact faster. In addition, it gives for free the adjoint matrix of M (and even of $XI_{n}-M$ if we want it).
+
+The fourth and last method is based on the notion of Hessenberg form of a matrix. We first compute a matrix H which is similar to M (i.e. is of the form $PMP^{-1}$), and in particular has the same characteristic polynomial as M, and which has the following form (Hessenberg form)
+
+\[
+\fitformula{H = \left( \begin{array}{c c c c c} h _ {1, 1} & h _ {1, 2} & h _ {1, 3} & \ldots & h _ {1, n} \\ k _ {2} & h _ {2, 2} & h _ {2, 3} & \ldots & h _ {2, n} \\ 0 & k _ {3} & h _ {3, 3} & \ldots & h _ {3, n} \\ \vdots & \ddots & \ddots & \ddots & \vdots \\ 0 & \ldots & 0 & k _ {n} & h _ {n, n} \end{array} \right) .}
+\]
+
+In this form, since we have a big triangle of zeros on the bottom left, it is not difficult to obtain a recursive relation for the characteristic polynomial of H, hence of M. More precisely, if $p_{m}(X)$ is the characteristic polynomial of the sub-matrix of H formed by the first m rows and columns, we have $p_{0}(X)=1$ and the recursion:
+
+% Source PDF p. 75
+
+\[
+\fitformula{p _ {m} (X) = \left(X - h _ {m, m}\right) p _ {m - 1} (X) - \sum_ {i = 1} ^ {m - 1} \left(h _ {i, m} \left(\prod_ {j = i + 1} ^ {m} k _ {j}\right) p _ {i - 1} (X)\right).}
+\]
+
+This leads to the following algorithm.
+
+\par\medskip\noindent\textbf{Algorithm 2.2.9} (Hessenberg). Given an $n \times n$ matrix $M = (m_{i,j})$ with coefficients in a field, this algorithm computes the characteristic polynomial of M by first transforming M into a Hessenberg matrix as above.
+
+\par\noindent\textbf{1. [Initialize]} Set $H \leftarrow M, m \leftarrow 2$.
+
+\par\noindent\textbf{2. [Search for non-zero]} If all the $h_{i,m-1}$ with i > m are equal to 0, go to step 4. Otherwise, let $i \geq m$ be the smallest index such that $h_{i,m-1} \neq 0$. Set $t \leftarrow h_{i,m-1}$. Then if i > m, for all $j \geq m - 1$ exchange $h_{i,j}$ and $h_{m,j}$ and exchange column $H_{i}$ with column $H_{m}$.
+
+\par\noindent\textbf{3. [Eliminate]} For $i = m + 1, \ldots, n$ do the following if $h_{i,m-1} \neq 0: u \leftarrow h_{i,m-1}/t$, for all $j \geq m$ set $h_{i,j} \leftarrow h_{i,j} - uh_{m,j}$, and finally set column $H_m \leftarrow H_m + uH_i$.
+
+\par\noindent\textbf{4. [Hessenberg finished?]} If m < n - 1, set $m \leftarrow m + 1$ and go to step 2.
+
+\par\noindent\textbf{5. [Initialize characteristic polynomial]} Set $p_{0}(X) \leftarrow 1$ and $m \leftarrow 1$.
+
+\par\noindent\textbf{6. [Initialize computation]} Set $p_m(X) \leftarrow (X - h_{m,m})p_{m-1}(X)$ and $t \leftarrow 1$.
+
+7. [Compute $p_m$ ] For $i = 1, \ldots, m - 1$ do the following: set $t \leftarrow th_{m-i+1,m-i}$, $p_m(X) = p_m(X) - th_{m-i,m}p_{m-i-1}(X)$.
+
+\par\noindent\textbf{8. [Finished?]} If $m < n$ set $m \leftarrow m + 1$ and go to step 6. Otherwise, output $p_n(X)$ and terminate the algorithm.
+
+This algorithm requires asymptotically only $n^{3}$ multiplications/divisions in the general case, and this is much better than the preceding algorithms when n is large. If M has integer coefficients however, the Hessenberg form as well as the intermediate results will usually be non-integral rational numbers, hence we lose all the advantage of the reduced operation count, since the time needed for the basic multiplications/divisions will be large. In that case, one should not use the Hessenberg algorithm directly. Instead, one should apply it to compute the characteristic polynomial modulo sufficiently many primes and use the Chinese remainder theorem, exactly as we did for the determinant. For this, we need bounds for the coefficients of the characteristic polynomial, analogous to the Hadamard bound. The following result, although not optimal, is easy to prove and gives a reasonably good estimate.

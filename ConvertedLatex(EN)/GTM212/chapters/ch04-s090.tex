@@ -1,0 +1,139 @@
+% Source PDF p. 129
+
+Consider a finite set $P \subset R^{d}$. For each point $p \in P$, we define a region $reg(p)$, which is the “sphere of influence” of the point p: It consists of the points $x \in R^{d}$ for which p is the closest point among the points of P. Formally,
+
+\[
+\operatorname{reg} (p) = \left\{x \in \mathbf {R} ^ {d}: \text {   dist } (x, p) \leq \text {   dist } (x, q) \text {   for   all   } q \in P \right\},
+\]
+
+where $\text{dist}(x,y)$ denotes the Euclidean distance of the points x and y. The Voronoi diagram of P is the set of all regions $\text{reg}(p)$ for $p \in P$. (More precisely, it is the cell complex induced by these regions; that is, every intersection of a subset of the regions is a face of the Voronoi diagram.) Here an example of the Voronoi diagram of a point set in the plane:
+
+\begin{center}\includegraphics[width=.75\linewidth,height=.34\textheight,keepaspectratio]{images/31010ad2f24cb979a991430a9e7fd0ab5092fcf7dde052d10fd890a8e812b59a.jpg}\end{center}
+
+(Of course, the Voronoi diagram is clipped by a rectangle so that it fits into a finite page.) The points of P are traditionally called the sites in the context of Voronoi diagrams.
+
+% Source PDF p. 130
+
+\noindent\textbf{5.7.1 Observation.} Each region $reg(p)$ is a convex polyhedron with at most $|P|-1$ facets.
+
+Indeed,
+
+\[
+\operatorname{reg} (p) = \bigcap_ {q \in P \backslash \{p \}} \{x: \operatorname{dist} (x, p) \leq \operatorname{dist} (x, q) \}
+\]
+
+is an intersection of $|P| - 1$ half-spaces.
+
+For d = 2, a Voronoi diagram of n points is a subdivision of the plane into n convex polygons (some of them are unbounded). It can be regarded as a drawing of a planar graph (with one vertex at the infinity, say), and hence it has a linear combinatorial complexity: n regions, $O(n)$ vertices, and $O(n)$ edges.
+
+In the literature the Voronoi diagram also appears under various other names, such as the Dirichlet tessellation.
+
+\noindent\textbf{Examples of applications.} Voronoi diagrams have been reinvented and used in various branches of science. Sometimes the connections are surprising. For instance, in archaeology, Voronoi diagrams help study cultural influences. Here we mention a few applications, mostly algorithmic.
+
+\textendash{} ("Post office problem" or nearest neighbor searching) Given a point set $P$ in the plane, we want to construct a data structure that finds the point of $P$ nearest to a given query point $x$ as quickly as possible. This problem arises directly in some practical situations or, more significantly, as a subroutine in more complicated problems. The query can be answered by determining the region of the Voronoi diagram of $P$ containing $x$. For this problem (point location in a subdivision of the plane), efficient data structures are known; see, e.g., the book [dBvKOS97] or other introductory texts on computational geometry.
+
+\textendash{} (Robot motion planning) Consider a disk-shaped robot in the plane. It should pass among a set P of point obstacles, getting from a given start position to a given target position and touching none of the obstacles.
+
+\begin{center}\includegraphics[width=.75\linewidth,height=.34\textheight,keepaspectratio]{images/25da3646bc6bcbe036969d97ca4c28a698e14554e504cdc4ec5f7259ad90e97d.jpg}\end{center}
+
+If such a passage is possible at all, the robot can always walk along the edges of the Voronoi diagram of P, except for the initial and final segments of the tour. This allows one to reduce the robot motion problem to a graph search problem: We define a subgraph of the Voronoi diagram consisting of the edges that are passable for the robot.
+
+% Source PDF p. 131
+
+\textendash{} (A nice triangulation: the Delaunay triangulation) Let $P \subset \mathbf{R}^2$ be a finite point set. In many applications one needs to construct a triangulation of $P$ (that is, to subdivide $\text{conv}(P)$ into triangles with vertices at the points of $P$) in such a way that the triangles are not too skinny. Of course, for some sets, some skinny triangles are necessary, but we want to avoid them as much as possible. One particular triangulation that is usually very good, and provably optimal with respect to several natural criteria, is obtained as the dual graph to the Voronoi diagram of $P$. Two points of $P$ are connected by an edge if and only if their Voronoi regions share an edge.
+
+\begin{center}\includegraphics[width=.75\linewidth,height=.34\textheight,keepaspectratio]{images/c1d8a186e0514f83d54c97d8e9917ea87db7b9dc2b13fc519759ff332d639401.jpg}\end{center}
+
+If no 4 points of P lie on a common circle then this indeed defines a triangulation, called the Delaunay triangulation\footnote[3]{Being a transcription from Russian, the spelling of Delaunay's name varies in the literature. For example, in crystallography literature he is usually spelled "Delone."} of P; see Exercise 5. The definition extends to points sets in $R^{d}$ in a straightforward manner.
+
+\textendash{} (Interpolation) Suppose that $f: \mathbf{R}^2 \to \mathbf{R}$ is some smooth function whose values are known to us only at the points of a finite set $P \subset \mathbf{R}^2$. We would like to interpolate $f$ over the whole polygon $\text{conv}(P)$. Of course, we cannot really tell what $f$ looks like outside $P$, but still we want a reasonable interpolation rule that provides a nice smooth function with the given values at $P$. Multidimensional interpolation is an extensive semiempirical discipline, which we do not seriously consider here; we explain only one elegant method based on Voronoi diagrams. To compute the interpolated value at a point $x \in \text{conv}(P)$, we construct the Voronoi diagram of $P$, and we overlay it with the Voronoi diagram of $P \cup \{x\}$.
+
+\begin{center}\includegraphics[width=.75\linewidth,height=.34\textheight,keepaspectratio]{images/51a5de75d7609c3aaba9a568a2ccf3e9a6f34a55349834c04dd017b0fb184f2d.jpg}\end{center}
+
+% Source PDF p. 132
+
+The region of the new point x cuts off portions of the regions of some of the old points. Let $w_{p}$ be the area of the part of $reg(p)$ in the Voronoi diagram of P that belongs to $reg(x)$ after inserting x. The interpolated value $f(x)$ is
+
+\[
+f (x) = \sum_ {p \in P} \frac {w _ {p}}{\sum_ {q \in P} w _ {q}} f (p).
+\]
+
+An analogous method can be used in higher dimensions, too.
+
+Relation of Voronoi diagrams to convex polyhedra. We now show that Voronoi diagrams in $\mathbf{R}^d$ correspond to certain convex polyhedra in $\mathbf{R}^{d + 1}$.
+
+First we define the unit paraboloid in $\mathbf{R}^{d + 1}$:
+
+\[
+U = \{x \in \mathbf {R} ^ {d + 1} \colon x _ {d + 1} = x _ {1} ^ {2} + x _ {2} ^ {2} + \dots + x _ {d} ^ {2} \}.
+\]
+
+For $d = 1$, $U$ is a parabola in the plane.
+
+In the sequel, let us imagine the space $R^{d}$ as the hyperplane $x_{d+1}=0$ in $R^{d+1}$. For a point $p=(p_{1},\ldots,p_{d})\in\mathbf{R}^{d}$, let $\mathsf{e}(p)$ denote the hyperplane in $R^{d+1}$ with equation
+
+\[
+x _ {d + 1} = 2 p _ {1} x _ {1} + 2 p _ {2} x _ {2} + \dots + 2 p _ {d} x _ {d} - p _ {1} ^ {2} - p _ {2} ^ {2} - \dots - p _ {d} ^ {2}.
+\]
+
+Geometrically, $\mathsf{e}(p)$ is the hyperplane tangent to the paraboloid U at the point $u(p) = (p_{1}, p_{2}, \ldots, p_{d}, p_{1}^{2} + \cdots + p_{d}^{2})$ lying vertically above p. It is perhaps easier to remember this geometric definition of $\mathsf{e}(p)$ and derive its equation by differentiation when needed. On the other hand, in the forthcoming proof we start out from the equation of $\mathsf{e}(p)$, and as a by-product, we will see that $\mathsf{e}(p)$ is the tangent to U at $u(p)$ as claimed.
+
+\noindent\textbf{5.7.2 Proposition.} Let $p, x \in R^{d}$ be points and let $u(x)$ be the point of U vertically above x. Then $u(x)$ lies above the hyperplane $\mathsf{e}(p)$ or on it, and the vertical distance of $u(x)$ to $\mathsf{e}(p)$ is $\delta^{2}$, where $\delta = \text{dist}(x, p)$.
+
+\begin{center}\includegraphics[width=.75\linewidth,height=.34\textheight,keepaspectratio]{images/9508b5ade60ff1a101953ff55dc0ac71af8eb9b2d42c99fe8b1155a456553a3a.jpg}\end{center}
+
+\noindent\textit{Proof.} We just substitute into the equations of U and of $\mathsf{e}(p)$. The $x_{d+1}$-coordinate of $u(x)$ is $x_{1}^{2} + \cdots + x_{d}^{2}$, while the $x_{d+1}$-coordinate of the point
+
+% Source PDF p. 133
+
+of $\mathsf{e}(p)$ above x is $2p_{1}x_{1} + \cdots + 2p_{d}x_{d} - p_{1}^{2} - \cdots - p_{d}^{2}$. The difference is $(x_{1} - p_{1})^{2} + \cdots + (x_{d} - p_{d})^{2} = \delta^{2}$. $\square$
+
+Let $\mathcal{E}(p)$ denote the half-space lying above the hyperplane $\mathsf{e}(p)$. Consider an n-point set $P \subset R^{d}$. By Proposition 5.7.2, $x \in reg(p)$ holds if and only if $\mathsf{e}(p)$ is vertically closest to U at x among all $\mathsf{e}(q)$, $q \in P$. Here is what we have derived:
+
+\noindent\textbf{5.7.3 Corollary.} The Voronoi diagram of P is the vertical projection of the facets of the polyhedron $\bigcap_{p\in P}\mathcal{E}(p)$ onto the hyperplane $x_{d+1}=0$. $\square$
+
+Here is an illustration for a planar Voronoi diagram:
+
+\begin{center}\includegraphics[width=.75\linewidth,height=.34\textheight,keepaspectratio]{images/06a1976a1d97cce0b4405bda2a0cdfe4b3cbb80d965d26d4421716b13eddad68.jpg}\end{center}
+
+\noindent\textbf{5.7.4 Corollary.} The maximum total number of faces of all regions of the Voronoi diagram of an n-point set in $R^{d}$ is $O(n^{\lceil d/2\rceil})$.
+
+\noindent\textit{Proof.} We know that the combinatorial complexity of the Voronoi diagram equals the combinatorial complexity of an H-polyhedron with at most n facets in $R^{d+1}$. By intersecting this H-polyhedron with a large simplex we can obtain a bounded polytope with at most $n+d+2$ facets, and we have not decreased the number of faces compared to the original H-polyhedron. Then the dual version of the asymptotic upper bound theorem (Theorem 5.5.2) implies that the total number of faces is $O(n^{\lceil d/2 \rceil})$, since $\lfloor(d+1)/2\rfloor = \lceil d/2 \rceil$.
+
+The convex polyhedra in $R^{d+1}$ obtained from Voronoi diagrams in $R^{d}$ by the above construction are rather special, and so a lower bound for the combinatorial complexity of convex polytopes cannot be automatically transferred to Voronoi diagrams. But it turns out that the number of vertices of a Voronoi diagram on n points in $R^{d}$ can really be of order $n^{\lceil d/2\rceil}$ (Exercise 2).
+
+Let us remark that the trick used for transforming Voronoi diagrams to convex polyhedra is an example of a more general technique, called linearization or Veronese mapping, which will be discussed a little more in
+
+% Source PDF p. 134
+
+Section 10.3. This method sometimes allows us to convert a problem about algebraic curves or surfaces of bounded degree to a problem about k-flats in a suitable higher-dimensional space.
+
+\noindent\textbf{The farthest-point Voronoi diagram.} The projection of the H-polyhedron $\bigcap_{p\in P}\mathcal{E}(p)^{\mathrm{op}}$, where $\gamma^{op}$ denotes the half-space opposite to $\gamma$, forms the farthest-neighbor Voronoi diagram, in which each point $p\in P$ is assigned the regions of points for which it is the farthest point. It can be shown that all nonempty regions of this diagram are unbounded and they correspond precisely to the points appearing on the surface of $\operatorname{conv}(P)$.
+
+\noindent\textbf{Bibliography and remarks.} The concept of Voronoi diagrams independently emerged in various fields of science, for example as the medial axis transform in biology and physiology, the Wigner-Seitz zones in chemistry and physics, the domains of action in crystallography, and the Thiessen polygons in meteorology and geography. Apparently, the earliest documented reference to Voronoi diagrams is a picture in the famous Principia Philosophiae by Descartes from 1644 (that picture actually seems to show a power diagram, a generalization of the Voronoi diagram to sites with different strengths of influence). Mathematically, Voronoi diagrams were first introduced by Dirichlet [Dir50] and by Voronoi [Vor08] for the investigation of quadratic forms. For more information on the interesting history and a surprising variety of applications we refer to several surveys: Aurenhammer and Klein [AK00], Aurenhammer [Aur91], and the book Okabe, Boots, and Sugihara [OBS92]. Every computational geometry textbook also has at least a chapter devoted to Voronoi diagrams, and most papers on this subject appear in computational geometry.
+
+The Delaunay triangulation (or, more correctly, the Delaunay tessellation, since it need not be a triangulation in general) was first considered by Voronoi as the dual to the Voronoi diagram, and later by Delaunay [Del34] with the definition given in Exercise 5(b) below. The Delaunay triangulation of a planar point set P optimizes several quality measures among all triangulations of P: It maximizes the minimum angle occurring in any triangle, minimizes the maximum circumradius of the triangles, maximizes the sum of inradii, and so on (see [AK00] for references). Such optimality properties can usually be proved by local flipping. We consider an arbitrary triangulation T of a given finite $P \subset R^{2}$ (say with no 4 cocircular points). If there is a 4-point $Q \subseteq P$ such that conv(Q) is a quadrilateral triangulated by two triangles of T but in such a way that these two triangles are not the Delaunay triangulation of Q, then the diagonal of Q can be flipped:
+
+% Source PDF p. 135
+
+\begin{center}\includegraphics[width=.75\linewidth,height=.34\textheight,keepaspectratio]{images/3c8d114a1f85532ddb2793b4ca66b8e627c419ce369445a29faeaf71fee7224a.jpg}\end{center}
+
+It can be shown that every sequence of such local flips is finite and finishes with the Delaunay triangulation of P (Exercise 7). This procedure has an analogue in higher dimensions, where it gives a simple and practically successful algorithm for computing Delaunay triangulations (and Voronoi diagrams); see, e.g., Edelsbrunner and Shah [ES96].
+
+\noindent\textbf{Generalizations of Voronoi diagrams.} The example in the text with robot motion planning, as well as other applications, motivates various notions of generalized Voronoi diagrams. First, instead of the Euclidean distance, one can take various other distance functions, say the $\ell_{p}$-metrics. Second, instead of the spheres of influence of points, we can consider the spheres of influence of other sites, such as disjoint polygons (this is what we get if we have a circular robot moving amidst polygonal obstacles). We do not attempt to survey the numerous results concerning such generalizations, again referring to [AK00]. Results on the combinatorial complexity of Voronoi diagrams under non-Euclidean metrics and/or for nonpoint sites will be mentioned in the notes to Section 7.7.
+
+In another, very general, approach to Voronoi diagrams, one takes the Voronoi diagram induced by two objects as a primitive notion. So for every two objects we are given a partition of space into two regions separated by a bisector, and Voronoi diagrams for more than two objects are built using the 2-partitions for all pairs. If one postulates a few geometric properties of the bisectors, one gets a reasonable theory of Voronoi diagrams (the so-called abstract Voronoi diagrams), including efficient algorithms. So, for example, we do not even need a notion of distance at this level of generality. Abstract Voronoi diagrams (in the plane) were suggested by Klein [Kle89].
+
+A geometrically significant generalization of the Euclidean Voronoi diagram is the power diagram: Each point $p \in P$ is assigned a real weight $w(p)$, and $reg(P) = \{x \in \mathbf{R}^{d} : \|x - p\|^{2} - w(p) \leq \|x - q\|^{2} - w(q) \text{ for all } q \in P\}$. While Voronoi diagrams in $R^{d}$ are projections of certain convex polyhedra in $R^{d+1}$, the projection into $R^{d}$ of every intersection of finitely many nonvertical upper half-spaces in $R^{d+1}$ is a power diagram. Moreover, a hyperplane section of a power diagram is again a power diagram. Several other generalized Voronoi diagrams in $R^{d}$ (for example, with multiplicative weights of the sites) can be obtained by intersecting a suitable power diagram in $R^{d+1}$ with a simple surface and projecting into $R^{d}$, which yields fast algorithms; see Aurenhammer and Imai [AI88].
+
+% Source PDF p. 136
+
+Another generalization are higher-order Voronoi diagrams. The kth-order Voronoi diagram of a finite point set P assigns to each k-point $T \subseteq P$ the region $reg(T)$ consisting of all $x \in R^{d}$ for which the points of T are the k nearest neighbors of x in P. The usual Voronoi diagram arises for k = 1, and the farthest-point Voronoi diagram for $k = |P| - 1$. The kth-order Voronoi diagram of $P \subset R^{d}$ is the projection of the kth level facets in the arrangement of the hyperplanes $e(p)$, $p \in P$ (see Chapter 6 for these notions). Lee [Lee82] proved that the kth-order Voronoi diagram of n points in the plane has combinatorial complexity $O(k(n-k))$; this is better than the maximum possible complexity of level k in an arrangement of n arbitrary planes in $R^{3}$.
+
+Applications of Voronoi diagrams are too numerous to be listed here, and we add only a few remarks to those already mentioned in the text. Using point location in Voronoi diagrams as in the post office problem, several basic computational problems in the plane can be solved efficiently, such as finding the closest pair in a point set or the largest disk contained in a given polygon and not containing any of the given points.
+
+Besides providing good triangulations, the Delaunay triangulation contains several other interesting graphs as subgraphs, such as a minimum spanning tree of a given point set (Exercise 6). In the plane, this leads to an $O(n \log n)$ algorithm for the minimum spanning tree. In $R^{3}$, subcomplexes of the Delaunay triangulation, the so-called $\alpha$-complexes, have been successfully used in molecular modeling (see, e.g., Edelsbrunner [Ede98]); they allow one to quickly answer questions such as, “how many tunnels and voids are there in the given molecule?”
+
+Robot motion planning using Voronoi diagrams (or, more generally, the retraction approach, where the whole free space for the robot is replaced by some suitable low-dimensional skeleton) was first considered by Ó'Dúnlaig and Yap [ÓY85]. Algorithmic motion planning is an extensive discipline with innumerable variants of the problem. For a brief introduction from the computational-geometric point of view see, e.g., [dBvKOS97]; among several monographs we mention Laumond and Overmars [LO96] and Latombe [Lat91].
+
+The spatial interpolation of functions using Voronoi diagrams was considered by Sibson [Sib81].

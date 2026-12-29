@@ -1,0 +1,186 @@
+% Source PDF p. 511
+
+Sage is a system of free mathematical software that is under active development. Although it was created to do number theory calculations, it contains considerable code for combinatorics, and other areas. For Lie groups, it can compute tensor products of representations, symmetric and exterior powers, and branching rules. It knows the roots, fundamental dominant weights, Weyl group actions, etc. There is also excellent support for symmetric functions and crystals. Many other things are in Sage: Iwahori Hecke algebras, Bruhat order, Kazhdan–Lusztig polynomials, and so on.
+
+This appendix is not a tutorial, but rather a quick introduction to a few of the problems Sage can solve. For a systematic tutorial, you should go through the Lie Methods and Related Combinatorics thematic tutorial available at:
+
+http://www.sagemath.org/doc/thematic\_tutorials/lie.html
+
+Other Sage tutorials may be found at http://www.sagemath.org/help.html. You should learn Sage's systems of on-line documentation, tab completion, and so forth.
+
+You should try to run the most recent version of Sage you can because there are continual improvements. Important speedups were added to the Lie group code in both versions 5.4 and 5.5. For simple tasks Sage can be treated as a command-line calculator (or you can use a notebook interface) but for more complicated tasks you can write programs using Python. You can contribute to Sage development: if you want a feature and it doesn't exist, you can make it yourself, and if it is something others might want, eventually get it into the distributed version.
+
+For computations with representations it is convenient to work in a WeylCharacterRing. There are two notations for these. In the default notation, a representation is represented by its highest weight vector, as an element of its ambient space in the notation of the appendices in Bourbaki $[23]$. Let us give a brief example of a dialog using the standard notation.
+
+% Source PDF p. 512
+
+\begingroup\small\singlespacing\begin{verbatim}
+sage: B3=WeylCharacterRing("B3"); B3
+The Weyl Character Ring of Type ['B', 3] with Integer Ring coefficients
+sage: B3.fundamental_weights()
+Finite family {1: (1,0,0), 2: (1,1,0), 3: (1/2,1/2,1/2)}
+sage: [B3(f) for f in B3.fundamental_weights()]
+[B3(1,0,0), B3(1,1,0), B3(1/2,1/2,1/2)]
+sage: [B3(f).degree() for f in B3.fundamental_weights()]
+[7, 21, 8]
+sage: B3(1,1,0).symmetric_power(3)
+B3(1,0,0) + 2*B3(1,1,0) + B3(2,1,1) + B3(2,2,1) + B3(3,1,0) + B3(3,3,0)
+sage: [f1,f2,f3]=B3.fundamental_weights()
+sage: B3(f3)
+B3(1/2,1/2,1/2)
+sage: B3(f3)^3
+4*B3(1/2,1/2,1/2) + 3*B3(3/2,1/2,1/2) + 2*B3(3/2,3/2,1/2) + B3(3/2,3/2,3/2)
+\end{verbatim}
+\endgroup
+
+This illustrates different ways of interacting with Sage as a command-line interpreter. I prefer to run Sage from within an Emacs buffer; others prefer the notebook. For complicated tasks, such as loading some Python code, you may write your commands in a file and load or attach it. Whatever your method of interacting with the program, you can have a dialog with this one. Sage provides a prompt (“sage:”) after which you type a command. Sage will sometimes produce some output, sometimes not; in any case, when it is done it will give you another prompt.
+
+The first line contains two commands, separated by a semicolon. The first command creates the WeylCharacterRing B3 but produces no output. The second command “B3” prints the name of the ring you have just created. Elements of the ring are virtual representations of the Lie group Spin (7) having Cartan type $B_{3}$. Addition corresponds to direct sum, multiplication to tensor product.
+
+The ring B3 is a Python class, and like every Python class it has methods and attributes which you can use to perform various tasks. If at the sage: prompt you type B3 then hit the tab key, you will get a list of Python methods and attributes that B3 has. For example, you will notice methods dynkin\_diagram and extended\_dynkin\_diagram. If you want more information about one of them, you may access the on-line documentation, with examples of how to use it, by typing B3.dynkin\_diagram?
+
+Turning to the next command, the Python class B3 has a method called fundamental\_weights. This returns a Python dictionary with elements that are the fundamental weights. The third command gives the irreducible representations with these highest weights, as a Python list. After that, we compute the degrees of these, the symmetric cube of a representation, the spin representation B3(1/2, 1/2, 1/2) and its square.
+
+% Source PDF p. 513
+
+We can alternatively create the WeylCharacterRing with an alternative syntax when you create it with the option style="coroots". This is most appropriate for semisimple Lie groups: for a semisimple Lie group, we recall that the fundamental dominant weights are defined to be the dual basis to the coroots. Assuming that the group is simply connected the fundamental dominant weights are weights, that is, characters of a maximal torus. For such a case, where G is semisimple and simply connected, every dominant weight may be uniquely expressed as a linear combination, with nonzero integer coefficients, of the fundamental dominant weights. This gives an alternative notation for the representations, as the following example shows:
+
+\begingroup\small\singlespacing\begin{verbatim}
+sage: B3=WeylCharacterRing("B3",style="coroots"); B3
+The Weyl Character Ring of Type ['B', 3] with Integer Ring coefficients
+sage: B3.fundamental_weights()
+Finite family {1: (1,0,0), 2: (1,1,0), 3: (1/2,1/2,1/2)}
+sage: [B3(f) for f in B3.fundamental_weights()]
+[B3(1,0,0), B3(0,1,0), B3(0,0,1)]
+sage: [B3(f).degree() for f in B3.fundamental_weights()]
+[7, 21, 8]
+sage: B3(0,1,0).symmetric_power(3)
+B3(1,0,0) + 2*B3(0,1,0) + B3(1,0,2) + B3(0,1,2) + B3(2,1,0) + B3(0,3,0)
+sage: [f1,f2,f3]=B3.fundamental_weights()
+sage: B3(f3)
+B3(0,0,1) sage:
+B3(f3)^3
+4*B3(0,0,1) + 3*B3(1,0,1) + 2*B3(0,1,1) + B3(0,0,3)
+\end{verbatim}
+\endgroup
+
+This is the same series of computations as before, just in a different notation.
+
+For Cartan Type $A_{r}$, if you use style="coroots", you are effectively working with the group $\mathrm{SL}(r+1,\mathbb{C})$. There is no way to represent the determinant in this notation. On the other hand, if you use the default style, the determinant is represented by $\mathsf{A2}(1,1,1)$ (in the case r=2) so if you want to do computations for $\mathrm{GL}(r+1,\mathbb{C})$, do not use coroot style.
+
+Sage knows many branching rules. For example, here is how to calculate the restriction of a representation from SL(4) to Sp(4).
+
+\begingroup\small\singlespacing\begin{verbatim}
+sage: A3=WeylCharacterRing("A3",style="coroots")
+sage: C2=WeylCharacterRing("C2",style="coroots")
+sage: r=A3(6,4,1)
+sage: r.degree()
+6860
+sage: r.branch(C2,rule="symmetric")
+C2(5,1) + C2(7,0) + C2(5,2) + C2(7,1) + C2(5,3)
++ C2(7,2) + C2(5,4) + C2(7,3) + C2(5,5) + C2(7,4)
+\end{verbatim}
+\endgroup
+
+% Source PDF p. 514
+
+To get documentation about Sage's branching rules, either see the thematic tutorial or enter the command:
+
+\begingroup\small\singlespacing\begin{verbatim}
+sage: get_branching_rule?
+\end{verbatim}
+\endgroup
+
+As another example, let us compute
+
+\[
+\int_ {\mathrm{SU} (2)} | \mathrm{tr} (g) | ^ {2 0} \mathrm{d} g.
+\]
+
+There are different ways of doing this computation. An efficient way is just to compute decompose the tenth power of the standard character into irreducibles: if $\operatorname{tr}(g)^{10} = \sum a_{\lambda}\chi_{\lambda}$ then its modulus squared is $\sum a_{\lambda}^{2}$.
+
+\begingroup\small\singlespacing\begin{verbatim}
+sage: A1=WeylCharacterRing("A1")
+sage: A1(1)
+A1(0,0)
+sage: A1([1])
+A1(1,0)
+sage: A1([1])^10
+42*A1(5,5) + 90*A1(6,4) + 75*A1(7,3) + 35*A1(8,2) + 9*A1(9,1)
++ A1(10,0)
+sage: (A1([1])^10).monomial_coefficients()
+{(8, 2): 35, (10, 0): 1, (9, 1): 9, (5, 5): 42,
+(7, 3): 75, (6, 4): 90}
+sage: sum(v^2 for v in (A1([1])^10).monomial_coefficients().values())
+16796
+\end{verbatim}
+\endgroup
+
+Alternatively, $|\mathrm{tr}(g)|^{20}$ is itself a character. We can compute this character, then apply the method monomial\_coefficients. This gives a dictionary with entries that are these coefficients. We can extract the value of 0, which we implement as A1.space().zero().
+
+\begingroup\small\singlespacing\begin{verbatim}
+sage: z = A1.space().zero(); z
+(0, 0)
+sage: ((A1([1])^10*A1([0,-1])^10)).monomial_coefficients()[z]
+16796
+\end{verbatim}
+\endgroup
+
+Let us check that the moments of the trace are Catalan numbers:
+
+\begingroup\small\singlespacing\begin{verbatim}
+sage: [sum(v^2 for v in
+(A1([1])^k).monomial_coefficients().values()) for k in [0..10]]
+[1, 1, 2, 5, 14, 42, 132, 429, 1430, 4862, 16796]
+sage: [catalan_number(k) for k in [0..10]]
+[1, 1, 2, 5, 14, 42, 132, 429, 1430, 4862, 16796]
+\end{verbatim}
+\endgroup
+
+You may also use the method weight\_multiplicities of a Weyl character to get a dictionary of weight multiplicities indexed by weight.
+
+\begingroup\small\singlespacing\begin{verbatim}
+sage: A2=WeylCharacterRing("A2")
+sage: d=A2(6,2,0).weight_multiplicities(); d
+{(0, 6, 2): 1, (5, 0, 3): 1, (3, 5, 0): 1, ...
+\end{verbatim}
+\endgroup
+
+% Source PDF p. 515
+
+(Output suppressed.) Here is how to extract a single multiplicity. The space method of the WeylCharacterRing returns the ambient vector space of the weight lattice, and we may use this to generate a key.
+
+\begingroup\small\singlespacing\begin{verbatim}
+sage: L=A2.space(); L
+Ambient space of the Root system of type ['A', 2]
+sage: k=L((3,3,2)); k
+(3, 3, 2)
+sage: type(k)
+<class 'sage.combinat.root_system.ambient_space.
+AmbientSpace_with_category.element_class'>
+sage: d[k]
+3
+\end{verbatim}
+\endgroup
+
+In addition to the Lie group code in Sage, the symmetric function code in Sage will be useful to readers of this book. You may convert between different bases of the ring of symmetric functions (such as the Schur basis s and the power sum basis p) and calculate important symmetric functions such as the Hall–Littlewood symmetric functions. Moreover, Sage knows about the Hopf algebra structure on the ring of symmetric functions. For example:
+
+\begingroup\small\singlespacing\begin{verbatim}
+sage: Sym = SymmetricFunctions(QQ)
+sage: s = Sym.schur()
+sage: s[2]^2
+s[2, 2] + s[3, 1] + s[4]
+sage: (s[2]^2).coproduct()
+s[] # s[2,2] + s[] # s[3,1] + s[] # s[4] + 2*s[1] # s[2,1] + 2*s[1] # s[3] +
+s[1, 1] # s[1, 1] + s[1, 1] # s[2] + s[2] # s[1, 1] + 3*s[2] # s[2] + 2*s[2,
+1] # s[1] + s[2, 2] # s[] + 2*s[3] # s[1] + s[3, 1] # s[] + s[4] # s[]
+sage: def f(a,b): return a*b.antipode()
+sage: (s[2]^2).coproduct().apply_multilinear_morphism(f)
+\end{verbatim}
+\endgroup
+
+We've computed (in the notation introduced in the exercises to Chapter 35) $m \circ (1 \otimes S) \circ \Delta$ applied to $\mathbf{s}_{(2)}^2$. This computation may of course also be done using the defining property of the antipode.
+
+You can get a command line tutorial for the symmetric function code with:
+
+sage: SymmetricFunctions?

@@ -1,0 +1,35 @@
+% Source PDF p. 477
+
+\subsection*{9.1.7 Discussion}
+
+The above algorithm works already quite well both in theory and in practice. Pomerance and Odlyzko have shown that the running time of the Jacobi sum algorithm is
+
+\[
+\fitformula{O ((\ln N) ^ {C \ln \ln \ln N})}
+\]
+
+for some constant C. Hence this is almost (but not quite) a polynomial time algorithm. Many improvements are however still possible.
+
+For example, it is not difficult to combine the Jacobi sum test with the information gained from the Pocklington N-1 and $N+1$ tests (Proposition
+
+% Source PDF p. 478
+
+8.3.1). One can go even further and combine the test with the so-called Galois theory test. This has been done by Bosma and van der Hulst (see [Bos-Hul]).
+
+Note also that the part of the algorithm which is the most time-critical is the computation of $s_{2} \leftarrow s_{i}^{\lfloor N/p^{k}\rfloor}$. To do this, we of course use the fastest powering algorithms possible, in practice the $2^{k}$-left to right Algorithm 1.2.4. But we must also do multiplications in the rings $Z[\zeta_{p^{k}}]$ which is of dimension $n = \phi(p^{k}) = (p - 1)p^{k-1}$ over Z. A priori such a multiplication would require $n^{2}$ multiplications in Z. Using the same tricks as explained in Section 3.1.2, it is possible to substantially decrease the number of necessary multiplications. Furthermore, special squaring routines must also be written. All this is explained in complete detail in [Coh-Len2] and [Coh-Len3].
+
+Another important improvement uses an algorithm due to H. W. Lenstra (see [Len2]) for finding in polynomial time factors of N which are in a given residue class modulo s when $s > n^{1/3}$. This can be applied here, and allows us to replace the condition $e^{2}(t) > B$ of the precomputations by $e^{3}(t) > B$. This gives a substantial saving in time since one can choose a much smaller value of t. We give the algorithm here, and refer to [Len2] for its proof.
+
+\par\medskip\noindent\textbf{Algorithm 9.1.29} (Divisors in Residue Classes). Let r, s, N be integers such that $0 \leq r < s < N$, $(r, s) = 1$ and $s > \sqrt[3]{N}$. This algorithm determines all the divisors d of N such that $d \equiv r \pmod{s}$.
+
+\par\noindent\textbf{1. [Initialization]} Using Euclid's extended Algorithm 1.3.6 compute $u$ and $v$ such that $ur + vs = 1$. Set $r' \leftarrow uN \mod s$ (hence $0 \leq r' < s$), $a_0 \leftarrow s$, $b_0 \leftarrow 0$, $c_0 \leftarrow 0$, $a_1 \leftarrow ur' \mod s$, $b_1 \leftarrow 1$, $c_1 \leftarrow u(N - rr') / s \mod s$ and $j \leftarrow 1$. Finally, if $a_1 = 0$ set $a_1 = s$ (so $0 < a_1 \leq s$).
+
+\par\noindent\textbf{2. [Compute c]} If j is even let $c \leftarrow c_{j}$. Otherwise, let $c \leftarrow c_{j} + s \lfloor (N + s^{2}(a_{j}b_{j} - c_{j})) / s^{3} \rfloor$ and if $c < 2a_{j}b_{j}$ go to step 6.
+
+\par\noindent\textbf{3. [Solve quadratic equation]} If $(cs + a_{j}r + b_{j}r')^{2} - 4a_{j}b_{j}N$ is not the square of an integer, go to step 5. Otherwise, let $t_{1}$ and $t_{2}$ be the two (integral) solutions of the quadratic equation $T^{2} - (cs + a_{j}r + b_{j}r')T + a_{j}b_{j}N = 0$.
+
+\par\noindent\textbf{4. [Divisor found?]} If $a_j \mid t_1, b_j \mid t_2, t_1 / a_j \equiv r \pmod{s}$ and $t_2 / b_j \equiv r' \pmod{s}$, then output $t_1 / a_j$ as a divisor of $N$ congruent to $r$ modulo $s$.
+
+\par\noindent\textbf{5. [Other value of c]} If j is even and c > 0, set $c \leftarrow c - s$ and go to step 3.
+
+6. [Next $j$ ] If $a_{j} = 0$, terminate the algorithm. Otherwise, set $j \leftarrow j + 1$, and $q_{j} \leftarrow \lfloor a_{j-2} / a_{j-1} \rfloor$ if $j$ is even, $q_{j} \leftarrow \lfloor (a_{j-2} - 1) / a_{j-1} \rfloor$ if $j$ is odd. Finally, set $a_{j} \leftarrow a_{j-2} - q_{j} a_{j-1}$, $b_{j} \leftarrow b_{j-2} - q_{j} b_{j-1}$, $c_{j} \leftarrow c_{j-2} - q_{j} c_{j-1}$ and go to step 2.

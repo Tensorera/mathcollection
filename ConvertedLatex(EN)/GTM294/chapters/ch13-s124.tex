@@ -1,0 +1,51 @@
+% Source PDF p. 418
+
+We start with the case $\Omega = (0,1)$, and consider the initial-boundary value problem (9.75) with $T = 1$ and $f \equiv 0$. If $u_0$ is at least piecewise continuous and $u_1$ integrable, then we can use the solution formula of d'Alembert, see (3.7), to obtain the exact solution and thus compute the (exact) error in the numerical approximation.
+
+% Source PDF p. 419
+
+Stability analysis. We first investigate the CFL condition (9.93) for the leapfrog method. To this end we choose $u_{0}(x):=\sin(2\pi x)$, $u_{1}\equiv0$ and $\Delta t=h$. We make two choices for the wave speed c in (9.75): in the first case, c=0.5, the CFL condition is satisfied, in the other case, c=1, it is not. The results are depicted in Figure 9.22. The convergence of first and second order, respectively, when the CFL condition is satisfied, is clearly recognizable (left). On the right-hand side we see that Crank–Nicolson and implicit Euler are stable, whereas the leapfrog method diverges for coarse step sizes. We obtain similar results in the case $u_{0}\equiv0$ and $u_{1}(x):=\sin(2\pi x)$.
+
+\par\noindent\begin{adjustbox}{max width=.94\linewidth,max height=.58\textheight,center}\includegraphics{images/cd9b520b2b847aebf6de79dcda0297ff6a0051771f3b889dc6ad543aba85323d.jpg}\end{adjustbox}\par\nopagebreak
+
+\par\noindent\begin{adjustbox}{max width=.94\linewidth,max height=.58\textheight,center}\includegraphics{images/030c214f1cc067d53207bde55c8447a2b4f7ce924d319b7bb7e7344b6d29f4ed.jpg}\end{adjustbox}\par\nopagebreak
+
+{\small\noindent Fig. 9.22 Rate of convergence for FEM for the wave equation in one space dimension; comparison of the leapfrog, Crank–Nicolson and implicit Euler methods. Left: c = 0.5, the CFL condition is satisfied (the curves for Crank–Nicolson and leapfrog almost coincide), right: c = 1, the CFL condition is violated.\par}
+
+Regularity assumptions. In the case of one space dimension and homogeneous right-hand side, the smoothness of the solution depends exclusively on the initial displacement $u_{0}$ and velocity $u_{1}$. We will consider various cases, listed in Table 9.1. The cases 1 and 2 are exactly the ones which we considered in detail above.
+
+The results of the convergence analysis are depicted in Table 9.2. We first observe that the implicit Euler method is at least quantitatively influenced by the CFL condition; the convergence rate drops to 0.8. In order to make clearer the effects of regularity in question, the table is ordered in such a way that the convergence rates for leapfrog and Crank–Nicolson are in descending order – interestingly this order is equal in the two cases. We see that discontinuous and non-continuously differentiable initial displacements have the largest negative influence on the convergence rates. The methods of second order (Crank–Nicolson and leapfrog) actually converge more slowly than the first order method (Euler). The behavior in the case of discontinuous initial velocity is comparable to that in the case of non-continuously differentiable initial displacements: we only see convergence of first order.
+
+% Source PDF p. 420
+
+\par\begingroup\singlespacing\small\noindent\begin{adjustbox}{max width=\linewidth,center}\begin{tabular}{llll}\toprule
+Case &  & $u_0$ & $u_1$ \\
+1 & smooth, CFL & $\sin(2\pi x) \in C^\infty(\Omega)$ & $\equiv 0 \in C^\infty(\Omega)$ \\
+2 & smooth, no CFL & $\sin(2\pi x) \in C^\infty(\Omega)$ & $\equiv 0 \in C^\infty(\Omega)$ \\
+3 & $u_0 \in C^0(\Omega) \setminus C^1(\Omega)$ & $\begin{cases} x, & x < 0.5, \\ 1 - x, & \text{otherwise.} \end{cases}$ & $\equiv 0$ \\
+4 & $u_0 \notin C^0(\Omega)$ & $\begin{cases} 1, & x \in [0.4, 0.6], \\ 0, & \text{otherwise.} \end{cases}$ & $\equiv 0$ \\
+5 & $u_1 \in C^0(\Omega) \setminus C^1(\Omega)$ & $\equiv 0$ & $\begin{cases} x, & x < 0.5, \\ 1 - x, & \text{otherwise.} \end{cases}$ \\
+6 & $u_1 \notin C^0(\Omega)$ & $\equiv 0$ & $\begin{cases} 1, & x \in [0.4, 0.6], \\ 0, & \text{otherwise.} \end{cases}$ \\\bottomrule\end{tabular}\end{adjustbox}\par\endgroup
+
+{\small\noindent Table 9.1 Test cases for finite elements for the 1D wave equation.\par}
+
+\par\begingroup\singlespacing\small\noindent\begin{adjustbox}{max width=\linewidth,center}\begin{tabular}{lllll}\toprule
+Case/Conv. Rate &  & Leapfrog & Crank-Nicolson & Implicit Euler \\
+1 & Smooth, CFL & 2.05 & 2.07 & 0.95 \\
+2 & Smooth, no CFL & — & 2.07 & 0.80 \\
+5 & $u_1 \in C^0 \setminus C^1$ & 1.76 & 1.80 & 0.95 \\
+6 & $u_1 \notin C^0$ & 1.06 & 1.05 & 0.83 \\
+3 & $u_0 \in C^0 \setminus C^1$ & 1.02 & 0.99 & 0.99 \\
+4 & $u_0 \notin C^0$ & 0.38 & 0.33 & 0.72 \\\bottomrule\end{tabular}\end{adjustbox}\par\endgroup
+
+{\small\noindent Table 9.2 Convergence rates of the various time discretization methods for finite elements for the 1D wave equation (sorted by convergence rate of leapfrog and Crank–Nicolson).\par}
+
+We wish to study the case of a discontinuous initial displacement (case 4) more closely, cf. Figure 9.23. On the left-hand side we see the initial displacement and its numerical approximation (which is the same for all methods). We can already see oscillations, which arise through the finite difference approximation of the discontinuous function $u_{0}$. In the case of the leapfrog method, even for moderate step sizes these oscillations build up so much that after just a few timesteps the approximation falls outside the machine accuracy. For this reason the leapfrog approximation can no longer be recognized on the right-hand side. There, the exact solution and the approximate solutions are depicted at time t = 0.75. What we can recognize is the differing behavior of the other two methods: the Crank–Nicolson method produces oscillations (which do not build up as much as with the leapfrog method, due to the stability of the former), whereas the implicit Euler method “blurs” the solution, that is, produces a very smooth (and poor) approximation of the discontinuous solution. The (poor) convergence behavior is depicted in Figure 9.24.
+
+% Source PDF p. 421
+
+\par\noindent\begin{adjustbox}{max width=.94\linewidth,max height=.58\textheight,center}\includegraphics{images/c78be701e6973fb826e4b2660cc39a7761f42e3c531dc7dd8bdff1671c33b86e.jpg}\end{adjustbox}\par\nopagebreak
+
+\par\noindent\begin{adjustbox}{max width=.94\linewidth,max height=.58\textheight,center}\includegraphics{images/effa369f941fcfa0635d7b8c97562f4568fdbc470fcabc1389abb0ce76753032.jpg}\end{adjustbox}\par\nopagebreak
+
+{\small\noindent Fig. 9.23 Evolution of the analytic solution and numerical approximations of the 1D wave equation in time, case 4 ( $h = \frac{1}{140}$, $\Delta t = \frac{1}{500}$, T = 0.75). Left: initial time t = 0; right: time t = 0.75.\par}

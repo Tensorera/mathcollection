@@ -1,0 +1,86 @@
+% Source PDF p. 47
+
+\begin{exercise}
+\textbf{(3.5.1)} Prove that if S is an infinite recursive subset of N, then there exists a strictly increasing (and therefore one-one) total computable function f from N onto S. Prove also that
+
+\[
+\begin{array}{r c l l}
+\varphi (n) & = & f^{- 1} (n) & \text{if }n\in S, \\
+& = & \text{undefined} & \text{if }n\notin S
+\end{array}
+\]
+
+defines a computable partial function $\varphi : \mathbf{N} \to \mathbf{N}$.
+\end{exercise}
+
+\begin{exercise}
+\textbf{(3.5.2)} Prove that a recursive subset of N is recursively enumerable.
+\end{exercise}
+
+\begin{exercise}
+\textbf{(3.5.3)} Prove that a subset S of N is recursively enumerable if and only if there exists a computable partial function $\varphi : \mathbf{N} \to S$ whose domain is a recursive subset of N and whose range is S.
+\end{exercise}
+
+Proposition (3.2) and Theorem (3.3) enable us to shed more light on the distinction between recursive and recursively enumerable sets: for they show that a subset S of N is recursively enumerable if and only if the partial function $\varphi : \mathbf{N} \to  \mathbf{N}$ defined by
+
+\[
+\begin{array}{r c l l}
+\varphi (n) & = & 1 & \text{ if } n \in S, \\
+& = & \text{undefined} & \text{ if } n \notin S
+\end{array}
+\]
+
+is computable. On the other hand, S is recursive if and only if we can replace undefined by 0 in the definition of $\varphi$ and still obtain a computable (now total) function on N. There remains, however, the possibility that this distinction is illusory and that every recursively enumerable set is recursive. We shall see in the next chapter that this is not the case; meanwhile, we turn our attention to the encoding of Turing machines as natural numbers.
+
+A binary Turing machine is said to be normalised if there exists a natural number N such that the Turing machine has states $0, 1, 2, \ldots, N$, with initial state 0 and halt state N. Note that, in contrast to our usual practice of identifying natural numbers with their unary representations, we describe a state of a normalised binary Turing machine by its minimal decimal representation—that is, the decimal representation with the fewest digits. We denote by N the set of all normalised binary Turing machines.
+
+% Source PDF p. 48
+
+We now describe an algorithmic encoding procedure which will enable us to identify N with a recursive subset of N. To begin with, we set up an encoding of the decimal digits and the symbols B, $\bot$ (“undefined”), L (left move), R (right move), $\Lambda$ (no move), and / (auxiliary separator), as follows:
+
+\[
+\begin{array}{c c}
+\hline \sigma & \operatorname{code} (\sigma) \\
+\hline 0 & 10000 \\
+1 & 10001 \\
+2 & 10010 \\
+3 & 10011 \\
+4 & 10100 \\
+5 & 10101 \\
+6 & 10110 \\
+7 & 10111 \\
+8 & 11000 \\
+9 & 11001 \\
+\mathbf{B} & 11010 \\
+\bot & 11011 \\
+L & 11100 \\
+R & 11101 \\
+\Lambda & 11110 \\
+/ & 11111 \\
+\hline
+\end{array}
+\]
+
+If $m_k \ldots m_1m_0$ is the minimal decimal form of a natural number $m$, we define
+
+\[
+\operatorname{code} (m) \equiv \operatorname{code} \left(m_{k}\right) \dots \operatorname{code} \left(m_{1}\right) \cdot \operatorname{code} \left(m_{0}\right).
+\]
+
+For each triple $t \equiv (q, y, D)$ with $q \in \mathbf{N}$, $y \in \{0, 1, \mathbf{B}\}$, and $D \in \{L, R, \Lambda\}$, we define
+
+\[
+\operatorname{code} (t) \equiv \operatorname{code} (q) \cdot \operatorname{code} (/) \cdot \operatorname{code} (y) \cdot \operatorname{code} (/) \cdot \operatorname{code} (D).
+\]
+
+Now consider any normalised binary Turing machine
+
+\[
+\mathcal{M} \equiv (\mathcal{Q}, \delta , q_{0}, q_{F}),
+\]
+
+where, for some natural number $N$, $\mathcal{Q} = \{0,1,2,\dots,N\}$, $q_0 = 0$, and $q_F = N$. $\mathcal{M}$ is completely specified by the integer $N$ and the values $\delta(i,j)$ ($0 \leq i \leq N - 1$) of the transition function
+
+\[
+\delta : \{0, 1, \dots , N \} \times \{0, 1, \mathbf{B} \} \rightarrow \{0, 1, \dots , N \} \times \{0, 1, \mathbf{B} \} \times \{L, R, \Lambda \}.\tag{3.1}
+\]

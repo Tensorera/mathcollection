@@ -1,0 +1,37 @@
+% Source PDF p. 325
+
+\subsection*{6.1.4 Detailed Description of the Round 2 Algorithm}
+
+Using what we have explained, we can now give in complete detail the round 2 algorithm.
+
+\par\medskip\noindent\textbf{Algorithm 6.1.8} (Zassenhaus's Round 2). Let $K = \mathbb{Q}(\theta)$ be a number field given by an algebraic integer $\theta$ as root of its minimal monic polynomial $T$ of degree $n$. This algorithm computes an integral basis $\omega_1 = 1, \omega_2, \ldots, \omega_n$ of the maximal order $\mathbb{Z}_K$ (as polynomials in $\theta$) and the discriminant of the field. All the computations in $K$ are implicitly assumed to be done using the standard representation of numbers as polynomials in $\theta$.
+
+\par\noindent\textbf{1. [Factor discriminant of polynomial]} Using Algorithm 3.3.7, compute $D \leftarrow \operatorname{disc}(T)$. Then using a factoring algorithm (see Chapters 8 to 10) factor $D$ in the form $D = D_0F^2$ where $D_0$ is either equal to 1 or to a fundamental discriminant.
+
+\par\noindent\textbf{2. [Initialize]} For $i = 1, \ldots, n$ set $\omega_{i} \leftarrow \theta^{i-1}$.
+
+\par\noindent\textbf{3. [Loop on factors of F]} If F = 1, output the integral basis $\omega_{i}$ (which will be in HNF with respect to $\theta$), compute the product G of the diagonal elements of the matrix of the $\omega_{i}$, set $d \leftarrow D/G^{2}$, output the field discriminant d and terminate the algorithm. Otherwise, let p be the smallest prime factor of F.
+
+4. [Factor modulo $p$ ] Using the mod $p$ factoring algorithms of Section 3.4, factor $T$ modulo $p$ as $\overline{T} = \prod \overline{t_i}^{e_i}$ where the $\overline{t_i}$ are distinct irreducible polynomials in $\mathbb{F}_p[X]$ and $e_i > 0$ for all $i$. Set $\overline{g} \leftarrow \prod \overline{t_i}, \overline{h} \leftarrow \overline{T}/\overline{g}, f \leftarrow (gh - T)/p, \overline{Z} \leftarrow (\overline{f}, \overline{g}, \overline{h}), \overline{U} \leftarrow \overline{T}/\overline{Z}$ and $m \leftarrow \deg(Z)$.
+
+\par\noindent\textbf{5. [Apply Dedekind]} If $m = 0$, then $\mathcal{O}$ is $p$-maximal so while $p \mid F$ set $F \leftarrow F / p$, then go to step 3. Otherwise, for $1 \leq i \leq m$, let $v_i$ be the column vector of the components of $\omega_i U(\theta)$ on the standard basis $1, \theta, \ldots, \theta^{n-1}$ and set $v_{m+j} = p\omega_j$ for $1 \leq j \leq n$.
+
+Apply the Hermite reduction Algorithm 2.4.8 to the $n \times (n + m)$ matrix whose column vectors are the $v_{i}$. (Note that the determinant of the final matrix is known to divide D.) If H is the $n \times n$ HNF reduced matrix which we obtain, set for $1 \leq i \leq n$, $\omega_{i} \leftarrow H_{i}/p$ where $H_{i}$ is the i-th column of H.
+
+6. [Is the new order $p$-maximal?] If $p^{m+1} \nmid F$, then the new order is $p$-maximal so while $p \mid F$ set $F \leftarrow F/p$, then go to step 3.
+
+\par\noindent\textbf{7. [Compute radical]} Set $q \leftarrow p$, and while $q < n$ set $q \leftarrow qp$. Then compute the $n \times n$ matrix $A = (a_{i,j})$ over $\mathbb{F}_p$ such that $\omega_j^q \equiv \sum_{1 \leq i \leq n} a_{i,j} \omega_i$. Note that the matrix of the $\omega_i$ will stay triangular, so the $a_{i,j}$ are easy to compute.
+
+Finally, using Algorithm 2.3.1, compute a basis $\overline{\beta_1},\ldots ,\overline{\beta_l}$ of the kernel of the matrix $A$ over $\mathbb{F}_p$ (this will be a basis of $I_{p} / p\mathcal{O}$).
+
+8. [Compute new basis mod $p$ ] Using the known basis $\overline{\omega_1}, \ldots, \overline{\omega_n}$ of $\mathcal{O}/p\mathcal{O}$, supplement the linearly independent vectors $\overline{\beta_1}, \ldots, \overline{\beta_l}$ to a basis $\overline{\beta_1}, \ldots, \overline{\beta_n}$ of $\mathcal{O}/p\mathcal{O}$ using Algorithm 2.3.6.
+
+\par\noindent\textbf{9. [Compute big matrix]} Set $\alpha_{i} \leftarrow \beta_{i}$ for $1 \leq i \leq l$, $\alpha_{i} \leftarrow p\beta_{i}$ for $l < i \leq n$, where $\beta_{i}$ is a lift to $\mathcal{O}$ of $\overline{\beta_{i}}$. Compute coefficients $c_{i,j,k} \in \mathbb{F}_{p}$ such that $\omega_{k}\alpha_{j} \equiv \sum_{1 \leq i \leq n} c_{i,j,k}\alpha_{i} \pmod{p}$. Let $C$ be the $n^2 \times n$ matrix over $\mathbb{F}_p$ such that $C_{(i,j),k} = c_{i,j,k}$.
+
+% Source PDF p. 326
+
+\par\noindent\textbf{10. [Compute new order]} Using Algorithm 2.3.1, compute a basis $\gamma_1, \ldots, \gamma_m$ for the kernel of $C$ (these are vectors in $\mathbb{F}_p^n$, and $m$ can be as large as $n^2$). For $1 \leq i \leq m$ let $v_i$ be a lift of $\gamma_i$ to $\mathbb{Z}^n$, and set $v_{m+j} = p\omega_j$ for $1 \leq j \leq n$. Apply the Hermite reduction Algorithm 2.4.8 to the $n \times (n+m)$ matrix whose column vectors are the $v_i$. (Note again that the determinant of the final matrix is known to divide $D$.) If $H$ is the $n \times n$ HNF reduced matrix which we obtain, set for $1 \leq i \leq n$, $\omega_i' \leftarrow H_i/p$ where $H_i$ is the $i$-th column of $H$.
+
+11. [Finished with $p$?] If there exists an $i$ such that $\omega_i' \neq \omega_i$, then for every $i$ such that $1 \leq i \leq n$ set $\omega_i \leftarrow \omega_i'$ and go to step 7. Otherwise, $\mathcal{O}$ is $p$-maximal, so while $p \mid F$ set $F \leftarrow F / p$, and go to step 3.
+
+This finishes our description of the round 2 algorithm. This algorithm seems complicated at first. Although it has been superseded by the round 4 algorithm, it is much simpler to implement and it performs very well. The major bottleneck is perhaps not where the reader expects it to be, i.e. in the handling of large matrices. It is, in fact, in the very first step which consists in factoring $\operatorname{disc}(T)$ in the form $D_{0}F^{2}$. Indeed, as we will see in Chapter 10, factoring an 80 digit number takes a considerable amount of time, and factoring a 50 digit one is already not that easy. One can refine the methods given above to the case where one does not suppose p to be necessarily prime (see [Buc-Len]), but unfortunately this does not avoid finding the largest square dividing $\operatorname{disc}(T)$, which is apparently almost as difficult as factoring it completely.

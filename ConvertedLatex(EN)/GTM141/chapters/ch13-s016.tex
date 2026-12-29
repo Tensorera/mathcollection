@@ -1,0 +1,69 @@
+% Source PDF p. 475
+
+\begingroup\small\singlespacing\parindent=0pt\relax
+\textbf{Specification:}  $G \leftarrow \text{D-GRÖBNER}(F)$\par
+Construction of a D-Gröbner basis G for  $\text{Id}(F)$\par
+\textbf{Given:} F = a finite subset of  $R[\underline{X}]$\par
+\textbf{Find:} G = a finite subset of  $R[\underline{X}]$  such that G is a D-Gröbner basis in  $R[\underline{X}]$  with  $F \subseteq G$  and  $\text{Id}(G) = \text{Id}(F)$\par
+\textbf{begin}\par
+$G \leftarrow F$\par
+$B \leftarrow \{\{f_1, f_2\} \mid f_1, f_2 \in G, f_1 \neq f_2\}$\par
+$D \leftarrow \emptyset$\par
+$C \leftarrow B$\par
+\textbf{while}  $B \neq \emptyset$  do\par
+\textbf{while}  $C \neq \emptyset$  do\par
+select  $\{f_1, f_2\}$  from C\par
+$C \leftarrow C \setminus \{\{f_1, f_2\}\}$\par
+\textbf{if} there does not exist  $g \in G$  with  $\text{HT}(g) | \text{lcm}(\text{HT}(f_1), \text{HT}(f_2))$,  $\text{HC}(g) | \text{HC}(f_1)$, and  $\text{HC}(g) | \text{HC}(f_2)$  then\par
+$h \leftarrow \text{gpol}(f_1, f_2)$\par
+$h_0 \leftarrow \text{some D-normal form of } h \text{ modulo } G$\par
+$D \leftarrow D \cup \{\{g, h_0\} | g \in G\}$\par
+$G \leftarrow G \cup \{h_0\}$\par
+\textbf{end}\par
+\textbf{end}\par
+select  $\{f_1, f_2\}$  from B\par
+$B \leftarrow B \setminus \{\{f_1, f_2\}\}$\par
+$h \leftarrow \text{spol}(f_1, f_2)$\par
+$h_0 \leftarrow \text{some D-normal form of } h \text{ modulo } G$\par
+\textbf{if}  $h_0 \neq 0$  then\par
+$D \leftarrow D \cup \{\{g, h_0\} | g \in G\}$\par
+$G \leftarrow G \cup \{h_0\}$\par
+\textbf{end}\par
+$B \leftarrow B \cup D; C \leftarrow D; D \leftarrow \emptyset$\par
+\textbf{end}\par
+\textbf{end} D-GRÖBNER\par
+\endgroup
+
+\noindent\textit{Proof} Correctness: The following is an invariant of the outer while-loop: $\text{spol}(f_1, f_2) \xrightarrow[G]{*} 0$ for all $f_1, f_2 \in G$ with $\{f_1, f_2\} \notin B$. For the inner while-loop, an invariant is given by: for all $f_1, f_2 \in G$ with $\{f_1, f_2\} \notin C \cup D$, $\text{gpol}(f_1, f_2)$ is top-D-reducible modulo G. Upon termination, we have $B = C = D = \emptyset$. Correctness thus follows from the corollary to Theorem 10.11.
+
+\noindent\textit{Termination:} We first note that at the end of each run through the outer while-loop, the new pairs that have just been added to B are all in the set C, and all G-polynomials of pairs of elements of C are being treated during the next run. Now assume that the algorithm does not terminate. Let $\{h_n\}_{n\in \mathbb{N}}$ be the non-zero D-reduced G- and S-polynomials in the order that they are being added to $G$. For $n\in \mathbb{N}$, let $a_{n} = \mathrm{HC}(h_{n})$, $s_n = \mathrm{HT}(h_n)$, $m_{n} = a_{n}s_{n}$, and
+
+% Source PDF p. 476
+
+\[
+\fitformula{G _ {n} = F \cup \{h _ {i} \mid i <   n \}.}
+\]
+
+By the above remark, there is a function $\varphi : \mathbb{N} \longrightarrow \mathbb{N}$ such that for all $i, n \in \mathbb{N}$ with $i < n$, $\operatorname{gpol}(h_i, h_n)$ is top-D-reducible modulo $G_{\varphi(n)}$. Furthermore, $h_n$ is in D-normal form modulo $G_n$ for all $n \in \mathbb{N}$.
+
+By Dickson's lemma and Proposition 4.45, there exists a strictly ascending sequence $\{n_i\}_{i\in \mathbb{N}}$ of natural numbers such that
+
+\[
+\fitformula[4em]{s _ {n _ {i}} \mid s _ {n _ {j}} \quad \text { for   all } \quad i <   j \in \mathbb {N}.}\tag{*}
+\]
+
+It follows that $a_{n_i} \nmid a_{n_j}$ for all $i < j \in \mathbb{N}$. This will now lead to a contradiction due to the fact that we periodically treat all new G-polynomials. We will recursively define a sequence $\{k_i\}_{i \in \mathbb{N}}$ with the following properties.
+
+(i) For all $i \in \mathbb{N}$, there exists $j \in \mathbb{N}$ with $s_{k_i} \mid s_{n_j}$.
+
+(ii) $a_{k_j}$ properly divides $a_{k_i}$ for all $i < j \in \mathbb{N}$.
+
+The second property is a contradiction by Lemma 4.2. Set $k_{1} = n_{1}$. Now assume that $k_{1}, \ldots, k_{i}$ have been defined. Let $j \in \mathbb{N}$ such that $s_{k_i} \mid s_{n_j}$. By (*) above, we may assume that $k_{i} < n_{j}$ and thus $a_{k_i} \nmid a_{n_j}$. Now $\text{gpol}(h_{k_i}, h_{n_j})$ is top-D-reducible modulo $G_{\varphi(n_j)}$. This means that there exists $n < \varphi(n_j)$ such that
+
+\[
+\fitformula[4em]{m _ {n} \mid \mathrm{HM} \left(\operatorname{gpol} \left(h _ {k _ {i}}, h _ {n _ {j}}\right)\right) = \operatorname * {g c d} \left(a _ {k _ {i}}, a _ {n _ {j}}\right) \cdot s _ {n _ {j}}.}\tag{**}
+\]
+
+Set $k_{i+1} = n$. Then both (i) and (ii) follow immediately from (**): $s_n \mid s_{n_2}$, and $a_n \mid \gcd(a_{k_i}, a_{n_j})$ which is a proper divisor of $a_{k_i}$ since $a_{k_i} \nmid a_{n_j}$.
+
+It is clear from the definition of a D-Gröbner basis that we can now decide the equivalence problem for $\operatorname{Id}(F)$ whenever a finite subset $F$ of $R[\underline{X}]$ is given (cf. Theorem 5.55). Even for a D-Gröbner basis $G$, however, $\overrightarrow{G}$ will not in general be adequate for $\equiv_{\operatorname{Id}(F)}$ in the sense of Definition 4.78: take for $R[\underline{X}]$ any polynomial ring over $\mathbb{Z}$, and let $G = \{2\}$. Then $G$ is clearly a D-Gröbner basis. But if the constant coefficient of some polynomial in $R[\underline{X}]$ is odd, then D-reduction modulo $G$ cannot change it, and so we cannot have $1 \xleftarrow{*}_{G} 3$ although $1 \equiv_{(2)} 3$. Neither does $\overrightarrow{G}$ have unique normal forms in general: let $R[\underline{X}] = \mathbb{Z}[X]$ and $G = \{2X + 1\}$. Then $f = 2X^2 + 2X$ has the two normal forms $h_1 = X$ and $h_2 = -X - 1$.

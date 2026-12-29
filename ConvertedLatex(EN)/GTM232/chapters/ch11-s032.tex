@@ -1,0 +1,23 @@
+% Source PDF p. 261
+
+Given an integer n, it is easy enough to construct a flawless test that will certify the primality of n. If n is not prime, then it must have a prime factor no larger than $\sqrt{n}$, so a test for the primality of n is to see if n is divisible by any prime smaller than $\sqrt{n}$. This is completely impractical as soon as n is large. To see why, consider what is involved in applying the method to a relatively small number close to $10^{16}$.
+
+1. We need to know or find all the primes up to about $10^{8}$.
+
+2. Even if we have a list of all those primes, there are about $\frac{N}{\log N}$ primes up to N, so we would have to trial divide by about $5 \cdot 10^{6}$ numbers.
+
+This approach will never give complexity that is polynomial in n.
+
+In general, any approach that requires knowledge of all the primes up to a bound that is relatively large in relation to n in order to test the primality of n is doomed to be impractical for large values of n. This includes Eratosthenes for example, although this is useful for small values of n.
+
+Let us go back to Fermat's Little Theorem to construct a primality testing algorithm free of this basic weakness. Suppose $n$ is a large positive integer (with 80 digits, say). Consider the following algorithm.
+
+(1) Choose an integer $b$, $1 < b < n$.
+
+(2) Compute $\gcd(b, n)$ using the Euclidean Algorithm.
+
+(3) If $\gcd(b, n) > 1$, then we have found a nontrivial factor of $n$ so $n$ is not prime.
+
+(4) If $\gcd(b, n) = 1$, then compute $b^{n-1}$ modulo $n$ using the Repeated Squaring algorithm.
+
+(5) If $b^{n-1} \not\equiv 1$ modulo $n$, then $n$ is not prime because it does not satisfy Fermat's Little Theorem.

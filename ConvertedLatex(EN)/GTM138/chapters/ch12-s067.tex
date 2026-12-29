@@ -1,0 +1,45 @@
+% Source PDF p. 286
+
+\subsection*{5.7.2 Analysis of the Continued Fraction Algorithm}
+
+To do this, we must analyze the behavior of the continued fraction algorithm, and along the way we will prove the validity of Algorithm 5.7.1. We assume for the sake of simplicity that a > 0 (hence c < 0), although the same analysis holds in general.
+
+Call $p_{i}, q_{i}, A_{i}, u_{1,i}, u_{2,i}, v_{1,i}, v_{2,i}$ the quantities occurring in step i of the algorithm, where the initializations correspond to step 0, and set for $i \geq -1$, $a_{i} = u_{1,i+1}$, $b_{i} = v_{1,i+1}$. Then we can summarize the recursion implicit in the algorithm by the following formulas:
+
+For all $i \geq 0$, $u_{1,i} = a_{i-1}$, $u_{2,i} = a_i$, $v_{1,i} = b_{i-1}$, $v_{2,i} = b_i$. Furthermore:
+
+$p_{0}=b,\ q_{0}=2a,\ a_{-1}=-b,\ a_{0}=2a,\ b_{-1}=1,\ b_{0}=0$ (recall that a=1 in Algorithm 5.7.2), and for $i\geq0$:
+
+\[
+\fitformula{\begin{array}{c} A _ {i} = \lfloor (p _ {i} + d) / q _ {i} \rfloor , p _ {i + 1} = A _ {i} q _ {i} - p _ {i}, q _ {i + 1} = (D - p _ {i + 1} ^ {2}) / q _ {i}, a _ {i + 1} = \\ A _ {i} a _ {i} + a _ {i - 1}, b _ {i + 1} = A _ {i} b _ {i} + b _ {i - 1}. \end{array}}
+\]
+
+By the choice of $b$, we know that $q_0 \mid D - p_0^2$, and if by induction we assume that all the above quantities are integers and that $q_i \mid D - p_i^2$, one sees that $D - p_{i+1}^2 \equiv D - p_i^2 \equiv 0 \pmod{q_i}$, hence $q_{i+1}$ is an integer. In addition, we clearly have $q_{i+1} \mid D - p_{i+1}^2$ since the quotient is simply $q_i$, thus proving our claim by induction. We also have $q_{i+1} - q_{i-1} = (D - p_{i+1}^2)/q_i - (D - p_i^2)/q_i = (p_i - p_{i+1})(p_i + p_{i+1})/q_i$, hence we obtain the formula
+
+% Source PDF p. 287
+
+\[
+\fitformula{q _ {i + 1} = q _ {i - 1} - A _ {i} (p _ {i + 1} - p _ {i}),}
+\]
+
+which is in general computationally simpler than the formula used in the algorithms.
+
+That the algorithms above correspond to the continued fraction expansion of $(b+\sqrt{D})/(2a)$ (where in Algorithm 5.7.2 it is understood that we take a=1) is quite clear. Set $\zeta_{i}=(p_{i}+\sqrt{D})/q_{i}$. Then we have $\zeta_{0}=(b+\sqrt{D})/(2a)$, $A_{i}=\lfloor\zeta_{i}\rfloor$, and hence
+
+\[
+\fitformula{\frac {1}{\zeta_ {i} - \lfloor \zeta_ {i} \rfloor} = \frac {q _ {i}}{p _ {i} - A _ {i} q _ {i} + \sqrt {D}} = \frac {A _ {i} q _ {i} - p _ {i} + \sqrt {D}}{(D - (A _ {i} q _ {i} - p _ {i}) ^ {2}) / q _ {i}} = \zeta_ {i + 1},}
+\]
+
+thus giving the above formulas.
+
+This is of course nothing other than the translation of the formula giving $\psi_{FQ}(\rho^{-1}(f))$ in terms of $\psi_{FQ}(f)$.
+
+Note that in practice the computations on the pair $(p,q)$ should be done in the following way: use three extra variables r and $p_{1}, q_{1}$. Replace steps 1 and 2 of Algorithm 5.7.2 by
+
+1'. [Initialize] Set $d \leftarrow \lfloor \sqrt{D} \rfloor$. If $d \equiv D \pmod{2}$, set $b \leftarrow d$ otherwise set $b \leftarrow d - 1$. Then set $u_1 \leftarrow -b$, $u_2 \leftarrow 2$, $v_1 \leftarrow 1$, $v_2 \leftarrow 0$, $p \leftarrow b$ and $q \leftarrow 2$, $q_1 \leftarrow (D - p^2)/q$.
+
+2'. [Euclidean step] Let $p + d = qA + r$ with $0 \leq r < q$ be the Euclidean division of $p + d$ by $q$, and set $p_1 \leftarrow p, p \leftarrow d - r$. If $p_1 = p$ and $v_2 \neq 0$, then go to step 4, otherwise set $t \leftarrow Au_2 + u_1, u_1 \leftarrow u_2, u_2 \leftarrow t, t \leftarrow Av_2 + v_1, v_1 \leftarrow v_2$, and $v_2 \leftarrow t, t \leftarrow q, q \leftarrow q_1 - A(p - p_1), q_1 \leftarrow t$.
+
+This has the same effect as steps 1 and 2 of Algorithm 5.7.2, but avoids one division in each loop. Note that this method can also be used in general.
+
+Now that we have seen that we are computing the continued fraction expansion of $(b + \sqrt{D})/(2a)$, we must study the behavior of the sequences $a_{i}$ and $b_{i}$. This is summarized in the following proposition.

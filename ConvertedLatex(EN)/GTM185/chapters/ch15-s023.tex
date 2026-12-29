@@ -1,0 +1,73 @@
+% Source PDF p. 521
+
+In §1, the evaluation code $E_{a}$ was defined to be the image of
+
+\[
+\begin{array}{c} e v _ {S}: R \to \mathbb {F} _ {q} ^ {n} \\ f \mapsto (f (P _ {1}), \ldots , f (P _ {n})), \end{array}
+\]
+
+where $S = \{P_1, \ldots, P_n\}$ consists of the $\mathbb{F}_q$-rational points of $\mathbf{V}(I)$ and
+
+\[
+L _ {a} = \{f \in R: o (f) \leq a \}.
+\]
+
+In this section, we will consider the dual code $C_{a} = E_{a}^{\perp}$. By the definition of a dual code, the codewords of $E_{a}$ furnish parity check equations for the codewords of $C_{a}$. It follows that for a word $y \in F_{q}^{n}$,
+
+\[
+y \in C _ {a} \Leftrightarrow \sum_ {j = 1} ^ {n} y _ {j} f (P _ {j}) = 0 \text {   for   all   } f \in L _ {a}.\tag{2.5}
+\]
+
+We obtain from this an analog of the syndromes used in §2 of Chapter 9 for decoding linear codes, and in §4 of Chapter 9 for decoding Reed-Solomon codes. See Exercise 11 below for more on the case of Reed-Solomon codes.
+
+It will be convenient to formulate a syndrome mapping associated with $y \in F_{q}^{n}$ as follows:
+
+\[
+\begin{array}{c} S _ {y}: \mathbb {F} _ {q} [ x _ {1}, \ldots , x _ {t} ] \to \mathbb {F} _ {q} \\ f \mapsto \sum_ {j = 1} ^ {n} y _ {j} f (P _ {j}). \end{array}\tag{2.6}
+\]
+
+Note that $S_{y}(f) = 0$ if $f \in I$, since then $f(P_{j}) = 0$ for all j. Hence $S_{y}$ descends to a mapping from R to $F_{q}$. We will use the same notation for the syndrome mapping on R, so that we will write
+
+\[
+S _ {y}: R \to \mathbb {F} _ {q}.
+\]
+
+% Source PDF p. 522
+
+If a codeword $x \in C_{a}$ is sent over the channel and $y = x + e$ is received, then for the decoding problem, we will use $S_{e}(f)$ to correct the error. The equation (2.5) implies that $S_{y}(f) = S_{x}(f) + S_{e}(f) = S_{e}(f)$ for all $f \in L_{a}$. Hence those error syndrome values, but those only, can be computed from the received word using (2.6). We will call these the known syndromes.
+
+As in the Reed-Solomon decoding algorithms considered in §4 of Chapter 9, the first step in BMS decoding is to determine where the errors occurred. Then, in a separate second step, the actual components of the error vector are determined. We will focus exclusively on the first step, which is accomplished by determining the ideal defining the error locations. Recall that the entries in codewords $x \in C_a$, and hence also in error vectors, are in one-to-one correspondence with the collection $S = \{P_1, \ldots, P_n\}$ of $\mathbb{F}_q$-rational points on the variety $X = \mathbf{V}(I)$ associated with $R = \mathbb{F}_q[x_1, \ldots, x_t] / I$. We define
+
+\[
+I _ {e} = \{f \in R: f (P _ {i}) = 0 \text { whenever } e _ {i} \neq 0 \}.
+\]
+
+It is easy to see that $I_{e}$ is an ideal of R, called the error locator ideal $I_{e}$ associated with e. The elements of $I_{e}$ are called error locators.
+
+The following proposition describes the quotient ring $R/I_{e}$ and the connection between error locators $f \in I_{e}$ and the syndromes.
+
+\textbf{(2.7) Proposition.} Let $e$ be a vector of weight $\mathrm{wt}(e) = |\{i : e_i \neq 0\}|$. Also let
+
+\[
+\Delta (e) = \{s \in \mathbb {Z} _ {\geq 0}: s \neq o (f) f o r a l l f \in I _ {e} \}.
+\]
+
+Then:
+
+a. Let $f \in R$. We have $f \in I_e$ if and only if $S_e(fg) = 0$ for all $g \in R$.
+
+b. $R / I_{e}$ has dimension $\mathrm{wt}(e)$ as a vector space over $\mathbb{F}_q$.
+
+c. For $s \in \Delta(e)$ pick $h_s \in R$ such that $o(h_s) = s$. Then $\{h_s : s \in \Delta(e)\}$ gives a basis of $R / I_e$. In particular, $|\Delta(e)| = \mathrm{wt}(e)$.
+
+\textbf{PROOF.} We have $S_{e}(fg) = \sum_{k} e_{k} f(P_{k}) g(P_{k})$ using the definition of the syndrome mapping. If $f \in I_{e}$, then $f(P_{k}) = 0$ whenever $e_{k} \neq 0$. Hence $S_{e}(fg) = 0$. Conversely, suppose that $S_{e}(fg) = 0$ for all $g \in R$. By Lemma (2.9) of Chapter 2, for each $k$, we can find a polynomial $g_{k} \in R$ such that $g_{k}(P_{k}) = 1$, but $g_{k}(P_{j}) = 0$ if $j \neq k$. (The ground field was assumed to be $\mathbb{C}$ in that lemma, but the proof actually works over any field.) If $e_{k} \neq 0$, then $0 = S_{e}(fg_{k}) = e_{k} f(P_{k})$ implies that $f(P_{k}) = 0$. It follows that $f \in I_{e}$.
+
+Turning to part b, consider the evaluation map $ev: R \to \mathbb{F}_q^{\mathrm{wt}(e)}$ defined by evaluating $f \in R$ at the points $P_i$ such that $e_i \neq 0$. The kernel of $ev$ is $I_e$, and using the polynomials $g_k$ of part a, one easily sees that $ev$ is onto. For part c, first observe that any nontrivial linear combination $u = \sum_{s \in \Delta(e)} \lambda_s h_s$ has $o(u) = s$ for some $s \in \Delta(e)$. Then $u \notin I_e$ by the definition of $\Delta(e)$, so that the $h_s$ are linearly independent modulo $I_e$.
+
+% Source PDF p. 523
+
+To show that they span modulo $I_e$, suppose that some $g \in R$ isn't in $\text{Span}(g_s : s \in \Delta(e)) + I_e$. Of all such $gs$, pick one with $o(g)$ minimal. If $o(g) = o(f)$ for $f \in I_e$, then $o(g - \lambda f) < o(g)$ for some $\lambda \in \mathbb{F}_q \setminus \{0\}$. By minimality, $g - \lambda f \in \text{Span}(h_s : s \in \Delta(e)) + I_e$, which leads to a contradiction. But if $o(g) \neq o(f)$ for all $f \in I_e$, then $o(g) = s \in \Delta(e)$. Hence $o(g) = o(h_s)$. This leads to a contradiction as in the previous case.
+
+One of the goals of the BMS algorithm is to compute the set $\Delta(e)$.
+
+We can also study error locators and syndromes using $F_{q}[x_{1},\ldots,x_{t}]$ instead of R. Let $\phi:F_{q}[x_{1},\ldots,x_{t}]\to R=F_{q}[x_{1},\ldots,x_{t}]/I$ be the natural mapping. Corresponding to $I_{e}$ in R we have the ideal $J_{e}=\phi^{-1}(I_{e})$ in $F_{q}[x_{1},\ldots,x_{t}]$ containing I.

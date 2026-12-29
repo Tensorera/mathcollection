@@ -1,0 +1,125 @@
+% Source PDF p. 61
+
+\begin{exercise}
+\textbf{(4.8.1)*} Prove that (i) rational numbers, (ii) square roots of positive integers, and (iii) $\pi$ are computable. (Hint for (iii): use a series expansion from calculus.)
+\end{exercise}
+
+\begin{exercise}
+\textbf{(4.8.2)} Prove that if $x$ is a computable real number, then so is $e^x$.
+\end{exercise}
+
+\begin{exercise}
+\textbf{(4.8.3)} Prove that the sum, difference, and product of two computable real numbers are computable.
+\end{exercise}
+
+\begin{exercise}
+\textbf{(4.8.4)} Prove that if $x \neq 0$ is a computable real number, then 1/x is computable.
+\end{exercise}
+
+\begin{exercise}
+\textbf{(4.8.5)*} Prove that if $\varphi_i:\mathbf{N}\to \{0,1\}$ is total, then
+
+\[
+\sum_{n = 0} ^{\infty} (- 1) ^{n} 2^{- n} \varphi_{i} (n)
+\]
+
+is a computable real number.
+
+% Source PDF p. 62
+\end{exercise}
+
+\begin{exercise}
+\textbf{(4.8.6)} Let $\varphi,\psi$ be computable partial functions from N to Q. Describe an algorithm which, applied to any $n\in\operatorname{domain}(\varphi)\cap\operatorname{domain}(\psi)$, decides whether $\varphi(n)=\psi(n)$ or $\varphi(n)\neq\psi(n)$.
+\end{exercise}
+
+\begin{exercise}
+\textbf{(4.8.7)} Let s be a computable real number generator converging to an irrational computable real number x, and let f be a total computable function from N to Q. Prove that
+
+(i) for each $n$ there exists $k$ such that $|s(k) - f(n)| > 2^{-k}$;
+
+(ii) if $s(k) - f(n) > 2^{-k}$, then $x > f(n)$;
+
+(iii) if $s(k) - f(n) < 2^{-k}$, then $x < f(n)$.
+
+Describe an algorithm which, for each n, decides whether $x > f(n)$ or $x < f(n)$.
+\end{exercise}
+
+The foregoing set of exercises shows that there is a plentiful supply of computable real numbers. What about noncomputable numbers?
+
+\noindent\textbf{(4.9) Theorem.} There exist noncomputable real numbers; in fact, each nondegenerate interval of $\mathbf{R}$ contains noncomputable real numbers.
+
+\textit{Proof.} Let S be the set of those $i \in  \mathbf{N}$ such that $\varphi_{i}$ is total and such that $|x - q \circ \varphi_{i}(n)| \leq 2^{-n}$ for some computable real number x and for all n. Clearly, there is an enumeration $i_{0}, i_{1}, i_{2}, \ldots$ of S. Then
+
+\[
+\lim_{n \to \infty} q \circ \varphi_{i_{0}} (n), \lim_{n \to \infty} q \circ \varphi_{i_{1}} (n), \lim_{n \to \infty} q \circ \varphi_{i_{2}} (n), \ldots
+\]
+
+is an enumeration of the set of all computable real numbers. The required conclusion follows immediately from Cantor's Theorem (4.6). $\square$
+
+In principle, the procedure used in the proof of Cantor's Theorem would enable us to construct an explicit example of a noncomputable real number. In practice, such a number is more easily constructed using the undecidability of the halting problem. First we need a lemma.
+
+\noindent\textbf{(4.10) Lemma.} There exists a total computable function $s: \mathbf{N} \to \mathbf{N}$ such that if $f: \mathbf{N} \to \{0,2\}$ is a total function, and $\varphi_i$ is a computable real number generator converging to $\sum_{n=0}^{\infty} f(n) 3^{-n}$, then $f = \varphi_{s(i)}$ (so that, in particular, $f$ is computable).
+
+\textit{Proof.} To begin with, consider a total function $f: \mathbf{N} \to \{0,2\}$ such that
+
+\[
+x = \sum_{n = 0} ^{\infty} f (n) 3^{- n}
+\]
+% Source PDF p. 63
+is computable. If $\varphi_{i}$ is a computable real number generator converging to x, then for each n,
+
+\[
+\left| x - \varphi_{i} (2 n + 2) \right| \leq 2^{- 2 n - 2} <   3^{- n} / 2.
+\]
+
+If $f(N) = 0$, then
+
+\[
+\sum_{n = 0} ^{N - 1} f (n) 3^{- n} \leq x \leq \sum_{n = 0} ^{N - 1} f (n) 3^{- n} + 3^{- N},
+\]
+
+so
+
+\[
+\varphi_{i} (2 N + 2) <   \sum_{n = 0} ^{N - 1} f (n) 3^{- n} + 3^{- N + 1} / 2.
+\]
+
+Similarly, if $f(N) = 2$, then
+
+\[
+\varphi_{i} (2 N + 2) > \sum_{n = 0} ^{N - 1} f (n) 3^{- n} + 3^{- N + 1} / 2.
+\]
+
+These observations motivate the details of the rest of the proof.
+
+The core of the proof is the definition of a computable partial function $\Psi : \mathbf{N}^2 \to \{0, 2\}$ such that for each $i$, if $\varphi_i$ is a computable real number generator converging to a computable real number with a ternary expansion $\sum_{n=0}^{\infty} d_n 3^{-n}$ where each $d_n$ belongs to $\{0, 2\}$, then $\Psi(i, n) = d_n$. To this end, given $i \in \mathbf{N}$, define $\Psi(i, 0) \equiv 0$. Having computed $\Psi(i, 0), \ldots, \Psi(i, N-1)$, we define $\Psi(i, N)$ by
+
+\[
+\begin{array}{r c l l}
+\Psi (i, N) & = & 0 & \text{ if } \varphi_{i} (2 N + 2) <   \sum_{n = 0} ^{N - 1} \Psi (i, n) 3^{- n} + 3^{- N + 1} / 2, \\
+& = & 2 & \text{ if } \varphi_{i} (2 N + 2) > \sum_{n = 0} ^{N - 1} \Psi (i, n) 3^{- n} + 3^{- N + 1} / 2, \\
+& = & \text{undefined} & \text{otherwise.}
+\end{array}
+\]
+
+$\Psi$ is computable in view of Exercise (4.8.6). By the $s - m - n$ theorem, there exists a total computable function $t:\mathbf{N}\to \mathbf{N}$ such that $\varphi_{t(i)} = \Psi (i,\cdot)$ for each $i$. With $x,f$, and $\varphi_{i}$ as in the observations at the beginning of the proof, we see that $\varphi_{t(i)}$ is total and that $\varphi_{t(i)}(n) = f(n)$ for each $n$. Hence
+
+\[
+x = \sum_{n = 0} ^{\infty} \varphi_{t (i)} (n) 3^{- n}.
+\]
+
+This completes the proof.
+
+$\square$
+
+We are now in a position to show that the real number
+
+\[
+x \equiv \sum_{n = 0} ^{\infty} \chi_{K} (n) 3^{- n},
+\]
+% Source PDF p. 64
+which is well defined since the series on the right converges by comparison with $\sum_{n=0}^{\infty}3^{-n}$, is noncomputable. Indeed, if x were computable, then, by Lemma (4.10) applied to 2x, the total function $2\chi_{K}:\mathbf{N}\to\{0,2\}$, and therefore $\chi_{K}$, would be computable, which would contradict Corollary (4.3).
+
+In order to understand this number x a little better, consider how we might try to calculate its ternary expansion. To produce the $n^{th}$ ternary digit of x, we give the Turing machine $M_{n}$ the input n and see what happens. If we are lucky, $M_{n}$ will halt on the input n fairly quickly, and we will be able to write down 1 as the $n^{th}$ ternary digit of x; if, however, we are unlucky, $M_{n}$ may carry on executing longer than the life of the universe, and we will have no way of knowing whether it carries on for ever or halts some time after we are no longer interested in the affair.
+
+It is important to realise that the noncomputability of x is not a matter of inadequate computing power, precision, or memory: x is noncomputable in principle as well as in practice.

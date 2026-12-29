@@ -1,0 +1,37 @@
+% Source PDF p. 194
+
+\noindent\textbf{Corollary 8.40} The polynomial from Theorem 8.39 has the derivatives
+\[
+p^{(j)} (0) = \frac{n !}{(n - j) !} \triangle^{j} b_{0}, \quad p^{(j)} (1) = \frac{n !}{(n - j) !} \triangle^{j} b_{n - j}
+\]
+at the two endpoints.
+
+% Source PDF p. 195
+
+From Corollary 8.40 we note that $p^{(j)}(0)$ depends only on $b_0, \ldots, b_j$ and that $p^{(j)}(1)$ depends only on $b_{n-j}, \ldots, b_n$. In particular, we have that
+\[
+p^{\prime} (0) = n (b_{1} - b_{0}), \quad p^{\prime} (1) = n (b_{n} - b_{n - 1});\tag{8.55}
+\]
+i.e., at the two endpoints the Bézier curve has the same tangent lines as the Bézier polygon. Through the affine transformation (8.46) these results on the derivatives carry over to the general interval $[a, b]$.
+
+\begin{center}\includegraphics[width=.72\linewidth,height=.39\textheight,keepaspectratio]{images/cf8844bb1578d188fe5c9de78169068c561547fd4e42cff60fa9af81135a6d7a.jpg}\end{center}
+
+\noindent\textbf{FIGURE 8.2.} Bézier polynomials of degree two
+
+Figure 8.2 illustrates by two Bézier polynomials of degree two in $R^{2}$ how the shape of the curve is influenced by the location of the control points $b_{i}$. From (8.55) we also observe how to patch two Bézier polynomials of degree two together smoothly such that the tangent lines at the joints coincide, i.e., such that the two polynomials match up to a Bézier spline of degree two. The Bézier polynomials have the same tangent lines at the joints if the Bézier polygons do. This is illustrated by Figure 8.3.
+
+\begin{center}\includegraphics[width=.72\linewidth,height=.39\textheight,keepaspectratio]{images/ef25206a265de350b975daedba0dc90238cd045c97c30ddcdea2ff04c5f8be92.jpg}\end{center}
+
+\noindent\textbf{FIGURE 8.3.} Bézier spline of degree two
+
+We will conclude this section by describing the de Casteljau algorithm as a very stable and fast method for computing the function values $p(t)$ of a Bézier polynomial. Given a Bézier polynomial
+
+% Source PDF p. 196
+\[
+p (t) = \sum_{k = 0}^{n} b_{k} B_{k}^{n} (t), \quad t \in [ 0, 1 ],
+\]
+we define the subpolynomials $b_{i}^{k} \in P_{k}^{m}$ by
+\[
+b_{i}^{k} (t) := \sum_{j = 0}^{k} b_{i + j} B_{j}^{k} (t)\tag{8.56}
+\]
+for $i = 0, \ldots, n - k$ and $k = 0, \ldots, n$. For polynomials on $[a, b]$ we have an analogous definition for the subpolynomials. The subpolynomial $b_{i}^{k}$ is a polynomial of degree k and has the $k + 1$ control points $b_{i}, \ldots, b_{i+k}$. In particular, we have that $b_{0}^{n} = p$. Analogous to the Neville scheme of Theorem 8.9 we have the following recursion formula, which is the basis of the de Casteljau algorithm.

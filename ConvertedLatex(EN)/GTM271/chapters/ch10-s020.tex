@@ -1,0 +1,47 @@
+% Source PDF p. 150
+
+Consider a digraph $D = (V, A)$ with lengths $\ell_{e}$ on its arcs $e \in A$, and two distinct nodes $s, t \in V$. A directed s, t-path is a minimal set of arcs of the form $sv_{1}, v_{1}v_{2}, \ldots, v_{k}t$. In this section we will simply write “s, t-path” for “directed s, t-path.” The length of an s, t path is $\ell(P) := \sum_{e \in P} \ell_{e}$. The shortest path problem consists in finding an s, t-path P of minimum length $\ell(P)$.
+
+Let us assume for simplicity that there exists at least one s, t-path in D. The problem can be formulated as follows. We introduce a binary variable $x_{e}$ for each $e \in A$, where $x_{e} = 1$ if e is in the path P, 0 otherwise. For every node $v \neq s, t$, the number of arcs of P entering v (none or one) equals the number of arcs of P leaving v. Furthermore, there must be exactly one arc leaving s and one arc entering t in P. These conditions can be expressed by the equations
+
+% Source PDF p. 151
+
+\[
+\begin{array}{r c l} \sum_ {e \in \delta^ {-} (v)} x _ {e} - \sum_ {e \in \delta^ {+} (v)} x _ {e} & = & 0 v \in V \setminus \{s, t \} \\ \sum_ {e \in \delta^ {-} (s)} x _ {e} - \sum_ {e \in \delta^ {+} (s)} x _ {e} & = & - 1 \\ \sum_ {e \in \delta^ {-} (t)} x _ {e} - \sum_ {e \in \delta^ {+} (t)} x _ {e} & = & 1. \end{array}\tag{4.6}
+\]
+
+The above system can be written as $A_{D}x = b$ where $b \in R^{V}$ is the vector with zero in all components except $b_{s} = -1$, $b_{t} = 1$. We formulate the shortest path problem as follows.
+
+\[
+\begin{array}{l l} \min & \ell x \\ & A _ {D} x = b \\ & x \geq 0. \end{array}\tag{4.7}
+\]
+
+Since $A_{D}$ is totally unimodular, the polyhedron $Q := \{x \in R^{A} : A_{D}x = b, x \geq 0\}$ is integral. The recession cone of Q is $\text{rec}(Q) = \{x \in \mathbb{R}^{A} : A_{D}x = 0, x \geq 0\}$, which is the set of circulations of D. By Proposition 4.10, the extreme rays of Q are the characteristic vectors of the simple circuits of D. Since Q is an integral polyhedron and the extreme rays of Q are the characteristic vectors of the simple circuits of D, one can readily verify that the vertices of Q are the characteristic vectors of the s, t-paths. We say that a circuit C of D is a negative-length circuit if $\ell(C) < 0$.
+
+\textbf{Remark 4.12.} If D contains a negative-length circuit, then (4.7) is unbounded. If D does not contain a negative-length circuit, then (4.7) has an optimal solution, and any basic optimal solution is the characteristic vector of a shortest s, t-path.
+
+Thus, when D has no negative-length circuit, we can determine in polynomial time a shortest s, t-path by solving $(4.7)$. On the other hand, for general objective functions the shortest s, t-path problem is NP-hard (see $[158]$ ). There are several specialized algorithms to solve the shortest path problem in graphs without negative-length circuits.
+
+Here we explain the algorithm of Bellman–Ford, which computes the lengths of the shortest paths from s to all other nodes in V. The algorithm is based on the following simple observation.
+
+\textbf{Observation 4.13.} Given $k \in \{1, \ldots, n-1\}$ and $v \in V$, let $P$ be an $s, v$ -path such that $|P| \leq k$ and $\ell(P)$ is minimum among all $s, v$ -paths of cardinality at most $k$. Let $uv$ be the last arc in $P$ and let $P'$ be the $s, u$ -path contained in $P$. If $D$ has no negative-length circuit, then $P'$ has minimum length $\ell(P')$ among all $s, u$ -paths of cardinality at most $k-1$.
+
+% Source PDF p. 152
+
+\emph{Proof.} Suppose that there exists an s, u-path R such that $|R| \leq k - 1$ and $\ell(R) < \ell(P')$. If v is not in R, then $R' = R \cup uv$ is an s, v-path, $|R| \leq k$ and $\ell(R') < \ell(P)$, a contradiction. Hence v must be in R. Let T and $T'$ be, respectively, the s, v-path and the v, u-path contained in R. Note that $C := T' \cup uv$ is a simple circuit. Since T is an s, v-path and $|T| \leq k$, it follows by the choice of P that $\ell(P) \leq \ell(T)$. Hence $\ell(C) = \ell(T') + \ell_{uv} = \ell(R) - \ell(T) + \ell_{uv} < \ell(P') - \ell(P) + \ell_{uv} = 0$. Thus C is a negative-length circuit. $\square$
+
+Assume D does not contain any negative-length circuit. For $k = 0, \ldots, n - 1$ and every $v \in V$, let $d_{k}(v)$ be the minimum length of an s, v-path of cardinality at most k (where $d_{k}(v) = \infty$ if there is no such path). Clearly $d_{0}(s) = 0$ and $d_{0}(v) = \infty$ for all $v \in V \setminus \{s\}$. By Observation 4.13, for all $v \in V$ and for $k = 1, \ldots, n - 1$ we have the following recursion:
+
+\[
+d _ {k} (v) = \min \{d _ {k - 1} (v), \min _ {u v \in A} (d _ {k - 1} (u) + \ell_ {u v}) \}.
+\]
+
+Since any path in D has cardinality at most n-1, the length of a shortest s, v-path, $v \in V$, is $d_{n-1}(v)$. By the above recursion, these numbers can be computed in time $O(|V||A|)$.
+
+We conclude by showing the connection of Bellman–Ford's algorithm to linear programming duality. Let $y_{v} := d_{n-1}(v)$ for all $v \in V$. By Observation 4.13, the vector $y \in R^{V}$ satisfies the conditions
+
+\[
+y _ {v} - y _ {u} \leq \ell_ {u v}, \quad \mathrm{forall} u v \in A.
+\]
+
+These conditions are precisely the constraints of the dual of (4.7). Furthermore, the value of the dual objective function is $y_{t} - y_{s} = d_{n-1}(t)$. Since $d_{n-1}(t)$ is the length of a shortest s, t-path P, the characteristic vector $x^{P}$ of P and the vector y are a primal and a dual solution to (4.7), respectively, with the same objective value $d_{n-1}(t)$. Hence $x^{P}$ and y are primal and dual optimal solutions.

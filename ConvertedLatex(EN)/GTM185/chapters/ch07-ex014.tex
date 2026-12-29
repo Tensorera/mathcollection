@@ -1,0 +1,69 @@
+% Source PDF p. 50
+
+\begin{exercise}
+\textbf{Exercise 1.} By computing all such products, verify that the multiplication table for the elements of the basis B is:
+
+\[
+\begin{array}{c c c c c c} \cdot & 1 & x & y & x y & y ^ {2} \\ \hline 1 & 1 & x & y & x y & y ^ {2} \\ x & x & \alpha & x y & \beta & x \\ y & y & x y & y ^ {2} & x & y \\ x y & x y & \beta & x & \alpha & x y \\ y ^ {2} & y ^ {2} & x & y & x y & y ^ {2} \end{array}\tag{2.5}
+\]
+
+where
+
+\[
+\begin{array}{l} \alpha = - 3 x y / 2 - y ^ {2} / 2 + 3 x / 2 + 3 y / 2 \\ \beta = 3 x y / 2 + 3 y ^ {2} / 2 - 3 x / 2 - y / 2. \end{array}
+\]
+
+\end{exercise}
+This example was especially nice because A was finite-dimensional as a vector space over C. In general, for any field $k \subset C$, we have the following basic theorem which describes when $k[x_{1}, \ldots, x_{n}] / I$ is finite-dimensional.
+
+\noindent\textbullet (Finiteness Theorem) Let $k \subset \mathbb{C}$ be a field, and let $I \subset k[x_1, \ldots, x_n]$ be an ideal. Then the following conditions are equivalent:
+
+a. The algebra $A = k[x_1, \ldots, x_n] / I$ is finite-dimensional over $k$.
+
+b. The variety $\mathbf{V}(I)\subset \mathbb{C}^n$ is a finite set.
+
+c. If $G$ is a Gröbner basis for $I$, then for each $i, 1 \leq i \leq n$, there is an $m_i \geq 0$ such that $x_i^{m_i} = \operatorname{LT}(g)$ for some $g \in G$.
+
+For a proof of this result, see Theorem 6 of Chapter 5, §3 of [CLO], Theorem 2.2.7 of [AL], or Theorem 6.54 of [BW]. An ideal satisfying any of the above conditions is said to be zero-dimensional. Thus
+
+A is a finite-dimensional algebra $\Longleftrightarrow I$ is a zero-dimensional ideal.
+
+% Source PDF p. 51
+
+A nice consequence of this theorem is that I is zero-dimensional if and only if there is a nonzero polynomial in $I \cap k[x_i]$ for each $i = 1, \ldots, n$. To see why this is true, first suppose that I is zero-dimensional, and let G be a reduced Gröbner basis for any lex order with $x_i$ as the “last” variable (i.e., $x_j > x_i$ for $j \neq i$). By item c above, there is some $g \in G$ with $\text{LT}(g) = x_i^{m_i}$. Since we’re using a lex order with $x_i$ last, this implies $g \in k[x_i]$ and hence g is the desired nonzero polynomial. Note that g generates $I \cap k[x_i]$ by the Elimination Theorem.
+
+Going the other way, suppose $I \cap k[x_i]$ is nonzero for each i, and let $m_i$ be the degree of the unique monic generator of $I \cap k[x_i]$ (remember that $k[x_i]$ is a principal ideal domain—see Corollary 4 of Chapter 1, §5 of [CLO]). Then $x_i^{m_i} \in \langle \mathrm{LT}(I) \rangle$ for any monomial order, so that all monomials not in $\langle \mathrm{LT}(I) \rangle$ will contain $x_i$ to a power strictly less than $m_i$. In other words, the exponents $\alpha$ of the monomials $x^\alpha \notin \langle \mathrm{LT}(I) \rangle$ will all lie in the “rectangular box”
+
+\[
+R = \{\alpha \in \mathbb {Z} _ {\geq 0} ^ {n}: \text {   for   each   } i, 0 \leq \alpha_ {i} \leq m _ {i} - 1 \}.
+\]
+
+This is a finite set of monomials, which proves that $A$ is finite-dimensional over $k$.
+
+Given a zero-dimensional ideal $I$, it is now easy to describe an algorithm for finding the set $B$ of all monomials not in $\langle \mathrm{LT}(I) \rangle$. Namely, no matter what monomial order we are using, the exponents of the monomials in $B$ will lie in the box $R$ described above. For each $\alpha \in R$, we know that $x^{\alpha} \notin \langle \mathrm{LT}(I) \rangle$ if and only if $\overline{x^{\alpha}}^{G} = x^{\alpha}$. Thus we can list the $\alpha \in R$ in some systematic way and compute $\overline{x^{\alpha}}^{G}$ for each one. A vector space basis of $A$ is given by the set of monomials
+
+\[
+B = \{x ^ {\alpha}: \alpha \in R \text {   and   } \overline {{x ^ {\alpha}}} ^ {G} = x ^ {\alpha} \}.
+\]
+
+See Exercise 13 below for a Maple procedure implementing this method.
+
+The vector space structure on $A = k[x_{1}, \ldots, x_{n}]/I$ for a zero-dimensional ideal I can be used in several important ways. To begin, let us consider the problem of finding the monic generators of the elimination ideals $I \cap k[x_{i}]$. As indicated above, we could find these polynomials by computing several different lex Gröbner bases, reordering the variables each time to place $x_{i}$ last. This is an extremely inefficient method, however. Instead, let us consider the set of non-negative powers of $[x_{i}]$ in A:
+
+\[
+S = \{1, [ x _ {i} ], [ x _ {i} ] ^ {2}, \ldots \}.
+\]
+
+Since A is finite-dimensional as a vector space over the field k, S must be linearly dependent in A. Let $m_{i}$ be the smallest positive integer for which $\{1, [x_{i}], [x_{i}]^{2}, \ldots, [x_{i}]^{m_{i}}\}$ is linearly dependent. Then there is a linear combination
+
+\[
+\sum_ {j = 0} ^ {m _ {i}} c _ {j} [ x _ {i} ] ^ {j} = [ 0 ]
+\]
+
+% Source PDF p. 52
+
+in A in which the $c_{j} \in k$ are not all zero. In particular, $c_{m_{i}} \neq 0$ since $m_{i}$ is minimal. By the definition of the quotient ring, this is equivalent to saying that
+
+\[
+p _ {i} (x _ {i}) = \sum_ {j = 0} ^ {m _ {i}} c _ {j} x _ {i} ^ {j} \in I.\tag{2.6}
+\]

@@ -1,0 +1,41 @@
+% Source PDF p. 366
+
+We shall now describe how one can solve the discrete problem (9.22)
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+a (u _ {h}, \chi) = (f, \chi), \quad \chi \in V _ {h}
+$}
+\]
+
+numerically, where $a(\cdot,\cdot)$ is a symmetric, coercive and continuous bilinear form. Here $V_{h}$ is a finite-dimensional Hilbert space with basis
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\Phi_ {h} := \{\varphi_ {1}, \dots , \varphi_ {\mathcal {N} _ {h}} \} \subset V _ {h}.
+$}
+\]
+
+We seek a solution of the discrete problem in the form of a linear combination of these basis elements,
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+u _ {h} = \sum_ {i = 1} ^ {\mathcal {N} _ {h}} u _ {i} \varphi_ {i} \in V _ {h}.
+$}
+\]
+
+We form a vector from the coordinates $\boldsymbol{u}_{h} := (u_{i})_{1 \leq i \leq N_{h}} \in \mathbb{R}^{N_{h}}$ and use the basis functions $\varphi_{j}, j = 1, \ldots, N_{h}$, of $V_{h}$ as test functions in (9.22). Thus the discrete problem is equivalent to
+
+% Source PDF p. 367
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+(f, \varphi_ {j}) _ {L _ {2} (\Omega)} = a (u _ {h}, \varphi_ {j}) = \sum_ {i = 1} ^ {\mathcal {N} _ {h}} a (\varphi_ {i}, \varphi_ {j}) u _ {i} = (\boldsymbol {A} _ {h} \boldsymbol {u} _ {h}) _ {j}, \quad j = 1, \dots , \mathcal {N} _ {h},
+$}
+\]
+
+where $A_{h} := (a(\varphi_{i}, \varphi_{j}))_{1 \leq i, j \leq N_{h}}$ is the stiffness matrix. As with the FEM itself, the name has its origins in structural mechanics, where the entries of $A_{h}$ can be interpreted as describing the stiffness of the elements being analyzed.
+
+In order to calculate $A_{h}$ one needs to calculate inner products (normally integrals of products of derivatives), often numerically. There are many strategies available to do this, and to construct the complete matrix efficiently, which can be found in textbooks on the numerics of partial differential equations, e.g. [16, Ch. II.8].
+
+Since $a(\cdot,\cdot)$ is symmetric and coercive, the matrix $A_{h}$ is symmetric and positive definite (s.p.d.). In the context of finite elements, $A_{h}$ is additionally sparse, since supp $\varphi_{i}$ overlaps with supp $\varphi_{j}$ for very few $j\neq i$, and only such entries $a(\varphi_{i},\varphi_{j})$ can be distinct from zero, as long as $a(\cdot,\cdot)$ is local, as in the Poisson problem. Thus, just as with the FDM, one can bring efficient iterative solution procedures (such as the BPX preconditioned conjugate gradient method, the multigrid method and wavelet methods, as mentioned above) to bear to solve the linear system of equations.

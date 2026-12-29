@@ -1,0 +1,103 @@
+% Source PDF p. 214
+
+\noindent\textbf{Proposition 4.2.14.} (1) Let $a \leq b \leq c$ be integers. We have the exact sequence
+\[
+\fitvolume{$\displaystyle 1 \longrightarrow (1 + \mathfrak {p} ^ {b}) / (1 + \mathfrak {p} ^ {c}) \longrightarrow (1 + \mathfrak {p} ^ {a}) / (1 + \mathfrak {p} ^ {c}) \longrightarrow (1 + \mathfrak {p} ^ {a}) / (1 + \mathfrak {p} ^ {b}) \longrightarrow 1.$}
+\]
+(2) Assume that $b \leq 2a$. Then the map from the multiplicative group $(1 + \mathfrak{p}^a)/(1 + \mathfrak{p}^b)$ to the additive group $\mathfrak{p}^a/\mathfrak{p}^b$, which sends the class of $1 + x$ modulo $1 + \mathfrak{p}^b$ to the class of $x$ modulo $\mathfrak{p}^b$, is well-defined and is a group isomorphism.
+
+\noindent\textbf{Proof.} The existence of the exact sequence is trivial. For (2), the definition of $(1 + \mathfrak{p}^{a})/(1 + \mathfrak{p}^{b})$ (Definition 4.2.3) shows that the map $1 + x \mapsto \overline{x}$ is a bijection. However, it is not a group homomorphism in general (otherwise, $G_{p}$ would always be isomorphic to $p/p^{k}$, and we have seen in Proposition 4.2.12 that this is not always the case). If, however, $b \leq 2a$ and x and y belong to $p^{a}$, we have $p^{b} \mid p^{2a} \mid xy$, and hence $(1 + x)(1 + y) = 1 + x + y + xy \equiv 1 + x + y \pmod{p^{b}}$, and so the map is a group homomorphism. \ensuremath{\square}
+
+Assume that we can algorithmically compute $\mathfrak{p}^a / \mathfrak{p}^b$ for $a \leq b \leq 2a$. Using the explicit isomorphism above, we thus compute $(1 + \mathfrak{p}^a) / (1 + \mathfrak{p}^b)$. Then using Proposition 4.2.14 (1) and Algorithm 4.1.8, we inductively compute $(1 + \mathfrak{p}) / (1 + \mathfrak{p}^2)$, $(1 + \mathfrak{p}) / (1 + \mathfrak{p}^4)$, $\ldots$, $(1 + \mathfrak{p}) / (1 + \mathfrak{p}^{2^m})$, $G_{\mathfrak{p}} = (1 + \mathfrak{p}) / (1 + \mathfrak{p}^k)$, where $m = \lfloor \log_2(k - 1) \rfloor$.
+
+Thanks to Lemma 4.2.9 and Theorem 4.2.10, we know the structure of $\mathfrak{p}^a / \mathfrak{p}^b$ as an abstract Abelian group. Although everything is explicit, it is not very convenient to deduce from the proof of Theorem 4.2.10 a system of generators and relations for $\mathfrak{p}^a / \mathfrak{p}^b$.
+
+To compute $\mathfrak{p}^a / \mathfrak{p}^b$ algorithmically, the simplest is perhaps to proceed as follows. Let $\mathfrak{p} = p\mathbb{Z}_K + \pi\mathbb{Z}_K$ be a two-element representation of $\mathfrak{p}$, where we may assume $\pi$ chosen so that $v_{\mathfrak{p}}(\pi) = 1$ (if this is not the case, then $v_{\mathfrak{p}}(p) = 1$, so $\mathfrak{p}$ is unramified and we replace $\pi$ by $\pi + p$ ).
+
+Then for all $m$, if $q = \lceil m / e \rceil = \lfloor (m + e - 1) / e \rfloor$ as above, by Proposition 2.3.15 (or directly), we have $\mathfrak{p}^m = p^q\mathbb{Z}_K + \pi^m\mathbb{Z}_K$.
+
+From this, it is easy to compute the Hermite normal form of $p^{m}$ on some fixed integral basis of $Z_{K}$: construct the $n \times 2n$ matrix obtained by concatenating $p^{q}$ times the identity matrix with the $n \times n$ matrix giving the endomorphism multiplication by $\pi^{m}$ on the integral basis, and then apply a Hermite normal form algorithm to obtain the desired HNF.
+
+Let A and B be the Hermite normal form of $p^{a}$ and $p^{b}$, respectively. Since $p^{b} \subset p^{a}$, the matrix $A^{-1}B$, which expresses the HNF basis of $p^{b}$ on the HNF basis of $p^{a}$, has integer entries. If we apply the Smith normal form algorithm to this matrix, we will find unimodular matrices U and V such that $UA^{-1}BV = D_{C}$ is a diagonal matrix in Smith normal form. If $D_{C} = \text{diag}((c_{i})_{i})$ and we set $C = AU^{-1}$, then the columns of C give the coordinates on the chosen integral basis of elements $\gamma_{i} \in p^{a}$, and we have $\mathfrak{p}^a / \mathfrak{p}^b = \bigoplus (\mathbb{Z} / c_i \mathbb{Z}) \overline{\gamma_i}$, where $\overline{\gamma}$ denotes the class of $\gamma$ modulo $\mathfrak{p}^b$. If, in addition, $b \leq 2a$, it follows from Proposition 4.2.14 that
+
+% Source PDF p. 215
+\[
+\fitvolume{$\displaystyle (1 + \mathfrak {p} ^ {a}) / (1 + \mathfrak {p} ^ {b}) = \bigoplus (\mathbb {Z} / c _ {i} \mathbb {Z}) \overline {{(1 + \gamma_ {i})}}.$}
+\]
+Note that the above is simply a rephrasing of the method explained in Section 4.1.3.
+
+We can now give formal algorithms for computing $(\mathbb{Z}_{K}/\mathfrak{p}^{k})^{*}$. We begin with a basic subalgorithm corresponding to Proposition 4.2.14.
+
+\noindent\textbf{Algorithm 4.2.15} (Computation of $\mathfrak{p}^a / \mathfrak{p}^b$ and $(1 + \mathfrak{p}^a) / (1 + \mathfrak{p}^b)$ ). Let $K$ be a number field, let $\mathfrak{p}$ be a prime ideal given by a two-element representation, and let $a$ and $b$ be two positive integers such that $b > a$. This algorithm computes integers $c_{a,i}$ and elements $\gamma_{a,i} \in \mathfrak{p}^a$ such that $\mathfrak{p}^a / \mathfrak{p}^b = \bigoplus (\mathbb{Z} / c_{a,i}\mathbb{Z})\overline{\gamma_{a,i}}$ and $c_{a,i+1} \mid c_{a,i}$. Hence, if in addition $b \leq 2a$, $(1 + \mathfrak{p}^a) / (1 + \mathfrak{p}^b) = \bigoplus (\mathbb{Z} / c_{a,i}\mathbb{Z})(1 + \gamma_{a,i})$. Furthermore, it outputs an additional matrix $U_a$, which will be needed for discrete logarithm computations.
+
+1. [Compute HNF matrices] By using the method explained above, compute the Hermite normal forms A and B of $p^{a}$ and $p^{b}$, respectively.
+
+2. [Apply Smith] Apply the Smith normal form algorithm to the integral matrix $A^{-1}B$, thus obtaining unimodular matrices U and V such that $UA^{-1}BV = D_{C}$ is a diagonal matrix in Smith normal form.
+
+3. [Terminate] Let $D_C = \text{diag}((c_{a,i})_i)$. For each $i$, let $\gamma_{a,i}$ be the element of $\mathbb{Z}_K$ (in fact of $\mathfrak{p}^a$ ) whose coefficients on the given integral basis are the entries of the $i$ th column of the matrix $AU^{-1}$. Output $\mathfrak{p}^a / \mathfrak{p}^b = \bigoplus (\mathbb{Z}/c_{a,i}\mathbb{Z})\overline{\gamma_{a,i}}$, and if $b \leq 2a$, $(1 + \mathfrak{p}^a)/(1 + \mathfrak{p}^b) = \bigoplus (\mathbb{Z}/c_{a,i}\mathbb{Z})(1 + \gamma_{a,i})$. For future use set $U_a \leftarrow UA^{-1}$, output the matrix $U_a$, and terminate the algorithm.
+
+We could clean up the trivial components as we did at the end of Algorithm 4.1.3. Since this is essentially going to be used only as a subalgorithm of the complete algorithm for computing $(\mathbb{Z}_{K}/\mathfrak{m})^{*}$, we will clean up at the very end.
+
+The corresponding discrete logarithm algorithm is essentially trivial. Indeed, since $a \leq 2b$, Proposition 4.2.14 tells us that
+\[
+\fitvolume{$\displaystyle \prod (1 + \gamma_ {a, i}) ^ {x _ {i}} \equiv 1 + \sum x _ {i} \gamma_ {a, i} (\mathrm{mod} 1 + \mathfrak {p} ^ {b}).$}
+\]
+Hence, if $\overline{\beta} \in (1 + \mathfrak{p}^a) / (1 + \mathfrak{p}^b)$, we want to solve $\sum x_i \gamma_{a,i} = \beta - 1$, or in matrix terms on the integral basis, $AU^{-1}X = B - 1_K$, where $B$ is the column vector representing $\beta$ on the integral basis, and $1_K$ is the column vector representing 1 (equal to $(1,0,\ldots,0)^t$ since we chose an integral basis starting with 1). It follows that $X = UA^{-1}(B - 1_K) = U_a(B - 1_K)$ is the desired discrete logarithm, and this is the reason we have kept the matrix $U_a$.
+
+% Source PDF p. 216
+
+The second basic subalgorithm we need is the following.
+
+\noindent\textbf{Algorithm 4.2.16} (Discrete Logarithm in $(1 + \mathfrak{p}) / (1 + \mathfrak{p}^k)$ ). Let $K$ be a number field, $\mathfrak{p}$ a prime ideal and $k$ an integer, which we can assume to be greater than or equal to 2; otherwise the problem is trivial. For each $a \geq 1$ such that $2^a \leq k$, we assume that we have computed the $c_{a,i}$, $\gamma_{a,i}$, and $U_a$ corresponding to $b = \min(2a, k)$ by Algorithm 4.2.15. Finally, let $\beta \in (1 + \mathfrak{p})$, where $\beta$ is given by a column vector $B$ on the integral basis. This algorithm computes the discrete logarithm of $\overline{\beta}$ in $(1 + \mathfrak{p}) / (1 + \mathfrak{p}^k)$ with respect to the $\overline{1 + \gamma_{a,i}}$; more precisely, it computes integers $y_{a,i}$ such that $\overline{\beta} = \prod_{a,i} \overline{(1 + \gamma_{a,i})^{y_{a,i}}}$ in $(1 + \mathfrak{p}) / (1 + \mathfrak{p}^k)$. (The $\gamma_{a,i}$ and $c_{a,i}$ do not give a Smith basis of $(1 + \mathfrak{p}) / (1 + \mathfrak{p}^k)$, but this is not necessary. In addition, $a$ will always be a power of 2.) As above, we let $1_K$ denote the column vector representing 1.
+
+1. [Initialize] Set $a \gets 1$.
+
+2. [Main step] Set $Z \leftarrow U_a(B - 1_K)$. If $Z = (z_i)$, for each $i$ set $y_{a,i} \leftarrow -((-z_i) \bmod c_{a,i})$, where we choose the smallest nonnegative residue of $-z_i$. Finally, set $\beta \leftarrow \beta \prod_i(1 + \gamma_{a,i}^{-y_{a,i}})$. Note that this product should be reduced modulo $p^k$ (see Section 4.3.2) and that the exponents are nonnegative.
+
+3. [Loop and terminate] Set $a \leftarrow 2a$. If a < k, let B be the column vector whose entries are the coefficients of $\beta$ on the integral basis, and go to step 2. Otherwise, output the $y_{a,i}$ and terminate the algorithm.
+
+There is a little trick in the main step of this algorithm. We could have simply set $y_{a,i} \leftarrow z_i \mod c_i$. We would then have to set $\beta \leftarrow \beta / \prod_i (1 + \gamma_{a,i}^{y_{a,i}}) \mod p^k$, and although division modulo an ideal is not too difficult, it is slower than multiplication, hence we prefer to use the above trick (see Section 4.3.2).
+
+We are now ready to give the algorithm for computing $(\mathbb{Z}_{K}/\mathfrak{p}^{k})^{*}$.
+
+\noindent\textbf{Algorithm 4.2.17} (Computation of $(\mathbb{Z}_{K}/\mathfrak{p}^{k})^{*}$ ). Let K be a number field, let p be a prime ideal of degree f above p given by a two-element representation, and let k be a positive integer. This algorithm computes integers $d_{i}$ and elements $\delta_{i}$ of $Z_{K}$ such that $(\mathbb{Z}_{K}/\mathfrak{p}^{k})^{*} = \bigoplus(\mathbb{Z}/d_{i}\mathbb{Z})\overline{\delta_{i}}$ with $d_{i+1} \mid d_{i}$. It also outputs a number of other quantities that will be needed in other algorithms.
+
+1. [Initialize] If k = 1, go to step 4. Otherwise, set $a \leftarrow 1$ and $b \leftarrow 2$.
+
+2. [Compute $(1 + \mathfrak{p}^a) / (1 + \mathfrak{p}^b)]$ Using Algorithm 4.2.15, compute the quantities $c_{a,i}$, $1 + \gamma_{a,i}$, and $U_{a}$ giving the structure of $(1 + \mathfrak{p}^a) / (1 + \mathfrak{p}^b)$. Call $n_a$ the number of cyclic components $c_{a,i}$ (or $\gamma_{a,i}$ ). For future use, output all these quantities.
+
+3. [Loop] Set $a \leftarrow 2a$. If a < k, set $b \leftarrow \min(2b, k)$ and go to step 2.
+
+4. [Prime to $p$ part] Set $q \leftarrow p^f$. By choosing elements at random in $\mathbb{Z}_K \setminus \mathfrak{p}$ (essentially by using Algorithm 1.3.13), find $g_0 \in \mathbb{Z}_K$ such that $g_0 \bmod \mathfrak{p}$ is of order exactly $q - 1$ in $(\mathbb{Z}_K / \mathfrak{p})^*$ (so that the class of $g_0$ is a generator of $(\mathbb{Z}_K / \mathfrak{p})^*$ ).
+
+% Source PDF p. 217
+
+5. [Start computation of big matrix] Set $c_{0,1} \leftarrow q - 1$, $\gamma_{0,1} \leftarrow g_0 - 1$, $n_0 \leftarrow 1$. In the next step, we will compute a square $h \times h$ matrix $H$, where $h = \sum_{a \geq 0} n_a$. It is very convenient to index the rows and columns of $H$ by the pairs $(a, i)$ as for the generators, and we will consider these pairs to be lexicographically ordered, so that $(a, i) \leq (b, j)$ if and only if $a < b$ or $a = b$ and $i \leq j$.
+
+6. [Compute big matrix $H$ ] For each pair $(a, i)$, do the following. Set $H_{a,i} \leftarrow V$, where $V = (v_{b,j})$ is the column vector computed as follows. Set $v_{b,j} \leftarrow 0$ for $(b,j) < (a,i)$, set $v_{a,i} \leftarrow c_{a,i}$. Let $\beta \leftarrow (1 + \gamma_{a,i})^{c_{a,i}}$. Using Algorithm 4.2.16, compute the discrete logarithm $(y_{b,j})$ of $\beta$ (we will have $y_{b,j} = 0$ for $(b,j) \leq (a,i)$ ). Finally, for $(b,j) > (a,i)$, set $v_{b,j} \leftarrow -y_{b,j}$.
+
+7. [Terminate] Let $G$ be the row vector of the $\overline{1 + \gamma_{a,i}}$ (here is modulo $\mathfrak{p}^k$ ), and let $H$ be the matrix whose columns are the $H_{a,i}$. Apply Algorithm 4.1.3 to the system of generators and relations $(G,H)$, output the SNF $(P,D_P)$, the auxiliary matrix $U_{\mathfrak{p}} = U_a$ obtained in that algorithm, and terminate the algorithm.
+
+The corresponding discrete logarithm algorithm is the following.
+
+\noindent\textbf{Algorithm 4.2.18} (Discrete Logarithm in $(\mathbb{Z}_{K}/\mathfrak{p}^{k})^{*}$ ). In addition to the data given in Algorithm 4.2.17, we are given an element $\beta \in Z_{K}$ coprime to $p^{k}$ (or, equivalently, to p). This algorithm computes the discrete logarithm of $\beta$ with respect to the $\delta_{i}$ output by Algorithm 4.2.17.
+
+1. [Compute discrete log modulo p] Using, for example, Shanks's baby-step, giant-step method or a more sophisticated method, compute the discrete logarithm $y_{0,1}$ of $\overline{\beta}$ with respect to $\overline{g_{0}}$ in $(\mathbb{Z}_{K}/\mathfrak{p})^{*}$ (this may be the most time-consuming part of the algorithm if $q = |Z_{K}/p|$ is large). Then set $\beta \leftarrow \beta/g_{0}^{y_{0,1}} \mod p^{k}$.
+
+2. [Use Algorithm 4.2.16] (Here $\beta \in (1 + \mathfrak{p})$.) Compute the discrete logarithm $(y_{a,i})$ of $\beta$ in $(1 + \mathfrak{p}) / (1 + \mathfrak{p}^k)$ in the sense of Algorithm 4.2.16, and let $Y = (y_{a,i})$ be the column vector of the $y_{a,i}$ (always in lexicographic order, and including $y_{0,1}$ ).
+
+3. [Terminate] Using the matrix $U_{p}$ output in Algorithm 4.2.17 (whose columns are indexed by the pairs $(a, i)$, but whose rows are indexed normally), compute $X \leftarrow U_{p}Y$, output X, and terminate the algorithm.
+
+Remark. Using the result of Exercise 21, we have at our disposal at least three methods for computing the structure of $(1 + \mathfrak{p})/(1 + \mathfrak{p}^{k})$.
+
+(1) The use of $\mathfrak{p}$-adic logarithms. This method gives the result in one step if $e < p - 1$; otherwise one needs to use other methods to compute the structure of $(1 + \mathfrak{p}) / (1 + \mathfrak{p}^{k_0})$ with $k_0 = 1 + \lfloor e / (p - 1) \rfloor$.
+
+(2) The use of the map $1 + x \mapsto x$ as we have done above. This method needs to be applied recursively since it is applicable only for $(1 + \mathfrak{p}^a) / (1 + \mathfrak{p}^b)$ when $b \leq 2a$, and the number of iterations is roughly log $k / \log 2$.
+
+% Source PDF p. 218
+
+(3) The use of the Artin–Hasse logarithm explained in Exercise 21, in other words the map $1 + x \mapsto \sum_{1 \leq i < p} (-1)^{i-1} x^i / i \mod \mathfrak{p}^b$. This method also needs to be applied recursively (unless $k \leq p$ ) since it is applicable only for $(1 + \mathfrak{p}^a) / (1 + \mathfrak{p}^b)$ when $b \leq pa$, and the number of iterations is roughly $\log k / \log p$. Thus, this method always needs fewer iterations than the previous method, at the expense of the computation of a more complicated function. It is not clear which method is the fastest.
+
+The computation of $(\mathbb{Z}_{K}/\mathfrak{p}^{k})^{*}$ by the recursive method explained above has the advantage of working in all cases, but it is rather heavy and can lead to quite large generators. In the next section we will see how to reduce the size of these generators. We can, however, usually improve the above algorithm by using a combination of p-adic logarithms and exponentials, with the recursive method. Indeed, by Corollary 4.2.8, we know that if $k_{0}=1+\lfloor e/(p-1)\rfloor$, then the p-adic logarithm and exponential give isomorphisms between $(1+\mathfrak{p}^{k_{0}})/(1+\mathfrak{p}^{k})$ and $\mathfrak{p}^{k_{0}}/\mathfrak{p}^{k}$. Thus, we can use Algorithm 4.2.17 to compute explicitly $(1+\mathfrak{p})/(1+\mathfrak{p}^{k_{0}})$, p-adic techniques to compute $(1+\mathfrak{p}^{k_{0}})/(1+\mathfrak{p}^{k})$, and Proposition 4.2.14 and Algorithm 4.1.8 to put both structures together. The details are left to the reader, but a serious implementation should use this approach (see Exercise 22).
+
+One important special case of this that deserves mention is when e = p - 1, which is of frequent use in explicit constructions of Kummer theory (see Chapter 5). In this case, we have the following proposition.

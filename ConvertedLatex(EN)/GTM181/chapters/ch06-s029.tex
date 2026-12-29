@@ -1,0 +1,49 @@
+% Source PDF p. 122
+
+In this section we shall apply Newton's method to the computation of the zeros of polynomials. Finding the zeros of polynomials is a classical problem in mathematics and numerical analysis despite the fact that it very seldom occurs in applications. We first observe that Newton's method also works for a complex function of a complex variable, allowing the computation of complex zeros.
+
+Consider the polynomial
+\[
+p (x) = a_{0} x^{n} + a_{1} x^{n - 1} + a_{2} x^{n - 2} + \dots + a_{n - 1} x + a_{n}
+\]
+with real or complex coefficients $a_{0}, a_{1}, \ldots, a_{n}$. For the application of Newton's method, in each iteration step we need to compute the values of p and $p'$ at the point $x_{\nu}$. This can be effectively done by the Horner scheme. This is based on writing the polynomial in the form of nested multiplications
+\[
+p (z) = (\dots ((a_{0} z + a_{1}) z + a_{2}) z + \dots + a_{n - 1}) z + a_{n},
+\]
+% Source PDF p. 123
+
+which suggests the recursion
+\[
+b_{m} = b_{m - 1} z + a_{m}, \quad m = 1, \dots , n,\tag{6.10}
+\]
+starting with $b_{0} = a_{0}$. Performing these n multiplications and additions, we arrive at the value of the polynomial $p(z) = b_{n}$.
+
+For the polynomial
+\[
+p_{1} (x) := b_{0} x^{n - 1} + b_{1} x^{n - 2} + b_{2} x^{n - 3} + \dots + b_{n - 2} x + b_{n - 1},
+\]
+using (6.10) we compute
+\[
+p_{1} (x) (x - z) + b_{n} = \sum_{m = 0}^{n - 1} b_{m} x^{n - 1 - m} (x - z) + b_{n} = \sum_{m = 0}^{n} a_{m} x^{n - m} = p (x).
+\]
+This implies that for a zero z the Horner scheme provides the coefficients of the polynomial obtained by dividing p by the linear factor x - z. In addition, we have that
+\[
+p^{\prime} (x) = p_{1}^{\prime} (x) (x - z) + p_{1} (x),\tag{6.11}
+\]
+and in particular,
+\[
+p^{\prime} (z) = p_{1} (z).
+\]
+Hence, applying the Horner recursion to the polynomial $p_{1}$ yields the value of the derivative $p'(z)$. By repeating this process recursively, we can determine all the derivatives of p at the point z, since by induction, from (6.11) we obtain that
+\[
+p^{(k)} (x) = p_{1}^{(k)} (x) (x - z) + k p_{1}^{(k - 1)} (x),
+\]
+whence
+\[
+p^{(k)} (z) = k p_{1}^{(k - 1)} (z)
+\]
+follows for $k = 1, \ldots, n$. Therefore, defining recursively polynomials $p_{k}$ of degree n - k by applying the Horner scheme to the preceding polynomial $p_{k-1}$ leads to
+\[
+p^{(k)} (z) = k! p_{k} (z), \quad k = 1, \dots , n.
+\]
+We can summarize this in the following theorem.

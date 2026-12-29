@@ -1,0 +1,139 @@
+% Source PDF p. 491
+
+The syndrome decoding method that we described in §2 can be applied to decode any linear code. However, as noted there, for codes with large codimension n - k, a very large amount of information must be stored to carry it out. In this section, we will see that there are much better methods available for the Reed-Solomon codes introduced in §3—methods which exploit their extra algebraic structure. Several different but related decoding algorithms for these codes have been considered. One well-known method is due to Berlekamp and Massey (see [Bla]). With suitable modifications, it also applies to the larger class of BCH codes mentioned in §3, and it is commonly used in practice. Other algorithms paralleling the Euclidean algorithm for the GCD of two polynomials have also been considered. Our presentation will follow two papers of Fitzpatrick ([Fit1], [Fit2]) which show how Gröbner bases for modules over polynomial rings (see Chapter 5) can be used to give a framework for the computations involved. Decoding algorithms for m-dimensional cyclic codes using similar ideas have been considered by Sakata ([Sak]), Heegard-Saints ([HeS]) and others.
+
+To begin, we introduce some notation. We fix a field $F_{q}$ and a primitive element $\alpha$, and consider the Reed-Solomon code $C \subset \mathbb{F}_{q}/\langle x^{q-1} - 1\rangle$ given by a generator polynomial
+
+\[
+g = (x - \alpha) \cdot \cdot \cdot (x - \alpha^ {d - 1})
+\]
+
+of degree $d - 1$. By Proposition (3.7), we know that the dimension of $C$ is $k = q - d$, and the minimum distance of $C$ is $d$. For simplicity we will assume that $d$ is odd: $d = 2t + 1$. Then by Proposition (2.1), any error vector of weight $t$ or less should be correctable.
+
+Let $c = \sum_{j=0}^{q-2} c_j x^j$ be a codeword of $C$. Since $C$ has generator polynomial $g(x)$, this means that in $\mathbb{F}_q[x]$, $c$ is divisible by $g$. Suppose that $c$ is transmitted, but some errors are introduced, so that the received word is $y = c + e$ for some $e = \sum_{i \in I} e_i x^i$. $I$ is called the set of error locations and the coefficients $e_i$ are known as the error values. To decode, we must solve the following problem.
+
+\textbf{(4.1) Problem.} Given a received word y, determine the set of error locations I and the error values $e_{i}$. Then the decoding function will return $E^{-1}(y - e)$.
+
+The set of values $E_{j} = y(\alpha^{j}), j = 1, \ldots, d - 1$, serves the same purpose as the syndrome of the received word for a general linear code. (It is not the same thing though—the direct analog of the syndrome would be the remainder on division by the generator. See Exercise 7 below.) First, we can determine whether errors have occurred by computing the values $E_{j}$. If $E_{j} = y(\alpha^{j}) = 0$ for all $j = 1, \ldots, d - 1$, then $y$ is divisible by $g$. Assuming the error vector has a weight at most $t$, $y$ must be the codeword we intended to send. If some $E_{j} \neq 0$, then there are errors and we can try to use the information included in the $E_{j}$ to solve Problem (4.1). Note that the $E_{j}$ are the values of the error polynomial for $j = 1, \ldots, d - 1$:
+
+% Source PDF p. 492
+
+\[
+E _ {j} = y (\alpha^ {j}) = c (\alpha^ {j}) + e (\alpha^ {j}) = e (\alpha^ {j}),
+\]
+
+since c is a multiple of g. (As in Exercise 10 from §3, we could also think of the $E_{j}$ as a portion of the transform of the error polynomial.) The polynomial
+
+\[
+S (x) = \sum_ {j = 1} ^ {d - 1} E _ {j} x ^ {j - 1}
+\]
+
+is called the syndrome polynomial for y. Its degree is d - 2 or less. By extending the definition of $E_{j} = e(\alpha^{j})$ to all exponents j we can also consider the formal power series
+
+\[
+E (x) = \sum_ {j = 1} ^ {\infty} E _ {j} x ^ {j - 1}.\tag{4.2}
+\]
+
+(Since $\alpha^{q} = \alpha$, the coefficients in E are periodic, with period at most q, and consequently E is actually the series expansion of a rational function of x; see (4.3) below. One can also solve the decoding problem by finding the recurrence relation of minimal order on the coefficients in E. For the basics of this approach see Exercise 6 below.)
+
+Suppose we knew the error polynomial e. Then
+
+\[
+E _ {j} = \sum_ {i \in I} e _ {i} (\alpha^ {j}) ^ {i} = \sum_ {i \in I} e _ {i} (\alpha^ {i}) ^ {j}.
+\]
+
+By expanding in formal geometric series, $E(x)$ from (4.2) can be written as
+
+\[
+\begin{array}{c} E (x) = \sum_ {i \in I} \frac {e _ {i} \alpha^ {i}}{(1 - \alpha^ {i} x)} \\ = \frac {\Omega (x)}{\Lambda (x)}, \end{array}\tag{4.3}
+\]
+
+where
+
+\[
+\Lambda = \prod_ {i \in I} (1 - \alpha^ {i} x)
+\]
+
+% Source PDF p. 493
+
+and
+
+\[
+\Omega = \sum_{i\in I}e_{i}\alpha^{i}\prod_{\substack{j\neq i\\ j\in I}}(1 - \alpha^{j}x).
+\]
+
+The roots of $\Lambda$ are precisely the $\alpha^{-i}$ for $i \in I$. Since the error locations can be determined easily from these roots, we call $\Lambda$ the error locator polynomial. Turning to the numerator $\Omega$, we see that
+
+\[
+\deg (\Omega) \leq \deg (\Lambda) - 1.
+\]
+
+In addition,
+
+\[
+\Omega (\alpha^ {- i}) = e _ {i} \alpha^ {i} \prod_ {j \neq i, j \in I} (1 - \alpha^ {j} \alpha^ {- i}) \neq 0.
+\]
+
+Hence $\Omega$ has no roots in common with $\Lambda$. From this we deduce the important observation that the polynomials $\Omega$ and $\Lambda$ must be relatively prime.
+
+Similarly, if we consider the “tail” of the series E,
+
+\[
+\begin{array}{c} E (x) - S (x) = \sum_ {j = d} ^ {\infty} \left(\sum_ {i \in I} e _ {i} (\alpha^ {i}) ^ {j}\right) x ^ {j - 1} \\ = x ^ {d - 1} \cdot \frac {\Gamma (x)}{\Lambda (x)}, \end{array}\tag{4.4}
+\]
+
+where
+
+\[
+\Gamma = \sum_{i\in I}e_{i}\alpha^{id}\prod_{\substack{j\neq i\\ j\in I}}(1 - \alpha^{j}x).
+\]
+
+The degree of $\Gamma$ is also at most $\deg (\Lambda) - 1$.
+
+Combining (4.3) and (4.4), and writing d - 1 = 2t we obtain the relation
+
+\[
+\Omega = \Lambda S + x ^ {2 t} \Gamma .\tag{4.5}
+\]
+
+For some purposes, it will be more convenient to regard (4.5) as a congruence. The equation (4.5) implies that
+
+\[
+\Omega \equiv \Lambda S \bmod x ^ {2 t}.\tag{4.6}
+\]
+
+Conversely, if (4.6) holds, there is some polynomial $\Gamma$ such that (4.5) holds. The congruence (4.6), or sometimes its explicit form (4.5), is called the key equation for decoding.
+
+The derivation of the key equation (4.6) assumed e was known. But now consider the situation in an actual decoding problem, assuming an error vector of weight at most t. Given the received word y, S is computed. The key equation (4.6) is now viewed as a relation between the known polynomials $S, x^{2t}$, and the unknowns $\Omega, \Lambda$. Suppose a solution $(\overline{\Omega}, \overline{\Lambda})$ of the key equation is found, which satisfies the following degree conditions:
+
+% Source PDF p. 494
+
+\[
+\left\{ \begin{array}{l} \deg (\overline {{\Lambda}}) \leq t \\ \deg (\overline {{\Omega}}) <   \deg (\overline {{\Lambda}}) \end{array} \right.\tag{4.7}
+\]
+
+and in which $\overline{\Omega},\overline{\Lambda}$ are relatively prime. We claim that in such a solution $\overline{\Lambda}$ must be a factor of $x^{q-1}-1$, and its roots give the inverses of the error locations. This is a consequence of the following uniqueness statement.
+
+\textbf{(4.8) Theorem.} Let S be the syndrome polynomial corresponding to a received word y with an error of weight at most t. Up to a constant multiple, there exists a unique solution $(\Omega,\Lambda)$ of (4.6) that satisfies the degree conditions (4.7), and in which $\Omega$ and $\Lambda$ are relatively prime.
+
+\textbf{PROOF.} As above, the actual error locator $\Lambda$ and the corresponding $\Omega$ give one such solution. Let $(\overline{\Omega},\overline{\Lambda})$ be any other. From the congruences
+
+\[
+\begin{array}{l} \overline {{\Omega}} \equiv \overline {{\Lambda}} S \bmod x ^ {2 t} \\ \Omega \equiv \Lambda S \bmod x ^ {2 t}, \end{array}
+\]
+
+multiplying the second by $\overline{\Lambda}$, the first by $\Lambda$ and subtracting, we obtain
+
+\[
+\overline {{\Omega}} \Lambda \equiv \Omega \overline {{\Lambda}} \bmod x ^ {2 t}.
+\]
+
+Since the degree conditions (4.7) are satisfied for both solutions, both sides of this congruence are actually polynomials of degree at most 2t - 1, so it follows that
+
+\[
+\overline {{\Omega}} \Lambda = \Omega \overline {{\Lambda}}.
+\]
+
+Since $\Lambda$ and $\Omega$ are relatively prime, and similarly for $\overline{\Lambda}$ and $\overline{\Omega}$, $\Lambda$ must divide $\overline{\Lambda}$ and vice versa. Similarly for $\Omega$ and $\overline{\Omega}$. As a result, $\Lambda$ and $\overline{\Lambda}$ differ at most by a constant multiple. Similarly for $\Omega$ and $\overline{\Omega}$, and the constants must agree.
+
+Given a solution of (4.6) for which the conditions of Theorem (4.8) are satisfied, working backwards, we can determine the roots of $\overline{\Lambda}=0$ in $F_{q}^{*}$, and hence the error locations—if $\alpha^{-i}$ appears as a root, then $i\in I$ is an error location. Finally, the error values can be determined by the following observation.

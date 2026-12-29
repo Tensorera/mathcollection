@@ -1,0 +1,79 @@
+% Source PDF p. 240
+
+\noindent\textbf{Proposition 13.5.} The Shapley value is given by the following formulae: $\forall i = 1, \ldots, n$,
+
+\[
+\begin{array}{r c l} \phi (w) _ {i} & = & \sum_ {T \ni i} \frac {(| T | - 1) ! (n - | T |) !}{n !} (v (T) - v (T - \{i \})) \\ & = & \frac {1}{n !} \sum_ {\theta} (v (T _ {\theta} (i)) - v (T _ {\theta} ^ {0} (i))). \end{array}\tag{84}
+\]
+
+where, when $\theta$ is one of the $n!$ permutations of the set of players $N$,
+
+\[
+T _ {\theta} (i) = \{j | \theta (j) \leq \theta (i) \} \text {   and   } T _ {\theta} ^ {0} (i) = \{j | \theta (j) <   \theta (i) \}.\tag{85}
+\]
+
+\noindent\textbf{Proof.} Formulae (78) and (83) imply that
+
+\[
+\begin{array}{r c l} \phi (w) _ {i} & = & \sum_ {T \ni i} \frac {1}{| T |} \sum_ {S \subset T} (- 1) ^ {| T | - | S |} w (S) \\ & = & \sum_ {S \subset N} w (S) \left(\sum_ {T \supset S \cup \{i \}} \frac {(- 1) ^ {| T | - | S |}}{| T |}\right). \end{array}
+\]
+
+% Source PDF p. 241
+
+We set
+
+\[
+\mu_ {i} (S) := \sum_ {T \supset S \cup \{i \}} \frac {(- 1) ^ {| T | - | S |}}{| T |}.\tag{86}
+\]
+
+If $S$ does not contain $i$, then $R = S \cup \{i\}$ does contain it. Thus, it is easy to see that
+
+\[
+\begin{array}{r c l} \mu_ {i} (S) & = & \sum_ {T \supset R} \frac {(- 1) ^ {| T | - | R | + 1}}{| T |} \\ & = & - \sum_ {T \supset R = R \cup \{i \}} \frac {(- 1) ^ {| T | - | R |}}{| T |} \\ & = & - \mu_ {i} (R) \\ & = & - \mu_ {i} (S \cup \{i \}). \end{array}
+\]
+
+Whence, we may write
+
+\[
+\begin{array}{r c l} \phi (w) _ {i} & = & \sum_ {S \subset N} \mu_ {i} (S) w (S) \\ & = & \sum_ {S \ni i} \mu_ {i} (S) w (S) + \sum_ {S \not \ni i} \mu_ {i} (S) w (S) \\ & = & \sum_ {S \ni i} \mu_ {i} (S) w (S) - \sum_ {S \not \ni i} \mu_ {i} (S \cup \{i \}) w (S) \\ & = & \sum_ {S \ni i} \mu_ {i} (w (S) - w (S - \{i \})) \end{array}
+\]
+
+since, for any coalition S which does not contain i, we may write $S \cup \{i\} = T - \{i\}$ where T does contain i, and vice versa.
+
+Next we must calculate $\mu_i(S)$ when $S \ni i$. There are exactly $\begin{pmatrix} |N| - |S| \\ |T| - |S| \end{pmatrix}$ coalitions $T$ between $S$ and $N$. Thus, we obtain
+
+\[
+\begin{array}{l l} \mu_ {i} (S) & = \sum_ {S \subset T \subset N} \frac {(- 1) ^ {| T | - | S |}}{| T |} \\ & = \sum_ {| S | \leq | T | \leq | N |} (- 1) ^ {| T | - | S |} \binom {| N | - | S |} {| T | - | S |} \int_ {0} ^ {1} x ^ {| T | - 1} d x \\ & = \int_ {0} ^ {1} \sum_ {s \leq t \leq n} (- 1) ^ {t - s} \binom {n - s} {t - s} \int_ {0} ^ {1} x ^ {t - 1} d x \\ & = \int_ {0} ^ {1} x ^ {s - 1} \sum_ {o \leq t - s \leq n - s} (- 1) ^ {t - s} \binom {n - s} {t - s} x ^ {t - s} d x \\ & = \int_ {0} ^ {1} x ^ {s - 1} (1 - x) ^ {n - s} d x. \end{array}
+\]
+
+But we know how to calculate this integral:
+
+\[
+\mu_ {i} (S) = \int_ {0} ^ {1} x ^ {| S | - 1} (1 - x) ^ {n - | S |} d x = \frac {(| S | - 1) ! (n - | S |) !}{n !}.
+\]
+
+% Source PDF p. 242
+
+This gives the first formula. To derive the second formula, we fix a coalition T and $i \in T$. The number of permutations $n!$ such that $T = T_{\theta}(i)$ is equal to $(|T| - 1)! (n - |T|)!$, since the members of $T - \{i\}$ and N - T may be arbitrarily permuted. \ensuremath{\square}
+
+This formula may be interpreted by the following scenario. We fix one of the $n!$ permutations of the players at random (with probability $\frac{1}{n!}$ ). For a permutation $\theta$, we consider the difference between the losses $v(T_{\theta}(i)) - v(T_{\theta}^{0}(i))$, which we interpret as the loss of the $i$ th player in this ordering. Then, the $i$ th component of the Shapley value is the mathematical expectation of these losses.
+
+As in the case of generalised games, the Shapley value may be justified by a system of axioms, which we define below:
+
+Efficiency Axiom
+
+\[
+\sum_ {i = 1} ^ {n} \phi (w) _ {i} = w (N).\tag{87}
+\]
+
+Symmetry axiom If $\theta$ is a permutation, and if $\theta * w$ is defined by $(\theta * w)(S) = w(\theta(S))$, then
+
+\[
+\phi (\theta * w) = \theta * \phi (w).\tag{88}
+\]
+
+Redundant-players axiom A player $i$ is said to be redundant if $\forall S \subset N, v(S) = v(S \cup \{i\})$. The axiom states that
+
+\[
+\text {   for   any   redundant   player,   } \phi (w) _ {i} = 0.\tag{89}
+\]

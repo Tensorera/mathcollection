@@ -1,0 +1,82 @@
+% Source PDF p. 533
+
+We continue the development of the BMS decoding algorithm from §2, keeping all notation and standing assumptions from §1 and §2.
+
+\[
+F r o m \Sigma_ {k - 1} a n d \Delta_ {k - 1} t o \Sigma_ {k} a n d \Delta_ {k}
+\]
+
+Our goal in this section is to study the changes that occur in one InfoUpdate step from the main loop in step 2 of (2.18). By Exercise 7 of §2 and the definition of the $\delta_k$ and $\sigma_k$, the following are possible.
+
+\noindent\textbullet Some $s \in \Sigma_{k-1}$ can "switch" into $\Delta_k$.
+
+\noindent\textbullet In the process, the set $\delta_{k}$ can pick up elements that were not in $\delta_{k-1}$ from $\Sigma_{k-1}$. Elements from $\delta_{k-1}$ that are no longer $\gg$-maximal may also not appear in $\delta_{k}$.
+
+\noindent\textbullet Similarly, elements from $\sigma_{k-1}$ can “switch” into $\Delta_k$, and $\sigma_k$ can pick up new $\gg$-minimal elements of the remaining set $\Sigma_k$.
+
+A large part of the “action” of the BMS algorithm occurs in connection with the three sets
+
+\[
+W _ {k} = \Delta_ {k} \setminus \Delta_ {k - 1} = \Delta_ {k} \cap \Sigma_ {k - 1}, \quad \sigma_ {k} \setminus \sigma_ {k - 1}, \quad \text { and } \quad \sigma_ {k - 1} \setminus \sigma_ {k}.
+\]
+
+($W_{k}$ is precisely the set of $s \in \Sigma_{k-1}$ that “switch” into $\Delta_{k}$.) Hence it will be vital to understand them.
+
+We start by pushing the line of reasoning leading to Lemma (2.10) a bit further.
+
+\textbf{(3.1) Lemma.}
+
+a. $\mathrm{sp}_e\circ \mathrm{sp}_e$ is the identity mapping on $\Delta (e)$
+
+\[
+\text { b. } \operatorname{fl} _ {e} (\operatorname{sp} _ {e} (s)) = \operatorname{fl} _ {e} (s) \text {   for   all   } s \in \Delta (e).
+\]
+
+\textbf{PROOF.} By part b of Exercise 3 of §2, it follows that $\mathrm{sp}_e(\mathrm{sp}_e(s)) \leq s$ for all $s \in \Delta(e)$. This observation and Lemma (2.10) imply that $\mathrm{sp}_e \circ \mathrm{sp}_e$ is a bijective and nonincreasing mapping from $\Delta(e)$ to itself. Since $\Delta(e)$ is a finite set, it is easy to see that $\mathrm{sp}_e \circ \mathrm{sp}_e$ must be the identity mapping. See Exercise 2 below.
+
+For part b, we use the definition of $fl_{e}$ and part a to see
+
+\[
+\operatorname{fl} _ {e} \left(\operatorname{sp} _ {e} (s)\right) = \operatorname{sp} _ {e} (s) \oplus \operatorname{sp} _ {e} \left(\operatorname{sp} _ {e} (s)\right) = \operatorname{sp} _ {e} (s) \oplus s = \operatorname{fl} _ {e} (s),
+\]
+
+which is what we wanted to show.
+
+Next, we derive an important symmetry property of $W_{k}$.
+
+% Source PDF p. 534
+
+\textbf{(3.2) Proposition.}
+
+a. $W_{k} = \{s\in \Delta_{k}:\mathrm{fl}_{e}(s) = k\}$
+
+b. If $s \in W_k$, then $k \gg s$. Moreover, $s \in W_k$ if and only if $k \ominus s \in W_k$.
+c. $\max_{\gg}(W_k) = \{k \ominus s : s \in \sigma_{k-1} \setminus \sigma_k\}$.
+
+\textbf{PROOF.} The definitions of $\Delta_{k}$ and $fl_{e}$ easily imply that
+
+\[
+\Delta_ {k} = \{s \in \mathbb {Z} _ {\geq 0}: \mathrm{fl} _ {e} (s) \leq k \}.
+\]
+
+Part a now follows immediately.
+
+We turn to part b. Part a shows $k = s \oplus \mathrm{sp}_{e}(s)$, so $k \gg s$ and $k \ominus s$ exists. Now, if $s \in W_{k}$, then $\mathrm{fl}_{e}(s) = s \oplus \mathrm{sp}_{e}(s) = k$, so $k \ominus s = \mathrm{sp}_{e}(s)$. By Lemma (3.1),
+
+\[
+\mathrm{fl} _ {e} (k \ominus s) = \mathrm{fl} _ {e} (\mathrm{sp} _ {e} (s)) = \mathrm{fl} _ {e} (s) = k,
+\]
+
+which shows $k \ominus s \in W_k$ by part a. Since it is easy to see $k \ominus (k \ominus s) = s$, the opposite implication here follows as well.
+
+We leave the proof of part c to the reader as Exercise 3.
+
+The following corollary will be used at two points later.
+
+\textbf{(3.3) Corollary.} Let $s \in \sigma_{k-1} \setminus W_k$ and $k \ominus s \in \Sigma_{k-1}$. Then $\text{fail}_e(F_{k-1}(s)) > k$, where $F_{k-1}(s)$ comes from the data structure $\text{Info}(k-1)$ in the BMS algorithm. Moreover, if $s$ is as above, then $\text{fail}_e(F_{k-1}(s)z_a) > k$ for all $a$.
+
+\textbf{PROOF.} If the first claim is false, then $\text{fail}_{e}(F_{k-1}(s)) = k$ exactly. Hence $\text{span}_{e}(F_{k-1}(s)) = k \ominus s \in \Delta_{k}$ by (2.14). Our hypotheses then imply that $k \ominus s \in W_{k}$, and Proposition (3.2) shows $s \in W_{k}$ as well. But that is a contradiction to $s \in \sigma_{k-1} \setminus W_{k}$.
+
+For the second claim, we have $\text{fail}_{e}(F_{k-1}(s)z_{a}) > k$ by part a of Exercise 8 from §2. \ensuremath{\square}
+
+Now we turn to the set $\sigma_{k} \setminus \sigma_{k-1}$ and study the effect of the mapping $t \mapsto k \ominus t$ on this set.

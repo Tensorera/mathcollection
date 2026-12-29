@@ -1,0 +1,165 @@
+% Source PDF p. 114
+
+A more powerful method is to recognize the sum $s_{n}$ as a convolution product. In this case $S(z) = A(z)B(z)$, and we may be able to compute the product $A(z)B(z)$ efficiently.
+
+As a start, consider the sum $s_{n} = \sum_{k=0}^{n} \binom{2k}{k} 4^{-k}$. To make it into a convolution we write it as $s_{n} = 4^{-n} \sum_{k=0}^{n} \binom{2k}{k} 4^{n-k}$. The inner sum is now the convolution of the two series $\sum_{n \geq 0} \binom{2n}{n} z^{n} = \frac{1}{\sqrt{1-4z}}$ and $\sum_{n \geq 0} 4^{n} z^{n} = \frac{1}{1-4z}$. The product is $(1 - 4z)^{-3/2}$, und thus the nth coefficient is $\binom{-3/2}{n} (-4)^{n}$. Exercise 1.16 now finishes the work, $s_{n} = \frac{1}{4^{n}} (2n + 1) \binom{2n}{n}$.
+
+% Source PDF p. 115
+
+When the sum contains $\binom{n}{k}$, then binomial convolution is called for. Suppose we want to compute $s_{n} = \sum_{k=1}^{n} (-1)^{k-1} k\binom{n}{k} r^{n-k}$. This is the n-th coefficient of the binomial convolution of $\sum_{n \geq 1} (-1)^{n-1} n \frac{z^n}{n!} = z \sum_{n \geq 0} \frac{(-z)^n}{n!} = ze^{-z}$ and $\sum_{n \geq 0} \frac{(rz)^n}{n!} = e^{rz}$. Now $ze^{(r-1)z} = \sum \frac{(r-1)^{n-1} z^n}{(n-1)!} = \sum \frac{n(r-1)^{n-1} z^n}{n!}$, and we conclude that
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \sum_ {k = 1} ^ {n} (- 1) ^ {k - 1} k \binom {n} {k} r ^ {n - k} = n (r - 1) ^ {n - 1} \quad (n \geq 1).$}
+\]
+
+"Free Parameter" Method.
+
+Both methods discussed so far have n as limit in the summation. When n does not appear explicitly in the summation, we may consider n as a “free” parameter, treat $s_{n}$ as a coefficient of $F(z) = \sum s_{n}z^{n}$, change the order of the summations on n and k, and try to compute the inner sum. This method (called “snake oil” by H. Wilf) often provides amazingly simple proofs.
+
+\textbf{Example.} We want to compute
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle s _ {n} = \sum_ {k \geq 0} \binom{n + k}{m + 2 k} \binom{2 k}{k} \frac {(- 1) ^ {k}}{k + 1} (m, n \in \mathbb {N} _ {0}).$}
+\]
+
+We treat n as a “free” parameter, and set
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle F (z) = \sum_ {n \geq 0} \left[ \sum_ {k \geq 0} {\binom {n + k} {m + 2 k}} {\binom {2 k} {k}} \frac {(- 1) ^ {k}}{k + 1} \right] z ^ {n}.$}
+\]
+
+Interchanging summation gives
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle F (z) = \sum_ {k \geq 0} \binom {2 k} {k} \frac {(- 1) ^ {k}}{k + 1} z ^ {- k} \sum_ {n \geq 0} \binom {n + k} {m + 2 k} z ^ {n + k}.$}
+\]
+
+Now the inner sum is $\frac{z^{m + 2k}}{(1 - z)^{m + 2k + 1}}$ (see the list in Section 2.1). Thus
+
+% Source PDF p. 116
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \begin{array}{l} F (z) = \frac {z ^ {m}}{(1 - z) ^ {m + 1}} \sum_ {k \geq 0} \frac {1}{k + 1} \binom {2 k} {k} \left(\frac {- z}{(1 - z) ^ {2}}\right) ^ {k} \\ = \frac {z ^ {m}}{(1 - z) ^ {m + 1}} \sum_ {k \geq 0} C _ {k} \left(\frac {- z}{(1 - z) ^ {2}}\right) ^ {k} (C _ {k} = \text {Catalan}) \\ = \frac {z ^ {m}}{(1 - z) ^ {m + 1}} \frac {1 - \sqrt {1 + \frac {4 z}{(1 - z) ^ {2}}}}{\frac {- 2 z}{(1 - z) ^ {2}}} = \frac {- z ^ {m - 1}}{2 (1 - z) ^ {m - 1}} \left(1 - \frac {1 + z}{1 - z}\right) \\ = \frac {z ^ {m}}{(1 - z) ^ {m}} = z \frac {z ^ {m - 1}}{(1 - z) ^ {m}}. \end{array}$}
+\]
+
+But this generating function is again in our list, and we obtain the stupendously simple result
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle s _ {n} = \binom{n - 1}{m - 1} \text {   for   } m \geq 1, s _ {n} = [ n = 0 ] \text {   for   } m = 0.$}
+\]
+
+\textbf{Example.} One of the nicest examples in which this approach works concerns the Delannoy numbers $D_{m,n}$. Recall that we noted that $D_{m,n} = \sum_{k \geq 0} \binom{m}{k} \binom{n+k}{m}$ in Exercise 1.24 and found the generating function $\sum_{m,n} D_{m,n} y^{m} z^{n} = \frac{1}{1 - y - z - y z}$ in Exercise 3.27. Now we want to compute the generating function $D(z) = \sum_{n \geq 0} D_{n,n} z^{n}$ of the central Delannoy numbers $D_{n,n}$.
+
+We have $\binom{n}{k}\binom{n+k}{k}=\binom{2k}{k}\binom{n+k}{2k}$. Thus by our familiar argument,
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \begin{array}{l} D (z) = \sum_ {n \geq 0} \sum_ {k \geq 0} \binom {2 k} {k} \binom {n + k} {2 k} z ^ {n} \\ \quad = \sum_ {k \geq 0} \binom {2 k} {k} z ^ {- k} \sum_ {n \geq 0} \binom {n + k} {2 k} z ^ {n + k} \\ \quad = \sum_ {k \geq 0} \binom {2 k} {k} z ^ {- k} \frac {z ^ {2 k}}{(1 - z) ^ {2 k + 1}} = \frac {1}{1 - z} \sum_ {k \geq 0} \binom {2 k} {k} \left(\frac {z}{(1 - z) ^ {2}}\right) ^ {k} \\ \quad = \frac {1}{1 - z} \frac {1}{\sqrt {1 - \frac {4 z}{(1 - z) ^ {2}}}} = \frac {1}{\sqrt {1 - 6 z + z ^ {2}}}. \end{array}$}
+\]
+
+Once we know the generating function we can try to extract a recurrence out of it.
+
+From $D(z) = (1 - 6z + z^2)^{-1/2}$ we obtain
+
+% Source PDF p. 117
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle {\frac {D ^ {\prime} (z)}{D (z)}} = - {\frac {1}{2}} \cdot {\frac {- 6 + 2 z}{1 - 6 z + z ^ {2}}} = {\frac {3 - z}{1 - 6 z + z ^ {2}}};$}
+\]
+
+thus
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle D ^ {\prime} (z) (1 - 6 z + z ^ {2}) = D (z) (3 - z).$}
+\]
+
+Comparing coefficients for $z^{n-1}$, this translates into
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle n D _ {n, n} - 6 (n - 1) D _ {n - 1, n - 1} + (n - 2) D _ {n - 2, n - 2} = 3 D _ {n - 1, n - 1} - D _ {n - 2, n - 2},$}
+\]
+
+and we obtain the unexpected recurrence
+
+\[
+\adjustbox{max width=.89\linewidth}{$\displaystyle n D _ {n, n} = (6 n - 3) D _ {n - 1, n - 1} - (n - 1) D _ {n - 2, n - 2} \quad (n \geq 1).$}\tag{2}
+\]
+
+Power Sums.
+
+As a final example of summation techniques let us study the classical problem of evaluating the m-th power sums $P_{m}(n) = \sum_{k=0}^{n-1} k^{m}$. The first values are
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \begin{array}{l} P _ {0} (n) = n, \\ P _ {1} (n) = \sum_ {k = 0} ^ {n - 1} k = \binom {n} {2} = \frac {n ^ {2}}{2} - \frac {n}{2}, \\ P _ {2} (n) = \sum_ {k = 0} ^ {n - 1} k ^ {2} = \frac {(n - 1) (n - \frac {1}{2}) n}{3} = \frac {n ^ {3}}{3} - \frac {n ^ {2}}{2} + \frac {n}{6}, \\ P _ {3} (n) = \sum_ {k = 0} ^ {n - 1} k ^ {3} = \binom {n} {2} ^ {2} = \frac {n ^ {4}}{4} - \frac {n ^ {3}}{2} + \frac {n ^ {2}}{4}. \end{array}$}
+\]
+
+It appears that $P_{m}(n)$ is always a polynomial in n of degree $m + 1$ and leading coefficient $\frac{1}{m+1}$. To determine $P_{m}(n)$ we use exponential generating functions. Let
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \hat {P} (z, n) = \sum_ {m \geq 0} P _ {m} (n) \frac {z ^ {m}}{m !}.$}
+\]
+
+Substituting for $P_{m}(n)$ we get
+
+\[
+\adjustbox{max width=.89\linewidth}{$\displaystyle \begin{array}{c} \hat {P} (z, n) = \sum_ {m \geq 0} \left(\sum_ {k = 0} ^ {n - 1} k ^ {m}\right) \frac {z ^ {m}}{m !} = \sum_ {k = 0} ^ {n - 1} \left(\sum_ {m \geq 0} \frac {(k z) ^ {m}}{m !}\right) \\ = \sum_ {k = 0} ^ {n - 1} e ^ {k z} = \frac {e ^ {n z} - 1}{e ^ {z} - 1}. \end{array}$}\tag{3}
+\]
+
+% Source PDF p. 118
+
+Now we set
+
+\[
+\adjustbox{max width=.89\linewidth}{$\displaystyle \frac {z}{e ^ {z} - 1} = \sum_ {n \geq 0} B _ {n} \frac {z ^ {n}}{n !} =: \hat {B} (z).$}\tag{4}
+\]
+
+The coefficients $B_{n}$ are called the Bernoulli numbers. Notice that $\frac{z}{e^{z}-1}$ is well defined, since $e^{z}-1$ has constant coefficient 0, whence $\frac{e^{z}-1}{z}$ is invertible. The equality $\hat{B}(z)(e^{z}-1)=z$ implies by convolution
+
+\[
+\adjustbox{max width=.89\linewidth}{$\displaystyle \sum_ {k = 0} ^ {n - 1} \binom {n} {k} B _ {k} = [ n = 1 ],$}\tag{5}
+\]
+
+and the $B_{n}$ can be successively computed. We obtain for n = 1, $B_{0} = 1$, and for n = 2, $B_{0} + 2B_{1} = 0$; thus $B_{1} = -\frac{1}{2}$. The first Bernoulli numbers are given in the table:
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \begin{array}{c c c c c c c c c c} n & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\ B _ {n} & 1 & - \frac {1}{2} & \frac {1}{6} & 0 & - \frac {1}{3 0} & 0 & \frac {1}{4 2} & 0 & - \frac {1}{3 0} \end{array}$}
+\]
+
+It appears that $B_{2n+1} = 0$ for all $n \geq 1$. Indeed, if we add $\frac{z}{2}$ to both sides of (4), the linear term in $\hat{B}(z)$ vanishes, and we obtain for the left-hand side
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle {\frac {z}{e ^ {z} - 1}} + {\frac {z}{2}} = {\frac {z}{2}} {\frac {e ^ {z} + 1}{e ^ {z} - 1}}.$}
+\]
+
+This is an even function, $F(z) = F(-z)$, and so $B_{2n+1} = 0$ for $n \geq 1$. The rest is easy. We consider $\hat{B}(z)(e^{nz} - 1)$ and look at the coefficient $\frac{[z^{m+1}]}{(m+1)!}$. On the one hand, by (4) and (3) we have
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \hat {B} (z) (e ^ {n z} - 1) = z \frac {e ^ {n z} - 1}{e ^ {z} - 1} = z \hat {P} (z, n);$}
+\]
+
+hence this coefficient is $(m+1)P_{m}(n)$. On the other hand, binomial convolution of $\hat{B}(z)$ and $(e^{nz}-1)$ gives $\sum_{k=0}^{m}\binom{m+1}{k}B_{k}n^{m+1-k}$, and thus the final result
+
+\[
+\adjustbox{max width=.89\linewidth}{$\displaystyle \sum_ {k = 0} ^ {n - 1} k ^ {m} = \frac {1}{m + 1} \sum_ {k = 0} ^ {m} \binom {m + 1} {k} B _ {k} n ^ {m + 1 - k} \quad (m \geq 0)  .$}\tag{6}
+\]
+
+For m = 4 we get from the list of Bernoulli numbers
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \sum_ {k = 0} ^ {n - 1} k ^ {4} = \frac {1}{5} \left(n ^ {5} - \frac {5}{2} n ^ {4} + \frac {5}{3} n ^ {3} - \frac {1}{6} n\right).$}
+\]
+
+% Source PDF p. 119
+
+The identity $\sum_{m\geq0}P_{m}(n)\frac{z^{m}}{m!}=\frac{e^{nz}-1}{e^{z}-1}$ reveals some nice properties of the polynomial $P_{m}(n)$. First it is clear that $P_{m}(1)=0$ for $m\geq1$, and $P_{m}(0)=0$. Now consider $P_{m}(1-n)$. By multiplying numerator and denominator by $e^{-z}$ we obtain
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \frac {e ^ {(1 - n) z} - 1}{e ^ {z} - 1} = \frac {e ^ {- n z} - e ^ {- z}}{1 - e ^ {- z}} = - \frac {e ^ {- n z} - 1}{e ^ {- z} - 1} + \frac {1 - e ^ {- z}}{1 - e ^ {- z}}$}
+\]
+
+and thus
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle P _ {m} (1 - n) = (- 1) ^ {m + 1} P _ {m} (n) \text { for } m \geq 1.$}
+\]
+
+In particular, $P_{m}(\frac{1}{2}) = 0$ for $m \geq 2$ even, and since $P_{m}(2) = 1$ for $m \geq 1$, we get $P_{m}(-1) = (-1)^{m + 1}$.

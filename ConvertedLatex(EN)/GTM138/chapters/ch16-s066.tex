@@ -1,0 +1,27 @@
+% Source PDF p. 428
+
+\subsection*{7.6.2 Computing the Hilbert Class Polynomials}
+
+Our second goal is to compute the equation of degree $h(D)$ satisfied by $j(\tau)$, which we will call the Hilbert class polynomial for the discriminant D. For this we directly apply Theorem 7.2.14. This leads to the following algorithm, which is closely modeled on Algorithm 5.3.5.
+
+\par\medskip\noindent\textbf{Algorithm 7.6.1} (Hilbert Class Polynomial). Given a negative discriminant D, this algorithm computes the monic polynomial of degree $h(D)$ in Z[X] of which $j((D + \sqrt{D})/2)$ is a root. We make use of a polynomial variable P.
+
+\par\noindent\textbf{1. [Initialize]} Set $P \leftarrow 1$, $b \leftarrow D \mod 2$ and $B \leftarrow \left\lfloor \sqrt{|D|/3} \right\rfloor$.
+
+\par\noindent\textbf{2. [Initialize a]} Set $t \leftarrow (b^{2} - D)/4$, $a \leftarrow b$, and if $a \leq 1$, set $a \leftarrow 1$ and go to step 4.
+
+\par\noindent\textbf{3. [Test]} If $a \nmid t$ go to step 4. Otherwise compute $j \leftarrow j((-b + \sqrt{D}) / (2a))$ using the above formulas. Now if $a = b$ or $a^2 = t$ or $b = 0$ set $P \leftarrow P \cdot (X - j)$, else set $P \leftarrow P \cdot (X^2 - 2\operatorname{Re}(j)X + |j|^2)$.
+
+4. [Loop on $a$ ] Set $a \leftarrow a + 1$. If $a^2 \leq t$, go to step 3.
+
+\par\noindent\textbf{5. [Loop on b]} Set $b \leftarrow b + 2$. If $b \leq B$ go to step 2, otherwise round the coefficients of P to the nearest integer, output P and terminate the algorithm.
+
+An important remark must be made, otherwise this algorithm would not make much sense. The final coefficients of P (known to be integers) must be computed within an error of 0.5 at most. For this, we need to make some a priori estimate on the size of the coefficients of P. In practice, we look at the constant term, which is usually not far from being the largest. This term is equal to the product of the values $j((-b + \sqrt{D})/(2a))$ over all reduced forms $(a, b, c)$, and the modulus of this is approximately equal to $e^{\pi\sqrt{|D|}/(2a)}$ hence the modulus of the constant term is relatively close to $10^{k}$, where
+
+\[
+\fitformula{k = \frac {\pi \sqrt {| D |}}{\ln (1 0)} \sum \frac {1}{a},}
+\]
+
+the sum running over all reduced forms $(a,b,c)$ of discriminant $D$.
+
+Hence in step 3, the computation of the j-values should be done with at least $k+10$ significant digits, 10 being an empirical constant which is sufficient in practice. Note that the value of $\sum 1/a$ is not known in advance, so it should be computed independently (by again applying a variant of Algorithm 5.3.5), since this will in any case take a negligible proportion of the time spent.
