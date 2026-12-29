@@ -9,7 +9,7 @@
 | Stage | Complete / applicable | Complete % | Active | Partial | Pending | Blocked | Paused | N/A |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Typesetting | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
-| Astra (local) | 72 / 304 | 23.7% | 1 | 0 | 231 | 0 | 0 | 0 |
+| Astra (local) | 75 / 304 | 24.7% | 1 | 0 | 228 | 0 | 0 | 0 |
 | Proofreading on main | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
 | Solutions | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
@@ -94,10 +94,10 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM067](ConvertedLatex%28EN%29/GTM067/) | Local Fields | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM068](ConvertedLatex%28EN%29/GTM068/) | Linear Operators in Hilbert Spaces | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM069](ConvertedLatex%28EN%29/GTM069/) | Cyclotomic Fields II | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM070](ConvertedLatex%28EN%29/GTM070/) | Singular Homology Theory | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
-| [GTM071](ConvertedLatex%28EN%29/GTM071/) | Riemann Surfaces | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM072](ConvertedLatex%28EN%29/GTM072/) | Classical Topology and Combinatorial Group Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM073](ConvertedLatex%28EN%29/GTM073/) | Algebra | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM070](ConvertedLatex%28EN%29/GTM070/) | Singular Homology Theory | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM071](ConvertedLatex%28EN%29/GTM071/) | Riemann Surfaces | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM072](ConvertedLatex%28EN%29/GTM072/) | Classical Topology and Combinatorial Group Theory | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM073](ConvertedLatex%28EN%29/GTM073/) | Algebra | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
 | [GTM074](ConvertedLatex%28EN%29/GTM074/) | Multiplicative Number Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM075](ConvertedLatex%28EN%29/GTM075/) | Basic Theory of Algebraic Groups and Lie Algebras | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM076](ConvertedLatex%28EN%29/GTM076/) | Algebraic Geometry | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
