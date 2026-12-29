@@ -1,0 +1,66 @@
+# GTM214 · 8.4
+
+- **Statement:** [ch08-s04-ex01-exercises.tex](../../../ConvertedLatex%28EN%29/GTM214/chapters/ch08-s04-ex01-exercises.tex)
+- **Status:** Solved
+
+The remark says that the generator of a translation invariant Brownian motion (Definition 8.3.2) is a second order operator with constant coefficients. We prove it, with the coefficient of $\frac{\partial^2f}{\partial x^j\partial x^k}$ equal to
+
+```math
+a^{jk}=\lim_{t\searrow0}\frac1{2t}\int_{|z|\le\varepsilon}z^jz^kP(t,0,z)\,dz .
+```
+
+(The factor $\frac12$ is missing in the text: for the heat kernel, whose generator is $\Delta$, $\frac1t\int z^jz^kP=2\delta^{jk}$.)
+
+Write $\mu_t$ for the measure $P(t,0,\cdot)$. By translation invariance $T_tf(x)=\int f(x+z)\thinspace d\mu_t(z)$, $\mu_{s+t}=\mu_s\ast \mu_t$, $\mu_t(\mathbb R^d)=1$, and by (8.3.8)
+
+```math
+\frac1t\mu_t(\{|z|>\varrho\})\to0\quad(t\searrow0)\ \text{ for every }\varrho>0.\tag{1}
+```
+
+**Step 1 (characteristic functions).** Let $\hat\mu_t(\xi)=\int e^{i\xi\cdot z}d\mu_t(z)$. Then $\hat\mu_{s+t}=\hat\mu_s\hat\mu_t$, and $\hat\mu_t(\xi)\to1$ as $t\to0$ by (1). So $\hat\mu_t(\xi)=e^{t\psi(\xi)}$ for some $\psi(\xi)\in\mathbb C$, and
+
+```math
+\psi(\xi)=\lim_{t\searrow0}\frac1t\int(e^{i\xi\cdot z}-1)\,d\mu_t(z)=\lim_{t\searrow0}\frac1t\int_{|z|\le\varepsilon}(e^{i\xi\cdot z}-1)\,d\mu_t(z)
+```
+
+for every $\varepsilon\gt 0$, by (1).
+
+**Step 2 (the limits exist).** For $\varepsilon\in(0,1]$ put
+
+```math
+A_t^{jk}(\varepsilon)=\frac1t\int_{|z|\le\varepsilon}z^jz^kd\mu_t,\qquad B_t^j(\varepsilon)=\frac1t\int_{|z|\le\varepsilon}z^jd\mu_t .
+```
+
+By (1), $A_t(\varepsilon)-A_t(1)\to0$ and $B_t(\varepsilon)-B_t(1)\to0$ as $t\to0$, so limits, if they exist, do not depend on $\varepsilon$. For $|\xi|\le1$, $|z|\le1$ we have $1-\cos(\xi\cdot z)\ge\frac14(\xi\cdot z)^2$. So
+
+```math
+\tfrac14\sum_{j,k}\xi_j\xi_kA_t^{jk}(1)\le\frac1t\int_{|z|\le1}(1-\cos\xi\cdot z)\,d\mu_t\to-\mathop{\mathrm{Re}}\psi(\xi).
+```
+
+Taking $\xi=e_1,\dots,e_d$, we see that $\mathop{\mathrm{tr}}A_t(1)\le C$ for small $t$. Next, $|1-\cos s-\frac{s^2}2|\le|s|^3$ and $|\sin s-s|\le|s|^3$ for $|s|\leq 1$ give, for $|\xi|\le1$,
+
+```math
+\Bigl|\frac1t\int_{|z|\le\varepsilon}(1-\cos\xi\cdot z)d\mu_t-\tfrac12\xi^TA_t(\varepsilon)\xi\Bigr|\le\varepsilon C,\qquad\Bigl|\frac1t\int_{|z|\le\varepsilon}\sin(\xi\cdot z)d\mu_t-\xi\cdot B_t(\varepsilon)\Bigr|\le\varepsilon C .
+```
+
+Let $t\to0$. As $A_t(\varepsilon)$ and $B_t(\varepsilon)$ may be replaced by $A_t(1)$ and $B_t(1)$, the upper and lower limits of $\frac12\xi^TA_t(1)\xi$ differ from $-\mathop{\mathrm{Re}}\psi(\xi)$, and those of $\xi\cdot B_t(1)$ from $\mathop{\mathrm{Im}}\psi(\xi)$, by at most $\varepsilon C$, for every $\varepsilon$. So the limits exist: $\frac12A_t\to(a^{jk})$ and $B_t\to b$. Clearly $a^{jk}=a^{kj}$, and $(a^{jk})$ is positive semidefinite, in particular $a^{jj}\ge0$.
+
+**Step 3 (the generator).** Let $f\in C^2(\mathbb R^d)$ be such that $f$ and its derivatives up to order 2 are bounded and uniformly continuous. Let $\omega$ be a modulus of continuity of $D^2f$. By Taylor's formula, for $|z|\le\varepsilon$,
+
+```math
+f(x+z)-f(x)=\sum_jz^jf_{x^j}(x)+\tfrac12\sum_{j,k}z^jz^kf_{x^jx^k}(x)+R,\qquad|R|\le C_d\,|z|^2\omega(\varepsilon).
+```
+
+Hence, uniformly in $x$,
+
+```math
+\frac{T_tf(x)-f(x)}t=\sum_jB_t^j(\varepsilon)f_{x^j}(x)+\tfrac12\sum_{j,k}A_t^{jk}(\varepsilon)f_{x^jx^k}(x)+O\Bigl(\omega(\varepsilon)\mathop{\mathrm{tr}}A_t(\varepsilon)\Bigr)+O\Bigl(\sup|f|\,\frac{\mu_t(|z|>\varepsilon)}t\Bigr).
+```
+
+Let $t\to0$ and then $\varepsilon\to0$. The quotient converges uniformly, so $f\in D(A)$ and
+
+```math
+Af=\sum_{j,k}a^{jk}\frac{\partial^2f}{\partial x^j\partial x^k}+\sum_jb^j\frac{\partial f}{\partial x^j},
+```
+
+with constant coefficients, because of the translation invariance. $\square$
