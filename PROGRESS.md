@@ -9,7 +9,7 @@
 | Stage | Complete / applicable | Complete % | Active | Partial | Pending | Blocked | Paused | N/A |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Typesetting | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
-| Astra (local) | 211 / 304 | 69.4% | 2 | 0 | 91 | 0 | 0 | 0 |
+| Astra (local) | 217 / 304 | 71.4% | 2 | 0 | 85 | 0 | 0 | 0 |
 | Proofreading on main | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
 | Solutions | 9 / 304 | 3.0% | 0 | 1 | 294 | 0 | 0 | 0 |
@@ -235,14 +235,14 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM207](ConvertedLatex%28EN%29/GTM207/) | Algebraic Graph Theory | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM208](ConvertedLatex%28EN%29/GTM208/) | Analysis for Applied Mathematics | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM209](ConvertedLatex%28EN%29/GTM209/) | A Short Course on Spectral Theory | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM210](ConvertedLatex%28EN%29/GTM210/) | Number Theory in Function Fields | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
-| [GTM211](ConvertedLatex%28EN%29/GTM211/) | Algebra | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
-| [GTM212](ConvertedLatex%28EN%29/GTM212/) | Lectures on Discrete Geometry | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM213](ConvertedLatex%28EN%29/GTM213/) | From Holomorphic Functions to Complex Manifolds | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM214](ConvertedLatex%28EN%29/GTM214/) | Partial Differential Equations | ✅ | ⬜ | ⬜ | 🟡 | 🟡 | ⬜ | — |
-| [GTM215](ConvertedLatex%28EN%29/GTM215/) | Algebraic Functions and Projective Curves | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM216](ConvertedLatex%28EN%29/GTM216/) | Matrices | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM217](ConvertedLatex%28EN%29/GTM217/) | Model Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM210](ConvertedLatex%28EN%29/GTM210/) | Number Theory in Function Fields | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM211](ConvertedLatex%28EN%29/GTM211/) | Algebra | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM212](ConvertedLatex%28EN%29/GTM212/) | Lectures on Discrete Geometry | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM213](ConvertedLatex%28EN%29/GTM213/) | From Holomorphic Functions to Complex Manifolds | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM214](ConvertedLatex%28EN%29/GTM214/) | Partial Differential Equations | ✅ | ✅ | ⬜ | 🟡 | 🟡 | ⬜ | — |
+| [GTM215](ConvertedLatex%28EN%29/GTM215/) | Algebraic Functions and Projective Curves | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM216](ConvertedLatex%28EN%29/GTM216/) | Matrices | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
+| [GTM217](ConvertedLatex%28EN%29/GTM217/) | Model Theory | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
 | [GTM218](ConvertedLatex%28EN%29/GTM218/) | Introduction to Smooth Manifolds | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM219](ConvertedLatex%28EN%29/GTM219/) | The Arithmetic of Hyperbolic 3-Manifolds | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM220](ConvertedLatex%28EN%29/GTM220/) | Smooth Manifolds and Observables | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
