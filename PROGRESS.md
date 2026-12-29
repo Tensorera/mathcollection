@@ -9,7 +9,7 @@
 | Stage | Complete / applicable | Complete % | Active | Partial | Pending | Blocked | Paused | N/A |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Typesetting | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
-| Astra (local) | 112 / 304 | 36.8% | 1 | 0 | 191 | 0 | 0 | 0 |
+| Astra (local) | 115 / 304 | 37.8% | 1 | 0 | 188 | 0 | 0 | 0 |
 | Proofreading on main | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
 | Solutions | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
@@ -134,11 +134,11 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM106](ConvertedLatex%28EN%29/GTM106/) | The Arithmetic of Elliptic Curves | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM107](ConvertedLatex%28EN%29/GTM107/) | Applications of Lie Groups to Differential Equations | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM108](ConvertedLatex%28EN%29/GTM108/) | Holomorphic Functions and Integral Representations in Several Complex Variables | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM109](ConvertedLatex%28EN%29/GTM109/) | Univalent Functions and Teichmüller Spaces | ✅ | 🔵 | ⬜ | ⬜ | ⬜ | ⬜ | Astra (review) |
-| [GTM110](ConvertedLatex%28EN%29/GTM110/) | Algebraic Number Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM111](ConvertedLatex%28EN%29/GTM111/) | Elliptic Curves | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM109](ConvertedLatex%28EN%29/GTM109/) | Univalent Functions and Teichmüller Spaces | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | — |
+| [GTM110](ConvertedLatex%28EN%29/GTM110/) | Algebraic Number Theory | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM111](ConvertedLatex%28EN%29/GTM111/) | Elliptic Curves | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM112](ConvertedLatex%28EN%29/GTM112/) | Elliptic Functions | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM113](ConvertedLatex%28EN%29/GTM113/) | Brownian Motion and Stochastic Calculus | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM113](ConvertedLatex%28EN%29/GTM113/) | Brownian Motion and Stochastic Calculus | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
 | [GTM114](ConvertedLatex%28EN%29/GTM114/) | A Course in Number Theory and Cryptography | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM115](ConvertedLatex%28EN%29/GTM115/) | Differential Geometry: Manifolds, Curves, and Surfaces | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM116](ConvertedLatex%28EN%29/GTM116/) | Measure and Integral | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | — |
