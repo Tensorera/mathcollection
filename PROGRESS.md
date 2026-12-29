@@ -9,7 +9,7 @@
 | Stage | Complete / applicable | Complete % | Active | Partial | Pending | Blocked | Paused | N/A |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Typesetting | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
-| Astra (local) | 79 / 304 | 26.0% | 1 | 0 | 224 | 0 | 0 | 0 |
+| Astra (local) | 82 / 304 | 27.0% | 1 | 0 | 221 | 0 | 0 | 0 |
 | Proofreading on main | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
 | Solutions | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
@@ -101,10 +101,10 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM074](ConvertedLatex%28EN%29/GTM074/) | Multiplicative Number Theory | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM075](ConvertedLatex%28EN%29/GTM075/) | Basic Theory of Algebraic Groups and Lie Algebras | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM076](ConvertedLatex%28EN%29/GTM076/) | Algebraic Geometry | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM077](ConvertedLatex%28EN%29/GTM077/) | Lectures on the Theory of Algebraic Numbers | ✅ | 🔵 | ⬜ | ⬜ | ⬜ | ⬜ | Astra (review) |
-| [GTM078](ConvertedLatex%28EN%29/GTM078/) | A Course in Universal Algebra | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM079](ConvertedLatex%28EN%29/GTM079/) | An Introduction to Ergodic Theory | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | — |
-| [GTM080](ConvertedLatex%28EN%29/GTM080/) | A Course in the Theory of Groups | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM077](ConvertedLatex%28EN%29/GTM077/) | Lectures on the Theory of Algebraic Numbers | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | — |
+| [GTM078](ConvertedLatex%28EN%29/GTM078/) | A Course in Universal Algebra | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM079](ConvertedLatex%28EN%29/GTM079/) | An Introduction to Ergodic Theory | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | — |
+| [GTM080](ConvertedLatex%28EN%29/GTM080/) | A Course in the Theory of Groups | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
 | [GTM081](ConvertedLatex%28EN%29/GTM081/) | Lectures on Riemann Surfaces | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM082](ConvertedLatex%28EN%29/GTM082/) | Differential Forms in Algebraic Topology | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM083](ConvertedLatex%28EN%29/GTM083/) | Introduction to Cyclotomic Fields | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
