@@ -1,0 +1,80 @@
+% Source PDF p. 153
+
+Let \((c_{0}, c_{1}, \ldots, c_{n-1})\) be a codeword in a BCH code with designed distance d (word length n, \(\beta\) a primitive nth root of unity). Then, by definition \(\sum_{i=0}^{n-1} c_{i} (\beta^{j})^{i} = 0\) for \(1 \leq j < d\). We wish to write this condition in another way. Observe that
+\begin{equation}
+\frac{z^{n} - 1}{z - \beta^{- i}} = \sum_{k = 0}^{n - 1} z^{k} (\beta^{- i})^{n - 1 - k} = \sum_{k = 0}^{n - 1} \beta^{i (k + 1)} z^{k}.\tag{9.2.1}
+\end{equation}
+
+It follows that
+\begin{equation}
+\sum_{i = 0}^{n - 1} \frac{c_{i}}{z - \beta^{- i}} = \frac{z^{d - 1} p (z)}{z^{n} - 1}\tag{9.2.2}
+\end{equation}
+
+for some polynomial \(p(z)\).
+
+If \(g(z)\) is any polynomial and \(g(\gamma) \neq 0\), we define \(1 / (z - \gamma)\) to be the unique polynomial mod \(g(z)\) such that \((z - \gamma) \cdot 1 / (z - \gamma) \equiv 1 \pmod{g(z)}\), i.e.
+\begin{equation}
+\frac{1}{z - \gamma} = \frac{- 1}{g (\gamma)} \cdot \left(\frac{g (z) - g (\gamma)}{z - \gamma}\right).\tag{9.2.3}
+\end{equation}
+
+These observations serve as preparation for the following definition.
+
+\noindent\textbf{(9.2.4)}\enspace \textbf{Definition.} Let \(g(z)\) be a (monic) polynomial of degree \(t\) over \(\mathbb{F}_{q^m}\). Let \(L = \{\gamma_0, \gamma_1, \ldots, \gamma_{n-1}\} \subset \mathbb{F}_{q^m}\), such that \(|L| = n\) and \(g(\gamma_i) \neq 0\) for \(0 \leq i \leq n-1\). We define the Goppa code \(\Gamma(L, g)\) with Goppa polynomial \(g(z)\) to be the set of codewords \(\mathbf{c} = (c_0, c_1, \ldots, c_{n-1})\) over the alphabet \(\mathbb{F}_q\) for which
+\begin{equation}
+\sum_{i = 0}^{n - 1} \frac{c_{i}}{z - \gamma_{i}} \equiv 0 (\mathrm{mod} g (z)).\tag{9.2.5}
+\end{equation}
+
+Observe that Goppa codes are linear.
+
+\noindent\textbf{(9.2.6)}\enspace \textbf{EXAMPLE.} From the introductory remarks we see that if we take the Goppa polynomial \(g(z) = z^{d-1}\) and \(L := \{\beta^{-i}|0 \leq i \leq n-1\}\), where \(\beta\) is a primitive nth root of unity in \(\mathbb{F}_{q^{m}}\), the resulting Goppa code \(\Gamma(L, g)\) is the narrow sense BCH code of designed distance d (cf. Problem 9.8.2).
+
+In order to establish the connection with Section 9.1, we try to find a suitable parity check matrix for \(\Gamma(L, g)\). From (9.2.5) and (9.2.3), we see that
+\[
+\left(\frac{1}{g \left(\gamma_{0}\right)} \cdot \frac{g (z) - g \left(\gamma_{0}\right)}{\left(z - \gamma_{0}\right)}, \dots , \frac{1}{g \left(\gamma_{n - 1}\right)} \cdot \frac{g (z) - g \left(\gamma_{n - 1}\right)}{\left(z - \gamma_{n - 1}\right)}\right),
+\]
+
+with each entry interpreted as a column vector, is, in a sense, a parity check matrix. Let \(h_{j} := g(\gamma_{j})^{-1}\) and hence \(h_{j} \neq 0\). If \(g(z) = \sum_{i=0}^{t} g_{i} z^{i}\), then in the same way as (9.2.1) we have
+\[
+\frac{g (z) - g (x)}{z - x} = \sum_{i + j \leq t - 1} g_{i + j + 1} x^{j} z^{i}.
+\]
+
+% Source PDF p. 154
+
+Leaving out the factors \(z^{i}\), we find as parity check matrix for \(\Gamma(L, g)\)
+\[
+\left[ \begin{array}{c c c} h_{0} g_{t} & \dots & h_{n - 1} g_{t} \\ h_{0} (g_{t - 1} + g_{t} \gamma_{0}) & \dots & h_{n - 1} (g_{t - 1} + g_{t} \gamma_{n - 1}) \\ \vdots & \dots & \vdots \\ h_{0} (g_{1} + g_{2} \gamma_{0} + \dots + g_{t} \gamma_{0}^{t - 1}) & \dots & h_{n - 1} (g_{1} + g_{2} \gamma_{n - 1} + \dots + g_{t} \gamma_{n - 1}^{t - 1}) \end{array} \right]
+\]
+
+By a linear transformation we find the matrix we want, namely
+\[
+H = \left[ \begin{array}{c c c} h_{0} & \dots & h_{n - 1} \\ h_{0} \gamma_{0} & \dots & h_{n - 1} \gamma_{n - 1} \\ \vdots & & \vdots \\ h_{0} \gamma_{0}^{t - 1} & \dots & h_{n - 1} \gamma_{n - 1}^{t - 1} \end{array} \right]
+\]
+
+(here we have used the fact that \(g_{t} \neq 0\)).
+
+This does not have the full generality of the matrix \(\hat{H}\) of Section 9.1, where the \(h_{j}\) were arbitrary, since we now have \(h_{j} = g(\gamma_{j})^{-1}\).
+
+\noindent\textbf{(9.2.7)}\enspace \textbf{Theorem.} The Goppa code \(\Gamma(L, g)\) defined in (9.2.4) has dimension \(\geq n - mt\) and minimum distance \(\geq t + 1.5\).
+
+\noindent\textsc{Proof.} This follows from the parity check matrix H in exactly the same way as for BCH codes. \sourceqed
+
+The example given in (9.2.6) shows that the BCH bound (for narrow-sense BCH codes) is a special case of Theorem 9.2.7.
+
+As a preparation for the generalization of these codes to codes on algebraic curves (see Chapter 10), we reformulate the definition of Goppa codes. Start with the field \(\mathbb{F}_{q^m}\). Consider the vector space of all rational functions \(f(z)\) with the following properties:
+
+\subpart{(i)} \(f(z)\) has zeros in all the points where \(g(z)\) has zeros, each with at least the same multiplicity as the zero of \(g(z)\),
+
+\subpart{(ii)} \(f(z)\) has no poles, except possibly in some points \(\gamma_0, \gamma_1, \ldots, \gamma_{n-1}\) and in that case poles of order 1.
+
+A code over \(\mathbb{F}_{q^{m}}\) is defined by taking as codewords the n-tuples
+\[
+(\operatorname{Res}_{\gamma_{0}} f, \operatorname{Res}_{\gamma_{1}} f, \dots , \operatorname{Res}_{\gamma_{n - 1}} f),
+\]
+
+where the residue of \(f(z)\) in a point \(\gamma_{i}\) is defined in the usual way. The Goppa code \(\Gamma(L, g)\) is the subfield subcode (over \(\mathbb{F}_{q}\)) of this code.
+
+Consider the parity check matrix H defined above. Compare the situation with Definition 6.8.2, where we take \(\mathbf{v} := (h_{0}, h_{1}, \ldots, h_{n-1})\) and \(\mathbf{a} := (\gamma_{0}, \gamma_{1}, \ldots, \gamma_{n-1})\), k = t. We see that H is the generator matrix of the code \(\mathrm{GRS}_{k}(\mathbf{a}, \mathbf{v})\). So the Goppa code \(\Gamma(L, g)\) is a subfield subcode of the dual of a generalized Reed-Solomon code.
+
+% Source PDF p. 155
+
+We have thus seen that the codes, defined using polynomials as in Definition 6.8.2, and the codes that we have defined here, using residues in first order poles, are dual codes. We shall encounter the same phenomenon in the chapter on algebraic geometry codes.

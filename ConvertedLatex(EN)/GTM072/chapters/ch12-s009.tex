@@ -1,0 +1,62 @@
+% Source PDF p. 290
+
+\subsection*{9.1.5 \(\symbfsfup{Z}^{2}\)-Machines}
+
+The difficulty in proving the homeomorphism problem unsolvable lies in reducing the halting problem to the word problem for groups and, to a lesser extent, reducing the word problem to the homeomorphism problem. In this section we shall pave the way for the reduction to the word problem by viewing computation as the composition of functions on subsets of \(\symbfsfup{Z}^{2}\).
+
+At any instant in the computation of a machine M, the future actions of M are determined by a word
+\[
+  S_{k_{u}} \dots S_{k_{2}} S_{k_{1}} q_{i} S_{j_{1}} S_{j_{2}} \dots S_{j_{v}}
+\]
+we shall call the complete state of M. Here \(S_{k_{u}}\ldots S_{k_{2}}S_{k_{1}}S_{j_{1}}S_{j_{2}}\ldots S_{j_{v}}\) is the expression on the marked portion of tape; \(q_{i}\) is the current (internal) state of M; and \(S_{j_{1}}\) is the scanned symbol. (Thus the position of the q symbol in the complete state gives the position of the read/write head.) The computation of M can be identified with the sequence of complete states, and the transformation of one complete state to its successor (resulting from the response of M to \(q_{i}S_{j_{1}}\)) is called a step of computation.
+
+We now replace the complete state with the pair
+\[
+  \left(S_{k_{u}} \dots S_{k_{2}} S_{k_{1}} q_{i}, S_{j_{v}} \dots S_{j_{2}} S_{j_{1}}\right)
+\]
+obtained by splitting the complete state at the scanned symbol and writing the right-hand portion backward. This pair, which obviously carries the same information as the complete state, is called the complete state pair. Its advantage over the complete state is that a step of computation changes only the right-hand ends of the elements of the pair, and these changes are easy to express arithmetically when we interpret the symbols \(\square\), \(S_1, \ldots, S_m, q_1, \ldots, q_n\) as the digits for \(0, 1, \ldots, m + n + 1\) in base \(b = m + n + 2\) numerals.
+
+Before looking at changes in the complete state pair, note the unobtrusive way in which extra blank tape is conjured up by the numerical interpretation. Since \(\square\) is interpreted as 0, the blank tape to the left of \(S_{k_u}\) and to the right of \(S_{j_v}\) is represented by the unwritten zeros to the left of the numerals \(S_{k_u} \ldots S_{k_1} q_1\) and \(S_{j_v} \ldots S_{j_2} S_{j_1}\).
+% Source PDF p. 291
+
+Now let us see what steps of computation look like when complete state pairs are interpreted as pairs of numerals. A “left-moving” quintuple \(q_{i}S_{j}S_{j}\cdot Lq_{i}\), transforms the complete state
+\[
+  S_{k_{u}} \dots S_{k_{2}} S_{k_{1}} q_{i} S_{j} S_{j_{2}} \dots S_{j_{v}}
+\]
+into
+\[
+  S_{k_{u}} \dots S_{k_{2}} q_{i^{\prime}} S_{k_{1}} S_{j^{\prime}} S_{j_{2}} \dots S_{j_{v}}
+\]
+and hence transforms the complete state pair
+\[
+  \left(S_{k_{u}} \dots S_{k_{2}} S_{k_{1}} q_{i}, S_{j_{v}} \dots S_{j_{2}} S_{j}\right)
+\]
+into
+\[
+  (S_{k_{u}} \dots S_{k_{2}} q_{i^{\prime}}, S_{j_{v}} \dots S_{j_{2}} S_{j^{\prime}} S_{k_{1}}).
+\]
+
+More concisely, the quintuple \(q_{i}S_{j}S_{j'}Lq_{i'}\) induces the transformation of complete state pairs \((q_{i}S_{j})\): \((US_{k_{1}}q_{i},VS_{j})\mapsto(Uq_{i'},VS_{j'}S_{k_{i}})\) for any digit \(S_{k_{1}}\) and any “q-free” numerals \(U=S_{k_{u}}\ldots S_{k_{2}}\) and \(V=S_{j_{v}}\ldots S_{j_{2}}\).
+
+These transformations can be expressed in terms of multiplication by b and \(b^{2}\) and addition of one- and two-digit numbers as follows:
+\[
+  (q_{i} S_{j}) \colon (b^{2} U + S_{k_{1}} q_{i}, b V + S_{j}) \mapsto (b U + q_{i^{\prime}}, b^{2} V + S_{j^{\prime}} S_{k_{1}})
+\]
+where \(U, V \in Z\) are positive integers whose base b numerals have the special form. In fact, there is no harm in allowing arbitrary \(U, V \in Z\). A pair with a negative U (respectively, V) component transforms into another pair with a negative U (respectively, V) component, and a positive pair with more than one q-symbol transforms into another positive pair with more than one q-symbol. Hence, a complete state pair cannot arise from a noncomplete state pair.
+
+This leads us to associate \(q_{i}S_{j}S_{j'}Lq_{i'}\) with a set of transformations of pairs of integers we call l-transformations. They are defined for all \(U, V \in Z\) and are of the form
+\begin{equation*}
+  (b^{2} U + A_{l}, b V + B_{l}) \mapsto (b U + C_{l}, b^{2} V + D_{l})\tag{l}
+\end{equation*}
+where \(A_{l}=S_{k_{1}}q_{i}, B_{l}=S_{j}, C_{l}=q_{i'}\), \(D_{l}=S_{j'}S_{k_{1}}\). Since \(S_{k_{1}}\) can take \(m+1\) different values there are \(m+1\) different transformations associated with a given “left-moving” quintuple \(q_{i}S_{j}S_{j'}Lq_{i'}\). Similarly, we associate each “right-moving” quintuple with a set of r-transformations of the form
+\begin{equation*}
+  (b U + A_{r}, b^{2} V + B_{r}) \mapsto (b^{2} U + C_{r}, b V + D_{r})\tag{r}
+\end{equation*}
+where \(U, V \in \symbfsfup{Z}\) are arbitrary and \(\{l\}\) and \(\{r\}\) are disjoint sets of indices.
+
+Corresponding to each Turing machine M we now have a finite set \(Z_{M}\) of l- and r-transformations that “simulate” M in the following sense. The pairs \((X, Y)\) of integers whose base b numerals form the successive complete state pairs of M are produced by successive application of l- or r-transformations, and exactly one such transformation applies to each \((X, Y)\) in the sequence except the last—corresponding to halting of M—to which no transformation applies. We call \(Z_{M}\) a \(\symbfsfup{Z}^{2}\)-machine. (It is a slight variation of the “modular machine” of Cohen and Aanderaa 1980.)
+% Source PDF p. 292
+
+\begin{exercise}
+\textsc{Exercise}~9.1.5.1.\enspace What are the values of \(A_r\), \(B_r\), \(C_r\), \(D_r\) in the transformations (r) corresponding to the quintuple \(q_i S_j S_j \cdot R q_i\)?
+\end{exercise}

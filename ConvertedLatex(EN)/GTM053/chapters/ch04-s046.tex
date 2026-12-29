@@ -1,0 +1,122 @@
+% Source PDF p. 312
+
+(b) Bracket. With the same notation as in (a), the compatibility condition reads $a_{\bullet} := a_{1} = \cdots = a_{r}$, and the arity/coarity of the output must be $(a_{\bullet}, c_{1} + \cdots + c_{r})$.
+
+For a general $\tau$, these compatibility conditions must be satisfied for all corollas $\tau_{v}$ of all vertices decorated by b and respective orderings.
+
+% Source PDF p. 313
+
+In the flowchart interpretation, such a corolla transforms an input family $(f_{1},\ldots,f_{r})$, $f_{i}:(\mathbf{Z}^{+})^{a\bullet}\to(\mathbf{Z}^{+})^{c_{i}}$, into the map
+
+\[
+\langle f_{1}, \dots , f_{r} \rangle : (\mathbf{Z}^{+})^{a_{\bullet}} \to (\mathbf{Z}^{+})^{c_{1} + \dots + c_{r}}.
+\]
+
+It was called juxtaposition in V.2.3 (b).
+
+(c) Recursion. If a vertex is decorated by r, it must have exactly two local inputs. If the arity/coarity of the first one (in their structure order) is $(a,c)$, for the second one it must be $(a+c,c)$, and for the local output it must be $(a+1,c)$. This is our compatibility condition.
+
+In the flowchart interpretation, such a vertex takes as input two arbitrary maps $f_{1}:(\mathbf{Z}^{+})^{a}\to(\mathbf{Z}^{+})^{c}$, $f_{2}:(\mathbf{Z}^{+})^{a+c}\to(\mathbf{Z}^{+})^{c}$ and produces the output
+
+\[
+g: (\mathbf{Z}^{+})^{a + 1} \to (\mathbf{Z}^{+})^{c}
+\]
+
+defined recursively as
+
+\[
+\begin{array}{c}
+g (x, 1) := f_{1} (x), \\
+g (x, k + 1) := f_{2} (x, f_{1} (x, k))
+\end{array}
+\]
+
+for each $x \in (\mathbf{Z}^{+})^{a}$, $k \in Z^{+}$.
+
+This form of recursion is more restrictive than the one that is often used: it does not allow $f_{2}$ to depend explicitly on the recursion parameter k. However, R. M. Robinson proved in 1947 that it suffices to use it in order to get all primitive recursive functions if an extension of the list of basic functions is allowed. Afterward, M. D. Gladstone showed that such an extension is unnecessary (Jour. Symb. Logic, 32:4 (1967), 505–508). I am grateful to N. Yanofsky for these references.
+
+General case. First consider a connected graph $\tau$. Assume that it has $\geq 2$ vertices. We define the operation $Op(\tau)$ by induction on the number of vertices.
+
+Namely, for a vertex v that is the boundary of a global input, consider the subfamily $f_{v} := \{f_{i} \mid \partial_{\tau}(i) = v\}$. Denoting by $\tau_{v}$ the corolla of v (an in-corolla), calculate $g_{v} := Op(\tau_{v})(f_{v})$ as specified above.
+
+One can check that this prescription produces the result independent of arbitrary choices.
+
+Now consider the maximal decorated subtree $\tau^{0}$ of $\tau$ whose flags and vertices do not belong to this in-corolla. Its global inputs consist of all global inputs of $\tau$ not adjacent to v, and $j_{\tau}(r)$, where r is the root of our corolla. Decoration of $\tau^{0}$ is the restriction of that of $\tau$; global inputs of $\tau$ retain also their input functions $f_{i}$. Decorate the input $j_{\tau}(r)$ by $g_{v}$ and put
+
+\[
+O p (\tau) (\{f_{i} \}) := O p (\tau^{0}) (\{f_{i}, g_{v} \mid \partial (i) \neq v \}).
+\]
+
+The right-hand side is defined due to the inductive assumption.
+
+Finally, if $\tau$ is the disjoint union of connected components $\coprod_{a\in A}\tau_a$, we put
+
+\[
+O p \left(\coprod_{a \in A} \tau_{a}\right) := \times_{a \in A} O p \left(\tau_{a}\right)
+\]
+
+% Source PDF p. 314
+
+in the sense that $Op(\tau)$ acts on the family, naturally indexed by A, of (families of) global inputs of connected components, and produces the family of outputs, as well indexed naturally by A.
+
+As we implied in the previous discussion, we can apply $Op(\tau)$ to families consisting not necessarily of basic, or even recursive, functions.
+
+But if we want to define programming methods based upon Prim, then we must decorate global inputs by some basic functions, and interpret the resulting decorated tree as a program producing one concrete recursive function.
+
+Here the choice becomes ambiguous: we may change the list of basic functions, and we may allow the application of c, b, r to some restricted class of subfamilies, getting the more general cases from trees larger than corollas.
+
+For c and b, we allowed arbitrary natural families, implicitly using associativity of intended interpretations. Yanofsky allows only two inputs. For r, we essentially adhered in 5.12 (c) to the choice made by Yanofsky.
+
+\textbf{5.15.} Prim as a world of programming methods. We now define $Prim(m,n)$ as the subset of Prim consisting of graphs whose outputs (roots of connected components) have the total arity/coarity $(m,n)$.
+
+The evaluation morphism in $\mathcal{C}$
+
+\[
+\operatorname{ev}_{P (m, n)}: P (m, n) \times (\mathbf{Z}^{+})^{m} \to (\mathbf{Z}^{+})^{n}
+\]
+
+we have already essentially described. Namely,
+
+\[
+\operatorname{ev}_{P (m, n)} \left(\tau , \left(x_{1}, \dots , x_{m}\right)\right) := f_{\tau} \left(x_{1}, \dots , x_{m}\right),
+\]
+
+where $f_{\tau}$ is the total output of the flowchart $\tau$, which we formerly denoted by $Op(\tau)$, applied to the input decorations of $\tau$.
+
+A computable multiple composition morphism (cf. 3.4 above)
+
+\[
+\operatorname{comp}: P \left(m_{r - 1}, m_{r}\right) \times \dots \times P \left(m_{2}, m_{3}\right) \times P \left(m_{1}, m_{2}\right)\rightarrow P \left(m_{1}, m_{r}\right)
+\]
+
+can be constructed as follows. For simplicity, we will describe only the composite comp $(\tau_{r}, \tau_{r-1}, \ldots, \tau_{1})$ for an r-tuple of decorated trees $\tau_{1}, \tau_{2}, \ldots, \tau_{r}$.
+
+Consider a corolla with vertex decorated by c, r inputs decorated by the arities $(m_{1}, m_{2}), \ldots, (m_{r-1}, m_{r})$, and an output decorated by $(m_{1}, m_{r})$. Graft inputs of this corolla to the roots of $\tau_{1}, \ldots, \tau_{r}$ respectively. The resulting tree represents the composition.
+
+Of course, on the combinatorial level, we will have to make a stupid choice of some “concrete” vertex and flags of this corolla, but the result will be unique up to unique isomorphism identical on the component trees $\tau_{i}$.
+
+However, if we iterate partial compositions that on the level of maps correspond, say, to $h \circ g \circ f$, $(h \circ g) \circ f$, and $h \circ (g \circ f)$ respectively, we will get three different decorated trees, say $\sigma_{123}, \sigma_{12,3}, \sigma_{1,23}$.
+
+On the combinatorial/geometric level these trees are interconnected by two contraction morphisms (cf. 5.11) $\sigma_{12,3} \rightarrow \sigma_{123}$ and $\sigma_{1,23} \rightarrow \sigma_{123}$ that contract the edges entering the root vertices, whose ends are marked by c. One can simply declare that such contractions generate an equivalence relation on the elements of Prim, and that algorithms encoded by Prim are actually such (or even bigger) equivalence classes rather than isomorphism classes of the decorated trees.
+
+% Source PDF p. 315
+
+However, since we work in a categorical context, and strive to produce a category of algorithms in the sense of Definition 3.5, a better way to act is to organize Prim into a constructive category, and then to localize it with respect to those morphisms $\tau \rightarrow \sigma$ that produce a natural identification $Op(\tau)$ and $Op(\sigma)$.
+
+Recall that the localization of a category B with respect to a set of its morphisms S is a functor $L : B \to B[S^{-1}]$ that makes all morphisms in S invertible and that is the initial object among all functors with this property.
+
+Here is a simple version of this construction.
+
+\textbf{5.16.} Definition–Claim. Consider the category Pr whose set of objects is the set Prim, and morphisms are compositions of the following maps of decorated graphs:
+
+(i) Isomorphisms.
+
+(ii) Contractions of subtrees of the following type: all vertices of such a subtree are decorated by c. After the contraction, the resulting vertex must be marked by c. The remaining decorations do not change.
+
+(iii) Contractions of subtrees, all of whose all vertices are decorated by b. After the contraction, the resulting vertex must be marked by b. The remaining decorations do not change.
+
+Denote by P the localization of Pr with respect to all morphisms. It has the natural structure of a category of programming methods for which composition and bracket operations become associative.
+
+One can similarly accommodate more sophisticated equivalence relations between decorated trees, studied by Yanofsky.
+
+To this end one can extend the category Pr by some extra morphisms, and then localize with respect to them as well.

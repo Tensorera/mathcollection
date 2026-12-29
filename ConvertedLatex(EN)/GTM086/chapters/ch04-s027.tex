@@ -1,0 +1,75 @@
+% Source PDF p. 48
+
+We now turn to the problem of constructing codes which have some algebraic structure. The first idea is to take a group Q as alphabet and to take a subgroup C of \(Q^{n}\) as code. This is called a group code. In this section (in fact in most of this book) we shall require (a lot) more structure. In the following Q is the field \(\mathbb{F}_{q}\), where \(q = p^{r}\) (p prime). Then \(Q^{n}\) is an n-dimensional vector space, namely \(\mathbb{F}_{q}^{n}\) (sometimes denoted by R). In later chapters we sometimes use the fact that \(Q^{n}\) is isomorphic to the additive group of \(\mathbb{F}_{q^{n}}\) (cf. Section 1.1).
+
+\noindent\textbf{(3.2.1)}\enspace \textbf{Definition.} A \(q\)-ary linear code \(C\) is a linear subspace of \(\mathbb{F}_q^n\). If \(C\) has dimension \(k\) then \(C\) is called an \([n, k]\) code.
+
+From now on we shall use \([n, k, d]\) code as the notation for a k-dimensional linear code of length n with minimum distance d. An \((n, M, d)\) code is any code with word length n, M codewords, and minimum distance d.
+
+\noindent\textbf{(3.2.2)}\enspace \textbf{Definition.} A generator matrix \(G\) for a linear code \(C\) is a \(k\) by \(n\) matrix for which the rows are a basis of \(C\).
+
+If G is a generator matrix for C, then \(C = \{aG | a \in Q^{k}\}\). We shall say that G is in standard form (often called reduced echelon form) if \(G = (I_{k} - P)\), where \(I_{k}\) is the k by k identity matrix. The (6, 8, 3) code which we used in the example of Section 2.1 is a linear code with \(G = (I - J - I)\). If G is in standard form, then the first k symbols of a codeword are called information symbols. These can be chosen arbitrarily and then the remaining symbols, which are called parity check symbols, are determined.
+
+The code used on the PC-keyboard interface mentioned in the Introduction has one parity check bit (responsible for the name) and generator matrix
+\[
+G = (I_{7} \quad \mathbf{1}^{T}).
+\]
+
+As far as error-correcting capability is concerned, two codes \(C_{1}\) and \(C_{2}\) are equally good if \(C_{2}\) is obtained by applying a fixed permutation of the positions to all the codewords of \(C_{1}\). We call such codes equivalent. Sometimes the definition of equivalence is extended by also allowing a permutation of the symbols of Q (for each position). It is well known from linear algebra that every linear code is equivalent to a code with a generator matrix in standard form.
+
+% Source PDF p. 49
+
+In general a code C is called systematic on k positions (and the symbols in these positions are called information symbols) if \(|C| = q^{k}\) and there is exactly one codeword for every possible choice of coordinates in the k positions. So we saw above that an \([n, k]\) code is systematic on at least one k-tuple of positions. Since one can separate information symbols and redundant symbols, these codes are also called separable. By (3.1.3) an \([n, k]\) code has rate k/n, in accordance with the fact that k out of n symbols carry information. The reader should check that the [6,3,3] code used in Section 2.1 is not systematic on four 3-tuples of positions.
+
+The reader will have realized that if a code C has minimum distance \(d = 2e + 1\), then it corrects up to e errors in a received word. If d = 2e then an error pattern of weight e is always detected. In general if C has M words one must check \(\binom{M}{2}\) pairs of codewords to find d. For linear codes the work is easier.
+
+\noindent\textbf{(3.2.3)}\enspace \textbf{Theorem.} For a linear code \(C\) the minimum distance is equal to the minimum weight.
+
+\noindent\textsc{Proof.} \(d(\mathbf{x},\mathbf{y}) = d(\mathbf{x} - \mathbf{y},\mathbf{0}) = w(\mathbf{x} - \mathbf{y})\) and if \(\mathbf{x}\in C,\mathbf{y}\in C\) then \(\mathbf{x} - \mathbf{y}\in C.\)
+
+\noindent\textbf{(3.2.4)}\enspace \textbf{Definition.} If \(C\) is an \([n, k]\) code we define the dual code \(C^{\perp}\) by
+\[
+C^{\perp} := \{\mathbf{y} \in \mathcal{R} | \forall_{\mathbf{x} \in C} [ \langle \mathbf{x}, \mathbf{y} \rangle = 0 ] \}.
+\]
+
+The dual code \(C^{\perp}\) is clearly a linear code, namely an \([n, n - k]\) code. The reader should be careful not to think of \(C^{\perp}\) as an orthogonal complement in the sense of vector spaces over R. In the case of a finite field Q, the subspaces C and \(C^{\perp}\) can have an intersection larger than \(\{0\}\) and in fact they can even be equal. If \(C = C^{\perp}\) then C is called a self-dual code.
+
+If \(G = (I_k \quad P)\) is a generator matrix in standard form of the code \(C\), then \(H = (-P^\top \quad I_{n-k})\) is a generator matrix for \(C^\perp\). This follows from the fact that \(H\) has the right size and rank and that \(GH^\top = 0\) implies that every codeword \(\mathbf{a}G\) has inner product 0 with every row of \(H\). In other words we have
+\begin{equation}
+\mathbf{x} \in C \Leftrightarrow \mathbf{x} H^{\top} = \mathbf{0}.\tag{3.2.5}
+\end{equation}
+
+In (3.2.5) we have \(n - k\) linear equations which every codeword must satisfy. If \(\mathbf{y} \in C^{\perp}\) then the equation \(\langle \mathbf{x}, \mathbf{y} \rangle = 0\) which holds for every \(\mathbf{x} \in C\), is called a parity check (equation). \(H\) is called a parity check matrix of \(C\). For the [6, 3] code used in Section 2.1 the equation \(a_4 = a_2 + a_3\) is one of the parity checks. (The code is not systematic on positions 2,3, and 4.)
+
+\noindent\textbf{(3.2.6)}\enspace \textbf{Definition.} If C is a linear code with parity check matrix H then for every \(x \in Q^{n}\) we call \(xH^{\top}\) the syndrome of x. Observe that the covering radius \(\rho(C)\) of an \([n, k]\) code (cf. (3.14)) is the smallest integer \(\rho\) such that any (column-)vector in \(Q^{n-k}\) can be written as the sum of at most \(\rho\) columns of H.
+
+% Source PDF p. 50
+
+In (3.2.5) we saw that codewords are characterized by syndrome 0. The syndrome is an important aid in decoding received vectors x. Once again this idea was introduced using the [6, 3] code in Section 2.1. Since C is a subgroup of \(Q^{n}\) we can partition \(Q^{n}\) into cosets of C. Two vectors x and y are in the same coset iff they have the same syndrome (\(xH^{\top} = yH^{\top} \Leftrightarrow x - y \in C\)). Therefore if a vector x is received for which the error pattern is e then x and e have the same syndrome. It follows that for maximum likelihood decoding of x one must choose a vector e of minimal weight in the coset which contains x and then decode x as x - e. The vector e is called the coset leader. How this works in practice was demonstrated in Section 2.1 for the [6, 3]-code. For seven of the eight cosets there was a unique coset leader. Only for the syndrome (\(s_{1}, s_{2}, s_{3}\)) = (1, 1, 1) did we have to pick one out of three possible coset leaders.
+
+Here we see the first great advantage of introducing algebraic structure. For an \([n, k]\) code over \(\mathbb{F}_{q}\) there are \(q^{k}\) codewords and \(q^{n}\) possible received messages. Let us assume that the rate is reasonably high. The receiver needs to know the \(q^{n-k}\) coset leaders corresponding to all possible syndromes. Now \(q^{n-k}\) is much smaller than \(q^{n}\). If the code had no structure, then for every possible received word x we would have to list the most likely transmitted word.
+
+It is clear that if C has minimum distance \(d = 2e + 1\), then every error pattern of weight \(\leq e\) is the unique coset leader of some coset because two vectors with weight \(\leq e\) have distance \(\leq 2e\) and are therefore in different cosets. If C is perfect then there are no other coset leaders. If a code C has minimum distance \(2e + 1\) and all coset leaders have weight \(\leq e + 1\) then the code is called quasi-perfect. The [6, 3] code of Section 2.1 is an example. The covering radius is the weight of a coset leader with maximum weight.
+
+We give one other example of a very simple decoding procedure (cf. [3]). Let C be a \([2k, k]\) binary self-dual code with generator matrix \(G = (I_k \quad P)\). The decoding algorithm works if C can correct 3 errors and if the probability that more than 3 errors occur in a received vector is very small. We have the parity check matrix \(H = (P^\top \quad I_k)\) but G is also a parity check matrix because C is self-dual. Let \(y = c + e\) be the received vector. We write e as \((\mathbf{e}_1; \mathbf{e}_2)\) where \(e_1\) corresponds to the first k places, \(e_2\) to the last k places. We calculate the two syndromes
+\[
+\begin{array}{l} \mathbf{s}^{(1)} := \mathbf{y} H^{\top} = \mathbf{e}_{1} P + \mathbf{e}_{2}, \\ \mathbf{s}^{(2)} := \mathbf{y} G^{\top} = \mathbf{e}_{1} + \mathbf{e}_{2} P^{\top}. \end{array}
+\]
+
+If the \(t \leq 3\) errors all occur in the first or last half of y, i.e. \(e_{1} = 0\) or \(e_{2} = 0\), then one of the syndromes will have weight \(\leq 3\) and we immediately have e. If this is not the case then the assumption \(t \leq 3\) implies that \(e_{1}\) or \(e_{2}\) has weight 1. We consider 2k vectors \(y^{(i)}\) obtained by changing the ith coordinate of y (\(1 \leq i \leq 2k\)). For each of these vectors we calculate \(s_{1}\) (for \(i \leq k\)) resp. \(s_{2}\) (if i > k). If we find a syndrome with weight \(\leq 2\), we can correct the remaining errors. If we find a syndrome with weight 3, we have detected four errors if C is a code with distance 8 and if C has distance \(\geq 10\) we can correct this pattern of four errors.
+
+% Source PDF p. 51
+
+It will often turn out to be useful to adjoin one extra symbol to every codeword of a code C according to some natural rule. The most common of these is given in the following definition.
+
+\noindent\textbf{(3.2.7)}\enspace \textbf{Definition.} If \(C\) is a code of length \(n\) over the alphabet \(\mathbb{F}_q\) we define the extended code \(\overline{C}\) by
+\[
+\overline{{{C}}} := \left\{\left(c_{1}, c_{2}, \dots , c_{n}, c_{n + 1}\right) \mid \left(c_{1}, \dots , c_{n}\right) \in C, \sum_{i = 1}^{n + 1} c_{i} = 0 \right\}.
+\]
+
+If C is a linear code with generator matrix G and parity check matrix H then \(\overline{C}\) has generator matrix \(\overline{G}\) and parity check matrix \(\overline{H}\), where \(\overline{G}\) is obtained by adding a column to G in such a way that the sum of the columns of \(\overline{G}\) is 0 and where
+\[
+\overline{{H}} := \left[ \begin{array}{c c c c} 1 & 1 & 1 \ldots & 1 \\ & & & 0 \\ & H & & 0 \\ & & & \vdots \\ & & & 0 \end{array} \right].
+\]
+
+If C is a binary code with an odd minimum distance d, then \(\overline{C}\) has minimum distance \(d + 1\) since all weights and distances for \(\overline{C}\) are even.

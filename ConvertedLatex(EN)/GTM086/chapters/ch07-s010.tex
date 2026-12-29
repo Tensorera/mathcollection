@@ -1,0 +1,91 @@
+% Source PDF p. 194
+
+The codes which we consider in this chapter are quite different from those in previous chapters. They are not block codes, i.e., the words do not have constant length. Although there are analogies and connections to block codes, there is one big difference, namely that the mathematical theory of convolutional codes is not well developed. This is one of the reasons that mathematicians find it difficult to become interested in these codes.
+
+However, in our introduction we gave communication with satellites as one of the most impressive examples of the use of coding theory and at present one of the main tools used in this area is convolutional coding! Therefore a short introduction to the subject seems appropriate. For a comparison of block and convolutional codes we refer to \([51, Section 11.4]\). After the introductory sections we treat a few of the more mathematical aspects of the subject. The main area of research of investigators of these codes is the reduction of decoding complexity. We do not touch on these aspects and we must refer the interested reader to the literature.
+
+In this chapter we assume that the alphabet is binary. The generalization to \(\mathbb{F}_{q}\) is straightforward. Every introduction to convolutional coding seems to use the same example. Adding one more instance to the list might strengthen the belief of some students that no other examples exist, but nevertheless we shall use this canonical example.
+
+In Figure 4 we demonstrate the encoding device for our code. The three squares are storage elements (flip-flops) which can be in one of two possible states which we denote by 0 and 1. The system is governed by an external clock which produces a signal every \(t_{0}\) seconds (for the sake of simplicity we choose our unit of time such that \(t_{0} = 1\)). The effect of this signal is that the contents of the flip-flops move in the direction of the arrows to the next element of this so-called shift register. The elements \(\oplus\) indicate mod 2 adders. For every pulse of the clock, we see that the contents of the first and third flip-flop are added and then leave the encoder via the stream \(T_{0}\). The information to be processed enters on the left as stream \(I_{0}\). Notice that the first flip-flop is actually superfluous since it only serves to divide the input stream into three directions. The second and third element of the shift register show the essential difference with block coding. They are memory elements which see to it that at time t the input signals for t - 1 and t - 2 are still available. The output depends on these three input symbols. In practice the output streams \(T_{0}\) and \(T_{1}\) are interlaced to produce one output stream. So, if we start with (0 0 0) in the register and have a message stream consisting of 1 followed by 0s, we see that the register first changes to (1 0 0) and yields the output (1 1); then it moves to (0 1 0) with output (0 1); subsequently (0 0 1) with output (1 1) and then back to the original state and a stream of 0s.
+
+% Source PDF p. 195
+
+\sourcefigure{0.764}{images/12b498434d32feb057ee303b048375ba23c1197a792ee834e575b29867553a4b.jpg}{Figure 4}
+
+An efficient way of describing the action of this encoder is given by the state diagram of Figure 5. Here the contents of the second and third flip-flop are called the state of the register. We connect two states by a solid edge if the register goes from one to the other by an input 0. Similarly a dashed edge corresponds to an input 1. Along these edges we indicate in brackets the two outputs at \(T_{0}\), \(T_{1}\). An input stream \(I_{0}\) corresponds to a walk through the graph of Figure 5.
+
+A mathematical description of this encoding procedure can be given as follows. Describe the input stream \(i_{0}, i_{1}, i_{2}, \ldots\) by the formal power series \(I_{0}(x) := i_{0} + i_{1}x + i_{2}x^{2} + \cdots\) with coefficients in \(\mathbb{F}_{2}\). Similarly describe the outputs at \(T_{0}\) and \(T_{1}\) by power series \(T_{0}(x)\) resp. \(T_{1}(x)\). We synchronize time in such a way that first input corresponds to first output. Then it is clear that
+
+% Source PDF p. 196
+
+\sourcefigure{0.443}{images/17af229d87941142b7f5c158337c2ac7cf14fda687dd8949ea86aedaf88ac1fe.jpg}{Figure 5}
+\[
+T_{0} (x) = (1 + x^{2}) I_{0} (x),
+\]
+\[
+T_{1} (x) = (1 + x + x^{2}) I_{0} (x).
+\]
+
+The interlacing of \(T_0\) and \(T_1\) then is described by
+\[
+T (x) = T_{0} \left(x^{2}\right) + x T_{1} \left(x^{2}\right).
+\]
+
+In our example we had input \(I_{0}(x)=1\) and the output sequence
+\[
+\begin{array}{l} 11 \quad 01 \quad 11 \quad 00 \quad 00 \quad \dots \end{array}
+\]
+
+which is
+\[
+G (x) := 1 + x + x^{3} + x^{4} + x^{5} = \left(1 + \left(x^{2}\right)^{2}\right) + x \left(1 + \left(x^{2}\right) + \left(x^{2}\right)^{2}\right).
+\]
+
+So if we define \(I(x) := I_0(x^2)\), then
+\begin{equation}
+T (x) = G (x) I (x).\tag{13.1.1}
+\end{equation}
+
+For obvious reasons we say that the rate of this convolutional code is \(\frac{1}{2}\). As usual, the code is the set of possible output sequences \(T(x)\). The polynomial \(G(x)\) is sometimes called the generator polynomial of this code.
+
+In the description given above, the information symbol \(i_{v}\) entering the shift register influences six of the symbols of the transmitted sequence. This number is called the constraint length of the code. The constraint length equals \(1 + \text{degree } G(x)\). The reader is warned that there are at least two other definitions of constraint length used by other authors (one of these is: the length of the shift register, e.g. in Figure 4 this is 3). In our example we say that the memory associated with the convolutional code is 2 because the encoder must remember two previous inputs to generate output when \(i_{v}\) is presented.
+
+% Source PDF p. 197
+
+We know that one of the most important numbers connected to a block code C is its minimum distance. For convolutional codes there is a similar concept which again plays a central rôle in the study of decoding. This number is called the free distance of the code and is defined to be the minimum weight of all nonzero output sequences. In the example treated above, this free distance is the weight of \(G(x)\), i.e. 5.
+
+In a completely analogous way, we now introduce rate 1/n convolutional codes. We have one sequence of information symbols given by the series \(I_{0}(x)\). There are n sequences leaving the shift register: \(T_{0}(x)\), \(T_{1}(x)\), \(\ldots\), \(T_{n-1}(x)\), where each encoded sequence \(T_{i}(x)\) is obtained by multiplying \(I_{0}(x)\) by some polynomial \(G_{i}(x)\). The transmitted sequence \(T(x)\) is \(\sum_{i=0}^{n-1} x^{i} T_{i}(x^{n})\). As before, we define \(I(x) := I_{0}(x^{n})\) and \(G(x) := \sum_{i=0}^{n-1} x^{i} G_{i}(x^{n})\). Then \(T(x) = G(x) I(x)\).
+
+It is obvious that the choice of the polynomials \(G_{i}(x)\) (\(i = 0, 1, \ldots, n - 1\)) determines whether the code is good or bad, whatever we decide this to mean. Let us now describe a situation that is obviously bad. Suppose that the input stream \(I_{0}(x)\) contains an infinite number of 1s but that the corresponding output stream \(T(x)\) has only finitely many 1s. If the channel accidentally makes errors in the position of these 1s the resulting all-zero output stream will be interpreted by the receiver as coming from input \(I_{0}(x) = 0\). Therefore a finite number of channel errors has then caused an infinite number of decoding errors! Such a code is called a catastrophic code. There is an easy way to avoid that the rate 1/n convolutional code is catastrophic, namely by requiring that
+\[
+\mathrm{g.c.d.} (G_{0} (x), G_{1} (x), \dots , G_{n - 1} (x)) = 1.
+\]
+
+It is well known that this implies that there are polynomials \(a_i(x)\) (\(i = 0, \ldots, n - 1\)) such that \(\sum_{i=0}^{n-1} a_i(x) G_i(x) = 1\). From this we find
+\[
+\sum_{i = 0}^{n - 1} a_{i} (x^{n}) T_{i} (x^{n}) = \sum_{i = 0}^{n - 1} a_{i} (x^{n}) G_{i} (x^{n}) I_{0} (x^{n}) = I (x),
+\]
+
+i.e. the input can be determined from the output and furthermore a finite number of errors in \(T(x)\) cannot cause an infinite number of decoding errors.
+
+There are two ways of describing the generalization to rate k/n codes. We now have k shift registers with input streams \(I_{0}(x), \ldots, I_{k-1}(x)\). There are n output streams \(T_{i}(x) (i = 0, \ldots, n - 1)\), where \(T_{i}(x)\) is formed using all the shift registers. We first use the method which was used above. Therefore we now need kn polynomials \(G_{ij}(x) (i = 0, \ldots, k - 1; j = 0, \ldots, n - 1)\) to describe the situation. We have
+\[
+T_{j} (x) = \sum_{i = 0}^{k - 1} G_{i j} (x) I_{i} (x).
+\]
+
+It is no longer possible to describe the encoding with one generator polynomial. We prefer the following way of describing rate k/n convolutional codes which makes them into block codes over a suitably chosen field.
+
+% Source PDF p. 198
+
+Let \(\mathcal{F}\) be the quotient field of \(\mathbb{F}_2[x]\), i.e. the field of all Laurent series of the form
+\[
+\sum_{i = r}^{\infty} a_{i} x^{i}, \quad (r \in \mathbb{Z}, a_{i} \in \mathbb{F}_{2}).
+\]
+
+We consider the k bits entering the different shift registers at time t as a vector in \(\mathbb{F}_{2}^{k}\). This means that the input sequences are interpreted as a vector in \(F^{k}\) (like in Chapter 3 the vectors are row vectors). We now consider the kn polynomials \(G_{ij}(x)\) as the elements of a generator matrix G. Of course the n output sequences can be seen as an element of \(F^{n}\). This leads to the following definition.
+
+\noindent\textbf{(13.1.2)}\enspace \textbf{Definition.} A rate k/n binary convolutional code C is a k-dimensional subspace of \(F^{n}\) which has a basis of k vectors from \(F[x]^{n}\). These basis vectors are the rows of G.
+
+Although this shows some analogy to block codes we are hiding the difficulty by using F and furthermore the restriction on the elements of G is quite severe. In practice all messages are finite and we can assume that there is silence for t < 0. This means that we do not really need F and can do everything with F[x]. Since this is not a field, there will be other difficulties for that approach.
+
+When discussing block codes, we pointed out that for a given code there are several choices of G, some of which may make it easier to analyze C. The same situation occurs for convolutional codes. For such a treatment of generator matrices we refer the reader to [23]. This is one of the few examples of a mathematical analysis of convolutional codes.

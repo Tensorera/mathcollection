@@ -1,0 +1,49 @@
+% Source PDF p. 185
+
+\noindent\textbf{Proposition 10.52.}\enspace{}If m is the Gödel number of a variable $\alpha$, x is the Gödel number of a term $\sigma$, and y is the Gödel number of a formula $\varphi$, let $f(m, x, y)$ be the Gödel number of Subf $^{\alpha}\varphi$; otherwise, let $f(m, x, y) = 0$. Then f is recursive.
+
+\noindent\textsc{Proof}.\enspace{}We will indicate a simple procedure for obtaining $Subf_{\sigma}^{\alpha}\varphi$ which makes the effectiveness very clear. First, it is clearly an effective matter to take the first free occurrence of $\alpha$ in $\varphi$ (if any) and replace it by $\sigma$. Formally, for any m, $x, y \in \omega$ we define a function $f'$ by considering two cases:
+
+Case 1: $m = g\alpha$ for some variable $\alpha$, $x = g^{+}\sigma$ for some term $\sigma$, $y = g^{+}\varphi$ for some formula $\varphi$, and $\alpha$ occurs freely in $\varphi$. Let $\psi$ be obtained from $\varphi$ by replacing the first free occurrence of $\alpha$ in $\varphi$ by $\sigma$, and set $f'(m, x, y) = g^{+}\psi$.
+
+Case 2: Case 1 does not hold. Let $f'(m, x, y) = y$.
+
+This function $f'$ is recursive, since for any m, $x, y \in \omega$ we have
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{l} f^{\prime} (m, x, y) = \mu z \{(m \in \operatorname{Rng} (\mathcal{g} \circ v) \& x \in \mathcal{g}^{+ *} \operatorname{Trm} \& y \in \mathcal{g}^{+ *} \operatorname{Fmla} \\
+  \quad \& \exists i \leq \mathrm{ly} \{(m, i, y) \in T \& \forall j <   i [ (m, j, y) \notin T ] \& \\
+  \quad \exists u, w \leq y [ \mathrm{lu} = i - 1 \& y = \operatorname{Cat} (\operatorname{Cat} (u, 2^{m}), w) \& z = \\
+  \quad \operatorname{Cat} (\operatorname{Cat} (u, x), w ]) \text{or} [ (m \notin \operatorname{Rng} (\mathcal{g} \circ v) \text{or} x \notin \mathcal{g}^{+ *} \operatorname{Trm} \\
+  \quad \text{or} y \notin \mathcal{g}^{+ *} \operatorname{Fmla} \text{or} \forall i \leq \mathrm{ly} [ (m, i, y) \notin T ]) \text{and} z = y ] \}. \end{array}}
+\]
+
+where T is as in 10.44. Thus $f'$ is recursive. Second, we obtain f from $f'$ in a certain way. Unfortunately, we cannot obtain f just by iterating $f'$, in general. The reason is that $\alpha$ may occur in $\sigma$; then iterating $f'$ would not only not give the desired result but would give longer and longer formulas. We can circumvent this difficulty by first replacing all free occurrences of $\alpha$ by a new variable $\beta$, and then replacing each free occurrence of $\beta$ by $\sigma$; both of these procedures can be obtained by iterating $f'$. We obtain a suitable $\beta$ by a function $f''$:
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{c} f^{\prime \prime} (m, x, y) = \mu z \{z \in \operatorname{Rng} (\mathcal{g} \circ v) \& z \neq m \& \forall i \leq 1 x \\
+  {} [ z \neq (x)_{i} ] \& \forall i \leq 1 y [ z \neq (y)_{i} ] \}. \end{array}}
+\]
+
+Now we iterate $f'$ to replace $\alpha$ by $\beta$:
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{c} {f^{\prime \prime \prime} (m, x, y, 0) = y,} \\
+  {f^{\prime \prime \prime} (m, x, y, n + 1) = f^{\prime} (m, f^{\prime \prime} (m, x, y), f^{\prime \prime \prime} (m, x, y, n));} \end{array}}
+\]
+
+and set $f^{\mathrm{iv}}(m, x, y) = f'''(m, x, y, \mathrm{ly} + 1)$. Finally, we again iterate $f'$ to replace $\beta$ by $\sigma$:
+
+\[
+\BookDisplay{\linewidth}{f^{v} (m, x, y, 0) = f^{i v} (m, x, y),}
+\]
+
+\[
+\BookDisplay{\linewidth}{f^{v} (m, x, y, n + 1) = f^{\prime} \left(f^{\prime \prime} (m, x, y), x, f^{v} (m, x, y, n)\right).}
+\]
+
+Clearly then $f(m, x, y) = f^v(m, x, y, \lfloor f^{iv}(m, x, y) + 1$).
+
+% Source PDF p. 186
+
+Important properties of $Subf_{\sigma\varphi}^{\alpha}$ will be given shortly. At the moment we need this notion only to establish an important theorem allowing change of bound variables, for which we need several lemmas. The first two are special cases of important results which will be established later.

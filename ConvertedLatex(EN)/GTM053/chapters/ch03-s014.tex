@@ -1,0 +1,298 @@
+% Source PDF p. 203
+
+(a) Recursively enumerable sets.
+
+(b) Projections of level sets of primitive recursive functions with values in $\mathbf{Z}^{+}$.
+
+\textbf{4.4.} FIRST PART OF THE PROOF. We first recall that if we are given a set $E \subset (\mathbf{Z}^{+})^{n+m}$, then its projection (“onto the space of the first n coordinates”) is the set $F \subset (\mathbf{Z}^{+})^{n}$ that is defined as follows:
+
+\[
+\begin{array}{r l}
+& {\langle x_{1}, \ldots , x_{n} \rangle \in F} \\
+& {\quad \Leftrightarrow \exists \langle y_{1}, \ldots , y_{m} \rangle \in (\mathbf{Z}^{+})^{m}, \quad \langle x_{1}, \ldots , x_{n}, y_{1}, \ldots , y_{m} \rangle \in E.}
+\end{array}
+\]
+
+(From this point on, we shall not adhere to the practice in Part I of using different notation for “variable coordinates” and for particular values of the coordinates.) We similarly define the projection “onto the coordinates with indices $(i_{1},\ldots,i_{n})\subset(1,\ldots,n+m)$.” The number m is called the codimension of the projection. The canonical map $E\to F$ (as well as its image) is also customarily called a projection, but this is not likely to cause any confusion.
+
+For the time being we shall call projections of level sets of primitive recursive functions primitive enumerable sets. The first part of the proof consists in showing that primitive enumerable sets are recursively enumerable; the second part consists in verifying the converse implication.
+
+Thus, let $f(x_{1},\ldots ,x_{n},x_{n + 1},\ldots ,x_{n + m})$ be a primitive recursive function, and let $E$ be the projection of its 1-level onto the first $n$ coordinates. (We need only consider 1-levels because of the consideration used once before: the $k$-level of $f$ coincides with the 1-level of $f' = (f - k)^2 + 1$.) We explicitly construct a partial recursive function $g$ such that $E = D(g)$.
+
+% Source PDF p. 204
+
+We distinguish three cases, depending on the codimension of the projection: $m = 0, m = 1$, and $m \geqslant 2$.
+
+Case (a): $m = 0$. Then $E =$ the 1-level of $f \Leftrightarrow E$ is recursively enumerable, by Proposition 4.2 (where $g$ is constructed explicitly).
+
+Case (b): m = 1. Let
+
+\[
+g (x_{1}, \ldots , x_{n}) = \min \left\{x_{n + 1} | f (x_{1}, \ldots , x_{n}, x_{n + 1}) = 1 \right\}.
+\]
+
+Obviously, $g$ is partial recursive, and $D(g) = E$. (Notice that we have used here the fact that $D(f) = (\mathbf{Z}^{+})^{n + 1}$.)
+
+Case (c): $m \geqslant 2$. We reduce this case to the previous one using the following lemma, which is also important in many other situations and is of interest in its own right (as a statement that there is no notion of dimension in “recursive geometry”).
+
+\textbf{4.5. Lemma.} For each $m \geqslant 1$ there exists a one-to-one mapping $t^{(m)}$: $\mathbf{Z}^{+} \to (\mathbf{Z}^{+})^{m}$ such that
+
+(a) The function $t_i^{(m)} = \mathrm{pr}_i^m \circ t^{(m)}$ is primitive recursive for all $1 \leqslant i \leqslant m$.\\
+(b) The inverse function $\tau^{(m)} : (\mathbf{Z}^+)^m \to \mathbf{Z}^+$ is primitive recursive.
+
+\textbf{4.6.} How the lemma is used. Suppose that the lemma is true. We apply it to the situation in case (c) in 4.4 as follows. For $m \geqslant 2$ we set
+
+\[
+g (x_{1}, \ldots , x_{n}, y) = f (x_{1}, \ldots , x_{n}, t_{1}^{(m)} (y), \ldots , t_{m}^{(m)} (y)).
+\]
+
+Obviously, g is primitive recursive if f is. It is easy to see that E coincides with the projection of the 1-level of g onto the first n coordinates. Since this is a projection of codimension 1, we have reduced this case to the previous one.
+
+\textbf{4.7.} \textsc{Proof of the lemma}. The case $m = 1$ is trivial. We use induction on $m$, starting with $m = 2$.
+
+Construction of $t^{(2)}$. We first construct $\tau^{(2)} : (\mathbf{Z}^{+})^{2} \to \mathbf{Z}^{+}$ explicitly by setting
+
+\[
+\tau^{(2)} (x_{1}, x_{2}) = \frac{1}{2} \big ((x_{1} + x_{2})^{2} - x_{1} - 3 x_{2} + 2 \big).
+\]
+
+It is easy to see that if we list the pairs $\langle x_{1}, x_{2} \rangle \in (\mathbf{Z}^{+})^{2}$ in “Cantor order,” i.e., according to increasing $x_{1} + x_{2}$ and, among those with given $x_{1} + x_{2}$, according to increasing $x_{1}$ then $\tau^{(2)}(x_{1}, x_{2})$ will be precisely the index of the pair $\langle x_{1}, x_{2} \rangle$ in this list. Thus, $\tau^{(2)}$ is a one-to-one correspondence and, moreover, is primitive recursive (where we use Proposition 3.5 and then the recursiveness of qt in 3.9 to take care of the 1/2).
+
+The calculation of the pair $\langle x_{1}, x_{2} \rangle$ as a function of its index y is an elementary problem, and results in the following formulas for the inverse
+
+% Source PDF p. 205
+
+function $t^{(2)}$:
+
+\[
+\begin{array}{l}
+{t_{1}^{(2)} (y) = y - \frac{1}{2} \left[ \sqrt{2 y - \frac{7}{4}} - \frac{1}{2} \right] \left(\left[ \sqrt{2 y - \frac{7}{4}} - \frac{1}{2} \right] + 1\right),} \\
+{t_{2}^{(2)} (y) = \left[ \sqrt{2 y - \frac{7}{4}} - \frac{1}{2} \right] - t_{1}^{(2)} (y) + 2.}
+\end{array}
+\]
+
+Here $[z]$ denotes the integral part of z. The verification that these functions are primitive recursive using the results (and techniques) of §3 is left to the reader as an exercise.
+
+Construction of $t^{(m)}, m \geqslant 3$. Suppose that $t^{(m-1)}$ and $\tau^{(m-1)}$ have already been constructed with the required properties. We first set
+
+\[
+\tau^{(m)} (x_{1}, \ldots , x_{m}) = \tau^{(2)} \big (\tau^{(m - 1)} (x_{1}, \ldots , x_{m - 1}), x_{m} \big).
+\]
+
+It is clear that $\tau^{(m)}$ is one-to-one and primitive recursive. Solving the equation $\tau^{(2)}\left(\tau^{(m-1)}(x_{1},\ldots,x_{m-1}),x_{m}\right)=y$ in two steps, we obtain the following formulas for the inverse function $t^{(m)}$:
+
+\[
+\begin{array}{l}
+t_{m}^{(m)} (y) = t_{2}^{(2)} (y), \\
+t_{i}^{(m)} (y) = t_{i}^{(m - 1)} \big (t_{1}^{(2)} (y) \big), \quad 1 \leqslant i \leqslant m - 1.
+\end{array}
+\]
+
+The $t_{i}^{(m)}$ are primitive recursive by the induction assumption. This completes the proof of the lemma, and by the same token the first part of the proof of Theorem 4.3. \ensuremath{\square}
+
+SECOND PART OF THE PROOF. We must now show that every recursively enumerable set is primitive enumerable. We begin with the following property of the class of primitive enumerable sets.
+
+\textbf{4.8. Lemma.} The class of primitive enumerable sets is closed with respect to the following operations: finite direct product, finite intersection, finite union, and projection.
+
+\textsc{Proof.} Let $E, E' \subset (\mathbf{Z}^{+})^{n}$ and $E_{1} \subset (\mathbf{Z}^{+})^{m}$ be three primitive enumerable sets that are projections of the 1-levels of the primitive recursive functions f, $f'$, and $f_{1}$, respectively:
+
+\[
+\begin{array}{l l}
+x = \langle x_{1}, \ldots , x_{n} \rangle \in E \Leftrightarrow \exists y = \langle y_{1}, \ldots , y_{r} \rangle , & f (x, y) = 1, \\
+x = \langle x_{1}, \ldots , x_{n} \rangle \in E^{1} \Leftrightarrow \exists z = \langle z_{1}, \ldots , z_{q} \rangle , & f^{\prime} (x, z) = 1, \\
+u = \langle u_{1}, \ldots , u_{m} \rangle \in E_{1} \Leftrightarrow \exists v = \langle v_{1}, \ldots , v_{s} \rangle , & f_{1} (u, v) = 1.
+\end{array}
+\]
+
+We then have
+
+\[
+\begin{array}{c}
+E \times E_{1} = \text{ a projection of the 1 - level of the function } \\
+g (x, u; y, v) = f (x, y) \cdot f_{1} (u, v);
+\end{array}
+\]
+
+% Source PDF p. 206
+
+$E\cup E^{\prime} =$ a projection of the 1-level of the function
+
+\[
+g (x; y, z) = (f (x, y) - 1) (f^{\prime} (x, z) - 1) + 1;
+\]
+
+\[
+E \cap E^{'} = \text{a projection of the 1-level of the function}
+\]
+
+\[
+g (x; y, z) = f (x, y) \cdot f^{\prime} (x, z).
+\]
+
+Closure with respect to the projection operation is clear from the definition. Lemma 4.8 is proved.
+
+Now let E be a recursively enumerable set. We realize E as the 1-level of a partial recursive function f from $(\mathbf{Z}^{+})^{n}$ to $Z^{+}$ using Proposition 4.2, and we note that to prove that E is primitive enumerable, it suffices to show that the graph $\Gamma_{f} \subset (\mathbf{Z}^{+})^{n} \times \mathbf{Z}^{+}$ of f is primitive enumerable. In fact, it is clear that E = the 1-level of f = the projection of the set $\Gamma_{f} \cap [(\mathbf{Z}^{+})^{n} \times \{1\}]$ onto the first n coordinates. Here the set $\{1\} \subset Z^{+}$ is primitive enumerable (for example, by 3.6), so that if we prove that $\Gamma_{f}$ is primitive enumerable, it will follow from Lemma 4.8 that the same is true for E. Thus, our problem is finally reduced to the following form: we must prove that the graph of a partial recursive function f is primitive enumerable. To do this we verify that first, the graphs of the simplest functions are primitive enumerable, and second, if we apply any of the elementary operations to functions having primitive enumerable graphs, then the resulting function also has a primitive enumerable graph.
+
+Graphs of the basic functions
+
+\[
+\Gamma_{\mathrm{suc}} \subset (\mathbf{Z}^{+})^{2} = \text{ the 1 - level of } (x_{1} + 1 - x_{2})^{2} + 1,
+\]
+
+\[
+\Gamma_{1^{(n)}} \subset (\mathbf{Z}^{+})^{n + 1} = \text{ the 1 - level of } x_{n + 1},
+\]
+
+\[
+\Gamma_{\mathrm{pr}_{i}^{n}} \subset (\mathbf{Z}^{+})^{n + 1} = \text{ the 1 - level of } (x_{i} - x_{n + 1})^{2} + 1.
+\]
+
+Stability under juxtaposition. Let f and g be partial functions from $(\mathbf{Z}^{+})^{m}$ to $(\mathbf{Z}^{+})^{p}$ and $(\mathbf{Z}^{+})^{q}$, respectively. Suppose that $\Gamma_{f}$ and $\Gamma_{g}$ are primitive enumerable. Then $\Gamma_{(f,g)} \subset (\mathbf{Z}^{+})^{m} \times (\mathbf{Z}^{+})^{p} \times (\mathbf{Z}^{+})^{q}$ coincides with the intersection
+
+\[
+\left(\Gamma_{f} \times (\mathbf{Z}^{+})^{q}\right) \cap \operatorname{perm} \left(\Gamma_{g} \times (\mathbf{Z}^{+})^{p}\right),
+\]
+
+where $\mathrm{perm}:(\mathbf{Z}^{+})^{m}\times(\mathbf{Z}^{+})^{q}\times(\mathbf{Z}^{+})^{p}\to(\mathbf{Z}^{+})^{m}\times(\mathbf{Z}^{+})^{p}\times(\mathbf{Z}^{+})^{q}$ is the operation of permuting the last two factors:
+
+\[
+\left\langle x^{(m)}, y^{(q)}, z^{(p)} \right\rangle \mapsto \left\langle x^{(m)}, z^{(p)}, y^{(q)} \right\rangle .
+\]
+
+It is clear from Lemma 4.8 that $\Gamma_{(f,g)}$ is primitive enumerable.
+
+Stability under composition. Let $g$ be a partial function from $(\mathbf{Z}^{+})^{n}$ to $(\mathbf{Z}^{+})^{m}$, let $f$ be a partial function from $(\mathbf{Z}^{+})^{m}$ to $(\mathbf{Z}^{+})^{1}$, and let $h = f \circ g$. Then $\Gamma_{h} =$ the projection of the set $(\Gamma_{g} \times (\mathbf{Z}^{+})^{p}) \cap ((\mathbf{Z}^{+})^{n} \times \Gamma_{f})$ onto $(\mathbf{Z}^{+})^{n} \times (\mathbf{Z}^{+})^{p}$. As before, if $\Gamma_{f}$ and $\Gamma_{g}$ are primitive enumerable, then so is $\Gamma_{h}$ by Lemma 4.8.
+
+The stability relative to recursion and the $\mu$-operator is much subtler. We shall need the following elegant and useful lemma.
+
+\textbf{4.9. Lemma.} There exists a primitive recursive function $\operatorname{Gd}(k,t)$ (Gödel's function) with the following property: for any $N \in Z^{+}$ and any finite sequence $a_{1},\ldots,a_{N}\in\mathbf{Z}^{+}$ of length N, there exists $t\in\mathbf{Z}^{+}$ such that $\mathrm{Gd}(k,t)=a_{k}$ for all $1\leqslant k\leqslant N$. (In other words, the function Gd allows us to consider integers as encoding arbitrarily long sequences of integers: $\mathrm{Gd}(k,t)$ is the kth member of the sequence encoded by t, and the existence assertion ensures that each sequence has an encoding.)
+
+% Source PDF p. 207
+
+\textsc{Proof.} We first set
+
+\[
+\operatorname{gd} (u, k, t) = \operatorname{rem} (1 + k t, u)
+\]
+
+and show that gd has the same property as Gd if we are allowed to choose $\langle u,t\rangle\in(\mathbf{Z}^{+})^{2}$. Once we show this, we can set $\mathrm{Gd}(k,y)=\mathrm{gd}\big(t_{1}^{(2)}(y),k,t_{2}^{(2)}(y)\big)$, where $t^{(2)}:\mathbf{Z}^{+}\to(\mathbf{Z}^{+})^{2}$ is the isomorphism in Lemma 4.5. (It is not really essential to remove the extra parameter in $\mathrm{gd}(u,k,t)$, but working with $\mathrm{Gd}(k,t)$ will make some of the formulas shorter.)
+
+Thus, suppose we are given $a_1, \ldots, a_N \in \mathbf{Z}^+$. We first choose $X \in \mathbf{Z}^+$ so as to satisfy $X \geqslant N$ and $1 + kX! > a_k$ for all $1 \leqslant k \leqslant N$. We then set $t = X!$. It is easy to see that if $k_1 \neq k_2$ and $k_1, k_2 \leqslant N$, then $1 + k_1X!$ and $1 + k_2X!$ are relatively prime, since any common divisor would have to divide $(k_1 - k_2)X!$, i.e., would have to consist of primes $\leqslant X$, but no such prime divides $1 + k_1X!$.
+
+By the Chinese remainder theorem, there exists a solution $u \in \mathbf{Z}^{+}$ of the system of equations
+
+\[
+u \equiv a_{k} \mod (1 + k X!), \quad 1 \leqslant k \leqslant N.
+\]
+
+It is then obvious that
+
+\[
+\operatorname{gd} (u, k, t) = \operatorname{rem} (1 + k t, u) = a_{k}, \quad 1 \leqslant k \leqslant N.
+\]
+
+We now continue with the proof of Theorem 4.3.
+
+\textbf{4.10.} Stability relative to the $\mu$-operator. Let $f$ be a partial function from $(\mathbf{Z}^{+})^{n + 1}$ to $\mathbf{Z}^+$ and let
+
+\[
+g (x_{1}, \dots , x_{n}) = \min \left\{y | f (x_{1}, \dots , x_{n}, y) = 1 \right\}.
+\]
+
+Recall that the domain of definition of g consists of those $\langle x_{1},\ldots,x_{n}\rangle$ for which such a y exists and $\langle x_{1},\ldots,x_{n},k\rangle\in D(f)$ for all k less than the least such y. We want to prove that if $\Gamma_{f}$ is primitive enumerable, then so is $\Gamma_{g}$.
+
+Suppose that $\Gamma_{f}$ is the projection onto the first $n+1$ coordinates of the 1-level of a primitive recursive function F:
+
+\[
+\begin{array}{l}
+\phi = f (x_{1}, \ldots , x_{n + 1}) \\
+\quad \Leftrightarrow \exists \langle y_{1}, \ldots , y_{m} \rangle , F (x_{1}, \ldots , x_{n + 1}, \phi , y_{1}, \ldots , y_{m}) = 1
+\end{array}
+\]
+
+(where $\phi$ has been used to denote the argument of F that becomes the value of f). As in 4.4, it suffices to consider the case m = 1, since if $m \geqslant 2$, then we can use Lemma 4.5 to replace the vector $\langle y_{1}, \ldots, y_{m} \rangle$ by a single y, and if m = 0, then we can introduce a “dummy argument” y on which F does not actually depend.
+
+% Source PDF p. 208
+
+Thus, let $m = 1$. We introduce a function $G$ of the arguments $x_{1},\ldots ,x_{n},\gamma ,y$, $t,t_1$ by setting $s(1) = 2$, $s(x) = 1$ for $x\geqslant 2$, and
+
+\[
+\begin{array}{l}
+F_{k} = F \big (x_{1}, \ldots , x_{n}, k, \operatorname{Gd} (k, t), \operatorname{Gd} (k, t_{1}) \big), \qquad k \geqslant 1, \\
+G = F (x_{1}, \ldots , x_{n}, \gamma , 1, y) \prod_{k = 1}^{\gamma - 1} s (\operatorname{Gd} (k, t)) \cdot F_{k}.
+\end{array}
+\]
+
+Here $\prod_{k=1}^{0}=1$ by definition. It is easy to see that G is primitive recursive, since it is obtained by recursion on $\gamma$ from two other functions that are obviously primitive recursive. We shall show that $\Gamma_{g}$ is the projection of the 1-level of G onto the coordinates $(x_{1},\ldots,x_{n},\gamma)$.
+
+The inclusion $\Pr(G=1)\subset\Gamma_{g}$. Let $\langle x_{1},\ldots,x_{n},\gamma,y,t,t_{1}\rangle$ be a point in the 1-level of G. We must verify that $\langle x_{1},\ldots,x_{n}\rangle\in D(g)$ and that $\gamma=g(x_{1},\ldots,x_{n})$. In other words, we must show that
+
+\[
+\begin{array}{l}
+f (x_{1}, \ldots , x_{n}, \gamma) = 1; \\
+f (x_{1}, \ldots , x_{n}, k) \quad \text{ is defined and } > 1 \text{ for all } k \leqslant \gamma - 1.
+\end{array}
+\]
+
+Since G = 1 at the given point, it follows that all the factors in G equal 1 there. In particular, $F(x_{1}, \ldots, x_{n}, \gamma, 1, y) = 1$, which implies that $f(x_{1}, \ldots, x_{n}, \gamma) = 1$, because $\Gamma_{f}$ is the projection of the 1-level of F. If $\gamma = 1$, there is nothing more to be proved.
+
+Suppose $\gamma > 1$. Since the $k$ th factor in the product $\prod_{k=1}^{\gamma-1}$ equals 1, we obtain
+
+\[
+\begin{array}{c}
+s (\operatorname{Gd} (k, t)) = 1 \Rightarrow \operatorname{Gd} (k, t) \geqslant 2, \\
+F_{k} = 1 \Rightarrow \operatorname{Gd} (k, t) = f (x_{1}, \ldots , x_{n}, k) \geqslant 2,
+\end{array}
+\]
+
+as required.
+
+The inclusion $\Gamma_{g}\subset\operatorname{pr}(G=1)$. Let $\langle x_{1},\ldots,x_{n},\gamma\rangle\in\Gamma_{g}$. We must choose values for the remaining coordinates y,t, and $t_{1}$ in such a way as to make all the factors in G equal to 1.
+
+First of all, $\langle x_1,\ldots ,x_n,\gamma ,1\rangle \in \Gamma_f$ by the definition of $g$. We find the necessary value of $y$ by lifting this point from $\Gamma_f$ to the 1-level of $F$. If $\gamma = 1$, we may choose arbitrary values of $t$ and $t_1$.
+
+Suppose $\gamma > 1$. We then find t from the system of equations
+
+\[
+\operatorname{Gd} (k, t) = f \left(x_{1}, \dots , x_{n}, k\right), \quad \text{ for all } 1 < k \leqslant \gamma - 1.
+\]
+
+(Here the right side exists by the definition of $D(g)$.)
+
+Finally, for each $k \leqslant y - 1$ we lift the point
+
+\[
+\langle x_{1}, \dots , x_{n}, k, \mathrm{Gd} (k, t) \rangle \in \Gamma_{f}
+\]
+
+to a point on $F = 1$ having additional coordinate $y^{(k)}$, and then we find $t_1$ from the system of equations
+
+\[
+\operatorname{Gd} (k, t_{1}) = y^{(k)}, \qquad 1 \leqslant k \leqslant \gamma - 1.
+\]
+
+% Source PDF p. 209
+
+This makes all the factors in $\prod_{k=1}^{\gamma-1}$ equal to 1. In fact, $s(\mathrm{Gd}(k,t)) = 1$, since $\mathrm{Gd}(k,t) = f(x_1, \ldots, x_n, k) \geqslant 2$ for $k \leqslant \gamma - 1$, and, finally, $F_k = F(x_1, \ldots, x_n, k, \mathrm{Gd}(k,t), \mathrm{Gd}(k,t_1)) = 1$ by the definition of t and $t_1$.
+
+\textbf{4.11.} Stability relative to recursion. We now carry out the last step in the proof of Theorem 4.3.
+
+Let f and g be partial functions of n and $n + 2$ variables, respectively, and let h be the function of $n + 1$ variables that is obtained from f and g using recursion:
+
+\[
+\begin{array}{c}
+h (x_{1}, \ldots , x_{n}, 1) = f (x_{1}, \ldots , x_{n}), \\
+h (x_{1}, \ldots , x_{n}, k + 1) = g \big (x_{1}, \ldots , x_{n}, k, h (x_{1}, \ldots , x_{n}, k) \big).
+\end{array}
+\]
+
+We must show that if $\Gamma_f$ and $\Gamma_g$ are primitive enumerable, then so is $\Gamma_h$.
+
+Let $F$ and $G$ be primitive recursive functions whose 1-levels project onto $\Gamma_f$ and $\Gamma_g$, respectively:
+
+\[
+\begin{array}{l}
+\phi = f (x_{1}, \ldots , x_{n}) \Leftrightarrow \exists y, F (x_{1}, \ldots , x_{n}, \phi , y) = 1, \\
+\gamma = g (x_{1}, \ldots , x_{n + 2}) \Leftrightarrow \exists z, G (x_{1}, \ldots , x_{n + 2}, \gamma , z) = 1,
+\end{array}
+\]

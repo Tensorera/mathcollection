@@ -1,0 +1,119 @@
+% Source PDF p. 54
+
+\noindent\textbf{Lemma 3.5.}\enspace{}There is a general recursive function which is universal for unary primitive recursive functions.
+
+\noindent\textsc{Proof}.\enspace{}We first define an auxiliary binary function h by a kind of recursion which is not primitive recursion, and afterwards we will show that h is actually general recursive. We accompany the recursive definition with informal comments. We think of a number x as coding information about an associated primitive recursive function $f: (x)_{0}$ is the number of arguments of f, and the next prime factor of x indicates in which case of the construction of 2.29 we are in. The definition of $h(x, y)$ for arbitrary $x, y \in \omega$ breaks into the following cases depending upon x:
+
+Case 1 (Successor). $x = 2$. Let $h(x, y) = (y)_0 + 1$ for all $y$.
+
+Case 2 (Identity functions). $x = 2^n \cdot 3^{i+1}$, where $i < n$. Let $h(x, y) = (y)_i$ for all $y$.
+
+Case 3 (Composition). $x = 2^n \cdot 5^m \cdot p_3^q \cdot p_4^{r0} \cdot \ldots \cdot p_{m+3}^{r(m-1)}$, with $n, m > 0$. For any $y$, let
+
+\[
+\BookDisplay{\linewidth}{h (x, y) = h \left(q, p_{0}^{h (r 0, y)} \cdot \dots \cdot p_{m - 1}^{h (r (m - 1), y)}\right).}
+\]
+
+Note here that $q < x$ and $r0, \ldots, r(m - 1) < x$, so the recursion is legal.
+
+% Source PDF p. 55
+
+Case 4 (Primitive recursion without parameters). $x = 2 \cdot 7^{q} \cdot 11^{a}$ with $q > 0$. We define $h(x, y)$ by recursion on $y$:
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{c} h (x, 1) = a, \\
+  h (x, 2^{y + 1}) = h (q, 2^{y} \cdot 3^{h (x, \exp {(2, y)})}), \\
+  h (x, z) = 0 \quad \text{ for } z \text{ not of the form } 2^{u}. \end{array}}
+\]
+
+Case 5 (Primitive recursion with parameters). $x = 2^{m + 1} \cdot 11^q \cdot 13^r$ with $m > 0$ and $q > 0$. We define $h(x, y)$ by recursion on $y$. First let $y$ be given with $(y)_m = 0$. We set
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{c} h (x, y) = h (q, y) \\
+  h (x, y \cdot \mathrm{p}_{m}^{z + 1}) = h (r, y \cdot \mathrm{p}_{m}^{z} \cdot \mathrm{p}_{m + 1}^{h (x, y \cdot \exp {(p m, z)})}). \end{array}}
+\]
+
+Case 6. For $x$ not of one of the above forms, let $h(x, y) = 0$ for all $y$.
+
+This completes the recursive definition of h. We first claim:
+
+(1) for every $m \in \omega \sim 1$ and for every $m$-ary primitive recursive function $f$ there is an $x \in \omega \sim 1$ such that, for all $y_0, \ldots, y_{m-1} \in \omega$,
+
+\[
+\BookDisplay{\linewidth}{f \left(y_{0}, \dots , y_{m - 1}\right) = h \left(x, p_{0}^{y 0} \cdot \dots \cdot p_{m - 1}^{y (m - 1)}\right).}
+\]
+
+Indeed, let $\Gamma$ be the set of all $f$ such that an $x$ exists. Then, for all $y$,
+
+\[
+\BookDisplay{\linewidth}{h (2, 2^{y}) = y + 1,}
+\]
+
+so $\mathscr{J} \in \Gamma$. Next, suppose $i < n$. Then for any $y_0, \ldots, y_{n-1} \in \omega$,
+
+\[
+\BookDisplay{\linewidth}{h (2^{n} \cdot 3^{i + 1}, p_{0}^{y 0} \cdot \dots \cdot p_{n - 1}^{y (n - 1)}) = y_{i},}
+\]
+
+so $U_{i}^{n} \in \Gamma$. To show that $\Gamma$ is closed under composition, suppose that $f \in \Gamma$, $g_{0}, \ldots, g_{m-1} \in \Gamma$, f m-ary, and $g_{0}, \ldots, g_{m-1}$ each n-ary. Choose $u \in \omega$ for f and $v_{0}, \ldots, v_{m-1} \in \omega$ for $g_{0}, \ldots, g_{m-1}$ respectively so that (1) holds for f, $u; g_{0}, v_{0}; \ldots; g_{m-1}, v_{m-1}$. Let $x = 2^{n} \cdot 5^{m} \cdot p_{3}^{u} \cdot p_{4}^{v_{0}} \cdot \ldots \cdot p_{m+3}^{v(m-1)}$. Then for any $y_{0}, \ldots, y_{n-1} \in \omega$ we have, with $z = p_{0}^{y_{0}} \cdot \ldots \cdot p_{n-1}^{y(n-1)}$, $g_{i}(y_{0}, \ldots, y_{n-1}) = t_{i}$ for each i < m,
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{l} h (x, z) = h (u, \mathsf {p}_{0}^{h (v 0, z)} \cdot \ldots \cdot \mathsf {p}_{m - 1}^{h (v (m - 1), z)}) \\
+  = h (u, \mathsf {p}_{0}^{t 0} \cdot \ldots \cdot \mathsf {p}_{m - 1}^{t (m - 1)}) \\
+  = f (g_{0} (y_{0}, \ldots , y_{n - 1}), \ldots , g_{m - 1} (y_{0}, \ldots , y_{n - 1})). \end{array}}
+\]
+
+Thus $\Gamma$ is closed under composition. To show that $\Gamma$ is closed under primitive recursion without parameters, suppose $f \in \Gamma, f$ binary, with associated number $q$ so that (1) works, and suppose that $x = 2^{1} \cdot 7^{q} \cdot 11^{a}$. Let $k0 = a$, $k(n + 1) = f(n, kn)$ for all $n \in \omega$. Then we show that $ky = h(x, 2^{y})$ for all $y \in \omega$ by induction on $y$:
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{c} h (x, 2^{0}) = a = k 0, \\
+  h (x, 2^{y + 1}) = h (q, 2^{y} \cdot 3^{h (x, \exp {(2, y)})}) \\
+  = h (q, 2^{y} \cdot 3^{k y}) \\
+  = f (y, k y) = k (y + 1). \end{array}}
+\]
+
+% Source PDF p. 56
+
+It is similarly show that $\Gamma$ is closed under primitive recursion with parameters. Thus (1) holds.
+
+Now let $f(x, y) = h(x, 2^{y})$ for all $x, y \in \omega$. Then by (1), f is universal for unary primitive recursive functions. Hence it only remains to show that h (and hence f) is general recursive. This proof can easily be modified to show that almost any legal kind of recursion leads to a general recursive function. This kind of proof is, however, very laborious. There is a much easier way of proving this kind of thing; see the comments following the recursion theorem in Chapter 5.
+
+The computation of $h(x, y)$ can be done in finitely many steps, in which we compute successively certain other values of $h: h(a_0, b_0), \ldots, h(a_{m-1}, b_{m-1})$. We identify this sequence of computations with the number $p_0^{c0} \cdot \ldots \cdot p_{m-1}^{c(m-1)}$, where, for each $i < m$, $ci = 2^{ai} \cdot 3^{bi} \cdot 5^{h(ai, bi)}$. This intuitive idea should be kept in mind in checking the following statement, which clearly shows that $h$ is general recursive. For brevity, we write $(a)_{ij}$ (or $(a)_{i,j}$ or $(a)(i,j)$) in place of $((a)_i)_j$; similar abbreviations hold for $(((a)_i)_j)_k$, etc.
+
+Statement. For any $x, y \in \omega$, $h(x, y) = (z)_{1z,2}$, where $z$ is the least $u$ such that $u \geq 2$, $(u)_{1u,0} = x$, $(u)_{1u,1} = y$, and for each $i \leq 1u$ one of the following holds:
+
+(2) $(u)_{i0} = 2$ and $(u)_{i2} = (u)_{i10} + 1$;
+
+(3) $\mathrm{l}(u)_{i0} = 1$ and $(u)_{i01} - 1 < (u)_{i00}$ and $(u)_{i2} = (u)(i, 1, (u)_{i01} - 1)$;
+
+(4) $(u)_{i00} \neq 0$, $(u)_{i01} = 0$, $(u)_{i02} \neq 0$, $l(u)_{i0} \leq (u)_{i02} + 3$, and there is a $j < i$ such that $(u)_{j0} = (u)_{i03}$, $l(u)_{j1} \leq (u)_{i02} - 1$, for all $k < (u)_{i02}$ there is a $q < i$ such that $(u)_{q0} = (u)_{i,0,k+4}$, $(u)_{q1} = (u)_{i1}$, and $(u)_{q2} = (u)_{j1k}$, and, finally, $(u)_{j2} = (u)_{i2}$;
+
+(5) $(u)_{i00} = 1$, $(u)_{i01} = (u)_{i02} = 0$, $(u)_{i03} \neq 0$, $l(u)_{i0} \leq 4$, and one of the following three cases holds:
+
+$(5^{\prime}) (u)_{i1} = 1$ and $(u)_{i2} = (u)_{i04}$;
+
+(5") there is a $w < (u)_i$ such that $(u)_{i1} = 2^{w + 1}$, and there is a $j < i$ such that $(u)_{j0} = (u)_{i03}$ and for some $k < i$, $(u)_{k0} = (u)_{i0}$, $(u)_{k1} = 2^w$, $(u)_{j1} = 2^w \cdot 3^{(u)k2}$, and $(u)_{j2} = (u)_{i2}$;
+
+(5") there is no $w < (u)_i$ such that $(u)_{i1} = 2^w$, and $(u)_{i2} = 0$;
+
+(6) $(u)_{i00} > 1$, $(u)_{i01} = (u)_{i02} = (u)_{i03} = 0$, $(u)_{i04} \neq 0$, $l(u)_{i0} \leq 5$, and one of the following conditions holds (with $(u)_{i00} - 1 = m$ for brevity):
+
+(6') $(u)_{i1m} = 0$ and there is a $j < i$ such that $(u)_{j0} = (u)_{i04}, (u)_{j1} = (u)_{i1}$, and $(u)_{j2} = (u)_{i2}$;
+
+(6") $(u)_{i1m} \neq 0$, say $(u)_{i1} = t \cdot p_m$, and there exist $j, k < i$ such that $(u)_{j0} =$
+
+$(u)_{i05}, (u)_{j1} = t \cdot \exp(p_{m+1}, (u)_{k2}), (u)_{k0} = (u)_{i0}, (u)_{k1} = t, \text{and } (u)_{j2} = (u)_{i2};$
+
+(7) none of the above, and $(u)_{i2} = 0$.
+
+To check this statement carefully, let A be the set of all $u \geq 2$ satisfying the condition above beginning “for each $i \leq lu$”. Then the following condition is clear:
+
+% Source PDF p. 57
+
+(8) if $u, v \in A$, then $u \cdot \prod_{i \leqslant 1v} p_{1u + i + 1}^{(v)i} \in A$.
+
+(9) for all $x, y \in \omega$, there is a $u \in A$ with $(u)_{1u,0} = x$ and $(u)_{1u,1} = y$; for any such $u, (u)_{1u,2} = h(x, y)$.
+
+Condition (9) is established by induction on $x$.
+
+This completes the proof of 3.5.

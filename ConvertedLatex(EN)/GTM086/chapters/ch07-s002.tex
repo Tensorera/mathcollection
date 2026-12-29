@@ -1,0 +1,60 @@
+% Source PDF p. 186
+
+In this chapter we shall give a brief introduction to codes which are used to check and correct arithmetic operations performed by a computer. Operations are now ordinary arithmetic and as a result the theory is quite different from the preceding chapters. However, there is in several places a similarity to the theory of cyclic codes. In some cases we shall leave the details of proofs to the reader. For further information on this area see the references mentioned in Section 12.4.
+
+The arithmetic operations in this chapter are carried out with numbers represented in the number system with base \(r (r \in \mathbb{N}, r \geq 2)\). For practical purposes the binary case \((r = 2)\) and the decimal case \((r = 10)\) are the most important. The first thing we have to do is to find a suitable distance function. In the previous chapters we have used Hamming distance but that is not a suitable distance function for the present purposes. One error in an addition can cause many incorrect digits in the answer because of carry. We need a distance function that corresponds to arithmetical errors in the same way as Hamming distance corresponds to misprints in words.
+
+\noindent\textbf{(12.1.1)}\enspace \textbf{Definition.} The arithmetic weight \(w(x)\) of an integer \(x\) is the minimal \(t \geq 0\) such that there is a representation
+\[
+x = \sum_{i = 1}^{t} a_{i} r^{n (i)},
+\]
+
+with integers \(a_i, n(i)\) for which \(|a_i| < r, n(i) \geq 0\) (\(i = 1, 2, \ldots, t\)). The arithmetic distance \(d(x, y)\) of two integers is defined by
+\[
+d (x, y) := w (x - y).
+\]
+
+% Source PDF p. 187
+
+It is easily checked that this is indeed a metric on Z. Arithmetic distance is translation invariant, i.e. \(d(x, y) = d(x + z, y + z)\). This is not true for the Hamming distance of two integers (in r-ary representation). Arithmetic distance is at most equal to the Hamming distance.
+
+We shall consider codes C of the form
+\[
+C := \{A N | N \in \mathbb{Z}, 0 \leq N <   B \},
+\]
+
+where A and B are fixed positive integers. Such codes are called AN codes. These codes are used in the following way. Suppose we wish to add two integers \(N_{1}\) and \(N_{2}\) (both positive and small compared to B). These are encoded as \(AN_{1}\) and \(AN_{2}\) and then these two integers are added. Let S be the sum. If no errors have been made, then we find \(N_{1} + N_{2}\) by dividing by A. If S is not divisible by A, i.e. errors have been made, we look for the code word \(AN_{3}\) such that \(d(S, AN_{3})\) is minimal. The most likely value of \(N_{1} + N_{2}\) is \(N_{3}\). In order to be able to correct all possible patterns of at most e errors it is again necessary and sufficient that the code C has minimum distance \(\geq 2e + 1\). As before, that is equivalent to requiring that C has minimum weight at least \(2e + 1\). These properties of the code C are based on the resemblance of C to the subgroup \(H := \{AN | N \in Z\}\) of Z. It would not be a good idea to take H as our code because H has minimum weight \(\leq 2\) (see Problem 12.5.1).
+
+In order to avoid this difficulty we shall consider so-called modular AN codes. Define \(m := AB\). Now we can consider \(C\) as a subgroup of \(\mathbb{Z}/m\mathbb{Z}\). This makes it necessary to modify our distance function. Consider the elements of \(\mathbb{Z}/m\mathbb{Z}\) as vertices of a graph \(\Gamma_m\) and let \(x (\text{mod } m)\) and \(x' (\text{mod } m)\) be joined by an edge iff
+\[
+x - x^{\prime} \equiv \pm c \cdot r^{j} \pmod{m}
+\]
+
+for some integers \(c, j\) with \(0 < c < r, j \geq 0\).
+
+\noindent\textbf{(12.1.2)}\enspace \textbf{Definition.} The modular distance \(d_{m}(x,y)\) of two integers x and y (considered as elements of Z/mZ) is the distance of x and y in the graph \(\Gamma_{m}\). The modular weight \(w_{m}(x)\) of x is \(d_{m}(x,0)\). Note that
+\[
+w_{m} (x) = \min \bigl \{w (y) | y \in \mathbb{Z},   y \equiv x (\mathrm{mod} m) \bigr \}.
+\]
+
+Although we now have achieved a strong resemblance to linear codes there is another difficulty. Not every choice of \(m\) makes good sense. For example, if we take \(r = 3\), \(A = 5\), \(B = 7\), i.e. \(m = 35\), then by (12.1.2) we have \(d_m(0,4) = 1\) because \(4 \equiv 3^{10} \pmod{35}\). But it is not very realistic to consider errors in the position corresponding to \(3^{10}\) when adding integers less than 35. Restricting \(j\) in the definition of edges of \(\Gamma_m\) also has drawbacks. It turns out that we get an acceptable theory if we take \(m = r^n - 1\) (\(n \in \mathbb{Z}\), \(n \geq 2\)). In practice this is also a good choice because many computers do arithmetic operations mod \(2^n - 1\).
+
+Every integer \(x\) has a unique representation
+
+% Source PDF p. 188
+\[
+x \equiv \sum_{i = 0}^{n - 1} c_{i} r^{i} \pmod{r^{n} - 1},
+\]
+
+with \(c_{i} \in \{0, 1, \ldots, r - 1\} (0 \leq i < n)\), not all \(c_{i} = 0\). Hence \(\mathbb{Z}/(r^{n} - 1)\) can be interpreted as the set of nonzero words of length n over the alphabet \(\{0, 1, \ldots, r - 1\}\). Of course it would not have been necessary to exclude 0 if we had taken \(m = r^{n}\), which is again a practical choice because many computers work mod \(2^{n}\). However, we cannot expect good codes for r = 2, \(m = 2^{n}\). We would have to take \(A = 2^{k}\) for some k and then the code C would consist of the integers \(\sum_{i=0}^{n-1} c_{i} 2^{i}, c_{i} \in \{0, 1\}\), for which \(c_{0} = c_{1} = \cdots = c_{k-1} = 0\). An integer x (mod B) would be encoded by adding k 0s to its representation. This would serve no purpose. For arbitrary r there are similar objections. The reader should convince himself that in the case AB = m = r\textasciicircum{}\{n\} - 1 modular distance is a natural function for arithmetic in Z/mZ and that C behaves as a linear code. In fact we have an even stronger analogy with earlier chapters.
+
+\noindent\textbf{(12.1.3)}\enspace \textbf{Definition.} A cyclic AN code of length n and base r is a subgroup C of \(\mathbb{Z}/(r^{n}-1)\). Such a code is a principal ideal in this ring, i.e. there are integers A and B such that \(AB = r^{n} - 1\) and
+\[
+C = \{A N | N \in \mathbb{Z}, 0 \leq N <   B \}.
+\]
+
+As in Section 6.1, we call A the generator of C. By now it will not be surprising to the reader that we are primarily interested in codes C with a large rate \(=(1/n)\log_{r}B\) and a large minimum distance. The terminology of (12.1.3) is in accordance with (6.1.1). If \(x \in C\) then rx (mod \(r^{n} - 1\)) is also a codeword because C is a group and rx (mod \(r^{n} - 1\)) is indeed a cyclic shift of x (both represented in base r). The integer B can be compared with the check polynomial of a cyclic code.
+
+The idea of negacyclic codes can be generalized in the same way by taking \(m = r^{n} + 1\) and then considering subgroups of Z/mZ.
+
+\noindent\textbf{(12.1.4)}\enspace \textbf{EXAMPLE.} Let \(r = 2\), \(n = 11\). Then \(m = r^n - 1 = 2047\). We take \(A = 23\), \(B = 89\). We obtain the cyclic AN code consisting of 89 multiples of 23 up to 2047. There are 22 ways to make one error, corresponding to the integers \(\pm 2^j (0 \leq j < 11)\). These are exactly the integers mod 23 except 0. Therefore every integer in [1,2047] has modular distance 0 or 1 to exactly one codeword. This cyclic AN code is therefore perfect. It is a generalization of the Hamming codes.

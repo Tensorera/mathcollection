@@ -1,0 +1,167 @@
+% Source PDF p. 185
+
+In this section we discuss a variety of miscellaneous topics, some of which are direct applications of previous developments. All the topics here have been chosen on the basis of their usefulness and intrinsic interest.
+
+\GTMletter{A.} We begin by establishing the Banach space version of the quotient theorem (1G), known as the “Sard quotient theorem”. We are given normed linear spaces $X$, $Y$, and $Z$, with $X$ and $Y$ complete, and operators $S \in B(X, Y)$, $T \in B(X, Z)$, with $S$ surjective.
+
+\GTMstatement{Theorem.}{Let the operators $S$ and $T$ satisfy in addition $\ker(S) \subset \ker(T)$. Then there exists a uniquely specified operator $R \in B(Y, Z)$ such that $T = R \circ S$.}
+
+\GTMproof{} We introduce the 1-1 operators $\hat{S}: X / \ker(s) \to Y$ and $\hat{T}: X / \ker(T) \to Z$ (16E). By the inverse mapping theorem (17F) the linear mapping $\hat{S}^{-1}$ is bounded. Now to each coset $x + \ker(S)$ we make correspond the coset $x + \ker(T)$. This correspondence is well defined because of our hypothesis that $\ker(S) \subset \ker(T)$, and defines a linear map $P: X / \ker(S) \to X / \ker(T)$. Since $\|x + \ker(T)\| \equiv d(x, \ker(T)) \leqslant d(x, \ker(S)) \equiv \|x + \ker(S)\|$, we have $\|P\| \leqslant 1$. We can thus finally define $R = \hat{T} \circ P \circ \hat{S}^{-1}$ and easily verify that $T = R \circ S$. \GTMproofend
+
+% Source PDF p. 186
+
+Although a simple enough consequence of the inverse mapping theorem, this result plays an important role in the analysis of certain problems in approximation theory and numerical analysis. We indicate a prototypical application.
+
+\GTMexample{Example.} Suppose that we have some sort of numerical formula that we wish to apply to functions defined on an interval $[a, b]$ (or perhaps some region of higher dimension). This formula is to be thought of as providing an approximation to a desired quantity. Thus if this desired quantity is the definite integral of a function, the formula may give us a prescribed linear combination of some values of the function (and perhaps of certain of its derivatives) at specified points in $[a, b]$. In this case the formula is usually called a quadrature rule. We have to have some reason for believing that the formula is going to be effective; let us suppose that the formula gives exactly the correct answer when applied to polynomials of degree $\leqslant n - 1$, say. The general problem is then to appraise the error when the formula is applied to functions other than such polynomials.
+
+Let $C^n \equiv C^n([a, b], \mathbb{R})$ be the linear space of $n$-times continuously differentiable functions on the interval $[a, b]$, normed by
+\begin{equation*}
+\left\| x \right\| ^ {(n)} \equiv \max \left\{\left\| x \right\| _ {\infty}, \left\| x ^ {\prime} \right\| _ {\infty}, \dots , \left\| x ^ {(n)} \right\| _ {\infty} \right\}, \quad x \in C ^ {n}.
+\end{equation*}
+
+(Convergence of a sequence in this norm thus means uniform convergence on $[a, b]$ of the functions together with that of their first $n$ derivatives.) The completeness of $C^{n}$ can be seen either directly or via the observation that $C^{n}$ is isomorphic to the product space $\mathbb{R}^{n} \times C \equiv \mathbb{R}^{n} \times C([a, b], R)$ under the mapping
+\begin{equation}
+S (x) \equiv (x (a), x ^ {\prime} (a), \dots , x ^ {(n - 1)} (a), x ^ {(n)}), \quad x \in C ^ {n}.\tag{21.1}
+\end{equation}
+
+Now let $T \in C^{n*}$. Since $S$ is an isomorphism, $\{\theta\} = \ker(S) \subset \ker(T)$ and so the quotient theorem applies. We thus obtain a functional $\Phi \in (\mathbb{R}^n \times C)^*$ such that $T = \Phi \circ S$. If $\Phi$ has the form
+\begin{equation}
+\Phi \left(\left(t _ {0}, t _ {1}, \dots , t _ {n - 1}, f\right)\right) = \sum_ {k = 1} ^ {n - 1} c _ {k} t _ {k} + \phi (f)\tag{21.2}
+\end{equation}
+for $(t_0, t_1, \ldots, t_{n-1}) \in \mathbb{R}^n$ and $f \in C$, it follows from (21.1) and (21.2) that
+\begin{equation}
+T (x) = \sum_ {k = 0} ^ {n - 1} c _ {k} x ^ {(k)} (a) + \phi (x ^ {(n)}).\tag{21.3}
+\end{equation}
+
+Thus we have reduced the problem of determining the form of the continuous linear functionals on $C^{n}$ to the corresponding problem for $C$. For the rest of this example we shall grant the validity of the remark made at the end of 20E, namely that to any $\phi \in C^{*}$ corresponds a function $g$ of bounded variation on $[a, b]$ such that
+\begin{equation}
+\phi (f) = \int_ {a} ^ {b} f (t) d g (t), \qquad f \in C.\tag{21.4}
+\end{equation}
+
+% Source PDF p. 187
+
+Returning now to the error analysis problem above, let $T \in C^{n*}$ be the error functional. That is, for each $x \in C^{n}$, $T(x)$ is the difference between the true (but unknown) value at $x$ and the approximate (but computable) value. We have assumed that $T(x) = 0$ whenever $x$ is a polynomial of degree $\leqslant n - 1$. This condition can be interpreted as the condition that $\ker(T)$ contains the kernel of the linear map $x \mapsto x^{(n)}$ from $C^{n}$ to $C$. Applying the quotient theorem we conclude that there exists $\phi \in C^{*}$ such that $T(x) = \phi(x^{(n)})$, $x \in C^{n}$. From the representation (21.4) we reach our final conclusion that there exists a function $g$ of bounded variation on [a, $b$] such that
+\begin{equation}
+T (x) = \int_ {a} ^ {b} x ^ {(n)} (t) d g (t), \quad x \in C ^ {n}.\tag{21.5}
+\end{equation}
+
+With the achievement of formula (21.5) the contribution of functional analysis to this problem is completed. However, it is clear that for the purposes of numerical analysis the problem is far from solved. The next step is to determine the nature of the integrator function $g$. For instance, due to additional information that may be available regarding the functional $T$, we might be able to conclude that $g$ is absolutely continuous. In this case the Stieltjes integral in (21.5) becomes an ordinary Lebesgue integral of the product $x^{(n)}g'$. We could then estimate the error in our approximation by
+\begin{equation*}
+\left| T (x) \right| \leqslant \left\| g ^ {\prime} \right\| _ {1} \left\| x ^ {(n)} \right\| _ {\infty},
+\end{equation*}
+or perhaps by
+\begin{equation*}
+\left| T (x) \right| \leqslant \left\| g ^ {\prime} \right\| _ {2} \left\| x ^ {(n)} \right\| _ {2},
+\end{equation*}
+if we could be sure that $g'$ is square integrable. If our original goal were to design an optimal approximation formula we might be led, in view of the preceding estimates, to the optimization problem of selecting $g$ so as to minimize either $\|g'\|_{1}$ or $\|g'\|_{2}$ over a certain class of formulas. However, even the mere computation of these quantities can be difficult, and so we shall leave the problem at this point. \GTMproofend
+
+\GTMletter{B.} We consider next a special type of optimization problem known as an abstract spline problem. Given are two real Banach spaces $X$ and $Y$, an operator $R \in B(X, Y)$, and a subset $K$ of $X$. An $R$-spline in $K$ is by definition any solution of the program
+\begin{equation}
+\min \left\{\left\| R (x) \right\|: x \in K \right\}.\tag{21.6}
+\end{equation}
+
+It is usually assumed that $K$ is disjoint from the kernel of $R$, as otherwise points in the intersection would yield trivial solutions to $(21.6)$.
+
+In all cases of interest the set $K$ is defined by means of a second operator $T \in B(X, Z)$, for some normed space $Z$ and some prescribed subset $\Gamma$ of $Z$:
+\begin{equation}
+K = \{x \in X: T (x) \in \Gamma \} \equiv T ^ {- 1} (\Gamma).\tag{21.7}
+\end{equation}
+
+The most common situations occur when $\Gamma$ is a singleton, so that $K$ is an affine subspace of $X$, or when $\Gamma = z_0 + C$ for some cone $C \subset Z$. In this latter case $K$ appears in the form $\{x \in X : T(x) \geqslant z_o\}$, where the inequality refers to the ordering induced on $Z$ by $C$. As usual, the case $Z = \mathbb{R}^{n}$ for some $n$ is of special importance. In this case $T$ is defined by a subset $\{\phi_{1}, \ldots, \phi_{n}\} \subset X^{*}$:
+
+% Source PDF p. 188
+\begin{equation*}
+T (x) = (\phi_ {1} (x), \dots , \phi_ {n} (x)), \quad x \in X.
+\end{equation*}
+
+Then $K$ is either of the form $\{x \in X : \phi_i(x) = c_i, i = 1, \ldots, n\}$ (a finite co-dimensional flat) or $\{x \in X : \phi_i(x) \geqslant c_i, i = 1, \ldots, n\}$ (a polyhedron).
+
+The operator $R$ is most commonly a linear differential operator of the form
+\begin{equation}
+R = \sum_ {k = 0} ^ {m} a _ {k} (t) \frac {d ^ {k}}{d t ^ {k}}, \quad a _ {m} (t) \neq 0, \quad a _ {k} \in C ^ {k} ([ a, b ], \mathbb {R}),\tag{21.8}
+\end{equation}
+on some interval $[a, b]$, and $X$ and $Y$ are accordingly function spaces of such a nature that $R \in B(X, Y)$. At first glance it might seem adequate to take $X = C^{m}([a, b], \mathbb{R})$ and $Y = C([a, b], \mathbb{R})$. This choice fails to be satisfactory because of the nature of $Y$ in this case: it is not reflexive and in fact not even a conjugate space (13B, 13E, —Ex. 1), hence it will be difficult to guarantee solutions to our basic optimization problem (21.6). Instead we set $Y = L^{p} \equiv L^{p}([a, b], \mu, \mathbb{R})$ where $\mu$ is Lebesgue measure and $1 < p < \infty$. Then for $X$ we might take the space
+\begin{equation}
+\begin{array}{l}
+ H _ {p} ^ {m} \equiv \{f \in C ^ {m - 1} ([ a, b ], \mathbb {R}): f ^ {(m - 1)} \text { is absolutely continuous } \\
+\quad \text { and } f ^ {(m)} \in L ^ {p} \}.
+\end{array}\tag{21.9}
+\end{equation}
+
+The spaces $H_{p}^{m}$ for $m = 1, 2, \ldots$, and $1 < p < \infty$ are known as Sobolev spaces and are indeed Banach spaces under a variety of norms; for example
+\begin{equation*}
+\left\| f \right\| _ {p} ^ {(m)} \equiv \sum_ {i = 1} ^ {m} \left| f (t _ {i}) \right| + \left\| f ^ {(m)} \right\| _ {p}
+\end{equation*}
+where $\{t_1, \ldots, t_m\}$ is a set of distinct points in $[a, b]$.
+
+The classical case occurs where $m=p=2$, $R = d^{2}/dt^{2}$, and $n$ data points $(t_1,c_1),\allowbreak\ldots,\allowbreak(t_n,c_n)$ are given. Here $a \leqslant t_{1} < \cdots < t_{n} \leqslant b$ and the $c_{i}$ are arbitrary. In this case a solution of the program (21.6) will be a smoothest interpolant of the data, that is, a function $f$ satisfying
+\begin{equation}
+\begin{array}{c}
+ f \in H _ {2} ^ {2}, \qquad f (t _ {i}) = c _ {i}, \qquad i = 1, \ldots , n, \\
+\int_ {a} ^ {b} (f ^ {\prime \prime} (t)) ^ {2} d t = \min.
+\end{array}\tag{21.10}
+\end{equation}
+
+This classical problem is only of interest when $n \geqslant 3$, since when $n$ = 2 there is a unique polynomial of degree one that interpolates the given data and obviously the minimum in (21.10) is zero in this case. When $n \geqslant 3$ the solution of (21.10) is known to be a natural cubic spline, that is, a function of class $C^{2}$ whose restriction to each sub-interval $(t_{i}, t_{i+1})$ is a cubic polynomial, $i = 1, \ldots, n - 1$, and which in addition reduces to a first degree polynomial in each of the intervals $[a, t_{1}), (t_{n}, b]$.
+
+With this background we return to the abstract program (21.6). We shall assume that $Y$ is reflexive and that the range of the operator $R$ is closed in $Y$. Since any closed subspace of a reflexive space is again reflexive (16F) we can replace $Y$ by $\text{range}(R)$ and therefore assume that $R$ is surjective. From 16I we know that every closed convex subset of a reflexive space is proximal. Hence if the set $K$ is convex and if $R(K)$ is closed in $Y$ we can be sure of the existence of an $R$-spline in $K$.
+
+% Source PDF p. 189
+
+\GTMstatement{Theorem.}{Let $Y$ be reflexive and let $K$ be a closed convex subset of $X$. Suppose that the operator $R$ has a finite dimensional kernel $N$ which is disjoint from the recession cone of $K:N \cap C_{K} = \{\theta\}$. Then there exists an $R$-spline in $K$.}
+
+\GTMproof{} The image $R(K)$ is convex by exercise 1.6 so we must show that it is closed in $Y$. According to 17H $R(K)$ is closed exactly when $K + N$ is closed in $X$. Now $N$, being a finite dimensional linear subspace of $X$, is locally compact and equals its own recession cone. We have assumed that $N \cap C_{K} = \{\theta\}$; hence all the hypotheses of the lemma in 15D are satisfied and so we may conclude that $K + N$ is indeed closed. \GTMproofend
+
+In the important special case where $K$ is an affine subspace parallel to some linear subspace $M$, an $R$-spline in $K$ will always exist provided that $\dim(N) < \infty$. This is because the condition for $R(K)$ to be closed, namely that $M + N$ be closed, is automatically satisfied (9E). The hypothesis that the operator $R$ should have a finite dimensional kernel is suggested (and certainly satisfied) by linear differential operators of the form (21.8).
+
+Corollary Let $Y$ be reflexive and assume that $R$ has finite dimensional kernel $N$. Suppose that $K$ has the form (21.7) for some surjective operator $T \in B(X, Z)$ and some closed convex set $\Gamma \subset Z$. If $M \cap N = \{\theta\}$, where $M \equiv \ker(T)$, and if $C_{\Gamma} \cap T(N) = \{\theta\}$, then an $R$-spline in $K$ exists.
+
+\GTMproof{} We must verify that $C_K \cap N = \{\theta\}$, for then the preceding theorem can be applied. Now, using the surjectivity of $T$, it is easy to see that $T(C_K) = C_\Gamma$. Then $T(C_K \cap N) \subset C_\Gamma \cap T(N) = \{\theta\}$, whence $C_K \cap N \subset M \cap N = \{\theta\}$. \GTMproofend
+
+We finally consider a class of closed convex sets to which the preceding theorem need not apply. These sets constitute the examples promised in 17H of non-compact sets whose continuous linear image in a Banach space is always closed.
+
+\GTMexample{Example.} Let $X$ and $Y$ be real Banach spaces and $R \in B(X, Y)$ a surjective operator. If $K$ is any polyhedron in $X$ then $R(K)$ is closed in $Y$, and so an $R$-spline in $K$ exists if $Y$ is reflexive. To prove that $R(K)$ is closed we note first that if $y \in \overline{R(K)}$ then the flat $R^{-1}(y)$ is at zero-distance from $K$; this observation uses only the fact that the 1–1 operator $\hat{R}$ is an isomorphism and does not depend on the special nature of $K$. It remains to show that $K \cap R^{-1}(y) \neq \varnothing$.
+
+Let $K = \{x \in X : \phi_i(x) \geqslant c_i, i = 1, \ldots, n\}$ for appropriate $\phi_i \in X^*$ and $c_i \in R$. Let $R(\overline{x}) = y$ and $N = \ker(R)$. Setting $c_i' = c_i - \phi_i(\overline{x}), i = 1, \ldots, n$, we see that $K \cap R^{-1}(y) \neq \emptyset$ is equivalent to the consistency of the inequality system
+
+% Source PDF p. 190
+\begin{equation}
+\begin{array}{c}
+ \phi_ {1} (x) \geqslant c _ {1} ^ {\prime}, \\
+\cdot \\
+\cdot \\
+\cdot \\
+\phi_ {n} (x) \geqslant c _ {n} ^ {\prime}, \qquad x \in N.
+\end{array}\tag{21.11}
+\end{equation}
+
+We can prove the consistency of (21.11) by applying Fan's condition (7B). Suppose that $\alpha_{1},\ldots ,\alpha_{n}$ are non-negative numbers for which $\sum_{1}^{n}\alpha_{i}\phi_{i}|N = \theta$. Since the sets $K$ and $R^{-1}(y)$ are at zero-distance there are sequences $\{k_j\} \subset K$, $\{z_j\} \subset N$, such that $\lim_{j}\left\|k_j - \overline{x} - z_j\right| = 0$. Then
+\begin{equation*}
+\lim _ {j} \left| \phi_ {i} (k _ {j} - \overline {{x}} - z _ {j}) \right| = 0, \qquad i = 1, \ldots , n,
+\end{equation*}
+whence
+\begin{equation}
+\liminf _ {j \to \infty} \phi_ {i} (z _ {j}) \geqslant c _ {i} ^ {\prime}, \quad i = 1, \dots , n.\tag{21.12}
+\end{equation}
+
+Now, given $\varepsilon > 0$, it follows from (21.12) that when $j$ is sufficiently large
+\begin{equation*}
+0 = \sum_ {i = 1} ^ {n} \alpha_ {i} \phi_ {i} (z _ {j}) \geqslant \sum_ {i = 1} ^ {n} \alpha_ {i} (c _ {i} ^ {\prime} - \varepsilon);
+\end{equation*}
+consequently
+\begin{equation*}
+\varepsilon \sum_ {i = 1} ^ {n} \alpha_ {i} \geqslant \sum_ {i = 1} ^ {n} \alpha_ {i} c _ {i} ^ {\prime}.
+\end{equation*}
+
+Since $\varepsilon$ is arbitrary we have shown that $\sum_{1}^{n}\alpha_{i}c_{i}^{\prime}\leqslant 0$ and so Fan's condition is satisfied. This in turn proves that the system (21.11) is consistent. \GTMproofend
+
+\GTMletter{C.} Let $\Omega$ and $X$ be sets. A mapping $F:\Omega\to2^{X}$ is called a carrier. Intuitively a carrier is a “multivalued function” on $\Omega$, assigning a certain subset of $X$ to each point in $\Omega$. In this and the following subsection we are going to study some properties of carriers defined on a certain kind of topological space, and taking values in the family of convex subsets of a Banach space. The theorems we prove concerning the existence of selections and fixed points are extremely powerful and useful, and their range of applicability appears to be limited only by the ingenuity of the user.
+
+Basic to our work is the availability of partitions of unity on normal topological spaces. We recall that a partition of unity on a topological space $\Omega$ is a family $\{p_{\alpha}:\alpha\in I\}$ of nonnegative continuous functions on $\Omega$, such that all but a finite number of these functions vanish on some neighborhood of each point in $\Omega$, and
+\begin{equation*}
+\sum_ {\alpha \in I} p _ {\alpha} (t) = 1, \qquad t \in \Omega .
+\end{equation*}
+
+% Source PDF p. 191
+
+A partition of unity $\{p_{\alpha}:\alpha\in I\}$ is subordinate to a given covering of $\Omega$ if each $p_{\alpha}$ vanishes outside some member of the covering. We also say that a family $U$ of subsets of $\Omega$ is locally finite if each point in $\Omega$ has a neighborhood that intersects only finitely many members of $U$.

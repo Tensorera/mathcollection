@@ -1,0 +1,92 @@
+% Source PDF p. 67
+
+We shall now describe a class of binary codes connected with finite geometries. The codes were first treated by D. E. Muller (1954) and I. S. Reed (1954). The codes are not as good as some of the codes that will be treated in later chapters but in practice they have the advantage that they are easy to decode. The method is a generalization of majority logic decoding (see Section 3.4).
+
+There are several ways of representing the codewords of a Reed–Muller code. We shall try to give a unified treatment which shows how the different points of view are related. As preparation we need a theorem from number theory that is a century old (Lucas (1878)).
+
+% Source PDF p. 68
+
+\noindent\textbf{(4.5.1)}\enspace \textbf{Theorem.} Let \(p\) be a prime and let
+\[
+n = \sum_{i = 0}^{l} n_{i} p^{i} \quad a n d \quad k = \sum_{i = 0}^{l} k_{i} p^{i}
+\]
+
+be representations of \(n\) and \(k\) in base \(p\) (i.e. \(0 \leq n_i \leq p - 1\), \(0 \leq k_i \leq p - 1\)). Then-
+\[
+\binom{n} {k} \equiv \prod_{i = 0}^{l} \binom{n_{i}} {k_{i}} \pmod{p}.
+\]
+
+\noindent\textsc{Proof.} We use the fact that \((1 + x)^p \equiv 1 + x^p (\bmod p)\). If \(0 \leq r < p\) then
+\[
+(1 + x)^{a p + r} \equiv (1 + x^{p})^{a} (1 + x)^{r} \pmod{p}.
+\]
+
+Comparing coefficients of \(x^{bp+s}\) (where \(0 \leq s < p\)) on both sides yields
+\[
+\binom{a p + r} {b p + s} \equiv \binom{a} {b} \binom{r} {s} \pmod{p}.
+\]
+
+The result now follows by induction.
+
+The following theorem on weights of polynomials is also a preparation. Let \(q = 2^{r}\). For a polynomial \(P(x) \in \mathbb{F}_{q}[x]\) we define the Hamming weight \(w(P(x))\) to be the number of nonzero coefficients in the expansion of \(P(x)\). Let \(c \in \mathbb{F}_{q}, c \neq 0\). The polynomials \((x + c)^{i}, i \geq 0\), are a basis of \(\mathbb{F}_{q}[x]\).
+
+\noindent\textbf{(4.5.2)}\enspace \textbf{Theorem (Massey et al. 1973; cf. [49]).} Let \(P(x) = \sum_{i=0}^{l} b_i(x + c)^i\), where \(b_i \neq 0\) and let \(i_0\) be the smallest index \(i\) for which \(b_i \neq 0\). Then
+\[
+w (P (x)) \geq w ((x + c)^{i_{0}}).
+\]
+
+\noindent\textsc{Proof.} For \(l = 0\) the assertion is obvious. We use induction. Assume the theorem is true for \(l < 2^n\). Now let \(2^n \leq l < 2^{n+1}\). Then we have
+\[
+\begin{array}{l} P (x) = \sum_{i = 0}^{2^{n} - 1} b_{i} (x + c)^{i} + \sum_{i = 2^{n}}^{l} b_{i} (x + c)^{i} \\ \qquad = P_{1} (x) + (x + c)^{2^{n}} P_{2} (x) = (P_{1} (x) + c^{2^{n}} P_{2} (x)) + x^{2^{n}} P_{2} (x), \end{array}
+\]
+
+where \(P_{1}(x)\) and \(P_{2}(x)\) are polynomials for which the theorem holds. We distinguish two cases.
+
+\subpart{(i)} If \(P_{1}(x) = 0\) then \(w(P(x)) = 2w(P_{2}(x))\) and since \(i_0 \geq 2^n\)
+\[
+w ((x + c)^{i_{0}}) = w ((x^{2^{n}} + c^{2^{n}}) (x + c)^{i_{0} - 2^{n}}) = 2 w ((x + c)^{i_{0} - 2^{n}}),
+\]
+
+from which the assertion follows.
+
+\subpart{(ii)} If \(P_{1}(x) \neq 0\) then for every term in \(c^{2^n}P_2(x)\) that cancels a term in \(P_{1}(x)\) we have a term in \(x^{2^n}P_2(x)\) that does not cancel. Hence \(w(P(x)) \geq w(P_1(x))\) and the result follows from the induction hypothesis.
+
+% Source PDF p. 69
+
+The three representations of codewords in Reed–Muller codes which we now introduce are: (i) characteristic functions of subsets in \(\mathrm{AG}(m,2)\); (ii) coefficients of binary expansions of polynomials; and (iii) lists of values which are taken by a Boolean function on \(\mathbb{F}_{2}^{m}\).
+
+First some notations and definitions. We consider the points of AG(m, 2), i.e. \(\mathbb{F}_2^m\) as column vectors and denote the standard basis by \(\mathbf{u}_0\), \(\mathbf{u}_1\), ..., \(\mathbf{u}_{m-1}\). Let the binary representation of \(j\) be \(j = \sum_{i=0}^{m-1} \xi_{ij} 2^i (0 \leq j < 2^m)\).
+
+We define \(x_{j} := \sum_{i=0}^{m-1} \xi_{ij} u_{i}\). This represents a point of \(\mathrm{AG}(m, 2)\) and all points are obtained in this way. Let E be the matrix with columns \(x_{j} (0 \leq j < 2^{m})\). Write \(n := 2^{m}\). The m by n matrix E is a list of the points of \(\mathrm{AG}(m, 2)\), written as column vectors.
+
+\noindent\textbf{(4.5.3) Definitions.}
+
+\subpart{(i)} \(A_{i}:=\{\mathbf{x}_{j}\in\mathrm{AG}(m,2)|\xi_{ij}=1\}\), i.e. \(A_{i}\) is an \((m-1)\)-dimensional affine subspace (a hyperplane), for \(0\leq i<m\);
+
+\subpart{(ii)} \(v_{i} := \text{the ith row of } E, i.e. \text{ the characteristic function of } A_{i}.\) The vector \(v_{i}\) is a word in \(\mathbb{F}_{2}^{n};\) as usual we write \(1 := (1, 1, \ldots, 1)\) for the characteristic function of AG(m, 2);
+
+\subpart{(iii)} if \(\mathbf{a} = (a_0, a_1, \ldots, a_{n-1})\) and \(\mathbf{b} = (b_0, b_1, \ldots, b_{n-1})\) are words in \(\mathbb{F}_2^n\), we define
+\[
+\mathbf{a b} := (a_{0} b_{0}, a_{1} b_{1}, \dots , a_{n - 1} b_{n - 1});
+\]
+
+\subpart{(iv)} if \(S \subset \{0, 1, \ldots, m - 1\}\) we define
+\[
+C (S) := \left\{j = \sum_{i = 0}^{m - 1} \xi_{i j} 2^{i} | i \notin S \Rightarrow \xi_{i j} = 0 (0 \leq i <   m) \right\}.
+\]
+
+\noindent\textbf{(4.5.4)}\enspace \textbf{Lemma.} Let \(l = \sum_{i=0}^{m-1} \xi_{il} 2^i\) and let \(i_1, \ldots, i_s\) be the values of \(i\) for which \(\xi_{il} = 0\). If
+\[
+\mathbf{v}_{i_{1}} \mathbf{v}_{i_{2}} \dots \mathbf{v}_{i_{s}} = (a_{l, 0}, a_{l, 1}, \dots , a_{l, n - 1}),
+\]
+
+then
+\[
+(x + 1)^{l} = \sum_{j = 0}^{n - 1} a_{l, j} x^{n - 1 - j}.
+\]
+
+(Here, as usual, a product with no factors \((s = 0)\) is defined to be 1.)
+
+\noindent\textsc{Proof.} By Theorem 4.5.1 the binomial coefficient \(\binom{l}{n-1-j}\) is 1 iff \(\xi_{ij}=1\) for every \(i\) for which \(\xi_{il}=0\). By (4.5.3) (i), (ii) and (iii) we also have \(a_{l,j}=1\) iff \(\xi_{ij}=1\) for \(i=i_1,\ldots,i_s\).
+
+The following shows how to interpret the products \(\mathbf{v}_{i_1} \ldots \mathbf{v}_{i_s}\) geometrically.
