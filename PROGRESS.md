@@ -9,7 +9,7 @@
 | Stage | Complete / applicable | Complete % | Active | Partial | Pending | Blocked | Paused | N/A |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Typesetting | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
-| Astra (local) | 240 / 304 | 78.9% | 2 | 0 | 62 | 0 | 0 | 0 |
+| Astra (local) | 246 / 304 | 80.9% | 2 | 0 | 56 | 0 | 0 | 0 |
 | Proofreading on main | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
 | Solutions | 9 / 304 | 3.0% | 0 | 1 | 294 | 0 | 0 | 0 |
@@ -265,14 +265,14 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM237](ConvertedLatex%28EN%29/GTM237/) | An Introduction to Operators on the Hardy-Hilbert Space | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM238](ConvertedLatex%28EN%29/GTM238/) | A Course in Enumeration | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM239](ConvertedLatex%28EN%29/GTM239/) | Number Theory I | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM240](ConvertedLatex%28EN%29/GTM240/) | Number Theory II | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
-| [GTM241](ConvertedLatex%28EN%29/GTM241/) | The Arithmetic of Dynamical Systems | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
-| [GTM242](ConvertedLatex%28EN%29/GTM242/) | Abstract Algebra | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM243](ConvertedLatex%28EN%29/GTM243/) | Topological Methods in Group Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM244](ConvertedLatex%28EN%29/GTM244/) | Graph Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM245](ConvertedLatex%28EN%29/GTM245/) | Complex Analysis | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM246](ConvertedLatex%28EN%29/GTM246/) | A Course in Commutative Banach Algebras | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM247](ConvertedLatex%28EN%29/GTM247/) | Braid Groups | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM240](ConvertedLatex%28EN%29/GTM240/) | Number Theory II | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM241](ConvertedLatex%28EN%29/GTM241/) | The Arithmetic of Dynamical Systems | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM242](ConvertedLatex%28EN%29/GTM242/) | Abstract Algebra | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM243](ConvertedLatex%28EN%29/GTM243/) | Topological Methods in Group Theory | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM244](ConvertedLatex%28EN%29/GTM244/) | Graph Theory | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM245](ConvertedLatex%28EN%29/GTM245/) | Complex Analysis | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM246](ConvertedLatex%28EN%29/GTM246/) | A Course in Commutative Banach Algebras | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
+| [GTM247](ConvertedLatex%28EN%29/GTM247/) | Braid Groups | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
 | [GTM248](ConvertedLatex%28EN%29/GTM248/) | Buildings | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM249](ConvertedLatex%28EN%29/GTM249/) | Classical Fourier Analysis | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM250](ConvertedLatex%28EN%29/GTM250/) | Modern Fourier Analysis | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
