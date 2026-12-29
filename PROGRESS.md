@@ -9,7 +9,7 @@
 | Stage | Complete / applicable | Complete % | Active | Partial | Pending | Blocked | Paused | N/A |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Typesetting | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
-| Astra (local) | 194 / 304 | 63.8% | 2 | 0 | 108 | 0 | 0 | 0 |
+| Astra (local) | 200 / 304 | 65.8% | 2 | 0 | 102 | 0 | 0 | 0 |
 | Proofreading on main | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
 | Solutions | 9 / 304 | 3.0% | 0 | 1 | 294 | 0 | 0 | 0 |
@@ -218,14 +218,14 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM190](ConvertedLatex%28EN%29/GTM190/) | Problems in Algebraic Number Theory | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM191](ConvertedLatex%28EN%29/GTM191/) | Fundamentals of Differential Geometry | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM192](ConvertedLatex%28EN%29/GTM192/) | Elements of Functional Analysis | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM193](ConvertedLatex%28EN%29/GTM193/) | Advanced Topics in Computational Number Theory | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
-| [GTM194](ConvertedLatex%28EN%29/GTM194/) | One-Parameter Semigroups for Linear Evolution Equations | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
-| [GTM195](ConvertedLatex%28EN%29/GTM195/) | Elementary Methods in Number Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM196](ConvertedLatex%28EN%29/GTM196/) | Basic Homological Algebra | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM197](ConvertedLatex%28EN%29/GTM197/) | The Geometry of Schemes | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM198](ConvertedLatex%28EN%29/GTM198/) | A Course in p-adic Analysis | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM199](ConvertedLatex%28EN%29/GTM199/) | Theory of Bergman Spaces | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM200](ConvertedLatex%28EN%29/GTM200/) | An Introduction to Riemann-Finsler Geometry | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM193](ConvertedLatex%28EN%29/GTM193/) | Advanced Topics in Computational Number Theory | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM194](ConvertedLatex%28EN%29/GTM194/) | One-Parameter Semigroups for Linear Evolution Equations | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM195](ConvertedLatex%28EN%29/GTM195/) | Elementary Methods in Number Theory | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM196](ConvertedLatex%28EN%29/GTM196/) | Basic Homological Algebra | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM197](ConvertedLatex%28EN%29/GTM197/) | The Geometry of Schemes | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM198](ConvertedLatex%28EN%29/GTM198/) | A Course in p-adic Analysis | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM199](ConvertedLatex%28EN%29/GTM199/) | Theory of Bergman Spaces | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
+| [GTM200](ConvertedLatex%28EN%29/GTM200/) | An Introduction to Riemann-Finsler Geometry | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
 | [GTM201](ConvertedLatex%28EN%29/GTM201/) | Diophantine Geometry | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM202](ConvertedLatex%28EN%29/GTM202/) | Introduction to Topological Manifolds | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM203](ConvertedLatex%28EN%29/GTM203/) | The Symmetric Group | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
