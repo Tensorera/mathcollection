@@ -182,6 +182,60 @@ After:
 
 The same loss of the sign for the mean value.
 
+## 6.2 · Look first
+
+File: `chapters/ch06-s05-ex01-exercises.tex`
+
+Before:
+
+```latex
+F^{\alpha} (x, u) = 0
+```
+
+After:
+
+```latex
+F^{\alpha} (u) = 0
+```
+
+With $F$ depending on $x$ the claim is false. For one equation, $F=-Lu+(d\lambda_1+L)y_1(x)$ with a Neumann eigenfunction $y_1$ satisfies (6.3.29), and $u=y_1$ is a nonconstant solution.
+
+## 10.3 · Look first
+
+File: `chapters/ch10-s07-ex01-exercises.tex`
+
+Before:
+
+```latex
+with a smooth function $F:\mathbb{R}^{d}\to\Omega$ satisfying an inequality of the form
+```
+
+After:
+
+```latex
+with a smooth function $F:\mathbb{R}^{d}\to\mathbb{R}$ satisfying $|DF(p)| \leq c_{3} |p| + c_{4}$ and an inequality of the form
+```
+
+$F$ is an integrand, so its values are real. The growth of the first derivatives has to be assumed: the bound on $F$ alone does not allow differentiation under the integral.
+
+## 12.4 · Look first
+
+File: `chapters/ch12-s04-ex01-exercises.tex`
+
+Before:
+
+```latex
+for some $p < \frac{d+2}{d-2}$ if d > 2 or $p < \infty$ for d = 2.
+```
+
+After:
+
+```latex
+for some $p < \frac{d+2}{d-2}$ if d > 2 or $p < \infty$ for d = 2. Show that every weak solution $u \in W^{1,2}(\Omega)$ is contained in $W^{2,q}(\Omega_0)$ for all $q < \infty$ and $\Omega_0 \subset\subset \Omega$, and that $u$ is smooth if $F$ is smooth.
+```
+
+The printed exercise ends without a question. This is the regularity statement that the growth condition is made for.
+
 ## 4.1
 
 File: `chapters/ch04-s04-ex01-exercises.tex`

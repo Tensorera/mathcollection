@@ -1,6 +1,6 @@
 # GTM214 · Partial Differential Equations
 
-53 items: 52 solved, 1 partial, 0 not solved, 0 with no problem posed. 12 statement corrections, listed in [CORRECTIONS.md](CORRECTIONS.md).
+67 items: 66 solved, 1 partial, 0 not solved, 0 with no problem posed. 15 statement corrections, listed in [CORRECTIONS.md](CORRECTIONS.md).
 
 | Item | Status | Corrected |
 | --- | --- | --- |
@@ -57,3 +57,17 @@
 | [14.1](ch14/GTM214-ch14-ex01.markdown) | Solved |  |
 | [14.2](ch14/GTM214-ch14-ex02.markdown) | Solved | yes |
 | [14.3](ch14/GTM214-ch14-ex03.markdown) | Solved |  |
+| [6.2](ch06/GTM214-ch06-ex02.markdown) | Solved | yes |
+| [6.3](ch06/GTM214-ch06-ex03.markdown) | Solved |  |
+| [6.4](ch06/GTM214-ch06-ex04.markdown) | Solved |  |
+| [7.2](ch07/GTM214-ch07-ex02.markdown) | Solved |  |
+| [7.3](ch07/GTM214-ch07-ex03.markdown) | Solved |  |
+| [10.1](ch10/GTM214-ch10-ex01.markdown) | Solved |  |
+| [10.2](ch10/GTM214-ch10-ex02.markdown) | Solved |  |
+| [10.3](ch10/GTM214-ch10-ex03.markdown) | Solved | yes |
+| [10.4](ch10/GTM214-ch10-ex04.markdown) | Solved |  |
+| [12.2](ch12/GTM214-ch12-ex02.markdown) | Solved |  |
+| [12.3](ch12/GTM214-ch12-ex03.markdown) | Solved |  |
+| [12.4](ch12/GTM214-ch12-ex04.markdown) | Solved | yes |
+| [12.5](ch12/GTM214-ch12-ex05.markdown) | Solved |  |
+| [12.6](ch12/GTM214-ch12-ex06.markdown) | Solved |  |

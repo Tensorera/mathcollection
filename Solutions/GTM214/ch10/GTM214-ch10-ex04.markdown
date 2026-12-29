@@ -1,0 +1,36 @@
+# GTM214 · 10.4
+
+- **Statement:** [ch10-s07-ex01-exercises.tex](../../../ConvertedLatex%28EN%29/GTM214/chapters/ch10-s07-ex01-exercises.tex)
+- **Status:** Solved
+- **Check:** stiffness matrix checked numerically
+
+Let $N=2^n$, $h=1/N$.
+
+**Interior vertices.** They are the points $(kh,lh)$ with $1\le k,l\le N-1$. Their number is $(N-1)^2=(2^n-1)^2$.
+
+**Basis.** A function that is linear on each triangle is determined on it by its values at the three vertices, and given values at all vertices define a continuous function: on a common edge of two triangles both linear functions are determined by the values at its two ends. So there is a unique $\varphi_j\in S^h$ with $\varphi_j(p_i)=\delta_{ij}$ at the interior vertices and $0$ at the boundary vertices. (A piecewise linear function that vanishes at the boundary vertices vanishes on $\partial\Omega$.) Every $\varphi\in S^h$ equals $\sum_j\varphi(p_j)\varphi_j$, since both sides agree at all vertices. If $\sum c_j\varphi_j=0$, evaluation at $p_i$ gives $c_i=0$. So the $\varphi_j$ form a basis, and $\dim S^h=(2^n-1)^2$.
+
+**The integrals $a_{ij}$.** Consider one triangle with the right angle at $A$, legs of length $h$ in the coordinate directions to $B$ and $C$. Its area is $h^2/2$. Choose the coordinate directions from $A$ to $B$ and to $C$. The gradients of the three nodal functions are
+
+```math
+D\varphi_A=\tfrac1h(-1,-1),\qquad D\varphi_B=\tfrac1h(1,0),\qquad D\varphi_C=\tfrac1h(0,1).
+```
+
+So the triangle contributes to $\int D\varphi_i\cdot D\varphi_j$:
+
+```math
+(A,A):1,\quad(B,B),(C,C):\tfrac12,\quad(A,B),(A,C):-\tfrac12,\quad(B,C):0 .
+```
+
+* $i=j$: an interior vertex belongs to 6 triangles. It is the right-angled corner in 2 of them and an acute corner in 4. So $a_{ii}=2\cdot1+4\cdot\frac12=4$.
+* $p_i,p_j$ horizontal or vertical neighbours: the edge is a leg in two triangles. So $a_{ij}=-\frac12-\frac12=-1$.
+* $p_i,p_j$ joined by a diagonal: the edge is the hypotenuse of two triangles, so $a_{ij}=0$.
+* All other pairs: no common triangle, $a_{ij}=0$.
+
+**The linear system.** For $\varphi=\sum_jc_j\varphi_j$ the functional is $\sum_{i,j}a_{ij}c_ic_j+2\sum_ic_i\int f\varphi_i$. The matrix $(a_{ij})$ is positive definite, because $\sum a_{ij}c_ic_j=\int|D\varphi|^2$ vanishes only for $\varphi=0$. So there is a unique minimizer, given by $\sum_ja_{ij}c_j=-\int f\varphi_i$. Write $c_{k,l}$ for the value of $\varphi^h$ at $(kh,lh)$, with $c_{k,l}=0$ on the boundary. Then
+
+```math
+4c_{k,l}-c_{k+1,l}-c_{k-1,l}-c_{k,l+1}-c_{k,l-1}=-\int_\Omega f\,\varphi_{k,l}\,dx,\qquad1\le k,l\le N-1 .
+```
+
+Since $\int\varphi_{k,l}=h^2$ (six triangles, each $\frac13\cdot\frac{h^2}2$), the right side is about $-h^2f(kh,lh)$. So this is, up to the averaging of $f$, the usual five-point difference scheme for $\Delta u=f$. $\square$
