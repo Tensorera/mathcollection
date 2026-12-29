@@ -9,7 +9,7 @@
 | Stage | Complete / applicable | Complete % | Active | Partial | Pending | Blocked | Paused | N/A |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Typesetting | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
-| Astra (local) | 150 / 304 | 49.3% | 1 | 0 | 153 | 0 | 0 | 0 |
+| Astra (local) | 153 / 304 | 50.3% | 1 | 0 | 150 | 0 | 0 | 0 |
 | Proofreading on main | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
 | Solutions | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
@@ -174,10 +174,10 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM146](ConvertedLatex%28EN%29/GTM146/) | Computability | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM147](ConvertedLatex%28EN%29/GTM147/) | Algebraic K-Theory and Its Applications | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM148](ConvertedLatex%28EN%29/GTM148/) | An Introduction to the Theory of Groups | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM149](ConvertedLatex%28EN%29/GTM149/) | Foundations of Hyperbolic Manifolds | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
-| [GTM150](ConvertedLatex%28EN%29/GTM150/) | Commutative Algebra | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM151](ConvertedLatex%28EN%29/GTM151/) | Advanced Topics in the Arithmetic of Elliptic Curves | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM152](ConvertedLatex%28EN%29/GTM152/) | Lectures on Polytopes | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM149](ConvertedLatex%28EN%29/GTM149/) | Foundations of Hyperbolic Manifolds | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM150](ConvertedLatex%28EN%29/GTM150/) | Commutative Algebra | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM151](ConvertedLatex%28EN%29/GTM151/) | Advanced Topics in the Arithmetic of Elliptic Curves | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM152](ConvertedLatex%28EN%29/GTM152/) | Lectures on Polytopes | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
 | [GTM153](ConvertedLatex%28EN%29/GTM153/) | Algebraic Topology | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM154](ConvertedLatex%28EN%29/GTM154/) | An Introduction to Analysis | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM155](ConvertedLatex%28EN%29/GTM155/) | Quantum Groups | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
