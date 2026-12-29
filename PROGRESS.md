@@ -9,7 +9,7 @@
 | Stage | Complete / applicable | Complete % | Active | Partial | Pending | Blocked | Paused | N/A |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Typesetting | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
-| Astra (local) | 234 / 304 | 77.0% | 2 | 0 | 68 | 0 | 0 | 0 |
+| Astra (local) | 240 / 304 | 78.9% | 2 | 0 | 62 | 0 | 0 | 0 |
 | Proofreading on main | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
 | Solutions | 9 / 304 | 3.0% | 0 | 1 | 294 | 0 | 0 | 0 |
@@ -259,14 +259,14 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM231](ConvertedLatex%28EN%29/GTM231/) | Combinatorics of Coxeter Groups | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM232](ConvertedLatex%28EN%29/GTM232/) | An Introduction to Number Theory | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM233](ConvertedLatex%28EN%29/GTM233/) | Topics in Banach Space Theory | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM234](ConvertedLatex%28EN%29/GTM234/) | Analysis and Probability Wavelets, Signals, Fractals | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
-| [GTM235](ConvertedLatex%28EN%29/GTM235/) | Compact Lie Groups | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
-| [GTM236](ConvertedLatex%28EN%29/GTM236/) | Bounded Analytic Functions | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM237](ConvertedLatex%28EN%29/GTM237/) | An Introduction to Operators on the Hardy-Hilbert Space | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM238](ConvertedLatex%28EN%29/GTM238/) | A Course in Enumeration | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM239](ConvertedLatex%28EN%29/GTM239/) | Number Theory I | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM240](ConvertedLatex%28EN%29/GTM240/) | Number Theory II | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM241](ConvertedLatex%28EN%29/GTM241/) | The Arithmetic of Dynamical Systems | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM234](ConvertedLatex%28EN%29/GTM234/) | Analysis and Probability Wavelets, Signals, Fractals | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM235](ConvertedLatex%28EN%29/GTM235/) | Compact Lie Groups | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM236](ConvertedLatex%28EN%29/GTM236/) | Bounded Analytic Functions | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM237](ConvertedLatex%28EN%29/GTM237/) | An Introduction to Operators on the Hardy-Hilbert Space | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM238](ConvertedLatex%28EN%29/GTM238/) | A Course in Enumeration | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM239](ConvertedLatex%28EN%29/GTM239/) | Number Theory I | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM240](ConvertedLatex%28EN%29/GTM240/) | Number Theory II | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
+| [GTM241](ConvertedLatex%28EN%29/GTM241/) | The Arithmetic of Dynamical Systems | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
 | [GTM242](ConvertedLatex%28EN%29/GTM242/) | Abstract Algebra | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM243](ConvertedLatex%28EN%29/GTM243/) | Topological Methods in Group Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM244](ConvertedLatex%28EN%29/GTM244/) | Graph Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
