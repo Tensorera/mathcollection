@@ -9,7 +9,7 @@
 | Stage | Complete / applicable | Complete % | Active | Partial | Pending | Blocked | Paused | N/A |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Typesetting | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
-| Astra (local) | 160 / 304 | 52.6% | 1 | 0 | 143 | 0 | 0 | 0 |
+| Astra (local) | 163 / 304 | 53.6% | 2 | 0 | 139 | 0 | 0 | 0 |
 | Proofreading on main | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
 | Solutions | 9 / 304 | 3.0% | 0 | 1 | 294 | 0 | 0 | 0 |
@@ -184,11 +184,11 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM156](ConvertedLatex%28EN%29/GTM156/) | Classical Descriptive Set Theory | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM157](ConvertedLatex%28EN%29/GTM157/) | Integration and Probability | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM158](ConvertedLatex%28EN%29/GTM158/) | Field Theory | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM159](ConvertedLatex%28EN%29/GTM159/) | Functions of One Complex Variable II | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
-| [GTM160](ConvertedLatex%28EN%29/GTM160/) | Differential and Riemannian Manifolds | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | — |
-| [GTM161](ConvertedLatex%28EN%29/GTM161/) | Polynomials and Polynomial Inequalities | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM162](ConvertedLatex%28EN%29/GTM162/) | Groups and Representations | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM163](ConvertedLatex%28EN%29/GTM163/) | Permutation Groups | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM159](ConvertedLatex%28EN%29/GTM159/) | Functions of One Complex Variable II | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM160](ConvertedLatex%28EN%29/GTM160/) | Differential and Riemannian Manifolds | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | — |
+| [GTM161](ConvertedLatex%28EN%29/GTM161/) | Polynomials and Polynomial Inequalities | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM162](ConvertedLatex%28EN%29/GTM162/) | Groups and Representations | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
+| [GTM163](ConvertedLatex%28EN%29/GTM163/) | Permutation Groups | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
 | [GTM164](ConvertedLatex%28EN%29/GTM164/) | Additive Number Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM165](ConvertedLatex%28EN%29/GTM165/) | Additive Number Theory: Inverse Problems and the Geometry of Sumsets | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM166](ConvertedLatex%28EN%29/GTM166/) | Differential Geometry: Cartan’s Generalization of Klein’s Erlangen Program | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
