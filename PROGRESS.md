@@ -9,7 +9,7 @@
 | Stage | Complete / applicable | Complete % | Active | Partial | Pending | Blocked | Paused | N/A |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Typesetting | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
-| Astra (local) | 33 / 304 | 10.9% | 1 | 0 | 270 | 0 | 0 | 0 |
+| Astra (local) | 37 / 304 | 12.2% | 1 | 0 | 266 | 0 | 0 | 0 |
 | Proofreading on main | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
 | Solutions | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
@@ -54,11 +54,11 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM027](ConvertedLatex%28EN%29/GTM027/) | General Topology | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM028](ConvertedLatex%28EN%29/GTM028/) | Commutative Algebra Volume I | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM029](ConvertedLatex%28EN%29/GTM029/) | Commutative Algebra Volume II | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | — |
-| [GTM030](ConvertedLatex%28EN%29/GTM030/) | Lectures in Abstract Algebra I Basic Concepts | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
-| [GTM031](ConvertedLatex%28EN%29/GTM031/) | Lectures in Abstract Algebra II. Linear Algebra | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM032](ConvertedLatex%28EN%29/GTM032/) | Lectures in Abstract Algebra III. Theory of Fields and Galois Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM033](ConvertedLatex%28EN%29/GTM033/) | Differential Topology | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM034](ConvertedLatex%28EN%29/GTM034/) | Principles of Random Walk | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM030](ConvertedLatex%28EN%29/GTM030/) | Lectures in Abstract Algebra I Basic Concepts | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM031](ConvertedLatex%28EN%29/GTM031/) | Lectures in Abstract Algebra II. Linear Algebra | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM032](ConvertedLatex%28EN%29/GTM032/) | Lectures in Abstract Algebra III. Theory of Fields and Galois Theory | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM033](ConvertedLatex%28EN%29/GTM033/) | Differential Topology | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM034](ConvertedLatex%28EN%29/GTM034/) | Principles of Random Walk | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
 | [GTM035](ConvertedLatex%28EN%29/GTM035/) | Several Complex Variables and Banach Algebras | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM036](ConvertedLatex%28EN%29/GTM036/) | Linear Topological Spaces | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM037](ConvertedLatex%28EN%29/GTM037/) | Mathematical Logic | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
