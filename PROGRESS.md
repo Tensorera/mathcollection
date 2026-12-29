@@ -9,7 +9,7 @@
 | Stage | Complete / applicable | Complete % | Active | Partial | Pending | Blocked | Paused | N/A |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Typesetting | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
-| Astra (local) | 126 / 304 | 41.4% | 1 | 0 | 177 | 0 | 0 | 0 |
+| Astra (local) | 128 / 304 | 42.1% | 1 | 0 | 175 | 0 | 0 | 0 |
 | Proofreading on main | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
 | Solutions | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
@@ -149,9 +149,9 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM121](ConvertedLatex%28EN%29/GTM121/) | Cyclotomic Fields I and II | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM122](ConvertedLatex%28EN%29/GTM122/) | Theory of Complex Functions | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM123](ConvertedLatex%28EN%29/GTM123/) | Numbers | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM124](ConvertedLatex%28EN%29/GTM124/) | Modern Geometry — Methods and Applications, Part III | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
-| [GTM125](ConvertedLatex%28EN%29/GTM125/) | Complex Variables | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM126](ConvertedLatex%28EN%29/GTM126/) | Linear Algebraic Groups | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | — |
+| [GTM124](ConvertedLatex%28EN%29/GTM124/) | Modern Geometry — Methods and Applications, Part III | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM125](ConvertedLatex%28EN%29/GTM125/) | Complex Variables | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM126](ConvertedLatex%28EN%29/GTM126/) | Linear Algebraic Groups | ✅ | 🔵 | ⬜ | ⬜ | ⬜ | ⬜ | Astra (review) |
 | [GTM127](ConvertedLatex%28EN%29/GTM127/) | A Basic Course in Algebraic Topology | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM128](ConvertedLatex%28EN%29/GTM128/) | Partial Differential Equations | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM129](ConvertedLatex%28EN%29/GTM129/) | Representation Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
