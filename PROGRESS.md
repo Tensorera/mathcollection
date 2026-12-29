@@ -12,7 +12,7 @@
 | Astra (local) | 37 / 304 | 12.2% | 1 | 0 | 266 | 0 | 0 | 0 |
 | Proofreading on main | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
-| Solutions | 5 / 304 | 1.6% | 0 | 1 | 298 | 0 | 0 | 0 |
+| Solutions | 6 / 304 | 2.0% | 0 | 1 | 297 | 0 | 0 | 0 |
 | Chinese translation | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 
 ## Volumes
@@ -118,7 +118,7 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM091](ConvertedLatex%28EN%29/GTM091/) | The Geometry of Discrete Groups | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM092](ConvertedLatex%28EN%29/GTM092/) | Sequences and Series in Banach Spaces | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM093](ConvertedLatex%28EN%29/GTM093/) | Modern Geometry — Methods and Applications I | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM094](ConvertedLatex%28EN%29/GTM094/) | Foundations of Differentiable Manifolds and Lie Groups | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM094](ConvertedLatex%28EN%29/GTM094/) | Foundations of Differentiable Manifolds and Lie Groups | ✅ | ⬜ | ⬜ | 🟡 | ✅ | ⬜ | — |
 | [GTM095-1](ConvertedLatex%28EN%29/GTM095-1/) | Probability I | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM095-2](ConvertedLatex%28EN%29/GTM095-2/) | Probability II | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM096](ConvertedLatex%28EN%29/GTM096/) | A Course in Functional Analysis | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
