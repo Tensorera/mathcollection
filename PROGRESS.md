@@ -9,7 +9,7 @@
 | Stage | Complete / applicable | Complete % | Active | Partial | Pending | Blocked | Paused | N/A |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Typesetting | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
-| Astra (local) | 92 / 304 | 30.3% | 1 | 0 | 211 | 0 | 0 | 0 |
+| Astra (local) | 95 / 304 | 31.2% | 1 | 0 | 208 | 0 | 0 | 0 |
 | Proofreading on main | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
 | Solutions | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
@@ -114,10 +114,10 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM087](ConvertedLatex%28EN%29/GTM087/) | Cohomology of Groups | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM088](ConvertedLatex%28EN%29/GTM088/) | Associative Algebras | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM089](ConvertedLatex%28EN%29/GTM089/) | Introduction to Algebraic and Abelian Functions | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM090](ConvertedLatex%28EN%29/GTM090/) | An Introduction to Convex Polytopes | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
-| [GTM091](ConvertedLatex%28EN%29/GTM091/) | The Geometry of Discrete Groups | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM092](ConvertedLatex%28EN%29/GTM092/) | Sequences and Series in Banach Spaces | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM093](ConvertedLatex%28EN%29/GTM093/) | Modern Geometry — Methods and Applications I | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM090](ConvertedLatex%28EN%29/GTM090/) | An Introduction to Convex Polytopes | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM091](ConvertedLatex%28EN%29/GTM091/) | The Geometry of Discrete Groups | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM092](ConvertedLatex%28EN%29/GTM092/) | Sequences and Series in Banach Spaces | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM093](ConvertedLatex%28EN%29/GTM093/) | Modern Geometry — Methods and Applications I | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
 | [GTM094](ConvertedLatex%28EN%29/GTM094/) | Foundations of Differentiable Manifolds and Lie Groups | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM095-1](ConvertedLatex%28EN%29/GTM095-1/) | Probability I | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM095-2](ConvertedLatex%28EN%29/GTM095-2/) | Probability II | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
