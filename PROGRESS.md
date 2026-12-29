@@ -9,7 +9,7 @@
 | Stage | Complete / applicable | Complete % | Active | Partial | Pending | Blocked | Paused | N/A |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Typesetting | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
-| Astra (local) | 217 / 304 | 71.4% | 2 | 0 | 85 | 0 | 0 | 0 |
+| Astra (local) | 223 / 304 | 73.4% | 2 | 0 | 79 | 0 | 0 | 0 |
 | Proofreading on main | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
 | Solutions | 9 / 304 | 3.0% | 0 | 1 | 294 | 0 | 0 | 0 |
@@ -241,15 +241,15 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM213](ConvertedLatex%28EN%29/GTM213/) | From Holomorphic Functions to Complex Manifolds | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM214](ConvertedLatex%28EN%29/GTM214/) | Partial Differential Equations | ✅ | ✅ | ⬜ | 🟡 | 🟡 | ⬜ | — |
 | [GTM215](ConvertedLatex%28EN%29/GTM215/) | Algebraic Functions and Projective Curves | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM216](ConvertedLatex%28EN%29/GTM216/) | Matrices | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
-| [GTM217](ConvertedLatex%28EN%29/GTM217/) | Model Theory | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
-| [GTM218](ConvertedLatex%28EN%29/GTM218/) | Introduction to Smooth Manifolds | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM216](ConvertedLatex%28EN%29/GTM216/) | Matrices | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM217](ConvertedLatex%28EN%29/GTM217/) | Model Theory | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM218](ConvertedLatex%28EN%29/GTM218/) | Introduction to Smooth Manifolds | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM219](ConvertedLatex%28EN%29/GTM219/) | The Arithmetic of Hyperbolic 3-Manifolds | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM220](ConvertedLatex%28EN%29/GTM220/) | Smooth Manifolds and Observables | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM221](ConvertedLatex%28EN%29/GTM221/) | Convex Polytopes | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM222](ConvertedLatex%28EN%29/GTM222/) | Lie Groups, Lie Algebras, and Representations | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM223](ConvertedLatex%28EN%29/GTM223/) | Fourier Analysis and Its Applications | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM224](ConvertedLatex%28EN%29/GTM224/) | Metric Structures in Differential Geometry | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM220](ConvertedLatex%28EN%29/GTM220/) | Smooth Manifolds and Observables | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM221](ConvertedLatex%28EN%29/GTM221/) | Convex Polytopes | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM222](ConvertedLatex%28EN%29/GTM222/) | Lie Groups, Lie Algebras, and Representations | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
+| [GTM223](ConvertedLatex%28EN%29/GTM223/) | Fourier Analysis and Its Applications | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM224](ConvertedLatex%28EN%29/GTM224/) | Metric Structures in Differential Geometry | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
 | [GTM225](ConvertedLatex%28EN%29/GTM225/) | Lie Groups | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM226](ConvertedLatex%28EN%29/GTM226/) | Spaces of Holomorphic Functions in the Unit Ball | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM227](ConvertedLatex%28EN%29/GTM227/) | Combinatorial Commutative Algebra | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
