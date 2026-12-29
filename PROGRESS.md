@@ -12,7 +12,7 @@
 | Astra (local) | 37 / 304 | 12.2% | 1 | 0 | 266 | 0 | 0 | 0 |
 | Proofreading on main | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
-| Solutions | 1 / 304 | 0.3% | 0 | 1 | 302 | 0 | 0 | 0 |
+| Solutions | 2 / 304 | 0.7% | 0 | 1 | 301 | 0 | 0 | 0 |
 | Chinese translation | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 
 ## Volumes
@@ -309,7 +309,7 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM281](ConvertedLatex%28EN%29/GTM281/) | Intersection Homology & Perverse Sheaves | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM282](ConvertedLatex%28EN%29/GTM282/) | Measure, Integration & Real Analysis | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM283](ConvertedLatex%28EN%29/GTM283/) | Basic Representation Theory of Algebras | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM284](ConvertedLatex%28EN%29/GTM284/) | Spectral Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM284](ConvertedLatex%28EN%29/GTM284/) | Spectral Theory | ✅ | ⬜ | ⬜ | 🟡 | ✅ | ⬜ | — |
 | [GTM285](ConvertedLatex%28EN%29/GTM285/) | An Invitation to Unbounded Representations of ∗-Algebras on Hilbert Space | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM286](ConvertedLatex%28EN%29/GTM286/) | Lectures on Convex Geometry | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM287](ConvertedLatex%28EN%29/GTM287/) | Explorations in Complex Functions | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |

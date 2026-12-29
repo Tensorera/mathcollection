@@ -6,7 +6,8 @@ Worked solutions to exercises of the volumes in this repository. They are origin
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | [GTM051](GTM051/README.md) | A Course in Differential Geometry | 39 | 29 | 0 | 0 | 10 | [18](GTM051/CORRECTIONS.md) |
 | [GTM214](GTM214/README.md) | Partial Differential Equations | 53 | 52 | 1 | 0 | 0 | [12](GTM214/CORRECTIONS.md) |
-| **Total** | | 92 | 81 | 1 | 0 | 10 | 30 |
+| [GTM284](GTM284/README.md) | Spectral Theory | 72 | 72 | 0 | 0 | 0 | [17](GTM284/CORRECTIONS.md) |
+| **Total** | | 164 | 153 | 1 | 0 | 10 | 47 |
 
 ## Layout
 
