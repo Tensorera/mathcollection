@@ -9,7 +9,7 @@
 | Stage | Complete / applicable | Complete % | Active | Partial | Pending | Blocked | Paused | N/A |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Typesetting | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
-| Astra (local) | 290 / 304 | 95.4% | 2 | 0 | 12 | 0 | 0 | 0 |
+| Astra (local) | 296 / 304 | 97.4% | 2 | 0 | 6 | 0 | 0 | 0 |
 | Proofreading on main | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
 | Solutions | 9 / 304 | 3.0% | 0 | 1 | 294 | 0 | 0 | 0 |
@@ -315,14 +315,14 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM287](ConvertedLatex%28EN%29/GTM287/) | Explorations in Complex Functions | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM288](ConvertedLatex%28EN%29/GTM288/) | Quaternion Algebras | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM289](ConvertedLatex%28EN%29/GTM289/) | Ergodic Dynamics | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM290](ConvertedLatex%28EN%29/GTM290/) | Lessons in Enumerative Combinatorics | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
-| [GTM291](ConvertedLatex%28EN%29/GTM291/) | Mathematical Logic | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
-| [GTM292](ConvertedLatex%28EN%29/GTM292/) | Random Walk, Brownian Motion, and Martingales | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM293](ConvertedLatex%28EN%29/GTM293/) | Stationary Processes and Discrete Parameter Markov Processes | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM294](ConvertedLatex%28EN%29/GTM294/) | Partial Differential Equations | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM295](ConvertedLatex%28EN%29/GTM295/) | Measure Theory, Probability, and Stochastic Processes | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM296](ConvertedLatex%28EN%29/GTM296/) | Drinfeld Modules | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM297](ConvertedLatex%28EN%29/GTM297/) | Random Walks on Infinite Groups | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM290](ConvertedLatex%28EN%29/GTM290/) | Lessons in Enumerative Combinatorics | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM291](ConvertedLatex%28EN%29/GTM291/) | Mathematical Logic | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM292](ConvertedLatex%28EN%29/GTM292/) | Random Walk, Brownian Motion, and Martingales | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM293](ConvertedLatex%28EN%29/GTM293/) | Stationary Processes and Discrete Parameter Markov Processes | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM294](ConvertedLatex%28EN%29/GTM294/) | Partial Differential Equations | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM295](ConvertedLatex%28EN%29/GTM295/) | Measure Theory, Probability, and Stochastic Processes | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
+| [GTM296](ConvertedLatex%28EN%29/GTM296/) | Drinfeld Modules | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM297](ConvertedLatex%28EN%29/GTM297/) | Random Walks on Infinite Groups | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
 | [GTM298](ConvertedLatex%28EN%29/GTM298/) | More Explorations in Complex Functions | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM299](ConvertedLatex%28EN%29/GTM299/) | Continuous Parameter Markov Processes and Stochastic Differential Equations | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM300](ConvertedLatex%28EN%29/GTM300/) | An Introduction to Automorphic Representations with a view toward Trace Formulae | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
