@@ -9,7 +9,7 @@
 | Stage | Complete / applicable | Complete % | Active | Partial | Pending | Blocked | Paused | N/A |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Typesetting | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
-| Astra (local) | 85 / 304 | 28.0% | 1 | 0 | 218 | 0 | 0 | 0 |
+| Astra (local) | 88 / 304 | 28.9% | 1 | 0 | 215 | 0 | 0 | 0 |
 | Proofreading on main | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
 | Solutions | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
@@ -107,10 +107,10 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM080](ConvertedLatex%28EN%29/GTM080/) | A Course in the Theory of Groups | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM081](ConvertedLatex%28EN%29/GTM081/) | Lectures on Riemann Surfaces | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM082](ConvertedLatex%28EN%29/GTM082/) | Differential Forms in Algebraic Topology | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM083](ConvertedLatex%28EN%29/GTM083/) | Introduction to Cyclotomic Fields | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
-| [GTM084](ConvertedLatex%28EN%29/GTM084/) | A Classical Introduction to Modern Number Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM085](ConvertedLatex%28EN%29/GTM085/) | Fourier Series A Modern Introduction Volume 2 | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM086](ConvertedLatex%28EN%29/GTM086/) | Introduction to Coding Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM083](ConvertedLatex%28EN%29/GTM083/) | Introduction to Cyclotomic Fields | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM084](ConvertedLatex%28EN%29/GTM084/) | A Classical Introduction to Modern Number Theory | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM085](ConvertedLatex%28EN%29/GTM085/) | Fourier Series A Modern Introduction Volume 2 | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM086](ConvertedLatex%28EN%29/GTM086/) | Introduction to Coding Theory | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
 | [GTM087](ConvertedLatex%28EN%29/GTM087/) | Cohomology of Groups | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM088](ConvertedLatex%28EN%29/GTM088/) | Associative Algebras | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM089](ConvertedLatex%28EN%29/GTM089/) | Introduction to Algebraic and Abelian Functions | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
