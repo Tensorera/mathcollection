@@ -9,7 +9,7 @@
 | Stage | Complete / applicable | Complete % | Active | Partial | Pending | Blocked | Paused | N/A |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Typesetting | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
-| Astra (local) | 272 / 304 | 89.5% | 2 | 0 | 30 | 0 | 0 | 0 |
+| Astra (local) | 277 / 304 | 91.1% | 2 | 0 | 25 | 0 | 0 | 0 |
 | Proofreading on main | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
 | Solutions | 9 / 304 | 3.0% | 0 | 1 | 294 | 0 | 0 | 0 |
@@ -297,13 +297,13 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM269](ConvertedLatex%28EN%29/GTM269/) | Locally Convex Spaces | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM270](ConvertedLatex%28EN%29/GTM270/) | Fundamentals of Algebraic Topology | ✅ | ✅ | ⬜ | 🟡 | ✅ | ⬜ | — |
 | [GTM271](ConvertedLatex%28EN%29/GTM271/) | Integer Programming | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM272](ConvertedLatex%28EN%29/GTM272/) | Operator Theoretic Aspects of Ergodic Theory | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
-| [GTM273](ConvertedLatex%28EN%29/GTM273/) | Homotopical Topology | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
-| [GTM274](ConvertedLatex%28EN%29/GTM274/) | Brownian Motion, Martingales, and Stochastic Calculus | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM275](ConvertedLatex%28EN%29/GTM275/) | Differential Geometry: Connections, Curvature, and Characteristic Classes | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM276](ConvertedLatex%28EN%29/GTM276/) | Functional Analysis, Spectral Theory, and Applications | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM277](ConvertedLatex%28EN%29/GTM277/) | The Moment Problem | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM278](ConvertedLatex%28EN%29/GTM278/) | Modern Real Analysis | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM272](ConvertedLatex%28EN%29/GTM272/) | Operator Theoretic Aspects of Ergodic Theory | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM273](ConvertedLatex%28EN%29/GTM273/) | Homotopical Topology | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM274](ConvertedLatex%28EN%29/GTM274/) | Brownian Motion, Martingales, and Stochastic Calculus | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM275](ConvertedLatex%28EN%29/GTM275/) | Differential Geometry: Connections, Curvature, and Characteristic Classes | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM276](ConvertedLatex%28EN%29/GTM276/) | Functional Analysis, Spectral Theory, and Applications | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM277](ConvertedLatex%28EN%29/GTM277/) | The Moment Problem | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
+| [GTM278](ConvertedLatex%28EN%29/GTM278/) | Modern Real Analysis | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
 | [GTM279](ConvertedLatex%28EN%29/GTM279/) | Binomial Ideals | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM280](ConvertedLatex%28EN%29/GTM280/) | Introduction to Real Analysis | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM281](ConvertedLatex%28EN%29/GTM281/) | Intersection Homology & Perverse Sheaves | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
