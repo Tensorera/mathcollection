@@ -9,7 +9,7 @@
 | Stage | Complete / applicable | Complete % | Active | Partial | Pending | Blocked | Paused | N/A |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Typesetting | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
-| Astra (local) | 117 / 304 | 38.5% | 1 | 0 | 186 | 0 | 0 | 0 |
+| Astra (local) | 120 / 304 | 39.5% | 1 | 0 | 183 | 0 | 0 | 0 |
 | Proofreading on main | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
 | Solutions | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
@@ -140,10 +140,10 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM112](ConvertedLatex%28EN%29/GTM112/) | Elliptic Functions | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM113](ConvertedLatex%28EN%29/GTM113/) | Brownian Motion and Stochastic Calculus | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM114](ConvertedLatex%28EN%29/GTM114/) | A Course in Number Theory and Cryptography | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM115](ConvertedLatex%28EN%29/GTM115/) | Differential Geometry: Manifolds, Curves, and Surfaces | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
-| [GTM116](ConvertedLatex%28EN%29/GTM116/) | Measure and Integral | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | — |
-| [GTM117](ConvertedLatex%28EN%29/GTM117/) | Algebraic Groups and Class Fields | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | — |
-| [GTM118](ConvertedLatex%28EN%29/GTM118/) | Analysis Now | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM115](ConvertedLatex%28EN%29/GTM115/) | Differential Geometry: Manifolds, Curves, and Surfaces | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM116](ConvertedLatex%28EN%29/GTM116/) | Measure and Integral | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | — |
+| [GTM117](ConvertedLatex%28EN%29/GTM117/) | Algebraic Groups and Class Fields | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | — |
+| [GTM118](ConvertedLatex%28EN%29/GTM118/) | Analysis Now | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
 | [GTM119](ConvertedLatex%28EN%29/GTM119/) | An Introduction to Algebraic Topology | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM120](ConvertedLatex%28EN%29/GTM120/) | Weakly Differentiable Functions | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM121](ConvertedLatex%28EN%29/GTM121/) | Cyclotomic Fields I and II | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
