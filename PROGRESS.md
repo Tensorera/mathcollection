@@ -9,7 +9,7 @@
 | Stage | Complete / applicable | Complete % | Active | Partial | Pending | Blocked | Paused | N/A |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Typesetting | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
-| Astra (local) | 188 / 304 | 61.8% | 2 | 0 | 114 | 0 | 0 | 0 |
+| Astra (local) | 194 / 304 | 63.8% | 2 | 0 | 108 | 0 | 0 | 0 |
 | Proofreading on main | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
 | Solutions | 9 / 304 | 3.0% | 0 | 1 | 294 | 0 | 0 | 0 |
@@ -212,14 +212,14 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM184](ConvertedLatex%28EN%29/GTM184/) | Modern Graph Theory | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM185](ConvertedLatex%28EN%29/GTM185/) | Using Algebraic Geometry | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM186](ConvertedLatex%28EN%29/GTM186/) | Fourier Analysis on Number Fields | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM187](ConvertedLatex%28EN%29/GTM187/) | Moduli of Curves | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
-| [GTM188](ConvertedLatex%28EN%29/GTM188/) | Lectures on the Hyperreals | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
-| [GTM189](ConvertedLatex%28EN%29/GTM189/) | Lectures on Modules and Rings | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM190](ConvertedLatex%28EN%29/GTM190/) | Problems in Algebraic Number Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM191](ConvertedLatex%28EN%29/GTM191/) | Fundamentals of Differential Geometry | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM192](ConvertedLatex%28EN%29/GTM192/) | Elements of Functional Analysis | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM193](ConvertedLatex%28EN%29/GTM193/) | Advanced Topics in Computational Number Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM194](ConvertedLatex%28EN%29/GTM194/) | One-Parameter Semigroups for Linear Evolution Equations | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM187](ConvertedLatex%28EN%29/GTM187/) | Moduli of Curves | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM188](ConvertedLatex%28EN%29/GTM188/) | Lectures on the Hyperreals | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM189](ConvertedLatex%28EN%29/GTM189/) | Lectures on Modules and Rings | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM190](ConvertedLatex%28EN%29/GTM190/) | Problems in Algebraic Number Theory | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM191](ConvertedLatex%28EN%29/GTM191/) | Fundamentals of Differential Geometry | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM192](ConvertedLatex%28EN%29/GTM192/) | Elements of Functional Analysis | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM193](ConvertedLatex%28EN%29/GTM193/) | Advanced Topics in Computational Number Theory | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
+| [GTM194](ConvertedLatex%28EN%29/GTM194/) | One-Parameter Semigroups for Linear Evolution Equations | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
 | [GTM195](ConvertedLatex%28EN%29/GTM195/) | Elementary Methods in Number Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM196](ConvertedLatex%28EN%29/GTM196/) | Basic Homological Algebra | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM197](ConvertedLatex%28EN%29/GTM197/) | The Geometry of Schemes | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
