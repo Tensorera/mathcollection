@@ -9,7 +9,7 @@
 | Stage | Complete / applicable | Complete % | Active | Partial | Pending | Blocked | Paused | N/A |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Typesetting | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
-| Astra (local) | 137 / 304 | 45.1% | 1 | 0 | 166 | 0 | 0 | 0 |
+| Astra (local) | 140 / 304 | 46.1% | 1 | 0 | 163 | 0 | 0 | 0 |
 | Proofreading on main | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
 | Solutions | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
@@ -161,10 +161,10 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM133](ConvertedLatex%28EN%29/GTM133/) | Algebraic Geometry | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM134](ConvertedLatex%28EN%29/GTM134/) | Coding and Information Theory | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM135](ConvertedLatex%28EN%29/GTM135/) | Advanced Linear Algebra | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM136](ConvertedLatex%28EN%29/GTM136/) | Algebra | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
-| [GTM137](ConvertedLatex%28EN%29/GTM137/) | Harmonic Function Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM138](ConvertedLatex%28EN%29/GTM138/) | A Course in Computational Algebraic Number Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM139](ConvertedLatex%28EN%29/GTM139/) | Topology and Geometry | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM136](ConvertedLatex%28EN%29/GTM136/) | Algebra | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM137](ConvertedLatex%28EN%29/GTM137/) | Harmonic Function Theory | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM138](ConvertedLatex%28EN%29/GTM138/) | A Course in Computational Algebraic Number Theory | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM139](ConvertedLatex%28EN%29/GTM139/) | Topology and Geometry | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
 | [GTM140](ConvertedLatex%28EN%29/GTM140/) | Optima and Equilibria | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM141](ConvertedLatex%28EN%29/GTM141/) | Gröbner Bases | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM142](ConvertedLatex%28EN%29/GTM142/) | Real and Functional Analysis | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
