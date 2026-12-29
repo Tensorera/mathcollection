@@ -9,7 +9,7 @@
 | Stage | Complete / applicable | Complete % | Active | Partial | Pending | Blocked | Paused | N/A |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Typesetting | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
-| Astra (local) | 182 / 304 | 59.9% | 2 | 0 | 120 | 0 | 0 | 0 |
+| Astra (local) | 188 / 304 | 61.8% | 2 | 0 | 114 | 0 | 0 | 0 |
 | Proofreading on main | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
 | Solutions | 9 / 304 | 3.0% | 0 | 1 | 294 | 0 | 0 | 0 |
@@ -206,14 +206,14 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM178](ConvertedLatex%28EN%29/GTM178/) | Nonsmooth Analysis and Control Theory | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM179](ConvertedLatex%28EN%29/GTM179/) | Banach Algebra Techniques in Operator Theory | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM180](ConvertedLatex%28EN%29/GTM180/) | A Course on Borel Sets | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM181](ConvertedLatex%28EN%29/GTM181/) | Numerical Analysis | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
-| [GTM182](ConvertedLatex%28EN%29/GTM182/) | Ordinary Differential Equations | ✅ | 🔵 | ⬜ | 🟡 | ✅ | ⬜ | Astra (review) |
-| [GTM183](ConvertedLatex%28EN%29/GTM183/) | An Introduction to Banach Space Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM184](ConvertedLatex%28EN%29/GTM184/) | Modern Graph Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM185](ConvertedLatex%28EN%29/GTM185/) | Using Algebraic Geometry | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM186](ConvertedLatex%28EN%29/GTM186/) | Fourier Analysis on Number Fields | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM187](ConvertedLatex%28EN%29/GTM187/) | Moduli of Curves | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM188](ConvertedLatex%28EN%29/GTM188/) | Lectures on the Hyperreals | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM181](ConvertedLatex%28EN%29/GTM181/) | Numerical Analysis | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM182](ConvertedLatex%28EN%29/GTM182/) | Ordinary Differential Equations | ✅ | ✅ | ⬜ | 🟡 | ✅ | ⬜ | — |
+| [GTM183](ConvertedLatex%28EN%29/GTM183/) | An Introduction to Banach Space Theory | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM184](ConvertedLatex%28EN%29/GTM184/) | Modern Graph Theory | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM185](ConvertedLatex%28EN%29/GTM185/) | Using Algebraic Geometry | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM186](ConvertedLatex%28EN%29/GTM186/) | Fourier Analysis on Number Fields | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM187](ConvertedLatex%28EN%29/GTM187/) | Moduli of Curves | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
+| [GTM188](ConvertedLatex%28EN%29/GTM188/) | Lectures on the Hyperreals | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
 | [GTM189](ConvertedLatex%28EN%29/GTM189/) | Lectures on Modules and Rings | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM190](ConvertedLatex%28EN%29/GTM190/) | Problems in Algebraic Number Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM191](ConvertedLatex%28EN%29/GTM191/) | Fundamentals of Differential Geometry | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
