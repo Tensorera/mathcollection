@@ -9,7 +9,7 @@
 | Stage | Complete / applicable | Complete % | Active | Partial | Pending | Blocked | Paused | N/A |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Typesetting | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
-| Astra (local) | 205 / 304 | 67.4% | 2 | 0 | 97 | 0 | 0 | 0 |
+| Astra (local) | 211 / 304 | 69.4% | 2 | 0 | 91 | 0 | 0 | 0 |
 | Proofreading on main | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
 | Solutions | 9 / 304 | 3.0% | 0 | 1 | 294 | 0 | 0 | 0 |
@@ -229,14 +229,14 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM201](ConvertedLatex%28EN%29/GTM201/) | Diophantine Geometry | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM202](ConvertedLatex%28EN%29/GTM202/) | Introduction to Topological Manifolds | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM203](ConvertedLatex%28EN%29/GTM203/) | The Symmetric Group | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM204](ConvertedLatex%28EN%29/GTM204/) | Galois Theory | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
-| [GTM205](ConvertedLatex%28EN%29/GTM205/) | Rational Homotopy Theory | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
-| [GTM206](ConvertedLatex%28EN%29/GTM206/) | Problems in Analytic Number Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM207](ConvertedLatex%28EN%29/GTM207/) | Algebraic Graph Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM208](ConvertedLatex%28EN%29/GTM208/) | Analysis for Applied Mathematics | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM209](ConvertedLatex%28EN%29/GTM209/) | A Short Course on Spectral Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM210](ConvertedLatex%28EN%29/GTM210/) | Number Theory in Function Fields | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM211](ConvertedLatex%28EN%29/GTM211/) | Algebra | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM204](ConvertedLatex%28EN%29/GTM204/) | Galois Theory | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM205](ConvertedLatex%28EN%29/GTM205/) | Rational Homotopy Theory | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM206](ConvertedLatex%28EN%29/GTM206/) | Problems in Analytic Number Theory | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM207](ConvertedLatex%28EN%29/GTM207/) | Algebraic Graph Theory | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM208](ConvertedLatex%28EN%29/GTM208/) | Analysis for Applied Mathematics | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM209](ConvertedLatex%28EN%29/GTM209/) | A Short Course on Spectral Theory | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM210](ConvertedLatex%28EN%29/GTM210/) | Number Theory in Function Fields | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
+| [GTM211](ConvertedLatex%28EN%29/GTM211/) | Algebra | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
 | [GTM212](ConvertedLatex%28EN%29/GTM212/) | Lectures on Discrete Geometry | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM213](ConvertedLatex%28EN%29/GTM213/) | From Holomorphic Functions to Complex Manifolds | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM214](ConvertedLatex%28EN%29/GTM214/) | Partial Differential Equations | ✅ | ⬜ | ⬜ | 🟡 | 🟡 | ⬜ | — |
