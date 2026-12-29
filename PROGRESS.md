@@ -9,7 +9,7 @@
 | Stage | Complete / applicable | Complete % | Active | Partial | Pending | Blocked | Paused | N/A |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Typesetting | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
-| Astra (local) | 153 / 304 | 50.3% | 1 | 0 | 150 | 0 | 0 | 0 |
+| Astra (local) | 155 / 304 | 51.0% | 1 | 0 | 148 | 0 | 0 | 0 |
 | Proofreading on main | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
 | Solutions | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
@@ -177,9 +177,9 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM149](ConvertedLatex%28EN%29/GTM149/) | Foundations of Hyperbolic Manifolds | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM150](ConvertedLatex%28EN%29/GTM150/) | Commutative Algebra | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM151](ConvertedLatex%28EN%29/GTM151/) | Advanced Topics in the Arithmetic of Elliptic Curves | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM152](ConvertedLatex%28EN%29/GTM152/) | Lectures on Polytopes | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
-| [GTM153](ConvertedLatex%28EN%29/GTM153/) | Algebraic Topology | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM154](ConvertedLatex%28EN%29/GTM154/) | An Introduction to Analysis | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM152](ConvertedLatex%28EN%29/GTM152/) | Lectures on Polytopes | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM153](ConvertedLatex%28EN%29/GTM153/) | Algebraic Topology | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM154](ConvertedLatex%28EN%29/GTM154/) | An Introduction to Analysis | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
 | [GTM155](ConvertedLatex%28EN%29/GTM155/) | Quantum Groups | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM156](ConvertedLatex%28EN%29/GTM156/) | Classical Descriptive Set Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM157](ConvertedLatex%28EN%29/GTM157/) | Integration and Probability | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
