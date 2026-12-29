@@ -9,7 +9,7 @@
 | Stage | Complete / applicable | Complete % | Active | Partial | Pending | Blocked | Paused | N/A |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Typesetting | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
-| Astra (local) | 37 / 304 | 12.2% | 1 | 0 | 266 | 0 | 0 | 0 |
+| Astra (local) | 68 / 304 | 22.4% | 1 | 0 | 235 | 0 | 0 | 0 |
 | Proofreading on main | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
 | Solutions | 9 / 304 | 3.0% | 0 | 1 | 294 | 0 | 0 | 0 |
@@ -58,39 +58,39 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM031](ConvertedLatex%28EN%29/GTM031/) | Lectures in Abstract Algebra II. Linear Algebra | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM032](ConvertedLatex%28EN%29/GTM032/) | Lectures in Abstract Algebra III. Theory of Fields and Galois Theory | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM033](ConvertedLatex%28EN%29/GTM033/) | Differential Topology | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM034](ConvertedLatex%28EN%29/GTM034/) | Principles of Random Walk | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
-| [GTM035](ConvertedLatex%28EN%29/GTM035/) | Several Complex Variables and Banach Algebras | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM036](ConvertedLatex%28EN%29/GTM036/) | Linear Topological Spaces | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM034](ConvertedLatex%28EN%29/GTM034/) | Principles of Random Walk | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM035](ConvertedLatex%28EN%29/GTM035/) | Several Complex Variables and Banach Algebras | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM036](ConvertedLatex%28EN%29/GTM036/) | Linear Topological Spaces | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM037](ConvertedLatex%28EN%29/GTM037/) | Mathematical Logic | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM038](ConvertedLatex%28EN%29/GTM038/) | Several Complex Variables | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | — |
-| [GTM039](ConvertedLatex%28EN%29/GTM039/) | An Invitation to C∗-Algebras | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM040](ConvertedLatex%28EN%29/GTM040/) | Denumerable Markov Chains | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM041](ConvertedLatex%28EN%29/GTM041/) | Modular Functions and Dirichlet Series in Number Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM042](ConvertedLatex%28EN%29/GTM042/) | Linear Representations of Finite Groups | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM043](ConvertedLatex%28EN%29/GTM043/) | Rings of Continuous Functions | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM044](ConvertedLatex%28EN%29/GTM044/) | Elementary Algebraic Geometry | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM045](ConvertedLatex%28EN%29/GTM045/) | Probability Theory I | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM046](ConvertedLatex%28EN%29/GTM046/) | Probability Theory II | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM047](ConvertedLatex%28EN%29/GTM047/) | Geometric Topology in Dimensions 2 and 3 | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM048](ConvertedLatex%28EN%29/GTM048/) | General Relativity for Mathematicians | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM049](ConvertedLatex%28EN%29/GTM049/) | Linear Geometry | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM050](ConvertedLatex%28EN%29/GTM050/) | Fermat’s Last Theorem | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM051](ConvertedLatex%28EN%29/GTM051/) | A Course in Differential Geometry | ✅ | ⬜ | ⬜ | 🟡 | ✅ | ⬜ | — |
-| [GTM052](ConvertedLatex%28EN%29/GTM052/) | Algebraic geometry | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM053](ConvertedLatex%28EN%29/GTM053/) | A Course in Mathematical Logic for Mathematicians | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM054](ConvertedLatex%28EN%29/GTM054/) | Combinatorics with Emphasis on the Theory of Graphs | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM055](ConvertedLatex%28EN%29/GTM055/) | Introduction to Operator Theory I | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM056](ConvertedLatex%28EN%29/GTM056/) | Algebraic Topology: An Introduction | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM057](ConvertedLatex%28EN%29/GTM057/) | Introduction to Knot Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM058](ConvertedLatex%28EN%29/GTM058/) | p-adic Numbers, p-adic Analysis, and Zeta-Functions | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM059](ConvertedLatex%28EN%29/GTM059/) | Cyclotomic Fields | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | — |
-| [GTM060](ConvertedLatex%28EN%29/GTM060/) | Mathematical Methods of Classical Mechanics | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM061](ConvertedLatex%28EN%29/GTM061/) | Elements of Homotopy Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM062](ConvertedLatex%28EN%29/GTM062/) | Fundamentals of the Theory of Groups | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM063](ConvertedLatex%28EN%29/GTM063/) | Graph Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM064](ConvertedLatex%28EN%29/GTM064/) | Fourier Series A Modern Introduction Volume 1 | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM065](ConvertedLatex%28EN%29/GTM065/) | Differential Analysis on Complex Manifolds | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | — |
-| [GTM066](ConvertedLatex%28EN%29/GTM066/) | Introduction to Aﬀine Group Schemes | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM038](ConvertedLatex%28EN%29/GTM038/) | Several Complex Variables | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | — |
+| [GTM039](ConvertedLatex%28EN%29/GTM039/) | An Invitation to C∗-Algebras | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM040](ConvertedLatex%28EN%29/GTM040/) | Denumerable Markov Chains | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM041](ConvertedLatex%28EN%29/GTM041/) | Modular Functions and Dirichlet Series in Number Theory | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM042](ConvertedLatex%28EN%29/GTM042/) | Linear Representations of Finite Groups | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM043](ConvertedLatex%28EN%29/GTM043/) | Rings of Continuous Functions | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM044](ConvertedLatex%28EN%29/GTM044/) | Elementary Algebraic Geometry | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM045](ConvertedLatex%28EN%29/GTM045/) | Probability Theory I | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM046](ConvertedLatex%28EN%29/GTM046/) | Probability Theory II | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM047](ConvertedLatex%28EN%29/GTM047/) | Geometric Topology in Dimensions 2 and 3 | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM048](ConvertedLatex%28EN%29/GTM048/) | General Relativity for Mathematicians | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM049](ConvertedLatex%28EN%29/GTM049/) | Linear Geometry | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM050](ConvertedLatex%28EN%29/GTM050/) | Fermat’s Last Theorem | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM051](ConvertedLatex%28EN%29/GTM051/) | A Course in Differential Geometry | ✅ | ✅ | ⬜ | 🟡 | ✅ | ⬜ | — |
+| [GTM052](ConvertedLatex%28EN%29/GTM052/) | Algebraic geometry | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM053](ConvertedLatex%28EN%29/GTM053/) | A Course in Mathematical Logic for Mathematicians | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM054](ConvertedLatex%28EN%29/GTM054/) | Combinatorics with Emphasis on the Theory of Graphs | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM055](ConvertedLatex%28EN%29/GTM055/) | Introduction to Operator Theory I | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM056](ConvertedLatex%28EN%29/GTM056/) | Algebraic Topology: An Introduction | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM057](ConvertedLatex%28EN%29/GTM057/) | Introduction to Knot Theory | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM058](ConvertedLatex%28EN%29/GTM058/) | p-adic Numbers, p-adic Analysis, and Zeta-Functions | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM059](ConvertedLatex%28EN%29/GTM059/) | Cyclotomic Fields | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | — |
+| [GTM060](ConvertedLatex%28EN%29/GTM060/) | Mathematical Methods of Classical Mechanics | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM061](ConvertedLatex%28EN%29/GTM061/) | Elements of Homotopy Theory | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM062](ConvertedLatex%28EN%29/GTM062/) | Fundamentals of the Theory of Groups | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM063](ConvertedLatex%28EN%29/GTM063/) | Graph Theory | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM064](ConvertedLatex%28EN%29/GTM064/) | Fourier Series A Modern Introduction Volume 1 | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM065](ConvertedLatex%28EN%29/GTM065/) | Differential Analysis on Complex Manifolds | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | — |
+| [GTM066](ConvertedLatex%28EN%29/GTM066/) | Introduction to Aﬀine Group Schemes | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
 | [GTM067](ConvertedLatex%28EN%29/GTM067/) | Local Fields | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM068](ConvertedLatex%28EN%29/GTM068/) | Linear Operators in Hilbert Spaces | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM069](ConvertedLatex%28EN%29/GTM069/) | Cyclotomic Fields II | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
