@@ -21,3 +21,9 @@ bash build.sh GTM001
 ## 参与校订
 
 先读 [AGENTS.md](AGENTS.md)。在 Issues 认领维护者开放的范围，用独立分支提交 PR。本仓库公开可读。请勿在 Issue、PR 或分支中上传原件、私人资料或凭据。原著权利归相应权利人所有。
+
+## 初排基线检查
+
+[逐册编译记录](build-audit.csv) 汇总首次公开协作版本的本地双遍编译。304 册全部生成 PDF，首页均有文字、没有图片。第二遍日志有 36 册报告 Overfull，仍须核查实际版面。表内 pages 为本次输出页数，title 为首页提取的文字。missing_chars、undefined_refs、overfull 按第二遍日志中相应警告统计，不代表逐页目视验收。后续 PR 请单独记录所改册次的复测结果。
+
+[习题提取情况](Exercise/README.md) 说明题面片段与独立题目的差别。
