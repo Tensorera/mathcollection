@@ -9,7 +9,7 @@
 | Stage | Complete / applicable | Complete % | Active | Partial | Pending | Blocked | Paused | N/A |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Typesetting | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
-| Astra (local) | 265 / 304 | 87.2% | 2 | 0 | 37 | 0 | 0 | 0 |
+| Astra (local) | 272 / 304 | 89.5% | 2 | 0 | 30 | 0 | 0 | 0 |
 | Proofreading on main | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
 | Solutions | 9 / 304 | 3.0% | 0 | 1 | 294 | 0 | 0 | 0 |
@@ -290,15 +290,15 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM262](ConvertedLatex%28EN%29/GTM262/) | Essentials of Integration Theory for Analysis | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM263](ConvertedLatex%28EN%29/GTM263/) | Analysis on Fock Spaces | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM264](ConvertedLatex%28EN%29/GTM264/) | Functional Analysis, Calculus of Variations and Optimal Control | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM265](ConvertedLatex%28EN%29/GTM265/) | Unbounded Self-adjoint Operators on Hilbert Space | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
-| [GTM266](ConvertedLatex%28EN%29/GTM266/) | Calculus Without Derivatives | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
-| [GTM267](ConvertedLatex%28EN%29/GTM267/) | Quantum Theory for Mathematicians | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM268](ConvertedLatex%28EN%29/GTM268/) | Geometric Analysis of the Bergman Kernel and Metric | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM269](ConvertedLatex%28EN%29/GTM269/) | Locally Convex Spaces | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM270](ConvertedLatex%28EN%29/GTM270/) | Fundamentals of Algebraic Topology | ✅ | ⬜ | ⬜ | 🟡 | ✅ | ⬜ | — |
-| [GTM271](ConvertedLatex%28EN%29/GTM271/) | Integer Programming | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM272](ConvertedLatex%28EN%29/GTM272/) | Operator Theoretic Aspects of Ergodic Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM273](ConvertedLatex%28EN%29/GTM273/) | Homotopical Topology | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM265](ConvertedLatex%28EN%29/GTM265/) | Unbounded Self-adjoint Operators on Hilbert Space | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM266](ConvertedLatex%28EN%29/GTM266/) | Calculus Without Derivatives | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM267](ConvertedLatex%28EN%29/GTM267/) | Quantum Theory for Mathematicians | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM268](ConvertedLatex%28EN%29/GTM268/) | Geometric Analysis of the Bergman Kernel and Metric | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM269](ConvertedLatex%28EN%29/GTM269/) | Locally Convex Spaces | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM270](ConvertedLatex%28EN%29/GTM270/) | Fundamentals of Algebraic Topology | ✅ | ✅ | ⬜ | 🟡 | ✅ | ⬜ | — |
+| [GTM271](ConvertedLatex%28EN%29/GTM271/) | Integer Programming | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM272](ConvertedLatex%28EN%29/GTM272/) | Operator Theoretic Aspects of Ergodic Theory | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
+| [GTM273](ConvertedLatex%28EN%29/GTM273/) | Homotopical Topology | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
 | [GTM274](ConvertedLatex%28EN%29/GTM274/) | Brownian Motion, Martingales, and Stochastic Calculus | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM275](ConvertedLatex%28EN%29/GTM275/) | Differential Geometry: Connections, Curvature, and Characteristic Classes | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM276](ConvertedLatex%28EN%29/GTM276/) | Functional Analysis, Spectral Theory, and Applications | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
