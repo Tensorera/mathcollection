@@ -12,7 +12,7 @@
 | Astra (local) | 37 / 304 | 12.2% | 1 | 0 | 266 | 0 | 0 | 0 |
 | Proofreading on main | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
-| Solutions | 2 / 304 | 0.7% | 0 | 1 | 301 | 0 | 0 | 0 |
+| Solutions | 3 / 304 | 1.0% | 0 | 1 | 300 | 0 | 0 | 0 |
 | Chinese translation | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 
 ## Volumes
@@ -114,7 +114,7 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM087](ConvertedLatex%28EN%29/GTM087/) | Cohomology of Groups | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM088](ConvertedLatex%28EN%29/GTM088/) | Associative Algebras | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM089](ConvertedLatex%28EN%29/GTM089/) | Introduction to Algebraic and Abelian Functions | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM090](ConvertedLatex%28EN%29/GTM090/) | An Introduction to Convex Polytopes | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM090](ConvertedLatex%28EN%29/GTM090/) | An Introduction to Convex Polytopes | ✅ | ⬜ | ⬜ | 🟡 | ✅ | ⬜ | — |
 | [GTM091](ConvertedLatex%28EN%29/GTM091/) | The Geometry of Discrete Groups | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM092](ConvertedLatex%28EN%29/GTM092/) | Sequences and Series in Banach Spaces | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM093](ConvertedLatex%28EN%29/GTM093/) | Modern Geometry — Methods and Applications I | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |

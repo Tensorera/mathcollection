@@ -5,9 +5,10 @@ Worked solutions to exercises of the volumes in this repository. They are origin
 | Volume | Title | Items | Solved | Partial | Not solved | No problem posed | Statement corrections |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | [GTM051](GTM051/README.md) | A Course in Differential Geometry | 43 | 33 | 0 | 0 | 10 | [21](GTM051/CORRECTIONS.md) |
+| [GTM090](GTM090/README.md) | An Introduction to Convex Polytopes | 72 | 72 | 0 | 0 | 0 | [5](GTM090/CORRECTIONS.md) |
 | [GTM214](GTM214/README.md) | Partial Differential Equations | 67 | 66 | 1 | 0 | 0 | [15](GTM214/CORRECTIONS.md) |
 | [GTM284](GTM284/README.md) | Spectral Theory | 72 | 72 | 0 | 0 | 0 | [17](GTM284/CORRECTIONS.md) |
-| **Total** | | 182 | 171 | 1 | 0 | 10 | 53 |
+| **Total** | | 254 | 243 | 1 | 0 | 10 | 58 |
 
 ## Layout
 
