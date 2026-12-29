@@ -9,7 +9,7 @@
 | Stage | Complete / applicable | Complete % | Active | Partial | Pending | Blocked | Paused | N/A |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Typesetting | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
-| Astra (local) | 88 / 304 | 28.9% | 1 | 0 | 215 | 0 | 0 | 0 |
+| Astra (local) | 92 / 304 | 30.3% | 1 | 0 | 211 | 0 | 0 | 0 |
 | Proofreading on main | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
 | Solutions | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
@@ -110,11 +110,11 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM083](ConvertedLatex%28EN%29/GTM083/) | Introduction to Cyclotomic Fields | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM084](ConvertedLatex%28EN%29/GTM084/) | A Classical Introduction to Modern Number Theory | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM085](ConvertedLatex%28EN%29/GTM085/) | Fourier Series A Modern Introduction Volume 2 | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM086](ConvertedLatex%28EN%29/GTM086/) | Introduction to Coding Theory | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
-| [GTM087](ConvertedLatex%28EN%29/GTM087/) | Cohomology of Groups | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM088](ConvertedLatex%28EN%29/GTM088/) | Associative Algebras | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM089](ConvertedLatex%28EN%29/GTM089/) | Introduction to Algebraic and Abelian Functions | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM090](ConvertedLatex%28EN%29/GTM090/) | An Introduction to Convex Polytopes | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM086](ConvertedLatex%28EN%29/GTM086/) | Introduction to Coding Theory | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM087](ConvertedLatex%28EN%29/GTM087/) | Cohomology of Groups | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM088](ConvertedLatex%28EN%29/GTM088/) | Associative Algebras | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM089](ConvertedLatex%28EN%29/GTM089/) | Introduction to Algebraic and Abelian Functions | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM090](ConvertedLatex%28EN%29/GTM090/) | An Introduction to Convex Polytopes | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
 | [GTM091](ConvertedLatex%28EN%29/GTM091/) | The Geometry of Discrete Groups | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM092](ConvertedLatex%28EN%29/GTM092/) | Sequences and Series in Banach Spaces | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM093](ConvertedLatex%28EN%29/GTM093/) | Modern Geometry — Methods and Applications I | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
