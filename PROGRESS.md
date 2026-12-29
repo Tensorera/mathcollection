@@ -12,7 +12,7 @@
 | Astra (local) | 37 / 304 | 12.2% | 1 | 0 | 266 | 0 | 0 | 0 |
 | Proofreading on main | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
-| Solutions | 3 / 304 | 1.0% | 0 | 1 | 300 | 0 | 0 | 0 |
+| Solutions | 4 / 304 | 1.3% | 0 | 1 | 299 | 0 | 0 | 0 |
 | Chinese translation | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 
 ## Volumes
@@ -295,7 +295,7 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM267](ConvertedLatex%28EN%29/GTM267/) | Quantum Theory for Mathematicians | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM268](ConvertedLatex%28EN%29/GTM268/) | Geometric Analysis of the Bergman Kernel and Metric | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM269](ConvertedLatex%28EN%29/GTM269/) | Locally Convex Spaces | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM270](ConvertedLatex%28EN%29/GTM270/) | Fundamentals of Algebraic Topology | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM270](ConvertedLatex%28EN%29/GTM270/) | Fundamentals of Algebraic Topology | ✅ | ⬜ | ⬜ | 🟡 | ✅ | ⬜ | — |
 | [GTM271](ConvertedLatex%28EN%29/GTM271/) | Integer Programming | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM272](ConvertedLatex%28EN%29/GTM272/) | Operator Theoretic Aspects of Ergodic Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM273](ConvertedLatex%28EN%29/GTM273/) | Homotopical Topology | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
