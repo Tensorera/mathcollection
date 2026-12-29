@@ -9,7 +9,7 @@
 | Stage | Complete / applicable | Complete % | Active | Partial | Pending | Blocked | Paused | N/A |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Typesetting | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
-| Astra (local) | 31 / 304 | 10.2% | 1 | 0 | 272 | 0 | 0 | 0 |
+| Astra (local) | 32 / 304 | 10.5% | 1 | 0 | 271 | 0 | 0 | 0 |
 | Proofreading on main | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
 | Solutions | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
@@ -51,9 +51,9 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM024](ConvertedLatex%28EN%29/GTM024/) | Geometric Functional Analysis and its Applications | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM025](ConvertedLatex%28EN%29/GTM025/) | Real and Abstract Analysis | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM026](ConvertedLatex%28EN%29/GTM026/) | Algebraic Theories | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM027](ConvertedLatex%28EN%29/GTM027/) | General Topology | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
+| [GTM027](ConvertedLatex%28EN%29/GTM027/) | General Topology | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM028](ConvertedLatex%28EN%29/GTM028/) | Commutative Algebra Volume I | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM029](ConvertedLatex%28EN%29/GTM029/) | Commutative Algebra Volume II | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | — |
+| [GTM029](ConvertedLatex%28EN%29/GTM029/) | Commutative Algebra Volume II | ✅ | 🔵 | ⬜ | ⬜ | ⬜ | ⬜ | Astra (review) |
 | [GTM030](ConvertedLatex%28EN%29/GTM030/) | Lectures in Abstract Algebra I Basic Concepts | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM031](ConvertedLatex%28EN%29/GTM031/) | Lectures in Abstract Algebra II. Linear Algebra | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM032](ConvertedLatex%28EN%29/GTM032/) | Lectures in Abstract Algebra III. Theory of Fields and Galois Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
