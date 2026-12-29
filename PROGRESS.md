@@ -9,7 +9,7 @@
 | Stage | Complete / applicable | Complete % | Active | Partial | Pending | Blocked | Paused | N/A |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Typesetting | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
-| Astra (local) | 61 / 304 | 20.1% | 1 | 0 | 242 | 0 | 0 | 0 |
+| Astra (local) | 64 / 304 | 21.1% | 1 | 0 | 239 | 0 | 0 | 0 |
 | Proofreading on main | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
 | Solutions | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
@@ -83,10 +83,10 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM056](ConvertedLatex%28EN%29/GTM056/) | Algebraic Topology: An Introduction | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM057](ConvertedLatex%28EN%29/GTM057/) | Introduction to Knot Theory | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM058](ConvertedLatex%28EN%29/GTM058/) | p-adic Numbers, p-adic Analysis, and Zeta-Functions | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM059](ConvertedLatex%28EN%29/GTM059/) | Cyclotomic Fields | ✅ | 🔵 | ⬜ | ⬜ | ⬜ | ⬜ | Astra (review) |
-| [GTM060](ConvertedLatex%28EN%29/GTM060/) | Mathematical Methods of Classical Mechanics | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM061](ConvertedLatex%28EN%29/GTM061/) | Elements of Homotopy Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM062](ConvertedLatex%28EN%29/GTM062/) | Fundamentals of the Theory of Groups | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM059](ConvertedLatex%28EN%29/GTM059/) | Cyclotomic Fields | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | — |
+| [GTM060](ConvertedLatex%28EN%29/GTM060/) | Mathematical Methods of Classical Mechanics | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM061](ConvertedLatex%28EN%29/GTM061/) | Elements of Homotopy Theory | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM062](ConvertedLatex%28EN%29/GTM062/) | Fundamentals of the Theory of Groups | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
 | [GTM063](ConvertedLatex%28EN%29/GTM063/) | Graph Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM064](ConvertedLatex%28EN%29/GTM064/) | Fourier Series A Modern Introduction Volume 1 | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM065](ConvertedLatex%28EN%29/GTM065/) | Differential Analysis on Complex Manifolds | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | — |
