@@ -1,0 +1,27 @@
+# Solutions
+
+Worked solutions to exercises of the volumes in this repository. They are original, written from the mathematics, and kept apart from the [statement archive](../Exercise/). Nobody has reviewed them yet.
+
+| Volume | Title | Items | Solved | Partial | Not solved | No problem posed | Statement corrections |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [GTM051](GTM051/README.md) | A Course in Differential Geometry | 39 | 29 | 0 | 0 | 10 | [18](GTM051/CORRECTIONS.md) |
+| **Total** | | 39 | 29 | 0 | 0 | 10 | 18 |
+
+## Layout
+
+Files follow the pattern of the exercise archive, `Solutions/GTM051/ch01/s06/GTM051-ch01-s06-ex01.markdown`. An item is one numbered problem of the book, even when its statement spans several source files. Each solution links to its statement and does not repeat it.
+
+## Status
+
+| Status | Meaning |
+| --- | --- |
+| Solved | Every part has a complete argument, up to theorems that are named where they are used. |
+| Partial | Some parts are proved. The file says which part is missing. |
+| Not solved | No complete argument was found. The file says how far the attempt got. |
+| No problem posed | The item is a remark, a survey or a reference to the literature. Claims in it are proved where that was short. |
+
+Every solution was read a second time against its statement, looking for gaps and testing special cases. The same author did both passes. A line **Check** names any further test, such as a computation.
+
+## Corrected statements
+
+Some statements were wrong or garbled in the source and were changed to the most likely intended version. No original book was consulted, so each change is a judgment. `CORRECTIONS.md` in each volume lists the text before and after with the reason, and marks the entries that change the mathematics with **Look first**.

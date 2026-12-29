@@ -12,7 +12,7 @@
 | Astra (local) | 32 / 304 | 10.5% | 1 | 0 | 271 | 0 | 0 | 0 |
 | Proofreading on main | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
-| Solutions | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
+| Solutions | 1 / 304 | 0.3% | 0 | 0 | 303 | 0 | 0 | 0 |
 | Chinese translation | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 
 ## Volumes
@@ -75,7 +75,7 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM048](ConvertedLatex%28EN%29/GTM048/) | General Relativity for Mathematicians | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM049](ConvertedLatex%28EN%29/GTM049/) | Linear Geometry | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM050](ConvertedLatex%28EN%29/GTM050/) | Fermat’s Last Theorem | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM051](ConvertedLatex%28EN%29/GTM051/) | A Course in Differential Geometry | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM051](ConvertedLatex%28EN%29/GTM051/) | A Course in Differential Geometry | ✅ | ⬜ | ⬜ | 🟡 | ✅ | ⬜ | — |
 | [GTM052](ConvertedLatex%28EN%29/GTM052/) | Algebraic geometry | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM053](ConvertedLatex%28EN%29/GTM053/) | A Course in Mathematical Logic for Mathematicians | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM054](ConvertedLatex%28EN%29/GTM054/) | Combinatorics with Emphasis on the Theory of Graphs | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
