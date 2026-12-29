@@ -110,6 +110,42 @@ After:
 
 Normal curvature with a sign is defined in this book for surfaces in $\mathbb R^3$, and (iii) is false in $\mathbb R^n$ for $n\ge4$. A counterexample is in the solution.
 
+## 4.5.1 · Look first
+
+File: `chapters/ch04-s05-examples-and-exercises.tex`
+
+Before:
+
+```latex
+such that \(r(0)\cos \theta_0 = r(u_{+}) = r(u_{-})\).
+```
+
+After:
+
+```latex
+such that \(r(0)\cos \theta_0 = r(u_{+}) = r(u_{-})\), with \(r(u) > r(u_{\pm})\) for \(u_{-} < u < u_{+}\) and \(r'(u_{\pm}) \neq 0\).
+```
+
+Part (i) (d) needs this. If $r'(u_+)=0$, the parallel circle $u=u_+$ is itself a geodesic by part (ii), and another geodesic cannot be tangent to it. The geodesic then only approaches the circle.
+
+## 4.5.2 · Look first
+
+File: `chapters/ch04-s05-examples-and-exercises.tex`
+
+Before:
+
+```latex
+must be smoothly closed curves of length \(2\pi q\).
+```
+
+After:
+
+```latex
+must be smoothly closed curves of length \(2\pi p\).
+```
+
+The equator has length $2\pi a=2\pi p/q$. Nearby closed geodesics wind $q$ times around the axis, so their length is $q\cdot2\pi p/q=2\pi p$.
+
 ## 1.6.3
 
 File: `chapters/ch01-ex01-exercises.tex`
@@ -325,3 +361,21 @@ Show: \(K(p_0) \geq 1 / \rho^2\).
 ```
 
 The estimate holds at the point $p_0$ that lies on the sphere of radius $\rho$, not at every point of $M$.
+
+## 4.5.1
+
+File: `chapters/ch04-s05-examples-and-exercises.tex`
+
+Before:
+
+```latex
+\(u = \text{constant for} u_{-} \leq u \leq u_{+}\)
+```
+
+After:
+
+```latex
+\(u = \text{constant}\) for \(u_{-} < u < u_{+}\)
+```
+
+Misplaced text in the formula. The two extreme circles are touched, not crossed, as (d) says.

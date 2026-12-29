@@ -1,6 +1,6 @@
 # GTM051 · A Course in Differential Geometry
 
-39 items: 29 solved, 0 partial, 0 not solved, 10 with no problem posed. 18 statement corrections, listed in [CORRECTIONS.md](CORRECTIONS.md).
+43 items: 33 solved, 0 partial, 0 not solved, 10 with no problem posed. 21 statement corrections, listed in [CORRECTIONS.md](CORRECTIONS.md).
 
 | Item | Status | Corrected |
 | --- | --- | --- |
@@ -43,3 +43,7 @@
 | [6.8.10](ch06/s08/GTM051-ch06-s08-ex10.markdown) | No problem posed | yes |
 | [6.8.11](ch06/s08/GTM051-ch06-s08-ex11.markdown) | No problem posed |  |
 | [6.8.12](ch06/s08/GTM051-ch06-s08-ex12.markdown) | Solved | yes |
+| [0.6](ch00/s06/GTM051-ch00-s06-ex01.markdown) | Solved |  |
+| [2.4.10](ch02/s04/GTM051-ch02-s04-ex10.markdown) | Solved |  |
+| [4.5.1](ch04/s05/GTM051-ch04-s05-ex01.markdown) | Solved | yes |
+| [4.5.2](ch04/s05/GTM051-ch04-s05-ex02.markdown) | Solved | yes |
