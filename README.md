@@ -6,7 +6,7 @@ GTM 英文排版与校订协作库。303 个编号、304 份英文初排稿，GT
 | --- | --- |
 | [ConvertedLatex(EN)](ConvertedLatex%28EN%29/) | 每册的 main.tex、纯书名页、章节、正文引用的插图和原页定位信息 |
 | [ConvertedLatex(CN)](ConvertedLatex%28CN%29/) | 按册预留的中文译稿目录，尚未开工 |
-| [Exercise](Exercise/) | 按册预留的习题归档目录，尚未开工 |
+| [Exercise](Exercise/) | 含逐册提取统计，独立题库待整理 |
 
 ## 编译一册
 
