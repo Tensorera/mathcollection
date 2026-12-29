@@ -12,7 +12,7 @@
 | Astra (local) | 37 / 304 | 12.2% | 1 | 0 | 266 | 0 | 0 | 0 |
 | Proofreading on main | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
-| Solutions | 8 / 304 | 2.6% | 0 | 1 | 295 | 0 | 0 | 0 |
+| Solutions | 9 / 304 | 3.0% | 0 | 1 | 294 | 0 | 0 | 0 |
 | Chinese translation | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 
 ## Volumes
@@ -145,7 +145,7 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM117](ConvertedLatex%28EN%29/GTM117/) | Algebraic Groups and Class Fields | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | — |
 | [GTM118](ConvertedLatex%28EN%29/GTM118/) | Analysis Now | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM119](ConvertedLatex%28EN%29/GTM119/) | An Introduction to Algebraic Topology | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM120](ConvertedLatex%28EN%29/GTM120/) | Weakly Differentiable Functions | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM120](ConvertedLatex%28EN%29/GTM120/) | Weakly Differentiable Functions | ✅ | ⬜ | ⬜ | 🟡 | ✅ | ⬜ | — |
 | [GTM121](ConvertedLatex%28EN%29/GTM121/) | Cyclotomic Fields I and II | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM122](ConvertedLatex%28EN%29/GTM122/) | Theory of Complex Functions | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM123](ConvertedLatex%28EN%29/GTM123/) | Numbers | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |

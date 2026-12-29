@@ -9,11 +9,12 @@ Worked solutions to exercises of the volumes in this repository. They are origin
 | [GTM082](GTM082/README.md) | Differential Forms in Algebraic Topology | 87 | 87 | 0 | 0 | 0 | [3](GTM082/CORRECTIONS.md) |
 | [GTM090](GTM090/README.md) | An Introduction to Convex Polytopes | 72 | 72 | 0 | 0 | 0 | [5](GTM090/CORRECTIONS.md) |
 | [GTM094](GTM094/README.md) | Foundations of Differentiable Manifolds and Lie Groups | 130 | 130 | 0 | 0 | 0 | [11](GTM094/CORRECTIONS.md) |
+| [GTM120](GTM120/README.md) | Weakly Differentiable Functions | 74 | 74 | 0 | 0 | 0 | [49](GTM120/CORRECTIONS.md) |
 | [GTM182](GTM182/README.md) | Ordinary Differential Equations | 119 | 113 | 0 | 0 | 6 | [20](GTM182/CORRECTIONS.md) |
 | [GTM214](GTM214/README.md) | Partial Differential Equations | 67 | 66 | 1 | 0 | 0 | [15](GTM214/CORRECTIONS.md) |
 | [GTM270](GTM270/README.md) | Fundamentals of Algebraic Topology | 86 | 86 | 0 | 0 | 0 | [14](GTM270/CORRECTIONS.md) |
 | [GTM284](GTM284/README.md) | Spectral Theory | 72 | 72 | 0 | 0 | 0 | [17](GTM284/CORRECTIONS.md) |
-| **Total** | | 710 | 693 | 1 | 0 | 16 | 110 |
+| **Total** | | 784 | 767 | 1 | 0 | 16 | 159 |
 
 ## Layout
 
