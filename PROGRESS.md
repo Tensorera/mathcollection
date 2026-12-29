@@ -9,7 +9,7 @@
 | Stage | Complete / applicable | Complete % | Active | Partial | Pending | Blocked | Paused | N/A |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Typesetting | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
-| Astra (local) | 100 / 304 | 32.9% | 1 | 0 | 203 | 0 | 0 | 0 |
+| Astra (local) | 104 / 304 | 34.2% | 1 | 0 | 199 | 0 | 0 | 0 |
 | Proofreading on main | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
 | Solutions | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
@@ -122,11 +122,11 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM095-1](ConvertedLatex%28EN%29/GTM095-1/) | Probability I | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM095-2](ConvertedLatex%28EN%29/GTM095-2/) | Probability II | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM096](ConvertedLatex%28EN%29/GTM096/) | A Course in Functional Analysis | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM097](ConvertedLatex%28EN%29/GTM097/) | Introduction to Elliptic Curves and Modular Forms | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
-| [GTM098](ConvertedLatex%28EN%29/GTM098/) | Representations of Compact Lie Groups | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM099](ConvertedLatex%28EN%29/GTM099/) | Finite Reflection Groups | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM100](ConvertedLatex%28EN%29/GTM100/) | Harmonic Analysis on Semigroups | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM101](ConvertedLatex%28EN%29/GTM101/) | Galois Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM097](ConvertedLatex%28EN%29/GTM097/) | Introduction to Elliptic Curves and Modular Forms | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM098](ConvertedLatex%28EN%29/GTM098/) | Representations of Compact Lie Groups | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM099](ConvertedLatex%28EN%29/GTM099/) | Finite Reflection Groups | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM100](ConvertedLatex%28EN%29/GTM100/) | Harmonic Analysis on Semigroups | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM101](ConvertedLatex%28EN%29/GTM101/) | Galois Theory | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
 | [GTM102](ConvertedLatex%28EN%29/GTM102/) | Lie Groups, Lie Algebras, and Their Representations | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM103](ConvertedLatex%28EN%29/GTM103/) | Complex Analysis | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM104](ConvertedLatex%28EN%29/GTM104/) | Modern Geometry — Methods and Applications II | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
