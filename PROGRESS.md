@@ -9,7 +9,7 @@
 | Stage | Complete / applicable | Complete % | Active | Partial | Pending | Blocked | Paused | N/A |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Typesetting | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
-| Astra (local) | 223 / 304 | 73.4% | 2 | 0 | 79 | 0 | 0 | 0 |
+| Astra (local) | 229 / 304 | 75.3% | 2 | 0 | 73 | 0 | 0 | 0 |
 | Proofreading on main | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
 | Solutions | 9 / 304 | 3.0% | 0 | 1 | 294 | 0 | 0 | 0 |
@@ -247,15 +247,15 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM219](ConvertedLatex%28EN%29/GTM219/) | The Arithmetic of Hyperbolic 3-Manifolds | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM220](ConvertedLatex%28EN%29/GTM220/) | Smooth Manifolds and Observables | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM221](ConvertedLatex%28EN%29/GTM221/) | Convex Polytopes | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM222](ConvertedLatex%28EN%29/GTM222/) | Lie Groups, Lie Algebras, and Representations | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
+| [GTM222](ConvertedLatex%28EN%29/GTM222/) | Lie Groups, Lie Algebras, and Representations | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM223](ConvertedLatex%28EN%29/GTM223/) | Fourier Analysis and Its Applications | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM224](ConvertedLatex%28EN%29/GTM224/) | Metric Structures in Differential Geometry | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
-| [GTM225](ConvertedLatex%28EN%29/GTM225/) | Lie Groups | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM226](ConvertedLatex%28EN%29/GTM226/) | Spaces of Holomorphic Functions in the Unit Ball | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM227](ConvertedLatex%28EN%29/GTM227/) | Combinatorial Commutative Algebra | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM228](ConvertedLatex%28EN%29/GTM228/) | A First Course in Modular Forms | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM229](ConvertedLatex%28EN%29/GTM229/) | The Geometry of Syzygies | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM230](ConvertedLatex%28EN%29/GTM230/) | An Introduction to Markov Processes | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM224](ConvertedLatex%28EN%29/GTM224/) | Metric Structures in Differential Geometry | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM225](ConvertedLatex%28EN%29/GTM225/) | Lie Groups | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM226](ConvertedLatex%28EN%29/GTM226/) | Spaces of Holomorphic Functions in the Unit Ball | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM227](ConvertedLatex%28EN%29/GTM227/) | Combinatorial Commutative Algebra | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM228](ConvertedLatex%28EN%29/GTM228/) | A First Course in Modular Forms | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM229](ConvertedLatex%28EN%29/GTM229/) | The Geometry of Syzygies | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
+| [GTM230](ConvertedLatex%28EN%29/GTM230/) | An Introduction to Markov Processes | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
 | [GTM231](ConvertedLatex%28EN%29/GTM231/) | Combinatorics of Coxeter Groups | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM232](ConvertedLatex%28EN%29/GTM232/) | An Introduction to Number Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM233](ConvertedLatex%28EN%29/GTM233/) | Topics in Banach Space Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
