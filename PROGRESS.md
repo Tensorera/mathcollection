@@ -9,7 +9,7 @@
 | Stage | Complete / applicable | Complete % | Active | Partial | Pending | Blocked | Paused | N/A |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Typesetting | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
-| Astra (local) | 155 / 304 | 51.0% | 1 | 0 | 148 | 0 | 0 | 0 |
+| Astra (local) | 157 / 304 | 51.6% | 1 | 0 | 146 | 0 | 0 | 0 |
 | Proofreading on main | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
 | Solutions | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
@@ -179,9 +179,9 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM151](ConvertedLatex%28EN%29/GTM151/) | Advanced Topics in the Arithmetic of Elliptic Curves | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM152](ConvertedLatex%28EN%29/GTM152/) | Lectures on Polytopes | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM153](ConvertedLatex%28EN%29/GTM153/) | Algebraic Topology | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM154](ConvertedLatex%28EN%29/GTM154/) | An Introduction to Analysis | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
-| [GTM155](ConvertedLatex%28EN%29/GTM155/) | Quantum Groups | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM156](ConvertedLatex%28EN%29/GTM156/) | Classical Descriptive Set Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM154](ConvertedLatex%28EN%29/GTM154/) | An Introduction to Analysis | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM155](ConvertedLatex%28EN%29/GTM155/) | Quantum Groups | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM156](ConvertedLatex%28EN%29/GTM156/) | Classical Descriptive Set Theory | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
 | [GTM157](ConvertedLatex%28EN%29/GTM157/) | Integration and Probability | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM158](ConvertedLatex%28EN%29/GTM158/) | Field Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM159](ConvertedLatex%28EN%29/GTM159/) | Functions of One Complex Variable II | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
