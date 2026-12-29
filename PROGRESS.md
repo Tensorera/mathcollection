@@ -9,7 +9,7 @@
 | Stage | Complete / applicable | Complete % | Active | Partial | Pending | Blocked | Paused | N/A |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Typesetting | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
-| Astra (local) | 43 / 304 | 14.1% | 1 | 0 | 260 | 0 | 0 | 0 |
+| Astra (local) | 46 / 304 | 15.1% | 1 | 0 | 257 | 0 | 0 | 0 |
 | Proofreading on main | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
 | Solutions | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
@@ -65,10 +65,10 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM038](ConvertedLatex%28EN%29/GTM038/) | Several Complex Variables | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | — |
 | [GTM039](ConvertedLatex%28EN%29/GTM039/) | An Invitation to C∗-Algebras | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM040](ConvertedLatex%28EN%29/GTM040/) | Denumerable Markov Chains | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM041](ConvertedLatex%28EN%29/GTM041/) | Modular Functions and Dirichlet Series in Number Theory | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
-| [GTM042](ConvertedLatex%28EN%29/GTM042/) | Linear Representations of Finite Groups | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM043](ConvertedLatex%28EN%29/GTM043/) | Rings of Continuous Functions | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM044](ConvertedLatex%28EN%29/GTM044/) | Elementary Algebraic Geometry | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM041](ConvertedLatex%28EN%29/GTM041/) | Modular Functions and Dirichlet Series in Number Theory | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM042](ConvertedLatex%28EN%29/GTM042/) | Linear Representations of Finite Groups | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM043](ConvertedLatex%28EN%29/GTM043/) | Rings of Continuous Functions | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM044](ConvertedLatex%28EN%29/GTM044/) | Elementary Algebraic Geometry | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
 | [GTM045](ConvertedLatex%28EN%29/GTM045/) | Probability Theory I | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM046](ConvertedLatex%28EN%29/GTM046/) | Probability Theory II | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM047](ConvertedLatex%28EN%29/GTM047/) | Geometric Topology in Dimensions 2 and 3 | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
