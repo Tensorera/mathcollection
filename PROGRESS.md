@@ -9,7 +9,7 @@
 | Stage | Complete / applicable | Complete % | Active | Partial | Pending | Blocked | Paused | N/A |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Typesetting | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
-| Astra (local) | 302 / 304 | 99.3% | 2 | 0 | 0 | 0 | 0 | 0 |
+| Astra (local) | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Proofreading on main | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
 | Solutions | 9 / 304 | 3.0% | 0 | 1 | 294 | 0 | 0 | 0 |
@@ -327,5 +327,5 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM299](ConvertedLatex%28EN%29/GTM299/) | Continuous Parameter Markov Processes and Stochastic Differential Equations | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM300](ConvertedLatex%28EN%29/GTM300/) | An Introduction to Automorphic Representations with a view toward Trace Formulae | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM301](ConvertedLatex%28EN%29/GTM301/) | An Invitation to Mathematical Logic | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM302](ConvertedLatex%28EN%29/GTM302/) | Fundamentals of Fourier Analysis | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
-| [GTM303](ConvertedLatex%28EN%29/GTM303/) | A Course in Real Algebraic Geometry | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
+| [GTM302](ConvertedLatex%28EN%29/GTM302/) | Fundamentals of Fourier Analysis | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM303](ConvertedLatex%28EN%29/GTM303/) | A Course in Real Algebraic Geometry | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
