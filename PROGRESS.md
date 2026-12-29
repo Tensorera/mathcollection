@@ -9,7 +9,7 @@
 | Stage | Complete / applicable | Complete % | Active | Partial | Pending | Blocked | Paused | N/A |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Typesetting | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
-| Astra (local) | 142 / 304 | 46.7% | 1 | 0 | 161 | 0 | 0 | 0 |
+| Astra (local) | 146 / 304 | 48.0% | 1 | 0 | 157 | 0 | 0 | 0 |
 | Proofreading on main | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
 | Solutions | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
@@ -166,11 +166,11 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM138](ConvertedLatex%28EN%29/GTM138/) | A Course in Computational Algebraic Number Theory | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM139](ConvertedLatex%28EN%29/GTM139/) | Topology and Geometry | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM140](ConvertedLatex%28EN%29/GTM140/) | Optima and Equilibria | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM141](ConvertedLatex%28EN%29/GTM141/) | Gröbner Bases | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
-| [GTM142](ConvertedLatex%28EN%29/GTM142/) | Real and Functional Analysis | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM143](ConvertedLatex%28EN%29/GTM143/) | Measure Theory | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | — |
-| [GTM144](ConvertedLatex%28EN%29/GTM144/) | Noncommutative Algebra | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM145](ConvertedLatex%28EN%29/GTM145/) | Homology Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM141](ConvertedLatex%28EN%29/GTM141/) | Gröbner Bases | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM142](ConvertedLatex%28EN%29/GTM142/) | Real and Functional Analysis | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM143](ConvertedLatex%28EN%29/GTM143/) | Measure Theory | ✅ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | — |
+| [GTM144](ConvertedLatex%28EN%29/GTM144/) | Noncommutative Algebra | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM145](ConvertedLatex%28EN%29/GTM145/) | Homology Theory | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
 | [GTM146](ConvertedLatex%28EN%29/GTM146/) | Computability | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM147](ConvertedLatex%28EN%29/GTM147/) | Algebraic K-Theory and Its Applications | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM148](ConvertedLatex%28EN%29/GTM148/) | An Introduction to the Theory of Groups | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
