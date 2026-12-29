@@ -9,7 +9,7 @@
 | Stage | Complete / applicable | Complete % | Active | Partial | Pending | Blocked | Paused | N/A |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Typesetting | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
-| Astra (local) | 229 / 304 | 75.3% | 2 | 0 | 73 | 0 | 0 | 0 |
+| Astra (local) | 234 / 304 | 77.0% | 2 | 0 | 68 | 0 | 0 | 0 |
 | Proofreading on main | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
 | Solutions | 9 / 304 | 3.0% | 0 | 1 | 294 | 0 | 0 | 0 |
@@ -254,13 +254,13 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM226](ConvertedLatex%28EN%29/GTM226/) | Spaces of Holomorphic Functions in the Unit Ball | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM227](ConvertedLatex%28EN%29/GTM227/) | Combinatorial Commutative Algebra | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM228](ConvertedLatex%28EN%29/GTM228/) | A First Course in Modular Forms | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM229](ConvertedLatex%28EN%29/GTM229/) | The Geometry of Syzygies | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
-| [GTM230](ConvertedLatex%28EN%29/GTM230/) | An Introduction to Markov Processes | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
-| [GTM231](ConvertedLatex%28EN%29/GTM231/) | Combinatorics of Coxeter Groups | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM232](ConvertedLatex%28EN%29/GTM232/) | An Introduction to Number Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM233](ConvertedLatex%28EN%29/GTM233/) | Topics in Banach Space Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM234](ConvertedLatex%28EN%29/GTM234/) | Analysis and Probability Wavelets, Signals, Fractals | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM235](ConvertedLatex%28EN%29/GTM235/) | Compact Lie Groups | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM229](ConvertedLatex%28EN%29/GTM229/) | The Geometry of Syzygies | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM230](ConvertedLatex%28EN%29/GTM230/) | An Introduction to Markov Processes | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM231](ConvertedLatex%28EN%29/GTM231/) | Combinatorics of Coxeter Groups | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM232](ConvertedLatex%28EN%29/GTM232/) | An Introduction to Number Theory | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM233](ConvertedLatex%28EN%29/GTM233/) | Topics in Banach Space Theory | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM234](ConvertedLatex%28EN%29/GTM234/) | Analysis and Probability Wavelets, Signals, Fractals | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
+| [GTM235](ConvertedLatex%28EN%29/GTM235/) | Compact Lie Groups | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
 | [GTM236](ConvertedLatex%28EN%29/GTM236/) | Bounded Analytic Functions | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM237](ConvertedLatex%28EN%29/GTM237/) | An Introduction to Operators on the Hardy-Hilbert Space | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM238](ConvertedLatex%28EN%29/GTM238/) | A Course in Enumeration | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
