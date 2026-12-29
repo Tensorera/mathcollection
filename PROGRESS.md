@@ -9,7 +9,7 @@
 | Stage | Complete / applicable | Complete % | Active | Partial | Pending | Blocked | Paused | N/A |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Typesetting | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
-| Astra (local) | 277 / 304 | 91.1% | 2 | 0 | 25 | 0 | 0 | 0 |
+| Astra (local) | 285 / 304 | 93.8% | 2 | 0 | 17 | 0 | 0 | 0 |
 | Proofreading on main | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
 | Solutions | 9 / 304 | 3.0% | 0 | 1 | 294 | 0 | 0 | 0 |
@@ -302,16 +302,16 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM274](ConvertedLatex%28EN%29/GTM274/) | Brownian Motion, Martingales, and Stochastic Calculus | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM275](ConvertedLatex%28EN%29/GTM275/) | Differential Geometry: Connections, Curvature, and Characteristic Classes | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM276](ConvertedLatex%28EN%29/GTM276/) | Functional Analysis, Spectral Theory, and Applications | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM277](ConvertedLatex%28EN%29/GTM277/) | The Moment Problem | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
-| [GTM278](ConvertedLatex%28EN%29/GTM278/) | Modern Real Analysis | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
-| [GTM279](ConvertedLatex%28EN%29/GTM279/) | Binomial Ideals | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM280](ConvertedLatex%28EN%29/GTM280/) | Introduction to Real Analysis | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM281](ConvertedLatex%28EN%29/GTM281/) | Intersection Homology & Perverse Sheaves | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM282](ConvertedLatex%28EN%29/GTM282/) | Measure, Integration & Real Analysis | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM283](ConvertedLatex%28EN%29/GTM283/) | Basic Representation Theory of Algebras | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM284](ConvertedLatex%28EN%29/GTM284/) | Spectral Theory | ✅ | ⬜ | ⬜ | 🟡 | ✅ | ⬜ | — |
-| [GTM285](ConvertedLatex%28EN%29/GTM285/) | An Invitation to Unbounded Representations of ∗-Algebras on Hilbert Space | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM286](ConvertedLatex%28EN%29/GTM286/) | Lectures on Convex Geometry | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM277](ConvertedLatex%28EN%29/GTM277/) | The Moment Problem | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM278](ConvertedLatex%28EN%29/GTM278/) | Modern Real Analysis | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM279](ConvertedLatex%28EN%29/GTM279/) | Binomial Ideals | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM280](ConvertedLatex%28EN%29/GTM280/) | Introduction to Real Analysis | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM281](ConvertedLatex%28EN%29/GTM281/) | Intersection Homology & Perverse Sheaves | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM282](ConvertedLatex%28EN%29/GTM282/) | Measure, Integration & Real Analysis | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM283](ConvertedLatex%28EN%29/GTM283/) | Basic Representation Theory of Algebras | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM284](ConvertedLatex%28EN%29/GTM284/) | Spectral Theory | ✅ | ✅ | ⬜ | 🟡 | ✅ | ⬜ | — |
+| [GTM285](ConvertedLatex%28EN%29/GTM285/) | An Invitation to Unbounded Representations of ∗-Algebras on Hilbert Space | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
+| [GTM286](ConvertedLatex%28EN%29/GTM286/) | Lectures on Convex Geometry | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
 | [GTM287](ConvertedLatex%28EN%29/GTM287/) | Explorations in Complex Functions | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM288](ConvertedLatex%28EN%29/GTM288/) | Quaternion Algebras | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM289](ConvertedLatex%28EN%29/GTM289/) | Ergodic Dynamics | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
