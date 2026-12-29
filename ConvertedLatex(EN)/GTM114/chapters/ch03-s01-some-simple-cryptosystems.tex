@@ -1,0 +1,148 @@
+\section*{1 Some simple cryptosystems}\addcontentsline{toc}{section}{1 Some simple cryptosystems}
+% Source PDF p. 64
+
+\textit{Basic notions.} Cryptography is the study of methods of sending messages in disguised form so that only the intended recipients can remove the disguise and read the message. The message we want to send is called the plaintext and the disguised message is called the ciphertext. The plaintext and ciphertext are written in some alphabet (usually, but not always, they are written in the same alphabet) consisting of a certain number N of letters. The term “letter” (or “character”) can refer not only to the familiar A—Z, but also to numerals, blanks, punctuation marks, or any other symbols that we allow ourselves to use when writing the messages. (If we don’t include a blank, for example, then all of the words are run together, and the messages are harder to read.) The process of converting a plaintext to a ciphertext is called enciphering or encryption, and the reverse process is called deciphering or decryption.
+
+The plaintext and ciphertext are broken up into message units. A message unit might be a single letter, a pair of letters (digraph), a triple of letters (trigraph), or a block of 50 letters. An enciphering transformation is a function that takes any plaintext message unit and gives us a ciphertext message unit. In other words, it is a map f from the set P of all possible plaintext message units to the set C of all possible ciphertext message units. We shall always assume that f is a 1-to-1 correspondence. That is, given a ciphertext message unit, there is one and only one plaintext message unit for which it is the encryption. The deciphering transformation is the map $f^{-1}$ which goes back and recovers the plaintext from the ciphertext. We can represent the situation schematically by the diagram
+
+% Source PDF p. 65
+
+\[
+\mathcal {P} {\xrightarrow {f}} \mathcal {C} {\xrightarrow {f ^ {- 1}}} \mathcal {P}.
+\]
+
+Any such set-up is called a cryptosystem.
+
+The first step in inventing a cryptosystem is to “label” all possible plaintext message units and all possible ciphertext message units by means of mathematical objects from which functions can be easily constructed. These objects are often simply the integers in some range. For example, if our plaintext and ciphertext message units are single letters from the 26-letter alphabet A—Z, then we can label the letters using the integers 0, 1, 2, ..., 25, which we call their “numerical equivalents.” Thus, in place of A we write 0, in place of S we write 18, in place of X we write 23, and so on. As another example, if our message units are digraphs in the 27-letter alphabet consisting of A—Z and a blank, we might first let the blank have numerical equivalent 26 (one beyond Z), and then label the digraph whose two letters correspond to $x$, $y \in \{0, 1, 2, \ldots, 26\}$ by the integer
+
+\[
+27 x + y \in \{0, 1, \dots , 728 \}.
+\]
+
+Thus, we view the individual letters as digits to the base 27 and we view the digraph as a 2-digit integer to that base. For example, the digraph "NO" corresponds to the integer $27 \cdot 13 + 14 = 365$. Analogously, if we were using trigraphs as our message units, we could label them by integers $729x + 27y + z \in \{0, 1, \ldots, 19682\}$. In general, we can label blocks of $k$ letters in an $N$-letter alphabet by integers between 0 and $N^k - 1$ by regarding each such block as a $k$-digit integer to the base $N$.
+
+In some situations, one might want to label message units using other mathematical objects besides integers — for example, vectors or points on some curve. But for the duration of this section we shall use integers.
+
+\textit{Examples.} Let us start with the case when we take a message unit (of plaintext or of ciphertext) to be a single letter in an N-letter alphabet labeled by the integers 0, 1, 2, ..., N-1. Then, by definition, an enciphering transformation is a rearrangement of these N integers.
+
+To facilitate rapid enciphering and deciphering, it is convenient to have a relatively simple rule for performing such a rearrangement. One way is to think of the set of integers $\{0, 1, 2, \ldots, N-1\}$ as Z/NZ, and make use of the operations of addition and multiplication modulo N.
+\par
+% Source PDF p. 65
+
+\textit{Example 1.} Suppose we are using the 26-letter alphabet A—Z with numerical equivalents 0—25. Let the letter $P \in \{0, 1, \ldots, 25\}$ stand for a plaintext message unit. Define a function f from the set $\{0, 1, \ldots, 25\}$ to itself by the rule
+
+\[
+f (P) = \left\{ \begin{array}{l l} P + 3, & \text { if } x <   23, \\ P - 23, & \text { if } x \geq 23. \end{array} \right.
+\]
+
+In other words, f simply adds 3 modulo 26: $f(P) \equiv P + 3 \mod 26$. The definition using modular arithmetic is easier to write down and work with.
+
+% Source PDF p. 66
+
+Thus, with this system, to encipher the word “YES” we first convert to numbers: 24418, then add 3 modulo 26: 1721, then translate back to letters: “BHV.” To decipher a message, one subtracts 3 modulo 26. For example, the ciphertext “ZKB” yields the plaintext “WHY.” This cryptosystem was apparently used in ancient Rome by Julius Caesar, who supposedly invented it himself.
+\par
+% Source PDF p. 66
+
+Example 1 can be generalized as follows. Suppose we are using an $N$-letter alphabet with numerical equivalents $0, 1, \ldots, N - 1$. Let $b$ be a fixed integer. By a shift transformation we mean the enciphering function $f$ defined by the rule $C = f(P) \equiv P + b \mod N$. Julius Caesar's cryptosystem was the case $N = 26$, $b = 3$. To decipher a ciphertext message unit $C \in \{0, 1, \ldots, N - 1\}$, we simply compute $P = f^{-1}(C) \equiv C - b \mod N$.
+
+Now suppose that you are not privy to the enciphering and deciphering information, but you would nevertheless like to be able to read the coded messages. This is called breaking the code, and the science of breaking codes is called cryptanalysis.
+
+In order to break a cryptosystem, one needs two types of information. The first is the general nature (the structure) of the system. For example, suppose we know that the cryptosystem uses a shift transformation on single letters of the 26-letter alphabet A—Z with numerical equivalents 0—25, respectively. The second type of information is knowledge of a specific choice of certain parameters connected with the given type of cryptosystem. In our example, the second type of information one needs to know is the choice of the shift parameter b. Once one has that information, one can encipher and decipher by the formulas $C \equiv P + b \mod N$ and $P \equiv C - b \mod N$.
+
+We shall always assume that the general structural information is already known. In practice, users of cryptography often have equipment for enciphering and deciphering which is constructed to implement only one type of cryptosystem. Over a period of time the information about what type of system they're using might leak out. To increase their security, therefore, they frequently change the choice of parameters used with the system. For example, suppose that two users of the shift cryptosystem are able to meet once a year. At that time they agree on a list of 52 choices of the parameter b, one for each week of the coming year.
+
+The parameter b (more complicated cryptosystems usually have several parameters) is called a key, or, more precisely, the enciphering key.
+\par
+% Source PDF p. 66
+
+\textit{Example 2.} So suppose that we intercept the message “FQOCUDEM”, which we know was enciphered using a shift transformation on single letters of the 26-letter alphabet, as in the example above. It remains for us to find the b. One way to do this is by frequency analysis. This works as follows. Suppose that we have already intercepted a long string of ciphertext, say several hundred letters. We know that “E” is the most frequently occurring letter in the English language. So it is reasonable to assume that the most frequently occurring letter in the ciphertext is the encryption of E. Suppose that we find that “U” is the most frequently occurring character in the ciphertext. That means that the shift takes “E”=4 to “U”=20, i.e., $20 \equiv 4 + b \mod 26$, so that b = 16. To decipher the message, then, it remains for us to subtract 16 (working modulo 26) from the numerical equivalents of “FQOCUDEM”:
+
+% Source PDF p. 67
+
+\[
+\text { "FQOCUDEM" } = 516142203412 \quad \mapsto
+\]
+
+\[
+15024124131422 = \text {   "PAYMENOW" }.
+\]
+
+In the case of a shift encryption of single letters of a 26-letter alphabet, it is not even necessary to have a long string of ciphertext to find the most frequently occurring letter. After all, there are only 26 possibilities for b, and one can simply run through all of them. Most likely, only one will give a message that makes any sense, and that b is the enciphering key.
+
+Thus, this type of cryptosystem is too simple to be much good. It is too easy to break. An improvement is to use a more general type of transformation of Z/NZ, called an affine map: $C \equiv aP + b \mod N$, where a and b are fixed integers (together they form the enciphering key). For example, working again in the 26-letter alphabet, if we want to encipher our message “PAYMENOW” using the affine transformation with enciphering key a = 7, b = 12, we obtain: 15024124131422 $\mapsto$ 131224181425610 = “NMYSOZGK”.
+
+To decipher a message that was enciphered by means of the affine map $C \equiv aP + b \mod N$, one simply solves for P in terms of C, obtaining $P \equiv a'C + b' \mod N$, where $a'$ is the inverse of a modulo N and $b'$ is equal to $-a^{-1}b$. Note that this works only if $g.c.d.(a,N) = 1$; otherwise, we cannot solve for P in terms of C. If $g.c.d.(a,N) > 1$, then it is easy to see that more than one plaintext letter will give the same ciphertext letter, so we cannot uniquely recover the plaintext from the ciphertext. By definition, that is not an enciphering transformation: we always require that the map be 1-to-1, i.e., that the plaintext be uniquely determined from the ciphertext. To summarize, an affine cryptosystem in an N-letter alphabet with parameters $a \in (\mathbf{Z}/N\mathbf{Z})^*$ and $b \in Z/NZ$ consists of the rules:
+
+\[
+C \equiv a P + b \bmod N, \quad P \equiv a ^ {\prime} C + b ^ {\prime} \bmod N,
+\]
+
+where
+
+\[
+a ^ {\prime} = a ^ {- 1} \text {   in   } (\mathbf {Z} / N \mathbf {Z}) ^ {*}, b ^ {\prime} = - a ^ {- 1} b.
+\]
+
+As a special case of the affine cryptosystems we can set a = 1, thereby obtaining the shift transformations. Another special case is when b = 0: $P \equiv aC \mod N$, $C \equiv a^{-1}P \mod N$. The case b = 0 is called a linear transformation, meaning that the map takes a sum to a sum, i.e., if $C_{1}$ is the encryption of $P_{1}$ and $C_{2}$ is the encryption of $P_{2}$, then $C_{1} + C_{2}$ is the encryption of $P_{1} + P_{2}$ (where, of course, we are adding modulo N).
+
+Now suppose that we know that an intercepted message was enciphered using an affine map of single letters in an N-letter alphabet. We would like to determine the enciphering key a, b so that we can read the message. We need two bits of information to do this.
+\par
+% Source PDF p. 68
+
+\textit{Example 3.} Still working in our 26-letter alphabet, suppose that we know the most frequently occurring letter of ciphertext is "K", and the second most frequently occurring letter is "D". It is reasonable to assume that these are the encryptions of "E" and "T", respectively, which are the two most frequently occurring letters in the English language. Thus, replacing the letters by their numerical equivalents and substituting for P and C in the deciphering formula, we obtain:
+
+\[
+\begin{array}{r} 10 a ^ {\prime} + b ^ {\prime} \equiv 4 \bmod 26, \\ 3 a ^ {\prime} + b ^ {\prime} \equiv 19 \bmod 26. \end{array}
+\]
+
+We have two congruences with two unknowns, $a'$ and $b'$. The quickest way to solve is to subtract the two congruences to eliminate $b'$. We obtain $7a' \equiv 11 \mod 26$, and $a' \equiv 7^{-1}11 \equiv 9 \mod 26$. Finally, we obtain $b'$ by substituting this value for $a'$ in one of the congruences: $b' \equiv 4 - 10a' \equiv 18 \mod 26$. So messages can be deciphered by means of the formula $P \equiv 9C + 18 \mod 26$.
+
+Recall from linear algebra that n equations suffice to find n unknowns only if the equations are independent (i.e., if the determinant is nonzero). For example, in the case of 2 equations in 2 unknowns this means that the straight line graphs of the equations intersect in a single point (are not parallel). In our situation, when we try to cryptanalyze an affine system from the knowledge of the two most frequently occurring letters of ciphertext, we might find that we cannot solve the two congruences uniquely for $a'$ and $b'$.
+\par
+% Source PDF p. 68
+
+\textit{Example 4.} Suppose that we have a string of ciphertext which we know was enciphered using an affine transformation of single letters in a 28-letter alphabet consisting of A—Z, a blank, and ?, where A—Z have numerical equivalents 0—25, blank=26, ?=27. A frequency analysis reveals that the two most common letters of ciphertext are "B" and "?", in that order. Since the most common letters in an English language text written in this 28-letter alphabet are " " (blank) and "E", in that order, we suppose that "B" is the encryption of " " and "?" is the encryption of "E". This leads to the two congruences: $a' + b' \equiv 26 \mod 28$, $27a' + b' \equiv 4 \mod 28$. Subtracting the two congruences, we obtain: $2a' \equiv 22 \mod 28$, which is equivalent to the congruence $a' \equiv 11 \mod 14$. This means that $a' \equiv 11$ or $25 \mod 28$, and then $b' \equiv 15$ or $1 \mod 28$, respectively. The fact of the matter is that both of the possible affine deciphering transformations $11C + 15$ and $25C + 1$ give " " and "E" as the plaintext letters corresponding to "B" and "?", respectively. At this point we could try both possibilities, and see which gives an intelligible message. Or we could continue our frequency analysis. Suppose we find that "I" is the third most frequently occurring letter of ciphertext. Using the fact that "T" is the third most common letter in the English language (of our 28 letters), we obtain a third congruence: $8a' + b' \equiv 19 \mod 28$. This extra bit of information is enough to determine which of the affine maps is the right one. We find that it is $11C + 15$.
+
+% Source PDF p. 69
+
+\textit{Digraph transformations.} We now suppose that our plaintext and ciphertext message units are two-letter blocks, called digraphs. This means that the plaintext is split up into two-letter segments. If the entire plaintext has an odd number of letters, then in order to obtain a whole number of digraphs we add on an extra letter at the end; we choose a letter which is not likely to cause confusion, such as a blank if our alphabet contains a blank, or else "X" or "Q" if we are using just the 26-letter alphabet.
+
+Each digraph is then assigned a numerical equivalent. The simplest way to do this is to take $xN + y$, where x is the numerical equivalent of the first letter in the digraph, y is the numerical equivalent of the second letter in the digraph, and N is the number of letters in the alphabet. Equivalently, we think of a digraph as a 2-digit base-N integer. This gives a 1-to-1 correspondence between the set of all digraphs in the N-letter alphabet and the set of all nonnegative integers less than $N^{2}$. We described this “labeling” of digraphs before in the special case when N = 27.
+
+Next, we decide upon an enciphering transformation, i.e., a rearrangement of the integers $\{0, 1, 2, \ldots, N^{2}-1\}$. Among the simplest enciphering transformations are the affine ones, where we view this set of integers as $Z/N^{2}Z$, and define the encryption of P to be the nonnegative integer less than $N^{2}$ satisfying the congruence $C \equiv aP + b \mod N^{2}$. Here, as before, a must have no common factor with N (which means it has no common factor with $N^{2}$), in order that we have an inverse transformation telling us how to decipher: $P \equiv a'C + b' \mod N^{2}$, where $a' \equiv a^{-1} \mod N^{2}$, $b' \equiv -a^{-1}b \mod N^{2}$. We translate C into a two-letter block of ciphertext by writing it in the form $C = x'N + y'$, and then looking up the letters with numerical equivalents $x'$ and $y'$.
+\par
+% Source PDF p. 69
+
+\textit{Example 5.} Suppose we are working in the 26-letter alphabet and using the digraph enciphering transformation $C \equiv 159P + 580 \mod 676$. Then the digraph “NO” has numerical equivalent $13 \cdot 26 + 14 = 352$ and is taken to the ciphertext digraph $159 \cdot 352 + 580 \equiv 440 \mod 676$, which is “QY”. The digraph “ON” has numerical equivalent 377, and is taken to $359 = “NV”$. Notice that the digraphs change as a unit, and there is no relation between the encryption of one digraph and that of another one that has a letter in common with it or even consists of the same letters in the reverse order.
+
+To break a digraphic encryption system which uses an affine transformation $C \equiv aP + b \mod N^{2}$, we need to know the ciphertext corresponding to two different plaintext message units. Since the message units are digraphs, a frequency analysis means counting which two-letter blocks occur most often in a long string of ciphertext (of course, counting only those occurrences where the first letter begins a message unit, ignoring the occurrences of the two letters which straddle two message units), and comparing with the known frequency of digraphs in English language texts (written in the same alphabet). For example, if we use the 26-letter alphabet, statistical analyses seem to show that “TH” and “HE” are the two most frequently occurring digraphs, in that order. Knowing two plaintext-ciphertext pairs of digraphs is often (but not always) enough to determine $a$ and $b$.
+\par
+% Source PDF p. 70
+
+\textit{Example 6.} You know that your adversary is using a cryptosystem with a 27-letter alphabet, in which the letters A—Z have numerical equivalents 0—25, and blank=26. Each digraph then corresponds to an integer between 0 and $728 = 27^{2} - 1$ according to the rule that, if the two letters in the digraph have numerical equivalents x and y, then the digraph has numerical equivalent $27x + y$, as explained earlier. Suppose that a study of a large sample of ciphertext reveals that the most frequently occurring digraphs are (in order) “ZA”, “IA”, and “IW”. Suppose that the most common digraphs in the English language (for text written in our 27-letter alphabet) are “E” (i.e., “E blank”), “S”, “T”. You know that the cryptosystem uses an affine enciphering transformation modulo 729. Find the deciphering key, and read the message “NDXBHO”. Also find the enciphering key.
+
+\textit{Solution.} We know that plaintexts are enciphered by means of the rule $C \equiv aP + b \mod 729$, and that ciphertexts can be deciphered by means of the rule $P \equiv a'C + b' \mod 729$; here a, b form the enciphering key, and $a', b'$ form the deciphering key. We first want to find $a'$ and $b'$. We know how three digraphs are deciphered, and, after we replace the digraphs by their numerical equivalents, this gives us the three congruences:
+
+\[
+\begin{array}{l} 675 a ^ {\prime} + b ^ {\prime} \equiv 134 \text {mod} 729, \\ 216 a ^ {\prime} + b ^ {\prime} \equiv 512 \text {mod} 729, \\ 238 a ^ {\prime} + b ^ {\prime} \equiv 721 \text {mod} 729. \end{array}
+\]
+
+If we try to eliminate $b'$ by subtracting the first two congruences, we arrive at $459a' \equiv 351 \mod 729$, which does not have a unique solution $a' \mod 729$ (there are 27 solutions). We do better if we subtract the third congruence from the first, obtaining $437a' \equiv 142 \mod 729$. To solve this, we must find the inverse of 437 modulo 729. By way of review of the Euclidean algorithm, let's go through that in detail:
+
+\[
+\begin{array}{l} 729 = 437 + 292 \\ 437 = 292 + 145 \\ 292 = 2 \cdot 145 + 2 \\ 145 = 72 \cdot 2 + 1 \end{array}
+\]
+
+and then
+
+\[
+\begin{array}{r l} 1 & = 145 - 72 \cdot 2 \\ & = 145 - 72 (292 - 2 \cdot 145) \\ & = 145 \cdot 145 - 72 \cdot 292 \\ & = 145 (437 - 292) - 72 \cdot 292 \\ & = 145 \cdot 437 - 217 \cdot 292 \\ & = 145 \cdot 437 - 217 (729 - 437) \\ & \equiv 362 \cdot 437 \bmod 729. \end{array}
+\]
+
+% Source PDF p. 71
+
+Thus, $a' \equiv 362 \cdot 142 \equiv 374 \mod 729$, and then $b' \equiv 134 - 675 \cdot 374 \equiv 647 \mod 729$. Now applying the deciphering transformation to the digraphs "ND", "XB" and "HO" of our message — they correspond to the integers 354, 622 and 203, respectively — we obtain the integers 365, 724 and 24. Writing $365 = 13 \cdot 27 + 14$, $724 = 26 \cdot 27 + 22$, $24 = 0 \cdot 27 + 24$, we put together the plaintext digraphs into the message "NO WAY". Finally, to find the enciphering key we compute $a \equiv a'^{-1} \equiv 374^{-1} \equiv 614 \mod 729$ (again using the Euclidean algorithm) and $b \equiv -a'^{-1}b' \equiv -614 \cdot 647 \equiv 47 \mod 729$.
+
+\textit{Remark.} Although affine cryptosystems with digraphs (i.e., modulo $N^{2}$) are better than the ones using single letters (i.e., modulo N), they also have drawbacks. Notice that the second letter of each ciphertext digraph depends only on the second letter of the plaintext digraph. This is because that second letter depends on the mod-N value of $C \equiv aP + b \mod N^{2}$, which depends only on P modulo N, i.e., only on the second letter of the plaintext digraph. Thus, one could obtain a lot of information (namely, a and b modulo N) from a frequency analysis of the even-numbered letters of the ciphertext message. A similar remark applies to mod- $N^{k}$ affine transformations of k-letter blocks.
+\par
+

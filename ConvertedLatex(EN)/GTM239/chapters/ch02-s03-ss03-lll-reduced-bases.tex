@@ -1,0 +1,132 @@
+\subsection*{2.3.3 LLL-Reduced Bases}
+
+Hermite's theorem clearly shows that there are good bases of $\Lambda$, in other words bases that are reasonably sized as a function of $\det(\Lambda)$, and we would like to find these bases. In principle the proof of the theorem is completely constructive. Unfortunately the main step in the induction proof is to find a vector of minimal nonzero norm in $\Lambda$. Since $\Lambda$ is discrete this problem can be solved by straightforward enumeration in a suitable compact set, but the time required will be very large. In fact it has been shown that the problem is very close to being NP-complete (whatever that means; just consider that it is probably impossible to solve it in polynomial time). A crucial discovery made in the early 1980s by H. W. Lenstra, A. Lenstra, and L. Lovasz is that even though in general it is not possible to find rapidly a basis satisfying Hermite's conditions, and in particular a minimal vector, it is possible to find a very good approximation to it in a very precise sense in polynomial time. This LLL algorithm has become the cornerstone of many algorithms in several parts of mathematics, computer science, and operations research.
+\par
+% Source PDF p. 79
+
+\noindent\textbf{Definition 2.3.14.} Let $\gamma$ be a fixed real number such that $\gamma > 4/3$. We say that the basis $(\mathbf{b}_j)$ of $\Lambda$ is $\gamma$ -LLL-reduced if the corresponding Gram-Schmidt basis $(\mathbf{b}_j^*)$ (see Proposition 2.3.5) satisfies the following two conditions:
+
+(1) For all $j < i$ we have $|\mu_{i,j}| \leqslant 1/2$.
+
+(2) For all $i \geqslant 2$ we have
+
+\[
+\VolumeMath{\left\| \mathbf {b} _ {i} ^ {*} + \mu_ {i, i - 1} \mathbf {b} _ {i - 1} ^ {*} \right\| ^ {2} \geqslant \left(\frac {1}{\gamma} + \frac {1}{4}\right) \left\| \mathbf {b} _ {i - 1} ^ {*} \right\| ^ {2}.}
+\]
+
+Note that the second condition is equivalent to
+
+\[
+\VolumeMath{\left\| \mathbf {b} _ {i} ^ {*} \right\| ^ {2} \geqslant \left(\frac {1}{\gamma} + \frac {1}{4} - \mu_ {i, i - 1} ^ {2}\right) \left\| \mathbf {b} _ {i - 1} ^ {*} \right\| ^ {2}.}
+\]
+\par
+% Source PDF p. 79
+
+\noindent\textbf{Proposition 2.3.15.} Let $(\mathbf{b}_{j})$ be a $\gamma$ -LLL-reduced basis of $\Lambda$, and let $(\mathbf{b}_{j}^{*})$ be the corresponding Gram–Schmidt basis of $R^{n}$.
+
+(1) For $1 \leqslant j \leqslant i \leqslant n$ we have $\| \mathbf{b}_j \|^2 \leqslant \gamma^{i-1} \| \mathbf{b}_i^* \|^2$.
+
+(2) We have
+
+\[
+\VolumeMath{\det (\Lambda) \leqslant \prod_ {j = 1} ^ {n} \| \mathbf {b} _ {j} \| \leqslant \gamma^ {n (n - 1) / 4} \det (\Lambda).}
+\]
+
+(3) We have $\|b_{1}\|\leqslant\gamma^{(n-1)/4}\det(\Lambda)^{1/n}$.
+
+\noindent\emph{Proof.} (1). Since $|\mu_{i,i-1}| \leqslant 1/2$ we have $\|b_{i}^{*}\|^{2} \geqslant \|b_{i-1}^{*}\|^{2}/\gamma$; hence by induction, for $j \leqslant i$ we have $\|b_{j}^{*}\|^{2} \leqslant \gamma^{i-j}\|\mathbf{b}_{i}^{*}\|^{2}$. By definition and the inequalities for the $|\mu_{i,j}|$ we thus have
+
+\[
+\VolumeMath{\begin{array}{c} \| \mathbf {b} _ {j} \| ^ {2} = \| \mathbf {b} _ {j} ^ {*} \| ^ {2} + \sum_ {1 \leqslant k <   j} \mu_ {j, k} ^ {2} \| \mathbf {b} _ {k} ^ {*} \| ^ {2} \leqslant \left(1 + \frac {1}{4} \sum_ {1 \leqslant k <   j} \gamma^ {j - k}\right) \| \mathbf {b} _ {j} ^ {*} \| ^ {2} \\ \leqslant \left(1 + \frac {\gamma - 1}{\gamma} \left(\frac {\gamma^ {j} - \gamma}{\gamma - 1}\right)\right) \gamma^ {i - j} \| \mathbf {b} _ {i} ^ {*} \| ^ {2} \leqslant \gamma^ {i - 1} \| \mathbf {b} _ {i} ^ {*} \| ^ {2}, \end{array}}
+\]
+
+using the fact that $\gamma > 4/3$ implies $1/4 < (\gamma - 1)/\gamma$, proving (1).
+
+% Source PDF p. 80
+
+(2). Corollary 2.3.7 (3) implies the first inequality and also that $\det(\Lambda) = \prod_{1 \leqslant j \leqslant n} \| \mathbf{b}_j^* \|$; hence applying (1) above to $i = j$ and multiplying over all values of $j$ we obtain
+
+\[
+\VolumeMath{\prod_ {j = 1} ^ {n} \| \mathbf {b} _ {j} \| ^ {2} \leqslant \gamma^ {n (n - 1) / 2} \prod_ {j = 1} ^ {n} \| \mathbf {b} _ {j} ^ {*} \| ^ {2} \leqslant \gamma^ {n (n - 1) / 2} \det (\Lambda) ^ {2},}
+\]
+
+proving (2).
+
+(3). Choosing $j = 1$ in (1) and multiplying over all values of $i$ we obtain
+
+\[
+\VolumeMath{\left\| \mathbf {b} _ {1} \right\| ^ {2 n} \leqslant \gamma^ {n (n - 1) / 2} \prod_ {i = 1} ^ {n} \left\| \mathbf {b} _ {i} ^ {*} \right\| ^ {2} \leqslant \gamma^ {n (n - 1) / 2} \det (\Lambda) ^ {2},}
+\]
+
+proving (3).
+
+We thus see from (2) and (3) that an LLL-reduced basis (whose existence we shall prove in the next subsection) satisfies similar inequalities to those of Hermite's theorem with the number $4/3$ replaced by $\gamma > 4/3$. In addition, we deduce the following information on $\min(\Lambda)$:
+\par
+% Source PDF p. 80
+
+\noindent\textbf{Corollary 2.3.16.} Let $(\mathbf{b}_{i})$ be a $\gamma$ -LLL-reduced basis of $\Lambda$ and let $(\mathbf{b}_{i}^{*})$ be the corresponding Gram–Schmidt basis. Set
+
+\[
+\VolumeMath{c _ {1} = \max _ {1 \leqslant i \leqslant n} \frac {\| \mathbf {b} _ {1} \|}{\| \mathbf {b} _ {i} ^ {*} \|}.}
+\]
+
+Then:
+
+(1) We have $1 \leqslant c_1 \leqslant \gamma^{(n-1)/2}$.
+
+(2) For any nonzero vector $x \in \Lambda$ we have
+
+\[
+\VolumeMath{\min (\Lambda) \geqslant \| \mathbf {x} \| \geqslant \| \mathbf {b} _ {1} \| / c _ {1} = \min _ {1 \leqslant i \leqslant n} \| \mathbf {b} _ {i} ^ {*} \|.}
+\]
+
+\noindent\emph{Proof.} Since $\| \mathbf{b}_1^*\|^2 \leqslant \| \mathbf{b}_1\|^2$ we have $c_1 \geqslant 1$, while by (1) of the proposition we have $\| \mathbf{b}_1\|^2 \leqslant \gamma^{i-1} \| \mathbf{b}_i^*\|^2 \leqslant \gamma^{n-1} \| \mathbf{b}_i^*\|^2$, so (1) is clear. For (2), write
+
+\[
+\VolumeMath{\mathbf {x} = \sum_ {i = 1} ^ {n} x _ {i} \mathbf {b} _ {i} = \sum_ {i = 1} ^ {n} x _ {i} ^ {*} \mathbf {b} _ {i} ^ {*},}
+\]
+
+where $x_{i} \in Z$ and $x_{i}^{*} \in R$. If $i_{0}$ is the largest index such that $x_{i} \neq 0$ then by definition of the Gram–Schmidt basis we have $x_{i_{0}}^{*} = x_{i_{0}}$; hence since it is a nonzero integer we have $|x_{i_{0}}^{*}| \geqslant 1$, and so
+
+\[
+\VolumeMath{\| \mathbf {x} \| ^ {2} = \sum_ {i = 1} ^ {n} x _ {i} ^ {* 2} \| \mathbf {b} _ {i} ^ {*} \| ^ {2} \geqslant x _ {i _ {0}} ^ {* 2} \| \mathbf {b} _ {i _ {0}} ^ {*} \| ^ {2} \geqslant \| \mathbf {b} _ {i _ {0}} ^ {*} \| ^ {2} \geqslant \| \mathbf {b} _ {1} \| ^ {2} / c _ {1} ^ {2}}
+\]
+
+% Source PDF p. 81
+
+by definition of $c_{1}$.
+
+The final result of this subsection gives an estimate of the distance of a vector $y \notin \Lambda$ to the vectors of the lattice. If $u \in R$ we will let $\langle u \rangle = |u - \lfloor u \rfloor|$ be the distance of u to the nearest integer, so that $0 \leqslant \langle u \rangle \leqslant 1/2$.
+\par
+% Source PDF p. 81
+
+\noindent\textbf{Corollary 2.3.17.} Let $(\mathbf{b}_{i})$ be a $\gamma$ -LLL-reduced basis of $\Lambda$, let $y \notin \Lambda$, let $Y = (y_{i})$ be the vector of coordinates of y on the basis of the $(\mathbf{b}_{i})$, and let $i_{0}$ be the largest index such that $\langle y_{i} \rangle \neq 0$. Then for all $x \in \Lambda$ we have
+
+\[
+\VolumeMath{\left\| \mathbf {x} - \mathbf {y} \right\| \geqslant \left\langle y _ {i _ {0}} \right\rangle \left\| \mathbf {b} _ {1} \right\| / c _ {1},}
+\]
+
+where $c_{1}$ is as above.
+
+\noindent\emph{Proof.} We use essentially the same proof as the preceding corollary. We write as above
+
+\[
+\VolumeMath{\mathbf {x} = \sum_ {i = 1} ^ {n} x _ {i} \mathbf {b} _ {i} = \sum_ {i = 1} ^ {n} x _ {i} ^ {*} \mathbf {b} _ {i} ^ {*},}
+\]
+
+\[
+\VolumeMath{\mathbf {y} = \sum_ {i = 1} ^ {n} y _ {i} \mathbf {b} _ {i} = \sum_ {i = 1} ^ {n} y _ {i} ^ {*} \mathbf {b} _ {i} ^ {*},}
+\]
+
+where $x_{i} \in Z$ and $y_{i}, x_{i}^{*}, y_{i}^{*} \in R$. Let $i_{1}$ be the largest index such that $y_{i} \neq x_{i}$, so that as above (applied to the vector y - x) we have $y_{i_{1}}^{*} - x_{i_{1}}^{*} = y_{i_{1}} - x_{i_{1}}$, hence
+
+\[
+\VolumeMath{\left\| \mathbf {y} - \mathbf {x} \right\| ^ {2} \geqslant \left(y _ {i _ {1}} ^ {*} - x _ {i _ {1}} ^ {*}\right) ^ {2} \left\| \mathbf {b} _ {i _ {1}} ^ {*} \right\| ^ {2} \geqslant \left(y _ {i _ {1}} - x _ {i _ {1}}\right) ^ {2} \left\| \mathbf {b} _ {1} \right\| ^ {2} / c _ {1} ^ {2}}
+\]
+
+by definition of $c_{1}$. Now if $i_{1} < i_{0}$ we would have $y_{i_{0}} = x_{i_{0}} \in Z$ by definition of $i + 1$, hence $\langle y_{i_{0}} \rangle = 0$, contradicting the definition of $i_{0}$. If $i_{1} = i_{0}$ then $|y_{i_{1}} - x_{i_{1}}| = |y_{i_{0}} - x_{i_{0}}| \geqslant \langle y_{i_{0}} \rangle$ by definition of $\langle u \rangle$, giving the desired inequality. Finally, if $i_{1} > i_{0}$ then $y_{i_{1}} \in Z$ by definition of $i_{0}$, and since $y_{i_{1}} \neq x_{i_{1}}$ we have $|y_{i_{1}} - x_{i_{1}}| \geqslant 1 \geqslant \langle y_{i_{0}} \rangle$, proving the inequality also in this case.
+
+Thus the two corollaries above enable us to give an explicit lower bound on the quantity $d(\Lambda, \mathbf{y})$ defined to be the minimal distance from y to a vector of $\Lambda$ distinct from y (when $y \in \Lambda$ this is clearly the same as the norm of the smallest nonzero vector of $\Lambda$).
+\par
+% Source PDF p. 81
+

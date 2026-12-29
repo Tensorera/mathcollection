@@ -1,0 +1,250 @@
+\section*{§2 Monomial Orders and Polynomial Division}\addcontentsline{toc}{section}{§2 Monomial Orders and Polynomial Division}
+% Source PDF p. 17
+
+The examples of ideals that we considered in §1 were artificially simple. In general, it can be difficult to determine by inspection or by trial and error whether a given polynomial $f \in k[x_{1}, \ldots, x_{n}]$ is an element of a given ideal $I = \langle f_{1}, \ldots, f_{s} \rangle$, or whether two ideals $I = \langle f_{1}, \ldots, f_{s} \rangle$ and $J = \langle g_{1}, \ldots, g_{t} \rangle$ are equal. In this section and the next one, we will consider a collection of algorithms that can be used to solve problems such as deciding ideal membership, deciding ideal equality, computing ideal intersections and quotients, and computing elimination ideals. See the exercises at the end of §3 for some examples.
+
+The starting point for these algorithms is, in a sense, the polynomial division algorithm in $k[x]$ introduced at the end of §1. In Exercise 6 of §1, we saw that the division algorithm implies that every ideal $I \subset k[x]$ has the form $I = \langle g \rangle$ for some $g$. Hence, if $f \in k[x]$, we can also use division to determine whether $f \in I$.
+\par
+% Source PDF p. 18
+
+\begin{exercise}
+\textbf{Exercise 1.} Let $I = \langle g \rangle$ in $k[x]$ and let $f \in k[x]$ be any polynomial. Let $q, r$ be the unique quotient and remainder in the expression $f = qg + r$ produced by polynomial division. Show that $f \in I$ if and only if $r = 0$.
+\end{exercise}
+\par
+% Source PDF p. 18
+
+\begin{exercise}
+\textbf{Exercise 2.} Formulate and prove a criterion for equality of ideals $I_{1} = \langle g_{1} \rangle$ and $I_{2} = \langle g_{2} \rangle$ in k[x] based on division.
+
+\end{exercise}
+Given the usefulness of division for polynomials in one variable, we may ask: Is there a corresponding notion for polynomials in several variables? The answer is yes, and to describe it, we need to begin by considering different ways to order the monomials appearing within a polynomial.
+
+\textbf{(2.1) Definition.} A monomial order on $k[x_{1},\ldots,x_{n}]$ is any relation > on the set of monomials $x^{\alpha}$ in $k[x_{1},\ldots,x_{n}]$ (or equivalently on the exponent vectors $\alpha\in\mathbb{Z}_{>0}^{n}$) satisfying:
+
+a. > is a total (linear) ordering relation;
+
+b. $>$ is compatible with multiplication in $k[x_1, \ldots, x_n]$, in the sense that if $x^\alpha > x^\beta$ and $x^\gamma$ is any monomial, then $x^\alpha x^\gamma = x^{\alpha + \gamma} > x^{\beta + \gamma} = x^\beta x^\gamma$;
+
+c. $>$ is a well-ordering. That is, every nonempty collection of monomials has a smallest element under $>$.
+
+Condition a implies that the terms appearing within any polynomial f can be uniquely listed in increasing or decreasing order under >. Then condition b shows that that ordering does not change if we multiply f by a monomial $x^{\gamma}$. Finally, condition c is used to ensure that processes that work on collections of monomials, e.g., the collection of all monomials less than some fixed monomial $x^{\alpha}$, will terminate in a finite number of steps.
+
+The division algorithm in $k[x]$ makes use of a monomial order implicitly: when we divide g into f by hand, we always compare the leading term (the term of highest degree) in g with the leading term of the intermediate dividend. In fact there is no choice in the matter in this case.
+\par
+% Source PDF p. 18
+
+\begin{exercise}
+\textbf{Exercise 3.} Show that the only monomial order on $k[x]$ is the degree order on monomials, given by
+
+\[
+\dots > x ^ {n + 1} > x ^ {n} > \dots > x ^ {3} > x ^ {2} > x > 1.
+\]
+
+\end{exercise}
+For polynomial rings in several variables, there are many choices of monomial orders. In writing the exponent vectors $\alpha$ and $\beta$ in monomials $x^{\alpha}$ and $x^{\beta}$ as ordered n-tuples, we implicitly set up an ordering on the variables $x_{i}$ in $k[x_{1},\ldots,x_{n}]$:
+
+\[
+x _ {1} > x _ {2} > \dots > x _ {n}.
+\]
+
+With this choice, there are still many ways to define monomial orders. Some of the most important are given in the following definitions.
+
+% Source PDF p. 19
+
+\textbf{(2.2) Definition} (Lexicographic Order). Let $x^{\alpha}$ and $x^{\beta}$ be monomials in $k[x_{1},\ldots,x_{n}]$. We say $x^{\alpha}>_{lex}x^{\beta}$ if in the difference $\alpha-\beta\in Z^{n}$, the leftmost nonzero entry is positive.
+
+Lexicographic order is analogous to the ordering of words used in dictionaries.
+
+\textbf{(2.3) Definition} (Graded Lexicographic Order). Let $x^{\alpha}$ and $x^{\beta}$ be monomials in $k[x_{1},\ldots,x_{n}]$. We say $x^{\alpha}>_{grlex}x^{\beta}$ if $\sum_{i=1}^{n}\alpha_{i}>\sum_{i=1}^{n}\beta_{i}$, or if $\sum_{i=1}^{n}\alpha_{i}=\sum_{i=1}^{n}\beta_{i}$, and $x^{\alpha}>_{lex}x^{\beta}$.
+
+\textbf{(2.4) Definition} (Graded Reverse Lexicographic Order). Let $x^{\alpha}$ and $x^{\beta}$ be monomials in $k[x_{1},\ldots,x_{n}]$. We say $x^{\alpha}>_{grevlex}x^{\beta}$ if $\sum_{i=1}^{n}\alpha_{i}>\sum_{i=1}^{n}\beta_{i}$, or if $\sum_{i=1}^{n}\alpha_{i}=\sum_{i=1}^{n}\beta_{i}$, and in the difference $\alpha-\beta\in Z^{n}$, the rightmost nonzero entry is negative.
+
+For instance, in $k[x,y,z]$, with $x > y > z$, we have
+
+\[
+x ^ {3} y ^ {2} z > _ {lex} x ^ {2} y ^ {6} z ^ {1 2}\tag{2.5}
+\]
+
+since when we compute the difference of the exponent vectors:
+
+\[
+(3, 2, 1) - (2, 6, 1 2) = (1, - 4, - 1 1),
+\]
+
+the leftmost nonzero entry is positive. Similarly,
+
+\[
+x ^ {3} y ^ {6} > _ {lex} x ^ {3} y ^ {4} z
+\]
+
+since in $(3,6,0)-(3,4,1)=(0,2,-1)$, the leftmost nonzero entry is positive. Comparing the lex and grevlex orders shows that the results can be quite different. For instance, it is true that
+
+\[
+x ^ {2} y ^ {6} z ^ {1 2} > _ {grevlex} x ^ {3} y ^ {2} z.
+\]
+
+Compare this with (2.5), which contains the same monomials. Indeed, lex and grevlex are different orderings even on the monomials of the same total degree in three or more variables, as we can see by considering pairs of monomials such as $x^{2}y^{2}z^{2}$ and $xy^{4}z$. Since $(2,2,2)-(1,4,1)=(1,-2,1)$,
+
+\[
+x ^ {2} y ^ {2} z ^ {2} > _ {lex} x y ^ {4} z.
+\]
+
+On the other hand by Definition (2.4),
+
+\[
+x y ^ {4} z > _ {grevlex} x ^ {2} y ^ {2} z ^ {2}.
+\]
+\par
+% Source PDF p. 19
+
+\begin{exercise}
+\textbf{Exercise 4.} Show that $>_{lex}, >_{grlex}$, and $>_{grevlex}$ are monomial orders in $k[x_1, \ldots, x_n]$ according to Definition (2.1).
+\end{exercise}
+\par
+% Source PDF p. 19
+
+\begin{exercise}
+\textbf{Exercise 5.} Show that the monomials of a fixed total degree d in two variables x > y are ordered in the same sequence by $>_{lex}$ and $>_{grevlex}$. Are these orderings the same on all of k[x, y] though? Why or why not?
+
+% Source PDF p. 20
+
+\end{exercise}
+For future reference, we next discuss a general method for specifying monomial orders on $k[x_{1},\ldots,x_{n}]$. We start from any $m\times n$ real matrix M and write the rows of M as $w_{1},\ldots,w_{m}$. Then we can compare monomials $x^{\alpha}$ and $x^{\beta}$ by first comparing their $w_{1}$-weights $\alpha\cdot w_{1}$ and $\alpha\cdot w_{1}$. If $\alpha\cdot w_{1}>\beta\cdot w_{1}$ or $\beta\cdot w_{1}>\alpha\cdot w_{1}$, then we order the monomials accordingly. If $\alpha\cdot w_{1}=\beta\cdot w_{1}$, then we continue to the later rows, breaking ties successively with the $w_{2}$-weights, the $w_{3}$-weights, and so on through the $w_{m}$-weights. This process defines an order relation $>_{M}$. In symbols: $x^{\alpha}>_{M}x^{\beta}$ if there is an $\ell\leq m$ such that $\alpha\cdot w_{i}=\beta\cdot w_{i}$ for $i=1,\ldots,\ell-1$, but $\alpha\cdot w_{\ell}>\beta\cdot w_{\ell}$.
+
+To obtain a total order by this construction, it must be true that $\ker(M)\cap\mathbb{Z}^{n}=\{0\}$. If the entries of M are rational numbers, then this property implies that $m\geq n$, and M has full rank n. The same construction also works for M with irrational entries, but there is a small subtlety concerning what notion of rank is appropriate in that case. See Exercise 9 below. To guarantee the well-ordering property of monomial orders, it is sufficient (although not necessary) to require that M have all entries nonnegative.
+\par
+% Source PDF p. 20
+
+\begin{exercise}
+\textbf{Exercise 6.} All the monomial orders we have seen can be specified as $>_{M}$ orders for appropriate matrices $M$.
+
+a. Show that the lex order with x > y > z is defined by the identity matrix
+
+\[
+M = \left( \begin{array}{c c c} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{array} \right),
+\]
+
+and similarly in $k[x_1, \ldots, x_n]$ for all $n \geq 1$.
+
+b. Show that the grevlex order with $x > y > z$ is defined by either the matrix
+
+\[
+M = \left( \begin{array}{c c c} 1 & 1 & 1 \\ 1 & 1 & 0 \\ 1 & 0 & 0 \end{array} \right)
+\]
+
+or the matrix
+
+\[
+M ^ {\prime} = \left( \begin{array}{c c c} 1 & 1 & 1 \\ 0 & 0 & - 1 \\ 0 & - 1 & 0 \end{array} \right)
+\]
+
+and similarly in $k[x_{1},\ldots,x_{n}]$ for all $n \geq 1$. This example shows that matrices with negative entries can also define monomial orders.
+
+c. The grlex order compares monomials first by total degree (weight vector $\mathbf{w}_1 = (1,1,1)$), then breaks ties by the lex order. This, together with part a, shows $>_{grlex} \Rightarrow_{M}$ for the matrix
+
+% Source PDF p. 21
+
+\[
+M = \left( \begin{array}{c c c} 1 & 1 & 1 \\ 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{array} \right).
+\]
+
+Show that we could also use
+
+\[
+M ^ {\prime} = \left( \begin{array}{c c c} 1 & 1 & 1 \\ 1 & 0 & 0 \\ 0 & 1 & 0 \end{array} \right).
+\]
+
+That is, show that the last row in $M$ is actually superfluous. (Hint: Making comparisons, when would we ever need to use the last row?)
+
+d. One very common way to define a monomial order is to compare weights with respect to one vector first, then break ties with another standard order such as $grevlex$. We denote such an order by $>_{\mathbf{w}, grevlex}$. These weight orders are studied, for instance, in [CLO], Chapter 2, §4, Exercise 12. Suppose $\mathbf{w} = (2, 4, 7)$ and ties are broken by $grevlex$ with $x > y > z$. To define this order, it is most natural to use
+
+\[
+M = \left( \begin{array}{c c c} 2 & 4 & 7 \\ 1 & 1 & 1 \\ 1 & 1 & 0 \\ 1 & 0 & 0 \end{array} \right).
+\]
+
+However, some computer algebra systems (e.g., Maple V, Release 5 and later versions with the Groebner package) require square weight matrices. Consider the two matrices obtained from M by deleting a row:
+
+\[
+M ^ {\prime} = \left( \begin{array}{c c c} 2 & 4 & 7 \\ 1 & 1 & 1 \\ 1 & 1 & 0 \end{array} \right) \qquad M ^ {\prime \prime} = \left( \begin{array}{c c c} 2 & 4 & 7 \\ 1 & 1 & 1 \\ 1 & 0 & 0 \end{array} \right).
+\]
+
+Both have rank 3 so the condition $\ker(M) \cap \mathbb{Z}^3 = \{0\}$ is satisfied. Which matrix defines the $>\mathbf{w}, grevlex$ order?
+
+e. Let m > n. Given an $m \times n$ matrix M defining a monomial order $>_{M}$, describe a general method for picking an $n \times n$ submatrix $M'$ of M to define the same order.
+
+In Exercise 8 below, you will prove that $>_{M}$ defines a monomial order for any suitable matrix $M$. In fact, by a result of Robbiano (see [Rob]), the $>_{M}$ construction gives all monomial orders on $k[x_1, \ldots, x_n]$.
+
+\end{exercise}
+We will use monomial orders in the following way. The natural generalization of the leading term (term of highest degree) in a polynomial in $k[x]$ is defined as follows. Picking any particular monomial order $>$ on $k[x_1, \ldots, x_n]$, we consider the terms in $f = \sum_{\alpha} c_{\alpha} x^{\alpha}$. Then the leading term of f (with respect to >) is the product $c_{\alpha}x^{\alpha}$ where $x^{\alpha}$ is the largest monomial appearing in f in the ordering >. We will use the notation $\mathrm{LT}_{>}(\symbfit{f})$ for the leading term, or just $\mathrm{LT}(\symbfit{f})$ if there is no chance of confusion about which monomial order is being used. Furthermore, if $\mathrm{LT}(\symbfit{f}) = cx^{\alpha}$, then $\mathrm{LC}(\symbfit{f}) = c$ is the leading coefficient of f and $\mathrm{LM}(\symbfit{f}) = x^{\alpha}$ is the leading monomial. Note that $\mathrm{LT}(0)$, $\mathrm{LC}(0)$, and $\mathrm{LM}(0)$ are undefined.
+
+% Source PDF p. 22
+
+For example, consider $f = 3x^{3}y^{2} + x^{2}yz^{3}$ in $\mathbb{Q}[x,y,z]$ (with variables ordered $x > y > z$ as usual). We have
+
+\[
+\mathrm{LT} _ {> lex} (f) = 3 x ^ {3} y ^ {2}
+\]
+
+since $x^{3}y^{2} > _{lex} x^{2}yz^{3}$. On the other hand
+
+\[
+\mathrm{LT} _ {> grevlex} (f) = x ^ {2} y z ^ {3}
+\]
+
+since the total degree of the second term is 6 and the total degree of the first is 5.
+
+Monomial orders are used in a generalized division algorithm.
+
+\noindent\textbullet (Division Algorithm in $k[x_1, \ldots, x_n]$) Fix any monomial order $>$ in $k[x_1, \ldots, x_n]$, and let $F = (f_1, \ldots, f_s)$ be an ordered $s$-tuple of polynomials in $k[x_1, \ldots, x_n]$. Then every $f \in k[x_1, \ldots, x_n]$ can be written as
+
+\[
+f = a _ {1} f _ {1} + \dots + a _ {s} f _ {s} + r,\tag{2.6}
+\]
+
+where $a_{i}, r \in k[x_{1}, \ldots, x_{n}]$, for each i, $a_{i}f_{i} = 0$ or $\mathrm{LT}_{>} (f) \geq \mathrm{LT}_{>} (a_{i}f_{i})$, and either r = 0, or r is a linear combination of monomials, none of which is divisible by any of $\mathrm{LT}_{>} (f_{1}), \ldots, \mathrm{LT}_{>} (f_{s})$. We will call r a remainder of f on division by F.
+
+In the particular algorithmic form of the division process given in [CLO], Chapter 2, §3, and [AL], Chapter 1, §5, the intermediate dividend is reduced at each step using the divisor $f_{i}$ with the smallest possible $i$ such that $\mathrm{LT}(f_i)$ divides the leading term of the intermediate dividend. A characterization of the expression (2.6) that is produced by this version of division can be found in Exercise 11 of Chapter 2, §3 of [CLO]. More general forms of division or polynomial reduction procedures are considered in [AL] and [BW], Chapter 5, §1.
+
+You should note two differences between this statement and the division algorithm in $k[x]$. First, we are allowing the possibility of dividing $f$ by an $s$-tuple of polynomials with $s > 1$. The reason for this is that we will usually want to think of the divisors $f_i$ as generators for some particular ideal $I$, and ideals in $k[x_1, \ldots, x_n]$ for $n \geq 2$ might not be generated by any single polynomial. Second, although any algorithmic version of division, such as the one presented in Chapter 2 of [CLO], produces one particular expression of the form (2.6) for each ordered $s$-tuple $F$ and each $f$, there are always different expressions of this form for a given $f$ as well. Reordering
+
+% Source PDF p. 23
+
+F or changing the monomial order can produce different $a_{i}$ and r in some cases. See Exercise 7 below for some examples.
+
+We will sometimes use the notation
+
+\[
+r = \overline {{f}} ^ {F}
+\]
+
+for a remainder on division by $F$.
+
+Most computer algebra systems that have Gröbner basis packages provide implementations of some form of the division algorithm. However, in most cases the output of the division command is just the remainder $\overline{f}^{F}$, the quotients $a_{i}$ are not saved or displayed, and an algorithm different from the one described in [CLO], Chapter 2, §3 may be used. For instance, the Maple Groebner package contains a function normalf which computes a remainder on division of a polynomial by any collection of polynomials. To use it, one must start by loading the Groebner package (just once in a session) with
+
+\[
+\text { with } (\text { Groebner });
+\]
+
+The format for the normalf command is
+
+\[
+\text { normalf } (f, F, \text {   torder });
+\]
+
+where f is the dividend polynomial, F is the ordered list of divisors (in square brackets, separated by commas), and torder specifies the monomial order. For instance, to use the $>_{lex}$ order, enter plex, then in parentheses, separated by commas, list the variables in descending order. Similarly, to use the $>_{grevlex}$ order, enter tdeg, then in parentheses, separated by commas, list the variables in descending order. Let us consider dividing $f_{1}=x^{2}y^{2}-x$ and $f_{2}=xy^{3}+y$ into $f=x^{3}y^{2}+2xy^{4}$ using the lex order on Q[x,y] with x>y. The Maple commands
+
+\[
+\begin{array}{l} \text {f} := \mathrm{x} ^ {\wedge} 3 * \mathrm{y} ^ {\wedge} 2 + 2 * \mathrm{x} * \mathrm{y} ^ {\wedge} 4; \\ \text {F} := [ \mathrm{x} ^ {\wedge} 2 * \mathrm{y} ^ {\wedge} 2 - \mathrm{x}, \mathrm{x} * \mathrm{y} ^ {\wedge} 3 + \mathrm{y} ]; \\ \text {normalf(f,F,plex(x,y));} \end{array}\tag{2.7}
+\]
+
+will produce as output
+
+\[
+x ^ {2} - 2 y ^ {2}.\tag{2.8}
+\]
+
+Thus the remainder is $\overline{f}^{F}=x^{2}-2y^{2}$. The normalf procedure uses the algorithmic form of division presented, for instance, in [CLO], Chapter 2, §3.
+
+The Groebner package contains several additional ways to specify monomial orders, including one to construct $>_{M}$ for a square matrix M with positive integer entries. Hence it can be used to work with general monomial orders on $k[x_{1},\ldots,x_{n}]$. We will present a number of examples in later chapters.
+\par
+

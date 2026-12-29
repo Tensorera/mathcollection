@@ -1,0 +1,26 @@
+\subsubsection*{2.5.2 Relative and Absolute Bases}
+
+Consider now the problem of the absolute integral basis of $Z_{L}$. As in the proof of Theorem 2.5.1, from an integral pseudo-basis $(\omega_{j},\mathfrak{a}_{j})$ and Z-bases $(\alpha_{i,j})$ of $a_{j}$, we immediately obtain an integral basis $\alpha_{i,j}\omega_{j}$ for $Z_{L}$. Although in general it is not in HNF, it is usually not a good idea to put it in HNF (although using an HNF reduction algorithm, this is trivially done if desired) since an HNF is usually very badly skewed. For example, in applications such as the polynomial reduction algorithm Polred, we want an LLL-reduced basis for the $T_{2}$-norm (see Algorithm 2.4.12).
+
+Usually the $\omega_{j}$ will be given on the relative power basis $1, \theta_{2}, \ldots, \theta_{2}^{n-1}$, and the $\alpha_{i,j}$ will be given on an absolute power basis $1, \theta_{1}, \ldots, \theta_{1}^{m-1}$ of $K/\mathbb{Q}$ (or as an HNF on an absolute integral basis of $Z_{K}$ whose columns are easy to transform into polynomials in $\theta_{1}$ ). To perform operations such as the element product $\alpha_{i,j}\omega_{j}$, we must express $\theta_{1}$ as a polynomial in $\theta$ as explained above (or express both $\theta_{1}$ and $\theta_{2}$ as polynomials in $\theta$ if we have not changed the relative defining polynomial so that $\theta = \theta_{2}$ ).
+
+The same method applies to ideals, except that one must be careful that the pseudo-matrix representation of the pseudo-basis $(\beta_{j},\mathfrak{b}_{j})$ of an ideal is usually given on the K-basis $\omega_{i}$ and not on the power basis $\theta^{i-1}$, so we must first convert the generating elements of the ideal into polynomials in $\theta$ before performing the conversion. Once the absolute Z-basis of the ideal is obtained, expressed as a matrix on powers on $\theta$, by using linear algebra we can transform this matrix so as to get the matrix on the absolute integral basis. At this point it is very important to know which absolute integral basis is chosen, either the absolute HNF basis or the basis we obtained above from the relative HNF basis, which is less skewed. The choice is not very important, but evidently it must be consistent.
+
+% Source PDF p. 131
+
+Conversely, if only an absolute integral basis $(\eta_{j})_{1\leq j\leq mn}$ of $Z_{L}$ is known, then I do not see any really better method to find a pseudo-basis of $Z_{L}$ than to apply Algorithm 1.6.2 to the pseudo-generating set $(\eta_{j},\mathbb{Z}_{K})$. For an ideal I of $Z_{L}$, we can do as for $Z_{L}$, but assuming that a pseudo-basis $(\omega_{j},\mathfrak{a}_{j})$ of $Z_{L}$ is known, we can do much better as follows. From some absolute Z-basis of I, compute an absolute two-element representation $(\alpha,\beta)$ using Algorithm 1.3.15 (in the absolute case). If we set $\beta_{j}=\alpha\omega_{j}$ and $b_{j}=a_{j}$ for $1\leq j\leq n$, $\beta_{j+n}=\beta\omega_{j}$ and $b_{j+n}=a_{j}$ for $1\leq j\leq n$, we obtain a 2n-element pseudo-generating set of I, to which we apply Algorithm 1.6.2. This is, of course, much less costly than applying it to an mn-element pseudo-generating set.
+
+Considering its importance, we isolate from the above discussion an algorithm to compute the relative norm of an ideal when one knows only an absolute basis of the ideal and a relative pseudo-basis of $Z_{L}$ (if one knows a relative pseudo-basis of the ideal, the answer is given by Proposition 2.3.1).
+
+\noindent\textbf{Algorithm 2.5.2} (Relative Norm of an Ideal). Given an absolute basis of an ideal $I$ of $L$ and a pseudo-basis $(\omega_j, \mathfrak{a}_j)$ of $\mathbb{Z}_L$, this algorithm computes the relative norm $\mathcal{N}_{L / K}(I)$.
+
+1. [Compute two-element representation] Using Algorithm 1.3.15 for the number field L, compute an absolute two-element representation $(\alpha, \beta)$ of the ideal I.
+
+2. [Compute pseudo-generating set] Set $\beta_{j} \leftarrow \alpha \omega_{j}$ and $\mathfrak{b}_{j} \leftarrow \mathfrak{a}_{j}$ for $1 \leq j \leq n$, $\beta_{j+n} \leftarrow \beta \omega_{j}$ and $\mathfrak{b}_{j+n} \leftarrow \mathfrak{a}_{j}$ for $1 \leq j \leq n$.
+
+3. [Apply Hermite] By applying Algorithm 1.6.2 to the $2n$-element pseudogenerating set $(\beta_j, \mathfrak{b}_j)_{1 \leq j \leq 2n}$, compute a pseudo-basis $(\gamma_j, \mathfrak{c}_j)_{1 \leq j \leq n}$ of the ideal $I$ (and output this pseudo-basis if desired).
+
+4. [Terminate] Output $\mathcal{N}_{L / K}(I)\gets \prod_{1\leq j\leq n}\mathfrak{c}_j\mathfrak{a}_j^{-1}$ and terminate the algorithm.
+\par
+% Source PDF p. 131
+

@@ -1,0 +1,271 @@
+\section*{7.3 The Jacobi Method}\addcontentsline{toc}{section}{7.3 The Jacobi Method}
+% Source PDF p. 138
+
+The method described in this section was discovered by Jacobi in 1846 and can be used to iteratively compute all the eigenvalues and eigenvectors of real symmetric matrices.
+\par
+% Source PDF p. 139
+
+\noindent\textbf{Lemma 7.8} The Frobenius norm
+\[
+\| A \|_{F} := \left(\sum_{j, k = 1}^{n} | a_{j k} |^{2}\right)^{1 / 2}
+\]
+of an $n \times n$ matrix $A = (a_{jk})$ is invariant with respect to unitary transformations.
+
+\noindent\emph{Proof.} The trace
+\[
+\operatorname{tr} A := \sum_{j = 1}^{n} a_{j j}
+\]
+of a matrix A is commutative; i.e., tr AB = tr BA. This follows from
+\[
+\sum_{j = 1}^{n} (A B)_{j j} = \sum_{j = 1}^{n} \sum_{k = 1}^{n} a_{j k} b_{k j} = \sum_{k = 1}^{n} \sum_{j = 1}^{n} b_{k j} a_{j k} = \sum_{k = 1}^{n} (B A)_{k k}.
+\]
+In particular, we have that
+\[
+\operatorname{tr} A A^{*} = \sum_{j = 1}^{n} \sum_{k = 1}^{n} a_{j k} a_{k j}^{*} = \sum_{j = 1}^{n} \sum_{k = 1}^{n} | a_{j k} |^{2}.
+\]
+Therefore, for each unitary matrix $Q$ it follows that
+\[
+\| Q^{*} A Q \|_{F}^{2} = \operatorname{tr} (Q^{*} A Q Q^{*} A^{*} Q) = \operatorname{tr} (Q^{*} A A^{*} Q) = \operatorname{tr} (A A^{*} Q Q^{*}) = \| A \|_{F}^{2},
+\]
+and the lemma is proven.
+\par
+% Source PDF p. 139
+
+\noindent\textbf{Corollary 7.9} The eigenvalues of an $n \times n$ matrix $A$ (counted repeatedly according to their algebraic multiplicity) satisfy Schur's inequality
+\[
+\sum_{j = 1}^{n} | \lambda_{j} |^{2} \leq \| A \|_{F}^{2}.
+\]
+Equality holds if and only if the matrix $A$ is normal, i.e., if $AA^{*} = A^{*}A$.
+
+\noindent\emph{Proof.} By Theorem 3.27 there exists a unitary matrix Q such that $R := Q^{*}AQ$ is an upper triangular matrix. Hence
+\[
+\| A \|_{F}^{2} = \| R \|_{F}^{2} = \sum_{j = 1}^{n} | \lambda_{j} |^{2} + \sum_{j = 1}^{n} \sum_{k = j + 1}^{n} | r_{j k} |^{2},\tag{7.3}
+\]
+since the diagonal elements of $R = (r_{jk})$ coincide with the eigenvalues of the similar matrices R and A. Now Schur's inequality follows immediately from (7.3).
+
+% Source PDF p. 140
+
+For the discussion of the case of equality, we first note that any unitary transformation of a normal matrix is again normal. This is a consequence of the identity
+\[
+Q^{*} A Q (Q^{*} A Q)^{*} - (Q^{*} A Q)^{*} Q^{*} A Q = Q^{*} (A A^{*} - A^{*} A) Q.
+\]
+If equality holds in Schur's inequality, then (7.3) implies that $R$ is a diagonal matrix. Hence $R$, and therefore $A$, is normal.
+
+Conversely, if $A$ is normal, then the upper triangular matrix $R$ must also be normal. Now, from
+\[
+(R R^{*})_{j j} = \sum_{k = 1}^{n} r_{j k} r_{k j}^{*} = \sum_{k = j}^{n} | r_{j k} |^{2}
+\]
+and
+\[
+(R^{*} R)_{j j} = \sum_{k = 1}^{n} r_{j k}^{*} r_{k j} = \sum_{k = 1}^{j} | r_{k j} |^{2}
+\]
+we conclude that
+\[
+\sum_{k = j}^{n} \left| r_{j k} \right|^{2} = \sum_{k = 1}^{j} \left| r_{k j} \right|^{2}, \quad j = 1, \dots , n.
+\]
+This implies $r_{jk} = 0$ for j < k, i.e., R is a diagonal matrix, and from (7.3) we deduce that equality holds in Schur's inequality if A is normal. $\square$
+
+For any $n \times n$ matrix $A = (a_{jk})$ we introduce the quantity
+\[
+N(A):= \left(\sum_{\substack{j,k = 1\\ j\neq k}}^{n}|a_{jk}|^{2}\right)^{1 / 2}\tag{7.4}
+\]
+as a measure for the deviation of A from a diagonal matrix.
+\par
+% Source PDF p. 140
+
+\noindent\textbf{Lemma 7.10} Normal matrices A satisfy
+\[
+\sum_{j = 1}^{n} \left| \lambda_{j} \right|^{2} = \sum_{j = 1}^{n} \left| a_{j j} \right|^{2} + [ N (A) ]^{2}.
+\]
+\noindent\emph{Proof.} This follows from Corollary 7.9.
+
+The main idea of the Jacobi method for real symmetric matrices is to successively reduce $N(A)$ by elementary plane rotation matrices such that in the limit the matrix becomes diagonal (with the eigenvalues as diagonal entries).
+\par
+% Source PDF p. 141
+
+\noindent\textbf{Lemma 7.11} For each pair $j < k$ and each $\varphi \in \mathbb{R}$ the matrix
+\[
+U = \left( \begin{array}{c c c c c c c} 1 & & & & & \\ & \cdot & & & & \\ & & \cos \varphi & & - \sin \varphi & & \\ & & & \cdot & & \\ & & \sin \varphi & & \cos \varphi & & \\ & & & & & \cdot & \\ & & & & & & 1 \end{array} \right),
+\]
+which coincides with the identity matrix except for $u_{jj} = u_{kk} = \cos \varphi$ and $u_{kj} = -u_{jk} = \sin \varphi$ (and which describes a rotation in the $x_{j}x_{k}$ -plane) is unitary.
+
+\noindent\emph{Proof.} This follows from
+\[
+\left( \begin{array}{c c} \cos \varphi & - \sin \varphi \\ \sin \varphi & \cos \varphi \end{array} \right) \left( \begin{array}{c c} \cos \varphi & \sin \varphi \\ - \sin \varphi & \cos \varphi \end{array} \right) = \left( \begin{array}{c c} 1 & 0 \\ 0 & 1 \end{array} \right)
+\]
+and
+\[
+\left( \begin{array}{c c} \cos \varphi & \sin \varphi \\ - \sin \varphi & \cos \varphi \end{array} \right) \left( \begin{array}{c c} \cos \varphi & - \sin \varphi \\ \sin \varphi & \cos \varphi \end{array} \right) = \left( \begin{array}{c c} 1 & 0 \\ 0 & 1 \end{array} \right).
+\]
+\par
+% Source PDF p. 141
+
+\noindent\textbf{Lemma 7.12} Let A be a real symmetric matrix and let U be the unitary matrix of Lemma 7.11. Then $B = U^{*}AU$ is also real and symmetric and has the entries
+\[
+b_{j j} = a_{j j} \cos^{2} \varphi + a_{j k} \sin 2 \varphi + a_{k k} \sin^{2} \varphi ,
+\]
+\[
+b_{k k} = a_{j j} \sin^{2} \varphi - a_{j k} \sin 2 \varphi + a_{k k} \cos^{2} \varphi ,
+\]
+\[
+b_{j k} = b_{k j} = a_{j k} \cos 2 \varphi + \frac{1}{2} (a_{k k} - a_{j j}) \sin 2 \varphi ,
+\]
+\[
+b_{i j} = b_{j i} = a_{i j} \cos \varphi + a_{i k} \sin \varphi , \quad i \neq j, k,
+\]
+\[
+b_{i k} = b_{k i} = - a_{i j} \sin \varphi + a_{i k} \cos \varphi , \quad i \neq j, k,
+\]
+\[
+b_{i l} = a_{i l}, \quad i, l \neq j, k;
+\]
+i.e., the matrix B differs from A only in the jth and kth rows and columns.
+
+\noindent\emph{Proof.} The matrix B is real, since A and U are real, and it is symmetric, since the unitary transformation of a Hermitian matrix is again Hermitian. Elementary calculations show that
+\[
+\left( \begin{array}{c c} \cos \varphi & \sin \varphi \\ - \sin \varphi & \cos \varphi \end{array} \right) \left( \begin{array}{c c} a_{j j} & a_{j k} \\ a_{k j} & a_{k k} \end{array} \right) \left( \begin{array}{c c} \cos \varphi & - \sin \varphi \\ \sin \varphi & \cos \varphi \end{array} \right) = \left( \begin{array}{c c} b_{j j} & b_{j k} \\ b_{k j} & b_{k k} \end{array} \right)
+\]
+% Source PDF p. 142
+
+with $b_{jj}$, $b_{jk}$, $b_{kj}$, and $b_{kk}$ as stated in the theorem. For $i \neq j, k$ we have that
+\[
+b_{i j} = \sum_{r, s = 1}^{n} u_{i s}^{*} a_{s r} u_{r j} = a_{i j} u_{j j} + a_{i k} u_{k j} = a_{i j} \cos \varphi + a_{i k} \sin \varphi
+\]
+and
+\[
+b_{i k} = \sum_{r, s = 1}^{n} u_{i s}^{*} a_{s r} u_{r k} = a_{i j} u_{j k} + a_{i k} u_{k k} = - a_{i j} \sin \varphi + a_{i k} \cos \varphi .
+\]
+Finally, we have
+\[
+b_{i l} = \sum_{r, s = 1}^{n} u_{i s}^{*} a_{s r} u_{r l} = a_{i l}
+\]
+for $i, l \neq j, k$.
+
+$\square$
+\par
+% Source PDF p. 142
+
+\noindent\textbf{Lemma 7.13} For
+\[
+\tan 2 \varphi = \frac{2 a_{j k}}{a_{j j} - a_{k k}}, \quad a_{j j} \neq a_{k k},
+\]
+\[
+\varphi = \frac{\pi}{4}, \quad a_{j j} = a_{k k},
+\]
+the transformation of Lemma 7.12 annihilates the elements
+\[
+b_{j k} = b_{k j} = 0
+\]
+and reduces the off-diagonal elements according to
+\[
+[ N (B) ]^{2} = [ N (A) ]^{2} - 2 a_{j k}^{2}.
+\]
+\noindent\emph{Proof.} $b_{jk} = b_{kj} = 0$ follows immediately from Lemma 7.12. Applying Lemma 7.8 to the matrices
+\[
+\left( \begin{array}{l l} a_{j j} & a_{j k} \\ a_{k j} & a_{k k} \end{array} \right) \quad \mathrm{and} \quad \left( \begin{array}{l l} b_{j j} & b_{j k} \\ b_{k j} & b_{k k} \end{array} \right)
+\]
+yields
+\[
+a_{j j}^{2} + 2 a_{j k}^{2} + a_{k k}^{2} = b_{j j}^{2} + b_{k k}^{2}.
+\]
+From this, with the aid of Lemmas 7.8 and 7.12 we find that
+\[
+[ N (B) ]^{2} = \| B \|_{F}^{2} - \sum_{i = 1}^{n} b_{i i}^{2} = \| A \|_{F}^{2} - \sum_{i = 1}^{n} b_{i i}^{2}
+\]
+\[
+= [ N (A) ]^{2} + \sum_{i = 1}^{n} (a_{i i}^{2} - b_{i i}^{2}) = [ N (A) ]^{2} - 2 a_{j k}^{2},
+\]
+which completes the proof.
+
+$\square$
+
+% Source PDF p. 143
+
+Note that the quantities required for the computation of the elements of the transformed matrix can be obtained by the trigonometric identities
+\[
+\cos 2 \varphi = \frac{1}{\sqrt{1 + \tan^{2} 2 \varphi}},
+\]
+\[
+\cos \varphi = \sqrt{\frac{1}{2} (1 + \cos 2 \varphi)}, \quad \sin \varphi = \sqrt{\frac{1}{2} (1 - \cos 2 \varphi)}.
+\]
+The sign of the root in the expression for $\sin\varphi$ has to be chosen such that it coincides with the sign of $\tan2\varphi$.
+
+The classical Jacobi method generates a sequence $(A_{\nu})$ of similar matrices by starting with the given matrix $A_{0} := A$ and choosing the unitary transformation at the $\nu$ th step according to Lemma 7.13 such that the non-diagonal element of $A_{\nu-1}$ with largest absolute value is annihilated. It is obvious that the elements annihilated in one step of the Jacobi iteration, in general, do not remain zero during subsequent steps. However, we can establish the following convergence result.
+\par
+% Source PDF p. 143
+
+\noindent\textbf{Theorem 7.14} The classical Jacobi method converges; i.e., the sequence $(A_{\nu})$ converges to a diagonal matrix with the eigenvalues of A as diagonal elements.
+
+\noindent\emph{Proof.} For one step of the Jacobi method, from
+\[
+[N(A)]^{2}\leq (n^{2} - n)\max_{\substack{i,l = 1,\ldots ,n\\ i\neq l}}a_{il}^{2}
+\]
+we obtain that
+\[
+a_{j k}^{2} \geq \frac{[ N (A) ]^{2}}{n (n - 1)}
+\]
+for the nondiagonal element $a_{jk}$ with largest modulus. Hence, from Lemma 7.13 we deduce that
+\[
+[ N (B) ]^{2} = [ N (A) ]^{2} - 2 a_{j k}^{2} \leq q^{2} [ N (A) ]^{2},
+\]
+where
+\[
+q := \left(1 - \frac{2}{n (n - 1)}\right)^{1 / 2}.
+\]
+For the sequence $(A_{\nu})$ this implies that
+\[
+N (A_{\nu}) \leq q^{\nu} N (A_{0})
+\]
+for all $\nu \in \mathbb{N}$, whence $N(A_{\nu}) \to 0$, $\nu \to \infty$, since $q < 1$.
+
+% Source PDF p. 144
+
+Note that for large n the value of q is close to one, indicating a slow convergence of the Jacobi method. Writing $A_{\nu} = (a_{jk,\nu})$ by Corollary 7.6 we have the a posteriori error estimate
+\[
+\left| \lambda_{j} - a_{j j, \nu} \right| \leq N (A_{\nu}), \quad j = 1, \dots , n,
+\]
+after performing $\nu$ steps of the Jacobi method. Further error estimates can be derived from Gerschgorin's Theorem 7.7.
+
+Approximations to the eigenvectors can be obtained by successively multiplying the unitary transformations of each step. We have $A_{\nu} = Q_{\nu}^{*} AQ_{\nu}$, where $Q_{\nu} = U_{1} \cdots U_{\nu}$ is the product of the elementary unitary transformations for each step. From
+\[
+A_{\nu} \approx D = \operatorname{diag} (\lambda_{1}, \dots , \lambda_{n})
+\]
+it follows that $AQ_{\nu} \approx Q_{\nu}D$. Hence the columns $Q_{\nu} = (u_{1}, \ldots, u_{n})$ of $Q_{\nu}$ satisfy $Au_{j} \approx \lambda_{j}u_{j}$ for $j = 1, \ldots, n$; i.e., they provide approximations to the eigenvectors.
+
+In each step, the classical Jacobi method requires the determination of the nondiagonal element with largest modulus. In order to reduce the computational costs, in the cyclic Jacobi method the nondiagonal elements are annihilated in the order
+\[
+(1, 2), \dots , (1, n), (2, 3), \dots , (2, n), (3, 4), \dots , (n - 1, n)
+\]
+independent of their size. Convergence results can also be established for this variant (see [27]).
+
+A further refinement is to choose a constant threshold and to annihilate in each cyclic sweep only those off-diagonal elements that are larger in absolute value than the threshold. Of course, the threshold needs to be lowered after each sweep, i.e., after performing a full cycle. For details we refer to $[48, 65]$.
+\par
+% Source PDF p. 144
+
+\noindent\textbf{Example 7.15} For the matrix
+\[
+A = \left( \begin{array}{r r r} 2 & - 1 & 0 \\ - 1 & 2 & - 1 \\ 0 & - 1 & 2 \end{array} \right)
+\]
+the first six transformed matrices for the classical Jacobi method are given by
+\[
+A_{1} = \left( \begin{array}{c c c} 1. 0000 & 0. 0000 & - 0. 7071 \\ 0. 0000 & 3. 0000 & - 0. 7071 \\ - 0. 7071 & - 0. 7071 & 2. 0000 \end{array} \right),
+\]
+\[
+A_{2} = \left( \begin{array}{c c c} 0. 6340 & - 0. 3251 & 0. 0000 \\ - 0. 3251 & 3. 0000 & - 0. 6280 \\ 0. 0000 & - 0. 6280 & 2. 3660 \end{array} \right),
+\]
+% Source PDF p. 145
+\[
+A_{3} = \left( \begin{array}{c c c} 0. 6340 & - 0. 2768 & - 0. 1704 \\ - 0. 2768 & 3. 3864 & 0. 0000 \\ - 0. 1704 & 0. 0000 & 1. 9796 \end{array} \right),
+\]
+\[
+A_{4} = \left( \begin{array}{c c c} 0. 6064 & 0. 0000 & - 0. 1695 \\ 0. 0000 & 3. 4140 & 0. 0169 \\ - 0. 1695 & 0. 0169 & 1. 9796 \end{array} \right),
+\]
+\[
+A_{5} = \left( \begin{array}{c c c} 0. 5858 & 0. 0020 & 0. 0000 \\ 0. 0020 & 3. 4140 & 0. 0168 \\ 0. 0000 & 0. 0168 & 2. 0002 \end{array} \right),
+\]
+\[
+A_{6} = \left( \begin{array}{c c c} 0. 5858 & 0. 0020 & - 0. 0000 \\ 0. 0020 & 3. 4142 & 0. 0000 \\ - 0. 0000 & 0. 0000 & 2. 0000 \end{array} \right).
+\]
+The exact eigenvalues of $A$ are $\lambda_1 = 2 + \sqrt{2}$, $\lambda_2 = 2$, $\lambda_3 = 2 - \sqrt{2}$.
+\par
+

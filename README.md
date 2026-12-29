@@ -12,6 +12,14 @@ The drafts may contain OCR and typesetting errors. Astra reviews the books local
 | [ConvertedLatex(CN)](ConvertedLatex%28CN%29/) | Reserved for Chinese translations. Work has yet to begin. |
 | [Exercise](Exercise/) | Extraction statistics by volume. The standalone Markdown archive is pending. |
 
+## Find a section
+
+Open a volume’s `chapters/` directory. Filenames follow the book’s headings, down to the smallest titled unit identified in the text. For example, [GTM008, Boolean σ-Algebras](ConvertedLatex%28EN%29/GTM008/chapters/ch03-boolean-sigma-algebras.tex) contains definitions and proofs together. [GTM250, Calderón Reproducing Formula](ConvertedLatex%28EN%29/GTM250/chapters/ch01-s01-ss02-calderon-reproducing-formula.tex) sits under section 1.1.
+
+Use `main.tex` or `chapters/tableofcontents.json` for reading order. File prefixes distinguish chapters (`ch`), sections (`s`), subsections (`ss`), deeper headings (`sss`), exercises (`ex`), front matter, and back matter. The numeric parts also serve as ordering keys for unnumbered headings. Check the printed heading before citing a number.
+
+The [section audit](section-audit.csv) counts files matched to contents or bookmarks, headings found in the typeset body alone, and opening fragments without a separate heading. A match is an automated text comparison. OCR, repeated headings and unnumbered sections still need manual review. See [how to trace a section](AGENTS.md#trace-a-section) before integrating edits from older branches.
+
 ## Build a volume
 
 Install Bash, XeLaTeX, Latin Modern Roman, and Latin Modern Math. A full TeX Live installation is recommended. Make sure fontconfig can find both fonts. Run this command from the repository root.

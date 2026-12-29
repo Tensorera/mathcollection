@@ -1,0 +1,40 @@
+\subsection*{2.3.4 The LLL Algorithms}
+
+I refer to my book [Coh0] for a comprehensive treatment of the LLL algorithm and its variants, and many of its applications. In this short subsection we mention only what the reader needs to know about it.
+
+The basic idea is quite simple: we begin with a Z-basis and compute its associated Gram–Schmidt basis. It is then easy to see that by simple Z-linear transformations we can modify the initial lattice basis so that the
+
+% Source PDF p. 82
+
+Gram–Schmidt coefficients $\mu_{i,j}$ become such that $|\mu_{i,j}| \leqslant 1/2$. We now look at the size condition on the $\|b_{i}^{*}\|^{2}$. If it is not satisfied, we exchange the corresponding vectors of the lattice, backtrack, then start again. We give the algorithm in more detail.
+
+\noindent\textbf{Algorithm 2.3.18} (LLL Algorithm) Given a basis $b_{1}, b_{2}, \ldots, b_{n}$ of a lattice $\Lambda \subset R^{n}$, this algorithm transforms the vectors $b_{j}$ so that when the algorithm terminates, the $b_{j}$ form a $\gamma$ -LLL-reduced basis of $\Lambda$.
+
+1. [Initial Gram–Schmidt] Using the formulas given above, compute the Gram–Schmidt basis of $R^{n}$ associated with the $b_{j}$, and set $k \leftarrow 2$.
+
+2. [Reduce $\mu_{k,k-1}$ ] Set $q \leftarrow \lfloor \mu_{k,k-1} \rfloor$, $\mathbf{b}_k \leftarrow \mathbf{b}_k - q\mathbf{b}_{k-1}$, $\mu_{k,k-1} \leftarrow \mu_{k,k-1} - q$, and for all $i$ such that $1 \leqslant i \leqslant k-2$, set $\mu_{k,i} \leftarrow \mu_{k,i} - q\mu_{k-1,i}$.
+
+3. [Test LLL condition] If $\|b_{k}^{*}+\mu_{k,k-1}b_{k-1}^{*}\|^{2}<(1/\gamma+1/4)\|b_{k-1}^{*}\|^{2}$, exchange $b_{k}$ and $b_{k-1}$ and update the corresponding Gram–Schmidt coefficients $\mu_{i,j}$ and basis vectors $b_{j}^{*}$, set $k\leftarrow\max(2,k-1)$ and go to Step 2. Otherwise, for l=k-2, k-3, $\ldots$, 1, set $q\leftarrow\lfloor\mu_{k,l}\rfloor$, $b_{k}\leftarrow b_{k}-qb_{l}$, $\mu_{k,l}\leftarrow\mu_{k,l}-q$, for all $i\leqslant l-1$ set $\mu_{k,i}\leftarrow\mu_{k,i}-q\mu_{l,i}$, and finally set $k\leftarrow k+1$.
+
+4. [Finished?] If $k \leqslant n$, then go to Step 2. Otherwise, output the LLL-reduced basis $(\mathbf{b}_{j})$ and terminate the algorithm.
+
+We have not given the detailed formulas for updating the Gram–Schmidt basis in Step 3, but the reader can easily work them out (or see [Coh0]).
+
+An easy examination of this algorithm shows that if it terminates, the output is indeed a $\gamma$ -LLL-reduced basis of $\Lambda$. What must be shown is that it does terminate, in a polynomial number of steps. This can easily be done and is left as an exercise for the reader (Exercise 20).
+
+Of course we have simply given the basic LLL algorithm, and many practical improvements are possible. However, one of the most important, due to B. de Weger, is that if the $b_{j}$ have integral coordinates, or more generally if the Gram matrix of the $b_{j}$ is integral, all the computations in the algorithm (which a priori must be done with rational numbers of possibly very large size) can in fact be done entirely in integers of polynomially bounded size; see Exercise 21. We thus have the following theorem:
+\par
+% Source PDF p. 82
+
+\noindent\textbf{Theorem 2.3.19.} There exists a polynomial-time algorithm that, given a basis of a lattice $\Lambda$ outputs an LLL-reduced basis of $\Lambda$. Furthermore, if $\Lambda$ is a sublattice of $Z^{n}$ (or more generally if the Gram matrix of a basis of $\Lambda$ has integral entries) all the computations can be done in integers of polynomially bounded size.
+
+Since we always assume that the reader has a number theory package at his disposal, we mention that in GP the commands are qf111(B) for the general LLL algorithm on a matrix B, and qf111(B,1) for the integral version, which is the one which must be used in the context of Diophantine applications. The output H is the transition matrix from the initial basis to the
+
+% Source PDF p. 83
+
+LLL-reduced one, so that the matrix of the LLL-reduced basis is in fact the matrix product BH.
+
+Remark. We would of course like to choose the constant $\gamma > 4/3$ as close as possible to 4/3 to improve the quality of the basis. There are however two good reasons not to do this. The first is that the analysis done in Exercise 20 shows that the algorithm will become much slower. Second, in applications to Diophantine equations the quality of the basis is not important, as long as it is $\gamma$ -LLL reduced for some reasonable value of $\gamma$. As a compromise, we will choose $\gamma = 2$ and simply talk of LLL-reduced bases instead of 2-LLL-reduced bases. This is the default in the GP function qf111.
+\par
+% Source PDF p. 83
+

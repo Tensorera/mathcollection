@@ -1,0 +1,48 @@
+\section*{2.12 The Quadratic Assignment Problem and Fortet's Linearization}\addcontentsline{toc}{section}{2.12 The Quadratic Assignment Problem and Fortet's Linearization}
+% Source PDF p. 85
+
+In this book we mostly deal with linear integer programs. However, nonlinear integer programs (in which the objective function or some of the constraints defining the feasible region are nonlinear) are important in some applications. The quadratic assignment problem (QAP) is an example of a nonlinear 0,1 program that is simple to state but notoriously difficult to solve. Interestingly, we will show that it can be linearized.
+
+We have to place n facilities in n locations. The data are the amount $f_{k\ell}$ of goods that has to be shipped from facility k to facility $\ell$, for $k=1,\ldots,n$ and $\ell=1,\ldots,n$, and the distance $d_{ij}$ between locations i, j, for $i=1,\ldots,n$ and $j=1,\ldots,n$.
+
+The problem is to assign facilities to locations so as to minimize the total cumulative distance traveled by the goods. For example, in the electronics industry, the quadratic assignment problem is used to model the problem of placing interconnected electronic components onto a microchip or a printed circuit board.
+
+Let $x_{ki}$ be a binary variable that takes the value 1 if facility k is assigned to location i, and 0 otherwise. The quadratic assignment problem can be formulated as follows:
+
+\[
+\begin{array}{l l} \max & \sum_ {i, j} \sum_ {k, \ell} d _ {i j} f _ {k \ell} x _ {k i} x _ {\ell j} \\ & \sum_ {k} x _ {k i} = 1 \qquad \qquad i = 1, \ldots , n \\ & \sum_ {i} x _ {k i} = 1 \qquad \qquad k = 1, \ldots , n \\ & x \in \{0, 1 \} ^ {n \times n}. \end{array}
+\]
+
+The quadratic assignment problem is an example of a 0,1 polynomial program
+
+\[
+\begin{array}{r l} \min z = & f (x) \\ & g _ {i} (x) = 0 \quad i = 1, \ldots , m \\ & x _ {j} \in \{0, 1 \} \quad j = 1, \ldots , n \end{array}\tag{2.22}
+\]
+
+where the functions f and $g_{i}$ ( $i = 1, \ldots, m$ ) are polynomials. Fortet [144] observed that such nonlinear functions can be linearized when the variables only take value 0 or 1.
+\par
+% Source PDF p. 85
+
+\textbf{Proposition 2.7.} Any 0,1 polynomial program (2.22) can be formulated as a pure 0,1 linear program by introducing additional variables.
+
+% Source PDF p. 86
+
+\emph{Proof.} Note that, for any integer exponent $k \geq 1$, the 0,1 variable $x_{j}$ satisfies $x_{j}^{k} = x_{j}$. Therefore we can replace each expression of the from $x_{j}^{k}$ with $x_{j}$, so that no variable appears in f or $g_{i}$ with exponent greater than 1.
+
+The product $x_{i}x_{j}$ of two 0,1 variables can be replaced by a new 0,1 variable $y_{ij}$ related to $x_{i}, x_{j}$ by linear constraints. Indeed, to guarantee that $y_{ij} = x_{i}x_{j}$ when $x_{i}$ and $x_{j}$ are binary variables, it suffices to impose the linear constraints $y_{ij} \leq x_{i}, y_{ij} \leq x_{j}$ and $y_{ij} \geq x_{i} + x_{j} - 1$ in addition to the 0,1 conditions on $x_{i}, x_{j}, y_{ij}$.
+
+As an example, consider $f$ defined by $f(x) = x_1^5 x_2 + 4x_1x_2x_3^2$. Applying Fortet's linearization sequentially, function $f$ is initially replaced by $z = x_1x_2 + 4x_1x_2x_3$ for 0,1 variables $x_j$, $j = 1,2,3$. Subsequently, we introduce 0,1 variables $y_{12}$ in place of $x_1x_2$, and $y_{123}$ in place of $y_{12}x_3$, so that the objective function is replaced by the linear function $z = y_{12} + 4y_{123}$, where we impose
+
+\[
+y _ {1 2} \leq x _ {1}, \quad y _ {1 2} \leq x _ {2}, \quad y _ {1 2} \geq x _ {1} + x _ {2} - 1,
+\]
+
+\[
+y _ {1 2 3} \leq y _ {1 2}, \quad y _ {1 2 3} \leq x _ {3}, \quad y _ {1 2 3} \geq y _ {1 2} + x _ {3} - 1,
+\]
+
+\[
+y _ {1 2}, y _ {1 2 3}, x _ {1}, x _ {2}, x _ {3} \in \{0, 1 \}.
+\]
+\par
+

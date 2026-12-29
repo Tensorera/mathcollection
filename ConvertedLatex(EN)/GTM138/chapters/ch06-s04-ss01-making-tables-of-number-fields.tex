@@ -1,0 +1,60 @@
+\subsection*{6.4.1 Making Tables of Number Fields}
+
+It is important to try to describe the family of all number fields (say of a given degree, Galois group of the Galois closure and signature) up to isomorphism. Unfortunately, this is a hopeless task except for some special classes of fields such as quadratic fields, cyclic cubic fields, cyclotonic fields, etc. We could, however, ask for a list of such fields whose discriminant is in absolute value bounded by a given constant, i.e. ask for tables of number fields. We first explain briefly how this can be done, referring to [Mart] and [Poh1] for complete details.
+
+We need two theorems. The first is an easy result of the geometry of numbers (which we already used in Section 2.6 to show that the LLL algorithm terminates) which we formulate as follows.
+\par
+% Source PDF p. 348
+
+\par\medskip\noindent\textbf{Proposition 6.4.1.} There exists a positive constant $\gamma_{n}$ having the following property. In any lattice $(L,q)$ of $\mathbb{R}^n$, there exists a non-zero vector $x$ such that $q(x)\leq \gamma_nD^{2 / n}$ where $D = \det (L) = \det (Q)^{1 / 2}$ is the determinant of the lattice (here $Q$ is the matrix of $q$ in some $\mathbb{Z}$-basis of $L$, see Section 2.5).
+
+See for example [Knu2] (Section 3.3.4, Exercise 9) for a proof.
+
+The best possible constant $\gamma_{n}$ is called Hermite's constant, and is known only for $n\leq 8$:
+
+\[
+\fitformula{\gamma_ {1} = 1, \gamma_ {2} ^ {2} = \frac {4}{3}, \gamma_ {3} ^ {3} = 2, \gamma_ {4} ^ {4} = 4, \gamma_ {5} ^ {5} = 8, \gamma_ {6} ^ {6} = \frac {6 4}{3}, \gamma_ {7} ^ {7} = 6 4, \gamma_ {8} ^ {8} = 2 5 6.}
+\]
+
+% Source PDF p. 349
+
+For larger values of n, the recursive upper bound
+
+\[
+\fitformula{\gamma_ {n} ^ {n} \leq \gamma_ {n - 1} ^ {(n - 1) n / (n - 2)}}
+\]
+
+gives useful results. The best known bounds are given for $n \leq 24$ in [Con-Slo], Table 1.2 and Formula (47).
+
+The basic theorem, due to Hunter (see [Hun] and Exercise 26), is as follows.
+\par
+% Source PDF p. 349
+
+\par\medskip\noindent\textbf{Theorem 6.4.2} (Hunter). Let $K$ be a number field of degree $n$ over $\mathbb{Q}$. There exists $\theta \in \mathbb{Z}_K \setminus \mathbb{Z}$ having the following property. Call $\theta_i$ the conjugates of $\theta$ in $K$. Then
+
+\[
+\fitformula{\sum_ {i = 1} ^ {n} \left| \theta_ {i} \right| ^ {2} \leq \frac {1}{n} \operatorname{Tr} (\theta) ^ {2} + \gamma_ {n - 1} \left(\frac {| d (K) |}{n}\right) ^ {1 / (n - 1)},}
+\]
+
+where $d(K)$ is the discriminant of $K$ and $\operatorname{Tr}(\theta) = \sum_{i=1}^{n} \theta_i$ is the trace of $\theta$ over $\mathbb{Q}$. In addition, we may assume that $0 \leq \operatorname{Tr}(\theta) \leq n/2$.
+
+This theorem is used as follows. Assume that we want to make a table of number fields of degree n and having a given signature, with discriminant $d(K)$ satisfying $|d(K)| \leq M$ for a given bound M. Then replacing $d(K)$ by M in Hunter's theorem gives an upper bound for the $|\theta_{i}|$ and hence for the coefficients of the characteristic polynomial of $\theta$ in K.
+
+If $K$ is primitive, i.e. if the only subfields of $K$ are $\mathbb{Q}$ and $K$ itself, then since $\theta \notin \mathbb{Z}$ we know that $K = \mathbb{Q}(\theta)$, and thus we obtain a finite (although usually large) collection of polynomials to consider. Most of these polynomials can be discarded because their roots will not satisfy Hunter's inequality. Others can be discarded because they are reducible, or because they do not have the correct signature. Note that a given signature will give several inequalities between the coefficients of acceptable polynomials, and these should be checked before using Sturm's Algorithm 4.1.11 which is somewhat longer. (We are talking of millions if not billions of candidate polynomials here, depending on the degree and, of course, the size of $M$.)
+
+Finally, using Algorithm 6.1.8 compute the discriminant of the number fields corresponding to each of the remaining polynomials. This is the most time-consuming part. After discarding the polynomials which give a field discriminant which is larger than M in absolute value, we have a list of polynomials which define all the number fields that we are interested in. Many polynomials may give the same number field, so this is the next thing to check. Since we have computed an integral basis for each polynomial during the computation of the discriminant of the corresponding number field, we can use the POLRED algorithm (or more precisely Algorithm 4.4.12) to give a pseudo-canonical polynomial for each number field. This will eliminate practically all the coincidences.
+
+When two distinct polynomials give the same field discriminant, we must now check whether or not the corresponding number fields are isomorphic, and this is done by using one of the algorithms given in Section 4.5.4. Note that this will now occur very rarely (since most cases have been dealt with using Algorithm 4.4.12).
+
+% Source PDF p. 350
+
+If the field $K$ is not primitive, we must use a relative version of Hunter's theorem due to Martinet (see [Mart]), and make a separate table of imprimitive fields.
+
+In the rest of this chapter we will give some examples of families of number fields.
+
+The simplest of all number fields (apart from Q itself) are quadratic fields. This case has been studied in detail in Chapter 5, and we have also seen that there exist methods for computing regulators and class groups which do not immediately generalize to higher degree fields. Note also that higher degree fields are not necessarily Galois.
+
+The next simplest case is probably that of cyclic cubic fields, which we now consider.
+\par
+% Source PDF p. 350
+

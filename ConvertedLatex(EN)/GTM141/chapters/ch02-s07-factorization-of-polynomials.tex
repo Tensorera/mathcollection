@@ -1,0 +1,198 @@
+\section*{2.7 Factorization of Polynomials}\addcontentsline{toc}{section}{2.7 Factorization of Polynomials}
+% Source PDF p. 127
+
+In this section, we will discuss the historically earliest method for the complete factorization of polynomials over the integers and rationals which is due to Kronecker. For gcd's and squarefree decompositions, the fast, industrial strength algorithms that are implemented in today's computer algebra systems are refined and more sophisticated versions of the basic algorithms that we have given. The methods employed for fast factorizations, however, are radically different from the classical algorithm. Kronecker's algorithm is still worth looking at because it provides by far the easiest way to see that the problem of effective factorization is solvable at all. We begin with some elementary facts about univariate polynomials. Recall that if R is a ring, $f \in R[X]$, and $a \in R$ with $f(a) = 0$ (cf. Lemma 2.17 (i)), then we call a zero of f in R.
+\par
+% Source PDF p. 127
+
+\noindent\textbf{Proposition 2.95} Let $R$ be a domain, $f \in R[X]$, and $a \in R$. Then $a$ is a zero of $f$ iff $(X - a) | f$ in $R[X]$.
+
+\noindent\textit{Proof} From $f = q(X - a)$ with $q \in R[X]$ we conclude that $f(a) = 0$ by substituting a for X. Conversely, assume that a is a zero of f. By Lemma 2.27, there exist $q, r \in R[X]$ with $f = q(X - a) + r$, and $\deg(r) < \deg(X - a)$ or r = 0. The condition on the degrees says that r is a constant, and substituting a for X in the equation $f = q(X - a) + r$ yields r = 0. $□$
+
+If $0 \neq f \in R[X]$ and $a \in R$ is a zero of $f$, then by the lemma above and an easy degree consideration, there must exist $0 < m \in \mathbb{N}$ with $(X - a)^m | f$ and $(X - a)^{m+1} \nmid f$. This number $m$ is called the multiplicity of the zero $a$ of $f$.
+\par
+% Source PDF p. 127
+
+\noindent\textbf{Proposition 2.96} Let $R$ be a domain and $0 \neq f \in R[X]$, and suppose that $a_1, \ldots, a_k \in R$ are the pairwise different zeroes of $f$. Then there exist $m_{1},\ldots ,m_{k}\in \mathbb{N}^{+}$ and a polynomial $g\in R$ such that $g(a)\neq 0$ for all $a\in R$
+
+% Source PDF p. 128
+
+\[
+\fitformula{f = g \cdot \prod_ {i = 1} ^ {k} (X - a _ {i}) ^ {m _ {i}},}
+\]
+
+and $m_{1}, \ldots, m_{k}$ are the respective multiplicities of $a_{1}, \ldots, a_{k}$. If R is computable and the zeroes of f in R are known, then the multiplicities and the polynomial g can be computed from f.
+
+\noindent\textit{Proof} We proceed by induction on $m = \deg(f)$. If m = 0, then f has no zeroes in R and we may take g = f. Now let m > 0. If f does not have any zeroes in R, then we may again take g = f. If $a_{1} \in R$ is a zero of f, then by the previous lemma, we can write $f = (X - a_{1})q$ with $q \in R[X]$. The induction hypothesis applied to q yields a representation of the desired form. Now let $1 \leq j \leq k$. To see that $m_{j}$ is the multiplicity of $a_{j}$, assume for a contradiction that $(X - a_{j})^{m_{j} + 1} |f$. Then
+
+\[
+\fitformula{(X - a _ {i}) \mid g \cdot \prod_ {\substack {i = 1 \\ i \neq j}} ^ {k} (X - a _ {i}) ^ {m _ {i}},}
+\]
+
+but $a_{j}$ is not a zero of the polynomial on the right-hand side, a contradiction. The statement on computability is obvious from the fact that we can effectively divide in $R[X]$.
+
+It is immediate from the proposition above that the sum s of the multiplicities of the zeroes of a polynomial $0 \neq f \in R[X]$ satisfies $s \leq \deg(f)$. Since every zero has multiplicity at least 1, there can be at most $\deg(f)$ many of them.
+\par
+% Source PDF p. 128
+
+\noindent\textbf{Corollary 2.97} Let $R$ be a domain, $0 \neq f \in R[X]$ with $\deg(f) = m$. Then $f$ has at most $m$ different zeroes in $R$.
+
+The next proposition is a result that is often used in numerical mathematics. The proof given here is also known as the Lagrange interpolation method.
+\par
+% Source PDF p. 128
+
+\noindent\textbf{Proposition 2.98} Let K be a field, $a_{0}, \ldots, a_{m} \in K$ pairwise different and $b_{0}, \ldots, b_{m} \in K$. Then there is a unique polynomial $f \in K[X]$ with $\deg(f) \leq m$ and $f(a_{i}) = b_{i}$ for $0 \leq i \leq m$. If K is computable, then f can be computed from the $a_{i}$ and $b_{i}$ ($0 \leq i \leq m$).
+
+\noindent\textit{Proof} We begin by proving uniqueness. Assume that $f, g \in K[X]$ both have the indicated properties. Then $0 = f(a_i) - g(a_i) = (f - g)(a_i)$ for $0 \leq i \leq m$. It follows that f - g = 0 as a polynomial, since otherwise it would be a non-zero polynomial of degree less than or equal to m with more than $m$ different zeroes. To prove the existence of $f$, we define, for $0 \leq i \leq m$,
+
+% Source PDF p. 129
+
+\[
+\fitformula{f_{i} = \prod_{\substack{0\leq k\leq m\\ k\neq i}}(X - a_{k}).}
+\]
+
+Note that $f_{i}(a_{j}) = 0$ and $f_{i}(a_{i}) \neq 0$ whenever $0 \leq i, j \leq m$ with $i \neq j$. Now if we set
+
+\[
+\fitformula{f = \sum_ {i = 0} ^ {m} \frac {b _ {i}}{f _ {i} (a _ {i})} f _ {i},}
+\]
+
+then it is easy to see that f has the desired properties. Moreover, if K is computable, then f as above can obviously be effectively computed. $□$
+
+The following definition describes those rings over which we will be able to factor first univariate—and then, by induction, also multivariate—polynomials.
+\par
+% Source PDF p. 129
+
+\noindent\textbf{Definition 2.99} Let R be a computable ring. We call R a computable unique factorization domain, or computable UFD for short, if it satisfies the following conditions.
+
+(i) R is a UFD, and the unique prime factor decomposition of any non-zero non-unit can be effectively computed.
+
+(ii) $R$ has infinitely many elements, but only finitely many units, and these can be algorithmically determined.
+
+Note that condition (ii) above requires not just that we can decide whether a given ring element is a unit; we must be able to actually list the finite set of units.
+\par
+% Source PDF p. 129
+
+\noindent\textbf{Theorem 2.100} (KRONECKER FACTORIZATION ALGORITHM) If R is a computable UFD, then so is R[X].
+
+\noindent\textit{Proof} Condition (ii) of the definition of a computable UFD carries over to $R[X]$ because $R \subseteq R[X]$ and the units of the latter are precisely the units of the former. We know from Theorem 2.65 that $R[X]$ is again a UFD. It remains to show that $R[X]$ allows effective factorization.
+
+Let $0 \neq f \in R[X]$. Since we know what the units of $R$ are, we can decide whether or not $f$ is a unit of $R[X]$. If it is not, we proceed as follows. Since $R$ allows the effective computation of unique prime factor decompositions, it allows effective gcd computations. So we can factor $f$ into content and primitive part, and by assumption we can factor the content in $R$. Since the irreducible factors in $R$ of the content obviously remain irreducible in $R[X]$, it now suffices to find the (non-constant) irreducible factors of a non-constant primitive polynomial $f$. Let $0 < m = \deg(f)$. If $f$ has a proper factor at all, then it must, by the degree formula for products, have one whose degree is less than or equal to $m/2$. We let $s$ be the greatest integer that is less than or equal to m/2. Regarding f as a polynomial in $Q_{R}$, we see that f can have at most m different zeroes in $Q_{R}$, and hence a fortiori in R. Since R has infinitely many elements, we can thus, by trial and error, find pairwise different $a_{0}, \ldots, a_{s} \in R$ with $f(a_{i}) \neq 0$ for $0 \leq i \leq s$. Since R is a UFD with only finitely many units, each $0 \neq a \in R$ has only finitely many divisors in R, and we can effectively find them by computing a prime factor decomposition of a and then forming all possible products of units and combinations of the prime factors. For $0 \leq i \leq s$, we now set
+
+% Source PDF p. 130
+
+\[
+\fitformula{T _ {i} = \left\{d \in R \mid d \mid f (a _ {i}) \right\}.}
+\]
+
+Since each $T_i$ is finite ($0 \leq i \leq s$), there are only finitely many $(s+1)$-tuples $(b_0, \ldots, b_s)$ of elements of $R$ with $b_i \in T_i$ for $0 \leq i \leq s$, and we can actually list them all. For each of them, we can compute the unique polynomial $g \in Q_R[X]$ with $\deg(g) \leq s$ and $g(a_i) = b_i$ ($0 \leq i \leq s$) by means of the Lagrange interpolation method since $Q_R$ is a computable field. Now if $g \in R[X]$ divides $f$, then it is easy to see, by substituting $a$ for $X$, that $g(a) | f(a)$ for all $a \in R$. In particular, $g(a_i) | f(a_i)$ for $0 \leq i \leq s$, so $g$ must be among the finitely many polynomials computed above. Testing $f$ for a zero remainder upon division by all of these in $Q_R[X]$ (which can be done since $Q_R$ is a computable field), we can thus find out if $f$ has proper factors at all, and if so, we can recursively call the entire procedure on factor and quotient.
+
+A few words on the occurrence of $Q_{R}[X]$ at the end of the above procedure are in order. By the theory, the proper factors of f in R[X] must be among the g computed by the Lagrange method. So we may, if we wish, disregard those that come out to be in $Q_{R}[X] \setminus R[X]$, even if they divide f in $Q_{R}[X]$. If one of the remaining ones divides f in $Q_{R}[X]$ with a quotient not in R[X], we may again disregard it and keep on trying. In both of these cases, however, we know by the Gaussian lemma that it is only a matter of shifting a constant factor between factor and quotient to lift the factorization to R[X]. This is illustrated by the exercise below. Let us first note that the above theorem allows us to factor univariate polynomials with integer coefficients, because Z has infinitely many elements and the two units 1 and -1, and it certainly allows effective unique prime factor decomposition since $m \in Z$ can only have prime factors p with $p \leq |m|$ (in fact, with $p \leq \sqrt{|m|}$).
+\par
+% Source PDF p. 130
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 2.101} Use Kronecker's method to factor
+
+\[
+\fitformula{f = X ^ {5} - 5 X ^ {4} + 1 0 X ^ {3} - 6 X ^ {2} - 6 X + 8}
+\]
+
+over the integers. (Suggestion: Choose $a_0 = -1$, $a_1 = 0$, and $a_2 = 1$. Then $T_0$, $T_1$, and $T_2$ will have 8, 8, and 4 elements, respectively. That leaves you with 256 Lagrange interpolations. First, give a reason why you need not consider combinations of the form $(a, a, a)$. Then try $(1, 2, 1)$, which will miss. Next, do $(4, 2, 1)$. You should find a factor of $f$ in $\mathbb{Q}[X]$. Lift it to $\mathbb{Z}[X]$. Which triple $(a_0, a_1, a_2)$ would have given you that factor directly?)
+
+\end{exercise}
+
+% Source PDF p. 131
+
+An easy induction on $n$ yields the following corollary.
+\par
+% Source PDF p. 131
+
+\noindent\textbf{Corollary 2.102} If $R$ is a computable UFD, then so is $R[X_1, \ldots, X_n]$.
+
+Our results thus far do not apply to polynomials with rational coefficients, since there are infinitely many units in Q. Given any polynomial over Q, we can, since units are irrelevant to the factorization problem, multiply it by the product (or, more cleverly, the least common multiple) of the denominators of its coefficients, thus lifting it to a polynomial over Z, and then factor it over Z. In the univariate case, we know by the Gaussian lemma that the result is the desired factorization. In the multivariate case, we need the following “multivariate version of the Gaussian lemma,” which is just a trifle more tedious to prove than one would think.
+\par
+% Source PDF p. 131
+
+\noindent\textbf{Lemma 2.103} Let R be a UFD, and suppose f is an irreducible polynomial in $R[X_{1},\ldots,X_{n}]$. Then f is irreducible in $Q_{R}[X_{1},\ldots,X_{n}]$.
+
+\noindent\textit{Proof} If n = 1, then we are looking at the Gaussian lemma. Now let n > 1. The following two observations will be used in the proof below.
+
+(i) $f$ is primitive as an element of the univariate polynomial ring
+
+\[
+\fitformula{R [ X _ {1}, \dots , X _ {n - 1} ] [ X _ {n} ]}
+\]
+
+since otherwise we would get a proper factorization in $R[X_1, \ldots, X_n]$.
+
+(ii) Since $f$ is irreducible as an element of
+
+\[
+\fitformula{R [ X _ {1}, \dots , X _ {n} ] = R [ X _ {1}, \dots , X _ {n - 1} ] [ X _ {n} ],}
+\]
+
+it remains irreducible as an element of $Q_{R}(X_{1},\ldots ,X_{n - 1})[X_n]$ by the Gaussian lemma.
+
+Now assume for a contradiction that $f = gh$ were a proper factorization of $f$ in $Q_R[X_1, \ldots, X_n]$. Viewing $f, g$, and $h$ as elements of
+
+\[
+\fitformula{Q _ {R} (X _ {1}, \dots , X _ {n - 1}) [ X _ {n} ],}
+\]
+
+we conclude from (ii) above that one of $f$ and $g$ must be a unit in this ring, say
+
+\[
+\fitformula{g \in Q _ {R} (X _ {1}, \dots , X _ {n - 1}).}
+\]
+
+But we also had $g \in Q_R[X_1, \ldots, X_n]$, and so
+
+\[
+\fitformula{g \in Q _ {R} [ X _ {1}, \dots , X _ {n - 1} ].}
+\]
+
+Let $d_{1}, d_{2} \in R$ be the product of all denominators of coefficients in $Q_{R}$ of g and h, respectively. Multiplying by $d_{1}d_{2}$, we can lift the equation f = gh to the univariate polynomial ring $R[X_1, \ldots, X_{n-1}][X_n]$ and then take out the content of $d_2h$ as a univariate polynomial in $X_n$:
+
+% Source PDF p. 132
+
+\[
+\fitformula{d _ {1} d _ {2} f = d _ {1} g \cdot \mathrm{c} (d _ {2} h) \cdot \mathrm{pp} (d _ {2} h).}
+\]
+
+Now $f$ is primitive in the univariate polynomial ring $R[X_1, \ldots, X_{n-1}][X_n]$ by (i) above, and $d_1g$ is a constant in this ring. Hence there must be a unit $u$ of $R[X_1, \ldots, X_{n-1}]$ (and thus of $R$) with
+
+\[
+\fitformula{u d _ {1} d _ {2} = d _ {1} g \cdot \mathbf {c} (d _ {2} h).}
+\]
+
+The left-hand side of this equation is in $R$, and so we must have $d_1g \in R$, from which it follows that $g \in Q_R$, contradicting the fact that $g$ was not a constant in $Q_R[X_1, \ldots, X_n]$.
+
+We can now prove the following second corollary to Theorem 2.100.
+\par
+% Source PDF p. 132
+
+\noindent\textbf{Corollary 2.104} Let R be a computable UFD and $0 \leq i < n$. Then one can effectively compute the prime factor decomposition of any non-zero non-unit of
+
+\[
+\fitformula{Q _ {R} (X _ {1}, \dots , X _ {i}) [ X _ {i + 1}, \dots , X _ {n} ],}
+\]
+
+with the obvious convention that $Q_{R}(X_{1},\ldots,X_{0})=Q_{R}$.
+
+\noindent\textit{Proof} Recall from Exercise 2.61 that $Q_R(X_1, \ldots, X_i) = Q_{R[X_1, \ldots, X_i]}$. Now if
+
+\[
+\fitformula{f \in Q _ {R [ X _ {1}, \dots , X _ {i} ]} [ X _ {i + 1}, \dots , X _ {n} ],}
+\]
+
+then we may multiply f by a unit of that polynomial ring—which is clearly irrelevant to the factorization problem—to obtain an element of $R[X_{1},\ldots,X_{n}]$. Corollary 2.102 tells us that we can perform a factorization in this latter polynomial ring, and the previous lemma, applied to the UFD $R[X_{1},\ldots,X_{i}]$ and the variables $X_{i+1},\ldots,X_{n}$, says that this is the desired factorization in
+
+\[
+\fitformula{Q _ {R [ X _ {1}, \dots , X _ {i} ]} [ X _ {i + 1}, \dots , X _ {n} ]. \quad \square}
+\]
+
+We can now factor all polynomials, univariate and multivariate, over Z and Q. Kronecker's method does not apply to factorization over Z/pZ since the latter is finite. However, since there are only finitely many univariate polynomials of a fixed degree with coefficients in Z/pZ, it is not hard to see that all factorizations over Z/pZ can in principle be done by trial and error. It is precisely the improvement of this crude method of factoring modulo p that modern factorization algorithms focus on.
+\par
+

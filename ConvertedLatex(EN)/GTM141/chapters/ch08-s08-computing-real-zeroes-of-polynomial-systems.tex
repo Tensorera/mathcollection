@@ -1,0 +1,846 @@
+\section*{8.8 Computing Real Zeroes of Polynomial Systems}\addcontentsline{toc}{section}{8.8 Computing Real Zeroes of Polynomial Systems}
+% Source PDF p. 414
+
+In this section, we will exclusively consider polynomials over the field $\mathbb{Q}$ of rational numbers. As usual, we write $\mathbb{Q}[\underline{X}]$ for $\mathbb{Q}[X_1,\ldots ,X_n]$. Perhaps the most important problem to which the theory of Gröbner bases makes a contribution is the computation of the common zeroes in $\mathbb{R}^n$ of a finite set of polynomials $F\subseteq \mathbb{Q}[\underline{X} ]$, i.e., the computation of the real solutions of a system of possibly non-linear equations
+
+\[
+\fitformula{\begin{array}{r c l} f _ {1} (X _ {1}, \ldots , X _ {n}) & = & 0 \\ f _ {2} (X _ {1}, \ldots , X _ {n}) & = & 0 \\ & \vdots \\ f _ {m} (X _ {1}, \ldots , X _ {n}) & = & 0 \end{array}}
+\]
+
+with $f_{i}(X_{1},\ldots ,X_{n})\in \mathbb{Q}[\underline{X}]$ for $1\leq i\leq m$. What we are looking for is of course the set of real zeroes of the ideal $\operatorname {Id}(F)$. If $\dim (\operatorname {Id}(F)) > 0$, then by Proposition 8.27, $\operatorname {Id}(F)$ has infinitely many zeroes in $\mathbb{C}^n$ and thus possibly in $\mathbb{R}^n$. The problem of computing the real zeroes is thus not really a meaningful one unless it is further qualified. One could, for example, specify a rational value for each one in a set of maximally independent variables in such a way that substitution of these values leads to a zero-dimensional ideal. (In view of Lemma 7.50, it is an easy exercise to prove that there are always infinitely many such substitutions.) This takes us to the case which we will be discussing here, namely, the case $\dim (\operatorname {Id}(F)) = 0$. Proposition 8.27 tells us that there can then be at most finitely many real zeroes of $\operatorname {Id}(F)$.
+
+If one is interested in no more than the rational zeroes of $\operatorname{Id}(F)$, then the problem can be solved as follows. First, compute a Gröbner basis G of $\operatorname{Id}(F)$ w.r.t. a lexicographical term order, say the one where
+
+\[
+\fitformula{X _ {1} \ll \dots \ll X _ {n}.}
+\]
+
+% Source PDF p. 415
+
+Then compute the rational zeroes of the univariate polynomial f in $X_{1}$, using the well-known method of clearing denominators and then trying all linear factors pX - q where p and q are divisors of the head coefficient and the constant coefficient, respectively, of f. Substitute each of these into each element g of $G \cap Q[X_{1}, X_{2}]$, and compute the rational zeroes of the resulting univariate polynomials in $X_{2}$. The rational zeroes of $G \cap Q[X_{1}, X_{2}]$ are then precisely the pairs $(q_{1}, q_{2})$, where $q_{1}$ was a zero of f and $q_{2}$ was a common zero of
+
+\[
+\fitformula{\{g (q _ {1}, X _ {2}) \mid g \in G \cap \mathbb {Q} [ X _ {1}, X _ {2} ] \}.}
+\]
+
+It is easy to see that the rational zeroes of $\operatorname{Id}(G)=\operatorname{Id}(F)$ can be found by continuing this process of iterated substitutions in the obvious manner.
+\par
+% Source PDF p. 415
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 8.105} Write an algorithm that computes the set of all rational zeroes of $\operatorname{Id}(F)$ for any given finite subset $F$ of $\mathbb{Q}[\underline{X}]$. Prove correctness and termination.
+
+\end{exercise}
+
+In order to understand the problem of finding the real zeroes of a polynomial ideal over Q, we must first clarify what happens in the univariate case. So let $f \in Q[X]$, and suppose we want to know for which $\alpha \in R$ we have $f(\alpha) = 0$. There is an algorithm which for those f with $\deg(f) \leq 4$ computes all real zeroes of f in terms of radicals depending on the coefficients of f. (This was essentially known in the sixteenth century.) One of the major achievements of modern mathematics is the proof—given by N.H. Abel (1802–1829)—that there cannot exist such an algorithm for any degree greater than or equal to 5. There is, however, a host of numerical methods for the approximation of real zeroes of univariate polynomials. One might therefore consider to simply imitate the procedure for the computation of rational zeroes as described above, working with approximations instead of precise solutions. To see where the catch lies, suppose we have computed an approximation $q \in Q$ of a zero $\alpha \in R$ of a univariate polynomial in $X_{1}$ and are now substituting q into a bivariate polynomial g in $X_{1}$ and $X_{2}$ with the intention of computing approximations of the zeroes of $g(q, X_{2})$. The fact that q was no more than an approximation will of course lead to an error propagation. Much worse, however, the variation of the coefficients of $g(q, X_{2})$ which is caused by the shift from $\alpha$ to q may radically and uncontrollably change the behavior of $g(q, X_{2})$ as far as real zeroes are concerned. It could for example happen that the number of such zeroes changes from many to none, thus rendering any result of the procedure meaningless. (See also the Notes to this chapter on p. 419.)
+
+The aim of this section is to demonstrate that there is a method to determine the real zeroes of a zero-dimensional ideal over $\mathbb{Q}$ to a degree of "certainty" which, in view of Abel's result on unsolvability, cannot be further improved. We will first exhibit an algebraic method of approximating the real zeroes of a univariate polynomial $f$ in the following sense: we will show how one can compute the rational endpoints of pairwise disjoint intervals on the real line such that each interval contains exactly one real zero of f, and every real zero of f lies in one of the intervals. Moreover, the maximal length of these intervals can be prescribed to be arbitrarily small. Such a set of intervals will be called a set of isolating intervals for the real zeroes of f. For a multivariate zero-dimensional ideal I, we must first recall that rather obviously, the set of real zeroes of I is a subset of the set
+
+% Source PDF p. 416
+
+\[
+\fitformula{N = \left\{\left(\alpha_ {1}, \dots \alpha_ {n}\right) \in \mathbb {R} ^ {n} \mid f _ {i} (\alpha_ {i}) = 0 \text {   for   } 1 \leq i \leq n \right\},}
+\]
+
+where $f_{i}$ is a generator of $I \cap Q[X_{i}]$ for $1 \leq i \leq n$. We will first compute sets $R_{1}, \ldots, R_{n}$ of isolating intervals for the real zeroes of $f_{1}, \ldots, f_{n}$, respectively. Then there is an obvious bijection between N and the set
+
+\[
+\fitformula{M = \left\{\left([ q _ {1}, r _ {1} ], \dots , [ q _ {n}, r _ {n} ]\right) \mid [ q _ {i}, r _ {i} ] \in R _ {i} \text {   for   } 1 \leq i \leq n \right\}.}
+\]
+
+We will solve the problem of finding the real zeroes of f by giving an algorithm that selects those n-tuples from M whose corresponding element of N is in fact a zero of I. We mention that due to its practical importance, the problem of solving polynomial systems efficiently is the object of vigorous mathematical research; here, we propose to prove no more than the non-trivial fact that the problem is solvable at all.
+
+We begin by discussing the univariate case, i.e., the computation of the real zeroes of a univariate polynomial over $\mathbb{Q}$ in terms of isolating intervals as described above. The algorithm that achieves this rests upon a classical result known as Sturm's theorem, which we will now discuss. Sturm's theorem will allow us to compute the number of real zeroes of a polynomial in a given interval. We use the notation for intervals that distinguishes open intervals from pairs:
+
+\[
+\fitformula{[ \alpha , \beta ] = \{\gamma \in \mathbb {R} \mid \alpha \leq \gamma \leq \beta \} \quad \text { and } \quad ] \alpha , \beta [ = \{\gamma \in \mathbb {R} \mid \alpha <   \gamma <   \beta \}.}
+\]
+
+We will use several results from calculus, namely, the continuity of polynomials as functions from R to R, the intermediate value theorem, and, later on, the mean value theorem.
+\par
+% Source PDF p. 416
+
+\noindent\textbf{Definition 8.106} Let $f \in \mathbb{R}[X]$ and $\alpha, \beta \in \mathbb{R}$ with $\alpha \leq \beta$. A Sturm sequence for $f$ and $[\alpha, \beta]$ is an $(r + 1)$-tuple $(f_0, \ldots, f_r) \in (\mathbb{R}[X])^{r+1}$ such that the following hold:
+
+S0 $\{\gamma \in \mathbb{R} \mid f(\gamma) = 0\} = \{\gamma \in \mathbb{R} \mid f_0(\gamma) = 0\}$.
+
+S1 $f_{r}(\gamma)\neq 0$ for all $\gamma \in [\alpha ,\beta ]$
+
+S2 $f_0(\alpha) \cdot f_0(\beta) \neq 0$.
+
+S3 If $0 < i < r$ and $\gamma \in [\alpha, \beta]$ with $f_i(\gamma) = 0$, then $f_{i-1}(\gamma) \cdot f_{i+1}(\gamma) < 0$.
+
+S4 Whenever $\gamma \in ]a, b[$ with $f_0(\gamma) = 0$, then there exist $\gamma_1, \gamma_2 \in \mathbb{R}$ with $\gamma_1 < \gamma$ and $\gamma < \gamma_2$ such that $f_0(\delta) \cdot f_1(\delta) < 0$ for all $\delta \in ]\gamma_1, \gamma[$, and $f_0(\delta) \cdot f_1(\delta) > 0$ for all $\delta \in ]\gamma, \gamma_2[$.
+
+% Source PDF p. 417
+
+The first and last element of a Sturm sequence cannot be the zero polynomial by properties S1 and S2. The next lemma states that if an intermediate polynomial is the zero polynomial, then it may be dropped from the sequence.
+\par
+% Source PDF p. 417
+
+\noindent\textbf{Lemma 8.107} Let $f \in \mathbb{R}[X]$ and $\alpha, \beta \in \mathbb{R}$ with $\alpha \leq \beta$, and let $(f_0, \ldots, f_r)$ be a Sturm sequence for $f$ and $[\alpha, \beta]$. Assume further that $0 < i < r$ is an index with $f_i = 0$. Then the sequence
+
+\[
+\fitformula{\left(f _ {0}, \dots , f _ {i - 1}, f _ {i + 1}, \dots , f _ {r}\right)}
+\]
+
+is still a Sturm sequence for $f$ and $[\alpha, \beta]$.
+
+\noindent\textit{Proof} It is clear that conditions S0, S1, and S2 continue to hold for the shorter sequence. From S3 applied to the original sequence, it follows that $f_{i-1}$ and $f_{i+1}$ have no zeroes in $[\alpha,\beta]$. This means that if we test the shortened sequence for compliance with S3, then for $f_{i-1}$ and $f_{i+1}$, its hypothesis will never be satisfied. It now follows easily that S3 continues to hold. Condition S4 is critical only if i=1. But we have already argued that then $f_{0}$ has no zeroes in $[\alpha,\beta]$, and so S4 is rendered moot for the shortened sequence. $□$
+
+It will be shown below how a Sturm sequence can be computed if the coefficients of f are given rational numbers. Let us first show how a Sturm sequence for a polynomial f and an interval $[\alpha,\beta]$ codes the information how many zeroes of f there are in $[\alpha,\beta]$. To this end, we define the number of sign changes, or variations in sign, of an $(r+1)$-tuple $(\alpha_{0},\ldots,\alpha_{r})$ of real numbers as the output of the “algorithm” VARSIGN of Table 8.11 which becomes an actual algorithm when applied to an $(r+1)$-tuple of rational numbers. For real numbers, it amounts to a definition by recursion on r. Loosely speaking, the idea is to drop all zeroes and then to count the sign changes as one passes through the tuple.
+\par
+% Source PDF p. 417
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 8.108} Show that VARSIGN((1,0,0,-1,2,3,0,1,0,0,0,-1)) = 3.
+
+\end{exercise}
+\par
+% Source PDF p. 417
+
+\noindent\textbf{Proposition 8.109} Let $f \in \mathbb{R}[X]$ and $\alpha, \beta \in \mathbb{R}$ with $\alpha \leq \beta$. Assume further that $(f_0, \ldots, f_r)$ is a Sturm sequence for $f$ and $[\alpha, \beta]$. Then the number of distinct zeroes of $f$ in the interval $[\alpha, \beta]$ equals
+
+\[
+\fitformula{\operatorname{VARSIGN} \bigl ((f _ {0} (\alpha), \dots , f _ {r} (\alpha)) \bigr) - \operatorname{VARSIGN} \bigl ((f _ {0} (\beta), \dots , f _ {r} (\beta)) \bigr).}
+\]
+
+\noindent\textit{Proof} For simplicity, we will write
+
+\[
+\fitformula{V _ {\rho} = \operatorname{VARSIGN} \left(\left(f _ {0} (\rho), \dots , f _ {r} (\rho)\right)\right)}
+\]
+
+whenever $\rho\in R$. We first note that if we drop all zero polynomials from the sequence, then the result is still a Sturm sequence for f and $[\alpha,\beta]$ by Lemma 8.107. Furthermore, the numbers of sign changes of the theorem are unaffected by dropping zero entries, and so we may assume w.l.o.g. that
+\par
+
+\section*{TABLE 8.11. "Algorithm" VARSIGN}\addcontentsline{toc}{section}{TABLE 8.11. "Algorithm" VARSIGN}
+% Source PDF p. 418
+
+\begingroup\small\singlespacing\parindent=0pt\relax
+\textbf{Specification:} $v \leftarrow \text{VARSIGN}((\alpha_0, \ldots, \alpha_r))$\par
+Definition and computation of number of variations in sign\par
+\textbf{Given:} $(\alpha_0, \ldots, \alpha_r) \in \mathbb{R}^{r+1}$ with $\alpha_0 \neq 0$\par
+Define and find: the number $v$ of variations in sign of $(\alpha_0, \ldots, \alpha_r)$\par
+\textbf{begin}\par
+$v \leftarrow 0; A \leftarrow \alpha_0; i \leftarrow 1$\par
+\textbf{while} $i \leq r$ do\par
+\textbf{repeat} $B \leftarrow \alpha_i$\par
+$i \leftarrow i + 1$\par
+\textbf{until} $B \neq 0$ or $i > r$\par
+\textbf{if} $A \cdot B < 0$ then $v \leftarrow v + 1$ end\par
+$A \leftarrow B$\par
+\textbf{end}\par
+\textbf{end} VARSIGN\par
+\endgroup
+
+our Sturm sequence contains no zero polynomials. It is clear from S0 that it suffices to discuss the number of zeroes of $f_{0}$. Corollary 2.97 tells us that the set
+
+\[
+\fitformula{N = \left\{\rho \in [ \alpha , \beta ] \mid f _ {i} (\rho) = 0 \text {   for   some   } 0 \leq i \leq r \right\}}
+\]
+
+has finitely many elements. We prove the theorem by induction on $|N|$. If $|N|=0$, then the number of zeroes that we are looking for is 0. But for $0\leq i\leq r$, the two values $f_{i}(\alpha)$ and $f_{i}(\beta)$ are not zero and, by the intermediate value theorem, have the same sign, so that $V_{\alpha}=V_{\beta}$ as desired. Next, let $|N|=1$, say $N=\{\gamma\}$.
+
+Case 1: $f_0(\gamma) \neq 0$, i.e., $f_0$ has no zero in $[\alpha, \beta]$.
+
+Set
+
+\[
+\fitformula{J = \left\{i \in \{0, \dots , r \} \mid f _ {i} (\gamma) = 0 \right\} \subseteq \{1, \dots , r - 1 \}.}
+\]
+
+Now whenever $i \notin J$, then from the intermediate value theorem and the fact that $|N| = 1$, we see that $f_i$ cannot change its sign anywhere on $[\alpha, \beta]$. Moreover, if $i \in J$, then by S3 of the definition of a Sturm sequence, i - 1 and $i + 1$ are not in J, and $f_{i-1}(\gamma)$ and $f_{i+1}(\gamma)$ have opposite signs. But we just saw that $f_{i-1}$ and $f_{i+1}$ cannot change their sign anywhere on $[\alpha, \beta]$, and so their signs at $\alpha$ and $\beta$ are the same as at $\gamma$. We can now describe the difference in passing from
+
+\[
+\fitformula{\left(f _ {0} (\alpha), \dots , f _ {r} (\alpha)\right) \quad \text { to } \quad \left(f _ {0} (\beta), \dots , f _ {r} (\beta)\right)}
+\]
+
+as follows. The only entries that can possibly change their sign, or change from zero to non-zero or vice versa, have indices i with $1 \leq i \leq r - 1$. Each such entry is flanked by two non-zero entries with opposite signs, none of which changes its sign. A simple case distinction, as indicated below, shows that the number of variations in sign has remained the same, so that $V_{\alpha} = V_{\beta}$ as desired.
+
+% Source PDF p. 419
+
+\[
+\fitformula{\begin{array}{c c c c c c c} + + - & \longrightarrow & + - - & & - + + & \longrightarrow & - - + \\ + + - & \longrightarrow & + 0 - & & - + + & \longrightarrow & - 0 + \\ + - - & \longrightarrow & + 0 - & & - - + & \longrightarrow & - 0 + \\ + - - & \longrightarrow & + + - & & - - + & \longrightarrow & - + + \\ + 0 - & \longrightarrow & + + - & & - 0 + & \longrightarrow & - + + \\ + 0 - & \longrightarrow & + - - & & - 0 + & \longrightarrow & - - + \end{array}}
+\]
+
+Case 2: $f_0(\gamma) = 0$.
+
+Here, we first note that S3 implies that $f_{1}(\gamma) \neq 0$, and thus, once again from the intermediate value theorem and the fact that $|N| = 1$, it follows that $f_{1}(\alpha)$ and $f_{1}(\beta)$ have the same sign. Now if we consider the sequences
+
+\[
+\fitformula{\left(f _ {1} (\alpha), \dots , f _ {r} (\alpha)\right) \quad \text { and } \quad \left(f _ {1} (\beta), \dots , f _ {r} (\beta)\right),}
+\]
+
+then we can use property S3 in the exact same way as in Case 1 to argue that these two sequences have the same number of sign changes. So in order to prove the desired result $V_{\alpha} - V_{\beta} = 1$, we must prove that $f_0(\alpha)$ and $f_1(\alpha)$ have opposite signs, while $f_0(\beta)$ and $f_1(\beta)$ have the same sign. To this end, we first note that by S2, we must have $\gamma \in ]\alpha, \beta[$. Condition S4 tells us that in a sufficiently small interval $]\gamma_1, \gamma[$ to the left, $f_0$ and $f_1$ have opposite signs, while in a sufficiently small interval $]\gamma, \gamma_2[$ to the right, they have the same sign. But neither one of the two polynomials has a zero in $[\alpha, \beta] \setminus \{\gamma\}$, and so by the intermediate value theorem, these relationships between the signs continue to hold at $\alpha$ to the left and at $\beta$ to the right, respectively.
+
+Finally, let $|N| > 1$. If $\alpha_{1}, \ldots, \alpha_{|N|}$ are the elements of $N$ in ascending order, then we have
+
+\[
+\fitformula{\alpha \leq \alpha_ {1} <   \dots <   \alpha_ {| N |} \leq \beta ,}
+\]
+
+and we may choose $\gamma \in ]\alpha_1, \alpha_2[$. One easily proves by inspection of the definition that $(f_0, \ldots, f_r)$ is still a Sturm sequence for $f$ and $[\alpha, \gamma]$, and also for $f$ and $[\gamma, \beta]$. The sets
+
+\[
+\fitformula{N _ {1} = \left\{\rho \in [ \alpha , \gamma ] \mid f _ {i} (\rho) = 0 \text {   for   some   } 0 \leq i \leq r \right\}}
+\]
+
+and
+
+\[
+\fitformula{N _ {2} = \left\{\rho \in [ \gamma , \beta ] \mid f _ {i} (\rho) = 0 \text {   for   some   } 0 \leq i \leq r \right\}}
+\]
+
+have 1 and $|N|-1$ elements, respectively. The induction hypothesis tells us that the number of zeroes of f in $[\alpha,\gamma]$ equals $V_{\alpha}-V_{\gamma}$, and the number of zeroes of f in $[\gamma,\beta]$ equals $V_{\gamma}-V_{\beta}$. It follows that the number of zeroes of f in $[\alpha,\beta]$ equals
+
+\[
+\fitformula{(V _ {\alpha} - V _ {\gamma}) + (V _ {\gamma} - V _ {\beta}) = V _ {\alpha} - V _ {\beta}. \quad \square}
+\]
+
+Next, we show that Sturm sequences always exist and how they may be computed.
+\par
+% Source PDF p. 420
+
+\noindent\textbf{Proposition 8.110} Let $0 \neq f \in \mathbb{R}[X]$ with $\deg(f) > 0$. Then there exists an $(r + 1)$-tuple
+
+\[
+\fitformula{\left(f _ {0}, \dots , f _ {r}\right) \in (\mathbb {R} [ X ]) ^ {r + 1}}
+\]
+
+with $f_{0}$ squarefree and $f_{r}=1$ which is a Sturm sequence for f and every interval $[\alpha,\beta]$ with $\alpha,\beta\in R$ satisfying $\alpha\leq\beta$ and $f(\alpha),f(\beta)\neq0$. Moreover, if the coefficients of f are given rational numbers, then this Sturm sequence is in $(\mathbb{Q}[X])^{r+1}$ and can be computed from f.
+
+\noindent\textit{Proof} We give an algorithm STURMSEQ (Table 8.12) for the computation of the Sturm sequence for the rational case; in the general case, one easily infers a mathematical existence proof. The general idea is to perform the same successive long divisions that the Euclidean algorithm uses to find $\gcd(f, f')$, with the exception that remainders are taken with opposite signs. One then divides $\gcd(f, f')$ out of the sequence of remainders thus obtained. Formally, we view the $(r + 1)$-tuple $S = (f_0, \ldots, f_r)$ as a function from $\{0, \ldots, r\}$ to $\mathbb{Q}[X]$; enlarging $S$ by an additional entry $g$ is thus achieved by the assignment $S \leftarrow S \cup \{(r + 1, g)\}$.
+\par
+
+\section*{TABLE 8.12. Algorithm STURMSEQ}\addcontentsline{toc}{section}{TABLE 8.12. Algorithm STURMSEQ}
+% Source PDF p. 420
+
+\begingroup\small\singlespacing\parindent=0pt\relax
+\textbf{Specification:} $S \leftarrow$ STURMSEQ($f$)\par
+Computation of a Sturm sequence\par
+\textbf{Given:} $0 \neq f \in \mathbb{Q}[X]$ with $\deg(f) > 0$\par
+\textbf{Find:} $S = (f_0, \ldots, f_r) \in (\mathbb{Q}[X])^{r+1}$ which is a Sturm sequence for $f$ and $[\alpha, \beta]$ whenever $\alpha, \beta \in \mathbb{R}$ with $\alpha \leq \beta$ and $f(\alpha), f(\beta) \neq 0$\par
+\textbf{begin}\par
+$F \leftarrow f; G \leftarrow f'$\par
+$i \leftarrow 0; T \leftarrow \{(i, F)\}$\par
+\textbf{while} $G \neq 0$ do\par
+(QUOT, REM) $\leftarrow$ DIV($F, G$)\par
+$F \leftarrow G; G \leftarrow -\text{REM}$\par
+$i \leftarrow i + 1; T \leftarrow T \cup \{(i, F)\}$\par
+\textbf{end}\par
+$S \leftarrow \emptyset$\par
+\textbf{while} $T \neq \emptyset$ do\par
+select $(j, h)$ from $T$\par
+$T \leftarrow T \setminus \{(j, h)\}$\par
+$S \leftarrow S \cup \{(j, h/F)\}$\par
+\textbf{end}\par
+\textbf{end} STURMSEQ\par
+\endgroup
+
+We claim that the first while-loop terminates, and that the value of F after the last run is $\gcd(f, f')$. A rigorous proof would, up to a few minus signs, look exactly like the correctness proof of the algorithm EXTEUC of Theorem 2.32. An easier way of understanding the claim is to observe that because of the equations
+
+% Source PDF p. 421
+
+\[
+\fitformula{q g + r = (- q) (- g) + r \quad \text { and } \quad - (q g + r) = (- q) g - r,}
+\]
+
+the first while-loop makes, up to a possible factor of -1, the same assignments to F and G as $\text{EXTEUC}(f, f')$ would make to its variables A and B. Furthermore, we claim that the final value $\gcd(f, f')$ of F divides not only f and $f'$, but every value of F during the first while-loop, thus making the divisions of the second while-loop possible. This is immediate from the fact that the ideal $\text{Id}(F, G)$ is a loop invariant (look up the proof of Theorem 2.32 if you don't see why), and that G = 0 at the end of the loop.
+
+It remains to be shown that the final value of S begins with a squarefree polynomial, ends with 1, and is a Sturm sequence for f and all intervals $[\alpha,\beta]$ as indicated. Let this final value be $(f_{0},\ldots,f_{r})$. For S0, it suffices to note that $f_{0}=f/\gcd(f,f')$, and so the irreducible factors of f and $f_{0}$ in Q[X] are the same by Lemma 2.82. This also shows that $f_{0}$ is squarefree. S1 holds because rather obviously, $f_{r}=1$, and S2 holds by the assumption on $[\alpha,\beta]$. For S3, let 1<i<r. It is easy to see from the assignments of the two while-loops that
+
+\[
+\fitformula{f _ {i - 1} = q f _ {i} - f _ {i + 1}}
+\]
+
+for some $q \in \mathbb{Q}[X]$, and we see that $f_{i}(\gamma) = 0$ implies that $f_{i-1}(\gamma) \cdot f_{i+1}(\gamma) \leq 0$, and that $f_{i-1}(\gamma) = 0$ if and only if $f_{i+1}(\gamma) = 0$. But the latter is easily seen to be impossible: from $f_{i}(\gamma) = 0$ together with $f_{i+1}(\gamma) = 0$ and the equation
+
+\[
+\fitformula{f _ {i} = q f _ {i + 1} - f _ {i + 2},}
+\]
+
+we could conclude that $f_{i+2}(\gamma) = 0$, and, continuing in this way, eventually $f_r(\gamma) = 0$, a contradiction.
+
+Finally, for S4, suppose that $f_0(\gamma) = 0$ for some $\gamma \in ]\alpha, \beta[$. Then we may choose $\gamma_1, \gamma_2 \in \mathbb{R}$ with $\gamma_1 < \gamma < \gamma_2$ close enough to $\gamma$ so that neither $f$ nor $f'$ has a zero in $]\gamma_1, \gamma_2[\setminus \{\gamma\}$. Since
+
+\[
+\fitformula{f f ^ {\prime} = \left(f _ {0} \cdot \operatorname * {g c d} (f, f ^ {\prime})\right) \cdot \left(f _ {1} \cdot \operatorname * {g c d} (f, f ^ {\prime})\right) = f _ {0} f _ {1} \cdot \left(\operatorname * {g c d} (f, f ^ {\prime})\right) ^ {2}}
+\]
+
+and
+
+\[
+\fitformula{\left(\operatorname * {g c d} (f, f ^ {\prime})\right) ^ {2} > 0 \quad \text { on } \quad ] \gamma_ {1}, \gamma_ {2} [ \setminus \{\gamma \},}
+\]
+
+it suffices to prove that $ff' < 0$ on $]\gamma_1, \gamma[$ and $ff' > 0$ on $]\gamma, \gamma_2[$. To see this, we write
+
+\[
+\fitformula{f = (X - \gamma) ^ {e} \cdot h \quad (h \in \mathbb {Q} [ X ], h (\gamma) \neq 0).}
+\]
+
+Here, we must have $e > 0$ because $\gamma$ is a zero of $f$ by S0. We obtain
+
+\[
+\fitformula{2 f f ^ {\prime} = (f ^ {2}) ^ {\prime} = 2 e (X - \gamma) ^ {2 e - 1} \cdot h ^ {2} + 2 (X - \gamma) ^ {2 e} \cdot h h ^ {\prime},}
+\]
+
+% Source PDF p. 422
+
+and so
+
+\[
+\fitformula{\frac {f f ^ {\prime}}{(X - \gamma) ^ {2 e - 1}} = e h ^ {2} + (X - \gamma) \cdot h h ^ {\prime} \quad \text { for } \quad X \neq \gamma .}
+\]
+
+The value of the right-hand side at $\gamma$ is $eh^2 (\gamma) > 0$ because of $h(\gamma)\neq 0$, and so it is positive on all of $[\gamma_1,\gamma_2[$. Looking at the left-hand side, we see that $ff'$ must be negative to the left of $\gamma$ and positive to the right.
+
+It is clear that given a polynomial $f \in Q[X]$, we can now compute STURMSEQ(f) and then, using the same sequence over again, count the zeroes of f in intervals $[a, b]$ with $a, b \in Q$ and $f(a), f(b) \neq 0$ by means of Proposition 8.109.
+
+In order to relate all this to the original version of Sturm's theorem, let us look at what happens if we try to use the sequence T that the first while-loop of STURMSEQ computes, thus refraining from dividing $\gcd(f, f')$ out of the sequence. It is clear that T will not in general be a Sturm sequence for f: as soon as the interval in question contains a common zero of f and $f'$, property S3 will fail. But it is easy to see that Proposition 8.109 continues to hold with T used instead of a Sturm sequence: T is obtained from the actual output S of STURMSEQ by multiplying $\gcd(f, f')$ back into the sequence, and for the evaluated sequences of Proposition 8.109, this amounts to multiplication by a non-zero constant. (Recall that we are assuming that f, and thus $\gcd(f, f')$, vanishes neither at $\alpha$ nor at $\beta$.) Such a multiplication will clearly not affect the number of variations in sign. This proves Sturm's theorem as stated below. It is important to note though that in practice, the number of variations in sign will usually have to be computed at a large number of points; from a computational point of view, one should therefore by all means divide the common factor $\gcd(f, f')$ out of the sequence before embarking on these evaluations.
+\par
+% Source PDF p. 422
+
+\noindent\textbf{Corollary 8.111} (STURM'S THEOREM) Let $0 \neq f \in \mathbb{R}[X]$ with $\deg(f) > 0$, and $\alpha, \beta \in \mathbb{R}$ with $\alpha \leq \beta$ and $f(\alpha)$, $f(\beta) \neq 0$. Define the sequence $(f_0, \ldots, f_r)$ recursively by setting
+
+\[
+\fitformula{\begin{array}{l l} f _ {0} = f, \\ f _ {1} = f ^ {\prime}, & \text { and   for } i \geq 1, \\ f _ {i + 1} = - R, & \text { where } f _ {i - 1} = Q \cdot f _ {i} + R \text { with } Q, R \in \mathbb {Q} [ X ] \text { such   that } \\ & R \neq 0 \text { and } \deg (R) <   \deg (f _ {i}), \end{array}}
+\]
+
+with the understanding that $f_{r}$ is the last non-zero remainder thus obtained. Then the number of distinct real zeroes of f in the interval $[\alpha, \beta]$ is equal to
+
+\[
+\fitformula{\operatorname{VARSIGN} \bigl ((f _ {0} (\alpha), \dots , f _ {r} (\alpha)) \bigr) - \operatorname{VARSIGN} \bigl ((f _ {0} (\beta), \dots , f _ {r} (\beta)) \bigr).}
+\]
+
+We are now going to use Sturm's method to isolate the zeroes of non-zero polynomials over $\mathbb{Q}$.
+\par
+% Source PDF p. 423
+
+\noindent\textbf{Definition 8.112} Let $0 \neq f \in \mathbb{R}$ and $\alpha \in \mathbb{R}$ a zero of $f$. Then an interval $[a, b]$ is called an isolating interval for the zero $\alpha$ of $f$ if $a, b \in \mathbb{Q}, \alpha \in [a, b]$, and $f(\beta) \neq 0$ for all $\beta \in [a, b] \setminus \{\alpha\}$. A set of isolating intervals for the real zeroes of $f$ is a set $R$ of pairwise disjoint intervals such that each element of $R$ is an isolating interval for some real zero of $f$, and $R$ contains an isolating interval for each real zero $\alpha$ of $f$.
+
+Note that as part of the definition of an isolating interval, we have required both endpoints to be rational. The strategy for computing a set of isolating intervals for the real zeroes of a non-zero polynomial over Q is now as follows. We start with an interval which we know will contain all real zeroes of f, if any. Such an interval will be provided by the next lemma. We then subdivide this interval further and further, counting zeroes as we go along, and drop those subintervals that contain no zero of f until every interval that is left contains exactly one zero of f.
+\par
+% Source PDF p. 423
+
+\noindent\textbf{Lemma 8.113} Let $0 \neq f \in \mathbb{R}[X]$, say $f = \sum_{i=0}^{m} a_i X^i$. Suppose $m > 0$ and $a_m > 0$, and set
+
+\[
+\fitformula{M = \max \left\{1, | a _ {0} | / a _ {m} + \dots + | a _ {m - 1} | / a _ {m} \right\}.}
+\]
+
+Then
+
+\[
+\fitformula{\begin{array}{r l} f (\gamma) > 0 & \text { for } \quad \gamma > M, \quad \text { and } \\ (- 1) ^ {m} \cdot f (\gamma) > 0 & \text { for } \quad \gamma <   - M. \end{array}}
+\]
+
+\noindent\textit{Proof} First, let $\gamma > M$. Using the facts that $\gamma > M \geq 1$ and $x \geq -|x|$ for all $x \in \mathbb{R}$, we obtain
+
+\[
+\fitformula{\begin{array}{r c l} f (\gamma) & = & \sum_ {i = 0} ^ {m} a _ {i} \gamma^ {i} \geq a _ {m} \gamma^ {m} - \left| \sum_ {i = 0} ^ {m - 1} a _ {i} \gamma^ {i} \right| \geq a _ {m} \gamma^ {m} - \sum_ {i = 0} ^ {m - 1} | a _ {i} | \cdot \gamma^ {i} \\ & > & a _ {m} M \cdot \gamma^ {m - 1} - \sum_ {i = 0} ^ {m - 1} | a _ {i} | \cdot \gamma^ {i} \geq \sum_ {i = 0} ^ {m - 1} | a _ {i} | \cdot \gamma^ {m - 1} - \sum_ {i = 0} ^ {m - 1} | a _ {i} | \cdot \gamma^ {i} \\ & \geq & \sum_ {i = 0} ^ {m - 1} | a _ {i} | \cdot \gamma^ {i} - \sum_ {i = 0} ^ {m - 1} | a _ {i} | \cdot \gamma^ {i} = 0. \end{array}}
+\]
+
+If $\gamma < -M$, then we get
+
+\[
+\fitformula{\begin{array}{r c l} (- 1) ^ {m} f (\gamma) & = & (- 1) ^ {m} a _ {m} \gamma^ {m} + (- 1) ^ {m} \sum_ {i = 0} ^ {m - 1} a _ {i} \gamma^ {i} \\ & \geq & a _ {m} (- \gamma) ^ {m} - \left| \sum_ {i = 0} ^ {m - 1} a _ {i} \gamma^ {i} \right| \end{array}}
+\]
+
+% Source PDF p. 424
+
+\[
+\fitformula{\begin{array}{l l} \geq & a _ {m} (- \gamma) ^ {m} - \sum_ {i = 0} ^ {m - 1} | a _ {i} |   | \gamma | ^ {i} \\ = & a _ {m} (- \gamma) ^ {m} - \sum_ {i = 0} ^ {m - 1} | a _ {i} |   (- \gamma) ^ {i} > 0, \end{array}}
+\]
+
+the last inequality being true because $-\gamma > M$ and the bound $M$ is the same for the polynomial $g = a_{m}X^{m} + \sum_{i=0}^{m-1}|a_{i}|X^{i}$ as for $f$. $\square$
+\par
+% Source PDF p. 424
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 8.114} Let $0 \neq f \in \mathbb{R}[X]$, say $f = \sum_{i=0}^{m} a_i X^i$. Suppose $m > 0$ and $a_m \neq 0$, and set
+
+\[
+\fitformula{M = \max \left\{1, | a _ {0} | / | a _ {m} | + \dots + | a _ {m - 1} | / | a _ {m} | \right\}.}
+\]
+
+Show that $f(\alpha) = 0$ implies $-M \leq \alpha \leq M$.
+
+\end{exercise}
+
+We are now in a position to give an algorithm ISOLATE for the computation of isolating intervals according to the strategy that was described preceding the last lemma. There are two points that need attention. One is the fact that in the process of subdividing the interval $[-M, M]$ and counting zeroes, we may encounter a rational zero at some endpoint $a \in Q$. We must then divide the linear factor $(X - a)$ out of the first element of our Sturm sequence in order to be able to apply Proposition 8.109. (Recall that the first element of the output of STURMSEQ is always squarefree.) One could of course also compute the rational zeroes separately before even beginning to look for real ones.
+
+The other difficulty occurs when the algorithm encounters an interval $[a,b]$ with two zeroes in it, then divides that interval in the middle at $c=(a+b)/2$ and finds that each of $[a,c]$ and $[c,b]$ contains one zero. It would be a mistake to end the process here, because the two intervals are not disjoint. One could of course fix this by working with half-open intervals $[a,c]$ and $[c,b]$. This is not good enough, however, because for a later application we must have the stronger separation of the zeroes by means of disjoint closed intervals. We will therefore have to make the algorithm continue its process of subdividing intervals in the situation described above. Another way to handle the problem would be to compute a lower bound for the minimal distance between any two distinct zeroes and then make the algorithm run until each interval is less than half as wide as this bound.
+
+The provisions described above will make a formal correctness proof of the mathematically plausible algorithm quite tedious; we therefore leave it to the reader to give such a proof if it is desired. If one disregards effectiveness and elegance altogether, then the algorithm ISOLATE below is too complicated; we give a version that does not do anything outrageously awkward.
+\par
+% Source PDF p. 424
+
+\noindent\textbf{Theorem 8.115} The algorithm ISOLATE of Table 8.13 computes a set of isolating intervals for every non-zero polynomial $f \in \mathbb{Q}[X]$.
+
+% Source PDF p. 425
+
+\begingroup\small\singlespacing\parindent=0pt\relax
+\textbf{Specification:}  $R \leftarrow \text{ISOLATE}(f)$\par
+Isolation of real zeroes (Uses Subalgorithms ISOREC and ISOREFINE of Tables 8.14 and 8.15)\par
+\textbf{Given:}  $0 \neq f \in Q[X]$\par
+\textbf{Find:} a set R of ordered pairs of rational numbers such that\par
+$\{[a, b] \mid (a, b) \in R\}$  is a set of isolating intervals for the\par
+real zeroes of f\par
+\textbf{begin}\par
+$F \leftarrow f; \quad R \leftarrow \emptyset$\par
+$M \leftarrow \max\{1, |a_0|/|a_m| + \cdots + |a_{m-1}|/|a_m|\}$, where  $F = \sum_{i=0}^{m} a_i X^i$\par
+\textbf{if}  $(X - M) \mid F$  then\par
+$F \leftarrow F/(X - M)^\mu$, where  $\mu$  is the multiplicity of M as a zero of F\par
+$R \leftarrow R \cup \{(M, M)\}$\par
+\textbf{end}\par
+\textbf{if}  $(X + M) \mid F$  then\par
+$F \leftarrow F/(X + M)^\nu$, where  $\nu$  is the multiplicity of -M as a zero of F\par
+$R \leftarrow R \cup \{(-M, -M)\}$\par
+\textbf{end}\par
+\textbf{if} F is constant then return(R) end\par
+$S \leftarrow \text{STURMSEQ}(F)$\par
+$F \leftarrow \text{the first entry of } S$\par
+$R \leftarrow R \cup \text{ISOREC}(-M, M, F, S)$\par
+\textbf{while} there exist pairs  $(u, c), (c, v) \in R$  do\par
+select pairs  $(u, c), (c, v) \in R$\par
+$R \leftarrow R \setminus \{(u, c), (c, v)\}$\par
+$R \leftarrow R \cup \text{ISOREFINE}(u, c, v, F, S)$\par
+\textbf{end}\par
+\textbf{end} ISOLATE\par
+\endgroup
+\par
+% Source PDF p. 425
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 8.116} Modify the algorithm ISOLATE in such a way that it computes real zeroes with arbitrary prescribed precision, i.e., it computes isolating intervals of prescribed maximal length.
+
+\end{exercise}
+\par
+% Source PDF p. 425
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 8.117} Isolate the zeroes of $3X^{3}-X^{2}-6X+2$ by means of the algorithm ISOLATE. Check your answer.
+
+\end{exercise}
+
+We have now solved the problem of isolating real zeroes of univariate polynomials. The next two lemmas prepare the ground for the treatment of the multivariate case. First, we need an estimate for the absolute value of the value of a polynomial on an interval.
+\par
+% Source PDF p. 425
+
+\noindent\textbf{Lemma 8.118} Let $a, b \in \mathbb{Q}$ with $a \leq b$ and $f \in \mathbb{Q}[X]$, say $f = \sum_{i=0}^{m} a_i X^i$.
+
+% Source PDF p. 426
+
+\begingroup\small\singlespacing\parindent=0pt\relax
+\textbf{Specification:}  $R \leftarrow \text{ISOREC}(a, b, F, S)$\par
+Isolation of real zeroes on an interval\par
+\textbf{Given:}  $a, b \in Q$  with  $a \leq b$,  $F \in Q[X]$  squarefree, and a Sturm sequence S for F and  $[a, b]$\par
+\textbf{Find:} a set R of pairs of rational numbers from the interval  $[a, b]$  such that the intervals corresponding to the pairs in R can be elements of a set of isolating intervals for the zeroes of F, covering the zeroes lying in  $]a, b[$, except that two intervals  $[u_1, v_1]$  and  $[u_2, v_2]$  with  $(u_1, v_1)$  and  $(u_2, v_2)$  two different elements of R may still be overlapping by a single point\par
+Comment: The arguments F and S are understood to be called by reference. This means that any change that ISOREC makes to F and S affects the value of F and S in the procedure that is making the present call of ISOREC\par
+\textbf{begin}\par
+$R \leftarrow \emptyset$\par
+$v \leftarrow \text{VARSIGN}((f_0(a), \ldots, f_r(a))) - \text{VARSIGN}((f_0(b), \ldots, f_r(b)))$, where  $S = (f_0, \ldots, f_r)$\par
+\textbf{if} v = 0 then return(R) end\par
+\textbf{if} v = 1 then return(R $∪$ \{(a, b)\}) end\par
+$c \leftarrow (a + b)/2$\par
+\textbf{if}  $(X - c)|F$  then\par
+$F \leftarrow F/(X - c)$\par
+$R \leftarrow R \cup \{(c, c)\}$\par
+\textbf{if} F is constant then return(R) end\par
+$S \leftarrow \text{STURMSEQ}(F)$\par
+$F \leftarrow \text{the first entry of }S$\par
+\textbf{end}\par
+$R \leftarrow R \cup \text{ISOREC}(a, c, F, S) \cup \text{ISOREC}(c, b, F, S)$\par
+\textbf{end} ISOREC\par
+\endgroup
+
+If we set $M = \max \{|a|, |b|\}$, then
+
+\[
+\fitformula{| f (\alpha) | \leq \sum_ {i = 0} ^ {m} | a _ {i} | \cdot M ^ {i}}
+\]
+
+for all $\alpha \in [a,b]$.
+
+\noindent\textit{Proof} The statement of the lemma is immediate from the inequality
+
+\[
+\fitformula{\left| \sum_ {i = 0} ^ {m} a _ {i} \alpha^ {i} \right| \leq \sum_ {i = 0} ^ {m} | a _ {i} \alpha^ {i} | = \sum_ {i = 0} ^ {m} | a _ {i} | | \alpha | ^ {i} \leq \sum_ {i = 0} ^ {m} | a _ {i} | \cdot M ^ {i}}
+\]
+
+which holds for all $\alpha \in [a,b]$. $\square$
+\par
+
+\section*{TABLE 8.15. Subalgorithm ISOREFINE}\addcontentsline{toc}{section}{TABLE 8.15. Subalgorithm ISOREFINE}
+% Source PDF p. 427
+
+\begingroup\small\singlespacing\parindent=0pt\relax
+\textbf{Specification:}  $P \leftarrow \text{ISOREFINE}(u, c, v, F, S)$\par
+One step in the refinement of the output of ISOREC to a set of isolating intervals\par
+\textbf{begin}\par
+\textbf{if} c = v then\par
+d $←$ (u + c)/2\par
+\textbf{if} (X - d) | F then return((d, d), (c, c)) end\par
+return((c, c) $∪$ ISOREC(u, d, F, S) $∪$ ISOREC(d, c, F, S))\par
+\textbf{end}\par
+\textbf{if} u = c then\par
+d $←$ (v + c)/2\par
+\textbf{if} (X - d) | F then return((c, c), (d, d)) end\par
+return((c, c) $∪$ ISOREC(c, d, F, S) $∪$ ISOREC(d, v, F, S))\par
+\textbf{end}\par
+$d_{1} \leftarrow (u + c)/2; \quad d_{2} \leftarrow (c + v)/2$\par
+\textbf{if} (X - d$₁$) | F then return((d$₁$, d$₁$), (c, v)) end\par
+\textbf{if} (X - d$₂$) | F then return((u, c), (d$₂$, d$₂$)) end\par
+P $←$ ISOREC(u, d$₁$, F, S) $∪$ ISOREC(d$₁$, c, F, S) $∪$\par
+ISOREC(c, d$₂$, F, S) $∪$ ISOREC(d$₂$, v, F, S)\par
+\textbf{end} ISOREFINE\par
+\endgroup
+\par
+% Source PDF p. 427
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 8.119} Discuss how the estimate of the lemma above can be improved.
+
+\end{exercise}
+
+The next lemma shows how we can, by means of refinement, control the variation of a polynomial g on an isolating interval for a real zero of some other polynomial f.
+\par
+% Source PDF p. 427
+
+\noindent\textbf{Lemma 8.120} Let $[a, b]$ be an isolating interval for a real zero $\alpha$ of a polynomial $f \in \mathbb{Q}[X]$. Furthermore, let $g \in \mathbb{Q}[X]$ and $0 < \varepsilon \in \mathbb{Q}$. Then the algorithm SQUEEZE of Table 8.16 refines $[a, b]$ to an isolating interval $[c, d]$ for $\alpha$ such that
+
+\[
+\fitformula{\max \left\{\left| g (\alpha_ {2}) - g (\alpha_ {1}) \right| \mid \alpha_ {1}, \alpha_ {2} \in [ c, d ] \right\} <   \varepsilon .}
+\]
+
+\noindent\textit{Proof} Termination: The first five lines of the while-loop have the effect of leaving the loop or cutting the value of d - c in half. Furthermore, the interval $[c,d]$ is replaced with a subinterval, and one easily sees that the value of B cannot increase during a run through the while-loop. It is now clear that the condition $B \cdot (d - c) < \varepsilon$ must eventually be reached.
+
+\noindent\textit{Correctness:} It is clear from the if-conditions that an invariant of the while-loop is given by: $[c,d]$ is an isolating interval for the zero $\alpha$ of f with $[c,d]\subseteq[a,b]$. In view of the last lemma, it is easy to see that upon
+\par
+
+\section*{TABLE 8.16. Algorithm SQUEEZE}\addcontentsline{toc}{section}{TABLE 8.16. Algorithm SQUEEZE}
+% Source PDF p. 428
+
+\begingroup\small\singlespacing\parindent=0pt\relax
+\textbf{Specification:}  $(c,d)\leftarrow\text{SQUEEZE}(a,b,f,g,\varepsilon)$\par
+Limiting the variation of g on an isolating interval for a zero of f\par
+\textbf{Given:}  $a,b,\varepsilon\in\mathbb{Q}$  and  $f,g\in\mathbb{Q}[X]$  such that  $[a,b]$  is an isolating interval for a real zero  $\alpha$  of f, and  $\varepsilon>0$\par
+\textbf{Find:}  $c,d\in\mathbb{Q}$  such that  $[c,d]$  is an isolating interval for the real zero  $\alpha$  of f with  $[c,d]\subseteq[a,b]$, and  $|g(\alpha_{2})-g(\alpha_{1})|<\varepsilon$  for all  $\alpha_{1},\alpha_{2}\in[c,d]$\par
+\textbf{begin}\par
+$(c,d)\leftarrow(a,b)$\par
+\textbf{if}  $f(c)=0$  then return((c,c)) end\par
+\textbf{if}  $f(d)=0$  then return((d,d)) end\par
+$(f_{0},\ldots,f_{r})\leftarrow\text{STURMSEQ}(f)$\par
+$M\leftarrow\max\{|c|,|d|\}$\par
+$B\leftarrow|a_{0}|+|a_{1}|\cdot M+\cdots+|a_{m}|\cdot M^{m}$, where  $g'=\sum_{i=0}^{m}a_{i}X^{i}$\par
+\textbf{while}  $B\cdot(d-c)\geq\varepsilon$  do\par
+$s\leftarrow(c+d)/2$\par
+\textbf{if}  $f(s)=0$  then return((s,s)) end\par
+\textbf{if} VARSIGN(($f_{0}(c),\ldots,f_{r}(c))$) - VARSIGN(($f_{0}(s),\ldots,f_{r}(s))$) = 1 then  $(c,d)\leftarrow(c,s)$\par
+\textbf{else}  $(c,d)\leftarrow(s,d)$  end\par
+$M\leftarrow\max\{|c|,|d|\}$\par
+$B\leftarrow|a_{0}|+|a_{1}|\cdot M+\cdots+|a_{m}|\cdot M^{m}$, where  $g'=\sum_{i=0}^{m}a_{i}X^{i}$\par
+\textbf{end}\par
+\textbf{end} SQUEEZE\par
+\endgroup
+
+termination, we also have $|g'(\beta) \cdot (\alpha_1 - \alpha_2)| < \varepsilon$ for all $\alpha_1, \alpha_2, \beta \in [c, d]$. We claim that this implies
+
+\[
+\fitformula{\max \left\{\left| g \left(\alpha_ {2}\right) - g \left(\alpha_ {1}\right) \right| \mid \alpha_ {2}, \alpha_ {1} \in [ c, d ] \right\} <   \varepsilon .}
+\]
+
+To see this, let $\alpha_{1}, \alpha_{2} \in [c,d]$, and assume w.l.o.g. that $\alpha_{1} < \alpha_{2}$. By the mean value theorem, there exists $\beta \in [\alpha_{1},\alpha_{2}]$ such that
+
+\[
+\fitformula{\frac {g (\alpha_ {2}) - g (\alpha_ {1})}{\alpha_ {2} - \alpha_ {1}} = g ^ {\prime} (\beta).}
+\]
+
+It follows that
+
+\[
+\fitformula{\left| g \left(\alpha_ {2}\right) - g \left(\alpha_ {1}\right) \right| = \left| g ^ {\prime} (\beta) \cdot \left(\alpha_ {2} - \alpha_ {1}\right) \right| <   \varepsilon . \quad \square}
+\]
+\par
+% Source PDF p. 428
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 8.121} Show that the last two lines inside the while-loop of the algorithm SQUEEZE may be dropped.
+
+\end{exercise}
+\par
+% Source PDF p. 429
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 8.122} Write an algorithm with input $f \in \mathbb{Q}[X]$ and $a, b \in \mathbb{Q}$ with $a \leq b$ and output $0 < C \in \mathbb{Q}$ such that $C$ has the following property: whenever $0 < \varepsilon \in \mathbb{R}$ is given, then $|\alpha_2 - \alpha_1| < C \cdot \varepsilon$ implies $|f(\alpha_2) - f(\alpha_1)| < \varepsilon$ for all $\alpha_1, \alpha_2 \in [a, b]$. (This shows that polynomials are "computably uniformly continuous" on bounded sets.)
+
+\end{exercise}
+
+The following natural terminology and notation will be used in the next theorem and its proof. If I and J are intervals on the real line, then the distance between I and J is defined as
+
+\[
+\fitformula{\operatorname{dist} (\boldsymbol {I}, \boldsymbol {J}) = \inf \left\{\left| \alpha - \beta \right| \mid \alpha \in \boldsymbol {I}, \beta \in \boldsymbol {J} \right\}.}
+\]
+
+If $I$ is an interval and $\alpha \in \mathbb{R}$, then the distance between $\alpha$ and $I$ is defined as
+
+\[
+\fitformula{\operatorname{dist} (\alpha , I) = \inf \left\{\left| \alpha - \beta \right| \mid \beta \in I \right\}.}
+\]
+
+Since we are working with closed intervals only, it is easy to see that the infima of the definitions of distances will always be assumed, and for non-zero distances, they will be assumed at certain endpoints. Moreover, if points and endpoints are given explicitly as rational numbers, then distances can always be computed.
+
+We are finally in a position to discuss the problem of computing the real zeroes of $\operatorname{Id}(F)$ for a finite subset F of Q[X]. We know how to compute sets $R_{1}, \ldots, R_{n}$ of isolating intervals for the real zeroes of $f_{1}, \ldots, f_{n}$, respectively, where $f_{i}$ is the unique monic generator of $\operatorname{Id}(F) \cap \mathbb{Q}[X_{i}]$ for $1 \leq i \leq n$. What remains to be done is to select from the set
+
+\[
+\fitformula{M = \left\{\left([ a _ {1}, b _ {1} ], \dots , [ a _ {n}, b _ {n} ]\right) \mid [ a _ {i}, b _ {i} ] \in R _ {i} \text {   for   } 1 \leq i \leq n \right\}}
+\]
+
+those $n$-tuples $([a_1, b_1], \ldots, [a_n, b_n])$ that have the property that the unique $n$-tuple $(\alpha_1, \ldots, \alpha_n)$ with
+
+\[
+\fitformula{\alpha_ {i} \in [ a _ {i}, b _ {i} ] \quad \text { and } \quad f _ {i} (\alpha_ {i}) = 0 \qquad (1 \leq i \leq n)}
+\]
+
+is a zero of $\operatorname{Id}(F)$. We are thus faced with the problem to decide whether or not the polynomials in F, or, for that matter, the polynomials in any other basis of $\operatorname{Id}(F)$, vanish at $(\alpha_{1},\ldots,\alpha_{n})$. It may not be immediately obvious what the algorithm REALZEROES of the next theorem does and why; the reader is advised to use the correctness proof as a comment.
+\par
+% Source PDF p. 429
+
+\noindent\textbf{Theorem 8.123} The algorithm REALZEROES of Table 8.17 computes, for any finite subset F of $Q[\underline{X}]$ such that $\operatorname{Id}(F)$ is zero-dimensional, a set M of n-tuples
+
+\[
+\fitformula{\left(\left(a _ {1}, b _ {1}\right), \dots , \left(a _ {n}, b _ {n}\right)\right)}
+\]
+
+of pairs of rational numbers such that the following hold:
+
+(i) For each real zero $(\alpha_{1},\ldots \alpha_{n})\in \mathbb{R}^{n}$ of $\operatorname {Id}(F)$, there exists exactly one
+
+\[
+\fitformula{\left(\left(a _ {1}, b _ {1}\right), \dots , \left(a _ {n}, b _ {n}\right)\right) \in M}
+\]
+
+with $\alpha_{i}\in [a_{i},b_{i}]$ for $1\leq i\leq n$
+
+% Source PDF p. 430
+
+(ii) For each $((a_1, b_1), \ldots, (a_n, b_n)) \in M$, there exists exactly one zero
+
+\[
+\fitformula{\left(\alpha_ {1}, \dots , \alpha_ {n}\right) \in \mathbb {R} ^ {n}}
+\]
+
+of $\operatorname{Id}(F)$ with $\alpha_{i} \in [a_{i}, b_{i}]$ for $1 \leq i \leq n$.
+
+(iii) Whenever $((a_1, b_1), \ldots, (a_n, b_n))$ and $((c_1, d_1), \ldots, (c_n, d_n))$ are in $M$ and $1 \leq i \leq n$, then $[a_i, b_i]$ and $[c_i, d_i]$ are either equal or disjoint. Moreover, $[a_i, b_i] = [c_i, d_i]$ implies that the ith components $\alpha_i$ and $\beta_i$ of the corresponding zeroes of $\operatorname{Id}(F)$ are equal.
+\par
+
+\section*{TABLE 8.17. Algorithm REALZEROES}\addcontentsline{toc}{section}{TABLE 8.17. Algorithm REALZEROES}
+% Source PDF p. 430
+
+\begingroup\small\singlespacing\parindent=0pt\relax
+Algorithm REALZEROES\par
+\textbf{Specification:}  $M \leftarrow \text{REALZEROES}(F)$\par
+Computation of real zeroes of  $\text{Id}(F)$\par
+\textbf{Given:} F = a finite subset of Q[X] with  $\text{Id}(F)$  zero-dimensional\par
+\textbf{Find:} a set M of n-tuples of pairs of rational numbers  $(a, b)$  such that M has properties (i)–(iii) as stated in Theorem 8.123\par
+\textbf{begin}\par
+$H \leftarrow \text{ZRADICAL}(F)$\par
+for i = 1 to n do\par
+$f_i \leftarrow \text{the monic generator of } \text{Id}(H) \cap K[X_i]$\par
+(provided by ZRADICAL)\par
+$R_i \leftarrow \text{ISOLATE}(f_i)$\par
+$d_i \leftarrow \min\{\text{dist}([a, b], [c, d]) \mid (a, b), (c, d) \in R_i \text{ with } (a, b) \neq (c, d)\}$\par
+\textbf{end}\par
+$G \leftarrow \text{NORMPOS}(H)$, say  $G = \{g, X_1 - g_1, \ldots, X_n - g_n\}$\par
+$R \leftarrow \text{ISOLATE}(g)$\par
+$M \leftarrow \emptyset$\par
+\textbf{while}  $R \neq \emptyset$  do\par
+select  $(a, b)$  from R\par
+$R \leftarrow R \setminus \{(a, b)\}$\par
+for i = 1 to n do\par
+$(a, b) \leftarrow \text{SQUEEZE}(a, b, g, g_i, d_i/2)$\par
+\textbf{end}\par
+$M \leftarrow M \cup \{((a_1, b_1), \ldots, (a_n, b_n))\}$, where  $((a_1, b_1), \ldots, (a_n, b_n))$\par
+is the element of  $R_1 \times \cdots \times R_n$  that satisfies\par
+$\text{dist}(g_i(a), [a_i, b_i]) = \min\{\text{dist}(g_i(a), [c, d]) | (c, d) \in R_i\}$\par
+for  $1 \leq i \leq n$\par
+\textbf{end}\par
+\textbf{end} REALZEROES\par
+\endgroup
+
+% Source PDF p. 431
+
+\noindent\textit{Proof} It is clear that $\operatorname{Id}(F)$ and $\operatorname{rad}(\operatorname{Id}(F))$ have the same zeroes in $R^{n}$, and so passage to the radical is legitimate. Furthermore, our ground field Q satisfies the hypothesis of Theorem 8.22, so that the application of ZRADICAL does indeed yield a basis H of the radical of $\operatorname{Id}(F)$. Next, we observe that Q also satisfies the hypothesis of Theorem 8.81. The algorithm NORMPOS will therefore compute a Gröbner basis of the extended ideal
+
+\[
+\fitformula{J = \operatorname{Id} (H, Z - X _ {1} - c _ {2} X _ {2} - \dots - c _ {n} X _ {n}) \quad (c _ {2}, \dots , c _ {n} \in \mathbb {Q})}
+\]
+
+which is of the form
+
+\[
+\fitformula{G = \left\{g, X _ {1} - g _ {1}, \dots , X _ {n} - g _ {n} \right\}}
+\]
+
+with $g, g_1, \ldots, g_n \in \mathbb{Q}[Z]$. Lemma 8.73 (ii) tells us that $J \cap \mathbb{Q}[\underline{X}] = \operatorname{Id}(H)$, so that at this point, $f_i$ is the unique monic generator of $J \cap \mathbb{Q}[X_i]$ for $1 \leq i \leq n$. From the fact that
+
+\[
+\fitformula{\left\{g, X _ {1} - g _ {1}, \dots , X _ {n} - g _ {n} \right\} \quad \text { and } \quad H \cup \left\{Z - X _ {1} - c _ {2} X _ {2} - \dots - c _ {n} X _ {n} \right\}}
+\]
+
+are bases of $J$ and that $J \cap \mathbb{Q}[\underline{X}] = \operatorname{Id}(H)$, it is easy to see that the zeroes of $\operatorname{Id}(H)$ —which are the same as those of $\operatorname{Id}(F)$ —are given by
+
+\[
+\fitformula{\left\{\left(g _ {1} (\alpha), \dots , g _ {n} (\alpha)\right) \mid \alpha \in \mathbb {R}, g (\alpha) = 0 \right\}.}
+\]
+
+The zeroes of g are given to us by their isolating intervals which are collected in R. Moreover, whenever a zero $\alpha$ of g has been chosen, then $g_{i}(\alpha)$ is a zero of $f_{i}$ and thus lies in exactly one interval $[a_{i}, b_{i}]$ with $(a_{i}, b_{i}) \in R_{i}$ for $1 \leq i \leq n$. The task of one run through the while-loop is to determine the n-tuple
+
+\[
+\fitformula{\left(\left(a _ {1}, b _ {1}\right), \ldots , \left(a _ {n}, b _ {n}\right)\right) \in R _ {1} \times \dots \times R _ {n}}
+\]
+
+that satisfies $g_{i}(\alpha) \in [a_{i}, b_{i}]$ for $1 \leq i \leq n$, and then to place this $n$-tuple in the output set $M$. Here, the zero $\alpha$ of $g$ is given by an isolating interval $[a, b]$ which is selected from the set $R$.
+
+To see that the while-loop performs its task correctly, let $(a,b)\in R$, and let $\alpha$ be the zero of g that is isolated by the interval $[a,b]$. The application of SQUEEZE shrinks $[a,b]$ in such a way that it is still an isolating interval for the zero $\alpha$ of g, and that
+
+\[
+\fitformula[4em]{\max \left\{\left| g _ {i} \left(\alpha_ {2}\right) - g _ {i} \left(\alpha_ {1}\right) \right| \mid \alpha_ {1}, \alpha_ {2} \in [ a, b ] \right\} <   \frac {d _ {i}}{2} \quad \text { for } \quad 1 \leq i \leq n,}\tag{*}
+\]
+
+where $d_{i}$ is the minimal distance between any two different intervals in $R_{i}$. For $1 \leq i \leq n$, let now $(a_{i}, b_{i})$ be the element of $R_{i}$ that the algorithm is supposed to determine, i.e., the one with $g_{i}(\alpha) \in [a_{i}, b_{i}]$. We must show that $[a_{i}, b_{i}]$ is the interval in $R_{i}$ that $g_{i}(a)$ is closest to, i.e., that
+
+\[
+\fitformula{\operatorname{dist} \left(g _ {i} (a), [ a _ {i}, b _ {i} ]\right) <   \operatorname{dist} \left(g _ {i} (a), [ c, d ]\right)}
+\]
+
+% Source PDF p. 432
+
+for all $(c,d)\in R_i$ with $(c,d)\neq (a_i,b_i)$. Assume for a contradiction that there exists $(c,d)\in R_i$ with $(c,d)\neq (a_i,b_i)$ and
+
+\[
+\fitformula{\left. \operatorname{dist} \left(g _ {i} (a), [ c, d ]\right) \leq \operatorname{dist} \left(g _ {i} (a), \left[ a _ {i}, b _ {i} \right]\right). \right.}
+\]
+
+It follows that there exists $\beta \in [c,d]$ with
+
+\[
+\fitformula{\left| \beta - g _ {i} (a) \right| \leq \operatorname{dist} \left(g _ {i} (a), \left[ a _ {i}, b _ {i} \right]\right).}
+\]
+
+From the inequality (*) and the fact that $a, \alpha \in [a, b]$ and $g_i(\alpha) \in [a_i, b_i]$, we conclude that
+
+\[
+\fitformula{\left. \operatorname{dist} \left(g _ {i} (a), [ a _ {i}, b _ {i} ]\right) \leq \left| g _ {i} (a) - g _ {i} (\alpha) \right| <   \frac {d _ {i}}{2}. \right.}
+\]
+
+Using the last two inequalities, we see that
+
+\[
+\fitformula{\begin{array}{r c l} | \beta - g _ {i} (\alpha) | & = & \left| \left(\beta - g _ {i} (a)\right) + \left(g _ {i} (a) - g _ {i} (\alpha)\right) \right| \\ & \leq & | \beta - g _ {i} (a) | + | g _ {i} (a) - g _ {i} (\alpha) | \\ & <   & \frac {d _ {i}}{2} + \frac {d _ {i}}{2} = d _ {i}, \end{array}}
+\]
+
+from which it follows that $\text{dist}([c,d],[a_{i},b_{i}]) < d_{i}$, a contradiction. We have proved that the while-loop makes all the right choices for elements of M. Property (iii) of the theorem and the uniqueness properties in (i) and (ii) are easy consequences of the fact that M is a subset of $R_{1} \times \cdots \times R_{n}$. $□$
+\par
+% Source PDF p. 432
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 8.124} Show that the algorithm REALZEROES will never try to place an $n$-tuple in the set $M$ that is already in there.
+
+\end{exercise}
+\par
+% Source PDF p. 432
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 8.125} Let $f, g \in \mathbb{Q}[X]$, let $[a, b]$ be an isolating interval for a real zero $\alpha$ of $f$, and let $c \in \mathbb{Q}$ with $c \neq g(\alpha)$. Give an algorithm that decides whether $g(\alpha) > c$ or $g(\alpha) < c$.
+
+\end{exercise}
+\par
+% Source PDF p. 432
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 8.126} Modify the algorithm REALZEROES in such a way that it uses the previous exercise rather than the algorithm SQUEEZE in order to determine, for given zero $\alpha$ of g, the corresponding n-tuple of isolating intervals of the zeroes $g_{1}(\alpha),\ldots,g_{n}(\alpha)$ of $f_{1},\ldots,f_{n}$. Discuss on an intuitive level the difference between the two versions as far as computational expense is concerned.
+
+\end{exercise}
+\par
+% Source PDF p. 432
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 8.127} Write an algorithm that computes the complex zeroes of a polynomial ideal over Q. Here, a complex zero should be given as a pair of isolating intervals, one for the real and one for the imaginary part.
+
+\end{exercise}
+
+Just as with the algorithm ZPRIMDEC, the algorithm REALZEROES is extremely time and space consuming in general because it calls for an application of NORMPOS. As with ZPRIMDEC, one should therefore try to decompose the given ideal as much as possible into an intersection of ideals with “smaller” univariate polynomials. The techniques described on pages 382–385 apply verbatim. The following lemma shows how the real zeroes of the original ideal can be obtained from those of the ideals occurring in the decomposition.
+\par
+% Source PDF p. 433
+
+\noindent\textbf{Lemma 8.128} Let $K$ be any field, $L$ an extension field of $K$, and let $I$ and $J$ be ideals of $K[\underline{X}]$. If we denote by $N(I), N(J)$, and $N(I \cap J)$ the set of zeroes in $L^n$ of $I, J$, and $I \cap J$, respectively, then $N(I \cap J) = N(I) \cup N(J)$.
+
+\noindent\textit{Proof} The inclusion “$\supseteq$” is an immediate consequence of the fact that $I \cap J \subseteq I$ and $I \cap J \subseteq J$. Now let $\pmb{z} \in L^n$ be a zero of $I \cap J$, and assume for a contradiction that $\pmb{z}$ is neither a zero of $I$ nor a zero of $J$. Then there exist polynomials $f \in I$ and $g \in J$ with $f(\pmb{z}) \neq 0$ and $g(\pmb{z}) \neq 0$, and we see that $h = fg$ is an element of $I \cap J$ with $h(\pmb{z}) \neq 0$, a contradiction. $\square$
+\par
+% Source PDF p. 433
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 8.129} Let $K, L, I$, and $J$ be as in the last lemma. Prove the dual statement $N(I \cup J) = N(I) \cap N(J)$.
+
+\end{exercise}
+
+A further potential improvement of the algorithm REALZEROES can be achieved if a more intricate procedure for the selection of the n-tuples of isolating intervals is available. Suppose we have found a Gröbner basis G of some ideal I of $Q[\underline{X}]$ which is of the form
+
+\[
+\fitformula[4em]{G = \left\{X _ {1} ^ {\nu_ {1}} - g _ {1}, \dots , X _ {n} ^ {\nu_ {n}} - g _ {n} \right\}}\tag{*}
+\]
+
+with $g_{i}$ bivariate in $X_{i}$ and some other variable for $1 \leq i \leq n$, say $g_{i} \in Q[X_{i}, X_{j_{i}}]$. Assume further that we have computed the generators $f_{i}$ of $I \cap Q[X_{i}]$ for $1 \leq i \leq n$ as well as sets $R_{i}$ of isolating intervals for their real zeroes. Then an n-tuple
+
+\[
+\fitformula{\left(\left[ a _ {1}, b _ {1} \right], \dots , \left[ a _ {n}, b _ {n} \right]\right) \in R _ {1} \times \dots \times R _ {n}}
+\]
+
+isolates a zero of I in $R^{n}$ if and only if $\alpha_{i}^{\nu_{i}} - g_{i}(\alpha_{i}, \alpha_{j_{i}}) = 0$ for $1 \leq i \leq n$, where $\alpha_{i}$ and $\alpha_{j_{i}}$ are the zeroes of $f_{i}$ and $f_{j_{i}}$ isolated by $[a_{i}, b_{i}]$ and $[a_{j_{i}}, b_{j_{i}}]$, respectively. The decision whether or not this holds cannot be achieved with the procedures that we have discussed; it is, however, covered by an algorithm that should be available wherever real algebraic decision methods are implemented.
+
+Unfortunately, there does not seem to be a systematic way to compute bases of the form (*). But it may always be that a basis of this form is given, or that the algorithm NORMPOS which is called by REALZEROES finds one before it has found the normal position. The following lemma says that this expectation is not absurdly unfounded: whenever the given ideal has been preprocessed by PREDEC and its reduced Gröbner basis G w.r.t. the lexicographical term order consists of bivariate polynomials only, then G will be of the form (*). The main argument of the proof has already been used in the proof of Proposition 7.42.
+\par
+% Source PDF p. 433
+
+\noindent\textbf{Lemma 8.130} Let K be a field, and suppose I is a zero-dimensional ideal of $K[\underline{X}]$ such that for $1 \leq i \leq n$, the ideals $I \cap K[X_i]$ are generated by irreducible polynomials. Assume further that the reduced Gröbner basis G of $I$ w.r.t. the lexicographical term order consists of bivariate polynomials only. Then $G$ is of the form
+
+% Source PDF p. 434
+
+\[
+\fitformula{G = \left\{X _ {1} ^ {\nu_ {1}} - g _ {1}, \dots , X _ {n} ^ {\nu_ {n}} - g _ {n} \right\}}
+\]
+
+with $g_{i}$ bivariate in $X_{i}$ and some other, lexicographically lesser variable for $1 \leq i \leq n$.
+
+\noindent\textit{Proof} Since $I$ is zero-dimensional and $G$ contains only bivariate polynomials, $G$ has a subset $G'$ of the indicated form. Assume for a contradiction that there exists $f \in G \setminus G'$, say
+
+\[
+\fitformula{f = \sum_ {k = 0} ^ {m} h _ {k} X _ {i} ^ {k} \quad (h _ {0}, \dots , h _ {m} \in K [ X _ {j} ], 1 \leq i <   j \leq n).}
+\]
+
+Let $g$ be the element of $G'$ whose head term is univariate in $X_i$. From the fact that $G$ is reduced, we may conclude that $m < \deg_{X_i}(g)$, and that $h_m \notin I$. Since $I \cap K[X_j]$ is generated by an irreducible polynomial and thus is maximal, there exists $p \in K[X_j]$ and $q \in I \cap K[X_j]$ with $ph_m + q = 1$. Then $h = pf + qX_i^m \in I$, and
+
+\[
+\fitformula{\begin{array}{r c l} h & = & p h _ {m} X _ {i} ^ {m} + p \sum_ {k = 0} ^ {m - 1} h _ {k} X _ {i} ^ {k} + q X _ {i} ^ {m} \\ & = & X _ {i} ^ {m} + p \sum_ {k = 0} ^ {m - 1} h _ {k} X _ {i} ^ {k}. \end{array}}
+\]
+
+We see that $\deg_{X_i}(h) = m < \deg_{X_i}(g)$. But $h$ must be top-reducible modulo $G$, and so $G$ must contain a polynomial with head term $X_i^\nu$ with $\nu < \deg_{X_i}(g)$, contradicting the fact that $G$ was reduced. $\square$
+\par
+

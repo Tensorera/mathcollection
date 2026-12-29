@@ -1,0 +1,420 @@
+\chapter*{Chapter 26 Special Topic: Piecewise Deterministic Markov Processes in Population Biology}\addcontentsline{toc}{chapter}{Chapter 26 Special Topic: Piecewise Deterministic Markov Processes in Population Biology}\markboth{Chapter 26 Special Topic: Piecewise Deterministic Markov Processes in Population Biology}{Chapter 26 Special Topic: Piecewise Deterministic Markov Processes in Population Biology}
+% Source PDF p. 464
+
+In this chapter a stochastic process is introduced as a model of deterministic population growth subject to independent random disturbances that either reduce or increase the population size at the arrival times of a homogeneous Poisson process. This is a special case of the general class of piecewise deterministic Markov processes. The central questions concern persistence and evolution toward a steady state.
+
+There is a long history $^{1}$ of deterministic sigmoidal growth curves $G(N)$ for population models
+
+\[
+\fitformula{\frac {d N}{d t} = G (N (t)).}\tag{26.1}
+\]
+
+Models with a linear lowest-order term typically exhibit exponential growth at early times. The Richards growth model $^{2}$ $G = G_{\theta}$, where
+
+\[
+\fitformula{G _ {\theta} (N) = r N \left[ 1 - (N / k) ^ {\theta} \right], \quad \theta > 0,}\tag{26.2}
+\]
+
+is a general model with this feature, generalizing the logistic and exponential models as special cases, and will be assumed throughout the treatment presented in this chapter. Here the parameter k is referred to as the carrying capacity of the population. Note from (26.1) that the population size N increases for N < k and decreases for N > k, with a unique maximum at N = k.
+
+\footnotetext[1]{Kingsland (1982) provides a very nice summary of this history with extensive references. Also see Bacaer (2011) for the special case of logistic growth.}
+
+\footnotetext[2]{The Richards (1959) model is also known as the theta-logistic model Lande et al. (2003); Gilpin and Ayala (1973).}
+
+% Source PDF p. 465
+
+While these and other classical models differ in details, the solutions share a common averaging dynamic that is noteworthy. Namely, a suitably transformed $^{3}$ measure of the population size evolves as a temporally weighted average between the (transformed) initial population size and the (transformed) carrying capacity. The proof rests on a more basic fact that every increasing, continuously differentiable function $x(t)$, $0 \leq t < \infty$, can be represented as a weighted average by time-varying weights of its initial data $x_{0}$ and its asymptotic limit $x_{\infty} < \infty$ (assumed finite for simplicity) as follows:
+\par
+% Source PDF p. 465
+
+\textbf{Lemma 1} Suppose that $x:[0,\infty)\to [x_0,x_\infty)$ is continuously differentiable and monotonically increasing with $x_{\infty} = \lim_{t\to \infty}x(t) < \infty$, and let $v > 0$ be arbitrary. Then there exists a monotone (increasing or decreasing) function $h:[x_0,x_\infty ]\to \mathbb{R}$ such that
+
+\[
+\fitformula[1.0]{h (x (t)) = h (x _ {\infty}) (1 - e ^ {- \nu t}) + h (x _ {0}) e ^ {- \nu t}, t \geq 0.}
+\]
+
+\textbf{Proof} Since $x(t)$ is continuously differentiable and increasing, it is invertible with continuously differentiable inverse $\tau(x)$, where $\tau:[x_{0},x_{\infty})\to[0,+\infty)$, such that $\tau(x_{0})=0$, $\lim_{x\to x_{\infty}}\tau(x)=+\infty$, and $d\tau/dx>0$. Let $c_{1}$ and $c_{2}$ be arbitrary real numbers such that $c_{1}\neq c_{2}$. Define $h:[x_{0},x_{\infty}]\to R$ as follows:
+
+\[
+\fitformula{h (x) := c _ {1} (1 - e ^ {- \nu \tau (x)}) + c _ {2} e ^ {- \nu \tau (x)}}\tag{26.3}
+\]
+
+Then $h$ is continuously differentiable, with derivative
+
+\[
+\fitformula[1.0]{\frac {d h}{d x} = (c _ {1} - c _ {2}) \nu \frac {d \tau}{d x}.}
+\]
+
+Since $c_{1} \neq c_{2}$, v > 0 and $d\tau/dx > 0$, it follows that h is increasing (if $c_{1} > c_{2}$) or decreasing (if $c_{1} < c_{2}$). In either case, h is invertible, and by taking the inverse in the definition (26.3) and setting $x = x(t)$, we obtain the claimed result by noting that $c_{1} = h(x_{\infty})$ and $c_{2} = h(x_{0})$ (recall that $\tau(x_{0}) = 0$ and $\lim_{x \to x_{\infty}} \tau(x) = +\infty$).
+
+Such averaging dynamics explicitly reveal the (non-transformed) function in Lemma 1 to be represented by
+
+\[
+\fitformula{x (t) = h ^ {- 1} \left(h (x _ {\infty}) (1 - e ^ {- \nu t}) + h (x _ {0}) e ^ {- \nu t}\right), t \geq 0.}\tag{26.4}
+\]
+
+\footnotetext[3]{One-to-one transformations, e.g., logarithms, exponentials, reciprocals, centering and scalings, are often found to be convenient when graphing and analyzing biological data.}
+
+% Source PDF p. 466
+
+In particular, if h is such that for all $N(0) = N_{0} \in (0, k]$,
+
+\[
+\fitformula[1.0]{h (N (t)) = h (k) (1 - e ^ {- \nu t}) + h (N _ {0}) e ^ {- \nu t}, t \geq 0,}
+\]
+
+then $x(t) = h(N(t))$ will solve the affine-linear equation
+
+\[
+\fitformula{\begin{array}{r l} \frac {d x (t)}{d t} & = \frac {d}{d t} \{h (k) (1 - e ^ {- \nu t}) + h (N _ {0}) e ^ {- \nu t} \} \\ & = - \nu \{h (k) (1 - e ^ {- \nu t}) + h (N _ {0}) e ^ {- \nu t} - h (k) \} \\ & = - \nu h (x (t)) + \nu h (k), \end{array}}\tag{26.5}
+\]
+
+for all $t \geq 0$ and all $N_0 \in (0, k]$. The converse holds as well.
+
+This simple realization will be useful for analyzing the disturbance model to be introduced below (see $(26.8)$). In particular, for Richards growth (also see Exercise 5),
+
+\[
+\fitformula[1.0]{h (N) = 1 / N ^ {\theta}}
+\]
+
+transforms the nonlinear equation (26.1) (for (26.2)) into the affine linear equation (26.5) with $\nu = \theta r$. The solution of (26.1), (26.2) is given by
+
+\[
+\fitformula{\frac {1}{N ^ {\theta} (t)} = \frac {1}{k ^ {\theta}} (1 - e ^ {- \theta r t}) + \frac {1}{N _ {0} ^ {\theta}} e ^ {- \theta r t},}\tag{26.6}
+\]
+
+or equivalently, $N^{\theta}(t)$ evolves as a harmonic average of $k^{\theta}$ and $N_{0}^{\theta}$ of the form
+
+\[
+\fitformula{N ^ {\theta} (t) = \frac {1}{\frac {1}{k ^ {\theta}} (1 - e ^ {- \theta r t}) + \frac {1}{N _ {0} ^ {\theta}} e ^ {- \theta r t}}.}\tag{26.7}
+\]
+
+Next consider the possibility of episodic disturbances of the population, i.e., random catastrophes. Familiar examples of catastrophes are numerous, including severe storms, meteor impacts, epidemics, forest fires, floods, droughts, infestations, volcanic eruptions, and so on. The episodic nature of such disturbances means that it is more natural to represent their occurrence times as a Poisson process in time with intensity parameter $\lambda$ determining the mean frequency of occurrence. One can model the resulting mortality either by subtracting a random number from the population or by assuming that only a random fraction of the population survives the disturbance. However, the latter multiplicative model is natural in this case since it scales with the population size, i.e., the mortality in an additive model, can be larger than the total size of the population. Note that whether the mortality due to a
+
+% Source PDF p. 467
+
+catastrophe is additive $^{4}$ or multiplicative, the resulting stochastic process for the population size, $N(t)$, is no longer continuous but rather piecewise continuous, with jump discontinuities occurring at the times of catastrophes. $^{5}$
+
+When treating disturbance models, the blanket assumption that the disturbance factors are positive with positive probability is made throughout. Obviously if disturbances D are permitted to destroy the entire population with probability one, i.e., $P(\mathcal{D}=0)=1$, then there can be no recovery for the given model.
+
+The stochastic process of interest here falls within a general class of piecewise deterministic Markov processes $^{6}$ singled out by Davis (1984), $^{7}$ in which a single-species population undergoes deterministic growth determined by an ordinary differential equation (26.1) but which also experiences random, episodic disturbances that remove a random fraction of the population. In the present model, net growth is deterministic, while the frequency and magnitude of disturbances that lead to mortality are treated as stochastic. The competition between the population's net reproductive rate and its mortality rate due to disturbances sets up a situation where critical thresholds can be computed in terms of model parameters that determine what will happen to the size of the population in the long term. This model can be expressed more precisely as follows:
+
+\[
+\fitformula{\begin{array}{l l} \frac {d N}{d t} (t) = G (N (t)), & \tau_ {i} \leq t <   \tau_ {i + 1}, \quad i = 0, 1, 2, \ldots , \\ N (\tau_ {i}) = \mathcal {D} _ {i}   N (\tau_ {i} ^ {-}), & N (0) = N _ {0} > 0, \text { with } N _ {0} <   k, \end{array}}\tag{26.8}
+\]
+
+where $0 = \tau_{0} < \tau_{1} < \tau_{2} < \cdots$ is the sequence of arrival times of a Poisson renewal process $\{\Lambda(t) : t \geq 0\}$ with intensity $\lambda > 0$ and $D_{1}, D_{2}, \ldots$ is a sequence of independent and identically distributed (i.i.d.) disturbance factors on the interval [0, 1] and independent of the arrival time process. These disturbance factors determine the fraction of the population that survives a given disturbance. The Richards growth curve $G = G_{\theta}$ will be considered for specificity of results. $^{8}$
+
+One may note that $G_{\theta}(0) = 0$ implies that N = 0 is an absorbing state for (26.8). In particular the Dirac (point mass) probability distribution $\delta_{0}$ is an invariant (equilibrium) distribution. In particular, $(26.8)$ defines a reducible Markov process in the sense that the state N = 0 is inaccessible from states in $(0, \infty)$. We are interested in conditions under which this is the only invariant distribution, as well as conditions in which another invariant distribution also exists on the interval $(0, k)$. Of course, having two distinct invariant distributions on $[0, k)$ means that there will be infinitely many since randomizing between the two is also invariant.
+
+\footnotetext[4]{See Chapter 11, Example 1 for results in the case of additive perturbations of the population. Also see Goncalves et al. (2022), Schlomann (2018) for alternative models.}
+
+\footnotetext[5]{Hanson and Tuckwell (1978, 1981, 1997) appear to be among the earliest to consider population dynamics models that included random catastrophes. In each of their papers, these authors modeled the disturbance times with a Poisson event process and represented the growth between disturbances by deterministic, logistic growth.}
+
+\footnotetext[6]{This class of models gained attention in Bayesian statistics, e.g., Azais and Bouguet (2018), cellular biology, e.g., Crudu et al. (2012), micro-insurance, e.g., Henshaw (2022), and fluid flows, e.g., Majda and Tong (2016), to name a few other applications outside of the present chapter.}
+
+\footnotetext[7]{Davis (1984) provides a complete characterization of the piecewise deterministic Markov processes in terms of the general form of their infinitesimal generator.}
+
+\footnotetext[8]{More general considerations involving the qualitative features of the growth curves are included in Peckham et al. (2018).}
+
+% Source PDF p. 468
+
+In addition to the continuous time model $(26.8)$, a natural discrete time model is obtained by considering the population sizes at the sequence of times at which disturbances occur. That is,
+
+\[
+\fitformula{N _ {n} = \mathcal {D} _ {n} N (\tau_ {n} ^ {-}), \quad n = 0, 1, 2, \ldots , \quad \tau_ {0} ^ {-} = 0, \quad X _ {0} = 1,}\tag{26.9}
+\]
+
+where $N_{n}$ is the random size of the population immediately after the nth episodic disturbance. The left-hand limit
+
+\[
+\fitformula[1.0]{N (\tau_ {n} -) = \lim _ {t \uparrow \tau_ {n}} N (t)}
+\]
+
+refers to the population size just before the nth disturbance. That such discrete parameter Markov processes may be viewed as i.i.d. iterated maps $^{9}$ can be used to great advantage, especially for non-irreducible Markov processes, will naturally emerge for this application.
+\par
+% Source PDF p. 468
+
+\textbf{Theorem 26.1} (Threshold for Convergence in Distribution) Let $\tau_{n}$ be a sequence of arrival times of a Poisson process with intensity $\lambda > 0$ and $\mathcal{D}_n$ be a sequence of i.i.d. random disturbance variables on [0, 1] which is independent of the Poisson process. Consider $G_{\theta}(N) = rN(1 - (N / k)^{\theta})$ for some $r > 0$, $\theta > 0$, and $k > 0$.
+
+a. If $\mathbb{E}[\ln (\mathcal{D}_1)] + \frac{r}{\lambda} > 0$, then $\{N_n\}_{n=0}^{\infty}$ converges in distribution to a unique invariant distribution with support on $(0, k)$.
+
+b. If $\mathbb{E}\left[\ln(\mathcal{D}_{1})\right]+\frac{r}{\lambda}<0$, then $\{N_{n}\}_{n=0}^{\infty}$ converges in distribution to 0. Moreover, in this case, the convergence to $\delta_{\{0\}}$ is exponentially fast in the (Prokhorov) metric of convergence in distribution.
+
+\textbf{Proof} The proof relies on some ergodic theory for discrete parameter Markov processes represented as i.i.d. iterated random maps in rather interesting ways.
+
+The specific conditions employed to prove the existence of unique invariant probabilities can be found in from Bhattacharya and Waymire (2022), Theorem 18.6, Bhattacharya and Majumdar (2007), Theorems 3.1 and 7.1, or in Diaconis and Freedman (1999). First, let us note that the discrete-time disturbance model associated with (26.7) is
+
+\footnotetext[9]{See Bhattacharya and Waymire (2022), Bhattacharya and Majumdar (2007), Diaconis and Freedman (1999), Schreiber (2012) for a more general perspective.}
+
+% Source PDF p. 469
+
+\[
+\fitformula{N _ {n} = \mathcal {D} _ {n} \frac {1}{(\frac {1}{k ^ {\theta}} (1 - e ^ {- r \theta T _ {n}}) + \frac {1}{N _ {n - 1} ^ {\theta}} e ^ {- r \theta T _ {n}}) ^ {1 / \theta}}, \qquad (n \geq 1).}\tag{26.10}
+\]
+
+The reciprocal transform for the analysis of the Richards growth model is given by $J_{n} = 1 / N_{n}^{\theta}\in (k^{1 - \theta},\infty)$. Define $Y_{n} = \exp (-r\theta T_{n})$, $A_{n} = Y_{n}\mathcal{D}_{n}^{-\theta}$, and $B_{n} = (1 - Y_{n})k^{-\theta}\mathcal{D}_{n}^{-\theta}$. One then has
+
+\[
+\fitformula{J _ {n} = A _ {n} J _ {n - 1} + B _ {n}, \qquad J _ {0} = 1 / N _ {0} ^ {\theta}.}\tag{26.11}
+\]
+
+From (26.11) it follows from the ergodic theory (cited above) for iterated affine random maps on the complete and separable metric space $[\frac{1}{k},\infty)$ that under the condition that
+
+\[
+\fitformula{\mathbb {E} \ln A _ {1} <   0, \quad \mathbb {E} (\ln B _ {1}) ^ {+} <   \infty ,}\tag{26.12}
+\]
+
+$J_{n} = 1/N_{n}^{\theta}$, evolves to a unique, invariant distribution on $[k^{-\theta}, \infty)$. These conditions are readily checked. From this the assertion (a) follows because the map $x \to 1/x^{\theta}$ of $(0, k]$ onto $[k^{-\theta}, \infty)$ is continuous with a continuous inverse.
+
+The recursion $(26.10)$ can also be directly expressed as iterated random function dynamics,
+
+\[
+\fitformula{N _ {n} = \gamma_ {\mathcal {A} ^ {(n)}} \circ \gamma_ {\mathcal {A} ^ {(n - 1)}} \circ \dots \circ \gamma_ {\mathcal {A} ^ {(1)}} (N _ {0}),}\tag{26.13}
+\]
+
+where the random vectors
+
+\[
+\fitformula[1.0]{\mathcal {A} ^ {(i)} = (\alpha_ {1} ^ {(i)}, \alpha_ {2} ^ {(i)}), \quad i \geq 1,}
+\]
+
+are i.i.d. with independent components such that $\alpha_{1} = \mathcal{D}_{1}\in (0,1)$, $\alpha_{2}$ is exponentially distributed with parameter $\lambda >0$, and
+
+\[
+\fitformula{\gamma_ {\mathcal {A}} (x) \equiv \gamma_ {(\alpha_ {1}, \alpha_ {2})} (x) = \alpha_ {1} \frac {1}{\frac {1}{k ^ {\theta}} (1 - e ^ {- r \alpha_ {2}}) + \frac {1}{x ^ {\theta}} e ^ {- r \alpha_ {2}}}.}\tag{26.14}
+\]
+
+To prove (b) observe that these iterated maps are Lipschitz maps on the complete and separable metric space $[0, k]$ with Lipschitz coefficient $\alpha_{1}e^{r\alpha_{2}}$. Moreover $\delta_{\{0\}}$ is the unique invariant probability, with exponential convergence, under the condition (cited above) that
+
+\[
+\fitformula[1.0]{0 > \mathbb {E} \ln (\alpha_ {1} e ^ {r \alpha_ {2}}) = \mathbb {E} \ln \mathcal {D} _ {1} + \frac {r}{\lambda}.}
+\]
+
+% Source PDF p. 470
+
+\textbf{Remark 26.1} While the threshold condition does not depend on the parameter $\theta$, when it exists, the details of the asymptotic distribution will depend on $\theta$.
+
+The following theorem describes the relationship between steady state distributions of the continuous and discrete time evolutions. $^{10}$ Let us review that between disturbances, the deterministic law of evolution of the population continuously in time is given by an equation of the general form
+
+\[
+\fitformula{\frac {d N (t)}{d t} = G _ {\theta} (N (t)), \quad N (0) = x,}\tag{26.15}
+\]
+
+whose solution from (26.6) may be expressed as
+
+\[
+\fitformula[1.0]{N (t) = g _ {\theta} (t, x), t \geq 0, x > 0,}
+\]
+
+where the population flows $x \to g_{\theta}(t, x)$ are continuous, one-to-one maps with a continuous inverse, such that $g_{\theta}(0, x) = x$, and $g_{\theta}(s + t, x) = g_{\theta}(t, g_{\theta}(s, x))$, $s, t \geq 0$, x > 0. In particular, the uninterrupted evolutions considered here have unique solutions at all times for a given initial value. Also, the discrete-time post-disturbed population model is given by
+
+\[
+\fitformula{N _ {0} = x, \quad N _ {n} = \mathcal {D} _ {n} g _ {\theta} (T _ {n}, N _ {n - 1}), n = 1, 2, \ldots .}\tag{26.16}
+\]
+\par
+% Source PDF p. 470
+
+\textbf{Theorem 26.2} (Continuous and Discrete Time Invariant Distributions) Let $g_{\theta}(t,x)$ be the flow of the deterministic system (26.15). Then
+
+a. Given an invariant distribution $\pi$ for the discrete time post-disturbance population model (26.16), let Y be a random variable with distribution $\pi$, and let T be an exponentially distributed random variable with parameter $\lambda$, independent of Y. Then
+
+\[
+\fitformula[1.0]{\mu (C) = P (g _ {\theta} (T, Y) \in C), \quad C \subset (0, \infty),}
+\]
+
+is an invariant probability measure for the corresponding continuous time disturbance model (26.8).
+
+b. Given an invariant probability measure $\mu$, for the continuous time disturbance model (26.8), let Y be a random variable with distribution $\mu$, and let X be distributed as the random disturbance factor $D_{1}$ in $(0,1)$, independent of Y. Then
+
+\[
+\fitformula[1.0]{\pi (C) = P (X Y \in C), \quad C \subset (0, \infty),}
+\]
+
+\footnotetext[10]{This result follows as a special case of a much more general theory for piecewise deterministic Markov processes given by Costa (1990). A proof for a more general class of growth rates is also provided in Peckham et al. (2018).}
+
+% Source PDF p. 471
+
+is an invariant distribution for the corresponding discrete time post-disturbance model (26.16).
+
+\textbf{Proof} For an invariant probability $\mu$, continuous time evolution can be expressed in terms of the semigroup of linear contraction operators defined on $L^{2}(\mu)$ by
+
+\[
+\fitformula[1.0]{T (t) f (x) = \mathbb {E} _ {x} f (N (t)), \quad t \geq 0, x > 0,}
+\]
+
+via its infinitesimal generator given by
+
+\[
+\fitformula[1.0]{A f (x) = \frac {d}{d t} f (g _ {\theta} (t, x)) | _ {t = 0} + \lambda \{\mathbb {E} f (X x) - f (x) \}.}
+\]
+
+To derive this simply observe that up to $o(t)$ error as $t \downarrow 0$, either one or no disturbance will occur in the time interval $[0, t)$. Thus
+
+\[
+\fitformula[1.0]{\frac {T (t) f (x) - f (x)}{t} = \frac {f (g _ {\theta} (t , x)) e ^ {- \lambda t} - f (x)}{t} + \frac {1}{t} \int_ {0} ^ {t} \mathbb {E} \left(f (X g _ {\theta} (s, x))\right) \lambda e ^ {- \lambda s} d s + o (t).}
+\]
+
+The first term is, by the product differentiation rule,
+
+\[
+\fitformula[1.0]{\begin{array}{r l} & {\frac {f (g _ {\theta} (t , x)) e ^ {- \lambda t} - f (g _ {\theta} (0 , x)) e ^ {- \lambda 0}}{t} \to \frac {d}{d t} f (g _ {\theta} (t, x)) e ^ {- \lambda t} | _ {t = 0}} \\ & {\qquad = \frac {d}{d t} f (g _ {\theta} (t, x)) | _ {t = 0} - \lambda f (x).} \end{array}}
+\]
+
+The second term is $\lambda \mathbb{E}f(Xx)$ in the limit as $t\downarrow 0$.
+
+Since $\mu$ is an invariant probability for this continuous time evolution, then one has from the adjoint (Fokker-Planck) equation $A^{*}\mu = \frac{d}{dt}\mu = 0$ for the adjoint operator. In particular, for f belonging to the domain of A as an (unbounded) operator on $L^{2}(\mu)$,
+
+\[
+\fitformula[1.0]{0 = <   f, A ^ {*} \mu > = <   A f, \mu > = \int_ {0} ^ {\infty} A f (x) \mu (d x), f \in \mathcal {D} _ {A} \subset L ^ {2} (\mu).}
+\]
+
+In the case of the discrete time evolution, the one-step transition operator is defined by
+
+\[
+\fitformula[1.0]{M f (x) = \mathbb {E} f (X g _ {\theta} (T, x)), x > 0.}
+\]
+
+The condition for $\pi$ to be an invariant probability for the discrete time evolution is that for $f\in L^{2}(\pi)\subset L^{1}(\pi)$,
+
+\[
+\fitformula[1.0]{\int_ {0} ^ {\infty} M f (x) \pi (d x) = \int_ {0} ^ {\infty} f (x) \pi (d x).}
+\]
+
+% Source PDF p. 472
+
+In particular, it suffices to consider indicator functions $f = 1_{C}, C \subset (0, \infty)$, in which case one has
+
+\[
+\fitformula[1.0]{\int_ {0} ^ {\infty} P (X g _ {\theta} (T, x) \in C) \pi (d x) = \pi (C).}
+\]
+
+These are the essential calculations required for the proofs of (a) and (b).
+
+Let's begin with part (a). First note from the definition of $\mu$ that
+
+\[
+\fitformula[1.0]{\int_ {0} ^ {\infty} A f (x) \mu (d x) = \int_ {0} ^ {\infty} \int_ {0} ^ {\infty} A f (g _ {\theta} (t, y)) \lambda e ^ {- \lambda t} d t \pi (d y).}
+\]
+
+Now, in view of the above calculation of A, one has
+
+\[
+\fitformula[1.0]{\int_ {0} ^ {\infty} A f (g _ {\theta} (t, y)) \lambda e ^ {- \lambda t} d t = \int_ {0} ^ {\infty} (\frac {\partial f (g _ {\theta} (t , x))}{\partial t} + \lambda [ \mathbb {E} f (X g _ {\theta} (t, x)) - f (g _ {\theta} (t, x) ]) \lambda e ^ {- \lambda t} d t.}
+\]
+
+After an integration by parts, this yields
+
+\[
+\fitformula[1.0]{\int_ {0} ^ {\infty} A f (g _ {\theta} (t, y)) \lambda e ^ {- \lambda t} d t = \lambda \{\mathbb {E} f (X g _ {\theta} (T, x)) - f (x) \}}
+\]
+
+Thus, using this and the invariance of $\pi$ for the discrete process, one has
+
+\[
+\fitformula[1.0]{\int_ {0} ^ {\infty} A f (x) \mu (d x) = \lambda \int_ {0} ^ {\infty} \{\mathbb {E} f (X g _ {\theta} (T, x)) - f (x) \} \pi (d x) = 0.}
+\]
+
+This proves part (a).
+
+To prove part (b), first apply A to the function $x \rightarrow P(Xg_{\theta}(T, x) \in C)$. First note from the composition property and an indicated change of variable
+
+\[
+\fitformula[1.0]{P (X g _ {\theta} (T, x) \in C) = P (X g _ {\theta} (T + t, x) \in C) = e ^ {\lambda t} \int_ {t} ^ {\infty} P (X g (s, x) \in C) \lambda e ^ {- \lambda s} d s.}
+\]
+
+In particular the first term of $AP(Xg_{\theta}(T,x)\in C)$ is
+
+\[
+\fitformula[1.0]{\frac {d}{d t} P (X g _ {\theta} (T, x) \in C) | _ {t = 0} = \lambda \{P (X g _ {\theta} (T + t, x) \in C) - P (X x \in C) \}.}
+\]
+
+Adding this to the second term yields
+
+\[
+\fitformula[1.0]{A P (X g _ {\theta} (T, x) \in C) = \lambda \left\{\int_ {0} ^ {\infty} P (X g _ {\theta} (T, y) \in C) P (X x \in d y) - P (X x \in C) \right\}.}
+\]
+
+Integrating with respect to the continuous time invariant distribution $\mu$ yields
+
+% Source PDF p. 473
+
+\[
+\fitformula[1.0]{0 = \lambda \int_ {0} ^ {\infty} \left\{\int_ {0} ^ {\infty} P (X g _ {\theta} (T, y) \in C) P (X x \in d y) - P (X x \in C) \right\} \mu (d x),}
+\]
+
+or equivalently
+
+\[
+\fitformula[1.0]{\int_ {0} ^ {\infty} \int_ {0} ^ {\infty} P (X g _ {\theta} (T, y) \in C) P (X x \in d y) \mu (d x) = \int_ {0} ^ {\infty} P (X x \in C) \mu (d x).}
+\]
+
+But since by definition $\pi(dy) = \int_0^\infty P(Xx \in dy)\mu(dx)$, this is precisely the condition
+
+\[
+\fitformula[1.0]{\int_ {0} ^ {\infty} P (X g _ {\theta} (T, y) \in C) \pi (d y) = \pi (C),}
+\]
+
+i.e., that $\pi$ is an invariant probability for the discrete time distribution.
+
+The following corollary demonstrates the relationship between invariant distributions of the discrete-time and continuous time stochastic processes as stated in general in Theorem 26.2 for the Richards growth model.
+\par
+% Source PDF p. 473
+
+\textbf{Corollary 26.3} Assume that the conditions of Theorem 26.1 hold and that
+
+\[
+\fitformula[1.0]{1 / p := r / \lambda > - \mathbb {E} \ln \mathcal {D} _ {1}.}
+\]
+
+Then the rescaled continuous time disturbed Richards model $\frac{N}{k}$ has the invariant cumulative distribution function
+
+\[
+\fitformula{\mu_ {k} (0, x ] = \int_ {0} ^ {x} (\frac {y ^ {- \theta} - x ^ {- \theta}}{y ^ {- \theta} - 1}) ^ {\frac {\lambda}{\theta r}} \pi_ {k} (d y) \quad 0 \leq x \leq 1,}\tag{26.17}
+\]
+
+where $\pi_k$ is the rescaled invariant distribution for the discrete-time distributed Richards model from (a) in Theorem 26.1.
+
+\textbf{Proof} Assume $r/\lambda > -\mathbb{E}(\ln \mathcal{D}_{1})$. Let $\pi_{k}(dx)$ denote the invariant distribution for the discrete-time post-disturbance Richards model, rescaled by k to a distribution on [0, 1]. That is if Y denotes a random variable with distribution $\pi(dx)$ on [0, k], then let $Y_{k} = k^{-1}Y$ and denote its distribution by $\pi_{k}(dx)$ on [0, 1]. Scaling the post-disturbance evolution accordingly, one has
+
+\[
+\fitformula[1.0]{\frac {N _ {n}}{k} = \mathcal {D} _ {n} [ e ^ {- r \theta t} + \left(\frac {N _ {n - 1}}{k}\right) ^ {- \theta} (1 - e ^ {- r \theta T}) ] ^ {- \frac {1}{\theta}}.}
+\]
+
+Thus, letting
+
+% Source PDF p. 474
+
+\[
+\fitformula[1.0]{g _ {\theta} (T, Y) = [ e ^ {- r \theta T} + Y _ {k} ^ {- \theta} (1 - e ^ {- r \theta T}) ] ^ {- \frac {1}{\theta}},}
+\]
+
+where T is exponentially distributed with parameter $\lambda > 0$ and independent of $Y_{k}$, by Theorem 26.2 the invariant distribution of the population size rescaled by $\frac{1}{k}$ can be computed as follows:
+
+\[
+\fitformula[1.0]{\begin{array}{l} P \left(g _ {\theta} (T, Y _ {k}) \leq x\right) = P (T \geq - \frac {1}{\theta r} \ln (\frac {x ^ {- \theta} - Y _ {k} ^ {- \theta}}{1 - Y _ {k} ^ {- \theta}}), Y _ {k} \leq x) \\ \qquad = \mathbb {E} [ \mathbf {1} _ {[ Y _ {k} \leq x ]} (\frac {x ^ {- \theta} - Y _ {k} ^ {- \theta}}{1 - Y _ {k} ^ {- \theta}}) ^ {\frac {\lambda}{\theta r}} ] \\ \qquad = \int_ {0} ^ {x} (\frac {y ^ {- \theta} - x ^ {- \theta}}{y ^ {- \theta} - 1}) ^ {\frac {\lambda}{\theta r}} \pi_ {k} (d y) \quad 0 \leq x \leq 1. \end{array}}
+\]
+\par
+% Source PDF p. 474
+
+\textbf{Corollary 26.4} Assume a uniformly distributed disturbance on $[0,1]$ and $\theta = 1$. Then the invariant distribution function for the (rescaled) population in the continuous time Richards (logistic) growth model is given by the Beta distribution
+
+\[
+\fitformula[1.0]{\mu_ {k} [ 0, x ] = C _ {p} x ^ {1 - p}, \quad 0 \leq x \leq q, p = \frac {\lambda}{r}.}
+\]
+
+\textbf{Proof} For uniformly distributed disturbances on $[0, 1]$ and $\theta = 1$, one has
+
+\[
+\fitformula[1.0]{1 / p = r / \lambda > 1 = - \mathbb {E} \ln \mathcal {D} _ {1}.}
+\]
+
+Thus the discrete parameter invariant probability exists, and one may compute as in the previous corollary that $Y_{k}$ has the pdf $C_p' (1 - y)^p y^{-p}, 0 \leq y \leq 1$. From here one has
+
+\[
+\fitformula[1.0]{\begin{array}{c} \mu_ {k} [ 0, x ] = \int_ {0} ^ {x} (\frac {y ^ {- 1} - x ^ {- 1}}{y ^ {- 1} - 1}) ^ {p} C _ {p} ^ {\prime} (1 - y) ^ {p} y ^ {- p} d y \\ = C _ {p} x ^ {1 - p}, \quad 0 \leq x \leq 1, p = \frac {\lambda}{r}. \end{array}}
+\]
+
+A natural extension of the disturbances introduced in this chapter would allow for climatic effects that could produce a gradual increase in the average frequency of disturbances in the Poisson process. That is, $\Lambda(t), t \geq 0$, would be replaced by a time-inhomogeneous Poisson process with a nondecreasing intensity function $\lambda(t), t \geq 0$, e.g., $\lambda(t) = t^{\theta}$, or $\lambda(t) = \log(1 + t), t \geq 0$. However, if $\int_{0}^{\infty}\lambda(t)dt=\infty$, then it is possible to homogenize the Poisson process by an appropriate (nonlinear) change in time scale (Exercise 3). Under such a time change, the general form of the model remains the same, but the parameters of the logistic curve then become time-dependent. Another way in which the model may be modified is to permit immigrations into the population after the catastrophic events. Such modifications could make interesting projects for further analysis.
+\par
+

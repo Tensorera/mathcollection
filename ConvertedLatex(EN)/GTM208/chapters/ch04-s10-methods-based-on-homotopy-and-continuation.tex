@@ -1,0 +1,367 @@
+\section*{4.10 Methods Based on Homotopy and Continuation}\addcontentsline{toc}{section}{4.10 Methods Based on Homotopy and Continuation}
+% Source PDF p. 246
+
+In this section we address the problem of finding the roots of an equation or the zeros of a mapping
+
+\[
+\fitformula{f (x) = 0}\tag{1}
+\]
+
+Here f can be a mapping from one Banach space to another, say $f : X \to Y$. This problem is so general that it includes systems of algebraic equations, integral equations, differential equations, and so on. We will describe a tactic called the continuation method for attacking this problem. The discussion is adapted from that in [KC].
+
+% Source PDF p. 247
+
+The fundamental idea of the continuation method is to embed the given problem in a one-parameter family of problems, using a parameter t that runs over the interval $[0,1]$. The original problem will correspond to t = 1, and another problem whose solution is known will correspond to t = 0. For example, we can define
+
+\[
+\fitformula{h (t, x) = t f (x) + (1 - t) g (x)}\tag{2}
+\]
+
+The equation $g(x) = 0$ should have a known solution. The next step is to select points $t_0, t_1, \ldots$ such that
+
+\[
+\fitformula{0 = t _ {0} <   t _ {1} <   t _ {2} <   \dots <   t _ {m} = 1}
+\]
+
+One then attempts to solve each equation $h(t_{i}, x) = 0$, $(0 \leqslant i \leqslant m)$. Assuming that some iterative method will be used (such as Newton's method), it makes sense to use the solution at the ith step as the starting point in computing a solution at the $(i + 1)$ st step.
+
+This whole procedure is designed to cure the difficulty that plagues Newton's method, viz., the need for a good starting point.
+
+The relationship (2), which embeds the original problem (1) in a family of problems, is an example of a homotopy that connects the two functions f and g. In general, a homotopy can be any continuous connection between f and g. Formally, a homotopy between two functions $f, g : X \to Y$ is a continuous map
+
+\[
+\fitformula{h: [ 0, 1 ] \times X \rightarrow Y}\tag{3}
+\]
+
+such that $h(0,x)=g(x)$ and $h(1,x)=f(x)$. If such a map exists, we say that f is homotopic to g. This is an equivalence relation among the continuous maps from X to Y, where X and Y can be any two topological spaces.
+
+An elementary homotopy that is often used in the continuation method is
+
+\[
+\fitformula{\begin{array}{c} {h (t, x) = t f (x) + (1 - t) \big [ f (x) - f (x _ {0}) \big ]} \\ {= f (x) + (t - 1) f (x _ {0})} \end{array}}\tag{4}
+\]
+
+Here $x_0$ can be any point in $X$, and it is clear that $x_0$ will be a solution of the problem when $t = 0$.
+
+If the equation $h(t,x)=0$ has a unique root for each $t\in[0,1]$, then that root is a function of t, and we can write $x(t)$ as the unique member of X that makes the equation $h(t,x(t))=0$ true. The set
+
+\[
+\fitformula{\left\{ \begin{array}{l l} x (t): 0 \leqslant t \leqslant 1 \end{array} \right\}}\tag{5}
+\]
+
+can be interpreted as an arc or curve in X, parametrized by t. This arc starts at the known point $x(0)$ and proceeds to the solution of our problem, $x(1)$. The continuation method determines this curve by computing points on it, $x(t_{0}), x(t_{1}), \ldots, x(t_{m})$.
+
+% Source PDF p. 248
+
+If the function $t \mapsto x(t)$ is differentiable and if h is differentiable, then the Implicit Function Theorems of Section 3.4, pages 136ff, enable us to compute $x'(t)$. By following this idea, we can describe the curve in Equation (5) by a differential equation. Assuming an arbitrary homotopy, we have
+
+\[
+\fitformula{0 = h (t, x (t))}\tag{6}
+\]
+
+Differentiating with respect to t, we obtain
+
+\[
+\fitformula{0 = h _ {1} (t, x (t)) + h _ {2} (t, x (t)) x ^ {\prime} (t)}\tag{7}
+\]
+
+in which subscripts denote partial derivatives. Thus
+
+\[
+\fitformula{x ^ {\prime} (t) = - \left[ h _ {2} (t, x (t)) \right] ^ {- 1} h _ {1} (t, x (t))}\tag{8}
+\]
+
+This is a differential equation for x. Its initial value is known, because $x(0)$ has been assumed to be known. Upon integrating this differential equation across the interval $0 \leqslant t \leqslant 1$ (usually by numerical procedures), one reaches the value $x(1)$, which is the solution to Equation (1).
+\par
+% Source PDF p. 248
+
+\noindent\textbf{Example 1.} Let $X = Y = \mathbb{R}^2$, and define
+
+\[
+\fitformula{f (x) = \left[ \begin{array}{c} \sin \xi_ {1} + e ^ {\xi_ {2}} - 3 \\ (\xi_ {2} + 3) ^ {2} - \xi_ {1} - 4 \end{array} \right] \quad x = (\xi_ {1}, \xi_ {2}) \in \mathbb {R} ^ {2}}
+\]
+
+A convenient homotopy is defined by Equation (4), and we select the starting point $x_{0} = (5, 3)$. The derivatives on the right side of Equation (8) are computed to be
+
+\[
+\fitformula{h _ {2} = f ^ {\prime} (x) = \left[ \begin{array}{c c} \cos \xi_ {1} & e ^ {\xi_ {2}} \\ - 1 & 2 \xi_ {2} + 6 \end{array} \right]}
+\]
+
+\[
+\fitformula{h _ {1} = f (x _ {0}) = \left[ \begin{array}{c} a \\ b \end{array} \right]}
+\]
+
+where $a = \sin 5 + e^3 - 3$ and $b = 27$. The inverse of $f'(x)$ is
+
+\[
+\fitformula{\left[ f ^ {\prime} (x) \right] ^ {- 1} = \frac {1}{\Delta} \left[ \begin{array}{c c} 2 \xi_ {2} + 6 & - e ^ {\xi_ {2}} \\ 1 & \cos \xi_ {1} \end{array} \right] \quad \Delta = 2 (\xi_ {2} + 3) \cos \xi_ {1} + e ^ {\xi_ {2}}}
+\]
+
+The differential equation that controls the path leading away from the point $x_{0}$ is Equation (8). In this concrete case it is a pair of ordinary differential equations:
+
+\[
+\fitformula{\left[ \begin{array}{c} \xi_ {1} ^ {\prime} \\ \xi_ {2} ^ {\prime} \end{array} \right] = \frac {- 1}{\Delta} \left[ \begin{array}{c c} 2 \xi_ {2} + 6 & - e ^ {\xi_ {2}} \\ 1 & \cos \xi_ {1} \end{array} \right] \left[ \begin{array}{c} a \\ b \end{array} \right] = \frac {- 1}{\Delta} \left[ \begin{array}{c} 2 a (\xi_ {2} + 3) - b e ^ {\xi_ {2}} \\ a + b \cos \xi_ {1} \end{array} \right]}
+\]
+
+When this system was integrated numerically on the interval $0 \leqslant t \leqslant 1$, the terminal value of x (at t = 1) was close to (12, 1). In order to find a more accurate solution, we can use Newton's iteration starting at the point produced by the homotopy method. The Newton iteration replaces any approximate root $x$ by $x - \delta$, the correction $\delta$ being defined by
+
+% Source PDF p. 249
+
+\[
+\fitformula{\delta = \left[ f ^ {\prime} (x) \right] ^ {- 1} f (x)}
+\]
+
+(These matters are the subject of Section 3.3, beginning at page 125.) In the current example, the vector $\delta$ is
+
+\[
+\fitformula{\left[ \begin{array}{c} \delta_ {1} \\ \delta_ {2} \end{array} \right] = \frac {1}{\Delta} \left[ \begin{array}{c c} 2 \xi_ {2} + 6 & - e ^ {\xi_ {2}} \\ 1 & \cos \xi_ {1} \end{array} \right] \left[ \begin{array}{c} \sin \xi_ {1} + e ^ {\xi_ {2}} - 3 \\ (\xi_ {2} + 3) ^ {2} - \xi_ {1} - 4 \end{array} \right]}
+\]
+
+Five steps of the Newton iteration produced these results:
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lll}
+\toprule
+ & $\xi_1$ & $\xi_2$ \\ \midrule
+k=0 & 12.000000000000000000 & 1.0000000000000000000 \\
+k=1 & 12.691334908752890571 & 1.0864168635941113213 \\
+k=2 & 12.628177397290770959 & 1.0777753827891591357 \\
+k=3 & 12.628268254380085321 & 1.0777773669468545670 \\
+k=4 & 12.628268254564651450 & 1.0777773669690025700 \\
+k=5 & 12.628268254564651450 & 1.0777773669690025700 \\ \bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{center}
+
+The curve $\{x(t):0\leqslant t\leqslant 1\}$ is shown in Figure 4.2
+
+\begin{center}\includegraphics[width=.66\linewidth,height=.34\textheight,keepaspectratio]{images/7a91e1e32535d2a49849c992986065d81719ee382179fb3a018c1b621e4c6855.jpg}\end{center}
+
+{\centering\small Figure 4.2\par}
+
+In an example such as this one, the differential equation need not be solved numerically with high precision, because the objective is to end at a point near the solution—in fact, near enough so that the classical Newton method will succeed if started at that point.
+
+A formal result that gives some conditions under which the homotopy method will succeed is as follows. This result is from [OR].
+
+\noindent\textbf{Theorem.} If $f: \mathbb{R}^n \to \mathbb{R}^n$ is continuously differentiable and if $\| f'(x)^{-1} \|$ is bounded on $\mathbb{R}^n$, then for any $x_0 \in \mathbb{R}^n$ there is a unique curve $\{x(t): 0 \leqslant t \leqslant 1\}$ in $\mathbb{R}^n$ such that $f(x(t)) + (t - 1)f(x_0) = 0$,
+
+% Source PDF p. 250
+
+$0 \leqslant t \leqslant 1$. The function $t \mapsto x(t)$ is a continuously-differentiable solution of the initial value problem $x' = -f'(x)^{-1} f(x_0)$, $x(0) = x_0$.
+
+Another way of describing the path $x(t)$ has been given by Garcia and Zangwill [GZ]. We start with the equation $h(t,x) = 0$, assuming now that $x \in \mathbb{R}^n$ and $t \in [0,1]$. A vector $y \in \mathbb{R}^{n+1}$ is defined by
+
+\[
+\fitformula{y = (t, \xi_ {1}, \xi_ {2}, \dots , \xi_ {n})}
+\]
+
+where $\xi_{1},\xi_{2},\ldots$ are the components of x. Thus our equation is simply $h(y)=0$. Each component of y, including t, is now allowed to be a function of an independent variable s, and we write $h(y(s))=0$. Differentiation with respect to s leads to the basic differential equation
+
+\[
+\fitformula{h ^ {\prime} (y) y ^ {\prime} (s) = 0}\tag{9}
+\]
+
+The variables $s$ and $t$ start at 0. The initial value of $x$ is $x(0) = x_0$. Thus suitable starting values are available for the differential equation (9).
+
+Since $f$ and $g$ are maps of $\mathbb{R}^n$ into $\mathbb{R}^n$, $h$ is a map of $\mathbb{R}^{n+1}$ into $\mathbb{R}^n$. The Fréchet derivative $h'(y)$ is therefore represented by an $n \times (n+1)$ matrix, $A$. The vector $y'(s)$ has $n+1$ components, which we denote by $\eta_1', \eta_2', \ldots, \eta_{n+1}'$. By appealing to the lemma below, we can obtain another form for Equation (9), namely
+
+\[
+\fitformula{\eta_ {j} ^ {\prime} = (- 1) ^ {j} \det (A _ {j}) \quad (1 \leqslant j \leqslant n + 1)}\tag{10}
+\]
+
+where $A_{j}$ is the $n \times n$ matrix that results from A by deleting its jth column. Let us illustrate this formalism with a problem similar to the one in Example 1.
+\par
+% Source PDF p. 250
+
+\noindent\textbf{Example 2.} Let $f$ be the mapping
+
+\[
+\fitformula{f (x) = \left[ \begin{array}{c} \xi_ {1} ^ {2} - 3 \xi_ {2} ^ {2} + 3 \\ \xi_ {1} \xi_ {2} + 6 \end{array} \right] \qquad x = (\xi_ {1}, \xi_ {2}) \in \mathbb {R} ^ {2}}
+\]
+
+We take the starting point $x_0 = (1, 1)$ and use the homotopy of Equation (4). Then
+
+\[
+\fitformula{h (t, x) = \left[ \begin{array}{c} \xi_ {1} ^ {2} - 3 \xi_ {2} ^ {2} + 2 + t \\ \xi_ {1} \xi_ {2} - 1 + 7 t \end{array} \right]}
+\]
+
+The differential equation (9) is given by
+
+\[
+\fitformula{\left[ \begin{array}{c c c} 1 & 2 \xi_ {1} & - 6 \xi_ {2} \\ 7 & \xi_ {2} & \xi_ {1} \end{array} \right] \left[ \begin{array}{l} t ^ {\prime} \\ \xi_ {1} ^ {\prime} \\ \xi_ {2} ^ {\prime} \end{array} \right] = \left[ \begin{array}{l} 0 \\ 0 \end{array} \right]}\tag{11}
+\]
+
+It is preferable to use Equation (10), however, and to write the differential equations in the form
+
+\[
+\fitformula{\left\{ \begin{array}{l l} t ^ {\prime} = - (2 \xi_ {1} ^ {2} + 6 \xi_ {2} ^ {2}) & \quad t (0) = 0 \\ \xi_ {1} ^ {\prime} = \xi_ {1} + 4 2 \xi_ {2} & \quad \xi_ {1} (0) = 1 \\ \xi_ {2} ^ {\prime} = - (\xi_ {2} - 1 4 \xi_ {1}) & \quad \xi_ {2} (0) = 1 \end{array} \right.}\tag{12}
+\]
+
+% Source PDF p. 251
+
+The derivatives in this system are with respect to s. Since we want t to run from 0 to 1, it is clear (from the equation governing t) that we must let s proceed to the left. Alternatively, we can appeal to the homogeneity in the system, and simply change the signs on the right side of (12). Following the latter course, and performing a numerical integration, we arrive at these two points:
+
+\[
+\fitformula{\begin{array}{l l} s = . 0 8 7, & t = . 9 6 9, \qquad \xi_ {1} = - 2. 9 4, \qquad \xi_ {2} = 1. 9 7 \\ s = . 0 8 8, & t = 1. 0 1 0, \qquad \xi_ {1} = - 3. 0 2, \qquad \xi_ {2} = 2. 0 1 \end{array}}
+\]
+
+Either of these can be used to start a Newton iteration, as was done in Example 1. The path generated by this homotopy is shown in Figure 4.3.
+
+\begin{center}\includegraphics[width=.66\linewidth,height=.34\textheight,keepaspectratio]{images/988398b040fb584542b26a0cf28301f58c393900f2981a024772a5134882391f.jpg}\end{center}
+
+{\centering\small Figure 4.3\par}
+
+A drawback to the method used in Example 2 is that one has no a priori knowledge of the value of s corresponding to t = 1. In practice, this may necessitate several computer runs.
+
+\noindent\textbf{Lemma.} Let A be an $n \times (n+1)$ matrix. A solution of the equation Ax = 0 is given by $x_{j} = (-1)^{j} \det(A_{j})$, where $A_{j}$ is the matrix A without its column j.
+
+\noindent\textbf{Proof.} Select any row (for example the ith row) in A and adjoin a copy of it as a new row at the top of A. This creates an $(n+1)\times(n+1)$ matrix B that is obviously singular, because row i of A occurs twice in B. In expanding the determinant of B by the elements in its top row we obtain
+
+\[
+\fitformula{0 = \det B = \sum_ {j = 1} ^ {n + 1} (- 1) ^ {j} a _ {i j} \det (A _ {j}) = \sum_ {j = 1} ^ {n + 1} a _ {i j} x _ {j}}
+\]
+
+Since this is true for $i = 1,2,\ldots ,n$, we have $Ax = 0$.
+
+The connection between the homotopy methods and Newton's method is deeper than may be seen at first glance. Let us start with the homotopy
+
+\[
+\fitformula{h (t, x) = f (x) - e ^ {- t} f (x _ {0})}
+\]
+
+In this equation $t$ will run from 0 to $\infty$. We seek a curve or path, $x = x(t)$, on which
+
+\[
+\fitformula{0 = h (t, x (t)) = f (x (t)) - e ^ {- t} f \left(x _ {0}\right)}
+\]
+
+% Source PDF p. 252
+
+As usual, differentiation with respect to t will lead to a differential equation describing the path:
+
+(13)
+
+\[
+\fitformula{0 = f ^ {\prime} (x (t)) x ^ {\prime} (t) + e ^ {- t} f (x _ {0}) = f ^ {\prime} (x (t)) x ^ {\prime} (t) + f (x (t))}\tag{14}
+\]
+
+\[
+\fitformula{x ^ {\prime} (t) = - f ^ {\prime} (x (t)) ^ {- 1} f (x (t))}
+\]
+
+If this differential equation is integrated using Euler's method and step size 1, the result is the formula
+
+\[
+\fitformula{x _ {n + 1} = x _ {n} - f ^ {\prime} (x _ {n}) ^ {- 1} f (x _ {n})}
+\]
+
+This is, of course, the formula for Newton's method. It is clear that one can expect to obtain better results by solving the differential equation (14) with a more accurate numerical method (incorporating a variable step size). These matters have been thoroughly explored by Smale and others. See, for example, [Sm].
+
+Application to Linear Programming. The homotopy method can be used to solve linear programming problems. This approach leads naturally to the algorithm proposed in 1984 by Karmarkar [Kar]. In explaining the homotopy method in this context, we follow closely the description in [BroS].
+
+Consider the standard linear programming problem
+
+\[
+\fitformula{\left\{ \begin{array}{l} \text { maximize } c ^ {T} x \\ \text { subject   to } A x = b \text { and } x \geqslant 0 \end{array} \right.}\tag{15}
+\]
+
+Here, $c \in \mathbb{R}^n$, $x \in \mathbb{R}^n$, $b \in \mathbb{R}^m$, and $A$ is an $m \times n$ matrix. We start with a feasible point, i.e., a point $x^0$ that satisfies the constraints. The feasible set is
+
+\[
+\fitformula{\mathcal {F} = \left\{x \in \mathbb {R} ^ {n}: A x = b \text { and } x \geqslant 0 \right\}}
+\]
+
+Our intention is to move from $x^{0}$ to a succession of other points, remaining always in F, and increasing the value of the objective function, $c^{T}x$. It is clear that if we move from $x^{0}$ to $x^{1}$, the difference $x^{1}-x^{0}$ must lie in the null space of A. We shall try to find a curve $t\mapsto x(t)$ in the feasible set, starting at $x^{0}$ and leading to a solution of the extremal problem. Our requirements are
+
+(i) $x(t)\geqslant 0$ for $t\geqslant 0$
+
+(ii) $Ax(t) = b$ for $t\geqslant 0$
+
+(iii) $c^{T}x(t)$ is increasing for $t \geqslant 0$.
+
+The curve will be defined by an initial-value problem:
+
+\[
+\fitformula{x ^ {\prime} = F (x) \quad x (0) = x ^ {0}}\tag{16}
+\]
+
+The task facing us is to determine a suitable $F$. In order to satisfy condition (i), we shall arrange that whenever a component $x_{i}$ approaches 0, its velocity $x_{i}'(t)$ shall also approach 0. This can be accomplished by letting $D(x)$ be the diagonal matrix
+
+\[
+\fitformula{D (x) = \left[ \begin{array}{c c c c} x _ {1} & & & 0 \\ & x _ {2} & & \\ & & \ddots & \\ 0 & & & x _ {n} \end{array} \right]}
+\]
+
+% Source PDF p. 253
+
+and assuming that for some bounded function G,
+
+\[
+\fitformula{F (x) = D (x) G (x)}\tag{17}
+\]
+
+If this is the case, then from Equations (15) and (17) we shall have
+
+\[
+\fitformula{x _ {i} ^ {\prime} = x _ {i} G _ {i} (x)}
+\]
+
+and clearly $x_{i}^{\prime}\to 0$ if $x_{i}\rightarrow 0$.
+
+In order to satisfy requirement (ii), it suffices to require $Ax' = 0$. Indeed, if $Ax' = 0$ then $Ax(t)$ is constant as a function of t. Since $Ax(0) = b$, we have $Ax(t) = b$ for all t. Since $x' = F = DG$, we must require ADG = 0. This is most conveniently arranged by letting G = PH, where H is any function, and P is the orthogonal projection onto the null space of AD.
+
+Finally, in order to secure property (iii), we should select H so that $c^{T}x(t)$ is increasing. Thus, we want
+
+\[
+\fitformula{0 <   \frac {d}{d t} \big (c ^ {T} x (t) \big) = c ^ {T} x ^ {\prime} = c ^ {T} F (x) = c ^ {T} D G = c ^ {T} D P H}
+\]
+
+A convenient choice for $H$ is $Dc$, for then we have, (using $v = Dc$),
+
+\[
+\fitformula{\begin{array}{r l} & c ^ {T} D P H = c ^ {T} D P D c = v ^ {T} P v = \langle v, P v \rangle \\ & \qquad = \langle v - P v + P v, P v \rangle = \langle P v, P v \rangle \geqslant 0 \end{array}}
+\]
+
+Notice that $v - Pv$ is orthogonal to the range of $P$, and $\langle v - Pv, Pv \rangle = 0$.
+
+The final version of our initial-value problem is
+
+\[
+\fitformula{x ^ {\prime} = D (x) P (x) D (x) c \quad x (0) = x ^ {0}}\tag{18}
+\]
+
+The theoretical formula for $P$ is
+
+\[
+\fitformula{P = I - (A D) ^ {T} \big [ (A D) (A D) ^ {T} \big ] ^ {- 1} A D}\tag{19}
+\]
+
+The validity of this depends upon $B \equiv AD$ having full rank, so that $BB^{T}$ will be nonsingular. This will, in turn, require $x_{i} > 0$ for each component. Thus the points $x(t)$ should remain in the interior of the set
+
+\[
+\fitformula{\left\{x: x \geqslant 0 \right\}}
+\]
+
+In particular, $x^{0}$ should be so chosen. In practice, Pv is computed not by (19) but by solving the equation $BB^{T}z = Bv$ and noting that
+
+\[
+\fitformula{P \symbfit {v} = \symbfit {v} - B ^ {T} \symbfit {z}}
+\]
+
+As mentioned earlier, the initial-value problem (18) need not be solved very accurately. A variation of the Euler Method can be used. Recall that the Euler Method for Equation (16) advances the solution by
+
+\[
+\fitformula{x (t + \delta) = x (t) + \delta x ^ {\prime} (t) = x (t) + \delta F (x)}
+\]
+
+% Source PDF p. 254
+
+Using this type of formula, we generate a sequence of vectors $x^0, x^1, \ldots$ by the equation
+
+\[
+\fitformula{x ^ {k + 1} = x ^ {k} + \delta_ {k} F (x ^ {k})}
+\]
+
+Although it is tempting to take $\delta_{k}$ as large as possible subject to the requirement $x^{k+1} \in F$, that will lead to a point $x^{k+1}$ having at least one zero component. As pointed out previously, that will introduce other difficulties. What seems to work well in practice is to take $\delta_{k}$ approximately 9/10 of the maximum possible step. This maximum step is easily computed; it is the maximum $\lambda$ for which $x^{k+1} \geqslant 0$. (The constraint Ax = b is maintained automatically.)
+\par
+

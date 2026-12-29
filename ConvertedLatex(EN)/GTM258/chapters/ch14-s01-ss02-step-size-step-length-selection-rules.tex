@@ -1,0 +1,118 @@
+\subsection*{14.1.2 Step-Size (Step-Length) Selection Rules}
+
+Once a descent direction $d_k$ is somehow chosen at the point $x_k$, the next iterate is given by
+
+\[
+\fitformula{x _ {k + 1} := x _ {k} + t _ {k} d _ {k}, \quad t _ {k} > 0,}
+\]
+
+where the step size $t_{k}$ is a suitably chosen quantity. One must exercise great caution in choosing $t_{k}$; improperly chosen $t_{k}$ may in fact lead to methods that do not converge to a local minimizer.
+
+We list here some step-length rules that have been proposed over the years:
+
+1. (Exact minimization rule) Choose $t_k$ such that
+
+\[
+\fitformula{f (x _ {k} + t _ {k} d _ {k}) \leq f (x _ {k} + t d _ {k}) \text {for all} t \geq 0,}
+\]
+
+that is, $x_{k} + t_{k}d_{k}$ is the global minimizer of t on the half-line $\{x_{k} + td_{k} : t \geq 0\}$. This rule may be very expensive or even impossible, except for some special classes of functions such as the quadratic function we will encounter in Section 14.2.
+
+2. (Limited minimization rule) Choose $t_{k}$ such that
+
+\[
+\fitformula{f (x _ {k} + t _ {k} d _ {k}) \leq f (x _ {k} + t d _ {k}) \text {   for   all   } 0 \leq t \leq s,}
+\]
+
+where s > 0 is some predetermined quantity.
+
+3. (Constant step-length rule)
+
+\[
+\fitformula{x _ {k + 1} = x _ {k} + \alpha d _ {k},}
+\]
+
+where $\alpha > 0$ is a fixed, predetermined constant.
+
+% Source PDF p. 374
+
+This rule works for some functions having special properties. For example, if $\nabla f(x)$ is a Lipschitz continuous function, that is, there exists a constant L > 0 such that
+
+\[
+\fitformula{\| \nabla f (y) - \nabla f (x) \| \leq L \| x - y \|,}
+\]
+
+then one can choose $\alpha_{k} = \| \nabla f(x_{k})\| /L$, that is, $x_{k + 1} = x_k - \nabla f(x_k) / L$; see Theorem 14.13 on page 373.
+
+4. (Armijo's rule) Fix $s > 0$, $0 < \beta < 1$, and $0 < \sigma < 1$, and test the inequality
+
+\[
+\fitformula{f (x _ {k}) - f (x _ {k} + \beta^ {i} s d _ {k}) \geq - \sigma (\beta^ {i} s) \langle \nabla f (x _ {k}), d _ {k} \rangle , i = 0, 1, 2, \ldots ,}\tag{14.3}
+\]
+
+iteratively, starting with i = 0.
+
+The idea here is that the decrease $f(x_{k}) - f(x_{k+1})$ in the function value should be sufficiently large. We first test the inequality (14.3) with i = 0, that is, with step size s,
+
+\[
+\fitformula{f (x _ {k}) - f (x _ {k} + s d _ {k}) \geq - \sigma s \langle \nabla f (x _ {k}), d _ {k} \rangle .}
+\]
+
+If the above inequality is satisfied, we set $x_{k+1} = x_k + sd_k$; otherwise, the decrease $f(x_k) - f(x_{k+1})$ in the function value is deemed not large enough, and we cut back the step size to $\beta s$: we set $x_{k+1} := x_k + \beta sd_k$ and test the inequality (14.3) with i = 1,
+
+\[
+\fitformula{f (x _ {k}) - f (x _ {k} + \beta s d _ {k}) \geq - \sigma \langle \nabla f (x _ {k}), \beta s d _ {k} \rangle ,}
+\]
+
+etc. This method is very practical. However, we need to prove the implicit claim that the iterations (14.3) will eventually terminate. Suppose the claim is false. If i in (14.3) is large, then $t := \beta^{i}s > 0$ is small, and (14.3) gives
+
+\[
+\fitformula{f (x _ {k} + t d _ {k}) > f (x _ {k}) + \sigma t \langle \nabla f (x _ {k}), d _ {k} \rangle .}
+\]
+
+Comparing this with
+
+\[
+\fitformula{f (x _ {k} + t d _ {k}) = f (x _ {k}) + t \langle \nabla f (x _ {k}), d _ {k} \rangle + o (t),}
+\]
+
+we obtain
+
+\[
+\fitformula{(\sigma - 1) \langle \nabla f (x _ {k}), d _ {k} \rangle + \frac {o (t)}{t} <   0;}
+\]
+
+letting $t \searrow 0$ gives
+
+\[
+\fitformula{(\sigma - 1) \langle \nabla f (x _ {k}), d _ {k} \rangle \leq 0,}
+\]
+
+a contradiction, because $\sigma - 1 < 0$ and $\langle \nabla f(x_k), d_k \rangle < 0$. The claim is proved.
+
+5. (Goldstein's rule) Fix $c \in (0, 1/2)$. Choose $t_k$ such that
+
+\[
+\fitformula{\begin{array}{c} f (x _ {k}) + (1 - c) t _ {k} \langle \nabla f (x _ {k}), d _ {k} \rangle \leq f (x _ {k} + t d _ {k}) \\ \leq f (x _ {k}) + c t _ {k} \langle \nabla f (x _ {k}), d _ {k} \rangle . \end{array}}
+\]
+
+% Source PDF p. 375
+
+As in Armijo's rule, the second inequality here requires that the function value of $f$ decrease sufficiently in going from the point $x_{k}$ to the new point $x_{k} + t_{k}d_{k}$. The first inequality can be thought of as requiring that the step size $t_k$ not be too small.
+
+6. (Wolfe's rule) Fix two constants $0 < c_{1} < c_{2} < 1$. Choose $t_k$ such that
+
+\[
+\fitformula{\begin{array}{c} f (x _ {k} + t d _ {k}) \leq f (x _ {k}) + c _ {1} t _ {k} \langle \nabla f (x _ {k}), d _ {k} \rangle , \\ \langle \nabla f (x _ {k} + t d _ {k}), d _ {k} \rangle \geq c _ {2} \langle \nabla f (x _ {k}), d _ {k} \rangle . \end{array}}\tag{14.4}
+\]
+
+The first inequality requires that the function value of f decrease sufficiently, and the second one requires that the step size $t_{k}$ be not too small; see Figure 14.1.
+
+This is a popular step-size selection rule in quasi-Newton methods.
+
+\begin{center}\includegraphics[width=.72\linewidth,height=.38\textheight,keepaspectratio]{images/92c14d424963f20b1ff318beced9b33aca283a40c83aece720535b4e48b1c607.jpg}\end{center}
+
+\noindent\textbf{Fig. 14.1.} Wolfe's step-length selection rule.
+\par
+% Source PDF p. 375
+

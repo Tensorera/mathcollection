@@ -1,0 +1,123 @@
+\subsection*{1.4.2 The Legendre-Jacobi-Kronecker Symbol}
+
+Let $p$ be an odd prime. Then it is easy to see that for a given integer $a$, the congruence
+
+\[
+\fitformula{x ^ {2} \equiv a \pmod {p}}
+\]
+
+can have either no solution (we say in this case that a is a quadratic non-residue mod p), one solution if $a \equiv 0 \pmod{p}$, or two solutions (we then say that a is a quadratic residue mod p). Define the Legendre symbol $\left(\frac{a}{p}\right)$ as being -1 if a is a quadratic non-residue, 0 if a = 0, and 1 if a is a quadratic residue. Then the number of solutions modulo p of the above congruence is $1 + \left(\frac{a}{p}\right)$. Furthermore, one can easily show that this symbol has the following properties (see e.g. [H-W]):
+\par
+% Source PDF p. 47
+
+\par\medskip\noindent\textbf{Proposition 1.4.6.}
+
+(1) The Legendre symbol is multiplicative, i.e.
+
+\[
+\fitformula{\left(\frac {a}{p}\right) \left(\frac {b}{p}\right) = \left(\frac {a b}{p}\right).}
+\]
+
+In particular, the product of two quadratic non-residues is a quadratic residue.
+
+(2) We have the congruence
+
+\[
+\fitformula{a ^ {(p - 1) / 2} \equiv \left(\frac {a}{p}\right) \quad (\mathrm{mod} p).}
+\]
+
+(3) There are as many quadratic residues as non-residues mod $p$, i.e. $(p - 1)/2$.
+
+We will see that the Legendre symbol is fundamental in many problems. Thus, we need a way to compute it. One idea is to use the congruence $a^{(p-1)/2} \equiv \left(\frac{a}{p}\right) \pmod{p}$. Using the powering Algorithm 1.2.1, this enables us to compute the Legendre symbol in time $O(\ln^{3}p)$. We can improve on this by using the Legendre-Gauss quadratic reciprocity law, which is itself a result of fundamental importance:
+\par
+% Source PDF p. 47
+
+\par\medskip\noindent\textbf{Theorem 1.4.7.} Let p be an odd prime. Then:
+
+\[
+\left(\frac {- 1}{p}\right) = (- 1) ^ {(p - 1) / 2}, \quad \left(\frac {2}{p}\right) = (- 1) ^ {(p ^ {2} - 1) / 8}.\tag{1}
+\]
+
+(2) If q is an odd prime different from p, then we have the reciprocity law:
+
+\[
+\fitformula{\left(\frac {p}{q}\right) \left(\frac {q}{p}\right) = (- 1) ^ {(p - 1) (q - 1) / 4}.}
+\]
+
+% Source PDF p. 48
+
+For a proof, see Exercises 16 and 18 and standard textbooks (e.g. [H-W], [Ire-Ros]).
+
+This theorem can certainly help us to compute Legendre symbols since $\binom{a}{p}$ is multiplicative in a and depends only on a modulo p. A direct use of Theorem 1.4.7 would require factoring all the numbers into primes, and this is very slow. Luckily, there is an extension of this theorem which takes care of this problem. We first need to extend the definition of the Legendre symbol.
+\par
+% Source PDF p. 48
+
+\par\medskip\noindent\textbf{Definition 1.4.8.} We define the Kronecker (or Kronecker-Jacobi) symbol $\left(\frac{a}{b}\right)$ for any $a$ and $b$ in $\mathbb{Z}$ in the following way.
+
+(1) If $b = 0$, then $\left(\frac{a}{0}\right) = 1$ if $a = \pm 1$, and is equal to 0 otherwise.
+
+(2) For $b \neq 0$, write $b = \prod p$, where the $p$ are not necessarily distinct primes (including $p = 2$), or $p = -1$ to take care of the sign. Then we set
+
+\[
+\fitformula{\left(\frac {a}{b}\right) = \prod \left(\frac {a}{p}\right),}
+\]
+
+where $\left(\frac{a}{p}\right)$ is the Legendre symbol defined above for $p > 2$, and where we define
+
+\[
+\fitformula{\left(\frac {a}{2}\right) = \left\{ \begin{array}{l l} 0, & \text {   if   a   is   even   } \\ (- 1) ^ {(a ^ {2} - 1) / 8}, & \text {   if   a   is   odd.   } \end{array} \right.}
+\]
+
+and also
+
+\[
+\fitformula{\left(\frac {a}{- 1}\right) = \left\{ \begin{array}{l l} 1, & i f a \geq 0 \\ - 1, & i f a <   0. \end{array} \right.}
+\]
+
+Then, from the properties of the Legendre symbol, and in particular from the reciprocity law 1.4.7, one can prove that the Kronecker symbol has the following properties:
+\par
+% Source PDF p. 48
+
+\par\medskip\noindent\textbf{Theorem 1.4.9.}
+
+(1) $\left(\frac{a}{b}\right) = 0$ if and only if $(a,b)\neq 1$
+
+(2) For all a, b and c we have
+
+\[
+\fitformula{\left(\frac {a b}{c}\right) = \left(\frac {a}{c}\right) \left(\frac {b}{c}\right), \quad \left(\frac {a}{b c}\right) = \left(\frac {a}{b}\right) \left(\frac {a}{c}\right) \quad i f b c \neq 0}
+\]
+
+(3) $b > 0$ being fixed, the symbol $\left(\frac{a}{b}\right)$ is periodic in $a$ of period $b$ if $b \not\equiv 2 \pmod{4}$, otherwise it is periodic of period $4b$.
+
+(4) $a \neq 0$ being fixed (positive or negative), the symbol $\left(\frac{a}{b}\right)$ is periodic in $b$ of period $|a|$ if $a \equiv 0$ or 1 (mod 4), otherwise it is periodic of period $4|a|$.
+
+(5) The formulas of Theorem 1.4.7 are still true if p and q are only supposed to be positive odd integers, not necessarily prime.
+
+% Source PDF p. 49
+
+Note that in this theorem (as in the rest of this book), when we say that a function $f(x)$ is periodic of period b, this means that for all x, $f(x+b)=f(x)$, but b need not be the smallest possible period.
+\par
+% Source PDF p. 49
+
+\par\medskip\noindent\textbf{Theorem 1.4.9} is a necessary prerequisite for any study of quadratic fields, and the reader is urged to prove it by himself (Exercise 17).
+
+As has been mentioned, a consequence of this theorem is that it is easy to design a fast algorithm to compute Legendre symbols, and more generally Kronecker symbols if desired.
+
+\par\medskip\noindent\textbf{Algorithm 1.4.10} (Kronecker). Given $a, b \in \mathbb{Z}$, this algorithm computes the Kronecker symbol $\left(\frac{a}{b}\right)$ (hence the Legendre symbol when $b$ is an odd prime).
+
+\par\noindent\textbf{1. [Test b equal to 0]} If b = 0 then output 0 if $|a| \neq 1$, 1 if $|a| = 1$ and terminate the algorithm.
+
+\par\noindent\textbf{2. [Remove 2's from b]} If a and b are both even, output 0 and terminate the algorithm. Otherwise, set $v \leftarrow 0$ and while b is even set $v \leftarrow v + 1$ and $b \leftarrow b/2$. Then if v is even set $k \leftarrow 1$, otherwise set $k \leftarrow (-1)^{(a^{2}-1)/8}$ (by table lookup, not by computing $(a^{2}-1)/8$). Finally if b < 0 set $b \leftarrow -b$, and if in addition a < 0 set $k \leftarrow -k$.
+
+\par\noindent\textbf{3. [Finished?]} (Here $b$ is odd and $b > 0$.) If $a = 0$ then output 0 if $b > 1$, $k$ if $b = 1$, and terminate the algorithm. Otherwise, set $v \leftarrow 0$ and while $a$ is even do $v \leftarrow v + 1$ and $a \leftarrow a / 2$. If $v$ is odd set $k \leftarrow (-1)^{(b^2 - 1) / 8} k$.
+
+\par\noindent\textbf{4. [Apply reciprocity]} Set
+
+\[
+\fitformula{k \leftarrow (- 1) ^ {(a - 1) (b - 1) / 4} k,}
+\]
+
+(using if statements and no multiplications), and then $r \leftarrow |a|$, $a \leftarrow b \mod r$, $b \leftarrow r$ and go to step 3.
+\par
+

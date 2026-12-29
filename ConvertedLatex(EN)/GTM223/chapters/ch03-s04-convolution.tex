@@ -1,0 +1,160 @@
+\section*{3.4 Convolution}\addcontentsline{toc}{section}{3.4 Convolution}
+% Source PDF p. 62
+
+In control theory, for example, one studies the effect on an incoming signal by a “black box” that transforms it into an “outsignal”:
+
+\begin{center}\includegraphics[width=.66\linewidth,height=.36\textheight,keepaspectratio]{images/7c281b0697bd29e86ed0c356e8d6365d59891a7e2934e240aab5d3f9a500ec5e.jpg}\end{center}
+
+Let the insignal be represented by the function $t \mapsto x(t)$, $t \geq 0$, and the outsignal by $t \mapsto y(t)$, $t \geq 0$. We assume that the system has four important properties:
+
+(a) it is linear, which means that a linear combination of inputs results in the corresponding linear combination of outputs;
+
+(b) it is translation invariant, which means, loosely, that the black box operates in the same way at all points in time;
+
+(c) it is continuous in the sense that “small” changes in the input generate “small” changes in the output (which should be formulated more precisely when necessary);
+
+(d) it is causal, i.e., the outsignal at a certain moment t does not depend on the insignal at moments later than t.
+
+It can then be shown (see Appendix A) that there exists a function $t \mapsto g(t)$, $t \geq 0$, such that
+
+\[
+\VolumeFit[.85\linewidth]{$\displaystyle
+y (t) = \int_{0}^{t} x (u) g (t - u) d u = \int_{0}^{t} x (t - u) g (u) d u.
+$}\tag{3.8}
+\]
+
+The function g can be said to contain all information about the system.
+
+The formula (3.8) is an example of a notion called the convolution of the two functions x and g. (We shall encounter other versions of convolution in other parts of this book.) We shall now study this notion from a mathematical point of view.
+
+Thus, we assume that $f$ and $g$ are two functions, both belonging to $\mathcal{E}$. The convolution $f * g$ is a new function defined by the formula
+
+\[
+\VolumeFit{$\displaystyle
+(f * g) (t) = f * g (t) = \int_{0}^{t} f (u) g (t - u) d u, \quad t \geq 0.
+$}
+\]
+
+It is not hard to see that this function is continuous on $[0,\infty[$, and it might possibly belong to E. Indeed, it is not very difficult to show directly that if $f \in E_{k_{1}}$ and $g \in E_{k_{2}}$, then $f * g \in E_{k}$ for all $k > \max(k_{1}, k_{2})$. (See Exercise 3.38.) Using the notation $\sigma_{0}(f)$, introduced after Theorem 3.1, we could express this as $\sigma_{0}(f * g) \leq \max\big(\sigma_{0}(f), \sigma_{0}(g)\big)$.
+
+% Source PDF p. 63
+
+Convolution can be regarded as an operation for functions, a sort of “multiplication.” For this operation a few simple rules hold; the reader is invited to check them out:
+
+\[
+\VolumeFit{$\displaystyle
+\begin{array}{c c} f * g = g * f & \text{(commutative law)} \\ f * (g * h) = (f * g) * h & \text{(associative law)} \\ f * (g + h) = f * g + f * h & \text{(distributive law)} \end{array}
+$}
+\]
+\par
+% Source PDF p. 63
+
+\textbf{Example 3.14.} Let $f(t) = e^t$, $g(t) = e^{-2t}$. Then
+
+\[
+\VolumeFit{$\displaystyle
+\begin{array}{c} {f * g (t) = \int_{0}^{t} e^{u} e^{- 2 (t - u)} d u = \int_{0}^{t} e^{u - 2 t + 2 u} d u = e^{- 2 t} \int_{0}^{t} e^{3 u} d u} \\ {= e^{- 2 t} \left[ \frac{1}{3} e^{3 u} \right]_{u = 0}^{u = t} = \frac{1}{3} e^{- 2 t} \big (e^{3 t} - 1 \big) = \frac{e^{t} - e^{- 2 t}}{3}.} \end{array}
+$}
+\]
+\par
+% Source PDF p. 63
+
+\textbf{Example 3.15.} If $g(t) = 1$, then $f * g(t) = \int_{0}^{t} f(u) du$. Thus, “integration” can be considered to be convolution with the function 1. \ensuremath{\square}
+
+When dealing with convolutions, the Laplace transform is useful because of the following theorem.
+\par
+% Source PDF p. 63
+
+\textbf{Theorem 3.6} The Laplace transform of a convolution is the product of the Laplace transforms of the two convolution factors:
+
+\[
+\VolumeFit{$\displaystyle
+\mathcal{L} [ f * g ] (s) = \widetilde{f} (s) \widetilde{g} (s).
+$}
+\]
+
+\textbf{Proof.} Let $s$ be so large that both $\widetilde{f}(s)$ and $\widetilde{g}(s)$ exist. We have agreed in section 3.1 that this means that the corresponding integrals converge absolutely. Now consider the improper double integral
+
+\[
+\VolumeFit{$\displaystyle
+\iint_{Q} | f (u) g (v) | e^{- s (u + v)} d u d v,
+$}
+\]
+
+where Q is the first quadrant in the uv plane. The integrated function being positive, the integral can be calculated just as we choose. For example, we can write
+
+\[
+\VolumeFit{$\displaystyle
+\begin{array}{c} \iint_{Q} | f (u) g (v) | e^{- s (u + v)} d u d v = \int_{0}^{\infty} d u \int_{0}^{\infty} | f (u) | | g (v) | e^{- s u} e^{- s v} d v \\ = \int_{0}^{\infty} | f (u) | e^{- s u} d u \int_{0}^{\infty} | g (v) | e^{- s v} d v. \end{array}
+$}
+\]
+
+The two one-dimensional integrals here are assumed to be convergent, which means that the double integral also converges. But this in turn means that the improper double integral without modulus signs,
+
+\[
+\VolumeFit{$\displaystyle
+\Phi (s) = \iint_{Q} f (u) g (v) e^{- s (u + v)} d u d v
+$}
+\]
+
+% Source PDF p. 64
+
+is absolutely convergent. It can then also be computed in any manner, and we do it in two ways. One way is imitating the previous calculation:
+
+\[
+\VolumeFit{$\displaystyle
+\begin{array}{c} \Phi (s) = \int_{0}^{\infty} d u \int_{0}^{\infty} f (u) g (v) e^{- s u} e^{- s v} d v \\ = \int_{0}^{\infty} f (u) e^{- s u} d u \int_{0}^{\infty} g (v) e^{- s v} d v = \widetilde{f} (s) \widetilde{g} (s). \end{array}
+$}
+\]
+
+Another way is integrating on triangles $D_T: u \geq 0, v \geq 0, u + v \leq T$. But
+
+\[
+\VolumeFit{$\displaystyle
+\begin{array}{r l} & {\int_{0}^{T} f * g (t) e^{- s t} d t = \int_{0}^{T} \biggl (\int_{0}^{t} f (u) g (t - u) d u \biggr) e^{- s u} d t} \\ & {= \int_{0}^{T} d t \int_{0}^{t} f (u) e^{- s u} g (t - u) e^{- s (t - u)} d u} \\ & {= \int_{0}^{T} f (u) e^{- s u} d u \int_{u}^{T} g (t - u) e^{- s (t - u)} d t = \left\{ \begin{array}{l} t - u = v \\ d t = d v \end{array} \right\}} \\ & {= \int_{0}^{T} f (u) e^{- s u} d u \int_{0}^{T - u} g (v) e^{- s v} d v} \\ & {= \iint_{D_{T}} f (u) g (v) e^{- s u} e^{- s v} d u d v \to \Phi (s)} \end{array}
+$}
+\]
+
+as $T\to \infty$. This proves the formula in the theorem.
+\par
+% Source PDF p. 64
+
+\textbf{Example 3.16.} As an illustration of the theorem we can take the situation in Example 3.14. There we have
+
+\[
+\VolumeFit{$\displaystyle
+\begin{array}{c} \widetilde{f} (s) = \frac{1}{s - 1}, \qquad \widetilde{g} (s) = \frac{1}{s + 2}, \\ \widetilde{f} (s) \widetilde{g} (s) = \frac{1}{(s - 1) (s + 2)} = \frac{\frac{1}{3}}{s - 1} - \frac{\frac{1}{3}}{s + 2} = \mathcal{L} [ f * g ] (s). \end{array}
+$}
+\]
+\par
+% Source PDF p. 64
+
+\textbf{Example 3.17.} Find a function f that satisfies the integral equation
+
+\[
+\VolumeFit{$\displaystyle
+f (t) = 1 + \int_{0}^{\infty} f (t - u) \sin u d u, \qquad t \geq 0.
+$}
+\]
+
+Solution. Suppose that $f \in \mathcal{E}$. Then we can transform the equation to get
+
+\[
+\VolumeFit{$\displaystyle
+\widetilde{f} (s) = \frac{1}{s} + \widetilde{f} (s) \cdot \frac{1}{s^{2} + 1},
+$}
+\]
+
+from which we solve
+
+\[
+\VolumeFit{$\displaystyle
+\widetilde{f} (s) = \frac{s^{2} + 1}{s^{2}} \cdot \frac{1}{s} = \frac{s^{2} + 1}{s^{3}} = \frac{1}{s} + \frac{1}{s^{3}},
+$}
+\]
+
+% Source PDF p. 65
+
+and we see that $f(t) = 1 + \frac{1}{2}t^{2}$ ought to be a solution. Indeed it is, because this function belongs to E, and then our successive steps make up a sequence of equivalent statements. (It is also possible to check the solution by substitution in the given integral equation. This should be done, if time permits.)
+\par
+

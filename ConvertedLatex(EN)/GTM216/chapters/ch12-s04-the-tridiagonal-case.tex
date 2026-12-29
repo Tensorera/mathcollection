@@ -1,0 +1,186 @@
+\section*{12.4 The Tridiagonal Case}\addcontentsline{toc}{section}{12.4 The Tridiagonal Case}
+% Source PDF p. 238
+
+We consider here the important case of tridiagonal matrices A, frequently encountered in the approximation of partial differential equations by finite differences or finite elements. The general structure of A is the following,
+
+\[
+A = \left( \begin{array}{c c c c c} x & x ^ {\prime} & 0 & \dots & 0 \\ x ^ {\prime \prime} & \ddots & \ddots & \ddots & \vdots \\ 0 & \ddots & \ddots & \ddots & 0 \\ \vdots & \ddots & \ddots & \ddots & y ^ {\prime} \\ 0 & \dots & 0 & y ^ {\prime \prime} & y \end{array} \right).
+\]
+
+In other words, the entries $a_{ij}$ are zero as soon as $|j-i| \geq 2$.
+
+Notice that in real cases, these matrices are blockwise tridiagonal instead of just tridiagonal. This means that the $A_{ij}$ s are matrices, the diagonal ones being square matrices. The decomposition A = D - E - F is done blockwise. The corresponding iterative methods, which are performed blockwise, need the inversion of the diagonal blocks, whose sizes are much smaller than n. These inversions are usually done by using a direct method. We do not detail here this extension of the classical methods. The analysis below can be adapted to this more realistic situation.
+
+The structure of the matrix allows us to write a useful algebraic relation:
+% Source PDF p. 238
+
+\textbf{Lemma 21.} Let $\mu$ be a nonzero complex number and $C$ a tridiagonal matrix, of diagonal $C_0$, of upper-triangular part $C_+$ and lower-triangular part $C_-$. Then
+
+\[
+\det C = \det \left(C _ {0} + \frac {1}{\mu} C _ {-} + \mu C _ {+}\right).
+\]
+
+\emph{Proof.} It is enough to observe that the matrix C is conjugate to
+
+\[
+C _ {0} + \frac {1}{\mu} C _ {-} + \mu C _ {+},
+\]
+
+by the nonsingular matrix
+
+% Source PDF p. 239
+
+\[
+Q _ {\mu} = \left( \begin{array}{c c c c} \mu & & & \\ & \mu^ {2} & 0 & \\ & & \ddots & \\ & 0 & \ddots & \\ & & & \mu^ {n} \end{array} \right).
+\]
+
+\hfill\ensuremath{\square}
+
+Let us apply the lemma to the computation of the characteristic polynomial $P_{\omega}$ of $\mathcal{L}_{\omega}$. We have
+
+\[
+\begin{array}{l} (\det D) P _ {\omega} (\lambda) = \det ((D - \omega E) (\lambda I _ {n} - \mathcal {L} _ {\omega})) \\ \qquad = \det ((\omega + \lambda - 1) D - \omega F - \lambda   \omega E) \\ \qquad = \det \left((\omega + \lambda - 1) D - \mu   \omega F - \frac {\lambda   \omega}{\mu} E\right), \end{array}
+\]
+
+for every nonzero $\mu$. Let us choose for $\mu$ any square root of $\lambda$. We then have
+
+\[
+\begin{array}{c} (\det D) P _ {\omega} (\mu^ {2}) = \det ((\omega + \mu^ {2} - 1) D - \mu \omega (E + F)) \\ = (\det D) \det ((\omega + \mu^ {2} - 1) I _ {n} - \mu \omega J), \end{array}
+\]
+
+hence the following lemma.
+% Source PDF p. 239
+
+\textbf{Lemma 22.} If $A$ is tridiagonal and $D$ invertible, then
+
+\[
+P _ {\omega} (\mu^ {2}) = (\mu \omega) ^ {n} P _ {J} \left(\frac {\mu^ {2} + \omega - 1}{\mu \omega}\right),
+\]
+
+where $P_{J}$ is the characteristic polynomial of the Jacobi matrix J.
+
+Let us begin with the analysis of a simple case, that of the Gauss–Seidel method, for which $G = L_{1}$.
+% Source PDF p. 239
+
+\textbf{Proposition 12.4} If A is tridiagonal and D invertible, then:
+
+1. $P_G(X^2) = X^n P_J(X)$, where $P_G$ is the characteristic polynomial of the Gauss-Seidel matrix $G$,
+
+2. $\rho(G)=\rho(J)^{2},$
+
+3. The Gauss–Seidel method converges if and only if the Jacobi method converges; in case of convergence, the Gauss–Seidel method converges twice as fast as the Jacobi method,
+
+4. The spectrum of $J$ is even: $\mathrm{Sp}J = -\mathrm{Sp}J$.
+
+\emph{Proof.} Point 1 comes from Lemma 22. The spectrum of G is thus formed of $\lambda = 0$ (which is of multiplicity $[(n+1)/2]$ at least) and of squares of the eigenvalues of J, which proves Point 2. Point 3 follows immediately. Finally, if $\mu \in SpJ$, then $P_{J}(\mu) = 0$, and also $P_{G}(\mu^{2}) = 0$, so that $(-\mu)^{n}P_{J}(-\mu) = 0$. Finally, either $P_{J}(-\mu) = 0$, or $\mu = 0 = -\mu$, in which case $P_{J}(-\mu)$ also vanishes. \hfill\ensuremath{\square}
+
+% Source PDF p. 240
+
+In fact, the comparison given in Point 3 of the proposition holds under various assumptions. For example (see Exercises 3 and 8), it holds true when D is positive and E, F are nonnegative.
+
+We go back to the SOR, with an additional hypothesis: the spectrum of J is real, and the Jacobi method converges. This property is satisfied, for instance, when A is Hermitian positive-definite, inasmuch as Theorem 12.1 and Proposition 12.4 ensure the convergence of the Jacobi method, and on the other hand J is similar to the Hermitian matrix $D^{-1/2}(E+F)D^{-1/2}$.
+
+We also select a real $\omega$, that is, $\omega \in (0,2)$, taking into account Proposition 12.2. The spectrum of $J$ is thus formed of the eigenvalues
+
+\[
+- \lambda_ {r} <   \dots <   - \lambda_ {1} \leq \lambda_ {1} <   \dots <   \lambda_ {r} = \rho (J) <   1,
+\]
+
+from Proposition 12.4. This notation does not mean that n is even: if n is odd, $\lambda_{1}=0$. Apart from the zero eigenvalue, which does not enter into the computation of the spectral radius, the eigenvalues of $L_{\omega}$ are the squares of the roots of
+
+\[
+\mu^ {2} + \omega - 1 = \mu \omega \lambda_ {a},\tag{12.3}
+\]
+
+for $1 \leq a \leq r$. Indeed, taking $-\lambda_{a}$ instead of $\lambda_{a}$ furnishes the same squares.
+
+Let us denote $\Delta(\lambda):=\omega^{2}\lambda^{2}+4(1-\omega)$ the discriminant of (12.3). If $\Delta(\lambda_{a})$ is nonpositive, both roots of (12.3) are complex conjugate, hence have modulus $|\omega-1|^{1/2}$. If instead it is strictly positive, the roots are real and of distinct modulus. One of them, denoted by $\mu_{a}$, satisfies $\mu_{a}^{2}>|\omega-1|$, the other one satisfying the opposite inequality.
+
+From Proposition 12.2, $\rho(\mathcal{L}_{\omega})$ is thus equal to one of the following.
+
+\textendash{} $|\omega - 1|$, if $\Delta(\lambda_a) \leq 0$ for every $a$, that is, if $\Delta(\rho(J)) \leq 0$.
+
+\textendash{} The maximum of the $\mu_{a}^{2}$ s defined above, otherwise.
+
+The first case corresponds to the choice $\omega\in[\omega_{J},2)$, where
+
+\[
+\omega_ {J} = 2 \frac {1 - \sqrt {1 - \rho (J) ^ {2}}}{\rho (J) ^ {2}} = \frac {2}{1 + \sqrt {1 - \rho (J) ^ {2}}} \in [ 1, 2).
+\]
+
+Then $\rho(\mathcal{L}_{\omega}) = \omega - 1$.
+
+The second case is $\omega\in(0,\omega_{J})$. If $\Delta(\lambda_{a})>0$, let us denote by $Q_{a}(X)$ the polynomial $X^{2}+\omega-1-X\omega\lambda_{a}$. The sum of its roots being positive, $\mu_{a}$ is the largest one; it is thus positive. Moreover, $Q_{a}(1)=\omega(1-\lambda_{a})>0$ shows that both roots belong to the same half-line of $\mathbb{R}\setminus\{1\}$. Their product has modulus less than or equal to one, therefore they are less than or equal to one. In particular,
+
+\[
+\left| \omega - 1 \right| ^ {1 / 2} <   \mu_ {a} <   1.
+\]
+
+This shows that $\rho(\mathcal{L}_{\omega}) < 1$ holds for every $\omega \in (0,2)$. Under our hypotheses, the relaxation method is convergent.
+
+% Source PDF p. 241
+
+If $\lambda_{a} \neq \rho(J)$, we have $Q_{r}(\mu_{a}) = \mu_{a}\omega(\lambda_{a} - \rho(J)) < 0$. Hence, $\mu_{a}$ lies between both roots of $Q_{r}$, so that $\mu_{a} < \mu_{r}$. Finally, the case $\Delta(\rho(J)) \geq 0$ furnishes $\rho(\mathcal{L}_{\omega}) = \mu_{r}^{2}$.
+
+There remains to analyze the dependence of $\rho(\mathcal{L}_{\omega})$ upon $\omega$. We have
+
+\[
+\left(2 \mu_ {r} - \omega \rho (J)\right) \frac {d \mu_ {r}}{d \omega} + 1 - \mu_ {r} \rho (J) = 0.
+\]
+
+Because $2\mu_r$ is larger than the sum $\omega\rho(J)$ of the roots and because $\mu_r, \rho(J) \in [0,1)$, one deduces that $\omega \mapsto \rho(\mathcal{L}_{\omega})$ is nonincreasing over $(0, \omega_J)$.
+
+We conclude that $\rho(\mathcal{L}_{\omega})$ reaches its minimum at $\omega_{J}$, that minimum being
+
+\[
+\omega_ {J} - 1 = \frac {1 - \sqrt {1 - \rho (J) ^ {2}}}{1 + \sqrt {1 - \rho (J) ^ {2}}}.
+\]
+% Source PDF p. 241
+
+\textbf{Theorem 12.2} (See Figure 12.1) Suppose that $A$ is tridiagonal, $D$ is invertible, and that the eigenvalues of $J$ are real and belong to $(-1, 1)$. Assume also that $\omega \in \mathbb{R}$.
+
+Then the relaxation method converges if and only if $\omega\in(0,2)$. Furthermore, the convergence rate is optimal for the parameter
+
+\[
+\omega_ {J} := \frac {2}{1 + \sqrt {1 - \rho (J) ^ {2}}} \in [ 1, 2),
+\]
+
+where the spectral radius of $\mathcal{L}_{\omega_J}$ is
+
+\[
+\left(\omega_ {J} - 1 =\right) \quad \frac {1 - \sqrt {1 - \rho (J) ^ {2}}}{1 + \sqrt {1 - \rho (J) ^ {2}}} = \left(\frac {1 - \sqrt {1 - \rho (J) ^ {2}}}{\rho (J)}\right) ^ {2}.
+\]
+
+\begin{center}
+\begin{minipage}{.8\linewidth}
+\centering
+\includegraphics[width=.58\linewidth]{images/80a64e08f659f343658a96ae939607a8a33b08a2e913936f5f52de8cb2108ef7.jpg}\par
+\small\textbf{Fig. 12.1} $\rho(\mathcal{L}_{\omega})$ in the tridiagonal case.
+\end{minipage}
+\end{center}
+
+% Source PDF p. 242
+
+\textendash{} We show in Exercise 7 that Theorem 12.2 extends to complex values of $\omega$: under the same assumptions, $\rho(\mathcal{L}_{\omega})$ is minimal at $\omega_J$, and the relaxation method converges if and only if $|\omega - 1| < 1$.
+
+\textendash{} The Gauss–Seidel method is not optimal in general; $\omega_{J}=1$ holds only when $\rho(J)=0$, although in practice $\rho(J)$ is close to 1. A typical example is the resolution of an elliptic PDE by the finite element method.
+
+For values of $\rho(J)$ that are not too close to 1, the relaxation method with optimal parameter $\omega_{J}$, although improving the convergence rate, is not overwhelmingly more efficient than Gauss–Seidel. In fact,
+
+\[
+\rho (G) / \rho (\mathscr {L} _ {\omega_ {J}}) = \left(1 + \sqrt {1 - \rho (J) ^ {2}}\right) ^ {2}
+\]
+
+lies between 1 (for $\rho(J)$ close to 1) and 4 (for $\rho(J)=0$ ), so that the ratio
+
+\[
+\log \rho (\mathcal {L} _ {\omega_ {J}}) / \log \rho (G)
+\]
+
+remains moderate, as long as $\rho(J)$ keeps away from 1. However, in the realistic case where $\rho(J)$ is close to 1, we have
+
+\[
+\log \rho (G) / \log \rho (\mathcal {L} _ {\omega_ {J}}) \approx \sqrt {\frac {1 - \rho (J)}{2}},
+\]
+
+which is very small. The number of iterations needed for a prescribed accuracy is multiplied by that ratio when one replaces the Gauss–Seidel method by the relaxation method with the optimal parameter.

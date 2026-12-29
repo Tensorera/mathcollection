@@ -1,0 +1,228 @@
+\section*{11.3 The Riesz and Lax–Milgram Theorems}\addcontentsline{toc}{section}{11.3 The Riesz and Lax–Milgram Theorems}
+% Source PDF p. 280
+
+To establish the foundation of finite element methods for boundary value problems we need to extend our tools from functional analysis.
+\par
+% Source PDF p. 280
+
+\noindent\textbf{Theorem 11.11} (Riesz) Let $X$ be a Hilbert space. Then for each bounded linear function $F: X \to \mathbb{C}$ there exists a unique element $f \in X$ such that
+\[
+F (u) = (u, f)\tag{11.22}
+\]
+% Source PDF p. 281
+
+for all $u \in X$. The norms of the element $f$ and the linear function $F$ coincide; i.e.,
+\[
+\| f \| = \| F \|.\tag{11.23}
+\]
+\noindent\emph{Proof.} Uniqueness follows from the observation that because of the positive definiteness of the scalar product, f = 0 is the only element representing the zero function F = 0 in the sense of (11.22). For $F \neq 0$ choose $w \in X$ with $F(w) \neq 0$. Since F is continuous, the nullspace
+\[
+N (F) = \{u \in X: F (u) = 0 \}
+\]
+can be seen to be a closed, and consequently, by Remark 3.40, a complete, subspace of the Hilbert space X. By the approximation Theorem 3.52 there exists the best approximation v to w with respect to $N(F)$. By Theorem 3.51 it satisfies $w - v \perp N(F)$. Then for g := w - v we have that
+\[
+(F (g) u - F (u) g, g) = 0, \quad u \in X,
+\]
+since $F(g)u - F(u)g \in N(F)$ for all $u \in X$. Hence,
+\[
+F (u) = \left(u, \frac{\overline {{F (g)}} g}{\| g \|^{2}}\right)
+\]
+for all $u \in X$, which completes the proof of (11.22).
+
+From (11.22) and the Cauchy–Schwarz inequality we have that
+\[
+| F (u) | \leq \| f \| \| u \|, \quad u \in X,
+\]
+whence $\| F\| \leq \| f\|$ follows. On the other hand, inserting $f$ into (11.22) yields
+\[
+\| f \|^{2} = F (f) \leq \| F \| \| f \|,
+\]
+and therefore $\|f\|\leq\|F\|$. This concludes the proof of the norm equality (11.23). $\square$
+\par
+% Source PDF p. 281
+
+\noindent\textbf{Definition 11.12} A linear operator $A: X \to X$ in a pre-Hilbert space $X$ is called strictly coercive if there exists a constant $c > 0$ such that
+\[
+\operatorname{Re} (A u, u) \geq c \| u \|^{2}\tag{11.24}
+\]
+for all $u \in X$.
+\par
+% Source PDF p. 281
+
+\noindent\textbf{Theorem 11.13} (Lax–Milgram) In a Hilbert space X a bounded and strictly coercive linear operator $A : X \to X$ has a bounded inverse $A^{-1} : X \to X$.
+
+\noindent\emph{Proof.} Using the Cauchy–Schwarz inequality, we can estimate
+\[
+\| A u \| \| u \| \geq \operatorname{Re} (A u, u) \geq c \| u \|^{2}.
+\]
+% Source PDF p. 282
+
+Hence
+\[
+\| A u \| \geq c \| u \|\tag{11.25}
+\]
+for all $u \in X$. From (11.25) we observe that $Au = 0$ implies $u = 0$; i.e., $A$ is injective.
+
+Next we show that the range $A(X)$ is closed. Let v be an element of the closure $\overline{A(X)}$ and let $(v_{n})$ be a sequence from $A(X)$ with $v_{n} \to v, n \to \infty$. Then we can write $v_{n} = Au_{n}$ with some $u_{n} \in X$, and from (11.25) we find that
+\[
+c \| u_{n} - u_{m} \| \leq \| v_{n} - v_{m} \|
+\]
+for all $n, m \in \mathbb{N}$. Therefore, $(u_n)$ is a Cauchy sequence in $X$ and converges: $u_n \to u, n \to \infty$, with some $u \in X$. Then $v = Au$, since $A$ is continuous, and $A(X) = \overline{A(X)}$ is proven.
+
+From Remark 3.40 we now have that $A(X)$ is complete. Let $w \in X$ be arbitrary and denote by $v$ its best approximation with respect to $A(X)$, which uniquely exists by Theorem 3.52. Then, by Theorem 3.51, we have $(w - v, u) = 0$ for all $u \in A(X)$. In particular, $(w - v, A(w - v)) = 0$. Hence, from (11.24) we see that $w = v \in A(X)$. Therefore, $A$ is surjective. Finally, the boundedness of the inverse
+\[
+\| A^{- 1} \| \leq \frac{1}{c}\tag{11.26}
+\]
+is a consequence of (11.25).
+\par
+% Source PDF p. 282
+
+\noindent\textbf{Definition 11.14} Let X be a complex (or real) linear space. Then a function $S: X \times X \to C$ (or IR) is called sesquilinear if it is linear with respect to the first variable and antilinear with respect to the second variable, i.e., if
+\[
+S (\alpha u + \beta v, w) = \alpha S (u, w) + \beta S (v, w)
+\]
+and
+\[
+S (u, \alpha v + \beta w) = \bar{\alpha} S (u, v) + \bar{\beta} S (u, w)
+\]
+for all $u, v, w \in X$ and $\alpha, \beta \in \mathbb{C}$ (or $\mathbb{R}$ ). A sesquilinear function on a normed space $X$ is called bounded if
+\[
+| S (u, v) | \leq C \| u \| \| v \|
+\]
+for all $u, v \in X$ and some positive constant $C$. It is called strictly coercive if
+\[
+\operatorname{Re} S (u, u) \geq c \| u \|^{2}
+\]
+for all $u \in X$ and some positive constant $c$.
+
+Note that for a real linear space, sesquilinear functions are bilinear functions, i.e., linear with respect to both variables. Each bounded and strictly coercive linear operator $A : X \rightarrow X$ in a pre-Hilbert space defines a bounded and strictly coercive sesquilinear function by
+
+% Source PDF p. 283
+\[
+S (u, v) := (u, A v), \quad u, v \in X.
+\]
+The converse of this statement is described by the following theorem.
+\par
+% Source PDF p. 283
+
+\noindent\textbf{Theorem 11.15} Let S be a bounded and strictly coercive sesquilinear function on a Hilbert space X. Then there exists a uniquely determined bounded and strictly coercive linear operator $A: X \to X$ such that
+\[
+S (u, v) = (u, A v)
+\]
+for all $u, v \in X$.
+
+\noindent\emph{Proof.} For each $v \in X$ the mapping $u \mapsto S(u, v)$ clearly defines a bounded linear function on X, since $|S(u, v)| \leq C \|u\| \|v\|$. By the Riesz Theorem 11.11 we can write $S(u, v) = (u, f)$ for all $u \in X$ and some $f \in X$. Therefore, setting $Av := f$ we define an operator $A : X \to X$ such that $S(u, v) = (u, Av)$ for all $u, v \in X$.
+
+To show that A is linear we observe that
+\[
+\begin{array}{r l} (u, \alpha A v + \beta A w) & = \bar{\alpha} (u, A v) + \bar{\beta} (u, A w) = \bar{\alpha} S (u, v) + \bar{\beta} S (u, w) \\ & = S (u, \alpha v + \beta w) = (u, A [ \alpha v + \beta w ]) \end{array}
+\]
+for all $u, v, w \in X$ and all $\alpha, \beta \in \mathbb{C}$. The boundedness of $A$ follows from
+\[
+\left\| A u \right\|^{2} = (A u, A u) = S (A u, u) \leq C \| A u \| \| u \|,
+\]
+and the strict coercivity of A is a consequence of the strict coercivity of S. To show uniqueness of the operator A we suppose that there exist two operators $A_{1}$ and $A_{2}$ with the property
+\[
+S (u, v) = (u, A_{1} v) = (u, A_{2} v)
+\]
+for all $u, v \in X$. Then we have $(u, A_1v - A_2v) = 0$ for all $u, v \in X$, which implies $A_1v = A_2v$ for all $v \in X$ by setting $u = A_1v - A_2v$.
+\par
+% Source PDF p. 283
+
+\noindent\textbf{Corollary 11.16} Let $S$ be a bounded and strictly coercive sesquilinear function and $F$ a bounded linear function on a Hilbert space $X$. Then there exists a unique $u \in X$ such that
+\[
+S (v, u) = F (v)\tag{11.27}
+\]
+for all $v \in X$.
+
+\noindent\emph{Proof.} By Theorem 11.15 there exists a uniquely determined bounded and strictly coercive linear operator $A$ such that
+\[
+S (v, u) = (v, A u)
+\]
+% Source PDF p. 284
+
+for all $u, v \in X$, and by Theorem 11.11 there exists a uniquely determined element $f$ such that
+\[
+F (v) = (v, f)
+\]
+for all $v \in X$. Hence, the equation (11.27) is equivalent to the equation
+\[
+A u = f.
+\]
+However, the latter equation is uniquely solvable as a consequence of the Lax–Milgram Theorem 11.13.
+
+Since the coercivity constants for $A$ and $S$ coincide, from (11.23) and (11.26) we conclude that
+\[
+\| u \| \leq \frac{1}{c} \| F \|\tag{11.28}
+\]
+for the unique solution $u$ of (11.27).
+
+Let $A: X \to X$ be a bounded linear operator. Then, given $f \in X$, solving the equation $Au = f$ obviously is equivalent to finding $u \in X$ such that
+\[
+(v, A u) = (v, f)\tag{11.29}
+\]
+for all $v \in X$. The Galerkin method, named after the Russian engineer Galerkin, is based on this observation, and given a finite-dimensional subspace $X_{n} \subset X$, it approximately solves (11.29) by an element $u_{n} \in X_{n}$ such that
+\[
+(v, A u_{n}) = (v, f)\tag{11.30}
+\]
+for all $v \in X_{n}$. By Theorems 3.51 and 3.52, the condition (11.30) is equivalent to the fact that the best approximations to $Au_{n}$ and to f with respect to $X_{n}$ coincide; i.e.,
+\[
+P_{n} A u_{n} = P_{n} f,\tag{11.31}
+\]
+where $P_{n}$ denotes the orthogonal projection operator from X onto $X_{n}$. The equivalence of (11.30) and (11.31) is the reason why the Galerkin method belongs to the so-called projection methods; i.e., the equation to be approximated is projected onto a finite-dimensional subspace.
+
+To analyze the Galerkin method we introduce a finite-dimensional operator $A_{n}: X_{n} \to X_{n}$ by $A_{n} := P_{n}A$. Then, by Theorem 3.51, we have
+\[
+(A_{n} u, u) = (P_{n} A u, u) = (A u, u) + (P_{n} A u - A u, u) = (A u, u)
+\]
+for all $u \in X_n$. Hence from the strict coercivity of $A$ we deduce that
+\[
+\operatorname{Re} (A_{n} u, u) \geq c \| u \|^{2}
+\]
+for all $u \in X_{n}$; i.e., $A_{n}: X_{n} \to X_{n}$ is strictly coercive with the same coercivity constant c as $A: X \to X$. This now can be employed to prove the following theorem.
+\par
+% Source PDF p. 285
+
+\noindent\textbf{Theorem 11.17} For a bounded and strictly coercive linear operator A the Galerkin equations (11.30) have a unique solution. It satisfies the error estimate
+\[
+\| u_{n} - u \| \leq M \inf_{v \in X_{n}} \| v - u \|,\tag{11.32}
+\]
+where $M$ is some constant depending on $A$ (and not on $X_{n}$ ).
+
+\noindent\emph{Proof.} Since $A_{n}: X_{n} \to X_{n}$ is strictly coercive with coercivity constant $c$, by the Lax-Milgram Theorem 11.13 we conclude that $A_{n}$ is bijective; i.e., the Galerkin equations (11.30) have a unique solution $u_{n} \in X_{n}$. The estimate (11.26) applied to the operator $A_{n}$ implies that
+\[
+\left\| A_{n}^{- 1} \right\| \leq \frac{1}{c}.\tag{11.33}
+\]
+For the error $u_{n} - u$ between the Galerkin approximation $u_{n}$ and the exact solution $u$ we can write
+\[
+u_{n} - u = (A_{n}^{- 1} P_{n} A - I) u = (A_{n}^{- 1} P_{n} A - I) (u - v)
+\]
+for all $v \in X_{n}$, since, trivially, we have $A_{n}^{-1}P_{n}Av = v$ for $v \in X_{n}$. By Theorem 3.52 we have $\|P_{n}\| = 1$, and therefore, using Remark 3.25 and (11.33) we can estimate
+\[
+\| A_{n}^{- 1} P_{n} A \| \leq \frac{1}{c} \| A \|,
+\]
+whence (11.32) follows.
+
+The error estimate of Theorem 11.17 is usually referred to as Céa's lemma, since it was first obtained by Céa in 1964. It indicates that the error in the Galerkin method is determined by how well the exact solution can be approximated by elements of the subspace $X_{n}$.
+
+By Corollary 11.16 the Galerkin method immediately carries over to the solution of the sesquilinear equation (11.27) and consists in finding $u_{n} \in X_{n}$ such that
+\[
+S (v, u_{n}) = F (v)\tag{11.34}
+\]
+for all $v \in X_n$.
+
+The practical solution of the Galerkin equations (11.30) reduces to the solution of a system of linear equations. If $w_{1},\ldots,w_{n}$ is a basis for $X_{n}$ (without loss of generality we assume the dimension of $X_{n}$ to be n), then for
+\[
+u_{n} = \sum_{k = 1}^{n} \alpha_{k} w_{k}
+\]
+the Galerkin equations (11.30) are equivalent to the system of linear equations
+\[
+\sum_{k = 1}^{n} \bar{\alpha}_{k} (w_{j}, A w_{k}) = (w_{j}, f), \quad j = 1, \dots , n.\tag{11.35}
+\]
+% Source PDF p. 286
+
+From this formulation it becomes obvious that the Galerkin method is only a semidiscrete method, since setting up the linear system requires the evaluation of scalar products and of the operator A applied to the basis elements. For a fully discrete method these computations, in general, need further approximations of integrals for the scalar products and of differential or integral operators. This also requires that the error analysis be amended accordingly, since the error estimate of Theorem 11.17 covers only the semidiscrete case.
+
+Having outlined the basic ideas of the Galerkin method and its error analysis within a few paragraphs, we want to point out clearly that the power and the art of the application of the Galerkin method for the approximate solution of differential and integral equations begins with the proper choice of the approximating subspace $X_{n}$ and the appropriate basis $w_{1},\ldots,w_{n}$ therein, corresponding to the operator A under consideration. However, it is beyond our goal to enter into this important topic in any detail aside from the short discussion in Section 11.5.
+\par
+

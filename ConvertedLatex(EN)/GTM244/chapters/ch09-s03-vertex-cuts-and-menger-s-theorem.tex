@@ -1,0 +1,84 @@
+\section*{VERTEX CUTS AND Menger'S THEOREM}\addcontentsline{toc}{section}{VERTEX CUTS AND Menger'S THEOREM}
+% Source PDF p. 215
+
+We now rephrase the definition of connectivity in terms of ‘vertex cuts’. This is not totally straightforward because complete graphs (and, more generally, graphs in which any two vertices are adjacent) have no such cuts. For this reason, we first determine the connectivities of these graphs.
+
+Distinct vertices x and y of $K_{n}$ are connected by one path of length one and n-2 internally disjoint paths of length two. It follows that $p(x,y)=n-1$ and that $\kappa(K_{n})=n-1$ for $n\geq2$. More generally, if the underlying simple graph of a graph G is complete, and x and y are joined by $\mu(x,y)$ links, there are $\mu(x,y)$ paths of length one, and n-2 internally disjoint paths of length two connecting x and y; thus $p(x,y)=n-2+\mu(x,y)$. Hence the connectivity of a nontrivial graph G in which any two vertices are adjacent is $n-2+\mu$, where $\mu$ is the minimum edge multiplicity in the graph. On the other hand, if x and y are nonadjacent, there are at most n-2 internally disjoint paths connecting x and y. Thus, if the underlying simple graph of a graph G is not complete, its connectivity $\kappa$ cannot exceed n-2. For such a graph, the connectivity is equal to the minimum number of vertices whose deletion results in a disconnected graph, as we now explain.
+
+Let $x$ and $y$ be distinct nonadjacent vertices of $G$. An $xy$-vertex-cut is a subset $S$ of $V \setminus \{x, y\}$ such that $x$ and $y$ belong to different components of $G - S$. We also say that such a subset $S$ separates $x$ and $y$. The minimum size of a vertex cut separating $x$ and $y$ is denoted by $c(x, y)$. This function, the local cut function of $G$, is not defined if either $x = y$ or $x$ and $y$ are adjacent. The matrix displayed in Figure 9.2c gives the values of the local cut function of the graph shown in Figure 9.2a.
+
+A vertex cut separating some pair of nonadjacent vertices of G is a vertex cut of G, and one with k elements is a k-vertex cut. A complete graph has no vertex cuts; moreover, the only graphs which do not have vertex cuts are those whose underlying simple graphs are complete. We now show that, if G has at least one pair of nonadjacent vertices, the size of a minimum vertex cut of G is equal to the connectivity of G. The main ingredient required is a version of Menger's Theorem which relates the two functions p and c.
+
+% Source PDF p. 216
+
+Finding the maximum number of internally disjoint $xy$-paths in a graph $G := G(x, y)$ amounts to finding the maximum number of internally disjoint directed $(x, y)$-paths in the associated digraph $D(x, y) := D(G)$. In turn, as noted in Section 8.3, the latter problem may be reduced to one of finding the maximum number of arc-disjoint directed $(x, y)$-paths in a related digraph $D'(x, y)$ (of order $2n - 2$), and this number can be determined by the Max-Flow Min-Cut Algorithm (7.9). Thus the Max-Flow Min-Cut Algorithm may be adapted to find, in polynomial time, the maximum number of internally disjoint $xy$-paths in $G$. The same algorithm will also return an $xy$-vertex-cut whose cardinality is equal to the maximum number of internally disjoint $xy$-paths, implying the validity of the following fundamental theorem of Menger (1927). We include here a simple inductive proof of this theorem due to Göring (2000), as an alternative to the above-mentioned constructive proof.
+
+For this purpose, we need the operation of shrinking a set of vertices in a graph. Let G be a graph and let X be a proper subset of V. To shrink X is to delete all edges between vertices of X and then identify the vertices of X into a single vertex. We denote the resulting graph by $G / X$.
+\par
+% Source PDF p. 216
+
+\par\medskip\noindent\textbf{Theorem 9.1 Menger's Theorem (Undirected Vertex Version)}
+
+In any graph $G(x,y)$, where x and y are nonadjacent, the maximum number of pairwise internally disjoint xy-paths is equal to the minimum number of vertices in an xy-vertex-cut, that is,
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle p (x, y) = c (x, y)$}\]
+
+\textbf{Proof} By induction on $e(G)$. For convenience, let us set $k := c_{G}(x, y)$. Note that $p_{G}(x, y) \leq k$, because any family P of internally disjoint xy-paths meets any xy-vertex-cut in at least $|P|$ distinct vertices. Thus it suffices to show that $p_{G}(x, y) \geq k$. We may assume that there is an edge e = uv incident neither with x nor with y; otherwise, every xy-path is of length two, and the conclusion follows easily.
+
+Set $H := G \setminus e$. Because H is a subgraph of G, $p_{G}(x,y) \geq p_{H}(x,y)$. Also, by induction, $p_{H}(x,y) = c_{H}(x,y)$. Furthermore, $c_{G}(x,y) \leq c_{H}(x,y) + 1$ because any xy-vertex-cut in H, together with either end of e, is an xy-vertex-cut in G. We therefore have:
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle p _ {G} (x, y) \geq p _ {H} (x, y) = c _ {H} (x, y) \geq c _ {G} (x, y) - 1 = k - 1$}\]
+
+We may assume that equality holds throughout; if not, $p_{G}(x,y) \geq k$ and there is nothing more to prove. Thus, in particular, $c_{H}(x,y) = k - 1$. Let $S := \{v_{1}, \ldots, v_{k-1}\}$ be a minimum xy-vertex-cut in H, let X be the set of vertices reachable from x in H - S, and let Y be the set of vertices reachable from y in
+
+% Source PDF p. 217
+
+\begin{center}\includegraphics[width=.72\linewidth,height=.48\textheight,keepaspectratio]{images/b06a0ac77b002212a2eac435efc0542d1c2bedb24bb24add2b3b9c8fdc9fecf2.jpg}\end{center}
+
+{\small\noindent Fig. 9.3. Proof of Menger's Theorem (9.1)\par}
+
+H - S. Because $|S| = k - 1$, the set S is not an xy-vertex-cut of G, so there is an xy-path in G - S. This path necessarily includes the edge e. We may thus assume, without loss of generality, that $u \in X$ and $v \in Y$.
+
+Now consider the graph G/Y obtained from G by shrinking Y to a single vertex y. Every xy-vertex-cut T in G/Y is necessarily an xy-vertex-cut in G, because if P were an xy-path in G avoiding T, the subgraph P/Y of G/Y would contain an xy-path in G/Y avoiding T, too. Therefore $c_{G/Y}(x,y) \geq k$. On the other hand, $c_{G/Y}(x,y) \leq k$ because $S \cup \{u\}$ is an xy-vertex-cut of G/Y. It follows that $S \cup \{u\}$ is a minimum xy-vertex-cut of G/Y. By induction, there are k internally disjoint xy-paths $P_{1}, \ldots, P_{k}$ in G/Y, and each vertex of $S \cup \{u\}$ lies on one of them. Without loss of generality, we may assume that $v_{i} \in V(P_{i})$, $1 \leq i \leq k - 1$, and $u \in V(P_{k})$. Likewise, there are k internally disjoint xy-paths $Q_{1}, \ldots, Q_{k}$ in the graph G/X obtained by shrinking X to x with $v_{i} \in V(Q_{i})$, $1 \leq i \leq k - 1$, and $v \in Q_{k}$. It follows that there are k internally disjoint xy-paths in G, namely $xP_{i}v_{i}Q_{i}y$, $1 \leq i \leq k - 1$, and $xP_{k}uvQ_{k}y$ (see Figure 9.3, where the vertices not in $X \cup S \cup Y$ are omitted, as they play no role in the proof.).
+
+As a consequence of Theorem 9.1 we have:
+
+\[\adjustbox{max width=.87\linewidth}{$\displaystyle \min \{p (u, v): u, v \in V, u \neq v, u v \notin E \} = \min \{c (u, v): u, v \in V, u \neq v, u v \notin E \}$}\tag{9.2}\]
+
+% Source PDF p. 218
+
+Suppose that G is a graph that has at least one pair of nonadjacent vertices. In this case, the right-hand side of equation (9.2) is the size of a minimum vertex cut of G. But we cannot immediately conclude from (9.2) that the connectivity of G is equal to the size of a minimum vertex cut of G because, according to our definition, $\kappa$ is the minimum value of $p(u,v)$ taken over all pairs of distinct vertices u,v (whether adjacent or not). However, the following theorem, due to Whitney (1932a), shows that the minimum local connectivity taken over all pairs of distinct vertices, is indeed the same as the minimum taken over all pairs of distinct nonadjacent vertices.
+\par
+% Source PDF p. 218
+
+\textbf{Theorem 9.2} If G has at least one pair of nonadjacent vertices,
+
+\[\adjustbox{max width=.87\linewidth}{$\displaystyle \kappa (G) = \min \{p (u, v): u, v \in V, u \neq v, u v \notin E \}$}\tag{9.3}\]
+
+\textbf{Proof} If G has an edge e which is either a loop or one of a set of parallel edges, we can establish the theorem by deleting e and applying induction. So we may assume that G is simple.
+
+By (9.1), $\kappa(G) = \min\{p(u, v) : u, v \in V, u \neq v\}$. Let this minimum be attained for the pair x, y, so that $\kappa(G) = p(x, y)$. If x and y are nonadjacent, there is nothing to prove. So suppose that x and y are adjacent.
+
+Consider the graph $H := G \setminus xy$, obtained by deleting the edge $xy$ from $G$. Clearly, $p_G(x,y) = p_H(x,y) + 1$. Furthermore, by Menger's Theorem, $p_H(x,y) = c_H(x,y)$. Let $X$ be a minimum vertex cut in $H$ separating $x$ and $y$, so that $p_H(x,y) = c_H(x,y) = |X|$, and $p_G(x,y) = |X| + 1$. If $V \setminus X = \{x,y\}$, then
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle \kappa (G) = p _ {G} (x, y) = | X | + 1 = (n - 2) + 1 = n - 1$}\]
+
+But this implies that G is complete, which is contrary to the hypothesis. So we may assume that $V \setminus X$ has at least three vertices, x, y, z. We may also assume, interchanging the roles of x and y if necessary, that x and z belong to different components of H - X. Then x and z are nonadjacent in G and $X \cup \{y\}$ is a vertex cut of G separating x and z. Therefore,
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle c (x, z) \leq | X \cup \{y \} | = p (x, y)$}\]
+
+On the other hand, by Menger's Theorem, $p(x,z) = c(x,z)$. Hence $p(x,z) \leq p(x,y)$. By the choice of $\{x,y\}$, we have $p(x,z) = p(x,y) = \kappa(G)$. Because $x$ and $z$ are nonadjacent,
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle \kappa (G) = p (x, z) = \min \{p (u, v): u, v \in V, u \neq v, u v \notin E \}$}\]
+
+It follows from Theorems 9.1 and 9.2 that the connectivity of a graph G which has at least one pair of nonadjacent vertices is equal to the size of a minimum vertex cut of G. In symbols,
+
+\[\adjustbox{max width=.87\linewidth}{$\displaystyle \kappa (G) = \min \{c (u, v): u, v \in V, u \neq v, u v \notin E \}$}\tag{9.4}\]
+
+% Source PDF p. 219
+
+The vertex cuts of a graph are the same as those of its underlying simple graph, thus $(9.4)$ implies that the connectivity of a graph which has at least one pair of nonadjacent vertices is the same as the connectivity of its underlying simple graph.
+
+As noted in Section 8.2, for every nonadjacent pair x, y of vertices of G, the value of $c(x, y)$ may be computed by running the Max-Flow Min-Cut Algorithm (7.9) on an auxiliary digraph of order 2n - 2 with unit capacities. It follows that the connectivity of any graph may be computed in polynomial time.
+\par
+

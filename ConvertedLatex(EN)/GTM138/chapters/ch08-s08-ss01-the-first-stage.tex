@@ -1,0 +1,40 @@
+\subsection*{8.8.1 The First Stage}
+
+We need a definition.
+\par
+% Source PDF p. 452
+
+\par\medskip\noindent\textbf{Definition 8.8.1.} Let B be a positive integer. A positive integer n will be said to be B-smooth if all the prime divisors of n are less than or equal to B. We will say that n is B-powersmooth if all prime powers dividing n are less than or equal to B.
+
+These notions of smoothness are quite natural in factoring methods, and we will see that they become essential in the modern methods. The idea behind the $p - 1$ method is the following. Let $p$ be a prime dividing the number $N$ that we want to split ($p$ is of course a priori unknown). Let $a > 1$ be an integer (which we can assume coprime to $N$ by computing a GCD, otherwise $N$ will have split). Then by Fermat's theorem, $a^{p-1} \equiv 1 \pmod{p}$. Now assume that $p - 1$ is $B$-powersmooth for a certain $B$ which is not too large. Then by definition $p - 1$ divides the lowest common multiple of the numbers from 1 to $B$, which we will denote by $\text{lcm}[1..B]$. Hence, $a^{\text{lcm}[1..B]} \equiv 1 \pmod{p}$, which implies that
+
+\[
+\fitformula{(a ^ {\operatorname{lcm} [ 1.. B ]} - 1, N) > 1.}
+\]
+
+As in the Pollard $\rho$ method, if this is tested for increasing values of B, it is highly improbable that this GCD will be equal to N, hence we will have found a non-trivial divisor of N. We also use the same kind of tricks, not computing the GCD each time, but accumulating products modulo N and computing the GCD only from time to time. This leads to the following algorithm, which in this form is due to Pollard.
+
+\par\medskip\noindent\textbf{Algorithm 8.8.2} (p-1 First Stage). Let N be a composite number, and B be an a priori chosen bound. This algorithm will try to find a non-trivial factor of N, and has a chance of succeeding only when there exists a prime factor p of N such that p-1 is B-powersmooth. We assume that we have precomputed a table $p[1], \ldots, p[k]$ of all the primes up to B.
+
+\par\noindent\textbf{1. [Initialize]} Set $x \leftarrow 2$, $y \leftarrow x$, $P \leftarrow 1$, $c \leftarrow 0$, $i \leftarrow 0$, $j \leftarrow i$.
+
+\par\noindent\textbf{2. [Next prime]} Set $i \leftarrow i + 1$. If $i > k$, compute $g \leftarrow (P, N)$. If $g = 1$ output a message saying that the algorithm has not succeeded in splitting $N$, and terminate, else set $i \leftarrow j$, $x \leftarrow y$ and go to step 5. Otherwise (i.e. if $i \leq k$), set $q \leftarrow p[i]$, $q_1 \leftarrow q$, $l \leftarrow \lfloor B / q \rfloor$.
+
+\par\noindent\textbf{3. [Compute power]} While $q_1 \leq l$, set $q_1 \leftarrow q \cdot q_1$. Then, set $x \leftarrow x^{q_1} \mod N$, $P \leftarrow P \cdot (x - 1) \mod N$, $c \leftarrow c + 1$ and if $c < 20$ go to step 2.
+
+\par\noindent\textbf{4. [Compute GCD]} Set $g \leftarrow (P, N)$. If g = 1, set $c \leftarrow 0$, $j \leftarrow i$, $y \leftarrow x$ and go to step 2. Otherwise, set $i \leftarrow j$, $x \leftarrow y$.
+
+\par\noindent\textbf{5. [Backtrack]} Set $i \leftarrow i + 1$, $q \leftarrow p[i]$ and $q_{1} \leftarrow q$.
+
+\par\noindent\textbf{6. [Finished?]} Set $x \leftarrow x^{q} \mod N$, $g \leftarrow (x - 1, N)$. If g = 1, set $q_{1} \leftarrow q \cdot q_{1}$ and if $q_{1} \leq B$, go to step 6, else go to step 5. Otherwise (i.e. if g > 1), if g < N output g and terminate the algorithm. Finally, if g = N (a rare occurrence), output that the algorithm has failed and terminate.
+
+% Source PDF p. 453
+
+Note that this algorithm may fail for two completely different reasons. The first one, by far the most common, occurs in step 2, and comes because N does not have any prime divisor p such that p - 1 is B-powersmooth. In fact, it proves this. The second reason why it may fail occurs (in step 6), but this is extremely rare. This would mean that all the prime p divisors of N are found simultaneously. If this is the case, then this means that there certainly exists a p dividing N which is B-powersmooth. Hence, it may be worthwhile to try the algorithm with a different initial value of x, for example $x \leftarrow 3$ instead of $x \leftarrow 2$.
+
+Even in this simple form, the behavior of the p-1 algorithm is quite impressive. Of course, it does not pretend to be a complete factoring algorithm (in fact when $N = (2p + 1)(2q + 1)$ where p, q, $2p + 1$ and $2q + 1$ are primes with p and q about the same size, the running time of the algorithm will in general be $O(N^{1/2+\epsilon})$ if we want to factor N completely, no better than trial division). On the other hand, it may succeed in finding very large factors of N, since it is not the size of the prime factors of N which influence the running time but rather the smoothness of the prime factors minus 1.
+
+The size of B depends essentially on the time that one is willing to spend. It is also however also strongly conditioned by the existence of a second stage to the algorithm as we shall see presently. Usual values of B which are used are, say, between $10^{5}$ and $10^{6}$.
+\par
+% Source PDF p. 453
+

@@ -1,0 +1,62 @@
+\subsection*{5.4.1 Shanks's Baby Step Giant Step Method}
+
+We first explain the general idea. Let G be a finite Abelian group and g an element of G. We want to compute the order of g in G, i.e. the smallest positive integer n such that $g^{n}=1$, where we denote by 1 the identity element of G. One way of doing this is simply to compute $g, g^{2}, g^{3}, \ldots$, until one gets 1. This clearly takes $O(n)$ group operations. In certain cases, it is impossible to do much better. In most cases however, one knows an upper bound, say B on the number n, and in that case one can do much better, using Shanks's baby-step giant-step strategy. One proceeds as follows. Let $q=\left\lceil\sqrt{B}\right\rceil$. Compute 1, $g, \ldots, g^{q-1}$, and set $g_{1}=g^{-q}$. Then if the order n of g is written in the form $n=aq+r$ with $0 \leq r < q$, by the choice of q we must also have $a \leq q$. Hence, for $a=1,\ldots,q$ we compute $g_{1}^{a}$ and check whether it is not in our list of $g^{r}$ for r < q. If it is, we have $g^{aq+r}=1$, hence n is a divisor of $aq+r$, and the exact order can easily be obtained by factoring $aq+r$, at least if $aq+r$ is of factorable size (see Chapter 10). This method clearly requires only $O\left(B^{1/2}\right)$ group operations, and this number is much smaller than $O(n)$ if B is a reasonable upper bound.
+
+There is however one pitfall to avoid in this algorithm: we need to search (at most q times) if an element belongs to a list having q elements. If this is done naively, this will take $O(q^{2}) = O(B)$ comparisons, and even if group operations are much slower than comparisons, this will ultimately dominate the running time and render useless the method. To avoid this, we can first sort the list of q elements, using a $O(q \ln q)$ sorting method such as heapsort (see [Knu3]). A search in a sorted list will then take only $O(\ln q)$ comparisons, bringing the total time down to $O(q \ln q)$. We can also use hashing techniques (see [Knu3] again).
+
+This simple instance of Shanks's method involves at most $q$ "giant steps" (i.e. multiplication by $g_1$), each of size $q$. Extra information on $n$ can be used to improve the efficiency of the algorithm. We give two basic examples. Assume that in addition to an upper bound $B$, we also know a lower bound $C$, say, so that $C \leq n \leq B$. Then, by starting our list with $g^C$ instead of $g^0 = 1$, we can reduce both the maximum number of giant steps and the size of the giant steps (and of the list) to $\left\lceil\sqrt{B-C}\right\rceil$.
+
+% Source PDF p. 256
+
+As a second example, assume that we know that n satisfies some congruence condition $n \equiv n_{0} \pmod{b}$. Then it is easily seen that one can reduce the size and number of giant steps to $\left\lceil \sqrt{B/b} \right\rceil$.
+
+Shanks's method is usually used not only to find the order of an element of the group $G$, but the order of the group itself. If $g$ is a generator of $G$, the preceding algorithm does the trick. In general however this will not be the case, and in addition $G$ may be non-cyclic (although cyclic groups occur much more often than one expects, see Section 5.10). In this case we must use the whole group structure, and not only one cyclic part. To do this, we can use the following algorithm.
+
+\par\medskip\noindent\textbf{Algorithm 5.4.1} (Shanks's Baby-Step Giant-Step Method). Given that one can compute in $G$, and the inequalities $B / 2 < C \leq h \leq B$ on the order $h$ of $G$, this algorithm finds $h$. We denote by 1 the identity element of $G$ and by $\cdot$ the product operation in $G$. The variables $S$ and $L$ will represent subsets of $G$.
+
+\par\noindent\textbf{1. [Initialize]} Set $h \leftarrow 1$, $C_1 \leftarrow C$, $B_1 \leftarrow B$, $S \leftarrow \{1\}$, $L \leftarrow \{1\}$.
+
+2. [Take a new $g$ ] (Here we know that the order of $G$ is a multiple of $h$). Choose a new random $g \in G$, $q \leftarrow \left\lceil \sqrt{B_1 - C_1} \right\rceil$.
+
+\par\noindent\textbf{3. [Compute small steps]} Set $x_0 \leftarrow 1$, $x_1 \leftarrow g^h$ and if $x_1 = 1$ set $n \leftarrow 1$ and go to step 7. Otherwise, for $r = 2$ to $r = q - 1$ set $x_r \leftarrow x_1 \cdot x_{r-1}$. For each $r$ with $0 \leq r < q$ set $S_{1,r} \leftarrow x_r \cdot S$, $S_1 \leftarrow \bigcup_{0 \leq r < q} S_{1,r}$, and sort $S_1$ so that a search in $S_1$ is easy. If during this computation one finds $1 \in S_{1,r}$ for $r > 0$, set $n \leftarrow r$ (where $r$ is the smallest) and go to step 6. Otherwise, set $y \leftarrow x_1 \cdot x_{q-1}$, $z \leftarrow x_1^{C_1}$, $n \leftarrow C_1$.
+
+\par\noindent\textbf{4. [Compute giant steps]} For each $w \in L$, set $z_1 \leftarrow z \cdot w$ and search for $z_1$ in the sorted list $S_1$. If $z_1$ is found and $z_1 \in S_{1,r}$, set $n \leftarrow n - r$ and go to step 6.
+
+\par\noindent\textbf{5. [Continue]} Set $z \leftarrow y \cdot z$, $n \leftarrow n + q$. If $n \leq B_{1}$ go to step 4. Otherwise output an error message stating that the order of G is larger than B and terminate the algorithm.
+
+6. [Compute the order of $g^h \mod L \cdot S$ ] (Here we know that $g^{hn} = x_1^n \in L \cdot S$). For each prime $p$ dividing $n$, do the following: set $S_1 \leftarrow x_1^{n/p} \cdot S$ and sort $S_1$. If there exists a $z \in L$ such that $z \in S_1$, set $n \leftarrow n/p$ and go to step 6.
+
+\par\noindent\textbf{7. [Finished?]}. Set $h \leftarrow hn$. If $h \geq C$ then output $h$ and terminate the algorithm. Otherwise, set $B_1 \leftarrow \lfloor B_1 / n \rfloor$, $C_1 \leftarrow \lceil C_1 / n \rceil$, $q \leftarrow \lfloor \sqrt{n} \rfloor$, $S \leftarrow \bigcup_{0 \leq r < q} g^r \cdot S$, $y \leftarrow g^q$, $L \leftarrow \bigcup_{0 \leq a \leq q} y^a \cdot L$ and go to step 2.
+
+This is of course a probabilistic algorithm. Note that the correctness of the result depends in an essential way on the correctness of the bounds C and B. Since during the algorithm the order of G is always a multiple of h, and since C > B/2, the stopping criterion $h \geq C$ in step 7 is correct (any multiple of h larger than h would be larger than B). In practice however we may not be so lucky as to have a lower bound C such that C > B/2. In that case, one cannot easily give any stopping criteria, and my advice in that case is to stop as soon as h has not changed after 10 passes through step 7. Note however that this is no longer an algorithm, since nothing guarantees the correctness of the result.
+
+% Source PDF p. 257
+
+Note that if $g_{i}$ are elements of G of respective orders $e_{i}$, then the exponent of G is a multiple of the lowest common multiple (LCM) of the $e_{i}$. Hence, if one expects the exponent of the group to be not too much lower than the order h, one can use a much simpler method in which one simply computes the LCM of sufficiently many random elements of G, and then taking the multiple of this LCM which is between the given bounds C and B. For this to succeed, the bounds have to be close enough. In practice, it is advised to first use this method to get a tentative order, then to use the rigorous algorithm given above to prove it, since a knowledge of the exponent of G can clearly be used to improve the efficiency of Algorithm 5.4.1.
+
+Let us explain why Algorithm 5.4.1 works. Let H be the true order of G. Consider the first g. We have $g^{H} = 1$, and if we write H - C = aq - r with $0 \leq r < q$ and $q = \left\lceil \sqrt{B - C} \right\rceil$, then also $a - 1 < (H - C)/q \leq (B - C)/q \leq q$ hence $a \leq q$. This implies that we have an equality of the form
+
+\[
+\fitformula{g ^ {C} \cdot (g ^ {q}) ^ {a} = g ^ {r}}
+\]
+
+with $0 \leq r < q$ and $1 \leq a \leq q$. This is detected in step 4 of the algorithm, where we have $x_{r} = g^{r}$, $y = g^{q}$ and $z_{1} = g^{C} \cdot (g^{q})^{a}$. When we arrive in step 6 we know that $g^{n} = 1$ with $n = C + aq - r$, hence the order of g is a divisor of n, and step 6 is the standard method for computing the order of an element in a group.
+
+After that, h is set to the order of g, and by a similar baby step giant step construction, S and L are constructed so that $S \cdot L = <g>$, the subgroup generated by g. We also know that the order H of G is a multiple of h. Hence, for a new $g_{1}$, instead of writing $g_{1}^{H} = 1$ and H - C = aq - r we will write $(g_{1}^{h})^{H_{1}} \in <g>$ and $H_{1} - C_{1} = aq_{1} - r_{1}$, where $H_{1} = H/h$ is known to be between $C_{1} = \lceil C/h \rceil$ and $B_{1} = \lfloor B/h \rfloor$, whence the modifications given in the algorithm when we start with a new g.
+
+Note that as we have already mentioned, it is essential to do some kind of ordering on the $x_{r}$ in step 3, otherwise the search time in step 4 would dominate the total time. In practical implementations, the best method is probably not to sort completely, but to use hashing techniques (see [Knu3]).
+
+The expected running time of this algorithm is $O((B-C)^{1/2})$ group operations, and this is usually $O(B^{1/2+\epsilon})$ for all $\epsilon > 0$. For obvious reasons, the method above is called Shanks's baby-step giant-step method, and it can be profitably used in many contexts. For example, it can be used to compute class numbers and class groups (see Algorithm 5.4.10), regulators (see Algorithm 5.8.5), or the number of points of an elliptic curve over a finite field (see Algorithm 7.4.12).
+
+% Source PDF p. 258
+
+We must now explain how to obtain the whole group structure. Call $g_{1}, \ldots, g_{k}$ the elements of G which are chosen in step 2. Then when a match is found in step 3 or 4, we must record not only the exponent of g which occurs, but the specific exponents of the preceding $g_{i}$. In other words, one must keep track of the multi-index exponents in the lists L and S. If at step i we have a relation of the form $g_{1}^{k_{1,i}} \cdots g_{i-1}^{k_{i-1,i}} g_{i}^{k_{i,i}} = 1$, with $g = g_{i}$ and $k_{i,i} = n$ after step 6 in the notation of the algorithm, we then consider the matrix $K = (k_{i,j})$ where we set $k_{i,j} = 0$ if i > j. Then we compute the Smith normal form of this matrix using Algorithm 2.4.14, and if $d_{i}$ are the diagonal elements of the Smith normal form, we have
+
+\[
+\fitformula{G \simeq \bigoplus_ {1 \leq i \leq k} (\mathbb {Z} / d _ {i} \mathbb {Z}),}
+\]
+
+i.e. the group structure of $G$.
+\par
+% Source PDF p. 258
+

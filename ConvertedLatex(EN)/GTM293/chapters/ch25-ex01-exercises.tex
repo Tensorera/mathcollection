@@ -1,0 +1,446 @@
+\subsection*{Exercises}\addcontentsline{toc}{section}{Exercises}
+% Source PDF p. 408
+
+\begin{exercise}
+1. (Hidden Markov Model) A bivariate Markov process $(X_{t}, Z_{t}), t = 0, 1, \ldots$ such that both (the hidden component) $\{X_{t} : t \geq 0\}$ and the bivariate process $\{(X_{t}, Z_{t}) : t \geq 0\}$ are (homogeneous) Markov processes, and $Z_{t}$ is a (possibly random) function of $X_{t}$ is referred to as a hidden Markov process. (a) Show that (25.1), (25.2) may be viewed as a hidden Markov model. (b) Assuming $\mathbb{E}X_{t}^{2} < \infty$, show that the least squares estimate of $X_{t}$ as a function of $Z_{t}$ is $\mathbb{E}(X_{t}|Z_{t})$.
+
+\footnotetext[4]{For example, MATLAB has special packages for Riccati equation iteration of the type required by Theorem 25.1.}
+\end{exercise}
+\par
+% Source PDF p. 409
+
+\begin{exercise}
+2. Verify the critical equation (25.8) for optimality.
+\end{exercise}
+\par
+% Source PDF p. 409
+
+\begin{exercise}
+3. Extend the calculations for the Kalman filter with time-dependent matrices $F_{t}, H_{t}$ in place of $F, H$.
+\end{exercise}
+\par
+% Source PDF p. 409
+
+\begin{exercise}
+4. Suppose that X is normally distributed with mean $\mu$ and variance $\sigma^{2} > 0$, and the conditional distribution of Z given X is normal with mean $a + bX$ and variance $s^{2} > 0$. Show that the conditional distribution of X given Z is normal with mean $\widehat{X}$ and variance $v^{2}$, where $v^{2} \in (0, \infty)$ and $\widehat{X}$ are uniquely determined by
+
+\[
+\fitformula{{\frac{1}{v^{2}}} = {\frac{1}{\sigma^{2}}} + {\frac{b^{2}}{s^{2}}}, \quad {\frac{\widehat{X}}{v^{2}}} = {\frac{\mu}{\sigma^{2}}} + b {\frac{Z - a}{s^{2}}}.}
+\]
+\end{exercise}
+\par
+% Source PDF p. 409
+
+\begin{exercise}
+5. Consider a vehicle that moves at a constant speed v, starting from a position $X_{0} = x_{0}$. After one unit of time, the position is given by
+
+\[
+\fitformula{X_{1} = x_{0} + v + \sigma W_{1},}
+\]
+
+where $W_{1}$ is the standard normal and $\sigma^{2} \geq 0$ is the variance in the intrinsic noise term $\sigma W_{1}$. The position is also measured, by GPS or odometer, say, to be given by
+
+\[
+\fitformula{Z_{1} = X_{1} + s V_{1},}
+\]
+
+where $V_{1}$ is the standard normal and $s^{2} > 0$ is the variance in the observation error $sV_{1}$. The problem is to estimate the position. Intuitively, one might expect a convex combination $\lambda\mathbb{E}X_{1} + (1 - \lambda)Z_{1}$ to be optimal for some appropriate weighting $0 \leq \lambda \leq 1$ depending on the respective uncertainties in each. (a) Show that such intuition is correct in minimizing mean-square error with $\lambda = \frac{s^{2}}{\sigma^{2} + s^{2}}$. (b) Verify that this is the Kalman filter solution.
+\end{exercise}
+\par
+% Source PDF p. 409
+
+\begin{exercise}
+6. Suppose that X is normally distributed with mean $\mu$ and variance $\sigma^{2} > 0$, and the conditional distribution of Z given X is normal with mean $a + bX$ and variance $s^{2} > 0$. Show that the conditional distribution of X given Z is normal with mean $\widetilde{X}$ and variance $v^{2}$, where $v^{2} \in (0, \infty)$ and $\widetilde{X}$ are uniquely determined by
+
+\[
+\fitformula{{\frac{1}{v^{2}}} = {\frac{1}{\sigma^{2}}} + {\frac{b^{2}}{s^{2}}}, \quad {\frac{\widetilde {X}}{v^{2}}} = {\frac{\mu}{\sigma^{2}}} + b {\frac{Z - a}{s^{2}}}.}
+\]
+
+\end{exercise}
+% Source PDF p. 410
+
+Let $H$ be a real or complex separable Hilbert space. We will consider a special class of compact linear operators $K$ on $H$ in this section. The main result for this appendix is Theorem A.3, where $H$ is the space $L^2([c,d],dx)$ of square-integrable functions (with respect to Lebesgue measure $dx$ on $[c,d]$), and $K$ is an integral operator of the form (A.2) in the example application. With such structure in mind we often denote elements of $H$ by symbols $f,g,\ldots$. The focus is on a spectral theorem for compact self-adjoint operators. This will be expanded to bounded self-adjoint operators in the next Appendix B.
+
+Some basic concepts and notation are provided within the following definition.
+
+\noindent\textbf{Definition A.1.} A linear operator $A$ on $H$ is bounded if $\|A\| := \sup\{\|Af\| : f \in H, \|f\| = 1\} < \infty$, in which case $\|A\|$ defines the norm of $A$. $A$ is compact if the set $A(D) = \{Af : f \in D\}$ is precompact, i.e., if $A(D)$ has compact closure, for every norm-bounded subset $D$ of $H$.
+
+Choosing $D = \{f \in H : \|f\| = 1\}$ makes it clear that a compact operator is a bounded operator since compact subsets of H are norm bounded.
+
+Let $H^{*}$ denote the dual space of H, i.e., the space of bounded linear functionals on H. Then, by the Riesz representation theorem, $^{1}$ for $\ell \in H^{*}$ there is a unique $f_{\ell} \in H$ such that $\ell f = \langle f, f_{\ell} \rangle$, for all $f \in H$. In particular, H and $H^{*}$ are algebraically isomorphic and topologically isometric spaces.
+
+\noindent\textbf{Proposition A.1.} Given a bounded linear operator $A$ there is a unique bounded linear operator $A^{*}$ on $H$, referred to as the adjoint, such that $\langle Af, g\rangle = \langle f, A^{*}g\rangle$, for all $f, g \in H$. Moreover $\|A\| = \|A^{*}\|$.
+
+\noindent\textit{Proof.} The (Banach space) adjoint, denoted $A' : H^{*} \to H^{*}$, is defined by
+
+\footnotetext[1]{BCPT, Theorem 1.2, p. 248–249.}
+
+% Source PDF p. 411
+
+\[
+\fitformula{A^{\prime} \ell (f) = \ell (A f), \quad \ell \in H^{*}, f \in H.}
+\]
+
+One may readily check that $A' \in H^{*}$. In view of the Riesz representation theorem, there is a linear isometry $L : H \to H^{*}$ defined by $f \to Lf$ where $L(f)(g) := \langle f, g \rangle$, $g \in H$. With this one may define
+
+\[
+\fitformula{A^{*} = L^{- 1} A L}
+\]
+
+to obtain the (Hilbert space) adjoint map $A^{*}$ with the asserted properties.
+
+\noindent\textbf{Definition A.2.} Let $A \in \mathcal{L}(H)$. The operator $A^{*}$ is referred to as the adjoint to A. A is said to be self-adjoint if $A = A^{*}$, i.e., $\langle Af, g \rangle = \langle f, Ag \rangle$ for all $f, g \in H$. A self-adjoint operator A is positive if $\langle Af, f \rangle \geq 0$ for all, $f \in H$. The null space of A is the set $N_{A} = \{h \in H : Ah = 0\}$. The range of A, is the set $R_{A} = \{Af : f \in H\}$. For $D \subseteq H$, $D^{\perp} \equiv \{f : \langle f, g \rangle = 0 \text{ for all}, g \in D\}$. One writes $A \perp B$ if $\langle h, g \rangle = 0$ for all, $h \in A$, for all, $g \in B$. If $\|f\| = 1$, f is called a unit vector. A sequence of unit orthogonal vectors is said to be orthonormal.
+
+\noindent\textbf{Remark A.1.} More succinctly stated, for arbitrary fixed $g \in H$, the map $f \to \langle Af, g \rangle$, $f \in H$, defines a bounded linear functional on H. Thus, by the Riesz representation theorem, for each $g \in H$ there is a unique $h \in H$ such that $\langle Af, g \rangle = \langle f, h \rangle$ for all $f \in H$. In this way, $A^{*}g = h$ defines a bounded linear operator $A^{*}: H \to H$, referred to as the adjoint of A. The self-adjointness property, $\langle Af, g \rangle = \langle f, Ag \rangle$ for all $f, g \in H$, may also be viewed as the operator equivalence $A^{*} = A$.
+\par
+% Source PDF p. 411
+
+\noindent\textbf{Lemma 1.} Let $A$ be a bounded self-adjoint operator. Then
+
+(a) $\sup\{|\langle Af, f\rangle| : \|f\| = 1\} = \|A\|$,
+
+(b) $\mathcal{R}_A^\perp = \overline{\mathcal{R}}_A^\perp = N_A.$
+
+\noindent\textit{Proof.} (a) For every $f$ with $\| f \| = 1$, $|\langle Af, f \rangle| \leq \| Af \| \leq \| A \|$; hence it suffices to show that $\| Af \| \leq d := \sup \{|\langle Ag, g \rangle| : \| g \| = 1\}$. For this use, for all $c > 0$ and for all $f$ with $\| f \| = 1$, the relations
+
+\[
+\fitformula[.85\linewidth]{\begin{array}{l} \| A f \|^{2} = \frac{1}{4} \left[ \left\langle A \left(c f + \frac{1}{c} A f\right), c f + \frac{1}{c} A f \right\rangle - \left\langle A \left(c f - \frac{1}{c} A f\right), c f - \frac{1}{c} K f \right\rangle \right] \\ \leq \frac{1}{4} \left[ d \| c f + \frac{1}{c} A f \|^{2} + d \| c f - \frac{1}{c} A f \|^{2} \right] = \frac{d}{2} \left[ c^{2} \| f \|^{2} + \frac{1}{c^{2}} \| A f \|^{2} \right] \\ = \frac{d}{2} \left[ c^{2} + \frac{1}{c^{2}} \| A f \|^{2} \right]. \end{array}}\tag{A.1}
+\]
+
+The minimum value of the last term (as a function of $c^2 > 0$) is attained for $c^2 = \| Af\|$, so that (A.1) yields $\| Af\|^2 \leq d\| Af\|$, or, $\| Af\| \leq d$.
+
+(b) For $h \in \mathcal{N}_A$, one has $Ah = 0$. Thus $\langle f, Ah \rangle = 0$ for all $f$, and therefore $\langle Af, h \rangle = 0$ for all $f$. In particular, $\{h\} \perp \mathcal{R}_A$. Hence $\mathcal{N}_A \subseteq R_A^\perp = \overline{\mathcal{R}}_A^\perp$. On the other hand, if $h \notin \mathcal{N}_A$, then $\| Ah\|^2 > 0$, i.e., $\langle Ah, Ah \rangle \equiv \langle h, \widetilde{A}(Ah) \rangle > 0$, so that $h \notin \mathcal{R}_A^\perp$. Hence $\mathcal{N}_A \supseteq \mathcal{R}_A^\perp$.
+
+% Source PDF p. 412
+
+\noindent\textbf{Theorem A.2} (Spectral Theorem for Self-Adjoint Compact Operators). Let K be a self-adjoint compact operator on H. Then the following are true:
+
+(a) The eigenvalues of $K$ are real and countable and the eigenspace of each nonzero eigenvalue is finite dimensional.
+
+(b) Either the set of nonzero eigenvalues of $K$ is finite, in which case $\mathcal{R}_K = \overline{\mathcal{R}}_K$ is finite dimensional, or the nonzero eigenvalues $\lambda_n$ may be ordered by decreasing magnitude: $|\lambda_1| = \| K\| \geq |\lambda_2| \geq \ldots$, and form a denumerable sequence converging to zero.
+
+(c) If $K$ is also positive, then the eigenvalues are all nonnegative.
+
+(d) Let $g_{i}$ ( $i \geq 1$) denote an orthonormal sequence of eigenvectors with respective eigenvalues $\lambda_{i}$ ( $i \geq 1$), counting multiplicities. That is, there are $r$ mutually orthogonal unit eigenvectors (among the $g_{i}$) with a nonzero eigenvalue $\lambda$ of multiplicity $r$. Then $\{g_{i}\}_{i=1}^{\infty}$ form a complete orthonormal sequence for $\overline{\mathcal{R}}_{K}$: so that if $g \in \mathcal{R}_K$ one has the expansion $g = \sum_{i} \langle g, g_{i} \rangle g_{i}$. In particular,
+
+\[
+\fitformula{K f = \sum_{i} \langle K f, g_{i} \rangle g_{i} = \sum_{i} \lambda_{i} \langle f, g_{i} \rangle g_{i} \quad \text{   for   all   } f \in H.}
+\]
+
+\noindent\textit{Proof.} We omit the trivial case K = 0. (a) If g is an eigenvector of norm one with a nonzero eigenvalue $\lambda$, then $\lambda = \langle\lambda g, g\rangle = \langle Kg, g\rangle = \langle g, Kg\rangle = \langle g, \lambda g\rangle = \overline{\lambda}\langle g, g\rangle = \overline{\lambda}$. Let $E = \{v_{1}, v_{2}, \cdots\}$ be an orthonormal basis of the eigenspace of $\lambda \neq 0$. If E is not finite, then the sequence $f_{n} = v_{n}/\lambda$ ( $n = 1, 2, \ldots$) is bounded (each having norm $1/|\lambda|$) so that, by compactness of K, the sequence $v_{n} = Kf_{n}$ ( $n = 1, 2, \ldots$) has a convergent (and, therefore, Cauchy) subsequence. But this is impossible since $\|v_{n} - v_{m}\|^{2} = 2$ for all $n \neq m$.
+
+(b) One can find $f_{n}$, $\|f_{n}\|=1$ ( $n=1,2,\ldots$) such that $|\langle Kf_{n},f_{n}\rangle|\to\|K\|$ (by Lemma 1(a)). By compactness of K, there is a subsequence $f_{n'}\to g_{1}\in H$, $\|g_{1}\|=1$. Then $|\langle Kg_{1},g_{1}\rangle|=\|K\|$, so that $\langle Kg_{1},g_{1}\rangle=\lambda_{1}$ with $\lambda_{1}=\|K\|$ or $-\|K\|$. Now $0\leq\|Kg_{1}-\lambda_{1}g_{1}\|^{2}=\|Kg_{1}\|^{2}+\lambda_{1}^{2}-2\lambda_{1}^{2}=\|Kg_{1}\|^{2}-\lambda_{1}^{2}\leq\|K\|^{2}-\lambda_{1}^{2}=0$. Hence $Kg_{1}=\lambda_{1}g_{1}$, so that $\lambda_{1}$ is an eigenvalue of K with a unit eigenvector $g_{1}$. Consider now the subspace $H_{1}=\{g_{1}\}^{\perp}$ and note that if $g\in H_{1}$, then $\langle Kg,g_{1}\rangle=\langle g,Kg_{1}\rangle=\lambda_{1}\langle g,g_{1}\rangle=0$; that is, K maps $H_{1}$ into $H_{1}$. Apply the above argument to $H_{1}$ to find an eigenvalue $\lambda_{2}$ with a unit eigenvector $g_{2},|\lambda_{2}|\leq|\lambda_{1}|$. Let $H_{2}=\{g_{1},g_{2}\}^{\perp}$ and consider K on $H_{2}$ to find a unit eigenvector $g_{3}\in H_{2}$ with eigenvalue $\lambda_{3}$ such that $|\lambda_{3}|\leq|\lambda_{2}|$, and so on. The process terminates after n steps if $H_{n+1}=\{g_{1},g_{2},\ldots,g_{n}\}^{\perp}=\{0\}$, or if $\langle Kg,g\rangle=0$ for all $g\in H_{n+1}$. In either case, $H_{n+1}$ is then the null space of K. For, by Lemma 1(a), $\|K\|=0$ on $H_{n+1}$. If the process does not terminate after a finite number of steps, then there are infinitely many eigenvalues $\lambda_{i}$ such that $|\lambda_{1}|\geq|\lambda_{2}|\geq\cdots$, with unit eigenvectors $g_{1},g_{2},\cdots$ as defined above. Suppose, for sake of contradiction, that $\lambda_{i}$ does not converge to zero. Then the sequence $f_{i}=g_{i}/\lambda_{i}, i\geq1$, is bounded, since $\|f_{i}\|=1/|\lambda_{i}|$. By compactness of K, there exists a convergent subsequence of $g_{i}:=K(g_{i}/\lambda_{i}), i\geq1$. But this is impossible, since $\|g_{i}-g_{j}\|^{2}=2$ for all $i\neq j$. Hence $\lambda_{i}\to0$.
+
+% Source PDF p. 413
+
+(c) If $K$ is positive and $\lambda$ is an eigenvalue with unit eigenvector $g$, then $\lambda = \langle Kg, g \rangle \geq 0$.
+
+(d) From the procedure described in the proof of part (b), it follows that $\{g_{1}, g_{2}, \cdots\}^{\perp}$ is the null space $N_{K}$ of K, whether the process terminates or not. Also, clearly, the linear span L, say, of $\{g_{1}, g_{2}, \cdots\}$ is contained in $R_{K}$, and $L^{\perp} = N_{K}$. It now follows that $\overline{L} = \overline{R}_{K}$. Therefore, $\{g_{i}\}_{i=1}^{\infty}$ is a complete orthonormal basis of $\overline{R}_{K}$, and for every $f \in \overline{R}_{K}$ the expansion $f = \sum_{i} \langle f, g_{i} \rangle g_{i}$ holds. Also, $Kf = \sum_{i} \langle Kf, g_{i} \rangle g_{i} = \sum_{i} \lambda_{i} \langle f, g_{i} \rangle g_{i}$ holds for all $f \in H$.
+
+An important example of a compact self-adjoint operator is an integral operator K defined on $H = L^{2}([c, d], dx) \equiv L^{2}$ as
+
+\[
+\fitformula[.85\linewidth]{(K f) (x) = \int_{[ c, d ]} K (x, y) f (y) d y \qquad f \in L^{2},}\tag{A.2}
+\]
+
+where the kernel function $K(\cdot, \cdot)$ is a real- or complex-valued continuous function on $[c, d] \times [c, d]$ satisfying
+
+\[
+\fitformula[.85\linewidth]{\overline{{K (x , y)}} = K (y, x).}\tag{A.3}
+\]
+
+It is simple to check that $K$ is self-adjoint: $\langle Kf, g \rangle = \langle f, Kg \rangle$. To show that it is compact, note that
+
+\[
+\fitformula[.85\linewidth]{\left| \left(K f\right) \left(x_{1}\right) - \left(K f\right) \left(x_{2}\right) \right| \leq (d - c)^{\frac{1}{2}} \| f \| \max \left\{\left| K \left(x_{1}, y\right) - K \left(x_{2}, y\right) \right|: y \in [ c, d ] \right\}.}\tag{A.4}
+\]
+
+This shows that on any subset D of $L^{2}([c,d],dx)$ which is bounded in $L^{2}$-norm, Kf is equicontinuous and bounded. Therefore, by the Arzella–Ascoli Theorem (BCPT, p. 244.), $K(D)$ is precompact in the supnorm distance, and hence in the $L^{2}$-distance. Let $\lambda_{i}$ ( $i \geq 1$) denote the nonzero eigenvalues of K (counting multiplicities) with corresponding unit eigenvectors $g_{i}$ ( $i \geq 1$), as stated in Theorem A.2. Since $Kf(x)$ is continuous for all $f \in L^{2}$, $g_{i}(x) \equiv K(g_{i}/\lambda_{i})(x)$ is continuous for all i.
+
+To proceed we record a basic result from advanced calculus for ease of reference.
+\par
+% Source PDF p. 413
+
+\noindent\textbf{Lemma 2} (Dini's Theorem). Let $\{h_n : n \geq 1\}$ be a pointwise nondecreasing sequence of continuous real-valued functions on a compact metric space $S$. If $\lim_{n \to \infty} h_n(x) = h(x)$ exists for each $x \in S$ and if $h$ is continuous, then this convergence is uniform.
+
+\noindent\textit{Proof.} For each $n \in S$ let $g_n = h - h_n$. Then $\{g_n : n \geq 1\}$ is a sequence of pointwise nonincreasing, nonnegative functions converging to zero at each $x \in S$. Let $\epsilon > 0$. For $x \in S$ there is a positive integer $N_x$ such that $g_{N_x}(x) < \frac{\epsilon}{2}$. Since $g_{N_x}$ is continuous at $x$, there is an open ball $B_x$ centered at $x$ such that $g_{N_x}(y) < \frac{\epsilon}{2}$ for all $y \in B_{x}$. By compactness of $S \subseteq \cup_{x \in S} B_{x}$ there is a finite subcover $S \subseteq \cup_{j=1}^{k} B_{x_{j}}$. Let $N = \max\{N_{x_{j}} : 1 \leq j \leq k\}$. Then, for arbitrary $y \in S$, one has $y \in B_{x_{j}}$ for some $1 \leq j \leq k$, and therefore $g_{N_{x_{j}}}(y) < \epsilon$. Thus, since $N \geq N_{x_{j}}$, $0 \leq g_{N}(y) < g_{N_{x_{j}}}(y) < \epsilon$. Since $y \in S$ is arbitrary, this proves uniform convergence of $g_{n}$ to zero, and hence uniform convergence of $h_{n}$ to h.
+
+% Source PDF p. 414
+
+We may now obtain the intended main result.
+
+\noindent\textbf{Theorem A.3} (Mercer's Theorem). If, in addition to the above hypotheses of continuity of $K(\cdot,\cdot)$ and (A.3), K is positive, then $K(\cdot,\cdot)$ has the eigenfunction expansion
+
+\[
+\fitformula[.85\linewidth]{K (x, y) = \sum_{i} \lambda_{i} g_{i} (x) \overline{{g_{i} (y)}} \quad (x, y) \in [ c, d ] \times [ c, d ],}\tag{A.5}
+\]
+
+where the convergence of the series is absolute and uniform in $(x, y)$. Here $\|K\| = \lambda_{1} \geq \lambda_{2} \geq \cdots$ are the positive eigenvalues of K with corresponding complete orthonormal sequence $\{g_{i}\}_{i=1}^{\infty}$ of unit eigenvectors in $R_{K}$.
+
+\noindent\textit{Proof.} Consider the kernel function
+
+\[
+\fitformula[.85\linewidth]{K_{n} (x, y) = K (x, y) - \sum_{i = 1}^{n} \lambda_{i} g_{i} (x) \overline{{g_{i} (y)}},}\tag{A.6}
+\]
+
+which is continuous in $(x,y)$, satisfies the symmetry condition, namely $K_{n}(y,x) = K_{n}(x,y)$. The corresponding operator $K_{n}$ is nonnegative:
+
+\[
+\fitformula[.85\linewidth]{\begin{array}{l} \langle K_{n} f, f \rangle = \langle K f, f \rangle - \sum_{i = 1}^{n} \lambda_{i} \langle f, g_{i} \rangle \langle g_{i}, f \rangle \\ \qquad = \sum_{i = 1}^{\infty} \lambda_{i} \langle f, g_{i} \rangle \langle g_{i}, f \rangle - \sum_{i = 1}^{n} \lambda_{i} \langle f, g_{i} \rangle \langle g_{i}, f \rangle \\ \qquad = \sum_{i = n + 1}^{\infty} \lambda_{i} | \langle f, g_{i} \rangle |^{2} \geq 0, \end{array}}\tag{A.7}
+\]
+
+where we have used the expansion of $Kf$ using Theorem A.2(d). It follows that $K_{n}(x,x)\geq 0$ for all $x$. For if $K_{n}(x_{0},x_{0}) < 0$, then there exists $\varepsilon >0$ such that $K_{n}(x,y) < 0$ for all $x,y$ belonging to $(x_0 - \varepsilon ,x_0 + e)$, which would imply
+
+\[
+\fitformula{0 \leq \left\langle K_{n} \mathbf{1}_{(x_{0} - \varepsilon , x_{0} + \varepsilon)}, \mathbf{1}_{(x_{0} - \varepsilon , x_{0} + \varepsilon)} \right\rangle \equiv \int_{(x_{0} - \varepsilon , x_{0} + \varepsilon)^{2}} K_{n} (x, y) d x d y <   0,}
+\]
+
+a contradiction. Since, by (A.6),
+
+% Source PDF p. 415
+
+\[
+\fitformula[.85\linewidth]{K_{n} (x, x) = K (x, x) - \sum_{i = 1}^{n} \lambda_{i} | g_{i} (x) |^{2} \geq 0 \quad \text{   for   all   } x, \forall n,}\tag{A.8}
+\]
+
+it follows that
+
+\[
+\fitformula[.85\linewidth]{\sum_{i = 1}^{\infty} \lambda_{i} | g_{i} (x) |^{2} \leq K (x, x) \leq M \equiv \max \{K (x, x): c \leq x \leq d \}.}\tag{A.9}
+\]
+
+As a consequence, by the Cauchy–Schwarz inequality,
+
+\[
+\fitformula[.85\linewidth]{\begin{array}{l} \left| \sum_{m}^{n} \lambda_{i} \overline{{g_{i} (y)}} g_{i} (x) \right|^{2} \leq \left(\sum_{m}^{n} \lambda_{i} | g_{i} (y) |^{2}\right) \left(\sum_{m}^{n} \lambda_{i} | g_{i} (x) |^{2}\right) \\ \qquad M \sum_{m}^{n} \lambda_{i} | g_{i} (x) |^{2}. \end{array}}\tag{A.10}
+\]
+
+Thus the series $\sum_{i}x_{i}g_{i}(x)\overline{g}_{i}(y)$ converges absolutely to some quantity whose magnitude is no more than M. Let $G(x,y)$ denote the limit of this series. By (A.10), for each fixed x, the sequence of functions $y\to\sum_{1}^{n}\lambda_{i}g_{i}(x)\overline{g}_{i}(y)$ converges uniformly (in y) to $G(x,y)$. Hence $y\to G(x,y)$ is continuous for each fixed x. Now note that for all $f\in L^{2}$,
+
+\[
+\fitformula[.85\linewidth]{\int G (x, y) f (y) d y = \sum_{i} \left(\int \lambda_{i} \overline{{g_{i} (y)}} f (y) d y\right) g_{i} (x) = \sum_{i} \lambda_{i} \langle f, g_{i} \rangle g_{i} (x).}\tag{A.11}
+\]
+
+By Theorem A.2(d), the last series on the right equals $Kf(x)$ for all $x$ outside a subset of $[c, d]$ of Lebesgue measure zero. We will show that the series actually converges to the (continuous) function $Kf(x)$ uniformly in $x$. For this write $f_n^{(x)} = \sum_1^n \langle f, g_i \rangle g_i(x)$. Then
+
+\[
+\fitformula[.85\linewidth]{\left| K f_{n} (x) - K f (x) \right|^{2} = \left| \int_{[ c, d ]} K (x, y) \left[ f_{n} (y) - f (y) \right] d y \right|^{2} \leq M_{1}^{2} \| f_{n} - f \|^{2},}\tag{A.12}
+\]
+
+where $M_{1} = \max\{|K(x, y)| : x, y \in [c, d]\}$. Hence $Kf_{n}(x) \to Kf(x)$ uniformly in x as $n \to \infty$. Thus the convergence of the last series in (A.11) is to $Kf(x)$ (uniformly) for all x. Therefore,
+
+\[
+\fitformula[.85\linewidth]{\int_{[ c, d ]} (G (x, y) - K (x, y)) f (y) d y = 0 \quad \text{   for   all   } f \in L^{2} \quad (\forall x \in [ c, d ]).}\tag{A.13}
+\]
+
+Letting $f(y) = \overline{(G(x, y) - K(x, y))}$, it follows that $G(x, y) = K(x, y)$ for all $y \in [c, d], x \in [c, d]$. We have established the absolute convergence of the series in (A.5) to $K(x, y)$. To prove uniform convergence of the series, consider the above absolute convergence with $y = x$ to get $\sum_{i=1}^{n} \lambda_i |g_i(x)|^2 \uparrow K(x, x)$. Since $x \mapsto K(x, x)$ is continuous and $[c, d]$ compact, this convergence is also uniform in $x$ by Dini's theorem. Hence, by the first inequality in (A.11), $|\sum_m^n \lambda_i \overline{g_i(y)} g_i(x)|$ may be made smaller than any preassigned $\varepsilon > 0$ by letting $n \geq m \geq m_\varepsilon$ for a suitable integer $m_\varepsilon$. Thus the convergence of the series in (A.5) is uniform for $x, y \in [c, d]$.
+
+% Source PDF p. 416
+
+\noindent\textbf{Remark A.2.} Let $r(s, t)$, $c \leq s$, $t \leq d$, be a continuous covariance function of a mean-zero real- or complex-valued process $\{X_{t} : t \in [c, d]\}$. For arbitrary $t_{j} \in [c, d]$, $1 \leq j \leq n$, and arbitrary $a_{j} \in C$, $1 \leq j \leq n$, one has
+
+\[
+\fitformula[.85\linewidth]{\sum_{j, k} a_{j} \overline{{a_{k}}} r (t_{j}, t_{k}) = \mathbb{E} \left| \sum_{1}^{n} a_{j} X_{t_{j}} \right|^{2} \geq 0.}\tag{A.14}
+\]
+
+From this it follows by usual Riemann sum approximation of continuous functions $f$ on $[c, d]$ that $\int_{[c,d]} r(s, t)f(t)f(s)dsdt \geq 0$. Since continuous functions are dense in $L^2$, $r(s, t)$ is seen to be the kernel of a nonnegative integral operator.
+
+\noindent\textbf{Remark A.3.} It follows from Mercer's theorem that
+
+\[
+\fitformula[.85\linewidth]{\begin{array}{l} \infty > \int_{[ c, d ]^{2}} | K (x, y) |^{2} d x d y = \int_{[ c, d ]^{2}} \left(\sum_{i} \lambda_{i} \overline{{g_{i} (y)}} g_{i} (x)\right) \left(\overline{{\sum_{j} \lambda_{j} \overline{{g_{j} (y)}} g_{j} (x)}}\right) d x d y \\ = \sum \lambda_{i}^{2}. \end{array}}\tag{A.15}
+\]
+
+A compact self-adjoint operator K whose eigenvalues $\lambda_{i}$ satisfy $\sum\lambda_{i}^{2}<\infty$ is called a Hilbert–Schmidt operator.
+\par
+% Source PDF p. 416
+
+\noindent\textbf{Example 1.} Consider the integral operator $K$ on the real Hilbert space $L^2 = L^2([0,1],dx)$ with the kernel function
+
+\[
+\fitformula{K (x, y) = x (1 - y) \text{   if   } 0 \leq x \leq y \leq 1, \text{   and   } K (x, y) = (1 - x) y \text{   if   } 0 \leq y <   x \leq 1.}
+\]
+
+By direct calculation using integration by parts, one can check that $\varphi_{n}(x)=\sqrt{2}\sin(n\pi x)$ is a unit eigenfunction of K with eigenvalue $\lambda_{n}=(n^{2}\pi^{2})^{-1}$, for every $n=1,2,\cdots$. To show that $\{\varphi_{n}(\cdot)\}_{n=1}^{\infty}$ is a complete orthonormal sequence for $R_{K}$ (or $\overline{R}_{K}$) first note that $R_{K}$ comprises twice differentiable functions vanishing at 0 and 1:
+
+\[
+\fitformula[.85\linewidth]{\frac{d^{2}}{d x^{2}} (K f) (x) = - f (x), \quad (K f) (0) = 0 = (K f) (1), \quad (f \in L^{2}).}\tag{A.17}
+\]
+
+% Source PDF p. 417
+
+Secondly, it follows from the theory of Fourier series $^{2}$ that the functions $\sin(n\pi x)$ ( $n = 1, 2, \cdots$) are dense in the set of odd functions in $L^{2}([-1, 1], dx)$. Given an $f \in L^{2}([0, 1], dx)$, extend g = Kf to an odd function on [-1, 1] by setting $g(x) = -g(-x)$ for $-1 \leq x < 0$. Then g can be approximated on [-1, 1] (and, therefore, on [0, 1]) arbitrary closely by linear combinations of the functions $\sin(n\pi x)$ ( $n \geq 1$). Therefore, by Mercer's theorem,
+
+\[
+\fitformula[.85\linewidth]{K (x, y) = 4 \sum_{n = 1}^{\infty} (n^{2} \pi^{2})^{- 1} \sin (n \pi x) \sin (n \pi y).}\tag{A.18}
+\]
+
+This kernel $K$ is the Green's function (or, fundamental solution) of the following boundary value problem: For an arbitrarily given $f \in L^2([0,1],dx)$ find $g$ such that
+
+\[
+\fitformula[.85\linewidth]{g^{\prime \prime} (x) = - f (x), \qquad g (0) = g (1) = 0.}\tag{A.19}
+\]
+
+$x \to K(x, y)$ is the (distributional) solution of (A.19) when $f$ is the delta function $\delta_y(\cdot)$.
+
+\footnotetext[2]{BCPT, Chapter VI.}
+
+% Source PDF p. 418
+
+H will continue to denote a real or complex Hilbert space with inner product $\langle\cdot,\cdot\rangle$ and norm $\|f\|=\sqrt{\langle f,f\rangle}$, $f\in H$. The space of bounded linear operators on H will be denoted $\mathcal{L}(H)$, with norm $\|A\|=\sup_{||f||=1}\|Af\|$, $A\in\mathcal{L}(H)$; the context will be used to distinguish the operator norm from the vector space norm.
+
+\noindent\textbf{Definition B.1.} Let A be a bounded linear operator on H.
+
+(a) The resolvent set of $A$ is $\rho(A) = \{\mu \in \mathbb{C} : \mu - A$ is a bijection with bounded inverse $\}$, where $(\mu - A)f = \mu f - Af, f \in H$.
+
+(b) The complementary set $\sigma(A) = \rho^c(A)$ is called the spectrum of $A$.
+
+(c) $\lambda \in \mathbb{C}$ is an eigenvalue of $A$ if there is an $f \in H$, $f \neq 0$, such that $Af = \lambda f$. As a subset of $\sigma(A)$, the set of eigenvalues of $A$ is referred to as the point spectrum of $A$.
+
+(d) The maximum modulus of the spectrum $r(A) = \sup_{\lambda \in \sigma(A)} |\lambda|$ is referred to as the spectral radius of A.
+
+The following propositions display additional significant consequences of self-adjoint symmetry. As noted in Appendix A, it is simple to check directly from the definition that eigenvalues (point spectra) of self-adjoint operators must be real numbers. As the first proposition shows, the same is true for all of $\sigma(A)$.
+
+\noindent\textbf{Proposition B.1.} Let $A \in \mathcal{L}(H)$ be self-adjoint. Then,
+
+(a) $\sigma(A) \subset \mathbb{R}$
+
+(b) $\rho(A)=\{\mu=a+bi:b\neq0\}$.
+
+\noindent\textit{Proof.} Let $a, b \in \mathbb{R}$, $\mu = a + bi$. Then let us show that if $b \neq 0$, then $\mu \notin \sigma(A)$.
+
+\[
+\fitformula[.85\linewidth]{\Vert  (A - \mu) f \Vert ^{2} = \Vert  (A - a) f \Vert ^{2} + b^{2} \Vert  f \Vert ^{2} \geq b^{2} \Vert  f \Vert ^{2}.}\tag{B.1}
+\]
+
+Thus if $b \neq 0$, then $\mu$ cannot be an eigenvalue, i.e., not in the point spectrum. In fact, by this inequality, if $b \neq 0$, then $A - \mu$ is injective and has a bounded inverse on its range. In particular, therefore, the range of $A - \mu$ is a closed subspace. If there is a $y \in H$ such that $y \neq (A - \mu)f$ for all $f \in H$, then, using the projection theorem, $^{1}$ one can construct a bounded linear functional $\ell_y$ such that $\ell_y(y) = \inf_{f \in H} ||y - f|| > 0$ and $\ell_y$ vanishes on the range of $A - \mu$, i.e., $\ell_y(\mu f - Af) = 0$ for all $f \in H$. But this makes $\mu$ an eigenvalue of the Banach space adjoint $A'$. Therefore $\overline{\mu} = a - bi$ is an eigenvalue of $A = A^*$. But this violates the inequality (B.1) if $b \neq 0$. So the range of $A - \mu$ is all of $H$, and $A - \mu$ is bijective with a bounded inverse, i.e., $\mu \in \rho(A) = \sigma^c(A)$ if $b \neq 0$.
+
+% Source PDF p. 419
+
+\noindent\textbf{Proposition B.2.} If $A \in \mathcal{L}(H)$ is self-adjoint, then
+
+\[
+\fitformula{r (A) = \lim_{n \to \infty} \| A^{n} \|^{\frac{1}{n}} = \| A \| <   \infty .}
+\]
+
+\noindent\textit{Proof.} The existence of the limit is obtained by a subadditivity technique below. With this one can then identify $\|A\|$ as the limit by using self-adjointness to see by induction that $\|A^{2^{n}}\| = \|A\|^{2^{n}}$ for $n = 1, 2, \ldots$, so that $\|A\| = \|A^{2^{n}}\|^{\frac{1}{2^{n}}}$, $n = 1, 2, \ldots$. Now, for existence let $a_{n} = \|A^{n}\|$, $n \geq 1$. Since $\|A^{n}A^{m}\| \leq \|A^{n}\| \cdot \|A^{m}\|$, one has the subadditivity property $a_{n+m} \leq a_{n} + a_{m}$. In particular, $a_{mn+r} \leq na_{m} + ra_{1}$. Fix m and write $n = mq + r$, $0 \leq r \leq m - 1$ according to Euclidean division algorithm. Then
+
+\[
+\fitformula{\frac{a_{n}}{n} \leq \frac{q a_{m}}{q m} + \frac{(m - 1) a_{1}}{m q} \leq \frac{a_{m}}{m} + \frac{a_{1}}{q}.}
+\]
+
+Letting $q, r \to \infty$, it follows that for any $m \geq 1$ one has
+
+\[
+\fitformula{\limsup_{n \to \infty} \frac{a_{n}}{n} \leq \frac{a_{m}}{m}.}
+\]
+
+Thus, $\limsup_{n\to \infty}\frac{a_n}{n}\leq \inf_m\frac{a_m}{m}\leq \liminf_{m\to \infty}\frac{a_m}{m}$ and, hence, the limit exists as asserted.
+
+The essential tool required for the spectral theorem is a functional calculus for which $F(A)$ is a well-defined bounded linear operator for continuous functions f defined on $\sigma(A)$, e.g., $F(A) = \sum_{j=0}^{m} a_j A^j$ for the polynomial $f(\lambda) = \sum_{j=0}^{m} a_j \lambda^j, \lambda \in \sigma(A)$.
+
+\noindent\textbf{Theorem B.3.} Let A be bounded self-adjoint linear operator on H, and let $\mathcal{L}(H)$ be the space of all bounded linear maps on H. Then there is a unique map $\varphi: C(\sigma(A): \mathbb{C}) \to \mathcal{L}(H)$ such that for $F, G \in C(\sigma(A)) \equiv C(\sigma(A): \mathbb{C})$,
+
+(a) $\varphi(1) = I$, $\varphi(\overline{F}) = \varphi(F)^*$.
+
+(b) $\varphi(id) = A$ where $id(\lambda) = \lambda, \lambda \in \sigma(A)$.
+
+(c) $\varphi(FG)=\varphi(F)\varphi(G),\quad\varphi(\mu F)=\mu\varphi(F).$
+
+\footnotetext[1]{BCPT, p. 248.}
+
+% Source PDF p. 420
+
+(d) $\| \varphi(F)\| \leq c||F||_{\infty}$, where $\|\cdot\|$ denotes the operator norm on $\mathcal{L}(H)$. In fact, $\| \varphi(F)\| = ||F||_{\infty}$.
+
+(e) If $Af = \lambda f$, then $\varphi(F)f = F(\lambda)f, f \in H$.
+
+\noindent\textit{Proof.} The idea of the proof is to first consider polynomials $F(A) = \sum_{j=0}^{m} a_j A^j$ since by Stone–Weierstrass approximation $^{2}$ they are dense in $C(\sigma(A))$. Let us first check for polynomial F
+
+\[
+\fitformula[.85\linewidth]{\sigma (F (A)) = \{F (\lambda): \lambda \in \sigma (A) \}.}\tag{B.2}
+\]
+
+To see this, let $\mu \in \sigma(F(A))$ and factor the polynomial $F(\lambda) - \mu = c(\lambda - \lambda_1) \cdots (\lambda - \lambda_m)$. Then $\lambda_j \in \sigma(A)$ for some $1 \leq j \leq m$, else $F(A) - \mu$ is invertible, contradicting $\mu \in \sigma(F(A))$. In particular, therefore, $\mu = F(\lambda_j)$. On the other hand, let $\lambda' \in \sigma(A)$ and factor the polynomial $F(\lambda) - F(\lambda') = (\lambda - \lambda')G(\lambda)$, where $G$ is a polynomial. Then $F(A) - F(\lambda') = (A - \lambda')G(A)$. In particular, it follows that $F(A) - F(\lambda')$ is not invertible since $A - \lambda'$ is not invertible. Thus, $F(\lambda') \in \sigma(F(A))$. From (B.2) applied to the polynomial $\overline{F}F$ and the formula (B.2) for the spectral radius, it follows that
+
+\[
+\fitformula[.85\linewidth]{\begin{array}{l} \| F (A) \|^{2} = \| F (A)^{*} F (A) \| \\ \qquad = \| \overline{{F}} F (A) \| \\ \qquad = \sup_{\lambda \in \sigma (\overline{{F}} F (A))} | \lambda | \\ \qquad = \sup_{\lambda \in \sigma (A)} | \overline{{F}} F (\lambda) | \\ \qquad = (\sup_{\lambda \in \sigma (A)} | F (\lambda) |)^{2}. \end{array}}\tag{B.3}
+\]
+
+Thus, $\|F(A)\| = \sup_{\lambda \in \sigma(A)} |F(\lambda)|$. From here one defines $\varphi(F) = F(A)$ for polynomials $F \in C(\sigma(A))$. Since $\|\varphi(F)\| = ||F||_{u} (\equiv \sup_{\lambda \in \sigma(A)} |F(\lambda)|$, it follows from Stone–Weierstrass approximation that $\varphi$ as a unique extension to $C(\sigma(A))$. Most of the asserted properties of $\varphi(F)$ may be checked for polynomial F on $\sigma(A)$ and then extended to $F \in C(\sigma(A))$ by continuity.
+
+\noindent\textbf{Definition B.2.} For a given self-adjoint linear operator $A$ on $H$ and $F \in C(\sigma(A); \mathbb{C})$, one defines $F(A) = \varphi(A)$.
+
+An important application of the functional calculus is, for example, in noting that $\sqrt{A} \in \mathcal{L}(H)$ is definable for a bounded self-adjoint operator A. More generally, one has the following.
+
+\footnotetext[2]{BCPT, p. 242.}
+
+% Source PDF p. 421
+
+\noindent\textbf{Corollary B.3.} Let $A \in \mathcal{L}(H)$ be self-adjoint. If $F \in C(\sigma(A))$ is a nonnegative real-valued function, then $F(A)$ is a positive self-adjoint operator.
+
+\noindent\textit{Proof.} Note that for real-valued $F \in C(\sigma(A))$ one has $\varphi(F) = \varphi(\overline{F}) = \varphi(F)^*$, i.e., $\varphi(F)$ is self-adjoint for real $F$. Write $F = (\sqrt{F})^2$ for $F \geq 0$. Then $F(A) \equiv \varphi(F) = \varphi(\sqrt{F})\varphi(\sqrt{F}) = \varphi(\sqrt{F})^*\varphi(\sqrt{F})$ is a positive operator.
+
+Now let us see how one may obtain a “spectral decomposition” of A using the functional calculus. Fix $g \in H$. Then, the map $F \to \langle g, F(A)g \rangle$, $F \in C(\sigma(A))$, defines a positive, bounded linear functional on $C(\sigma(A))$. Thus, by the Riesz representation theorem, for each $g \in H$, there is a unique measure $v_{g}$ on the Borel $\sigma$-field of the closed and bounded set $\sigma(A) \subset \mathbb{R}$ such that
+
+\[
+\fitformula[.85\linewidth]{\langle g, F (A) g \rangle = \int_{\sigma (A)} F (\lambda) \nu_{g} (d \lambda), \quad g \in H.}\tag{B.4}
+\]
+
+In particular, taking $F(\lambda) = \lambda^0 (= 1)$, i.e., the constant polynomial, then $F(A)$ is the identity map and
+
+\[
+\fitformula[.85\linewidth]{\int_{\sigma (A)} \nu_{g} (d \lambda) = \langle g, g \rangle , \quad g \in H,}\tag{B.5}
+\]
+
+and taking $F(\lambda) = \lambda$, one has
+
+\[
+\fitformula[.85\linewidth]{\int_{\sigma (A)} \lambda \nu_{g} (d \lambda) = \langle g, A g \rangle , \quad g \in H.}\tag{B.6}
+\]
+
+The measure $v_{g}$ is referred to as the spectral measure of A. Note that one also has
+
+\[
+\fitformula[.85\linewidth]{\langle g, F (A) f \rangle = \frac{1}{4} \{\int_{\sigma (A)} F (\lambda) \nu_{g + f} (d \lambda) - \int_{\sigma (A)} F (\lambda) \nu_{g - f} (d \lambda) \}}\tag{B.7}
+\]
+
+from the polarization identity.
+
+% Source PDF p. 422
+
+Two measurable spaces $(S, S)$ and $(T, T)$ are regarded as measurably equivalent if there is bijection $h : S \to T$ such that h and $h^{-1}$ are each measurable. In the case that S and T are topological spaces and $\mathcal{S} = \mathcal{B}(S)$, $\mathcal{T} = \mathcal{B}(T)$ are their respective Borel $\sigma$-fields then measurable equivalence is referred to as Borel equivalence. In particular, two homeomorphic topological spaces are Borel equivalent. A separable metric space S is homeomorphic to a subset $h(S)$ (in the relative topology) of the Hilbert cube $^{1}$ $H = [0, 1]^{\mathbb{N}}$ (given the product topology on H). If S is also complete, then we can show that $h(S)$ is a Borel subset of H. In particular, we can prove the following.
+
+\noindent\textbf{Proposition C.1.} A complete and separable metric space $(S, \rho)$ is Borel equivalent to a Borel subset of the Hilbert cube (with the product topology on H).
+
+\noindent\textit{Proof.} Without loss of generality assume $0 \leq \rho(x, y) \leq 1$ for all $x, y \in S$; else replace by $\frac{\rho(x, y)}{1 + \rho(x, y)}$. As already noted it is sufficient from what has already been proven to show that completeness implies that $h(S)$ is a Borel subset of H. Recall that using separability to get a countable dense subset $\{x_{1}, x_{2}, \ldots\}$ of S, the homeomorphism $h : S \to H$ is defined by $h(x) = (\rho(x, x_{1}), \rho(x, x_{2}), dots), x \in S$. To see that $h(S)$ is a Borel set, observe that since it is dense in its closure $\overline{h(S)}$, by completeness of S it is a $G_{\delta}$ subset of $\overline{h(S)}$; i.e., a countable intersection of open (relative to $\overline{h(S)}$) subsets, and hence a (relative) Borel subset of $\overline{h(S)}$. Finally note that the Borel subsets of any Borel set $E \subseteq H$ are simply the Borel subsets of A which are contained in E. Thus $h(S)$ is a Borel subset of H.
+
+Another Borel equivalence which is somewhat standard in probability theory is that between $[0, 1]$ and the product space $\{0, 1\}^{N}$ obtained by binary expansion. The proof can be made most transparent with the help of the following simple lemma.
+
+\footnotetext[1]{BCPT, p.143.}
+\par
+% Source PDF p. 423
+
+\noindent\textbf{Lemma 1.} If S and T are metric spaces and if $S_{0} \subseteq S$ and $T_{0} \subseteq T$ are both countable subsets, then a Borel equivalence between the complimentary spaces $S \setminus S_{0}$ and $T \setminus T_{0}$ may be extended to a Borel equivalence between S and T.
+
+\noindent\textit{Proof.} Since $S_{0}$ and $T_{0}$ are both countable there is a bijection between them which extends any bijection h between $S\backslash S_{0}$ and $T\backslash T_{0}$. With this extension of the given Borel equivalence h, first note that any countable subset of a metric is clearly an $F_{\sigma}$ set since points are closed; i.e., a countable union of closed sets. Similarly the union and relative complement of a Borel set with a countable set is a Borel set. In particular, therefore, a subset of S (respectively of T) is Borel if and only if its intersection with $S\backslash S_{0}$ (respectively $T\backslash T_{0}$) is a Borel set. So the extended map must be a Borel equivalence.
+
+\noindent\textbf{Proposition C.2.} The unit interval is Borel equivalent to $\{0, 1\}^{N}$.
+
+\noindent\textit{Proof.} Let $S_0 = \{(\epsilon_1, \epsilon_2, \ldots) \in \{0, 1\}^{\mathbb{N}}$: either $\epsilon_j = 0$ for all but finitely many $j$, or $\epsilon_j = 1$ for all but finitely many $j$. Let $T_0 = \{x \in [0, 1] : x = m2^{-n} \text{ for some } m, n \in \mathbb{N}\}$. Define $h : \{0, 1\}^{\mathbb{N}} \setminus S_0 \to [0, 1] \setminus T_0$ by $h(\epsilon_1, \epsilon_2, \ldots) = \sum_{j=1}^{\infty} \epsilon_j 2^{-j}$. Then since $S_0$ and $T_0$ are both countable and since $h$ is easily checked to be a homeomorphism, the assertion follows.
+
+Before coming to the main result of this appendix we require another simple observation,
+\par
+% Source PDF p. 423
+
+\noindent\textbf{Lemma 2.} If S is an arbitrary topological space, then $R = S^{N}$ and $T = R^{N}$ are homeomorphic under their respective product topologies, and hence Borel equivalent. In particular, [0, 1] is Borel equivalent to $H = [0, 1]^{N}$.
+
+\noindent\textit{Proof.} Since the product $N \times N$ is a countable set, it may be enumerated, setting up an obvious homeomorphism between R and T. For the last assertion simply note that For the last assertion simply note that [0, 1] is Borel equivalent to $R = \{0, 1\}^{N}$ which, in turn, is Borel equivalent to $R^{N}$ and hence to $[0, 1]^{N}$.
+
+Thus we have arrived at the main result of this appendix for Polish spaces.
+
+\noindent\textbf{Theorem C.3.} Each complete and separable metric space is Borel equivalent to a Borel subset of $[0, 1]$.
+
+\noindent\textit{Proof.} Since a complete and separable metric space is Borel equivalent to a Borel subset of H and since H is Borel equivalent to $[0, 1]$ the assertion follows.
+\par
+

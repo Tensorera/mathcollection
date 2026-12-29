@@ -1,0 +1,407 @@
+\section*{§1 Integer Programming}\addcontentsline{toc}{section}{§1 Integer Programming}
+% Source PDF p. 387
+
+This section applies the theory of Gröbner bases to problems in integer programming. Most of the results depend only on the basic algebra of polynomial rings and facts about Gröbner bases for ideals. From Proposition (1.12) on, we will also need to use the language of Laurent polynomials, but the idea should be reasonably clear even if that concept is not familiar. The original reference for this topic is an article by Conti and Traverso, [CT], and another treatment may be found in [AL], Section 2.8. Further developments may be found in the articles [Tho1], [Tho2], [HT], and the book [Stu2]. For a general introduction to linear and integer programming, we recommend [Schri].
+
+% Source PDF p. 388
+
+To begin, we will consider a very small, but in other ways typical, applied integer programming problem, and we will use this example to illustrate the key features of this class of problems. Suppose that a small local trucking firm has two customers, A and B, that generate shipments to the same location. Each shipment from A is a pallet weighing exactly 400 kilos and taking up 2 cubic meters of volume. Each pallet from B weighs 500 kilos and takes up 3 cubic meters. The shipping firm uses small trucks that can carry any load up to 3700 kilos, and up to 20 cubic meters. B's product is more perishable, though, and they are willing to pay a higher price for on-time delivery: \$15 per pallet versus \$11 per pallet from A. The question facing the manager of the trucking company is: How many pallets from each of the two companies should be included in each truckload to maximize the revenues generated?
+
+Using A to represent the number of pallets from company A, and similarly B to represent the number of pallets from company B in a truckload, we want to maximize the revenue function $11A + 15B$ subject to the following constraints:
+
+\[
+\begin{array}{l l} 4 A + 5 B \leq 3 7 & \text{(the weight limit, in 100's)} \\ 2 A + 3 B \leq 2 0 & \text {(the volume limit)} \\ A, B \in \mathbb {Z} _ {\geq 0}. \end{array}\tag{1.1}
+\]
+
+Note that both A, B must be integers. This is, as we will see, an important restriction, and the characteristic feature of integer programming problems.
+
+Integer programming problems are generalizations of the mathematical translation of the question above. Namely, in an integer programming problem we seek the maximum or minimum value of some linear function
+
+\[
+\ell (A _ {1}, \ldots , A _ {n}) = c _ {1} A _ {1} + c _ {2} A _ {2} + \dots + c _ {n} A _ {n}
+\]
+
+on the set of $(A_{1},\ldots ,A_{n})\in \mathbb{Z}_{\geq 0}^{n}$ with $A_{j}\geq 0$ for all $1\leq j\leq n$ satisfying a set of linear inequalities:
+
+\[
+\begin{array}{c} a _ {1 1} A _ {1} + a _ {1 2} A _ {2} + \dots + a _ {1 n} A _ {n} \leq (\text {or} \geq) b _ {1} \\ a _ {2 1} A _ {1} + a _ {2 2} A _ {2} + \dots + a _ {2 n} A _ {n} \leq (\text {or} \geq) b _ {2} \\ \vdots \\ a _ {m 1} A _ {1} + a _ {m 2} A _ {2} + \dots + a _ {m n} A _ {n} \leq (\text {or} \geq) b _ {m}. \end{array}
+\]
+
+We assume in addition that the $a_{ij}$, and the $b_{i}$ are all integers. Some of the coefficients $c_{j}$, $a_{ij}$, $b_{i}$ may be negative, but we will always assume $A_{j} \geq 0$ for all j.
+
+Integer programming problems occur in many contexts in engineering, computer science, operations research, and pure mathematics. With large numbers of variables and constraints, they can be difficult to solve. It is perhaps instructive to consider our small shipping problem (1.1) in detail. In geometric terms we are seeking a maximum for the function $11A + 15B$ on the integer points in the closed convex polygon P in $R^{2}$ bounded above by portions of the lines $4A + 5B = 37$ (slope -4/5), $2A + 3B = 20$ (slope -2/3), and by the coordinate axes A = 0, and B = 0. See Fig. 8.1. The set of all points in $R^{2}$ satisfying the inequalities from (1.1) is known as the feasible region.
+
+% Source PDF p. 389
+
+\textbf{(1.2) Definition.} The feasible region of an integer programming problem is the set P of all $(A_{1},\ldots,A_{n})\in\mathbb{R}^{n}$ satisfying the inequalities in the statement of the problem.
+
+The set of all points in $R^{n}$ satisfying a single linear inequality of the form considered here is called a closed half-space. A polyhedral region or polyhedron in $R^{n}$ is defined as the intersection of a finite number of closed half-spaces. Equation (1.4) in Chapter 7 shows that polytopes are bounded polyhedral regions. In fact, a polyhedral region is a polytope if and only if it is bounded in $R^{n}$ (the other implication is shown for instance in [Ewa], Theorem 1.5). In this chapter we will consider both bounded and unbounded polyhedral regions.
+
+It is possible for the feasible region of an integer programming problem to contain no integer points at all. There are no solutions of the optimization problem in that case. For instance in $R^{2}$ consider the region defined by
+
+\begin{center}\includegraphics[width=.78\linewidth,height=.38\textheight,keepaspectratio]{images/7cf751d9e913b6de8c07f276d57af6d43b0cab8a9d5b0452ed4081f9aed2479e.jpg}\end{center}
+
+\textbf{FIGURE 8.1.} The feasible region P for (1.1)
+
+% Source PDF p. 390
+
+\[
+\begin{array}{c} A + B \leq 1 \\ 3 A - B \geq 1 \\ 2 A - B \leq 1, \end{array}\tag{1.3}
+\]
+
+and $A, B \geq 0.$
+\par
+% Source PDF p. 390
+
+\begin{exercise}
+\textbf{Exercise 1.} Verify directly (for example with a picture) that there are no integer points in the region defined by $(1.3)$.
+
+\end{exercise}
+When n is small, it is often possible to analyze the feasible set of an integer programming problem geometrically and determine the integer points in it. However, even this can be complicated since any polyhedral region formed by intersecting half-spaces bounded by affine hyperplanes with equations defined over Z can occur. For example, consider the set P in $R^{3}$ defined by inequalities:
+
+\[
+\begin{array}{l l l l} 2 A _ {1} + 2 A _ {2} + 2 A _ {3} & \leq 5 & - 2 A _ {1} + 2 A _ {2} + 2 A _ {3} & \leq 5 \\ 2 A _ {1} + 2 A _ {2} - 2 A _ {3} & \leq 5 & - 2 A _ {1} + 2 A _ {2} - 2 A _ {3} & \leq 5 \\ 2 A _ {1} - 2 A _ {2} + 2 A _ {3} & \leq 5 & - 2 A _ {1} - 2 A _ {2} + 2 A _ {3} & \leq 5 \\ 2 A _ {1} - 2 A _ {2} - 2 A _ {3} & \leq 5 & - 2 A _ {1} - 2 A _ {2} - 2 A _ {3} & \leq 5. \end{array}
+\]
+
+In Exercise 11, you will show that $P$ is a solid regular octahedron, with 8 triangular faces, 12 edges, and 6 vertices.
+
+Returning to the problem from (1.1), if we did not have the additional constraints $A, B \in Z$, (if we were trying to solve a linear programming problem rather than an integer programming problem), the situation would be somewhat easier to analyze. For instance, to solve (1.1), we could apply the following simple geometric reasoning. The level curves of the revenue function $\ell(A, B) = 11A + 15B$ are lines of slope -11/15. The values of $\ell$ increase as we move out into the first quadrant. Since the slopes satisfy -4/5 < -11/15 < -2/3, it is clear that the revenue function attains its overall maximum on P at the vertex q in the interior of the first quadrant. Readers of Chapter 7 will recognize q as the face of P in the support line with normal vector $\nu = (-11, -15)$. See Fig. 8.2.
+
+That point has rational, but not integer coordinates: $q = (11/2, 3)$. Hence q is not the solution of the integer programming problem! Instead, we need to consider only the integer points $(A, B)$ in P. One ad hoc method that works here is to fix A, compute the largest B such that $(A, B)$ lies in P, then compute the revenue function at those points and compare values for all possible A values. For instance, with A = 4, the largest B giving a point in P is B = 4, and we obtain $\ell(4, 4) = 104$. Similarly, with A = 8, the largest feasible B is B = 1, and we obtain $\ell(8, 1) = 103$. Note incidentally that both of these values are larger than the value of $\ell$ at the integer point closest to q in $P—(A, B) = (5, 3)$, where $\ell(5, 3) = 100$. This shows some of the potential subtlety of integer programming problems. Continuing in this way it can be shown that the maximum of $\ell$ occurs at $(A, B) = (4, 4)$.
+
+% Source PDF p. 391
+
+\begin{center}\includegraphics[width=.78\linewidth,height=.38\textheight,keepaspectratio]{images/2079ebef8a7ba7ef9355161e60924bf7822efa55de6cbb7d2716b40439b8aeae.jpg}\end{center}
+
+\textbf{FIGURE 8.2.} The linear programming maximum for (1.1)
+\par
+% Source PDF p. 391
+
+\begin{exercise}
+\textbf{Exercise 2.} Verify directly (that is, by enumerating integer points as suggested above) that the solution of the shipping problem (1.1) is the point $(A, B) = (4, 4)$.
+
+\end{exercise}
+This sort of approach would be quite impractical for larger problems. Indeed, the general integer programming problem is known to be NP-complete, and so as Conti and Traverso remark, “even algorithms with theoretically bad worst case and average complexity can be useful … , hence deserve investigation.”
+
+To discuss integer programming problems in general it will be helpful to standardize their statement to some extent. This can be done using the following observations.
+
+1. We need only consider the problem of minimizing the linear function $\ell(A_{1},\ldots,A_{n})=c_{1}A_{1}+c_{2}A_{2}+\cdots+c_{n}A_{n}$, since maximizing a function $\ell$ on a set of integer n-tuples is the same as minimizing the function $-\ell$.
+
+% Source PDF p. 392
+
+2. Similarly, by replacing an inequality
+
+\[
+a _ {i 1} A _ {1} + a _ {i 2} A _ {2} + \dots + a _ {i n} A _ {n} \geq b _ {i}
+\]
+
+by the equivalent form
+
+\[
+- a _ {i 1} A _ {1} - a _ {i 2} A _ {2} - \dots - a _ {i n} A _ {n} \leq - b _ {i},
+\]
+
+we may consider only inequalities involving $\leq$.
+
+3. Finally, by introducing additional variables, we can rewrite the linear constraint inequalities as equalities. The new variables are called “slack variables.”
+
+For example, using the idea in point 3 here the inequality
+
+\[
+3 A _ {1} - A _ {2} + 2 A _ {3} \leq 9
+\]
+
+can be replaced by
+
+\[
+3 A _ {1} - A _ {2} + 2 A _ {3} + A _ {4} = 9
+\]
+
+if $A_{4}=9-(3A_{1}-A_{2}+2A_{3})\geq0$ is introduced as a new variable to “take up the slack” in the original inequality. Slack variables will appear with coefficient zero in the function to be minimized.
+
+Applying 1, 2, and 3 above, any integer programming problem can be put into the standard form:
+
+\[
+\begin{array}{c} \text {Minimize:} c _ {1} A _ {1} + \dots + c _ {n} A _ {n}, \text {subject to:} \\ a _ {1 1} A _ {1} + a _ {1 2} A _ {2} + \dots + a _ {1 n} A _ {n} = b _ {1} \\ a _ {2 1} A _ {1} + a _ {2 2} A _ {2} + \dots + a _ {2 n} A _ {n} = b _ {2} \\ \vdots \\ a _ {m 1} A _ {1} + a _ {m 2} A _ {2} + \dots + a _ {m n} A _ {n} = b _ {m} \\ A _ {j} \in \mathbb {Z} _ {\geq 0}, j = 1, \ldots n, \end{array}\tag{1.4}
+\]
+
+where now n is the total number of variables (including slack variables). As before, we will call the set of all real n-tuples satisfying the constraint equations the feasible region. Note that this is a polyhedral region in $R^{n}$ because the set of all $(A_{1},\ldots,A_{n})\in\mathbb{R}^{n}$ satisfying a linear equation $a_{j1}A_{1}+\cdots+a_{jn}A_{n}=b_{j}$ is the intersection of the two half-spaces defined by $a_{j1}A_{1}+\cdots+a_{jn}A_{n}\geq b_{j}$ and $a_{j1}A_{1}+\cdots+a_{jn}A_{n}\leq b_{j}$.
+
+For the rest of this section we will explore an alternative approach to integer programming problems, in which we translate such a problem into a question about polynomials. We will use the standard form (1.4) and first consider the case where all the coefficients are nonnegative: $a_{ij} \geq 0$, $b_i \geq 0$. The translation proceeds as follows. We introduce an indeterminate $z_i$ for each of the equations in (1.4), and exponentiate to obtain an equality
+
+\[
+z _ {i} ^ {a _ {i 1} A _ {1} + a _ {i 2} A _ {2} + \dots + a _ {i n} A _ {n}} = z _ {i} ^ {b _ {i}}
+\]
+
+% Source PDF p. 393
+
+for each $i = 1, \ldots, m$. Multiplying the left and right hand sides of these equations, and rearranging the exponents, we get another equality:
+
+\[
+\prod_ {j = 1} ^ {n} \left(\prod_ {i = 1} ^ {m} z _ {i} ^ {a _ {i j}}\right) ^ {A _ {j}} = \prod_ {i = 1} ^ {m} z _ {i} ^ {b _ {i}}.\tag{1.5}
+\]
+
+From (1.5) we get the following direct algebraic characterization of the integer $n$-tuples in the feasible region of the problem (1.4).
+
+\textbf{(1.6) Proposition.} Let k be a field, and define $\varphi: k[w_{1},\ldots,w_{n}] \to k[z_{1},\ldots,z_{m}]$ by setting
+
+\[
+\varphi (w _ {j}) = \prod_ {i = 1} ^ {m} z _ {i} ^ {a _ {i j}}
+\]
+
+for each $j = 1, \ldots, n$, and $\varphi(g(w_1, \ldots, w_n)) = g(\varphi(w_1), \ldots, \varphi(w_n))$ for a general polynomial $g \in k[w_1, \ldots, w_n]$. Then $(A_1, \ldots, A_n)$ is an integer point in the feasible region if and only if $\varphi$ maps the monomial $w_1^{A_1}w_2^{A_2} \cdots w_n^{A_n}$ to the monomial $z_1^{b_1} \cdots z_m^{b_m}$.
+\par
+% Source PDF p. 393
+
+\begin{exercise}
+\textbf{Exercise 3.} Prove Proposition (1.6).
+
+\end{exercise}
+For example, consider the standard form of our shipping problem (1.1), with slack variables C in the first equation and D in the second.
+
+\[
+\begin{array}{r} \varphi : k [ w _ {1}, w _ {2}, w _ {3}, w _ {4} ] \to k [ z _ {1}, z _ {2} ] \\ w _ {1} \mapsto z _ {1} ^ {4} z _ {2} ^ {2} \\ w _ {2} \mapsto z _ {1} ^ {5} z _ {2} ^ {3} \\ w _ {3} \mapsto z _ {1} \\ w _ {4} \mapsto z _ {2}. \end{array}\tag{1.7}
+\]
+
+The integer points in the feasible region of this restatement of the problem are the $(A,B,C,D)$ such that
+
+\[
+\varphi (w _ {1} ^ {A} w _ {2} ^ {B} w _ {3} ^ {C} w _ {4} ^ {D}) = z _ {1} ^ {3 7} z _ {2} ^ {2 0}.
+\]
+\par
+% Source PDF p. 393
+
+\begin{exercise}
+\textbf{Exercise 4.} Show that in this case every monomial in $k[z_1, \ldots, z_m]$ is the image of some monomial in $k[w_1, \ldots, w_n]$.
+
+\end{exercise}
+In other cases, $\varphi$ may not be surjective, and the following test for membership in the image of a mapping is an important part of the translation of integer programming problems.
+
+Since the image of $\varphi$ in Proposition (1.6) is precisely the set of polynomials in $k[z_{1},\ldots,z_{m}]$ that can be expressed as polynomials in the $f_{j}=\prod_{i=1}^{m}z_{i}^{a_{ij}}$, we can also write the image as $k[f_{1},\ldots,f_{n}]$, the subring of $k[z_{1},\ldots,z_{m}]$ generated by the $f_{j}$. The subring membership test given by parts a and b of the following Proposition is also used in studying rings of invariants for finite matrix groups (see [CLO], Chapter 7, §3).
+
+% Source PDF p. 394
+
+\textbf{(1.8) Proposition.} Suppose that $f_{1},\ldots,f_{n}\in k[z_{1},\ldots,z_{m}]$ are given. Fix a monomial order in $k[z_{1},\ldots,z_{m},w_{1},\ldots,w_{n}]$ with the elimination property: any monomial containing one of the $z_{i}$ is greater than any monomial containing only the $w_{j}$. Let G be a Gröbner basis for the ideal
+
+\[
+I = \left\langle f _ {1} - w _ {1}, \dots , f _ {n} - w _ {n} \right\rangle \subset k [ z _ {1}, \dots , z _ {m}, w _ {1}, \dots , w _ {n} ]
+\]
+
+and for each $f \in k[z_1, \ldots, z_m]$, let $\overline{f}^{\mathcal{G}}$ be the remainder on division of $f$ by $\mathcal{G}$. Then
+
+a. A polynomial $f$ satisfies $f \in k[f_1, \ldots, f_n]$ if and only if $g = \overline{f}^{\mathcal{G}} \in k[w_1, \ldots, w_n]$.
+
+b. If $f \in k[f_1, \ldots, f_n]$ and $g = \overline{f}^g \in k[w_1, \ldots, w_n]$ as in part $a$, then $f = g(f_1, \ldots, f_n)$, giving an expression for $f$ as a polynomial in the $f_j$.
+
+c. If each $f_j$ and $f$ are monomials and $f \in k[f_1, \ldots, f_n]$, then $g$ is also a monomial.
+
+In other words, part c says that in the situation of Proposition (1.6), if $z_{1}^{b_{1}} \cdots z_{m}^{b_{m}}$ is in the image of $\varphi$, then it is automatically the image of some monomial $w_{1}^{A_{1}} \cdots w_{n}^{A_{n}}$.
+
+\textbf{PROOF.} Parts a and b are proved in Proposition 7 of Chapter 7, §3 in [CLO], so we will not repeat them here.
+
+To prove c, we note that each generator of I is a difference of two monomials. It follows that in the application of Buchberger's algorithm to compute G, each S-polynomial considered and each nonzero S-polynomial remainder that goes into the Gröbner basis will be a difference of two monomials. This is true since in computing the S-polynomial, we are subtracting one difference of two monomials from another, and the leading terms cancel. Similarly, in the remainder calculation, at each step we subtract one difference of two monomials from another and cancellation occurs. It follows that every element of G will also be a difference of two monomials. When we divide a monomial by a Gröbner basis of this form, the remainder must be a monomial, since at each step we subtract a difference of two monomials from a single monomial and a cancellation occurs. Hence, if we are in the situation of parts a and b and the remainder is $g(w_{1},\ldots,w_{n}) \in k[w_{1},\ldots,w_{n}]$, then g must be a monomial. \ensuremath{\square}
+
+In the restatement of our example problem in (1.7), we would consider the ideal
+
+\[
+I = \langle z _ {1} ^ {4} z _ {2} ^ {2} - w _ {1}, z _ {1} ^ {5} z _ {2} ^ {3} - w _ {2}, z _ {1} - w _ {3}, z _ {2} - w _ {4} \rangle .
+\]
+
+% Source PDF p. 395
+
+Using the lex order with the variables ordered
+
+\[
+z _ {1} > z _ {2} > w _ {4} > w _ {3} > w _ {2} > w _ {1}
+\]
+
+(chosen to eliminate terms involving slack variables if possible), we obtain a Gröbner basis G:
+
+\[
+\begin{array}{r l} & g _ {1} = z _ {1} - w _ {3}, \\ & g _ {2} = z _ {2} - w _ {4}, \\ & g _ {3} = w _ {4} ^ {2} w _ {3} ^ {4} - w _ {1} \\ & g _ {4} = w _ {4} w _ {3} ^ {3} w _ {2} - w _ {1} ^ {2} \\ & g _ {5} = w _ {4} w _ {3} w _ {1} - w _ {2} \\ & g _ {6} = w _ {4} w _ {1} ^ {4} - w _ {3} w _ {2} ^ {3} \\ & g _ {7} = w _ {3} ^ {2} w _ {2} ^ {2} - w _ {1} ^ {3}. \end{array}\tag{1.9}
+\]
+
+(Note: An efficient implementation of Buchberger's algorithm is necessary for working out relatively large explicit examples using this approach, because of the large number of variables involved. We used Singular and Macaulay 2 to compute the examples in this chapter.) So for instance, using $g_{1}$ and $g_{2}$ the monomial $f = z_{1}^{37}z_{2}^{20}$ reduces to $w_{3}^{37}w_{4}^{20}$. Hence $f$ is in the image of $\varphi$ from (1.7). But then further reductions are also possible, and the remainder on division is
+
+\[
+\overline {{f}} ^ {\mathcal {G}} = w _ {2} ^ {4} w _ {1} ^ {4} w _ {3}.
+\]
+
+This monomial corresponds to the solution of the integer programming problem $(A = 4, B = 4, \text{and slack } C = 1)$ that you verified in Exercise 2. In a sense, this is an accident, since the lex order that we used for the Gröbner basis and remainder computations did not take the revenue function $\ell$ explicitly into account.
+
+To find the solution of an integer programming problem minimizing a given linear function $\ell(A_{1},\ldots,A_{n})$ we will usually need to use a monomial order specifically tailored to the problem at hand.
+
+\textbf{(1.10) Definition.} A monomial order on $k[z_{1},\ldots,z_{m},w_{1},\ldots,w_{n}]$ is said to be adapted to an integer programming problem (1.4) if it has the following two properties:
+
+a. (Elimination) Any monomial containing one of the $z_{i}$ is greater than any monomial containing only the $w_{j}$.
+
+b. (Compatibility with $\ell$) Let $A = (A_1, \ldots, A_n)$ and $A' = (A_1', \ldots, A_n')$. If the monomials $w^A$, $w^{A'}$ satisfy $\varphi(w^A) = \varphi(w^{A'})$ and $\ell(A_1, \ldots, A_n) > \ell(A_1', \ldots, A_n')$, then $w^A > w^{A'}$.
+
+\textbf{(1.11) Theorem.} Consider an integer programming problem in standard form (1.4). Assume all $a_{ij}, b_i \geq 0$ and let $f_j = \prod_{i=1}^{m} z_i^{a_{ij}}$ as before. Let $\mathcal{G}$
+
+% Source PDF p. 396
+
+be a Gröbner basis for
+
+\[
+I = \left\langle f _ {1} - w _ {1}, \dots , f _ {n} - w _ {n} \right\rangle \subset k [ z _ {1}, \dots , z _ {m}, w _ {1}, \dots , w _ {n} ]
+\]
+
+with respect to any adapted monomial order. Then if $f = z_{1}^{b_{1}} \cdots z_{m}^{b_{m}}$ is in $k[f_{1}, \ldots, f_{n}]$, the remainder $\overline{f}^{G} \in k[w_{1}, \ldots, w_{n}]$ will give a solution of (1.4) minimizing $\ell$. (There are cases where the minimum is not unique and, if so, this method will only find one minimum.)
+
+\textbf{PROOF.} Let G be a Gröbner basis for I with respect to an adapted monomial order. Suppose that $w^{A} = \overline{f}^{G}$ so $\varphi(w^{A}) = f$, but that $A = (A_{1}, \ldots, A_{n})$ is not a minimum of $\ell$. That is, assume that there is some $A' = (A_{1}', \ldots, A_{n}') \neq A$ such that $\varphi(w^{A'}) = f$ and $\ell(A_{1}', \ldots, A_{n}') < \ell(A_{1}, \ldots, A_{n})$. Consider the difference $h = w^{A} - w^{A'}$. We have $\varphi(h) = f - f = 0$. In Exercise 5 below, you will show that this implies $h \in I$. But then h must reduce to zero under the Gröbner basis G for I. However, because > is an adapted order, the leading term of h must be $w^{A}$, and that monomial is reduced with respect to G since it is a remainder. This contradiction shows that A must give a minimum of $\ell$.
+\par
+% Source PDF p. 396
+
+\begin{exercise}
+\textbf{Exercise 5.} Let $f_{i} \in k[z_{1}, \ldots, z_{m}]$, $i = 1, \ldots, n$, as above and define a mapping
+
+\[
+\begin{array}{c} \varphi : k [ w _ {1}, \ldots , w _ {n} ] \to k [ z _ {1}, \ldots , z _ {m} ] \\ w _ {i} \mapsto f _ {i} \end{array}
+\]
+
+as in (1.6). Let $I = \langle f_1 - w_1, \ldots, f_n - w_n \rangle \subset k[z_1, \ldots, z_m, w_1, \ldots, w_n]$. Show that if $h \in k[w_1, \ldots, w_n]$ satisfies $\varphi(h) = 0$, then $h \in I \cap k[w_1, \ldots, w_n]$. Hint: See the proof of Proposition 3 from Chapter 7, §4 of [CLO].
+\end{exercise}
+\par
+% Source PDF p. 396
+
+\begin{exercise}
+\textbf{Exercise 6.} Why did the lex order used to compute the Gröbner basis in (1.9) correctly find the maximum value of $11A + 15B$ in our example problem (1.1)? Explain, using Theorem (1.11). (Recall, $w_{4}$ and $w_{3}$ corresponding to the slack variables were taken greater than $w_{2}, w_{1}$ .)
+
+\end{exercise}
+Theorem (1.11) yields a Gröbner basis algorithm for solving integer programming problems with all $a_{ij}, b_i \geq 0$:
+
+Input: A, b from (1.4), an adapted monomial order >
+
+Output: a solution of $(1.4)$, if one exists
+
+\[
+f _ {j} := \prod_ {i = 1} ^ {m} z _ {i} ^ {a _ {i j}}
+\]
+
+\[
+I := \left\langle f _ {1} - w _ {1}, \dots , f _ {n} - w _ {n} \right\rangle
+\]
+
+% Source PDF p. 397
+
+$\mathcal{G}:= \text{Gröbner basis of } I \text{ with respect to } >$
+
+\[
+\begin{array}{l} f := \prod_ {i = 1} ^ {m} z _ {i} ^ {b _ {i}} \\ g := \overline {{f}} ^ {\mathcal {G}} \\ \text {IF} g \in k [ w _ {1}, \ldots , w _ {n} ] \text {THEN} \\ \text {its exponent vector gives a solution} \\ \text {ELSE} \\ \text {there is no solution} \end{array}
+\]
+
+Monomial orders satisfying both the elimination and compatibility properties from $(1.10)$ can be specified in the following ways.
+
+First, assume that all $c_{j} \geq 0$. Then it is possible to define a weight order $>_{\ell}$ on the w-variables using the linear function $\ell$ (see [CLO], Chapter 2, §4, Exercise 12). Namely order monomials in the w-variables alone first by $\ell$-values:
+
+\[
+w _ {1} ^ {A _ {1}} \dots w _ {n} ^ {A _ {n}} > _ {\ell} w _ {1} ^ {A _ {1} ^ {\prime}} \dots w _ {n} ^ {A _ {n} ^ {\prime}}
+\]
+
+if $\ell(A_1, \ldots, A_n) > \ell(A_1', \ldots, A_n')$ and break ties using any other fixed monomial order on $k[w_1, \ldots, w_n]$. Then incorporate this order into a product order on $k[z_1, \ldots, z_m, w_1, \ldots, w_n]$ with the $z$-variables greater than all the $w$-variables, to ensure that the elimination property from (1.10) holds.
+
+If some $c_{j} < 0$, then the recipe above produces a total ordering on monomials in $k[z_{1}, \ldots, z_{m}, w_{1}, \ldots, w_{n}]$ that is compatible with multiplication and that satisfies the elimination property. But it will not be a well-ordering. So in order to apply the theory of Gröbner bases with respect to monomial orders, we will need to be more clever in this case. We begin with the following observation.
+
+In $k[z_{1},\ldots,z_{m},w_{1},\ldots,w_{n}]$, define a (non-standard) degree for each variable by setting $\deg(z_{i})=1$ for all $i=1,\ldots,m$, and $\deg(w_{j})=d_{j}=\sum_{i=1}^{m}a_{ij}$ for all $j=1,\ldots,n$. Each $d_{j}$ must be strictly positive, since otherwise the constraint equations would not depend on $A_{j}$. We say a polynomial $f\in k[z_{1},\ldots,z_{m},w_{1},\ldots,w_{n}]$ is homogeneous with respect to these degrees if all the monomials $z^{\alpha}w^{\beta}$ appearing in f have the same (non-standard) total degree $|\alpha|+\sum_{j}d_{j}\beta_{j}$.
+
+\textbf{(1.12) Lemma.} With respect to the degrees $d_j$ on $w_j$, the following statements hold.
+
+a. The ideal $I = \langle f_1 - w_1, \ldots, f_n - w_n \rangle$ is homogeneous.
+
+b. Every reduced Gröbner basis for the ideal $I$ consists of homogeneous polynomials.
+
+% Source PDF p. 398
+
+\textbf{PROOF.} Part a follows since the given generators are homogeneous for these degrees—since $f_{j} = \prod_{i=1}^{m} z_{i}^{a_{ij}}$, the two terms in $f_{j} - w_{j}$ have the same degree.
+
+Part b follows in the same way as for ideals that are homogeneous in the usual sense. The proof of Theorem 2 of Chapter 8, §3 of [CLO] goes over to non-standard assignments of degrees as well.
+
+For instance, in the lex Gröbner basis given in (1.9) above, it is easy to check that all the polynomials are homogeneous with respect to the degrees $\deg(z_{i}) = 1$, $\deg(w_{1}) = 6$, $\deg(w_{2}) = 8$, and $\deg(w_{3}) = \deg(w_{4}) = 1$.
+
+Since $d_j > 0$ for all $j$, given the $c_j$ from $\ell$ and $\mu > 0$ sufficiently large, all the entries of the vector
+
+\[
+(c _ {1}, \dots , c _ {n}) + \mu (d _ {1}, \dots , d _ {n})
+\]
+
+will be positive. Let $\mu$ be any fixed number for which this is true. Consider the $(m+n)$-component weight vectors $u_{1}, u_{2}$:
+
+\[
+\begin{array}{l} u _ {1} = (1, \ldots , 1, 0, \ldots , 0) \\ u _ {2} = (0, \ldots , 0, c _ {1}, \ldots , c _ {n}) + \mu (0, \ldots , 0, d _ {1}, \ldots , d _ {n}). \end{array}
+\]
+
+Then all entries of $u_{2}$ are nonnegative, and hence we can define a weight order $>_{u_{1},u_{2},\sigma}$ by comparing $u_{1}$-weights first, then comparing $u_{2}$-weights if the $u_{1}$-weights are equal, and finally breaking ties with any other monomial order $>_{\sigma}$.
+\par
+% Source PDF p. 398
+
+\begin{exercise}
+\textbf{Exercise 7.} Consider an integer programming problem (1.4) in which $a_{ij}, b_i \geq 0$ for all i, j.
+
+a. Show that the order $>_{u_1, u_2, \sigma}$ defined above satisfies the elimination condition from Definition (1.10).
+
+b. Show that if $\varphi(w^A) = \varphi(w^{A'})$, then $w^A - w^{A'}$ is homogeneous with respect to the degrees $d_j = \deg(w_j)$.
+
+c. Deduce that $>_{u_{1},u_{2},\sigma}$ is an adapted order.
+
+\end{exercise}
+For example, our shipping problem (in standard form) can be solved using the second method here. We take $u_{1} = (1, 1, 0, 0, 0, 0)$, and letting $\mu = 2$, we see that
+
+\[
+u _ {2} = (0, 0, - 1 1, - 1 5, 0, 0) + 2 (0, 0, 6, 8, 1, 1) = (0, 0, 1, 1, 2, 2)
+\]
+
+has all nonnegative entries. Finally, break ties with $>_{\sigma}$ = graded reverse lex on all the variables ordered $z_{1} > z_{2} > w_{1} > w_{2} > w_{3} > w_{4}$. Here is a Singular session performing the Gröbner basis and remainder calculations. Note the definition of the monomial order $>_{u_{1}, u_{2}, \sigma}$ by means of weight vectors.
+
+\[
+\begin{array}{l} > \text { ring } R = 0, (z (1.. 2), w (1.. 4)), (a (1, 1, 0, 0, 0, 0), \\ a (0, 0, 1, 1, 2, 2), d p); \end{array}
+\]
+
+% Source PDF p. 399
+
+\begin{flushleft}\small
+> ideal I = z(1) $^{4}$ *z(2) $^{2}$ -w(1), z(1) $^{5}$ *z(2) $^{3}$ -w(2), z(1)-w(3),\par
+z(2)-w(4);\par
+> ideal J = std(I);\par
+> J;\par
+J[1]=w(1)*w(3)*w(4)-1*w(2)\par
+J[2]=w(2) $^{2}$ *w(3) $^{2}$ -1*w(1) $^{3}$\par
+J[3]=w(1) $^{4}$ *w(4)-1*w(2) $^{3}$ *w(3)\par
+J[4]=w(2)*w(3) $^{3}$ *w(4)-1*w(1) $^{2}$\par
+J[5]=w(3) $^{4}$ *w(4) $^{2}$ -1*w(1)\par
+J[6]=z(2)-1*w(4)\par
+J[7]=z(1)-1*w(3)\par
+> poly f = z(1) $^{37}$ *z(2) $^{20}$;\par
+> reduce(f,J);\par
+w(1) $^{4}$ *w(2) $^{4}$ *w(3)\par
+We find\par
+$\overline{z_{1}^{37}z_{2}^{20}}^{\mathcal{G}} = w_{1}^{4}w_{2}^{4}w_{3}$\par
+\end{flushleft}
+
+as expected, giving the solution $A = 4$, $B = 4$, and $C = 1$, $D = 0$.
+
+This computation could also be done using the Maple Groebner package or Mathematica, since the weight order $>_{u_{1},u_{1},grevlex}$ can be defined as one of the matrix orders $>_{M}$ explained in Chapter 1, §2. For example, we could use the $6 \times 6$ matrix with first row $u_{1}$, second row $u_{2}$, and next four rows coming from the matrix defining the grevlex order on $k[z_{1}, z_{1}, w_{1}, w_{2}, w_{3}, w_{4}]$ following the patterns from parts b and e of Exercise 6 in Chapter 1, §2:
+
+\[
+M = \left( \begin{array}{c c c c c c} 1 & 1 & 0 & 0 & 0 & 0 \\ 0 & 0 & 1 & 1 & 2 & 2 \\ 1 & 1 & 1 & 1 & 1 & 1 \\ 1 & 1 & 1 & 1 & 1 & 0 \\ 1 & 1 & 1 & 0 & 0 & 0 \\ 1 & 0 & 0 & 0 & 0 & 0 \end{array} \right).
+\]
+
+The other rows from the matrix defining the grevlex order are discarded because of linear dependences with previous rows in M.
+
+Finally, we want to discuss general integer programming problems where some of the $a_{ij}$ and $b_{i}$ may be negative. There is no real conceptual difference in that case; the geometric interpretation of the integer programming problem is exactly the same, only the positions of the affine linear spaces bounding the feasible region change. But there is a difference in the algebraic translation. Namely, we cannot view the negative $a_{ij}$ and $b_{i}$ directly as exponents—that is not legal in an ordinary polynomial. One way to fix this problem is to consider what are called Laurent polynomials in the variables $z_{i}$ instead—polynomial expressions in the $z_{i}$ and $z_{i}^{-1}$, as defined in Chapter 7, §1 of this text. To deal with these more general objects without introducing a whole new set of m variables, we will use the second representation of the ring of Laurent polynomials, as presented in Exercise 15 of Chapter 7, §1:
+
+% Source PDF p. 400
+
+\[
+k [ z _ {1} ^ {\pm 1}, \ldots , z _ {m} ^ {\pm 1} ] \cong k [ z _ {1}, \ldots , z _ {m}, t ] / \langle t z _ {1} \dots z _ {m} - 1 \rangle .
+\]
+
+In intuitive terms, this isomorphism works by introducing a single new variable t satisfying $tz_{1}\cdots z_{m}-1=0$, so that formally t is the product of the inverses of the $z_{i}:t=z_{1}^{-1}\cdots z_{m}^{-1}$. Then each of the $\prod_{i=1}^{m}z_{i}^{a_{ij}}$ involved in the algebraic translation of the integer programming problem can be rewritten in the form $t^{e_{j}}\prod_{i=1}^{m}z_{i}^{a_{ij}^{\prime}}$, where now all $a_{ij}^{\prime}\geq0$ —we can just take $e_{j}\geq0$ to be the negative of the smallest (most negative) $a_{ij}$ that appears, and $a_{ij}^{\prime}=e_{j}+a_{ij}$ for each i. Similarly, $\prod_{i=1}^{m}z_{i}^{b_{i}}$ can be rewritten in the form $t^{e}\prod_{i=1}^{m}z_{i}^{b_{i}^{\prime}}$ with $e\geq0$, and $b_{i}\geq0$ for all i. It follows that the equation (1.5) becomes an equation between polynomial expressions in $t,z_{1},\ldots,z_{n}$:
+
+\[
+\prod_ {j = 1} ^ {n} \left(t ^ {e _ {j}} \prod_ {i = 1} ^ {m} z _ {i} ^ {a _ {i j} ^ {\prime}}\right) ^ {A _ {j}} = t ^ {e} \prod_ {i = 1} ^ {m} z _ {i} ^ {b _ {i} ^ {\prime}},
+\]
+
+modulo the relation $tz_{1}\cdots z_{m}-1=0$. We have a direct analogue of Proposition (1.6).
+\par
+

@@ -1,0 +1,80 @@
+\subsubsection*{1.4.1 Pseudo-Objects}
+
+In view of Theorem 1.2.25, it is natural to give the following definition.
+\par
+% Source PDF p. 42
+
+\noindent\textbf{Definition 1.4.1.} Let M be a finitely generated, torsion-free R-module, and set V = KM.
+
+(1) A pseudo-element of $V$ is a sub- $R$-module of $V$ of the form $\mathfrak{a}\omega$ with $\omega \in V$ and $\mathfrak{a}$ a fractional ideal of $R$ or, equivalently, an equivalence class of pairs $(\omega, \mathfrak{a})$ formed by an element of $V$ and a fractional ideal of $R$ under the equivalence relation $(\omega, \mathfrak{a})$ $\mathcal{R}(\omega', \mathfrak{a}')$ if and only if $\mathfrak{a}\omega = \mathfrak{a}'\omega'$ as sub- $R$-modules of rank 1 of $V$.
+
+(2) The pseudo-element $\mathfrak{a}\omega$ is said to be integral if $\mathfrak{a}\omega \subset M$.
+
+(3) If $\mathfrak{a}_i$ are fractional ideals of $R$ and $\omega_i$ are elements of $V$, we say that $(\omega_i, \mathfrak{a}_i)_{1 \leq i \leq k}$ is a pseudo-generating set for $M$ if
+\[
+\fitvolume{$\displaystyle M = \mathfrak {a} _ {1} \omega_ {1} + \dots + \mathfrak {a} _ {k} \omega_ {k}.$}
+\]
+(4) We say that $(\omega_{i},\mathfrak{a}_{i})_{1\leq i\leq k}$ is a pseudo-basis of $M$ if
+\[
+\fitvolume{$\displaystyle M = \mathfrak {a} _ {1} \omega_ {1} \oplus \dots \oplus \mathfrak {a} _ {k} \omega_ {k}.$}
+\]
+Note that, according to Theorem 1.2.25, any finitely generated, torsion-free module has a pseudo-basis.
+
+Let $(\omega_{i},\mathfrak{a}_{i})_{1\leq i\leq n}$ be a pseudo-basis of $M$. Then $n$ is equal to the rank of $M$. It is clear that, among other transformations, we can multiply $\mathfrak{a}_i$ by a nonzero element of $K$ as long as we divide $\omega_{i}$ by the same element, and we will still have a pseudo-basis. In particular, if so desired, we may assume that the $\mathfrak{a}_i$ are integral ideals, or that the $\omega_{i}$ are elements of $M$. On the other hand, it is generally not possible to have both properties at once. For example, let $M = \mathfrak{a}$ be a nonprincipal, primitive integral ideal. The general pseudo-basis of $M$ is $(a,\mathfrak{a} / a)$, and so to have both an element of $M$ and an integral ideal, we would need $a\in \mathfrak{a}$ and $\mathfrak{a} / a\subset R$, which is equivalent to $\mathfrak{a} = aR$, contrary to our choice of $\mathfrak{a}$.
+
+Furthermore, restricting either to elements of M or to integral ideals would be too rigid for algorithmic purposes, so it is preferable not to choose a pseudo-basis of a particular type.
+
+We will systematically represent finitely generated, torsion-free R-modules by pseudo-bases. To be able to do this, we need to know how to compute such pseudo-bases and how to perform usual operations on these pseudo-bases. As in the case of $R = Z$, the basic algorithm for doing this is the Hermite normal form algorithm, and we will see that such an algorithm does indeed exist. Before doing this, however, let us see how one can go from one basis to another.
+
+% Source PDF p. 43
+
+The following proposition is a generalization of Proposition 1.3.4.
+\par
+% Source PDF p. 43
+
+\noindent\textbf{Proposition 1.4.2.} Let $(\omega_i, \mathfrak{a}_i)_i$ and $(\eta_j, \mathfrak{b}_j)_j$ be two pseudo-bases for an $R$-module $M$, and let $U = (u_{i,j})$ be the $n \times n$ matrix giving the $\eta_j$ in terms of the $\omega_i$ (so that $(\eta_1, \ldots, \eta_n) = (\omega_1, \ldots, \omega_n)U$ ).
+
+Set $a = a_{1} \cdots a_{n}$ and $b = b_{1} \cdots b_{n}$. Then $u_{i,j} \in a_{i}b_{j}^{-1}$ and $\mathfrak{a} = \det(U)\mathfrak{b}$ (note that, by Theorem 1.2.25, we know that a and b are in the same ideal class). Conversely, if there exist ideals $b_{j}$ such that $\mathfrak{a} = \det(U)\mathfrak{b}$ (with $b = b_{1} \cdots b_{n}$ ) and $u_{i,j} \in a_{i}b_{j}^{-1}$, then $(\eta_{j}, \mathfrak{b}_{j})_{j}$ is a pseudo-basis of M, where the $\eta_{j}$ are given in terms of the $\omega_{i}$ by the columns of U.
+
+\noindent\textbf{Proof.} Since
+\[
+\fitvolume{$\displaystyle \eta_ {j} \in \mathfrak {b} _ {j} ^ {- 1} M = \mathfrak {b} _ {j} ^ {- 1} \bigoplus_ {i = 1} ^ {n} \mathfrak {a} _ {i} \omega_ {i} = \bigoplus_ {i = 1} ^ {n} \mathfrak {a} _ {i} \mathfrak {b} _ {j} ^ {- 1} \omega_ {i},$}
+\]
+it follows that $u_{i,j} \in \mathfrak{a}_i\mathfrak{b}_j^{-1}$.
+
+It is easily proven by linearity or by induction on $n$ that $e = \det(U) \in \mathfrak{ab}^{-1}$, so $e\mathfrak{b} \subset \mathfrak{a}$. Similarly, the matrix $U^{-1}$ expresses the $\omega_j$ in terms of the $\eta_i$, so $\det(U^{-1}) \in \mathfrak{ba}^{-1}$. But since $\det(U^{-1}) = 1/e$, we have $\mathfrak{a}/e \subset \mathfrak{b}$ or, equivalently, $\mathfrak{a} \subset e\mathfrak{b}$, from which it follows that $\mathfrak{a} = e\mathfrak{b}$.
+
+Conversely, if $U$ has the above properties, by looking at the adjoint matrix of $U$ it is easy to see that $U^{-1}$ is of a similar form with $\mathfrak{a}$ and $\mathfrak{b}$ exchanged (it is of course essential that $\mathfrak{a} = \det(U)\mathfrak{b}$ ). If $X = (x_{1},\ldots,x_{n})^{t}$ is the column vector of components of an element $m$ of $M$ in the pseudo-basis $(\omega_{i},\mathfrak{a}_{i})_{i}$, then $m = (\omega_{1},\ldots,\omega_{n})X = (\eta_{1},\ldots,\eta_{n})U^{-1}X$, and $U^{-1}X = (y_{1},\ldots,y_{n})^{t}$ satisfies $y_{i} \in \mathfrak{b}_{i}$ for $1 \leq i \leq n$. Since the $y_{i}$ are unique, this shows that $(\eta_{j},\mathfrak{b}_{j})_{j}$ is a pseudo-basis of $M$, proving the proposition.
+
+It is clear that Proposition 1.3.4 is the special case n = 2 of this proposition. Since that special case is constantly used, however, we have presented it separately.
+\par
+% Source PDF p. 43
+
+\noindent\textbf{Corollary 1.4.3.} Let M be a finitely generated, torsion-free R-module together with a nondegenerate, bilinear pairing $T(x,y)$ from $M \times M$ to R (for example, $M = Z_{L}$, where L is a number field containing K, and $T(x,y) = \operatorname{Tr}_{L/K}(x \cdot y)$ ). For any pseudo-basis $\mathcal{B} = (\omega_j, \mathfrak{a}_j)$ of M, let $\operatorname{disc}_T(\mathcal{B})$ be the ideal defined by $\operatorname{disc}_T(\mathcal{B}) = \det(T(\omega_i, \omega_j))\mathfrak{a}^2$, where as usual $a = a_1 \cdots a_n$. Then if $\mathcal{B}' = (\eta_j, \mathfrak{b}_j)$ is another pseudo-basis of M, we have $\operatorname{disc}_T(\mathcal{B}') = \operatorname{disc}_T(\mathcal{B})$.
+
+\noindent\textbf{Proof.} Note that, since in general $\omega_{j} \notin M$, in the above definition we extend the bilinear form $T$ to $V \times V$ (where $V = KM$ ) by bilinearity.
+
+Let $U$ be the matrix expressing the $\eta_{j}$ in terms of the $\omega_{i}$. We know that $\mathfrak{a}=\det(U)\mathfrak{b}$. By bilinearity, it is clear that if $G$ (resp., $G'$ ) is the matrix of the $T(\omega_{i},\omega_{j})$ (resp., $T(\eta_{i},\eta_{j})$ ), then $G'=U^{t}GU$. It follows that
+
+% Source PDF p. 44
+\[
+\fitvolume{$\displaystyle \operatorname{disc} _ {T} \left(\mathcal {B} ^ {\prime}\right) = \det \left(G ^ {\prime}\right) \mathfrak {b} ^ {2} = \det (G) \det (U) ^ {2} \mathfrak {a} ^ {2} / \det (U) ^ {2} = \det (G) \mathfrak {a} ^ {2} = \operatorname{disc} _ {T} (\mathcal {B}).$}
+\]
+Since $\operatorname{disc}_T(\mathcal{B})$ does not depend on the chosen pseudo-basis $\mathcal{B}$, we will denote it by $\mathfrak{d}_T(M)$ and call it the discriminant ideal of $M$ with respect to the pairing $T(x,y)$.
+
+Remark. We can also define $\det(T(\omega_{i},\omega_{j}))$ as an element $\overline{d_{T}(M)}\in K^{*}/K^{*2}$, since, under a change of pseudo-basis, this determinant is multiplied by $\det(U)^{2}\in K^{*2}$. The pair $\operatorname{disc}_{T}(M)=(\mathfrak{d}_{T}(M),d_{T}(M))$ will simply be called the discriminant of M with respect to T. Note that knowledge of one of the components of the pair does not imply knowledge of the other; hence the pair itself is useful. In the absolute case where $M=\mathbb{Z}_{K}$ is the ring of integers of a number field K considered as a Z-module and T is the trace, the discriminant ideal $\mathfrak{d}_{T}(M)$ gives the absolute value of the usual discriminant, and $d_{T}(M)$ gives its sign (and some other information already contained in $\mathfrak{d}_{T}(M)$ ).
+
+Since we represent finitely generated, torsion-free modules by pseudobases, we must also explain how to represent linear maps between such modules. This is done using the following proposition, which is, of course, similar in nature to Proposition 1.4.2.
+\par
+% Source PDF p. 44
+
+\noindent\textbf{Proposition 1.4.4.} Let $(\omega_i, \mathfrak{a}_i)_i$ be a pseudo-basis for a finitely generated, torsion-free module $M$, and similarly $(\omega_j', \mathfrak{a}_j')_j$ for a module $M'$. Let $f$ be a $K$-linear map from $M'$ to $M$. There exists a matrix $A = (a_{i,j})$ such that $a_{i,j} \in \mathfrak{a}_i \mathfrak{a}_j^{-1}$ and
+\[
+\fitvolume{$\displaystyle f \left(\sum_ {j} a _ {j} ^ {\prime} \omega_ {j} ^ {\prime}\right) = \sum_ {i} \left(\sum_ {j} a _ {i, j} a _ {j} ^ {\prime}\right) \omega_ {i}.$}
+\]
+Conversely, if $A = (a_{i,j})$ is such that $a_{i,j} \in \mathfrak{a}_i\mathfrak{a}_j^{-1}$ for all $i, j$, the above formula defines a $K$-linear map $f$ from $M'$ to $M$.
+
+\noindent\textbf{Proof.} The (very easy) proof is left to the reader (Exercise 11). The matrix A will of course be called the matrix of the map f on the chosen pseudo-bases of $M'$ and M. Note that we need only a matrix and not a pseudo-matrix (see Definition 1.4.5) to represent a map. Thus, we will represent maps by such matrices A. \ensuremath{\square}
+\par
+% Source PDF p. 44
+

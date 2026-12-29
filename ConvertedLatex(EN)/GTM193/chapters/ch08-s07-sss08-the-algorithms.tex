@@ -1,0 +1,105 @@
+\subsubsection*{8.7.1 The Algorithms}
+
+We are now ready to give the complete algorithms for computing tables of cubic fields.
+
+First, we give the final version of the algorithm for testing whether or not a form belongs to the image of the Davenport–Heilbronn map, which slightly improves on Algorithm 8.4.7 using the reducedness condition.
+
+\noindent\textbf{Algorithm 8.7.1} (Cubic Form Test). Given $F = (a, b, c, d)$ a reduced cubic form, $H_F = (P, Q, R)$ its Hessian, and $D = Q^2 - 4PR = -3\mathrm{disc}(F)$ the discriminant of $H_F$, this algorithm outputs true or false according to whether or not $F$ corresponds to the image of a cubic field by the Davenport-Heilbronn map.
+
+1. [Special case] If there exists a prime p such that $p^{2} \mid a$ and $p \mid b$, return false.
+
+2. [Check condition at 2] If $16 \mid D$ or if $D \equiv 4 \pmod{16}$ and $P$ or $R$ is odd, return false.
+
+3. [Compute $f_H$ ] Set $f_H \leftarrow \gcd(P, Q, R)$.
+
+4. [Check conditions at 3] If $27 \mid D$ and if either $3 \nmid f_H$ or the conditions of Proposition 8.3.3 (5) are not satisfied, return false.
+
+5. [Check $f_{H}$ almost squarefree] If $p^{2} \mid f_{H}$ for some p > 3, return false.
+
+6. [Check $f_H$ and $D / f_H^2$ almost coprime] Set $t \leftarrow D / f_H^2$, $t \leftarrow t / \gcd(t, 72)$ (so that $t$ is now prime to 6). If $\gcd(t, f_H) > 1$, return false.
+
+7. [Check $D / f_H^2$ almost squarefree] If $t$ is squarefree, return true; otherwise, return false.
+
+% Source PDF p. 436
+
+\noindent\textbf{Proof.} First, let us show the validity of step 1. If $4 \mid a$ and $2 \mid b$, then $\operatorname{disc}(F) \equiv b^2 c^2 \pmod{16}$. Hence either $b/2$ or $c$ is even and then $16 \mid \operatorname{disc}(F)$, or $b/2$ and $c$ are odd and then $\operatorname{disc}(F) \equiv 4 \pmod{16}$ and $R = c^2 - 3bd$ is odd, so in any case $F \notin U_2$. If $9 \mid a$ and $3 \mid b$, then $9 \mid \operatorname{disc}(F)$, so we have $F = (1^3)$ and $9 \mid a$ implies that $F \notin U_3$ by Proposition 8.3.3. Finally, if $p^2 \mid a$ and $p \mid b$ with $p > 3$, then $p^2 \mid \operatorname{disc}(F)$, hence $F \notin V_p$ so $p \mid f_H$, and in particular $p \mid c$; hence $p^4 \mid \operatorname{disc}(F)$, so $F \notin U_p$ by Proposition 8.3.3, proving our claim.
+
+Since F is reduced, Propositions 8.5.4 and 8.6.3 show that F is irreducible, hence step 1 of Algorithm 8.4.7 is satisfied.
+
+I claim that if the above algorithm returns true, then F is also primitive. Indeed, let p be a divisor of all the coefficients of F. Then $p^{2} \mid f_{H}$. If p > 3, then step 5 will have returned false. If p = 2, we will have 16 | disc(F) so step 2 will have returned false. Finally, if p = 3, then 27 | D = -3 disc(F) and 3 | a, 3 | d, hence step 4 will have returned false.
+
+As the other steps are the same as in Algorithm 8.4.7, this proves the algorithm's validity. $\square$
+
+Remark. In this algorithm, we must check that $f_{H}$ and t are squarefree. Since this may be done on billions of forms, it becomes too lengthy to do this squarefreeness test in a naive way. To avoid this, one should use sieve methods. The details are left to the reader (Exercise 10), who can also refer to [Bel1] and [Bel3].
+
+From the above algorithm and the definition of reduced forms, it is easy to write algorithms for making tables of cubic fields.
+
+\noindent\textbf{Algorithm 8.7.2} (Real Cubic Field Table). Given a positive number X, this algorithm outputs the reduced defining polynomial of all real cubic fields of discriminant less than or equal to X, as well as their total number.
+
+1. [Initialize loop on $a$ ] Set $x \leftarrow \sqrt{X}$, $n \leftarrow 0$, $U_{a} \leftarrow \lfloor 2\sqrt{x / 27} \rfloor$, $M_{a} \leftarrow \lfloor \sqrt{x} / 3 \rfloor$, and $a \leftarrow 0$.
+
+2. [Loop on $a$, terminate?] Set $a \leftarrow a + 1$. If $a > U_a$, output the total number $n$ and terminate the algorithm. Otherwise, let $f_a$ be the product of the primes whose square divides $a$.
+
+3. [Initialize loop on $b$ ] Set $U_b \leftarrow \lfloor 3a/2 + \sqrt{x - 27a^2/4} \rfloor$. If $a \leq M_a$, set $L_b \leftarrow 0$ and $M_b \leftarrow U_b - 3a$; otherwise, set $L_b \leftarrow 3a - U_b$ (we do not need $M_b$ in this case). Finally, set $b \leftarrow L_b - 1$.
+
+4. [Loop on $b$ ] Set $b \leftarrow b + 1$. If $b > U_b$, go to step 2. If $\gcd(f_a, b) > 1$, go to step 4.
+
+5. [Initialize loop on $c$ ] Set $U_{c} \leftarrow b - 3a$. If $a > M_{a}$ or $a \leq M_{a}$ and $b > M_{b}$, set $L_{c} \leftarrow \lceil (b^{2} - x) / (3a) \rceil$. Otherwise, compute an upper bound $y$ for the unique positive solution of the equation $4P_{2}^{3} - (3a + 2b)^{2}P_{2}^{2} - 27a^{2}X = 0$ and set $L_{c} \leftarrow \lceil (b^{2} - y) / (3a) \rceil$. Finally, set $c \leftarrow L_{c} - 1$.
+
+6. [Loop on $c$ ] Set $c \leftarrow c + 1$. If $c > U_c$, go to step 4.
+
+% Source PDF p. 437
+
+7. [Initialize loop on $d$ ] Set $L_d \leftarrow \lceil (bc + 3ac - b^2) / (9a) \rceil$. If $b = 0$, set $U_d \leftarrow -1$; otherwise, set $U_d \leftarrow \min(\lfloor (c^2 + 3ac - b^2) / (3b) \rfloor, \lfloor (b^2 - 3ac + bc) / (9a) \rfloor)$.
+
+8. [Initialize loop on $d$ (continued)] Set $S \leftarrow 4(b^{2} - 3ac)^{3} - 27a^{2}X$. If $S \leq 0$, set $E_{d} \leftarrow [L_{d}, U_{d}]$. Otherwise, set $s \leftarrow \sqrt{S}$, $d_{1} \leftarrow \lfloor (9abc - 2b^{3} - s) / (27a^{2}) \rfloor + 1$, $d_{2} \leftarrow \lceil (9abc - 2b^{3} + s) / (27a^{2}) \rceil - 1$, and $E_{d} \leftarrow [L_{d}, U_{d}] \cap \mathbb{C}[d_{1}, d_{2}]$ (now $E_{d}$ is either empty, an interval, or a union of two intervals). Finally, set $d \leftarrow \min(E_{d}) - 1$.
+
+9. [Loop on $d$ ] If no elements of $E_{d}$ are strictly larger than $d$, go to step 6. Otherwise, replace $d$ by the smallest element of $E_{d}$ strictly larger than $d$.
+
+10. [Compute Hessian] Set $F \leftarrow (a, b, c, d)$, $P \leftarrow b^2 - 3ac$, $Q \leftarrow bc - 9ad$, $R \leftarrow c^2 - 3bd$, $H_F \leftarrow (P, Q, R)$, and $D \leftarrow Q^2 - 4PR$. If $|D| > 3X$, go to step 9.
+
+11. [Check special cases] (Here, we know that $|Q| \leq P \leq R$ and $0 < \operatorname{disc}(F) \leq X$.) If $P = Q$ and $b \geq |3a - b|$, go to step 9. If $P = R$ and $a > |d|$ or $a = |d|$ and $b \geq |c|$, go to step 9.
+
+12. [Check form belongs to U] (Here $F = (a, b, c, d)$ is reduced.) Using Algorithm 8.7.1 on the form F (omitting step 1, which has already been performed), check whether F belongs to the image of the Davenport–Heilbronn map. If the answer is true, output the reduced polynomial $F(x, 1) = ax^{3} + bx^{2} + cx + d$ and set $n \leftarrow n + 1$. In any case, go to step 9.
+
+\noindent\textbf{Proof.} This algorithm's validity is an immediate consequence of Proposition 8.5.5 together with the inequalities for $d$ coming from $|Q| \leq P \leq R$ and $\operatorname{disc}(F) \leq X$. Note that in step 8, we compute $d_1$ and $d_2$ to avoid missing any field, but at the price of having a few extra fields that are then rejected by the test $|D| \leq 3X$ made in step 10.
+
+The algorithm in the complex case, which follows, is a little more complicated because of the inequalities for $d$.
+
+\noindent\textbf{Algorithm 8.7.3} (Complex Cubic Field Table). Given a positive number X, this algorithm outputs the reduced defining polynomial of all complex cubic fields of discriminant less than or equal to X in absolute value, as well as their total number.
+
+1. [Initialize loop on $a$ ] Set $x \leftarrow \sqrt{X/3}$, $n \leftarrow 0$, $U_a \leftarrow \lfloor 2\sqrt{x/3} \rfloor$, and $a \leftarrow 0$.
+
+2. [Loop on $a$, terminate?] Set $a \leftarrow a + 1$. If $a > U_a$, output the total number $n$ and terminate the algorithm. Otherwise, let $f_a$ be the product of the primes whose square divides $a$.
+
+3. [Initialize loop on $b$ ] Set $U_b \leftarrow \lfloor 3a/2 + \sqrt{x - 3a^2/4} \rfloor$. If $f_a = 1$, set $b \leftarrow -1$; otherwise, set $b \leftarrow 0$.
+
+4. [Loop on $b$ ] Set $b \leftarrow b + 1$. If $b > U_b$, go to step 2. If $\gcd(f_a, b) > 1$, go to step 4.
+
+% Source PDF p. 438
+
+5. [Initialize loop on $c$ ] Set $L_{c} \leftarrow 1 - b$. If $3a \geq 2b$, set $U_{c} \leftarrow \lfloor b^{2} / (3a) + \sqrt[3]{X / (4a)} \rfloor$; otherwise, set $U_{c} \leftarrow \lfloor b - 3a / 4 + \sqrt[3]{X / (4a)} \rfloor$. Finally, set $c \leftarrow L_{c} - 1$.
+
+6. [Loop on $c$ ] Set $c \leftarrow c + 1$. If $c > U_c$, go to step 4.
+
+7. [Initialize loop on $d$ ] Set $s \leftarrow \sqrt{4(b^2 - 3ac)^3 + 27a^2X}$ (this will be a real number),
+\[
+\fitvolume{$\displaystyle L _ {d} \leftarrow \max \left(1 + \left\lfloor \frac {(b - a) (a - b + c)}{a} \right\rfloor , \left\lceil \frac {9 a b c - 2 b ^ {3} - s}{2 7 a ^ {2}} \right\rceil\right),$}
+\]
+\[
+\fitvolume{$\displaystyle U _ {d} \leftarrow \min \left(- 1 + \left\lceil \frac {(a + b) (a + b + c)}{a} \right\rceil , \left\lfloor \frac {9 a b c - 2 b ^ {3} + s}{2 7 a ^ {2}} \right\rfloor\right),$}
+\]
+and if $b = 0$, set $L_{d} \leftarrow \max(L_{d}, 1)$.
+
+8. [Initialize loop on $d$ (continued)] Let $P \leftarrow b^2 - 3ac$. If $P < 0$, set $E_d \leftarrow [L_d, U_d]$. Otherwise, set $s \leftarrow \sqrt{4P^3}$, $d_1 \leftarrow \lceil (9abc - 2b^3 - s) / (27a^2) \rceil$, $d_2 \leftarrow \lfloor (9abc - 2b^3 + s) / (27a^2) \rfloor$, and $E_d \leftarrow [L_d, U_d] \cap \mathbb{C}[d_1, d_2]$. (Now $E_d$ is either empty, an interval, or a union of two intervals.)
+
+9. [Initialize loop on $d$ (continued again)] Let $S \leftarrow b^2 + 4a^2 - 4ac$. If $S < 0$, go to step 10. Otherwise, set $s \leftarrow \sqrt{S}$, $d_3 \leftarrow \lceil (b - s)/2 \rceil - 1$, $d_4 \leftarrow \lfloor (b + s)/2 \rfloor + 1$, and $E_d \leftarrow E_d \cap \mathbb{C}[d_3, d_4]$. (Now $E_d$ is a union of at most four intervals.) Finally, set $d \leftarrow \min(E_d) - 1$.
+
+10. [Loop on $d$ ] If no elements of $E_{d}$ are strictly larger than $d$, go to step 6. Otherwise, replace $d$ by the smallest element of $E_{d}$ strictly larger than $d$.
+
+11. [Compute Hessian] Set $F \leftarrow (a, b, c, d)$, $P \leftarrow b^2 - 3ac$, $Q \leftarrow bc - 9ad$, $R \leftarrow c^2 - 3bd$, $H_F \leftarrow (P, Q, R)$, and $D \leftarrow Q^2 - 4PR$. If $D > 3X$, go to step 10.
+
+12. [Check form belongs to U] (Here $F = (a, b, c, d)$ is reduced and $-X \leq \text{disc}(F) \leq 0$.) Using Algorithm 8.7.1 on the form F (omitting step 1, which has already been performed), check whether F belongs to the image of the Davenport–Heilbronn map. If the answer is true, output the reduced polynomial $F(x, 1) = ax^{3} + bx^{2} + cx + d$ and set $n \leftarrow n + 1$. In any case, go to step 10.
+\par
+% Source PDF p. 438
+

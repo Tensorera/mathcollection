@@ -1,0 +1,372 @@
+\section*{10.3 Single-Step Methods}\addcontentsline{toc}{section}{10.3 Single-Step Methods}
+% Source PDF p. 246
+
+We generalize the Euler methods into more general single-step methods by the following definition.
+\par
+% Source PDF p. 246
+
+\noindent\textbf{Definition 10.14} Single-step methods for the approximate solution of the initial value problem
+\[
+u^{\prime} = f (x, u), \quad u (x_{0}) = u_{0},
+\]
+construct approximations $u_{j}$ to the exact solution $u(x_{j})$ at the equidistant grid points
+\[
+x_{j} := x_{0} + j h, \quad j = 1, 2, \dots ,
+\]
+% Source PDF p. 247
+
+with step size $h$ by
+\[
+u_{j + 1} := u_{j} + h \varphi (x_{j}, u_{j}; h), \quad j = 0, 1, \dots ,
+\]
+where the function $\varphi : G \times (0, \infty) \to \mathbb{R}$ is given in terms of the right-hand side $f: G \to \mathbb{R}$ of the differential equation.
+\par
+% Source PDF p. 247
+
+\noindent\textbf{Example 10.15} The Euler method and the improved Euler method are single-step methods with
+\[
+\varphi (x, u; h) = f (x, u)\tag{10.10}
+\]
+and
+\[
+\varphi (x, u; h) = \frac{1}{2} [ f (x, u) + f (x + h, u + h f (x, u)) ],\tag{10.11}
+\]
+respectively.
+
+The function $\varphi$ describes how the differential equation
+\[
+u^{\prime} = f (x, u)
+\]
+is approximated by the difference equation
+\[
+\frac{1}{h} [ u (x + h) - u (x) ] = \varphi (x, u; h).
+\]
+From a reasonable approximation we expect that the exact solution to the initial value problem approximately satisfies the difference equation. Hence,
+\[
+\frac{1}{h} \left[ u (x + h) - u (x) \right] - \varphi (x, u; h) \rightarrow 0, \quad h \rightarrow 0,
+\]
+must be fulfilled for the exact solution u. We also expect that the order of this convergence will influence the accuracy of the approximate solution. These considerations are made more precise by the following definition.
+\par
+% Source PDF p. 247
+
+\noindent\textbf{Definition 10.16} For each $(x,u)\in G$ denote by $\eta = \eta (\xi)$ the unique solution to the initial value problem
+\[
+\eta^{\prime} = f (\xi , \eta), \quad \eta (x) = u,
+\]
+with initial data $(x,u)$. Then
+\[
+\Delta (x, u; h) := \frac{1}{h} [ \eta (x + h) - \eta (x) ] - \varphi (x, u; h)
+\]
+is called the local discretization error. The single-step method is called consistent (with the initial value problem) if
+\[
+\lim_{h \to 0} \Delta (x, u; h) = 0
+\]
+uniformly for all $(x,u)\in G$, and it is said to have consistency order $p$ if
+\[
+| \Delta (x, u; h) | \leq K h^{p}
+\]
+for all $(x,u)\in G$, all $h > 0$, and some constant $K$
+
+% Source PDF p. 248
+
+Without loss of generality, in the sequel we always will assume that f (and later also derivatives of f) are uniformly continuous and bounded on G. This can always be achieved by reducing G to a smaller domain.
+\par
+% Source PDF p. 248
+
+\noindent\textbf{Theorem 10.17} A single-step method is consistent if and only if
+\[
+\lim_{h \to 0} \varphi (x, u; h) = f (x, u)
+\]
+uniformly for all $(x,u)\in G$
+
+\noindent\emph{Proof.} Since we assume f to be bounded, we have
+\[
+\eta (x + t) - \eta (x) = \int_{0}^{t} \eta^{\prime} (x + s) d s = \int_{0}^{t} f (x + s, \eta (x + s)) d s \rightarrow 0, \quad t \rightarrow 0,
+\]
+uniformly for all $(x,u)\in G$. Therefore, since we also assume that $f$ is uniformly continuous, it follows that
+\[
+\begin{array}{l} \frac{1}{h} \left| \int_{0}^{h} [ \eta^{\prime} (x + t) - \eta^{\prime} (x) ] d t \right| \leq \max_{0 \leq t \leq h} | \eta^{\prime} (x + t) - \eta^{\prime} (x) | \\ = \max_{0 \leq t \leq h} | f (x + t, \eta (x + t)) - f (x, \eta (x)) | \to 0, \quad h \to 0, \end{array}
+\]
+uniformly for all $(x,u)\in G$. From this we obtain that
+\[
+\begin{array}{r l} \Delta (x, u; h) + \varphi (x, u; h) - f (x, u) & = \frac{1}{h} [ \eta (x + h) - \eta (x) ] - \eta^{\prime} (x) \\ & = \frac{1}{h} \int_{0}^{h} [ \eta^{\prime} (x + t) - \eta^{\prime} (x) ] d t \to 0, h \to 0, \end{array}
+\]
+uniformly for all $(x,u)\in G$. This now implies that the two conditions $\Delta\to0$, $h\to0$, and $\varphi\to f$, $h\to0$, are equivalent. $\square$
+\par
+% Source PDF p. 248
+
+\noindent\textbf{Theorem 10.18} The Euler method is consistent. If $f$ is continuously differentiable in $G$, then the Euler method has consistency order one.
+
+\noindent\emph{Proof.} Consistency is a consequence of Theorem 10.17 and the fact that $\varphi(x, u; h) = f(x, u)$ for Euler's method. If $f$ is continuously differentiable, then from the differential equation $\eta' = f(\xi, \eta)$ it follows that $\eta$ is twice continuously differentiable with
+\[
+\eta^{\prime \prime} = f_{x} (\xi , \eta) + f_{u} (\xi , \eta) f (\xi , \eta).\tag{10.12}
+\]
+Therefore, Taylor's formula yields
+\[
+| \Delta (x, u; h) | = \left| \frac{1}{h} [ \eta (x + h) - \eta (x) ] - \eta^{\prime} (x) \right| = \frac{h}{2} | \eta^{\prime \prime} (x + \theta h) | \leq K h
+\]
+for some $0 < \theta < 1$ and some bound $K$ for the function $2(f_x + f_u f)$.
+\par
+% Source PDF p. 249
+
+\noindent\textbf{Theorem 10.19} The improved Euler method is consistent. If f is twice continuously differentiable in G, then the improved Euler method has consistency order two.
+
+\noindent\emph{Proof.} Consistency follows from Theorem 10.17 and
+\[
+\varphi (x, u; h) = \frac{1}{2} [ f (x, u) + f (x + h, u + h f (x, u)) ] \rightarrow f (x, u), \quad h \rightarrow 0.
+\]
+If $f$ is twice continuously differentiable, then (10.12) implies that $\eta$ is three times continuously differentiable with
+\[
+\begin{array}{r l} \eta^{\prime \prime \prime} = & f_{x x} (\xi , \eta) + 2 f_{x u} (\xi , \eta) f (\xi , \eta) + f_{u u} (\xi , \eta) f^{2} (\xi , \eta) \\ & + f_{u} (\xi , \eta) f_{x} (\xi , \eta) + f_{u}^{2} (\xi , \eta) f (\xi , \eta). \end{array}
+\]
+Hence Taylor's formula yields
+\[
+\left| \eta (x + h) - \eta (x) - h \eta^{\prime} (x) - \frac{h^{2}}{2} \eta^{\prime \prime} (x) \right| = \frac{h^{3}}{6} | \eta^{\prime \prime \prime} (x + \theta h) | \leq K_{1} h^{3}\tag{10.13}
+\]
+for some $0 < \theta < 1$ and a bound $K_{1}$ for $6(f_{xx} + 2f_{xu}f + f_{uu}f^{2} + f_{u}f_{x} + f_{u}^{2}f)$. From Taylor's formula for functions of two variables we have the estimate
+\[
+| f (x + h, u + k) - f (x, u) - h f_{x} (x, u) - k f_{u} (x, u) | \leq \frac{1}{2} K_{2} (| h | + | k |)^{2}
+\]
+with a bound $K_{2}$ for the second derivatives $f_{xx}, f_{xu}$, and $f_{uu}$. From this, setting $k = hf(x,u)$, in view of (10.12) we obtain
+\[
+\left| f (x + h, u + h f (x, u)) - f (x, u) - h \eta^{\prime \prime} (x) \right| \leq \frac{1}{2} K_{2} \left(1 + K_{0}\right)^{2} h^{2}
+\]
+with some bound $K_{0}$ for $f$, whence
+\[
+\left| \varphi (x, u; h) - f (x, u) - \frac{h}{2} \eta^{\prime \prime} (x) \right| \leq \frac{1}{4} K_{2} (1 + K_{0})^{2} h^{2}\tag{10.14}
+\]
+follows. Now combining (10.13) and (10.14), with the aid of the triangle inequality and using the differential equation, we can establish consistency order two.
+
+We proceed by investigating the convergence of single-step methods as the step size h tends to zero. This is done for the solution to the initial value problem in a fixed interval $[a, b]$ with initial data at $x_{0} = a$ and the step size h and the number n of steps chosen such that $x_{n} = b$.
+\par
+% Source PDF p. 249
+
+\noindent\textbf{Definition 10.20} Assume that in the interval $[a,b]$ at the equidistant grid points
+\[
+x_{j} := x_{0} + j h, \quad j = 0, 1, \dots , n,
+\]
+% Source PDF p. 250
+
+with $x_0 = a$ and $x_n = b$, approximate values $u_j$ for the solution $u(x_j)$ to the initial value problem
+\[
+u^{\prime} = f (x, u), \quad u (x_{0}) = u_{0},
+\]
+are obtained by a single-step method. Then
+\[
+e_{j} = e_{j} (h) := u_{j} - u \left(x_{j}\right), \quad j = 0, 1, \dots , n,
+\]
+is called the global error, and
+\[
+E = E (h) := \max_{j = 0, \dots , n} | e_{j} (h) |
+\]
+is called the maximal global error. The single-step method is called convergent if
+\[
+\lim_{h \to 0} E (h) = 0,
+\]
+and it is said to have convergence order $p$ if
+\[
+E (h) \leq H h^{p}
+\]
+for all $h > 0$ and some constant $H$.
+
+The following lemma is needed for our convergence analysis.
+\par
+% Source PDF p. 250
+
+\noindent\textbf{Lemma 10.21} Let $(\xi_j)$ be a sequence in $\mathbb{R}$ with the property
+\[
+| \xi_{j + 1} | \leq (1 + A) | \xi_{j} | + B, \quad j = 0, 1, \dots ,
+\]
+for some constants $A > 0$ and $B \geq 0$. Then the estimate
+\[
+| \xi_{j} | \leq | \xi_{0} | e^{j A} + \frac{B}{A} (e^{j A} - 1), j = 0, 1, \dots ,
+\]
+holds.
+
+\noindent\emph{Proof.} We prove this by induction. The estimate is true for j = 0. Assume that it has been proven for some $j \geq 0$. Then, with the aid of the inequality $1 + A < e^{A}$, which follows from the power series for the exponential function, we obtain
+\[
+\begin{array}{l} | \xi_{j + 1} | \leq (1 + A) | \xi_{0} | e^{j A} + (1 + A) \frac{B}{A} (e^{j A} - 1) + B \\ \qquad \leq | \xi_{0} | e^{(j + 1) A} + \frac{B}{A} (e^{(j + 1) A} - 1); \end{array}
+\]
+i.e., the estimate also holds for $j + 1$.
+\par
+% Source PDF p. 251
+
+\noindent\textbf{Theorem 10.22} Assume that the function $\varphi$ describing the single-step method is continuous (also with respect to h) and satisfies a Lipschitz condition; i.e.,
+\[
+| \varphi (x, u; h) - \varphi (x, v; h) | \leq M | u - v |
+\]
+for all $(x,u)$, $(x,v) \in G$, all (sufficiently small) $h$, and a Lipschitz constant $M$. Then the single-step method is convergent if and only if it is consistent.
+
+\noindent\emph{Proof.} We first show that consistency implies convergence and assume that the single-step method is consistent. For the difference of two consecutive errors we compute
+\[
+\begin{array}{r l} e_{j + 1} - e_{j} & = [ u_{j + 1} - u_{j} ] - [ u (x_{j + 1}) - u (x_{j}) ] \\ & = h \varphi (x_{j}, u_{j}; h) - [ u (x_{j + 1}) - u (x_{j}) ] \\ & = h [ \varphi (x_{j}, u_{j}; h) - \varphi (x_{j}, u (x_{j}); h) - \Delta (x_{j}, u (x_{j}); h) ]. \end{array}
+\]
+Hence
+\[
+\left| e_{j + 1} - e_{j} \right| \leq h [ M | u_{j} - u (x_{j}) | + c (h) ],\tag{10.15}
+\]
+where
+\[
+c (h) := \max_{a \leq x \leq b} | \Delta (x, u (x); h) |
+\]
+satisfies
+\[
+c (h) \rightarrow 0, h \rightarrow 0,
+\]
+since we assume consistency. The inequality (10.15) implies that
+\[
+\left| e_{j + 1} \right| \leq (1 + h M) \left| e_{j} \right| + h c (h), \quad j = 0, 1, \dots , n.
+\]
+From this, applying Lemma 10.21 for $A = hM$ and $B = hc(h)$ and using $e_0 = 0$, we obtain the estimate
+\[
+\left| e_{j} \right| \leq \frac{c (h)}{M} \left(e^{M \left(x_{j} - x_{0}\right)} - 1\right), \quad j = 0, 1, \dots , n.\tag{10.16}
+\]
+This establishes the convergence
+\[
+E (h) \leq \frac{c (h)}{M} \left(e^{M (b - a)} - 1\right)\rightarrow 0, \quad h \rightarrow 0.
+\]
+We now show that convergence implies consistency and assume that the single-step method is convergent; i.e., for $h \to 0$ the approximations
+\[
+u_{j + 1} := u_{j} + h \varphi (x_{j}, u_{j}; h)\tag{10.17}
+\]
+converge to the solution of
+\[
+u^{\prime} (x) = f (x, u), \quad u (x_{0}) = u_{0},
+\]
+% Source PDF p. 252
+
+for all initial data $(x_0, u_0) \in G$. We set
+\[
+g (x, u) := \varphi (x, u; 0)
+\]
+and observe that by Theorem 10.17 the single-step method is also consistent with the initial value problem
+\[
+u^{\prime} (x) = g (x, u), \quad u (x_{0}) = u_{0}.\tag{10.18}
+\]
+Since we have already shown that consistency implies convergence, the approximations (10.17) also converge to the solution of (10.18); i.e., the solutions of the two initial value problems coincide. Therefore, we have $f(x_{0}, u_{0}) = g(x_{0}, u_{0})$, and since this holds for all $(x_{0}, u_{0}) \in G$, from the continuity of $\varphi$ we conclude uniform convergence:
+\[
+\varphi (x, u; h) \rightarrow f (x, u), \quad h \rightarrow 0.
+\]
+Now consistency follows from Theorem 10.17.
+\par
+% Source PDF p. 252
+
+\noindent\textbf{Theorem 10.23} Assume that the single-step method satisfies the assumptions of the previous Theorem 10.22 and that it has consistency order p; i.e., $|\Delta(x,u;h)| \leq Kh^{p}$. Then
+\[
+\left| e_{j} \right| \leq \frac{K}{M} \left(e^{M (x_{j} - x_{0})} - 1\right) h^{p}, \quad j = 0, 1, \dots , n;
+\]
+i.e., the convergence also has order p.
+
+\noindent\emph{Proof.} This follows from (10.16) with the aid of $c(h) \leq Kh^p$.
+\par
+% Source PDF p. 252
+
+\noindent\textbf{Corollary 10.24} The Euler method and the improved Euler method are convergent. For continuously differentiable f the Euler method has convergence order one. For twice continuously differentiable f the improved Euler method has convergence order two.
+
+\noindent\emph{Proof.} By Theorems 10.18, 10.19, 10.22, and 10.23 it remains only to verify the Lipschitz condition of the function $\varphi$ for the improved Euler method given by (10.11). From the Lipschitz condition for f we obtain
+\[
+| \varphi (x, u; h) - \varphi (x, v; h) |
+\]
+\[
+\leq \frac{1}{2} | f (x, u) - f (x, v) | + \frac{1}{2} | f (x + h, u + h f (x, u)) - f (x + h, v + h f (x, v)) |
+\]
+\[
+\leq \frac{L}{2} | u - v | + \frac{L}{2} | [ u + h f (x, u) ] - [ v + h f (x, v) ] | \leq L \left(1 + \frac{h L}{2}\right) | u - v |;
+\]
+i.e., $\varphi$ also satisfies a Lipschitz condition.
+
+% Source PDF p. 253
+
+Single-step methods of higher order can be constructed as follows. For a set of real numbers $s_{\ell}, \ell = 2, \ldots, m, c_{\ell i}, i = 1, \ldots, \ell - 1, \ell = 2, \ldots, m$, and $\alpha_{\ell}, \ell = 1, \ldots, m$, the quantities
+\[
+\begin{array}{l} k_{1} = f (x_{j}, u_{j}), \\ k_{2} = f (x_{j} + s_{2} h, u_{j} + c_{21} k_{1} h), \\ k_{3} = f (x_{j} + s_{3} h, u_{j} + c_{31} k_{1} h + c_{32} k_{2} h), \\ \cdot \\ \cdot \\ \cdot \\ k_{m} = f \left(x_{j} + s_{m} h, u_{j} + h \sum_{i = 1}^{m - 1} c_{m i} k_{i}\right) \end{array}
+\]
+are computed recursively, and then the approximation is obtained by
+\[
+u_{j + 1} = u_{j} + h \sum_{i = 1}^{m} \alpha_{i} k_{i}.
+\]
+The Euler method is described by m = 1 and $\alpha_{1} = 1$ and the improved Euler method by m = 2, $s_{2} = 1$, $c_{21} = 1$, and $\alpha_{1} = \alpha_{2} = 1/2$. The basic goal in the design of higher-order methods is, for a given m, to determine the coefficients such that the order of consistency and hence the order of convergence becomes as large as possible. As an example, we shall consider the Runge–Kutta method, which is the most widely used and most successful single-step method. It was introduced by Runge in 1895 for a single differential equation and extended to systems of differential equations by Kutta in 1901.
+\par
+% Source PDF p. 253
+
+\noindent\textbf{Definition 10.25} The Runge–Kutta method for the numerical solution of the initial value problem (10.7) constructs approximations $u_{j}$ to the exact solution $u(x_{j})$ at the equidistant grid points
+\[
+x_{j} := x_{0} + j h, \quad j = 1, 2, \dots ,
+\]
+with step size h by using the above higher-order method with
+\[
+k_{1} = f (x_{j}, u_{j}),
+\]
+\[
+k_{2} = f \left(x_{j} + \frac{h}{2}, u_{j} + \frac{h}{2} k_{1}\right),
+\]
+\[
+k_{3} = f \left(x_{j} + \frac{h}{2}, u_{j} + \frac{h}{2} k_{2}\right),
+\]
+\[
+k_{4} = f (x_{j} + h, u_{j} + h k_{3}),
+\]
+% Source PDF p. 254
+
+and
+\[
+u_{j + 1} = u_{j} + \frac{h}{6} (k_{1} + 2 k_{2} + 2 k_{3} + k_{4}).
+\]
+For the differential equation $u' = f(x)$ the Runge-Kutta method coincides with Simpson's rule for numerical integration.
+\par
+% Source PDF p. 254
+
+\noindent\textbf{Theorem 10.26} The Runge–Kutta method is consistent. If f is four-times continuously differentiable, then it has consistency order four and hence convergence order four.
+
+\noindent\emph{Proof.} The function $\varphi$ describing the Runge-Kutta method is given recursively by
+\[
+\varphi = \frac{1}{6} (\varphi_{1} + 2 \varphi_{2} + 2 \varphi_{3} + \varphi_{4}),
+\]
+where
+\[
+\varphi_{1} (x, u; h) = f (x, u),
+\]
+\[
+\varphi_{2} (x, u; h) = f \left(x + \frac{h}{2}, u + \frac{h}{2} \varphi_{1} (x, u; h)\right),
+\]
+\[
+\varphi_{3} (x, u; h) = f \left(x + \frac{h}{2}, u + \frac{h}{2} \varphi_{2} (x, u; h)\right),
+\]
+\[
+\varphi_{4} (x, u; h) = f (x + h, u + h \varphi_{3} (x, u; h)).
+\]
+From this, consistency follows immediately by Theorem 10.17.
+
+Analogously to the proof of Theorem 10.18 for the improved Euler method, the consistency order four can be established by a Taylor expansion of $\varphi(x,u;h)$ with respect to powers of h up to order $h^{4}$ and expressing the derivatives of $\eta$ on the right-hand side of
+\[
+\frac{1}{h} \left[ \eta (x + h) - \eta (x) \right] = \eta^{\prime} (x) + \frac{h}{2} \eta^{\prime \prime} (x) + \frac{h^{2}}{6} \eta^{\prime \prime \prime} (x) + \frac{h^{3}}{24} \eta^{\prime \prime \prime \prime} (x) + O (h^{4})
+\]
+through f and its derivatives by using the differential equation. We leave the details as an exercise for the reader (see Problem 10.9). $\square$
+
+The error estimate in Theorem 10.23 is not practical in general, since the constants M and K have to be determined from higher-order derivatives of f. Therefore, in practice, the error is estimated by the following heuristic consideration. For convergence order p, the error between the approximate solution $\tilde{u}(x;h)$ at the point x, obtained with step size h, and the exact solution $u(x)$ satisfies
+\[
+\tilde {u} (x; h) - u (x) \approx c h^{p}
+\]
+for some constant $c$. Correspondingly, for step size $h / 2$ we have that
+\[
+\tilde {u} \left(x; \frac{h}{2}\right) - u (x) \approx c \left(\frac{h}{2}\right)^{p}.
+\]
+% Source PDF p. 255
+
+Subtracting these relations yields
+\[
+\tilde {u} (x; h) - \tilde {u} \left(x; \frac{h}{2}\right) \approx c \left(\frac{h}{2}\right)^{p} (2^{p} - 1).
+\]
+Now the constant $c$ can be eliminated from the last two relations, with the result that
+\[
+\tilde {u} \left(x; \frac{h}{2}\right) - u (x) \approx \frac{1}{2^{p} - 1} \left[ \tilde {u} (x; h) - \tilde {u} \left(x; \frac{h}{2}\right) \right].\tag{10.19}
+\]
+Hence we may consider (10.19) as an estimate for the error occurring with the smaller step size h/2. However, we need to keep in mind that (10.19) does not provide an exact bound and might fail in particular situations. Nevertheless, it can be used for controlling the step size during the course of the numerical calculations in order to adjust the actual step size according to the required accuracy.
+
+Solving for $u(x)$ in (10.19) yields
+\[
+u (x) \approx \frac{2^{p} \tilde {u} \left(x ; \frac{h}{2}\right) - \tilde {u} (x ; h)}{2^{p} - 1}.\tag{10.20}
+\]
+We leave it as an exercise for the reader to interpret $(10.20)$ as a Richardson extrapolation, which we explained in detail for the case of numerical integration in Section 9.5.
+\par
+

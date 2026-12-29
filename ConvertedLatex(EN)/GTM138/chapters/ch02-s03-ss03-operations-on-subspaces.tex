@@ -1,0 +1,54 @@
+\subsection*{2.3.3 Operations on Subspaces}
+
+The final algorithms that we will study concern the sum and intersection of two subspaces. If M and $M'$ are $m \times n$ and $m \times n'$ matrices respectively, the columns of M (resp. $M'$) span subspaces V (resp. $V'$) of $K^{m}$. To obtain a basis for the sum $V + V'$ is very easy.
+
+% Source PDF p. 82
+
+\par\medskip\noindent\textbf{Algorithm 2.3.8} (Sum of Subspaces). Given an $m \times n$ (resp. $m \times n'$) matrix M (resp. $M'$) whose columns span a subspace V (resp. $V'$) of $K^{m}$, this algorithm finds a matrix N whose columns form a basis for $V + V'$.
+
+\par\noindent\textbf{1. [Concatenate]} Let $M_1$ be the $m \times (n + n')$ matrix obtained by concatenating side by side the matrices $M$ and $M'$. (Hence the first $n$ columns of $M_1$ are those of $M$, the last $n'$ those of $M'$.)
+
+2. Using Algorithm 2.3.2 output a basis of the image of $M_{1}$ and terminate the algorithm.
+
+Obtaining a basis for the intersection $V \cap V'$ is not much more difficult.
+
+\par\medskip\noindent\textbf{Algorithm 2.3.9} (Intersection of Subspaces). Given an $m \times n$ (resp. $m \times n'$) matrix M (resp. $M'$) whose columns span a subspace V (resp. $V'$) of $K^{m}$, this algorithm finds a matrix N whose columns form a basis for $V \cap V'$.
+
+\par\noindent\textbf{1. [Compute kernel]} Let $M_{1}$ be the $m \times (n + n')$ matrix obtained by concatenating side by side the matrices M and $M'$. (Hence the first n columns of $M_{1}$ are those of M, the last $n'$ those of $M'$.) Using Algorithm 2.3.1 compute a basis of the kernel of $M_{1}$, given by an $(n + n') \times p$ matrix N for some p.
+
+\par\noindent\textbf{2. [Compute intersection]} Let $N_{1}$ be the $n \times p$ matrix obtained by extracting from N the first n rows. Set $M_{2} \leftarrow MN_{1}$, output the matrix obtained by applying Algorithm 2.3.2 to $M_{2}$ and terminate the algorithm. (Note that if we know beforehand that the columns of M (resp. $M'$) are also linearly independent, i.e. form a basis of V (resp. $V'$), we can simply output the matrix $M_{2}$ without applying Algorithm 2.3.2.)
+
+\par\medskip\noindent\textbf{Proof.} We will constantly use the trivial fact that a column vector B is in the span of the columns of a matrix M if and only if there exists a column vector X such that B = MX.
+
+Let $N_1'$ be the $n' \times p$ matrix obtained by extracting from $N$ the last $n'$ rows. By block matrix multiplication, we have $MN_1 + M'N_1' = 0$. If $B_i$ is the $i$-th column of $M_2 = MN_1$ then $B_i \in V$, but $B_i$ is also equal to the opposite of the $i$-th column of $M'N_1'$, hence $B_i \in V'$. Conversely, let $B \in V \cap V'$. Then we can write $B = MX = M'X'$ for some column vectors $X$ and $X'$. If $Y$ is the $n + n'$-dimensional column vector whose first $n$ (resp. last $n'$) components are $X$ (resp. $-X'$), we clearly have $M_1Y = 0$, hence $Y = NC$ for some column vector $C$. In particular, $X = N_1C$ hence $B = MN_1C = M_2C$, so $B$ belongs to the space spanned by the columns of $M_2$. It follows that this space is equal to $V \cap V'$, and the image algorithm gives us a basis.
+
+If the columns of M (resp. $M'$) are linearly independent, then it is left as an easy exercise for the reader to check that the columns of $M_{2}$ are also linearly independent (Exercise 12), thus proving the validity of the algorithm.
+
+As mentioned earlier, a subspace V of $K^{m}$ can be represented as an $m \times n$ matrix $M = M(V)$ whose columns are the coordinates of a basis of V on the canonical basis of $K^{m}$. This representation depends entirely on the basis, so we may hope to find a more canonical representation. For example, how do we decide whether two subspaces V and W of $K^{m}$ are equal? One method is of course to check whether every basis element of W is in the image of the matrix V and conversely, using Algorithm 2.3.4.
+
+% Source PDF p. 83
+
+A better method is to represent V by a matrix having a special form, in the present case in column echelon form (see Definition 2.3.3).
+\par
+% Source PDF p. 83
+
+\par\medskip\noindent\textbf{Proposition 2.3.10.} If V is a subspace of $K^{m}$, there exists a unique basis of V such that the corresponding matrix $M(V)$ is in column echelon form.
+
+\par\medskip\noindent\textbf{Proof.} This will follow immediately from the following algorithm.
+
+\par\medskip\noindent\textbf{Algorithm 2.3.11} (Column Echelon Form). Given an $m \times n$ matrix M this algorithm outputs a matrix N in column echelon form whose image is equal to the image of M (i.e. N = MP for some invertible $n \times n$ matrix P).
+
+\par\noindent\textbf{1. [Initialize]} Set $i \leftarrow m$ and $k \leftarrow n$.
+
+\par\noindent\textbf{2. [Search for non-zero]} Search for the largest integer $j \leq k$ such that $m_{i,j} \neq 0$. If such a $j$ does not exist, go to step 4. Otherwise, set $d \leftarrow 1 / m_{i,j}$, then for $l = 1, \ldots, i$ set $t \leftarrow dm_{l,j}$, $m_{l,j} \leftarrow m_{l,k}$ (if $j \neq k$) and $m_{l,k} \leftarrow t$.
+
+\par\noindent\textbf{3. [Eliminate]} For all $j$ such that $1 \leq j \leq n$ and $j \neq k$ and for all $l$ such that $1 \leq l \leq i$ set $m_{l,j} \leftarrow m_{l,j} - m_{l,k}m_{i,j}$. Finally, set $k \leftarrow k - 1$.
+
+\par\noindent\textbf{4. [Next row]} If i = 1 output M and terminate the algorithm. Otherwise, set $i \leftarrow i - 1$ and go to step 2.
+
+The proof of the validity of this algorithm is easy and left to the reader (see Exercise 11). The number of required multiplications/divisions is asymptotically $n^{2}(2m-n)/2$ if $n \leq m$ and $nm^{2}/2$ if n > m.
+
+Since the non-zero columns of a matrix which is in column echelon form are linearly independent, this algorithm gives us an alternate way to compute the image of a matrix. Instead of obtaining a basis of the image as a subset of the columns, we obtain a matrix in column echelon form. This is preferable in many situations. Comparing the number of multiplications/divisions needed, this algorithm is slower than Algorithm 2.3.2 for $n \leq m$, but faster when n > m.
+\par
+% Source PDF p. 83
+

@@ -1,0 +1,506 @@
+\chapter*{Chapter 6 The Stochastic Integral}\addcontentsline{toc}{chapter}{Chapter 6 The Stochastic Integral}\markboth{Chapter 6 The Stochastic Integral}{Chapter 6 The Stochastic Integral}
+% Source PDF p. 111
+
+In this chapter, Itô's stochastic integral and some of its basic properties are carefully introduced. The essential role of martingale theory is made manifestly clear through this development.
+
+A one-dimensional Brownian motion $X = \{X_{t} : t \geq 0\}$ starting at x and having drift coefficient $\mu$ and diffusion coefficient $\sigma^{2}$ may be defined by the transformation of standard Brownian motion $B = \{B_{t} : t \geq 0\}$ given by
+
+\[
+\fitformula{X _ {t} = x + \mu t + \sigma B _ {t}, \quad t \geq 0.}\tag{6.1}
+\]
+
+Symbolically, this may be viewed as the integration, which “defines” the equation in differential form denoted by
+
+\[
+\fitformula{d X _ {t} = \mu d t + \sigma d B _ {t}, \quad X _ {0} = x.}\tag{6.2}
+\]
+
+Along these same lines, a diffusion $X = \{X_{t} : t \geq 0\}$ on R may be thought of as a Markov process that is locally like a Brownian motion. That is, in a sense to be made precise, the following relation holds,
+
+\[
+\fitformula{d X _ {t} = \mu (X _ {t}) d t + \sigma (X _ {t}) d B _ {t},}\tag{6.3}
+\]
+
+where $\mu(\cdot)$, $\sigma(\cdot)$ are given functions on R and $B = \{B_{t} : t \geq 0\}$ is a standard one-dimensional Brownian motion. In other words, conditionally given $\{X_{s} : 0 \leq s \leq t\}$, for sufficiently smooth $\mu(\cdot)$ and $\sigma^{2}(\cdot)$, in a small time interval $(t, t + dt]$, the displacement $dX_{t} := X_{t+dt} - X_{t}$ is approximately the Gaussian random variable
+
+99
+
+% Source PDF p. 112
+
+$\mu(X_{t})dt + \sigma(X_{t})(B_{t+dt} - B_{t})$, having mean $\mu(X_{t})dt$ and variance $\sigma^{2}(X_{t})dt$. However, the sample paths of Brownian motion are continuous yet wild (nowhere differentiable). To be precise, one has the following result.
+\par
+% Source PDF p. 112
+
+\textbf{Proposition 6.1} Let $\mathbf{B} = \{B_t : t \geq 0\}$ be a standard Brownian motion starting at zero. Fix $t > 0$. Then, one has
+
+\[
+\fitformula{\max _ {1 \leq k \leq 2 ^ {n}} | \sum_ {m = 0} ^ {k - 1} (B _ {(m + 1) 2 ^ {- n} t} - B _ {m 2 ^ {- n} t}) ^ {2} - k 2 ^ {- n} t | \rightarrow 0 \quad \text { a.s. } \quad \text { as } n \rightarrow \infty .}\tag{6.4}
+\]
+
+\textbf{Proof} The partial sums $Y_{k} \equiv Y_{k,n} = \sum_{m=0}^{k-1}(B_{(m+1)2^{-n}t} - B_{m2^{-n}t})^{2} - k2^{-n}t, k = 1, \ldots, 2^{n}$, form a martingale since the summands are mean zero independent random variables. Writing $N = 2^{n}$ and noting that the N terms are i.i.d. with the common distribution of $Z^{2} - EZ^{2}$, where Z is $N(0, 2^{-n}t)$, it follows from Doob's maximal inequality (Corollary 1.16) that for all n,
+
+\[
+\fitformula{\begin{array}{l} P (\max _ {1 \leq k \leq 2 ^ {n}} | Y _ {k} | \geq 2 ^ {- \frac {n}{4}}) \leq \mathbb {E} Y _ {N} ^ {2} / 2 ^ {- \frac {n}{2}} \\ = N 2 ^ {\frac {n}{2}} v a r (Z ^ {2}) = 2 ^ {\frac {3}{2} n} v a r (Z ^ {2}) \\ \leq 2 ^ {\frac {3}{2} n} \mathbb {E} Z ^ {4} = 2 ^ {\frac {3}{2} n} 3 (\frac {t}{N}) ^ {2} = 3 t ^ {2} 2 ^ {- \frac {n}{2}}. \end{array}}\tag{6.5}
+\]
+
+Since the right-hand side is summable (over $n = 1, 2, \ldots$), it follows from the Borel-Cantelli lemma that there is a finite $n_{0}(\omega)$, depending on the sample point $\omega \in \Omega$, such that
+
+\[
+\fitformula{P (\max _ {1 \leq k \leq 2 ^ {n}} | Y _ {k} | <   2 ^ {- \frac {n}{4}} \text {   for   all   } n \geq n _ {0}) = 1.}\tag{6.6}
+\]
+
+In particular, this implies (6.4).
+
+As a result of Proposition 6.1, outside a set of probability 0, a Brownian path is of unbounded variation on every nondegenerate interval (Exercise 1). Thus, (6.3) cannot be regarded as an ordinary differential equation such as
+
+\[
+\fitformula[1.0]{d X _ {t} / d t = \mu (X _ {t}) + \sigma (X _ {t}) d B _ {t} / d t.}
+\]
+
+The precise sense in which (6.3) is valid and, in fact, may be solved to construct a diffusion with coefficients $\mu (\cdot),\sigma^2 (\cdot)$, is the goal of this chapter and the next.
+
+The first task is to provide a useful definition of the integrated version of $(6.3)$ expressed as:
+
+\[
+\fitformula{X _ {t} = x + \int_ {0} ^ {t} \mu (X _ {s}) d s + \int_ {0} ^ {t} \sigma (X _ {s}) d B _ {s}.}\tag{6.7}
+\]
+
+% Source PDF p. 113
+
+The first integral may generally be viewed as an ordinary Riemann integral in cases, for example, when $\mu(\cdot)$ is continuous and $s \to X_{s}$ is continuous. But the second integral cannot be defined as a Riemann-Stieltjes integral, since the Brownian paths are of unbounded variation on $[0, t]$ for every t > 0. On the other hand, for a constant function $\sigma(x) \equiv \sigma$, the second integral has the obvious meaning as $\sigma \cdot (B_{t} - B_{0})$, so that (6.7) becomes
+
+\[
+\fitformula{X _ {t} = x + \int_ {0} ^ {t} \mu (X _ {s}) d s + \sigma (B _ {t} - B _ {0}).}\tag{6.8}
+\]
+
+It turns out that if, for example, $\mu(x)$ is Lipschitzian, then (6.8) may be solved sample path-wise, more or less by Picard's well-known method of iteration for ordinary differential equations, to obtain a continuous solution $t \to X_t$; see Exercise 3.
+
+To set the general mathematical framework for defining the stochastic integral, let $(\Omega, \mathcal{F}, P)$ be a probability space on which a standard one-dimensional Brownian motion $B = \{B_{t} : t \geq 0\}$ is defined. Suppose $\{F_{t} : t \geq 0\}$ is an increasing family of sub- $\sigma$-fields of F, referred to as a filtration of F, such that
+
+(i) $B_{s}$ is $\mathcal{F}_s$-measurable ($s \geq 0$).
+
+\[
+\fitformula{\text {(ii)} \{B _ {t} - B _ {s}: t \geq s \} \text { is   independent   of   (events   in) } \mathcal {F} _ {s} (s \geq 0).}\tag{6.9}
+\]
+
+Condition (i) says that the Brownian motion $B = \{B_t : t \geq 0\}$ is adapted to the filtration $\{F_t : t \geq 0\}$. For example, one may take $F_t = \sigma\{B_s : 0 \leq s \leq t\}$. This is the smallest $F_t$ one may take in view of (i). Often it is important to take larger $F_t$. As an example, let $F_t = \sigma[\{B_s : 0 \leq s \leq t\}, \{Z_\lambda : \lambda \in \Lambda\}]$, where $\{Z_\lambda : \lambda \in \Lambda\}$ is a family of random variables independent of $\{B_t : t \geq 0\}$. For technical convenience, also assume that $F_t$, F are P-complete, i.e., if $N \in F$ and $P(N) = 0$, then N and each of its subsets belong to each $F_t$.
+
+For the ensuing definitions, fix two numbers (time points) $0 \leq \alpha < \beta < \infty$.
+\par
+% Source PDF p. 113
+
+\textbf{Definition 6.1} A process $f = \{f(t) : \alpha \leq t \leq \beta\}$ is progressively measurable if, for each $t$, the map $(s, \omega) \to f(s, \omega)$ is $\mathcal{B}[\alpha, t] \otimes \mathcal{F}_t$-measurable on $[\alpha, t] \times \Omega$, where $\mathcal{B}[\alpha, t]$ is the Borel $\sigma$-field on $[\alpha, t]$.
+
+\textbf{Remark 6.1} If the process $f = \{f_t : \alpha \leq t \leq \beta\}$ is either right-continuous, or left-continuous, then it is progressively measurable (e.g., see BCPT, $^1$ Proposition 3.6, p. 60.).
+\par
+% Source PDF p. 113
+
+\textbf{Definition 6.2} A real-valued progressively measurable stochastic process $f = \{f(t) : \alpha \leq t \leq \beta\}$ is said to be a nonanticipative functional on $[\alpha, \beta]$. Such an $f$ is said to belong to $\mathcal{M}[\alpha, \beta]$ if
+
+\footnotetext[1]{Throughout, BCPT refers to Bhattacharya and Waymire (2016), A Basic Course in Probability Theory.}
+
+% Source PDF p. 114
+
+\[
+\fitformula{\mathbb {E} \int_ {\alpha} ^ {\beta} f ^ {2} (t) d t <   \infty .}\tag{6.10}
+\]
+
+If $f \in \mathcal{M}[\alpha, \beta]$ for all $\beta > \alpha$, then $f$ is said to belong to $\mathcal{M}[\alpha, \infty)$.
+
+\textbf{Remark 6.2} It is worthwhile for later considerations to note that $\mathcal{M}[\alpha, \beta]$ is a subspace of $L^2([\alpha, \beta] \times \Omega, \mathcal{B}[\alpha, \beta] \otimes \mathcal{F}, \lambda \times P)$ with the norm
+
+\[
+\fitformula{| | f | | _ {L ^ {2} ([ \alpha , \beta ] \times \Omega , \mathcal {B} \otimes \mathcal {F}, \lambda \times P)} ^ {2} := \mathbb {E} (\int_ {\alpha} ^ {\beta} | f (s) | ^ {2} d s), \quad f \in \mathcal {M} ([ \alpha , \beta ]).}\tag{6.11}
+\]
+
+To initiate the definition of the stochastic integral, one may begin by consideration of nonanticipative random step functionals to serve as integrands in a type of “Riemann sum”. One may easily check by inspection that the following step functionals are indeed non-anticipative.
+\par
+% Source PDF p. 114
+
+\textbf{Definition 6.3} A real-valued stochastic process $\{f(t):\alpha\leq t\leq\beta\}$ is said to be a nonanticipative step functional on $[\alpha,\beta]$ if there exists a finite set of time points $\alpha=t_{0}<t_{1}<\cdots<t_{m}=\beta$ and random variables $f_{j}(0\leq j\leq m)$, such that
+
+(i) $f_{j}$ is $\mathcal{F}_{t_j}$-measurable $(0\leq j\leq m)$.
+
+\[
+\fitformula{\text { (ii) } f (t) = f _ {j} \text {   for   } t _ {j} \leq t <   t _ {j + 1} (0 \leq j \leq m - 1), f (\beta) = f _ {m}.}\tag{6.12}
+\]
+\par
+% Source PDF p. 114
+
+\textbf{Definition 6.4} (Itô Integral of a Step Functional) The stochastic integral, or the Itô integral, of the nonanticipative step functional $f = \{f(t) : \alpha \leq t \leq \beta\}$ in (6.12) is the stochastic process defined for $\alpha \leq t \leq \beta$ by
+
+\[
+\fitformula{\begin{array}{l} \int_ {\alpha} ^ {t} f (s) d B _ {s} \\ := \left\{ \begin{array}{l} f (t _ {0}) (B _ {t} - B _ {t _ {0}}) \equiv f (\alpha) (B _ {t} - B _ {\alpha}) \text {   for   } t \in [ \alpha , t _ {1} ], \\ \sum_ {j = 1} ^ {k} f (t _ {j - 1}) (B _ {t _ {j}} - B _ {t _ {j - 1}}) + f (t _ {k}) (B _ {t} - B _ {t _ {k}}) \text {   for   } t \in (t _ {k}, t _ {k + 1} ]. \end{array} \right. \end{array}}\tag{6.13}
+\]
+
+Observe that the Riemann-type sum (6.13) is obtained by taking the value of the integrand at the left end point of a time interval $(t_{j-1}, t_{j}]$. As a consequence, for each $t \in [\alpha, \beta]$ the Itô integral $\int_{\alpha}^{t} f(s) dB_{s}$ is $F_{t}$-measurable, i.e., it is nonanticipative.
+\par
+% Source PDF p. 114
+
+\textbf{Proposition 6.2} The Itô integral given in Definition 6.4 has the following properties.
+
+a. (Continuous, Nonanticipative, Additive) If $f$ is a nonanticipative step functional on $[\alpha, \beta]$, then $t \to \int_{\alpha}^{t} f(s) dB_s$ is nonanticipative and is continuous for every $\omega \in \Omega$. The integral is also additive in the sense
+
+% Source PDF p. 115
+
+\[
+\fitformula{\int_ {\alpha} ^ {s} f (u) d B _ {u} + \int_ {s} ^ {t} f (u) d B _ {u} = \int_ {\alpha} ^ {t} f (u) d B _ {u}, \quad (\alpha \leq s <   t \leq \beta).}\tag{6.14}
+\]
+
+b. (Linearity) If f, g are nonanticipative step functionals on $[\alpha, \beta]$, then for any $a, b \in R$, $af + bg$ is a nonanticipative step functional and
+
+\[
+\fitformula{\int_ {\alpha} ^ {t} (a f (s) + b g (s)) d B _ {s} = a \int_ {\alpha} ^ {t} f (s) d B _ {s} + b \int_ {\alpha} ^ {t} g (s) d B _ {s}.}\tag{6.15}
+\]
+
+c. (Martingale) Suppose f is a nonanticipative step functional on $[\alpha, \beta]$ such that
+
+\[
+\fitformula{\mathbb {E} \int_ {\alpha} ^ {\beta} f ^ {2} (t) d t \equiv \int_ {\alpha} ^ {\beta} (\mathbb {E} f ^ {2} (t)) d t <   \infty .}\tag{6.16}
+\]
+
+Then, $\{\mathcal{I}_{\alpha}(t) := \int_{\alpha}^{t} f(s) dB_{s} : \alpha \leq t \leq \beta\}$ is a square integrable $\{\mathcal{F}_t\}$-martingale, i.e., $\mathbb{E}(\int_{\alpha}^{t} f(s) dB_{s})^{2} < \infty$ and the martingale property,
+
+\[
+\fitformula{\mathbb {E} \left(\mathcal {I} _ {\alpha} (t) \mid \mathcal {F} _ {s}\right) = \mathbb {E} \left(\int_ {\alpha} ^ {t} f (u) d B _ {u} \mid \mathcal {F} _ {s}\right) = \int_ {\alpha} ^ {s} f (u) d B _ {u} = \mathcal {I} _ {\alpha} (s),}\tag{6.17}
+\]
+
+holds for $\alpha \leq s < t \leq \beta$.
+
+d. (Centered) If (6.16) holds, then
+
+\[
+\fitformula{\mathbb {E} (\int_ {\alpha} ^ {t} f (s) d B _ {s} | \mathcal {F} _ {\alpha}) = 0, \quad \mathbb {E} \int_ {\alpha} ^ {t} f (s) d B _ {s} = 0}\tag{6.18}
+\]
+
+e. (Itô Isometry— $L^{2}$ Norm Preserving Property) If $f, g$ are square-integrable, nonanticipative step functionals on $[\alpha, \beta]$, then
+
+\[
+\fitformula[1.0]{\mathbb {E} ((\int_ {\alpha} ^ {t} f (s) d B _ {s}) ^ {2} | \mathcal {F} _ {\alpha}) = \mathbb {E} (\int_ {\alpha} ^ {t} f ^ {2} (s) d s \mid \mathcal {F} _ {\alpha})}
+\]
+
+and, more generally,
+
+\[
+\fitformula{\mathbb {E} ((\int_ {\alpha} ^ {t} f (s) d B _ {s}) (\int_ {\alpha} ^ {t} g (s) d B _ {s}) | \mathcal {F} _ {\alpha}) = \mathbb {E} (\int_ {\alpha} ^ {t} f (s) g (s) d s \mid \mathcal {F} _ {\alpha})}\tag{6.19}
+\]
+
+for $\alpha \leq t \leq \beta$. In particular,
+
+\[
+\fitformula{\begin{array}{r l} <   \int_ {\alpha} ^ {t} f (s) d B _ {s}, \int_ {\alpha} ^ {t} g (s) d B _ {s} > _ {L ^ {2} (\Omega , P)} & \equiv \mathbb {E} (\int_ {\alpha} ^ {t} f (s) d B _ {s}) (\int_ {\alpha} ^ {t} g (s) d B _ {s}) \\ & = \mathbb {E} \int_ {\alpha} ^ {t} f (s) g (s) d s \\ & := \langle f, g \rangle_ {L ^ {2} ([ \alpha , t ] \times \Omega , \lambda \times P)}. \end{array}}\tag{6.20}
+\]
+
+% Source PDF p. 116
+
+f. (Quadratic Martingales) Suppose that $f$ is a square-integrable, nonanticipative functional. The process
+
+\[
+\fitformula{Q _ {\alpha} (t) := (\int_ {\alpha} ^ {t} f (s) d B _ {s}) ^ {2} - \int_ {\alpha} ^ {t} f ^ {2} (s) d s, \quad (a \leq t \leq \beta),}\tag{6.21}
+\]
+
+is a martingale.
+
+\textbf{Proof} (a) and (b) follow from Definition 6.4.
+
+(c) Let $f$ be given by (6.12). As $\int_{\alpha}^{s} f(u) dB_u$ is $\mathcal{F}_s$-measurable, it follows from (6.14) that
+
+\[
+\fitformula{\mathbb {E} \left(\int_ {\alpha} ^ {t} f (u) d B _ {u} \mid \mathcal {F} _ {s}\right) = \int_ {\alpha} ^ {s} f (u) d B _ {u} + \mathbb {E} \left(\int_ {s} ^ {t} f (u) d B _ {u} \mid \mathcal {F} _ {s}\right).}\tag{6.22}
+\]
+
+Now, by (6.13), if $t_{j-1} < s \leq t_j$ and $t_i < t \leq t_{i+1}$, then
+
+\[
+\fitformula{\begin{array}{l} \int_ {s} ^ {t} f (u) d B _ {u} = f (s) (B _ {t _ {j}} - B _ {s}) + f (t _ {j}) (B _ {t _ {j + 1}} - B _ {t _ {j}}) \\ \qquad \qquad \qquad + \dots + f (t _ {i - 1}) (B _ {t _ {i}} - B _ {t _ {i - 1}}) + f (t _ {i}) (B _ {t} - B _ {t _ {i}}). \end{array}}\tag{6.23}
+\]
+
+Observe that, for $s' < t'$, $B_{t'} - B_{s'}$ is independent of $\mathcal{F}_{s'}$ (property (6.9)(ii)), so that
+
+\[
+\fitformula{\mathbb {E} (B _ {t ^ {\prime}} - B _ {s ^ {\prime}} \mid \mathcal {F} _ {s ^ {\prime}}) = 0 \qquad (s ^ {\prime} <   t ^ {\prime}).}\tag{6.24}
+\]
+
+Applying this to (6.23),
+
+\[
+\fitformula[1.0]{\mathbb {E} (f (s) (B _ {t _ {j}} - B _ {s}) \mid \mathcal {F} _ {s}) = f (s) \mathbb {E} (B _ {t _ {j}} - B _ {s} \mid \mathcal {F} _ {s}) = 0,}
+\]
+
+\[
+\fitformula[1.0]{\begin{array}{c} \mathbb {E} (f (t _ {j}) (B _ {t _ {j + 1}} - B _ {t _ {j}}) \mid \mathcal {F} _ {s}) = \mathbb {E} [ \mathbb {E} (f (t _ {j}) (B _ {t _ {j + 1}} - B _ {t _ {j}}) \mid \mathcal {F} _ {t _ {j}}) \mid \mathcal {F} _ {s} ] \\ = \mathbb {E} [ f (t _ {j}) \mathbb {E} (B _ {t _ {j + 1}} - B _ {t _ {j}} \mid \mathcal {F} _ {t _ {j}}) \mid \mathcal {F} _ {s} ] = 0 \end{array}}
+\]
+
+\[
+\fitformula{\mathbb {E} (f (t _ {i}) (B _ {t} - B _ {t _ {i}}) \mid \mathcal {F} _ {s}) = \mathbb {E} [ f (t _ {i}) \mathbb {E} (B _ {t} - B _ {t _ {i}}) \mid \mathcal {F} _ {s}) ] = 0.}\tag{6.25}
+\]
+
+Therefore,
+
+\[
+\fitformula{\mathbb {E} (\int_ {s} ^ {t} f (u) d B _ {u} \mid \mathcal {F} _ {s}) = 0 \quad (s <   t).}\tag{6.26}
+\]
+
+From this and (6.14), the martingale property (6.17) follows. The relation (6.18) is an immediate consequence of (6.26). In order to prove the first inequality in (e), let $t \in [\alpha, t_1]$. Then,
+
+% Source PDF p. 117
+
+\[
+\fitformula{\begin{array}{r l} & {\mathbb {E} ((\int_ {\alpha} ^ {t} f (s) d B _ {s}) ^ {2} | \mathcal {F} _ {\alpha}) = \mathbb {E} (f ^ {2} (\alpha) (B _ {t} - B _ {\alpha}) ^ {2} \mid \mathcal {F} _ {\alpha})} \\ & {\qquad = f ^ {2} (\alpha) \mathbb {E} ((B _ {t} - B _ {\alpha}) ^ {2} \mid \mathcal {F} _ {\alpha})} \\ & {\qquad = f ^ {2} (\alpha) (t - \alpha) = \mathbb {E} (\int_ {\alpha} ^ {t} f ^ {2} (s) d s \mid \mathcal {F} _ {\alpha}),} \end{array}}\tag{6.27}
+\]
+
+by independence of $\mathcal{F}_{\alpha}$ and $B_{t} - B_{\alpha}$. If $t \in (t_{i}, t_{i+1}]$, then, by (6.13),
+
+\[
+\fitformula{\begin{array}{l} \mathbb {E} ((\int_ {\alpha} ^ {t} f (s) d B _ {s}) ^ {2} | \mathcal {F} _ {\alpha}) \\ = \mathbb {E} [ \{\sum_ {j = 1} ^ {i} f (t _ {j - 1}) (B _ {t _ {j}} - B _ {t _ {j - 1}}) + f (t _ {i}) (B _ {t} - B _ {t _ {i}}) \} ^ {2} | \mathcal {F} _ {\alpha} ]. \end{array}}\tag{6.28}
+\]
+
+Now the contribution of the product terms in $(6.28)$ is zero. For, if j < k, then
+
+\[
+\fitformula{\begin{array}{r l} & {\mathbb {E} [ f (t _ {j - 1}) (B _ {t _ {j}} - B _ {t _ {j - 1}}) f (t _ {k - 1}) (B _ {t _ {k}} - B _ {t _ {k - 1}}) \mid \mathcal {F} _ {\alpha} ]} \\ & {= \mathbb {E} [ \mathbb {E} (\dots \mid \mathcal {F} _ {t _ {k - 1}}) \mid \mathcal {F} _ {\alpha} ]} \\ & {= \mathbb {E} [ f (t _ {j - 1}) (B _ {t _ {j}} - B _ {t _ {j - 1}}) f (t _ {k - 1}) \mathbb {E} (B _ {t _ {k}} - B _ {t _ {k - 1}} \mid \mathcal {F} _ {t _ {k - 1}}) \mid \mathcal {F} _ {\alpha} ]} \\ & {= 0.} \end{array}}\tag{6.29}
+\]
+
+Therefore, (6.28) reduces to
+
+\[
+\fitformula{\begin{array}{l} \mathbb {E} [ (\int_ {\alpha} ^ {t} f (s) d B _ {s}) ^ {2} | \mathcal {F} _ {\alpha} ] \\ = \sum_ {j = 1} ^ {i} \mathbb {E} (f ^ {2} (t _ {j - 1}) (B _ {t _ {j}} - B _ {t _ {j - 1}}) ^ {2} \mid \mathcal {F} _ {\alpha}) + \mathbb {E} (f ^ {2} (t _ {i}) (B _ {t} - B _ {t _ {i}}) ^ {2} \mid \mathcal {F} _ {\alpha}) \\ = \sum_ {j = 1} ^ {i} \mathbb {E} [ f ^ {2} (t _ {j - 1}) \mathbb {E} ((B _ {t _ {j}} - B _ {t _ {j - 1}}) ^ {2} \mid \mathcal {F} _ {t _ {j - 1}}) \mid \mathcal {F} _ {\alpha} ] \\ \quad + \mathbb {E} [ f ^ {2} (t _ {i}) \mathbb {E} ((B _ {t} - B _ {t _ {i}}) ^ {2} \mid \mathcal {F} _ {t _ {i}}) \mid \mathcal {F} _ {\alpha} ] \\ = \sum_ {j = 1} ^ {i} \mathbb {E} (f ^ {2} (t _ {j - 1}) (t _ {j} - t _ {j - 1}) \mid \mathcal {F} _ {\alpha}) + \mathbb {E} (f ^ {2} (t _ {i}) (t - t _ {i}) \mid \mathcal {F} _ {\alpha}) \\ = \mathbb {E} (\sum_ {j = 1} ^ {i} (t _ {j} - t _ {j - 1}) f ^ {2} (t _ {j - 1}) + (t - t _ {i}) f ^ {2} (t _ {i}) \mid \mathcal {F} _ {\alpha}) \\ = \mathbb {E} (\int_ {\alpha} ^ {t} f ^ {2} (s) d s \mid \mathcal {F} _ {\alpha}). \end{array}}\tag{6.30}
+\]
+
+% Source PDF p. 118
+
+The relation $(6.19)$ follows by the polar identity with respect to an innerproduct,
+
+\[
+\fitformula[1.0]{\langle f, g \rangle = \frac {1}{4} (| | f + g | | ^ {2} - | | f - g | | ^ {2}),}
+\]
+
+applied conditionally given $\mathcal{F}_{\alpha}$.
+
+The last statement in (e) follows from the relation (6.19) by taking expectation. More general versions of (6.19) and (6.18) are proved later without appeal to the polar identity; see Theorem 7.3. The proof of (f) follows similarly from additivity of the integral and the Itô isometry property (e), using basic properties of the filtration $\{\mathcal{F}_t:\alpha \leq t\leq \beta \}$ and conditional expectation.
+
+\textbf{Remark 6.3} This proposition and its extension to more general class of integrands provides important classes of martingales, namely, Itô integrals and suitably centered squares of Itô integrals. Taking $f \equiv 1$ provides the special quadratic martingale $B_{t}^{2} - t, t \geq 0$, already used, for example, to obtain the expected time to escape an interval for Brownian motion by optional stopping theory (Theorem 1.12). Specifically, letting
+
+\[
+\fitformula[1.0]{\tau_ {a, b} = \inf \{t: B _ {t} \in \{a, b \} \}, B _ {0} = x \in (a, b),}
+\]
+\par
+% Source PDF p. 118
+
+\textbf{Theorem 1.12} may be applied to obtain
+
+\[
+\fitformula{x = \mathbb {E} B _ {0} = \mathbb {E} B _ {\tau_ {a, b}} = a P (\tau_ {a} \leq \tau_ {b}) + b P (\tau_ {a} > \tau_ {b}) = b + (a - b) P (\tau_ {a} \leq \tau_ {b}),}\tag{6.31}
+\]
+
+and
+
+\[
+\fitformula{x ^ {2} = \mathbb {E} B _ {0} ^ {2} - 0 = \mathbb {E} B _ {\tau} ^ {2} - \mathbb {E} \tau ,}\tag{6.32}
+\]
+
+from which it follows that
+
+\[
+\fitformula{P (\tau_ {a} \leq \tau_ {b}) = \frac {b - x}{b - a} \text { and } \mathbb {E} \tau = (b - x) (x - a).}\tag{6.33}
+\]
+
+The process $\int_{\alpha}^{t} f^2(s) ds, \alpha \leq t \leq \beta$, is referred to as the quadratic variation of the martingale $\mathcal{I}_{\alpha}(t) = \int_{\alpha}^{t} f(s) dB_s, \alpha \leq t \leq \beta$. In particular, the standard Brownian motion $B = \{B_t : t \geq 0\}$ is a continuous martingale with quadratic variation $t$. The converse is true as well! This is Lévy's characterization of Brownian motion (see Exercise 1 in Chapter 8). Observe that according to property (f), the sub-martingale $(\int_{\alpha}^{t} f(s) dB_s)^2, \alpha \leq t \leq \beta$, differs from a martingale by the quadratic variation process $\langle f \rangle_t := \int_{\alpha}^{t} f^2(s) ds$. The connection between this definition of quadratic variation from the point of view of martingales and that familiar to analysis is developed in Exercise 2.
+
+% Source PDF p. 119
+
+\textbf{Remark 6.4} The proof of Proposition 6.2 suggests an often used heuristic formalism of stochastic calculus:
+
+\[
+\fitformula{\mathbb {E} d B _ {t} = \mathbb {E} (B _ {t + d t} - B _ {t}) = 0, \quad \operatorname{Cov} (d B _ {t}, d B _ {s}) = 0, s \neq t, \operatorname{Var} (d B _ {t}) = d t.}\tag{6.34}
+\]
+
+We will see that the extension of the class of integrands to non-anticipative functionals in $M[\alpha, \beta]$ is also consistent with this formalism.
+
+The next task is to extend the definition of the stochastic integral to the larger class of nonanticipative functionals to serve as integrands, by approximating these by step functionals. The following is a standard result from real analysis, whose proof is included for completeness.
+\par
+% Source PDF p. 119
+
+\textbf{Proposition 6.3} Let $f \in \mathcal{M}[\alpha, \beta]$. Then, there exists a sequence $\{f_n\}_{n=1}^{\infty}$ of nonanticipative step functionals belonging to $\mathcal{M}[\alpha, \beta]$ such that
+
+\[
+\fitformula{\mathbb {E} \int_ {\alpha} ^ {\beta} (f _ {n} (t) - f (t)) ^ {2} d t \longrightarrow 0 \quad a s n \rightarrow \infty .}\tag{6.35}
+\]
+
+\textbf{Proof} The proof follows by a standard “molifier” argument from analysis for $L^{2}$-spaces. Extend $f(t)$ to $(-\infty, \infty)$ by setting it zero outside $[\alpha, \beta]$. For $\varepsilon > 0$, write $g_{\varepsilon}(t) := f(t - \varepsilon)$. Let $\psi$ be a symmetric, continuous, nonnegative (nonrandom) function that vanishes outside $(-1, 1)$ and satisfies $\int_{-1}^{1} \psi(x) dx = 1$. Write $\psi_{\varepsilon}(x) := \psi(x/\varepsilon)/\varepsilon$. Then, $\psi_{\varepsilon}$ vanishes outside $(-\varepsilon, \varepsilon)$ and satisfies $\int_{-\varepsilon}^{\varepsilon} \psi_{\varepsilon}(x) dx = 1$. Now define $g^{\varepsilon} := g_{\varepsilon} * \psi_{\varepsilon}$, i.e.,
+
+\[
+\fitformula{\begin{array}{l} g ^ {\varepsilon} (t) = \int_ {- \varepsilon} ^ {\varepsilon} g _ {\varepsilon} (t - x) \psi_ {\varepsilon} (x) d x = \int_ {- \varepsilon} ^ {\varepsilon} f (t - \varepsilon - x) \psi_ {\varepsilon} (x) d x \\ = \int_ {t - 2 \varepsilon} ^ {t} f (y) \psi_ {\varepsilon} (t - \varepsilon - y) d y \quad (y = t - \varepsilon - x). \end{array}}\tag{6.36}
+\]
+
+Note that, for each $\omega\in\Omega$, the Fourier transform of $g^{\varepsilon}$ is
+
+\[
+\fitformula[1.0]{\hat {g} ^ {\varepsilon} (\xi) = \hat {g} _ {\varepsilon} (\xi) \hat {\psi} _ {\varepsilon} (\xi) = e ^ {i \xi \varepsilon} \hat {f} (\xi) \hat {\psi} _ {\varepsilon} (\xi),}
+\]
+
+so that, by the Plancherel identity (BCPT, (6.36), p. 112.),
+
+\[
+\fitformula{\begin{array}{c} \int_ {- \infty} ^ {\infty} | g ^ {\varepsilon} (t) - f (t) | ^ {2} d t = \frac {1}{2 \pi} \int_ {- \infty} ^ {\infty} | \hat {g} ^ {\varepsilon} (\xi) - \hat {f} (\xi) | ^ {2} d \xi \\ = \frac {1}{2 \pi} \int_ {- \infty} ^ {\infty} | \hat {f} (\xi) ^ {2} | \cdot | e ^ {i \xi \varepsilon} \hat {\psi} _ {\varepsilon} (\xi) - 1 | ^ {2} d \xi . \end{array}}\tag{6.37}
+\]
+
+The last integrand is bounded by $4|\hat{f}(\xi)|^{2}$. Since
+
+% Source PDF p. 120
+
+\[
+\fitformula{\begin{array}{c} \mathbb {E} \int | \hat {f} (\xi) | ^ {2} d \xi \equiv \int_ {\Omega} \int_ {- \infty} ^ {\infty} | \hat {f} (\xi) | ^ {2} d \xi d P = 2 \pi \int_ {\Omega} \int_ {- \infty} ^ {\infty} f ^ {2} (t) d t d P \\ = 2 \pi \mathbb {E} \int_ {[ \alpha , \beta ]} f ^ {2} (t) d t <   \infty , \end{array}}\tag{6.38}
+\]
+
+it follows, by Lebesgue's dominated convergence theorem, that
+
+\[
+\fitformula{\mathbb {E} \int_ {- \infty} ^ {\infty} | g ^ {\varepsilon} (t) - f (t) | ^ {2} d t \longrightarrow 0 \quad \text { as } \varepsilon \rightarrow 0.}\tag{6.39}
+\]
+
+This proves that there exists a sequence $\{g_n\}_{n=1}^{\infty}$ of continuous nonanticipative functionals in $\mathcal{M}[\alpha, \beta]$ such that
+
+\[
+\fitformula{\mathbb {E} \int_ {\alpha} ^ {\beta} (g _ {n} (s) - f (s)) ^ {2} d s \longrightarrow 0.}\tag{6.40}
+\]
+
+It is now enough to prove that if g is a continuous element of $M[\alpha, \beta]$, then there exists a sequence $\{h_{n}\}_{n=1}^{\infty}$ of nonanticipative step functionals in $M[\alpha, \beta]$ such that
+
+\[
+\fitformula{\mathbb {E} \int_ {\alpha} ^ {\beta} (h _ {n} (s) - g (s)) ^ {2} d s \longrightarrow 0.}\tag{6.41}
+\]
+
+For this, first assume that $g$ is also bounded, $|g| \leq M$. Define, for $0 \leq k \leq n - 1$,
+
+\[
+\fitformula[1.0]{\begin{array}{r l} & h _ {n} (t) = g (\alpha + \frac {k}{n} (\beta - \alpha)) \mathrm{if} \alpha + \frac {k}{n} (\beta - \alpha) \leq t <   \alpha + \frac {k + 1}{n} (\beta - \alpha), \\ & h _ {n} (\beta) = g (\beta). \end{array}}
+\]
+
+Use Lebesgue's dominated convergence theorem to prove (6.41). If $g$ is unbounded, then apply (6.41) with $g$ replaced by its truncation $g^{M}$, which agrees with $g$ on $\{t \in [\alpha, \beta] : |g(t)| \leq M\}$ and equals $-M$ on the set $\{t \in [\alpha, \beta] : g(t) < -M\}$ and $M$ on $\{t \in [\alpha, \beta] : g(t) > M\}$. Note that $g^{M} = (g \wedge M) \vee (-M)$ is a continuous and bounded element of $\mathcal{M}[\alpha, \beta]$, and apply Lebesgue's dominated convergence theorem to get
+
+\[
+\fitformula[1.0]{\mathbb {E} \int_ {\alpha} ^ {\beta} (g ^ {M} (s) - g (s)) ^ {2} d s \longrightarrow 0 \quad \text { as } M \to \infty .}
+\]
+
+We are now ready to define the stochastic integral of an arbitrary element $f$ in $\mathcal{M}[\alpha, \beta]$.
+\par
+% Source PDF p. 120
+
+\textbf{Theorem 6.4} Given $f \in \mathcal{M}[\alpha, \beta]$, there is a sequence $\{f_n\}_{n=1}^{\infty}$ of square-integrable nonanticipative step functionals satisfying (6.35) and such that the sequence of stochastic processes defined by
+
+% Source PDF p. 121
+
+\[
+\fitformula[1.0]{I _ {n} (t) := \int_ {\alpha} ^ {t} f _ {n} (s) d B _ {s}, \quad \alpha \leq t \leq \beta ,}
+\]
+
+is a.s. uniformly Cauchy. That is, with probability one,
+
+\[
+\fitformula[1.0]{\max _ {\alpha \leq t \leq \beta} | I _ {n} (t) - I _ {m} (t) | \to 0}
+\]
+
+as $n, m \to \infty$.
+
+\textbf{Proof} Given $f \in \mathcal{M}[\alpha, \beta]$, let $\{f_n\}_{n=1}^{\infty}$ be a sequence of step functionals satisfying (6.35). For each pair of positive integers $n, m$, the stochastic integral $\int_{\alpha}^{t}(f_n - f_m)(s) dB_s (\alpha \leq t \leq \beta)$ is a square integrable martingale, by Proposition 6.2(c). Therefore, by Doob's maximal inequality (Theorem 1.14) and the Itô isometry (6.19), for all $\varepsilon > 0$,
+
+\[
+\fitformula{P (M _ {n, m} > \varepsilon) \leq \int_ {\alpha} ^ {\beta} \mathbb {E} (f _ {n} (s) - f _ {m} (s)) ^ {2} d s / \varepsilon^ {2},}\tag{6.42}
+\]
+
+where
+
+\[
+\fitformula{M _ {n, m} := \max \left\{\left| \int_ {\alpha} ^ {t} \left(f _ {n} (s) - f _ {m} (s)\right) d B _ {s} \right|: \alpha \leq t \leq \beta \right\}.}\tag{6.43}
+\]
+
+Choose an increasing sequence $\{n_k\}$ of positive integers such that the right side of (6.42) is less than $1 / k^2$ for $\varepsilon = 1 / k^2$, if $n, m \geq n_k$. Denote by $A$ the set
+
+\[
+\fitformula{A := \{\omega \in \Omega : M _ {n _ {k}, n _ {k + 1}} (\omega) \leq 1 / k ^ {2} \text {   for   all   sufficiently   large   } k \}.}\tag{6.44}
+\]
+
+By the Borel-Cantelli lemma, $P(A) = 1$. Now on A the series $\sum_{k} M_{n_{k}, n_{k+1}} < \infty$. Thus, given any $\delta > 0$, there exists a positive integer $k(\delta)$ (depending on $\omega \in A$) such that
+
+\[
+\fitformula[1.0]{M _ {n _ {j}, n _ {\ell}} \leq \sum_ {k \geq k (\delta)} M _ {n _ {k}, n _ {k + 1}} <   \delta \quad \forall j, \ell \geq k (\delta).}
+\]
+
+In other words, on the set $A$ the sequence $\{\int_{\alpha}^{t} f_{n_k}(s) dB_s : \alpha \leq t \leq \beta\}$ is Cauchy in the supremum distance (6.43). Therefore, $\int_{\alpha}^{t} f_{n_k}(s) dB_s (\alpha \leq t \leq \beta)$ converges uniformly to a continuous function, outside a set of probability zero. Simply relabel this subsequence as $\{f_n\}_{n=1}^{\infty}$ to obtain the assertion of the theorem.
+\par
+% Source PDF p. 121
+
+\textbf{Definition 6.5} For $f \in \mathcal{M}[\alpha, \beta]$, the uniform limit of $\int_{\alpha}^{t} f_n(s) dB_s$ ($\alpha \leq t \leq \beta$) on $A$ as constructed in Theorem 6.4 is called the stochastic integral, or the Itô integral, of $f$ and is denoted by $\int_{\alpha}^{t} f(s) dB_s$ ($\alpha \leq t \leq \beta$). It will be assumed that $t \to \int_{\alpha}^{t} f(s) dB_s$ is continuous for all $\omega \in A$, with an arbitrary specification as a nonrandom constant on $A^{c}$. If $f \in M[\alpha, \infty)$, then such a continuous version exists for $\int_{\alpha}^{t} f(s) dB_{s}$ on the infinite interval $[\alpha, \infty)$.
+
+% Source PDF p. 122
+
+It should be noted that the Itô integral of $f$ is well defined up to a null set. For if $\{f_n\}$, $\{g_n\}$ are two sequences of nonanticipative step functionals both satisfying (6.35), then
+
+\[
+\fitformula{\mathbb {E} \int_ {\alpha} ^ {\beta} (f _ {n} (s) - g _ {n} (s)) ^ {2} d s \longrightarrow 0.}\tag{6.45}
+\]
+
+If $\{f_{n_k}\}_{k=1}^{\infty}, \{g_{m_k}\}_{k=1}^{\infty}$ are subsequences of $\{f_n\}_{n=1}^{\infty}, \{g_m\}_{m=1}^{\infty}$ such that $\int_{\alpha}^{t} f_{n_k}(s) dB_s$ and $\int_{\alpha}^{t} g_{m_k}(s) dB_s$ both converge uniformly to some processes $Y = \{Y_t : \alpha \leq t \leq \beta\}$, $Z = \{Z_t : \alpha \leq t \leq \beta\}$, respectively, outside a set of zero probability, then
+
+\[
+\fitformula[1.0]{\mathbb {E} \int_ {\alpha} ^ {\beta} (Y _ {s} - Z _ {s}) ^ {2} d s \leq (\beta - \alpha) \varliminf_ {k \to \infty} \mathbb {E} \int_ {\alpha} ^ {\beta} (f _ {n _ {k}} (s) - g _ {m _ {k}} (s)) ^ {2} d s = 0,}
+\]
+
+by (6.45) and Fatou's lemma. As $\{Y_s : \alpha \leq s \leq \beta\}$, $\{Z_s : \alpha \leq s \leq \beta\}$ are a.s. continuous, one must have $Y_s = Z_s$ for $\alpha \leq s \leq \beta$, outside a $P$-null set.
+
+Note also that $\int_{\alpha}^{t}f(s)dB_{s}$ is $F_{t}$-measurable for $\alpha\leq t\leq\beta$, $f\in M[\alpha,\beta]$. The following generalization of Proposition 6.2 is almost immediate.
+\par
+% Source PDF p. 122
+
+\textbf{Theorem 6.5} Properties (a)-(f) of Proposition 6.2 hold for the extension of the Itô integral to $\mathcal{M}[\alpha, \beta]$.
+
+\textbf{Proof} This follows from the corresponding properties of the approximating step functionals $\{f_{n_{k}}\}_{k=1}^{\infty}$, on taking limits (Exercise 4).
+\par
+% Source PDF p. 122
+
+\textbf{Example 5} Let $f(s) = B_s$. Then, $f \in \mathcal{M}[\alpha, \infty)$. Fix $t > 0$. Define $f_n(t) = B_t$ and
+
+\[
+\fitformula[1.0]{f _ {n} (s) := B _ {j 2 ^ {- n} t} \quad \text { if } j 2 ^ {- n} t \leq s <   (j + 1) 2 ^ {- n} t \quad (0 \leq j \leq 2 ^ {n} - 1).}
+\]
+
+Then, writing $B_{j,n} := B_{j2^{-n}t}$,
+
+\[
+\fitformula{\begin{array}{l} \int_ {0} ^ {t} f _ {n} (s) d B _ {s} = \sum_ {j = 0} ^ {2 ^ {n} - 1} B _ {j, n} (B _ {j + 1, n} - B _ {j, n}) \\ \qquad = - \frac {1}{2} \sum_ {j = 0} ^ {2 ^ {n} - 1} (B _ {j + 1, n} - B _ {j, n}) ^ {2} - \frac {1}{2} B _ {0} ^ {2} + \frac {1}{2} B _ {t} ^ {2} \\ \qquad \to - \frac {1}{2} t - \frac {1}{2} B _ {0} ^ {2} + \frac {1}{2} B _ {t} ^ {2} \quad \text {a.s.} \quad (\text {as} n \to \infty). \end{array}}\tag{6.46}
+\]
+
+The last convergence follows from Exercise 1. Hence,
+
+% Source PDF p. 123
+
+\[
+\fitformula{\int_ {0} ^ {t} B _ {s} d B _ {s} = \frac {1}{2} (B _ {t} ^ {2} - B _ {0} ^ {2}) - \frac {1}{2} t.}\tag{6.47}
+\]
+
+Notice that this example explicitly demonstrates (i) the almost sure (sample path-wise) convergence of the partial sums defining the integral, via the strong law of large numbers, and (ii) the a.s. uniformity, via the scaling property of the displacements. Theorem 6.4 shows more generally for any $f \in M[\alpha, \beta]$, there is always a partition, for which this almost sure uniform convergence happens.
+
+As remarked earlier, the formal application of ordinary calculus would yield $\int_{0}^{t} B_{s} dB_{s} = \frac{1}{2}(B_{t}^{2} - B_{0}^{2})$. Of course, unlike (6.47), and contrary to the basic martingale property requirement for Itô integrals of Theorem 6.5, the usual rules of calculus do not yield a martingale. An alternative method of evaluation of this integral that exploits the martingale structure of the Itô integral (namely, Itô's lemma) will be given in Chapter 8.
+
+Notice that if one replaced the values of f at the left end points of the subintervals by those at the right end points, then one would get, in place of the first sum in $(6.46)$,
+
+\[
+\fitformula[1.0]{\sum_ {j = 0} ^ {2 n - 1} B _ {j + 1, n} (B _ {j + 1, n} - B _ {j, n}) = \frac {1}{2} \sum_ {j = 0} ^ {2 ^ {n} - 1} (B _ {j + 1, n} - B _ {j, n}) ^ {2} + \frac {1}{2} (B _ {t} ^ {2} - B _ {0} ^ {2}),}
+\]
+
+which converges a.s. to $\frac{1}{2}(B_t^2 - B_0^2) + \frac{1}{2} t$. Again, this limit is not a martingale.
+
+The following useful formula is left as Exercise 7. Also see Exercise 8.
+\par
+% Source PDF p. 123
+
+\textbf{Proposition 6.6} (Integration by Parts) Let $f(t)$ ($\alpha \leq t \leq \beta$) be a nonrandom continuously differentiable function. Then,
+
+\[
+\fitformula[1.0]{\int_ {\alpha} ^ {\beta} f (s) d B _ {s} = f (\beta) B _ {\beta} - f (\alpha) B _ {\alpha} - \int_ {\alpha} ^ {\beta} B _ {s} f ^ {\prime} (s) d s.}
+\]
+
+Notice that if $f(s)$ is a random nonanticipative functional, then the derivative $f'(s)$ may not be anticipative (assuming it exists).
+\par
+

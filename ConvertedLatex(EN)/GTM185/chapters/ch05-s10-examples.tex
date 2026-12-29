@@ -1,0 +1,172 @@
+\section*{Examples}\addcontentsline{toc}{section}{Examples}
+% Source PDF p. 454
+
+We begin with a simple example of the Gröbner Walk in action. Consider the ideal $I = \langle x^{2} - y, xz - y^{2} + yz \rangle \subset \mathbb{Q}[x, y, z]$ from (4.6). We computed the full Gröbner fan for I in §4 (see Figure 8.12). Say we know
+
+\[
+G _ {s} = G ^ {(1)} = \{\underline {{x ^ {2}}} - y, \underline {{y ^ {2}}} - x z - y z \}
+\]
+
+from (4.9). This is the Gröbner basis of I with respect to $>_{(5,4,1),grevlex}$ (among many others!). Suppose we want to determine the Gröbner basis with respect to $>_{(6,1,3),lex}$ (which is $G^{(6)}$). We could proceed as follows. Let
+
+\[
+M _ {s} = \left( \begin{array}{c c c} 5 & 4 & 1 \\ 1 & 1 & 1 \\ 1 & 1 & 0 \end{array} \right)
+\]
+
+so $\mathbf{w}_{s} = (5, 4, 1)$. Following Exercise 6 from Chapter 1, §2, we have used a square matrix defining the same order instead of the $4 \times 3$ matrix with first row $(5, 4, 1)$ and the next three rows from a $3 \times 3$ matrix defining the grevlex order (as in part b of Exercise 6 of Chapter 1, §2). Similarly,
+
+\[
+M _ {t} = \left( \begin{array}{c c c} 6 & 1 & 3 \\ 1 & 0 & 0 \\ 0 & 1 & 0 \end{array} \right)
+\]
+
+and $\mathbf{w}_{t} = (6,1,3)$. We will choose square matrices defining the appropriate monomial orders in all of the following computations by deleting appropriate linearly dependent rows.
+
+We begin by considering the order defined by
+
+\[
+M _ {n e w} = \left( \begin{array}{c c c} 5 & 4 & 1 \\ 6 & 1 & 3 \\ 1 & 0 & 0 \end{array} \right)
+\]
+
+% Source PDF p. 455
+
+(using the weight vector $\mathbf{w}_{new} = (5, 4, 1)$ first, then refining by the target order). The $w_{new}$-initial forms of the Gröbner basis polynomials with respect to this order are the same as those for $G_{s}$, so the basis does not change in the first pass through the main loop.
+
+We then call the NextCone procedure (5.2) with $w_{new}$ in place of $w_{old}$. The cone of $>M_{new}$ is defined by the three inequalities obtained by comparing $x^{2}$ vs. y and $y^{2}$ vs. xz and yz. By (5.2), $u_{last}$ is the largest u such that $(1-u)(5,4,1)+u(6,1,3)$ lies in this cone and is computed as follows:
+
+\[
+\begin{array}{c} v _ {1} = (2, - 1, 0), \mathbf {w} _ {t} \cdot v _ {1} = 6 \geq 0 \Rightarrow u _ {1} = 1 \\ y ^ {2} \text {vs.} x z: \\ v _ {2} = (- 1, 2, - 1), \mathbf {w} _ {t} \cdot v _ {2} = - 7 <   0 \Rightarrow u _ {2} = \frac {\mathbf {w} _ {n e w} \cdot v _ {2}}{\mathbf {w} _ {n e w} \cdot v _ {2} - (- 7)} = \frac {2}{9} \\ y ^ {2} \text {vs.} y z: \\ v _ {2} = (0, -, - 1), \mathbf {w} _ {t} \cdot v _ {3} = - 2 <   0 \Rightarrow u _ {3} = \frac {\mathbf {w} _ {n e w} \cdot v _ {3}}{\mathbf {w} _ {n e w} \cdot v _ {3} - (- 2)} = \frac {3}{5}. \end{array}
+\]
+
+The smallest $u$ value here is $u_{last} = \frac{2}{9}$. Hence the new weight vector is $\mathbf{w}_{new} = (1 - \frac{2}{9})(5,4,1) + \frac{2}{9}(6,1,3) = (47/9,10/3,13/9)$, and $M_{old}$ and
+
+\[
+M _ {n e w} = \left( \begin{array}{c c c} 4 7 / 9 & 1 0 / 3 & 1 3 / 9 \\ 6 & 1 & 3 \\ 1 & 0 & 0 \end{array} \right)
+\]
+
+are updated for the next pass through the main loop.
+
+In the second pass, $In = \{y^{2} - xz, x^{2}\}$. We compute the Gröbner basis for $\langle In \rangle$ with respect to $>_{new}$ (with respect to this order, the leading term of the first element is xz), and find
+
+\[
+H = \{- y ^ {2} + x z, x ^ {2}, x y ^ {2}, y ^ {4} \}.
+\]
+
+In terms of the generators for $\langle In\rangle$, we have
+
+\[
+\begin{array}{c} - y ^ {2} + x z = - 1 \cdot (y ^ {2} - x z) + 0 \cdot (x ^ {2}) \\ x ^ {2} = 0 \cdot (y ^ {2} - x z) + 1 \cdot (x ^ {2}) \\ x y ^ {2} = x \cdot (y ^ {2} - x z) + z \cdot (x ^ {2}) \\ y ^ {4} = (y ^ {2} + x z) \cdot (y ^ {2} - x z) + z ^ {2} \cdot (x ^ {2}). \end{array}
+\]
+
+So by Proposition (5.5), to get the next Gröbner basis, we lift to
+
+\[
+\begin{array}{r l} & {- 1 \cdot (y ^ {2} - x z - y z) + 0 \cdot (x ^ {2} - y) = x z + y z - y ^ {2}} \\ & {\quad 0 \cdot (y ^ {2} - x z - y z) + 1 \cdot (x ^ {2} - y) = x ^ {2} - y} \\ & {\quad x \cdot (y ^ {2} - x z - y z) + z \cdot (x ^ {2} - y) = x y ^ {2} - x y z - y z} \\ & {(y ^ {2} + x z) \cdot (y ^ {2} - x z - y z) + z ^ {2} \cdot (x ^ {2} - y) = y ^ {4} - y ^ {3} z - x y z ^ {2} - y z ^ {2}.} \end{array}
+\]
+
+Interreducing with respect to $>_{new}$, we obtain the marked Gröbner basis $G_{new}$ given by
+
+% Source PDF p. 456
+
+\[
+\{\underline {{x z}} + y z - y ^ {2}, \underline {{x ^ {2}}} - y, \underline {{x y ^ {2}}} - y ^ {3} + y ^ {2} z - y z, \underline {{y ^ {4}}} - 2 y ^ {3} z + y ^ {2} z ^ {2} - y z ^ {2} \}.
+\]
+
+(This is $G^{(5)}$ in (4.9).) For the call to NextCone in this pass, we use the parametrization $(1-u)(47/9,10/3,13/9)+u(6,1,3)$. Using (5.2) as above, we obtain $u_{last}=17/35$, for which $w_{new}=(28/5,11/5,11/5)$.
+
+In the third pass through the main loop, the Gröbner basis does not change as a set. However, the leading term of the initial form of the last polynomial $y^{4}-2y^{3}z+y^{2}z^{2}-yz^{2}$ with respect to $>_{M_{new}}$ is now $y^{2}z^{2}$ since
+
+\[
+M _ {n e w} = \left( \begin{array}{c c c} 2 8 / 5 & 1 1 / 5 & 1 1 / 5 \\ 6 & 1 & 3 \\ 1 & 0 & 0 \end{array} \right).
+\]
+
+Using Proposition (5.5) as usual to compute the new Gröbner basis $G_{new}$, we obtain
+
+\[
+\{\underline {{x z}} + y z - y ^ {2}, \underline {{x ^ {2}}} - y, \underline {{x y ^ {2}}} - y ^ {3} + y ^ {2} z - y z, \underline {{y ^ {2} z ^ {2}}} - 2 y ^ {3} z + y ^ {4} - y z ^ {2} \}, \tag {5.10}
+\]
+
+which is $G^{(6)}$ in (4.9). The call to NextCone returns $u_{last} = 1$, since there are no pairs of terms that attain equal weight for any point on the line segment parametrized by $(1 - u)(28/5, 11/5, 11/5) + u(6, 1, 3)$. Thus $\mathbf{w}_{new} = \mathbf{w}_t$. After one more pass through the main loop, during which $G_{new}$ doesn't change, the algorithm terminates. Hence the final output is (5.10), which is the marked Gröbner basis of $I$ with respect to the target order.
+
+We note that it is possible to modify the algorithm of Theorem (5.9) so that the final pass in the above example doesn't occur. See Exercise 8.
+\par
+% Source PDF p. 456
+
+\begin{exercise}
+\textbf{Exercise 2.} Verify the computation of $u_{last}$ in the steps of the above example after the first.
+\end{exercise}
+\par
+% Source PDF p. 456
+
+\begin{exercise}
+\textbf{Exercise 3.} Apply the Gröbner Walk to convert the basis $G^{(3)}$ for the above ideal to the basis $G^{(4)}$ (see (4.9) and Figure (4.2)). Take $>_{s} = >_{(2,7,1),grevlex}$ and $>_{t} = >_{(3,1,6),grevlex}$.
+
+\end{exercise}
+Many advantages of the walk are lost if there are many terms in the $w_{new}$-initial forms. This tends to happen if a portion of the path lies in a face of some cone, or if the path passes through points where many cones intersect. Hence in [AGK], Amrhein, Gloor, and Küchlin make systematic use of perturbations of weight vectors to keep the path in as general a position as possible with respect to the faces of the cones. For example, one possible variant of the basic algorithm above would be to use (4.8) to obtain a perturbed weight vector in the interior of the corresponding cone each time a new marked Gröbner basis is obtained, and resume the walk to the target monomial order from there. Another variant designed for elimination problems is to take a “sudden-death” approach. If we want a Gröbner basis with respect to a monomial order eliminating the variables $x_{1},\ldots,x_{n}$, leaving $y_{1},\ldots,y_{m}$, and we expect a single generator for the elimination ideal, then we could terminate the walk as soon as some polynomial in $k[y_{1},\ldots,y_{m}]$ appears in the current $G_{new}$. This is only guaranteed to be a multiple of the generator of the elimination ideal, but even a polynomial satisfying that condition can be useful in some circumstances. We refer the interested reader to [AGK] for a discussion of other implementation issues.
+
+% Source PDF p. 457
+
+In [Tran], degree bounds on elements of Gröbner bases are used to produce weight vectors in the interior of each cone of the Gröbner fan, which gives a deterministic way to find good path perturbations. A theoretical study of the complexity of the Gröbner Walk and other basis conversion algorithms has been made by Kalkbrener in [Kal].
+
+Our next example is an application of the Gröbner Walk algorithm to an implicitization problem inspired by examples studied in robotics and computer-aided design. Let $C_{1}$ and $C_{2}$ be two curves in $R^{3}$. The bisector surface of $C_{1}$ and $C_{2}$ is the locus of points P equidistant from $C_{1}$ and $C_{2}$ (that is, P is on the bisector if the closest point(s) to P on $C_{1}$ and $C_{2}$ are the same distance from P). See, for instance, [EK]. Bisectors are used, for example, in motion planning to find paths avoiding obstacles in an environment. We will consider only the case where $C_{1}$ and $C_{2}$ are smooth complete intersection algebraic curves $C_{1} = \mathbf{V}(f_{1}, g_{1})$ and $C_{2} = \mathbf{V}(f_{2}, g_{2})$. (This includes most of the cases of interest in solid modeling, such as lines, circles, and other conics, etc.) $P = (x, y, z)$ is on the bisector of $C_{1}$ and $C_{2}$ if there exist $Q_{1} = (x_{1}, y_{1}, z_{1}) \in C_{1}$ and $Q_{2} = (x_{2}, y_{2}, z_{2}) \in C_{2}$ such that the distance from P to $C_{i}$ is a minimum at $Q_{i}$, i = 1, 2 and the distance from P to $Q_{1}$ equals the distance from P to $Q_{2}$. Rather than insisting on an absolute minimum of the distance function from P to $C_{i}$ at $Q_{i}$, it is simpler to insist that the distance function simply have a critical point there. It is easy to see that this condition is equivalent to saying that the line segment from P to $Q_{i}$ is orthogonal to the tangent line to $C_{i}$ at $Q_{i}$.
+\par
+% Source PDF p. 457
+
+\begin{exercise}
+\textbf{Exercise 4.} Show that the distance from $C_{i}$ to P has a critical point at $Q_{i}$ if and only if the line segment from P to $Q_{i}$ is orthogonal to the tangent line to $C_{i}$ at $Q_{i}$, and show that this is equivalent to saying that
+
+\[
+(\nabla f _ {i} (Q _ {i}) \times \nabla g _ {i} (Q _ {i})) \cdot (P - Q _ {i}) = 0,
+\]
+
+where $\nabla f_{i}(Q_{i})$ denotes the gradient vector of $f_{i}$ at $Q_{i}$, and $\times$ is the cross product in $R^{3}$.
+
+\end{exercise}
+By Exercise 4, we can find the bisector as follows. Let $(x_{i},y_{i},z_{i})$ be a general point $Q_{i}$ on $C_i$, and $P = (x,y,z)$. Consider the system of equations
+
+\[
+0 = f _ {1} (x _ {1}, y _ {1}, z _ {1})
+\]
+
+\[
+0 = g _ {1} (x _ {1}, y _ {1}, z _ {1})
+\]
+
+\[
+0 = f _ {2} (x _ {2}, y _ {2}, z _ {2})
+\]
+
+% Source PDF p. 458
+
+\[
+\begin{array}{l} 0 = g _ {2} (x _ {2}, y _ {2}, z _ {2}) \\ 0 = (\nabla f _ {1} (x _ {1}, y _ {1}, z _ {1}) \times \nabla g _ {1} (x _ {1}, y _ {1}, z _ {1})) \cdot (x - x _ {1}, y - y _ {1}, z - z _ {1}) \\ 0 = (\nabla f _ {2} (x _ {2}, y _ {2}, z _ {2}) \times \nabla g _ {2} (x _ {2}, y _ {2}, z _ {2})) \cdot (x - x _ {2}, y - y _ {2}, z - z _ {2}) \\ 0 = (x - x _ {1}) ^ {2} + (y - y _ {1}) ^ {2} + (z - z _ {1}) ^ {2} \\ \qquad - (x - x _ {2}) ^ {2} - (y - y _ {2}) ^ {2} - (z - z _ {2}) ^ {2}. \end{array}\tag{5.11}
+\]
+
+Let $J \subset \mathbb{R}[x_1, y_1, z_1, x_2, y_2, z_2, x, y, z]$ be the ideal generated by these seven polynomials. We claim the bisector will be contained in $\mathbf{V}(I)$, where $I$ is the elimination ideal $I = J \cap \mathbb{R}[x, y, z]$. A proof proceeds as follows. $P = (x, y, z)$ is on the bisector of $C_1$ and $C_2$ if and only if there exist $Q_i = (x_i, y_i, z_i)$ such that $Q_i \in C_i$, $Q_i$ is a minimum of the distance function to $P$, restricted to $C_i$, and $PQ_1 = PQ_2$. Thus $P$ is in the bisector if and only if the equations in (5.11) are satisfied for some $(x_i, y_i, z_i) \in C_i$. Therefore, $P$ is the projection of some point in $\mathbf{V}(J)$, hence in $\mathbf{V}(I)$. Note that (5.11) contains seven equations in nine unknowns, so we expect that $\mathbf{V}(J)$ and its projection $\mathbf{V}(I)$ have dimension 2 in general.
+
+For instance, if $C_{1}$ is the twisted cubic $\mathbf{V}(y - x^{2}, z - x^{3})$ and $C_{2}$ is the line $\mathbf{V}(x, y - 1)$, then our ideal J is
+
+\[
+\begin{array}{r l} & J = \langle y _ {1} - x _ {1} ^ {2}, z _ {1} - x _ {1} ^ {3}, x _ {2}, y _ {2} - 1, \\ & \qquad x - x _ {1} + 2 x _ {1} (y - y _ {1}) + 3 x _ {1} ^ {2} (z - z _ {1}), z - z _ {2}, \\ & \qquad (x - x _ {1}) ^ {2} + (y - y _ {1}) ^ {2} + (z - z _ {1}) ^ {2} \\ & \qquad - (x - x _ {2}) ^ {2} - (y - y _ {2}) ^ {2} - (z - z _ {2}) ^ {2} \rangle . \end{array}\tag{5.12}
+\]
+
+We apply the Gröbner Walk with $>_{s}$ the grevlex order with $x_{1} > y_{1} > z_{1} > x_{2} > y_{2} > z_{2} > x > y > z$, and $>_{t}$ the $>_{\mathbf{w},grevlex}$ order, where $\mathbf{w} = (1,1,1,1,1,1,0,0,0)$, which has the desired elimination property to compute $J \cap \mathbb{R}[x,y,z]$.
+
+Using our own (somewhat naive) implementation of the Gröbner Walk based on the Groebner package in Maple, we computed the $>_{w,grevlex}$ basis for J as in (5.12). As we expect, the elimination ideal is generated by a single polynomial: $J \cap R[x, y, z] =$
+
+\[
+\begin{array}{r l} & {\langle 5 8 3 2 z ^ {6} y ^ {3} - 7 2 9 z ^ {8} - 3 4 9 9 2 x ^ {2} y - 1 4 4 9 6 y x z - 1 4 3 2 8 x ^ {2} z ^ {2}} \\ & {+ 2 4 5 0 0 x ^ {4} y ^ {2} - 2 3 3 0 0 x ^ {4} y + 3 1 2 5 x ^ {6} - 5 4 6 4 z ^ {2} - 3 6 3 5 6 z ^ {4} y} \\ & {+ 1 6 4 0 x z ^ {3} + 4 4 0 8 z ^ {4} + 6 3 4 5 6 y ^ {3} x z ^ {3} + 2 8 7 5 2 y ^ {3} x ^ {2} z ^ {2}} \\ & {- 2 0 1 9 8 4 y ^ {3} - 1 6 5 2 4 z ^ {6} y ^ {2} - 1 7 5 0 7 2 y ^ {2} z ^ {2} + 4 2 2 4 0 y ^ {4} x z - 9 2 6 7 2 y ^ {3} z x} \\ & {+ 9 9 9 5 6 z ^ {4} y ^ {2} + 5 0 0 1 6 y z ^ {2} + 9 0 3 6 8 y ^ {2} + 4 7 1 2 x ^ {2} + 3 2 0 0 y ^ {3} x ^ {3} z} \\ & {+ 6 9 1 2 y ^ {4} x z ^ {3} + 1 3 8 2 4 y ^ {5} x z + 1 9 4 4 0 z ^ {5} x y ^ {2} + 1 5 6 6 0 z ^ {3} x ^ {3} y + 9 7 2 z ^ {4} x ^ {2} y ^ {2}} \\ & {+ 6 7 5 0 z ^ {2} x ^ {4} y - 6 1 6 9 6 y ^ {2} z ^ {3} x + 4 6 4 4 y x z ^ {5} - 3 7 2 6 0 y z ^ {4} x ^ {2}} \\ & {- \: \: \: \: \: \: \: \: \: \: \: \: \: \: \: \: \: \: \: \: \: \: \: \: \: \: \: \: \: \: \: \: \: \: \: \: \: \: \: \: \: \: \: \: \: \: \: \: \: \: \mathrm{}} \end{array}
+\]
+
+% Source PDF p. 459
+
+448 Chapter 8. Polyhedral Regions and Polynomials
+
+\[
+\begin{array}{r l} & {- 5 3 8 4 z y x ^ {3} + 2 9 6 0 z y ^ {2} x ^ {3} - 1 5 1 z ^ {6} + 1 9 3 6} \\ & {+ 2 9 6 9 6 y ^ {6} + 7 0 7 4 z ^ {6} y + 1 8 3 8 1 z ^ {4} x ^ {2} - 2 1 7 5 z ^ {2} x ^ {4} + 4 3 7 4 x z ^ {7}} \\ & {+ 1 1 2 0 z x - 7 8 4 4 x ^ {3} z ^ {3} - 1 3 9 2 6 4 y ^ {5} - 2 0 4 8 y ^ {7} - 1 0 2 4 y ^ {6} z ^ {2}} \\ & {- 5 1 2 y ^ {5} x ^ {2} - 1 1 9 1 0 4 y ^ {3} x ^ {2} - 2 1 0 4 3 2 y ^ {4} z ^ {2} + 4 8 8 9 6 y ^ {5} z ^ {2}} \\ & {- 1 0 4 2 2 4 y ^ {3} z ^ {4} + 2 8 9 4 4 y ^ {4} z ^ {4} + 5 4 9 1 2 y ^ {4} x ^ {2} - 2 0 7 6 8 y + 5 8 3 2 z ^ {5} x ^ {3}} \\ & {- 8 7 4 8 z ^ {6} x ^ {2} + 9 7 0 2 4 y ^ {2} x ^ {2} + 5 8 5 6 0 y ^ {2} z x + 2 4 0 1 2 8 y ^ {4} + 2 8 6 9 1 2 y ^ {3} z ^ {2}} \\ & {+ 1 0 8 4 0 x y z ^ {3} + 1 5 5 2 x ^ {3} z - 3 7 5 0 z x ^ {5} \rangle .} \end{array}
+\]
+
+The computation of the full Gröbner basis (including the initial computation of the grevlex Gröbner basis of J) took 43 seconds on a 866 MHz Pentium III using the Gröbner Walk algorithm described in Theorem (5.9). Apparently the cones corresponding to the two monomial orders $>_{s}, >_{t}$ are very close together in the Gröbner fan for J, a happy accident. The $w_{new}$-initial forms in the second step of the walk contained a large number of distinct terms, though. With the “sudden-death” strategy discussed above, the time was reduced to 23 seconds and produced the same polynomial (not a multiple). By way of contrast, a direct computation of the $>_{w,grevlex}$ Gröbner basis using the gbasis command of the Groebner package was terminated after using 20 minutes of CPU time and over 200 Mb of memory. In our experience, in addition to gains in speed, the Gröbner Walk tends also to use much less memory for storing intermediate polynomials than Buchberger’s algorithm with an elimination order. This means that even if the walk takes a long time to complete, it will often execute successfully on complicated examples that are not feasible using the Gröbner basis packages of standard computer algebra systems. Similarly encouraging results have been reported from several experimental implementations of the Gröbner Walk.
+
+As of this writing, the Gröbner Walk has not been included in the Gröbner basis packages distributed with general-purpose computer algebra systems such as Maple or Mathematica. An implementation is available in Magma, however. The CASA Maple package developed at RISC-Linz (see http://www.risc.uni-linz.ac.at/software/casa/) also contains a Gröbner Walk procedure.
+\par
+

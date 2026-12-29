@@ -1,0 +1,176 @@
+\section*{8.4 The RSK Algorithm}\addcontentsline{toc}{section}{8.4 The RSK Algorithm}
+% Source PDF p. 373
+
+We come to a remarkable combinatorial correspondence between integer matrices and pairs of semistandard tableaux, named after Robinson, Schensted, and Knuth. This correspondence, which is achieved through a simple algorithmic procedure, certainly ranks among the finest discoveries in all of combinatorics.
+
+The elementary operation is the insertion of an element k into a given semistandard tableau T. It goes as follows:
+
+(1) Replace in row 1 of T the smallest element a that is larger than k by the new element k. If all elements in row 1 are less than or equal to k, set k at the end of row 1, and stop.
+
+% Source PDF p. 374
+
+(2) If a has been “bumped” by k, insert a into row 2 according to rule (1), and continue.
+
+\textbf{Example.} Suppose we are given the SST T, and the element 3 is to be inserted. The insertion of 3 results in the tableau $T \leftarrow 3$ on the right, where the inserted elements in each row are drawn in boldface.
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \begin{array}{c c} 1   2   2   4   5   6   6 & 1   1   2   3   5   6   6 \\ 2   3   3   6   7 & 2   3   3   4   7 \\ T = 4   4   7   7   8 & T \leftarrow 3 = 4   4   6   7   8 \\ 6   7 & 6   7   7 \\ 7   8 & 7   8 \end{array}$}
+\]
+
+Let us call the path of the bold elements the insertion path. Observe that the strict monotonicity on the columns of T implies that the insertion path goes down and to the left, but never to the right.
+\par
+% Source PDF p. 374
+
+\textbf{Lemma 8.13.} If T is an SST, then so is $T \leftarrow k$.
+
+\textbf{Proof.} The rows in $T \leftarrow k$ are obviously monotone, and rule (1) implies that the columns are strictly increasing. $\square$
+
+Note that the insertion path always stops at the end of a row and column. The following result, whose easy proof is left to the exercises, shows the effect of two insertions.
+\par
+% Source PDF p. 374
+
+\textbf{Lemma 8.14.} Suppose we perform $T \leftarrow k$, and then $(T \leftarrow k) \leftarrow \ell$ with $\ell \geq k$. Then the insertion path of $\ell$ runs strictly to the right of the insertion of k.
+
+\textbf{Example.} For $(T \leftarrow 3) \leftarrow 3$ in the example above we get
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle (T \leftarrow 3) \leftarrow 3: \begin{array}{l} 1   2   2   3   3   6   6 \\ 2   3   3   4   5 \\ 4   4   6   7   7 \\ 6   7   7   8 \\ 7   8 \end{array}$}
+\]
+
+By means of this insertion procedure we now construct from a given integer matrix a pair of SSTs of the same shape, and this is the RSK algorithm.
+
+% Source PDF p. 375
+
+Let $A = (a_{ij})_{i,j \geq 1}$ be a matrix over $N_0$ with only finitely many nonzero elements, $\sum_{i,j} a_{ij} = n$. We associate to $A$ a $2 \times n$-scheme as follows:
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \left( \begin{array}{c c c c c c} 1 \ldots 1 & 2 \ldots 2 & 3 \ldots 3 \ldots \\ 1 \ldots & 1 \ldots & 1 \ldots \end{array} \right),$}
+\]
+
+where column $\binom{i}{j}$ appears $a_{ij}$ times. The first row is increasing $i_{1} \leq i_{2} \leq \cdots \leq i_{m}$, and below each i the indices j are arranged in increasing fashion.
+
+\textbf{Example.}
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle A = \left( \begin{array}{c c c c} 1 & 0 & 2 & 1 \\ 0 & 2 & 0 & 0 \\ 1 & 0 & 1 & 0 \end{array} \right) \longrightarrow \left( \begin{array}{c c c c c c c c} 1 & 1 & 1 & 1 & 2 & 2 & 3 & 3 \\ 1 & 3 & 3 & 4 & 2 & 2 & 1 & 3 \end{array} \right).$}
+\]
+
+It is clear that we may uniquely recover A from the $2 \times n$-scheme. Note that in the $2 \times n$-scheme
+
+i appears $\sum_{j\geq1}a_{ij}$ times in the 1st row,
+
+$j$ appears $\sum_{i\geq 1}a_{ij}$ times in the 2nd row.
+
+(1)
+
+Let us identify from now on the matrix A with its associated $2 \times n$-scheme
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle A = \binom{i _ {1} i _ {2} \ldots i _ {n}}{j _ {1} j _ {2} \ldots j _ {n}}.$}
+\]
+
+The Algorithm.
+
+The RSK algorithm associates to a given matrix A a pair $(P,Q)$ of SSTs by inserting elements step by step. At the beginning $P(0)=Q(0)=\emptyset$. Suppose $(P(t),Q(t))$ has been constructed. Then
+
+(A) $P(t + 1) = P(t) \leftarrow j_{t+1}$,
+
+(B) $Q(t + 1)$ arises from $Q(t)$ by putting $i_{t + 1}$ in that position such that $Q(t + 1)$ has the same shape as $P(t + 1)$. The other elements of $Q(t)$ remain unchanged.
+
+\textbf{Example.} With $A = \begin{pmatrix} 1 & 1 & 1 & 1 & 2 & 2 & 3 & 3 \\ 1 & 3 & 3 & 4 & 2 & 2 & 1 & 3 \end{pmatrix}$ we get
+
+% Source PDF p. 376
+
+\begin{center}\begin{adjustbox}{max width=\linewidth}\begin{tabular}{ccccccccc}
+P(t): & 1 & 13 & 133 & 1334 & 1234 & 1224 & 1124 & 1123 \\
+ &  &  &  &  & 3 & 33 & 23 & 234 \\
+ &  &  &  &  &  &  & 3 & 3 \\
+Q(t): & 1 & 11 & 111 & 1111 & 1111 & 1111 & 1111 & 1111 \\
+ &  &  &  &  & 2 & 22 & 22 & 223 \\
+ &  &  &  &  &  &  & 3 & 3\end{tabular}\end{adjustbox}\end{center}
+
+\textbf{Theorem 8.15.} The RSK algorithm gives a bijection between the matrices A over $N_{0}$ (with finitely many nonzero elements) and the ordered pairs $(P, Q)$ of semistandard tableaux of the same shape. Furthermore, type $(P) = \text{col}(A)$, type $(Q) = \text{row}(A)$.
+
+\textbf{Proof.} Suppose $A \stackrel{\text{RSK}}{\longrightarrow}(P, Q)$. By Lemma 8.13, P is an SST, and Q has by construction the same shape as P. So we have to show that Q is also an SST. Since in the $2 \times n$-scheme the first row $i_{1} \leq \cdots \leq i_{n}$ is increasing, Q is certainly monotone in the rows and columns, since the new element is always placed at the end of a row and column. To prove strict monotonicity of the columns we have to verify that $i_{k} = i_{\ell} (k < \ell)$ never appear in the same column of Q. Suppose $i_{k} = i_{k+1}$; then $j_{k} \leq j_{k+1}$ by the setup of the $2 \times n$-scheme. According to Lemma 8.14, the insertion path of $j_{k+1}$ is strictly to the right of the insertion path of $j_{k}$. But this means that $i_{k+1}$ must land in a position to the right of $i_{k}$ (not necessarily in the same row), and so Q is an SST.
+
+This last property is the basis for the inverse construction $(P,Q)\to A$. Equal elements $i_{k}=i_{k+1}=\cdots=i_{\ell}$ appear in Q strictly from left to right. Suppose we are given a pair $(P,Q)$ of the same shape, $P=P(n)$, $Q=Q(n)$. Let $Q_{rs}$ be the rightmost entry of the largest element in Q. Then we know that this is the position where the last insertion path in $P=P(n)$ ended. We can now uniquely recover this insertion path. Indeed, $P_{rs}$ was bumped by the rightmost entry in row r-1, which is smaller than $P_{rs}$ (or r=1, in which case we are finished). From row r-1 we go back to row r-2 until we find the element a that was inserted in $P(n-1)$. Now set $Q(n-1)=Q(n)\setminus Q_{rs}$, and continue. The last assertion is clear from (1). $\square$
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \text {Example. Consider} P = P (7) = \begin{array}{l l l l} 1 & 1 & 2 & 2 \\ 2 & 2 \\ 3 \end{array} , \quad Q = Q (7) = \begin{array}{l l l l} 1 & 1 & 1 & 2 \\ 2 & 2 \\ 3 \end{array}$}
+\]
+
+% Source PDF p. 377
+
+In Q, 3 was placed last. Hence in P, 3 was bumped by $P_{22} = 2$, 2 was bumped by $P_{12} = 1$ in row 1, and thus
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle P (6) = \begin{array}{c c c c} 1 & 2 & 2 & 2 \\ 2 & 3 \end{array} , \quad Q (6) = \begin{array}{c c c c} 1 & 1 & 1 & 2 \\ 2 & 2 \end{array} , \quad i _ {7} = 3, j _ {7} = 1.$}
+\]
+
+The other backward steps are
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle P (5) = \begin{array}{c c c} 1 & 2 & 2 \\ 2 & 3 \end{array} , Q (5) = \begin{array}{c c c} 1 & 1 & 1 \\ 2 & 2 \end{array} , i _ {6} = 2, j _ {6} = 2,$}
+\]
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle P (4) = \frac {1 2 3}{2}, Q (4) = \frac {1 1 1}{2}, i _ {5} = 2, j _ {5} = 2,$}
+\]
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle P (3) = 2 2 3, Q (3) = 1 1 1, i _ {4} = 2, j _ {4} = 1,$}
+\]
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle P (2) = 2 2, \quad Q (2) = 1 1, \quad i _ {3} = 1, j _ {3} = 3,$}
+\]
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle P (1) = 2, \qquad Q (1) = 1, \qquad i _ {2} = 1, j _ {2} = 2,$}
+\]
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle P (0) = \emptyset , \qquad Q (0) = \emptyset , \qquad i _ {1} = 1, j _ {1} = 2.$}
+\]
+
+This gives the scheme $\left( \begin{array}{ccccccc}1 & 1 & 1 & 2 & 2 & 2 & 3\\ 2 & 2 & 3 & 1 & 2 & 2 & 1 \end{array} \right)$, or the matrix $A = \left( \begin{array}{lll}0 & 2 & 1\\ 1 & 2 & 0\\ 1 & 0 & 0 \end{array} \right)$.
+
+Applications to Symmetric Functions.
+
+The RSK algorithm can be used to give quick proofs of some classical theorems about symmetric functions.
+\par
+% Source PDF p. 377
+
+\textbf{Corollary 8.16 (Cauchy).} Let $X = \{x_1, x_2, \ldots\}$, $Y = \{y_1, y_2, \ldots\}$. Then
+
+\[
+\adjustbox{max width=.89\linewidth}{$\displaystyle \prod_ {i, j} \frac {1}{1 - x _ {i} y _ {j}} = \sum_ {\lambda \in \mathrm{Par}} s _ {\lambda} (x) s _ {\lambda} (y).$}\tag{2}
+\]
+
+\textbf{Proof.} We write
+
+\[
+\adjustbox{max width=.89\linewidth}{$\displaystyle \prod_ {i, j} \frac {1}{1 - x _ {i} y _ {j}} = \prod_ {i, j} \left(\sum_ {a _ {j i} \geq 0} (x _ {i} y _ {j}) ^ {a _ {j i}}\right).$}\tag{3}
+\]
+
+{\sloppy Expanding the right-hand side of (3), we see that a monomial $x^{\alpha}y^{\beta} = (x_{1}^{\alpha_{1}}x_{2}^{\alpha_{2}}\cdots)(y_{1}^{\beta_{1}}y_{2}^{\beta_{2}}\cdots)$ corresponds to a matrix $A = (a_{ij})$ with $\operatorname{col}(A) = \alpha$ and $\operatorname{row}(A) = \beta$. In other words, the coefficient of $x^{\alpha}y^{\beta}$ in (3) is precisely the number of these matrices. On the other hand, Theorem 8.8 says that the coefficient of $x^{\alpha}y^{\beta}$ in $\sum_{\lambda}s_{\lambda}(x)s_{\lambda}(y)$ is the number of ordered pairs $(P,Q)$ of SSTs of the same shape, and with $\operatorname{type}(P) = \alpha$ and $\operatorname{type}(Q) = \beta$. The result follows now from the RSK correspondence. $\square$\par}
+\par
+% Source PDF p. 378
+
+\textbf{Corollary 8.17.} Let $\mu, \nu \in \operatorname{Par}(n)$. Then
+
+\[
+\adjustbox{max width=.89\linewidth}{$\displaystyle \sum_ {\lambda \in \operatorname{Par} (n)} K _ {\lambda \mu} K _ {\lambda \nu} = N _ {\mu \nu},$}\tag{4}
+\]
+
+where $K_{\lambda,\mu}, N_{\mu\nu}$ are defined as in the previous sections.
+
+\textbf{Proof.} According to Exercise 8.14,
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \prod_ {i, j} \frac {1}{1 - x _ {i} y _ {j}} = \sum_ {\mu , \nu \in \mathrm{Par}} N _ {\mu \nu} m _ {\mu} (x) m _ {\nu} (y).$}
+\]
+
+So for $\mu, \nu \in \mathrm{Par}(n)$ the coefficient of $x^{\mu}y^{\nu}$ is $N_{\mu\nu}$. On the other hand, by the result just proved this is also the coefficient of $x^{\mu}y^{\nu}$ in $\sum_{\lambda} s_{\lambda}(x)s_{\lambda}(y) = \sum_{\lambda} \left( \sum_{\mu} K_{\lambda\mu}m_{\mu} \cdot \sum_{\nu} K_{\lambda\nu}m_{\nu} \right)$, that is, $\sum_{\lambda} K_{\lambda\mu}K_{\lambda\nu}$.
+\par
+

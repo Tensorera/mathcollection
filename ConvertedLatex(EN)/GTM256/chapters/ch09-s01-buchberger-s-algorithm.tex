@@ -1,0 +1,297 @@
+\section*{9.1 Buchberger's Algorithm}\addcontentsline{toc}{section}{9.1 Buchberger's Algorithm}
+% Source PDF p. 123
+
+In this chapter, $K$ will always be a field and $K[x_1, \ldots, x_n]$ will be the polynomial ring in $n$ indeterminates. A polynomial of the form
+\[
+t = x _ {1} ^ {e _ {1}} \dots x _ {n} ^ {e _ {n}} \quad (e _ {i} \in \mathbb {N} _ {0})
+\]
+will be called a monomial. A polynomial of the form $c \cdot t$, with $c \in K \setminus \{0\}$ and t a monomial, will be called a term. For $f \in K[x_1, \ldots, x_n]$ a polynomial, $T(f)$ denotes the set of all terms in f, so $f = \sum_{ct \in T(f)} ct$. Moreover, $\text{Mon}(f)$ denotes the set of all monomials in f. In particular, f = 0 if and only if $\text{Mon}(f) = \emptyset$. The reader should be advised that in part of the literature (e.g., Becker and Weispfenning [3]), the meanings of the words “monomial” and “term” are reversed; but recently the trend has gone towards using the same convention as we do in this book.
+
+When dealing with univariate polynomials, we can compare monomials, which leads to such notions as degree, leading coefficient, and division with remainder. With multivariate polynomials, we have no canonical way of comparing monomials. As ever so often, mathematicians deal with this problem by making a definition.
+\par
+% Source PDF p. 123
+
+\par\medskip\noindent\textbf{Definition 9.1.} Let $M$ be the set of all monomials in $K[x_{1},\ldots,x_{n}]$.
+
+(a) A monomial ordering on $K[x_1, \ldots, x_n]$ is an ordering “ $\leq$ ” on $M$ with the following properties:
+
+% Source PDF p. 124
+
+(1) “$\leq$” is a total ordering, i.e., for if $s, t \in M$, then $s \leq t$ or $t \leq s$;
+
+(2) if $t \in M$, then $1 \leq t$;
+
+(3) if $s, t_1, t_2 \in M$ with $t_1 \leq t_2$, then $st_1 \leq st_2$.
+
+Observe that this implies that if $t_1 \in M$ divides $t_2 \in M$, it follows that $t_1 \leq t_2$; so a monomial ordering refines the partial ordering given by divisibility. (Exercise 9.1 explores whether the converse is true.)
+
+(b) Assume that “ $\leq$ ” is a monomial ordering. If $f \in K[x_1, \ldots, x_n]$ is a nonzero polynomial, we write $\mathrm{LM}(f)$ for the greatest element of $\mathrm{Mon}(f)$. Moreover, we write $\mathrm{LC}(f) \in K$ for the coefficient of $\mathrm{LM}(f)$ in $f$, and $\mathrm{LT}(f) := \mathrm{LC}(f) \cdot \mathrm{LM}(f)$.
+
+LM(f) is called the leading monomial, LT(f) the leading term, and LC(f) the leading coefficient of f. For f = 0, we set LM(f) = LT(f) = LC(f) := 0, and we extend “$\leq$” to $M \cup \{0\}$ by the convention 0 < 1.
+
+It follows directly from the definition that if $f, g \in K[x_1, \ldots, x_n]$ are two polynomials, then
+\[
+\operatorname{LT} (f \cdot g) = \operatorname{LT} (f) \cdot \operatorname{LT} (g)\tag{9.1}
+\]
+and
+\[
+\operatorname{LM} (f + g) \leq \max \left\{\operatorname{LM} (f), \operatorname{LM} (g) \right\}.\tag{9.2}
+\]
+There are many different monomial orderings on $K[x_{1},\ldots,x_{n}]$ (provided that n>1). As we will see soon, different monomial orderings often serve different purposes.
+\par
+% Source PDF p. 124
+
+\par\medskip\noindent\textbf{Example 9.2.} We give some examples of monomial orderings. Let $t = x_1^{e_1} \cdots x_n^{e_n}$ and $t' = x_1^{e_1'} \cdots x_n^{e_n'}$ be monomials.
+
+(1) The lexicographic ordering is given by saying $t \leq t'$ if $t = t'$ or $e_i < e_i'$ for the smallest index $i$ with $e_i \neq e_i'$. As we will see on page 131, the lexicographic ordering is useful for solving systems of polynomial equations. It is surely the most famous monomial ordering.
+
+(2) A more complicated monomial ordering is the graded reverse lexicographic ordering (often nicknamed grevlex). It is given by saying that $t \leq t'$ if $t = t'$ or $\deg(t) := \sum_{i=1}^{n} e_i < \deg(t') := \sum_{i=1}^{n} e_i'$, or $\deg(t) = \deg(t')$ and $e_i > e_i'$ for the largest index i with $e_i \neq e_i'$. For example, $x_1 x_3 < x_2^2$; with the lexicographic ordering, we would have the reverse inequality. As we will see in Chapter 11, the graded reverse lexicographic ordering is useful for computing Hilbert series. According to a vast amount of practical experience, it is also the ordering with which computations tend to be fastest, a phenomenon that is still not completely understood.
+
+(3) Assume we are given two monomial orderings “ $\leq_{1}$ ” and “ $\leq_{2}$ ” on $K[x_{1},\ldots,x_{k}]$ and on $K[x_{k+1},\ldots,x_{n}]$, respectively. Then the block ordering (sometimes also called product ordering) is defined as an ordering on $K[x_{1},\ldots,x_{n}]$ by saying that $t \leq t'$ if $x_{1}^{e_{1}} \cdots x_{k}^{e_{k}} <_{1} x_{1}^{e_{1}'} \cdots x_{k}^{e_{k}'}$, or $x_{1}^{e_{1}}\cdots x_{k}^{e_{k}} = x_{1}^{e_{1}^{\prime}}\cdots x_{k}^{e_{k}^{\prime}}$ and $x_{k+1}^{e_{k+1}}\cdots x_{n}^{e_{n}} \leq_{2} x_{k+1}^{e_{k+1}^{\prime}}\cdots x_{n}^{e_{n}^{\prime}}$. To be more precise, we speak of the block ordering with “ $\leq_{1}$ ” dominating, and it is clear how to define the block ordering with “ $\leq_{2}$ ” dominating. We will see in Section 9.2 that block orderings are useful for computing elimination ideals.
+
+% Source PDF p. 125
+
+For the rest of Section 9.1, we will fix a monomial ordering “ $\leq$ ” on $K[x_1, \ldots, x_n]$.
+
+Recall that a set $M$ with an ordering is called well-ordered if every nonempty subset $N \subseteq M$ has a least element $y \in N$, meaning that $y \leq x$ for all $x \in N$. The most prominent example of a well-ordered set is the set $N$ of natural numbers.
+\par
+% Source PDF p. 125
+
+\par\medskip\noindent\textbf{Lemma 9.3} (Monomial orderings are well-orderings). The set $M$ of all monomials in $K[x_{1},\ldots,x_{n}]$ is well-ordered by the monomial ordering “$\leq$”. In particular, M satisfies the descending chain condition.
+
+\noindent\textit{Proof.} Let $N \subseteq M$ be a nonempty subset. By Hilbert's basis theorem (Corollary 2.13), there exist $t_{1}, \ldots, t_{m} \in N$ generating the ideal $(N)_{K[x_{1}, \ldots, x_{n}]}$. Since “ $\leq$ ” is a total ordering, there exists i with $t_{i} \leq t_{j}$ for $1 \leq j \leq m$. Let $t \in N$. Then $t = f_{1}t_{1} + \cdots + f_{m}t_{m}$ with $f_{i} \in K[x_{1}, \ldots, x_{n}]$, so t occurs as a monomial in at least one of the $f_{j}t_{j}$. It follows that t is a multiple of $t_{j}$, so $t \geq t_{j} \geq t_{i}$. Therefore $t_{i}$ is the desired least element of $N$.
+\par
+% Source PDF p. 125
+
+\par\medskip\noindent\textbf{Definition 9.4.}
+
+(a) Let $S \subseteq K[x_1, \ldots, x_n]$ be a set of polynomials. The ideal
+\[
+L (S) := (\operatorname{LM} (f) \mid f \in S) _ {K [ x _ {1}, \dots , x _ {n} ]}
+\]
+is called the leading ideal of $S$.
+
+(b) Let $I \subseteq K[x_1, \ldots, x_n]$ be an ideal. A finite subset $G \subseteq I$ is called a Gröbner basis (with respect to the chosen monomial ordering “$\leq$”) of $I$ if
+\[
+L (I) = L (G).
+\]
+This condition can be expressed more explicitly by saying that for each nonzero $f \in I$ there exists $g \in G$ such that $\mathrm{LM}(g)$ divides $\mathrm{LM}(f)$.
+
+We will see in Corollary 9.10 that every Gröbner basis of I generates I as an ideal. (This also follows by an easy argument using Lemma 9.3; we postpone the proof to save space.) Observe that it follows from the Noether property of $K[x_{1},\ldots,x_{n}]$ that every ideal has a Gröbner basis. It is Buchberger's algorithm that makes this existence statement constructive.
+\par
+% Source PDF p. 125
+
+\par\medskip\noindent\textbf{Example 9.5.} $K[x_1, \ldots, x_n]$ (as an ideal in itself) has the Gröbner basis $G = \{1\}$. However, the generating set $S := \{x_1, x_1 + 1\}$ is not a Gröbner basis, since $L(S) = (x_1)$.
+
+% Source PDF p. 126
+
+The above example seems to suggest that Gröbner bases tend to be nice and small. Unfortunately, this is not the case: They tend to be large and ugly! In general, it depends on the choice of the monomial ordering whether a given generating subset $G \subseteq I$ is a Gröbner basis or not.
+\par
+% Source PDF p. 126
+
+\par\medskip\noindent\textbf{Definition 9.6.} Let $S = \{g_1, \ldots, g_r\} \subset K[x_1, \ldots, x_n]$ be a finite set of polynomials, and $f \in K[x_1, \ldots, x_n]$.
+
+(a) We say that $f$ is in normal form with respect to $S$ if no $t \in \operatorname{Mon}(f)$ is divisible by the leading monomial $\operatorname{LM}(g_i)$ of any $g_i \in S$.
+
+(b) A polynomial $f^{*} \in K[x_{1},\ldots ,x_{n}]$ is said to be a normal form of $f$ with respect to $S$ if the following conditions hold:
+
+(1) $f^{*}$ is in normal form with respect to $S$.
+
+(2) There exist $h_{1},\ldots,h_{r}\in K[x_{1},\ldots,x_{n}]$ with
+\[
+f - f ^ {*} = \sum_ {i = 1} ^ {r} h _ {i} g _ {i} \quad\text{and}\quad \mathrm{LM} (h _ {i} g _ {i}) \leq \mathrm{LM} (f) \quad \text{ for all } i\tag{9.3}
+\]
+(in particular, $f$ and $f^*$ are congruent modulo the ideal generated by $S$);
+\par
+% Source PDF p. 126
+
+\par\medskip\noindent\textbf{Example 9.7.} Let $S = \{x_{1}, x_{1} + 1\}$, as in Example 9.5. Then 1 is congruent to 0 modulo (S), but 0 is not a normal form of 1. Moreover, $f = x_{1}$ has two normal forms: 0 and -1. So in general, normal forms are not uniquely determined.
+
+Observe that the set $S$ from the above example is not a Gröbner basis. We will see that normal forms with respect to a Gröbner basis are unique (Theorem 9.9). But first we present an algorithm for computing a normal form, thereby also proving its existence. To actually run the algorithm on a computer, we need to assume that there exists a subfield $K' \subseteq K$ containing the coefficients of all polynomials from the input of the algorithm, so that we can perform the field operations of $K'$ on a computer. This remark applies to all algorithms from this chapter.
+
+\par\medskip\noindent\textbf{Algorithm 9.8} (Normal form).
+
+\noindent\textbf{Input:} A finite set $S = \{g_1, \ldots, g_r\} \subseteq K[x_1, \ldots, x_n]$, and a polynomial $f \in K[x_1, \ldots, x_n]$.
+
+\noindent\textbf{Output:} A normal form $f^{*}$ of f with respect to $S$ and, if desired, polynomials $h_{1},\ldots,h_{r}\in K[x_{1},\ldots,x_{n}]$ satisfying (9.3).
+
+(1) Set $f^{*} := f$ and $h_{i} := 0$ for all $i \in \{1, \ldots, r\}$.
+
+(2) Repeat steps 3–6.
+
+(3) Set
+
+$\mathcal{M}:=\{(t,i)\mid t\in\mathrm{Mon}(f^{*}), i\in\{1,\ldots,r\}\text{ such that } \mathrm{LM}(g_{i})\text{ divides } t\}$
+
+(4) If $\mathcal{M} = \emptyset$, terminate and return $f^{*}$ and, if desired, the $h_i$.
+
+% Source PDF p. 127
+
+(5) Choose $(t, i) \in \mathcal{M}$ with $t$ maximal, and let $c \in K$ be the coefficient of $t$ in $f^{*}$.
+
+(6) Set
+\[
+f ^ {*} := f ^ {*} - \frac {c t}{\operatorname{LT} (g _ {i})} g _ {i} \quad \text { and } \quad h _ {i} := h _ {i} + \frac {c t}{\operatorname{LT} (g _ {i})}.
+\]
+In Step 6, the term ct is deleted from $f^{*}$, and only monomials that are smaller than t may be added to $f^{*}$. It follows that the monomials t from each pass through the loop form a strictly descending sequence, so Lemma 9.3 guarantees that Algorithm 9.8 terminates after finitely many steps. It is clear that (9.3) is satisfied during the entire run, and that $f^{*}$ is in normal form when the algorithm terminates.
+\par
+% Source PDF p. 127
+
+\par\medskip\noindent\textbf{Theorem 9.9} (The normal form map). Let $G$ be a Gröbner basis of an ideal $I \subseteq K[x_1, \ldots, x_n]$.
+
+(a) Every $f \in K[x_1, \ldots, x_n]$ has precisely one normal form with respect to $G$. So there is a map $\mathrm{NF}_G \colon K[x_1, \ldots, x_n] \to K[x_1, \ldots, x_n]$ assigning to each polynomial its normal form with respect to $G$.
+
+(b) The map $\mathrm{NF}_G$ is $K$-linear, and $\ker (\mathrm{NF}_G) = I$.
+
+(c) If $\widetilde{G}$ is another Gröbner basis of $I$ (but with respect to the same monomial ordering), then $\mathrm{NF}_{\widetilde{G}} = \mathrm{NF}_G$. So the normal form map $\mathrm{NF}_G$ depends only on $I$ and the chosen monomial ordering.
+
+\noindent\textit{Proof.} We prove (a) and (c) together. To this end, let $f^{*}$ and $\widetilde{f}$ be normal forms of $f$ with respect to $G$ and $\widetilde{G}$, respectively. It follows from (9.3) that $f^{*} - \widetilde{f} \in I$, so
+\[
+\operatorname{LM} \left(f ^ {*} - \widetilde {f}\right) \in L (I) = L (G) = L (\widetilde {G}).
+\]
+Assume $f^{*} \neq \widetilde{f}$. Then there exist $g \in G$ and $\widetilde{g} \in \widetilde{G}$ such that $\mathrm{LM}(g)$ and $\mathrm{LM}(\widetilde{g})$ divide $\mathrm{LM}(f^{*} - \widetilde{f})$. But $\mathrm{LM}(f^{*} - \widetilde{f})$ lies in $\mathrm{Mon}(f^{*})$ or in $\mathrm{Mon}(\widetilde{f})$, contradicting the first part of Definition 9.6(b). So $f^{*} = \widetilde{f}$, and (a) and (c) follow.
+
+The following argument for linearity of the normal form map was shown to me by Martin Kohls. Let $f, g \in K[x_{1}, \ldots, x_{n}]$ and $c \in K$. Then $h := \mathrm{NF}_{G}(f + cg) - \mathrm{NF}_{G}(f) - c \mathrm{NF}_{G}(g)$ is congruent to $f + cg - f - cg = 0 \mod (G)$, so $h \in I$. If $h \neq 0$, $\mathrm{LM}(h)$ would be divisible by $\mathrm{LM}(g)$ for some $g \in G$, contradicting the fact that h is in normal form with respect to $G$. So h = 0, and the linearity follows.
+
+Finally, for $f \in \ker(\mathrm{NF}_{G})$ we have $f = f - \mathrm{NF}_{G}(f) \in I$. Conversely, if $f \in I$, then also $f^{*} := \mathrm{NF}_{G}(f) \in I$. If $f^{*} \neq 0$, there would exist $g \in G$ such that $\mathrm{LM}(g)$ divides $\mathrm{LM}(f^{*})$, contradicting the first part of Definition 9.6(b).
+\par
+% Source PDF p. 127
+
+\par\medskip\noindent\textbf{Theorem 9.9} tells us that if we have a Gröbner basis G of an ideal $I \subseteq K[x_{1}, \ldots, x_{n}]$, then we also have a membership test: $f \in I$ if and only if $\mathrm{NF}_{G}(f) = 0$. In the special case f = 1, we obtain the equivalence
+
+% Source PDF p. 128
+\[
+1 \in I \quad \Longleftrightarrow \quad G \text {   contains   a   nonzero   constant   polynomial.   }\tag{9.4}
+\]
+So we have a test for the properness of an ideal. By Hilbert's Nullstellensatz (Corollary 1.8), this yields a method to test an affine variety over an algebraically closed field for emptiness.
+
+Apart from providing a membership test, the normal form map $NF_{G}$ induces an embedding $A := K[x_{1}, \ldots, x_{n}] / I \hookrightarrow K[x_{1}, \ldots, x_{n}]$, so the Gröbner basis provides a way to make explicit computations in the affine algebra $A$. This is one of the most important applications of Gröbner bases.
+\par
+% Source PDF p. 128
+
+\par\medskip\noindent\textbf{Corollary 9.10} (Gröbner bases are ideal bases). Let $G$ be a Gröbner basis of an ideal $I \subseteq K[x_1, \ldots, x_n]$. Then $I = (G)_{K[x_1, \ldots, x_n]}$.
+
+\noindent\textit{Proof.} By definition, $G \subseteq I$, so $(G) \subseteq I$. Conversely, for $f \in I$ we have $\mathrm{NF}_{G}(f) = 0$ by Theorem 9.9(b), so $f \in (G)$ by (9.3). $\square$
+
+\par\medskip\noindent\textbf{Remark 9.11} (Gröbner bases over rings). Part of what we have done so far in this section carries over to the case that $K$ is an arbitrary ring, not a field. First of all, Definition 9.1 really has nothing to do with the properties of $K$. So Lemma 9.3 carries over to polynomial rings over arbitrary rings as well. We can and will also use Definitions 9.4 and 9.6 in the more general situation. However, Algorithm 9.8 needs to be modified by replacing Step 6 with
+
+(6') Set
+\[
+f ^ {*} := \operatorname{LC} (g _ {i}) \cdot f ^ {*} - \frac {c t}{\operatorname{LM} (g _ {i})} \cdot g _ {i} \quad \text { and } \quad h _ {i} := \operatorname{LC} (g _ {i}) \cdot h _ {i} + \frac {c t}{\operatorname{LM} (g _ {i})}.
+\]
+With this modification, Algorithm 9.8 computes a normal form not of f, but of some $u \cdot f$ with $u \in K$ a product formed from leading coefficients of polynomials from $S$. Moreover, Theorem 9.9 and Corollary 9.10 do not carry over to the case that $K$ is a ring. So the term Gröbner basis is a bit misleading in this case. Gröbner bases over rings will be used in this book only in Proposition 9.18 and Lemma 10.1. In what follows, we go back to assuming that $K$ is a field.
+
+We will shortly present Buchberger's algorithm for computing Gröbner bases. This is based on Buchberger's criterion, which we prove first. To formulate it, we need the following construction: For $f, g \in K[x_1, \ldots, x_n]$ two nonzero polynomials, let $t$ be the gcd of $\mathrm{LM}(f)$ and $\mathrm{LM}(g)$ (so $t$ is a monomial). Then
+\[
+\operatorname{spol} (f, g) := \frac {\operatorname{LT} (g)}{t} \cdot f - \frac {\operatorname{LT} (f)}{t} \cdot g
+\]
+is called the s-polynomial of f and g. Observe that the s-polynomial is formed in such a way that the leading terms of the two summands cancel. For example, if $f = x_{1}^{2} + x_{2}^{2}$ and $g = x_{1}x_{2}$, then (assuming $x_{1} > x_{2}$)
+\[
+\operatorname{spol} (f, g) = x _ {2} \cdot f - x _ {1} \cdot g = x _ {2} ^ {3}.
+\]
+% Source PDF p. 129
+
+The following theorem gives a test for Gröbner bases that can be performed in finitely many steps. This is the centerpiece of Buchberger's algorithm (Algorithm 9.13).
+\par
+% Source PDF p. 129
+
+\par\medskip\noindent\textbf{Theorem 9.12} (Buchberger's criterion). Let $G \subseteq K[x_1, \ldots, x_n]$ be a finite set of nonzero polynomials. Then the following statements are equivalent:
+
+(a) $G$ is a Gröbner basis of the ideal $I \subseteq K[x_1, \ldots, x_n]$ generated by $G$.
+(b) For all $g, h \in G$, 0 is a normal form of $\operatorname{spol}(g, h)$ with respect to $G$.
+
+\noindent\textit{Proof.} Clearly all s-polynomials of elements from $G$ lie in $I$, so if $G$ is a Gröbner basis, the s-polynomials have normal form 0 by Theorem 9.9(b). So (a) implies (b).
+
+To prove the converse, assume that (b) holds but G is not a Gröbner basis. Then there exists $f \in I$ with $\mathrm{LM}(f) \notin L(G)$. Writing $G = \{g_{1}, \ldots, g_{r}\}$, we have $h_{i} \in K[x_{1}, \ldots, x_{n}]$ with
+\[
+f = \sum_ {i = 1} ^ {r} h _ {i} g _ {i}.\tag{9.5}
+\]
+By Lemma 9.3 we may choose the $h_{i}$ in such a way that
+\[
+t := \max \left\{\mathrm{LM} (h _ {i} g _ {i}) \mid i = 1, \dots , r \right\}
+\]
+becomes minimal. Because of (9.5) there exists i with $\mathrm{LM}(f) \in \mathrm{Mon}(h_{i}g_{i})$, and since $\mathrm{LM}(f) \notin L(G)$, this implies $\mathrm{LM}(h_{i}g_{i}) > \mathrm{LM}(f)$. So $t > \mathrm{LM}(f)$. Therefore the coefficient of t in the right-hand side of (9.5) is zero, so with
+\[
+c _ {i} := \left\{ \begin{array}{l l} \operatorname{LC} (h _ {i}) & \text { if } \operatorname{LM} (h _ {i} g _ {i}) = t, \\ 0 & \text { otherwise }, \end{array} \right.
+\]
+we have
+\[
+\sum_ {i = 1} ^ {r} c _ {i} \operatorname{LC} (g _ {i}) = 0.\tag{9.6}
+\]
+By reordering the $g_{i}$, we may assume $c_{1} \neq 0$.
+
+Let $i \in \{2, \ldots, r\}$ with $c_i \neq 0$. Then $\mathrm{LM}(g_i)$ divides $t$. If $t_i$ is the least common multiple of $\mathrm{LM}(g_i)$ and $\mathrm{LM}(g_1)$, then also $t_i$ divides $t$. The definition of the s-polynomial gives
+\[
+\operatorname{spol} (g _ {i}, g _ {1}) = \frac {\operatorname{LC} (g _ {1}) t _ {i}}{\operatorname{LM} (g _ {i})} \cdot g _ {i} - \frac {\operatorname{LC} (g _ {i}) t _ {i}}{\operatorname{LM} (g _ {1})} \cdot g _ {1},
+\]
+and we have $\mathrm{LM}(\mathrm{spol}(g_{i},g_{1})) < t_{i}$. By the hypothesis (b), there exist $h_{i,j} \in K[x_{1},\ldots,x_{n}]$ with
+
+% Source PDF p. 130
+\[
+\operatorname{spol} \left(g _ {i}, g _ {1}\right) = \sum_ {j = 1} ^ {r} h _ {i, j} g _ {j} \quad \text { and } \quad \operatorname{LM} \left(h _ {i, j} g _ {j}\right) \leq \operatorname{LM} \left(\operatorname{spol} \left(g _ {i}, g _ {1}\right)\right) <   t _ {i}
+\]
+for all $j$. Set $s_i := t/t_i \cdot \text{spol}(g_i, g_1)$. Since
+\[
+\operatorname{LM} (h _ {i}) \operatorname{LM} (g _ {i}) = t = \operatorname{LM} (h _ {1}) \operatorname{LM} (g _ {1}),
+\]
+we get
+\[
+s _ {i} = \operatorname{LC} (g _ {1}) \operatorname{LM} (h _ {i}) g _ {i} - \operatorname{LC} (g _ {i}) \operatorname{LM} (h _ {1}) g _ {1},\tag{9.7}
+\]
+and on the other hand,
+\[
+s _ {i} = \sum_ {j = 1} ^ {r} \frac {t}{t _ {i}} h _ {i, j} g _ {j} \quad \text { with } \quad \mathrm{LM} \left(\frac {t}{t _ {i}} h _ {i, j} g _ {j}\right) <   t \quad \text { for   all } j.\tag{9.8}
+\]
+Now we set $g := \sum_{i=1}^{r} c_i \text{LM}(h_i) g_i$ and write $\text{LC}(g_1) \cdot g$ as
+\[
+\begin{array}{l} \operatorname{LC} (g _ {1}) \cdot g = \sum_ {i = 2} ^ {r} c _ {i} \left(\operatorname{LC} (g _ {1}) \operatorname{LM} (h _ {i}) g _ {i} - \operatorname{LC} (g _ {i}) \operatorname{LM} (h _ {1}) g _ {1}\right) \\ \qquad + \left(\sum_ {i = 2} ^ {r} c _ {i} \operatorname{LC} (g _ {i}) + c _ {1} \operatorname{LC} (g _ {1})\right) \operatorname{LM} (h _ {1}) g _ {1}. \end{array}
+\]
+With (9.7), (9.6), and (9.8), this yields
+\[
+g = \sum_ {i = 2} ^ {r} \frac {c _ {i}}{\operatorname{LC} (g _ {1})} \cdot s _ {i} = \sum_ {j = 1} ^ {r} \widetilde {h _ {j}} g _ {j} \quad \text { with } \quad \operatorname{LM} \left(\widetilde {h _ {j}} g _ {j}\right) <   t \quad \text { for   all } j.
+\]
+By (9.5), we have
+\[
+f = (f - g) + g = \sum_ {j = 1} ^ {r} \left(h _ {j} - c _ {j} \operatorname{LM} (h _ {j}) + \widetilde {h _ {j}}\right) g _ {j},
+\]
+and it follows from the definition of $t$ and $c_{j}$ that $\mathrm{LM}\left((h_j - c_j\mathrm{LM}(h_j))g_j\right) < t$ for all $j$, so
+\[
+\mathrm{LM} \left(\left(h _ {j} - c _ {j} \mathrm{LM} (h _ {j}) + \widetilde {h _ {j}}\right) g _ {j}\right) <   t,
+\]
+contradicting the minimality of t. This contradiction shows that $G$ is a Gröbner basis. $\square$
+
+Having proved Buchberger's criterion, we are ready to present an algorithm for computing Gröbner bases.
+
+% Source PDF p. 131
+
+\par\medskip\noindent\textbf{Algorithm 9.13} (Buchberger's algorithm).
+
+\noindent\textbf{Input:} A finite set $S \subseteq K[x_{1}, \ldots, x_{n}]$ of polynomials.
+
+\noindent\textbf{Output:} A Gröbner basis G (with respect to the chosen monomial ordering “$\leq$”) of the ideal $I \subseteq K[x_{1}, \ldots, x_{n}]$ generated by $S$.
+
+(1) Set $G := S \setminus \{0\}$.
+
+(2) For all $g, h \in G$, perform steps 3-4.
+
+(3) Compute the s-polynomial $s := \text{spol}(g, h)$ and a normal form $s^{*}$ of s with respect to $G$.
+
+(4) If $s^* \neq 0$, set $G := G \cup \{s^*\}$ and go to step 2.
+
+(5) (This step is reached only if no nonzero $s^{*}$ occurred in the previous loop.) Terminate the computation and return G.
+
+Each time that a new polynomial $s^*$ is added into $G$ in Algorithm 9.13, the ideal $L(G)$ increases strictly. Therefore the termination of the algorithm is guaranteed by Hilbert's basis theorem (Corollary 2.13). Since clearly all $s^*$ lie in $I$, the correctness of the algorithm follows from Buchberger's criterion (Theorem 9.12).
+
+\par\medskip\noindent\textbf{Algorithm 9.13} has numerous optimizations. Some of them are rather trivial (such as not considering pairs $(g,h)\in G\times G$ where $(g,h)$ or $(h,g)$ have been considered before) and would occur to any reasonable programmer, but many others are much more subtle and artful. A good implementation has criteria for discarding superfluous pairs $(g,h)\in G\times G$ (see Exercise 9.3 for such a criterion), a good strategy for first choosing pairs with a high potential for pushing up $L(G)$ fast, and good heuristics for choosing polynomials $g_{i}$ for the reduction step (step 6 in Algorithm 9.8). Apart from this, there is almost no limit to the creativity of a good programmer for finding variants of the algorithm and implementation tricks for speeding up the performance.
+
+\par\medskip\noindent\textbf{Algorithm 9.13} has a number of variants. One of them, sometimes called the extended Buchberger algorithm, keeps track of how the new elements $s^*$ of the Gröbner basis arise as $K[x_1, \ldots, x_n]$-linear combinations of the original generators. This information is useful for some purposes, e.g., the computation of syzygies, which we will not treat in this book. A further variant computes a reduced Gröbner basis $G$, which by definition has the additional property that every $g \in G$ has leading coefficient 1 and is in normal form with respect to $G \setminus \{g\}$. Reduced Gröbner bases are uniquely determined by the ideal $I$ they generate and, of course, by the choice of the monomial ordering (see Exercise 9.4). A third variant of Buchberger's algorithm computes Gröbner bases of submodules of a free module $K[x_1, \ldots, x_n]^m$ over the polynomial ring. Of course, this requires extending the definitions of a monomial ordering and a Gröbner basis. Gröbner bases of submodules in $K[x_1, \ldots, x_n]^m$ are useful for computations in homological algebra, particularly free resolutions.
+
+Buchberger's algorithm is the workhorse of computational commutative algebra. It is therefore part of every computer algebra system that specializes in commutative algebra, such as CoCoA [9], MACAULAY (2) [21],
+
+% Source PDF p. 132
+
+MAGMA [5], or SINGULAR [23]. The competition between these systems is strong, and it is rare for a conference on computational commutative algebra to pass without at least one talk that reports that one system outperforms all others.
+
+The cost, in terms of running time and memory requirement, of Buchberger's algorithm tends to be extremely high. Its complexity is usually described as “doubly exponential,” although the true story is a bit more complicated. More details on the complexity can be found in the book by von zur Gathen and Gerhard $[19, Section\ 21.7]$. However, practical experience shows that the algorithm often does terminate after a reasonable time. Whether a particular Gröbner basis computation is feasible is usually hard to predict in advance, so Gröbner basis computations are still an adventurous business.
+\par
+

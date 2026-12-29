@@ -1,0 +1,102 @@
+\subsection*{The Recursive Functions}\addcontentsline{toc}{subsection}{The Recursive Functions}
+% Source PDF p. 160
+
+We add one more closure property to expand the class of primitive recursive functions. One aspect of computability that is not captured by the primitive recursive functions is the capacity to do unbounded searches. $^{3}$ Suppose
+
+\footnotetext[3]{Inside the primitive recursive functions, we can do bounded searches, see Exercise 9.33.}
+
+% Source PDF p. 161
+
+$P(\overline{x},y)$ is a primitive recursive relation. Define $f(y)=\mu y$ $P(\overline{x},y)$ to be the least y such that $P(\overline{x},y)$ if such an y exists, and otherwise $f(y)$ is undefined. It would be easy to write a computer program that computes f.
+
+1. $n \leftarrow 0.$
+
+2. if $P(x, n)$, then output $n$ and halt.
+
+else $n \leftarrow n + 1$ and go to (*)
+
+In general $\overline{x} \mapsto \mu y P(\overline{x}, y)$ is only a partial function. Even if it is total, it will not in general be primitive recursive.
+\par
+% Source PDF p. 161
+
+\noindent\textbf{Definition 9.21} The class of recursive functions is the smallest class C of partial functions, containing the zero function, successor, and all projection functions and closed under composition, primitive recursion and
+
+(vi) (Unbounded Search) if $f(\overline{x}, y)$ is in $C$, then so is $F$, where $F(\overline{x})$ is the least $y$ such that $f(\overline{x}, y) = 0$ and $(\overline{x}, z) \in \mathrm{dom}(f)$ for all $z < y$. As above we denote $F$ as $\mu y f(\overline{x}, y) = 0$.
+
+To make this definition precise, we need to be careful about composition and primitive recursion for partial functions. If $f = h(g_{1}, \ldots, g_{n})$; then the domain of f is
+
+\[
+\{\overline {{x}}: \overline {{x}} \in \bigcap \operatorname{dom} (g _ {i}) \text { and } (g _ {1} (\overline {{x}}, \dots , g _ {n} (\overline {{x}})) \in \operatorname{dom} (h) \}.
+\]
+
+In particular, if any $g_{i}(\overline{x}) \uparrow$, then $f(\overline{x}) \uparrow$. For example, suppose $f(\overline{x})$ is a partial function, then the domain of $z \circ f$ is equal to the domain of f.
+
+Similarly, suppose
+
+\[
+\begin{array}{c} f (\overline {{x}}, 0) = g (\overline {{x}}) \\ f (\overline {{x}}, y + 1) = h (\overline {{x}}, y, f (\overline {{x}}, y)); \end{array}
+\]
+
+then $\overline{x}, y$ is in the domain of f if and only if $\overline{x}, 0$ is in the domain of g and $\overline{x}, i, f(\overline{x}, i)$ is in the domain of h for all i < y.
+
+We write $f(\overline{x}) \uparrow$ to indicate that $\overline{x} \notin \operatorname{dom}(f)$, and say $f$ is undefined at $\overline{x}$ and $f(\overline{x}) \downarrow$ to indicate $f$ is defined at $\overline{x}$.
+
+The recursive functions were introduced by Gödel [29] building on the earlier work of Herbrand.
+
+We will give one example of what we can do with recursive functions that we cannot do with primitive recursive functions.
+\par
+% Source PDF p. 161
+
+\noindent\textbf{Example 9.22} Consider the following recursive definition that we could program in any high-level programming language:
+
+$G(0,x) = x + 1$ $G(m + 1,0) = G(m,1)$ $(*)$ $G(m + 1,n + 1) = G(m,G(m + 1,n))$
+
+% Source PDF p. 162
+
+This is an example of a double recursion. We sketch the argument that there is a unique total function $G : N^{2} \to N$ satisfying these equations and that this function is recursive. $^{4}$
+
+Consider the lexicographic order $<_{lex}$ on $N^{2}$ where $(x,y)<_{\mathrm{lex}}(u,v)$ if and only if x<u or $(x=u\wedge y<v)$.
+\par
+% Source PDF p. 162
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 9.23} Prove that $<_{\text{lex}}$ is a well ordering, i.e., there are no infinite descending chains $(m_1, n_1) >_{\text{lex}} \cdots >_{\text{lex}} (m_i, n_i) >_{\text{lex}} \ldots$. See Definition A.1. Show that, equivalently, if $X \subset \mathbb{N}$ is nonempty, then $X$ has a $<_{\text{lex}}$-least element.
+
+\end{exercise}
+
+The key observation is that when computing $G(m,n)$ for $m > 0$, the program only needs to compute values $G(m',n')$, where $(m',n') <_{\mathrm{lex}}(m,n)$.
+
+Claim Suppose $G$ is defined for all $(k, l) <_{\mathrm{lex}} (n, m)$. Then there is a unique way to define $G(n, m)$.
+
+If $m = 0$, this is clear as $G(0, n)$ must be $n + 1$.
+
+If $m > 0$ but $n = 0$, then $G(m,0)$ must be $G(m - 1,1)$.
+
+If $n, m > 0$, there is a unique possible value for $G(m, n - 1)$ and a unique possible value for $G(m - 1, G(m, n - 1))$ since $(m, n - 1) <_{\mathrm{lex}}(m, n)$ and $(m - 1, G(m, n - 1)) <_{\mathrm{lex}}(m, n)$.
+
+We claim that $G(m,n)$ is defined for all m and n. If not, then there is a $<_{lex}$-least $(m,n)$ such that $G(m,n)$ is undefined. But then the claim tells us we can define $G(m,n)$.
+\par
+% Source PDF p. 162
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 9.24} Suppose $G': \mathbb{N}^2 \to \mathbb{N}$ also satisfies the conditions (*). Prove that $G' = G$. [Hint: If not, then there is a $<_{\text{lex}}$-least place where they disagree.]
+
+\end{exercise}
+\par
+% Source PDF p. 162
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 9.25} For any computation $G(n,m)$, there is a finite set $A \subset \mathbb{N}^2$ such that the computation only needs to know the values $G(i,j)$ for $(i,j) \in A$.
+
+Finally, we claim that G is a recursive function. Roughly, $G(n,m)=k$ if and only if there are a finite set $A\subset N^{2}$ and a function $g:A\to N$ such that for all $(i,j)\in A$, g satisfies the conditions (*). To compute $G(n,m)$, we search for the least number x such that x codes such a pair $(A,g)$ with $A\subset N^{2}$ finite, $g:A\to N$, and $(n,m)\in A$. We then define $G(n.m)=g(n,m)$. The arguments above show that this defines a total function, and this can be defined using the $\mu$ operation.
+
+The definition we gave of G is not a legitimate primitive recursion, but it is not obvious that there is not a different was of defining G that gives a primitive recursive definition of G. In fact, Raphael Robinson [82] based on the ideas of Péter proved that G is not primitive recursive. We will outline a similar argument in Exercise 9.36.
+
+\footnotetext[4]{We will give a second proof that this function is computable in Chap. 10.}
+
+\end{exercise}
+\par
+

@@ -1,0 +1,59 @@
+\subsection*{2.4.2 The Hermite Normal Form}
+
+The following definition is the analog of Definition 2.3.3 for Z-modules.
+\par
+% Source PDF p. 86
+
+\par\medskip\noindent\textbf{Definition 2.4.2.} We will say that an $m \times n$ matrix $M = (m_{i,j})$ with integer coefficients is in Hermite normal form (abbreviated HNF) if there exists $r \leq n$ and a strictly increasing map f from $[r+1, n]$ to $[1, m]$ satisfying the following properties.
+
+(1) For $r + 1 \leq j \leq n$, $m_{f(j),j} \geq 1$, $m_{i,j} = 0$ if $i > f(j)$ and $0 \leq m_{f(k),j} < m_{f(k),k}$ if $k < j$.
+
+(2) The first $r$ columns of $M$ are equal to 0.
+
+\par\medskip\noindent\textbf{Remark.} In the important special case where m = n and $f(k) = k$ (or equivalently $\det(M) \neq 0$), M is in HNF if it satisfies the following conditions.
+
+(1) $M$ is an upper triangular matrix, i.e. $m_{i,j} = 0$ if $i > j$.
+
+(2) For every $i$, we have $m_{i,i} > 0$.
+
+(3) For every $j > i$ we have $0 \leq m_{i,j} < m_{i,i}$.
+
+More generally, if $n \geq m$, a matrix M in HNF has the following shape
+
+\[
+\fitformula{\left( \begin{array}{c c c c c c c c} 0 & 0 & \ldots & 0 & * & * & \ldots & * \\ 0 & 0 & \ldots & 0 & 0 & * & \ldots & * \\ \vdots & \vdots & \ddots & \vdots & \vdots & \ddots & \ddots & \vdots \\ 0 & 0 & \ldots & 0 & 0 & \ldots & 0 & * \end{array} \right)}
+\]
+
+where the last m columns form a matrix in HNF.
+\par
+% Source PDF p. 86
+
+\par\medskip\noindent\textbf{Theorem 2.4.3.} Let A be an $m \times n$ matrix with coefficients in Z. Then there exists a unique $m \times n$ matrix $B = (b_{i,j})$ in HNF of the form B = AU with $U \in \mathrm{GL}_{n}(\mathbb{Z})$, where $\mathrm{GL}_{n}(\mathbb{Z})$ is the group of matrices with integer coefficients which are invertible, i.e. whose determinant is equal to $\pm1$.
+
+Note that although B is unique, the matrix U will not be unique.
+
+The matrix W formed by the non-zero columns of B will be called the Hermite normal form of the matrix A. Note that if A is the matrix of any generating set of a sub-Z-module L of $Z^{m}$, and not only of a basis, the columns of W give the unique basis of L whose matrix is in HNF. This basis will be called the HNF basis of the Z-module L, and the matrix W the HNF of L.
+
+% Source PDF p. 87
+
+In the special case where the Z-module L is of rank equal to m, the matrix W will be upper triangular, and will sometimes be called the upper triangular HNF of L.
+
+We give the proof of Theorem 2.4.3 as an algorithm.
+
+\par\medskip\noindent\textbf{Algorithm 2.4.4} (Hermite Normal Form). Given an $m \times n$ matrix A with integer coefficients $(a_{i,j})$ this algorithm finds the Hermite normal form W of A. As usual, we write $w_{i,j}$ for the coefficients of W, $A_{i}$ (resp. $W_{i}$) for the columns of A (resp. W).
+
+\par\noindent\textbf{1. [Initialize]} Set $i \leftarrow m$, $k \leftarrow n$, l = 1 if $m \leq n$, $l = m - n + 1$ if m > n.
+
+\par\noindent\textbf{2. [Row finished?]} If all the $a_{i,j}$ with $j < k$ are zero, then if $a_{i,k} < 0$ replace column $A_k$ by $-A_k$ and go to step 5.
+
+\par\noindent\textbf{3. [Choose non-zero entry]} Pick among the non-zero $a_{i,j}$ for $j \leq k$ one with the smallest absolute value, say $a_{i,j_{0}}$. Then if $j_{0} < k$, exchange column $A_{k}$ with column $A_{j_{0}}$. In addition, if $a_{i,k} < 0$ replace column $A_{k}$ by $-A_{k}$. Set $b \leftarrow a_{i,k}$.
+
+\par\noindent\textbf{4. [Reduce]} For $j = 1, \ldots, k - 1$ do the following: set $q \leftarrow \lfloor a_{i,j} / b \rfloor$, and $A_j \leftarrow A_j - qA_k$. Then go to step 2.
+
+\par\noindent\textbf{5. [Final reductions]} Set $b \leftarrow a_{i,k}$. If $b = 0$, set $k \leftarrow k + 1$ and go to step 6. Otherwise, for $j > k$ do the following: set $q \leftarrow \lfloor a_{i,j} / b \rfloor$, and $A_j \leftarrow A_j - qA_k$.
+
+\par\noindent\textbf{6. [Finished?]} If $i = l$ then for $j = 1, \ldots, n - k + 1$ set $W_j \leftarrow A_{j+k-1}$ and terminate the algorithm. Otherwise, set $i \leftarrow i - 1$, $k \leftarrow k - 1$ and go to step 2.
+
+This algorithm terminates since one can easily prove that $|a_{i,k}|$ is strictly decreasing each time we return to step 2 from step 4. Upon termination, it is clear that W is in Hermite normal form, and since it has been obtained from A by elementary column operations of determinant $\pm1$, W is the HNF of A. We leave the uniqueness statement of Theorem 2.4.3 as an exercise for the reader (Exercise 14).
+\par
+

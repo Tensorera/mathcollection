@@ -1,0 +1,367 @@
+\section*{§7. Differential equations}\addcontentsline{toc}{section}{§7. Differential equations}
+% Source PDF p. 223
+In §§5, 6 of Chapter 2 we discussed differential equations of the form
+\[
+u^{\prime} (x) + a u (x) = f (x),
+\]
+and of the form
+\[
+u^{\prime \prime} (x) + b u^{\prime} (x) + c u (x) = f (x).
+\]
+
+In this section we turn to the theory and practice of solving general \(n\) th order linear differential equations with constant coefficients:
+\[
+a_{n} u^{(n)} + a_{n - 1} u^{(n - 1)} + \dots a_{1} u^{\prime} + a_{0} u = f,\tag{1}
+\]
+% Source PDF p. 224
+where the \(a_{j}\) are complex constants. Using \(D\) to denote differentiation, and understanding \(D^{0}\) to be the identity operator, \(D^{0}u = u\), we may write (1) in the form
+\[
+\sum_{k = 0}^{n} a_{k} D^{k} u = f.\tag*{(1)'}
+\]
+
+Let \(p\) be the polynomial
+\[
+p (z) = \sum_{k = 0}^{n} a_{k} z^{k}.
+\]
+
+Then it is natural to denote by \(p(D)\) the operator
+\[
+p (D) = \sum_{k = 0}^{n} a_{k} D^{k}.\tag{2}
+\]
+
+Equation (1) becomes
+\[
+p (D) u = f.\tag*{\((1)^{\prime\prime}\)}
+\]
+
+We shall assume that the polynomial is actually of degree \(n\), that is
+\[
+a_{n} \neq 0.
+\]
+
+Before discussing (1)" for functions, let us look at the corresponding problem for distributions: given \(H \in \mathscr{L}'\), find \(F \in \mathscr{L}'\) such that
+\[
+p (D) F = H.
+\]
+\par
+% Source PDF p. 224
+\noindent\textbf{Theorem 7.1.} Suppose p is a polynomial of degree n > 0, and suppose \(H \in \mathscr{L}'\). Then there is a unique distribution \(F \in \mathscr{L}'\) such that
+\[
+p (D) F = H.\tag{3}
+\]
+
+\noindent\textit{Proof.} Distributions in \(\mathscr{L}'\) are uniquely determined by their Laplace transforms. Therefore (3) is equivalent to
+\[
+L (p (D) F) (z) = L H (z), \quad \operatorname{Re} z > a\tag{4}
+\]
+for some \(a \in \mathbb{R}\). But
+\[
+L (p (D) F) (z) = p (z) L F (z).
+\]
+
+We may choose \(a\) so large that \(p(z) \neq 0\) if \(\operatorname{Re} z \geq a\), and so that \(LH\) is holomorphic for \(\operatorname{Re} z > a\) and satisfies the estimate given in Theorem 6.3. Then we may define
+\[
+g (z) = p (z)^{- 1} L H (z), \quad \operatorname{Re} z > a.
+\]
+
+Then g is holomorphic, and it too satisfies estimates
+\[
+\left| g (z) \right| \leq K (1 + | z |)^{k} \exp (- M \operatorname{Re} z), \quad \operatorname{Re} z > a.
+\]
+\par
+% Source PDF p. 224
+Theorem 6.3 assures us that there is a unique \(F \in \mathscr{L}'\) such that \(LF = g\), and then (4) holds. \ensuremath{\square}
+
+% Source PDF p. 225
+The proof just given provides us, in principle, with a way to calculate \(F\), given \(H\). Let us carry out the calculation formally, treating \(F\) and \(H\) as though they were functions:
+\[
+\begin{array}{r l}
+F (t) & = \frac {1}{2 \pi i} \int_{C} e^{t z} L F (z) d z \\
+& = \frac {1}{2 \pi i} \int_{C} e^{t z} p (z)^{- 1} L H (z) d z \\
+& = \frac {1}{2 \pi i} \int_{C} \int_{R} e^{t z} p (z)^{- 1} e^{- s z} H (s) d s d z \\
+& = \int_{R} \left[ \frac {1}{2 \pi i} \int_{C} e^{(t - s) z} p (z)^{- 1} d z \right] H (s) d s \\
+& = \int_{R} G (t - s) H (s) d s.
+\end{array}
+\]
+where
+\[
+G (t) = \frac {1}{2 \pi i} \int_{C} e^{t z} p (z)^{- 1} d z\tag{5}
+\]
+and \(C\) is a line \(\operatorname{Re} z = b > a\).
+
+We emphasize that the calculation was purely formal. Nevertheless the integral (5) makes sense if \(p\) has degree \(\geq2\), and defines a function G. Equivalently,
+\[
+G (t) = \lim_{R \rightarrow \infty} \frac {1}{2 \pi i} \int_{C_{R}} e^{t z} p (z)^{- 1} d z,\tag*{(5)'}
+\]
+where \(C_{R}\) is the directed line segment from \(b\)- \(iR\) to \(b + iR\), \(R > 0\). We shall show that the limit (5)' also exists when \(p\) has degree 1, except when \(t = 0\). The function defined by (5)' is called the Green's function for the operator \(p(D)\) defined by the polynomial \(p\). Our formal calculation suggests that G plays a central role in solving differential equations. The following two theorems provide some information about it.
+\par
+% Source PDF p. 225
+\noindent\textbf{Theorem 7.2.} Suppose p is a polynomial of degree \(n \geq 1\); suppose \(z_{1}, z_{2}, \ldots, z_{r}\) are the distinct roots of p, and suppose that \(z_{j}\) has multiplicity \(m_{j}\). Then (5)' defines a function G for all \(t \neq 0\). This function is a linear combination of the functions \(g_{jk}, 1 \leq j \leq r, 0 \leq k < m_{j}\), where
+\[
+\begin{array}{l}
+g_{j k} (t) = 0, \qquad t < 0; \\
+g_{j k} (t) = t^{k} \exp {(z_{j} t)}, \qquad t > 0.
+\end{array}
+\]
+
+\noindent\textit{Proof.} Suppose \(t < 0\). Let \(D_{R}\) denote the rectangle with vertices \(b \pm iR\), \((b + R^{1/2}) \pm iR\). When Re \(z \geq b\),
+\[
+\left| e^{z t} p (z)^{- 1} \right| \leq c (t) (1 + | z |)^{- n} \exp t (\operatorname{Re} z - b),\tag{6}
+\]
+% Source PDF p. 226
+where \(c(t)\) is independent of \(z\). Now the line segment \(C_R\) is one side of the rectangle \(D_R\), and the estimates (6) show that the integral of \(e^{zt}p(z)^{-1}\) over the other sides converges to 0 as \(R \to \infty\). On the other hand, the integral over all of \(D_R\) vanishes, because the integrand is holomorphic inside \(D_R\). Thus the limit in (5)' exists and is 0 when \(t < 0\) (and also when \(t = 0\), if \(n > 1\)).
+
+Suppose \(t > 0\). Let \(D_R\) now be the rectangle with vertices \(b \pm iR\), \((b - R^{1/2}) \pm iR\), with the counterclockwise direction, and suppose \(R\) is so large that \(D_R\) contains all roots of \(p(z)\). Then the integral of \(e^{zt}p(z)^{-1}\) over \(D_R\) is independent of \(R\), and the integral over the sides other than \(C_R\) tends to 0 as \(R \to \infty\). Thus again the limit in (5)' exists, and
+\[
+G (t) = \frac {1}{2 \pi i} \int_{C_{R}} e^{z t} p (z)^{- 1} d z, \quad t > 0.\tag*{\((5)^{\prime\prime}\)}
+\]
+
+Now we may apply Theorem 6.3 of Chapter 6: \(G(t)\) is the sum of the residues of the meromorphic function \(e^{zt}p(z)^{-1}\). The point \(z_{j}\) is a pole of order \(m_{j}\), so near \(z_{j}\) we have a Laurent expansion
+\[
+p (z)^{- 1} = \sum_{m \geq - m_{j}} b_{m} (z - z_{j})^{m}.
+\]
+
+Combining this with
+\[
+e^{z t} = e^{z_{j} t} \sum_{m \geq 0} (m!)^{- 1} (z - z_{j})^{m} t^{m},
+\]
+we see that the residue (the coefficient of \((z - z_{j})^{-1}\) in the Laurent expansion) at \(z_{j}\) is a linear combination of
+\[
+t^{k} \exp (z_{j} t), \quad 0 \leq k < m_{j};
+\]
+moreover, it is the same linear combination whatever the value of \(t\).
+
+Suppose \(f\) is a complex-valued function defined on an interval \((a, b)\). We write
+\[
+f (a +) = \lim_{t \rightarrow a} f (a)
+\]
+when the limit on the right exists as \(t\) approaches from the right.
+
+We take the Green's function for \(p(D)\) to be 0 at \(t = 0\); when \(n > 1\) this agrees with (5)'
+\par
+% Source PDF p. 226
+\noindent\textbf{Theorem 7.3.} Let p be a polynomial of degree n > 0, with leading coefficient \(a_{n} \neq 0\). Let G be the Green's function for \(p(D)\). Then G is the unique function from \(\mathbb{R}\) to \(\mathbb{C}\) having the following properties:
+
+(7) all derivatives \(D^k G\) exist and are continuous when \(t \neq 0\);
+
+(8) the derivatives \(D^k G\) exist and are continuous at 0 when \(k \leq n - 2\);
+\[
+G (t) = 0, \quad t \leq 0;\tag{9}
+\]
+\[
+p (D) G (t) = 0, \quad t > 0;\tag{10}
+\]
+\[
+a_{n} D^{n - 1} G (0 +) = 1.\tag{11}
+\]
+% Source PDF p. 227
+
+\noindent\textit{Proof.} We know that G is a linear combination of functions satisfying (7) and (9), so G does also. When \(t > 0\) we may differentiate (5)" and get
+\[
+D^{k} G (t) = \frac {1}{2 \pi i} \int_{D_{R}} z^{k} e^{z t} p (z)^{- 1} d z.\tag{12}
+\]
+
+Thus
+\[
+D^{k} G (0 +) = \frac {1}{2 \pi i} \int_{D_{R}} z^{k} p (z)^{- 1} d z.
+\]
+
+We may replace \(D_R\) by a very large circle centered at the origin and conclude that
+\[
+D^{k} G (0 +) = 0, \quad k \leq n - 2.
+\]
+
+Therefore (8) is true. Let us apply the same argument when \(k = n - 1\). Over the large circle the integrand is close to
+\[
+z^{n - 1} (a_{n} z_{n})^{- 1} = a_{n}^{- 1} z^{- 1},
+\]
+so
+\[
+D^{n - 1} G (0 +) = a_{n}^{- 1}.
+\]
+
+Finally, (12) gives
+\[
+p (D) G (t) = \frac {1}{2 \pi i} \int_{D_{R}} e^{z t} d z = 0, \quad t > 0.
+\]
+
+Now we must show that \(G\) is uniquely determined by the properties (7)-(11). Suppose \(G_{1}\) also satisfies (7)-(11), and let \(f = G - G_{1}\). Then \(f\) satisfies (7)-(10); moreover \(D^{n-1}f(0) = 0\). We may factor
+\[
+p (z) = a_{n} \left(z - z_{1}\right) \left(z - z_{2}\right) \dots \left(z - z_{n}\right),
+\]
+where we do not assume that the \(z_{j}\) are distinct. Let \(f_{0}=f\), and let
+\[
+f_{k} = D f_{k - 1} - z_{k} f_{k - 1}, \quad k > 0.
+\]
+
+Then each \(f_{k}\) is a linear combination of \(D^{j}f, 0 \leq j \leq k\), so
+\[
+f_{k} (0) = 0, \quad k \leq n - 1.
+\]
+
+Moreover,
+\[
+\begin{array}{r l}
+f_{n} & = (D - z_{n}) (D - z_{n - 1}) \dots (D - z_{1}) f \\
+& = a_{n}^{- 1} p (D) f = 0.
+\end{array}
+\]
+
+Thus
+\[
+f_{n - 1} (0) = 0, \quad D f_{n - 1} - z_{n} f_{n - 1} = f_{n} = 0,
+\]
+so
+\[
+f_{n - 1} = 0.
+\]
+
+Then
+\[
+f_{n - 2} (0) = 0, \quad D f_{n - 2} - z_{n - 1} f_{n - 2} = 0,
+\]
+% Source PDF p. 228
+so \(f_{n-2} = 0\). (We are using Theorem 5.1 of Chapter 2). Inductively, each \(f_k = 0\), \(k \leq n\), so \(f = 0\) and \(G = G_1\).
+
+Now let us return to differential equations for functions.
+\par
+% Source PDF p. 228
+\noindent\textbf{Theorem 7.4.} Suppose p is a polynomial of degree n > 0, and suppose \(f\colon[0,\infty)\to\mathbb{C}\) is a continuous function. Then there is a unique solution \(u\colon[0,\infty)\to\mathbb{C}\) to the problem
+\[
+p (D) u (t) = f (t), \qquad t > 0;\tag{13}
+\]
+\[
+D^{j} u (0 +) = 0, \quad 0 \leq j \leq n - 1.\tag{14}
+\]
+
+This solution \(u\) is given by
+\[
+u (t) = \int_{0}^{t} G (t - s) f (s) d s,\tag{15}
+\]
+where \(G\) is the Green's function for the operator \(p(D)\).
+
+\noindent\textit{Proof.} We use properties (7)-(11) of \(G\). Let \(u\) be given by (15) for \(t \geq 0\). Then successive differentiations yield
+\[
+\begin{array}{r l}
+D u (t) & = G (0 +) f (t) + \int_{0}^{t} D G (t - s) f (s) d s \\
+& = \int_{0}^{t} D G (t - s) f (s) d s, \ldots ,
+\end{array}\tag{16}
+\]
+\[
+D^{k} u (t) = \int_{0}^{t} D^{k} G (t - s) f (s) d s, \quad k \leq n - 1,\tag{17}
+\]
+\[
+D^{n} u (t) = a_{n}^{- 1} f (t) + \int_{0}^{t} D^{n} G (t - s) f (s) d s.\tag{18}
+\]
+
+Thus
+\[
+\begin{array}{r l}
+p (D) u (t) & = f (t) + \int_{0}^{t} p (D) G (t - s) f (s) d s \\
+& = f (t).
+\end{array}
+\]
+
+Moreover, (17) implies (14). Thus \(u\) is a solution. The uniqueness of \(u\) is proved in the same way as uniqueness of G. \ensuremath{\square}
+
+We conclude with a number of remarks.
+
+1. The problem (13)-(14) as a problem for distributions: Let us define \(f(t) = 0\) for \(t < 0\). If \(f\) does not grow too fast, i.e., if for some \(a \in \mathbb{R}\)
+\[
+e^{- a t} f (t) \quad \text{ is bounded },
+\]
+then we may define a distribution \(H \in \mathscr{L}'\) by
+\[
+H (v) = \int f (t) v (t) d t, \quad v \in \mathscr{L}.
+\]
+% Source PDF p. 229
+
+Suppose \(u\) is the solution of (13)-(14). Then it can be shown that \(u\) defines a distribution \(F\), and
+\[
+p (D) F = H.\tag{19}
+\]
+
+Thus we have returned to the case of Theorem 7.1.
+
+2. If the problem (13)-(14) is reduced to (19), then the proof of Theorem 7.1 shows that the solution may be found by determining its Laplace transform. Since there are extensive tables of Laplace transforms, this is of practical as well as theoretical interest. It should be noted that Laplace transform tables list functions which are considered to be defined only for \(t \geq 0\); then the Laplace transform of such a function \(f\) is taken to be
+\[
+L f (z) = \int_{0}^{\infty} e^{- z t} f (t) d t.
+\]
+
+In the context of this chapter, this amounts to setting \(f(t) = 0\) for \(t < 0\) and considering the distribution determined by f, exactly as in Remark 1.
+
+3. Let us consider an example of the situation described in Remark 2. A table of Laplace transforms may read, in part,
+\[
+\begin{array}{c c}
+f & L f \\
+ \hline \sin t & (z^{2} + 1)^{- 1} \\
+ \sinh t & (z^{2} - 1)^{- 1}
+\end{array}
+\]
+(As noted in Remark 2, the function \(\sin t\) in the table is considered only for \(t \geq 0\), or is extended to vanish for \(t < 0\).)
+
+Now suppose we wish to solve:
+\[
+u^{\prime \prime} (t) - u (t) - \sin t = 0, \qquad t > 0;\tag{20}
+\]
+\[
+u (0) = u^{\prime} (0) = 0.\tag{21}
+\]
+
+Let \(p(z) = z^2 - 1\). Our problem is
+\[
+\begin{array}{c}
+p (D) u = \sin t, \qquad t > 0; \\
+u (0) = D u (0) = 0.
+\end{array}
+\]
+
+The solution \(u\) is the function whose Laplace transform is
+\[
+p (z)^{- 1} L (\sin t) (z) = (z^{2} - 1)^{- 1} (z^{2} + 1)^{- 1}.
+\]
+
+But
+\[
+(z^{2} - 1)^{- 1} (z^{2} + 1)^{- 1} = \frac {1}{2} (z^{2} - 1)^{- 1} - \frac {1}{2} (z^{2} + 1)^{- 1}.
+\]
+
+Therefore the solution to (20)-(21) is
+\[
+u (t) = \frac {1}{2} \sinh t - \frac {1}{2} \sin t, \quad t \geq 0.
+\]
+% Source PDF p. 230
+4. In cases where the above method fails, either because the given function \(f\) grows too fast to have a Laplace transform or because the function \(Lu\) cannot be located in a table, one may wish to compute the Green's function \(G\) and use (15). The Green's function may be computed explicitly if the roots of the polynomial \(p\) are known (of course (5)" gives us \(G\) in principle). In fact, suppose the roots are \(z_1, z_2, \ldots, z_r\) with multiplicities \(m_1, m_2, \ldots, m_r\). We know that \(G\) for \(t > 0\), is a linear combination of the \(n\) functions
+\[
+t^{k} \exp (z_{j} t), \quad k < m_{j}.
+\]
+
+Thus
+\[
+G (t) = \sum c_{j k} t^{k} \exp {(z_{j} t)}, \quad t > 0,
+\]
+where we must determine the constants \(c_{jk}\). The conditions (8) and (11) give \(n\) independent linear equations for these \(n\) constants. In fact,
+\[
+\begin{array}{c}
+{G (0 +) = \sum c_{j 0},} \\
+{D G (0 +) = \sum z_{j} c_{j 0} + \sum c_{j 1},}
+\end{array}
+\]
+etc.
+
+5. The more general problem
+\[
+p (D) u (t) = f (t), \quad t > 0;\tag{22}
+\]
+\[
+D^{k} u (0 +) = b_{k}, \quad 0 \leq k < n\tag{23}
+\]
+may be reduced to (13)-(14). Two ways of doing this are given in the exercises.
+
+6. The formal calculation after Theorem 7.1 led to a formula
+\[
+F (t) = \int G (t - s) H (s) d s
+\]
+which it is natural to interpret as a convolution (see Chapter 3). A brief sketch of such a development is given in the exercises.
+\par
+

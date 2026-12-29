@@ -1,0 +1,87 @@
+\subsection*{1.3.1 Euclid's and Lehmer's Algorithms}
+
+Euclid's algorithm is as follows:
+
+\par\medskip\noindent\textbf{Algorithm 1.3.1} (Euclid). Given two non-negative integers $a$ and $b$, this algorithm finds their GCD.
+
+\par\noindent\textbf{1. [Finished?]} If b = 0 then output a as the answer and terminate the algorithm.
+
+\par\noindent\textbf{2. [Euclidean step]} Set $r \leftarrow a \mod b$, $a \leftarrow b$, $b \leftarrow r$ and go to step 1.
+
+If either a or b is less than a given number N, the number of Euclidean steps in this algorithm is bounded by a constant times $\ln N$, in both the worst case and on average. More precisely we have the following theorem (see [Knu2]):
+\par
+% Source PDF p. 32
+
+\par\medskip\noindent\textbf{Theorem 1.3.2.} Assume that $a$ and $b$ are randomly distributed between 1 and $N$. Then
+
+(1) The number of Euclidean steps is at most equal to
+
+% Source PDF p. 33
+
+\[
+\fitformula{\left[ \frac {\ln (\sqrt {5} N)}{\ln ((1 + \sqrt {5}) / 2)} \right] - 2 \approx 2. 0 7 8 \ln N + 1. 6 7 2.}
+\]
+
+(2) The average number of Euclidean steps is approximately equal to
+
+\[
+\fitformula{\frac {1 2 \ln 2}{\pi^ {2}} \ln N + 0. 1 4 \approx 0. 8 4 3 \ln N + 0. 1 4.}
+\]
+
+However, Algorithm 1.3.1 is far from being the whole story. First, it is not well suited to handling large numbers (in our sense, say numbers with 50 or 100 decimal digits). This is because each Euclidean step requires a long division, which takes time $O(\ln^2 N)$. When carelessly programmed, the algorithm takes time $O(\ln^3 N)$. If, however, at each step the precision is decreased as a function of $a$ and $b$, and if one also notices that the time to compute a Euclidean step $a = bq + r$ is $O((\ln a)(\ln q + 1))$, then the total time is bounded by $O((\ln N)((\sum \ln q) + O(\ln N))$. But $\sum \ln q = \ln \prod q \leq \ln a \leq \ln N$, hence if programmed carefully, the running time is only $O(\ln^2 N)$. There is a useful variant due to Lehmer which also brings down the running time to $O(\ln^2 N)$. The idea is that the Euclidean quotient depends generally only on the first few digits of the numbers. Therefore it can usually be obtained using a single precision calculation. The following algorithm is taken directly from Knuth. Let $M = m^p$ be the base used for multi-precision numbers. Typical choices are $m = 2$, $p = 15, 16, 31$, or 32, or $m = 10$, $p = 4$ or 9.
+
+\par\medskip\noindent\textbf{Algorithm 1.3.3} (Lehmer). Let a and b be non-negative multi-precision integers, and assume that $a \geq b$. This algorithm computes $(a, b)$, using the following auxiliary variables. $\hat{a}, \hat{b}, A, B, C, D, T$ and q are single precision (i.e. less than M), and t and r are multi-precision variables.
+
+\par\noindent\textbf{1. [Initialize]} If b < M, i.e. is simple precision, compute $(a, b)$ using Algorithm 1.3.1 and terminate. Otherwise, let $\hat{a}$ (resp. $\hat{b}$) be the single precision number formed by the highest non-zero base M digit of a (resp. b). Set $A \leftarrow 1$, $B \leftarrow 0$, $C \leftarrow 0$, $D \leftarrow 1$.
+
+\par\noindent\textbf{2. [Test quotient]} If $\hat{b} + C = 0$ or $\hat{b} + D = 0$ go to step 4. Otherwise, set $q \leftarrow \lfloor (\hat{a} + A) / (\hat{b} + C) \rfloor$. If $q \neq \lfloor (\hat{a} + B) / (\hat{b} + D) \rfloor$, go to step 4. Note that one always has the conditions
+
+\[
+\fitformula{0 \leq \hat {a} + A \leq M, 0 \leq \hat {b} + C <   M,}
+\]
+
+\[
+\fitformula{0 \leq \hat {a} + B <   M, 0 \leq \hat {b} + D \leq M.}
+\]
+
+Notice that one can have a single precision overflow in this step, which must be taken into account. (This can occur only if $\hat{a} = M - 1$ and A = 1 or if $\hat{b} = M - 1$ and D = 1.)
+
+% Source PDF p. 34
+
+\par\noindent\textbf{3. [Euclidean step]} Set $T \leftarrow A - qC$, $A \leftarrow C$, $C \leftarrow T$, $T \leftarrow B - qD$, $B \leftarrow D$, $D \leftarrow T$, $T \leftarrow \hat{a} - q\hat{b}$, $\hat{a} \leftarrow \hat{b}$, $\hat{b} \leftarrow T$ and go to step 2 (all these operations are single precision operations).
+
+\par\noindent\textbf{4. [Multi-precision step]} If $B = 0$, set $t \leftarrow a \mod b$, $a \leftarrow b$, $b \leftarrow t$, using multi-precision division (this happens with a very small probability, on the order of $1.4 / M$) and go to step 1. Otherwise, set $t \leftarrow Aa$, $t \leftarrow t + Bb$, $r \leftarrow Ca$, $r \leftarrow r + Db$, $a \leftarrow t$, $b \leftarrow r$, using linear-time multi-precision operations, and go to step 1.
+
+Note that the number of steps in this algorithm will be the same as in Algorithm 1.3.1, i.e. $O(\ln N)$ if a and b are less than N, but each loop now consists only of linear time operations (except for the case B = 0 in step 4 which is so rare as not to matter in practice). Therefore, even without using variable precision, the running time is now only of order $O(\ln^{2}N)$ and not $O(\ln^{3}N)$. Of course, there is much more bookkeeping involved, so it is not clear how large N must be before a particular implementation of this algorithm becomes faster than a crude implementation of Algorithm 1.3.1. Or, even whether a careful implementation of Algorithm 1.3.1 will not compete favorably in practice. Testing needs to be done before choosing which of these algorithms to use.
+
+Another variant of Euclid's algorithm which is also useful in practice is the so-called binary algorithm. Here, no long division steps are used, except at the beginning, instead only subtraction steps and divisions by 2, which are simply integer shifts. The number of steps needed is greater, but the operations used are much faster, and so there is a net gain, which can be quite large for multi-precision numbers. Furthermore, using subtractions instead of divisions is quite reasonable in any case, since most Euclidean quotients are small. More precisely, we can state:
+\par
+% Source PDF p. 34
+
+\par\medskip\noindent\textbf{Theorem 1.3.4.} In a suitable sense, the probability $P(q)$ that a Euclidean quotient be equal to $q$ is
+
+\[
+\fitformula{P (q) = \lg ((q + 1) ^ {2} / ((q + 1) ^ {2} - 1)).}
+\]
+
+For example, $P(1) = 0.41504 \ldots$, $P(2) = 0.16992 \ldots$, $P(3) = 0.09311 \ldots$, $P(4) = 0.05890 \ldots$.
+
+For example, from this theorem, one can see that the probability of occurrence of B = 0 in step 4 of Algorithm 1.3.3 is $\lg(1 + 1/M)$, and this is negligible in practice.
+
+One version of the binary algorithm is as follows.
+
+\par\medskip\noindent\textbf{Algorithm 1.3.5} (Binary GCD). Given two non-negative integers a and b, this algorithm finds their GCD.
+
+\par\noindent\textbf{1. [Reduce size once]} If a < b exchange a and b. Now if b = 0, output a and terminate the algorithm. Otherwise, set $r \leftarrow a \mod b$, $a \leftarrow b$ and $b \leftarrow r$.
+
+% Source PDF p. 35
+
+\par\noindent\textbf{2. [Compute power of 2]} If b = 0 output a and terminate the algorithm. Otherwise, set $k \leftarrow 0$, and then while a and b are both even, set $k \leftarrow k + 1$, $a \leftarrow a/2$, $b \leftarrow b/2$.
+
+\par\noindent\textbf{3. [Remove initial powers of 2]} If a is even, repeat $a \leftarrow a/2$ until a is odd. Otherwise, if b is even, repeat $b \leftarrow b/2$ until b is odd.
+
+\par\noindent\textbf{4. [Subtract]} (Here $a$ and $b$ are both odd.) Set $t \leftarrow (a - b)/2$. If $t = 0$, output $2^k a$ and terminate the algorithm.
+
+\par\noindent\textbf{5. [Loop]} While t is even, set $t \leftarrow t/2$. Then if t > 0 set $a \leftarrow t$, else set $b \leftarrow -t$ and go to step 4.
+\par
+

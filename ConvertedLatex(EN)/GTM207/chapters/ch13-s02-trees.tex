@@ -1,0 +1,78 @@
+\section*{13.2 Trees}\addcontentsline{toc}{section}{13.2 Trees}
+% Source PDF p. 295
+
+In this section we consider a classical result of algebraic graph theory, which shows that the number of spanning trees in a graph is determined by the Laplacian.
+
+First we need some preparatory definitions. Let $X$ be a graph, and let $e$ = $uv$ be an edge of X. The graph $X \setminus e$ with vertex set $V(X)$ and edge set $E(X) \setminus e$ is said to be obtained by deleting the edge e. The graph $X$/$e$ constructed by identifying the vertices $u$ and $v$ and then deleting $e$ is said to be obtained by contracting e. Deletion and contraction are illustrated in Figure 13.1. If a vertex $x$ is adjacent to both $u$ and $v$, then there will be multiple edges between $x$ and the newly identified vertex in $X$/e. Furthermore, if $X$ itself has multiple edges, then any edges between $u$ and $v$ other than $e$ itself become loops on the newly identified vertex in $X$/e. Depending on the situation, it is sometimes possible to ignore loops, multiple edges, or both.
+
+% Source PDF p. 296
+
+\begin{center}\includegraphics[width=.64\linewidth,height=.37\textheight,keepaspectratio]{images/5f5b0a882c86a8ac4b71d909a4ca511c83ef6852767a2a0058290f6089b22ea0.jpg}\end{center}
+
+{\centering\small Figure 13.1. Graph $Y$, deletion $Y \setminus e$, and contraction $Y$/$e$\par}
+
+If $M$ is a symmetric matrix with rows and columns indexed by the set $V$ and if $S \subseteq V$, then let $M$[$S$] denote the submatrix of $M$ obtained by deleting the rows and columns indexed by elements of $S$.
+\par
+% Source PDF p. 296
+
+\noindent\textbf{Theorem 13.2.1} Let $X$ be a graph with Laplacian matrix Q. If $u$ is an arbitrary vertex of $X$, then det $Q[u]$ is equal to the number of spanning trees of $X$.
+
+\noindent\textbf{Proof.} We prove the theorem by induction on the number of edges of $X$.
+
+Let $\tau(X)$ denote the number of spanning trees of $X$. If $e$ is an edge of $X$, then every spanning tree either contains $e$ or does not contain $e$, so we can count them according to this distinction. There is a one-to-one correspondence between spanning trees of $X$ that contain $e$ and spanning trees of $X/e$, so there are $\tau(X/e)$ such trees. Any spanning tree of $X$ that does not contain $e$ is a spanning tree of $X \setminus e$, and so there are $\tau(X \setminus e)$ of these. Therefore,
+\[\fitformula{\tau (X) = \tau (X / e) + \tau (X \setminus e).}\tag{13.2}\]
+In this situation, multiple edges are retained during contraction, but we may ignore loops, because they cannot occur in a spanning tree.
+
+Now, assume that $e$ = $uv$, and let $E$ be the $n \times n$ diagonal matrix with $E_{vv}$ equal to 1, and all other entries equal to 0. Then
+\[\fitformula{Q [ u ] = Q (X \setminus e) [ u ] + E,}\]
+from which we deduce that
+\[\fitformula{\det Q [ u ] = \det Q (X \setminus e) [ u ] + \det Q (X \setminus e) [ u, v ].}\tag{13.3}\]
+Note that $Q(X \setminus e)[u, v] = Q[u, v]$.
+
+Assume that in forming $X$/$e$ we contract $u$ onto $v$, so that $V(X/e) = V(X) \setminus u$. Then $Q(X/e)[v]$ has rows and columns indexed by $V(X) \setminus \{u, v\}$ with the $xy$-entry being equal to $Q_{xy}$, and so we also have that $Q(X/e)[v] = Q[u, v]$.
+
+% Source PDF p. 297
+
+Thus we can rewrite (13.3) as
+\[\fitformula{\det Q [ u ] = \det Q (X \setminus e) [ u ] + \det Q (X / e) [ v ].}\]
+By induction, $\det Q(X\backslash e)[u] = \tau (X\backslash e)$ and $\det Q(X / e)[v] = \tau (X / e)$; hence (13.2) implies the theorem.
+
+It follows from Theorem 13.2.1 that $\operatorname{det} Q[u]$ is independent of the choice of the vertex $u$.
+\par
+% Source PDF p. 297
+
+\noindent\textbf{Corollary 13.2.2} The number of spanning trees of $K_{n}$ is $n^{n - 2}$.
+
+\noindent\textbf{Proof.} This follows directly from the fact that $Q[u] = nI_{n-1} - J$ for any vertex $u$.
+
+If $M$ is a square matrix, then denote by $M(i,j)$ the matrix obtained by deleting row i and column $j$ from M. The ij-cofactor of $M$ is the value
+\[\fitformula{(- 1) ^ {i + j} \det M (i, j).}\]
+The transposed matrix of cofactors of $M$ is called the adjugate of $M$ and denoted by adj M. The ij-entry of adj $M$ is the ji-cofactor of M. The most important property of the adjugate is that
+\[\fitformula{M \operatorname{adj} (M) = (\det M) I.}\]
+If $M$ is invertible, it implies that $M^{-1} = (\det M)^{-1} \operatorname{adj}(M)$. Theorem 13.2.1 implies that if $Q$ is the Laplacian of a graph, then the diagonal entries of $\operatorname{adj}(Q)$ are all equal. The full truth is somewhat surprising: All of the entries of $\operatorname{adj}(Q)$ are equal.
+\par
+% Source PDF p. 297
+
+\noindent\textbf{Lemma 13.2.3} Let $\tau(X)$ denote the number of spanning trees in the graph $X$ and let $Q$ be its Laplacian. Then $\operatorname{adj}(Q) = \tau(X)J$.
+
+\noindent\textbf{Proof.} Suppose that $X$ has $n$ vertices. Assume first that $X$ is not connected, so that $\tau(X)=0$. Then $Q$ has rank at most $n$-2, so any submatrix of $Q$ of order $(n-1)\times(n-1)$ is singular and $\operatorname{adj}(Q)=0$.
+
+Thus we may assume that $X$ is connected. Then $\operatorname{adj}(Q) \neq 0$, but nonetheless $Q \operatorname{adj}(Q) = 0$. Because $X$ is connected, ker $Q$ is spanned by 1, and therefore each column of $\operatorname{adj}(Q)$ must be a constant vector. Since $\operatorname{adj}(Q)$ is symmetric, it follows that it is a nonzero multiple of $J$; now the result follows at once from Theorem 13.2.1. \hfill\(\square\)
+
+To prove the next result we need some information about the characteristic polynomial of a matrix. If A and $B$ are square $n \times n$ matrices, then $\det(A+B)$ may be computed as follows. For each subset $S$ of $\{1,\ldots,n\}$, let $A_{S}$ be the matrix obtained by replacing the rows of A indexed by elements of $S$ with the corresponding rows of B. Then
+\[\fitformula{\det (A + B) = \sum_ {S} \det A _ {S}.}\]
+% Source PDF p. 298
+
+Applying this to $tI + (-A)$, we deduce that the coefficient of $t^{n-k}$ in $\det(tI - A)$ is $(-1)^{k}$ times the sum of the determinants of the principal $k \times k$ submatrices of A. (This is a classical result, due to Laplace.)
+\par
+% Source PDF p. 298
+
+\noindent\textbf{Lemma 13.2.4} Let $X$ be a graph on $n$ vertices, and let $\lambda_{1},\ldots,\lambda_{n}$ be the eigenvalues of the Laplacian of X. Then the number of spanning trees in $X$ is $\frac{1}{n}\prod_{i=2}^{n}\lambda_{i}$.
+
+\noindent\textbf{Proof.} The result clearly holds if $X$ is not connected, so we may assume without loss that $X$ is connected. Let $\phi(t)$ denote the characteristic polynomial $\det(tI - Q)$ of the Laplacian $Q$ of X. The zeros of $\phi(t)$ are the eigenvalues of Q. Since $\lambda_{1} = 0$, its constant term is zero and the coefficient of $t$ is
+\[\fitformula{(- 1) ^ {n - 1} \prod_ {i = 2} ^ {n} \lambda_ {i}.}\]
+On the other hand, by our remarks just above, the coefficient of the linear term in $\phi(t)$ is
+\[\fitformula{(- 1) ^ {n - 1} \sum_ {u \in V (X)} \det Q [ u ].}\]
+This yields the lemma immediately.
+\par
+

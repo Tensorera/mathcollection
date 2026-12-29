@@ -1,0 +1,344 @@
+\subsection*{Infinitary Proof Theory for PA}\addcontentsline{toc}{subsection}{Infinitary Proof Theory for PA}
+% Source PDF p. 272
+
+Our goal for the rest of the chapter is to sketch the proof of Theorem 15.15. Gentzen [27] was the first to recognize the importance of $\epsilon_0$. He showed that if one adds to PA an axiom asserting transfinite induction on $\epsilon_0$, then the consistency of PA is provable. $^6$ Kreisel [56] introduced the concept of proof mining arguing that a proof of $\phi$ gives us more information that just knowing $\phi$ is true. He extended Gentzen's ideas to show that if $f: \mathbb{N} \to \mathbb{N}$ is computable and Peano Arithmetic proves that $f$ is total, then $f$ is computable by “$\alpha$-recursion” for some $\alpha < \epsilon_0$. Wainer [103] refined these ideas, found the close connections with the Hardy hierarchy, and proved Theorem 15.15. Detailed modern proofs can be found in [25, 91], or [105], but I will closely follow the compelling presentation recently given by Henry Towsner [100]. $^7$
+
+To formalize and extend Gentzen's ideas, Schütte expanded the notion of proof systems to allow “infinite proofs.” As a warm up, we will introduce a proof system $Z_{\infty}$. This system will be much too powerful, and we will later need to add some restrictions.
+
+\footnotetext[7]{For Towsner's lectures, see \url{https://www.youtube.com/playlist?list=PLQ3mfuGfIEgKKVPy1mipMr3ofutgLnTU5}.}
+
+\footnotetext[6]{We will say more about Gentzen's results in the remarks at the end of the chapter.}
+
+% Source PDF p. 273
+
+We will work in a language $L^{+}$ where we add to the usual language of arithmetic $L = \{+, \cdot, <\}$ constant symbols for each natural number and function symbols f for all primitive recursive functions. Our theory $PA^{+}$ will contain all universal $L^{+}$-sentences true in N together with induction axioms
+
+\[
+\forall \overline {{y}} [ (\phi (0, \overline {{y}}) \land \forall x (\phi (x, \overline {{y}}) \rightarrow \phi (x + 1, \overline {{y}}))) \rightarrow \forall y x \phi (x, \overline {{y}}) ]
+\]
+
+for all $L^{+}$-formulas $\phi$. We will prove Theorem 15.15 by proving that if $f(x,y)$ is primitive recursive, $\mathrm{PA}^{+} \vdash \forall x \exists y f(x,y) = 0$, and $F(x) = \text{least } y f(x,y) = 0$, then F is majorized by $H_{\alpha}$ for some $\alpha < \epsilon_{0}$. If $\phi_{e}$ is a total recursive function, let f be the primitive recursive function such that $f(x,y) = 0$ if and only if program $P_{e}$ halts on input x by step y. Let $F(x) = \mu y f(x,y) = 0$. Note that $\phi_{e}(x) \leq F(x) + x$, because the most we can do is increment register $R_{1}$ at each step. Thus if F is bounded by some $H_{\alpha}$ for $\alpha < \epsilon_{0}$, then so is $\phi_{e}$.
+
+We will consider $L^{+}$-formulas built up using $\wedge, \vee, \neg, \exists$, and $\forall$, but we will restrict attention to sentences in negation normal form. Recall from Chapter 1 that a formula $\phi$ is in negation normal form if we only apply $\neg$ to atomic formulas, i.e., if $\neg\psi$ is a subformula of $\phi$, then $\psi$ is atomic.
+
+Suppose $\Gamma$ is a finite multiset of $\mathcal{L}^{+}$-sentences in negation normal form. We will write $Z_{\infty} \vdash \Gamma$ to assert there is a $Z_{\infty}$-deduction that at least one of the sentences in $\Gamma$ is true. $^{8}$ Here, saying that $\Gamma$ is a multiset means that we allow the possibility that $\Gamma$ may have repeated entries. So we think of $\{\phi, \phi, \psi\}$ as being distinct from $\{\phi, \psi\}$. When we say that $\Delta \subseteq \Gamma$, we will mean that each $\phi$ in $\Delta$ is repeated at least as many times as in $\Gamma$. If $\Gamma$ and $\Delta$ are multisets of $\mathcal{L}^{+}$-sentences, we write $Z_{\infty} \vdash \Gamma, \Delta$ for $Z_{\infty} \vdash \Gamma \cup \Delta$ and $Z_{\infty} \vdash \Gamma$, $\phi$ for $Z_{\infty} \vdash \Gamma \cup \{\phi\}$.
+
+Already, there are several ways in which $Z_{\infty}$ is different from the proof system we used in Chap. 3.
+
+\noindent\textbullet\enspace In $Z_{\infty}$ we only consider sentences, while in Chap. 3 we allowed, and exploited, the use of free variables in proofs.
+
+\noindent\textbullet\enspace We only consider sentences in negation normal form.
+
+\noindent\textbullet\enspace In Chap. 3 we allowed finite sets of premises $\Gamma \vdash \phi$, but if $\Gamma = \{\psi_1, \ldots, \psi_n\}$ we could think of this as saying that we could prove the disjunction of $\sim \psi_1, \ldots, \sim \psi_n, \phi$.
+
+As in Chap. 3, we write proof rules in the form
+
+\[
+\frac {Z _ {\infty} \vdash \Delta_ {1} Z _ {\infty} \vdash \Delta_ {2} \ldots Z _ {\infty} \vdash \Delta_ {n} \ldots}{Z _ {\infty} \vdash \Gamma}
+\]
+
+% OCR page-note fragment: $Z_{\infty}$
+
+\footnotetext[8]{We say “deduction” instead of “proof” to distinguish proofs in $Z_{\infty}$ from proofs as defined in Chap. 3.}
+
+% Source PDF p. 274
+
+to mean that if we have deductions of $\Delta_{1},\Delta_{2},\ldots,\Delta_{n}$, then we also have a deduction of $\Gamma$. Another big difference is that we allow the possibility that our derivation has infinitely many premises.
+
+\noindent\textbullet\enspace (truth) If $\phi$ is an atomic or negated atomic sentence, $\mathbb{N} \models \phi$, and $\phi \in \Gamma$, then $Z_{\infty} \vdash \Gamma$.
+
+\noindent\textbullet\enspace ($\wedge$-introduction)
+
+\[
+\frac {Z _ {\infty} \vdash \Gamma , \phi \qquad Z _ {\infty} \vdash \Gamma , \psi}{Z _ {\infty} \vdash \Gamma , \phi \wedge \psi}.
+\]
+
+\noindent\textbullet\enspace (V-introduction)
+
+\[
+\frac {Z _ {\infty} \vdash \Gamma , \phi}{Z _ {\infty} \vdash \Gamma , \phi \vee \psi} \quad \frac {Z _ {\infty} \vdash \Gamma , \psi}{Z _ {\infty} \vdash \Gamma , \phi \vee \psi}.
+\]
+
+\textbullet{} (weakening) Suppose $\Delta \subseteq \Gamma$.
+
+\[
+\frac {Z _ {\infty} \vdash \Delta}{Z _ {\infty} \vdash \Gamma}.
+\]
+
+\noindent\textbullet\enspace (contraction)
+
+\[
+\frac {Z _ {\infty} \vdash \Gamma , \phi , \phi}{Z _ {\infty} \vdash \Gamma , \phi}.
+\]
+
+\textbullet{} (cut)
+
+\[
+\frac {Z _ {\infty} \vdash \Gamma , \phi \quad Z _ {\infty} \vdash \Gamma , \sim \phi}{Z _ {\infty} \vdash \Gamma}.
+\]
+
+The cut rule replaces “proof by cases” and the “contradiction rule” from our Chap. 3 proof system.
+
+\noindent\textbullet\enspace ($\forall$-introduction)
+
+\[
+\frac {Z _ {\infty} \vdash \Gamma , \phi (0) \quad Z _ {\infty} \vdash \Gamma , \phi (1) , \quad \ldots \quad Z _ {\infty} \vdash \Gamma , \phi (n) \ldots}{Z _ {\infty} \vdash \Gamma , \forall x \phi (x)}.
+\]
+
+This is our one proof rule with infinitely many premises.
+
+\noindent\textbullet\enspace ($∃$-introduction) Suppose $t$ is a closed term, i.e., a term with no variables,
+
+\[
+\frac {Z _ {\infty} \vdash \Gamma , \phi (t)}{Z _ {\infty} \vdash \Gamma , \exists x \phi (x)}.
+\]
+
+Because of the $\forall$-introduction rule, deductions may be infinite. Rather than talking about the length of a proof, we will define a notion of the ordinal height of a deduction. If $Z_{\infty} \vdash \Gamma$ is an instance of the truth rule, then it has height 0. Otherwise, if the last step in a deduction is obtained from the rule
+
+% Source PDF p. 275
+
+\[
+\frac {Z _ {\infty} \vdash \Delta_ {1} Z _ {\infty} \vdash \Delta_ {2} \dots Z _ {\infty} \vdash \Delta_ {n} \dots}{Z _ {\infty} \vdash \Gamma}
+\]
+
+and the deduction of $Z_{\infty} \vdash \Delta_{i}$ has height $\alpha_{i}$, then the deduction of $Z_{\infty} \vdash \Gamma$ has height $\sup(\alpha_{i} + 1)$. For example, if we have a height $d_{1}$ derivation of $Z_{\infty} \vdash \Gamma$, $\phi$ and a height $d_{2}$ derivation of $Z_{\infty} \vdash \Gamma$, $\psi$, then we have a height $\max(d_{1}, d_{2}) + 1$ derivation of $Z_{\infty} \vdash \Gamma$, $\phi \wedge \psi$. The most interesting case is when we use $\forall$-introduction. We could, for example, have derivations of $Z_{\infty} \vdash \Gamma$, $\phi(i)$ of height i. In this case $\forall$-introduction can be used to prove a derivation of height $\omega$.
+
+It is useful to think of a derivation of $Z_{\infty} \vdash \Gamma$ as tree where the root is $Z_{\infty} \vdash \Gamma$, and if the last step of the derivation is
+
+\[
+\frac {Z _ {\infty} \vdash \Delta_ {1} Z _ {\infty} \vdash \Delta_ {2} \ldots Z _ {\infty} \vdash \Delta_ {n} \ldots}{Z _ {\infty} \vdash \Gamma},
+\]
+
+then the successor of $Z_{\infty} \vdash \Gamma$ is the $Z_{\infty} \vdash \Delta_{i}$. Each node in the tree may have 0, 1, 2, or a countably infinite number of successors. Since the depth of the successor is less than the depth of a node, there are no infinite branches through the tree, so the tree is well founded.
+\par
+% Source PDF p. 275
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 15.23} Show that if $Z_{\infty} \vdash \phi$, then $\mathbb{N} \models \phi$, i.e., $Z_{\infty}$ is sound. [Hint: Show this by induction on deductions.]
+
+\end{exercise}
+
+We look at some important sample deductions.
+\par
+% Source PDF p. 275
+
+\noindent\textbf{Example 15.24} Suppose $\phi$ is atomic. Then $Z_{\infty} \vdash \phi, \neg \phi$.
+
+One of $\phi$ or $\neg\phi$ is true. In either case, $Z_{\infty} \vdash \phi, \sim \phi$ by the truth rule is a height 0 deduction of $\phi, \sim \phi$.
+\par
+% Source PDF p. 275
+
+\noindent\textbf{Lemma 15.25} For every $\mathcal{L}^+$-sentence $\phi$ in negation normal form, there is a deduction $Z_{\infty} \vdash \phi, \sim \phi$.
+
+\noindent\textit{Proof} We will prove this by induction on the complexity of $\phi$. If $\phi$ is atomic, then, by the example above, $Z_{\infty} \vdash \phi, \sim \phi$. If $\phi$ is $\neg \psi$, where $\psi$ is atomic, then $\sim \phi$ is $\psi$ and, again by the example above, $Z_{\infty} \vdash \phi, \sim \phi$.
+
+We next deal with the case where $\phi$ is $\psi \wedge \theta$. In which case $\sim \phi$ is $\sim \psi \vee \sim \theta$.
+
+Suppose that $Z_{\infty} \vdash \psi, \sim \psi$ and $Z_{\infty} \vdash \theta, \sim \theta$. We can construct the following deduction:
+
+% Source PDF p. 276
+
+\[
+\begin{array}{c c} \vdots & \vdots \\ \frac {\psi , \sim \psi}{\psi , \sim \psi \vee \sim \theta} & \frac {\theta , \sim \theta}{\theta , \sim \psi \vee \sim \theta}. \\ \hline \psi \wedge \theta , \sim \psi \vee \sim \theta \end{array}
+\]
+
+The first steps follows from $\vee$-introduction, and the last step follows from $\wedge$-introduction.
+
+Next suppose that $\phi$ is $\psi \vee \theta$. In this case $\sim \phi$ is $\sim \psi \vee \sim \theta$. In this case we have the following deduction:
+
+\[
+\begin{array}{c c} \vdots & \vdots \\ \psi , \sim \psi & \theta , \sim \theta \\ \hline \psi \lor \theta , \sim \psi & \psi \lor \theta , \sim \theta \\ \hline & \psi \lor \theta , \sim \psi \land \sim \theta \end{array} .
+\]
+
+where, again, we use $\vee$-introduction followed by $\wedge$-introduction.
+
+Next suppose that $\phi$ is $\exists x \psi(x)$ and that for all n we have a deduction $Z_{\infty} \vdash \psi(n), \sim \psi(n)$. Note that $\sim \exists x \psi(x)$ is $\forall x \sim \psi(x)$. We first use $\exists$-introduction and then use $\forall$-introduction.
+
+\[
+\begin{array}{c c c} \vdots & & \vdots \\ \psi (0), \sim \psi (0) & \ldots & \psi (n), \sim \psi (n) \ldots \\ \hline \exists x   \psi (x), \sim \psi (0) & \ldots & \exists x   \psi (x), \sim \psi (n) \ldots \\ \hline & \exists x   \psi (x), \forall x \sim \psi (x) \end{array} .
+\]
+
+Similarly, if $\phi$ is $\forall x \phi(x)$,
+
+\[
+\begin{array}{c c c} \vdots & & \vdots \\ \psi (0), \sim \psi (0) & \ldots & \psi (n), \sim \psi (n)   \ldots \\ \hline \psi (0), \exists x   \sim \psi (x) & \ldots & \overline {{\psi (n) , \exists x \sim \psi (x)}}   \ldots \\ \hline & \forall x    \psi (x), \exists x \sim \psi (x) \end{array} .
+\]
+
+We will later want some bounds on the height of these proofs.
+\par
+% Source PDF p. 276
+
+\noindent\textbf{Definition 15.26} We define the rank of a formula $\phi$ in negation normal form to be $\mathrm{rk}(\phi)$ which we inductively define by:
+
+If $\phi$ is atomic or the negation of an atomic formula, $\mathrm{rk}(\phi) = 0$.
+
+If $\phi$ is $\psi \wedge \theta$ or $\psi \vee \theta$, then $\mathrm{rk}(\phi) = \max (\mathrm{rk}(\psi), \mathrm{rk}(\theta)) + 1$.
+
+If $\phi$ is $\exists x\psi$ or $\forall x\psi$, then $\mathrm{rk}(\phi) = \mathrm{rk}(\psi) + 1$.
+\par
+% Source PDF p. 277
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 15.27} Prove by induction on formulas that for any sentence $\phi$ in negation normal form, there is a deduction $Z_{\infty} \vdash \psi, \sim \psi$ of height at most $2\mathrm{rk}(\phi)$.
+
+\end{exercise}
+
+We will also show that the axioms of $PA^{+}$ are deducible in $Z_{\infty}$. For example, we have added a function symbol for $(x,y)\mapsto x^{y}$ and will have the axiom
+
+\[
+\forall x \forall y x ^ {y + 1} = x \cdot x ^ {y}.
+\]
+
+We will show this is derivable in $Z_{\infty}$.
+\par
+% Source PDF p. 277
+
+\noindent\textbf{Lemma 15.28} Suppose $\phi(x,y)$ is an atomic formula and $\mathbb{N} \models \forall x \forall y \, \phi(x,y)$. Then $Z_{\infty} \vdash \forall x \forall y \, \phi(x,y)$ with a derivation of height 2.
+
+\noindent\textit{Proof} By the truth rule, we can deduce $\phi(i,j)$ for all i and j with a derivation of height 0.
+
+For each i, we have the deduction
+
+\[
+\frac {\phi (i , 0) \quad \phi (i , 1) \ldots \phi (i , n) \ldots}{\forall y \phi (i , y)}
+\]
+
+by $\forall$-introduction. This is a height 1 derivation.
+
+But then we make a second application of $\forall$-introduction
+
+\[
+\frac {\forall y \phi (0 , y) \quad \forall y \phi (1 , y) \ldots \forall y \phi (n , y) \ldots}{\forall x \forall y \phi (x , y) .}
+\]
+
+Thus there is a height 2 derivation $Z_{\infty} \vdash \forall x \forall y \phi(x, y)$.
+
+Next we consider an instance of induction.
+
+\[
+[ \phi (0) \land \forall x (\phi (x) \to \phi (x + 1)) ] \to \forall x \phi (x).
+\]
+\par
+% Source PDF p. 277
+
+\noindent\textbf{Lemma 15.29} For all $\phi(x)$,
+
+\[
+Z _ {\infty} \vdash \sim \phi (0), \exists x (\phi (x) \land \sim \phi (x + 1)), \forall x \phi (x).
+\]
+
+\noindent\textit{Proof} We will show, by induction, that
+
+\[
+Z _ {\infty} \vdash \sim \phi (0), \exists x (\phi (x) \land \sim \phi (x + 1)), \phi (n).
+\]
+
+For all n, then we will use the $\forall$-introduction rule to conclude
+
+\[
+Z _ {\infty} \vdash \sim \phi (0), \exists x (\phi (x) \land \sim \phi (x + 1)), \forall x \phi (x).
+\]
+
+% Source PDF p. 278
+
+By Lemma 15.25, $Z_{\infty} \vdash \sim \phi(0), \phi(0)$. Then, by weakening, we can conclude $Z_{\infty} \vdash \sim \phi(0), \exists x (\phi(x) \land \sim \phi(x + 1)), \phi(0)$.
+
+Suppose we have a deduction of $Z_{\infty} \vdash \sim \phi(0), \exists x(\phi(x) \land \sim \phi(x + 1)), \phi(k)$. By weakening we have
+
+\[
+\sim \phi (0), \exists x (\phi (x) \land \sim \phi (x + 1)), \phi (k), \phi (k + 1).\tag{15.1}
+\]
+
+By Lemma 15.25, there is a deduction $Z_{\infty} \vdash \phi(k+1), \sim (k+1)$, and by weakening we have (15.2)
+
+\[
+\sim \phi (0), \exists x (\phi (x) \land \sim \phi (x + 1)), \phi (k + 1), \sim \phi (k + 1).\tag{15.2}
+\]
+
+Applying $∧$-introduction to (15.2) and (15.2), we get
+
+\[
+\sim \phi (0), \exists x (\phi (x) \land \sim \phi (x + 1)), \phi (k) \land \sim \phi (k + 1), \phi (k + 1).
+\]
+
+Applying $\exists$-introduction, we obtain
+
+\[
+\sim \phi (0), \exists x (\phi (x) \land \sim \phi (x + 1)), \exists x (\phi (x) \land \sim \phi (x + 1)), \phi (k + 1).\tag{15.3}
+\]
+
+Finally, applying contraction, we have
+
+\[
+\sim \phi (0), \exists x (\phi (x) \land \sim \phi (x + 1)), \phi (k + 1)),
+\]
+
+as desired.
+
+Once we have $\sim \phi(0), \exists x(\phi(x) \land \sim \phi(x + 1), \phi(n)$ for all $n$ and can use $\forall$-introduction to conclude
+
+\[
+\sim \phi (0), \exists x (\phi (x) \land \sim \phi (x + 1), \forall x \phi (x).
+\]
+
+We might want to combine the conclusion into a single sentence and show that
+
+\[
+Z _ {\infty} \vdash \sim \phi (0) \vee \exists x (\phi (x) \wedge \sim \phi (x + 1)) \vee \forall x \phi (x),
+\]
+
+which follows from the next lemma.
+\par
+% Source PDF p. 278
+
+\noindent\textbf{Lemma 15.30} If $Z_{\infty} \vdash \phi, \psi, \theta$, then $Z_{\infty} \vdash \phi \vee \psi \vee \theta$.
+
+\noindent\textit{Proof} We make repeated applications of $\vee$-introduction and contraction.
+
+% Source PDF p. 279
+
+\[
+\begin{array}{c} \vdots \\ \phi , \psi , \theta \\ \hline \phi , \phi \lor \psi , \theta \\ \hline \phi \lor \psi , \phi \lor \psi , \theta \\ \hline \phi \lor \psi , \theta \\ \hline \phi \lor \psi \lor \theta , \theta \\ \hline \phi \lor \psi \lor \theta , \phi \lor \psi \lor \theta \\ \hline \phi \lor \psi \lor \theta \end{array}
+\]
+
+Finally, induction axioms allow parameters. Thus, for every formula $\phi(x, \overline{y})$, we need to prove
+
+\[
+\forall \overline {{y}} \big [ [ \phi (0, \overline {{y}}) \land \forall x (\phi (x) \to \phi (x + 1)) ] \to \forall x \phi (x, \overline {{y}}) \big ].
+\]
+
+Let $\psi (\overline{y})$ be the formula
+
+\[
+[ \phi (0, \overline {{y}}) \wedge \forall x (\phi (x, \overline {{y}}) \rightarrow \phi (x + 1, \overline {{y}})) ] \rightarrow \forall x \phi (x, \overline {{y}}).\tag{*}
+\]
+
+Then $Z_{\infty} \vdash \psi(\overline{m})$ for all $\overline{m}$. Using the $\forall$-introduction rule multiple times, as in Lemma 15.28, we can prove (*).
+
+We will return to this proof below and look carefully at the height of the proof.
+
+The example proofs we have done so far will be useful to us below when we restrict the proof system, but in fact the following result tells us everything that is true is deducible in $Z_{\infty}$.
+\par
+% Source PDF p. 279
+
+\noindent\textbf{Proposition 15.31} If Nmodels $φ$, then Z$∞$$⊢$$φ$.
+
+\noindent\textit{Proof} We prove this by induction on the rank of $\phi$. If $\phi$ is atomic or a negated atomic, then this follows from the truth rule.
+
+Suppose $N \models \phi \lor \psi$. Then $N \models \phi$ or $N \models \psi$. Without loss of generality, assume $N \models \phi$. By induction, $Z_{\infty} \vdash \phi$. By $\vee$-introduction, $Z_{\infty} \vdash \phi \lor \psi$.
+
+Suppose $\mathbb{N} \models \phi \land \psi$. Then $\mathbb{N} \models \phi$ and $\mathbb{N} \models \psi$. By induction, $Z_{\infty} \vdash \phi$ and $Z_{\infty} \vdash \psi$, and by the $\wedge$-introduction rule, $Z_{\infty} \vdash \phi \land \psi$.
+
+Suppose $\mathbb{N} \models \exists x \phi(x)$. Then $\mathbb{N} \models \phi(m)$ for some $m$. By induction, $Z_{\infty} \vdash \phi(m)$, and by the $\exists$-introduction rule, $Z_{\infty} \vdash \exists x \phi(x)$.
+
+Finally, suppose $\mathbb{N} \models \forall x \phi(x)$. Then $\mathbb{N} \models \phi(m)$ for all $m \in \mathbb{N}$. By induction, $Z_{\infty} \vdash \phi(m)$ for all $m$, and by the $\forall$-introduction rule, $Z_{\infty} \vdash \forall x \phi(x)$. $^{9}$
+
+\footnotetext[9]{Seeing this simple argument, the reader may wonder why we did all of the deductions above, but they will be very useful once we begin analyzing restricted deductions.}
+
+% Source PDF p. 280
+
+Since $Z_{\infty}$ captures all truths about the natural numbers, it is not going to be helpful for us in proving independence results. Our next goal will be restricting the $Z_{\infty}$ inductions we allow. The resulting system will still be strong enough to prove all the theorems of PA but will not be able to prove everything.
+\par
+

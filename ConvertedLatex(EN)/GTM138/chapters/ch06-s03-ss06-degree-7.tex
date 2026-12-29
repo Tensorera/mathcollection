@@ -1,0 +1,48 @@
+\subsection*{6.3.6 Degree 7}
+
+In degree 7, there are seven transitive subgroups of $S_{7}$ which are $C_7$, $D_7$, $M_{21}$, $M_{42}$, $\mathrm{PSL}_2(\mathbb{F}_7) \simeq \mathrm{PSL}_3(\mathbb{F}_2)$, $A_7$ and $S_{7}$.
+
+Some inclusions are
+
+\[
+\fitformula{C _ {7} \subset D _ {7} \subset M _ {4 2}, \quad C _ {7} \subset M _ {2 1} \subset \mathrm{PSL} _ {2} (\mathbb {F} _ {7}) \subset A _ {7} \quad \text { and } \quad M _ {2 1} \subset M _ {4 2}.}
+\]
+
+In this case there exists a remarkably simple algorithm.
+
+\par\medskip\noindent\textbf{Algorithm 6.3.11} (Galois Group for Degree 7). Given an irreducible monic polynomial $T \in \mathbb{Z}[X]$ of degree 7, this algorithm computes its Galois group.
+
+% Source PDF p. 346
+
+\par\noindent\textbf{1. [Compute resolvent]} Using Algorithm 3.6.6, compute the roots $\theta_{i}$ of $T$ in $\mathbb{C}$. Let
+
+\[
+\fitformula{R \leftarrow \prod_ {1 \leq i <   j <   k \leq 7} (X - (\theta_ {i} + \theta_ {j} + \theta_ {k}))}
+\]
+
+which is a polynomial of degree 35, and round the coefficients of R to the nearest integer.
+
+\par\noindent\textbf{2. [Squarefree?]} Compute $V \leftarrow (R, R')$ using the Euclidean algorithm. If V is non-constant, replace T by the polynomial obtained by applying a Tschirnhausen transformation using Algorithm 6.3.4 and go to step 1.
+
+\par\noindent\textbf{3. [Factor resolvent and conclude]} Factor R using Algorithm 3.5.7. If R is irreducible, then output $(A_{7}, +)$ or $(S_{7}, -)$ depending on whether $\text{disc}(T)$ is a square or not. Otherwise, let L be the list of the degrees of the irreducible factors sorted in increasing order. Output $(\text{PSL}_{2}(\mathbb{F}_{7}), +), (M_{42}, -), (M_{21}, +), (D_{7}, -)$ or $(C_{7}, +)$ depending on whether $L = (7, 28), L = (14, 21), L = (7, 7, 21), L = (7, 7, 7, 14)$ or $L = (7, 7, 7, 7, 7)$ respectively. Then terminate the algorithm.
+
+Note that this algorithm does not exactly correspond to the framework based on Theorem 6.3.3 but it has the advantage of being very simple, and computationally not too inefficient. It does involves factoring a polynomial of degree 35 over Z however, and this can be quite slow. (To give some idea of the speed: on a modern workstation the algorithms take a few seconds for degrees less than or equal to 6, while for degree 7, a few minutes may be required using this algorithm.)
+
+Several methods can be used to improve this basic algorithm in practice. First of all, one expects that the overwhelming majority of polynomials will have $S_{7}$ as their Galois group, and hence that our resolvent will be irreducible. We can test for irreducibility, without actually factoring the polynomial, by testing this modulo p for small primes p. If it is already irreducible modulo p for some p, then there is no need to go any further. Of course, this is done automatically if we use Algorithm 3.5.7, but that algorithm will start by doing the distinct degree factorization 3.4.3, when it is simpler here to use Proposition 3.4.4.
+
+Even if one expects that the resolvent will factor, we can use the divisibility by 7 of the degrees of its irreducible factors in almost every stage of the factoring Algorithm 3.5.7.
+
+Another idea is to use the resolvent method as explained at the beginning of this chapter. Instead of factoring polynomials having large degrees, we simply find the list of all cosets $\sigma$ of G modulo H such that
+
+\[
+\fitformula{F \left(\theta_ {\sigma (1)}, \theta_ {\sigma (2)}, \ldots , \theta_ {\sigma (n)}\right) \in \mathbb {Z}.}
+\]
+
+If there is more than one coset, this means that the resolvent is not squarefree, hence we must apply a Tschirnhausen transformation. If there is exactly one, then the Galois group is isomorphic to a subgroup of H, and the coset gives the permutation of the roots which must be applied to go further down the tree of subgroups. If there are none, the Galois group is not isomorphic to a subgroup of H. Of course, all this applies to any degree, not only to degree 7.
+
+% Source PDF p. 347
+
+As the reader can see, I do not give explicitly the resolvents and cosets for degree 7. The resolvents themselves are as simple as the ones that we have given in lower degrees. On the other hand, the list of cosets is long. For example for the pair $(S_{7}, M_{42})$ we need 120 elements. This is cumbersome to write down. It should be noted however that the resulting algorithm is much more efficient than the preceding one (again at most a few seconds on a modern workstation). These cosets and resolvents in degree 7, 8, 9 and 10 may be obtained in electronic form upon request from M. Olivier (same address as the author).
+\par
+% Source PDF p. 347
+

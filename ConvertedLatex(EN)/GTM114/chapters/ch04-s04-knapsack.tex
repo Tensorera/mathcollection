@@ -1,0 +1,80 @@
+\section*{4 Knapsack}\addcontentsline{toc}{section}{4 Knapsack}
+% Source PDF p. 121
+
+In this section we describe another type of public key cryptosystem, which is based on the so-called “knapsack problem.” Suppose you have a large knapsack which you are packing in preparation for a long hike in the wilderness. You have a large number of items (say, k items) of volume $v_{i}, i = 0, \ldots, k-1$, to fit into the knapsack, which holds a total volume V. Suppose that you are an experienced knapsack packer, and can always fit items in with no wasted space. You want to take the biggest load possible, so you want to find some subset of the k items that exactly fills the knapsack. In other words, you want to find some subset $I \subset \{1, \ldots, k\}$ such that $\sum_{i \in I} v_{i} = V$, if such a subset exists. This is the general knapsack problem. We shall further assume that V and all of the $v_{i}$ are positive integers. An equivalent way to state the problem is then as follows:
+
+% Source PDF p. 122
+
+\textit{The knapsack problem.} Given a set $\{v_{i}\}$ of k positive integers and an integer V, find a k-bit integer $n = (\epsilon_{k-1}\epsilon_{k-2}\cdots\epsilon_{1}\epsilon_{0})_{2}$ (where the $\epsilon_{i} \in \{0,1\}$ are the binary digits of n) such $\sum_{i=0}^{k-1}\epsilon_{i}v_{i} = V$, if such an n exists.
+
+Note that there may be no solution n or many solutions, or there might be a unique solution, depending on the k-tuple $\{v_{i}\}$ and the integer V.
+
+A special case of the knapsack problem is the superincreasing knapsack problem. This is the case when the $v_{i}$, arranged in increasing order, have the property that each one is greater than the sum of all of the earlier $v_{i}$.
+\par
+% Source PDF p. 122
+
+\textit{Example 1.} The 5-tuple $(2,3,7,15,31)$ is a superincreasing sequence.
+
+It is known that the general knapsack problem is in a very difficult class of problems, called “NP-complete” problems. This means that it is equivalent in difficulty to the notorious “traveling salesman problem.” In particular, if the central conjecture in complexity theory is true, as most everyone believes it is, then there does not exist an algorithm which solves an arbitrary knapsack problem in time polynomial in k and $\log B$, where B is a bound on the size of V and the $v_{i}$.
+
+However, the superincreasing knapsack problem is much, much easier to solve. Namely, we look down the $v_{i}$, starting with the largest, until we get to the first one that is $\leq V$. We include the corresponding i in our subset I (i.e., we take $\epsilon_{i}=1$), replace V by $V-v_{i}$, and then continue down the list of $v_{i}$ until we find one that is less than or equal to this difference. Continuing in this way, we eventually either obtain a subset of $\{v_{i}\}$ which sums to V, or else we exhaust all of $\{v_{i}\}$ without getting $V-\sum_{i\in I}v_{i}$ equal to 0, in which case there is no solution. We now write the algorithm in a more formal way that could be easily converted to a computer program.
+
+The following polynomial time algorithm solves the knapsack problem for a given superincreasing k-tuple $\{v_{i}\}$ and integer V:
+
+1. Set $W$ equal to $V$, and set $j = k$.
+
+2. Starting with $\epsilon_{j-1}$ and decreasing the index of $\epsilon$, choose all of the $\epsilon_i$ equal to 0 until you get to the first $i$ — call it $i_0$ — such that $v_{i_0} \leq W$. Set $\epsilon_{i_0} = 1$.
+
+3. Replace $W$ by $W - v_{i_0}$, set $j = i_0$, and, if $W > 0$, go back to step 2.
+
+4. If $W = 0$, you're done. If $W > 0$, and all of the remaining $v_i$ are $> W$, then you know there is no solution $n = (\epsilon_{k-1} \cdots \epsilon_0)_2$ to the problem. Notice that the solution (if there is one) is unique.
+\par
+% Source PDF p. 123
+
+\textit{Example 2.} Let the $v_{i}$ be as in Example 1, and take $V = 24$. Then, working from right to left in our 5-tuple $\{2, 3, 7, 15, 31\}$, we see that $\epsilon_{4} = 0$, $\epsilon_{3} = 1$ (at which point we replace 24 by $24 - 15 = 9$), $\epsilon_{2} = 1$ (at which point we replace 9 by $9 - 7 = 2$), $\epsilon_{1} = 0$, $\epsilon_{0} = 1$. Thus, $n = (01101)_{2} = 13$.
+
+We now describe how to construct the knapsack cryptosystem (also called the Merkle–Hellman system). We first suppose that our plaintext message units have k-bit integers P as their numerical equivalents. For example, if we're working with single letters in the 26-letter alphabet, then every letter corresponds to one of the 5-bit integers from $0 = (00000)_{2}$ to $25 = (11001)_{2}$ in the usual way.
+
+Next, each user chooses a superincreasing $k$-tuple $\{v_0, \ldots, v_{k-1}\}$, an integer $m$ which is greater than $\sum_{i=0}^{k-1} v_i$, and an integer $a$ prime to $m$, $0 < a < m$. This is done by some random process. For example, we could choose an arbitrary sequence of $k+1$ positive integers $z_i$, $i = 0, 1, \ldots, k$, less than some convenient bound; set $v_0 = z_0$, $v_i = z_i + v_{i-1} + v_{i-2} + \cdots + v_0$ for $i = 1, \ldots, k-1$; and set $m$ equal to $z_k + \sum_{i=0}^{k-1} v_i$. Then one can choose a random positive $a_0 < m$ and take $a$ to be the first integer $\geq a_0$ that is prime to $m$. After that, one computes $b = a^{-1} \mod m$ (i.e., $b$ is the least positive integer such that $ab \equiv 1 \mod m$), and also computes the $k$-tuple $\{w_i\}$ defined by $w_i = av_i \mod m$ (i.e., $w_i$ is the least positive residue of $av_i$ modulo $m$). The user keeps the numbers $v_i$, $m$, $a$, and $b$ all secret, but publishes the $k$-tuple of $w_i$. That is, the enciphering key is $K_E = \{w_0, \ldots, w_{k-1}\}$. The deciphering key is $K_D = (b, m)$ (which, along with the enciphering key, enables one to determine $\{v_0, \ldots, v_{k-1}\}$).
+
+Someone who wants to send a plaintext $k$-bit message $P = (\epsilon_{k-1}\epsilon_{k-2} \cdots \epsilon_1\epsilon_0)_2$ to a user with enciphering key $\{w_i\}$ computes $C = f(P) = \sum_{i=0}^{k-1} \epsilon_i w_i$, and transmits that integer.
+
+To read the message, the user first finds the least positive residue V of bC modulo m. Since $bC \equiv \sum \epsilon_{i}bw_{i} \equiv \sum \epsilon_{i}v_{i} \mod m$ (because $bw_{i} \equiv bav_{i} \equiv v_{i} \mod m$), it follows that $V = \sum \epsilon_{i}v_{i}$. (Here we are using the fact that both V < m and $\sum \epsilon_{i}v_{i} \leq \sum v_{i} < m$ to convert the congruence modulo m to equality.) It is then possible to use the above algorithm for superincreasing knapsack problems to find the unique solution $(\epsilon_{k-1} \cdots \epsilon_{0})_{2} = P$ of the problem of finding a subset of the $\{v_{i}\}$ which sums exactly to V. In this way we recover the message P.
+
+Note that an eavesdropper who knows only $\{w_{i}\}$ is faced with the knapsack problem $C = \sum \epsilon_{i} w_{i}$, which is not a superincreasing problem, because the superincreasing property of the k-tuple of $v_{i}$ is destroyed when $v_{i}$ is replaced by the least positive residue of $av_{i}$ modulo m. Thus, the above algorithm cannot be used, and, at first glance, the unauthorized person seems to be faced with a much more difficult problem. We shall return to this point later.
+\par
+% Source PDF p. 123
+
+\textit{Example 3.} Suppose that our plaintext message units are single letters with 5-bit numerical equivalents from $(00000)_{2}$ to $(11001)_{2}$, as above. Suppose that our secret deciphering key is the superincreasing 5-tuple in Example 1. Let us choose $m = 61$, $a = 17$; then $b = 18$ and the enciphering key is (34, 51, 58, 11, 39). To send the message 'WHY' our correspondent would compute 'W' = (10110) $_2$ \ensuremath{\mapsto} 51 + 58 + 39 = 148, 'H' = (00111) $_2$ \ensuremath{\mapsto} 34 + 51 + 58 = 143, 'Y' = (11000) $_2$ \ensuremath{\mapsto} 11 + 39 = 50. To read the message 148, 143, 50, we first multiply by 18 modulo 61, obtaining 41, 12, 46. Proceeding as in Example 2 with $V = 41$, $V = 12$, and $V = 46$, we recover the plaintext (10110) $_2$, (00111) $_2$, (11000) $_2$.
+
+% Source PDF p. 124
+
+Of course, as usual there is no security using single-letter message units with such a small value of k = 5; Example 3 is meant only to illustrate the mechanics of the system.
+
+For a while, many people were optimistic about the possibilities for knapsack cryptosystems. Since the problem of breaking the system is in a very difficult class of problems (NP-complete problems), they reasoned, the system should be secure.
+
+However, there was a fallacy in that reasoning. The type of knapsack problem $C = \sum \epsilon_{i} w_{i}$ that must be solved, while not a superincreasing knapsack problem, is nevertheless of a very special type, namely, it is obtained from a superincreasing problem by a simple transformation, i.e., multiplying everything by a and reducing modulo m. In 1982, Shamir found an algorithm to solve this type of knapsack problem that is polynomial in k. Thus, the original Merkle–Hellman cryptosystem cannot be regarded as a secure public key cryptosystem.
+
+One way around Shamir's algorithm is to make the knapsack system a little more complicated by using a sequence of transformations of the form $x \mapsto ax \mod m$ for different a and m. For example, we might simply use two transformations corresponding to $(a_{1}, m_{1})$ and $(a_{2}, m_{2})$. That is, we first replace our superincreasing sequence $\{v_{i}\}$ by $\{w_{i}\}$, where $w_{i}$ is the least positive residue of $a_{1}v_{i} \mod m_{1}$, and then obtain a third sequence $\{u_{i}\}$ by taking the least positive residue $u_{i} = a_{2}w_{i} \mod m_{2}$. Here we choose random $m_{1}$, $m_{2}$, $a_{1}$ and $a_{2}$ subject to the conditions $m_{1} > \sum v_{i}$, $m_{2} > km_{1}$, and $g.c.d.(a_{1}, m_{1}) = g.c.d.(a_{2}, m_{2}) = 1$. The public key is then the k-tuple of $u_{i}$, and the enciphering function is $C = f(P) = \sum_{i=0}^{k-1} \epsilon_{i}u_{i}$, where $P = (\epsilon_{k-1} \cdots \epsilon_{1})_{2}$. To decipher the ciphertext using the key $K_{D} = (b_{1}, m_{1}, b_{2}, m_{2})$ (where $b_{1} = a_{1}^{-1} \mod m_{1}$ and $b_{2} = a_{2}^{-1} \mod m_{2}$), we first compute the least positive residue of $b_{2}C$ modulo $m_{2}$, and then take the result, multiply it by $b_{1}$, and reduce modulo $m_{1}$. Since $b_{2}C \equiv \sum \epsilon_{i}w_{i} \mod m_{2}$, and since $m_{2} > km_{1} > \sum w_{i}$, it follows that the result of reducing $b_{2}C \mod m_{2}$ is equal to $\sum \epsilon_{i}w_{i}$. Then when we take $b_{1} \sum \epsilon_{i}w_{i} \mod m_{1}$ we obtain $\sum \epsilon_{i}v_{i}$, from which we can determine the $\epsilon_{i}$ using the above algorithm for a superincreasing knapsack problem.
+
+At the present time, although there is no polynomial time algorithm which has been proved to give a solution of the iterated knapsack problem (i.e., the public key cryptosystem described in the last paragraph), Shamir's algorithm has been generalized by Brickell and others, who show that iterated knapsack cryptosystems are vulnerable to efficient cryptanalysis. In any case, after Shamir's breakthrough, most experts lost confidence in the security of a public key cryptosystem of this type.
+
+% Source PDF p. 125
+
+\textit{An as yet unbroken knapsack.} We now describe a method of message transmission based on a knapsack-type one-way function that uses polynomials over a finite field. The cryptosystem is due to Chor and Rivest; we shall describe a slightly simplified (and less efficient) version of their construction.
+
+Again suppose that Alice wants to be able to receive messages that are k-tuples of bits $\epsilon_{0},\ldots,\epsilon_{k-1}$. (The number k is selected by Alice, as described below.) Her public key, as before, is a sequence of positive integers $v_{0},\ldots,v_{k-1}$, constructed in the way described below. This time Bob must send her not only the integer $c=\sum\epsilon_{j}v_{j}$ but also the sum of the bits $c'=\sum\epsilon_{j}$.
+
+Alice constructs the sequence $v_{j}$ as follows. All of the choices described in this paragraph can be kept secret, since it is only the final k-tuple $v_{0},\ldots,v_{k-1}$ that Bob needs to know in order to send a message. First, Alice chooses a prime power $q=p^{f}$ such that q-1 has no large prime factors (in which case discrete logs can feasibly be computed in $F_{q}^{*}$, see §3) and such that both p and f are of intermediate size (e.g., 2 or 3 digits). In the 1988 paper by Chor and Rivest the value $q=197^{24}$ was suggested. Next, Alice chooses a monic irreducible polynomial $F(X)\in\mathbf{F}_{p}[X]$ of degree f, so that $F_{q}$ may be regarded as $\mathbf{F}_{p}[X]/F(X)$. She also chooses a generator g of $F_{q}^{*}$, and an integer z. Alice makes these choices of F, g, and z in some random way.
+
+Let $t \in \mathbf{F}_q = \mathbf{F}_p[X] / F(X)$ denote the residue class of $X$. Alice chooses $k$ to be any integer less than both $p$ and $f$. For $j = 0, \ldots, k-1$, she computes the nonnegative integer $b_j < q - 1$ such that $g^{b_j} = t + j$. (By assumption, Alice can easily find discrete logarithms in $\mathbf{F}_q^*$.) Finally, Alice chooses at random a permutation $\pi$ of $\{0, \ldots, k-1\}$, and sets $v_j$ equal to the least nonnegative residue of $b_{\pi(j)} + z$ modulo $q - 1$. She publishes the $k$-tuple $(v_0, \ldots, v_{k-1})$ as her public key.
+
+Deciphering works as follows. After receiving $c$ and $c'$ from Bob, she first computes $g^{c - zc'}$, which is represented as a unique polynomial $G(X) \in \mathbf{F}_p[X]$ of degree $< f$. But she knows that this element must also be equal to $\prod g^{\epsilon_j b_{\pi(j)}} = \prod (t + \pi(j))^{\epsilon_j}$, which is represented by the polynomial $\prod (X + \pi(j))^{\epsilon_j}$. Since both $G(X)$ and $\prod (X + \pi(j))^{\epsilon_j}$ have degree $< f$ and represent the same element modulo $F(X)$, she must have
+
+\[
+G (X) = \prod (X + \pi (j)) ^ {\epsilon_ {j}},
+\]
+
+from which she can determine the $\epsilon_{j}$ by factoring $G(X)$ (for which efficient algorithms are available, see Vol. 2 of Knuth).
+\par
+

@@ -1,0 +1,86 @@
+\section*{(4.1) Exercises}\addcontentsline{toc}{section}{(4.1) Exercises}
+% Source PDF p. 55
+
+\begin{exercise}
+\textbf{(4.1.1)} Design a Turing machine M with input alphabet $\{0\}$ and the following property: starting on the left of its tape, M scans the tape for the first instance of 0; if there is one, M deletes it and halts with the read/write head on the left; otherwise, M does not halt.
+\end{exercise}
+
+\begin{exercise}
+\textbf{(4.1.2)} Prove that there is no Turing machine M with tape alphabet $\{0, B\}$ and the following property: when M is in its start state, with the read/write head scanning the leftmost cell, it moves along the tape looking for all instances of 0; if there is a finite positive number of zeroes on the tape, M deletes them all and halts with the read/write head on the left; otherwise, M does not halt.
+\end{exercise}
+
+Computability theory (which, for reasons that will become apparent, might better be called noncomputability theory) deals with such questions as the following:
+
+The Halting Problem: Is there an algorithm for deciding whether or not a given Turing machine halts on a given input word?
+
+The Equivalence Problem: Is there an algorithm for deciding whether or not two given Turing machines compute the same partial function from N to N?
+
+The Decidability Problem: Is every recursively enumerable subset of N recursive?
+
+Each of these is an example of a decision problem. In such a problem, we consider a property $P(x)$ applicable to elements x of a given set S, and we seek an algorithm that will decide, for any given x in S, whether or not $P(x)$ holds; equivalently, we seek a total computable function $f: S \to \{0, 1\}$ such that $f(x) = 1$ if and only if $P(x)$ holds. If there is such an algorithm, we say that the problem, or the property $P(x)$, is decidable; otherwise, it is undecidable. When S = N, the property $P(x)$ is decidable if and only if $\{x \in \mathbf{N}: P(x)\}$ is a recursive set.
+
+% Source PDF p. 56
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.92\linewidth,height=.67\textheight,keepaspectratio]{images/6e276734d302e64726733c6779bdd72053caf8038742bc4f95307fb8d5175049.jpg}\par\smallskip
+{\small \textsc{FIGURE 12.} The Turing machine module for the proof of Theorem (4.2).\par}
+\end{figure}
+
+What makes the above questions interesting is the fact that, under the Church-Markov-Turing thesis, the answer in each case is no. The basic fact about noncomputability is the undecidability of the halting problem, with which we begin.
+
+\noindent\textbf{(4.2) Theorem.} The total function $f: \mathbf{N} \to \{0,1\}$ defined by
+
+\[
+\begin{array}{r c l}
+f (n) & = & 1 \quad \text{if } n \in \operatorname{domain} (\varphi_{n}), \\
+& = & 0 \quad \text{otherwise}
+\end{array}
+\]
+
+is not computable.
+
+\textit{Proof.} Assume that f is computable. Then by the Church-Markov-Turing thesis, f is computable by some normalised binary Turing machine T. Now replace the halt state N of T by the Turing machine module described in Figure 12. Let $\varphi: \mathbf{N} \to  \mathbf{N}$ be the partial function computed by the resulting normalised binary Turing machine M. It is easy to see that $\varphi(n)$ is defined if and only if $[f(n)] = 1$; that is, if and only if $f(n) = 0$. Now let $\nu$ be the index of M, so that $\varphi = \varphi_{\nu}$. Then
+
+\[
+\begin{array}{r c l}
+\nu \in \operatorname{domain} (\varphi) & \Leftrightarrow & f (\nu) = 0 \\
+& \Leftrightarrow & \varphi (\nu) \text{is undefined.}
+\end{array}
+\]
+
+This contradiction completes the proof.
+
+It follows from Theorem (4.2) that the halting problem is undecidable.
+
+It is convenient to give here the standard notation for two sets of prime importance in computability theory:
+
+\[
+K \equiv \{n \in \mathbf{N}: n \in \operatorname{domain} (\varphi_{n}) \}
+\]
+% Source PDF p. 57
+and its complement
+
+\[
+\bar{K} \equiv \{n \in \mathbf{N}: n \notin \operatorname{domain} (\varphi_{n}) \}.
+\]
+
+Theorem (4.2) immediately leads to the following important result.
+
+\noindent\textbf{(4.3) Corollary.} $K$ is not a recursive set. $\square$
+
+This corollary enables us to answer, negatively, the question: Can every computable partial function from N to N be extended to a total computable function?
+
+\noindent\textbf{(4.4) Proposition.} There is a computable partial function, with domain K, that cannot be extended to a total computable function.
+
+\textit{Proof.} Define a computable partial function $\varphi$, with domain K, as follows:
+
+\[
+\begin{array}{r c l l}
+\varphi (n) & = & k & \text{if }\mathcal{M}_n\text{ halts in }k\text{ steps on the input }n, \\
+& = & \text{undefined} & \text{otherwise.}
+\end{array}
+\]
+
+Suppose there is a total computable function $f: \mathbf{N} \to \mathbf{N}$ such that $f(n) = \varphi(n)$ for each $n$ in $K$, and consider any $n \in \mathbf{N}$. By our choice of $f$, if $\varphi_n(n)$ is defined, then it is computed by $\mathcal{M}_n$ in $f(n)$ steps. By running $\mathcal{M}_n$ on the input $n$ and observing whether it halts and has computed $\varphi_n(n)$ in exactly $f(n)$ steps, we can therefore decide whether or not $n$ belongs to $K$. Hence $K$ is recursive. This contradicts Corollary (4.3).
+\par
+

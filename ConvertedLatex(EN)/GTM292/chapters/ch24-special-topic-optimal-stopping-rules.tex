@@ -1,0 +1,448 @@
+\chapter*{Chapter 24}\addcontentsline{toc}{chapter}{Chapter 24}\markboth{Chapter 24}{Chapter 24}
+
+\section*{Special Topic: Optimal Stopping Rules}\addcontentsline{toc}{section}{Special Topic: Optimal Stopping Rules}
+% Source PDF p. 294
+
+Optimal stopping rules are developed to maximize a reward or minimize a loss in a martingale framework by stopping the process at the right time. Applications include the pricing of American options and the “search for the best” (secretary problem) algorithm.
+
+On a probability space $(\Omega, \mathcal{F}, P)$ an increasing sequence $\{\mathcal{F}_n : n \geq 0\}$ of sub- $\sigma$-fields of $\mathcal{F}$, i.e., a filtration, is given. For example, one may have $\mathcal{F}_n = \sigma\{X_0, X_1, \ldots, X_n\}$ where $\{X_n\}_{n=1}^{\infty}$ is a sequence of random variables. Also given are real-valued integrable random variables $\{Y_n : n \geq 0\}$, $Y_n$ being $\mathcal{F}_n$-measurable. The objective is to find $\{\mathcal{F}_n\}_{n=1}^{\infty}$-stopping times $\tau^*$ that minimize $\mathbb{E}Y_\tau$ in the class $\mathcal{T}$ of all a.s. finite $\{\mathcal{F}_n\}_{n=1}^{\infty}$-stopping times $\tau$. One may think of $Y_n$ as the loss incurred by stopping at time $n$. Similar methods apply to the maximization problem when $Y_n$ represents the gain in stopping at time $n$.
+
+We begin with the simpler “finite horizon” problem of finding an optimal stopping time $\tau_{m}^{*}$ that minimizes $EY_{\tau}$ in the class $T_{m}$ of all stopping times $\tau$ bounded by m. This problem will be solved by a method of backward recursion.
+
+We first give a somewhat heuristic derivation of $\tau_{m}^{*}$. If $\mathcal{F}_n = \sigma\{X_0, \ldots, X_n\}$ ( $n \geq 0$) and $X_0, X_1, \ldots, X_{m-1}$ have been observed, then by stopping at time $m - 1$ the loss incurred would be $Y_{m-1}$. On the other hand, if one decides to continue sampling, then the loss would be $Y_m$. But $Y_m$ is not known yet, since $X_m$ has not been observed at the time the decision is made to stop or not to stop sampling. The (conditional) expected value of $Y_m$, given $X_0, \ldots, X_{m-1}$, must then be compared to $Y_{m-1}$. In other words, $\tau_{m}^{*}$ is given, on the set $[\tau_{m}^{*} \geq m - 1]$, by
+
+% Source PDF p. 295
+
+\[
+\volumeformula{\tau_ {m} ^ {*} = \left\{ \begin{array}{l} m - 1 \text {if} Y _ {m - 1} \leq \mathbb {E} (Y _ {m} \mid \mathcal {F} _ {m - 1}), \\ m \qquad \text {if} Y _ {m - 1} > \mathbb {E} (Y _ {m} \mid \mathcal {F} _ {m - 1}). \end{array} \right.}\tag{24.1}
+\]
+
+As a consequence of such a stopping rule one's expected loss, conditionally given $\sigma\{X_0, \ldots, X_{m-1}\}$, is
+
+\[
+\volumeformula{V _ {m - 1} := \min \left\{Y _ {m - 1}, \mathbb {E} \left(Y _ {m} \mid \mathcal {F} _ {m - 1}\right) \right\} \quad \text { on } [ \tau_ {m} ^ {*} \geq m - 1 ].}\tag{24.2}
+\]
+
+Similarly, suppose one has already observed $X_{0}, X_{1}, \ldots, X_{m-2}$ (so that $\tau_{m}^{*} \geq m - 2$). Then one should continue sampling only if $Y_{m-2}$ is greater than the conditional expectation (given $\{X_{0}, \ldots, X_{m-2}\}$) of the loss that would result from continued sampling. That is,
+
+\[
+\volumeformula{\tau_ {m} ^ {*} = \left\{ \begin{array}{l} = m - 2 \text {   if   } Y _ {m - 2} \leq \mathbb {E} (V _ {m - 1} \mid \mathcal {F} _ {m - 2}), \\ \geq m - 1 \text {   if   } Y _ {m - 2} > \mathbb {E} (V _ {m - 1} \mid \mathcal {F} _ {m - 2}), \text {   on   } [ \tau_ {m} ^ {*} \geq m - 2 ]. \end{array} \right.}\tag{24.3}
+\]
+
+The conditional expected loss, given $\{X_{0},\ldots,X_{m-2}\}$, is then
+
+\[
+\volumeformula{V _ {m - 2} := \min \{Y _ {m - 2}, \mathbb {E} (V _ {m - 1} \mid \mathcal {F} _ {m - 2}) \} \quad \text { on } [ \tau_ {m} ^ {*} \geq m - 2 ].}\tag{24.4}
+\]
+
+Proceeding backwards in this manner one finally arrives at
+
+\[
+\volumeformula{\tau_ {m} ^ {*} = \left\{ \begin{array}{l} = 0 \text {if} Y _ {0} \leq \mathbb {E} (V _ {1} \mid \mathcal {F} _ {0}) \\ \geq 1 \text {if} Y _ {0} > \mathbb {E} (V _ {1} \mid \mathcal {F} _ {0}), \quad \text {on} [ \tau_ {m} ^ {*} \geq 0 ] \equiv \Omega . \end{array} \right.}\tag{24.5}
+\]
+
+The conditional expectation of the loss, given $F_{0}$, is then
+
+\[
+\volumeformula{V _ {0} := \min \{Y _ {0}, \mathbb {E} (V _ {1} \mid \mathcal {F} _ {0}) \}.}\tag{24.6}
+\]
+
+More precisely, $V_{j}$ are defined by backward recursion,
+
+\[
+\volumeformula{V _ {m} := Y _ {m}, \quad V _ {j} := \min \{Y _ {j}, \mathbb {E} (V _ {j + 1} \mid \mathcal {F} _ {j}) \} \quad (j = m - 1, m - 2 \dots , 0),}\tag{24.7}
+\]
+
+and the stopping time $\tau_{m}^{*}$ is defined by
+
+\[
+\volumeformula{\tau_ {m} ^ {*} := \min \{j: 0 \leq j \leq m, Y _ {j} = V _ {j} \}.}\tag{24.8}
+\]
+
+Although the optimality of $\tau_{m}^{*}$ is intuitively clear, a formal proof of its optimality is worthwhile.
+\par
+% Source PDF p. 295
+
+\noindent\textbf{Theorem 24.1.} (a) The sequence $\{V_j : 0 \leq j \leq m\}$ is a $\{\mathcal{F}_j\}$-submartingale. (b) The sequence $\{V_{\tau_m^* \wedge j} : 0 \leq j \leq m\}$ is a $\{\mathcal{F}_j\}$-martingale. (c) One has
+
+\[
+\volumeformula{\mathbb {E} (Y _ {\tau} \mid \mathcal {F} _ {0}) \geq V _ {0} \quad \text { a.s. } \forall \tau \in \mathcal {T} _ {m},}
+\]
+
+% Source PDF p. 296
+
+\[
+\volumeformula{\mathbb {E} \left(Y _ {\tau_ {m} ^ {*}} \mid \mathcal {F} _ {0}\right) = V _ {0} \quad \mathrm{a.s.}}\tag{24.9}
+\]
+
+In particular, $\tau_{m}^{*}$ is optimal in the class $\mathcal{T}_m$.
+
+\noindent\textbf{Proof.} (a) By (24.7), $V_{j} \leq \mathbb{E}(V_{j + 1} \mid \mathcal{F}_{j})$.
+
+(b) We need to prove $\mathbb{E}\left(V_{\tau_m^* \wedge (j + 1)} \mid \mathcal{F}_j\right) = V_{\tau_m^* \wedge j}$. This requires showing for an arbitrary $\mathcal{F}_j$-measurable bounded real-valued random variable $Z$ that
+
+\[
+\volumeformula{\mathbb {E} \left(Z V _ {\tau_ {m} ^ {*} \wedge j}\right) = \mathbb {E} \left(Z V _ {\tau_ {m} ^ {*} \wedge (j + 1)}\right) \quad (0 \leq j \leq m - 1).}\tag{24.10}
+\]
+
+For this write
+
+\[
+\volumeformula{\begin{array}{r} \mathbb {E} \left(Z V _ {\tau_ {m} ^ {*} \wedge j}\right) = \mathbb {E} \left(Z V _ {\tau_ {m} ^ {*} \wedge j} \mathbf {1} _ {[ \tau_ {m} ^ {*} \leq j ]}\right) + \mathbb {E} \left(Z V _ {\tau_ {m} ^ {*} \wedge j} \mathbf {1} _ {[ \tau_ {m} ^ {*} > j ]}\right) \\ = \mathbb {E} \left(Z V _ {\tau_ {m} ^ {*} \wedge (j + 1)} \mathbf {1} _ {[ \tau_ {m} ^ {*} \leq j ]}\right) + \mathbb {E} \left(Z V _ {j} \mathbf {1} _ {[ \tau_ {m} ^ {*} > j ]}\right). \end{array}}\tag{24.11}
+\]
+
+But, on $[\tau_m^* > j]$, $V_j = \mathbb{E}(V_{j+1} \mid \mathcal{F}_j)$. Also, $[\tau_m^* > j] \in \mathcal{F}_j$. Therefore,
+
+\[
+\volumeformula{\begin{array}{c} \mathbb {E} \left(Z V _ {j} \mathbf {1} _ {[ \tau_ {m} ^ {*} > j ]}\right) = \mathbb {E} \left[ Z \mathbf {1} _ {[ \tau_ {m} ^ {*} > j ]} \mathbb {E} (V _ {j + 1} \mid \mathcal {F} _ {j}) \right] \\ = \mathbb {E} \left(Z V _ {j + 1} \mathbf {1} _ {[ \tau_ {m} ^ {*} > j ]}\right) = \mathbb {E} \left(Z V _ {\tau_ {m} ^ {*} \wedge (j + 1)} \mathbf {1} _ {[ \tau_ {m} ^ {*} > j ]}\right). \end{array}}\tag{24.12}
+\]
+
+Using (24.11) in (24.12) one gets (24.10).
+
+(c) Let $\tau \in \mathcal{F}_m$. Since $Y_{j} \geq V_{j}$ for all $j$ (see (24.7)), one has $Y_{\tau} \geq V_{\tau}$. By Theorem 11.1 and the submartingale property of $\{V_j\}_{j=0}^m$ it now follows that
+
+\[
+\volumeformula{\mathbb {E} (Y _ {\tau} \mid \mathcal {F} _ {0}) \geq \mathbb {E} (V _ {\tau} \mid \mathcal {F} _ {0}) \geq V _ {0}.}\tag{24.13}
+\]
+
+This gives the first relation in (24.9). The second relation in (24.9) follows by the martingale property of $\{Y_{\tau_m^* \wedge j}\}_{j=0}^m$ (and Theorem 11.1). By taking expectations in (24.9) the optimality of $\tau_m^*$ is established.
+
+\noindent\textbf{Remark 24.1.} In the minimization of $\mathbb{E}Y_{\tau}$ over $\mathcal{T}_m$, $Y_{n}$ need not be $\mathcal{F}_n$-measurable. In such cases one may replace $Y_{n}$ by $\mathbb{E}(Y_n \mid \mathcal{F}_n) = U_n$, say, and note that, for every $\{\mathcal{F}_n\}_{n=1}^{\infty}$-stopping time $\tau$,
+
+\[
+\volumeformula{\mathbb {E} (Y _ {\tau}) = \sum_ {j = 0} ^ {m} \mathbb {E} (Y _ {j} \mathbf {1} _ {[ \tau = j ]}) = \sum_ {j = 0} ^ {m} \mathbb {E} \left[ \mathbb {E} (Y _ {j} \mathbf {1} _ {[ \tau = j ]} \mid \mathcal {F} _ {j}) \right] = \sum_ {j = 0} ^ {m} \mathbb {E} [ \mathbf {1} _ {[ \tau = j ]} U _ {j}) = \mathbb {E} U _ {\tau}.}
+\]
+
+Hence, the minimization of $EY_{\tau}$ reduces to the minimization of $EU_{\tau}$ over $T_{m}$.
+
+Also, instead of minimization, one could as easily maximize $EY_{\tau}$ over $T_{m}$. Simply replace min by max in (24.7), and replace $\geq$ by $\leq$ in (24.9). We state this as a corollary below.
+\par
+% Source PDF p. 296
+
+\noindent\textbf{Corollary 24.2.} Let $V_{j} := \max\{Y_{j}, \mathbb{E}(V_{j+1} \mid \mathcal{F}_{j})\} (j = m - 1, m - 2, \ldots, 1, 0)$, $V_{m} = Y_{m}, \tau_{m}^{*} = \min\{j : 0 \leq j \leq m, Y_{j} = V_{j}\}$. Then:
+
+% Source PDF p. 297
+
+a. $\{V_j : j = 0, 1, \dots, m\}$ is a $\{\mathcal{F}_j\}$-supermartingale.
+
+b. $\{V_{\tau_m^* \wedge j} : j = 0, 1, \dots, m\}$ is a $\{\mathcal{F}_j\}$-martingale.
+
+c. $\mathbb{E}(Y_{\tau} \mid \mathcal{F}_{0}) \leq V_{0}$ a.s. $\forall \tau \in T_{m}$.
+
+d. $\mathbb{E}(Y_{\tau_m^*} \mid \mathcal{F}_0) = V_0$ a.s. In particular, $\tau_m^*$ is optimal in $\mathcal{T}_m$ for the problem of maximizing $\mathbb{E}(Y_\tau)$, and the maximum value is $\mathbb{E}(V_0)$.
+
+\noindent\textbf{Remark 24.2.} Let $\mathcal{T}_{j,m}$ denote the set of all stopping times $\tau$ such that $j \leq \tau \leq m$ a.s. It follows from the backward recursion, in the construction of the optimal stopping rule in Theorem 24.1, that the optimal stopping rule in the class $\mathcal{T}_{j,m}$ is $\tau_{j,m}^{*} := \min\{j \leq k \leq m : Y_k = V_k\}$, and the corresponding optimal value is $\mathbb{E}V_j$, and that $V_j = \mathbb{E}[Y_{\tau_{j,m}^*} \mid \mathcal{F}_j]$. Note that $V_j$ maximizes the conditional expectation $\mathbb{E}(Y_\tau \mid \mathcal{F}_j)$ in the class of all $\tau$ in $\mathcal{T}_{j,m}$.
+\par
+% Source PDF p. 297
+
+\noindent\textbf{Example 1} (Search for the Best Algorithm (Secretary Problem)). Suppose there are $m \geq 2$ candidates for a position. Assume their qualifications can be measured on a numerical scale from the worst to the best, with no ties. To be precise, suppose that they can be ranked from worst to best as $1, 2, \ldots, m$. Assume also that the candidates are interviewed one after another and rejected until the j-th candidate is chosen, say $j = 1, \ldots, m$. Let $W_{j}$ be the probability that j-th person chosen is the best. The problem\textsuperscript{1} is to find a stopping rule $\tau$ that maximizes the probability $W_{\tau}$, among all stopping rules $\tau$. Let $F_{j}$ denote the $\sigma$-field generated by the first j observations $X_{1}, \ldots, X_{j}$.
+
+Define the $\mathcal{F}_j$-measurable random variables
+
+\[
+\volumeformula{Y _ {j} := \mathbb {E} (W _ {j} \mid \mathcal {F} _ {j}) = P (X _ {j} = M _ {j} \mid \mathcal {F} _ {j}),}\tag{24.14}
+\]
+
+where $M_{j} := \max\{X_{1}, \ldots, X_{j}\}$, $j = 1, \ldots, m$. If $X_{j} = M_{j}$, i.e., $X_{j}$, is the top ranked among the first j observations, then the condition probability (given $X_{1}, \ldots, X_{j}$) that $X_{j} = m$ is the top ranked (maximum) overall is j/m; if $X_{j} < M_{j}$ then of course this conditional probability is zero. Therefore,
+
+\[
+\volumeformula{Y _ {j} = \frac {j}{m} \mathbf {1} _ {\{X _ {j} = M _ {j} \}}.}\tag{24.15}
+\]
+
+Also, for every $\tau \in \mathcal{T}_m$, as explained above,
+
+\[
+\volumeformula{\mathbb {E} Y _ {\tau} = \sum_ {j = 1} ^ {m} \mathbb {E} \left(Y _ {j} \mathbf {1} _ {\{\tau = j \}}\right) = \sum_ {j = 1} ^ {m} \mathbb {E} \left[ \mathbb {E} (W _ {j} \mid \mathcal {F} _ {j}) \mathbf {1} _ {\{\tau = j \}} \right]}
+\]
+
+\footnotetext[1]{The secretary problem has an interesting history recorded by Ferguson (1989), with numerous references. There is also a rather large literature on generalizations to lower order preferences than the best, e.g., search for second best, to partially ordered preferences, and so-on of interest in theories and models for ecological foraging, on-line marketing, and others.}
+
+% Source PDF p. 298
+
+\[
+\volumeformula{\begin{array}{l} = \sum_ {j = 1} ^ {m} \mathbb {E} \left[ \mathbb {E} (\mathbf {1} _ {\{\tau = j \}} W _ {j} \mid \mathcal {F} _ {j}) \right] \\ = \sum_ {j = 1} ^ {m} \mathbb {E} \left(\mathbf {1} _ {\{\tau = j \}} W _ {j}\right) = \mathbb {E} W _ {\tau}. \end{array}}
+\]
+
+Hence, the maximum of $E W_{\tau}$ over $T_{m}$ is also the maximum of $E Y_{\tau}$ over $T_{m}$. In order to use Theorem 24.1 with min replaced by max in (24.7) and “ $\geq$ ” replaced by “ $\leq$ ” in (24.9), we need to calculate $V_{j}$ ( $1 \leq j \leq m$). Now $V_{m} = Y_{m}$ and (see (24.15))
+
+\[
+\volumeformula{\mathbb {E} (Y _ {m} \mid \mathcal {F} _ {m - 1}) = \frac {m}{m} P (X _ {m} = M _ {m} \mid \mathcal {F} _ {m - 1}) = \frac {1}{m} \quad (M _ {m} = M).}
+\]
+
+Since $(m - 1) / m\geq 1 / m$, it then follows that
+
+\[
+\volumeformula{\begin{array}{l} V _ {m - 1} := \max \left\{Y _ {m - 1}, \mathbb {E} (Y _ {m} \mid \mathcal {F} _ {m - 1}) \right\} \\ = \frac {m - 1}{m}   \mathbf {1} _ {\{X _ {m - 1} = M _ {m - 1} \}} + \frac {1}{m}   \mathbf {1} _ {\{X _ {m - 1} <   M _ {m - 1} \}}. \end{array}}
+\]
+
+Then,
+
+\[
+\volumeformula{\begin{array}{l} \mathbb {E} (V _ {m - 1} \mid \mathcal {F} _ {m - 2}) \\ = \frac {m - 1}{m} P (X _ {m - 1} = M _ {m - 1} \mid \mathcal {F} _ {m - 2}) + \frac {1}{m} P (X _ {m - 1} <   M _ {m - 1} \mid \mathcal {F} _ {m - 2}) \\ = \frac {m - 1}{m} \frac {1}{m - 1} + \frac {1}{m} \frac {m - 2}{m - 1} = \frac {m - 2}{m} \left(\frac {1}{m - 2} + \frac {1}{m - 1}\right). \end{array} }\tag{24.16}
+\]
+
+To evaluate
+
+\[
+\volumeformula{V _ {m - 2} := \max \left\{Y _ {m - 2}, \mathbb {E} (V _ {m - 1} \mid \mathcal {F} _ {m - 2}) \right\}}
+\]
+
+note that if $(m - 2)^{-1} + (m - 1)^{-1} \leq 1$ then (see (24.14) and (24.16))
+
+\[
+\volumeformula{V _ {m - 2} = \frac {m - 2}{m} \mathbf {1} _ {\{X _ {m - 2} = M _ {m - 2} \}} + \frac {m - 2}{m} \left(\frac {1}{m - 2} + \frac {1}{m - 1}\right) \mathbf {1} _ {\{X _ {m - 2} <   M _ {m - 2} \}}}\tag{24.17}
+\]
+
+so that a calculation akin to (24.16) yields
+
+\[
+\volumeformula{\mathbb {E} (V _ {m - 2} \mid \mathcal {F} _ {m - 3}) = \frac {m - 3}{m} \left(\frac {1}{m - 3} + \frac {1}{m - 2} + \frac {1}{m - 1}\right).}
+\]
+
+Assume, as a backward induction hypothesis, that
+
+% Source PDF p. 299
+
+\[
+\volumeformula{\mathbb {E} \left(V _ {j + 1} \mid \mathcal {F} _ {j}\right) = \frac {j}{m} \left(\frac {1}{j} + \frac {1}{j + 1} + \dots + \frac {1}{m - 1}\right),}\tag{24.18}
+\]
+
+for some $j$ such that
+
+\[
+\volumeformula{a _ {j} := \frac {1}{j} + \frac {1}{j + 1} + \dots + \frac {1}{m - 1} \leq 1.}\tag{24.19}
+\]
+
+Then,
+
+\[
+\volumeformula{\begin{array}{l} V _ {j} := \max \{Y _ {j}, \mathbb {E} (V _ {j + 1} \mid \mathcal {F} _ {j}) \} = \max \left\{\frac {j}{m}   \mathbf {1} _ {\{X _ {j} = M _ {j} \}}, \frac {j}{m}   a _ {j} \right\} \\ = \frac {j}{m}   \mathbf {1} _ {\{X _ {j} = M _ {j} \}} + \frac {j}{m}   a _ {j} \mathbf {1} _ {\{X _ {j} <   M _ {j} \}}, \end{array}}
+\]
+
+and, since $P(X_{j} = M_{j} \mid \mathcal{F}_{j - 1}) = 1 / j$, it follows that
+
+\[
+\volumeformula{\mathbb {E} \left(V _ {j} \mid \mathcal {F} _ {j - 1}\right) = \frac {j - 1}{m} \left(\frac {1}{j - 1} + \frac {1}{j} + \dots + \frac {1}{m - 1}\right) = \frac {j - 1}{m} a _ {j - 1}.}
+\]
+
+The induction is complete, i.e., (24.18) holds for all $j \geq j^{*}$, where
+
+\[
+\volumeformula{j ^ {*} := \max \{j: 1 \leq j \leq m, a _ {j} > 1 \}.}\tag{24.20}
+\]
+
+In other words, one gets
+
+\[
+\volumeformula{\mathbb {E} (V _ {j + 1} \mid \mathcal {F} _ {j}) = \frac {j}{m} a _ {j} \quad \text {   for   } j ^ {*} \leq j \leq m.}\tag{24.21}
+\]
+
+Also,
+
+\[
+\volumeformula{V _ {j ^ {*}} \equiv \max \left\{Y _ {j ^ {*}}, \mathbb {E} (V _ {j ^ {*} + 1} \mid \mathcal {F} _ {j ^ {*}}) \right\} = \frac {j ^ {*}}{m} a _ {j ^ {*}},}\tag{24.22}
+\]
+
+since $a_{j^*} > 1$. In particular, $V_{j^*}$ is nonrandom, which implies
+
+\[
+\volumeformula{\mathbb {E} (V _ {j ^ {*}} \mid \mathcal {F} _ {j ^ {*} - 1}) = \frac {j ^ {*}}{m} a _ {j ^ {*}},}
+\]
+
+which in turn leads to
+
+\[
+\volumeformula{V _ {j ^ {*} - 1} \equiv \max \left\{Y _ {j ^ {*} - 1}, \mathbb {E} (V _ {j ^ {*}} \mid \mathcal {F} _ {j ^ {*} - 1}) \right\} = \frac {j ^ {*}}{m} a _ {j ^ {*}}.}
+\]
+
+Continuing in this manner one get
+
+% Source PDF p. 300
+
+\[
+\volumeformula{V _ {j} = \frac {j ^ {*}}{m} a _ {j ^ {*}} \quad \text {   for   } 1 \leq j \leq j ^ {*}.}\tag{24.23}
+\]
+
+The optimal stopping rule is then given by (see (24.8))
+
+\[
+\volumeformula{\tau_ {m} ^ {*} = \left\{ \begin{array}{l l} \min \{j: j \geq j ^ {*} + 1, X _ {j} = M _ {j} \}, & \text { if } X _ {j} = M _ {j} \text { for some } j \geq j ^ {*} + 1, \\ m, & \text { if } X _ {j} \neq M _ {j} \text { for all } j \geq j ^ {*} + 1. \end{array} \right.}\tag{24.24}
+\]
+
+For, if $j \leq j^{*}$, then $Y_{j} < \mathbb{E}(V_{j+1} \mid \mathcal{F}_{j}) = (j^{*}/m)a_{j^{*}}$. On the other hand, if $j > j^{*}$, then $a_{j} \leq 1$ so that: (i) $Y_{j} \geq \mathbb{E}(V_{j+1} \mid \mathcal{F}_{j}) = (j/m)a_{j}$ on $\{X_{j} = M_{j}\}$ and (ii) $0 = Y_{j} < \mathbb{E}(V_{j+1} \mid \mathcal{F}_{j})$ on $\{X_{j} < M_{j}\}$. Simply stated, the optimal stopping rule is to draw $j^{*}$ observations and then continue sampling until an observation larger than all the preceding shows up (and if this does not happen, stop after the last observation has been drawn). The maximal probability of stopping at the maximum value is then
+
+\[
+\volumeformula{\mathbb {E} (V _ {1}) = V _ {1} = \frac {j ^ {*}}{m} a _ {j ^ {*}} = \frac {j ^ {*}}{m} \left(\frac {1}{j ^ {*}} + \frac {1}{j ^ {*} + 1} + \dots + \frac {1}{m - 1}\right).}\tag{24.25}
+\]
+
+Finally, note that, as $m \to \infty$,
+
+\[
+\volumeformula{a _ {j ^ {*}} \equiv \frac {1}{j ^ {*}} + \frac {1}{j ^ {*} + 1} + \dots + \frac {1}{m - 1} \rightarrow 1,}\tag{24.26}
+\]
+
+where the difference between the two sides of the relation “ $\approx$ ” goes to zero. This follows since $j^{*}$ must go to infinity (as the series $\sum_{1}^{\infty}(1/j)$ diverges and $j^{*}$ is defined by (24.20)) and $a_{j^{*}} > 1$, $a_{j^{*}+1} \leq 1$. Now,
+
+\[
+\volumeformula{a _ {j ^ {*}} = \frac {1}{m} \sum_ {j = j ^ {*}} ^ {m - 1} \frac {1}{j / m} \approx \int_ {j ^ {*} / m} ^ {1} \frac {1}{x} d x = - \log (j ^ {*} / m).}\tag{24.27}
+\]
+
+Combining (24.26) and (24.27) one gets
+
+\[
+\volumeformula{- \log {\frac {j ^ {*}}{m}} \approx 1, \quad \frac {j ^ {*}}{m} \sim e ^ {- 1},}\tag{24.28}
+\]
+
+where the ratio of the two sides of “$\sim$” goes to one, as $m \rightarrow \infty$. Thus,
+
+\[
+\volumeformula{\lim _ {m \to \infty} \frac {j ^ {*}}{m} = e ^ {- 1}, \quad \lim _ {m \to \infty} \mathbb {E} (V _ {1}) = e ^ {- 1}.}\tag{24.29}
+\]
+\par
+% Source PDF p. 300
+
+\noindent\textbf{Example 2} (American Options). An American option in mathematical finance refers to contracts that may be exercised at any stopping time prior to the contracted expiry date T. For example, an American call would permit the holder the option to buy the stock at the strike price K at any stopping time $\tau \leq T$; see Exercise 6.
+
+% Source PDF p. 301
+
+Similarly an American put option gives the holder the right to sell the stock at the strike price K at any stopping time prior to T. Recall the binomial tree model for a single security $S_{t} = \prod_{j=1}^{t} Z_{j} S_{0}$ and risk-free bonds $B_{t} = R^{t} B_{0}, t = 0, 1, \ldots, T$, where $R = 1 + r$ for the risk-free rate $r \geq 0$ treated in Chapter 23. For an American put option over a time horizon of length T in this market model it is natural to consider the quantity
+
+\[
+\volumeformula{\pi_ {0} = \max _ {\tau \in \mathcal {T} _ {T}} \mathbb {E} _ {Q} (R ^ {- \tau} (K - S _ {\tau}) ^ {+} | \mathcal {F} _ {\tau}),}
+\]
+
+where Q is an equivalent martingale measure (pricing measure); see Chapter 23. From the perspective of the writer this is the price that would prepare for the worst case exercise scenario by the holder of the put option. The maximum is achieved at the exercise date
+
+\[
+\volumeformula{\tau^ {*} = \min \{t: (K - S _ {t}) ^ {+} = R ^ {- 1} \mathbb {E} _ {Q} (V _ {t + 1} | \mathcal {F} _ {t}) \},}
+\]
+
+where $V_{t}$ is recursively defined backwards in time by
+
+\[
+\volumeformula{V _ {t} = \max \{(K - S _ {t}) ^ {+}, R ^ {- 1} \mathbb {E} _ {Q} (V _ {t + 1} | \mathcal {F} _ {t}) \} t = T - 1, T - 2, \ldots 0}
+\]
+
+and $V_{T} = (K - S_{T})^{+}$. In other words, one proceeds recursively backwards through the tree comparing the intrinsic value of the option with the discounted expected value (under Q) at each node and recording the larger of the two. The stopping rule is to stop the first time the intrinsic value is larger than the discounted expected value.
+
+To complete this chapter we will consider the infinite horizon problem of finding an optimal stopping rule in the class T and write
+
+\[
+\volumeformula{V _ {j} ^ {(m)} = V _ {j}}\tag{24.30}
+\]
+
+to emphasize the dependence of $V_{j}$ on $m$.
+
+Since $V_{m}^{(m)} = Y_{m}$, one has $V_{m}^{(m+1)} \equiv \min\{Y_{m}, \mathbb{E}(Y_{m+1} \mid \mathcal{F}_{m})\} \leq V_{m}^{(m)}$. Assuming, as (backward) induction hypothesis, that $V_{j+1}^{(m+1)} \leq V_{j+1}^{(m)}$ for some j ( $0 \leq j < m$), one has
+
+\[
+\volumeformula{V _ {j} ^ {(m + 1)} \equiv \min \left\{Y _ {j}, \mathbb {E} \left(V _ {j + 1} ^ {(m + 1)} \mid \mathcal {F} _ {j}\right) \right\} \leq \min \left\{Y _ {j}, \mathbb {E} \left(V _ {j + 1} ^ {(m)} \mid \mathcal {F} _ {j}\right) \right\} \equiv V _ {j} ^ {(m)}.}
+\]
+
+Hence, $V_{j}^{(m + 1)} \leq V_{j}^{(m)}$ for $0 \leq j \leq m$, and for each $j$ the sequence $\{V_{j}^{(m)} : m \geq j\}$ is decreasing (as $m \uparrow$). Let $V_{j}^{(\infty)}$ denote the limit of $V_{j}^{(m)}$ as $m \to \infty$. Since $V_{j}^{(m)}$ is $\mathcal{F}_j$-measurable (for every $m$) so is $V_{j}^{(\infty)}$. If one assumes
+
+% Source PDF p. 302
+
+\[
+\volumeformula{\mathbb {E} \left(\sup _ {n \geq 0} Y _ {n} ^ {-}\right) <   \infty ,}\tag{24.32}
+\]
+
+then, writing $Z = \sup_{n\geq 1}Y_n^-$, one has
+
+\[
+\volumeformula{- \mathbb {E} (Z \mid \mathcal {F} _ {j}) \leq V _ {j} ^ {(\infty)} \leq Y _ {j} \quad (j \geq 0).}\tag{24.33}
+\]
+
+The right side of the inequality follows from $V_{j}^{(m)} \leq Y_{j}$. For the left side use: (i) $V_{m}^{(m)} \equiv Y_{m} \geq -Y_{m}^{-} \geq -Z$, so that $V_{m}^{(m)} \equiv \mathbb{E}(V_{m}^{(m)} \mid \mathcal{F}_{m}) \geq -\mathbb{E}(Z \mid \mathcal{F}_{m})$ and (ii) backward induction, to get $V_{j}^{(m)} \geq -\mathbb{E}(Z \mid \mathcal{F}_{j})$ (Exercise 1). Thus (24.33) holds for $V_{j}^{(m)}$ ( $m \geq j$) in place of $V_{j}^{(\infty)}$. Now take limit as $m \uparrow \infty$. In particular, $V_{j}^{(\infty)}$ is integrable. It is natural to ask if $\mathbb{E}V_0^{(\infty)}$ is the optimum value for the original problem, since $\mathbb{E}V_0^{(m)}$ is the optimum value for the truncated problem. There are simple examples to show that this is not true without additional assumptions (Exercises 2 and 3). To see what needs to be assumed, notice first that the optimum value is finite; indeed,
+
+\[
+\volumeformula{- \mathbb {E} (Z) \leq \inf _ {\tau \in \mathcal {T}} \mathbb {E} Y _ {\tau} \leq \mathbb {E} Y _ {1}.}\tag{24.34}
+\]
+
+Therefore, given $\varepsilon > 0$, there exists $\tau_{\varepsilon} \in \mathcal{T}$ such that $\mathbb{E}Y_{\tau_{\varepsilon}} < \inf \mathbb{E}Y_{\tau} + \varepsilon$. Such a $\tau_{\varepsilon}$ is called a $\varepsilon$-optimal stopping time. Suppose that, for each $\varepsilon > 0$,
+
+\[
+\volumeformula{\lim _ {m \to \infty} \mathbb {E} Y _ {\tau_ {\varepsilon} \wedge m} = \mathbb {E} Y _ {\tau_ {\varepsilon}}.}\tag{24.35}
+\]
+
+Then by taking $m_{\varepsilon}$ sufficiently large one has
+
+\[
+\volumeformula{\mathbb {E} Y _ {\tau_ {\varepsilon} \wedge m _ {\varepsilon}} <   \inf _ {\tau \in \mathcal {T}} \mathbb {E} Y _ {\tau} + \varepsilon .}\tag{24.36}
+\]
+
+But $\mathbb{E}V_0^{(m_\varepsilon)}\leq \mathbb{E}Y_{\tau_\varepsilon \wedge m_\varepsilon}$. Therefore,
+
+\[
+\volumeformula{\mathbb {E} Y _ {\tau_ {m _ {\varepsilon}} ^ {*}} - \mathbb {E} V _ {0} ^ {(m _ {\varepsilon})} <   \inf _ {\tau \in \mathcal {T}} \mathbb {E} Y _ {\tau} + \varepsilon ,}\tag{24.37}
+\]
+
+implying $\mathbb{E}V_0^{(\infty)} < \inf_{\tau \in \mathcal{T}}\mathbb{E}Y_\tau +\varepsilon$, so that
+
+\[
+\volumeformula{\mathbb {E} V _ {0} ^ {(\infty)} \leq \inf _ {\tau \in \mathcal {T}} \mathbb {E} Y _ {\tau}.}\tag{24.38}
+\]
+
+A simple sufficient condition for (24.35) (as well as (24.32)) is that the sequence $\{|Y_{n}|\}_{n=0}^{\infty}$ is bounded by an integrable random variable. For some applications this assumption is too stringent, although a direct verification of (24.35) is possible.
+\par
+% Source PDF p. 303
+
+\noindent\textbf{Theorem 24.3.} Let $\{Y_n : n \geq 0\}$ be an integrable sequence of random variables such that (24.32) holds:
+
+a. Then for every $\varepsilon > 0$ a bounded $\varepsilon$-optimal stopping time exists.
+
+b. Assume (24.35) for a family of $\varepsilon$-optimal stopping times defined for all sufficiently small $\varepsilon$. Then $V_{j}^{(\infty)} := \lim_{m \to \infty} V_{j}^{(m)} (j \geq 0)$ satisfy
+
+\[
+\volumeformula{- \mathbb {E} (Z \mid \mathcal {F} _ {j}) \leq V _ {j} ^ {(\infty)} \leq Y _ {j}, \quad (Z := \sup _ {n \geq 0} \mathbb {E} Y _ {n} ^ {-}).}\tag{24.39}
+\]
+
+\[
+\volumeformula{V _ {j} ^ {(\infty)} = \min \left\{Y _ {j}, \mathbb {E} (V _ {j + 1} ^ {(\infty)} \mid \mathcal {F} _ {j}) \right\},}\tag{24.40}
+\]
+
+\[
+\volumeformula{\mathbb {E} V _ {0} ^ {(\infty)} \leq \mathbb {E} Y _ {\tau} \quad \forall \tau \in \mathcal {T}.}\tag{24.41}
+\]
+
+c. If $Y_{n}$ are non-negative, (24.35) holds, and the stopping time
+
+\[
+\volumeformula{\tau^ {*} := \inf \left\{j \geq 0: V _ {j} ^ {(\infty)} = Y _ {j} \right\}}\tag{24.42}
+\]
+
+is a.s. finite, then $\tau^{*}$ is optimal, $\{V_{\tau^{*}\wedge j}^{(\infty)}:j\geq 0\}$ is a $\{\mathcal{F}_j\}$-martingale, and
+
+\[
+\volumeformula{\mathbb {E} (Y _ {\tau^ {*}} \mid \mathcal {F} _ {0}) = V _ {0} ^ {(\infty)} \text {a.s.,} \mathbb {E} Y _ {\tau^ {*}} = \mathbb {E} V _ {0} ^ {(\infty)}.}\tag{24.43}
+\]
+
+\noindent\textbf{Proof.} We have already proved (a), (b) except for (24.40), which follows on letting $m \to \infty$ in (24.7).
+
+(c) By relations (24.11), (24.12), with $\tau_{m}^{*}$ replaced by $\tau^{*}$, it follows that $\{V_{\tau^{*}\wedge j}^{(\infty)} : j \geq 0\}$ is a $\{\mathcal{F}_j\}_{j=0}^{\infty}$-martingale. Therefore,
+
+\[
+\volumeformula{\mathbb {E} \left(V _ {\tau^ {*} \wedge j} ^ {(\infty)} \mid \mathcal {F} _ {0}\right) = \mathbb {E} \left(V _ {\tau^ {*} \wedge 0} ^ {(\infty)} \mid \mathcal {F} _ {0}\right) = \mathbb {E} \left(V _ {0} ^ {(\infty)} \mid \mathcal {F} _ {0}\right) = V _ {0} ^ {(\infty)} \text {a.s.}}\tag{24.44}
+\]
+
+Since $V_{n}^{(\infty)} \geq 0$ for all $n$ (in view of the non-negativity of $Y_{n}$), one may apply Fatou's Lemma in (24.44) to obtain
+
+\[
+\volumeformula{\mathbb {E} \left(V _ {\tau^ {*}} ^ {(\infty)} \mid \mathcal {F} _ {0}\right) = \mathbb {E} \left(\lim _ {j \rightarrow \infty} V _ {\tau^ {*} \wedge j} ^ {(\infty)} \mid \mathcal {F} _ {0}\right) \leq \lim _ {j \rightarrow \infty} \mathbb {E} \left(V _ {\tau^ {*} \wedge j} ^ {(\infty)} \mid \mathcal {F} _ {0}\right) = V _ {0} ^ {(\infty)} \text {a.s.}}
+\]
+
+Since $V_{\tau^{*}}^{(\infty)} = Y_{\tau^{*}}$, it follows that
+
+(24.45)
+
+\[
+\volumeformula{\mathbb {E} (Y _ {\tau^ {*}} \mid \mathcal {F} _ {0}) \leq V _ {0} ^ {(\infty)} \text { a.s. }}\tag{24.46}
+\]
+
+On the other hand, $\mathbb{E}Y_{\tau^{*}} \geq \mathbb{E}V_{0}^{(\infty)}$ by (24.41). Therefore, (24.46) must be an equality a.s. Hence, (24.43) is true. The second relation in (24.43) and the inequality (24.41) prove the optimality of $\tau^{*}$.
+
+% Source PDF p. 304
+
+\noindent\textbf{Remark 24.3.} For the problem of maximization of $EY_{\tau}$ (or, $\mathbb{E}(Y_{\tau} \mid \mathcal{F}_{0})$), (24.32) is to be replaced by $Z := \mathbb{E}(\sup_{n} Y_{n}^{+}) < \infty$. The conclusions of Theorem 24.3 are modified accordingly, with (24.39) replaced by $Y_{j} \leq V_{j}^{(\infty)} \leq \mathbb{E}(Z \mid \mathcal{F}_{j})$, in (24.40). “min” is to be replaced by max, and the inequality in (24.41) is reversed. The assumption of non-negativity in part (c) is to be replaced by the assumption that $\{Y_{n}\}_{n=0}^{\infty}$ is bounded above by a constant.
+\par
+

@@ -1,0 +1,112 @@
+\section*{11.8 Hoffman's Lemma}\addcontentsline{toc}{section}{11.8 Hoffman's Lemma}
+% Source PDF p. 308
+
+Let $P$ be a nonempty polyhedron in $\mathbb{R}^n$ given in the form
+
+\[
+\fitformula{P := \{z \in \mathbb {R} ^ {n}: A z \leq b \},}
+\]
+
+where $A \in R^{m \times n}$. Suppose that we have a point x not lying in P but that almost satisfies the inequalities $Az \leq b$ defining P. What can we say about x? For example, is it close to the polyhedron P?
+
+In this section, we give an estimate of the Euclidean distance from such a point x to P, that is, we estimate the optimal value of the minimization problem
+
+\[
+\fitformula{d (x, P) := \min \{\| z - x \|: z \in P \}}
+\]
+
+in terms of the size of the residual vector $(Ax - b)^{+} = \Pi_{\mathbb{R}_{+}^{n}}(Ax - b)$, the nonnegative part of the vector Ax - b, obtained from Ax - b by replacing its negative entries by zero.
+\par
+% Source PDF p. 308
+
+\noindent\textbf{Theorem 11.26.} (Hoffman's lemma) There exists a constant $c(A) > 0$, which depends only on the matrix $A$ defining the polyhedron $P = \{z : Az \leq b\}$, such that
+
+\[
+\fitformula{d (x, P) \leq c (A) \| (A x - b) ^ {+} \| \text {   for   all   } x \in \mathbb {R} ^ {n}.}\tag{11.14}
+\]
+
+We emphasize that this is a nontrivial result. For example, in the ill-conditioned polyhedron in Figure 11.2, the point x almost satisfies both of the inequalities defining the shaded polyhedron, but is far away from the polyhedron. Thus, the constant $c(A)$ can get arbitrarily large as the angle between the two lines gets smaller.
+
+\begin{center}\includegraphics[width=.72\linewidth,height=.38\textheight,keepaspectratio]{images/0f9e414b0e2b073bea9a2e11a48f3fd1ce878c4be24be1237f15bf2bcd06db26.jpg}\end{center}
+
+\noindent\textbf{Fig. 11.2.} An ill-conditioned polyhedron.
+
+Hoffman's lemma shows that the size of the vector $(Ax - b)^{+}$ can be used as a stopping criterion in algorithms: if $\| (Ax - b)^{+}\|$ is small, then $x$ is almost feasible, optimal, etc., depending on the nature of the polyhedron $P$.
+\par
+% Source PDF p. 309
+
+\noindent\textbf{Theorem 11.26} was first proved in Hoffman [136], and has led to many subsequent results in the optimization literature; see for example [121]. Hoffman's original proof is not very transparent, but later studies have shown that such estimates are deeply connected with the duality theory of convex analysis.
+
+\emph{Proof.} In its broad outlines, the idea of the proof is simple. The most important idea is the second equation below, which follows from the fact that $\|v\| = \max_{\|z\| \leq 1} \langle v, z \rangle$ for a vector in $R^{n}$. Assuming that equality holds in the minimax problem (the third equation below), we would have
+
+\[
+\fitformula{\begin{array}{l} d (x, P) = \min _ {A z \leq b} \| x - z \| \\ \quad = \min _ {A z \leq b} \max _ {\| u \| \leq 1} \langle x - z, u \rangle \\ \quad = \max _ {\| u \| \leq 1} \min _ {A z \leq b} \langle x - z, u \rangle \\ \quad = \max _ {\| u \| \leq 1} \min _ {A w \geq \overline {{b}}} \langle w, u \rangle \qquad [ w := x - z,   \overline {{b}} := A x - b ] \\ \quad = \max _ {\| u \| \leq 1} \max \{\langle \overline {{b}}, \lambda \rangle : A ^ {T} \lambda = u,   \lambda \geq 0 \} \\ \quad = \max \{\langle A x - b, \lambda \rangle : \| A ^ {T} \lambda \| \leq 1,   \lambda \geq 0 \}, \end{array}}\tag{11.15}
+\]
+
+where the fifth equality follows from linear programming duality. These would then give us the formula
+
+\[
+\fitformula{d (x, P) = \max \{\langle A x - b, \lambda \rangle : \| A ^ {T} \lambda \| \leq 1, \lambda \geq 0 \}.}\tag{11.16}
+\]
+
+The estimate (11.14) then follows from an appropriate estimation of the right-hand side above.
+
+There exist minimax theorems, such as the lop-sided minimax theorem in [10], p. 319, that show that in fact equality holds in the third equation in (11.15); however, we prefer to give a simple, self-contained proof of this fact.
+
+Note that the weak duality theorem (Theorem 11.2) applied to the minimax problem in (11.15) already gives
+
+\[
+\fitformula{d (x, P) \geq \max \{\langle A x - b, \lambda \rangle : \| A ^ {T} \lambda \| \leq 1, \lambda \geq 0 \}.}
+\]
+
+To prove the reverse inequality, define the convex sets
+
+\[
+\fitformula{C _ {1} := \{w: \| w \| \leq d (x, P) \}, \quad C _ {2} := \{w: A w \geq \bar {b} \},}
+\]
+
+and notice that $C_{1}^{0} \cap C_{2} = \emptyset$. By Theorem 6.15, $C_{1}$ and $C_{2}$ can be properly separated. Thus, there exists a vector $\mu \in R^{n}$, $\|\mu\| = 1$, such that
+
+\[
+\fitformula{\langle \mu , w _ {1} \rangle \leq \langle \mu , w _ {2} \rangle \text {   for   all   } w _ {1} \in C _ {1}, w _ {2} \in C _ {2}.}\tag{11.17}
+\]
+
+This gives
+
+% Source PDF p. 310
+
+\[
+\fitformula{\begin{array}{l} d (x, P) = \max _ {w \in C _ {1}} \langle \mu , w \rangle \leq \min _ {A w \geq \bar {b}} \langle \mu , w \rangle = \max \{\langle \lambda , \bar {b} \rangle : \lambda \geq 0, A ^ {T} \lambda = \mu \} \\ \quad \leq \max \{\langle A x - b, \lambda \rangle : \| A ^ {T} \lambda \| \leq 1, \lambda \geq 0 \}, \end{array}}
+\]
+
+where the first inequality follows from (11.17), the last equality from linear programming duality, and last inequality from the fact $\|\mu\|=1$. This proves (11.16). Thus, all the inequalities above are actually equalities, and we have
+
+\[
+\fitformula{d (x, P) = \max \{\langle A x - b, \lambda \rangle : A ^ {T} \lambda = \mu , \lambda \geq 0 \}.}
+\]
+
+The linear program above has an optimal solution $\lambda^{*}$ that is an extreme point (vertex) of the polyhedron
+
+\[
+\fitformula{P _ {*} := \{\lambda : A ^ {T} \lambda = \mu , \lambda \geq 0 \}.}
+\]
+
+An extreme point $\lambda^{*}\in P_{*}$ is given by
+
+\[
+\fitformula{\lambda^ {*} = \binom{\lambda_ {B} ^ {*}}{0}, \quad B ^ {T} \lambda_ {B} ^ {*} = \mu ,}
+\]
+
+where $A^{T} = (B^{T}, N^{T})$ and $B^{T}$ a nonsingular matrix. Thus, $A = \begin{bmatrix} B \\ N \end{bmatrix}$, that is, B is a nonsingular submatrix of A whose rows are selected from the rows of A. (It is assumed here, for notational convenience, that the rows of $A^{T}$ are ordered so that $A^{T} = (B^{T}, N^{T})$.) We then have
+
+\[
+\fitformula{\begin{array}{r l} & {d (x, P) = \langle A x - b, \lambda^ {*} \rangle \leq \langle (A x - b) ^ {+}, \lambda^ {*} \rangle} \\ & {\quad = \langle (A x - b) _ {B} ^ {+}, \lambda_ {B} ^ {*} \rangle \leq \| \lambda_ {B} ^ {*} \| \cdot \| (A x - b) _ {B} ^ {+} \|} \\ & {\quad \leq \| \lambda_ {B} ^ {*} \| \cdot \| (A x - b) ^ {+} \|.} \end{array}}
+\]
+
+The norm of the vector $\lambda_{B}^{*}$ is dependent only on the submatrix B, since $B^{T}\lambda_{B}^{*}=\mu$, B is nonsingular, and $\|\mu\|=1$. This completes the proof of the theorem. \ensuremath{\square}
+
+\noindent\textbf{Remark 11.27.} Some estimates in the spirit of Hoffman's lemma, but distinct from it, appear in Lemma 4 in Rosenbloom's paper [231]. His results, established almost at the same time as Hoffman's lemma, and which deserve to be better known, use essentially duality techniques similar to the ones we have used above. This is noteworthy, since the machinery of convex duality theory in its full generality was developed a decade later.
+
+Hoffman's lemma can also be proved using Ekeland's variational principle and metric regularity; see [144, 145, 15].
+\par
+

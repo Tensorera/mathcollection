@@ -1,0 +1,94 @@
+\section*{§3.6. The Lee Metric}\addcontentsline{toc}{section}{§3.6. The Lee Metric}
+% Source PDF p. 55
+
+In many communication schemes used in practice, one can model the alphabet as a set of points regularly spaced on a circle. Take as example an alphabet of this kind with seven symbols. We identify these symbols (still on a circle) with the elements of \(\mathbb{Z}_{7}\). In these channels, the effect of additive Gaussian noise does not make all errors equally likely. It is much more likely that a transmitted symbol is received as a symbol close to it. In our terminology, this means that if a 4 is sent and an error occurs, it is more likely that a 3 or a 5 is received than a 2 or a 6, etc.
+
+% Source PDF p. 56
+
+So, for these channels Hamming distance is not a natural metric for measuring errors. Instead, one uses the so-called Lee weight and Lee distance.
+
+\noindent\textbf{(3.6.1)}\enspace \textbf{Definition.} Consider \(\mathbb{Z}_m\) as alphabet. The Lee weight of an integer \(i\) (\(0 \leq i < m\)) is defined by
+\[
+w_{L} (i) := \min \{i, m - i \}.
+\]
+
+The Lee metric on \(\mathbb{Z}_{m}^{n}\) is defined by
+\[
+w_{L} (\mathbf{a}) := \sum_{i = 1}^{n} w_{L} (a_{i}),
+\]
+
+where the sum is defined in \(N_{0}\). We define Lee distance by
+\[
+d_{L} (\mathbf{x}, \mathbf{y}) := w_{L} (\mathbf{x} - \mathbf{y}).
+\]
+
+It is not difficult to see that this is indeed a distance function.
+
+In a later chapter, we shall be especially interested in the alphabet \(\mathbb{Z}_{4}\). We treat this in more detail now. In \(\mathbb{Z}_{4}\), the Lee weights of 0,1, and 2 are 0,1, and 2 respectively, but the Lee weight of 3 is 1.
+
+For a code \(C \subseteq \mathbb{Z}_4^n\) (see (8.1.1)), we define two weight enumerators, the symmetrized weight enumerator and the Lee weight enumerator.
+
+\noindent\textbf{(3.6.2)}\enspace \textbf{Definition.} The symmetrized weight enumerator of a code \(C \subseteq \mathbb{Z}_4^n\) is given by
+\[
+\operatorname{swe}_{C} (w, x, y) := \sum_{\mathfrak{c} \in C} w^{n_{0} (\mathfrak{c})} x^{n_{1} (\mathfrak{c}) + n_{3} (\mathfrak{c})} y^{n_{2} (\mathfrak{c})},
+\]
+
+where \(n_{i}(\mathbf{c})\) denotes the number of coordinates of c equal to i.
+
+\noindent\textbf{(3.6.3)}\enspace \textbf{Definition.} The Lee weight enumerator of a code \(C \subseteq \mathbb{Z}_4^n\) is defined by
+\[
+\operatorname{Lee}_{C} (x, y) := \sum_{\mathfrak{c} \in C} x^{2 n - w_{L} (\mathfrak{c})} y^{w_{L} (\mathfrak{c})}.
+\]
+
+Note that
+\begin{equation}
+\operatorname{Lee}_{C} (x, y) = \operatorname{swe}_{C} (x^{2}, x y, y^{2}).\tag{3.6.4}
+\end{equation}
+
+Let us see if a slight modification of the proof of Theorem 3.5.3 can yield a generalization of the MacWilliams relation to codes over \(\mathbb{Z}_4\). We take \(\chi\) to be a character on \((\mathbb{Z}_4, +)\); below, we will take
+\[
+\chi (a) := i^{a}, \quad \text{ where } \quad i^{2} = - 1 \text{ in } \mathbb{C}.
+\]
+
+We consider a function \(f\) defined on \(\mathcal{R}:=\mathbb{Z}_{4}^{n}\) and define
+\[
+g (\mathbf{u}) := \sum_{\mathbf{v} \in \mathcal{B}} \chi (\langle \mathbf{u}, \mathbf{v} \rangle) f (\mathbf{v}).
+\]
+
+% Source PDF p. 57
+
+In the same way as for (3.5.4), we find
+\begin{equation}
+\sum_{\mathbf{u} \in C} g (\mathbf{u}) = | C | \sum_{\mathbf{v} \in C^{\perp}} f (\mathbf{v}).\tag{3.6.5}
+\end{equation}
+
+In the next part of the proof, we choose
+\[
+f (\mathbf{v}) := w^{n_{0} (\mathbf{v})} x^{n_{1} (\mathbf{v}) + n_{3} (\mathbf{v})} y^{n_{2} (\mathbf{v})}.
+\]
+
+Continuing exactly as in the proof of (3.5.3), we find
+\[
+g (\mathbf{u}) = \prod_{i = 1}^{n} \sum_{v \in \mathbf{Z}_{4}} \chi (u_{i} v) w^{n_{0} (v)} x^{n_{1} (v) + n_{3} (v)} y^{n_{2} (v)}.
+\]
+
+To calculate the inner sum, we must distinguish between \(u_{i}=0\), \(u_{i}=1\) or 3, and \(u_{i}=2\). In the three cases, we find \((w+2x+y)\), \((w-y)\), and \((w-2x+y)\) respectively. Hence
+\begin{equation}
+g (\mathbf{u}) = (w + 2 x + y)^{n_{0} (\mathbf{u})} (w - y)^{n_{1} (\mathbf{u}) + n_{3} (\mathbf{u})} (w - 2 x + y)^{n_{2} (\mathbf{u})}.\tag{3.6.6}
+\end{equation}
+
+Substituting (3.6.6) in (3.6.5) yields
+\begin{equation}
+\operatorname{swe}_{C^{\perp}} (w, x, y) = \frac{1}{| C |} \operatorname{swe}_{C} (w + 2 x + y, w - y, w - 2 x + y).\tag{3.6.7}
+\end{equation}
+
+We find the following generalization of Theorem 3.5.3.
+
+\noindent\textbf{(3.6.8)}\enspace \textbf{Theorem.} If \(C\) is a quaternary code and \(C^{\perp}\) its dual, then
+\[
+\operatorname{Lee}_{C^{\perp}} (x, y) = \frac{1}{| C |} \operatorname{Lee}_{C} (x + y, x - y).
+\]
+
+\noindent\textsc{Proof.} Apply (3.6.4) to (3.6.7).
+\par
+

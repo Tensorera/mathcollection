@@ -1,0 +1,64 @@
+\subsubsection*{Turing Machines}
+% Source PDF p. 168
+
+Finally, for completeness, we will look at Turing's original model of computation [101]. A Turing machine has a tape with infinitely many cells $T(0), T(1), T(2), \ldots$. At any stage each cell contains either a 0 or a 1. There is a tape head that is a number $h$, and we think of the head as pointing to the cell $T(h)$. There is a finite set of states $S$ including a designated starting state $s_0$ and a halting state $s_{\mathrm{halt}}$. Finally, there is a transition function $\delta$ that, depending on your current state and the contents of the cell where the tape head is pointing, tells you i) what to write in that cell, ii) whether to keep the tape head in the same position or move the tape head left or right, and iii) what state to go to next. Specifically, $\delta: S \times \{0,1\} \to \{0,1\} \times \{-1,0,1\} \times S$ with the condition that $\delta(s_{\mathrm{halt}}, x) = (x,0,s_{\mathrm{halt}})$, i.e., once we reach the halt state, we stay there, do not move the tape, and do not change anything on the tape.
+
+The machine operates as follows. We are given some initial configuration of the tape.
+
+\noindent\textbullet\enspace We begin in state 0 with tape head $h = 0$.
+
+\noindent\textbullet\enspace If we are in state $s$ with tape head $h$ and $\delta(i,s) = (i',j,s')$,
+
+\noindent\textbullet\enspace $T(h) \leftarrow i'$, i.e., we write $i'$ in the current cell.
+
+\noindent\textbullet\enspace $h \leftarrow h + j$ unless $h = 0$ and $j = -1$, i.e., we move the tape head according to $j$, but if we are already pointing at $T(0)$, we cannot move to the left.
+
+We move to state $s'$.
+
+We can think of the machine as computing a partial function $f : N \to N$ by starting with on input n with $T(0) = 1, \ldots, T(n-1) = 1$ and $T(i) = 0$ for i > n. The machine then follows the instructions given by $\delta$. If the machine eventually reaches state $s_{h}$, then n is in the domain of f. We let the output be the maximum m such that $T(i) = 1$ for all i < m.
+
+We say that $f : N \to N$ is Turing machine computable if there is a Turing machine such that we start with the tape configuration n 1s followed by all 0s, and we halt with $f(n)$ 1s followed by all 0s.
+\par
+% Source PDF p. 168
+
+\noindent\textbf{Example 9.31} Parity is Turing-computable.
+
+We will give a Turing machine that computes the function $f(n) = 0$ if n is even and $f(n) = 1$ if n is odd. The idea is to start in the start state and move the head to the right as long as we are reading 1s keeping track of so far we have seen an odd or even number of ones. Once we reach a zero, we start moving back to the left filling in cells with 0s until we get back to the start cell at which point we put 0 or 1 in $T(0)$ and halt. To tell that we have reached the start state, we will put a 0 in $T(0)$ before we start moving right.
+
+This program will need the start and halt states $s_{0}$ and $s_{halt}$, two states $E_{r}$ and $O_{r}$ which as we move to the right keep track of whether we have seen an even or odd number so far, and two states $E_{l}$ and $O_{l}$ which keep track as we move to the left of whether we saw and an even number or an odd number. Here is the transition function $\delta$.
+
+% Source PDF p. 169
+
+\noindent\textbullet\enspace $\delta(0, s_0) = (0, 0, s_{\text{halt}})$, if the input is 0 halt and output 0.
+
+\noindent\textbullet\enspace $\delta(1, s_0) = (0, 1, O_r)$, if in the starting state we see a 1, move to the right noting that we have now seen an odd number of 1s.
+
+\noindent\textbullet\enspace $\delta(1, O_r) = (1, 1, E_r)$ and $\delta(1, E_r) = (1, 1, O_r)$, if we are moving to the right and we see a 1 we do not change the tape, keep moving right, and change the state from odd to even or even to odd.
+
+\noindent\textbullet\enspace $\delta(0, O_r) = (0, -1, O_l)$ and $\delta(0, E_r) = (0, -1, E_l)$, if we are moving to the right and we see a 0 we are at the end of the input. We move into $O_l$ or $E_l$ to note whether the input is even and odd and start moving back to the left.
+
+\noindent\textbullet\enspace $\delta(1, O_r) = (0, -1, O_r)$ and $\delta(1, E_r) = (0, -1, E_r)$, as we move back to the right if we see a 1, we change it to a zero, keep moving right, and stay in the same state.
+
+\noindent\textbullet\enspace $\delta(0, O_r) = (1, 0, s_{\text{halt}})$ and $\delta(0, E_r) = (0, 0, s_{\text{halt}})$, if we are moving right and reach a zero we are back at the beginning, we put 0 or 1 in $T(0)$ depending on whether the input was even or odd and halt.
+
+\noindent\textbullet\enspace As always $\delta(i, s_{\mathrm{halt}}) = (i, 0, s_{\mathrm{halt}})$, once we reach the halt state we do nothing and stay in the halt state.
+
+We can also think of a Turing machine as computing a function of n-variables. If the input is $(m_{1},\ldots,m_{n})$, we start the Turning machine with tape
+
+\[
+\underbrace {1 \ldots 1} _ {m _ {1}} 0 \underbrace {1 \ldots 1} _ {m _ {2}} 0 \ldots 0 \underbrace {1 \ldots 1} _ {m _ {n}} 0 0 0 \ldots .
+\]
+
+The Turing machines are a very simple model of computation. There are several natural variations we could make. We could use tapes that are two-way infinite, i.e., the tape cells are
+
+\[
+\ldots T (- 2), T (- 1), T (0), T (1), \ldots
+\]
+
+or we could use machines that allow k tapes each with its own head or we could allow the machine to use any finite set of symbols on the tape. All of these models compute exactly the partial recursive functions.
+
+Henceforth we will usually use the Church–Turing Thesis blindly. We will say that a partial function is computable if it is RM-computable with full confidence that anything which is intuitively computable can be done with a register machine. $^{5}$
+
+\footnotetext[5]{Think of any time we use the Church–Turing Thesis as a challenge, namely, when we assert something is computable we are asserting that, for a large enough wager, we could produce a register machine program or a recursive definition.}
+\par
+

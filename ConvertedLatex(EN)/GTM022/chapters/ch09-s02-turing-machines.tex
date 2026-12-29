@@ -1,0 +1,94 @@
+\section*{§2 Turing Machines}\addcontentsline{toc}{section}{§2 Turing Machines}
+% Source PDF p. 94
+
+A Turing machine is imagined as consisting of two parts—the machine proper, being a device with a finite set $Q = \{q_{0}, q_{1}, \ldots, q_{m}\}$ of possible internal states, and a tape (at least potentially infinite) on which suitably coded instructions to the machine may be printed, and on which the machine can print its response. The tape is divided lengthwise into squares which can be indexed by the integers Z. On each square of the tape is printed one symbol selected from a fixed finite set $S = \{s_{0}, s_{1}, \ldots, s_{k}\}$, called the alphabet of the machine. Since we think in terms of finite lists of instructions, we must allow squares to be blank, and hence the alphabet S must contain a symbol corresponding to ‘blank’. This symbol will always be denoted by $s_{0}$. Only finitely many squares of the tape have printed on them a symbol other than $s_{0}$. The tape is fed into the machine so that at any time, the machine is scanning exactly one square of the tape.
+
+% Source PDF p. 95
+
+\begin{center}
+\includegraphics[width=\linewidth]{images/dd3ca40ab6636ef621b23e86f8c22a5efe278807459d6c34ad19f205e56517ba.jpg}
+\end{center}
+
+We assume that the machine must be in internal state $q_{0}$ to commence operating. The machine operates in discrete steps, its action at any stage being determined by its internal state $q_{i}$ together with the symbol $s_{j}$ printed on the square being scanned. The possible actions of the machine are of the following kinds:
+
+(i) The machine replaces the symbol $s_j$ by a symbol $s_\ell$ and changes its internal state to $q_r$.
+
+(ii) The machine moves the tape so as to scan the square immediately on the right of the one being scanned, and changes its internal state to $q_{r}$.
+
+(iii) The machine moves the tape so as to scan the square immediately on the left of the one being scanned, and changes its internal state to $q_{r}$.
+
+(iv) The machine stops.
+
+Since the machine must have no choice of action, exactly one of the above actions will occur at each step.
+
+A Turing machine is specified by giving its set $\mathfrak{Q}$ of internal states, its alphabet $\mathfrak{S}$, and its response to each pair $(q_i, s_j)$ consisting of an internal state and a scanned symbol. Since there are only finitely many pairs $(q_i, s_j)$, the machine response is specified by a finite list. A response of the type (i) can be indicated by quadruples $(q_i, s_j, s_t, q_r)$. Responses (ii) and (iii) can be indicated by the quadruples $(q_i, s_j, R, q_r)$ and $(q_i, s_j, L, q_r)$ respectively, where we have assumed that neither $R$ nor $L$ is in $\mathfrak{S}$. Response (iv) can be specified by having no quadruple beginning with the pair $q_i, s_j$. Our requirement that the machine be deterministic means that the list of responses has at most one quadruple beginning with each pair $q_i, s_j$.
+
+We can now expect the following formal definition of a Turing machine to make sense.
+\par
+% Source PDF p. 95
+
+\textbf{Definition 2.1.} A Turing machine with (finite) alphabet $\mathfrak{S}$ and (finite) set $\mathfrak{Q}$ of internal states is a subset $M$ of $\mathfrak{Q} \times \mathfrak{S} \times (\mathfrak{S} \cup \{L, \mathcal{R}\}) \times \mathfrak{Q}(L, R \notin \mathfrak{S})$, such that if $(a, b, c, d)$ and $(a, b, c', d') \in M$, then $c = c'$ and $d = d'$.
+
+To discuss the operation of a Turing machine M, we need a convenient way of describing its state at each stage of a computation. The state of M at any stage is determined by the contents of the tape, the number of the tape square being scanned, and the internal state of the machine\footnote[1]{Thus the state of M is a description of the total machine configuration, including the internal state of M.}. Denote the
+
+% Source PDF p. 96
+
+\begin{center}
+\includegraphics[width=\linewidth]{images/1188f1e27089444bed86896621bdf9c8e6b859db30b41a6749bf6b3ecbba82d3.jpg}
+\end{center}
+
+\noindent symbol printed on square number n by $s_{j_{n}}$. Since there are always only finitely many non-blank squares, there exist integers a, b (not unique) such that $j_{n} = 0$ for all $n<a$ and all $n>b$. a and b can always be selected so that the square currently being scanned, say square number n, lies between square number a and square number b, so that $a \leqslant n \leqslant b$. (We note that only the ordering of the tape squares is important—it is customary to shift the origin each time the machine shifts the tape, so that the square being scanned becomes the origin.) The contents of the tape are completely specified by the finite string $s_{j_{a}} s_{j_{a+1}} \cdots s_{j_{n}} \cdots s_{j_{b}}$, and we shall indicate that the machine is in internal state $q_{i}$, scanning square n of a tape with these symbols on it, by writing the string
+
+\[
+s_{j_a}s_{j_{a+1}}\dots s_{j_{n-1}}q_i s_{j_n}\dots s_{j_b}.
+\]
+\par
+% Source PDF p. 96
+
+\textbf{Definition 2.2.} An instantaneous description of a Turing machine M with alphabet S and set Q of internal states is a finite string $s_{\alpha_{1}}s_{\alpha_{2}}\cdots s_{\alpha_{r}}qs_{\beta_{1}}s_{\beta_{2}}\cdots s_{\beta_{r}}$, where $s_{\alpha_{i}}, s_{\beta_{j}} \in S$ and $q \in Q$.
+
+The strings $s_{\alpha_{1}} \cdots s_{\alpha_{r}}$ and $s_{\beta_{1}} \cdots s_{\beta_{t}}$ are often denoted by single symbols such as $\sigma, \tau$. An instantaneous description $d = s_{\alpha_{1}} s_{\alpha_{2}} \cdots s_{\alpha_{r}} qs_{\beta_{1}} s_{\beta_{2}} \cdots s_{\beta_{t}}$ is then written simply as $d = \sigma q \tau$. Each of $\sigma, \tau$ may be the empty string.
+
+Since we are interested in the state of M, rather than in descriptions of the state of M, we need to know when two descriptions determine the same state. The previous discussion shows that the only freedom in the definition of description is in the choice of a and b. Thus two descriptions $d = \sigma q \tau$ and $d' = \sigma' q' \tau'$ describe the same state if and only if $q = q'$, $\sigma'$ is obtainable from $\sigma$ by adding or deleting a number of symbols $s_{0}$ on the left, and $\tau'$ is obtainable from $\tau$ by adding or deleting a number of symbols $s_{0}$ on the right. Descriptions related in this way are called equivalent, and the equivalence class containing the description d is denoted by [d] and called the state described by d. For each state [d], there is a unique description $d = \sigma q \tau$ such that the first symbol (if any) of $\sigma$, and the last symbol (if any) of $\tau$ are distinct from $s_{0}$. This description is called the shortest description of [d].
+\par
+% Source PDF p. 96
+
+\textbf{Definition 2.3.} The Turing machine $M$ takes the state $[d]$ into the state $[d']$, written $[d] \xrightarrow{M} [d']$, if for some representatives $d = \sigma q\tau$ and $d' = \sigma'q'\tau'$, where $\tau = s_{\alpha}\tau_{1}$, either
+
+(i) $(q, s_{\alpha}, s_{\alpha'}, q') \in M$ and $\sigma' = \sigma, \tau' = s_{\alpha'} \tau_1$, or
+
+(ii) $(q, s_{\alpha}, R, q') \in M$ and $\sigma' = \sigma s_{\alpha}, \tau' = \tau_1$, or
+
+(iii) $(q, s_{\alpha}, L, q') \in M$ and $\sigma = \sigma' s_{\beta}, \tau' = s_{\beta} \tau$ for some $s_{\beta} \in S$.
+\par
+% Source PDF p. 96
+
+\begin{exercise}
+Exercise 2.4. Prove that there is at most one state $[d']$ such that $[d] \xrightarrow{M} [d']$. When $[d']$ exists, show that to each $d \in [d]$, there corresponds a $d' \in [d']$ so that $d$ and $d'$ are related as in (i), (ii) or (iii) of the definition (appropriately modified if $\sigma$ or $\tau$ is empty).
+\end{exercise}
+\par
+% Source PDF p. 97
+
+\textbf{Definition 2.5.} A state $[\sigma q\tau]$ is called initial if $q = q_{0}$. A state $[\sigma qs_{\alpha}\tau_{1}]$ is called terminal if there is no quadruple $(q, s_{\alpha}, c, d)$ in M.
+\par
+% Source PDF p. 97
+
+\begin{exercise}
+Exercise 2.6. Show that $[d]$ is terminal if and only if there does not exist a state $[d']$ such that $[d] \xrightarrow{M} [d']$.
+\end{exercise}
+\par
+% Source PDF p. 97
+
+\textbf{Definition 2.7.} A computation by the machine M is a finite sequence $[d_{0}], [d_{1}], \ldots, [d_{p}]$ of states such that $[d_{0}]$ is initial, $[d_{p}]$ is terminal and $[d_{i}] \stackrel{M}{\rightarrow} [d_{i+1}]$ for $i = 0, 1, \ldots, p - 1$.
+
+Computations are by definition finite. Given M and $[d]$, there is no guarantee that M, started in state $[d]$ and allowed to operate, will ever stop (i.e., will execute a computation).
+\par
+% Source PDF p. 97
+
+\textbf{Definition 2.8.} We say that M fails for the input $[d_{0}]$ if there is no computation by M beginning with the state $[d_{0}]$.
+
+For each state $[d_{i}]$, there is a unique $[d_{i+1}]$ such that $[d_{i}] \stackrel{M}{\rightarrow} [d_{i+1}]$. Hence failure of M for the input $[d_{0}]$ means that the sequence of states taken by M and beginning with $[d_{0}]$ is infinite—i.e., the machine never stops.
+
+Henceforth, the state $[d]$ will be denoted simply by some description d. The context will make clear the sense in which symbols such as d, $d_{i}$ are being used.
+\par
+

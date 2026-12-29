@@ -1,0 +1,106 @@
+\chapter*{2 The rho method}\addcontentsline{toc}{chapter}{2 The rho method}\markboth{2 The rho method}{2 The rho method}
+% Source PDF p. 148
+
+Suppose we know that a certain large odd integer n is composite; for example, we found that it fails one of the primality tests in §1. As mentioned before, this does not mean that we have any idea of what a factor of n might be. Of the methods we have encountered for testing primality, only the very slowest — trying to divide by the successive primes less than $\sqrt{n}$ — actually gives us a prime factor at the same time as it tells us that n is composite. All of the faster primality test algorithms are more indirect: they tell us that n must have proper factors, but not what they are.
+
+The method of trial division by primes $<\sqrt{n}$ can take more than $O(\sqrt{n})$ bit operations. The simplest algorithm which is substantially faster than this is J. M. Pollard's “rho method” (also called the “Monte Carlo” method) of factorization.
+
+% Source PDF p. 149
+
+The first step in the rho method is to choose an easily evaluated map from Z/nZ to itself, namely, a fairly simple polynomial with integer coefficients, such as $f(x) = x^{2} + 1$. Next, one chooses some particular value $x = x_{0}$ (perhaps $x_{0} = 1$ or 2, or perhaps it is a randomly generated integer) and computes the successive iterates of $f: x_{1} = f(x_{0})$, $x_{2} = f(f(x_{0}))$, $x_{3} = f(f(f(x_{0})))$, etc. That is, we define
+
+\[
+x _ {j + 1} = f (x _ {j}), \quad j = 0, 1, 2, \dots .
+\]
+
+Then we make comparisons between different $x_{j}$ 's, hoping to find two which are in different residue classes modulo n but in the same residue class modulo some divisor of n. Once we find such $x_{j}, x_{k}$, we have g.c.d. $(x_{j} - x_{k}, n)$ equal to a proper divisor of n, and we are done.
+\par
+% Source PDF p. 149
+
+\textit{Example 1.} Let us factor 91 by choosing $f(x) = x^2 + 1$, $x_0 = 1$. Then we have $x_1 = 2$, $x_2 = 5$, $x_3 = 26$, etc. We find that $g.c.d.(x_3 - x_2, n) = g.c.d.(21, 91) = 7$, so 7 is a factor. Of course, this is a trivial example: we could have found the factor 7 faster by trial division.
+
+In the rho method it is important to choose a polynomial $f(x)$ which maps Z/nZ to itself in a rather disjointed, “random” way. For example, we shall later see that $f(x)$ must not be a linear polynomial, and in fact, should not give a 1-to-1 map.
+
+Let us suppose that $f(x)$ is a “random” map from Z/nZ to itself, and compute how long we expect to have to wait before we have two iterations $x_{j}$ and $x_{k}$ such that $x_{j} - x_{k}$ has a nontrivial common factor with n. We do this by finding for a fixed divisor r of n (which, in practice, is not yet known to us) the average (taken over all maps from Z/nZ to itself and over all values $x_{0}$) of the first index k such that there exists j < k with $x_{j} \equiv x_{k} \mod r$. In other words, we regard $f(x)$ as a map from Z/rZ to itself and ask how many iterations are required before we encounter the first repetition of values $x_{k} = x_{j}$ in Z/rZ.
+
+\textit{Proposition V.2.1.} Let S be a set of r elements. Given a map f from S to S and an element $x_{0} \in S$, let $x_{j+1} = f(x_{j})$ for $j = 0, 1, 2, \ldots$. Let $\lambda$ be a positive real number, and let $\ell = 1 + [\sqrt{2\lambda r}]$. Then the proportion of pairs $(f, x_{0})$ for which $x_{0}, x_{1}, \ldots, x_{\ell}$ are distinct, where f runs over all maps from S to S and $x_{0}$ runs over all elements of S, is less than $e^{-\lambda}$.
+
+\textit{Proof.} The total number of pairs is $r^{r+1}$, because there are r choices of $x_{0}$, and for each of the r different $x \in S$ there are r choices of $f(x)$. How many pairs $(f, x_{0})$ are there for which $x_{0}, x_{1}, \ldots, x_{\ell}$ are distinct? There are r choices for $x_{0}$, there are r-1 choices for $f(x_{0}) = x_{1}$ (since this cannot equal $x_{0}$), there are r-2 choices for $f(x_{1}) = x_{2}$, and so on, until $f(x)$ has been defined for $x = x_{0}, x_{1}, \ldots, x_{\ell-1}$. Then the value of $f(x)$ for each of the $r - \ell$ remaining x is arbitrary, i.e., there are $r^{r-\ell}$ possibilities for those values. Hence, the total number of possible ways of choosing $x_{0}$ and assigning the values $f(x)$ so that $x_{0}, \ldots, x_{\ell}$ are distinct is:
+
+% Source PDF p. 150
+
+\[
+r ^ {r - \ell} \prod_ {j = 0} ^ {\ell} (r - j),
+\]
+
+and the proportion of pairs having the stated property (i.e., the above number divided by $r^{r+1}$) is
+
+\[
+r ^ {- \ell - 1} \prod_ {j = 0} ^ {\ell} (r - j) = \prod_ {j = 1} ^ {\ell} \left(1 - \frac {j}{r}\right).
+\]
+
+The proposition states that the log of this is less than $-\lambda$ (where $\ell = 1 + [\sqrt{2\lambda r}]$). To prove the proposition, then, we take the log of the product on the right, and use the fact that $\log(1-x) < -x$ for 0 < x < 1 (geometrically, this is simply the fact that the logarithm curve remains under the line which is tangent to it at the point $(1,0)$). Using the formula for the sum of the first $\ell$ integers, we have:
+
+\[
+\log \left(\prod_ {j = 1} ^ {\ell} \left(1 - \frac {j}{r}\right)\right) <   \sum_ {j = 1} ^ {\ell} - \frac {j}{r} = \frac {- \ell (\ell + 1)}{2 r} <   \frac {- \ell^ {2}}{2 r} <   \frac {- (\sqrt {2 \lambda r}) ^ {2}}{2 r} = - \lambda ,
+\]
+
+as required. This completes the proof of the proposition.
+
+The significance of Proposition V.2.1 is that it gives an estimate for the probable length of time of the rho method, provided that we assume that our polynomial behaves like an average map from Z/rZ to itself. Before explaining this estimate, we make a slight refinement of the rho method in the interest of efficiency.
+
+Recall that the rho method works by successively computing $x_{k} = f(x_{k-1})$ and comparing $x_{k}$ with the earlier $x_{j}$ until we find a pair satisfying $g.c.d.(x_{k} - x_{j}, n) = r > 1$. But as k becomes large, it becomes very time-consuming to have to compute $g.c.d.(x_{k} - x_{j}, n)$ for each j < k. We now describe a way to carry out the algorithm so as to make only one g.c.d. computation for each k. First, observe that, once there is a $k_{0}$ and $j_{0}$ such that $x_{k_{0}} \equiv x_{j_{0}} \mod r$ for some divisor $r|n$, we then have the same relation $x_{k} \equiv x_{j} \mod r$ for any pair of indices j, k having the same difference $k - j = k_{0} - j_{0}$. To see this, simply set $k = k_{0} + m$, $j = j_{0} + m$, and apply the polynomial f to both sides of the congruence $x_{k_{0}} \equiv x_{j_{0}} \mod r$ repeatedly, i.e., m times.
+
+We now describe how the rho algorithm works. We successively compute the $x_{k}$, and for each k we proceed as follows. Suppose k is an $(h+1)$-bit integer, i.e., $2^{h} \leq k < 2^{h+1}$. Let j be the largest h-bit integer: $j = 2^{h} - 1$. We compare $x_{k}$ with this particular $x_{j}$, i.e., we compute g.c.d. $(x_{k} - x_{j}, n)$. If this g.c.d. gives a nontrivial factor of n, we stop; otherwise we move on to $k + 1$.
+
+This modified approach has the advantage that we compute only one g.c.d. for each k. It has the disadvantage that we probably will not detect the first time there is a $k_{0}$ such that g.c.d. $(x_{k_{0}}-x_{j_{0}},n)=r>1$ for some $j_{0}<k_{0}$.
+
+% Source PDF p. 151
+
+However, before long we will detect such a pair $x_{k}$, $x_{j}$ whose difference has a common factor with n. Namely, suppose that $k_{0}$ has $h + 1$ bits. Set $j = 2^{h+1} - 1$ and $k = j + (k_{0} - j_{0})$, in which case j is the largest $(h + 1)$-bit integer and k is an $(h + 2)$-bit integer such that g.c.d. $(x_{k} - x_{j}, n) > 1$. Notice that we have $k < 2^{h+2} = 4 \cdot 2^{h} \leq 4k_{0}$.
+\par
+% Source PDF p. 151
+
+\textit{Example 2.} Let us return to Example 1 but compare each $x_{k}$ only with the particular $x_{j}$ for which $j$ is the largest integer $< k$ of the form $2^{h} - 1$. For $n = 91$, $f(x) = x^{2} + 1$, $x_{0} = 1$ we have $x_{1} = 2$, $x_{2} = 5$, $x_{3} = 26$ as before, and $x_{4} = 40$ (since $26^{2} + 1 \equiv 40 \mod 91$). Following the algorithm described above, we first find a factor of $n$ when we compute $g.c.d.(x_{4} - x_{3}, n) = g.c.d.(14, 91) = 7$.
+\par
+% Source PDF p. 151
+
+\textit{Example 3.} Factor 4087 using $f(x) = x^2 + x + 1$ and $x_0 = 2$.
+
+\textit{Solution.} Our computations proceed in the following order:
+
+$x_{1} = f(2) = 7; g.c.d.(x_{1} - x_{0}, n) = g.c.d.(7 - 2,4087) = 1;$
+
+$x_{2} = f(7) = 57; g.c.d.(x_{2} - x_{1}, n) = g.c.d.(57 - 7,4087) = 1;$
+
+$x_{3} = f(57) = 3307; g.c.d.(x_{3} - x_{1}, n) = g.c.d.(3307 - 7,4087) = 1;$
+
+$x_{4} \equiv f(3307) \equiv 2745 \mod 4087; g.c.d.(x_{4} - x_{3}, n)$ $= g.c.d.(2745 - 3307, 4087) = 1;$
+
+$x_{5} \equiv f(2745) \equiv 1343 \mod 4087; g.c.d.(x_{5} - x_{3}, n)$ $= g.c.d.(1343 - 3307, 4087) = 1;$
+
+$x_{6} \equiv f(1343) \equiv 2626 \mod 4087; g.c.d.(x_{6} - x_{3}, n)$ $= g.c.d.(2626 - 3307, 4087) = 1:$
+
+$x_{7} \equiv f(2626) \equiv 3734 \mod 4087; g.c.d.(x_{7} - x_{3}, n)$ $= g.c.d.(3734 - 3307, 4087) = 61.$
+
+Thus, we obtain $4087 = 61 \cdot 67$, and we are done.
+
+\textit{Proposition V.2.2.} Let n be an odd composite integer, and let r be a nontrivial divisor of n which is less than $\sqrt{n}$ (i.e., $r|n$, $1 < r < \sqrt{n}$; we suppose that we are trying to determine what r is). If a pair $(f, x_{0})$ consisting of a polynomial f with integer coefficients and an initial value $x_{0}$ is chosen which behaves like an average pair $(f, x_{0})$ in the sense of Proposition V.2.1 (with f a map from Z/rZ to itself and $x_{0}$ an integer), then the rho method will reveal the factor r in $O(\sqrt[n]{n}\log^{3}n)$ bit operations with a high probability. More precisely, there exists a constant C such that for any positive real number $\lambda$ the probability that the rho method fails to find a nontrivial factor of n in $C\sqrt{\lambda}\sqrt[n]{n}\log^{3}n$ bit operations is less than $e^{-\lambda}$.
+
+\textit{Proof.} Let $C_1$ be a constant such that $g.c.d.(y - z, n)$ can be computed in $C_1 \log^3 n$ bit operations whenever $y, z \leq n$ (see §I.3). Let $C_2$ be a constant such that the least nonnegative residue of $f(x)$ modulo $n$ can be computed in $C_2 \log^2 n$ bit operations whenever $x < n$ (see §I.1). If $k_0$ is the first index for which there exists $j_0 < k_0$ with $x_{k_0} \equiv x_{j_0} \mod r$, then the rho algorithm as described above finds r in the k-th step, where $k < 4k_{0}$. (Strictly speaking, it could happen that $x_{k} - x_{j}$ has a larger g.c.d. with n, i.e., g.c.d. $((x_{k} - x_{j})/r, n/r) > 1$; but the chance of a random integer having nontrivial g.c.d. with n/r is small, especially if n is a product of a small number of large primes. So we shall neglect this possibility, which at worse would have the effect of requiring a slightly larger constant C in the proposition.)
+
+% Source PDF p. 152
+
+Thus, the number of bit operations needed to find r is bounded by $4k_{0}(C_{1}log^{3}n + C_{2}log^{2}n)$. According to Proposition V.2.1, the probability that $k_{0}$ is greater than $1 + \sqrt{2\lambda r}$ is less than $e^{-\lambda}$. If $k_{0}$ is not greater than $1 + \sqrt{2\lambda r}$, then the number of bit operations needed to find r is bounded by (here we use the fact that $r < \sqrt{n}$):
+
+\[
+4 (1 + \sqrt {2 \lambda r}) (C _ {1} \log^ {3} n + C _ {2} \log^ {2} n) <   4 (1 + \sqrt {2} \sqrt {\lambda} \sqrt [ 4 ]{n}) (C _ {1} \log^ {3} n + C _ {2} \log^ {2} n).
+\]
+
+If we choose C slightly greater than $4\sqrt{2}(C_{1} + C_{2})$ (so as to take care of the added 1), we conclude, as claimed, that the factor r will be found in $C\sqrt{\lambda}\sqrt[4]{n}\log^{3}n$ bit operations, unless we made an unfortunate choice of $(f, x_{0})$, of which the likelihood is less than $e^{-\lambda}$.
+
+\textit{Remarks.} 1. The basic assumption underlying the rho method is that polynomials can be found which behave like random maps in the sense of Proposition V.2.1. This has not been proved. However, practical experience factoring numbers by the rho method suggests that the “average” polynomial behaves like the “average” map, and that some very simple polynomials (the most popular one being $f(x) = x^{2} + 1$) have this “average” property.
+
+2. According to Proposition V.2.2, if we choose $\lambda$ large enough to have confidence in success — for example, $e^{-\lambda}$ is only about 0.0001 for $\lambda = 9$ — then we know that for an average pair $(f, x_0)$ we are almost certain to factor $n$ in $3C\sqrt[4]{n} log^3 n$ bit operations.
+\par
+

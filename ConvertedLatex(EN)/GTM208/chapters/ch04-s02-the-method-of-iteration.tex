@@ -1,0 +1,410 @@
+\section*{4.2 The Method of Iteration}\addcontentsline{toc}{section}{4.2 The Method of Iteration}
+% Source PDF p. 185
+
+The term iteration can be applied to any repetitive process, but traditionally it refers to an algorithm of the following nature:
+
+\[
+\fitformula{x _ {0} \text {   given,   } x _ {n + 1} = F x _ {n}, \quad n = 0, 1, 2, \dots}\tag{1}
+\]
+
+We can also write $x_{n} = F^{n}x_{0}$, where $F^{0}$ is the identity map and $F^{n+1} = F \circ F^{n}$. In such a procedure, the entities $x_{0}, x_{1}, \ldots$ are usually elements in some topological space X, and the map $F : X \to X$ should be continuous. If $\lim_{n \to \infty} x_{n}$ exists, then it is a fixed point of F, because
+
+\[
+\fitformula{F (\lim x _ {n}) = \lim F x _ {n} = \lim x _ {n + 1} = \lim x _ {n}}\tag{2}
+\]
+
+The method of iteration can be considered as one technique for finding fixed points of operators.
+
+The Contraction Mapping Theorem (due to Banach, 1922) is an elegant and powerful tool for establishing that the sequence defined in Equation (1) converges. We require the notion of a contraction, or contractive mapping.
+
+% Source PDF p. 186
+
+Such a mapping is defined from a metric space $X$ into itself and satisfies an inequality
+
+\[
+\fitformula{d (F x, F y) \leqslant \theta d (x, y) \quad (x, y \in X)}\tag{3}
+\]
+
+in which $\theta$ is a positive constant less than 1. Complete metric spaces were the subject of Problem 48 in Section 1.2, page 15. Every Banach space is necessarily a complete metric space, it being assumed that the distance function is $d(x,y)=\left\|x-y\right\|$. A closed set in a Banach space is also a complete metric space. Since most of our examples occur in this setting, the reader will lose very little generality by letting X be a closed subset of a Banach space in the Contraction Mapping Theorem.
+\par
+% Source PDF p. 186
+
+\noindent\textbf{Theorem 1.} Contraction Mapping Theorem. If F is a contraction on a complete metric space X, then F has a unique fixed point $\xi$. The point $\xi$ is the limit of every sequence generated from an arbitrary point x by iteration
+
+\[
+\fitformula{[ x, F x, F ^ {2} x, \dots ] \qquad (x \in X)}
+\]
+
+\noindent\textbf{Proof.} Reverting to the previous notation, we select $x_0$ arbitrarily in $X$ and define $x_{n+1} = Fx_n$ for $n = 0, 1, 2, \ldots$. We have
+
+\[
+\fitformula{d (x _ {n}, x _ {n - 1}) = d (F x _ {n - 1}, F x _ {n - 2}) \leqslant \theta d (x _ {n - 1}, x _ {n - 2})}
+\]
+
+This argument can be repeated, and we conclude that
+
+\[
+\fitformula{d (x _ {n}, x _ {n - 1}) \leqslant \theta^ {n - 1} d (x _ {1}, x _ {0})}\tag{4}
+\]
+
+In order to establish the Cauchy property of the sequence $[x_{n}]$, let n > N and m > N. There is no loss of generality in supposing that $m \geqslant n$. Then from Equation (4),
+
+\[
+\fitformula{\begin{array}{r l} & {d (x _ {m}, x _ {n}) \leqslant d (x _ {m}, x _ {m - 1}) + d (x _ {m - 1}, x _ {m - 2}) + \dots + d (x _ {n + 1}, x _ {n})} \\ & {\quad \leqslant \left[ \theta^ {m - 1} + \theta^ {m - 2} + \dots + \theta^ {n} \right] d (x _ {1}, x _ {0})} \\ & {\quad \leqslant \left[ \theta^ {N} + \theta^ {N + 1} + \dots \right] d (x _ {1}, x _ {0})} \\ & {\quad = \theta^ {N} (1 - \theta) ^ {- 1} d (x _ {1}, x _ {0})} \end{array}}
+\]
+
+Since $0 \leqslant \theta < 1$, $\lim_{N \to \infty} \theta^{N} = 0$. This proves the Cauchy property. Since the space $X$ is complete, the sequence converges to a point $\xi$. Since the contractive property implies directly that $F$ is continuous, the argument in Equation (2) shows that $\xi$ is a fixed point of $F$.
+
+If $\eta$ is also a fixed point of $F$, then we have
+
+\[
+\fitformula{d (\xi , \eta) = d (F \xi , F \eta) \leqslant \theta d (\xi , \eta)}\tag{5}
+\]
+
+If $\xi \neq \eta$, then $d(\xi, \eta) > 0$, and Inequality (5) leads to the contradiction $\theta \geqslant 1$. This proves the uniqueness of the fixed point.
+
+% Source PDF p. 187
+
+The iterative procedure is well illustrated by a Fredholm integral equation, $x = Fx$, where
+
+\[
+\fitformula{(F x) (t) = \int_ {0} ^ {1} K (s, t, x (s)) d s + w (t) \quad (0 \leqslant t \leqslant 1)}\tag{6}
+\]
+
+It is assumed that $w$ is continuous and that $K(s, t, r)$ is continuous on the domain in $\mathbb{R}^3$ defined by the inequalities
+
+\[
+\fitformula{0 \leqslant s \leqslant 1 \quad 0 \leqslant t \leqslant 1 \quad - \infty <   r <   \infty}
+\]
+
+We will seek a solution $x$ in the space $C[0,1]$. This space is complete if it is given the standard norm
+
+\[
+\fitformula{\left\| x \right\| _ {\infty} = \sup _ {t} | x (t) |}
+\]
+
+In order to see whether $F$ is a contraction, we estimate $\| Fu - Fv\|$:
+
+\[
+\fitformula{\left| (F u) (t) - (F v) (t) \right| \leqslant \int_ {0} ^ {1} \left| K (s, t, u (s)) - K (s, t, v (s)) \right| d s}\tag{7}
+\]
+
+If $K$ satisfies a Lipschitz condition of the type
+
+\[
+\fitformula{| K (s, t, \xi) - K (s, t, \eta) | \leqslant \theta | \xi - \eta | \quad (\theta <   1)}\tag{8}
+\]
+
+then from Equation (7) we get
+
+\[
+\fitformula{\left| (F u) (t) - (F v) (t) \right| \leqslant \theta \| u - v \|}
+\]
+
+and the contraction condition
+
+\[
+\fitformula{\left\| F u - F v \right\| \leqslant \theta \| u - v \|}\tag{9}
+\]
+
+By Banach's theorem, the iteration $x_{n+1} = Fx_{n}$ leads to a solution, starting from any function $x_{0}$ in C[0,1]. This proves the following result.
+\par
+% Source PDF p. 187
+
+\noindent\textbf{Theorem 2.} If K satisfies the hypotheses in the preceding paragraph, then the integral equation (6) has a unique solution in the space C[0,1].
+\par
+% Source PDF p. 187
+
+\noindent\textbf{Example 1.} Consider the nonlinear Fredholm equation
+
+\[
+\fitformula{x (t) = \frac {1}{2} \int_ {0} ^ {1} \cos (s t x (s)) d s}\tag{10}
+\]
+
+By the mean value theorem,
+
+\[
+\fitformula{| \cos (s t \xi) - \cos (s t \eta) | = | \sin (s t \zeta) | | s t \xi - s t \eta | \leqslant | \xi - \eta |}
+\]
+
+% Source PDF p. 188
+
+Thus the preceding theory is applicable with $\theta = \frac{1}{2}$. If the iteration is begun with $x_{0} = 0$, the next two steps are $x_{1}(t) = \frac{1}{2}$ and $x_{2}(t) = t^{-1}\sin(t/2)$. The next element in the sequence is given by
+
+\[
+\fitformula{x _ {3} (t) = \frac {1}{2} \int_ {0} ^ {1} \cos \left(t \sin \frac {s}{2}\right) d s}
+\]
+
+This integration cannot be effected in elementary functions. In fact, it is analogous to the Bessel function $J_{0}$, whose definition is
+
+\[
+\fitformula{J _ {0} (z) = \frac {1}{\pi} \int_ {0} ^ {\pi} \cos (z \sin \theta) d \theta}
+\]
+
+If the iteration method is to be continued in this example, numerical procedures for indefinite integration will be needed.
+
+The method of iteration can also be applied to differential equations, usually by first turning them into equivalent integral equations. The procedure is of great theoretical importance, as it is capable of yielding existence theorems with very little effort. We present some important theorems to illustrate this topic.
+\par
+% Source PDF p. 188
+
+\noindent\textbf{Theorem 3.} Let S be an interval of the form $S = [0, b]$. Let f be a continuous map of $S \times R$ to R. Assume a Lipschitz condition in the second argument:
+
+\[
+\fitformula{\left| f (s, t _ {1}) - f (s, t _ {2}) \right| \leqslant \lambda \left| t _ {1} - t _ {2} \right|}
+\]
+
+where $\lambda$ is a constant depending only on f. Then the initial-value problem
+
+\[
+\fitformula{x ^ {\prime} (s) = f (s, x (s)) \qquad x (0) = \beta}
+\]
+
+has a unique solution in $C(S)$.
+
+\noindent\textbf{Proof.} We introduce a new norm in $C(S)$ by defining
+
+\[
+\fitformula{\left| \left| x \right| \right| _ {w} = \sup _ {s \in S} | x (s) | e ^ {- 2 \lambda s}}
+\]
+
+The space $C(S)$, accompanied by this norm, is complete. Since the initial-value problem is equivalent to the integral equation
+
+\[
+\fitformula{x = A x \quad (A x) (s) = \beta + \int_ {0} ^ {s} f (t, x (t)) d t \quad x \in C (S)}
+\]
+
+all we have to do is show that the mapping A has a fixed point. In order for the Contraction Mapping Theorem to be used, it suffices to establish that A is a contraction. Let $u, v \in C(S)$. Then we have, for $0 \leqslant s \leqslant b$,
+
+\[
+\fitformula{\begin{array}{r l} \big | (A u - A v) (s) \big | & \leqslant \int_ {0} ^ {s} \big | f (t, u (t)) - f (t, v (t)) \big | d t \\ & \leqslant \int_ {0} ^ {s} \lambda \big | u (t) - v (t) \big | d t \\ & = \lambda \int_ {0} ^ {s} e ^ {2 \lambda t} e ^ {- 2 \lambda t} \big | u (t) - v (t) \big | d t \\ & \leqslant \lambda \big \| u - v \big \| _ {w} \int_ {0} ^ {s} e ^ {2 \lambda t} d t \\ & \leqslant \lambda \big \| u - v \big \| _ {w} (2 \lambda) ^ {- 1} e ^ {2 \lambda s} \end{array}}
+\]
+
+% Source PDF p. 189
+
+From this we conclude that
+
+\[
+\fitformula{e ^ {- 2 \lambda s} | (A u - A v) (s) | \leqslant \frac {1}{2} \| u - v \| _ {w}}
+\]
+
+and that
+
+\[
+\fitformula{\left\| A u - A v \right\| _ {w} \leqslant \frac {1}{2} \left\| u - v \right\| _ {w}}
+\]
+\par
+% Source PDF p. 189
+
+\noindent\textbf{Example 2.} Does the following initial value problem have a solution in the space $C[0,10]$?
+
+\[
+\fitformula{x ^ {\prime} = \cos (x e ^ {s}) \quad x (0) = 0}
+\]
+
+This is an illustration of the general theory in which $f(s,t) = \cos (te^s)$. By the mean value theorem,
+
+\[
+\fitformula{\left| f (s, t _ {1}) - f (s, t _ {2}) \right| = \left| \frac {\partial f}{\partial t} (s, \tau) \right| \left| t _ {1} - t _ {2} \right|}
+\]
+
+For $0 \leqslant s \leqslant 10$ and $t \in \mathbb{R}$,
+
+\[
+\fitformula{\left| \frac {\partial f}{\partial t} \right| = | - \sin (t e ^ {s}) e ^ {s} | \leqslant e ^ {1 0}}
+\]
+
+Hence, the hypothesis of Theorem 3 is satisfied, and our problem has a unique solution in C[0,10].
+\par
+% Source PDF p. 189
+
+\noindent\textbf{Example 3.} If f is continuous but does not satisfy the Lipschitz condition in Theorem 3, the conclusions of the theorem may fail. For example, the problem $x' = x^{2/3}$, $x(0) = 0$ has two solutions, $x(s) = 0$ and $x(s) = s^{3}/27$. There is no Lipschitz condition of the form
+
+\[
+\fitformula{\left| t _ {1} ^ {2 / 3} - t _ {2} ^ {2 / 3} \right| \leqslant \lambda \left| t _ {1} - t _ {2} \right|}
+\]
+
+(Consider the implications of this inequality when $t_2 = 0$.)
+\par
+% Source PDF p. 189
+
+\noindent\textbf{Example 4.} The problem $x' = x^{2}$, $x(0) = 1$ does not conform to the hypotheses of Theorem 3 because there is no Lipschitz condition. By appealing to other theorems in the theory of differential equations, one can conclude that there is a solution in some interval about the initial point s = 0.
+
+In order for us to handle systems of differential equations, the preceding theorem must be extended. A system of n differential equations accompanied by initial values has this form:
+
+\[
+\fitformula{\begin{array}{l l} x _ {1} ^ {\prime} (s) = f _ {1} (s, x _ {1} (s), x _ {2} (s), \ldots , x _ {n} (s)) & x _ {1} (0) = 0 \\ x _ {2} ^ {\prime} (s) = f _ {2} (s, x _ {1} (s), x _ {2} (s), \ldots , x _ {n} (s)) & x _ {2} (0) = 0 \\ \dots \dots & \dots \dots \\ x _ {n} ^ {\prime} (s) = f _ {n} (s, x _ {1} (s), x _ {2} (s), \ldots , x _ {n} (s)) & x _ {n} (0) = 0 \end{array}}
+\]
+
+The right way of viewing this is as a single equation involving a function $x : S \to R^{n}$, where S is an interval of the form $[0, b]$. Likewise, we must have a function $\mathbf{f}: S \times \mathbb{R}^n \to \mathbb{R}^n$. We then adopt any convenient norm on $\mathbb{R}^n$, and define the norm of $\mathbf{x}$ to be
+
+% Source PDF p. 190
+
+\[
+\fitformula{\left\| \mathbf {x} \right\| _ {w} = \sup _ {s \in S} e ^ {- 2 \lambda s} \left\| \mathbf {x} (s) \right\|}
+\]
+
+The Lipschitz condition on $\mathbf{f}$ is
+
+\[
+\fitformula{\left\| \mathbf {f} (s, \mathbf {u}) - \mathbf {f} (s, \mathbf {v}) \right\| \leqslant \lambda \| \mathbf {u} - \mathbf {v} \| \quad \mathbf {u}, \mathbf {v} \in \mathbb {R} ^ {n}}
+\]
+
+The setting for the theorem is now $C(S, \mathbb{R}^n)$, which is the space of all continuous maps $\mathbf{x}: S \to \mathbb{R}^n$, normed with $\| \cdot \|_w$. The equation $\mathbf{x}'(s) = \mathbf{f}(s, \mathbf{x}(s))$ now represents the system of differential equations referred to earlier. For further discussion see the book by Edwards [Edw], pp. 153-155.
+
+The use of iteration to solve differential equations predates Banach's result by many years. Ince [4] says that it was probably known to Cauchy, but was apparently first published by Liouville in 1838. Picard described it in its general form in 1893. It is often referred to as Picard iteration. It is rarely used directly in the numerical solution of initial value problems because the step-by-step methods of numerical integration are superior. Here is an artificial example to show how it works.
+\par
+% Source PDF p. 190
+
+\noindent\textbf{Example 5.}
+
+\[
+\fitformula{x ^ {\prime} = 2 t (1 + x) \quad x (0) = 0}
+\]
+
+The formula for the Picard iteration in this example is
+
+\[
+\fitformula{x _ {n + 1} (t) = \int_ {0} ^ {t} 2 s (1 + x _ {n} (s)) d s = t ^ {2} + \int_ {0} ^ {t} 2 s x _ {n} (s) d s}
+\]
+
+If $x_0 = 0$, then successive computations yield
+
+\[
+\fitformula{x _ {1} (t) = t ^ {2} \quad x _ {2} (t) = t ^ {2} + \frac {1}{2} t ^ {4} \quad x _ {3} (t) = t ^ {2} + \frac {1}{2} t ^ {4} + \frac {1}{6} t ^ {6}}
+\]
+
+It appears that we are producing the partial sums in the Taylor series for $e^{t^{2}} - 1$, and one verifies readily that this is indeed the solution.
+
+In some applications it is useful to have the following extension of Banach's Theorem:
+\par
+% Source PDF p. 190
+
+\noindent\textbf{Theorem 4.} Let F be a mapping of a complete metric space into itself such that for some m, $F^{m}$ is contractive. Then F has a unique fixed point. It is the limit of every sequence $[F^{k}x]$, for arbitrary x.
+
+\noindent\textbf{Proof.} Since $F^m$ is contractive, it has a unique fixed point $\xi$ by Theorem 1. Then
+
+\[
+\fitformula{F \xi = F (F ^ {m} \xi) = F ^ {m + 1} \xi = F ^ {m} (F \xi)}
+\]
+
+% Source PDF p. 191
+
+This shows that $F\xi$ is also a fixed point of $F^{m}$. By the uniqueness of $\xi$, $F\xi = \xi$. Thus F has at least one fixed point (namely $\xi$), and $\xi$ can be obtained by iteration using the function $F^{m}$. If x is any fixed point of F, then
+
+\[
+\fitformula{F x = x \qquad F ^ {2} x = x \dots \qquad F ^ {m} x = x}
+\]
+
+Thus $x$ is a fixed point of $F^m$, and $x = \xi$.
+
+It remains to be proved that the sequence $F^n x$ converges to $\xi$ as $n \to \infty$. Observe that for $i \in \{1, 2, \ldots, m\}$ we have
+
+\[
+\fitformula{F ^ {n m + i} x = F ^ {n m} (F ^ {i} x) \rightarrow \xi \mathrm{as} n \rightarrow \infty}
+\]
+
+by the first part of the proof. If $\varepsilon > 0$, we can select an integer $N$ having the property
+
+\[
+\fitformula{n \geqslant N \quad \Longrightarrow \quad d (F ^ {n m + i} x, \xi) <   \varepsilon \quad (1 \leqslant i \leqslant m)}
+\]
+
+Since each integer $j$ greater than $Nm$ can be written as $j = nm + i$, where $n \geqslant N$ and $1 \leqslant i \leqslant m$, we have
+
+\[
+\fitformula{j > N m \quad \Longrightarrow \quad d (F ^ {j} x, \xi) <   \varepsilon}
+\]
+
+This proves that $\lim F^j x = \xi$.
+
+To illustrate the application of this theorem, we consider a linear Volterra integral equation, which typically would have the form
+
+\[
+\fitformula{x (t) = \int_ {a} ^ {t} K (t, s) x (s) d s + v (t) \quad x \in C [ a, b ]}\tag{11}
+\]
+
+(The presence of an indefinite integral classifies this as a Volterra equation.) Equation (11) can be written as
+
+\[
+\fitformula{x = A x + v}
+\]
+
+in which A is a linear operator defined by writing
+
+\[
+\fitformula{(A x) (t) = \int_ {a} ^ {t} K (t, s) x (s) d s}
+\]
+
+It is clear that
+
+\[
+\fitformula{\left| (A x) (t) \right| \leqslant \left\| K \right\| _ {\infty} \left\| x \right\| _ {\infty} (t - a)}
+\]
+
+From this it follows that
+
+\[
+\fitformula{\begin{array}{r l} \left| (A ^ {2} x) (t) \right| & \leqslant \int_ {a} ^ {t} \left| K (t, s) \right| \left| (A x) (s) \right| d s \\ & \leqslant \int_ {a} ^ {t} \left| K (t, s) \right| \left\| K \right\| _ {\infty} \left\| x \right\| _ {\infty} (s - a) d s \\ & \leqslant \left\| K \right\| _ {\infty} ^ {2} \left\| x \right\| _ {\infty} \frac {(t - a) ^ {2}}{2} \end{array}}
+\]
+
+% Source PDF p. 192
+
+Repetition of this argument leads to the estimate
+
+\[
+\fitformula{\left| (A ^ {n} x) (t) \right| \leqslant \left\| K \right\| _ {\infty} ^ {n} \left\| x \right\| _ {\infty} \frac {(t - a) ^ {n}}{n !} \leqslant \left\| K \right\| _ {\infty} ^ {n} \left\| x \right\| _ {\infty} \frac {(b - a) ^ {n}}{n !}}
+\]
+
+This tells us that
+
+\[
+\fitformula{\left\| A ^ {n} \right\| \leqslant c ^ {n} / n! \quad c = \left\| K \right\| _ {\infty} (b - a)}
+\]
+
+Now select $m$ so that $\| A^m \| < 1$. Denote the right side of Equation (11) by $(Fx)(t)$, so that $Fx = Ax + v$. Then
+
+\[
+\fitformula{\begin{array}{l} {F ^ {2} x = A ^ {2} x + A v + v} \\ {F ^ {3} x = A ^ {3} x + A ^ {2} v + A v + v} \end{array}}
+\]
+
+and so on. Thus
+
+\[
+\fitformula{\left\| F ^ {m} x - F ^ {m} y \right\| = \left\| A ^ {m} x - A ^ {m} y \right\| \leqslant \left\| A ^ {m} \right\| \left\| x - y \right\|}
+\]
+
+This shows that $F^{m}$ is a contraction. By Theorem 4, F has a unique fixed point, which can be obtained by iteration of the map F. Observe that this conclusion is reached without making strong assumptions about the kernel K. Our work establishes the following existence theorem.
+\par
+% Source PDF p. 192
+
+\noindent\textbf{Theorem 5.} Let v be continuous on $[a,b]$ and let K be continuous on the square $[a,b]\times[a,b]$. Then the integral equation
+
+\[
+\fitformula{x (t) = \int_ {a} ^ {t} K (s, t) x (s) d s + v (t)}
+\]
+
+has a unique solution in $C[a,b]$.
+
+The next theorem concerns the solvability of a nonlinear equation $F(x) = b$ in a Hilbert space. The result is due to Zarantonello [Za].
+\par
+% Source PDF p. 192
+
+\noindent\textbf{Theorem 6.} Let $F$ be a mapping of a Hilbert space into itself such that
+
+\[
+\fitformula{\begin{array}{r l} & {(a) \langle F x - F y, x - y \rangle \geqslant \alpha \big \| x - y \big \| ^ {2} (\alpha > 0)} \\ & {(b) \big \| F x - F y \big \| \leqslant \beta \big \| x - y \big \|} \end{array}}
+\]
+
+Then $F$ is surjective and injective. Consequently, $F^{-1}$ exists.
+
+\noindent\textbf{Proof.} The injectivity follows at once from (a): If $x \neq y$, then $Fx \neq Fy$. For the surjectivity, let w be any point in the Hilbert space. It is to be proved that, for some x, Fx = w. It is equivalent to prove, for any $\lambda > 0$, that an x exists satisfying $x - \lambda(Fx - w) = x$. Define $Gx = x - \lambda(Fx - w)$, so that our task is to prove the existence of a fixed point for G. The Contraction Mapping
+
+% Source PDF p. 193
+
+Theorem will be applied. To prove that $G$ is a contraction, we let $\lambda = \alpha / \beta^2$ in the following calculation:
+
+\[
+\fitformula{\begin{array}{r l} \left\| G x - G y \right\| ^ {2} & = \left\| x - \lambda (F x - w) - y + \lambda (F y - w) \right\| ^ {2} \\ & = \left\| x - y - \lambda (F x - F y) \right\| ^ {2} \\ & = \left\| x - y \right\| ^ {2} - 2 \lambda \langle F x - F y, x - y \rangle + \lambda^ {2} \left\| F x - F y \right\| ^ {2} \\ & \leqslant \left\| x - y \right\| ^ {2} - 2 \lambda \alpha \left\| x - y \right\| ^ {2} + \lambda^ {2} \beta^ {2} \left\| x - y \right\| ^ {2} \\ & = \left\| x - y \right\| ^ {2} (1 - 2 \lambda \alpha + \lambda^ {2} \beta^ {2}) \\ & = \left\| x - y \right\| ^ {2} (1 - 2 \alpha^ {2} / \beta^ {2} + \alpha^ {2} / \beta^ {2}) \\ & = \left\| x - y \right\| ^ {2} (1 - \alpha^ {2} / \beta^ {2}) \end{array}}
+\]
+\par
+

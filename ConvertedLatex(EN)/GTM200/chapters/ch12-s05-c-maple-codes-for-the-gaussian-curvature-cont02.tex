@@ -1,0 +1,96 @@
+\section*{12.5 C. Maple Codes for the Gaussian Curvature}\addcontentsline{toc}{section}{12.5 C. Maple Codes for the Gaussian Curvature}
+% Source PDF p. 351
+
+Part (e) of Exercise 4.4.8 shows that, in natural coordinates, one has:
+
+\[
+\left( \begin{array}{c c} F ^ {2} R _ {1} ^ {1} & F ^ {2} R _ {2} ^ {1} \\ F ^ {2} R _ {1} ^ {2} & F ^ {2} R _ {2} ^ {2} \end{array} \right) = K \left( \begin{array}{c c} y ^ {2} \mathcal {L} _ {y ^ {2}} & - y ^ {1} \mathcal {L} _ {y ^ {2}} \\ - y ^ {2} \mathcal {L} _ {y ^ {1}} & y ^ {1} \mathcal {L} _ {y ^ {1}} \end{array} \right).
+\]
+
+These, together with (12.5.10)-(12.5.13), lead to the following computational formulas for the Gaussian curvature $K$:
+
+(12.5.14)
+
+\[
+K = \frac {\left(G _ {x v} - G _ {y u}\right) v + 2 G G _ {u u} + 2 H G _ {u v} - G _ {u} G _ {u} - G _ {v} H _ {u}}{v \mathcal {L} _ {v}}\tag{12.5.15}
+\]
+
+\[
+\boxed {K = \frac {(H _ {y u} - H _ {x v}) u + 2 H H _ {v v} + 2 G H _ {v u} - H _ {v} H _ {v} - H _ {u} G _ {v}}{u \mathcal {L} _ {u}}}\tag{12.5.16}
+\]
+
+\[
+K = \frac {(G _ {y u} - G _ {x v}) u + 2 H G _ {v v} + 2 G G _ {u v} - G _ {v} H _ {v} - G _ {v} G _ {u}}{- u \mathcal {L} _ {v}}
+\]
+
+% Source PDF p. 352
+
+(12.5.17)
+
+$\boxed{K = \frac{(H_{xv} - H_{yu})v + 2GH_{uu} + 2HH_{vu} - H_uG_u - H_uH_v}{-v\mathcal{L}_u}}$
+
+Since
+
+\[
+u \mathcal {L} _ {u} + v \mathcal {L} _ {v} = 2 \mathcal {L} = F ^ {2}
+\]
+
+by Euler's theorem, we also have
+
+\[
+\begin{array}{r l} {F ^ {2} K =} & {\left(G _ {x v} - G _ {y u}\right) v + \left(H _ {y u} - H _ {x v}\right) u} \\ & {+ 2 \left(G G _ {u u} + H H _ {v v}\right) + 2 \left(H G _ {u v} + G H _ {v u}\right)} \\ & {- \left(G _ {u} G _ {u} + H _ {v} H _ {v}\right) - \left(G _ {v} H _ {u} + H _ {u} G _ {v}\right).} \end{array}\tag{12.5.18}
+\]
+
+This is a rather symmetric looking formula for K. However, it turns out to be not as computationally friendly as we thought it would be.
+
+We conclude this section with the Maple code for implementing (12.5.14). For concreteness, we also include a specific example. Review (12.5.5).
+
+{\singlespacing\small\begin{verbatim}
+> K:=proc(F)
+> local L,Lx,Ly,Lu,Lv,Lxv,Lyu,Luu,Luv,Lvv,D,
+    G,H,Gu,Gv,Guu,Guv,Gxv,Gyu,Hu,K;
+> L:=F^2/2;
+> Lx:=diff(L,x);
+> Ly:=diff(L,y);
+> Lu:=diff(L,u);
+> Lv:=diff(L,v);
+> Lxv:=diff(Lx,v);
+> Lyu:=diff(Ly,u);
+> Luu:=diff(Lu,u);
+> Luv:=diff(Lu,v);
+> Lvv:=diff(Lv,v);
+> D:=simplify(2*(Luu*Lvv-Luv*Luv));
+> G:=simplify(((Lx*Lvv-Ly*Luv)+(Lyu-Lxv)*Lv)/D);
+> H:=simplify(((Ly*Luu-Lx*Luv)+(Lxv-Lyu)*Lu)/D);
+> Gu:=diff(G,u);
+> Gv:=diff(G,v);
+> Guu:=diff(Gu,u);
+> Guv:=diff(Gu,v);
+> Gxv:=diff(Gv,x);
+> Gyu:=diff(Gu,y);
+> Hu:=diff(H,u);
+> K:=((Gxv-Gyu)*v+2*G*Guu+2*H*Guv-Gu*Gu-Gv*Hu)/(v*Lv);
+> simplify(K);
+> end:
+> F:=sqrt(u^2+sinh(x)^2*v^2)+tanh(x)*u;
+> K(F);
+\end{verbatim}
+}
+
+% Source PDF p. 353
+
+\[
+\begin{array}{l} - 1 / 4 \\ \text { bytes   used } = 1 2 9 1 9 7 5 4 8, \text { alloc } = 1 1 1 3 9 0 8 0, \text { time } = 1 2 5. 0 6 \end{array}
+\]
+
+In the above code, the Finsler function is in arbitrary coordinates! See the abbreviation chart (12.5.5). At the end, the specific example entered is
+
+\[
+F (x, y; u, v) := \sqrt {u ^ {2} + \sinh^ {2} (x) v ^ {2}} + u \tanh (x).\tag{12.5.19}
+\]
+
+Its Gaussian curvature happens to be a negative constant, with value $-\frac{1}{4}$. We explain the origin of this example in §12.6.
+
+For further information about machine computations in differential geometry, see Oprea [Op] (which uses Maple) and Gray [Gr] (which uses Mathematica).
+\par
+

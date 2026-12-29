@@ -1,0 +1,169 @@
+\subsection*{Universal Machines}\addcontentsline{toc}{subsection}{Universal Machines}
+% Source PDF p. 173
+
+Our main goal in this chapter is to prove that there is a computable partial function $\Psi:N^{2}\to N$ such that if $\phi_{n}$ is the function
+
+\[
+\phi_ {n} (x) = \Psi (n, x),
+\]
+
+then $\phi_{0},\phi_{1},\ldots$ is an enumeration of all computable partial functions. This is in sharp contrast with the observation in the previous chapter that there is no such enumeration of the total computable functions of one variable.
+
+We will code register machine programs by natural numbers, and we will arrange the coding so that each number codes a program. If $P_{n}$ is the program with code n, then $\phi_{n}(x)$ will be the result of running $P_{n}$ on input x.
+
+The register machine computing $\Psi$ is a universal register machine. It behaves like a modern compiler. If f is a computable function, we find e such that $f = \phi_{e}$ and compute $f(x)$ by computing $\Psi(e, x)$.
+
+Our first task is to code register machine programs. We will use a more subtle coding than the one of Chap. 9 to insure that every natural number codes a program.
+
+\[
+\text {   Let   } \pi : \mathbb {N} \times \mathbb {N} \to \mathbb {N} \text {   by   } \pi (m, n) = 2 ^ {m} (2 n + 1) - 1.
+\]
+\par
+% Source PDF p. 173
+
+\noindent\textbf{Lemma 10.1} $\pi$ is a bijection, and both $\pi$ and $\pi^{-1}$ are computable (indeed primitive recursive). $^{1}$
+
+\noindent\textit{Proof} Clearly $\pi$ is primitive recursive. To calculate $\pi^{-1}(x)$, factor $x+1=yz$, where y is a power of 2 and z is odd. Then $m=\log_{2}y$ and $n=\frac{z-1}{2}$. $\square$
+
+% OCR page-note fragment: $\mathbb{N}^2$
+
+\footnotetext[1]{In Exercise 14.25 we give a different pairing function that gives Cantor's diagonal enumeration of $N^{2}$}
+
+% Source PDF p. 174
+
+Once we can code pairs, it is easy to code triples. We view $(a,b,c)$ as $((a,b),c)$. Let $\psi : \mathbb{N}^3 \to \mathbb{N}$ by
+
+\[
+\psi (p, q, r) = \pi (\pi (p, q), r).
+\]
+
+Let $I$ be the set of all instructions for register machines. There is $\alpha: I \to \mathbb{N}$ a computable bijection.
+
+\[
+\alpha (\mathrm{HALT}) = 0
+\]
+
+\[
+\alpha (\mathrm{Z} (n)) = 4 (n - 1) + 1
+\]
+
+\[
+\alpha (\mathrm{S} (n)) = 4 (n - 1) + 2
+\]
+
+\[
+\alpha (\mathrm{T} (m, n)) = 4 (\pi (m - 1, n - 1)) + 3
+\]
+
+\[
+\alpha (\mathrm{J} (m, n, r)) = 4 (\psi (m - 1, n - 1, r - 1)) + 4.
+\]
+
+$\alpha$ is easy to decode. For example, for what $i$ is $\alpha(i) = 47$? Since $47 \equiv 3 (\bmod 4)$, $i$ must code T(m,n) for some $m$ and $n$, where $\pi(m - 1, n - 1) = \frac{47 - 3}{4} = 11$. Since $11 + 1 = 2^2 (2 \cdot 1 + 1)$, $\pi(2,1) = 11$. Thus $i$ codes the instruction $T(3,2)$.
+
+We also want
+
+\[
+\tau : \bigcup_ {k > 0} \mathbb {N} ^ {k} \to \mathbb {N},
+\]
+
+a computable bijection with computable inverse. We let
+
+\[
+\tau (a _ {1}, \dots , a _ {k}) = 2 ^ {a _ {1}} + 2 ^ {a _ {1} + a _ {2} + 1} + 2 ^ {a _ {1} + a _ {2} + a _ {3} + 2} \dots + 2 ^ {a _ {1} + \dots + a _ {k} + k - 1} - 1.
+\]
+
+Given $x$ we calculate $\tau^{-1}(x)$ as follows:
+
+(i) Find the binary expansion of $x+1=2^{b_{1}}+\cdots+2^{b_{k}}$, where $b_{1}<\cdots<b_{k}$.
+(ii) Let $a_{1}=b_{1}$ and $a_{i+1}=b_{i+1}-b_{i}-1$ for $1 \leq i < k$.
+
+For example, we calculate $\tau^{-1}(45)$: $45 + 1 = 2 + 2^2 + 2^3 + 2^5$. Thus $a_1 = 1$, $a_2 = 0$, $a_3 = 0$, and $a_4 = 1$. Thus $\tau^{-1}(45) = (1, 0, 0, 1)$ [note $46 = 2^1 + 2^{1+0+1} + 2^{1+0+0+2} + 2^{1+0+0+1+3} - 1$ ].
+
+We now give a method for coding all register machine programs. $^{2}$ Let P be the program $I_{1},\ldots,I_{m}$ by
+
+\[
+\gamma (P) = \tau (\alpha (I _ {1}), \dots , \alpha (I _ {m})).
+\]
+
+% OCR page-note fragment: $J(i,j,n)$
+
+\footnotetext[2]{We will also code up some nonsense programs that contain $J(i,j,n)$, where n is greater than the number of instructions or the program does not end with HALT. By convention, whenever we reach such an instruction we halt.}
+
+% Source PDF p. 175
+
+For $m \in N$, let $P_{m} = \gamma^{-1}(m)$. Let $\phi_{m}^{(n)}$ be the n-ary function computed by program $P_{m}$. Clearly $\phi_{0}^{(n)}, \phi_{1}^{(n)}, \ldots$ is a list of all partial computable functions in n-variables. We will suppress the superscript if it is clear.
+
+If $f$ is computable, we say that $n$ is an index for $f$ if $f = \phi_n$.
+
+Consider the partial function $\Psi^{(n)}:\mathbb{N}^{n + 1}\to \mathbb{N}$ by $\Psi^{(n)}(e,\overline{x}) = \phi_e^{(n)}(\overline{x})$
+\par
+% Source PDF p. 175
+
+\noindent\textbf{Theorem 10.2} The functions $\Psi^{(n)}$ are computable.
+
+\noindent\textit{Proof} For notational simplicity, we will consider only the case $n = 1$.
+
+Informally, we compute $\Psi(e,x)$ by decoding $e$ to obtain the program $P_e = I_1, \ldots, I_N$ and then emulating program $P_e$ on input $x$.
+
+We use one number to store the register configuration in the simulation. Suppose we are using registers $R_{1}, \ldots, R_{m}$ and $R_{i}$ contains $r_{i}$. We will code this configuration by
+
+\[
+c = \prod_ {i = 1} ^ {m} p _ {i} ^ {r _ {i}}.
+\]
+
+We call c the configuration code of the machine. The current state of the machine will be $\sigma = \pi(c, j)$, where j is the next instruction to be executed (and if we have halted j = 0) [here $\pi$ is the pairing function].
+
+Let $c(e,x,t)$ be the configuration after t steps of program $P_{e}$ on input x if we have not yet halted. If we have halted, let $c(e,x,t)$ be the final configuration. Let $j(e,x,t)$ be the number of the next instruction if the computation of $P_{e}$ on input x has not halted by step t, and let it be 0 otherwise.
+
+Let $\sigma(e, x, t) = \pi(c(e, x, t), j(e, x, t)).$
+
+Claim c, j, and $\sigma$ are computable (indeed they are primitive recursive).
+
+\noindent\textbullet\enspace $c(e,x,0) = 2^x$ and $j(e,x,0) = 1$.
+
+\noindent\textbullet\enspace Given $c = c(e, x, t)$ and $j = j(e, x, t)$, we compute $j(e, x, t + 1)$ and $c(e, x, t + 1)$.
+
+\noindent\textbullet\enspace If $j = 0$, then $c(e, x, t + 1) = c$ and $j(e, x, t + 1) = j$.
+
+\noindent\textbullet\enspace If $N \leq j > 0$, then decode $e$ to find $I_j$.
+
+\noindent\textbullet\enspace If $I_{j}$ is $I(m)$, then $c(e,x,t + 1) = c \cdot p_{m}$ and $j(e,x,t + 1) = j + 1$.
+
+\noindent\textbullet\enspace If $I_j$ is $Z(m)$, then $c(e, x, t + 1) = \frac{c}{p_m^l}$, where $l$ is the largest such that $p_m^l$ divides $c$, and $j(e, x, t + 1) = j + 1$.
+
+\noindent\textbullet\enspace If $I_{j}$ is $T(n,m)$, then $c(e,x,t + 1) = c \cdot p_{m}^{l - k}$, where $l$ is the largest such that $p_{n}^{l}$ divides $c$ and $k$ is the largest such that $p_{m}^{l}$ divides $c$. Let $j(e,x,t + 1) = j + 1$.
+
+\noindent\textbullet\enspace If $I_{j}$ is $J(n,m,i)$, then $c(e,x,t + 1) = c$ and $j(e,x,t + 1) = i$ if the largest $k$ such that $p_{m}$ divides $c$ is equal to the largest $l$ such that $p_{n}$ divides $c$, and otherwise $j(e,x,t + 1) = j + 1$.
+
+\noindent\textbullet\enspace If $I_{j}$ is HALT or $j > N$, then $c(e,x,t + 1) = c$ and $j(e,x,t) = 0$.
+
+% Source PDF p. 176
+
+Once we know that c and j are computable (indeed primitive recursive), we obtain a general computable $h(e,x)=\mu$ $tj(e,x,t)=0$. Then $\Psi(e,x)$ is the largest n such that $2^{n}$ divides $c(e,x,h(e,x))$. Clearly $\Psi$ is computable.
+
+The machine that computes $\Psi$ is called the universal register machine.
+\par
+% Source PDF p. 176
+
+\noindent\textbf{Definition 10.3} Let $T = \{(e, x, s) : P_e \text{ on input } x \text{ halts by stage } s\}$. This is called Kleene's $T$-predicate.
+
+The arguments above show that $T$ is primitive recursive as $(e, x, s) \in T$ if and only if $j(e, x, s) = 0$.
+
+The following theorem is often useful. $^{3}$
+\par
+% Source PDF p. 176
+
+\noindent\textbf{Lemma 10.4} (Parameterization Lemma) If $f(x,y)$ is a computable partial function, then there is a total computable function $k(x)$ such that for all x, $k(x)$ is an index for the function $y \mapsto f(x,y)$. Indeed the function $k(x)$ can be chosen injective.
+
+\noindent\textit{Proof} Let P be a program computing $f(x,y)$ (starting with x in $R_{1}$ and y in $R_{2}$). Consider the following program $Q_{n}$. Start with y in register 1.
+
+\[
+\begin{array}{c c c} (1) & \text {T(2,1)} & r _ {2} \leftarrow r _ {1} \\ (2) & \text {Z(1)} & r _ {1} \leftarrow 0 \\ (3) & \text {S(1)} & r _ {1} \leftarrow 1 \\ (4) & \text {S(1)} & r _ {1} \leftarrow 2 \\ \vdots & \vdots \\ (n + 2) & \text {S(1)} & r _ {1} \leftarrow n \\ & P \end{array}
+\]
+
+If we start with input $y$, after step $n + 2$ we will have $n$ in $R_1$ and $y$ in $R_2$. Running the program $P$ will compute $f(n, y)$.
+
+Thus the program $Q_{n}$ is a program to compute $y \mapsto [f(n, y)]$. The function k is the function which takes us from n to a code for the program $P_{m}$. k is easily seen to be one-to-one. $\square$
+\par
+

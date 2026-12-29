@@ -1,0 +1,346 @@
+\section*{8.3 Spline Interpolation}\addcontentsline{toc}{section}{8.3 Spline Interpolation}
+% Source PDF p. 181
+
+As we have seen in our considerations of the convergence of interpolation polynomials, increasing the number of interpolation points, i.e., increasing the degree of the polynomials, does not always lead to an improvement in the approximation. The spline interpolation that we will study in this section remedies this deficiency of interpolation by high-degree polynomials through a piecewise polynomial interpolation of low degree.
+
+A frequently used method of this type is piecewise linear interpolation. Let $a = x_{0} < x_{1} < \cdots < x_{n} = b$ be a subdivision of the interval $[a, b]$. Then a given function $f \in C[a, b]$ can be approximated by a continuous piecewise linear function by linear interpolation on each of the subintervals, i.e., according to Example 8.12, by
+\[
+s_{n} (x) = \frac{1}{x_{j} - x_{j - 1}} [ f (x_{j - 1}) (x_{j} - x) + f (x_{j}) (x - x_{j - 1}) ], \quad x \in [ x_{j - 1}, x_{j} ].
+\]
+From the error estimate (8.9) for linear interpolation, we see that for piecewise linear interpolation we have uniform convergence $\|s_{n}-f\|_{\infty}\to0$ for $n\to\infty$ on $[a,b]$, provided that $h:=\max_{j=1,\ldots,n}|x_{j}-x_{j-1}|\to0$ and $f\in C^{2}[a,b]$. The main advantage of this method is its simplicity and its stability with respect to errors in the interpolation values. However, since by (8.9) linear interpolation has an error only of order $O(h^{2})$, for achieving a prescribed accuracy it usually requires a much finer discretization than some of the higher-order methods described below.
+\par
+% Source PDF p. 181
+
+\noindent\textbf{Definition 8.26} Let $a = x_{0} < x_{1} < \cdots < x_{n} = b$ be a subdivision of the interval $[a, b]$ and $m \in N$. A function $s : [a, b] \to R$ is called a spline of degree m with respect to this subdivision if s is $(m - 1)$ -times continuously differentiable on $[a, b]$ and if the restriction of s to each subinterval $[x_{j-1}, x_j]$ for $j = 1, \ldots, n$ reduces to a polynomial of degree at most $m$. By $S_m^n$ we denote the set of all splines of degree $m$ for a fixed subdivision.
+
+% Source PDF p. 182
+
+Although piecewise polynomials have been studied since the beginning of this century, the notation spline was introduced only in 1946 by Schoenberg. The term originates from the thin wooden or metal strips that were used by draftsmen to fit a smooth curve between specified points. Since small displacements s of a thin elastic beam are governed by the fourth-order differential equation $s^{(4)} = 0$, cubic splines, i.e., splines of degree three, indeed model the draftsmen's splines.
+\par
+% Source PDF p. 182
+
+\noindent\textbf{Theorem 8.27} $S_{m}^{n}$ is a linear space of dimension $m + n$.
+
+\noindent\emph{Proof.} Clearly, $S_{m}^{n}$ is a linear space, since $C^{m - 1}[a,b]$ and $P_{m}$ are linear spaces. In the sequel we shall use the notation
+\[
+x_{+}^{m} := \left\{ \begin{array}{l l} x^{m}, & \quad x \geq 0, \\ 0, & \quad x <   0, \end{array} \right.
+\]
+for $m\in \mathbb{N}$. The $m + n$ functions
+\[
+\begin{array}{l} u_{k} (x) := (x - x_{0})^{k}, \quad k = 0, \ldots , m, \\ v_{k} (x) := (x - x_{k})_{+}^{m}, \quad k = 1, \ldots , n - 1, \end{array}\tag{8.24}
+\]
+are linearly independent. In order to see this, let
+\[
+\sum_{k = 0}^{m} \alpha_{k} u_{k} + \sum_{k = 1}^{n - 1} \beta_{k} v_{k} = 0.
+\]
+Then, in particular,
+\[
+\sum_{k = 0}^{m} \alpha_{k} (x - x_{0})^{k} = 0, \quad x \in [ x_{0}, x_{1} ],
+\]
+whence $\alpha_{k} = 0$ for $k = 0,\dots ,m$. Then we have
+\[
+\beta_{1} (x - x_{1})^{m} = 0, \quad x \in [ x_{1}, x_{2} ],
+\]
+and therefore $\beta_{1} = 0$. Repeating this argument inductively, it follows that $\beta_{k} = 0$, $k = 1, \ldots, n - 1$.
+
+To complete the proof, we need to show that each $s \in S_{m}^{n}$ can be expressed as a linear combination of the functions (8.24). Given a spline $s \in S_{m}^{n}$, by induction we show that there exist constants $\alpha_{0}, \ldots, \alpha_{m}$ and $\beta_{1}, \ldots, \beta_{n-1}$ such that
+\[
+s (x) = \sum_{k = 0}^{m} \alpha_{k} (x - x_{0})^{k} + \sum_{k = 1}^{j - 1} \beta_{k} (x - x_{k})_{+}^{m}, \quad x \in [ x_{0}, x_{j} ],\tag{8.25}
+\]
+% Source PDF p. 183
+
+for $j = 1, \ldots, n$. This is true for $j = 1$, since on $[x_0, x_1]$ the spline $s$ coincides with an element of $P_m$. Now assume that we have the representation (8.25) for some $j \geq 1$. Then the difference
+\[
+p (x) := s (x) - \sum_{k = 0}^{m} \alpha_{k} (x - x_{0})^{k} - \sum_{k = 1}^{j - 1} \beta_{k} (x - x_{k})_{+}^{m}
+\]
+restricted to the interval $[x_j, x_{j+1}]$ is in $P_m$. Since the spline $s$ is in $C^{m-1}[a, b]$ and $p$ vanishes on $[x_0, x_j]$ we have that
+\[
+p^{(i)} (x_{j}) = 0, \quad i = 0, \dots , m - 1.
+\]
+Hence $p(x) = \beta_j (x - x_j)_+^m$ on $[x_j, x_{j+1}]$ for some constant $\beta_j$, and because $(x - x_j)_+^m = 0$ on $[x_0, x_j]$, the representation (8.25) is proven for $j + 1$.
+
+Since the spline space $S_{m}^{n}$ has dimension $m + n$, the $n + 1$ interpolation conditions at the points $x_{0}, \ldots, x_{n}$ are not sufficient to determine uniquely a spline of degree greater than one. Therefore, we need to add additional requirements in the form of conditions at the two endpoints $x_{0} = a$ and $x_{n} = b$ of the interval. Since we want to divide the number of these end conditions equally between both ends, we consider only odd degrees m.
+\par
+% Source PDF p. 183
+
+\noindent\textbf{Lemma 8.28} Let $m = 2\ell - 1$ with $\ell \in \mathbb{N}$ and $\ell \geq 2$, and let $f \in C^{\ell}[a, b]$. Assume that the spline $s \in S_m^n$ interpolates $f$, i.e.,
+\[
+s (x_{j}) = f (x_{j}), \quad j = 0, \dots , n,\tag{8.26}
+\]
+and that it satisfies the boundary conditions
+\[
+s^{(j)} (a) = f^{(j)} (a), \quad s^{(j)} (b) = f^{(j)} (b), \quad j = 1, \dots , \ell - 1.\tag{8.27}
+\]
+Then
+\[
+\int_{a}^{b} [ f^{(\ell)} (x) - s^{(\ell)} (x) ]^{2} d x = \int_{a}^{b} [ f^{(\ell)} (x) ]^{2} d x - \int_{a}^{b} [ s^{(\ell)} (x) ]^{2} d x.\tag{8.28}
+\]
+\noindent\emph{Proof.} We have that
+\[
+\int_{a}^{b} [ f^{(\ell)} (x) - s^{(\ell)} (x) ]^{2} d x = \int_{a}^{b} [ f^{(\ell)} (x) ]^{2} d x - \int_{a}^{b} [ s^{(\ell)} (x) ]^{2} d x - 2 R,
+\]
+where
+\[
+R := \int_{a}^{b} [ f^{(\ell)} (x) - s^{(\ell)} (x) ] s^{(\ell)} (x) d x.
+\]
+Since $f \in C^{\ell}[a, b]$ and $s \in C^{m-1}[a, b]$ has piecewise continuous derivatives of order $m$, by $\ell - 1$ repeated partial integrations and using the boundary conditions (8.27) we obtain that
+\[
+R = (- 1)^{\ell - 1} \int_{a}^{b} [ f^{\prime} (x) - s^{\prime} (x) ] s^{(m)} (x) d x.
+\]
+% Source PDF p. 184
+
+A further partial integration and the interpolation conditions now yield
+\[
+\begin{array}{l} R = (- 1)^{\ell - 1} \sum_{j = 1}^{n} \int_{x_{j - 1}}^{x_{j}} [ f^{\prime} (x) - s^{\prime} (x) ] s^{(m)} (x) d x \\ = (- 1)^{\ell - 1} \sum_{j = 1}^{n} [ f (x) - s (x) ] s^{(m)} (x) \Bigg |_{x_{j - 1}}^{x_{j}} = 0, \end{array}
+\]
+since $s^{(m + 1)} = 0$. This completes the proof.
+\par
+% Source PDF p. 184
+
+\noindent\textbf{Lemma 8.29} Under the assumptions of Lemma 8.28 let $f = 0$. Then $s = 0$.
+
+\noindent\emph{Proof.} For $f = 0$, from (8.28) it follows that
+\[
+\int_{a}^{b} [ s^{(\ell)} (x) ]^{2} d x = 0.
+\]
+This implies that $s^{(\ell)} = 0$, and therefore $s \in P_{\ell - 1}$ on $[a, b]$. Now the boundary conditions $s^{(j)}(a) = 0$, $j = 0, \ldots, \ell - 1$, yield $s = 0$.
+
+From the proof it can be seen that Lemmas 8.28 and 8.29 remain valid if the boundary conditions (8.27) are replaced by
+\[
+s^{(\ell + j)} (a) = s^{(\ell + j)} (b) = 0, \quad j = 0, \ldots , \ell - 2,
+\]
+or, provided that f is periodic with period b-a, by the periodicity condition
+\[
+s^{(j)} (a) = s^{(j)} (b), \quad j = 1, \dots , \ell - 1.
+\]
+Consequently, the following conclusions drawn from Lemma 8.29 are also true for these two end conditions. However, from a practical point of view only the latter modification is of relevance.
+\par
+% Source PDF p. 184
+
+\noindent\textbf{Theorem 8.30} Let $m = 2\ell - 1$ with $\ell \in \mathbb{N}$ and $\ell \geq 2$. Then, given $n + 1$ values $y_0, \ldots, y_n$ and $m - 1$ boundary data $a_1, \ldots, a_{\ell-1}$ and $b_1, \ldots, b_{\ell-1}$, there exists a unique spline $s \in S_m^n$ satisfying the interpolation conditions
+\[
+s (x_{j}) = y_{j}, \quad j = 0, \dots , n,\tag{8.29}
+\]
+and the boundary conditions
+\[
+s^{(j)} (a) = a_{j}, \quad s^{(j)} (b) = b_{j}, \quad j = 1, \dots , \ell - 1.\tag{8.30}
+\]
+\noindent\emph{Proof.} Representing the spline in the form (8.25), i.e.,
+\[
+s (x) = \sum_{k = 0}^{m} \alpha_{k} u_{k} + \sum_{k = 1}^{n - 1} \beta_{k} v_{k},\tag{8.31}
+\]
+% Source PDF p. 185
+
+it follows that the interpolation conditions (8.29) and boundary conditions (8.30) are satisfied if and only if the $m + n$ coefficients $\alpha_0, \ldots, \alpha_m$ and $\beta_1, \ldots, \beta_{n-1}$ solve the system
+\[
+\sum_{k = 0}^{m} \alpha_{k} u_{k} (x_{j}) + \sum_{k = 1}^{n - 1} \beta_{k} v_{k} (x_{j}) = y_{j}, \quad j = 0, \ldots , n,
+\]
+\[
+\sum_{k = 0}^{m} \alpha_{k} u_{k}^{(j)} (a) + \sum_{k = 1}^{n - 1} \beta_{k} v_{k}^{(j)} (a) = a_{j}, \quad j = 1, \ldots , \ell - 1,\tag{8.32}
+\]
+\[
+\sum_{k = 0}^{m} \alpha_{k} u_{k}^{(j)} (b) + \sum_{k = 1}^{n - 1} \beta_{k} v_{k}^{(j)} (b) = b_{j}, \quad j = 1, \dots , \ell - 1,
+\]
+of $m + n$ linear equations. By Lemma 8.29 the homogeneous form of the system (8.32) has only the trivial solution. Therefore, the inhomogeneous system (8.32) is uniquely solvable, and the proof is finished. $\square$
+
+In principle, for the actual computation of the interpolating spline, it is possible to use the linear system (8.32). However, as a consequence of the global nature of the basis functions (8.24), this system turns out to be ill-conditioned. Therefore, it is preferable to use the corresponding linear system derived from another set of basis functions known as basic splines, or simply B-splines. As opposed to the splines (8.24), the B-splines have local support, i.e., they differ from zero only within $m + 1$ neighboring subintervals.
+
+For the sake of simplicity we confine our analysis of B-splines to the case of an equidistant subdivision of step length h. We set
+\[
+B_{0} (x) := \left\{ \begin{array}{l l} 1, & | x | \leq 0. 5, \\ 0, & | x | > 0. 5, \end{array} \right.
+\]
+and define recursively
+\[
+B_{m + 1} (x) := \int_{x - \frac{1}{2}}^{x + \frac{1}{2}} B_{m} (y) d y, \quad x \in \mathbb{R}, \quad m = 0, 1, \dots .\tag{8.33}
+\]
+Then, by induction, it can be seen that the $B_{m}$ are $(m-1)$ -times continuously differentiable and nonnegative, vanish outside the interval $[-m/2-1/2,m/2+1/2]$, and reduce to a polynomial of degree m in each of the intervals $[i,i+1]$ for m odd and $[i-1/2,i+1/2]$ for m even for i an integer; i.e., the $B_{m}$ are splines of order m on an integer grid if m is odd and on a half integer grid if m is even.
+
+% Source PDF p. 186
+
+Elementary integrations show that
+\[
+B_{1} (x) = \left\{ \begin{array}{l l} 1 - | x |, & | x | \leq 1, \\ 0, & | x | \geq 1, \end{array} \right.\tag{8.34}
+\]
+\[
+B_{2} (x) = \frac{1}{2} \left\{ \begin{array}{l l} 2 - (| x | - 0. 5)^{2} - (| x | + 0. 5))^{2}, & | x | \leq 0. 5, \\ (| x | - 1. 5)^{2}, & 0. 5 \leq | x | \leq 1. 5, \\ 0, & | x | \geq 1. 5, \end{array} \right.\tag{8.35}
+\]
+\[
+B_{3} (x) = \frac{1}{6} \left\{ \begin{array}{l l} (2 - | x |)^{3} - 4 (1 - | x |)^{3}, & | x | \leq 1, \\ (2 - | x |)^{3}, & 1 \leq | x | \leq 2, \\ 0, & | x | \geq 2. \end{array} \right.\tag{8.36}
+\]
+Graphs of these B-splines are given in Figure 8.1.
+
+\begin{center}\includegraphics[width=.72\linewidth,height=.39\textheight,keepaspectratio]{images/5711283b71ab631aba65e6985199818f3dc8506320281fcfc6d461cadfd2b0e1.jpg}\end{center}
+
+\begin{center}\includegraphics[width=.72\linewidth,height=.39\textheight,keepaspectratio]{images/48594e7158a1a07cbb822a9591fce4faf7dca1af968e2e43f5afac5d9a7ad65a.jpg}\end{center}
+
+\begin{center}\includegraphics[width=.72\linewidth,height=.39\textheight,keepaspectratio]{images/2bdf1f0768e86ff11e44fead537ff2d98d6b0bb6a50fad85d85fd90e14ebaeb7.jpg}\end{center}
+
+\noindent\textbf{FIGURE 8.1.} B-splines $B_{1}, B_{2}$, and $B_{3}$
+\par
+% Source PDF p. 186
+
+\noindent\textbf{Theorem 8.31} For $m \in \mathbb{N} \cup \{0\}$ the $B$ -splines
+\[
+B_{m} (\cdot - k), \quad k = 0, \dots , m,\tag{8.37}
+\]
+are linearly independent on the interval $I_{m} := \left[\frac{m - 1}{2}, \frac{m + 1}{2}\right]$.
+
+% Source PDF p. 187
+
+\noindent\emph{Proof.} This is trivial for $m = 0$, and we assume that it has been proven for degree $m - 1$ for some $m \geq 1$. Let
+\[
+\sum_{k = 0}^{m} \alpha_{k} B_{m} (x - k) = 0, \quad x \in I_{m}.\tag{8.38}
+\]
+Then, with the aid of (8.33), differentiating (8.38) yields
+\[
+\sum_{k = 0}^{m} \alpha_{k} \left[ B_{m - 1} \left(x - k + \frac{1}{2}\right) - B_{m - 1} \left(x - k - \frac{1}{2}\right) \right] = 0, \quad x \in I_{m}.
+\]
+Observing that the supports of $B_{m-1} \left( \cdot + \frac{1}{2} \right)$ and $B_{m-1} \left( \cdot - m - \frac{1}{2} \right)$ do not intersect with $I_m$, we can rewrite this as
+\[
+\sum_{k = 1}^{m} \left[ \alpha_{k} - \alpha_{k - 1} \right] B_{m - 1} \left(x - k + \frac{1}{2}\right) = 0, \quad x \in I_{m},
+\]
+whence $\alpha_{k} = \alpha_{k - 1}$ for $k = 1,\dots ,m$ follows by the induction assumption; i.e., $\alpha_{k} = \alpha$ for $k = 0,\ldots ,m$. Now (8.38) reads
+\[
+\alpha \sum_{k = 0}^{m} B_{m} (x - k) = 0, \quad x \in I_{m},
+\]
+and integrating this equation over the interval $I_{m}$ leads to
+\[
+\alpha \int_{- \frac{m}{2} - \frac{1}{2}}^{\frac{m}{2} + \frac{1}{2}} B_{m} (x) d x = 0.
+\]
+This finally implies $\alpha = 0$, since the $B_{m}$ are nonnegative, and the proof is finished.
+\par
+% Source PDF p. 187
+
+\noindent\textbf{Corollary 8.32} Let $x_{k} = a + hk$, $k = 0, \ldots, n$, be an equidistant subdivision of the interval $[a, b]$ of step size $h = (b - a)/n$ with $n \geq 2$, and let $m = 2\ell - 1$ with $\ell \in \mathbb{N}$. Then the B-splines
+\[
+B_{m, k} (x) := B_{m} \left(\frac{x - a - h k}{h}\right), \quad x \in [ a, b ],\tag{8.39}
+\]
+for $k = -\ell + 1, \ldots, n + \ell - 1$ form a basis for $S_m^n$.
+
+\noindent\emph{Proof.} The $n + m$ splines (8.39) belong to $S_{m}^{n}$, and by the preceding Theorem 8.31 they can be shown to be linearly independent on $[a, b]$. Hence, the statement follows from Theorem 8.27. $\square$
+
+The use of the B-splines as a basis opens up another possibility for the computation of an interpolating spline. We only consider the case m = 3, i.e., cubic splines. From (8.36) we note that
+\[
+B_{3} (0) = \frac{2}{3}, \quad B_{3} (\pm 1) = \frac{1}{6}, \quad B_{3}^{\prime} (0) = 0, \quad B_{3}^{\prime} (\pm 1) = \mp \frac{1}{2}.
+\]
+\par
+
+% Source PDF p. 188
+
+Therefore, the cubic spline
+\[
+s (x) = \sum_{k = - 1}^{n + 1} \alpha_{k} B_{3} \left(\frac{x - x_{k}}{h}\right), \quad x \in [ a, b ],\tag{8.40}
+\]
+satisfies the interpolation conditions (8.29) and the boundary conditions (8.30) if and only if the $n + 3$ coefficients $\alpha_{-1}, \ldots, \alpha_{n+1}$ satisfy the system
+\[
+- \frac{1}{2} \alpha_{- 1} + \frac{1}{2} \alpha_{1} = h a_{1},
+\]
+\[
+\begin{array}{c} \frac{1}{6}   \alpha_{j - 1} + \frac{2}{3}   \alpha_{j} + \frac{1}{6}   \alpha_{j + 1} = y_{j}, \quad j = 0, \ldots , n, \\ - \frac{1}{2}   \alpha_{n - 1} + \frac{1}{2}   \alpha_{n + 1} = h b_{1}, \end{array}\tag{8.41}
+\]
+of $n + 3$ linear equations. Since the matrix of this system is irreducible and weakly row-diagonally dominant, the solution can be obtained by Jacobi iteration (see Theorem 4.7).
+
+We conclude this section with an analysis of the interpolation error for cubic splines and note that the results can be extended to arbitrary odd degree. We begin with a convergence result for arbitrary subdivisions under a weak regularity assumption on the interpolated function.
+\par
+% Source PDF p. 188
+
+\noindent\textbf{Theorem 8.33} Let $f:[a,b] \to \mathbb{R}$ be twice continuously differentiable and let $s \in S_3^n$ be the uniquely determined cubic spline satisfying the interpolation and boundary conditions of Lemma 8.28. Then
+\[
+\| f - s \|_{\infty} \leq \frac{h^{3 / 2}}{2} \| f^{\prime \prime} \|_{2} \quad \text{and} \quad \| f^{\prime} - s^{\prime} \|_{\infty} \leq h^{1 / 2} \| f^{\prime \prime} \|_{2},
+\]
+where $h := \max_{j=1,\ldots,n} |x_j - x_{j-1}|$.
+
+\noindent\emph{Proof.} The error function $r := f - s$ has $n + 1$ zeros $x_0, \ldots, x_n$. Hence, the distance between two consecutive zeros of $r$ is less than or equal to $h$. By Rolle's theorem, the derivative $r'$ has $n$ zeros with distance less than or equal to $2h$. Choose $z \in [a, b]$ such that $|r'(z)| = \|r'\|_{\infty}$. Then the closest zero $\zeta$ of $r'$ has distance $|\zeta - z| \leq h$, and by the Cauchy-Schwarz inequality we can estimate
+\[
+\| r^{\prime} \|_{\infty}^{2} = \left| \int_{\zeta}^{z} r^{\prime \prime} (y) d y \right|^{2} \leq h \left| \int_{\zeta}^{z} [ r^{\prime \prime} (y) ]^{2} d y \right| \leq h \int_{a}^{b} [ r^{\prime \prime} (y) ]^{2} d y.
+\]
+From this, using Lemma 8.28 we obtain $\| r'\|_{\infty} \leq \sqrt{h}\| f''\|_2$.
+
+% Source PDF p. 189
+
+Choose $x \in [a, b]$ such that $|r(x)| = \| r \|_{\infty}$. Then the closest zero $\xi$ of $r$ has distance $|\xi - x| \leq h / 2$, and we can estimate
+\[
+\| r \|_{\infty} = \left| \int_{\xi}^{x} r^{\prime} (y) d y \right| \leq \frac{h}{2} \| r^{\prime} \|_{\infty} \leq \frac{h \sqrt{h}}{2} \| f^{\prime \prime} \|_{2},
+\]
+which concludes the proof.
+
+$\square$
+
+If we assume more regularity on f, we can improve on the order of convergence. For this we need to derive an estimate on the second derivative of the interpolating spline. From (8.36) it follows that
+\[
+B_{3}^{\prime \prime} (0) = - 2 \quad \text{ and } \quad B_{3}^{\prime \prime} (\pm 1) = 1.
+\]
+Hence, the cubic spline (8.40) has second derivatives given by the difference formula
+\[
+s^{\prime \prime} (x_{j}) = \frac{1}{h^{2}} [ \alpha_{j - 1} - 2 \alpha_{j} + \alpha_{j + 1} ], j = 0, \ldots , n.\tag{8.42}
+\]
+From this we deduce that
+\[
+\begin{array}{r l} h^{2} [ s^{\prime \prime} (x_{j - 1}) + 4 s^{\prime \prime} (x_{j}) + s^{\prime \prime} (x_{j + 1}) ] & = [ \alpha_{j - 2} + 4 \alpha_{j - 1} + \alpha_{j} ] \\ & \quad - 2 [ \alpha_{j - 1} + 4 \alpha_{j} + \alpha_{j + 1} ] \\ & \quad + [ \alpha_{j} + 4 \alpha_{j + 1} + \alpha_{j + 2} ] \end{array}
+\]
+for $j = 1, \ldots, n - 1$,
+\[
+\begin{array}{c} h^{2} [ 4 s^{\prime \prime} (x_{0}) + 2 s^{\prime \prime} (x_{1}) ] = 6 [ \alpha_{- 1} - \alpha_{1} ] - 2 [ \alpha_{- 1} + 4 \alpha_{0} + \alpha_{1} ] \\ + 2 [ \alpha_{0} + 4 \alpha_{1} + \alpha_{2} ], \end{array}
+\]
+and
+\[
+\begin{array}{r l} & h^{2} [ 2 s^{\prime \prime} (x_{n - 1}) + 4 s^{\prime \prime} (x_{n}) ] = 2 [ \alpha_{n - 2} + 4 \alpha_{n - 1} + \alpha_{n} ] \\ & \qquad - 2 [ \alpha_{n - 1} + 4 \alpha_{n} + \alpha_{n + 1} ] - 6 [ \alpha_{n - 1} - \alpha_{n + 1} ]. \end{array}
+\]
+From this and the linear system (8.41), for the special case of the interpolation conditions (8.26) and the boundary conditions (8.27), it follows that the $n + 1$ values of $s''$ at the grid points satisfy the system
+\[
+\begin{array}{c} {4 s^{\prime \prime} (x_{0}) + 2 s^{\prime \prime} (x_{1}) = F_{0},} \\ {s^{\prime \prime} (x_{j - 1}) + 4 s^{\prime \prime} (x_{j}) + s^{\prime \prime} (x_{j + 1}) = F_{j}, \quad j = 1, \ldots , n - 1,} \\ {2 s^{\prime \prime} (x_{n - 1}) + 4 s^{\prime \prime} (x_{n}) = F_{n},} \end{array}\tag{8.43}
+\]
+% Source PDF p. 190
+
+of $n + 1$ linear equations with right-hand sides
+\[
+F_{0} := \frac{12}{h^{2}} \left[ - f (x_{0}) + f (x_{1}) - h f^{\prime} (x_{0}) \right],
+\]
+\[
+F_{j} := \frac{6}{h^{2}} [ f (x_{j - 1}) - 2 f (x_{j}) + f (x_{j + 1}) ], \quad j = 1, \dots , n - 1,
+\]
+\[
+F_{n} := \frac{12}{h^{2}} [ f (x_{n - 1}) - f (x_{n}) + h f^{\prime} (x_{n}) ].
+\]
+From the system (8.43) we can conclude that
+\[
+4 | s^{\prime \prime} (x_{j}) | \leq | F_{j} | - 2 \max_{k = 0, \dots , n} | s^{\prime \prime} (x_{k}) |, \quad j = 0, \dots , n,
+\]
+and therefore
+\[
+\max_{j = 0, \dots , n} | s^{\prime \prime} (x_{j}) | \leq \frac{1}{2} \max_{j = 0, \dots , n} | F_{j} |.\tag{8.44}
+\]
+If $f$ is twice continuously differentiable, by Taylor's formula we can estimate
+\[
+\max \{| F_{0} |, | F_{n} | \} \leq 6 \| f^{\prime \prime} \|_{\infty}.
+\]
+From Example 8.12, applied to the remainder in the linear interpolation of $f(x_{j})$ from $f(x_{j - 1})$ and $f(x_{j + 1})$, we obtain
+\[
+\left| F_{j} \right| = \frac{6}{h^{2}} \left| f \left(x_{j - 1}\right) - 2 f \left(x_{j}\right) + f \left(x_{j + 1}\right) \right| \leq 6 \| f^{\prime \prime} \|_{\infty}, \quad j = 1, \dots , n - 1.
+\]
+Hence, since $s''$ is piecewise linear, from (8.44) it follows that
+\[
+\| s^{\prime \prime} \|_{\infty} \leq 3 \| f^{\prime \prime} \|_{\infty}.\tag{8.45}
+\]
+\par
+% Source PDF p. 190
+
+\noindent\textbf{Theorem 8.34} Let $f:[a,b] \to \mathbb{R}$ be four-times continuously differentiable and let $s \in S_3^n$ be the uniquely determined cubic spline satisfying the interpolation and boundary conditions of Lemma 8.28 for an equidistant subdivision with step width $h$. Then
+\[
+\| f - s \|_{\infty} \leq \frac{h^{4}}{16} \| f^{(4)} \|_{\infty}.
+\]
+\noindent\emph{Proof.} By $L_{1}: C[a, b] \to S_{1}^{n}$ we denote the interpolation operator mapping $g \in C[a, b]$ onto its uniquely determined piecewise linear interpolation. From Example 8.12 we obtain that
+\[
+\| r \|_{\infty} = \| r - L_{1} r \|_{\infty} \leq \frac{h^{2}}{8} \| r^{\prime \prime} \|_{\infty},
+\]
+since trivially $L_{1}r = 0$.
+
+% Source PDF p. 191
+
+By integration, we choose a function w such that $w'' = L_{1}f''$. Applying the estimate (8.45) for the cubic spline s - w and using the estimate (8.9) for the piecewise linear interpolation of $f''$, we obtain
+\[
+\| f^{\prime \prime} - s^{\prime \prime} \|_{\infty} \leq \| f^{\prime \prime} - L_{1} f^{\prime \prime} \|_{\infty} + \| L_{1} f^{\prime \prime} - s^{\prime \prime} \|_{\infty} \leq 4 \| f^{\prime \prime} - L_{1} f^{\prime \prime} \|_{\infty} \leq \frac{h^{2}}{2} \| f^{(4)} \|_{\infty}.
+\]
+By piecing together the last two inequalities we obtain the assertion of the theorem. $\square$
+\par
+

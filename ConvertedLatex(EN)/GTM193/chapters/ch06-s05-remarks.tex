@@ -1,0 +1,74 @@
+\section*{Remarks}\addcontentsline{toc}{section}{Remarks}
+% Source PDF p. 345
+
+(1) Although not apparent in the above formula or in the $q$-product expansion of Proposition 6.3.14 (4), the value of $\sigma(z, L)$ really depends only on $z$ and on the lattice $L$, and not on the particular oriented basis $(\omega_1, \omega_2)$ of $L$. This follows from the definition of the $\sigma$-function.
+
+(2) The expression $q^{k(k + 1) / 2} / q^{-1 / 8}$ can be written more nicely as $q^{(k + 1 / 2)^2 / 2}$, but this is of no use for numerical computation.
+
+(3) Corollary 6.3.18 is exactly the formula used in [Coh0, Algorithm 7.5.7] for computing the height contribution at infinity of a rational point on an elliptic curve.
+
+Using Corollary 6.3.18 and reductions done using Proposition 6.3.14, we can now write an efficient algorithm for computing the $\sigma$-function.
+
+\noindent\textbf{Algorithm 6.3.19} (Computation of $\sigma(z, L)$ ). Given an oriented basis ( $\omega_1, \omega_2$ ) of a complex lattice $L$ and a complex number $z$, this algorithm computes the value of the Weierstrass $\sigma$-function $\sigma(z, L)$ at $z$.
+
+1. [Reduce to fundamental domain] Using the reduction algorithm [Coh0, Algorithm 7.4.2] on $\tau = \omega_1 / \omega_2$, compute a matrix $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$ and $\tau' = A\tau$ such that $\tau'$ is in the standard fundamental domain for $\mathrm{SL}_2(\mathbb{Z})$. Then set (in this order) $\omega_2 \leftarrow c\omega_1 + d\omega_2$, $\tau \leftarrow \tau'$, $\omega_1 \leftarrow \tau\omega_2$, and $z_2 \leftarrow z / \omega_2$.
+
+2. [Reduce z] Set (in this order) $m \leftarrow \lfloor \operatorname{Im}(z_{2}) / \operatorname{Im}(\tau) \rfloor$, $z_{2} \leftarrow z_{2} - m\tau$, $n \leftarrow \lfloor \operatorname{Re}(z_{2}) \rfloor$, $z_{2} \leftarrow z_{2} - n$, and $z \leftarrow z_{2}\omega_{2}$.
+
+3. [Compute corrections] Using Algorithm 6.3.13, compute the quasi-periods $\eta_{1}$ and $\eta_{2}$ associated to $(\omega_{1},\omega_{2})$. Set $s\gets (m\eta_1 + n\eta_2)(z + (m\omega_1 + n\omega_2) / 2)$, and if $m$ or $n$ is odd, set $s\gets s + i\pi$.
+
+4. [Initialize] Set $y \leftarrow (\omega_2 / (2i\pi)) \exp(s + z_2z\eta_2 / 2)$, $q_8 \leftarrow \exp(2i\pi\tau / 8)$, $q \leftarrow q_8^8$, and $v \leftarrow \exp(i\pi z_2)$.
+
+5. [Compute series] Compute to the desired accuracy the sum of the series
+\[
+\fitvolume{$\displaystyle S \leftarrow \sum_ {k \geq 0} (- 1) ^ {k} (v ^ {2 k + 1} - v ^ {- 2 k - 1}) q ^ {k (k + 1) / 2}.$}
+\]
+6. [Terminate] Using Algorithm 6.3.2, compute $e \leftarrow \eta(\tau)$, output $q_{8}yS/e^{3}$ as the value of $\sigma(z, L)$, and terminate the algorithm.
+\par
+
+\section*{Remarks}\addcontentsline{toc}{section}{Remarks}
+% Source PDF p. 345
+
+(1) We have not written in detail the computation of the series used in the above algorithms, as we did in Algorithm 6.3.2, but this is of course easily done. Note that, because of the preliminary reductions, in the series $S$ of step 5 we have $|q| \leq \exp(-\pi\sqrt{3}) < 1/230$ and $\exp(-\pi/2) \leq v \leq \exp(\pi/2)$, so the series converges rapidly (see Exercise 20).
+
+% Source PDF p. 346
+
+(2) To compute $e^{3} = \eta(\tau)^{3}$, we can either use Algorithm 6.3.2 as stated or use Corollary 6.3.17 together with the same reductions to the fundamental domain done in Algorithm 6.3.2.
+
+(3) As already mentioned, the above algorithm is superior to the algorithm using the product expansion of Proposition 6.3.14 for multi-precision computations, and these are almost always necessary for ray class field computations.
+
+(4) For our applications, we will not exactly need the $\sigma$-function itself, but a ratio of two values of the $\sigma$-function for the same lattice and for different values of z. It is then worthwhile to write a specific algorithm for this purpose, since it avoids some unnecessary computations.
+
+(5) For certain values of the arguments the result may be large and overflow the possibilities of the implementation. Indeed, the quantities computed in the algorithm are of reasonable size, except perhaps the exponential computed in step 4 of the algorithm. Thus, instead of computing $\sigma(z, L)$ itself or a ratio of such, it is usually safer to compute the logarithm of such a ratio.
+
+Elliptic and quasi-elliptic functions possess an amazing number of properties that were intensively studied at the end of the 19th century, and numerous thick treatises are devoted to the subject. We simply note the following formula.
+\par
+% Source PDF p. 346
+
+\noindent\textbf{Proposition 6.3.20.} Let L be a complex lattice and $a \notin L$. Then
+\[
+\fitvolume{$\displaystyle \wp (z, L) - \wp (a, L) = - \frac {\sigma (z - a , L) \sigma (z + a , L)}{\sigma (a , L) ^ {2} \sigma (z , L) ^ {2}}.$}
+\]
+\noindent\textbf{Proof.} Using Proposition 6.3.14, it is easy to check that the ratio of the left- and right-hand sides is an elliptic function with no zero or poles, hence it is constant by Liouville's theorem. Making $z \to 0$ and using the expansions of $\wp$ and $\sigma$ around 0 gives the result.
+
+The function we will use for the construction of ramified Abelian extensions comes from a modification of the $\sigma$-function constructed as follows. Since $\omega_{1}$ and $\omega_{2}$ are $\mathbb{R}$-linearly independent, for any $z \in \mathbb{C}$ there exist real numbers $x_{1}$ and $x_{2}$ such that $z = x_{1}\omega_{1} + x_{2}\omega_{2}$, in other words $(x_{1}, x_{2})$ are the coordinates of $z$ on the basis $(\omega_{1}, \omega_{2})$. We then set $z^{*}(L) = x_{1}\eta_{1} + x_{2}\eta_{2}$, where the $\eta_{i}$ are as usual the quasi-periods associated to the basis $(\omega_{1}, \omega_{2})$. Since the quasi-periods behave linearly in terms of the $\omega_{i}$, it is clear that $z^{*}(L)$ does not depend on the basis $(\omega_{1}, \omega_{2})$ but only on $z$ and on the lattice $L$, whence the notation.
+
+We will set
+\[
+\fitvolume{$\displaystyle \phi^ {*} (z, L) = e ^ {- z z ^ {*} (L) / 2} \sigma (z, L).$}
+\]
+\par
+% Source PDF p. 347
+
+\noindent\textbf{Proposition 6.3.21.} Let $\omega = m\omega_{1} + n\omega_{2}\in L$ with $m$ and $n$ in $\mathbb{Z}$, and let $z = x_{1}\omega_{1} + x_{2}\omega_{2}$ with $x_{1}$ and $x_{2}$ in $\mathbb{R}$, as above. Then
+\[
+\fitvolume{$\displaystyle \phi^ {*} (z + \omega , L) = s (\omega) e ^ {2 i \pi (n x _ {1} - m x _ {2})} \phi^ {*} (z, L),$}
+\]
+where $s(\omega) = +1$ if $\omega / 2 \in L$, $s(\omega) = -1$ otherwise. In addition, the function $\phi^*$ is bounded on $\mathbb{C}$.
+
+\noindent\textbf{Proof.} The proof of the transformation formula follows immediately from the corresponding formula for the $\sigma$-function seen above. It follows in particular that $|\phi^{*}(z + \omega, L)| = |\phi^{*}(z, L)|$, and since $\phi^{*}$ is a continuous (although nonholomorphic) function, $\phi^{*}(z, L)$ is bounded in any compact set, hence in any fundamental parallelogram of the form $(a, a + \omega_{2}, a + \omega_{1} + \omega_{2}, a + \omega_{1})$. It follows that it is bounded on all of $\mathbb{C}$. In fact, it is not difficult to give explicit bounds if desired, using the fact that we can reduce to $\operatorname{Im}(\omega_1 / \omega_2) \geq \sqrt{3}/2$ and to $z / \omega_{2} = x + iy$ with $|x| \leq 1/2$ and $|y| \leq 1/2$ (Exercise 22).
+
+Since $\phi^{*}(z,L)$ is bounded (in fact, by a rather small constant; see Exercise 22), we can compute its values without having to worry about overflow problems, by first computing the logarithm of $\sigma(z,L)$, subtracting $zz^{*}(L)/2$, and only then computing the exponential, which is sure not to overflow.
+\par
+% Source PDF p. 347
+

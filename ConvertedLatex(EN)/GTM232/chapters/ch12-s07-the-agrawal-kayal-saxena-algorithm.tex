@@ -1,0 +1,98 @@
+\section*{12.7 The Agrawal-Kayal-Saxena Algorithm}\addcontentsline{toc}{section}{12.7 The Agrawal-Kayal-Saxena Algorithm}
+% Source PDF p. 269
+
+There are attractive and readable accounts of this brilliant work and its later refinements in the references at the end of the chapter. All the methods considered so far begin with some theoretical characterization of primality that turns out to be implementable in some practical way. The Agrawal–Kayal–Saxena algorithm is no exception. We have seen that Fermat's Little Theorem gives a property of prime numbers that is shared by some composite numbers. A similar property in polynomials does give a complete characterization of prime numbers.
+\par
+% Source PDF p. 269
+
+\textbf{Lemma 12.29.} Let n denote a positive integer and suppose a is an integer with $\gcd(a,n)=1$. Then n is prime if and only if the following congruence holds for polynomials
+
+\[
+(x - a) ^ {n} \equiv x ^ {n} - a \pmod {n}.
+\]
+
+In other words, if and only if the equation
+
+% Source PDF p. 270
+
+\[
+(x - a) ^ {n} = x ^ {n} - a
+\]
+
+holds in the ring $\mathbb{Z}/n\mathbb{Z}[x]$.
+\par
+% Source PDF p. 270
+
+\begin{exercise}
+
+\textbf{Exercise 12.7.} Prove Lemma 12.29. (Hint: It is not much harder than the proof of Fermat's Little Theorem. However, on this occasion, we suggest the use of congruences and the Binomial Theorem rather than Lagrange.)
+
+\end{exercise}
+
+Although this lemma is simple, the problem as it stands is that it cannot be checked with polynomial complexity. The neat idea that unlocked this beautiful result was to consider the congruence not just modulo n, but also modulo a polynomial of the form $x^{r}-1$ for some prime r. However then a also needs to vary in order to keep the integrity of the test. What Agrawal–Kayal–Saxena proved is that r and various a can be chosen in such a way as to yield a primality test whose complexity is polynomial in $\log n$.
+
+Here is a version of their algorithm as refined by Bernstein, taken from an expository article by Bornemann.
+\par
+% Source PDF p. 270
+
+\textbf{Theorem 12.30.} Suppose $n \in \mathbb{N}$ and $s \leqslant n$. Suppose primes $q$ and $r$ are chosen with the properties that $q|(r - 1), n^{(r - 1) / q} \not\equiv 0, 1 \mod r$, and
+
+\[
+\binom {q + s - 1} {s} \geqslant n ^ {2 \lfloor \sqrt {r} \rfloor}.
+\]
+
+If, for all a with $1 \leqslant a < s$,
+
+(1) $\gcd(a, n) = 1$, and
+
+(2) $(x - a)^{n} = x^{n} - a$ modulo $(x^{r} - 1,n)$ in the ring of polynomials $\mathbb{Z}[x]$,
+
+then $n$ is a prime power.
+
+This gives a version of the Agrawal-Kayal-Saxena algorithm.
+
+(1) Decide if $n$ is a power of a natural number. If it is, go to (5).
+
+(2) Choose integers $q, r$, and $s$ satisfying the hypotheses of Theorem 12.30.
+
+(3) For $a = 1, \ldots, s - 1$, do two checks. If $a|n$, go to (5). If $(x - a)^n = x^n - a$ modulo $(x^r - 1, n)$, go to (5).
+
+(4) If you have reached this step, then $n$ is prime.
+
+(5) If you have reached this step, then n is composite.
+
+The complexity of the original algorithm was a little over $\mathrm{O}\big((\log n)^{12}\big)$. In 2003 Lenstra and Pommerance reduced this to a little over $\mathrm{O}\big((\log n)^{6}\big)$ and it can be reduced further for special types of integers. Despite the apparent simplicity, proving that the algorithm does indeed test for primality and that the choices can all be made in polynomial complexity requires considerable ingenuity. However, the mathematics involved is not much beyond the scope of this book. We recommend that an interested reader follows the references in the notes to this chapter.
+
+% Source PDF p. 271
+
+In one sense this algorithm resolves an outstanding problem. The existence of a polynomial time algorithm for determining primality is certainly a theoretical result of major interest and importance. However, something of a cloud hangs over the implementation of the algorithm as it stands. In practice, on current understanding, it is rather slow, so there is a rather interesting kind of trade-off. The probabilistic algorithms we discussed are very fast and very easy to implement, but give an uncertain answer, whereas the deterministic algorithm is currently too slow to implement. This is an area where much remains to be done and it is likely to see significant development. To further complicate things, the next section discusses some powerful methods that work under the assumption of generalized versions of the Riemann Hypothesis.
+\par
+% Source PDF p. 271
+
+\par\medskip\noindent\textbf{12.7.1 Deterministic Primality Testing}\par
+
+We will now show that the Solovay–Strassen primality test does have a deterministic form, but only under the assumption of an unproven hypothesis related to the Riemann Hypothesis. We have already seen a remarkable phenomenon at work in the area of primality testing; new results often draw upon earlier classical theorems from the literature, proven themselves simply for interest's sake. Here comes another example.
+
+If you compose a list of quadratic residues and nonresidues for the first few prime numbers, you are likely to wonder whether the distribution of the quadratic residues obeys any predictable patterns. Since 1 is always a quadratic residue, the most basic question concerns the smallest predictable value of a quadratic nonresidue. This is a difficult problem: In particular, the bounds that are provable seem much weaker than the data suggests. On the other hand, a measure of the strength of such bounds is their applicability. The strongest known bound is due to Ankeny, but it relies on the Extended Riemann Hypothesis. This is stated in several different ways in the literature; one form is the following.
+
+\textbf{Conjecture 12.31.} [EXTENDED RIEMANN HYPOTHESIS] Let $L(\cdot, \chi)$ denote an $L$ -function associated with a Dirichlet character $\chi$. Then all the solutions of $L(s, \chi) = 0$ in the critical strip $0 \leqslant \Re(s) \leqslant 1$ have $\Re(s) = 1/2$.
+
+The following is a refined form of Ankeny's original theorem.
+\par
+% Source PDF p. 271
+
+\textbf{Theorem 12.32.} [ANKENY] Let p denote a prime and assume the Extended Riemann Hypothesis holds for the L-function associated with the character given by the Legendre symbol for p. Then the smallest quadratic residue modulo p is no larger than $2(\log p)^{2}$.
+
+We are not going to prove Ankeny's Theorem. His theorem has an easy generalization for a non-prime modulus which is used in the following result, which is also not going to be proved here.
+\par
+% Source PDF p. 272
+
+\textbf{Theorem 12.33.} Suppose n > 1 denotes any odd integer and the Extended Riemann Hypothesis holds for $L(\cdot, \chi)$ where $\chi$ denotes the Jacobi symbol $\left(\frac{\cdot}{n}\right)$. Then either an integer a exists with $a < 2(\log n)^{2}$ such that $\gcd(a, n) \neq 1$, or
+
+\[
+\left(\frac {a}{n}\right) \neq a ^ {(n - 1) / 2} \pmod {n}.
+\]
+
+Using this latter result it is easy to extend the Solovay–Strassen test to deterministic polynomial time form; one simply has to run the test for each integer a > 1 below $2(\log n)^{2}$. The deterministic version of Solovay–Strassen is an excellent test that is easy to implement and runs very quickly. The one thing against it is that it relies upon an unproven hypothesis. Whether that hypothesis will be proved or – contrary to expectation – disproved, soon, nobody can tell. Thus, for the moment, primality testing lies in a state of flux and we urge the reader to watch for developments.
+\par
+

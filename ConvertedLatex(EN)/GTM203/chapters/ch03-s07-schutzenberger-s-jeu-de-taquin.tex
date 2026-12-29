@@ -1,0 +1,202 @@
+\section*{3.7 Schützenberger's Jeu de Taquin}\addcontentsline{toc}{section}{3.7 Schützenberger's Jeu de Taquin}
+% Source PDF p. 125
+
+The jeu de taquin (or “teasing game”) of Schützenberger [Scü 76] is a powerful tool. It can be used to give alternative descriptions of both the P- and Q-tableaux of the Robinson-Schensted algorithm (Theorems 3.7.7 and 3.9.4) as well as the ordinary and dual Knuth relations (Theorems 3.7.8 and 3.8.8).
+
+To get the full-strength version of these concepts, we must generalize to skew tableaux.
+\par
+% Source PDF p. 125
+
+\medskip\noindent\textbf{Definition 3.7.1}\quad  If $\mu \subseteq \lambda$ as Ferrers diagrams, then the corresponding skew diagram, or skew shape, is the set of cells
+
+\[
+\lambda / \mu = \{c: c \in \lambda \text {   and   } c \not \in \mu \}.
+\]
+
+A skew diagram is normal if $\mu = \emptyset$.
+
+If $\lambda = (3,3,2,1)$ and $\mu = (2,1,1)$, then we have the skew diagram
+
+\[
+\lambda / \mu = \begin{array}{c} \square \\ \square \\ \square \\ \square \end{array}
+\]
+
+% Source PDF p. 126
+
+Of course, normal shapes are the left-justified ones we have been considering all along.
+
+The definitions of skew tableaux, standard skew tableaux, and so on, are all as expected. In particular, the definition of the row word of a tableau still makes sense in this setting. Thus we can say that two skew partial tableaux P, Q are Knuth equivalent, written $P \stackrel{K}{\cong} Q$, if
+
+\[
+\pi_ {P} \stackrel {K} {\cong} \pi_ {Q}.
+\]
+
+Similar definitions hold for the other equivalence relations that we have introduced. Note that if $\pi = x_{1}x_{2}\ldots x_{n}$, then we can make $\pi$ into a skew tableau by putting $x_{i}$ in the cell $(n - i + 1, i)$ for all i. This object is called the antidiagonal strip tableau associated with $\pi$ and is also denoted by $\pi$. For example, if $\pi = 3142$ (a good approximation, albeit without the decimal point), then
+
+\begin{center}\includegraphics[width=.66\linewidth,height=.38\textheight,keepaspectratio]{images/df8afe5f07d0ef4172d2eb20d64e137fb7934a6626c492a6884255b07aafb4a0.jpg}\end{center}
+
+So $\pi \stackrel{K}{\cong}\sigma$ as permutations if and only if $\pi \stackrel{K}{\cong}\sigma$ as tableaux.
+
+We now come to the definition of a jeu de taquin slide, which is essential to all that follows.
+\par
+% Source PDF p. 126
+
+\medskip\noindent\textbf{Definition 3.7.2}\quad  Given a partial tableau $P$ of shape $\lambda / \mu$, we perform a forward slide on $P$ from cell $c$ as follows.
+
+F1 Pick $c$ to be an inner corner of $\mu$.
+
+F2 While c is not an inner corner of $\lambda$ do
+
+Fa If $c = (i,j)$, then let $c'$ be the cell of $\min\{P_{i+1,j}, P_{i,j+1}\}$.
+
+Fb Slide $P_{c'}$ into cell $c$ and let $c := c'$.
+
+If only one of $P_{i+1,j}$, $P_{i,j+1}$ exists in step Fa, then the maximum is taken to be that single value. We denote the resulting tableau by $j^{c}(P)$. Similarly, a backward slide on P from cell c produces a tableau $j_{c}(P)$ as follows
+
+B1 Pick c to be an outer corner of $\lambda$.
+
+B2 While c is not an outer corner of $\mu$ do
+
+Ba If $c = (i,j)$, then let $c'$ be the cell of $\max \{P_{i-1,j}, P_{i,j-1}\}$.
+
+Bb Slide $P_{c'}$ into cell c and let $c := c'$. \ensuremath{\blacksquare}
+
+% Source PDF p. 127
+
+By way of illustration, let
+
+\[
+P = \begin{array}{c c c c c} & & & 6 & 8 \\ & 2 & 4 & 5 & 9 \\ 1 & 3 & 7 \end{array} .
+\]
+
+We let a dot indicate the position of the empty cell as we perform a forward slide from $c = (1, 3)$.
+
+\[
+\begin{array}{c c c c c c c c c c c c c c c c c c c c} & & \bullet & 6 & 8 \\ & 2 & 4 & 5 & 9, \\ 1 & 3 & 7 \end{array} , \qquad \begin{array}{c c c c c c c c c c c c c c c c c c c} & & & 4 & 6 & 8 \\ & 2 & \bullet & 5 & 9, \\ & 1 & 3 & 7 \end{array} , \qquad \begin{array}{c c c c c c c c c c c c} & & 4 & 6 & 8 \\ & 2 & 5 & \bullet & 9, \\ & 1 & 3 & 7 \end{array} , \qquad \begin{array}{c c c c c c c c c c c} & & 4 & 6 & 8 \\ & 2 & 5 & 9 & \bullet . \\ & 1 & 3 & 7 \end{array} .
+\]
+
+Thus
+
+\[
+j ^ {c} (P) = \begin{array}{l l l l l} & & 4 & 6 & 8 \\ & 2 & 5 & 9 \\ 1 & 3 & 7 \end{array} .
+\]
+
+A backward slide from $c = (3,4)$ looks like the following.
+
+\[
+\begin{array}{c c c c c c c c c c c c c c c c c c c c} & & & 6 & 8 \\ & 2 & 4 & 5 & 9, & & 2 & 4 & 5 & 9, & & 2 & \bullet & 5 & 9, & & \bullet & 2 & 5 & 9. \\ 1 & 3 & 7 & \bullet & & 1 & 3 & \bullet & 7 & & 1 & 3 & 4 & 7 & & 1 & 3 & 4 & 7 \end{array}
+\]
+
+So
+
+\[
+j _ {c} (P) = \begin{array}{c c c c c} & & & 6 & 8 \\ & & 2 & 5 & 9 \\ 1 & 3 & 4 & 7 \end{array} .
+\]
+
+Note that a slide is an invertible operation. Specifically, if c is a cell for a forward slide on P and the cell vacated by the slide is d, then a backward slide into d restores P. In symbols,
+
+\[
+j _ {d} j ^ {c} (P) = P.\tag{3.13}
+\]
+
+Similarly,
+
+\[
+j ^ {c} j _ {d} (P) = P.\tag{3.14}
+\]
+
+if the roles of $d$ and $c$ are reversed.
+
+Of course, we may want to make many slides in succession.
+\par
+% Source PDF p. 127
+
+\medskip\noindent\textbf{Definition 3.7.3}\quad  A sequence of cells $(c_{1}, c_{2}, \ldots, c_{l})$ is a slide sequence for a tableau P if we can legally form $P = P_{0}, P_{1}, \ldots, P_{l}$, where $P_{i}$ is obtained from $P_{i-1}$ by performing a slide into cell $c_{i}$. Partial tableaux P and Q are equivalent, written $P \cong Q$, if Q can be obtained from P by some sequence of slides. \ensuremath{\blacksquare}
+
+This equivalence relation is the same as Knuth equivalence, as the next series of results shows.
+\par
+% Source PDF p. 128
+
+\medskip\noindent\textbf{Proposition 3.7.4}\quad  ([Scü 76]) If P, Q are standard skew tableaux, then
+
+\[
+P \cong Q \Longrightarrow P \stackrel {K} {\cong} Q.
+\]
+
+\noindent\emph{Proof.} By induction, it suffices to prove the theorem when P and Q differ by a single slide. In fact, if we call the operation in steps Fb or Rb of the slide definition a move, then we need to demonstrate the result only when P and Q differ by a move. (The row word of a tableau with a hole in it can still be defined by merely ignoring the hole.)
+
+The conclusion is trivial if the move is horizontal because then $\pi_{P} = \pi_{Q}$. If the move is vertical, then we can clearly restrict to the case where P and Q have only two rows. So suppose that x is the element being moved and that
+
+\begin{center}\begin{adjustbox}{max width=\linewidth}\begin{tabular}{cccc}
+$P =$ & $R_l$ & $x$ & $R_r$ \\
+ & $S_l$ & $\bullet$ & $S_r$ \\
+\end{tabular}\end{adjustbox}\end{center}
+
+\begin{center}\begin{adjustbox}{max width=\linewidth}\begin{tabular}{cccc}
+\multicolumn{2}{c}{ $R_{l}$ } & \ensuremath{\bullet} & $R_{r}$ \\
+\multicolumn{2}{c}{ $S_{l}$ } & x & $S_{r}$ \\
+\end{tabular}\end{adjustbox}\end{center}
+
+where $R_{l}$ and $S_{l}$ (respectively, $R_{r}$ and $S_{r}$) are the left (respectively, right) portions of the two rows.
+
+Now induct on the number of elements in $P$ (or $Q$). If both tableaux consist only of $x$, then we are done.
+
+Now suppose $|R_{r}| > |S_{r}|$. Let y be the rightmost element of $R_{r}$ and let $P', Q'$ be P, Q, respectively, with y removed. By our assumption $P'$ and $Q'$ are still skew tableaux, so applying induction yields
+
+\[
+\pi_ {P} = \pi_ {P ^ {\prime}} y \stackrel {K} {\cong} \pi_ {Q ^ {\prime}} y = \pi_ {Q}.
+\]
+
+The case $|S_l| > |R_l|$ is handled similarly.
+
+Thus we are reduced to considering $|R_r| = |S_r|$ and $|R_l| = |S_l|$. Say
+
+\[
+\begin{array}{l l} R _ {l} = x _ {1} \ldots x _ {j}, & R _ {r} = y _ {1} \ldots y _ {k}, \\ S _ {l} = z _ {1} \ldots z _ {j}, & S _ {r} = w _ {1} \ldots w _ {k}. \end{array}
+\]
+
+By induction, we may assume that one of j or k is positive. We will handle the situation where j > 0, leaving the other case to the reader. The following simple lemma will prove convenient.
+\par
+% Source PDF p. 128
+
+\medskip\noindent\textbf{Lemma 3.7.5}\quad  Suppose $a_{1} < a_{2} < \cdots < a_{n}$.
+
+1. If $x < a_{1}$, then $a_{1} \ldots a_{n}x \stackrel{K}{\cong} a_{1}xa_{2} \ldots a_{n}$.
+
+2. If $x > a_{n}$, then $xa_{1} \ldots a_{n} \stackrel{K}{\cong} a_{1} \ldots a_{n-1}xa_{n}$.
+
+% Source PDF p. 129
+
+Since the rows and columns of P increase, we have $x_{1} < z_{i}$ and $x_{1} < w_{i}$ for all i as well as $x_{1} < x$. Thus
+
+\[
+\begin{array}{r c l l} \pi_ {P} & = & z _ {1} \ldots z _ {j} w _ {1} \ldots w _ {k} x _ {1} \ldots x _ {j} x y _ {1} \ldots y _ {k} \\ & \stackrel {{K}} {{\cong}} & z _ {1} x _ {1} z _ {2} \ldots z _ {j} w _ {1} \ldots w _ {k} x _ {2} \ldots x _ {j} x y _ {1} \ldots y _ {k} & (\text {Lemma 3.7.5, part 1}) \\ & \stackrel {{K}} {{\cong}} & z _ {1} x _ {1} z _ {2} \ldots z _ {j} x w _ {1} \ldots w _ {k} x _ {2} \ldots x _ {j} y _ {1} \ldots y _ {k} & (\text {induction}) \\ & \stackrel {{K}} {{\cong}} & z _ {1} \ldots z _ {j} x w _ {1} \ldots w _ {k} x _ {1} \ldots x _ {j} y _ {1} \ldots y _ {k} & (\text {Lemma 3.7.5, part 1}) \\ & = & \pi_ {Q}. & \blacksquare \end{array}
+\]
+
+Schützenberger's teasing game can be described in the following manner.
+\par
+% Source PDF p. 129
+
+\medskip\noindent\textbf{Definition 3.7.6}\quad  Given a partial skew tableau P, we play jeu de taquin by choosing an arbitrary slide sequence that brings P to normal shape and then applying the slides. The resulting tableau is denoted by $j(P)$. \ensuremath{\blacksquare}
+
+It is not obvious at first blush that $j(P)$ is well defined—i.e., independent of the slide sequence. However, it turns out that we will always get the Robinson-Schensted P-tableau for the row word of P.
+\par
+% Source PDF p. 129
+
+\medskip\noindent\textbf{Theorem 3.7.7}\quad  ([Scü 76]) If P is a partial skew tableau that is brought to a normal tableau $P'$ by slides, then $P'$ is unique. In fact, $P'$ is the insertion tableau for $\pi_{P}$.
+
+\noindent\emph{Proof.} By the previous proposition, $\pi_P \cong \pi_{P'}$. Thus by Knuth's theorem on $P$-equivalence (Theorem 3.4.3), $\pi_P$ and $\pi_{P'}$ have the same insertion tableau. Finally, Lemma 3.4.5 tells us that the insertion tableau for $\pi_{P'}$ is just $P'$ itself.
+
+We end this section by showing that equivalence and Knuth equivalence are indeed equivalent.
+\par
+% Source PDF p. 129
+
+\medskip\noindent\textbf{Theorem 3.7.8}\quad  ([Scü 76]) Let $P$ and $Q$ be partial skew tableaux. Then
+
+\[
+P \cong Q \iff P \stackrel {K} {\cong} Q.
+\]
+
+\noindent\emph{Proof.} The only-if direction is Proposition 3.7.4. For the other implication, note that since $P \cong Q$, their row words must have the same $P$-tableau (Theorem 3.4.3 again). So by the previous theorem, $j(P) = j(Q) = P'$, say. Thus we can take $P$ into $Q$ by performing the slide sequence taking $P$ to $P'$ and then the inverse of the sequence taking $Q$ to $P'$. Hence $P \cong Q$.
+\par
+

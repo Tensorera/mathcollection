@@ -1,0 +1,91 @@
+\subsection*{2.7.3 Finding Small Vectors in Lattices}
+
+For many applications, even though the LLL algorithm does not always give us the smallest vector in a lattice, the vectors which are obtained are sufficiently reasonable to give good results. We have seen one such example in the preceding section, where LLL was used to find linear dependence relations between real or complex numbers. In some cases, however, it is absolutely necessary to find one of the smallest vectors in a lattice, or more generally all vectors having norm less than or equal to some constant. This problem is hard, and in a slightly modified form is known to be NP-complete, i.e. equivalent to the most difficult reasonable problems in computer science for which no polynomial time algorithm is known. (For a thorough discussion of NP-completeness and related matters, see for example [AHU].) Nonetheless, we must give an algorithm to solve it, keeping in mind that any algorithm will probably be exponential time with respect to the dimension.
+
+Using well known linear algebra algorithms, one can assume that the matrix defining the Euclidean inner product on $R^{n}$ is diagonal with respect to the canonical basis, say $Q(\mathbf{x}) = q_{1,1}x_{1}^{2} + q_{2,2}x_{2}^{2} + \cdots + q_{n,n}x_{n}^{2}$. If we want $Q(\mathbf{x}) \leq C$, say, then we must choose $|x_{1}| \leq \sqrt{C/q_{1,1}}$. Once $x_{1}$ is chosen, we choose $|x_{2}| \leq \sqrt{(C - q_{1,1}x_{1}^{2})/q_{2,2}}$, and so on. This leads to n nested loops, and in addition it is desirable to have n variable and not fixed. Hence it is not as straightforward to implement as it may seem. The idea is to use implicitly a lexicographic ordering of the vectors x. If we generalize this to non-diagonal quadratic forms, this leads to the following algorithm.
+
+\par\medskip\noindent\textbf{Algorithm 2.7.5} (Short Vectors). If $Q$ is a positive definite quadratic form given by
+
+\[
+\fitformula{Q (\mathbf {x}) = \sum_ {i = 1} ^ {n} q _ {i, i} \left(x _ {i} + \sum_ {j = i + 1} ^ {n} q _ {i, j} x _ {j}\right) ^ {2}}
+\]
+
+and a positive constant C, this algorithm outputs all the non-zero vectors $x \in Z^{n}$ such that $Q(\mathbf{x}) \leq C$, as well as the value of $Q(\mathbf{x})$. Only one of the two vectors in the pair $(\mathbf{x}, -\mathbf{x})$ is actually given.
+
+\par\noindent\textbf{1. [Initialize]} Set $i \leftarrow n$, $T_i \leftarrow C$, $U_i \leftarrow 0$.
+
+\par\noindent\textbf{2. [Compute bounds]} Set $Z \leftarrow \sqrt{T_i / q_{i,i}}$, $L_i \leftarrow \lfloor Z - U_i \rfloor$, $x_i \leftarrow \lceil -Z - U_i \rceil - 1$.
+
+\par\noindent\textbf{3. [Main loop]} Set $x_{i} \leftarrow x_{i} + 1$. If $x_{i} > L_{i}$, set $i \leftarrow i + 1$ and go to step 3. Otherwise, if $i > 1$, set $T_{i-1} \leftarrow T_{i} - q_{i,i}(x_{i} + U_{i})^{2}$, $i \leftarrow i - 1$, $U_{i} \leftarrow \sum_{j=i+1}^{n} q_{i,j} x_{j}$, and go to step 2.
+
+\par\noindent\textbf{4. [Solution found]} If x = 0, terminate the algorithm, otherwise output x, $Q(\mathbf{x}) = C - T_{1} + q_{1,1}(x_{1} + U_{1})^{2}$ and go to step 3.
+
+Now, although this algorithm (due in this form to Fincke and Pohst) is quite efficient in small dimensions, it is far from being the whole story. Since we have at our disposal the LLL algorithm which is efficient for finding short vectors in a lattice, we can use it to modify our quadratic form so as to shorten the length of the search. More precisely, let $R = (r_{i,j})$ be the upper triangular matrix defined by $r_{i,i} = \sqrt{q_{i,i}}$, $r_{i,j} = r_{i,i} q_{i,j}$ for $1 \leq i < j \leq n$, $r_{i,j} = 0$ for $1 \leq j < i \leq n$. Then
+
+% Source PDF p. 123
+
+\[
+\fitformula{Q (\mathbf {x}) = \mathbf {x} ^ {t} R ^ {t} R \mathbf {x}.}
+\]
+
+Now call $r_{i}$ the columns of R and $r_{i}^{\prime}$ the rows of $R^{-1}$. Then from the identity $R^{-1}Rx = x$ we obtain $x_{i} = r_{i}^{\prime}Rx$, hence by the Cauchy-Schwarz inequality,
+
+\[
+\fitformula{x _ {i} ^ {2} \leq \| \mathbf {r} _ {i} ^ {\prime} \| ^ {2} (\mathbf {x} ^ {t} R ^ {t} R \mathbf {x}) \leq \| \mathbf {r} _ {i} ^ {\prime} \| ^ {2} C.}
+\]
+
+This bound is quite sharp since for example when the quadratic form is diagonal, we have $\|r_{i}^{\prime}\|^{2}=1/q_{i,i}$ and the bound that we obtain for $x_{1}$, say, is as usual $\sqrt{C/q_{1,1}}$. Using the LLL algorithm on the rows of $R^{-1}$, however, will in general drastically reduce the norms of these rows, and hence improve correspondingly the search for short vectors.
+
+As a final improvement, we note that the implicit lexicographic ordering on the vectors x used in Algorithm 2.7.5 is not unique, and in particular we can permute the coordinates as we like. This adds some more freedom on our reduction of the matrix R. Before giving the final algorithm, due to Fincke and Pohst, we give the standard method to obtain the so-called Cholesky decomposition of a positive definite quadratic form, i.e. to obtain Q in the form used in Algorithm 2.7.5.
+
+\par\medskip\noindent\textbf{Algorithm 2.7.6} (Cholesky Decomposition). Let A be a real symmetric matrix of order n defining a positive definite quadratic form Q. This algorithm computes constants $q_{i,j}$ and a matrix R such that
+
+\[
+\fitformula{Q (\mathbf {x}) = \sum_ {i = 1} ^ {n} q _ {i, i} \left(x _ {i} + \sum_ {j = i + 1} ^ {n} q _ {i, j} x _ {j}\right) ^ {2}}
+\]
+
+or equivalently in matrix form $A = R^{t}R$.
+
+\par\noindent\textbf{1. [Initialize]} For all $i$ and $j$ such that $1 \leq i \leq j \leq n$ set $q_{i,j} \leftarrow a_{i,j}$, then set $i \leftarrow 0$.
+
+\par\noindent\textbf{2. [Loop on i]} Set $i \leftarrow i + 1$. If i = n, go to step 4. Otherwise, for $j = i + 1, \ldots, n$ set $q_{j,i} \leftarrow q_{i,j}$ and $q_{i,j} \leftarrow q_{i,j}/q_{i,i}$.
+
+\par\noindent\textbf{3. [Main loop]} For all k and l such that $i + 1 \leq k \leq l \leq n$ set
+
+\[
+\fitformula{q _ {k, l} \leftarrow q _ {k, l} - q _ {k, i} q _ {i, l}}
+\]
+
+and go to step 2.
+
+4. [Find matrix $R$ ] For $i = 1, \ldots, n$ set $r_{i,i} \leftarrow \sqrt{q_{i,i}}$, then set $r_{i,j} = 0$ if $1 \leq j < i \leq n$ and $r_{i,j} = r_{i,i} q_{i,j}$ if $1 \leq i < j \leq n$ and terminate the algorithm.
+
+% Source PDF p. 124
+
+Note that this algorithm is essentially a reformulation of the Gram-Schmidt orthogonalization procedure in the case where only the Gram matrix is known. (See Proposition 2.5.7 and Remark (2) after Algorithm 2.6.3.)
+
+We can now give the algorithm of Fincke-Pohst for finding vectors of small norm ([Fin-Poh]).
+
+\par\medskip\noindent\textbf{Algorithm 2.7.7} (Fincke-Pohst). Let A be a real symmetric matrix of order n defining a positive definite quadratic form Q, and C be a positive constant. This algorithm outputs all non-zero vectors $x \in Z^{n}$ such that $Q(\mathbf{x}) \leq C$ and the corresponding values of $Q(\mathbf{x})$. As in Algorithm 2.7.5, only one of the two vectors $(\mathbf{x}, -\mathbf{x})$ is actually given.
+
+\par\noindent\textbf{1. [Cholesky]} Apply the Cholesky decomposition Algorithm 2.7.6 to the matrix A, thus obtaining an upper triangular matrix R. Compute also $R^{-1}$ (note that this is easy since R is triangular).
+
+\par\noindent\textbf{2. [LLL reduction]} Apply the LLL algorithm to the n vectors formed by the rows of $R^{-1}$, thus obtaining a unimodular matrix U and a matrix $S^{-1}$ such that $S^{-1} = U^{-1}R^{-1}$. Compute also S = RU. (Note that U will simply be the inverse transpose of the matrix H obtained in Algorithm 2.6.3, and this can be directly obtained instead of H in that algorithm, in other words it is not necessary to compute a matrix inverse).
+
+3. [Reorder the columns of $S$ ] Call $\mathbf{s}_i$ the columns of $S$ and $\mathbf{s}_i'$ the rows of $S^{-1}$. Find a permutation $\sigma$ on $[1, \ldots, n]$ such that
+
+\[
+\fitformula{\left\| \mathbf {s} _ {\sigma (1)} ^ {\prime} \right\| \geq \left\| \mathbf {s} _ {\sigma (2)} ^ {\prime} \right\| \geq \dots \geq \left\| \mathbf {s} _ {\sigma (n)} ^ {\prime} \right\|.}
+\]
+
+Then permute the columns of S using the same permutation $\sigma$, i.e. replace S by the matrix whose $i^{th}$ column is $\mathbf{s}_{\sigma(i)}$ for $1 \leq i \leq n$.
+
+4. Compute $A_{1} \leftarrow S^{t}S$, and find the coefficients $q_{i,j}$ of the Cholesky decomposition of $A_{1}$ using the first three steps of Algorithm 2.7.6 (it is not necessary to compute the new matrix R).
+
+5. Using Algorithm 2.7.5 on the quadratic form $Q_{1}$ defined by the symmetric matrix $A_{1}$, compute all the non-zero vectors $\mathbf{y}$ such that $Q_{1}(\mathbf{y}) \leq C$, and for each such vector output $\mathbf{x} = U(y_{\sigma^{-1}(1)}, \ldots, y_{\sigma^{-1}(n)})^{t}$ and $Q(\mathbf{x}) = Q_{1}(\mathbf{y})$.
+
+Although this algorithm is still exponential time, and is more complex than Algorithm 2.7.5, in theory and in practice it is much better and should be used systematically except if n is very small (less than 5, say).
+
+\par\medskip\noindent\textbf{Remark.} If we want not only small vectors but minimal non-zero vectors, the Fincke-Pohst algorithm should be used as follows. First, use the LLL algorithm on the lattice $(\mathbb{Z}^{n}, Q)$. This will give small vectors in this lattice, and then choose as constant C the smallest norm among the vectors found by LLL, then apply Algorithm 2.7.7.
+\par
+

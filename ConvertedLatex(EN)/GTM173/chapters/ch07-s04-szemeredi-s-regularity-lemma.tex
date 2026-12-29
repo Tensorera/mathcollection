@@ -1,0 +1,271 @@
+\section*{7.4 Szemerédi's regularity lemma}\addcontentsline{toc}{section}{7.4 Szemerédi's regularity lemma}
+% Source PDF p. 206
+
+Some 40 years ago, in the course of the proof of a theorem about arithmetic progressions of integers, Szemerédi developed a graph-theoretical tool that has since come to dominate methods in extremal graph theory like none other: his regularity lemma. Very roughly, the lemma says that all graphs can be approximated by random graphs in the following sense: every graph can be partitioned, into a bounded number of equal parts, so that most of its edges run between different parts and the edges between any two parts are distributed fairly uniformly—just as we would expect it if they had been generated at random.
+
+In order to state the regularity lemma precisely, we need some definitions. Let $G = (V, E)$ be a graph, and let $X, Y \subseteq V$ be disjoint. Then we denote by $\|X, Y\|$ the number of X-Y edges of G, and call
+
+$\| X,Y\|$
+
+\[
+d (X, Y) := \frac {\| X , Y \|}{| X | | Y |}\tag*{\(d(X,Y)\)}
+\]
+
+the density of the pair $(X,Y)$. (This is a real number between 0 and 1.) Given some $\epsilon > 0$, we call a pair $(A,B)$ of disjoint sets $A, B \subseteq V \epsilon$-regular if all $X \subseteq A$ and $Y \subseteq B$ with
+
+\[
+| X | \geqslant \epsilon | A | \quad \text { and } \quad | Y | \geqslant \epsilon | B |\tag*{density}
+\]
+
+$\epsilon$-regular pair
+
+% Source PDF p. 207
+
+satisfy
+
+\[
+\left| d (X, Y) - d (A, B) \right| \leqslant \epsilon .
+\]
+
+The edges in an $\epsilon$-regular pair are thus distributed fairly uniformly, the more so the smaller the $\epsilon$ we started with.
+
+Consider a partition $\{V_{0}, V_{1}, \ldots, V_{k}\}$ of V in which one set $V_{0}$ has been singled out as an exceptional set. (This exceptional set $V_{0}$ may be empty. $^{6}$) We call such a partition an $\epsilon$-regular partition of G if it satisfies the following three conditions:
+
+(i) $|V_{0}| \leqslant \epsilon |V|;$
+
+(ii) $|V_{1}| = \ldots = |V_{k}|;$
+
+(iii) all but at most $\epsilon k^2$ of the pairs $(V_i, V_j)$ with $1 \leqslant i < j \leqslant k$ are $\epsilon$-regular.
+
+The role of the exceptional set $V_{0}$ is one of pure convenience: it makes it possible to require that all the other partition sets have exactly the same size. Since condition (iii) affects only the sets $V_{1},\ldots,V_{k}$, we may think of $V_{0}$ as a kind of bin: its vertices are disregarded when the regularity of the partition is assessed, but there are only few such vertices.
+\par
+% Source PDF p. 207
+
+\par\medskip\noindent\textbf{Theorem 7.4.1. (Regularity Lemma)}
+
+For every $\epsilon > 0$ and every integer $m \geqslant 1$ there exists an integer M such that every graph of order at least m admits an $\epsilon$-regular partition $\{V_{0}, V_{1}, \ldots, V_{k}\}$ with $m \leqslant k \leqslant M$.
+
+The regularity lemma thus says that, given any $\epsilon > 0$, every graph has an $\epsilon$-regular partition into a bounded number of sets. The upper bound M on the number of partition sets ensures that for large graphs the partition sets are large too; note that $\epsilon$-regularity is trivial when the partition sets are singletons, and a powerful property when they are large. The lemma also allows us to specify a lower bound m for the number of partition sets. This can be used to increase the proportion of edges running between different partition sets (i.e., of edges governed by the regularity assertion) over edges inside partition sets (about which we know nothing). See Exercise 38 for more details.
+
+Note that the regularity lemma in this form is designed for use with dense graphs: $^{7}$ for sparse graphs it becomes trivial, because all densities of pairs—and hence their differences—tend to zero (Exercise 39).
+
+The remainder of this section is devoted to the proof of the regularity lemma. Although the proof is not difficult, a reader meeting the regularity lemma here for the first time is likely to draw more insight from seeing how the lemma is typically applied than from studying the technicalities of its proof. Any such reader is encouraged to skip to the start of Section 7.5 now and come back to the proof at his or her leisure.
+
+$\epsilon$-regular partition
+
+exceptional set
+
+[7.1.2] [9.2.2]
+
+% Page note
+$V_{0}$
+
+% Page note
+\footnotetext[6]{So $V_{0}$ may be an exception also to our terminological rule that partition sets are not normally empty.}
+
+% Page note
+\footnotetext[7]{Sparse versions were developed later; see the notes.}
+
+% Source PDF p. 208
+
+We shall need the following inequality for reals $\mu_{1},\ldots,\mu_{k}>0$ and $e_{1},\ldots,e_{k}\geqslant0$:
+
+\[
+\sum \frac {e _ {i} ^ {2}}{\mu_ {i}} \geqslant \frac {(\sum e _ {i}) ^ {2}}{\sum \mu_ {i}}.\tag{1}
+\]
+
+This follows from the Cauchy-Schwarz inequality $\sum a_i^2\sum b_i^2\geqslant (\sum a_i b_i)^2$ by taking $a_{i}:= \sqrt{\mu_{i}}$ and $b_{i}:= e_{i} / \sqrt{\mu_{i}}$.
+
+Let $G = (V, E)$ be a graph and $n := |V|$. For disjoint sets $A, B \subseteq V$ $G = (V, E)$ we define
+
+\[
+q (A, B) := \frac {| A | | B |}{n ^ {2}} d ^ {2} (A, B) = \frac {\| A , B \| ^ {2}}{| A | | B | n ^ {2}}.\tag*{\(q(A,B)\)}
+\]
+
+For partitions $\mathcal{A}$ of $A$ and $\mathcal{B}$ of $B$ we set
+
+\[
+q (\mathcal {A}, \mathcal {B}) := \sum_ {A ^ {\prime} \in \mathcal {A}; B ^ {\prime} \in \mathcal {B}} q (A ^ {\prime}, B ^ {\prime}),\tag*{\(q(\mathcal{A},\mathcal{B})\)}
+\]
+
+and for a partition $\mathcal{P} = \{C_1, \ldots, C_k\}$ of $V$ we let
+
+\[
+q (\mathcal {P}) := \sum_ {i <   j} q (C _ {i}, C _ {j}).\tag*{\(q(\mathcal{P})\)}
+\]
+
+However, if $\mathcal{P} = \{C_0, C_1, \ldots, C_k\}$ is a partition of $V$ with exceptional set $C_0$, we treat $C_0$ as a set of singletons and define
+
+\[
+q (\mathcal {P}) := q (\tilde {\mathcal {P}}),
+\]
+
+where $\tilde{P} := \{C_{1}, \ldots, C_{k}\} \cup \{\{v\} : v \in C_{0}\}$.
+
+The function $q(\mathcal{P})$ plays a pivotal role in the proof of the regularity lemma. On the one hand, it measures the regularity of the partition P: if P has too many irregular pairs $(A,B)$, we may take the pairs $(X,Y)$ of subsets violating the regularity of the pairs $(A,B)$ and make those sets X and Y into partition sets of their own; as we shall prove, this refines P into a partition for which q is substantially greater than for P. Here, ‘substantial’ means that the increase of $q(\mathcal{P})$ is bounded below by some constant depending only on $\epsilon$. On the other hand,
+
+% Source PDF p. 209
+
+\[
+\begin{array}{l} q (\mathcal {P}) = \sum_ {i <   j} q (C _ {i}, C _ {j}) \\ \qquad = \sum_ {i <   j} \frac {| C _ {i} |   | C _ {j} |}{n ^ {2}}   d ^ {2} (C _ {i}, C _ {j}) \\ \qquad \leqslant \frac {1}{n ^ {2}} \sum_ {i <   j} | C _ {i} |   | C _ {j} | \\ \qquad \leqslant 1. \end{array}
+\]
+
+The number of times that $q(\mathcal{P})$ can be increased by a constant is thus also bounded by a constant—in other words, after some bounded number of refinements our partition will be $\epsilon$-regular! To complete the proof of the regularity lemma, all we have to do then is to note how many sets that last partition can possibly have if we start with a partition into m sets, and to choose this number as our promised bound M.
+
+Let us make all this precise. We begin by showing that, when we refine a partition, the value of q will not decrease:
+\par
+% Source PDF p. 209
+
+\par\medskip\noindent\textbf{Lemma 7.4.2.}
+
+(i) Let $C, D \subseteq V$ be disjoint. If $\mathcal{C}$ is a partition of $C$ and $\mathcal{D}$ is a partition of $D$, then $q(\mathcal{C}, \mathcal{D}) \geqslant q(C, D)$.
+
+(ii) If $\mathcal{P},\mathcal{P}'$ are partitions of $V$ and $\mathcal{P}'$ refines $\mathcal{P}$, then $q(\mathcal{P}')\geqslant q(\mathcal{P})$.
+
+\noindent\textit{Proof.} (i) Let $\mathcal{C} =: \{C_1, \ldots, C_k\}$ and $\mathcal{D} =: \{D_1, \ldots, D_\ell\}$. Then
+
+\[
+\begin{array}{l} q (\mathcal {C}, \mathcal {D}) = \sum_ {i, j} q (C _ {i}, D _ {j}) \\ = \frac {1}{n ^ {2}} \sum_ {i, j} \frac {\| C _ {i} , D _ {j} \| ^ {2}}{| C _ {i} |   | D _ {j} |} \\ \geqslant \frac {1}{n ^ {2}} \frac {\left(\sum_ {i , j} \| C _ {i} , D _ {j} \|\right) ^ {2}}{\sum_ {i , j} | C _ {i} |   | D _ {j} |} \\ = \frac {1}{n ^ {2}} \frac {\| C , D \| ^ {2}}{\left(\sum_ {i} | C _ {i} |\right) \left(\sum_ {j} | D _ {j} |\right)} \\ = q (C, D). \end{array}
+\]
+
+(ii) Let $\mathcal{P} =: \{C_1, \ldots, C_k\}$, and for $i = 1, \ldots, k$ let $\mathcal{C}_i$ be the partition
+
+% Source PDF p. 210
+
+of $C_i$ induced by $\mathcal{P}'$. Then
+
+\[
+\begin{array}{l} q (\mathcal {P}) = \sum_ {i <   j} q (C _ {i}, C _ {j}) \\ \leqslant \sum_ {i <   j} q (\mathcal {C} _ {i}, \mathcal {C} _ {j}) \\ \leqslant q (\mathcal {P} ^ {\prime}), \end{array}
+\]
+
+since $q(\mathcal{P}^{\prime}) = \sum_{i}q(\mathcal{C}_{i}) + \sum_{i < j}q(\mathcal{C}_{i},\mathcal{C}_{j}).$
+
+Next, we show that refining a partition by subpartitioning an irregular pair of partition sets increases the value of q a little; since we are dealing here with a single pair only, the amount of this increase will still be less than any constant.
+\par
+% Source PDF p. 210
+
+\par\medskip\noindent\textbf{Lemma 7.4.3.} Let $\epsilon > 0$, and let $C, D \subseteq V$ be disjoint. If $(C, D)$ is not $\epsilon$-regular, then there are partitions $\mathcal{C} = \{C_1, C_2\}$ of $C$ and $\mathcal{D} = \{D_1, D_2\}$ of $D$ such that
+
+\[
+q (\mathcal {C}, \mathcal {D}) \geqslant q (C, D) + \epsilon^ {4} \frac {| C | | D |}{n ^ {2}}.
+\]
+
+\noindent\textit{Proof.} Suppose $(C, D)$ is not $\epsilon$-regular. Then there are sets $C_1 \subseteq C$ and $D_1 \subseteq D$ with $|C_1| \geqslant \epsilon |C|$ and $|D_1| \geqslant \epsilon |D|$ such that
+
+\[
+| \eta | > \epsilon\tag{2}
+\]
+
+for $\eta := d(C_1, D_1) - d(C, D)$. Let $\mathcal{C} := \{C_1, C_2\}$ and $\mathcal{D} := \{D_1, D_2\}$, where $C_2 := C \setminus C_1$ and $D_2 := D \setminus D_1$.
+
+Let us show that C and D satisfy the conclusion of the lemma. We shall write $c_{i} := |C_{i}|$, $d_{i} := |D_{i}|$, $e_{ij} := \|C_{i}, D_{j}\|$, $c := |C|$, $d := |D|$ and $e := \|C, D\|$. As in the proof of Lemma 7.4.2,
+
+\[
+c _ {i}, d _ {i}, e _ {i j}
+\]
+
+\[
+\begin{array}{l} q (\mathcal {C}, \mathcal {D}) = \frac {1}{n ^ {2}} \sum_ {i, j} \frac {e _ {i j} ^ {2}}{c _ {i} d _ {j}} \\ = \frac {1}{n ^ {2}} \left(\frac {e _ {1 1} ^ {2}}{c _ {1} d _ {1}} + \sum_ {i + j > 2} \frac {e _ {i j} ^ {2}}{c _ {i} d _ {j}}\right) \\ \geqslant \frac {1}{n ^ {2}} \left(\frac {e _ {1 1} ^ {2}}{c _ {1} d _ {1}} + \frac {(e - e _ {1 1}) ^ {2}}{c d - c _ {1} d _ {1}}\right). \end{array}
+\]
+
+% Source PDF p. 211
+
+By definition of $\eta$, we have $e_{11} = c_1d_1e / cd + \eta c_1d_1$, so
+
+\[
+\begin{array}{l} n ^ {2}   q (\mathcal {C}, \mathcal {D})   \geqslant   \frac {1}{c _ {1} d _ {1}} \bigg (\frac {c _ {1} d _ {1} e}{c d} + \eta c _ {1} d _ {1} \bigg) ^ {2} \\ \qquad \qquad \qquad + \frac {1}{c d - c _ {1} d _ {1}} \bigg (\frac {c d - c _ {1} d _ {1}}{c d} e - \eta c _ {1} d _ {1} \bigg) ^ {2} \\ =   \frac {c _ {1} d _ {1} e ^ {2}}{c ^ {2} d ^ {2}} + \frac {2 e \eta c _ {1} d _ {1}}{c d} + \eta^ {2} c _ {1} d _ {1} \\ \qquad \qquad \qquad + \frac {c d - c _ {1} d _ {1}}{c ^ {2} d ^ {2}} e ^ {2} - \frac {2 e \eta c _ {1} d _ {1}}{c d} + \frac {\eta^ {2} c _ {1} ^ {2} d _ {1} ^ {2}}{c d - c _ {1} d _ {1}} \\ \geqslant   \frac {e ^ {2}}{c d} + \eta^ {2} c _ {1} d _ {1} \\ \geqslant_ {(2)}   \frac {e ^ {2}}{c d} + \epsilon^ {4} c d \end{array}
+\]
+
+since $c_{1} \geqslant \epsilon c$ and $d_{1} \geqslant \epsilon d$ by the choice of $C_{1}$ and $D_{1}$.
+
+Finally, we show that if a partition has enough irregular pairs of partition sets to fall short of the definition of an $\epsilon$-regular partition, then subpartitioning all those pairs at once results in an increase of q by a constant:
+\par
+% Source PDF p. 211
+
+\par\medskip\noindent\textbf{Lemma 7.4.4.} Let $0 < \epsilon \leqslant 1/4$, and let $\mathcal{P} = \{C_0, C_1, \ldots, C_k\}$ be a partition of $V$, with exceptional set $C_0$ of size $|C_0| \leqslant \epsilon n$ and $|C_1| = \ldots = |C_k| =: c$. If $\mathcal{P}$ is not $\epsilon$-regular, then there is a partition $\mathcal{P}' = \{C_0', C_1', \ldots, C_\ell'\}$ of $V$ with exceptional set $C_0'$, where $k \leqslant \ell \leqslant k4^{k+1}$, such that $|C_0'| \leqslant |C_0| + n/2^k$, all other sets $C_i'$ have equal size, and either $\mathcal{P}'$ is $\epsilon$-regular or
+
+\[
+q (\mathcal {P} ^ {\prime}) \geqslant q (\mathcal {P}) + \epsilon^ {5} / 2.
+\]
+
+\noindent\textit{Proof.} For all $1 \leqslant i < j \leqslant k$, let us define a partition $C_{ij}$ of $C_i$ and a partition $C_{ji}$ of $C_j$, as follows. If the pair $(C_i, C_j)$ is $\epsilon$-regular, we let $C_{ij} := \{C_i\}$ and $C_{ji} := \{C_j\}$. If not, then by Lemma 7.4.3 there are partitions $C_{ij}$ of $C_i$ and $C_{ji}$ of $C_j$ with $|C_{ij}| = |C_{ji}| = 2$ and
+
+\[
+q (\mathcal {C} _ {i j}, \mathcal {C} _ {j i}) \geqslant q (C _ {i}, C _ {j}) + \epsilon^ {4} \frac {| C _ {i} | | C _ {j} |}{n ^ {2}} = q (C _ {i}, C _ {j}) + \frac {\epsilon^ {4} c ^ {2}}{n ^ {2}}.\tag{3}
+\]
+
+\[
+\mathcal {C} _ {i}
+\]
+
+For each $i = 1, \ldots, k$, let $C_{i}$ be the unique minimal partition of $C_{i}$ that refines every partition $C_{ij}$ with $j \neq i$. (In other words, if we consider two elements of $C_{i}$ as equivalent whenever they lie in the same partition set of $\mathcal{C}_{ij}$ for every $j \neq i$, then $\mathcal{C}_i$ is the set of equivalence classes.) Thus, $|\mathcal{C}_i| \leqslant 2^{k-1}$. Now consider the partition
+
+c
+
+$\mathcal{C}_{ij}$
+
+% Source PDF p. 212
+
+\[
+\mathcal {C} := \{C _ {0} \} \cup \bigcup_ {i = 1} ^ {k} \mathcal {C} _ {i}
+\]
+
+of $V$, with $C_0$ as exceptional set. Then $\mathcal{C}$ refines $\mathcal{P}$ and $|\mathcal{C} \setminus \{C_0\}| \leqslant k2^{k-1}$, so
+
+\[
+k \leqslant | \mathcal {C} | \leqslant k 2 ^ {k}.\tag{4}
+\]
+
+Let $C_{0} := \{\{v\} \mid v \in C_{0}\}$. Now if P is not $\epsilon$-regular, then for more than $\epsilon k^{2}$ of the pairs $(C_{i}, C_{j})$ with $1 \leqslant i < j \leqslant k$ the partition $C_{ij}$ is non-trivial. Hence, by our definition of q for partitions with exceptional set, and Lemma 7.4.2(i),
+
+\[
+\begin{array}{l} q (\mathcal {C}) = \sum_ {1 \leqslant i <   j} q (\mathcal {C} _ {i}, \mathcal {C} _ {j}) + \sum_ {1 \leqslant i} q (\mathcal {C} _ {0}, \mathcal {C} _ {i}) + \sum_ {0 \leqslant i} q (\mathcal {C} _ {i}) \\ \geqslant \sum_ {1 \leqslant i <   j} q (\mathcal {C} _ {i j}, \mathcal {C} _ {j i}) + \sum_ {1 \leqslant i} q \big (\mathcal {C} _ {0}, \{C _ {i} \} \big) + q (\mathcal {C} _ {0}) \\ \overset {(3)} {\geqslant} \sum_ {1 \leqslant i <   j} q (C _ {i}, C _ {j}) + \epsilon k ^ {2} \frac {\epsilon^ {4} c ^ {2}}{n ^ {2}} + \sum_ {1 \leqslant i} q \big (\mathcal {C} _ {0}, \{C _ {i} \} \big) + q (\mathcal {C} _ {0}) \\ = q (\mathcal {P}) + \epsilon^ {5} \left(\frac {k c}{n}\right) ^ {2} \\ \geqslant q (\mathcal {P}) + \epsilon^ {5} / 2. \end{array}
+\]
+
+(For the last inequality, recall that $|C_0| \leqslant \epsilon n \leqslant \frac{1}{4} n$, so $kc \geqslant \frac{3}{4} n$.)
+
+In order to turn C into our desired partition $P'$, all that remains to do is to cut its sets up into pieces of some common size, small enough that all remaining vertices can be collected into the exceptional set without making this too large.
+
+If $c < 4^{k}$, the $\epsilon$-regular partition $P'$ into $C_{0}' := C_{0}$ and the single-tons $\{v\}$ with $v \in V \setminus C_{0}$ is as desired, since there are $\ell$ such singletons for $k \leqslant \ell = kc < k4^{k}$.
+
+Assume now that $c \geqslant 4^{k}$. Let $C_{1}^{\prime}, \ldots, C_{\ell}^{\prime}$ be a maximal collection of disjoint sets of size $d := \lfloor c/4^{k} \rfloor \geqslant 1$ such that each $C_{i}^{\prime}$ is contained in some $C \in C \setminus \{C_{0}\}$, and put $C_{0}^{\prime} := V \setminus \bigcup C_{i}^{\prime}$. Then $P^{\prime} = \{C_{0}^{\prime}, C_{1}^{\prime}, \ldots, C_{\ell}^{\prime}\}$ is indeed a partition of V. Moreover, $\tilde{P}^{\prime}$ refines $\tilde{C}$, so
+
+\[
+q (\mathcal {P} ^ {\prime}) \geqslant q (\mathcal {C}) \geqslant q (\mathcal {P}) + \epsilon^ {5} / 2
+\]
+
+by Lemma 7.4.2 (ii). Since each set $C_i' \neq C_0'$ is also contained in one of the sets $C_1, \ldots, C_k$, but no more than $c / d \leqslant 4^{k+1}$ sets $C_i'$ can lie inside the same $C_{j}$ (by the choice of d), we also have $k \leqslant \ell \leqslant k4^{k+1}$ as required. Finally, the sets $C_{1}^{\prime}, \ldots, C_{\ell}^{\prime}$ use all but at most d vertices from each set $C \neq C_{0}$ of C. Hence,
+
+c
+
+% Source PDF p. 213
+
+\[
+\begin{array}{l} | C _ {0} ^ {\prime} | \leqslant | C _ {0} | + d   | \mathcal {C} | \\ \quad \leqslant | C _ {0} | + \frac {c}{4 ^ {k}} k 2 ^ {k} \\ \quad = | C _ {0} | + c k / 2 ^ {k} \\ \quad \leqslant | C _ {0} | + n / 2 ^ {k}. \end{array}
+\]
+
+The proof of the regularity lemma now follows easily by repeated application of Lemma 7.4.4:
+
+Proof of Theorem 7.4.1. Let $\epsilon > 0$ and $m \geqslant 1$ be given, assuming without loss of generality that $\epsilon \leqslant 1/4$. Let $s := 2/\epsilon^5$. This number $s$ is an upper bound on the number of iterations of Lemma 7.4.4 that can be applied to a partition of a graph before it becomes $\epsilon$-regular; recall that $q(\mathcal{P}) \leqslant 1$ for all partitions $\mathcal{P}$.
+
+There is one formal requirement which a partition $\{C_{0}, C_{1}, \ldots, C_{k}\}$ with $|C_{1}| = \ldots = |C_{k}|$ has to satisfy before Lemma 7.4.4 can be (re-) applied: the size $|C_{0}|$ of its exceptional set must not exceed $\epsilon n$. With each iteration of the lemma, however, the size of the exceptional set can grow by up to $n/2^{k}$. (More precisely, by up to $n/2^{\ell}$, where $\ell$ is the number of other sets in the current partition; but $\ell \geqslant k$ by the lemma, so $n/2^{k}$ is certainly an upper bound for the increase.) We thus want to start with k large enough that even s increments of $n/2^{k}$ add up to at most $\frac{1}{2}\epsilon n$, and ensure that n large enough that, for any initial value of $|C_{0}| < k$, we have $|C_{0}| \leqslant \frac{1}{2}\epsilon n$. (If we give our starting partition k non-exceptional sets $C_{1}, \ldots, C_{k}$, we should allow an initial size of up to k for $C_{0}$, to be able to achieve $|C_{1}| = \ldots = |C_{k}|$.)
+
+So let $k \geqslant m$ be large enough that $2^{k-1} \geqslant s / \epsilon$. Then $s / 2^k \leqslant \epsilon / 2$, and hence
+
+\[
+k + \frac {s}{2 ^ {k}} n \leqslant \epsilon n\tag{5}
+\]
+
+whenever $k/n \leqslant \epsilon/2$, i.e. for all $n \geqslant 2k/\epsilon$.
+
+Let us now choose M. This should be an upper bound on the number of (non-exceptional) sets in our partition after up to s iterations of Lemma 7.4.4, where in each iteration this number may grow from its current value r to at most $r4^{r+1}$. So let f be the function $x \mapsto x4^{x+1}$, and take $M := \max\{f^{s}(k), 2k/\epsilon\}$; the second term in the maximum ensures that any $n \geqslant M$ is large enough to satisfy (5).
+
+We finally have to show that every graph $G = (V, E)$ of order at least $m$ has an $\epsilon$-regular partition $\{V_0, V_1, \ldots, V_{k'}\}$ with $m \leqslant k' \leqslant M$. So let G be given, and let $n := |G|$. If $n \leqslant M$, we partition G into $k' := n$ singletons, choosing $V_0 := \emptyset$ and $|V_1| = \ldots = |V_{k'}| = 1$. This partition of G is clearly $\epsilon$-regular. Suppose now that n > M. Let $C_0 \subseteq V$ be minimal such that our earlier $k =: k'$ divides $|V \smallsetminus C_0|$, and let $\{C_1, \ldots, C_k\}$ be any partition of $V \smallsetminus C_0$ into sets of equal size. Then $|C_0| < k$, and hence $|C_0| \leqslant \epsilon n$ by (5). Starting with $\{C_0, C_1, \ldots, C_k\}$ we apply Lemma 7.4.4 again and again, until the partition of G obtained is $\epsilon$-regular; this will happen after at most s iterations, since by (5) the size of the exceptional set in the partitions stays below $\epsilon n$, so the lemma could indeed be reapplied up to the theoretical maximum of s times.
+
+$\epsilon ,m$ $s$
+
+M
+
+k
+\par
+

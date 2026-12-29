@@ -1,0 +1,24 @@
+\subsection*{8.5.3 Brent's Modified Algorithm}
+
+We temporarily return to our problem of factoring N. We must first explain how to choose f and $x_{0}$. The choice of $x_{0}$ seems to be quite irrelevant for the efficiency of the method. On the other hand, one must choose f carefully. In order to minimize the number of operations, we will want to take for f a polynomial of small degree. It is intuitively clear (and easy to prove) that linear polynomials f will not be random and hence give bad results. The quadratic polynomials on the other hand seem in practice to work pretty well, as long as we avoid special cases. The fastest to compute are the polynomials of the form $f(x) = x^{2} + c$. Possible choices for c are c = 1 or c = -1. On the other hand c = 0 should, of course, be avoided. We must also avoid c = -2 since the recursion $x_{k+1} = x_{k}^{2} - 2$ becomes trivial if one sets $x_{k} = u_{k} + 1/u_{k}$.
+
+As already explained in Section 8.5.1, the “comparisons” $y_{k+t} = y_k$ are done by computing $(x_{k+t} - x_k, N)$. Now, even though we have studied efficient methods for GCD computation, such a computation is slow compared to a simple multiplication. Hence, instead of computing the GCD’s each time, we batch them up by groups of 20 (say) by multiplying modulo N, and then do a single GCD instead of 20. If the result is equal to 1 (as will unfortunately usually be the case) then all the GCD’s were equal to 1. If on the other hand it is non-trivial, we can backtrack if necessary.
+
+The results and discussion above lead to the following algorithm.
+
+\par\medskip\noindent\textbf{Algorithm 8.5.2} (Pollard $\rho$). Given a composite integer N, this algorithm tries to find a non-trivial factor of N.
+
+\par\noindent\textbf{1. [Initialize]} Set $y \leftarrow 2$, $x \leftarrow 2$, $x_{1} \leftarrow 2$, $k \leftarrow 1$, $l \leftarrow 1$, $P \leftarrow 1$, $c \leftarrow 0$.
+
+\par\noindent\textbf{2. [Accumulate product]} Set $x \leftarrow x^2 + 1$, $P \leftarrow P \cdot (x_1 - x) \mod N$ and $c \leftarrow c + 1$. (We now have $m = 2l - k$, $l = l(m)$, $x = x_m$, $x_1 = x_{l(m) - 1}$.) If $c = 20$, compute $g \leftarrow (P, N)$, then if $g > 1$ go to step 4 else set $y \leftarrow x$ and $c \leftarrow 0$.
+
+\par\noindent\textbf{3. [Advance]} Set $k \leftarrow k - 1$. If $k \neq 0$ go to step 2. Otherwise, compute $g \leftarrow (P, N)$. If g > 1 go to step 4 else set $x_{1} \leftarrow x$, $k \leftarrow l$, $l \leftarrow 2l$, then repeat k times $x \leftarrow x^{2} + 1 \mod N$, then set $y \leftarrow x$, $c \leftarrow 0$ and go to step 2.
+
+\par\noindent\textbf{4. [Backtrack]} (Here we know that a factor of N has been found, maybe equal to N). Repeat $y \leftarrow y^{2} + 1 \mod N$, $g \leftarrow (x_{1} - y, N)$ until g > 1 (this must occur). If g < N output g, otherwise output a message saying that the algorithm fails. Terminate the algorithm.
+
+Note that the algorithm may fail (indicating that the period modulo the different prime factors of N is essentially the same). In that case, do not start with another value of $x_{0}$, but rather with another polynomial, for example $x^{2}-1$ or $x^{2}+3$.
+
+This algorithm has been further improved by P. Montgomery ([Mon1]) and R. Brent ([Bre2]).
+\par
+% Source PDF p. 443
+

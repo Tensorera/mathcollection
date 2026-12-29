@@ -1,0 +1,50 @@
+\subsection*{10.2.1 Sketch of the Method}
+
+The continued fraction method, as well as the more recent quadratic sieve (Section 10.4) or number field sieve (Section 10.5) have sub-exponential running time, which make them quite efficient, but require also sub-exponential space.
+
+The class group method due to Schnorr and Lenstra was the first subexponential method which required a negligible amount of space, say polynomial space. The other prominent method having this characteristic is the elliptic curve method (see Section 10.3).
+
+Note that we name this method after Schnorr and Lenstra since they published it ([Schn-Len]), but essentially the same method was independently discovered and implemented by Atkin and Rickert, who nicknamed it SPAR (Shanks, Pollard, Atkin, Rickert).
+
+The idea of the method is as follows. We have seen in Section 8.6 that the determination of the 2-Sylow subgroup of the class group of the quadratic field $\mathbb{Q}(\sqrt{-N})$ is equivalent to knowing all the factorizations of $N$. In a manner analogous to the continued fraction method, we consider the class numbers $h(-kN)$ of $\mathbb{Q}(\sqrt{-kN})$ for several values of $k$. Then, if $h(-kN)$ is smooth, we will be able to apply the $p - 1$ method, replacing the group $\mathbb{F}_p^*$ by the class group of $\mathbb{Q}(\sqrt{-kN})$. As for the $p - 1$ method, this will enable us to compute the (unknown) order of a group, the only difference being that from the order of $\mathbb{F}_p^*$ we split $N$ by computing a GCD with $N$, while in our case we will split $N$ by using ambiguous forms.
+
+Since we will use p - 1-type methods, we need to specify the bounds $B_{1}$ (for the first stage), and $B_{2}$ (for the second stage). Since we have a large number of groups at our disposal, we will be able to create a method which will be a systematic factoring method by choosing $B_{1}$ and $B_{2}$ appropriately, since we can hope that $h(-kN)$ will be smooth for a value of k which is not too large.
+
+To choose these values appropriately, we need a fundamental theorem about smooth numbers. The upper bound was first proved by de Bruijn ([de-Bru]), and the complete result by Canfield, Erdős and Pomerance ([CEP]). It is as follows.
+\par
+% Source PDF p. 493
+
+\par\medskip\noindent\textbf{Theorem 10.2.1} (Canfield, Erdős, Pomerance). Let
+
+\[
+\fitformula{\psi (x, y) = | \{n \leq x, n \text {is} y \text {-smooth} \} |.}
+\]
+
+Then if we set $u = \ln x / \ln y$, we have
+
+\[
+\fitformula{\psi (x, y) = x u ^ {- u (1 + o (1))}}
+\]
+
+uniformly for $x \to \infty$ if $(\ln x)^{\epsilon} < u < (\ln x)^{1 - \epsilon}$ for a fixed $\epsilon \in (0,1)$.
+
+% Source PDF p. 494
+
+In particular, if we set
+
+\[
+\fitformula{L (x) = e ^ {\sqrt {\ln x \ln \ln x}},}
+\]
+
+then
+
+\[
+\fitformula{\psi (x, L (x) ^ {a}) = x L (x) ^ {- 1 / 2 a + o (1)}.}
+\]
+
+Now heuristic methods [Coh-Len1] seem to indicate that class numbers are not only as smooth, but even slightly smoother than average. Furthermore, it is not difficult to see that there is little quantitative difference between B-smoothness and B-powersmoothness. Hence, it is not unreasonable to apply Theorem 10.2.1 to estimate the behavior of powersmoothness of class numbers. In addition, the class number $h(-N)$ is $O(N^{1/2+\epsilon})$ (for example $h(-N) < \frac{1}{\pi}\sqrt{N}\ln N$, see Exercise 27 of Chapter 5).
+
+Hence, if we take $x = \sqrt{N}$ and $B = L(x)^{a}$, we expect that the probability that a given class number of size around x is B-powersmooth should be at least $L(x)^{-1/2a + o(1)}$, hence the expected number of values of k which we will have to try before hitting a B-powersmooth number should be approximately $L(x)^{1/2a + o(1)}$. (Note that the class number $h(-kN)$ is still $O(N^{1/2+\epsilon})$ for such values of k.) Hence, ignoring step 2 of the p - 1 algorithm (which in any case influences only on the O constant, not the exponents), the expected running time with this choice of B is $O(L(x)^{a+1/2a + o(1)})$, and this is minimal for $a = 1/\sqrt{2}$. Since $L(x)^{1/\sqrt{2}} \approx L(N)^{1/2}$, we see that the optimal choice of B is approximately $L(N)^{1/2}$, and the expected running time is $L(N)^{1 + o(1)}$. Note also that the storage is negligible.
+\par
+% Source PDF p. 494
+

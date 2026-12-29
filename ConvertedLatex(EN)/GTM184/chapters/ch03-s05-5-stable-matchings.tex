@@ -1,0 +1,122 @@
+\section*{III.5 Stable Matchings}\addcontentsline{toc}{section}{III.5 Stable Matchings}
+% Source PDF p. 99
+
+Let us return to the problem of finding matchings in bipartite graphs. This time we shall study so-called stable matchings, that is, matchings satisfying certain conditions. These matchings were first studied by Gale and Shapley in 1961, and our main aim is to prove their fundamental result. Before we turn to the complete graphs studied by Gale and Shapley, we consider general bipartite graphs.
+
+As in the case of Hall's theorem, it is customary to formulate the conditions and results in terms of marriage arrangements between $n$ boys and $m$ girls. Suppose then that we have an $n$ by $m$ bipartite graph $G = G_2(n, m)$ with bipartition $(V_1, V_2)$, where $V_1 = \{a, b, \ldots\}$ is the set of boys and $V_2 = \{A, B, \ldots\}$ is the set of girls. For the moment we do not assume that $n = m$, i.e., that we have the same number of girls and boys. As before, an edge $aA$ means that the boy $a$ knows the girl $A$. Suppose that each boy has an order of preferences on the set of girls he knows, and each girl has an order of preferences on the set of boys she knows. We assume that these orders are linear orders but place no other restriction on them. Given the preferences, a stable matching in $G$ is a set $M$ of independent edges of $G$ such that if $aB \in E(G) - M$, then either $aA \in M$ for some girl $A$ preferred to $B$ by $a$, or $bB \in M$ for some boy $b$ preferred to $a$ by $B$. Thus if $a$ is not married to $B$, then either $a$ is married to a girl he prefers to $B$, or else $B$ is married to a boy she prefers to $a$. Otherwise, $a$ and $B$ could (and eventually would) get married, perhaps divorcing their present spouses, to the benefit of both. This makes the (somewhat unrealistic) assumption that it is always better to be married (to an acquaintance) than to stay single.
+
+Note that a stable matching is not assumed to be complete. However, it is clear that every stable matching is a maximal matching in $G$; that is, it cannot be enlarged to a strictly larger matching. Indeed, suppose $M \cup \{aB\}$ is a matching in $G$ for some edge $aB \in E(G) - M$. Then under the marriage arrangement $M$, the boy a is a bachelor, so he is certainly not married to a girl he prefers to $B$, and the girl $B$ is a spinster, so she is not married to a boy she prefers to a. This contradicts the fact that $M$ is stable.
+
+Although every stable matching is maximal, it need not be a maximum matching; that is, it need not have maximal cardinality. A trivial example is shown in Fig. III.8. However, as we shall see later, all stable matchings have the same cardinality.
+
+The stability condition for a matching is fairly complex, so a priori it is not clear that there is always a stable matching. In fact, we shall show that not only is there always a stable matching, but there is also a stable matching that is optimal for each boy. The existence of an optimal stable matching follows free of charge
+
+% Source PDF p. 100
+
+\begin{center}\includegraphics[width=.68\linewidth,height=.31\textheight,keepaspectratio]{images/975f02f2911e18a756707ba9b16902c5d7fee5d4abf378d1fe34ec37eb51694f.jpg}\end{center}
+
+{\small\noindent\textbf{FIGURE III.8.} If $a$ prefers $B$ to $A$, and $B$ prefers $a$ to $b$, then $M = \{aB\}$ is the only stable matching.\par}
+
+from the algorithm used to construct a stable matching, so to start with we shall not bother with optimality. It is rather quaint that this fundamental algorithm is simply the codification of the rules of old-fashioned etiquette: every boy proposes to his highest preference and every girl refuses all but her best proposer. This goes on until no changes occur; then every boy marries the girl to whom he last proposed, and every girl marries her only proposer she has not yet refused.
+
+Note that the algorithm is such that once a girl gets a proposal, at the end of the process she does end up with a husband, for she will refuse a suitor only for somebody she finds more desirable. Also, every boy gets married unless in the algorithm he is refused by every girl. Finally, as the algorithm progresses, every girl gets better and better suitors, and every boy has to be resigned to marrying less and less desirable girls. With this we have come close to proving the stable matching theorem of Gale and Shapley.
+\par
+% Source PDF p. 100
+
+\noindent\textbf{Theorem 16} For every assignment of preferences in a bipartite graph, there is a stable matching.
+
+\noindent\textbf{Proof.} Let us describe a variant of the fundamental algorithm we have just mentioned, in which all boys and all girls act simultaneously, in rounds. In every odd round (1st, 3rd, ...), each boy proposes to his highest preference among those girls whom he knows and who have not yet refused him, and in every even round (2nd, 4th, ...), each of the $m$ girls refuses all but her highest suitor. The process ends when no girl refuses a suitor: then every girl marries her (only) suitor, if she has one.
+
+The algorithm terminates after at most 2nm rounds, since at most $m(n - 1)$ proposals are refused.
+
+We claim that this fundamental algorithm produces a stable matching. It clearly produces a (partial) matching $M$, since at every stage each boy proposes to at most one girl, and each girl rejects all but at most one boy. To see that $M$ is stable, let $aB \in E(G) - M$. Then either a never proposed to $B$, or a was refused by $B$ during the algorithm. In the former case a marries a girl he prefers to $B$, as he never goes as low as $B$, and in the latter case $B$ refused a for a boy she prefers to a, so eventually ends up with a husband she prefers to her suitor a. \hfill\ensuremath{\square}
+
+The fundamental algorithm we have just described can be run at various speeds: we do not have to have uniform action, in rounds. Every boy and every girl may act individually: each boy keeps proposing to the best girl (in his estimation) who has not yet refused him, and each girl maximizes her satisfaction by being willing to accept only the very best boy (in her estimation) who has ever proposed to her. When the dust settles, we have a stable matching independent of the speed at which we have run the algorithm (see Exercise 42).
+
+% Source PDF p. 101
+
+What can we say about the collection of stable matchings? Somewhat surprisingly, all stable matchings are incident with the same set of vertices; that is, every vertex is either matched in every stable matching or remains unmatched in every stable matching. This will follow easily from the lemma below.
+
+Call a cycle preference-oriented if it can be written in the form $aAbB\cdots zZ$ such that A prefers $b$ to a, $b$ prefers $B$ to A, $\ldots$, and $Z$ prefers a to $z$.
+\par
+% Source PDF p. 101
+
+\noindent\textbf{Lemma 17} Let $M$ and $M'$ be two stable matchings in a bipartite graph with certain preferences, and let $C$ be a component of the subgraph $H$ formed by the edges of $M \cup M'$. If $C$ has at least three vertices, then it is a preference-oriented cycle. In particular, if aA, $bB \in M$ and $aB \in M'$, then a prefers A to $B$ iff $B$ prefers a to $b$.
+
+\noindent\textbf{Proof.} In this proof it is best not to distinguish between boys and girls: we shall write $x_{1}, x_{2}, \ldots$ for either of them. We know that $C$ is either a path of length at least two or a cycle of length at least four.
+
+Suppose that $C$ contains a path $x_{1}x_{2}x_{3}x_{4}$, with $x_{2}$ preferring $x_{3}$ to $x_{1}$. Assuming, as we may, that $x_{2}x_{3} \notin M$, we see that $x_{3}$ prefers $x_{4}$ to $x_{2}$, since $M$ is stable.
+
+This simple observation implies that if $C$ is a cycle, then it is preference-oriented. Indeed, if $x_{1}x_{2}x_{3}\cdots x_{k}$ is a cycle and $x_{2}$ prefers $x_{3}$ to $x_{1}$, then looking at the path $x_{1}x_{2}x_{3}x_{4}$ we see that $x_{3}$ prefers $x_{4}$ to $x_{2}$. Next, looking at the path $x_{2}x_{3}x_{4}x_{5}$ we see that $x_{4}$ prefers $x_{5}$ to $x_{3}$. Continuing in this way, we find that $x_{k}$ prefers $x_{1}$ to $x_{k-1}$ and $x_{1}$ prefers $x_{2}$ to $x_{k}$.
+
+Also, if $C$ is a path $x_{1}x_{2}\cdots x_{\ell}$ with $l \geq 3$ and $x_{1}x_{2} \notin M$, say, then $x_{2}$ prefers $x_{3}$ to $x_{1}$, since $M$ is stable and $x_{1}x_{2} \notin M$. Similarly, $x_{\ell-1}$ prefers $x_{\ell-2}$ to $x_{\ell}$. However, this is impossible, since, arguing as above, $x_{2}$ prefers $x_{3}$ to $x_{1}$, $x_{3}$ prefers $x_{4}$ to $x_{2}$, $x_{4}$ prefers $x_{5}$ to $x_{3}$, and so on, $x_{\ell-1}$ prefers $x_{\ell}$ to $x_{\ell-2}$.
+
+The second assertion is immediate from the fact that the component of $H$ containing the path AaBb is a preference-oriented cycle. \hfill\ensuremath{\square}
+\par
+% Source PDF p. 101
+
+\noindent\textbf{Theorem 18} For every assignment of preferences in a bipartite graph with bipartition $(V_{1}, V_{2})$, there are subsets $U_{1} \subset V_{1}$ and $U_{2} \subset V_{2}$ such that every stable matching is a complete matching from $U_{1}$ to $U_{2}$. In particular, all stable matchings have the same cardinality.
+
+\noindent\textbf{Proof.} Suppose that the assertion fails. Then we may assume that some edge $aA$ of $M$ is such that $a$ is not incident with any edge of $M'$. As $M'$ is a maximal matching, $bA \in M'$ for some $b \in V_1$, $b \neq a$. But then the component of $a$ in the subgraph formed by the edges of $M \cup M'$ contains $a, A$, and $b$, and is not a cycle, contradicting Lemma 17.
+
+% Source PDF p. 102
+
+It is tempting to expect that every stable matching of the subgraph spanned by $U_{1} \cup U_{2}$ is a stable matching in the entire graph, but this is not the case (see Exercise 52).
+
+Let us state an immediate consequence of Theorem 18 and Lemma 17.
+\par
+% Source PDF p. 102
+
+\noindent\textbf{Corollary 19} Let $M$ and $M'$ be stable matchings in a bipartite graph, with some assignment of preferences. Suppose $aB \in M$ and $aB \notin M'$. Then in $M'$ both a and $B$ have mates; also, one of a and $B$ is better off in $M'$ than in $M$, and the other is worse off.
+
+The matching constructed by the fundamental algorithm in the proof of Theorem 16 is not only a stable matching, but it is also ‘best’ for the boys: every boy ends up with his highest preference among all stable matchings.
+
+To make this definition more formal, let $G$ be a bipartite graph with bipartition $(V_{1}, V_{2})$, with a certain assignment of preferences. A stable matching $M$ is said to be $V_{1}$-optimal (or optimal for the boys) if for every stable matching $M'$ and every vertex $a \in V_{1}$, if $aB \in M'$, then $aA \in M$ for some girl A, and either A = $B$ or else a prefers A to B. In other words, $M$ is a $V_{1}$-optimal stable matching if in $M$ every boy is at least as well off as in any other stable matching, once again with the assumption that it is better to be married than stay single. It is not clear that there is a $V_{1}$-optimal stable matching, but it is obvious that if there is one, then it is unique.
+\par
+% Source PDF p. 102
+
+\noindent\textbf{Theorem 20} For every assignment of preferences in an $n$ by $n$ complete bipartite graph with bipartition $(V_{1}, V_{2})$, there is a $V_{1}$-optimal stable matching.
+
+\noindent\textbf{Proof.} Let us denote by $S(a)$ the set of girls a boy a could marry in some stable matching: this is the set of possible girls for a. We claim that in the fundamental algorithm no girl in $S(a)$ refuses a, so every boy marries his favourite possible girl, and thus the stable matching is optimal for the boys.
+
+Suppose that this is not the case. Let us stop the algorithm when it happens for the very first time that a boy, say $a$, is refused by one of his possible girls, say $A$. By definition, this happens because $A$ prefers another of her suitors at the time, say $b$. At that time $b$ prefers $A$ to all others that have not yet refused him. Hence, $a$ fortiori, $b$ prefers $A$ to all others that are possible for him. As $A$ is possible for $a$, there is a stable matching $M$ in which $a$ marries $A$ and $b$ marries a girl $B$. But this is impossible, since $b$ prefers $A$ to $B$, and $A$ prefers $b$ to $a$. This contradiction completes the proof.
+
+By definition, the $V_{1}$-optimal stable matching is ‘best’ for every boy (element of $V_{1}$). How ‘good’ is it for the girls? Recalling Corollary 19, we see that, somewhat surprisingly, it is the worst for every girl, independently of the assignment of preferences. To be a little more precise, call a stable matching $M$ $V_{2}$-pessimal if in $M$ no girl is better off than in any other stable matching. Once again, a priori it is not clear that there is a $V_{2}$-pessimal stable matching, but the definition implies that if there is a $V_{2}$-pessimal stable matching, then it is unique. Corollary 19 implies that the $V_{1}$-optimal stable matching is precisely the $V_{2}$-pessimal stable matching.
+
+% Source PDF p. 103
+
+There are a good many extensions and variants of the results above; here we shall consider only stable complete matchings in (not necessarily complete) bipartite graphs with equal colour classes and stable matchings in a polygynous society.
+
+Let us set the scene again, in a slightly different way. This rather heavy-handed definition of a stable matching will be frequently useful in applications. Suppose that we have a set $V_{1}$ of $n$ boys and a set $V_{2}$ of $n$ girls. Every boy and every girl has a possibly incomplete set of preferences. Thus for every girl A there is a list $L(A) = \{a_{1}, a_{2}, \ldots, a_{k}\}$, signifying that A is willing to marry only the boys $a_{1}, a_{2}, \ldots, a_{k}$, and this is exactly her order of preferences. Similarly, every boy a has a possibly incomplete list $L(a)$. We call $(V_{1}, V_{2}, L)$ an incomplete system of preferences. This setup clearly corresponds to the bipartite graph $(V_{1} \cup V_{2}, E)$, where $E = \{aA : a \in L(A) \text{ and } A \in L(a)\}$, with the preferences given by the lists. In this formulation a matching $M$ from $V_{1}$ to $V_{2}$ is stable if any two matched vertices appear on each other's lists, and if $a \in L(B)$, $B \in L(a)$ but $aB \notin M$ then either $aA \in M$ for some $A \in L(a)$ that a prefers to $B$, or $bB \in M$ for some $b \in L(B)$ that $B$ prefers to a.
+
+How can we decide whether an incomplete system has a stable complete matching? Resembling our trick in the proof of Corollary 9, we can enlarge the incomplete system to a complete system in such a way that the stable matchings in the original incomplete system correspond to easily identifiable stable matchings in the enlarged complete system. To be precise, let us add a fictitious boy $w$ and a fictitious girl $W$ to the system: $w$ is the widower and $W$ is the widow. Set $V_{1}^{\prime}=V_{1}\cup\{w\}$ and $V_{2}^{\prime}=V_{2}\cup\{W\}$. Let us define a complete set of preferences for $(V_{1}^{\prime},V_{2}^{\prime})$ as follows: each person slots in the widow (widower) after her (his) genuine preferences, and follows it with an arbitrary enumeration of the boys (girls) she (he) is unwilling to marry at all. Finally, the widow puts the widower at the end of her list, and the widower puts the widow at the end of his preferences. We say that this now complete system $(V_{1}^{\prime},V_{2}^{\prime},L^{\prime})$ is associated to the original system.
+\par
+% Source PDF p. 103
+
+\noindent\textbf{Theorem 21} An incomplete system $(V_{1}, V_{2}, L)$ with $|V_{1}| = |V_{2}|$ has a stable complete matching iff the associated complete system $(V_{1}^{\prime}, V_{2}^{\prime}, L^{\prime})$ has a stable matching in which the widow marries the widower.
+
+\noindent\textbf{Proof.} Let $M$ be a complete matching from $V_{1}$ to $V_{2}$, and let $M'$ be the complete matching from $V_{1}'$ to $V_{2}'$ obtained from $M$ by adding to it the edge wW. To prove the theorem, we shall show that $M$ is a stable matching in the incomplete system ($V_{1}, V_{2}, L$) iff $M'$ is a stable matching in the associated complete system ($V_{1}', V_{2}', L'$).
+
+Suppose $M$ is a stable matching in $(V_1, V_2, L)$. Then $M'$ is stable, since if $aA \in M$ then $A$ prefers $a$ to $w$ and $a$ prefers $A$ to $W$.
+
+Also, if $M'$ is a stable matching in $(V_1', V_2', L')$, then $M$ is a stable matching in $(V_1, V_2, L)$. Indeed, if $aA \in M$, then $A \in L(a)$, since otherwise $a$ prefers $W$ to $A$, and $W$ prefers $a$ to $w$. Similarly, $a \in L(A)$, since otherwise $A$ prefers $w$ to $a$ and $w$ prefers $A$ to $W$. Hence every edge $aA$ of $M$ satisfies $A \in L(a)$ and $a \in L(A)$, so $M$ is a stable matching in $(V_1, V_2, L)$.
+
+% Source PDF p. 104
+
+Since the $V_{1}^{\prime}$-optimal stable matching in $(V_{1}^{\prime}, V_{2}^{\prime}, L^{\prime})$ is precisely the $V_{2}^{\prime}$-pessimal stable matching, if some stable matching in $(V_{1}^{\prime}, V_{2}^{\prime}, L^{\prime})$ contains wW, then every stable matching contains wW. This gives us the following slightly stronger form of Theorem 21.
+\par
+% Source PDF p. 104
+
+\noindent\textbf{Theorem 21'.} Let $(V_{1}, V_{2}, L)$ be an incomplete system, with associated complete system $(V_{1}', V_{2}', L')$, and let $M'$ be a stable matching for $(V_{1}', V_{2}', L')$. Then there is a stable complete matching for $(V_{1}, V_{2}, L)$ iff $M'$ contains $wW$.
+
+For the last variant of the stable matching theorem, it is convenient to use politically correct terms. In the college admissions problem we are given $n$ applicants, $a_{1}, \ldots, a_{n}$, wishing to enter $m$ colleges, $A_{1}, \ldots, A_{m}$, with college $A_{i}$ willing to admit $n_{i}$ undergraduates, such that $\sum_{i=1}^{m} n_{i} = n$. Each applicant orders the colleges according to his preferences and each college orders the applicants according to his or her preferences. Once again, an assignment of the applicants to the colleges, with $n_{i}$ students assigned to college $A_{i}$, is said to be a stable admissions scheme if whenever a student $a_{i}$ is admitted by a college $A_{i'}$ and a student $a_{j}$ by a college $A_{j'}$, then either $a_{i}$ prefers $A_{i'}$ to $A_{j'}$, or $A_{j'}$ prefers $a_{j}$ to $a_{i}$. A stable admissions scheme is said to be optimal (for the applicants) if every applicant gets as good a college as possible under any stable admissions scheme.
+\par
+% Source PDF p. 104
+
+\noindent\textbf{Theorem 22} No matter what the orders of preferences are, there is always an optimal stable admissions scheme.
+
+\noindent\textbf{Proof.} For the sake of argument, call the students boys, and replace each college $A_{i}$ by $n_{i}$ girls, say $A_{i}^{(1)}$, $A_{i}^{(2)}$, $\ldots$, $A_{i}^{(n_{i})}$, with each $A_{i}^{(j)}$ having the same order of preferences among the boys $a_{1}, \ldots, a_{n}$ as $A_{i}$. Also, each boy orders the girls by taking the girls corresponding to the highest-rated college first (in any order) followed by the girls corresponding to the second college (in any order), and so on. In the bipartite graph we have just defined, take a stable matching that is optimal for $\{a_{1}, \ldots, a_{n}\}$: the admissions scheme this induces is clearly optimal (for the applicants).
+
+There are many ways of relaxing the conditions in the college admissions problem. The condition $\sum_{i=1}^{k} n_{i} = n$ need not by kept, an applicant may not wish to go to a certain college at all, and a college may not be willing to accept a student under any circumstances. For the sake of convenience, we can discard the last possibility by declaring that a student will not apply to a college if the college is unwilling to accept him under any circumstances. In this more general setup the analogue of the fundamental algorithm goes as follows. All students apply to their highest-rated colleges. A college of size $n_{i}$ puts on its waiting list the $n_{i}$ applicants it rates highest, or all of them if it gets no more than $n_{i}$ applications, and rejects the others. The rejected students apply to their second choices, and again a college with quota $n_{i}$ rejects all but its $n_{i}$ highest applicants, and so on. The process stops when in a round no student gets rejected by a college, and then every college admits all the students on its waiting list. It is easy to show (see Exercise 51) that the admissions scheme obtained is such that (i) every college admits at most $n_{i}$ of the students who applied to it, (ii) if a college does not admit its full quota then no student left on the shelf has applied to that college, and (iii) the assignment is stable in the sense that if a student a is admitted by a college A, and a student $b$ by a college $B$, then either a is unwilling to go to $B$, or a prefers A to $B$ or $B$ prefers $b$ to a. Furthermore, every student goes to as good a college as under any other admissions scheme satisfying these conditions.
+\par
+

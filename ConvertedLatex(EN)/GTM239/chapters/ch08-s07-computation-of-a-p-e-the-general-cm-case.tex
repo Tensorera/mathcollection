@@ -1,0 +1,77 @@
+\section*{Computation of \(a_{p}(E)\) : the General CM Case}\addcontentsline{toc}{section}{Computation of \texorpdfstring{\(a_{p}(E)\)}{aₚ(E)} : the General CM Case}
+% Source PDF p. 591
+
+From now on we assume that $j \neq 0$ and $j \neq 1728$. The set of Q-isomorphism classes of elliptic curves E such that $j(E) = j$ is thus parametrized by a fundamental discriminant u (or equivalently, by the group $Q^{*}/Q^{*2}$). By Proposition 7.3.16 we know that if we can compute $a_{p}(E)$ for a single curve in this set, then it is immediate to compute $a_{p}(E')$ for all curves $E'$ having the same j-invariant: let $y^{2} = x^{3} + a'x + b'$ be a reduced equation for $E'$. If p = 2 or 3 it is trivial to compute $a_{p}(E')$ directly, and if $E'$ has bad reduction at p then by Lemma 7.1.3 we have $a_{p}(E') = \left(\frac{-c_{6}(E')}{p}\right) = \left(\frac{6b'}{p}\right)$ since $c_{6}(E') = -864b'$. For all other p we compute $u = ab'/(ba')$ since $ba' \neq 0$, so that $E' = E_{u}$, and we use the formula $a_{p}(E_{u}) = \left(\frac{u}{p}\right)a_{p}(E)$. In fact, since $b' = u^{3}b$ we have $\left(\frac{b'}{p}\right) = \left(\frac{u}{p}\right)\left(\frac{b}{p}\right)$, so that we have more simply, without even computing u,
+
+\[
+\VolumeMath{a _ {p} (E ^ {\prime}) = \left(\frac {b b ^ {\prime}}{p}\right) a _ {p} (E).}
+\]
+
+We now come specifically to the CM case. Let E be an elliptic curve defined over Q, and assume that E has CM. It follows that $\operatorname{End}(E)$ is isomorphic to an imaginary quadratic order of class number 1, hence either to one of the 9 maximal orders of discriminant D = -3, -4, -7, -8, -11, -19, -43, -67, or -163, or to one of the 4 nonmaximal orders of discriminant -12, -16, -27, or -28. Furthermore, since CM is a property of elliptic curves over C, a curve E has CM if and only if its j-invariant is equal to one of the 13 values of the elliptic modular function $j(\tau)$ for $\tau = ((-\delta + \sqrt{D})/2)$. Thanks to the above discussion, to be able to compute efficiently $a_{p}(E)$ for all elliptic curves E with CM and defined over Q, it is sufficient to be able to do this for 13 specific curves, one per discriminant. We have already done so for D = -3 and D = -4, so we will assume that $D \leqslant -7$.
+
+Note first the following easy result, which we do not prove.
+\par
+% Source PDF p. 591
+
+\noindent\textbf{Proposition 8.5.5.} Let E be an elliptic curve defined over Q and having CM by the imaginary quadratic order $O_{D}$ of discriminant D, and let p be a prime of good reduction and not dividing D. If $\left(\frac{D}{p}\right) = -1$ we have $a_{p}(E) = 0$, while if $\left(\frac{D}{p}\right) = 1$ we have $a_{p}(E) = \pi + \overline{\pi}$, where $\pi \in O_{D}$ is such that $\pi \overline{\pi} = p$.
+
+We can write $\pi = (a + b\sqrt{D}) / 2$ with $a\equiv bD$ (mod 2), so we have $a_{p}(E) = a$, where $a^2 +|D|b^2 = 4p$. An important algorithmic fact is that, given $D$ and $p$, by using a variant of Euclid's algorithm called Cornacchia's algorithm that we have already mentioned (see Exercise 41 of Chapter 2 and Algorithms 1.5.2 and 1.5.3 of [Coh0]), it is easy to compute a pair $(a,b)$. The main problem is that it is not quite unique. More precisely, if $\pi$ is a solution to $\pi \overline{\pi} = p$, then since $\mathcal{O}_D$ is a principal ideal domain it is immediate to see that all other solutions are given by $\pi' = u\pi$ or $\pi' = \overline{u\pi}$ for some unit $u \in \mathcal{O}_D$. Since $\pi$ and $\overline{\pi}$ give the same $a$, the only problem is the unit $u$. Since we have assumed that $D \leqslant -7$ we have $u = \pm 1$, so that $a$ is determined up to sign, and this is the difficult problem. One solution, which was used for some time, is to note that since $|E(\mathbb{F}_p)| = p + 1 - a_p(E)$, and if $P \in E(\mathbb{F}_p)$, we have $(p + 1 - a_p(E)) \cdot P = \mathcal{O}$. Choosing a random point $P$, we can expect that $(p + 1 - a) \cdot P = \mathcal{O}$ for only one of the two possible values of $a$. This is evidently not very elegant, although quite fast, but still seems like a waste of time since after all we only want to determine $a$ among two possibilities.
+
+% Source PDF p. 592
+
+There is, however, a much nicer solution. A first result is the following.
+\par
+% Source PDF p. 592
+
+\noindent\textbf{Proposition 8.5.6.} Assume that $D \leqslant -7$ is a fundamental discriminant such that $O_{D}$ has class number 1, in other words D = -7, -8, -11, -19, -43, -67, or -163, and let $j = j(\tau)$ with $\tau = (-\delta + \sqrt{D})/2$ as above, which by the fundamental theorem of CM belongs to Z.
+
+(1) The integer $j$ is always the cube of an integer, and we will denote by $j_3$ the unique cube root of $j$ in $\mathbb{Z}$.
+
+(2) Set $s_8 = -1$ for $D = -8$ and $s_8 = 1$ otherwise. The integer $s_8(j - 1728)D$ is always the square of an integer, and we will denote by $j_2$ its positive square root.
+
+\noindent\emph{Proof.} Assuming the fundamental theorem of CM, which tells us that $j \in Z$, the proof is a simple verification: we compute numerically the seven values of j to sufficient accuracy (this can be done very simply), round to the nearest integer, and check. \ensuremath{\square}
+
+Of course, this is not the “reason” for this proposition. A much more general result due to Gross–Zagier says among other things that $j(\tau_{1}) - j(\tau_{2})$ is always very highly factorable. A number such as $j(\tau)$ with $\tau$ imaginary quadratic is called a singular modulus.
+
+For the sake of completeness, for D ranging in order through the seven given values we have $j_{3} = -15$, 20, -32, -96, -960, -5280, -640320, and $j_{2} = 189$, 224, 616, 4104, 195048, 3140424, 6541681608.
+\par
+% Source PDF p. 592
+
+\noindent\textbf{Definition 8.5.7.} Let $D \leqslant -7$ be one of the 11 discriminants of an imaginary quadratic order of class number 1, and let $j = j(\tau)$ be the corresponding j-invariant. We define the basic CM elliptic curve with invariant j as follows:
+
+(1) If $D$ is one of the seven fundamental discriminants, we set $c_{4} = s_{8}j_{3}D$ and $c_{6} = s_{7}j_{2}D$, where $s_{7} = -1$ if $D = -7$ and $s_{7} = 1$ otherwise.
+
+% Source PDF p. 593
+
+(2) If $D$ is one of the four nonfundamental discriminants, in other words if $D = -12, -16, -27$, or $-28$, we set $(c_4, c_6) = (720, -19008)$, (528, 12096), (1440, -54648), or (1785, 75411) respectively.
+
+The basic CM elliptic curve $E_{j}$ is the elliptic curve with invariants $c_{4}$ and $c_{6}$, in other words with reduced Weierstrass equation $y^{2}=x^{3}-27c_{4}x-54c_{6}$ (see Section 7.1.2).
+
+Remark. It is immediate to check that we indeed have $j(E_{j}) = j$. Furthermore, it is also easy to see that the seemingly random values of $c_{4}$ and $c_{6}$ given for the four nonfundamental discriminants are in fact also closely related to $j^{1/3}D$ and to $(D(j - 1728))^{1/2}D$ respectively.
+
+The point of the above construction is not to construct elliptic curves $E_{j}$ such that $j(E)=j$, which is immediate, but that a remarkable property of these curves is that their coefficients $a_{p}(E_{j})$ can easily be computed as follows.
+\par
+% Source PDF p. 593
+
+\noindent\textbf{Theorem 8.5.8.} Let $D \leqslant -7$ be one of the 11 discriminants considered above, let $E = E_{j}$ be the corresponding basic CM curve, and let $D_0$ be the discriminant of the quadratic field $\mathbb{Q}(\sqrt{D})$, in other words the unique fundamental discriminant such that $D = D_0 f^2$ for some $f \in \mathbb{Z}$. For any prime number $p \neq 2$ such that $\left(\frac{D}{p}\right) = 1$ we have the following results:
+
+(1) If $D \neq -8$ and $D \neq -16$ we have
+
+\[
+\VolumeMath{\left(\frac {D _ {0}}{a _ {p} (E)}\right) = - s _ {7},}
+\]
+
+where $s_7 = 1$ if $D_0 \neq -7$ and $s_7 = -1$ if $D_0 = -7$.
+
+(2) If $D = -8$ we have $a_p(E) \equiv 2 \pmod{8}$ when $p \equiv 1$ or 11 modulo 16, and $a_p(E) \equiv -2 \pmod{8}$ when $p \equiv 3$ or 9 modulo 16.
+
+(3) If $D = -16$ we have
+
+\[
+\VolumeMath{a _ {p} (E) \equiv 2 \left(\frac {- 8}{p}\right) (\mathrm{mod} 8).}
+\]
+
+Since D < 0, the properties of the Legendre–Kronecker symbol tell us that $\left(\frac{D}{-a_{p}(E)}\right) = -\left(\frac{D}{a_{p}(E)}\right)$, so in all cases this theorem allows us to distinguish between $a_{p}(E)$ and its opposite, which was the goal of the construction of the basic CM elliptic curve.
+\par
+% Source PDF p. 593
+

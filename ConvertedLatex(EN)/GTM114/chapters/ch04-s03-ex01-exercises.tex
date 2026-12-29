@@ -1,0 +1,145 @@
+\subsection*{Exercises}\addcontentsline{toc}{subsection}{Exercises}
+% Source PDF p. 116
+
+Note: Exercises 4, 6, 7(c) and 8 should be attempted only if you have the use of a computer with multiple precision arithmetic programs. (All that is really needed is a program for computing $a^{b} \mod m$ for very large integers a, b and m; recall that $a^{-1} \mod p$ can be computed by taking $a^{p-2}$.)
+\par
+% Source PDF p. 116
+
+\begin{exercise}
+1. If one has occasion to do a lot of arithmetic in a fixed finite field $F_{q}$ which is not too large, it can save time first to compose a complete “table of logarithms.” In other words, choose a generator g of $F_{q}$ and make a 2-column list of all pairs n, $g^{n}$ as n goes from 1 to q-1; then make third and fourth columns listing all pairs a, $\log_{g}a$. That is, list the elements a of $F_{q}^{*}$ in some convenient order in the third column, and then run down the first two columns, putting each n in the fourth column next to the a which is $g^{n}$. For example, to do this for $F_{9}$ (see Example 2 in §II.1), we choose $g = \alpha$ to be a root of $X^{2} - X - 1$, and make the following table:
+
+% Source PDF p. 117
+
+\[
+\begin{array}{c c c c} n & g ^ {n} & a & \log_ {g} a \\ 1 & \alpha & 1 & 8 \\ 2 & \alpha + 1 & - 1 & 4 \\ 3 & - \alpha + 1 & \alpha & 1 \\ 4 & - 1 & \alpha + 1 & 2 \\ 5 & - \alpha & \alpha - 1 & 7 \\ 6 & - \alpha - 1 & - \alpha & 5 \\ 7 & \alpha - 1 & - \alpha + 1 & 3 \\ 8 & 1 & - \alpha - 1 & 6 \end{array}
+\]
+
+Then multiplication or division involves nothing more than addition or subtraction modulo q-1 and looking at the table. For example, to multiply $\alpha-1$ by $-\alpha-1$, we find the two numbers in the third column, add the two corresponding logarithms: $7+6\equiv5\mod8$, and then find the answer $-\alpha$ in the second column next to 5.
+
+(a) Make a log table for $\mathbf{F}_{31}^{*}$, and use it to compute $16 \cdot 17$, $19 \cdot 13$, $1/17$, $20/23$.
+
+(b) Make a log table for $\mathbf{F}_8^*$, and use it to compute the following (where $\alpha$ is a root of $X^3 + X + 1$; your answers should not involve any higher power of $\alpha$ than $\alpha^2$): $(\alpha + 1)(\alpha^2 + \alpha)$, $(\alpha^2 + \alpha + 1)(\alpha^2 + 1)$, $1 / (\alpha^2 + 1)$, $\alpha / (\alpha^2 + \alpha + 1)$.
+\end{exercise}
+\par
+% Source PDF p. 117
+
+\begin{exercise}
+2. At first glance, it may seem that we could use the cyclic group $(\mathbf{Z} / p^{\alpha}\mathbf{Z})^{*}$ (see Exercise 2(a) in §II.1) instead of $\mathbf{F}_q^*$ as a setting for the discrete logarithm problem. However, the discrete log problem for $(\mathbf{Z} / p^{\alpha}\mathbf{Z})$ for $\alpha > 1$ turns out to be essentially no more time-consuming (even if $\alpha$ is fairly large) than for $\alpha = 1$ (i.e., $\mathbf{F}_p$). More precisely, using the same technique that is given below in this exercise, one can prove that, once one solves the discrete log problem modulo $p$, going the rest of the way (i.e., solving it modulo $p^{\alpha}$) takes polynomial time in $\log(p^{\alpha}) = \alpha \log p$. (Recall that no algorithm is known which solves the discrete log problem modulo $p$ for large $p$ in polynomial time in $\log p$; and experts doubt that such an algorithm exists.) In this exercise, we show that in the case $p = 3$ there's a straightforward algorithm which solves the discrete log problem modulo $3^{\alpha}$ in time which is polynomial in $\alpha$.
+
+Thus, suppose we take $g = 2$ (it is easy to show that 2 is a generator of $(\mathbf{Z} / 3^{\alpha}\mathbf{Z})^{*}$ for any $\alpha$), we have some integer $a$ not divisible by 3, and we want to solve the congruence $2^{x} \equiv a \mod 3^{\alpha}$. Prove that the following algorithm always finds x and takes polynomial time in $\alpha$, and estimate (using the O-notation) the number of bit operations required to find x:
+
+% Source PDF p. 118
+
+(i) Show that the discrete log problem is equivalent to the congruence with a moved to the left (i.e., $2^{x}a \equiv 1$). Next, show that without loss of generality we may assume that $a \equiv 1 \mod 3$ and x is even. Thus, we can replace our original congruence with the congruence $4^{x}a \equiv 1 \mod 3^{\alpha}$. (ii) Write $x = x_{0} + 3x_{1} + \cdots + 3^{\alpha - 2}x_{\alpha - 2}$, where the $x_{j}$ are base-3 digits. Take $x_{-1} = 0$. Then the congruence
+
+\[
+4 ^ {x _ {0} + 3 x _ {1} + \dots + 3 ^ {j - 2} x _ {j - 2}} a \equiv 1 \text {   mod   } 3 ^ {j}\tag*{$(*)_{j}$}
+\]
+
+holds for $j = 1$. Set $g_1 = 4$. In the course of the algorithm as a by-product we will compute $g_j = 4^{3^{j-1}} \mod 3^\alpha$. Set $a_1 = a$, and for $j > 1$ define $a_j$ to be the least positive residue mod $3^\alpha$ of $4^{x_0 + 3x_1 + \cdots + 3^{j-2}x_{j-2}}a$; we will compute $a_j$ below as we go along.
+
+(iii) Suppose that $j > 1$ and we have found $x_0, \ldots, x_{j-3}$ such that the congruence $(*)_{j-1}$ holds (i.e., $(*)$ with $j-1$ in place of $j$). Further suppose that we have computed $g_{j-1} = 4^{3^{j-2}} \mod 3^\alpha$ and also $a_{j-1}$. First set $x_{j-2}$ equal to $(1 - a_{j-1})/3^{j-1}$ modulo 3. (Notice that $a_{j-1} \equiv 1 \mod 3^{j-1}$ because of $(*)_{j-1}$.) Next, compute $a_j = g_{j-1}^{x_{j-2}} a_{j-1} \mod 3^\alpha$. Finally, if $j < \alpha$, compute $g_j$ by raising $g_{j-1}$ to the 3-rd power, working modulo $3^\alpha$:
+
+(iv) When you reach $j = \alpha$, you're done.
+\end{exercise}
+\par
+% Source PDF p. 118
+
+\begin{exercise}
+3. You and your friend agree to communicate using affine enciphering transformations $C \equiv AP + B \mod N$ (see Examples 3 and 4 in § III.1, where lowercase letters $a$ and $b$ were used for the coefficients of the transformation). Your message units are single letters in the 31-letter alphabet with A—Z corresponding to 0—25, blank=26, .=27, ?=28, !=29, '=30. You regard the key $K_E = (A, B)$ as an element $A + Bi$ in the field of $31^2$ elements (where $i$ denotes a square root of -1 in that field). You also agree to exchange keys using the Diffie-Hellman system, and to choose $g = 4 + i$. Then you randomly choose a secret integer $a = 209$. Your friend sends you her $g^b = 1 + 19i$.
+
+(a) Find the enciphering key.
+
+(b) What element of $\mathbf{F}_{961}$ must you send your friend in order that she can also find the key?
+
+(c) Find the deciphering transformation.
+
+(d) Read the message "BUVCFIWOUJTZ!H."
+\end{exercise}
+\par
+% Source PDF p. 118
+
+\begin{exercise}
+4. You receive the ciphertext "VHNHDOAM," which was sent to you using a $2 \times 2$ enciphering matrix
+
+\[
+\left( \begin{array}{c c} a & b \\ c & d \end{array} \right)
+\]
+
+% Source PDF p. 119
+
+applied to digraphs in the usual 26-letter alphabet. The enciphering matrix was determined using the Diffie-Hellman key exchange method, as follows. Working in the prime field of 3602561 elements, your correspondent sent you $g^b = 983776$. Your randomly chosen Diffie-Hellman exponent $a$ is 1082389. Finally, you agree to get a matrix from a key number $K_E \in \mathbf{F}_{3602561}$ by writing the least nonnegative residue of $K_E$ modulo $26^4$ in the form $a \cdot 26^3 + b \cdot 26^2 + c \cdot 26 + d$ (where $a, b, c, d$ are digits in the base 26). If the resulting matrix is not invertible modulo 26, replace $K_E$ by $K_E + 1$ and try again. Take as the enciphering matrix the first invertible matrix that arises from the successive integers starting with $K_E$.
+
+(a) Use this information to find the enciphering matrix.
+
+(b) Find the deciphering matrix, and read the message.
+\end{exercise}
+\par
+% Source PDF p. 119
+
+\begin{exercise}
+5. Suppose that each user $A$ has a secret pair of transformations $f_A$ and $f_A^{-1}$ from $\mathcal{P}$ to $\mathcal{P}$, where $\mathcal{P}$ is a fixed set of plaintext message units. They want to transmit information securely using the Massey–Omura technique, i.e., Alice sends $f_A(P)$ to Bob, who then sends $f_B(f_A(P))$ back to her, and so on. Give the conditions that the system of $f_A$ 's must satisfy in order for this to work.
+\end{exercise}
+\par
+% Source PDF p. 119
+
+\begin{exercise}
+6. Let $p$ be the Fermat prime 65537, and let $g = 5$. You receive the message (29095, 23846), which your friend composed using the ElGamal cryptosystem in $\mathbf{F}_p^*$, using your public key $g^a$. Your secret key, needed for deciphering, is $a = 13908$. You have agreed to convert integers in $\mathbf{F}_p$ to trigraphs in the 31-letter alphabet of Exercise 3 by writing them to the base 31, the digits in the $31^2-$, the 31- and 1- place being the numerical equivalents of the three letters in the trigraph. Decipher the message.
+\end{exercise}
+\par
+% Source PDF p. 119
+
+\begin{exercise}
+7. (a) Show that choosing $\mathbf{F}_p$ with $p = 2^{2^k} + 1$ a Fermat prime is an astoundingly bad idea, by constructing a polynomial time algorithm for solving the discrete log problem in $\mathbf{F}_p^*$ (i.e., an algorithm which is polynomial in log p). To do this, suppose that $g$ is a generator (e.g., 5 or 7, as shown in Exercise 15 of § II.2) and for a given $a$ you want to find $x$, where $0 \leq x < p - 1 = 2^{2^k}$, such that $g^x \equiv a \mod p$. Write $x$ in binary, and pattern your algorithm after the algorithm for extracting square roots modulo $p$ that was described at the end of § II.2.
+
+(b) Find a big-O estimate (in terms of $p$) for the number of bit operations required to find the integer $x$ by means of the algorithm in part (a).
+
+(c) Use the algorithm in part (a) to find the value of $k$ in Exercise 6.
+\end{exercise}
+\par
+% Source PDF p. 119
+
+\begin{exercise}
+8. Suppose that your plaintext message units are 18-letter blocks written in the usual 26-letter alphabet, where the numerical equivalent of such a block is an 18-digit base-26 integer (written in order of decreasing powers of 26). You receive the message
+
+(82746592004375034872957717, 164063768437915425954819351),\par
+\raggedright which was enciphered using the ElGamal cryptosystem in the prime field of 297262705009139006771611927 elements, using your public key $g^{a}$. Your secret key is a = 10384756843984756438549809. Decipher the message.
+\end{exercise}
+\par
+% Source PDF p. 120
+
+\begin{exercise}
+9. Here is a scheme (also due to ElGamal) for sending a signature using a large prime finite field $\mathbf{F}_p$. Explain why Alice can do all the steps required to send her signature (in time polynomial in log p), why Bob can verify that Alice must have sent the signature, and why the system would fail if an imposter could solve the discrete logarithm problem in $\mathbf{F}_p^*$.
+
+We suppose that a fixed p and a fixed $g \in F_{p}^{*}$ are publicly known. Each user A also chooses a random integer $a_{A}, 0 < a_{A} < p - 1$, which is kept secret, and publishes $y_{A} = g^{a_{A}}$.
+
+To send her signature — which is composed of message units with numerical equivalents S in the range $0 \leq S < p-1$ — Alice first chooses a random integer k prime to p-1. She computes $r = g^{k} \mod p$, and then solves the following congruence for the unknown x: $g^{S} \equiv y^{r} r^{x} \mod p$. She sends Bob the pair $(r, x)$ along with her signature S. Bob verifies that $g^{S}$ is in fact $\equiv y^{r} r^{x} \mod p$, and he is happy, secure in his confidence that Alice did send the message S.
+\end{exercise}
+\par
+% Source PDF p. 120
+
+\begin{exercise}
+10. Using the Silver–Pohlig–Hellman algorithm, find the discrete log of 153 to the base 2 in $F_{181}^{*}$. (2 is a generator of $F_{181}^{*}$.)
+\end{exercise}
+\par
+% Source PDF p. 120
+
+\begin{exercise}
+11. (a) What is the percent likelihood that a random polynomial over $\mathbf{F}_2$ of degree exactly 10 factors into a product of polynomials of degree $\leq 2$? What is the likelihood that a random nonzero polynomial of degree at most 10 factors into such a product?
+
+(b) What is the probability that a random monic polynomial over $F_{3}$ of degree exactly 10 factors into a product of polynomials of degree $\leq 2$? What is the probability that a random monic polynomial of degree at most 10 factors into such a product?
+\end{exercise}
+\par
+% Source PDF p. 120
+
+\begin{exercise}
+12. For $n > m \geq 1$, let $P_{p}(n, m)$ denote the probability that a random monic polynomial over $\mathbf{F}_{p}$ of degree at most $n$ is a product of irreducible factors all of degree $\leq m$.
+
+(a) Prove that for any fixed $n$ and $m$, $P(n, m) = \lim_{p \to \infty} P_p(n, m)$ exists and is strictly between 0 and 1.
+
+(b) Find an explicit expression for $P(n,2)$.
+
+(c) Compute $P(n,2)$ exactly for all $n \leq 7$.
+\end{exercise}
+\par
+

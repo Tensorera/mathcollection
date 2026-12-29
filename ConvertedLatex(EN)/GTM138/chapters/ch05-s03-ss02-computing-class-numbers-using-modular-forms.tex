@@ -1,0 +1,110 @@
+\subsection*{5.3.2 Computing Class Numbers Using Modular Forms}
+
+I do not intend to explain why the theory of modular forms (specifically of weight 3/2 and weight 2) is closely related to class numbers of imaginary quadratic fields, but I would like to mention formulas which enables us to compute tables of class numbers essentially as fast as the method using reduced forms. First we need a definition.
+\par
+% Source PDF p. 249
+
+\par\medskip\noindent\textbf{Definition 5.3.6.} Let $N$ be a non-negative integer. The Hurwitz class number $H(N)$ is defined as follows.
+
+(1) If $N \equiv 1$ or 2 (mod 4) then $H(N) = 0$.
+
+(2) If $N = 0$ then $H(0) = -1 / 12$.
+
+(3) Otherwise (i.e. if $N \equiv 0$ or 3 (mod 4) and $N > 0$) we define $H(N)$ as the class number of not necessarily primitive (positive definite) quadratic forms of discriminant $-N$, except that forms equivalent to $a(x^2 + y^2)$ should be counted with coefficient $1/2$, and those equivalent to $a(x^2 + xy + y^2)$ with coefficient $1/3$.
+
+% Source PDF p. 250
+
+Let us denote by $h(D)$ the class number of primitive positive definite quadratic forms of discriminant D. (This agrees with the preceding definition when D is a fundamental discriminant since in that case every form is primitive.) Next, we define $h(D)=0$ when D is not congruent to 0 or 1 modulo 4. Then we have the following lemma.
+\par
+% Source PDF p. 250
+
+\par\medskip\noindent\textbf{Lemma 5.3.7.} Let $w(D)$ be the number of roots of unity in the quadratic order of discriminant $D$, hence $w(-3) = 6$, $w(-4) = 4$ and $w(D) = 2$ for $D < -4$, and set $h'(D) = h(D) / (w(D) / 2)$ (hence $h'(D) = h(D)$ for $D < -4$). Then for $N > 0$ we have
+
+\[
+H (N) = \sum_ {d ^ {2} | N} h ^ {\prime} (- N / d ^ {2})\tag{1}
+\]
+
+and in particular if $-N$ is a fundamental discriminant, we have $H(N) = h(-N)$ except in the special cases $N = 3$ ($H(3) = 1/3$ and $h(-3) = 1$) and $N = 4$ ($H(4) = 1/2$ and $h(-4) = 1$).
+
+(2) Conversely, we have
+
+\[
+\fitformula{h ^ {\prime} (- N) = \sum_ {d ^ {2} | N} \mu (d) H (N / d ^ {2})}
+\]
+
+where $\mu(d)$ is the Möbius function defined by $\mu(d) = (-1)^{k}$ if $d$ is equal to a product of $k$ distinct primes (including $k = 0$), and $\mu(d) = 0$ otherwise.
+
+\par\medskip\noindent\textbf{Proof.} The first formula follows immediately from the definition of $H(N)$. The second formula is a direct consequence of the Möbius inversion formula (see [H-W]). $\square$
+
+From this lemma, it follows that the computation of a table of the function $H(N)$ is essentially equivalent to the computation of a table of the function $h(D)$.
+
+\par\medskip\noindent\textbf{Algorithm 5.3.5} computes a quantity similar to $H(N)$ but without the denominator $w(-N/d^{2})/2$ in the formula given above. Hence, it can be readily adapted by replacing step 3 by the following:
+
+3'. [Test] If $a \nmid q$ go to step 4. Now if $a = b$ then if $ab = q$ set $h \leftarrow h + 1/3$ otherwise set $h \leftarrow h + 1$ and go to step 4. If $a^2 = q$, then if $b = 0$ set $h \leftarrow h + 1/2$, otherwise set $h \leftarrow h + 1$. In all other cases (i.e. if $a \neq b$ and $a^2 \neq q$) set $h \leftarrow h + 2$.
+
+The theory of modular forms of weight 3/2 tells us that the Fourier series
+
+\[
+\fitformula{\sum_ {N = 0} ^ {\infty} H (N) e ^ {2 i \pi N \tau}}
+\]
+
+% Source PDF p. 251
+
+has a special behavior when one changes $\tau$ by a linear fractional transformation $\tau \mapsto \frac{a\tau+b}{c\tau+d}$ in $\mathrm{PSL}_{2}(\mathbb{Z})$. Combined with other results, this gives many nice recursion formulas for $H(N)$ which are very useful for practical computation.
+
+Let $\sigma(n) = \sum_{d|n} d$ be the sum of divisors function, and define
+
+\[
+\fitformula{\lambda (n) = \frac {1}{2} \sum_ {d | n} \min (d, n / d) = \sum_ {d | n, d \leq \sqrt {n}} ^ {\prime} d,}
+\]
+
+where $\sum^{\prime}$ means that if the term $d = \sqrt{n}$ is present it should have coefficient 1/2. In addition we define $\sigma(n) = \lambda(n) = 0$ if n is not integral. Then (see [Eic2], [Zag1]):
+\par
+% Source PDF p. 251
+
+\par\medskip\noindent\textbf{Theorem 5.3.8} (Hurwitz, Eichler). We have the following relations, where it is understood that the summation variable s takes positive, zero or negative values:
+
+\[
+\fitformula{\sum_ {s ^ {2} \leq 4 N} H (4 N - s ^ {2}) = 2 \sigma (N) - 2 \lambda (N),}
+\]
+
+and if $N$ is odd,
+
+\[
+\fitformula{\sum_ {s ^ {2} \leq N, s \equiv (N + 1) / 2 (\mathrm{mod} 2)} H (N - s ^ {2}) = \frac {\sigma (N)}{3} - \lambda (N).}
+\]
+
+From a computational point of view, the second formula is better. It is used in the following way:
+\par
+% Source PDF p. 251
+
+\par\medskip\noindent\textbf{Corollary 5.3.9.} If $N \equiv 3 \pmod{4}$, then
+
+\[
+\fitformula{H (N) = \frac {\sigma (N)}{3} - \lambda (N) - 2 \sum_ {1 \leq s <   \sqrt {N / 4}} H (N - 4 s ^ {2}),}
+\]
+
+and if $N \equiv 0 \pmod{4}$, then
+
+\[
+\fitformula{H (N) = \frac {\sigma (N - 1)}{6} - \frac {\lambda (N - 1)}{2} - \sum_ {1 \leq s \leq (\sqrt {N + 1} - 1) / 2} H (N - 4 s (s + 1)).}
+\]
+
+This corollary allows us to compute a table of class numbers up to any given bound M in time $O(M^{3/2})$, hence is comparable to the method using reduced forms. It is slightly simpler to implement, but has the disadvantage that individual class numbers cannot be computed without knowing the preceding ones. It has an advantage, however, in that the computation of a block of class numbers can be done simply using the table of the lower ones, while this cannot be done with the reduced forms technique, at least without wasting a lot of time.
+
+% Source PDF p. 252
+
+\par\medskip\noindent\textbf{Remark.} The above theorem is similar to Theorem 4.9.14 and can be proved similarly. While $\zeta_{K}(-1)$ is closely linked to $r_{5}(D)$ when D > 0, $\zeta_{K}(0)$ (or essentially $h(D)$) is closely linked to $r_{3}(-D)$ when D < 0. More precisely we have (see [Coh2]):
+\par
+% Source PDF p. 252
+
+\par\medskip\noindent\textbf{Proposition 5.3.10.} Let D < -4 be the discriminant of an imaginary quadratic field K. Then the number $r_{3}(|D|)$ of representations of $|D|$ as a sum of 3 squares of elements of Z (counting representations with a different ordering as distinct) is given by
+
+\[
+\fitformula{r _ {3} (| D |) = - 2 4 \left(1 - \left(\frac {D}{2}\right)\right) \zeta_ {K} (0) = 1 2 \left(1 - \left(\frac {D}{2}\right)\right) h (D).}
+\]
+
+(This formula must be slightly modified if $D$ is not the discriminant of an imaginary quadratic field, see [Coh2].)
+\par
+% Source PDF p. 252
+

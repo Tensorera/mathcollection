@@ -1,0 +1,130 @@
+\section*{5 Zero-knowledge protocols and oblivious transfer}\addcontentsline{toc}{section}{5 Zero-knowledge protocols and oblivious transfer}
+% Source PDF p. 127
+
+"Zero knowledge" is the name of a cryptographic concept first developed in the early 1980's to deal with the following problem. Suppose someone wants to prove that she has figured out how to do something — find a solution to an equation, prove a theorem, solve a puzzle — while at the same time conveying no knowledge about her proof or solution. Can this ever be done? How can you convince someone that you have a solution without exhibiting it? The somewhat surprising fact is that in many situations it is possible to do this.
+
+The “prover,” whom we shall call Pícara, is the person with the solution; the “verifier” Vivales is the one who in the end must become satisfied that Pícara has a solution, while still not having the foggiest idea of what that solution is.
+
+In this section we shall first give a simple, visual example of a zero-knowledge proof which is interactive (i.e., it requires communication back and forth between Pícara and Vivales). This example concerns map coloring and does not use number theory. Then we give a second example: how to prove that you have found a discrete logarithm without helping the verifier to know what it is. We next discuss a concept called “oblivious transfer,” with which one can construct noninteractive zero-knowledge proofs. Finally, we use oblivious transfer to give a zero-knowledge proof of factorization.
+
+% Source PDF p. 128
+
+\textit{Map coloring.} Our first example is the following. It is now known that any planar map can be colored with 4 colors. Some maps can be colored with 3 colors and others cannot. Suppose Pícara is given a complicated map, which after much effort she is able to find a way of coloring with only 3 colors (red, blue, green). How can she convince Vivales that she has done this, without giving him a clue that would help him color the map?
+
+We first translate this problem into the language of graphs.
+
+\textit{Definition.} A graph is a set V, whose elements are called “vertices,” and a subset E of the set of all (unordered) pairs of elements of V. The elements of E are called “edges.” An “edge” $e = \{u, v\}$, where $u, v \in V$, should be visualized as a line joining the vertices u and v.
+
+\textit{Definition.} We say that a graph is colorable by the colors r, b, g, if there exists a function $f: V \to \{r, b, g\}$ such that no vertices joined by an edge have the same color, i.e., $\{u, v\} \in E \Longrightarrow f(u) \neq f(v)$.
+
+The 3-colorability problem consists in determining, given a graph, whether or not it is colorable by r, b, g.
+
+To translate the map-coloring problem to a graph-coloring problem, simply take V to be the set of countries (visualized now as points), and “connect” two countries with an edge if and only if they have a common boundary.
+
+The 3-colorability problem has two nice properties which make it a convenient choice for discussions of many questions: (1) it is easy to visualize; and (2) it is NP-complete (see the discussion of the knapsack in §4). The NP-completeness property implies that, if you have a zero-knowledge verification of 3-colorability, then you can get a zero-knowledge verification for any NP-problem by “reducing” it to 3-colorability.
+
+However, this does not mean that, once a zero-knowledge verification has been constructed for a certain NP-complete problem $P_{1}$ (say, 3-colorability), it is then superfluous to construct a zero-knowledge proof for another NP-problem $P_{2}$. On the contrary, in the process of reducing $P_{2}$ to $P_{1}$, one generally increases the size of the input data substantially. Thus, a much more efficient zero-knowledge verification is likely to result by working directly with $P_{2}$ rather than by reducing $P_{2}$ to $P_{1}$ and then using the earlier verification of $P_{1}$. For example, we shall later give a direct zero-knowledge proof of possession of a discrete logarithm. It would be inefficient in the extreme to construct such a zero-knowledge proof by first reducing possession of a discrete log to 3-colorability of some graph.
+
+Zero-knowledge proof of 3-colorability. Suppose that Pícara is given a graph. We shall visualize the vertices as small balls containing little colored lights and joined by bars wherever there is an edge. The light in each vertex can flash either red, blue or green. Pícara has (1) a device A which sets each vertex to flash whichever of the three colors she chooses, and (2) a device B which, whenever a button is pushed, chooses a random permutation of the three colors and then resets each vertex according to the permutation. For example, if the device B chooses the transposition of red and blue, then it goes to all vertices with blue lights, switches them to red lights, goes to all vertices with red lights, switches them to blue lights, and leaves the vertices with green lights alone. Vivales has no control over the device B and does not even know which permutations it generates.
+
+% Source PDF p. 129
+
+We further suppose that the lights inside the vertex balls are hidden from view. However, whenever someone grabs onto the bar connecting two vertices, the lights in those two vertices (and no others) become visible.
+
+Now Pícara has figured out a 3-coloring of the graph, and uses the device A to set the vertices with the corresponding colors. Here is the procedure used to convince Vivales that she has been successful in doing this:
+
+1. Vivales is allowed to grab any one of the edge-bars, revealing the colors of the two vertices at each end. He will see that those two vertices have different colors, thereby giving a little bit of evidence that Pícara has a valid coloring (recall that “valid” means that no two adjacent vertices have the same color).
+
+2. Next, Pícara pushes the button on B, permuting the colors.
+
+3. Vivales may then grab another edge-bar.
+
+4. Pícara and Vivales repeat steps \#2 and \#3 in alternation, until Vivales has tested all the bars (or, if he insists, until he has tested all the bars several times — perhaps he suspects that Pícara has cheated by resetting the vertices on a bar that was tested earlier).
+
+After a little thought, two things should be clear: (1) If Pícara has really not been able to 3-color the graph, she won't be able to fool Vivales — eventually step \#3 will reveal adjacent vertices of the same color. (2) Because of the random permutations of the colors, Vivales learns nothing about the coloring, except for the fact that Pícara has been successful. That is, if he, too, now wants to 3-color the graph, it will be just as hard for him to 3-color it after going through steps \#1-4 above as it would have been before.
+
+To prove the claim that Vivales has learned nothing about the coloring, one argues as follows. Suppose that a third person, Clyde, does not know how to 3-color the graph but does know in advance which edge-bar Vivales will grab. Then Clyde could produce the exact same result as Pícara, i.e., the information Vivales receives from Clyde is indistinguishable from what Pícara would have given him. But Clyde could hardly be conveying anything useful about 3-coloring the graph, since he himself does not know a 3-coloring. We say that Clyde “simulates” the role of Pícara. This argument by simulation is the standard way to show that a certain protocol is really a zero-knowledge proof.
+
+Zero-knowledge proof of having found a discrete logarithm. As in §3, suppose that G is a finite group containing N elements (whose group operation will be written multiplicatively), b is a fixed element of G, and y is an element of G for which Pícara has found a discrete logarithm to the base b, i.e., she has solved the equation $b^{x} = y$ for a positive integer x. She wants to demonstrate to Vivales that she knows x without giving him a clue as to what x is. We first suppose that Vivales knows the order N of the group. Here is the sequence of steps performed by the two of them:
+
+% Source PDF p. 130
+
+1. Pícara generates a random positive integer e < N, and sends Vivales $b' = b^{e}$.
+
+2. Vivales flips a coin. If it comes up heads, Pícara must reveal e, and Vivales checks that in fact $b'$ is $b^{e}$.
+
+3. If the coin comes up tails, then Pícara must reveal the least positive residue of $x + e$ modulo N; at which point Vivales checks that $yb' = b^{x + e}$.
+
+4. Steps \#1-3 are repeated until Vivales is convinced that Pícara must know the value $x$ of the discrete logarithm.
+
+Notice that if Pícara does not know the value x of the discrete log, then she will not be able to respond to more than one possible result of the coin toss. If she has performed step (1) as she was supposed to, then she can respond to heads — but not to tails — without knowing x. On the other hand, if she anticipates tails and so in step (1) decides to send Vivales $b' = b^{e}/y$ (so that in step (3) she can send him simply e instead of $x + e$), then she will be in a jam if the coin comes up heads (since she does not know the power of b that gives $b'$).
+
+Further notice that the zero-knowledge property of this protocol can be proved by a simulation argument. Namely, suppose that Clyde does not know the discrete log of y to the base b but does know in advance how the coin toss will go. Then Clyde can simulate the same steps as Pícara (by sending $b' = b^{e}$ for heads and $b' = b^{e}/y$ for tails), giving Vivales information that is indistinguishable from what Pícara would have given him. Clyde cannot be telling Vivales anything useful for finding the discrete log, since he himself has no idea what the discrete log is.
+
+In the exercises we will examine the situation when Vivales does not know N. For example, suppose that he knows that $G = (\mathbf{Z}/M\mathbf{Z})^{*}$, but he does not know the factorization of M. (Recall that if M is a product of two primes, then knowing its factorization is equivalent to knowing $N = \varphi(M)$, see §I.3.) Then ideally Pícara (or the simulator Clyde), who uses the value of N in step (1), must avoid conveying to Vivales any information about N (or else we don't really have a “zero knowledge” proof). This might seem to be too much to ask for, but one can insist that no more than a very small amount of information be conveyed.
+
+\textit{Oblivious transfer.} An “oblivious transfer channel” from Pícara to Vivales is a system for Pícara to send Vivales two encrypted packets of information subject to the following conditions:
+
+1. Vivales can decipher and read exactly one of the two packets;
+
+2. Pícara does not know which of the two packets he can read; and
+
+% Source PDF p. 131
+
+3. both Pícara and Vivales are certain that conditions (1) and (2) hold.
+
+At first glance, this might seem like an odd thing to want. However, such a channel turns out to be a fundamental concept in cryptography. We shall soon see how it can be used to construct a non-interactive zero-knowledge proof. But before discussing this application to zero knowledge, we describe one way to obtain an oblivious transfer channel, based on the intractability of the discrete log problem.
+
+More precisely, we suppose that we have a large finite field $\mathbf{F}_q$ and a fixed element $b$ of the multiplicative group $\mathbf{F}_q^*$ such that, given $b^x$ and $b^y$, there is no computationally feasible way to find $b^{xy}$. This is the Diffie-Hellman assumption, which conjecturally holds if the discrete logarithm problem is intractable in $\mathbf{F}_q^*$ (see §3).
+
+We further suppose that we have an easily computed (and easily inverted) map $\psi$ from our finite field to the $\mathbf{F}_2$-vector space $\mathbf{F}_2^n$ of $n$-tuples of bits. Suppose that the image of this map contains all of $\mathbf{F}_2^{n-1}$ (i.e., all $n$-tuples whose last bit is 0). For example, if $q$ is a prime $p$, then we can choose $n$ so that $2^{n-1} < p < 2^n$, and map any element of $\mathbf{F}_q$ — i.e., any nonnegative integer less than $p$ — to its sequence of binary digits.
+
+We suppose that our message units are also n-tuples of bits, i.e., elements $m \in F_{2}^{n}$. We finally suppose that an element $C \in F_{q}^{*}$, fixed once and for all, has been chosen so that no one knows its discrete logarithm. (Recall that we have assumed that the discrete log problem is intractable in $F_{q}^{*}$.) This element C might have been supplied by a “trusted Center,” or by an agreed upon random procedure, or by an interactive construction in which both Pícara and Vivales participated.
+
+The oblivious transfer proceeds as follows. Vivales chooses a random integer $x, 0 < x < q - 1$, and also a random element $i \in \{1,2\}$. In what follows both $x$ and $i$ denote fixed integers in the range $\{1,\ldots ,q - 2\}$ and $\{1,2\}$, respectively. Vivales sets $\beta_{i} = b^{x}$ and $\beta_{3 - i} = C / b^{x}$. He then publishes his "public key" $(\beta_1,\beta_2)$, while keeping $x$ and $i$ secret. Notice that Vivales is assumed not to know the discrete logarithm of $\beta_{3 - i}$ — which we shall denote $x'$ — because if he did, then he would know the discrete log of $C = \beta_{i}\beta_{3 - i}$, contrary to assumption.
+
+Now suppose that Pícara has a message unit $m_{1} \in F_{2}^{n}$ from the first packet and a message unit $m_{2} \in F_{2}^{n}$ from the second packet. She chooses two random integers $0 < y_{1}, y_{2} < q - 1$, and sends to Vivales the following two elements of $F_{q}^{*}$ and two elements of $F_{2}^{n}$:
+
+\[
+b ^ {y _ {1}}, \quad b ^ {y _ {2}};
+\]
+
+\[
+\alpha_ {1} = m _ {1} + \psi (\beta_ {1} ^ {y _ {1}}), \quad \alpha_ {2} = m _ {2} + \psi (\beta_ {2} ^ {y _ {2}}).
+\]
+
+(Here addition is in the $F_{2}$-vector space $F_{2}^{n}$; this addition operation is also known as “exclusive or.”) Pícara keeps $y_{1}$ and $y_{2}$ secret.
+
+Since $\beta_{i}^{y_{i}} = (b^{y_{i}})^{x}$, and Vivales knows both $b^{y_{i}}$ and $x$, he can easily determine $\psi(\beta_{i}^{y_{i}})$, and hence find $m_{i} = \alpha_{i} + \psi(\beta_{i}^{y_{i}})$. However, if he wanted to find $m_{3 - i}$, he would have to find $\beta_{3 - i}^{y_{3 - i}} = b^{x' y_{3 - i}}$ knowing only $b^{y_{3 - i}}$ and $b^{x'}$ but not $y_{3 - i}$ or $x'$. This is impossible, by the Diffie-Hellman assumption.
+
+% Source PDF p. 132
+
+Notice that Pícara can easily check that $\beta_{1}\beta_{2}=C$, and thus be sure that Vivales does not know the discrete logs of both elements of his public key $(\beta_{1},\beta_{2})$. Since it is in Vivales' interest to get as much information as possible, Pícara can be sure that he does know the discrete log of one of the two elements. But there is no way Pícara can distinguish between $\beta_{1}$ and $\beta_{2}$ for the purpose of determining which Vivales obtained as $b^{x}$ and which as $C/b^{x}$. Thus, both Vivales and Pícara can be confident that the above conditions (1) and (2) are fulfilled.
+
+If a sequence of pairs $(m_{1}, m_{2})$ are sent using the same $(\beta_{1}, \beta_{2})$ (i.e., the same values of x and i), then Pícara does know that the element of the pair $(m_{1}, m_{2})$ that Vivales is deciphering (namely, $m_{i}$) remains the same for all pairs of message units in the sequence. If we want another sequence of message units to be sent independently, then Vivales must randomly select new values for x and i, and send a new public key $(\beta_{1}, \beta_{2})$.
+
+Use of oblivious transfer for a non-interactive proof of factorization. The idea conveyed by the term “non-interactive” can be summarized in the form of a diagram
+
+\[
+\begin{array}{c c c}&\text { Center }\\\swarrow&&\searrow\\\text { Pícará }&\rightarrow&\text { Vivales }\end{array}
+\]
+
+Here the “trusted Center” can be thought of as a source of random bits, which are sent simultaneously to Pícara and Vivales (it is permissible for the Center first to perform some arithmetic operations on the bits before sending them). The combination of these bits and Pícara’s reaction to them — what she sends Vivales — must be enough to convince Vivales (with an exponentially decreasing chance that he’s being fooled) that she did what she claims to have done.
+
+The “non-interaction” means that in the course of the proof Vivales does not communicate to Pícara. However, it is permitted that at the very beginning Pícara has been given a long sequence of oblivious transfer public keys $(\beta_{1}, \beta_{2})$ for Vivales, as described above. This is not counted as a communication from Vivales to Pícara. In fact, the same public keys are available, as the word “public” suggests, for anyone to use who’s playing the role of Pícara. And Pícara can use the same sequence of public keys in many different zero-knowledge proofs she sends to Vivales.
+
+We now describe the procedure that Pícara uses to convince Vivales that she can factor an integer n = pq without giving him any information about what its factors might be. We will use the fact that the ability to take the square root modulo n = pq of an arbitrary number that has a square root is equivalent to knowledge of p and q (see Exercise 5 below). The procedure is as follows:
+
+1. The Center randomly generates an integer x, and sends Pícara and Vivales the least nonnegative residue of $x^{2}$ modulo n; let us denote y = $x^{2} \mod n$.
+
+% Source PDF p. 133
+
+2. Pícara finds the four square roots of $y$ modulo $n$, namely, $\pm x, \pm x'$. She arbitrarily chooses $x_0$ to be one of these four square roots.
+
+3. Pícara randomly picks an integer $r$ and sends Vivales the integer $s = r^2 \mod n$. She sets $m_1 = r \mod n$, $m_2 = x_0r \mod n$, and sends these two messages to Vivales by oblivious transfer.
+
+4. Vivales is able to read exactly one of the two messages. He checks that its square modulo $n$ is $s$ (if his random $i$ is 1) or $ys$ (if $i = 2$).
+
+5. Steps 1–4 are repeated (with different public keys $(\beta_{1},\beta_{2})$). If Pícara meets the test T times, then Vivales is satisfied (with certainty $1-2^{-T}$) that Pícara really knows the factorization.
+\par
+

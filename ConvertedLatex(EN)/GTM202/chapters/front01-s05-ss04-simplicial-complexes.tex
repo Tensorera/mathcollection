@@ -1,0 +1,166 @@
+\subsection*{Simplicial Complexes}\addcontentsline{toc}{subsection}{Simplicial Complexes}
+% Source PDF p. 165
+
+In addition to CW complexes, there is another, more specialized class of complexes that can be useful in many circumstances, called simplicial complexes. These are constructed from building blocks called simplices, which are points, line segments, filled-in triangles, solid tetrahedra, and their higher-dimensional analogues. Simplicial complexes are special cases of CW complexes (though they predated the invention of CW complexes by several decades), whose chief advantage is that they allow topological information to be encoded in terms of purely combinatorial data. The theory of simplicial complexes can be approached on many different levels of generality; we focus primarily on the most geometric setting, complexes in $R^{n}$. Some of the material in the first part of this section will be used in an incidental way in our study of surfaces in the next chapter, and in our study of homology in Chapter 13.
+
+We begin with a little linear algebra. If $S \subseteq \mathbb{R}^n$ is a linear subspace and $b \in \mathbb{R}^n$, the set
+
+\[
+b + S = \{b + x: x \in S \}
+\]
+
+is called an affine subspace of $R^{n}$ parallel to S. An affine subspace $b + S$ is a linear subspace if and only if it contains 0, which is true if and only if $b \in S$. It is straightforward to check that $b + S = \widetilde{b} + \widetilde{S}$ if and only if $S = \widetilde{S}$ and $b - \widetilde{b} \in S$. Thus we can unambiguously define the dimension of $b + S$ to be the dimension of $S$.
+
+Suppose $v_{0},\ldots,v_{k}$ are $k+1$ distinct points in $R^{n}$. As long as $n\geq k$, elementary linear algebra shows that there is always some k-dimensional affine subspace of $R^{n}$ containing $\{v_{0},\ldots,v_{k}\}$: for example, if $S$ is any k-dimensional linear subspace containing $\{v_{1}-v_{0},\ldots,v_{k}-v_{0}\}$, then $v_{0}+S$ is such a space. We say that the set $\{v_{0},\ldots,v_{k}\}$ is affinely independent (or is in general position) if it is not contained in any affine subspace of dimension strictly less than k.
+\par
+% Source PDF p. 165
+
+\noindent\textbf{Proposition 5.29.} For any $k + 1$ distinct points $v_{0},\ldots ,v_{k}\in \mathbb{R}^{n}$, the following are equivalent:
+
+(a) The set $\{v_0, \ldots, v_k\}$ is affinely independent.
+
+(b) The set $\{v_{1}-v_{0},\ldots,v_{k}-v_{0}\}$ is linearly independent.
+
+(c) If $c_{0},\ldots ,c_{k}$ are real numbers such that
+
+% Source PDF p. 166
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=150mm,height=.55\textheight,keepaspectratio]{images/b35fbdeaa54013ab652db4fddcee63d14a57c4e0b3a75415402097b8b12cb3e5.jpg}\par\smallskip
+{\small \textbf{Fig. 5.7:} Simplices.\par}
+\end{minipage}
+\end{center}
+
+\[
+\sum_ {i = 0} ^ {k} c _ {i} v _ {i} = 0 \quad a n d \quad \sum_ {i = 0} ^ {k} c _ {i} = 0,\tag{5.2}
+\]
+
+then $c_{0}=\cdots=c_{k}=0$.
+
+\noindent\textbf{Proof.} First we prove that (a) $\Leftrightarrow$ (b). Let $S \subseteq \mathbb{R}^n$ denote the linear span of $\{v_1 - v_0, \ldots, v_k - v_0\}$. First, if $\{v_1 - v_0, \ldots, v_k - v_0\}$ is a linearly dependent set, then $v_0 + S$ is an affine subspace of dimension less than $k$ containing $\{v_0, \ldots, v_k\}$. Conversely, if $A$ is some affine subspace of dimension less than $k$ containing $\{v_0, \ldots, v_k\}$, then $(-v_0) + A$ is a linear subspace of the same dimension containing $S$, so the set $\{v_1 - v_0, \ldots, v_k - v_0\}$ is linearly dependent.
+
+To show that (b) $\Leftrightarrow$ (c), suppose that equations (5.2) hold for some $c_{0},\ldots ,c_{k}$ not all zero. Then since $c_{0} = -\sum_{i = 1}^{k}c_{i}$, we have
+
+\[
+\sum_ {i = 1} ^ {k} c _ {i} (v _ {i} - v _ {0}) = \sum_ {i = 1} ^ {k} c _ {i} v _ {i} - \sum_ {i = 1} ^ {k} c _ {i} v _ {0} = \sum_ {i = 1} ^ {k} c _ {i} v _ {i} + c _ {0} v _ {0} = 0,
+\]
+
+which implies that the set $\{v_{1}-v_{0},\ldots,v_{k}-v_{0}\}$ is linearly dependent. The converse is similar. \hfill$\square$
+
+Let $\{v_0, \ldots, v_k\}$ be an affinely independent set of $k + 1$ points in $\mathbb{R}^n$. The simplex (plural: simplices) spanned by them, denoted by $[v_0, \ldots, v_k]$, is the set
+
+\[
+\left[ v _ {0}, \dots , v _ {k} \right] = \left\{\sum_ {i = 0} ^ {k} t _ {i} v _ {i}: t _ {i} \geq 0 \text {   and   } \sum_ {i = 0} ^ {k} t _ {i} = 1 \right\},\tag{5.3}
+\]
+
+with the subspace topology. For any point $x = \sum_{i} t_{i} v_{i} \in [v_{0}, \ldots, v_{k}]$, the numbers $t_{i}$ are called the barycentric coordinates of x with respect to $[v_{0}, \ldots, v_{k}]$; it follows from Proposition 5.29 that they are uniquely determined by x. Each of the points $v_{i}$ is called a vertex of the simplex. The integer k (one less than the number of vertices) is called its dimension; a k-dimensional simplex is often called a k-simplex. A 0-simplex is a single point, a 1-simplex is a line segment, a 2-simplex is a triangle together with its interior, and a 3-simplex is a solid tetrahedron (Fig. 5.7). In particular, for any real numbers a, b with a < b, the closed interval $[a, b] \subseteq R$ is a 1-simplex whose vertices are a and b; our notation for simplices is chosen to generalize this.
+
+% Source PDF p. 167
+
+For any subset $W \subseteq R^{n}$, the convex hull of $W$ is defined to be the intersection of all convex sets containing W. It is immediate that the convex hull is itself a convex set, and in fact is the smallest convex set containing $W$.
+\par
+% Source PDF p. 167
+
+\noindent\textbf{Proposition 5.30.} Every simplex is the convex hull of its vertices.
+
+\begin{exercise}
+$\blacktriangleright$ Exercise 5.31. Prove Proposition 5.30.
+\end{exercise}
+\par
+% Source PDF p. 167
+
+\noindent\textbf{Proposition 5.32.} Every k-simplex is a closed k-cell.
+
+\noindent\textbf{Proof.} Consider first the standard k-simplex $\Delta_{k}=[e_{0},\ldots,e_{k}]\subseteq R^{k}$, where $e_{0}=0$ and for $i=1,\ldots,k$, $e_{i}=(0,\ldots,1,\ldots,0)$ has a 1 in the ith place and zeros elsewhere. This simplex is just the set of points $(t_{1},\ldots,t_{k})\in\mathbb{R}^{k}$ such that $t_{i}\geq0$ for $i=1,\ldots,k$ and $\sum_{i}t_{i}\leq1$. Any point for which all these inequalities are strict is an interior point, so $\Delta_{k}$ is a closed k-cell by Proposition 5.1.
+
+Now suppose $\sigma = [v_{0}, \ldots, v_{k}] \subseteq R^{n}$ is an arbitrary k-simplex. Define a map $F: \Delta_{k} \to \sigma$ by $F(t_{1}, \ldots, t_{k}) = t_{0}v_{0} + t_{1}v_{1} + \cdots + t_{k}v_{k}$, where $t_{0} = 1 - \sum_{i=1}^{k} t_{i}$. This is a continuous bijection, and therefore a homeomorphism by the closed map lemma.
+
+Let $\sigma$ be a $k$-simplex. Each simplex spanned by a nonempty subset of the vertices of $\sigma$ is called a face of $\sigma$. The faces that are not equal to $\sigma$ itself are called its proper faces. The 0-dimensional faces of $\sigma$ are just its vertices, and the 1-dimensional faces are called its edges. The $(k - 1)$-dimensional faces of a $k$-simplex are called its boundary faces. Because $\sigma$ is a closed $k$-cell, it is a compact $k$-manifold with boundary. We define the boundary of $\sigma$ to be the union of its boundary faces (which is the same as the union of all of its proper faces, and is equal to its manifold boundary), and its interior to be $\sigma$ minus its boundary. An open $k$-simplex is the interior of a $k$-simplex. It consists of the set of points of the form $\sum t_i v_i$, where $\{v_0, \ldots, v_k\}$ are the vertices of the simplex, $\sum_i t_i = 1$, and all of the $t_i$ 's are positive. For example, an open 0-simplex is the same as a 0-simplex, and an open 1-simplex is a line segment minus its vertices. Note that unless $k = n$, an open $k$-simplex is not an open subset of $\mathbb{R}^n$, and its interior and boundary as a simplex are not equal to its topological interior and boundary as a subset of $\mathbb{R}^n$.
+
+A (Euclidean) simplicial complex is a collection $K$ of simplices in some Euclidean space $R^{n}$, satisfying the following conditions:
+
+(i) If $\sigma \in K$, then every face of $\sigma$ is in $K$.
+
+(ii) The intersection of any two simplices in $K$ is either empty or a face of each.
+
+(iii) $K$ is a locally finite collection.
+
+The local finiteness condition implies that $K$ is countable, because every point of $R^{n}$ has a neighborhood intersecting at most finitely many simplices of $K$, and this open cover of $R^{n}$ has a countable subcover. We are primarily concerned with finite simplicial complexes, which are those containing only finitely many simplices. For such complexes, condition (iii) is redundant.
+
+If $K$ is a simplicial complex in $\mathbb{R}^n$, the dimension of $K$ is defined to be the maximum dimension of the simplices in $K$; it is obviously no greater than $n$. A subset $K' \subseteq K$ is said to be a subcomplex of $K$ if whenever $\sigma \in K'$, every face of $\sigma$ is in $K'$. A subcomplex is a simplicial complex in its own right. For any $k \leq n$, the set of all simplices of $K$ of dimension at most k is a subcomplex called the k-skeleton of $K$.
+
+% Source PDF p. 168
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=114.0mm,height=.55\textheight,keepaspectratio]{images/470bd6e3a7f1b4df5068e7ae14e51c8c64b9194c419706d2fb675716772dd556.jpg}\par\smallskip
+{\small \textbf{Fig. 5.8:} A complex in $\mathbb{R}^2$.\par}
+\end{minipage}
+\end{center}
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=82.4mm,height=.55\textheight,keepaspectratio]{images/907843c502438a5017b1d4f0f3164fe6f8429ee6550d961df4376fa9243391cc.jpg}\par\smallskip
+{\small \textbf{Fig. 5.9:} Not a complex.\par}
+\end{minipage}
+\end{center}
+
+Figure 5.8 shows an example of a 2-dimensional finite simplicial complex in $R^{2}$. The set of simplices shown in Fig. 5.9 is not a simplicial complex, because the intersection condition is violated; nor is the set of simplices in Fig. 5.3, because the local finiteness condition is violated.
+
+Given a simplicial complex $K$ in $\mathbb{R}^n$, the union of all the simplices in $K$, with the subspace topology inherited from $\mathbb{R}^n$, is a topological space denoted by $|K|$ and called the polyhedron of $K$.
+
+The following observation is an easy consequence of the definitions.
+\par
+% Source PDF p. 168
+
+\noindent\textbf{Proposition 5.33.} If $K$ is a Euclidean simplicial complex, then the collection consisting of the interiors of the simplices of $K$ is a regular CW decomposition of $|K|$.
+
+\begin{exercise}
+$\blacktriangleright$ Exercise 5.34. Prove the preceding proposition.
+\end{exercise}
+
+Thus all of the properties of CW complexes that we developed earlier in the chapter apply to polyhedra of simplicial complexes. For example, a polyhedron is compact if and only if its associated simplicial complex is finite, and it is connected if and only if the polyhedron of its 1-skeleton is connected.
+
+Be careful: despite the close relationships between simplicial complexes and CW complexes, the standard terminology used for simplicial complexes differs in some important respects from that used for CW complexes. Although the term “CW complex” refers to a space with a particular CW decomposition (i.e., collection of open cells), the term “simplicial complex” refers to the collection of cells, with the term “polyhedron” reserved for the underlying space. Also, note that the cells in a CW decomposition are open cells, whereas the simplices of a simplicial complex are always understood to be closed simplices. Until you get used to the terminology, you might need to remind yourself of these conventions occasionally.
+
+Many of the spaces we have seen so far are homeomorphic to polyhedra. Here are some simple examples.
+\par
+% Source PDF p. 168
+
+\noindent\textbf{Example 5.35} (Polyhedra of Simplicial Complexes).
+
+(a) Any $n$-simplex together with all of its faces is a simplicial complex whose polyhedron is homeomorphic to $\overline{\mathbb{B}}^n$.
+
+% Source PDF p. 169
+
+(b) The set of proper faces of an $n$-simplex constitutes an $(n - 1)$-dimensional simplicial complex whose polyhedron is homeomorphic to $\mathbb{S}^{n - 1}$.
+
+(c) For any integer $m \geq 3$, let $P_{m}$ be a regular $m$-sided polygon in the plane. The set of edges and vertices of $P_{m}$ is a simplicial complex whose polyhedron is homeomorphic to $\mathbb{S}^1$.
+
+(d) Using the same idea as in Example 5.8(f), we can construct a simplicial complex in $\mathbb{R}$ whose polyhedron is $\mathbb{R}$ itself: the 1-simplices are the intervals $[n, n + 1]$ for $n \in \mathbb{Z}$, and the 0-simplices are the integers.
+
+(e) Similarly, the set of all intervals $[n,n+1]$ for nonnegative integers n together with their endpoints constitutes a simplicial complex in $R$ whose polyhedron is $[0,\infty)$. \hfill/\!/
+
+In general, if $X$ is a topological space, a homeomorphism between $X$ and the polyhedron of some simplicial complex is called a triangulation of X. Any space that admits a triangulation is said to be triangulable. In Problem 5-18, you will be asked to show that certain regular CW complexes are triangulable. (See [Mun84, p.218] for an example of a nonregular CW complex that is not triangulable.) It follows from the classification theorem that all 1-dimensional manifolds with and without boundary are triangulable. The following theorem, which we will use in the next chapter, was proved by Tibor Radó [Rad25] in 1925.
+\par
+% Source PDF p. 169
+
+\noindent\textbf{Theorem 5.36} (Triangulation Theorem for 2-Manifolds). Every 2-manifold is homeomorphic to the polyhedron of a 2-dimensional simplicial complex, in which every 1-simplex is a face of exactly two 2-simplices.
+
+The proof is highly technical and beyond our scope, so we can only describe some of the main ideas here. The basic approach is analogous to the proof of Theorem 5.25: cover the manifold with regular coordinate disks, and inductively show that each successive disk can be triangulated in a way that is compatible with the triangulations that have already been defined. In the case of surfaces, however, finding a triangulation of each disk that is compatible with the previous ones is much more difficult, primarily because the boundary of the new disk might intersect the boundaries of the already defined simplices infinitely many times. Even if there are only finitely many intersections, showing that the regions defined by the intersecting curves are homeomorphic to closed disks, and therefore triangulable, requires a delicate topological result known as the Schönflies theorem, which asserts that any topological embedding of the circle into $\mathbb{R}^2$ extends to an embedding of the closed disk. The details of the proof are long and intricate and would take us too far from our main goals, so we leave it to the reader to look it up. Readable proofs can be found in [Moi77, Tho92].
+
+Finally, although we will not use it, we mention the following more recent result, proved in the early 1950s by Edwin Moise (see [Moi77] for an account of the proof).
+\par
+% Source PDF p. 169
+
+\noindent\textbf{Theorem 5.37} (Triangulation Theorem for 3-Manifolds). Every 3-manifold is triangular.
+
+% Source PDF p. 170
+
+Beyond dimension 3, matters are not nearly so nice. It was shown in the late twentieth century that there are manifolds of dimension 4 that admit no triangulations; and it is still not known whether all manifolds of dimension greater than 4 can be triangulated. See [Ran96] for a history of the subject of triangulations and a summary of the state of the art as of 1996.
+\par
+

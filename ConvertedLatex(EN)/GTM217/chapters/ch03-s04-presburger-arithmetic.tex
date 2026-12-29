@@ -1,0 +1,142 @@
+\section*{Presburger Arithmetic}\addcontentsline{toc}{section}{Presburger Arithmetic}
+% Source PDF p. 87
+
+We conclude this chapter by considering a slightly more complicated example. Let $L = \{+, -, <, 0, 1\}$ and consider the L-theory of the ordered group of integers. In fact this theory will not have quantifier elimination in the language L. Let $\psi_{n}(v)$ be the formula
+
+\[
+\MarkerDisplay{
+\exists y v = \underbrace {y + \ldots + y} _ {n - \mathrm{times}},
+}
+\]
+
+which asserts that v is divisible by n. We will see in the exercises that $\psi_{n}$ is not equivalent to a quantifier free formula. It turns out that this is the only obstruction to quantifier elimination. Let $L^{*} = L \cup \{P_{n} : n = 2, 3, \ldots\}$, where $P_{n}$ is a unary predicate which we will interpret as the elements divisible by n. We will see that the $L^{*}$-theory of Z has quantifier elimination and is decidable. Because we are only adding predicates for sets that we could define already in the language L, we will not change the definable sets (see Exercise 1.4.15).
+
+There is something slippery going on here that we should be careful about. For any language L and L-theory T, there is a language $L' \supseteq L$ and an $L'$-theory $T' \supseteq T$ such that for any $M \models T$ we can interpret the new symbols of $L'$ to make $M' \models T'$ such that any subset of $M^k$ definable using $L'$ is already definable using L, and any $L'$-formula is equivalent to an atomic $L'$-formula!
+
+Let $\mathcal{L}' = \mathcal{L} \cup \{R_{\phi} : \phi \text{ an } \mathcal{L}\text{-formula}\}$, where if $\phi$ is a formula in $n$ free variables, $R_{\phi}$ is an $n$-ary predicate symbol. Let $T'$ be the theory obtained by adding to $T$ the sentences
+
+\[
+\MarkerDisplay{
+\forall \overline {{v}} (\phi (\overline {{v}}) \leftrightarrow R _ {\phi} (\overline {{v}}))
+}
+\]
+
+% Source PDF p. 88
+
+\begin{quote}
+\noindent axioms i), ii), iii), and v) $_{n}$;\par
+\noindent vi) $_{n}$  P $_{n}$  is closed under + and $−$;\par
+\noindent vii) $_{n}$ $\forall x, y \underbrace{(y + \ldots + y)}_{n\text{ times}} = x) \rightarrow P_{n}(x);$\par
+\noindent viii) $_{n,m}$  (for m dividing n)  $\forall x(P_{m}(x) \rightarrow P_{n}(x));$\par
+\noindent ix) $_{n,k}\forall x(P_{kn}(\underbrace{x+\ldots+x}_{k\text{ times}})\rightarrow P_{n}(x))$  for k, n=2,3,  $\ldots$\par
+\end{quote}
+
+for each L-formula $\phi$. As an exercise, show that $T'$ has the desired property. Thus, by adding lots of predicate symbols for sets defined in the original language, we obtain a new language in which we have quantifier elimination.
+
+In general, this is a completely useless construction. Quantifier elimination in the new language is only helpful if the quantifier-free definable sets are easy to understand. If we were having trouble understanding the sets defined using L, we would have the same problems with sets defined using $L'$.
+
+In our analysis of the ordered group of integers, we will see that adding predicates for subgroups of elements divisible by n suffices to allow us to eliminate quantifiers, but the language is simple enough that we can prove decidability and easily understand definable sets. We will consider the $L^{*}$-theory, which we call Pr for Presburger arithmetic, with axioms:
+
+i) axioms for ordered Abelian groups;
+
+\[
+\MarkerDisplay{
+\begin{array}{l} \text {ii)} 0 <   1; \\ \text {iii)} \forall x (x \leq 0 \lor x \geq 1); \\ \text {iv}) _ {n} \forall x (P _ {n} (x) \leftrightarrow \exists y x = \underbrace {y + \ldots + y} _ {n - \text {times}}), \text {for} n = 2, 3, \ldots ; \\ \text {v}) _ {n} \forall x \bigvee_ {i = 0} ^ {n - 1} [ P _ {n} (x + \underbrace {1 + \ldots + 1} _ {i \text {times}}) \land \bigwedge_ {j \neq i} \neg P _ {n} (x + \underbrace {1 + \ldots + 1} _ {j \text {times}}) ] \end{array}
+}
+\]
+
+for $n = 2,3,\ldots$
+
+Suppose that $(G, +, -, <, 0, 1)$ is a model of $\operatorname{Pr}$. For each $n$, $\operatorname{axiom} \operatorname{iv})_n$ asserts that $P_n^G = nG$. $\operatorname{Axiom} \operatorname{v})_n$ asserts that $\frac{G}{nG} \cong \frac{\mathbb{Z}}{n\mathbb{Z}}$.
+
+What is $Pr_{\forall}$? Clearly the axioms i), ii), iii), and $v)_{n}$ are universal, whereas axiom iv) is not. Let us define a theory T that we will eventually show is $Pr_{\forall}$. The axioms for T are:
+
+Axiom vi) ensures that the $P_{n}$ are additive subgroups. Axiom $\mathrm{vii})_n$ asserts that $nG\subset P_n$. Axiom $\mathrm{viii})_{n,m}$ asserts that if $m|n$, then $P_{m}\subset P_{n}$. Axiom $\mathrm{ix})_{n,k}$ asserts that if $kx\in P_{kn}$, then $x\in P_{n}$. Clearly, $T\subseteq \mathrm{Pr}_{\forall}$. The next lemma shows that $T$ axiomatizes $\mathrm{Pr}_{\forall}$ and $\operatorname {Pr}$ has algebraically prime models.
+\par
+% Source PDF p. 88
+
+\noindent\textbf{Lemma 3.1.19} Let $(G, +, <, P_2, P_3, \ldots) \models T$. There is $H \supseteq G$ such that $H \models \operatorname{Pr}$ and if $H' \supseteq G$ and $H' \models \operatorname{Pr}$, then there is $h: H \to H'$ such that $h|G$ is the identity.
+
+\noindent\textit{Proof} We define H a subgroup of the divisible hull of G. Let $H = \Bigl\{\frac{x}{n} : x \in G \text{ and } n = 1 \text{ or } P_n(x)\Bigr\}$. We let $P_n^H = nH$.
+
+% Source PDF p. 89
+
+We first show that H is a subgroup of the divisible hull of G. Suppose that $\frac{x}{m}$, $\frac{y}{n} \in H$. We assume that $m \neq 1$ and $n \neq 1$, leaving the other cases to the reader. Then $x \in P_{m}$ and $y \in P_{n}$. Thus, by axiom ix), $nx \in P_{mn}$ and $my \in P_{mn}$. Because $P_{mn}$ is closed under addition and subtraction, $nx \pm my \in P_{mn}$. Thus, $\frac{nx \pm my}{mn} \in H$ and H is an ordered subgroup of the divisible hull of G. In particular, H is Abelian.
+
+Clearly, $H \models 0 < 1$. Suppose that $\frac{x}{m} \in H$ and $0 < \frac{x}{m} < 1$. Because G is discretely ordered and 1 is the least positive element, $m \neq 1$ and 0 < x < m. Thus $x \in \{1, 2, \ldots, m - 1\}$. But then, by axiom v), n, $G \models \neg P_{m}(x)$, a contradiction.
+
+$P_{n}^{H}$ is defined so that axiom $\mathrm{iv})_n$ holds. We need only check axiom $\mathrm{v})_n$. Let $\frac{x}{m} \in H$. Thus $P_{m}(x)$. We would like $\frac{x}{m}$ to be congruent one of $0,1,\ldots,n-1 \bmod n$. By axiom $\mathrm{v})$, there is a unique $i$ such that $0 \leq i < mn$ such that $x + i \in P_{mn}$. By axiom viii), $x + i \in P_{m}$. Because $P_{m}$ is a subgroup, $i \in P_{m}$. Thus, $i = lm$, where $0 \leq l < n$. In $H$, there is $y$ such that $\underbrace{y + \ldots + y}_{mn\text{ times}} = x + lm$. Then $\underbrace{y + \ldots + y}_{n\text{ times}} = \frac{x}{m} + l$. Because there is only one choice for $i$, there is only one choice for $l$.
+
+Thus $H\models Pr$. Thus $T = Pr_{\forall}$.
+
+Moreover, suppose that $H' \supseteq G$ and $H' \models Pr$. Let $x \in G$ such that $G \models P_m(x)$. There is $y \in H'$ such that $my = x$. Thus, there is an embedding of $H$ into $H'$ fixing $G$.
+
+Quantifier elimination will follow from the next lemma.
+\par
+% Source PDF p. 89
+
+\noindent\textbf{Lemma 3.1.20} If $G, H \models \Pr$ and $G \subseteq H$, then $G \prec_{s} H$.
+
+\noindent\textit{Proof} Let $\overline{a} \in G$, let $\phi(v, \overline{w})$ be a quantifier-free formula, and let $b \in H$ such that $H \models \phi(b, \overline{a})$.
+
+We claim that we may assume that $\phi(v,\overline{a})$ is of the form
+
+\[
+\MarkerDisplay{
+\bigwedge m _ {i} v = g _ {i} \wedge \bigwedge P _ {n _ {i}} (s _ {i} v + h _ {i}) \wedge \bigwedge c _ {i} <   v <   d _ {i},
+}
+\]
+
+where $m_{i}, n_{i}, s_{i} \in \mathbb{Z}$ and $c_{i}, d_{i}, g_{i}, h_{i} \in G$.
+
+First note that $\neg P_{n}(x) \leftrightarrow \bigvee_{i=1}^{n-1} P_{n}(x+i)$. If we first assume that $\phi$ is in conjunctive normal form, we can then replace all negative occurrences of $P_{n}$ by a disjunction of positive occurrences. We then use the distributive law to get an equivalent formula in conjunctive normal form with no negative occurrences of $P_{n}$. As usual, we need only consider a single disjunct that is satisfied by b. We can also replace $mv > g_{i}$ by v > h, where $h \in G$ and $mh \leq g_{i} < m(h+1)$.
+
+Thus, without loss of generality, we may assume that $\phi(v, \overline{a})$ is of the form above.
+
+If there is any conjunct of the form $m_{i}v = g_{i}$, then $b = \frac{g_i}{m_i} \in G$. Thus, we may assume that there are no conjuncts of the first type.
+
+We can find $c$ and $d \in G$ such that $c_i \leq c < b < d \leq d_i$. If $d - c$ is finite, then $b \in G$. Thus we may assume that $d - c$ is infinite.
+
+% Source PDF p. 90
+
+For each i, there is a $j_{i}$ such that $0 \leq j_{i} < n_{i}$ and $P_{n_{i}}(h_{i} - j_{i})$ for all i. Thus, $P_{n_{i}}(s_{i}v + h_{i})$ if and only if $P_{n_{i}}(s_{i}v + j_{i})$. Then, b is a solution to the system of congruences
+
+\[
+\MarkerDisplay{
+s _ {1} v + j _ {1} \equiv 0 (\mathrm{mod} n _ {1})
+}
+\]
+
+\[
+\MarkerDisplay{
+s _ {2} v + j _ {2} \equiv 0 (\mathrm{mod} n _ {2})
+}
+\]
+
+\[
+\MarkerDisplay{
+s _ {m} v + j _ {m} \equiv 0 (\mathrm{mod} n _ {m}).
+}
+\]
+
+Let $N = \prod n_i$ and let $l \in \omega$ such that $P_N(b - l)$. Then $l$ is a solution to this system of congruences. Because $d - c$ is infinite, there is a $g \in G$ such that $c < g < d$ and $P_N(g - l)$. Then $g$ is a solution to the system of congruences above. Thus $G \models \phi(g, \overline{a})$.
+\par
+% Source PDF p. 90
+
+\noindent\textbf{Corollary 3.1.21} Presburger arithmetic is a complete decidable theory with quantifier elimination in the language $L^{*}$.
+
+\noindent\textit{Proof} Because Z can be embedded in any model of Pr, Pr is complete by Proposition3.1.15. Because we have given a recursive set of axioms Pr is decidable by Lemma 2.2.8.
+\par
+% Source PDF p. 90
+
+\noindent\textbf{Corollary 3.1.21} provides an interesting counterpoint to Gödel's Incompleteness Theorem as $\mathrm{Th}(\mathbb{Z}, +, <)$ is decidable whereas $\mathrm{Th}(\mathbb{Z}, +, \cdot)$ is not.
+
+We have provided a number of proofs of quantifier elimination without explicitly explaining how to take an arbitrary formula and produce a quantifier free one. In all of these cases, one can give explicit effective procedures. After the fact, the following lemma tells us that there is an algorithm to eliminate quantifiers.
+\par
+% Source PDF p. 90
+
+\noindent\textbf{Proposition 3.1.22} Suppose that T is a decidable theory with quantifier elimination. Then, there is an algorithm which when given a formula $\phi$ as input will output a quantifier-free formula $\psi$ such that $T \models \phi \leftrightarrow \psi$.
+
+\noindent\textit{Proof} Given input $\phi(\overline{v})$ we search for a quantifier-free formula $\psi(\overline{v})$ such that $T \models \forall \overline{v} (\phi(\overline{v}) \leftrightarrow \psi(\overline{v}))$. Because T is decidable this is an effective search. Because T has quantifier elimination, we will eventually find $\psi$.
+\par
+

@@ -1,0 +1,216 @@
+\section*{8.4 Bézier Polynomials}\addcontentsline{toc}{section}{8.4 Bézier Polynomials}
+% Source PDF p. 191
+
+In this section we want to introduce some of the basic ideas of computer-aided geometric design. We will confine our presentation to planar (and spatial) curves, i.e., to subsets $\Gamma \subset R^{m}$, m = 2, 3, that can be described by a continuous mapping $f : D \to R^{m}$ of an interval $D \subset R$ into $R^{m}$. For the purposes of computer-aided geometric design it is essential that the geometric objects can be visualized and manipulated on the computer very effectively and rapidly. This, in particular, makes it essential that the parameters entering the representation of the curves have a geometric meaning. The latter property, for example, is not fulfilled by polynomial curves represented through the classical monomial basis.
+\par
+% Source PDF p. 191
+
+\noindent\textbf{Definition 8.35} For $n \in \mathbb{N} \cup \{0\}$, we denote by $P_n^m$ the linear space of polynomials of the form
+\[
+p (x) = \sum_{k = 0}^{n} a_{k} x^{k}, \quad x \in \mathbb{R},
+\]
+where $a_0, \ldots, a_n \in \mathbb{R}^m$. A polynomial $p \in P_n^m$ is said to be of degree $n$ if $a_n \neq 0$.
+
+We proceed by introducing a basis for polynomials on an interval $[a,b]$ in IR with a < b that is better suited for the purposes of computer-aided design than the monomial basis. For this we make use of the fact that by the affine linear transformation
+\[
+x \mapsto t (x) := \frac{x - a}{b - a}\tag{8.46}
+\]
+the interval $[a, b]$ can be mapped on the interval $[0, 1]$. By the binomial formula we have that
+\[
+1 = [ t + (1 - t) ]^{n} = \sum_{k = 0}^{n} {\binom {n} {k}} t^{k} (1 - t)^{n - k}.
+\]
+The terms in this partition of unity are called Bernstein polynomials for the interval $[0,1]$. From these, the Bernstein polynomials for the interval $[a,b]$ are obtained via the transformation (8.46).
+\par
+% Source PDF p. 192
+
+\noindent\textbf{Definition 8.36} The Bernstein polynomials of degree $n$ for the interval [0,1] are given by
+\[
+B_{k}^{n} (t) := \binom {n} {k} t^{k} (1 - t)^{n - k}, \quad k = 0, \dots , n.\tag{8.47}
+\]
+Correspondingly, the polynomials
+\[
+B_{k}^{n} (x; a, b) := B_{k}^{n} \left(\frac{x - a}{b - a}\right) = \frac{1}{(b - a)^{n}} \binom {n} {k} (x - a)^{k} (b - x)^{n - k}, \quad k = 0, \dots , n,
+\]
+are called Bernstein polynomials of degree $n$ for the interval $[a, b]$.
+
+Some basic properties of Bernstein polynomials are described in the following theorem.
+\par
+% Source PDF p. 192
+
+\noindent\textbf{Theorem 8.37} The Bernstein polynomials are nonnegative on [0,1] and provide a partition of unity; i.e.,
+\[
+B_{k}^{n} (t) \geq 0, \quad t \in [ 0, 1 ],\tag{8.48}
+\]
+and
+\[
+\sum_{k = 0}^{n} B_{k}^{n} (t) = 1, \quad t \in \mathbb{R}.\tag{8.49}
+\]
+They satisfy the relations
+\[
+B_{k}^{n} (t) = B_{n - k}^{n} (1 - t), \quad k = 0, \dots , n,\tag{8.50}
+\]
+and
+\[
+B_{0}^{n} (t) = (1 - t) B_{0}^{n - 1} (t), \quad B_{n}^{n} (t) = t B_{n - 1}^{n - 1} (t)\tag{8.51}
+\]
+for all $t \in \mathbb{R}$ and $n \in \mathbb{N}$. The point $t = 0$ is a zero of $B_k^n$ of order $k$, and $t = 1$ is a zero of order $n - k$. Each of the polynomials $B_k^n$ assumes its maximum value only at $t = k / n$. They satisfy the recursion relation
+\[
+B_{k}^{n} (t) = t B_{k - 1}^{n - 1} (t) + (1 - t) B_{k}^{n - 1} (t), \quad t \in \mathbb{R},\tag{8.52}
+\]
+for $n \in \mathbb{N}$ and $k = 1, \ldots, n - 1$. The polynomials $B_0^n, \ldots, B_n^n$ form a basis of $P_n$.
+
+\noindent\emph{Proof.} The first five properties are obvious. The statement on the maximum of $B_{k}^{n}$ is a consequence of
+\[
+\frac{d}{d t}   B_{k}^{n} (t) = \binom {n} {k} t^{k - 1} (1 - t)^{n - k - 1} (k - n t), \quad k = 0, \ldots n.
+\]
+The recursion formula (8.52) follows from the definition (8.47) and the recursion formula
+\[
+\binom {n} {k} = \binom {n - 1} {k - 1} + \binom {n - 1} {k}
+\]
+% Source PDF p. 193
+
+for the binomial coefficients. In order to show that the $n + 1$ polynomials $B_{0}^{n}, \ldots, B_{n}^{n}$ of degree n provide a basis of $P_{n}$, we prove that they are linearly independent. Let
+\[
+\sum_{k = 0}^{n} b_{k} B_{k}^{n} (t) = 0, \quad t \in [ 0, 1 ].
+\]
+Then
+\[
+\sum_{k = 0}^{n} b_{k} \frac{d^{j}}{d t^{j}} B_{k}^{n} (t) = 0, \quad t \in [ 0, 1 ],
+\]
+and therefore
+\[
+\sum_{k = j}^{n} b_{k} \frac{d^{j}}{d t^{j}} B_{k}^{n} (0) = 0, \quad j = 0, \dots , n,
+\]
+since t = 0 is a zero of $B_{k}^{n}$ of order k. From this, by induction we find that $b_{n} = \cdots = b_{0} = 0$.
+\par
+% Source PDF p. 193
+
+\noindent\textbf{Definition 8.38} The coefficients $b_0, \ldots, b_n \in \mathbb{R}^m$ in the representation of a polynomial $p \in P_n^m$ through the Bernstein basis
+\[
+p (x) = \sum_{k = 0}^{n} b_{k} B_{k}^{n} (x; a, b), \quad x \in [ a, b ],\tag{8.53}
+\]
+are called control points, or Bézier points, of p. The polygon determined by them is called the Bézier polygon.
+
+We now want to indicate that the graph of the polynomial p is closely related to the form of the Bézier polygon, and for this reason the graph of p is often referred to as Bézier curve. We first note that $p(a) = b_{0}$ and $p(b) = b_{n}$; i.e., both endpoints of the Bézier curve and the Bézier polygon coincide. Furthermore, from (8.49) it follows that the Bézier curve is contained in the convex hull $\operatorname{con}\{b_{0}, \ldots, b_{n}\}$ of the Bézier points. The convex hull
+\[
+\operatorname{con} \left\{b_{0}, \dots , b_{n} \right\} := \left\{\sum_{k = 0}^{n} \alpha_{k} b_{k}: \alpha_{k} \geq 0, \sum_{k = 0}^{n} \alpha_{k} = 1 \right\}
+\]
+is the smallest convex set containing the points $b_0, \ldots, b_n$ (see Problem 8.19).
+
+For computing the derivatives of a Bézier curve we first note that
+\[
+\frac{d}{d t} B_{k}^{n} (t) = \binom {n} {k} [ k t^{k - 1} (1 - t)^{n - k} - (n - k) t^{k} (1 - t)^{n - k - 1} ]
+\]
+% Source PDF p. 194
+
+implies that
+\[
+(B_{k}^{n})^{\prime} = \left\{ \begin{array}{l l} - n B_{0}^{n - 1}, & k = 0, \\ n (B_{k - 1}^{n - 1} - B_{k}^{n - 1}), & k = 1, \ldots , n - 1, \\ n B_{n - 1}^{n - 1}, & k = n. \end{array} \right.\tag{8.54}
+\]
+With this identity we are ready to establish the following theorem.
+\par
+% Source PDF p. 194
+
+\noindent\textbf{Theorem 8.39} Let
+\[
+p (t) = \sum_{k = 0}^{n} b_{k} B_{k}^{n} (t), \quad t \in [ 0, 1 ],
+\]
+be a Bézier polynomial on [0, 1]. Then
+\[
+p^{(j)} (t) = \frac{n !}{(n - j) !} \sum_{k = 0}^{n - j} \triangle^{j} b_{k} B_{k}^{n - j} (t), \quad j = 1, \dots , n,
+\]
+with the forward differences $\triangle^{j}b_{k}$ recursively defined by
+\[
+\triangle^{0} b_{k} := b_{k}, \quad \triangle^{j} b_{k} := \triangle^{j - 1} b_{k + 1} - \triangle^{j - 1} b_{k}, \quad j = 1, \dots , n.
+\]
+\noindent\emph{Proof.} Obviously, the statement is true for $j = 0$. We assume that it has been proven for some $0 \leq j < n$. Then with the aid of (8.54) we obtain
+\[
+\begin{array}{l} p^{(j + 1)} (t) = \frac{n !}{(n - j) !} \sum_{k = 0}^{n - j} \triangle^{j} b_{k} \frac{d}{d t} B_{k}^{n - j} (t) \\ \qquad = \frac{n !}{(n - j - 1) !} \left\{\sum_{k = 1}^{n - j} \triangle^{j} b_{k} B_{k - 1}^{n - j - 1} (t) - \sum_{k = 0}^{n - j - 1} \triangle^{j} b_{k} B_{k}^{n - j - 1} (t) \right\} \\ \qquad = \frac{n !}{(n - j - 1) !} \sum_{k = 0}^{n - j - 1} \left\{\triangle^{j} b_{k + 1} - \triangle^{j} b_{k} \right\} B_{k}^{n - j - 1} (t) \\ \qquad = \frac{n !}{[ n - (j + 1) ] !} \sum_{k = 0}^{n - (j + 1)} \triangle^{j + 1} b_{k} B_{k}^{n - (j + 1)} (t), \end{array}
+\]
+which establishes the assertion for $j + 1$.
+\par
+% Source PDF p. 194
+
+\noindent\textbf{Corollary 8.40} The polynomial from Theorem 8.39 has the derivatives
+\[
+p^{(j)} (0) = \frac{n !}{(n - j) !} \triangle^{j} b_{0}, \quad p^{(j)} (1) = \frac{n !}{(n - j) !} \triangle^{j} b_{n - j}
+\]
+at the two endpoints.
+
+% Source PDF p. 195
+
+From Corollary 8.40 we note that $p^{(j)}(0)$ depends only on $b_0, \ldots, b_j$ and that $p^{(j)}(1)$ depends only on $b_{n-j}, \ldots, b_n$. In particular, we have that
+\[
+p^{\prime} (0) = n (b_{1} - b_{0}), \quad p^{\prime} (1) = n (b_{n} - b_{n - 1});\tag{8.55}
+\]
+i.e., at the two endpoints the Bézier curve has the same tangent lines as the Bézier polygon. Through the affine transformation (8.46) these results on the derivatives carry over to the general interval $[a, b]$.
+
+\begin{center}\includegraphics[width=.72\linewidth,height=.39\textheight,keepaspectratio]{images/cf8844bb1578d188fe5c9de78169068c561547fd4e42cff60fa9af81135a6d7a.jpg}\end{center}
+
+\noindent\textbf{FIGURE 8.2.} Bézier polynomials of degree two
+
+Figure 8.2 illustrates by two Bézier polynomials of degree two in $R^{2}$ how the shape of the curve is influenced by the location of the control points $b_{i}$. From (8.55) we also observe how to patch two Bézier polynomials of degree two together smoothly such that the tangent lines at the joints coincide, i.e., such that the two polynomials match up to a Bézier spline of degree two. The Bézier polynomials have the same tangent lines at the joints if the Bézier polygons do. This is illustrated by Figure 8.3.
+
+\begin{center}\includegraphics[width=.72\linewidth,height=.39\textheight,keepaspectratio]{images/ef25206a265de350b975daedba0dc90238cd045c97c30ddcdea2ff04c5f8be92.jpg}\end{center}
+
+\noindent\textbf{FIGURE 8.3.} Bézier spline of degree two
+
+We will conclude this section by describing the de Casteljau algorithm as a very stable and fast method for computing the function values $p(t)$ of a Bézier polynomial. Given a Bézier polynomial
+
+% Source PDF p. 196
+\[
+p (t) = \sum_{k = 0}^{n} b_{k} B_{k}^{n} (t), \quad t \in [ 0, 1 ],
+\]
+we define the subpolynomials $b_{i}^{k} \in P_{k}^{m}$ by
+\[
+b_{i}^{k} (t) := \sum_{j = 0}^{k} b_{i + j} B_{j}^{k} (t)\tag{8.56}
+\]
+for $i = 0, \ldots, n - k$ and $k = 0, \ldots, n$. For polynomials on $[a, b]$ we have an analogous definition for the subpolynomials. The subpolynomial $b_{i}^{k}$ is a polynomial of degree k and has the $k + 1$ control points $b_{i}, \ldots, b_{i+k}$. In particular, we have that $b_{0}^{n} = p$. Analogous to the Neville scheme of Theorem 8.9 we have the following recursion formula, which is the basis of the de Casteljau algorithm.
+\par
+% Source PDF p. 196
+
+\noindent\textbf{Theorem 8.41} The subpolynomials $b_i^k$ of a Bézier polynomial $p$ of degree $n$ satisfy the recursion formulae
+\[
+b_{i}^{k} (t) = (1 - t) b_{i}^{k - 1} (t) + t b_{i + 1}^{k - 1} (t)\tag{8.57}
+\]
+for $i = 0,\dots ,n - k$ and $k = 1,\ldots ,n$.
+
+\noindent\emph{Proof.} We insert the recursion formulae (8.51) and (8.52) for the Bernstein polynomials into the definition (8.56) for the subpolynomials and obtain
+\[
+\begin{array}{l} b_{i}^{k} (t) = b_{i} B_{0}^{k} (t) + \sum_{j = 1}^{k - 1} b_{i + j} B_{j}^{k} (t) + b_{i + k} B_{k}^{k} (t) \\ \qquad = \sum_{j = 0}^{k - 1} b_{i + j} (1 - t) B_{j}^{k - 1} (t) + \sum_{j = 1}^{k} b_{i + j} t B_{j - 1}^{k - 1} (t) \\ \qquad = (1 - t) b_{i}^{k - 1} (t) + t b_{i + 1}^{k - 1} (t), \end{array}
+\]
+which establishes (8.57).
+
+Since $b_{0}^{n}(t)=p(t)$, starting the recursion with $b_{k}^{0}(t)=b_{k}$, from (8.57) we can compute $p(t)$ by successive convex combinations of the Bézier points $b_{0},\ldots,b_{n}$, which clearly is a numerically stable procedure. Since (8.57) is similar in structure to the divided differences in Definition 8.4, the computations can be arranged in a tableau analogous to the one for the divided differences.
+
+From the coefficients of the de Casteljau tableau we can construct two Bézier polynomials on the subintervals $[0,t]$ and $[t,1]$ that coincide with the original Bézier polynomial on the full interval $[0,1]$.
+\par
+% Source PDF p. 197
+
+\noindent\textbf{Theorem 8.42} The Bézier polynomials
+\[
+p_{1} (x) := \sum_{k = 0}^{n} b_{0}^{k} (t) B_{k}^{n} (x; 0, t) \quad \text{and} \quad p_{2} (x) := \sum_{k = 0}^{n} b_{k}^{n - k} (t) B_{k}^{n} (x; t, 1)
+\]
+with the coefficients $b_0^k$ and $b_k^{n - k}$ for $k = 0, \ldots, n$ defined by the recursion (8.57) satisfy
+\[
+p (x) = p_{1} (x) = p_{2} (x), \quad x \in \mathbb{R},
+\]
+for arbitrary $0 < t < 1$.
+
+\noindent\emph{Proof.} Inserting the equivalent definition (8.56) of the subpolynomials and reordering the summation, we find that
+\[
+p_{1} (x) = \sum_{k = 0}^{n} \sum_{j = 0}^{k} b_{j} B_{j}^{k} (t) B_{k}^{n} (x; 0, t) = \sum_{j = 0}^{n} b_{j} \sum_{k = j}^{n} B_{j}^{k} (t) B_{k}^{n} (x; 0, t).
+\]
+Hence the proof will be concluded by showing that
+\[
+\sum_{k = j}^{n} B_{j}^{k} (t) B_{k}^{n} (x; 0, t) = B_{j}^{n} (x), \quad x \in \mathbb{R}.\tag{8.58}
+\]
+To establish this identity we make use of Definition 8.36 and obtain with the aid of the binomial formula that
+\[
+\begin{array}{l} \sum_{k = j}^{n} B_{j}^{k} (t) B_{k}^{n} (x; 0, t) = \sum_{k = j}^{n} \binom {k} {j} (1 - t)^{k - j} t^{j - n} \binom {n} {k} x^{k} (t - x)^{n - k} \\ \qquad = \binom {n} {j} t^{j - n} \sum_{k = j}^{n} \binom {n - j} {k - j} (1 - t)^{k - j} x^{k} (t - x)^{n - k} \\ \qquad = \binom {n} {j} t^{j - n} x^{j} \sum_{k = 0}^{n - j} \binom {n - j} {k} (1 - t)^{k} x^{k} (t - x)^{n - j - k} \\ \qquad = \binom {n} {j} x^{j} (1 - x)^{n - j}. \end{array}
+\]
+Hence (8.58) is valid, and consequently $p_{1} = p$. The proof of $p_{2} = p$ is completely analogous, and it can also be obtained by a symmetry argument from $p_{1} = p$. $\square$
+
+A natural choice in the subdivision of Theorem 8.42 is to break the interval in half by taking t = 1/2. Successively repeating the subdivision leads to a sequence of Bézier polygons that converges rapidly enough to the original Bézier curve to make this subdivision algorithm practical for an effective visualization of the curve on a computer.
+\par
+

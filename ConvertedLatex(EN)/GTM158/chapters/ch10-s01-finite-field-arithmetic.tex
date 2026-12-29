@@ -1,0 +1,155 @@
+\section*{10.1 Finite Field Arithmetic}\addcontentsline{toc}{section}{10.1 Finite Field Arithmetic}
+% Source PDF p. 229
+
+There are various ways in which to represent the elements of a finite field. Since every finite field F is simple, it has the form $F = GF(p)(\alpha)$ for some $\alpha \in F$ and so the elements of F are polynomials in $\alpha$ of degree less than $\deg(\alpha)$. Another way to represent the elements of a finite field is to use the fact that $GF(q)^{*}$ is cyclic, and so its elements are all powers of a group primitive element.
+
+It is clear that addition is more easily performed when field elements are written as polynomials and multiplication is more easily performed when all elements are written as a power of a single group primitive element. Fortunately, the two methods can be combined to provide an effective means for doing finite field arithmetic.
+\par
+% Source PDF p. 229
+
+\noindent\textbf{Example 10.1.1} Consider the finite field $GF(16)$ as an extension of $GF(2)$. The polynomial
+
+\[
+p (x) = x ^ {4} + x + 1
+\]
+
+is irreducible over $GF(2)$. To see this, note that if $p(x)$ is reducible, it must have either a linear or a quadratic factor. But since $p(0) \neq 0$ and $p(1) \neq 0$, it has no linear factors. To see that $p(x)$ has no quadratic factors, note that there are precisely four quadratic polynomials over $GF(2)$, namely,
+
+\[
+x ^ {2}, x ^ {2} + 1, x ^ {2} + 1, x ^ {2} + x + 1
+\]
+
+and it is easy to check that no product of any two of these polynomials equals $p(x)$.
+
+Thus, letting $\alpha$ be a root of $p(x)$, we can represent the elements of $GF(16)$ as the 16 binary polynomials of degree 3 or less in $\alpha$, as follows:
+
+% Source PDF p. 230
+
+\[
+\fitformula{
+\begin{array}{l l} \text {Constant:} & 0, 1 \\ \text {Linear:} & \alpha , \alpha + 1 \\ \text {Quadratic:} & \alpha^ {2}, \alpha^ {2} + 1, \alpha^ {2} + \alpha , \alpha^ {2} + \alpha + 1 \\ \text {Cubic:} & \alpha^ {3}, \alpha^ {3} + 1, \alpha^ {3} + \alpha , \alpha^ {3} + \alpha^ {2}, \alpha^ {3} + \alpha + 1, \\ & \alpha^ {3} + \alpha^ {2} + 1, \alpha^ {3} + \alpha^ {2} + \alpha , \alpha^ {3} + \alpha^ {2} + \alpha + 1 \end{array}
+}
+\]
+
+Addition of elements of $GF(16)$ is quite simple, since it is just addition of polynomials, but multiplication requires reduction modulo $p(\alpha)$, using the relation $\alpha^{4} = \alpha + 1$. On the other hand, observe that
+
+\[
+\fitformula{
+\begin{array}{r l} \alpha^ {15} & = (\alpha^ {5}) ^ {3} \\ & = (\alpha \cdot \alpha^ {4}) ^ {3} \\ & = (\alpha \cdot (\alpha + 1)) ^ {3} \\ & = \alpha^ {3} (\alpha + 1) ^ {3} \\ & = \alpha^ {3} \cdot (\alpha^ {3} + \alpha^ {2} + \alpha + 1) \\ & = \alpha^ {6} + \alpha^ {5} + \alpha^ {4} + \alpha^ {3} \\ & = (\alpha^ {3} + \alpha^ {2}) + (\alpha^ {2} + \alpha) + (\alpha + 1) + \alpha^ {3} \\ & = (\alpha^ {3} + \alpha^ {2}) + (\alpha^ {2} + \alpha) + (\alpha + 1) + \alpha^ {3} \\ & = 1 \end{array}
+}
+\]
+
+and so $o(\alpha) \mid 15$. Since $\alpha^3 \neq 1$ and $\alpha^5 \neq 1$, we conclude that $\alpha$ is group primitive and
+
+\[
+G F (16) = \{0, 1, \alpha , \dots , \alpha^ {14} \}
+\]
+
+With this representation, multiplication is all but trivial, but addition is cumbersome.
+
+We can link the two representations of $GF(16)$ by computing a table showing how each element $\alpha^{k}$ can be represented as a polynomial in $\alpha$ of degree at most 3. Using the fact that $\alpha^{4}=1+\alpha$, we have
+
+\[
+\fitformula{
+\begin{array}{l} \alpha^ {4} = \alpha + 1 \\ \alpha^ {5} = \alpha \cdot \alpha^ {4} = \alpha (\alpha + 1) = \alpha^ {2} + \alpha \\ \alpha^ {6} = \alpha \cdot \alpha^ {5} = \alpha^ {3} + \alpha^ {2} \\ \alpha^ {7} = \alpha \cdot \alpha^ {6} = \alpha^ {4} + \alpha^ {3} = \alpha^ {3} + \alpha + 1 \end{array}
+}
+\]
+
+and so on. The complete list, given in Table 10.1.1, is known as a field table for $GF(16)$. As is customary, we write only the exponent $k$ for $\alpha^k$, and $a_3a_2a_1a_0$ for the polynomial $a_3\alpha^3 + a_2\alpha^2 + a_1\alpha + a_0$.
+
+% Source PDF p. 231
+
+\begin{center}\begin{tabular}{cc}
+k &  $a_3a_2a_1a_0$  \\
+0 & 0001 \\
+1 & 0010 \\
+2 & 0100 \\
+3 & 1000 \\
+4 & 0011 \\
+5 & 0110 \\
+6 & 1100 \\
+7 & 1011 \\
+8 & 0101 \\
+9 & 1010 \\
+10 & 0111 \\
+11 & 1110 \\
+12 & 1111 \\
+13 & 1101 \\
+14 & 1001
+\end{tabular}\end{center}
+
+Table 10.1.1
+
+Computations using this table are quite straightforward; for example,
+
+\[
+\fitformula{
+\begin{array}{r l} & (\alpha^ {8} + \alpha^ {4} + 1) (\alpha^ {3} + \alpha) = (0101 + 0011 + 0001) (1000 + 0010) \\ & \qquad = (0111) (1010) \\ & \qquad = \alpha^ {10} \cdot \alpha^ {9} = \alpha^ {19} = \alpha^ {4} = \alpha + 1 \end{array}
+}
+\]
+
+Thus, the key to doing arithmetic in a finite field is having a group primitive element, along with its minimal (primitive) polynomial. In general, the task of finding primitive polynomials is not easy. There are various methods that achieve some measure of success in certain cases, and we mention one such method at the end of Section 11.2. Fortunately, extensive tables of primitive polynomials and field tables have been constructed.
+
+Let us use the primitive polynomial $p(x)$ and the field table for $GF(16)$ to compute the minimal polynomial over $GF(2)$ for each element of $GF(16)$. We begin by computing sets of conjugates, using Theorem 9.6.1 and the fact that $\alpha^{16} = \alpha$,
+
+\[
+\fitformula{
+\text { Conjugates   of } \alpha : \quad \alpha , \alpha^ {2}, \alpha^ {4}, \alpha^ {8}
+}
+\]
+
+\[
+\fitformula{
+\text { Conjugates   of } \alpha^ {3} \colon \quad \alpha^ {3}, \alpha^ {6}, \alpha^ {12}, \alpha^ {24} = \alpha^ {9}
+}
+\]
+
+\[
+\text { Conjugates   of } \alpha^ {5} \colon \quad \alpha^ {5}, \alpha^ {10}
+\]
+
+\[
+\fitformula{
+\text { Conjugates   of } \alpha^ {7}: \quad \alpha^ {7}, \alpha^ {14}, \alpha^ {28} = \alpha^ {13}, \alpha^ {56} = \alpha^ {11}
+}
+\]
+
+Letting $m_{k}(x)$ be the minimal polynomial for $\alpha^{k}$, we have, for example
+
+\[
+\fitformula{
+m _ {5} (x) = m _ {10} (x) = (x - \alpha^ {5}) (x - \alpha^ {10}) = x ^ {2} - (\alpha^ {5} + \alpha^ {10}) x + \alpha^ {15}
+}
+\]
+
+% Source PDF p. 232
+
+The field table for $GF(16)$ gives
+
+\[
+\alpha^ {5} + \alpha^ {10} = (0110) + (0111) = (0001) = \alpha^ {0} = 1
+\]
+
+and since $\alpha^{15} = 1$, we have
+
+\[
+m _ {5} (x) = m _ {10} (x) = x ^ {2} + x + 1
+\]
+
+The other minimal polynomials are computed similarly. The complete list is
+
+\[
+\fitformula{
+\begin{array}{r l} & m _ {0} (x) = x + 1 \\ & m _ {1} (x) = m _ {2} (x) = m _ {4} (x) = m _ {8} (x) = x ^ {4} + x + 1 \\ & m _ {3} (x) = m _ {6} (x) = m _ {9} (x) = m _ {12} (x) = x ^ {4} + x ^ {3} + x ^ {2} + x + 1 \\ & m _ {5} (x) = m _ {10} (x) = x ^ {2} + x + 1 \\ & m _ {7} (x) = m _ {11} (x) = m _ {13} (x) = m _ {14} (x) = x ^ {4} + x ^ {3} + 1 \end{array}
+}
+\]
+
+Being able to factor polynomials of the form $x^n - 1$ is important for a variety of applications of finite field theory, especially to coding theory. Since the roots of $x^{15} - 1$ over $GF(2)$ are precisely the elements of $GF(16)^*$, we have
+
+\[
+x ^ {15} - 1 = m _ {0} (x) m _ {1} (x) m _ {3} (x) m _ {5} (x) m _ {7} (x)
+\]
+
+Of course, in order to obtain this factorization, we worked in the splitting field $GF(16)$. Let us turn to a method for factoring polynomials over $\mathbb{Z}_p = GF(p)$ that does not require working in any extension of $\mathbb{Z}_p$.
+\par
+

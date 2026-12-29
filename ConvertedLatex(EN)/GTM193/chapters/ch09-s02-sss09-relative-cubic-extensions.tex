@@ -1,0 +1,23 @@
+\subsubsection*{9.2.3 Relative Cubic Extensions}
+
+Let $K$ be a fixed base field of signature $(r_1, r_2)$ and degree $r_1 + 2r_2$. Similarly to the quadratic case, we would like to make a table of cubic extensions $L / K$ of signature $(R_1, R_2)$ such that the norm of the relative discriminant $\mathfrak{d}(L / K)$ is less than or equal to a given bound $B$, up to $K$-isomorphism. Using the formula relating absolute and relative discriminants (Theorem 2.5.1), this is equivalent to asking that $|d(L)| \leq |d(K)|^3 B$. Note also that $(R_1, R_2)$ must satisfy the necessary and sufficient conditions $R_1 + 2R_2 = 3(r_1 + 2r_2)$ and $r_1 \leq R_1 \leq 3r_1$ given by Corollary 2.2.7.
+
+% Source PDF p. 451
+
+We explored in detail in Chapter 8 how to compute extensive tables of cubic extensions of Q. Considering [Dat-Wri], it is quite plausible that these methods can be generalized to the relative case as well, but to the author's knowledge this has not been done.
+
+We would first like to make a table of cyclic cubic extensions. Since 3 is odd, Corollary 2.2.6 tells us that the real places are unramified — in other words, that we have $R_{1} = 3r_{1}$ and $R_{2} = 3r_{2}$ — and Corollary 3.5.12 tells us that $\mathfrak{d}(L/K) = \mathfrak{m}^{2}$, where m is the conductor the extension. As in the quadratic case, we have two different methods. The first method is the analog of the use of squarefree ideals and is left as an excellent exercise for the reader (Exercise 7). The second method uses class field theory and gives the following algorithm, which is very close to Algorithm 9.2.4.
+
+\noindent\textbf{Algorithm 9.2.5} (List of Relative Cyclic Cubic Extensions). Given a number field K of signature $(r_{1}, r_{2})$ and a bound B, this algorithm determines all relative cyclic cubic extensions L/K up to K-isomorphism such that $\mathcal{N}_{K/\mathbb{Q}}(\mathfrak{d}(L/K)) \leq B$ (or, equivalently, $|d(L)| \leq |d(K)|^{3}B$ ). The signature of L will necessarily be equal to $(3r_{1}, 3r_{2})$.
+
+1. [Compute ideal list] Using Algorithm 2.3.25 with $\ell = 3$, compute the list $\mathcal{L}$ of all ideals $\mathfrak{m}$ of norm less than or equal to $B^{1/2}$ which are conductors at 3 — in other words, such that for all prime ideals $\mathfrak{p}$ dividing $\mathfrak{m}$, $v_{\mathfrak{p}}(\mathfrak{m}) = 1$ if $\mathfrak{p} \nmid 3$ while $2 \leq v_{\mathfrak{p}}(\mathfrak{m}) \leq \lfloor 3e(\mathfrak{p}/3)/2 \rfloor + 1$ if $\mathfrak{p} \mid 3$ — and set $i \leftarrow 0$ ( $i$ will be a pointer to the list $\mathcal{L}$ ).
+
+2. [Check if m is a conductor] Set $i \leftarrow i + 1$. If $i > |\mathcal{L}|$, terminate the algorithm. Otherwise, let m be the ith element of the list L. Using Algorithm 4.4.2, check whether m is the conductor of $(\mathfrak{m}, P_{\mathfrak{m}})$. If it is not, or if we find in that algorithm that $h_{m}$ is not divisible by 3, go to step 2.
+
+3. [Compute congruence subgroups] Using Algorithm 4.3.1, compute the SNF $(B, D_B)$ of $Cl_{\mathfrak{m}}(K)$. Then using Algorithm 4.1.20 with $\ell = 3$, compute the list $\mathcal{C}$ of the left HNF divisors of $D_B$ corresponding to all congruence subgroups $C$ of $I_{\mathfrak{m}}(K)$ of index 3, and set $j \leftarrow 0$ ( $j$ will be a pointer to the list $\mathcal{C}$ ).
+
+4. [Check if m is the conductor of $(\mathfrak{m}, C)$ ] Set $j \leftarrow j + 1$. If $j > |\mathcal{C}|$, go to step 2. Otherwise, let C be the congruence subgroup corresponding to the jth element of C. Once again using Algorithm 4.4.2, check whether m is the conductor of $(\mathfrak{m}, C)$. If it is not, go to step 4.
+
+5. [Compute defining polynomial] (We now know that $(\mathfrak{m}, C)$ is the conductor of a suitable cyclic cubic extension of K.) Using Algorithm 5.5.5 for n = 3 or Algorithm 5.3.17, output the defining polynomial for the cubic extension L/K corresponding to $(\mathfrak{m}, C)$ and go to step 4.
+\par
+

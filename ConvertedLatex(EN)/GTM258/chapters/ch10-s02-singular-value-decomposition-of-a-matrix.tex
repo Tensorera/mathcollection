@@ -1,0 +1,148 @@
+\section*{10.2 Singular-Value Decomposition of a Matrix}\addcontentsline{toc}{section}{10.2 Singular-Value Decomposition of a Matrix}
+% Source PDF p. 265
+
+Let A be an $m \times n$ matrix. The singular-value decomposition (SVD) expresses A in the form $A = U \Sigma V^{T}$, where $U \in R^{m \times m}$ and $V \in R^{n \times n}$ are orthogonal matrices and $\Sigma$ is an $m \times n$ diagonal matrix with nonnegative entries. The singular-value decomposition is a very important tool in numerical linear algebra; see for example [108]. Here we give a derivation of the SVD using optimization techniques similar to the orthogonal decomposition of a symmetric matrix above.
+\par
+% Source PDF p. 266
+
+\noindent\textbf{Theorem 10.6.} (Singular-value decomposition of a matrix) Let A be an $m \times n$ real matrix. There exist an orthogonal $m \times m$ matrix U, an orthogonal $n \times n$ matrix V, and an $m \times n$ matrix $\Sigma$ whose only nonzero elements are the diagonal entries $\Sigma_{ii} = \sigma_i$, $i = 1, \ldots, p := \min\{m, n\}$,
+
+\[
+\fitformula{\sigma_ {1} \geq \sigma_ {2} \geq \dots \geq \sigma_ {p} \geq 0}
+\]
+
+such that
+
+\[
+\fitformula{A = U \Sigma V ^ {T}.}
+\]
+
+The scalars $\{\sigma_{i}\}_{1}^{p}$ are called the singular values of A. Note that $AA^{T}=U(\Sigma\Sigma^{T})U^{T}$ is the orthogonal decomposition of the positive semidefinite matrix $AA^{T}$. Similarly, $A^{T}A=V(\Sigma^{T}\Sigma)V^{T}$ is the orthogonal decomposition of the positive semidefinite matrix $A^{T}A$. We see that the vectors $\{u_{i}\}_{1}^{p}$ and $\{v_{i}\}_{1}^{p}$ are the eigenvectors of $AA^{T}$ and $A^{T}A$, respectively, both with the corresponding eigenvalues $\{\sigma_{i}^{2}\}_{1}^{p}$. The remaining vectors $\{u_{i}\}$ and $\{v_{i}\}$ (if any) are also the eigenvectors of $AA^{T}$ and $A^{T}A$, respectively, with the corresponding eigenvalues equal to zero.
+
+\emph{Proof.} We consider the optimization problem
+
+\[
+\fitformula{\begin{array}{r l} \min & - \langle A x, y \rangle \\ \mathrm{s.t.} & \| x \| ^ {2} - 1 = 0, \\ & \| y \| ^ {2} - 1 = 0. \end{array}}
+\]
+
+Since the feasible set is compact, there exists a global minimizer $(x^{*}, y^{*}) = (v_{1}, u_{1})$. The gradients of the constraint functions, $\{(x^{T}, 0^{T})^{T}, (0^{T}, y^{T})^{T}\}$, are clearly linearly independent, and thus the KKT conditions hold. We have the Lagrangian function
+
+\[
+\fitformula{L (x, y; \delta , \mu) = - \langle A x, y \rangle + \frac {\delta}{2} (\| x \| ^ {2} - 1) + \frac {\mu}{2} (\| y \| ^ {2} - 1)}
+\]
+
+and the corresponding KKT conditions
+
+\[
+\fitformula{A ^ {T} u _ {1} = \delta v _ {1}, \quad A v _ {1} = \mu u _ {1}, \quad \| u _ {1} \| = 1, \quad \| v _ {1} \| = 1.}
+\]
+
+First of all, we have
+
+\[
+\fitformula{\delta = \langle \delta v _ {1}, v _ {1} \rangle = \langle A ^ {T} u _ {1}, v _ {1} \rangle = \langle u _ {1}, A v _ {1} \rangle = \langle u _ {1}, \mu u _ {1} \rangle = \mu \geq 0,}
+\]
+
+where the inequality follows since the optimal objective value $-\langle Av_{1}, u_{1} \rangle$ is clearly nonpositive. We set
+
+\[
+\fitformula{\sigma_ {1} := \delta = \mu \geq 0.}
+\]
+
+Note that the KKT conditions give $AA^{T}u_{1} = \sigma_{1}Av_{1} = \sigma_{1}^{2}u_{1}$, and similarly $A^{T}Av_{1} = \sigma_{1}^{2}v_{1}$, that is, $v_{1}$ and $u_{1}$ are the eigenvalues of the positive semidefinite matrices $AA^{T}$ and $A^{T}A$, respectively, corresponding to the same eigenvalue $\sigma_{1}^{2}$.
+
+% Source PDF p. 267
+
+Next, we consider sequentially the following problems:
+
+\[
+\fitformula{\begin{array}{r l} \min & - \langle A x, y \rangle \\ \mathrm{s.t.} & \| x \| ^ {2} - 1 = 0, \| y \| ^ {2} - 1 = 0, \\ & \langle v _ {i}, x \rangle = 0, \langle u _ {i}, y \rangle = 0, i = 1, \ldots , k - 1, \end{array}}\tag{$P_k$}
+\]
+
+for $k = 2, \ldots, p$, where $(v_i, u_i)$ in the last two sets of constraints is an optimal solution to problem $(P_i)$, $i < k$.
+
+Again the constraint set is compact, and there exists a global minimizer $(v_{k}, u_{k})$. The gradient vectors of the constraints,
+
+\[
+\fitformula{\binom{v _ {i}}{0}, \binom{0}{u _ {i}}, i = 1, \ldots , k,}
+\]
+
+are linearly independent, since $\{v_i\}_1^k$ and $\{u_i\}_1^k$ are both sets of orthonormal vectors. Thus, the KKT conditions hold. We write the Lagrangian function
+
+\[
+\fitformula{\begin{array}{c} L (x, y; \delta , \mu , \alpha , \beta) = - \langle A x, y \rangle + \frac {\delta}{2} (\| x \| ^ {2} - 1) + \frac {\mu}{2} (\| y \| ^ {2} - 1) \\ + \sum_ {1} ^ {k - 1} \alpha_ {i} \langle v _ {i}, x \rangle + \sum_ {1} ^ {k - 1} \beta_ {i} \langle u _ {i}, y \rangle . \end{array}}
+\]
+
+Setting the optimal solution $(x^{*}, y^{*}) = (v_{k}, u_{k})$, the KKT conditions give the equations
+
+\[
+\fitformula{A ^ {T} u _ {k} = \delta v _ {k} + \sum_ {1} ^ {k - 1} \alpha_ {i} v _ {i}, A v _ {k} = \mu u _ {k} + \sum_ {1} ^ {k - 1} \beta_ {i} u _ {i}, \| v _ {k} \| = 1, \| u _ {k} \| = 1.}
+\]
+
+We claim that the multiplier vectors $\alpha,\beta$ are zero. We prove this by induction on k. For k=1, there is nothing to prove. Suppose that the induction hypothesis is true for all integers less than k. We have for a fixed j<k,
+
+\[
+\fitformula{\alpha_ {j} = \langle A ^ {T} u _ {k}, v _ {j} \rangle = \langle A v _ {j}, u _ {k} \rangle = \sigma_ {j} \langle u _ {j}, u _ {k} \rangle = 0,}
+\]
+
+where the first equality follows from the first KKT condition above, the third equality follows from the induction hypothesis, and the last equality follows because of the constraints in problem $(P_{k})$. Thus $\alpha = 0$, and a similar proof shows that $\beta = 0$, proving the claim. Consequently, we have
+
+\[
+\fitformula{A v _ {i} = \sigma_ {i} u _ {i}, A ^ {T} u _ {i} = \sigma_ {i} v _ {i}, i = 1, \ldots , p.}
+\]
+
+These can be written more compactly in matrix notation. First, assume that $n \leq m$. Then $p = n$, and we have
+
+\[
+\fitformula{\begin{array}{c} A V = A [ v _ {1}, v _ {2}, \ldots , v _ {n} ] = [ \sigma_ {1} u _ {1}, \sigma_ {2} u _ {2}, \ldots , \sigma_ {n} u _ {n} ] \\ = [ u _ {1}, u _ {2}, \ldots , u _ {n} ] \operatorname{diag} (\sigma_ {1}, \sigma_ {2}, \ldots , \sigma_ {n}) = U _ {n} \Sigma_ {n}, \end{array}}
+\]
+
+% Source PDF p. 268
+
+where we have defined $V := [v_{1}, v_{2}, \ldots, v_{n}]_{n \times n}$, $U_{n} := [u_{1}, u_{2}, \ldots, u_{n}]_{m \times n}$, and $\Sigma_{n} := \text{diag}(\sigma_{1}, \sigma_{2}, \ldots, \sigma_{n})_{n \times n}$. Extend the orthonormal vectors $\{u_{i}\}_{1}^{n}$ to a full set of mutually orthogonal vectors $\{u_{i}\}_{1}^{m}$ in $R^{m}$, say by the Gram–Schmidt process, and define the matrices
+
+\[
+\fitformula{U := [ u _ {1}, u _ {2}, \ldots , u _ {n}, u _ {n + 1}, \ldots , u _ {m} ] := [ U _ {n} | U ^ {\prime} ]}
+\]
+
+and
+
+\[
+\fitformula{\Sigma := \left[ \begin{array}{c} \Sigma_ {n} \\ 0 \end{array} \right] _ {m \times n}.}
+\]
+
+We thus have the singular-value decomposition of A,
+
+\[
+\fitformula{A V = U _ {n} \Sigma_ {n} = [ U _ {n} | U ^ {\prime} ] \left[ \begin{array}{c} \Sigma_ {n} \\ 0 \end{array} \right] = U \Sigma ,}
+\]
+
+or
+
+\[
+\fitformula{A = U \Sigma V ^ {T},}\tag{10.2}
+\]
+
+where U and V are orthogonal matrices and $\Sigma$ is an $m \times n$ diagonal matrix. If n > m, we have the singular-value decomposition of $A^{T}$, say in the form $A^{T} = V\Sigma^{T}U^{T}$. Transposing both sides yields (10.2) once more. \ensuremath{\square}
+
+We note that the largest singular value $\sigma_{1}$ is the $\ell_{2}$-norm of A, that is,
+
+\[
+\fitformula{\| A \| := \max _ {\| x \| = 1} \| A x \| = \max _ {\| x \| = 1} \max _ {\| y \| = 1} \langle A x, y \rangle .}
+\]
+
+\noindent\textbf{Remark 10.7.} It may again appear remarkable that the multiplier vectors $\alpha, \beta$ vanish in the optimization problem $(P_k)$. This can be explained as follows: A feasible vector $x$ in $(P_k)$ is orthogonal to the vectors $\{v_i\}_1^{k-1}$. Thus, if $j < k$, then
+
+\[
+\fitformula{\langle A x, u _ {j} \rangle = \langle x, A ^ {T} u _ {j} \rangle = \langle x, \sigma_ {j} v _ {j} \rangle = 0,}
+\]
+
+which means that the linear map $x \mapsto Ax$ maps the linear subspace $L_{k-1} := \{v_1, \ldots, v_{k-1}\}^\perp \subseteq R^n$ into the subspace $M_{k-1} := \{u_1, \ldots, u_{k-1}\}^\perp \subseteq R^m$, that is, $A(L_{k-1}) \subseteq M_{k-1}$. Consequently, the problem $(P_k)$ can be rewritten as
+
+\[
+\fitformula{\begin{array}{r l} \min & - \frac {1}{2} \langle A x, y \rangle \\ \mathrm{s.t.} & \| x \| ^ {2} - 1 = 0, x \in L _ {k - 1}, \\ & \| y \| ^ {2} - 1 = 0, y \in M _ {k - 1}, \end{array}}
+\]
+
+thereby avoiding the need for the multiplier vectors $\alpha$ and $\beta$ altogether.
+\par
+

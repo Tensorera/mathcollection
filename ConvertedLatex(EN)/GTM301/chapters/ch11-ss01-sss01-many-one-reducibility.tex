@@ -1,0 +1,80 @@
+\subsubsection*{Many-One Reducibility}
+% Source PDF p. 188
+
+We would like to be able to compare the complexity of computably enumerable sets. We will eventually introduce several ways to do this. The first way is via computable reductions.
+\par
+% Source PDF p. 188
+
+\noindent\textbf{Definition 11.8} We say A is many-one reducible to B if there is a total computable $f : N \to N$ such that $x \in A \Leftrightarrow f(x) \in B$. We write $A \leq_{m} B$.
+
+If $A \leq_{m} B$, then we can reduce questions about A to questions about B by computing $f(n)$ and then asking of $f(n) \in B$. If $A \leq_{m} B$, then B is at least as complicated as $A.^{1}$
+\par
+% Source PDF p. 188
+
+\noindent\textbf{Lemma 11.9} Suppose $A \leq_{m} B$. If $B$ is computable, then so is $A$. Also if $B$ is computably enumerable, then so is $A$.
+
+\noindent\textit{Proof} If B is computable, this is clear. Suppose B is computably enumerable. Suppose g is partial computable and $B = \text{dom}(g)$. Suppose f is total computable and $n \in A$ iff $f(n) \in B$. Then $A = \{ n : g(f(n)) \downarrow \}$, a computably enumerable set. $□$
+
+We next show that the halting problem is the most complicated computably enumerable set.
+\par
+% Source PDF p. 188
+
+\noindent\textbf{Lemma 11.10} If $A$ is computably enumerable, then $A \leq_{m} H$.
+
+\noindent\textit{Proof} Suppose A is the domain of $\phi_{e}$. Let $f(n)=(e,n)$. Then
+
+\[
+\begin{array}{r l} & n \in A \Leftrightarrow \phi_ {e} (n) \downarrow \\ & \quad \Leftrightarrow \Psi (e, n) \downarrow \\ & \quad \Leftrightarrow f (e, n) \in H. \end{array}
+\]
+\par
+% Source PDF p. 188
+
+\noindent\textbf{Lemma 11.11} If $A$ is computably enumerable $A \leq_{m} K$.
+
+\noindent\textit{Proof} It suffices to show $H \leq_{m} K$. There is a total computable function $g$ such that for all $e, x, y$, $\phi_{g(e,x)}(y) = \phi_e(x)$. Intuitively $g$ is a function which on input $e$ and $x$ outputs a program $P$, such that on any input $y$, $P$ runs $P_e$ on input $x$.
+
+More formally let $G(e,x,y) = \Psi(e,x)$. Apply the Parameterization Lemma to obtain a total computable $g(e,x)$ such that $\phi_{g(e,x)}(y) = G(e,x,y) = \phi_e(x)$. Then $(e,x) \in H$ if and only if for all $y$, $\phi_{g(e,x)}(y) \downarrow$ if and only if $\phi_{g(e,x)}(g(e,x)) \downarrow$.
+
+Thus $(e,x)\in H$ if and only if $g(e,x)\in K$, so $H\leq_{m}K$.
+
+\footnotetext[1]{Many-one reductions with polynomial time computable f play an important role in computational complexity theory (see, for example, [74]).}
+
+% Source PDF p. 189
+
+Thus $A$ is computably enumerable if and only if $A \leq_{m} H$ if and only if $A \leq_{m} K$.
+
+Recall that $Tot = \{e : \phi_{e} \text{ is total}\}$. We will show in the last chapter that Tot is not computable. We will next show that it is more complicated than any computably enumerable set.
+\par
+% Source PDF p. 189
+
+\noindent\textbf{Lemma 11.12}
+
+(i) $K \leq_{m} Tot$.
+
+(ii) $\neg K\leq_{m}Tot.$
+
+(iii) Neither Tot nor $\neg$ Tot is computably enumerable.
+
+\noindent\textit{Proof}
+
+(i) Define a total computable function $f(x)$ such that for all $e, \phi_{f(e)}(y) = \phi_e(e)$. The existence of such an $f$ follows from the Parameterization Lemma. Then $e \in K \Leftrightarrow f(e) \in Tot$.
+
+(ii) Define a total computable function $f(x)$ such that
+
+\[
+\phi_ {f (e)} (s) = \left\{ \begin{array}{l l} 1 & \phi_ {e} (e) \text {   has   not   halted   by   stage   } s \\ \uparrow & \text { otherwise. } \end{array} \right.
+\]
+
+Let
+
+\[
+G (e, s) = \left\{ \begin{array}{l l} 1 & \neg T (e, e, s) \\ \uparrow & \text {otherwise}, \end{array} \right.
+\]
+
+and apply the Parametrization Lemma 10.4 to obtain a total computable $g$ such that $\phi_{g(e)}(s) = G(e,s)$. Then $e \notin K$ if and only if there is an $s$ such that $T(e,e,s)$ if and only if there is an $s$ such that $\phi_{g(e)}(s) \uparrow$. Thus $e \in \neg K \Leftrightarrow g(e) \in K$.
+
+(iii) If $Tot$ were computably enumerable, then since $\neg K \leq_{m} Tot$, $\neg K$ would be computably enumerable and $K$ would be computable.
+
+Note that if $x \in A \Leftrightarrow f(x) \in B$, then $x \notin A \Leftrightarrow f(x) \notin B$. So $A \leq_{m} B \Leftrightarrow \neg A \leq_{m} \neg B$. Thus since $K \leq_{m} Tot$, $\neg K \leq_{m} \neg Tot$. If $\neg Tot$ were computably enumerable, then $\neg K$ would be computably enumerable, a contradiction. $\square$
+\par
+

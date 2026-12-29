@@ -1,0 +1,225 @@
+\subsection*{1.6.1 Decrease Principle and Error Bounds}
+
+The following question arises frequently: given a function $f : X \to \overline{R}_{+} := [0, \infty]$ on a metric space $(X, d)$, if the value of f at $x \in X$ is small, is x close to the zero set $S := f^{-1}(0)$ of f? Such a question is of importance for algorithms, but its application is much larger.
+
+The above question can be given a precise quantitative form. The following elementary lemma answers such a need in describing a desirable behavior of f that secures a positive answer to the question. In its statement, we say that $\gamma: R_{+} \to R_{+}$ is a gauge or a growth function if $\gamma$ is nondecreasing and $\gamma(t) > 0$ for t > 0, and we recall that $\mu: R_{+} \to \overline{R}_{+}$ is a modulus if $\mu$ is nondecreasing and $\mu(t) \to 0$ as $t \to 0$. The proof is left as an exercise.
+\par
+% Source PDF p. 97
+
+\textbf{Lemma 1.109.} [808] The following assertions about $f$ are equivalent:
+
+(a) $f$ is well set: for every sequence $(x_{n})$ of $X$, $(f(x_{n})) \to 0 \Longrightarrow (d_{S}(x_{n})) \to 0$;
+
+(b) There exists a modulus $\mu$ such that $d_S(\cdot) \leq \mu(f(\cdot))$;
+
+(c) There exists a gauge $\gamma$ such that $\gamma(d_S(\cdot)) \leq f(\cdot)$.
+
+These quantitative notions can be useful for the study of the speed of convergence of algorithms. However, we will restrict our attention to the case that the function f is well conditioned or linearly conditioned in the sense there exists a constant c > 0 such that $\gamma(r) := cr$ for r > 0 small enough. Then the conditioning rate $\gamma_{f}(\overline{x})$ of f at $\overline{x} \in S$ is the supremum of the constants c such that $cd_{S}(\cdot) \leq f(\cdot)$ near $\overline{x}$:
+
+\[
+\FitFormula{\gamma_ {f} (\overline {{x}}) := \operatorname*{liminf} _ {x \to \overline {{x}}, x \in X \setminus S} \frac {f (x)}{d (x , S)}.}
+\]
+
+The terminology is justified by the following example, showing a relationship with the notion of conditioning of a matrix, the ratio between its smallest eigenvalue and its largest one.
+
+Example. Let A be a positive definite symmetric operator on a Euclidean space X such that $\|A\|=1$. Let q be the quadratic form associated with A by $q(x):=(1/2)(Ax\mid x)$, where $(\cdot\mid\cdot)$ is the scalar product of X, and let $f:=\sqrt{q}$. Then $\gamma_{f}(r)=\sqrt{\alpha/2}r$, where $\alpha$ is the least eigenvalue of A, whereas q is nonlinearly conditioned: the greatest gauge $\gamma$ satisfying $\gamma(d_{S}(\cdot))\leq q(\cdot)$ is $\gamma_{q}(r)=(1/2)\alpha r^{2}$. Since the greatest eigenvalue of A is 1, the conditioning of A is $\alpha$.
+
+The Ekeland variational principle can be used to obtain a useful estimate about the distance to the set of solutions of an equation or to the set of minimizers of a function. The proof of this estimate is similar to the proof of Corollary 1.91, but it has a more local character.
+\par
+% Source PDF p. 97
+
+\textbf{Proposition 1.110} (Error bound property). Let $f: X \to \overline{\mathbb{R}}_+$ be a nonnegative lower semicontinuous function on a complete metric space $(X, d)$ and let $S := f^{-1}(\{0\})$. Let $x \in \operatorname{dom} f$, $c > 0$, and $\rho > f(x)/c$ be such that for every $\gamma \in (0, c)$, $u \in B(x, \rho) \setminus S$ there exists $v \in X \setminus \{u\}$ satisfying $f(v) + \gamma d(u, v) \leq f(u)$. Then $S$ is nonempty and
+
+% Source PDF p. 98
+
+\[
+\FitFormula{d (x, S) \leq c ^ {- 1} f (x).}
+\]
+
+\emph{Proof.} In Theorem 1.88 take $\bar{x} := x, \gamma \in (0, c)$ with $f(x)/\gamma < \rho$. Let $u \in X$ be given by the conclusion of Theorem 1.88, i.e., such that
+
+\[
+\FitFormula{f (u) + \gamma d (u, x) \leq f (x), \quad f (u) <   f \left(x ^ {\prime}\right) + \gamma d \left(u, x ^ {\prime}\right) \quad \text { for   all } x ^ {\prime} \in X \backslash \{u \}.}
+\]
+
+Then one has $d(u,x) \leq \gamma^{-1}f(x) < \rho$. The second inequality and our assumption ensure that we cannot have $u \in B(x,\rho) \setminus S$. Thus $u \in S$ and $d(x,S) \leq d(x,u) \leq \gamma^{-1}f(x)$. Since $\gamma$ is arbitrarily close to c, we get the announced estimate. \hfill\(\square\)
+
+The lower semicontinuity condition in such a result can be relaxed. Here we say that a function $f: X \to \overline{\mathbb{R}}_+$ is such that $f^{-1}$ is closed at 0 if for every convergent sequence $(x_n)$ such that $(f(x_n)) \to 0$, one has $\lim_n x_n \in S := f^{-1}(\{0\})$. This concept coincides with the notion of closed multimap for $F := f^{-1}$. Given $s \in (0,1)$, let us say that a function $f$ is $s$ -steep at $x \in \text{dom } f$ if for all $w \in X \setminus S$ satisfying $d(w,x) + f(w) < f(x)/s$, one has $\inf\{f(v): v \in B[w,f(w)]\} < (1-s)f(w)$.
+\par
+% Source PDF p. 98
+
+\textbf{Proposition 1.111} (Steepness principle [225]). Let $(X,d)$ be a complete metric space and let $f:X\to \overline{\mathbb{R}}_{+}$, $S:= f^{-1}(\{0\})$. Suppose that $f^{-1}$ is closed at 0 and that for some $s\in (0,1)$ the function $f$ is s-steep at $x\in \mathrm{dom}f$. Then $S$ is nonempty and $d(x,S)\leq f(x) / s$. In fact, there is some $u\in S$ such that $d(u,x)\leq f(x) / s$.
+
+\emph{Proof.} We may assume that $f(x) > 0$ and $B(x, f(x) / s) \cap S = \varnothing$ since otherwise the inequality is trivial. Let us show that $B[x, f(x) / s] \cap S \neq \varnothing$. Starting with $u_0 := x$, we construct inductively a sequence $(u_n)$ of $X \setminus S$ satisfying $d(u_{n+1}, u_n) \leq f(u_n)$, $f(u_{n+1}) \leq t f(u_n)$ for $t := 1 - s$. Such a construction is possible since $d(u_0, x) + f(u_0) < f(x) / s$, so that there exists some $u_1 \in B[u_0, f(u_0)]$ satisfying $f(u_1) < t f(x)$, and assuming that $u_0, \ldots, u_n$ have been obtained, we have
+
+\[
+\FitFormula{d \left(u _ {n}, x\right) + f \left(u _ {n}\right) \leq \sum_ {k = 0} ^ {n - 1} d \left(u _ {k + 1}, u _ {k}\right) + f \left(u _ {n}\right) \leq \sum_ {k = 0} ^ {n} f \left(u _ {k}\right) \leq \sum_ {k = 0} ^ {n} t ^ {k} f (x) <   \frac {1}{s} f (x),}
+\]
+
+hence $u_n \in B(x, f(x)/s) \subset X \setminus S$, so that we can pick $u_{n+1} \in B[u_n, f(u_n)]$ satisfying $f(u_{n+1}) \leq tf(u_n)$. Since $d(u_{n+1}, u_n) \leq f(u_n) \leq t^n f(x)$, the sequence $(u_n)$ is a Cauchy sequence, hence has a limit $u$ in the closed ball $B[x, f(x)/s]$. Our closure condition ensures that $f(u) = 0$. Thus $u \in B[x, f(x)/s] \cap S$.
+
+The following concept will be convenient for using the preceding result in a systematic way and for giving it an infinitesimal character. The terminology we adopt reflects its role.
+\par
+% Source PDF p. 99
+
+\textbf{Definition 1.112.} Given a metric space $(X,d)$ and $f:X\to \mathbb{R}_{\infty}$, a function $\delta_f:X\to \overline{\mathbb{R}}_+$ is said to be a decrease index for $f$ if for every $x\in X$, $r,c > 0$, we have
+
+\[
+\FitFormula{\inf _ {u \in B (x, r)} \delta_ {f} (u) \geq c \Rightarrow \inf _ {u \in B (x, r)} f (u) \leq f (x) - c r,}\tag{1.26}
+\]
+
+or equivalently,
+
+\[
+\FitFormula{f (x) <   \inf _ {u \in B (x, r)} f (u) + c r \Rightarrow \exists u \in B (x, r): \delta_ {f} (u) <   c.}\tag{1.27}
+\]
+
+The following result is an easy but useful consequence of the definition of a decrease index. Observe that the assumption is weaker than the one in implication (1.26), since it bears on $B(\overline{x}, \rho) \setminus S$ and that the conclusion is somewhat stronger, since it yields a minimizer. Here $B(\overline{x}, \rho) = X$ if $\rho = +\infty$.
+\par
+% Source PDF p. 99
+
+\textbf{Theorem 1.113} (Decrease principle). Let $X$ be a complete metric space, let $f: X \to \overline{\mathbb{R}}_+$ be a function such that $f^{-1}$ is closed at 0, and let $S := f^{-1}(\{0\})$. Let $\delta_f: X \to \overline{\mathbb{R}}_+$ be a decrease index for $f$. Suppose there are $x \in \operatorname{dom} f$, $c > 0$, and $\rho \in (c^{-1}f(x), +\infty]$ such that $\delta_f(u) \geq c$ for all $u \in B(x, \rho) \setminus S$. Then $S$ is nonempty and
+
+\[
+\FitFormula{d (x, S) \leq c ^ {- 1} f (x).}\tag{1.28}
+\]
+
+In particular, if for some positive number c one has $\delta_{f}(u) \geq c$ for all $u \in X \setminus S$, and if dom f is nonempty, then S is nonempty and for all $x \in X$ inequality (1.28) holds.
+
+\emph{Proof.} If for all $s \in (0, c)$ one has $B(x, f(x) / s) \cap S \neq \emptyset$, then the result holds. Thus, we consider the case that there exists some $\overline{s} \in (0, c)$ such that $B(x, f(x) / \overline{s}) \cap S = \emptyset$, and using the fact that $f(x) / c < \rho$, we take $s \in [\overline{s}, c)$ satisfying $f(x) / s < \rho$. Let us prove that $f$ is $s$ -steep at $x$. Given $w \in X \setminus S$ satisfying $d(w, x) + f(w) < f(x) / s$, for all $u \in B(w, f(w))$ we have
+
+\[
+\FitFormula{d (u, x) \leq d (u, w) + d (w, x) <   f (w) + d (w, x) <   f (x) / s <   \min (f (x) / \overline {{s}}, \rho),}
+\]
+
+hence $u \in B(x, \rho) \setminus S$ and $\delta_{f}(u) \geq c$, so that by definition of a decrease index, taking $r := f(w)$, we get $\inf f(B(w, f(w))) \leq f(w) - cf(w) < (1 - s)f(w)$ and f is s-steep at x. By Proposition 1.111, $d(x, S) \leq f(x)/s$, and the case $B(x, f(x)/\overline{s}) \cap S = \varnothing$ for some $\overline{s} \in (0, c)$ is excluded.
+
+The preceding theorem is an existence result for the zero set of f. A variant assumes existence but yields a useful localization property.
+\par
+% Source PDF p. 99
+
+\textbf{Theorem 1.114} (Local decrease principle). Let X be a complete metric space, let $f: X \to \overline{R}_{+}$ be such that $f^{-1}$ is closed at 0 on X, and let $\bar{x} \in S := f^{-1}(\{0\})$, c > 0, and $\rho \in (0, +\infty]$. Let $\delta_{f}: X \to \overline{R}_{+}$ be a decrease index for f such that $\delta_{f}(u) \geq c$ for all $u \in B(\bar{x}, 2\rho) \setminus S$. Then for all $x \in B(\bar{x}, \rho)$, relation (1.28) holds.
+
+% Source PDF p. 100
+
+\emph{Proof.} Given $x \in B(\overline{x}, \rho)$ satisfying $f(x) \geq c\rho$, we obviously have $d(x, S) \leq c^{-1}f(x)$, since $d(x, S) \leq d(x, \overline{x}) < \rho$. Now, for $x \in B(\overline{x}, \rho)$ satisfying $f(x) < c\rho$, for $u \in B(x, \rho) \setminus S$ we have $u \in B(\overline{x}, 2\rho) \setminus S$, hence $\delta_{f}(u) \geq c$, and Theorem 1.113 yields $d(x, S) \leq c^{-1}f(x)$.
+
+The following examples borrow concepts that will be explained later on; thus, they should be skipped in a first reading. We display them here just to show that the notion of decrease index is versatile.
+
+Example. If X is a Banach space and if $f: X \to R$ is Gâteaux differentiable, setting $\delta_{f}(x) := \|Df(x)\|$ gives a decrease index in view of Corollary 1.92.
+
+Example. If X is a Banach space and if $f: X \to R_{\infty}$ is convex lower semicontinuous, setting $\delta_{f}(x) := d(0, \partial f(x))$ with the convention inf $\varnothing = +\infty$, $\partial f$ being the Moreau–Rockafellar subdifferential of f studied in Chap. 3, gives a decrease index in view of Corollary 1.93.
+
+Example. If $X$ is an open convex subset of a normed space and if $f: X \to \mathbb{R}$ is concave (and extended by $-\infty$ outside $X$), setting $\delta_f(x) := \sup \{ \| x^* \| : x^* \in \partial(-f)(x) \}$ yields a decrease index on $X$. In fact, given $x \in X$, $r, c > 0$ such that $f(x) < \inf f(B(x,r)) + cr$, taking $c' < c$ satisfying $f(x) < \inf f(B(x,r)) + c'r$, for all $x^* \in \partial(-f)(x)$ one has
+
+\[
+\FitFormula{c ^ {\prime} r > \sup _ {w \in B (x, r)} (- f) (w) - (- f) (x) \geq \sup _ {w \in B (x, r)} \left\langle x ^ {*}, w - x \right\rangle = r \| x ^ {*} \|,}
+\]
+
+hence $\|x^{*}\|\leq c'$ and $\delta_{f}(x)\leq c'<c.$
+
+We will see later that subdifferentials yield decrease indexes. In the general framework of complete metric spaces, the concept of slope introduced by De Giorgi et al. [263, 265] is the main example of decrease index. We now present it.
+\par
+% Source PDF p. 100
+
+\textbf{Definition 1.115.} For a function $f: X \to \mathbb{R}_{\infty}$ finite at $x \in X$, the slope (or strong slope or calmness rate) of $f$ at $x$ is the function $|\nabla|(f): X \to \mathbb{R}_{\infty}$ given by
+
+\[
+\FitFormula{| \nabla | (f) (x) := \operatorname*{limsup} _ {v \to x,   v \neq x} \frac {(f (x) - f (v)) ^ {+}}{d (x , v)} := \inf _ {\varepsilon > 0} \sup _ {v \in B (x, \varepsilon) \setminus \{x \}} \frac {(f (x) - f (v)) ^ {+}}{d (x , v)},}
+\]
+
+where the positive part $r^{+}$ of an extended real number r is $\max(r,0)$.
+
+The terminology “calmness rate” is justified by the following observation. If f is calm at $x \in X$ in the sense that $f(x) < +\infty$ and for some r, c > 0 one has
+
+\[
+\FitFormula{\forall v \in B (x, r), \quad f (v) \geq f (x) - c d (v, x),}
+\]
+
+then one has $|\nabla|(f)(x) \leq c$. In fact, $|\nabla|(f)(x)$ is the infimum of the constants c > 0 such that the preceding inequality holds for some r > 0. We observe that the terms “calmness rate” or “downward slope” is more justified than the classical term “slope,” since the behavior of f on the superlevel set $\{u\in X:f(u)>f(x)\}$ is not involved in the definition. Moreover, with the convention 0/0=0, one has
+
+% Source PDF p. 101
+
+\[
+\FitFormula{| \nabla | (f) (x) = \max \left(\inf _ {\varepsilon > 0} \sup _ {v \in B (x, \varepsilon) \setminus \{x \}} \frac {f (x) - f (v)}{d (x , v)}, 0\right) = \operatorname*{limsup} _ {v \to x} \frac {f (x) - f (v)}{d (x , v)}.}
+\]
+
+We also note that $|\nabla|(f)(x)=0$ when x is a local minimizer of f, but the converse does not hold, as the example of $f:\mathbb{R}\to\mathbb{R}$ given by $f(t)=-t^{2}$ shows for x=0.
+
+The notation we use (that is a slight variant of the original notation) evokes the following example and takes into account the fact that in general one cannot speak of the gradient of f or of the derivative of f. Here we use notions from Chap. 2.
+
+\begin{exercise}
+Example–Exercise. If f and g are finite at x and tangent at x in the sense that $g(v) = f(v) + o(d(v, x))$, then $|\nabla|(g)(x) = |\nabla|(f)(x)$. Deduce from this property that if X is a normed space and if f is Fréchet differentiable at $x \in X$ then $|\nabla|(f)(x) = \|Df(x)\|$.
+\end{exercise}
+
+Remark. Let $\delta_f$ be a decrease index for $f$ and let $\delta_f': X \to \overline{\mathbb{R}}_+$ be such that $\delta_f' \leq \delta_f$. Then $\delta_f'$ is a decrease index for $f$.
+
+This simple observation shows the versatility of the notion of decrease index.
+
+\begin{exercise}
+Remark–Exercise. A function $\delta_{f}$ on X is a decrease index for f if and only if its lower semicontinuous hull $\overline{\delta_{f}}$ given by $\overline{\delta_{f}}(x):=\operatorname*{liminf}_{v\to x}\delta_{f}(v)$ is a decrease index for f. [Hint: Use the fact that the infimum of the lower semicontinuous hull $\overline{\varphi}$ of a function $\varphi$ on an open subset B of X coincides with the infimum of $\varphi$ on B.]
+\end{exercise}
+
+Taking into account the preceding two remarks, the next result states in essence that the slope is somewhat the best decrease index: it is almost the largest one.
+\par
+% Source PDF p. 101
+
+\textbf{Proposition 1.116.} For every bounded-below lower semicontinuous function f on a complete metric space X, the slope of f is a decrease index. Moreover, for every decrease index $\delta_{f}$ for f, the lower semicontinuous hull $\overline{\delta_{f}}$ of $\delta_{f}$ satisfies $\overline{\delta_{f}} \leq |\nabla|(f)$.
+
+This result is a consequence of a lemma that brings some additional information.
+\par
+% Source PDF p. 101
+
+\textbf{Lemma 1.117.} Let X be a complete metric space and let f be a lower semicontinuous function on the open ball $B := B(x, r)$. Suppose $\inf f(B) > -\infty$ and let $\beta := f(x) - \inf f(B)$. Then for all $t \in (0, 1)$ there exists $u \in B[x, rt]$ such that $|\nabla|(f)(u) \leq \beta / rt$, $f(u) \leq f(x)$.
+
+\emph{Proof.} We may suppose $\beta < +\infty$. We apply Theorem 1.88 to the restriction of $f$ to the closed ball $B[x, rs]$, where $s \in (t, 1)$. Then there exists $u \in B[x, rt]$ satisfying $f(u) \leq f(x)$ that is a minimizer of $f(\cdot) + (\beta / rt)d(\cdot, u)$ on $B[x, rs]$, hence on $B[u, \sigma]$ for $\sigma := r(s - t)$, so that
+
+\[
+\FitFormula{| \nabla | (f) (u) = \inf _ {\rho > 0} \sup _ {w \in B (u, \rho) \backslash \{u \}} \frac {(f (u) - f (w)) ^ {+}}{d (u , w)} \leq \sup _ {w \in B (u, \sigma) \backslash \{u \}} \frac {(f (u) - f (w)) ^ {+}}{d (u , w)} \leq \frac {\beta}{r t}.}
+\]
+
+% Source PDF p. 102
+
+Proof of Proposition 1.116. Given $x \in X$, $r, c > 0$ such that $cr > \beta := f(x) - \inf f(B(x, r))$, one picks $t \in (0, 1)$ such that $crt > \beta$. Then the lemma yields some $u \in B[x, rt] \subset B(x, r)$ such that $|\nabla|(f)(u) \leq \beta / rt < c$, so that (1.27) is satisfied and $|\nabla|(f)$ is a decrease index.
+
+Now let us prove that for every decrease index $\delta_f$ of $f$ and $x \in X$ one has $\overline{\delta_f}(x) \leq |\nabla|(f)(x)$. Let $c > |\nabla|(f)(x)$. Then for every $b \in (|\nabla|(f)(x), c)$, there exists some $s > 0$ such that
+
+\[
+\FitFormula{\sup _ {u \in B (x, s) \backslash \{x \}} \frac {(f (x) - f (u)) ^ {+}}{d (u , x)} <   b;}
+\]
+
+hence for all $r \in (0, s)$ and all $u \in B(x, r)$, one has $f(x) \leq f(u) + bd(u, x) \leq f(u) + br$ and $f(x) \leq \inf f(B(x, r)) + br < \inf f(\overline{B}(x, r)) + cr$. Thus, by (1.27) there exists some $u \in B(x, r)$ such that $\delta_f(u) < c$. Thus $\overline{\delta_f}(x) = \sup_{r \in (0, s)} \inf_{u \in B(x, r)} \delta_f(u) \leq c$. Since $c$ is arbitrarily close to $|\nabla| (f)(x)$, we get $\overline{\delta_f}(x) \leq |\nabla| (f)(x)$.
+
+It will be useful to dispose of a parameterized version of the decrease principle. The novelty here lies in the (inward) continuous dependence of the solution set on the parameter w.
+\par
+% Source PDF p. 102
+
+\textbf{Theorem 1.118} (Parameterized decrease principle). Let $W$ be a topological space and let $X$ be a complete metric space. Let $f: W \times X \to \overline{\mathbb{R}}_+$ and let $(\overline{w}, \overline{x}) \in S := \{(w, x) \in W \times X : f(w, x) = 0\}$. For each $w \in W$ let $\delta_w: X \to \overline{\mathbb{R}}_+$ be a decrease index for $f_w := f(w, \cdot)$ and let $S(w) := f_w^{-1}(\{0\})$. Suppose there exist $c, r > 0$ and a neighborhood $U$ of $\overline{w}$ such that
+
+(a) $\delta_{w}(x) \geq c \text{ for all } (w, x) \in (U \times B(\bar{x}, r)) \setminus S;$
+
+(b) The multimap $w \rightrightarrows \operatorname{epi} f_w$ is inward continuous at $(\overline{w}, (\overline{x}, 0))$;
+
+(c) For all $w \in U$ the function $f_w$ is such that $f_w^{-1}$ is closed at 0.
+
+Then the multimap $S(\cdot)$ is inward continuous at $(\overline{w},\overline{x})$. Moreover, for all $s\in (0,r / 2)$ there exists a neighborhood $V$ of $\overline{w}$ such that for all $w\in V$ the set $S(w)$ is nonempty and
+
+\[
+\FitFormula{\forall x \in B (\overline {{x}}, s), \quad d (x, S (w)) \leq c ^ {- 1} f (w, x).}\tag{1.29}
+\]
+
+Assumption (b) can be phrased in terms of upper epi-limits. It is rather mild: it is satisfied whenever $f(\cdot, \overline{x})$ is outward continuous at $\overline{w}$.
+
+\emph{Proof.} Let $U, c, r$ be as in the assumptions. Assumption (b) means that $q_w := 2(c + 1)d((\overline{x}, 0), \mathrm{epi}f_w)$ has limit 0 as $w \to 0$. Assumption (c) implies that $\overline{x} \in S(w)$ for all $w \in U \cap W_0$ with $W_0 := \{w \in W : q_w = 0\}$. Thus, to prove that $S(\cdot)$ is inward continuous at $(\overline{w}, \overline{x})$, it suffices to find some neighborhood $V \subset U$ of $\overline{w}$ such that $d(\overline{x}, S(w)) \leq 2q_w$ for all $w \in V \cap W_+$, where $W_+ := W \setminus W_0$. Given $s \in (0, r/2)$, there is a neighborhood $V$ of $\overline{w}$ such that $q_w < \min(s, r/2 - s)$ for all $w \in V$. Since $q_w > 0$ for $w \in W_+$, one can pick $x_w \in B(\overline{x}, s)$ and $r_w \in (0, q_w)$ such that $d(\overline{x}, x_w) < r_w$, $f(w, x_w) < cr_w$. For every $w \in V \cap W_+$ one has $B(x_w, s) \subset B(\overline{x}, r)$, so that assumption (a) ensures that one has $\delta_w(u) \geq c$ for all $u \in B(x_w, r_w) \setminus S(w)$. It follows from
+\par
+% Source PDF p. 103
+
+\textbf{Theorem 1.113}, in which we replace $f$ by $f_{w}$ and set $x := x_{w}$, $\rho = s$, that $S(w)$ is nonempty and
+
+\[
+\FitFormula{d (x _ {w}, S (w)) \leq c ^ {- 1} f (w, x _ {w}) <   r _ {w}.}
+\]
+
+That proves that $d(\overline{x}, S(w)) < 2r_w \leq 2q_w$ and that $S(\cdot)$ is inward continuous at $(\overline{w}, \overline{x})$. Now let us prove (1.29). Assume, in view of a contradiction, that there exist $w \in V$, $x \in B(\overline{x}, s)$ such that $f(w, x) < cd(x, S(w))$. Setting $t := d(x, S(w)) > 0$, we have $t \leq d(x, \overline{x}) + d(\overline{x}, S(w)) < s + 2r_w$, hence $d(x, \overline{x}) + t < 2s + 2r_w \leq r$; thus $B(x, t) \subset B(\overline{x}, r)$ and $\delta_w(u) \geq c$ for all $u \in B(x, t) \setminus S(w)$. Since $f_w(x) < ct$, applying again Theorem 1.113, we get $d(x, S(w)) \leq c^{-1}f_w(x) < t$, a contradiction.
+\par
+

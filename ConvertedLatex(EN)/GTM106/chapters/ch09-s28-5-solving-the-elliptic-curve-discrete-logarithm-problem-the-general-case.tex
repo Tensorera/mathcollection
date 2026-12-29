@@ -1,0 +1,136 @@
+\section*{XI.5 Solving the Elliptic Curve Discrete Logarithm Problem: The General Case}\addcontentsline{toc}{section}{XI.5 Solving the Elliptic Curve Discrete Logarithm Problem: The General Case}
+% Source PDF p. 396
+
+Recall that the discrete logarithm problem (DLP) for elements x and y in a group G asks for an integer m such that $x^{m} = y$. In this section we discuss the best known algorithms for solving the DLP in arbitrary groups. The following rough criteria will be used to describe the complexity of an algorithm.
+
+\noindent\textbf{Definition.} We will say that a discrete logarithm algorithm takes T steps and requires S storage if, on average, the algorithm needs to compute T group operations and needs to store the values of S group elements. (We will ignore the time it takes to sort or compare lists of elements, since the time for such operations is generally logarithmically small compared to the number of group operations.)
+\par
+% Source PDF p. 396
+
+\noindent\textbf{Example 5.1.} Let $x \in G$ be an element of order n. The naive algorithm for solving the DLP is to compute $x, x^{2}, x^{3}, \ldots$ until y is found. This method takes $O(n)$ steps and requires $O(1)$ storage.
+
+We now describe a general algorithm that “square-roots” the number of steps required to solve the DLP compared to the naive algorithm, albeit at the cost of using a significant amount of storage. Algorithms of this type are called collision algorithms, because they depend on the fact that it is easier to find collisions (elements that are common to two subsets) than it is to find specific elements in a set. This phenomenon is also known as the birthday paradox; see Exercise 11.5.
+\par
+% Source PDF p. 397
+
+\noindent\textbf{Proposition 5.2.} (Shanks's Babystep-Giantstep Algorithm) Let $G$ be a group, let $x, y \in G$, and let $n$ be the order of $x$. Then the following algorithm solves the DLP in $O(\sqrt{n})$ steps with $O(\sqrt{n})$ storage:
+
+(1) Let $N = \lceil \sqrt{n} \rceil$ be the "ceiling" of $n$, i.e., $N$ is the smallest integer that is greater than or equal to $\sqrt{n}$.
+
+(2) Make a list of the elements (these are the babysteps)
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle x, x ^ {2}, x ^ {3}, \ldots , x ^ {N}.$}
+\]
+
+(3) Let $z = (x^{N})^{-1}$ and make a list of the elements (these are the giantsteps)
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle y z, y z ^ {2}, y z ^ {3}, \ldots , y z ^ {N}.$}
+\]
+
+(4) Look for a match between the lists in steps (2) and (3). If there is a match, say $x^{i} = yz^{j}$, then $y = x^{i + jN}$; otherwise $y$ is not a power of $x$.
+
+PROOF. Suppose that $y$ is equal to a power of $x$, say $y = x^{m}$ with $0 \leq m < n$. We write $m = jN + i$ with $0 \leq i < N$, so
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle 0 \leq j = (m - i) / N \leq N, \quad \text { since } m \leq n \text { and } N \geq \sqrt {n}.$}
+\]
+
+It follows that $x^{i}$ is in the first list and $yz^{j}=yx^{-jN}$ is in the second list, so there is a match $x^{i}=yz^{j}$. Hence $y=x^{i}z^{-j}=x^{i}(x^{-N})^{-j}=x^{i+jN}$.
+
+We note that there are many ways to check for matches in step (4). For example, we can sort the elements $x, x^2, \ldots, x^N$ in step (2) in $O(N \log N)$ steps, and then it takes $O(\log N)$ steps to check whether any particular element $yz^i$ from step (3) is in the list. So Shanks's algorithm really takes $O\left(\sqrt{n} (\log n)^2\right)$ steps (or a bit less, using fancier sorting algorithms), but as noted earlier, we will ignore the log factors.
+
+The babystep–giantstep algorithm (XI.5) requires a considerable amount of storage. An alternative collision algorithm, due to Pollard, takes approximately the same number of steps and reduces the storage to essentially nothing. Pollard's algorithm and its variants, which are the most practical methods currently known for solving the ECDLP, rely on the following collision theorem that describes the likelihood of finding terms satisfying $x_{2i} = x_i$ in an iterative sequence $x_0, x_1, x_2, \ldots$.
+\par
+% Source PDF p. 397
+
+\noindent\textbf{Theorem 5.3.} Let S be a finite set containing N elements, and let $f: S \to S$ be a function. Starting with an initial value $x_{0} \in S$, define a sequence of points $x_{0}, x_{1}, x_{2}, \ldots$ by
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle x _ {i} = f (x _ {i - 1}) = \underbrace {f \circ f \circ \cdots \circ f} _ {i \text {   iterations   of   } f} (x _ {0}).$}
+\]
+
+Let T be the tail length and let L be the loop length of the orbit
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle x _ {0}, x _ {1}, x _ {2}, x _ {3}, \ldots$}
+\]
+
+of $x$, as illustrated in Figure 11.5. Formally,
+
+$T =$ largest integer such that $x_{T - 1}$ appears only once in the sequence $(x_{i})_{i\geq 0}$,
+
+$L =$ smallest integer such that $x_{T + L} = x_T$.
+
+% Source PDF p. 398
+
+\begin{center}\includegraphics[width=.68\linewidth,height=.47\textheight,keepaspectratio]{images/65967b191a0400abf02cd9c4d9d6c84275159b4ebe3c9fd830f66a09c139a70a.jpg}\end{center}
+
+\noindent\textbf{Figure 11.5:} The orbit of $x_0$ in Pollard's $\rho$ algorithm.
+
+(a) There exists an index $1 \leq i < T + L$ such that $x_{2i} = x_i$.
+
+(b) If $f : S \to S$ and its iterates are “sufficiently random” at mixing the elements of S, then the expected value of $T + L$ is $\sqrt{\pi N/2}$.
+
+\noindent\textbf{Remark 5.3.1.} The shape of the path in Figure 11.5 explains why (XI.5.3) is called the “ $\rho$ algorithm.”
+
+PROOF. (a) It is clear from Figure 11.5 that for j > i we have
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle x _ {j} = x _ {i} \quad \text {   if   and   only   if   } \quad i \geq T \quad \text {   and   } \quad j \equiv i (\mathrm{mod} L).$}
+\]
+
+Hence $x_{2i} = x_i$ if and only if $i \geq T$ and $L \mid i$. The first such $i$ lies between $T$ and $T + L - 1$.
+
+(b) We sketch the proof, which is an exercise in discrete probability theory, and leave the reader to fill in error-estimate details.
+
+If $k$ points $x_0, \ldots, x_{k-1}$ are chosen randomly from $S$, then the probability that they are distinct is
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \begin{array}{l} \text {Prob} \binom{x _ {0}, x _ {1}, \ldots , x _ {k - 1}}{\text {are distinct}} = \prod_ {i = 1} ^ {k - 1} \text {Prob} \left( \begin{array}{c c} x _ {i} \neq x _ {j} & \text {for} \\ \text {all}   0 \leq j <   i & \text {are distinct} \end{array} \right) \\ = \prod_ {i = 1} ^ {k - 1} \left(\frac {N - i}{N}\right) \\ = \prod_ {i = 1} ^ {k - 1} \left(1 - \frac {i}{N}\right). \end{array}$}
+\]
+
+We approximate this last product using the estimate
+
+% Source PDF p. 399
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle 1 - t \approx e ^ {- t},$}
+\]
+
+which is valid for small values of t. (We will apply this estimate with $k = O(\sqrt{N})$, so if N is large, then the quantity $\frac{i}{N}$ with $1 \leq i < k$ is small.) This yields
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \operatorname{Prob} \binom{x _ {0}, x _ {1}, \ldots , x _ {k - 1}}{\text { are   distinct }} \approx \prod_ {i = 1} ^ {k - 1} e ^ {- i / N} \approx e ^ {- k ^ {2} / 2 N}.$}
+\]
+
+Suppose now that $x_0, \ldots, x_{k-1}$ are distinct. Then the probability that $x_k$ matches one of the earlier values is
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \operatorname{Prob} \left(x _ {k} \text {   is   a   match   } \mid x _ {0}, \dots , x _ {k - 1} \text {   are   distinct }\right) = \frac {k}{N}.$}
+\]
+
+Combining these two probability estimates, we find that
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \begin{array}{r l} \operatorname{Prob} (x _ {k} \text {   is   the   first   match }) & = \operatorname{Prob} (x _ {k} \text {   is   a   match   AND   } x _ {0}, \ldots , x _ {k - 1} \text {   are   distinct }) \\ & = \operatorname{Prob} (x _ {k} \text {   is   a   match   } | x _ {0}, \ldots , x _ {k - 1} \text {   are   distinct }) \\ & \quad \cdot \operatorname{Prob} (x _ {0}, \ldots , x _ {k - 1} \text {   are   distinct }) \end{array}$}
+\]
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \approx \frac {k}{N} \cdot e ^ {- k ^ {2} / 2 N}.$}
+\]
+
+Hence the expected number of steps before finding the first match is
+
+$\sum_{k\geq 1}k\cdot \mathrm{Prob}\big(x_k$ is the first match)
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \begin{array}{l l} \approx \sum_ {k \geq 1} \frac {k ^ {2}}{N} \cdot e ^ {- k ^ {2} / 2 N} \\ = \sum_ {k \geq 1} \phi (k / \sqrt {N}) & \text { letting   } \phi (t) = t ^ {2} e ^ {- t ^ {2} / 2}, \\ \approx \sqrt {N} \cdot \int_ {0} ^ {\infty} t ^ {2} e ^ {- t ^ {2} / 2}   d t & \text { using   } \sum_ {k = 1} ^ {\infty} \phi (k / n) \approx n \int_ {0} ^ {\infty} \phi (t)   d t, \\ = \sqrt {\pi N / 2}. \end{array}$}
+\]
+
+(The square of the integral in the last step may be evaluated via the usual polar coordinates trick.)
+
+Pollard's algorithm to solve the discrete logarithm problem in a group $G$ uses a self-map $f: G \to G$ that is easy to compute, yet whose iterates mix up the elements of $G$ in a random fashion.
+\par
+

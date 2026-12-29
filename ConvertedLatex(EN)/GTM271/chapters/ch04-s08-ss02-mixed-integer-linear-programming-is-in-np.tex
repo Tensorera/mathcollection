@@ -1,0 +1,40 @@
+\subsection*{4.8.2 Mixed Integer Linear Programming is in NP}\addcontentsline{toc}{subsection}{4.8.2 Mixed Integer Linear Programming is in NP}
+% Source PDF p. 176
+
+We conclude this section by proving an important consequence of Theorem 4.30, namely, that the problem of deciding whether a mixed integer linear set is nonempty is in NP. Since we can always express a free variable as the difference of two nonnegative variables, we can assume that all variables in the mixed integer linear set are nonnegative.
+\par
+% Source PDF p. 177
+
+\textbf{Lemma 4.35.} Given $A \in \mathbb{Q}^{m \times n}$, $G \in \mathbb{Q}^{m \times p}$, and $b \in \mathbb{Q}^m$, let $S := \{(x, y) \in \mathbb{Z}^n \times \mathbb{R}^p : Ax + Gy \leq b, x \geq 0, y \geq 0\}$. If the encoding size of every coefficient of $(A, G, b)$ is at most $L$, then every vertex of $\text{conv}(S)$ has an encoding whose size is polynomially bounded by $n + p$ and $L$.
+
+\emph{Proof.} Let $P := \{(x, y) : Ax + Gy \leq b, x \geq 0, y \geq 0\}$. Let $v^{1}, \ldots, v^{t}$ be the vertices of P and $r^{1}, \ldots, r^{q}$ be its extreme rays. By Theorem 3.38, $v^{1}, \ldots, v^{t}$ and $r^{1}, \ldots, r^{q}$ can be written as rational vectors whose encoding size is polynomially bounded by $n + p$ and L. By Remark 1.1, we may assume that $r^{1}, \ldots, r^{q}$ are integral vectors.
+
+Let $(\bar{x},\bar{y})$ be a vertex of $\operatorname{conv}(S)$. Then $\bar{x}$ is integral and there exist multipliers $\lambda \geq 0$, $\sum_{i=1}^{t}\lambda_{i} = 1$ and $\mu \geq 0$ such that $(\bar{x},\bar{y}) = \sum_{i=1}^{t}\lambda_{i}v^{i} + \sum_{j=1}^{q}\mu_{j}r^{j}$.
+
+By Carathéodory's theorem (Theorem 3.42), we may assume that at most $n + p + 1$ components of $(\lambda, \mu)$ are positive. Furthermore, it follows from the proof of Meyer's theorem (Theorem 4.30) that $\mu_i \leq 1$ for $i = 1, \ldots, q$. If $\theta$ is the largest absolute value of an entry in the vectors $v^1, \ldots, v^t$, $r^1, \ldots, r^q$, it follows that $|\bar{x}_i| \leq (n + p + 1)\theta$, $i = 1, \ldots, n$. Since $\bar{x}$ is integral, it follows that the encoding size of $\bar{x}$ is polynomially bounded by $n + p$ and $L$.
+
+Furthermore, since $(\bar{x},\bar{y})$ is a vertex of conv(S), it follows that $\bar{y}$ is a vertex of the polyhedron $\{y\in R^{p}:Gy\leq b-A\bar{x},y\geq0\}$. Since the encoding size of $\bar{x}$ is polynomial, Theorem 3.38 implies that the encoding size of $\bar{y}$ is also polynomially bounded by $n+p$ and L. $\square$
+
+Note that the polynomial bound in the above lemma does not depend on the number m of constraints.
+
+The MILP feasibility problem is the following: “Given $A \in Q^{m \times n}$, $G \in Q^{m \times p}$, and $b \in Q^{m}$, is the mixed integer linear set $S := \{(x, y) \in \mathbb{Z}^{n} \times \mathbb{R}^{p} : Ax + Gy \leq b, x \geq 0, y \geq 0\}$ nonempty?.”
+\par
+% Source PDF p. 177
+
+\textbf{Theorem 4.36.} The MILP feasibility problem is in NP.
+
+\emph{Proof.} We need to show that, if an instance of the MILP feasibility problem has a “yes” answer, then there exists a certificate that can be checked in polynomial time. Since $S \neq \emptyset$, $\text{conv}(S)$ has a vertex $(\bar{x}, \bar{y})$. By Lemma 4.35, $(\bar{x}, \bar{y})$ provides such a certificate, since one can verify in polynomial time that $\bar{x}$ is integral and $A\bar{x} + G\bar{y} \leq b$. $\square$
+
+% Source PDF p. 178
+
+The following fact is a consequence of Lemma 4.35, and will be used in Chap.9 when discussing Lenstra's polynomial-time algorithm for pure integer linear programming in fixed dimension.
+\par
+% Source PDF p. 178
+
+\textbf{Corollary 4.37.} Given $A \in Q^{m \times n}$ and $b \in Q^{m}$, let L be the maximum encoding size of the coefficients of $(A, b)$. If the system $Ax \leq b$ has an integral solution, then it has an integral solution $\bar{x}$ whose encoding size is polynomially bounded by n and L.
+
+\emph{Proof.} The only difficulty arises from the fact that $P := \{x \in R^{n} : Ax \leq b\}$ might not be pointed. However, $Ax \leq b$ has an integral solution if and only if the system $Ax^{+} - Ax^{-} \leq b$, $x^{+}, x^{-} \geq 0$ has an integral solution. By Lemma 4.35, if the latter has an integral solution, then it has one, say $(\bar{x}^{+}, \bar{x}^{-})$, whose encoding size is polynomially bounded by n and L. It follows that $\bar{x} := \bar{x}^{+} - \bar{x}^{-}$ is an integral solution of $Ax \leq b$ whose encoding size is polynomially bounded by n and L. $\square$
+
+It is important to note that, in all these results, explicit polynomial bounds could always be constructed by working carefully through the proofs. This, however, is quite laborious. We refer to $[325]$, Sect. 17.1.
+\par
+

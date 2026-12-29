@@ -1,0 +1,76 @@
+\section*{15.15 Submodular Functions}\addcontentsline{toc}{section}{15.15 Submodular Functions}
+% Source PDF p. 379
+
+Suppose that $f$ is an integer-valued function on the subsets of $\Omega$ that is monotone and submodular. Although $f$ may not be a rank function itself, we can nevertheless associate a matroid with $f$ by devising a rank function based on $f$.
+
+% Source PDF p. 380
+
+By adding a constant function to $f$, we can assume that it is nonnegative and that $f(\emptyset) = 0$. The final modification requires more work.
+\par
+% Source PDF p. 380
+
+\noindent\textbf{Theorem 15.15.1} Let $f$ be an integer-valued monotone submodular function on the subsets of $\Omega$ such that $f(\emptyset)=0$. The function $\hat{f}$ on the subsets of $\Omega$ defined by
+\[\fitformula{\hat {f} (A) := \min \{f (A \setminus B) + | B |: B \subseteq A \}}\]
+is a rank function.
+
+\noindent\textbf{Proof.} Clearly, $\hat{f}$ is nonnegative. We show that it is monotone, submodular and that $\hat{f}(A) \leq |A|$. First, suppose that $A \subseteq A_1$. If $B \subseteq A_1$, then $A \setminus B \subseteq A_1 \setminus B$, and since $f$ is monotone,
+\[\fitformula{f (A _ {1} \setminus B) + | B | \geq f (A \setminus B) + | A \cap B |.}\]
+Therefore, $\hat{f}(A_1) \geq \hat{f}(A)$, which shows that $\hat{f}$ is monotone.
+
+Now, let $A$ and $B$ be subsets of $\Omega$. Suppose that $C \subseteq A$ and $D \subseteq B$ are the subsets that provide the values for $\hat{f}(A)$ and $\hat{f}(B)$, respectively. Let $W = (C \setminus B) \cup (D \setminus A) \cup (C \cap D)$ and $X = (C \cup D) \cap (A \cap B)$, and observe that $|C| + |D| = |W| + |X|$. Then
+\[\fitformula{\begin{array}{r l} \hat {f} (A) + \hat {f} (B) & = f (A \setminus C) + f (B \setminus D) + | C | + | D | \\ & \geq f ((A \setminus C) \cup (B \setminus D)) + f ((A \setminus C) \cap (B \setminus D)) + | C | + | D | \\ & = f ((A \cup B) \setminus W) + f ((A \cap B) \setminus X) + | W | + | X | \\ & \geq \hat {f} (A \cup B) + \hat {f} (A \cap B), \end{array}}\]
+and so $\hat{f}$ is submodular.
+
+Finally, by taking $B$ equal to $A$ in the definition of $\hat{f}$, we see that $\hat{f}(A) \leq |A|$, and therefore $\hat{f}$ is a rank function.
+
+Therefore, any integer-valued monotone submodular function $f$ such that $f(\emptyset) = 0$ determines a matroid $M$ whose rank function is $\hat{f}$. We can describe the independent sets of $M$ directly in terms of the original function $f$.
+\par
+% Source PDF p. 380
+
+\noindent\textbf{Corollary 15.15.2} Let $f$ be an integer-valued monotone submodular function on the subsets of $\Omega$ such that $f(\emptyset) = 0$, and let $M$ be the matroid determined by the rank function $\hat{f}$. A subset A of $\Omega$ is independent in $M$ if and only if $f(B) \geq |B|$ for all subsets $B$ of A. \hfill\(\square\)
+
+\noindent\textbf{Proof.} A subset $A$ of $\Omega$ is independent in $M$ if and only if $f(A \setminus B) + |B| \geq |A|$ for all subsets $B$ of $A$, or, equivalently, if and only if $f(A \setminus B) \geq |A \setminus B|$ for all subsets $B$.
+
+We consider some examples of rank functions arising in this manner. It is reassuring to observe that if rk is a rank function already, then $\widehat{rk} = rk$.
+
+% Source PDF p. 381
+
+Let $X$ be a bipartite graph and let $(\Omega, \Phi)$ be a bipartition of its vertex set. If $A \subseteq \Omega$, define $N(A)$ to be the set of vertices in $\Phi$ adjacent to a vertex in $A$. Define $f(A)$ to be $|N(A)|$. It is easy to see that $f$ is submodular (and monotone and integer-valued and that $f(\emptyset) = 0$ ), so $\hat{f}$ is a rank function determining a matroid on $\Omega$. By the corollary, a subset $A$ is independent in this matroid if and only if $|N(B)| \geq |B|$ for all subsets $B \subseteq A$. The following result, known as Hall'$s$ theorem, shows that this happens if and only if there is a matching covering the vertices in $A$.
+\par
+% Source PDF p. 381
+
+\noindent\textbf{Lemma 15.15.3} Let $X$ be a bipartite graph with bipartition $(\Omega, \Phi)$, and let $A \subseteq \Omega$. There is a matching in $X$ that covers the vertices in A if and only if $|N(B)| \geq |B|$ for all subsets $B$ of A. \hfill\(\square\)
+
+(It should be clear that Hall'$s$ condition for the existence of a matching that covers $A$ is necessary; the point of the result is that this condition is sufficient.)
+
+The last example can be generalized. Suppose that $X$ is a bipartite graph as above and that $r$ is the rank function of a matroid $M$ on $\Phi$. If we define $f(A)$ to be $r(N(A))$, once again we find that $f$ is an integer-valued monotone submodular function with $f(\emptyset) = 0$, and so $\hat{f}$ is the rank function of a matroid $M'$ on $\Omega$. We say that $M'$ is the matroid induced from $M$ by X. A subset $A \subseteq \Omega$ is independent in $M'$ if and only if there is a matching that covers A and pairs the vertices of A with the vertices of an independent set of $M'$. (This claim is a modest, but nonetheless very significant, generalization of Hall'$s$ theorem due to Rado.)
+
+If $rk_{1}$ and $rk_{2}$ are the respective rank functions of matroids $M_{1}$ and $M_{2}$ on the same set $\Omega$, then their sum $rk_{1} + rk_{2}$ is a monotone nonnegative integer-valued submodular function on $\Omega$. Hence, by the theorem, it determines a rank function; the corresponding matroid is called the union of $M_{1}$ and $M_{2}$ and denoted by $M_{1} \vee M_{2}$.
+\par
+% Source PDF p. 381
+
+\noindent\textbf{Lemma 15.15.4} Let $M$ be the union of the matroids $M_{1}$ and $M_{2}$ on $\Omega$. A subset A of $\Omega$ is independent in $M$ if and only if $A = A_{1} \cup A_{2}$, where $A_{i}$ is independent in $M_{i}$.
+
+\noindent\textbf{Proof.} Let $rk_{1}$ and $rk_{2}$ be the rank functions of $M_{1}$ and $M_{2}$ respectively. Suppose that A is the union of the sets $A_{1}$ and $A_{2}$, where $A_{i}$ is independent in $M_{i}$. For any $B \subseteq A$, set $B_{i}:= B \cap A_{i}$. Then
+\[\fitformula{| B | \leq | B _ {1} | + | B _ {2} | = \operatorname{rk} _ {1} (B _ {1}) + \operatorname{rk} _ {2} (B _ {2}) \leq \operatorname{rk} _ {1} (B) + \operatorname{rk} _ {2} (B),}\]
+and by Corollary 15.15.2, $A$ is independent in $M_1 \vee M_2$.
+
+The converse takes more work. Let $N$ denote the direct sum $M_{1} \oplus M_{2}$, with ground set $\Phi$ consisting of two disjoint copies of $\Omega$. Let $\Gamma$ denote a third copy of $\Omega$ and let $X$ be the bipartite graph with bipartition $(\Gamma, \Phi)$, where the ith element of $\Gamma$ is joined to the ith elements in each of the two copies of $\Omega$ in $\Phi$. This is not a very interesting graph, but the matroid induced from $M_{1} \oplus M_{2}$ by $X$ is $M_{1} \vee M_{2}$. From this it follows that a subset A of $\Gamma$ is independent in $M_{1} \vee M_{2}$ if and only if there is a matching in $X$ that pairs the vertices of A with an independent set in $\Phi$, whence we infer that A is independent if and only if it is the union of two sets, one independent in $M_{1}$ and the other in $M_{2}$. \hfill\(\square\)
+
+% Source PDF p. 382
+
+We use this to prove a graph-theoretic result whose alternative proofs seem to require rather detailed arguments. If $\pi$ is a partition of the vertex set of $X$, then let $e(X,\pi)$ denote the number of edges going between distinct cells of $\pi$.
+\par
+% Source PDF p. 382
+
+\noindent\textbf{Theorem 15.15.5} A connected graph $X$ has $k$ edge-disjoint spanning trees if and only if for every partition $\pi$ of the vertices,
+\[\fitformula{e (X, \pi) \geq k (| \pi | - 1).}\]
+\noindent\textbf{Proof.} For any partition $\pi$, it is easy to see that a spanning tree contributes at least $|\pi| - 1$ edges to $e(X, \pi)$, and so if $X$ has $k$ edge-disjoint spanning trees, the inequality holds.
+
+For the converse, suppose that $X$ has $n$ vertices, and that rk is the rank function of the cycle matroid $M(X)$. Let $kM = M(X) \vee \cdots \vee M(X)$ denote the $k$-fold union of $M(X)$ with itself. By the previous result, $X$ has $k$ edge-disjoint spanning trees if and only if the rank of kM is $k(n - 1)$. By the definition of the rank function of kM, this is true if and only if for all $A \subseteq E(X)$,
+\[\fitformula{k \operatorname{rk} (A) + | \overline {{{A}}} | \geq k (n - 1).}\]
+If A is a subset of $E(X)$, then let $\pi$ be the partition whose cells are the connected components of the graph with vertex set $V(X)$ and edge set A. Then $\operatorname{rk}(A) = n - |\pi|$ and $e(X, \pi) = |\overline{A}|$, and so
+\[\fitformula{k \operatorname{rk} (A) + | \overline {{{A}}} | \geq k (n - | \pi |) + k (| \pi | - 1) = k (n - 1),}\]
+and thus the result follows.
+\par
+

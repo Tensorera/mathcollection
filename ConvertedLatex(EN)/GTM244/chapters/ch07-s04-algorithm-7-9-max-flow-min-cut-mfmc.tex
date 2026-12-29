@@ -1,0 +1,70 @@
+\section*{Algorithm 7.9 MAX-FLOW MIN-CUT (MFMC)}\addcontentsline{toc}{section}{Algorithm 7.9 MAX-FLOW MIN-CUT (MFMC)}
+% Source PDF p. 172
+
+INPUT: a network $N := N(x, y)$ and a feasible flow $f$ in $N$
+
+OUTPUT: a maximum flow f and a minimum cut $\partial^{+}(X)$ in N
+
+\noindent 1:\quad set $X := \{x\}$, $p(v) := \emptyset$, $v \in V$
+
+\noindent 2:\quad while there is either an f-unsaturated arc $a := (u, v)$ or an f-positive arc $a := (v, u)$ with $u \in X$ and $v \in V \setminus X$ do
+
+\noindent 3:\quad replace X by $X \cup \{v\}$
+
+\noindent 4:\quad replace p(v) by u
+
+\noindent 5:\quad end while
+
+\noindent 6:\quad if $y \in X$ then
+
+\noindent 7:\quad compute $\epsilon(P) := \min\{\epsilon(a) : a \in A(P)\}$, where P is the xy-path in the tree whose predecessor function is p
+
+\noindent 8:\quad for each forward arc $a$ of $P$, replace $f(a)$ by $f(a) + \epsilon(P)$
+
+\noindent 9:\quad for each reverse arc a of P, replace $f(a)$ by $f(a) - \epsilon(P)$
+
+\noindent 10:\quad return to 1
+
+\noindent 11:\quad end if
+
+\noindent 12:\quad return $(f, \partial^{+}(X))$
+
+% Source PDF p. 173
+
+\begin{center}\includegraphics[width=.72\linewidth,height=.48\textheight,keepaspectratio]{images/2e914f138e2299821bfc27e0043e0d228c4a562709f5f715fa426d71290c04bf.jpg}\end{center}
+
+(a)
+
+\begin{center}\includegraphics[width=.72\linewidth,height=.48\textheight,keepaspectratio]{images/8fe653aff602af883a819c9a1675df6a6279481e9ae84b38571761bd5bc83a62.jpg}\end{center}
+
+(b)
+
+\begin{center}\includegraphics[width=.72\linewidth,height=.48\textheight,keepaspectratio]{images/08486a46ec358299799ee077182ab0076dcd48dc567f7c9fa45c9544539b6e93.jpg}\end{center}
+
+(c)
+
+\begin{center}\includegraphics[width=.72\linewidth,height=.48\textheight,keepaspectratio]{images/3030cd31404c7b7cb1e17434de5fe15f232ab2c8251f5af2ab796310db21b654.jpg}\end{center}
+
+(d)
+
+\begin{center}\includegraphics[width=.72\linewidth,height=.48\textheight,keepaspectratio]{images/c7739a72ddfe9516709314c6c4cd3dbc552141a36c4cfb042d48110359e47453.jpg}\end{center}
+
+(e)
+
+\begin{center}\includegraphics[width=.72\linewidth,height=.48\textheight,keepaspectratio]{images/db3c4e4a38b2202e03462e78b6b489b0047a6f10fa222ff6db61f618c889f7d7.jpg}\end{center}
+
+(f)
+
+{\small\noindent Fig. 7.5. (a) A flow f, (b) an f-unsaturated tree, (c) the f-incrementing path, (d) the f-incremented flow, (e) an IPS-tree, and (f) a minimum cut\par}
+
+As an example, consider the network shown in Figure 7.5a, with the indicated flow. Applying IPS, we obtain the f-unsaturated tree shown in Figure 7.5b. Because this tree includes the sink y, the xy-path contained in it, namely $xv_{1}v_{2}v_{3}y$, is an f-incrementing path (see Figure 7.5c). By incrementing f along this path, we obtain the incremented flow shown in Figure 7.5d.
+
+% Source PDF p. 174
+
+Now, an application of IPS to the network with this new flow results in the IPS-tree shown in Figure 7.5e. We conclude that the flow shown in Figure 7.5d is a maximum flow. The minimum cut $\partial^{+}(X)$, where X is the set of vertices reached by the IPS-tree, is indicated in Figure 7.5f.
+
+When all the capacities are integers, the value of the flow increases by at least one at each iteration of the Max-Flow Min-Cut Algorithm, so the algorithm will certainly terminate after a finite number of iterations. A similar conclusion applies to the case in which all capacities are rational numbers (Exercise 7.2.3). On the other hand, the algorithm will not necessarily terminate if irrational capacities are allowed. An example of such a network was constructed by Ford and Fulkerson (1962).
+
+In applications of the theory of network flows, one is often required to find flows that satisfy additional restrictions, such as supply and demand constraints at the sources and sinks, respectively, or specified positive lower bounds on flows in individual arcs. Most such problems can be reduced to the problem of finding maximum flows in associated networks. Examples may be found in the books by Bondy and Murty (1976), Chvátal (1983), Ford and Fulkerson (1962), Lovász and Plummer (1986), and Schrijver (2003).
+\par
+

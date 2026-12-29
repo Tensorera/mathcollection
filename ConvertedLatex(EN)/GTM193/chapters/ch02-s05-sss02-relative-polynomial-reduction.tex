@@ -1,0 +1,29 @@
+\subsubsection*{2.4.2 Relative Polynomial Reduction}
+
+In most applications, it is essential to reduce polynomials defining a given number field. When the number field is given by an absolute defining polynomial, we use the Polred algorithm or one of its variants (for example, [Coh0, Algorithm 4.4.12]). When the number field is given by a relative defining polynomial, we have more choices. Let L/K be given by a defining polynomial $T_{2}(X) \in K[X]$. A first possibility is the use of a relative version of the Polred algorithm using a relative version of the LLL algorithm or of the Fincke–Pohst algorithm. This is probably the best approach, but the necessary relative lattice algorithms (see [Fie-Poh]) are for now not good enough to provide excellent reduction, although they do help somewhat.
+
+A second possibility is the use of the absolute Polred algorithm, but using a relative integral pseudo-basis instead of an absolute one. This method works quite well and is far superior to the naive method consisting of applying Polred on some absolute defining polynomial. A possible algorithm is as follows.
+
+\noindent\textbf{Algorithm 2.4.12} (Simple Relative Polynomial Reduction). Let $K = \mathbb{Q}(\theta_1)$ be a number field defined by a root $\theta_1$ of an irreducible polynomial $T_1(X) \in \mathbb{Q}[X]$, and let $L = K(\theta_2)$ be a relative extension defined by a root $\theta_2$ of an irreducible polynomial $T_2(X) \in K[X]$. We let $m = [K : \mathbb{Q}] = \deg(T_1)$ and $n = [L : K] = \deg(T_2)$. Finally, if $T_2(X) = \sum_{1 \leq k \leq n} A_k(\theta_1) X^k$ for some polynomials $A_k$, we set $W(X, Y) \leftarrow \sum_{1 \leq k \leq n} A_k(Y) X^k$. This algorithm computes polynomials $P(X) \in \mathbb{Q}[X]$ defining subfields of $L$, those defining $L$ usually being simpler than the absolute defining polynomial computed by Algorithm 2.1.11.
+
+1. [Compute roots] Compute the complex roots $\theta_1^{(i)}$ of the polynomial $T_{1}(X)$ for $1 \leq i \leq m$. For $1 \leq i \leq m$, set $T_{2}^{(i)}(X) \leftarrow W(X, \theta_{1}^{(i)})$, and let $\theta_{2}^{(i,j)}$ be the complex roots of $T_{2}^{(i)}(X)$ for $1 \leq j \leq n$.
+
+2. [Compute relative pseudo-basis] Using Algorithm 2.4.9, compute a relative integral pseudo-basis $(\omega_j, \mathfrak{a}_j)$. For $1 \leq j \leq n$, compute an LLL-reduced basis $(\alpha_{i,j})_{1 \leq i \leq m}$ of $\mathfrak{a}_j$. Write $\omega_j = W_j(\theta_1, \theta_2)$ and $\alpha_{i,j} = A_{i,j}(\theta_1)$ with $W_j(X, Y) \in \mathbb{Q}[X, Y]$ and $A_{i,j}(X) \in \mathbb{Q}[X]$; for $1 \leq i \leq m$ and $1 \leq j \leq n$, set $B_{i,j}(X, Y) \leftarrow W_j(X, Y) A_{i,j}(Y)$.
+
+3. [Compute absolute $T_{2}$-matrix] For all $i_1, i_2, j_1, j_2$ such that $1 \leq i_1, i_2 \leq m$ and $1 \leq j_1, j_2 \leq n$, set
+
+% Source PDF p. 126
+\[
+\fitvolume{$\displaystyle a _ {(i _ {1}, j _ {1}), (i _ {2}, j _ {2})} \leftarrow \sum_ {i _ {3}, j _ {3}} B _ {i _ {1}, j _ {1}} (\theta_ {2} ^ {(i _ {3}, j _ {3})}, \theta_ {1} ^ {(i _ {3})}) \overline {{B _ {i _ {2} , j _ {2}} (\theta_ {2} ^ {(i _ {3} , j _ {3})} , \theta_ {1} ^ {(i _ {3})})}} .$}
+\]
+4. [Apply LLL] Let A be the $nm \times nm$ matrix whose entries are the $a_{(i_{1},j_{1}),(i_{2},j_{2})}$ (this will be a real, positive-definite, symmetric matrix). Apply one of the LLL algorithms (for example, [Coh0, Algorithm 2.6.3]) to this matrix, thus finding an LLL-reduced basis $b_{k}$ for $1 \leq k \leq nm$.
+
+5. [Compute corresponding polynomial] For $1 \leq k \leq nm$, proceed as follows. The coordinates of $\mathbf{b}_k$ are indexed by pairs $(i,j)$ with $1 \leq i \leq m$ and $1 \leq j \leq n$, so let $\mathbf{b}_k = (u_{i,j})$. Set
+\[
+\fitvolume{$\displaystyle \gamma_ {k} \leftarrow \sum_ {i, j} u _ {i, j} \omega_ {j} \alpha_ {i, j}.$}
+\]
+Using [Coh0, Section 4.3], compute the characteristic polynomial $C_k \in \mathbb{Q}[X]$ of $\gamma_k$.
+
+6. [Terminate] For each $k \leq nm$, compute $P_k(X) \leftarrow C_k(X) / (C_k(X), C_k'(X))$. Output the $P_k(X)$ and terminate the algorithm.
+\par
+

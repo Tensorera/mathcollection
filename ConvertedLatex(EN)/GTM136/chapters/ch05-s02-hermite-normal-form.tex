@@ -1,0 +1,179 @@
+\section*{5.2 Hermite Normal Form}\addcontentsline{toc}{section}{5.2 Hermite Normal Form}
+% Source PDF p. 307
+
+In this section and the next, we will be concerned with determining the simplest form to which an $m \times n$ matrix with entries in a PID can be reduced using multiplication by unimodular matrices. Recall that a unimodular matrix is just an invertible matrix. Thus, to say that $A \in M_{n}(R)$ is unimodular is the same as saying that $A \in \mathrm{GL}(n, R)$. Left and right multiplications by unimodular matrices gives rise to some basic equivalence relations, which we now define.
+
+\noindent\textbf{(2.1) Definition.} Let $R$ be a commutative ring and let $A, B \in M_{m,n}(R)$.
+
+(1) We say that $B$ is left equivalent to $A$, denoted $B \stackrel{\mathbb{L}}{\sim} A$, if there is a unimodular matrix $U \in \mathrm{GL}(m, R)$ such that $B = UA$.
+
+(2) We say that $B$ is right equivalent to $A$, denoted $B \stackrel{\mathbb{R}}{\sim} A$, if there is a unimodular matrix $V \in \mathrm{GL}(n, R)$ such that $B = AV$.
+
+(3) We say that $B$ is equivalent to $A$, denoted $B \stackrel{\mathbb{E}}{\sim} A$, if there are unimodular matrices $U \in \mathrm{GL}(m, R)$ and $V \in \mathrm{GL}(n, R)$ such that $B = UAV$.
+
+Each of these relations is an equivalence relation, and we would like to compute a simple form for a representative of each equivalence class in an algorithmic manner. (Equivalence of matrices has been introduced in Definition 4.3.18, and, in fact, if R is a PID then we have described the equivalence classes of matrices under the relation of equivalence in Proposition 4.3.20. What we will concentrate on at the present time are algorithmic aspects of arriving at these representatives.) This will require the ability to construct a number of unimodular matrices. The elementary matrices introduced in Definition 4.1.8 provide some examples of unimodular matrices over any commutative ring, and we will see that for a Euclidean domain, every unimodular, i.e., invertible, matrix is a product of elementary matrices. The following fundamental result describes an inductive procedure for constructing unimodular matrices with a prescribed row or column.
+
+% Source PDF p. 308
+
+\noindent\textbf{(2.2) Theorem.} Let $R$ be a PID, let $a_1, \ldots, a_n \in R$, and let $d = \gcd\{a_1, \ldots, a_n\}$. Then there is a matrix $A \in M_n(R)$ such that
+
+(1) $\operatorname{row}_1(A) = [a_1 \cdots a_n]$, and
+(2) $\det(A) = d$.
+
+\noindent\textbf{Proof.} The proof is by induction on n. If n = 1 the theorem is trivially true. Suppose the theorem is true for n - 1 and let $A_{1} \in M_{n-1}(R)$ be a matrix with $\operatorname{row}_{1}(A_{1}) = [a_{1} \cdots a_{n-1}]$ and $\det(A_{1}) = d_{1} = \gcd\{a_{1}, \ldots, a_{n-1}\}$. Since
+
+\[
+\begin{array}{r l} d & = \operatorname * {g c d} \left\{a _ {1}, \dots , a _ {n} \right\} \\ & = \operatorname * {g c d} \left\{\operatorname * {g c d} \left\{a _ {1}, \dots , a _ {n - 1} \right\}, a _ {n} \right\} \\ & = \operatorname * {g c d} \left\{d _ {1}, a _ {n} \right\}, \end{array}
+\]
+
+it follows that there are $u, v \in R$ such that $ud_1 - va_n = d$. Now define $A$ by
+
+\[
+A = \left[ \begin{array}{c c c c c} & & & & a _ {n} \\ & A _ {1} & & & 0 \\ & & & & \vdots \\ & & & & 0 \\ \frac {a _ {1} v}{d _ {1}} & \frac {a _ {2} v}{d _ {1}} & \dots & \frac {a _ {n - 1} v}{d _ {1}} & u \end{array} \right].
+\]
+
+Since $d_{1} \mid a_{i}$ for $1 \leq i \leq n - 1$, it follows that $A \in M_{n}(R)$ and $\operatorname{row}_{1}(A) = [a_{1} \cdots a_{n}]$. Now compute the determinant of A by cofactor expansion along the last column. Thus,
+
+\[
+\det (A) = u \det (A _ {1}) + (- 1) ^ {n + 1} a _ {n} \det (A _ {1 n})
+\]
+
+where $A_{1n}$ denotes the minor of A obtained by deleting row 1 and column n. Note that $A_{1n}$ is obtained from $A_{1}$ by moving $\text{row}_{1}(A_{1}) = [a_{1} \cdots a_{n-1}]$ to the n-1 row, moving all other rows up by one row, and then multiplying the new row $n-1 (= [a_{1} \cdots a_{n-1}])$ by $v/d_{1}$. That is, using the language of elementary matrices
+
+\[
+A _ {1 n} = D _ {n - 1} (v / d _ {1}) P _ {n - 1, n - 2} \dots P _ {3, 2} P _ {2, 1} A _ {1}.
+\]
+
+Thus,
+
+\[
+\begin{array}{c} \det A _ {1 n} = \left(\frac {v}{d _ {1}}\right) (- 1) ^ {n - 2} \det A _ {1} \\ = (- 1) ^ {n - 2} v. \end{array}
+\]
+
+Hence,
+
+\[
+\begin{array}{r l} & {\det A = u \det A _ {1} + (- 1) ^ {n + 1} a _ {n} \det A _ {1 n}} \\ & {\qquad = u d _ {1} + (- 1) ^ {n + 1} a _ {n} (- 1) ^ {n - 2} v} \\ & {\qquad = u d _ {1} - v a _ {n}} \\ & {\qquad = d.} \end{array}
+\]
+
+Therefore, the theorem is true for all $n$ by induction.
+
+% Source PDF p. 309
+
+\noindent\textbf{(2.3) Remark.} Note that the proof of Theorem 2.2 is completely algorithmic, except perhaps for finding u, v with $ud_{1} - va_{n} = d$; however, if R is a Euclidean domain, that is algorithmic as well. It is worth noting that the existence part of Theorem 2.2 follows easily from Theorem 3.6.16. The details are left as an exercise; however, that argument is not at all algorithmic.
+
+\noindent\textbf{(2.4) Corollary.} Suppose that R is a PID, that $a_{1}, \ldots, a_{n}$ are relatively prime elements of R, and $1 \leq i \leq n$. Then there is a unimodular matrix $A_{i}$ with $\operatorname{row}_{i}(A_{i}) = [a_{1} \cdots a_{n}]$ and a unimodular matrix $B_{i}$ with $\operatorname{col}_{i}(B_{i}) = [a_{1} \cdots a_{n}]^{t}$.
+
+\noindent\textbf{Proof.} Let $A \in M_n(R)$ be a matrix with
+
+\[
+\operatorname{row} _ {1} (A) = \left[ \begin{array}{c c c} a _ {1} & \dots & a _ {n} \end{array} \right]
+\]
+
+and $\det A = 1$, which is guaranteed by the Theorem 2.2. Then let $A_{i} = P_{1i}A$ and let $B_{i} = A^{t}P_{1i}$ where $P_{1i}$ is the elementary permutation matrix that interchanges rows 1 and i (or columns 1 and i). \(\square\)
+
+\noindent\textbf{(2.5) Example.} We will carry through the construction of Theorem 2.2 in a specific numerical example. Thus let $R = \mathbf{Z}$ and construct a unimodular matrix $A \in \mathrm{GL}(3, \mathbf{Z})$ with
+
+\[
+\operatorname{row} _ {1} (A) = \left[ \begin{array}{c c c} 2 5 & 1 5 & 7 \end{array} \right].
+\]
+
+Since $2 \cdot 25 - 3 \cdot 15 = 5$, we may take $A_1 = \begin{bmatrix} 25 & 15 \\ 3 & 2 \end{bmatrix}$. Then $3 \cdot 5 - 2 \cdot 7 = 1$, so the induction step will give
+
+\[
+A = \left[ \begin{array}{c c c} 2 5 & 1 5 & 7 \\ 3 & 2 & 0 \\ 1 0 & 6 & 3 \end{array} \right].
+\]
+
+Then det $A = 1$, so $A$ is unimodular. Furthermore, if we wish to compute a unimodular matrix $B \in \mathrm{GL}(4, \mathbf{Z})$ with
+
+\[
+\operatorname{row} _ {1} (B) = \left[ \begin{array}{l l l l} 2 5 & 1 5 & 7 & 9 \end{array} \right]
+\]
+
+then we may use the matrix A in the induction step. Observe that 10-9 = 1, so the algorithm gives us a matrix
+
+\[
+B = \left[ \begin{array}{c c c c} 2 5 & 1 5 & 7 & 9 \\ 3 & 2 & 0 & 0 \\ 1 0 & 6 & 3 & 0 \\ 2 5 & 1 5 & 7 & 1 0 \end{array} \right]
+\]
+
+that is unimodular and has the required first row.
+
+% Source PDF p. 310
+
+\noindent\textbf{(2.6) Lemma.} Let $R$ be a PID, let $A \neq 0 \in M_{m,1}(R)$, and let $d = \gcd(A)$ (i.e., $d$ is the gcd of all the entries of $A$). Then there is a unimodular matrix $U \in \operatorname{GL}(m, R)$ such that
+
+\[
+U A = \left[ \begin{array}{c} d \\ 0 \\ \vdots \\ 0 \end{array} \right].
+\]
+
+Moreover, if $R$ is a Euclidean domain, then $U$ can be taken to be a product of elementary matrices.
+
+\noindent\textbf{Proof.} We may write $b_{1}a_{1}+\cdots+b_{m}a_{m}=d\neq0$ where $A=[a_{1}\cdots a_{m}]^{t}$ and $b_{1},\ldots,b_{m}\in R$. Then
+
+\[
+b _ {1} \left(\frac {a _ {1}}{d}\right) + \dots + b _ {m} \left(\frac {a _ {m}}{d}\right) = 1
+\]
+
+so $\{b_{1},\ldots,b_{m}\}$ is relatively prime. By Theorem 2.2 there is a matrix $U_{1}\in\operatorname{GL}(m,R)$ such that $\operatorname{row}_{1}(U_{1})=[b_{1}\cdots b_{m}]$. Then
+
+\[
+U _ {1} A = \left[ \begin{array}{c} d \\ c _ {2} \\ \vdots \\ c _ {m} \end{array} \right]
+\]
+
+and $c_{i}=u_{i1}a_{1}+\cdots+u_{im}a_{m}$ so that $d\mid c_{i}$ for all $i\geq2$. Hence $c_{i}=\alpha_{i}d$ for $\alpha_{i}\in R$. Now, if U is defined by
+
+\[
+U = T _ {2 1} (- \alpha_ {2}) T _ {3 1} (- \alpha_ {3}) \dots T _ {m 1} (- \alpha_ {m}) U _ {1}
+\]
+
+then Proposition 4.1.12 shows that
+
+\[
+U A = \left[ \begin{array}{c} d \\ 0 \\ \vdots \\ 0 \end{array} \right].
+\]
+
+This completes the proof in the case of a general PID.
+
+Now suppose that R is a Euclidean domain with Euclidean function $v: R \setminus \{0\} \to Z^{+}$. We shall present an argument, which is essentially a second proof of Lemma 2.6 in this case. This argument is more constructive in that only elementary row operations, i.e., left multiplications by elementary matrices, are used. Hence the U constructed will be a product of elementary matrices. Let $v(A) = \min\{v(a_{j}) : 1 \leq j \leq m\}$ and suppose that $v(A) = v(a_{i})$. Then $P_{1i}A = [\beta_{1} \cdots \beta_{m}]^{t}$ has $v(\beta_{1}) \leq v(\beta_{j})$ for $j \geq 2$. Each $\beta_{i}$ can be written as $\beta_{i} = \gamma_{i}\beta_{1} + r_{i}$ where $r_{i} = 0$ or $v(r_{i}) < v(\beta_{1})$. Therefore, subtracting $\gamma_{i}\operatorname{row}_{1}(P_{1i}A)$ from $\operatorname{row}_{i}(P_{1i}A)$ gives a matrix
+
+% Source PDF p. 311
+
+\[
+A _ {1} = T _ {2 1} (- \gamma_ {2}) \dots T _ {m 1} (- \gamma_ {m}) P _ {1 i} A = \left[ \begin{array}{c} \beta_ {1} \\ r _ {1} \\ \vdots \\ r _ {m} \end{array} \right]
+\]
+
+where $r_j = 0$ or $v(r_j) < v(\beta_1)$. If some $r_j \neq 0$ then we have found a matrix $A_1$ left equivalent to $A$ via a product of elementary matrices for which $v(A_1) < v(A)$. We can repeat the above process to find a sequence of matrices
+
+\[
+A _ {i} = \left[ \begin{array}{c} a _ {1} ^ {(i)} \\ \vdots \\ a _ {m} ^ {(i)} \end{array} \right]
+\]
+
+left equivalent to A via a product of elementary matrices such that
+
+(1) $v(a_{1}^{(i - 1)}) > v(a_{1}^{(i)})$ for all $i > 1$, and
+
+(2) $a_{j}^{(i)} = 0$ or $v(a_{j}^{(i)}) < v(a_{1}^{(i)})$ for $j\geq 2$.
+
+Since condition (1) can only occur for finitely many $A_{i}$, it follows that we must have $a_{j}^{(i)} = 0$ for $j \geq 2$ for some $A_{i}$, i.e.,
+
+\[
+U A = A _ {i} = \left[ \begin{array}{c} a _ {1} ^ {(i)} \\ 0 \\ \vdots \\ 0 \end{array} \right]
+\]
+
+for some $U \in \mathrm{GL}(m, R)$, which is a product of elementary matrices. It remains to observe that $a_{1}^{(i)} = b$ is a gcd of the set $\{a_{1}, \ldots, a_{m}\}$. But the equation
+
+\[
+U \left[ \begin{array}{c} a _ {1} \\ \vdots \\ a _ {m} \end{array} \right] = \left[ \begin{array}{c} b \\ 0 \\ \vdots \\ 0 \end{array} \right]
+\]
+
+shows that $b \in (a_1, \ldots, a_m)$ and
+
+\[
+\left[ \begin{array}{c} a _ {1} \\ \vdots \\ a _ {m} \end{array} \right] = U ^ {- 1} \left[ \begin{array}{c} b \\ 0 \\ \vdots \\ 0 \end{array} \right]
+\]
+
+shows that $(a_1, \ldots, a_m) \subseteq (b)$, i.e., $(b) = (a_1, \ldots, a_m)$ and the lemma is proved.
+
+Given an equivalence relation $\sim$ on a set $X$, a complete set of representatives of $\sim$ is a subset $P \subseteq X$ such that $P$ has exactly one element from each equivalence class. Thus, P is a complete set of representatives of $\sim$ if each $x \in X$ is equivalent to a unique $a \in P$. The cases we wish to consider concern some equivalence relations on a commutative ring R. A complete set of nonassociates of R is a subset $P \subseteq R$ such that each element of R is an associate of a unique $b \in P$, i.e., if $a \in R$ then there is a unique $b \in P$ and a unit $u \in R^{*}$ such that b = au. Similarly, if $I \subseteq R$ is an ideal, then a complete set of residues modulo I consists of a subset of R, which contains exactly one element from each coset $a + I$. If I is the principal ideal Ra for some $a \in R$, then we speak of a complete set of residues modulo a.
+\par
+

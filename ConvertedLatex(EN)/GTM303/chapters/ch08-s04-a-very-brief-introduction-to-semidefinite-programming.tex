@@ -1,0 +1,206 @@
+\section*{8.4 A (Very) Brief Introduction to Semidefinite Programming}\addcontentsline{toc}{section}{8.4 A (Very) Brief Introduction to Semidefinite Programming}
+% Source PDF p. 324
+
+A semidefinite program, often abbreviated SDP, is the task of optimizing a linear function over a spectrahedron. Under mild assumptions, semidefinite programs can be solved in polynomial time, up to any prescribed accuracy. They have numerous applications from a wide range of areas, including optimization, discrete and combinatorial mathematics, geometry, signal processing, electrical engineering and others.
+
+To introduce semidefinite programs, we start by discussing the setting of conic programming, which is more general. Every conic program has a dual conic program, whose dual in turn is the original program. In the usual formulation, the complete symmetry between primal and dual problem gets somewhat hidden. Therefore we prefer to start with a formulation that is entirely symmetric. After that we'll pass to the standard setup.
+
+Many excellent textbooks and survey articles are available that provide much more background on theoretical or practical aspects of conic programming in general, or of semidefinite optimization in particular. See for example (in historical order) $[213]$, $[17]$, $[108]$, $[31]$, $[142]$, $[12]$, $[4]$, $[123]$, to mention just a few standard references.
+
+\par\smallskip\noindent\textbf{8.4.1} Let $V$ be a finite-dimensional $\mathbb{R}$-vector space and $C \subseteq V$ a closed convex cone. As usual let $V^{\vee}$ denote the dual vector space and $C^{*} \subseteq V^{\vee}$ the dual convex cone, and write $\langle x, y \rangle$ for the natural pairing between $x \in V$ and $y \in V^{\vee}$. Further let $v \in V$ and $w \in V^{\vee}$ be given, let $U \subseteq V$ be a linear subspace, and let $U^{\perp} = \{y \in V^{\vee} : \forall u \in U \langle u, y \rangle = 0\}$ be the subspace of $V^{\vee}$ that is orthogonal to $U$. With this data we associate the primal program
+
+\begin{equation*}
+p ^ {*} = \inf \langle x, w \rangle \quad \text { s.t. } x \in C \cap (v + U),\tag{P}
+\end{equation*}
+
+which means the problem of minimizing the linear function w on V (the (primal) objective function) over the set $C \cap (v + U) \subseteq V$. Likewise, the dual program
+
+\begin{equation*}
+p ^ {\prime *} = \inf \langle v, y \rangle \quad \text { s.t. } y \in C ^ {*} \cap (w + U ^ {\perp})\tag{$P'$}
+\end{equation*}
+
+is the problem of minimizing v, considered as a linear function on $V^{\vee}$, over the set $C^{*}\cap(w+U^{\perp})\subseteq V^{\vee}$. We point out that both primal and dual program are of the same form, and that the dual of the dual problem is again the original primal problem.
+
+\par\smallskip\noindent\textbf{8.4.2} Usually, one of $(P)$ or $(P')$ is written as the task of maximizing (instead of minimizing) a suitable linear function. If we let y = w - z in $(P')$, then $p'^{*}$ becomes
+
+\begin{equation*}
+\inf \{\langle v, w - z \rangle : z \in U ^ {\perp}, w - z \in C ^ {*} \} = \langle v, w \rangle - \sup \{\langle v, z \rangle : z \in U ^ {\perp} \cap (w - C ^ {*}) \}.
+\end{equation*}
+
+Thus we may consider the dual problem in the form
+
+\begin{equation*}
+d ^ {*} = \sup \langle v, y \rangle \quad \text { s.t. } y \in U ^ {\perp} \text { and } w - y \in C ^ {*},\tag{D}
+\end{equation*}
+
+% Source PDF p. 325
+
+giving
+
+\begin{equation*}
+d ^ {*} = \langle v, w \rangle - p ^ {\prime *}.
+\end{equation*}
+
+It is common to consider $(P)$ and $(D)$ above as the primal and dual problem pair, and we will adopt this convention in what follows.
+
+The subset $K := C \cap (v + U)$ of V is closed and convex and is called the set of feasible points for the primal program (P). The program (P) is feasible if $K \neq \varnothing$, and is strictly feasible if K contains an interior point of C. A point $x \in K$ is optimal for (P) if $\langle x, w \rangle = p^{*}$. Dually, the set $S := U^{\perp} \cap (w - C^{*})$ of feasible points for (D) is closed and convex in $U^{\perp}$. The dual program (D) is feasible (or strictly feasible) if $S \neq \varnothing$ (or if w - S contains an interior point of $C^{*}$, respectively). An optimal point for (D) is a point $y \in S$ with $\langle v, y \rangle = d^{*}$.
+
+The general duality theory of conic programs is summarized in the following theorem:
+
+\par\smallskip\noindent\textbf{8.4.3 Theorem.} Let $K$ and $S$ be the sets of feasible points for $(P)$ and $(D)$, respectively.
+
+(a) (Weak duality) For every $x \in K$ and $y \in S$ one has $\langle v, y \rangle \leq \langle x, w \rangle$. Therefore $d^* \leq p^*$, and the duality gap $\Delta := p^* - d^*$ is non-negative and satisfies $\Delta = \inf\{\langle x, w \rangle - \langle v, y \rangle: x \in K, y \in S\}$.
+
+(b) Given $x \in K$ and $y \in S$, equality $\langle x, w \rangle = \langle v, y \rangle$ holds if and only if $x$ is optimal for (P) and $y$ is optimal for (D).
+
+(c) Assume that $(P)$ is strictly feasible. Then $(D)$ is feasible if and only if $(P)$ is bounded, i.e. $p^* \neq -\infty$. If this holds, $(D)$ has an optimal point and $\Delta = 0$.
+
+(d) Dually, if (D) is strictly feasible, then (P) is feasible if and only if $d^{*} \neq \infty$. If this holds, (P) has an optimal point and $\Delta = 0$.
+
+Assertions (c) and (d) are dual to each other and are commonly referred to as strong duality.
+
+\noindent\emph{Proof.} To prove (a), write $y = w - z$ with $z \in C^*$. Then $\langle x, z \rangle \geq 0$, hence $\langle x, w \rangle \geq \langle x, w \rangle - \langle x, z \rangle = \langle x, y \rangle = \langle v, y \rangle$, where the last equality holds since $x - v \in U$ and $y \in U^\perp$. Clearly this implies the remaining assertions in (a), and it also implies (b). We now prove (d). This will also imply (c), since (c) is dual to (d).
+
+Thus assume that $(D)$ is strictly feasible. From (a) it is clear that $(P)$ can be feasible only if $(D)$ is bounded. Hence assume $d^{*} < \infty$. If $v \in U$, then x = 0 lies in K and $\langle v, y \rangle = 0$ for every $y \in S$. So $d^{*} = p^{*} = 0$, and x = 0 is an optimal point for $(P)$.
+
+We are left with the case $v \notin U$. Consider the set $H := \{y \in U^{\perp} : \langle v, y \rangle \geq d^{*}\}$, which is a closed halfspace in $U^{\perp}$ since $v \notin U$. Any point y in $H \cap (w - C^{*}) = H \cap S$ satisfies $\langle v, y \rangle = d^{*}$. If there were $y \in H$ such that $w - y \in \operatorname{int}(C^{*})$ (and hence $\langle v, y \rangle = d^{*}$), we could find $y' \in U^{\perp}$ close to y such that $\langle v, y' \rangle > \langle v, y \rangle$ (using $v \notin U$) and still $w - y' \in C^{*}$ holds. This would mean $y' \in H$ and $\langle v, y' \rangle > d^{*}$, a contradiction. Therefore the intersection $(w - H) \cap \operatorname{int}(C^{*})$ must be empty. By Theorem 8.1.5(a) there exists a hyperplane in $V^{v}$ that separates the two convex sets, namely an element $x \neq 0$ in V such that
+
+% Source PDF p. 326
+
+\begin{equation*}
+\sup \{\langle x, z \rangle : z \in w - H \} \leq \inf \{\langle x, \mu \rangle : \mu \in C ^ {*} \}.\tag{8.12}
+\end{equation*}
+
+The right-hand infimum is 0 since otherwise it would be $-\infty$, contradicting $H \neq \emptyset$. This shows that $x \in (C^{*})^{*} = C$, and it means that every $y \in H$ satisfies $\langle x, w - y \rangle \leq 0$. In other words, the closed halfspace $H = \{y \in U^{\perp} : \langle v, y \rangle \geq d^{*}\}$ of $U^{\perp}$ is contained in $\{y \in U^{\perp} : \langle x, y \rangle \geq \langle x, w \rangle\}$.
+
+This means that there is some constant $c \geq 0$ for which $x \in cv + U$, and also that
+
+\begin{equation*}
+\langle x, w \rangle = c d ^ {*}\tag{8.13}
+\end{equation*}
+
+in case c > 0. We claim that c = 0 leads to a contradiction. Indeed, this would mean $x \in U$, thus implying $\langle x, y \rangle = 0$ for every $y \in H$, and hence $\langle x, w \rangle \leq 0$ by (8.12). On the other hand, the assumption that (D) is strictly feasible means that there is $y \in U^{\perp}$ with $w - y \in \operatorname{int}(C^{*})$. Thus $\langle x, w - y \rangle > 0$ since $x \in C$, $x \neq 0$. But $\langle x, y \rangle = 0$, so $\langle x, w \rangle > 0$, contradicting $\langle x, w \rangle \leq 0$.
+
+We conclude that c > 0, and so $x^{*} = \frac{x}{c} \in C \cap (v + U)$ is a feasible point for $(P)$. Moreover (8.13) gives $\langle x^{*}, w \rangle = d^{*}$. In particular, $x^{*}$ is an optimal point for $(P)$, and the duality gap is zero. The theorem is proved. \hfill\(\square\)
+
+\par\smallskip\noindent\textbf{8.4.4 Remark.} If $(P)$ is strictly feasible in Theorem 8.4.3, strong duality (c) gives an a priori criterion for optimality of a feasible point x of $(P)$. Namely, x is optimal for $(P)$ (if and) only if there exists a feasible point y for $(D)$ with $\langle x, w \rangle = \langle v, y \rangle$.
+
+\par\smallskip\noindent\textbf{8.4.5 Remark.} If we use coordinates, the conic program takes the following more “concrete” form. If $C, C^{*} \subseteq R^{n}$ are closed convex cones dual to each other, the primal program (P) has the form
+
+\begin{equation*}
+p ^ {*} = \inf \langle x, w \rangle \quad \text { s.t. } x \in C \text { and } \langle x, u _ {j} \rangle = b _ {j} (j = 1, \dots , m)\tag{8.14}
+\end{equation*}
+
+where $w, u_1, \ldots, u_m \in \mathbb{R}^n$ and $b = (b_1, \ldots, b_m) \in \mathbb{R}^m$, and where we may assume that the $u_i$ are linearly independent. The corresponding dual program $(D)$ is
+
+\begin{equation*}
+d ^ {*} = \sup \langle b, y \rangle \quad \text { s   .   t   . } y \in \mathbb {R} ^ {m} \text { and } w - \sum_ {j = 1} ^ {m} y _ {j} u _ {j} \in C ^ {*}.\tag{8.15}
+\end{equation*}
+
+Indeed, choose $v \in R^{n}$ with $\langle v, u_{j} \rangle = b_{j}$ for all j (such v exists by linear independence of the $u_{i}$), and let $U = \text{span}(u_{1}, \ldots, u_{m})^{\perp} \subseteq \mathbb{R}^{n}$. Then any element $\mu \in U^{\perp} = \text{span}(u_{1}, \ldots, u_{m})$ has the form $\mu = \sum_{j=1}^{m} y_{j} u_{j}$ with $y = (y_{1}, \ldots, y_{m}) \in \mathbb{R}^{m}$. Such $\mu$ satisfies $\langle v, \mu \rangle = \sum_{j} b_{j} y_{j} = \langle b, y \rangle$, which in view of 8.4.2 gives the dual program (8.15).
+
+\par\smallskip\noindent\textbf{8.4.6 Remark.} The best known instance of conic programming is linear programming (LP). Here the cone in question is the positive orthant $C = R_{+}^{n}$, which is a self-dual cone in $R^{n}$. A linear program may be given as $p^{*} = \inf\{\langle x, w \rangle: x \geq 0, Ax = b\}$ where $w \in R^{n}, b \in R^{m}$ are (column) vectors and A is a matrix of size $m \times n$, and where $\geq$ denotes componentwise inequality between two vectors. The corresponding dual linear program is $d^{*} = \sup\{\langle b, y \rangle: y \in R^{m}, A^{\top}y \leq w\}$ (Remark
+
+% Source PDF p. 327
+
+\par\smallskip\noindent\textbf{8.4.2}). As a consequence of the duality theory of polyhedra, linear programs have stronger duality properties than general conic programs:
+
+\par\smallskip\noindent\textbf{8.4.7 Proposition.} (Strong duality for LP) If a linear program $(P)$ is feasible and bounded (meaning that $p^{*} \neq \pm\infty$), then the dual linear program $(D)$ is feasible (and bounded) as well. Moreover then, both $(P)$ and $(D)$ have optimal points, and the duality gap vanishes, i.e. $d^{*} = p^{*}$.
+
+\noindent\emph{Proof.} We consider the linear program $p^* = \inf \{\langle x, w \rangle : Ax = b, x \geq 0\}$ with dual program $d^* = \sup \{\langle b, y \rangle : A^\top y \leq w\}$, as in 8.4.6. Assume $p^* \in \mathbb{R}$, so (P) is feasible and bounded. By Exercise 8.1.24, the infimum $p^*$ is a minimum, so (P) has an optimal point $x^*$. Let $c \leq p^*$ be a real number and let $\tilde{A} = \binom{A}{w^\top} \in \mathrm{M}_{(m+1) \times n}, \tilde{b} = \binom{b}{c} \in \mathbb{R}^{m+1}$. We use Farkas' lemma (Exercise 8.1.25) twice, as follows. If $c = p^*$ then, since $x^* \geq 0$ satisfies $\tilde{A}x^* = \tilde{b}$, this lemma implies that there is no $\tilde{y} \in \mathbb{R}^{m+1}$ with $\tilde{A}^\top \tilde{y} \geq 0$ and $\tilde{b}^\top \tilde{y} < 0$. Writing $\tilde{y} = \binom{y}{a}$ with $y \in \mathbb{R}^m$ and $a \in \mathbb{R}$, this means for $(y, a) \in \mathbb{R}^m \times \mathbb{R}$ that
+
+\begin{equation*}
+A ^ {\top} y + a w \geq 0 \text { implies } \langle b, y \rangle + a p ^ {*} \geq 0.\tag{8.16}
+\end{equation*}
+
+Now let $c < p^*$. Since there is no $x \in \mathbb{R}^n$ with $x \geq 0$ and $\tilde{A}x = \tilde{b}$ Farkas' lemma implies that there is $\tilde{y} \in \mathbb{R}^{m+1}$ with $\tilde{A}^\top \tilde{y} \geq 0$ and $\tilde{b}^\top \tilde{y} < 0$. Rewriting this as before, it means that there is $(y, a) \in \mathbb{R}^m \times \mathbb{R}$ with $A^\top y + aw \geq 0$ and $\langle b, y \rangle + ac < 0$. By (8.16) we have $\langle b, y \rangle + ap^* \geq 0$, which implies $a > 0$ since $c < p^*$. Therefore $A^\top(-\frac{y}{a}) \leq w$ and $\langle b, -\frac{y}{a} \rangle > c$ hold, showing that $-\frac{y}{a}$ is a feasible point for $(D)$ and that $d^* > c$. Since this argument works for every $c < p^*$ we conclude $d^* = p^*$. Finally $(D)$ has an optimal point, again by Exercise 8.1.24.
+
+\par\smallskip\noindent\textbf{8.4.8 Remark.} Semidefinite programming (SDP) is conic programming with respect to the psd symmetric matrix cone $S_{+}^{d}$. Recall that this cone is self-dual with respect to the trace inner product on $S^{d}$ (8.2.2). A semidefinite program is usually written in the form
+
+\begin{equation*}
+p ^ {*} = \inf _ {X \in K} \langle X, A \rangle , \quad K = \left\{X \in \mathbb {S} ^ {d}: X \succeq 0, \langle X, A _ {i} \rangle = b _ {i} (i = 1, \dots , n) \right\}\tag{P}
+\end{equation*}
+
+where $A, A_1, \ldots, A_n \in \mathbb{S}^d$ and $b = (b_1, \ldots, b_n) \in \mathbb{R}^n$, and where $A_1, \ldots, A_n$ are linearly independent. The dual semidefinite program is
+
+\begin{equation*}
+d ^ {*} = \sup _ {y \in S} \langle b, y \rangle , \quad S = \left\{y \in \mathbb {R} ^ {n}: \sum_ {i = 1} ^ {n} y _ {i} A _ {i} \preceq A \right\}.\tag{D}
+\end{equation*}
+
+Both the primal and the dual feasible set are spectrahedra. Clearly, semidefinite programs generalize linear programs, the latter corresponding to semidefinite programs described by diagonal matrices. Note that $(P)$ is strictly feasible if and only if K contains a matrix $X > 0$, and $(D)$ is strictly feasible if and only if $\sum_{i} y_{i} A_{i} < A$ for some vector $y \in R^{n}$. Apart from the general features of conic duality 8.4.3, we point out that if $X \in S^{d}$ resp. $y \in R^{n}$ are primal resp. dual feasible points, then both are optimal if and only if $\langle X,A\rangle=\sum_{i}y_{i}\langle X,A_{i}\rangle$, or equivalently, $XA=\sum_{i}y_{i}XA_{i}$. This is statement 8.4.3(b), combined with the last statement in Proposition 8.2.2.
+
+% Source PDF p. 328
+
+Strong duality, in the form 8.4.7 that holds for linear programs, is usually not satisfied for semidefinite programs. A semidefinite program may be feasible and bounded while its dual is still infeasible. Also, when both the program and its dual are feasible, there may still be a non-zero duality gap, and/or the programs need not have optimal points. For examples we refer to Exercise 8.4.1.
+
+The use of semidefinite programming for polynomial optimization will be discussed in Section 8.5 in greater detail. Here we only sketch two sample applications of SDP:
+
+\par\smallskip\noindent\textbf{8.4.9} (The max-cut problem) Let $G = (V, E, w)$ be a finite weighted graph. So V is a finite set (the vertices), $E \subseteq \binom{V}{2}$ is a set of two-element subsets of V (the edges), and $w_{ij} = w_{ji} \geq 0$ is a non-negative real number for every edge $\{i, j\} \in E$. The max-cut problem is the task of partitioning the vertices V into two disjoint subsets $V_{1}, V_{2}$, in such a way that
+
+\begin{equation*}
+\gamma = \sum_ {i \in V _ {1}, j \in V _ {2}} w _ {i j}
+\end{equation*}
+
+is maximized. For example, if $G$ is given by
+
+\begin{center}\adjustbox{max width=.9\linewidth,max height=.38\textheight}{\includegraphics{images/04357e86529c213378d135856c9f154b6eac4668c6794dd90f3bff0aa3789dd6.jpg}}\end{center}
+
+then $(V_{1}, V_{2}) = (\{a, b, e\}, \{c, d\})$ gives $\gamma = 16$, while $(V_{1}, V_{2}) = (\{a, c, d\}, \{b, e\})$ gives $\gamma = 17$. The maximum $\gamma = 18$ is achieved for $(V_{1}, V_{2}) = (\{a, c, d, e\}, \{b\})$. The general problem of finding a maximal cut is known to be computationally hard (technically speaking it is NP-hard).
+
+To model the problem mathematically we assume $V = \{1, \ldots, n\}$. So a partition $(V_1, V_2)$ of $V$ can be identified with a vector $x = (x_1, \ldots, x_n) \in \mathbb{R}^n$ satisfying $x_i^2 = 1$ for $i = 1, \ldots, n$. Setting $w_{ij} = 0$ if $\{i, j\} \notin E$, the partition $x$ gives the value
+
+\begin{equation*}
+\gamma (x) = \frac {1}{4} \sum_ {i, j \in V} (1 - x _ {i} x _ {j}) w _ {i j},
+\end{equation*}
+
+and this expression has to be maximized over all vectors $x \in \{1, -1\}^{n}$.
+
+A celebrated result of Goemans and Williamson [73] uses semidefinite programming to give a polynomial-time approximation for this problem. Indeed, we may write
+
+\begin{equation*}
+\operatorname{maxcut} (G) = \frac {1}{4} \max \left\{\langle E _ {n} - X, W \rangle : X = \left(x _ {i j}\right) \succeq 0, \operatorname{rk} (X) = 1, x _ {i i} = 1 \forall i \right\}\tag{8.17}
+\end{equation*}
+
+% Source PDF p. 329
+
+where $W = (w_{ij}) \in \mathbb{S}^{n}$ and $E_{n}$ is the all-one matrix. Removing the rank condition turns this into an SDP:
+
+\begin{equation*}
+\sigma (G) = \frac {1}{4} \max \left\{\langle E _ {n} - X, W \rangle : X = \left(x _ {i j}\right) \succeq 0, x _ {i i} = 1 \forall i \right\}.\tag{8.18}
+\end{equation*}
+
+Thereby the maximum gets increased, $\text{maxcut}(G) \leq \sigma(G)$. Goemans and Williamson proved that the increase is universally bounded by a constant factor not much bigger than one: $\sigma(G) \leq c \cdot \text{maxcut}(G)$ holds with $c = \frac{\pi}{2} \max_{\theta \in R} \frac{1 - \cos \theta}{\theta} \approx 1.1382$. It is easy to see that both the semidefinite program 8.18 and its dual are strictly feasible (check this).
+
+\par\smallskip\noindent\textbf{8.4.10} For another application of semidefinite programming, let $A \in S^{n}$ be a symmetric matrix, and let $\lambda_{A} = (\lambda_{1}, \ldots, \lambda_{n})$ be the vector of eigenvalues of A, listed in decreasing order $\lambda_{1} \geq \cdots \geq \lambda_{n}$. We show how to find the largest eigenvalue of A by a semidefinite program. More generally, we can determine the sum
+
+\begin{equation*}
+s _ {k} (A) := \lambda_ {1} + \dots + \lambda_ {k}
+\end{equation*}
+
+of the k largest eigenvalues in this way:
+
+\par\smallskip\noindent\textbf{8.4.11 Theorem.} For every real symmetric matrix $A \in \mathbb{S}^n$ and for $k = 1, \ldots, n$, one has
+
+\begin{equation*}
+s _ {k} (A) = \max \left\{\operatorname{tr} (A X): X \in \mathbb {S} ^ {n}, \operatorname{tr} (X) = k, 0 \preceq X \preceq I \right\}.\tag{8.19}
+\end{equation*}
+
+\noindent\emph{Proof.} Let $\lambda_{1}\geq\cdots\geq\lambda_{n}$ be the eigenvalues of A. Neither side in (8.19) changes if A is replaced with $SAS^{\top}$ where $S\in O(n)$. So we may assume that $A=\mathrm{diag}(\lambda)$ is diagonal, with $\lambda=(\lambda_{1},\ldots,\lambda_{n})$. Let $K=\{X\in\mathbb{S}^{n}:tr(X)=k,0\preceq X\preceq I\}$ be the feasible set of the semidefinite program. Since $P:=E_{11}+\cdots+E_{kk}$ lies in K and satisfies $\mathrm{tr}(AP)=s_{k}(A)$, the inequality “ $\leq$ ” is clear in (8.19). For the converse note that K is compact, so the maximum in (8.19) will be taken at an extreme point of K (Exercise 8.1.8). Let $D_{n}\subseteq S^{n}$ be the subspace of diagonal matrices. Every extreme point X of K is $O(n)$-conjugate to an extreme point Y of $D_{n}\cap K$. Now $D_{n}\cap K$ is a polyhedron, and hence a polytope since it is compact. It is easy to see that the extreme points of $D_{n}\cap K$ are the diagonal matrices with exactly k entries one and all other entries zero. Indeed, if $X=\mathrm{diag}(x_{1},\ldots,x_{n})$ is an extreme point of $D_{n}\cap K$ then $x_{i}\in\{0,1\}$ for at least n-1 indices i (Exercise 8.1.26), and therefore for all i. We conclude that the extreme points of K are the $O(n)$-conjugates of the matrix P, and hence K is the convex hull of the $O(n)$-orbit of P under this action. In other words, K is the $O(n)$-orbitope of P.
+\par
+% Source PDF p. 329
+
+In particular, the right-hand maximum in (8.19) is equal to $\operatorname{tr}(AX)$ for $X = SPS^{\top}$ with some matrix $S \in O(n)$. Since $\operatorname{tr}(AX) = \operatorname{tr}(S^{\top}AS \cdot P)$, and since the diagonal $D(S^{\top}AS)$ is contained in the permutahedron $\Pi(\lambda)$ by Lemma 8.2.11, we have
+
+\begin{equation*}
+\operatorname{tr}(AX)\leq \max_{\substack{I\subseteq [n]\\ |I| = k}}\sum_{i\in I}\lambda_{i} = \sum_{i = 1}^{k}\lambda_{i} = s_{k}(A).
+\end{equation*}
+\par
+% Source PDF p. 330
+
+\par\smallskip\noindent\textbf{8.4.12 Corollary.} $s_k(A + B) \leq s_k(A) + s_k(B)$ for all $A, B \in \mathbb{S}^n$ and $1 \leq k \leq n$.
+
+\noindent\emph{Proof.} Let $K = \{X \in S^{n} : \operatorname{tr}(X) = k, 0 \preceq X \preceq I\}$, and let $A, B \in S^{n}$. By the previous theorem there is $X \in K$ with $s_{k}(A + B) = \langle A + B, X \rangle$. On the other hand, $\langle A, X \rangle \leq s_{k}(A)$ and $\langle B, X \rangle \leq s_{k}(B)$ hold by the same theorem, which implies the assertion. \hfill\(\square\)
+
+\par\smallskip\noindent\textbf{8.4.13 Remark.} If the tuples $\lambda_{A}$ and $\lambda_{B}$ of eigenvalues of A and B are given, Corollary 8.4.12 gives some restrictions for the possible eigenvalues of $A + B$. For a long time, the question of describing, for given $\lambda_{A}$ and $\lambda_{B}$, all possible eigenvalue tuples of $A + B$ was a famous open problem (the Horn Conjecture, 1962). The conjecture was finally settled in the affirmative by Knutson and Tao in 1999 [110].
+\par
+

@@ -1,0 +1,134 @@
+\subsection*{Arithmetized Completeness}\addcontentsline{toc}{subsection}{Arithmetized Completeness}
+% Source PDF p. 236
+
+We will give an alternative approach to the Second Incompleteness Theorem relying on formalizing the Completeness Theorem. Hilbert and Bernays showed that Gödel's proof of the Completeness Theorem can be formalized in PA. We will sketch an argument formalizing Henkin's proof of the Completeness Theorem.
+
+Let $L = \{+, \cdot, <, 0, 1\}$ be the language of arithmetic. While we state results for L-theories, it would work for any recursively axiomatized consistent theory in a computable language once we develop an appropriate notion of Gödel codes for formulas in that language.
+\par
+% Source PDF p. 236
+
+\noindent\textbf{Theorem 13.43} Let T be a consistent primitive recursive L-theory. There is a formula $\Theta(v)$ such that $\mathrm{PA} + \mathrm{Con}(T)$ proves that $\Theta$ defines a maximal consistent L-theory extending T.
+
+\noindent\textit{Proof} Let $\phi_{0},\phi_{1},\ldots$ be a primitive recursive listing of all $L^{*}$-sentences. To build a maximal consistent extension of T, we must build a consistent path through the tree below.
+
+\begin{center}\includegraphics[width=.72\linewidth,height=.42\textheight,keepaspectratio]{images/e73ac4ca4a63fa2a2cdc45fcb9f019a985f542f6338ed9f822bb2aab25b714cb.jpg}\end{center}
+
+One canonical way to do this is to choose the left-most consistent path. Let $T_0 = T$. Given $T_n$, if $T_n \cup \{\phi_n\}$ is consistent, let $T_{n+1} = T_n \cup \{\phi_n\}$; otherwise let $T_{n+1} = T_n \cup \{\neg \phi_n\}$. Using Lemma 3.18 (iii), we inductively show that each $T_n$ is consistent. Then $\Sigma = \bigcup T_n$ is maximal consistent.
+
+% Source PDF p. 237
+
+This argument can be formalized in PA + Con(T). For a finite sequence $\sigma = (\sigma(0), \ldots, \sigma(n)) \in 2^{n+1}$, let $^{5}$
+
+\[
+\psi_ {\sigma} = \bigwedge_ {\sigma (i) = 0} \phi_ {i} \wedge \bigwedge_ {\sigma (i) = 1} \neg \phi_ {i}.
+\]
+
+We say that $\sigma$ is a $\Sigma$-approximation if for all $m \leq n$
+
+\[
+\sigma (m) = 0 \Leftrightarrow \psi_ {\sigma | m} \wedge \phi_ {m} \text {   is   consistent   with   } T.
+\]
+
+Suppose $\sigma = (\sigma(0),\ldots,\sigma(n-1))$ is a $\Sigma$-approximation. Then $T + \psi_{\sigma}$ is consistent; then, formalizing the proof of Lemma 3.18 (iii), we can prove in $\mathrm{PA} + \mathrm{Con}(T)$ that at least one of $T + \psi_{\sigma} \wedge \phi_m$ and $T + \psi_{\sigma} \wedge \neg \phi_m$ is consistent. Then exactly one of $\sigma,0$ and $\sigma,1$ is a $\Sigma$-approximation. It then follows, by induction, that there is a unique $\Sigma$-approximation of length $n$ for each $n$ and that $\Sigma = \{\phi_i : \text{there is a } \Sigma\text{-approximation } \sigma \text{ with } \sigma(i) = 0\}$ is the maximal consistent extension of $T$.
+
+We can define $\Theta(\lceil\phi\rceil)$ if and only if $\phi=\phi_{i}$, and there is a $\Sigma$-approximation $\sigma$ with $\sigma(i)=0$. $\square$
+
+Suppose $\mathcal{M} \models \mathrm{PA} + \mathrm{Con}(T)$. We obtain a maximal consistent L-theory $T_{1} \supseteq T$ by taking $\{\phi : \mathcal{M} \models \Theta(\lceil \phi \rceil)\}$, but even more is true. In M there will be arbitrarily large nonstandard numbers that M thinks are Gödel codes for formulas. Think of these as “nonstandard formulas.” The formula $\Theta$ will also make decisions about these nonstandard formulas, and it will do so such that if a codes a formula and b codes its negation $\mathcal{M} \models \Theta(a)$ or $\mathcal{M} \models \Theta(b)$ but not both. Also, if a is an element of M that M believes codes a proof of a formula coded by b and $\mathcal{M} \models \Theta(c)$ for all of the premises c used in a, then $\mathcal{M} \models \Theta(b)$.
+
+Let $L^{*}$ be the language obtained by adding constant symbols $\{c_{i}: i \in M\}$. We can extend our Gödel coding to $L^{*}$ by coding the constant $c_{i}$ by $\langle 6, i \rangle$. The next exercise will ask you to show that Theorem 4.9 can be done formally.
+\par
+% Source PDF p. 237
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 13.44} Suppose T is a consistent primitive recursive L-theory. Show that there is $T^{*}$, a consistent primitive recursive $L^{*}$-theory containing T such that every $L^{*}$-theory extending $T^{*}$ has the witness property. Convince yourself that this is provable in PA + Con(T).
+
+% OCR page-note fragment: $\sigma (i) = 1$
+
+% OCR page-note fragment: $\sigma$
+
+\footnotetext[5]{It may seem more natural to think of $\sigma$ as the characteristic function and take $\phi_{i}$ when $\sigma(i)=1$, but our choice here corresponds to branching left whenever it is consistent and ultimately finding a left-most path through the tree.}
+
+% OCR page-note fragment: $\phi_{i}$
+
+% Source PDF p. 238
+
+If $\mathcal{M} \models \mathrm{PA} + \mathrm{Con}(T)$ is nonstandard, then M will have constants $(c_{a}; a \in M)$ and M will believe the theory $T^{*}$ has the witness property for both standard and nonstandard formulas.
+
+\end{exercise}
+
+We now fix $T \supseteq PA$ a recursively axiomatized consistent extension of PA. By Craig's Trick 13.36, we may assume T has a primitive recursive axiomatization. Let $T^{*}$ be as in the exercise above. Then
+
+$\mathrm{PA} + \mathrm{Con}(T) \vdash \mathrm{Con}(T^{*})$ and $T^{*}$ has the witness property.
+
+We can apply Lemma 13.43 to $T^*$ to obtain a formula $\Theta_T$ such that in any model $\mathcal{M} \models \mathrm{PA} + \mathrm{Con}(T)$, $\mathcal{M}$ believes $\Theta_T$ defines a maximal consistent $\mathcal{L}^*$-theory containing $T$ with the witness property.
+
+We use $\Theta_T$ to build a Henkin model as in Chap. 4. Define a relation $E$ on $M^2$ by
+
+\[
+i E j \Leftrightarrow \mathcal {M} \models \Theta_ {T} (\lceil c _ {i} = c _ {j} \rceil).
+\]
+\par
+% Source PDF p. 238
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 13.45} Argue as in Chap. 4 that $E$ is an equivalence relation on $\mathcal{M}$.
+
+\end{exercise}
+
+Using induction in $\mathcal{M}$, we can choose a least element of each equivalence class. Let $N = \{i \in M : \mathcal{M} \models \forall j < i \Theta_T(\lceil c_j \neq c_i \rceil)\}$.
+
+We can interpret the symbols of $\mathcal{L}$ to make $N$ into an $\mathcal{L}$-structure $\mathcal{N}$. By the witness property, there is $j \in M$ such that $\mathcal{M} \models \theta(\lceil c_j = 0 \rceil)$, and there is a unique $i \in N$ such that $iEj$. Arguing as in Chap. 4, we must have $\mathcal{M} \models \Theta_T(\lceil c_i = 0 \rceil)$ for some $i$. Let $0^{\mathcal{N}} = i$. We can similarly interpret 1 as $1^{\mathcal{N}} \in N$.
+
+Arguing as in Chap. 4, if $i \in N$ and $j \in N$, by the witness property there is $k \in \mathcal{N}$ such that $\mathcal{M} \models \Theta_T(\lceil c_i + c_j = c_k \rceil)$. This gives a well defined binary function $+\mathcal{N}$. Similarly we can interpret $\cdot^{\mathcal{M}}$. Finally, we can interpret $<^{\mathcal{N}}$ as $\{(i,j) \in N^2 : \mathcal{M} \models \Theta(\lceil c_i < c_j \rceil)\}$. Arguing as in Chap. 4, if $i_1, \ldots, i_n \in N$, then $\mathcal{N} \models \phi(\overline{a})$ if and only if $\mathcal{M} \models \Theta_T(\lceil \phi(\lceil \phi(c_{i_1}, \ldots, c_{i_n}) \rceil)$. In particular, $\mathcal{N} \models T$.
+\par
+% Source PDF p. 238
+
+\noindent\textbf{Lemma 13.46} $\mathcal{M}$ is isomorphic to an initial segment of $\mathcal{N}$
+
+\noindent\textit{Proof} In M we can recursively define a function f such that $f(0) = 0^{\mathcal{M}}$ and $f(n + 1) = f(n) +^{\mathcal{N}} 1$. We do that as follows. We say that a finite sequence $\sigma = (\sigma(0), \ldots, \sigma(n))$ is an f-approximation if $\sigma(0) = 0^{\mathcal{N}}$ and $\forall i < n\sigma(n + 1)\Theta_{T}(\lceil c_{\sigma(i + 1)} = c_{\sigma(i) + 1} \rceil)$. Argue, by induction, that M believes there is a unique f-approximation of length n. Then $f(n) = m$ if and only if there is an f approximation $\sigma$ with $n \in \text{dom}(\sigma)$ and $\sigma(n) = m$. We leave as an exercise that if i < j, then $f(i) <^{\mathcal{N}} f(j)$. Finally, the exercise below shows that if $a \in f(\mathcal{M}), b \in N$, and $b <^{\mathcal{N}} a$, then $b \in f(\mathcal{M})$. Thus $f(\mathcal{M})$ is an initial segment of N.
+
+% Source PDF p. 239
+
+We first argue that f must preserve addition. Suppose not. Then, by induction, there are $a \in M$ and least b such that $f(a + b) \neq f(a) + ^{\mathcal{N}} f(b)$. By construction, $b \neq 1$. Thus, by induction,
+
+\[
+\begin{array}{r l} f (a + b) & = f ((a + (b - 1) + 1) \\ & = f (a + (b - 1)) + ^ {\mathcal {N}} 1 ^ {\mathcal {N}} \\ & = (f (a) + ^ {\mathcal {N}} f (b - 1)) + ^ {\mathcal {N}} 1 ^ {\mathcal {N}} \\ & = f (a) + ^ {\mathcal {N}} f (b), \end{array}
+\]
+
+a contradiction. We leave as an exercise that a similar argument shows that f preserves multiplication. $□$
+\par
+% Source PDF p. 239
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 13.47}
+
+(a) Prove that f is order preserving and hence injective.
+
+(b) Prove, using induction in $\mathcal{M}$, that if $b \in N$ and $b < f(a)$ for some $a \in \mathcal{M}$, then $b = f(c)$ for some $c \in M$ with $c < a$.
+
+(c) Prove that f preserves multiplication.
+
+\end{exercise}
+
+One might wonder if this map can be an isomorphism, but this is never possible. Consider what happens when $\mathcal{M}$ is the standard model $\mathbb{N}$. We have that $\mathrm{Th}(\mathcal{N}) = \{\phi : \mathbb{N} \models \Theta_T(\lceil \phi \rceil)\}$. But, by Exercise 11.18, this is an arithmetic set and, by Theorem 13.6, $\mathrm{Th}(\mathbb{N})$ is not arithmetic. Thus $\mathcal{N} \not\equiv \mathbb{N}$. Indeed, starting with $\mathcal{M} = \mathbb{N}$, our construction of a left-most path produces a complete theory $T$ that is recursive in $0'$ (see Corollary 12.27) and thus $\Delta_2^0$.
+
+Using the Diagonalization Lemma, we can see that this happens in all models. By Diagonalization, we can find a sentence $\psi$ such that
+
+\[
+\mathrm{PA} \vdash \psi \leftrightarrow \neg \Theta_ {T} \lceil \psi \rceil).
+\]
+
+But then
+
+\[
+\mathcal {M} \models \psi \Leftrightarrow \mathcal {N} \models \neg \psi ,
+\]
+
+so $M \not\equiv N$. We have produced non-elementarily equivalent models of PA, giving another proof of the First Incompleteness Theorem.
+
+Since $\mathcal{M} \not\equiv \mathcal{N}$, we know that the embedding $f: \mathcal{M} \to \mathcal{N}$ is not surjective. Thus $\mathcal{M}$ is a proper initial segment of $\mathcal{N}$.
+\par
+

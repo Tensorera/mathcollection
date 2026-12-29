@@ -1,0 +1,448 @@
+\section*{7.4 The Hilbert Nullstellensatz}\addcontentsline{toc}{section}{7.4 The Hilbert Nullstellensatz}
+% Source PDF p. 328
+
+The main purpose of this section is to prove the following Nullstellensatz (theorem on zeroes).
+\par
+% Source PDF p. 328
+
+\noindent\textbf{Theorem 7.40} (HILBERT NULLSTELLENSATZ) Let $K$ be a field, $L$ an algebraically closed extension field of $K$, and $f, g_1, \ldots, g_m \in K[X_1, \ldots, X_n]$. Then the following are equivalent:
+
+(i) For all $z \in L^{n}$, $g_{1}(z) = \cdots = g_{m}(z) = 0$ implies $f(z) = 0$.
+
+(ii) There exists $0 < s \in \mathbb{N}$ with $f^s \in \operatorname{Id}(g_1, \ldots, g_m)$.
+
+Condition (ii) above can also be read as “$f \in \text{rad}(\text{Id}(g_1, \ldots, g_m))$,” and the validity of this condition can be decided by means of the algorithm RADICALMEMTEST of Corollary 6.41. The theorem thus allows us to decide a property of $f, g_1, \ldots, g_m$ which concerns geometric configurations in $L^n$ by means of a computation that takes place in $K[X_1, \ldots, X_n]$. The most natural example to think of throughout this section is of course $K = Q$ and $L = C$.
+
+Before we tackle the proof of the Hilbert Nullstellensatz, we give an alternate formulation which uses some terminology that is common in algebraic geometry. Let $K'$ be an extension field of $K$, $z \in (K')^n$, and $P \subseteq K[X_1, \ldots, X_n]$. Then we say that $z$ is a zero of $P$ if it is a zero of every $p \in P$. The variety of $P$ in $(K')^n$ is the set of all zeroes of $P$ in $(K')^n$. It is clear that every zero of $P$ is a zero of $\operatorname{Id}(P)$ and vice versa, so that the varieties of $P$ and $\operatorname{Id}(P)$ are equal. If $V \subseteq (K')^n$ and $f \in K[X_1, \ldots, X_n]$, then we say, rather obviously, that $f$ vanishes on $V$ if $f(z) = 0$ for all $z \in V$. It is now easy to see that the statement of the Hilbert Nullstellensatz can be rephrased as follows.
+
+% Source PDF p. 329
+
+(HILBERT NULLSTELLENSATZ, ALTERNATE FORMULATION) Let $L$ be an algebraically closed extension field of $K$ and $I$ an ideal of $K[X_1, \ldots, X_n]$. Then $\operatorname{rad}(I)$ consists of precisely those $f \in K[X_1, \ldots, X_n]$ that vanish on the variety of $I$ in $L^n$.
+
+There is now an immediate corollary, which will of course not be used until the Hilbert Nullstellensatz has been proved. Recall that a radical ideal is an ideal that equals its radical.
+\par
+% Source PDF p. 329
+
+\noindent\textbf{Corollary 7.41} Let $L$ be an algebraically closed extension field of $K$. Then a radical ideal of $K[X_1, \ldots, X_n]$ consists of precisely those polynomials that vanish on its variety in $L^n$. If $I_1$ and $I_2$ are radical ideals of $K[X_1, \ldots, X_n]$, then $I_1 = I_2$ iff the varieties of $I_1$ and $I_2$ in $L^n$ agree.
+
+Our proof of the Hilbert Nullstellensatz relies strongly on Gröbner bases; only elementary ring and field theory are being used otherwise. We begin with several results that are instrumental in the proof and are also interesting in their own right. Throughout this section, K will be a field.
+\par
+% Source PDF p. 329
+
+\noindent\textbf{Proposition 7.42} Let I be a zero-dimensional prime ideal of the polynomial ring $K[X_{1},\ldots,X_{n}]$, and let G be the reduced Gröbner basis of I w.r.t. the inverse lexicographical term order $\leq$, where $X_{n} \gg \cdots \gg X_{1}$. Then the following hold:
+
+(i) $I$ is maximal.
+
+(ii) $G$ has $n$ elements $g_{1}, \ldots, g_{n}$, and $\mathrm{HM}(g_{i}) = X_{i}^{\nu_{i}}$ with $\nu_{i} \geq 1$ for $1 \leq i \leq n$. (In particular, $g_{i} \in K[X_{1}, \ldots, X_{i}]$ for $1 \leq i \leq n$.)
+
+\noindent\textit{Proof} We proceed by induction on $n$. The case $n = 1$ is trivial: $K[X]$ is a PID, and every non-trivial prime ideal is maximal (Proposition 1.97). Now assume that $n > 1$. Let $I_{n-1}$ be the elimination ideal of $I$ w.r.t. $\{X_1, \ldots, X_{n-1}\}$ and $G_{n-1} = G \cap K[X_1, \ldots, X_{n-1}]$. It is easy to see that $I_{n-1}$ is a prime ideal of $K[X_1, \ldots, X_{n-1}]$, and it is zero-dimensional by Lemma 6.50 (ii). By induction hypothesis and Proposition 6.15, $I_{n-1}$ is a maximal ideal of $K[X_1, \ldots, X_{n-1}]$, and $G_{n-1} = \{g_1, \ldots, g_{n-1}\}$ with $\mathrm{HM}(g_i) = X_i^{\nu_i} (\nu_i \geq 1)$ for $1 \leq i \leq n-1$. The set
+
+\[
+\fitformula{N = \{f \in I \mid \mathrm{HM} (f) = X _ {n} ^ {\nu}, f \text {   in   normal   form   modulo   } G _ {n - 1} \}}
+\]
+
+is not empty because $I$ contains a non-constant univariate polynomial in $X_{n}$. Let $g_{n} \in N$ be of minimal degree in $X_{n}$, say $\mathrm{HM}(g_n) = X_n^{\nu_n}$. Then $\nu_{n} \geq 1$ since $I$ is proper. $\{g_1, \ldots, g_n\}$ is a Gröbner basis w.r.t. $\leq$ by Lemma 5.66, and it is even a reduced Gröbner basis by the choice of $g_{n}$. To prove (ii), it remains to show that $I = \operatorname{Id}(g_1, \ldots, g_n)$. The inclusion “$\supseteq$” is trivial. Assume for a contradiction that there exists $0 \neq f \in I \setminus \operatorname{Id}(g_1, \ldots, g_n)$.
+
+% Source PDF p. 330
+
+We may assume w.l.o.g. that $f$ is in normal form modulo $\{g_1, \ldots, g_n\}$. Regarding $f$ as an element of $K[X_1, \ldots, X_{n-1}][X_n]$, we may write
+
+\[
+\fitformula{f = \sum_ {i = 0} ^ {r} h _ {i} X _ {n} ^ {i}}
+\]
+
+with $h_i \in K[X_1, \ldots, X_{n-1}]$ for $0 \leq i \leq r$ and $h_r \neq 0$. Then we must have $0 < r < \nu_n$ because $f$ is in normal form modulo $g_n$. Furthermore, $h_r \notin I_{n-1}$ since otherwise $f$ would have to be reducible modulo the Gröbner basis $G_{n-1} = \{g_1, \ldots, g_{n-1}\}$ of $I_{n-1}$. Because of the maximality of $I_{n-1}$, there exist $p \in K[X_1, \ldots, X_{n-1}]$ and $q \in I_{n-1}$ with $ph_r + q = 1$. Then $g = pf + qX_n^r \in I$, and
+
+\[
+\fitformula{\begin{array}{r c l} g & = & p h _ {r} X _ {n} ^ {r} + p \sum_ {i = 0} ^ {r - 1} h _ {i} X _ {n} ^ {i} + q X _ {n} ^ {r} \\ & = & X _ {n} ^ {r} + p \sum_ {i = 0} ^ {r - 1} h _ {i} X _ {n} ^ {i}. \end{array}}
+\]
+
+We see that $\deg_{X_n}(g) = r < \nu_n$, contradicting the choice of $g_n$.
+
+It remains to show that $I$ is maximal. Assume for a contradiction that it is not. Then by Lemma 4.9, there exists a maximal ideal $J$ of $K[X_1, \ldots, X_n]$ with $I \subseteq J$ and $I \neq J$. Let $J_{n-1}$ be the elimination ideal of $J$ w.r.t. $\{X_1, \ldots, X_{n-1}\}$. We trivially have $I_{n-1} \subseteq J_{n-1}$, and this together with maximality of $I_{n-1}$ and properness of $J_{n-1}$ implies $I_{n-1} = J_{n-1}$. We see that $G_{n-1}$ is a Gröbner basis of $J_{n-1}$. $J$ is prime because it is maximal, and it has dimension zero because it contains the zero-dimensional ideal $I$ (Lemma 6.50). We can thus extend $G_{n-1}$ to a Gröbner basis $G^* = \{g_1, \ldots, g_{n-1}, g_n^*\}$ of $J$ in the exact same way as we did for $I$. From $g_n \in J$ we may conclude that
+
+\[
+\fitformula{\nu_ {n} ^ {\prime} = \deg_ {X _ {n}} (g _ {n} ^ {*}) \leq \deg_ {X _ {n}} (g _ {n}) = \nu_ {n}.}
+\]
+
+For the same reason, $g_{n}$ must be reducible to 0 modulo the Gröbner basis $G^{*}$ of J. Reducing $g_{n}$ completely modulo $g_{n}^{*}$ first, we obtain $h \in J$ with
+
+\[
+\fitformula{h = g _ {n} - q g _ {n} ^ {*}}
+\]
+
+for some $q \in K[X_1, \ldots, X_n]$, and $\deg_{X_n}(h) < \deg_{X_n}(g_n^*) = \nu_n'$ or $h = 0$. If $h$ is not yet equal to zero, then it must reduce to zero modulo $G^*$. Under the current term order, a reduction step does not increase the degree in $X_n$. It follows easily that
+
+\[
+\fitformula{h _ {\{g _ {1}, \dots , g _ {n - 1} \}} ^ {*} 0,}
+\]
+
+and thus $h \in I$. We conclude that $qg_{n}^{*} = g_{n} - h \in I$, and thus $q \in I$ or $g_{n}^{*} \in I$ since $I$ is prime. $g_{n}^{*} \in I$ would imply $I = J$ contrary to our
+
+% Source PDF p. 331
+
+assumption. The fact that
+
+\[
+\fitformula{h = 0 \quad \text { or } \quad \deg_ {X _ {n}} (h) <   \nu_ {n} ^ {\prime} \leq \nu_ {n}}
+\]
+
+implies that $\mathrm{HT}(g_n - h) = X_n^{\nu_n}$, and we see that $\mathrm{HT}(q) = X_n^{\nu_n - \nu_n'}$. Now if $q$ were in $I$, we would either be contradicting the properness of $I$ (if $\nu_n' = \nu_n$), or the choice of $g_n$ (if $\nu_n' < \nu_n$).
+
+If I is a prime ideal, then the reduced Gröbner basis of I w.r.t. the inverse lexicographical term order, of which the proposition above gives a description, is also called the prime basis of I.
+
+We will later show that a polynomial ideal is maximal if and only if it is zero-dimensional and prime. The direction “$\Longleftarrow$” that we have just proved can also be shown using linear algebra arguments in the $K$-vector space $K[X_1, \ldots, X_n] / I$. The proof then becomes a little simpler, but it is noteworthy that using Gröbner bases, one can do it within the theory of polynomial rings.
+\par
+% Source PDF p. 331
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 7.43} Use linear algebra in the K-vector space $K[X_{1},\ldots,X_{n}]/I$ to show that every zero-dimensional prime ideal is maximal. (Hint: Use Lemma 3.23 (ii) to imitate the proof of Lemma 1.19 (iii) to show that $K[X_{1},\ldots,X_{n}]/I$ is a field.)
+
+\end{exercise}
+
+A natural question arising at this point is whether an ideal that has a basis that looks like a prime basis is actually a zero-dimensional prime ideal. The next proposition states that this is true under an additional assumption.
+\par
+% Source PDF p. 331
+
+\noindent\textbf{Proposition 7.44} Let I be an ideal of the ring $K[X_{1},\ldots,X_{n}]$, and assume that I has a basis G as described in (ii) of the previous proposition, where the head terms are taken w.r.t. the inverse lexicographical term order. Assume further that for $1 \leq i \leq n$, there does not exist a representation
+
+\[
+\fitformula{g _ {i} = f _ {1} f _ {2} + \sum_ {j = 1} ^ {i - 1} q _ {j} g _ {j}}
+\]
+
+with $f_1, f_2, q_1, \ldots, q_{i-1} \in K[X_1, \ldots, X_i]$ such that $f_1, f_2 \neq 0$ and
+
+\[
+\fitformula{\deg_ {X _ {i}} (f _ {1}) <   \deg_ {X _ {i}} (g _ {i}) \quad \text { and } \quad \deg_ {X _ {i}} (f _ {2}) <   \deg_ {X _ {i}} (g _ {i}).}
+\]
+
+Then $I$ is a zero-dimensional prime ideal.
+
+\noindent\textit{Proof} All statements regarding Gröbner bases will be referring to the inverse lexicographical term order. G is a Gröbner basis of I since every two elements of G have disjoint head terms. It now follows from Theorem 6.54 that I is zero-dimensional. Next, we note that if we mutually reduce the elements of G, then no top-reductions will take place, and it is now easy to see that the reduced Gröbner basis $G'$ of I still fits the description of (ii) of the previous proposition. Moreover, using Lemma 6.14 and the fact that
+
+% Source PDF p. 332
+
+\[
+\fitformula{\left\{g _ {1}, \dots , g _ {i} \right\} \subseteq K [ X _ {1}, \dots , X _ {i} ] \quad \text { for } \quad 1 \leq i \leq n,}
+\]
+
+it is not hard to prove by induction on n that $G'$ still satisfies the additional hypothesis of the present proposition. We may thus assume w.l.o.g. that G is reduced.
+
+To show that $I$ is a prime ideal, we will actually prove that it is maximal. We proceed by induction on $n$. If $n = 1$, then $I$ is generated by an irreducible polynomial and hence is maximal. Now let $n > 1$, and assume for a contradiction that $I$ is not maximal. Lemma 4.9 provides the existence of a maximal ideal $J$ of $K[X_1, \ldots, X_n]$ with $I \subseteq J$ and $I \neq J$. $J$ is prime because it is maximal, and it has dimension zero because it contains the zero-dimensional ideal $I$. Let $H = \{h_1, \ldots, h_n\}$ be the prime basis of $J$, and let $I_{n-1}$ and $J_{n-1}$ be the elimination ideals of $I$ and $J$ w.r.t. $\{X_1, \ldots, X_{n-1}\}$, respectively. Then by Proposition 6.15, the sets
+
+\[
+\fitformula{H _ {n - 1} = \left\{h _ {1}, \dots , h _ {n - 1} \right\} \quad \text { and } \quad G _ {n - 1} = \left\{g _ {1}, \dots , g _ {n - 1} \right\}}
+\]
+
+are the reduced Gröbner bases of $J_{n-1}$ and $I_{n-1}$, respectively. By the induction hypothesis, $I_{n-1}$ is a zero-dimensional prime ideal of $K[X_{1},\ldots,X_{n-1}]$, and hence it is maximal by the previous proposition. From the inclusion $I_{n-1}\subseteq J_{n-1}$ and the properness of $J_{n-1}$ it now follows that $I_{n-1}=J_{n-1}$, and so $H_{n-1}$ and $G_{n-1}$ are equal by the uniqueness of the reduced Gröbner basis. It is easy to see that we must in fact have $g_{i}=h_{i}$ for $1\leq i\leq n-1$. From $g_{n}\in J$ we conclude that
+
+\[
+\fitformula{g _ {n} \xrightarrow [ H ]{*} 0.}
+\]
+
+We see that $\deg_{X_{n}}(g_{n}) < \deg_{X_{n}}(h_{n})$ is impossible, because then $g_{n}$ would not be top-reducible modulo H. We may now perform the reduction of $g_{n}$ modulo H in such a way that we first reduce modulo $h_{n}$ until the degree in $X_{n}$ is less than $\deg_{X_{n}}(h_{n})$. Since reduction modulo $\{g_{1},\ldots,g_{n-1}\}$ does not increase the degree in $X_{n}$, the remaining reduction steps modulo H must actually be modulo $\{g_{1},\ldots,g_{n-1}\}$, and we arrive at a representation
+
+\[
+\fitformula{g _ {n} = q _ {n} h _ {n} + \sum_ {i = 1} ^ {n - 1} q _ {i} g _ {i},}
+\]
+
+where $q_{1},\ldots ,q_{n}\in K[X_{1},\ldots ,X_{n}]$, and either
+
+\[
+\fitformula{q _ {n} = 1 \quad \text { or } \quad 1 <   \deg_ {X _ {n}} (q _ {n}) = \deg_ {X _ {n}} (g _ {n}) - \deg_ {X _ {n}} (h _ {n}) <   \deg_ {X _ {n}} (g _ {n}),}
+\]
+
+depending on whether
+
+\[
+\fitformula{\deg_ {X _ {n}} (h _ {n}) = \deg_ {X _ {n}} (g _ {n}) \quad \text { or } \quad \deg_ {X _ {n}} (h _ {n}) <   \deg_ {X _ {n}} (g _ {n}).}
+\]
+
+% Source PDF p. 333
+
+If $q_{n} = 1$, then it follows that $h_n \in I$, contradicting the fact that $I \neq J$. Otherwise, we are contradicting the additional assumption made on $G$.
+
+The following example shows how the criterion of the previous proposition can often be verified for simple ideal bases.
+\par
+% Source PDF p. 333
+
+\noindent\textbf{Example 7.45} Let $K = \mathbb{Q}$, $n = 2$, and $G = \{X_2^2 + X_1^2, X_1^2 - 2\}$. We claim that $\operatorname{Id}(G)$ is a zero-dimensional prime ideal. $G$ meets the description of Proposition 7.42 (ii). The polynomial $X_1^2 - 2$ is clearly irreducible in $\mathbb{Q}[X_1]$. Moreover, if we were given a representation
+
+\[
+\fitformula[4em]{X _ {2} ^ {2} + X _ {1} ^ {2} = h _ {1} h _ {2} + q (X _ {1} ^ {2} - 2)}\tag{*}
+\]
+
+with $h_1, h_2, q \in K[X_1, X_2]$) and $\deg_{X_2}(h_i) < 2$ for $i = 1, 2$, then we could set $X_1 = \sqrt{2}$ and conclude that $X_2^2 + 2$ factors into linear polynomials over $K = \mathbb{Q}$, which is clearly not true. Note that there may well be representations of the type (*) with $\deg_{X_2}(h_i) \leq 2$ for $i = 1, 2$, e.g.,
+
+\[
+\fitformula{X _ {2} ^ {2} + X _ {1} ^ {2} = (X _ {1} ^ {2} / 2) (X _ {2} ^ {2} + X _ {1} ^ {2}) - \big ((X _ {2} ^ {2} + X _ {1} ^ {2}) / 2 \big) (X _ {1} ^ {2} - 2).}
+\]
+\par
+% Source PDF p. 333
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 7.46} Let $I$ be an ideal of the ring $K[X_1, \ldots, X_n]$, and assume that $I$ has a basis $G$ as described in (ii) of Proposition 7.42, where the head terms are taken w.r.t. the inverse lexicographical term order. Show the following:
+
+(i) For $1 \leq i \leq n$, we have $g_i \notin \operatorname{Id}(g_1, \ldots, g_{i-1})$. (This means that the condition “$f_1, f_2 \neq 0$” in Proposition 7.44 is not an essential one; it was only made to be able to express the degree condition on $f_1$ and $f_2$ without further ado.)
+
+(ii) The additional assumption on $G$ of Proposition 7.44 is in fact equivalent to $I$ being prime. Moreover, the following is a third equivalent condition: for $1 \leq i \leq n$, the residue class $\overline{g_i} = g_i + \mathrm{Id}(g_1, \ldots, g_{i-1})$ of $g_i$ is irreducible in in the ring $K[X_1, \ldots, X_i] / \mathrm{Id}(g_1, \ldots, g_{i-1})$, i.e., $\overline{g_i}$ is not a unit and cannot be written as a product of two non-units in that ring.
+
+\end{exercise}
+
+The next proposition provides a generalization of Proposition 7.42 to prime ideals whose dimension is greater than zero. To this end, we need to discuss an important technique for reducing proofs in ideal theory to the zero-dimensional case. If $1 \leq d \leq n$, then $M = K[X_1, \ldots, X_d] \setminus \{0\}$ is a multiplicatively closed subset of $K[X_1, \ldots, X_n]$ with $1 \in M$ and $0 \notin M$, and we may form the ring of quotients $K[X_1, \ldots, X_n]_M$ of $K[X_1, \ldots, X_n]$ w.r.t. $M$. It is easy to see that
+
+\[
+\fitformula{K [ X _ {1}, \dots , X _ {n} ] _ {M} = K (X _ {1}, \dots , X _ {d}) [ X _ {d + 1}, \dots , X _ {n} ].}
+\]
+
+We may now consider extensions to the ring of quotients $K[X_{1},\ldots,X_{n}]_{M}$ and contractions to $K[X_{1},\ldots,X_{n}]$ of ideals as defined preceding Lemma 1.122. In addition to the statements of Lemmas 1.122 and 1.123, we will need the following results that are specific to the present situation.
+\par
+% Source PDF p. 334
+
+\noindent\textbf{Lemma 7.47} Suppose $1 \leq d \leq n$, let $I$ be an ideal of $K[X_1, \ldots, X_n]$, and let $I^{\mathrm{e}}$ be its extension to $K[X_1, \ldots, X_n]_M$, where $M = K[X_1, \ldots, X_d] \setminus \{0\}$. Then the following hold:
+
+(i) $I^{\mathbf{e}}$ is proper iff $\{X_1,\ldots ,X_d\}$ is independent modulo $I$.
+
+(ii) If $\{X_1, \ldots, X_d\}$ is maximally independent modulo $I$, then $I^{\mathrm{e}}$ is a zero-dimensional ideal of $K[X_1, \ldots, X_n]_M$.
+
+(iii) If $I$ is a prime ideal and $I^{\mathrm{e}}$ is zero-dimensional, then $\{X_1, \ldots, X_d\}$ is maximally independent modulo $I$.
+
+\noindent\textit{Proof} (i) is immediate from Lemma 1.122 (ii) and the definition of independence.
+
+(ii) By (i) above, $I^{\mathrm{e}}$ is a proper ideal. Now $I$ contains a non-zero element $f_{i}$ of $K[X_1, \ldots, X_d, X_i]$ for each $d + 1 \leq i \leq n$. If we view
+
+\[
+\fitformula{f _ {i} \in K (X _ {1}, \dots , X _ {d}) [ X _ {d + 1}, \dots , X _ {n} ],}
+\]
+
+then it is a univariate polynomial in $X_{i}$, and we see that $\dim(I^{\mathrm{e}}) = 0$.
+
+(iii) $\{X_1, \ldots, X_d\}$ is independent modulo $I$ by (i) above. From $\dim(I^{\mathbf{e}}) = 0$ we conclude that there is a non-zero element
+
+\[
+\fitformula{f _ {i} \in I ^ {\mathrm{e}} \cap K (X _ {1}, \dots , X _ {d}) [ X _ {i} ]}
+\]
+
+for each $d + 1 \leq i \leq n$. If we multiply each $f_{i}$ by the product of the denominators of its coefficients in $K(X_{1}, \ldots, X_{d})$, then we obtain a nonzero element of
+
+\[
+\fitformula{I ^ {\mathrm{ec}} \cap K [ X _ {1}, \dots , X _ {d} ] [ X _ {i} ]}
+\]
+
+for each $d + 1 \leq i \leq n$. Moreover, $I = I^{\mathrm{ec}}$ because $I$ is prime according to Lemma 1.122 (iv), and we see that $\{X_1, \ldots, X_d\}$ is in fact maximally independent modulo $I$.
+\par
+% Source PDF p. 334
+
+\noindent\textbf{Proposition 7.48} Let $I$ be a prime ideal of $K[X_1, \ldots, X_n]$, and assume that $\{X_1, \ldots, X_d\}$ is maximally independent modulo $I$, where $1 \leq d < n$. Then there exist polynomials $f, g_{d+1}, \ldots, g_n \in K[X_1, \ldots, X_n]$, none of them equal to zero, with the following properties:
+
+(i) $f \in K[X_1, \ldots, X_d]$.
+
+(ii) $g_{i}\in K[X_{1},\ldots ,X_{i}]$ for $d + 1\leq i\leq n$
+
+(iii) If, for $d + 1 \leq i \leq n$, $g_i$ is viewed as an element of
+
+\[
+\fitformula{K [ X _ {1}, \dots , X _ {i - 1} ] [ X _ {i} ],}
+\]
+
+then its head coefficient lies in $K[X_1, \ldots, X_d]$.
+
+(iv) $I = \operatorname{Id}(g_{d + 1},\dots ,g_n):f.$
+
+% Source PDF p. 335
+
+\noindent\textit{Proof} Let $M = K[X_1, \ldots, X_d] \setminus \{0\}$ and consider the extension $I^{\mathrm{e}}$ of $I$ to $K[X_1, \ldots, X_n]_M$. Then $I^{\mathrm{e}}$ is a zero-dimensional prime ideal of
+
+\[
+\fitformula{K [ X _ {1}, \dots , X _ {n} ] _ {M} = K (X _ {1}, \dots , X _ {d}) [ X _ {d + 1}, \dots , X _ {n} ],}
+\]
+
+and thus, by Proposition 7.42, has a basis $\{f_{d+1},\ldots,f_n\}$ such that
+
+\[
+\fitformula{f _ {i} \in K (X _ {1}, \dots , X _ {d}) [ X _ {d + 1}, \dots , X _ {\imath} ]}
+\]
+
+for $d + 1 \leq i \leq n$, and if we view
+
+\[
+\fitformula{f _ {i} \in K (X _ {1}, \dots , X _ {d}) [ X _ {d + 1}, \dots , X _ {i - 1} ] [ X _ {i} ],}
+\]
+
+then $f_{i}$ is monic and non-constant. Clearing all denominators of coefficients in $K(X_{1},\ldots ,X_{d})$, we obtain $g_{d + 1},\ldots ,g_{n}\in I^{\mathrm{ec}} = I$, none of them zero, with properties (ii) and (iii). The set $\{g_{d + 1},\dots ,g_n\}$ is still a basis of $I^{\mathrm{e}}$ in the ring
+
+\[
+\fitformula{K (X _ {1}, \dots , X _ {d}) [ X _ {d + 1}, \dots , X _ {n} ].}
+\]
+
+Now let $\{h_1, \ldots, h_m\}$ be any basis of $I$ in $K[X_1, \ldots, X_n]$. Since $I \subseteq I^{\mathbf{e}}$, there exist
+
+\[
+\fitformula{q _ {i j} \in K (X _ {1}, \dots , X _ {d}) [ X _ {d + 1}, \dots , X _ {n} ] \quad (1 \leq i \leq m, d + 1 \leq j \leq n)}
+\]
+
+with
+
+\[
+\fitformula{h _ {i} = \sum_ {j = d + 1} ^ {n} q _ {i j} g _ {j} \quad (1 \leq i \leq m).}
+\]
+
+We now define $f$ to be the product of all denominators of coefficients in $K(X_1, \ldots, X_d)$ of the $q_{ij}$, where $1 \leq i \leq m$ and $d + 1 \leq j \leq n$. Then $f \neq 0$, (i) holds, and it remains to prove (iv). Let $g \in I$. Then there exist $q_1, \ldots, q_m \in K[X_1, \ldots, X_n]$ with
+
+\[
+\fitformula{g = \sum_ {i = 1} ^ {m} q _ {i} h _ {i} = \sum_ {i = 1} ^ {m} q _ {i} \sum_ {j = d + 1} ^ {n} q _ {i j} g _ {j},}
+\]
+
+and we see that $fg \in \operatorname{Id}(g_{d+1}, \ldots, g_n)$. Conversely, let $g \in K[X_1, \ldots, X_n]$ with
+
+\[
+\fitformula{f g \in \operatorname{Id} (g _ {d + 1}, \dots , g _ {n}) \subseteq I.}
+\]
+
+Then $g \in I$ because $I$ is prime and moreover, $f \notin I$ by the independence of $\{X_1, \ldots, X_d\}$ modulo $I$.
+
+Note that the above proof is constructive: $f, g_{d+1}, \ldots, g_n$ can be found by a Gröbner basis computation in the ring $K(X_1, \ldots, X_d)[X_{d+1}, \ldots, X_n]$.
+
+If an ideal $I$ of $K[X_1, \ldots, X_n]$ has a zero in some extension field $K'$ of $K$, then clearly $1 \notin I$ and thus $I$ is proper. The proof of the Hilbert Nullstellensatz rests upon the important fact that conversely, every proper ideal of $K[X_1, \ldots, X_n]$ has at least one zero in $L^n$ for every algebraically closed extension field L of K. This can be viewed as another instance of a univariate result carrying over to the multivariate case: for n = 1, we are looking at the fact that every non-constant univariate polynomial over K has a zero in L. For the proof we need four lemmas, each of which is interesting in its own right.
+\par
+% Source PDF p. 336
+
+\noindent\textbf{Lemma 7.49} Let $L$ be an algebraically closed field. Then $L$ has infinitely many elements.
+
+\noindent\textit{Proof} Assume for a contradiction that L is an algebraically closed field with finitely many elements. Then in particular, $\text{char}(L) = p \neq 0$. Let $n \in Z$ be such that $|L| < n$ and $p \nmid n$, and set $f = X^{n} - 1$. Then $f' = nX^{n-1} \neq 0$, and so $\gcd(f, f') = 1$ since the only prime factor occurring in $f'$ is X, which does not divide f. We know from Corollary 7.37 that L is perfect, and so f must be squarefree by Theorem 7.36. Since L is also algebraically closed, this means that f factors into n pairwise non-associated linear factors in $L[X]$ and thus has n different zeroes in L, contradicting the fact that L has fewer than n elements. $□$
+\par
+% Source PDF p. 336
+
+\noindent\textbf{Lemma 7.50} Let $R$ be a domain with infinitely many elements, and let $0 \neq f \in R[X_1, \ldots, X_n]$. Then there are infinitely many different $z \in R^n$ with $f(z) \neq 0$.
+
+\noindent\textit{Proof} We proceed by induction on $n$. If $n = 1$, then by Corollary 2.97, $f$ has at most finitely many zeroes in $Q_R$ and hence a fortiori in $R$ itself. This leaves infinitely many $z \in R$ with $f(z) \neq 0$. Now let $n > 1$. We view $f$ as an element of $R[X_1, \ldots, X_{n-1}][X_n]$ and let $g \in R[X_1, \ldots, X_{n-1}]$ be any non-zero coefficient of $f$. By induction hypothesis, there exist $z_1, \ldots, z_{n-1} \in R$ with $g(z_1, \ldots, z_{n-1}) \neq 0$. Then $f(z_1, \ldots, z_{n-1}, X_n)$ is a nonzero polynomial in $R[X_n]$ and thus has only finitely many zeroes in $R$, and so we can find infinitely many $z_n \in R$ with $f(z_1, \ldots, z_n) \neq 0$.
+\par
+% Source PDF p. 336
+
+\noindent\textbf{Lemma 7.51} Let L be an algebraically closed extension field of K, and let I be a zero-dimensional prime ideal of $K[X_{1},\ldots,X_{n}]$. Then the following hold:
+
+(i) If $G = \{g_1, \ldots, g_n\}$ is the prime basis of $I$ of Proposition 7.42, and $(z_1, \ldots, z_i) \in L^i$ is a zero of $\{g_1, \ldots, g_i\}$, where $1 \leq i < n$, then there exist $z_{i+1}, \ldots, z_n \in L$ such that $(z_1, \ldots, z_n)$ is a zero of $I$.
+
+(ii) $I$ has a zero in $L^n$.
+
+\noindent\textit{Proof} (i) We proceed by induction on $n$. If $n = 1$, then the claim follows from the fact that the polynomial $g_1$, which cannot be a non-zero constant, has a zero in $L$. Next, suppose $n > 1$, and let $(z_1, \ldots, z_i) \in L^i$ be a zero of $\{g_1, \ldots, g_i\}$, where $1 \leq i < n$. By induction hypothesis, there exist $z_{i+1}, \ldots, z_{n-1} \in L$ such that $(z_1, \ldots, z_{n-1})$ is a zero of
+
+\[
+\fitformula{I \cap K [ X _ {1}, \dots , X _ {n - 1} ] = \operatorname{Id} \left(\left\{g _ {1}, \dots , g _ {n - 1} \right\}\right).}
+\]
+
+% Source PDF p. 337
+
+The polynomial $g_{n}(z_{1},\ldots ,z_{n - 1},X_{n})\in L[X_{n}]$ is non-constant because the head term of $g_{n}$ was a power of $X_{n}$, and so it has a zero $z_{n}$ in the algebraically closed field $L$. It is clear that $z = (z_{1},\dots,z_{n})$ is a zero of $I$.
+
+(ii) Let $G$ be as in (i). The non-constant polynomial $g_1 \in K[X_1]$ has a zero $z_1 \in L$, which can be extended to a zero $z \in L^n$ by (i).
+
+A more hands-on way of looking at the proof of (ii) above is as follows: to obtain a zero of $I$, start with a zero $z_1 \in L$ of the non-constant polynomial $g_1 \in K[X_1]$, plug it into $g_2$ to obtain a non-constant polynomial $g_2(z_1, X_2)$, and continue the process in the obvious way.
+\par
+% Source PDF p. 337
+
+\noindent\textbf{Lemma 7.52} Let L be an algebraically closed extension field of K, and let I be a prime ideal of $K[X_{1},\ldots,X_{n}]$ such that $\{X_{1},\ldots,X_{d}\}$ is maximally independent modulo I. Then there exists a non-zero polynomial $p \in K[X_{1},\ldots,X_{d}]$ such that every $(z_{1},\ldots,z_{d}) \in L^{d}$ with the possible exception of the zeroes of p extends to a zero $(z_{1},\ldots,z_{n}) \in L^{n}$ of I.
+
+\noindent\textit{Proof} Consider the polynomials $f, g_{d+1}, \ldots, g_n$ of Proposition 7.48. For $d + 1 \leq i \leq n$, let $h_i \in K[X_1, \ldots, X_d]$ be the head coefficient of $g_i$ when viewed as a polynomial in $X_i$, and set
+
+\[
+\fitformula{p = f \cdot \prod_ {i = d + 1} ^ {n} h _ {i}.}
+\]
+
+Let $z_{1}, \ldots, z_{d} \in L$ with $p(z_{1}, \ldots, z_{d}) \neq 0$. We consider the polynomials
+
+\[
+\fitformula{g _ {i} (z _ {1}, \dots , z _ {d}, X _ {d + 1}, \dots , X _ {i}) \in L [ X _ {d + 1}, \dots , X _ {i} ] \quad (d + 1 \leq i \leq n).}
+\]
+
+The head coefficient of $g_{i}(z_{1},\ldots ,z_{d},X_{d + 1},\ldots ,X_{i})$ when viewed as a polynomial in $X_{i}$ is $h_i(z_1,\dots ,z_d)\neq 0$. Arguing as in the remark preceding the lemma, we can thus inductively find $z_{d + 1},\ldots ,z_n\in L$ such that $g_{i}(z_{1},\ldots ,z_{n}) = 0$ for $d + 1\leq i\leq n$. We claim that $z = (z_{1},\ldots ,z_{n})$ is a zero of $I$. Let $g\in I$. Then $fg\in \mathrm{Id}(g_{d + 1},\ldots ,g_n)$ by Proposition 7.48, and thus
+
+\[
+\fitformula{0 = (f g) (\boldsymbol {z}) = f \left(z _ {1}, \dots , z _ {d}\right) g (\boldsymbol {z}).}
+\]
+
+But $f(z_1, \ldots, z_d) \neq 0$ by the choice of $z_1, \ldots, z_d$, and so $g(z) = 0$.
+\par
+% Source PDF p. 337
+
+\noindent\textbf{Proposition 7.53} Let L be an algebraically closed extension field of K. Then every proper ideal of $K[X_{1},\ldots,X_{n}]$ has a zero in $L^{n}$.
+
+\noindent\textit{Proof} Let $I$ be a proper ideal of $K[X_1, \ldots, X_n]$ with $\dim(I) = d$. It clearly suffices to find a zero in $L^n$ of some ideal $J$ with $I \subseteq J$. Case 1: $d = 0$.
+
+We extend I to a maximal ideal J of $K[X_{1},\ldots,X_{n}]$. Then J is a zero-dimensional prime ideal, and thus it has a zero by Lemma 7.51.
+
+% Source PDF p. 338
+
+Case 2: d > 0.
+
+Renumbering variables if necessary, we may assume that $\{X_{1},\ldots,X_{d}\}$ is maximally independent modulo I. Set
+
+\[
+\fitformula{M = K [ X _ {1}, \dots , X _ {d} ] \setminus \{0 \}.}
+\]
+
+Then $I \cap M = \emptyset$, and we let $J$ be a prime ideal with $I \subseteq J$ and $J \cap M = \emptyset$ (Proposition 4.11). The set $\{X_1, \ldots, X_d\}$ is still maximally independent modulo $J$. Now let
+
+\[
+\fitformula{0 \neq p \in K [ X _ {1}, \dots , X _ {d} ]}
+\]
+
+be as in Lemma 7.52. Lemma 7.50 together with Lemma 7.49 provides $z_{1}, \ldots, z_{d} \in L$ with $p(z_{1}, \ldots, z_{d}) \neq 0$, and this extends to a zero of $J$ by Lemma 7.52.
+\par
+% Source PDF p. 338
+
+\noindent\textbf{Lemma 7.52} together with Corollary 2.97 provides a clue to the geometric meaning of the dimension of an ideal (and to the reason for the choice of the terms “dimension” and “independent set”). Suppose I is a two-dimensional prime ideal of Q[X,Y,Z], and assume \{X,Y\} is maximally independent modulo I. Then every point $(z_{1},z_{2})\in\mathbb{C}^{2}$ with the possible exception of the zeroes of $0\neq p\in\mathbb{Q}[X,Y]$ can be extended to a zero $(z_{1},z_{2},z_{3})\in\mathbb{C}^{3}$ in at least one but at most finitely many different ways. But the set of zeroes of p forms what one would call a curve in $C^{2}$ (a fixed choice for X leaves only finitely many possibilities for Y, or else there are only finitely many possibilities for X), and we see that the set of zeroes in $C^{3}$ of I is—intuitively speaking—a surface, i.e., a two-dimensional configuration.
+
+\noindent\textit{Proof} of the Hilbert Nullstellensatz The implication “(ii)$⇒$(i)” is trivial. Now assume that (i) holds, and set $I = \text{Id}(g_1, \ldots, g_m)$. Let Y be a new indeterminate. The ideal
+
+\[
+\fitformula{J = \operatorname{Id} (I, 1 - Y f)}
+\]
+
+of the ring $K[X_1, \ldots, X_n][Y]$ does not have a zero in $L^{n+1}$ because the vanishing of $g_1, \ldots, g_m$ at $z$ implies that $(1 - Yf)(z) = 1$. We see that $J$ is not proper and thus $1 \in J$. Proposition 6.37 now tells us that
+
+\[
+\fitformula{1 \in I: f ^ {\infty}}
+\]
+
+and thus $f^s \in I$ for some $0 < s \in \mathbb{N}$.
+
+Another important consequence of Proposition 7.53 is the following addition to Proposition 7.42 that we announced earlier. Recall that we denote by $\overline{K}$ the algebraic closure of K.
+\par
+% Source PDF p. 338
+
+\noindent\textbf{Proposition 7.54} The zero-dimensional prime ideals of $K[X_1, \ldots, X_n]$ are precisely the maximal ones.
+
+% Source PDF p. 339
+
+\noindent\textit{Proof} In view of Proposition 7.42 (i), it remains to show that every maximal ideal is zero-dimensional. Let $I$ be a proper ideal with $\dim(I) > 0$. Then $I \cap K[X_i] = \{0\}$ for some $1 \leq i \leq n$. Since $I$ is proper, it has a zero
+
+\[
+\fitformula{\boldsymbol {z} = \left(z _ {1}, \dots , z _ {n}\right) \in \overline {{{K}}} ^ {n}.}
+\]
+
+Since $\overline{K}$ is algebraic over $K$, there is $0 \neq f \in K[X_i]$ with $f(z_i) = 0$. Then $J = \operatorname{Id}(I, f)$ is proper because it has the zero $z$. Moreover, $J$ properly extends $I$ and thus $I$ was not maximal. $\square$
+\par
+% Source PDF p. 339
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 7.55} Let $I$ be a zero-dimensional ideal of $K[X_1, \ldots, X_n]$, and let $1 \leq i \leq n$. Suppose $z \in \overline{K}^i$ is a zero of the elimination ideal $I \cap K[X_1, \ldots, X_i]$. Show that $z$ extends to a zero of $I$ in $\overline{K}^n$. (Hint: Reduce the problem to the case where $I$ is radical, and use the fact that a radical ideal equals the intersection of all prime ideals containing it.) Demonstrate that the claim is false in higher dimensions.
+
+\end{exercise}
+
+We close this section with an easy lemma which shows that the Hilbert Nullstellensatz can be strengthened considerably if the polynomials $g_{1}, \ldots, g_{m}$ generate a maximal ideal.
+\par
+% Source PDF p. 339
+
+\noindent\textbf{Lemma 7.56} Let L be an extension field of K and I a maximal ideal of $K[X_{1},\ldots,X_{n}]$.
+
+(i) If $f \in K[X_1, \ldots, X_n]$ such that $I$ and $f$ have a common zero in $L^n$, then $f \in I$.
+
+(ii) If $J$ is another maximal ideal of $K[X_1, \ldots, X_n]$ such that $I$ and $J$ have a common zero in $L^n$, then $I = J$.
+
+\noindent\textit{Proof} To prove (i), assume for a contradiction that $f \notin I$. Then there exists $g \in K[X_1, \ldots, X_n]$ and $h \in I$ such that $1 = h + gf$. Evaluating at the common zero of $f$ and $I$, we arrive at the contradiction $1 = 0$. Part (ii) is an easy consequence of (i).
+\par
+

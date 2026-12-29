@@ -1,0 +1,1666 @@
+\chapter*{Chapter 10: Syntactics of First-order Languages}\addcontentsline{toc}{chapter}{Chapter 10: Syntactics of First-order Languages}\markboth{Chapter 10: Syntactics of First-order Languages}{Chapter 10: Syntactics of First-order Languages}
+% Source PDF p. 169
+
+We will shortly define precisely the notions of term, formula (grammatical expression), etc. First let us give some examples of first-order languages.
+
+Language of equality. We let $L = \langle \omega + i : i \in 5 \rangle$, $v = \langle m : m \in \omega \rangle$, $O = R = 0$. This language is suitable just for expressing statements about equality alone. For example, the statement that equality is a symmetric relation is expressed by the formula
+
+\[
+\BookDisplay{\linewidth}{\forall v_{0} \forall v_{1} (v_{0} = v_{1} \rightarrow v_{1} = v_{0})}
+\]
+
+and the statement that the universe has at least three elements is expressed by the formula
+
+\[
+\BookDisplay{\linewidth}{\exists v_{0} \exists v_{1} \exists v_{2} (\neg v_{0} \equiv v_{1} \land \neg v_{0} \equiv v_{2} \land \neg v_{1} \equiv v_{2}).}
+\]
+
+(For the meaning of some of the symbols here, see below.) Note that there are other languages which are clearly equivalent in all respects to this language. For example, we might let $L = \langle i : i \in 5 \rangle$, $v = \langle m + 5 : m \in \omega \rangle$, $\mathcal{O} = \mathcal{R} = 0$. In general, if we have two languages $\mathcal{L} = (L, v, \mathcal{O}, \mathcal{R})$ and $\mathcal{L}' = (L', v', \mathcal{O}', \mathcal{R}')$ and there is a one-one function $f$ from $\operatorname{Rng} L \cup \operatorname{Rng} v \cup \operatorname{Dmn} \mathcal{O} \cup \operatorname{Dmn} \mathcal{R}$ onto $\operatorname{Rng} L' \cup \operatorname{Rng} v' \cup \operatorname{Dmn} \mathcal{O}' \cup \operatorname{Dmn} \mathcal{R}'$ such that $f \circ L = L'$, $f \circ v = v'$, $\mathcal{O}' \circ f = \mathcal{O}$, and $\mathcal{R}' \circ f = \mathcal{R}$, then $\mathcal{L}$ and $\mathcal{L}'$ are equivalent in all senses of interest to us. For this reason, we usually do not specify a language in full detail; any exact specification the reader imagines should be all right for our purposes. In particular, there is no need to specify $L$ or $v$. It is enough just to indicate the number and rank of the operation and relation symbols.
+
+Language of set theory. There are no operation symbols and only one relation symbol, $\epsilon$, which is to be binary. The statement that the union of two sets exists is:
+
+\[
+\BookDisplay{\linewidth}{\forall v_{0} \forall v_{1} \exists v_{2} \forall v_{3} (v_{3} \in v_{2} \leftrightarrow v_{3} \in v_{0} \lor v_{3} \in v_{1}).}
+\]
+
+Language of rings. There are no relation symbols. The operation symbols are: +, · (binary); $-$ (unary); O, 1 (0-ary). In this language, specific polynomials with integer coefficients can be expressed. For example, the polynomial $x^{3} + 3x - 1$ is expressed by
+
+\[
+\BookDisplay{\linewidth}{((v_{0} \cdot v_{0}) \cdot v_{0} + ((1 + 1) + 1) \cdot v_{0}) + (- 1).}
+\]
+
+Language of ordered fields. This is like the language of rings, except that we add a binary relation symbol $<$.
+
+Full language of a nonempty set A. Here we have for each operation (say m-ary) f on A an m-ary operation symbol $O_{f}$, and for each relation (say n-ary) R on A an m-ary relation symbol $R_{R}$ on A. More precisely, let B and C be two disjoint sets with $\alpha: \bigcup_{m \in \omega} {}^{mA} A \gg B$ and $\beta: \bigcup_{m \in \omega \sim 1} \mathbf{S}({}^{m}A) \gg C$. Then $\mathcal{L}$ is a language $(L, v, \mathcal{O}, \mathcal{R})$ such that Dmn $\mathcal{O} = B$, Dmn $\mathcal{R} = C$, $\mathcal{O} \circ f = \text{arity of } f$ for each finitary operation $f$ on $A$, and $\mathcal{R} \beta R = \text{arity of } R$ for each finitary relation $R$ on $A$.
+
+% Source PDF p. 170
+
+As we see from the last example, some of the languages we consider can have uncountably many symbols. For many of the countable languages it is of interest to consider the effectiveness of various notions to be introduced. For this purpose we make the following definition:
+\par
+% Source PDF p. 170
+
+\noindent\textbf{Definition 10.2.}\enspace{}If $\mathcal{L} = (L, v, \mathcal{O}, \mathcal{R})$ is a first-order language, then members of Dmn $\mathcal{O} \cup$ Dmn $\mathcal{R}$ are called nonlogical constants. The set $\operatorname{Sym}_{\mathcal{L}} = \operatorname{Rng} L \cup \operatorname{Rng} v \cup \operatorname{Dmn} \mathcal{O} \cup \operatorname{Dmn} \mathcal{R}$ is the set of symbols of $\mathcal{L}$.
+
+An effective first-order language is a quintuple $\mathcal{L} = (L, v, \mathcal{O}, \mathcal{R}, g)$ such that $(L, v, \mathcal{O}, \mathcal{R})$ is a first-order language and in addition the following conditions hold:
+
+(i) $g$ is a one-one function mapping $\operatorname{Sym}_{\mathcal{L}}$ into $\omega$;
+
+(ii) $\mathcal{g} \circ v$ is recursive, $\operatorname{Rng}(g \circ v)$ is recursive, and $v^{-1} \circ g^{-1}$ is partial recursive;
+
+(iii) $g^{*}$ Dmn $\mathcal{O}$ is recursive and $\mathcal{O} \circ g^{-1}$ is partial recursive;
+
+(iv) $g^{*}$ Dmn $\mathcal{R}$ is recursive and $\mathcal{R} \circ g^{-1}$ is partial recursive.
+
+Most of the languages appropriate for ordinary mathematical theories can be effectively. For example, the language of equality above which was explicitly described as a certain quadruple $\mathcal{L} = (L, v, \mathcal{O}, \mathcal{R})$ can be effectively used as $\mathcal{L}' = (L, v, \mathcal{O}, \mathcal{R}, g)$, where $g(\omega + i) = i$ for each $i \in 5$ and $gm = m + 5$ for each $m \in \omega$.
+
+The Gödel-numbering function g of 10.2 will be extended to various concepts introduced later, and the extension will always be denoted by $g^{+}$. Unless otherwise indicated, the statements which follow refer to an arbitrary first-order language L; when appropriate, to an arbitrary effectivized first-order language L. The following proposition is obvious.
+\par
+% Source PDF p. 170
+
+\noindent\textbf{Proposition 10.3.}\enspace$g^{*}$ Sym $\mathcal{L}$ is recursive.
+
+Intuitively, of course, 10.3 says that there is an automatic method for recognizing a symbol of a given effectivized first-order language.
+\par
+% Source PDF p. 170
+
+\noindent\textbf{Definition 10.4.}\enspace{}Expr $_{\mathcal{L}}$, the set of expressions of $\mathcal{L}$, is the set of all finite sequences of symbols of $\mathcal{L}$. The empty sequence is admitted. If $\sigma = \langle \sigma_0, \ldots, \sigma_{m-1} \rangle$ is an expression of $\mathcal{L}$, we define
+
+\[
+\BookDisplay{\linewidth}{g^{+} \sigma = \prod_{i <   m} p_{i}^{g \sigma i + 1}.}
+\]
+\par
+% Source PDF p. 170
+
+\noindent\textbf{Proposition 10.5.}\enspace$g^{+*}$ Expr $_{\mathscr{L}}$ is recursive.
+
+\noindent\textsc{Proof}.\enspace{}For any $x \in \omega$, we have $x \in \mathcal{g}^{+*}$ Expr $_{\mathscr{L}}$ iff $x = 1$ or else $x > 1$ and $\forall i \leq \mathrm{lx}((x)_i - 1 \in \mathcal{g}^* \text{Sym}_{\mathscr{L}})$.
+
+% Source PDF p. 171
+
+Thus there is an effective method for recognizing expressions in a given effective language.
+\par
+% Source PDF p. 171
+
+\noindent\textbf{Definition 10.6.}\enspace{}We introduce some operations on expressions $\varphi, \psi$:
+
+(i) $\neg \varphi = \langle L_0\rangle \varphi ,$
+
+(ii) $\varphi \vee \psi = \langle L_1\rangle \varphi \psi ,$
+
+(iii) $\varphi \wedge \psi = \langle L_2\rangle \varphi \psi ,$
+
+(iv) $\forall \alpha \varphi = \langle L_3\rangle \langle \alpha \rangle \varphi$, where $\alpha$ is any individual variable,
+
+(v) $\varphi = \psi = \langle L_4\rangle \varphi \psi ,$
+
+(vi) $\varphi \rightarrow \psi = \neg \varphi \vee \psi,$
+
+(vii) $\varphi \leftrightarrow \psi = (\varphi \rightarrow \psi) \wedge (\psi \rightarrow \varphi)$,
+
+(viii) $\exists \alpha \varphi = \neg \forall \alpha \neg \varphi$, where $\alpha$ is any individual variable.
+
+Now we introduce analogous operations on $\omega$. For the definition of Cat, see 3.30. For $m, n \in \omega$, let
+
+\[
+\BookDisplay{\linewidth}{(i)^{\prime} \neg^{\prime} m = \operatorname{Cat} (2^{g L 0 + 1}, m),}
+\]
+
+\[
+\BookDisplay{\linewidth}{(i i)^{\prime} m \vee^{\prime} n = \operatorname{Cat} (\operatorname{Cat} (2^{g L 1 + 1}, m), n),}
+\]
+
+\[
+\BookDisplay{\linewidth}{(i i i)^{\prime} m \wedge^{\prime} n = \operatorname{Cat} (\operatorname{Cat} (2^{\mathcal{I}^{L 2 + 1}}, m), n),}
+\]
+
+\[
+\BookDisplay{\linewidth}{(i v)^{\prime} \forall^{\prime} m n = \operatorname{Cat} (\operatorname{Cat} (2^{g L 3 + 1}, m), n),}
+\]
+
+\[
+\BookDisplay{\linewidth}{(v)^{\prime} m \equiv^{\prime} n = \operatorname{Cat} (\operatorname{Cat} (2^{g L 4 + 1}, m), n),}
+\]
+
+$(vi)' m \rightarrow ' n = \neg ' m \vee ' n,$
+
+\[
+\BookDisplay{\linewidth}{(v i i)^{\prime} m \leftrightarrow^{\prime} n = (m \rightarrow^{\prime} n) \wedge^{\prime} (n \rightarrow^{\prime} m),}
+\]
+
+\[
+\BookDisplay{\linewidth}{(v i i i)^{\prime} \exists^{\prime} m n = \neg^{\prime} \forall^{\prime} m \neg^{\prime} n.}
+\]
+
+In addition we use $\bigvee_{i < n} \varphi_i$ and $\bigwedge_{i < n} \varphi_i$ for the finite iterations of $\mathbf{v}$ and $\mathbf{A}$:
+
+\[
+\BookDisplay{\linewidth}{\bigvee_{i <   1} \varphi_{i} = \varphi_{0}, \quad \bigvee_{i <   m + 1} \varphi_{i} = \bigvee_{i <   m} \varphi_{i} \vee \varphi_{m} \text{ for } m > 0;}
+\]
+
+\[
+\BookDisplay{\linewidth}{\bigwedge_{i <   1} \varphi_{i} = \varphi_{0}, \quad \bigwedge_{i <   m + 1} \varphi_{i} = \bigwedge_{i <   m} \varphi_{i} \wedge \varphi_{m} \text{ for } m > 0.}
+\]
+
+Strictly speaking, all of the operations in 10.6 are relative to $\mathcal{L}$. We might indicate this sometimes with a subscript, e.g., $\neg_{\mathcal{L}}, \rightarrow_{\mathcal{L}}'$. Note that, as for sentential languages, our languages do not have parentheses but yet we can use ordinary notation as in 10.6. The actual expressions of a language will rarely be written. That is, we will usually prefer to write an expression in the form $\forall v_0(v_0 = v_1 \to v_1 = v_0)$ for example rather than in the equal form
+
+\[
+\BookDisplay{\linewidth}{\langle L_{3}, v_{0}, L_{1}, L_{0}, L_{4}, v_{0}, v_{1}, L_{4}, v_{1}, v_{0} \rangle .}
+\]
+
+We use the boldface symbols for operations $\rightarrow$, $\equiv$, etc. on expressions to distinguish from the intuitive symbols. Note that the operations on $\omega$ given in 10.6 act on Gödel numbers of expressions just like the corresponding operations act on expressions. Thus, for example, $g^{+} \neg \varphi = \neg^{\prime} g^{+} \varphi, g^{+} \forall \alpha \varphi = \forall^{\prime} 2^{q^{\alpha + 1}} g^{+} \varphi$, etc. The following proposition is obvious.
+\par
+% Source PDF p. 171
+
+\noindent\textbf{Proposition 10.7.}\enspace{}The operations $\neg'$, $\vee'$, $\wedge'$, $\forall'$, $='$, $\rightarrow'$, $\leftrightarrow'$, $\exists'$ are recursive.
+\par
+% Source PDF p. 172
+
+\noindent\textbf{Definition 10.8}
+
+(i) For $m \in \omega \sim 1$ we define an m-ary operation $Con_{m}$ on $\omega$ by induction on m. For any $x, y_{0}, \ldots, y_{m} \in \omega$,
+
+$\mathrm{Con}_1x = x,$
+
+\[
+\BookDisplay{\linewidth}{\operatorname{Con}_{m + 1} \left(y_{0}, \dots , y_{m}\right) = \operatorname{Cat} \left(\operatorname{Con}_{m} \left(y_{0}, \dots , y_{m - 1}\right), y_{m}\right).}
+\]
+
+Also, we define Con' by primitive recursion. For any $x, y \in \omega$,
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{l} \text{ Con }^{\prime} (x, 0) = (x)_{0}, \\
+  \text{ Con }^{\prime} (x, y + 1) = \text{ Cat } (\text{ Con }^{\prime} (x, y), (x)_{y + 1}). \end{array}}
+\]
+
+Finally, we set $\operatorname{Con}'' y = \operatorname{Con}'(x, \mathrm{lx})$ for any $x \in \omega$.
+
+(ii) Trm $_{\mathcal{L}}$, the collection of terms of $\mathcal{L}$, is the intersection of all classes $\Gamma$ of expressions such that the following conditions hold:
+
+(1) $\langle v_m\rangle \in \Gamma$ for each $m\in \omega$
+
+(2) if $O \in Dmn O$, say with $OO = m$, and if $\psi_{0}, \ldots, \psi_{m-1} \in \Gamma$, then $\langle O \rangle \psi_{0} \cdots \psi_{m-1} \in \Gamma$.
+
+Note, with regard to 10.8(ii), that if $\mathcal{O}\mathbf{O} = \mathbf{O}$, then the condition merely says that $\langle \mathbf{O} \rangle \in \Gamma$. The number-theoretic functions in (i) are introduced so that the following properties of Gödel numbers will hold. If $\varphi_0, \ldots, \varphi_{m-1}$ are expressions, $m > 0$, then
+
+\[
+\BookDisplay{\linewidth}{\operatorname{Con}_{m} \left(y^{+} \varphi_{0}, \dots , y^{+} \varphi_{m - 1}\right) = y^{+} \left(\varphi_{0} \dots \varphi_{m - 1}\right);}
+\]
+
+and if $x = \prod_{i < m} p_i^{g + \varphi i}$, then
+
+\[
+\BookDisplay{\linewidth}{\operatorname{Con}^{\prime \prime} x = g^{+} (\varphi_{0} \dots \varphi_{m - 1}).}
+\]
+
+The notion of term in 10.8 is the generalization to arbitrary first-order languages of the common mathematical notion of a polynomial. In case the first-order language is a language for rings (see above after 10.1), then we obtain exactly the ordinary notion of a polynomial with integer coefficients.
+
+The following construction property of terms is easily established.
+\par
+% Source PDF p. 172
+
+\noindent\textbf{Proposition 10.9.}\enspace{}An expression $\sigma$ is a term iff there is a finite sequence $\langle \tau_0, \ldots, \tau_{n-1} \rangle$ of expressions with $\tau_{n-1} = \sigma$ such that for each $i < n$ one of the following conditions holds:
+
+(i) $\tau_{i} = \langle v_{m}\rangle$ for some $m\in \omega$
+
+(ii) there is an $O \in Dmn$ $O$, say with $OO = m$, and there are $j_{0}, \ldots, j_{p-1} < i$ such that $\tau_{i} = \langle O \rangle \tau_{j_{0}} \cdots \tau_{j(p-1)}$.
+
+There is an effective procedure for recognizing when an expression is a-term:
+\par
+% Source PDF p. 172
+
+\noindent\textbf{Proposition 10.10.}\enspace{}The functions $\mathrm{Con}_m$, $\mathrm{Con}'$, and $\mathrm{Con}''$ are recursive. The set $g^{+*}$ Trm is recursive.
+
+% Source PDF p. 173
+
+\noindent\textsc{Proof}.\enspace{}The first statement is obvious. To prove the second, the reader should check the following statement, using 10.9. For any $x \in \omega$, $x \in \mathcal{Y}^{+*}$ Trm iff $x > 1$ and there is a $y \leq p_{1x}^{x \cdot 1x}$ such that $(y)_{1y} = x$ and for each $i \leq 1y$ one of the following conditions holds:
+
+(1) there is an $m < (y)_i$ such that $(y)_i = 2\mathcal{I}^{vm + 1}$;
+
+(2) there is a $k \leq x$ such that $k \in g^{*}$ Dmn $\mathcal{O}$, $\mathcal{O}g^{-1}k = 0$, and $(y)_i = 2^{k + 1}$;
+
+(3) there exist $k \leq x$ and $z \leq p_{1x}^{x \cdot 1x}$ such that $k \in g^*$ Dmn $\mathcal{O}$, $\mathcal{O}g^{-1}k > 0$, $|z = \mathcal{O}g^{-1}k - 1$, for each $j \leq |z|$ there is an $s < i$ such that $(z)_j = (y)_s$, and $(y)_i = \text{Cat}(2^{k+1}, \text{Con}''z)$.
+
+The following proposition follows directly from the definition of terms and is frequently of use.
+\par
+% Source PDF p. 173
+
+\noindent\textbf{Proposition 10.11}\enspace(Induction on terms). If $\langle v_m\rangle\in\Gamma$ for all $m\in\omega$, and $\langle0\rangle\sigma_0\cdots\sigma_{m-1}\in\Gamma$ whenever $0\in\text{Dmn}\mathcal{O}$, $\mathcal{O}0=m$, and $\sigma_0,\ldots,\sigma_{m-1}\in\Gamma$, then $\text{Trm}\subseteq\Gamma$.
+\par
+% Source PDF p. 173
+
+\noindent\textbf{Proposition 10.12}\enspace(Unique readability)
+
+(i) Every term is nonempty.
+
+(ii) If $\sigma$ is a term, then either $\sigma = \langle v_m \rangle$ for some $m \in \omega$, or else there exist $\mathbf{O} \in \mathrm{Dmn}\, \mathcal{O}$, say with $\mathcal{O}\mathbf{O} = m$, and $\tau_0, \ldots, \tau_{m-1} \in \mathrm{Trm}$ such that $\sigma = \langle \mathbf{O} \rangle \tau_0 \cdots \tau_{m-1}$.
+
+(iii) If $\sigma$ is a term and $i < \mathrm{Dmn}\sigma$, then $\langle \sigma_0, \ldots, \sigma_{i-1} \rangle$ is not a term.
+
+(iv) If $O, P \in Dmn O$, say $OO = m$, $OP = n$, and $\sigma \in {}^{m}Trm$, $\tau \in {}^{n}Trm$, and $\langle O \rangle \sigma_{0} \cdots \sigma_{m-1} = \langle P \rangle \tau_{0} \cdots \tau_{n-1}$, then m = n, O = P, and $\sigma = \tau$.
+
+\noindent\textsc{Proof}.\enspace{}In each of the cases (i) and (ii), let $\Gamma$ be the collection of terms $\sigma$ for which the desired condition holds, and apply 10.11. We prove (iii) by induction on Dmn $\sigma$. The case Dmn $\sigma = 1$ is clear by (i). Now assume that Dmn $\sigma > 1$ and that (iii) is true for all terms $\tau$ such that Dmn $\tau < Dmn \sigma$. By (ii) we may write $\sigma = \langle O \rangle \tau_0 \cdots \tau_{m-1}$, where $O \in Dmn O$, $O O = m$, and $\tau \in {}^m Trm$. If i = 0, then $0 = \langle \sigma_0, \ldots, \sigma_{i-1} \rangle$ is not a term, by (i). If i = 1, then $\langle \sigma_0, \ldots, \sigma_{i-1} \rangle = \langle O \rangle$, which fails to be a term because (1) i < Dmn $\sigma$ implies m > 0 and (2) by (ii), for $\langle O \rangle$ to be a term we would have to have $O O = 0$. So, assume that i > 1. Then $\langle \sigma_0, \ldots, \sigma_{i-1} \rangle = \langle O \rangle \tau_0 \cdots \tau_{j-1} \rho$ for some j < m and some expression $\rho$ which is an initial segment of $\tau_j$. Assume that $\langle \sigma_0, \ldots, \sigma_{i-1} \rangle$ is a term. By (ii) there exist terms $\xi_0, \ldots, \xi_{m-1}$ such that $\langle \sigma_0, \ldots, \sigma_{i-1} \rangle = \langle O \rangle \xi_0 \cdots \xi_{m-1}$. By the induction hypothesis we easily infer that $\xi_0 = \tau_0, \ldots, \xi_{j-1} = \tau_{j-1}$. Hence $\rho = \xi_j \cdots \xi_{m-1}$. Hence $\xi_j$ is an initial segment of $\tau_j$, so by the induction hypothesis $\xi_j = \tau_j$ and j = m - 1. But then $\langle \sigma_0, \ldots, \sigma_{i-1} \rangle = \sigma$, contradiction.
+
+Condition (iv) follows from (iii) in an obvious fashion.
+
+The following useful proposition follows from 10.12 purely set theoretically:
+\par
+% Source PDF p. 174
+
+\noindent\textbf{Proposition 10.13}\enspace(Recursion on terms). Let $f$ map $\mathbb{Rng}v$ into a set $A$, and for each $\mathbf{O} \in \mathrm{Dmn}\mathcal{O}$ (say with $\mathcal{OO} = m$), let $g_{\mathbf{0}}$ map $^m A \times {}^m \mathrm{Trm}$ into $A$. Then there is an $h$: $\mathrm{Trm} \to A$ such that:
+
+(i) $h\langle v_n\rangle = fv_n$ for all $n\in \omega$
+
+(ii) $h\langle\mathbf{O}\rangle\sigma_{0}\cdots\sigma_{m-1}=g_{\mathbf{0}}(h\sigma_{0},\ldots,h\sigma_{m-1},\sigma_{0},\ldots,\sigma_{m-1})$ whenever $O\in Dmn O, OO=M, and \sigma\in^{m}Trm.$
+
+Now we can define the most important syntactical notion, that of a formula (grammatically built expression).
+\par
+% Source PDF p. 174
+
+\noindent\textbf{Definition 10.14.}\enspace{}An expression of the form $\sigma = \tau$, where $\sigma$ and $\tau$ are terms, is called an atomic equality formula. If $\mathbf{R} \in \mathrm{Dmn}\, \mathcal{R}$, say $\mathcal{RR} = m$, and $\sigma_0, \ldots, \sigma_{m-1}$ are terms, then $\langle \mathbf{R} \rangle \sigma_0 \cdots \sigma_{m-1}$ is an atomic nonequality formula. These two kinds of expressions together constitute the atomic formulas. The set of formulas, Fmla, is the intersection of all sets $\Gamma$ of expressions such that each atomic formula is in $\Gamma$ and $\Gamma$ is closed under all the operations $\neg, \vee, \wedge, \forall \alpha$ (for each individual variable $\alpha$).
+
+There is an automatic method for recognizing when an expression is a formula:
+\par
+% Source PDF p. 174
+
+\noindent\textbf{Proposition 10.15.}\enspace$g^{+*}$ Fmla is recursive.
+
+\noindent\textsc{Proof}.\enspace{}The proposition becomes obvious after checking the following statement whose proof is based on a proposition for formulas which is entirely similar to 10.9. For any $x \in \omega$, $x \in \mathcal{G}^{+*}$ Fmla iff there is a $y \leq p_{ix}^{x:1x}$ such that $(y)_{1y} = x$ and for each $i \leq 1y$ one of the following conditions holds:
+
+(1) There are $u, v \in g^{+*}$ Trm such that $(y)_i = u = 'v$.
+
+(2) There exist a $k \leq x$ and $z \leq p_{1x}^{x \cdot 1x}$ such that $k \in \mathcal{J}^*$ Dmn $\mathcal{R}, \mathrm{l}z = \mathcal{O}g^{-1}k - 1$, $(z)_j \in \mathrm{Trm}$ for each $j \leq \mathrm{l}z$, and $(y)_i = \mathrm{Cat}(2^{h + 1}, \mathrm{Con}''z)$.
+
+(3) There is a $j < i$ such that $(y)_i = \neg'(y)_j$.
+
+(4) There exist $j, k < i$ such that $(y)_i = (y)_j \vee'(y)_k$.
+
+(5) There exist $j, k < i$ such that $(y)_i = (y)_j \wedge ' (y)_k$.
+
+(6) There exist $m < (y)_i$ and $j < i$ such that $(y)_i = \forall '2^{gm+1}(y)_j$.
+
+The following results are established in a fashion analogous to the corresponding results for terms:
+\par
+% Source PDF p. 174
+
+\noindent\textbf{Proposition 10.16}\enspace(Induction on formulas). If $\Gamma$ is a set of formulas containing each atomic formula and closed under all operations $\neg$, $\vee$, $\wedge$, $\forall\alpha$ (for each individual variable $\alpha$), then Fmla $\subseteq \Gamma$.
+\par
+% Source PDF p. 174
+
+\noindent\textbf{Proposition 10.17}\enspace(Unique readability)
+
+(i) Every formula is nonempty.
+
+(ii) If $\varphi$ is a formula, then one of the following holds:
+
+% Source PDF p. 175
+
+(1) $\varphi$ is an atomic equality formula, i.e., there are terms $\sigma$ and $\tau$ with $\varphi = \sigma = \tau$;
+
+(2) $\varphi$ is an atomic nonequality formula, i.e., there is an $\mathbf{R} \in \mathrm{Dmn}\, \mathcal{R}$, say with $\mathcal{RR} = m$, and there are $\sigma_0, \ldots, \sigma_{m-1} \in \mathrm{Trm}$ such that $\varphi = \langle \mathbf{R} \rangle \sigma_0 \cdots \sigma_{m-1}$;
+
+(3) $\varphi = \neg \psi$ for some formula $\psi$;
+
+(4) $\varphi = \psi \vee \chi$ for some formulas $\psi, \chi$;
+
+(5) $\varphi = \psi \wedge \chi$ for some formulas $\psi, \chi$;
+
+(6) $\varphi = \forall \alpha \psi$ for some individual variable $\alpha$ and some formula $\psi$.
+
+(iii) If $\varphi$ is a formula and $i < \mathrm{Dmn}\varphi$, then $\langle \varphi_0, \ldots, \varphi_{i-1} \rangle$ is not a formula.
+
+(iv) for each formula $\varphi$, exactly one of (1)-(6) above holds, and the terms, formulas, etc. $\sigma$, $\tau$, $\psi$,... asserted to exist are uniquely determined by $\varphi$.
+\par
+% Source PDF p. 175
+
+\noindent\textbf{Proposition 10.18}\enspace(Recursion on formulas). Let $f$ map the set of atomic formulas into a set $A$, let $g$ map $A \times$ Fmla into $A$, $h$ and $k$ map $^2A \times {}^2\mathrm{Fmla}$ into $A$, and let $l$ map $A \times \operatorname{Rng} v \times \operatorname{Fmla}$ into $A$. Then there is an $s$: Fmla $\to A$ such that for any formulas $\varphi, \psi$ and any variable $\alpha$,
+
+(i) $s\varphi = f\varphi$ if $\varphi$ is atomic;
+
+(ii) $s(\neg \varphi) = g(s\varphi, \varphi)$;
+
+(iii) $s(\varphi \vee \psi) = h(s\varphi, s\psi, \varphi, \psi)$;
+
+(iv) $s(\varphi \wedge \psi) = k(s\varphi, s\psi, \varphi, \psi)$;
+
+(v) $s(\forall\alpha\varphi)=l(s\varphi,\alpha,\varphi).$
+
+This takes care of the basic facts about grammar in first-order languages. Now we want to formulate precisely the basic proof-theoretic notions of logical axioms and theorems. Essentially we want to give a mathematical analysis of the intuitive notion of a proof. To begin with, we need to define the notion of tautology in a first-order language. Intuitively speaking, a tautology is a formula which is logically valid purely on the basis of the intended meanings of $\neg$, $\vee$, $\wedge$ alone. They were discussed in detail in Chapter 8, but our treatment here is self-contained.
+\par
+% Source PDF p. 175
+
+\noindent\textbf{Definition 10.19}
+
+(i) A truth valuation is a function $f$ mapping Fmla into 2 with the following properties, for any formulas $\varphi, \psi$:
+
+(1) $f(\neg \varphi) = 1$ iff $f\varphi = 0$;
+
+(2) $f(\varphi \vee \psi) = 1$ iff $f\varphi = 1$ or $f\psi = 1$;
+
+(3) $f(\varphi \wedge \psi) = 1$ iff $f\varphi = 1$ and $f\chi = 1$.
+
+(ii) A formula $\varphi$ is a tautology iff $f\varphi = 1$ for every truth valuation $f$.
+
+(iii) An expression $\psi$ occurs in an expression $\varphi$ iff $\varphi = \chi \psi \theta$ for some expressions $\chi, \theta$.
+
+(iv) $\psi$ is a subformula of $\varphi$ iff both $\psi$ and $\varphi$ are formulas and $\psi$ occurs in $\varphi$.
+
+% Source PDF p. 176
+
+The following lemma gives a simplified definition for the notion of a tautology:
+\par
+% Source PDF p. 176
+
+\noindent\textbf{Lemma 10.20.}\enspace{}For any formula $\varphi$ the following conditions are equivalent:
+
+(i) $\varphi$ is a tautology;
+
+(ii) for any $f$, if $f$ maps the set $S$ of subformulas of $\varphi$ into 2 and satisfies the following conditions;
+
+(a) for any $\psi$, if $\psi \in S$ and $\neg \psi \in S$, then $f(\neg \psi) = 1$ iff $f\psi = 0$;
+
+(b) for any $\psi, \chi$, if $\psi, \chi, \psi \vee \chi \in S$, then $f(\psi \vee \chi) = 1$ iff ($f\psi = 1$ or $f\chi = 1$);
+
+(c) for any $\psi, \chi$, if $\psi, \chi, \psi \wedge \chi \in S$, then $f(\psi \wedge \chi) = 1$ iff ($f\psi = 1$ and $f\chi = 1$);
+
+then $f\varphi = 1$.
+
+\noindent\textsc{Proof}\enspace{}$(i) \Rightarrow (ii)$. Assume that $\varphi$ is a tautology, and let $f$ satisfy the hypothesis of $(ii)$. By recursion on formulas we define a function $h$: Fmla $\rightarrow 2$ as follows:
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{r l} h \psi & = f \psi \qquad \text{if} \psi \text{is an atomic formula} \in S, \\
+  h \psi & = 0 \qquad \text{if} \psi \text{is an atomic formula} \notin S, \\
+  h (\neg \psi) & = 1 - h \psi \qquad \text{for any formula} \psi , \\
+  h (\psi \lor \chi) & = 1 \qquad \text{if} h \psi = 1 \text{or} h \chi = 1, \\
+  h (\psi \lor \chi) & = 0 \qquad \text{if} h \psi = h \chi = 0, \\
+  h (\psi \land \chi) & = h \psi \cdot h \chi , \\
+  h \forall \alpha \psi & = f \forall \alpha \psi \qquad \text{if} \forall \alpha \psi \in S, \\
+  h \forall \alpha \psi & = 0 \qquad \text{if} \forall \alpha \psi \notin S. \end{array}}
+\]
+
+Clearly h is a truth valuation, so $h\varphi = 1$. Now it is easily shown by induction on formulas that
+
+\[
+\BookDisplay{\linewidth}{\forall \psi \in \text{ Fmla } (\psi \in S \Rightarrow h \psi = f \psi).}
+\]
+
+Hence $f\varphi = 1$, as desired.
+
+(ii) $\Rightarrow$ (i). Assume (ii), and, in order to show that $\varphi$ is a tautology, let h be any truth valuation. Let $f = h \upharpoonright S$. Clearly f satisfies the hypothesis of (ii), so $h\varphi = f\varphi = 1$.
+
+Clearly 10.20 gives an automatic method for checking whether a given formula $\varphi$ is a tautology. We simply list out all members of $S$, then check for each of the finitely many $f\colon S\to 2$ whether the condition (ii) holds. Now we want to make this argument rigorous.
+\par
+% Source PDF p. 176
+
+\noindent\textbf{Proposition 10.21.}\enspace$\{(g^{+}\psi, g^{+}\varphi): \psi \text{ is a subformula of } \varphi\}$ is recursive.
+
+\noindent\textsc{Proof}.\enspace{}Let $R$ be the set in question. Then for any $m, n \in \omega, (m, n) \in R$ iff $m, n \in \mathcal{G}^{+*}$ Fmla and $\exists x, y \leq n(n = \operatorname{Cat}(\operatorname{Cat}(x, m), y))$.
+\par
+% Source PDF p. 176
+
+\noindent\textbf{Proposition 10.22.}\enspace{}The set of Gödel numbers of tautologies is recursive.
+
+% Source PDF p. 177
+
+\noindent\textsc{Proof}.\enspace{}Let $R$ be the relation of 10.21. Using 10.20, it is easy to check that for any $m \in \omega$, $m$ is the Gödel number of a tautology iff:
+
+\[
+\BookDisplay{\linewidth}{\exists n \leq p_{1 m}^{m \cdot 1 m} \{n > 1 \& \forall p \leq m [ (p, m) \in R \Rightarrow \exists i \leq \ln (p = (n)_{i}) ] \&}
+\]
+
+\[
+\BookDisplay{\linewidth}{\forall i \leq \ln [ ((n)_{i}, m) \in R ] \& (n)_{1 n} = m \& \forall f \leq p_{1 m}^{m} [ 1 f = \ln \& \forall i \leq 1 f}
+\]
+
+\[
+\BookDisplay{\linewidth}{[ (f)_{i} = 1 \text{ or } (f)_{i} = 2 ] \& \forall i \leq 1 f \forall j \leq 1 f [ \neg^{\prime} (n)_{j} = (n)_{i} \Rightarrow ((f)_{i} =}
+\]
+
+\[
+\BookDisplay{\linewidth}{2 \Leftrightarrow (f)_{j} = 1) ] \& \forall i \leq 1 f \forall j \leq 1 f \forall k \leq 1 f [ (n)_{j} \mathbf{v}^{\prime} (n)_{k} = (n)_{i} \Rightarrow}
+\]
+
+\[
+\BookDisplay{\linewidth}{\left. \left((f)_{i} = 2 \Leftrightarrow (f)_{j} = 2 \text{or} (f)_{k} = 2) \right] \& \forall i \leq 1 f \forall j \leq 1 f \forall k \leq 1 f \right.}
+\]
+
+\[
+\BookDisplay{\linewidth}{[ (n)_{j} \wedge^{\prime} (n)_{k} = (n)_{i} \Rightarrow ((f)_{i} = 2 \text{ iff } (f)_{j} = 2 \text{ and } (f)_{k} = 2) ] \Rightarrow}
+\]
+
+\[
+\BookDisplay{\linewidth}{(f)_{1 f} = 2 ] \}.}
+\]
+
+Note here that n is used to code the set S of all subformulas of $\varphi$, if $m = g^{+}\varphi$, while f is used to code any function as in 10.20(ii). Of course, the form of the above displayed expression shows that $\{m : m \text{ is the Gödel number of a tautology}\}$ is recursive.
+
+Tautologies are by no means the only logically valid formulas in a first order language. Some additional ones are, for example, the formulas $v_{0} = v_{0}$, $\forall v_{0}(v_{0} = v_{1}) \to v_{2} = v_{3}$, $\forall v_{0}[v_{0} = v_{1} \vee \neg(v_{0} = v_{1})]$. We now want to formulate the notion of a logically valid formula, or theorem, in a general way, but still syntactically. We defer to the next section the proof of the completeness theorem, which states that the theorems are exactly the logically valid formulas. See also the next section for the rigorous definition of a logically valid formula.
+\par
+% Source PDF p. 177
+
+\noindent\textbf{Definition 10.23}
+
+(i) $\mathbf{A}\mathbf{x}\mathbf{m}_{\mathcal{L}}$, the set of logical axioms of $\mathcal{L}$, is the set of all formulas of the following forms (where $\varphi$ and $\psi$ are formulas, $i < \omega$, and $\sigma$ and $\tau$ are terms):
+
+(1) $\varphi, \varphi$ any tautology;
+
+(2) $\forall v_{i}(\varphi \rightarrow \psi)\rightarrow (\forall v_{i}\varphi \rightarrow \forall v_{i}\psi);$
+
+(3) $\varphi \to \forall v_i\varphi$, if $v_{i}$ does not occur in $\varphi$;
+
+(4) $\exists v_{i}(v_{i} = \sigma)$, if $v_{i}$ does not occur in $\sigma$;
+
+(5) $\sigma \equiv \tau \to (\varphi \to \psi)$, if $\varphi$ and $\psi$ are atomic formulas and $\psi$ is obtained from $\varphi$ by replacing an occurrence of $\sigma$ in $\varphi$ by $\tau$.
+
+(ii) Let $\Gamma$ be a set of formulas. Then $\Gamma$ -Thm $_{\mathcal{L}}$, the set of all $\Gamma$ -theorems of $\mathcal{L}$, is the intersection of all subsets $\Delta$ of Fmla $_{\mathcal{L}}$ such that
+
+(1) $\Gamma \cup \mathbf{A}\mathbf{x}\mathbf{m}_{\mathcal{L}} \subseteq \Delta$;
+
+(2) $\psi \in \Delta$ whenever $\varphi, \varphi \to \psi \in \Delta$ (closure under detachment or modus ponens);
+
+(3) $\forall v_{i}\varphi \in \Delta$ whenever $\varphi \in \Delta$ and $i < \omega$ (closure under generalization).
+
+We write Thm $_{\mathcal{L}}$ instead of 0-Thm $_{\mathcal{L}}$, $\Gamma \vdash_{\mathcal{L}} \varphi$ instead of $\varphi \in \Gamma$ -Thm $_{\mathcal{L}}$, and $\vdash_{\mathcal{L}} \varphi$ instead of $0 \vdash_{\mathcal{L}} \varphi$. Formulas $\varphi$ with $\vdash \varphi$ are called logical theorems. If $\Gamma \vdash_{\mathcal{L}} \varphi$, we call $\varphi$ a (syntactical) consequence of $\Gamma$. Of course when no confusion is likely we shall omit the subscript $\mathcal{L}$ in all these cases.
+
+% Source PDF p. 178
+
+As usual, we give an equivalent version of this closure definition of theorems:
+\par
+% Source PDF p. 178
+
+\noindent\textbf{Proposition 10.24.}\enspace{}For $\Gamma \cup \{\varphi\} \subseteq \mathrm{Fmla}$, $\Gamma \vdash \varphi$ iff there is a finite sequence $\langle \psi_0, \ldots, \psi_{m-1} \rangle$ of formulas such that $\psi_{m-1} = \varphi$ and for each $i < m$ one of the following conditions holds:
+
+(i) $\psi_{i}\in\mathbf{A}\mathbf{x}\mathbf{m},$
+
+(ii) $\psi_{i} \in \Gamma,$
+
+(iii) $\exists j, k < i$ such that $\psi_j = \psi_k \to \psi_i$,
+
+(iv) $\exists j < i \exists k \in \omega (\psi_i = \forall v_k \psi_j)$.
+
+A sequence of the sort described in 10.24 is called a formal proof of $\varphi$ from $\Gamma$, or a $\Gamma$ -formal proof of $\varphi$. We denote by $\Gamma$ -Prf the set of all $\Gamma$ -proofs. This is our rigorous formulation of the intuitive notion of a proof. In fact, as stated in the introduction, we consider mathematics itself to be formalized on the basis of set theory. More precisely, mathematical language can be identified with a certain definitional expansion of the language of set theory describing following 10.1. The axioms $\Gamma$ of mathematics are just the usual axioms for set theory together with definitions of all the defined symbols. It is our conviction that any mathematical proof can be expanded, somewhat routinely, to eventually reach the form of a formal proof from $\Gamma$ in the above sense. Of course, this conviction is another instance, like the weak Church's thesis (see the comments following 3.1), of a judgement of applied mathematics that is not subject to a rigorous proof. We are just stating that our rigorous notion of proof is a fully adequate mathematical version of the mathematical proofs actually found in articles and books.
+
+It is clear that there is an effective method for recognizing when an expression is a logical axiom. More rigorously, we have the following theorem:
+\par
+% Source PDF p. 178
+
+\noindent\textbf{Proposition 10.25.}\enspace$g^{+*}$ Axm is recursive.
+
+\noindent\textsc{Proof}.\enspace{}For any $x \in \omega$, $x \in \mathcal{G}^{+*}$ Axm iff one of the following conditions holds:
+
+(1) $x$ is the Gödel number of a tautology;
+
+(2) $\exists y, z, w \leq x[y, z \in g^{+*}$ Fmla and $w \in \operatorname{Rng}(g \circ v)$ and
+
+\[
+\BookDisplay{\linewidth}{x = \forall^{\prime} 2^{w + 1} (y \rightarrow^{\prime} z) \rightarrow^{\prime} (\forall^{\prime} 2^{w + 1} y \rightarrow^{\prime} \forall^{\prime} 2^{w + 1} z) ];}
+\]
+
+(3) $\exists y, z \leq x[y \in g^{+*} \text{ Fmla and } z \in \text{ Rng } (g \circ v) \text{ and } \neg \exists u, w \leq y$
+
+$y = \operatorname{Cat}(\operatorname{Cat}(u, 2^{z+1}), w)$ and $x = y \to^{\prime} \forall^{\prime} 2^{z+1} y]$;
+
+(4) $\exists y, z \leq x[y \in g^{+*} \operatorname{Trm}$ and $z \in \operatorname{Rng}(g \circ v)$ and $\neg \exists u, w \leq y$
+
+$y = \text{Cat} (\text{Cat}(u, 2^{z+1}), w) \text{ and } x = \exists'2^{z+1}(2^{z+1} \equiv' y)];$
+
+(5) $\exists s, t, y, z \leq x[s, t \in g^{+*}$ Trm and $y$ and $z$ are Gödel numbers of atomic formulas and $\exists m, n \leq y[y = \operatorname{Cat}(\operatorname{Cat}(m, s), n)$ and $z = \operatorname{Cat}(\operatorname{Cat}(m, t), n)]$ and $x = (s = 't) \to ' (y \to 'z)]$.
+
+Since there is an automatic method for recognizing logical axioms, it is clear from 10.24 that if there is an automatic method for recognizing members of $\Gamma$, then there is an automatic method for checking when a sequence of formulas is a $\Gamma$ -formal proof. We now proceed to prove this rigorously.
+\par
+% Source PDF p. 179
+
+\noindent\textbf{Definition 10.26.}\enspace{}We extend g and $g^{+}$ further to finite sequences of expressions. If $\varphi = \langle \varphi_{0}, \ldots, \varphi_{m-1} \rangle$ is a finite sequence of expressions, let
+
+\[
+\BookDisplay{\linewidth}{g^{+ +} \varphi = \prod_{i <   m} p_{i}^{\mathcal{I}^{+ \varphi}}.}
+\]
+\par
+% Source PDF p. 179
+
+\noindent\textbf{Proposition 10.27.}\enspace{}Let $\Gamma$ be a set of formulas such that $g^{+*}\Gamma$ is recursive. Then $g^{+*}(\Gamma\text{-Prf})$ is recursive.
+
+\noindent\textsc{Proof}.\enspace{}For any $x \in \omega$ we have: $x \in \mathcal{J}^{+ + *}(\Gamma\text{-Prf})$ iff $x > 1$ and for every $i \leq lx$ one of the following conditions holds:
+
+(1) $(x)_i\in g^{+*}\mathrm{Axm},$
+
+(2) $(x)_i\in g^{+*}\Gamma ,$
+
+(3) $\exists j, k < i(x)_j = (x)_k \to'(x)_i,$
+
+(4) $\exists j < i \exists k \leq x [k \in \operatorname{Rng}(g \circ v) \text{ and } (x)_i = \forall ' 2^{k+1}(x)_j]$.
+
+From this proof we also obviously obtain:
+\par
+% Source PDF p. 179
+
+\noindent\textbf{Proposition 10.28.}\enspace{}If $\Gamma$ is a set of formulas such that $g^{+*}\Gamma$ is recursively enumerable, then $g^{++*}(\Gamma\text{-Prf})$ is recursively enumerable.
+
+The following easy consequence of this proposition is one of the most important results of elementary logic.
+\par
+% Source PDF p. 179
+
+\noindent\textbf{Theorem 10.29.}\enspace{}Let $\Gamma$ be a set of formulas such that $g^{+*}\Gamma$ is recursively enumerable. Then $g^{+*}(\Gamma\text{-Thm})$ is recursively enumerable.
+
+\noindent\textsc{Proof}.\enspace{}For any $x \in \omega$, we have $x \in \mathcal{G}^{+*}(\Gamma\text{-Thm})$ iff $\exists y[y \in \mathcal{G}^{+*}(\Gamma\text{-Prf}) \text{ and } (y)_{1y} = x]$.
+
+An intuitive proof of Theorem 10.29 runs as follows. We assume that $\Gamma$ can be listed by some effective procedure $A$. Let $B$ be an effective procedure which lists all formulas. Now we describe an effective procedure $C$ listing all $\Gamma$ -theorems. We start the procedures $A$ and $B$ going simultaneously. At the $k$ th stage of the procedure $C$, having accomplished the $k$ th stage of both $A$ and $B$, we list out all sequences of length $\leq k$ of formulas already produced by $B$. For each such sequence $\varphi$, we check whether it is a $\Gamma$ -proof using for members of $\Gamma$ only the formulas already produced by $A$. For each sequence $\varphi$ for which the answer is affirmative, procedure $C$ produces as an output the last term of $\varphi$. Clearly the procedure $C$ so described generates precisely the $\Gamma$ -theorems.
+
+It is quite possible in 10.29 to have $g^{+*}(\Gamma\text{-Thm})$ nonrecursive; this is in fact the defining characteristic of the undecidable theories which will be discussed extensively in Part III.
+
+% Source PDF p. 180
+
+Most of the remainder of this chapter is devoted to establishing elementary results about the relation $\vdash$ defined in 10.23. Some high points of this development, which is rather tedious because of our economical system of axioms, are as follows: a formal expression of the principle of substitution of equals for equals, 10.49; the principle for changing bound variables, 10.59; universal specification—dropping a universal quantifier, 10.61; substitutivity of equivalent formulas, 10.71; prenex normal form theorem, 10.81; provability for sentences alone, 10.85; and the notion of consistency, 10.89–10.93.
+\par
+% Source PDF p. 180
+
+\noindent\textbf{Proposition 10.30.}\enspace{}For any $m \in \omega$, if $\alpha \in {}^m\mathrm{Rng}v$ and $\varphi$ and $\psi$ are formulas, then
+
+\[
+\BookDisplay{\linewidth}{\vdash \forall \alpha_{0} \dots \forall \alpha_{m - 1} (\varphi \rightarrow \psi) \rightarrow (\forall \alpha_{0} \dots \forall \alpha_{m - 1} \varphi \rightarrow \forall \alpha_{0} \dots \forall \alpha_{m - 1} \psi).}
+\]
+
+\noindent\textsc{Proof}.\enspace{}We proceed by induction on m. The case m = 0 is trivial, since $(\varphi \to \psi) \to (\varphi \to \psi)$ is a tautology. Now assume the result for m, and suppose that $\varphi \in^{m+1} Rng v$. Then
+
+\[
+\BookDisplay{\linewidth}{\vdash \forall \alpha_{1} \dots \forall \alpha_{m} (\varphi \rightarrow \psi) \rightarrow (\forall \alpha_{1} \dots \forall \alpha_{m} \varphi \rightarrow \forall \alpha_{1} \dots \forall \alpha_{m} \psi)}
+\]
+
+by the induction hypothesis. Generalizing on $\alpha_{0}$, noticing an instance of the axioms 10.23(2), and applying detachment, we get
+
+\[
+\BookDisplay{\linewidth}{\vdash \forall \alpha_{0} \cdot \cdot \cdot \forall \alpha_{m} (\varphi \rightarrow \psi) \rightarrow \forall \alpha_{0} (\forall \alpha_{1} \cdot \cdot \cdot \forall \alpha_{m} \varphi \rightarrow \forall \alpha_{1} \cdot \cdot \cdot \forall \alpha_{m} \psi).}
+\]
+
+Now by another instance of 10.23(2), a tautology, and detachment, we get our desired result for $m + 1$.
+
+Related to 10.30 is the following important theorem, to the effect that there is a version of $\vdash$ not involving the rule of generalization:
+\par
+% Source PDF p. 180
+
+\noindent\textbf{Definition 10.31.}\enspace{}Let $\Gamma \subseteq \operatorname{Fmla}_{\mathcal{L}}$. We let $\Gamma$ -Thm' be the intersection of all sets $\Delta \subseteq \operatorname{Fmla}_{\mathcal{L}}$ satisfying the following conditions:
+
+(i) if $\varphi \in \mathrm{Axm}_{\mathcal{L}} \cup \Gamma$, $m \in \omega$, and $\alpha \in {}^m\mathrm{Rng}v$, then $\forall \alpha_0 \cdots \forall \alpha_{m-1}\varphi \in \Delta$;
+
+(ii) $\psi \in \Delta$ whenever $\varphi, \varphi \to \psi \in \Delta$.
+
+We write $\mathrm{Thm}'_{\mathcal{L}}$ instead of $0 - \mathrm{Thm}'_{\mathcal{L}}$, $\Gamma \vdash_{\mathcal{L}}' \varphi$ instead of $\varphi \in \Gamma - \mathrm{Thm}'_{\mathcal{L}}$, and $\vdash_{\mathcal{L}}' \varphi$ instead of $0 \vdash_{\mathcal{L}}' \varphi$.
+\par
+% Source PDF p. 180
+
+\noindent\textbf{Theorem 10.32.}\enspace$\Gamma \vdash \varphi$ iff $\Gamma \vdash' \varphi$.
+
+\noindent\textsc{Proof}.\enspace$\Gamma$ -Thm clearly satisfies the conditions 10.31(i) and 10.31(ii). Hence $\Gamma$ -Thm' $\subseteq$ $\Gamma$ -Thm, i.e., $\Gamma \vdash' \varphi \Rightarrow \Gamma \vdash \varphi$. To prove the converse, let
+
+\[
+\BookDisplay{\linewidth}{\Delta = \{\varphi \in \text{ Fmla }: \text{ for all } m \in \omega \text{ and all } \alpha \in {}^{m} \mathrm{Rng} v, \Gamma \vdash^{\prime} \forall \alpha_{0} \dots \forall \alpha_{m - 1} \varphi \}.}
+\]
+
+Obviously $\mathbf{A}\mathbf{x}\mathbf{m} \cup \Gamma \subseteq \Delta$ and $\Delta$ is closed under generalization. To show that $\Delta$ is closed under detachment it is clearly sufficient to establish
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{\text{ if } n \in \omega , \alpha \in {}^{n} \mathrm{Rng} v, \Gamma \vdash^{\prime} \forall \alpha_{0} \dots \forall \alpha_{n - 1} \varphi , \text{ and }}
+\tag{1}
+\]
+
+\[
+\BookDisplay{\linewidth}{\Gamma \vdash^{\prime} \forall \alpha_{0} \dots \forall \alpha_{n - 1} (\varphi \rightarrow \psi), \text{ then } \Gamma \vdash^{\prime} \forall \alpha_{0} \dots \forall \alpha_{n - 1} \psi .}
+\]
+
+% Source PDF p. 181
+
+We prove (1) by induction on n. The case n = 0 is trivial. Suppose true for $n, \Gamma \vdash' \forall \alpha_{0} \cdots \forall \alpha_{n} \varphi, \Gamma \vdash' \forall \alpha_{0} \cdots \forall \alpha_{n} (\varphi \rightarrow \psi)$. Now
+
+\[
+\BookDisplay{\linewidth}{\Gamma \vdash^{\prime} \forall \alpha_{0} \dots \forall \alpha_{n - 1} (\forall \alpha_{n} (\varphi \rightarrow \psi) \rightarrow (\forall \alpha_{n} \varphi \rightarrow \forall \alpha_{n} \psi))}
+\]
+
+and $\Gamma \vdash' \forall \alpha_0 \cdots \forall \alpha_{n-1} \forall \alpha_n (\varphi \to \psi)$, so by the induction hypothesis, $\Gamma \vdash' \forall \alpha_0 \cdots \forall \alpha_{n-1} (\forall \alpha_n \varphi \to \forall \alpha_n \psi)$. By the induction hypothesis again, $\Gamma \vdash' \forall \alpha_0 \cdots \forall \alpha_n \psi$, as desired, hence $\Gamma$ -Thm $\subseteq \Delta$. In particular (taking $m = 0$ in the definition of $\Delta$), $\Gamma \vdash \varphi \Rightarrow \Gamma \vdash'\varphi$.
+
+In the following proposition we summarize some simple properties of $\vdash$ which will be used frequently without citation.
+\par
+% Source PDF p. 181
+
+\noindent\textbf{Proposition 10.33.}\enspace{}Let $\Gamma, \Delta \subseteq$ Fmla and $\varphi, \psi \in$ Fmla. Then
+
+(i) if $\Gamma \subseteq \Delta$ and $\Gamma \vdash \varphi$, then $\Delta \vdash \varphi$;
+
+(ii) if $\Gamma \vdash \varphi$, then $\Theta \vdash \varphi$ for some finite subset $\Theta$ of $\Gamma$;
+
+(iii) if $\Gamma \vdash \chi$ for each $\chi \in \Delta$ and $\Delta \vdash \varphi$, then $\Gamma \vdash \varphi$;
+
+(iv) if $\Gamma \vdash \varphi$ and $\Gamma \vdash \varphi \to \psi$, then $\Gamma \vdash \psi$.
+
+In what follows, $\alpha$, $\beta$ will denote arbitrary variables, $\sigma$, $\tau$, $\rho$ will denote arbitrary terms, and $\varphi$, $\psi$, $\chi$ arbitrary formulas.
+\par
+% Source PDF p. 181
+
+\noindent\textbf{Proposition 10.34.}\enspace$\vdash \sigma = \sigma$.
+
+\noindent\textsc{Proof}.\enspace{}Let $\alpha$ be a variable not occurring in $\sigma$. Then
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{ll}\vdash \alpha = \sigma \to (\alpha = \sigma \to \sigma = \sigma) & \text{by 10.23(5)}\\
+  \vdash \neg (\sigma = \sigma)\to \neg (\alpha = \sigma) & \text{by a tautology, detachment}\\
+  \vdash \forall \alpha [\neg (\sigma = \sigma)\to \neg (\alpha = \sigma)] & \text{generalization}\\
+  \vdash \forall \alpha \neg (\sigma = \sigma)\to \forall \alpha \neg (\alpha = \sigma) & 10.23(2),\text{detachment}\\
+  \vdash \neg (\sigma = \sigma)\to \forall \alpha \neg (\sigma = \sigma) & 10.23(3)\\
+  \vdash \neg (\sigma = \sigma)\to \forall \alpha \neg (\alpha = \sigma) & \text{tautology, etc.}\\
+  \vdash \exists \alpha (\alpha = \sigma)\to \sigma = \sigma & \text{tautology, etc.}\\
+  \vdash \sigma = \sigma & \text{using 10.23(4)} \end{array} }
+\]
+\par
+% Source PDF p. 181
+
+\noindent\textbf{Proposition 10.35.}\enspace$\vdash \sigma = \tau \rightarrow \tau = \sigma$.
+
+\noindent\textsc{Proof}.\enspace
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{l l}\vdash_{\sigma} \equiv \tau \rightarrow (\sigma \equiv \sigma \rightarrow \tau \equiv \sigma)&1 0. 2 3 (5)\\
+  \vdash_{\sigma} \equiv \tau \rightarrow \tau \equiv \sigma&\text{ using a tautology } \quad \square\end{array}}
+\]
+\par
+% Source PDF p. 181
+
+\noindent\textbf{Proposition 10.36.}\enspace$\vdash\sigma=\tau\to(\tau=\rho\to\sigma=\rho)$.
+
+\noindent\textsc{Proof}.\enspace
+
+\[
+\BookDisplay{\linewidth}{\vdash \tau = \sigma \rightarrow (\tau = \rho \rightarrow \sigma = \rho)}
+\]
+\par
+% Source PDF p. 182
+
+\noindent\textbf{Lemma 10.37.}\enspace{}If $\mathbf{O}$ is an operation symbol of rank $m$, $i < m$, $\sigma_0, \ldots, \sigma_{m-1}$ are terms, and $\tau$ is a term, then
+
+\[
+\BookDisplay{\linewidth}{\vdash \sigma_{i} \equiv \tau \rightarrow \mathbf{O} \sigma_{0} \cdot \cdot \cdot \sigma_{m - 1} = \mathbf{O} \sigma_{0} \cdot \cdot \cdot \sigma_{i - 1} \tau \sigma_{i + 1} \cdot \cdot \cdot \sigma_{m - 1}.}
+\]
+
+\noindent\textsc{Proof}.\enspace{}The following formula is an instance of 10.23:
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{l}\sigma_{i} = \tau \rightarrow\\
+  (\mathbf{O} \sigma_{0} \dots \sigma_{m - 1} = \mathbf{O} \sigma_{0} \dots \sigma_{m - 1} \rightarrow \mathbf{O} \sigma_{0} \dots \sigma_{m - 1} = \mathbf{O} \sigma_{0} \dots \sigma_{i - 1} \tau \sigma_{i + 1} \dots \sigma_{m - 1}).\end{array}}
+\]
+
+Hence 10.34 and a suitable tautology give the desired result.
+
+Using this lemma, we give our first form of the principle of substitution of equals for equals:
+\par
+% Source PDF p. 182
+
+\noindent\textbf{Theorem 10.38.}\enspace{}If $\mathbf{O}$ is an operation symbol of rank $m$, and $\sigma_0, \ldots, \sigma_{m-1}$, $\tau_0, \ldots, \tau_{m-1}$ are terms, then
+
+\[
+\BookDisplay{\linewidth}{\vdash \sigma_{0} \equiv \tau_{0} \land \dots \land \sigma_{m - 1} \equiv \tau_{m - 1} \rightarrow {\bf O} \sigma_{0} \cdot \cdot \cdot \sigma_{m - 1} \equiv {\bf O} \tau_{0} \cdot \cdot \cdot \tau_{m - 1}.}
+\]
+
+\noindent\textsc{Proof}.\enspace{}By 10.37 we have, for each $i < m$,
+
+\[
+\BookDisplay{\linewidth}{\vdash \sigma_{i} \equiv \tau_{i} \rightarrow {\bf O} \tau_{0} \cdot \cdot \cdot \tau_{i - 1} \sigma_{i} \sigma_{i + 1} \cdot \cdot \cdot \sigma_{m - 1} \equiv {\bf O} \tau_{0} \cdot \cdot \cdot \tau_{i} \sigma_{i + 1} \cdot \cdot \cdot \sigma_{m - 1}.}
+\]
+
+Hence 10.36 and an easy but long tautology give the desired result. $\square$
+\par
+% Source PDF p. 182
+
+\noindent\textbf{Lemma 10.39.}\enspace{}If $\vdash\sigma=\tau\to(\varphi\to\psi)$ and $\alpha\in\mathrm{Rng}\,v$ does not occur in $\sigma$ or in $\tau$, then $\vdash\sigma=\tau\to(\forall\alpha\varphi\to\forall\alpha\psi)$.
+
+\noindent\textsc{Proof}.\enspace
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{l l} \vdash \sigma = \tau \to (\varphi \to \psi) & \text{hypothesis} \\
+  \vdash \forall \alpha (\sigma = \tau) \to \forall \alpha (\varphi \to \psi) & \text{generalization, 10.23(2)} \\
+  \vdash \sigma = \tau \to \forall \alpha (\sigma = \tau) & 1 0. 2 3 (3) \\
+  \vdash \sigma = \tau \to (\forall \alpha \varphi \to \forall \alpha \psi) & \text{using 10.23(2) and a tautology} \end{array}}
+\]
+
+To proceed further, we must introduce the basic notions of free and bound occurrences of variables in formulas. The definitions are based on the following Proposition, which is easily proved by induction on $\varphi$, using 10.17.
+\par
+% Source PDF p. 182
+
+\noindent\textbf{Proposition 10.40.}\enspace{}Let $\varphi = \langle \varphi_0, \ldots, \varphi_{m-1} \rangle$ be a formula, and suppose that $i < m$. If $\varphi_i \in \operatorname{Rng} L$, then there is a unique $j$ such that $i < j \leq m - 1$ and $\langle \varphi_i, \ldots, \varphi_j \rangle$ is a formula.
+\par
+% Source PDF p. 182
+
+\noindent\textbf{Definition 10.41.}\enspace{}Let $\varphi = \langle \varphi_0, \ldots, \varphi_{m-1} \rangle$ be a formula, and let $i < m$. We say that $\forall$ is a quantifier on $\alpha$ at the ith place in $\varphi$ with scope $\psi$ if $\varphi_i = L_3$, $\varphi_{i+1} = \alpha$, and $\psi = \langle \varphi_i, \ldots, \varphi_j \rangle$ is the unique formula given by 10.40. A variable $\sigma$ occurs bound at the kth place of $\varphi$ if $\varphi_k = \alpha$ and there exist $i$, $j < m$ such that $\forall$ is a quantifier on $\alpha$ at the ith place in $\varphi$ with scope $\langle \varphi_i, \ldots, \varphi_j \rangle$ and $i < k \leq j$. If $\varphi_k = \alpha$ but $\alpha$ does not occur bound at the kth place of $\varphi$, we say that $\alpha$ occurs free at the kth place of $\varphi$.
+
+% Source PDF p. 183
+
+Before returning to proof-theoretic matters concerning these notions, we as usual want to briefly discuss the effectivity of the notions. It is, in fact, obvious that there is an effective procedure for recognizing if a certain variable occurs bound or free at a given place in a formula. The following three propositions give a rigorous formulation of this fact.
+\par
+% Source PDF p. 183
+
+\noindent\textbf{Proposition 10.42.}\enspace{}Let $R = \{(m, i, x, y) : m = g\alpha$ for some variable $\alpha, x = g^{+}\varphi$ and $y = g^{+}\psi$ for some formulas $\varphi, \psi, i <$ Dmn $\varphi,$ and $\forall$ is a quantifier on $\alpha$ at the ith place in $\varphi$ with scope $\psi\}$. Then $R$ is recursive.
+
+\noindent\textsc{Proof}.\enspace$(m, i, x, y) \in R$ iff $m \in \text{Rng}(g \circ v)$ and $x, y \in g^{+*}$ Fmla and $i \leq lx$ and $(x)_i = gL_3 + 1$ and $(x)_{i+1} = m + 1$ and $i + ly \leq lx$ and $\forall j \leq ly[(y)_j = (x)_{i+j}]$.
+\par
+% Source PDF p. 183
+
+\noindent\textbf{Proposition 10.43.}\enspace{}Let $S = \{(m, k, x) : m = g\alpha$ for some variable $\alpha, x = g^{+}\varphi$ for some formula $\varphi, k <$Dmn $\varphi,$ and $\alpha$ occurs bound at the kth place of $\varphi\}$. Then $S$ is recursive.
+
+\noindent\textsc{Proof}.\enspace$(m, k, x) \in S$ iff $m \in \operatorname{Rng}(g \circ v),\allowbreak x \in g^{+*} \operatorname{Fmla},\allowbreak k \leq 1x,\allowbreak (x)_k = m + 1$ and $\exists i \leq 1x \exists y \leq x [y \in g^{+*} \operatorname{Fmla},\allowbreak i < k \leq i + 1y,\allowbreak $ and $(m, i, x, y) \in R],$ where $R$ is as in 10.42.
+\par
+% Source PDF p. 183
+
+\noindent\textbf{Proposition 10.44.}\enspace{}Let $T = \{(m, k, x) : m = g\alpha$ for some variable $\alpha, x = g^{+}\varphi$ for some formula $\varphi, k <$ Dmn $\varphi,$ and $\alpha$ occurs free at the kth place of $\varphi\}$. Then $T$ is recursive.
+
+\noindent\textsc{Proof}.\enspace$(m, k, x) \in T$ iff $m \in \operatorname{Rng}(\mathcal{G} \circ v)$, $x \in g^{+*}$ Fmla, $k \leq 1x$, $(x)_k = m + 1$, and $(m, k, x) \notin S$, where $S$ is as in 10.43.
+
+The following proposition is analogous to 10.40, and is proved similarly:
+\par
+% Source PDF p. 183
+
+\noindent\textbf{Proposition 10.45.}\enspace{}Let $\varphi = \langle \varphi_0, \ldots, \varphi_{m-1} \rangle$ be a formula, and suppose that $i < m$. If $\varphi_i \in \mathrm{Dmn} \mathcal{O} \cup \mathrm{Rng} v$, then there is a unique $j$ such that $i \leq j \leq m - 1$ and $\langle \varphi_i, \ldots, \varphi_j \rangle$ is a term.
+
+We now extend the notion of free variable to terms:
+\par
+% Source PDF p. 183
+
+\noindent\textbf{Definition 10.46.}\enspace{}A term $\sigma$ occurs free at the ith place in $\varphi$ provided there is a $j$ with $i \leq j < \text{Dmn } \varphi$ such that $\sigma = \langle \varphi_i, \ldots, \varphi_j \rangle$ and for any $k$, if $i \leq k \leq j$ and a variable $\alpha$ occurs at the $k$ th place in $\varphi$, then $\alpha$ occurs free at that place in $\varphi$.
+
+This notion, too, is effective:
+\par
+% Source PDF p. 183
+
+\noindent\textbf{Proposition 10.47.}\enspace{}Let $U = \{(x, i, y) : x = g^{+}\sigma \text{ for some term } \sigma, y = g^{+}\varphi \text{ for some formula } \varphi, i < \text{ Dmn } \varphi, \text{ and } \sigma \text{ occurs free at the ith place in } \varphi\}$. Then $U$ is recursive.
+
+% Source PDF p. 184
+
+\noindent\textsc{Proof}.\enspace$(x, i, y) \in U$ iff $x \in g^{+*} Trm$, $y \in g^{+*} Fmla$, $i \leq ly$, and $\exists j \leq ly [i \leq j$ and $\forall k \leq j [i \leq k \Rightarrow (y)_k = (x)_{k-i}]$ and $\forall k \leq j (i \leq k$ and $(x)_k \in Rng(g \circ v) \Rightarrow ((x)_k, k, y) \in T)$], where T is as in 10.44.
+
+Now we return to proof-theoretic matters, still aiming toward our main theorem on substitution of equals for equals.
+\par
+% Source PDF p. 184
+
+\noindent\textbf{Lemma 10.48.}\enspace{}If $\varphi$ and $\psi$ are formulas, and $\psi$ is obtained from $\varphi$ by replacing one free occurrence of $\sigma$ in $\varphi$ by a free occurrence of $\tau$ in $\psi$, then $\vdash\sigma=\tau\to(\varphi\leftrightarrow\psi)$.
+
+\noindent\textsc{Proof}.\enspace{}We proceed by induction on $\varphi$. For $\varphi$ atomic,
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{\vdash \sigma = \tau \rightarrow (\varphi \rightarrow \psi)}
+\tag{10.23(5)}
+\]
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{\vdash \tau = \sigma \rightarrow (\psi \rightarrow \varphi)}
+\tag{10.23(5)}
+\]
+
+Hence by 10.35 we have
+
+\[
+\BookDisplay{\linewidth}{\vdash \sigma = \tau \rightarrow (\varphi \leftrightarrow \psi).}
+\]
+
+The induction steps from $\varphi$ to $\neg\varphi$, $\varphi$ and $\psi$ to $\varphi \vee \psi$, and $\varphi$ and $\psi$ to $\varphi \wedge \psi$ are all trivial, using suitable tautologies. Now suppose that our result holds for $\varphi$, $\alpha$ is a variable, and $\forall\alpha\psi$ is obtained from $\forall\alpha\varphi$ by replacing one free occurrence of $\sigma$ in $\forall\alpha\varphi$ by a free occurrence of $\tau$ in $\forall\alpha\psi$. Then $\alpha$ does not occur in $\sigma$ or in $\tau$, and $\psi$ is obtained from $\varphi$ by replacing one free occurrence of $\sigma$ in $\varphi$ by a free occurrence of $\tau$ in $\psi$. Hence
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{l l} \vdash_{\sigma} = \tau \to (\varphi \leftrightarrow \psi) & \text{induction hypothesis} \\
+  \vdash_{\sigma} = \tau \to (\forall \alpha \varphi \leftrightarrow \forall \alpha \psi) & 1 0. 3 9, \text{suitable tautologies} \end{array}}
+\]
+
+This completes the proof.
+\par
+% Source PDF p. 184
+
+\noindent\textbf{Theorem 10.49}\enspace(Substitution of equals for equals). If $\varphi$ and $\psi$ are formulas, and $\psi$ is obtained from $\varphi$ by replacing zero or more free occurrences of $\sigma$ in $\varphi$ by free occurrences of $\tau$ in $\psi$, then $\vdash\sigma=\tau\to(\varphi\leftrightarrow\psi)$.
+
+This theorem is obtained from 10.48 by induction on the number of free occurrences of $\sigma$ in $\varphi$ which are replaced to obtain $\psi$.
+\par
+% Source PDF p. 184
+
+\noindent\textbf{Corollary 10.50.}\enspace{}If $\rho$ and $\xi$ are terms, and $\xi$ is obtained from $\rho$ by replacing zero or more occurrences of $\sigma$ in $\rho$ by $\tau$, then $\vdash \sigma = \tau \to \rho = \xi$.
+
+\noindent\textsc{Proof}.\enspace{}By 10.49, $\vdash\sigma=\tau\to(\rho=\rho\leftrightarrow\rho=\xi)$. Hence the desired result follows by 10.34.
+
+We now introduce another important notion connected with the notion of free occurrence of a variable.
+\par
+% Source PDF p. 184
+
+\noindent\textbf{Definition 10.51.}\enspace{}For any variable $\alpha$, term $\sigma$, and formula $\varphi$, let $\operatorname{Subf}_{\sigma}^{\alpha}\varphi$ be the formula obtained from $\varphi$ by replacing every free occurrence of $\alpha$ in $\varphi$ by $\sigma$.
+
+% Source PDF p. 185
+
+This definition contains a hidden assumption, easily established, that the indicated substitutions always convert a formula into another formula. Note that we do not insist that the substitutions be what is sometimes called proper: it may be that some of the substituted occurrences of $\sigma$ in $\mathrm{Subf}_{\sigma}^{\alpha}\varphi$ do not occur free in $\mathrm{Subf}_{\sigma}^{\alpha}\varphi$. For example, $\mathrm{Subf}_{\beta}^{\alpha}\forall\beta(\alpha=\beta)=\forall\beta(\beta=\beta)$. Clearly the formation of $\mathrm{Subf}_{\sigma}^{\alpha}\varphi$ is an effective procedure starting from $\alpha,\sigma$, and $\varphi$. Formally:
+\par
+% Source PDF p. 185
+
+\noindent\textbf{Proposition 10.52.}\enspace{}If m is the Gödel number of a variable $\alpha$, x is the Gödel number of a term $\sigma$, and y is the Gödel number of a formula $\varphi$, let $f(m, x, y)$ be the Gödel number of Subf $^{\alpha}\varphi$; otherwise, let $f(m, x, y) = 0$. Then f is recursive.
+
+\noindent\textsc{Proof}.\enspace{}We will indicate a simple procedure for obtaining $Subf_{\sigma}^{\alpha}\varphi$ which makes the effectiveness very clear. First, it is clearly an effective matter to take the first free occurrence of $\alpha$ in $\varphi$ (if any) and replace it by $\sigma$. Formally, for any m, $x, y \in \omega$ we define a function $f'$ by considering two cases:
+
+Case 1: $m = g\alpha$ for some variable $\alpha$, $x = g^{+}\sigma$ for some term $\sigma$, $y = g^{+}\varphi$ for some formula $\varphi$, and $\alpha$ occurs freely in $\varphi$. Let $\psi$ be obtained from $\varphi$ by replacing the first free occurrence of $\alpha$ in $\varphi$ by $\sigma$, and set $f'(m, x, y) = g^{+}\psi$.
+
+Case 2: Case 1 does not hold. Let $f'(m, x, y) = y$.
+
+This function $f'$ is recursive, since for any m, $x, y \in \omega$ we have
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{l} f^{\prime} (m, x, y) = \mu z \{(m \in \operatorname{Rng} (\mathcal{g} \circ v) \& x \in \mathcal{g}^{+ *} \operatorname{Trm} \& y \in \mathcal{g}^{+ *} \operatorname{Fmla} \\
+  \quad \& \exists i \leq \mathrm{ly} \{(m, i, y) \in T \& \forall j <   i [ (m, j, y) \notin T ] \& \\
+  \quad \exists u, w \leq y [ \mathrm{lu} = i - 1 \& y = \operatorname{Cat} (\operatorname{Cat} (u, 2^{m}), w) \& z = \\
+  \quad \operatorname{Cat} (\operatorname{Cat} (u, x), w ]) \text{or} [ (m \notin \operatorname{Rng} (\mathcal{g} \circ v) \text{or} x \notin \mathcal{g}^{+ *} \operatorname{Trm} \\
+  \quad \text{or} y \notin \mathcal{g}^{+ *} \operatorname{Fmla} \text{or} \forall i \leq \mathrm{ly} [ (m, i, y) \notin T ]) \text{and} z = y ] \}. \end{array}}
+\]
+
+where T is as in 10.44. Thus $f'$ is recursive. Second, we obtain f from $f'$ in a certain way. Unfortunately, we cannot obtain f just by iterating $f'$, in general. The reason is that $\alpha$ may occur in $\sigma$; then iterating $f'$ would not only not give the desired result but would give longer and longer formulas. We can circumvent this difficulty by first replacing all free occurrences of $\alpha$ by a new variable $\beta$, and then replacing each free occurrence of $\beta$ by $\sigma$; both of these procedures can be obtained by iterating $f'$. We obtain a suitable $\beta$ by a function $f''$:
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{c} f^{\prime \prime} (m, x, y) = \mu z \{z \in \operatorname{Rng} (\mathcal{g} \circ v) \& z \neq m \& \forall i \leq 1 x \\
+  {} [ z \neq (x)_{i} ] \& \forall i \leq 1 y [ z \neq (y)_{i} ] \}. \end{array}}
+\]
+
+Now we iterate $f'$ to replace $\alpha$ by $\beta$:
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{c} {f^{\prime \prime \prime} (m, x, y, 0) = y,} \\
+  {f^{\prime \prime \prime} (m, x, y, n + 1) = f^{\prime} (m, f^{\prime \prime} (m, x, y), f^{\prime \prime \prime} (m, x, y, n));} \end{array}}
+\]
+
+and set $f^{\mathrm{iv}}(m, x, y) = f'''(m, x, y, \mathrm{ly} + 1)$. Finally, we again iterate $f'$ to replace $\beta$ by $\sigma$:
+
+\[
+\BookDisplay{\linewidth}{f^{v} (m, x, y, 0) = f^{i v} (m, x, y),}
+\]
+
+\[
+\BookDisplay{\linewidth}{f^{v} (m, x, y, n + 1) = f^{\prime} \left(f^{\prime \prime} (m, x, y), x, f^{v} (m, x, y, n)\right).}
+\]
+
+Clearly then $f(m, x, y) = f^v(m, x, y, \lfloor f^{iv}(m, x, y) + 1$).
+
+% Source PDF p. 186
+
+Important properties of $Subf_{\sigma\varphi}^{\alpha}$ will be given shortly. At the moment we need this notion only to establish an important theorem allowing change of bound variables, for which we need several lemmas. The first two are special cases of important results which will be established later.
+\par
+% Source PDF p. 186
+
+\noindent\textbf{Lemma 10.53.}\enspace{}If $\alpha$ is a variable which does not occur bound in $\varphi$ and does not occur in $\sigma$, and if no free occurrence of $\alpha$ in $\varphi$ is within the scope of a quantifier on a variable occurring in $\sigma$, then $\vdash \forall \alpha \varphi \to \mathrm{Subf}_{\sigma}^{\alpha}\varphi$.
+
+\noindent\textsc{Proof}\enspace{}\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{\vdash_{\alpha} = \sigma \rightarrow (\varphi \rightarrow \operatorname{Subf}_{\sigma}^{\alpha} \varphi)}
+\tag{10.49}
+\]
+
+\[
+\BookDisplay{\linewidth}{\vdash \varphi \rightarrow (\neg \operatorname{Subf}_{\sigma}^{\alpha} \varphi \rightarrow \neg \alpha = \sigma)}
+\]
+
+suitable tautology
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{\vdash \forall \alpha \varphi \rightarrow (\forall \alpha \neg \operatorname{Subf}_{\sigma}^{\alpha} \varphi \rightarrow \forall \alpha \neg \alpha = \sigma)}
+\tag{using 10.23(2)}
+\]
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{\vdash \neg \forall \alpha \neg \alpha = \sigma \rightarrow (\forall \alpha \varphi \rightarrow \neg \forall \alpha \neg \operatorname{Subf}_{\sigma}^{\alpha} \varphi)}
+\tag{suitable tautology}
+\]
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{\vdash \neg \forall \alpha \neg \alpha = \sigma}
+\tag{10.23(4)}
+\]
+
+\[
+\BookDisplay{\linewidth}{\vdash \forall \alpha \varphi \rightarrow \neg \forall \alpha \neg \operatorname{Subf}_{\sigma}^{\alpha} \varphi}
+\]
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{\vdash \neg \operatorname{Subf}^{\alpha} \varphi \rightarrow \forall \alpha \neg \operatorname{Subf}_{\sigma}^{\alpha} \varphi}
+\tag{10.23(3)}
+\]
+
+\[
+\BookDisplay{\linewidth}{\vdash \forall \alpha \varphi \rightarrow \mathrm{Subf}_{\sigma}^{\alpha} \varphi}
+\]
+
+suitable tautology $\square$
+\par
+% Source PDF p. 186
+
+\noindent\textbf{Lemma 10.54.}\enspace{}If $\psi$ is obtained from $\varphi$ by replacing an occurrence of $\chi$ in $\varphi$ by $\theta$, and if $\vdash_{\chi} \leftrightarrow \theta$, then $\vdash_{\varphi} \leftrightarrow \psi$.
+
+\noindent\textsc{Proof}.\enspace{}Induction on $\varphi$.
+\par
+% Source PDF p. 186
+
+\noindent\textbf{Lemma 10.55.}\enspace{}If $\alpha$ and $\beta$ are distinct variables, $\alpha$ does not occur bound in $\varphi$, and $\beta$ does not occur in $\varphi$ at all, then $\vdash \forall \alpha \varphi \leftrightarrow \forall \beta$ Subf $_{\sigma}^{\alpha}\varphi$.
+
+\noindent\textsc{Proof}\enspace{}\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{\vdash \forall \alpha \varphi \rightarrow \operatorname{Subf}_{\beta}^{\alpha} \varphi}
+\tag{10.53}
+\]
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{\vdash \forall \beta \forall \alpha \varphi \rightarrow \forall \beta \operatorname{Subf}_{\beta}^{\alpha} \varphi}
+\tag{using 10.23(2)}
+\]
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{\vdash \forall \alpha \varphi \rightarrow \forall \alpha \forall \alpha \varphi}
+\tag{10.23(3)}
+\]
+
+\[
+\BookDisplay{\linewidth}{\vdash \forall \alpha \varphi \rightarrow \forall \beta \operatorname{Subf}_{\beta}^{\alpha} \varphi}
+\]
+
+Now we can apply the result just obtained to $\beta, \alpha$, $\mathrm{Subf}_{\beta}^{\alpha}\varphi$ instead of $\alpha, \beta, \varphi$ and obtain $\vdash \forall \beta \mathrm{Subf}_{\beta}^{\alpha}\varphi \to \forall \alpha \mathrm{Subf}_{\beta}^{\alpha} \mathrm{Subf}_{\alpha}^{\beta}\varphi$. Since $\mathrm{Subf}_{\alpha}^{\beta} \mathrm{Subf}_{\beta}^{\alpha}\varphi = \varphi$, the desired theorem follows.
+\par
+% Source PDF p. 186
+
+\noindent\textbf{Definition 10.56.}\enspace{}By $Subb_{\beta}^{\alpha}\varphi$ we mean the formula obtained from $\varphi$ by replacing each bound occurrence of $\alpha$ in $\varphi$ by $\beta$.
+
+Again one should check that $Subb_{\beta}^{\alpha}\varphi$ is really always again a formula. The formation of $Subb_{\beta}^{\alpha}\varphi$ from $\varphi$ is clearly effective. The following proposition is established analogously to 10.52.
+\par
+% Source PDF p. 186
+
+\noindent\textbf{Proposition 10.57.}\enspace{}If m is the Gödel number of a variable $\alpha$, x is the Gödel number of a variable $\beta$, and y is the Gödel number of a formula $\varphi$, let $h(m, x, y)$ be the Gödel number of $\operatorname{Subb}_{\beta}^{\alpha}\varphi$; otherwise, let $h(m, x, y) = 0$. Then h is recursive.
+\par
+% Source PDF p. 187
+
+\noindent\textbf{Lemma 10.58.}\enspace{}If $\alpha$ occurs bound in $\varphi$, then there is a formula $\forall \alpha \psi$ which occurs in $\varphi$ such that $\alpha$ does not occur bound in $\psi$.
+
+\noindent\textsc{Proof}.\enspace{}Induction on $\varphi$.
+\par
+% Source PDF p. 187
+
+\noindent\textbf{Theorem 10.59}\enspace(Change of bound variables). If $\beta$ does not occur in $\varphi$, then $\vdash_{\varphi} \leftrightarrow \operatorname{Subb}_{\beta}^{\alpha} \varphi$.
+
+\noindent\textsc{Proof}.\enspace{}We proceed by induction on the number m of bound occurrences of $\alpha$ in $\varphi$. If m = 0, the desired conclusion is trivial. We now assume that m > 0, and that our result is known for all formulas with fewer than m bound occurrences of $\alpha$. By Lemma 10.58, let $\forall\alpha\psi$ be a formula occurring in $\varphi$ such that $\alpha$ does not occur bound in $\psi$. Let $\gamma$ be a variable not occurring in $\varphi$ (hence not in $\psi$) with $\gamma \neq \alpha$, $\beta$. Then by 10.55 we have
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{\vdash \forall \alpha \psi \leftrightarrow \forall \gamma \operatorname{Subf}_{\gamma}^{\alpha} \psi .}
+\tag{1}
+\]
+
+Now let $\chi$ be obtained from $\varphi$ by replacing an occurrence of $\forall \alpha \psi$ in $\varphi$ by $\forall \gamma \operatorname{Subf}_{\gamma}^{\alpha}\psi$. Then by (1) and 10.54 we have
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{\vdash \varphi \leftrightarrow \chi .}
+\tag{2}
+\]
+
+Now $\beta$ does not occur in $\chi$, and $\chi$ has fewer than m bound occurrences of $\alpha$. Hence by the induction assumption,
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{\vdash_{\chi} \leftrightarrow \operatorname{Subb}_{\beta}^{\alpha} \chi .}
+\tag{3}
+\]
+
+Now clearly $Subb_{\beta}^{\alpha}\varphi$ can be obtained from $Subb_{\beta}^{\alpha}\chi$ by replacing an occurrence of $\forall\gamma Subf_{\gamma}^{\alpha}\psi$ in $Subb_{\beta}^{\alpha}\chi$ by $\forall\beta Subf_{\beta}^{\alpha}\psi$. Thus by 10.54 it suffices to show
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{\vdash \forall \gamma \operatorname{Subf}_{\gamma}^{\alpha} \psi \leftrightarrow \forall \beta \operatorname{Subf}_{\beta}^{\alpha} \psi}
+\tag{4}
+\]
+
+In fact, $\gamma \neq \beta$, $\gamma$ does not occur bound in $\mathrm{Subf}_{\gamma}^{\alpha}\psi$, and $\beta$ does not occur in $\mathrm{Subf}_{\gamma}^{\alpha}\psi$ at all; furthermore, $\mathrm{Subf}_{\beta}^{\gamma}\mathrm{Subf}_{\gamma}^{\alpha}\psi = \mathrm{Subf}_{\beta}^{\alpha}\psi$. Thus 10.55 yields (4), and the proof is complete.
+
+The restriction on $\beta$ in 10.59 is necessary, as one sees intuitively by the example $\varphi = \exists \alpha \neg \alpha = \beta$ with $\alpha \neq \beta$. Here $\operatorname{Subb}_{\beta}^{\alpha}\varphi = \exists \beta \neg \beta = \beta$, and $\varphi \to \operatorname{Subb}_{\beta}^{\alpha}\varphi$ is obviously not a valid formula, so $\mathbb{H}\varphi \to \operatorname{Subb}_{\beta}^{\alpha}\varphi$. This can be rigorously established after we have introduced the notion of truth (see 11.50).
+
+We now turn to properties of $Subf_{\sigma\varphi}^{\alpha}$. The main result, 10.61, removes unnecessary hypotheses from 10.53.
+\par
+% Source PDF p. 187
+
+\noindent\textbf{Lemma 10.60.}\enspace{}If the variable $\alpha$ does not occur in $\sigma$, and if no free occurrence of $\alpha$ in $\varphi$ is within the scope of a quantifier on a variable occurring in $\sigma$, then $\vdash \forall \alpha \varphi \to \mathrm{Subf}_{\sigma}^{\alpha}\varphi$.
+
+\noindent\textsc{Proof}.\enspace{}Let $\beta$ be a variable not occurring in $\varphi$, not occurring in $\sigma$, and different from $\alpha$. Then by change of bound variables,
+
+\[
+\BookDisplay{\linewidth}{\vdash_{\varphi} \leftrightarrow \operatorname{Subb}_{\beta}^{\alpha} \varphi .}
+\]
+
+% Source PDF p. 188
+
+Hence using 10.23(2) we infer that
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{\vdash \forall \alpha \varphi \leftrightarrow \forall \alpha \operatorname{Subb}_{\beta}^{\alpha} \varphi .}
+\tag{1}
+\]
+
+Now $\alpha$ does not occur bound in $\mathrm{Subb}_{\beta}^{\alpha}\varphi$, so by 10.53 we see that
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{\vdash \forall \alpha \operatorname{Subb}_{\beta}^{\alpha} \varphi \rightarrow \operatorname{Subf}_{\sigma}^{\alpha} \operatorname{Subb}_{\beta}^{\alpha} \varphi .}
+\tag{2}
+\]
+
+Now $\alpha$ does not occur at all in Subf $_{\sigma}^{\alpha}$ Subb $_{\beta}^{\alpha}\varphi$, and clearly
+
+\[
+\BookDisplay{\linewidth}{\operatorname{Subb}_{\alpha}^{\beta} \operatorname{Subf}_{\sigma}^{\alpha} \operatorname{Subb}_{\beta}^{\alpha} \varphi = \operatorname{Subf}_{\sigma}^{\alpha} \varphi ,}
+\]
+
+so by change of bound variable,
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{\vdash \operatorname{Subf}_{\sigma}^{\alpha} \operatorname{Subb}_{\beta}^{\alpha} \varphi \leftrightarrow \operatorname{Subf}_{\sigma}^{\alpha} \varphi .}
+\tag{3}
+\]
+
+Conditions (1), (2), (3) immediately yield the desired result.
+\par
+% Source PDF p. 188
+
+\noindent\textbf{Theorem 10.61}\enspace(Universal specification). If no free occurrence in $\varphi$ of the variable $\alpha$ is within the scope of a quantifier on a variable occurring in $\sigma$, then $\vdash \forall \alpha \varphi \to \operatorname{Subf}_{\sigma}^{\alpha} \varphi$.
+
+\noindent\textsc{Proof}.\enspace{}Let $\beta$ be a variable not occurring in $\varphi$ or in $\sigma$, and distinct from $\alpha$. Then
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{\vdash \forall \alpha \varphi \rightarrow \operatorname{Subf}_{\beta}^{\alpha} \varphi}
+\tag{10.60}
+\]
+
+(1)
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{\vdash \forall \beta   \forall \alpha \varphi \rightarrow \forall \beta   \mathrm{Subf}_{\beta}^{\alpha} \varphi}
+\tag{using 10.23(2)}
+\]
+
+(2)
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{\vdash \forall \alpha \varphi \rightarrow \forall \beta \forall \alpha \varphi}
+\tag{10.23(3)}
+\]
+
+Now no free occurrence of $\beta$ in $Subf_{\beta}^{\alpha}\varphi$ is within the scope of a quantifier on a variable occurring in $\sigma$. Clearly also $Subf_{\sigma}^{\beta}Subf_{\beta}^{\alpha}\varphi = Subf_{\sigma}^{\alpha}\varphi$. Hence by 10.60
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{\vdash \forall \beta \operatorname{Subf}_{\beta}^{\alpha} \varphi \rightarrow \operatorname{Subf}_{\sigma}^{\alpha} \varphi .}
+\tag{3}
+\]
+
+Conditions (1), (2), (3) immediately yield the desired result.
+\par
+% Source PDF p. 188
+
+\noindent\textbf{Theorem 10.61}\enspace{}gives the most important property of Subf $_{\sigma}^{\alpha}\varphi$. This property is frequently taken as one of the axiom schemas for derivability. Again, the hypothesis on $\alpha$ is necessary, as is seen by the example $\varphi = \exists \beta \neg (\alpha = \beta)$; $\forall \alpha \varphi \to \text{Subf}_{\beta}^{\alpha}\varphi$ is not logically valid. We say here that a $clash$ of bound variables has occurred.
+
+We now give some important corollaries of 10.61.
+\par
+% Source PDF p. 188
+
+\noindent\textbf{Corollary 10.62.}\enspace$\vdash \forall \alpha \varphi \rightarrow \varphi$.
+\par
+% Source PDF p. 188
+
+\noindent\textbf{Corollary 10.63.}\enspace{}If the variable $\alpha$ does not occur free in $\varphi$, then $\vdash \varphi \leftrightarrow \forall \alpha \varphi$. PROOF. By 10.62,
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{\vdash \forall \alpha \varphi \rightarrow \varphi .}
+\tag{1}
+\]
+
+% Source PDF p. 189
+
+For the other direction, let $\beta$ be a variable not occurring in $\varphi$. Then by change of bound variable,
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{\vdash \varphi \leftrightarrow \operatorname{Subb}_{\beta}^{\alpha} \varphi .}
+\tag{2}
+\]
+
+Hence using 10.23(2) we obtain
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{\vdash \forall \alpha \operatorname{Subb}_{\beta}^{\alpha} \varphi \rightarrow \forall \alpha \varphi ,}
+\tag{3}
+\]
+
+and by 10.23(3) we obtain
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{\vdash \operatorname{Subb}_{\beta}^{\alpha} \varphi \rightarrow \forall \alpha \operatorname{Subb}_{\beta}^{\alpha} \varphi .}
+\tag{4}
+\]
+
+From (1)-(4) the desired conclusion easily follows.
+\par
+% Source PDF p. 189
+
+\noindent\textbf{Proposition 10.64.}\enspace{}If the variable $\alpha$ does not occur free in $\varphi$, then $\vdash \forall \alpha (\varphi \to \psi) \to (\varphi \to \forall \alpha \psi)$.
+
+\noindent\textsc{Proof}.\enspace$\vdash\varphi\leftrightarrow\forall\alpha\varphi$ by 10.63; hence use 10.23(2).
+\par
+% Source PDF p. 189
+
+\noindent\textbf{Proposition 10.65.}\enspace$\vdash \forall \alpha \forall \beta \varphi \rightarrow \forall \beta \forall \alpha \varphi$.
+
+\noindent\textsc{Proof}\enspace{}\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{\vdash \forall \alpha \forall \beta \varphi \rightarrow \varphi}
+\tag{10.62 (twice)}
+\]
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{\vdash \forall \alpha \forall \alpha \forall \beta \varphi \rightarrow \forall \alpha \varphi}
+\tag{10.23(2)}
+\]
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{\vdash \forall \alpha \forall \beta \varphi \rightarrow \forall \alpha \forall \alpha \forall \beta \varphi}
+\tag{10.63}
+\]
+
+\[
+\BookDisplay{\linewidth}{\vdash \forall \alpha \forall \beta \varphi \rightarrow \forall \alpha \varphi}
+\]
+
+\[
+\BookDisplay{\linewidth}{\vdash \forall \alpha \forall \beta \varphi \rightarrow \forall \beta \forall \alpha \varphi}
+\]
+
+similarly
+
+The desired result now follows easily by symmetry.
+
+The following proposition is easily established.
+\par
+% Source PDF p. 189
+
+\noindent\textbf{Proposition 10.66}
+
+(i) $\vdash \neg \forall \alpha \varphi \leftrightarrow \exists \alpha \neg \varphi$
+
+(ii) $\vdash \forall \alpha \neg \varphi \leftrightarrow \neg \exists \alpha \varphi$
+
+(iii) $\vdash \forall \alpha \varphi \leftrightarrow \neg \exists \alpha \neg \varphi$
+\par
+% Source PDF p. 189
+
+\noindent\textbf{Corollary 10.67.}\enspace{}If no free occurrence of $\alpha$ in $\varphi$ is within the scope of a quantifier on a variable occurring in $\sigma$, then $\vdash \mathrm{Subf}_{\sigma \varphi}^{\alpha} \to \exists \alpha \varphi$.
+
+\noindent\textsc{Proof}\enspace{}\[
+\BookDisplay{\linewidth}{\vdash \forall \alpha \neg \varphi \rightarrow \operatorname{Subf}_{\sigma}^{\alpha} \neg \varphi \quad \text{ universal specification }}
+\]
+
+\[
+\BookDisplay{\linewidth}{\vdash \mathrm{Subf}_{\sigma}^{\alpha} \varphi \rightarrow \exists \alpha \varphi}
+\]
+
+suitable tautology $\square$
+\par
+% Source PDF p. 189
+
+\noindent\textbf{Corollary 10.68.}\enspace$\vdash \varphi \to \exists \alpha \varphi$.
+\par
+% Source PDF p. 189
+
+\noindent\textbf{Corollary 10.69.}\enspace$\vdash \forall \alpha \varphi \rightarrow \exists \alpha \varphi$.
+\par
+% Source PDF p. 189
+
+\noindent\textbf{Proposition 10.70.}\enspace$\vdash \exists \alpha \forall \beta \varphi \rightarrow \forall \beta \exists \alpha \varphi$.
+
+% Source PDF p. 190
+
+\noindent\textsc{Proof}\enspace{}\[
+\BookDisplay{\linewidth}{\vdash \varphi \rightarrow \exists \alpha \varphi}
+\]
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{\vdash \forall \beta \varphi \rightarrow \forall \beta \exists \alpha \varphi}
+\tag{10.23(2)}
+\]
+
+\[
+\BookDisplay{\linewidth}{\vdash \neg \forall \beta \exists \alpha \varphi \rightarrow \neg \forall \beta \varphi}
+\]
+
+\[
+\BookDisplay{\linewidth}{\vdash \neg \forall \beta \exists \alpha \varphi \rightarrow \forall \alpha \neg \forall \beta \varphi}
+\]
+
+\[
+\BookDisplay{\linewidth}{\vdash \exists \alpha \forall \beta \varphi \rightarrow \forall \beta \exists \alpha \varphi}
+\]
+
+The formula $\forall \beta \exists \alpha \varphi \rightarrow \exists \alpha \forall \beta \varphi$ is not, in general, valid.
+
+The following important syntactical theorem is a version for formulas of the principle of substitution of equals for equals:
+\par
+% Source PDF p. 190
+
+\noindent\textbf{Theorem 10.71}\enspace(Substitutivity of equivalence). Let $\varphi, \psi, \chi$ be formulas and $\alpha \in {}^m\mathsf{Rng}$ $v$. Suppose that if $\beta$ occurs free in $\varphi$ or in $\psi$ but bound in $\chi$ then $\beta \in \{\alpha_i : i < m\}$. Let $\theta$ be obtained from $\chi$ by replacing zero or more occurrences of $\varphi$ in $\chi$ by $\psi$. Then
+
+\[
+\BookDisplay{\linewidth}{\vdash \forall \alpha_{0} \dots \forall \alpha_{m - 1} (\varphi \leftrightarrow \psi) \rightarrow (\chi \leftrightarrow \theta).}
+\]
+
+\noindent\textsc{Proof}.\enspace{}We proceed by induction on $\chi$. We may assume that $\theta \neq \chi$. If $\chi$ is atomic, then $\chi = \varphi$ and $\psi = \theta$; this case is trivial. Suppose $\chi$ is $\neg \chi'$. Then $\theta$ is of the form $\neg \theta'$, and the induction hypothesis easily gives the desired result. The induction steps involving $\vee$ and $\wedge$ are similar. Now suppose $\chi = \forall \beta \chi'$. Then by the induction hypothesis,
+
+\[
+\BookDisplay{\linewidth}{\vdash \forall \alpha_{0} \dots \forall \alpha_{m - 1} (\varphi \leftrightarrow \psi) \rightarrow (\chi^{\prime} \leftrightarrow \theta^{\prime}).}
+\]
+
+Note that $\beta$ does not occur free in $\forall\alpha_{0}\cdots\forall\alpha_{m-1}(\varphi\leftrightarrow\psi)$. Hence, using 10.61, we easily obtain
+
+\[
+\BookDisplay{\linewidth}{\vdash \forall \alpha_{0} \dots \forall \alpha_{m - 1} (\varphi \leftrightarrow \psi) \rightarrow (\forall \beta \chi^{\prime} \leftrightarrow \forall \beta \theta^{\prime}),}
+\]
+
+as desired.
+
+Again note that implicit in 10.71 is the assertion that the expression $\theta$ formed from $\chi$ is again a formula; this is easily established.
+
+Now we introduce a notation which will be frequently used in the remainder of this book.
+\par
+% Source PDF p. 190
+
+\noindent\textbf{Definition 10.72.}\enspace{}Let $\varphi$ be a formula, $m \in \omega$, $\sigma \in {}^m\mathrm{Trm}$. Choose $k$ maximum such that $v_k$ occurs in $\varphi$ or in $\sigma_j$ for some $j < m$, $k = 0$ if no variable occurs in $\varphi$ or in any $\sigma_j$. Let $\alpha_0, \ldots, \alpha_{n-1}$ be a list of all variables which occur bound in $\varphi$ but also occur in some $\sigma_j$, with $\alpha_0 < \cdots < \alpha_{n-1}$ in the natural order $v_0, v_1, \ldots$ of the variables. Let $\psi$ be the formula
+
+\[
+\BookDisplay{\linewidth}{\operatorname{Subb}_{v (k + 1)}^{\alpha 0} \operatorname{Subb}_{v (k + 2)}^{\alpha 1} \dots \operatorname{Subb}_{v (k + n)}^{\alpha (n - 1)} \varphi ,}
+\]
+
+and let $\varphi(\sigma_0, \ldots, \sigma_{m-1})$ be the formula obtained from $\psi$ by simultaneously replacing all free occurrences of $v_0, \ldots, v_{m-1}$ by $\sigma_0, \ldots, \sigma_{m-1}$ respectively.
+
+% Source PDF p. 191
+
+The purpose of first forming $\psi$ is to eliminate any possible clash of bound variables. The following two corollaries give the essential properties of this notation.
+\par
+% Source PDF p. 191
+
+\noindent\textbf{Corollary 10.73.}\enspace$\vdash \forall v_0 \cdots \forall v_{m-1} \varphi \to \varphi (\sigma_0, \ldots, \sigma_{m-1})$.
+\par
+% Source PDF p. 191
+
+\noindent\textbf{Corollary 10.74.}\enspace$\vdash\varphi(\sigma_{0},\ldots,\sigma_{m-1})\to\exists v_{0}\cdots\exists v_{m-1}\varphi.$
+
+Both of these corollaries are immediate consequences of earlier results, upon noticing that simultaneous substitution can be obtained by iterated ordinary substitution; in the notation of 10.72,
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{c} \varphi (\sigma_{0}, \ldots , \sigma_{m - 1}) = \operatorname{Subf}_{\sigma 0}^{v (k + n + 1)} \operatorname{Subf}_{\sigma 0}^{v (k + n + 2)} \dots \operatorname{Subf}_{\sigma (m - 1)}^{v (k + n + m)} \\
+  \operatorname{Subf}_{v (k + n + 1)}^{v 0} \operatorname{Subf}_{v (k + n + 2)}^{v 1} \dots \operatorname{Subf}_{v (k + n + m)}^{v (m - 1)} \psi . \end{array}}
+\]
+
+This fact is also useful in checking formally that this substitution notion is effective:
+\par
+% Source PDF p. 191
+
+\noindent\textbf{Proposition 10.75.}\enspace{}If $x$ is the Gödel number of a formula $\varphi, m \in \omega, y_0, \ldots, y_{m-1}$ are Gödel numbers of terms $\sigma_0, \ldots, \sigma_{m-1}$ respectively, let $s(x, y_0, \ldots, y_{m-1}) = g^+ \varphi(\sigma_0, \ldots, \sigma_{m-1})$; if $x$ and $y_0, \ldots, y_{m-1}$ do not satisfy these conditions, let $s(x, y_0, \ldots, y_{m-1}) = 0$. Then $s$ is recursive.
+
+\noindent\textsc{Proof}.\enspace{}First we need a function picking out the integer k described in 10.72. For any $x, y_{0}, \ldots, y_{m-1} \in \omega$, let
+
+\[
+\BookDisplay{\linewidth}{g (x, y_{0}, \dots , y_{m - 1}) = \mu k [ (\exists i \leq 1 x \{((x)_{i} = g v k + 1) \text{ or }}
+\]
+
+\[
+\BookDisplay{\linewidth}{\bigvee_{j <   m} \exists i \leq \mathrm{ly}_{j} [ (y_{j})_{i} = g v k + 1 ] \} \text{ and } \forall i \leq \mathrm{lx} [ (x)_{i} \dotminus}
+\]
+
+\[
+\BookDisplay{\linewidth}{1 \in \operatorname{Rng} (g \circ v) \Rightarrow v^{- 1} g^{- 1} ((x)_{i} - 1) \leq k ] \text{ and }}
+\]
+
+\[
+\BookDisplay{\linewidth}{\bigwedge_{j <   m} \forall i \leq \mathrm{ly}_{j} [ (y_{j})_{i} \dotminus 1 \in \operatorname{Rng} (\mathcal{g} \circ v) \Rightarrow v^{- 1} \mathcal{g}^{- 1} ((y_{j})_{i} - 1) \leq k ])}
+\]
+
+\[
+\BookDisplay{\linewidth}{\text{ or } (\forall i \leq 1 x [ (x)_{i} \dotminus 1 \notin \operatorname{Rng} (g \circ v) \text{ and } \bigwedge_{j <   m} \forall i \leq}
+\]
+
+\[
+\BookDisplay{\linewidth}{\mathrm{ly}_{j} \left[ \left(y_{j}\right)_{i} \dotminus 1 \notin \operatorname{Rng} (\mathcal{g} \circ v) \right]) ].}
+\]
+
+Now let f be the function of 10.52, let $f'$ be the function of 10.57, and let S be the relation of 10.43. We now define a function $f''$ which codes the set of variables which occur bound in $\varphi$ but also occur in some $\sigma_{j}$:
+
+\[
+\BookDisplay{\linewidth}{f^{\prime \prime} (x, z_{0}, \dots , z_{m - 1}) = \mu y ((y)_{1 y} = 1 \text{ and } \forall i \leq l y (\exists j \leq}
+\]
+
+\[
+\BookDisplay{\linewidth}{\mathrm{lx} [ ((y)_{i}, j, x) \in S ] \wedge \bigvee_{j <   m} \exists u \leq z_{j} \exists w \leq z_{j} [ z_{j} = \text{ Cat } (u, \text{ Cat }}
+\]
+
+\[
+\BookDisplay{\linewidth}{(2^{(y) i + 1}, w)) ]) \text{ and } \forall j \leq 1 x \forall k \leq x \{(k, j, x) \in S \text{ and }}
+\]
+
+\[
+\BookDisplay{\linewidth}{\bigvee_{n <   m} \exists u \leq z_{n} \exists w \leq z_{n} [ z_{n} = \operatorname{Cat} (u, \operatorname{Cat} (2^{k + 1}, w)) ] \Rightarrow \exists i <}
+\]
+
+\[
+\BookDisplay{\linewidth}{\left. \operatorname{ly} [ (y)_{i} = k ] \right\} \text{ and } \forall i, j <   \operatorname{ly} [ i <   j \Rightarrow v^{- 1} g^{- 1} (y)_{i} <   v^{- 1} g^{- 1} (y)_{j} ]).}
+\]
+
+Next we define a function $f^{iv}$ yielding the formula $\psi$ of 10.72, via an auxiliary function $f^{m}$:
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{c} f^{\prime \prime \prime} (x, y_{0}, \ldots , y_{m - 1}, 0) = x, \\
+  f^{\prime \prime \prime} (x, y_{0}, \ldots , y_{m - 1}, i + 1) = f^{\prime} ((f^{\prime \prime} (x, y_{0}, \ldots , y_{m - 1}))_{i}, \\
+  g v (h (x, y_{0}, \ldots , y_{m - 1}) + i + 1), \\
+  f^{\prime \prime \prime} (x, y_{0}, \ldots , y_{m - 1}, i)) \end{array}}
+\]
+
+% Source PDF p. 192
+
+and
+
+\[
+\BookDisplay{\linewidth}{f^{i v} (x, y_{0}, \dots , y_{m - 1}) = f^{\prime \prime \prime} (x_{0}, y_{0}, \dots , y_{m - 1}, l f^{\prime \prime} (x, y_{0}, \dots , y_{m - 1})).}
+\]
+
+We then define a function $s'$ using the fact stated after 10.74:
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{l} s^{\prime} (x, y_{0}, \ldots , y_{m - 1}) = f (g v (h (x, y_{0}, \ldots , y_{m - 1}) + 1 f^{\prime \prime} (x, y_{0}, \ldots , y_{m - 1}) + 1), \\
+  \quad y_{0}, f (g v (h (x, y_{0}, \ldots , y_{m - 1}) + 1 f^{\prime \prime} (x, y_{0}, \ldots , y_{m - 1}) + 2), y_{1}, \ldots \\
+  \quad f (g v (h (x, y_{0}, \ldots , y_{m - 1}) + 1 f^{\prime \prime} (x, y_{0}, \ldots , y_{m - 1}) + m, y_{m - 1}, f (g v 0, \\
+  \quad g v (h (x, y_{0}, \ldots , y_{m - 1}) + 1 f^{\prime \prime} (x, y_{0}, \ldots , y_{m - 1}) + 1), f (g v 1, \\
+  \quad g v (h (x, y_{0}, \ldots , y_{m - 1}) + 1 f^{\prime \prime} (x, y_{0}, \ldots , y_{m - 1}) + 2), \ldots , f (g v (m - 1), \\
+  \quad g v (h (x, y_{0}, \ldots , y_{m - 1}) + 1 f^{\prime \prime} (x, y_{0}, \ldots , y_{m - 1}) + m), f^{i v} (x, y_{0}, \ldots , \\
+  \quad y_{m - 1})) \dots). \end{array}}
+\]
+
+The desired function $s$ is obtained from $s'$ by a simple and obvious definition by cases.
+
+Our next main result 10.81 concerns prenex normal form.
+\par
+% Source PDF p. 192
+
+\noindent\textbf{Lemma 10.76.}\enspace{}If $\alpha$ does not occur free in $\psi$, then $\vdash \forall \alpha \varphi \vee \psi \leftrightarrow \forall \alpha (\varphi \vee \psi)$. PROOF
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{\vdash \forall \alpha \varphi \rightarrow \varphi}
+\tag{10.62}
+\]
+
+\[
+\BookDisplay{\linewidth}{\vdash \forall \alpha \varphi \vee \psi \rightarrow \varphi \vee \psi}
+\]
+
+\[
+\BookDisplay{\linewidth}{\vdash \forall \alpha (\forall \alpha \varphi \vee \psi \rightarrow \varphi \vee \psi)}
+\]
+
+(1)
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{\vdash \forall \alpha \varphi \vee \psi \rightarrow \forall \alpha (\varphi \vee \psi)}
+\tag{using 10.64}
+\]
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{\vdash \forall \alpha (\varphi \vee \psi) \rightarrow \varphi \vee \psi}
+\tag{10.62}
+\]
+
+\[
+\BookDisplay{\linewidth}{\vdash \forall \alpha (\varphi \vee \psi) \wedge \neg \psi \rightarrow \varphi}
+\]
+
+\[
+\BookDisplay{\linewidth}{\vdash \forall \alpha [ \forall \alpha (\varphi \vee \psi) \wedge \neg \psi \rightarrow \varphi ]}
+\]
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{\vdash \forall \alpha (\varphi \vee \psi) \wedge \neg \psi \rightarrow \forall \alpha \varphi}
+\tag{10.64}
+\]
+
+(2)
+
+\[
+\BookDisplay{\linewidth}{\vdash \forall \alpha (\varphi \vee \psi) \rightarrow \forall \alpha \varphi \vee \psi}
+\]
+
+Now (1) and (2) give the desired conclusion.
+
+The proof of the following lemma is just like that for 10.76.
+\par
+% Source PDF p. 192
+
+\noindent\textbf{Lemma 10.77.}\enspace{}If $\alpha$ does not occur free in $\psi$, then $\vdash \forall \alpha \varphi \wedge \psi \leftrightarrow \forall \alpha (\varphi \wedge \psi)$.
+\par
+% Source PDF p. 192
+
+\noindent\textbf{Lemma 10.78.}\enspace{}If $\alpha$ does not occur free in $\psi$, then $\vdash \exists \alpha \varphi \vee \psi \leftrightarrow \exists \alpha (\varphi \vee \psi)$. PROOF
+
+\[
+\BookDisplay{\linewidth}{\vdash \exists \alpha (\varphi \vee \psi) \leftrightarrow \neg \forall \alpha \neg (\varphi \vee \psi)}
+\]
+
+\[
+\BookDisplay{\linewidth}{\vdash \neg \forall \alpha \neg (\varphi \vee \psi) \leftrightarrow \neg \forall \alpha (\neg \varphi \wedge \neg \psi)}
+\]
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{\vdash \neg \forall \alpha (\neg \varphi \land \neg \psi) \leftrightarrow \neg (\forall \alpha \neg \varphi \land \neg \psi)}
+\tag{10.77}
+\]
+
+\[
+\BookDisplay{\linewidth}{\vdash \neg (\forall \alpha \neg \varphi \land \neg \psi) \leftrightarrow \exists \alpha \varphi \lor \psi .}
+\]
+
+Similarly:
+\par
+% Source PDF p. 192
+
+\noindent\textbf{Lemma 10.79.}\enspace{}If $\alpha$ does not occur free in $\psi$, then $\vdash \exists \alpha \varphi \wedge \psi \leftrightarrow \exists \alpha (\varphi \wedge \psi)$.
+\par
+% Source PDF p. 193
+
+\noindent\textbf{Definition 10.80.}\enspace{}A formula $\varphi$ is quantifier-free if $L_{3}$ does not occur in it. A formula $\psi$ is in prenex normal form provided there is an $m \in \omega$, a $\mathbf{Q} \in {}^{m}\{\forall, \exists\}$, an $\alpha \in {}^{m}\mathrm{Rng}v$, and a quantifier-free formula $\varphi$ such that
+
+\[
+\BookDisplay{\linewidth}{\psi = \mathbf{Q}_{0} \alpha_{0} \dots \mathbf{Q}_{m - 1} \alpha_{m - 1} \varphi .}
+\]
+
+The formula $\varphi$ is called the matrix of $\psi$; $Q_{0}\alpha_{0}\cdots Q_{m-1}\alpha_{m-1}$ is the prefix of $\psi$.
+\par
+% Source PDF p. 193
+
+\noindent\textbf{Theorem 10.81}\enspace(Prenex normal form theorem). For any formula $\varphi$ there is a formula $\psi$ in prenex normal form such that $\vdash\varphi \leftrightarrow \psi$, and such that a variable occurs free in $\varphi$ iff it occurs free in $\psi$.
+
+\noindent\textsc{Proof}.\enspace{}By induction on $\varphi$. The only difficult step is the passage from $\varphi_{1}$ and $\varphi_{2}$ to $\varphi_{1} \vee \varphi_{2}$ (or to $\varphi_{1} \wedge \varphi_{2}$). Since these cases are symmetric, we deal only with the first. Thus assume, with obvious notation,
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{r l} & {\vdash \varphi_{1} \leftrightarrow \mathbf{Q}_{0} \alpha_{0} \cdot \cdot \cdot \mathbf{Q}_{m - 1} \alpha_{m - 1} \psi_{1}} \\
+  & {\vdash \varphi_{2} \leftrightarrow \mathbf{Q}_{0}^{\prime} \beta_{0} \cdot \cdot \cdot \mathbf{Q}_{n - 1}^{\prime} \beta_{n - 1} \psi_{2}.} \end{array}}
+\]
+
+By change of bound variable we may assume that none of $\alpha_{0},\ldots,\alpha_{m-1}$ occur in $Q_{0}^{\prime}\beta_{0}\cdots Q_{n-1}^{\prime}\beta_{n-1}\psi_{2}$, and that none of $\beta_{0},\ldots,\beta_{n-1}$ occur in $Q_{0}\alpha_{0}\cdots Q_{m-1}\alpha_{m-1}\psi_{1}$. Thus by 10.76 and 10.78,
+
+\[
+\BookDisplay{\linewidth}{\vdash \varphi_{1} \vee \varphi_{2} \leftrightarrow \mathbf{Q}_{0} \alpha_{0} \cdot \cdot \cdot \mathbf{Q}_{m - 1} \alpha_{m - 1} \mathbf{Q}_{0}^{\prime} \beta_{0} \cdot \cdot \cdot \mathbf{Q}_{n - 1}^{\prime} \beta_{n - 1} (\psi_{1} \vee \psi_{2}),}
+\]
+
+as desired.
+\par
+% Source PDF p. 193
+
+\noindent\textbf{Definition 10.82.}\enspace$\varphi$ is a sentence, in symbols $\varphi \in \operatorname{Sent}_{\mathcal{L}}$, if no variable occurs free in $\varphi$.
+
+Intuitively speaking, only sentences express complete statements. A formula with free variables has no definite meaning until values are assigned to the free variables. Obviously the notion of sentence is effective:
+\par
+% Source PDF p. 193
+
+\noindent\textbf{Proposition 10.83.}\enspace$g^{+*}$ Sent is recursive.
+
+Because one is generally only interested in sentences, and not formulas in general, it is convenient to have notions of theorem and proof where only sentences are mentioned:
+\par
+% Source PDF p. 193
+
+\noindent\textbf{Definition 10.84.}\enspace{}Let $\Gamma \subseteq \operatorname{Sent}_{\mathcal{L}}$. We let $\Gamma$ -Thm" be the intersection of all sets $\Delta \subseteq \operatorname{Sent}_{\mathcal{L}}$ satisfying the following conditions:
+
+(i) if $\varphi \in \mathbf{A}\mathbf{x}\mathbf{m}_{\mathcal{L}} \cup \Gamma$, $m \in \omega$, $\alpha \in {}^m\mathbf{R}\mathbf{n}\mathbf{g}v$, and $\forall \alpha_0 \cdots \forall \alpha_{m-1}\varphi$ is a sentence, then $\forall \alpha_0 \cdots \forall \alpha_{m-1}\varphi \in \Delta$; also, $\forall \alpha\varphi \to \varphi \in \Delta$ for any $\alpha \in \mathbf{R}\mathbf{n}\mathbf{g}v$ and any sentence $\varphi$;
+
+(ii) $\psi \in \Delta$ whenever $\varphi, \varphi \to \psi \in \Delta$.
+
+We write $\mathrm{Thm}_{\mathscr{L}}^{\prime \prime}$ instead of $0 - \mathrm{Thm}_{\mathscr{L}}^{\prime \prime}$, $\Gamma \vdash_{\mathscr{L}}^{\prime \prime} \varphi$ instead of $\varphi \in \Gamma - \mathrm{Thm}_{\mathscr{L}}^{\prime \prime}$, and $\vdash_{\mathscr{L}}^{\prime \prime} \varphi$ instead of $0 \vdash_{\mathscr{L}}^{\prime \prime} \varphi$.
+\par
+% Source PDF p. 194
+
+\noindent\textbf{Theorem 10.85.}\enspace{}For $\Gamma \cup \{\varphi\} \subseteq \operatorname{Sent}_{\mathcal{L}}$, $\Gamma \vdash \varphi$ iff $\Gamma \vdash'' \varphi$.
+
+\noindent\textsc{Proof}.\enspace($\Gamma$-Thm) $\cap$ Sent in place of $\Delta$ clearly satisfies 10.84 (i)-(ii). Hence $\Gamma$-Thm" $\subseteq$ ($\Gamma$-Thm) $\cap$ Sent, so $\Gamma$ $\vdash$" $\varphi$ $\Rightarrow$ $\Gamma$ $\vdash$ $\varphi$.
+
+To prove the converse, let
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{l} \Delta = \{\varphi \in \text{ Fmla: for all } m \in \omega \text{ and all } \alpha \in {}^{m} \text{ Rng } v, \text{ if } \forall \alpha_{0} \dots \forall \alpha_{m - 1} \varphi \\
+  \text{ is a sentence then } \Gamma \vdash^{\prime \prime} \forall \alpha_{0} \dots \forall \alpha_{m - 1} \varphi \}. \end{array}}
+\]
+
+Clearly $\mathbf{A}\mathbf{x}\mathbf{m}\cup \Gamma \subseteq \Delta$ and $\Delta$ is closed under generalization. To show that $\Delta$ is closed under detachment it clearly suffices to show
+
+(1) if $n \in \omega$, $\alpha \in {}^{n}Rng\, v$, $\forall\alpha_{0}\cdots\forall\alpha_{n-1}(\varphi \to \psi)$ is a sentence, $\Gamma \vdash^{\prime\prime} \forall\alpha_{0}\cdots \forall\alpha_{n-1}\varphi$, and $\Gamma \vdash^{\prime\prime} \forall\alpha_{0}\cdots\forall\alpha_{n-1}(\varphi \to \psi)$, then $\Gamma \vdash^{\prime\prime} \forall\alpha_{0}\cdots\forall\alpha_{n-1}\psi$.
+
+This is established just like (1) in the proof of 10.32.
+
+Hence $\Gamma$ -Thm $\subseteq \Delta$, so $\Gamma \vdash \varphi \Rightarrow \Gamma \vdash'' \varphi$.
+\par
+% Source PDF p. 194
+
+\noindent\textbf{Theorem 10.86}\enspace(Deduction theorem). If $\varphi$ is a sentence and $\Gamma \cup \{\varphi\} \vdash \psi$, then $\Gamma \vdash \varphi \to \psi$.
+
+\noindent\textsc{Proof}.\enspace{}Let $\Delta = \{\chi : \Gamma \vdash \varphi \to \psi\}$. If $\chi$ is an axiom or a member of $\Gamma$, then
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{c} \chi \\
+  \chi \to (\varphi \to \chi) \\
+  \varphi \to \chi \end{array}}
+\]
+
+is a $\Gamma$ -formal proof of $\varphi \to \chi$, so $\chi \in \Delta$. Obviously $\varphi \in \Delta$. It is easily seen that $\Delta$ is closed under detachment. Now suppose that $\chi \in \Delta$ and $\alpha \in \mathbf{Rng}$ $v$. Then
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{r l} & {\Gamma \vdash \varphi \to \chi} \\
+  & {\Gamma \vdash \forall \alpha (\varphi \to \chi)} \\
+  & {\Gamma \vdash \varphi \to \forall \alpha \chi} \end{array}}
+\]
+
+Thus $\forall \alpha \chi \in \Delta$. Hence $(\Gamma \cup \{\varphi\})$ -Thm $\subseteq \Delta$, as desired.
+
+The deduction theorem formalizes an important procedure in intuitive proof theory. Frequently when one wishes to prove an implication $\varphi \rightarrow \psi$ one will add $\varphi$ to the standing assumptions $\Gamma$ and then derive $\psi$. The deduction theorem then says that $\varphi \rightarrow \psi$ is derivable from $\Gamma$ alone.
+
+The deduction theorem does not hold if $\varphi$ is merely assumed to be a formula. For example, $\{v_{0}=v_{1}\}\vdash v_{0}=v_{2}$ (as is easily seen), but $\forall v_{0}=v_{1}\rightarrow v_{0}=v_{2}$ (see Exercise 11.52). This comes about because the free variables in formulas of $\Gamma$, where $\Gamma\vdash\varphi$, are treated as though they were universally quantified for most practical purposes.
+\par
+% Source PDF p. 194
+
+\noindent\textbf{Corollary 10.87.}\enspace{}Assume $\Gamma \subseteq$ Sent, $m \in \omega$, and $\varphi \in {}^m$ Sent. Then the following conditions are equivalent:
+
+(i) $\Gamma \cup \{\varphi_0, \ldots, \varphi_{m-1}\} \vdash \psi$;
+
+(ii) $\Gamma \vdash \varphi_0 \wedge \dots \wedge \varphi_{m-1} \to \psi$.
+
+% Source PDF p. 195
+
+\noindent\textsc{Proof}.\enspace$(i) \Rightarrow (ii)$. We proceed by induction on m, the case m = 0 being trivial (condition (ii) is then to be interpreted as $\Gamma \vdash \psi$, just like (i)). Assume that the implication holds for m, and suppose that $\Gamma \cup \{\varphi_{0}, \ldots, \varphi_{m}\} \vdash \psi$. Then by 10.86, $\Gamma \cup \{\varphi_{0}, \ldots, \varphi_{m-1}\} \vdash \varphi_{m} \to \psi$, so by the induction assumption, $\Gamma \vdash \varphi_{0} \wedge \cdots \wedge \varphi_{m-1} \to (\varphi_{m} \to \psi)$. A suitable tautology then gives $\Gamma \vdash \varphi_{0} \wedge \cdots \wedge \varphi_{m} \to \psi$, as desired.
+
+The implication $(ii) \Rightarrow (i)$ is trivial.
+
+Recalling 10.33(ii), we easily obtain
+\par
+% Source PDF p. 195
+
+\noindent\textbf{Corollary 10.88.}\enspace{}Assume $\Gamma \cup \Delta \cup \{\varphi\} \subseteq$ Sent. Then the following conditions are equivalent:
+
+(i) $\Gamma \cup \Delta \vdash \varphi$;
+
+(ii) $\Gamma \vdash \psi_0 \wedge \cdots \wedge \psi_{m-1} \to \varphi$ for some $m \in \omega$ and some $\psi \in {}^m\Delta$.
+
+The notion of a consistent set of formulas is one of the most important notions of elementary logic:
+\par
+% Source PDF p. 195
+
+\noindent\textbf{Definition 10.89.}\enspace{}A set $\Gamma \subseteq$ Fmla is consistent if $\Gamma \nVdash \varphi$ for some $\varphi$.
+
+Some obvious equivalents of this notion are as follows:
+\par
+% Source PDF p. 195
+
+\noindent\textbf{Proposition 10.90.}\enspace{}For any $\Gamma \subseteq$ Fmla the following conditions are equivalent:
+
+(i) $\Gamma$ is inconsistent;
+
+(ii) $\Gamma \vdash \varphi$ and $\Gamma \vdash \neg \varphi$ for some formula $\varphi$;
+
+(iii) $\Gamma \vdash \varphi \wedge \neg \varphi$ for some formula $\varphi$.
+\par
+% Source PDF p. 195
+
+\noindent\textbf{Theorem 10.91.}\enspace0 is consistent.
+
+\noindent\textsc{Proof}.\enspace{}For any formula $\varphi$, let $\varphi'$ be obtained from $\varphi$ by first simultaneously replacing all atomic formulas in $\varphi$ by $v_0 = v_0 \to v_0 = v_0$ and then deleting all quantifiers. Let $\Delta = \{\varphi : \varphi'$ is a tautology\textbackslash{}\}. It is easily checked that $\mathbf{A}\mathbf{x}\mathbf{m} \subseteq \Delta$ and $\Delta$ is closed under detachment and generalization. Hence $\mathbf{Thm} \subseteq \Delta$ by Definition 10.23. Since, for example, $\neg(v_0 = v_0) \notin \Delta$, it follows that 0 is consistent.
+
+Of course 10.91 is an important result, showing that all of our work concerning the notion $\vdash$ is not completely trivial. It is obvious on intuitive grounds, since $\vdash\varphi$ implies that $\varphi$ is intuitively true, while there are certainly formulas that are not intuitively true. This can be made precise using the model-theoretic notions of the next chapter.
+
+The following two facts concerning consistency are frequently useful:
+\par
+% Source PDF p. 195
+
+\noindent\textbf{Proposition 10.92.}\enspace{}Assume $\Gamma \cup \Delta \subseteq$ Sent and $\Delta \neq 0$. Then the following conditions are equivalent:
+
+% Source PDF p. 196
+
+(i) $\Gamma \cup \Delta$ is inconsistent;
+
+(ii) there exist an $m \in \omega \sim 1$ and a $\varphi \in {}^{m}\Delta$ such that $\Gamma \vdash \neg\varphi_{0} \vee \cdots$ $\vee \neg \varphi_{m-1}.$
+
+\noindent\textsc{Proof}\enspace{}$(i) \Rightarrow (ii)$. By 10.88 we obtain $m \in \omega$ and $\varphi \in {}^m\Delta$ such that
+
+\[
+\BookDisplay{\linewidth}{\Gamma \vdash \varphi_{0} \wedge \dots \wedge \varphi_{m - 1} \rightarrow \neg \forall v_{0} (v_{0} = v_{0}).}
+\]
+
+We may assume $m \neq 0$. Since $\Gamma \vdash \forall v_{0}(v_{0} = v_{0})$, we easily obtain using a suitable tautology $\Gamma \vdash \neg\varphi_{0} \vee \cdots \vee \neg\varphi_{m-1}$.
+
+(ii) $\Rightarrow$ (i). Since $\Gamma \vdash \neg(\varphi_{0} \land \cdots \land \varphi_{m-1})$ and $\Gamma \cup \Delta \vdash \varphi_{0} \land \cdots \land \varphi_{m-1}$, $\Gamma \cup \Delta$ is inconsistent.
+\par
+% Source PDF p. 196
+
+\noindent\textbf{Proposition 10.93.}\enspace{}If $\Gamma \subseteq$ Sent, then the following conditions are equivalent:
+
+(i) $\Gamma$ is inconsistent;
+
+(ii) there exist $m \in \omega \sim 1$ and $\varphi \in {}^{m}\Gamma$ so that $\vdash \neg\varphi_{0} \vee \cdots \vee \neg\varphi_{m-1}$.
+
+To derive 10.93 from 10.92 it is necessary to use 10.91.
+
+Since, as mentioned earlier, we are mainly interested in sentences, as opposed to formulas in general, it is useful to have a standard method for forming a sentence from a formula:
+\par
+% Source PDF p. 196
+
+\noindent\textbf{Definition 10.94.}\enspace{}Let $\varphi$ be a formula. Then there is a unique $m \in \omega$ and $\alpha \in {}^m\mathrm{Rng}v$ such that $\{\alpha_0, \ldots, \alpha_{m-1}\}$ is the collection of all variables occurring free in $\varphi$ and $v^{-1}\alpha_0 < \cdots < v^{-1}\alpha_{m-1}$. We let $[[\varphi]]$, the closure of $\varphi$, be the sentence $\forall \alpha_0 \cdots \forall \alpha_{m-1}\varphi$.
+
+The following proposition summarizes some usual facts about this notion:
+\par
+% Source PDF p. 196
+
+\noindent\textbf{Proposition 10.95}
+
+(i) $\vdash[[\varphi]] \to \varphi$;
+
+(ii) if $\Gamma \vdash \varphi$, then $\Gamma \vdash [[\varphi]]$;
+
+(iii) if $\Gamma \subseteq \mathrm{Fmla}$ and $\Gamma' = \{[[\varphi]] : \varphi \in \Gamma\}$, then $\Gamma$ -Thm = $\Gamma'$ -Thm.
+
+In conclusion of this section, we wish to indicate a modified notion of effectiveness for first-order languages which is frequently useful. An elementary effectivized first-order language is a quintuple as in 10.2, except with (ii), (iii), (iv) replaced by the following conditions:
+
+(ii') $\mathcal{G} \circ v$ is elementary, $\operatorname{Rng}(\mathcal{G} \circ v)$ is elementary, and $(v^{-1} \circ \mathcal{G}^{-1}) \cup \langle 0 : m \in \omega \sim \operatorname{Rng}(\mathcal{G} \circ v) \rangle$ is elementary;
+
+(iii') $\mathcal{g}^*$ Dmn $\mathcal{O}$ is elementary and $(\mathcal{O} \circ \mathcal{g}^{-1}) \cup \langle 0 : m \in \omega \sim \mathcal{g}^*$ Dmn $\mathcal{O} \rangle$ is elementary;
+
+$(iv') \mathcal{g}^*$ Dmn $\mathcal{R}$ is elementary and $(\mathcal{R} \circ \mathcal{g}^{-1}) \cup \langle 0 : m \in \omega \sim \mathcal{g}^*$ Dmn $\mathcal{R}\rangle$ is elementary.
+
+% Source PDF p. 197
+
+Most of the languages naturally occurring in mathematics can be considered as elementary in this sense. Furthermore, the various effectiveness results of this chapter extend with minor modifications of proofs to prove elementariness of the various notions. Some exercises below indicate where some of these modifications must occur.
+\par
+

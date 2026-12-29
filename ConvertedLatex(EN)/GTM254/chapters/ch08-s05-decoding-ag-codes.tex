@@ -1,0 +1,244 @@
+\section*{8.5 Decoding AG Codes}\addcontentsline{toc}{section}{8.5 Decoding AG Codes}
+% Source PDF p. 311
+
+For a code to have practical use, it is essential that one has an effective decoding algorithm. Let us briefly explain what this means. We consider an $[n,k,d]$ code $C \subseteq F_{q}^{n}$. Then $C$ is $t$-error correcting for all $t \leq (d-1)/2$, cf. Section 2.1. Suppose $a \in F_{q}^{n}$ is an $n$-tuple such that
+
+\[
+\fitformula{.84}{a = c + e,}\tag{8.19}
+\]
+
+where $c\in C$ is a codeword and $e\in \mathbb{F}_q^n$ has weight
+
+\[
+\fitformula{.84}{\operatorname{wt} (e) \leq (d - 1) / 2.}\tag{8.20}
+\]
+
+Then $c$ is uniquely determined by a and the conditions (8.19) and (8.20); it is the unique codeword whose distance to a is minimal. The vector $e$ in (8.19) is called the error vector of a with respect to $C$. A decoding algorithm is an algorithm which calculates for every element $a \in F_{q}^{n}$ satisfying (8.19) and (8.20) the corresponding codeword $c$ (or, equivalently, the corresponding error vector $e$).
+
+For algebraic geometry codes a very general decoding algorithm is available. We consider the code
+
+\[
+\fitformula{.84}{C _ {\Omega} := C _ {\Omega} (D, G)}\tag{8.21}
+\]
+
+% Source PDF p. 312
+
+with $D = P_{1} + \ldots + P_{n}$ and $\operatorname{supp} D \cap \operatorname{supp} G = \emptyset$, as always in this chapter. For $b = (b_{1}, \ldots, b_{n}) \in \mathbb{F}_{q}^{n}$ and $f \in \mathcal{L}(G)$ we define the syndrome
+
+\[
+\fitformula{.84}{[ b, f ] := \sum_ {\nu = 1} ^ {n} b _ {\nu} \cdot f (P _ {\nu}).}\tag{8.22}
+\]
+
+The symbol $[,]$ is obviously bilinear. As $C_{\Omega}$ is the dual of $C_{\mathcal{L}}(D,G)$ (Theorem 2.2.8), we have
+
+\[
+\fitformula{.84}{C _ {\Omega} = \left\{b \in \mathbb {F} _ {q} ^ {n} \mid [ b, f ] = 0 \text { for all } f \in \mathscr {L} (G) \right\}.}\tag{8.23}
+\]
+
+Let $t \geq 0$ be an integer and let $G_{1}$ be a divisor of $F / \mathbb{F}_q$ satisfying the following conditions:
+
+\[
+\fitformula{.84}{\begin{array}{l} \text { supp } G _ {1} \cap \text { supp } D = \emptyset , \\ \deg G _ {1} < \deg G - (2 g - 2) - t , \\ \ell (G _ {1}) > t . \end{array}}\tag{8.24}
+\]
+
+We will show that under these assumptions all errors of weight $\leq t$ can be corrected by means of a simple algorithm.
+
+\noindent\textbf{Remark 8.5.1.} Let $d^{*} = \deg G - (2g - 2)$ be the designed distance of $C_{\Omega}$, cf. Section 2.2. We know that $d^{*} \leq d(C_{\Omega})$ where $d(C_{\Omega})$ denotes the minimum distance of $C_{\Omega}$ (Theorem 2.2.7). The following assertions hold:
+
+(a) If $G_{1}$ and $t$ satisfy (8.24) then $t \leq (d^{*} - 1) / 2$.
+
+(b) If $0 \leq t \leq (d^{*} - 1 - g)/2$ then there exists a divisor $G_{1}$ such that (8.24) is satisfied.
+
+\noindent\emph{Proof.} (a) By (8.24) and Inequality (1.21) of Chapter 1 we have $t \leq \ell(G_1) - 1 \leq \deg G_1$ and $t \leq \deg G - \deg G_1 - 2g + 1$. Adding these inequalities yields $2t \leq \deg G + 1 - 2g = d^* - 1$, hence $t \leq (d^* - 1)/2$.
+
+(b) Now we assume that $t \leq (d^{*} - 1 - g) / 2$. We choose a divisor $G_{1}$ such that
+
+\[
+\fitformula{.84}{\deg G _ {1} = g + t \quad \text{ and } \quad \operatorname{supp} G _ {1} \cap \operatorname{supp} D = \emptyset .}\tag{8.25}
+\]
+
+This is possible by the Approximation Theorem. By the Riemann-Roch Theorem,
+
+\[
+\fitformula{1}{\ell (G _ {1}) \geq \deg G _ {1} + 1 - g = t + 1 > t.}
+\]
+
+The assumption $t \leq (d^{*} - 1 - g) / 2$ is equivalent to $d^{*} - 2t - g \geq 1$. So
+
+\[
+\fitformula{1}{\deg G - (2 g - 2) - t - \deg G _ {1} = d ^ {*} - 2 t - g > 0.}
+\]
+
+This proves (8.24).
+
+% Source PDF p. 313
+
+From now on we assume (8.24). Suppose that
+
+\[
+\fitformula{.84}{a = c + e \text { with } c \in C _ {\Omega} \text { and } \operatorname{wt} (e) \leq t.}\tag{8.26}
+\]
+
+Let
+
+\[
+\fitformula{.84}{e = \left(e _ {1}, \dots , e _ {n}\right) \text{ and } I := \{\nu \mid 1 \leq \nu \leq n \text{ and } e _ {\nu} \neq 0 \}}\tag{8.27}
+\]
+
+be the set of error positions (so $|I| = \operatorname{wt}(e) \leq t$). In the first step of the decoding algorithm we shall construct an error locator function; i.e., an element $0 \neq f \in \mathcal{L}(G_{1})$ with the property $f(P_{\nu}) = 0$ for all $\nu \in I$. That means that the error positions are contained in the set
+
+\[
+\fitformula{.84}{N (f) := \left\{\nu \mid 1 \leq \nu \leq n \text{ and } f (P _ {\nu}) = 0 \right\}.}\tag{8.28}
+\]
+
+In the second step we determine the error values $e_{\nu}$ for all $\nu \in N(f)$. As $e_{\nu} = 0$ for $\nu \notin N(f)$, this yields the error vector $e$. We shall see that each of these steps requires the solution of a certain system of linear equations. We specify bases
+
+\[
+\fitformula{.84}{\begin{array}{l} \left\{f _ {1}, \ldots , f _ {l} \right\} o f \mathcal {L} (G _ {1}) , \\ \left\{g _ {1}, \ldots , g _ {k} \right\} o f \mathcal {L} (G - G _ {1}) , \\ \left\{h _ {1}, \ldots , h _ {m} \right\} o f \mathcal {L} (G) . \end{array}}\tag{8.29}
+\]
+
+Note that the choice of these bases does not depend on the vector $a$ which is to be decoded. It is obvious that $f_{\lambda}g_{\rho}\in \mathcal{L}(G)$ for $1\leq \lambda \leq l$ and $1\leq \rho \leq k$.
+
+Consider the following system of linear equations which plays an essential role in the decoding algorithm.
+
+\[
+\fitformula{.84}{\sum_ {\lambda = 1} ^ {l} \left[ a, f _ {\lambda} g _ {\rho} \right] \cdot x _ {\lambda} = 0, \quad \text{ for } \rho = 1, \dots , k.}\tag{8.30}
+\]
+\par
+% Source PDF p. 313
+
+\noindent\textbf{Proposition 8.5.2.} With the above notations and assumptions (in particular (8.24) and (8.26) - (8.29)), the system (8.30) has a non-trivial solution. If $(\alpha_{1},\ldots ,\alpha_{l})$ is a non-trivial solution of (8.30) we set
+
+\[
+\fitformula{.84}{f := \sum_ {\lambda = 1} ^ {l} \alpha_ {\lambda} f _ {\lambda} \in \mathscr {L} (G _ {1}).}\tag{8.31}
+\]
+
+Then $f(P_{\nu}) = 0$ for all error positions $\nu \in I$; i.e., $f$ is an error locator function.
+
+\noindent\emph{Proof.} $I \subseteq \{1, \dots, n\}$ is the set of error positions, see (8.27). As $|I| \leq t$ by (8.26) and $\ell(G_1) > t$ by (8.24), we have $\ell(G_1 - \sum_{\nu \in I} P_\nu) > 0$, cf. Lemma 1.4.8. Choose $0 \neq z \in \mathcal{L}(G_1 - \sum_{\nu \in I} P_\nu)$ and write
+
+\[
+\fitformula{1}{z = \sum_ {\lambda = 1} ^ {l} \gamma_ {\lambda} f _ {\lambda} \quad \text{ with } \quad \gamma_ {\lambda} \in \mathbb {F} _ {q}.}
+\]
+
+% Source PDF p. 314
+
+Then $zg_{\rho}\in \mathcal{L}(G)$ for $1\leq \rho \leq k$, and we obtain
+
+\[
+\fitformula{.84}{[ a, z g _ {\rho} ] = \sum_ {\lambda = 1} ^ {l} [ a, f _ {\lambda} g _ {\rho} ] \cdot \gamma_ {\lambda}.}\tag{8.32}
+\]
+
+On the other hand, since $c \in C_{\Omega}$ and $zg_{\rho} \in \mathcal{L}(G)$, we have $[c, zg_{\rho}] = 0$ by (8.23). Hence
+
+\[
+\fitformula{.84}{[ a, z g _ {\rho} ] = [ c + e, z g _ {\rho} ] = [ e, z g _ {\rho} ] = \sum_ {\nu = 1} ^ {n} e _ {\nu} \cdot z (P _ {\nu}) \cdot g _ {\rho} (P _ {\nu}) = 0.}\tag{8.33}
+\]
+
+(Observe that $e_{\nu} = 0$ for $\nu \notin I$ and $z(P_{\nu}) = 0$ for $\nu \in I$, because $z$ is an element of $\mathcal{L}(G_1 - \sum_{\nu \in I} P_{\nu})$.) Equations (8.32) and (8.33) show that $(\gamma_1, \ldots, \gamma_l)$ is a non-trivial solution of (8.30).
+
+Now we take an arbitrary solution $(\alpha_{1},\ldots,\alpha_{l})$ of the system (8.30) and set $f := \sum_{\lambda=1}^{l} \alpha_{\lambda} f_{\lambda}$. Suppose there is an error position $\nu_{0} \in I$ such that $f(P_{\nu_{0}}) \neq 0$. By (8.24),
+
+\[
+\fitformula{1}{\deg \left(G - G _ {1} - \sum_ {\nu \in I} P _ {\nu}\right) \geq \deg G - \deg G _ {1} - t > 2 g - 2.}
+\]
+
+This implies
+
+\[
+\fitformula{1}{\mathscr {L} \left(G - G _ {1} - \sum_ {\nu \in I} P _ {\nu}\right) \subsetneqq \mathscr {L} \left(G - G _ {1} - \sum_ {\nu \in I \backslash \{\nu_ {0} \}} P _ {\nu}\right).}
+\]
+
+So we find an element $h \in \mathcal{L}(G - G_1)$ with $h(P_{\nu_0}) \neq 0$ and $h(P_{\nu}) = 0$ for all $\nu \in I \setminus \{\nu_0\}$. We obtain
+
+\[
+\fitformula{.84}{[ a, f h ] = [ e, f h ] = \sum_ {\nu = 1} ^ {n} e _ {\nu} \cdot f (P _ {\nu}) \cdot h (P _ {\nu}) = e _ {\nu_ {0}} \cdot f (P _ {\nu_ {0}}) \cdot h (P _ {\nu_ {0}}) \neq 0.}\tag{8.34}
+\]
+
+However, $h$ is a linear combination of $g_{1}, \ldots, g_{k}$ and
+
+\[
+\fitformula{1}{[ a, f g _ {\rho} ] = \sum_ {\lambda = 1} ^ {l} [ a, f _ {\lambda} g _ {\rho} ] \cdot \alpha_ {\lambda} = 0,}
+\]
+
+since $(\alpha_{1},\ldots ,\alpha_{l})$ is a solution of (8.30). This contradicts (8.34).
+
+The cardinality of $N(f) = \{\nu | 1 \leq \nu \leq n \text{ and } f(P_{\nu}) = 0\}$ does not exceed the degree of $G_1$, because $f \in \mathcal{L}\big(G_1 - \sum_{\nu \in N(f)} P_{\nu}\big)$ implies
+
+\[
+\fitformula{.84}{\deg G _ {1} - | N (f) | \geq 0.}\tag{8.35}
+\]
+
+Observe that in general not all $\nu\in N(f)$ are actually error positions.
+
+% Source PDF p. 315
+
+In order to determine the error values $e_{\nu}$, we consider another system of linear equations:
+
+\[
+\fitformula{.84}{\sum_ {\nu \in N (f)} h _ {\mu} (P _ {\nu}) \cdot z _ {\nu} = [ a, h _ {\mu} ], \quad \text { for } \mu = 1, \dots , m.}\tag{8.36}
+\]
+
+(Recall that $\{h_1, \ldots, h_m\}$ is a basis of $\mathcal{L}(G)$, see (8.29).)
+\par
+% Source PDF p. 315
+
+\noindent\textbf{Proposition 8.5.3.} Under the above hypotheses the system (8.36) has a unique solution, namely the vector $(e_{\nu})_{\nu\in N(f)}$.
+
+\noindent\emph{Proof.} As $h_\mu \in \mathcal{L}(G)$, we have
+
+\[
+\fitformula{1}{[ a, h _ {\mu} ] = [ c + e, h _ {\mu} ] = [ e, h _ {\mu} ] = \sum_ {\nu = 1} ^ {n} e _ {\nu} \cdot h _ {\mu} (P _ {\nu}) = \sum_ {\nu \in N (f)} h _ {\mu} (P _ {\nu}) \cdot e _ {\nu}.}
+\]
+
+(Note that $e_{\nu} = 0$ for $\nu \notin N(f)$ by Proposition 8.5.2.) Hence $(e_{\nu})_{\nu \in N(f)}$ is a solution of the system (8.36).
+
+Suppose that $(b_{\nu})_{\nu\in N(f)}$ is another solution of (8.36). Define the vector $b := (b_{1}, \ldots, b_{n}) \in \mathbb{F}_{q}^{n}$ by setting $b_{\nu} := 0$ for $\nu \not\in N(f)$. Then
+
+\[
+\fitformula{1}{[ b, h _ {\mu} ] = \sum_ {\nu \in N (f)} h _ {\mu} (P _ {\nu}) \cdot b _ {\nu} = [ a, h _ {\mu} ] = [ e, h _ {\mu} ]}
+\]
+
+for $\mu = 1, \ldots, m$. As $\{h_1, \ldots, h_m\}$ is a basis of $\mathcal{L}(G)$, this implies $b - e \in C_{\Omega}$, by (8.23). The weight of $b - e$ can be estimated as follows:
+
+\[
+\fitformula{1}{\operatorname{wt} (b - e) \leq | N (f) | \leq \deg G _ {1} < \deg G - (2 g - 2) = d ^ {*}.}
+\]
+
+(We have used (8.35) and (8.24) once again.) Since the minimum distance of $C_{\Omega}$ is $\geq d^{*}$ we conclude that $b = e$.
+\par
+% Source PDF p. 315
+
+\noindent\textbf{Proposition 8.5.2} and 8.5.3 are summarized in the following decoding algorithm for the code $C_{\Omega}$. We maintain all previous notation.
+
+Decoding Algorithm 8.5.4. Let an element $a \in F_{q}^{n}$ be given.
+
+(1) Find a non-trivial solution $(\alpha_{1},\ldots ,\alpha_{l})$ of the system (8.30), and set $f:= \sum_{\lambda = 1}^{l}\alpha_{\lambda}f_{\lambda}$. (If (8.30) has only the trivial solution, we cannot decode a.)
+
+(2) Determine $N(f) = \{\nu | 1 \leq \nu \leq n \text{ and } f(P_{\nu}) = 0\}$. (This can be done by evaluating $f(P_{\nu}) = \sum_{\lambda=1}^{l} \alpha_{\lambda} f_{\lambda}(P_{\nu})$ for $\nu = 1, \ldots, n$.)
+
+(3) If the system (8.36) has a unique solution $(e_{\nu})_{\nu\in N(f)}$, we set $e := (e_{1}, \ldots, e_{n})$ with $e_{\nu} = 0$ for $\nu \notin N(f)$. (If (8.36) is not uniquely solvable, we cannot decode a.)
+
+(4) Check whether $c := a - e$ is an element of $C_{\Omega}$ (by calculating the syndromes $[c, h_{\mu}]$ for $\mu = 1, \ldots, m$) and whether $\mathrm{wt}(e) \leq t$. If the answer is yes, we decode $a$ to the codeword $c$. If the answer is no, we cannot decode $a$.
+\par
+% Source PDF p. 316
+
+\noindent\textbf{Theorem 8.5.5} (Skorobogatov-Vladut). (a) Provided $G_{1}$ and $t$ satisfy (8.24), the algorithm 8.5.4 decodes all errors of weight $\leq t$.
+
+(b) One can choose the divisor $G_{1}$ in such a way that the algorithm 8.5.4 decodes all errors $e$ of weight
+
+\[
+\fitformula{1}{\operatorname{wt} (e) \leq (d ^ {*} - 1 - g) / 2,}
+\]
+
+where $d^{*} = \deg G - (2g - 2)$ is the designed distance of $C_{\Omega}$.
+
+\noindent\emph{Proof.} (a) is obvious from Proposition 8.5.2 and 8.5.3, and ($b$) follows from Remark 8.5.1($b$). $\square$
+
+\noindent\textbf{Remark 8.5.6.} (a) It can happen that steps (1) - (3) of the decoding algorithm work but that $a - e \notin C_{\Omega}$ or $\mathrm{wt}(e) > t$. In either case there is no codeword $c \in C_{\Omega}$ with the property $\mathrm{wt}(c) \leq t$.
+
+(b) The decoding algorithm 8.5.4 is due to A.N.Skorobogatov and $S$.G.Vladut, following an idea of $J$.Justesen et al. One deficiency of the algorithm is that it decodes (in general) only errors of weight $\leq (d^{*} - 1 - g) / 2$ but not all errors of weight $\leq (d^{*} - 1) / 2$. There are several variants of the algorithm which correct, under additional hypotheses, more than $(d^{*} - 1 - g) / 2$ errors.
+
+(c) There are some completely different approaches to decode AG codes: we mention the method due to $G$. $L$. Feng and $T$. $R$. $N$. Rao (see Chapter 10 in [32]), and the decoding algorithm of $M$. Sudan (see [17]); this algorithm is known as list decoding.
+\par
+

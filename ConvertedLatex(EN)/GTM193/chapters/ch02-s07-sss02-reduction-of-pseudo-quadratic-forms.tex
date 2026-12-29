@@ -1,0 +1,51 @@
+\subsubsection*{2.6.5 Reduction of Pseudo-Quadratic Forms}
+
+Up to now, the analogy with the absolute case has been perfect. The situation breaks down when we consider the problem of reduction of pseudo-quadratic forms.
+
+In any reduction procedure for forms of two variables, there are two completely distinct kinds of reduction steps. First are the translations, corresponding essentially to changing x into $x + ky$ while leaving y unchanged. In the absolute case over the integers, this corresponds to using the group $\Gamma_{\infty}$ already mentioned above and in [Coh0, Chapter 5] of integer translations.
+
+The second type is the inversions, corresponding essentially to the exchange of the variables x and y, perhaps with sign or similar harmless changes.
+
+A third kind can also occur, multiplication of x or y by elements of K.
+
+To take a very typical example, the LLL algorithm, as described in [Coh0, Section 2.6], operates in its primitive form only on pairs of vectors and hence is a succession of translations (Subalgorithm RED) and exchanges (Subalgorithm SWAP).
+
+We first consider translations. In the case of ordinary quadratic forms over Z, they correspond to transformations not changing the corresponding ideal. In our case, if $I = \mathfrak{n}(\mathfrak{a} \oplus \mathfrak{q}^{-1}(\sqrt{D} - b))$, a translation $b \mapsto b + k$ will not change the ideal if and only if $k \in a q$. We then need to define what we mean by translation-reduced; in other words, we need to choose a “small” value of b modulo a q representing the ideal.
+
+As we have seen in Section 1.4.3, there are two ways to do this. One gives a canonical representative, using the HNF of the ideal $\mathfrak{aq}$ (see Algorithm 1.4.12). Although not too large (the coefficients are at most equal to the absolute norm of $\mathfrak{aq}$ ), this can still be large enough to create problems later on. It does have an advantage, which must be used in any implementation, since it allows us to test ideals for equality since this representation is unique.
+
+The second method, using an LLL basis of aq (see Algorithm 1.4.13), gives much smaller coefficients and so should be used for practical reduction. It has two disadvantages. The first one is that we lose uniqueness. This does not matter much, since for the rare times that we want to test ideal equality, we can always perform an HNF-type reduction. The second, more subtle disadvantage is that it is slow, since LLL is quite a sophisticated algorithm. Of course, we are dealing with rather small matrices here (of the size the absolute degree of the base field), but we are talking about an absolutely basic operation that may be performed several thousand times or more. As already mentioned after Algorithm 1.4.13, a good compromise is to use the notion of partial reduction introduced by P. Montgomery.
+
+The second type of operations, corresponding to inversions, is simply a swap. We want to transform the pseudo-quadratic form $(\mathfrak{a}, b, c; \mathfrak{n})$ into $(\mathfrak{c}, -b, \mathfrak{a}; \mathfrak{m})$ for some m. This is indeed possible, as the following proposition shows.
+\par
+% Source PDF p. 143
+
+\noindent\textbf{Proposition 2.6.10.} Let $(\mathfrak{a}, b, \mathfrak{c}; \mathfrak{n})$ be a pseudo-quadratic form and $I = \mathfrak{n}(\mathfrak{a} \oplus \mathfrak{q}^{-1}(\sqrt{D} - b))$ the corresponding ideal. We have the equality
+\[
+\fitvolume{$\displaystyle \mathfrak {n a q} (\mathfrak {c} \oplus \mathfrak {q} ^ {- 1} (\sqrt {D} + b)) = (\sqrt {D} + b) I.$}
+\]
+In particular, the ideal class in $Cl(L)$ of the ideal corresponding to $(\mathfrak{a}, b, \mathfrak{c}; \mathfrak{n})$ is equal to ideal class of the ideal corresponding to $(\mathfrak{c}, -b, \mathfrak{a}; \mathfrak{naq})$.
+
+\noindent\textbf{Proof.} This follows trivially from the equality
+\[
+\fitvolume{$\displaystyle \mathfrak {c} \oplus \mathfrak {q} ^ {- 1} (\sqrt {D} + b) = (\sqrt {D} + b) (\mathfrak {a q}) ^ {- 1} (\mathfrak {a} \oplus \mathfrak {q} ^ {- 1} (\sqrt {D} - b)).$}
+\]
+This is the exact analog of the classical swap operation on ordinary quadratic forms except that, as usual, the behavior of the fourth component is important.
+
+The problem starts to become difficult when we want to define what we mean by a swap-reduced pseudo-quadratic form. The closest analog of the classical case is the CM-case where the base field K is totally real (for example, a real quadratic field) and D is totally negative. Ideally, as in the imaginary quadratic case, one would like a definition of reducedness that would ensure that each ideal class contains exactly one reduced form. It seems that such a definition is difficult to find, and it would be very nice if one could be given.
+
+If we stupidly copy the definition of the imaginary quadratic case, we can set the following unpleasant definition (but this is all I can offer at present).
+\par
+% Source PDF p. 143
+
+\noindent\textbf{Definition 2.6.11.} We say that a form $(a,b,c;n)$ is pseudo-reduced if b is LLL-reduced modulo aq in the sense of Algorithm 1.4.13 as explained above (partially LLL-reduced suffices in practice) and if we have the inequality
+\[
+\fitvolume{$\displaystyle \mathcal {N} (\mathfrak {a}) \leq \mathcal {N} (\mathfrak {c}) = \left| \mathcal {N} (b ^ {2} - D) \right| / \mathcal {N} (\mathfrak {a q} ^ {2}).$}
+\]
+Although it is mathematically unpleasant, experiment has shown that it is usually sufficient for practical applications.
+
+The reduction algorithm of a pseudo-quadratic form is, of course, immediate and need not be written formally: we partially reduce (or LLL-reduce if we agree to spend more time, but this is not a good practical choice) the element b modulo aq. If $\mathcal{N}(\mathfrak{a}) > \mathcal{N}(\mathfrak{c}) = \left|\mathcal{N}(b^{2} - D)\right| / \mathcal{N}(\mathfrak{a}\mathfrak{q}^{2})$ — in other words, if $\left|\mathcal{N}(b^{2} - D)\right| < \mathcal{N}(\mathfrak{a}\mathfrak{q})^{2}$ — we swap a and c and change b in -b and modify the fourth component as explained in Proposition 2.6.10, and we iterate this process until the form is reduced.
+
+In Section 7.3.2, we will see a relative ideal reduction method that generalizes the above to arbitrary relative extensions.
+\par
+

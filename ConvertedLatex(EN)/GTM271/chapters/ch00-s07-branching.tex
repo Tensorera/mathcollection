@@ -1,0 +1,32 @@
+\section*{Branching}\addcontentsline{toc}{section}{Branching}
+% Source PDF p. 378
+
+Although Step 6 of the branch-and-cut algorithm provides the flexibility of branching into any number $k \geq 2$ of subproblems, the most popular choice is to generate k = 2 disjoint subproblems (Exercise 9.14 helps to understand why this is a good strategy). A natural way of generating two disjoint subproblems is by using a split disjunction $\sum_{j=1}^{p} \pi_{j} x_{j} \leq \pi_{0}$ or $\sum_{j=1}^{p} \pi_{j} x_{j} \geq \pi_{0} + 1$ where $(\pi, \pi_{0}) \in \mathbb{Z}^{p+1}$ is chosen such that $x^{i}$ satisfies $\pi_{0} < \sum_{j=1}^{p} \pi_{j} x_{j}^{i} < \pi_{0} + 1$. The simplest such disjunction is obtained by choosing $\pi$ to be a unit vector. This branching strategy is called variable branching and it is by far the most widely used in integer programming solvers.
+
+% Source PDF p. 379
+
+Specifically, let $x_{j}^{i}$ be one of the fractional values for $j=1,\ldots,p$, in the optimal solution $x^{i}$ of $LP_{i}$ (we know that there is such a j, since otherwise $N_{i}$ would have been pruned in Step 4 on account of $x^{i}$ being feasible to (MILP)). From problem $LP_{i}$, we can construct two linear programs $LP_{ij}^{-}$ and $LP_{ij}^{+}$ that satisfy the requirements of Step 6 by adding the constraints $x_{j}\leq\lfloor x_{j}^{i}\rfloor$ and $x_{j}\geq\lceil x_{j}^{i}\rceil$ respectively to $LP_{i}$. An advantage of variable branching is that the number of constraints in the linear programs does not increase, since linear programming solvers treat bounds on variables implicitly.
+
+An important question is: On which variable $x_{j}$ should the algorithm branch, among the $j = 1, \ldots, p$ such that $x_{j}^{i}$ is fractional? To answer this question, it would be very helpful to know the decrease $D_{ij}^{-}$ in objective value between $LP_{i}$ and $LP_{ij}^{-}$, and $D_{ij}^{+}$ between $LP_{i}$ and $LP_{ij}^{+}$. A good branching variable $x_{j}$ at node $N_{i}$ is one for which both $D_{ij}^{-}$ and $D_{ij}^{+}$ are relatively large (thus tightening the upper bound $z_{i}$, which is useful for pruning). For example, a reasonable strategy is to choose j such that the product $D_{ij}^{-} \times D_{ij}^{+}$ is the largest.
+
+The strategy which consists of computing $D_{ij}^{-}$ and $D_{ij}^{+}$ explicitly for each j is called strong branching. It involves solving linear programs that are small variations of $LP_{i}$ by performing dual simplex pivots, for each $j = 1, \ldots, p$ such that $x_{j}^{i}$ is fractional. Experiments indicate that strong branching reduces the size of the enumeration tree by one or more orders of magnitude in most cases, relative to a simple branching rule such as branching on the most fractional variable. Thus there is a clear benefit to spending time on strong branching. But the computing time of doing it at each node $N_{i}$, for every fractional variable $x_{j}^{i}$, may be too high. This suggests the following idea, based on the notion of pseudocosts that are initialized at the root node and then updated throughout the branch-and-bound tree.
+
+Let $f_{j}^{i} = x_{j}^{i} - \lfloor x_{j}^{i}\rfloor$ be the fractional part of $x_{j}^{i}$, for $j = 1, \ldots, p$. For an index $j$ such that $f_{j}^{i} > 0$, define the down pseudocost and up pseudocost as
+
+\[
+P _ {j} ^ {-} = \frac {D _ {i j} ^ {-}}{f _ {j} ^ {i}} \quad \text {and} \quad P _ {j} ^ {+} = \frac {D _ {i j} ^ {+}}{1 - f _ {j} ^ {i}}
+\]
+
+respectively. Benichou et al. [48] observed that the pseudocosts tend to remain fairly constant throughout the branch-and-bound tree. Therefore the pseudocosts need not be computed at each node of the tree. They can be estimated instead. How are they initialized and how are they updated in the tree? A good way of initializing the pseudocosts is through strong branching at the root node or other nodes of the tree when new variables become fractional for the first time (or the first r times, where $r \geq 2$, to get more reliable initial estimates). To update the estimate $\hat{P}_{j}^{-}$ of the pseudocost $P_{j}^{-}$, the algorithm averages the observations $\frac{D_{ij}^{-}}{f_{j}^{i}}$ over all the nodes $N_{i}$ of the tree in which $x_{j}$ was branched on or in which $D_{ij}^{-}$ was computed through strong branching. Similarly for the estimate $\hat{P}_{j}^{+}$ of the up pseudocost. The decision of which variable to branch on at the current node $N_{i}$ of the tree is then made based on these estimated pseudocosts $\hat{P}_{j}^{-}$ and $\hat{P}_{j}^{+}$ as follows. For each $j = 1, \ldots, p$ such that $f_{j}^{i} > 0$, compute estimates of $D_{ij}^{-}$ and $D_{ij}^{+}$ by the formula $\hat{D}_{ij}^{-} = \hat{P}_{j}^{-} f_{j}^{i}$ and $\hat{D}_{ij}^{+} = \hat{P}_{j}^{+}(1 - f_{j}^{i})$. Branch on the variable $x_{j}$ with the largest value of the product $\hat{D}_{ij}^{-} \times \hat{D}_{ij}^{+}$.
+
+% Source PDF p. 380
+
+Variable branching is not the only branching strategy that is implemented in state-of-the-art solvers. Many integer programs contain constraints of the form
+
+\[
+\sum_ {t = 1} ^ {k} x _ {j _ {t}} = 1
+\]
+
+with $x_{jt} = 0$ or 1, for $t = 1, \ldots, k$. If one or more of these variables is fractional in the current solution $x^{i}$, variable branching would pick one such variable, say $x_{j^{*}}$, and set $x_{j^{*}} = 0$ on one branch and $x_{j^{*}} = 1$ on the other. This leads to unbalanced trees since only one variable is fixed on the first branch but all variables $x_{j_{t}}, t = 1, \ldots, k$, are fixed on the other. A strategy that better balances the tree is to partition the set $\{j_{1}, \ldots, j_{k}\}$ into $J' \cup J''$ so that both $\sum_{j_{t} \in J'} x_{j_{t}}^{i} > 0$ and $\sum_{j_{t} \in J''} x_{j_{t}}^{i} > 0$ and the cardinalities of $J'$ and $J''$ are roughly the same. One then fixes $x_{j_{i}} = 0$ for all $j_{i} \in J'$ on one branch and $x_{j_{i}} = 0$ for all $j_{i} \in J''$ on the other. This branching scheme is known to reduce the size of the enumeration tree significantly in practice. It is often called GUB branching (GUB stands for Generalized Upper Bound). SOS branching is a variation on this idea (SOS stands for Special Ordered Sets).
+\par
+

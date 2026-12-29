@@ -1,0 +1,71 @@
+\subsection*{1.5.2 The Algorithm of Cornacchia}
+
+A well known theorem of Fermat (see [H-W]) says that an odd prime p is a sum of two squares if and only if $p \equiv 1 \mod 4$, i.e. if and only if -1 is a quadratic residue mod p. Furthermore, up to sign and exchange, the representation of p as a sum of two squares is unique. Thus, it is natural to ask for an algorithm to compute x and y such that $x^{2} + y^{2} = p$ when $p \equiv 1 \mod 4$. More generally, given a positive integer d and an odd prime p, one can ask whether the equation
+
+\[
+\fitformula{x ^ {2} + d y ^ {2} = p}
+\]
+
+has a solution, and for an algorithm to find x and y when they exist. There is a pretty algorithm due to Cornacchia which solves both problems simultaneously. For the beautiful and deep theory concerning the first problem, which is closely related to complex multiplication (see Section 7.2) see [Cox].
+
+First, note that a necessary condition for the existence of a solution is that -d be a quadratic residue modulo p. Indeed, we clearly must have $y \not\equiv 0 \mod p$ hence
+
+\[
+\fitformula{\left(x y ^ {- 1}\right) ^ {2} \equiv - d \bmod p,}
+\]
+
+where $y^{-1}$ denotes the inverse of y modulo p. We therefore assume that this condition is satisfied. By using Algorithm 1.5.1 we can find an integer $x_{0}$ such that
+
+\[
+\fitformula{x _ {0} ^ {2} \equiv - d \bmod p}
+\]
+
+and we may assume that $0 < x_{0} < p$. Cornacchia's algorithm tells us that we should simply apply Euclid's Algorithm 1.3.1 to the pair $(a, b) = (p, x_{0})$ until we obtain a number b such that $b < \sqrt{p}$. Then we set $c \leftarrow (p - b^{2})/d$, and if c is the square of an integer s, the equation $x^{2} + dy^{2} = p$ has $(x, y) = (b, s)$ as (essentially unique) solution, otherwise it has no solution. This leads to the following algorithm.
+
+\par\medskip\noindent\textbf{Algorithm 1.5.2} (Cornacchia). Let p be a prime number and d be an integer such that 0 < d < p. This algorithm either outputs an integer solution $(x, y)$ to the Diophantine equation $x^{2} + dy^{2} = p$, or says that such a solution does not exist.
+
+% Source PDF p. 55
+
+\par\noindent\textbf{1. [Test if residue]} Using Algorithm 1.4.12 compute $k \leftarrow \left(\frac{-d}{p}\right)$. If k = -1, say that the equation has no solution and terminate the algorithm.
+
+\par\noindent\textbf{2. [Compute square root]} Using Shanks's Algorithm 1.5.1, compute an integer $x_0$ such that $x_0^2 \equiv -d \mod p$, and change $x_0$ into $\pm x_0 + kp$ so that $p/2 < x_0 < p$. Then set $a \leftarrow p$, $b \leftarrow x_0$ and $l \leftarrow \lfloor \sqrt{p} \rfloor$.
+
+\par\noindent\textbf{3. [Euclidean algorithm]} If b > l, set $r \leftarrow a \mod b$, $a \leftarrow b$, $b \leftarrow r$ and go to step 3.
+
+\par\noindent\textbf{4. [Test solution]} If d does not divide $p - b^{2}$ or if $c = (p - b^{2})/d$ is not the square of an integer (see Algorithm 1.7.3), say that the equation has no solution and terminate the algorithm. Otherwise, output $(x, y) = (b, \sqrt{c})$ and terminate the algorithm.
+
+Let us give a numerical example. Assume that we want to solve $x^{2} + 2y^{2} = 97$. In step 1, we first compute $\left(\frac{-2}{97}\right)$ by Algorithm 1.4.12 (or directly since here it is easy), and find that -2 is a quadratic residue mod 97. Thus the equation may have a solution (and in fact it must have one since the class number of the ring of integers of $\mathbb{Q}(\sqrt{2})$ is equal to 1, see Chapter 5). In step 2, we compute $x_{0}$ such that $x_{0}^{2} \equiv -2 \mod 97$ using Algorithm 1.5.1. Using n = 5 hence z = 28, we readily find $x_{0} = 17$. Then the Euclidean algorithm in step 3 gives $97 = 5 \cdot 17 + 12$, $17 = 1 \cdot 12 + 5$ and hence b = 5 is the first number obtained in the Euclidean stage, which is less than or equal to the square root of 97. Now $c = (97 - 5^{2})/2 = 36$ is a square, hence a solution (unique) to our equation is $(x, y) = (5, 6)$. Of course, this could have been found much more quickly by inspection, but for larger numbers we need to use the algorithm as written.
+
+The proof of this algorithm is not really difficult, but is a little painful so we refer to [Mor-Nic]. Note also that Algorithm 1.3.14 above can also be used to solve the problem, and the proof that we gave of the validity of that algorithm is similar, but simpler.
+
+When working in complex quadratic orders of discriminant D < 0 congruent to 0 or 1 modulo 4 (see Chapter 5), it is more natural to solve the equation
+
+\[
+\fitformula{x ^ {2} + | D | y ^ {2} = 4 p}
+\]
+
+where $p$ is an odd prime (we will for example need this in Chapter 9).
+
+If $4 \mid D$, we must have $2 \mid x$, hence the equation is equivalent to $x'^2 + dy^2 = p$ with $x' = x/2$ and $d = |D|/4$, which we can solve by using Algorithm 1.5.2.
+
+If $D \equiv 1 \pmod{8}$, we must have $x^2 - y^2 \equiv 4 \pmod{8}$ and this is possible only when $x$ and $y$ are even, hence our equation is equivalent to $x'^2 + dy'^2 = p$ with $x' = x / 2$, $y' = y / 2$ and $d = |D|$, which is again solved by Algorithm 1.5.2
+
+Finally, if $D \equiv 5 \pmod{8}$, the parity of x and y is not a priori determined. Therefore Algorithm 1.5.2 cannot be applied as written. There is however a modification of Algorithm 1.5.2 which enables us to treat this problem.
+
+% Source PDF p. 56
+
+For this compute $x_{0}$ such that $x_{0}^{2} \equiv D \pmod{p}$ using Algorithm 1.5.1, and if necessary change $x_{0}$ into $p - x_{0}$ so that in fact $x_{0}^{2} \equiv D \pmod{4p}$. Then apply the algorithm as written, starting with $(a, b) = (2p, x_{0})$, and stopping as soon as b < l, where $l = \left\lfloor 2\sqrt{p} \right\rfloor$. Then, as in [Mor-Nic] one can show that this gives the (essentially unique) solution to $x^{2} + |D|y^{2} = 4p$. This gives the following algorithm.
+
+\par\medskip\noindent\textbf{Algorithm 1.5.3} (Modified Cornacchia). Let p be a prime number and D be a negative integer such that $D \equiv 0$ or 1 modulo 4 and $|D| < 4p$. This algorithm either outputs an integer solution $(x, y)$ to the Diophantine equation $x^{2} + |D|y^{2} = 4p$, or says that such a solution does not exist.
+
+1. [Case $p = 2$ ] If $p = 2$ do as follows. If $D + 8$ is the square of an integer, output $(\sqrt{D + 8}, 1)$, otherwise say that the equation has no solution. Then terminate the algorithm.
+
+\par\noindent\textbf{2. [Test if residue]} Using Algorithm 1.4.12 compute $k \leftarrow \left(\frac{D}{p}\right)$. If k = -1, say that the equation has no solution and terminate the algorithm.
+
+\par\noindent\textbf{3. [Compute square root]} Using Shanks's Algorithm 1.5.1, compute an integer $x_0$ such that $x_0^2 \equiv D \mod p$ and $0 \leq x_0 < p$, and if $x_0 \not\equiv D \pmod{2}$, set $x_0 \leftarrow p - x_0$. Finally, set $a \leftarrow 2p$, $b \leftarrow x_0$ and $l \leftarrow \lfloor 2\sqrt{p} \rfloor$.
+
+\par\noindent\textbf{4. [Euclidean algorithm]} If b > l, set $r \leftarrow a \mod b$, $a \leftarrow b$, $b \leftarrow r$ and go to step 4.
+
+\par\noindent\textbf{5. [Test solution]} If $|D|$ does not divide $4p - b^{2}$ or if $c = (4p - b^{2})/|D|$ is not the square of an integer (see Algorithm 1.7.3), say that the equation has no solution and terminate the algorithm. Otherwise, output $(x, y) = (b, \sqrt{c})$ and terminate the algorithm.
+\par
+

@@ -1,0 +1,117 @@
+\subsection*{5.3.3 Computing Class Numbers Using Analytic Formulas}
+
+It would carry us too far afield to enter into the details of the analytic theory of L-functions, hence we just recall a few definitions and results.
+\par
+% Source PDF p. 252
+
+\par\medskip\noindent\textbf{Proposition 5.3.11} (Dirichlet). Let $D$ be a negative fundamental discriminant, and define
+
+\[
+\fitformula{L _ {D} (s) = \sum_ {n \geq 1} \left(\frac {D}{n}\right) n ^ {- s}.}
+\]
+
+This series converges for $\operatorname{Re}(s) > 1$, and defines an analytic function which can be analytically continued to the whole complex plane to an entire function satisfying
+
+\[
+\fitformula{\Lambda_ {D} (1 - s) = \Lambda_ {D} (s),}
+\]
+
+where we have set
+
+\[
+\fitformula{\Lambda_ {D} (s) = | D / \pi | ^ {(s + 1) / 2} \Gamma ((s + 1) / 2) L _ {D} (s).}
+\]
+
+The link with class numbers is the following result also due to Dirichlet:
+\par
+% Source PDF p. 252
+
+\par\medskip\noindent\textbf{Proposition 5.3.12.} If $D$ is a negative discriminant (not necessarily fundamental), then
+
+\[
+\fitformula{L _ {D} (1) = \frac {2 \pi h (D)}{w (D) \sqrt {| D |}}}
+\]
+
+and in particular $L_{D}(1) = \pi h(D) / \sqrt{|D|}$ if $D < -4$.
+
+% Source PDF p. 253
+
+Note that these results are special cases of Theorem 4.9.12 since it immediately follows from Proposition 5.1.4 that if $K = \mathbb{Q}(\sqrt{D})$, then
+
+\[
+\fitformula{\zeta_ {K} (s) = \zeta (s) L _ {D} (s).}
+\]
+
+The series $L_{D}(1)$ is only conditionally convergent, hence it is not very reasonable to compute $L_{D}(1)$ directly using Dirichlet's theorem. A suitable transformation of the series however gives the following:
+\par
+% Source PDF p. 253
+
+\par\medskip\noindent\textbf{Corollary 5.3.13.} If D < -4 is a fundamental discriminant, then
+
+\[
+\fitformula{h (D) = \frac {1}{D} \sum_ {1 \leq r <   | D |} r \left(\frac {D}{r}\right) = \frac {1}{2 - \left(\frac {D}{2}\right)} \sum_ {1 \leq r <   | D | / 2} \left(\frac {D}{r}\right).}
+\]
+
+This formula is aesthetically very pleasing, and it can be transformed into even simpler expressions. It is unfortunately totally useless from a computational point of view since one must compute D terms each involving the computation (admittedly rather short) of a Kronecker symbol. Hence, the execution time would be $O(|D|^{1+\epsilon})$, worse than the preceding methods.
+
+A considerable improvement can be obtained if we also use the functional equation. This leads to a formula which is less pleasing, but which is much more efficient:
+\par
+% Source PDF p. 253
+
+\par\medskip\noindent\textbf{Proposition 5.3.14.} Let D < -4 be a fundamental discriminant. Then
+
+\[
+\fitformula{h (D) = \sum_ {n \geq 1} \left(\frac {D}{n}\right) \left(\mathrm{erfc} \left(n \sqrt {\frac {\pi}{| D |}}\right) + \frac {\sqrt {| D |}}{\pi n} e ^ {- \pi n ^ {2} / | D |}\right),}
+\]
+
+where
+
+\[
+\fitformula{\operatorname{erfc} (x) = \frac {2}{\sqrt {\pi}} \int_ {x} ^ {\infty} e ^ {- t ^ {2}} d t}
+\]
+
+is the complementary error function.
+
+Note that the function $\operatorname{erfc}(x)$ can be computed efficiently using the following formulas.
+\par
+% Source PDF p. 253
+
+\par\medskip\noindent\textbf{Proposition 5.3.15.}
+
+(1) We have for all $x$
+
+\[
+\fitformula{\operatorname{erfc} (x) = 1 - \frac {2}{\sqrt {\pi}} \sum_ {k \geq 0} (- 1) ^ {k} \frac {x ^ {2 k + 1}}{k ! (2 k + 1)},}
+\]
+
+and this should be used when $x$ is small, say $x \leq 2$.
+
+% Source PDF p. 254
+
+(2) We have for all $x > 0$
+
+\[
+\fitformula{\operatorname{erfc} (x) = \frac {e ^ {- x ^ {2}}}{x \sqrt {\pi}} \left(1 - \frac {1 / 2}{2 + X - \frac {1 \cdot 3 / 2}{4 + X - \frac {2 \cdot 5 / 2}{6 + X - \ddots}}}\right),}
+\]
+
+where $X = x^{2} - 1 / 2$, and this should be used for $x$ large, say $x \geq 2$.
+
+Implementation Remark. When implementing these formulas it is easy to make a mistake in the computation of $\operatorname{erfc}(x)$, and tables of this function are not always at hand. One good check is of course that the value found for $h(D)$ must be close to an integer, and for small D equal to the values found by the slower methods. Another check is that, although we have given the most rapidly convergent series for $h(D)$ which can be obtained from the functional equation, we can get a one parameter family of formulas:
+
+\[
+\fitformula{h (D) = \sum_ {n \geq 1} \left(\frac {D}{n}\right) \left(\operatorname{erfc} \left(n \sqrt {\frac {\pi}{A | D |}}\right) + \frac {\sqrt {| D |}}{\pi n} e ^ {- \pi n ^ {2} A / | D |}\right).}
+\]
+
+The sum of the series must be independent of $A > 0$.
+
+The above results show that the series given in Proposition 5.3.14 for $h(D)$ converges exponentially, and since $h(D)$ is an integer it is clear that the computation time of $h(D)$ by this method is $O(|D|^{1/2+\epsilon})$ for any $\epsilon > 0$, however with a large O constant. In fact it is not difficult to show the following precise result:
+\par
+% Source PDF p. 254
+
+\par\medskip\noindent\textbf{Corollary 5.3.16.} With the same notations as in Proposition 5.3.14, $h(D)$ is the closest integer to the $n$-th partial sum of the series of Proposition 5.3.14 for $h(D)$, where $n = \left\lfloor \sqrt{|D| \ln |D| / (2\pi)} \right\rfloor$.
+
+Hence, we see that this method is considerably faster than the two preceding methods, at least for sufficiently large discriminants. In addition, it is possible to avoid completely the computation of the higher transcendental function erfc, and this makes the method even more attractive (See Exercise 28).
+
+It is reasonable to compute class numbers of discriminants having 12 to 15 digits by this method, but not much more. We must therefore find still better methods. In addition, we still have not given any method for computing the class group.
+\par
+

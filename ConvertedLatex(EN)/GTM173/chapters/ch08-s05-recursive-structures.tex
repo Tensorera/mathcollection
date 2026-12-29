@@ -1,0 +1,77 @@
+\section*{8.5 Recursive structures}\addcontentsline{toc}{section}{8.5 Recursive structures}
+% Source PDF p. 261
+
+In this section we introduce another tool that is commonly used in infinite graph theory: to define a class of graphs recursively, so as to be able later to prove assertions about these graphs by (transfinite) induction. Rather than attempting a systematic treatment of this technique we give two examples; more can be found in the exercises.
+
+Our first example is very simple: it describes the structure of a tree by recursively pruning away leaves and isolated ends. Let T be any tree, equipped with a root and the corresponding tree-order on its vertices. We recursively label the vertices of T by ordinals, as follows. Given an ordinal $\alpha$, assume that we have decided for every $\beta < \alpha$ which of the vertices of T to label $\beta$, and let $T_{\alpha}$ be the subgraph of T induced by the vertices that are still unlabelled. Assign label $\alpha$ to every vertex t of $T_{\alpha}$ whose up-closure $\lfloor t \rfloor_{T_{\alpha}} = \lfloor t \rfloor_{T} \cap T_{\alpha}$ in $T_{\alpha}$ is a chain. The recursion terminates at the first $\alpha$ not used to label any vertex; for this $\alpha$ we put $T_{\alpha} =: T^{*}$.
+
+For each $\alpha$, the vertices labelled $\alpha$ form an up-set in $T_{\alpha}$: if $\lfloor t\rfloor_{T_{\alpha}}$ is a chain, then so is $\lfloor t'\rfloor_{T_{\alpha}}$ for every $t' \in \lfloor t\rfloor_{T_{\alpha}}$. Every $T_{\alpha}$, therefore, is a down-set in T (induction on $\alpha$) and hence connected. Thus, $T_{\alpha}$ is a tree, and the set of vertices labelled $\alpha$ induces in $T_{\alpha}$ a disjoint union of paths.
+
+Let us call T recursively prunable if every vertex of T gets labelled in this way, i.e., if $T^{*} = \emptyset$. We may then be able to prove assertions about T, or about graphs containing T as a normal spanning tree, by dealing in turn with those chains as they get deleted. The following proposition shows that the recursively prunable trees form a natural class also in structural terms:
+\par
+% Source PDF p. 261
+
+\par\medskip\noindent\textbf{Proposition 8.5.1.} A rooted tree is recursively prunable if and only if it contains no subdivision of the infinite binary tree $T_{2}$ as a subgraph.
+
+\noindent\textit{Proof.} Let T be any rooted tree. Suppose first that T is not recursively prunable, i.e. that $T^{*} \neq \emptyset$. Since no vertex of $T^{*}$ gets labelled when the recursion terminates, every $t \in T^{*}$ has two incomparable vertices of $T^{*}$ above it. As $T^{*}$ is connected, it is now easy to find a subdivision of $T_{2}$ in $T^{*}$ inductively, along the levels of $T_{2}$.
+
+Conversely, suppose that T contains a subdivision $T'$ of $T_{2}$. We shall see in a moment that $T'$ can be chosen ‘upwards’ in T, that is, in such a way that the tree-order which T induces on its vertices agrees with its own tree-order as induced by $T_{2}$. If this is the case, then every vertex of $T'$ has two incomparable vertices of $T'$ above it (in both orders). Hence there can be no minimal ordinal $\alpha$ such that a vertex of $T'$ is labelled $\alpha$. Thus all of $T'$ remains unlabelled, and $\emptyset \neq T' \subseteq T^{*}$ as desired.
+
+It remains to show that $T'$ can indeed be chosen in this way. Let $T'$ be any subdivision of $T_2$ in $T$, and let $u$ be minimal in the tree-order of $T$ among the vertices of $T'$. Induction on the levels of the tree $\lfloor u \rfloor_{T'}$ shows that $\leqslant_{T'}$ and $\leqslant_T$ agree on $\lfloor u \rfloor_{T'}$: any upper neighbour in $T'$ of a vertex $t \in \lfloor u \rfloor_{T'}$ must lie above $t$ also in $T$, since the unique lower neighbour of $t$ in $T$ is either not in $T'$ (if $t = u$), or by induction it is the unique lower neighbour of $t$ also in $T'$. Pick any branch vertex $v$ of $T'$ in $\lfloor u \rfloor_{T'}$. Then $\lfloor v \rfloor_{T'}$ is the desired subdivision of $T_2$ in $T$.
+
+recursively prunable
+
+% Source PDF p. 262
+
+The charm of the recursive pruning discussed above lies in the fact that it removes the ‘messy bits’ of a given tree in an automated sort of way: we do not have to know where they are, but if our given tree contains a ‘clean’ ever-branching subtree, then the recursion will reveal it.
+
+And there is another way of viewing it. We might think of rooted paths (paths with a first vertex, which we take to be the root) as particularly basic objects, and call them rooted trees of rank 0. We could then define rooted trees of higher ordinal rank inductively, taking as the rooted trees of rank $\alpha$ those that do not have any rank $\beta < \alpha$ but in which it is possible to delete a path starting at the root so as to leave components that each have some rank $<\alpha$ when taken with the induced tree-order. Then the rooted trees that are assigned a rank in this way are precisely the recursively prunable ones, and those of rank $\leqslant\alpha$ are precisely those whose labels do not exceed $\alpha$ (Exercise 71).
+
+We now apply the same idea to graphs that are not trees. Let us assign rank 0 to all the finite graphs. Given an ordinal $\alpha > 0$, we assign rank $\alpha$ to every graph G that does not already have a rank $\beta < \alpha$ and which has a finite set U of vertices such that every component of G - U has some rank $< \alpha$.
+
+When disjoint graphs $G_{i}$ have ranks $\alpha_{i} < \alpha$, their union clearly has a rank of at most $\alpha$; if the union is finite, it has rank $\max_{i} \alpha_{i}$. Induction on $\alpha$ shows that subgraphs of graphs of rank $\alpha$ also have a rank of at most $\alpha$. Conversely, joining finitely many new vertices to a graph, no matter how, will not change its rank.
+
+Not every graph has a rank. Indeed, the ray cannot have a rank, since deleting finitely many of its vertices always leaves a component that is also a ray. As subgraphs of graphs with a rank also have a rank, this means that only rayless graphs can have a rank. But all these do:
+\par
+% Source PDF p. 262
+
+\par\medskip\noindent\textbf{Lemma 8.5.2. A graph has a rank if and only if it is rayless.}
+
+\noindent\textit{Proof.} Consider a graph G that has no rank. Then one of its components, $C_{0}$ say, has no rank; let $v_{0}$ be a vertex in $C_{0}$. Now $C_{0} - v_{0}$ has a component $C_{1}$ that has no rank; let $v_{1}$ be a neighbour of $v_{0}$ in $C_{1}$. Continuing inductively, we find a ray $v_{0}v_{1}\ldots$ in G. \ensuremath{\square}
+
+Because of Lemma 8.5.2, we call the ranking defined above the ranking of rayless graphs. As an application of this ranking, we now prove the unfriendly partition conjecture from Section 8.1 for rayless graphs.
+
+rank
+\par
+% Source PDF p. 263
+
+\par\medskip\noindent\textbf{Theorem 8.5.3. Every countable rayless graph $G$ has an unfriendly partition.}
+
+\noindent\textit{Proof.} To help with our formal notation, we shall think of a partition of a set V as a map $\pi: V \to \{0,1\}$. We apply induction on the rank of G. When this is zero then G is finite, and an unfriendly partition can be obtained by maximizing the number of edges across the partition. Suppose now that G has rank $\alpha > 0$, and assume the theorem as true for graphs of smaller rank.
+
+\[
+C _ {0}, C _ {1}, \dots
+\]
+
+\[
+U _ {0}, U _ {1}, U _ {2}
+\]
+
+Let U be a finite set of vertices in G such that each of the components $C_{0}, C_{1}, \ldots$ of G - U has rank $<\alpha$. Partition U into the set $U_{0}$ of vertices that have finite degree in G, the set $U_{1}$ of vertices that have infinitely many neighbours in some $C_{n}$, and the set $U_{2}$ of vertices that have infinite degree but only finitely many neighbours in each $C_{n}$.
+
+\[
+G _ {0}, G _ {1}, \dots
+\]
+
+For every $n \in N$ let $G_{n} := G[U \cup V(C_{0}) \cup \ldots \cup V(C_{n})]$. This is a graph of some rank $\alpha_{n} < \alpha$, so by induction it has an unfriendly partition $\pi_{n}$. Each of these $\pi_{n}$ induces a partition of U. Let $\pi_{U}$ be a partition of U induced by $\pi_{n}$ for infinitely many n, say for $n_{0} < n_{1} < \ldots$. Choose $n_{0}$ large enough that $G_{n_{0}}$ contains all the neighbours of vertices in $U_{0}$, and the other $n_{i}$ large enough that every vertex in $U_{2}$ has more neighbours in $G_{n_{i}} - G_{n_{i-1}}$ than in $G_{n_{i-1}}$, for all i > 0. Let $\pi$ be the partition of G defined by letting $\pi(v) := \pi_{n_{i}}(v)$ for all $v \in G_{n_{i}} - G_{n_{i-1}}$ and all i, where $G_{n_{-1}} := \emptyset$. Note that $\pi|_{U} = \pi_{n_{0}}|_{U} = \pi_{U}$.
+
+\[
+n _ {0}, n _ {1}, \ldots
+\]
+
+Let us show that $\pi$ is unfriendly. We have to check that every vertex is happy with $\pi$, i.e., that it has at least as many neighbours in the opposite class under $\pi$ as in its own. $^{8}$ To see that a vertex $v \in G - U$ is happy with $\pi$, let i be minimal such that $v \in G_{n_i}$ and recall that v was happy with $\pi_{n_i}$. As both v and its neighbours in G lie in $U \cup V(G_{n_i} - G_{n_{i-1}})$, and $\pi$ agrees with $\pi_{n_i}$ on this set, v is happy also with $\pi$. Vertices in $U_0$ are happy with $\pi$, because they were happy with $\pi_{n_0}$, and $\pi$ agrees with $\pi_{n_0}$ on $U_0$ and all its neighbours. Vertices in $U_1$ are also happy. Indeed, every $u \in U_1$ has infinitely many neighbours in some $C_n$, and hence in some $G_{n_i} - G_{n_{i-1}}$. Then u has infinitely many opposite neighbours in $G_{n_i} - G_{n_{i-1}}$ under $\pi_{n_i}$. Since $\pi_{n_i}$ agrees with $\pi$ on both U and $G_{n_i} - G_{n_{i-1}}$, our vertex u has infinitely many opposite neighbours also under $\pi$. Vertices in $U_2$, finally, are happy with every $\pi_{n_i}$. By our choice of $n_i$, at least one of their opposite neighbours under $\pi_{n_i}$ must lie in $G_{n_i} - G_{n_{i-1}}$. Since $\pi_{n_i}$ agrees with $\pi$ on both $U_2$ and $G_{n_i} - G_{n_{i-1}}$, this gives every $u \in U_2$ at least one opposite neighbour under $\pi$ in every $G_{n_i} - G_{n_{i-1}}$. Hence u has infinitely many opposite neighbours under $\pi$, which clearly makes it happy.
+
+% Page note
+\footnotetext[8]{It is only by tradition that such partitions are called ‘unfriendly’; our vertices love them.}
+\par
+

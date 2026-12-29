@@ -1,0 +1,90 @@
+\section*{15.2 The Johnson-Lindenstrauss Flattening Lemma}\addcontentsline{toc}{section}{15.2 The Johnson-Lindenstrauss Flattening Lemma}
+% Source PDF p. 367
+
+It is easy to show that there is no isometric embedding of the vertex set V of an n-dimensional regular simplex into a Euclidean space of dimension k < n. In this sense, the $(n+1)$-point set $V \subset \ell_{2}^{n}$ is truly n-dimensional. The situation changes drastically if we do not insist on exact isometry: As we will see, the set V, and any other $(n+1)$-point set in $\ell_{2}^{n}$, can be almost isometrically embedded into $\ell_{2}^{k}$ with $k = O(\log n)$ only!
+
+\noindent\textbf{15.2.1 Theorem (Johnson–Lindenstrauss flattening lemma).} Let X be an n-point set in a Euclidean space (i.e., $X \subset \ell_{2}$), and let $\varepsilon \in (0,1]$ be given. Then there exists a $(1+\varepsilon)$-embedding of X into $\ell_{2}^{k}$, where $k = O(\varepsilon^{-2} \log n)$.
+
+This result shows that any metric question about n points in $\ell_{2}^{n}$ can be considered for points in $\ell_{2}^{O(\log n)}$, if we do not mind a distortion of the distances by at most 10\%, say. For example, to represent n points of $\ell_{2}^{n}$ in a computer, we need to store $n^{2}$ numbers. To store all of their distances, we need about $n^{2}$ numbers as well. But by the flattening lemma, we can store only $O(n \log n)$ numbers and still reconstruct any of the $n^{2}$ distances with error at most 10\%.
+
+% Source PDF p. 368
+
+Various proofs of the flattening lemma, including the one below, provide efficient randomized algorithms that find the almost isometric embedding into $\ell_{2}^{k}$ quickly. Numerous algorithmic applications have recently been found: in fast clustering of high-dimensional point sets, in approximate searching for nearest neighbors, in approximate multiplication of matrices, and also in purely graph-theoretic problems, such as approximating the bandwidth of a graph or multicommodity flows.
+
+The proof of Theorem 15.2.1 is based on the following lemma, of independent interest.
+
+\noindent\textbf{15.2.2 Lemma (Concentration of the length of the projection).} For a unit vector $x \in S^{n-1}$, let
+
+\[
+f (x) = \sqrt {x _ {1} ^ {2} + x _ {2} ^ {2} + \cdots + x _ {k} ^ {2}}
+\]
+
+be the length of the projection of x on the subspace $L_{0}$ spanned by the first k coordinates. Consider $x \in S^{n-1}$ chosen at random. Then $f(x)$ is sharply concentrated around a suitable number $m = m(n, k)$:
+
+\[
+\mathrm{P} [ f (x) \geq m + t ] \leq 2 e ^ {- t ^ {2} n / 2} \text {and} \mathrm{P} [ f (x) \leq m - t ] \leq 2 e ^ {- t ^ {2} n / 2},
+\]
+
+where $\mathbf{P}$ is the uniform probability measure on $S^{n - 1}$. For $n$ larger than a suitable constant and $k \geq 10\ln n$, we have $m \geq \frac{1}{2}\sqrt{\frac{k}{n}}$.
+
+In the lemma, the k-dimensional subspace is fixed and x is random. Equivalently, if x is a fixed unit vector and L is a random k-dimensional subspace of $\ell_{2}^{n}$ (as introduced in Section 14.3), the length of the projection of x on L obeys the bounds in the lemma.
+
+\noindent\textit{Proof of Lemma 15.2.2.} The orthogonal projection $p: \ell_2^n \to \ell_2^k$ given by $(x_1, \ldots, x_n) \mapsto (x_1, \ldots, x_k)$ is 1-Lipschitz, and so $f$ is 1-Lipschitz as well. Lévy's lemma (Theorem 14.3.2) gives the tail estimates as in the lemma with $m = \text{med}(f)$. It remains to establish the lower bound for $m$. It is not impossibly difficult to do it by elementary calculation (we need to find the measure of a simple region on $S^{n-1}$). But we can also avoid the calculation by a trick combined with a general measure concentration result.
+
+For random $x \in S^{n-1}$, we have $1 = \mathbf{E}\left[\|x\|^2\right] = \sum_{i=1}^{n} \mathbf{E}\left[x_i^2\right]$. By symmetry, $E\left[x_i^2\right] = \frac{1}{n}$, and so $E\left[f^2\right] = \frac{k}{n}$. We now show that, since f is tightly concentrated, $E\left[f^2\right]$ cannot be much larger than $m^2$, and so m is not too small.
+
+For any $t \geq 0$, we can estimate
+
+\[
+\begin{array}{r l} \frac {k}{n} = & {\bf E} [ f ^ {2} ] \leq \mathrm{P} [ f \leq m + t ] \cdot (m + t) ^ {2} + \mathrm{P} [ f > m + t ] \cdot \max _ {x} (f (x) ^ {2}) \\ & \leq (m + t) ^ {2} + 2 e ^ {- t ^ {2} n / 2}. \end{array}
+\]
+
+% Source PDF p. 369
+
+Let us set $t = \sqrt{k / 5n}$. Since $k \geq 10\ln n$, we have $2e^{-t^2 n / 2} \leq \frac{2}{n}$, and from the above inequality we calculate $m \geq \sqrt{(k - 2) / n} - t \geq \frac{1}{2}\sqrt{k / n}$.
+
+Let us remark that a more careful calculation shows that $m = \sqrt{k/n} + O\left(\frac{1}{\sqrt{n}}\right)$ for all k. $\square$
+
+Proof of the flattening lemma (Theorem 15.2.1). We may assume that n is sufficiently large. Let $X \subset \ell_{2}^{n}$ be a given n-point set. We set $k = 200\varepsilon^{-2}\ln n$ (the constant can be improved). If $k \geq n$, there is nothing to prove, so we assume k < n. Let L be a random k-dimensional linear subspace of $\ell_{2}^{n}$ (obtained by a random rotation of $L_{0}$).
+
+The chosen L is a copy of $\ell_{2}^{k}$. We let $p: \ell_{2}^{n} \to L$ be the orthogonal projection onto L. Let m be the number around which $\|p(x)\|$ is concentrated, as in Lemma 15.2.2. We prove that for any two distinct points $x, y \in \ell_{2}^{n}$, the condition
+
+\[
+(1 - \frac {\varepsilon}{3}) m \| x - y \| \leq \| p (x) - p (y) \| \leq (1 + \frac {\varepsilon}{3}) m \| x - y \|\tag{15.1}
+\]
+
+is violated with probability at most $n^{-2}$. Since there are fewer than $n^2$ pairs of distinct $x, y \in X$, there exists some $L$ such that (15.1) holds for all $x, y \in X$. In such a case, the mapping $p$ is a $D$-embedding of $X$ into $\ell_2^k$ with $D \leq \frac{1 + \varepsilon / 3}{1 - \varepsilon / 3} < 1 + \varepsilon$ (for $\varepsilon \leq 1$).
+
+Let $x$ and $y$ be fixed. First we reformulate the condition (15.1). Let $u = x - y$; since $p$ is a linear mapping, we have $p(x) - p(y) = p(u)$, and (15.1) can be rewritten as $(1 - \frac{\varepsilon}{3})m \| u\| \leq \| p(u)\| \leq (1 + \frac{\varepsilon}{3})m \| u\|$. This is invariant under scaling, and so we may suppose that $\| u\| = 1$. The condition thus becomes
+
+\[
+\left| \| p (u) \| - m \right| \leq \frac {\varepsilon}{3} m.\tag{15.2}
+\]
+
+By Lemma 15.2.2 and the remark following it, the probability of violating (15.2), for $u$ fixed and $L$ random, is at most
+
+\[
+4 e ^ {- \varepsilon^ {2} m ^ {2} n / 1 8} \leq 4 e ^ {- \varepsilon^ {2} k / 7 2} <   n ^ {- 2}.
+\]
+
+This proves the Johnson–Lindenstrauss flattening lemma.
+
+\noindent\textit{Alternative proofs.} There are several variations of the proof, which are more suitable from the computational point of view (if we really want to produce the embedding into $\ell_{2}^{O(\log n)}$).
+
+In the above proof we project the set X on a random k-dimensional subspace L. Such an L can be chosen by selecting an orthonormal basis $(b_{1}, b_{2}, \ldots, b_{k})$, where $b_{1}, \ldots, b_{k}$ is a random k-tuple of unit orthogonal vectors. The coordinates of the projection of x to L are the scalar products $\langle b_{1}, x \rangle, \ldots, \langle b_{k}, x \rangle$. It turns out that the condition of orthogonality of the $b_{i}$ can be dropped. That is, we can pick unit vectors $b_{1}, \ldots, b_{k} \in S^{n-1}$ independently at random and define a mapping $p: X \to \ell_{2}^{k}$ by $x \mapsto$ $(\langle b_{1},x\rangle,\ldots,\langle b_{k},x\rangle)$. Using suitable concentration results, one can verify that p is a $(1+\varepsilon)$-embedding with probability close to 1. The procedure of picking the $b_{i}$ is computationally much simpler.
+
+% Source PDF p. 370
+
+Another way is to choose each component of each $b_{i}$ from the normal distribution $N(0,1)$, all the nk choices of the components being independent. The distribution of each $b_{i}$ in $R^{n}$ is rotationally symmetric (as was mentioned in Section 14.1). Therefore, for every fixed $u \in S^{n-1}$, the scalar product $\langle b_{i}, u \rangle$ also has the normal distribution $N(0,1)$ and $\|p(u)\|^{2}$, the squared length of the image, has the distribution of $\sum_{i=1}^{k} Z_{i}^{2}$, where the $Z_{i}$ are independent $N(0,1)$. This is the well known Chi-Square distribution with k degrees of freedom, and a strong concentration result analogous to Lemma 15.2.2 can be found in books on probability theory (or derived from general measure-concentration results for the Gaussian measure or from Chernoff-type tail estimates). A still different method, particularly easy to implement but with a more difficult proof, uses independent random vectors $b_{i} \in \{-1, 1\}^{n}$.
+
+\noindent\textbf{Bibliography and remarks.} The flattening lemma is from Johnson and Lindenstrauss [JL84]. They were interested in the following question: Given a metric space Y, an n-point subspace $X \subset Y$, and a 1-Lipschitz mapping $f: X \to \ell_{2}$, what is the smallest $C = C(n)$ such that there is always a C-Lipschitz mapping $\bar{f}: Y \to \ell_{2}$ extending f? They obtained the upper bound $C = O(\sqrt{\log n})$, together with an almost matching lower bound.
+
+The alternative proof of the flattening lemma using independent normal random variables was given by Indyk and Motwani [IM98]. A streamlined exposition of a similar proof can be found in Dasgupta and Gupta [DG99]. For more general concentration results and techniques using the Gaussian distribution see, e.g., [Pis89], [MS86].
+
+Achlioptas [Ach01] proved that the components of the $b_{i}$ can also be chosen as independent uniform $\pm1$ random variables. Here the distribution of $\langle b_{i}, u \rangle$ does depend on u but the proof shows that for every $u \in S^{n-1}$, the concentration of $\|p(u)\|^{2}$ is at least as strong as in the case of the normally distributed $b_{i}$. This is established by analyzing higher moments of the distribution.
+
+The sharpest known upper bound on the dimension needed for a $(1+\varepsilon)$-embedding of an n-point Euclidean metric is $\frac{16}{\varepsilon^{2}}(1 + o(1)) \ln n$, where $o(1)$ is with respect to $\varepsilon \to 0$ [IM98], [DG99], [Ach01]. The main term is optimal for the current proof method; see Exercises 3 and 15.3.4.
+
+The Johnson–Lindenstrauss flattening lemma has been applied in many algorithms, both in theory and practice; see the survey [Ind01] or, for example, Kleinberg [Kle97], Indyk and Motwani [IM98], Borodin, Ostrovsky, and Rabani [BOR99].
+\par
+

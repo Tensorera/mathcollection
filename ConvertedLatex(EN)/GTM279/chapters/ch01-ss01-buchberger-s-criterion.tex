@@ -1,0 +1,448 @@
+\subsection*{1.3 Buchberger's Criterion}\addcontentsline{toc}{subsection}{1.3 Buchberger's Criterion}
+% Source PDF p. 34
+
+The highlights of the theory of Gröbner bases must be Buchberger's criterion and Buchberger's algorithm. A Gröbner basis of an ideal is its system of generators. It is then natural to ask: Given a system of generators of an ideal, how can we decide whether they form its Gröbner basis or not? The answer is Buchberger's criterion, which also yields an algorithm called Buchberger's algorithm. Starting from a system of generators of an ideal, the algorithm supplies the effective procedure to compute a Gröbner basis of the ideal. The discovery of the algorithm is one of the most important achievements of Buchberger.
+
+Let, as before, $S = K[x_{1}, \ldots, x_{n}]$ denote the polynomial ring over $K$. We work with a fixed monomial order < on $S$ and, for simplicity, omit the phrase “with respect to <”, if there is no danger of confusion.
+
+The least common multiple $\operatorname{lcm}(u, v)$ of two monomials $u = x_1^{a_1}x_2^{a_2}\cdots x_n^{a_n}$ and $v = x_1^{b_1}x_2^{b_2}\cdots x_n^{b_n}$ is the monomial $x_1^{c_1}x_2^{c_2}\cdots x_n^{c_n}$ with each $c_i = \max\{a_i, b_i\}$.
+
+Let $f$ and $g$ be nonzero polynomials of $S$. Let $c_f$ be the coefficient of $\mathrm{in}_-(f)$ in $f$ and $c_g$ that of $\mathrm{in}_-(g)$ in $g$. Then the polynomial
+
+\[
+\fitmath{S (f, g) = \frac {\operatorname{lcm} (\operatorname{in}_{<  } (f) , \operatorname{in}_{<  } (g))}{c_{f} \cdot \operatorname{in}_{<  } (f)} f - \frac {\operatorname{lcm} (\operatorname{in}_{<  } (f) , \operatorname{in}_{<  } (g))}{c_{g} \cdot \operatorname{in}_{<  } (g)} g}
+\]
+
+is called the $S$-polynomial of $f$ and $g$.
+
+In other words, the S-polynomial of $f$ and $g$ can be obtained by canceling the initial monomials of $f$ and $g$. For example, if $f = x_{1}x_{4} - x_{2}x_{3}$ and $g = x_{4}x_{7} - x_{5}x_{6}$, then with respect to $<_{lex}$ one has
+
+\[
+\fitmath{S (f, g) = x_{7} f - x_{1} g = x_{1} x_{5} x_{6} - x_{2} x_{3} x_{7},}
+\]
+
+and with respect to $<_{rev}$ one has
+
+\[
+\fitmath{S (f, g) = - x_{5} x_{6} f + x_{2} x_{3} g = x_{2} x_{3} x_{4} x_{7} - x_{1} x_{4} x_{5} x_{6}.}
+\]
+
+We say that $f$ reduces to 0 with respect to $g_1, g_2, \ldots, g_s$ if there is a standard expression (1.1) of $f$ with respect to $g_1, g_2, \ldots, g_s$ with $f' = 0$.
+\par
+% Source PDF p. 34
+
+\par\medskip\noindent\textbf{Lemma 1.27} Let $f$ and $g$ be nonzero polynomials of $S$ and suppose that $\operatorname{in}_{<}(f)$ and $\operatorname{in}_{<}(g)$ are relatively prime, i.e., $\operatorname{lcm}(\operatorname{in}_{<}(f),\operatorname{in}_{<}(g)) = \operatorname{in}_{<}(f)\operatorname{in}_{<}(g)$. Then $S(f,g)$ reduces to 0 with respect to $f$, $g$.
+
+% Source PDF p. 35
+
+\par\noindent\emph{Proof} To simplify the notation, we assume that each of the coefficients of $\operatorname{in}_{<}(f)$ in $f$ and $\operatorname{in}_{<}(g)$ in $g$ is 1. Let $f = \operatorname{in}_{<}(f) + f_{1}$ and $g = \operatorname{in}_{<}(g) + g_{1}$. Since $\operatorname{in}_{<}(f)$ and $\operatorname{in}_{<}(g)$ are relatively prime, it follows that
+
+\[
+\fitmath{\begin{array}{r l} S (f, g) & = \mathrm{in}_{<  } (g) f - \mathrm{in}_{<  } (f) g \\ & = (g - g_{1}) f - (f - f_{1}) g \\ & = f_{1} g - g_{1} f. \end{array}}
+\]
+
+We claim that $\operatorname{in}_{<}(f_{1})\operatorname{in}_{<}(g)$ cannot coincide with $\operatorname{in}_{<}(g_{1})\operatorname{in}_{<}(f)$. In fact, if we have $\operatorname{in}_{<}(f_{1})\operatorname{in}_{<}(g)=\operatorname{in}_{<}(g_{1})\operatorname{in}_{<}(f)$, then, since $\operatorname{in}_{<}(f)$ and $\operatorname{in}_{<}(g)$ are relatively prime, it follows that $\operatorname{in}_{<}(f)$ divides $\operatorname{in}_{<}(f_{1})$. However, since $\operatorname{in}_{<}(f_{1})<\operatorname{in}_{<}(f)$, this is impossible. Let, say, $\operatorname{in}_{<}(f_{1}g)<\operatorname{in}_{<}(g_{1}f)$. Then $\operatorname{in}_{<}(S(f,g))=\operatorname{in}_{<}(g_{1}f)$. Hence $S(f,g)=f_{1}g-g_{1}f$ is a standard expression of $S(f,g)$ with respect to $f$, $g$ with a remainder 0. Thus $S(f,g)$ reduces to 0 with respect to $f$, $g$. \ensuremath{\square}
+
+We now come to the most important theorem in the theory of Gröbner bases.
+\par
+% Source PDF p. 35
+
+\par\medskip\noindent\textbf{Lemma 1.28} Let $w$ be a monomial and $f_{1}, f_{2}, \ldots, f_{s}$ polynomials with $\mathrm{in}_{<}(f_{i}) = w$ for all $1 \leq i \leq s$. Let $g = \sum_{i=1}^{s} b_{i} f_{i}$ with each $b_{i} \in K$ and suppose that $\mathrm{in}_{<}(g) < w$. Then there exist $c_{jk} \in K$ with
+
+\[
+\fitmath{g = \sum_{1 \leq j, k \leq s} c_{j k} S (f_{j}, f_{k}).}
+\]
+
+\par\noindent\emph{Proof} Let $c_i$ be the coefficient of $w = \operatorname{in}_< (f_i)$ in $f_i$. Then $\sum_{i=1}^{s} b_i c_i = 0$. Let $g_i = (1 / c_i)f_i$. Then
+
+\[
+\fitmath{S (f_{j}, f_{k}) = g_{j} - g_{k}, \quad 1 \leq j, k \leq s.}
+\]
+
+Hence
+
+\[
+\fitmath{\begin{array}{l} \sum_{i = 1}^{s} b_{i} f_{i} = \sum_{i = 1}^{s} b_{i} c_{i} g_{i} \\ \qquad = b_{1} c_{1} (g_{1} - g_{2}) + (b_{1} c_{1} + b_{2} c_{2}) (g_{2} - g_{3}) + (b_{1} c_{1} + b_{2} c_{2} + b_{3} c_{3}) (g_{3} - g_{4}) \\ \qquad + \dots + (b_{1} c_{1} + \dots + b_{s - 1} c_{s - 1}) (g_{s - 1} - g_{s}) + (b_{1} c_{1} + \dots + b_{s} c_{s}) g_{s}. \end{array}}
+\]
+
+Since $\sum_{i=1}^{s} b_i c_i = 0$, it follows that
+
+\[
+\fitmath{\sum_{i = 1}^{s} b_{i} f_{i} = \sum_{i = 2}^{s} (b_{1} c_{1} + \dots + b_{i - 1} c_{i - 1}) S (f_{i - 1}, f_{i}),}
+\]
+
+as desired.
+\par
+% Source PDF p. 36
+
+\par\medskip\noindent\textbf{Theorem 1.29} (Buchberger's criterion) Let $I$ be an ideal of the polynomial ring $S$ and $\mathcal{G} = \{g_1, g_2, \ldots, g_s\}$ a system of generators of $I$. Then $\mathcal{G}$ is a Gröbner basis of $I$ if and only if the following condition is satisfied:
+
+($\star$) For all $i \neq j$, $S(g_i, g_j)$ reduces to 0 with respect to $g_1, g_2, \ldots, g_s$.
+
+\par\noindent\emph{Proof} (“Only If”) Suppose that a system of generators $G = \{g_{1}, g_{2}, \ldots, g_{s}\}$ is a Gröbner basis of I. Since the S-polynomial $S(g_{i}, g_{j})$ of $g_{i}$ and $g_{j}$ belongs to the ideal $(g_{i}, g_{j})$, we have, in particular, $S(g_{i}, g_{j}) \in I$. Since $G$ is a Gröbner basis of I, Corollary 1.24 guarantees that $S(g_{i}, g_{j})$ reduces to 0 with respect to $g_{1}, g_{2}, \ldots, g_{s}$, as required.
+
+("If") Let $\mathcal{G} = \{g_1, g_2, \ldots, g_s\}$ be a system of generators of $I$ which satisfies the condition $(\star)$.
+
+(First Step) If a nonzero polynomial $f$ belongs to $I$, then we write $\mathcal{H}_f$ for the set of sequences $(h_1, h_2, \ldots, h_s)$ with each $h_i \in S$ such that
+
+\[
+\fitmath{f = \sum_{i = 1}^{s} h_{i} g_{i}.}\tag{1.2}
+\]
+
+Since $\mathcal{G} = \{g_1, g_2, \ldots, g_s\}$ is a system of generators of $I$, it follows that $\mathcal{H}_f$ is nonempty. We associate each sequence $(h_1, h_2, \ldots, h_s) \in \mathcal{H}_f$ with the monomial
+
+\[
+\fitmath{\delta_{(h_{1}, h_{2}, \dots , h_{s})} = \max \{\mathrm{in}_{<  } (h_{i} g_{i}): h_{i} g_{i} \neq 0 \}.}
+\]
+
+Then
+
+\[
+\fitmath{\operatorname{in}_{<  } (f) \leq \delta_{\left(h_{1}, h_{2}, \dots , h_{s}\right)}.}\tag{1.3}
+\]
+
+Now, among all of the monomials $\delta_{(h_1,h_2,\dots,h_s)}$ with $(h_1,h_2,\ldots,h_s)\in\mathcal{H}_f$, we are especially interested in the monomial
+
+\[
+\fitmath{\delta_{f} = \min_{(h_{1}, h_{2}, \dots , h_{s}) \in \mathscr {H}_{f}} \delta_{(h_{1}, h_{2}, \dots , h_{s})}.}
+\]
+
+Then the inequality (1.3) says that
+
+\[
+\fitmath{\mathrm{in}_{<  } (f) \leq \delta_{f}.}
+\]
+
+In the following discussion, we will assume that the monomial $\delta_{(h_1,h_2,\dots,h_s)}$ arising from the equality (1.2) coincides with $\delta_f$.
+
+(Second Step) Suppose for a while that $\mathrm{in}_{<}(f)=\delta_{f}$. Then, in the right-hand side of the equality (1.2), there is $h_{i}g_{i}\neq0$ with $\mathrm{in}_{<}(f)=\mathrm{in}_{<}(h_{i}g_{i})$. In particular $\mathrm{in}_{<}(f)$ belongs to the monomial ideal generated by $\mathrm{in}_{<}(g_{1}),\mathrm{in}_{<}(g_{2}),\ldots,\mathrm{in}_{<}(g_{s})$.
+
+% Source PDF p. 37
+
+Hence, if we can prove that $\mathrm{in}_{<}(f) = \delta_{f}$ for any nonzero polynomial $f\in I$, then
+
+\[
+\fitmath{\mathrm{in}_{<  } (I) = (\mathrm{in}_{<  } (g_{1}), \mathrm{in}_{<  } (g_{2}), \dots , \mathrm{in}_{<  } (g_{s}))}
+\]
+
+and $G$ turns out to be a Gröbner basis of $I$.
+
+(Third Step) Now, suppose that there is a nonzero polynomial $f \in I$ with $\mathrm{in}_<(f) < \delta_f$. If we can get a contradiction, then our proof finishes.
+
+We rewrite the right-hand side of the equality (1.2) as
+
+\[
+\fitmath{\begin{array}{l l} (\sharp) & f = \sum_{\mathrm{in}_{<  } (h_{i} g_{i}) = \delta_{f}} h_{i} g_{i} + \sum_{\mathrm{in}_{<  } (h_{i} g_{i}) <   \delta_{f}} h_{i} g_{i} \\ & = \sum_{\mathrm{in}_{<  } (h_{i} g_{i}) = \delta_{f}} c_{i} \cdot \mathrm{in}_{<  } (h_{i}) g_{i} \\ & \quad + \sum_{\mathrm{in}_{<  } (h_{i} g_{i}) = \delta_{f}} (h_{i} - c_{i} \cdot \mathrm{in}_{<  } (h_{i})) g_{i} + \sum_{\mathrm{in}_{<  } (h_{i} g_{i}) <   \delta_{f}} h_{i} g_{i}, \end{array}}
+\]
+
+where $c_{i} \in K$ is the coefficient of $\mathrm{in}_{<}(h_{i})$ in $h_{i}$. The first equality is clear. The second equality is the consequence of the simple rewriting
+
+\[
+\fitmath{h_{i} = c_{i} \cdot \mathrm{in}_{<  } (h_{i}) + (h_{i} - c_{i} \cdot \mathrm{in}_{<  } (h_{i})).}
+\]
+
+A crucial fact is that every monomial $u$ belonging to the support of
+
+\[
+\fitmath{\sum_{\mathrm{in}_{<  } \left(h_{i} g_{i}\right) = \delta_{f}} \left(h_{i} - c_{i} \cdot \mathrm{in}_{<  } \left(h_{i}\right)\right) g_{i} + \sum_{\mathrm{in}_{<  } \left(h_{i} g_{i}\right) <   \delta_{f}} h_{i} g_{i}}
+\]
+
+satisfies $u < \delta_f$. Hence, the hypothesis that $\mathrm{in}_{<}(f) < \delta_f$ guarantees that
+
+\[
+\fitmath{\operatorname{in}_{<  } \left(\sum_{\operatorname{in}_{<  } (h_{i} g_{i}) = \delta_{f}} c_{i} \cdot \operatorname{in}_{<  } (h_{i}) g_{i}\right) <   \delta_{f}.}
+\]
+
+However, since $\mathrm{in}_{<}(h_{i}g_{i}) = \delta_{f}$, one has
+
+\[
+\fitmath{\mathrm{in}_{<  } (\mathrm{in}_{<  } (h_{i}) g_{i}) = \delta_{f}.}
+\]
+
+It then follows from Lemma 1.28 that, by using those $S$-polynomials
+
+\[
+\fitmath{S (\mathrm{in}_{<  } (h_{j}) g_{j}, \mathrm{in}_{<  } (h_{k}) g_{k})}
+\]
+
+with $\mathrm{in}_{<}(h_{j}g_{j})=\mathrm{in}_{<}(h_{k}g_{k})=\delta_{f}$ and $c_{jk}\in K$, we can rewrite the first sum in the right-hand side of the second equality of (‡) as follows:
+
+% Source PDF p. 38
+
+\[
+\fitmath{\sum_{\operatorname{in}_{<  } (h_{i} g_{i}) = \delta_{f}} c_{i} \cdot \operatorname{in}_{<  } (h_{i}) g_{i} = \sum_{j, k} c_{j k} S (\operatorname{in}_{<  } (h_{j}) g_{j}, \operatorname{in}_{<  } (h_{k}) g_{k}).}\tag{1.4}
+\]
+
+Since $\mathrm{in}_{<}(h_jg_j) = \mathrm{in}_{<}(h_kg_k) = \delta_f$, it follows that
+
+\[
+\fitmath{S \left(\operatorname{in}_{<  } \left(h_{j}\right) g_{j}, \operatorname{in}_{<  } \left(h_{k}\right) g_{k}\right) = \left(1 / b_{j}\right) \operatorname{in}_{<  } \left(h_{j}\right) g_{j} - \left(1 / b_{k}\right) \operatorname{in}_{<  } \left(h_{k}\right) g_{k},}
+\]
+
+where $b_{j}$ is the coefficient of $\mathrm{in}_{<}(g_{j})$ in $g_{j}$. Here each monomial $u$ belonging to the support of $S(\mathrm{in}_{<}(h_{j})g_{j}, \mathrm{in}_{<}(h_{k})g_{k})$ satisfies $u < \delta_{f}$.
+
+Let
+
+\[
+\fitmath{u_{j k} = \delta_{f} / \operatorname{lcm} (\mathrm{in}_{<  } (g_{j}), \mathrm{in}_{<  } (g_{k})).}
+\]
+
+Then
+
+\[
+\fitmath{\begin{array}{l} u_{j k} S (g_{j}, g_{k}) = u_{j k} \biggl [ \frac {\operatorname{lcm} (\operatorname{in}_{<  } (g_{j}) , \operatorname{in}_{<  } (g_{k}))}{b_{j} \cdot \operatorname{in}_{<  } (g_{j})} g_{j} - \frac {\operatorname{lcm} (\operatorname{in}_{<  } (g_{j}) , \operatorname{in}_{<  } (g_{k}))}{b_{k} \cdot \operatorname{in}_{<  } (g_{k})} g_{k} \biggr ] \\ \qquad = \delta_{f} \biggl [ \frac {1}{b_{j} \cdot \operatorname{in}_{<  } (g_{j})} g_{j} - \frac {1}{b_{k} \cdot \operatorname{in}_{<  } (g_{k})} g_{k} \biggr ] \\ \qquad = \frac {\operatorname{in}_{<  } (h_{j})}{b_{j}} g_{j} - \frac {\operatorname{in}_{<  } (h_{k})}{b_{k}} g_{k} \\ \qquad = S (\operatorname{in}_{<  } (h_{j}) g_{j}, \operatorname{in}_{<  } (h_{k}) g_{k}). \end{array}}
+\]
+
+By using the equality $(1.4)$, there exists an expression of the form
+
+\[
+\fitmath{\sum_{\operatorname{in}_{<  } \left(h_{i} g_{i}\right) = \delta_{f}} c_{i} \cdot \operatorname{in}_{<  } \left(h_{i}\right) g_{i} = \sum_{j, k} c_{j k} u_{j k} S \left(g_{j}, g_{k}\right), \quad c_{j k} \in K}\tag{1.5}
+\]
+
+with
+
+\[
+\fitmath{\mathrm{in}_{<  } (u_{j k} S (g_{j}, g_{k})) <   \delta_{f}.}
+\]
+
+The condition $(\star)$ guarantees the existence of an expression of $S(g_{j}, g_{k})$ of the form
+
+\[
+\fitmath{S (g_{j}, g_{k}) = \sum_{i = 1}^{s} p_{i}^{j k} g_{i}, \quad \mathrm{in}_{<  } (p_{i}^{j k} g_{i}) \leq \mathrm{in}_{<  } (S (g_{j}, g_{k})),}\tag{1.6}
+\]
+
+where $p_i^{jk} \in S$. Combining (1.6) with (1.5) yields
+
+\[
+\fitmath{\sum_{\operatorname{in}_{<  } (h_{i} g_{i}) = \delta_{f}} c_{i} \cdot \operatorname{in}_{<  } (h_{i}) g_{i} = \sum_{j, k} c_{j k} u_{j k} (\sum_{i = 1}^{s} p_{i}^{j k} g_{i}).}\tag{1.7}
+\]
+
+% Source PDF p. 39
+
+We rewrite the right-hand side of the equality (1.7) as $\sum_{i=1}^{s} h_i' g_i$. Then
+
+\[
+\fitmath{\mathrm{in}_{<  } (h_{i}^{\prime} g_{i}) <   \delta_{f}.}
+\]
+
+Finally, by virtue of (1.7) together with the second equality of $(\sharp)$, it turns out that there exists an expression of $f$ of the form
+
+\[
+\fitmath{f = \sum_{i = 1}^{s} h_{i}^{\prime \prime} g_{i}, \quad \mathrm{in}_{<  } (h_{i}^{\prime \prime} g_{i}) <   \delta_{f}.}
+\]
+
+The existence of such an expression contradicts the definition of $\delta_f$, as desired.
+
+In applying Buchberger's criterion it is not always necessary to check whether all $S$-polynomials $S(g_i, g_j)$ with $i \neq j$ reduce to 0 with respect to $g_1, \ldots, g_s$. In fact, Lemma 1.27 says that if $\mathrm{in}_<(g_i)$ and $\mathrm{in}_<(g_j)$ are relatively prime, then $S(g_i, g_j)$ reduces to 0 with respect to $g_i, g_j$. Thus in particular $S(g_i, g_j)$ reduces to 0 with respect to $g_1, g_2, \ldots, g_s$. Hence we only check those $S$-polynomials $S(g_i, g_j)$ with $i \neq j$ such that $\mathrm{in}_<(g_i)$ and $\mathrm{in}_<(g_j)$ possess at least one common variable.
+\par
+% Source PDF p. 39
+
+\par\medskip\noindent\textbf{Corollary 1.30} If $g_1, \ldots, g_s$ are nonzero polynomials belonging to $S$ such that $\mathrm{in}_{<}(g_i)$ and $\mathrm{in}_{<}(g_j)$ are relatively prime for all $i \neq j$, then $\{g_1, \ldots, g_s\}$ is a Gröbner basis of $I = (g_1, \ldots, g_s)$.
+\par
+% Source PDF p. 39
+
+\par\medskip\noindent\textbf{Example 1.31} Let n = 7 and consider the reverse lexicographic order $<_{rev}$. Let $f = x_{1}x_{4} - x_{2}x_{3}$, $g = x_{4}x_{7} - x_{5}x_{6}$ and $I = (f, g)$. Then, since $\text{in}_{<_{\text{rev}}}(f) = x_{2}x_{3}$ and $\text{in}_{<_{\text{rev}}}(g) = x_{5}x_{6}$ are relatively prime, it follows that $\{f, g\}$ is a Gröbner basis of $I$ with respect to $<_{rev}$.
+\par
+% Source PDF p. 39
+
+\par\medskip\noindent\textbf{Example 1.32} Let $f = x_1x_4 - x_2x_3$, $g = x_4x_7 - x_5x_6$ and $I = (f, g)$. Example 1.14 shows that $\{f, g\}$ cannot be a Gröbner basis of $I$ with respect to the lexicographic order $<_{\text{lex}}$. On the other hand, if $h = S(f, g) = x_1x_5x_6 - x_2x_3x_7$, then $\{f, g, h\}$ is a Gröbner basis of $I$ with respect to $<_{\text{lex}}$. To see why this is true, we must check the criterion $(\star)$ for $S(f, g)$, $S(g, h)$, and $S(f, h)$. First, $S(f, g) = h$ reduces to 0 with respect to $h$. Since $\text{in}_{<_{\text{lex}}}(g)$ and $\text{in}_{<_{\text{lex}}}(h)$ are relatively prime, $S(g, h)$ reduces to 0 with respect to $g, h$. Moreover, since
+
+\[
+\fitmath{S (f, h) = x_{5} x_{6} f - x_{4} h = x_{2} x_{3} x_{4} x_{7} - x_{2} x_{3} x_{5} x_{6} = x_{2} x_{3} g,}
+\]
+
+it follows that $S(f, h)$ reduces to 0 with respect to $g$.
+
+One of the advantages of Buchberger's criterion is that it yields an algorithm, called Buchberger's algorithm, which supplies a procedure for computing a Gröbner basis of an ideal $I$ of $S$ from a system of generators of $I$.
+
+\par\noindent\textbullet\quad Let $I$ be an ideal of the polynomial ring $S$ and $\mathcal{G} = \{g_1, g_2, \ldots, g_s\}$ its system of generators. If each $S$-polynomial $S(g_i, g_j)$, $1 \leq i < j \leq s$, reduces to 0 with respect to $g_1, g_2, \ldots, g_s$, then Buchberger's criterion guarantees that $\mathcal{G}$ is a Gröbner basis of $I$.
+
+% Source PDF p. 40
+
+\par\noindent\textbullet\quad Otherwise there is $S(g_i, g_j)$ with nonzero remainder $g_{s+1}$. It follows from the definition of a remainder that none of $\mathrm{in}_-(g_i) \in \mathcal{G}$ divides $\mathrm{in}_-(g_{s+1})$. Hence the monomial ideal
+
+\[
+\fitmath{(\mathrm{in}_{<  } (g_{1}), \mathrm{in}_{<  } (g_{2}), \dots , \mathrm{in}_{<  } (g_{s}))}
+\]
+
+is strictly contained in the monomial ideal
+
+\[
+\fitmath{\left(\operatorname{in}_{<  } \left(g_{1}\right), \operatorname{in}_{<  } \left(g_{2}\right), \dots , \operatorname{in}_{<  } \left(g_{s}\right), \operatorname{in}_{<  } \left(g_{s + 1}\right)\right).}
+\]
+
+\par\noindent\textbullet\quad Since $S(g_i, g_j) \in I$, it follows that $g_{s+1} \in I$. Now, replace $\mathcal{G}$ with
+
+\[
+\fitmath{\mathcal {G}^{\prime} = \mathcal {G} \cup \{g_{s + 1} \},}
+\]
+
+which is a system of generators of $I$ with a redundant polynomial $g_{s+1}$. We then apply Buchberger's criterion to $\mathcal{G}'$. If each $S(g_i, g_j)$, $1 \leq i < j \leq s + 1$, reduces to 0 with respect to $g_1, g_2, \ldots, g_s, g_{s+1}$, then Buchberger's criterion guarantees that $\mathcal{G}'$ is a Gröbner basis of $I$.
+
+\par\noindent\textbullet\quad Otherwise there is $S(g_{k}, g_{\ell})$ with nonzero remainder $g_{s+2}$ and
+
+\[
+\fitmath{\left(\operatorname{in}_{<  } \left(g_{1}\right), \operatorname{in}_{<  } \left(g_{2}\right), \dots , \operatorname{in}_{<  } \left(g_{s}\right), \operatorname{in}_{<  } \left(g_{s + 1}\right)\right)}
+\]
+
+is strictly contained in
+
+\[
+\fitmath{\left(\operatorname{in}_{<  } \left(g_{1}\right), \operatorname{in}_{<  } \left(g_{2}\right), \dots , \operatorname{in}_{<  } \left(g_{s}\right), \operatorname{in}_{<  } \left(g_{s + 1}\right), \operatorname{in}_{<  } \left(g_{s + 2}\right)\right).}
+\]
+
+\par\noindent\textbullet\quad Again, the remainder $g_{s+2}$ belongs to $I$. We thus apply Buchberger's criterion to $\mathcal{G}'' = \mathcal{G}' \cup \{g_{s+2}\}$, which is a system of generators of $I$ with redundant polynomials $g_{s+1}$ and $g_{s+2}$.
+
+\par\noindent\textbullet\quad By virtue of Theorem 1.2, it follows that the above procedure will terminate after a finite number of steps, and a Gröbner basis of $I$ can be obtained.
+
+\par\noindent\textbullet\quad In fact, if the above procedure will eternally persist, then there exists a strictly increasing infinite sequence of monomial ideals
+
+\[
+\fitmath{\begin{array}{c} (\mathrm{in}_{<  } (g_{1}), \ldots , \mathrm{in}_{<  } (g_{s})) \subset (\mathrm{in}_{<  } (g_{1}), \ldots , \mathrm{in}_{<  } (g_{s}), \mathrm{in}_{<  } (g_{s + 1})) \\ \subset \dots \subset (\mathrm{in}_{<  } (g_{1}), \ldots , \mathrm{in}_{<  } (g_{s}), \mathrm{in}_{<  } (g_{s + 1}), \ldots , \mathrm{in}_{<  } (g_{s + k})) \subset \dots \end{array}}
+\]
+\par
+% Source PDF p. 40
+
+\par\medskip\noindent\textbf{Theorem 1.2} says that the set of minimal elements of the set of monomials
+
+\[
+\fitmath{\mathcal {M} = \{\mathrm{in}_{<  } (g_{1}), \dots , \mathrm{in}_{<  } (g_{s}), \mathrm{in}_{<  } (g_{s + 1}), \dots \}}
+\]
+
+is finite. If
+
+\[
+\fitmath{\operatorname{in}_{<  } \left(g_{i_{1}}\right), \operatorname{in}_{<  } \left(g_{i_{2}}\right), \dots , \operatorname{in}_{<  } \left(g_{i_{q}}\right), \quad i_{1} <   i_{2} <   \dots <   i_{q},}
+\]
+
+% Source PDF p. 41
+
+are the minimal elements of $\mathcal{M}$, then for all $j > i_q$ one has
+
+\[
+\fitmath{\begin{array}{l} (\mathrm{in}_{<  } (g_{i_{1}}), \mathrm{in}_{<  } (g_{i_{2}}), \ldots , \mathrm{in}_{<  } (g_{i_{q}})) \\ = (\mathrm{in}_{<  } (g_{1}), \mathrm{in}_{<  } (g_{2}), \ldots , \mathrm{in}_{<  } (g_{i_{q}}), \mathrm{in}_{<  } (g_{i_{q} + 1}), \ldots , \mathrm{in}_{<  } (g_{j})), \end{array}}
+\]
+
+which is a contradiction.
+
+The reader may have observed that the basic fact which guarantees that the above procedure terminates after a finite number of steps is again Theorem 1.2. The above algorithm which, starting from a system of generators of $I$, enables us to find a Gröbner basis of $I$ is said to be Buchberger's algorithm
+\par
+% Source PDF p. 41
+
+\par\medskip\noindent\textbf{Example 1.33} We follow Example 1.18. Let $n = 10$ and $I = (f_1, f_2, f_3, f_4, f_5)$ the ideal of $K[x_1, x_2, \ldots, x_{10}]$, where
+
+\[
+\fitmath{\begin{array}{c} f_{1} = x_{1} x_{8} - x_{2} x_{6}, f_{2} = x_{2} x_{9} - x_{3} x_{7}, f_{3} = x_{3} x_{1 0} - x_{4} x_{8}, \\ f_{4} = x_{4} x_{6} - x_{5} x_{9}, f_{5} = x_{5} x_{7} - x_{1} x_{1 0}. \end{array}}
+\]
+
+In Example 1.18 it is shown that there exists no monomial order $<$ such that $\mathcal{F} = \{f_1, f_2, f_3, f_4, f_5\}$ is a Gröbner basis of $I$. In what follows, by using Buchberger's algorithm, we compute a Gröbner basis of $I$ with respect to the lexicographic order as well as that with respect to the reverse lexicographic order.
+
+(Lexicographic order) The initial monomials of $f_{1}$, $f_{2}$, $f_{3}$, $f_{4}$, $f_{5}$ are
+
+\[
+\fitmath{x_{1} x_{8}, x_{2} x_{9}, x_{3} x_{1 0}, x_{4} x_{6}, x_{1} x_{1 0},}
+\]
+
+respectively. Recall that if $\operatorname{in}_{<\operatorname{lex}}(f_i)$ and $\operatorname{in}_{<\operatorname{lex}}(f_j)$ with $i \neq j$ are relatively prime, then $S(f_i, f_j)$ reduces to 0. Thus the S-polynomials which we must check are
+
+\[
+\fitmath{S (f_{1}, f_{5}) = x_{1 0} f_{1} + x_{8} f_{5} = x_{5} x_{7} x_{8} - x_{2} x_{6} x_{1 0},}
+\]
+
+\[
+\fitmath{S (f_{3}, f_{5}) = x_{1} f_{3} + x_{3} f_{5} = x_{3} x_{5} x_{7} - x_{1} x_{4} x_{8}.}
+\]
+
+One has
+
+\[
+\fitmath{\begin{array}{r l} S (f_{3}, f_{5}) & = - x_{4} f_{1} - x_{2} x_{4} x_{6} + x_{3} x_{5} x_{7} \\ & = - x_{4} f_{1} - x_{2} f_{4} - x_{2} x_{5} x_{9} + x_{3} x_{5} x_{7} \\ & = - x_{4} f_{1} - x_{2} f_{4} - x_{5} f_{2}, \end{array}}
+\]
+
+which reduces to 0. On the other hand, $S(f_{1}, f_{5})$ itself is a remainder with respect to $f_{1}, f_{2}, f_{3}, f_{4}, f_{5}$. Thus, letting
+
+\[
+\fitmath{f_{6} = x_{5} x_{7} x_{8} - x_{2} x_{6} x_{1 0},}
+\]
+
+% Source PDF p. 42
+
+we consider $\mathcal{F}' = \{f_1, f_2, f_3, f_4, f_5, f_6\}$ to be a system of generators of $I$ (with a redundant polynomial $f_6$ ) and apply Buchberger's criterion to $\mathcal{F}'$. Since $\mathrm{in}_{<\mathrm{lex}}(f_6) = x_2x_6x_{10}$, the $S$-polynomials which we must check are
+
+\[
+\fitmath{\begin{array}{r l} & S (f_{2}, f_{6}) = x_{6} x_{1 0} f_{2} + x_{9} f_{6} = x_{5} x_{7} x_{8} x_{9} - x_{3} x_{6} x_{7} x_{1 0} \\ & \qquad = x_{7} (x_{5} x_{8} x_{9} - x_{3} x_{6} x_{1 0}) = x_{7} (- x_{6} f_{3} - x_{4} x_{6} x_{8} + x_{5} x_{8} x_{9}) \\ & \qquad = - x_{7} (x_{6} f_{3} + x_{8} f_{4}), \end{array}}
+\]
+
+\[
+\fitmath{\begin{array}{r l} & S (f_{3}, f_{6}) = x_{2} x_{6} f_{3} + x_{3} f_{6} = x_{3} x_{5} x_{7} x_{8} - x_{2} x_{4} x_{6} x_{8} \\ & \qquad = x_{8} (x_{3} x_{5} x_{7} - x_{2} x_{4} x_{6}) = x_{8} (- x_{2} f_{4} - x_{2} x_{5} x_{9} + x_{3} x_{5} x_{7}) \\ & \qquad = - x_{8} (x_{5} f_{2} + x_{2} f_{4}), \end{array}}
+\]
+
+\[
+\fitmath{\begin{array}{r l} & S (f_{4}, f_{6}) = x_{2} x_{1 0} f_{4} + x_{4} f_{6} = x_{4} x_{5} x_{7} x_{8} - x_{2} x_{5} x_{9} x_{1 0} \\ & \qquad = x_{5} (x_{4} x_{7} x_{8} - x_{2} x_{9} x_{1 0}) = x_{5} (- x_{1 0} f_{2} - x_{3} x_{7} x_{1 0} + x_{4} x_{7} x_{8}) \\ & \qquad = - x_{5} (x_{1 0} f_{2} + x_{7} f_{3}), \end{array}}
+\]
+
+\[
+\fitmath{\begin{array}{c} S (f_{5}, f_{6}) = - x_{2} x_{6} f_{5} + x_{1} f_{6} = x_{1} x_{5} x_{7} x_{8} - x_{2} x_{5} x_{6} x_{7} \\ = x_{5} x_{7} f_{1}. \end{array}}
+\]
+
+Each of them reduces to 0. Thus $\mathcal{F}'$ is a Gröbner basis of $I$ with respect to the lexicographic order.
+
+(Reverse lexicographic order) The initial monomials of $f_{1}$, $f_{2}$, $f_{3}$, $f_{4}$, $f_{5}$ are
+
+\[
+\fitmath{x_{2} x_{6}, x_{3} x_{7}, x_{4} x_{8}, x_{4} x_{6}, x_{5} x_{7},}
+\]
+
+respectively. Thus the S-polynomials which we must check are
+
+\[
+\fitmath{S (f_{1}, f_{4}) = - x_{4} f_{1} - x_{2} f_{4} = x_{2} x_{5} x_{9} - x_{1} x_{4} x_{8},}
+\]
+
+\[
+\fitmath{S (f_{2}, f_{5}) = - x_{5} f_{2} - x_{3} f_{5} = x_{1} x_{3} x_{1 0} - x_{2} x_{5} x_{9},}
+\]
+
+\[
+\fitmath{S (f_{3}, f_{4}) = - x_{6} f_{3} - x_{8} f_{4} = x_{5} x_{8} x_{9} - x_{3} x_{6} x_{1 0}.}
+\]
+
+Since
+
+\[
+\fitmath{S (f_{1}, f_{4}) = x_{1} f_{3} + x_{2} x_{5} x_{9} - x_{1} x_{3} x_{1 0},}
+\]
+
+its remainder is $-S(f_{2}, f_{5})$. Thus, letting
+
+\[
+\fitmath{f_{6} = x_{2} x_{5} x_{9} - x_{1} x_{3} x_{1 0},}
+\]
+
+\[
+\fitmath{f_{7} = x_{5} x_{8} x_{9} - x_{3} x_{6} x_{1 0},}
+\]
+
+% Source PDF p. 43
+
+we consider $F'' = \{f_1, f_2, f_3, f_4, f_5, f_6, f_7\}$ to be a system of generators of $I$ and apply Buchberger's criterion to $F''$. The initial monomials of $f_6$ and $f_7$ are $x_2x_5x_9$ and $x_5x_8x_9$, respectively. Thus the S-polynomials which we must check are
+
+\[
+\fitmath{\begin{array}{r} S (f_{1}, f_{6}) = - x_{5} x_{9} f_{1} - x_{6} f_{6} = x_{1} x_{3} x_{6} x_{1 0} - x_{1} x_{5} x_{8} x_{9} \\ = x_{1} (x_{3} x_{6} x_{1 0} - x_{5} x_{8} x_{9}) = - x_{1} f_{7}, \end{array}}
+\]
+
+\[
+\fitmath{\begin{array}{r} S (f_{3}, f_{7}) = - x_{5} x_{9} f_{3} - x_{4} f_{7} = x_{3} x_{4} x_{6} x_{1 0} - x_{3} x_{5} x_{9} x_{1 0} \\ = x_{3} x_{1 0} (x_{4} x_{6} - x_{5} x_{9}) = x_{3} x_{1 0}. f_{4}, \end{array}}
+\]
+
+\[
+\fitmath{\begin{array}{r} S (f_{5}, f_{6}) = x_{2} x_{9} f_{5} - x_{7} f_{6} = x_{1} x_{3} x_{7} x_{1 0} - x_{1} x_{2} x_{9} x_{1 0} \\ = x_{1} x_{1 0} (x_{3} x_{7} - x_{2} x_{9}) = - x_{1} x_{1 0} f_{2}, \end{array}}
+\]
+
+\[
+\fitmath{\begin{array}{r l} S (f_{5}, f_{7}) & = x_{8} x_{9} f_{5} - x_{7} f_{7} = x_{3} x_{6} x_{7} x_{1 0} - x_{1} x_{8} x_{9} x_{1 0} \\ & = x_{1 0} (x_{3} x_{6} x_{7} - x_{1} x_{8} x_{9}) = x_{1 0} (- x_{6} f_{2} + x_{2} x_{6} x_{9} - x_{1} x_{8} x_{9}) \\ & = - x_{1 0} (x_{6} f_{2} + x_{9} f_{1}). \end{array}}
+\]
+
+Each of them reduces to 0. Thus $\mathcal{F}''$ is a Gröbner basis of $I$ with respect to the reverse lexicographic order.
+\par
+

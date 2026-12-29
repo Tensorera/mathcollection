@@ -1,0 +1,178 @@
+\section*{An explicit scheme: The leapfrog method}\addcontentsline{toc}{section}{An explicit scheme: The leapfrog method}
+% Source PDF p. 396
+
+If we also approximate the second derivative in the space variable using the central difference quotient at time $t^{k-1}$, on an equidistant mesh of size $h := \frac{1}{M}$, $M \in N$, then we obtain the discrete scheme
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+(\Delta t) ^ {- 2} (U _ {i} ^ {k} - 2 U _ {i} ^ {k - 1} + U _ {i} ^ {k - 2}) - c ^ {2} h ^ {- 2} (U _ {i - 1} ^ {k - 1} - 2 U _ {i} ^ {k - 1} + U _ {i + 1} ^ {k - 1}) = f _ {i} ^ {k - 1}
+$}\tag{9.76}
+\]
+
+(where $f_{i}^{k} := f(t^{k}, x_{i})$) for determining an approximation $U_{i}^{k}$ to $u_{i}^{k} := u(t^{k}, x_{i})$. We still need the initial conditions for k = 0 and k = 1. A canonical choice for the initial value is $U_{i}^{0} := u_{0}(x_{i})$. Since we are using central difference quotients of second order, we also require an approximation of second order to $u_{i}^{1}$. This can be obtained via a Taylor expansion
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\begin{array}{c} u (t ^ {1}, x _ {i}) = u (0, x _ {i}) + \Delta t   u _ {t} (0, x _ {i}) + \frac {(\Delta t) ^ {2}}{2} u _ {t t} (0, x _ {i}) + \mathcal {O} ((\Delta t) ^ {3}) \\ = u _ {0} (x _ {i}) + \Delta t   u _ {1} (x _ {i}) + \frac {(\Delta t) ^ {2}}{2} \big (c ^ {2} u _ {x x} (0, x _ {i}) + f (0, x _ {i}) \big) + \mathcal {O} ((\Delta t) ^ {3}); \end{array}
+$}
+\]
+
+then, setting
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\lambda := \frac {\Delta t}{h},
+$}
+\]
+
+we have the desired $O((\Delta t)^{2})$ -approximation given by
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+\begin{array}{l} U _ {i} ^ {1} := u _ {0} (x _ {i}) + \Delta t   u _ {1} (x _ {i}) + \frac {c ^ {2}}{2} \lambda^ {2} \{u _ {0} (x _ {i - 1}) - 2 u _ {0} (x _ {i}) + u _ {0} (x _ {i + 1}) \} \\ \qquad + \frac {(\Delta t) ^ {2}}{2} f _ {i} ^ {0}. \end{array}
+$}\tag{9.77}
+\]
+
+As for elliptic and parabolic problems, here we have defined the local discretization error by
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+\tau_ {i} ^ {k} := f (t ^ {k}, x _ {i}) - D _ {\Delta t} ^ {2} u _ {i} ^ {k} + c ^ {2} D _ {h} ^ {2} u _ {i} ^ {k}, \qquad \tau^ {k} := (\tau_ {i} ^ {k}) _ {i = 1, \dots , M - 1}.
+$}\tag{9.78}
+\]
+\par
+% Source PDF p. 397
+
+\textbf{Theorem 9.63} (Consistency) Suppose the CFL condition $\lambda \leq c^{-1}$ holds, and let $u \in C^{4,4}([0,T] \times [0,1])$ be the unique solution of (9.75) and $U$ the solution of (9.76) with (9.77) and $U_i^0 := u_0(x_i)$. Then $\| \tau^k \|_{h,\infty} \leq \frac{c^2}{12} h^2 |u|_{C^4}$.
+
+Proof By assumption,
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\begin{array}{r l} & {\tau_ {i} ^ {k} = (\ddot {u} (t ^ {k}, x _ {i}) - c ^ {2} u _ {x x} (t ^ {k}, x _ {i})) - (D _ {\Delta t} ^ {2} u _ {i} ^ {k} - c ^ {2} D _ {h} ^ {2} u _ {i} ^ {k})} \\ & {\quad = (\ddot {u} (t ^ {k}, x _ {i}) - D _ {\Delta t} ^ {2} u _ {i} ^ {k}) - c ^ {2} (u _ {x x} (t ^ {k}, x _ {i}) - D _ {h} ^ {2} u _ {i} ^ {k})} \\ & {\quad = \frac {(\Delta t) ^ {2}}{1 2} u _ {t t t t} (\sigma^ {k}, x _ {i}) - c ^ {2} \frac {h ^ {2}}{1 2} u _ {x x x x} (t ^ {k}, \xi_ {i})} \end{array}
+$}
+\]
+
+for some points $\sigma^k\in (t^{k - 1},t^{k + 1})$ and $\xi_{i}\in (x_{i - 1},x_{i + 1})$ (cf. the proof of Theorem 9.49). Since $u_{tttt} = c^2 u_{xxtt} = c^4 u_{xxxx}$, we also have that
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\begin{array}{l} | \tau_ {i} ^ {k} | \leq \frac {c ^ {2}}{1 2} | c ^ {2} (\Delta t) ^ {2} - h ^ {2} | \max _ {(t, x) \in (t ^ {k - 1}, t ^ {k + 1}) \times (x _ {i - 1}, x _ {i + 1})} | u _ {x x x x} (t, x) | \\ \leq \frac {c ^ {2}}{1 2} | 1 - c \lambda | h ^ {2} | u | _ {C ^ {4}}. \end{array}
+$}
+\]
+
+The claim now follows immediately, since $1 - c\lambda \leq 1$ if $\lambda \leq c^{-1}$.
+
+Note that $\tau_{i}^{k}=0$ in the case $\lambda=c^{-1}$, meaning that the method is exact in this case. The name “leapfrog method” is derived from the image depicted in Figure 9.19 (left). In the literature the name is also used to describe central difference methods in space and time for first order problems. In this case, the central point $(t^{k},x_{i})$ would be missing from Figure 9.19 (left).
+
+\par\noindent\begin{adjustbox}{max width=.94\linewidth,max height=.58\textheight,center}\includegraphics{images/ece9059fcdf41db56e0ba8eabe90a462243d644b4b1eb525358a3d25b6edce81.jpg}\end{adjustbox}\par\nopagebreak
+
+\par\noindent\begin{adjustbox}{max width=.94\linewidth,max height=.58\textheight,center}\includegraphics{images/7d7e3bea214813e0d89443bb6102dc5677811e266833f8d94bc884dd7945d519.jpg}\end{adjustbox}\par\nopagebreak
+
+{\small\noindent Fig. 9.19 Left: an explanation for the name “leapfrog” method. The value at $(t^{k+1}, x_{i})$ is determined from the other four. Right: difference stencil for the implicit method with $\theta = 1/2$.\par}
+
+We shall now prove that the leapfrog method converges; for this we will impose a number of assumptions on the data. To simplify the presentation we will use the same notation as in Section 9.1.1. Setting $U^{k} := (U_{i}^{k})_{i=1,\ldots,M-1}$, we denote the difference operator in the space variable by (see Definition 9.3)
+
+% Source PDF p. 398
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+c ^ {2} (L _ {h} U ^ {k}) _ {i} = - \left(\frac {c}{h}\right) ^ {2} (U _ {i - 1} ^ {k} - 2 U _ {i} ^ {k} + U _ {i + 1} ^ {k}), \qquad i = 1, \ldots , M - 1.
+$}
+\]
+
+Then (9.76) reads $(\Delta t)^{-2}(U^{k}-2U^{k-1}+U^{k-2})+c^{2}L_{h}U^{k-1}=f^{k}$, where $f^{k} := (f_{i}^{k})_{i=1,\ldots,M-1}$. Setting $U^{\Delta t} := (U^{k})_{k=0,\ldots,N}$, the leapfrog method (9.76) reads
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+(\mathcal {L} ^ {\Delta t} \mathcal {U} ^ {\Delta t}) _ {k} := U ^ {k} - (2 I - (\Delta t) ^ {2} L _ {h}) U ^ {k - 1} + U ^ {k - 2} = (\Delta t) ^ {2} f ^ {k}.
+$}\tag{9.79}
+\]
+
+Recall from Lemma 9.6 that $L_{h}$ is bounded, symmetric and positive definite with respect to the discrete inner product $(\cdot,\cdot)_{h}$ of Definition 9.5. We will perform the stability analysis with respect to the (discrete) $L_{2}$ -norm in time, i.e.,
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\| \mathcal {U} ^ {\Delta t} \| _ {L _ {2}} ^ {2} := \sum_ {k = 0} ^ {N} \| U ^ {k} \| _ {h} ^ {2}.
+$}
+\]
+\par
+% Source PDF p. 398
+
+\textbf{Theorem 9.64} (Stability) Suppose that the CFL condition $\lambda = \frac{\Delta t}{h} \leq c^{-1}$ is satisfied. Then the leapfrog method is $L_2$ -stable for the homogeneous problem ( $f \equiv 0$) in the following sense: if $\mathcal{L}^{\Delta t}\mathcal{U}^{\Delta t} = 0$, then there exists a constant $C > 0$ independent of $\Delta t$ such that $\| \mathcal{U}^{\Delta t} \|_{L_2} \leq C(\| U^0 \|_h + \| U^1 \|_h)$.
+
+Proof By Lemma 9.6, there exists an orthonormal basis $\{e^1,\dots,e^{M - 1}\}$ of eigenvectors of $L_{h}$ corresponding to the positive eigenvalues $\mu_{i} = \frac{4}{h^{2}}\sin^{2}(\frac{i\pi h}{2}), i = 1,\dots,M - 1$. We may expand each $U^{k}$ in this basis, i.e., $U^{k} = \sum_{i = 1}^{M - 1}\alpha_{i}^{k}e^{i}$, so that $\mathcal{L}^{\Delta t}\mathcal{U}^{\Delta t} = 0$ can be rewritten as
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\alpha_ {i} ^ {k} - \left(2 - c ^ {2} (\Delta t) ^ {2} \mu_ {i}\right) \alpha_ {i} ^ {k - 1} + \alpha_ {i} ^ {k - 2} = 0, k = 2, \dots , N, i = 1, \dots , M - 1.
+$}
+\]
+
+For every i, this is a second order linear difference equation complemented by the initial conditions $\alpha_{i}^{0} = \alpha_{i,0}$ and $\alpha_{i}^{1} = \alpha_{i,1}$. The usual ansatz to solve such equations is $\alpha_{i}^{k} = c_{i,1}(\zeta_{i,1})^{k} + c_{i,2}(\zeta_{2,i})^{k}$ for $\zeta_{i,1/2}$ and $c_{i,1/2}$ to be determined. This leads to the characteristic equation $\varrho_{i}(\zeta) := \zeta^{2} - \sigma_{i} \zeta + 1 = 0$, where $\sigma_{i} := 2 - c^{2}(\Delta t)^{2} \mu_{i}$, with roots $\zeta_{i,1/2} = \frac{\sigma_{i}}{2} \pm (\frac{\sigma_{i}^{2}}{4} - 1)^{1/2}$. Finally, $c_{i,1}, c_{i,2} \in R$ are determined in such a way as to satisfy the initial conditions, namely
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+c _ {i, 1} = \frac {\alpha_ {i} ^ {1} - \alpha_ {i} ^ {0} \zeta_ {i , 2}}{\zeta_ {i , 1} - \zeta_ {i , 2}}, c _ {i, 2} = \frac {\alpha_ {i} ^ {0} \zeta_ {i , 1} - \alpha_ {i} ^ {1}}{\zeta_ {i , 1} - \zeta_ {i , 2}}.
+$}
+\]
+
+Moreover, it is readily seen that $c_{i,1}^{2} + c_{i,2}^{2} \leq C_{0}\{(\alpha_{i}^{0})^{2} + (\alpha_{i}^{1})^{2}\}$ for some constant $C_{0} > 0$. This leads to
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\| \mathcal {L} ^ {\Delta t} \mathcal {U} ^ {\Delta t} \| _ {L _ {2}} ^ {2} = \sum_ {k = 0} ^ {N} \| U ^ {k} \| _ {h} ^ {2} = \sum_ {k = 0} ^ {N} \left\| \sum_ {i = 1} ^ {M - 1} \alpha_ {i} ^ {k} e ^ {i} \right\| _ {h} ^ {2} = \sum_ {k = 0} ^ {N} \sum_ {i = 1} ^ {M - 1} | \alpha_ {i} ^ {k} | ^ {2}
+$}
+\]
+
+% Source PDF p. 399
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\begin{array}{l} = \sum_ {k = 0} ^ {N} \sum_ {i = 1} ^ {M - 1} | c _ {i, 1} \zeta_ {i, 1} ^ {k} + c _ {i, 2} \zeta_ {i, 2} ^ {k} | ^ {2} \\ \leq 2 \sum_ {k = 0} ^ {N} \sum_ {i = 1} ^ {M - 1} \Big (c _ {i, 1} ^ {2} | \zeta_ {i, 1} | ^ {2 k} + c _ {i, 2} ^ {2} | \zeta_ {i, 2} ^ {k} | ^ {2 k} \Big). \end{array}
+$}
+\]
+
+This term is bounded as $N \to \infty (\Delta t \to 0)$ if and only if $|\zeta_{i,1/2}| \leq 1$, which holds if $|\sigma_i| \leq 2$, i.e., $|2 - c^2(\Delta t)^2\mu_i| \leq 2$. By Lemma 9.6 (e), we have $0 < \mu_i \leq \frac{4}{h^2}$, so that the CFL condition in fact ensures that $|\zeta_{i,1/2}| \leq 1$. This implies that there is a constant $\hat{C} > 0$ independent of $N$ such that
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\begin{array}{l} \| \mathcal {L} ^ {\Delta t} \mathcal {U} ^ {\Delta t} \| _ {L _ {2}} ^ {2} \leq 2   \hat {C} \sum_ {i = 1} ^ {M - 1} \left(c _ {i, 1} ^ {2} + c _ {i, 2} ^ {2}\right) \leq 2   \hat {C}   C _ {0} \sum_ {i = 1} ^ {M - 1} \left((\alpha_ {i} ^ {0}) ^ {2} + (\alpha_ {i} ^ {1}) ^ {2}\right) \\ = 2   \hat {C}   C _ {0} (\| U ^ {0} \| _ {h} ^ {2} + \| U ^ {1} \| _ {h} ^ {2}), \end{array}
+$}
+\]
+
+as claimed.
+
+We can now formulate the convergence theorem announced earlier. In order to do so, we introduce some further useful notation. We set $\mathcal{F}^{\Delta t} := ((\Delta t)^{2} f^{k})_{k=0,\ldots,N}$, $u^{k} := (u(t^{k}, x_{i}))_{i=1,\ldots,M-1}$, $U^{\Delta t} := (u^{k})_{k=0,\ldots,N}$, $\tau^{k} := (\tau_{i}^{k})_{i=1,\ldots,M-1}$ and $T^{\Delta t} := (\tau^{k})_{k=0,\ldots,N}$. Then $L^{\Delta t} U^{\Delta t} = F^{\Delta t}$ and $T^{\Delta t} = F^{\Delta t} - L^{\Delta t} U^{\Delta t}$.
+\par
+% Source PDF p. 399
+
+\textbf{Theorem 9.65} (Convergence) Suppose that the CFL condition $\lambda = \frac{\Delta t}{h} \leq c^{-1}$ holds, and let $u \in C^{4,4}([0,T] \times [0,1])$ be the unique solution of (9.75) and $U$ the unique solution of (9.76) with (9.77) and $U_i^0 := u_0(x_i)$. Then the leapfrog method converges; more precisely, there exists a constant $C(u,f) > 0$ such that
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\max _ {k = 0, \dots , N} \| U ^ {k} - u ^ {k} \| _ {h} \leq C (u, f) ((\Delta t) ^ {2} + h ^ {2}).
+$}
+\]
+
+Proof Given $u^{k} := (u(t^{k}, x_{i}))_{i=1,\ldots,M-1}$, we set $E^{k} := U^{k} - u^{k}$ and $E^{\Delta t} := (E^{k})_{k=0,\ldots,N}$. Then $E^{0} = 0$ and we get
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\begin{array}{r l} & E ^ {1} = U ^ {1} - u ^ {1} = u _ {0} + \Delta t u ^ {1} + \frac {c ^ {2}}{2} \lambda^ {2} L _ {h} u _ {0} + \frac {(\Delta t) ^ {2}}{2} f ^ {0} \\ & \qquad - u _ {0} - \Delta t u ^ {1} - \frac {(\Delta t) ^ {2}}{2} (c ^ {2} u _ {x x} ^ {0} + f ^ {0}) + \mathcal {O} ((\Delta t) ^ {3}) \\ & \qquad = \mathcal {O} ((\Delta t) ^ {2} + h ^ {2}) + \mathcal {O} ((\Delta t) ^ {3}). \end{array}
+$}
+\]
+
+Next, $L^{\Delta t}E^{\Delta t} = L^{\Delta t}U^{\Delta t} - L^{\Delta t}U^{\Delta t} = T^{\Delta t}$, where $\|\mathcal{T}^{\Delta t}\|_{L_2} = O((\Delta t)^2 + h^2)$ by Theorem 9.63 under the given regularity assumptions. Theorem 9.64 now yields $\|\mathcal{E}^{\Delta t}\|_{L_2} = O((\Delta t)^2 + h^2)(\|E^0\|_h + \|E^1\|_h)$, where the relevant constant only depends on u and f. \ensuremath{\square}
+\par
+% Source PDF p. 400
+
+\textbf{Theorem 9.65} shows that the convergence is in fact a corollary of stability and consistency. This principle is also considered one of the fundamental theorems in the analysis of finite differences for the numerics of (ordinary) differential equations. The theorem is valid in much greater generality than what was stated here; for example, often convergence on the one hand and stability and consistency on the other are actually equivalent; and goes by the name Lax–Richtmyer theorem.
+
+\par\noindent\begin{adjustbox}{max width=.94\linewidth,max height=.58\textheight,center}\includegraphics{images/c59472dab643608e08bcd24a35ed57dc1b466900360761eb40ee6a8b492b80e1.jpg}\end{adjustbox}\par\nopagebreak
+
+{\small\noindent Fig. 9.20 Numerical domain of dependence for the wave equation: on the left the CFL condition is satisfied and the domain of dependence is contained in the numerical domain of dependence. On the right the step size is too large: the mesh points $\circ$ are in the domain of dependence but are not used to approximate $u(t,x)$; rather, only the $\bullet$ points are.\par}
+
+In Figure 9.20 we elucidate the meaning of the CFL condition. This condition states that the domain of dependence of the wave equation (cf. Figure 3.1 on page 52) must contain all the mesh points which are required to calculate the approximation at a point $(t, x)$ (this is also called the numerical domain of dependence). On the left-hand side the CFL condition is satisfied, on the right-hand side it is not.
+\par
+

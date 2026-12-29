@@ -1,0 +1,122 @@
+\section*{2.4 QR Decomposition}\addcontentsline{toc}{section}{2.4 QR Decomposition}
+% Source PDF p. 31
+
+We conclude this chapter by describing a second elimination method for linear systems, which leads to a QR decomposition.
+\par
+% Source PDF p. 32
+
+\noindent\textbf{Definition 2.10} A factorization of a matrix $A$ into a product
+\[
+A = Q R
+\]
+of a unitary matrix $Q$ and an upper (right) triangular matrix $R$ is called a QR decomposition of $A$.
+
+We recall that a matrix Q is called unitary if
+\[
+Q Q^{*} = Q^{*} Q = I.
+\]
+The product of two unitary matrices again is unitary.
+
+The product of two unitary matrices again is unitary. In terms of the columns of the matrices $A = (a_1, \ldots, a_n)$ and $Q = (q_1, \ldots, q_n)$ and the coefficients of $R = (r_{jk})$, the QR decomposition $A = QR$ means that
+\[
+a_{k} = \sum_{i = 1}^{k} r_{i k} q_{i}, \quad k = 1, \dots , n.\tag{2.7}
+\]
+Hence, the vectors $a_1, \ldots, a_n$ of $\mathbb{C}^n$ have to be orthonormalized from the left to the right into an orthonormal basis $q_1, \ldots, q_n$. This, for example, can be achieved by the Gram-Schmidt orthonormalization procedure (see Theorem 3.18). However, since the Gram-Schmidt orthonormalization tends to be numerically unstable, we describe the QR decomposition by Householder matrices.
+\par
+% Source PDF p. 32
+
+\noindent\textbf{Definition 2.11} A matrix H of the form
+\[
+H = I - 2 v v^{*},
+\]
+where v is column vector with $v^{*}v = 1$, i.e., a unit vector, is called a Householder matrix.
+
+\noindent\textbf{Remark 2.12} Householder matrices are unitary and satisfy $H = H^{*}$.
+
+\noindent\emph{Proof.} We compute
+\[
+H^{*} = I^{*} - 2 (v v^{*})^{*} = I - 2 v v^{*} = H
+\]
+and
+\[
+H H^{*} = H^{*} H = (I - 2 v v^{*}) (I - 2 v v^{*}) = I - 4 v v^{*} + 4 v v^{*} v v^{*} = I,
+\]
+where we use that $v^{*}v = 1$.
+
+Geometrically a Householder matrix corresponds to reflection across the plane through the origin orthogonal to v. To see this we write
+\[
+x = v v^{*} x + y
+\]
+% Source PDF p. 33
+
+with the component $vv^{*}x$ of $x \in C^{n}$ in the v-direction and a component y orthogonal to v. Then we obtain
+\[
+H x = x - 2 v v^{*} x = - v v^{*} x + y;
+\]
+i.e., Hx has the opposite component $-vv^{*}x$ in the v-direction and the same component y orthogonal to v. Because of this property, Householder matrices are also called elementary reflection matrices.
+
+We now describe the elimination of the unknown $x_{1}$ by multiplying A from the left by a Householder matrix $H_{1}=I-2v_{1}v_{1}^{*}$. By $a_{1}$ we denote the first column of A and by $e_{k}$ the kth column of the identity matrix; in particular, $e_{1}=(1,0,\ldots,0)^{*}$. Then the first column $b_{1}$ of the product $H_{1}A$ is given by
+\[
+b_{1} = H_{1} A e_{1} = H_{1} a_{1} = a_{1} - 2 v_{1} v_{1}^{*} a_{1}.
+\]
+We would like to achieve that $b_{1} = \sigma e_{1}$ with $\sigma \neq 0$. Hence, except for the first row, $v_{1}$ must be a multiple of $a_{1}$. Therefore, we try
+\[
+u_{1} = a_{1} \mp \sigma e_{1}\tag{2.8}
+\]
+with
+\[
+\sigma = \left\{ \begin{array}{l l} \frac{a_{11}}{| a_{11} |} \sqrt{a_{1}^{*} a_{1}}, & a_{11} \neq 0, \\ \sqrt{a_{1}^{*} a_{1}}, & a_{11} = 0. \end{array} \right.
+\]
+Then we have
+\[
+u_{1}^{*} u_{1} = 2 (a_{1}^{*} a_{1} \mp | a_{11} | \sqrt{a_{1}^{*} a_{1}})
+\]
+and
+\[
+u_{1}^{*} a_{1} = a_{1}^{*} a_{1} \mp | a_{11} | \sqrt{a_{1}^{*} a_{1}} = \frac{1}{2} u_{1}^{*} u_{1}.
+\]
+Without loss of generality we may assume that $\sqrt{a_{1}^{*}a_{1}} - |a_{11}| > 0$, since otherwise we would have that $a_{1} = a_{11}e_{1}$, i.e., that the first column already has the required form. Therefore, if we finally choose
+\[
+v_{1} = \frac{u_{1}}{\sqrt{u_{1}^{*} u_{1}}} ,
+\]
+then $v_{1}$ is a unit vector, and as requested we have
+\[
+b_{1} = a_{1} - \frac{2}{u_{1}^{*} u_{1}} u_{1} u_{1}^{*} a_{1} = a_{1} - u_{1} = \pm \sigma e_{1}.
+\]
+The remaining columns $b_{k} = H_{1}A e_{k}$ are obtained from the columns $a_{k}$ of A by
+\[
+b_{k} = H_{1} A e_{k} = H_{1} a_{k} = a_{k} - 2 v_{1} v_{1}^{*} a_{k} = a_{k} - \frac{u_{1}^{*} a_{k}}{u_{1}^{*} a_{1}} u_{1}, \quad k = 2, \dots , n.
+\]
+% Source PDF p. 34
+
+From the two possible signs in (2.8) the positive sign yields the numerically more stable variant.
+
+The same procedure is now repeated for the remaining $(n-1)\times(n-1)$ matrix. The corresponding $(n-1)\times(n-1)$ Householder matrix has to be completed as an $n\times n$ Householder matrix. In general, if $A_{k}$ is an $n\times n$ matrix of the form
+\[
+A_{k} = \left( \begin{array}{c c} R_{k} & * \\ 0 & \tilde {A}_{n - k} \end{array} \right)
+\]
+with a $k \times k$ upper triangular matrix $R_{k}$ and an $(n - k) \times (n - k)$ matrix $\tilde{A}_{n-k}$, we apply the Householder transformation described above with the first column of $\tilde{A}_{n-k}$. With the corresponding $(n - k) \times (n - k)$ Householder matrix $\tilde{H}_{n-k}$ the $n \times n$ matrix
+\[
+H_{k} = \left( \begin{array}{c c} I_{k} & 0 \\ 0 & \tilde {H}_{n - k} \end{array} \right)
+\]
+yields an $n \times n$ -Householder matrix $H_{k}$ that leaves the first k columns in triangular form and, in addition, transforms the $(k + 1)$ st column into triangular form. In this way, after at most n - 1 steps, we arrive at
+\[
+H_{n - 1} \cdot \cdot \cdot H_{1} A = R
+\]
+with Householder matrices $H_1, \ldots, H_{n-1}$ and an upper triangular matrix $R$. From this we obtain
+\[
+A = Q R
+\]
+with the unitary matrix
+\[
+Q = \left(H_{n - 1} \dots H_{1}\right)^{*} = H_{1} \dots H_{n - 1}.
+\]
+We summarize our result in the following theorem.
+\par
+% Source PDF p. 34
+
+\noindent\textbf{Theorem 2.13} To each $n \times n$ matrix a QR decomposition can be obtained through n - 1 Householder transformations.
+
+The elimination by QR decomposition via Householder matrices can be considered as an alternative to Gaussian elimination, since it does not need pivoting. However, the operation count shows that $2n^{3}/3 + O(n^{2})$ multiplications are required (see Problem 2.18), i.e., twice the cost of Gaussian elimination, and the added expense of partial pivoting in Gaussian elimination does not close this gap. Hence, QR decomposition is rarely used for the solution of linear systems. But later in this book we will see that QR decomposition is an essential part of one of the best algorithms for numerically computing the eigenvalues of a matrix (see Section 7.4).
+\par
+

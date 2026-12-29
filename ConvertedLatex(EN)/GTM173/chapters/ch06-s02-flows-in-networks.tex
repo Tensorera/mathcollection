@@ -1,0 +1,143 @@
+\section*{6.2 Flows in networks}\addcontentsline{toc}{section}{6.2 Flows in networks}
+% Source PDF p. 170
+
+In this section we give a brief introduction to the kind of network flow theory that is now a standard proof technique in areas such as matching and connectivity. By way of example, we shall prove a classic result of this theory, the so-called max-flow min-cut theorem of Ford and Fulkerson. This theorem alone implies Menger's theorem without much difficulty (Exercise 3), which indicates some of the natural power lying in this approach.
+
+Consider the task of modelling a network with one source s and one sink t, in which the amount of flow through a given link between two nodes is subject to a certain capacity of that link. Our aim is to determine the maximum net amount of flow through the network from s to t. Somehow, this will depend both on the structure of the network and on the various capacities of its connections—how exactly, is what we wish to find out.
+
+\[
+G = (V, E)
+\]
+
+Let $G = (V, E)$ be a multigraph, $s, t \in V$ two fixed vertices, and $c: \vec{E} \to \mathbb{N}$ a map; we call $c$ a capacity function on $G$, and the quadruple $N := (G, s, t, c)$ a network. Note that $c$ is defined independently for the two orientations of an edge. A function $f: \vec{E} \to \mathbb{R}$ is a flow in $N$ if it satisfies the following three conditions (Fig. 6.2.1):
+
+\[
+s, t, c, N
+\]
+
+% Source PDF p. 171
+
+\begin{center}\includegraphics[width=.68\linewidth,height=.32\textheight,keepaspectratio]{images/1505b5acf314d7fb9a9b73dfd107e85890d067c38f5368fb48f947dfc94ca5e6.jpg}\end{center}
+
+{\small\noindent Fig. 6.2.1. A network flow in short notation: all values refer to the direction indicated (capacities are not shown)\par}
+
+(F1) $f(e, x, y) = -f(e, y, x)$ for all $(e, x, y) \in \vec{E}$ with $x \neq y$;
+
+(F2') $f(v, V) = 0$ for all $v \in V \setminus \{s, t\}$;
+
+(F3) $f(\vec{e}) \leqslant c(\vec{e})$ for all $\vec{e} \in \vec{E}$.
+
+We call $f$ integral if all its values are integers.
+
+Let $f$ be a flow in $N$. If $S \subseteq V$ is such that $s \in S$ and $t \in \overline{S}$, we call the pair $(S, \overline{S})$ a cut in $N$, and $c(S, \overline{S})$ the capacity of this cut. $^3$
+
+Since $f$ now has to satisfy only (F2') rather than (F2), we no longer have $f(X, \overline{X}) = 0$ for all $X \subseteq V$ (as in Proposition 6.1.1). However, the value is the same for all cuts:
+\par
+% Source PDF p. 171
+
+\par\medskip\noindent\textbf{Proposition 6.2.1.} Every cut $(S, \overline{S})$ in $N$ satisfies $f(S, \overline{S}) = f(s, V)$. Proof. As in the proof of Proposition 6.1.1, we have
+
+\[
+\begin{array}{r c l} f (S, \overline {{S}}) & = & f (S, V) - f (S, S) \\ & \stackrel {{=}} {{(F 1)}} & f (s, V) + \sum_ {v \in S \setminus \{s \}} f (v, V) - 0 \\ & \stackrel {{=}} {{(F 2 ^ {\prime})}} & f (s, V). \end{array}
+\]
+
+The common value of $f(S, \overline{S})$ in Proposition 6.2.1 will be called the total value of f and denoted by $|f|$;$^{4}$ the flow shown in Figure 6.2.1 has total value 3.
+
+By (F3), we have
+
+\[
+| f | = f (S, \overline {{{{S}}}}) \leqslant c (S, \overline {{{{S}}}})
+\]
+
+for every cut $(S, \overline{S})$ in N. Hence the total value of a flow in N is never larger than the smallest capacity of a cut. The following max-flow min-cut theorem states that this upper bound is always attained by some flow:
+
+integral $f$ cut in $N$ capacity
+
+total value |f|
+
+% Page note
+$c(S,\overline{S})$
+
+% Page note
+|f|
+
+% Page note
+|f|
+
+% Page note
+\footnotetext[3]{The number $c(S, \overline{S})$ is defined in (1) of Section 6.1.}
+
+% Page note
+\footnotetext[4]{Thus, formally, $|f|$ may be negative. In practice, however, we can change the sign of $|f|$ simply by swapping the roles of s and t.}
+\par
+% Source PDF p. 172
+
+\par\medskip\noindent\textbf{Theorem 6.2.2. (Ford \& Fulkerson 1956)}
+
+In every network, the maximum total value of a flow equals the minimum capacity of a cut.
+
+\noindent\textit{Proof.} Let $N = (G, s, t, c)$ be a network, and $G =: (V, E)$. We shall define a sequence $f_{0}, f_{1}, f_{2}, \ldots$ of integral flows in N of strictly increasing total value, i.e. with
+
+\[
+\left| f _ {0} \right| <   \left| f _ {1} \right| <   \left| f _ {2} \right| <   \dots
+\]
+
+Clearly, the total value of an integral flow is again an integer, so in fact $|f_{n+1}| \geqslant |f_n| + 1$ for all n. Since all these numbers are bounded above by the capacity of any cut in N, our sequence will terminate with some flow $f_n$. Corresponding to this flow, we shall find a cut of capacity $c_n = |f_n|$. Since no flow can have a total value greater than $c_n$, and no cut can have a capacity less than $|f_n|$, this number is simultaneously the maximum and the minimum referred to in the theorem.
+
+For $f_{0}$, we set $f_{0}(\vec{e}) := 0$ for all $\vec{e} \in \vec{E}$. Having defined an integral flow $f_{n}$ in N for some $n \in N$, we denote by $S_{n}$ the set of all vertices v such that G contains an s-v walk $x_{0}e_{0} \ldots e_{\ell-1}x_{\ell}$ with
+
+\[
+f _ {n} (\vec {e _ {i}}) <   c (\vec {e _ {i}})
+\]
+
+for all $i < \ell$; here, $\vec{e_{i}} := (e_{i}, x_{i}, x_{i+1})$ (and, of course, $x_{0} = s$ and $x_{\ell} = v$). If $t \in S_{n}$, let $W = x_{0}e_{0} \ldots e_{\ell-1}x_{\ell}$ be the corresponding s-t walk; without loss of generality we may assume that W does not repeat any vertices. Let
+
+\[
+\epsilon := \min \left\{c (\vec {e _ {i}}) - f _ {n} (\vec {e _ {i}}) \mid i <   \ell \right\}.
+\]
+
+Then $\epsilon > 0$, and since $f_{n}$ (like $c$) is integral by assumption, $\epsilon$ is an integer. Let
+
+\[
+f _ {n + 1} \colon \vec {e} \mapsto \left\{ \begin{array}{l l} f _ {n} (\vec {e}) + \epsilon & \text { for } \vec {e} = \vec {e} _ {i}, i = 0, \ldots , \ell - 1; \\ f _ {n} (\vec {e}) - \epsilon & \text { for } \vec {e} = \vec {e} _ {i}, i = 0, \ldots , \ell - 1; \\ f _ {n} (\vec {e}) & \text { for } e \notin W. \end{array} \right.
+\]
+
+Intuitively, $f_{n + 1}$ is obtained from $f_{n}$ by sending additional flow of value $\epsilon$ along $W$ from $s$ to $t$ (Fig. 6.2.2).
+
+\begin{center}\includegraphics[width=.68\linewidth,height=.32\textheight,keepaspectratio]{images/b6ab34d61ffcb97786c4b0e031263f240c5cb7c80aa344ed5b2b909bdee39a53.jpg}\end{center}
+
+{\small\noindent Fig. 6.2.2. An ‘augmenting path’ W with increment $\epsilon = 2$, for constant flow $f_{n} = 0$ and capacities c = 3\par}
+
+max-flow
+min-cut
+theorem
+
+$S_{n}$
+
+W
+
+% Source PDF p. 173
+
+Clearly, $f_{n+1}$ is again an integral flow in N. Let us compute its total value $|f_{n+1}| = f_{n+1}(s, V)$. Since W contains the vertex s only once, $\vec{e}_{0}$ is the only triple $(e, x, y)$ with x = s and $y \in V$ whose f-value was changed. This value, and hence that of $f_{n+1}(s, V)$ was raised. Therefore $|f_{n+1}| > |f_{n}|$ as desired.
+
+If $t \notin S_n$, then $(S_n, \overline{S_n})$ is a cut in $N$. By (F3) for $f_n$, and the definition of $S_n$, we have
+
+\[
+f _ {n} (\vec {e}) = c (\vec {e})
+\]
+
+for all $\vec{e} \in \vec{E}(S_n, \overline{S_n})$, so
+
+\[
+| f _ {n} | = f _ {n} (S _ {n}, \overline {{S _ {n}}}) = c (S _ {n}, \overline {{S _ {n}}})
+\]
+
+as desired.
+
+Since the flow constructed in the proof of Theorem 6.2.2 is integral, we have also proved the following:
+\par
+% Source PDF p. 173
+
+\par\medskip\noindent\textbf{Corollary 6.2.3.} In every network (with integral capacity function) there exists an integral flow of maximum total value. $\square$
+\par
+

@@ -1,0 +1,72 @@
+\section*{4.7 Submodular Polyhedra}\addcontentsline{toc}{section}{4.7 Submodular Polyhedra}
+% Source PDF p. 170
+
+In this section, we introduce an integral polyhedron defined by a TDI system of inequalities. Given a finite set $N := \{1, \ldots, n\}$, a set function $f : 2^{N} \to R$ is submodular if
+
+\[
+f (S) + f (T) \geq f (S \cap T) + f (S \cup T) \quad \text { for   all } S, T \subseteq N.\tag{4.22}
+\]
+\par
+% Source PDF p. 170
+
+\textbf{Example 4.28.} Given a graph $G = (V, E)$, the cut function of $G$ is the function $f: 2^V \to \mathbb{R}$ defined by $f(S) = |\delta(S)|$ for all $S \subseteq V$. An easy counting argument shows that, for any $S$, $T \subseteq V$ the following holds:
+
+\[
+| \delta (S) | + | \delta (T) | = | \delta (S \cap T) | + | \delta (S \cup T) | + 2 | (T \setminus S: S \setminus T) |
+\]
+
+where $(T \setminus S : S \setminus T)$ is the set of edges with one endnode in $S \setminus T$ and the other in $T \setminus S$. Therefore the cut function is submodular. $\blacksquare$
+
+Given a set $N := \{1, \ldots, n\}$ and a submodular function $f : 2^{N} \to R$, the submodular polyhedron is the set
+
+\[
+P := \{x \in \mathbb {R} ^ {n}: \sum_ {j \in S} x _ {j} \leq f (S) \text {   for   all   } S \subseteq N \}.\tag{4.23}
+\]
+\par
+% Source PDF p. 170
+
+\textbf{Theorem 4.29.} Let $N := \{1, \ldots, n\}$ and let $f: 2^{N} \to \mathbb{Z}$ be an integer-valued submodular function such that $f(\emptyset) = 0$. Then the submodular polyhedron (4.23) is integral. Furthermore, the system $\sum_{j \in S} x_j \leq f(S), S \subseteq N$, is TDI.
+
+\emph{Proof.} We show that both the linear program
+
+\[
+\max \{c x: \sum_ {j \in S} x _ {j} \leq f (S), S \subseteq N \}\tag{4.24}
+\]
+
+and its dual have optimal solutions that are integral for each $c \in Z^{n}$ for which the maximum in (4.24) is finite. Observe that the maximum is finite if and only if c is a nonnegative vector.
+
+% Source PDF p. 171
+
+We may assume $c_{1} \geq c_{2} \geq \ldots \geq c_{n} \geq 0$. Let $S_{0} := \emptyset$ and $S_{j} := \{1, \ldots, j\}$ for $j \in N$. For $j \in N$, let $\bar{x}_{j} := f(S_{j}) - f(S_{j-1})$. Since f is integer valued, $\bar{x}$ is an integral vector. We claim that $\bar{x}$ is an optimal solution.
+
+We first show that $\bar{x} \in P$. We need to show that, for every $T \subseteq N$, $\bar{x}(T) \leq f(T)$ (Here we use the notation $x(T) := \sum_{j \in T} x_j$ ). The proof is by induction on $|T|$, the case $T = \emptyset$ being trivial. Let $k := \max\{j \in T\}$. Note that $T \subseteq S_k$. By induction, $\bar{x}(T \setminus \{k\}) \leq f(T \setminus \{k\})$. Therefore
+
+\[
+\bar {x} (T) = \bar {x} (T \backslash \{k \}) + \bar {x} _ {k} \leq f (T \backslash \{k \}) + \bar {x} _ {k} = f (T \backslash \{k \}) + f (S _ {k}) - f (S _ {k - 1}) \leq f (T)
+\]
+
+where the last inequality follows from the submodularity of $f$, since $T \cap S_{k-1} = T \setminus \{k\}$ and $T \cup S_{k-1} = S_k$.
+
+To show that $\bar{x}$ is optimal, we give an integral feasible solution for the dual of (4.24) whose objective value equals $c\bar{x}$. The dual is the following.
+
+\[
+\begin{array}{r l} \min & \sum_ {S \subseteq N} f (S) y _ {S} \\ & \sum_ {S \ni j} y _ {S} = c _ {j} \quad j \in N \\ & y _ {S} \geq 0 \quad S \subseteq N. \end{array}
+\]
+
+We define a dual solution $\bar{y}$ as follows.
+
+\[
+\bar {y} _ {S} := \left\{ \begin{array}{l l} c _ {j} - c _ {j + 1} & \text { for } S = S _ {j}, j = 1, \ldots , n - 1 \\ c _ {n} & \text { for } S = N \\ 0 & \text { otherwise. } \end{array} \right.
+\]
+
+Since $c \in Z^{n}$, $\bar{y}$ is integral. It is immediate to verify that $\bar{y}$ is dual feasible. Furthermore
+
+\[
+\sum_ {S \subseteq N} f (S) \bar {y} _ {S} = \sum_ {j = 1} ^ {n - 1} f (S _ {j}) (c _ {j} - c _ {j + 1}) + f (N) c _ {n} = \sum_ {j = 1} ^ {n} (f (S _ {j}) - f (S _ {j - 1})) c _ {j} = \sum_ {j = 1} ^ {n} c _ {j} \bar {x} _ {j},
+\]
+
+where the second equation follows from $f(\emptyset)=0$. Therefore $\bar{x}$ is optimal for the primal and $\bar{y}$ is optimal for the dual. $\square$
+
+The proof of the above theorem gives an algorithm to compute the optimum of (4.24). Namely, order the variables so that $c_{1} \geq c_{2} \geq \ldots \geq c_{n} \geq 0$, and let $S_{0} := \emptyset$ and $S_{j} := \{1, \ldots, j\}$ for $j \in N$. An optimal solution $\bar{x}$ is defined by $\bar{x}_{j} := f(S_{j}) - f(S_{j-1})$ for $j \in N$. This algorithm is known as the greedy algorithm.
+\par
+

@@ -1,0 +1,52 @@
+\subsubsection*{4.3.1 The Basic Ray Class Group Algorithm}
+
+Let $\mathfrak{m}$ be a modulus. Recall the exact sequence coming from Proposition 3.2.3:
+\[
+\fitvolume{$\displaystyle U (K) \xrightarrow {\rho} (\mathbb {Z} _ {K} / \mathfrak {m}) ^ {*} \xrightarrow {\psi} C l _ {\mathfrak {m}} (K) \xrightarrow {\phi} C l (K) \longrightarrow 1.$}
+\]
+To apply the techniques that we have developed, we need to verify a number of things. First, the groups $Cl(K)$ and $U(K)$ must be known in the sense of Definition 4.1.4. This can be done using either the techniques of [Poh-Zas] or those of [Coh0]. Note that [Coh0] assumes the GRH, but in fact in practical situations it is rather easy to remove the GRH condition by certifying the result unconditionally. We refer to [Zan] and [Dia-Oli] for details. Note also that we need a discrete logarithm algorithm in $Cl(K)$ (in $U(K)$ the problem is ordinary linear algebra; see Algorithm 5.3.10). The solution to this is also given in [Coh0], where, in fact, even more information is obtained as part of the principal ideal algorithm: if an ideal is principal, the algorithm also gives a generator. More precisely, if the $g_i$ are ideals such that the $\overline{g_i}$ are the given generators of $Cl(K)$, then if $g$ is an ideal of $K$, we can find $(v_i)$ such that $\overline{g} = \prod_i \overline{g_i^{v_i}}$, but the same algorithm gives also $\alpha \in K$ such that $g = \alpha \prod_i g_i^{v_i}$. We will also do this in the context of ray class groups.
+
+The group $(\mathbb{Z}_K / \mathfrak{m})^*$ has been dealt with extensively in Section 4.2.
+
+Finally, we must show that the maps are effective, in the sense of Definition 4.1.5. This is not completely trivial. First, consider the map $\psi$ from $(\mathbb{Z}_K / \mathfrak{m})^*$ to $Cl_{\mathfrak{m}}(K)$. Since $Cl_{\mathfrak{m}}(K)$ is not yet known, to say that $\psi$ is effective means that if $\overline{g} \in Cl_{\mathfrak{m}}(K)$ is of the form $\psi(\overline{\alpha})$, we can find $\alpha \in \mathbb{Z}_K$. But then $g$ is an ideal of $K$ coprime to $\mathfrak{m}$ that is a principal ideal in the ordinary sense, hence by using the principal ideal algorithm mentioned above, we can algorithmically find $\alpha$ such that $g = \alpha \mathbb{Z}_K$. Since $g$ is coprime to $\mathfrak{m}$, $\alpha$ will also be coprime to $\mathfrak{m}$. Using Algorithm 4.2.22, we can find $\beta$ and $\gamma$ such that $\underline{\alpha} = \underline{\beta}/\underline{\gamma}$, and $\beta$ and $\gamma$ are integral and coprime to $\mathfrak{m}$, hence we can take $\overline{\alpha} = \overline{\beta}/\overline{\gamma}$ in $(\mathbb{Z}_K / \mathfrak{m})^*$.
+
+Consider now the map $\phi$ from $Cl_{\mathfrak{m}}(K)$ to $Cl(K)$. Since $Cl_{\mathfrak{m}}(K)$ is not yet known, to say that $\phi$ is effective means that if $\overline{g} \in Cl_{\mathfrak{m}}(K)$, we can compute $\phi(\overline{g}) \in Cl(K)$, which is of course trivial, but it also means that if $\overline{g} \in Cl(K) = \operatorname{Im}(\phi)$, we can find an ideal $g'$ coprime to $\mathfrak{m}$ such that $\phi(\overline{g'}) = \overline{g}$. This follows from Algorithm 1.3.14.
+
+We can now put everything together. We consider the above ray class group exact sequence as a right four-term exact sequence and apply the results of Section 4.1.5, giving the following algorithm for computing the ray class group $Cl_{\mathfrak{m}}(K)$.
+
+\noindent\textbf{Algorithm 4.3.1} (Computing Ray Class Groups). Let $m = m_{0}m_{\infty}$ be a modulus. This algorithm computes ideals $h_{i}$ coprime to m such that the SNF of
+
+% Source PDF p. 225
+
+$Cl_{\mathfrak{m}}(K)$ is $(B, D_B)$, where $B = (\overline{h_i})_i$ and $\overline{h_i}$ denotes the ideal class of $h_i$ in $Cl_{\mathfrak{m}}(K)$. It also outputs some extra information necessary for computing discrete logarithms. We assume that we have already computed $U(K) = (E, D_E)$ with $E = (\varepsilon_i)_{0 \leq i \leq r}$, $Cl(K) = (C, D_C)$ with $C = (\gamma_i) = (\overline{g_i})$ (using [Poh-Zas] or [Coh0]), and $(\mathbb{Z}_K / \mathfrak{m})^* = (Z, D_Z)$ with $Z = (\zeta_i)$ (using Algorithm 4.2.21). We denote by $\psi$ the map from $(\mathbb{Z}_K / \mathfrak{m})^*$ to $Cl_{\mathfrak{m}}(K)$.
+
+1. [Find new $g_i$ ] Using Algorithm 1.3.14, for each $i$ compute $\alpha_i' \in K^*$ such that $\underline{g}_i' = \alpha_i' g_i$ is an integral ideal coprime to $m$. Let $G'$ be the row vector of the $g_i'$, and let $A'$ be the row vector of the $\alpha_i'$. For future use, output the elements $\alpha_i'$.
+
+2. [Find principal ideals] For each ideal $g_i$, compute $g_i^{c_i}$ (where $D_C = \text{diag}((c_i)_i)$ ), and using the principal ideal algorithm (see [Coh0, Algorithm 6.5.10]), find $\alpha_i \in \mathbb{Z}_K$ such that $g_i^{c_i} = \alpha_i\mathbb{Z}_K$.
+
+3. [Compute $P$ ] (Here the $\alpha_{i}^{\prime c_{i}}\alpha_{i}$ are elements of $\mathbb{Z}_{K}$ coprime to m.) Using Algorithm 4.2.24, compute the matrix $P$ whose columns are the discrete logarithms of the $\alpha_{i}^{\prime c_{i}}\alpha_{i}$ with respect to the $\zeta_{i}$.
+
+4. [Compute $Q$ ] Again using Algorithm 4.2.24, compute the matrix $Q$ whose columns are the discrete logarithms of the $\varepsilon_j$ with respect to the $\zeta_i$ for $0 \leq j \leq r$.
+
+5. [Terminate] Let $B' \leftarrow (\psi(Z)|G')$ and $M \leftarrow \begin{pmatrix} Q & D_Z & -P \\ 0 & 0 & D_C \end{pmatrix}$. Apply Algorithm 4.1.3 to the system of generators and relations $(B', M)$, and let $(B, D_B)$ be the Smith normal form of $Cl_m(K)$ thus obtained. If $B = (\beta_i)$, for each $i$ let $h_i$ be an ideal (coprime to $m$ ) belonging to the class $\beta_i$. Output the $h_i$, $D_B$, the auxiliary matrix $U_a$ output by Algorithm 4.1.3, and terminate the algorithm.
+
+To end this section, we give a corresponding discrete logarithm algorithm in $Cl_{\mathfrak{m}}(K)$. As in the case of $Cl(K)$ itself, we will actually solve a stronger problem and write a principal ideal algorithm in ray class groups.
+
+\noindent\textbf{Algorithm 4.3.2} (Principal Ideal Algorithm in Ray Class Groups). Let m be a modulus and let $(\mathbb{Z}_{K}/\mathfrak{m})^{*} = (Z, D_{Z})$ and $Cl_{\mathfrak{m}}(K) = (B, D_{B})$ be as computed by Algorithms 4.2.21 and 4.3.1, respectively. Write $B = (\overline{h_{i}})_{i}$, and let H denote the row vector of ideals $h_{i}$. Given a fractional ideal a coprime to m, this algorithm computes a column vector V and an element $\beta \in K$ such that $a = \beta HV$ and $\beta \equiv 1 \pmod{*m}$.
+
+1. [Work in $Cl(K)$ ] Applying the principal ideal algorithm in $Cl(K)$, find a column vector $W$ and $\gamma \in K$ such that $\mathfrak{a} = \gamma GW$ (where $G$ is the row vector of the ideals $g_i$ whose classes are the given generators of $Cl(K)$ ).
+
+2. [Work in $(\mathbb{Z}_{K}/\mathfrak{m})^{*}$ ] Set $\alpha \leftarrow \gamma/A'W$, where the $A' = (\alpha_{i}')$ is the row vector of elements computed in step 1 of Algorithm 4.3.1 ( $\alpha$ will be coprime to m). Using Algorithm 4.2.24, compute Y such that $\alpha \equiv ZY \pmod{*m}$, and let $\alpha' \leftarrow ZY$ as an element of $Z_{K}$.
+
+% Source PDF p. 226
+
+3. [Terminate] Let $U_{a}$ be the matrix output by Algorithm 4.3.1. Output $V \leftarrow U_{a}\left(\frac{Y}{W}\right)$ and $\beta \leftarrow \alpha / \alpha'$, and terminate the algorithm.
+
+Remark. It is essential that the generators $Z$ of $(\mathbb{Z}_K / \mathfrak{m})^*$ used in this algorithm be the same as those used in Algorithm 4.3.1.
+
+This finishes the description of the algorithmic computation of the ray class groups $Cl_{\mathfrak{m}}(K)$. It should be emphasized that although many algorithms and subalgorithms are involved, the basic computations are rather simple and the main bottlenecks will be in two places. The first will be in the computation of discrete logarithms in $(\mathbb{Z}_{K}/\mathfrak{p})^{*}$. For this, considering the vast amount of effort spent on the problem, we have nothing more to say.
+
+The second bottleneck will be the size of the generators. Indeed, several times we have to multiply a given set of generators by a unimodular matrix $U^{-1}$, or multiply generators by elements to make them coprime to certain ideals. All this makes the coefficients of the generators grow in size. Since this can rapidly make the algorithms completely useless in practice, we would like to give a few indications on how to get down to generators of manageable size.
+\par
+% Source PDF p. 226
+

@@ -1,0 +1,128 @@
+\subsection*{9.2.1 The Goldwasser-Kilian Test}
+
+The basic proposition which will enable us to prove that $N$ is prime is the following analog of Pocklington's Theorem 8.3.1.
+\par
+% Source PDF p. 479
+
+\par\medskip\noindent\textbf{Proposition 9.2.1.} Let N be an integer coprime to 6 and different from 1. and E be an elliptic curve modulo N.
+
+Assume that we know an integer m and a point $P \in E(\mathbb{Z}/N\mathbb{Z})$ satisfying the following conditions.
+
+(1) There exists a prime divisor $q$ of $m$ such that
+
+% Source PDF p. 480
+
+\[
+\fitformula{q > \left(\sqrt [ 4 ]{N} + 1\right) ^ {2}.}
+\]
+
+(2) $m \cdot P = O_E = (0:1:0)$.
+
+(3) $(m / q)\cdot P = (x:y:t)$ with $t\in (\mathbb{Z} / N\mathbb{Z})^{*}$.
+
+Then $N$ is prime. (As above, it is assumed that all the computations are possible.)
+
+\par\medskip\noindent\textbf{Proof.} Let $p$ be a prime divisor of $N$. By reduction modulo $p$, we know that in the group $E(\mathbb{Z}/p\mathbb{Z})$, the image of $P$ has order a divisor of $m$, but not a divisor of $m/q$ since $t \in (\mathbb{Z}/N\mathbb{Z})^*$. Since $q$ is a prime, this means that $q$ divides the order of the image of $P$ in $E(\mathbb{Z}/p\mathbb{Z})$, and in particular $q \leq |E(\mathbb{Z}/p\mathbb{Z})|$. By Hasse's Theorem 7.1.8, we thus have
+
+\[
+\fitformula{q <   (\sqrt {p} + 1) ^ {2}.}
+\]
+
+Assume that N was not prime. We can then choose for p the smallest prime divisor of N which will be less than or equal to $\sqrt{N}$. Hence we obtain $q < (\sqrt[4]{N} + 1)^{2}$, contradicting the hypothesis on the size of q and thus proving the proposition. $\square$
+
+For this proposition to be of any use, we must explain three things. First, how one chooses the elliptic curve, second how one finds P, and finally how one chooses m. Recall that for all these tasks, we may as well assume that N is prime, since this only helps us in making a choice. Only the above proposition will give us a proof that N is prime.
+
+The only non-trivial choice is that of the integer m. First, we have:
+\par
+% Source PDF p. 480
+
+\par\medskip\noindent\textbf{Proposition 9.2.2.} Let $N$ be a prime coprime to 6, $E$ an elliptic curve modulo $N$ and let
+
+\[
+\fitformula{m = | E (\mathbb {Z} / N \mathbb {Z}) |.}
+\]
+
+If $m$ has a prime divisor $q$ satisfying
+
+\[
+\fitformula{q > (\sqrt [ 4 ]{N} + 1) ^ {2},}
+\]
+
+then there exists a point $P \in E(\mathbb{Z}/N\mathbb{Z})$ such that
+
+\[
+\fitformula{m \cdot P = O _ {E} \quad a n d \quad (m / q) \cdot P = (x: y: t) \quad w i t h \quad t \in (\mathbb {Z} / N \mathbb {Z}) ^ {*}.}
+\]
+
+\par\medskip\noindent\textbf{Proof.} First note that any point P will satisfy $m \cdot P = O_{E}$. Second, since N is assumed here to be prime, $t \in (\mathbb{Z}/N\mathbb{Z})^{*}$ means $t \neq 0$ hence the second condition is $(m/q) \cdot P \neq O_{E}$.
+
+Set $G = E(\mathbb{Z}/N\mathbb{Z})$ and assume by contradiction that for every $P \in G$ we have $(m/q) \cdot P = O_E$. This means that the order of any $P$ is a divisor of $m/q$,
+
+% Source PDF p. 481
+
+hence that the exponent of the Abelian group G divides m/q. (Recall that the exponent of an Abelian group is the LCM of the orders of the elements of the group.)
+
+Now, by Theorem 7.1.9, we know that $G$ is the product of at most two cyclic groups, i.e that
+
+\[
+\fitformula{G \simeq \mathbb {Z} / d _ {1} \mathbb {Z} \times \mathbb {Z} / d _ {2} \mathbb {Z} \quad \mathrm{with} \quad d _ {2} \mid d _ {1}}
+\]
+
+(and $d_2 = 1$ if $G$ is cyclic). Hence the exponent of $G$ is equal to $d_1$, while the cardinality of $G$ is equal to $d_1d_2 \leq d_1^2$. Thus we obtain
+
+\[
+\fitformula{m = | G | \leq d _ {1} ^ {2} \leq (m / q) ^ {2},}
+\]
+
+hence $q^2 \leq m$. Using our hypothesis on the size of $q$ and Hasse's bound 7.1.8 on $m$, we obtain
+
+\[
+\fitformula{(\sqrt [ 4 ]{N} + 1) ^ {2} <   \sqrt {N} + 1,}
+\]
+
+and this is clearly a contradiction, thus proving the proposition.
+
+We now know that Proposition 9.2.1 can in principle be applied to prove the primality of N, by choosing $m = |E(\mathbb{Z}/N\mathbb{Z})|$, where this cardinality is computed as if N was prime. But that is precisely the main question: how is this computed? We could of course use the baby-step giant-step Algorithm 7.4.12, but this is a $O(N^{1/4})$ algorithm, hence totally unsuitable.
+
+The idea of Goldwasser and Kilian ([Gol-Kil]) is to make use of the remarkable algorithm of Schoof already mentioned in Section 7.4.3 ([Scho]), which computes $m = |E(\mathbb{Z} / N\mathbb{Z})|$ in time $O(\ln^8 N)$. Of course, this algorithm may fail since it is not absolutely certain that $N$ is prime, but if it fails, we will know that $N$ is composite.
+
+Once m has been computed, we trial divide m by small primes, hoping that the unfactored part will be a large strong pseudo-prime. In fact, Goldwasser and Kilian's aim was purely theoretical, and in that case one looks for m equal to twice a strong pseudo-prime. If this is the case, and q is the large pseudo-prime that remains (large meaning larger than $(\sqrt[4]{N} + 1)^{2}$ of course), we temporarily assume that q is prime, and look at random for a point P so as to satisfy the hypothesis of Proposition 9.2.1. This will be possible (and in fact quite easy) by Proposition 9.2.2.
+
+If such a P is found, there remains the task of proving that our strong pseudo-prime q is prime. For this, we apply the algorithm recursively. Indeed, since $q \leq m/2 \leq (N + 2\sqrt{N} + 1)/2$, the size of N will decrease by a factor which is at least approximately equal to 2 at each iteration, hence the number of recursive uses of the algorithm will be $O(\ln N)$. We stop using this algorithm as soon as N becomes small enough so that other algorithms (even trial division!) may be used.
+
+The algorithm may be formally stated as follows.
+
+% Source PDF p. 482
+
+\par\medskip\noindent\textbf{Algorithm 9.2.3} (Goldwasser-Kilian). Let N be a positive integer different from 1 and coprime to 6. This algorithm will try to prove that N is prime. If N is not a prime, the algorithm may detect it, or it may run indefinitely (hence we must absolutely use the Rabin-Miller test before entering this algorithm).
+
+\par\noindent\textbf{1. [Initialize]} Set $i \leftarrow 0$ and $N_{i} \leftarrow N$.
+
+2. [Is $N_{i}$ small?] If $N_{i} < 2^{30}$, trial divide $N_{i}$ by the primes up to $2^{15}$. If $N_{i}$ is not prime go to step 9.
+
+\par\noindent\textbf{3. [Choose a random curve]} Choose $a$ and $b$ at random in $\mathbb{Z}/N_i\mathbb{Z}$, and check that $4a^3 + 27b^2 \in (\mathbb{Z}/N_i\mathbb{Z})^*$. Let $E$ be the elliptic curve whose affine Weierstraß equation is $y^2 = x^3 + ax + b$.
+
+\par\noindent\textbf{4. [Use Schoof]} Using Schoof's algorithm, compute $m \leftarrow |E(\mathbb{Z}/N_{i}\mathbb{Z})|$. If Schoof's algorithm fails to step 9.
+
+\par\noindent\textbf{5. [Is m OK?]} Check whether m = 2q where q passes the Rabin-Miller test 8.2.2 (or more generally, trial divide m up to a small bound, and check that the remaining factor q passes the Rabin-Miller test and is larger than $(\sqrt[4]{N_i} + 1)^2$). If this is not the case, go to step 3.
+
+6. [Find $P$ ] Choose at random $x \in \mathbb{Z} / N_i\mathbb{Z}$ until the Legendre-Jacobi symbol $\left(\frac{x^3 + ax + b}{N_i}\right)$ is equal to 0 or 1 (this will occur after a few trials at most). Then using Algorithm 1.5.1, compute $y \in \mathbb{Z} / N_i\mathbb{Z}$ such that $y^2 = x^3 + ax + b$ (again, if this algorithm fails, go to step 9).
+
+\par\noindent\textbf{7. [Check P]} Compute $P_{1} \leftarrow m \cdot P$ and $P_{2} \leftarrow (m/q) \cdot P$. If during the computations some division was impossible, go to step 9. Otherwise, check that $P_{1} = O_{E}$, i.e that $P_{1} = (0 : 1 : 0)$ in projective coordinates. If $P_{1} \neq O_{E}$, go to step 9. Finally, if $P_{2} = O_{E}$, go to step 6.
+
+\par\noindent\textbf{8. [Recurse]} Set $i \leftarrow i + 1$, $N_{i} \leftarrow q$ and go to step 2.
+
+\par\noindent\textbf{9. [Backtrack]} (We are here when $N_{i}$ is not prime, which is a very unlikely occurrence.) If i = 0, output a message saying that N is composite and terminate the algorithm. Otherwise, set $i \leftarrow i - 1$ and go to step 3.
+
+Some remarks are in order. As stated in the algorithm, if N is not prime, the algorithm may run indefinitely and so should perhaps not be called an “algorithm” in our sense. Note however that it will never give a false answer. But even if N is prime, the algorithm is probabilistic in nature since we need to find an elliptic curve whose number of points has a special property, and in addition a certain point P on that curve. It can be shown that under reasonable hypotheses on the distribution of primes in short intervals, the expected running time of the algorithm is $O(\ln^{12}N)$, hence is polynomial in $\ln N$. Therefore it is asymptotically faster than the Jacobi sum test. Note however that the Goldwasser-Kilian test is not meant to be practical.
+
+The sequence of primes $N_{0}=N$, $N_{1},\ldots,N_{i},\ldots$ together with the elliptic curves $E_{i}$, the points $P_{i}$ and the cardinality $m_{i}$ obtained in the algorithm is called a primality certificate. The reason for this is clear: although it may have been difficult to find $E_{i}$, $P_{i}$ or $m_{i}$, once they are given, to check that the conditions of Proposition 9.2.1 are satisfied (with $q = N_{i+1}$) is very easy, so anybody can prove to his or her satisfaction the primality of N using much less work than executing the algorithm. This is quite different from the Jacobi sum test where to check that the result given by the algorithm is correct, there is little that one can do but use a different implementation and run the algorithm again.
+
+% Source PDF p. 483
+
+To finish this (sub)section, note that, as stated in the beginning of this chapter, an important theoretical advance has been made by Adleman and Huang.
+
+Their idea is to use, in addition to elliptic curves, Jacobians of curves of genus 2, and a similar algorithm to the one above. Although their algorithm is also not practical, the important point is that they obtain a probabilistic primality testing algorithm which runs in polynomial time, in other words they prove Theorem 9.1. Note that the Goldwasser-Kilian test is not of this kind since only the expected running time is polynomial, but the worst case may not be.
+\par
+% Source PDF p. 483
+

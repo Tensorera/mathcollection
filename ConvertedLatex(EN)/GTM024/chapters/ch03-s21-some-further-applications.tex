@@ -1,0 +1,475 @@
+\section*{§21. Some Further Applications}\addcontentsline{toc}{section}{§21. Some Further Applications}
+% Source PDF p. 185
+
+In this section we discuss a variety of miscellaneous topics, some of which are direct applications of previous developments. All the topics here have been chosen on the basis of their usefulness and intrinsic interest.
+
+\GTMletter{A.} We begin by establishing the Banach space version of the quotient theorem (1G), known as the “Sard quotient theorem”. We are given normed linear spaces $X$, $Y$, and $Z$, with $X$ and $Y$ complete, and operators $S \in B(X, Y)$, $T \in B(X, Z)$, with $S$ surjective.
+
+\GTMstatement{Theorem.}{Let the operators $S$ and $T$ satisfy in addition $\ker(S) \subset \ker(T)$. Then there exists a uniquely specified operator $R \in B(Y, Z)$ such that $T = R \circ S$.}
+
+\GTMproof{} We introduce the 1-1 operators $\hat{S}: X / \ker(s) \to Y$ and $\hat{T}: X / \ker(T) \to Z$ (16E). By the inverse mapping theorem (17F) the linear mapping $\hat{S}^{-1}$ is bounded. Now to each coset $x + \ker(S)$ we make correspond the coset $x + \ker(T)$. This correspondence is well defined because of our hypothesis that $\ker(S) \subset \ker(T)$, and defines a linear map $P: X / \ker(S) \to X / \ker(T)$. Since $\|x + \ker(T)\| \equiv d(x, \ker(T)) \leqslant d(x, \ker(S)) \equiv \|x + \ker(S)\|$, we have $\|P\| \leqslant 1$. We can thus finally define $R = \hat{T} \circ P \circ \hat{S}^{-1}$ and easily verify that $T = R \circ S$. \GTMproofend
+
+% Source PDF p. 186
+
+Although a simple enough consequence of the inverse mapping theorem, this result plays an important role in the analysis of certain problems in approximation theory and numerical analysis. We indicate a prototypical application.
+
+\GTMexample{Example.} Suppose that we have some sort of numerical formula that we wish to apply to functions defined on an interval $[a, b]$ (or perhaps some region of higher dimension). This formula is to be thought of as providing an approximation to a desired quantity. Thus if this desired quantity is the definite integral of a function, the formula may give us a prescribed linear combination of some values of the function (and perhaps of certain of its derivatives) at specified points in $[a, b]$. In this case the formula is usually called a quadrature rule. We have to have some reason for believing that the formula is going to be effective; let us suppose that the formula gives exactly the correct answer when applied to polynomials of degree $\leqslant n - 1$, say. The general problem is then to appraise the error when the formula is applied to functions other than such polynomials.
+
+Let $C^n \equiv C^n([a, b], \mathbb{R})$ be the linear space of $n$-times continuously differentiable functions on the interval $[a, b]$, normed by
+\begin{equation*}
+\left\| x \right\| ^ {(n)} \equiv \max \left\{\left\| x \right\| _ {\infty}, \left\| x ^ {\prime} \right\| _ {\infty}, \dots , \left\| x ^ {(n)} \right\| _ {\infty} \right\}, \quad x \in C ^ {n}.
+\end{equation*}
+
+(Convergence of a sequence in this norm thus means uniform convergence on $[a, b]$ of the functions together with that of their first $n$ derivatives.) The completeness of $C^{n}$ can be seen either directly or via the observation that $C^{n}$ is isomorphic to the product space $\mathbb{R}^{n} \times C \equiv \mathbb{R}^{n} \times C([a, b], R)$ under the mapping
+\begin{equation}
+S (x) \equiv (x (a), x ^ {\prime} (a), \dots , x ^ {(n - 1)} (a), x ^ {(n)}), \quad x \in C ^ {n}.\tag{21.1}
+\end{equation}
+
+Now let $T \in C^{n*}$. Since $S$ is an isomorphism, $\{\theta\} = \ker(S) \subset \ker(T)$ and so the quotient theorem applies. We thus obtain a functional $\Phi \in (\mathbb{R}^n \times C)^*$ such that $T = \Phi \circ S$. If $\Phi$ has the form
+\begin{equation}
+\Phi \left(\left(t _ {0}, t _ {1}, \dots , t _ {n - 1}, f\right)\right) = \sum_ {k = 1} ^ {n - 1} c _ {k} t _ {k} + \phi (f)\tag{21.2}
+\end{equation}
+for $(t_0, t_1, \ldots, t_{n-1}) \in \mathbb{R}^n$ and $f \in C$, it follows from (21.1) and (21.2) that
+\begin{equation}
+T (x) = \sum_ {k = 0} ^ {n - 1} c _ {k} x ^ {(k)} (a) + \phi (x ^ {(n)}).\tag{21.3}
+\end{equation}
+
+Thus we have reduced the problem of determining the form of the continuous linear functionals on $C^{n}$ to the corresponding problem for $C$. For the rest of this example we shall grant the validity of the remark made at the end of 20E, namely that to any $\phi \in C^{*}$ corresponds a function $g$ of bounded variation on $[a, b]$ such that
+\begin{equation}
+\phi (f) = \int_ {a} ^ {b} f (t) d g (t), \qquad f \in C.\tag{21.4}
+\end{equation}
+
+% Source PDF p. 187
+
+Returning now to the error analysis problem above, let $T \in C^{n*}$ be the error functional. That is, for each $x \in C^{n}$, $T(x)$ is the difference between the true (but unknown) value at $x$ and the approximate (but computable) value. We have assumed that $T(x) = 0$ whenever $x$ is a polynomial of degree $\leqslant n - 1$. This condition can be interpreted as the condition that $\ker(T)$ contains the kernel of the linear map $x \mapsto x^{(n)}$ from $C^{n}$ to $C$. Applying the quotient theorem we conclude that there exists $\phi \in C^{*}$ such that $T(x) = \phi(x^{(n)})$, $x \in C^{n}$. From the representation (21.4) we reach our final conclusion that there exists a function $g$ of bounded variation on [a, $b$] such that
+\begin{equation}
+T (x) = \int_ {a} ^ {b} x ^ {(n)} (t) d g (t), \quad x \in C ^ {n}.\tag{21.5}
+\end{equation}
+
+With the achievement of formula (21.5) the contribution of functional analysis to this problem is completed. However, it is clear that for the purposes of numerical analysis the problem is far from solved. The next step is to determine the nature of the integrator function $g$. For instance, due to additional information that may be available regarding the functional $T$, we might be able to conclude that $g$ is absolutely continuous. In this case the Stieltjes integral in (21.5) becomes an ordinary Lebesgue integral of the product $x^{(n)}g'$. We could then estimate the error in our approximation by
+\begin{equation*}
+\left| T (x) \right| \leqslant \left\| g ^ {\prime} \right\| _ {1} \left\| x ^ {(n)} \right\| _ {\infty},
+\end{equation*}
+or perhaps by
+\begin{equation*}
+\left| T (x) \right| \leqslant \left\| g ^ {\prime} \right\| _ {2} \left\| x ^ {(n)} \right\| _ {2},
+\end{equation*}
+if we could be sure that $g'$ is square integrable. If our original goal were to design an optimal approximation formula we might be led, in view of the preceding estimates, to the optimization problem of selecting $g$ so as to minimize either $\|g'\|_{1}$ or $\|g'\|_{2}$ over a certain class of formulas. However, even the mere computation of these quantities can be difficult, and so we shall leave the problem at this point. \GTMproofend
+
+\GTMletter{B.} We consider next a special type of optimization problem known as an abstract spline problem. Given are two real Banach spaces $X$ and $Y$, an operator $R \in B(X, Y)$, and a subset $K$ of $X$. An $R$-spline in $K$ is by definition any solution of the program
+\begin{equation}
+\min \left\{\left\| R (x) \right\|: x \in K \right\}.\tag{21.6}
+\end{equation}
+
+It is usually assumed that $K$ is disjoint from the kernel of $R$, as otherwise points in the intersection would yield trivial solutions to $(21.6)$.
+
+In all cases of interest the set $K$ is defined by means of a second operator $T \in B(X, Z)$, for some normed space $Z$ and some prescribed subset $\Gamma$ of $Z$:
+\begin{equation}
+K = \{x \in X: T (x) \in \Gamma \} \equiv T ^ {- 1} (\Gamma).\tag{21.7}
+\end{equation}
+
+The most common situations occur when $\Gamma$ is a singleton, so that $K$ is an affine subspace of $X$, or when $\Gamma = z_0 + C$ for some cone $C \subset Z$. In this latter case $K$ appears in the form $\{x \in X : T(x) \geqslant z_o\}$, where the inequality refers to the ordering induced on $Z$ by $C$. As usual, the case $Z = \mathbb{R}^{n}$ for some $n$ is of special importance. In this case $T$ is defined by a subset $\{\phi_{1}, \ldots, \phi_{n}\} \subset X^{*}$:
+
+% Source PDF p. 188
+\begin{equation*}
+T (x) = (\phi_ {1} (x), \dots , \phi_ {n} (x)), \quad x \in X.
+\end{equation*}
+
+Then $K$ is either of the form $\{x \in X : \phi_i(x) = c_i, i = 1, \ldots, n\}$ (a finite co-dimensional flat) or $\{x \in X : \phi_i(x) \geqslant c_i, i = 1, \ldots, n\}$ (a polyhedron).
+
+The operator $R$ is most commonly a linear differential operator of the form
+\begin{equation}
+R = \sum_ {k = 0} ^ {m} a _ {k} (t) \frac {d ^ {k}}{d t ^ {k}}, \quad a _ {m} (t) \neq 0, \quad a _ {k} \in C ^ {k} ([ a, b ], \mathbb {R}),\tag{21.8}
+\end{equation}
+on some interval $[a, b]$, and $X$ and $Y$ are accordingly function spaces of such a nature that $R \in B(X, Y)$. At first glance it might seem adequate to take $X = C^{m}([a, b], \mathbb{R})$ and $Y = C([a, b], \mathbb{R})$. This choice fails to be satisfactory because of the nature of $Y$ in this case: it is not reflexive and in fact not even a conjugate space (13B, 13E, —Ex. 1), hence it will be difficult to guarantee solutions to our basic optimization problem (21.6). Instead we set $Y = L^{p} \equiv L^{p}([a, b], \mu, \mathbb{R})$ where $\mu$ is Lebesgue measure and $1 < p < \infty$. Then for $X$ we might take the space
+\begin{equation}
+\begin{array}{l}
+ H _ {p} ^ {m} \equiv \{f \in C ^ {m - 1} ([ a, b ], \mathbb {R}): f ^ {(m - 1)} \text { is absolutely continuous } \\
+\quad \text { and } f ^ {(m)} \in L ^ {p} \}.
+\end{array}\tag{21.9}
+\end{equation}
+
+The spaces $H_{p}^{m}$ for $m = 1, 2, \ldots$, and $1 < p < \infty$ are known as Sobolev spaces and are indeed Banach spaces under a variety of norms; for example
+\begin{equation*}
+\left\| f \right\| _ {p} ^ {(m)} \equiv \sum_ {i = 1} ^ {m} \left| f (t _ {i}) \right| + \left\| f ^ {(m)} \right\| _ {p}
+\end{equation*}
+where $\{t_1, \ldots, t_m\}$ is a set of distinct points in $[a, b]$.
+
+The classical case occurs where $m=p=2$, $R = d^{2}/dt^{2}$, and $n$ data points $(t_1,c_1),\allowbreak\ldots,\allowbreak(t_n,c_n)$ are given. Here $a \leqslant t_{1} < \cdots < t_{n} \leqslant b$ and the $c_{i}$ are arbitrary. In this case a solution of the program (21.6) will be a smoothest interpolant of the data, that is, a function $f$ satisfying
+\begin{equation}
+\begin{array}{c}
+ f \in H _ {2} ^ {2}, \qquad f (t _ {i}) = c _ {i}, \qquad i = 1, \ldots , n, \\
+\int_ {a} ^ {b} (f ^ {\prime \prime} (t)) ^ {2} d t = \min.
+\end{array}\tag{21.10}
+\end{equation}
+
+This classical problem is only of interest when $n \geqslant 3$, since when $n$ = 2 there is a unique polynomial of degree one that interpolates the given data and obviously the minimum in (21.10) is zero in this case. When $n \geqslant 3$ the solution of (21.10) is known to be a natural cubic spline, that is, a function of class $C^{2}$ whose restriction to each sub-interval $(t_{i}, t_{i+1})$ is a cubic polynomial, $i = 1, \ldots, n - 1$, and which in addition reduces to a first degree polynomial in each of the intervals $[a, t_{1}), (t_{n}, b]$.
+
+With this background we return to the abstract program (21.6). We shall assume that $Y$ is reflexive and that the range of the operator $R$ is closed in $Y$. Since any closed subspace of a reflexive space is again reflexive (16F) we can replace $Y$ by $\text{range}(R)$ and therefore assume that $R$ is surjective. From 16I we know that every closed convex subset of a reflexive space is proximal. Hence if the set $K$ is convex and if $R(K)$ is closed in $Y$ we can be sure of the existence of an $R$-spline in $K$.
+
+% Source PDF p. 189
+
+\GTMstatement{Theorem.}{Let $Y$ be reflexive and let $K$ be a closed convex subset of $X$. Suppose that the operator $R$ has a finite dimensional kernel $N$ which is disjoint from the recession cone of $K:N \cap C_{K} = \{\theta\}$. Then there exists an $R$-spline in $K$.}
+
+\GTMproof{} The image $R(K)$ is convex by exercise 1.6 so we must show that it is closed in $Y$. According to 17H $R(K)$ is closed exactly when $K + N$ is closed in $X$. Now $N$, being a finite dimensional linear subspace of $X$, is locally compact and equals its own recession cone. We have assumed that $N \cap C_{K} = \{\theta\}$; hence all the hypotheses of the lemma in 15D are satisfied and so we may conclude that $K + N$ is indeed closed. \GTMproofend
+
+In the important special case where $K$ is an affine subspace parallel to some linear subspace $M$, an $R$-spline in $K$ will always exist provided that $\dim(N) < \infty$. This is because the condition for $R(K)$ to be closed, namely that $M + N$ be closed, is automatically satisfied (9E). The hypothesis that the operator $R$ should have a finite dimensional kernel is suggested (and certainly satisfied) by linear differential operators of the form (21.8).
+
+Corollary Let $Y$ be reflexive and assume that $R$ has finite dimensional kernel $N$. Suppose that $K$ has the form (21.7) for some surjective operator $T \in B(X, Z)$ and some closed convex set $\Gamma \subset Z$. If $M \cap N = \{\theta\}$, where $M \equiv \ker(T)$, and if $C_{\Gamma} \cap T(N) = \{\theta\}$, then an $R$-spline in $K$ exists.
+
+\GTMproof{} We must verify that $C_K \cap N = \{\theta\}$, for then the preceding theorem can be applied. Now, using the surjectivity of $T$, it is easy to see that $T(C_K) = C_\Gamma$. Then $T(C_K \cap N) \subset C_\Gamma \cap T(N) = \{\theta\}$, whence $C_K \cap N \subset M \cap N = \{\theta\}$. \GTMproofend
+
+We finally consider a class of closed convex sets to which the preceding theorem need not apply. These sets constitute the examples promised in 17H of non-compact sets whose continuous linear image in a Banach space is always closed.
+
+\GTMexample{Example.} Let $X$ and $Y$ be real Banach spaces and $R \in B(X, Y)$ a surjective operator. If $K$ is any polyhedron in $X$ then $R(K)$ is closed in $Y$, and so an $R$-spline in $K$ exists if $Y$ is reflexive. To prove that $R(K)$ is closed we note first that if $y \in \overline{R(K)}$ then the flat $R^{-1}(y)$ is at zero-distance from $K$; this observation uses only the fact that the 1–1 operator $\hat{R}$ is an isomorphism and does not depend on the special nature of $K$. It remains to show that $K \cap R^{-1}(y) \neq \varnothing$.
+
+Let $K = \{x \in X : \phi_i(x) \geqslant c_i, i = 1, \ldots, n\}$ for appropriate $\phi_i \in X^*$ and $c_i \in R$. Let $R(\overline{x}) = y$ and $N = \ker(R)$. Setting $c_i' = c_i - \phi_i(\overline{x}), i = 1, \ldots, n$, we see that $K \cap R^{-1}(y) \neq \emptyset$ is equivalent to the consistency of the inequality system
+
+% Source PDF p. 190
+\begin{equation}
+\begin{array}{c}
+ \phi_ {1} (x) \geqslant c _ {1} ^ {\prime}, \\
+\cdot \\
+\cdot \\
+\cdot \\
+\phi_ {n} (x) \geqslant c _ {n} ^ {\prime}, \qquad x \in N.
+\end{array}\tag{21.11}
+\end{equation}
+
+We can prove the consistency of (21.11) by applying Fan's condition (7B). Suppose that $\alpha_{1},\ldots ,\alpha_{n}$ are non-negative numbers for which $\sum_{1}^{n}\alpha_{i}\phi_{i}|N = \theta$. Since the sets $K$ and $R^{-1}(y)$ are at zero-distance there are sequences $\{k_j\} \subset K$, $\{z_j\} \subset N$, such that $\lim_{j}\left\|k_j - \overline{x} - z_j\right| = 0$. Then
+\begin{equation*}
+\lim _ {j} \left| \phi_ {i} (k _ {j} - \overline {{x}} - z _ {j}) \right| = 0, \qquad i = 1, \ldots , n,
+\end{equation*}
+whence
+\begin{equation}
+\liminf _ {j \to \infty} \phi_ {i} (z _ {j}) \geqslant c _ {i} ^ {\prime}, \quad i = 1, \dots , n.\tag{21.12}
+\end{equation}
+
+Now, given $\varepsilon > 0$, it follows from (21.12) that when $j$ is sufficiently large
+\begin{equation*}
+0 = \sum_ {i = 1} ^ {n} \alpha_ {i} \phi_ {i} (z _ {j}) \geqslant \sum_ {i = 1} ^ {n} \alpha_ {i} (c _ {i} ^ {\prime} - \varepsilon);
+\end{equation*}
+consequently
+\begin{equation*}
+\varepsilon \sum_ {i = 1} ^ {n} \alpha_ {i} \geqslant \sum_ {i = 1} ^ {n} \alpha_ {i} c _ {i} ^ {\prime}.
+\end{equation*}
+
+Since $\varepsilon$ is arbitrary we have shown that $\sum_{1}^{n}\alpha_{i}c_{i}^{\prime}\leqslant 0$ and so Fan's condition is satisfied. This in turn proves that the system (21.11) is consistent. \GTMproofend
+
+\GTMletter{C.} Let $\Omega$ and $X$ be sets. A mapping $F:\Omega\to2^{X}$ is called a carrier. Intuitively a carrier is a “multivalued function” on $\Omega$, assigning a certain subset of $X$ to each point in $\Omega$. In this and the following subsection we are going to study some properties of carriers defined on a certain kind of topological space, and taking values in the family of convex subsets of a Banach space. The theorems we prove concerning the existence of selections and fixed points are extremely powerful and useful, and their range of applicability appears to be limited only by the ingenuity of the user.
+
+Basic to our work is the availability of partitions of unity on normal topological spaces. We recall that a partition of unity on a topological space $\Omega$ is a family $\{p_{\alpha}:\alpha\in I\}$ of nonnegative continuous functions on $\Omega$, such that all but a finite number of these functions vanish on some neighborhood of each point in $\Omega$, and
+\begin{equation*}
+\sum_ {\alpha \in I} p _ {\alpha} (t) = 1, \qquad t \in \Omega .
+\end{equation*}
+
+% Source PDF p. 191
+
+A partition of unity $\{p_{\alpha}:\alpha\in I\}$ is subordinate to a given covering of $\Omega$ if each $p_{\alpha}$ vanishes outside some member of the covering. We also say that a family $U$ of subsets of $\Omega$ is locally finite if each point in $\Omega$ has a neighborhood that intersects only finitely many members of $U$.
+\par
+% Source PDF p. 191
+
+\GTMstatement{Lemma 1.}{Let $\{V_{\alpha}:\alpha\in I\}$ be a locally finite open covering of a normal space $\Omega$. Then there exists a partition of unity $\{p_{\alpha}:\alpha\in I\}$ which is subordinate to this covering.}
+
+The proof is achieved by shrinking the covering $\{V_{\alpha}\}$ to obtain a new open covering $\{W_{\alpha}:\alpha \in I\}$ such that $\overline{W}_{\alpha}\subset V_{\alpha},\alpha \in I,$ and then using Urysohn's lemma to obtain continuous functions $q_{\alpha}:\Omega \to [0,1]$ such that
+\begin{equation*}
+q _ {\alpha} (t) = \left\{ \begin{array}{l l}
+ 1, & t \in W _ {\alpha} \\
+0, & t \in \Omega \backslash V _ {\alpha}.
+\end{array} \right.
+\end{equation*}
+
+Then the definition
+\begin{equation*}
+p _ {\alpha} (t) = \frac {q _ {\alpha} (t)}{\sum_ {\alpha \in I} q _ {\alpha} (t)}
+\end{equation*}
+yields the functions making up the desired partition of unity.
+
+If $U$ and $V$ are coverings of a space $\Omega$, $V$ is said to be a refinement of $U$ if each member of $V$ is contained in some member of $U$. Then a Hausdorff space $\Omega$ is paracompact if every open covering of $\Omega$ has an open, locally finite refinement. It is known from topology that metric spaces and compact (Hausdorff) spaces are paracompact, and that every paracompact space is normal.
+
+Let $\Omega$ and $X$ be topological spaces. A carrier $F: \Omega \to 2^X$ is lower semicontinuous if $\{t \in \Omega: F(t) \cap \mathcal{O} \neq \emptyset\}$ is open in $\Omega$, for every open set $\mathcal{O} \subset X$. When $F$ is an ordinary (single-valued) mapping from $\Omega$ to $X$ this definition reduces to the usual requirement of continuity. Observe that if the carrier $F$ is lower semicontinuous and if $\lim \{t_\delta: \delta \in D\} = t$ in $\Omega$, then for each $x \in F(t)$ there exists $x_\delta \in F(t_\delta)$ such that $\lim \{x_\delta: \delta \in D\} = x$.
+
+Before starting our main result we establish a technical lemma concerning convex-valued carriers on paracompact spaces.
+\par
+% Source PDF p. 191
+
+\GTMstatement{Lemma 2.}{Let $\Omega$ be a paracompact space, $X$ a normed linear space, and $F:\Omega \to 2^{X}$ a lower semicontinuous carrier whose values are non-empty convex subsets of $X$. Then if $r > 0$ there exists a continuous map $f:\Omega \to X$ such that $d(f(t), F(t)) < r, t \in \Omega$.}
+
+\GTMproof{} For each $x \in X$ let
+\begin{equation*}
+\mathcal {O} _ {x} = \{t \in \Omega : d (x, F (t)) < r \}.
+\end{equation*}
+
+These sets $O_{x}$ are open in $\Omega$ because of the lower semicontinuity of $F$ and therefore $\{O_{x}:x\in X\}$ is an open cover of $\Omega$. Hence there exists an open locally finite refinement $\{V_{\alpha}:\alpha\in I\}$. Let $\{p_{\alpha}:\alpha\in I\}$ be a partition of unity subordinate to this refinement. Then if for each $\alpha\in I$ we select $x(\alpha)\in X$ so that $V_{\alpha} \subset \mathcal{O}_{x(\alpha)}$, the desired map $f$ can be defined by
+
+% Source PDF p. 192
+\begin{equation*}
+f (t) = \sum_ {\alpha \in I} p _ {\alpha} (t) x (\alpha), \quad t \in \Omega .
+\end{equation*}
+
+To see that this sum is well-defined and that $f$ is continuous we can note that each $t \in \Omega$ has a neighborhood $U$ which intersects only a finite number of the $V_{\alpha}$, and so, on $U, f$ is a finite sum of continuous functions. Thus $f$ is continuous on a neighborhood of each point in $\Omega$, and hence is continuous on all of $\Omega$. Finally, for each $t \in \Omega$, $f(t)$ is a convex combination of points $x(\alpha)$ each of which belongs to the convex set $\{x \in X : d(x, F(t)) < r\}$; it follows that $d(f(t), F(t)) < r$ also. \GTMproofend
+
+Given a carrier $F: \Omega \to 2^X$ a selection for $F$ is a mapping $f: \Omega \to X$ such that
+\begin{equation*}
+f (t) \in F (t), \qquad t \in \Omega .
+\end{equation*}
+
+The following “Michael selection theorem” asserts the existence of a continuous selection for certain kinds of carriers.
+
+\GTMstatement{Theorem.}{Let $\Omega$ be a paracompact space and $X$ a Banach space. If $F$ is a lower semicontinuous carrier on $\Omega$ whose values are non-empty closed convex subsets of $X$, then there is a continuous selection $f: \Omega \to X$ for $F$.}
+
+\GTMproof{} We shall inductively construct a sequence of continuous functions $f_{i}:\Omega \to X$ such that, for each $t \in \Omega$,
+\begin{equation}
+\begin{array}{l l}
+ \text { a) } & \left\| f _ {i} (t) - f _ {i - 1} (t) \right\| < 2 ^ {- i + 2}, \qquad i = 2, 3, \ldots , \\
+\text { b) } & d (f _ {i} (t), F (t)) < 2 ^ {- i}, \qquad i = 1, 2, \ldots .
+\end{array}\tag{21.13}
+\end{equation}
+
+This will suffice for the proof, because by a) the sequence is uniformly Cauchy and so converges to a continuous $f: \Omega \to X$; by b) we have $f(t) \in F(t)$ for all $t \in \Omega$. That is, $f$ is a continuous selection for $F$.
+
+The existence of $f_{1}$ satisfying b) follows immediately from Lemma 2. Suppose that $f_{1}, \ldots, f_{n}$ have been constructed to satisfy a) and b) for $i = 1, \ldots, n$. We shall construct $f_{n+1}$ so as to also satisfy a) and b).
+
+We define a new carrier $F_{n + 1}$ on $\Omega$ by
+\begin{equation*}
+F _ {n + 1} (t) = \{x \in F (t): \| x - f _ {n} (t) \| < 2 ^ {- n} \}, \quad t \in \Omega .
+\end{equation*}
+
+By the induction hypothesis $F_{n+1}(t) \neq \emptyset$, $t \in \Omega$. We claim that $F_{n+1}$ is lower semicontinuous. To see this, let $\mathcal{O}$ be an open set in $X$ and let $U = \{t \in \Omega : F_{n+1}(t) \cap \mathcal{O} \neq \emptyset\}$; we show that each $t_0 \in U$ has a neighborhood contained in $U$, so that $U$ is open in $\Omega$. Given $t_0 \in U$, select a positive $\lambda < 2^{-n}$ so that $Q \equiv \{x \in X : \| x - f_n(t_0)\| < \lambda\} \neq \emptyset$ Then if
+\begin{equation*}
+\begin{array}{l}
+ V _ {1} \equiv \{t \in \Omega : F (t) \cap \mathcal {O} \cap Q \neq \varnothing \}, \\
+V _ {2} \equiv \{t \in \Omega : \| f _ {n} (t) - f _ {n} (t _ {0}) \| < 2 ^ {- n} - \lambda \},
+\end{array}
+\end{equation*}
+the set $V_{1}$ is open because $F$ is lower semicontinuous, $V_{2}$ is open because $f_{n}$ is continuous, and $t_{0} \in (V_{1} \cap V_{2}) \subset U$.
+
+% Source PDF p. 193
+
+Finally, we apply Lemma 2 to the carrier $F_{n+1}$ and obtain a continuous function $f_{n+1} : \Omega \to X$ such that
+\begin{equation*}
+d (f _ {n + 1} (t), F _ {n + 1} (t)) < 2 ^ {- n - 1}, \qquad t \in \Omega .
+\end{equation*}
+
+But now
+\begin{equation*}
+\left\| f _ {n + 1} (t) - f _ {n} (t) \right\| < 2 ^ {- n - 1} + 2 ^ {- n} < 2 ^ {- n + 1}
+\end{equation*}
+which is a), and
+\begin{equation*}
+d (f _ {n + 1} (t), F (t)) \leqslant d (f _ {n + 1} (t), F _ {n + 1} (t)) < 2 ^ {- n - 1}
+\end{equation*}
+which is b). \GTMproofend
+
+It is interesting to remark that the Michael selection theorem admits a converse: if $\Omega$ is a Hausdorff space with the property that there exists a continuous selection for every lower semicontinuous carrier on $\Omega$ whose values are non-empty closed convex subsets of some Banach space, then $\Omega$ is paracompact. The proof is based on the fact (also due to Michael) that $\Omega$ is paracompact if to any given open covering of $\Omega$ there is a subordinate partition of unity. In terms of the given covering a special Banach space and lower semicontinuous carrier are constructed, and the assumed existence of a continuous selection leads immediately to the desired partition of unity (exercise 3.64).
+
+As an application of the selection theorem we shall establish a useful result known as the “theorem of Bartle and Graves”. The setting is a pair of Banach spaces $X$, $Y$, and a surjective operator $T \in B(X, Y)$. A right-inverse of $T$ is an operator $S \in B(Y, X)$ such that TS is the identity on $Y$. In this case the operator ST is a projection on $X$ since
+\begin{equation*}
+(S T) ^ {2} = (S T) (S T) = S (T S) T = S T.
+\end{equation*}
+
+Since $\ker(ST) = \ker(T)$ it follows that I - ST is a projection of $X$ onto $\ker(T)$. Hence a right-inverse of $T$ can exist only if $\ker(T)$ is a topological direct summand of $X$. Since an arbitrary (closed) linear subspace of a Banach space need not be a topological direct summand (22F), we cannot expect a right inverse to exist in general. What we can always find is a (continuous) cross-section of $T$, that is, a continuous but not necessarily linear map $f: Y \to X$ such that $T(f(y)) = y$, for all $y \in Y$. We can also impose some additional requirements on $f$, as we see next.
+
+\GTMstatement{Corollary.}{Let $X$ and $Y$ be Banach spaces and let $T \in B(X, Y)$ be surjective. For each $\lambda > 1$ there exists a continuous and homogeneous cross-section $f$ of $T$ such that}
+\begin{equation}
+\left\| f (y) \right\| \leqslant \lambda \inf \{\left\| x \right\|: T (x) = y \}.\tag{21.14}
+\end{equation}
+
+\GTMproof{} By the open mapping theorem (17G) $T$ is open. Hence the carrier $F$ defined on $Y$ by $F(y) \equiv T^{-1}(y)$ is lower semicontinuous. Any continuous selection $f$ of $F$ will therefore be a continuous cross-section of $F$. In order to obtain a cross-section with the specified additional properties we restrict $F$ to the set $\partial U(Y)$ of all unit vectors in $Y$; call this restriction $F_1$.
+
+% Source PDF p. 194
+
+Let $\gamma(y) = \lambda \inf \{\|x\|: T(x) = y\}$. Since the 1-1 operator $\hat{T}$ is an isomorphism, $\gamma$ is a continuous function on $Y$. Define a new carrier $F_2$ on $\partial U(Y)$ by
+\begin{equation*}
+F _ {2} (y) = \left\{ \begin{array}{l l}
+ F _ {1} (y) \cap \{x \in X: \| x \| < \gamma (y) \}, & \quad \gamma (y) > 0 \\
+\{\theta \}, & \quad \gamma (y) = 0.
+\end{array} \right.
+\end{equation*}
+
+This carrier is lower semicontinuous and hence so is the carrier $F_{3}$ defined by $F_{3}(y) \equiv \overline{F_{2}(y)}$. Let $g$ be a continuous selection for $F_{3}$ and then define
+\begin{equation*}
+h (y) = \left\{ \begin{array}{l l}
+ \| y \| g \left(\frac {y}{\| y \|}\right), & y \neq \theta \\
+\theta , & y = \theta .
+\end{array} \right.
+\end{equation*}
+
+This function $h$ meets all our requirements except that it is only positively homogeneous: $h(ty) = th(y), t \geqslant 0$.
+
+To satisfy the remaining requirement of homogeneity we distinguish between the cases where the underlying scalar field is real or complex. In the real case we simply define $f(y) = (h(y) - h(-y))/2$; this function meets all our requirements. The complex case is a bit more subtle. We define
+\begin{equation}
+f (y) = \frac {1}{2 \pi} \int_ {0} ^ {2 \pi} e ^ {- i t} h \left(e ^ {i t} y\right) d t, \quad y \in Y.\tag{21.15}
+\end{equation}
+
+For each $y \in Y$ the integrand in (21.15) is a continuous $2\pi$-periodic function from $R$ to $X$, so that the integral can be defined in the expected manner, namely as the norm-limit of Riemann approximating sums:
+\begin{equation}
+f (y) = \frac {1}{2 \pi} \lim _ {n} \sum_ {j = 1} ^ {n} e ^ {i t _ {j} ^ {\prime}} h (e ^ {i t _ {j} ^ {\prime}}) (t _ {j} - t _ {j - 1}),\tag{21.16}
+\end{equation}
+where $0 = t_{0} < t_{1} < \cdots < t_{j-1} < t_{j}^{\prime} < t_{j} < \cdots < t_{n} = 2\pi$. The existence of the limit is assured by the completeness of $X$. Since $\sum_{1}^{n}(t_{j} - t_{j-1})/2\pi = 1$ we see from (21.16) that $f(y)$ belongs to the closed convex hull of the set $\{e^{-it}h(e^{it}y): t \in \mathbb{R}\}$; hence $f$ is a cross-section of $T$ that satisfies (21.14). The continuity of $f$ follows from that of $h$: if $\lim_{n} y_{n} = y_{0}$ in $Y$ then
+\begin{equation*}
+\lim _ {n} e ^ {- i t} h \left(e ^ {i t} y _ {n}\right) = e ^ {- i t} h \left(e ^ {i t} y _ {0}\right)
+\end{equation*}
+uniformly in $t$, because $h$ is uniformly continuous on the compact set $\{\alpha y_{n}: n = 0, 1, 2, \ldots, \alpha \in C, |\alpha| = 1\}$. Finally, because of the periodicity of the integrand we have, for $s \in R$,
+\begin{equation}
+\begin{array}{r l}
+ & f (e ^ {i s} y) \equiv \frac {1}{2 \pi} \int_ {0} ^ {2 \pi} e ^ {- i t} h (e ^ {i (s + t)} y) d t \\
+& \qquad = \frac {e ^ {i s}}{2 \pi} \int_ {0} ^ {2 \pi} e ^ {- i (s + t)} h (e ^ {i (s + t)} y) d t \\
+& \qquad = \frac {e ^ {i s}}{2 \pi} \int_ {0} ^ {2 \pi} e ^ {- i t} h (e ^ {i t} y) d t = e ^ {i s} f (y);
+\end{array}\tag{21.17}
+\end{equation}
+% Source PDF p. 195
+since $f$ is already positively homogeneous (because $h$ is) we see from (21.17) that $f$ is homogeneous, as desired. \GTMproofend
+
+\GTMletter{D.} We are now going to establish a fixed point theorem for certain kinds of carriers. If $\Omega$ is a set and $F:\Omega\to2^{\Omega}$ is a carrier, a point $t_{0}\in\Omega$ for which $t_{0}\in F(t_{0})$ is called a fixed point of $F$. This is a natural generalization of the usual notion (15C) for single-valued mappings. Fixed point theorems for carriers, or multivalued mappings, have important applications to game theory, mathematical economics, non-linear programming, and to boundary value problems for certain kinds of partial differential equations. As a particular application of the fixed-point theorem below we shall prove the existence of solutions to a so-called “variational inequality”. Since many problems can be cast into the form of such an inequality, this result is a useful adjunct to the fixed-point theorem.
+
+If $\Omega$ and $X$ are topological spaces a carrier $F:\Omega \to 2^{X}$ is upper semicontinuous if $\{t\in \Omega :F(t)\subset \mathcal{O}\}$ is open in $\Omega$ for every open set $\mathcal{O}\subset X$. Again, this definition reduces to that of ordinary continuity when $F$ is a single-valued mapping. We now have the "Fan-Kakutani fixed-point theorem".
+
+\GTMstatement{Theorem.}{Let $K$ be a compact convex subset of a locally convex space $X$. Let $F:K \to 2^{K}$ be an upper semicontinuous carrier whose values are non-empty closed convex subsets of $K$. Then there exists $x_{0} \in K$ with $x_{0} \in F(x_{0})$.}
+
+\GTMproof{} Let $\{U_{\alpha}:\alpha\in I\}$ be a local base in $X$ consisting of absolutely convex open sets. For each index $\alpha\in I$ there exists a finite set $\{x_{\alpha\beta}:\beta\in J(\alpha)\}\subset K$ such that $K\subset\cup\{x_{\alpha\beta}+U_{\alpha}:\beta\in J(\alpha)\}$. Let $\{p_{\alpha\beta}:\beta\in J(\alpha)\}$ be a partition of unity subordinate to this covering of $K$ (21C). Choose $y_{\alpha\beta}$ in $F(x_{\alpha\beta})$ arbitrarily and define the function $f_{\alpha}:K\to X$ by
+\begin{equation*}
+f _ {\alpha} (x) = \sum_ {\beta \in J (\alpha)} p _ {\alpha \beta} (x) y _ {\alpha \beta}.
+\end{equation*}
+
+Now the set $C_{\alpha} \equiv \operatorname{co}\{y_{\alpha \beta} : \beta \in J(\alpha)\}$ is a finite dimensional compact convex set to which the classical Brouwer-fixed-point theorem (15C) applies. Hence, since $f_{\alpha}(C_{\alpha}) \subset C_{\alpha}$, there is a point $x_{\alpha} \in C_{\alpha}$ with $f_{\alpha}(x_{\alpha}) = x_{\alpha}$.
+
+To produce the desired fixed-point of $F$ we note that the correspondence $U_{\alpha} \to x_{\alpha}$ defines a net in $K$, since the local base $\{U_{\alpha} : \alpha \in I\}$ is directed (downward) by inclusion. Let $x_0 \in K$ be any cluster point of this net, and suppose that $x_0 \notin F(x_0)$. By the strong separation theorem there is a closed convex neighborhood $W$ of $F(x_0)$ with $x_0 \notin W$. Since $F$ is upper semicontinuous there exists an $x_0$-neighborhood $V$ such that $F(x) \subset W$ whenever $x \in K \cap V$; clearly we may also assume that $V \cap W = \emptyset$. Choose an index $\gamma \in I$ so that $U_{\gamma} + U_{\gamma} \subset V - x_0$. Then, by definition of $x_0$, there exists $\alpha \in I$ with $U_{\alpha} \subset U_{\gamma}$, so that $x_{\alpha} \in x_0 + U_{\gamma}$; hence $x_{\alpha} + U_{\alpha} \subset V$. Finally, if $p_{\alpha\beta}(x_{\alpha}) \neq 0$ for any $\beta \in J(\alpha)$ then $x_{\alpha} \in x_{\alpha\beta} + U_{\alpha}$, so that $x_{\alpha\beta} \in V$. Hence $y_{\alpha\beta} \in W$ and so
+\begin{equation*}
+x _ {\alpha} = f _ {\alpha} (x _ {\alpha}) = \sum_ {\beta \in J (\alpha)} p _ {\alpha \beta} (x _ {\alpha}) y _ {\alpha \beta} \in W;
+\end{equation*}
+% Source PDF p. 196
+however, this contradicts $x_{\alpha} \in V$. We have thus proved that $x_0 \in F(x_0)$. \GTMproofend
+
+Before giving the application to variational inequalities we introduce a new topology on the conjugate space of a given locally convex space $X$. Let $V$ be the family of all weak*-closed barrels in $X^{*}$. According to 10A $V$ is a local base for a unique locally convex topology on $X^{*}$ called the strong topology on $X^{*}$. According to exercise 3.67 a net in $X^{*}$ converges strongly (that is, in the strong topology) only if it converges uniformly on each bounded subset of $X$. The converse is also true but we shall not need it. Also according to this same exercise, the strong topology on the conjugate of a normed space is just the usual norm topology there.
+
+\GTMstatement{Corollary.}{Let $K$ be a compact convex subset of a real locally convex space $X$, and let $T:K \to X^{*}$ be strongly continuous. Then there exists $x_{0} \in K$ such that}
+\begin{equation}
+\langle x - x _ {0}, T (x _ {0}) \rangle \geqslant 0, \quad x \in K.\tag{21.18}
+\end{equation}
+
+\GTMproof{} We define a carrier $F: K \to 2^K$ by
+\begin{equation*}
+F (x) \equiv \{z \in K: \langle z, T (x) \rangle = \min _ {y \in K} \langle y, T (x) \rangle \}.
+\end{equation*}
+
+The values of $F$ are clearly non-empty closed convex subsets of $K$, and evidently the fixed points of $F$ (if any) are exactly the points $x_{0}$ in $K$ for which (21.18) is valid. Thus, if we show that $F$ is upper semicontinuous we can apply the preceding theorem and complete the proof.
+
+Let $O$ be a (relatively) open set in $K$ and choose any $y_{0} \in K$ such that $F(y_{0}) \subset \mathcal{O}$; we shall find a $y_{0}$-neighborhood $N$ such that $F(y) \subset \mathcal{O}$ for all $y \in N$. Suppose that we can find an $\varepsilon > 0$ such that, with $\phi_{0} \equiv T(y_{0})$,
+\begin{equation}
+\left\{ \begin{array}{l}
+ \sup _ {z \in K} | \langle z, \phi - \phi_ {0} \rangle | < \varepsilon \text {implies} \\
+\{x \in K: \phi (x) = \min \phi (K) \} \subset \mathcal {O}.
+\end{array} \right.\tag{21.19}
+\end{equation}
+
+Then we can let
+\begin{equation}
+N = y _ {0} + T ^ {- 1} (\varepsilon K ^ {a}).\tag{21.20}
+\end{equation}
+
+Since $K^a$, the absolute polar of $K$ (18D), is by definition a strong $\theta$-neighborhood in $X^*$, and since $T$ is strongly continuous, (21.20) does define a $y_0$-neighborhood $N$ such that $F(y) \subset \mathcal{O}$ for all $y \in N$. Thus it remains to establish (21.19).
+
+We assert that there is an $\varepsilon_0 > 0$ such that
+\begin{equation}
+x \in K \backslash \mathcal {O} \text { implies } \phi_ {0} (x) \geqslant \varepsilon_ {0} + \min \phi_ {0} (K).\tag{21.21}
+\end{equation}
+
+For otherwise there would be a sequence $\{x_{n}\} \subset K|\mathcal{O}$ such that $\phi_0(x_n) < \frac{1}{n} + \min \phi_0(K)$. Any cluster point of this sequence would be a point in $K|\mathcal{O}$ at which $\phi_0$ attains its minimum over $K$; this, however, is in contradiction to our assumption that $F(y_0) \subset \mathcal{O}$. Finally we show that $\varepsilon \equiv \varepsilon_0 / 3$ satisfies (21.19). If $\sup \{| \langle z, \phi - \phi_0 \rangle| : z \in K\} < \varepsilon_0 / 3$, then
+
+% Source PDF p. 197
+\begin{equation*}
+\phi_ {0} (z) - \frac {\varepsilon_ {0}}{3} \leqslant \phi (z) \leqslant \phi_ {0} (z) + \frac {\varepsilon_ {0}}{3}, \quad z \in K.
+\end{equation*}
+
+Hence, from (21.21)
+\begin{equation*}
+\begin{array}{l}
+ \phi (z) \geqslant \phi_ {0} (z) - \frac {\varepsilon_ {0}}{3} \geqslant \frac {2 \varepsilon_ {0}}{3} + \min \phi_ {0} (K) \\
+\qquad \qquad \qquad \geqslant \frac {\varepsilon_ {0}}{3} + \min \phi (K) > \min \phi (K), \qquad z \in K \backslash \mathcal {O}.
+\end{array}
+\end{equation*}
+
+This proves the implication (21.19). \GTMproofend
+
+The inequality (21.18) is called a variational inequality because of its interpretation when $T$ is the gradient or “first variation” of a functional $f$ which is to be minimized on the set $K$. In 14E it was shown that when $f \in \text{Conv}(K)$ and $f$ has a gradient in $X^{*}$ then a point $x_{0} \in K$ is a solution of the program $(K, f)$ exactly when $x_{0}$ is a solution of the program $(K, \nabla f)$. (If $f$ is not convex it is still easy to see that any solution of the program $(K, f)$ must also be a solution of $(K, \nabla f)$, although the converse may fail.) But if we let $T(x) \equiv \nabla f(x)$, $x \in K$, then solutions of this latter program are exactly solutions of (21.18).
+
+Of course, the assumption in the corollary that $K$ is compact does not leave the question of the existence of a minimum in much doubt, unless $f$ is a badly behaved function. There is thus some interest in relaxing the compactness hypothesis; however, this is possible only at the cost of more stringent restrictions on the mapping $T$. We might mention also that the corollary can be extended in a different direction in that $T$ can be allowed to be an upper semicontinuous carrier on $K$ whose values are compact convex subsets of $X^{*}$ (all topological statements about $T$ refer to the strong topology on $X^{*}$).
+\par
+% Source PDF p. 197
+
+\GTMletter{E.} As an illustration both of the use of the variational inequality and of its extension to certain non-compact sets, we consider a continuous mapping $T: \mathbb{R}^{n} \to \mathbb{R}^{n}$. The complementarity problem (determined by $T$) is to find a solution to the system
+\begin{equation}
+\begin{array}{c}
+ y = T (x) \\
+x \geqslant \theta , \quad y \geqslant \theta , \\
+x \cdot y = \theta .
+\end{array}\tag{21.22}
+\end{equation}
+
+Since $x$ and $y$ are non-negative vectors in $\mathbb{R}^{n}$ the bottom line of (21.22) can be interpreted as either the requirement of orthogonality, $\langle x, y \rangle = 0$, or, as indicated, that the componentwise product of $x$ and $y$ is the zero vector. Thus the complementarity problem asks us to find a non-negative vector whose image is also non-negative and such that the two vectors are orthogonal.
+
+% Source PDF p. 198
+
+The interest in the complementarity problem is that it provides a unified model for certain problems in several different fields such as optimization, game theory, economics, and mechanics. The most important cases lead to a linear complementarity problem wherein $T$ is an affine mapping: $T(x) = Ax + b$, for some $n \times n$ matrix A and fixed vector $b \in \mathbb{R}^{n}$.
+
+\GTMexample{Example.} Consider the problem of minimizing a convex function $f$ over the positive cone $P \subset \mathbb{R}^{n}: P = \{x \in \mathbb{R}^{n}: x \geqslant \theta\} \equiv \{x = \{\xi_{1}, \ldots, \xi_{n}\} : \xi_{1} \geqslant 0, \ldots, \xi_{n} \geqslant 0\}$. Such a problem would arise in particular if we were interested in approximating from a finite dimensional linear subspace of some normed space $X$, subject to non-negativity constraints on the coefficients. In this case $f$ would have the form
+\begin{equation*}
+f \left(\xi_ {1}, \dots , \xi_ {n}\right) = \left\| u - \xi_ {1} u _ {1} - \dots - \xi_ {n} u _ {n} \right\|,
+\end{equation*}
+for prescribed $u, u_1, \ldots, u_n \in X$. If $f$ is differentiable then $x_0 \in P$ is a solution of the program $(P, f)$ if and only if $\langle x_0, \nabla f(x_0) \rangle \leqslant \langle x, \nabla f(x_0) \rangle$, for all $x \in P$ (14E). It follows that $\nabla f(x_0) \in P$ and that $\langle x_0, \nabla f(x_0) \rangle = 0$. Thus, letting $T = \nabla f(\cdot)$, we are led to a complementarity problem. This problem will be linear exactly when $f$ is a quadratic function: $f(x) = \frac{1}{2} \langle x, Ax \rangle + \langle x, b \rangle + c$, for symmetric $A$ and fixed vectors $b \in \mathbb{R}^n$, $c \in \mathbb{R}$. \GTMproofend
+
+It is easy to see that the complementarity problem (21.22) is equivalent to the variational inequality
+\begin{equation}
+\langle x - x _ {0}, T (x _ {0}) \rangle \geqslant 0, \quad x \geqslant \theta , \quad x _ {0} \geqslant \theta .\tag{21.23}
+\end{equation}
+
+That is, $x_{0} \geqslant \theta$ solves (21.23) if and only if the pair $(x_{0}, y_{0}) \equiv (x_{0}, T(x_{0}))$ solves (21.22). However, because of the non-compactness of the cone $P$ it is not so easy to decide on the solvability of either of these problems. Even when $T(x) = Ax + b$ it is only possible to establish the existence of a solution under rather specialized hypotheses on the matrix A. We shall give an existence-uniqueness theorem for the general complementarity problem which will apply in particular to the linear problem when A is positive definite.
+
+Let $D$ be a subset of $\mathbb{R}^n$. A mapping $T: D \to \mathbb{R}^n$ is strongly monotone if there exists a constant $\alpha > 0$ such that
+\begin{equation}
+\langle x - y, T (x) - T (y) \rangle \geqslant \alpha \| x - y \| _ {2} ^ {2}. \quad x, y \in D.\tag{21.24}
+\end{equation}
+
+This is clearly a strengthening of the concept of monotone mapping introduced in 3A. In the single variable $(n = 1)$ case any function $g$ whose derivative $g'$ satisfies $g'(x) \geqslant \alpha > 0$ for $x$ in some interval $D$ is strongly monotone on $D$. A generalization to $\mathbb{R}^{n}$ is given in exercise 3.68.
+
+We know from 3A that for a smooth function $f$ defined on an open convex set $D$ in $\mathbb{R}^{n}$, convexity of $f$ is equivalent to the monotonicity of $\nabla f$ on $D$. A function $f$ on $D$ is strongly convex if there exists a constant $\alpha > 0$ such that
+\begin{equation}
+f (t x + (1 - t) y) \leqslant t f (x) + (1 - t) f (y) - \alpha t (1 - t) \| x - y \| _ {2} ^ {2},\tag{21.25}
+\end{equation}
+% Source PDF p. 199
+for $x, y \in D, 0 \leqslant t \leqslant 1$. Intuitively a strongly convex function is a convex function whose graph has positive curvature. Thus, in one variable, $f(x) = x^{2}$ is strongly convex while $f(x) = x^{4}$ is not. More generally, of all the $p$-norms on $\mathbb{R}^{n}$, only the 2-norm is strongly convex (whereas from 19E we know that the $p$-norms are uniform norms on $\mathbb{R}^{n}$ for $p$ > 1). Exercise 3.69 makes the connection between strongly convex functions and strongly monotone mappings: a smooth convex function is strongly convex if and only if its gradient is strongly monotone.
+
+The following result on the solvability of the complementarity problem is due to Karamardian. All norms appearing in the proof are 2-norms.
+
+\GTMstatement{Theorem.}{The complementarity problem (21.22) has a unique solution if the mapping $T$ is continuous and strongly monotone on the positive cone $P$.}
+
+\GTMproof{} In (21.24) we let $y = \theta$:
+\begin{equation*}
+\langle x, T (x) \rangle \geqslant \langle x, T (\theta) \rangle + \alpha \| x \| ^ {2}, \quad x \geqslant \theta .
+\end{equation*}
+
+Let $K$ be the compact convex set $\{x \in P : \|x\| \leqslant \|T(\theta)\| / \alpha\}$. Then for any $x \in P \setminus K$ we have
+\begin{equation*}
+\alpha \left\| x \right\| ^ {2} > \left\| x \right\| \left\| T (\theta) \right\| \geqslant - \langle x, T (\theta) \rangle ,
+\end{equation*}
+whence
+\begin{equation}
+\langle x, T (x) \rangle > 0, \quad x \in P | K.\tag{21.26}
+\end{equation}
+
+Now for all $u \geqslant \theta$ let $D_u = \{x \in K : \langle u - x, T(x) \rangle \geqslant 0\}$. The sets $D_u$ are closed and we claim that they have the finite intersection property. To verify this assertion select any finite subset $\{u_1, \ldots, u_m\}$ of $P$, and apply the corollary of 21D to the compact convex set $D \equiv \text{co}(K \cup \{u_1, \ldots, u_m\})$. The conclusion is that there exists an $x_0 \in D$ for which the variational inequality
+\begin{equation}
+\langle x - x _ {0}, T (x _ {0}) \rangle \geqslant 0, \quad . x \in D,\tag{21.27}
+\end{equation}
+holds. In particular, $\langle u_{i}-x_{0}, T(x_{0})\rangle\geqslant0$ for $i=1,\ldots,m$. We further have $x_{0}\in K$ since otherwise there would result in contradiction to (21.26) (the origin belongs to $K$, hence to $D$, so we can take $x=\theta$ in (21.27)). This proves that the family of closed sets $\{D_{u}:u\geqslant\theta\}$ has the finite intersection property. Since $K$ is compact, $\cap\{D_{u}:u\geqslant\theta\}\neq\varnothing$; any point in this intersection solves the variational inequality (21.23). Hence the complementarity problem has a solution.
+
+Finally, suppose that we have two solutions to (21.23), say $x_{1}$ and $x_{2}$. Then, since $0 \leqslant \langle x_{1}, T(x_{2}) \rangle$, $0 \leqslant \langle x_{2}, T(x_{1}) \rangle$, and $0 = \langle x_{1}, T(x_{1}) \rangle = \langle x_{2}, T(x_{2}) \rangle$, we have
+\begin{equation*}
+0 \geqslant \langle x _ {1} - x _ {2}, T (x _ {1}) - T (x _ {2}) \rangle \geqslant \alpha \| x _ {1} - x _ {2} \| ^ {2},
+\end{equation*}
+whence $x_{1} = x_{2}$ \GTMproofend
+
+This theorem can be generalized in various ways. First, we can replace the usual positive cone $P$ by an arbitrary closed (convex) cone $C$ in $\mathbb{R}^{n}$. Under the same hypotheses on $T$ it can be shown that there exists exactly one $x_0 \in C$ for which $T(x_0) \in C^* (\equiv -C^\circ)$ and $\langle x_0, T(x_0) \rangle = 0$. Second, we can replace $\mathbb{R}^n$ by a real reflexive Banach space $X$. If $C$ is a closed (convex) cone in $X$ and $T$ is a mapping from $C$ into $X^*$ satisfying the condition of strong monotonicity (21.24), and continuous from the norm to the weak* topology, then we can obtain the same conclusion. The proof proceeds via the observation that any solution $x_0 \in C$ of the variational inequality $\langle x - x_0, T(x_0) \rangle \geqslant 0$, $x \in C$, must satisfy $\|x_0\| \leqslant \|T(\theta)\|$, independently of $C$. Then, given any finite dimensional linear subspace $M$ of $X$, the preceding theory is applied to obtain a solution $x_M$ of the finite dimensional problem with cone $C \cap M$. Since $\|x_M\| \leqslant \|T(\theta)\|$, the bounded net $\{x_M: \dim M < \infty\}$ has a weak cluster point in $C$, and this cluster point turns out to solve the general problem.
+\par
+

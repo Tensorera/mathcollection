@@ -1,0 +1,36 @@
+\subsection*{3.4.2 Squarefree Factorization}
+
+Let $\overline{\mathbb{F}}_p$ be an algebraic closure of $\mathbb{F}_p$. If $A \in \mathbb{F}_p[X]$ is monic, define $A_i(X) = \prod_j (X - \alpha_j)$ where the $\alpha_j$ are the roots of $A$ in $\overline{\mathbb{F}}_p$ of multiplicity exactly equal to $i$. Since the Galois group of $\overline{\mathbb{F}}_p / \mathbb{F}_p$ preserves the multiplicity of the roots of $A$, it permutes the $\alpha_j$, so all the $A_i$ have in fact coefficients in $\mathbb{F}_p$ (this will also follow from the next algorithm). It is clear that they satisfy the conditions of step 1. It remains to give an algorithm to compute them.
+
+If $A = \prod_{i} A_{i}^{i}$ with $A_{i}$ squarefree and coprime, then $A' = \sum_{i} \prod_{j \neq i} A_{j}^{j} \cdot iA_{i}'A_{i}^{i-1}$. Hence, if $T = \gcd(A, A')$, then for all irreducible $P$ dividing $T$, the exponent $v_{P}(T)$ of $P$ in the prime decomposition of $T$ can be obtained as follows: $P$ dividing $A$ must divide an $A_{m}$ for some $m$. Hence, for all $i \neq m$ in the sum for $A'$, the $v_{P}$ of the $i^{\text{th}}$ summand is greater than or equal to $m$ and for $i = m$ is equal to $m - 1$ if $p \nmid m$, and otherwise the summand is 0 (note that since $A_{m}$ is squarefree, $A_{m}'$ cannot be divisible by $P$). Hence, we obtain that $v_{P}(T) = m - 1$ if $p \nmid m$, and $v_{P}(T) \geq m$, so $v_{P}(T) = m$ (since $T$ divides $A$) if $p \mid m$. Finally, we obtain the formula
+
+\[
+\fitformula{T = (A, A ^ {\prime}) = \prod_ {p \nmid i} A _ {i} ^ {i - 1} \prod_ {p \mid i} A _ {i} ^ {i}.}
+\]
+
+Note that we could have given a much simpler proof over $\mathbb{Z}$, and in that case the exponent of $A_{i}$ would be equal to $i - 1$ for all $i$.
+
+Now we define two sequences of polynomials by induction as follows. Set $T_{1} = T$ and $V_{1} = A / T = \prod_{p\nmid i}A_{i}$. For $k\geq 2$, set $V_{k} = (T_{k - 1},V_{k - 1})$ if $p\nmid k$, $V_{k} = V_{k - 1}$ if $p\nmid k$, and $T_{k} = T_{k - 1} / V_{k}$. It is easy to check by induction that
+
+\[
+\fitformula{V _ {k} = \prod_ {i \geq k, p \nmid i} A _ {i} \quad \text { and } \quad T _ {k} = \prod_ {i > k, p \nmid i} A _ {i} ^ {i - k} \prod_ {p \mid i} A _ {i} ^ {i}.}
+\]
+
+From this it follows that $A_{k} = V_{k}/V_{k+1}$ for $p \nmid k$. We thus obtain all the $A_{k}$ for $p \nmid k$, and we continue as long as $V_{k}$ is a non-constant polynomial. When $V_{k}$ is constant, we have $T_{k-1} = \prod_{p|i} A_{i}^{i}$ hence there exists a polynomial U such that $T_{k-1}(X) = U^{p}(X) = U(X^{p})$, and this polynomial can be trivially obtained from $T_{k-1}$. We then start again recursively the whole algorithm of squarefree decomposition on the polynomial U. Transforming the recursive step into a loop we obtain the following algorithm.
+
+% Source PDF p. 145
+
+\par\medskip\noindent\textbf{Algorithm 3.4.2} (Squarefree Factorization). Let $A = \in \mathbb{F}_p[X]$ be a monic polynomial and let $A = \prod_{i\geq 1}A_i^i$ be its squarefree factorization, where the $A_{i}$ are squarefree and pairwise coprime. This algorithm computes the polynomials $A_{i}$, and outputs the pairs $(i,A_{i})$ for the values of $i$ for which $A_{i}$ is not constant.
+
+\par\noindent\textbf{1. [Initialize]} Set $e \leftarrow 1$ and $T_{0} \leftarrow A$.
+
+2. [Initialize $e$-loop] If $T_0$ is constant, terminate the algorithm. Otherwise, set $T \leftarrow (T_0, T_0')$, $V \leftarrow T_0 / T$ and $k \leftarrow 0$.
+
+\par\noindent\textbf{3. [Finished e-loop?]} If $V$ is constant, $T$ must be of the form $T(X) = \sum_{p|j} t_j X^j$, so set $T_0 \leftarrow \sum_{p|j} t_j X^{j/p}$, $e \leftarrow pe$ and go to step 2.
+
+\par\noindent\textbf{4. [Special case]} Set $k \leftarrow k + 1$. If $p \mid k$ set $T \leftarrow T/V$ and $k \leftarrow k + 1$.
+
+5. [Compute $A_{ek}$ ] Set $W \leftarrow (T, V)$, $A_{ek} \leftarrow V/W$, $V \leftarrow W$ and $T \leftarrow T/V$. If $A_{ek}$ is not constant output (ek, $A_{ek}$). Go to step 3.
+\par
+% Source PDF p. 145
+

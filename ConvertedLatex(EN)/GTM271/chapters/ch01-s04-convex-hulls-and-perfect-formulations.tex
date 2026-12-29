@@ -1,0 +1,49 @@
+\section*{1.4 Convex Hulls and Perfect Formulations}\addcontentsline{toc}{section}{1.4 Convex Hulls and Perfect Formulations}
+% Source PDF p. 33
+
+A set $S \subseteq \mathbb{R}^n$ is convex if, for any two distinct points in $S$, the line segment joining them is also in $S$, i.e., if $x, y \in S$ then $\lambda x + (1 - \lambda)y \in S$ for all $0 \leq \lambda \leq 1$.
+
+It follows from the definition that the intersection of an arbitrary family of convex sets is a convex set. In particular, given a set $S \subseteq R^{n}$, the intersection of all convex sets containing S is itself a convex set containing S, and it is therefore the inclusionwise minimal convex set containing S. The inclusionwise minimal convex set containing S is the convex hull of $S \subseteq R^{n}$, and it is denoted by $\text{conv}(S)$. Figure 1.6 illustrates the notion of convex hull.
+
+% Source PDF p. 34
+
+\par\noindent\makebox[\linewidth]{\includegraphics[width=.65\linewidth,height=.32\textheight,keepaspectratio]{images/7194622cb72cefd446434b4ba26b8c670b68dc1d801b880bc517dcd66c8ae5dc.jpg}}\par\nobreak
+
+\textbf{Figure 1.6:} Convex hull of a set S of five points in $R^{2}$
+
+Next we give a characterization of $\text{conv}(S)$ that will be useful in the remainder. A point $x \in R^{n}$ is a convex combination of points in S if there exists a finite set of points $x^{1}, \ldots, x^{p} \in S$ and scalars $\lambda_{1}, \ldots, \lambda_{p}$ such that
+
+\[
+x = \sum_ {j = 1} ^ {p} \lambda_ {j} x ^ {j}, \quad \sum_ {j = 1} ^ {p} \lambda_ {j} = 1, \quad \lambda_ {1}, \dots , \lambda_ {p} \geq 0.
+\]
+
+Note that the word “finite” is important in the above definition.
+
+By convexity, every convex set containing S must contain all convex combinations of points in S. Conversely, it is easy to verify that the set of all convex combinations of points in S is itself a convex set containing S (Exercise 1.17). It follows that
+
+$\operatorname{conv}(S) = \{x \in \mathbb{R}^n : x \text{ is a convex combination of points in } S\}$. (1.10)
+
+Next, we show that optimizing a linear function $cx$ over $S \subseteq \mathbb{R}^n$ is equivalent to optimizing $cx$ over $\operatorname{conv}(S)$.
+\par
+% Source PDF p. 34
+
+\textbf{Lemma 1.3.} Let $S \subset \mathbb{R}^n$ and $c \in \mathbb{R}^n$. Then $\sup \{cx : x \in S\} = \sup \{cx : x \in \operatorname{conv}(S)\}$.
+
+Furthermore, the supremum of $cx$ is attained over $S$ if and only if it is attained over $\operatorname{conv}(S)$.
+
+\emph{Proof.} Since $S \subseteq \text{conv}(S)$, we have $\sup\{cx : x \in S\} \leq \sup\{cx : x \in \text{conv}(S)\}$. We prove $\sup\{cx : x \in S\} \geq \sup\{cx : x \in \text{conv}(S)\}$. Let $z^{*} := \sup\{cx : x \in S\}$. We assume that $z^{*} < +\infty$, otherwise the statement is trivially satisfied. Let $H := \{x \in R^{n} : cx \leq z^{*}\}$. Note that H is convex and by definition of $z^{*}$ it contains S. By definition $\text{conv}(S)$ is contained in every convex set containing S, therefore $\text{conv}(S) \subseteq H$, i.e., $\sup\{cx : x \in \text{conv}(S)\} \leq z^{*}$.
+
+We now show the second part of the statement. For the “only if” direction, assume $\sup\{cx : x \in S\} = c\bar{x}$ for some $\bar{x} \in S$. Then clearly $\bar{x} \in \text{conv}(S)$ and it follows from the first part that $\sup\{cx : x \in \text{conv}(S)\} = c\bar{x}$.
+
+% Source PDF p. 35
+
+For the “if” direction, assume there exists $\bar{x} \in \text{conv}(S)$ such that $\sup\{cx : x \in \text{conv}(S)\} = c\bar{x}$. By (1.10), $\bar{x} = \sum_{i=1}^{k} \lambda_i x^i$ for some finite number of points $x^1, \ldots, x^k \in S$ and $\lambda_1, \ldots, \lambda_k > 0$ such that $\sum_{i=1}^{k} \lambda_i = 1$. By definition of $\bar{x}$, $c\bar{x} \geq cx^i$ for $i = 1, \ldots, k$, thus $c\bar{x} = \sum_{i=1}^{k} \lambda_i (cx^i) \leq c\bar{x} \sum_{i=1}^{k} \lambda_i = c\bar{x}$. Since $\lambda_i > 0$, it follows that $c\bar{x} = cx^i$ for $i = 1, \ldots, n$. Thus the supremum over S is achieved by $x^1, \ldots, x^k$.
+
+In this book we will be concerned with the case where S is a mixed integer linear set, that is, a set of the form $S := \{(x, y) \in \mathbb{Z}_{+}^{n} \times \mathbb{R}_{+}^{p} : Ax + Gy \leq b\}$ where A, G, b have rational entries. A fundamental result of Meyer, which will be proved in Chap. 4, states that in this case $\text{conv}(S)$ is a set of the form $\{(x, y) : A'x + G'y \leq b'\}$ where $A', G', b'$ have rational entries. The first part of Lemma 1.3 shows that, for any objective function cx, the integer program $\max\{cx + hy : (x, y) \in S\}$ and the linear program $\max\{cx + hy : A'x + G'y \leq b'\}$ have the same value. A well-known fact in the theory of linear programming implies that this linear program is infeasible, or unbounded or admits a finite optimal solution, i.e., $\sup\{cx + hy : A'x + G'y \leq b'\} = \max\{cx + hy : A'x + G'y \leq b'\}$. Therefore, the second part of Lemma 1.3 implies that the integer program $\max\{cx + hy : (x, y) \in S\}$ admits an optimal solution whenever the linear program is feasible and bounded.
+
+The above discussion illustrates that, in principle, in order to solve the integer program $\max\{cx + hy : Ax + Gy \leq b, x \geq 0 \text{ integral}, y \geq 0\}$ it is sufficient to solve the linear program $\max\{cx + hy : A'x + G'y \leq b'\}$. A central question in integer programming is the constructive aspect of this linear program: Given A, G, b, how does one compute $A', G', b'$?
+
+Clearly the system of inequalities $A'x + G'y \leq b'$ also provides a formulation for the mixed integer set $S := \{(x, y) \in \mathbb{Z}_{+}^{n} \times \mathbb{R}_{+}^{p} : Ax + Gy \leq b\}$. In other words, we can also write $S := \{(x, y) \in \mathbb{Z}_{+}^{n} \times \mathbb{R}_{+}^{p} : A'x + G'y \leq b'\}$. This new formulation has the property that for every objective function $cx + hy$, the integer program can be solved as a linear program, disregarding the integrality requirement on the vector x. We call such a formulation a perfect formulation. When there are no continuous variables y, the set $\{x \in R^{n} : A'x \leq b'\}$ defined by a perfect formulation $A'x \leq b'$ is called an integral polyhedron.
+\par
+% Source PDF p. 35
+

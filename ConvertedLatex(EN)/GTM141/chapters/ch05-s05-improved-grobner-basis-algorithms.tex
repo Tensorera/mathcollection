@@ -1,0 +1,558 @@
+\section*{5.5 Improved Gröbner Basis Algorithms}\addcontentsline{toc}{section}{5.5 Improved Gröbner Basis Algorithms}
+% Source PDF p. 238
+
+In this section, we show how the combinatorial complexity of the algorithm GRÖBNER can be reduced by testing out certain S-polynomials which need not be considered. Let $K[\underline{X}]$, $T$, and $\leq$ be as in the previous section.
+
+We call $s, t \in T$ disjoint if $s$ and $t$ have no variable in common; in other words $\gcd(s, t) = 1$ in the monoid $T$. It is easy to see that this is equivalent to $\operatorname{lcm}(s, t) = st$.
+\par
+% Source PDF p. 238
+
+\noindent\textbf{Lemma 5.66} (BUCHBERGER'S FIRST CRITERION) Let $f, g \in K[\underline{X}]$ with disjoint head terms. Then $\text{spol}(f, g) \xrightarrow{*} 0$.
+
+\noindent\textit{Proof} Assume that
+
+\[
+\fitformula{f = \sum_ {i = 1} ^ {k} a _ {i} s _ {i} \quad \text { and } \quad g = \sum_ {j = 1} ^ {l} b _ {j} t _ {j},}
+\]
+
+where $a_{i}, b_{j} \in K$ with $a_{i}, b_{j} \neq 0$, and $s_{i}, t_{j} \in T$ for $1 \leq i \leq k$ and $1 \leq j \leq l$. We may assume that $s_{1} > \cdots > s_{k}$ and $t_{1} > \cdots > t_{l}$. Since $\gcd(s_{1}, t_{1}) = 1$, we must have $\operatorname{lcm}(s_{1}, t_{1}) = s_{1}t_{1}$ and thus
+
+\[
+\fitformula{\operatorname{spol} (f, g) = b _ {1} t _ {1} f - a _ {1} s _ {1} g = b _ {1} t _ {1} \sum_ {i = 2} ^ {k} a _ {i} s _ {i} - a _ {1} s _ {1} \sum_ {j = 2} ^ {l} b _ {j} t _ {j}.}
+\]
+
+We claim that the two sums have no terms in common. Indeed, if $s_{i}t_{1}=t_{j}s_{1}$ for some $2\leq i\leq k$ and $2\leq j\leq l$, then $s_{i}t_{1}$, being a common multiple of $s_{1}$ and $t_{1}$, is divided by $\operatorname{lcm}(s_{1},t_{1})=s_{1}t_{1}$. It follows that $s_{1}t_{1}\leq s_{i}t_{1}$ and thus $s_{1}\leq s_{i}$, a contradiction. Furthermore, each term in the second sum is a multiple of $\mathrm{HT}(f)$. If we now successively add
+
+\[
+\fitformula{b _ {l} t _ {l} f, b _ {l - 1} t _ {l - 1} f, \dots , b _ {2} t _ {2} f}
+\]
+
+to $\text{spol}(f,g)$, then each of these additions is a reduction step: after adding $b_{l}t_{l}f+\cdots+b_{j}t_{j}f(2<j\leq l)$, all terms $t_{j-1}s_{1},\ldots,t_{2}s_{1}$ will still be present because each of them is strictly greater than anything in $b_{l}t_{l}f+\cdots+b_{j}t_{j}f$. Algebraically speaking, reducing by means of f amounts to substituting $-\sum_{i=2}^{k}a_{i}s_{i}$ for $a_{1}s_{1}$. We see that
+
+\[
+\fitformula{\begin{array}{r l} \operatorname{spol} (f, g) & \xrightarrow [ f ]{*} b _ {1} t _ {1} \sum_ {i = 2} ^ {k} a _ {i} s _ {i} + \sum_ {j = 2} ^ {l} b _ {j} t _ {j} \sum_ {i = 2} ^ {k} a _ {i} s _ {i} \\ & = g \sum_ {i = 2} ^ {k} a _ {i} s _ {i} \\ & \xrightarrow [ g ]{*} 0. \quad \square \end{array}}
+\]
+\par
+% Source PDF p. 239
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 5.67} Use the results of the previous section on standard representations to give an alternate proof of Buchberger's first criterion.
+
+\end{exercise}
+
+The proof of the following theorem is now immediate from Theorem 5.48 and the lemma above.
+\par
+% Source PDF p. 239
+
+\noindent\textbf{Theorem 5.68} Let $G$ be a finite subset of $K[\underline{X}]$ with $0 \notin G$. Then the following are equivalent:
+
+(i) $G$ is a Gröbner basis.
+
+(ii) For all $g_1, g_2 \in G$ with non-disjoint head terms, $\operatorname{spol}(g_1, g_2) \xrightarrow[G]{*} 0$.
+
+(iii) Whenever $g_1, g_2 \in G$ with non-disjoint head terms and $h \in K[\underline{X}]$ such that $h$ is a normal form of $\operatorname{spol}(g_1, g_2)$ modulo $G$, then $h = 0$.
+
+Accordingly, the algorithms GRÖBNERTEST and GRÖBNER of Corollary 5.52 and Theorem 5.53 can be improved by placing only those pairs $\{g_{1}, g_{2}\}$ in the set B that have non-disjoint head terms.
+
+We are now in a position to see how the computation of Gröbner bases generalizes the Gaussian elimination algorithm of linear algebra. Let F be a finite subset of $K[\underline{X}]$ where each $f \in F$ has total degree at most 1. We have already remarked at the end of Section 5.1 that the algorithm REDUCTION applied to F is precisely the Gaussian elimination algorithm: it will subtract constant multiples of polynomials from others until no two polynomials have the same variable as their head term. By Buchberger's first criterion, the result is already a Gröbner basis.
+
+Buchberger's first criterion is a local criterion. It allows us to skip the testing of certain S-polynomials because we know beforehand that they will reduce to zero. The second criterion, which we discuss next, is considerably deeper. It says that certain S-polynomials can be deleted despite the fact that they might not be reducible to zero at the time when we drop them. The proof will make use of the concept of $t$-representations as discussed in the previous section.
+\par
+% Source PDF p. 239
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 5.69} Let $s, t, u \in T$. Show that the following are equivalent:
+
+(i) $t\mid \mathrm{lcm}(s,u)$
+
+(ii) $\operatorname{lcm}(s, t) \mid \operatorname{lcm}(s, u)$
+
+(iii) $\operatorname{lcm}(t, u) \mid \operatorname{lcm}(s, u)$
+
+\end{exercise}
+
+The next proposition, together with Theorem 5.64, is the theoretical basis for the second improvement of the algorithm GRÖBNER.
+\par
+% Source PDF p. 239
+
+\noindent\textbf{Proposition 5.70} (BUCHBERGER'S SECOND CRITERION) Let $F$ be a finite subset of $K[\underline{X}]$ and $g_1, p, g_2 \in K[\underline{X}]$ such that the following hold:
+
+(i) $\mathrm{HT}(p)|\mathrm{lcm}(\mathrm{HT}(g_1),\mathrm{HT}(g_2)),$ and
+
+% Source PDF p. 240
+
+(ii) $\operatorname{spol}(g_i, p)$ has a $t_i$-representation w.r.t. $F$ with
+
+\[
+\fitformula{t _ {i} <   \operatorname{lcm} \left(\mathrm{HT} (g _ {i}), \mathrm{HT} (p)\right) \quad \text {for} \quad i = 1, 2.}
+\]
+
+Then the $S$-polynomial $\mathrm{spol}(g_1, g_2)$ has a $t$-representation w.r.t. $F$ for some $t < \operatorname{lcm}(\mathrm{HT}(g_1), \mathrm{HT}(g_2))$.
+
+\noindent\textit{Proof} By assumption (ii), there are representations
+
+\[
+\fitformula{\operatorname{spol} (g _ {1}, p) = \sum_ {i = 1} ^ {k _ {1}} m _ {1 i} f _ {1 i}}
+\]
+
+with $\max \{\mathrm{HT}(m_{1i}f_{1i})\mid 1\leq i\leq k_1\} <   \mathrm{lcm}(\mathrm{HT}(g_1),\mathrm{HT}(p))$, and
+
+\[
+\fitformula{\operatorname{spol} (p, g _ {2}) = \sum_ {i = 1} ^ {k _ {2}} m _ {2 i} f _ {2 i}}
+\]
+
+with $\max\{\mathrm{HT}(m_{2i}f_{2i})\mid1\leq i\leq k_{2}\}<\operatorname{lcm}(\mathrm{HT}(p),\mathrm{HT}(g_{2}))$ as sums of monomial multiples of elements of F. By Exercise 5.69, there exist $s_{1}, s_{2}\in T$ with
+
+\[
+\fitformula{\begin{array}{r c l} s _ {1} \cdot \operatorname{lcm} \bigl (\mathrm{HT} (g _ {1}), \mathrm{HT} (p) \bigr) & = & \operatorname{lcm} \bigl (\mathrm{HT} (g _ {1}), \mathrm{HT} (g _ {2}) \bigr), \\ s _ {2} \cdot \operatorname{lcm} \bigl (\mathrm{HT} (p), \mathrm{HT} (g _ {2}) \bigr) & = & \operatorname{lcm} \bigl (\mathrm{HT} (g _ {1}), \mathrm{HT} (g _ {2}) \bigr). \end{array}}
+\]
+
+We let $a = \operatorname{HC}(g_1)$, $b = \operatorname{HC}(p)$, $c = \operatorname{HC}(g_2)$, and $u_1, v_1, u_2, v_2 \in T$ such that
+
+\[
+\fitformula{\begin{array}{r c l} \operatorname{lcm} \bigl (\mathrm{HT} (g _ {1}), \mathrm{HT} (p) \bigr) & = & u _ {1} \cdot \mathrm{HT} (g _ {1}) = v _ {1} \cdot \mathrm{HT} (p), \\ \operatorname{lcm} \bigl (\mathrm{HT} (p), \mathrm{HT} (g _ {2}) \bigr) & = & u _ {2} \cdot \mathrm{HT} (p) = v _ {2} \cdot \mathrm{HT} (g _ {2}). \end{array}}
+\]
+
+It is easy to see that $s_1v_1 = s_2u_2$, and we obtain
+
+\[
+\fitformula{\begin{array}{l l} c s _ {1} \cdot \operatorname{spol} (g _ {1}, p) + a s _ {2} \cdot \operatorname{spol} (p, g _ {2}) \\ = & c s _ {1} (b u _ {1} g _ {1} - a v _ {1} p) + a s _ {2} (c u _ {2} p - b v _ {2} g _ {2}) \\ = & c b s _ {1} u _ {1} g _ {1} - a b s _ {2} v _ {2} g _ {2} \\ = & b \cdot \operatorname{spol} (g _ {1}, g _ {2}). \end{array}}
+\]
+
+Substituting the representations of the first two S-polynomials into the equation yields
+
+\[
+\fitformula[4em]{\operatorname{spol} \left(g _ {1}, g _ {2}\right) = \frac {1}{b} \left(c s _ {1} \sum_ {i = 1} ^ {k _ {1}} m _ {1 i} f _ {1 i} + a s _ {2} \sum_ {i = 1} ^ {k _ {2}} m _ {2 i} f _ {2 i}\right).}\tag{*}
+\]
+
+By the choice of these representations, we may conclude that
+
+\[
+\fitformula{\begin{array}{r c l} s _ {1} \cdot \mathrm{HT} (m _ {1 i} f _ {1 i}) & <   & s _ {1} \cdot \operatorname{lcm} \bigl (\mathrm{HT} (g _ {1}), \mathrm{HT} (p) \bigr) \\ & = & \operatorname{lcm} \bigl (\mathrm{HT} (g _ {1}), \mathrm{HT} (g _ {2}) \bigr), \end{array}}
+\]
+
+% Source PDF p. 241
+
+for $1 \leq i \leq k_{1}$, and similarly,
+
+\[
+\fitformula{\begin{array}{r c l} s _ {2} \cdot \mathrm{HT} (m _ {2 i} f _ {2 i}) & <   & s _ {2} \cdot \operatorname{lcm} \bigl (\mathrm{HT} (p), \mathrm{HT} (g _ {2}) \bigr) \\ & = & \operatorname{lcm} \bigl (\mathrm{HT} (g _ {1}), \mathrm{HT} (g _ {2}) \bigr) \end{array}}
+\]
+
+for $1 \leq i \leq k_2$. Now if we let $t$ be the maximum of all $s_1 \cdot \mathrm{HT}(m_{1i}f_{1i})$ for $1 \leq i \leq k_1$ and $s_2 \cdot \mathrm{HT}(m_{2i}f_{2i})$ for $1 \leq i \leq k_2$, then we see that (*) is a $t$-representation of $\operatorname{spol}(g_1, g_2)$, and $t < \operatorname{lcm}(\mathrm{HT}(g_1), \mathrm{HT}(g_2))$.
+
+The above version of Buchberger's second criterion is rather convenient for correctness proofs of improved algorithms. A more general, theoretical version of the criterion will be given at the end of Section 6.1.
+
+There are at least two ways of incorporating the second criterion into the algorithm GRÖBNER. We present first the one that is most easily exhibited. The algorithm GRÖBNERNEW1 of the next theorem is based on the algorithm GRÖBNER, with the following modifications. The algorithm keeps track of which critical pairs have already been selected from the list during an execution of the while-loop. If two polynomials $g_{1}$ and $g_{2}$ in the set G have disjoint head terms, then, in view of Buchberger's first criterion, the algorithm does not even bother to put $\{g_{1}, g_{2}\}$ on the critical pair list, but it does mark that pair as having been treated. The selection of elements from the critical pair list during executions of the while-loop is governed by the strategy to prefer those pairs where the lcm of the head terms is minimal w.r.t. the term order. This strategy is commonly called the normal strategy. (See also the comments following the proof of the next theorem.) When a critical pair $\{g_{1}, g_{2}\}$ is selected from the list, the algorithm first checks if it can find $p \in G$ such that
+
+\[
+\fitformula{\mathrm{HT} (p) \mid \operatorname{lcm} \left(\mathrm{HT} \left(g _ {1}\right), \mathrm{HT} \left(g _ {2}\right)\right)}
+\]
+
+and the two pairs $\{g_{1},p\}$ and $\{p,g_{2}\}$ are marked “treated.” If this is the case, then nothing is done about $\{g_{1},g_{2}\}$. Else, the pair $\{g_{1},g_{2}\}$ is treated as in the algorithm GRÖBNER.
+
+In the algorithm GRÖBNERNEW1 of the theorem below, the marking of critical pairs already treated is achieved by creating a matrix that contains a Boolean entry for each critical pair that surfaces. This describes actual implementations of this version of the Buchberger algorithm fairly accurately. We mention that from a theoretical point of view, this matrix is superfluous: it is easy to see that a critical pair is marked “TRUE,” i.e., “already treated,” if and only if it is not on the critical pair list B.
+\par
+% Source PDF p. 241
+
+\noindent\textbf{Theorem 5.71} Let F be a finite subset of $K[\underline{X}]$. Suppose the ground field is computable and the term order on T is decidable. Then the algorithm GRÖBNERNEW1 of Table 5.6 computes a Gröbner basis G in $K[\underline{X}]$ such that $\operatorname{Id}(G) = \operatorname{Id}(F)$. The algorithm eliminates superfluous S-polynomials according to Buchberger's criteria.
+\par
+
+\section*{TABLE 5.6. Algorithm GRÖBNERNEW1}\addcontentsline{toc}{section}{TABLE 5.6. Algorithm GRÖBNERNEW1}
+% Source PDF p. 242
+
+\begingroup\small\singlespacing\parindent=0pt\relax
+\textbf{Specification:} $G \leftarrow$ GRÖBNERNEW1(F) Construction of a Gröbner basis $G$ for $\operatorname{Id}(F)$\par
+\textbf{Given:} $F =$ a finite subset of $K[\underline{X}]$\par
+\textbf{Find:} $G =$ a finite subset of $K[\underline{X}]$ such that $G$ is a Gröbner basis in $K[\underline{X}]$ with $\operatorname{Id}(G) = \operatorname{Id}(F)$\par
+\textbf{begin}\par
+$G \leftarrow$ REDUCTION(F)\par
+$B \leftarrow \{\{g_1, g_2\} \mid g_1, g_2 \in G$ with non-disjoint head terms, $g_1 \neq g_2\}$\par
+create a matrix $M$ with a Boolean entry $M(g_1, g_2)$ for each $\{g_1, g_2\}$, where $g_1, g_2 \in G$ with $g_1 \neq g_2$\par
+for all $\{g_1, g_2\}$ with $g_1, g_2 \in G$ and $g_1 \neq g_2$ do\par
+\textbf{if} $\{g_1, g_2\} \in B$ then $M(g_1, g_2) \leftarrow$ false\par
+\textbf{else} $M(g_1, g_2) \leftarrow$ true end\par
+\textbf{end}\par
+\textbf{while} $B \neq \emptyset$ do\par
+select $\{g_1, g_2\}$ from $B$ with $\operatorname{lcm}(\operatorname{HT}(g_1), \operatorname{HT}(g_2))$\par
+minimal among all pairs in $B$\par
+$B \leftarrow B \setminus \{\{g_1, g_2\}\}$\par
+$M(g_1, g_2) \leftarrow$ true\par
+\textbf{if} there does not exist $p \in G$ with:\par
+$\operatorname{HT}(p) | \operatorname{lcm}(\operatorname{HT}(g_1), \operatorname{HT}(g_2))$ and\par
+$M(g_1, p) = M(p, g_2) =$ true then\par
+$h \leftarrow \operatorname{spol}(g_1, g_2)$\par
+$h_0 \leftarrow$ some normal form of $h$ modulo $G$\par
+\textbf{if} $h_0 \neq 0$ then\par
+for all $g \in G$ do\par
+enlarge $M$ by an entry for $\{h_0, g\}$\par
+\textbf{if} $\operatorname{HT}(g), \operatorname{HT}(h_0)$ disjoint then\par
+$M(g, h_0) \leftarrow$ true\par
+\textbf{else}\par
+$B \leftarrow B \cup \{\{g, h_0\}\}$\par
+$M(g, h_0) \leftarrow$ false\par
+\textbf{end}\par
+\textbf{end}\par
+$G \leftarrow G \cup \{h_0\}$\par
+\textbf{end}\par
+\textbf{end}\par
+\textbf{end} GRÖBNERNEW1\par
+\endgroup
+
+% Source PDF p. 243
+
+\noindent\textit{Proof} The algorithm terminates since an infinite loop would be an infinite loop of the algorithm GRÖBNER. The application of REDUCTION to F at the beginning just produces a possibly different basis of the same ideal and may therefore be disregarded in the correctness proof. For correctness, we first note that as with the algorithm GRÖBNER, an invariant of the while-loop is the fact that G is finite with
+
+\[
+\fitformula{F \subseteq G \subseteq \operatorname{Id} (F),}
+\]
+
+and thus the output $G_{\text{out}}$ is a finite basis of the ideal $\operatorname{Id}(F)$. To see that it is in fact a Gröbner basis, we verify the criterion of Theorem 5.64. Assume for a contradiction that there exists a pair $\{g_1, g_2\} \in G_{\text{out}}$ such that $\text{spol}(g_1, g_2)$ does not have a $t$-representation w.r.t. $G_{\text{out}}$ for any $t < \text{lcm}(\text{HT}(g_1), \text{HT}(g_2))$. If $g_1$ and $g_2$ had disjoint head terms, then $\text{spol}(g_1, g_2)$ would reduce to 0 modulo $G_{\text{out}}$ by Lemma 5.66 and thus even have a standard representation w.r.t. $G_{\text{out}}$ by Lemma 5.60. We conclude that $\{g_1, g_2\}$ was placed on the critical pair list $B$ at some point during computation. We may assume w.l.o.g. that among all such problem pairs, $\{g_1, g_2\}$ was the first one to be selected from $B$ during an execution of the while-loop. The S-polynomial $\text{spol}(g_1, g_2)$ does not reduce to 0 modulo $G_{\text{out}}$ since otherwise it would even have a standard representation w.r.t. $G_{\text{out}}$. It follows that $\{g_1, g_2\}$ must have been tested out by the if-condition following the assignment $M(g_1, g_2) \leftarrow \text{true}$. This means that there exists $p \in G_{\text{out}}$ with
+
+\[
+\fitformula{\mathrm{HT} (p) \mid \operatorname{lcm} \left(\mathrm{HT} \left(g _ {1}\right), \mathrm{HT} \left(g _ {2}\right)\right), \quad \text { and } \quad M \left(g _ {1}, p\right) = M \left(p, g _ {2}\right) = \text { true }}
+\]
+
+at that point of the computation. We may now conclude that for i = 1, 2, either $g_{i}$ and p have disjoint head terms, or the pair $\{g_{i}, p\}$ made the list B and was selected from it at an earlier stage. By Lemma 5.66 and our choice of the pair $\{g_{1}, g_{2}\}$, $\text{spol}(g_{i}, p)$ has a $t_{i}$-representation for some $t_{i} < \text{lcm}(\text{HT}(g_{i}), \text{HT}(p))$ for i = 1, 2, and Proposition 5.70 provides the desired contradiction. $□$
+\par
+% Source PDF p. 243
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 5.72} We mentioned at the end of Section 5.3 that the plain algorithm GRÖBNER, when applied to univariate polynomials, is an unnecessarily blown-up version of the Euclidean algorithm. Show the following:
+
+(i) When GRÖBNERNEW1 is applied to univariate polynomials $f$ and $g$, it will perform the exact same back-and-forth divisions as the Euclidean algorithm.
+
+(ii) When GRÖBNERNEW1 is applied to a finite set of more than two univariate polynomials, it will act like a recursive application of the Euclidean algorithm in the sense of Lemma 1.79, proceeding by ascending degrees of the input polynomials.
+
+\end{exercise}
+
+Instead of applying REDUCTION at the beginning GRÖBNERNEW1, one may prefer to do top reductions only (or nothing at all, for that matter), but this decision does not seem to influence the computation in a major way in general.
+
+% Source PDF p. 244
+
+The normal strategy for the selection of critical pairs from B which GRÖBNERNEW1 employs has turned out to be a good one in practice, but the problem of finding the optimal strategy is not really considered settled. Another one which is often preferred will be described at the end of Section 10.3. A disadvantage of GRÖBNERNEW1 is that one is forced to adhere to the normal strategy in the following sense. The correctness of the algorithm is independent of the strategy, simply because the strategy was never mentioned in the correctness proof. If one switches to a different strategy, however, the algorithm may miss out on instances of Buchberger's second criterion. To see this, assume that at some point during computation, the pair $\{g_{1}, g_{2}\}$ is selected from B, and there is, at this time, $p \in G$ with
+
+\[
+\fitformula{\mathrm{HT} (p) \mid \operatorname{lcm} \left(\mathrm{HT} \left(g _ {1}\right), \mathrm{HT} \left(g _ {2}\right)\right).}
+\]
+
+Then Buchberger's second criterion tells us that we should treat the pairs $(g_1, p)$ and $(p, g_2)$ and test out $(g_1, g_2)$. If $g_i$ and $p$ have disjoint head terms, then we trivially have $M(g_i, p) = \mathbf{true}$ for $i = 1, 2$ and so $\{g_1, g_2\}$ is tested out. If $\operatorname{lcm}(\mathrm{HT}(g_i), \mathrm{HT}(p))$ properly divides $\operatorname{lcm}(\mathrm{HT}(g_1), \mathrm{HT}(g_2))$, then the same is true as one easily sees from the way the normal strategy works. Finally, assume that
+
+\[
+\fitformula{\operatorname{lcm} \left(\mathrm{HT} \left(g _ {1}\right), \mathrm{HT} (p)\right) = \operatorname{lcm} \left(\mathrm{HT} \left(g _ {1}\right), \mathrm{HT} \left(g _ {2}\right)\right).}
+\]
+
+Then $\mathrm{HT}(g_{2})|\mathrm{lcm}(\mathrm{HT}(g_{1}),\mathrm{HT}(p))$, and we may just as well treat the pair $\{g_{1},g_{2}\}$ first because $\{g_{1},p\}$ will test out by means of $g_{2}$. The same is true for the case
+
+\[
+\fitformula{\operatorname{lcm} \left(\mathrm{HT} (p), \mathrm{HT} (g _ {2})\right) = \operatorname{lcm} \left(\mathrm{HT} (g _ {1}), \mathrm{HT} (g _ {2})\right).}
+\]
+
+It should be clear now how the algorithm misses instances of the second criterion when a different strategy is used; it thus does not allow a fair comparison of different strategies. This problem is overcome by the second implementation GRÖBNERNEW2 of the improved Buchberger algorithm which we discuss next.
+
+The main difference between GRÖBNERNEW1 and GRÖBNERNEW2 is as follows. GRÖBNERNEW1 waits until a critical pair is up for treatment before it makes the decision whether or not that pair may be deleted on the basis of Buchberger's second criterion. GRÖBNERNEW2, by contrast, tries to eliminate critical pairs as early as possible. Moreover, it even deletes certain polynomials from the set G en route, knowing that every critical pair that they will henceforth occur in is superfluous, and that these polynomials themselves will be superfluous in the output set. The mechanisms that achieve these deletions of critical pairs and polynomials are placed in the main while-loop at the point where a new non-zero normal form h of an S-polynomial has been found and the sets B and G are about to be updated. We formulate this process as a subalgorithm named UPDATE (Table 5.7) to be called by GRÖBNERNEW2. The reason for this is that the exact same procedure is used at the beginning of GRÖBNERNEW2 for the initialization of B and G: the polynomials from the input set will be treated exactly as if they were new polynomials found by a run through the while-loop. (Here, it is of course assumed that K is computable and the term order $≤$ is decidable.)
+
+% Source PDF p. 245
+
+Before we give the algorithm GRÖBNERNEW2 and prove its correctness, we will, for a better understanding, discuss on an intuitive level why the eliminations performed by UPDATE are appropriate. If $g_{1}, h, g_{2} \in K[\underline{X}]$ are such that the equivalent conditions
+
+\[
+\fitformula{\begin{array}{l} \mathrm{HT} (h) \mid \operatorname{lcm} \bigl (\mathrm{HT} (g _ {1}), \mathrm{HT} (g _ {2}) \bigr), \\ \operatorname{lcm} \bigl (\mathrm{HT} (g _ {1}), \mathrm{HT} (h) \bigr) \mid \operatorname{lcm} \bigl (\mathrm{HT} (g _ {1}), \mathrm{HT} (g _ {2}) \bigr), \quad \text {and} \\ \operatorname{lcm} \bigl (\mathrm{HT} (h), \mathrm{HT} (g _ {2}) \bigr) \mid \operatorname{lcm} \bigl (\mathrm{HT} (g _ {1}), \mathrm{HT} (g _ {2}) \bigr) \end{array}}
+\]
+
+are satisfied, then we will refer to $(g_{1}, h, g_{2})$ as a Buchberger triple. Proposition 5.70 together with Theorem 5.64 tells us that if a Buchberger triple $(g_{1}, h, g_{2})$ shows up in a Buchberger algorithm and the pairs $\{g_{1}, h\}$ and $\{h, g_{2}\}$ have been taken care of, then the pair $\{g_{1}, g_{2}\}$ need not be treated. Now consider the special case where two of the three lcm's of head terms involved are equal, say
+
+\[
+\fitformula{\operatorname{lcm} \left(\mathrm{HT} (g _ {1}), \mathrm{HT} (h)\right) = \operatorname{lcm} \left(\mathrm{HT} (g _ {1}), \mathrm{HT} (g _ {2})\right).}
+\]
+
+Then both $(g_{1}, h, g_{2})$ and $(h, g_{2}, g_{1})$ are Buchberger triples, and we can choose either one of $\{g_{1}, g_{2}\}$ and $\{h, g_{1}\}$ for deletion. What makes the implementation of the criterion difficult is the danger of erroneously deleting both of these, first $\{g_{1}, g_{2}\}$ on account of h and then $\{h, g_{1}\}$ on account of $g_{2}$. The version GRÖBNERNEW1 solves this “two-out-of-three problem” by convincing itself explicitly, before deleting a pair, that the two other ones involved have been dealt with otherwise, either by reduction of the S-polynomial or by another instance of the criterion.
+
+Now let us look at the first while-loop of UPDATE. The loop looks at each element $\{h, g_{1}\}$ on the list of new critical pairs and tries to find another one $\{h, g_{2}\}$ still on the list such that
+
+\[
+\fitformula{\operatorname{lcm} \left(\mathrm{HT} (h), \mathrm{HT} \left(g _ {2}\right)\right) \mid \operatorname{lcm} \left(\mathrm{HT} (h), \mathrm{HT} \left(g _ {1}\right)\right).}
+\]
+
+If this is the case, then $\{h,g_{1}\}$ is deleted. This is possible because here, $(h,g_{2},g_{1})$ is a Buchberger triple. Moreover, the third pair $\{g_{1},g_{2}\}$ is not present on this list at all, and therefore the two-out-of-three trap is disabled at this point. This while-loop does, however, keep all pairs $(h,g)$ where h and g have disjoint head terms. These are all thrown out by the next while-loop on the basis of Buchberger's first criterion. The reason for keeping all of them during the first while-loop is this: If two or more pairs in C have the same lcm of head terms, so that there is a choice as to which one(s) should be deleted, then it is advantageous to try and keep one where the head terms are disjoint; that way, one eventually gets rid of all of them.
+
+% Source PDF p. 246
+
+\begingroup\small\singlespacing\parindent=0pt\relax
+\textbf{Specification:}  $(G_{\text{new}}, B_{\text{new}}) \leftarrow \text{UPDATE}(G_{\text{old}}, B_{\text{old}}, h)$\par
+Update of critical pair list and ideal basis as required by GRÖBNERNEW2\par
+\textbf{Given:} a finite subset  $G_{old}$  of  $K[\underline{X}]$, a finite set  $B_{old}$  of pairs of elements of  $K[\underline{X}]$, and  $0 \neq h \in K[\underline{X}]$\par
+\textbf{Find:} updates  $G_{new}$  of  $G_{old}$  and  $B_{new}$  of  $B_{old}$\par
+\textbf{begin}\par
+$C \leftarrow \{\{h, g\} \mid g \in G_{old}\}; \quad D \leftarrow \emptyset$\par
+\textbf{while}  $C \neq \emptyset$  do\par
+select  $\{h, g_1\}$  from C;  $C \leftarrow C \setminus \{\{h, g_1\}\}$\par
+\textbf{if}  $HT(h)$  and  $HT(g_1)$  are disjoint or\par
+(\par
+$\operatorname{lcm}(\operatorname{HT}(h), \operatorname{HT}(g_2))$  $\nmid$ $\operatorname{lcm}(\operatorname{HT}(h), \operatorname{HT}(g_1))$ for all  $\{h, g_2\} \in C$\par
+and\par
+$\operatorname{lcm}(\operatorname{HT}(h), \operatorname{HT}(g_2))$  $\nmid$ $\operatorname{lcm}(\operatorname{HT}(h), \operatorname{HT}(g_1))$ for all  $\{h, g_2\} \in D$\par
+then  $D \leftarrow D \cup \{\{h, g_1\}\}$  end\par
+\textbf{end}\par
+$E \leftarrow \emptyset$\par
+\textbf{while}  $D \neq \emptyset$  do\par
+select  $\{h, g\}$  from D;  $D \leftarrow D \setminus \{\{h, g\}\}$\par
+\textbf{if}  $HT(h)$  and  $HT(g)$  are not disjoint then\par
+$E \leftarrow E \cup \{\{h, g\}\}$  end\par
+\textbf{end}\par
+$B_{new} \leftarrow \emptyset$\par
+\textbf{while}  $B_{old} \neq \emptyset$  do\par
+select  $\{g_1, g_2\}$  from  $B_{old}; B_{old} \leftarrow B_{old} \setminus \{\{g_1, g_2\}\}$\par
+\textbf{if}  $HT(h) \nmid \operatorname{lcm}(\operatorname{HT}(g_1), \operatorname{HT}(g_2))$  or\par
+$\operatorname{lcm}(\operatorname{HT}(g_1), \operatorname{HT}(h))$ = $\operatorname{lcm}(\operatorname{HT}(g_1), \operatorname{HT}(g_2))$ or\par
+$\operatorname{lcm}(\operatorname{HT}(h), \operatorname{HT}(g_2))$ = $\operatorname{lcm}(\operatorname{HT}(g_1), \operatorname{HT}(g_2))$ then\par
+$B_{new} \leftarrow B_{new} \cup \{\{g_1, g_2\}\}$  end\par
+\textbf{end}\par
+$B_{new} \leftarrow B_{new} \cup E; G_{new} \leftarrow \emptyset$\par
+\textbf{while}  $G_{old} \neq \emptyset$  do\par
+select g from  $G_{old}; G_{old} \leftarrow G_{old} \setminus \{g\}$\par
+\textbf{if}  $HT(h) \nmid HT(g)$  then  $G_{new} \leftarrow G_{new} \cup \{g\}$  end\par
+\textbf{end}\par
+$G_{new} \leftarrow G_{new} \cup \{h\}$\par
+return($G_{new}, B_{new}$)\par
+\textbf{end} UPDATE\par
+\endgroup
+
+% Source PDF p. 247
+
+The third while-loop eliminates from the list $B_{old}$ of old pairs those pairs $\{g_{1}, g_{2}\}$ where $(g_{1}, h, g_{2})$ is a Buchberger triple. Here, UPDATE protects itself from the two-out-of-three error by dropping only those triples $(g_{1}, h, g_{2})$ where the two divisibilities
+
+\[
+\fitformula{\begin{array}{l l} \operatorname{lcm} \big (\mathrm{HT} (g _ {1}), \mathrm{HT} (h) \big) \mid \operatorname{lcm} \big (\mathrm{HT} (g _ {1}), \mathrm{HT} (g _ {2}) \big) & \text { and } \\ \operatorname{lcm} \big (\mathrm{HT} (h), \mathrm{HT} (g _ {2}) \big) \mid \operatorname{lcm} \big (\mathrm{HT} (g _ {1}), \mathrm{HT} (g _ {2}) \big) \end{array}}
+\]
+
+are proper. Using Exercise 5.69, one easily proves that then there cannot have been a divisibility between
+
+\[
+\fitformula{\operatorname{lcm} \left(\mathrm{HT} \left(g _ {1}\right), \mathrm{HT} (h)\right) \quad \text { and } \quad \operatorname{lcm} \left(\mathrm{HT} (h), \mathrm{HT} \left(g _ {2}\right)\right),}
+\]
+
+and so none of $\{h, g_1\}$ and $\{h, g_2\}$ was tested out by means of the other during the first while-loop.
+
+Next, the updated lists of the old and the new pairs are united and assigned to the output $B_{new}$. Finally, UPDATE eliminates from $G_{old}$ all those polynomials g whose head term is a multiple of the head term of h. This is legitimate for two reasons. Firstly, $\mathrm{HT}(h)|\mathrm{HT}(g)$ implies
+
+\[
+\fitformula{\mathrm{HT} (h) \mid \operatorname{lcm} (\mathrm{HT} (g), \mathrm{HT} (f))}
+\]
+
+for arbitrary $f \in K[\underline{X}]$, and so $(g, h, f)$ is a Buchberger triple for any future arrival f in G. Moreover, g will not be missed at the end because in a Gröbner basis, polynomials whose head terms are multiples of others are superfluous.
+
+Let us emphasize again that the above informal discussion of UPDATE is very far from being a correctness proof of anything.
+\par
+% Source PDF p. 247
+
+\noindent\textbf{Theorem 5.73} Let F be a finite subset of $K[\underline{X}]$. Suppose K is computable and the term order on T is decidable. Then the algorithm GRÖBNERNEW2 of Table 5.8 computes a Gröbner basis G in $K[\underline{X}]$ such that $\operatorname{Id}(G) = \operatorname{Id}(F)$. The algorithm eliminates superfluous critical pairs according to Buchberger's criteria.
+
+\noindent\textit{Proof} Termination: The first while-loop terminates trivially. An infinite number of repetitions of the second while-loop would, just as with the algorithm GRÖBNER, give rise to an infinite sequence $\{t_{k}\}_{k\in N}$ of terms with $t_{i}\nmid t_{j}$ for all i<j, contradicting Proposition 4.42 (ii) since divisibility of terms is a Dickson partial order.
+
+\noindent\textit{Correctness:} We must prove that $G_{out}$ is a Gröbner basis of $\operatorname{Id}(F)$, where $G_{out}$ is the last value of G. Let us denote by $G_{all}$ the union of all values that G ever held during computation. We claim that it suffices to prove that
+\par
+
+\section*{TABLE 5.8. Algorithm GRÖBNERNEW2}\addcontentsline{toc}{section}{TABLE 5.8. Algorithm GRÖBNERNEW2}
+% Source PDF p. 248
+
+\begingroup\small\singlespacing\parindent=0pt\relax
+\textbf{Specification:} $G \leftarrow \text{GRÖBNERNEW2}(F)$\par
+Construction of a Gröbner basis $G$ of $\text{Id}(F)$\par
+\textbf{Given:} $F =$ a finite subset of $K[\underline{X}]$\par
+\textbf{Find:} $G =$ a finite subset of $K[\underline{X}]$ such that $G$ is a Gröbner basis in\par
+$K[\underline{X}]$ with $\text{Id}(G) = \text{Id}(F)$\par
+\textbf{begin}\par
+$G \leftarrow \emptyset; \quad B \leftarrow \emptyset$\par
+\textbf{while} $F \neq \emptyset$ do\par
+select $f$ from $F$\par
+$F \leftarrow F \setminus \{f\}$\par
+$(G, B) \leftarrow \text{UPDATE}(G, B, f)$\par
+\textbf{end}\par
+\textbf{while} $B \neq \emptyset$ do\par
+select $\{g_1, g_2\}$ from $B$\par
+$B \leftarrow B \setminus \{\{g_1, g_2\}\}$\par
+$h \leftarrow$ some normal form of $\text{spol}(g_1, g_2)$ modulo $G$\par
+\textbf{if} $h \neq 0$ then $(G, B) \leftarrow \text{UPDATE}(G, B, h)$ end\par
+\textbf{end}\par
+\textbf{end} GRÖBNERNEW2\par
+\endgroup
+
+(i) $G_{\mathrm{out}} \subseteq \operatorname{Id}(F)$,
+
+(ii) $\operatorname{mult}\bigl (\mathrm{HT}(G_{\mathrm{out}})\bigr) = \operatorname{mult}\bigl (\mathrm{HT}(G_{\mathrm{all}})\bigr)$, and
+
+(iii) $G_{\mathrm{all}}$ is a Gröbner basis of $\operatorname{Id}(F)$.
+
+Indeed, from (ii) and (iii) together with Proposition 5.38, it follows that
+
+\[
+\fitformula{\operatorname{mult} \left(\mathrm{HT} \left(G _ {\text { out }}\right)\right) = \operatorname{mult} \left(\mathrm{HT} \left(G _ {\text { all }}\right)\right) = \operatorname{mult} \left(\mathrm{HT} \left(\operatorname{Id} (F)\right)\right),}
+\]
+
+and this together with (i) implies that $G_{\mathrm{out}}$ is a Gröbner basis of $\operatorname{Id}(F)$ again by Proposition 5.38. We are thus left with the task of proving statements (i)-(iii).
+
+For (ii), we first note that the inclusion “$⊆$” is trivial because clearly $G_{out} \subseteq G_{all}$. For the reverse inclusion, assume for a contradiction that there exists $g \in G_{all}$ with $\mathrm{HT}(g) \notin \mathrm{mult}(\mathrm{HT}(G_{\mathrm{out}}))$. Then in particular, $g \notin G_{out}$, and so g must have been tested out of some value of G by the last while-loop of some call of UPDATE. We may thus assume that g is the last such problem polynomial to be removed from G. Inspecting the mechanism of the last while-loop of UPDATE, we see that there exists $h \in G_{all}$ with $\mathrm{HT}(h) | \mathrm{HT}(g)$. Moreover, h either stayed in G to the very end, or else it was removed at a later point in time than g. By our choice of g, we must have $\mathrm{HT}(h) \in \mathrm{mult}(\mathrm{HT}(G_{\mathrm{out}}))$ and so $\mathrm{HT}(g) \in \mathrm{mult}(\mathrm{HT}(G_{\mathrm{out}}))$ as well, a contradiction.
+
+% Source PDF p. 249
+
+It remains to prove (i) and (iii). The reader should have no trouble verifying the following observation which will be used below: if a polynomial or a pair are placed in G or B, respectively, at some point during computation, then this is due to a call of UPDATE, and if the pair $\{g_{1}, g_{2}\}$ is being placed in B by some call of UPDATE, then each of $g_{1}$ and $g_{2}$ was placed in G by that same call or an earlier one. We claim that an invariant of both while-loops is given by
+
+\[
+\fitformula[4em]{G \subseteq \operatorname{Id} (F).}\tag{*}
+\]
+
+The inclusion clearly holds upon initialization. The first while-loop places elements of F into G, and so (*) is trivially preserved. An execution of the second while-loop places into G, if anything at all, a normal form h of an S-polynomial of a pair $(g_{1}, g_{2})$ taken from the list B. By the remark above, both $g_{1}$ and $g_{2}$ are or have been members of G before the present execution of the second while-loop, and it follows easily that $h \in \text{Id}(F)$. We have proved that (*) is indeed an invariant of the entire computation, and we immediately obtain (i) as well as the inclusion “$\text{Id}(G_{\text{all}}) \subseteq \text{Id}(F)$.” For the inclusion “$\text{Id}(F) \subseteq \text{Id}(G_{\text{all}})$,” we note that every $f \in F$ is placed into G by the call of UPDATE which follows its selection from F. This means that $F \subseteq G_{all}$, even though the elements of F need not ever be in G all at the same time. We have now proved (i), (ii), and the equality $\text{Id}(G_{\text{all}}) = \text{Id}(F)$, and thus the correctness proof is reduced to proving the rest of (iii), i.e., to the proof of the claim
+
+\[
+\fitformula{" G _ {\text { all }} \text {   is   a   Gr\"{o } bner   basis."}}
+\]
+
+The following terminology will greatly simplify the wording of the proof. Let $g_{1}, g_{2} \in G$ with $g_{1} \neq g_{2}$. The pair $\{g_{1}, g_{2}\}$ will be called good if the following holds: the S-polynomial of $g_{1}$ and $g_{2}$ either equals 0, or else it has a t-representation w.r.t. $G_{\mathrm{all}}$ for some $t < \operatorname{lcm}(\mathrm{HT}(g_{1}), \mathrm{HT}(g_{2}))$. Theorem 5.64 tells us that it now suffices to prove that every pair $\{g_{1}, g_{2}\}$ of elements of $G_{all}$ is good. There are essentially two ways for us to show that such a pair is good. Firstly, if
+
+\[
+\fitformula{\operatorname{spol} (g _ {1}, g _ {2}) \xrightarrow [ G _ {\text { all }} ]{*} 0,}
+\]
+
+then by the results of the previous section, $\operatorname{spol}(g_{1}, g_{2})$ either equals 0, or else it has a standard representation w.r.t. $G_{all}$, and in both cases, it follows that it is good. Secondly, if we can find $h \in G_{all}$ such that $(g_{1}, h, g_{2})$ is a Buchberger triple and both $\{g_{1}, h\}$ and $\{h, g_{2}\}$ are good, then Proposition 5.70 asserts that $\{g_{1}, g_{2}\}$ is good too. Now assume for a contradiction that
+
+\[
+\fitformula{V = \left\{\left\{g _ {1}, g _ {2} \right\} \mid g _ {1}, g _ {2} \in G _ {\text { all }}, g _ {1} \neq g _ {2}, \left\{g _ {1}, g _ {2} \right\} \text { not   good } \right\} \neq \emptyset .}
+\]
+
+Then the set
+
+\[
+\fitformula{\begin{array}{c} V _ {\min} = \big \{\{g _ {1}, g _ {2} \} \in V \mid \operatorname{lcm} \big (\mathrm{HT} (g _ {1}), \mathrm{HT} (g _ {2}) \big) \leq \operatorname{lcm} \big (\mathrm{HT} (h _ {1}), \mathrm{HT} (h _ {2}) \big) \\ \text {for all} \{h _ {1}, h _ {2} \} \in V \big \} \end{array}}
+\]
+
+% Source PDF p. 250
+
+is not empty either. To arrive at the desired contradiction, we distinguish three cases. We denote by $B_{all}$ the union of all values held by B during computation.
+
+Case 1: $V_{\min} \cap B_{\text{all}} \neq \emptyset$.
+
+Let $\{g_1, g_2\} \in V_{\min} \cap B_{\text{all}}$. Since $B = \emptyset$ upon termination, $\{g_1, g_2\}$ must have been removed from $B$ at some point. There are two ways that this could have happened. If $\{g_1, g_2\}$ was selected from $B$ at the beginning of some run through the second while-loop of GRÖBNERNEW2, then, in view of the fact that UPDATE always places the third component of its input into the first one, it is clear that
+
+\[
+\fitformula{\operatorname{spol} (g _ {1}, g _ {2}) \xrightarrow [ G _ {\text { all }} ]{*} 0,}
+\]
+
+and so $\{g_{1}, g_{2}\}$ is good, a contradiction. Else, $\{g_{1}, g_{2}\}$ was removed from B by the third while-loop of some call of UPDATE. This means that there exists $h \in G_{all}$ such that $(g_{1}, h, g_{2})$ is a Buchberger triple, and moreover, the divisibilities
+
+\[
+\fitformula{\begin{array}{l l} \operatorname{lcm} \bigl (\mathrm{HT} (g _ {1}), \mathrm{HT} (h) \bigr) | \operatorname{lcm} \bigl (\mathrm{HT} (g _ {1}), \mathrm{HT} (g _ {2}) \bigr) & \text {and} \\ \operatorname{lcm} \bigl (\mathrm{HT} (h), \mathrm{HT} (g _ {2}) \bigr) | \operatorname{lcm} \bigl (\mathrm{HT} (g _ {1}), \mathrm{HT} (g _ {2}) \bigr) \end{array}}
+\]
+
+are both proper. It follows that
+
+\[
+\fitformula{\begin{array}{l} \operatorname{lcm} \bigl (\mathrm{HT} (g _ {1}), \mathrm{HT} (h) \bigr) <   \operatorname{lcm} \bigl (\mathrm{HT} (g _ {1}), \mathrm{HT} (g _ {2}) \bigr) \quad \text { and } \\ \operatorname{lcm} \bigl (\mathrm{HT} (h), \mathrm{HT} (g _ {2}) \bigr) <   \operatorname{lcm} \bigl (\mathrm{HT} (g _ {1}), \mathrm{HT} (g _ {2}) \bigr), \end{array}}
+\]
+
+and so the pairs $\{g_1, h\}$ and $\{h, g_2\}$ are good because $\{g_1, g_2\} \in V_{\min}$. We see that again $\{g_1, g_2\}$ is good, a contradiction.
+
+For the next case, we denote by $C_{all}$ the union of all values held by C, where the union ranges over all calls of UPDATE made by GRÖB-NERNEW2.
+
+Case 2: $V_{\min} \cap B_{\text{all}} = \emptyset$ and $V_{\min} \cap C_{\text{all}} \neq \emptyset$.
+
+Let $\{h, g_1\} \in V_{\min} \cap C_{\text{all}}$. Then $\{h, g_1\}$ was placed in $C$ by a certain call of UPDATE which we will refer to as the present call, and we may assume that this is the first call of UPDATE that ever places an element of $V_{\min}$ in $C$. If $\{h, g_1\}$ was passed on to $D$ and then to $E$, then it ended up in $B_{\text{new}}$ and thus in $B_{\text{all}}$, and so it is good by our assumption $V_{\min} \cap B_{\text{all}} = \emptyset$, a contradiction. If it was passed on to $D$ but not to $E$, then the head terms of $h$ and $g_1$ are disjoint, and so
+
+\[
+\fitformula{\operatorname{spol} (h, g _ {1}) \xrightarrow [ G _ {\text { all }} ]{*} 0}
+\]
+
+by Lemma 5.66, which means that $\{h,g_{1}\}$ is good, again a contradiction. It remains to treat the case where $\{h,g_{1}\}$ is tested out by the first while-loop of UPDATE. It is not hard to see from the mechanism of this loop that there must exist a pair $\{h,g_{2}\}\in C$ which is passed on to D and satisfies
+
+\[
+\fitformula{\operatorname{lcm} \left(\mathrm{HT} (h), \mathrm{HT} \left(g _ {2}\right)\right) \mid \operatorname{lcm} \left(\mathrm{HT} (h), \mathrm{HT} \left(g _ {1}\right)\right)}
+\]
+
+% Source PDF p. 251
+
+We see that $(h,g_{2},g_{1})$ is a Buchberger triple. Since $g_{2}$ is in the first component G of the input of the present call of UPDATE, it must be in $G_{all}$. To arrive at the desired contradiction “$\{h,g_{1}\}$ good,” we must thus prove that $\{h,g_{2}\}$ and $\{g_{2},g_{1}\}$ are both good.
+
+As for $\{h, g_2\}$, there are two possibilities. If the divisibility
+
+\[
+\fitformula{\operatorname{lcm} \left(\mathrm{HT} (h), \mathrm{HT} \left(g _ {2}\right)\right) \mid \operatorname{lcm} \left(\mathrm{HT} (h), \mathrm{HT} \left(g _ {1}\right)\right)}
+\]
+
+is proper, then $\{h, g_2\}$ is good by the same argument that was used in Case 1 above. If the two lcm's are equal, then $\{h, g_2\} \in V$ implies $\{h, g_2\} \in V_{\min}$. But $\{h, g_2\}$ was passed on to $D$, and we have already argued that no element of $V_{\min} \cap C$ can have been passed on to $D$ in the present case. So again, $\{h, g_2\}$ must be good.
+
+For $\{g_2, g_1\}$, we are looking at the same two possibilities. If the divisibility
+
+\[
+\fitformula{\operatorname{lcm} \bigl (\mathrm{HT} (g _ {2}), \mathrm{HT} (g _ {1}) \bigr) \mid \operatorname{lcm} \bigl (\mathrm{HT} (h), \mathrm{HT} (g _ {1}) \bigr)}
+\]
+
+is proper, then $\{g_2, g_1\}$ is good by the same argument as above. If the two lcm's are equal, then as before, $\{g_2, g_1\} \in V$ implies $\{g_2, g_1\} \in V_{\min}$. But $g_1$ and $g_2$ are in the value of $G$ that is passed to the present call of UPDATE, and so they must both have been placed in $G$ by earlier calls of UPDATE. These two placements happened in a certain order, and when the second one of $g_1$ and $g_2$ arrived, the first one was still there because otherwise they would not now both be in $G$. This means that when the second one arrived, the pair $\{g_2, g_1\}$ was placed in $C$ by that call of UPDATE. But we are talking about an earlier call of UPDATE than the present one, and so $\{g_2, g_1\}$ cannot be in $V_{\min} \cap C_{\text{all}}$ by the chronologically minimal choice of $\{h, g_1\}$. So $\{g_2, g_1\}$ cannot be in $V_{\min}$ and hence not in $V$ by the remark above, which means that it is good.
+
+Case 3: $V_{\min} \cap B_{\text{all}} = \emptyset$ and $V_{\min} \cap C_{\text{all}} = \emptyset$.
+
+Let $\leq_{\mathbf{c}}$ be the chronological order on $G_{\mathrm{all}}$, where $g_{1} \leq_{\mathbf{c}} g_{2}$ iff $g_{1} = g_{2}$ or $g_{1}$ was placed in $G$ by an earlier call of UPDATE than $g_{2}$. To every pair in $V_{\min}$, we assign an ordered pair with the same entries such that the first component of the ordered pair is chronologically less than the second one. We denote the set of ordered pairs thus obtained by $V_{\min}^{\mathrm{ord}}$, and we consider the "lexicographical-chronological" order $\leq_{\mathbf{lc}}$ on $V_{\min}^{\mathrm{ord}}$, where
+
+\[
+\fitformula{\begin{array}{l l} (g _ {1}, g _ {2}) \leq_ {\mathrm{lc}} (h _ {1}, h _ {2}) & \text {iff} \quad g _ {1} <   _ {\mathrm{c}} h _ {1}, \quad \text {or} \\ & g _ {1} = h _ {1} \text {and} g _ {2} \leq_ {\mathrm{c}} h _ {2}. \end{array}}
+\]
+
+Let now $(g_{1}, g_{2})$ be the $\leq_{lc}$-last element of $V_{min}^{ord}$. Then $g_{1}$ must have been tested out of G by the last while-loop of some call of UPDATE, and this must have happened before $g_{2}$ was placed in G, because otherwise $g_{2}$ would have met $g_{1}$ when the former was placed in G, and so the pair $\{g_{1}, g_{2}\}$ would have been placed in C which is not the case by the assumption
+
+% Source PDF p. 252
+
+$V_{\min} \cap C_{\text{all}} = \emptyset$. After $g_1$ was removed from $G$, the same call of UPDATE placed into $G$ a polynomial $h$ with $\text{HT}(h) | \text{HT}(g_1)$, and we see that
+
+\[
+\fitformula{\mathrm{HT} (h) \mid \operatorname{lcm} \left(\mathrm{HT} \left(g _ {1}\right), \mathrm{HT} \left(g _ {2}\right)\right),}
+\]
+
+which means that $(g_{1}, h, g_{2})$ is a Buchberger triple. To arrive at the desired contradiction“$\{g_{1}, g_{2}\}$ good,” it thus once again suffices to prove that $\{g_{1}, h\}$ and $\{h, g_{2}\}$ are both good.
+
+For $\{g_1, h\}$, we first note that properness of the divisibility
+
+\[
+\fitformula{\operatorname{lcm} \left(\mathrm{HT} (g _ {1}), \mathrm{HT} (h)\right) \mid \operatorname{lcm} \left(\mathrm{HT} (g _ {1}), \mathrm{HT} (g _ {2})\right)}
+\]
+
+implies that $\{g_1, h\}$ is good by a now familiar argument. If these lcm's are equal, then $\{g_1, h\} \in V$ implies $\{g_1, h\} \in V_{\min}$. But $h$ was the polynomial that was responsible for eliminating $g_1$ from $G$, and so the pair $\{g_1, h\}$ was placed in $C$ at the beginning of that same call of UPDATE. The case assumption $V_{\min} \cap C_{\text{all}} = \emptyset$ thus implies that $\{g_1, h\}$ is good.
+
+As for $\{h, g_2\}$, we can argue as before that properness of the divisibility
+
+\[
+\fitformula{\operatorname{lcm} \left(\mathrm{HT} (h), \mathrm{HT} \left(g _ {2}\right)\right) \mid \operatorname{lcm} \left(\mathrm{HT} \left(g _ {1}\right), \mathrm{HT} \left(g _ {2}\right)\right)}
+\]
+
+implies that $\{h, g_2\}$ is good, and that in the remaining case of equality of these lcm's, $\{h, g_2\} \in V$ implies $\{h, g_2\} \in V_{\min}$. In order to prove that $\{h, g_2\}$ is good in this last case, we need to look at the chronological order of arrivals and departures in the set $G$:
+
+\[
+\fitformula{\begin{array}{c c c c c c c} g _ {1} \text {in} & \longrightarrow & g _ {1} \text {out} \\ & & h \text {in} & \longrightarrow & (\text {possibly} h \text {out}) & \longrightarrow & g _ {2} \text {in}. \end{array}}
+\]
+
+We see that if $\{h, g_2\}$ were in $V_{\min}$, then the corresponding element of $V_{\min}^{\text{ord}}$ would be $(h, g_2)$, and moreover, we would have $(g_1, g_2) <_{\text{lc}} (h, g_2)$ which is impossible by the choice of $(g_1, g_2)$ as the $\leq_{\text{lc}}$-last element of $V_{\min}^{\text{ord}}$. We have proved that $\{h, g_2\}$ is good. $\square$
+
+It is clear that the exploitation of Buchberger's second criterion by the algorithm GRÖBNERNEW2 does not have the kind of dependence on the selection strategy of critical pairs that we found in GRÖBNERNEW1. It should be noted though that there is always a certain random dependence: for any pair $\{g_{1}, g_{2}\}$ that is on the critical pair list at some point, there may, in the unforeseeable future, appear an h such that $(g_{1}, h, g_{2})$ is a Buchberger triple, and a strategy that happens to hold $\{g_{1}, g_{2}\}$ long enough will exploit this instance, while others may not. This phenomenon also makes it hard to make precise a statement like "GRÖBNERNEW1 and GRÖBNERNEW2 exploit the second criterion equally well."
+\par
+% Source PDF p. 252
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 5.74} Find reasons to support the statement “GRÖBNERNEW2 does not blatantly miss instances of the second criterion.” (Hint: Use the fact that if $(g_{1}, h, g_{2})$ is a Buchberger triple and
+
+\[
+\fitformula{\operatorname{lcm} \left(\mathrm{HT} (g _ {1}), \mathrm{HT} (h)\right) = \operatorname{lcm} \left(\mathrm{HT} (g _ {1}), \mathrm{HT} (g _ {2})\right),}
+\]
+
+then $(h, g_2, g_1)$ is a Buchberger triple too.)
+
+\end{exercise}
+
+% Source PDF p. 253
+
+It is perhaps noteworthy that GRÖBNERNEW2 keeps the set G top-reduced throughout the computation; so if one wishes to pass to the reduced Gröbner basis afterwards, then one may skip the elimination of polynomials whose head terms are multiples of others in the algorithm REDGRÖBNER.
+
+Finally, we mention that the term order relative to which the Gröbner basis is computed can have dramatic effects on the running time of the algorithm; since one often needs just some Gröbner basis, it is therefore desirable to be able to make an intelligent choice of the term order. When the normal strategy is used, then the algorithm tends to run faster for total degree orders than for lexicographical orders. Among all total degree orders, a good choice is the one that breaks ties according to an inverted lexicographical order. (This is sometimes referred to as the Buchberger order.) If a lexicographical order is desired without an a priori preference for the variable ordering, then the best choice in general seems to be the following. For $1 \leq i \leq n$, let $D_{i} = \{\deg_{X_{i}}(f) \mid f \in F\}$ where F is the input set. Let $\leq$ be a lexicographical term order such that $D_{i} \succeq D_{j}$ implies $X_{i} \ll X_{j}$, where $\succeq$ is the linear order on $\mathcal{P}_{\mathrm{fin}}(\mathbb{N})$ induced by the natural order on N according to Theorem 4.69. In other words, a variable is placed lexicographically low if it occurs with a high degree in F. In case of a tie, variables that occur in larger numbers should be placed lexicographically lower. Then the algorithm tends to run faster for $\leq$ than for any other lexicographical term order.
+\par
+

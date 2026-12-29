@@ -1,0 +1,426 @@
+\section*{4.1 Difference Methods: Discretization of Differential Equations}\addcontentsline{toc}{section}{4.1 Difference Methods: Discretization of Differential Equations}
+% Source PDF p. 71
+
+The basic idea of the difference methods consists in replacing the given differential equation by a difference equation with step size h and trying to show that for $h \rightarrow 0$, the solutions of the difference equations converge to a solution of the differential equation. This is a constructive method that in particular is often applied for the numerical (approximative) computation of solutions of differential equations. In order to show the essential aspects of this method in a setting that is as simple as possible, we consider only the Laplace equation
+
+\[
+\pdefit{\dimexpr\linewidth-5.8em\relax}{\Delta u = 0}\tag{4.1.1}
+\]
+in a bounded domain in $\Omega$ in $\mathbb{R}^d$. We cover $\mathbb{R}^d$ with an orthogonal grid of mesh size $h > 0$; i.e., we consider the points or vertices
+
+\[
+\pdefit{\dimexpr\linewidth-5.8em\relax}{\left(x^{1}, \dots , x^{d}\right) = \left(n_{1} h, \dots , n_{d} h\right)}\tag{4.1.2}
+\]
+with $n_1, \ldots, n_d \in \mathbb{Z}$. The set of these vertices is called $\mathbb{R}_h^d$, and we put
+
+\[
+\pdefit{\dimexpr\linewidth-5.8em\relax}{\bar {\Omega}_{h} := \Omega \cap \mathbb {R}_{h}^{d}.}\tag{4.1.3}
+\]
+
+We say that $x = (n_1h, \ldots, n_d h)$ and $y = (m_1h, \ldots, m_d h)$ (all $n_i, m_j \in \mathbb{Z}$) are neighbors if
+
+\[
+\pdefit{\dimexpr\linewidth-5.8em\relax}{\sum_{i = 1}^{d} | n_{i} - m_{i} | = 1,}\tag{4.1.4}
+\]
+or equivalently
+
+\[
+\pdefit{\dimexpr\linewidth-5.8em\relax}{| x - y | = h.}\tag{4.1.5}
+\]
+
+% Source PDF p. 72
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.55\linewidth,height=.32\textheight,keepaspectratio]{images/71cfbf2a26210947e93f1fc01b4a9d3dcdb0ead3dee2a9c3584ea4b1dbb3a2aa.jpg}\par\smallskip \textbf{Fig. 4.1} $x$ (cross) and its neighbors (open dots) and an edge path in $\bar{\Omega}_h$ (heavy line) and vertices from $\Gamma_h$ (solid dots)
+\end{minipage}
+\end{center}
+
+The straight lines between neighboring vertices are called edges. A connected union of edges for which every vertex is contained in at most two edges is called an edge path (see Fig. 4.1).
+
+The boundary vertices of $\bar{\Omega}_{h}$ are those vertices of $\bar{\Omega}_{h}$ for which not all their neighbors are contained in $\bar{\Omega}_{h}$. Let $\Gamma_{h}$ be the set of boundary vertices. Vertices in $\bar{\Omega}_{h}$ that are not boundary vertices are called interior vertices. The set of interior vertices is called $\Omega_{h}$.
+
+We suppose that $\Omega_{h}$ is discretely connected, meaning that any two vertices in $\Omega_{h}$ can be connected by an edge path in $\Omega_{h}$. We consider a function
+
+\[
+\pdefit{\linewidth}{u: \bar {\Omega}_{h} \to \mathbb {R}}
+\]
+and put, for $i = 1, \ldots, d$, $x = (x^{1}, \ldots, x^{d}) \in \Omega_{h}$,
+
+\[
+\pdefit{\dimexpr\linewidth-5.8em\relax}{\begin{array}{l} u_{i} (x) := \frac{1}{h} \left(u (x^{1}, \ldots , x^{i - 1}, x^{i} + h, x^{i + 1}, \ldots , x^{d}) - u (x^{1}, \ldots , x^{d})\right), \\ u_{i} (x) := \frac{1}{h} \left(u (x^{1}, \ldots , x^{d}) - u (x^{1}, \ldots , x^{i - 1}, x^{i} - h, x^{i + 1}, \ldots , x^{d})\right). \end{array}}\tag{4.1.6}
+\]
+
+Thus, $u_{i}$ and $u_{\overline{i}}$ are the forward and backward difference quotients in the ith coordinate direction. Analogously, we define higher-order difference quotients, for example,
+
+\[
+\pdefit{\dimexpr\linewidth-5.8em\relax}{\begin{array}{l} u_{i \bar {i}} (x) = u_{\bar {i} i} (x) = (u_{\bar {i}})_{i} (x) \\ \qquad = \frac{1}{h^{2}} \big (u (x^{1}, \ldots , x^{i} + h, \ldots , x^{d}) - 2 u (x^{1}, \ldots , x^{d}) \\ \qquad + u (x^{1}, \ldots , x^{i} - h, \ldots , x^{d}) \big). \end{array}}\tag{4.1.7}
+\]
+
+If we wish to emphasize the dependence on the mesh size $h$, we write $u^h, u_i^h, u_{i}^h$ in place of $u, u_i, u_{i\overline{i}}$, etc.
+
+% Source PDF p. 73
+
+The main reason for considering difference quotients, of course, is that for functions that are differentiable up to the appropriate order, for $h \rightarrow 0$, the difference quotients converge to the corresponding derivatives. For example, for $u \in C^{2}(\Omega)$,
+
+\[
+\pdefit{\dimexpr\linewidth-5.8em\relax}{\lim_{h \rightarrow 0} u_{i \bar {i}}^{h} (x_{h}) = \frac{\partial^{2}}{(\partial x^{i})^{2}} u (x),}\tag{4.1.8}
+\]
+if $x_{h} \in \Omega_{h}$ tends to $x \in \Omega$ for $h \to 0$. Consequently, we approximate the Laplace equation
+
+\[
+\pdefit{\linewidth}{\Delta u = 0 \quad \text{ in } \Omega}
+\]
+by the difference equation
+
+\[
+\pdefit{\dimexpr\linewidth-5.8em\relax}{\mitDelta_{h} u^{h} := \sum_{i = 1}^{d} u_{i \overline {{i}}}^{h} = 0 \quad \text{ in } \mitOmega_{h},}\tag{4.1.9}
+\]
+and we call this equation the discrete Laplace equation. Our aim now is to solve the Dirichlet problem for the discrete Laplace equation
+
+\[
+\pdefit{\dimexpr\linewidth-5.8em\relax}{\begin{array}{r l} \mitDelta_{h} u^{h} = 0 & \text{in} \mitOmega_{h}, \\ u^{h} = g^{h} & \text{on} \mitGamma_{h}, \end{array}}\tag{4.1.10}
+\]
+and to show that under appropriate assumptions, the solutions $u^{h}$ converge for $h \rightarrow 0$ to a solution of the Dirichlet problem
+
+\[
+\pdefit{\dimexpr\linewidth-5.8em\relax}{\begin{array}{r l} \Delta u = 0 & \text{in} \Omega , \\ u = g & \text{on} \partial \Omega , \end{array}}\tag{4.1.11}
+\]
+where $g^{h}$ is a discrete approximation of g. Considering the values of $u^{h}$ at the vertices of $\Omega_{h}$ as unknowns, (4.1.10) leads to a linear system with the same number of equations as unknowns. Those equations that come from vertices all of whose neighbors are interior vertices themselves are homogeneous, while the others are inhomogeneous.
+
+It is a remarkable and useful fact that many properties of the Laplace equation continue to hold for the discrete Laplace equation. We start with the discrete maximum principle:
+\par
+% Source PDF p. 73
+
+\par\medskip\noindent\textbf{Theorem 4.1.1.} Suppose
+
+\[
+\pdefit{\linewidth}{\Delta_{h} u^{h} \geq 0 \text{ in } \Omega_{h},}
+\]
+where $\Omega_{h}$, as always, is supposed to be discretely connected. Then
+
+\[
+\pdefit{\dimexpr\linewidth-5.8em\relax}{\max_{\bar {\Omega}_{h}} u^{h} = \max_{\Gamma_{h}} u^{h}.}\tag{4.1.12}
+\]
+
+If the maximum is assumed at an interior point, then $u^{h}$ has to be constant.
+
+% Source PDF p. 74
+
+\noindent\emph{Proof.} Let $x_{0}$ be an interior vertex, and let $x_{1},\ldots,x_{2d}$ be its neighbors. Then
+
+\[
+\pdefit{\dimexpr\linewidth-5.8em\relax}{\Delta_{h} u^{h} (x) = \frac{1}{h^{2}} \left(\sum_{\alpha = 1}^{2 d} u^{h} \left(x_{\alpha}\right) - 2 d u^{h} \left(x_{0}\right)\right).}\tag{4.1.13}
+\]
+
+If $\Delta_h u^h(x) \geq 0$, then
+
+\[
+\pdefit{\dimexpr\linewidth-5.8em\relax}{u^{h} (x_{0}) \leq \frac{1}{2 d} \sum_{\alpha = 1}^{2 d} u^{h} (x_{\alpha}),}\tag{4.1.14}
+\]
+i.e., $u^{h}(x_{0})$ is not bigger than the arithmetic mean of the values of $u^{h}$ at the neighbors of $x_{0}$. This implies
+
+\[
+\pdefit{\dimexpr\linewidth-5.8em\relax}{u^{h} (x_{0}) \leq \max_{\alpha = 1, \dots , 2 d} u^{h} (x_{\alpha}),}\tag{4.1.15}
+\]
+with equality only if
+
+\[
+\pdefit{\dimexpr\linewidth-5.8em\relax}{u^{h} (x_{0}) = u^{h} (x_{\alpha}) \quad \text{ for all } \alpha \in \{1, \dots , 2 d \}.}\tag{4.1.16}
+\]
+
+Thus, if u assumes an interior maximum at a vertex $x_{0}$, it does so at all neighbors of $x_{0}$ as well, and repeating this reasoning, then also at all neighbors of neighbors, etc. Since $\Omega_{h}$ is discretely connected by assumption, $u_{h}$ has to be constant in $\bar{\Omega}_{h}$. This is the strong maximum principle, which in turn implies the weak maximum principle (4.1.12).
+\par
+% Source PDF p. 74
+
+\par\medskip\noindent\textbf{Corollary 4.1.1.} The discrete Dirichlet problem
+
+\[
+\pdefit{\linewidth}{\begin{array}{r l} \mitDelta_{h} u^{h} = 0 & \text{in} \mitOmega_{h}, \\ u^{h} = g^{h} & \text{on} \mitGamma^{h}, \end{array}}
+\]
+for given $g^{h}$ has at most one solution.
+
+\noindent\emph{Proof.} This follows in the usual manner by applying the maximum principle to the difference of two solutions. $\square$
+
+It is remarkable that in the discrete case this uniqueness result already implies an existence result:
+\par
+% Source PDF p. 74
+
+\par\medskip\noindent\textbf{Corollary 4.1.2.} The discrete Dirichlet problem
+
+\[
+\pdefit{\linewidth}{\begin{array}{r l} \mitDelta_{h} u^{h} = 0 & \text{in} \mitOmega_{h}, \\ u^{h} = g^{h} & \text{on} \mitGamma^{h}, \end{array}}
+\]
+admits a unique solution for each $g^{h} : \Gamma_{h} \to R$.
+
+% Source PDF p. 75
+
+\noindent\emph{Proof.} As already observed, the discrete problem constitutes a finite system of linear equations with the same number of equations and unknowns. Since by Corollary 4.1.1, for homogeneous boundary data $g^{h} = 0$, the homogeneous solution $u^{h} = 0$ is the unique solution, the fundamental theorem of linear algebra implies the existence of a solution for an arbitrary right-hand side, i.e., for arbitrary $g^{h}$. \ensuremath{\square}
+
+The solution of the discrete Poisson equation
+
+\[
+\pdefit{\dimexpr\linewidth-5.8em\relax}{\Delta_{h} u^{h} = f^{h} \quad \text{ in } \Omega^{h}}\tag{4.1.17}
+\]
+with given $f^{h}$ is similarly simple; here, without loss of generality, we consider only the homogeneous boundary condition
+
+\[
+\pdefit{\dimexpr\linewidth-5.8em\relax}{u^{h} = 0 \quad \text{ on } \Gamma^{h},}\tag{4.1.18}
+\]
+because an inhomogeneous condition can be treated by adding a solution of the corresponding discrete Laplace equation.
+
+In order to represent the solution, we shall now construct a Green function $G^{h}(x,y)$. For that purpose, we consider a particular $f^{h}$ in (4.1.17), namely,
+
+\[
+\pdefit{\linewidth}{f^{h} (x) = \left\{ \begin{array}{l l} 0 & \text{ for } x \neq y, \\ \frac{1}{h^{2}} & \text{ for } x = y, \end{array} \right.}
+\]
+for given $y \in \mitOmega_{h}$. Then $G^{h}(x, y)$ is defined as the solution of (4.1.17) and (4.1.18) for that $f^{h}$. The solution for an arbitrary $f^{h}$ is then obtained as
+
+\[
+\pdefit{\dimexpr\linewidth-5.8em\relax}{u^{h} (x) = h^{2} \sum_{y \in \Omega_{h}} G^{h} (x, y) f^{h} (y).}\tag{4.1.19}
+\]
+
+In order to show that solutions of the discrete Laplace equation $\Delta_{h}u^{h}=0$ in $\Omega_{h}$ for $h\to0$ converge to a solution of the Laplace equation $\Delta u=0$ in $\Omega$, we need estimates for the $u^{h}$ that do not depend on h. It turns out that as in the continuous case, such estimates can be obtained with the help of the maximum principle. Namely, for the symmetric difference quotient
+
+\[
+\pdefit{\dimexpr\linewidth-5.8em\relax}{\begin{array}{l} u_{\bar {i}} (x) := \frac{1}{2 h} \big (u (x^{1}, \ldots , x^{i - 1}, x^{i} + h, x^{i + 1}, \ldots , x^{d}) \\ \qquad \qquad - u (x^{1}, \ldots , x^{i - 1}, x^{i} - h, x^{i + 1}, \ldots , x^{d}) \big) \\ = \frac{1}{2} \left(u_{\bar {i}} (x) + u_{\bar {i}} (x)\right), \end{array}}\tag{4.1.20}
+\]
+we may prove in complete analogy with Corollary 2.2.7 the following result:
+\par
+% Source PDF p. 75
+
+\par\medskip\noindent\textbf{Lemma 4.1.1.} Suppose that in $\Omega_h$,
+
+\[
+\pdefit{\dimexpr\linewidth-5.8em\relax}{\Delta_{h} u^{h} (x) = f^{h} (x).}\tag{4.1.21}
+\]
+
+% Source PDF p. 76
+
+Let $x_0 \in \Omega_h$, and suppose that $x_0$ and all its neighbors have distance greater than or equal to $R$ from $\Gamma_h$. Then
+
+\[
+\pdefit{\dimexpr\linewidth-5.8em\relax}{\left| u_{\tilde {t}}^{h} (x_{0}) \right| \leq \frac{d}{R} \max_{\Omega_{h}} \left| u^{h} \right| + \frac{R}{2} \max_{\Omega_{h}} \left| f^{h} \right|.}\tag{4.1.22}
+\]
+
+\noindent\emph{Proof.} Without loss of generality $i = 1$, $x_0 = 0$. We put
+
+\[
+\pdefit{\linewidth}{\mu := \max_{\Omega_{h}} \left| u^{h} \right|, M := \max_{\Omega_{h}} \left| f^{h} \right|.}
+\]
+
+We consider once more the auxiliary function
+
+\[
+\pdefit{\linewidth}{v^{h} (x) := \frac{\mu}{R^{2}} | x |^{2} + x^{1} (R - x^{1}) \left(\frac{\mathrm{d} \mu}{R^{2}} + \frac{M}{2}\right).}
+\]
+
+Because of
+
+\[
+\pdefit{\linewidth}{\Delta_{h} | x |^{2} = \sum_{i = 1}^{d} \frac{1}{h^{2}} \left((x^{i} + h)^{2} + (x^{i} - h)^{2} - 2 (x^{i})^{2}\right) = 2 d,}
+\]
+we have again
+
+\[
+\pdefit{\linewidth}{\Delta_{h} v^{h} (x) = - M}
+\]
+as well as
+
+\[
+\pdefit{\linewidth}{v^{h} (0, x^{2}, \dots , x^{d}) \geq 0 \quad \text{ for all } x^{2}, \dots , x^{d},}
+\]
+
+\[
+\pdefit{\linewidth}{v^{h} (x) \geq \mu \quad \text{ for } | x | \geq R, \quad 0 \leq x^{1} \leq R.}
+\]
+
+Furthermore, for $\bar{u}^{h}(x):=\frac{1}{2}(u^{h}(x^{1},\ldots,x^{d})-u^{h}(-x^{1},x^{2},\ldots,x^{d}))$,
+
+$\left|\Delta_h\bar{u}^h (x)\right|\leq M$ for those $x\in \Omega_h$, for which this expression is defined,
+
+\[
+\pdefit{\linewidth}{\bar {u}^{h} (0, x^{2}, \dots , x^{d}) = 0 \quad \text{ for all } x^{2}, \dots , x^{d},}
+\]
+
+\[
+\pdefit{\linewidth}{\left| \bar {u}^{h} (x) \right| \leq \mu \quad \text{ for } | x | \geq R, \quad x^{1} \geq 0.}
+\]
+
+On the discretization $B_{h}^{+}$ of the half-ball $B^{+} := \{|x| \leq R, x^{1} > 0\}$, we thus have
+
+\[
+\pdefit{\linewidth}{\Delta_{h} \left(v^{h} \pm \bar {u}^{h}\right) \leq 0}
+\]
+as well as
+
+\[
+\pdefit{\linewidth}{v^{h} \pm \bar {u}^{h} \geq 0 \quad \text{ on the discrete boundary of } B_{h}^{+}}
+\]
+
+% Source PDF p. 77
+
+(in order to be precise, here one should take as the discrete boundary all vertices in the exterior of $B^{+}$ that have at least one neighbor in $B^{+}$). The maximum principle (Theorem 4.1.1) yields
+
+\[
+\pdefit{\linewidth}{\left| \bar {u}^{h} \right| \leq v^{h} \quad \text{ in } B_{h}^{+},}
+\]
+and hence
+
+\[
+\pdefit{\linewidth}{\begin{array}{l}\displaystyle \big | u_{\tilde {i}}^{h} (0) \big | = \frac{1}{h} \big | \bar {u}^{h} (h, 0, \ldots , 0) \big | \leq \frac{1}{h} v^{h} (h, 0, \ldots , 0) \\ \displaystyle \leq \frac{d\mu}{R}+\frac{R}{2}M+\frac{\mu}{R^2}(1-d)h. \end{array}}
+\]
+
+For solutions of the discrete Laplace equation
+
+\[
+\pdefit{\dimexpr\linewidth-5.8em\relax}{\Delta_{h} u^{h} = 0 \quad \text{ in } \Omega_{h},}\tag{4.1.23}
+\]
+we then inductively get estimates for higher-order difference quotients, because if $u^{h}$ is a solution, so are all difference quotients $u_{i}^{h}, u_{i}^{h}, u_{i}^{h}u_{i\overline{i}}^{h}, u_{i\overline{i}}^{h}$, etc. For example, from (4.1.22) we obtain for a solution of (4.1.23) that if $x_0$ is far enough from the boundary $\Gamma_h$, then
+
+\[
+\pdefit{\dimexpr\linewidth-5.8em\relax}{\left| u_{\tilde {t} \tilde {t}}^{h} (x_{0}) \right| \leq \frac{d}{R} \max_{\Omega_{h}} \left| u_{\tilde {t}}^{h} \right| \leq \frac{d^{2}}{R^{2}} \max_{\bar {\Omega}_{h}} \left| u^{h} \right| = \frac{d^{2}}{R^{2}} \max_{\Gamma_{h}} \left| u^{h} \right|.}\tag{4.1.24}
+\]
+
+Thus, by induction, we can bound difference quotients of any order, and we obtain the following theorem:
+\par
+% Source PDF p. 77
+
+\par\medskip\noindent\textbf{Theorem 4.1.2.} If all solutions $u^h$ of
+
+\[
+\pdefit{\linewidth}{\mitDelta_{h} u^{h} = 0 \quad \text{ in } \mitOmega_{h}}
+\]
+are bounded independently of h (i.e., $\max_{\Gamma_{h}}|u^{h}|\leq\mu$), then in any subdomain $\tilde{\Omega}\subset\subset\Omega$, some subsequence of $u^{h}$ converges to a harmonic function as $h\to0$.
+
+Convergence here first means convergence with respect to the supremum norm, i.e.,
+
+\[
+\pdefit{\linewidth}{\lim_{n \to 0} \max_{x \in \Omega_{n}} | u_{n} (x) - u (x) | = 0,}
+\]
+with harmonic u. By the preceding considerations, however, the difference quotients of $u_{n}$ converge to the corresponding derivatives of u as well.
+
+We wish to briefly discuss some aspects of difference equations that are important in numerical analysis. There, for theoretical reasons, one assumes that one already knows the existence of a smooth solution of the differential equation under consideration, and one wants to approximate that solution by solutions of difference equations. For that purpose, let L be an elliptic differential operator and consider discrete operators $L_{h}$ that are applied to the restriction of a function u to the lattice $\Omega_{h}$.
+\par
+% Source PDF p. 78
+
+\par\medskip\noindent\textbf{Definition 4.1.1.} The difference scheme $L_{h}$ is called consistent with L if
+
+\[
+\pdefit{\linewidth}{\lim_{h \to 0} (L u - L_{h} u) = 0}
+\]
+for all $u\in C^2 (\bar{\Omega})$
+
+The scheme $L_{h}$ is called convergent to L if the solutions $u, u^{h}$ of
+
+\[
+\pdefit{\linewidth}{L u = f \quad \text{ in } \Omega , u = \varphi \text{ on } \partial \Omega ,}
+\]
+
+$L_{h}u^{h} = f^{h}$ in $\Omega_h$, where $f^h$ is the restriction of $f$ to $\Omega_h$,
+
+$u^{h} = \varphi^{h}$ on $\Gamma_h$, where $\varphi^h$ is the restriction to $\Omega_h$ of a
+
+continuous extension of $\varphi$,
+
+satisfy
+
+\[
+\pdefit{\linewidth}{\lim_{h \to 0} \max_{x \in \Omega_{h}} | u^{h} (x) - u (x) | = 0.}
+\]
+
+In order to see the relation between convergence and consistency we consider the “global error”
+
+\[
+\pdefit{\linewidth}{\sigma (x) := u^{h} (x) - u (x)}
+\]
+and the “local error”
+
+\[
+\pdefit{\linewidth}{s (x) := L_{h} u (x) - L u (x)}
+\]
+and compute, for $x \in \Omega_h$,
+
+\[
+\pdefit{\linewidth}{\begin{array}{c} L_{h} \sigma (x) = L_{h} u^{h} (x) - L_{h} u (x) = f^{h} (x) - L u (x) - s (x) \\ = - s (x), \text{ since } f^{h} (x) = f (x) = L u (x). \end{array}}
+\]
+
+Since
+
+\[
+\pdefit{\linewidth}{\lim_{h \to 0} \sup_{x \in \Gamma_{h}} | \sigma (x) | = 0,}
+\]
+the problem essentially is
+
+\[
+\pdefit{\linewidth}{\begin{array}{r l} L_{h} \sigma (x) = - s (x) & \text{in} \mitOmega_{h}, \\ \sigma (x) = 0 & \text{on} \mitGamma_{h}. \end{array}}
+\]
+
+In order to deduce the convergence of the scheme from its consistency, one thus needs to show that if $s(x)$ tends to 0, so does the solution $\sigma(x)$, and in fact uniformly. Thus, the inverses $L_{h}^{-1}$ have to remain bounded in a sense that we shall not make precise here. This property is called stability.
+
+% Source PDF p. 79
+
+In the spirit of these notions, let us show the following simple convergence result:
+\par
+% Source PDF p. 79
+
+\par\medskip\noindent\textbf{Theorem 4.1.3.} Let $u \in C^2(\bar{\Omega})$ be a solution of
+
+\[
+\pdefit{\linewidth}{\Delta u = f \quad \text{ in } \Omega ,}
+\]
+
+\[
+\pdefit{\linewidth}{u = \varphi \quad \text{ on } \partial \Omega .}
+\]
+
+Let $u^{h}$ be the solution
+
+\[
+\pdefit{\linewidth}{\Delta_{h} u^{h} = f^{h} \quad \text{ in } \Omega_{h},}
+\]
+
+\[
+\pdefit{\linewidth}{u^{h} = \varphi^{h} \quad \text{ on } \Gamma_{h},}
+\]
+where $f^{h}$ and $\varphi^{h}$ are defined as above. Then
+
+\[
+\pdefit{\linewidth}{\max_{x \in \Omega_{h}} \left| u^{h} (x) - u (x) \right|\rightarrow 0 \quad \text{ for } h \rightarrow 0.}
+\]
+
+\noindent\emph{Proof.} Taylor's formula implies that the second-order difference quotients (which depend on the mesh size $h$) satisfy
+
+\[
+\pdefit{\linewidth}{u_{i \bar {l}} (x) = \frac{\partial^{2} u}{(\partial x^{i})^{2}} \left(x^{1}, \dots , x^{i - 1}, x^{i} + \delta^{i}, x^{i + 1}, \dots , x^{d}\right),}
+\]
+with $-h\leq \delta^{i}\leq h$. Since $u\in C^2 (\bar{\Omega})$, we have
+
+\[
+\pdefit{\linewidth}{\sup_{| \delta^{i} | \leq h} \left(\frac{\partial^{2} u}{(\partial x^{i})^{2}} (x^{1}, \dots , x^{i} + \delta^{i}, \dots , x^{d}) - \frac{\partial^{2} u}{(\partial x^{i})^{2}} (x^{1}, \dots , x^{i}, \dots , x^{d})\right) \to 0}
+\]
+for $h \to 0$, and thus the above local error satisfies
+
+\[
+\pdefit{\linewidth}{\sup | s (x) | \to 0 \quad \text{ for } h \to 0.}
+\]
+
+Now let $\Omega$ be contained in a ball $B(x_0, R)$; without loss of generality $x_0 = 0$. The maximum principle then implies, through comparison with the function $R^2 - |x|^2$, that a solution $v$ of
+
+\[
+\pdefit{\linewidth}{\begin{array}{r l} \mitDelta_{h} v = \eta & \text{ in } \mitOmega_{h}, \\ v = 0 & \text{ on } \mitGamma_{h}, \end{array}}
+\]
+satisfies the estimate
+
+\[
+\pdefit{\linewidth}{| v (x) | \leq \frac{\sup | \eta |}{2 d} \left(R^{2} - | x |^{2}\right).}
+\]
+
+Thus, the global error satisfies
+
+\[
+\pdefit{\linewidth}{\sup | \sigma (x) | \leq \frac{R^{2}}{2 d} \sup | s (x) |,}
+\]
+hence the desired convergence.
+\par
+

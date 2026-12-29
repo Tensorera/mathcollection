@@ -1,0 +1,82 @@
+\subsection*{5.5.1 Outline of the Algorithm}
+
+Before giving the details of the algorithm, let us give an outline of the main ideas. First, instead of trying to obtain the class number and class group “from below”, by finding relations $x^{e}=1$, and hence divisors of the class number, we will find it “from above”, i.e. by finding multiples of the class number.
+
+Let $\mathcal{P}$ be a finite set of primes $p$ such that $\left(\frac{D}{p}\right) = 1$ for all $p \in \mathcal{P}$. Then, as in Shanks's method, we can find reduced forms $f_{p} = (p, b_{p}, c_{p})$, which we will call prime forms, for each $p \in \mathcal{P}$. Now, assuming GRH, one can prove that there exists a constant $c$ which can be computed effectively such that if $\mathcal{P}$ contains all the primes $p$ such that $\left(\frac{D}{p}\right) = 1$ and $p \leq c \ln^2 |D|$, then the classes of the forms $f_{p}$ for $p \in \mathcal{P}$ generate the class group. This means that if we set $n = |\mathcal{P}|$, the map
+
+\[
+\fitformula{\begin{array}{c} \phi : \mathbb {Z} ^ {n} \to C l (D) \\ (x _ {p}) _ {p \in \mathcal {P}} \mapsto \prod_ {p \in \mathcal {P}} f _ {p} ^ {x _ {p}} \end{array}}
+\]
+
+is a surjective group homomorphism. Hence, the kernel $\Lambda$ of $\phi$ is a sublattice of $\mathbb{Z}^n$, and we have
+
+\[
+\fitformula{\mathbb {Z} ^ {n} / \Lambda \simeq C l (D) \quad \text { and } \quad | \det (\Lambda) | = h (D),}
+\]
+
+denoting by $\det(\Lambda)$ the determinant of any Z-basis of $\Lambda$. The lattice $\Lambda$ is the lattice of relations among the $f_{p}$. If one finds any system of n independent elements in this lattice, it is clear that the determinant of this system will be a multiple of the determinant of $\Lambda$, hence of $h(D)$. This is how we obtain multiples of the class number.
+
+% Source PDF p. 268
+
+Now there remains the question of obtaining (many) relations between the $f_{p}$. To do this, one uses the following lemma:
+\par
+% Source PDF p. 268
+
+\par\medskip\noindent\textbf{Lemma 5.5.1.} Let $(a,b,c)$ be a primitive positive definite quadratic form of discriminant D < 0, and $a = \prod_{p} p^{v_{p}}$ be the prime decomposition of a. Then we have up to equivalence:
+
+\[
+\fitformula{(a, b, c) = \prod_ {p} f _ {p} ^ {\epsilon_ {p} v _ {p}},}
+\]
+
+where $f_{p} = (p, b_{p}, c_{p})$ is the prime form corresponding to $p$, and $\epsilon_{p} = \pm 1$ is defined by the congruence
+
+\[
+\fitformula{b \equiv \epsilon_ {p} b _ {p} \pmod {2 p}.}
+\]
+
+In fact, all the possible choices for the $\epsilon_{p}$ correspond exactly to the possible square roots b of D mod 4a, with b defined modulo 2a.
+
+\par\medskip\noindent\textbf{Proof.} This lemma follows immediately from the raw formulas for composition that we have given in Section 5.4.2. In terms of ideals, using the correspondence given by Theorem 5.2.8, if $I = \psi_{FI}(\bar{f})$, the factorization of $a = \mathcal{N}(I)$ corresponds to a factorization $I = \prod \mathfrak{p}^{v_p}$ where $\mathfrak{p}$ is an ideal above $p\mathbb{Z}_K$, and $\epsilon_p$ must be chosen as stated so that $\mathfrak{p} \supset I$.
+
+This leads immediately to the following idea for generating relations in $\Lambda$: choose random integer exponents $e_{p}$, and compute the reduced form $(a,b,c)$ equivalent to $\prod_{p\in\mathcal{P}}f_{p}^{e_{p}}$. If all the factors of a are in P, we keep the form $(a,b,c)$, otherwise we take other random exponents. If the form is kept, we will have the relation
+
+\[
+\fitformula{\prod_ {p \in \mathcal {P}} f _ {p} ^ {e _ {p} - \epsilon_ {p} v _ {p}} = 1,}
+\]
+
+giving the element
+
+\[
+\fitformula{(e _ {p} - \epsilon_ {p} v _ {p}) _ {p \in \mathcal {P}} \in \Lambda \subset \mathbb {Z} ^ {n} .}
+\]
+
+Continuing in this way, one may reasonably hope to generate $\Lambda$ if P has been chosen large enough, and this is indeed what one proves, under suitable hypotheses.
+
+The crucial point is the choice of P. We will take
+
+\[
+\fitformula{\mathcal {P} = \left\{p \leq P, \left(\frac {D}{p}\right) \neq - 1 \right\}}
+\]
+
+for a suitable P, but one must see how large this P must be to optimize the algorithm. If P is chosen too small, numbers a produced as above will almost never factor into primes less than P. If P is too large, then the factoring time of a becomes prohibitive, as does the memory required to keep all the relations and the $f_{p}$. To find the right compromise, one must give the algorithm in much greater detail and analyze its behavior. This is done in [McCur-Haf], where it is shown that P should be taken of the order of $L(|D|)^{\alpha}$, where $L(x)$ is a very important function defined by
+
+% Source PDF p. 269
+
+\[
+\fitformula{L (x) = e ^ {\sqrt {\ln x \ln \ln x}},}
+\]
+
+and $\alpha$ depends on the particular implementation, one possible value being $1/\sqrt{8}$. We will meet this very important function $L(x)$ again in Chapter 10 in connection with modern factoring methods.
+
+In addition we must have $P \geq c \ln^2 |D|$ so that (assuming GRH) the classes of prime forms $f_p$ with $p \in \mathcal{P}$ generate the class group. Unfortunately, at present, the best known bound for the constant $c$, due to Bach, is 6, although practical experience shows that this is much too pessimistic. (In fact it is believed that $O(\ln^{1 + \epsilon}|D|)$ generators should suffice for any $\epsilon > 0$). Hence, we will choose
+
+\[
+\fitformula{P = \max \left(6 \ln^ {2} | D |, L (| D |) ^ {1 / \sqrt {8}}\right).}
+\]
+
+Note that, although the $\ln^{2}$ function grows asymptotically much more slowly than the $L(|D|)$ function, in practice the constants 6 and $1/\sqrt{8}$ will make the $\ln^{2}$ term dominate. More precisely, the $L(|D|)$ term will start to dominate only for discriminants having at least 103 digits, well outside the range of practical applicability of this method. Even if one could reduce the constant 6 to 1, the $\ln^{2}$ term would still dominate for numbers having up to 70 digits.
+
+Let n be the number of $p \in P$. To give a specific numerical example, for D of the order of $-10^{40}$, with the above formula P will be around 50900, and n around 2600, while if D is of the order of $-10^{50}$, P will be around 79500 and n around 3900. Since we will be handling determinants of $n \times n$ matrices, many problems become serious, in particular the storage problems, though they are perhaps still manageable. In any case, the computational load becomes very great. In particular, for matrices of this size it is essential to use special techniques adapted to the type of matrices which we have, i.e. sparse matrices. Since we are over Z and not over a field, the use of methods such as Wiedemann's coordinate recurrence method (see [Wie]) is possible only through the use of the Chinese remainder theorem, and is quite painful. An easier approach is to use “intelligent Hermite reduction”, analogous to the intelligent Gaussian elimination technique used by LaMacchia and Odlyzko (see [LaM-Odl]). This method has been implemented by Düllmann ([Buc-Dul]) and by Cohen, Diaz y Diaz and Olivier ([CohDiOl]), and is described below.
+\par
+% Source PDF p. 270
+

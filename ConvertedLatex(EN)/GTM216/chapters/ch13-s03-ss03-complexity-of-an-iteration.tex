@@ -1,0 +1,27 @@
+\subsection*{13.3.3 Complexity of an Iteration}
+
+An iteration of the QR method requires the factorization $A_{j}=Q_{j}R_{j}$ and the computation of $A_{j+1}=R_{j}Q_{j}$. Each part costs $O(n^{3})$ operations if it is done on a generic matrix (using the naive way of multiplying matrices). The reduction to the Hessenberg form has a comparable cost, therefore we loose nothing by reducing A to this form. Actually, we make considerable gains in two aspects. First of all, the cost of each QR iteration is reduced to $O(n^{2})$. Secondly, the cluster values of the sequence $(A_{j})_{j}$ must have the Hessenberg form too.
+
+Let us first examine the Householder method of QR factorization for a generic matrix A. In practice, one computes only the factor R and matrices of unitary symmetries whose product is Q. One then multiplies these unitary matrices by R on the left to obtain $A' = RQ$.
+
+Let $\mathbf{a}_1 \in \mathbb{C}^n$ be the first column vector of $A$. We begin by determining a unit vector $v_1 \in \mathbb{C}^n$ such that the hyperplane symmetry $H_1 := I_n - 2v_1v_1^*$ sends $\mathbf{a}_1$ to $\| \mathbf{a}_1 \|_2 \mathbf{e}^1$. The matrix $H_1 A$ has the form
+
+\[
+\tilde {A} = \left( \begin{array}{c c} \| \mathbf {a} _ {1} \| _ {2} & x \dots \\ 0 & \vdots \\ \vdots & \vdots \\ 0 & y \dots \end{array} \right).
+\]
+
+We then perform these operations again on the matrix extracted from $\tilde{A}$ by deleting the first rows and columns, and so on. At the kth step, $H_{k}$ is a matrix of the form
+
+\[
+\left( \begin{array}{c c} I _ {k} & 0 \\ 0 & I _ {n - k} - 2 v _ {k} v _ {k} ^ {*} \end{array} \right),
+\]
+
+where $v_{k} \in C^{n-k}$ is a unit vector. The computation of $v_{k}$ requires $O(n-k)$ operations. The product $H_{k}A^{(k)}$, where $A^{(k)}$ is block-triangular, amounts to that of two square matrices of size n-k, one of them $I_{n-k}-2v_{k}v_{k}^{*}$. We thus compute a matrix $N-2vv^{*}N$ from v and N, which costs about $4(n-k)^{2}$ operations. Summing from k=1 to k=n-1, we find that the complexity of the computation of R alone is $4n^{3}/3 + O(n^{2})$. As indicated above, we do not compute the factor Q, but compute all the matrices $RH_{n-1}\cdots H_{k}$. That necessitates $2n^{3} + O(n)$ operations. The complexity of one step of the QR method on a generic matrix is thus $10n^{3}/3 + O(n^{2})$.
+
+% Source PDF p. 262
+
+Let us now analyze the situation when A is a Hessenberg matrix. By induction on k, we see that $v_{k}$ belongs to the plane spanned by $e^{k}$ and $e^{k+1}$. Its computation needs $O(1)$ operations. Then the product of $H_{k}$ and $A^{(k)}$ can be obtained by simply recomputing the rows of indices k and $k+1$, about $6(n-k)$ operations. Summing from k=1 to n-1, we find that the complexity of the computation of R alone is $3n^{2}+O(n)$. The computation of the product $(RH_{n-1}\cdots H_{k+1})H_{k}$ needs about 6k operations. Finally, the complexity of the QR iteration on a Hessenberg matrix is $6n^{2}+O(n)$, in which there are $4n^{2}+O(n)$ multiplications.
+
+To sum up, the cost of the preliminary reduction of a matrix to Hessenberg form is less than or equal to what is saved during the first iteration of the QR method.
+% Source PDF p. 262
+

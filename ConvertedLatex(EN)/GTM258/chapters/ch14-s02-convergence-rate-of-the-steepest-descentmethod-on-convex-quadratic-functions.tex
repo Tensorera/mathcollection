@@ -1,0 +1,126 @@
+\section*{14.2 Convergence Rate of the Steepest-Descent\\Method on Convex Quadratic Functions}\addcontentsline{toc}{section}{14.2 Convergence Rate of the Steepest-Descent Method on Convex Quadratic Functions}
+% Source PDF p. 378
+
+The results above on the gradient-descent methods above have been very modest; we have showed only that if the minimizing sequence $\{x_{i}\}_{0}^{\infty}$ has a limit point $x^{*}$, then $x^{*}$ is a critical point. Any result on the rate of convergence to $x^{*}$ has been absent. In fact, it is impossible to give such results for general problems. The situation is radically different for convex problems. Since the introduction of the famous ellipsoid method of Nemirovski and Yudin [205], we know that there are methods to solve convex programming problems in polynomial time.
+
+In this section, we analyze the convergence rate of the steepest-descent algorithm on the minimization of a strongly convex quadratic function.
+
+Consider the quadratic function
+
+\[
+\fitformula{q (x) = \frac {1}{2} \langle Q x, x \rangle - \langle b, x \rangle + a,}\tag{14.9}
+\]
+
+where $Q$ is an $n \times n$ symmetric positive definite matrix, $b \in \mathbb{R}^n$, and $a \in \mathbb{R}$. We write
+
+\[
+\fitformula{r (x) := \nabla q (x) = Q x - b}
+\]
+
+throughout this subsection.
+
+Of course, the global minimizer $x^{*}$ of q over $R^{n}$ satisfies $r(x^{*}) = Qx^{*} - b = 0$, that is, $x^{*} = Q^{-1}b$. The steepest-descent method for minimizing q does not need any line searches; if $x_{k}$ is at hand, then $x_{k+1}$ may be computed exactly by minimizing q on the line $\ell = \{x_{k} - \alpha r_{k} : \alpha \in R\}$. It is easy to compute $x_{k+1}$: letting
+
+\[
+\fitformula{h (\alpha) := q (x _ {k} - \alpha r _ {k}) = q (x _ {k}) - \alpha \| r _ {k} \| ^ {2} + \frac {\alpha^ {2}}{2} \langle Q r _ {k}, r _ {k} \rangle ,}
+\]
+
+we see that the exact minimizer $\alpha_{k}$ of $h$ is given by
+
+\[
+\fitformula{0 = h ^ {\prime} (\alpha_ {k}) = - \| r _ {k} \| ^ {2} + \alpha_ {k} \langle Q r _ {k}, r _ {k} \rangle ;}
+\]
+
+thus
+
+\[
+\fitformula{x _ {k + 1} = x _ {k} - \alpha_ {k} r _ {k}, \quad \text { where } \quad \alpha_ {k} = \frac {\| r _ {k} \| ^ {2}}{\langle Q r _ {k} , r _ {k} \rangle}.}
+\]
+
+We need the following technical result for estimating the convergence rate of the steepest-descent algorithm for minimizing q.
+\par
+% Source PDF p. 378
+
+\noindent\textbf{Lemma 14.8.} (Kantorovich's inequality) If $Q$ is a symmetric positive definite $n \times n$ matrix with eigenvalues $\{\lambda_i\}_1^n$ in the interval $[m, M]$, then
+
+\[
+\fitformula{\frac {\langle Q x , x \rangle \cdot \langle Q ^ {- 1} x , x \rangle}{\| x \| ^ {4}} \leq \frac {(m + M) ^ {2}}{4 m M}.}
+\]
+
+% Source PDF p. 379
+
+\emph{Proof.} Since the above inequality remains unchanged if we replace each Q with $\tau Q$, where $\tau$ is any positive constant, we assume that mM = 1. Let $Q = U^{T} \Lambda U$ be the spectral decomposition of Q, where $\Lambda = \text{diag}(\lambda_{1}, \ldots, \lambda_{n})$. Setting s = Ux, where $\|x\| = \|s\| = 1$, and defining $t_{i} = s_{i}^{2}$, $i = 1, \ldots, n$, the lemma reduces to proving the inequality
+
+\[
+\fitformula{\left(\sum_ {i = 1} ^ {n} t _ {i} \lambda_ {i}\right) \cdot \left(\sum_ {i = 1} ^ {n} \frac {t _ {i}}{\lambda_ {i}}\right) \leq \frac {\left(m + \frac {1}{m}\right) ^ {2}}{4} \quad \text { for   all } \quad t _ {i} \geq 0, \sum_ {i = 1} ^ {n} t _ {i} = 1,}
+\]
+
+where $\lambda_{i}\in [m,1 / m], i = 1,\dots ,n.$
+
+This inequality follows from the claim that
+
+\[
+\fitformula{\left(\sum_ {i = 1} ^ {n} t _ {i} \lambda_ {i}\right) \cdot \left(\sum_ {i = 1} ^ {n} \frac {t _ {i}}{\lambda_ {i}}\right) \leq \frac {\left(\sum_ {i = 1} ^ {n} t _ {i} (\lambda_ {i} + \lambda_ {i} ^ {- 1})\right) ^ {2}}{4} \leq \frac {(m + \frac {1}{m}) ^ {2}}{4}.}
+\]
+
+The first inequality follows because of the inequality $ab \leq (a + b)^{2}/4$; the second inequality follows since $\lambda_{i} + \lambda_{i}^{-1} \leq m + m^{-1}$, due to the fact that the maximum of the function $\lambda + \lambda^{-1}$ over the interval $[m, 1/m]$ is attained at the endpoints m and 1/m.
+
+A different proof of Kantorovich's inequality is given in Section 10.4 using nonlinear programming techniques.
+\par
+% Source PDF p. 379
+
+\noindent\textbf{Theorem 14.9.} In the steepest-descent method for minimizing a strongly convex quadratic function $q(x)$ in (14.9), the optimality gap $E(x) = q(x) - \min_{\mathbb{R}^{n}} q$ decreases at a geometric rate,
+
+\[
+\fitformula{E (x _ {k + 1}) \leq \left(\frac {\kappa - 1}{\kappa + 1}\right) ^ {2} E (x _ {k}),}
+\]
+
+where $\kappa = \lambda_{\mathrm{max}} / \lambda_{\mathrm{min}}$ is the condition number of the matrix $Q$.
+
+\emph{Proof.} Since $x_{k + 1} - x_k = -\alpha_k r_k$, we have
+
+\[
+\fitformula{E (x _ {k + 1}) = E (x _ {k}) - \alpha_ {k} \| r _ {k} \| ^ {2} + \frac {\alpha_ {k} ^ {2}}{2} \langle Q r _ {k}, r _ {k} \rangle = E (x _ {k}) - \frac {1}{2} \frac {\| r _ {k} \| ^ {4}}{\langle Q r _ {k} , r _ {k} \rangle},}
+\]
+
+where the first equality follows from Taylor's formula and the second equality follows because $\alpha_{k} = \| r_{k}\|^{2} / \langle Qr_{k},r_{k}\rangle$. We also have
+
+\[
+\fitformula{\begin{array}{l} E (x _ {k}) = E (x ^ {*}) + \langle \nabla E (x ^ {*}), x _ {k} - x ^ {*} \rangle + \frac {1}{2} \langle Q (x _ {k} - x ^ {*}), x _ {k} - x ^ {*} \rangle \\ = \frac {1}{2} \langle Q ^ {- 1} r _ {k}, r _ {k} \rangle , \end{array}}
+\]
+
+where the first equation is Taylor's formula, the second one follows because $E(x^{*}) = 0$, $\nabla E(x^{*}) = 0$, and $r_k = Q(x_k - x^*)$. We deduce that
+
+% Source PDF p. 380
+
+\[
+\fitformula{\begin{array}{c} \frac {E (x _ {k + 1})}{E (x _ {k})} = 1 - \frac {\| r _ {k} \| ^ {4}}{\langle Q r _ {k} , r _ {k} \rangle \cdot \langle Q ^ {- 1} r _ {k} , r _ {k} \rangle} \leq 1 - \frac {4 m M}{(M + m) ^ {2}} \\ = \Big (\frac {M - m}{M + m} \Big) ^ {2} = \Big (\frac {\kappa - 1}{\kappa + 1} \Big) ^ {2}, \end{array}}
+\]
+
+where the inequality follows from Lemma 14.8.
+\par
+% Source PDF p. 380
+
+\noindent\textbf{Corollary 14.10.} In the steepest-descent method for minimizing a strongly convex quadratic function q on $R^{n}$, the optimality gap $E(x)=q(x)-\min_{\mathbb{R}^{n}}q$ is halved in every $O(\kappa)$ iterations, where $\kappa=\lambda_{max}/\lambda_{min}$ is the condition number of the matrix Q.
+
+\emph{Proof.} Let $m$ be the smallest integer satisfying the condition $(1 - 2 / (\kappa + 1))^m \leq 1/2$. We have $\frac{E(x_m)}{E(x_0)} \leq \frac{1}{2}$, and if $\kappa$ is large, then
+
+\[
+\fitformula{- \ln 2 \approx m \ln \left(1 - \frac {2}{\kappa + 1}\right) \approx \frac {- 2 m}{\kappa + 1} \approx \frac {- 2 m}{\kappa},}
+\]
+
+where we have used
+
+\[
+\fitformula{\ln (1 - t) = \int {\frac {d t}{1 - t}} = \int \left(1 + t + t ^ {2} + \dots\right) d t = t + \frac {t ^ {2}}{2} + \dots \approx t}
+\]
+
+for small $|t|$. This proves that $m = O(\kappa)$.
+
+The convergence rates given in Theorem 14.9 and Corollary 14.10 suggest that the steepest-descent method converges very slowly. For example, if Q has a condition number $\kappa = 10^{6}$, then our estimates indicate that the steepest-descent method would require on the order of a million iterations to reduce the initial optimality gap $E(x_{0})$ by half. Numerical computations support this pessimistic view. Moreover, it was shown by Akaike [2] that the estimate given in Theorem 14.9 is actually realized most of the time. Consequently, the steepest-descent method is a very slow algorithm, even for minimizing a convex quadratic function.
+
+Convergence rate estimates for $E(x)$ can also be given for minimizing a convex quadratic function that is not strongly convex, that is, the matrix Q is positive semidefinite but not positive definite. We do not derive this estimate here, since a similar estimate is given in Section 14.3 for a much larger class of problems.
+
+We will see in Section 14.7 that the conjugate-gradient method, which is a simple modification of the steepest-descent method, is a vast improvement upon the steepest-descent method for minimizing convex quadratic functions.
+\par
+

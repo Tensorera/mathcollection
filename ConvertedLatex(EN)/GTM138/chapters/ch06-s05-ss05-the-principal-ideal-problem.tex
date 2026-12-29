@@ -1,0 +1,55 @@
+\subsection*{6.5.5 The Principal Ideal Problem}
+
+As in the real quadratic case, we can now solve the principal ideal problem for general number fields. In other words, given an ideal I of $Z_{K}$, determine whether I is a principal ideal, and if this is the case, find an $\alpha \in K$ such that $I = \alpha Z_{K}$.
+
+To do this, we need to keep some information that was discarded in Algorithm 6.5.9. More precisely, we must keep better track of the Hermite reduction which is performed, including the simple Hermite reduction stage. If we do so, we will have kept a matrix $M''$ of relations which will be of the form
+
+\[
+\fitformula{M ^ {\prime \prime} = \left( \begin{array}{c c c} 0 & W & B \\ 0 & 0 & I \end{array} \right),}
+\]
+
+where 0 denotes the zero matrix, I is some identity matrix and W is the square matrix in Hermite normal form computed in Step 6 of Algorithm 6.5.9. Together with this matrix, we must also compute the corresponding complex matrix $M_{C}^{\prime\prime}$, so that each column of $M^{\prime\prime}$ and $M_{C}^{\prime\prime}$ still corresponds to a relation. Finally, in Step 8 of Algorithm 6.5.9, we also keep the unimodular matrix U such that D = UWV is in Smith normal form (it is not necessary to keep the unimodular matrix V).
+
+Now given an ideal I we can first compute the norm of I. If it is small, then I will factor on the factor base FB chosen in Algorithm 6.5.6. Otherwise, as in
+
+% Source PDF p. 375
+
+\par\medskip\noindent\textbf{Algorithm} 6.5.6, we choose random exponents $v_{i}$ and compute $I\prod_{1\leq i\leq s}S_i^{v_i}$ and reduce this ideal (along the direction 0 for instance, here it does not matter). Since this reduced ideal has a reasonably small norm, we may hope to factor it on our factor base, thus expressing $I$ in the form $I = \alpha \prod_{1\leq i\leq k}\mathfrak{p}_i^{x_i}$, where we denote by $\mathfrak{p}_i$ the elements of FB.
+
+Once such an equality is obtained, we proceed as follows. Since the columns of $M''$ generate the lattice of relations among the $p_{i}$ in the class group, it is clear that I is a principal ideal if and only if the column vector of the $x_{i}$ is in the image of $M''$. Let r (resp. c) be the number of rows (resp. columns) of the matrix B occurring in $M''$ as described above, and let $c_{1}$ be the number of initial columns of zeros in $M''$. Then if X (resp. Y) is the column vector of the $x_{i}$ for $1 \leq i \leq r$ (resp. $r < i \leq k$), then I is a principal ideal if and only if there exists an integral column vector Z such that $WZ + BY = X$. This is equivalent to $U^{-1}DV^{-1}Z = X - BY$, and since V is unimodular this is equivalent to the existence of an integral column vector $Z_{1}$ such that
+
+\[
+\fitformula{D Z _ {1} = U (X - B Y).}
+\]
+
+Since D is a diagonal matrix, this means that the j-th element of $U(X - BY)$ must be divisible by the j-th diagonal element of D.
+
+If $I$ is found in this way to be a principal ideal, the use of the complex matrix $M_C''$ allows us to find $\alpha$ such that $I = \alpha \mathbb{Z}_K$.
+
+This gives the following algorithm.
+
+\par\medskip\noindent\textbf{Algorithm 6.5.10} (Principal Ideal Testing). Given an ideal I of $Z_{K}$, this algorithm tests whether I is a principal ideal, and if it is, computes and $\alpha \in K$ such that $I = \alpha Z_{K}$. We assume computed the matrices $M''$ and $M_{C}''$ (and hence the matrices W and B), as well as the unimodular matrices U and V and the diagonal matrix D such that UWV = D is in Smith normal form, as explained above. We keep the notations of Algorithm 6.5.6.
+
+\par\noindent\textbf{1. [Reduce to primitive]} If I is not a primitive integral ideal, compute a rational number a such that I/a is primitive integral, and set $I \leftarrow I/a$.
+
+\par\noindent\textbf{2. [Small norm?]} If $\mathcal{N}(I)$ is divisible only by prime numbers below the prime ideals in the factor base FB (i.e. less than or equal to $L_{1}$) set $v_{i} \leftarrow 0$ for $i \leq s$, $\beta \leftarrow a$ and go to step 4.
+
+\par\noindent\textbf{3. [Generate random relations]} Choose random nonnegative integers $v_{i} \leq 20$ for $i \leq s$, compute the ideal $I_{1} \leftarrow I \prod_{1 \leq i \leq s} S_{i}^{v_{i}}$, and let $J = I_{1}/\gamma$ be the ideal obtained by LLL-reducing $I_{1}$ along the direction of the zero vector. If $\mathcal{N}(J)$ is divisible only by the prime numbers less than equal to $L_{1}$, set $I \leftarrow J$, $\beta \leftarrow a\gamma$ and go to step 4. Otherwise, go to step 3.
+
+\par\noindent\textbf{4. [Factor I]} Using Algorithm 4.8.17, factor $I$ on the factor base FB. Let $I = \prod_{1 \leq i \leq k} \mathfrak{p}_i^{x_i}$. Let $X$ (resp. $Y$) be the column vector of the $x_i - v_i$ for $i \leq r$ (resp. $i > r$), where $r$ is the number of rows of the matrix $B$, as above, and where we set $v_i = 0$ for $i > s$.
+
+% Source PDF p. 376
+
+\par\noindent\textbf{5. [Check if principal]} Let $Z \leftarrow D^{-1}U(X - BY)$ (since D is a diagonal matrix, no matrix inverse must be computed here). If some entry of Z is not integral, output a message saying that the ideal I is not a principal ideal and terminate the algorithm.
+
+\par\noindent\textbf{6. [Use Archimedean information]} Let $A$ be the $(c_1 + k)$-column vector whose first $c_1$ elements are zero, whose next $r$ elements are the elements of $Z$, and whose last $k - r$ elements are the elements of $Y$. Let $A_C = (a_i)_{1 \leq i \leq r_u} \leftarrow M_C''A$.
+
+\par\noindent\textbf{7. [Restore correct information]} Set $s \leftarrow (\ln \mathcal{N}(I)) / n$, and let $A' = (a_i')_{1 \leq i \leq n}$ be defined by $a_i' \leftarrow \exp(s + a_i)$ if $i \leq r_1$, $a_i' \leftarrow \exp(s + (a_i/2))$ if $r_1 \leq i \leq r_u$ and $a_i' \leftarrow \exp(s + (a_{i-r_2}/2))$ if $r_u < i \leq n$. (As in Algorithm 6.5.8, the exponential which is computed here may overflow the possibilities of the implementation, in which case the algorithm must be aborted.)
+
+\par\noindent\textbf{8. [Round]} Set $A'' \leftarrow \Omega^{-1}A'$, where $\Omega = \sigma_{j}(\omega_{i})$ as in Algorithm 6.5.8. The coefficients of $A''$ must be close to rational integers. If this is not the case, then either the precision used to make the computation was insufficient or the desired $\alpha$ is too large. Otherwise, round the coefficients of $A''$ to the nearest integer.
+
+\par\noindent\textbf{9. [Terminate]} Let $\alpha'$ be the element of $\mathbb{Z}_K$ whose coordinates in the integral basis are given by the vector $A''$. Set $\alpha \leftarrow \beta \alpha'$ (product computed in $K$), output $\alpha$ and terminate the algorithm.
+
+Note that, since we chose the complex logarithmic embedding $L_{C}(\alpha) - \frac{\ln(\mathcal{N}(\alpha))}{n}V$ as defined in Section 5.8.4, we must adjust the components by $s = (\ln\mathcal{N}(I))/n$ before computing the exponential in Step 7.
+\par
+

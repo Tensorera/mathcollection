@@ -1,0 +1,218 @@
+\section*{12.3 The Minimum-Volume Circumscribed Ellipsoid Problem}\addcontentsline{toc}{section}{12.3 The Minimum-Volume Circumscribed Ellipsoid Problem}
+% Source PDF p. 326
+
+The circumscribed ellipsoid problem is the problem of finding a minimum-volume ellipsoid circumscribing a convex body K in $R^{n}$. This is the main problem treated in Fritz John [148]. In that paper, John shows that such an ellipsoid exists and is unique; let us denote it by $E^{K}$. John introduces semi-infinite programming and develops his optimality conditions to prove the following deep result about the ellipsoid $E^{K}$: the ellipsoid with the same center as $E^{K}$ but shrunk by a factor n is contained in K, and if K is symmetric (K = -K), then $E^{K}$ needs to be shrunk by the smaller factor $\sqrt{n}$ to be contained K. This fact is very important in the geometric theory of Banach spaces. In that theory, a symmetric convex body K is considered the unit ball of a Banach space, and if K is an ellipsoid, then the Banach space is a Hilbert space. Consequently, the shrinkage factor indicates how close the Banach space is to being a Hilbert space. In this context, it is not important to compute the exact ellipsoid $E^{K}$.
+
+% Source PDF p. 327
+
+However, in some convex programming algorithms including the ellipsoid method and its variants, the exact or nearly exact ellipsoid $E^{K}$ needs to be computed. If K is sufficiently simple, $E^{K}$ can be computed analytically. In more general cases, interior-point-type algorithms can be developed to approximately compute $E^{K}$. This, however, is a relatively challenging task.
+
+In this section, we deal with the $E^K$ problem more or less following John's approach. However, in the interest of brevity and clarity, we use more modern notation and give new and simpler proofs for some of the technical results, including for John's containment results mentioned above.
+
+\begin{center}\includegraphics[width=.72\linewidth,height=.38\textheight,keepaspectratio]{images/eee1b47844cab33377a36c3e404ae9892b90eba1d48faf684690acd210210895.jpg}\end{center}
+
+\noindent\textbf{Fig. 12.1.} Circumscribed ellipsoid around a convex body.
+
+An ellipsoid E with center c is an affine image of the unit ball
+
+\[
+\fitformula{B := \{u \in \mathbb {R} ^ {n}: \| u \| \leq 1 \},}
+\]
+
+that is, $E = c + A(B)$, where $A$ is a nonsingular $n \times n$ matrix. We may assume that $A$ is a symmetric positive definite matrix: if $A = U\Lambda V^T$ is the singular-value decomposition of A, we can write
+
+% Source PDF p. 328
+
+\[
+\fitformula{A = (U \Lambda U ^ {T}) (U V ^ {T}) = X O,}
+\]
+
+where $X := U \Lambda U^T$ is a symmetric positive definite matrix and $O = UV^T$ is an orthogonal matrix. Since $O(B) = B$, we have $E = c + X(O(B)) = c + X(B)$.
+
+For technical reasons, we will represent E in the form $E = c + X^{-1/2}(B)$, where X a symmetric positive definite matrix. Setting $v = c + X^{-1/2}u$, that is, $u = X^{1/2}(v - c)$, we have $E = \{v : \|X^{1/2}(v - c)\| \leq 1\}$. We denote this ellipsoid by $E(X, c)$,
+
+\[
+\fitformula{E (X, c) := \{v: \langle X (v - c), v - c \rangle \leq 1 \}.}\tag{12.4}
+\]
+
+Since $E(X,c)=c+X^{-1/2}(B)$,
+
+\[
+\fitformula{\operatorname{vol} (E (X, c)) = (\det X) ^ {- 1 / 2} \omega_ {n},}\tag{12.5}
+\]
+
+where $\omega_{n}=\operatorname{vol}(B)$. Consequently, we can set up the circumscribed ellipsoid problem as a semi-infinite program
+
+\[
+\fitformula{\begin{array}{l l} \min & - \ln \det X \\ \text {s.t.} & \langle X (y - c), y - c \rangle \leq 1, \quad y \in K, \end{array}}\tag{12.6}
+\]
+
+in which the decision variables are $(X,c)\in S^{n}\times\mathbb{R}^{n}$, where $S^{n}$ is the vector space of $n\times n$ symmetric matrices.
+\par
+% Source PDF p. 328
+
+\noindent\textbf{Lemma 12.6.} If $K \subset R^{n}$ is a convex body, then there exists an ellipsoid of minimum volume circumscribing K.
+
+\emph{Proof.} We claim that the feasible sublevel sets in the problem (12.6) are compact; then the Weierstrass theorem implies that (12.6) has an optimal solution. Being a convex body, K contains a ball of radius r, which is then contained in every ellipsoid $E(X,c) \supseteq K$ containing K. Note that every such ellipsoid $E(X,c)$ contains the ball of radius r centered at c. This means that every vector $u \in R^{n}$, $\|u\| = r$, must satisfy the inequality $\langle Xu,u\rangle \leq 1$. Picking $u = re_{i}$ gives $0 < X_{ii} \leq 1/r^{2}$, for all $i = 1, \ldots, n$. Since X is symmetric positive definite, a $2 \times 2$ submatrix $\begin{bmatrix} X_{ii} & X_{ij} \\ X_{ij} & X_{jj} \end{bmatrix}$ is positive semidefinite. This implies that $X_{ij}^{2} \leq X_{ii}X_{jj} \leq 1/r^{4}$, meaning that all entries of X are bounded above by $1/r^{2}$ in absolute value. Thus, the feasible matrices X in problem (12.6) form a compact set. As the norm of the center c of an ellipsoid $E(X,c)$ circumscribing K goes to infinity, the volume of the ellipsoid must obviously go to infinity as well. This proves the claim and the lemma. \ensuremath{\square}
+
+We now derive the optimality conditions for (12.6).
+\par
+% Source PDF p. 328
+
+\noindent\textbf{Theorem 12.7.} Let $K \subset R^{n}$ be a convex body. There exists an ellipsoid of minimum volume circumscribing K. If $E(X, c)$ is such an ellipsoid, then there exist a multiplier vector $\lambda = (\lambda_1, \ldots, \lambda_k) > 0$, $0 \leq k \leq n(n + 3)/2$, and contact points $\{u_i\}_1^k$ in $K$ such that
+
+% Source PDF p. 329
+
+\[
+\fitformula{\begin{array}{l} X ^ {- 1} = \sum_ {i = 1} ^ {k} \lambda_ {i} (u _ {i} - c) (u _ {i} - c) ^ {T}, \\ \qquad 0 = \sum_ {i = 1} ^ {k} \lambda_ {i} (u _ {i} - c), \\ \qquad u _ {i} \in \partial K \cap \partial E (X, c), \quad i = 1, \ldots , k, \\ \qquad K \subseteq E (X, c). \end{array}}\tag{12.7}
+\]
+
+\emph{Proof.} The existence of a minimum-volume ellipsoid has already been proved in Lemma 12.6. Let $E(X, c)$ be such an ellipsoid. Since the constraints in (12.6) are indexed by $y \in K$, a compact set, Theorem 12.4 applies. Therefore, there exist a nonzero multiplier vector $(\lambda_0, \lambda_1, \ldots, \lambda_k) \geq 0$, where $k \leq n(n + 1)/2 + n = n(n + 3)/2$, $\lambda_i > 0$ for $i > 0$, and points $\{u_i\}_1^k$ in $K$ such that the Lagrangian function
+
+\[
+\fitformula{\begin{array}{c} L (X, c, \lambda) := - \lambda_ {0} \ln \det X + \sum_ {i = 1} ^ {k} \lambda_ {i} \langle X (u _ {i} - c), u _ {i} - c \rangle \\ = - \lambda_ {0} \ln \det X + \Big \langle X, \sum_ {i = 1} ^ {k} \lambda_ {i} (u _ {i} - c) (u _ {i} - c) ^ {T} \Big \rangle , \end{array}}
+\]
+
+where the inner product on the last line is the trace inner product on $S^n$, satisfies the optimality conditions
+
+\[
+\fitformula{\begin{array}{l} 0 = \nabla_ {c} L (X, c, \lambda) = X \sum_ {i = 1} ^ {k} \lambda_ {i} (u _ {i} - c), \\ 0 = \nabla_ {X} L (X, c, \lambda) = - \lambda_ {0} X ^ {- 1} + \sum_ {i = 1} ^ {k} \lambda_ {i} (u _ {i} - c) (u _ {i} - c) ^ {T}. \end{array}}
+\]
+
+Here we used the first formula for $L(X, c, \lambda)$ to differentiate L with respect to c, and the second formula for $L(X, c, \lambda)$ together with (1.13) to differentiate it with respect to X.
+
+If $\lambda_{0}=0$, then $0=\mathrm{tr}(\sum_{i=1}^{k}\lambda_{i}(u_{i}-c)(u_{i}-c)^{T})=\sum_{i=1}^{k}\lambda_{i}\|u_{i}-c\|^{2}$. This implies that $\lambda_{i}=0$ for all i, contradicting $\lambda\neq0$. We let $\lambda_{0}=1$ without loss of generality, and arrive at the Fritz John conditions (12.7). \ensuremath{\square}
+
+For most theoretical purposes, we may assume that the optimal ellipsoid is the unit ball $E(I,0)$. This can be accomplished by an affine change of coordinates, if necessary. This results in the more transparent optimality conditions
+
+\[
+\fitformula{\begin{array}{c} I = \sum_ {i = 1} ^ {k} \lambda_ {i} u _ {i} u _ {i} ^ {T}, \quad \sum_ {i = 1} ^ {k} \lambda_ {i} u _ {i} = 0, \\ u _ {i} \in \partial K \cap \partial B, \quad i = 1, \ldots , k, \quad K \subseteq B. \end{array}}\tag{12.8}
+\]
+
+% Source PDF p. 330
+
+Taking traces of both sides in the first equation above gives
+
+\[
+\fitformula{n = \operatorname{tr} (I) = \operatorname{tr} \left(\sum_ {i = 1} ^ {k} \lambda_ {i} u _ {i} u _ {i} ^ {T}\right) = \sum_ {i = 1} ^ {k} \lambda_ {i} u _ {i} ^ {T} u _ {i} = \sum_ {i = 1} ^ {k} \lambda_ {i}.}
+\]
+
+In this section and the next, convex duality will play an important role. If $C \subset \mathbb{R}^n$ is a convex body, the Minkowski support function is defined by
+
+\[
+\fitformula{s _ {C} (d) := \max _ {u \in C} \langle d, u \rangle .}
+\]
+
+It is obviously defined on $R^{n}$ and is a convex function, since it is a maximum of linear functions indexed by u. By duality results of convex programming, two convex bodies satisfy $C \subseteq D$ if and only if $s_{C} \leq s_{D}$. (In fact, $s_{C} = \delta_{C}^{*}$, where $\delta_{C}$ is the indicator function of C, and $*$ denotes the Fenchel dual. By the fundamental theorem on the Fenchel dual functions, we have $s_{C}^{*} = \delta^{**} = \delta_{C}$; see [228] or [89] for further details. This implies our assertions.) We compute
+
+\[
+\fitformula{\begin{array}{l} s _ {E (X, c)} (d) = \max \left\{\langle d, u \rangle : \langle X (u - c), u - c \rangle \leq 1 \right\} \\ \qquad = \max \left\{\langle d, c + X ^ {- 1 / 2} v \rangle : \| v \| \leq 1 \rangle \right\} \\ \qquad = \langle c, d \rangle + \max _ {\| v \| \leq 1} \langle X ^ {- 1 / 2} d, v \rangle = \langle c, d \rangle + \| X ^ {- 1 / 2} d \| \\ \qquad = \langle c, d \rangle + \langle X ^ {- 1} d, d \rangle^ {1 / 2}, \end{array}}\tag{12.9}
+\]
+
+where we have defined $v := X^{1/2}(u - c)$, or $u = c + X^{-1/2}v$.
+
+The polar of the set $C$ is defined by
+
+\[
+\fitformula{C ^ {*} := \{d: s _ {C} (d) \leq 1 \} = \{x: \langle x, u \rangle \leq 1 \text {   for   all   } u \in C \}.}
+\]
+
+An easy calculation shows that
+
+\[
+\fitformula{\left(\operatorname{co} \left(\left\{u _ {i} \right\} _ {1} ^ {k}\right)\right) ^ {*} = \{x: \langle x, u _ {i} \rangle \leq 1, i = 1, \dots , k \}.}
+\]
+
+The following key result shows that the optimality conditions (12.8) are powerful enough to prove the uniqueness of the minimum-volume circumscribing ellipsoid in this section and the uniqueness of the maximum-volume inscribed ellipsoid in the next section.
+\par
+% Source PDF p. 330
+
+\noindent\textbf{Lemma 12.8.} Let $\{u_i\}_1^k$ be set of unit vectors in $\mathbb{R}^n$ satisfying the conditions $\sum_{i=1}^{k} \lambda_i u_i u_i^T = I$ and $\sum_{i=1}^{k} \lambda_i u_i = 0$. Define the polytope $P = \text{co}(\{u_i\}_1^k)$ and its polar $P^* = \{x : \langle u_i, x \rangle \leq 1, i = 1, \ldots, k\}$. The unit ball is both the unique minimum-volume ellipsoid circumscribing $P$ and the unique maximum-volume ellipsoid inscribed in $P^*$.
+
+\emph{Proof.} Let $E(X, c)$ be any ellipsoid covering the points $\{u_i\}_1^k$. We have $\langle X(u_i - c), u_i - c \rangle \leq 1$ and
+
+% Source PDF p. 331
+
+\[
+\fitformula{\begin{array}{l} n = \sum_ {i = 1} ^ {k} \lambda_ {i} \geq \sum_ {i = 1} ^ {k} \lambda_ {i} \langle X (u _ {i} - c), u _ {i} - c \rangle = \left\langle X, \sum_ {i = 1} ^ {k} \lambda_ {i} (u _ {i} - c) (u _ {i} - c) ^ {T} \right\rangle \\ = \left\langle X, \sum_ {i = 1} ^ {k} \lambda_ {i} u _ {i} u _ {i} ^ {T} \right\rangle - \left\langle X, \sum_ {i = 1} ^ {k} \lambda_ {i} c u _ {i} ^ {T} \right\rangle - \left\langle X, \sum_ {i = 1} ^ {k} \lambda_ {i} u _ {i} c ^ {T} \right\rangle + \left\langle X, (\sum_ {i = 1} ^ {k} \lambda_ {i}) c c ^ {T} \right\rangle \\ = \langle X, I \rangle + n \langle X, c c ^ {T} \rangle = \operatorname{tr} (X) + n \langle X c, c \rangle \\ \geq n \left(\det (X) ^ {1 / n} + \langle X c, c \rangle\right). \end{array}}
+\]
+
+Here the fourth equality follows from (12.8), and the last inequality follows from the fact that $\det(X)^{1/n} \leq \operatorname{tr}(X)/n$, which is precisely the arithmetic–geometric mean inequality applied to the eigenvalues of X. Thus
+
+\[
+\fitformula{\det (X) ^ {1 / n} + \langle X c, c \rangle \leq 1,}
+\]
+
+and the equality $\det(X)=1$ holds if and only if c=0, $\langle X(u_{i}-c),u_{i}-c\rangle=1$ for all $i=1,\ldots,k$, and the arithmetic–geometric mean inequality holds as an equality. The last condition holds if and only if X is a positive multiple of the identity matrix (and then $\det(X)=1$ implies X=I). Thus, the minimum-volume ellipsoid covering the points $\{u_{i}\}_{1}^{k}$ must be the unit ball.
+
+Next, let $E(X,c)$ be any ellipsoid inscribed in $P^{*}$. By (12.5), $\operatorname{vol}(E(X,c)) = \det(X^{-1})\omega_{n}$. By virtue of (12.9), the inclusion $E(X,c) \subseteq P^{*}$ implies
+
+\[
+\fitformula{s _ {E (X, c)} (u _ {i}) = \langle c, u _ {i} \rangle + \| X ^ {- 1 / 2} u _ {i} \| \leq s _ {P ^ {*}} (u _ {i}) = \max _ {j} \langle u _ {i}, u _ {j} \rangle \leq 1, \quad i = 1, \dots , k.}
+\]
+
+By the Cauchy–Schwarz inequality, we have $\langle X^{-1/2}u_{i},u_{i}\rangle\leq\|X^{-1/2}u_{i}\|\cdot\|u_{i}\|=\|X^{-1/2}u_{i}\|$; therefore,
+
+\[
+\fitformula{\begin{array}{l} n = \sum_ {i = 1} ^ {k} \lambda_ {i} \geq \sum_ {i = 1} ^ {k} \lambda_ {i} \left(\langle c, u _ {i} \rangle + \langle X ^ {- 1 / 2} u _ {i}, u _ {i} \rangle\right) \\ = \left\langle X ^ {- 1 / 2}, \sum_ {i = 1} ^ {k} \lambda_ {i} u _ {i} u _ {i} ^ {T} \right\rangle = \mathrm{tr} (X ^ {- 1 / 2}) \geq n \det (X) ^ {- 1 / 2 n}, \end{array}}
+\]
+
+where the last inequality follows from the arithmetic–geometric mean inequality applied to the eigenvalues of $X^{-1/2}$. Thus $\det X \geq 1$, and the equality $\det X = 1$ holds if and only if (i) X is a positive multiple of the identity matrix (and then $\det X = 1$ implies X = I), and (ii) $1 = \langle c, u_i \rangle + \langle X^{-1/2}u_i, u_i \rangle = \langle c, u_i \rangle + 1$, that is, $\langle c, u_i \rangle = 0$ for all $i = 1, \ldots, k$. Then the equation $\sum_{i=1}^{k} \lambda_i u_i u_i^T = I$ implies that $\|c\|^2 = \sum_{i=1}^{k} \lambda_i \langle c, u_i \rangle^2 = 0$. The lemma is proved.
+
+% Page note
+$\mathbb{R}^n$
+
+% Page note
+\noindent\textbf{Theorem 12.9.} Let K be a convex body in $R^{n}$. The minimum-volume ellipsoid circumscribing K is unique. Moreover, the optimality conditions (12.7) are necessary and sufficient for an ellipsoid $E(X,c)$ to be the minimum-volume ellipsoid circumscribing K.
+
+% Page note
+$E(X,c)$
+
+% Page note
+(12.7)
+
+% Source PDF p. 332
+
+\emph{Proof.} The necessity of the conditions (12.7) has already been proved in Theorem 12.7. To prove the sufficiency, we assume, without loss of generality, that $E(I,0) = B$ satisfies the optimality conditions (12.8) for some set of multipliers $\{\lambda_i\}$. Let $E \supseteq K$ be a minimum-volume ellipsoid circumscribing $K$. Since $P \subseteq K \subseteq E$, $P \subseteq K \subseteq B$, and $E$ is the optimal covering ellipsoid for $K$, we have $\mathrm{vol}(E) \leq \mathrm{vol}(B)$. Similarly, since $B$ is the optimal covering ellipsoid for $P$ by Lemma 12.8, $\mathrm{vol}(B) \leq \mathrm{vol}(E)$. These give $\mathrm{vol}(E) = \mathrm{vol}(B)$, and the uniqueness of the covering ellipsoid for $P$ implies $E = B$.
+
+\noindent\textbf{Remark 12.10.} The uniqueness of the circumscribed ellipsoid $E^{K}$ can be seen by recasting problem (12.6) by setting $X = Y^{2}$ and $d := Y^{-1}c$. Then we have the semi-infinite program
+
+\[
+\fitformula{\begin{array}{l l} \min & - \ln \det Y \\ \text {s.t.} & \| Y y - d \| ^ {2} \leq 1, \quad y \in K, \end{array}}\tag{12.10}
+\]
+
+with decision variables $(Y,d)$. This is a convex semi-infinite program, since the objective function is strictly convex in Y by (1.13), and the constraint for each parameter $y \in K$ is convex. This proves the sufficiency of the conditions in (12.7) and the uniqueness of the matrix X in $E(X,c)$. The uniqueness of the center c can then be completed by a special argument.
+
+We end this section by proving Fritz John's results mentioned at the beginning of the chapter. Our proof is simpler, and uses ideas from Ball [19] and Juhnke [150].
+\par
+% Source PDF p. 332
+
+\noindent\textbf{Theorem 12.11.} Let K be a convex body in $R^{n}$ and $E(X,c)=E^{K}$ its optimal circumscribing ellipsoid. The ellipsoid with the same center c but shrunk by a factor n is contained in K. If K is symmetric, that is, K=-K, then the ellipsoid with the same center c but shrunk by a factor of only $\sqrt{n}$ is contained in K.
+
+\emph{Proof.} Without loss of generality, we assume that $E^{K} = E(I,0) = B$. The theorem states that $n^{-1}B \subseteq K$. Let
+
+\[
+\fitformula{P = \operatorname{co} \left(\left\{u _ {i} \right\} _ {1} ^ {k}\right)}
+\]
+
+be the convex hull of the contact points. We claim that the stronger statement $n^{-1}B \subseteq P$ holds. Since $P \subseteq K$, we will then have $n^{-1}B \subseteq K$. By duality, the claim is equivalent to showing that the polar sets satisfy $P^{*} \subseteq (n^{-1}B)^{*} = nB$. Let $x \in P^{*}$. Since $-\|x\| = -\|x\| \cdot \|u_{i}\| \leq \langle x, u_{i} \rangle \leq 1$, we have
+
+\[
+\fitformula{\begin{array}{l} 0 \leq \sum_ {i = 1} ^ {k} \lambda_ {i} (1 - \langle x, u _ {i} \rangle) (\| x \| + \langle x, u _ {i} \rangle) \\ = \left(\sum_ {i = 1} ^ {k} \lambda_ {i}\right) \| x \| - \sum_ {i = 1} ^ {k} \lambda_ {i} (\langle x, u _ {i} \rangle) ^ {2} = n \| x \| - \| x \| ^ {2}, \end{array}}
+\]
+
+% Source PDF p. 333
+
+where the second equality follows from $\sum_{i}\lambda_{i} = n$ and (12.8). This implies $\| x\| \leq n$, and proves that $P^{*}\subseteq nB$.
+
+If $K$ is symmetric, we define $Q = \operatorname{co}\left(\{\pm u_i\}_1^k\right) \subseteq K$, and claim that $n^{-1/2}B \subseteq Q$, or equivalently, that $Q^* \subseteq (n^{-1/2}B)^* = \sqrt{n}B$. It is easily shown that $Q^* = \{x : |\langle x, u_i \rangle| \leq 1, i = 1, \ldots, k\}$. Let $x \in Q^*$. Since $-1 \leq \langle x, u_i \rangle \leq 1$, we have
+
+\[
+\fitformula{0 \leq \sum_ {i = 1} ^ {k} \lambda_ {i} (1 - \langle x, u _ {i} \rangle) (1 + \langle x, u _ {i} \rangle) = n - \| x \| ^ {2}.}
+\]
+
+This gives $\| x\| \leq \sqrt{n}$ and proves the claim.
+
+\ensuremath{\square}
+\par
+

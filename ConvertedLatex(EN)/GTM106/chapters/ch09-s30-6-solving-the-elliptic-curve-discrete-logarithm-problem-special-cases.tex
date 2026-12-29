@@ -1,0 +1,192 @@
+\section*{XI.6 Solving the Elliptic Curve Discrete Logarithm Problem: Special Cases}\addcontentsline{toc}{section}{XI.6 Solving the Elliptic Curve Discrete Logarithm Problem: Special Cases}
+% Source PDF p. 401
+
+The fastest known algorithms that solve the ECDLP on all elliptic curves are collision algorithms such as (XI.5.2) and (XI.5.4). However, not all elliptic curves are created equal. Menezes, Okamoto, and Vanstone [168] suggested using the Weil pairing to reduce the ECDLP to an easier DLP in the multiplicative group of a finite field. (An alternative reduction using the Tate–Lichtenbaum pairing was suggested by Frey and Rück [91].)
+
+% Source PDF p. 402
+
+\noindent\textbf{Definition.} Let $F_{q}$ be a finite field, and let $N \geq 1$ be an integer. The embedding degree of N in $F_{q}$ is the smallest integer $d \geq 1$ such that
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \boldsymbol {\mu} _ {N} \subset \mathbb {F} _ {q ^ {d}} ^ {*}.$}
+\]
+
+Since $\mathbb{F}_{q^d}^*$ is a cyclic group of order $q^d - 1$, this is equivalent to $d$ being the smallest integer satisfying
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle q ^ {d} \equiv 1 \pmod {N}.$}
+\]
+\par
+% Source PDF p. 402
+
+\noindent\textbf{Proposition 6.1.} (MOV Algorithm [168]) Let $E / \mathbb{F}_q$ be an elliptic curve, let $P, Q \in E(\mathbb{F}_q)$ be points of prime order $N$, and let $d$ be the embedding degree of $N$ in $\mathbb{F}_q$. Assume that $\gcd(q - 1, N) = 1$. Then there is a polynomial-time algorithm that reduces the ECDLP for $P$ and $Q$ to the DLP in $\mathbb{F}_{q^d}^*$.
+
+PROOF. We are looking for an integer m such that $Q = [m]P$. We choose a point $T \in E[N](\bar{\mathbb{F}}_{q})$ such that P and T generate E[N]. Then the value of the Weil pairing $e_{N}(P,T)$ is a primitive $N^{th}$ root of unity (III.8.1.1), so by definition of embedding degree we have $e_{N}(P,T) \in \mathbb{F}_{q^{d}}^{*}$. Linearity of the Weil pairing (III.8.1) gives
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle e _ {N} (Q, T) = e _ {N} ([ m ] P, T) = e _ {N} (P, T) ^ {m}.$}
+\]
+
+We know the values of points $P, Q$, and $T$, so if we can solve the discrete logarithm problem
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle e _ {N} (Q, T) = e _ {N} (P, T) ^ {m}$}
+\]
+
+in $F_{q^{d}}^{*}$, then we recover the value of m, which also solves the ECDLP for P and Q.
+
+The running time of the MOV algorithm is determined by how long it takes to find the point T and how long it takes to compute the Weil pairing values $e_{N}(Q,T)$ and $e_{N}(P,T)$. The Weil pairing computations are not a problem, since they may be computed using Miller's (linear-time) algorithm as described in (XI §8). A key fact, which we prove below (XI.6.2), is that $E[N] \subset E(\mathbb{F}_{q^{d}})$, where d is the embedding degree. Thus all computations may be done in the field $F_{q^{d}}$. To construct an appropriate point $T \in E(\mathbb{F}_{q^{d}})$, we randomly choose points T in $E(\mathbb{F}_{q^{d}})$ of order N until we find one such that $e_{N}(P,T)$ is a primitive $N^{th}$ root of unity. $^{8}$
+\par
+% Source PDF p. 402
+
+\noindent\textbf{Lemma 6.2.} Let $E / \mathbb{F}_q$ be an elliptic curve, let $N \geq 1$ be an integer satisfying $\gcd(q - 1, N) = 1$, let $d$ be the embedding degree of $N$ in $\mathbb{F}_q$, and suppose that $E(\mathbb{F}_q)$ contains a point of exact order $N$. Then $E[N] \subset E(\mathbb{F}_{q^d})$.
+
+% Page note
+$n = \# E(\mathbb{F}_{q^d})$
+
+% Page note
+$S\in E(\mathbb{F}_{q^{d}})$
+
+% Page note
+$T = [n / N^{2}]S$
+
+% Page note
+\footnotetext[8]{We first compute $n = \#E(\mathbb{F}_{q^{d}})$, which takes polynomial time (XI.3.1). Then, since N is typically a large prime, most points $S \in E(\mathbb{F}_{q^{d}})$ have the property that $T = [n/N^{2}]S$ has order N.}
+
+% Source PDF p. 403
+
+PROOF. Let $P \in E(\mathbb{F}_q)$ be the given point of exact order $N$ defined over $\mathbb{F}_q$, and choose a point $T \in E[N]$ such that $\{P, T\}$ is a basis for $E[N]$. Let $\phi \in G_{\bar{\mathbb{F}}_q / \mathbb{F}_q}$ be the $q$-power Frobenius map. Since $P \in E(\mathbb{F}_q)$, we have
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle P ^ {\phi} = P \quad \text { and } \quad T ^ {\phi} = [ a ] P + [ b ] T \quad \text { for   some } a, b \in \mathbb {Z} / N \mathbb {Z}.$}
+\]
+
+Using basic properties of the Weil pairing (III.8.1), we find that
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \begin{array}{r l} & e _ {N} (P, T) ^ {q} = e _ {N} (P, T) ^ {\phi} = e _ {N} (P ^ {\phi}, T ^ {\phi}) \\ & \qquad = e _ {N} (P, [ a ] P + [ b ] T) = e _ {N} (P, P) ^ {a} e _ {N} (P, T) ^ {b} = e _ {N} (P, T) ^ {b}. \end{array}$}
+\]
+
+Since $e_{N}(P,T)$ is a primitive $N^{th}$ root of unity, cf. (III.8.1.1), this implies that
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle b = q \bmod N.$}
+\]
+
+Thus $T^{\phi} = [a]P + [q]T$. Applying $\phi$ repeatedly to $T$ and using the fact that $\phi$ fixes $P$ gives
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle T ^ {\phi^ {d}} = \big [ a (1 + q + q ^ {2} + \dots + q ^ {d - 1}) \big ] P + [ q ^ {d} ] T.$}
+\]
+
+By definition of embedding degree, we have $q^{d} \equiv 1 \pmod{N}$, so $[q^{d}]T = T$. Further, the assumption that $\gcd(q - 1, N) = 1$ implies that
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle 1 + q + q ^ {2} + \dots + q ^ {d - 1} \equiv 0 \pmod {N},$}
+\]
+
+so $[1+q+q^{2}+\cdots+q^{d-1}]P=O$. Therefore $T^{\phi^{d}}=T$, which proves that $T\in E(\mathbb{F}_{q^{d}})$.
+
+\noindent\textbf{Remark 6.3.} Under plausible assumptions, Balasubramanian and Koblitz [13] show that for most elliptic curves $E / \mathbb{F}_q$, if $N$ is a large prime divisor of $\# E(\mathbb{F}_q)$, then the embedding degree of $N$ in $\mathbb{F}_q$ is proportional to $N$. Hence for a randomly chosen $E / \mathbb{F}_q$, the MOV algorithm reduces the ECDLP in $E(\mathbb{F}_q)$ to a much harder DLP in $\mathbb{F}_{q^d}$. However, there are special cases for which the embedding degree is small, as in the following example. (See also (XI.9.8).)
+\par
+% Source PDF p. 403
+
+\noindent\textbf{Example 6.4.} Let $p \geq 5$ be prime, and let $E / \mathbb{F}_p$ be a supersingular elliptic curve. We can compute embedding degrees for $E$ using Exercise 5.15, which implies that
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \# E (\mathbb {F} _ {p}) = p + 1.$}
+\]
+
+Suppose that $P \in E(\mathbb{F}_p)$ is a point of exact order $N$. Then $N$ divides $\#E(\mathbb{F}_p)$, so $p \equiv -1 \pmod{N}$. Hence $p^2 \equiv 1 \pmod{N}$, so $N$ has embedding degree 2 in $\mathbb{F}_p$. Thus the ECDLP on a supersingular curve over $\mathbb{F}_p$ can be reduced to solving the DLP in $\mathbb{F}_{p^2}^*$, for which there are subexponential algorithms. This militates against using supersingular curves in most cryptographic settings. However, we will see later (XI §7) that there are cryptographic applications that make use of the Weil pairing and low embedding degrees. For these applications, supersingular curves may be used; we simply must ensure that it is computationally infeasible to solve the associated DLP in $\mathbb{F}_{p^2}^*$.
+
+% Source PDF p. 404
+
+The MOV algorithm (XI.6.1) shows that the ECDLP on an elliptic curve with low embedding degree may be reduced to a potentially easier DLP in the multiplicative group of a finite field. We next describe a special situation in which the ECDLP is reduced to an essentially trivial additive DLP
+\par
+% Source PDF p. 404
+
+\noindent\textbf{Proposition 6.5.} (Semaev [228], Satoh–Araki [218], Smart [269]) Let $p \geq 3$ and let $E/\mathbb{F}_{p}$ be an elliptic curve satisfying
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \# E (\mathbb {F} _ {p}) = p.$}
+\]
+
+(Such curves are called anomalous.) The following algorithm solves the ECDLP in $E(\mathbb{F}_p)$.
+
+(1) Let $P, Q \in E(\mathbb{F}_p)$ be nonzero points satisfying $Q = [m]P$, where the integer $m$ is not known.
+
+(2) Choose an elliptic curve $E' / \mathbb{Q}_p$ whose reduction modulo $p$ is $E / \mathbb{F}_p$.
+
+(3) Use Hensel's lemma to lift the points $P, Q$ to points $P', Q' \in E'(\mathbb{Q}_p)$.
+
+(4) The points $[p]P'$ and $[p]Q'$ are in the formal group $E_1'(\mathbb{Q}_p)$. Let
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \log_ {E}: E _ {1} ^ {\prime} (\mathbb {Q} _ {p}) \longrightarrow \hat {\mathbb {G}} _ {a} (p \mathbb {Z} _ {p}) \cong p \mathbb {Z} _ {p} ^ {+}$}
+\]
+
+be the formal logarithm map (IV §5, IV.6.4), and compute
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle p a = \log_ {E} ([ p ] P ^ {\prime}) \in p \mathbb {Z} _ {p} \quad \text { and } \quad p b = \log_ {E} ([ p ] Q ^ {\prime}) \in p \mathbb {Z} _ {p}.$}
+\]
+
+(5) Then $m \equiv a^{-1}b (\mathrm{mod} p)$.
+
+PROOF. Using the fact that $\# E(\mathbb{F}_p) = p$, we have
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \widetilde {[ p ] P ^ {\prime}} = [ p ] P = O \quad \text { and } \quad \widetilde {[ p ] Q ^ {\prime}} = [ p ] Q = O \qquad \text { in } E (\mathbb {F} _ {p}),$}
+\]
+
+so $[p]P'$ and $[p]Q'$ are in the kernel of reduction modulo p. Hence they are in the formal group $E_{1}^{\prime}(\mathbb{Q}_{p})$. Similarly, if we let $R' = Q' - [m]P'$, then the reduction of $R'$ modulo p is
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \tilde {R} ^ {\prime} = \tilde {Q} ^ {\prime} - [ m ] \tilde {P} ^ {\prime} = Q - [ m ] P = O \quad \text { in } E (\mathbb {F} _ {p}),$}
+\]
+
+so $R' \in E_1'(\mathbb{Q}_p)$. We now compute
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \begin{array}{l l} \log_ {E} \big ([ p ] Q ^ {\prime} \big) = \log_ {E} \big ([ p ] ([ m ] P ^ {\prime} + R ^ {\prime}) \big) & \text { since } R ^ {\prime} = Q ^ {\prime} - [ m ] P ^ {\prime}, \\ = m \log_ {E} \big ([ p ] P ^ {\prime} \big) + p \log_ {E} (R ^ {\prime}) & \text { valid   since } [ p ] P ^ {\prime}, R ^ {\prime} \in E _ {1} (\mathbb {Q} _ {p}), \\ \equiv m \log_ {E} \big ([ p ] P ^ {\prime} \big) \pmod {p ^ {2}} & \text { since } \log_ {E} (R ^ {\prime}) \in p \mathbb {Z} _ {p}. \end{array}$}
+\]
+
+Substituting $\log_{E}\big([p]P'\big) = pa$ and $\log_{E}\big([p]Q'\big) = pb$ as in step (4) of the algorithm gives $pb \equiv mpa \pmod{p^{2}}$, so $m \equiv a^{-1}b \pmod{p}$.
+
+\noindent\textbf{Remark 6.6.} The algorithm described in (XI.6.5) may seem impractical, since it requires lifting points in $E(\mathbb{F}_p)$ to points in $E'(\mathbb{Q}_p)$. However, an examination of the proof shows that we need only lift points modulo $p^2$ and compute formal logarithms in $\hat{\mathbb{G}}_a(p\mathbb{Z}_p) / \hat{\mathbb{G}}_a(p^2\mathbb{Z}_p) \cong p\mathbb{Z}_p / p^2\mathbb{Z}_p$. Thus we work on an elliptic curve over the ring $\mathbb{Z} / p^2\mathbb{Z}$, or in fancier language, on an elliptic scheme; see (XI.2.4.1).
+\par
+% Source PDF p. 405
+
+\noindent\textbf{Example 6.7.} We work over the field $\mathbb{F}_{127}$ and consider the anomalous curve and points
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle E: y ^ {2} = x ^ {3} + 19 x + 112, \quad P = (106, 72) \in E (\mathbb {F} _ {127}), \quad Q = (12, 121) \in E (\mathbb {F} _ {127}).$}
+\]
+
+We take the same equation to be our lift of $E$ to $\mathbb{Z} / 127^{2}\mathbb{Z}$, and we lift the points $P$ and $Q$ to
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle P ^ {\prime} = (106, 13026) \in E (\mathbb {Z} / 127 ^ {2} \mathbb {Z}) \quad \text { and } \quad Q ^ {\prime} = (12, 5201) \in E (\mathbb {Z} / 127 ^ {2} \mathbb {Z}).$}
+\]
+
+We now want to compute multiples of $P'$ and $Q'$ working modulo $127^{2}$. In order to avoid noninvertible denominators, it is convenient to make the change of variables z = -x/y and w = -1/y. This has the effect of moving O to $(z, w) = (0, 0)$; cf. (IV §1). The equation for E now reads
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle E: w = z ^ {3} + 19 z w ^ {2} + 112 w ^ {3}.$}
+\]
+
+We use the double-and-add algorithm, working modulo $127^{2}$ with $(z, w)$-coordinates, to compute
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle [ 127 ] P ^ {\prime} = (12319, 0) \in E (\mathbb {Z} / 127 ^ {2} \mathbb {Z}) \quad \text { and } \quad [ 127 ] Q ^ {\prime} = (2159, 0) \in E (\mathbb {Z} / 127 ^ {2} \mathbb {Z}).$}
+\]
+
+The elliptic logarithm for $y^{2}=x^{3}+Ax+B$ starts $\log_{E}(z)=z+\frac{2}{5}Az^{5}+\cdots$, so since we are working modulo $127^{2}$, it suffices to use $\log_{E}(z)\approx z$. Thus
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \begin{array}{r l} & {\log_ {E} \big ([ 127 ] P ^ {\prime} \big) \equiv 12319 \equiv 97 \cdot 127 \pmod {127 ^ {2}},} \\ & {\log_ {E} \big ([ 127 ] Q ^ {\prime} \big) \equiv 2159 \equiv 17 \cdot 127 \pmod {127 ^ {2}}.} \end{array}$}
+\]
+
+Finally, we compute $m \equiv 97^{-1} \cdot 17 \equiv 46 \pmod{127}$, which is the desired discrete logarithm. We can check our answer by verifying that [46]P = Q in $E(\mathbb{F}_{127})$.
+\par
+

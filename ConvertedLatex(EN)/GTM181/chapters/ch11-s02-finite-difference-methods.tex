@@ -1,0 +1,252 @@
+\section*{11.2 Finite Difference Methods}\addcontentsline{toc}{section}{11.2 Finite Difference Methods}
+% Source PDF p. 274
+
+As already indicated in Example 2.1, the basic idea of finite difference methods for the approximate solution of boundary value problems consists in replacing the derivatives in the differential equations by difference quotients. For the sake of simplicity, we confine our presentation to a linear boundary value problem. Without loss of generality we need consider only the homogeneous boundary condition, since inhomogeneous boundary conditions can be dealt with by incorporating them into the right-hand side of the differential equation (see Problem 11.3).
+\par
+% Source PDF p. 274
+
+\noindent\textbf{Theorem 11.4} Assume that $q, r \in C[a, b]$ and $q \geq 0$. Then the boundary value problem for the linear differential equation
+\[
+- u^{\prime \prime} + q u = r \quad\text{on }[ a, b ]\tag{11.7}
+\]
+with homogeneous boundary conditions
+\[
+u (a) = u (b) = 0\tag{11.8}
+\]
+has a unique solution $u \in C^2[a, b]$.
+
+\noindent\emph{Proof.} Assume that $u_{1}$ and $u_{2}$ are two solutions to the boundary value problem. Then the difference $u = u_{1} - u_{2}$ solves the homogeneous boundary value problem
+\[
+- u^{\prime \prime} + q u = 0, \quad u (a) = u (b) = 0.
+\]
+By partial integration we obtain
+\[
+\int_{a}^{b} \left(\left[ u^{\prime} \right]^{2} + q u^{2}\right) d x = \int_{a}^{b} (- u^{\prime \prime} + q u) u d x = 0.
+\]
+This implies $u' = 0$ on $[a, b]$, since $q \geq 0$. Hence u is constant on $[a, b]$, and the boundary conditions finally yield u = 0 on $[a, b]$. Therefore, the boundary value problem (11.7)–(11.8) has at most one solution.
+
+% Source PDF p. 275
+
+The general solution of the linear differential equation (11.7) is given by
+\[
+u = C_{1} u_{1} + C_{2} u_{2} + u^{*},\tag{11.9}
+\]
+where $u_{1}, u_{2}$ denotes a fundamental system of two linearly independent solutions to the homogeneous differential equation, $u^{*}$ is a solution to the inhomogeneous differential equation, and $C_{1}$ and $C_{2}$ are arbitrary constants. This can be seen with the help of the Picard–Lindelöf Theorem 10.1 (see Problem 11.4). The boundary condition (11.8) is satisfied, provided that the constants $C_{1}$ and $C_{2}$ solve the linear system
+\[
+C_{1} u_{1} (a) + C_{2} u_{2} (a) = - u^{*} (a),
+\]
+\[
+C_{1} u_{1} (b) + C_{2} u_{2} (b) = - u^{*} (b).
+\]
+This system is uniquely solvable. Assume that $C_{1}$ and $C_{2}$ solve the homogeneous system. Then $u = C_{1}u_{1} + C_{2}u_{2}$ yields a solution to the homogeneous boundary value problem. Hence u = 0, since we have already established uniqueness for the boundary value problem. From this we conclude that $C_{1} = C_{2} = 0$ because $u_{1}$ and $u_{2}$ are linearly independent, and the existence proof is complete. $\square$
+
+For the numerical solution, proceeding as in Example 2.1, we choose an equidistant grid
+\[
+x_{j} = a + j h, \quad j = 0, \dots , n + 1,
+\]
+with the step size given by $h = (b - a)/(n + 1)$ and $n \in N$. At the internal grid points $x_{j}, j = 1, \ldots, n$, we replace the differential quotient in the differential equation by the difference quotient
+\[
+u^{\prime \prime} (x_{j}) \approx \frac{1}{h^{2}} \left[ u (x_{j + 1}) - 2 u (x_{j}) + u (x_{j - 1}) \right]
+\]
+to obtain the system of equations
+\[
+- \frac{1}{h^{2}} \left[ u_{j - 1} - (2 + h^{2} q_{j}) u_{j} + u_{j + 1} \right] = r_{j}, \quad j = 1, \dots , n,\tag{11.10}
+\]
+for approximate values $u_{j}$ to the exact solution $u(x_{j})$. Here we have set $q_{j} := q(x_{j})$ and $r_{j} := r(x_{j})$. The system has to be complemented by the two boundary conditions
+\[
+u_{0} = u_{n + 1} = 0.\tag{11.11}
+\]
+For an abbreviated notation we introduce the $n \times n$ tridiagonal matrix
+\[
+A = \frac{1}{h^{2}} \left( \begin{array}{c c c c c c} 2 + q_{1} h^{2} & - 1 & & & & \\ - 1 & 2 + q_{2} h^{2} & - 1 & & & \\ & - 1 & 2 + q_{3} h^{2} & - 1 & & \\ . & . & . & . & . & . \\ & & & - 1 & 2 + q_{n - 1} h^{2} & - 1 \\ & & & & - 1 & 2 + q_{n} h^{2} \end{array} \right)
+\]
+% Source PDF p. 276
+
+and the vectors $U = (u_{1},\ldots ,u_{n})^{T}$ and $R = (r_1,\dots ,r_n)^T$. Then our system of equations, including the boundary conditions, reads
+\[
+A U = R.\tag{11.12}
+\]
+The following two questions have to be answered:
+
+1. Is the system (11.12) uniquely solvable?
+
+2. How large is the error between the approximate solution $u_{j}$ and the exact solution $u(x_{j})$ ? Do we have convergence of the approximate solution to the exact solution as $h \rightarrow 0$ ?
+\par
+% Source PDF p. 276
+
+\noindent\textbf{Theorem 11.5} For each $h > 0$ the difference equations (11.10)-(11.11) have a unique solution.
+
+\noindent\emph{Proof.} The tridiagonal matrix A is irreducible and weakly row-diagonally dominant. Hence, by Theorem 4.7, the matrix A is invertible, and the Jacobi iterations converge. $\square$
+
+Recall that for speeding up the convergence of the Jacobi iterations we can use relaxation methods or multigrid methods as discussed in Sections 4.2 and 4.3.
+
+The error and convergence analysis is initiated by first establishing the following two lemmas.
+\par
+% Source PDF p. 276
+
+\noindent\textbf{Lemma 11.6} Denote by A the matrix of the finite difference method for $q \geq 0$ and by $A_{0}$ the corresponding matrix for q = 0. Then
+\[
+0 \leq A^{- 1} \leq A_{0}^{- 1};
+\]
+i.e., all components of $A^{-1}$ are nonnegative and smaller than or equal to the corresponding components of $A_{0}^{-1}$.
+
+\noindent\emph{Proof.} The columns of the inverse $A^{-1} = (a_{1}, \ldots, a_{n})$ satisfy $Aa_{j} = e_{j}$ for $j = 1, \ldots, n$ with the canonical unit vectors $e_{1}, \ldots, e_{n}$ in $R^{n}$. The Jacobi iterations for the solution of $Az = e_{j}$ starting with $z_{0} = 0$ are given by
+\[
+z_{\nu + 1} = - D^{- 1} (A_{L} + A_{R}) z_{\nu} + D^{- 1} e_{j}, \quad \nu = 0, 1, \ldots ,
+\]
+with the usual splitting $A = D + A_{L} + A_{R}$ of A into its diagonal, lower, and upper triangular parts. Since the entries of $D^{-1}$ and of $-D^{-1}(A_{L} + A_{R})$ are all nonnegative, it follows that $A^{-1} \geq 0$. Analogously, the iterations
+\[
+z_{\nu + 1} = - D_{0}^{- 1} (A_{L} + A_{R}) z_{\nu} + D_{0}^{- 1} e_{j}, \quad \nu = 0, 1, \ldots ,
+\]
+yield the columns of $A_0^{-1}$. Therefore, from $D_0^{-1} \geq D^{-1}$ we conclude that $A_0^{-1} \geq A^{-1}$.
+\par
+% Source PDF p. 277
+
+\noindent\textbf{Lemma 11.7} Assume that $u \in C^4[a, b]$. Then
+\[
+\left| u^{\prime \prime} (x) - \frac{1}{h^{2}} [ u (x + h) - 2 u (x) + u (x - h) ] \right| \leq \frac{h^{2}}{12} \| u^{(4)} \|_{\infty}
+\]
+for all $x \in [a + h, b - h]$.
+
+\noindent\emph{Proof.} By Taylor's formula we have that
+\[
+u (x \pm h) = u (x) \pm h u^{\prime} (x) + \frac{h^{2}}{2} u^{\prime \prime} (x) \pm \frac{h^{3}}{6} u^{\prime \prime \prime} (x) + \frac{h^{4}}{24} u^{(4)} (x \pm \theta_{\pm} h)
+\]
+for some $\theta_{\pm} \in (0,1)$. Adding these two equations gives
+\[
+u (x + h) - 2 u (x) + u (x - h) = h^{2} u^{\prime \prime} (x) + \frac{h^{4}}{24} u^{(4)} (x + \theta_{+} h) + \frac{h^{4}}{24} u^{(4)} (x - \theta_{-} h),
+\]
+whence the statement of the lemma follows.
+\par
+% Source PDF p. 277
+
+\noindent\textbf{Theorem 11.8} Assume that the solution to the boundary value problem (11.7)-(11.8) is four-times continuously differentiable. Then the error of the finite difference approximation can be estimated by
+\[
+\left| u \left(x_{j}\right) - u_{j} \right| \leq \frac{h^{2}}{96} \| u^{(4)} \|_{\infty} (b - a)^{2}, \quad j = 1, \dots , n.
+\]
+\noindent\emph{Proof.} By Lemma 11.7, for
+\[
+z_{j} := u^{\prime \prime} (x_{j}) - \frac{1}{h^{2}} [ u (x_{j + 1}) - 2 u (x_{j}) + u (x_{j - 1}) ]
+\]
+we have the estimate
+\[
+\left| z_{j} \right| \leq \frac{h^{2}}{12} \left\| u^{(4)} \right\|_{\infty}, \quad j = 1, \dots , n.\tag{11.13}
+\]
+Since
+\[
+- \frac{1}{h^{2}} \left[ u \left(x_{j + 1}\right) - \left(2 + h^{2} q_{j}\right) u \left(x_{j}\right) + u \left(x_{j - 1}\right) \right] = - u^{\prime \prime} \left(x_{j}\right) + q_{j} u \left(x_{j}\right) + z_{j} = r_{j} + z_{j},
+\]
+the vector $\tilde{U} = (u(x_1),\ldots ,u(x_n))^T$ given by the exact solution solves the linear system
+\[
+A \tilde {U} = R + Z,
+\]
+where $Z = (z_{1},\ldots ,z_{n})^{T}$. Therefore,
+\[
+A (\tilde {U} - U) = Z,
+\]
+and from this, using Lemma 11.6 and the estimate (11.13), we obtain
+\[
+| u (x_{j}) - u_{j} | \leq \| A^{- 1} Z \|_{\infty} \leq \frac{h^{2}}{12} \| u^{(4)} \|_{\infty} \| A_{0}^{- 1} e \|_{\infty}, \quad j = 1, \dots , n,\tag{11.14}
+\]
+% Source PDF p. 278
+
+where $e = (1, \dots, 1)^T$. The boundary value problem
+\[
+- u_{0}^{\prime \prime} = 1, \quad u_{0} (a) = u_{0} (b) = 0,
+\]
+has the solution
+\[
+u_{0} (x) = \frac{1}{2} (x - a) (b - x).
+\]
+Since $u_0^{(4)} = 0$, in this case, as a consequence of (11.14) the finite difference approximation coincides with the exact solution; i.e., $e = A_0U = A_0\tilde{U}$. Hence,
+\[
+\| A_{0}^{- 1} e \|_{\infty} \leq \| u_{0} \|_{\infty} = \frac{1}{8} (b - a)^{2}, \quad j = 1, \dots , n.
+\]
+Inserting this into (11.14) completes the proof.
+\par
+% Source PDF p. 278
+
+\noindent\textbf{Theorem 11.8} confirms that as in the case of the initial value problems in Chapter 10, the order of the local discretization error is inherited by the global error. Note that the assumption in Theorem 11.8 on the differentiability of the solution is satisfied if q and r are twice continuously differentiable.
+
+The error estimate in Theorem 11.8 is not practical in general, since it requires a bound on the fourth derivative of the unknown exact solution. Therefore, in practice, analogously to (10.19) the error is estimated from the numerical results for step sizes h and h/2. Similarly, as in (10.20), a Richardson extrapolation can be employed to obtain a fourth-order approximation.
+
+Of course, the finite difference approximation can be extended to the general linear ordinary differential equation of second order
+\[
+- u^{\prime \prime} + p u^{\prime} + q u = r
+\]
+by using the approximation
+\[
+u^{\prime} (x_{j}) \approx \frac{1}{2 h} [ u (x_{j + 1}) - u (x_{j - 1}) ]\tag{11.15}
+\]
+for the first derivative. This approximation again has an error of order $O(h^{2})$ (see Problem 11.9). Besides Richardson extrapolation, higher-order approximations can be obtained by using higher-order difference approximations for the derivatives such as
+\[
+\begin{array}{r l} & u^{\prime \prime} (x) \approx \frac{1}{12 h^{2}} [ - u (x + 2 h) + 16 u (x + h) \\ & \qquad - 30 u (x) + 16 u (x - h) - u (x - 2 h) ], \end{array}\tag{11.16}
+\]
+which is of order $O(h^{4})$, provided that u is six-times continuously differentiable (see Problem 11.9).
+
+% Source PDF p. 279
+
+We wish also to indicate briefly how the finite difference approximations are applied to boundary value problems for partial differential equations. For this we consider the boundary value problem for
+\[
+- \triangle u + q u = r \quad \text{ in } D\tag{11.17}
+\]
+in the unit square $D = (0,1) \times (0,1)$ with boundary condition
+\[
+u = 0 \quad \mathrm{on} \partial D.\tag{11.18}
+\]
+Here $\Delta$ denotes the Laplacian
+\[
+\triangle u := \frac{\partial^{2} u}{\partial x_{1}^{2}} + \frac{\partial^{2} u}{\partial x_{2}^{2}}.
+\]
+Proceeding as in the proof of Theorem 11.4, by partial integration it can be seen that under the assumption $q \geq 0$ this boundary value problem has at most one solution. It is more involved and beyond the scope of this book to establish that a solution exists under proper assumptions on the functions q and r. We refer to [24, 60] and also the remarks at the end of Section 11.4.
+
+As in Example 2.2, we choose an equidistant grid
+\[
+x_{i j} = (i h, j h), \quad i, j = 0, \dots , n + 1,
+\]
+with step size $h = 1 / (n + 1)$ and $n \in \mathbb{N}$. Then we approximate the Laplacian at the internal grid points by
+\[
+\triangle u (x_{i j}) \approx \frac{1}{h^{2}} \left\{u (x_{i + 1, j}) + u (x_{i - 1, j}) + u (x_{i, j + 1}) + u (x_{i, j - 1}) - 4 u (x_{i j}) \right\}
+\]
+and obtain the system of equations
+\[
+\frac{1}{h^{2}} \left[ (4 + h^{2} q_{i j}) u_{i j} - u_{i + 1, j} - u_{i - 1, j} - u_{i, j + 1} - u_{i, j - 1} \right] = r_{i j},\tag{11.19}
+\]
+\[
+i, j = 1, \dots , n,
+\]
+for approximate values $u_{ij}$ to the exact solution $u(x_{ij})$. Here we have set $q_{ij} := q(x_{ij})$ and $r_{ij} := r(x_{ij})$. This system has to be complemented by the boundary conditions
+\[
+u_{0, j} = u_{n + 1, j} = 0, \quad j = 0, \dots , n + 1,\tag{11.20}
+\]
+\[
+u_{i, 0} = u_{i, n + 1} = 0, \quad i = 1, \dots , n.
+\]
+We refrain from rewriting the system (11.19)-(11.20) in matrix notation and refer back to Example 2.2. Analogously to Theorem 11.5, it can be seen that the Jacobi iterations converge (and relaxation methods and multigrid methods are applicable). Hence we have the following theorem.
+\par
+% Source PDF p. 280
+
+\noindent\textbf{Theorem 11.9} For each $h > 0$ the difference equations (11.19)-(11.20) have a unique solution.
+
+From the proof of Lemma 11.6 it can be seen that its statement also holds for the corresponding matrices of the system (11.19)-(11.20). Lemma 11.7 implies that
+\[
+\begin{array}{l} \left| \Delta u (x_{1}, x_{2}) - \frac{1}{h^{2}} [ u (x_{1} + h, x_{2}) + u (x_{1} - h, x_{2}) + u (x_{1}, x_{2} + h) \right. \\ \left. + u (x_{1}, x_{2} - h) - 4 u (x_{1}, x_{2}) \right] \leq \frac{h^{2}}{12} \left[ \left\| \frac{\partial^{4} u}{\partial x_{1}^{4}} \right\|_{\infty} + \left\| \frac{\partial^{4} u}{\partial x_{2}^{4}} \right\|_{\infty} \right], \end{array}
+\]
+provided that $u \in C^{4}([0,1] \times [0,1])$. Then we can proceed as in the proof of Theorem 11.8 to derive an error estimate. For this we need to have an estimate on the solution of
+\[
+- \Delta u_{0} = 1 \quad \text{in} D, \quad u_{0} = 0 \quad \text{on} \partial D.\tag{11.21}
+\]
+Either from an explicit form of the solution obtained by separation of variables or by writing
+\[
+u_{0} (x) = \frac{1}{4} (1 - x_{1}) x_{1} + \frac{1}{4} (1 - x_{2}) x_{2} + v_{0} (x),
+\]
+where $v_{0}$ is a harmonic function, i.e., a solution of $\Delta v_{0}=0$, and employing the maximum minimum principle for harmonic functions (see [39]), it can be seen that $\|u_{0}\|_{\infty}\leq1/8$ (see Problem 11.10). Hence we can state the following theorem.
+\par
+% Source PDF p. 280
+
+\noindent\textbf{Theorem 11.10} Assume that the solution to the boundary value problem (11.17)-(11.18) is four-times continuously differentiable. Then the error of the finite difference approximation can be estimated by
+\[
+\left| u \left(x_{i j}\right) - u_{i j} \right| \leq \frac{h^{2}}{96} \left[ \left\| \frac{\partial^{4} u}{\partial x_{1}^{4}} \right\|_{\infty} + \left\| \frac{\partial^{4} u}{\partial x_{2}^{4}} \right\|_{\infty} \right], \quad i, j = 1, \dots , n.
+\]
+\par
+

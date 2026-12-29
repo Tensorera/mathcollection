@@ -1,0 +1,28 @@
+\subsection*{5.1.4 Gomory's Mixed Integer Inequalities}\addcontentsline{toc}{subsection}{5.1.4 Gomory's Mixed Integer Inequalities}
+% Source PDF p. 218
+
+Gomory's mixed integer inequalities [176], introduced in 1960, were the first example of general-purpose valid inequalities for mixed integer linear programs. They can be interpreted as split inequalities for problems written in standard equality form. Let $P := \{x \in \mathbb{R}^n : Ax = b, x \geq 0\}$ be a polyhedron expressed in standard equality form. Let $I \subseteq \{1, \ldots, n\}$, $C := \{1, \ldots, n\} \setminus I$, and $S := \{x \in P : x_j \in \mathbb{Z}, j \in I\}$.
+
+By Corollary 5.6 applied to $P = \{x \in \mathbb{R}^n : Ax \leq b, -Ax \leq -b, -x \leq 0\}$, any undominated split inequality is determined by a vector $(u, v) \in \mathbb{R}^m \times \mathbb{R}^n$ such that $uA_I - v_I \in \mathbb{Z}^I$, $uA_C - v_C = 0$, and $ub \notin \mathbb{Z}$, and can be written in the form
+
+\[
+\frac {v ^ {+} x}{f} + \frac {v ^ {-} x}{1 - f} \geq 1,\tag{5.12}
+\]
+
+where $f := ub - \lfloor ub \rfloor > 0$.
+
+Let $\alpha := uA$, $\beta := ub$, and $f_j := \alpha_j - \lfloor \alpha_j \rfloor$, $j \in I$. Since the variables defining $P$ are all nonnegative, for a given $u$, the choice of $v_j = v_j^+ - v_j^-$, $j \in I$ that gives the strongest inequality is the smallest possible value that satisfies the requirement $\alpha_j - (v_j^+ - v_j^-) \in \mathbb{Z}$. Therefore $v_j = f_j$ whenever $v_j = v_j^+$ and $v_j = f_j - 1$ whenever $v_j = -v_j^-$. This implies that $v_j = v_j^+$ if $\frac{f_j}{f} \leq \frac{1 - f_j}{1 - f}$ (i.e., if $f_j \leq f$ ), and $v_j = v_j^-$ otherwise. Finally observe that $uA_C - v_C = 0$ is equivalent to $v_j^+ - v_j^- = \alpha_j$, $j \in C$. Hence $v_j^+ = \alpha_j$ if $\alpha_j \geq 0$, otherwise $v_j^- = -\alpha_j$. It follows that the undominated split inequalities are of the form
+
+\[
+\sum_{\substack{j\in I\\ f_{j}\leq f}}\frac{f_{j}}{f} x_{j} + \sum_{\substack{j\in I\\ f_{j} > f}}\frac{1 - f_{j}}{1 - f} x_{j} + \sum_{\substack{j\in C\\ \alpha_{j}\geq 0}}\frac{\alpha_{j}}{f} x_{j} - \sum_{\substack{j\in C\\ \alpha_{j} <   0}}\frac{\alpha_{j}}{1 - f} x_{j}\geq 1.\tag{5.13}
+\]
+
+This is Gomory's mixed integer inequality derived from the equation $\alpha x = \beta$ [176]. Note that (5.13) is a split inequality relative to the split $(\pi, \pi_0)$ defined by $\pi_0 = \lfloor ub \rfloor$ and, for $j = 1, \ldots, n$,
+
+\[
+\pi_ {j} = \left\{ \begin{array}{l l} \lfloor \alpha_ {j} \rfloor & \text { if } j \in I \text { and } f _ {j} \leq f _ {0} \\ \lceil \alpha_ {j} \rceil & \text { if } j \in I \text { and } f _ {j} > f _ {0} \\ 0 & \text { if } j \in C. \end{array} \right.\tag{5.14}
+\]
+
+In practice, Gomory's mixed integer inequalities have turned out to be effective cutting planes in branch-and-cut algorithms. Implementation of the mixed integer inequalities will be discussed in Sect. 5.3.
+\par
+

@@ -1,0 +1,130 @@
+\subsection*{16.1 Semidefinite Programming}\addcontentsline{toc}{subsection}{16.1 Semidefinite Programming}
+% Source PDF p. 399
+
+Let $Sym_{n}$ denote the vector space of real symmetric $n \times n$-matrices and $\langle\cdot,\cdot\rangle$ the scalar product on $Sym_{n}$ defined by $\langle A,B\rangle = TrAB$. Recall that $A \succeq 0$ means that the matrix A is positive semidefinite and $A \succ 0$ that A is positive definite.
+
+Now we define a semidefinite program and its dual program.
+
+Suppose that a vector $b \in \mathbb{R}^m$ and $m + 1$ matrices $A_0, \ldots, A_m \in \mathrm{Sym}_n$ are given. Then the primal semidefinite program (SDP) is the following:
+
+\[
+\adjustbox{max width=.85\linewidth}{$\displaystyle p_{*} = \inf_{y \in \mathbb{R}^{m}} \left\{b^{T} y: A (y) := A_{0} + y_{1} A_{1} + \dots + y_{m} A_{m} \succeq 0 \right\}.$}\tag{16.1}
+\]
+
+% Source PDF p. 400
+
+That is, one minimizes the linear function $b^{T}y = \sum_{j=1}^{m} b_{j}y_{j}$ in a vector variable $y = (y_{1}, \ldots, y_{m})^{T} \in \mathbb{R}^{m}$ subject to the linear matrix inequality (LMI) constraint
+
+\[
+\adjustbox{max width=.85\linewidth}{$\displaystyle A (y) := A_{0} + y_{1} A_{1} + \dots + y_{m} A_{m} \succeq 0.$}\tag{16.2}
+\]
+
+The set of points $y \in R^{m}$ satisfying (16.2) is called a spectrahedron. By Proposition A.18, the matrix $A(y)$ is positive semidefinite if and only if all its principal minors are nonnegative. Since each such minor is a polynomial, the set of points for which $A(y) \succeq 0$ is described by finitely many polynomial inequalities. Hence each spectrahedron is a basic closed semi-algebraic set. By (16.2), a spectrahedron is convex. But a convex basic closed semi-algebraic set is not necessarily a spectrahedron.
+
+Let $p \in \mathbb{R}_m[\underline{y}]$. Further, let $e \in \mathbb{R}^m$ be such that $p(e) > 0$. Then the polynomial $p$ is called hyperbolic with respect to $e$ if for each $y \in \mathbb{R}^m$ the univariate polynomial $p(e + ty) \in \mathbb{R}[t]$ has only real zeros. In this case, the closure of the connected component of the set $\{y \in \mathbb{R}^m : p(y) > 0\}$ containing $e$ is called rigidly convex. If $A(e) > 0$, it can be shown that $p(y) := \det A(y)$ is a hyperbolic polynomial with respect to $e$ and the corresponding spectrahedron is rigidly convex. Polyhedra and ellipsoids are spectrahedra. The set $\{(y_1, y_2) \in \mathbb{R}^2 : y_1^4 + y_2^4 \leq 1\}$ is not rigidly convex, hence it is not a spectrahedron. Spectrahedra form an interesting class of sets, but their study is outside the scope of this book (see e.g. [BTB]).
+
+If all matrices $A_{j}$ are diagonal, the constraint $A(y) \succeq 0$ consists of inequalities of linear functions, so (16.1) is a linear program. Conversely, each linear problem becomes a semidefinite program by writing the linear constraints as an LMI with a diagonal matrix. Thus, linear programs are special cases of semidefinite programs.
+
+The dual program associated with (16.1) is defined by
+
+\[
+\adjustbox{max width=.85\linewidth}{$\displaystyle p^{*} = \sup_{Z \in \operatorname{Sym}_{n}} \{- \langle A_{0}, Z \rangle : Z \succeq 0 \text{ and } \langle A_{j}, Z \rangle = b_{j}, j = 1, \dots , m \}.$}\tag{16.3}
+\]
+
+Thus, one maximizes the linear function $-\langle A_0,Z\rangle = -\mathrm{Tr}A_0Z$ in a matrix variable $Z\in \mathrm{Sym}_n$ subject to the constraints $Z\succeq 0$ and $\langle A_j,Z\rangle = \mathrm{Tr}A_jZ = b_j,$ $j = 1,\ldots ,m$. It can be shown that the dual program (16.3) is also a semidefinite program.
+
+A vector $y \in \mathbb{R}^m$ resp. a matrix $Z \in \mathrm{Sym}_n$ is called feasible for (16.1) resp. (16.3) if it satisfies the corresponding constraints. If there are no feasible points, we set $p_* = +\infty$ resp. $p^* = -\infty$. A program is called feasible if it has a feasible point.
+\par
+% Source PDF p. 400
+
+\noindent\textbf{Proposition 16.1} If y is feasible for (16.1) and Z is feasible for (16.3), then
+
+\[
+\adjustbox{max width=.85\linewidth}{$\displaystyle b^{T} y \geq p_{*} \geq p^{*} \geq - \langle A_{0}, Z \rangle .$}\tag{16.4}
+\]
+
+% Source PDF p. 401
+
+\noindent\textit{Proof} Since $y$ is feasible for (16.1) and $Z$ is feasible for (16.3), $A(y) \succeq 0$ and $Z \succeq 0$. Therefore, $\langle A(y), Z \rangle \geq 0$ by Proposition A.21(i), so using (16.3) we derive
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle b^{T} y = \sum_{j = 1}^{m} y_{j} \langle A_{j}, Z \rangle = \langle A (y), Z \rangle - \langle A_{0}, Z \rangle \geq - \langle A_{0}, Z \rangle .$}
+\]
+
+Taking the infimum over all feasible vectors $y$ and the supremum over all feasible matrices $Z$ we obtain (16.4).
+
+In contrast to linear programming, $p_{*}$ is not equal to $p^{*}$ in general (see Exercise 15.4). The number $p_{*} - p^{*}$ is called the duality gap. The next proposition shows that, under the stronger assumption of strict feasibility, the duality gap is zero.
+\par
+% Source PDF p. 401
+
+\noindent\textbf{Proposition 16.2}
+
+(i) If $p_* > -\infty$ and (16.1) is strictly feasible (that is, there exists a vector $y \in \mathbb{R}^m$ such that $A(y) \succ 0$ ), then $p_* = p^*$ and the supremum in (16.3) is a maximum.
+
+(ii) If $p^* < +\infty$ and (16.3) is strictly feasible (that is, there exists a matrix $Z \in \operatorname{Sym}_n$ such that $Z \succ 0$ and $\langle A_j, Z \rangle = b_j$ for $j = 1, \ldots, m$ ), then $p_* = p^*$ and the infimum in (16.1) is a minimum.
+
+\noindent\textit{Proof} We carry out the proof of (i); the proof of (ii) is similar.
+
+The subset U of positive definite matrices is an open convex cone in the vector space $Sym_{n+1}$ (in any norm topology). We define matrices $A_{i} \in Sym_{n+1}$
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \tilde{A}_{0} = \left( \begin{array}{c c} p_{*} & 0 \\ 0 & A_{0} \end{array} \right) \text{and} \tilde{A}_{j} = \left( \begin{array}{c c} - b_{j} & 0 \\ 0 & A_{j} \end{array} \right), j = 1, \ldots , m,$}
+\]
+
+and consider the convex subset
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \mathcal{C} := \left\{\tilde{A}_{0} + y_{1} \tilde{A}_{1} + \dots + y_{m} \tilde{A}_{m}: y_{1}, \dots , y_{m} \in \mathbb{R} \right\}$}
+\]
+
+of $Sym_{n+1}$. Then $U \cap C = \emptyset$. (Indeed, otherwise $A_{0} + y_{1}A_{1} + \cdots + y_{m}A_{m} > 0$ and $p_{*} - \sum_{j} b_{j}y_{j} > 0$ which contradicts the definition of $p_{*}$.) Therefore, by separation of convex sets (Theorem A.26(i)), there are a linear functional L on $Sym_{n+1}$ and a real number a such that $L(A) \leq a < L(B)$ for $A \in C$ and $B \in U$. Clearly, $L \neq 0$. Since U is a cone, it follows that $a \leq 0$. Hence $L \leq 0$ on C and L > 0 on U. Since $L \leq 0$ on C, we have $L(\tilde{A}_{0}) \leq 0$ and $L(\tilde{A}_{j}) = 0$ for $j = 1, \ldots, n$.
+
+By Riesz' theorem for the Hilbert space $(\mathrm{Sym}_{n+1}, \langle \cdot, \cdot \rangle)$, there exists a matrix $\tilde{Z} \in \mathrm{Sym}_{n+1}$ such that $L(\cdot) = \langle \cdot, \tilde{Z} \rangle$. Since the closure of $\mathcal{U}$ is the cone of positive semidefinite matrices and $L > 0$ on $\mathcal{U}$, it follows that $L(B) = \langle B, \tilde{Z} \rangle = \langle \tilde{Z}, B \rangle \geq 0$ for all $B \succeq 0$. Therefore, $\tilde{Z} \succeq 0$ by Proposition A.21(ii). We write $\tilde{Z}$ as
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \tilde{Z} = \left( \begin{array}{c c} z_{0} & z \\ z^{T} & Z \end{array} \right),$}
+\]
+
+% Source PDF p. 402
+
+where $z_0 \in \mathbb{R}, z \in \mathbb{R}^n, Z \in \operatorname{Sym}_n$. Then $L(\tilde{A}_0) \leq 0$ and $L(\tilde{A}_j) = 0, j = 1, \ldots, m$, yield
+
+\[
+\adjustbox{max width=.85\linewidth}{$\displaystyle \langle A_{0}, Z \rangle + z_{0} p_{*} \leq 0 \quad \text{ and } \quad \langle A_{j}, Z \rangle = z_{0} b_{j},   j = 1, \dots , m.$}\tag{16.5}
+\]
+
+A crucial step is to prove that $z_{0} \neq 0$. Assume to the contrary that $z_{0} = 0$. Then z = 0, because $\tilde{Z} \succeq 0$. Since $L \neq 0$, we have $\tilde{Z} \neq 0$, so $Z \neq 0$. By $z_{0} = 0$, (16.5) implies $\langle A_{0}, Z \rangle \leq 0$ and $\langle A_{j}, Z \rangle = 0$, so that $\langle A(y), Z \rangle \leq 0$ for all $y \in R^{m}$. But by the assumption of strict feasibility there exists a $y \in R^{m}$ such that $A(y) \succ 0$. Fix such a y. Since $\tilde{Z} \succeq 0$, we have $Z \succeq 0$ and hence $\langle A(y), Z \rangle \geq 0$ by Proposition A.21(i). Thus, $\langle A(y), Z \rangle = 0$, so that $A(y)Z = 0$ by Proposition A.21(i). Now $A(y) \succ 0$ implies that $A(y)$ is invertible. Hence Z = 0, which is a contradiction. This proves that $z_{0} \neq 0$.
+
+From $\bar{Z} \succeq 0$ we get $z_{0} > 0$. Upon scaling we can assume that $z_{0} = 1$. From (16.5) we then obtain $\langle A_{j}, Z \rangle = b_{j}$ for $j = 1, \ldots, m$, so Z is feasible for the dual program (16.3), and $-\langle A_{0}, Z \rangle \geq p_{*}$. Therefore, $p^{*} \geq -\langle A_{0}, Z \rangle \geq p_{*}$. Since $p_{*} \geq p^{*}$ by Proposition 16.1, we get $p_{*} = p^{*} = -\langle A_{0}, Z \rangle$. This shows that the supremum in (16.3) is a maximum.
+
+A large number of problems in various mathematical fields can be formulated in terms of semidefinite programming, see e.g. [VB]. We give only two examples.
+\par
+% Source PDF p. 402
+
+\noindent\textbf{Example 16.3} (Largest eigenvalue of a symmetric matrix) Let $\lambda_{\max}(B)$ denote the largest eigenvalue of $B \in \operatorname{Sym}_n$. Then
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \lambda_{\max} (B) = \min_{y \in \mathbb{R}} \{y: (y I - B) \succeq 0 \}$}
+\]
+
+gives $\lambda_{\max}(B)$ by a semidefinite program. Since this program and its dual are strictly feasible (take $y \in R$ such that $(yI - B) \succ 0$ and Z = I), Proposition 16.2 yields
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \lambda_{\max} (B) = \max_{Z \in \operatorname{Sym}_{n}} \{\langle B, Z \rangle : Z \succeq 0, \langle I, Z \rangle = 1 \}.$}
+\]
+
+A semidefinite program for the sum of the j largest eigenvalues of B is developed in [OW].
+\par
+% Source PDF p. 402
+
+\noindent\textbf{Example 16.4} (Sos representation of a polynomial) By Proposition 13.2, a polynomial $f(x) = \sum_{\alpha} f_{\alpha} x^{\alpha} \in \mathbb{R}_d[\underline{x}]_{2n}$ is in $\sum \mathbb{R}_d[\underline{x}]_n^2$ if and only if there exists a positive semidefinite matrix $G$ such that $f(x) = (\mathfrak{x}_n)^T G \mathfrak{x}_n$, where $\mathfrak{x}_n$ is given by (13.2). If we write $\mathfrak{x}_n(\mathfrak{x}_n)^T = \sum_{\alpha \in N_{2n}} A_\alpha x^\alpha$ with $A_\alpha \in \mathrm{Sym}_{d(n)}$, Eq. (13.5) means that $\langle G, A_\alpha \rangle = \mathrm{Tr}GA_\alpha = f_\alpha$ for $\alpha \in \mathbb{N}_0^d, |\alpha| \leq 2n$. Therefore, $f \in \sum \mathbb{R}_d[\underline{x}]_n^2$ if and only if there exists a matrix $G \in \mathrm{Sym}_{d(n)}$ such that
+
+\[
+\adjustbox{max width=.85\linewidth}{$\displaystyle G \succeq 0 \quad \text{ and } \quad \langle Q, A_{\alpha} \rangle = f_{\alpha} \quad \text{ for } \alpha \in \mathbb{N}_{0}^{d}, | \alpha | \leq 2 n.$}\tag{16.6}
+\]
+
+% Source PDF p. 403
+
+Hence f is a sum of squares if and only if the feasibility condition (16.6) of the corresponding semidefinite program is satisfied. That is, testing whether or not f is a sum of squares means checking the feasibility of a semidefinite program.
+\par
+

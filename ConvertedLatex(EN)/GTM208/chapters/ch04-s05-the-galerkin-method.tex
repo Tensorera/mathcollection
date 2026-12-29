@@ -1,0 +1,270 @@
+\section*{4.5 The Galerkin Method}\addcontentsline{toc}{section}{4.5 The Galerkin Method}
+% Source PDF p. 207
+
+The procedure that goes by the name of the mathematician Galerkin is one of the projection methods, in fact, the one described at length in the preceding section. We review the method briefly, and then discuss concrete examples of its use.
+
+We wish to solve an equation of the form
+
+\[
+\fitformula{A u = b}\tag{1}
+\]
+
+in which $A$ is an operator acting on a Hilbert space $U$. A finite-dimensional subspace $V$ is chosen in $U$, and we let $P$ denote the orthogonal projection of $U$ onto $V$. Then we find $\widetilde{u} \in V$ such that
+
+\[
+\fitformula{P (A \widetilde {u} - b) = 0}\tag{2}
+\]
+
+If $v_{1}, v_{2}, \ldots, v_{n}$ is a basis for $V$, and if we set $\widetilde{u} = \sum_{j=1}^{n} c_{j} v_{j}$, then Equation (2) leads to
+
+\[
+\fitformula{\sum_ {j = 1} ^ {n} c _ {j} \langle A v _ {j}, v _ {i} \rangle = \langle b, v _ {i} \rangle \quad (1 \leqslant i \leqslant n)}\tag{3}
+\]
+
+These are the “Galerkin Equations” for $\widetilde{u}$.
+
+Here is an example of the Galerkin method in the subject of partial differential equations. We recall the definition of the Laplacian operator $\nabla^{2}$ (also denoted by $\Delta$):
+
+\[
+\fitformula{\nabla^ {2} u = \frac {\partial^ {2} u}{\partial x ^ {2}} + \frac {\partial^ {2} u}{\partial y ^ {2}}}
+\]
+
+An important problem, known as the Dirichlet problem, is to find a function $u = u(x, y)$ that obeys Laplace's equation $\nabla^{2}u = 0$ in a bounded open set (“region”) $\Omega$ in the plane and takes prescribed values on the boundary of the region (denoted by $\partial\Omega$). Thus there are two conditions on the unknown function u:
+
+\[
+\fitformula{\left\{ \begin{array}{l l} \nabla^ {2} u = 0 \text {in} \Omega \\ u (x, y) = g (x, y) \text {on} \partial \Omega \end{array} \right.}\tag{4}
+\]
+
+% Source PDF p. 208
+
+A function u that has continuous second-order partial derivatives and satisfies $\nabla^{2}u = 0$ in a region $\Omega$ is said to be harmonic in $\Omega$. In the Dirichlet problem, the function g is defined only on $\partial\Omega$ and should be continuous. Thus the Dirichlet problem has the goal of reconstructing a harmonic function in a region $\Omega$ from a knowledge of its values on the boundary of $\Omega$. It furnishes a nice example of the recovery of a function from incomplete information. (The general topic of optimal recovery of functions has many other specific examples, such as in computed tomography, where the density function of a solid object is to be recovered from information produced by X-ray scanning.)
+
+In applying Galerkin's method to the Dirichlet problem, it is advantageous to select base functions $u_1, \ldots, u_n$ that are harmonic in $\Omega$. Then an arbitrary linear combination $\sum_{j=1}^{n} c_j u_j$ will also be harmonic, and we need only to adjust the coefficients so that the boundary conditions are approximately satisfied. That could mean that $\| \sum_{j=1}^{n} c_j u_j - g \|$ is to be minimized, where the norm is one that involves only function values on $\partial \Omega$. In Galerkin's method, however, we select $c_j$ so that
+
+\[
+\fitformula{\left\langle \sum_ {j = 1} ^ {n} c _ {j} u _ {j} - g, u _ {i} \right\rangle = 0 \quad i = 1, \dots , n}\tag{5}
+\]
+
+where the inner product could be a line integral around the boundary of $\Omega$.
+
+A plenitude of harmonic functions can be obtained from the fact that the real and imaginary parts of a holomorphic function of a complex variable are harmonic. To prove this, let w be holomorphic, and let $w = u + iv$, where u and v are the real and imaginary parts of w. By the Cauchy–Riemann Equations, we have
+
+\[
+\fitformula{\frac {\partial^ {2} u}{\partial x ^ {2}} + \frac {\partial^ {2} u}{\partial y ^ {2}} = \frac {\partial}{\partial x} \frac {\partial u}{\partial x} + \frac {\partial}{\partial y} \frac {\partial u}{\partial y} = \frac {\partial}{\partial x} \frac {\partial v}{\partial y} + \frac {\partial}{\partial y} \left(- \frac {\partial v}{\partial x}\right) = 0}
+\]
+
+The proof for $v$ comes from observing that it is the real part of $-iw$.
+
+To illustrate this, consider the function $z \mapsto z^2$. We have
+
+\[
+\fitformula{w = z ^ {2} = (x + i y) ^ {2} = x ^ {2} - y ^ {2} + 2 i x y = u + i v}
+\]
+
+Thus the functions $u = x^2 - y^2$ and $v = 2xy$ are harmonic. (See Problem 10.)
+
+The Dirichlet problem is frequently encountered with Poisson's Equation:
+
+\[
+\fitformula{\left\{ \begin{array}{l} \nabla^ {2} u = f \text {in} \Omega \\ u = g \text {on} \partial \Omega \end{array} \right.}\tag{6}
+\]
+
+One way of solving (6) is to solve two related but easier problems:
+
+\[
+\fitformula{\left\{ \begin{array}{l} \nabla^ {2} v = f \text {on} \Omega \\ v = 0 ^ {\prime} \text {on} \partial \Omega \end{array} \right. \qquad \left\{ \begin{array}{l} \nabla^ {2} w = 0 \text {on} \Omega \\ w = g \text {on} \partial \Omega \end{array} \right.}\tag{7}
+\]
+
+Clearly, the function $u = v + w$ will then solve (6). The problem involving w was discussed previously. The Galerkin procedure for approximating v begins with the selection of base functions $v_{1}, v_{2}, \ldots$ that vanish on $\partial\Omega$. Then an approximate solution $v$ is sought having the form $v = \sum_{j=1}^{n} c_j v_j$. The usual Galerkin criterion is applied, so we have to solve the linear equations
+
+% Source PDF p. 209
+
+\[
+\fitformula{\sum_ {j = 1} ^ {n} c _ {j} \langle \nabla^ {2} v _ {j}, v _ {i} \rangle = \langle f, v _ {i} \rangle \quad i = 1, \dots , n}\tag{8}
+\]
+
+The inner product here should be defined by the equation
+
+\[
+\fitformula{\langle u, v \rangle = \int_ {\Omega} u (x, y) v (x, y) d x d y}\tag{9}
+\]
+\par
+% Source PDF p. 209
+
+\noindent\textbf{Theorem 1.} If $\Omega$ is a region to which Green's Theorem applies, then the Laplacian is self-adjoint with respect to the inner product (9) when applied to functions vanishing on $\partial \Omega$.
+
+\noindent\textbf{Proof.} Using subscripts to denote partial derivatives, we write Green's Theorem in the form
+
+\[
+\fitformula{\int_ {\Omega} (Q _ {x} - P _ {y}) = \int_ {\partial \Omega} (P d x + Q d y)}
+\]
+
+Applying this to the functions $Q = uv_x - vu_x$ and $P = vu_y - uv_y$, we obtain
+
+\[
+\fitformula{\int_ {\Omega} (u \nabla^ {2} v - v \nabla^ {2} u) = \int_ {\partial \Omega} \left[ (v u _ {y} - u v _ {y}) d x + (u v _ {x} - v u _ {x}) d y \right]}
+\]
+
+Since $v$ and $u$ vanish on $\partial \Omega$, we conclude that $\langle u, \nabla^2 v \rangle = \langle \nabla^2 u, v \rangle$.
+
+A remark about Equation (8) is in order. Some authors argue that the coefficients $c_{j}$ should be chosen to minimize the expression
+
+\[
+\fitformula{\left\| \nabla^ {2} \left(\sum_ {j = 1} ^ {n} c _ {j} v _ {j}\right) - f \right\|}
+\]
+
+where the Hilbert space norm is being used, corresponding to the inner product in Equation (9). This is a problem of approximating f as well as possible by a linear combination of the functions $\nabla^{2}v_{i}\ (1\leqslant i\leqslant n)$. The solution is obtained via the normal equations
+
+\[
+\fitformula{\sum_ {j = 1} ^ {n} c _ {j} \nabla^ {2} v _ {j} - f \perp \nabla^ {2} v _ {i} \quad (1 \leqslant i \leqslant n)}
+\]
+
+This leads to the system
+
+\[
+\fitformula{\sum_ {j = 1} ^ {n} c _ {j} \langle \nabla^ {2} v _ {j}, \nabla^ {2} v _ {i} \rangle = \langle f, \nabla^ {2} v _ {i} \rangle \quad (1 \leqslant i \leqslant n)}\tag{10}
+\]
+
+This is not the classical Galerkin method, although it is an example of the general theory presented in Section 6.4.
+
+An existence theorem for solutions of the Dirichlet problem is quoted here, from [Gar], page 288. It concerns domains with smooth boundary. Other such theorems can be found in [Kello].
+\par
+% Source PDF p. 210
+
+\noindent\textbf{Theorem 2.} Let $\Omega$ be a bounded open set in $\mathbb{R}^2$ whose boundary $\partial \Omega$ consists of a finite number of simple closed curves. Assume the existence of a number $r > 0$ such that at each point of $\partial \Omega$ there are two circles of radius $r$ tangent to $\partial \Omega$ at that point, one circle in $\overline{\Omega}$ and the other in $\mathbb{R}^2 \setminus \Omega$. Let $g$ be a twice continuously differentiable function on $\Omega$. Then the Dirichlet problem (4) has a unique solution.
+
+For boundary-value problems involving differential equations, the Galerkin strategy can be applied after first turning the boundary-value problem into a “variational form.” This typically leads to particular cases of a general problem that we now describe.
+
+Two Hilbert spaces U and V are prescribed, and there is given a bilinear functional on $U \times V$. (“Bilinear” means linear in each variable.) Calling this functional B, let us make further assumptions as follows:
+
+(a) $|B(u,v)| \leqslant \alpha ||u|| ||v||$
+
+(b) $\inf_{||u|| = 1}\sup_{||v|| = 1}|B(u,v)| = \beta >0$
+
+(c) If $v \neq 0$, then $\sup_u B(u, v) > 0$
+
+With this setting established, there is a standard problem to be solved, namely, given a specific point z in V, to find w in U such that, for all v in V, $B(w,v)=\langle z,v\rangle$. The following theorem concerning this problem is Babuška's generalization of a theorem proved first by Lax and Milgram. The proof given is adapted from [OdR].
+\par
+% Source PDF p. 210
+
+\noindent\textbf{Theorem 3.} Babuška–Lax–Milgram Under the hypotheses listed above we have the following: For each z in V there is a unique w in U such that
+
+\[
+\fitformula{B (w, v) = \langle z, v \rangle \quad \text { for   all } v \text { in } V}
+\]
+
+Furthermore, $w$ depends linearly and continuously on $z$.
+
+\noindent\textbf{Proof.} As usual, we define the $u$-sections of $B$ by $B_{u}(v) = B(u,v)$. Then each $B_{u}$ is a continuous linear functional on $V$. Indeed,
+
+\[
+\fitformula{\left\| B _ {u} \right\| = \sup \{| B (u, v) |: v \in V, \| v \| = 1 \} \leqslant \alpha \| u \|}
+\]
+
+By the Riesz Representation Theorem (Section 2.3, Theorem 1, page 81), there corresponds to each u in U a unique point Au in V such that $B_{u}(v) = \langle Au, v \rangle$. Elementary arguments show that A is a linear map of U into V. Thus,
+
+\[
+\fitformula{\langle A u, v \rangle = B _ {u} (v) = B (u, v)}
+\]
+
+The continuity of $A$ follows from the inequality $\| Au \| = \| B_u \| \leqslant \alpha \| u \|$. The operator $A$ is also bounded from below:
+
+\[
+\fitformula{\left| \left| A u \right| \right| = \sup _ {| | v | | = 1} \langle A u, v \rangle = \sup _ {| | v | | = 1} | B (u, v) | \geqslant \beta \| u \|}
+\]
+
+% Source PDF p. 211
+
+In order to prove that the range of A is closed, let $[v_{n}]$ be a convergent sequence in the range of A. Write $v_{n} = Au_{n}$, and note that by the Cauchy property
+
+\[
+\fitformula{0 = \lim _ {n, m \rightarrow \infty} \left\| v _ {n} - v _ {m} \right\| = \lim _ {n, m} \left\| A u _ {n} - A u _ {m} \right\| \geqslant \beta \lim _ {n, m} \left\| u _ {n} - u _ {m} \right\|}
+\]
+
+Consequently, $[u_n]$ is a Cauchy sequence. Let $u = \lim_{n} u_n$. By the continuity of $A$, $v_n = Au_n \to Au$, showing that $\lim_{n} v_n$ is in the range of $A$. Next, we wish to establish that the range of $A$ is dense in $V$. If it is not, then the closure of the range is a proper subspace of $V$. Select a nonzero vector $p$ orthogonal to the range of $A$. Then $\langle Au, p \rangle = 0$ for all $u$. Equivalently, $B(u, p) = 0$, contrary to the hypothesis (3) on $B$. At this juncture, we know that $A^{-1}$ exists as a linear map. Its continuity follows from the fact that $A$ is bounded below: If $u = A^{-1}v$, then the inequality $\|Au\| \geqslant \beta \|u\|$ implies $\|v\| \geqslant \beta \|A^{-1}v\|$. The equation we seek to solve is $B(w, v) = \langle z, v \rangle$ for all $v$. Equivalently, $\langle Aw, v \rangle = \langle z, v \rangle$. Hence $Aw = z$ and $w = A^{-1}z$. Since there is no other choice for $w$, we conclude that it is unique and depends continuously and linearly on $z$.
+
+If a problem has been recast into the form of finding a vector w for which $B(w,v)=\langle z,v\rangle$, as described above, then the Galerkin procedure can be used to solve this problem on a succession of finite-dimensional subspaces $U_{n}\subset U$ and $V_{n}\subset V$.
+
+Reviewing the details of this strategy, we start by assuming that $\dim(U_{n}) = \dim(V_{n}) = n$. Select bases $\{u_{i}\}$ for $U_{n}$ and $\{v_{i}\}$ for $V_{n}$. A solution $w_{n}$ to the “partial problem” is sought:
+
+\[
+\fitformula{B (w _ {n}, v _ {i}) = \langle z, v _ {i} \rangle \quad (1 \leqslant i \leqslant n)}
+\]
+
+A “trial solution” is hypothesized: $w_{n} = \sum_{1}^{n} c_{j} u_{j}$. We must now solve the following system of n linear equations in the n unknown quantities $c_{j}$:
+
+\[
+\fitformula{\sum_ {j = 1} ^ {n} c _ {j} B (u _ {j}, v _ {i}) = \langle z, v _ {i} \rangle \quad (1 \leqslant i \leqslant n)}
+\]
+
+In order to have at this stage a nonsingular $n \times n$ matrix $B(u_{j}, v_{i})$, we would have to make an assumption like hypothesis (b) for the two spaces $U_{n}$ and $V_{n}$. For example, we could assume
+
+( b*) There is a positive $\beta_{n}$ such that
+
+\[
+\fitformula{\sup _ {v \in V _ {n}, | | v | | = 1} | B (u, v) | \geqslant \beta_ {n} \| u \| \quad (u \in U _ {n})}
+\]
+\par
+% Source PDF p. 211
+
+Problem 14 asks for a proof that this hypothesis will guarantee the nonsingularity of the matrix described above.
+\par
+% Source PDF p. 212
+
+\noindent\textbf{Example 1.} Consider the two-point boundary-value problem
+
+\[
+\fitformula{(p u ^ {\prime}) ^ {\prime} - q u = f \quad u (a) = 0 \quad u (b) = 0}
+\]
+
+This is a Sturm–Liouville problem, the subject of Theorem 1 in the next section (page 206) as well as Section 2.5, pages 105ff. In order to apply Theorem 3, one requires the bilinear form and linear functional appropriate to the problem. They are revealed by a standard procedure: Multiply the differential equation by a function v that vanishes at the endpoints a and b, and then use integration by parts:
+
+\[
+\fitformula{\begin{array}{c} \int_ {a} ^ {b} \left[ v (p u ^ {\prime}) ^ {\prime} - v q u \right] = \int_ {a} ^ {b} v f \\ v p u ^ {\prime} | _ {a} ^ {b} - \int_ {a} ^ {b} v ^ {\prime} p u ^ {\prime} - \int_ {a} ^ {b} v q u = \int_ {a} ^ {b} v f \\ \int_ {a} ^ {b} \left[ p u ^ {\prime} v ^ {\prime} + q u v \right] = \int_ {a} ^ {b} - f v \\ B (u, v) = \int_ {a} ^ {b} (p u ^ {\prime} v ^ {\prime} + q u v) \qquad \langle f, v \rangle = - \int_ {a} ^ {b} f v \end{array}}
+\]
+
+There is much more to be said about this problem, but here we wish to emphasize only the formal construction of the maps that enter into Theorem 3.
+\par
+% Source PDF p. 212
+
+\noindent\textbf{Example 2.} The steady-state distribution of heat in a two-dimensional domain $\Omega$ is governed by Poisson's Equation:
+
+\[
+\fitformula{\nabla^ {2} u = f \quad \text { in } \Omega}
+\]
+
+Here, $u(x,y)$ is the temperature at the location $(x,y)$ in $R^{2}$, and f is the heat-source function. If the temperature on the boundary $\partial\Omega$ is held constant, then, with suitable units for the measurement of temperature, we may take $u(x,y)=0$ on $\partial\Omega$. This simple case leads to the problem of discovering u such that $B(u,v)=\langle f,v\rangle$ for all v, where
+
+\[
+\fitformula{B (u, v) = - \int_ {\Omega} (u _ {x} v _ {x} + u _ {y} v _ {y})}
+\]
+
+To arrive at this form of the problem, first write the equivalent equation
+
+\[
+\fitformula{\langle \nabla^ {2} u, v \rangle = \langle f, v \rangle \quad \text { for   all } v}
+\]
+
+The integral form of this is
+
+\[
+\fitformula{\int_ {\Omega} v \nabla^ {2} u = \int_ {\Omega} v f \quad \text {for all} v}
+\]
+
+The integral on the left is treated by using Green's Theorem (also known as Gauss's Theorem). (This theorem plays the role of integration by parts for multivariate functions.) It states that
+
+\[
+\fitformula{\int_ {\Omega} (P _ {x} + Q _ {y}) = \int_ {\partial \Omega} (P d y - Q d x)}
+\]
+
+% Source PDF p. 213
+
+This equation holds true under mild assumptions on P, Q, $\Omega$, and $\partial\Omega$. (See [Wid].) Exploiting the hypothesis of zero boundary values, we have
+
+\[
+\fitformula{\begin{array}{r l} \int_ {\Omega} v \nabla^ {2} u & = \int_ {\Omega} (u _ {x x} + u _ {y y}) v \\ & = \int_ {\Omega} \left[ (u _ {x} v) _ {x} + (u _ {y} v) _ {y} - u _ {x} v _ {x} - u _ {y} v _ {y} \right] \\ & = \int_ {\partial \Omega} (u _ {x} v - u _ {y} v) - \int_ {\Omega} (u _ {x} v _ {x} + u _ {y} v _ {y}) \\ & = - \int_ {\Omega} (u _ {x} v _ {x} + u _ {y} v _ {y}) = B (u, v) \end{array}}
+\]
+
+References. For the classical theory of harmonic functions consult [Kello]. For the existence theory for solutions to the Dirichlet Problem, see [Gar]; in particular, Theorem 2 above can be found in that reference. For the Galerkin method, consult [KK], [KA], [OdR], [Kee], and [Gre], [Gri].
+\par
+

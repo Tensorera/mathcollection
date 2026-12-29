@@ -1,0 +1,528 @@
+\section*{8.5 Inhomogeneous parabolic equations}\addcontentsline{toc}{section}{8.5 Inhomogeneous parabolic equations}
+% Source PDF p. 312
+
+We next wish to study the inhomogeneous heat equation
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+u _ {t} (t, x) = \Delta u (t, x) + f (t, x), \quad t > 0, \quad x \in \Omega
+$}\tag{8.41}
+\]
+
+with suitable initial and boundary conditions. In contrast to the inhomogeneous wave equation, where the Riemann integral was used throughout, for the inhomogeneous parabolic equation $(8.41)$ we will need the Lebesgue integral of functions defined on an interval with values in a Hilbert space H. We mention that this is a special case of the Bochner integral for Banach space-valued functions (see $[6, Sec. 1.1]$), but here we will not need this theory: we will follow a more direct approach, defining the integral with the help of an orthonormal basis of H. Once we have introduced H-valued Lebesgue integrals we are able to treat Sobolev spaces on an interval exactly as in Chapter 4; the problem itself will again be treated via spectral decomposition.
+
+What we gain from this approach (in comparison with the theory of classical solutions in $C^{1}$) is remarkable: an existence and uniqueness theorem with maximal regularity, Theorem 8.32, which will be our main result for this section.
+
+While in the case $f = 0$ all solutions of (8.41) are automatically $C^\infty$ in space and time, the question of regularity becomes more subtle if $f \neq 0$. Yet this question is particularly important for the numerical treatment of (8.41), which we will discuss in Chapter 9; thus the maximal regularity assertion of Theorem 8.32, together with the estimates on solutions of (8.41), is of particular importance.
+
+We first derive an abstract result which is formulated for coercive forms. For this, we need Hilbert space-valued Sobolev spaces on an interval.
+
+Let $H$ be a real separable Hilbert space and let $I \subset \mathbb{R}$ be a time interval. A function $f: I \to H$ is said to be (weakly) measurable if $(f(\cdot), v)_H$ is measurable for all $v \in H$. In this case, $\|f(\cdot)\|_H$ is also measurable as the supremum of a sequence of measurable functions (choose a sequence $\{v_n : n \in \mathbb{N}\}$ which is dense in the unit sphere of $H$ and $f_n(t) := |(f(t), v_n)|_H$). We set
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+L _ {1} (I, H) := \left\{f: I \to H \text {   measurable:   } \int_ {I} \| f (t) \| _ {H} d t <   \infty \right\}.
+$}
+\]
+\par
+% Source PDF p. 312
+
+\textbf{Lemma 8.27} For each $f \in L_1(I, H)$ there exists a unique $w \in H$ such that
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\int_ {I} (f (t), v) _ {H} d t = (w, v) _ {H}, \quad v \in H.
+$}
+\]
+
+% Source PDF p. 313
+
+We set $\int_{I} f(t) dt := w$. Lemma 8.27 is a simple consequence of the Riesz representation theorem. We next observe that the mapping
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+f \in L _ {1} (I, H) \mapsto \int_ {I} f (t) d t \in H
+$}
+\]
+
+is a continuous linear operator. We will usually consider time intervals of the form $I = (0, T)$, where $0 < T \leq \infty$. We will denote by $L_{2}((0, T), H)$ the space of measurable functions $u : (0, T) \to H$ for which $\int_{0}^{T} \|u(t)\|_{H}^{2} dt < \infty$. If one identifies functions which coincide almost everywhere (as we will always do), then $L_{2}((0, T), H)$ becomes a Hilbert space with respect to the inner product
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+(f, g) _ {L _ {2} ((0, T), H)} := \int_ {0} ^ {T} (f (t), g (t)) _ {H} d t.
+$}
+\]
+
+We also have $L_{2}((0,T),H) \subset L_{1}((0,T),H)$ if $T < \infty$. For these and other, similar properties, we refer to the exercises. The space $L_{2}((0,T),H)$ can be described easily via the use of an orthonormal basis $\{e_{n}: n \in N\}$ of H.
+\par
+% Source PDF p. 313
+
+\textbf{Lemma 8.28} (a) Let $u \in L_2((0,T),H)$ and set $u_n(t) := (u(t), e_n)_H$. Then
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+\sum_ {n = 1} ^ {\infty} \int_ {0} ^ {T} | u _ {n} (t) | ^ {2} d t <   \infty .
+$}\tag{8.42}
+\]
+
+(b) Conversely, let $u_{n} \in L_{2}(0,T)$ satisfy (8.42). Then there exists a uniquely determined $u \in L_{2}((0,T),H)$ for which $u_{n} = (u(\cdot),e_{n})_{H}$ for all $n \in \mathbb{N}$.
+
+Proof (a) We have
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\sum_ {n = 1} ^ {\infty} \int_ {0} ^ {T} | u _ {n} (t) | ^ {2} d t = \int_ {0} ^ {T} \sum_ {n = 1} ^ {\infty} | (u (t), e _ {n}) _ {H} | ^ {2} d t = \int_ {0} ^ {T} \| u (t) \| _ {H} ^ {2} d t <   \infty .
+$}
+\]
+
+(b) It follows from (8.42) and the monotone convergence theorem (Theorem A.8, applied to the partial sums) that $\sum_{n=1}^{\infty}|u_{n}(t)|^{2}<\infty$ almost everywhere. By altering the functions on a set of measure zero if necessary, we may assume that $\sum_{n=1}^{\infty}|u_{n}(t)|^{2}<\infty$ for all $t\in(0,T)$. Hence the series $u(t):=\sum_{n=1}^{\infty}u_{n}(t)e_{n}$ converges in H for all $t\in(0,T)$. Since $(u(t),v)_{H}=\sum_{n=1}^{\infty}u_{n}(t)(v,e_{n})_{H}$ for all $v\in H$, we see that u is measurable. Finally, we have that $\int_{0}^{T}\|u(t)\|_{H}^{2}dt=\int_{0}^{T}\sum_{n=1}^{\infty}|u_{n}(t)|^{2}dt<\infty$. Hence $u\in L_{2}((0,T),H)$.
+
+Let $u \in L_2((0,T),H)$. We say that a function $w \in L_2((0,T),H)$ is a weak derivative of $u$ if
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+- \int_ {0} ^ {T} u (t) \dot {\varphi} (t) d t = \int_ {0} ^ {T} w (t) \varphi (t) d t \text {for all} \varphi \in C _ {c} ^ {1} (0, T).
+$}\tag{8.43}
+\]
+
+In this case w is unique, and we set $\dot{u} := w$. Here we use the notation $\dot{u}$ since we imagine the variable $t \in (0, T)$ to represent time. Obviously, the notation $u'$ could equally be used, as it was in Chapter 5. Note that we have used scalar test functions (that is, functions in $C_{c}^{1}(0,T):=C_{c}^{1}((0,T),\mathbb{R})$) for the definition of the weak derivative. We observe in passing that if (8.43) merely holds for all test functions $\varphi\in\mathcal{D}(0,T)$, then a regularization argument (e.g., using mollifiers) shows that it actually holds for all $\varphi\in C_{c}^{1}(0,T)$.
+
+% Source PDF p. 314
+
+We now set $H^{1}((0,T),H):=\{u\in L_{2}((0,T),H)$: the weak derivative $\dot{u}$ exists in $L_{2}((0,T),H)\}$. The following statement can be proved exactly as in the scalar case.
+\par
+% Source PDF p. 314
+
+\textbf{Theorem 8.29} (a) The space $H^{1}((0,T),H)$ is a Hilbert space with respect to the inner product $(u,v)_{H^{1}((0,T),H)} := \int_0^T \{(u(t),v(t))_H + (\dot{u}(t),\dot{v}(t))_H\} dt$.
+
+(b) Let $u \in H^{1}((0,T),H)$. Then there exists a unique $w \in C([0,T),H)$ such that $u(t) = w(t)$ almost everywhere. Moreover, $w(t) = w(0) + \int_0^t \dot{u}(t) dt$ for all $t \in [0,T)$.
+
+In what follows, in accordance with (b) we will always identify a function $u \in H^{1}((0,T),H)$ with its continuous representative $w$. With this identification, we may write
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+H ^ {1} ((0, T), H) \subset C ([ 0, T ]) H),
+$}\tag{8.44}
+\]
+
+and $H^{1}((0,T),H) \subset C([0,T],H)$ if $T < \infty$ (cf. Exercise 8.7). It is also possible to describe $H^{1}((0,T),H)$ by means of an orthonormal basis of $H$.
+\par
+% Source PDF p. 314
+
+\textbf{Lemma 8.30} Let $\{e_n : n \in \mathbb{N}\}$ be an orthonormal basis of the Hilbert space $H$ and let $u \in L_2((0,T),H)$ as well as $u_n := (u(\cdot), e_n)_H$. If $u_n \in H^1(0,T)$, $n \in \mathbb{N}$, and $\sum_{n=1}^{\infty} \int_0^T \dot{u}_n(t)^2 dt < \infty$, then $u \in H^1((0,T),H)$ and
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\| \dot {u} \| _ {L _ {2} ((0, T), H)} ^ {2} = \sum_ {n = 1} ^ {\infty} \int_ {0} ^ {T} \dot {u} _ {n} (t) ^ {2} d t.
+$}
+\]
+
+This statement follows easily from Lemma 8.28. We next define
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+H ^ {2} ((0, T), H) := \{u \in H ^ {1} ((0, T), H): \dot {u} \in H ^ {1} ((0, T), H) \};
+$}
+\]
+
+it follows from Theorem 8.29(b) that
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+H ^ {2} ((0, T), H) \subset C ^ {1} ([ 0, T), H).
+$}\tag{8.45}
+\]
+
+With this background, we now consider a self-adjoint operator A on H, defined via a form in accordance with (4.19) and (4.20). More precisely, we take a further Hilbert space V which is compactly and densely imbedded in H and a continuous, coercive, symmetric bilinear form $a : V \times V \to R$, and assume that A is the operator on H associated with a. By the spectral theorem (Theorem 4.46) there exist an orthonormal basis $\{e_{n} : n \in N\}$ of H and numbers $0 < \lambda_{1} \leq \lambda_{2} \leq \cdots \leq \lambda_{n} \leq \lambda_{n+1}$ with $\lim_{n \to \infty} \lambda_{n} = \infty$, such that
+
+% Source PDF p. 315
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+D (A) = \Big \{u \in H: \sum_ {n = 1} ^ {\infty} \lambda_ {n} ^ {2} | (u, e _ {n}) _ {H} | ^ {2} <   \infty \Big \}, A u = \sum_ {n = 1} ^ {\infty} \lambda_ {n} (u, e _ {n}) _ {H} e _ {n}, u \in D (A).
+$}
+\]
+
+We also have
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+V = \left\{u \in H: \sum_ {n = 1} ^ {\infty} \lambda_ {n} | (u, e _ {n}) _ {H} | ^ {2} <   \infty \right\} \text { und } a (u, v) = \sum_ {n = 1} ^ {\infty} \lambda_ {n} (u, e _ {n}) _ {H} (e _ {n}, v) _ {H}
+$}
+\]
+
+for all $u, v \in V$. Since $\lambda_1 > 0$ (due to the coercivity of $a$), the space $D(A)$ is a Hilbert space with respect to the inner product
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+(u, v) _ {D (A)} = \sum_ {n = 1} ^ {\infty} \lambda_ {n} ^ {2} (u, e _ {n}) _ {H} (e _ {n}, v) _ {H} = (A u, A v) _ {H}.
+$}
+\]
+
+Moreover, with this inner product, $A : D(A) \to H$ is a unitary mapping. In what follows, we will always take this inner product and the corresponding induced norm on $D(A)$.
+\par
+% Source PDF p. 315
+
+\textbf{Lemma 8.31} Let $u \in L_2((0,T),H)$ be such that $\sum_{n=1}^{\infty} \lambda_n^2 \int_0^T u_n(t)^2 dt < \infty$, where $u_n(t) = (u(t), e_n)_H$. Then $u \in L_2((0,T),D(A))$ and
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\| u \| _ {L _ {2} ((0, T), D (A))} ^ {2} = \sum_ {n = 1} ^ {\infty} \lambda_ {n} ^ {2} \int_ {0} ^ {T} | u _ {n} (t) | ^ {2} d t.
+$}
+\]
+
+Proof It follows from the monotone convergence theorem that series
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\sum_ {n = 1} ^ {\infty} \lambda_ {n} ^ {2} u _ {n} (t) ^ {2} <   \infty
+$}
+\]
+
+converges for all $t \in (0, \infty)$, after altering u on a set of measure zero if necessary. Thus $u(t) \in D(A)$ for all $t \in (0, \infty)$. The sequence $\hat{e}_{n} := \frac{1}{\lambda_{n}} e_{n}, n \in N$, forms an orthonormal basis of $D(A)$, and $(u(t), \hat{e}_{n})_{D(A)} = \lambda_{n} u_{n}(t)$. The claim now follows from Lemma 8.28. \ensuremath{\square}
+
+We can now prove the following theorem on existence and uniqueness of solutions for the inhomogeneous evolution problem.
+\par
+% Source PDF p. 315
+
+\textbf{Theorem 8.32} Let $0 < T \leq \infty$, $f \in L_2((0,T),H)$ and $u_0 \in V$. Then there exists a unique $u \in L_2((0,T),D(A)) \cap H^1((0,T),H)$ which solves the initial value problem
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+\begin{array}{c} \dot {u} (t) + A u (t) = f (t) \qquad \text {   for   almost   every   } t \in (0, T), \\ u (0) = u _ {0}. \end{array}
+$}\tag{8.46a}
+\]
+
+(8.46b)
+
+Moreover, the following estimates hold:
+
+% Source PDF p. 316
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+\left\| u \right\| _ {L _ {2} ((0, T), H)} ^ {2} \leq \frac {1}{2 \lambda_ {1}} \left\| u _ {0} \right\| _ {H} ^ {2} + \frac {1}{\lambda_ {1} ^ {2}} \| f \| _ {L _ {2} ((0, T), H)} ^ {2},
+$}\tag{8.47}
+\]
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+\| \dot {u} \| _ {L _ {2} ((0, T), H)} ^ {2} \leq \frac {1}{2} a (u _ {0}) + 4 \| f \| _ {L _ {2} ((0, T), H)} ^ {2},
+$}\tag{8.48}
+\]
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+\left\| u \right\| _ {L _ {2} ((0, T), D (A))} ^ {2} \leq \frac {1}{2} a (u _ {0}) + \left\| f \right\| _ {L _ {2} ((0, T), H)} ^ {2}.
+$}\tag{8.49}
+\]
+
+Note that $L_{2}((0,T),D(A))$ is well defined since $D(A)$ is a Hilbert space. The initial condition (8.46b) makes sense because $u \in C([0,T),H)$. It is remarkable that the solution u has maximal regularity: both functions $\dot{u}$ and Au are in $L_{2}((0,T),H)$.
+
+Proof (of Theorem 8.32) Uniqueness: Let u be a solution of (8.46) and consider, for $n \in N$, the function $u_{n}(t) := (u(t), e_{n})_{H}$. Then $u_{n} \in H^{1}(0, T)$ and $\dot{u}_{n}(t) + \lambda_{n} u_{n}(t) = f_{n}(t) := (f(t), e_{n})_{H}, u_{n}(0) = (u_{0}, e_{n})_{H}$. We then deduce, using elementary properties of linear differential equations, that
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+u _ {n} (t) = e ^ {- \lambda_ {n} t} \left\{(u _ {0}, e _ {n}) _ {H} + \int_ {0} ^ {t} e ^ {\lambda_ {n} s} f _ {n} (s) d s \right\}
+$}\tag{8.50}
+\]
+
+(see Exercise 5.10). This establishes uniqueness; it will also help us with the proof of existence.
+
+Existence: We define $u_{n}$ by (8.50), and prove using the above lemmata that $u(t) := \sum_{n=1}^{\infty} u_{n}(t)e_{n}$ is a solution of (8.46). In doing so, we will treat the $u_{0}$ -term and the $f$ -term separately.
+
+1st case: $f \equiv 0$. Then $u_{n}(t) = e^{-\lambda_{n}t}(u_{0},e_{n})_{H}, \dot{u}_{n}(t) = -\lambda_{n}u_{n}(t)$, and so
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\sum_ {n = 1} ^ {\infty} \int_ {0} ^ {T} u _ {n} (t) ^ {2} d t = \sum_ {n = 1} ^ {\infty} | (u _ {0}, e _ {n}) _ {H} | ^ {2} \int_ {0} ^ {T} e ^ {- 2 \lambda_ {n} t} d t \leq \frac {1}{2 \lambda_ {1}} \| u _ {0} \| _ {H} ^ {2}.
+$}
+\]
+
+By Lemma 8.28, there exists a unique $u \in L_2((0,T),H)$ for which holds that $u_n(t) = (u(t),e_n)_H$. For this function, we have $\| u\|_{L_2((0,T),H)}^2 \leq \frac{1}{2\lambda_1}\| u_0\|_H^2$. Since
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\begin{array}{l} \sum_ {n = 1} ^ {\infty} \int_ {0} ^ {T} \dot {u} _ {n} (t) ^ {2} d t = \sum_ {n = 1} ^ {\infty} \lambda_ {n} ^ {2} \int_ {0} ^ {T} u _ {n} (t) ^ {2} d t \leq \sum_ {n = 1} ^ {\infty} \lambda_ {n} ^ {2} | (u _ {0}, e _ {n}) _ {H} | ^ {2} \int_ {0} ^ {T} e ^ {- 2 \lambda_ {n} t} d t \\ \qquad \leq \frac {1}{2} \sum_ {n = 1} ^ {\infty} \lambda_ {n} | (u _ {0}, e _ {n}) _ {H} | ^ {2} = \frac {1}{2} a (u _ {0}), \end{array}
+$}
+\]
+
+we see that $u \in H^{1}((0,T),H)$ and $\| \dot{u}\|_{L_2((0,T),H)}^2 \leq \frac{1}{2} a(u_0)$. Since
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\sum_ {n = 1} ^ {\infty} \int_ {0} ^ {T} \lambda_ {n} ^ {2} u _ {n} (t) ^ {2} d t \leq \frac {1}{2} a (u _ {0})
+$}
+\]
+
+(as follows from the above estimate), by Lemma 8.31 we also have that $u \in L_2((0,T),D(A))$ and $\| u\|_{L_2((0,T),D(A))}^2 \leq \frac{1}{2} a(u_0)$.
+
+% Source PDF p. 317
+
+2nd case: $u_0 = 0$. Then $u_n(t) = \int_0^t e^{-\lambda_n(t - s)} f_n(s) ds$. We set $g_n(t) := e^{-\lambda_n t}$ for $t \geq 0$ and $g_n(t) = 0$ for $t < 0$; we likewise extend $f_n$ by 0 on $(-\infty, 0] \cup (T, \infty)$. Then
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+(\mathcal {F} g _ {n}) (s) = \frac {1}{\sqrt {2 \pi}} \int_ {0} ^ {\infty} e ^ {- i s t} e ^ {- \lambda_ {n} t} d t = \frac {1}{i s + \lambda_ {n}} \frac {1}{\sqrt {2 \pi}}.
+$}
+\]
+
+Since $u_{n} = f_{n}*g_{n}$, we have $\mathcal{F}u_{n} = \sqrt{2\pi}\mathcal{F}f_{n}\cdot \mathcal{F}g_{n}$. Now since the Fourier transform is isometric on $L_{2}(\mathbb{R},\mathbb{C})$, it follows that
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+\begin{array}{r l} \int_ {0} ^ {T} | u _ {n} (t) | ^ {2} d t & = \| \mathcal {F} u _ {n} \| _ {L _ {2} (\mathbb {R})} ^ {2} = 2 \pi \| \mathcal {F} g _ {n} \mathcal {F} f _ {n} \| _ {L _ {2} (\mathbb {R})} ^ {2} \\ & \leq \frac {1}{\lambda_ {n} ^ {2}} \| \mathcal {F} f _ {n} \| _ {L _ {2} (\mathbb {R})} ^ {2} = \frac {1}{\lambda_ {n} ^ {2}} \| f _ {n} \| _ {L _ {2} (\mathbb {R})} ^ {2}. \end{array}
+$}\tag{8.51}
+\]
+
+Hence, on the one hand,
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\sum_ {n = 1} ^ {\infty} \int_ {0} ^ {\infty} | u _ {n} (t) | ^ {2} d t \leq \frac {1}{\lambda_ {1} ^ {2}} \sum_ {n = 1} ^ {\infty} \int_ {0} ^ {\infty} | f _ {n} | ^ {2} d t = \frac {1}{\lambda_ {1} ^ {2}} \| f \| _ {L _ {2} ((0, \infty), H)} ^ {2},
+$}
+\]
+
+and so by Lemma 8.28 there exists a unique $u \in L_2((0,\infty),H)$ such that $u_n = (u(\cdot),e_n)_H$ for all $n \in \mathbb{N}$, and we have the estimate
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\| u \| _ {L _ {2} ((0, \infty), H)} ^ {2} \leq \frac {1}{\lambda_ {1} ^ {2}} \| f \| _ {L _ {2} ((0, \infty), H)} ^ {2}.
+$}
+\]
+
+But on the other hand, by (8.51),
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\sum_ {n = 1} ^ {\infty} \lambda_ {n} ^ {2} \int_ {0} ^ {\infty} | u _ {n} (t) | ^ {2} d t \leq \| f \| _ {L _ {2} ((0, \infty), H)} ^ {2},
+$}
+\]
+
+and so, by Lemma 8.31, $u \in L_2((0,\infty),D(A))$, and we have the estimate
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\| u \| _ {L _ {2} ((0, \infty), D (A))} ^ {2} \leq \| f \| _ {L _ {2} ((0, \infty), H)} ^ {2}.
+$}
+\]
+
+Finally, $\dot{u}_n(t) = \lambda_n u_n(t) + f_n(t)$. Hence
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\sum_ {n = 1} ^ {\infty} \int_ {0} ^ {\infty} \dot {u} _ {n} (t) ^ {2} d t \leq \sum_ {n = 1} ^ {\infty} \int_ {0} ^ {\infty} \left(2 \lambda_ {n} ^ {2} u _ {n} ^ {2} (t) + 2 f _ {n} (t) ^ {2}\right) d t \leq 4 \| f \| _ {L _ {2} ((0, T), H)} ^ {2}
+$}
+\]
+
+by the above estimate. Thus (by Lemma 8.30) we get $u \in H^{1}((0,T),H)$ and $\| \dot{u}\|_{L_2((0,T),H)}^2 \leq 4\| f\|_{L_2((0,T),H)}^2$. We thus finally obtain the estimates (8.47), (8.48) and (8.49), by adding the separate estimates for $u_0$ and $f$ together.
+
+In order to be able to prove an error estimate for the numerical solution of problem (8.46) via the finite element method, we require somewhat more regularity of the solutions. We can arrange this by making stronger regularity demands on $f$ and $u_0$.
+\par
+% Source PDF p. 318
+
+\textbf{Theorem 8.33} Let $0 < T < \infty$, let $u_0 \in D(A)$ be such that $Au_0 \in V$ and suppose that $f \in L_2((0, T), D(A))$.
+
+(a) Then the solution $u$ of (8.46) is in $H^1((0,T),D(A))$ and we have
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\| \dot {u} \| _ {L _ {2} ((0, T), D (A))} ^ {2} \leq \frac {1}{2} a (A u _ {0}) + 4 \| f \| _ {L _ {2} ((0, T), D (A))} ^ {2}.
+$}
+\]
+
+(b) If in addition $f \in H^{1}((0,T),H)$, then $u$ is also in $H^{2}((0,T),H)$, and
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\| \ddot {u} \| _ {L _ {2} ((0, T), H)} ^ {2} \leq a (A u _ {0}) + 8 \| f \| _ {L _ {2} ((0, T), D (A))} ^ {2} + 2 \| \dot {f} \| _ {L _ {2} ((0, T), H)} ^ {2}.
+$}
+\]
+
+Moreover, $u \in C^{1}([0,T],V)$.
+
+Proof (a) Let $u_{0} \in D(A)$ be such that $v_{0} := Au_{0} \in V$ and let $f \in L_{2}((0,T), D(A))$. Then $Af \in L_{2}((0,T), H)$. By Theorem 8.32 there exists a unique function $v \in L_{2}((0,T), D(A)) \cap H^{1}((0,T), H)$ such that $\dot{v} + Av = Af$, $v(0) = v_{0}$. Then $u = A^{-1}v$ is the solution of (8.46). By Theorem 8.32 we also have the estimate
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\| \dot {v} \| _ {L _ {2} ((0, T), H)} ^ {2} \leq \frac {1}{2} a (v _ {0}) + 4 \| A f \| _ {L _ {2} ((0, T), H)} ^ {2}.
+$}
+\]
+
+Since $A^{-1}$ is an isometric isomorphism from H to $D(A)$ and $v \in H^{1}((0,T),H)$, it follows that also $u \in H^{1}((0,T),D(A))$ and $\dot{u} = A^{-1}\dot{v}$. Moreover,
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\| \dot {u} \| _ {L _ {2} ((0, T), D (A))} ^ {2} = \| \dot {v} \| _ {L _ {2} ((0, T), H)} \leq \frac {1}{2} a (A u _ {0}) + 4 \| f \| _ {L _ {2} ((0, T), D (A))} ^ {2}.
+$}
+\]
+
+(b) Now assume additionally that $f \in H^{1}((0,T),H)$. Since $u = A^{-1}v$ and $\dot{v} + Av = Af$, we have $\dot{u} = A^{-1}\dot{v} = -v + f \in H^{1}((0,T),H)$. In addition, by the estimate in part (a),
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\begin{array}{r l} \| \ddot {u} \| _ {L _ {2} ((0, T), H)} ^ {2} & \leq 2 \| \dot {v} \| _ {L _ {2} ((0, T), H)} ^ {2} + 2 \| \dot {f} \| _ {L _ {2} ((0, T), H)} ^ {2} \\ & \leq a (A u _ {0}) + 8   \| A f \| _ {L _ {2} ((0, T), H)} ^ {2} + 2 \| \dot {f} \| _ {L _ {2} ((0, T), H)} ^ {2}, \end{array}
+$}
+\]
+
+which concludes the proof of the first assertion of b). The following interpolation result will show that $u \in C^{1}([0, T], V)$. \ensuremath{\square}
+
+For the missing assertion in the proof above we need an interpolation result for mixed Sobolev spaces. We add an integration by parts formula needed in the next section. We consider a Gelfand triple $V \hookrightarrow H \hookrightarrow V'$ as in Remark 4.51 (page 147). For that, let V, H be separable Hilbert spaces with inner products $(\cdot, \cdot)_{H}, (\cdot, \cdot)_{V}$ and induced norms $\|\cdot\|_{H}, \|\cdot\|_{V}$, such that V is continuously imbedded in H and also dense in H.\footnotemark[2] We identify H with a subspace of $V'$. For $a, b \in R, a < b$, we consider the mixed Sobolev space
+
+% Page note
+
+$D(A)$
+
+% Page note
+
+\footnotetext[2]{It will turn out to be convenient to use this boldface notation here as we will later associate $D(A)$, V and H to the boldface written spaces.}
+
+% Source PDF p. 319
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\mathbb {W} (a, b) := L _ {2} ((a, b), \boldsymbol {V}) \cap H ^ {1} ((a, b), \boldsymbol {V} ^ {\prime}).
+$}
+\]
+
+Note that $H^{1}((a,b),V') \subset C([a,b],V')$.
+\par
+% Source PDF p. 319
+
+\textbf{Lemma 8.34} (Integration by parts) (a) $\mathbb{W}(a,b)\subset C([a,b],\pmb {H})$ (b) For $u,v\in \mathbb{W}(a,b)$ we have
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\int_ {a} ^ {b} \left\langle \dot {u} (t), v (t) \right\rangle d t = (u (b), v (b)) _ {\boldsymbol {H}} - (u (a), v (a)) _ {\boldsymbol {H}} - \int_ {a} ^ {b} \left\langle \dot {v} (t), u (t) \right\rangle d t.
+$}
+\]
+
+Proof We refer to [25, Thm. XVIII.2] for a proof in the general case. Here we give a different proof for the special case where the imbedding of $V$ in $H$ is compact (as is the case in all our examples).
+
+We assume that $\dim H = \infty$ and use the results and notations from Remark 4.51. Thus $(e_{n})_{n\in\mathbb{N}}$ is an orthonormal basis of H, $V = \{u \in H : \sum_{n=1}^{\infty} \lambda_{n}(e_{n}, u)_{H}^{2} < \infty\}$ with $\|u\|_{V}^{2} = \sum_{n=1}^{\infty} \lambda_{n}(e_{n}, u)_{H}^{2}$, where $1 \leq \lambda_{1} \leq \cdots \leq \lambda_{n} \leq \lambda_{n+1} \leq \cdots$ and $\lim_{n \to \infty} \lambda_{n} = \infty$. Moreover, we may identify the dual space as $V' = \{y = (y_{n})_{n\in\mathbb{N}} \subset \mathbb{R} : \sum_{n=1}^{\infty} \frac{y_{n}^{2}}{\lambda_{n}} < \infty\}$ with the norm $\|y\|_{V'}^{2} = \sum_{n=1}^{\infty} \frac{y_{n}^{2}}{\lambda_{n}}$, where the duality is given by $\langle y, u \rangle = \sum_{n=1}^{\infty} y_{n}(u, e_{n})_{H}$ for all $y \in V'$ and $u \in V$.
+
+(a) Let $u \in \mathbb{W}(a, b) \subset C([a, b], V')$. Define $u_n(t) := (u(t), e_n)_H$. Since $e_n \in V$ we have $u_n \in H^1(a, b)$ and $\dot{u}_n(t) = (\dot{u}(t), e_n)_H$. Since $u \in L_2((a, b), V)$ there exists $t_0 \in (a, b)$ such that $u(t_0) \in V \subset H$. By Theorem 5.13 applied to $f = g = u_n$ one has for $t \in [a, b]$, using the Hölder and Young inequality,
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\begin{array}{l} u _ {n} (t) ^ {2} = u _ {n} (t _ {0}) ^ {2} + 2 \int_ {t _ {0}} ^ {t} \dot {u} _ {n} (s)   u _ {n} (s)   d s = u _ {n} (t _ {0}) ^ {2} + 2 \int_ {t _ {0}} ^ {t} \frac {\dot {u} _ {n} (s)}{\sqrt {\lambda_ {n}}} \sqrt {\lambda_ {n}}   u _ {n} (s)   d s \\ \qquad \leq u _ {n} (t _ {0}) ^ {2} + 2 \left(\int_ {t _ {0}} ^ {t} \frac {\dot {u} _ {n} (s) ^ {2}}{\lambda_ {n}}   d s\right) ^ {1 / 2} \left(\int_ {t _ {0}} ^ {t} \lambda_ {n} u _ {n} (s) ^ {2}   d s\right) ^ {1 / 2} \\ \qquad \leq u _ {n} (t _ {0}) ^ {2} + \int_ {t _ {0}} ^ {t} \frac {\dot {u} _ {n} (s) ^ {2}}{\lambda_ {n}}   d s + \int_ {t _ {0}} ^ {t} \lambda_ {n} u _ {n} (s) ^ {2}   d s. \end{array}
+$}
+\]
+
+Thus $\sum_{n=1}^{\infty} u_n(t)^2 < \infty$ and hence $u(t) \in H$ as well as
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\| u (t) \| _ {\boldsymbol {H}} ^ {2} \leq \| u (t _ {0}) \| _ {\boldsymbol {H}} ^ {2} + \int_ {a} ^ {b} \| \dot {u} (s) \| _ {\boldsymbol {V} ^ {\prime}} ^ {2} d s + \int_ {a} ^ {b} \| u (s) \| _ {\boldsymbol {V}} ^ {2} d s <   \infty
+$}
+\]
+
+for all $t\in [a,b]$
+
+We show that $u \in C([a, b], H)$. Since $(u(\cdot), e_n)_H \in C([a, b])$ for all $n \in N$ and since the set $\{e_n : n \in N\}$ is total in H, it follows from Lemma 4.34 that u is weakly continuous. It follows from the estimate above that
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\left| \| u (t) \| _ {\boldsymbol {H}} ^ {2} - \| u (t _ {0}) \| _ {\boldsymbol {H}} ^ {2} \right| \leq \left| \int_ {t _ {0}} ^ {t} \| \dot {u} (s) \| _ {V ^ {\prime}} ^ {2} d s \right| + \left| \int_ {t _ {0}} ^ {t} \| u (s) \| _ {V} ^ {2} d s \right| \longrightarrow 0
+$}
+\]
+
+% Source PDF p. 320
+
+as $t \to t_0$ for all $t_0 \in [a, b]$. Thus $\| u(\cdot) \|_{\boldsymbol{H}} \in C([a, b])$. Now it follows from Theorem 4.33 that $u \in C([a, b], \boldsymbol{H})$.
+
+(b) Let $u, v \in \mathbb{W}(a, b)$ and set $u_n(t) := (u(t), e_n)_H$, $v_n(t) := (v(t), e_n)_H$. Then, $\langle \dot{u}(t), v(t) \rangle = \sum_{n=1}^{\infty} \dot{u}_n(t) v_n(t)$. Since
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\sum_ {n = 1} ^ {\infty} \left| \dot {u} _ {n} (t) v _ {n} (t) \right| \leq \left(\sum_ {n = 1} ^ {\infty} \frac {\dot {u} _ {n} (t) ^ {2}}{\lambda_ {n}}\right) ^ {1 / 2} \left(\sum_ {n = 1} ^ {\infty} \lambda_ {n} v _ {n} (t) ^ {2}\right) ^ {1 / 2} \leq \| \dot {u} (t) \| _ {\mathbf {V} ^ {\prime}} ^ {2} + \| v (t) \| _ {\mathbf {V}} ^ {2}
+$}
+\]
+
+it follows that $\langle \dot{u} (\cdot),v(\cdot)\rangle \in L_1((a,b))$. Moreover, by Theorem 5.13,
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\begin{array}{r l} \int_ {a} ^ {b} \langle \dot {u} (t), v (t) \rangle d t & = \int_ {a} ^ {b} \sum_ {n = 1} ^ {\infty} \dot {u} _ {n} (t) v _ {n} (t) d t = \sum_ {n = 1} ^ {\infty} \int_ {a} ^ {b} \dot {u} _ {n} (t) v _ {n} (t) d t \\ & = \sum_ {n = 1} ^ {\infty} \left\{u _ {n} (b) v _ {n} (b) - u _ {n} (a) v _ {n} (a) - \int_ {a} ^ {b} \dot {v} _ {n} (t) u _ {n} (t) d t \right\} \\ & = u (b) v (b) - u (a) v (a) - \int_ {a} ^ {b} \dot {v} (t) u (t) d t, \end{array}
+$}
+\]
+
+which proves the lemma.
+
+Proof (of the last assertion of Theorem 8.33) We finally have to show that $u \in C^1([0,T],V)$. Let $V = D(A)$, $H = V$ and $V' = H$ (see Exercise 8.12). Then $\dot{u} \in H^1((0,T),H) \cap L_2((0,T),D(A)) = \mathbb{W}(0,T)$. Thus the claim follows from Lemma 8.34.
+
+We now wish to apply these abstract results to the heat equation with Dirichlet boundary conditions. Let $\Omega \subset \mathbb{R}^d$ be a bounded open convex set, $H = L_2(\Omega)$, $V = H_0^1 (\Omega)$, and $a(u,v) = \int_{\Omega}\nabla u\nabla v dx$ for all $u,v\in H_0^1 (\Omega)$. By Theorem 6.86, the associated operator on $L_{2}(\Omega)$ is given by
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+D (A) = H ^ {2} (\Omega) \cap H _ {0} ^ {1} (\Omega), \quad A v = - \Delta v.
+$}
+\]
+
+We note in passing that $H^2(\Omega) \cap H_0^1(\Omega)$ is a closed subspace of $H^2(\Omega)$.
+\par
+% Source PDF p. 320
+
+\textbf{Theorem 8.35} Let $0 < T \leq \infty$ and $f \in L_2((0,T), L_2(\Omega))$, $u_0 \in H_0^1(\Omega)$. Then there exists a unique $u \in L_2((0,T), H^2(\Omega)) \cap H^1((0,T), L_2(\Omega))$ such that
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+\dot {u} (t) = \Delta u (t) + f (t), \quad t \in (0, T),
+$}\tag{8.52a}
+\]
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+u (t) \in H _ {0} ^ {1} (\Omega), \quad t \in (0, T),
+$}
+\]
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+u (0) = u _ {0}.
+$}\tag{8.52b}
+\]
+
+(8.52c)
+
+% Page note
+
+$t_0$
+
+% Page note
+
+\footnotetext[3]{We need the absolute values on the right-hand side as t might be smaller than $t_{0}$.}
+
+% Source PDF p. 321
+
+Note that $H^{1}((0,T),L_{2}(\Omega))\subset C([0,T),L_{2}(\Omega))$, so that the initial condition (8.52c) makes sense. We interpret condition (8.52b) as a Dirichlet boundary condition, while (8.52a) states that u satisfies the inhomogeneous heat equation.
+
+The proof of Theorem 8.35 follows directly from Theorem 8.32. For an error analysis in the context of the numerical treatment of the problem via finite elements we will require the following statement on regularity, which we can make under somewhat stronger assumptions on the initial value $u_{0}$ and the inhomogeneity f.
+\par
+% Source PDF p. 321
+
+\textbf{Theorem 8.36} Let $0 < T < \infty$. Assume that there exists a constant $c > 0$ for which the following statements hold: Let $f \in L_2((0,T), H^2(\Omega) \cap H_0^1(\Omega))$ and suppose that $u_0 \in H^2(\Omega) \cap H_0^1(\Omega)$, with $\Delta u_0 \in H_0^1(\Omega)$.
+
+(a) Then the solution $u$ of (8.52) is in $H^1((0,T),H^2(\Omega)\cap H_0^1(\Omega))$, and
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\| \dot {u} \| _ {L _ {2} ((0, T), H ^ {2} (\Omega) \cap H _ {0} ^ {1} (\Omega))} ^ {2} \leq c (\| \Delta u _ {0} \| _ {H ^ {1} (\Omega))} ^ {2} + \| f \| _ {L _ {2} ((0, T), H ^ {2} (\Omega))} ^ {2}).
+$}
+\]
+
+(b) If in addition $f \in H^{1}((0,T);L_{2}(\Omega))$, then $u \in H^{2}((0,T);L_{2}(\Omega))$ and
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\| \ddot {u} \| _ {L _ {2} (0, T; L _ {2} (\Omega))} ^ {2} \leq c (\| \Delta u _ {0} \| _ {H ^ {1} (\Omega))} ^ {2} + \| f \| _ {L _ {2} ((0, T), H ^ {2} (\Omega))} ^ {2} + \| \dot {f} \| _ {L _ {2} ((0, T), L _ {2} (\Omega))} ^ {2}).
+$}
+\]
+
+Moreover, $u \in C^{1}([0,T],H_{0}^{1}(\Omega))$.
+\par
+% Source PDF p. 321
+
+\textbf{Theorem 8.36} is a direct consequence of Theorem 8.33 and the observation that $H^2(\Omega) \cap H_0^1(\Omega)$ is a closed subspace of $H^2(\Omega)$ and thus a Hilbert space.
+\par
+

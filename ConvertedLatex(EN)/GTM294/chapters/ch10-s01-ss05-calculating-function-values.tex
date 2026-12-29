@@ -1,0 +1,178 @@
+\subsection*{10.1.5 Calculating function values}\addcontentsline{toc}{subsection}{10.1.5 Calculating function values}
+% Source PDF p. 433
+
+To finish, we return again to the solution formula for the Black–Scholes equation from Sections 1.5 and 3.5, where we derived a closed formula for the solution (albeit in terms of the distribution function N of the standard normal distribution, whose
+
+% Source PDF p. 434
+
+\begingroup\small\singlespacing\ttfamily\raggedright
+
+\noindent File: HeatExLaplace.mw\par
+
+\noindent > restart;\par
+
+\noindent > f := (t,x) -> (-1)*(t\textasciicircum{}2+x)*exp(-t*x);\par
+
+\noindent > eq:=diff(u(t,x),t)-diff(u(t,x),x,x)=f(t,x);\par
+
+\noindent > a := t->1;\par
+
+\noindent > b := t->exp(-t);\par
+
+\noindent > ICs:=u(0,x)=1;\par
+
+\noindent > BCs:=u(t,0)=a(t), u(t,1)=b(t);\par
+
+\noindent f := (t,x) $\mapsto$ - (t\textasciicircum{}2 + x)e$^{-tx}$\par
+
+\noindent eq := $\frac{\partial}{\partial t} u(t,x) - \frac{\partial^2}{\partial x^2} u(t,x) = -\left(t^2 + x\right)\mathrm{e}^{-tx}$\par
+
+\noindent a := t $\mapsto$ 1\par
+
+\noindent b := t $\mapsto$ e$^{-t}$\par
+
+\noindent ICs := u(0,x) = 1\par
+
+\noindent BCs := u(t,0) = 1, u(t,1) = e$^{-t}$\par
+
+\noindent > with(inttrans):\par
+
+\noindent - 1.\_\_\_\_\par
+
+\noindent > laplace(eq,t,s):\par
+
+\noindent > subs(ICs, \%);\par
+
+\noindent slaplace(u(t,x),t,s) - 1 - $\frac{\partial^2}{\partial x^2}$laplace(u(t,x),t,s) = -2 (s + x)$^{-3}$ - $\frac{x}{s + x}$\par
+
+\noindent - 2.\_\_\_\_\par
+
+\noindent > ode:=subs(laplace(u(t,x),t,s)=U(x), \%);\par
+
+\noindent ode := sU(x) - 1 - $\frac{d^2}{dx^2}$U(x) = -2 (s + x)$^{-3}$ - $\frac{x}{s + x}$\par
+
+\noindent - 3.\_\_\_\_\par
+
+\noindent > BC1 := U(0) = laplace(a(t),t,s):subs(BCs, \%);\par
+
+\noindent > BC2 := U(1) = laplace(b(t),t,s):subs(BCs, \%);\par
+
+\noindent U(0) = s$^{-1}$\par
+
+\noindent U(1) = (1 + s)$^{-1}$\par
+
+\noindent - 4.\_\_\_\_\par
+
+\noindent > dsolve(\{ode, BC1, BC2\},U(x));\par
+
+\noindent U(x) = (s + x)$^{-1}$\par
+
+\noindent - 5.\_\_\_\_\par
+
+\noindent > invlaplace(rhs(\%),s,t):\par
+
+\noindent > sol:=collect(map(simplify,expand(\%)),trig);\par
+
+\noindent sol := (e$^{tx}$)$^{-1}$\par
+
+\noindent > plot3d(sol,x=0..1,t=0..1,orientation=[50,40],\par
+
+\noindent > numpoints=2000,axes=framed,color="gray");\par
+
+\noindent - 6.\_\_\_\_\par
+
+\noindent > pdetest(u(t,x)=sol,eq);\par
+
+\noindent 0\par
+
+\par\endgroup
+
+Maple\textregistered{}-Worksheet 10.4: Laplace transformation for solving the inhomogeneous heat equation.
+
+% Source PDF p. 435
+
+\begingroup\small\singlespacing\ttfamily\raggedright
+
+\noindent File: HeatNumerical.mw\par
+
+\noindent > restart:\par
+
+\noindent > f := (t,x) -> (-1)*(t\textasciicircum{}2+x)*exp(-t*x);\par
+
+\noindent f := (t,x) $\mapsto$ - (t\textasciicircum{}2 + x)e$^{-tx}$\par
+
+\noindent > eq := diff(u(t,x),t) - diff(u(t,x),x,x) = f(t,x);\par
+
+\noindent eq := $\frac{\partial}{\partial t} u(t,x) - \frac{\partial^2}{\partial x^2} u(t,x) = -\left(t^2 + x\right)\mathrm{e}^{-tx}$\par
+
+\noindent > cond := u(0,x)=1, u(t,0)=1, u(t,1)=exp(-t);\par
+
+\noindent cond := u(0,x)=1, u(t,0)=1, u(t,1)=e$^{-t}$\par
+
+\noindent > infolevel['pdsolve/numeric']:=3:\par
+
+\noindent > Sol := pdsolve(eq,\{cond\},numeric);\par
+
+\noindent Sol := module() export plot, plot3d, animate, value, settings; ... endmodule\par
+
+\noindent > Sol:-plot3d(t=0..1,x=0..1.0,orientation=[50,40],\par
+
+\noindent > numpoints=2000,axes=box,axes=framed,color="gray");\par
+
+\par\endgroup
+
+Maple\textregistered{}-Worksheet 10.5: Numerical solution of the inhomogeneous heat equation.
+
+\begingroup\small\singlespacing\ttfamily\raggedright
+
+File: BlackScholes.mw
+
+> restart:
+
+> with(Statistics):
+
+> \# Density of the standard normal distribution
+
+> N := proc(d)
+
+> CDF(Normal(0,1),d);
+
+> end proc:
+
+> \# Formula for the value of a European call
+
+> BlackScholesCall:=proc(S,K,T,r,sigma)
+
+> local d1,d2;
+
+> d1:=(ln(S/K)+(r+sigma\textasciicircum{}2/2)*T)/(sigma*sqrt(T));
+
+> d2:=d1-sigma*sqrt(T);
+
+> S*N(d1)-K*exp(-r*T)*N(d2);
+
+> end proc:
+
+> r    := 0.05:
+
+> sigma    := 0.5:
+
+> S    := 100.0:
+
+> T    := 1.0:
+
+> K    := 100.0:
+
+> BlackScholesCall(S,K,T,r,sigma); 21.79260422
+
+\par\endgroup
+
+Maple\textregistered{}-Worksheet 10.6: Calculating function values for the solution of the Black–Scholes equation.
+
+% Source PDF p. 436
+
+values cannot be calculated exactly). We wish to show how one can obtain these values using Maple\textregistered{}, that is, one is essentially using Maple\textregistered{} as a “high-powered, intelligent calculator”. For this, in Worksheet 10.6 we see two procedures; we have used Maple\textregistered{} much like a programming language. The first procedure returns the values of the function N. Since this can only be done approximatively due to the integral involved, a numerical quadrature method is hidden behind the command statevalf with the parameters cdf (cumulative density function) and normald (normal distribution).
+
+The procedure BlackScholesCall implements the solution formula derived and proved in Theorem 3.47. The procedure thus returns the value of the option for the given parameters for $r$, $\sigma$, $S$, $T$ and $K$. The valuation formula was and is used in exactly this way in banks. Here, however, the same warning applies as above. If one often needs to use this formula (for example within the scope of Monte Carlo simulations) then Maple\textregistered{} is rather less efficient than many other implementations (for example in a higher programming language). On the other hand, this example again demonstrates how easy Maple\textregistered{} is to use.
+\par
+

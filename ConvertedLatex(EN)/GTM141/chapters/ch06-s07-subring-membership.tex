@@ -1,0 +1,63 @@
+\section*{SUBRING MEMBERSHIP}\addcontentsline{toc}{section}{SUBRING MEMBERSHIP}
+% Source PDF p. 285
+
+We have now seen how Gröbner bases can be used to decide ideal membership and radical membership. Next, we will show how they can be used to decide membership in the ring $K[f_{1},\ldots,f_{m}]$ obtained by adjoining $\{f_{1},\ldots,f_{m}\}\subseteq K[\underline{X}]$ to K within $K[\underline{X}]$. It follows immediately from Lemma 1.110 that
+
+\[
+\fitformula{K [ f _ {1}, \dots , f _ {m} ] = \left\{h (f _ {1}, \dots , f _ {m}) \mid h \in K [ Y _ {1}, \dots , Y _ {m} ] \right\}.}
+\]
+\par
+% Source PDF p. 285
+
+\noindent\textbf{Lemma 6.43} Let $Y_1, \ldots, Y_m$ be new indeterminates, $f_1, \ldots, f_m \in K[\underline{X}]$, and $I$ the ideal $\operatorname{Id}(Y_1 - f_1, \ldots, Y_m - f_m)$ of $K[\underline{X}, \underline{Y}]$. Then the following hold:
+
+(i) $h - h(f_{1},\ldots ,f_{m})\in I$ for all $h\in K[\underline{Y} ]$
+
+(ii) $I \cap K[\underline{X}] = \{0\}$.
+
+\noindent\textit{Proof} For the proof of (i), it suffices to note that $Y_{i} - f_{i} \in I$ implies $Y_{i} \equiv f_{i} \mod I$ for $1 \leq i \leq m$, and thus
+
+\[
+\fitformula{h (Y _ {1}, \dots , Y _ {m}) \equiv h (f _ {1}, \dots , f _ {m}) \mod I.}
+\]
+
+For (ii), we consider a term order $\leq$ on $T(\underline{X},\underline{Y})$ with $\underline{X}\ll\underline{Y}$. Then $G = \{Y_1 - f_1,\ldots ,Y_m - f_m\}$ is a Gröbner basis of $I$ w.r.t. $\leq$ by Lemma 5.66. We see that if $0\neq h\in K[\underline{X} ]$, then $h$ is in normal form modulo $G$ and thus $h\notin I$.
+\par
+% Source PDF p. 285
+
+\noindent\textbf{Proposition 6.44} With the assumptions of Lemma 6.43, let $\leq$ be a term order on $T(\underline{X},\underline{Y})$ satisfying $\underline{Y} \ll \underline{X}$, $G$ a Gröbner basis of $I$ w.r.t. $\leq$, $g \in K[\underline{X}]$. Then $g \in K[f_1,\ldots,f_m]$ iff the unique normal form $h$ of $g$ modulo $G$ is in $K[\underline{Y}]$, and in this case, $g = h(f_1,\ldots,f_m)$.
+
+\noindent\textit{Proof} Assume that $g \in K[f_1, \ldots, f_m]$, say $g = h(f_1, \ldots, f_m)$ where $h \in K[\underline{Y}]$. Then $h - g \in I$ by Lemma 6.43 (i), and so the unique normal form $h_0$ of $h$ modulo $G$ equals that of $g$. Lemma 6.14 (iii) tells us that $h_0 \in K[\underline{Y}]$. Conversely, assume that the normal form $h$ of $g$ modulo $G$ lies in $K[\underline{Y}]$. We have $h - h(f_1, \ldots, f_m) \in I$ by Lemma 6.43 (i), and this together with $g - h \in I$ implies $g - h(f_1, \ldots, f_m) \in I$. It now follows from Lemma 6.43 (ii) that $g = h(f_1, \ldots, f_m) \in K[f_1, \ldots, f_m]$.
+\par
+% Source PDF p. 286
+
+\noindent\textbf{Corollary 6.45} Assume that $K$ is computable, and let $g, f_1, \ldots, f_m$ be elements of $K[\underline{X}]$. Then the algorithm SUBRINGMEMTEST of Table 6.8 decides whether $g \in K[f_1, \ldots, f_m]$, and if the answer is positive, it computes
+
+\[
+\fitformula{h \in K [ \underline {{{Y}}} ] = K [ Y _ {1}, \dots , Y _ {m} ]}
+\]
+
+\[
+\fitformula{g = h (f _ {1}, \dots , f _ {m})}
+\]
+
+\begingroup\small\singlespacing\parindent=0pt\relax
+\textbf{Specification:} $v \leftarrow \text{SUBRINGMEMTEST}(g, f_1, \ldots, f_m)$\par
+Decision whether $g \in K[f_1, \ldots, f_m]$, if so,\par
+computation of $h \in K[\underline{Y}]$ with $g = h(f_1, \ldots, f_m)$\par
+\textbf{Given:} $g, f_1, \ldots, f_m \in K[\underline{X}]$\par
+\textbf{Find:} $v \in \{\text{false}\} \cup (\{\text{true}\} \times K[\underline{Y}])$ such that\par
+$v = (\text{true}, h)$ implies $g = h(f_1, \ldots, f_m)$,\par
+$v = \text{false}$ implies $g \notin K[f_1, \ldots, f_m]$\par
+\textbf{begin}\par
+choose a decidable term order on $T(\underline{X}, \underline{Y})$ with $\underline{Y} \ll \underline{X}$\par
+$G \leftarrow \text{a Gröbner basis of } \text{Id}(Y_1 - f_1, \ldots, Y_m - f_m)$ w.r.t. $\leq$\par
+$h \leftarrow \text{the normal form of } g \text{ w.r.t. } G$\par
+\textbf{if} $h \in K[\underline{Y}]$ then return((true, $h$))\par
+\textbf{else} return(false) end\par
+\textbf{end} SUBRINGMEMTEST\par
+\endgroup
+
+In Section 10.7, we will obtain better results for a particular subring, namely, the one consisting of the symmetric functions.
+\par
+

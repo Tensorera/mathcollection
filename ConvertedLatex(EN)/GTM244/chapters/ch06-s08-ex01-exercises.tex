@@ -1,0 +1,172 @@
+\subsection*{Exercises}\addcontentsline{toc}{subsection}{Exercises}
+% Source PDF p. 161
+
+\begin{exercise}
+
+\textbf{6.3.1} By applying Dijkstra's Algorithm, show that the path indicated in Figure 6.7 is a shortest directed $(x,y)$-path.
+
+\end{exercise}
+
+\begin{exercise}
+
+\textbf{\bookstar{}6.3.2} Prove that Dijkstra's Algorithm runs correctly.
+
+\end{exercise}
+
+\begin{exercise}
+
+\textbf{\bookstar{}6.3.3} Apply Dijkstra's Algorithm to the directed graph with negative weights shown in Figure 6.8. Does the algorithm determine shortest directed $(r,v)$-paths for all vertices $v$?
+
+\begin{center}\includegraphics[width=.72\linewidth,height=.48\textheight,keepaspectratio]{images/9a3ae07dd0fbba97b2cd8893add9f6e3f58f920f32773a0d94628c921ea4dd29.jpg}\end{center}
+
+{\small\noindent Fig. 6.8. Apply Dijkstra's Algorithm to this weighted directed graph (Exercise 6.3.3)\par}
+
+\end{exercise}
+
+\begin{exercise}
+
+\textbf{\bookstar{}6.3.4} Prove Theorem 6.14.
+
+\end{exercise}
+\par
+% Source PDF p. 162
+
+\begin{exercise}
+
+\textbf{6.3.5} Describe an algorithm based on directed breadth-first search for finding a shortest directed odd cycle in a digraph.
+
+\end{exercise}
+\par
+% Source PDF p. 162
+
+\begin{exercise}
+
+\textbf{6.3.6} Describe an algorithm based on directed depth-first search which accepts as input a directed graph D and returns a maximal (but not necessarily maximum) acyclic spanning subdigraph of D.
+
+\end{exercise}
+\par
+
+\section*{-22-}\addcontentsline{toc}{section}{-22-}
+% Source PDF p. 162
+
+\begin{exercise}
+
+\textbf{6.3.7} Describe an algorithm based on directed depth-first search which accepts as input a tournament T and returns a directed Hamilton path of T.
+
+\end{exercise}
+
+\begin{exercise}
+
+\textbf{6.3.8} Describe an algorithm based on directed depth-first search which accepts as input a directed graph D and returns either a directed cycle in D or a topological sort of D (defined in Exercise 2.1.11).
+
+\end{exercise}
+\par
+% Source PDF p. 162
+
+\begin{exercise}
+
+\textbf{6.3.9} BELLMAN'S ALGORITHM
+
+Prove the validity of the following algorithm, which accepts as input a topological sort $Q$ of a weighted acyclic digraph $(D, w)$, with first vertex $r$, and returns a function $\ell : V \to \mathbb{R}$ such that $\ell(v) = d_D(r, v)$ for all $v \in V$, and a branching $B$ (given by a predecessor function $p$) such that $rBv$ is a shortest directed $(r, v)$-path in $D$ for all $v \in V$ such that $d_D(r, v) < \infty$. (R. BELLMAN)
+
+```
+
+\noindent 1:\quad set $\ell(v) := \infty$, $p(v) := \emptyset$, $v \in V$
+
+\noindent 2:\quad remove $r$ from $Q$
+
+\noindent 3:\quad set $\ell(r) := 0$
+
+\noindent 4:\quad while $Q$ is nonempty do
+
+\noindent 5:\quad remove the first element $y$ from $Q$
+
+\noindent 6:\quad for all $x \in N^{-}(y)$ do
+
+\noindent 7:\quad if $\ell(x) + w(x, y) < \ell(y)$ then
+
+\noindent 8:\quad replace $\ell(y)$ by $\ell(x) + w(x, y)$ and $p(y)$ by $x$
+
+\noindent 9:\quad end if
+
+\noindent 10:\quad end for
+
+\noindent 11:\quad end while
+
+\noindent 12:\quad return $(\ell, p)$.
+
+```
+
+\end{exercise}
+
+\begin{exercise}
+
+\textbf{6.3.10} Let $D := (D, w)$ be a weighted digraph with a specified root r from which all other vertices are reachable. A negative directed cycle is one whose weight is negative.
+
+\noindent a)\quad Show that if $D$ has no negative directed cycles, then there exists a spanning $r$-branching $B$ in $D$ such that, for each $v \in V$, the directed path $rBv$ is a shortest directed $(r,v)$-path in $D$.
+
+\noindent b)\quad Give an example to show that this conclusion need not hold if $D$ has negative directed cycles.
+
+\end{exercise}
+\par
+% Source PDF p. 162
+
+\begin{exercise}
+
+\textbf{6.3.11} BELLMAN-FORD ALGORITHM
+
+Let $D := (D, w)$ be a weighted digraph with a specified root $r$ from which all other vertices of $D$ are reachable. For each nonnegative integer $k$, let $d_k(v)$ denote the weight of a shortest directed $(r, v)$-walk using at most $k$ arcs, with the convention that $d_k(v) = \infty$ if there is no such walk. (Thus $d_0(r) = 0$ and $d_0(v) = \infty$ for all $v \in V \setminus \{r\}$.)
+
+% Source PDF p. 163
+
+\noindent a)\quad Show that the $d_{k}(v)$ satisfy the following recursion.
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle d _ {k} (v) = \min \{d _ {k - 1} (v), \min \{d _ {k - 1} (u) + w (u, v): u \in N ^ {-} (v) \} \}$}\]
+
+\noindent b)\quad For each of the weighted digraphs shown in Figure 6.9, compute $\mathbf{d}_k := (d_k(v) : v \in V)$ for $k = 0, 1, \ldots, 6$.
+
+\noindent c)\quad Show that:
+
+\noindent i)\quad if $\mathbf{d}_k \neq \mathbf{d}_{k-1}$ for all $k$, $1 \leq k \leq n$, then $D$ contains a negative directed cycle,
+
+ii) if $\mathbf{d}_k = \mathbf{d}_{k-1}$ for some $k$, $1 \leq k \leq n$, then $D$ contains no negative directed cycle, and $d_k(v)$ is the distance from $r$ to $v$, for all $v \in V$.
+
+\noindent d)\quad In the latter case, describe how to find a spanning $r$-branching $B$ of $D$ such that, for each $v \in V$, the directed $(r, v)$-path in $B$ is a shortest directed $(r, v)$-path in $D$. (R. BELLMAN; L.R. FORD; E.F. MOORE; A. SHIMBEL)
+
+\begin{center}\includegraphics[width=.72\linewidth,height=.48\textheight,keepaspectratio]{images/0340bbc9a921b981eb04efe60046fdf9415ffffc61f1474cb951bb6d825d58b2.jpg}\end{center}
+
+{\small\noindent Fig. 6.9. Examples for the Bellman–Ford Algorithm (Exercise 6.3.11)\par}
+
+\end{exercise}
+\par
+% Source PDF p. 163
+
+\begin{exercise}
+
+\textbf{\bookstar{}6.3.12} FINDING THE STRONG COMPONENTS OF A DIGRAPH.
+
+Let D be a digraph, and let F be a DFS-branching forest of D. Denote by $D'$ the converse of the digraph obtained from D by deleting all cross edges. By Proposition 6.15, it suffices to consider each component of $D'$ separately, so we assume that $D'$ has just one component.
+
+\noindent a)\quad Show that the set of vertices reachable from the root $r$ in $D'$ induces a strong component of $D$.
+
+\noindent b)\quad Apply this idea iteratively to obtain all strong components of $D$ (taking care to select each new root appropriately).
+
+\noindent c)\quad Implement this procedure by employing branching-search.
+
+% Source PDF p. 164
+
+\end{exercise}
+
+\begin{exercise}
+
+\textbf{6.3.13} The diameter of a directed graph is the maximum distance between any two vertices of the graph. (Thus a directed graph is of finite diameter if and only if it is strong.) Let G be a 2-edge-connected graph and P a longest path in G. By Robbins' Theorem (5.10), G has a strong orientation. Show that:
+
+\noindent a)\quad no strong orientation of G has diameter exceeding the length of P,
+
+\noindent b)\quad some strong orientation of G has diameter equal to the length of P.
+
+(G. GUTIN)
+
+\end{exercise}
+\par
+

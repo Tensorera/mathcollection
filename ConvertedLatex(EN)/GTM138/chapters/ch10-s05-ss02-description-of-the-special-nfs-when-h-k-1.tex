@@ -1,0 +1,94 @@
+\subsection*{10.5.2 Description of the Special NFS when $h(K)=1$}
+
+In this section we not only assume that K is a simple number field in the sense explained above, but in addition that $Z_{K}$ has class number equal to 1 (we will see in the next section what must be done if this condition is not satisfied).
+
+Let $\alpha \in \mathbb{Z}_K$ and write
+
+\[
+\fitformula{\alpha \mathbb {Z} _ {K} = \prod_ {i} \mathfrak {p} _ {i} ^ {v _ {i}},}
+\]
+
+where we assume that for all i, $v_{i} > 0$. We will say that $\alpha$ is B-smooth if $\mathcal{N}_{K/\mathbb{Q}}(\alpha)$ is B-smooth, or in other words if all the primes below $p_{i}$ are less than or equal to B. Since $Z_{K}$ has class number equal to 1, we can write
+
+\[
+\fitformula{\alpha = \prod_ {u \in U} u ^ {\lambda_ {u}} \prod_ {g \in G} g ^ {\mu_ {g}},}
+\]
+
+where U is a generating set of the group of units of K (i.e. a system of fundamental units plus a generator of the subgroup of roots of unity in K), and G is a set of $Z_{K}$-generators for the prime ideals p above a prime $p \leq B$ (since the ideals p are principal).
+
+If a lift of $\phi (\alpha)$ to $\mathbb{Z}$ is also $B$-smooth (in practice we always take the lift in $[-N / 2, N / 2]$) then we have
+
+% Source PDF p. 509
+
+\[
+\fitformula{\phi (\alpha) \equiv \prod_ {p \leq B} p ^ {v _ {p}}}
+\]
+
+hence the congruence
+
+\[
+\fitformula{\prod_ {u \in U} \phi (u) ^ {\lambda_ {u}} \prod_ {g \in G} \phi (g) ^ {\mu_ {g}} \equiv \prod_ {p \leq B} p ^ {v _ {p}} \pmod {N}.}
+\]
+
+If P is the set of primes less than or equal to B, then as in the quadratic sieve and similar algorithms, if we succeed in finding more than $|U| + |G| + |P|$ such congruences, we can factor N by doing Gaussian elimination over Z/2Z.
+
+By definition an HNF basis of $Z_{K}$ is of the form $(1,(u\theta+v)/w,\ldots)$. Replacing, if necessary, $\theta$ by $(u\theta+v)/w$, without loss of generality we may assume that there exists an HNF basis of $Z_{K}$ of the form $(\omega_{1},\omega_{2},\omega_{3},\ldots,\omega_{d})$ where $\omega_{1}=1$, $\omega_{2}=\theta$ and $\omega_{i}$ is of degree exactly equal to i-1 in $\theta$. We will say in this case that $\theta$ is primitive.
+
+This being done, we will in practice choose $\alpha$ to be of the form $a + b\theta$ with a and b in Z and coprime. We have the following lemma.
+\par
+% Source PDF p. 509
+
+\par\medskip\noindent\textbf{Lemma 10.5.1.} If $a$ and $b$ are coprime integers, then any prime ideal $\mathfrak{p}$ which divides $a + b\theta$, either divides the index $f = [\mathbb{Z}_K:\mathbb{Z}[\theta]]$ or is of degree 1.
+
+\par\medskip\noindent\textbf{Proof.} Let $p$ be the prime number below $\mathfrak{p}$. Then $p \nmid b$ otherwise $a \in \mathfrak{p} \cap \mathbb{Z}$ hence $p \mid a$, contradicting $a$ and $b$ being coprime. Now assume that $p \nmid f$, and let $b^{-1}$ be an inverse of $b$ modulo $p$ and $u$ be an inverse of $f$ modulo $p$. We have $\theta \equiv -ab^{-1} \pmod{\mathfrak{p}}$. Hence, if $x \in \mathbb{Z}_K$, $fx \in \mathbb{Z}[\theta]$ so there exists a polynomial $P \in \mathbb{Z}[X]$ such that $x \equiv uP(-ab^{-1}) \pmod{\mathfrak{p}}$ so any element of $\mathbb{Z}_K$ is congruent to a rational integer modulo $\mathfrak{p}$, hence to an element of the set $\{0, 1, \ldots, p-1\}$, thus proving the lemma.
+
+Let $d = \deg(T)$ be the degree of the number field K. By Theorem 4.8.13, prime ideals of degree 1 dividing a prime number p not dividing the index correspond to linear factors of $T(X)$ modulo p, i.e. to roots of $T(X)$ in $F_p$. These can be found very simply by using Algorithm 1.6.1.
+
+For any root $c_{p} \in \{0,1,\ldots,p-1\}$ of $T(X)$ modulo p, we thus have the corresponding prime ideal of degree 1 above p generated over $Z_{K}$ by $(p,\theta-c_{p})$. Now when we factor numbers $\alpha$ of the form $a+b\theta$ with $(a,b)=1$, we will need to know the p-adic valuation of $\alpha$ for all prime ideals p such that $\alpha \in p$. But clearly, if p does not divide f, then $\alpha \in p$ if and only if $p \mid a+bc_{p}$, and if this is the case then $\alpha$ does not belong to any other prime above p since the $c_{p}$ are distinct. Hence, if $p \mid a+bc_{p}$, the p-adic valuation of $\alpha$ (with $\mathfrak{p} = (p, \theta - c_{p})$) is equal to the p-adic valuation of $\mathcal{N}(\alpha)$ which is simple to compute.
+
+For $p \mid f$, we can use an HNF basis of $\mathfrak{p}$ with respect to $\theta$, where we may assume that $\theta$ is primitive. This basis will then be of the form $(p, -c_p + y\theta, \gamma_2, \ldots, \gamma_{d-1})$ where $c_p$ and $y$ are integers with $y \mid p$ and the $\gamma_{i}$ are polynomials of degree exactly i in $\theta$ (not necessarily with integral coefficients). It is clear that $a+b\theta\in\mathfrak{p}$ if and only if $y\mid b$ and $a\equiv-bc_{p}/y$ (mod p). But $p\mid b$ is impossible since as before it would imply $p\mid a$ hence a and b would not be coprime. It follows that we must have y=1. Hence, $\alpha\in\mathfrak{p}$ if and only if $p\mid a+bc_{p}$. Furthermore, $\theta-c_{p}\in\mathfrak{p}$ implies clearly that $T(c_{p})\equiv0$ (mod p), i.e. that $c_{p}$ is a root of T modulo p. The condition is therefore exactly the same as in the case $p\nmid f$. Note however that now there may be several prime ideals $\mathfrak{p}$ with the same value of $c_{p}$, so in that case the p-adic valuation of $\alpha$ should be computed using for example Algorithm 4.8.17. (Since this will be done only when we know that $\alpha$ and $\phi(\alpha)$ are B-smooth, it does not matter in practice that Algorithm 4.8.17 takes longer than the computation of $v_{p}(\mathcal{N}(\alpha))$.)
+
+% Source PDF p. 510
+
+Thus, we will compute once and for all the roots $c_{p}$ of the polynomial $T(X)$ modulo each prime $p \leq B$, and the constants $\beta_{p}$ ($\beta$ in the notation of Algorithm 4.8.17) necessary to apply directly step 3 of Algorithm 4.8.17 for each prime ideal p dividing the index. It is then easy to factor $\alpha = a + b\theta$ into prime ideals as explained above. Note that in the present situation, it is not necessary to split completely the polynomial $T(X)$ modulo p using one of the methods explained in Chapter 3, but only to find its roots modulo p, and in that case Algorithm 1.6.1 is much faster.
+
+We must however do more, that is we need to factor $\alpha$ into prime elements and units. This is more delicate.
+
+First, we will need to find explicit generators of the prime ideals in our factor base (recall that we have assumed that $Z_{K} = Z[\theta]$ is a PID). This can be done by computing norms of a large number of elements of $Z_{K}$ which can be expressed as polynomials in $\theta$ with small coefficients, and combining the norms to get the desired prime numbers. This operation is quite time consuming, and can be transformed into a probabilistic algorithm, for which we refer to [LLMP]. This part is the essential difference with the general NFS since in the general case it will be impossible in practice to find generators of principal ideals. (The fact that $Z_{K}$ is not a PID in general also introduces difficulties, but which are less important.)
+
+Second, we also need generators for the group of units. This can be done during the search for generators of prime ideals. We find in this way a generating system for the units, and the use of the complex logarithmic embedding allows us to extract a multiplicative basis for the units as in Algorithm 6.5.9.
+
+Choosing a factor base limit B, we will take as factor base for the numbers $a + bm$ the primes p such that $p \leq B$, and as factor base for the numbers $a + b\theta$ we will take a system G of non-associate prime elements of $Z_{K}$ whose norm is either equal to $\pm p$, where p is a prime such that $p \leq B$ and $p \nmid f$, or equal to $\pm p^{k}$ for some k if $p \leq B$ and $p \mid f$, plus a generating system of the group of units of $Z_{K}$.
+
+We have seen that $\alpha \in p$ if and only if $p \mid a + bc_{p}$ which is a linear congruence for a and b. Hence, we can sieve using essentially the same sieving procedure as the one that we have described for the quadratic sieve.
+
+% Source PDF p. 511
+
+1) By sieving on small primes, eliminate pairs $(a,b)$ divisible by a small prime. (We will therefore keep a few pairs with $(a,b)>1$, but this will not slow down the procedure in any significant way.)
+
+2) Initialize the entries in the sieving interval to a crude approximation to $\ln(a + mb)$.
+
+3) First sieve: for every $p^{k} \leq B$, subtract $\ln p$ from the entries where $p^{k} \mid a + mb$ by sieving modulo $p, p^{2}, \ldots$
+
+4) Set a flag on all the entries which are still large (i.e. which are not B-smooth), and initialize the other entries with $\mathcal{N}(a + b\theta)$.
+
+5) Second sieve: for every pair $(p, c_{p})$, subtract $\ln p$ from the unflagged entries for which $p \mid a + bc_{p}$. Note that we cannot sieve modulo $p^{2}, \ldots$
+
+6) For each entry which is smaller than $2 \ln B$ (say), check whether the corresponding $\mathcal{N}(a + b\theta)$ is indeed smooth and in that case compute the complete factorization of $a + b\theta$ on $G \cup U$. Note that since we have not sieved with powers of prime ideals, we must check some entries which are larger than $\ln B$.
+
+In practice, the factorization of $a + b\theta$ is obtained as follows. Since $\mathcal{N}(a + b\theta)$ is smooth we know that $\mathcal{N}(a + b\theta) = \prod_{p\leq B}p^{v_p}$. We can obtain the element relations as follows. If only one prime ideal $\mathfrak{p}$ above $p$ corresponds to a given $c_{p}$ (this is always true if $p\nmid f$), then if we let $d$ be the degree of $\mathfrak{p}$ (1 if $p\nmid f$), the $\mathfrak{p}$-adic valuation of $a + b\theta$ is $v_{p} / d$, and the $\mathfrak{p}'$-adic valuation is zero for every other prime ideal above $p$. If several prime ideals correspond to the same $c_{p}$ (this is possible only in the case $p\mid f$), then we use Algorithm 4.8.17 to compute the $\mathfrak{p}$-adic valuations. As already mentioned, this will be done quite rarely and does not really increase the running time which is mainly spent in the sieving process. Using the set $G$ of explicit generators of our prime ideals, we thus obtain a decomposition
+
+\[
+\fitformula{a + b \theta = u \prod_ {g \in G} g ^ {\mu_ {g}}}
+\]
+
+where $u$ is a unit. If $(u_1, \ldots, u_r)$ is a system of fundamental units of $K$ and $\zeta$ is a generator of the group of roots of unity in $K$, we now want to write
+
+\[
+\fitformula{u = \zeta^ {n _ {0}} \prod_ {i = 1} ^ {r} u _ {i} ^ {n _ {i}}.}
+\]
+
+To achieve this, we can use the logarithmic embedding L (see Definition 4.9.6) and compute $L(a+b\theta)-\sum_{g\in G}\mu_{g}L(g)$. This will lie in the hyperplane $\sum x_{i}=0$ of $R^{r_{1}+r_{2}}$, and by Dirichlet's theorem, the $L(u_{i})$ form a basis of this hyperplane, hence we can find the $n_{i}$ for $i\geq1$ by solving a linear system (over R, but we know that the solution is integral). Finally, $n_{0}$ can be obtained by comparing arguments of complex numbers (or even more simply by comparing signs if everything is real, which can be assumed if d is odd).
+\par
+% Source PDF p. 512
+

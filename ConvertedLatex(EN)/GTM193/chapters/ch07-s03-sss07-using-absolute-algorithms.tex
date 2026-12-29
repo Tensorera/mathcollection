@@ -1,0 +1,140 @@
+\subsubsection*{7.3.1 Using Absolute Algorithms}
+
+If the absolute degree of L is not too large, we can use the methods of [Coh0, Chapter 6] to compute $Cl(L)$ and $U(L)$ and to generate data so that we can have a principal ideal algorithm in L. Using the exact sequence techniques studied in Section 4.1, it is not difficult to compute the relative class and unit groups. Let us see in detail how to proceed. For the sake of completeness, we will write the formal algorithms. These algorithms are quite technical, however, and otherwise quite easy to reconstruct, so the reader is advised to skip the algorithms (but not the comments) of this section at first.
+
+% Source PDF p. 375
+
+\noindent\quad-- Thanks to the exact sequence (1), computing $Cl_i(L / K)$ and $Cl_i(K)$ amounts to computing the cokernel and the kernel of the map $i_{L / K}$ considered as a map from $Cl(K)$ to $Cl(L)$. This is done immediately by applying the algorithms of Section 4.1. Note that the map $i_{L / K}$ is computed explicitly by using the method explained in Section 2.5.3. This gives the following algorithm.
+
+\noindent\textbf{Algorithm 7.3.1} (Computation of $Cl_i(L / K)$ and of $Cl_i(K)$ ). Let $(\omega_i, \mathfrak{a}_i)$ be an integral pseudo-basis, let $Cl(K) = (B, D_B)$ and $Cl(L) = (C, D_C)$ be the SNF of the absolute class groups $Cl(K)$ and $Cl(L)$, where $B = (\mathfrak{b}_i)$ and $C = (I_i)$. This algorithm computes the SNF of $Cl_i(L / K)$ and the HNF left divisor of $D_B$ defining $Cl_i(K)$.
+
+1. [Compute absolute bases] For each $j$ and $k$, compute a $\mathbb{Z}$-basis $(\beta_{i,j,k})_i$ of the ideal $\mathfrak{a}_j\mathfrak{b}_k$ and set $\alpha_{i,j,k} \leftarrow \omega_j\beta_{i,j,k}$ (the $(\alpha_{i,j,k})_{i,j}$ now form a $\mathbb{Z}$-basis of $\mathfrak{b}_k\mathbb{Z}_L$ ).
+
+2. [Use principal ideal algorithm in $Cl(L)$ ] Using the principal ideal algorithm in $Cl(L)$ ([Coh0, Algorithm 6.5.10]), compute a matrix $P = (p_{i,k})$ such that $\overline{\mathfrak{b}_k\mathbb{Z}_L} = \prod_i\overline{I_i}^{p_{i,k}}$ in $Cl(L)$.
+
+3. [Compute $Cl_{i}(L/K)$ ] Apply Algorithm 4.1.3 to the system of generators and relations $\left(\overline{I_{i}}\right), (P|D_{C})$, output the corresponding SNF as the SNF of $Cl_{i}(L/K)$ and if desired the auxiliary matrix $U_{a}$ so as to be able to solve the discrete logarithm problem in $Cl_{i}(L/K)$.
+
+4. [Compute $U_{1}$ ] Apply an HNF algorithm to the matrix $(P|D_C)$, and let $U = \begin{pmatrix} U_1 & U_2 \\ U_3 & U_4 \end{pmatrix}$ be a unimodular matrix and $H$ an HNF matrix such that $(P|D_C)U = (0|H)$. We can discard the matrices $U_{2}, U_{3}, U_{4}$, and $H$ (note that this computation can be done during the SNF computation in step 3).
+
+5. [Compute $Cl_{i}(K)$ ] Let $H_{B}$ be the HNF matrix of the matrix $(U_{1}|D_{B})$. Output $H_{B}$ as the HNF left divisor of $D_{B}$ representing $Cl_{i}(K)$ and terminate the algorithm.
+
+\noindent\quad-- Similarly, thanks to the exact sequence (2), computing $Cl_N(L / K)$ and $Cl_N(K)$ amounts to computing the kernel and cokernel of the map $\mathcal{N}_{L / K}$ considered as a map from $Cl(L)$ to $Cl(K)$, which is done once again by using the algorithms of Section 4.1. Note that the map $\mathcal{N}_{L / K}$ is computed explicitly by using Algorithm 2.5.2. The corresponding algorithm, which is almost identical to Algorithm 7.3.1, is as follows.
+
+\noindent\textbf{Algorithm 7.3.2} (Computation of $Cl_N(L / K)$ and of $Cl_N(K)$ ). Let $(\omega_i, \mathfrak{a}_i)$ be an integral pseudo-basis, let $Cl(K) = (B, D_B)$ and $Cl(L) = (C, D_C)$ be the SNF of the absolute class groups $Cl(K)$ and $Cl(L)$, where $B = (\mathfrak{b}_i)$ and $C =$ $(I_{i})$. This algorithm computes the HNF left divisor of $D_{B}$ defining $Cl_{N}(L/K)$ and the SNF of $Cl_{N}(K)$.
+
+% Source PDF p. 376
+
+1. [Compute relative norms] For each $j$, use Algorithm 2.5.2 to compute $\mathfrak{n}_j \leftarrow \mathcal{N}_{L / K}(I_j)$.
+
+2. [Use principal ideal algorithm in $Cl(K)$ ] Using the principal ideal algorithm in $Cl(K)$ ([Coh0, Algorithm 6.5.10]), compute a matrix $P = (p_{i,k})$ such that $\overline{\mathfrak{n}_j} = \prod_i \overline{\mathfrak{b}_i}^{p_{i,j}}$ in $Cl(K)$.
+
+3. [Compute $Cl_{N}(K)$ ] Apply Algorithm 4.1.3 to the system of generators and relations $\left(\overline{\mathfrak{n}_{j}}\right), (P|D_{B})$, output the corresponding SNF as the SNF of $Cl_{N}(K)$ and if desired the auxiliary matrix $U_{a}$ so as to be able to solve the discrete logarithm problem in $Cl_{N}(K)$.
+
+4. [Compute $U_{1}$ ] Apply an HNF algorithm to the matrix $(P|D_B)$, and let $U = \begin{pmatrix} U_1 & U_2 \\ U_3 & U_4 \end{pmatrix}$ be a unimodular matrix and $H$ an HNF matrix such that $(P|D_B)U = (0|H)$. We can discard the matrices $U_{2}, U_{3}, U_{4}$, and $H$ (note that this computation can be done during the SNF computation in step 3).
+
+5. [Compute $Cl_{N}(L/K)$ ] Let $H_{C}$ be the HNF matrix of the matrix $(U_{1}|D_{C})$. Output $H_{C}$ as the HNF left divisor of $D_{C}$ representing $Cl_{N}(L/K)$ and terminate the algorithm.
+
+\noindent\quad-- Computing $U(L) / i_{L / K}(U(K))$ is done using Algorithm 4.1.7 modified to take into account finitely generated but infinite Abelian groups. Note that to compute explicitly the map $i_{L / K}$ on elements, one simply needs to express a primitive element of $K$ in terms of a primitive element of $L$, which is done using Algorithm 2.1.11, and discrete logarithms in $U(L)$ are computed using Algorithm 5.3.10. In the following algorithm on units, we will denote by $r_K$ (resp., $r_L$ ) the rank of the group of units of $K$ (resp., $L$ ) and by $r_{L / K}$ the rank of the relative unit groups, so that $r_{L / K} = r_L - r_K$. The formal algorithm for $U(L) / i_{L / K}(U(K))$ is as follows.
+
+\noindent\textbf{Algorithm 7.3.3} (Computation of $U(L) / i_{L / K}(U(K))$ ). Let $K = \mathbb{Q}(\alpha)$, let $L = K(\theta)$, and let $A \in K[X]$ such that $\alpha = A(\theta)$, found by using Algorithm 2.1.11. On the other hand, let $\zeta_K$ (resp., $\zeta_L$ ) be a generator of $\mu(K)$ (resp., $\mu(L)$ ), let $(\varepsilon_i)_{1 \leq i \leq r_K}$ (resp., $(\eta_i)_{1 \leq i \leq r_L}$ ) be a system of fundamental units of $K$ (resp., $L$ ), where $\zeta_K$ and the $\varepsilon_i$ are given as polynomials in $\alpha$, and $\zeta_L$ and the $\eta_i$ as polynomials in $\theta$. This algorithm computes the group $U(L) / i_{L / K}(U(K))$ in the form
+\[
+\fitvolume{$\displaystyle U (L) / i _ {L / K} (U (K)) = \bigoplus_ {0 \leq i \leq r _ {K}} (\mathbb {Z} / d _ {i} \mathbb {Z}) \overline {{\eta_ {i} ^ {\prime}}} \oplus \bigoplus_ {r _ {K} <   i \leq r _ {L}} \mathbb {Z} \overline {{\eta_ {i} ^ {\prime}}}.$}
+\]
+1. [Compute matrix P] Using the polynomial A, compute the images in L by $i_{L/K}$ of $\zeta_{K}$ and the $\varepsilon_{i}$, and using Algorithm 5.3.10, compute the $(r_{L}+1)\times(r_{K}+1)$ matrix P such that
+\[
+\fitvolume{$\displaystyle i _ {L / K} ([ \zeta_ {K}, \varepsilon_ {1}, \dots , \varepsilon_ {r _ {K}} ]) = [ \zeta_ {L}, \eta_ {1}, \dots , \eta_ {r _ {L}} ] P.$}
+\]
+% Source PDF p. 377
+
+2. [Compute SNF] Using the algorithm described in the proof of Proposition 7.2.6, compute unimodular matrices $U$ and $V$ such that $VPU = \left(\frac{D}{0}\right)$.
+
+3. [Terminate] Let $D = \mathrm{diag}(d_0, d_1, \ldots, d_{r_K})$, and set
+\[
+\fitvolume{$\displaystyle [ \eta_ {0} ^ {\prime}, \dots , \eta_ {r _ {L} + 1} ^ {\prime} ] \leftarrow [ \zeta_ {L}, \eta_ {1}, \dots , \eta_ {r _ {L}} ] V ^ {- 1}$}
+\]
+in the usual multiplicative sense. Output the $d_{i}$ and $\overline{\eta_{i}^{\prime}}$ (classes modulo $i_{L/K}(U(K))$ ), and terminate the algorithm.
+
+The determination of $U(L)/(\symbfit{\mu}(L)\cdot i_{L/K}(U(K)))$ is done in a very similar manner.
+
+\noindent\textbf{Algorithm 7.3.4} (Computation of $U(L) / (\symbfit{\mu}(L) \cdot i_{L/K}(U(K)))$ ). Let $K = \mathbb{Q}(\alpha)$, let $L = K(\theta)$, and let $A \in K[X]$ such that $\alpha = A(\theta)$, found by using Algorithm 2.1.11. On the other hand, let $\zeta_K$ (resp., $\zeta_L$ ) be a generator of $\symbfit{\mu}(K)$ (resp., $\symbfit{\mu}(L)$ ), let $(\varepsilon_i)_{1 \leq i \leq r_K}$ (resp., $(\eta_i)_{1 \leq i \leq r_L}$ ) be a system of fundamental units of $K$ (resp., $L$ ), where $\zeta_K$ and the $\varepsilon_i$ are given as polynomials in $\alpha$, and $\zeta_L$ and the $\eta_i$ as polynomials in $\theta$. This algorithm computes the group $U(L) / (\symbfit{\mu}(L) \cdot i_{L/K}(U(K)))$ in the form
+\[
+\fitvolume{$\displaystyle U (L) / (\symbfit {\mu} (L) \cdot i _ {L / K} (U (K))) = \bigoplus_ {1 \leq i \leq r _ {K}} (\mathbb {Z} / d _ {i} \mathbb {Z}) \overline {{\eta_ {i} ^ {\prime}}} \oplus \bigoplus_ {r _ {K} <   i \leq r _ {L}} \mathbb {Z} \overline {{\eta_ {i} ^ {\prime}}}.$}
+\]
+1. [Compute matrix P] Using the polynomial A, compute the images in L by $i_{L/K}$ of the $\varepsilon_{i}$, and using Algorithm 5.3.10, compute the $(r_{L}+1)\times r_{K}$ matrix P such that
+\[
+\fitvolume{$\displaystyle i _ {L / K} ([ \varepsilon_ {1}, \dots , \varepsilon_ {r _ {K}} ]) = [ \zeta_ {L}, \eta_ {1}, \dots , \eta_ {r _ {L}} ] P.$}
+\]
+2. [Compute SNF] Let $M$ be the matrix obtained from $P$ by discarding the first row. Using the algorithm described in the proof of Proposition 7.2.6, compute unimodular matrices $U$ and $V$ such that $VMU = \left(\frac{D}{0}\right)$.
+
+3. [Terminate] Let $D = \mathrm{diag}(d_1, \ldots, d_{r_K})$, and set
+\[
+\fitvolume{$\displaystyle [ \eta_ {1} ^ {\prime}, \dots , \eta_ {r _ {L}} ^ {\prime} ] \leftarrow [ \eta_ {1}, \dots , \eta_ {r _ {L}} ] V ^ {- 1}$}
+\]
+in the usual multiplicative sense. Output the $d_{i}$ and $\overline{\eta_{i}^{\prime}}$ (classes modulo $\symbfit{\mu}(L)\cdot i_{L/K}(U(K))$ ), and terminate the algorithm.
+
+This algorithm can easily be extended so that it also computes the integers $e_{i}$ occurring in Proposition 7.2.7 (Exercise 7).
+
+\noindent\quad-- Since we now know how to compute $U(L) / i_{L / K}(U(K))$ and $Cl_i(K)$, we can use Algorithm 4.1.8 applied to the exact sequence (5) to compute $U_i(L / K)$. Formally, this gives the following.
+
+\noindent\textbf{Algorithm 7.3.5} (Computation of $U_{i}(L / K)$ ). Given the groups $Cl(K) = (B, D_B)$, $Cl(L) = ((I_i), D_C)$, $U(K)$, and $U(L)$, and an integral pseudo-basis $(\omega_i, \mathfrak{a}_i)$ of $L$, this algorithm computes the group $U_{i}(L / K)$ in the form
+
+% Source PDF p. 378
+\[
+\fitvolume{$\displaystyle U _ {i} (L / K) = \bigoplus_ {i} (\mathbb {Z} / u _ {i} \mathbb {Z}) \overline {{\gamma_ {i} \mathfrak {c} _ {i}}} \oplus \bigoplus_ {1 \leq i \leq r _ {L / K}} \mathbb {Z}   \overline {{\delta_ {i} \mathbb {Z} _ {K}}} .$}
+\]
+1. [Compute $Cl_i(K)$ ] Using Algorithm 7.3.1, compute $Cl_i(K)$ as a left HNF divisor $H_B$ of $D_B$, and applying Algorithm 4.1.3 to the system of generators and relations $(BH_B, H_B^{-1}D_B)$, compute the SNF of $Cl_i(K)$ as $Cl_i(K) = \bigoplus_{i} (\mathbb{Z}/c_i\mathbb{Z})\overline{\mathsf{c}_i'}$. Let $D_{Cl}$ be the diagonal matrix of the $c_i$.
+
+2. [Compute $U(L)/i_{L/K}(U(K))$ ] Using Algorithm 7.3.3, compute
+\[
+\fitvolume{$\displaystyle U (L) / i _ {L / K} (U (K)) = \bigoplus_ {0 \leq i \leq r _ {K}} (\mathbb {Z} / d _ {i} \mathbb {Z}) \overline {{\eta_ {i} ^ {\prime}}} \oplus \bigoplus_ {r _ {K} <   i \leq r _ {L}} \mathbb {Z} \overline {{\eta_ {i} ^ {\prime}}} ,$}
+\]
+and keep the unimodular matrix V obtained during the algorithm. Let $D_{U}$ be the diagonal matrix of the $d_{i}$ for $0 \leq i \leq r_{K}$.
+
+3. [Compute $\mathfrak{c}_k' \mathbb{Z}_L$ ] For each $j$ and $k$, compute a $\mathbb{Z}$-basis $(\beta_{i,j,k})_i$ of the ideal $\mathfrak{a}_j \mathfrak{c}_k'$ and set $\alpha_{i,j,k} \leftarrow \omega_j \beta_{i,j,k}$ (the $(\alpha_{i,j,k})_{i,j}$ now form a $\mathbb{Z}$-basis of $\mathfrak{c}_k' \mathbb{Z}_L$ ).
+
+4. [Use principal ideal algorithm in $Cl(L)$ ] Using the principal ideal algorithm in $Cl(L)$ ([Coh0, Algorithm 6.5.10]), compute elements $\gamma_k' \in L$ such that $\mathfrak{c}_k' \mathbb{Z}_L = (1 / \gamma_k') \mathbb{Z}_L$.
+
+5. [Use principal ideal algorithm in $Cl(K)$ ] Using the same algorithm, compute elements $\beta_k \in K$ such that $c_k'^{c_k} = \beta_k \mathbb{Z}_K$.
+
+6. [Compute discrete logarithms in $U(L) / i_{L / K}(U(K))$ ] (Here, we have $\gamma_k'^{c_k} \beta_k \in U(L)$ for all $k$ ). Using Algorithm 5.3.10, compute a matrix $P$ such that the columns of $P$ express the $\gamma_k'^{c_k}$ on $\zeta_L$ and the $\eta_i$.
+
+7. [Terminate] Let $M$ be the matrix formed by the first $r_{K} + 1$ rows of the matrix $VP$. Apply Algorithm 4.1.3 to the system of generators $(\eta_0', \ldots, \eta_{r_K}', \gamma_1' c_1', \ldots)$ and relations $\left( \begin{array}{cc}D_U & -M \\ 0 & D_{Cl} \end{array} \right)$, let $(\gamma_i c_i)$ be the system of generators, and $\mathrm{diag}(u_i)$ the SNF thus obtained. For $1 \leq i \leq r_{L/K}$, set $\delta_i \leftarrow \eta_{i-r_K}'$. Output the $u_i$, the classes of $\gamma_i c_i$ and of the $\delta_i \mathbb{Z}_K$, and terminate the algorithm.
+
+\noindent\quad-- Computing $U_{N}(L / K)$ is done by applying Algorithm 4.1.13 to the exact sequence (7), or more simply by applying Algorithm 4.1.11 to compute $U_{N,0}(L / K)$, and using that $U_{N}(L / K) = Cl_{N}(K) \times U_{N,0}(L / K)$. Formally, this gives the following.
+
+\noindent\textbf{Algorithm 7.3.6} (Computation of $U_{N}(L/K)$ ). Given the groups $Cl(K)$, $Cl(L)$, $U(K)$, and $U(L)$, this algorithm computes the groups $U_{N,0}(L/K)$ and $U_{N}(L/K)$ in the form
+\[
+\fitvolume{$\displaystyle U _ {N, 0} (L / K) = (\mathbb {Z} / w (L) \mathbb {Z}) \zeta \oplus \bigoplus_ {1 \leq i \leq r _ {L / K}} \mathbb {Z} \eta_ {i} ^ {\prime}$}
+\]
+and
+\[
+\fitvolume{$\displaystyle U _ {N} (L / K) = \bigoplus_ {i} (\mathbb {Z} / c _ {i} ^ {\prime} \mathbb {Z}) \left(\overline {{\mathfrak {b} _ {i}}}, \zeta^ {b _ {i}}\right) \oplus \bigoplus_ {1 \leq i \leq r _ {L / K}} \mathbb {Z} \left(\overline {{\mathbb {Z} _ {K}}}, \eta_ {i} ^ {\prime}\right).$}
+\]
+% Source PDF p. 379
+
+1. [Compute matrix $P$ ] If $(\eta_i)_{1 \leq i \leq r_L}$ is a system of fundamental units of $U(L)$ (not including a generator of $\mu(L)$ ), using Algorithm 5.3.10, for each $i$ compute the discrete logarithms of $\mathcal{N}_{L/K}(\eta_i)$ on a system of fundamental units of $U(K)$ together with a generator of $\mu(K)$, and let $P$ be the $r_K \times r_L$ matrix whose columns are these discrete logarithms where the component on the generator of $\mu(K)$ is omitted.
+
+2. [Compute integral kernel] Apply an HNF algorithm to the matrix P, and let $U = (U_{1}|U_{2})$ be a unimodular matrix and H an HNF matrix such that $P(U_{1}|U_{2}) = (0|H)$. We can discard the matrices $U_{2}$ and H.
+
+3. [Compute $U_{N,0}(L / K)$ ] Let
+\[
+\fitvolume{$\displaystyle [ \eta_ {1} ^ {\prime}, \dots , \eta_ {r _ {L / K}} ^ {\prime} ] \leftarrow [ \eta_ {1}, \dots , \eta_ {r _ {L}} ] U _ {1}$}
+\]
+(of course multiplicatively), let $\zeta$ be a generator of $\mu(L)$, and output
+\[
+\fitvolume{$\displaystyle U _ {N, 0} (L / K) \leftarrow (\mathbb {Z} / w (L) \mathbb {Z}) \zeta \oplus \bigoplus_ {1 \leq i \leq r _ {L / K}} \mathbb {Z} \eta_ {i} ^ {\prime}.$}
+\]
+4. [Compute $Cl_N(K)$ ] Using Algorithm 7.3.2, compute an SNF for the group $Cl_N(K) = Cl(K) / \mathcal{N}_{L/K}(Cl(L))$ as $Cl_N(K) = \bigoplus_{1 < j < k} (\mathbb{Z} / c_j \mathbb{Z}) \mathfrak{c}_j$.
+
+5. [Terminate] Set $G \leftarrow \left( (\overline{\mathfrak{c}_j}, 1)_j, (\overline{\mathbb{Z}_K}, \zeta) \right)$ and $M \leftarrow \mathrm{diag}(c_1, \ldots, c_k, w(L))$. Apply Algorithm 4.1.3 to the system of generators and relations $(G, M)$, thus obtaining $\bigoplus_{1 \leq i \leq k+1} (\mathbb{Z}/c_i' \mathbb{Z})(\overline{\mathfrak{b}_i}, \zeta^{b_i})$, output
+\[
+\fitvolume{$\displaystyle U _ {N} (L / K) = \bigoplus_ {i} (\mathbb {Z} / c _ {i} ^ {\prime} \mathbb {Z}) \left(\overline {{\mathfrak {b} _ {i}}}, \zeta^ {b _ {i}}\right) \oplus \bigoplus_ {1 \leq i \leq r _ {L / K}} \mathbb {Z} \left(\overline {{\mathbb {Z} _ {K}}}, \eta_ {i} ^ {\prime}\right),$}
+\]
+and terminate the algorithm.
+
+Finally, to compute $U_{N}(K)$, we compute $\mathcal{N}_{L/K}(U(L))$ as a subgroup of $U(K)$ using Algorithm 4.1.10, then $\symbfit{\mu}(K)\cdot\mathcal{N}_{L/K}(U(L))$ by using Algorithm 4.1.14, and finally $U_{N}(K)=U(K)/(\symbfit{\mu}(K)\cdot\mathcal{N}_{L/K}(U(L)))$ by using Algorithm 4.1.7. We leave to the reader the write-up of the corresponding formal algorithm (Exercise 8).
+
+The proofs of the validity of all the above algorithms are easy but technical and are left to the reader (see Exercises 9 and 10).
+\par
+% Source PDF p. 379
+

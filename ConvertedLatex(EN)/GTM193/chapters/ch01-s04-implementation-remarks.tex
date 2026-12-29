@@ -1,0 +1,88 @@
+\section*{Implementation Remarks}\addcontentsline{toc}{section}{Implementation Remarks}
+% Source PDF p. 34
+
+(1) It was, of course, not really necessary in the proof that the ideals be given by HNF matrices, but only by $\mathbb{Z}$-bases. If we really do have HNF bases, the first column of the matrix $A$ of $\mathfrak{a}$ will correspond to a generator $z_{a}$ of $\mathfrak{a} \cap \mathbb{Z}$, and similarly the first column of $B$ will correspond to a generator $z_{b}$ of $\mathfrak{b} \cap \mathbb{Z}$. Frequently, $z_{a}$ and $z_{b}$ will be coprime. In that case, the usual extended Euclidean algorithm will easily find $u$ and $v$ such that $uz_{a} + v z_{b} = 1$, and we can take $a = u z_{a}$ and $b = v z_{b}$.
+
+(2) Since the algorithm underlying this proposition will be absolutely basic to all our algorithms on Dedekind domains, we must ensure that it gives results that are as reasonable as possible. Indeed, the elements a and b are not unique and can be modified by adding and subtracting from a and b, respectively, some element of the ideal product ab. Hence it would be nice to have an element $r \in ab$ such that a - r is “small” (and then we replace a by a - r and b by $b + r = 1 - (a - r)$, which will also be “small”). In Algorithm 1.4.13 we will see how this can be done reasonably well.
+
+(3) This is the most important part of this chapter, where we specifically use the fact that the Dedekind domain $R$ is the ring of integers of a number field, so as to be able to compute $a$ and $b$ in polynomial time.
+
+We now come to a theorem that is trivial to prove but is the basic tool for our algorithms. It is a generalization to Dedekind domains of the extended Euclidean algorithm, as follows.
+\par
+% Source PDF p. 34
+
+\noindent\textbf{Theorem 1.3.3.} Let a and b be two (fractional) ideals in R, let a and b be two elements of K not both equal to zero, and set d = aa + bb. There exist $u \in ad^{-1}$ and $v \in bd^{-1}$ such that $au + bv = 1$, and these elements can be found in polynomial time.
+
+\noindent\textbf{Proof.} If $a$ (resp., $b$ ) is equal to zero, we can take $(u,v) = (0,1/b)$ (resp., $(u,v) = (1/a,0)$ ), since in that case we have $1/b \in \mathfrak{b}\mathfrak{o}^{-1} = R/b$ (resp., $1/a \in \mathfrak{a}\mathfrak{o}^{-1} = R/a$ ). So assume $a$ and $b$ are nonzero.
+
+Set $I = a\mathfrak{a}\mathfrak{o}^{-1}$ and $J = b\mathfrak{b}\mathfrak{o}^{-1}$. By the definition of $\mathfrak{o}^{-1}$, $I$ and $J$ are integral ideals and we have $I + J = R$. By Proposition 1.3.1, we can thus find in polynomial time $e \in I$ and $f \in J$ such that $e + f = 1$, and clearly $u = e / a$ and $v = f / b$ satisfy the conditions of the lemma.
+
+% Source PDF p. 35
+
+Remark. Although this proposition is very simple, we will see that the essential conditions $u \in a\partial^{-1}$ and $v \in b\partial^{-1}$ bring as much rigidity into the problem as in the case of Euclidean domains, and this proposition will be regularly used instead of the extended Euclidean algorithm. It is, in fact, clear that it is an exact generalization of the extended Euclidean algorithm. Note that this lemma is useful even when R is a principal ideal domain, since R is not necessarily Euclidean.
+
+We also need the following.
+\par
+% Source PDF p. 35
+
+\noindent\textbf{Proposition 1.3.4.} Let $\mathfrak{a},\mathfrak{b},\mathfrak{c},\mathfrak{d}$ be fractional ideals of $R$, and let $a,b,c,d$ be elements of $K$. Set $e = ad - bc$, and assume that
+\[
+\fitvolume{$\displaystyle \mathfrak {a b} = e \mathfrak {c d}, \quad a \in \mathfrak {a c} ^ {- 1}, \quad b \in \mathfrak {b c} ^ {- 1}, \quad c \in \mathfrak {a d} ^ {- 1}, \quad d \in \mathfrak {b d} ^ {- 1}.$}
+\]
+Finally, let $x$ and $y$ be two elements of an $R$-module $M$, and set
+\[
+\fitvolume{$\displaystyle \left( \begin{array}{c c} x ^ {\prime} & y ^ {\prime} \end{array} \right) = \left( \begin{array}{c c} x & y \end{array} \right) \left( \begin{array}{c c} a & c \\ b & d \end{array} \right) .$}
+\]
+Then
+\[
+\fitvolume{$\displaystyle \mathfrak {a} x + \mathfrak {b} y = \mathfrak {c} x ^ {\prime} + \mathfrak {d} y ^ {\prime}.$}
+\]
+\noindent\textbf{Proof.} We have $x' = ax + by$ and $y' = cx + dy$; hence
+\[
+\fitvolume{$\displaystyle \mathfrak {c} x ^ {\prime} + \mathfrak {d} y ^ {\prime} \subset (a \mathfrak {c} + c \mathfrak {d}) x + (b \mathfrak {c} + d \mathfrak {d}) y \subset \mathfrak {a} x + \mathfrak {b} y.$}
+\]
+Conversely, we have $x = (dx' - by') / e$ and $y = (-cx' + ay') / e$; hence
+\[
+\fitvolume{$\displaystyle \mathfrak {a} x + \mathfrak {b} y \subset \frac {1}{e} (\mathfrak {a b d} ^ {- 1} x ^ {\prime} + \mathfrak {a b c} ^ {- 1} y ^ {\prime}),$}
+\]
+and since $\mathfrak{ab} \subset \mathfrak{ec}\mathfrak{d}$,
+\[
+\fitvolume{$\displaystyle \mathfrak {a} x + \mathfrak {b} y \subset \mathfrak {c d} \left(\mathfrak {d} ^ {- 1} x ^ {\prime} + \mathfrak {c} ^ {- 1} y ^ {\prime}\right) = \mathfrak {c} x ^ {\prime} + \mathfrak {d} y ^ {\prime},$}
+\]
+thus showing the double inclusion.
+
+Note that, although we have used only the inclusion $ab \subset ecd$ in the proof, the hypotheses on a, b, c, and d imply that $ecd \subset ab$, so we must have equality.
+\par
+% Source PDF p. 35
+
+\noindent\textbf{Corollary 1.3.5.} Let $\mathfrak{a}$ and $\mathfrak{b}$ be two ideals, $a$ and $b$ be two elements of $K$ not both zero, $\mathfrak{d} = aa + bh$, and $u \in \mathfrak{ad}^{-1}$, $v \in \mathfrak{bd}^{-1}$ such that $au + bv = 1$ as given by Theorem 1.3.3.
+
+Let $x$ and $y$ be two elements of an $R$-module $M$, and set
+\[
+\fitvolume{$\displaystyle \left( \begin{array}{c c} x ^ {\prime} & y ^ {\prime} \end{array} \right) = \left( \begin{array}{c c} x & y \end{array} \right) \left( \begin{array}{c c} b & u \\ - a & v \end{array} \right) .$}
+\]
+Then
+\[
+\fitvolume{$\displaystyle \mathfrak {a} x + \mathfrak {b} y = \mathfrak {a b d} ^ {- 1} x ^ {\prime} + \mathfrak {d} y ^ {\prime}.$}
+\]
+% Source PDF p. 36
+
+\noindent\textbf{Proof.} Since $b \in \mathfrak{b}^{-1}\mathfrak{d}$ and $a \in \mathfrak{a}^{-1}\mathfrak{d}$, this is clearly a special case of Proposition 1.3.4 with $\mathfrak{c} = \mathfrak{ab}\mathfrak{d}^{-1}$.
+\par
+% Source PDF p. 36
+
+\noindent\textbf{Corollary 1.3.6.} Let $\mathfrak{a},\mathfrak{b}$ be two ideals. Assume that $a,b,c,$ and $d$ are four elements of $K$ such that
+\[
+\fitvolume{$\displaystyle a d - b c = 1, \quad a \in \mathfrak {a}, \quad b \in \mathfrak {b}, \quad c \in \mathfrak {b} ^ {- 1}, \quad d \in \mathfrak {a} ^ {- 1}.$}
+\]
+Let $x$ and $y$ be two elements of an $R$-module $M$, and set
+\[
+\fitvolume{$\displaystyle \left( \begin{array}{c c} x ^ {\prime} & y ^ {\prime} \end{array} \right) = \left( \begin{array}{c c} x & y \end{array} \right) \left( \begin{array}{c c} a & c \\ b & d \end{array} \right) .$}
+\]
+Then
+\[
+\fitvolume{$\displaystyle \mathfrak {a} x + \mathfrak {b} y = R x ^ {\prime} + \mathfrak {a b} y ^ {\prime}.$}
+\]
+\noindent\textbf{Proof.} This is also a special case of Proposition 1.3.4 with c = R and d = ab. We will see in Proposition 1.3.12 how to find a, b, c, and d, given a and b. \ensuremath{\square}
+\par
+

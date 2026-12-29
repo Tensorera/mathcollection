@@ -1,0 +1,44 @@
+\subsection*{5.8.3 Compact Representation of the Fundamental Unit}
+
+The algorithms that we have seen above allow us to compute the regulator of a real quadratic field to any desired accuracy. If this accuracy is high, however, and in particular if we want infinite accuracy (i.e. the fundamental unit itself and not its logarithm), we must not apply the algorithms exactly as they are written. The reason for this is that by using the infrastructure ideas of Shanks (essentially the distance function), the knowledge of a crude approximation to the regulator $R(D)$ (say only its integer part) allows us to compute it very fast to any desired accuracy. Let us see how this is done.
+
+Let f be the form $\rho(\mathbf{1})$. It is the first form encountered in the principal cycle when we start at the unit form, and in particular has the smallest distance to
+
+% Source PDF p. 301
+
+1. Assume that after applying one of the regulator algorithms we know that $R_{1} < R(D) < R_{2}$ (this can be a very crude estimate, for example we could ask that $R_{2} - R_{1} < 1$). By using the same idea as in Exercise 4 of Chapter 1, it is easy to find in time $O(\ln(D))$ composition operations, an integer n such that $\delta(\mathbf{1}, f^{n}) \leq R_{1}$ and $\delta(\mathbf{1}, f^{n+1}) > R_{1}$. This implies that $f^{n}$ is before the unit form in the principal cycle (counting in terms of increasing distances), but not much before since $R_{2} - R_{1}$ is small. Hence, there exists a small $k \geq 0$ which one finds by simply trying $k = 0, 1, \ldots$ such that $\mathbf{1} = \rho^{k}(f^{n})$. Note that this is checked on the exact components of the forms, not on the distance. Hence, we now assume that k and n have been found.
+
+If we want the regulator very precisely, we recompute $f = \rho(\mathbf{1})$ to the desired accuracy, and then the distance component of $\rho^{k}(f^{n})$ will give us the regulator to the accuracy that we want.
+
+If we want the fundamental unit itself, note that by Proposition 5.8.4 the composition of two forms implies the addition of three distances, or equivalently the multiplication of three quadratic numbers. For the $\rho$ operator, only one such multiplication is required. Finally, note that $k$ will be $O(\ln(D))$ and $n$ will be $O(\sqrt{D})$ hence only $O(\ln(D))$ composition or reduction steps are required to compute $\rho^k(f^n)$. This implies that we can express the fundamental unit as a product of at most $O(\ln(D))$ terms of the form $(b + \sqrt{D}) / (2|a|)$ (or $|(b + \sqrt{D}) / (b - \sqrt{D})|$ if we use the distance $\delta$ instead of $\delta'$) and this is a compact way of keeping the fundamental unit even when $D$ is very large.
+
+Let us give a numerical example. Take D = 10209. A rough computation using one of the regulator algorithms shows that $R(D) \approx 67.7$. Furthermore, one computes that $f = \rho(\mathbf{1}) = (-2, 99, 51)$. The binary algorithm gives $f^{14} = (1, 101, -2) = \mathbf{1}$ with $\delta'(\mathbf{1}, f^{14}) \approx 67.7$. Note that this exponent 14 is not at all canonical and depends on the number of reduction steps performed at each composition, and on the order in which the compositions steps are made. Here, we assume that we stop applying $\rho$ as soon as the form is reduced, and that $f^n$ is computed using the right-left binary powering Algorithm 1.2.1.
+
+We now start again recomputing f and $f^{14}$, keeping the quantities $(b + \sqrt{D})/(2|a|)$ that are multiplied, along with their exponents. If $\epsilon$ is the fundamental unit, we obtain
+
+\[
+\fitformula{\begin{array}{r l} \epsilon = & \left(\frac {1 0 1 + \sqrt {D}}{2}\right) ^ {1 4} \left(\frac {1 1 1 + \sqrt {D}}{3 2}\right) ^ {3} \frac {1}{3} \frac {2 1 9 + \sqrt {D}}{2 4 2} \\ & \frac {3 5 1 + \sqrt {D}}{2 6 4} \frac {7 7 + \sqrt {D}}{4 2 8} \frac {9 3 + \sqrt {D}}{7 8 0}. \end{array}}
+\]
+
+The lonely $1/3$ in the middle is due to the use of the imperfect distance function $\delta'$ which as we have already mentioned introduces extra quantities $-\ln d$ in the compositions.
+
+If we instead use the distance $\delta$, we obtain $\epsilon^{2} = \tau/\overline{\tau}$ with
+
+\[
+\fitformula{\tau = (1 0 1 + \sqrt {D}) ^ {1 4} (1 1 1 + \sqrt {D}) ^ {3} (2 1 9 + \sqrt {D}) (1 9 7 + \sqrt {D}) (1 0 3 + \sqrt {D}).}
+\]
+
+% Source PDF p. 302
+
+Hence, to represent $\epsilon$, we could simply keep the pairs (101,14), (111,3), (219,1), (197,1) and (103,1). It is a matter of taste which of the two representations above is preferable. Note that in fact
+
+\[
+\fitformula{\epsilon = 1 3 0 9 6 9 4 9 6 2 4 5 4 3 0 2 6 3 1 5 9 4 4 3 1 7 8 7 7 5 + 1 2 9 6 2 1 9 5 1 3 6 6 3 2 1 8 1 5 7 9 7 5 9 4 1 9 5 6 \sqrt {D}}
+\]
+
+which does not really take more space, but for larger discriminants this kind of explicit representation becomes impossible, while the compact one survives without any problem since there are only $O(\ln(D))$ terms of size $O(\ln(D))$ to be kept.
+
+In [Fung-Wil], Williams has given a slightly more elegant compact representation of the fundamental unit, but the basic principle is the same. This idea can be generalized to any number field.
+\par
+% Source PDF p. 302
+

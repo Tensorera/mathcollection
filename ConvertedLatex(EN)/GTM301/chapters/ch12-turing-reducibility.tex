@@ -1,0 +1,126 @@
+\chapter*{Chapter 12 Turing Reducibility}\addcontentsline{toc}{chapter}{Chapter 12 Turing Reducibility}\markboth{Chapter 12 Turing Reducibility}{Chapter 12 Turing Reducibility}
+% Source PDF p. 198
+
+Many-one reducibility gives us one method of comparing the complexity of subsets of N. But many-one reducibility captures only one possible way of computably reducing a question about A to a question about B. Namely, to decide if $n \in A$, we compute $f(n)$, ask if $f(n) \in B$, and, if it is, then answer yes. But, intuitively, it might be just as useful if we had an f such that we knew $n \in A$ if $f(n) \notin B$. For a simple example, we know $e \in K$ if $e \notin \neg K$. So we would think of K and $\neg K$ as being of the same complexity. More generally, perhaps we should be able to ask many questions about B and perhaps take different steps in our computation based on the answers we receive. Turing reducibility is a way of capturing this more robust notion of reduction.
+
+We will modify our notion of computation to allow programs that are allowed to ask questions of an oracle $A \subseteq N$. We add a new register $R_{0}$ to our programming language and a new instruction QUERY. When we run a program with oracle A and we reach a QUERY instruction with n in register $R_{0}$, we replace n with 1 if $n \in A$ and 0 if $n \notin A$. We then proceed with our computation, which potentially can make further queries of A.
+
+For example, if we were using oracle K, we would have a program which on input n in $R_{1}$ copies n into $R_{0}$ and queries if $n \in K$. If the answer is yes, we put 0 in $R_{1}$ and halt, while if the answer is no we put 1 in $R_{1}$ and halt. This would be a program that decides if $n \in \neg K$.
+
+We let $P_{0}, P_{1}, \ldots$ be a nice listing of all programs that allow oracle queries and using registers $R_{0}, R_{1}, \ldots$. Let $\phi_{n}^{A}$ be the partial function computed by program $P_{n}$ using oracle A.
+
+% OCR page-note fragment: $P_{e}$
+
+% OCR page-note fragment: $(e,\overline{x})$
+
+% OCR page-note fragment: Q
+
+% OCR page-note fragment: $P_{e}$
+
+\footnotetext[1]{By a “nice listing” we mean that we can easily figure out what $P_{e}$ is from index e, that all programs are listed and that there is a universal program Q that if we run Q with oracle A in input $(e,\overline{x})$ the output is the same as if we ran $P_{e}$ with oracle A on input $\overline{x}$.}
+
+% OCR page-note fragment: Q
+\par
+% Source PDF p. 199
+
+\noindent\textbf{Definition 12.1} We say that B is Turing reducible to A if there is an e such that $\phi_{e}^{A} = \chi_{B}$, the characteristic function of B. When no confusion arises, we will just write $\phi_{e}^{A} = B$. We also say that B is computable from A.
+
+Let $W_{e}^{A} = \mathrm{dom}(\phi_{e}^{A})$. We call the sets $W_{e}^{A}$ computably enumerable in $A$.
+
+We write $B \leq_{T} A$ if B is Turing reducible to A and write $A \equiv_{T} B$ if $A \leq_{T} B$ and $B \leq_{T} A$. The $\equiv_{T}$-equivalence class of A is called the Turing degree of A.
+\par
+% Source PDF p. 199
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 12.2}
+
+(a) Show that $\neg A \leq_{T} A$.
+
+(b) Show that if $A \leq_{T} B$ and $B \leq_{T} C$, then $A \leq_{T} C$.
+
+(c) Show that if $A \leq_{m} B$, then $A \leq_{T} B$.
+
+(d) Show that if A is computable and $B \leq_{T} A$, then B is computable. Conclude that the $\emptyset <_{T} H$, where H is the halting problem.
+
+\end{exercise}
+\par
+% Source PDF p. 199
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 12.3} Show that if $A \leq_{m} B$ and C is computably enumerable in A, then C is computably enumerable in B.
+
+\end{exercise}
+\par
+% Source PDF p. 199
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 12.4} For $A, B \subseteq \mathbb{N}$, let $A \oplus B = \{2n : n \in A\} \cup \{2n + 1 : n \in B\}$.
+
+(a) Show that $A, B \leq_{T} A \oplus B$.
+
+(b) Show that if $A, B \leq_T C$, then $A \oplus B \leq_T C$. Thus $A \oplus B$ is the least upper bound for $A$ and $B$.
+
+\end{exercise}
+
+We call $A \oplus B$ the join of $A$ and $B$.
+\par
+% Source PDF p. 199
+
+\noindent\textbf{Definition 12.5} Let $A' = \{e : \phi_e(e) \downarrow\}$. We call $A'$ the jump of $A$.
+\par
+% Source PDF p. 199
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 12.6}
+
+(a) Show that $A <_{T} A'$.
+
+(b) Show that if $A \leq_{T} B$, then $A' \leq_{T} B'$. In particular, if $A \equiv_{T} B$, then $A' \equiv_{T} B'$.
+
+\end{exercise}
+
+We can use the jump operator to define an infinite increasing sequence of important Turing degrees. Let $0 = \emptyset$, $0' = \emptyset'$, and $0^{(n+1)} = (0^n)'$. We have
+
+\[
+0 <   _ {T} 0 ^ {\prime} <   _ {T} 0 ^ {\prime \prime} <   _ {T} \dots <   _ {T} 0 ^ {(n)} <   _ {T} \dots .
+\]
+
+We can also define bigger degrees. Let $0^{(\omega)} = \{(n,m):m\in 0^{(n)}\}$.
+\par
+% Source PDF p. 199
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 12.7} Show that $0^{(n)} \leq_{m} 0^{(\omega)}$ and $0^{(n)} <_{T} 0^{(\omega)}$ for all $n$.
+
+\end{exercise}
+\par
+% Source PDF p. 199
+
+\noindent\textbf{Lemma 12.8} (Use Principle) If $\phi_e^A(n) = l$, there is $m$ such that if $A \cap \{0, \ldots, m\} = B \cap \{0, \ldots, m\}$, then $\phi_e^B(n) = l$.
+
+% OCR page-note fragment: $0^{(\omega)}$
+
+% OCR page-note fragment: $0^{(n)} < _T X$
+
+% OCR page-note fragment: X
+
+% OCR page-note fragment: $0^{\prime}, 0^{\prime \prime}, \ldots$
+
+% OCR page-note fragment: $X^{\prime \prime}\equiv_{T}0^{(\omega)}$
+
+\footnotetext[2]{One might wonder if $0^{(\omega)}$ is the least upper bound for $0', 0'', \ldots$, but Sacks proved that there is X such that $0^{(n)} <_{T} X$ for all X, but $X'' \equiv_{T} 0^{(\omega)}$, see [85] 3.3.}
+
+% Source PDF p. 200
+
+\noindent\textit{Proof} The computation of $\phi_{e}^{A}(n)$ halts after s steps. It will make finitely many queries to the oracle. Let k be the largest number queried. In the computation of $\phi_{e}^{B}(n)$ we will make the same queries and get the same answers, so the computation will be the same. $□$
+
+It will be useful in the proofs below to define computations with oracles $\sigma \in 2^{<\mathbb{N}}$. In a computation with oracle $\sigma = (a_0, \ldots, a_m)$, we say that $\phi_e^\sigma(n) \downarrow$ if the computation halts making only oracle queries about numbers $i \leq m$ answering yes if and only if $a_i = 1$.
+
+Note that deciding if $\phi_e^\sigma (n)\downarrow$ in $s$ steps is computable. Also if $\phi_e^\sigma (n) = l$, $f\in 2^{\mathbb{N}}$, and $\sigma \subset f$, then $\phi_e^f (n) = l$.
+\par
+

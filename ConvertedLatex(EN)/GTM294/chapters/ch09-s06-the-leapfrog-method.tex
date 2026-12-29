@@ -1,0 +1,254 @@
+\section*{The leapfrog method}\addcontentsline{toc}{section}{The leapfrog method}
+% Source PDF p. 406
+
+As with finite differences, the leapfrog method comes about by using the central difference quotient of second order on an equidistant mesh in the time variable, that is, one seeks an approximation $U^{k} = \sum_{i=1}^{N_{h}} \alpha_{i}^{k} \varphi_{i}^{h}$ such that for $f^{k} := f(i^{k})$
+
+% Source PDF p. 407
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+U ^ {0} = u _ {0, h}, \quad U ^ {1} = u _ {1, h},
+$}\tag{9.91a}
+\]
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+(D _ {\Delta t} ^ {2} U ^ {k}, \chi) _ {L _ {2} (\Omega)} + a (U ^ {k}, \chi) = (f ^ {k}, \chi) _ {L _ {2} (\Omega)}, \quad \chi \in V _ {h}, k \geq 1.
+$}\tag{9.91b}
+\]
+
+Here $u_{0,h}$ and $u_{1,h}$ are approximations of $u_0$ and $u_1$, respectively, which will be specified later, see Section 9.5.2. In matrix form this method reads
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+\pmb {M} _ {h} \pmb {\alpha} _ {h} ^ {k} = (\Delta t) ^ {2} (\pmb {f} _ {h} ^ {k - 1} - \pmb {A} _ {h} \pmb {\alpha} _ {h} ^ {k - 1}) + \pmb {M} _ {h} (2 \pmb {\alpha} _ {h} ^ {k - 1} - \pmb {\alpha} _ {h} ^ {k - 2})
+$}\tag{9.92}
+\]
+
+for $k \geq 2$. We recall that the leapfrog method is explicit in the case of a finite difference discretization in the spatial variables. In (9.92), in each step a linear system of equations with mass matrix $M_{h}$ needs to be solved; thus the method is actually implicit – however, such systems involving the mass matrix are actually relatively simple to handle thanks to their good conditioning.
+
+In addition to consistency and stability, numerical methods for the wave equation need to satisfy a further condition, namely conservation of energy, which we saw in Theorem 8.16. It would not make sense for a numerical method to violate this fundamental, physically motivated property of the equation. However, it turns out that the notion of “energy” depends on the discretization; this is a consequence of the fact that the terms in the definition of the energy $\mathbb{E}(t):=\|\dot{u}(t)\|_{L_{2}(\Omega)}^{2}+a(u(t),u(t))$ need to be discretized.
+\par
+% Source PDF p. 407
+
+\textbf{Definition 9.71} (Energy of the leapfrog method) Let $U^{k}$ be the iterate of the leapfrog method (9.91) at timestep k. Then the discrete energy of the leapfrog method for the wave equation is defined by
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\mathbb {E} _ {\mathrm{LF}} ^ {k} := \frac {1}{2} \| D _ {\Delta t} ^ {+} U ^ {k} \| _ {L _ {2} (\Omega)} ^ {2} + \frac {1}{2} a (U ^ {k}, U ^ {k + 1}),
+$}
+\]
+
+cf. Definition 9.46.
+
+In order to analyze the leapfrog method we require a special form of the CFL condition; for this we require the constant $C_{inv}$ from the inverse estimate of Theorem 9.37. We say that the leapfrog method satisfies a CFL condition if the time step size $\Delta t$ is chosen so small that $C_{\mathrm{inv}}\frac{(\Delta t)^{2}}{h^{2}} < 2$; more precisely:
+\par
+% Source PDF p. 407
+
+\textbf{Definition 9.72} The leapfrog method satisfies a CFL condition if there exists some $\lambda \in (0,2)$ such that
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+C _ {\mathrm{inv}} \frac {(\Delta t) ^ {2}}{h ^ {2}} \leq 2 - \lambda
+$}\tag{9.93}
+\]
+
+holds.
+\par
+% Source PDF p. 407
+
+\textbf{Lemma 9.73} Let $\{\mathcal{T}_h\}_{h > 0}$ be a uniform family of admissible triangulations of a polygon $\Omega \subset \mathbb{R}^2$, and suppose that $\Delta t$ is chosen in such a way that the CFL condition (9.93) is satisfied. Then $\mathbb{E}_{LF}^{k} \geq \frac{\lambda}{4} \| D_{\Delta t}^{+} U^{k} \|_{L_2(\Omega)}^2 + \frac{1}{4} [a(U^{k + 1}, U^{k + 1}) + a(U^k, U^k)] \geq 0$.
+
+% Source PDF p. 408
+
+Proof By the inverse Cauchy–Schwarz inequality (Corollary 9.38),
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\begin{array}{l} 2   a (U ^ {k}, U ^ {k + 1}) = a (U ^ {k + 1}, U ^ {k + 1}) + a (U ^ {k}, U ^ {k}) - a (U ^ {k + 1} - U ^ {k}, U ^ {k + 1} - U ^ {k}) \\ \qquad = a (U ^ {k + 1}, U ^ {k + 1}) + a (U ^ {k}, U ^ {k}) - (\Delta t) ^ {2}   a (D _ {\Delta t} ^ {+} U ^ {k}, D _ {\Delta t} ^ {+} U ^ {k}) \\ \qquad \geq a (U ^ {k + 1}, U ^ {k + 1}) + a (U ^ {k}, U ^ {k}) - C _ {\mathrm{inv}} \frac {(\Delta t) ^ {2}}{h ^ {2}} \| D _ {\Delta t} ^ {+} U ^ {k} \| _ {L _ {2} (\Omega)} ^ {2}. \end{array}
+$}
+\]
+
+It follows that
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\begin{array}{l} \mathbb {E} _ {\mathrm{LF}} ^ {k} = \frac {1}{2} \| D _ {\Delta t} ^ {+} U ^ {k} \| _ {L _ {2} (\Omega)} ^ {2} + \frac {1}{2} a (U ^ {k}, U ^ {k + 1}) \\ \qquad \geq \Big (\frac {1}{2} - \frac {1}{4} C _ {\mathrm{inv}} \frac {(\Delta t) ^ {2}}{h ^ {2}} \Big) \| D _ {\Delta t} ^ {+} U ^ {k} \| _ {L _ {2} (\Omega)} ^ {2} + \frac {1}{4} \Big (a (U ^ {k + 1}, U ^ {k + 1}) + a (U ^ {k}, U ^ {k}) \Big). \end{array}
+$}
+\]
+
+Since $\frac{1}{2} -\frac{1}{4} C_{\mathrm{inv}}\frac{(\Delta t)^2}{h^2}\geq \frac{1}{2} -\frac{1}{4} (2 - \lambda) = \frac{\lambda}{4}$ by the CFL condition (9.93), the claim follows.
+
+We can now prove that the leapfrog method satisfies conservation of energy.
+\par
+% Source PDF p. 408
+
+\textbf{Theorem 9.74} (Conservation of energy) Let $\{\mathcal{T}_h\}_{h > 0}$ be a uniform family of admissible triangulations of a polygon $\Omega \subset \mathbb{R}^2$ and suppose $\Delta t$ is chosen in such a way that the CFL condition (9.93) is satisfied. If $f\equiv 0$, then $\mathbb{E}_{LF}^{k} = \mathbb{E}_{LF}^{0}$, and if $f\neq 0$, then
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\sqrt {\mathbb {E} _ {L F} ^ {k}} \leq \sqrt {\mathbb {E} _ {L F} ^ {0}} + \sum_ {j = 1} ^ {k} \frac {\Delta t}{\sqrt {\lambda}} \| f ^ {j} \| _ {L _ {2} (\Omega)}.
+$}
+\]
+
+Proof We use $\chi = U^{k + 1} - U^{k - 1} = (U^{k + 1} - U^k) + (U^k - U^{k - 1})$ as a test function in (9.91b) and obtain $(D_{\Delta t}^2 U^k, U^{k + 1} - U^{k - 1})_{L_2(\Omega)} + a(U^k, U^{k + 1} - U^{k - 1}) = (f^k, U^{k + 1} - U^{k - 1})_{L_2(\Omega)}$. We consider each of these terms separately. Firstly, $(D_{\Delta t}^2 U^k, U^{k + 1} - U^{k - 1})_{L_2(\Omega)} = \frac{1}{(\Delta t)^2} ((U^{k + 1} - U^k) - (U^k - U^{k - 1}), (U^{k + 1} - U^k) + (U^k - U^{k - 1}))_{L_2(\Omega)} = \| D_{\Delta t}^+ U^k\|_{L_2(\Omega)}^2 - \| D_{\Delta t}^+ U^{k - 1}\|_{L_2(\Omega)}^2$. It follows that
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\begin{array}{r l} & 2 (\mathbb {E} _ {\mathrm{LF}} ^ {k} - \mathbb {E} _ {\mathrm{LF}} ^ {k - 1}) = \| D _ {\Delta t} ^ {+} U ^ {k} \| _ {L _ {2} (\Omega)} ^ {2} + a (U ^ {k}, U ^ {k + 1}) \\ & \qquad - \| D _ {\Delta t} ^ {+} U ^ {k - 1} \| _ {L _ {2} (\Omega)} ^ {2} - a (U ^ {k - 1}, U ^ {k}) \\ & \qquad = (f ^ {k}, U ^ {k + 1} - U ^ {k - 1}) _ {L _ {2} (\Omega)}. \end{array}
+$}
+\]
+
+If $f \equiv 0$, then the first part of the claim now follows by induction. For the case $f \neq 0$ we have, adding and subtracting $U^k$,
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\begin{array}{r l} & 2 (\mathbb {E} _ {\mathrm{LF}} ^ {k} - \mathbb {E} _ {\mathrm{LF}} ^ {k - 1}) = (f ^ {k}, U ^ {k + 1} - U ^ {k}) _ {L _ {2} (\Omega)} + (f ^ {k}, U ^ {k} - U ^ {k - 1}) _ {L _ {2} (\Omega)} \\ & \qquad = \Delta t (f ^ {k}, D _ {\Delta t} ^ {+} U ^ {k}) _ {L _ {2} (\Omega)} + \Delta t (f ^ {k}, D _ {\Delta t} ^ {+} U ^ {k - 1}) _ {L _ {2} (\Omega)} \\ & \qquad \leq \Delta t \| f ^ {k} \| _ {L _ {2} (\Omega)} (\| D _ {\Delta t} ^ {+} U ^ {k} \| _ {L _ {2} (\Omega)} + \| D _ {\Delta t} ^ {+} U ^ {k - 1} \| _ {L _ {2} (\Omega)}) \\ & \qquad \leq 2 \frac {\Delta t}{\sqrt {\lambda}} \| f ^ {k} \| _ {L _ {2} (\Omega)} ((\mathbb {E} _ {\mathrm{LF}} ^ {k}) ^ {1 / 2} + (\mathbb {E} _ {\mathrm{LF}} ^ {k - 1}) ^ {1 / 2}), \end{array}
+$}
+\]
+
+% Source PDF p. 409
+
+where in the last step we used Lemma 9.73. We assume for the meantime that $E_{\mathrm{LF}}^k \neq 0$; then
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+(\mathbb {E} _ {\mathrm{LF}} ^ {k}) ^ {1 / 2} - (\mathbb {E} _ {\mathrm{LF}} ^ {k - 1}) ^ {1 / 2} = \frac {\mathbb {E} _ {\mathrm{LF}} ^ {k} - \mathbb {E} _ {\mathrm{LF}} ^ {k - 1}}{(\mathbb {E} _ {\mathrm{LF}} ^ {k}) ^ {1 / 2} + (\mathbb {E} _ {\mathrm{LF}} ^ {k - 1}) ^ {1 / 2}} \leq \frac {\Delta t}{\sqrt {\lambda}} \| f ^ {k} \| _ {L _ {2} (\Omega)}.
+$}
+\]
+
+Observe that this inequality is still valid if $E_{LF}^{k}=0$, since $E_{LF}^{k-1}\geq0$. Hence, in both cases, $(\mathbb{E}_{\mathrm{LF}}^{k})^{1/2}\leq(\mathbb{E}_{\mathrm{LF}}^{k-1})^{1/2}+\frac{\Delta t}{\sqrt{\lambda}}\|f^{k}\|_{L_{2}(\Omega)}$. An induction argument now yields the claim. \ensuremath{\square}
+
+We recall that the conservation of energy in Theorem 8.16 was the key to the uniqueness statement in Theorem 8.15. It should thus not come as a particular surprise that the discrete form of conservation of energy yields the stability of the leapfrog method.
+\par
+% Source PDF p. 409
+
+\textbf{Theorem 9.75} (Stability of the leapfrog method) Let $\{\mathcal{T}_h\}_{h > 0}$ be a uniform family of admissible triangulations of a polygon $\Omega \subset \mathbb{R}^2$ and suppose $\Delta t$ is chosen in such a way that the CFL condition (9.93) is satisfied. Then the leapfrog method is stable in the sense that there exists a constant $c > 0$ independent of $h$ and $\Delta t$ such that for $k = 0,\dots,N - 1$
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+\begin{array}{l} \| D _ {\Delta t} ^ {+} U ^ {k} \| _ {L _ {2} (\Omega)} + \| U ^ {k + 1} \| _ {H ^ {1} (\Omega)} \leq \\ \leq c \Big (\| D _ {\Delta t} ^ {+} U ^ {0} \| _ {L _ {2} (\Omega)} + \| U ^ {0} \| _ {H ^ {1} (\Omega)} + \| U ^ {1} \| _ {H ^ {1} (\Omega)} + \sum_ {j = 1} ^ {k} \Delta t \| f ^ {j} \| _ {L _ {2} (\Omega)} \Big). \end{array}
+$}\tag{9.94}
+\]
+
+Proof Using the coercivity of the bilinear form a and the energy estimate of Lemma 9.73, we have
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\begin{array}{r} \| D _ {\Delta t} ^ {+} U ^ {k} \| _ {L _ {2} (\Omega)} + \| U ^ {k + 1} \| _ {H ^ {1} (\Omega)} \leq \| D _ {\Delta t} ^ {+} U ^ {k} \| _ {L _ {2} (\Omega)} + \alpha^ {- 1 / 2} \sqrt {a (U ^ {k + 1} , U ^ {k + 1})} \\ \leq \sqrt {\frac {4}{\lambda} \mathbb {E} _ {\mathrm{LF}} ^ {k}} + 2 \alpha^ {- 1 / 2} \sqrt {\mathbb {E} _ {\mathrm{LF}} ^ {k}} \leq C _ {1} \sqrt {\mathbb {E} _ {\mathrm{LF}} ^ {k}} \end{array}
+$}
+\]
+
+for some constant $C_1 > 0$ independent of $\Delta t$ and $h$. We now use Young's inequality in the form $2a(\phi, \psi) \leq a(\phi, \phi) + a(\psi, \psi)$ and estimate, using the continuity constant $C$ of $a$,
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\begin{array}{r l} & {\mathbb {E} _ {\mathrm{LF}} ^ {0} = \frac {1}{2} \| D _ {\Delta t} ^ {+} U ^ {0} \| _ {L _ {2} (\Omega)} ^ {2} + \frac {1}{2} a (U ^ {0}, U ^ {1})} \\ & {\quad \leq \frac {1}{2} \| D _ {\Delta t} ^ {+} U ^ {0} \| _ {L _ {2} (\Omega)} ^ {2} + \frac {1}{4} a (U ^ {0}, U ^ {0}) + \frac {1}{4} a (U ^ {1}, U ^ {1})} \\ & {\quad \leq \frac {1}{2} \| D _ {\Delta t} ^ {+} U ^ {0} \| _ {L _ {2} (\Omega)} ^ {2} + \frac {C}{4} (\| U ^ {0} \| _ {H ^ {1} (\Omega)} ^ {2} + \| U ^ {1} \| _ {H ^ {1} (\Omega)} ^ {2}).} \end{array}
+$}
+\]
+\par
+% Source PDF p. 410
+
+\textbf{Theorem 9.74} now yields the claim,
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\begin{array}{l} \sqrt {\mathbb {E} _ {\mathrm{LF}} ^ {k}} \leq \sqrt {\mathbb {E} _ {\mathrm{LF}} ^ {0}} + 2 \sum_ {j = 1} ^ {k} \frac {\Delta t}{\sqrt {\lambda}} \| f ^ {j} \| _ {L _ {2} (\Omega)} \\ \qquad \leq c \Big (\| D _ {\Delta t} ^ {+} U ^ {0} \| _ {L _ {2} (\Omega)} + \| U ^ {0} \| _ {H ^ {1} (\Omega)} + \| U ^ {1} \| _ {H ^ {1} (\Omega)} + \sum_ {j = 1} ^ {k} \Delta t   \| f ^ {j} \| _ {L _ {2} (\Omega)} \Big) \end{array}
+$}
+\]
+
+for a suitable constant $c > 0$.
+
+In the next theorem we need the exact solution to be in $C^{4}([0,T],H_{0}^{1}(\Omega))$. Theorem 8.23 gives conditions on the data $u_{0}, u_{1}$ and f which imply this degree of regularity.
+\par
+% Source PDF p. 410
+
+\textbf{Theorem 9.76} (Convergence of the leapfrog method) Let $\{\mathcal{T}_h\}_{0 < h \leq h_0}$ for some fixed $h_0 > 0$ be a uniform family of admissible triangulations of a convex polygon $\Omega \subset \mathbb{R}^2$ and choose $\Delta t$ in such a way that the CFL condition (9.93) is satisfied. Let $u$ be the solution of (9.82) and assume that $u \in C^4([0, T], H_0^1(\Omega))$. Let $\{U^k\}_{k=0,\ldots,N}$ be the approximate solutions yielded by the leapfrog method (9.91). Then there exists a constant $C > 0$ independent of $\Delta t$ and $h$ such that for all $k = 0, \ldots, N - 1$
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+\begin{array}{l} \| D _ {\Delta t} ^ {+} (U ^ {k} - u (t ^ {k})) \| _ {L _ {2} (\Omega)} + \| U ^ {k + 1} - u (t ^ {k + 1}) \| _ {L _ {2} (\Omega)} + \| U ^ {k} - u (t ^ {k}) \| _ {L _ {2} (\Omega)} \leq \\ \leq C \Big (\| D _ {\Delta t} ^ {+} (U ^ {0} - R _ {h} u _ {0}) \| _ {L _ {2} (\Omega)} + \| U ^ {0} - R _ {h} u _ {0} \| _ {H ^ {1} (\Omega)} + \| U ^ {1} - R _ {h} u _ {1} \| _ {H ^ {1} (\Omega)} \\ \quad + T \| u - R _ {h} u \| _ {C ^ {2} ([ 0, T ], L _ {2} (\Omega))} + T (\Delta t) ^ {2} \| u ^ {(4)} \| _ {C ([ 0, T ], H ^ {1} (\Omega))} \Big). \end{array}
+$}\tag{9.95}
+\]
+
+Proof As in the previous convergence proofs, we split up the error: $U^{k} - u(t^{k}) = [U^{k} - R_{h}u(t^{k})] + [R_{h}u(t^{k}) - u(t^{k})] =: \theta_{h}^{k} + \rho_{h}(t^{k})$. To deal with the first part, we derive a discretized differential equation for it: for all $\chi \in V_{h}$, using the definition of the leapfrog method and properties of the Ritz projection, we have
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+\begin{array}{r l} & {(D _ {\Delta t} ^ {2} \theta_ {h} ^ {k}, \chi) _ {L _ {2} (\Omega)} + a (\theta_ {h} ^ {k}, \chi)} \\ & {= (D _ {\Delta t} ^ {2} U ^ {k}, \chi) _ {L _ {2} (\Omega)} + a (U ^ {k}, \chi) - (D _ {\Delta t} ^ {2} R _ {h} u (t ^ {k}), \chi) _ {L _ {2} (\Omega)} - a (R _ {h} u (t ^ {k}), \chi)} \\ & {= (f ^ {k}, \chi) _ {L _ {2} (\Omega)} - (D _ {\Delta t} ^ {2} R _ {h} u (t ^ {k}), \chi) _ {L _ {2} (\Omega)} - a (u (t ^ {k}), \chi)} \\ & {= (\ddot {u} (t ^ {k}) - D _ {\Delta t} ^ {2} u (t ^ {k}) + D _ {\Delta t} ^ {2} u (t ^ {k}) - D _ {\Delta t} ^ {2} R _ {h} u (t ^ {k}), \chi) _ {L _ {2} (\Omega)}} \\ & {= (\sigma (t ^ {k}) - D _ {\Delta t} ^ {2} \rho_ {h} (t ^ {k}), \chi) _ {L _ {2} (\Omega)},} \end{array}
+$}\tag{9.96}
+\]
+
+where $\sigma(t^{k}):=i(t^{k})-D_{\Delta t}^{2}u(t^{k})$ is the cut-off error of the time discretization. We next estimate the terms on the right-hand side of the differential equation (9.96) individually. Firstly, a Taylor expansion yields the estimate (cf. Exercise 9.19)
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\| \sigma (t ^ {k}) \| _ {L _ {2} (\Omega)} \leq \frac {(\Delta t) ^ {2}}{1 2} \| u ^ {(4)} \| _ {C ([ 0, T ], L _ {2} (\Omega))}.
+$}
+\]
+
+% Source PDF p. 411
+
+We estimate the second term in a similar fashion:
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\begin{array}{l} \| D _ {\Delta t} ^ {2} \rho_ {h} (t ^ {k}) \| _ {L _ {2} (\Omega)} \leq \| \ddot {\rho} _ {h} (t ^ {k}) \| _ {L _ {2} (\Omega)} + \frac {(\Delta t) ^ {2}}{1 2} \| \rho_ {h} ^ {(4)} \| _ {C ([ 0, T ], L _ {2} (\Omega))} \\ \qquad = \| \ddot {\rho} _ {h} (t ^ {k}) \| _ {L _ {2} (\Omega)} + \frac {(\Delta t) ^ {2}}{1 2} \| R _ {h} u ^ {(4)} - u ^ {(4)} \| _ {C ([ 0, T ], L _ {2} (\Omega))} \\ \qquad \leq \| u - R _ {h} u \| _ {C ^ {2} ([ 0, T ], L _ {2} (\Omega))} + C h \frac {(\Delta t) ^ {2}}{1 2} \| u ^ {(4)} \| _ {C ([ 0, T ], H ^ {1} (\Omega))}, \end{array}
+$}
+\]
+
+where in the last step we used the boundedness of the Ritz projection, cf. Theorem 9.53. We now apply the stability estimate of Theorem 9.75 to equation (9.96) for $\theta_h^k$ (and observe that $\| \theta_h^{k + 1}\|_{L_2(\Omega)}\leq c\| \theta_h^{k + 1}\|_{H^1 (\Omega)})$:
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+\begin{array}{l} \| D _ {\Delta t} ^ {+} \theta_ {h} ^ {k} \| _ {L _ {2} (\Omega)} + \| \theta_ {h} ^ {k + 1} \| _ {L _ {2} (\Omega)} \leq \\ \quad \leq c \bigg (\| D _ {\Delta t} ^ {+} \theta_ {h} ^ {0} \| _ {L _ {2} (\Omega)} + \| \theta_ {h} ^ {0} \| _ {H ^ {1} (\Omega)} + \| \theta_ {h} ^ {1} \| _ {H ^ {1} (\Omega)} \\ \quad + \sum_ {j = 1} ^ {k} \Delta t   \| \sigma (t ^ {j}) - D _ {\Delta t} ^ {2} \rho_ {h} (t ^ {j}) \| _ {L _ {2} (\Omega)} \bigg) \end{array}
+$}\tag{9.97}
+\]
+
+and
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+\begin{array}{l} \sum_ {j = 1} ^ {k} \Delta t \| \sigma (t ^ {j}) - D _ {\Delta t} ^ {2} \rho_ {h} (t ^ {j}) \| _ {L _ {2} (\Omega)} \leq \\ \leq \Delta t \sum_ {j = 1} ^ {N} (\| \sigma (t ^ {j}) \| _ {L _ {2} (\Omega)} + \| D _ {\Delta t} ^ {2} \rho_ {h} (t ^ {j}) \| _ {L _ {2} (\Omega)}) \\ \leq \Delta t \sum_ {j = 1} ^ {N} \Big \{\frac {(\Delta t) ^ {2}}{1 2} \| u ^ {(4)} \| _ {C ([ 0, T ], L _ {2} (\Omega))} + \| u - R _ {h} u \| _ {C ^ {2} ([ 0, T ], L _ {2} (\Omega))} \\ \qquad + C \frac {h (\Delta t) ^ {2}}{1 2} \| u ^ {(4)} \| _ {C ([ 0, T ], H ^ {1} (\Omega))} \Big \} \\ \leq T \max \{1, C h \} \Big \{\| u - R _ {h} u \| _ {C ^ {2} ([ 0, T ], L _ {2} (\Omega))} + (\Delta t) ^ {2} \| u ^ {(4)} \| _ {C ([ 0, T ], H ^ {1} (\Omega))} \Big \}. \end{array}
+$}\tag{9.98}
+\]
+
+The estimates (9.97) and (9.98) still hold, albeit possibly for a larger constant, if we add $\|\theta_{h}^{k}\|_{L_{2}(\Omega)}$ to the left-hand side of (9.97). It remains to estimate the terms in the second part of the error, $\rho_{h}(t^{k}) = R_{h}u(t^{k}) - u(t^{k})$. A Taylor expansion about $t^{k} + \frac{\Delta t}{2}$ yields $\|D_{\Delta t}^{+}\rho_{h}(t^{k})\|_{L_{2}(\Omega)} \leq \|\dot{\rho}_{h}(t^{k} + \frac{\Delta t}{2})\|_{L_{2}(\Omega)} + \frac{(\Delta t)^{2}}{24}\|\rho_{h}^{(3)}\|_{C([0,T],L_{2}(\Omega))}$ (cf. Exercise 9.19), and so
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\begin{array}{r l} & {\| D _ {\Delta t} ^ {+} \rho_ {h} (t ^ {k}) \| _ {L _ {2} (\Omega)} + \| \rho_ {h} (t ^ {k + 1}) \| _ {L _ {2} (\Omega)} + \| \rho_ {h} (t ^ {k}) \| _ {L _ {2} (\Omega)} \leq} \\ & {\leq \| \dot {\rho} _ {h} \| _ {C ([ 0, T ], L _ {2} (\Omega))} + \frac {(\Delta t) ^ {2}}{2 4} \| \rho_ {h} ^ {(3)} \| _ {C ([ 0, T ], L _ {2} (\Omega))} + 2 \| u - R _ {h} u \| _ {C ([ 0, T ], L _ {2} (\Omega))}} \\ & {\leq 3 \| u - R _ {h} u \| _ {C ^ {1} ([ 0, T ], L _ {2} (\Omega))} + C h \frac {(\Delta t) ^ {2}}{2 4} \| u ^ {(3)} \| _ {C ([ 0, T ], H ^ {1} (\Omega))}.} \end{array}
+$}
+\]
+
+% Source PDF p. 412
+
+Combining the individual estimates on all the terms considered above yields
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\begin{array}{l} | D _ {\Delta t} ^ {+} (U ^ {k} - u (t ^ {k})) \| _ {L _ {2} (\Omega)} + \| U ^ {k + 1} - u (t ^ {k + 1}) \| _ {L _ {2} (\Omega)} + \| U ^ {k} - u (t ^ {k}) \| _ {L _ {2} (\Omega)} \leq \\ \leq | D _ {\Delta t} ^ {+} \theta_ {h} ^ {k} \| _ {L _ {2} (\Omega)} + \| \theta_ {h} ^ {k + 1} \| _ {L _ {2} (\Omega)} + \| \theta_ {h} ^ {k} \| _ {L _ {2} (\Omega)} \\ \quad + | D _ {\Delta t} ^ {+} \rho_ {h} (t ^ {k}) \| _ {L _ {2} (\Omega)} + \| \rho_ {h} (t ^ {k + 1}) \| _ {L _ {2} (\Omega)} + \| \rho_ {h} (t ^ {k}) \| _ {L _ {2} (\Omega)} \\ \leq c \Bigg (\| D _ {\Delta t} ^ {+} \theta_ {h} ^ {0} \| _ {L _ {2} (\Omega)} + \| \theta_ {h} ^ {0} \| _ {H ^ {1} (\Omega)} + \| \theta_ {h} ^ {1} \| _ {H ^ {1} (\Omega)} \\ \quad + T \max \{1, C h \} \Big \{\| \rho_ {h} \| _ {C ^ {2} ([ 0, T ], L _ {2} (\Omega))} + (\Delta t) ^ {2} \| u ^ {(4)} \| _ {C ([ 0, T ], H ^ {1} (\Omega))} \Big \} \Bigg) \\ \quad + 3 \| \rho_ {h} \| _ {C ^ {1} ([ 0, T ], L _ {2} (\Omega))} + C h \frac {(\Delta t) ^ {2}}{2 4} \| u ^ {(3)} \| _ {C ([ 0, T ], H ^ {1} (\Omega))}, \end{array}
+$}
+\]
+
+which results in the claimed estimate.
+
+\textbf{Remark 9.77} The above proof can also be carried out for the stronger norm $\|\theta_{h}^{\ell}\|_{H^{1}(\Omega)}$ in place of $\|\theta_{h}^{\ell}\|_{L_{2}(\Omega)}$; in this case the regularity assumptions and a few norms on the right-hand side need to be adjusted.
+\par
+% Source PDF p. 412
+
+\textbf{Corollary 9.78} For linear finite elements, under the assumptions of Theorem 9.76, one has for $k = 0, \ldots, N - 1$
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+\begin{array}{l} \| D _ {\Delta t} ^ {+} (U ^ {k} - u (t ^ {k})) \| _ {L _ {2} (\Omega)} + \| U ^ {k + 1} - u (t ^ {k + 1}) \| _ {L _ {2} (\Omega)} + \| U ^ {k} - u (t ^ {k}) \| _ {L _ {2} (\Omega)} \leq \\ \leq C \Big (\| D _ {\Delta t} ^ {+} (U ^ {0} - R _ {h} u _ {0}) \| _ {L _ {2} (\Omega)} + \| U ^ {0} - R _ {h} u _ {0} \| _ {H ^ {1} (\Omega)} \\ \quad + \| U ^ {1} - R _ {h} u _ {1} \| _ {H ^ {1} (\Omega)} + T (h ^ {2} + (\Delta t) ^ {2}) \| u \| _ {C ^ {4} ([ 0, T ], H ^ {2} (\Omega))} \Big), \end{array}
+$}\tag{9.99}
+\]
+
+if $u \in C^4([0, T], H^2(\Omega) \cap H_0^1(\Omega))$, where $u$ is the solution of the wave equation.
+
+Proof The claim follows from Theorem 9.76 using Theorem 9.53.
+
+We thus obtain a method of order $O(h^{2} + (\Delta t)^{2})$, if the initial values admit a corresponding approximation. We can also see the dependence of the results on the length T of the time interval.
+\par
+

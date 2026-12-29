@@ -1,0 +1,100 @@
+\section*{8.6 Linear and Integer Programming}\addcontentsline{toc}{section}{8.6 Linear and Integer Programming}
+% Source PDF p. 205
+
+A linear program (LP) is a problem of maximizing or minimizing a linear function of real variables that are subject to linear equality or inequality constraints. By means of simple substitutions, such as replacing an equation by two inequalities, any LP may be transformed into one of the following form.
+
+\[\adjustbox{max width=.87\linewidth}{$\displaystyle \text { maximize   } \mathbf {c x} \text {   subject   to   } \mathbf {A x} \leq \mathbf {b} \text {   and   } \mathbf {x} \geq \mathbf {0}$}\tag{8.4}\]
+
+where $\mathbf{A}=(a_{ij})$ is an $m\times n$ matrix, $\mathbf{c}=(c_{1},c_{2},\ldots,c_{n})$ a $1\times n$ row vector, and $\mathbf{b}=(b_{1},b_{2},\ldots,b_{m})$ an $m\times1$ column vector. The m inequalities $\sum_{j=1}^{n}a_{ij}x_{j}\leq b_{i},1\leq i\leq m$, and the n nonnegativity conditions $x_{j}\geq0,1\leq j\leq n$, are known as the constraints of the problem. The function cx to be maximized is called the objective function.
+
+A column vector $\mathbf{x} = (x_{1}, x_{2}, \ldots, x_{n})$ in $R^{n}$ is a feasible solution to (8.4) if it satisfies all $m + n$ constraints, and a feasible solution at which the objective function cx attains its maximum is an optimal solution. This maximum is the optimal value of the LP.
+
+Associated with every LP, there is another LP, called its dual. The dual of the LP (8.4) is the LP:
+
+\[\adjustbox{max width=.87\linewidth}{$\displaystyle \text { minimize   } \mathbf {y b} \text { subject   to } \mathbf {y A} \geq \mathbf {c} \text { and } \mathbf {y} \geq \mathbf {0}$}\tag{8.5}\]
+
+With reference to this dual LP, the original LP (8.4) is called the primal LP.
+
+Not every LP has a feasible solution. Moreover, even if it does have one, it need not have an optimal solution: the objective function might be unbounded over the set of feasible solutions, and thus not achieve a maximum (or minimum). Such an LP is said to be unbounded.
+
+The following proposition implies that if both the primal and the dual have feasible solutions, neither is unbounded.
+\par
+% Source PDF p. 205
+
+\textbf{Proposition 8.25} Weak Duality Theorem
+
+Let $\mathbf{x}$ be a feasible solution to (8.4) and $\mathbf{y}$ a feasible solution to its dual (8.5). Then
+
+\[\adjustbox{max width=.87\linewidth}{$\displaystyle \mathbf {c x} \leq \mathbf {y b}$}\tag{8.6}\]
+
+\textbf{Proof} Because $c \leq yA$ and $x \geq 0$, we have $cx \leq yAx$. Likewise $yAx \leq yb$. Inequality (8.6) follows. \(\square\)
+\par
+% Source PDF p. 205
+
+\textbf{Corollary 8.26} Let x be a feasible solution to (8.4) and y a feasible solution to its dual (8.5). Suppose that cx = yb. Then x is an optimal solution to (8.4) and y is an optimal solution to (8.5).
+
+The significance of this corollary is that if equality holds in (8.6), the primal solution x serves as a succinct certificate for the optimality of the dual solution y, and vice versa. A remarkable and fundamental theorem due to von Neumann (1928) guarantees that one can always certify optimality in this manner.
+\par
+% Source PDF p. 206
+
+\par\medskip\noindent\textbf{Theorem 8.27 DUALITY THEOREM}
+
+If an LP has an optimal solution, then its dual also has an optimal solution, and the optimal values of these two LPs are equal.
+
+A wide variety of graph-theoretical problems may be formulated as LPs, albeit with additional integrality constraints, requiring that the variables take on only integer values. In some cases, these additional constraints may be ignored without affecting the essential nature of the problem, because the LP under consideration can be shown to always have optimal solutions that are integral. In such cases, the duals generally have natural interpretations in terms of graphs, and interesting results may be obtained by applying the Duality Theorem. Such results are referred to as min-max theorems. As a simple example, let us consider the problem of finding a maximum stable set in a graph.
+
+It clearly suffices to consider graphs without isolated vertices. Let G be such a graph. With any stable set S of G, we may associate its $(0,1)$-valued incidence vector $\mathbf{x} := (x_v : v \in V)$, where $x_v := 1$ if $v \in S$, and $x_v := 0$ otherwise. Because no stable set can include more than one of the two ends of any edge, every such vector x satisfies the constraint $x_u + x_v \leq 1$, for each $uv \in E$. Thus, the problem MAX STABLE SET is equivalent to the following LP (where M is the incidence matrix of G).
+
+\[\adjustbox{max width=.87\linewidth}{$\displaystyle \mathrm{maximize} \mathbf {1 x} \mathrm{subjectto} \mathbf {M} ^ {t} \mathbf {x} \leq \mathbf {1} \mathrm{and} \mathbf {x} \geq \mathbf {0}$}\tag{8.7}\]
+
+together with the requirement that x be integral. The dual of (8.7) is the following LP, in which there is a variable $y_{e}$ for each edge e of G.
+
+\[\adjustbox{max width=.87\linewidth}{$\displaystyle \text { minimize } \mathbf {y 1} \text { subject   to } \mathbf {y M} ^ {t} \geq \mathbf {1} \text { and } \mathbf {y} \geq \mathbf {0}$}\tag{8.8}\]
+
+Consider an integer-valued feasible solution y to this dual LP. The support of y is a set of edges of G that together meet every vertex of G. Such a set of edges is called an edge covering of G. The number of edges in a minimum edge covering of a graph G without isolated vertices is denoted by $\beta'(G)$.
+
+Conversely, the incidence vector of any edge covering of G is a feasible solution to (8.8). Thus the optimal value of (8.8) is a lower bound on $\beta'(G)$. Likewise, the optimal value of (8.7) is an upper bound on $\alpha(G)$. By the Weak Duality Theorem, it follows that, for any graph G without isolated vertices, $\alpha(G) \leq \beta'(G)$. In general, these two quantities are not equal (consider, for example, $K_{3}$). They are, however, always equal for bipartite graphs (see inset).
+
+A linear program in which the variables are constrained to take on only integer values is called an integer linear program (ILP). Any ILP may be transformed to one of the following form.
+
+\[\adjustbox{max width=.87\linewidth}{$\displaystyle \text { maximize } \mathbf {c x} \text { subject   to } \mathbf {A x} \leq \mathbf {b}, \mathbf {x} \geq \mathbf {0}, \text { and } \mathbf {x} \in \mathbb {Z}$}\tag{8.9}\]
+
+As already mentioned, MAX STABLE SET can be formulated as an ILP. Because MAX STABLE SET is NP-hard, so is ILP. On the other hand, there do exist polynomial-time algorithms for solving linear programs, so LP is in P.
+
+% Source PDF p. 207
+
+\par\medskip\noindent\textbf{PROOF TECHNIQUE: TOTAL UNIMODULARITY}
+
+Recall that a matrix A is totally unimodular if the determinant of each of its square submatrices is equal to 0, +1, or -1. The following theorem provides a sufficient condition for an LP to have an integer-valued optimal solution.
+\par
+% Source PDF p. 207
+
+\textbf{Theorem 8.28} Suppose that A is a totally unimodular matrix and that b is an integer vector. If (8.4) has an optimal solution, then it has an integer optimal solution.
+
+\textbf{Proof} The set of points in $R^{n}$ at which any single constraint holds with equality is a hyperplane in $R^{n}$. Thus each constraint is satisfied by the points of a closed half-space of $R^{n}$, and the set of feasible solutions is the intersection of all these half-spaces, a convex polyhedron P.
+
+Because the objective function is linear, its level sets are hyperplanes. Thus, if the maximum value of $\mathbf{cx}$ over $P$ is $z^{*}$, the hyperplane $\mathbf{cx} = z^{*}$ is a supporting hyperplane of $P$. Hence $\mathbf{cx} = z^{*}$ contains an extreme point (a corner) of $P$. It follows that the objective function attains its maximum at one of the extreme points of $P$.
+
+Every extreme point of P is at the intersection of n or more hyperplanes determined by the constraints. It is thus a solution to a subsystem of Ax = b. Using the hypotheses of the theorem and applying Cramér's rule, we now conclude that each extreme point of P is an integer vector, and hence that (8.4) has an integer optimal solution. \(\square\)
+
+Because the incidence matrix of a bipartite graph is totally unimodular (Exercise 4.2.4), as a consequence of the above theorem, we have:
+\par
+% Source PDF p. 207
+
+\textbf{Theorem 8.29} Let $G$ be a bipartite graph with incidence matrix $\mathbf{M}$. Then the LPs
+
+\[\adjustbox{max width=.87\linewidth}{$\displaystyle m a x i m i z e \mathbf {1 x} s u b j e c t t o \mathbf {M} ^ {t} \mathbf {x} \leq \mathbf {1} a n d \mathbf {x} \geq \mathbf {0}$}\tag{8.10}\]
+
+\[\adjustbox{max width=.87\linewidth}{$\displaystyle \text { minimize } \mathbf {y 1} \text { subject   to } \mathbf {y M} ^ {t} \geq \mathbf {1} \text { and } \mathbf {y} \geq \mathbf {0}$}\tag{8.11}\]
+
+both have $(0,1)$-valued optimal solutions.
+
+This theorem, in conjunction with the Duality Theorem, now implies the following min–max equality, due independently to D. König and R. Rado (see Schrijver (2003)).
+\par
+% Source PDF p. 207
+
+\par\medskip\noindent\textbf{Theorem 8.30 THE KÖNIG-RADO THEOREM}
+
+In any bipartite graph without isolated vertices, the number of vertices in a maximum stable set is equal to the number of edges in a minimum edge covering.
+\par
+

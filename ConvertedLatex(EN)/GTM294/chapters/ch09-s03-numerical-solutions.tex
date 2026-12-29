@@ -1,0 +1,62 @@
+\section*{Numerical solutions}\addcontentsline{toc}{section}{Numerical solutions}
+% Source PDF p. 344
+
+We now wish to determine the numerical solutions. To this end, we first describe the linear system of equations $A_{h}u_{h}=f_{h}$. The exact form of the matrix $A_{h}\in R^{N_{h}^{2}\times N_{h}^{2}}$ will of course depend on the numbering of the mesh points. If one chooses what is known as the lexicographic order (cf. Figure 9.6)
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+z _ {k} = (x _ {i}, y _ {j}), \quad x _ {i} = i h, \quad y _ {j} = j h, \quad k := (j - 1) N + i,
+$}
+\]
+
+then the linear system corresponds to a block tridiagonal matrix
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+A _ {h} = \left[ \begin{array}{c c c c c} B _ {h} & C _ {h} & & & 0 \\ C _ {h} & B _ {h} & \ddots & & \\ & \ddots & \ddots & \ddots & \\ & & \ddots & B _ {h} & C _ {h} \\ 0 & & & C _ {h} & B _ {h} \end{array} \right] \in \mathbb {R} ^ {N _ {h} ^ {2} \times N _ {h} ^ {2}}
+$}
+\]
+
+with blocks
+
+% Source PDF p. 345
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+B _ {h} = \left[ \begin{array}{c c c c c} 4 & - 1 & & & 0 \\ - 1 & 4 & \ddots & & \\ & \ddots & \ddots & \ddots & \\ & & \ddots & 4 & - 1 \\ 0 & & & - 1 & 4 \end{array} \right] \in \mathbb {R} ^ {N _ {h} \times N _ {h}}, \quad C _ {h} = \operatorname{diag} (- 1) \in \mathbb {R} ^ {N _ {h} \times N _ {h}},
+$}
+\]
+
+right-hand side $f_{h} = (h^{2}f(z_{k}))_{k = 1,\dots ,N_{h}^{2}}$, $k = (j - 1)N_{h} + i$, $1\leq i,j\leq N_h$, and solution vector $u_{h} = (u(z_{k}))_{k = 1,\dots ,N_{h}^{2}}\in \mathbb{R}^{N_{h}^{2}}$.
+
+\par\noindent\begin{adjustbox}{max width=.94\linewidth,max height=.58\textheight,center}\includegraphics{images/d090747a57c71db9e57e51364401c1009ea0fa2fa373c1903491edf8d8852a46.jpg}\end{adjustbox}\par\nopagebreak
+
+{\small\noindent Fig. 9.6 Lexicographic ordering of the mesh points, $\Omega = (0, 1)^{2}$, N = 5.\par}
+
+In this case it is not possible to derive a simple recursion formula for the Cholesky decomposition. But since $A_{h}$ is sparse, symmetric and positive definite, it is possible, and indeed natural, to use an iterative numerical procedure to determine an approximate solution of the linear system. Starting with an initial value $u^{(0)}$, we can calculate a sequence of approximations $u_{h}^{(k)}$, $k = 1, 2, \ldots$ converging to the solution of the system $A_{h}u_{h} = f_{h}$ as $k \to \infty$. Since $A_{h} \in R^{N_{h} \times N_{h}}$ (here $N_{h} = N_{h}^{2}$ in the above notation) is sparse and an iteration step requires a matrix-vector multiplication in just about every known iterative method, for the step from $u_{h}^{(k)}$ to $u_{h}^{(k+1)}$ the cost is linear, that is, one requires $O(\mathcal{N}_{h})$ operations. The total cost will, of course, depend on the total number of iterations, which may be measured as follows: fix an initial value $u_{h}^{(0)}$ and a corresponding initial error $\|u_{h}^{(0)} - u_{h}\|$ with respect to a suitable norm $\|\cdot\|$. We would like to know how many steps are necessary to reduce this initial error by a given factor $\varepsilon \in (0, 1)$. This clearly describes the speed of convergence of the method; to obtain an estimate on this speed one may prove a bound of the form
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\| u _ {h} ^ {(k + 1)} - u _ {h} \| \leq \rho_ {h} ^ {k} \| u _ {h} ^ {(k)} - u _ {h} \|
+$}
+\]
+
+for some convergence factor $\rho_{h} \in (0,1)$. If this holds, then the iteration requires
+
+% Source PDF p. 346
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+k = \left\lceil \frac {\log \varepsilon}{\log \rho_ {h}} \right\rceil
+$}
+\]
+
+steps to reduce the error by the desired factor.
+
+Now it may happen that this error reduction degenerates for small step sizes $h \rightarrow 0+$, that is, $\rho_{h} \rightarrow 1$. This would mean that the method converges more and more slowly as h becomes smaller. Since at the same time the dimension of the matrix grows as h becomes smaller, such a method may become rather inconvenient. It is thus desirable to apply a method which is asymptotically optimal, that is, $\rho_{h} \leq \rho_{0} < 1$, $h \rightarrow 0+$. In other words: the error reduction of an asymptotically optimal method is independent of the step size h, that is, the size $N_{h}$ of the matrix.
+
+The question of the construction of such asymptotically optimal methods was open for a long time. These days there are at least two known kinds of methods, namely the conjugate gradient method with what is known as the BPX preconditioner (named after Bramble, Pasciak and Xu, 1990 [17]), and the multigrid method (see for example [16, Ch. V]). Wavelet methods are another option, cf., e.g., [58].
+
+As we have seen, the total cost depends decisively on the size of the matrix, that is, the number of mesh points. In the two dimensional case we have $N_{h} = N_{h}^{2}$. In dimension d one has $N_{h}^{d}$ mesh points, which means that even using optimal solution methods with linear cost, i.e., $O(N_{h}^{d})$ operations for a given error reduction, one eventually succumbs to the curse of dimensionality.
+\par
+

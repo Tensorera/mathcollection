@@ -1,0 +1,132 @@
+\section*{§1 Vertex Colouring}\addcontentsline{toc}{section}{§1 Vertex Colouring}
+% Source PDF p. 99
+
+In Chapter I. §2 we noted the trivial fact that a graph is bipartite iff it does not contain an odd cycle. Thus $\chi(G) \geq 2$ iff G contains an edge and $\chi(G) \geq 3$ iff G contains an odd cycle. For $k \geq 4$ we do not have a similar characterization of graphs with chromatic number at least k, though there are some complicated characterizations (cf. Exercises 32–35). Of course, if $G \supset K^{k}$ then $\chi(G) \geq k$ and if G does not contain $h + 1$ independent vertices then $\chi(G) \geq |G|/h$. However, it is not easy to see that there are triangle-free graphs of large chromatic number (cf. Exercise 11), though in Chapter VII we shall show that there exist graphs with arbitrarily large chromatic number and arbitrarily large girth. The difficulty we encounter in finding such graphs shows that it would be unreasonable to expect a simple characterization of graphs with large chromatic number. Thus we shall concentrate on finding efficient ways of colouring a graph.
+
+How should one try to colour the vertices of a graph with colours 1, 2, ..., using as few colours as possible? A simple way is as follows. Order the vertices, say $x_1, x_2, \ldots, x_n$ and then colour them one by one: colour $x_1$ 1, then colour $x_2$ 1 if $x_1x_2 \notin E(G)$ and 2 otherwise, and so on, colour each vertex the smallest colour it can have at that stage. This so-called greedy algorithm does produce a colouring, but this colouring may and usually does use many more colours than necessary. Figure V.I shows a bipartite (i.e., 2-colourable) graph for which the greedy algorithm wastes four colours. However, it is easily seen (Exercise 3') that for every graph the vertices can be ordered in such a way that the greedy algorithm uses as few colours as possible. Thus it is not surprising that it pays to investigate the number of colours needed by the greedy algorithm in various orders of the vertices.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=0.416\linewidth,height=.38\textheight,keepaspectratio]{images/40e398f9e38be89f55d6fc5beb96b60328caec954bc41728fa9af5e125d8e65d.jpg}
+\par\smallskip {\small\textbf{Figure V.1.} In the order $x_{1}, x_{2}, \ldots, x_{8}$ the greedy algorithm needs four colours.\par}
+\end{minipage}
+\end{center}
+
+% Source PDF p. 100
+
+Let us start with an immediate consequence of the algorithm.
+\par
+% Source PDF p. 100
+
+\noindent\textbf{Theorem 1.} \emph{Let $k = \max_H \delta(H)$, where the maximum is taken over all spanned subgraphs of $G$. Then $\chi(G) \leq k + 1$.}
+
+\noindent\textsc{proof.} Write $x_{n}$ for a vertex of degree at most k, and put $H_{n-1} = G - \{x_{n}\}$. By assumption $H_{n-1}$ has a vertex of degree at most k. Let $x_{n-1}$ be one of them and put $H_{n-2} = H_{n-1} - \{x_{n-1}\} = G - \{x_{n}, x_{n-1}\}$. Continuing in this way we enumerate all the vertices.
+
+Now the sequence $x_{1}, x_{2}, \ldots, x_{n}$ is such that each $x_{j}$ is joined to at most k vertices preceding it. Hence the algorithm will never need colour $k + 2$ to colour a vertex. \hfill\ensuremath{\square}
+
+It is, of course, very easy to improve the efficiency of the greedy algorithm. If we already know a subgraph $H_{0}$ which can be coloured with few colours, in particular, if we know a colouring of $H_{0}$ with $\chi(H_{0})$ colours, then we may start our sequence with the vertices of $H_{0}$, colour $H_{0}$ in an efficient way and apply only then the algorithm to colour the remaining vertices. This gives us the following extension of Theorem 1.
+\par
+% Source PDF p. 100
+
+\noindent\textbf{Theorem 2.} \emph{Let $H_0$ be a spanned subgraph of $G$ and suppose every subgraph $H$ satisfying $H_0 \subset H \subset G$, $V(H_0) \neq V(H)$, contains a vertex $x \in V(H) - V(H_0)$ with $d_H(x) \leq k$. Then}
+
+\[
+\chi (G) \leq \max \{k + 1, \chi (H) \}.
+\tag*{\ensuremath{\square}}
+\]
+
+In some cases the problem of colouring a graph can be reduced to the problem of colouring certain subgraphs of it. This happens if the graph is disconnected or has a cutvertex or, slightly more generally, contains a complete subgraph whose vertex set disconnects the graph. Then we may colour each part separately since, at worst by a change of notation, we can fit these colourings together to produce a colouring of the original graph, as shown in Figure V.2.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=0.820\linewidth,height=.38\textheight,keepaspectratio]{images/feebc71905b852ce0d987a8120bedba4a94846c0f8dfba0c69906ab08c02c1e8.jpg}
+\par\smallskip {\small\textbf{Figure V.2.} The vertex set of the thick triangle disconnects G;\par}
+\end{minipage}
+\end{center}
+
+\[
+\chi (G) = \max \{\chi (G _{1}), \chi (G _{2}), \chi (G _{3}) \}.
+\]
+
+% Source PDF p. 101
+
+As a rather crude consequence of Theorem 1 we see that $\chi(G) \leq \Delta + 1$, where $\Delta = \Delta(G)$ is the maximum degree of $G$, since $\max_{H \subset G} \delta(H) \leq \Delta(G)$. Furthermore, if $G$ is connected and not $\Delta$-regular then clearly $\max_{H \subset G} \delta(H) \leq \Delta - 1$ so $\chi(G) \leq \Delta$. The following result, due to Brooks, takes care of the regular case.
+\par
+% Source PDF p. 101
+
+\noindent\textbf{Theorem 3.} \emph{Let $G$ be a connected graph with maximal degree $\Delta$. Suppose $G$ is neither a complete graph nor an odd cycle. Then $\chi(G) \leq \Delta$.}
+
+\noindent\textsc{proof.} We know already that we may assume without loss of generality that G is 2-connected and $\Delta$-regular. Furthermore, we may assume that $\Delta \geq 3$, since a 2-regular 3-chromatic graph is an odd cycle.
+
+If G is 3-connected, let $x_{n}$ be any vertex of G and let $x_{1}, x_{2}$ be two non-adjacent vertices in $\Gamma(x_{n})$. If G is not 3-connected, let $x_{n}$ be a vertex for which $G - x_{n}$ is separable, so has at least two blocks. Since G is 2-connected, each endblock of $G - x_{n}$ has a vertex adjacent to $x_{n}$. Let $x_{1}$ and $x_{2}$ be such vertices belonging to different endblocks.
+
+In either case we have found vertices $x_1, x_2$ and $x_n$ such that $G - \{x_1, x_2\}$ is connected, $x_1x_2 \notin E(G)$ but $x_1x_n \in E(G)$ and $x_2x_n \in E(G)$. Let $x_{n-1} \in V - \{x_1, x_2, x_n\}$ be a neighbour of $x_n$, let $x_{n-2}$ be a neighbour of $x_n$ or $x_{n-1}$, etc. Then the order $x_1, x_2, x_3, \ldots, x_n$ is such that each vertex other than $x_n$ is adjacent to at least one vertex following it. Thus the greedy algorithm will use at most $\Delta$ colours, since $x_1$ and $x_2$ get the same colour and $x_n$ is adjacent to both. \hfill\ensuremath{\square}
+
+Another colouring algorithm can be obtained by reducing the problem to colouring two other graphs derived from G. This reduction also enables us to obtain some information about the number of colourings of a graph with a given set of colours.
+
+Let $a$ and $b$ be non-adjacent vertices of a graph $G$. Let $G'$ be obtained from $G$ by joining $a$ to $b$, and let $G''$ be obtained from $G$ by identifying $a$ and $b$. Thus in $G''$ there is a new vertex $ab$ instead of $a$ and $b$, which is joined to the vertices adjacent to at least one of $a$ and $b$ (Figure V.3). The colourings of $G$ in which $a$ and $b$ get distinct colours are in 1-1 correspondence with the colourings of $G'$. Indeed $c: V(G) \to \{1, 2, \ldots, k\}$ is a colouring of $G$ with $c(a) \neq c(b)$ iff $c$ is a colouring of $G'$. Similarly the colourings of $G$ in which a and b get the same colour are in a 1-1 correspondence with the colourings of $G''$. In particular, if for a natural number x and a graph H we write $p_{H}(x)$ for the number of colourings of a graph H with colours 1, 2, $\ldots$, x, then
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=0.783\linewidth,height=.38\textheight,keepaspectratio]{images/27c33bb8f61ce5cc62851c33bbabb29d7e44f7c1bed2867ef683c9d67cd06f8c.jpg}
+\par\smallskip {\small\textbf{Figure V.3.} The graphs $G'$ and $G''$.\par}
+\end{minipage}
+\end{center}
+
+% Source PDF p. 102
+
+\[
+p _{G} (x) = p _{G ^{\prime}} (x) + p _{G ^{\prime \prime}} (x).\tag{1}
+\]
+
+By definition $\chi(G)$ is the least natural number k for which $p_{G}(k) \geq 1$. Thus both the remarks above and relation (1) imply that
+
+\[
+\chi (G) = \min \{\chi (G ^{\prime}), \chi (G ^{\prime \prime}) \}.\tag{2}
+\]
+
+The basic properties of $p_{H}(x)$ are given in our next result.
+\par
+% Source PDF p. 102
+
+\noindent\textbf{Theorem 4.} \emph{Let $H$ be a graph with $n \geq 1$ vertices, $m$ edges and $k$ components. Then}
+
+\[
+p _{H} (x) = \sum_{i = 0} ^{n - k} (- 1) ^{i} a _{i} x ^{n - i},
+\]
+
+where $a_0 = 1$, $a_1 = m$ and $a_i > 0$ for every $i, 0 \leq i \leq n - k$.
+
+\noindent\textsc{proof.} We apply induction on $n + m$. For $n + m = 1$ the assertions are trivial so we pass to the induction step. If m = 0, we are again home since in this case k = n and as every map $f: V(H) \to \{1, 2, \ldots, x\}$ is a colouring of H, we have $p_{H}(x) = x^{n}$. If m > 0 we pick two adjacent vertices of H, say a and b. Putting G = H - ab we find that $G' = H$. Since $e(G) = m - 1$ and $|G''| + e(G'') \leq n - 1 + m$, by the induction hypothesis the assertions of the theorem hold for $p_{G}(x)$ and $p_{G''}(x)$. Note now that $G''$ has k components and G has at least k components. Therefore
+
+\[
+p _{G} (x) = x ^{n} - (m - 1) x ^{n - 1} + \sum_{i = 2} ^{n - k} (- 1) ^{i} b _{i} x ^{n - i}
+\]
+
+where $b_{i} \geq 0$ for each $i$, and
+
+\[
+p _{G ^{\prime \prime}} (x) = x ^{n - 1} - \sum_{i = 2} ^{n - k} (- 1) ^{i} c _{i} x ^{n - i},
+\]
+
+where $c_{i} > 0$ for each $i$. Hence, by (1),
+
+\[
+\begin{array}{l} p _{H} (x) = p _{G ^{\prime}} (x) = p _{G} (x) - p _{G ^{\prime \prime}} (x) = x ^{n} - m x ^{n - 1} + \sum_{i = 2} ^{n - k} (- 1) ^{i} (b _{i} + c _{i}) x ^{n - i} \\
+  = x ^{m} - m x ^{n - 1} + \sum_{i = 2} ^{n - k} (- 1) ^{i} a _{i} x ^{n - i}, \end{array}
+\]
+
+where $a_{i} > 0$ for each $i$. \hfill\ensuremath{\square}
+
+Because of Theorem 4 we are justified in calling $p_{H}(x)$ the chromatic polynomial of H. The chromatic polynomial is closely connected to various enumeration problems, some of which will be discussed in Ch. VIII. In particular, the modulus of each coefficient of $p_{H}(x)$ is the number of certain subgraphs of H (cf. Exercise $12^{+}$).
+
+% Source PDF p. 103
+
+Let us describe now the algorithm based on the reduction $G \to \{G', G''\}$. Given a graph $G$, construct a sequence of graphs $G_0, G_1, \ldots$ as follows. Put $G_0 = G$. Having constructed $G_i$, if $G_i$ is complete, terminate the sequence, otherwise let $G_{i+1}$ be $G_i'$ or $G_i''$. The sequence has to end in a complete graph $G_t$, say of order $|G_t| = k$. A $k$-colouring of $G_t$ can easily be lifted to a $k$-colouring of the original graph $G$, so $\chi(G) \leq k$. In fact, equality (2) shows that $\chi(G)$ is the minimum order of a complete graph in which a sequence $G_0, G_1, \ldots$ can terminate.
+
+There are other problems that can be tackled by the reduction $G \rightarrow \{G', G''\}$; a beautiful example is Exercise $16^{+}$.
+\par
+

@@ -1,0 +1,54 @@
+\section*{8.4 Approximation Algorithms}\addcontentsline{toc}{section}{8.4 Approximation Algorithms}
+% Source PDF p. 199
+
+For NP-hard optimization problems of practical interest, such as the Travelling Salesman Problem, the best that one can reasonably expect of a polynomial-time algorithm is that it should always return a feasible solution which is not too far from optimality.
+
+Given a real number $t \geq 1$, a t-approximation algorithm for a minimization problem is an algorithm that accepts any instance of the problem as input and returns a feasible solution whose value is no more than t times the optimal value; the smaller the value of t, the better the approximation. Naturally, the running time of the algorithm is an equally important factor. We give two examples.
+\par
+% Source PDF p. 199
+
+Problem 8.19 MAXIMUM CUT (MAX CUT)
+
+Given: a weighted graph $(G, w)$,
+
+FIND: a maximum-weight spanning bipartite subgraph F of G.
+
+This problem admits a polynomial-time 2-approximation algorithm, based on the ideas for the unweighted case presented in Chapter 2 (Exercise 2.2.2). We leave the details as an exercise (8.4.1).
+
+A somewhat less simple approximation algorithm was obtained by Rosenkrantz et al. (1974), who considered the special case of the Travelling Salesman Problem in which the weights satisfy the triangle inequality:
+
+\[\adjustbox{max width=.87\linewidth}{$\displaystyle w (x y) + w (y z) \geq w (x z), \text {   for   any   three   vertices   } x, y, z.$}\tag{8.3}\]
+\par
+% Source PDF p. 199
+
+Problem 8.20 METRIC TRAVELLING SALESMAN PROBLEM (METRIC TSP)
+
+Given: a weighted complete graph $G$ whose weights satisfy inequality (8.3),
+
+FIND: a minimum-weight Hamilton cycle C of G.
+\par
+% Source PDF p. 199
+
+\textbf{Theorem 8.21} METRIC TSP admits a polynomial-time 2-approximation algorithm.
+
+\textbf{Proof} Applying the Jarnik–Prim Algorithm (6.9), we first find a minimum-weight spanning tree T of G. Suppose that C is a minimum-weight Hamilton cycle of G. By deleting any edge of C, we obtain a Hamilton path P of G. Because P is a spanning tree of G and T is a spanning tree of minimum weight,
+
+% Source PDF p. 200
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle w (T) \leq w (P) \leq w (C)$}\]
+
+We now duplicate each edge of T, thereby obtaining a connected even graph H with $V(H) = V(G)$ and $w(H) = 2w(T)$. Note that this graph H is not even a subgraph of G, let alone a Hamilton cycle. The idea is to transform H into a Hamilton cycle of G, and to do so without increasing its weight. More precisely, we construct a sequence $H_{0}, H_{1}, \ldots, H_{n-2}$ of connected even graphs, each with vertex set $V(G)$, such that $H_{0} = H$, $H_{n-2}$ is a Hamilton cycle of G, and $w(H_{i+1}) \leq w(H_{i})$, $0 \leq i \leq n-3$. We do so by reducing the number of edges, one at a time, as follows.
+
+Let $C_i$ be an Euler tour of $H_i$, where $i < n-2$. The graph $H_i$ has $2(n-2)-i > n$ edges, and thus has a vertex $v$ of degree at least four. Let $xe_1ve_2y$ be a segment of the tour $C_i$; it will follow by induction that $x \neq y$. We replace the edges $e_1$ and $e_2$ of $C_i$ by a new edge $e$ of weight $w(xy)$ linking $x$ and $y$, thereby bypassing $v$ and modifying $C_i$ to an Euler tour $C_{i+1}$ of $H_{i+1} := (H_i \setminus \{e_1, e_2\}) + e$. By the triangle inequality (8.3),
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle w (H _ {i + 1}) = w (H _ {i}) - w (e _ {1}) - w (e _ {2}) + w (e) \leq w (H _ {i})$}\]
+
+The final graph $H_{n-2}$, being a connected even graph on n vertices and n edges, is a Hamilton cycle of G. Furthermore,
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle w (H _ {n - 2}) \leq w (H _ {0}) = 2 w (T) \leq 2 w (C)$}\]
+
+The relevance of minimum-weight spanning trees to the Travelling Salesman Problem was first observed by Kruskal (1956). A $\frac{3}{2}$-approximation algorithm for METRIC TSP was found by Christofides (1976). This algorithm makes use of a polynomial-time algorithm for weighted matchings (discussed in Chapter 16; see Exercise 16.4.24). For other approaches to the Travelling Salesman Problem, see Jünger et al. (1995).
+
+The situation with respect to the general Travelling Salesman Problem, in which the weights are not subject to the triangle inequality, is dramatically different: for any integer $t \geq 2$, there cannot exist a polynomial-time t-approximation algorithm for solving TSP unless $P = NP$ (Exercise 8.4.4). The book by Vazirani (2001) treats the topic of approximation algorithms in general. For the state of the art regarding computational aspects of TSP, we refer the reader to Applegate et al. (2007).
+\par
+

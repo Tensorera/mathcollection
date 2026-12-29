@@ -1,0 +1,128 @@
+\section*{12.4 Short rational generating functions}\addcontentsline{toc}{section}{12.4 Short rational generating functions}
+% Source PDF p. 251
+
+In this section we discuss the computation of Ehrhart polynomials and related computations in combinatorial commutative algebra from the perspective of complexity of algorithms. Here, we assume that the reader is familiar with the language of complexity theory.
+
+A lattice polytope P in $R^{d}$ is presented either by a list of vertices $\mathbf{v} = (v_{1}, \ldots, v_{d})$ or by a list of defining inequalities $\nu_{i} \cdot P \geq w_{i}$ for some vector $w \in Z^{n}$. If we assume that the dimension d is fixed, then the two presentations can be transformed into each other in polynomial time. The space complexity of presenting the polytope P is measured by the bit size of the integers $v_{i}$, $\nu_{ij}$, and $w_{i}$. Recall that the bit size of an integer M is $O(\log(|M|))$. The goal of this section is the following complexity result.
+\par
+% Source PDF p. 251
+
+\noindent\textbf{Theorem 12.18} (Barvinok's Theorem) Suppose that the dimension $d$ is fixed and $\mathcal{P}$ is a lattice polytope in $\mathbb{R}^d$. Then the lattice point enumerator
+
+\[\adjustbox{max width=.99\linewidth}{$\displaystyle \Phi_ {\mathcal {P}} (\mathbf {t}) = \sum_ {\mathbf {v} \in \mathcal {P}} \mathbf {t ^ {v}} \cdot \frac {K _ {\mathbf {v}} (\mathbf {t})}{D _ {\mathbf {v}} (\mathbf {t})}$}\]
+
+can be computed in polynomial time, in the binary complexity model.
+
+% Source PDF p. 252
+
+From the rational function on the right-hand side of Theorem 12.18, one can read off the number of lattice points in P. This amounts to substituting $\mathbf{t} = (1, \ldots, 1)$ while being careful to avoid the poles. The basic idea is to substitute a numerical vector close to $(1, \ldots, 1)$ and then to round the result to the nearest integer. This can be done by a deterministic algorithm that runs in polynomial time. We recover the Ehrhart polynomial $E_{\mathcal{P}}(m)$ by Lagrange interpolation from its values at $m = 0, 1, 2, \ldots, d$. Each value of the Ehrhart polynomial is computed by the method described earlier.
+\par
+% Source PDF p. 252
+
+\noindent\textbf{Corollary 12.19} The Ehrhart polynomial of a lattice polytope can be computed in polynomial time if the dimension of the polytope is fixed.
+
+Before presenting the proof of Theorem 12.18, we give a simple example.
+\par
+% Source PDF p. 252
+
+\noindent\textbf{Example 12.20} Let P be the triangle in $R^{2}$ with vertices $(0,0)$, $(a,0)$, and $(a,a^{2})$, where a is a large positive integer. The Ehrhart polynomial is
+
+\[\adjustbox{max width=.99\linewidth}{$\displaystyle {E _ {\mathcal {P}} (m)} = {1 + \Big (a + \frac {a ^ {2}}{2} \Big) m + \frac {a ^ {3}}{2} m ^ {2}.}$}\]
+
+The binary encoding of both the input P and output $E_{\mathcal{P}}$ requires $O(\log(a))$ bits. Let us now examine the complexity of the lattice point enumerator
+
+\[\adjustbox{max width=.99\linewidth}{$\displaystyle \Phi_ {\mathcal {P}} (t _ {1}, t _ {2}) = \sum_ {i = 0} ^ {a} \sum_ {j = 0} ^ {i a} t _ {1} ^ {i} t _ {2} ^ {j}.$}\]
+
+The number of terms is exponential in $O(\log (a))$, so we are not allowed to write down this expanded form. Brion's Formula for this rational function is
+
+\[\adjustbox{max width=.99\linewidth}{$\displaystyle \Phi_ {\mathcal {P}} (t _ {1}, t _ {2}) = \frac {K _ {(0 , 0)} (t _ {1} , t _ {2})}{D _ {(0 , 0)} (t _ {1} , t _ {2})} + t _ {1} ^ {a} \cdot \frac {K _ {(a , 0)} (t _ {1} , t _ {2})}{D _ {(a , 0)} (t _ {1} , t _ {2})} + t _ {1} ^ {a} t _ {2} ^ {a ^ {2}} \cdot \frac {K _ {(a , a ^ {2})} (t _ {1} , t _ {2})}{D _ {(a , a ^ {2})} (t _ {1} , t _ {2})}.$}\]
+
+The last two terms are easily computed in polynomial time:
+
+\[\adjustbox{max width=.99\linewidth}{$\displaystyle \begin{array}{r l} K _ {(a, 0)} = 1 & \text {and} D _ {(a, 0)} = (1 - t _ {1} ^ {- 1}) (1 - t _ {2}), \\ K _ {(a, a ^ {2})} = 1 & \text {and} D _ {(a, a ^ {2})} = (1 - t _ {1} ^ {- 1} t _ {2} ^ {- a}) (1 - t _ {2} ^ {- 1}). \end{array}$}\]
+
+However, for the first term, we have
+
+\[\adjustbox{max width=.99\linewidth}{$\displaystyle K _ {(0, 0)} = 1 + t _ {1} t _ {2} + t _ {1} t _ {2} ^ {2} + \dots + t _ {1} t _ {2} ^ {a - 1} \quad \text { and } \quad D _ {(0, 0)} = (1 - t _ {1}) (1 - t _ {1} t _ {2} ^ {a}).$}\]
+
+The number of terms in $K_{(0,0)}$ is exponential in $O(\log (a))$, so we are not allowed to write down this $K$-polynomial in its expanded form. However,
+
+\[\adjustbox{max width=.99\linewidth}{$\displaystyle K _ {(0, 0)} (t _ {1}, t _ {2}) = 1 + \frac {t _ {1} t _ {2} - t _ {1} t _ {2} ^ {a}}{1 - t _ {2}}.$}\]
+
+Assembling the pieces, we arrive at a representation of the rational function $\Phi_{\mathcal{P}}(t_{1}, t_{2})$ that requires only $O(\log(a))$ bits.
+
+% Source PDF p. 253
+
+Proof of Theorem 12.18. We can triangulate P in polynomial time since the dimension d is fixed. The lattice point enumerator $\Phi_{\mathcal{P}}(\mathbf{t})$ is an integer sum of the lattice point enumerators of the simplices in the triangulation of P, where the coefficients come from the Möbius function of the face poset of the triangulation. Hence we may assume that P is a d-simplex. Brion's Formula expresses $\Phi_{\mathcal{P}}(\mathbf{t})$ in terms of the Hilbert series $\frac{K_{\mathbf{v}}(\mathbf{t})}{D_{\mathbf{v}}(\mathbf{t})}$ of the $d+1$ simplicial semigroups $Q_{v}$, so the claim is reduced to the following lemma. $□$
+\par
+% Source PDF p. 253
+
+\noindent\textbf{Lemma 12.21} Given linearly independent vectors $\mathbf{a}_1, \ldots, \mathbf{a}_d$ in $\mathbb{Z}^d$ with $d$ fixed, we can compute the Hilbert series of the saturated affine semigroup
+
+\[\adjustbox{max width=.99\linewidth}{$\displaystyle Q = \mathbb {R} _ {\geq 0} (\mathbf {a} _ {1}, \dots , \mathbf {a} _ {d}) \cap \mathbb {Z} ^ {d}$}\]
+
+in polynomial time. The output is a “short rational function” in $t_{1},\ldots,t_{d}$.
+
+\textit{Proof.} Let $\alpha$ denote the absolute value of the determinant of the matrix $(\mathbf{a}_{1},\ldots,\mathbf{a}_{d})$. The Hilbert series denominator is $\prod_{i=1}^{d}(1-\mathbf{t}^{a_{i}})$. The numerator is a sum of $\alpha$ Laurent monomials, as explained in the proof of Theorem 12.2. If $\alpha=1$, then the numerator is just 1 and we are done. For general $\alpha$, however, we are not allowed to write down the numerator in its expanded form because $\alpha$ is exponential in the bit complexity of the input data $(\mathbf{a}_{1},\ldots,\mathbf{a}_{d})$. For $\alpha\geq2$, consider the parallelotope
+
+\[\adjustbox{max width=.99\linewidth}{$\displaystyle \left\{\lambda_ {1} \mathbf {a} _ {1} + \dots + \lambda_ {d} \mathbf {a} _ {d} \mid - 1 \leq \lambda_ {i} \leq + 1 \text {   for   } i = 1, 2, \dots , d \right\}.$}\]
+
+This is a centrally symmetric convex body of volume $\alpha\cdot2^{d}>2^{d}$. By Minkowski's Theorem [Gru93, Theorem 4], it has a nonzero lattice point $u=\mu_{1}a_{1}+\cdots+\mu_{d}a_{d}$ in its interior. There exists a positive constant $\epsilon_{d}$ such that $|\mu_{i}|\leq1-\epsilon_{d}$ for all i. Moreover, the lattice point u can be found in polynomial time using lattice reduction (the Lenstra–Lenstra–Lovasz (LLL) algorithm [Gru93, Section 6.2]). Now write the Hilbert series of Q as the alternating sum of the Hilbert series of the semigroups
+
+\[\adjustbox{max width=.99\linewidth}{$\displaystyle {Q _ {i}} = {\mathbb {R} _ {\geq 0} (\mathbf {a} _ {1}, \dots , \mathbf {a} _ {i - 1}, \mathbf {u}, \mathbf {a} _ {i + 1}, \dots , \mathbf {a} _ {d}) \cap \mathbb {Z} ^ {d}}$}\]
+
+and their faces. Since d is fixed, this can be done in polynomial time. Now the determinant $\mu_{i}\alpha$ of the semigroup $Q_{i}$ is smaller than $\alpha$ by a factor of at least $1 - \epsilon_{d}$, so we only need to iterate this alternating decomposition at most $O(\log(\alpha))$ times until we get to the base case $\alpha = 1$. This completes the proof of Lemma 12.21 and hence of Theorem 12.18. $\square$
+
+Since every saturated affine semigroup can be decomposed into simplicial semigroups, Lemma 12.21 immediately implies the following result.
+\par
+% Source PDF p. 253
+
+\noindent\textbf{Corollary 12.22} For d fixed, the Hilbert series $H(Q; \mathbf{t})$ of any saturated affine semigroup $Q \subset Z^{d}$ can be computed in polynomial time.
+
+% Source PDF p. 254
+
+The representation of the Hilbert series $H(Q; \mathbf{t})$ produced by Barvinok's algorithm is called a short rational function. This means that its size in the binary encoding is polynomial in the size of the description of the semigroup Q. Short rational functions turn out to be abundant in combinatorial commutative algebra. For example, the Hilbert basis $H_{Q}$ of a saturated affine semigroup $Q \subset Z^{d}$ can be represented as a Laurent polynomial:
+
+$\mathcal{H}_Q(\mathbf{t}) =$ the sum of all monomials $\mathbf{t}^{\mathbf{a}}$ for $\mathbf{a}\in \mathcal{H}_Q$
+
+Recent work of Barvinok and Woods implies the following two theorems. Although we will not prove either one, we wish to mention them so as to indicate possible future developments in combinatorial commutative algebra.
+\par
+% Source PDF p. 254
+
+\noindent\textbf{Theorem 12.23} For d fixed, the Hilbert basis $H_{Q}$ of any saturated affine semigroup $Q \subset Z^{d}$ can be computed in polynomial time.
+
+The point is that while the size of $H_{Q}$ can grow exponentially in the bit complexity of the description of Q, we write the Laurent polynomial $H_{Q}$ as a short rational function requiring only polynomially many bits. A simple example comes from the cone generated by $(0,1)$ and $(a,1)$ in the plane. Here,
+
+\[\adjustbox{max width=.99\linewidth}{$\displaystyle \mathcal {H} _ {Q} (t _ {1}, t _ {2}) = t _ {2} + t _ {1} t _ {2} + t _ {1} ^ {2} t _ {2} + t _ {1} ^ {3} t _ {2} + \dots + t _ {1} ^ {a} t _ {2} = \frac {t _ {2} - t _ {1} ^ {a + 1} t _ {2}}{1 - t _ {1}}.$}\]
+
+This short rational function encodes the $a+1$ elements in the Hilbert basis. A similar encoding is available for Gröbner bases of toric ideals. Let $\mathbf{A} = (\mathbf{a}_{1}, \mathbf{a}_{2}, \ldots, \mathbf{a}_{n})$ be an integer $d \times n$ matrix, L its kernel, and $I_{L}$ its toric ideal in $S = \mathbb{k}[x_{1}, \ldots, x_{n}]$. Represent any finite set of binomials $x^{u} - x^{v}$ in $I_{L}$ by the sum of the corresponding monomials $x^{u}y^{v}$ in 2n unknowns.
+\par
+% Source PDF p. 254
+
+\noindent\textbf{Theorem 12.24} Fix d and n. Let A be an integer $d \times n$ matrix and L its kernel. Then the following can be computed in polynomial time:
+
+1. The $\mathbb{Z}^d$-graded Hilbert series of $S / I_L$
+
+2. A minimal generating set of the toric ideal $I_L$
+
+3. Any reduced Gröbner basis of $I_{L}$
+
+4. A finite universal Gröbner basis of $I_{L}$
+
+We believe that such short representations of ideals and their Hilbert series, originally introduced for the purpose of computing Ehrhart polynomials, will play an increasingly important role in combinatorial commutative algebra. Here is how such a future toric Gröbner computation will look.
+\par
+% Source PDF p. 254
+
+\noindent\textbf{Example 12.25} Fix n = 4, set d = 2, and let $a \geq 3$ be a large integer. The input is the matrix $A = \begin{bmatrix} a & a - 1 & 1 & 0 \\ 0 & 1 & a - 1 & a \end{bmatrix}$. The task is to compute the reduced lexicographic Gröbner basis of $I_{L}$ for the kernel L of A. Thus $I_{L}$ is the kernel of the map $k[x_{1}, x_{2}, x_{3}, x_{4}] \to k[s, t]$ sending
+
+% Source PDF p. 255
+
+\[\adjustbox{max width=.99\linewidth}{$\displaystyle x _ {1} \mapsto s ^ {a}, \qquad x _ {2} \mapsto s ^ {a - 1} t, \qquad x _ {3} \mapsto s t ^ {a - 1}, \qquad \mathrm{and} \qquad x _ {4} \mapsto t ^ {a}.$}\]
+
+The output would consist of the rational function
+
+\[\adjustbox{max width=.99\linewidth}{$\displaystyle G (\mathbf {x}, \mathbf {y}) = x _ {1} x _ {4} y _ {2} y _ {3} + x _ {2} x _ {4} ^ {a - 2} y _ {3} ^ {a - 1} + \frac {x _ {1} x _ {3} y _ {2} ^ {2} ((x _ {1} y _ {2}) ^ {a - 2} - (x _ {3} y _ {4}) ^ {a - 2})}{x _ {1} y _ {2} - x _ {3} y _ {4}}.$}\]
+
+This rational function is a polynomial. Each of the $a+1$ terms in its expansion represents a Gröbner basis element. The cardinality of the Gröbner basis grows exponentially in $\log(a)$, the size of the input data, but the running time for computing $G(\mathbf{x},\mathbf{y})$ is bounded by a polynomial in $\log(m)$.
+\par
+

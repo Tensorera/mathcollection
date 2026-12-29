@@ -1,0 +1,186 @@
+\section*{7.5 Hessenberg Matrices}\addcontentsline{toc}{section}{7.5 Hessenberg Matrices}
+% Source PDF p. 156
+
+\noindent\textbf{Definition 7.21} An $n \times n$ matrix $B = (b_{jk})$ is called a Hessenberg matrix if $b_{jk} = 0$ for $1 \leq k \leq j - 2$, $j = 3, \ldots, n$; i.e., in the lower triangular part of a Hessenberg matrix only the elements of the first subdiagonal can be different from zero.
+
+We proceed by showing that each matrix A can be transformed into Hessenberg form by unitary transformations using Householder matrices. We start with generating zeros in the first column by multiplying A from the left by a Householder matrix $H_{1}$. We write
+\[
+A = \left( \begin{array}{c c} a_{11} & * \\ \tilde {a}_{1} & \tilde {A} \end{array} \right),
+\]
+where $\tilde{A}$ is an $(n - 1)\times (n - 1)$ matrix and $\tilde{a}_1$ an $(n - 1)$ vector. Then considering a Householder matrix $H_{1}$ of the form
+\[
+H_{1} = \left( \begin{array}{c c} 1 & 0 \\ 0 & \tilde {H}_{1} \end{array} \right),
+\]
+% Source PDF p. 157
+
+where $\tilde{H}_1 = I - 2\tilde{v}_1\tilde{v}_1^*$ is an $(n - 1)\times (n - 1)$ Householder matrix, we have
+\[
+A H_{1}^{*} = \left( \begin{array}{c c} a_{11} & * \\ \tilde {a}_{1} & \tilde {A} \tilde {H}_{1}^{*} \end{array} \right)
+\]
+and
+\[
+H_{1} A H_{1}^{*} = \left( \begin{array}{c c} a_{11} & * \\ \tilde {H}_{1} \tilde {a}_{1} & \tilde {H}_{1} \tilde {A} \tilde {H}_{1}^{*} \end{array} \right).
+\]
+As shown in the proof of Theorem 2.13, choosing
+\[
+\tilde {v}_{1} = \frac{u_{1}}{\sqrt{u_{1}^{*} u_{1}}} ,
+\]
+where
+\[
+u_{1} = \tilde {a}_{1} \mp \sigma (1, 0, \dots , 0)^{T}
+\]
+and
+\[
+\sigma = \left\{ \begin{array}{l l} \frac{a_{21}}{| a_{21} |} \sqrt{\tilde {a}_{1}^{*} \tilde {a}_{1}}, & a_{21} \neq 0, \\ \sqrt{\tilde {a}_{1}^{*} \tilde {a}_{1}}, & a_{21} = 0, \end{array} \right.
+\]
+eliminates all elements of $\tilde{a}_{1}$ with the exception of the first component. Hence the first column of the transformed matrix is of the required form.
+
+Now assume that $A_{k}$ is an $n \times n$ matrix of the form
+\[
+A_{k} = \left( \begin{array}{c c} B_{k} & * \\ 0 \tilde {a}_{k} & \tilde {A}_{n - k} \end{array} \right),
+\]
+where $B_{k}$ is a $k \times k$ Hessenberg matrix, $\tilde{A}_{n-k}$ an $(n-k) \times (n-k)$ matrix, $\tilde{a}_{k}$ an $(n-k)$ vector, and 0 the $(n-k) \times (k-1)$ zero matrix. Then for a Householder transformation of the form
+\[
+H_{k} = \left( \begin{array}{c c} I_{k} & 0 \\ 0 & \tilde {H}_{n - k} \end{array} \right),
+\]
+where $I_{k}$ denotes the $k \times k$ identity matrix and $\tilde{H}_{n - k}$ is an $(n - k) \times (n - k)$. Householder matrix, it follows that
+\[
+A_{k} H_{k}^{*} = \left( \begin{array}{c c} B_{k} & * \\ 0 \tilde {a}_{k} & \tilde {A}_{n - k} \tilde {H}_{n - k}^{*} \end{array} \right)
+\]
+and
+\[
+H_{k} A_{k} H_{k}^{*} = \left( \begin{array}{c c} B_{k} & * \\ 0 \tilde {H}_{n - k} \tilde {a}_{k} & \tilde {H}_{n - k} \tilde {A}_{n - k} \tilde {H}_{n - k}^{*} \end{array} \right).
+\]
+Now, proceeding as above, we can choose $\tilde{H}_{n-k}$ such that all elements of $\tilde{H}_{n-k}\tilde{a}_{k}$ vanish with the exception of the first component. This procedure reduces a further column into Hessenberg form. We can summarize our analysis in the following theorem.
+\par
+% Source PDF p. 158
+
+\noindent\textbf{Theorem 7.22} To each $n \times n$ matrix A there exist n - 2 Householder matrices $H_{1}, \ldots, H_{n-2}$ such for $Q = H_{n-2} \cdots H_{1}$ the matrix
+\[
+B = Q^{*} A Q
+\]
+is a Hessenberg matrix.
+
+For a Hessenberg matrix the value of the characteristic polynomial and its derivative at a point $\lambda \in C$ can be computed easily without computing the coefficients of the polynomial. These two quantities are required for employing Newton's method for approximating the eigenvalues as the zeros of the characteristic polynomial. We first consider the case of a symmetric Hessenberg matrix.
+\par
+% Source PDF p. 158
+
+\noindent\textbf{Example 7.23} Let
+\[
+A = \left( \begin{array}{c c c c c c} a_{1} & c_{2} & & & & \\ c_{2} & a_{2} & c_{3} & & & \\ & c_{3} & a_{3} & c_{4} & & \\ & & \cdot & \cdot & \cdot & \\ & & & c_{n - 1} & a_{n - 1} & c_{n} \\ & & & & c_{n} & a_{n} \end{array} \right)
+\]
+be a symmetric tridiagonal matrix. Denote by $A_{k}$ the $k \times k$ submatrix consisting of the first k rows and columns of A, and let $p_{k}$ denote the characteristic polynomial of $A_{k}$. Then we have the recurrence relations
+\[
+p_{k} (\lambda) = (a_{k} - \lambda) p_{k - 1} (\lambda) - c_{k}^{2} p_{k - 2} (\lambda), \quad k = 2, \dots , n,\tag{7.25}
+\]
+and
+\[
+p_{k}^{\prime} (\lambda) = (a_{k} - \lambda) p_{k - 1}^{\prime} (\lambda) - c_{k}^{2} p_{k - 2}^{\prime} (\lambda) - p_{k - 1} (\lambda), \quad k = 2, \ldots , n,\tag{7.26}
+\]
+starting with $p_0(\lambda) = 1$ and $p_1(\lambda) = a_1 - \lambda$.
+
+\noindent\emph{Proof.} The recursion (7.25) follows by expanding $\det(A_{k}-\lambda I)$ with respect to the last column, and (7.26) is obtained by differentiating (7.25). $\square$
+\par
+% Source PDF p. 158
+
+\noindent\textbf{Example 7.24} The $n \times n$ tridiagonal matrix
+\[
+A = \left( \begin{array}{c c c c c c} 2 & - 1 & & & & \\ - 1 & 2 & - 1 & & & \\ & - 1 & 2 & - 1 & & \\ . & . & . & . & . & . \\ & & & - 1 & 2 & - 1 \\ & & & & - 1 & 2 \end{array} \right)
+\]
+has the eigenvalues
+\[
+\lambda_{j} = 4 \sin^{2} {\frac{j \pi}{2 (n + 1)}}, \quad j = 1, \dots , n
+\]
+% Source PDF p. 159
+
+(see Example 4.17). Table 7.1 gives the results of the Newton iteration using (7.25) and (7.26) for computing the smallest eigenvalue $\lambda_{\mathrm{min}} = \lambda_1$ and the largest eigenvalue $\lambda_{\mathrm{max}} = \lambda_n$ for $n = 10$. The starting values are obtained from the Gerschgorin estimates $|\lambda - 2| \leq 2$ following from Theorem 7.7.
+
+\begin{center}\begin{adjustbox}{max width=\linewidth}\begin{tabular}{cc}\toprule
+$\lambda_{\text{max}}$ & $\lambda_{\text{min}}$ \\
+4.00000000 & 0.00000000 \\
+
+3.95000000 & 0.05000000 \\
+
+3.92542110 & 0.07457890 \\
+
+3.91933549 & 0.08066451 \\
+
+3.91898705 & 0.08101295 \\
+
+3.91898595 & 0.08101405 \\
+
+3.91898595 & 0.08101405 \\\bottomrule\end{tabular}\end{adjustbox}\end{center}
+
+\noindent\textbf{TABLE 7.1.} Hessenberg method for Example 7.24
+
+We conclude this section by describing the computation of the quotient of the value of the characteristic polynomial $p(\lambda) = \det(B - \lambda I)$ and its derivative for a general Hessenberg matrix $B = (b_{jk})$. We assume that $b_{j,j-1} \neq 0$ for $j = 2, \ldots, n$; i.e., B is irreducible (see Problem 7.15). For a given $\lambda$ we determine
+\[
+\xi = \xi (\lambda) = (\xi_{1}, \dots , \xi_{n})^{T}
+\]
+and $\alpha = \alpha (\lambda)$ such that
+\[
+\begin{array}{c c c c c} (b_{11} - \lambda) \xi_{1} + & b_{12} \xi_{2} + & \dots & + & b_{1 n} \xi_{n} = \alpha , \\ b_{21} \xi_{1} + (b_{22} - \lambda) \xi_{2} + & & \dots & + & b_{2 n} \xi_{n} = 0, \end{array}
+\]
+\[
+b_{n, n - 1} \xi_{n - 1} + (b_{n n} - \lambda) \xi_{n} = 0,
+\]
+and $\xi_{n} = 1$. This is an $n \times n$ upper triangular linear system for the $n$ unknowns $\alpha, \xi_{1}, \ldots, \xi_{n-1}$, and it can be solved by backward substitution. Setting
+
+Setting
+\[
+C = \left( \begin{array}{c c c c c c} b_{11} - \lambda & b_{12} & . & . & b_{1, n - 1} & \alpha \\ b_{21} & b_{21} - \lambda & . & . & b_{2, n - 1} & 0 \\ & & . & . & . & . \\ & & & & b_{n, n - 1} & 0 \end{array} \right),
+\]
+by Cramer's rule we have that
+\[
+1 = \xi_{n} = \frac{\det C}{\det (B - \lambda I)} = \frac{(- 1)^{n - 1} b_{21} \cdots b_{n , n - 1} \alpha}{\det (B - \lambda I)},
+\]
+\par
+
+% Source PDF p. 160
+
+that is,
+\[
+p (\lambda) = (- 1)^{n - 1} b_{21} \dots b_{n, n - 1} \alpha (\lambda).
+\]
+Differentiating the last equation yields
+\[
+p^{\prime} (\lambda) = (- 1)^{n - 1} b_{21} \dots b_{n, n - 1} \alpha^{\prime} (\lambda),
+\]
+and therefore
+\[
+\frac{p (\lambda)}{p^{\prime} (\lambda)} = \frac{\alpha (\lambda)}{\alpha^{\prime} (\lambda)}.
+\]
+By differentiating the above linear system with respect to $\lambda$ we obtain the linear system
+\[
+(b_{11} - \lambda) \eta_{1} + b_{12} \eta_{2} + \dots + b_{1, n - 1} \eta_{n - 1} = \xi_{1} + \beta ,
+\]
+\[
+b_{21} \eta_{1} + (b_{22} - \lambda) \eta_{2} + \dots + b_{2, n - 1} \eta_{n - 1} = \xi_{2},
+\]
+\[
+b_{n, n - 1} \eta_{n - 1} = \xi_{n}
+\]
+for the derivatives $\beta = \alpha', \eta_{1} = \xi_{1}', \ldots, \eta_{n-1} = \xi_{n-1}'$. This linear system again can be solved by backward substitution for the n unknowns $\beta, \eta_{1}, \ldots, \eta_{n-1}$. Thus we have proven the following theorem.
+\par
+% Source PDF p. 160
+
+\noindent\textbf{Theorem 7.25} Let $B = (b_{jk})$ be an irreducible Hessenberg matrix and let $\lambda \in \mathbb{C}$. Starting from $\xi_n = 1$, $\eta_n = 0$, compute recursively
+\[
+\xi_{n - k} = \frac{1}{b_{n - k + 1 , n - k}} \left\{\lambda \xi_{n - k + 1} - \sum_{j = n - k + 1}^{n} b_{n - k + 1, j} \xi_{j} \right\},
+\]
+\[
+\eta_{n - k} = \frac{1}{b_{n - k + 1 , n - k}} \left\{\xi_{n - k + 1} + \lambda \eta_{n - k + 1} - \sum_{j = n - k + 1}^{n} b_{n - k + 1, j} \eta_{j} \right\}
+\]
+for $k = 1,\dots ,n - 1$ and
+\[
+\alpha = - \lambda \xi_{1} + \sum_{j = 1}^{n} b_{1 j} \xi_{j},
+\]
+\[
+\beta = - \xi_{1} - \lambda \eta_{1} + \sum_{j = 1}^{n} b_{1 j} \eta_{j}.
+\]
+Then for the characteristic polynomial of $B$ we have
+\[
+\frac{p (\lambda)}{p^{\prime} (\lambda)} = \frac{\alpha}{\beta}.
+\]
+\par
+

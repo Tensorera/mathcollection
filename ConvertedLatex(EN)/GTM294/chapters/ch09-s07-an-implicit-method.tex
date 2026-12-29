@@ -1,0 +1,84 @@
+\section*{An implicit method}\addcontentsline{toc}{section}{An implicit method}
+% Source PDF p. 400
+
+Just as with the heat equation, the CFL condition represents a restriction on the possible choice of step size for space and time, even if it is less restrictive for the wave equation than for the heat equation. We recall that implicit methods (such as the implicit Euler method and the Crank–Nicolson method) for the heat equation, are stable with respect to the choice of step size; we say they are unconditionally stable. We shall describe a very common such implicit scheme for the wave equation. For this, we take $\theta \in [0, \frac{1}{2}]$ to be a parameter which we shall specify more precisely later, and define
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\tilde {f} _ {\theta} ^ {k} := (1 - 2 \theta) f ^ {k - 1} + \theta (f ^ {k} + f ^ {k - 2}),
+$}
+\]
+
+so that
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+D _ {\Delta t} ^ {2} U ^ {k} + \theta L _ {h} (U ^ {k} + U ^ {k - 2}) + (1 - 2 \theta) L _ {h} U ^ {k - 1} = \tilde {f} _ {\theta} ^ {k}.
+$}\tag{9.80}
+\]
+
+% Source PDF p. 401
+
+When $\theta = 0$, this obviously corresponds to the explicit leapfrog method considered above. Here, we define the local discretization error, analogously to the explicit case, by
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+\tau_ {\theta} ^ {k} := \tilde {f} _ {\theta} ^ {k} - D _ {\Delta t} ^ {+} u ^ {k} - \theta L _ {h} (u ^ {k} + u ^ {k - 2}) - (1 - 2 \theta) L _ {h} u ^ {k - 1}.
+$}\tag{9.81}
+\]
+\par
+% Source PDF p. 401
+
+\textbf{Theorem 9.66} (Consistency) Let $u \in C^{4,4}([0,T] \times [0,1])$ be the unique solution of (9.75) and $U$ the solution of (9.80) with $U_i^1$ given by (9.77) and $U_i^0 := u_0(x_i)$. Then $\| \tau_\theta^k \|_{h,\infty} = O((\Delta t)^2 + h^2)$ for all $\theta \in [0, \frac{1}{2}]$.
+
+Proof Firstly, a Taylor expansion shows that $L_{h}u^{k} - f^{k} = -c^{2}u_{xx}^{k} + O(h^{2}) - f^{k} = -\ddot{u}^{k} + O(h^{2})$. Hence
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\begin{array}{r l} & {\tau_ {\theta} ^ {k} = \theta (f ^ {k} + f ^ {k - 2}) + (1 - 2 \theta) f ^ {k - 1}} \\ & {- D _ {\Delta t} ^ {+} u ^ {k} - \theta L _ {h} (u ^ {k} + u ^ {k - 2}) - (1 - 2 \theta) L _ {h} u ^ {k - 1}} \\ & {= (1 - 2 \theta) \ddot {u} ^ {k - 1} + \mathcal {O} (h ^ {2}) - \ddot {u} ^ {k - 1} + \mathcal {O} ((\Delta t) ^ {2}) + \theta (\ddot {u} ^ {k} + \ddot {u} ^ {k - 2})} \\ & {= \theta (\ddot {u} ^ {k} + \ddot {u} ^ {k - 2} - 2 \ddot {u} ^ {k - 1}) + \mathcal {O} ((\Delta t) ^ {2} + h) ^ {2})} \\ & {= \theta | u | _ {C ^ {4}} \mathcal {O} ((\Delta t) ^ {2}) + \mathcal {O} ((\Delta t) ^ {2} + h) ^ {2}) = \mathcal {O} ((\Delta t) ^ {2} + h) ^ {2}),} \end{array}
+$}
+\]
+
+whence the claim.
+
+The proof of stability is similar to the one in the explicit case.
+\par
+% Source PDF p. 401
+
+\textbf{Theorem 9.67} (Stability) The implicit method (9.80) is $L_{2}$ -stable for the homogeneous problem in the sense of Theorem 9.64
+
+(a) for all $1/4 \leq \theta \leq 1/2;$
+
+(b) for all $0 \leq \theta < 1/4$, if the CFL condition $\lambda = \frac{\Delta t}{h} \leq (c\sqrt{1 - 4\theta})^{-1}$ holds.
+
+That is, in both of these cases, for the solution $\mathcal{U}^{\Delta t}$ of the homogeneous problem, there exists a constant $C > 0$ independent of $\Delta t$ such that $\| \mathcal{U}^{\Delta t}\|_{L_2}\leq C(\| U^0\| _h + \| U^1\| _h)$.
+
+Proof We follow the lines of the proof of Theorem 9.64 and arrive at the difference equation $\alpha_i^k - \sigma_i \alpha_i^{k-1} - \alpha_i^{k-2} = 0$, where now $\sigma_i := \frac{2-(\Delta t)^2(1-2\theta)\mu_i}{1+(\Delta t)^2\theta\mu_i}$, for $k = 2, ..., N$, $i = 1, ..., M-1$. As in the proof of Theorem 9.64 we need to show that $|\sigma_i| \leq 2$. The condition $\sigma_i \leq 2$ is equivalent to $2 - (\Delta t)^2(1-2\theta)\mu_i \leq 2 + 2(\Delta t)^2\theta\mu_i$, that is, $0 \leq (\Delta t)^2\mu_i(2\theta + 1-2\theta) = (\Delta t)^2\mu_i$, which is always satisfied since $L_h$ is positive definite. For the mirror condition $\sigma_i \geq -2$ we have to distinguish between the two cases (a) and (b).
+
+(a) $0 \leq \theta < 1/4$: $\sigma_i \geq -2$ means that $2 - (\Delta t)^2(1 - 2\theta)\mu_i \geq -2 - 2(\Delta t)^2\theta\mu_i$, that is, $4 \geq (\Delta t)^2\mu_i(1 - 4\theta)$. But since $\mu_i \in (0, 4c^2h^{-2}]$ by Lemma 9.6 (e), this condition is satisfied if $4 \geq (1 - 4\theta)4c^2\lambda^2$, i.e. if $\lambda \leq (c\sqrt{1 - 4\theta})^{-1}$.
+
+(b) $1/4 \leq \theta \leq 1/2$: as above, if $\sigma_i \geq -2$, then $4 \geq (\Delta t)^2 \mu_i (1 - 4\theta)$. But since $\theta \geq 1/4$, we have $1 - 4\theta \leq 0$, so that the condition is always satisfied.
+
+% Source PDF p. 402
+
+\textbf{Remark 9.68} Note that in the explicit case $\theta = 0$ we obtain exactly the same CFL condition as in the above analysis. For $\theta \geq 1/4$ the implicit method is unconditionally stable. When $\theta = 1/4$ we obtain the Crank–Nicolson method.
+
+We now obtain the following statement, whose proof is completely analogous to the one in the explicit case, see Theorem 9.65. This is in the spirit of the Lax–Richtmyer theorem since we can again obtain the convergence of the method from the relevant statements on consistency and stability.
+\par
+% Source PDF p. 402
+
+\textbf{Theorem 9.69} (Convergence) Let $u \in C^{4,4}([0,T] \times [0,1])$ for the solution of (9.75). Let $U$ be the solution of (9.80) with (9.77) and $U_i^0 := u_0(x_i)$. Then the method converges
+
+(a) for all $1/4 \leq \theta \leq 1/2$;
+
+(b) for all $0 \leq \theta < 1/4$, if the condition $\lambda \leq (c\sqrt{1 - 4\theta})^{-1}$ holds.
+
+That is, in both cases there exists a constant $C(u, f) > 0$ such that
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\max _ {k = 0, \dots , N} \| U ^ {k} - u ^ {k} \| _ {h} \leq C (u, f) ((\Delta t) ^ {2} + h ^ {2}).
+$}
+\]
+\par
+

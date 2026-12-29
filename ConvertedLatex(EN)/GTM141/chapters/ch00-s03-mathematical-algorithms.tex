@@ -1,0 +1,96 @@
+\section*{0.3 Mathematical Algorithms}\addcontentsline{toc}{section}{0.3 Mathematical Algorithms}
+% Source PDF p. 29
+
+One of the main goals of this book is to demonstrate how one can often construct a mathematical object—whose existence is known—in finitely many steps from other objects that it depends upon. A method to achieve such a construction under a particular set of circumstances is called an algorithm. A prerequisite for the problem to make sense is of course that the object itself and the data that it depends on are of a finite nature, so that they may be represented by symbols on paper or by means of datatypes on a computer. Section 4.6 will discuss this in more detail; for the moment, let us note that we may certainly represent integers on a computer, that exact integer arithmetic can be implemented, and that there are not in principle any limits on the size of the integers we can compute with. We may now consider the non-constructive existence proof for the quotient and remainder upon division of one integer by another and ask whether, given $m, n \in Z$ with $n \neq 0$, we can compute $q, r \in Z$ with
+
+% Source PDF p. 30
+
+\[
+\fitformula{m = q n + r \quad \text { and } \quad 0 \leq r <   | n |.}
+\]
+
+Everybody knows of course that this is true; we use the problem solely to demonstrate how questions of computability will be formally handled in this book.
+
+We will present algorithms in a semi-formal “programming language.” It uses the arrow “$←$” to assign the value on the right-hand side of the arrow to the variable on the left; other than that, the “language” is modeled after Modula-2. However, all commands are self-explanatory even to those with no background at all in computer programming. It is clear that every algorithm requires verification: one must prove that it terminates after finitely many steps for every input as specified, and that it performs its task correctly, i.e., outputs an object that has the desired properties.
+
+An important tool for proving the correctness of an algorithm is the concept of the loop invariant. This is a mathematical statement or a mathematical object that remains unaffected by the execution of the loop in question. Typically, it will be an equation that holds before the loop is entered, while it involves one or more variables whose values are changed by the actions of the loop. A mathematical argument will then be required to prove that the equation continues to hold after each run through the loop.
+
+An algorithm provides a recipe for performing the construction in question for every input that meets the given specification. We will also encounter the situation where we give an algorithm for the construction of some object without having an a priori abstract existence proof. It is then important to realize that the assignments of the algorithms in this book can also be interpreted as mathematical constructions. Mathematically speaking, an algorithm together with the proof of its correctness and termination is in fact nothing but a certain special type of mathematical existence proof. It differs from arbitrary existence proofs insofar as it does not allow non-constructive arguments of the type, “if object x did not exist, then there would follow a contradiction.” For such an algorithmic existence proof to be valid we do not have to require that the objects involved are of a finite nature, i.e., can be represented on a computer; this latter condition is required only if we wish to assert that the algorithm can be physically performed. We wish to emphasize that we do not subscribe to constructivism as a philosophical tenet. We have no qualms, for example, about proving the termination of an algorithm by an argument of the type, “if the algorithm did not terminate, then there would result a contradiction.”
+
+% Source PDF p. 31
+
+For the more mathematically inclined reader, it is an interesting exercise to translate algorithms into existence proofs as they are normally given in mathematics. Arguments involving loop invariants will then turn into proofs by “finite induction,” where a property P of a certain natural number n is proved by showing “$P(0)$” and “$P(m)$ implies $P(m+1)$ for all m < n.”
+
+To illustrate all this, we will now give and verify an algorithm for the computation of the quotient and remainder in Z. The algorithm uses successive subtraction of the divisor from the dividend until the range for the remainder is reached. It thus also demonstrates that it is not in general a priority of this book to discuss efficiency of algorithms: the division method that is taught in elementary school is vastly superior to the algorithm DIV-INT of the proposition below. We will, however, at least to some extent, avoid things that would make a programmer cringe. If, for example, an algorithm uses the absolute value of an integer repeatedly, then one should determine this absolute value just once and assign it to a variable rather than determine it over and over again.
+
+The algorithm DIVINT below uses a function sgn on $\mathbb{Z}$ which is defined by
+
+\[
+\fitformula{\operatorname{sgn} (n) = \left\{ \begin{array}{l l} - 1 & \text { if } \quad n <   0 \\ 0 & \text { if } \quad n = 0 \\ 1 & \text { otherwise. } \end{array} \right.}
+\]
+
+We thus have $n = \operatorname{sgn}(n) \cdot |n|$ for all $n \in \mathbb{Z}$.
+\par
+% Source PDF p. 31
+
+\noindent\textbf{Proposition 0.25} The algorithm DIVINT of Table 0.1 computes, for given m, $n \in Z$ with $n \neq 0$, integers q and r such that $m = qn + r$ and $0 \leq r < |n|$.
+
+\noindent\textit{Proof} Termination: If the algorithm did not terminate, then the set of values assigned to REM would be a set of natural numbers: each of them would have to be greater than or equal to $|n|$ due to the fact that the while-clause would never fail. Moreover, this set would not have a least element because, as one easily concludes from the fact that $n \neq 0$, the value of REM decreases strictly with each execution of the while-loop. We would thus obtain a contradiction to Corollary 0.4.
+
+\noindent\textit{Correctness:} The equation $|m| = QUOT \cdot |n| + REM$ is a loop invariant: it is trivially true after initialization, and during each execution of the while-loop, QUOT is increased by 1, while $|n|$ is subtracted from REM. From this together with the while-clause, we see that after the last execution of the while-loop, we have
+
+\[
+\fitformula[4em]{| m | = \mathrm{QUOT} \cdot | n | + \mathrm{REM} \quad \text { and } \quad 0 \leq \mathrm{REM} <   | n |.}\tag{*}
+\]
+
+If $m > 0$, then we have $|m| = m$ and $|n| = \operatorname{sgn}(n) \cdot n$, so (*) implies that
+
+\[
+\fitformula{m = \operatorname{sgn} (n) \cdot \mathrm{QUOT} \cdot n + \mathrm{REM},}
+\]
+
+% Source PDF p. 32
+
+\begingroup\small\singlespacing\parindent=0pt\relax
+\textbf{Specification:}  $(q,r)\leftarrow\text{DIVINT}(m,n)$\par
+Computation of quotient and remainder in Z\par
+\textbf{Given:}  $m, n \in Z$  with  $n \neq 0$\par
+\textbf{Find:}  $q, r \in Z$  with  $m = qn + r$  and  $0 \leq r < |n|$\par
+\textbf{begin}\par
+$M \leftarrow m; \quad N \leftarrow n$\par
+REM  $\leftarrow |M|$; NABS  $\leftarrow |N|$; QUOT  $\leftarrow 0$\par
+\textbf{while} REM  $\geq$  NABS do\par
+REM  $\leftarrow$  REM - NABS\par
+QUOT  $\leftarrow$  QUOT + 1\par
+\textbf{end}\par
+\textbf{if}  $M \geq 0$  then QUOT  $\leftarrow$  sgn(N) · QUOT\par
+elsif REM  $\neq 0$  then\par
+QUOT  $\leftarrow -\text{sgn}(N) \cdot (\text{QUOT} + 1)$\par
+REM  $\leftarrow$  NABS - REM\par
+\textbf{else} QUOT  $\leftarrow -\text{sgn}(N) \cdot \text{QUOT}$\par
+\textbf{end}\par
+return((QUOT, REM))\par
+\textbf{end} DIVINT\par
+\endgroup
+
+and we see that the output has all the required properties. If m < 0 and REM $≠$ 0, then $m = -|m|$, and so (*) tells us that
+
+\begingroup\small\singlespacing\parindent=0pt\relax
+$\begin{array}{rcl}m & = & -\mathrm{QUOT}\cdot |n| - \mathrm{REM}\\ & = & -\mathrm{QUOT}\cdot |n| - |n| + (|n| - \mathrm{REM})\\ & = & -(\mathrm{QUOT} + 1)\cdot |n| + (|n| - \mathrm{REM})\\ & = & -\mathrm{sgn}(n)\cdot (\mathrm{QUOT} + 1)\cdot n + (|n| - \mathrm{REM}). \end{array}$\par
+\endgroup
+
+Moreover, it follows easily from $0 < \mathrm{REM} < |n|$ that
+
+\[
+\fitformula{0 <   | n | - \mathrm{REM} <   | n |,}
+\]
+
+and we see that again, we obtain the correct output. Finally, suppose m < 0 and REM = 0. Then it follows immediately from (*) that
+
+\[
+\fitformula{m = - \operatorname{sgn} (n) \cdot \mathbf {Q U O T} \cdot n}
+\]
+
+as desired. $□$
+\par
+

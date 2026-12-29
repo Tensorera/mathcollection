@@ -1,0 +1,208 @@
+\chapter*{1 Categories}\addcontentsline{toc}{chapter}{1 Categories}\markboth{1 Categories}{1 Categories}
+% Source PDF p. 11
+
+Homological algebra addresses questions that appear naturally in category theory, so category theory is a good starting point. Most of what follows is standard, but there are a few slippery points.
+
+First, a few words about classes. The concept of a class is intended to generalize the concept of a set. That is, not only will all sets be classes, but some other collections of things that are “too big” to be sets will also be classes. For example, the collection of all sets is a class. It is a proper class, in the sense that it cannot be a set; this is the Russell paradox, which traditionally is presented as follows.
+
+Let S be the class of all sets. Assume S is a set. Then
+
+\[\fitformula{A = \{X \in \mathbf {S} \mid X \notin X \}}\]
+
+is also a set. Note that for any set $X$,
+
+\[\fitformula{X \in A \Leftrightarrow X \notin X.}\]
+
+In particular, taking X = A,
+
+\[\fitformula{A \in A \Leftrightarrow A \not \in A,}\]
+
+a contradiction.
+
+Note also that $\mathcal{P}(\mathbf{S})\subset \mathbf{S}$, which should be bizarre enough.
+
+In Gödel–Bernays–von Neumann class theory, sets are defined as classes which are members of other classes. In fact, the only members any class has are sets. The power class is the collection of subsets, so $\mathcal{P}(\mathbf{S}) = \mathbf{S}$, and $\mathbf{S} \notin \mathcal{P}(\mathbf{S})$. The axioms of Gödel–Bernays–von Neumann class theory lead to what we have learned to expect of classes, but this is a complicated business. A brief variant appears as an appendix to Kelley [48, pp. 250–281].
+
+% Source PDF p. 12
+
+For our purposes (at least until Section 6.6), all we need to know is that the class concept is like the set concept, only broader: Classes are still collections of things, and all sets are classes, but some classes (like the class of all sets) are not sets. Also, the elementary set manipulations, like union, intersection, specification, formation of functions, etc., can be carried out for classes as well. The one thing we cannot do is force a class to belong to another class, unless the first class is actually a set. For example, one can define an equivalence relation on a class, and then form equivalence classes, but one cannot form the class of equivalence classes unless the equivalence classes are actually sets. An example on the class S: Say that $X \sim Y$ when X and Y have the same cardinality. The equivalence class of $\emptyset$ is $\{\emptyset\}$; it is the only equivalence class which is a set.
+
+A category C consists of a class of objects, objC, together with sets (repeat, sets) of morphisms, which arise in the following manner. There is a function Mor which assigns to each pair $A, B \in objC$ a set of morphisms $\operatorname{Mor}(A, B)$ from A to B, sometimes written $\operatorname{Mor}_{\mathbf{C}}(A, B)$ if C is to be emphasized. $\operatorname{Mor}(A, B)$ is called the set of morphisms from A to B. The category C also includes a pairing (function), called composition:
+
+\[\fitformula{\operatorname{Mor} (B, C) \times \operatorname{Mor} (A, B) \rightarrow \operatorname{Mor} (A, C)}\]
+
+\[\fitformula{(g, f) \mapsto g f.}\]
+
+Finally, each $\operatorname{Mor}(A, A)$ contains a distinguished element $i_A$. The axioms are:
+
+1) Composition is associative. That is, if $f \in \operatorname{Mor}(C, D)$, $g \in \operatorname{Mor}(B, C)$, and $h \in \operatorname{Mor}(A, B)$, then $(fg)h = f(gh)$.
+
+2) Each $i_A$ is an identity. That is, if $f \in \operatorname{Mor}(A, B)$, then $f = fi_A = i_B f$.
+
+\noindent\textit{Note:} Many authors also require
+
+3) $\operatorname{Mor}(A, B)$ is disjoint from $\operatorname{Mor}(C, D)$ unless $A = C$, $B = D$.
+
+This serves as a bookkeeping device, and also allows certain constructions. It is also a pain in the neck to enforce. (See below concerning concrete categories.) However, if C does not satisfy this, one may replace $f \in \text{Mor}(A, B)$ by the ordered triple $(A, f, B)$. That is, replace $\text{Mor}(A, B)$ by $\{A\} \times \text{Mor}(A, B) \times \{B\}$.
+\par
+% Source PDF p. 12
+
+\noindent\textbf{Example 1} SETS. objSet = class of all sets. Mor(A, B) = all functions from A to B.
+\par
+% Source PDF p. 13
+
+\noindent\textbf{Example 2} GROUPS. objGr = class of all groups. Mor(A, B) = all homomorphisms from A to B.
+\par
+% Source PDF p. 13
+
+\noindent\textbf{Example 3} TOPOLOGICAL SPACES. obj Top = class of all topological spaces. Mor(A, B) = all continuous f : A \ensuremath{→} B.
+
+“Composition” is functional composition. The reader should be able to provide lots of examples like the above. There are other kinds, as well.
+\par
+% Source PDF p. 13
+
+\noindent\textbf{Example 4} Given C, form the opposite category, $C^{op} : obj C = obj C^{op}$, while $\text{Mor}_{\mathbf{C}^{\text{op}}}(A, B) = \text{Mor}_{\mathbf{C}}(B, A)$. Composition is reversed: Letting * denote composition in $C^{op}$, set $f * g = gf$.
+\par
+% Source PDF p. 13
+
+\noindent\textbf{Example 5} Note that from the definition, $\operatorname{Mor}(A, A)$ is always a monoid, that is, a semigroup with identity. This is quite general; if S is a monoid, define a category as follows: $obj C = \{S\}$, and set $\operatorname{Mor}(S, S) = S$. Composition is the semigroup multiplication. Note further that the singleton obj C can, in fact, be replaced by any other singleton $\{A\}$, with $\operatorname{Mor}(A, A) = S$. At this point, we are rather far from our intuitions about morphisms; the circuit breakers in our heads may need resetting.
+
+The last two examples are different in flavor from the first three. But that's good; the notion of a category is broad enough to include some weird examples. To isolate the content of the first three examples:
+\par
+% Source PDF p. 13
+
+\noindent\textbf{Definition 1.1} A category C is called a concrete category provided C comes equipped with a function $\sigma$ whose domain is obj C such that
+
+1. If $A \in \operatorname{obj} \mathbf{C}$, then $\sigma(A)$ is a set. (It is called the underlying set of $A$.)
+
+2. $\operatorname{Mor}(A, B)$ consists of functions from $\sigma(A)$ to $\sigma(B)$, that is, any $f \in \operatorname{Mor}(A, B)$ is a function from $\sigma(A)$ to $\sigma(B)$.
+
+3. Categorical composition is functional composition.
+
+4. $i_A$ is the identity map on $\sigma(A)$.
+
+Observe that, if one adopts the disjointness requirement in the definition of a category, condition 2 cannot be taken literally. (For example, in Set, $\text{Mor}(\emptyset, A) = \{\text{empty function}\}$ for all A.) Rather, replace it with
+
+2'. Mor(A, B) consists of ordered triples (A, f, B), where f is a function from $\sigma(A)$ to $\sigma(B)$.
+
+Concrete categories have a number of uses; an odd one will be described in the appendix. One use is the definition of free objects.
+\par
+% Source PDF p. 14
+
+\noindent\textbf{Definition 1.2} If C is a concrete category, $F \in objC$, and X is a set, and if $\varphi : X \to \sigma(F)$ is a one-to-one function, then F is called free on X if and only if for every $A \in objC$ and set map $\psi : X \to \sigma(A)$, there exists a unique morphism $f \in \text{Mor}(F, A)$ such that $f \circ \varphi = \psi$ as set maps from X to $\sigma(A)$.
+\par
+% Source PDF p. 14
+
+\noindent\textbf{Example 6} C = Ab = category of Abelian groups. Say $X = \{1,2\}$, $\sigma(F) = \mathbb{Z} \times \mathbb{Z}$, i.e., F is the Abelian group $Z \times Z$. Define $\varphi(1) = (1,0)$ and $\varphi(2) = (0,1)$. Given $\psi : X \to \sigma(A)$, with $\psi(1) = a$, $\psi(2) = b$, define $f : F \to A$ by $f(m,n) = ma + nb$. Then $f \circ \varphi = \psi$; furthermore, the definition of f is forced. Roughly speaking, F is “large enough” so that f can be defined, while F is not “too large” so that f is unique.
+
+One quick definition: If $\mathbf{C}$ is a category, and $f \in \operatorname{Mor}(A, B)$, then $f$ is an isomorphism provided there is a $g \in \operatorname{Mor}(B, A)$ for which $fg = i_B$ and $gf = i_A$. By the usual trickery, $g$ is unique: Given just that $fg' = i_B$, then $g' = i_A g' = (gf) g' = g(fg') = gi_B = g$.
+\par
+% Source PDF p. 14
+
+\noindent\textbf{Theorem 1.3} If $X$ is a set, $\mathbf{C}$ is a concrete category, and $F$, $F'$ are free on $X$ (with $\varphi : X \to \sigma(F)$, $\varphi' : X \to \sigma(F')$), then $F$ and $F'$ are isomorphic.
+
+\noindent\textit{Proof:} $F$ being free, $\exists f \in \operatorname{Mor}(F, F')$ with $\varphi' = f \circ \varphi$. $F'$ being free, $\exists g \in \operatorname{Mor}(F', F)$ with $\varphi = g \circ \varphi'$. Then $gf \in \operatorname{Mor}(F, F)$. Also, $\varphi = g\varphi' = g(f\varphi) = (gf)\varphi$. The uniqueness of the map (namely $i_F$) satisfying $\varphi = h\varphi$ implies that $gf = i_F$. Similarly, $fg = i_{F'}$.
+
+The above can be illustrated by using diagrams, as will usually be done in what follows. A $\varphi \in \operatorname{Mor}(A, B)$ can be illustrated by an arrow:
+
+\[\fitformula{A \xrightarrow {\varphi} B \qquad \text { or } \qquad \begin{array}{c} A \\ \varphi \Bigg \downarrow \\ B \end{array} \qquad \text { or } \qquad \begin{array}{c} B \\ \varphi \Bigg \backslash \\ A \end{array}}\]
+
+Diagrams assemble such morphisms:
+
+\[\fitformula{A \xrightarrow [ \psi ]{\varphi} C}\]
+
+A diagram is commutative if any two paths along arrows that start at the same point and finish at the same point yield the same morphism via composition along successive arrows. In the diagram above, two paths lead from A to C, the direct one and the indirect one, so commutativity requires $\varphi = \theta \psi$. For example, the commutative diagram associated with the definition of a free object is
+
+% Source PDF p. 15
+
+\begin{center}\includegraphics[width=0.271\linewidth,height=.78\textheight,keepaspectratio]{images/7a155601b0708fe61e5a220d6c9d63481b60c807e3f50ec25ac349728b2cb7d4.jpg}\end{center}
+
+which illustrates the concept more clearly than the prose in the definition. There may be many paths:
+
+\begin{center}\includegraphics[width=0.168\linewidth,height=.78\textheight,keepaspectratio]{images/43fc89abc8992961aac19b56c7abfed06fbe5ad803b2e3ff1e3787831f796cc7.jpg}\end{center}
+
+Commutativity requires $\alpha = \psi \varphi = \theta \eta$.
+
+There may be many initial and/or final points:
+
+\begin{center}\includegraphics[width=0.171\linewidth,height=.78\textheight,keepaspectratio]{images/3e3ab09bd16ad38413994b0331116835e28ba3fc2e19159f2a3eafd8b77e49b0.jpg}\end{center}
+
+Commutativity requires $\eta = \beta\varphi$ and $\psi = \theta\beta$, as well as $\theta\eta = \psi\varphi$. The last follows from the first two: $\theta\eta = \theta\beta\varphi = \psi\varphi$. That is, commutativity of the whole diagram follows from commutativity of the two triangles. This phenomenon is common; complicated diagrams are checked for commutativity by checking indecomposable pieces.
+
+Diagrams are so useful that it may (depending on psychological factors more than anything else) be helpful to visualize morphisms as literal arrows.
+
+Suppose $\{A_i : i \in \mathcal{I}\}$ is an indexed family from obj C. A product of the $A_i$, written
+
+\[\fitformula{\prod_ {i \in \mathcal {I}} A _ {i}}\]
+
+is an object $A$, together with morphisms $\pi_i \in \operatorname{Mor}(A, A_i)$ for all $i \in \mathcal{I}$, satisfying the following universal property:
+
+If $B \in \operatorname{obj} \mathbf{C}$, and $\psi_i \in \operatorname{Mor}(B, A_i)$ for all $i \in \mathcal{I}$, then there is a unique $\theta \in \operatorname{Mor}(B, A)$ making all the diagrams
+
+\begin{center}\includegraphics[width=0.150\linewidth,height=.78\textheight,keepaspectratio]{images/30621972780139130d36c53d508220b9993c8c6f63af28a1ff31183acd676c12.jpg}\end{center}
+
+% Source PDF p. 16
+
+commutative. (A dashed line is used for $\theta$ to emphasize that its existence is being hypothesized. Such hypothesized morphisms are often called fillers. The idea is that a filler extends a diagram in a commutative way.) Roughly speaking, a single morphism into $\prod A_{i}$ models a collection of morphisms into the individual $A_{i}$ ( $\langle\psi_{i}\rangle\leftrightarrow\theta$); as a target of morphisms, $\prod A_{i}$ encapsulates all the $A_{i}$. In Set, the ordinary Cartesian product is a category theoretic product, with $\theta(b)=\langle\psi_{i}(b)\rangle$.
+
+The case of only two objects can be illustrated with a single diagram:
+
+\[\fitformula{A _ {1} \xleftarrow {\psi_ {1}} A \xrightarrow {\theta} A \xrightarrow {\psi_ {2}} A _ {2}}\]
+
+If the indefinite article in the definition of a product worries you, and it should, rest assured. While products are not totally unique, they are as unique as could be hoped for—they are unique up to isomorphism. For if the B above is also a product, then there is also a unique $\eta$ making
+
+\begin{center}\includegraphics[width=0.164\linewidth,height=.78\textheight,keepaspectratio]{images/bea94c90cd28e2ad8dd98496904b227fbda75b751b5d0f7c84523433818a498a.jpg}\end{center}
+
+commutative, whence
+
+\begin{center}\includegraphics[width=0.174\linewidth,height=.78\textheight,keepaspectratio]{images/52e4894444e66e54d120492fd668ac0e7a809fd3b4e9ed3659fbeaf7aaaecf8a.jpg}\end{center}
+
+is commutative. Uniqueness implies that $\theta \eta = i_A$. Similarly $\eta \theta = i_B$.
+
+The above is an example of a universal mapping construction; in general, there are morphisms between some of the $A_{i}$. There may even be noncategorical things, like the bilinear maps used to define tensor products. The idea behind uniqueness is the same, however, and such objects are unique up to isomorphism when the recipe allows the above argument to work. Here it is more important to understand the principle than to have a general theorem stated.
+
+Coproducts are just products on the opposite category. The coproduct of $A_{i}$ is an A, together with $\varphi_{i} \in \operatorname{Mor}(A_{i}, A)$. The diagrams that must
+
+% Source PDF p. 17
+
+commute are
+
+\begin{center}\includegraphics[width=0.164\linewidth,height=.78\textheight,keepaspectratio]{images/e5675dbe18b8a9a37b328a8ecbfdcfd52700a0e1626d5427728f522205f17549.jpg}\end{center}
+
+The coproduct of the $A_{i}$ incorporates all the $A_{i}$ collectively as far as tails of arrows are concerned ( $\langle\psi_{i}\rangle\leftrightarrow\tau$). The coproduct in Set is the disjoint union. That is, one defines
+
+\[\fitformula{A = \bigcup_ {i \in \mathcal {I}} \{i \} \times A _ {i}}\]
+
+and $\varphi_{i}(a_{i}) = (i,a_{i})$
+
+The coproduct in $\mathbf{Ab}$ is the direct sum. (Coproducts are sometimes called direct sums, especially in older books. The term coproduct has largely taken over.)
+
+AN EXERCISE: Show that if $A$ is free on a set $S$ in $\mathbf{Ab}$, with map $\Phi : S \to A$, then $A$ is also a coproduct of $|S|$ copies of $\mathbb{Z}$, where each $\varphi_x : \mathbb{Z} \to A$ is given by $\varphi_x(n) = n \cdot \Phi(x)$ ( $x \in S$). That is, given $B \in \operatorname{obj}\mathbf{Ab}$, and $\psi_x : \mathbb{Z} \to B$, ... Do all this as categorically as possible.
+
+One last gadget from general category theory: A (covariant) functor F from C to D is a function from objC to objD, also called F, as well as functions (also called F) from $\operatorname{Mor}_{\mathbf{C}}(A,B)$ to $\operatorname{Mor}_{\mathbf{D}}(F(A),F(B))$, that satisfy
+
+i) $F(i_{A}) = i_{F(A)}$
+
+\[\fitformula{\text { ii) } F (\varphi \psi) = F (\varphi) F (\psi) \text {   if   } \varphi \in \operatorname{Mor} _ {\mathbf {C}} (B, C), \psi \in \operatorname{Mor} _ {\mathbf {C}} (A, B).}\]
+
+Here is one place where requiring the morphism sets to be disjoint alleviates confusion. If they are not disjoint, then the functor is, on the morphism sets, an amalgamation of functions, one for each pair of objects.
+
+A contravariant functor from $\mathbf{C}$ to $\mathbf{D}$ is literally a covariant functor from $\mathbf{C}$ to $\mathbf{D}^{\mathrm{op}}$. That is, if $\varphi \in \operatorname{Mor}_{\mathbf{C}}(A,B)$, then $F(\varphi) \in \operatorname{Mor}_{\mathbf{D}}(F(B), F(A))$. Rules (i) and (ii) above apply, suitably modified. A functor is defined as either a covariant functor or a contravariant functor.
+\par
+% Source PDF p. 17
+
+\noindent\textbf{Example 7} $\mathbf{C} = \mathbf{Gr}$, $\mathbf{D} = \mathbf{Ab}$. $F(G) = G / G'$, $G' = \text{commutator subgroup of } G$. If $\varphi \in \text{Mor}(G, H)$, then $\varphi(G') \subset H'$, so $\varphi$ induces a homomorphism $F(\varphi)$ from $G / G'$ to $H / H'$.
+\par
+% Source PDF p. 18
+
+\noindent\textbf{Example 8} C = category of rings, D = Ab. $F((R, +, \cdot)) = (R, +)$. $F(\varphi) = \varphi$. This is sometimes called a forgetful functor; it “forgets” that R is a ring by filtering out all but the underlying additive group.
+
+Roughly speaking, functors play the role in category theory that morphisms play in individual categories. In fact, one may define a category $\mathbf{Sm}$ of small categories, that is, categories $\mathbf{C}$ such that obj $\mathbf{C}$ is actually a set. Since
+
+\[\fitformula{\operatorname{obj} \mathbf {C} \times \operatorname{obj} \mathbf {C} \rightarrow \text {   all   sets   } \quad (A, B) \mapsto \operatorname{Mor} (A, B)}\]
+
+is a function, the collection of all $\operatorname{Mor}(A, B)$ so obtained is a set by the class-theoretic version of the axiom of replacement: If the domain of a function is a set, then its range is a set. Finally, morphisms of Sm are functors (or, in more restrictive versions of this, covariant functors.)
+
+Two final definitions: If C and D are categories, then C is a subcategory of D if obj $C \subset obj D$, and if for all $A, B \in obj C$, $\operatorname{Mor}_{\mathbf{C}}(A, B) \subset \operatorname{Mor}_{\mathbf{D}}(A, B)$. (One also requires that identity morphisms from C coincide with identity morphisms from D.) If the last set containment is always an equality, then C is called a full subcategory of D. For example, Ab is a full subcategory of Gr. The category of rings with unit is (ordinarily) not a full subcategory of the category of rings, since zero homomorphisms are allowed in the latter but not the former.
+\par
+

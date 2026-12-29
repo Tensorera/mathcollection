@@ -1,0 +1,106 @@
+\section*{The Feng-Rao Majority Voting Procedure}\addcontentsline{toc}{section}{The Feng-Rao Majority Voting Procedure}
+% Source PDF p. 535
+
+We assume that we are in the situation at the start of a pass through the main loop in step 2 of (2.18) for some $k \geq a + 1$. That is, we have $\operatorname{Info}(k - 1)$ and $S_{e}(z_{0}), \ldots, S_{e}(z_{k-1})$ are known. By the linearity of $S_{e}$, this means that the syndromes $S_{e}(f)$ are known for all $f \in L_{k-1} = \operatorname{Span}\{z_{j} : j < k\}$. The following observation gives the idea for a way to determine $S_{e}(z_{k})$ from known information.
+
+\textbf{(3.5) Lemma.} Suppose we know $S_e(f)$ for all $f \in L_{k-1}$, and assume $k \gg t$. Let $f_t$ be any element of $R$ with $o(f_t) = t$, so there is $\lambda(t) \in \mathbb{F}_q \setminus \{0\}$ such that $f_t z_{k \ominus t} + \lambda(t) z_k \in L_{k-1}$ and hence
+
+\[
+\alpha (t) = S _ {e} \left(f _ {t} z _ {k \ominus t} + \lambda (t) z _ {k}\right)
+\]
+
+is known. If in addition
+
+\[
+\operatorname{fail} _ {e} (f _ {t}) > k,
+\]
+
+then
+
+\[
+S _ {e} (z _ {k}) = \lambda (t) ^ {- 1} \alpha (t).
+\]
+
+\textbf{PROOF.} We have $S_{e}(f_{t}z_{k\ominus t}) = 0$ since $\mathrm{fail}_e(f_t) > k$ and $o(f_t z_{k\ominus t}) = k$. Hence
+
+\[
+\alpha (t) = S _ {e} \left(f _ {t} z _ {k \ominus t}\right) + \lambda (t) S _ {e} \left(z _ {k}\right) = 0 + \lambda (t) S _ {e} \left(z _ {k}\right),
+\]
+
+which gives the desired formula.
+
+In order to compute the previously unknown syndrome value $S_{e}(z_{k})$, then, we must find $f_{t} \in R$ with $o(f_{t}) = t$, $k \gg t$, and $\text{fail}_{e}(f_{t}) > k$. But such functions are provided for us in the data structures used in the BMS algorithm if we know where to look. To see this, consider
+
+\[
+\Gamma_ {k} = \left\{t \in \Sigma_ {k - 1}: k \gg t \text {   and   } k \ominus t \in \Sigma_ {k - 1} \right\}.
+\]
+
+By Proposition (3.2), $W_{k} = \Delta_{k} \setminus \Delta_{k-1} = \Sigma_{k-1} \setminus \Sigma_{k}$ is contained in $\Gamma_{k}$. But if $t \in W_{k}$, we saw in part a of Proposition (3.2) that the maximum possible fail $_{e}$ for $f$ with $o(f) = t$ is exactly $k$. In fact, it is functions whose orders lie in the complement $V_{k} = \Gamma_{k} \setminus W_{k}$ that we need to consider. Indeed, Corollary (3.3) above shows that if $s \in V_{k} \cap \sigma_{k-1}$, then the function $f_{s} = F_{k-1}(s)$ from Info($k-1$) satisfies the hypotheses of Lemma (3.6), and similarly for $f_{t} = F_{k-1}(s)z_{a}$ if $t = s \oplus a$, with $s \in V_{k} \cap \sigma_{k-1}$.
+
+So our basic idea at this point is that we can use any t of the form $t = s \oplus a$ for $s \in V_k \cap \sigma_{k-1}$, and apply Lemma (3.5) to $f_t = F_{k-1}(s)z_a$ to determine $S_e(z_k)$.
+
+% Source PDF p. 536
+
+However, there is one important point we must address here to turn this line of thought into a procedure for computing $S_{e}(z_{k})$. Even though it is easy in principle to compute $\Gamma_{k}$ using $\operatorname{Info}(k-1)$, we will not yet know $\Delta_{k}$ and $\Sigma_{k}$, hence we will have no way to determine the sets $V_{k}$ and $W_{k}$ at the point in the BMS algorithm when we need to compute the new syndrome value $S_{e}(z_{k})$.
+
+This sounds bad, but it is precisely here that the extremely clever majority voting idea comes in! For each $t \in \Gamma_{k}$, we pick some way of writing $t = s \oplus a$ with $s \in \sigma_{k-1}$ as above. Using $f_{t} = F_{k-1}(s)z_{a}$, the value $\lambda(t)^{-1}\alpha(t)$ from Lemma (3.5) can be thought of as a vote for the value of $S_{e}(z_{k})$. We have a vote for each $t \in \Gamma_{k}$.
+
+The following observation shows that if we have several choices for writing $t = s \oplus a$ with $s \in \sigma_{k-1}$, then any one of them will do, because if $t \in V_k$, then s will be in $V_k$.
+
+\textbf{(3.6) Lemma.} If $t \in V_k$ and $t = s \oplus a$ for some $s \in \sigma_{k-1}$, then $s \in V_k$ also.
+
+\textbf{PROOF.} The contrapositive is easier to prove here. Let $s \in W_{k} \cap \sigma_{k-1}$ and $t = s \oplus a$. By Proposition (3.2), $k \ominus s \in W_{k}$ as well. Moreover, $t \gg s$ implies $k \ominus s \gg k \ominus t$. Since $W_{k} \subset \Delta_{k}$ and $\Delta_{k}$ is a delta-set, this shows $k \ominus t \in \Delta_{k}$. Now by hypothesis, $k \ominus t \in \Gamma_{k}$ also. It follows that $k \ominus t \in \Sigma_{k-1} \cap \Delta_{k} = W_{k}$. But then Proposition (3.2) shows $t \in W_{k}$. \ensuremath{\square}
+
+It follows that all the $t \in V_{k}$ cast votes for the correct value of $S_{e}(z_{k})$. You will show in Exercise 4 below that the elements of $t \in W_{k}$ cast votes for incorrect values. The majority vote will be the correct value if and only if $|V_{k}| > |W_{k}|$. The following theorem shows that this will be the case if $\operatorname{wt}(e)$ is small enough.
+\par
+
+\section*{(3.7) Theorem (Feng-Rao). Let \(e\) be an error vector satisfying}\addcontentsline{toc}{section}{(3.7) Theorem (Feng-Rao). Let \texorpdfstring{\(e\)}{e} be an error vector satisfying}
+% Source PDF p. 536
+
+\[
+2 \mathrm{wt} (e) <   n _ {k} = | N _ {k} |.
+\]
+
+Then $|V_k| > |W_k|$.
+
+\textbf{PROOF.} We have $|\Delta(e)| = \operatorname{wt}(e)$ by Proposition (2.7). Moreover, $\Delta_{k-1}$ and $W_{k}$ are disjoint subsets of $\Delta(e)$. Hence
+
+\[
+\left| \Delta_ {k - 1} \right| + \left| W _ {k} \right| \leq \operatorname{wt} (e).\tag{3.8}
+\]
+
+Given s in $N_{k}$, we either have $s \in \Sigma_{k-1}$ or $s \in \Delta_{k-1}$, and in the first case either $k \ominus s \in \Sigma_{k-1}$ or $k \ominus s \in \Delta_{k-1}$. By definition $\Gamma_{k}$ is the set of $s \in \Sigma_{k-1}$ such that $k \ominus s \in \Sigma_{k-1}$, and we know $\Gamma_{k} = V_{k} \cup W_{k}$. Hence $N_{k}$ is contained in the union of the four sets
+
+\[
+V _ {k}, W _ {k}, \{s \in \Sigma_ {k - 1}: k \ominus s \in \Delta_ {k - 1} \}, N _ {k} \cap \Delta_ {k - 1}.
+\]
+
+% Source PDF p. 537
+
+Since the last two sets have cardinality at most $|\Delta_{k - 1}|$,
+
+\[
+n _ {k} \leq | V _ {k} | + | W _ {k} | + 2 | \Delta_ {k - 1} |.\tag{3.9}
+\]
+
+From (3.8), $|\Delta_{k - 1}| \leq \mathrm{wt}(e) - |W_k|$. Substituting into (3.9), we get
+
+\[
+n _ {k} - 2 \mathrm{wt} (e) \leq | V _ {k} | - | W _ {k} |,
+\]
+
+which establishes the claim.
+
+Summarizing our discussions here, we have the following plan for the FRMV procedure. For each $t \in \Gamma_{k}$, write $t = s \oplus a$ for some $s \in \sigma_{k-1}$ and $a \geq 0$. Compute $\lambda(t)^{-1}\alpha(t)$ as in Lemma (3.5), using $f_{t} = F_{k-1}(s)z_{a}$. The correct value of $S_{e}(z_{k})$ will be the value obtained for the majority of the t, provided the hypothesis of Theorem (3.7) on the error e is satisfied. In Exercise 5 below, you will develop a pseudocode algorithm based on this informal description.
+
+We also have the following result.
+
+\textbf{(3.10) Corollary.} Provided that $\mathrm{wt}(e) \leq \lfloor (d_{FR}(C_a) - 1)/2 \rfloor$, we have $|V_k| > |W_k|$ for all $k > a$.
+
+\textbf{PROOF.} Recall that $d_{FR}(C_a) = \min\{n_b : b > a\}$. Under the assumption $\operatorname{wt}(e) \leq \lfloor (d_{FR}(C_a) - 1)/2 \rfloor$, the hypothesis of Theorem (3.7) will be satisfied for all k > a. \ensuremath{\square}
+
+In intuitive terms, Corollary (3.10) says all syndromes needed for BMS can be computed by the majority voting process provided that $\operatorname{wt}(e) \leq \lfloor(d_{FR}(C_a) - 1)/2\rfloor$. This is part of the proof of Theorem (2.20).
+
+An argument similar to the proof of Theorem (3.7) establishes the same conclusion with the weaker hypothesis $2|N_{k} \cap \Delta(e)| < n_{k}$. This shows that BMS decoding can often succeed even for error vectors of weight larger than $\left\lfloor \frac{d_{FR}(C_{a}) - 1}{2} \right\rfloor$. See Exercise 6 below.
+\par
+

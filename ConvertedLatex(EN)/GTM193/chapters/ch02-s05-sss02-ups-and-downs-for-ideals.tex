@@ -1,0 +1,41 @@
+\subsubsection*{2.5.3 Ups and Downs for Ideals}
+
+An important special case of the above is when a prime ideal $\mathfrak{P}$ of $\mathbb{Z}_L$ is given by an absolute two-element representation $\mathfrak{P} = p\mathbb{Z}_L + \beta \mathbb{Z}_L$. The above method gives a pseudo-basis $(\beta_j, \mathfrak{b}_j)$ for $\mathfrak{P}$. We can then apply Algorithm 2.3.11 to find a two-element relative representation $((1, \mathfrak{p}), (\alpha, \mathfrak{a}))$. However, we can obtain this representation more directly as follows.
+
+\noindent\textbf{Algorithm 2.5.3} (Prime Ideal Down). Given an absolute two-element representation of a prime ideal $\mathfrak{P} = p\mathbb{Z}_L + \alpha \mathbb{Z}_L$, this algorithm computes the prime ideal $\mathfrak{p}$ of $\mathbb{Z}_K$ below $\mathfrak{P}$ (the relative two-element representation will then simply be $\mathfrak{P} = \mathfrak{p}\mathbb{Z}_L + \alpha \mathbb{Z}_L$ ).
+
+1. [Compute $\mathcal{N}_{L/K}(\alpha)$ ] Using the subresultant algorithm and Section 2.2.2, compute $a \leftarrow \mathcal{N}_{L/K}(\alpha)$.
+
+% Source PDF p. 132
+
+2. [Easy case] If it is known in advance that p is unramified in $K/Q$ (for example, if P itself is unramified in $L/Q$ ), output $p \leftarrow pZ_{K} + aZ_{K}$ and terminate the algorithm.
+
+3. [Difficult case] Using [Coh0, Algorithm 6.2.9], compute the prime ideals $\mathfrak{p}_i$ of $\mathbb{Z}_K$ above $p$.
+
+4. [Loop] Using [Coh0, Algorithm 4.8.17], for each i compute $v_{i} \leftarrow v_{\mathfrak{p}_{i}}(a)$ until $v_{i} > 0$ (if no such i exists, there is an error). For this index i, set $p \leftarrow p_{i}$, output p, and terminate the algorithm.
+
+\noindent\textbf{Proof.} We note that for every prime ideal $\mathfrak{Q}$ of $\mathbb{Z}_L$ above $p$ and different from $\mathfrak{P}$, we have $v_{\mathfrak{Q}}(\alpha) = 0$. It follows that the relative norm $\mathcal{N}_{L / K}(\alpha)$ is of the form $\mathcal{N}_{L / K}(\alpha) = \mathfrak{p}^u\mathfrak{a}$, where $\mathfrak{a}$ is an ideal coprime to $p\mathbb{Z}_K$ and $u = v_{\mathfrak{P}}(\alpha)f(\mathfrak{P} / \mathfrak{p}) \geq 1$. Thus, if we know that $\mathfrak{p}$ is unramified, then $\mathfrak{P} \cap \mathbb{Z}_K = \mathfrak{p} = p\mathbb{Z}_K + \mathcal{N}_{L / K}(\alpha)\mathbb{Z}_K$ as can be seen, for example, by computing valuations at all prime ideals, proving the validity of step 2. If $\mathfrak{p}$ is ramified, the loop in step 4 gives a unique index $i$ such that $v_{\mathfrak{p}_i}(\mathcal{N}_{L / K}(\alpha)) > 0$, in other words the index $i$ for which $\mathfrak{p} = \mathfrak{p}_i$, proving the validity of step 4. Finally, we note that, if $\mathfrak{p} = \mathfrak{P} \cap \mathbb{Z}_K$, we have
+\[
+\fitvolume{$\displaystyle \mathfrak {P} = p \mathbb {Z} _ {L} + \alpha \mathbb {Z} _ {L} \subset \mathfrak {p} \mathbb {Z} _ {L} + \alpha \mathbb {Z} _ {L} \subset \mathfrak {P} + \alpha \mathbb {Z} _ {L} = \mathfrak {P};$}
+\]
+hence $\mathfrak{P} = ((1, \mathfrak{p}), (\alpha, \mathbb{Z}_K)) = \mathfrak{p}\mathbb{Z}_L + \alpha\mathbb{Z}_L$ is a relative two-element representation of $\mathfrak{P}$.
+
+Assume now that we have an integral pseudo-basis $(\omega_{i},\mathfrak{a}_{i})$ of $Z_{L}$ and an ideal I of $Z_{L}$ given by a pseudo-basis $(\beta_{i},\mathfrak{b}_{i})$. Computing the intersection $I\cap Z_{K}$ is very easy. If not already in this form, use Algorithm 1.6.2 to compute the HNF of the given pseudo-basis, obtaining a new pseudo-basis $(\beta_{i}^{\prime},\mathfrak{b}_{i}^{\prime})$. By definition of the HNF we have $\beta_{i}^{\prime}=1$, and so $I\cap Z_{K}=\mathfrak{b}_{1}^{\prime}$. This of course assumes that the integral pseudo-basis for $Z_{L}$ is always chosen such that $\omega_{1}=1$.
+
+If $I = \mathfrak{P}$ is a prime ideal given by a two-element representation $\mathfrak{P} = ((1, \mathfrak{p}), (\alpha, \mathfrak{a}))$, we need not do this since $\mathfrak{P} \cap \mathbb{Z}_K = \mathfrak{p}$.
+
+Finally, if $\mathfrak{P}$ is a prime ideal given by an absolute two-element representation $\mathfrak{P} = p\mathbb{Z}_L + \alpha \mathbb{Z}_L$, we apply Algorithm 2.5.3 to compute $\mathfrak{p} = \mathfrak{P} \cap \mathbb{Z}_K$.
+
+Conversely, let c be an ideal of $Z_{K}$. To compute the ideal $cZ_{L}$ as a relative HNF representation is trivial thanks to the chosen representation: if $(\omega_{i},\mathfrak{a}_{i})$ is a pseudo-basis of $Z_{L}$, then $(\omega_{i},\mathfrak{c}\mathfrak{a}_{i})$ is a pseudo-basis of $cZ_{L}$. In fact, since this ideal is now considered as an ideal of $Z_{L}$, it will be represented as a pseudo-matrix on the $\omega_{i}$ (and not on the $\theta^{i-1}$ ), and the matrix component will simply be the $n\times n$ identity matrix, and the ideals will be the $c\mathfrak{a}_{i}$. If we also want an absolute HNF representation, we use the method explained in Section 2.5.2. In other words, we use the following algorithm.
+
+\noindent\textbf{Algorithm 2.5.4} (Ideal Up in Absolute HNF). Let $(\omega_j, \mathfrak{a}_j)_{1 \leq j \leq n}$ be a pseudo-basis of $\mathbb{Z}_L$ and let $(\eta_k)$ be an absolute $\mathbb{Z}$-basis of $\mathbb{Z}_L$, not necessarily coming from the pseudo-basis nor in HNF. Given an ideal c of $Z_{K}$, this algorithm computes the absolute HNF representation of the ideal $cZ_{L}$ of $Z_{L}$ with respect to the $(\eta_{k})$.
+
+% Source PDF p. 133
+
+1. [Compute relative HNF] For all $j$ set $\mathfrak{c}_j \leftarrow \mathfrak{a}_j\mathfrak{c}$ and let $(\gamma_{i,j})_i$ be a $\mathbb{Z}$-basis of $\mathfrak{c}_j$; then for all $i$ and $j$ set $\alpha_{i,j} \leftarrow \omega_j\gamma_{i,j}$.
+
+2. [Compute absolute HNF] For all i and j, let $M_{(i,j)}$ be the column vector of the coordinates of $\alpha_{i,j}$ on the $\eta_{k}$, and let M be the matrix whose columns, indexed by pairs $(i,j)$, are the $M_{(i,j)}$. Output the HNF of the matrix M and terminate the algorithm.
+
+Finally, if c is a prime ideal of $Z_{K}$, and we want to know the prime ideals above c in $Z_{L}$ or the factorization of $cZ_{L}$, we apply Algorithm 2.4.13.
+\par
+

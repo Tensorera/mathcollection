@@ -1,0 +1,48 @@
+\subsubsection*{1.5.2 Operations on Modules and Maps}
+
+As in the absolute case, the existence of an HNF algorithm (including an essential uniqueness statement) allows us to perform all of the standard operations on finitely generated, torsion-free modules. Let M and N be two such modules, assumed to be inside a larger module.
+
+(1) To compute $M + N$, we simply compute the HNF of the concatenation of the HNF pseudo-bases of $M$ and $N$.
+
+(2) To check whether $M = N$, we simply check that the HNF of $M$ and that of $N$ are the same (this is of course the essential place where we need a unique HNF representative).
+
+(3) To check whether $N \subset M$, we check that the HNF of $M + N$ and that of $M$ are the same. Depending on the context, however, there may be faster methods.
+
+(4) To compute the product $MN$ when this makes sense, we form all the possible products of the generators and their corresponding ideals, and compute the HNF of the resulting pseudo-matrix. Usually, however, there are faster methods. For example, if $M$ is an ideal given by a pseudo-two-element representation (see Definition 2.3.6) and if $N$ is given in HNF, we must only multiply the generators and ideals of $N$ by the two pseudo-elements of $M$.
+
+(5) To compute the image and the kernel of a map $f$ from $N$ to $M$, we proceed as follows. Let $(\omega_j', \mathfrak{a}_j')_j$ and $(\omega_i, \mathfrak{a}_i)_i$ be pseudo-bases of $N$ and $M$, respectively, and let $A$ be the matrix of $f$ in these pseudo-bases. Since $(f(\omega_j'), \mathfrak{a}_j')_j$ is a pseudo-generating set for the image of $f$ (note that the ideals $\mathfrak{a}_j'$ have not changed), we compute the HNF of $(A, (\mathfrak{a}_j'))$ using Algorithm 1.4.7 and thus obtain a pseudo-basis of the image of $f$. According to Theorem 1.4.6, the pseudo-matrix $(U_j, \mathfrak{b}_j)_{1 \leq j \leq k-n}$ gives a pseudo-basis of the kernel of f, where U is the transformation matrix given by Theorem 1.4.6.
+
+% Source PDF p. 52
+
+(6) Computing the intersection $M \cap N$ of two modules is slightly more difficult. In [Coh0, Exercise 18 of Chapter 4], we have given a possible solution. However, the following algorithm is more elegant and useful also over $\mathbb{Z}$. (I thank D. Ford for having pointed it out to me, together with a reference to [Zim].)
+
+\noindent\textbf{Algorithm 1.5.1} (Intersection of Modules). Let M and N be two modules of the same rank n given by some pseudo-generating sets. This algorithm computes an HNF pseudo-basis for $M \cap N$.
+
+1. [Compute pseudo-bases of M and N] Using Algorithm 1.4.7, compute the HNF $(A,I)$ and $(B,J)$ of the modules M and N, with $I=(\mathfrak{a}_{i})$ and $J=(\mathfrak{b}_{j})$ (only a pseudo-basis is necessary, not the HNF).
+
+2. [Compute HNF of big matrix] Let $C$ be the block matrix
+\[
+\fitvolume{$\displaystyle C = \left( \begin{array}{c c} A & 0 \\ A & B \end{array} \right) .$}
+\]
+Using Algorithm 1.4.7, compute the HNF $(H, (\mathfrak{c}_j))$ of the pseudo-matrix $(C, (I|J))$.
+
+3. [Terminate] Let $H_{1}$ be the upper-left $n \times n$ submatrix of H, and let $J_{1}$ be the first n ideals ( $c_{j}$ ). Output the pseudo-matrix ( $H_{1}, J_{1}$ ) as representing a pseudo-basis of $M \cap N$ and terminate the algorithm.
+
+\noindent\textbf{Proof.} The HNF reduction done in step 2 can be written in block matrix form,
+\[
+\fitvolume{$\displaystyle \left( \begin{array}{c c} A & 0 \\ A & B \end{array} \right) \left( \begin{array}{c c} U _ {1} & U _ {2} \\ U _ {3} & U _ {4} \end{array} \right) = \left( \begin{array}{c c} H _ {1} & H _ {2} \\ 0 & H _ {4} \end{array} \right) ,$}
+\]
+with the additional conditions $u_{i,j} \in \mathfrak{a}_i\mathfrak{c}_j^{-1}$ and $\mathfrak{a} = \det(U)\mathfrak{c}$, with notation similar to that of Theorem 1.4.6.
+
+This implies in particular that $H_{1} = AU_{1}$ and $AU_{1} + BU_{3} = 0$. Thus, if $V_{j}$ is the jth column of $U_{1}$, we have $(\mathfrak{c}_{j}V_{j})_{i} \subset \mathfrak{a}_{i}$, hence $c_{j}AV_{j} \subset M$ since $(A, (\mathfrak{a}_{i}))$ is a pseudo-matrix for M. It follows that the module defined by $(H_{1}, J_{1})$ is a submodule of M. But since $BU_{3} = -AU_{1}$, the same reasoning on B and $U_{3}$ shows that it is also a submodule of N; hence it is a submodule of $M \cap N$.
+
+Conversely, an element of $M \cap N$ can be represented as $AX = -BY$ for some vectors $X = (x_i)$ and $Y = (y_j)$ such that $x_i \in \mathfrak{a}_i$ and $y_j \in \mathfrak{b}_j$. It follows that the vector $\left(\frac{X}{Y}\right)$ belongs to the kernel of the pseudo-matrix $((A|B), (I|J))$, and Theorem 1.4.6 (5) tells us that this vector will be in the image of $\left(\left(\frac{U_1}{U_3}\right), J_1\right)$. In particular, $X$ will be in the image of $(U_1, J_1)$; hence our initial element will be in the image of $(AU_1, J_1) = (H_1, J_1)$, as was to be proved.
+
+% Source PDF p. 53
+
+(1) We have given the algorithm for two modules of the same rank $n$, because this is the only application that we have in mind (ideals in relative extensions), but the algorithm can easily be generalized to the case where the ranks are different (Exercise 12).
+
+(2) In step 3, if we let $H_4$ be the lower-right $n \times n$ submatrix of $H$ and $J_2$ the last $n$ ideals $(\mathfrak{b}_j)$, the same proof shows that $(H_4, J_2)$ is a pseudo-matrix giving a pseudo-basis of $M + N$.
+\par
+% Source PDF p. 53
+

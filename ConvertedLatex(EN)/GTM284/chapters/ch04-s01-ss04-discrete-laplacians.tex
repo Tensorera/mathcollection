@@ -1,0 +1,182 @@
+\subsection*{4.1.4 Discrete Laplacians}\addcontentsline{toc}{subsection}{4.1.4 Discrete Laplacians}
+% Source PDF p. 81
+
+As a final class of examples, we consider some operators on the discrete Hilbert space $\ell^2 (\mathbb{Z}^n)$ that arise in the context of solid-state physics.
+
+To define a discrete analog of the Laplacian, we start by writing the one-dimensional Laplacian as the limit of a difference quotient,
+
+\[
+- \Delta f (x) = \lim _ {h \to 0} \frac {2 f (x) - f (x + h) - f (x - h)}{h ^ {2}}.
+\]
+
+This formula suggests that the discrete analog of the Laplacian on a regular lattice should be defined by freezing h at a nonzero value equal to the lattice spacing. For example, on $\ell^{2}(\mathbb{Z}^{n})$ we would set h = 1 and define
+
+\[
+- \Delta_ {\mathbb {Z} ^ {n}} f (k):= \sum_ {m \in \mathbb {Z} ^ {n}: | k - m | = 1} (f (k) - f (m)).\tag{4.10}
+\]
+
+Note that the sum is finite. For each $k \in \mathbb{Z}^n$, it includes the $2n$ nearest neighbors in the lattice. It is clear from the triangle inequality that
+
+\[
+\left\| - \Delta_ {\mathbb {Z} ^ {n}} \right\| \leq 4 n.
+\]
+
+% Source PDF p. 82
+
+We can therefore see that $-\Delta_{Z^{n}}$ is self-adjoint just by checking symmetry,
+
+\[
+\begin{array}{l} \langle f, - \Delta_ {\mathbb {Z} ^ {n}} g \rangle = \sum_ {k, m: | k - m | = 1} \overline {{f (k)}} (g (k) - g (m)) \\ \qquad = \sum_ {k, m: | k - m | = 1} \overline {{(f (m) - f (k))}} g (m) \\ \qquad = \langle - \Delta_ {\mathbb {Z} ^ {n}} f, g \rangle. \end{array}
+\]
+
+To determine the spectrum of $-\Delta_{\mathbb{Z}^n}$, we use the discrete Fourier transform $\mathcal{F}: L^2(\mathbb{T}^n) \to \ell^2(\mathbb{Z}^n)$, given by
+
+\[
+\mathcal {F} [ h ] (k) = (2 \pi) ^ {- n / 2} \int_ {\mathbb {T} ^ {n}} e ^ {- i k \cdot \theta} h (\theta) d ^ {n} \theta,
+\]
+
+where $T^{n}:= (\mathbb{R}/2\pi\mathbb{Z})^{n}$. This map is unitary, with inverse given by the Fourier series,
+
+\[
+\mathcal {F} ^ {*} [ f ] (\theta) = (2 \pi) ^ {- n / 2} \sum_ {k \in \mathbb {Z} ^ {n}} e ^ {i k \cdot \theta} f (k).
+\]
+
+For $g\in L^{2}(\mathbb{T}^{n})$, we compute
+
+\[
+\begin{array}{l} - \Delta_ {\mathbb {Z} ^ {n}} \mathcal {F} [ g ] (k) = \sum_ {| k - m | = 1} (2 \pi) ^ {- n / 2} \int_ {\mathbb {T} ^ {n}} \Bigl (e ^ {- i k \cdot \theta} - e ^ {- i m \cdot \theta} \Bigr) g (\theta)   d ^ {n} \theta \\ = (2 \pi) ^ {- n / 2} \int_ {\mathbb {T} ^ {n}} e ^ {- i k \cdot \theta} \sum_ {j = 1} ^ {n} \Bigl (2 - e ^ {- i \theta_ {j}} - e ^ {i \theta_ {j}} \Bigr) g (\theta)   d ^ {n} \theta \\ = \sum_ {j = 1} ^ {n} \mathcal {F} [ (2 - 2 \cos \theta_ {j}) g ] (k). \end{array}
+\]
+
+Thus $\mathcal{F}$ gives a unitary equivalence between $-\Delta_{\mathbb{Z}^n}$ and the multiplication operator $M_H$ acting on $L^2 (\mathbb{T}^n)$, for the function
+
+\[
+H (\theta):= \sum_ {j = 1} ^ {n} (2 - 2 \cos \theta_ {j}).
+\]
+
+It follows from Theorem 4.5 that
+
+\[
+\sigma (- \Delta_ {\mathbb {Z} ^ {n}}) = [ 0, 4 n ].
+\]
+
+% Source PDF p. 83
+
+Discrete operators like $-\Delta_{Z^{n}}$ are frequently used as models for problems in crystallography. These models are highly simplified from a physical point of view, and yet their mathematical behavior can be extremely complex. One of the more famous examples of this complexity arises as a discrete model for the problem of electrons in a two-dimensional lattice, subject to a constant magnetic field applied perpendicular to the lattice. Physicist P. G. Harper proposed in 1955 [42] to model this system using a quantum Hamiltonian operator $H_{\alpha}$ acting on $\ell^{2}(\mathbb{Z}^{2})$, given by
+
+\[
+\begin{array}{c} H _ {\alpha} u (m _ {1}, m _ {2}):= u (m _ {1} + 1, m _ {2}) + u (m _ {1} - 1, m _ {2}) \\ \qquad + e ^ {- 2 \pi i \alpha m _ {1}} u (m _ {1}, m _ {2} + 1) + e ^ {2 \pi i \alpha m _ {1}} u (m _ {1}, m _ {2} - 1), \end{array}
+\]
+
+where $\alpha \in [0,1]$. The parameter $\alpha$ represents the strength of the magnetic field. It is easy to check that $H_{\alpha}$ is bounded and self-adjoint. The $\alpha = 0$ case reduces to $H_0 = \Delta_{\mathbb{Z}^2} + 4$.
+
+Harper's model is relatively easy to analyze when $\alpha$ is rational. If $\alpha = p / q$ with $p, q \in \mathbb{N}$, then $H_{\alpha}$ is periodic in both dimensions, with a fundamental cell of size $q \times 1$, as illustrated in Figure 4.1. To analyze the spectrum, we can adapt the discrete Fourier transform to this periodic structure. Define the map $U: \ell^2(\mathbb{Z}^2) \to L^2(\mathbb{T}^2, \mathbb{C}^q)$ by
+
+\[
+(U f) _ {j} (\theta) = \frac {1}{2 \pi} \sum_ {k \in \mathbb {Z} ^ {2}} e ^ {- i k \cdot \theta} f (j - 1 + q k _ {1}, k _ {2}).
+\]
+
+Note that the jth component of $Uf$ is the standard Fourier transform of the restriction of $f$ to the jth site in each cell. This map $U$ is a special case of the Floquet transform (also called Bloch–Floquet), which is a fundamental tool in periodic spectral theory.
+
+\begin{center}
+\includegraphics[width=.72\linewidth,height=.36\textheight,keepaspectratio]{images/9651811c4eb12b1748bb01cd3da7ad178f0cc8f654388a5f07abbcdac5b773c0.jpg}
+\par\small \noindent\textbf{Fig. 4.1} Fundamental cell for $H_{\alpha}$ when $q = 5$
+\end{center}
+
+It is straightforward to check that $U$ is unitary. To define its inverse, we write
+
+\[
+U ^ {*} g (m _ {1}, m _ {2}) = \frac {1}{2 \pi} \int_ {\mathbb {T} ^ {2}} e ^ {i k \theta_ {1} + i m _ {2} \theta_ {2}} g _ {j} (\theta) d ^ {2} \theta,
+\]
+
+where $m_1 = j - 1 + qk$, with $k \in \mathbb{Z}$ and $j = 0, 1, \ldots, q - 1$. The inversion formula for Fourier series implies that $U^* = U^{-1}$.
+
+% Source PDF p. 84
+
+We can work out the spectrum of $H_{\alpha}$ (still assuming $\alpha = p/q$ ) by computing $U H_{\alpha} U^{*}$. It is helpful to write $H_{\alpha}$ in terms of shift operators, as
+
+\[
+H _ {\alpha} = S _ {1} + S _ {1} ^ {*} + e ^ {- 2 \pi i p m _ {1} / q} S _ {2} + e ^ {2 \pi i p m _ {1} / q} S _ {2} ^ {*},\tag{4.11}
+\]
+
+where
+
+\[
+S _ {1} u (m _ {1}, m _ {2}):= u (m _ {1} + 1, m _ {2}), \qquad S _ {2} u (m _ {1}, m _ {2}):= u (m _ {1}, m _ {2} + 1).
+\]
+
+Under conjugation by U, $S_{2}$ behaves like an ordinary shift of Fourier series,
+
+\[
+U S _ {2} U ^ {*} g (\theta) = e ^ {i \theta_ {2}} g (\theta).\tag{4.12}
+\]
+
+The action of $S_{1}$ is slightly more complicated. Setting $m_{1} = j - 1 + qk$ as above, we have
+
+\[
+\begin{array}{l} (S _ {1} U ^ {*} g) (\theta) = U ^ {*} g (j + q k) \\ \qquad = \left\{ \begin{array}{l l} \frac {1}{2 \pi} \int_ {\mathbb {T} ^ {2}} e ^ {i k \theta_ {1} + i m _ {2} \theta_ {2}} g _ {j + 1} (\theta) d ^ {2} \theta, & j <   q, \\ \frac {1}{2 \pi} \int_ {\mathbb {T} ^ {2}} e ^ {i (k + 1) \theta_ {1} + i m _ {2} \theta_ {2}} g _ {1} (\theta) d ^ {2} \theta, & j = q. \end{array} \right. \end{array}
+\]
+
+Applying $U$ then gives
+
+\[
+(U S _ {1} U ^ {*} g) j (\theta) = \left\{ \begin{array}{l l} g _ {j + 1} (\theta), & j <   q, \\ e ^ {i \theta_ {1}} g _ {1} (\theta), & j = q. \end{array} \right.\tag{4.13}
+\]
+
+By using (4.12) and (4.13) together with (4.11), we can see that $U$ conjugates $H_{\alpha}$ to a matrix multiplication operator $\widetilde{A}$ on $L^2 (\mathbb{T}^2,\mathbb{C}^q)$. This has the form
+
+\[
+[ \widetilde {A} g ] _ {i} (\theta) = \sum_ {j = 1} ^ {q} A _ {i j} (\theta) g _ {j} (\theta),
+\]
+
+where $A(\theta)$ is the self-adjoint matrix-valued function
+
+\[
+A (\theta):= \left( \begin{array}{c c} 0 & e ^ {i \theta_ {1}} \\ I _ {q - 1} & 0 \end{array} \right) + \left( \begin{array}{c c} 0 & I _ {q - 1} \\ e ^ {- i \theta_ {1}} & 0 \end{array} \right) + D (\theta_ {2}),
+\]
+
+with $I_{q - 1}$ the $(q - 1)$-dimensional identity matrix, and $D(\theta_2)$ the $q \times q$ diagonal matrix given by
+
+\[
+[ D (\theta_ {2}) ] _ {i j} = 2 \cos \biggl (\frac {2 \pi (j - 1) p}{q} - \theta_ {2} \biggr) \delta_ {i j}.
+\]
+
+% Source PDF p. 85
+
+Using the continuity of $A(\theta)$ and compactness of $T^{2}$, it is straightforward to check that $\widetilde{A}-\lambda$ is invertible if and only if the $2\times2$ matrix $A(\theta)-\lambda$ is invertible for all $\theta\in T^{2}$. Therefore, for $\alpha=p/q$ we may conclude that
+
+\[
+\sigma (H _ {\alpha}) = \bigcup_ {\theta \in \mathbb {T} ^ {2}} \sigma (A (\theta)).\tag{4.14}
+\]
+
+For example, in the case p = 1 and q = 2,
+
+\[
+A (\theta) = \left( \begin{array}{c c} 2 \cos \theta_ {2} & 1 + e ^ {i \theta 1} \\ 1 + e ^ {- i \theta_ {2}} & - 2 \cos \theta_ {2} \end{array} \right).
+\]
+
+The eigenvalues of $A(\theta)$ are
+
+\[
+\lambda_ {\pm} (\theta) = \pm \sqrt {2 + 2 \cos (\theta_ {1}) + 4 \cos^ {2} (\theta_ {2})},
+\]
+
+and therefore
+
+\[
+\sigma (H _ {1 / 2}) = \left[ - \sqrt {8}, \sqrt {8} \right].
+\]
+
+In his 1976 PhD thesis, Douglas Hofstadter [45] performed numerical calculations which first revealed the intricate structure of $\sigma(H_{\alpha})$ for rational $\alpha$. His work included a two-dimensional plot of these spectra, now known as the “Hofstadter butterfly,” which is illustrated in Figure 4.2.
+
+\begin{center}
+\includegraphics[width=.72\linewidth,height=.36\textheight,keepaspectratio]{images/c2666cf951abdba33ebb306c348203f8c828cbf179bd8c07eebf60de83a1741a.jpg}
+\par\small \noindent\textbf{Fig. 4.2} The spectrum of $H_{\alpha}$ is plotted horizontally for rational values of $\alpha$ ranging from 0 to 1 on the vertical axis
+\end{center}
+
+% Source PDF p. 86
+
+This plot illustrates the possibility of extreme instability of the spectrum under perturbations. One might imagine that the intricate structure of the spectral bands is an artifact of Harper's simplified model. However, in 2013 such patterns were observed in nature by several independent research groups. These experiments involved graphene, an exotic material consisting of carbon atoms arranged in a two-dimensional hexagonal lattice that is only one atom thick.
+
+Determining the spectrum of $H_{\alpha}$ for $\alpha$ irrational is a much more difficult problem than the calculation used to create Figure 4.2. Hofstadter's work gave support to an earlier conjecture by Mark Azbel that $\sigma(H_{\alpha})$ is a Cantor set for irrational values of $\alpha$, and thus has measure zero. This conjecture, later popularized by Mark Kac and Barry Simon as the “ten-martini” problem, was finally proven by Artur Avila and Svetlana Jitomirskaya in 2009 [6].
+\par
+

@@ -1,0 +1,44 @@
+\section*{The Field Isomorphism Problem.}\addcontentsline{toc}{section}{The Field Isomorphism Problem.}
+% Source PDF p. 197
+
+The second problem is the isomorphism problem. Given two number fields K and L as before, determine whether or not they are isomorphic. This is of course equivalent to K and L having the same degree and K being a subfield of L, so the solution to this problem follows immediately from that of the subfield problem. Since this problem is very important, we give explicitly the two algorithms corresponding to the last two methods (the LLL method can of course also be used). For still another method, see [Poh3].
+
+\par\medskip\noindent\textbf{Algorithm 4.5.5} (Field Isomorphism Using Linear Algebra). Let $A(X)$ and $B(X)$ be primitive irreducible polynomials in Z[X] of the same degree n defining number fields K and L. This algorithm determines whether or not K is isomorphic to L, and if it is, gives an explicit isomorphism.
+
+\par\noindent\textbf{1. [Reduce to algebraic integers]} Set $a \leftarrow \ell(A)$, $b \leftarrow \ell(B)$ (the leading terms of $A$ and $B$), and set $A(X) \leftarrow a^{m-1}A(X/a)$ and $B(X) \leftarrow b^{n-1}B(X/b)$.
+
+\par\noindent\textbf{2. [Check discriminants]} Compute $d(A)$ and $d(B)$ using Algorithm 3.3.7), and check whether $d(A)/d(B)$ is a square in Q using essentially Algorithm 1.7.3.
+
+% Source PDF p. 198
+
+If this is not the case, output NO and terminate the algorithm. If for some reason $d(K)$ and $d(L)$ are known or cheaply computed, replace this check by $d(K) = d(L)$.
+
+\par\noindent\textbf{3. [Compute roots]} Using Algorithm 3.6.6, compute the complex roots $\alpha_{i}$ and $\beta_{i}$ of $A(X)$ and $B(X)$ to a reasonable accuracy (it may be necessary to have more accuracy in the later steps).
+
+4. [Loop on $\phi$ ] For each permutation $\phi$ of $[1, n]$ execute steps 5 and 6. If all the permutations have been examined without termination of the algorithm, output NO and terminate the algorithm.
+
+5. [Check $s_{1} \in Z$ ] Let $s_{1} \leftarrow \sum_{1 \leq i \leq n} \alpha_{\phi(i)} \beta_{i}$. If $s_{1}$ is not close to an integer (this is a rigorous statement, since it depends only on the chosen approximations to the roots), take the next permutation $\phi$ in step 4.
+
+Otherwise, check whether $s_{h} \leftarrow \sum_{1 \leq i \leq n} \alpha_{\phi(i)} \beta_{i}^{h}$ are also close to an integer for $h = 2, \ldots, n - 1$. As soon as this is not the case, take the next map $\phi$ in step 4.
+
+\par\noindent\textbf{6. [Compute polynomial]} (Here the $s_h$ are all close to integers.) Set $s_h \leftarrow \lfloor s_h \rfloor$ (the nearest integer to $s_h$). Compute by induction $t_k \leftarrow \operatorname{Tr}_{L/\mathbb{Q}}(\beta_1^k)$ for $0 \leq k \leq 2n - 2$, and using Algorithm 2.2.1 or a Gauss-Bareiss variant, find the unique solution to the linear system $\sum_{0 \leq j < n} x_j t_{j + h} = s_h$ for $0 \leq h < n$. (We know that $d(B)x_j \in \mathbb{Z}$, so we can avoid rational arithmetic.) Now set $P(X) \leftarrow \sum_{0 \leq j < n} x_j X^j$.
+
+\par\noindent\textbf{7. [Finished?]} Using the variant of Horner's rule explained in Section 4.5.1, check whether $A(P(X)) \equiv 0 \pmod{B(X)}$. If this is the case, then output YES, and also output the polynomial $P(bX) / a$ which gives the isomorphism explicitly, and terminate the algorithm. Otherwise, using Algorithm 3.6.6 recompute the roots $\alpha_{i}$ and $\beta_{i}$ to a greater accuracy and go to step 5.
+
+\par\medskip\noindent\textbf{Algorithm 4.5.6} (Field Isomorphism Using Polynomial Factorization). Let $A(X)$ and $B(X)$ be primitive irreducible polynomials in Z[X] of the same degree n defining number fields K and L. This algorithm determines whether or not K is isomorphic to L, and if it is, gives an explicit isomorphism.
+
+\par\noindent\textbf{1. [Reduce to algebraic integers]} Set $a \leftarrow \ell(A)$, $b \leftarrow \ell(B)$ (the leading terms of $A$ and $B$), and set $A(X) \leftarrow a^{m-1}A(X/a)$ and $B(X) \leftarrow b^{n-1}B(X/b)$.
+
+\par\noindent\textbf{2. [Check discriminants]} Compute $d(A)$ and $d(B)$ using Algorithm 3.3.7), and check whether $d(A)/d(B)$ is a square in Q using a slightly modified version of Algorithm 1.7.3. If this is not the case, output NO and terminate the algorithm. If for some reason $d(K)$ and $d(L)$ are known or cheaply computed, check instead that $d(K)=d(L)$.
+
+3. [Factor in $L[X]$ ] Using Algorithm 3.6.4, let $A = \prod_{1 \leq i \leq g} A_i$ be a factorization of $A$ into irreducible factors in $L[X]$, where without loss of generality we may assume the $A_i$ monic.
+
+\par\noindent\textbf{4. [Conclude]} If no $A_{i}$ has degree equal to 1, then output NO otherwise output YES, and if we write $A_{i} = X - g_{i}(\beta)$ where $\beta$ is a root of B such that
+
+% Source PDF p. 199
+
+$L = \mathbb{Q}(\beta)$, also output the polynomial $g_{i}(bX)/a$ which explicitly gives the isomorphism. Terminate the algorithm.
+
+For the field isomorphism problem, there is a different method which works sufficiently often that it deserves to be mentioned. We have seen that Algorithm 4.4.12 gives a defining polynomial for a number field which is almost canonical. Hence, if we apply this algorithm to two polynomials A and B, then, if the corresponding number fields are isomorphic, there is a good chance that the polynomials output by Algorithm 4.4.12 will be the same. If they are the same, this proves that the fields are isomorphic (and we can easily recover explicitly the isomorphism if desired). If not, it does not prove anything, but we can expect that they are not isomorphic. We must then apply one of the rigorous methods explained above to prove this.
+\par
+

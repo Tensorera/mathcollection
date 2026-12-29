@@ -1,0 +1,245 @@
+\subsection*{9.7 The Poisson Process}\addcontentsline{toc}{subsection}{9.7 The Poisson Process}
+% Source PDF p. 194
+
+In this section, we introduce and study the Poisson process, which is one of the most important random processes in probability theory (together with Brownian motion, which will be studied in Chapter 14). The study of the Poisson process will illustrate many of the preceding results about independence.
+
+Throughout this section, we fix a parameter $\lambda > 0$. Let $U_{1}, U_{2}, \ldots$ be a sequence of independent and identically distributed random variables following the exponential distribution with parameter $\lambda$, which has density $\lambda e^{-\lambda x}$ on $\mathbb{R}_{+}$ (Section 9.4 tells us that we can construct such a sequence!). We then set, for every $n \in \mathbb{N}$,
+
+\[
+\adjustbox{max width=1\linewidth}{$\displaystyle T _ {n} = U _ {1} + U _ {2} + \dots + U _ {n},$}
+\]
+
+and, for every real $t \geq 0$,
+
+\[
+\adjustbox{max width=1\linewidth}{$\displaystyle N _ {t} = \sum_ {n = 1} ^ {\infty} \mathbf {1} _ {\{T _ {n} \leq t \}} = \sup \{n \in \mathbb {N}: T _ {n} \leq t \}$}
+\]
+
+with the usual convention $\sup\varnothing=0$. Note that $T_{n}\longrightarrow\infty$ a.s. as $n\to\infty$ (as a consequence of Proposition 9.14). Thus, by disregarding the set of zero probability where the sequence $(T_{n})$ is bounded, we can assume that $N_{t}<\infty$ for every $t\geq0$ and $\omega\in\Omega$. Similarly, since the random variables $U_{i}$ are positive a.s., we can also assume that $0<T_{1}(\omega)<T_{2}(\omega)<\cdots$ for every $\omega\in\Omega$.
+
+For every fixed $\omega$, the function $t \longrightarrow N_{t}(\omega)$ vanishes at 0, is increasing and right-continuous, and increases only by jumps of size 1 (see Fig. 9.1). Such a function is called a counting function. We also note that $N_{t} \longrightarrow \infty$ as $t \to \infty$.
+\par
+% Source PDF p. 194
+
+\noindent\textbf{Definition 9.18} The collection $(N_{t})_{t\geq0}$ is called the Poisson process of parameter $\lambda$.
+
+The Poisson process is very often used in applied probability models, for instance in queueing theory, where $N_{t}$ represents the number of customers arriving at a server before time t. The fact that the exponential distribution is chosen to model the period between two successive arrivals of customers is related to the property of lack of memory of this distribution (see Section 8.1.5). Roughly speaking, this property says that, for any given time $t \geq 0$, the time between t and the next arrival of a customer has always the same distribution independently of what has happened before time t (we will formulate this in more precise mathematical terms in Theorem 9.21 below).
+\par
+% Source PDF p. 194
+
+\noindent\textbf{Proposition 9.19} For every integer $n \geq 1$, $T_{n}$ follows the Gamma $\Gamma(n, \lambda)$ distribution, with density
+
+\[
+\adjustbox{max width=1\linewidth}{$\displaystyle p (x) = \frac {\lambda^ {n}}{(n - 1) !} x ^ {n - 1} e ^ {- \lambda x} \mathbf {1} _ {\mathbb {R} _ {+}} (x).$}
+\]
+
+% Source PDF p. 195
+
+\begin{center}\includegraphics[width=.86\linewidth,height=.48\textheight,keepaspectratio]{images/350c465b1cf331295b6b4639b60ad37f2ae27fb00c4fcc9cc367f3cf18ec8fa7.jpg}\end{center}
+
+\noindent\textbf{Fig. 9.1} Representation of the Poisson process. The quantities $T_{1}, T_{2} - T_{1}, T_{3} - T_{2}, \ldots$ are independent exponential random variables with parameter $\lambda$
+
+For every t > 0, $N_{t}$ follows the Poisson distribution with parameter $\lambda t$:
+
+\[
+\adjustbox{max width=1\linewidth}{$\displaystyle \mathbb {P} (N _ {t} = k) = \frac {(\lambda t) ^ {k}}{k !} e ^ {- \lambda t}, \quad \forall k \in \mathbb {N}.$}
+\]
+
+\noindent\textbf{Proof} For the first assertion, we note that the exponential distribution with parameter $\lambda$ is just the the $\Gamma(1,\lambda)$ distribution, and we use the results about sums of independent random variables following Gamma distributions that are stated at the end of the preceding section.
+
+To get the second assertion, we first write $\mathbb{P}(N_{t}=0)=\mathbb{P}(T_{1}>t)=e^{-\lambda t}$, and then, for every $k\geq1$,
+
+\[
+\adjustbox{max width=1\linewidth}{$\displaystyle \begin{array}{>{\displaystyle}l} \mathbb {P} (N _ {t} = k) = \mathbb {P} (T _ {k} \leq t <   T _ {k + 1}) \\ \qquad = \mathbb {P} (T _ {k} \leq t) - \mathbb {P} (T _ {k + 1} \leq t) \\ \qquad = \int_ {0} ^ {t} \frac {\lambda^ {k}}{(k - 1) !} x ^ {k - 1} e ^ {- \lambda x}   \mathrm{d} x - \int_ {0} ^ {t} \frac {\lambda^ {k + 1}}{k !} x ^ {k} e ^ {- \lambda x}   \mathrm{d} x \\ \qquad = \frac {(\lambda t) ^ {k}}{k !} e ^ {- \lambda t}, \end{array}$}
+\]
+
+where the last equality follows from an integration by parts.
+
+We will now state a first important result about the Poisson process. We need to introduce the notion of conditional probability given an event (much more about conditioning will be found in Chapter 11). If $B \in A$ is such that $\mathbb{P}(B) > 0$, we define a new probability measure on $(\Omega, \mathcal{A})$, which is called the conditional probability knowing B and denoted by $\mathbb{P}(\cdot \mid B)$, by setting, for every $A \in A$,
+
+% Source PDF p. 196
+
+\[
+\adjustbox{max width=1\linewidth}{$\displaystyle \mathbb {P} (A \mid B) = \frac {\mathbb {P} (A \cap B)}{\mathbb {P} (B)}.$}
+\]
+
+For every nonnegative random variable $X$, the expected value of $X$ under $\mathbb{P}(\cdot \mid B)$ is denoted by $\mathbb{E}[X \mid B]$, and it is straightforward to verify that
+
+\[
+\adjustbox{max width=1\linewidth}{$\displaystyle \mathbb {E} [ X \mid B ] = \frac {\mathbb {E} [ X \mathbf {1} _ {B} ]}{\mathbb {P} (B)}.$}
+\]
+\par
+% Source PDF p. 196
+
+\noindent\textbf{Proposition 9.20} Let t > 0 and $n \in \mathbb{N}$. Under the conditional probability $\mathbb{P}(\cdot \mid N_t = n)$, the random vector $(T_1, T_2, \ldots, T_n)$ has density
+
+\[
+\adjustbox{max width=1\linewidth}{$\displaystyle \frac {n !}{t ^ {n}} \mathbf {1} _ {\{0 <   s _ {1} <   s _ {2} <   \dots <   s _ {n} <   t \}}.$}
+\]
+
+Moreover, under the conditional probability $\mathbb{P}(\cdot \mid N_{t} = n)$, the random variable $T_{n+1} - t$ is exponentially distributed with parameter $\lambda$ and is independent of $(T_{1}, \ldots, T_{n})$.
+
+Interpretation One easily verifies that the law of $(T_{1}, T_{2}, \ldots, T_{n})$ is the distribution of the increasing reordering of n independent random variables uniformly distributed over $[0, t]$ (if $V_{1}, V_{2}, \ldots, V_{n}$ are n real random variables, their increasing reordering is the random vector $(\widetilde{V}_{1}, \widetilde{V}_{2}, \ldots, \widetilde{V}_{n})$ such that $\widetilde{V}_{1} \leq \widetilde{V}_{2} \leq \cdots \leq \widetilde{V}_{n}$ and, for every $\omega$, values taken by $\widetilde{V}_{1}(\omega), \widetilde{V}_{2}(\omega), \ldots, \widetilde{V}_{n}(\omega)$, counted with their multiplicities, are the same as the values taken by $V_{1}(\omega), V_{2}(\omega), \ldots, V_{n}(\omega)$ —see Exercise 8.14). We can thus reformulate the first part of the proposition by saying that, if we fix the number n of jumps of the Poisson process on the time interval $[0, t]$, the set of the corresponding jump times is distributed as the values of n independent random variables uniformly distributed over $[0, t]$.
+
+\noindent\textbf{Proof} The density of the vector $(U_{1}, U_{2}, \ldots, U_{n+1})$ is the function
+
+\[
+\adjustbox{max width=1\linewidth}{$\displaystyle (x _ {1}, \dots , x _ {n + 1}) \mapsto \lambda^ {n + 1} \exp \left(- \sum_ {i = 1} ^ {n + 1} x _ {i}\right) \mathbf {1} _ {\mathbb {R} _ {+} ^ {n + 1}} (x _ {1}, \dots , x _ {n + 1}).$}
+\]
+
+If $\varphi$ is a nonnegative measurable function on $\mathbb{R}_+^{n + 1}$, we can then compute
+
+\[
+\adjustbox{max width=1\linewidth}{$\displaystyle \begin{array}{>{\displaystyle}l} \mathbb {E} [ \varphi (T _ {1}, T _ {2}, \ldots , T _ {n + 1})   \mathbf {1} _ {\{N _ {t} = n \}} ] \\ = \mathbb {E} [ \varphi (T _ {1}, T _ {2}, \ldots , T _ {n + 1})   \mathbf {1} _ {\{T _ {n} \leq t <   T _ {n + 1} \}} ] \\ = \mathbb {E} [ \varphi (U _ {1}, U _ {1} + U _ {2}, \ldots , U _ {1} + \dots + U _ {n + 1})   \mathbf {1} _ {\{U _ {1} + \dots + U _ {n} \leq t <   U _ {1} + \dots + U _ {n + 1} \}} ] \end{array}$}
+\]
+
+% Source PDF p. 197
+
+\[
+\adjustbox{max width=1\linewidth}{$\displaystyle \begin{array}{>{\displaystyle}l} = \int_ {\mathbb {R} _ {+} ^ {n + 1}} \varphi (x _ {1}, x _ {1} + x _ {2}, \dots , x _ {1} + \dots + x _ {n + 1}) \\ \qquad \times \mathbf {1} _ {\{x _ {1} + \dots + x _ {n} \leq t <   x _ {1} + \dots + x _ {n + 1} \}} \lambda^ {n + 1} \exp \Big (- \sum_ {i = 1} ^ {n + 1} x _ {i} \Big) \mathrm{d} x _ {1} \dots \mathrm{d} x _ {n + 1} \\ = \lambda^ {n + 1} \int_ {\mathbb {R} _ {+} ^ {n + 1}} \mathbf {1} _ {\{0 <   y _ {1} <   \dots <   y _ {n} \leq t <   y _ {n + 1} \}} \exp (- \lambda y _ {n + 1}) \varphi (y _ {1}, \dots , y _ {n + 1}) \mathrm{d} y _ {1} \dots \mathrm{d} y _ {n + 1} \end{array}$}
+\]
+
+using the change of variables $(x_{1},\ldots,x_{n})\mapsto(x_{1},x_{1}+x_{2},\ldots,x_{1}+\cdots+x_{n})$ in the last equality. Since $\mathbb{P}(N_{t}=n)=\frac{(\lambda t)^{n}}{n!}e^{-\lambda t}$, we get
+
+\[
+\adjustbox{max width=.88\linewidth}{$\displaystyle \begin{array}{>{\displaystyle}l} \mathbb {E} [ \varphi (T _ {1}, T _ {2}, \dots , T _ {n + 1}) \mid N _ {t} = n ] \\ = \mathbb {P} (N _ {t} = n) ^ {- 1} \mathbb {E} [ \varphi (T _ {1}, T _ {2}, \dots , T _ {n + 1}) \mathbf {1} _ {\{N _ {t} = n \}} ] \\ = \frac {n !}{t ^ {n}} \int_ {\mathbb {R} _ {+} ^ {n + 1}} \mathbf {1} _ {\{0 <   y _ {1} <   \dots <   y _ {n} \leq t <   y _ {n + 1} \}} \lambda e ^ {- \lambda (y _ {n + 1} - t)} \varphi (y _ {1}, \dots , y _ {n + 1}) d y _ {1} \dots d y _ {n + 1}. \end{array}$}\tag{9.5}
+\]
+
+In particular, if $\varphi(T_1, T_2, \ldots, T_{n+1}) = \psi(T_1, T_2, \ldots, T_n)$ only depends on $T_1, \ldots, T_n$, we have
+
+\[
+\adjustbox{max width=1\linewidth}{$\displaystyle \begin{array}{>{\displaystyle}l} \mathbb {E} [ \psi (T _ {1}, T _ {2}, \ldots , T _ {n}) \mid N _ {t} = n ] \\ = \frac {n !}{t ^ {n}} \int_ {\{0 <   y _ {1} <   y _ {2} <   \dots <   y _ {n} \leq t \}} \psi (y _ {1}, \ldots , y _ {n}) \bigg (\int_ {t} ^ {\infty} \lambda e ^ {- \lambda (y _ {n + 1} - t)} d y _ {n + 1} \bigg) d y _ {1} \ldots d y _ {n} \\ = \frac {n !}{t ^ {n}} \int_ {\{0 <   y _ {1} <   \dots <   y _ {n} \leq t \}} \psi (y _ {1}, \ldots , y _ {n}) d y _ {1} \ldots d y _ {n}, \end{array}$}
+\]
+
+giving the first assertion of the proposition.
+
+To get the second assertion, we use (9.5) again, with the change of variable $z = y_{n + 1} - t$ and the Fubini theorem, to get for any nonnegative measurable functions $\psi$ and $\theta$ defined on $(\mathbb{R}_+)^n$ and on $\mathbb{R}_+$ respectively,
+
+\[
+\adjustbox{max width=1\linewidth}{$\displaystyle \begin{array}{>{\displaystyle}l} \mathbb {E} [ \psi (T _ {1}, T _ {2}, \ldots , T _ {n})   \theta (T _ {n + 1} - t) \mid N _ {t} = n ] \\ = \frac {n !}{t ^ {n}} \int_ {\mathbb {R} _ {+} ^ {n}} \mathbf {1} _ {\{0 <   y _ {1} <   \dots <   y _ {n} \leq t \}}   \psi (y _ {1}, y _ {2}, \ldots , y _ {n}) \bigg (\int_ {0} ^ {\infty} \lambda   e ^ {- \lambda z}   \theta (z)   \mathrm{d} z \bigg) \mathrm{d} y _ {1} \ldots \mathrm{d} y _ {n} \\ = \mathbb {E} [ \psi (T _ {1}, T _ {2}, \ldots , T _ {n}) \mid N _ {t} = n ] \times \int_ {0} ^ {\infty} \lambda   e ^ {- \lambda z}   \theta (z)   \mathrm{d} z, \end{array}$}
+\]
+
+In particular, under $\mathbb{P}(\cdot \mid N_{t} = n)$, $T_{n+1} - t$ is exponentially distributed with parameter $\lambda$ (take $\psi = 1$), and the desired independence property also follows from the last display.
+
+% Source PDF p. 198
+
+\noindent\textbf{Remark} The second part of the proposition also holds for n = 0: the fact that the law of $T_{1} - t$ under $\mathbb{P}(\cdot \mid N_{t} = 0)$ is the exponential distribution with parameter $\lambda$ is exactly the lack of memory of the exponential distribution.
+
+We now state another very important theorem about the Poisson process.
+\par
+% Source PDF p. 198
+
+\noindent\textbf{Theorem 9.21} Let $t > 0$. For every $r \geq 0$, set
+
+\[
+\adjustbox{max width=1\linewidth}{$\displaystyle N _ {r} ^ {(t)} := N _ {t + r} - N _ {t}.$}
+\]
+
+Then the collection $(N_r^{(t)})_{r\geq 0}$ is again a Poisson process with parameter $\lambda$, and is independent of $(N_r)_{0\leq r\leq t}$.
+
+Interpretation If we interpret the jump times of the Poisson process as the arrival times of customers at a server, the preceding theorem means that an observer arriving at time t > 0 and recording the arrivals of customers after that time will see (in distribution) the same thing as if he had arrived at time 0, and the knowledge of arrival times of customers between times 0 and t will give him no information on what happens after time t. This can be viewed as an aspect of the so-called “Markov property”, which we will discuss in different settings in Chapters 13 and 14.
+
+\noindent\textbf{Proof} Let us introduce the random variables
+
+\[
+\adjustbox{max width=1\linewidth}{$\displaystyle U _ {1} ^ {\prime} = T _ {N _ {t} + 1} - t$}
+\]
+
+and, for every $i \geq 2$,
+
+\[
+\adjustbox{max width=1\linewidth}{$\displaystyle U _ {i} ^ {\prime} = T _ {N _ {t} + i} - T _ {N _ {t} + i - 1} = U _ {N _ {t} + i}$}
+\]
+
+(we leave it as an exercise to check that the $U_{i}^{\prime}$ 's are indeed random variables). Also set $T_{n}^{\prime}=U_{1}^{\prime}+U_{2}^{\prime}+\cdots+U_{n}^{\prime}=T_{N_{t}+n}-t$ for every $n\geq1$. By construction, for every $r\geq0$,
+
+\[
+\adjustbox{max width=1\linewidth}{$\displaystyle N _ {r} ^ {(t)} = N _ {t + r} - N _ {t} = \operatorname{card} \{i \geq 1: t <   T _ {i} \leq t + r \} = \operatorname{card} \{n \geq 1: T _ {n} ^ {\prime} \leq r \}.$}
+\]
+
+To prove that $(N_r^{(t)})_{r\geq 0}$ is a Poisson process, it then suffices to verify that $U_1', U_2', \ldots$ are independent and exponentially distributed with parameter $\lambda$.
+
+To this end, we fix an integer $n \geq 0$ and we will first condition on the event
+
+\[
+\adjustbox{max width=1\linewidth}{$\displaystyle \{N _ {t} = n \} = \{U _ {1} + \dots + U _ {n} \leq n <   U _ {1} + \dots + U _ {n + 1} \},$}
+\]
+
+% Source PDF p. 199
+
+which is measurable with respect to $\sigma(U_{1},\ldots,U_{n+1})$. Let $p \in N$, and let $A_{1},\ldots,A_{p}$ be Borel subsets of $\mathbb{R}_{+}$. Then,
+
+\[
+\adjustbox{max width=1\linewidth}{$\displaystyle \begin{array}{>{\displaystyle}l} \mathbb {P} (U _ {1} ^ {\prime} \in A _ {1}, U _ {2} ^ {\prime} \in A _ {2}, \ldots , U _ {p} ^ {\prime} \in A _ {p} \mid N _ {t} = n) \\ = \frac {\mathbb {P} (\{N _ {t} = n \} \cap \{T _ {n + 1} - t \in A _ {1} \} \cap \{U _ {n + 2} \in A _ {2} \} \cap \cdots \cap \{U _ {n + p} \in A _ {p} \})}{\mathbb {P} (N _ {t} = n)} \\ = \frac {\mathbb {P} (\{N _ {t} = n \} \cap \{T _ {n + 1} - t \in A _ {1} \})}{\mathbb {P} (N _ {t} = n)}   \mathbb {P} (U _ {n + 2} \in A _ {2}) \dots \mathbb {P} (U _ {n + p} \in A _ {p}) \end{array}$}
+\]
+
+where we used the fact that the event $\{N_{t}=n\}\cap\{T_{n+1}-t\in A_{1}\}$ is $\sigma(U_{1},\ldots,U_{n+1})$-measurable, and thus independent of $(U_{n+1+k})_{k\in\mathbb{N}}$. From Proposition 9.20 (and the subsequent remark in the case n=0), we know that the law of $T_{n+1}-t$ under $\mathbb{P}(\cdot\mid N_{t}=n)$ is the exponential distribution with parameter $\lambda$. So, writing $\mu_{\lambda}$ for this exponential distribution, we have obtained that
+
+\[
+\adjustbox{max width=1\linewidth}{$\displaystyle \mathbb {P} (U _ {1} ^ {\prime} \in A _ {1}, U _ {2} ^ {\prime} \in A _ {2}, \dots , U _ {p} ^ {\prime} \in A _ {p} \mid N _ {t} = n) = \mu_ {\lambda} (A _ {1})   \mu_ {\lambda} (A _ {2}) \dots \mu_ {\lambda} (A _ {p}).$}
+\]
+
+Finally, we have
+
+\[
+\adjustbox{max width=1\linewidth}{$\displaystyle \begin{array}{>{\displaystyle}l} \mathbb {P} (U _ {1} ^ {\prime} \in A _ {1}, U _ {2} ^ {\prime} \in A _ {2}, \ldots , U _ {p} ^ {\prime} \in A _ {p}) \\ = \sum_ {n = 0} ^ {\infty} \mathbb {P} (N _ {t} = n)   \mathbb {P} (U _ {1} ^ {\prime} \in A _ {1}, U _ {2} ^ {\prime} \in A _ {2}, \ldots , U _ {p} ^ {\prime} \in A _ {p} \mid N _ {t} = n) \\ = \mu_ {\lambda} (A _ {1})   \mu_ {\lambda} (A _ {2}) \dots \mu_ {\lambda} (A _ {p}), \end{array}$}
+\]
+
+which shows that $U_1', U_2', \ldots$ are independent and exponentially distributed with parameter $\lambda$ under $\mathbb{P}$.
+
+We still have to prove that $(N_r^{(t)})_{r\geq 0}$ is independent of $(N_r)_{0\leq r\leq t}$. It is clear that
+
+\[
+\adjustbox{max width=1\linewidth}{$\displaystyle \sigma (N _ {r} ^ {(t)}, r \geq 0) \subset \sigma (T _ {1} ^ {\prime}, T _ {2} ^ {\prime}, \ldots) = \sigma (U _ {1} ^ {\prime}, U _ {2} ^ {\prime}, \ldots)$}
+\]
+
+and therefore it is enough to prove that the sequence $(U_1', U_2', \ldots)$ is independent of $(N_r)_{0 \leq r \leq t}$. Let us fix two integers $p \geq 2$ and $k \geq 1$. Let $r_1, r_2, \ldots, r_k \in [0, t]$, let $\ell_1, \ldots, \ell_k \in \mathbb{Z}_+$ and let $A_1, \ldots, A_p$ be Borel subsets of $\mathbb{R}_+$. For every integer $n \geq 0$, we have
+
+\[
+\adjustbox{max width=1\linewidth}{$\displaystyle \begin{array}{>{\displaystyle}l} \mathbb {P} (\{N _ {r _ {1}} = \ell_ {1}, \ldots , N _ {r _ {k}} = \ell_ {k} \} \cap \{U _ {1} ^ {\prime} \in A _ {1}, \ldots , U _ {p} ^ {\prime} \in A _ {p} \} \mid N _ {t} = n) \\ = \frac {1}{\mathbb {P} (N _ {t} = n)} \times \mathbb {P} \Big (\{N _ {r _ {1}} = \ell_ {1}, \ldots , N _ {r _ {k}} = \ell_ {k}, N _ {t} = n \} \cap \{T _ {n + 1} - t \in A _ {1} \}\\
+\cap\{U_{n+2}\in A_2\}\cap\cdots\cap\{U_{n+p}\in A_p\}\Big)\end{array}$}
+\]
+
+% Source PDF p. 200
+
+\[
+\adjustbox{max width=1\linewidth}{$\displaystyle \begin{array}{>{\displaystyle}c} = \frac {1}{\mathbb {P} (N _ {t} = n)} \times \mathbb {P} \Big (\{N _ {r _ {1}} = \ell_ {1}, \ldots , N _ {r _ {k}} = \ell_ {k}, N _ {t} = n \} \cap \{T _ {n + 1} - t \in A _ {1} \} \Big) \\ \times \mathbb {P} (U _ {n + 2} \in A _ {2}) \times \dots \times \mathbb {P} (U _ {n + p} \in A _ {p}) \end{array}$}
+\]
+
+where the last equality holds because the event
+
+\[
+\adjustbox{max width=1\linewidth}{$\displaystyle \left\{N _ {r _ {1}} = \ell_ {1}, \dots , N _ {r _ {k}} = \ell_ {k}, N _ {t} = n \right\} \cap \left\{T _ {n + 1} - t \in A _ {1} \right\}$}
+\]
+
+is $\sigma(U_{1},\ldots,U_{n+1})$-measurable (this event is empty if one of the numbers $\ell_{1},\ldots,\ell_{k}$ is greater than n) and therefore independent of $(U_{n+2},\ldots,U_{n+p})$. We have $\mathbb{P}(U_{n+2}\in A_{2})\times\cdots\times\mathbb{P}(U_{n+p}\in A_{p})=\mu_{\lambda}(A_{2})\cdots\mu_{\lambda}(A_{p})$, and then
+
+\[
+\adjustbox{max width=1\linewidth}{$\displaystyle \begin{array}{>{\displaystyle}l} \frac {1}{\mathbb {P} (N _ {t} = n)} \times \mathbb {P} \Big (\{N _ {r _ {1}} = \ell_ {1}, \ldots , N _ {r _ {k}} = \ell_ {k}, N _ {t} = n \} \cap \{T _ {n + 1} - t \in A _ {1} \} \Big) \\ = \mathbb {P} (\{N _ {r _ {1}} = \ell_ {1}, \ldots , N _ {r _ {k}} = \ell_ {k} \} \cap \{T _ {n + 1} - t \in A _ {1} \} | N _ {t} = n) \\ = \mathbb {P} (N _ {r _ {1}} = \ell_ {1}, \ldots , N _ {r _ {k}} = \ell_ {k} | N _ {t} = n)   \mu_ {\lambda} (A _ {1}), \end{array}$}
+\]
+
+using the second part of Proposition 9.20 together with the fact that, on the event $\{N_t = n\}$, $N_{r_1}, \ldots, N_{r_k}$ can be written as functions of $T_1, \ldots, T_n$. Finally, we have proved that
+
+\[
+\adjustbox{max width=1\linewidth}{$\displaystyle \begin{array}{>{\displaystyle}c} \mathbb {P} (\{N _ {r _ {1}} = \ell_ {1}, \ldots , N _ {r _ {k}} = \ell_ {k} \} \cap \{U _ {1} ^ {\prime} \in A _ {1}, \ldots , U _ {p} ^ {\prime} \in A _ {p} \} \mid N _ {t} = n) \\ = \mathbb {P} (N _ {r _ {1}} = \ell_ {1}, \ldots , N _ {r _ {k}} = \ell_ {k} \mid N _ {t} = n)   \mu_ {\lambda} (A _ {1}) \mu_ {\lambda} (A _ {2}) \ldots \mu_ {\lambda} (A _ {p}). \end{array}$}
+\]
+
+If we multiply both sides by $\mathbb{P}(N_t = n)$ and then sum over $n$, we get
+
+\[
+\adjustbox{max width=1\linewidth}{$\displaystyle \begin{array}{>{\displaystyle}l} \mathbb {P} (\{N _ {r _ {1}} = \ell_ {1}, \ldots , N _ {r _ {k}} = \ell_ {k} \} \cap \{U _ {1} ^ {\prime} \in A _ {1}, \ldots , U _ {p} ^ {\prime} \in A _ {p} \}) \\ \qquad = \mathbb {P} (N _ {r _ {1}} = \ell_ {1}, \ldots , N _ {r _ {k}} = \ell_ {k})   \mu_ {\lambda} (A _ {1}) \mu_ {\lambda} (A _ {2}) \ldots \mu_ {\lambda} (A _ {p}) \\ \qquad = \mathbb {P} (N _ {r _ {1}} = \ell_ {1}, \ldots , N _ {r _ {k}} = \ell_ {k})   \mathbb {P} (U _ {1} ^ {\prime} \in A _ {1}, \ldots , U _ {p} ^ {\prime} \in A _ {p}). \end{array}$}
+\]
+
+Hence, $(U_{1}^{\prime},\ldots,U_{p}^{\prime})$ is independent of $(N_{r_{1}},\ldots,N_{r_{k}})$. Recalling the end of Section 9.2, this suffices to get that the sequence $(U_{1}^{\prime},U_{2}^{\prime},\ldots)$ is independent of $(N_{r})_{0\leq r\leq t}$, which was the desired result. \hfill\ensuremath{\square}
+\par
+% Source PDF p. 200
+
+\noindent\textbf{Corollary 9.22} Let $t_{0} = 0 \leq t_{1} \leq \cdots \leq t_{k}$. The random variables $N_{t_{1}}$, $N_{t_{2}} - N_{t_{1}}, \ldots, N_{t_{k}} - N_{t_{k-1}}$ are independent, and, for every $j \in \{1, \ldots, k\}$, $N_{t_{j}} - N_{t_{j-1}}$ follows the Poisson distribution with parameter $\lambda(t_{j} - t_{j-1})$.
+
+\noindent\textbf{Proof} By applying Proposition 9.19 and Theorem 9.21, we get that, for every $j \in \{1, \dots, k\}$, $N_{t_j} - N_{t_{j-1}} = N_{t_j - t_{j-1}}^{(t_{j-1})}$ is a Poisson random variable with parameter $\lambda(t_j - t_{j-1})$ and is independent of $(N_{t_1}, N_{t_2} - N_{t_1}, \dots, N_{t_{j-1}} - N_{t_{j-2}})$. This last property easily implies the independence of the variables $N_{t_{1}}$, $N_{t_{2}} - N_{t_{1}}$, $\ldots$, $N_{t_{k}} - N_{t_{k-1}}$. \hfill\ensuremath{\square}
+
+% Source PDF p. 201
+
+For any choice of $0 \leq t_{1} \leq \cdots \leq t_{k}$, Corollary 9.22 describes the law of the vector $(N_{t_{1}}, N_{t_{2}} - N_{t_{1}}, \ldots, N_{t_{k}} - N_{t_{k-1}})$ and therefore also (via a linear transformation) the law of $(N_{t_{1}}, N_{t_{2}}, \ldots, N_{t_{k}})$. We say that we have described the finite-dimensional marginal distributions of the Poisson process.
+\par
+

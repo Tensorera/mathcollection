@@ -1,0 +1,263 @@
+\section*{XI.2 Lenstra's Elliptic Curve Factorization Algorithm}\addcontentsline{toc}{section}{XI.2 Lenstra's Elliptic Curve Factorization Algorithm}
+% Source PDF p. 381
+
+Factorization of large numbers has been studied since antiquity, but the subject acquired added significance with the invention of public key cryptography, and in particular the development of the RSA cryptosystem, whose security depends on the difficulty of the factorization problem. Public key cryptography in general, and RSA in particular, are described in many books; see for example [116, 169, 277]. In this section we focus on the factorization problem itself.
+
+% Source PDF p. 382
+
+The modern theory of factorization, by which we mean factorization algorithms that take less than exponential time, $^{1}$ dates back only to the 1920s. The fastest factorization algorithm currently known is the number field sieve, which factors an integer N in approximately
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \exp \left(c \sqrt [ 3 ]{(\log N) (\log \log N) ^ {2}}\right) \text {   steps.   }$}
+\]
+
+Before the invention of the number field sieve, the fastest factorization method was the quadratic sieve, whose running time is approximately
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \exp \left(c \sqrt {(\log N) (\log \log N)}\right) \text {   steps.   }$}
+\]
+
+(Notice that the cube root has been replaced by a square root. However, due to the different values of the constants, the quadratic sieve is actually the faster of the two algorithms for factoring numbers up to about $10^{100}$.)
+
+In this section we describe a factorization method due to Hendrik Lenstra that uses elliptic curves and has a running time comparable to the quadratic sieve. However, Lenstra's algorithm has one useful characteristic that differentiates it from sieve methods. If $p$ is the smallest prime factor of $N$, then the running time of Lenstra's algorithm is actually
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \exp \left(c \sqrt {(\log p) (\log \log p)}\right) \text {   steps.   }$}
+\]
+
+Thus Lenstra's algorithm is especially good at finding prime factors of $N$ that are significantly smaller than $\sqrt{N}$. However, we note that the moduli used for RSA have the form $N = pq$ with primes $p \approx q$, so sieve algorithms are more efficient than Lenstra's algorithm for factoring such numbers.
+
+The prototype for Lenstra's work is an earlier factorization algorithm, due to Pollard, which we briefly describe. Pollard's algorithm is good at factoring numbers $N$ that have a prime factor $p$ such that $p - 1$ is a product of small primes. Numbers that are a product of small primes are called smooth numbers. $^{2}$
+
+Pollard's $p - 1$ Algorithm 2.1. Suppose that $N$ is a composite number that has a prime factor $p$ such that $p - 1$ factors into primes as
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle p - 1 = q _ {1} ^ {e _ {1}} q _ {2} ^ {e _ {2}} \dots q _ {t} ^ {e _ {t}}.$}
+\]
+
+% Page note
+$O(N^{c})$
+
+% Page note
+$\log_2(N)$
+
+% Page note
+\footnotetext[1]{The running time of an algorithm is measured as a function of the number of bits of the input and output. Thus an algorithm that factors an integer N in time $O(N^{c})$ for some c > 0 takes exponential time, since the number of bits of the input is $\log_{2}(N)$. Similarly, a polynomial-time algorithm is one that runs in time $O\left((\log_{2}N)^{c}\right)$, and a subexponential-time algorithm is one that runs faster than $O(N^{\epsilon})$ for every $\epsilon > 0$.}
+
+% Page note
+$c > 0$
+
+% Page note
+$O\big((\log_{2}N)^{c}\big)$
+
+% Page note
+$O(N^{\epsilon})$
+
+% Page note
+$\epsilon >0$
+
+% Page note
+$p\leq B$
+
+% Page note
+\footnotetext[2]{More precisely, a number m is said to be B-smooth if every prime p dividing m satisfies $p \leq B$. An important theorem of Canfield, Erdős, and Pomerance [34] gives an estimate for the number of B-smooth numbers less than a given bound.}
+
+% Source PDF p. 383
+
+(1) Choose a base value $2 \leq a < N$ and set $A = a$.
+
+(2) Loop $i = 1, 2, \ldots, L$.
+
+(3) Replace A with $A^{i} \mod N$.
+
+(4) Compute $F = \gcd(A - 1, N)$.
+
+(5) If $1 < F < N$, then return $F$, which is a nontrivial factor of $N$.
+
+(6) If F = N, go to step (1) and choose a new value of a.
+
+(7) End Loop
+\par
+
+\section*{Figure 11.2: Pollard's \(p - 1\) algorithm.}\addcontentsline{toc}{section}{Figure 11.2: Pollard's \texorpdfstring{\(p - 1\)}{p - 1} algorithm.}
+% Source PDF p. 383
+
+Let $L$ be the quantity
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle L = \max _ {1 \leq j \leq t} e _ {j} q _ {j}.$}
+\]
+
+Then for most base values, the algorithm described in Figure 11.2 finds a nontrivial factor of $N$ for some value of $i \leq L$ in the main loop (steps (2)-(7)).
+
+PROOF. During the $i^{\text{th}}$ iteration of the loop, the value of $A$ is $a^{i!} \bmod N$. The definition of $L$ ensures that $q_j^{e_j}$ divides $L!$ for each $1 \leq j \leq t$, so $p - 1 \mid L!$. (See also Exercise 11.6.) It follows from Fermat's little theorem that $a^{L!} \equiv 1 (\bmod p)$, so the value of $F$ in step (4) is divisible by $p$. Since it is unlikely that $a^{L!} \equiv 1 (\bmod N)$, we obtain a nontrivial factor of $N$.
+\par
+% Source PDF p. 383
+
+\noindent\textbf{Example 2.2.} We use Pollard's algorithm to factor $N = 71384665949740607$. Using the base $a = 2$, we find on the $33^{\text{rd}}$ iteration of the loop that
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle 2 ^ {33!} \equiv 58248995050016779 \pmod {71384665949740607},$}
+\]
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \operatorname * {g c d} (58248995050016778, 71384665949740607) = 228266501.$}
+\]
+
+Thus
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle N = 71384665949740607 = 228266501 \cdot 312725107,$}
+\]
+
+and one can check that both factors are prime.
+
+Pollard's algorithm works well for this $N$ because the prime $p = 228266501$ satisfies
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle p - 1 = 228266500 = 2 ^ {2} \cdot 5 ^ {3} \cdot 7 ^ {3} \cdot 11 ^ {3},$}
+\]
+
+so $p - 1$ divides 33!.
+
+Pollard's algorithm is a valuable factorization tool, but it applies only to special sorts of numbers, namely those divisible by a prime $p$ such that $p - 1$ is smooth. The significance of $p - 1$ lies in the fact that the multiplicative group $\mathbb{F}_p^*$ has order $p - 1$, so $N$ and $a^{L!} - 1$ share a common factor of $p$ as soon as $L!$ is divisible by $p - 1$. Lenstra's brilliant innovation was to observe that if one replaces the multiplicative group $\mathbb{F}_p^*$ by the points $E(\mathbb{F}_p)$ of an elliptic curve, then the group order varies as $E$ varies. This allows the elliptic curve algorithm to factor a much larger set of numbers.
+
+We first state the algorithm and then explain the various steps in more detail.
+
+% Source PDF p. 384
+
+(0) Choose a loop bound L.
+
+(1) Choose an elliptic curve $E \bmod N$ and a point $P \in E(\mathbb{Z}/N\mathbb{Z})$.
+
+(2) Set $Q = P$.
+
+(3) Loop $i = 2, 3, \ldots, L$.
+
+(4) Replace Q with $[i]Q$, working in $E(\mathbb{Z}/N\mathbb{Z})$.
+
+(5) If, during the computation of $[i](Q)$, you need the inverse of an element $a \in \mathbb{Z}/N\mathbb{Z}$ and that inverse does not exist, then $\gcd(a, N)$ is (probably) a nontrivial factor of $N$.
+
+(6) End i Loop
+
+(7) Go to step (1) and choose a new curve and point.
+
+\noindent\textbf{Figure 11.3:} Lenstra's elliptic curve factorization algorithm.
+
+Lenstra's Elliptic Curve Factorization Algorithm 2.3. Let $N$ be a positive integer to be factored, and consider the algorithm described in Figure 11.3. Suppose that $N$ has a prime divisor $p$ such that the loop bound $L$ chosen in step (0) and the elliptic curve $E$ chosen in step (1) satisfy
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \# E (\mathbb {F} _ {p}) = q _ {1} ^ {e _ {1}} q _ {2} ^ {e _ {2}} \dots q _ {t} ^ {e _ {t}} \quad a n d \quad L \geq \max \left\{e _ {1} q _ {1}, \dots , e _ {t} q _ {t} \right\}.$}
+\]
+
+(Here $q_{1},\ldots,q_{t}$ are distinct primes.) Then with high probability, the algorithm described in Figure 11.3 factors the integer N. (See (XI.2.4.5) for advice on how to choose the loop bound L.)
+
+We now use a series of remarks to discuss various aspects of Lenstra's algorithm.
+
+\noindent\textbf{Remark 2.4.1.} We have not heretofore worked with elliptic curves over rings such as $\mathbb{Z} / N\mathbb{Z}$ when $N$ is composite. The fancy way to do this is via the theory of group schemes [266, Chapter IV], but for our purposes it suffices to take $A, B \in \mathbb{Z} / N\mathbb{Z}$ and use a Weierstrass equation
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle E: y ^ {2} = x ^ {3} + A x + B \quad \text { with } \quad \Delta = - 16 (4 A ^ {3} + 27 B ^ {2}) \in (\mathbb {Z} / N \mathbb {Z}) ^ {*}.$}
+\]
+
+The choice of an elliptic curve modulo $N$ in step (1) is thus simply a choice of $A, B \in \mathbb{Z}/N\mathbb{Z}$. (If we are unlucky and $\Delta \notin (\mathbb{Z}/N\mathbb{Z})^*$, then with high probability, $\gcd(\Delta, N)$ is a nontrivial factor of $N$.)
+
+\noindent\textbf{Remark 2.4.2.} Having chosen an elliptic curve modulo N, it is not clear how to efficiently choose a point on that curve, since taking square roots modulo an unfactored N is a hard problem. The trick is to first choose A and the point $P = (x_{0}, y_{0})$, and then set $B = y_{0}^{2} - x_{0}^{3} - Ax_{0}$.
+
+\noindent\textbf{Remark 2.4.3.} Steps (4) and (5) require some explanation. The double-and-add method (XI.1.1) for computing $[i]Q$ involves additions $R_{1} + R_{2}$ and duplications [2] $R$. We perform these operations using the standard formulas from (III.2.3), always working modulo $N$. For example, to add $R_{1} = (x_{1},y_{1})$ and $R_{2} = (x_{2},y_{2})$, we must compute
+
+% Source PDF p. 385
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle x (R _ {1} + R _ {2}) \equiv \left(\frac {y _ {2} - y _ {1}}{x _ {2} - x _ {1}}\right) ^ {2} + a _ {1} \left(\frac {y _ {2} - y _ {1}}{x _ {2} - x _ {1}}\right) ^ {2} - a _ {2} - x _ {1} - x _ {2} \pmod {N}.$}
+\]
+
+This works fine if the quantity $x_{2} - x_{1}$ is invertible modulo N. However, if it is not invertible and we are unable to compute $R_{1} + R_{2} \mod N$, then (Eureka!)
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \operatorname * {g c d} (x _ {2} - x _ {1}, N) > 1,$}
+\]
+
+and there is a good chance that $\gcd(x_{2}-x_{1},N)$ is a nontrivial factor of N. Thus in computing [i]Q modulo N in step (4), either the computation works, or else we have (probably) factored N.
+
+\noindent\textbf{Remark 2.4.4.} If we successfully complete L iterations of the i loop (steps (3)–(6)), the final value of Q is
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle Q = [ L! ] P \quad \text { in } \quad E (\mathbb {Z} / N \mathbb {Z}).$}
+\]
+
+When does this computation fail?
+
+Let p be a prime divisor of N, and let $n = n_{p}(E) = \#E(\mathbb{F}_{p})$. We can use the reduction modulo p map $E(\mathbb{Z}/N\mathbb{Z}) \to E(\mathbb{Z}/p\mathbb{Z})$ to send the point P to the group $E(\mathbb{F}_{p})$. Then, when we use the double-and-add method to compute $[n]P = O$ in $E(\mathbb{F}_{p})$, at some stage we get a “zero in the denominator.” Hence if $n_{p}(E) \mid L!$, then step (5) is executed and we (probably) find a nontrivial factor of N.
+
+\noindent\textbf{Remark 2.4.5.} Notice the analogy with Pollard's algorithm (XI.2.1), where the relevant condition for success was $\# \mathbb{F}_p^* \mid L!$. The advantage of Lenstra's algorithm is that
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle n _ {p} (E) = \# E (\mathbb {F} _ {p}) = p + 1 - a _ {p} (E)$}
+\]
+
+varies as we choose different elliptic curves. (Here $a_{p}(E)$ is the trace of Frobenius (V.2.6).) Lenstra's algorithm succeeds if we manage to choose an elliptic curve $E$ such that for some prime factor $p$ of $N$, the order of the group $E(\mathbb{F}_p)$ is a smooth number.
+
+In order to optimally implement Lenstra's algorithm, we need to decide how large to choose $L$, since this determines when we give up on a particular elliptic curve and choose a new one. We know from (V.1.1) that $a_{p}(E)$ satisfies $|a_{p}(E)| \leq 2\sqrt{p}$, and it is not unreasonable to assume that the $a_{p}(E)$ values are more or less equidistributed in this range as $E$ varies. (See (C.21.4) for a more precise statement.) So the probability of success for a chosen $E$ depends on the distribution of smooth numbers in an interval around $p$. Using [34] as a heuristic to estimate the number of smooth numbers in short intervals, one can show that the optimal choice for $L$ is approximately $\exp\big(c_1\sqrt{(\log p)(\log \log p)}\big)$, and that with this choice of $L$, the expected number of elliptic curves used before a factor of $N$ is found is $L^{c_2}$. (Here $c_1$ and $c_2$ are small absolute constants.) Thus, as noted above, Lenstra's algorithm has the same qualitative running time as the quadratic sieve for numbers that are a product of two large primes, but it is generally much faster for numbers that have a comparatively small prime factor.
+
+\noindent\textbf{Remark 2.4.6.} There are many implementation tricks that are used to make Lenstra's algorithm more efficient. We mention in particular the use of several elliptic curves in parallel to save on mod $N$ inversions, and the use of so-called Stage 2 computations, which are also used for Pollard's algorithm. For details see for example [50, §8.8].
+\par
+% Source PDF p. 386
+
+\noindent\textbf{Example 2.5.} We use Lenstra's algorithm to factor $N = 6887$. We randomly select $P = (1512, 3166)$ and $A = 14$, and we set
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle B \equiv 3166 ^ {2} - 1512 ^ {3} - 14 \cdot 1512 \equiv 19 (\mathrm{mod} 6887),$}
+\]
+
+so P is a mod N point on the elliptic curve
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle E: Y ^ {2} = X ^ {3} + 14 X + 19.$}
+\]
+
+We compute successively (always working modulo 6887)
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle [ 2 ] P \equiv (3466, 2996),$}
+\]
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle [ 3! ] P = [ 3 ] ([ 2 ] P) \equiv (3067, 396),$}
+\]
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle [ 4! ] P = [ 4 ] ([ 3! ] P) \equiv (6507, 2654),$}
+\]
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle [ 5! ] P = [ 5 ] ([ 4! ] P) \equiv (2783, 6278),$}
+\]
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle [ 6! ] P = [ 6 ] ([ 5! ] P) \equiv (6141, 5581).$}
+\]
+
+These values are not, themselves, of any intrinsic interest. To ease notation, we let $Q = [6!]P = (6141, 5581)$. We use the double-and-add algorithm (XI.1.1) to compute $[7]Q = [7!]P$. Thus
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle Q \equiv (6141, 5881), \quad [ 2 ] Q \equiv (5380, 174), \quad [ 4 ] Q \equiv [ 2 ] ([ 2 ] Q) \equiv (203, 2038),$}
+\]
+
+and
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \begin{array}{l} 7 Q \equiv (Q + [ 2 ] Q) + [ 4 ] Q \\ \quad \equiv ((6141, 5581) + (5380, 174)) + (203, 2038) \\ \quad \equiv (984, 589) + (203, 2038) \\ \quad \equiv ??? \end{array}$}
+\]
+
+When we attempt to perform the final addition, we need the inverse of 203 - 984 modulo 6887, but
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \operatorname * {g c d} (203 - 984, 6887) = \operatorname * {g c d} (- 781, 6887) = 71.$}
+\]
+
+Thus 71 | 6887, and we find the factorization $6887 = 71 \cdot 97$.
+
+It turns out that in $E(\mathbb{F}_{71})$, the point P satisfies $[63]P \equiv \mathcal{O} \pmod{71}$, while in $E(\mathbb{F}_{97})$, the point P satisfies $[107]P \equiv \mathcal{O} \pmod{97}$. The reason that we succeed in factoring 6887 using $[7!]P$, but not with a smaller multiple of P, is due to the fact that 7! is the smallest factorial that is divisible by 63 (and because 7! is not divisible by 107).
+\par
+

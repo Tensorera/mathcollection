@@ -1,0 +1,307 @@
+\section*{§1 Codes from Order Domains}\addcontentsline{toc}{section}{§1 Codes from Order Domains}
+% Source PDF p. 505
+
+We will begin with some motivation for the ideas to be presented in this section. The construction of codes possessing good parameters and efficient decoding methods is the basic problem in coding theory. The Reed-Solomon codes introduced in §3 of Chapter 9 are among the most powerful and successful codes for certain applications. Hence it is natural to try to generalize the construction of Reed-Solomon codes given in (3.4) of Chapter 9 to produce other, potentially even better, codes.
+
+In the Reed-Solomon case, given an
+
+\[
+f \in L _ {k - 1} = \{g \in \mathbb {F} _ {q} [ t ]: \deg (g) \leq k - 1 \} \cup \{0 \}
+\]
+
+% Source PDF p. 506
+
+for some k < q, we evaluated f at the nonzero elements of $F_{q}$ to form the entries in a codeword of $RS(k, q)$. The set of nonzero elements of $F_{q}$ is a collection of points on the affine line and $L_{k-1}$ can be seen as a vector subspace of the ring $R = F_{q}[t]$. A possible extension might proceed as follows. Let I be an ideal in $F_{q}[x_{1}, \ldots, x_{t}]$, let $R = F_{q}[x_{1}, \ldots, x_{t}] / I$, and let $S = \{P_{1}, \ldots, P_{n}\}$ be a set of points with coordinates in $F_{q}$ contained in the variety $X = \mathbf{V}(I)$. Such points are called $F_{q}$-rational points of X and the entire set of such points is sometimes denoted by $X(\mathbb{F}_{q})$, so that $S \subseteq X(\mathbb{F}_{q})$. We can then follow (3.4) of Chapter 9 to define an evaluation mapping by
+
+\[
+\begin{array}{c} e v _ {S}: R \to \mathbb {F} _ {q} ^ {n} \\ f \mapsto (f (P _ {1}), \ldots , f (P _ {n})). \end{array}
+\]
+
+The mapping $ev_{S}$ is clearly linear, so if L is a finite-dimensional vector subspace of R, the image $E = ev_{S}(L)$ will be a linear code in $F_{q}^{n}$, called an evaluation code. For future reference note that given E, we could also construct the dual code $C = E^{\perp}$ as in Exercise 10 from §2 of Chapter 9.
+
+This gives a very general recipe for constructing codes, but as of yet there is no indication of how the variety X (or the ideal I) and the subspace L might be chosen to yield codes with good parameters and efficient decoding methods. In this chapter, we will see that one way to supply that missing ingredient is based on the notion of an order (or weight) function on a ring, generalizing the degree function on $F_{q}[t]$ used in the Reed-Solomon construction.
+
+We first give the formulation in [GeP]. As in Chapter 8, §2, a commutative monoid is a set $\Gamma$ together with an associative, commutative binary operation $+$. We assume that $\Gamma$ contains an identity element 0 for $+$ and that if $a + b = a + c$ for $a, b, c \in \Gamma$, then $b = c$ (cancellation). We do not assume that $\Gamma$ contains additive inverses.
+
+\textbf{(1.1) Definition.} Let $R$ be a finitely generated commutative $\mathbb{F}_q$-algebra with identity. Let $(\Gamma, +)$ be a commutative monoid equipped with a total order relation $\succ$ that is compatible with $+$ in the sense that $a \succ b$ implies $a + c \succ b + c$ for all $a, b, c \in \Gamma$. Assume also that $\Gamma$ is well-ordered under $\succ$. A surjective function $\rho: R \to \{-\infty\} \cup \Gamma$ is said to be an order function on $R$ if it satisfies the following properties for all $f, g \in R$, and $\lambda \in \mathbb{F}_q$. a. $\rho(f) = -\infty$ if and only if $f = 0$.
+
+b. $\rho(\lambda f) = \rho(f)$ for all $\lambda \neq 0$.
+
+c. $\rho(f + g) \preceq \max\{\rho(f), \rho(g)\}$, with equality if $\rho(f) \neq \rho(g)$.
+
+d. If $\rho(f) = \rho(g) \neq -\infty$, then there exists $\lambda \neq 0$ such that $\rho(f + \lambda g) \prec \rho(f)$.
+
+e. $\rho(fg) = \rho(f) + \rho(g).$
+
+Note that if we let $\Gamma = \mathbb{Z}_{\geq 0}$ with the usual sum operation and ordering, then $\rho(f) = \deg(f)$ for $f \neq 0$ in $R = \mathbb{F}_q[t]$ satisfies the axioms for an order function. The following exercise develops some first general properties of rings with order functions.
+\par
+% Source PDF p. 507
+
+\begin{exercise}
+\textbf{Exercise 1.} Let $\rho$ be an order function on $R$.
+
+a. Show using the definition that $\rho(1) = 0$ (the additive identity in $\Gamma$), and hence $\rho(f) = 0$ if and only if $f$ is a nonzero constant in $\mathbb{F}_q$.
+
+b. Show that every $R$ having an order function is an integral domain.
+
+c. Show using parts a and c of the definition that any set of elements of $R$ with distinct $\rho$ values must be linearly independent over $\mathbb{F}_q$.
+
+d. Show that there exists an $\mathbb{F}_q$-basis of $R$ consisting of elements with distinct $\rho$ values.
+
+\end{exercise}
+Because of part b of this exercise, we will say that a pair $(R, \rho)$ is an order domain if $\rho$ is an order function on R. We will call $\Gamma$ the value monoid of $(R, \rho)$ (the term value semigroup is also used). The following order domains will be used as running examples throughout this chapter.
+
+\textbf{(1.2) Example.} Let $R = F_{q}[x_{1}, \ldots, x_{t}]$, let $\Gamma$ be the monoid $Z_{\geq0}^{t}$ with the usual vector addition, and let $\succ$ be any monomial order. Given any $f \neq 0 \in R$, we define $\rho(f) = \alpha \in \Gamma$ if $\mathrm{LM}_{\succ}(f) = x^{\alpha}$ and $\rho(f) = -\infty$ if f = 0. Then it is easy to see from the properties of monomial orders that the axioms in Definition (1.1) are satisfied for $\rho$.
+
+\textbf{(1.3) Example.} Let $q = 4$, and consider the prime ideal
+
+\[
+I = \langle x _ {1} ^ {3} + x _ {2} ^ {2} + x _ {2} \rangle \subset \mathbb {F} _ {4} [ x _ {1}, x _ {2} ].
+\]
+
+Let $>$ be the weight order $>_{(2,3),lex}$ (lex order with $x_{1} > x_{2}$). Then $\mathrm{LM}_{>} (x_1^3 + x_2^2 + x_2) = x_1^3$. Since every element of $R$ can be represented uniquely as the class of a remainder $f$ on division by $x_1^3 + x_2^2 + x_2$ using the $>$ order, the classes of the monomials in the complement of $\langle x_1^3 \rangle$, namely the classes of $x_1^i x_2^j$, $0 \leq i \leq 2$ and $j \geq 0$, form a basis for $R = \mathbb{F}_4[x_1, x_2] / I$ as a vector space over $\mathbb{F}_4$. For the basis monomials of $R$, we define
+
+\[
+\rho (x _ {1} ^ {i} x _ {2} ^ {j}) = (2, 3) \cdot (i, j) = 2 i + 3 j \in \mathbb {Z} _ {\geq 0}.
+\]
+
+It is easy to check that these basis monomials have distinct $\rho$ values since $0 \leq i \leq 2$. We extend $\rho$ to $R$ by setting $\rho(0) = -\infty$ and $\rho(f) = \rho(\mathrm{LM}_{>} (f))$ if $f \neq 0$ (and $f$ is written as a linear combination of the basis monomials). We claim that this makes $R$ into an order domain with $\Gamma = \langle 2,3 \rangle = \{2i + 3j : i, j \in \mathbb{Z}_{\geq 0}\} \subset \mathbb{Z}_{\geq 0}$. The easy verification is left to the reader as an exercise.
+\par
+% Source PDF p. 507
+
+\begin{exercise}
+\textbf{Exercise 2.} Verify that the five properties in the definition of an order function are verified for the function $\rho$ defined in Example (1.3). For property e, note that $G = \{x_1^3 + x_2^2 + x_2\}$ is a Gröbner basis for the ideal it generates with respect to $>_{(2,3),lex}$ (or any other monomial order). In some cases, you will need to consider the remainder on division of the product fg by G in order to find $\rho(fg)$.
+
+% Source PDF p. 508
+
+\end{exercise}
+In both of our examples above, $\Gamma$ was a submonoid of $\mathbb{Z}_{\geq 0}^r$ for some $r\geq 1$. By the reasoning used in the proof of Dickson's Lemma (see [CLO], Chapter 2, §4, Theorem 5), any such $\Gamma$ is finitely generated. We will use the notation
+
+\[
+\Gamma = \left\langle m _ {1}, \dots , m _ {t} \right\rangle = \left\{n _ {1} m _ {1} + \dots + n _ {t} m _ {t}: n _ {i} \in \mathbb {Z} _ {\geq 0} \right\}
+\]
+
+for the monoid generated by $m_{1},\ldots,m_{t}$ in $Z_{\geq0}^{r}$. Conversely, Corollary 5.7 of [GeP], for instance, shows that if the value monoid $\Gamma$ of an order domain $(R,\rho)$ is finitely generated, then $\Gamma$ is isomorphic to a submonoid of $Z_{\geq0}^{r}$ and $\succ$ is induced by some monomial order. Although there are interesting examples of order domains whose value monoids are not finitely generated (see [GeP] and [O'Su3]), we will not consider them here. For the remainder of this chapter, we will make the standing assumption that $\Gamma$ is finitely generated.
+
+It will be useful to have a good general description of the class of rings R possessing order functions. We show first that all order domains $(R, \rho)$ with finitely generated $\Gamma$ are homomorphic images of polynomial rings.
+
+\textbf{(1.4) Lemma.} Let $(R,\rho)$ be an order domain with value monoid $\Gamma = \langle m_{1},\ldots,m_{t} \rangle$ in $Z_{\geq0}^{r}$. For each i select some $y_{i} \in R$ such that $\rho(y_{i}) = m_{i}$ and let $\phi$ be the ring homomorphism defined by
+
+\[
+\phi : \mathbb {F} _ {q} [ x _ {1}, \ldots , x _ {t} ] \to R
+\]
+
+\[
+x _ {i} \mapsto y _ {i}.
+\]
+
+Then $\phi$ is surjective. Moreover if $I = \ker (\phi)$, then $R \cong \mathbb{F}_q[x_1, \ldots, x_t] / I$.
+
+\textbf{PROOF.} Let $f \in R$ be any nonzero element and say $\rho(f) = m = \sum n_i m_i$, where $n_i \in \mathbb{Z}_{\geq 0}$. By part e of Definition (1.1), the element
+
+\[
+y ^ {n} = y _ {1} ^ {n _ {1}} y _ {2} ^ {n _ {2}} \cdot \cdot \cdot y _ {t} ^ {n _ {t}} = \phi (x _ {1} ^ {n _ {1}} x _ {2} ^ {n _ {2}} \cdot \cdot \cdot x _ {t} ^ {n _ {t}})
+\]
+
+satisfies $\rho(y^{n}) = m$. Hence by part d of Definition (1.1), we can find some $\lambda \neq 0$ in $F_{q}$ such that $\rho(f + \lambda y^{n}) \prec m$. Since $f + \lambda y^{n} \in R$, we can apply the same argument and reduce the $\rho$ value again. As in the usual division algorithm, the well-ordering property guarantees that this process terminates after a finite number of steps with $f + \sum_{k} \lambda_{k} y^{k} = 0$. It follows that $f = \phi(F)$ for the corresponding linear combination $F = -\sum_{k} \lambda_{k} x^{k}$, so $\phi$ is surjective. The last claim follows by the First Isomorphism Theorem. \ensuremath{\square}
+
+In the text, we will only consider order domains given explicitly by presentations of the form in Lemma (1.4), but the order domains arising from the original construction of geometric Goppa codes and their generalizations are defined using other standard constructions from the theory of algebraic curves—in particular, using certain vector spaces of rational functions on a curve with bounded pole orders at specified sets of points. Exercises 12 and 13 below study the original description and one way to derive presentations as in Lemma (1.4).
+
+% Source PDF p. 509
+
+We will next use the structure of $\Gamma$ to describe the ideals $I$ defining order domains. Let $(R, \rho)$ be as in Lemma (1.4) and let $>_{\tau}$ be a monomial order on $\mathbb{F}_q[x_1, \ldots, x_t]$. First we define a monomial ordering $>_{(\rho, \succ), \tau}$ on $\mathbb{F}_q[x_1, \ldots, x_t]$ compatible with $\rho$. We say $x^n >_{(\rho, \succ), \tau} x^m$ if either $\rho(x^n) \succ \rho(x^m)$ in $\Gamma$, or $\rho(x^n) = \rho(x^m)$ and $x^n >_{\tau} x^m$. Exercise 3 asks you to verify that this process does define a monomial order and Exercise 4 gives an alternate description of $>_{(\rho, \succ), \tau}$.
+\par
+% Source PDF p. 509
+
+\begin{exercise}
+\textbf{Exercise 3.} Write $>$ for the relation $>_{(\rho, \succ),\tau}$. Show that $>$ is a monomial order on $\mathbb{F}_q[x_1, \ldots, x_t]$.
+\end{exercise}
+\par
+% Source PDF p. 509
+
+\begin{exercise}
+\textbf{Exercise 4.} In this exercise, we develop an alternate description of $>_{(\rho, \succ), \tau}$ when $\Gamma = \langle m_1, \ldots, m_t \rangle \subset \mathbb{Z}_{\geq 0}^r$ with $\rho(x_i) = m_i$, and $\succ$ is a monomial order. Let $M$ be the $r \times t$ matrix with columns $m_1, \ldots, m_t$. Given $x^n$ and $x^m$, consider $n$ and $m$ as $t$-component column vectors and let $x^n >_{(M, \succ), \tau} x^m$ if and only if either $Mn \succ Mm$ in $\mathbb{Z}_{\geq 0}^r$, or $Mn = Mm$ and $x^n >_\tau x^m$.
+
+a. Show that $>_{(M,\succ),\tau}$ is the same as the $>_{(\rho,\succ),\tau}$ order in this case.
+
+b. Suppose that the $\succ$ order is given as $>_{N}$ for some $r \times r$ matrix N as in Chapter 1, §2. How would you determine a matrix representing > from part a?
+
+\end{exercise}
+The standard monomial basis for $R = F_{q}[x_{1}, \ldots, x_{t}]/I$ has a nice description in this context. Among the set of monomials $x^{n}$ for which $\rho(x^{n})$ equals some fixed element of $\Gamma$, there will be one that is minimal under the $>_{\tau}$ order. Let $\Delta$ be the set of all these $>_{\tau}$-minimal monomials. That is, $\Delta$ consists of all monomials $x^{m}$ in $F_{q}[x_{1}, \ldots, x_{t}]$ with the property that if $x^{n}$ and $x^{m}$ have $\rho(x^{n}) = \rho(x^{m})$ but $x^{n} \neq x^{m}$, then $x^{n} >_{\tau} x^{m}$.
+
+For instance, in Example (1.2) above, no $>_{\tau}$ order is needed since $\succ$ is already a monomial order. The ideal I is $\{0\}$ in this case and $\Delta$ is the set of all monomials in $x_{1},\ldots,x_{t}$.
+
+In Example (1.3), $\Gamma = \langle 2,3\rangle \subset \mathbb{Z}_{\geq 0}$. There is only one choice for the $\succ$ order on $\mathbb{Z}_{\geq 0}$, namely the usual numerical order. Picking $>_{\tau}$ to be the lex order with $x_{1} > x_{2}$, it is easy to see that $>_{(\rho ,\succ),\tau}$ coincides with the $>_{(2,3),lex}$ order used in Example (1.3). Now we consider the set $\Delta$. For instance, $x_{1}^{5}x_{2}$, $x_{1}^{2}x_{2}^{3}$ are the only monomials with (2,3)-weight equal to 13, but $x_{1}^{5}x_{2} >_{lex}$ $x_{1}^{2}x_{2}^{3}$, so $x_{1}^{2}x_{2}^{3}\in \Delta$. It is easy to see that $\Delta$ is the set of monomials $\Delta = \{x_1^i x_2^j:0\leq i\leq 2,j\geq 0\}$, since among all monomials with the same (2,3)-weight, the one in $\Delta$ has the smallest $x_{1}$ exponent, hence is lexicographically minimal. (See Example (1.8) below for a generalization of this reasoning.) Note that $\Delta$ is the standard monomial basis for $R = F_{4}[x_{1}, x_{2}]/I$ from Example (1.3).
+
+% Source PDF p. 510
+
+The patterns noted in these examples generalize as follows.
+
+\textbf{(1.5) Proposition.} Let $(R, \rho)$ be an order domain with a presentation as in Lemma (1.4). Let $>$ denote the $>(\rho, \succ), \tau$ order.
+
+a. The set $\Delta$ is the standard monomial basis for $R$ with respect to $>$ (the set of monomials in the complement of $\langle \mathrm{LT}_{>} (I) \rangle$).
+
+b. Let $\sigma$ be the minimal monomial generating set of $\langle \mathrm{LT}_{>} (I) \rangle$. The monic Gröbner basis of $I$ with respect to the $>$ order consists of polynomials of the form $x^{s} + c_{s,u} x^{u} + \sum_{x^{m} \in \Delta, \rho(x^{s}) \succ \rho(x^{m})} c_{s,m} x^{m}$, where $x^{s} \in \sigma$, $x^{u} \in \Delta$ with $\rho(x^{s}) = \rho(x^{u})$, and $c_{s,u} \neq 0$.
+
+\textbf{PROOF.} For part a, note first that by the definition of $\Delta$, the values $\rho(x^{m})$ for $x^{m} \in \Delta$ are distinct. Hence by Exercise 1, part c, the set $\Delta$ is linearly independent in R. By the same argument used in the proof of Lemma (1.4), every $f \in R$ is a linear combination of elements in $\Delta$ with $\rho$ values smaller than or equal to $\rho(f)$. Hence $\Delta$ also spans R and we see that the classes of the monomials in $\Delta$ form a vector space basis for R.
+
+We will show next that the set of standard monomials is contained in $\Delta$. Suppose on the contrary that some standard monomial $x^{s}$ is not in $\Delta$. By the argument used in the proof of Lemma (1.4), in R we have an equality
+
+\[
+x ^ {s} = - \sum_ {x ^ {m} \in \Delta} c _ {m} x ^ {m},\tag{1.6}
+\]
+
+for some $c_m \in \mathbb{F}_q$, where all the $x^m$ that appear in the sum have $\rho(x^m) \preceq \rho(x^s)$, and there is precisely one term with $\rho(x^m) = \rho(x^s)$. The equation (1.6) implies that $F = x^s + \sum_{x^m \in \Delta} c_m x^m \in I$. By the definition of the $>$ order, $\mathrm{LT}_{>} (F) = x^{s}$. But this is a contradiction, since $x^s$ was supposed to be in the complement of $\langle \mathrm{LT}_{>} (I) \rangle$. It follows that the set of standard monomials is contained in $\Delta$. Since we know the set of standard monomials is also an $\mathbb{F}_q$-basis for $R$, they must be equal.
+
+We now turn to part b. We have that $\sigma$ and $\Delta$ are disjoint by the result of part a. Hence for each $x^{s} \in \sigma$, expanding $x^{s}$ in terms of the basis $\Delta$ in $R$ yields an expression $x^{s} = -c_{s,u} x^{u} - \sum_{x^{m} \in \Delta, \rho(x^{s}) \succ \rho(x^{m})} c_{s,m} x^{m}$, where $x^{u} \in \Delta$ with $\rho(x^{s}) = \rho(x^{u})$, and $c_{s,u} \neq 0$. Hence we obtain an element $F \in I$ as claimed. By the definition of the $>$ order, $\mathrm{LT}_{>} (F) = x^{s}$. By the definition of $\sigma$, it follows that the set of all these $F$ is the monic Gröbner basis for $I$ with respect to the $>$ order.
+
+In what we have said so far, we have only derived consequences of the assumption that an order domain $(R,\rho)$ with a given monoid $\Gamma$ exists; we have not proved that such order domains do exist for all $\Gamma$. However, there is a converse of Proposition (1.5), due to Miura and Matsumoto in the case r = 1, and to Geil and Pellikaan in general (see [GeP]), which implies existence. In the statement of the following theorem, M is the matrix from Exercise 4 above, and $>_{(M,\succ),\tau}$ is one of the monomial orders defined in that exercise.
+
+% Source PDF p. 511
+
+\textbf{(1.7) Theorem.} Let $\Gamma = \langle m_1, \ldots, m_t \rangle \subseteq \mathbb{Z}_{\geq 0}^r$ be a monoid with ordering $\succ$, and consider the associated monomial order $>_{(M,\succ),\tau}$ (abbreviated $>$ below). Let $\Delta$ be the set of $>_{\tau}$-minimal monomials $x^n$ as Mn runs over $\Gamma$. Let $\sigma$ be the minimal set of monomial generators for the monomial ideal generated by the complement of $\Delta$ in $\mathbb{Z}_{\geq 0}^t$. For each $x^s \in \sigma$, let
+
+\[
+F _ {s} = x ^ {s} + c _ {s, u} x ^ {u} + \sum_ {x ^ {m} \in \Delta , M s \succ M m} c _ {s, m} x ^ {m},
+\]
+
+where $x^{u} \in \Delta$ satisfies Mu = Ms, and $c_{s,u} \neq 0$ and the $c_{s,n}$ are constants in $F_{q}$. Let $I = \langle F_{s} : x^{s} \in \sigma \rangle$. If $G = \{F_{s} : x^{s} \in \sigma\}$ is a Gröbner basis for I with respect to the > order, then $R = F_{q}[x_{1}, \ldots, x_{t}] / I$ is an order domain with order function $\rho$ defined by $\rho(f) = Mn$ if $\mathrm{LM}_{>} (f) = x^{n}$.
+
+\textbf{PROOF.} The idea of the proof is the same as that of Example (1.3) and Exercise 2 above. We represent elements of R as linear combinations of the elements of $\Delta$. The first four conditions in the definition of an order function follow almost automatically from the construction. The final condition $\rho(fg) = \rho(f) + \rho(g)$ is checked by showing that the remainder of fg on division by G has the same $\rho$ value as fg. This is where the hypothesis $c_{s,u} \neq 0$ is needed.
+
+We note that the hypothesis in Theorem (1.7) that $G$ is a Gröbner basis can be checked by Buchberger's Criterion. Exercise 9 below gives a construction of an order domain with a given finitely generated value monoid.
+
+\textbf{(1.8) Example.} To illustrate these results, we consider first the case of order domains $(R,\rho)$ with value monoid $\Gamma=\langle a,b\rangle\subset\mathbb{Z}_{\geq0}$, where a<b and $\mathrm{GCD}(a,b)=1$. We will describe the form of the Gröbner basis of I given by Theorem (1.7). Since $\Gamma$ has two generators, we will have $R=\mathbb{F}_{q}[x_{1},x_{2}]/I$ for some I, and the order function will be given by $\rho(x_{1}^{i}x_{2}^{j})=(a,b)\cdot(i,j)=ai+bj$. We let >be the $>_{(a,b),lex}$ order as in Example (1.3). Among all monomials with the same $(a,b)$-weight, the one with the smallest $x_{1}$ exponent will be lexicographically minimal. By integer division, any $\ell$ satisfies $\ell=qb+i$ with $0\leq i\leq b-1$. So $x_{1}^{\ell}x_{2}^{j}$ will have the same $(a,b)$-weight as $x_{1}^{i}x_{2}^{aq+j}$. As a result, the lexicographically minimal monomial of each $(a,b)$-weight has the form $x_{1}^{i}x_{2}^{j}$ with $0\leq i\leq b-1$, $j\geq0$, and
+
+\[
+\Delta = \{x _ {1} ^ {i} x _ {2} ^ {j}: 0 \leq i \leq b - 1, j \geq 0 \}.
+\]
+
+% Source PDF p. 512
+
+It follows that the monomial ideal generated by the complement of $\Delta$ must be generated by the single monomial $x_{1}^{b}$, and hence that I is the principal ideal generated by a single polynomial of the form:
+
+\[
+F = x _ {1} ^ {b} + c x _ {2} ^ {a} + \sum_ {n _ {1} a + n _ {2} b <   a b} c _ {n _ {1}, n _ {2}} x _ {1} ^ {n _ {1}} x _ {2} ^ {n _ {2}},\tag{1.9}
+\]
+
+with $c \neq 0$. Since any such polynomial is a Gröbner basis of the ideal it generates with respect to >, Theorem (1.7) implies that every $R = F_{q}[x_{1}, x_{2}] / \langle F \rangle$ with F of the form (1.9) is an order domain (that is, the coefficients $c \neq 0$, $c_{n_{1}, n_{2}}$ can be chosen arbitrarily in this case).
+
+One particularly interesting class of examples comes by specializing this general construction as follows. Let m be a prime power, let a = m, b = m + 1, and consider the polynomial
+
+\[
+F = x _ {1} ^ {m + 1} - x _ {2} ^ {m} - x _ {2}
+\]
+
+over the field $F_{m^{2}}$. (For readers with some background in the theory of algebraic curves, the reason for this will become clearer in Exercise 10 below.) Since F has the form given in (1.9), Theorem (1.7) shows that $R = \mathbb{F}_{m^{2}}[x_{1}, x_{2}] / \langle F \rangle$ is an order domain with $\rho(x_{1}^{i} x_{2}^{j}) = mi + (m + 1) j$. The order domain considered in Example (1.3) was the case m = 2 of this construction. The varieties $\mathbf{V}(F)$ are called (affine) Hermitian curves.
+
+In the examples we have seen so far, we have used monomial orders of the form $>_{(\rho,\succ),lex}$. There is no need to make this restriction, and in fact other $>_{\tau}$ orders can simplify the analysis in some cases. For instance, consider order domains R whose value monoid is
+
+\[
+\Gamma = \langle 4, 5, 6 \rangle = \{0, 4, 5, 6, j: j \geq 8 \} \subset \mathbb {Z} _ {\geq 0}.\tag{1.10}
+\]
+
+As in Example (1.3), there is only one choice for the $\succ$ order here, so we omit it from the notation. In Exercise 5 below, you will see what happens with the $>_{(4,5,6),lex}$ order. If we use the $>_{(4,5,6),grevlex}$ order instead, then it is easy to check that the grevlex-minimal monomials of each (4, 5, 6)-weight are the monomials in
+
+\[
+\Delta = \{x _ {3} ^ {j}, x _ {1} x _ {3} ^ {j}, x _ {2} x _ {3} ^ {j}, x _ {1} ^ {2} x _ {3} ^ {j}, x _ {1} x _ {2} x _ {3} ^ {j}, x _ {1} ^ {2} x _ {2} x _ {3} ^ {j}: j \geq 0 \}.
+\]
+
+The simplification here is that the monomial ideal generated by the complement of $\Delta$ requires only two generators: $\sigma = \{x_{2}^{2}, x_{1}^{3}\}$. Hence by Proposition (1.5) any such order domain will be isomorphic to a ring of the form $F_{q}[x_{1}, x_{2}, x_{3}] / \langle F, G \rangle$ where
+
+\[
+F = x _ {2} ^ {2} + a x _ {1} x _ {3} + b x _ {1} x _ {2} + c x _ {1} ^ {2} + d x _ {3} + e x _ {2} + f x _ {1} + g,
+\]
+
+and
+
+\[
+G = x _ {1} ^ {3} + h x _ {3} ^ {2} + i x _ {2} x _ {3} + j x _ {1} x _ {3} + k x _ {1} x _ {2} + l x _ {1} ^ {2} + m x _ {3} + n x _ {2} + o x _ {1} + p.
+\]
+
+Since the $>_{(4,5,6),grevlex}$ leading terms of F and G are relatively prime, any such polynomials are a Gröbner basis for the ideal they generate. Hence with the order function $\rho$ given in Theorem (1.7) R is an order domain with value monoid $\Gamma$. The other coefficients may be chosen arbitrarily (with $a, h \neq 0$) in this case too, but that will not always be true.
+\par
+% Source PDF p. 513
+
+\begin{exercise}
+\textbf{Exercise 5.} In this exercise, you will consider order domains with the same monoid $\Gamma = \langle 4,5,6\rangle \subset \mathbb{Z}_{\geq 0}$ as in (1.10), but using the $>(4,5,6),lex$ order.
+
+a. Show that every integer $n \geq 20$ is contained in $\Gamma' = \langle 5,6 \rangle \subset \Gamma$.
+b. Use the result of part a to show that using the $>_{(4,5,6),lex}$ order,
+
+\[
+\Delta = \{x _ {2} ^ {m} x _ {3} ^ {n}: 0 \leq m \leq 5, n \geq 0 \} \cup \Delta^ {\prime},
+\]
+
+where $\Delta'=\{x_{1},x_{1}^{2},x_{1}x_{2},x_{1}^{2}x_{2},x_{1}x_{2}^{2},x_{1}x_{2}^{4}\}$.
+
+c. Find the set $\sigma$ here. Hint: There are five monomials in $\sigma$.
+
+d. What presentation for order domains with $\Gamma = \langle 4, 5, 6 \rangle$ is obtained if the $>_{(4,5,6),lex}$ order is used? Can the coefficients in the polynomials be assigned arbitrarily in this case, or are there relations that must be satisfied?
+
+\end{exercise}
+We will now present the most important examples of evaluation codes as described at the start of this section. Let $X = \mathbf{V}(I)$ where $R = \mathbb{F}_{q}[x_{1}, \ldots, x_{t}]/I$ has an order function $\rho$. To construct codewords, we will evaluate functions from some vector subspace L in R at the points in $S \subseteq X(\mathbb{F}_{q})$. As in the Reed-Solomon case, the most useful vector subspaces L of R will have the form $L = \{f \in R : \rho(f) \preceq m\}$ for some $m \in \Gamma$. For this idea to work in a convenient way, however, we must restrict the orderings we use again at this point. In particular we would like for these L always to be finite-dimensional vector spaces over $F_{q}$.
+
+\textbf{(1.11) Definition.} Let $(R, \rho)$ be an order domain with value monoid $\Gamma$. We say $(R, \rho)$ is Archimedean if there is an order-preserving bijective mapping $\mu : \Gamma \to Z_{\geq 0}$ (with the usual numerical order).
+
+This terminology is borrowed from the theory of valuations, and is suggested by the following result. Indeed, there is a strong connection between order functions and valuations; see [O'Su3] and [GeP] for more details.
+
+\textbf{(1.12) Lemma.} Let $(R, \rho)$ be Archimedean. Then for any nonconstant $f \in R$ and any $g \in R$, there exists some $n \geq 1$ such that $\rho(f^n) \succ \rho(g)$.
+
+\textbf{PROOF.} This follows immediately from the Archimedean property in $Z_{\geq0}$. First, by part a of Exercise 1 and the compatibility of $\succ$ and addition in $\Gamma$, $0 \prec \rho(f) \prec \rho(f^{2}) \prec \cdots$ in $\Gamma$. Hence, there is some $n \geq 1$ such that $\mu(\rho(f^{n})) > \mu(\rho(g))$. Since $\mu$ preserves ordering, we have $\rho(f^{n}) \succ \rho(g)$. \ensuremath{\square}
+
+% Source PDF p. 514
+
+Any order domain with $\Gamma \subset \mathbb{Z}_{\geq 0}$ is Archimedean, since we can construct the mapping $\mu$ in that case simply by listing the elements of $\Gamma$ in increasing numerical order. Not all order domains constructed from monomial orders on $R = \mathbb{F}_q[x_1,\ldots ,x_t]$ are Archimedean, however. For instance, lexicographic orders are not Archimedean since $x_{i} > x_{j}$ implies $x_{i} > x_{j}^{n}$ for all $n\geq 1$, so the conclusion of Lemma (1.12) does not hold. The graded lexicographic and graded reverse lexicographic orders, on the other hand, do yield Archimedean order domain structures on $R$. Since there are only finitely many monomials of each degree, we can construct an order-preserving enumeration $\mu :\Gamma \to \mathbb{Z}_{\geq 0}$ as in the case $\Gamma \subset \mathbb{Z}_{\geq 0}$. There is a simple characterization of monomial orders that do yield Archimedean order domain structures on the polynomial ring $R = \mathbb{F}_q[x_1,\dots ,x_t]$.
+\par
+% Source PDF p. 514
+
+\begin{exercise}
+\textbf{Exercise 6.}
+
+a. Let $>_{N}$ be the monomial order on $R = \mathbb{F}_q[x_1, \ldots, x_t]$ defined by a suitable matrix $N$ as in Chapter 1, §2. As in Example (1.2) we have an order domain $(R, \rho)$ with $\Gamma = \mathbb{Z}_{\geq 0}^t$ and $\succ$ given as the matrix order $>_{N}$. Show that $(R, \rho)$ is Archimedean if and only if all the entries of the first row of $N$ are strictly positive.
+
+b. Let $(R, \rho)$ be an order domain as in Theorem (1.7). Show that $(R, \rho)$ is Archimedean if the matrix $M$ formed from the generators of $\Gamma$ as in Exercise 4 satisfies the condition given in part a.
+
+\end{exercise}
+From now on in this chapter, we will make the standing assumption that $(R,\rho)$ is Archimedean, and that $\mu:\Gamma\to Z_{\geq0}$ is as in Definition (1.11). Following O'Sullivan in [O'Su2], we will write $o=\mu\circ\rho$. The following proposition identifies our good subspaces $L_{a}$ and studies their properties.
+
+\textbf{(1.13) Proposition.} Let $(R,\rho)$ be an order domain as above. For $a \in Z_{\geq 0}$, let $L_a = \{f \in R : o(f) \leq a\}$ and let $L_{-1} = \{0\}$. Then the $\{L_a : a \geq -1\}$ form a nested sequence of $F_q$-vector subspaces of R whose union is R, and satisfy $\dim_{F_q} L_a / L_{a-1} = 1$ for all $a \in Z_{\geq 0}$. In particular $L_a$ is finite-dimensional for all a.
+
+\textbf{PROOF.} Closure of each $L_{a}$ under sums and scalar multiples follows from parts b and c of Definition (1.1). The nesting property follows from the definition of the $L_{a}$, and the claim that the union of the $L_{a}$ exhausts R follows from the standing Archimedean assumption. The claim about the quotients $L_{a}/L_{a-1}$ follows from part d of Definition (1.1). \ensuremath{\square}
+
+We now present some examples of evaluation codes constructed using the $L_{a}$ subspaces. We will write $E_{a} = ev_{S}(L_{a})$, where $ev_{S}$ is the evaluation mapping as above.
+
+We continue with the order domain structures induced by monomial orders on $\mathbb{F}_q[x_1,\ldots ,x_t]$ introduced in Example (1.2). By Exercise 6 above, to obtain an Archimedean order domain structure, we can use monomial orders such as the graded lexicographic order. The $o$ function in this case comes from an enumeration of the monomials in $R$ in increasing grlex order. With $t = 2$, $x_{1} > x_{2}$, for instance, we have $o(1) = 0$, $o(x_{2}) = 1$, $o(x_{1}) = 2$, $o(x_{2}^{2}) = 3$, and so forth. The $L_{a}$ space is spanned by the monomials $x_{1}^{e}x_{2}^{f}$ with $o(x_{1}^{e}x_{2}^{f}) \leq a$. With $a = 5$, for instance, we obtain
+
+% Source PDF p. 515
+
+\[
+L _ {5} = \mathrm{Span} \{1, x _ {2}, x _ {1}, x _ {2} ^ {2}, x _ {1} x _ {2}, x _ {1} ^ {2} \}.\tag{1.14}
+\]
+
+The ideal I is zero in this case, and the corresponding variety X is the affine plane. The $F_{q}$-rational points in X are the ordered pairs $P = (x_{1}, x_{2})$ with $x_{i} \in F_{q}$. Fixing some particular ordering of these points, to form a codeword of the $E_{5}$ code we evaluate a polynomial from $L_{5}$ at each such P and use the values as the components of a vector of length $n = q^{2}$. The resulting code is an example of a Reed-Muller code. See Exercise 7 below.
+
+We next return to the order domain introduced in Example (1.3). To construct evaluation codes, we need to know the points in $X(\mathbb{F}_{4})$, where $X = \mathbf{V}(x_{1}^{3} + x_{2}^{2} + x_{2})$. There are exactly eight such points, as you will verify in Exercise 8 below. Writing $\alpha$ for a primitive element of $F_{4}$ (a root of $\alpha^{2} + \alpha + 1 = 0$), the eight points can be numbered as follows:
+
+\[
+\begin{array}{r c l c r c l} P _ {1} & = & (0, 0) & & P _ {2} & = & (0, 1) \\ P _ {3} & = & (1, \alpha) & & P _ {4} & = & (1, \alpha^ {2}) \\ P _ {5} & = & (\alpha , \alpha) & & P _ {6} & = & (\alpha , \alpha^ {2}) \\ P _ {7} & = & (\alpha^ {2}, \alpha) & & P _ {8} & = & (\alpha^ {2}, \alpha^ {2}). \end{array}\tag{1.15}
+\]
+
+The Archimedean condition is satisfied since $\Gamma = \langle 2, 3 \rangle \subset Z_{\geq 0}$. We use the $>_{(2,3),lex}$ order as above. The code $E_{2} = ev(V_{2})$ is obtained as follows. The vector space $L_{2}$ is spanned by $\{1, x_{1}, x_{2}\}$, since $o(1) = 0$, $o(x_{1}) = 1$, $o(x_{2}) = 2$, and all other monomials in $\Delta$ have o value at least 3. The codewords are obtained by evaluation at the eight points $P_{i}$ above. This gives the following generator matrix for a code of block length n = 8 over $F_{4}$:
+
+\[
+G = \left( \begin{array}{c c c c c c c c} 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 \\ 0 & 0 & 1 & 1 & \alpha & \alpha & \alpha^ {2} & \alpha^ {2} \\ 0 & 1 & \alpha & \alpha^ {2} & \alpha & \alpha^ {2} & \alpha & \alpha^ {2} \end{array} \right).\tag{1.16}
+\]
+
+This is the same as the code from (2.4) of Chapter 9. The dual code $C_2 = E_2^\perp$ has the transposed matrix $G^t$ as a parity check matrix. These codes are examples of geometric Goppa codes constructed from the Hermitian curve $X = \mathbf{V}(x_1^3 + x_2^2 + x_2)$.
+
+Determining the minimum distance of the evaluation codes can be quite delicate, since it involves the subtle question of how many zeroes a polynomial in $L_{a}$ can have at the $F_{q}$-rational points on X. There are both geometric and arithmetic issues involved. In the following simple example the geometry suffices to understand what is going on.
+
+% Source PDF p. 516
+
+Consider the $E_{2}$ code over $F_{4}$ studied above. Each codeword is a linear combination of the three rows of the matrix G in (1.16). Hence each codeword is formed by evaluation of some linear function $f = a + bx_{1} + cx_{2}$ at the eight $F_{4}$-rational points. We can use Bézout's Theorem to give an upper bound for the number of zero entries in a codeword, hence a lower bound for d. Because X is an irreducible cubic curve, it meets each line $\mathbf{V}(a + bx_{1} + cx_{2})$ in at most three points, and hence $d \geq 5$. Some nonzero words in $E_{2}$ have weight exactly 5 since some of these lines intersect X in exactly three affine $F_{4}$-rational points. The bound obtained from Bézout's Theorem using the defining equations of X is sharp in this case, but that will not always be true.
+
+We will study the minimum distances of the duals of evaluation codes in the next section, in conjunction with the Berlekamp-Massey-Sakata decoding algorithm.
+\par
+

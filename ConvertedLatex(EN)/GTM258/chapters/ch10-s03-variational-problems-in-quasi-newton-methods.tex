@@ -1,0 +1,154 @@
+\section*{10.3 Variational Problems in Quasi-Newton Methods}\addcontentsline{toc}{section}{10.3 Variational Problems in Quasi-Newton Methods}
+% Source PDF p. 269
+
+\noindent\textbf{Example 10.8.} (Broyden's method)
+
+This problem appears in Broyden's method for approximating a root of a nonlinear system of equations $G(x) = 0$, where $G: \mathbb{R}^n \to \mathbb{R}^n$ is a nonlinear map. It is the problem
+
+\[
+\fitformula{\begin{array}{l l} \min & \| X \| _ {F} ^ {2} \\ \text {s.t.} & X a = b, \end{array}}
+\]
+
+where $X = (x_{ij})$ is an $m \times n$ matrix, $a \in R^{n}$, $0 \neq b \in R^{m}$, and where the Frobenius (or Hilbert–Schmidt) norm $\|X\|_{F}$ is given by
+
+\[
+\fitformula{\| X \| _ {F} ^ {2} = \sum_ {i = 1} ^ {m} \sum_ {j = 1} ^ {n} x _ {i j} ^ {2}.}
+\]
+
+This norm is a Euclidean norm that comes from the trace inner product
+
+\[
+\fitformula{\langle X, Y \rangle = \operatorname{tr} (X ^ {T} Y) = \sum_ {i, j = 1} ^ {n} x _ {i j} y _ {i j}}
+\]
+
+on $\mathbb{R}^{n\times n}$, the vector space of $n\times n$ matrices. Thus,
+
+\[
+\fitformula{\| X \| _ {F} ^ {2} = \langle X, X \rangle .}
+\]
+
+Since the objective function is coercive, there exists a global minimizer. The constraint functions are linear, so it follows from Corollary 9.10 that the KKT conditions must hold at any local minimizer.
+
+We form the Lagrangian
+
+\[
+\fitformula{L = \frac {1}{2} \sum_ {i = 1} ^ {m} \sum_ {j = 1} ^ {n} x _ {i j} ^ {2} + \sum_ {i = 1} ^ {m} \lambda_ {i} \Big (b _ {i} - \sum_ {j = 1} ^ {n} x _ {i j} a _ {j} \Big).}
+\]
+
+The KKT conditions are given by
+
+\[
+\fitformula{\frac {\partial L}{\partial x _ {i j}} = x _ {i j} - \lambda_ {i} a _ {j} = 0, \quad i = 1, \ldots , m, \quad j = 1, \ldots , n,}\tag{a}
+\]
+
+\[
+\fitformula{(b) \quad \sum_ {j = 1} ^ {n} x _ {i j} a _ {j} = b _ {i}, \quad i = 1, \dots , m.}
+\]
+
+Multiplying (a) by $a_{j}$ and summing over j, we obtain
+
+\[
+\fitformula{b _ {i} = \sum_ {1} ^ {n} x _ {i j} a _ {j} = \lambda_ {i} \sum_ {j = 1} ^ {n} a _ {j} ^ {2} = \lambda_ {i} \| a \| ^ {2}, i = 1, \dots , m,}
+\]
+
+% Source PDF p. 270
+
+where the first equality follows from (b).
+
+The condition (a) implies that $x_{ij} = \lambda_i a_j$, that is,
+
+\[
+\fitformula{X = [ x _ {i j} ] = [ \lambda_ {i} a _ {j} ] = \lambda a ^ {T} = \lambda \otimes a.}
+\]
+
+Since $b_{i} = \lambda_{i}\| a\|^ {2}$, we have $\lambda_{i} = b_{i} / |a\|^{2}$, that is, $\lambda = b / \| a\|^ {2}$. This gives
+
+\[
+\fitformula{X = \frac {b a ^ {T}}{\| a \| ^ {2}} = \frac {b \otimes a}{\| a \| ^ {2}}.}
+\]
+\par
+% Source PDF p. 270
+
+\noindent\textbf{Example 10.9.} (Symmetric matrix updates in quasi-Newton methods)
+
+We now consider the symmetric version of the preceding problem,
+
+\[
+\fitformula{\begin{array}{l l} \min & \| X \| _ {F} ^ {2} \\ \text {s.t.} & X a = b, \\ & X ^ {T} = X, \end{array}}
+\]
+
+where X is an $n \times n$ symmetric matrix, $b, c \in R^{n}$, and $b \neq 0$. Slight modifications of the above problem appear in the variational characterization of the matrix updates in quasi-Newton methods such as those of Davidon–Fletcher–Powell (DFP) and Broyden–Fletcher–Goldfarb–Shanno (BFGS). We refer the reader to [97, 73, 74, 213, 120] for more details.
+
+The symmetry constraint $X^{T} = X$ on the matrix X can be enforced through the system of constraints $x_{ij} = x_{ji}$ for $1 \leq i < j \leq n$. We arrive at the Lagrangian
+
+\[
+\fitformula{L = \frac {1}{2} \sum_ {i, j = 1} ^ {n} x _ {i j} ^ {2} + \sum_ {i = 1} ^ {n} \lambda_ {i} \left(b _ {i} - \sum_ {j = 1} ^ {n} x _ {i j} a _ {j}\right) + \sum_ {i <   j} \delta_ {i j} \left(x _ {i j} - x _ {j i}\right).}
+\]
+
+We leave to the reader to solve the problem using this Lagrangian.
+
+The problem may be solved more elegantly by setting it up within the vector space $S^{n}$ of the space of $n \times n$ symmetric matrices equipped with the trace inner product inherited from $R^{n \times n}$,
+
+\[
+\fitformula{\langle X, Y \rangle = \operatorname{tr} (X ^ {T} Y) = \operatorname{tr} (X Y) = \sum_ {i, j = 1} ^ {n} x _ {i j} y _ {i j}.}
+\]
+
+In this setup, the vector constraint equation $Xa = b$ will enter into the Lagrangian in the term $\langle \lambda, b - Xa \rangle = \lambda^T b - \langle \lambda, Xa \rangle$, where $\lambda \in \mathbb{R}^n$ is the Lagrange multiplier and the inner product is the usual one in $\mathbb{R}^n$. We can write the last as an inner product in $S^n$: note that
+
+\[
+\fitformula{\langle \lambda , X a \rangle = \lambda^ {T} (X a) = \mathrm{tr} (\lambda^ {T} (X a)) = \mathrm{tr} (X (a \lambda^ {T})) = \langle X, \lambda a ^ {T} \rangle ,}
+\]
+
+where the last inner product is the trace inner product in $R^{n\times n}$, the vector space of $n\times n$ matrices not in $S^{n}$, since the matrix $\lambda a^{T}$ is not symmetric. However,
+
+% Source PDF p. 271
+
+\[
+\fitformula{\langle X, \lambda a ^ {T} \rangle = \mathrm{tr} (X (a \lambda^ {T})) = \mathrm{tr} ((\lambda a ^ {T}) X) = \langle X, a \lambda^ {T} \rangle ,}
+\]
+
+and we have
+
+\[
+\fitformula{\langle \lambda , X a \rangle = \Bigl \langle X, \frac {a \lambda^ {T} + \lambda a ^ {T}}{2} \Bigr \rangle ,}
+\]
+
+which is an inner product in $S^n$, since both matrices $X$ and $a\lambda^T + \lambda a^T$ are symmetric.
+
+We thus obtain the Lagrangian function
+
+\[
+\fitformula{L = \frac {1}{2} \langle X, X \rangle - \left\langle X, \frac {a \lambda^ {T} + \lambda a ^ {T}}{2} \right\rangle + \langle b, \lambda \rangle .}
+\]
+
+The KKT conditions are $\nabla_{X}L = X - (a\lambda^{T} + \lambda a^{T}) = 0$, or
+
+\[
+\fitformula{X = a \lambda^ {T} + \lambda a ^ {T}.}
+\]
+
+Then
+
+\[
+\fitformula{b = X a = (a \lambda^ {T} + \lambda a ^ {T}) a = (\lambda^ {T} a) a + \| a \| ^ {2} \lambda}
+\]
+
+and
+
+\[
+\fitformula{b ^ {T} a = (\lambda^ {T} a) \| a \| ^ {2} + \| a \| ^ {2} (\lambda^ {T} a) = 2 \| a \| ^ {2} (\lambda^ {T} a).}
+\]
+
+The last equation gives $\lambda^{T}a = a^{T}b/2\|a\|^{2}$, and substituting it into the first equation yields the equality
+
+\[
+\fitformula{\lambda = \frac {b}{\| a \| ^ {2}} - \frac {a ^ {T} b}{2 \| a \| ^ {4}} a.}
+\]
+
+Finally, substituting this value of $\lambda$ into the equation $X = a\lambda^T +\lambda a^T$, we obtain
+
+\[
+\fitformula{X = \frac {a b ^ {T} + b a ^ {T}}{\| a \| ^ {2}} - \frac {a ^ {T} b}{\| a \| ^ {4}} a a ^ {T} = \frac {1}{\| a \| ^ {2}} (a \otimes b + b \otimes a) - \frac {\langle a , b \rangle}{\| a \| ^ {4}} a \otimes a.}
+\]
+\par
+

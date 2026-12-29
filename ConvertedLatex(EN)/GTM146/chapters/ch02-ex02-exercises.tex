@@ -1,0 +1,82 @@
+\section*{(2.4) Exercises}\addcontentsline{toc}{section}{(2.4) Exercises}
+% Source PDF p. 35
+
+\begin{exercise}
+\textbf{(2.4.1)*} Carry out the construction in the proof of Lemma (2.2) to design a binary Turing machine $\mathcal{T}$ that computes the same partial functions as the Turing machine $\mathcal{M}$ with input alphabet $\{0,1\}$, tape alphabet $\{0,1,2,\mathbf{B}\}$, and the state diagram described in Figure 9. (This Turing machine adds 1 to the rightmost projection of an input string from $\mathbf{N}^n$.)
+
+% Source PDF p. 36
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.92\linewidth,height=.67\textheight,keepaspectratio]{images/fd25acf61066bbb945d0a823b7508ac251df80ea501b1e3e03676c0f1450caa1.jpg}\par\smallskip
+{\small \textsc{FIGURE 10.} The Turing machine $\mathcal{M}$ in Exercise (2.4.2).\par}
+\end{figure}
+\end{exercise}
+
+\begin{exercise}
+\textbf{(2.4.2)} Let $\varphi$ be the partial function from N to N computed by the Turing machine M with input alphabet $\{0,1,2\}$, tape alphabet $\{0,1,2,3,B\}$, and the state diagram described in Figure 10. Carry out the construction in the proof of Proposition (2.3) to design a binary Turing machine that computes $\varphi$.
+\end{exercise}
+
+\begin{exercise}
+\textbf{(2.4.3)*} Fill in the details of the proof of Proposition (2.3).
+\end{exercise}
+
+The year 1936 marks the beginning of the modern era of the theory of computation, with the introduction of three mathematically precise notions attempting to capture the informal idea of a computable partial function from $\mathbf{N}^n$ to $\mathbf{N}$. These notions are Turing machines, Kleene's partial recursive functions [20, 23], and Church's lambda calculus [2]. It was shown subsequently that these three and all other attempts to characterise computable partial functions give rise to the same class of computable partial functions from $\mathbf{N}^n$ to $\mathbf{N}$ —namely, those that are Turing machine computable; see [23], Chapter 1.
+
+Nevertheless, partial recursive functions and the lambda calculus are of interest in their own right. Both are significant in the theory and practice of programming languages. In particular, the lambda calculus (which we shall not discuss further) underpins the language LISP. On the other hand, the concepts and methods of recursive function theory have permeated mathematics and logic to such an extent that all mathematicians should be aware of what a recursive function looks like; for this reason we now make a short detour to look more closely at those functions.
+
+We begin with the class of base functions, which comprises
+
+\begin{itemize}
+\item the natural numbers 0, 1, 2, … (considered as functions of zero variables);
+
+\item the zero function $\mathbf{0}:\mathbf{N}\to\mathbf{N}$, defined by $\mathbf{0}(n)\equiv 0$;
+
+% Source PDF p. 37
+
+\item the successor function $\mathbf{scsr}:\mathbf{N}\to\mathbf{N}$, defined by $\mathbf{scsr}(n)\equiv n+1$;
+
+\item the projection functions $P_{j}^{n} : \mathbf{N}^{n} \to \mathbf{N}$, defined by
+
+\[
+P_{j} ^{n} (k_{1}, \dots , k_{n}) \equiv k_{j} \text{ for all } k_{1}, \dots , k_{n} \text{ in } \mathbf{N}.
+\]
+
+\end{itemize}
+
+For $n \geq 1$, the partial function $\varphi : \mathbf{N}^{n} \to  \mathbf{N}$ is obtained from the partial functions $\psi : \mathbf{N}^{n-1} \to  \mathbf{N}$ and $\theta : \mathbf{N}^{n+1} \to  \mathbf{N}$ by primitive recursion if for all $k, k_{2}, \ldots, k_{n}$ in N,
+
+\[
+\varphi (0, k_{2}, \dots , k_{n}) = \psi (k_{2}, \dots , k_{n})
+\]
+
+and
+
+\[
+\varphi (k + 1, k_{2}, \dots , k_{n}) = \theta (k, \varphi (k, k_{2}, \dots , k_{n}), k_{2}, \dots , k_{n}).
+\]
+
+(Recall that in such a definition it is understood that the left-hand side is defined if and only if the right-hand side is defined.) In particular, the total function $f : \mathbf{N} \to  \mathbf{N}$ is obtained from the constant $c \in  \mathbf{N}$ and the total function $h : \mathbf{N}^{2} \to  \mathbf{N}$ by primitive recursion if $f(0) = c$ and $f(k + 1) = h(k, f(k))$ ($k \in  \mathbf{N}$).
+
+The set P of primitive recursive functions over N is defined inductively by the following conditions, where $m, n \geq 1$:
+
+\begin{itemize}
+\item $\mathcal{P}$ contains all the base functions.
+
+\item If $g: \mathbf{N}^m \to \mathbf{N}$ and $h_k: \mathbf{N}^n \to \mathbf{N}$ ($k = 1, \ldots, m$) belong to $\mathcal{P}$, then the composite function $g \circ (h_1, \ldots, h_m): \mathbf{N}^n \to \mathbf{N}$ belongs to $\mathcal{P}$.
+
+\item If the functions $g: \mathbf{N}^{n-1} \to \mathbf{N}$ and $h: \mathbf{N}^{n+1} \to \mathbf{N}$ belong to $\mathcal{P}$, then so does the function $f: \mathbf{N}^n \to \mathbf{N}$ obtained from $g$ and $h$ by primitive recursion.
+
+\end{itemize}
+
+For example, the functions plus and times on $\mathbf{N}^{2}$ (introduced earlier in this chapter) are primitive recursive: for
+
+\[
+\begin{array}{r c l}
+\mathbf{plus} (0, k) & = & P_{1} ^{1} (k), \\
+\mathbf{plus} (j + 1, k) & = & \mathbf{scsr} \circ P_{2} ^{3} (j, \mathbf{plus} (j, k), k), \\
+\mathbf{times} (0, k) & = & 0, \\
+\mathbf{times} (j + 1, k) & = & \mathbf{plus} \circ (P_{2} ^{3}, P_{3} ^{3}) (j, \mathbf{times} (j, k), k).
+\end{array}
+\]
+\par
+

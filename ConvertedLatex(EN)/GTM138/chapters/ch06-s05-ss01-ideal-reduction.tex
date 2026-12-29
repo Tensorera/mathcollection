@@ -1,0 +1,63 @@
+\subsection*{6.5.1 Ideal Reduction}
+
+The only notion that we have not yet introduced and that we will need in an essential way in our algorithm is that of ideal reduction.
+\par
+% Source PDF p. 366
+
+\par\medskip\noindent\textbf{Definition 6.5.1.} Let $I$ be a fractional ideal and $\alpha$ a non-zero element of $I$. We will say that $\alpha$ is a minimum in $I$ if, for all $\beta \in I$, we have
+
+\[
+\fitformula{(\forall i \quad | \sigma_ {i} (\beta) | <   | \sigma_ {i} (\alpha) |) \implies \beta = 0.}
+\]
+
+% Source PDF p. 367
+
+We will say that the ideal $I$ is reduced if $\ell(I)$ is a minimum in $I$, where $I \cap \mathbb{Q} = \ell(I)\mathbb{Z}$.
+
+The reader can check that this definition of reduction coincides with the definitions given for the imaginary and real quadratic case (see Exercise 16 of Chapter 5).
+\par
+% Source PDF p. 367
+
+\par\medskip\noindent\textbf{Definition 6.5.2.} Let $v = (v_{i})_{1 \leq i \leq n}$ be a vector of real numbers such that $v_{r_2 + i} = v_i$ for $r_1 < i \leq r_1 + r_2$. We define the $v$-norm $\| \alpha \|_v$ of $\alpha$ by the formula
+
+\[
+\fitformula{\| \alpha \| _ {v} ^ {2} = \sum_ {i = 1} ^ {n} e ^ {v _ {i}} | \sigma_ {i} (\alpha) | ^ {2}.}
+\]
+
+If $\alpha_{1},\ldots ,\alpha_{n}$ is a $\mathbb{Z}$-basis for the ideal $I$, then $\| \sum_{j}x_{j}\alpha_{j}\|_{v}^{2}$ defines a positive definite quadratic form on $I$.
+\par
+% Source PDF p. 367
+
+\par\medskip\noindent\textbf{Definition 6.5.3.} We say that a Z-basis $\alpha_{1},\ldots,\alpha_{n}$ of an ideal I is LLL-reduced along the vector v if it is LLL-reduced for the quadratic form defined by $\|\alpha\|_{v}^{2}$.
+
+Thanks to the LLL algorithms seen in Section 2.6 we can efficiently LLL-reduce along v any given basis.
+
+The main point of these definitions is the following.
+\par
+% Source PDF p. 367
+
+\par\medskip\noindent\textbf{Proposition 6.5.4.} If $\alpha \in I$ is a (non-zero) minimum for the quadratic form $\| \alpha \|_v^2$, then $\alpha$ is a minimum of $I$ in the sense of Definition 6.5.1 above, and $I / \alpha$ is a reduced ideal.
+
+\par\medskip\noindent\textbf{Proof.} If $\beta \in I$ is such that for all $i$, $|\sigma_i(\beta)| < |\sigma_i(\alpha)|$, then clearly $\| \beta \|_v^2 < \| \alpha \|_v^2$. Hence, since $\alpha$ is a minimum non-zero value of the quadratic form, we must have $\beta = 0$ so $\alpha$ is a minimum in $I$. Let us show that $I / \alpha$ is a reduced ideal. First, I claim that $I / \alpha \cap \mathbb{Q} = \mathbb{Z}$. Indeed, if $r \in \mathbb{Q}^*$, $r \in I / \alpha$ is equivalent to $r\alpha \in I$ and since $\alpha$ is a minimum and $r$ is invariant under the $\sigma_i$, this implies that $|r| \geq 1$. Since $1 \in I / \alpha$, this proves my claim, hence $\ell(I / \alpha) = 1$. The proposition now follows since $\alpha$ minimum in $I$ is clearly equivalent to 1 minimum in $I / \alpha$.
+
+The LLL-algorithm allows us to find a small vector for our quadratic form, corresponding to an $\alpha \in I$. This $\alpha$ may not be a true minimum, but the inequalities proved in Chapter 2 show that it will in any case be a small vector. If we choose this $\alpha$ instead of a minimum, the ideal $I/\alpha$ will not be necessarily reduced, but it will be sufficient for our needs. For lack of a better term, we will say that $I/\alpha$ is LLL-reduced in the direction v.
+
+% Source PDF p. 368
+
+To summarize, this gives the following algorithm for reduction.
+
+\par\medskip\noindent\textbf{Algorithm 6.5.5} (LLL-Reduction of an Ideal Along a Direction v). Given an ideal I by a Z-basis $\alpha_{1},\ldots,\alpha_{n}$ this algorithm computes $\alpha\in I$ and a new ideal $J=I/\alpha$ such that the v-norm of $\alpha$ is small.
+
+\par\noindent\textbf{1. [Set up quadratic form]} Let
+
+\[
+\fitformula{q _ {i, j} = \sum_ {k = 1} ^ {n} e ^ {v _ {k}} \overline {{{{\sigma_ {k} (\alpha_ {i})}}}} \sigma_ {k} (\alpha_ {j})}
+\]
+
+(note that these are all real numbers), and let $Q$ be the quadratic form on $\mathbb{R}^n$ whose matrix is $(q_{i,j})$.
+
+\par\noindent\textbf{2. [Apply LLL]} Using the LLL Algorithm 2.6.3, compute an LLL-reduced basis $\beta_{1}$, $\ldots, \beta_{n}$ of $I$ corresponding to this quadratic form, and let $\alpha \leftarrow \beta_{1}$.
+
+3. [Compute $J$ ] Output $\alpha$ and the $\mathbb{Z}$-basis $\beta_i / \alpha$ of the ideal $J = I / \alpha$ and terminate the algorithm.
+\par
+

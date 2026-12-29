@@ -1,0 +1,83 @@
+\subsubsection*{2.3.5 Ideal Factorization and Ideal Lists}
+
+For future use, we describe here some algorithms for computing ideal factorizations and ideal lists. These algorithms have nothing to do with relative extensions and could have been included in [Coh0].
+
+The following is an algorithm for computing prime ideal factorizations, whose proof is immediate.
+
+\noindent\textbf{Algorithm 2.3.22} (Ideal Factorization). Let K be a number field and I be a fractional ideal of K. This algorithm computes the prime ideal factorization $I = \prod_{p} p^{v_{p}}$ of I.
+
+1. [Remove denominator] Let d be a positive integer such that dI = J is an integral ideal (d = 1 if I was already integral). If $d \neq 1$, apply recursively this algorithm to the ideals $dZ_{K}$ and J, output the prime ideal factorization of $I = Jd^{-1}$ by subtraction of the exponents in the factorization of J and d, and terminate the algorithm.
+
+2. [Compute $N = \mathcal{N}(J)$ ] (Here $J = I$ is an integral ideal.) If $J$ is not given in HNF, perform an HNF reduction to reduce to that case, and let $H$ be the HNF matrix of $J$. Let $N$ be the product of the diagonal entries of $H$ (so $N = \det(H) = \mathcal{N}(J)$ ).
+
+3. [Factor $N$ ] Factor $N$ as $N = \prod_{p} p^{a_p}$, with $a_p \geq 0$.
+
+4. [Compute prime ideals] Using [Coh0, Algorithm 6.2.9], for each prime $p$ such that $a_p > 0$, compute the prime ideal decomposition of $p\mathbb{Z}_K$ as $p\mathbb{Z}_K = \prod_{\mathfrak{p}|p}\mathfrak{p}^{e_{\mathfrak{p}}}$.
+
+5. [Compute valuations] For each $p$ such that $a_{p} > 0$, and each $\mathfrak{p} \mid p$ found in step 4, use [Coh0, Algorithm 4.8.17] to compute $v_{\mathfrak{p}} \leftarrow v_{\mathfrak{p}}(J)$. Output the factorization $I = \prod_{\mathfrak{p}} \mathfrak{p}^{v_{\mathfrak{p}}}$ and terminate the algorithm.
+
+% Source PDF p. 115
+
+(1) It is essential to remove the denominator of $I$ in step 1, since otherwise the factorization of the norm would not include all the possible $\mathfrak{p}$ (for example, if $\mathfrak{p}$ and $\mathfrak{p}'$ are prime ideals of the same residual degree over the same prime $p$, $\mathfrak{p}'\mathfrak{p}^{-1}$ is an ideal of norm 1).
+
+(2) We can speed up the computation in step 5 by noticing that the factorization of the norm gives us the equality $a_{p} = \sum_{\mathfrak{p}|p} v_{\mathfrak{p}}(J)f(\mathfrak{p}/p)$. Since all the coefficients are nonnegative, as soon as this equality is achieved, we know that all the other $\mathfrak{p}$ above $p$ (if any remain) will not divide $J$.
+
+We will also need to find the list of integral ideals of K of norm less than or equal to some bound B, and perhaps satisfying some additional conditions. Although easily done, there are some slightly subtle tricks involved. The basic algorithm where no conditions are imposed is the following.
+
+\noindent\textbf{Algorithm 2.3.23} (Ideal List). Let K be a number field and B be a positive integer. This algorithm outputs a list of lists L such that for each $n \leq B$, $L_{n}$ is the list of all integral ideals of absolute norm equal to n.
+
+1. [Initialize] For $2 \leq n \leq B$ set $\mathcal{L}_n \leftarrow \varnothing$, then set $\mathcal{L}_1 \leftarrow \{\mathbb{Z}_K\}$ and $p \leftarrow 0$.
+
+2. [Next prime] Replace p by the smallest prime strictly larger than p. If p > B, output L and terminate the algorithm.
+
+3. [Factor $p\mathbb{Z}_K$ ] Using [Coh0, Algorithm 6.2.9], factor $p\mathbb{Z}_K$ as $p\mathbb{Z}_K = \prod_{1 \leq i \leq g} \mathfrak{p}_i^{e_i}$ with $e_i \geq 1$, and let $f_i = f(\mathfrak{p}_i / p)$. Set $j \leftarrow 0$.
+
+4. [Next prime ideal] Set $j \leftarrow j + 1$. If $j > g$, go to step 2. Otherwise, set $q \leftarrow p^{f_j}$, $n \leftarrow 0$.
+
+5. [Loop through all multiples of $q$ ] Set $n \leftarrow n + q$. If $n > B$, go to step 4. Otherwise, set $\mathcal{L}_n \leftarrow \mathcal{L}_n \cup \mathfrak{p}_j\mathcal{L}_{n/q}$, where $\mathfrak{p}_j\mathcal{L}_{n/q}$ is the list of products by the ideal $\mathfrak{p}_j$ of the elements of $\mathcal{L}_{n/q}$ and go to step 5.
+
+Remark. The only subtle point of this algorithm is step 5. Since we loop by increasing multiples n of q, if $L'$ denotes the list at the end of step 4, then step 5 is equivalent to setting
+\[
+\fitvolume{$\displaystyle \mathcal {L} _ {n} \leftarrow \bigcup_ {1 \leq k \leq v _ {q} (n)} \mathfrak {p} _ {j} ^ {k} \mathcal {L} _ {n / q ^ {k}} ^ {\prime}$}
+\]
+for all n.
+
+In the sequel, we will need two modifications of this algorithm. In the first modification, we want only squarefree ideals a — in other words ideals whose prime ideal factorization has only exponents 0 or 1. To do this, it is sufficient in step 5 to loop through the multiples of q in decreasing order, giving the following algorithm.
+
+% Source PDF p. 116
+
+\noindent\textbf{Algorithm 2.3.24} (Squarefree Ideal List). Let K be a number field and B be a positive integer. This algorithm outputs a list of lists L such that for each $n \leq B$, $L_{n}$ is the list of all squarefree integral ideals of absolute norm equal to n.
+
+1. [Initialize] For $2 \leq n \leq B$ set $\mathcal{L}_n \leftarrow \varnothing$, then set $\mathcal{L}_1 \leftarrow \{\mathbb{Z}_K\}$ and $p \leftarrow 0$.
+
+2. [Next prime] Replace p by the smallest prime strictly larger than p. If p > B, output L and terminate the algorithm.
+
+3. [Factor $p\mathbb{Z}_K$ ] Using [Coh0, Algorithm 6.2.9], factor $p\mathbb{Z}_K$ as $p\mathbb{Z}_K = \prod_{1 \leq i \leq g} \mathfrak{p}_i^{e_i}$ with $e_i \geq 1$, and let $f_i = f(\mathfrak{p}_i / p)$. Set $j \leftarrow 0$.
+
+4. [Next prime ideal] Set $j \leftarrow j + 1$. If $j > g$, go to step 2. Otherwise, set $q \leftarrow p^{f_j}$ and set $n \leftarrow q(\lfloor B / q \rfloor + 1)$.
+
+5. [Loop through multiples of $q$ ] Set $n \leftarrow n - q$. If $n < 1$, go to step 4. Otherwise, set $\mathcal{L}_n \leftarrow \mathcal{L}_n \cup \mathfrak{p}_j\mathcal{L}_{n/q}$ and go to step 5.
+
+Let $\ell$ be a fixed prime. In the second more technical modification, we need the list of ideals that we will call "conductors at $\ell$ for reasons we will see in class field theory, that is, ideals $\mathfrak{a}$ such that $v_{\mathfrak{p}}(\mathfrak{a}) = 0$ or 1 for all $\mathfrak{p} \nmid \ell$, while $2 \leq v_{\mathfrak{p}}(\mathfrak{a}) \leq \lfloor \ell e(\mathfrak{p} / \ell) / (\ell - 1) + 1 \rfloor$ if $\mathfrak{p} \mid \ell$. For this, we must loop differently depending on whether or not $\mathfrak{p} \mid \ell$, giving the following algorithm.
+
+\noindent\textbf{Algorithm 2.3.25} (Conductor at $\ell$ Ideal List). Let K be a number field, let $\ell$ be a prime number, and let B be a positive integer. This algorithm outputs a list of lists L such that for each $n \leq B$, $L_{n}$ is the list of all integral ideals of absolute norm equal to n which are conductors at $\ell$ in the above sense.
+
+1. [Initialize] For $2 \leq n \leq B$ set $\mathcal{L}_n \leftarrow \varnothing$, then set $\mathcal{L}_1 \leftarrow \{\mathbb{Z}_K\}$ and $p \leftarrow 0$.
+
+2. [Next prime] Replace $p$ by the smallest prime strictly larger than $p$. If $p > B$, output $\mathcal{L}$ and terminate the algorithm.
+
+3. [Factor $p\mathbb{Z}_K$ ] Using [Coh0, Algorithm 6.2.9], factor $p\mathbb{Z}_K$ as $p\mathbb{Z}_K = \prod_{1 \leq i \leq g} \mathfrak{p}_i^{e_i}$ with $e_i \geq 1$, and let $f_i = f(\mathfrak{p}_i / p)$. Set $j \leftarrow 0$.
+
+4. [Next prime ideal] Set $j \leftarrow j + 1$. If $j > g$, go to step 2. Otherwise, set $q \leftarrow p^{f_j}$, set $q_1 \leftarrow q$ if $p \neq \ell$, $q_1 \leftarrow q^2$ if $p = \ell$, and set $n \leftarrow q_1(\lfloor B / q_1 \rfloor + 1)$.
+
+5. [Loop through multiples of $q_1$ ] Set $n \leftarrow n - q_1$. If $n < 1$, go to step 4. Otherwise, do as follows. If $p \neq \ell$, set $\mathcal{L}_n \leftarrow \mathcal{L}_n \cup \mathfrak{p}_j \mathcal{L}_{n/q}$. On the other hand, if $p = \ell$, set
+\[
+\fitvolume{$\displaystyle k _ {s} \leftarrow \lfloor \min (v _ {\ell} (n) / f _ {j}, \ell e _ {j} / (\ell - 1) + 1) \rfloor$}
+\]
+and
+\[
+\fitvolume{$\displaystyle \mathcal {L} _ {n} \leftarrow \mathcal {L} _ {n} \cup \bigcup_ {2 \leq k \leq k _ {s}} \mathfrak {p} _ {j} ^ {k} \mathcal {L} _ {n / q ^ {k}},$}
+\]
+where $p_{j}^{k}L_{n/q^{k}}$ is the list of products by the ideal $p_{j}^{k}$ of the elements of $L_{n/q^{k}}$, and go to step 5.
+\par
+

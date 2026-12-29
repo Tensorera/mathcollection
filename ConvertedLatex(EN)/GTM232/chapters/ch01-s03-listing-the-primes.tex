@@ -1,0 +1,666 @@
+\section*{1.3 Listing the Primes}\addcontentsline{toc}{section}{1.3 Listing the Primes}
+% Source PDF p. 23
+
+Early in the history of the subject, Eratosthenes $^{1}$ devised a kind of sieve for listing the primes. To illustrate his method – the sieve of Eratosthenes – we consider the problem of finding all the primes up to 50. First arrange all the integers between 1 and 50 in a grid.
+
+\footnotetext[1]{Eratosthenes of Cyrene (276 B.C.–194 B.C.) was born in what is now Libya. He made major contributions to many subjects, including finding surprisingly accurate estimates for the circumference of the Earth and the distances from the Earth to the Sun and the Moon.}
+
+% Source PDF p. 24
+
+1 2 3 4 5 6 7 8 9 10
+11 12 13 14 15 16 17 18 19 20
+21 22 23 24 25 26 27 28 29 30
+31 32 33 34 35 36 37 38 39 40
+41 42 43 44 45 46 47 48 49 50
+
+Now do the sieving: Eliminate 1, then start with 2 and cross out all numbers greater than 2 and divisible by 2. Then take the next surviving number 3 and cross out all the multiples of 3 that are greater than 3. Repeat with the next surviving number and continue until the numbers divisible by 7 are crossed out.
+\par
+% Source PDF p. 24
+
+\begin{exercise}
+
+\textbf{Exercise 1.5.} Why can you stop sieving once you get to 7?
+
+\end{exercise}
+
+The remaining numbers are the prime numbers below 50, as shown below.
+
+\begin{center}\includegraphics[width=.72\linewidth,height=.42\textheight,keepaspectratio]{images/ae9c2ef57d8f73756afb05fb505d71a193a6495d3507d54e459e79818af9c54f.jpg}\end{center}
+
+Understanding the patterns of the surviving numbers remains one of the great challenges facing mathematics two thousand years after Eratosthenes.
+
+This method has great value, allowing people throughout history to rapidly create lists of primes. It fails to meet our longer-term objectives however. It elegantly and efficiently produces lists of primes without having to do trial divisions but does not help to decide if a given large number (with hundreds of digits, for example) is prime.
+
+\begin{center}\small\begin{tabular}{lll}\toprule
+Name & Date & Bound \\
+Pietro Cataldi & 1588 & 750 \\
+T. Brancker & 1688 & 100000 \\
+Felkel Kulik & 1876 & 100330200 \\
+Derrick Henry Lehmer & 1909 & 10006721 \\
+\bottomrule\end{tabular}\end{center}
+
+\textbf{Table 1.1.} Early prime hunters.
+
+Table 1.1 is a short list of some of the calculations of prime tables in recent history; in each case all the primes up to the bound were listed. A rather different problem is to find exactly how many primes there are below a certain bound (without finding them all). Kulik listed the smallest factors of all the integers up to his bound and in particular found all the primes up to his bound. Lehmer's table was widely distributed and as a result was very influential (despite being shorter than Kulik's table).
+\par
+% Source PDF p. 25
+
+\par\medskip\noindent\textbf{1.3.1 Functions that Generate Primes.}\par
+
+In the seventeenth century attention turned to finding formulas that would generate the primes. Euler pointed out the following polynomial example.
+\par
+% Source PDF p. 25
+
+\textbf{Example 1.7.} The polynomial $x^{2} + x + 41$ yields prime values for $0 \leqslant x \leqslant 39$, but $x = 40, 41$ do not yield primes.
+
+What is striking about this example is that it is prime for many values in succession relative to the size of the coefficients and the degree.
+\par
+% Source PDF p. 25
+
+\begin{exercise}
+
+\textbf{Exercise 1.6.} (a) [GOLDBACH 1752] Prove that if $f \in \mathbb{Z}[x]$ has the property that $f(n)$ is prime for all $n \geqslant 1$, then $f$ must be a constant.  
+(b) Extend your argument to show that if $f \in \mathbb{Z}[x]$ has the property that $f(n)$ is prime for all $n \geqslant N$ for some $N$, then $f$ must be a constant.  
+(c) Let $P \in \mathbb{Z}[x_1, \ldots, x_k]$ be a polynomial in $k \geqslant 2$ variables with integer coefficients. Define a function $f$ by $f(n) = P(n, 2^n, 3^n, \ldots, (k - 1)^n)$, and assume that $f(n) \to \infty$ as $n \to \infty$. Show that $f(n)$ is composite for infinitely many values of $n$.
+
+\end{exercise}
+
+Remarkably, there is an explicit integral polynomial in several variables whose set of $positive$ values as the variables run through the nonnegative integers coincides with the primes. This polynomial was discovered as a by-product of research into Hilbert's 10th Problem, which asked if there could be an algorithm to determine if a polynomial Diophantine $^{2}$ problem has a solution. However, once again, this is useless with regard to the aim of finding ways to generate primes efficiently.
+
+There are ingenious “formulas” for the primes. Many of these require knowledge of the first $(n-1)$ primes to produce the nth prime, and none of them seem to be computationally useful. We will prove one striking result of this kind here, and two further results in Exercise 1.24 on p. 33 and in Exercise 8.9 on p. 163. The result proved here rests on Bertrand’s Postulate, which is the first of many results that say something about how the prime numbers appear and how the next prime compares in size with the previous prime. The arguments below are intricate but elementary, and the basic contradiction arrived at in the proof of Theorem 1.9 is similar to one that will be used to prove Zsigmondy’s Theorem (Theorem 1.15) in Section 8.3.1.
+
+We need a lemma that says something about the growth in the product of all the primes up to n. As usual p will be used to denote a prime.
+\par
+% Source PDF p. 25
+
+\textbf{Lemma 1.8.} For any $n \geqslant 1$,
+
+\[
+\sum_ {p \leqslant n} \log p <   2 n \log 2.\tag{1.11}
+\]
+
+\footnotetext[2]{Diophantine problems are discussed in Chapter 2. The term is used to denote problems involving equations in which only integer solutions are sought.}
+
+% Source PDF p. 26
+
+PROOF. Let
+
+\[
+M = \binom {2 m + 1} {m} = \frac {(2 m + 1) (2 m) \cdots (m + 2)}{m !}.
+\]
+
+This is a binomial coefficient, so it is an integer (see Exercise 1.10 for a stronger form of this). The coefficient M appears twice in the binomial expansion of $2^{2m+1} = (1 + 1)^{2m+1}$, so $M < 2^{2m}$. If $m + 1 < p \leqslant 2m + 1$ for some prime p, then p divides the numerator of M but does not divide the denominator, so
+
+\[
+\prod_ {p \in A (m)} p \quad \text { divides } \quad M,
+\]
+
+where $A(m)$ denotes the set of primes $p$ with $m + 1 < p \leqslant 2m + 1$. It follows that
+
+\[
+\sum_ {p \leqslant 2 m + 1} \log p - \sum_ {p \leqslant m + 1} \log p = \sum_ {p \in A (m)} \log p \leqslant \log M <   2 m \log 2.\tag{1.12}
+\]
+
+We now prove Equation (1.11) by induction. It holds for $n \leqslant 2$, so suppose it holds for all $n \leqslant k - 1$. If $k$ is even, then
+
+\[
+\sum_ {p \leqslant k} \log p = \sum_ {p \leqslant k - 1} \log p <   2 (k - 1) \log 2 <   2 k \log 2
+\]
+
+by the inductive hypothesis. If k is odd, write $k = 2m + 1$ and then
+
+\[
+\begin{array}{l} \sum_ {p \leqslant 2 m + 1} \log p = \sum_ {p \leqslant 2 m + 1} \log p - \sum_ {p \leqslant m + 1} \log p + \sum_ {p \leqslant m + 1} \log p \\ <   2 m \log 2 + 2 (m + 1) \log 2 \\ = 2 (2 m + 1) \log 2 = 2 k \log 2, \end{array}
+\]
+
+since $m + 1 < k$. Thus the inequality (1.11) holds for all n by induction. \ensuremath{\square}
+\par
+% Source PDF p. 26
+
+\textbf{Theorem 1.9.} [BERTRAND'S POSTULATE] If $n \geqslant 1$, then there is at least one prime $p$ with the property that
+
+\[
+n <   p \leqslant 2 n.\tag{1.13}
+\]
+
+PROOF. For any real number x, let $\lfloor x\rfloor$ denote the integer part of x. Thus $\lfloor x\rfloor$ is the greatest integer less than or equal to x. Let p be any prime. Then
+
+\[
+\left\lfloor \frac {n}{p} \right\rfloor + \left\lfloor \frac {n}{p ^ {2}} \right\rfloor + \left\lfloor \frac {n}{p ^ {3}} \right\rfloor + \dots
+\]
+
+is the largest power of $p$ dividing $n!$ (see Exercise 8.7(a) on p. 162). Fix $n \geqslant 1$ and let
+
+% Source PDF p. 27
+
+\[
+N = \prod_ {p \leqslant 2 n} p ^ {k (p)}
+\]
+
+be the prime decomposition of $N = (2n)!/(n!)^{2}$. The number of times that a given prime p divides N is the difference between the number of times it divides $(2n)!$ and $(n!)^{2}$, so
+
+\[
+k (p) = \sum_ {m = 1} ^ {\infty} \left(\left\lfloor \frac {2 n}{p ^ {m}} \right\rfloor - 2 \left\lfloor \frac {n}{p ^ {m}} \right\rfloor\right),\tag{1.14}
+\]
+
+and each of the terms in the sum is either 0 or 1, depending on whether $\lfloor \frac{2n}{p^m} \rfloor$ is odd or even. If $p^m > 2n$ the term is certainly 0, so
+
+\[
+k (p) \leqslant \left\lfloor \frac {\log 2 n}{\log p} \right\rfloor .\tag{1.15}
+\]
+
+Now the proof of the theorem proceeds by a contradiction argument. Assume there is some $n \geqslant 1$ for which there is no prime satisfying the inequality (1.13), and let p be a prime factor of $N = (2n)!/(n!)^{2}$. Thus p < n by our assumption, and $k(p) \geqslant 1$. If
+
+\[
+\frac {2}{3} n <   p \leqslant n
+\]
+
+then
+
+\[
+2 p \leqslant 2 n <   3 p \text { and } p ^ {2} > \frac {4}{9} n ^ {2} > 2 n,
+\]
+
+so Equation (1.14) becomes
+
+\[
+k (p) = \left\lfloor \frac {2 n}{p} \right\rfloor - 2 \left\lfloor \frac {n}{p} \right\rfloor = 2 - 2 = 0.
+\]
+
+We deduce that $p \leqslant \frac{2}{3}n$ for every prime factor p of N. It follows that
+
+\[
+\sum_ {p \mid N} \log p \leqslant \sum_ {p \leqslant 2 n / 3} \log p \leqslant \frac {4}{3} n \log 2\tag{1.16}
+\]
+
+by Lemma 1.8. Now if $k(p) \geqslant 2$ then by the bound (1.15),
+
+\[
+2 \log p \leqslant k (p) \log p \leqslant \log 2 n,
+\]
+
+so $p \leqslant \sqrt{2n}$ and thus there are at most $\sqrt{2n}$ possible values of p. Hence
+
+\[
+\sum_ {k (p) \geqslant 2} k (p) \log p \leqslant \sqrt {2 n} \log 2 n.
+\]
+
+Together with the inequality (1.16), this shows that
+
+% Source PDF p. 28
+
+\[
+\begin{array}{l} \log N \leqslant \sum_ {k (p) = 1} \log p + \sum_ {k (p) \geqslant 2} k (p) \log p \\ \leqslant \sum_ {p | N} \log p + \sqrt {2 n} \log 2 n \\ \leqslant \frac {4}{3} \log 2 + \sqrt {2 n} \log 2 n. \end{array}\tag{1.17}
+\]
+
+Now $N$ is the largest coefficient (namely the middle one) in the binomial expansion of
+
+\[
+2 ^ {2 n} = (1 + 1) ^ {2 n},
+\]
+
+SO
+
+\[
+2 ^ {2 n} = 2 + \binom {2 n} {1} + \binom {2 n} {2} + \dots + \binom {2 n} {2 n - 1} \leqslant 2 n N.
+\]
+
+Substituting this estimate into the inequality $(1.17)$ gives
+
+\[
+2 n \log 2 \leqslant \frac {4}{3} n \log 2 + \log 2 n + \sqrt {2 n} \log 2 n.\tag{1.18}
+\]
+
+It is clear that the inequality (1.18) cannot hold for large values of n; a simple calculation shows that (1.18) implies that n does not exceed 500.
+
+It follows that if n > 500, then there is a prime satisfying the inequality (1.13). A calculation confirms that (1.13) also holds for all $n \leqslant 500$, completing the proof of the theorem. \ensuremath{\square}
+
+Notice that a consequence of Equation (1.13) is that if the primes are listed in order as $p_{1}, p_{2}, \ldots$, then
+
+\[
+p _ {n + 1} <   2 p _ {n} \text { for   all } n \geqslant 1.\tag{1.19}
+\]
+
+It is clear that Theorem 1.9 gives another proof that there must be infinitely many primes. In each interval of the form $(n,2n]$ there is at least one. This gives us a bound for the prime counting function
+
+\[
+\pi (X) = | \{p \leqslant X \mid p \in \mathbb {P} \}.
+\]
+
+The proof of Euclid's Theorem 1.2 already says a little more than the purely qualitative statement that $\pi(X) \to \infty$ as $X \to \infty$: from the proof of Theorem 1.2 we see that
+
+\[
+p _ {n + 1} \leqslant p _ {1} p _ {2} \cdot \cdot \cdot p _ {n} + 1.
+\]
+
+This tells us something about $\pi(X)$. Define a sequence $(u_{n})$ by setting $u_{1}=2$ and $u_{n+1}=u_{1}\cdots u_{n}+1$ for $n\geqslant1$. Then
+
+\[
+\pi (X) \geqslant \min \{n \mid u _ {n} \geqslant X \}.
+\]
+
+This is an extremely slowly growing sequence, and the bound obtained for $\pi(X)$ is very far from the truth.
+\par
+% Source PDF p. 29
+
+Theorem 1.9 says more: there are at least N primes in the interval
+
+\[
+(1, 2 ^ {N} ] = (1, 2 ] \cup (2, 4 ] \cup (4, 8 ] \cup \dots \cup (2 ^ {N - 1}, 2 ^ {N} ],
+\]
+
+so $\pi(2^{N}) > N$. It follows that $\pi(X)$ is larger than $C\log(X)$ for some positive constant C, infinitely often. Something closer to the truth about the asymptotic behavior of $\pi(X)$ is the Prime Number Theorem (Theorem 8.1). Finding more refined estimates for $\pi(X)$ generally involves deep problems in analytic number theory. An exception is the result of Tchebychef, described in Exercise 8.7 on p. 162, which uses elementary methods to give better bounds for $\pi(X)$.
+
+Bertrand's Postulate is enough to exhibit a striking but impractical formula for the primes. More importantly, the bound (1.13) immediately motivates the question of whether the upper estimate $2n$ could be reduced, perhaps for all large $n$ only, and this is the subject of ongoing research.
+\par
+% Source PDF p. 29
+
+\textbf{Corollary 1.10.} There exists a real number $\theta$ with the property that
+
+\[
+\left[ 2 ^ {2 ^ {\cdot^ {\cdot^ {\theta}}}} \right]
+\]
+
+is a prime number for any number of iterations of the exponential.
+
+PROOF. Let $q_{1}$ be any prime, and choose a sequence of primes $(q_{n})$ with the property that
+
+\[
+2 ^ {q _ {n}} <   q _ {n + 1} <   2 ^ {q _ {n} + 1}.\tag{1.20}
+\]
+
+This is possible by Bertrand's Postulate. Now define functions $f^{(1)}, f^{(2)}, \ldots$ by $f^{(1)}(x) = \log_2(x)$ and $f^{(n+1)}(x) = \log_2(f^{(n)}(x))$ for $n \geqslant 1$. Define sequences $(u_n)$ and $(v_n)$ by
+
+\[
+u _ {n} = f ^ {(n)} (q _ {n}) \text { and } v _ {n} = f ^ {(n)} (q _ {n} + 1).
+\]
+
+By the inequality (1.20),
+
+\[
+q _ {n} <   f ^ {(1)} (q _ {n + 1}) <   f ^ {(1)} (q _ {n + 1} + 1) <   q _ {n} + 1,
+\]
+
+so by applying the increasing function $f^{(n)}$ we have
+
+\[
+u _ {n} <   u _ {n + 1} <   v _ {n + 1} <   v _ {n}.
+\]
+
+It follows that the sequence $(u_{n})$ is increasing and bounded above, so it converges. Let
+
+\[
+\theta = \lim _ {n \to \infty} u _ {n}.
+\]
+
+Define functions $g^{(n)}$ by $g^{(1)}(x) = 2^x$ and $g^{(n + 1)}(x) = 2^{g^{(n)}(x)}$ for all $n \geqslant 1$. Then
+
+\[
+g ^ {(n)} (u _ {n}) <   g ^ {(n)} (\theta) <   g ^ {(n)} (v _ {n}),
+\]
+
+% Source PDF p. 30
+
+SO
+
+\[
+q _ {n} <   g ^ {(n)} (\theta) <   q _ {n} + 1 \mathrm{forall} n \geqslant 1
+\]
+
+as required.
+\par
+% Source PDF p. 30
+
+\begin{exercise}
+
+\textbf{Exercise 1.7.} [MILLS] A deep result of Ingham improves Equation (1.13) to say that there is a constant C such that
+
+\[
+p _ {n + 1} - p _ {n} <   C p _ {n} ^ {5 / 8}.
+\]
+
+Assuming this result, modify the proof of Corollary 1.10 to show that there is a real number $\theta$ with the property that $\lfloor \theta^{3^n} \rfloor$ is a prime for all $n \geqslant 1$.
+
+\end{exercise}
+\par
+% Source PDF p. 30
+
+\begin{exercise}
+
+\textbf{Exercise 1.8.} [RICHERT] Use Theorem 1.9 to show that every integer greater than 6 is a sum of distinct primes. (Hint: Show this is true for the numbers 7 to 19, then use Theorem 1.9 to see that we can keep adding new primes to the set of sums obtained without missing out any integers).
+
+\end{exercise}
+\par
+% Source PDF p. 30
+
+\begin{exercise}
+
+\textbf{Exercise 1.9.} [DRESSLER] (a) Modify the proof of Theorem 1.9 to show that
+
+\[
+p _ {n + 1} <   2 p _ {n} - 1 0 \text { for   all } n > 6.
+\]
+
+(Hint: Assume there is an integer $n \geqslant 1000$ for which no prime p has the property n < p < 2n - 10, and consider the primes dividing $N = \binom{2n-10}{n-10}$.)
+(b)*Use your result to prove that every positive integer apart from 1, 2, 4, 6 and 9 can be written as a sum of distinct odd primes.
+
+\end{exercise}
+\par
+% Source PDF p. 30
+
+\par\medskip\noindent\textbf{1.3.2 Mersenne Primes}\par
+
+Mersenne $^{3}$ noticed that $2^{2}-1=3$, $2^{3}-1=7$, $2^{5}-1=31$, and $2^{7}-1=127$ are all primes. He suggested on the basis of experiments that $2^{p}-1$ would be a prime whenever p is a prime that exceeds by 3 or less an even power of 2.
+\par
+% Source PDF p. 30
+
+\textbf{Lemma 1.11.} If $2^{n} - 1$ is prime, then $n$ is prime.
+
+PROOF. We prove the contrapositive statement that n being composite forces $2^{n}-1$ to be composite. If n=ab with a, b>1, then
+
+\[
+2 ^ {n} - 1 = (2 ^ {a} - 1) (2 ^ {n - a} + 2 ^ {n - 2 a} + \dots + 2 ^ {a} + 1),
+\]
+
+so $2^{n} - 1$ is composite.
+
+The list of primes noticed by Mersenne does not continue uninterrupted because $2^{11} - 1$ is composite. A prime of the form $2^p - 1$ is known as a Mersenne prime. The next few Mersenne primes are $2^{13}-1$, $2^{17}-1$ and $2^{19}-1$. It is not known if there are infinitely many Mersenne primes. That $2^{19}-1$ is prime was known to Cataldi in 1588, and this was the largest known prime for 150 years. Fermat discovered that $2^{23}-1$ is not prime in 1640; in 1732 Euler knew that $2^{29}-1$ is not prime but that $2^{31}-1$ is prime.
+
+\footnotetext[3]{Marin Mersenne (1588–1648) was a French friar in the religious order of the Minims. He defended Descartes and Galileo against their theological critics and worked to undermine alchemy and astrology. He wrote on music as part of his studies in physics and mathematics.}
+
+% Source PDF p. 31
+
+It is worth pausing to say something about how this knowledge, which potentially requires the factorization of ten-digit numbers, accrued. Generally this involved a mixture of improving technique with congruences, some guile, and some heroic calculations. The first of several theoretical advances was discovered by Fermat and is now known as Fermat's Little Theorem.
+\par
+% Source PDF p. 31
+
+\textbf{Theorem 1.12.} [FERMAT'S LITTLE THEOREM] For any prime $p$ and any integer $a$,
+
+\[
+a ^ {p} \equiv a \pmod {p}.
+\]
+
+In keeping with our philosophy about differing approaches, we present two proofs of Fermat's Little Theorem.
+
+COMBINATORIAL PROOF. It is enough to prove the statement when a is a positive integer, so we use induction. The result is true for a = 1 because both sides are 1. Assume it is true for a = b. Now
+
+\[
+(b + 1) ^ {p} = b ^ {p} + p b ^ {p - 1} + \dots + p b + 1 = \sum_ {j = 0} ^ {p} {\binom {p} {j}} b ^ {j}
+\]
+
+by the Binomial Theorem. For 0 < j < p, $\binom{p}{j} = \frac{p!}{j!(p-j)!}$ has a numerator divisible by p and denominator not divisible by p; the Fundamental Theorem of Arithmetic then shows that $\binom{p}{j}$ is divisible by p for $j = 1, \ldots, p - 1$. So
+
+\[
+(b + 1) ^ {p} \equiv b ^ {p} + 1 \equiv b + 1 \pmod {p}
+\]
+
+by the inductive hypothesis. Thus Fermat's Little Theorem is proved. $\square$
+\par
+% Source PDF p. 31
+
+\begin{exercise}
+
+\textbf{Exercise 1.10.} Prove that the product of any $n$ successive integers is divisible by $n!$.
+
+\end{exercise}
+
+A second, and often more useful, version of Fermat's Little Theorem can be written as follows. Integers $a$ and $b$ are said to be coprime if $\gcd(a, b) = 1$. For all $a \in \mathbb{Z}$ that are coprime to $p$,
+
+\[
+a ^ {p - 1} \equiv 1 \pmod {p}.\tag{1.21}
+\]
+
+This form is easily seen to be equivalent to Theorem 1.12 as follows:
+
+\[
+a ^ {p} - a = a (a ^ {p - 1} - 1),
+\]
+
+so when $p$ does not divide $a$ the Fundamental Theorem of Arithmetic shows that $p|(a^{p-1} - 1)$ if and only if $p|(a^p - a)$.
+
+% Source PDF p. 32
+
+The second proof of Fermat's Little Theorem proves the congruence (1.21) and uses slightly more sophisticated ideas from group theory. The virtue of this second proof is that it is quicker and (as we shall see) is better suited to generalization. It does require some properties of modular arithmetic (see Exercise 1.28 on p. 38).
+
+
+
+PROOF USING GROUP THEORY. Work in the group $G = (\mathbb{Z} / p\mathbb{Z})^*$ of nonzero residues modulo $p$ under multiplication. The residue of $a$ generates a cyclic subgroup of $G$ whose order must divide that of $G$ by Lagrange's Theorem. Since the order of $G$ is $(p - 1)$, we deduce Equation (1.21).
+
+This proof is something of an anachronism: Lagrange's Theorem generalized Fermat's Little Theorem. However, thinking of residues using group theory is a powerful tool and gives rise to many more results, so it is useful to begin thinking in those terms now. Exercise 3.6 on p. 62 gives a good example where a proof using group theory can be favourably compared with a proof that only uses congruences.
+\par
+% Source PDF p. 32
+
+\begin{exercise}
+
+\textbf{Exercise 1.11.} Fermat's Little Theorem says that, for any prime $p$, $2^{p-1} - 1$ is divisible by $p$. It sometimes happens that $2^{p-1} - 1$ is divisible by $p^2$. Find all the primes $p$ with this property for $p < 10^6$. Such primes are called Wieferich primes, and it is not known if there are infinitely many of them.
+
+\end{exercise}
+\par
+% Source PDF p. 32
+
+\begin{exercise}
+
+\textbf{Exercise 1.12.} *A pair of congruences that arises in the Catalan problem (see p. 57) for odd primes $p, q$ is
+
+\[
+p ^ {q - 1} \equiv 1 \pmod {q ^ {2}} \text { and } q ^ {p - 1} \equiv 1 \pmod {p ^ {2}}.\tag{1.22}
+\]
+
+A pair of odd primes satisfying Equation (1.22) is called a Wieferich pair. Find all the Wieferich pairs with $p, q < 10^{4}$.
+
+\end{exercise}
+\par
+% Source PDF p. 32
+
+\begin{exercise}
+
+\textbf{Exercise 1.13.} An integer $n$ is called a perfect number if it is equal to the sum of its proper divisors. Thus $6 = 1 + 2 + 3$ is a perfect number. (a) If $q = 2^p - 1$ is a Mersenne prime, prove that $2^{p-1}q$ is a perfect number. (b) Prove that if $n$ is an even perfect number, then $n$ has the form $2^{p-1}(2^p - 1)$ for some prime of the form $2^p - 1$.
+
+It is not known if there are any odd perfect numbers, but there are certainly no odd perfect numbers smaller than $10^{400}$.
+
+\end{exercise}
+
+Write $M_{n}=2^{n}-1$ for the nth Mersenne number. The Mersenne numbers have special properties that make them particularly suitable for primality testing. The next result is the first of a series of results showing that divisors of $M_{n}$ are quite prescribed when n is prime.
+\par
+% Source PDF p. 32
+
+\textbf{Lemma 1.13.} Suppose $p$ is a prime and $q$ is a nontrivial prime divisor of $M_p$. Then $q \equiv 1 \mod p$.
+
+% Source PDF p. 33
+
+Again, we give two proofs.
+
+PROOF USING THE EUCLIDEAN ALGORITHM. The condition that $q$ divides $M_p$ amounts to
+
+\[
+2 ^ {p} \equiv 1 \pmod {q}.
+\]
+
+By Fermat's Little Theorem, $2^{q - 1} \equiv 1$ modulo $q$. Let $d = \gcd(p, q - 1)$. If $d = p$, then $p|(q - 1)$ as required. The only other possibility is $d = 1$ since $p$ is prime. By Theorem 1.23 (see p. 35), in this case there are integers $a$ and $b$ with $1 = pa + (q - 1)b$. Notice that one of $a$ and $b$ must be negative. Now
+
+\[
+2 \equiv 2 ^ {1} \equiv 2 ^ {p a + (q - 1) b} \equiv (2 ^ {p}) ^ {a} (2 ^ {(q - 1)}) ^ {b} \equiv 1 ^ {a} 1 ^ {b} \equiv 1 \pmod {q},\tag{1.23}
+\]
+
+which is impossible as q > 1, so the result is proved.
+
+In the preceding argument, we have made use of negative exponents of expressions modulo q, but only in the form
+
+\[
+1 ^ {- a} \equiv 1 \pmod {q} \text {   for   } a > 0.\tag{1.24}
+\]
+
+PROOF USING GROUP THEORY. Work in the group G of nonzero residues modulo q. In this group 2 generates a cyclic subgroup whose order divides p since $2^{p} - 1 \equiv 0$ modulo q. Since 2 is not the identity and p is prime, the order of 2 must be p. Again, by Lagrange's Theorem, this order must divide the order of the group G, which is $(q - 1)$. \ensuremath{\square}
+\par
+% Source PDF p. 33
+
+\textbf{Example 1.14.} Lemma 1.13 is a significant help in factorizing $M_{n}$. To see how this works, we present Fermat's proof from 1640 that $2^{23} - 1$ is not prime. If $q$ is a prime dividing $2^{23} - 1$, then $q \equiv 1$ modulo 23. Now $23n + 1$ is a prime smaller than $\sqrt{2^{23} - 1}$ only for
+
+\[
+n = 2, 1 2, 2 0, 2 6, 3 0, 3 6, 4 2, 4 4, 5 0, 5 6, 6 0, 6 2, 7 2, 8 4, 8 6, 1 0 2, 1 0 4, 1 1 0.
+\]
+
+Trial division shows that $M_{23}$ is divisible by the first of the resulting numbers, 47. In general, there is no reason to expect the smallest possible candidate to be a divisor, but even if the largest were the first such divisor, only 18 trial divisions are involved.
+
+In 1876, Lucas discovered a test for proving the primality of Mersenne numbers. Using this test, he proved that
+
+\[
+2 ^ {1 2 7} - 1 = 1 7 0 1 4 1 1 8 3 4 6 0 4 6 9 2 3 1 7 3 1 6 8 7 3 0 3 7 1 5 8 8 4 1 0 5 7 2 7
+\]
+
+is prime, but $2^{67} - 1$ is not. This disproved the suggestion of Mersenne.
+
+The latter number occupies a special place in the history (and folklore) of mathematics. First, Lucas showed it is not prime but was not able to exhibit a nontrivial factor, which might seem a remarkable idea. In fact, it is something we will encounter again in the computational number theory sections. Second, this number was the subject of a famous talk given by Prof. F. N. Cole to the American Mathematical Society in 1903 entitled “On the Factorization of Large Numbers.” On one blackboard, he wrote out the decimal expansion of $2^{67}-1$ and on another he proceeded to compute the product of 193707721 and 761838257287, thereby showing them to be equal. The legend goes that after this silent lecture he sat down to “prolonged applause.”
+
+% Source PDF p. 34
+
+The specific arithmetic properties of Mersenne numbers mean that results on the primality of later terms in the sequence sometimes predated results on earlier terms. For example, $2^{127}-1$ was shown to be prime in 1876 while $2^{89}-1$ and $2^{107}-1$ were shown to be prime in 1914.
+\par
+% Source PDF p. 34
+
+\begin{exercise}
+
+\textbf{Exercise 1.14.} *[LUCAS-LEHMER TEST] Define an integer sequence by
+
+\[
+S _ {1} = 4 \quad \text { and } \quad S _ {n + 1} = S _ {n} ^ {2} - 2 \quad \text { for } \quad n \geqslant 2.
+\]
+
+Let $p$ be an odd prime. Prove that $M_p = 2^p - 1$ is a prime if and only if $S_{p-1} \equiv 0$ modulo $M_p$.
+
+\end{exercise}
+\par
+% Source PDF p. 34
+
+\par\medskip\noindent\textbf{1.3.3 Zsigmondy's Theorem}\par
+
+Although the proof of the conjecture that there are infinitely many Mersenne primes seems a long way off, it is known that the sequence starts to produce new prime factors very quickly. A prime p is a primitive divisor of $M_{n}$ if p divides $M_{n}$ but does not divide $M_{m}$ for any m < n. Table 1.2 shows the prime factorization of $M_{n}$ for $2 \leqslant n \leqslant 24$, with primitive divisors shown in bold.
+
+The pattern that seems to emerge from Table 1.2 turns out to reflect something genuine. Sequences such as the Mersenne sequence, after a few initial terms, always have primitive divisors.
+\par
+% Source PDF p. 34
+
+\textbf{Theorem 1.15.} [ZSIGMONDY] Let $M_n = 2^n - 1$. Then for every $n \neq 6$, $n > 1$, the term $M_n$ has a primitive divisor.
+
+As seen in Table 1.2, $M_{6}$ does not have a primitive divisor, so this result is optimal. The proof of Theorem 1.15 is presented in Section 8.3.1 on p. 167, after we have proved the Möbius inversion formula (Theorem 8.15). A basic result that will be needed for the proof can be proved now, using the Binomial Theorem. Notice that this result, proved as the next exercise, already shows that the divisors of the sequence $(M_{n})$ have a special structure.
+\par
+% Source PDF p. 34
+
+\begin{exercise}
+
+\textbf{Exercise 1.15.} Let p denote a prime, and for any integer N, define $\operatorname{ord}_{p}(N)$ to be the exact power of p that divides N. Thus $\operatorname{ord}_{p}(N) = a$ means $p^{a}|N$ but $p^{a+1} \nmid N$.
+
+(a) Prove that $\mathrm{ord}_p$ behaves like a logarithm in the sense that
+
+\[
+\operatorname{ord} _ {p} (x y) = \operatorname{ord} _ {p} (x) + \operatorname{ord} _ {p} (y)
+\]
+
+for all integers $x, y$.
+
+(b) Prove that if $p|M_n$ then $\mathrm{ord}_p(M_{kn}) = \mathrm{ord}_p(M_n) + \mathrm{ord}_p(k)$.
+
+(c) Deduce that $\gcd(M_n, M_m) = M_{\gcd(n,m)}$ for all $m, n$.
+
+% Source PDF p. 35
+
+\begin{center}\small\begin{tabular}{lll}\toprule
+n &  $M_n$  & Factorization \\
+2 & 3 & 3 \\
+3 & 7 & 7 \\
+4 & 15 & 3·5 \\
+5 & 31 & 31 \\
+6 & 63 &  $3^2 \cdot 7$  \\
+7 & 127 & 127 \\
+8 & 255 & 3·5·17 \\
+9 & 511 & 7·73 \\
+10 & 1023 & 3·11·31 \\
+11 & 2047 & 23·89 \\
+12 & 4095 & 3·5·7·13 \\
+13 & 8191 & 8191 \\
+14 & 16383 & 3·43·127 \\
+15 & 32767 & 7·31·151 \\
+16 & 65535 & 3·5·17·257 \\
+17 & 131071 & 131071 \\
+18 & 262143 &  $3^3 \cdot 7 \cdot 19 \cdot 73$  \\
+19 & 524287 & 524287 \\
+20 & 1048575 & 3· $5^2 \cdot 11 \cdot 31 \cdot 41$  \\
+21 & 2097151 & 7·127·337 \\
+22 & 4194303 & 3·23·89·683 \\
+23 & 8388607 & 47·178481 \\
+24 & 16777215 & 3·5·7·13·17·241 \\
+\bottomrule\end{tabular}\end{center}
+
+\textbf{Table 1.2.} Primitive divisors of $(M_n)$.
+
+\end{exercise}
+\par
+% Source PDF p. 35
+
+\begin{exercise}
+
+\textbf{Exercise 1.16.} (a) Show that if $q$ is a prime then every prime divisor of $M_q$ is a primitive divisor.
+
+(b) If $M_{n}$ does not have a primitive divisor show that $M_{n}$ divides the quantity
+
+\[
+n\prod_{\substack{p|n,\\ p <   n}}M_{n / p}.
+\]
+
+(c) Deduce that for n > 6, every term $M_{n}$ has a primitive divisor if n has only two distinct prime divisors. (Hint: take logarithms of the quantities in (b) and compare the growth rates of both sides.)
+
+(d) What can you deduce if $n$ has three distinct prime divisors?
+
+Zsigmondy's Theorem holds in greater generality, though we will not prove the following result here.
+
+\end{exercise}
+\par
+% Source PDF p. 35
+
+\textbf{Theorem 1.16.} [ZSIGMONDY] Let $a_{n} = c^{n} - d^{n}$, where $c > d$ are positive coprime integers. Then $a_{n}$ always has a primitive divisor unless
+
+(1) $c = 2, d = 1$ and $n = 6$; or
+
+(2) $c + d = 2^{k}$ and $n = 2$.
+\par
+% Source PDF p. 36
+
+\begin{exercise}
+
+\textbf{Exercise 1.17.} Find some nontrivial examples of case (2) of the theorem.
+
+\end{exercise}
+
+A more general result is considered in Exercise 8.19 on p. 169.
+\par
+% Source PDF p. 36
+
+\begin{exercise}
+
+\textbf{Exercise 1.18.} Prove that the sequence $(u_{n})$ does not satisfy a Zsigmondy Theorem in each of the following cases. This means that for every N there is a term $u_{n}, n > N$, which does not have a primitive divisor.
+
+(a) $u_{n} = an + b$ for integers $a$ and $b$;
+
+(b) $u_{n} = n^{2} + an + b$ for integers $a$ and $b$ with the property that the zeros of $x^{2} + ax + b$ are integers;
+
+(c) $^{*}$ u $_{n}$ = n $^{2}$ + an + b for integers a and b.
+
+\end{exercise}
+\par
+% Source PDF p. 36
+
+\begin{exercise}
+
+\textbf{Exercise 1.19.} *Can any polynomial $u_n = n^d + a_{d-1}n^{d-1} + \cdots + a_0$ for integers $a_0, \ldots, a_{d-1}$ have the property that the sequence $(u_n)$ satisfies a Zsigmondy Theorem?
+
+\end{exercise}
+\par
+% Source PDF p. 36
+
+\par\medskip\noindent\textbf{1.3.4 Mersenne Primes in the Computer Age}\par
+
+The arrival of electronic computers extended the limits of large Mersenne prime-hunting dramatically.
+
+Table 1.3 is a short list showing how the size of the largest known Mersenne prime has grown over recent years; $\#M_{p}$ denotes the number of decimal digits in $M_{p}$. In 1978, Nickol and Noll were 18-year-old students. We do not distinguish here between a Mersenne prime that is the largest known at the time from a Mersenne prime for which all smaller Mersenne primes are known; see the references for a more detailed discussion. In Table 1.3, (G) denotes GIMPS and (P) denotes PrimeNet; these are distributed computer searches using idle time on many thousands of computers all over the world. Because of the special properties of Mersenne numbers (and related numbers of special shape), it has usually been the case that the largest explicitly known prime number is a Mersenne prime.
+\par
+

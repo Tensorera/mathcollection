@@ -1,0 +1,142 @@
+\section*{5.1 Condition Number}\addcontentsline{toc}{section}{5.1 Condition Number}
+% Source PDF p. 90
+
+We begin with an example of an ill-conditioned linear system arising through a simple least squares problem.
+\par
+% Source PDF p. 90
+
+\noindent\textbf{Example 5.1} We consider the best approximation of a given continuous function $f:[0,1] \to \mathbb{R}$ by a polynomial
+\[
+p (x) = \sum_{k = 0}^{n} \alpha_{k} x^{k}
+\]
+of degree n in the least squares sense, i.e., with respect to the $L_{2}$ norm. Using the monomials $x \mapsto x^{k}$, $k = 0, 1, \ldots, n$, as a basis of the subspace $P_{n} \subset C[0, 1]$ of polynomials of degree less than or equal to n (see Theorem 8.2), from Corollary 3.53 and the integrals
+\[
+\int_{0}^{1} x^{j} x^{k} d x = \frac{1}{j + k + 1}
+\]
+it follows that the coefficients $\alpha_{0},\ldots,\alpha_{n}$ of the best approximation are uniquely determined by the normal equations
+\[
+\sum_{k = 0}^{n} \frac{1}{j + k + 1} \alpha_{k} = \int_{0}^{1} f (x) x^{j} d x, \quad j = 0, \dots , n.\tag{5.1}
+\]
+In the special case
+\[
+f (x) = \frac{1}{1 + x}
+\]
+we have the right-hand sides
+\[
+r_{j} := \int_{0}^{1} \frac{x^{j}}{1 + x} d x, \quad j = 0, \dots , n.
+\]
+In particular, $r_0 = \ln 2$, and from the geometric sum
+\[
+\sum_{i = 1}^{j} (- 1)^{i - 1} x^{i - 1} = \frac{1 - (- 1)^{j} x^{j}}{1 + x}, \quad j = 1, \dots , n,
+\]
+we deduce that
+\[
+r_{j} = (- 1)^{j} \left\{\ln 2 + \sum_{i = 1}^{j} (- 1)^{i} \frac{1}{i} \right\}, \quad j = 1, \dots , n.
+\]
+% Source PDF p. 91
+
+Therefore, the solution of (5.1) is of the form
+\[
+\alpha_{j} = \beta_{j} \ln 2 + \gamma_{j}, \quad j = 0, \dots , n,
+\]
+with rational numbers $\beta_{j}$ and $\gamma_{j}$. Table 5.1 gives the exact solution of the linear system (5.1) obtained by Gaussian elimination carried out in terms of rational numbers to compute the coefficients $\beta_{j}$ and $\gamma_{j}$ and then inserting In2 with ten-decimal-digit accuracy. The results indicate convergence of the coefficients to the coefficients $\alpha_{k}=(-1)^{k}$ of the Taylor series for f.
+
+\begin{center}\begin{adjustbox}{max width=\linewidth}\begin{tabular}{cccccccc}\toprule
+n & $\alpha_0$ & $\alpha_1$ & $\alpha_2$ & $\alpha_3$ & $\alpha_4$ & $\alpha_5$ & $\alpha_6$ \\
+1 & 0.9314 & -0.4766 &  &  &  &  &  \\
+2 & 0.9860 & -0.8040 & 0.3274 &  &  &  &  \\
+3 & 0.9972 & -0.9389 & 0.6645 & -0.2247 &  &  &  \\
+4 & 0.9994 & -0.9830 & 0.8630 & -0.5334 & 0.1543 &  &  \\
+5 & 0.9999 & -0.9956 & 0.9512 & -0.7688 & 0.4191 & -0.1059 &  \\
+6 & 0.9999 & -0.9989 & 0.9843 & -0.9011 & 0.6672 & -0.3242 & 0.0727 \\\bottomrule\end{tabular}\end{adjustbox}\end{center}
+
+\noindent\textbf{TABLE 5.1.} Exact solution of the linear system (5.1)
+
+However, if we take as right-hand sides the values obtained for $r_{j}$ by using ln2 with five-decimal-digit accuracy, then Gaussian elimination yields the results of Table 5.2.
+
+\begin{center}\begin{adjustbox}{max width=\linewidth}\begin{tabular}{cccccccc}\toprule
+n & $\alpha_0$ & $\alpha_1$ & $\alpha_2$ & $\alpha_3$ & $\alpha_4$ & $\alpha_5$ & $\alpha_6$ \\
+1 & 0.93 & -0.47 &  &  &  &  &  \\
+2 & 0.98 & -0.80 & 0.32 &  &  &  &  \\
+3 & 0.99 & -0.95 & 0.70 & -0.24 &  &  &  \\
+4 & 1.00 & -1.16 & 1.63 & -1.69 & 0.72 &  &  \\
+5 & 1.06 & -2.74 & 12.68 & -31.16 & 33.87 & -13.25 &  \\
+6 & 1.39 & -16.58 & 151.09 & -584.79 & 1071.93 & -926.75 & 304.49 \\\bottomrule\end{tabular}\end{adjustbox}\end{center}
+
+\noindent\textbf{TABLE 5.2.} Numerical solution of the linear system (5.1)
+
+Despite the fact that the changes in the right-hand sides are less than 0.000005, we obtain drastic changes in the solution. Therefore, qualitatively we may say that our linear system provides an example of an ill-conditioned system. The matrix of this example is known as the Hilbert matrix. $\square$
+
+For a quantitative analysis of the phenomenon illustrated by Example 5.1 we introduce the concept of the condition number.
+\par
+% Source PDF p. 92
+
+\noindent\textbf{Definition 5.2} Let X and Y be normed spaces and let $A: X \to Y$ be a bounded linear operator with a bounded inverse $A^{-1}: Y \to X$. Then
+\[
+\operatorname{cond} (A) := \| A \| \| A^{- 1} \|
+\]
+is called the condition number of $A$.
+
+Clearly, $\operatorname{cond}(A)$ depends on the chosen norm. Because of (see Remark 3.25)
+\[
+1 = \| I \| = \| A A^{- 1} \| \leq \| A \| \| A^{- 1} \|
+\]
+we always have $\text{cond}(A) \geq 1$. Definition 5.2, in particular, includes the condition number of a nonsingular $n \times n$ matrix A. Here, in the case where both the domain and range are given the $\ell_{p}$ norm for $p = 1, 2, \infty$ we will write $\text{cond}_{p}(A)$.
+\par
+% Source PDF p. 92
+
+\noindent\textbf{Theorem 5.3} Let X and Y be Banach spaces, let $A: X \to Y$ be a bounded linear operator with a bounded inverse $A^{-1}: Y \to X$ and let $A^{\delta}: X \to Y$ be a bounded linear operator such that $\|A^{-1}\|\|A^{\delta}-A\|<1$. Assume that x and $x^{\delta}$ are solutions of the equations
+\[
+A x = y\tag{5.2}
+\]
+and
+\[
+A^{\delta} x^{\delta} = y^{\delta},\tag{5.3}
+\]
+respectively. Then
+\[
+\frac{\| x^{\delta} - x \|}{\| x \|} \leq \frac{\operatorname{cond} (A)}{1 - \operatorname{cond} (A) \frac{\| A^{\delta} - A \|}{\| A \|}} \left\{\frac{\| y^{\delta} - y \|}{\| y \|} + \frac{\| A^{\delta} - A \|}{\| A \|}. \right\}
+\]
+\noindent\emph{Proof.} Writing $A^{\delta} = A[I + A^{-1}(A^{\delta} - A)]$, by Theorem 3.48 we observe that the inverse operator $[A^{\delta}]^{-1} = [I + A^{-1}(A^{\delta} - A)]^{-1}A^{-1}$ exists and is bounded by
+\[
+\left\| \left[ A^{\delta} \right]^{- 1} \right\| \leq \frac{\left\| A^{- 1} \right\|}{1 - \left\| A^{- 1} \right\| \left\| A^{\delta} - A \right\|}.\tag{5.4}
+\]
+From (5.2) and (5.3) we find that
+\[
+A^{\delta} (x^{\delta} - x) = y^{\delta} - y - (A^{\delta} - A) x,
+\]
+whence
+\[
+x^{\delta} - x = [ A^{\delta} ]^{- 1} \{y^{\delta} - y - (A^{\delta} - A) x \}
+\]
+follows. Now we can estimate
+\[
+\| x^{\delta} - x \| \leq \| [ A^{\delta} ]^{- 1} \| \{\| y^{\delta} - y \| + \| A^{\delta} - A \| \| x \| \}
+\]
+% Source PDF p. 93
+
+and insert (5.4) to obtain
+\[
+\frac{\| x^{\delta} - x \|}{\| x \|} \leq \frac{\operatorname{cond} (A)}{1 - \| A^{- 1} \| \| A^{\delta} - A \|} \left\{\frac{\| y^{\delta} - y \|}{\| A \| \| x \|} + \frac{\| A^{\delta} - A \|}{\| A \|} \right\}.
+\]
+From this the assertion follows with the aid of $\|A\|\|x\|\geq\|y\|$.
+\par
+% Source PDF p. 93
+
+\noindent\textbf{Theorem 5.3} shows that the condition number may serve as a measure of stability for linear operator equations and, in particular, for linear systems. A linear system with a small condition number is stable, whereas a large condition number indicates instability. We call a linear system with a small condition number well-conditioned. Otherwise, it is called ill-conditioned.
+
+By Theorem 3.31, the condition number of a Hermitian matrix $A$ in the Euclidean norm is given by
+\[
+\operatorname{cond}_{2} (A) = \frac{\left| \lambda_{\max} \right|}{\left| \lambda_{\min} \right|},
+\]
+where $\lambda_{max}$ and $\lambda_{min}$ denote the eigenvalues of A with largest and smallest modulus, respectively. Table 5.3 is obtained by employing the QR algorithm (see Section 7.4) for the computation of matrix eigenvalues. It illustrates quantitatively the degree of instability, i.e., the ill-conditionedness of the linear system from Example 5.1.
+
+\begin{center}\begin{adjustbox}{max width=\linewidth}\begin{tabular}{cccccc}\toprule
+n & 2 & 3 & 4 & 5 & 6 \\
+$\lambda_{\text{max}}$ & 1.27 & 1.41 & 1.50 & 1.57 & 1.62 \\
+$\lambda_{\text{min}}$ & $6.57 \cdot 10^{-2}$ & $2.69 \cdot 10^{-3}$ & $9.67 \cdot 10^{-5}$ & $3.29 \cdot 10^{-6}$ & $1.08 \cdot 10^{-7}$ \\
+$\text{cond}_2$ & 19.3 & $5.24 \cdot 10^2$ & $1.55 \cdot 10^4$ & $4.77 \cdot 10^5$ & $1.50 \cdot 10^7$ \\\bottomrule\end{tabular}\end{adjustbox}\end{center}
+
+\noindent\textbf{TABLE 5.3.} Condition number for the linear system (5.1)
+\par
+

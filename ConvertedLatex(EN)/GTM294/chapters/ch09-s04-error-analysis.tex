@@ -1,0 +1,258 @@
+\section*{Error analysis}\addcontentsline{toc}{section}{Error analysis}
+% Source PDF p. 334
+
+The final step in the construction of our FDM consists of restricting (9.1a) to $\Omega_{h}$, replacing the second derivative $u''$ by $\Delta_{h}$ and using the boundary conditions. This yields an approximation $u_{h} = (u_{i})_{i=1,\ldots,N} \in \mathbb{R}^{N}$, $u_{i} \approx u(x_{i})$ via the following system of equations:
+
+(9.8a)
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+- u _ {i + 1} + 2 u _ {i} - u _ {i - 1} = h ^ {2} f _ {i}, 1 \leq i \leq N,
+$}\tag{9.8b}
+\]
+
+where $f_{i} := f(x_{i})$. In matrix form this may be written as $A_{h}u_{h} = h^{2}$ $f_{h} =: \tilde{f}_{h}$, where $f_{h} := (f_{i})_{i=1,\ldots,N} \in \mathbb{R}^{N}$ and
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+A _ {h} := \left[ \begin{array}{c c c c c} 2 & - 1 & & & 0 \\ - 1 & 2 & \ddots & & \\ & \ddots & \ddots & \ddots & \\ & & \ddots & 2 & - 1 \\ 0 & & & - 1 & 2 \end{array} \right] \in \mathbb {R} ^ {N \times N}.
+$}\tag{9.9}
+\]
+
+For the analysis of the approximation obtained in this fashion, the following definitions will be useful.
+\par
+% Source PDF p. 334
+
+\textbf{Definition 9.3} (a) We call any mapping $w_h: \Omega_h \to \mathbb{R}$ a grid function. The set of all grid functions will be denoted by $V_h$, and we set $V_h^0 := \{w_h \in V_h : w_h(0) = w_h(1) = 0\}$.
+
+(b) We define the discrete operator $L_{h}:V_{h}^{0}\to V_{h}^{0}$ by
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+(L _ {h} w _ {h}) _ {i} := - \Delta_ {h} w _ {h} (x _ {i}), 1 \leq i \leq N, \quad (L _ {h} w _ {h}) _ {0} := (L _ {h} w _ {h}) _ {N + 1} := 0,
+$}
+\]
+
+for $w_{h}\in V_{h}^{0}$
+
+With this definition, (9.8) is equivalent to the problem
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\text {   Find   } u _ {h} \in V _ {h} ^ {0} \text {   such   that   } L _ {h} u _ {h} = f _ {h}, \quad f _ {h} := (f (x _ {i})) _ {1 \leq i \leq N}.
+$}
+\]
+
+For this problem, we define discrete Green's functions $G^{k} \in V_{k}^{0}$, $1 \leq k \leq N$, as solutions of the discrete problem
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+L _ {h} G ^ {k} = \delta^ {k}, 1 \leq k \leq N,
+$}\tag{9.10}
+\]
+
+% Source PDF p. 335
+
+where $\delta^k\in V_h^0$ is defined by
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\delta^ {k} (x _ {i}) := \delta_ {i, k} = \left\{ \begin{array}{l l} 1, & \text { if } i = k, \\ 0, & \text { otherwise }, \end{array} \right.
+$}
+\]
+
+for all $1 \leq i \leq N$. We will now establish a relationship between the Green's function $G$ from (9.3) and its discrete counterparts.
+\par
+% Source PDF p. 335
+
+\textbf{Lemma 9.4} We have $G^{k}(x_{i}) = h G(x_{i}, x_{k})$ for all $1 \leq i, k \leq N$.
+
+\par\noindent\begin{adjustbox}{max width=.94\linewidth,max height=.58\textheight,center}\includegraphics{images/fdd52c3eb20a03db6d400804960ecfcefcda3c6eb3f5d533284bfc812a88a484.jpg}\end{adjustbox}\par\nopagebreak
+
+{\small\noindent Fig. 9.1 Green's function as a function of its second argument, for fixed $x_{k} \in \Omega_{h}$.\par}
+
+Proof Fix a grid point $x_{k} \in \Omega_{h}$, then on the one hand we have, for all $1 \leq i \leq N$, $i \neq k$, $(L_{h}G(\cdot, x_{k}))(x_{i}) = G''(\cdot, x_{k})(x_{i}) = 0$, since G, in accordance with (9.3), is a linear function of each of its arguments when the other is fixed, cf. Figure 9.1. On the other hand, for i = k, by definition
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\begin{array}{l} (L _ {h} G (\cdot , x _ {k})) (x _ {k}) = \left(- \frac {1}{h ^ {2}}\right) \{G (x _ {k + 1}, x _ {k}) - 2 G (x _ {k}, x _ {k}) + G (x _ {k - 1}, x _ {k}) \} \\ \qquad = \left(- \frac {1}{h ^ {2}}\right) \{x _ {k} (1 - x _ {k + 1}) - 2 x _ {k} (1 - x _ {k}) + x _ {k - 1} (1 - x _ {k}) \} \\ \qquad = \left(- \frac {1}{h ^ {2}}\right) \{k h (N + 1 - k - 1) h - 2 k h (N + 1 - k) h \\ \qquad \qquad + (k - 1) h (N + 1 - k) h \} \\ \qquad = (- 1) \bigl \{(N + 1 - k) (k - 2 k + k - 1) + k \bigr \} = N + 1 = \frac {1}{h}; \end{array}
+$}
+\]
+
+hence, by (9.10), $h(L_{h}G)(\cdot,x_{k}))(x_{i})=\delta_{i,k}=(L_{h}G^{k})_{i}$, for all $1\leq i\leq N$, which proves the claim. \ensuremath{\square}
+
+We shall now investigate the questions of existence and uniqueness of solutions of the discrete problem; to this end, we will once again begin by defining a couple of relevant quantities.
+\par
+% Source PDF p. 336
+
+\textbf{Definition 9.5} Given $v_h, w_h \in V_h$, we define the discrete inner product
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+(v _ {h}, w _ {h}) _ {h} := h \sum_ {i = 0} ^ {N + 1} c _ {i} v _ {i} w _ {i},
+$}\tag{9.11}
+\]
+
+where $c_{0} := c_{N+1} := \frac{1}{2}$, $c_{i} := 1, i = 1, \ldots, N$ and $v_{i} := v_{h}(x_{i})$, $w_{i} := w_{h}(x_{i})$, as well as the discrete norm $\|v_{h}\|_{h} := \sqrt{(v_{h}, v_{h})_{h}}$.
+
+Clearly, $(v_{h}, w_{h})_{h}$ corresponds to the composite trapezoidal rule for approximating the exact inner product $(v, w)_{L_{2}(0,1)} := \int_{0}^{1} v(x) w(x) dx$ if $v_{h}, w_{h}$ are interpolations of the functions $v, w \in C([0,1])$ in $\Omega_{h}$. That is, we have $(v_{h}, w_{h})_{h} = T_{h}(vw)$ with the usual definition of the composite trapezoidal rule
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+T _ {h} (v) := h \left(\frac {1}{2} v (0) + \sum_ {i = 1} ^ {N} v \left(x _ {i}\right) + \frac {1}{2} v (1)\right).
+$}
+\]
+
+The following stability analysis is also referred to as an energy method. The discrete maximum norm is defined by
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\| v _ {h} \| _ {h, \infty} := \max _ {0 \leq i \leq N + 1} | v _ {h} (x _ {i}) |, \quad v _ {h} \in V _ {h};
+$}
+\]
+
+$\|v\|_{h,\infty}$ may be defined likewise for $v \in C([0,1])$.
+\par
+% Source PDF p. 336
+
+\textbf{Lemma 9.6} The following statements hold.
+
+(a) The operator $L_{h}$ is symmetric: $(L_{h}v_{h},w_{h})_{h} = (v_{h},L_{h}w_{h})_{h}$ for all $v_{h},w_{h}\in V_{h}^{0}$.
+
+(b) The operator $L_{h}$ is positive definite, that is, $(L_{h}v_{h}, v_{h})_{h} \geq 0$ for all $v_{h} \in V_{h}^{0}$; and moreover $(L_{h}v_{h}, v_{h})_{h} = 0$ if and only if $v_{h} = 0$.
+
+(c) Discrete maximum principle: if $L_{h}u_{h} = f_{h}$, then $\| u_h\|_{h,\infty}\leq \frac{1}{8}\| f_h\|_{h,\infty}$.
+
+(d) The operator $L_h$ is bounded: $(L_h v_h, w_h)_h \leq 4 \| v_h \|_h \| w_h \|_h$ for all $v_h, w_h \in V_h^0$.
+
+(e) The eigenvectors and eigenvalues of $L_{h}$ are given by $z_{h}^{k} = (z_{i}^{k})_{j = 0,\dots,N + 1}$, where
+
+$z_{j}^{k} = \sqrt{2h}\sin (jkh\pi)$ and $\lambda_{k} = \frac{4}{h^{2}}\sin^{2}(\frac{kh\pi}{2}), k = 1,\dots,N.$
+
+\textbf{Remark 9.7} Together, these assertions guarantee the well-posedness of the discrete problem (9.8): (a) and (b) together imply the existence and uniqueness of solutions, (c) the continuous dependence of the solution on the data. In other words, (c) is a stability result. Observe that the norm in (c) is not induced by the inner product $(\cdot ,\cdot)_h$; however, since all norms in finite-dimensional space are equivalent, it makes no difference.
+
+Proof (of Lemma 9.6) (a) Since $v_h, w_h \in V_h^0$, we have $v_0 = v_{N+1} = w_0 = w_{N+1} = 0$; and we also define $v_{-1} := w_{-1} := 0$. Then, by summation by parts,
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+(L _ {h} v _ {h}, w _ {h}) _ {h} = h \sum_ {i = 0} ^ {N + 1} c _ {i} \frac {1}{h ^ {2}} \Big (- v _ {i + 1} + 2 v _ {i} - v _ {i - 1} \Big) w _ {i}
+$}
+\]
+
+% Source PDF p. 337
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\begin{array}{l} = \left(- \frac {1}{h}\right) \sum_ {i = 1} ^ {N} \left((v _ {i + 1} - v _ {i}) - (v _ {i} - v _ {i - 1})\right) w _ {i} \\ = \frac {1}{h} \sum_ {i = 0} ^ {N} (v _ {i + 1} - v _ {i}) (w _ {i + 1} - w _ {i}). \end{array}
+$}
+\]
+
+Again summing by parts, we obtain
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+(L _ {h} v _ {h}, w _ {h}) _ {h} = \left(- \frac {1}{h}\right) \sum_ {i = 1} ^ {N} v _ {i} \left((w _ {i + 1} - w _ {i}) - (w _ {i} - w _ {i - 1})\right) = (L _ {h} w _ {h}, v _ {h}) _ {h}.
+$}
+\]
+
+(b) By (a) we have $(L_h v_h, v_h)_h = \frac{1}{h} \sum_{i=0}^{N} (v_{i+1} - v_i)^2 \geq 0$ for all $v_h \in V_h^0$. If $(L_h v_h, v_h)_h = 0$, then $v_i = v_{i+1}$ for all $i$. But since $v_0 = v_{N+1} = 0$ (as $v_h \in V_h^0$), it follows that $v_h \equiv 0$.
+
+(c) Using the representation of $u_{h} = L_{h}^{-1}f_{h}$ in terms of the discrete Green's functions and the fact that $G(x,y)\geq 0$, we have
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+\begin{array}{l} | u (x _ {k}) | \leq \sum_ {i = 1} ^ {N} G ^ {i} (x _ {k}) | f (x _ {i}) | \\ \qquad \leq \| f \| _ {h, \infty} \sum_ {i = 1} ^ {N} h   G (x _ {k}, x _ {i}) = \| f \| _ {h, \infty} \Big (\frac {1}{2} x _ {k} (1 - x _ {k}) \Big) \end{array}
+$}\tag{9.12}
+\]
+
+(cf. Exercise 9.2), which yields the claim.
+
+(d) As in (a) we have $(L_h v_h, w_h)_h = \frac{1}{h} \sum_{i=0}^{N} (v_{i+1} - v_i)(w_{i+1} - w_i)$, where we have used the homogeneous boundary values. Now we apply Hölder's and Young's inequalities to obtain
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\begin{array}{r l} & {(L _ {h} v _ {h}, w _ {h}) _ {h} \leq \frac {1}{h} \bigg (\sum_ {i = 0} ^ {N} (v _ {i + 1} - v _ {i}) ^ {2} \bigg) ^ {1 / 2} \bigg (\sum_ {i = 0} ^ {N} (w _ {i + 1} - w _ {i}) ^ {2} \bigg) ^ {1 / 2}} \\ & {\qquad \leq 4 \bigg (\frac {1}{h} \sum_ {i = 0} ^ {N} v _ {i} ^ {2} \bigg) ^ {1 / 2} \bigg (\frac {1}{h} \sum_ {i = 0} ^ {N} w _ {i} ^ {2} \bigg) ^ {1 / 2} = 4 \| v _ {h} \| _ {h} \| w _ {h} \| _ {h},} \end{array}
+$}
+\]
+
+as claimed.
+
+(e) By definition, we have
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\begin{array}{c} (L _ {h} z _ {h} ^ {k}) _ {j} = \frac {1}{h ^ {2}} (- z _ {j + 1} ^ {k} + 2 z _ {j} ^ {k} - z _ {j - 1} ^ {k}) \\ = h ^ {- 3 / 2} \Big (- \sin \big (k (j + 1) \pi h \big) + 2 \sin \big (k j \pi h \big) - \sin \big (k (j + 1) \pi h \big) \Big). \end{array}
+$}
+\]
+
+Since $\sin\left(k(j\pm1)\pi h\right)=\sin(kj\pi h)\cos(k\pi h)\pm\cos(kj\pi h)\sin(k\pi h)$, we have
+
+% Source PDF p. 338
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\begin{array}{c} (L _ {h} z _ {h} ^ {k}) _ {j} = h ^ {- 3 / 2} \sin (k j \pi h) (2 - 2 \cos (k \pi h)) = h ^ {- 3 / 2} \sin (k j \pi h) 4 \sin^ {2} \left(\frac {k \pi h}{2}\right) \\ = \frac {4}{h ^ {2}} \sin^ {2} \left(\frac {k \pi h}{2}\right) \sqrt {2 h} \sin (k j \pi h) = \lambda_ {k} (z _ {h} ^ {k}) _ {j}, \end{array}
+$}
+\]
+
+for all $j = 1, \ldots, N$, which completes the proof.
+\par
+% Source PDF p. 338
+
+\textbf{Theorem 9.8} (Discrete positivity) Suppose that $f \in C([0,1])$ satisfies $f(x) \geq 0$ for all $x \in [0,1]$, and let $u_{h}$ be the solution of (9.8). Then $u_{i} \geq 0$ for all $0 \leq i \leq N + 1$.
+
+Proof Since $L_{h}G^{k} = \delta^{k}$, we define $u_{h} \in V_{h}^{0}$ by $u_{h} := \sum_{k=1}^{N} f(x_{k}) G^{k}$. Then, firstly, we have $u_{0} = u_{N+1} = 0$, which is the conclusion for $i \in \{0, N+1\}$. Moreover, $L_{h}u_{h} = \sum_{k=1}^{N} f(x_{k}) L_{h}G^{k} = \sum_{k=1}^{N} f(x_{k}) \delta^{k} = f_{h}$, meaning that $u_{h}$, thus defined, is indeed the unique discrete solution. Since $G(x, y) \geq 0$ and $G^{k}(x_{i}) = h G(x_{i}, x_{k}) \geq 0$, the assumption that $f(x) \geq 0$ immediately implies $u_{i} \geq 0$ for all $1 \leq i \leq N$. \ensuremath{\square}
+\par
+% Source PDF p. 338
+
+\textbf{Definition 9.9} Given $f \in C([0,1])$, let $u \in C^2([0,1])$ be the unique solution of $Lu = f$. Then the local truncation error $\tau_h \in V_h^0$ is defined by
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\tau_ {h} (x _ {i}) := (L _ {h} u) (x _ {i}) - f (x _ {i}), \quad 1 \leq i \leq N.
+$}
+\]
+
+We call $e_{h} := u - u_{h}$ the discretization error. Finally, we say that a family $\{L_{h}\}_{h > 0}$ of discrete operators $L_{h}: V_{h}^{0} \to V_{h}^{0}$ is of consistency order $p \in N$ if $\|\tau_{h}\|_{h,\infty} = O(h^{p})$ as $h \to 0+$.
+
+In our case, the above defined $L_{h}$ is of consistency order 2 as we shall see next.
+\par
+% Source PDF p. 338
+
+\textbf{Lemma 9.10} For all $f \in C^2([0,1])$ we have $\| \tau_h \|_{h,\infty} \leq \frac{h^2}{12} \| f'' \|_\infty$.
+
+Proof It follows from Lemma 9.1(b) that $u \in C^4([0,1])$, and so, by Lemma 9.2,
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\begin{array}{l} \| \tau_ {h} \| _ {h, \infty} = \max _ {0 \leq i \leq N + 1} | (L _ {h} u) (x _ {i}) - f (x _ {i}) | = \max _ {0 \leq i \leq N + 1} | - \Delta_ {h} (x _ {i}) + u ^ {\prime \prime} (x _ {i}) | \\ \quad \leq \frac {h ^ {2}}{1 2} \| u ^ {(4)} \| _ {\infty} = \frac {h ^ {2}}{1 2} \| f ^ {\prime \prime} \| _ {\infty}, \end{array}
+$}
+\]
+
+since $-u''(x) = f(x)$ for all $x \in (0, 1)$.
+
+We will also need the following relationship between the local truncation error and the discretization error:
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+L _ {h} e _ {h} = L _ {h} u - L _ {h} u _ {h} = L _ {h} u - f _ {h} = \tau_ {h}.
+$}\tag{9.13}
+\]
+
+We can now formulate and prove a convergence theorem for the FDM for the problem (9.1).
+\par
+% Source PDF p. 339
+
+\textbf{Theorem 9.11} (Convergence of the FDM) If $f \in C^2([0,1])$, then
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+\| u - u _ {h} \| _ {h, \infty} \leq \frac {h ^ {2}}{9 6} \| f ^ {\prime \prime} \| _ {\infty}.
+$}\tag{9.14}
+\]
+
+Proof It follows from the discrete maximum principle (Lemma 9.6(c)) that, for the equation $L_{h}u_{h} = f_{h}$, we have the estimate $\| u_h\|_{h,\infty}\leq \frac{1}{8}\| f_h\|_{h,\infty}$. If we apply this to (9.13), then we obtain $\| e_h\|_{h,\infty}\leq \frac{1}{8}\|\tau_h\|_{h,\infty}$. Combined with Lemma 9.10, this yields $\| e_h\|_{h,\infty}\leq \frac{1}{8}\|\tau_h\|_{h,\infty}\leq \frac{h^2}{96}\|f''\|_{h,\infty}$.
+
+Notice in particular that the error estimate follows from the consistency and the discrete maximum principle; this gives us an indication of what will be necessary when considering other difference operators than $\Delta_{h}$ via the central difference quotient. One needs to prove these two properties, and then one obtains a corresponding convergence property.
+\par
+

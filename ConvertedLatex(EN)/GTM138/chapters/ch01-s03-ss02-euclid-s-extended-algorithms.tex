@@ -1,0 +1,98 @@
+\subsection*{1.3.2 Euclid's Extended Algorithms}
+
+The information given by Euclid's algorithm is not always sufficient for many problems. In particular, by definition of the GCD, if $d = (a, b)$ there exists integers u and v such that $au + bv = d$. It is often necessary to extend Euclid's algorithm so as to be able to compute u and v. While u and v are not unique, u is defined modulo b/d, and v is defined modulo a/d.
+
+There are two ways of doing this. One is by storing the Euclidean quotients as they come along, and then, once d is found, backtracking to the initial values. This method is the most efficient, but can require a lot of storage. In some situations where this information is used extensively (such as Shanks's and Atkin's NUCOMP in Section 5.4.2), any little gain should be taken, and so one should do it this way.
+
+The other method requires very little storage and is only slightly slower. This requires using a few auxiliary variables so as to do the computations as we go along. We first give a version which does not take into account multi-precision numbers.
+
+\par\medskip\noindent\textbf{Algorithm 1.3.6} (Euclid Extended). Given non-negative integers a and b, this algorithm determines $(u,v,d)$ such that $au + bv = d$ and $d = (a,b)$. We use auxiliary variables $v_{1}, v_{3}, t_{1}, t_{3}$.
+
+\par\noindent\textbf{1. [Initialize]} Set $u \leftarrow 1$, $d \leftarrow a$. If b = 0, set $v \leftarrow 0$ and terminate the algorithm, otherwise set $v_{1} \leftarrow 0$ and $v_{3} \leftarrow b$.
+
+\par\noindent\textbf{2. [Finished?]} If $v_{3}=0$ then set $v\leftarrow(d-au)/b$ and terminate the algorithm.
+
+\par\noindent\textbf{3. [Euclidean step]} Let $q \leftarrow \lfloor d/v_{3} \rfloor$ and simultaneously $t_{3} \leftarrow d \mod v_{3}$. Then set $t_{1} \leftarrow u - qv_{1}, u \leftarrow v_{1}, d \leftarrow v_{3}, v_{1} \leftarrow t_{1}, v_{3} \leftarrow t_{3}$ and go to step 2.
+
+“Simultaneously” in step 3 means that if this algorithm is implemented in assembly language, then, since the division instruction usually gives both the quotient and remainder, this should of course be used. Even if this algorithm is not programmed in assembly language, but a and b are multi-precision numbers, the division routine in the multi-precision library should also return both quotient and remainder. Note also that in step 2, the division of d - au by b is exact.
+
+\par\medskip\noindent\textbf{Proof} of the Algorithm. Introduce three more variables $v_{2}$, $t_{2}$ and v. We want the following relations to hold each time one begins step 2:
+
+\[
+\fitformula{a t _ {1} + b t _ {2} = t _ {3}, a u + b v = d, a v _ {1} + b v _ {2} = v _ {3}.}
+\]
+
+% Source PDF p. 37
+
+For this to be true after the initialization step, it suffices to set $v \leftarrow 0$, $v_{2} \leftarrow 1$. (It is not necessary to initialize the t variables.) Then, it is easy to check that step 3 preserves these relations if we update suitably the three auxiliary variables (by $(v_{2}, t_{2}, v) \leftarrow (t_{2}, v - qv_{2}, v_{2})$). Therefore, at the end of the algorithm, d contains the GCD (since we have simply added some extra work to the initial Euclidean algorithm), and we also have $au + bv = d$. $\square$
+
+As an exercise, the reader can show that at the end of the algorithm, we have $v_{1} = \pm b/d$ (and $v_{2} = \mp a/d$ in the proof), and that throughout the algorithm, $|v_{1}|$, $|u|$, $|t_{1}|$ stay less than or equal to b/d (and $|v_{2}|$, $|v|$, $|t_{2}|$ stay less than or equal to a/d).
+
+This algorithm can be improved for multi-precision numbers exactly as in Lehmer's Algorithm 1.3.3. Since it is a simple blend of Algorithms 1.3.3 and 1.3.5, we do not give a detailed proof. (Notice however that the variables d and $v_{3}$ have become a and b.)
+
+\par\medskip\noindent\textbf{Algorithm 1.3.7} (Lehmer Extended). Let a and b be non-negative multi-precision integers, and assume that $a \geq b$. This algorithm computes $(u, v, d)$ such that $au + bv = d = (a, b)$, using the following auxiliary variables. $\hat{a}, \hat{b}, A, B, C, D, T$ and q are single precision (i.e. less than M), and t, r, $v_{1}, v_{3}$ are multi-precision variables.
+
+\par\noindent\textbf{1. [Initialize]} Set $A \leftarrow 1$, $B \leftarrow 0$, $C \leftarrow 0$, $D \leftarrow 1$, $u \leftarrow 1$, $v_{1} \leftarrow 0$.
+
+\par\noindent\textbf{2. [Finished?]} If b < M, i.e. is simple precision, compute $(u, v, d)$ using Algorithm 1.3.6 and terminate. Otherwise, let $\hat{a}$ (resp. $\hat{b}$) be the single precision number formed by the p most significant digits of a (resp. b).
+
+\par\noindent\textbf{3. [Test quotient]} If $\hat{b} + C = 0$ or $\hat{b} + D = 0$ go to step 5. Otherwise, set $q \leftarrow \lfloor (\hat{a} + A) / (\hat{b} + C) \rfloor$. If $q \neq \lfloor (\hat{a} + B) / (\hat{b} + D) \rfloor$, go to step 5.
+
+\par\noindent\textbf{4. [Euclidean step]} Set $T \leftarrow A - qC$, $A \leftarrow C$, $C \leftarrow T$, $T \leftarrow B - qD$, $B \leftarrow D$, $D \leftarrow T$, $T \leftarrow \hat{a} - q\hat{b}$, $\hat{a} \leftarrow \hat{b}$, $\hat{b} \leftarrow T$ and go to step 3 (all these operations are single precision operations).
+
+\par\noindent\textbf{5. [Multi-precision step]} If $B = 0$, set $q \leftarrow \lfloor a / b \rfloor$ and simultaneously $t \leftarrow a \mod b$ using multi-precision division, then $a \leftarrow b$, $b \leftarrow t$, $t \leftarrow u - qv_1$, $u \leftarrow v_1$, $v_1 \leftarrow t$ and go to step 2.
+
+Otherwise, set $t \leftarrow Aa$, $t \leftarrow t + Bb$, $r \leftarrow Ca$, $r \leftarrow r + Db$, $a \leftarrow t$, $b \leftarrow r$, $t \leftarrow Au$, $t \leftarrow t + Bv_{1}$, $r \leftarrow Cu$, $r \leftarrow r + Dv_{1}$, $u \leftarrow t$, $v_{1} \leftarrow r$ using linear-time multi-precision operations, and go to step 2.
+
+In a similar way, the binary algorithm can be extended to find u and v. The algorithm is as follows.
+
+\par\medskip\noindent\textbf{Algorithm 1.3.8} (Binary Extended). Given non-negative integers a and b, this algorithm determines $(u,v,d)$ such that $au + bv = d$ and $d = (a,b)$. We use auxiliary variables $v_{1}, v_{3}, t_{1}, t_{3}$, and two Boolean flags $f_{1}$ and $f_{2}$.
+
+% Source PDF p. 38
+
+\par\noindent\textbf{1. [Reduce size once]} If $a < b$ exchange $a$ and $b$ and set $f_1 \leftarrow 1$, otherwise set $f_1 \leftarrow 0$. Now if $b = 0$, output $(1,0,a)$ if $f_1 = 0$, $(0,1,a)$ if $f_1 = 1$ and terminate the algorithm. Otherwise, let $a = bq + r$ be the Euclidean division of $a$ by $b$, where $0 \leq r < b$, and set $a \leftarrow b$ and $b \leftarrow r$.
+
+\par\noindent\textbf{2. [Compute power of 2]} If b = 0, output $(0,1,a)$ if $f_{1} = 0$, $(1,0,a)$ if $f_{1} = 1$ and terminate the algorithm. Otherwise, set $k \leftarrow 0$, and while a and b are both even, set $k \leftarrow k + 1$, $a \leftarrow a/2$, $b \leftarrow b/2$.
+
+\par\noindent\textbf{3. [Initialize]} If $b$ is even, exchange $a$ and $b$ and set $f_2 \leftarrow 1$, otherwise set $f_2 \leftarrow 0$. Then set $u \leftarrow 1$, $d \leftarrow a$, $v_1 \leftarrow b$, $v_3 \leftarrow b$. If $a$ is odd, set $t_1 \leftarrow 0$, $t_3 \leftarrow -b$ and go to step 5, else set $t_1 \leftarrow (1 + b)/2$, $t_3 \leftarrow a/2$.
+
+\par\noindent\textbf{4. [Remove powers of 2]} If $t_3$ is even do as follows. Set $t_3 \leftarrow t_3 / 2$, $t_1 \leftarrow t_1 / 2$ if $t_1$ is even and $t_1 \leftarrow (t_1 + b) / 2$ if $t_1$ is odd, and repeat step 4.
+
+\par\noindent\textbf{5. [Loop]} If $t_3 > 0$, set $u \leftarrow t_1$ and $d \leftarrow t_3$, otherwise, set $v_1 \leftarrow b - t_1$, $v_3 \leftarrow -t_3$.
+
+\par\noindent\textbf{6. [Subtract]} Set $t_{1} \leftarrow u - v_{1}$, $t_{3} \leftarrow d - v_{3}$. If $t_{1} < 0$, set $t_{1} \leftarrow t_{1} + b$. Finally, if $t_{3} \neq 0$, go to step 4.
+
+\par\noindent\textbf{7. [Terminate]} Set $v \leftarrow (d - au)/b$ and $d \leftarrow 2^{k}d$. If $f_{2} = 1$ exchange u and v. Then set $u \leftarrow u - vq$. Finally, output $(u, v, d)$ if $f_{1} = 1$, $(v, u, d)$ if $f_{1} = 0$, and terminate the algorithm.
+
+\par\medskip\noindent\textbf{Proof.} The proof is similar to that of Algorithm 1.3.6. We introduce three more variables $v_{2}$, $t_{2}$ and v and we require that at the start of step 4 we always have
+
+\[
+\fitformula{A t _ {1} + B t _ {2} = t _ {3}, \quad A u + B v = d, \quad A v _ {1} + B v _ {2} = v _ {3},}
+\]
+
+where A and B are the values of a and b after step 3. For this to be true, we must initialize them by setting (in step 3) $v \leftarrow 0$, $v_{2} \leftarrow 1 - a$ and $t_{2} \leftarrow -1$ if a is odd, $t_{2} \leftarrow -a/2$ if a is even. After this, the three relations will continue to be true provided we suitably update $v_{2}$, $t_{2}$ and v. Since, when the algorithm terminates d will be the GCD of A and B, it suffices to backtrack from both the division step and the exchanges done in the first few steps in order to obtain the correct values of u and v (as is done in step 7). We leave the details to the reader.
+
+Euclid's "extended" algorithm, i.e. the algorithm used to compute $(u, v, d)$ and not $d$ alone, is useful in many different contexts. For example, one frequent use is to compute an inverse (or more generally a division) modulo $m$. Assume one wants to compute the inverse of a number $b$ modulo $m$. Then, using Algorithm 1.3.6, 1.3.7 or 1.3.8, compute $(u, v, d)$ such that $bu + mv = d = (b, m)$. If $d > 1$ send an error message stating that $b$ is not invertible, otherwise the inverse of $b$ is $u$. Notice that in this case, we can avoid computing $v$ in step 2 of Algorithm 1.3.6 and in the analogous steps in the other algorithms.
+
+There are other methods to compute $b^{-1} \mod m$ when the factorization of $m$ is known, for example when $m$ is a prime. By Euler-Fermat's Theorem
+
+% Source PDF p. 39
+
+1.4.2, we know that, if $(b,m)=1$ (which can be tested very quickly since the factorization of m is known), then
+
+\[
+\fitformula{b ^ {\phi (m)} \equiv 1 \pmod {m} ,}
+\]
+
+where $\phi(m)$ is Euler's $\phi$ function (see [H-W]). Hence, the inverse of $b$ modulo $m$ can be obtained by computing
+
+\[
+\fitformula{b ^ {- 1} = b ^ {\phi (m) - 1} \quad (\mathrm{mod} m),}
+\]
+
+using the powering Algorithm 1.2.1.
+
+Note however that the powering algorithms are $O(\ln^3 m)$ algorithms, which is worse than the time for Euclid's extended algorithm. Nonetheless they can be useful in certain cases. A practical comparison of these methods is done in [Bre1].
+\par
+% Source PDF p. 39
+

@@ -1,0 +1,184 @@
+\section*{12.6 Probabilistic Primality Testing}\addcontentsline{toc}{section}{12.6 Probabilistic Primality Testing}
+% Source PDF p. 265
+
+Recall the Jacobi symbol defined in Definition 11.1. If $p$ is an odd prime, then Euler's Criterion says that
+
+\[
+\left(\frac {a}{p}\right) \equiv a ^ {(p - 1) / 2} \pmod {p}.\tag{12.7}
+\]
+
+Suppose now that n is an odd integer that we wish to test for primality. Choose an integer a at random between 1 and n and compute $\gcd(a,n)=d_{a}$.
+
+If $1 < d_{a} < n$, then $n$ has a proper divisor and so is not prime.
+
+If $\gcd(a, n) = 1$, compute $a^{(n-1)/2}$ modulo $n$ using the Repeated Squaring algorithm.
+
+Next compute the Jacobi symbol $\left(\frac{a}{n}\right)$; since $\gcd(a, n) = 1$, this symbol is either $+1$ or $-1$.
+
+We have computed two numbers, $a^{(n - 1) / 2}$ modulo $n$ and $\left(\frac{a}{n}\right)$. If they differ then $n$ is not prime. (If $n$ is prime, they cannot differ by Euler's criterion Equation (12.7).)
+
+As with Fermat's Little Theorem, the important question is what it means if the number $n$ passes this test in the sense that the two numbers agree? It turns out that there is no analog of the problem caused by Carmichael numbers.
+\par
+% Source PDF p. 265
+
+\textbf{Theorem 12.26.} If n > 1 is an odd composite number, then there is an integer b, 1 < b < n, with $\gcd(b, n) = 1$ and
+
+\[
+\left(\frac {b}{n}\right) \neq b ^ {(n - 1) / 2} \pmod {n}.
+\]
+
+% Source PDF p. 266
+
+PROOF. Assume first that there is a prime $p$ with $p^2|n$, and let $b = 1 + \frac{n}{p}$. By the multiplicative property of the Jacobi symbol,
+
+\[
+\left(\frac {b}{n}\right) = \left(\frac {b}{p}\right) \left(\frac {b}{n / p}\right).
+\]
+
+Now $\left(\frac{b}{p}\right) = 1$ because $b\equiv 1$ modulo $p$. On the other hand, $b\equiv 1$ modulo $n / p$, so $\left(\frac{b}{n / p}\right) = 1$ and therefore $\left(\frac{b}{n}\right) = 1$.
+
+By the Binomial Theorem, for $j \geqslant 2$,
+
+\[
+\begin{array}{l} b ^ {j} = \left(1 + \frac {n}{p}\right) ^ {j} = 1 + \frac {n}{p} j + \left(\frac {n}{p}\right) ^ {2} \binom {j} {2} + \dots + \left(\frac {n}{p}\right) ^ {j} \\ \equiv 1 + \frac {n}{p} j \pmod {n} \end{array}
+\]
+
+since $p^2 \big| n$ implies that $(\frac{n}{p})^2, (\frac{n}{p})^3, \ldots, (\frac{n}{p})^j$ are all congruent to 0 modulo $n$. Taking $j = \frac{n-1}{2}$ gives
+
+\[
+b ^ {(n - 1) / 2} \equiv 1 + \frac {n}{p} \left(\frac {n - 1}{2}\right) \not \equiv 1 \pmod {n}
+\]
+
+since $\frac{n}{p}\left(\frac{n - 1}{2}\right) \not\equiv 0$ modulo $n$, so we have found an integer $b$ with $\gcd(b, n) = 1$ and
+
+\[
+\left(\frac {b}{n}\right) \neq b ^ {(n - 1) / 2} \pmod {n}.
+\]
+
+If there is no prime p with $p^{2}|n$, then n is square-free. Suppose that p is an odd prime with $p|n$. Let a be a quadratic nonresidue modulo p, and consider the congruences
+
+\[
+\begin{array}{l l} x \equiv a & (\text {mod} p), \\ x \equiv 1 & (\text {mod} n / p). \end{array}
+\]
+
+Notice that $\gcd(p,n/p)=1$ because n is square-free, so by the Chinese Remainder Theorem there is a solution b with $1\leqslant b\leqslant n$. Now $\gcd(a,p)=1$, so $\gcd(b,p)=1$ and therefore $\gcd(b,n)=1$. Notice that
+
+\[
+\begin{array}{c} \left(\frac {b}{n}\right) = \left(\frac {b}{p}\right) \left(\frac {b}{n / p}\right) \\ = \left(\frac {a}{p}\right) \left(\frac {1}{n / p}\right) \\ = (- 1) \cdot 1 \\ = - 1. \end{array}
+\]
+
+Since $b \equiv 1$ modulo $\frac{n}{p}$, $b^{(n-1)/2} = 1 + \frac{dn}{p}$ for some $d \in \mathbb{Z}$. If $b^{(n-1)/2} \equiv -1$ modulo $n$, then we may write $b^{(n-1)/2} = -1 + en$. Now
+
+% Source PDF p. 267
+
+\[
+\begin{array}{l} {1 + \frac {d n}{p} = - 1 + e n} \\ {\implies 2 p = n (e p - d),} \end{array}
+\]
+
+which contradicts the fact that n is an odd composite number, so
+
+\[
+b ^ {(n - 1) / 2} \equiv 1 \pmod {n}
+\]
+
+and we have again found an integer b with $\gcd(b,n)=1$ and
+
+\[
+\left(\frac {b}{n}\right) \neq b ^ {(n - 1) / 2} \pmod {n}.
+\]
+
+Once we know there is some witness b to non-primality, there must be many such witnesses.
+\par
+% Source PDF p. 267
+
+\textbf{Lemma 12.27.} If n > 1 is an odd composite number, then at least half of all the integers b, $1 \leqslant b \leqslant n$, with $\gcd(b, n) = 1$ will satisfy
+
+\[
+\left(\frac {b}{n}\right) \neq b ^ {(n - 1) / 2} \pmod {n}.
+\]
+
+PROOF. This is essentially the same as the proof of Theorem 12.21(3). If $b_{1}$ and $b_{2}$ satisfy $\gcd(b_{1}, n) = \gcd(b_{2}, n) = 1$, but
+
+\[
+\left(\frac {b _ {1}}{n}\right) = b _ {1} ^ {(n - 1) / 2} \pmod {n}
+\]
+
+and
+
+\[
+\left(\frac {b _ {2}}{n}\right) \neq b _ {2} ^ {(n - 1) / 2} \pmod {n}
+\]
+
+then
+
+\[
+\left(\frac {b _ {1} b _ {2}}{n}\right) \neq (b _ {1} b _ {2}) ^ {n - 1 / 2} \pmod {n}.
+\]
+
+The rest of the proof proceeds as before.
+
+This gives a probabilistic algorithm for primality testing. Make k random choices $b_{1},\ldots,b_{k}$ of distinct integers with $1\leqslant b_{i}\leqslant n$ and $\gcd(b_{i},n)=1$. If
+
+\[
+\left(\frac {b _ {i}}{n}\right) = b _ {i} ^ {(n - 1) / 2} \pmod {n},
+\]
+
+then we accept that n is probably prime in that the probability that a composite number would pass all those tests is $\frac{1}{2^{k}}$. In order to decide how practical this is, we need to estimate the complexity of the ingredient steps. We know the complexity of exponentiation modulo n using the Repeated Squaring algorithm; the only step we do not know is the complexity of computing the Jacobi symbol.
+\par
+% Source PDF p. 268
+
+\textbf{Theorem 12.28.} Let b and n be integers with $1 \leqslant b \leqslant n$. Then
+
+\[
+\mathsf {C} \left(\text { calculate   the   Jacobi   symbol } \left(\frac {b}{n}\right)\right) = \mathrm{O} \big ((\log n) ^ {3} \big).
+\]
+
+PROOF. We may assume that $\gcd(b, n) = 1$. Choose $b_1$ with $b_1 \equiv b$ modulo $n$ and $-\frac{n}{2} \leqslant b_1 \leqslant \frac{n}{2}$. Then
+
+\[
+\begin{array}{c} \left(\frac {b}{n}\right) = \left(\pm \frac {b _ {2}}{n}\right) \text {with} 0 <   b _ {2} \leqslant \frac {n}{2} \\ = \left(\pm \frac {1}{n}\right) \left(\frac {b _ {2}}{n}\right). \end{array}
+\]
+
+If $b_{2} = 2$, then we can use the $\left(\frac{2}{n}\right)$ formula. If $b_{2}$ is odd, then apply quadratic reciprocity to see that
+
+\[
+\begin{array}{l} \left(\frac {b}{n}\right) = \left(\pm \frac {1}{n}\right) \left(\frac {n}{b _ {2}}\right) \\ \quad = \left(\pm \frac {1}{n}\right) \left(\frac {n \pmod {b _ {2}}}{b _ {2}}\right) \\ \quad = \left(\pm \frac {1}{n}\right) \left(\frac {b _ {3}}{b _ {2}}\right) \text {with} 1 \leqslant b _ {3} <   b _ {2} \leqslant \frac {n}{2}. \end{array}
+\]
+
+At each repetition of this basic step, the denominator is reduced by a factor of 2 so there are at most $O(\log n)$ steps. Each step involves finding
+
+\[
+b, b _ {i}, b _ {j} \leqslant n \pmod {4}
+\]
+
+in $\mathrm{O}(\log n)$ operations and finding $b_{i}\leqslant n$ modulo $b_{j}\leqslant n$ in $\mathrm{O}((\log n)^2)$ steps. Thus the total complexity is
+
+\[
+\mathrm{O} (\log n) \cdot \mathrm{O} \big ((\log n) ^ {2} \big) = \mathrm{O} \big ((\log n) ^ {3} \big).
+\]
+
+This test is known as the Solovay–Strassen primality test and it has several refinements; the Miller–Rabin test is even faster and is widely used in computer algebra packages. Typically, when such a package verifies the primality of an integer, it only guarantees that the probability that the integer is composite is very small (usually less than $10^{-6}$ ). Given the random element to choosing bases, repeating the test multiplies the probability – by this stage it is pretty well certain the number is prime.
+\par
+% Source PDF p. 268
+
+\begin{exercise}
+
+\textbf{Exercise 12.6.} This exercise introduces the Miller–Rabin test. Given $n \in N$, write $n - 1 = 2^{s}t$ with t odd. Given b, 0 < b < n, $\gcd(b, n) = 1$, n is called a strong pseudoprime to base b if $b^{t} \equiv 1$ modulo n or there is an r, $0 \leqslant r < s$ such that $b^{2^{rt}} \equiv -1$ modulo n. Prove that if n is an odd composite integer then n is a strong pseudoprime for at most one quarter of the possible bases b with 0 < b < n and $\gcd(b, n) = 1$.
+
+% Source PDF p. 269
+
+We recommend using the primality testing command on a computer with a number theory package. It is almost trivial now to construct an integer with thousands of decimal digits that passes the Miller–Rabin test and is thus almost certainly prime. Numbers which are constructed in this way are often called industrial primes. For all practical purposes they behave like primes and indeed are probably so with probability very close to 1. For example, when the RSA cryptosystem is implemented, in order to produce a public key, it relies upon the construction of an integer which is the product of two large primes. The primes used are industrial primes in the above sense.
+
+\end{exercise}
+
+In 1983, Adleman, Pomerance, and Rumely found a sophisticated deterministic algorithm with complexity
+
+\[
+(\log n) ^ {\mathrm{O} (\log \log \log n)}.
+\]
+
+The exponent $\log \log \log n$ grows very slowly in n, and this algorithm is in practice very fast. Other modern algorithms use elliptic curves and Abelian varieties. In 1992 Adleman and Huang gave a probabilistic algorithm with polynomial running time that after k iterations either gives a definitive answer or gives no answer. The probability of no answer is $2^{-k}$. This algorithm will never give a wrong answer but may with low probability fail to give an answer.
+
+In Section 12.7.1 we will gave an account of a deterministic version of the Solovay–Strassen test. This test relies upon a hard unproven hypothesis. Until very recently, there was general frustration at the lack of a deterministic, polynomial time algorithm that does not rely upon unproven hypotheses. In 2003 there was great excitement when Agrawal, Kayal, and Saxena announced an ingenious approach to primality testing that gives such an algorithm.
+\par
+

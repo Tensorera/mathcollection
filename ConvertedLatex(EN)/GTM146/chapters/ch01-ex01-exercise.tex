@@ -1,0 +1,71 @@
+\subsection*{(1.1) Exercise}
+
+\begin{exercise}
+\textbf{(1.1)*} Draw diagrams to illustrate the remaining cases of the definition of reached in one step.
+\end{exercise}
+
+For configurations $C, C'$ and a positive integer $i$, we define the relation $\vdash^i$ inductively as follows: $C \vdash^i C'$ if
+
+either $i = 1$ and $C \vdash C'$,
+
+or $i > 1$ and there exists $C''$ such that $C \vdash^{i-1} C''$ and $C'' \vdash C'$.
+
+If $C \vdash^{i} C'$, then $C'$ is reached in $i$ steps from $C$.
+
+We say that a configuration $(u,q,v)$ of $\mathcal{M}$ is admissible if
+
+\[
+\begin{array}{l}
+\text{ either } u \neq \Lambda , \\
+\text{ or } u = \Lambda \text{ and } P_{3} ^{3} (\delta (q, \operatorname{lend} (v))) \neq L;
+\end{array}
+\]
+
+otherwise, we say that the configuration is inadmissible. A computation by M is a finite sequence $(C_{0}, C_{1}, \ldots, C_{n})$ of admissible configurations such that
+
+\[
+C_{0} = (\Lambda , q_{0}, v) \text{ for some } v \in X^{*},
+\]
+
+\[
+C_{i} \vdash C_{i + 1} \text{ for each } i,
+\]
+
+and $C_n$ is of the form $(\Lambda, q_F, v')$ for some $v' \in X^*$.
+
+We then call v the input, $v'$ the output, $C_{0}$ the initial configuration, and $C_{n}$ the final configuration of the computation; and we say that M completes the computation $(C_{0}, C_{1}, \ldots, C_{n})$ on the input v.
+
+In allowing only admissible configurations in the definition of computation, we have in mind the model where the Turing machine has its tape
+% Source PDF p. 20
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.92\linewidth,height=.67\textheight,keepaspectratio]{images/7bdf297b20c1eac201a85f52b14a8c3e4db5c1a805bb1d7fe8e157297506466d.jpg}\par\smallskip
+{\small \textsc{FIGURE 2.} Two cases of passage from one configuration to another when $v \neq \Lambda, a = \operatorname{rend}(u), c = \operatorname{lend}(v)$, and $b \neq \mathbf{B}$.\par}
+\end{figure}
+% Source PDF p. 21
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.92\linewidth,height=.67\textheight,keepaspectratio]{images/3a323dd626384682c27a211e6803703c491cf9f576f3cb6ac4cd247559844551.jpg}\par\smallskip
+{\small \textsc{FIGURE 3.} Another case of passage from one configuration to another when $v \neq \Lambda, a = \operatorname{rend}(u), c = \operatorname{lend}(v)$, and $b \neq \mathbf{B}$.\par}
+\end{figure}
+bounded on the left. In that model the input is written in the leftmost cells of the tape, and it is impossible to move left of the leftmost cell. The restriction to such Turing machines is not as drastic as it may seem, for it can be shown that to each Turing machine with tape extending infinitely in both directions there corresponds a Turing machine with tape bounded on the left that performs the same computation (usually using a different algorithm); see Section 6.4 of [34].
+
+If $v \in X^{*}$ and there does not exist a computation by M with input v, we say that M fails to complete a computation on the input v. To see how such a failure can happen, let $C_{0} \equiv (\Lambda, q_{0}, v)$, with $v \neq \Lambda$. If $P_{3}^{3}(\delta(q_{0}, \operatorname{lend}(v))) = L$, then $C_{0}$ is inadmissible; otherwise, there is a (possibly finite) sequence $C_{0}, C_{1}, \ldots$ of configurations such that $C_{i} \vdash C_{i+1}$ for each i. Either that sequence is infinite, in which case none of the states $P_{1}^{3}(C_{i})$ is $q_{F}$; or the sequence is finite, with last term $C_{n} \equiv (u_{n}, q_{n}, v_{n})$, say. In that event we have the following three possibilities: $C_{i}$ is inadmissible for some $i; q_{n} \neq q_{F}$ and $\delta(q_{n}, \operatorname{lend}(v_{n}))$ is undefined; $q_{n} = q_{F}$. Only in the last case can M complete a computation—namely, $(C_{0}, C_{1}, \ldots, C_{n})$ —on the input v; even then, it only does so if $u_{n} = \Lambda$.
+
+In general, if $v \in X^*$ and there is a finite sequence $(C_0, C_1, \ldots, C_n)$ of
+% Source PDF p. 22
+admissible configurations such that
+
+\[
+\begin{array}{l}
+C_{0} = (\Lambda , q_{0}, v), \\
+C_{i} \vdash C_{i + 1} \text{ for each } i, \\
+\text{ and } C_{n} \text{ is of the form } (u^{\prime}, q_{F}, v^{\prime}) \text{ for some } u^{\prime}, v^{\prime} \in Y^{*},
+\end{array}
+\]
+
+we say that M halts on the input v. (Recall that $q_{F}$ is the halt state of M.) If $C_{n}$ is of the form $(\Lambda, q_{F}, v')$ for some $v'$, we say that M halts with the read/write head on the left, or that M parks the read/write head; in which case, if also $v' \in X^{*}$, then M completes the computation $(C_{0}, C_{1}, \ldots, C_{n})$ on the input v.
+
+Many authors would not make the parking of the read/write head necessary for the completion of a computation: they would consider a computation $(C_{0}, C_{1}, \ldots, C_{n})$ to be completed if $C_{n}$ has the form $(u', q_{F}, v')$ for some strings $u', v'$ in $X^{*}$. We prefer to require the parking of the read/write head as this makes it easier to perform certain tasks such as the joining together of Turing machine modules\footnote[3]{When we refer to a Turing machine module, we have in mind the Turing machine equivalent of a procedure or subroutine in a programming language.} in the construction of a large Turing machine.
+\par
+

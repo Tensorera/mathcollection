@@ -1,0 +1,506 @@
+\section*{3.3 Newton's Method}\addcontentsline{toc}{section}{3.3 Newton's Method}
+% Source PDF p. 134
+
+The elementary form of Newton's method is used to find a zero of a function $f: \mathbb{R} \to \mathbb{R}$ (or "root" of the equation $f(x) = 0$). The method is iterative and employs the formula $x_{n+1} = x_n - f(x_n) / f'(x_n)$. Its rationale is as follows: Suppose that $x_n$ is an approximation to a zero of $f$. We try to find a suitable correction to $x_n$ so as to obtain the nearby root. That is, we try to determine $h$ so that $f(x_n + h) = 0$. By Taylor's Theorem,
+
+\[
+\fitformula{0 = f (x _ {n} + h) = f (x _ {n}) + h f ^ {\prime} (x _ {n}) + o (h)}
+\]
+
+So, by ignoring the $o(h)$ term, we are led to $h = -f(x_n)/f'(x_n)$. If $f$ is now a mapping of one Banach space, $X$, into another, $Y$, the same rationale leads us to $x_{n+1} = x_n - [f'(x_n)]^{-1}f(x_n)$. Of course $f'(x_n)$ is a linear operator from $X$ into $Y$, and the inverse $[f'(x_n)]^{-1}$ will have to be assumed to exist as a bounded linear operator from $Y$ to $X$. First, we examine the simple case, when $f: \mathbb{R} \to \mathbb{R}$.
+\par
+% Source PDF p. 134
+
+\noindent\textbf{Theorem 1.} Let f be a function from R to R. Assume that $f''$ is bounded, that $f(r) = 0$, and that $f'(r) \neq 0$. Let $\delta$ be a positive number such that
+
+\[
+\fitformula{\rho \equiv \frac {1}{2} \delta \max _ {| x - r | \leqslant \delta} | f ^ {\prime \prime} (x) | \div \min _ {| x - r | \leqslant \delta} | f ^ {\prime} (x) | <   1}
+\]
+
+If Newton's method is started with $x_0 \in [r - \delta, r + \delta]$, then for all $n$,
+
+\[
+\fitformula{\left| x _ {n + 1} - r \right| \leqslant \frac {\rho}{\delta} \left| x _ {n} - r \right| ^ {2} \leqslant \rho \left| x _ {n} - r \right|}
+\]
+
+\noindent\textbf{Proof.} Define $e_n = x_n - r$. Then
+
+\[
+\fitformula{0 = f (r) = f (x _ {n} - e _ {n}) = f (x _ {n}) - e _ {n} f ^ {\prime} (x _ {n}) + \frac {1}{2} e _ {n} ^ {2} f ^ {\prime \prime} (\xi_ {n})}
+\]
+
+In this equation, the point $\xi_{n}$ is between $x_{n}$ and $r$. Hence $|\xi_n - r| \leqslant |x_n - r| = |e_n|$. Using this we have
+
+\[
+\fitformula{\begin{array}{r l} e _ {n + 1} & = x _ {n + 1} - r = x _ {n} - \frac {f (x _ {n})}{f ^ {\prime} (x _ {n})} - r = e _ {n} - \frac {f (x _ {n})}{f ^ {\prime} (x _ {n})} \\ & = \frac {e _ {n} f ^ {\prime} (x _ {n}) - f (x _ {n})}{f ^ {\prime} (x _ {n})} = e _ {n} ^ {2} \frac {f ^ {\prime \prime} (\xi_ {n})}{f ^ {\prime} (x _ {n})} \end{array}}
+\]
+
+Since $|x_0 - r| \leqslant \delta$ by hypothesis, we have $|e_0| \leqslant \delta$ and $|\xi_0 - r| \leqslant \delta$. Hence $|e_1| \leqslant \frac{1}{2} e_0^2 |f''(\xi_0)| / |f'(x_0)| \leqslant \frac{1}{2} e_0^2 \cdot 2\rho / \delta \leqslant \rho |e_0|$. By repeating this we establish that $|x_{n+1} - r| \leqslant \rho |x_n - r|$ (convergence). Similarly, we have $|e_1| \leqslant (\rho / \delta)e_0^2$ and $|e_{n+1}| \leqslant (\rho / \delta)e_n^2$. (quadratic convergence).
+
+% Source PDF p. 135
+
+The successive errors $e_{n}$ in the preceding theorem obey an inequality $|e_{n+1}| \leqslant C|e_{n}|^{2}$. Suppose, for example, that C = 1 and $|e_{0}| \leqslant 10^{-1}$. Then $|e_{1}| \leqslant 10^{-2}$, $|e_{2}| \leqslant 10^{-4}$, $|e_{3}| \leqslant 10^{-8}$, and so on. For an iterative process, this is an extraordinarily favorable state of affairs, as it indicates a doubling of the number of significant digits in the numerical solution at each step.
+\par
+% Source PDF p. 135
+
+\noindent\textbf{Example 1.} For finding the square root of a given positive number $a$, one can solve the equation $x^{2} - a = 0$ by Newton's method. The iteration formula turns out to be
+
+\[
+\fitformula{x _ {n + 1} = \frac {1}{2} \left(x _ {n} + \frac {a}{x _ {n}}\right)}
+\]
+
+This formula was known to the ancient Greeks and is called Heron's formula. In order to see how well it performs, we can use a computer system such as Mathematica, Maple, or Matlab to obtain the Newton approximations to $\sqrt{2}$. The iteration function is $g(x) = (x + 2/x)/2$, and a reasonable starting point is $x_{0} = 1$. Mathematica is capable of displaying $x_{n}$ with any number of significant figures; we chose 60. The input commands to Mathematica are shown here. (Each one should be separated from the following one by a semicolon, as shown.) The output, not shown, indicates that the seventh iterate has at least 60 correct digits!
+
+\[
+\fitformula{\mathrm{g} [ \mathrm{x} _ {-} ] := (\mathrm{x} + (2 / \mathrm{x})) / 2; \quad \mathrm{g} [ 1 ]; \quad \mathrm{N} [ \%, 6 0 ]; \quad \mathrm{g} [ \% ]; \quad \mathrm{g} [ \% ]; \quad \dots}
+\]
+\par
+% Source PDF p. 135
+
+\noindent\textbf{Example 2.} We illustrate the mechanics of Newton's method in higher dimensions with the following problem:
+
+\[
+\fitformula{\left\{ \begin{array}{l} x - y + 1 = 0 \\ x ^ {2} + y ^ {2} - 4 = 0 \end{array} \right.}
+\]
+
+where $x$ and $y$ are real variables. We have here a mapping $f: \mathbb{R}^2 \to \mathbb{R}^2$, and we seek one or more zeros of $f$. The Newton iteration is $u_{n+1} = u_n - [f'(u_n)]^{-1}f(u_n)$, where $u_n = (x_n, y_n) \in \mathbb{R}^2$. The derivative $f'(u)$ is given by the Jacobian matrix $J$. We find that
+
+\[
+\fitformula{J = \left[ \begin{array}{c c} 1 & - 1 \\ 2 x & 2 y \end{array} \right] \qquad J ^ {- 1} = \frac {1}{2 x + 2 y} \left[ \begin{array}{c c} 2 y & 1 \\ - 2 x & 1 \end{array} \right]}
+\]
+
+Hence the iteration formula, in detail, is this:
+
+\[
+\fitformula{{\left[ \begin{array}{l} x _ {n + 1} \\ y _ {n + 1} \end{array} \right]} = {\left[ \begin{array}{l} x _ {n} \\ y _ {n} \end{array} \right]} - \frac {1}{2 x _ {n} + 2 y _ {n}} {\left[ \begin{array}{l l} 2 y _ {n} & 1 \\ - 2 x _ {n} & 1 \end{array} \right]} {\left[ \begin{array}{l} x _ {n} - y _ {n} + 1 \\ x _ {n} ^ {2} + y _ {n} ^ {2} - 4 \end{array} \right]}}
+\]
+
+If we start at $u_0 = (0,2)^T$, the next vectors are $u_1 = (1,2)^T$ and $u_2 = (5/6, 11/6)$. A symbolic computation system such as those mentioned above can be used here, too. The problem is chosen intentionally as one easily visualized: One seeks the points where a line intersects a circle. See Figure 3.1.
+
+% Source PDF p. 136
+
+\begin{center}\includegraphics[width=.66\linewidth,height=.34\textheight,keepaspectratio]{images/5ea889d9f3f4265c66630eceed0e14f95005f2b208406dd42fddcdc8aa9090df.jpg}\end{center}
+
+{\centering\small Figure 3.1\par}
+
+The remarkable theorem of Kantorovich is presented next. This theorem: (1) Proves the existence of a zero of a function from suitable hypotheses, and (2) Establishes the quadratic convergence of the Newton algorithm. When it was published in 1948, this theorem gave new information about Newton's method even when the domain space $X$ was two-dimensional.
+\par
+% Source PDF p. 136
+
+\noindent\textbf{Theorem 2.} Kantorovich Theorem on Newton's Method. Let $f: X \to Y$ be a map from a Banach space $X$ into a Banach space $Y$. Let $x_0$ be a point of $X$ where $f'(x_0)$ exists and is invertible. Define
+
+\[
+\fitformula{a _ {0} = \left\| f ^ {\prime} (x _ {0}) ^ {- 1} f (x _ {0}) \right\| \quad b _ {0} = \left\| f ^ {\prime} (x _ {0}) ^ {- 1} \right\|}
+\]
+
+\[
+\fitformula{S = \{x \in X: \| x - x _ {0} \| \leqslant 2 a _ {0} \}}
+\]
+
+\[
+\fitformula{k = 2 \sup \left\{\left\| f ^ {\prime} (x) - f ^ {\prime} (v) \right\| / \left\| x - v \right\|: x, v \in S, x \neq v \right\}}
+\]
+
+If $f$ is differentiable in $S$ and if $a_0b_0k \leqslant \frac{1}{2}$, then $f$ has a zero in $S$.
+
+\[
+\fitformula{x _ {0}}
+\]
+
+\noindent\textbf{Proof.} At the $n$ th step we will have $x_{n}, a_{n}, b_{n}$ such that
+
+(1) $x_{n}\in S$
+
+(2) $f^{\prime}(x_{n})^{-1}$ exists
+
+(3) $\left\|\left|f'(x_n)^{-1}f(x_n)\right|\right|\leqslant a_n$
+
+(4) $\left\|f'(x_n)^{-1}\right\| \leqslant b_n$
+
+(5) $a_{n}b_{n}k\leqslant \frac{1}{2}$
+
+(6) $a_{n} \leqslant a_{0} / 2^{n}$
+
+Observe that $1 - a_{n}b_{n}k \geqslant \frac{1}{2}$, and that properties (1)-(6) are true for $n = 0$. Now define
+
+\[
+\fitformula{x _ {n + 1} = x _ {n} - f ^ {\prime} (x _ {n}) ^ {- 1} f (x _ {n})}
+\]
+
+\[
+\fitformula{b _ {n + 1} = b _ {n} (1 - a _ {n} b _ {n} k) ^ {- 1}}
+\]
+
+\[
+\fitformula{a _ {n + 1} = \frac {1}{2} k b _ {n + 1} a _ {n} ^ {2}}
+\]
+
+% Source PDF p. 137
+
+We will prove properties (1)-(6) for $n + 1$.
+
+(I) $x_{n + 1}$ is well-defined because of (2).
+
+(II) $\left\| x_{n} - x_{n + 1}\right\| = \left\| f'(x_n)^{-1}f(x_n)\right\| \leqslant a_n.$
+
+(III)
+
+\[
+\fitformula{\begin{array}{r l} \left\| x _ {n + 1} - x _ {0} \right\| & \leqslant \left\| x _ {n + 1} - x _ {n} \right\| + \left\| x _ {n} - x _ {n - 1} \right\| + \dots + \left\| x _ {1} - x _ {0} \right\| \\ & \leqslant a _ {n} + a _ {n - 1} + \dots + a _ {0} \\ & \leqslant a _ {0} \left(\frac {1}{2 ^ {n}} + \frac {1}{2 ^ {n - 1}} + \dots + \frac {1}{2} + 1\right) \leqslant 2 a _ {0} \end{array}}
+\]
+
+Thus $x_{n + 1}\in S$
+
+(IV)
+
+\[
+\fitformula{\begin{array}{r l} a _ {n + 1} b _ {n + 1} k & = \left(\frac {1}{2} k b _ {n + 1} a _ {n} ^ {2}\right) b _ {n + 1} k \\ & = \frac {1}{2} (a _ {n} b _ {n + 1} k) ^ {2} \\ & = \frac {1}{2} (a _ {n} b _ {n} k) ^ {2} (1 - a _ {n} b _ {n} k) ^ {- 2} \\ & \leqslant 2 (a _ {n} b _ {n} k) ^ {2} \leqslant \frac {1}{2} \end{array}}
+\]
+
+Observe that $a_{n}b_{n + 1}k\leqslant 1$
+
+(V) Let $H = f'(x_n)^{-1}f'(x_{n+1})$. Then $H$ is invertible because
+
+\[
+\fitformula{\begin{array}{r l} \left| \left| I - H \right| \right| = & \left| \left| f ^ {\prime} (x _ {n}) ^ {- 1} \{f ^ {\prime} (x _ {n}) - f ^ {\prime} (x _ {n + 1}) \} \right| \right| \\ & \leqslant \left| \left| f ^ {\prime} (x _ {n}) ^ {- 1} \right| \right| \left| \left| f ^ {\prime} (x _ {n}) - f ^ {\prime} (x _ {n + 1}) \right| \right| \\ & \leqslant b _ {n} \frac {1}{2} k \big | x _ {n} - x _ {n + 1} \big | \leqslant b _ {n} \frac {1}{2} k a _ {n} \leqslant \frac {1}{4} \end{array}}
+\]
+
+We know also that $\left\|H^{-1}\right\|\leqslant(1-\frac{1}{2}a_{n}b_{n}k)^{-1}$. It follows that $f'(x_{n+1})$ is invertible since it is a product of invertible operators, $f'(x_{n+1})=f'(x_{n})H$.
+
+(VI) From (V) we have
+
+\[
+\fitformula{\begin{array}{r l} \left| \left| f ^ {\prime} (x _ {n + 1}) ^ {- 1} \right| \right| & = \left| \left| H ^ {- 1} f ^ {\prime} (x _ {n}) ^ {- 1} \right| \right| \leqslant \left| \left| H ^ {- 1} \right| \right| \left| \left| f ^ {\prime} (x _ {n}) ^ {- 1} \right| \right| \\ & \leqslant (1 - \frac {1}{2} a _ {n} b _ {n} k) ^ {- 1} b _ {n} \leqslant b _ {n} (1 - a _ {n} b _ {n} k) ^ {- 1} = b _ {n + 1} \end{array}}
+\]
+
+(VII) Define $g(x) = x - f'(x_n)^{-1}f(x)$. Then $g(x_{n}) = x_{n + 1}$. If $x\in S$, then
+
+\[
+\fitformula{\begin{array}{r l} \left\| g ^ {\prime} (x) \right\| & = \left\| I - f ^ {\prime} (x _ {n}) ^ {- 1} f ^ {\prime} (x) \right\| = \left\| f ^ {\prime} (x _ {n}) ^ {- 1} \{f ^ {\prime} (x _ {n}) - f ^ {\prime} (x) \} \right\| \\ & \leqslant \left\| f ^ {\prime} (x _ {n}) ^ {- 1} \right\| \left\| f ^ {\prime} (x _ {n}) - f ^ {\prime} (x) \right\| \leqslant b _ {n} \frac {1}{2} k \| x _ {n} - x \| \end{array}}
+\]
+
+(VIII) Using the Mean Value Theorem and parts (VII) and (II), we have
+
+\[
+\fitformula{\begin{array}{r l} \left| \left| f ^ {\prime} (x _ {n}) ^ {- 1} f (x _ {n + 1}) \right| \right| & = \left| \left| x _ {n + 1} - g (x _ {n + 1}) \right| \right| = \left| \left| g (x _ {n}) - g (x _ {n + 1}) \right| \right| \\ & \leqslant \left| \left| g ^ {\prime} (\overline {{x}}) \right| \right| \left| \left| x _ {n} - x _ {n + 1} \right| \right| \leqslant \left| \left| g ^ {\prime} (\overline {{x}}) \right| \right| a _ {n} \end{array}}
+\]
+
+% Source PDF p. 138
+
+Here $\overline{x}$ is some point on the line segment joining $x_{n}$ to $x_{n + 1}$. From part (VII), it follows that
+
+\[
+\fitformula{\begin{array}{r l} & {\left| \left| f ^ {\prime} (x _ {n}) ^ {- 1} f (x _ {n + 1}) \right| \right| \leqslant b _ {n} \frac {1}{2} k \| x _ {n} - \overline {{x}} \| a _ {n}} \\ & {\qquad \leqslant b _ {n} \frac {1}{2} k \| x _ {n} - x _ {n + 1} \| a _ {n} \leqslant b _ {n} \frac {1}{2} k a _ {n} ^ {2}} \end{array}}
+\]
+
+(IX)
+
+\[
+\fitformula{\begin{array}{r l} \left| \left| f ^ {\prime} (x _ {n + 1}) ^ {- 1} f (x _ {n + 1}) \right| \right| & = \left| \left| H ^ {- 1} f ^ {\prime} (x _ {n}) ^ {- 1} f (x _ {n + 1}) \right| \right| \\ & \leqslant \left| \left| H ^ {- 1} \right| \right| \left| \left| f ^ {\prime} (x _ {n}) ^ {- 1} f (x _ {n + 1}) \right| \right| \\ & \leqslant (1 - \frac {1}{2} a _ {n} b _ {n} k) ^ {- 1} b _ {n} \frac {1}{2} k a _ {n} ^ {2} \\ & \leqslant (1 - a _ {n} b _ {n} k) ^ {- 1} b _ {n} \frac {1}{2} k a _ {n} ^ {2} = \frac {1}{2} b _ {n + 1} a _ {n} ^ {2} k = a _ {n + 1} \end{array}}
+\]
+
+(X) Using the observation made in (IV), we have
+
+\[
+\fitformula{a _ {n + 1} = \frac {1}{2} k b _ {n + 1} a _ {n} ^ {2} = (a _ {n} b _ {n + 1} k) (\frac {1}{2} a _ {n}) \leqslant \frac {1}{2} a _ {n} \leqslant \frac {1}{2} a _ {0} / 2 ^ {n} = a _ {0} / 2 ^ {n + 1}}
+\]
+
+This completes the induction phase of the proof.
+
+(XI) If $m > n$, then from parts II and X we have
+
+\[
+\fitformula{\begin{array}{r l} \left\| x _ {n} - x _ {m} \right\| & \leqslant \left\| x _ {n} - x _ {n + 1} \right\| + \left\| x _ {n + 1} - x _ {n + 2} \right\| + \dots + \left\| x _ {m - 1} - x _ {m} \right\| \\ & \leqslant a _ {n} + a _ {n + 1} + \dots \leqslant a _ {n} \left(1 + \frac {1}{2} + \frac {1}{4} + \dots\right) = 2 a _ {n} \end{array}}
+\]
+
+Notice that $a_{n} \to 0$ by (6). Hence $[x_{n}]$ is a Cauchy sequence. By the completeness of $X$ there is a point $x^{*}$ such that $x_{n} \to x^{*}$. We have $x^{*} \in S$ by (1).
+
+(XII) Define $h_n = a_nb_n k$. From part (IV), we have
+
+\[
+\fitformula{h _ {n + 1} = a _ {n + 1} b _ {n + 1} k = \frac {1}{2} (a _ {n} b _ {n} k) ^ {2} (1 - a _ {n} b _ {n} k) ^ {- 2} \leqslant 2 (a _ {n} b _ {n} k) ^ {2} = 2 h _ {n} ^ {2}}
+\]
+
+Therefore,
+
+\[
+\fitformula{h _ {n} \leqslant 2 h _ {n - 1} ^ {2} \leqslant 2 (2 h _ {n - 2} ^ {2}) ^ {2} = 8 h _ {n - 2} ^ {4} \leqslant \dots \leqslant \frac {1}{2} (2 h _ {0}) ^ {2 ^ {n}}}
+\]
+
+(XIII)
+
+\[
+\fitformula{\begin{array}{r l} a _ {n} & = \frac {1}{2} k b _ {n} a _ {n - 1} ^ {2} = \frac {1}{2} k b _ {n - 1} (1 - a _ {n - 1} b _ {n - 1} k) ^ {- 1} a _ {n - 1} ^ {2} \\ & \leqslant (k b _ {n - 1} a _ {n - 1}) a _ {n - 1} = h _ {n - 1} a _ {n - 1} \end{array}}
+\]
+
+% Source PDF p. 139
+
+Repeating this inequality, we obtain
+
+\[
+\fitformula{\begin{array}{l} a _ {n} \leqslant h _ {n - 1} h _ {n - 2} \dots h _ {0} a _ {0} \\ \leqslant \left[ \frac {1}{2} (2 h _ {0}) ^ {2 ^ {n - 1}} \right] \left[ \frac {1}{2} (2 h _ {0}) ^ {2 ^ {n - 2}} \right] \dots \left[ \frac {1}{2} (2 h _ {0}) ^ {2 ^ {0}} \right] a _ {0} \\ = a _ {0} \left(\frac {1}{2}\right) ^ {n} (2 h _ {0}) ^ {2 ^ {n - 1} + 2 ^ {n - 2} + \dots + 1} \\ = a _ {0} 2 ^ {- n} (2 h _ {0}) ^ {2 ^ {n} - 1} \end{array}}
+\]
+
+(XIV) $\| x_{n} - x^{*}\| \leqslant 2a_{n}\leqslant 2a_{0}2^{-n}(2a_{0}b_{0}k)^{2^{n} - 1} = c\cdot 2^{-n}\cdot \theta^{2^{n}}$, where $c = 4a_0^2 b_0k$ If $\theta \equiv 2a_0b_0k <   1$, this is quadratic convergence. Here $x^{*} = \lim x_{n}$. The sequence $[x_n]$ has the Cauchy property, by part (XI).
+
+(XV) In order to prove that $f(x^{*}) = 0$, write $\| f(x_{n}) \| = \| f'(x_{n})(x_{n} - x_{n+1}) \| \leqslant \| f'(x_{n}) \| \| x_{n} - x_{n+1} \|$. Now $\| x_{n} - x_{n+1} \| \to 0$ and $\| f'(x_{n}) \|$ is bounded as a function of $n$ because $\| f'(x_{n}) \| \leqslant \| f'(x_{n}) - f'(x_{0}) \| + \| f'(x_{0}) \| \leqslant \frac{k}{2} \| x_{n} - x_{0} \| + \| f'(x_{0}) \|$. Since $f$ is continuous, $f(x^{*}) = f(\lim x_{n}) = \lim f(x_{n}) = 0$.
+
+For the preceding theorem and the one to follow (for which we do not give the proof), we refer the reader to [Gold] and to [KA].
+\par
+% Source PDF p. 139
+
+\noindent\textbf{Theorem 3.} Kantorovich's Theorem on the Simplified Newton Method. Assume the hypothesis of Kantorovich's Theorem except that the radius of $S$ is set equal to the quantity $[1 - \sqrt{1 - 2a_0b_0k}] / (b_0k)$. Then the simplified Newton iteration
+
+\[
+\fitformula{x _ {n + 1} = x _ {n} - f ^ {\prime} (x _ {0}) ^ {- 1} f (x _ {n})}
+\]
+
+converges at least geometrically to a zero of $f$ in $S$.
+
+The next theorem concerns a variant of Newton's method due to R.E. Moore [Moo]. In this theorem, we have two normed linear spaces $X$ and $Y$. An open set $\Omega$ in $X$ is given, and a mapping $F: \Omega \to Y$ is prescribed. It is known that $F$ has a zero $x^*$ in $\Omega$ and that $F'(x^*)$ exists. We wish to determine $x^*$. For this purpose we set up an iterative scheme of the form
+
+\[
+\fitformula{x _ {n + 1} = G (x _ {n}), \qquad G (x) = x - A (x) F (x)}\tag{7}
+\]
+
+Here, $A(x)\in \mathcal{L}(Y,X)$, and we assume that
+
+\[
+\fitformula{\sup _ {x \in \Omega} \left| \left| A (x) \right| \right| = M <   \infty}\tag{8}
+\]
+
+It is intended that $A(x)$ be an approximate inverse of $F'(x^*)$. We assume that
+
+\[
+\fitformula{\sup _ {x \in \Omega} \left\| I - A (x) F ^ {\prime} (x ^ {*}) \right\| = \lambda <   1}\tag{9}
+\]
+\par
+% Source PDF p. 140
+
+\noindent\textbf{Theorem 4.} There is a neighborhood of $x^{*}$ such that the iteration sequence defined in Equation (7) converges to $x^{*}$ for arbitrary starting points in that neighborhood.
+
+\noindent\textbf{Proof.} Select $\varepsilon > 0$ such that
+
+\[
+\fitformula{\theta \equiv \lambda + M \varepsilon <   1}\tag{10}
+\]
+
+By the definition of the Fréchet derivative $F'(x^*)$, we can write
+
+\[
+\fitformula{F (x) = F \left(x ^ {*}\right) + F ^ {\prime} \left(x ^ {*}\right) \left(x - x ^ {*}\right) + \eta (x)}\tag{11}
+\]
+
+where $\eta(x)$ is $o(\|x - x^{*}\|)$. In particular, we can select $\delta > 0$ so that
+
+\[
+\fitformula{\left\| x - x ^ {*} \right\| \leqslant \delta \Longrightarrow \left[ x \in \Omega \text {and} \left\| \eta (x) \right\| \leqslant \varepsilon \| x - x ^ {*} \| \right]}\tag{12}
+\]
+
+From (11), using the fact that $F(x^{*}) = 0$ and the definition of $G$, we have
+
+\[
+\fitformula{\begin{array}{r l} G (x) - x ^ {*} & = x - x ^ {*} - A (x) F (x) \\ & = x - x ^ {*} - A (x) \big [ F ^ {\prime} (x ^ {*}) (x - x ^ {*}) + \eta (x) \big ] \\ & = x - x ^ {*} - A (x) F ^ {\prime} (x ^ {*}) (x - x ^ {*}) - A (x) \eta (x) \\ & = \big [ I - A (x) F ^ {\prime} (x ^ {*}) \big ] (x - x ^ {*}) - A (x) \eta (x) \end{array}}
+\]
+
+If we assume further that $\| x - x^{*}\| \leqslant \delta$, then
+
+\[
+\fitformula{\begin{array}{r l} \big \| G (x) - x ^ {*} \big \| & \leqslant \lambda \big \| x - x ^ {*} \big \| + M \big \| \eta (x) \big \| \\ & \leqslant \lambda \big \| x - x ^ {*} \big \| + M \varepsilon \big \| x - x ^ {*} \big \| \\ & = (\lambda + M \varepsilon) \big \| x - x ^ {*} \big \| = \theta \big \| x - x ^ {*} \big \| \end{array}}
+\]
+
+If the starting point $x_{0}$ for the iteration is within distance $\delta$ of $x^{*}$, then
+
+\[
+\fitformula{\left\| x _ {1} - x ^ {*} \right\| = \left\| G (x _ {0}) - x ^ {*} \right\| \leqslant \theta \left\| x _ {0} - x ^ {*} \right\| \leqslant \theta \delta}
+\]
+
+Continuing, we have
+
+\[
+\fitformula{\left\| x _ {2} - x ^ {*} \right\| = \left\| G (x _ {1}) - x ^ {*} \right\| \leqslant \theta \left\| x _ {1} - x ^ {*} \right\| \leqslant \theta^ {2} \delta}
+\]
+
+In general, $\left\| x_n - x^*\right\| \leqslant \theta^n \delta$, and hence $x_n \to x^*$.
+\par
+% Source PDF p. 140
+
+\noindent\textbf{Corollary 1.} If there is an $r > 0$ such that
+
+\[
+\fitformula{\sup _ {\left| \left| x - x ^ {*} \right| \right| \leqslant r} \left\| F ^ {\prime} (x) ^ {- 1} \right\| <   \infty \quad \text { and } \quad \sup _ {\left| \left| x - x ^ {*} \right| \right| \leqslant r} \left\| I - F ^ {\prime} (x) ^ {- 1} F ^ {\prime} (x ^ {*}) \right\| <   1}
+\]
+
+then there is a neighborhood of $x^{*}$ in which Newton's method converges from arbitrary starting points.
+\par
+% Source PDF p. 140
+
+\noindent\textbf{Corollary 2.} If $X = Y$ and if $\| I - F'(x^*) \| < 1$, then the iteration $x_{n+1} = x_n - F(x_n)$ will converge to $x^*$ if started sufficiently near to $x^*$.
+\par
+% Source PDF p. 140
+
+\noindent\textbf{Corollary 3.} If $\left\| I - F'(x_0)^{-1}F'(x^*)\right\| < 1$, then the simplified Newton iteration $x_{n+1} = x_n - F'(x_0)^{-1}F(x)$ converges to $x^*$ if started sufficiently near to $x^*$.
+
+Applications to nonlinear integral equations. In the following paragraphs we shall discuss the application of Newton's method and the Neumann
+
+% Source PDF p. 141
+
+Theorem to nonlinear integral equations. A rather general model problem is considered:
+
+\[
+\fitformula{x (s) - \lambda \int_ {0} ^ {1} g (s, t, x (t)) d t = v (s)}\tag{13}
+\]
+
+Here $\lambda, v$, and $g$ are given. We assume that $v \in C[0,1]$ and that $g$ is continuous on the 3-dimensional set
+
+\[
+\fitformula{D = \left\{(s, t, u): 0 \leqslant s \leqslant 1, 0 \leqslant t \leqslant 1, - \infty <   u <   \infty \right\}}
+\]
+
+Also, we assume that $\left|g(s,t,u_1) - g(s,t,u_2)\right| \leqslant k\left|u_1 - u_2\right|$ in the domain $D$.
+\par
+% Source PDF p. 141
+
+\noindent\textbf{Theorem 5.} If $|\lambda|k<1$, then the integral equation (13) above has a unique solution.
+
+\noindent\textbf{Proof.} Apply the Contraction Mapping Theorem (Chapter 4, Section 2, page 177) to the mapping $F$ defined on $C[0,1]$ by $(Fx)(s) = v(s) + \lambda \int_0^1 g(s,t,x(t))dt$. We see easily that
+
+\[
+\fitformula{\begin{array}{l} \left| \left| F x _ {1} - F x _ {2} \right| \right| = \sup _ {s} \left| (F x _ {1}) (s) - (F x _ {2}) (s) \right| \\ \leqslant \left| \lambda \right| \sup _ {s} \int_ {0} ^ {1} \left| g (s, t, x _ {1} (t)) - g (s, t, x _ {2} (t)) \right| \\ \leqslant \left| \lambda \right| \int_ {0} ^ {1} k \left| x _ {1} (t) - x _ {2} (t) \right| d t \\ \leqslant \left| \lambda \right| k \| x _ {1} - x _ {2} \| \end{array}}
+\]
+
+If $|\lambda|k < 1$, then the sequence $x_{n+1} = F(x_n)$ will converge, in the space $C[0,1]$, to a solution of the integral equation. In this process, $x_0$ can be an arbitrary starting point in $C[0,1]$. Newton's method can also be used, provided that we start at a point sufficiently close to the solution. For Newton's method, we define the mapping $f$ by
+
+\[
+\fitformula{\big (f (x) \big) (s) = x (s) - \lambda \int g \big (s, t, x (t) \big) d t - v (s)}
+\]
+
+We require $f'$, which is given by
+
+\[
+\fitformula{[ f ^ {\prime} (x) h ] (s) = h (s) - \lambda \int_ {0} ^ {1} g _ {3} (s, t, x (t)) h (t) d t}
+\]
+
+where $g_{3}$ is the partial derivative of $g$ with respect to its third argument, i.e., $g_{3}(s,t,u) = (\partial /\partial u)g(s,t,u)$.
+
+% Source PDF p. 142
+
+\noindent\textbf{Lemma.} If $g_3$ exists on the domain
+
+\[
+\fitformula{Q = \left\{(s, t, u): 0 \leqslant s \leqslant 1, 0 \leqslant t \leqslant 1, | u | \leqslant \| x \| \right\}}
+\]
+
+and if
+
+\[
+\fitformula{\lim _ {r \rightarrow 0} \frac {1}{r} [ g (s, t, u + r) - g (s, t, u) - r g _ {3} (s, t, u) ] = 0}
+\]
+
+uniformly in $Q$, then $f'(x)$ is as given above.
+
+The next step in using Newton's method is to compute $f'(x)^{-1}$. Observe that $f'(x) = I - \lambda A$, where $A$ is the integral operator whose kernel is $g_3(s, t, x(t))$. Explicitly,
+
+\[
+\fitformula{(A h) (s) = \int_ {0} ^ {1} g _ {3} (s, t, x (t)) h (t) d t}
+\]
+
+This is a linear operator, since $x$ is fixed. If $|\lambda| \| A \| < 1$, then $I - \lambda A$ is invertible, and by the Neumann Theorem in Chapter 1, Section 5, page 28, we have
+
+\[
+\fitformula{f ^ {\prime} (x) ^ {- 1} = \sum_ {0} ^ {\infty} (\lambda A) ^ {k} = I + \lambda A + \lambda^ {2} A ^ {2} + \lambda^ {3} A ^ {3} + \dots = I + \lambda B}
+\]
+
+where $B = A + \lambda A^{2} + \cdots$
+
+If $A$ is any integral operator of the form
+
+\[
+\fitformula{(A h) (s) = \int_ {0} ^ {1} k (s, t) h (t) d t}
+\]
+
+then we can define a companion operator $B$ depending on a real parameter $\lambda$ by the equation
+
+\[
+\fitformula{B = \lambda^ {- 1} \left[ (I - \lambda A) ^ {- 1} - I \right]}\tag{14}
+\]
+\par
+% Source PDF p. 142
+
+\noindent\textbf{Theorem 6.} The operator $B$, as just defined, is also an integral operator, having the form
+
+\[
+\fitformula{(B h) (s) = \int_ {0} ^ {1} r (s, t) h (t) d t}\tag{15}
+\]
+
+The kernel satisfies these two integral equations
+
+\[
+\fitformula{\left\{ \begin{array}{l} r (s, t) = k (s, t) + \lambda \int_ {0} ^ {1} k (s, u) r (u, t) d u \\ r (s, t) = k (s, t) + \lambda \int_ {0} ^ {1} k (u, t) r (s, u) d u \end{array} \right.}\tag{16}
+\]
+
+\noindent\textbf{Proof.} From the definition of $B$ we have $\lambda B = (I - \lambda A)^{-1} - I$ or $I + \lambda B = (I - \lambda A)^{-1}$. Consequently, we have
+
+\[
+\fitformula{(I + \lambda B) (I - \lambda A) = (I - \lambda A) (I + \lambda B) = I}
+\]
+
+\[
+\fitformula{I + \lambda B - \lambda A - \lambda^ {2} B A = I - \lambda A + \lambda B - \lambda A B = I}
+\]
+
+% Source PDF p. 143
+
+\[
+\fitformula{\lambda B - \lambda A - \lambda^ {2} B A = \lambda B - \lambda A - \lambda^ {2} A B = 0}
+\]
+
+and
+
+\[
+\fitformula{B = (I + \lambda B) A = A (I + \lambda B)}\tag{17}
+\]
+
+Conversely, from Equation (17) we can prove Equation (14). Thus Equation (17) serves to characterize B. Now assume that r satisfies Equations (16) and that B is defined by Equation (15). We will show that B must satisfy Equation (17), and hence Equation (14). We have
+
+\[
+\fitformula{\begin{array}{l} \left[ (A + \lambda B A) h \right] (s) = \int_ {0} ^ {1} k (s, t) h (t) d t + \lambda \int r (s, u) (A h) (u) d u \\ \qquad = \int_ {0} ^ {1} k (s, t) h (t) d t + \lambda \int_ {0} ^ {1} r (s, u) \int_ {0} ^ {1} k (u, t) h (t) d t d u \\ \qquad = \int_ {0} ^ {1} \Bigl \{k (s, t) + \lambda \int_ {0} ^ {1} r (s, u) k (u, t) d u \Bigr \} h (t) d t \\ \qquad = \int_ {0} ^ {1} r (s, t) h (t) d t = (B h) (s) \end{array}}
+\]
+
+This proves that $B = A + \lambda BA$. Similarly, $B = A + \lambda AB$.
+\par
+% Source PDF p. 143
+
+\noindent\textbf{Example 2.} ([Gold], page 160.) Solve the integral equation
+
+\[
+\fitformula{x (s) - \int_ {0} ^ {1} s t \mathrm{Arctan} x (t) d t = 1 + s ^ {2} - 0. 4 8 5 s}
+\]
+
+This conforms to the general theory outlined above. We have as kernel $g(s,t,u)=st\operatorname{Arctan}u$, and $g_{3}(s,t,u)=st/(1+u^{2})$. We take as starting point for the Newton iteration the constant function $x_{0}(t)=3/2$. Then
+
+\[
+\fitformula{g (s, t, x _ {0} (t)) = s t / \left(1 + \frac {9}{4}\right) = \frac {4}{1 3} s t = \alpha s t}
+\]
+
+Then $f'(x_0) = I - A$, where $(Ax)(s) = \int_0^1 \alpha st x(t) dt$. Also we can express $f'(x_0)^{-1} = (I - A)^{-1} = I + B$, as in the preceding proof. We know that $B$ is an integral operator whose kernel, $r$, satisfies the equations
+
+\[
+\fitformula{\left\{ \begin{array}{l} r (s, t) = \alpha s t + \int_ {0} ^ {1} \alpha s u r (u, t) d u \\ r (s, t) = \alpha s t + \int_ {0} ^ {1} \alpha t u r (s, u) d u \end{array} \right.}
+\]
+
+From these equations it is evident that $r(s,t)/st$ is on the one hand a function of t only, and on the other hand a function of s only. Thus $r(s,t)/st$ is constant, say $\beta$, and $r(s,t)=\beta st$. Substituting in the integral equation for r and solving gives us $\beta=12/35$. One step in the Newton algorithm will be $x_{1}=x_{0}-f'(x_{0})^{-1}f(x_{0})$. We compute $y=f(x_{0})$ as follows:
+
+\[
+\fitformula{\begin{array}{r l} y (s) & = x _ {0} (s) - \int_ {0} ^ {1} g (s, t, x _ {0} (t)) d t - v (s) \\ & = \frac {3}{2} - \int_ {0} ^ {1} s t \operatorname{Arctan} \frac {3}{2} d t - 1 - s ^ {2} +. 4 8 5 s \\ & = \frac {1}{2} -. 0 0 6 3 9 6 8 6 1 6 s - s ^ {2} \end{array}}
+\]
+
+% Source PDF p. 144
+
+Then $x_{1} = x_{0} - f'(x_{0})^{-1}y = x_{0} - (I + B)y = x_{0} - y - By$. Hence
+
+\[
+\fitformula{\begin{array}{r l} x _ {1} (s) & = \frac {3}{2} \left[ \frac {1}{2} - \gamma s - s ^ {2} \right] - \int_ {0} ^ {1} \beta s t \left[ \frac {1}{2} - \gamma t - t ^ {2} \right] d t \\ & = 1 + s ^ {2} + (. 0 0 7 1 2 7 9 3 1 5) s \end{array} \quad (\gamma \approx . 0 0 6 3 9 6 8 6 1 6)}
+\]
+\par
+

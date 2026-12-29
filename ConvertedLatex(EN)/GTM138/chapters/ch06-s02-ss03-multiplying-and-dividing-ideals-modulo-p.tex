@@ -1,0 +1,50 @@
+\subsection*{6.2.3 Multiplying and Dividing Ideals Modulo p}
+
+Although the most delicate step in the decomposition of $pZ_{K}$ is the final splitting of the ideals $H_{j}$, experiment (and complexity analysis) shows that this is paradoxically the fastest part. The conceptually easier steps of multiplying and dividing ideals take, in fact, most of the time and so must be speeded up as much as possible.
+
+Looking at what is needed, it is clear that we use only the reductions modulo $p\mathcal{O}$ of the ideals involved. Hence, although for ease of presentation we have implicitly assumed that the ideals are represented by their HNF, we will in fact consider only ideals $I / p\mathcal{O}$ of $\mathcal{O} / p\mathcal{O}$ which will be represented by an $\mathbb{F}_p$-basis. All the difficulties of HNF (Euclidean algorithm, coefficient explosion) disappear and are replaced by simple linear algebra algorithms. Moreover, we are working with coefficients in a field which is usually of small cardinality. (Recall that $p$ divides the index, otherwise the much simpler algorithm of Section 4.8.2 can be used.)
+
+If I is given by its HNF with respect to $\theta$ (this will not happen in our case since we start working directly modulo p), then, since $I \supset pO \supset pZ[\theta]$, the diagonal elements of the HNF will be equal to 1 or p. Therefore, to find a basis of $\overline{I}$, we simply take the basis elements corresponding to the columns whose diagonal element is equal to 1.
+
+The algorithm for multiplication is straightforward.
+
+\par\medskip\noindent\textbf{Algorithm 6.2.5} (Ideal Multiplication Modulo $p\mathcal{O}$). Given two ideals $I / p\mathcal{O}$ and $J / p\mathcal{O}$ by $\mathbb{F}_p$-bases $(\alpha_i)_{1 \leq i \leq r}$ and $(\beta_j)_{1 \leq j \leq m}$ respectively, where the $\alpha_i$ and $\beta_j$ are expressed as $\mathbb{F}_p$-linear combinations of a fixed integral basis $\omega_1, \ldots, \omega_n$ of $\mathcal{O}$, this algorithm computes an $\mathbb{F}_p$-basis of the ideal $IJ / p\mathcal{O}$.
+
+\par\noindent\textbf{1. [Compute matrix]} Using the multiplication table of the $\omega_{i}$, let M be the $n \times rm$ matrix M with coefficients in $F_{p}$ whose columns express the products $\alpha_{i}\beta_{j}$ on the integral basis.
+
+\par\noindent\textbf{2. [Compute image]} Using Algorithm 2.3.2 compute a matrix $M_{1}$ whose columns form an $F_{p}$-basis of the image of M. Output the columns of $M_{1}$ and terminate the algorithm.
+
+Ideal division modulo pO is slightly more difficult. We first need a lemma.
+\par
+% Source PDF p. 331
+
+\par\medskip\noindent\textbf{Lemma 6.2.6.} Denote by $^{-}$ reduction mod p. Let I and J two integral ideals of O containing pO and assume that $I \subset J$. Then, as a Z/pZ-vector space, $IJ^{-1}$ is equal to the kernel of the map $\phi$ from O/pO to $\operatorname{End}(J/I)$ given by
+
+\[
+\fitformula{\phi (\overline {{{\beta}}}) = (\overline {{{\alpha}}} \longmapsto \overline {{{\alpha \beta}}}).}
+\]
+
+Indeed, $\phi(\overline{\beta})$ is equal to 0 if and only if $\alpha\beta\in I$ for every $\alpha\in J$, i.e. if $\beta J\subset I$, or in other words if $\beta\in IJ^{-1}$, proving the lemma.
+
+% Source PDF p. 332
+
+This leads to the following algorithm.
+
+\par\medskip\noindent\textbf{Algorithm 6.2.7} (Ideal Division Modulo $p\mathcal{O}$). Given two ideals $I / p\mathcal{O}$ and $J / p\mathcal{O}$ by $\mathbb{F}_p$ bases $(\alpha_i)_{1 \leq i \leq r}$ and $(\beta_j)_{1 \leq j \leq m}$ respectively, where the $\alpha_i$ and $\beta_j$ are expressed as $\mathbb{F}_p$-linear combinations of a fixed integral basis $\omega_1, \ldots, \omega_n$ of $\mathcal{O}$, this algorithm computes an $\mathbb{F}_p$-basis of the ideal $IJ^{-1} / p\mathcal{O}$ assuming that $I \subset J$.
+
+1. [Find basis of $J / I$ ] Apply Algorithm 2.3.7 to the subspaces $I / p\mathcal{O}$ and $J / p\mathcal{O}$ of $\mathbb{F}_p^n$, thus obtaining a basis $(\gamma_j)_{1\leq j\leq m - r}$ of a supplement of $I / p\mathcal{O}$ in $J / p\mathcal{O}$.
+
+\par\noindent\textbf{2. [Setup ideal division]} By using the multiplication table of the $\omega_{i}$ and Algorithm 2.3.5, compute elements $a_{i,j,k}$ and $b_{i,j,k}$ in $F_{p}$ such that
+
+\[
+\fitformula{\overline {{{{\omega_ {k}}}}} \gamma_ {i} = \sum_ {j} a _ {i, j, k} \gamma_ {j} + \sum_ {j} b _ {i, j, k} \alpha_ {j},}
+\]
+
+and let $M$ be the $(m - r)^2 \times n$ matrix formed by the $a_{i,j,k}$ for $1 \leq i, j \leq m - r$ and $1 \leq k \leq n$ (we can forget the $b_{i,j,k}$).
+
+3. [Compute $IJ^{-1}/pO$ ] Using Algorithm 2.3.1, compute a matrix $M_{1}$ whose columns form an $F_{p}$-basis of the kernel of M, output $M_{1}$ and terminate the Algorithm.
+
+Indeed, M is clearly equal to the matrix of $\phi$ in the standard basis of $\operatorname{End}(J/I)$. $\square$
+\par
+% Source PDF p. 332
+

@@ -1,0 +1,49 @@
+\subsection*{12.5.2 Implementing the Conjugate Gradient}
+
+The main feature of the conjugate gradient is the simplicity of the computation of the vectors $x_{k}$. We proceed by induction. To begin with, we have $p_0 = r_0 = Ax_0 - b$, where $x_0$ is at our disposal.
+
+Let us assume that $x_{k}$ and $p_{k - 1}$ are known. Then $r_k = Ax_k - b$. If $r_k = 0$, we already have the solution. Otherwise, the formulae (12.4) and (12.5) show that in fact, $x_{k + 1}$ minimizes $J$ over the plane $x_{k} + \mathbb{R}r_{k}\oplus \mathbb{R}p_{k - 1}$. We therefore have $x_{k + 1} = x_{k} + \alpha_{k}r_{k} + \beta_{k}p_{k - 1}$, where the entries $\alpha_{k},\beta_{k}$ are obtained by solving the linear system
+
+% Source PDF p. 247
+
+of two equations
+
+\[
+\alpha_ {k} \left\langle A r _ {k}, r _ {k} \right\rangle + \beta_ {k} \left\langle A r _ {k}, p _ {k - 1} \right\rangle + \| r _ {k} \| ^ {2} = 0, \quad \alpha_ {k} \left\langle A r _ {k}, p _ {k - 1} \right\rangle + \beta_ {k} \left\langle A p _ {k - 1}, p _ {k - 1} \right\rangle = 0
+\]
+
+(we have used $\langle r_{k}, p_{k-1} \rangle = 0$ ). Then we have $\delta_{k} = \beta_{k} / \alpha_{k}$. Observe that $\alpha_{k}$ is nonzero, because otherwise $\beta_{k}$ would vanish and $r_{k}$ would too.
+
+Summing up, the algorithm reads as follows
+
+\textendash{} Choose $x_0$. Define $p_0 = r_0 = r(x_0) := Ax_0 - b$.
+
+\textbullet{} FOR $k = 0, \ldots, n$, DO
+
+\textendash{} Compute $r_k := r(x_k) = Ax_k - b$. IF $r_k = 0$, THEN $\bar{x} := x_k$ and STOP.
+
+\textendash{} ELSE, minimize $J(x_{k} + \alpha r_{k} + \beta p_{k - 1})$, by computing $\alpha_{k},\beta_{k}$ as above.
+
+\textendash{} Define
+
+\[
+p _ {k} = r _ {k} + \left(\beta_ {k} / \alpha_ {k}\right) p _ {k - 1}, \quad x _ {k + 1} = x _ {k} + \alpha_ {k} p _ {k}.
+\]
+
+A priori, this computation furnishes the exact solution $\bar{x}$ in $\ell$ iterations. However, $\ell$ equals n in general, and the cost of each iteration is $O(n^{2})$. The conjugate gradient, viewed as a direct method, is thus rather slow, or at least not faster than other methods. One often uses this method for sparse matrices, whose maximal number of nonzero elements m per rows is small compared to n. The complexity of an iteration is then $O(mn)$. However, that is still rather costly as a direct method ( $O(mn^{2})$ operations in all), because the complexity of iterative methods is also reduced for sparse matrices.
+
+The advantage of the conjugate gradient is its stability, stated in Theorem 12.3. It explains why one prefers to consider the conjugate gradient as an iterative method, in which one makes only a few iterations $N \ll n$. Strictly speaking, Theorem 12.3 does not define a convergence rate $\tau$, because one does not have, in general, an inequality of the form
+
+\[
+\left\| x _ {k + 1} - \bar {x} \right\| \leq \mathrm{e} ^ {- \tau} \left\| x _ {k} - \bar {x} \right\|.
+\]
+
+In particular, one is not certain that $\|x_{1}-\bar{x}\|$ be smaller than $\|x_{0}-\bar{x}\|$. However, the inequality (12.6) is analogous to what we have for a classical iterative method, up to the factor 4. We therefore say that the conjugate gradient admits a convergence rate $\tau_{CG}$ that satisfies
+
+\[
+\tau_ {\mathrm{CG}} \leq \theta = - \log \frac {\sqrt {\operatorname{cond} (A)} - 1}{\sqrt {\operatorname{cond} (A)} + 1}.\tag{12.7}
+\]
+
+This rate is equivalent to $2\mathrm{cond}(A)^{-1/2}$ when $\mathrm{cond}(A)$ is large. This method can be considered as an iterative method when $n\tau_{CG} >> 1$ because then it is possible to choose $N \ll n$. Obviously, a sufficient condition is $\mathrm{cond}(A) \ll n^{2}$.
+% Source PDF p. 247
+

@@ -1,0 +1,448 @@
+\subsection*{1.1 Dickson's Lemma and Gröbner Bases}\addcontentsline{toc}{subsection}{1.1 Dickson's Lemma and Gröbner Bases}
+% Source PDF p. 18
+
+A monomial $u$ in the variables $x_{1}, x_{2}, \ldots, x_{n}$ is a product of the form
+
+\[
+\fitmath{u = \prod_{i = 1}^{n} x_{i}^{a_{i}} = x_{1}^{a_{1}} x_{2}^{a_{2}} \dots x_{n}^{a_{n}},}
+\]
+
+where each $a_{i}$ is a nonnegative integer. We often use the notation $u = x^{a}$, where $\mathbf{a} = (a_{1}, a_{2}, \ldots, a_{n}) \in \mathbb{Z}_{\geq 0}^{n}$. The degree of $u$ is $\sum_{i=1}^{n} a_{i}$. For example, the degree of $x_{2}^{5}x_{4}^{3}x_{6}$ is 9. In particular $1 (= x_{1}^{0}x_{2}^{0}\cdots x_{n}^{0})$ is a monomial of degree 0. A term is a monomial together with a nonzero coefficient. For example, $-7x_{2}^{5}x_{4}^{3}x_{6}$ is a term of degree 9 with -7 its coefficient. A constant term is the monomial 1 together with a nonzero coefficient.
+
+% Source PDF p. 19
+
+A polynomial is a finite sum of terms. For example,
+
+\[
+\fitmath{f = - 5 x_{1}^{2} x_{2} x_{3}^{2} + \frac {2}{3} x_{2} x_{4}^{3} x_{5}^{2} - x_{3}^{3} - 7}
+\]
+
+is a polynomial with 4 terms. The monomials appearing in $f$ are
+
+\[
+\fitmath{x_{1}^{2} x_{2} x_{3}^{2}, x_{2} x_{4}^{3} x_{5}^{2}, x_{3}^{3}, 1}
+\]
+
+and the coefficients of $f$ are
+
+\[
+\fitmath{- 5, \frac {2}{3}, - 1, - 7.}
+\]
+
+The degree of a polynomial is defined to be the maximal degree of monomials which appears in the polynomial. For example, the degree of the above polynomial $f$ is 6. With an exception 0 is regarded as a polynomial, but the degree of 0 is undefined. If the degree of all monomials appearing in a polynomial is equal to $q$, then the polynomial is called a homogeneous polynomial of degree $q$. For example,
+
+\[
+\fitmath{- 7 x_{1}^{2} x_{3} + \frac {3}{5} x_{2} x_{4} x_{5} - x_{4}^{3} + x_{1} x_{3} x_{5}}
+\]
+
+is a homogeneous polynomial of degree 3.
+
+Let $K$ be a field and $S = K[x_{1}, x_{2}, \ldots, x_{n}]$ the set of all polynomials in the variables $x_{1}, x_{2}, \ldots, x_{n}$ with coefficients in $K$. If $f$ and $g$ are polynomials belonging to $K[x_{1}, x_{2}, \ldots, x_{n}]$, then the sum $f + g$ and the product fg can be defined in the obvious way. It then turns out that $S$ is a commutative algebra, which is called the polynomial ring in $n$ variables over $K$.
+
+Let $\mathcal{M}_n$ denote the set of monomials in the variables $x_{1}, x_{2}, \ldots, x_{n}$. When we deal with monomials, we often use $u, v$, and $w$ instead of $\prod_{i=1}^{n} x_i^{a_i}$ unless confusion arises.
+
+We say that a monomial $u = \prod_{i=1}^{n} x_i^{a_i}$ divides $v = \prod_{i=1}^{n} x_i^{b_i}$ if one has $a_i \leq b_i$ for all $1 \leq i \leq n$. We write $u \mid v$ if $u$ divides $v$.
+
+Let $M$ be a nonempty subset of $\mathcal{M}_n$. A monomial $u \in M$ is called a minimal element of $M$ if the following condition is satisfied: If $v \in M$ and $v \mid u$, then $v = u$.
+\par
+% Source PDF p. 19
+
+\par\medskip\noindent\textbf{Example 1.1}
+
+(a) Let $n = 1$. Then a minimal element of a nonempty subset $M$ of $\mathcal{M}_1$ is unique. In fact, if $q$ is the minimal degree of monomials belonging to $M$, then the monomial $x_1^q$ is the unique minimal element of $M$.
+
+(b) Let $n = 2$ and $M$ a nonempty subset of $\mathcal{M}_2$. Then the number of minimal elements of $M$ is at most finite. To see why this is true, suppose that $u_1 = x_1^{a_1}x_2^{b_1}, u_2 = x_1^{a_2}x_2^{b_2}, \ldots$ are the minimal elements of $M$ with $a_1 \leq a_2 \leq \ldots$. If $a_i = a_{i+1}$, then either $u_i$ or $u_{i+1}$ cannot be minimal. Hence $a_1 < a_2 < \ldots$. Since $u_i$ cannot divide $u_{i+1}$, one has $b_i > b_{i+1}$. Thus $b_1 > b_2 > \ldots$. Hence the number of minimal elements of $M$ is finite, as desired.
+\par
+% Source PDF p. 20
+
+\par\medskip\noindent\textbf{Example 1.1} (b) will turn out to be true for every $n \geq 1$. This fact is stated in Dickson's Lemma, which is a classical result in combinatorics and which can be proved easily by using induction. On the other hand, however, Dickson's Lemma plays an essential role in the foundation of the theory of Gröbner bases. It guarantees that several important algorithms terminate after a finite number of steps.
+\par
+% Source PDF p. 20
+
+\par\medskip\noindent\textbf{Theorem 1.2} (Dickson's Lemma) The set of minimal elements of a nonempty subset $M$ of $\mathcal{M}_n$ is finite.
+
+\par\noindent\emph{Proof} We work with induction on the number of variables. First of all, it follows from Example 1.1 that Dickson's Lemma is true for $n = 1$ and $n = 2$. Let $n > 2$ and suppose that Dickson's Lemma is true for $n - 1$. Let $y = x_{n}$. Let $N$ denote the set of monomials $u$ in the variables $x_{1}, x_{2}, \ldots, x_{n-1}$ satisfying the condition that there exists $b \geq 0$ with $uy^{b} \in M$. Clearly $N \neq \emptyset$. The induction hypothesis says that the number of minimal elements of $N$ is finite. Let $u_{1}, u_{2}, \ldots, u_{s}$ denote the minimal elements of $N$. Then by the definition of $N$, it follows that, for each $u_{i}$, there is $b_{i} \geq 0$ with $u_{i}y^{b_{i}} \in M$. Let $b$ be the largest integer among $b_{1}, b_{2}, \ldots, b_{s}$. Moreover, given $0 \leq c < b$, we define a subset $N_{c}$ of $N$ by setting
+
+\[
+\fitmath{N_{c} = \{u \in N: u y^{c} \in M \}.}
+\]
+
+Again, the induction hypothesis says that the number of minimal elements of $N_{c}$ is finite. Let $u_{1}^{(c)}, u_{2}^{(c)}, \ldots, u_{s_{c}}^{(c)}$ denote the minimal elements of $N_{c}$. Then we claim that a monomial belonging to $M$ can be divided by one of the monomials listed below:
+
+\[
+\fitmath{u_{1} y^{b_{1}}, \ldots , u_{s} y^{b_{s}}}
+\]
+
+\[
+\fitmath{u_{1}^{(0)}, \ldots , u_{s_{0}}^{(0)}}
+\]
+
+\[
+\fitmath{u_{1}^{(1)} y, \dots , u_{s_{1}}^{(1)} y}
+\]
+
+\[
+\fitmath{u_{1}^{(b - 1)} y^{b - 1}, \ldots , u_{s_{b - 1}}^{(b - 1)} y^{b - 1}}
+\]
+
+In fact, for a monomial $w = uy^{e} \in M$, where $u$ is a monomial in $x_{1}, x_{2}, \ldots, x_{n-1}$, one has $u \in N$. Hence if $e \geq b$, then $w$ is divided by one of $u_{1}y^{b_{1}}, \ldots, u_{s}y^{b_{s}}$. On the other hand, if $0 \leq e < b$, then, since $u \in N_{e}$, it follows that $w$ can be divided by one of $u_{1}^{(e)}y^{e}, \ldots, u_{s_{e}}^{(e)}y^{e}$. Hence each minimal element of $M$ must appear in the above list of monomials. In particular, the number of minimal elements of $M$ is finite, as required. \ensuremath{\square}
+
+A nonempty subset $I$ of $S$ is called an ideal of $S$ if the following conditions are satisfied:
+
+\par\noindent\textbullet\quad If $f \in I$, $g \in I$, then $f + g \in I$;
+
+\par\noindent\textbullet\quad If $f \in I$, $g \in S$, then $gf \in I$.
+\par
+% Source PDF p. 21
+
+\par\medskip\noindent\textbf{Example 1.3} The ideals of the polynomial ring $K[x] (= K[x_1])$ in one variable can be easily determined. Let $I \subset K[x]$ be an ideal with at least one nonzero polynomial and $d$ the smallest degree of nonzero polynomials belonging to $I$. Let $g \in I$ be a polynomial of degree $d$. Given an arbitrary polynomial $f \in I$, the division algorithm of $K[x]$, which is learned in the elementary algebra, guarantees the existence of unique polynomials $q$ and $r$ such that $f = qg + r$, where either $r = 0$ or the degree of $r$ is less than $d$. Since $f$ and $g$ belong to the ideal $I$, it follows that $r = f - qg$ also belongs to $I$. If $r \neq 0$, then $r$ is a nonzero polynomial belonging to $I$ whose degree is less than $d$. This contradicts the choice of $d$. Hence $r = 0$. Thus
+
+\[
+\fitmath{I = \{q g: q \in K [ x ] \}.}
+\]
+
+Let $\{f_{\lambda} : \lambda \in \Lambda\}$ be a nonempty subset of $S$. It then follows that the set of polynomials of the form
+
+\[
+\fitmath{\sum_{\lambda \in \Lambda} g_{\lambda} f_{\lambda},}
+\]
+
+where $g_{\lambda} \in S$ is 0 except for a finite number of $\lambda$ 's, is an ideal of $S$, which is called the ideal generated by $\{f_{\lambda} : \lambda \in \Lambda\}$ and is written as
+
+\[
+\fitmath{(\{f_{\lambda}: \lambda \in \varLambda \}).}
+\]
+
+Conversely, given an arbitrary ideal $I \subset S$, there exists a subset $\{f_{\lambda} : \lambda \in \Lambda\}$ of $S$ with $I = (\{f_{\lambda} : \lambda \in \Lambda\})$. The subset $\{f_{\lambda} : \lambda \in \Lambda\}$ is called a system of generators of the ideal $I$. In particular, if $\{f_{\lambda} : \lambda \in \Lambda\}$ is a finite set $\{f_1, f_2, \ldots, f_s\}$, then $(\{f_1, f_2, \ldots, f_s\})$ is abbreviated as
+
+\[
+\fitmath{(f_{1}, f_{2}, \dots , f_{s}).}
+\]
+
+A finitely generated ideal is an ideal with a system of generators consisting of a finite number of polynomials. In particular, an ideal with a system of generators consisting of only one polynomial is called a principal ideal. Example 1.3 says that every ideal of the polynomial ring in one variable is principal. However, the ideal $(x_{1}, x_{2}, \ldots, x_{n})$ of $S = K[x_{1}, x_{2}, \ldots, x_{n}]$ with $n \geq 2$ cannot be a principal ideal.
+
+Now, a monomial ideal is an ideal with a system of generators consisting of monomials.
+\par
+% Source PDF p. 21
+
+\par\medskip\noindent\textbf{Lemma 1.4} Every monomial ideal is finitely generated. More precisely if $I$ is a monomial ideal and if $\{u_{\lambda} : \lambda \in \Lambda\}$ is its system of generators consisting of monomials, then there exists a finite subset $\{u_{\lambda_{1}}, u_{\lambda_{2}}, \ldots, u_{\lambda_{s}}\}$ of $\{u_{\lambda} : \lambda \in \Lambda\}$ such that $I = (u_{\lambda_{1}}, u_{\lambda_{2}}, \ldots, u_{\lambda_{s}})$.
+
+\par\noindent\emph{Proof} It follows from Theorem 1.2 that the number of minimal elements of the set of monomials $\{u_{\lambda} : \lambda \in \Lambda\}$ is finite. Let $\{u_{\lambda_1}, u_{\lambda_2}, \ldots, u_{\lambda_s}\}$ be the set of its minimal elements. We claim $I = (u_{\lambda_1}, u_{\lambda_2}, \ldots, u_{\lambda_s})$. In fact, each $f \in I$ can be expressed as $f = \sum_{\lambda \in \Lambda} g_\lambda u_\lambda$, where $g_\lambda \in S$ is 0 except for a finite number of $\lambda$ 's. Then, for each $\lambda$ with $g_\lambda \neq 0$, we choose $u_{\lambda_i}$ which divides $u_\lambda$ and set $h_\lambda = g_\lambda(u_\lambda / u_{\lambda_i})$. Thus $g_\lambda u_\lambda = h_\lambda u_{\lambda_i}$. Hence $f$ can be expressed as $f = \sum_{i=1}^{s} f_i u_{\lambda_i}$ with each $f_i \in S$.
+
+% Source PDF p. 22
+
+Let $I$ be a monomial ideal. A system of generators of $I$ consisting of a finite number of monomials is called a system of monomial generators of $I$.
+\par
+% Source PDF p. 22
+
+\par\medskip\noindent\textbf{Lemma 1.5} Let $I = (u_{1}, u_{2}, \ldots, u_{s})$ be a monomial ideal, where $u_{1}, u_{2}, \ldots, u_{s}$ are monomials. Then a monomial $u$ belongs to $I$ if and only if one of $u_{i}$ 's divides $u$.
+
+\par\noindent\emph{Proof} The sufficiency is clear. We prove the necessity. A monomial $u$ belonging to $I$ can be expressed as $u = \sum_{i=1}^{s} f_i u_i$ with each $f_i \in S$. Let $f_i = \sum_{j=1}^{s_i} a_j^{(i)} v_j^{(i)}$, where $0 \neq a_j^{(i)} \in K$ and where each $v_j^{(i)}$ is a monomial. Since $u = \sum_{i=1}^{s} f_i u_i = \sum_{i=1}^{s} (\sum_{j=1}^{s_i} a_j^{(i)} v_j^{(i)}) u_i$, there exist $i$ and $j$ with $u = v_j^{(i)} u_i$. In other words, there is $u_i$ which divides $u$, as desired.
+
+A system of generators of a monomial ideal does not necessarily consist of monomials. For example, $\{x_{1}^{2} + x_{2}^{3}, x_{2}^{2}\}$ is a system of generators of the monomial ideal $(x_{1}^{2}, x_{2}^{2})$.
+\par
+% Source PDF p. 22
+
+\par\medskip\noindent\textbf{Corollary 1.6} Among all systems of monomial generators of a monomial ideal, there exists a unique system of monomial generators which is minimal with respect to inclusion.
+
+\par\noindent\emph{Proof} Lemma 1.4 guarantees the existence of a system of monomial generators of a monomial ideal I. If it is not minimal, then removing redundant monomials yields a minimal system of monomials generators.
+
+Now, suppose that $\{u_{1}, u_{2}, \ldots, u_{s}\}$ and $\{v_{1}, v_{2}, \ldots, v_{t}\}$ are minimal systems of monomial generators of I. It follows from Lemma 1.5 that, for each $1 \leq i \leq s$, there is $v_{j}$ which divides $u_{i}$. Similarly, there is $u_{k}$ which divides $v_{j}$. Consequently, $u_{k}$ divides $u_{i}$. Since $\{u_{1}, u_{2}, \ldots, u_{s}\}$ is minimal, one has i = $k$. Thus $u_{i} = v_{j}$. Hence $\{u_{1}, u_{2}, \ldots, u_{s}\} \subset \{v_{1}, v_{2}, \ldots, v_{t}\}$. Since $\{v_{1}, v_{2}, \ldots, v_{t}\}$ is minimal, it follows that $\{u_{1}, u_{2}, \ldots, u_{s}\}$ coincides with $\{v_{1}, v_{2}, \ldots, v_{t}\}$, as required. \ensuremath{\square}
+
+Let, in general, $I$ and $J$ be ideals of the polynomial ring $S = K[x_{1}, \ldots, x_{n}]$. Then the sum $I + J$, the intersection $I \cap J$, the colon ideal $I$ : $J$ of $I$ with respect to $J$, and the radical $\sqrt{I}$ of I are defined as follows:
+
+\[
+\fitmath{I + J = \{f + h: f \in I, h \in J \},}
+\]
+
+\[
+\fitmath{I \cap J = \{f \in S: f \in I, f \in J \},}
+\]
+
+\[
+\fitmath{I: J = \{f \in S: f g \in I \text {   for   all   } g \in J \},}
+\]
+
+\[
+\fitmath{\sqrt {I} = \{f \in S: f^{k} \in I \text {   for   some   } k \}.}
+\]
+
+% Source PDF p. 23
+
+Then all of them are ideals of $S$. An ideal $I$ of $S$ is called radical if we have $I = \sqrt{I}$. Let $\{f_1, f_2, \ldots\}$ be a system of generators of $I$ and $\{h_1, h_2, \ldots\}$ that of $J$. Then
+
+\[
+\fitmath{\{f_{1}, f_{2}, \dots , h_{1}, h_{2}, \dots \}}
+\]
+
+is a system of generators of $I + J$. However, to find a system of generators of $I \cap J$ is rather difficult, see Section 1.4.
+
+Recall that a partial order on a set $\Sigma$ is a binary relation $\leq$ on $\Sigma$ such that, for all $a, b, c \in \Sigma$, one has
+
+(i) $a \leq a$ (reflexivity);
+
+(ii) $a \leq b$ and $b \leq a \Rightarrow a = b$ (antisymmetry);
+
+(iii) $a \leq b$ and $b \leq c \Rightarrow a \leq c$ (transitivity).
+
+A partially ordered set is a set $\Sigma$ with a partial order $\leq$ on $\Sigma$. It is custom to write a < $b$ if $a \leq b$ and $a \neq b$. A total order on $\Sigma$ is a partial order $\leq$ on $\Sigma$ such that, for any two elements a and $b$ belonging to $\Sigma$, one has either $a \leq b$ or $b \leq a$. A totally ordered set is a set $\Sigma$ with a total order $\leq$ on $\Sigma$.
+\par
+% Source PDF p. 23
+
+\par\medskip\noindent\textbf{Example 1.7}
+
+(a) Let $T$ be a nonempty set and $\mathcal{B}_T$ the set of subsets of $T$. If $A$ and $B$ belong to $\mathcal{B}_T$, then we define $A \leq B$ if $A \subset B$. It turns out that $\leq$ is a partial order on $\mathcal{B}_T$, which is called a partial order by inclusion.
+
+(b) Let N > 0 be an integer and $D_{N}$ the set of divisors of $N$. If a and $b$ are divisors of $N$, then we define $a \leq b$ if a divides $b$. Then $\leq$ is a partial order on $D_{N}$, which is called a partial order by divisibility. If $p_{1}, p_{2}, \ldots, p_{d}$ are prime numbers with $p_{1} < p_{2} < \cdots < p_{d}$ and if $N = p_{1}p_{2}\cdots p_{d}$, then $D_{N}$ coincides with $B_{[d]}$.
+
+Let, as before $S = K[x_1, x_2, \ldots, x_n]$ be the polynomial ring in $n$ variables over $K$ and $\mathcal{M}_n$ the set of monomials in the variables $x_1, x_2, \ldots, x_n$. A monomial order on $S$ is a total order $<$ on $\mathcal{M}_n$ such that
+
+(i) $1 < u$ for all $1 \neq u \in \mathcal{M}_n$;
+
+(ii) if $u, v \in \mathcal{M}_n$ and $u < v$, then $uw < vw$ for all $w \in \mathcal{M}_n$.
+\par
+% Source PDF p. 23
+
+\par\medskip\noindent\textbf{Example 1.8}
+
+(a) Let $u = x_{1}^{a_{1}}x_{2}^{a_{2}}\cdots x_{n}^{a_{n}}$ and $v = x_{1}^{b_{1}}x_{2}^{b_{2}}\cdots x_{n}^{b_{n}}$ be monomials. We define the total order $<_{lex}$ on $M_{n}$ by setting $u <_{lex} v$ if either (i) $\sum_{i=1}^{n} a_{i} < \sum_{i=1}^{n} b_{i}$, or (ii) $\sum_{i=1}^{n} a_{i} = \sum_{i=1}^{n} b_{i}$ and the leftmost nonzero component of the vector $(b_{1} - a_{1}, b_{2} - a_{2}, \ldots, b_{n} - a_{n})$ is positive. It follows that $<_{lex}$ is a monomial order on $S$, which is called the lexicographic order on $S$ induced by the ordering $x_{1} > x_{2} > \cdots > x_{n}$.
+
+(b) Let $u = x_{1}^{a_{1}}x_{2}^{a_{2}}\cdots x_{n}^{a_{n}}$ and $v = x_{1}^{b_{1}}x_{2}^{b_{2}}\cdots x_{n}^{b_{n}}$ be monomials. We define the total order $<_{rev}$ on $M_{n}$ by setting $u <_{rev} v$ if either (i) $\sum_{i=1}^{n} a_{i} < \sum_{i=1}^{n} b_{i}$, or (ii) $\sum_{i=1}^{n} a_{i} = \sum_{i=1}^{n} b_{i}$ and the rightmost nonzero component of the vector $(b_{1} - a_{1}, b_{2} - a_{2}, \ldots, b_{n} - a_{n})$ is negative. It follows that $<_{rev}$ is a monomial order on $S$, which is called the reverse lexicographic order on $S$ induced by the ordering $x_{1} > x_{2} > \cdots > x_{n}$.
+
+% Source PDF p. 24
+
+(c) Let $u = x_{1}^{a_{1}}x_{2}^{a_{2}}\cdots x_{n}^{a_{n}}$ and $v = x_{1}^{b_{1}}x_{2}^{b_{2}}\cdots x_{n}^{b_{n}}$ be monomials. We define the total order $<_{purelex}$ on $M_{n}$ by setting $u <_{purelex} v$ if the leftmost nonzero component of the vector $(b_{1}-a_{1}, b_{2}-a_{2}, \ldots, b_{n}-a_{n})$ is positive. It follows that $<_{purelex}$ is a monomial order on $S$, which is called the pure lexicographic order on $S$ induced by the ordering $x_{1} > x_{2} > \cdots > x_{n}$.
+
+Let $\pi = i_{1}i_{2}\cdots i_{n}$ be a permutation of $[n] = \{1, 2, \ldots, n\}$. How can we define the lexicographic order (or the reverse lexicographic order) induced by the ordering $x_{i_{1}} > x_{i_{2}} > \cdots > x_{i_{n}}$? First, given a monomial $u = x_{1}^{a_{1}}x_{2}^{a_{2}}\cdots x_{n}^{a_{n}} \in \mathcal{M}_{n}$, we set
+
+\[
+\fitmath{u^{\pi} = x_{1}^{b_{1}} x_{2}^{b_{2}} \dots x_{n}^{b_{n}}, \quad \text { where } \quad b_{j} = a_{i_{j}}.}
+\]
+
+Second, we introduce the total order $<_{lex}^{\pi}$ (resp. $<_{rev}^{\pi}$ ) on $M_{n}$ by setting $u <_{lex}^{\pi} v$ (resp. $u <_{rev}^{\pi} v$ ) if $u^{\pi} <_{lex} v^{\pi}$ (resp. $u^{\pi} <_{rev} v^{\pi}$ ), where $u, v \in M_{n}$. It then follows that $<_{lex}^{\pi}$ (reps. $<_{rev}^{\pi}$ ) is a monomial order on $S$. The monomial order $<_{lex}^{\pi}$ (reps. $<_{rev}^{\pi}$ ) is called the lexicographic order (resp. reverse lexicographic order) on $S$ induced by the ordering $x_{i_{1}} > x_{i_{2}} > \cdots > x_{i_{n}}$.
+
+Unless otherwise stated, we usually consider monomial orders satisfying
+
+\[
+\fitmath{x_{1} > x_{2} > \dots > x_{n}.}
+\]
+\par
+% Source PDF p. 24
+
+\par\medskip\noindent\textbf{Example 1.9} Fix a nonzero vector $\mathbf{w} = (w_1, w_2, \ldots, w_n)$ with each $w_i \geq 0$. Let $<$ be a monomial order on $S$. We then define the total order $<_{\mathbf{w}}$ on $\mathcal{M}_n$ as follows: If $u = x_1^{a_1}x_2^{a_2}\cdots x_n^{a_n}$ and $v = x_1^{b_1}x_2^{b_2}\cdots x_n^{b_n}$ are monomials, then we define $u <_{\mathbf{w}} v$ if either (i) $\sum_{i=1}^{n} a_i w_i < \sum_{i=1}^{n} b_i w_i$, or (ii) $\sum_{i=1}^{n} a_i w_i = \sum_{i=1}^{n} b_i w_i$ and $u < v$. It follows that $<_{\mathbf{w}}$ is a monomial order on $S$.
+\par
+% Source PDF p. 24
+
+\par\medskip\noindent\textbf{Lemma 1.10} Let $<$ be a monomial order on $S$. Let $u$ and $v$ be monomials with $u \neq v$ and suppose that $u$ divides $v$. Then $u < v$.
+
+\par\noindent\emph{Proof} Let $w$ be a monomial with v = $w$ $u$. Since $u \neq v$, one has $w \neq 1$. The definition of monomial orders says that 1 < $w$. Hence, again, the definition of monomial orders says that $1 \cdot u < w \cdot u$. Thus u < $v$, as desired. \ensuremath{\square}
+\par
+% Source PDF p. 24
+
+\par\medskip\noindent\textbf{Lemma 1.11} Let $<$ be a monomial order on $S$. Then there exists no infinite descending sequence of the form
+
+\[
+\fitmath{u_{0} > u_{1} > u_{2} > \dots ,}
+\]
+
+where $u_{0}, u_{1}, u_{2}, \ldots$ are monomials.
+
+\par\noindent\emph{Proof} Suppose on the contrary that such an infinite descending sequence exists. Let $M = \{u_{0}, u_{1}, u_{2}, \ldots\}$. Theorem 1.2 then guarantees that the number of minimal elements of $M$ is finite. Let $u_{i_{1}}, u_{i_{2}}, \ldots, u_{i_{s}}$ be the minimal elements of $M$, where $i_{1} < i_{2} < \cdots < i_{s}$. Now, if $j > i_{s}$, then $u_{j}$ must be divided by one of the minimal elements. Let, say, $u_{i_{k}}$ divide $u_{j}$. Then Lemma 1.10 says that $u_{i_{k}} < u_{j}$. However, since $j > i_{s} \geq i_{k}$, it follows $u_{i_{k}} > u_{j}$ and a contradiction arises. \ensuremath{\square}
+
+% Source PDF p. 25
+
+We fix a monomial order $<$ on the polynomial ring $S = K[x_1, x_2, \ldots, x_n]$. Given a nonzero polynomial
+
+\[
+\fitmath{f = a_{1} u_{1} + a_{2} u_{2} + \dots + a_{t} u_{t}}
+\]
+
+of $S$, where $0 \neq a_{i} \in K$ and where $u_{1}, u_{2}, \ldots, u_{t}$ are monomials with
+
+\[
+\fitmath{u_{1} > u_{2} > \dots > u_{t},}
+\]
+
+the support of $f$ is the set of monomials appearing in $f$. It is written as $\text{supp}(f)$. The initial monomial of $f$ with respect to < is the largest monomial belonging to $\text{supp}(f)$ with respect to <. It is written as $\text{in}_{<}(f)$. Thus
+
+\[
+\fitmath{\operatorname{supp} (f) = \{u_{1}, u_{2}, \dots , u_{t} \}}
+\]
+
+and
+
+\[
+\fitmath{\operatorname{in}_{<  } (f) = \left\{u_{1} \right\}.}
+\]
+\par
+% Source PDF p. 25
+
+\par\medskip\noindent\textbf{Example 1.12} Let $n = 4$ and $f = x_{1}x_{4} - x_{2}x_{3}$. Then $\operatorname{supp}(f) = \{x_{1}x_{4}, x_{2}x_{3}\}$. One has $\operatorname{in}_{<\operatorname{lex}}(f) = \{x_{1}x_{4}\}$ and $\operatorname{in}_{<\operatorname{rev}}(f) = \{x_{2}x_{3}\}$.
+
+Let $f$ and $g$ be nonzero polynomials of $S$. Then $\operatorname{in}_{<}(fg) = \operatorname{in}_{<}(f) \cdot \operatorname{in}_{<}(g)$. In particular if $w$ is a monomial, then $\operatorname{in}_{<}(wg) = w \cdot \operatorname{in}_{<}(g)$, see Problem 1.5. Using this fact, we have a result on the radical of a monomial ideal. If $u = x_{1}^{b_{1}} \cdots x_{n}^{b_{n}}$ is a monomial of $S$, then its radical $\sqrt{u}$ is
+
+\[
+\fitmath{\sqrt {u} = \prod_{b_{i} > 0} x_{i}.}
+\]
+
+For example, $\sqrt{x_{1}^{3}x_{2}x_{4}^{5}} = x_{1}x_{2}x_{4}$. Thus in particular one has $\sqrt{u} = u$ if and only if each $b_{i} \leq 1$. A monomial $u$ is called squarefree if $\sqrt{u} = u$. We say that a monomial ideal $I$ is squarefree if $I = \sqrt{I}$.
+\par
+% Source PDF p. 25
+
+\par\medskip\noindent\textbf{Lemma 1.13} Let $\{u_1, u_2, \ldots, u_s\}$ be the minimal system of monomials generators of the monomial ideal $I = (u_1, u_2, \ldots, u_s)$ of $S$. Then $\sqrt{I} = (\sqrt{u_1}, \ldots, \sqrt{u_s})$. Furthermore, $I$ is squarefree if and only if $u_i$ is squarefree for all $1 \leq i \leq s$.
+
+\par\noindent\emph{Proof} Let $u = x_{1}^{b_{1}}x_{2}^{b_{2}}\cdots x_{n}^{b_{n}} \in I$ be a monomial and $N = \max\{b_{1}, b_{2}, \ldots, b_{n}\}$. Then $\sqrt{u}^{N} \in I$ and $u \in \sqrt{I}$. Thus each of $\sqrt{u_{1}}, \ldots, \sqrt{u_{s}}$ belongs to $\sqrt{I}$.
+
+We now show that $\sqrt{I} \subset (\sqrt{u_1}, \ldots, \sqrt{u_s})$. Let $<$ be a monomial order on $S$. Let $0 \neq f \in \sqrt{I}$ and write $f = \sum_{k=1}^{\ell} c_k w_k$, where $0 \neq c_k \in K$ and $w_k$ is a monomial with $w_1 = \mathrm{in}_<(f)$. If $f^N \in I$, then one can write $f^N = \sum_{i=1}^{s} h_i u_i$ with each $h_i \in S$. Thus $\mathrm{in}_<(f^N) = \mathrm{in}_<(f)^N = w_1^N$ is divided by one of $u_1, \ldots, u_s$. Thus $w_{1} \in (\sqrt{u_{1}}, \ldots, \sqrt{u_{s}})$. Hence $f - c_{1}w_{1} \in \sqrt{I}$. Now, by using induction on $\ell$, it follows that $f - c_{1}w_{1} \in (\sqrt{u_{1}}, \ldots, \sqrt{u_{s}})$. Thus $f \in (\sqrt{u_{1}}, \ldots, \sqrt{u_{s}})$, as desired.
+
+% Source PDF p. 26
+
+For the second part, we only need to show that if $I$ is squarefree, then $u_{i} = \sqrt{u_{i}}$ for $1 \leq i \leq s$. Since $\sqrt{u_{i}}$ divides $u_{i}$, each $u_{j}$ with $i \neq j$ cannot divide $\sqrt{u_{i}}$. Hence, if $u_{i} \neq \sqrt{u_{i}}$, one has $\sqrt{u_{i}} \notin I$. Thus $I \neq \sqrt{I}$.
+
+Let $I$ be an ideal of the polynomial ring $S$ with $I \neq (0)$. The monomial ideal generated by $\{\mathrm{in}_{<}(f) : 0 \neq f \in I\}$ is called the initial ideal of $I$ with respect to $<$ and is written as $\mathrm{in}_{<}(I)$. In other words,
+
+\[
+\fitmath{\operatorname{in}_{<  } (I) = (\{\operatorname{in}_{<  } (f): 0 \neq f \in I \}).}
+\]
+
+In general, however, even if $I = (\{f_{\lambda}\}_{\lambda \in \Lambda})$, it is not necessarily true that $\mathrm{in}_{<}(I)$ coincides with $(\{\mathrm{in}_{<}(f_{\lambda})\}_{\lambda \in \Lambda})$.
+\par
+% Source PDF p. 26
+
+\par\medskip\noindent\textbf{Example 1.14} Let $n = 7$. Let $f = x_{1}x_{4} - x_{2}x_{3}$, $g = x_{4}x_{7} - x_{5}x_{6}$ and $I = (f, g)$. Then $\mathrm{in}_{<\mathrm{lex}}(f) = x_{1}x_{4}$, $\mathrm{in}_{<\mathrm{lex}}(g) = x_{4}x_{7}$. Let $h = x_{7}f - x_{1}g = x_{1}x_{5}x_{6} - x_{2}x_{3}x_{7}$. Since $h \in I$, it follows that $\mathrm{in}_{<\mathrm{lex}}(h) = x_{1}x_{5}x_{6} \in \mathrm{in}_{<\mathrm{lex}}(I)$. However, $x_{1}x_{5}x_{6} \notin (x_{1}x_{4}, x_{4}x_{7})$. Hence $(x_{1}x_{4}, x_{4}x_{7}) \neq \mathrm{in}_{<\mathrm{lex}}(I)$.
+
+Now, Lemma 1.4 says that the monomial ideal $\mathrm{in}_{<}(I)$ is finitely generated. Thus there exists a finite subset
+
+\[
+\fitmath{\{\mathrm{in}_{<  } (f_{1}), \mathrm{in}_{<  } (f_{2}), \dots , \mathrm{in}_{<  } (f_{s}) \}}
+\]
+
+of $\{\mathrm{in}_{<}(f):0\neq f\in I\}$ which is a system of monomial generators of $\mathrm{in}_{<}(I)$.
+\par
+% Source PDF p. 26
+
+\par\medskip\noindent\textbf{Definition 1.15} Let $S = K[x_1, x_2, \ldots, x_n]$ be the polynomial ring and fix a monomial order $<$ on the polynomial ring. Let $I$ be an ideal of $S$ with $I \neq (0)$. Then a Gröbner basis of $I$ with respect to $<$ is a finite set $\{g_1, g_2, \ldots, g_s\}$ of nonzero polynomials belonging to $I$ such that $\{\mathrm{in}_<(g_1), \mathrm{in}_<(g_2), \ldots, \mathrm{in}_<(g_s)\}$ is a system of monomial generators of the initial ideal $\mathrm{in}_<(I)$.
+
+A Gröbner basis exists. However, a Gröbner basis cannot be unique. In fact, if $\{g_1, g_2, \ldots, g_s\}$ is a Gröbner basis of $I$, then any finite subset of $I \setminus \{0\}$ which contains $\{g_1, g_2, \ldots, g_s\}$ is again a Gröbner basis of $I$.
+\par
+% Source PDF p. 26
+
+\par\medskip\noindent\textbf{Corollary 1.6} says that the monomial ideal $\mathrm{in}_{<}(I)$ possesses a unique minimal system of monomial generators. We say that a Gröbner basis $\{g_1, g_2, \ldots, g_s\}$ of $I$ is a minimal Gröbner basis of $I$ if $\{\mathrm{in}_{<}(g_1), \mathrm{in}_{<}(g_2), \ldots, \mathrm{in}_{<}(g_s)\}$ is a minimal system of monomial generators of $\mathrm{in}_{<}(I)$ and if the coefficient of $\mathrm{in}_{<}(g_i)$ coincides with 1 for all $1 \leq i \leq s$. A minimal Gröbner basis exists. However, a minimal Gröbner basis may not be unique. For example, if $\{g_1, g_2, g_3, \ldots, g_s\}$, where $s > 1$, is a minimal Gröbner basis of $I$ with $\mathrm{in}_{<}(g_1) < \mathrm{in}_{<}(g_2)$, then $\{g_1, g_2 + g_1, g_3, \ldots, g_s\}$ is again a minimal Gröbner basis of $I$.
+\par
+% Source PDF p. 26
+
+\par\medskip\noindent\textbf{Theorem 1.16} Every Gröbner basis of an ideal $I \subset S$ is a system of generators of $I$.
+
+% Source PDF p. 27
+
+\par\noindent\emph{Proof} Let $I$ be an ideal of $S$ and $\{g_{1}, g_{2}, \ldots, g_{s}\}$ a Gröbner basis of $I$ with respect to a monomial order <. Then
+
+\[
+\fitmath{\operatorname{in}_{<  } (I) = \left(\operatorname{in}_{<  } \left(g_{1}\right), \operatorname{in}_{<  } \left(g_{2}\right), \dots , \operatorname{in}_{<  } \left(g_{s}\right)\right).}
+\]
+
+We claim $I = (g_{1}, g_{2}, \ldots, g_{s})$.
+
+Let $0 \neq f \in I$. Since $\operatorname{in}_{<}(f) \in \operatorname{in}_{<}(I)$, there exists a monomial $w$ together with $1 \leq i \leq s$ such that $\operatorname{in}_{<}(f) = w \cdot \operatorname{in}_{<}(g_i)$. Thus $\operatorname{in}_{<}(f) = \operatorname{in}_{<}(wg_i)$. Let $c_i$ be the coefficient of $\operatorname{in}_{<}(g_i)$ in $g_i$ and $c$ the coefficient of $\operatorname{in}_{<}(f)$ in $f$. Let $f^{(1)} = c_i f - cwg_i \in I$. If $f^{(1)} = 0$, then $f = (c/c_i)wg_i \in (g_1, g_2, \ldots, g_s)$.
+
+Let $f^{(1)} \neq 0$. Then $\mathrm{in}_{<}(f^{(1)}) < \mathrm{in}_{<}(f)$. In the case that $f^{(1)} \neq 0$, the same technique as we used for $f$ can be applied to $f^{(1)}$ and we obtain $f^{(2)} \in I$. If $f^{(2)} = 0$, then $f^{(1)}$ belongs to $(g_1, g_2, \ldots, g_s)$ and $f \in (g_1, g_2, \ldots, g_s)$. If $f^{(2)} \neq 0$, then $\mathrm{in}_{<}(f^{(2)}) < \mathrm{in}_{<}(f^{(1)})$. In general, if $f^{(k-1)} \neq 0$, then the same technique as we used for $f$ can be applied to $f^{(k-1)}$ and we obtain $f^{(k)} \in I$. If $f^{(k)} = 0$, then $f^{(k-1)}, f^{(k-2)}, \ldots, f^{(1)}$ belong to $(g_1, g_2, \ldots, g_s)$ and $f \in (g_1, g_2, \ldots, g_s)$. If $f^{(k)} \neq 0$, then $\mathrm{in}_{<}(f^{(k)}) < \mathrm{in}_{<}(f^{(k-1)})$.
+
+Now, suppose that $f^{(k)} \neq 0$ for all $k \geq 1$. Then the infinite sequence
+
+\[
+\fitmath{\operatorname{in}_{<  } (f) > \operatorname{in}_{<  } \left(f^{(1)}\right) > \dots > \operatorname{in}_{<  } \left(f^{(k - 1)}\right) > \operatorname{in}_{<  } \left(f^{(k)}\right) > \dots}
+\]
+
+arises. However, Lemma 1.11 rejects the existence of such a sequence. In other words, there is $q > 0$ with $f^{(q)} = 0$, as desired.
+
+Since a Gröbner basis is a finite set, Theorem 1.16 yields the so-called Hilbert Basis Theorem.
+\par
+% Source PDF p. 27
+
+\par\medskip\noindent\textbf{Corollary 1.17} (Hilbert Basis Theorem) Every ideal of the polynomial ring is finitely generated. More precisely, given a system of generators $\{f_{\lambda} : \lambda \in \Lambda\}$ of an ideal $I$ of $S$, there exists a finite subset of $\{f_{\lambda} : \lambda \in \Lambda\}$ which is a system of generators of $I$.
+
+\par\noindent\emph{Proof} Theorem 1.16 guarantees that every ideal of the polynomial ring is finitely generated. Let $I = (\{f_{\lambda} : \lambda \in \Lambda\})$ be an ideal of $S$ and $\{f_1, f_2, \ldots, f_s\}$ a system of generators of $I$ consisting of a finite number of polynomials. Then, for each $1 \leq i \leq s$, there exists an expression of the form $f_i = \sum_{\lambda \in \Lambda} h_{\lambda}^{(i)} f_{\lambda}$, where $h_{\lambda}^{(i)} \in S$ is 0 except for a finite number of $\lambda$ 's. Let
+
+\[
+\fitmath{\varLambda_{i} = \{\lambda \in \varLambda : h_{\lambda}^{(i)} \neq 0 \}.}
+\]
+
+Then the finite set
+
+\[
+\fitmath{\{f_{\lambda}: \lambda \in \cup_{i = 1}^{s} \Lambda_{i} \}}
+\]
+
+is a system of generators of $I$.
+\par
+% Source PDF p. 28
+
+\par\medskip\noindent\textbf{Example 1.18} Let n = 10 and I the ideal of $K[x_{1}, x_{2}, \ldots, x_{10}]$ generated by
+
+\[
+\fitmath{f_{1} = x_{1} x_{8} - x_{2} x_{6}, f_{2} = x_{2} x_{9} - x_{3} x_{7}, f_{3} = x_{3} x_{1 0} - x_{4} x_{8},}
+\]
+
+\[
+\fitmath{f_{4} = x_{4} x_{6} - x_{5} x_{9}, \quad f_{5} = x_{5} x_{7} - x_{1} x_{1 0}.}
+\]
+
+We claim that there exists no monomial order $<$ on $K[x_1, x_2, \ldots, x_{10}]$ such that $\{f_1, f_2, \ldots, f_5\}$ is a Gröbner basis of $I$ with respect to $<$.
+
+Suppose on the contrary that there exists a monomial order $<$ on $K[x_1, x_2, \ldots, x_{10}]$ such that $\mathcal{G} = \{f_1, f_2, \ldots, f_5\}$ is a Gröbner basis of $I$ with respect to $<$. First, routine computation says that each of the five polynomials
+
+\[
+\fitmath{x_{1} x_{8} x_{9} - x_{3} x_{6} x_{7}, x_{2} x_{9} x_{1 0} - x_{4} x_{7} x_{8}, x_{2} x_{6} x_{1 0} - x_{5} x_{7} x_{8},}
+\]
+
+\[
+\fitmath{x_{3} x_{6} x_{1 0} - x_{5} x_{8} x_{9}, x_{1} x_{9} x_{1 0} - x_{4} x_{6} x_{7}}
+\]
+
+belongs to $I$. Let, say, $x_{1}x_{8}x_{9} > x_{3}x_{6}x_{7}$. Since $x_{1}x_{8}x_{9} \in \mathrm{in}_{<}(I)$, there is $g \in \mathcal{G}$ such that $\mathrm{in}_{<}(g)$ divides $x_{1}x_{8}x_{9}$. Such $g \in \mathcal{G}$ must be $f_{1}$. Hence $x_{1}x_{8} > x_{2}x_{6}$. Thus $x_{2}x_{6} \notin \mathrm{in}_{<}(I)$. Hence there exists no $g \in \mathcal{G}$ such that $\mathrm{in}_{<}(g)$ divides $x_{2}x_{6}x_{10}$. Hence $x_{2}x_{6}x_{10} < x_{5}x_{7}x_{8}$. Thus $x_{5}x_{7} > x_{1}x_{10}$. Continuing these arguments yields
+
+\[
+\fitmath{x_{1} x_{8} x_{9} > x_{3} x_{6} x_{7}, \quad x_{2} x_{9} x_{1 0} > x_{4} x_{7} x_{8}, \quad x_{2} x_{6} x_{1 0} <   x_{5} x_{7} x_{8},}
+\]
+
+\[
+\fitmath{x_{3} x_{6} x_{1 0} > x_{5} x_{8} x_{9}, x_{1} x_{9} x_{1 0} <   x_{4} x_{6} x_{7}}
+\]
+
+and
+
+\[
+\fitmath{x_{1} x_{8} > x_{2} x_{6}, \quad x_{2} x_{9} > x_{3} x_{7}, \quad x_{3} x_{1 0} > x_{4} x_{8},}
+\]
+
+\[
+\fitmath{x_{4} x_{6} > x_{5} x_{9}, \quad x_{5} x_{7} > x_{1} x_{1 0}.}
+\]
+
+Hence
+
+\[
+\fitmath{(x_{1} x_{8}) (x_{2} x_{9}) (x_{3} x_{1 0}) (x_{4} x_{6}) (x_{5} x_{7}) > (x_{2} x_{6}) (x_{3} x_{7}) (x_{4} x_{8}) (x_{5} x_{9}) (x_{1} x_{1 0}).}
+\]
+
+However, both sides of the above inequality coincide with $x_{1}x_{2}\cdots x_{10}$. This is a contradiction.
+\par
+% Source PDF p. 28
+
+\par\medskip\noindent\textbf{Theorem 1.19} (Macaulay) Let $I$ be an ideal of the polynomial ring $S = K[x_1, \ldots, x_n]$ and fix a monomial order $<$ on $S$. Let $\mathcal{B}$ denote the set of monomials $w$ of $S$ with $w \notin \operatorname{in}_-(I)$. Then $\mathcal{B}$ is a $K$-basis of the residue ring $S/I$ as a vector space over $K$.
+
+\par\noindent\emph{Proof} First we show that $\mathcal{B}$ is linearly independent in $S / I$. Let
+
+\[
+\fitmath{f = c_{1} u_{1} + \dots + c_{r} u_{r} \in I,}
+\]
+
+% Source PDF p. 29
+
+where each $0 \neq c_{i} \in K$ and where each $u_{i}$ is a monomial of $S$ with $u_{i} \notin \operatorname{in}_{<}(I)$. Let $u_{1} < \cdots < u_{r}$. Since $0 \neq f \in I$, it follows that $u_{i} = \operatorname{in}_{<}(f)$ must belong to $\operatorname{in}_{<}(I)$. This contradicts $u_{i} \in B$.
+
+Second, in order to prove that the vector space $S / I$ is spanned by $\mathcal{B}$, we write $(\mathcal{B})$ for the subspace of $S / I$ spanned by $\mathcal{B}$. Let $0 \neq f \in S$. We then show that, by using induction on $\mathrm{in}_{<}(f)$, $f$ belongs to $(\mathcal{B})$. Let $u = \mathrm{in}_{<}(f)$ and $c \in K$ the coefficient of $u$ in $f$. If $u \in \mathcal{B}$ then, by assumption of induction, one has $f - c \cdot u \in (\mathcal{B})$. Hence $f \in (\mathcal{B})$. Let $u \notin \mathcal{B}$. Since $u \in \mathrm{in}_{<}(I)$, there is a polynomial $g \in I$ with $u = \mathrm{in}_{<}(g)$. Let $c' \in K$ be the coefficient of $u$ in $g$. Then, again by assumption of induction, it follows that $c'f - cg \in (\mathcal{B})$. However, in $S / I$, the two polynomials $c'f - cg$ and $c'f$ coincide. Since $c' \neq 0$, one has $f \in (\mathcal{B})$.
+
+In Theorem 1.19 each monomial belonging to $\mathcal{B}$ is called standard with respect to $<$.
+\par
+

@@ -1,0 +1,99 @@
+\subsection*{14.7.3 The Conjugate-Gradient Method}
+
+The conjugate-gradient method (CGM) of Hestenes and Stiefel is a conjugate-direction method that successively manufactures the Q-conjugate directions $\{d_{i}\}_{0}^{k}$ out of the negative gradient directions $\{-r_{i}\}_{0}^{k}=\{-\nabla q(x_{i})\}_{0}^{k}$ encountered during the running of the algorithm, using the Gram–Schmidt process described above. Note that this is possible, since the Gram–Schmidt process never looks ahead; only the knowledge of $\{-r_{j}\}_{0}^{k}$ is needed to generate $d_{k}$.
+
+Consequently, we have the following, preliminary version of the conjugate-gradient method:
+
+Choose a point $x_{0} \in R^{n}$; define $d_{0} = -\nabla q(x_{0}) := -r_{0}$. while $r_{k} \neq 0$,
+
+% Source PDF p. 401
+
+\[
+\fitformula{d _ {k} = - r _ {k} + \sum_ {j = 0} ^ {k - 1} \frac {\langle Q r _ {k} , d _ {j} \rangle}{\langle Q d _ {j} , d _ {j} \rangle} d _ {j},}\tag{14.44}
+\]
+
+\[
+\fitformula{\alpha_ {k} = \frac {\| r _ {k} \| ^ {2}}{\langle Q d _ {k} , d _ {k} \rangle},}\tag{14.45}
+\]
+
+\[
+\fitformula{x _ {k + 1} = x _ {k} + \alpha_ {k} d _ {k}.}\tag{14.46}
+\]
+
+end (while)
+
+We note that the formula for $\alpha_{k}$ in (14.45) follows, because Theorem 14.24 implies
+
+\[
+\fitformula{\langle r _ {k}, d _ {k} \rangle = \langle r _ {k}, - r _ {k} + \beta_ {0} d _ {0} + \dots + \beta_ {k - 1} d _ {k - 1} \rangle = - \| r _ {k} \| ^ {2}.}
+\]
+
+As it stands, the above algorithm is not practical, because the computation of $d_{k}$ by the Gram–Schmidt process requires too much computational effort. Happily, (14.44) can be simplified considerably; this is the magical feature of the CGM.
+\par
+% Source PDF p. 401
+
+\noindent\textbf{Theorem 14.25.} Let the gradient vectors $\{r_i\}_{i=0}^k$ be all nonzero. Then $\{r_i\}_{i=0}^k$ are mutually orthogonal, that is,
+
+\[
+\fitformula{\langle r _ {i}, r _ {j} \rangle = 0 \text {   for   all   } i \neq j.}\tag{14.47}
+\]
+
+Moreover,
+
+\[
+\fitformula{d _ {k} = - r _ {k} + \beta_ {k} d _ {k - 1}, \quad w h e r e \quad \beta_ {k} = \frac {\| r _ {k} \| ^ {2}}{\| r _ {k - 1} \| ^ {2}}.}
+\]
+
+Thus, the search direction $d_{k}$ at the kth step of CGM is a linear combination of the current gradient vector $\nabla q(x_{k})$ and the last search direction $d_{k-1}$.
+
+\emph{Proof.} Note that the vectors $\{d_i\}_{0}^{k-1}$ are generated from the vectors $\{r_i\}_{0}^{k-1}$ by the Gram-Schmidt process, so that
+
+\[
+\fitformula{\operatorname{span} \{d _ {0}, \dots , d _ {k - 1} \} = \operatorname{span} \{r _ {0}, \dots , r _ {k - 1} \}.}
+\]
+
+Since $\{d_i\}_{i=0}^{k-1}$ are $Q$-conjugate, Theorem 14.24 implies that $r_k \perp \{d_i\}_{i=0}^{k-1}$; thus,
+
+\[
+\fitformula{r _ {k} \perp \{r _ {0}, r _ {1}, \ldots , r _ {k - 1} \},}
+\]
+
+proving the first statement of the theorem.
+
+We can now simplify equation (14.44). We must have $\alpha_{j} \neq 0$ in the equation $x_{j+1} = x_{j} + \alpha_{j}d_{j}$, because otherwise $r_{k+1} = r_{k}$, and this contradicts (14.47); then
+
+\[
+\fitformula{Q d _ {j} = Q \left(\frac {x _ {j + 1} - x _ {j}}{\alpha_ {j}}\right) = \frac {(Q x _ {j + 1} - b) - (Q x _ {j} - b)}{\alpha_ {j}} = \frac {r _ {j + 1} - r _ {j}}{\alpha_ {j}}.}\tag{14.48}
+\]
+
+% Source PDF p. 402
+
+Therefore, we have in (14.44)
+
+\[
+\fitformula{\langle Q r _ {k}, d _ {j} \rangle = \langle r _ {k}, Q d _ {j} \rangle = \frac {1}{\alpha_ {j}} \langle r _ {k}, r _ {j + 1} - r _ {j} \rangle , \quad j = 0, \dots , k - 1.}
+\]
+
+Consequently,
+
+\[
+\fitformula{\langle Q r _ {k}, d _ {j} \rangle = 0 \quad \text { for   all } \quad j <   k - 1,}
+\]
+
+\[
+\fitformula{\langle Q r _ {k}, d _ {k - 1} \rangle = \frac {\| r _ {k} \| ^ {2}}{\alpha_ {k - 1}}.}
+\]
+
+Substituting these in (14.44) gives
+
+\[
+\fitformula{d _ {k} = - r _ {k} + \frac {\| r _ {k} \| ^ {2}}{\alpha_ {k - 1} \langle Q d _ {k - 1} , d _ {k - 1} \rangle} d _ {k - 1} = - r _ {k} + \frac {\| r _ {k} \| ^ {2}}{\| r _ {k - 1} \| ^ {2}} d _ {k - 1},}
+\]
+
+where the second equality follows from (14.45).
+
+\ensuremath{\square}
+
+Here is the final description of the conjugate-gradient method.
+\par
+

@@ -1,0 +1,244 @@
+\subsubsection*{Hardy Functions}
+% Source PDF p. 268
+
+Hardy defined the following hierarchy of functions.
+\par
+% Source PDF p. 268
+
+\noindent\textbf{Definition 15.10} For $\alpha \leq \epsilon_0$, define $H_{\alpha}:\mathbb{N}\to \mathbb{N}$ as follows:
+
+\[
+H _ {0} (x) = x.
+\]
+
+\[
+H _ {\alpha + 1} (x) = H _ {\alpha} (x + 1).
+\]
+
+\[
+H _ {\alpha} (x) = H _ {\alpha (x)} (x) \text {   if   } \alpha \text {   is   a   limit   ordinal. }
+\]
+
+In Exercise 9.36, we introduced a hierarchy of primitive recursive functions $F_{0}, F_{1}, \ldots, F_{n}, \ldots$ and built the non-primitive recursive Ackermann function. These functions are the first stages of another hierarchy of functions.
+\par
+% Source PDF p. 268
+
+\noindent\textbf{Definition 15.11} The fast growing hierarchy is the following functions for $\alpha \leq \epsilon_0$:
+
+\[
+F _ {0} (x) = x + 1.
+\]
+
+\[
+F _ {\alpha + 1} (x) = F _ {\alpha} ^ {(x)} (x) = \underbrace {F _ {\alpha} (F _ {\alpha} (\ldots (F _ {\alpha} (x)) \ldots).}
+\]
+
+$F_{\alpha}(x) = F_{\alpha (x)}(x)$, for $\alpha$ a limit ordinal.
+
+% Source PDF p. 269
+
+The next exercise allows us to calibrate the fast growing hierarchy and the Hardy hierarchy.
+\par
+% Source PDF p. 269
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 15.12} Prove that $F_{\alpha} = H_{\omega^{\alpha}}$ for all $\alpha \leq \epsilon_0$. In particular, $F_{\epsilon_0} = H_{\epsilon_0}$.
+
+\end{exercise}
+
+We next show the connection to Goodstein sequences.
+\par
+% Source PDF p. 269
+
+\noindent\textbf{Lemma 15.13} $H_{\alpha}(x) = \text{least } y \text{ such that } P_y P_{y-1} \ldots P_{x+1} P_x(\alpha) = 0 \text{ for all } \alpha < \epsilon_0$.
+
+\noindent\textit{Proof} We prove this by induction on $\alpha$.
+
+If $\alpha = 0$, then $H_0(x) = x$ and $P_x(0) = 0$.
+
+If $\alpha = \beta + 1$, then $P_x(\alpha) = \beta$ and $H_{\alpha}(x) = H_{\beta}(x + 1)$, which, by induction, is the least $y$ such that $P_y P_{y-1} \ldots P_{x+1}(\beta) = 0$. But this is also the least $y$ such that $P_y P_{y-1} \ldots P_x(\alpha) = 0$.
+
+If $\alpha$ is a limit ordinal, then $P_{x}(\alpha) = P_{x}(\alpha(x))$ and $H_{\alpha}(x) = H_{\alpha(x)}(x)$, which by induction is the least $y$ such that $P_{y}P_{y - 1}\ldots P_{x}(\alpha (x)) = 0$, which is also the least $y$ such that $P_{y}P_{y - 1}\ldots P_{x}(\alpha (x)) = 0$.
+\par
+% Source PDF p. 269
+
+\noindent\textbf{Corollary 15.14} If $\alpha$ is the ordinal representing $n$ in pure base $x$, then $g(n,x) = H_{\alpha}(x + 1) - x$.
+
+Earlier, we started computing the Goodstein sequence for 4 in pure base 2. The representation of 4 in pure base 2 is $\omega^{\omega}$. In this case $g(4,2) = H_{\omega^{\omega}}(3) - 2$. By Exercise 15.12,
+
+\[
+H _ {\omega^ {\omega}} (3) = F _ {\omega} (3) = F _ {3} (3) = F _ {2} \left(F _ {2} \left(F _ {2} (3)\right)\right).
+\]
+
+The function $F_{2}(x) = 2^{x}x$. Thus
+
+\[
+\begin{array}{r l} H _ {\omega^ {\omega}} (3) & = F _ {2} (F _ {2} (2 ^ {3} 3)) = F _ {2} (F _ {2} (2 4)) \\ & = F _ {2} (4 0 2 6 5 3 1 8 4) \\ & = 4 0 2 6 5 3 1 8 4 2 ^ {4 0 2 6 5 3 1 8 4} = 3 \cdot 2 ^ {4 0 2 6 5 3 2 1 1}. \end{array}
+\]
+
+So $g(4,2) = 3 \cdot 2^{402653211} - 2 > 10^{10^8}$.
+
+We now state the main theorem of this chapter which will imply that Goodstein's Theorem cannot be proved in Peano Arithmetic.
+\par
+% Source PDF p. 269
+
+\noindent\textbf{Theorem 15.15} Suppose $f : N \to N$ is a computable total function, and PA proves that f is total. Then there is $\alpha < \epsilon_{0}$ such that $f(n) < H_{\alpha}(n)$ for all sufficiently large n, i.e., $H_{\alpha}$ majorizes f.
+
+\noindent\textit{Proof} of Theorem 15.2 Suppose we could prove Goodstein's Theorem in PA. Then we could prove that the function $g(n,x)$ is defined for all $n$ and $x$. There is a primitive recursive function $e$ such that
+
+% Source PDF p. 270
+
+\begin{center}\includegraphics[width=.72\linewidth,height=.42\textheight,keepaspectratio]{images/2906c4ae022b18158c81f95cfe838bf877847fd7ae28e2900212c002f53d86ad.jpg}\end{center}
+
+Then the ordinal representing $e(x)$ in base $x$ is $\epsilon_0(x)$.
+
+Let $h(x) = g(e(x), 2)$. If PA proves that $g$ is total, then it proves that $h$ is total. But $h(x) = H_{\epsilon_0[x]}(x) - x$ is not dominated by $H_\alpha$ for any $\alpha < \epsilon_0$. Thus we cannot prove $h$ or $g$ is total in PA and Goodstein's Theorem is unprovable in PA.
+
+Before discussing the proof of Theorem 15.15, we prove a few more technical facts about ordinals $< \epsilon_0$ and properties of Hardy functions that will be needed in the proof. $^{5}$
+\par
+% Source PDF p. 270
+
+\noindent\textbf{Definition 15.16} We inductively define $\alpha[n]$ as follows:
+
+\textbullet{} 0[n] = $∅$.
+
+\textbullet{} $(\alpha+1)[n]=\alpha[n]\cup\{\alpha\}$.
+
+\textbullet{} $\alpha[n]=\alpha(n)[n]$ if $\alpha$ is a limit ordinal.
+
+Intuitively, $\alpha[n]$ are the ordinals below $\alpha$ that one can obtain taking predecessors and the first n terms in the fundamental sequence.
+\par
+% Source PDF p. 270
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 15.17} Let $\alpha < \epsilon_0$.
+
+(a) Show that $\omega[n] = n[n] = \{0, \dots, n - 1\}$.
+
+(b) Calculate $\omega \cdot 2[n]$ and $\omega \cdot 3[n]$.
+
+(c) Prove that $\alpha[n]$ is finite for all $n$
+
+\end{exercise}
+\par
+% Source PDF p. 270
+
+\noindent\textbf{Lemma 15.18} Suppose $\alpha = \beta + \omega^{\gamma}$ in Cantor normal form. Then
+
+\[
+\alpha [ n ] = \beta [ n ] \cup \left\{\beta + \sum_ {i = 1} ^ {n} \omega^ {\gamma_ {i}} m _ {i}: \gamma_ {i} \in \gamma [ n ], \gamma_ {1} > \dots > \gamma_ {n}, m _ {i} \leq n \right\}.
+\]
+
+\noindent\textit{Proof} We prove this by induction on $\gamma$. If $\gamma = 0$, $\alpha = \beta + 1$ and $\alpha[n] = \beta[n] \cup \beta$. Since $\gamma[n] = \emptyset$, this agrees with the displayed equation.
+
+If $\gamma$ is a limit ordinal, then $(\beta + \omega^{\gamma})[n] = (\beta + \omega^{\gamma(n)})[n]$. Since $\gamma[n] = \gamma(n)[n]$, the displayed equation holds by induction.
+
+Suppose $\gamma = \delta + 1$. Then
+
+\[
+\alpha (n) = \beta + \omega^ {\delta + 1} (n) = \beta + \omega^ {\delta} \cdot (n - 1) + \omega^ {\delta} = \alpha (n - 1) + \omega^ {\delta}.
+\]
+
+and, more generally,
+
+\[
+\alpha (i) = \beta + \omega^ {\delta} i = \alpha (i - 1) + \omega^ {\delta}
+\]
+
+\footnotetext[5]{The reader should feel free to skip these for the moment and review this material when it is needed.}
+
+% Source PDF p. 271
+
+for $i = 1\ldots ,n$. By induction on $\alpha$
+
+\[
+\alpha (i) [ n ] = \alpha (i - 1) [ n ] \cup \left\{\alpha (i - 1) + \sum \omega^ {\gamma_ {i}} m _ {i}: \gamma_ {i} \in \delta [ n ], m _ {i} \leq n \right\},
+\]
+
+where $\beta = \alpha(0)$ and $\alpha(0)[n] = \beta[n]$. Let $X_{i} = \{\alpha(i-1)+\sum\omega^{\gamma_{i}}m_{i}: \gamma_{i}\in\delta[n],m_{i}\leq n\}$. Then
+
+\[
+\begin{array}{l} \alpha [ n ] = \alpha (n) [ n ] \\ \qquad = \beta [ n ] \cup \bigcup_ {i = 1} ^ {n} X _ {i} = \beta [ n ] \cup \left\{\beta + \sum_ {i} = 1 ^ {m} \omega^ {\gamma_ {i}} m _ {i}, \gamma_ {i} \in \delta [ n ], m _ {i} \leq n \right\}, \end{array}
+\]
+
+as desired.
+\par
+% Source PDF p. 271
+
+\noindent\textbf{Corollary 15.19}
+
+(i) If $\alpha < \epsilon_0$ is a limit ordinal, then $\alpha(n) \in \alpha[n + 1]$.
+
+(ii) If $n > 0$ and $\beta \in \alpha[n]$, then $\omega^{\beta} \in \omega^{\alpha}[n]$.
+
+\noindent\textit{Proof}
+
+(i) We proceed by induction on $\alpha$. Suppose $\alpha = \beta + \omega^{\gamma}$, where $\gamma \geq 1$.
+
+If $\gamma$ is a limit ordinal, then $\alpha(n) = \beta + \omega^{\gamma(n)}$. By induction, $\gamma(n) \in \gamma[n+1]$. Thus, by Lemma 15.18, $\alpha(n) \in \alpha[n+1]$.
+
+If $\gamma = \delta + 1$, then $\alpha(n) = \beta + \omega^{\delta}n$ and $\delta \in \gamma[n + 1]$. Thus, by Lemma 15.18, $\alpha(n) \in \alpha[n + 1]$.
+
+(ii) Immediate from Lemma 15.18.
+
+The next proposition about Hardy functions is the reason for our excursion on ordinals below $\epsilon_{0}$.
+\par
+% Source PDF p. 271
+
+\noindent\textbf{Proposition 15.20}
+
+(i) Each of the Hardy functions $H_{\alpha}$ is increasing.
+
+(ii) If $\beta \in \alpha[n]$, then $H_{\beta}(n) < H_{\alpha}(n)$.
+
+\noindent\textit{Proof} We prove (i) and (ii) simultaneously by induction on $\alpha$.
+
+If $\alpha = 0$, then $H_0(x) = x$ is increasing and $0[n] = \emptyset$ so ii) is vacuously true.
+
+Suppose $\alpha = \gamma + 1$. Then $H_{\alpha}(x) = H_{\gamma}(x + 1)$. By induction, $H_{\gamma}$ is increasing. Thus $H_{\alpha}$ is increasing. Suppose $\beta \in \alpha[n] = \gamma[n] \cup \{\gamma\}$. If $\beta \in \gamma[n]$, then, by induction, $H_{\beta}(n) < H_{\gamma}(n)$. In either case, since $H_{\gamma}$ is increasing, $H_{\gamma}(n) < H_{\gamma}(n + 1) = H_{\alpha}(n)$. Thus (ii) holds.
+
+Finally, suppose $\alpha$ is a limit ordinal. By Corollary 15.19, $\alpha(n) \in \alpha[n+1] = \alpha(n+1)[n+1]$. Thus, by induction,
+
+\[
+H _ {\alpha} (n + 1) = H _ {\alpha (n + 1)} (n + 1) > H _ {\alpha (n)} (n + 1) > H _ {\alpha (n)} (n) = H _ {\alpha} (n).
+\]
+
+% Source PDF p. 272
+
+Thus $H_{\alpha}$ is increasing. Suppose $\beta \in \alpha[n] = \alpha(n)[n]$. Then, by induction,
+
+\[
+H _ {\beta} (n) <   H _ {\alpha (n)} (n) = H _ {\alpha} (n).
+\]
+
+Thus ii) holds.
+
+$□$
+
+The next concept gives an easy test for deciding if $\beta \in \alpha[n]$.
+\par
+% Source PDF p. 272
+
+\noindent\textbf{Definition 15.21} If $\alpha < \epsilon_0$, we inductively define $\tau(\alpha)$, the complexity of $\alpha$, as follows:
+
+\textbullet{} $\tau(0)=0.$
+
+\noindent\textbullet\enspace If $\alpha = \sum_{i=1}^{m} \omega^{\gamma_i} n_i$ is in Cantor normal form, then
+
+\[
+\tau (\alpha) = \max \{n _ {1}, \dots , n _ {m}, \tau (\gamma_ {1}), \dots , \tau (\gamma_ {n}) \}.
+\]
+
+Thus $\tau(\alpha)$ is the largest natural number $n$ needed to write $\alpha$ in Cantor normal form. For example, $\tau(\omega) = \tau(\omega^1) = 1$, while $\tau(\omega^{\omega^2} + \omega) = 2$.
+\par
+% Source PDF p. 272
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 15.22} Suppose $\beta < \alpha$ and $\tau(\beta) \leq n$. Prove that $\beta \in \alpha[n]$.
+
+\end{exercise}
+\par
+

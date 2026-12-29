@@ -1,0 +1,70 @@
+\subsection*{4.4.4 The Matching Polytope}\addcontentsline{toc}{subsection}{4.4.4 The Matching Polytope}
+% Source PDF p. 163
+
+Let $G = (V, E)$ be a graph. Corollary 4.19 states that, whenever $G$ is bipartite, its matching polytope is described by the nonnegativity constraints $x \geq 0$ and the degree constraints
+
+\[
+\sum_ {e \in \delta (v)} x _ {e} \leq 1, \quad v \in V.\tag{4.16}
+\]
+
+This statement does not carry through in the general case. For example, suppose G is just a triangle, with nodes $\{1,2,3\}$ and edges 12, 13, 23. The system formed by the degree and nonnegativity constraints is
+
+\[
+\begin{array}{c c c c c} x _ {1 2} & + x _ {1 3} & & \leq & 1 \\ x _ {1 2} & & + x _ {2 3} & \leq & 1 \\ & x _ {1 3} & + x _ {2 3} & \leq & 1 \\ & & x \geq 0. \end{array}
+\]
+
+% Source PDF p. 164
+
+Point $(1/2,1/2,1/2)$ is a vertex of the polytope described by the above constraints, which shows that these are not sufficient to describe the matching polytope of the triangle. What are the conditions not captured by the degree constraints in this example?
+
+For a graph $G = (V, E)$ and a set of nodes $U \subseteq V$, let $E[U] := \{uv \in E : u, v \in U\}$. Given a matching M of G, every edge of $M \cap E[U]$ covers two nodes of U. Since each node of U is covered by at most one edge of M, it follows that $|M \cap E[U]| \leq |U|/2$. If U has odd cardinality, this means that $|M \cap E[U]| \leq (|U| - 1)/2$. Thus the characteristic vector x of any matching must satisfy the blossom inequality
+
+\[
+\sum_ {e \in E [ U ]} x _ {e} \leq \frac {| U | - 1}{2}, \quad U \subseteq V, | U | \text { odd }.\tag{4.17}
+\]
+
+In the above example, the blossom inequality relative to the odd set $\{1,2,3\}$ would be $x_{12} + x_{13} + x_{23} \leq 1$. Adding this inequality cuts off the point $(1/2, 1/2, 1/2)$.
+
+Edmonds [124] showed that, in fact, adding the blossom inequalities to the nonnegativity and degree constraints is always sufficient to describe the matching polytope (Theorem 4.24).
+
+Recall that the perfect matching polytope of G is the convex hull of all characteristic vectors of perfect matchings. It is the face of the matching polytope of G obtained by setting the degree constraints at equality
+
+\[
+\sum_ {e \in \delta (v)} x _ {e} = 1, \quad v \in V.\tag{4.18}
+\]
+
+For the perfect matching polytope, the blossom inequalities (4.17) can be written in an equivalent form. Given an odd set $U \subseteq V$, summing (4.18) over all $v \in U$ gives $|U| = \sum_{v \in U} \sum_{e \in \delta(v)} x_e = \sum_{e \in \delta(U)} x_e + 2\sum_{e \in E[U]} x_e$. Subtracting the blossom inequality relative to $U$ multiplied by 2, we obtain the so-called odd cut inequality
+
+\[
+\sum_ {e \in \delta (U)} x _ {e} \geq 1, \quad U \subseteq V, | U | \text {   odd. }\tag{4.19}
+\]
+
+The odd cut inequalities define the same faces of the perfect matching polytope as the blossom inequalities. They express the fact that, for every odd set U, some node in U is matched to some node in $V \setminus U$ in every perfect matching. When U or $V \setminus U$ is a singleton, the odd cut inequality relative to U is implied by one of the degree constraints (4.18).
+\par
+% Source PDF p. 165
+
+\textbf{Theorem 4.23} (Perfect Matching Polytope Theorem). The perfect matching polytope of a graph $G = (V, E)$ is the set $\{x \in \mathbb{R}^E : x \geq 0, x \text{ satisfies (4.18)(4.19)}\}$.
+
+\emph{Proof.} Let $P(G) := \{x \in \mathbb{R}^{E} : x \geq 0, x \text{ satisfies (4.18)(4.19)}\}$. Clearly $P(G) \cap \mathbb{Z}^{E}$ is the set of characteristic vectors of the perfect matchings of G, therefore it suffices to show that $P(G)$ is an integral polytope. Assume not and let $G = (V, E)$ be a graph with $|V| + |E|$ smallest possible such that $P(G)$ is not an integral polytope. Let $\bar{x}$ be a fractional vertex of $P(G)$. By the minimality of G, G is connected and $0 < \bar{x}_{e} < 1$ for every edge $e \in E$. By Corollary 4.19 G is not bipartite. If $|V|$ is odd then $P(G) = \emptyset$ because the odd cut inequality relative to V implies $1 \leq \sum_{e \in \delta(V)} x_{e} = 0$, therefore $|V|$ must be even.
+
+We show next that $\sum_{e\in \delta (U)}\bar{x}_e = 1$ for some $U\subseteq V$ such that $|U|$ odd, $|U|\geq 3$, $|V\setminus U|\geq 3$. Suppose not. Since $\bar{x}_e > 0$ for every $e\in E$, $\bar{x}$ is the unique solution of the $|V|$ equalities (4.18). It follows that $|E|\leq |V|$. Then $G$ must be a tree plus possibly an edge, because $G$ is connected. Since $\bar{x}_e < 1$ for every $e\in E$ and $\bar{x}$ satisfies (4.18), it follows that every node of $G$ has degree at least 2, so $G$ is a cycle. Since $|V|$ is even, $G$ is an even cycle, contradicting the fact that $G$ is not bipartite.
+
+Let $U \subseteq V$ be an odd set such that $|U| \geq 3$, $|V \setminus U| \geq 3$, and $\sum_{e \in \delta(U)} \bar{x}_e = 1$. Let $G' = (V', E')$ be the graph obtained from $G$ by shrinking $U$ into a single node $v'$ (we identify the edges in $\delta_{G'}(v')$ with the original ones in $\delta_G(U)$, and we may create parallel edges). Analogously, let $G'' = (V'', E'')$ be the graph obtained by shrinking $V \setminus U$ into a single node $v''$. Since $|U| \geq 3$ and $|V \setminus U| \geq 3$, both $G', G''$ are smaller than $G$. By the minimality of $G$, both polytopes $P(G')$, $P(G'')$ are integral. Let $\bar{x}'$ and $\bar{x}''$ be the restrictions of $\bar{x}$ to the edges of $G'$, $G''$ respectively. Next we show that $\bar{x}' \in P(G')$ and $\bar{x}'' \in P(G'')$. By symmetry, it suffices to show that $\bar{x}' \in P(G')$. First observe that $\sum_{e \in \delta_{G'}(v')} \bar{x}_e' = \sum_{e \in \delta(U)} \bar{x}_e = 1$. Furthermore, consider $W' \subseteq V'$ such that $|W'|$ is odd. Let $W := W'$ if $v' \notin W'$, and $W := W' \setminus \{v'\} \cup U$ if $v' \in W'$. Then $\sum_{e \in \delta_{G'}(W')} \bar{x}_e' = \sum_{e \in \delta(W)} \bar{x}_e \geq 1$.
+
+It follows that $\bar{x}' \in P(G')$ and $\bar{x}'' \in P(G'')$, thus $\bar{x}'$ and $\bar{x}''$ can be written as convex combinations of incidence vectors of perfect matchings of $G'$ and $G''$. Equivalently, there is a positive integer $k$ such that $k\bar{x}'$ and $k\bar{x}''$ are the sum of $k$ incidence vectors of perfect matchings of $G'$ and $G''$, say $M_1', \ldots, M_k'$ and $M_1'', \ldots, M_k''$, respectively. Note that every edge $e \in \delta(U)$ is contained in exactly $k\bar{x}_e$ matchings among $M_1', \ldots, M_k'$ and $k\bar{x}_e$ matchings among $M_1'', \ldots, M_k''$. Thus we may relabel the indices so that $M_i' \cap \delta(U) = M_i'' \cap \delta(U)$ for $i = 1, \ldots, k$. If we define $M_i := M_i' \cup M_i''$, $i = 1, \ldots, k$, it follows that $M_{1}, \ldots, M_{k}$ are perfect matchings of G and $k\bar{x}$ is the sum of their incidence vectors. Hence $\bar{x}$ is a convex combination of incidence vectors of matchings of G, contradicting the assumption that $\bar{x}$ is a fractional vertex of $P(G)$. $\square$
+\par
+% Source PDF p. 166
+
+\textbf{Theorem 4.24} (Matching Polytope Theorem). The matching polytope of a graph $G = (V, E)$ is the set $\{x \in \mathbb{R}^E : x \geq 0, x \text{ satisfies (4.16)(4.17)}\}$.
+
+\emph{Proof.} Let $\tilde{G} = (\tilde{V},\tilde{E})$ be the graph defined by creating two disjoint copies of $G$ and connecting every pair of corresponding nodes. Formally, $\tilde{V} := V\cup V'$, where $V'$ contains a copy $v'$ of each node $v\in V$, and $\tilde{E} := E\cup E'\cup \{vv': v\in V\}$, where $E' := \{u'v': uv\in E\}$. The restriction to $G$ of a perfect matching of $\tilde{G}$ is a matching of $G$ and, conversely, any matching of $G$ can be extended to a perfect matching of $\tilde{G}$. Therefore the matching polytope of $G$ is the projection onto $\mathbb{R}^E$ of the perfect matching polytope $P(\tilde{G})$ of $\tilde{G}$.
+
+Thus, it suffices to show that, given $\bar{x} \in \mathbb{R}_+^E$, satisfying (4.16)(4.17), there exists $\tilde{x} \in P(\tilde{G})$ such that $\bar{x}_e = \tilde{x}_e$ for all $e \in E$. We define $\tilde{x} \in \mathbb{R}^{\tilde{E}}$ by $\tilde{x}_{uv} := \tilde{x}_{u'v'} := \bar{x}_{uv}$ for every $uv \in E$, and $\tilde{x}_{vv'} := 1 - \sum_{e \in \delta_G(v)} \bar{x}_e$ for every $v \in V$. By construction, $\tilde{x} \geq 0$ and $\sum_{e \in \delta_{\tilde{G}}(w)} \tilde{x}_e = 1$ for all $w \in \tilde{V}$. Let $\tilde{U} \subseteq \tilde{V}$ be an odd set. Let $U := \{v \in V : |\{v, v'\} \cap \tilde{U}| = 1\}$ and $T := \{v \in V : v, v' \in \tilde{U}\}$. Since $|\tilde{U}| = |U| + 2|T|$, $|U|$ is odd. Denoting $(U:T) := \{uv \in E : u \in U, v \in T\}$, one can verify that
+
+\[
+\sum_ {e \in \tilde {E} [ \tilde {U} ]} \tilde {x} _ {e} \leq \sum_ {e \in E [ U ]} \bar {x} _ {e} + 2 \sum_ {e \in E [ T ]} \bar {x} _ {e} + \sum_ {e \in (U: T)} \bar {x} _ {e} + \sum_ {v \in T} \tilde {x} _ {v v ^ {\prime}} \leq \frac {| U | - 1}{2} + | T | = \frac {| \tilde {U} | - 1}{2},
+\]
+
+where the second inequality follows from the fact that $\sum_{v\in T}\tilde{x}_{vv'} = |T| - 2\sum_{e\in E[T]}\bar{x}_e - \sum_{e\in \delta (T)}\bar{x}_e$. Now Theorem 4.23 implies that $\tilde{x}\in P(\tilde{G})$.
+\par
+

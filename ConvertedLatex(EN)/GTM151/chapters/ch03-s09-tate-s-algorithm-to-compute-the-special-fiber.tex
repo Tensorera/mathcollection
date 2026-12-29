@@ -1,0 +1,743 @@
+\section*{§9. Tate's Algorithm to Compute the Special Fiber}\addcontentsline{toc}{section}{§9. Tate's Algorithm to Compute the Special Fiber}
+% Source PDF p. 373
+
+\[
+\fitformula{\sum_ {j = t + 4} ^ {r} n _ {j} F _ {j} \cdot F _ {t + 3} = 2 n _ {t + 3} - \frac {t + 2}{2} = \left\{ \begin{array}{l l} (2 - t) / 2 & \text {if} n _ {t + 3} = 1, \\ (6 - t) / 2 & \text {if} n _ {t + 3} = 2, \end{array} \right.}
+\]
+
+since $F_{t + 2} \cdot F_{t + 3} = 1$ and $n_{t + 2} = (t + 2)/2$. But the sum is non-negative, and $t$ is even and $\geq 3$ by assumption, so we must have
+
+\[
+t = 4 \mathrm{or} 6 \quad \mathrm{and} \quad n _ {t + 3} = 2.
+\]
+
+If t = 6, then there are no additional components, and Figure 4.6(d) is exactly Type II*. Finally, if t = 4, then there is one more component $F_{t+4}$ hitting $F_{t+3}$, and its multiplicity is $n_{t+4} = 1$. This gives Type III*, which completes the proof of Theorem 8.2. \hfill$\square$
+\par
+
+\section*{§9. Tate's Algorithm to Compute the Special Fiber}\addcontentsline{toc}{section}{§9. Tate's Algorithm to Compute the Special Fiber}
+% Source PDF p. 373
+
+In this section we are going to describe an algorithm of Tate which computes, among other things, the reduction type of an elliptic curve given by a Weierstrass equation. We set the following notation, which will be used throughout this section.
+
+R a discrete valuation ring with maximal ideal p, uniformizing element $\pi$, fraction field K, perfect residue field k of characteristic p, and normalized valuation v.
+
+$E / K$ an elliptic curve given by a Weierstrass equation
+
+\[
+E: y ^ {2} + a _ {1} x y + a _ {3} y = x ^ {3} + a _ {2} x ^ {2} + a _ {4} x + a _ {6}.
+\]
+
+$\mathcal{C} / R$ a minimal proper regular model of $E$ over $R$ (4.5b).
+
+$\mathcal{E} / R$ the largest subscheme of $\mathcal{C} / R$ which is smooth over $R$ (6.1.1). Note that $\mathcal{E} / R$ is a Néron model for $E / K$ (6.1).
+
+$\tilde{\mathcal{C}} / k = \mathcal{C} \times_{R} k$, the special fiber of $\mathcal{C}$.
+
+$\tilde{\mathcal{E}} / k = \mathcal{E} \times_{R} k$, the special fiber of $\mathcal{E}$. It is a group variety over $k$.
+
+$\mathcal{E}^0 /R$ the identity component of $\mathcal{E}$ (6.1.2); that is, $\mathcal{E}^0$ is the open subset of $\mathcal{E}$ obtained by discarding the non-identity components of the special fiber. It is a subgroup scheme of $\mathcal{E}$ (exercise 4.25).
+
+$\tilde{\mathcal{E}}^0 /k$ the identity component of the group variety $\tilde{\mathcal{E}} /k$ (1.5c).
+
+Tate's algorithm is essentially a set of instructions for computing $\mathcal{C}$ and $\mathcal{E}$ from a given Weierstrass equation. For this reason its statement as a formal theorem has the unsatisfying form: "The following 11 step procedure leads to the stated results." So before we describe the algorithm itself, we want to give two corollaries. This will serve to explain (if not to excuse) why the following results are called "corollaries," when in fact they are really conclusions which can be deduced from the description and validity of Tate's algorithm.
+\par
+% Source PDF p. 374
+
+\noindent\textbf{Corollary 9.1.} Take a minimal Weierstrass equation for E/K, and let $W \subset P_{R}^{2}$ be the closed subscheme defined by this equation. Further, let $W^{0}/R$ be the largest subscheme of W which is smooth over R. Then $W^{0} \cong E^{0}$; that is, $W^{0}$ is the identity component of a Néron model for E/K.
+\par
+% Source PDF p. 374
+
+\noindent\textbf{Corollary 9.2.} Take a minimal Weierstrass equation for $E / K$. We recall from [AEC, VII §2] the following notation:
+
+$\tilde{E} / k$ the reduction of the given Weierstrass equation modulo $\mathfrak{p}$.
+
+$\tilde{E}_{\mathrm{ns}}(k)$ the set of non-singular points of $\tilde{E}(k)$.
+
+$E_0(K) = \{P\in E(K):\tilde{P}\in \tilde{E} (k)_{\mathrm{ns}}\}$, the set of points of $E(K)$ with non-singular reduction.
+
+$E_{1}(K) = \{P\in E(K):\tilde{P} = \tilde{O}\}$, the set of points of $E(K)$ which reduce to the identity element.
+
+Further, let
+
+\[
+\fitformula{\mathcal {E} ^ {1} (R) = \left\{\sigma \in \mathcal {E} (R): \sigma (\mathfrak {p}) = \tilde {O} \in \tilde {\mathcal {E}} (k) \right\}.}
+\]
+
+The isomorphism $E(K) \cong \mathcal{E}(R)$ described in (5.1.3) induces the following identifications:
+
+(a)
+
+\[
+\fitformula{\begin{array}{c c c c c} E (K) & \supset & E _ {0} (K) & \supset & E _ {1} (K) \\ \| & & \| & & \| \\ \mathcal {E} (R) & \supset & \mathcal {E} ^ {0} (R) & \supset & \mathcal {E} ^ {1} (R). \end{array}}
+\]
+
+(b)
+
+\[
+\fitformula{\begin{array}{c c c c c} E (K) / E _ {0} (K) & \cong & \mathcal {E} (R) / \mathcal {E} ^ {0} (R) & \hookrightarrow & \tilde {\mathcal {E}} (k) / \tilde {\mathcal {E}} ^ {0} (k) \\ \Big \uparrow & & \Big \uparrow & & \Big \uparrow \\ E (K) / E _ {1} (K) & \cong & \mathcal {E} (R) / \mathcal {E} ^ {1} (R) & \hookrightarrow & \tilde {\mathcal {E}} (k). \end{array}}
+\]
+
+If $K$ is complete, or even merely Henselian, then both inclusions in (b) are isomorphisms.
+
+(c) $\tilde{E}_{\mathrm{ns}}(k)=\tilde{\mathcal{E}}^{0}(k).$
+
+(d) The group $E(K)/E_{0}(K)$ is finite. More precisely, if E has split multiplicative reduction, then $E(K)/E_{0}(K)$ is a cyclic group of order $-v(j(E))$; otherwise, $E(K)/E_{0}(K)$ has order 1, 2, 3, or 4.
+
+\noindent\textbf{Remark 9.2.1.} Note that Corollary 9.2(d) is exactly [AEC, VII.6.1], a result which was left unproven in [AEC]. The fact that $E(K)/E_{0}(K)$ is finite, even if the residue field k is infinite, played an important role in the proof of the criterion of Néron-Ogg-Shafarevich [AEC, VII.7.1], and we will use it again in the next section (10.2) when we prove a generalization of this criterion.
+
+% Source PDF p. 375
+
+\noindent\textbf{Remark 9.2.2.} Corollary 9.2 can be used to bound the torsion subgroup of an elliptic curve defined over a local field or a number field. Continuing with the notation set at the beginning of this section, we recall from [AEC, VII.3.1(a)] that the subgroup $E_1(K)$ contains no prime-to- $p$ torsion, since it is isomorphic to the formal group of $E$. Suppose now that $E$ has additive reduction. Then $\tilde{\mathcal{E}}^0 (k) = \tilde{E}_{\mathrm{ns}}(k) = k^+$ is a $p$-group from (9.2c), whereas the quotient $E(K) / E_0(K) \cong \tilde{\mathcal{E}}(k) / \tilde{\mathcal{E}}^0 (k)$ is a group of order 1, 2, 3, or 4 from (9.2d). Using these facts and the exact sequences
+
+\[
+\fitformula{\begin{array}{c c c c c c c c c} 0 & \longrightarrow & E _ {1} (K) & \longrightarrow & E _ {0} (K) & \longrightarrow & \tilde {\mathcal {E}} ^ {0} (k), \\ 0 & \longrightarrow & E _ {0} (K) & \longrightarrow & E (K) & \longrightarrow & E (K) / E _ {0} (K) & \longrightarrow & 0, \end{array}}
+\]
+
+we conclude that if E/K has additive reduction, then $E(K)_{\mathrm{tors}}$ has order $ap^{e}$ for some $a \in \{1, 2, 3, 4\}$ and some $e \geq 0$.
+
+Now consider an elliptic curve E defined over a number field K. The torsion subgroup of $E(K)$ injects into the torsion subgroup of $E(K_{\mathfrak{p}})$ for each completion of K, so the local estimate we just proved can often be used to obtain strong global estimates. For example, suppose that E has additive reduction at primes $p_{1}, p_{2}$ of K with distinct residue characteristics $p_{1}, p_{2}$. Then $E(K)_{\mathrm{tors}}$ has order dividing 12, and if $p_{1} \geq 5$, then $E(K)_{\mathrm{tors}}$ has order at most 4.
+
+Tate's algorithm, which we are now going to describe, computes the following quantities associated to the elliptic curve $E / K$:
+
+Type the reduction type of the special fiber $\tilde{\mathcal{C}}$ over the algebraic closure $\bar{k}$ of $k$. We will use the Kodaira symbols (8.2) to describe the reduction type.
+
+$m(E / K)$ the number of components, defined over $\bar{k}$ and counted without multiplicity, on the special fiber $\tilde{\mathbb{C}}$.
+
+$v(\mathcal{D}_{E / K})$ the valuation of the minimal discriminant of $E / K$.
+
+$f(E / K)$ the exponent of the conductor of $E / K$. This quantity will be defined in §10, but for now we note that it can be computed using Ogg's formula (11.1),
+
+\[
+f (E / K) = v (\mathcal {D} _ {E / K}) - m (E / K) + 1.
+\]
+
+$c(E / K)$ the order of the group of components $\tilde{\mathcal{E}} (k) / \tilde{\mathcal{E}}^0 (k)$. Equivalently, $c(E / K)$ is the number of components of the special fiber $\tilde{\mathcal{C}}$ which have multiplicity 1 and are defined over $k$.
+
+To ease notation, we will sometimes write
+
+\[
+m = m (E / K), \quad f = f (E / K), \quad c = c (E / K),
+\]
+
+when the curve E and field K are clear from the context.
+
+% Source PDF p. 376
+
+\noindent\textbf{Remark 9.3.} If K is a complete local field, then (9.2b) says that $c(E/K)$ equals the order of $E(K)/E_{0}(K)$. This quantity is the so-called Birch-Swinnerton-Dyer “fudge factor.” It is a sort of p-adic period and appears in the conjectural formula for the leading coefficient of $L(E,s)$ around s=1 [AEC, C.16.5]. See Tate [2, §5] for details.
+
+Tate's Algorithm 9.4. (Tate [2]) The following algorithm computes the reduction type, the values of $m(E / K)$, $v(\mathcal{D}_{E / K})$, $f(E / K)$, and $c(E / K)$, and the various other quantities described during the course of the algorithm.
+
+\noindent\textbf{Remark 9.4.1.} At the conclusion of Tate's algorithm, one obtains a minimal Weierstrass equation for the given elliptic curve. In practice, however, it is considerably easier to implement Tate's algorithm if one knows, a priori, that the initial Weierstrass equation is minimal. Further, if one only wants a minimal equation and is not interested in computing other quantities, such as the reduction type, then there are easier methods available. For example, if the characteristic $p$ of $k$ satisfies $p \geq 5$, then a given Weierstrass equation is minimal if and only if either $v(c_4) < 4$ or $v(c_6) < 6$. In general, one can use a short algorithm of Laska [1] to find a minimal Weierstrass equation. See also exercise 4.36 for another method.
+
+\noindent\textbf{Remark 9.4.2.} In the case that the residue field k is algebraically closed, we have assembled information about the various reduction types in Table 4.1. This table is taken, with minor modifications, from Tate [2, §6]. Notice that if $\text{char}(k) \neq 2, 3$, then everything about E (reduction type, exponent of conductor, group of components $E(K)/E_{0}(K)$) can be read off from Table 4.1 once one has a minimal Weierstrass equation for E/K.
+
+Our description of Tate's algorithm follows very closely Tate's exposition [2]. The idea is to begin with an arbitrary Weierstrass equation
+
+\[
+E: y ^ {2} + a _ {1} x y + a _ {3} y = x ^ {3} + a _ {2} x ^ {2} + a _ {4} x + a _ {6}
+\]
+
+for E/K and manipulate it to produce a minimal proper regular model C. Once we have this model, we will be able to read off all of the information we want. As we go along we will be making various assumptions. These assumptions are cumulative, and will be boxed for clarity. We will delay the proofs of the various steps until after describing the complete algorithm.
+
+Making a change of variables, we may assume that the Weierstrass equation has coefficients $\boxed{a_1, a_2, a_3, a_4, a_6 \in R}$. We let
+
+\[
+\fitformula{b _ {2} = a _ {1} ^ {2} + 4 a _ {2}, \quad b _ {4} = a _ {1} a _ {3} + 2 a _ {4}, \quad b _ {6} = a _ {3} ^ {2} + 4 a _ {6},}
+\]
+
+\[
+\fitformula{b _ {8} = a _ {1} ^ {2} a _ {6} + 4 a _ {2} a _ {6} - a _ {1} a _ {3} a _ {4} + a _ {2} a _ {3} ^ {2} - a _ {4} ^ {2} = (b _ {2} b _ {6} - b _ {4} ^ {2}) / 4,}
+\]
+
+\[
+\Delta = - b _ {2} ^ {2} b _ {8} - 8 b _ {4} ^ {3} - 2 7 b _ {6} ^ {2} + 9 b _ {2} b _ {4} b _ {6}
+\]
+
+% Source PDF p. 377
+
+\begin{center}
+\begin{adjustbox}{max width=\linewidth,max totalheight=.85\textheight}
+\begin{tabular}{ccccccccccc}
+\toprule
+Kodaira symbol & $I_0$ & $I_n$  $(n \ge 1)$ & II & III & IV & $I_0^*$ & $I_n^*$  $(n \ge 1)$ & IV* & III* & II* \\
+Special fiber  $\tilde{C}$ (The numbers indicate multiplicities) & \includegraphics[width=2cm,height=1.35cm,keepaspectratio]{images/312f00d9c3039f0f19ea2b0f3d5b18dcb20c83e5cffa1399d8bdb48f8bd1085a.jpg} & \includegraphics[width=2cm,height=1.35cm,keepaspectratio]{images/3dbbd654322c57695230a96ac4fffc8f3b5b91b96b5664c1d30c99417051b97d.jpg} & \includegraphics[width=2cm,height=1.35cm,keepaspectratio]{images/2393ef90b7c5129e17a5dbbf497ed3691dc3368f868593c1b5b2e754f74ee34e.jpg} & \includegraphics[width=2cm,height=1.35cm,keepaspectratio]{images/b5c87de0029eea1e8aeeb9af9b88ca97d67245e5e33320140948a14ae1e97f77.jpg} & \includegraphics[width=2cm,height=1.35cm,keepaspectratio]{images/1c7187f9a520cdbaeb34c251ce9fcb5a37345291ec8e4968903c16aec223aff8.jpg} & \includegraphics[width=2cm,height=1.35cm,keepaspectratio]{images/93f5c68a4ffbffa73d46957e85f640061974e660e5ca8237ec13bf2f683c18c2.jpg} & 1\includegraphics[width=2cm,height=1.35cm,keepaspectratio]{images/ad162489d96ebb9960079110303be4f4823114779e650bd9f18264939423397c.jpg}1 & \includegraphics[width=2cm,height=1.35cm,keepaspectratio]{images/b4bd3e37acc8bbcacca751a7bdf38b95bb1bca54a24b5d4c79903b3da87da6fc.jpg} & \includegraphics[width=2cm,height=1.35cm,keepaspectratio]{images/610d05e6710a7bb3f023ef432ac7eccbe26a40cf28cb6cc792fe974cbb5665d4.jpg} & \includegraphics[width=2cm,height=1.35cm,keepaspectratio]{images/7892c1705a91da15aba01d93440ea52d59ce21f2fd09c17be1904879fe85be08.jpg} \\
+m = number of irred. components & 1 & n & 1 & 2 & 3 & 5 & 5+n & 7 & 8 & 9 \\
+$E(K)/E_0(K) \cong \tilde{E}(k)/\tilde{E}^0(k)$ & (0) & $\frac{\mathbb{Z}}{n\mathbb{Z}}$ & (0) & $\frac{\mathbb{Z}}{2\mathbb{Z}}$ & $\frac{\mathbb{Z}}{3\mathbb{Z}}$ & $\frac{\mathbb{Z}}{2\mathbb{Z}} \times \frac{\mathbb{Z}}{2\mathbb{Z}}$ & $\frac{\frac{\mathbb{Z}}{2\mathbb{Z}} \times \frac{\mathbb{Z}}{2\mathbb{Z}}}{n \text{ even}}$  $\frac{\mathbb{Z}}{\frac{4\mathbb{Z}}{n \text{ odd}}}$ & $\frac{\mathbb{Z}}{3\mathbb{Z}}$ & $\frac{\mathbb{Z}}{2\mathbb{Z}}$ & (0) \\
+$\tilde{E}^0(k)$ & $\tilde{E}(k)$ & $k^*$ & $k^+$ & $k^+$ & $k^+$ & $k^+$ & $k^+$ & $k^+$ & $k^+$ & $k^+$ \\
+\multicolumn{11}{c}{Entries below this line only valid for  $\text{char}(k) = p$  as indicated} \\
+$\text{char}(k) = p$ &  &  & p\ensuremath{≠}2,3 & p\ensuremath{≠}2 & p\ensuremath{≠}3 & p\ensuremath{≠}2 & p\ensuremath{≠}2 & p\ensuremath{≠}3 & p\ensuremath{≠}2 & p\ensuremath{≠}2,3 \\
+$v(\mathcal{D}_{E/K})$ (discriminant) & 0 & n & 2 & 3 & 4 & 6 & 6+n & 8 & 9 & 10 \\
+$f(E/K)$ (conductor) & 0 & 1 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+behavior of j & v(j)\ensuremath{≥}0 & v(j)=-n & $\tilde{j} = 0$ & $\tilde{j} = 1728$ & $\tilde{j} = 0$ & v(j)\ensuremath{≥}0 & v(j)=-n & $\tilde{j} = 0$ & $\tilde{j} = 1728$ & $\tilde{j} = 0$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{center}
+
+\begin{center}\small Table 4.1: A Table of Reduction Types\end{center}
+
+% Source PDF p. 378
+
+be the usual quantities [AEC, III §1] associated to the given Weierstrass equation.
+
+It is not necessary to assume that the original Weierstrass equation is minimal. When the algorithm terminates, the resulting Weierstrass equation will be minimal, so its discriminant will equal $v(\mathcal{D}_{E/K})$. Further, we will see that the smooth part of the final Weierstrass equation, considered as a scheme over R, is the identity component of C, which will prove (9.1). Step 1. If $\pi \nmid \Delta$, then the special fiber $\tilde{E}/k$ is an elliptic curve, and we have
+
+\[
+\text { Type   } I _ {0}, \quad v (\Delta) = 0, \quad m = 1, \quad f = 0, \quad c = 1.
+\]
+
+Step 2. Assume $\boxed{\pi|\Delta}$. This means that $\tilde{E}$ has a singular point. Make a change of variables to move the singular point to $(0,0)$. Then $\boxed{\pi|a_3, a_4\text{ and }a_6}$. If $\pi\nmid b_2$, then we have Type $\mathrm{I}_n$ with $n = v(\Delta)$. More precisely, let $k'$ be the splitting field over $k$ of the polynomial $T^2 + a_1T - a_2$. Then we have
+
+\[
+\mathrm{TypeI} _ {n}, \quad v (\Delta) = n \geq 1, \quad m = n, \quad f = 1.
+\]
+
+Further, if $k' = k$, then E has split multiplicative reduction,
+
+\[
+\tilde {\mathcal {E}} ^ {0} (k) \cong k ^ {*} \quad \text { and } \quad c = n;
+\]
+
+whereas if $k' \neq k$, then E has non-split multiplicative reduction,
+
+\[
+\fitformula{\tilde {\mathcal {E}} ^ {0} (k) \cong \{\alpha \in k ^ {\prime}: \mathrm{N} _ {k} ^ {k ^ {\prime}} (\alpha) = 1 \} \quad \text {and} \quad c = \left\{ \begin{array}{l l} 1 & \text {if n is odd,} \\ 2 & \text {if n is even.} \end{array} \right.}
+\]
+
+From now on, $\tilde{E}$ has a cusp and $\boxed{\tilde{\mathcal{E}}^0(k)\cong k^+}$. We are going transform the Weierstrass equation so as to make the $a_i$ 's more and more divisible by $\pi$. To keep track, we introduce the convenient notation
+
+\[
+a _ {i, r} = \pi^ {- r} a _ {i}.
+\]
+
+Step 3. Assume now that $\boxed{\pi|b_2}$. If $\pi^2 \nmid a_6$, then
+
+\[
+\text { Type   II }, \quad m = 1, \quad f = v (\Delta), \quad c = 1.
+\]
+
+Step 4. Assume that $\boxed{\pi^2 | a_6}$ (which implies that $\pi^2 | b_6$ and $\pi^2 | b_8$). If $\pi^3 \nmid b_8$, then
+
+\[
+\text { Type   III }, \quad m = 2, \quad f = v (\Delta) - 1, \quad c = 2.
+\]
+
+Step 5. Assume that $\boxed{\pi^3|b_8}$ (which implies that $\pi^2 |b_4$). If $\pi^3\nmid b_6$, then Type IV. Let $k'$ be the splitting field over $k$ of $T^2 + a_{3,1}T - a_{6,2} = 0$. Then
+
+\[
+\fitformula{\text { Type   IV }, \quad m = 3, \quad f = v (\Delta) - 2, \quad c = \left\{ \begin{array}{l l} 3 & \text { if } k ^ {\prime} = k, \\ 1 & \text { if } k ^ {\prime} \neq k. \end{array} \right.}
+\]
+
+% Source PDF p. 379
+
+Step 6. Assume that $\boxed{\pi^3|b_6}$. Then we can change coordinates to get
+
+\[
+\fitformula{\boxed {\pi | a _ {1} \text { and } a _ {2}, \quad \pi^ {2} | a _ {3} \text { and } a _ {4}, \quad \text { and } \pi^ {3} | a _ {6}.}}
+\]
+
+More precisely, the boxed assumptions up to this point show that we can factor
+
+\[
+\fitformula{\begin{array}{c} Y ^ {2} + a _ {1} Y - a _ {2} \equiv (Y - \alpha) ^ {2} (\mathrm{mod} \pi), \\ Y ^ {2} + a _ {3, 1} Y - a _ {6, 2} \equiv (Y - \beta) ^ {2} (\mathrm{mod} \pi), \end{array}}
+\]
+
+and then the substitution $y' = y + \alpha x + \beta \pi$ will have the desired effect. Having done this, we consider the factorization over $\bar{k}$ of the polynomial
+
+\[
+P (T) = T ^ {3} + a _ {2, 1} T ^ {2} + a _ {4, 2} T + a _ {6, 3}.
+\]
+
+To assist in explicit computations, we note that P has discriminant
+
+\[
+\fitformula{\operatorname{Disc} (P) = \pi^ {- 6} (- 4 a _ {2} ^ {3} a _ {6} + a _ {2} ^ {2} a _ {4} ^ {2} - 4 a _ {4} ^ {3} - 2 7 a _ {6} ^ {2} + 1 8 a _ {2} a _ {4} a _ {6}).}
+\]
+
+If $P(T)$ has distinct roots in $\bar{k}$ (i.e., if $\pi \nmid \operatorname{Disc}(P)$), then
+
+\[
+\fitformula{\text { Type   } \mathrm{I} _ {0} ^ {*}, \quad m = 5, \quad f = v (\Delta) - 4, \quad c = 1 + \# \{\alpha \in k: P (\alpha) = 0 \}.}
+\]
+
+Step 7. If $P(T)$ has one simple root and one double root in $\bar{k}$, then
+
+\[
+\fitformula{\text { Type   } \mathrm{I} _ {n} ^ {*}, \quad m = n + 5, \quad f = v (\Delta) - 4 - n, \quad c = 2 \text {   or   } 4.}
+\]
+
+If $p \neq 2$, then $n = v(\Delta) - 6$, so $m = v(\Delta) - 1$ and f = 2. For arbitrary p, one can calculate the values of n and c using the following subprocedure to Step 7.
+
+Step 7. (Subprocedure) Translate $x$ so that the double root of $P(T)$ is $T = 0$. Then $\pi^2 \nmid a_2, \pi^3 |a_4$, and $\pi^4 |a_6$. If the polynomial $Y^2 + a_{3,2}Y - a_{6,4}$ has distinct roots in $\bar{k}$, let $k'$ be its splitting field. Then
+
+\[
+\fitformula{\text { Type   } \mathrm{I} _ {1} ^ {*}, \quad m = 6, \quad f = v (\Delta) - 5, \quad c = \left\{ \begin{array}{l l} 4 & \text { if   } k ^ {\prime} = k, \\ 2 & \text { if   } k ^ {\prime} \neq k. \end{array} \right.}
+\]
+
+If $Y^{2} + a_{3,2}Y - a_{6,4}$ has a double root in $\bar{k}$, translate y so that the root is Y = 0. Then $\pi^{3}|a_{3}$ and $\pi^{5}|a_{6}$. If the polynomial $a_{2,1}X^{2} + a_{4,3}X + a_{6,5}$ has distinct roots in $\bar{k}$, let $k'$ be its splitting field. Then
+
+\[
+\fitformula{\text { Type   } \mathrm{I} _ {2} ^ {*}, \quad m = 7, \quad f = v (\Delta) - 6, \quad c = \left\{ \begin{array}{l l} 4 & \text { if   } k ^ {\prime} = k, \\ 2 & \text { if   } k ^ {\prime} \neq k. \end{array} \right.}
+\]
+
+% Source PDF p. 380
+
+If $a_{2,1}X^{2}+a_{4,3}X+a_{6,5}$ has a double root in $\bar{k}$, translate x so that the root is X=0. Then $\pi^{4}|a_{4}$ and $\pi^{6}|a_{6}$. If the polynomial $Y^{2}+a_{3,3}Y-a_{6,6}$ has distinct roots in $\bar{k}$, let $k'$ be its splitting field. Then
+
+\[
+\fitformula{\text {Type} \mathrm{I} _ {3} ^ {*}, \quad m = 8, \quad f = v (\Delta) - 7, \quad c = \left\{ \begin{array}{l l} 4 & \text {if} k ^ {\prime} = k, \\ 2 & \text {if} k ^ {\prime} \neq k. \end{array} \right.}
+\]
+
+If $Y^{2} + a_{3,3}Y - a_{6,6}$ has a double root in $\bar{k}$, etc. Continue this procedure until the quadratic polynomial which appears has distinct roots in $\bar{k}$. The process will terminate because after each two steps we have will have forced $a_{3}$, $a_{4}$, and $a_{6}$ to each be divisible by at least one additional power of $\pi$. This means that $b_{4}$, $b_{6}$, and $b_{8}$ are also divisible by at least one additional power of $\pi$, and hence the same is true of $\Delta$. But the discriminant $\Delta$ is invariant under all of the translations involved, so the process will stop.
+
+Step 8. Suppose now that $P(T)$ has a triple root in $\bar{k}$. Making a translation on $x$, we may assume that the root is $T = 0$, which means that $\boxed{\pi^2 |a_2, \pi^3 |a_4, \text{and } \pi^4 |a_6}$. If the polynomial $Y^2 + a_{3,2}Y - a_{6,4}$ has distinct roots in $\bar{k}$, let $k'$ be its splitting field. Then
+
+\[
+\fitformula{\text { Type   IV } ^ {*}, \quad m = 7, \quad f = v (\Delta) - 6, \quad c = \left\{ \begin{array}{l l} 3 & \text { if   } k ^ {\prime} = k, \\ 1 & \text { if   } k ^ {\prime} \neq k. \end{array} \right.}
+\]
+
+Step 9. Suppose now that $Y^2 + a_{3,2}Y - a_{6,4}$ has a double root in $\bar{k}$. Making a translation on $y$, we may assume that the root is $Y = 0$, which means that $\boxed{\pi^3 |a_3 \text{ and } \pi^5 |a_6}$. If $\pi^4 \nmid a_4$, then
+
+\[
+\text { Type   III } ^ {*}, \quad m = 8, \quad f = v (\Delta) - 7, \quad c = 2.
+\]
+\par
+% Source PDF p. 380
+
+Step 10. Suppose that $\boxed{\pi^4 | a_4}$. If $\pi^6 \nmid a_6$, then
+
+\[
+\text { Type   II } ^ {*}, \quad m = 9, \quad f = v (\Delta) - 8, \quad c = 1.
+\]
+
+Step 11. Finally, suppose that $\boxed{\pi^6 |a_6}$. Then the original Weierstrass equation was not minimal. The substitution $(x,y) = (\pi^2 x',\pi^3 y')$ leads to the equation
+
+\[
+\fitformula{y ^ {\prime 2} + a _ {1, 1} x ^ {\prime} y ^ {\prime} + a _ {3, 3} y ^ {\prime} = x ^ {\prime 3} + a _ {2, 2} x ^ {\prime 2} + a _ {4, 4} x ^ {\prime} + a _ {6, 6}}
+\]
+
+with coefficients in R and discriminant $\Delta' = \pi^{-12}\Delta$. Go back to Step 1 and begin the algorithm again with this new equation. Note that we can only get to Step 11 a finite number of times, since each time we get here, the discriminant of the original Weierstrass equation must be divisible by an additional factor of $\pi^{12}$. Therefore the algorithm will terminate.
+
+% Source PDF p. 381
+
+This concludes our description of Tate's algorithm. We are now going to give some indication of why the various steps in Tate's algorithm yield the stated conclusions. The idea is to start with the given Weierstrass equation and perform a sequence of blow-ups to produce a minimal regular model for $E$. In practice, we will really only need to carry out the blowing-up process until we are able to recognize which type of fiber is emerging.
+
+Let $\mathcal{W} \subset \mathbb{P}_R^2$ be the scheme defined by the given Weierstrass equation, and let $\mathcal{W}^0 / R$ be the largest subscheme of $\mathcal{W}$ that is smooth over $R$. In other words, $\mathcal{W}^0$ is formed by removing from $\mathcal{W}$ all singular points (if any) on its special fiber $\widetilde{\mathcal{W}}$. Just as in the description of Tate's algorithm, we will put a box around cumulative assumptions as we make them.
+
+Proof of Step 1. The condition $\pi \nmid \Delta$ means that the special fiber $\mathcal{W}$ is non-singular, so $\mathcal{W}$ itself is smooth over $R$. Hence $\mathcal{E} = \mathcal{C} = \mathcal{W}$, which shows that the special fiber is of Type $\mathrm{I}_0$.
+
+We assume now that $\left\lfloor\pi|\Delta\right\rfloor$, which means that the reduction $\tilde{E}$ has a singular point. (Equivalently, the special fiber $\widetilde{W}$ is singular.) Making a linear change of variables, we may assume that the singular point is $(0,0)\in\widetilde{E}$. This means that if we write
+
+\[
+f (x, y) = y ^ {2} + a _ {1} x y + a _ {3} y - x ^ {3} - a _ {2} x ^ {2} - a _ {4} x - a _ {6},
+\]
+
+then $f(0,0) \equiv 0 \pmod{\pi}$, and further both partial derivatives $(\partial f / \partial x)(0,0)$ and $(\partial f / \partial y)(0,0)$ vanish modulo $\pi$. Hence $\overline{\left|\pi|a_3,a_4,a_6\right|}$.
+
+Proof of Step 2. This is the case that $E$ has multiplicative reduction. We are going to leave it to the reader (exercise 4.37) to perform the blow-ups necessary to resolve the singularity in this case. At the end of this section (9.6) we will briefly explain another approach to analyzing multiplicative reduction using Tate's analytic models for elliptic curves over complete local fields. We will also prove the following lemma which covers Types $I_1$ and II.
+\par
+% Source PDF p. 381
+
+\noindent\textbf{Lemma 9.5.} Let R be a discrete valuation ring with fraction field K, let E/K be an elliptic curve given by a Weierstrass equation
+
+\[
+y ^ {2} + a _ {1} x y + a _ {3} y = x ^ {3} + a _ {2} x ^ {2} + a _ {4} x + a _ {6}
+\]
+
+with coefficients in $R$, let $\mathcal{W} \subset \mathbb{P}_R^2$ be the $R$-scheme defined by this equation, and let $\mathcal{W}^0 / R$ be the largest subscheme of $\mathcal{W}$ that is smooth over $R$.
+
+(a) If $v(\Delta) = 1$, then $\mathcal{W}$ is regular, $\mathcal{C} = \mathcal{W}$, and $\mathcal{E} = \mathcal{W}^0$. The curve $E$ has Type $I_1$ reduction.
+
+(b) If $\pi |a_3,a_4,a_6$ and $\pi^2\nmid a_6$, then $\mathcal{W}$ is regular, $\mathcal{C} = \mathcal{W}$, and $\mathcal{E} = \mathcal{W}^0$. The curve $E$ has Type $I_{1}$ reduction if $\pi \nmid b_{2}$, and Type II reduction if $\pi |b_{2}$.
+
+\noindent\textbf{PROOF.} (a) As described above, the fact that $\pi|\Delta$ means that we can make a linear change of variables to get $\pi|a_{3}, a_{4}, a_{6}$. This implies that $\pi|b_{4}, b_{6}, b_{8}$.
+
+% Source PDF p. 382
+
+If we make the assumption that $v(\Delta) = 1$, then we must have $v(b_{8}) = 1$, since all of the other terms in the formula for $\Delta$ are divisible by at least $\pi^{2}$. Writing $b_{8}$ in the form
+
+\[
+\fitformula{b _ {8} = b _ {2} a _ {6} - a _ {1} a _ {3} a _ {4} + a _ {2} a _ {3} ^ {2} - a _ {4} ^ {2} \equiv b _ {2} a _ {6} \pmod {\pi^ {2}},}
+\]
+
+we find that if $v(\Delta) = 1$, then $v(a_6) = 1$ and $\pi \nmid b_2$.
+
+We now drop the assumption that $v(\Delta) = 1$ and prove that W is regular assuming only that $\pi|a_{3}, a_{4}, a_{6}$ and $\pi^{2} \nmid a_{6}$. This will verify the first statements in both (a) and (b). We need to prove that W is regular at the singular point $(0,0) \in \widehat{\mathcal{W}}$ on its special fiber. In other words, if we let $\mathfrak{m} = (\pi, x, y)$ be the maximal ideal corresponding to the singular point on the special fiber, then we must show that the local ring of W at m,
+
+\[
+\fitformula{\mathcal {O} _ {\mathcal {W}, \mathfrak {m}} = \frac {R [ x , y ] _ {\mathfrak {m}}}{(y ^ {2} + a _ {1} x y + a _ {3} y - x ^ {3} - a _ {2} x ^ {2} - a _ {4} x - a _ {6})},}
+\]
+
+is a regular local ring. By assumption, $v(a_{6}) = 1$, so $a_{6}$ is a uniformizer for R. On the other hand, $a_{6}$ is in the ideal of $O_{W,m}$ generated by x and y, since
+
+\[
+\fitformula{a _ {6} = y ^ {2} + a _ {1} x y + a _ {3} y - x ^ {3} - a _ {2} x ^ {2} - a _ {4} x \in x \mathcal {O} _ {\mathcal {W}, \mathfrak {m}} + y \mathcal {O} _ {\mathcal {W}, \mathfrak {m}}.}
+\]
+
+Therefore the maximal ideal $(\pi, x, y)$ of $O_{W,m}$ is generated by the two elements x and y, so $O_{W,m}$ is a regular local ring. This proves that W is regular, and since it is clearly also proper over R, we find that $C = W$ and $E = W^{0}$. This proves the first part of (a) and (b).
+
+The special fiber $\tilde{\mathcal{C}} = \widetilde{\mathcal{W}}$ is the curve
+
+\[
+y ^ {2} + \tilde {a} _ {1} x y = x ^ {3} + \tilde {a} _ {2} x ^ {2}
+\]
+
+in $\mathbb{A}_k^2$. It will have a node (respectively cusp) at $(0,0)$ if the quadratic form $y^{2} + \tilde{a}_{1}xy - \tilde{a}_{2}x^{2}$ has distinct roots (respectively a double root) in $\bar{k}$. The discriminant of this quadratic form is $\tilde{a}_1^2 + 4\tilde{a}_2 = \tilde{b}_2$, so $\widetilde{\mathcal{W}}$ has a node if $\pi \nmid b_2$ and a cusp if $\pi |b_2$. By definition, the special fiber is of Type I $_1$ if it has a node, and of Type II if it has a cusp, and we saw above that if $v(\Delta) = 1$, then $\pi \nmid b_2$. This completes the proof of (9.5).
+
+Continuing on past Step 2, we now assume that $\boxed{\pi|b_2}$. Notice that $b_2$ is the discriminant of the quadratic form $y^2 + a_1xy - a_2x^2$, so this form has a double root in $\bar{k}$, say
+
+\[
+y ^ {2} + a _ {1} x y - a _ {2} x ^ {2} \equiv (y - \alpha x) ^ {2} {\pmod {\pi}}.
+\]
+
+The substitution $y \to y + \alpha x$ allows us to assume that $\boxed{\pi |a_1, a_2}$. Notice that this substitution leaves the other $a_i$ 's and all of the $b_i$ 's unchanged.
+
+% Source PDF p. 383
+
+Proof of Step 3. We are given that $\pi |a_3,a_4,a_6,b_2$ and that $\pi^2\nmid a_6$. This is exactly the situation in (9.5b), which shows that the special fiber is of Type II.
+
+Proof of Steps 4 and 5. We now add the assumption that $\boxed{\pi^2|a_6}$, and recall that our model satisfies $\pi |a_1,a_2,a_3,a_4$. We are going to blow up the singular point $\pi = x = y = 0$ of $\mathcal{W}$ using the procedure described in (7.7). Thus the blow-up consists of the following three coordinate charts glued together in an appropriate fashion:
+
+\[
+\fitformula{\begin{array}{r l} & {\mathcal {W} _ {1}: y _ {1} ^ {2} + a _ {1} x _ {1} y _ {1} + a _ {3, 1} y _ {1} = \pi x _ {1} ^ {3} + a _ {2} x _ {1} ^ {2} + a _ {4, 1} x _ {1} + a _ {6, 2},} \\ & {\mathcal {W} ^ {\prime}: 1 + a _ {1} x ^ {\prime} + a _ {3, 1} x ^ {\prime} = x ^ {\prime 3} y ^ {\prime} + a _ {2} x ^ {\prime 2} + a _ {4, 1} \pi^ {\prime} x ^ {\prime} + a _ {6, 2} \pi^ {\prime 2}, \quad \pi^ {\prime} y ^ {\prime} = \pi ,} \\ & {\mathcal {W} ^ {\prime \prime}: y ^ {\prime \prime 2} + a _ {1} y ^ {\prime \prime} + a _ {3, 1} \pi^ {\prime \prime} y ^ {\prime \prime} = x ^ {\prime \prime} + a _ {2} + a _ {4, 1} \pi^ {\prime \prime} + a _ {6, 2} \pi^ {\prime \prime 2}, \quad \pi^ {\prime \prime} x ^ {\prime \prime} = \pi .} \end{array}}
+\]
+
+Note that we are using the notation $a_{i,r} = \pi^{-r}a_{i}$ introduced earlier.
+
+Looking at the special fibers of each of $W_{1}$, $W'$, and $W''$, it is easy to verify that the special fiber of $W''$ contains all of the components and all of the singular points of the special fiber of the blow-up. Thus all of the action will be happening on $W''$. Further, it is not hard to see that the projection $A_{R}^{3} \to A_{R}^{2}$ induced by the natural inclusion $R[y'', \pi''] \hookrightarrow R[x'', y'', \pi'']$ maps $W''$ isomorphically to the subscheme of $A_{R}^{2} = Spec R[y'', \pi'']$ given by the single equation
+
+\[
+\fitformula{y ^ {\prime \prime 2} \pi^ {\prime \prime} + \pi a _ {1, 1} y ^ {\prime \prime} \pi^ {\prime \prime} + a _ {3, 1} y ^ {\prime \prime} \pi^ {\prime \prime 2} = \pi + \pi a _ {2, 1} \pi^ {\prime \prime} + a _ {4, 1} \pi^ {\prime \prime 2} + a _ {6, 2} \pi^ {\prime \prime 3}.}
+\]
+
+(The map in the other direction is $x'' \to y'^2 + a_1y'' + a_{3,1}\pi''y'' - a_2 - a_{4,1}\pi'' - a_{6,2}\pi'^2$.)
+
+We next take the closure of this scheme in $\mathbb{P}_R^2$. This means we homogenize
+
+\[
+y ^ {\prime \prime} = Y / X \quad \text { and } \quad \pi^ {\prime \prime} = Z / X,
+\]
+
+which yields the scheme $\mathcal{V} \subset \mathbb{P}_R^2 = \mathrm{Proj} R[X, Y, Z]$ given by the equation
+
+\[
+\fitformula{\mathcal {V}: Y ^ {2} Z + \pi a _ {1, 1} X Y Z + a _ {3, 1} Y Z ^ {2} = \pi X ^ {3} + \pi a _ {2, 1} X ^ {2} Z + a _ {4, 1} X Z ^ {2} + a _ {6, 2} Z ^ {3}.}
+\]
+
+Notice that V is a model for E/K, since its generic fiber is isomorphic over K to the original Weierstrass equation defining E.
+
+To find the special fiber of $\mathcal{V}$, we set $\pi = 0$, so $\tilde{\mathcal{V}}$ is the curve in $\mathbb{A}_k^2$ given by the equation
+
+\[
+\fitformula{\tilde {\mathcal {V}}: (Y ^ {2} + \tilde {a} _ {3, 1} Y Z - \tilde {a} _ {4, 1} X Z - \tilde {a} _ {6, 2} Z ^ {2}) Z = 0.}
+\]
+
+Thus the special fiber consists of the line $Z = 0$ and the (possibly degenerate) conic
+
+\[
+Y ^ {2} + \tilde {a} _ {3, 1} Y Z - \tilde {a} _ {6, 2} Z ^ {2} = \tilde {a} _ {4, 1} X Z.\tag{*}
+\]
+
+% Source PDF p. 384
+
+This line and conic intersect at the point Y = Z = 0 with multiplicity 2.
+
+Suppose first that $\pi^3 \nmid b_8$, which is the condition for Step 4. The formula defining $b_8$ is
+
+\[
+\fitformula{b _ {8} = a _ {1} ^ {2} a _ {6} + 4 a _ {2} a _ {6} - a _ {1} a _ {3} a _ {4} + a _ {2} a _ {3} ^ {2} - a _ {4} ^ {2},}
+\]
+
+and our cumulative assumptions imply that every term except the last one is divisible by $\pi^{3}$. Hence $\pi^{3} \nmid b_{8}$ if and only if $\pi^{2} \nmid a_{4}$, and this in turn is equivalent to the assertion that (*) is a non-singular conic (as opposed to being two lines). So $\pi^{3} \nmid b_{8}$ implies that $\tilde{V}$ consists of two non-singular rational curves intersecting at a single point with multiplicity 2, which is exactly Type III.
+
+Next assume that $\boxed{\pi^3|b_8}$, or equivalently that $\pi^2 |a_4$. This means that the special fiber $\tilde{\mathcal{V}}$ is given by the equation
+
+\[
+(Y ^ {2} + \tilde {a} _ {3, 1} Y Z - \tilde {a} _ {6, 2} Z ^ {2}) Z = 0,\tag{**}
+\]
+
+so over $\bar{k}$ it consists of three lines. These lines will be distinct if and only if the quadratic form $Y^{2} + \tilde{a}_{3,1}YZ - \tilde{a}_{6,2}Z^{2}$ has distinct roots, which is equivalent to the condition that its discriminant $\tilde{a}_{3,1}^{2} + 4\tilde{a}_{6,2} = \tilde{b}_{6,2}$ does not vanish. So if we assume that $\pi^{3} \nmid b_{6}$, which is exactly the condition for Step 5, then $\tilde{V}$ consists of three non-singular lines intersecting transversally at a single point, which is a fiber of Type IV. Further, the number c of components defined over k will be 3 if $Y^{2} + \tilde{a}_{3,1}YZ - \tilde{a}_{6,2}Z^{2}$ splits into linear factors over k and will be 1 otherwise. This completes our consideration of Steps 4 and 5 of Tate's algorithm.
+
+We now assume that $\boxed{\pi^3|b_6}$. This means that the quadratic form in (**) has a double root in $k$. Making a translation $Y \to Y + \beta Z$ moves the double root to $Y = 0$. We now have $\boxed{\pi|a_1, a_2, \pi^2|a_3, a_4, \text{and } \pi^3|a_6}$. The equation for $\mathcal{V}$ can be written as
+
+\[
+\fitformula{\mathcal {V}: Y ^ {2} Z + \pi a _ {1, 1} X Y Z + \pi a _ {3, 2} Y Z ^ {2} = \pi X ^ {3} + \pi a _ {2, 1} X ^ {2} Z + \pi a _ {4, 2} X Z ^ {2} + \pi a _ {6, 3} Z ^ {3},}
+\]
+
+and its special fiber $Y^{2}Z = 0$ consists of the line $Y = 0$ with multiplicity 2 and the line $Z = 0$ with multiplicity 1.
+
+The next step is to blow-up the double line $\pi = Y = 0$. To ease notation, we are going to dehomogenize at the same time, so we set
+
+\[
+X = x _ {1}, \quad Y = \pi y _ {2}, \quad Z = 1
+\]
+
+and divide the equation for V by $\pi$. (The reason for the subscripts on $x_{1}$ and $y_{2}$ is that they are related to our original Weierstrass coordinates by the formulas $x = \pi x_{1}$ and $y = \pi^{2}y_{2}$. For the rest of this proof we will use the notation $x = \pi^{r}x_{r}$ and $y = \pi^{r}y_{r}$.)
+
+% Source PDF p. 385
+
+We now have the scheme
+
+\[
+\fitformula{\mathcal {V} _ {0}: \pi y _ {2} ^ {2} + \pi a _ {1, 1} x _ {1} y _ {2} + \pi a _ {3, 2} y _ {2} = x _ {1} ^ {3} + a _ {2, 1} x _ {1} ^ {2} + a _ {4, 2} x _ {1} + a _ {6, 3},}
+\]
+
+and the total blow-up consists of V and $V_{0}$ glued together in the natural way. The special fiber of the total blow-up is thus formed by gluing together the two pieces
+
+\[
+\fitformula{\begin{array}{c} {\tilde {\mathcal {V}}: Y ^ {2} Z = 0,} \\ {\tilde {\mathcal {V}} _ {0}: 0 = x _ {1} ^ {3} + \tilde {a} _ {2, 1} x _ {1} ^ {2} + \tilde {a} _ {4, 2} x _ {1} + \tilde {a} _ {6, 3}.} \end{array}}
+\]
+
+There are now three cases to consider, depending on the number of distinct roots (in $\bar{k}$) of the polynomial
+
+\[
+P (T) = T ^ {3} + \tilde {a} _ {2, 1} T ^ {2} + \tilde {a} _ {4, 2} T + \tilde {a} _ {6, 3}.
+\]
+
+Proof of Step 6. For Step 6 we assume that $P(T)$ has distinct roots in $\bar{k}$. Then $V_{0}$ consists of three distinct lines, so the blow-up is composed of the double line $Y^{2} = 0$ together with four lines of multiplicity 1 intersecting it. This means we have a fiber of Type $I_{0}^{*}$. Further, there is always one component Z = 0 of multiplicity 1 defined over k, and the other multiplicity-1 components correspond to the roots of $P(T)$. Hence the number c of multiplicity-1 components is one more than the number of roots of $P(T)$ in k.
+
+Proof of Step 7. For Step 7 we assume that $P(T)$ has one simple root and one double root. Making a translation of the form $x_{1} \to x_{1} + \gamma$, we may assume that the double root is $T = 0$, which implies that $\pi^2 \nmid a_2, \pi^3 |a_4,$ and $\pi^4 |a_6$. The special fiber of $\mathcal{V}_0$ is now
+
+\[
+\tilde {\mathcal {V}} _ {0}: (x _ {1} + \tilde {a} _ {2, 1}) x _ {1} ^ {2} = 0,
+\]
+
+so we need to blow-up $V_{0}$ along the double line $\pi = x_{1} = 0$. To do this, we make the substitution $x_{1} = \pi x_{2}$ and divide by $\pi$ to obtain the scheme
+
+\[
+\fitformula{\mathcal {V} _ {1}: y _ {2} ^ {2} + \pi a _ {1, 1} x _ {2} y _ {2} + a _ {3, 2} y _ {2} = \pi^ {2} x _ {2} ^ {3} + \pi a _ {2, 1} x _ {2} ^ {2} + \pi a _ {4, 3} x _ {2} + a _ {6, 4}.}
+\]
+
+Our total special fiber is now composed of the following components: the simple lines Z = 0 and $x_{1} + \tilde{a}_{2,1} = 0$, the double lines Y = 0 and $x_{1} = 0$, and the special fiber of $V_{1}$. Notice how a fiber of Type $I_{n}^{*}$ is emerging.
+
+The special fiber of $V_{1}$ is
+
+\[
+\tilde {\mathcal {V}} _ {1}: y _ {2} ^ {2} + \tilde {a} _ {3, 2} y _ {2} - \tilde {a} _ {6, 4} = 0.
+\]
+
+If this quadratic equation has distinct roots in $\bar{k}$, then $\tilde{V}_{1}$ consists of two distinct lines, and we have a fiber of Type $I_{1}^{*}$. Further, there are already two multiplicity-1 components defined over k, namely the lines Z = 0 and $x_{1} + \tilde{a}_{2,1} = 0$, so $c = 4$ if the polynomial $y_{2}^{2} + \tilde{a}_{3,2}y_{2} - \tilde{a}_{6,4}$ has its roots in $k$, and $c = 2$ otherwise.
+
+% Source PDF p. 386
+
+If the polynomial $y_{2}^{2} + \tilde{a}_{3,2}y_{2} - \tilde{a}_{6,4}$ has a double root, then making a translation on $y_{2}$ allows us to take the double root to be $y_{2} = 0$. This means that $\pi^{3}|a_{3}$ and $\pi^{5}|a_{6}$, and the special fiber of $V_{1}$ is $y_{2}^{2} = 0$. We blow-up $V_{1}$ along this double line by making the substitution $y_{2} = \pi y_{3}$ and dividing by $\pi$, which gives the scheme
+
+\[
+\fitformula{\mathcal {V} _ {2}: \pi y _ {3} ^ {2} + \pi a _ {1, 1} x _ {2} y _ {3} + \pi a _ {3, 3} y _ {3} = \pi x _ {2} ^ {3} + a _ {2, 1} x _ {2} ^ {2} + a _ {4, 3} x _ {2} + a _ {6, 5}.}
+\]
+
+The special fiber of $V_{2}$ is
+
+\[
+\fitformula{\tilde {\mathcal {V}} _ {2}: \tilde {a} _ {2, 1} x _ {2} ^ {2} + \tilde {a} _ {4, 3} x _ {2} + \tilde {a} _ {6, 5} = 0.}
+\]
+
+If this quadratic equation has distinct roots in $\bar{k}$, then $\tilde{V}_{2}$ consists of two distinct lines, we have a fiber of Type $I_{2}^{*}$, and we're done. Otherwise the quadratic equation has a double root and $\tilde{V}_{2}$ is a double line, so we translate to make the double line $x_{2}^{2}=0$, blow it up using $x_{2}=\pi x_{3}$, and continue on our merry way.
+
+As explained during the description of the Step 7 subprocedure, this process will eventually terminate. The point is that the special fiber at each stage looks like
+
+\[
+\fitformula{\tilde {\mathcal {V}} _ {n}: \left\{ \begin{array}{l l} y _ {\nu} + \tilde {a} _ {3, \nu} y _ {\nu} - \tilde {a} _ {6, 2 \nu} = 0 & {\text{ if } n = 2\nu - 3 \text{ is odd }}, \\ \tilde {a} _ {2, 1} x _ {\nu} ^ {2} + \tilde {a} _ {4, \nu + 1} x _ {\nu} + \tilde {a} _ {6, 2 \nu + 1} = 0 & {\text{ if } n = 2\nu - 2 \text{ is even }}. \end{array} \right.}
+\]
+
+So each two steps of the algorithm force $a_{3}$, $a_{4}$, and $a_{6}$ to be divisible by an additional power of $\pi$. This implies the same for $b_{4}$, $b_{6}$, and $b_{8}$, and hence also for $\Delta$. But $\Delta$ is invariant under the various translations we are using, which shows that eventually we must get a quadratic polynomial with distinct roots. We will leave for the reader the easy verification that if the residue characteristic $p \neq 2$, then the fiber $\tilde{V}_{n}$ consists of two distinct lines precisely when $n = v(\Delta) - 6$. This concludes our discussion of Step 7 of Tate's algorithm.
+
+Proof of Step 8. We now assume that the polynomial $P(T)$ has a triple root in $\bar{k}$, which after a translation we can take to be $T = 0$. This means that $\boxed{\pi^2 |a_2, \pi^3 |a_4, \text{and } \pi^4 |a_6}|$, so the special fiber $\tilde{\mathcal{V}}_0$ is the triple line $x_1^3 = 0$. Our total special fiber now consists of the simple line $Z = 0$, the double line $Y^2 = 0$, and the triple line $x_1^3 = 0$. The scheme $\mathcal{V}_0$ is regular except at the points on the special fiber satisfying
+
+\[
+\pi = x _ {1} = y _ {2} ^ {2} + a _ {3, 2} y _ {2} - a _ {6, 4} = 0.
+\]
+
+Making a translation $y_{2} \to y_{2} + \gamma$ allows us to assume that the polynomial $y_{2}^{2} + a_{3,2}y_{2} - a_{6,4}$ has $y_{2} = 0$ as a root in $\bar{k}$. This may require making a quadratic extension of k, in which case the components of the special fiber corresponding to the two roots of the quadratic polynomial will not be defined over k.
+
+% Source PDF p. 387
+
+We now have $\boxed{\pi^5 | a_6}$, and we blow-up $\mathcal{V}_0$ at the point $\pi = x_1 = y_2 = 0$ by making the change of variables
+
+\[
+\fitformula{\pi = \pi^ {\prime} y ^ {\prime}, \qquad x _ {1} = x ^ {\prime} y ^ {\prime}, \qquad y = y ^ {\prime}.}
+\]
+
+(This is chart 2 of the blow-up as described in (7.7).) This yields the scheme $\mathcal{U}' \subset \mathbb{A}_R^3 = \operatorname{Spec} R[\pi', x', y']$ given by the equations
+
+\[
+\fitformula{\mathcal {U} ^ {\prime}: \pi + \pi a _ {1, 1} x ^ {\prime} + a _ {3, 2} \pi^ {\prime} = x ^ {\prime 3} y ^ {\prime} + \pi a _ {2, 2} x ^ {\prime 2} + a _ {4, 3} x ^ {\prime} \pi^ {\prime} + a _ {6, 5} \pi^ {\prime 2}, \quad \pi = \pi^ {\prime} y ^ {\prime}.}
+\]
+
+The special fiber of $\mathcal{U}'$ consists of three components, which we label as
+
+\[
+\fitformula{F _ {1} ^ {\prime}: \pi^ {\prime} = x ^ {\prime} = 0, \quad F _ {2} ^ {\prime}: \pi^ {\prime} = y ^ {\prime} = 0, \quad F _ {3} ^ {\prime}: y ^ {\prime} = \tilde {a} _ {3, 2} - \tilde {a} _ {4, 3} x ^ {\prime} - \tilde {a} _ {6, 5} \pi^ {\prime} = 0.}
+\]
+
+Notice that when we glue $U'$ to $V_{0}$, $F_{1}'$ is identified with the multiplicity-3 component $x_{1}^{3} = 0$ of $\tilde{V}_{0}$. Our next step is to compute the multiplicities of the new components $F_{2}'$ and $F_{3}'$. To do this, we rewrite the equation for $U'$ as
+
+\[
+\fitformula{\pi^ {\prime} \big \{y ^ {\prime} + a _ {1, 1} x ^ {\prime} y ^ {\prime} + a _ {3, 2} - a _ {2, 2} x ^ {\prime 2} y ^ {\prime} - a _ {4, 3} x ^ {\prime} - a _ {6, 5} \pi^ {\prime} \big \} = x ^ {\prime 3} y ^ {\prime}.}
+\]
+
+The function $x'$ does not vanish identically on $F_2'$, so it is a unit in the local ring $\mathcal{O}_{F_2'}$. Similarly, since we are making the Step 8 assumption that $\pi^3 \nmid a_3$, the quantity in braces is also a unit in $\mathcal{O}_{F_2'}$. It follows that both $\pi'$ and $y'$ are uniformizers for $\mathcal{O}_{F_2'}$; that is, they each vanish to order 1 on $F_2'$, so
+
+\[
+\fitformula{\mathrm{ord} _ {F _ {2} ^ {\prime}} (\tilde {\mathcal {U}} ^ {\prime}) = \mathrm{ord} _ {F _ {2} ^ {\prime}} (\pi) = \mathrm{ord} _ {F _ {2} ^ {\prime}} (\pi^ {\prime} y ^ {\prime}) = 2.}
+\]
+\par
+% Source PDF p. 387
+
+We leave for the reader the analogous verification that $\mathrm{ord}_{F_3'}(\tilde{\mathcal{U}}') = 1$.
+
+But we're not done with Step 8, because we have to perform an identical blow-up of $\mathcal{V}_0$ at the singular point $\pi = x_1 = y_2 + a_{3,2} = 0$. This gives another pair of components, one of multiplicity 2 and one of multiplicity 1. The resulting configuration is of Type IV*, which completes the verification of Step 8 of Tate's algorithm.
+
+Proof of Step 9. For this step we have $\boxed{\pi^3|a_3}$, so the scheme $\mathcal{U}'$ given above is singular at the point $\pi' = x' = y' = 0$. We blow it up at that point by making the substitution
+
+\[
+\fitformula{\pi^ {\prime} = \pi^ {\prime \prime} x ^ {\prime \prime}, \qquad x ^ {\prime} = x ^ {\prime \prime}, \qquad y ^ {\prime} = y ^ {\prime \prime} x ^ {\prime \prime}.}
+\]
+
+This gives the scheme $\mathcal{U}'' \subset \mathbb{A}_R^3 = \operatorname{Spec} R[\pi'', x'', y'']$ defined by the equations
+
+\[
+\fitformula{\begin{array}{r l r} & & {\mathcal {U} ^ {\prime \prime}: y ^ {\prime \prime} \pi^ {\prime \prime} + a _ {1, 1} x ^ {\prime \prime} y ^ {\prime \prime} \pi^ {\prime \prime} + a _ {3, 3} x ^ {\prime \prime} y ^ {\prime \prime} \pi^ {2}} \\ & & {= x ^ {2} y ^ {\prime \prime} + a _ {2, 2} x ^ {2} y ^ {\prime \prime} \pi^ {\prime \prime} + a _ {4, 3} \pi^ {\prime \prime} + a _ {6, 5} \pi^ {2},} \\ & & {\pi = x ^ {2} y ^ {\prime \prime} \pi^ {\prime \prime}.} \end{array}}
+\]
+
+% Source PDF p. 388
+
+Under our Step 9 assumption that $\pi^4 \nmid a_4$, we find that $\tilde{\mathcal{U}}''$ consists of the following four components:
+
+\[
+\fitformula{F _ {1} ^ {\prime \prime}: x ^ {\prime \prime} = \pi^ {\prime \prime} = 0, \qquad F _ {2} ^ {\prime \prime}: y ^ {\prime \prime} = \pi^ {\prime \prime} = 0,}
+\]
+
+\[
+\fitformula{F _ {3} ^ {\prime \prime}: x ^ {\prime \prime} = y ^ {\prime \prime} - \tilde {a} _ {4, 3} - \tilde {a} _ {6, 5} \pi^ {\prime \prime} = 0,}
+\]
+
+\[
+\fitformula{F _ {4} ^ {\prime \prime}: y ^ {\prime \prime} = \tilde {a} _ {4, 3} + \tilde {a} _ {6, 5} \pi^ {\prime \prime} = 0.}
+\]
+
+We compute the multiplicity of $F_{1}^{\prime\prime}$ in the fiber by writing
+
+\[
+\fitformula{\pi^ {\prime \prime} \left\{y ^ {\prime \prime} + a _ {1, 1} x ^ {\prime \prime} y ^ {\prime \prime} + a _ {3, 3} x ^ {\prime \prime} y ^ {\prime \prime} \pi^ {\prime \prime} - a _ {2, 2} x ^ {\prime \prime 2} y ^ {\prime \prime} - a _ {4, 3} - a _ {6, 5} \pi^ {\prime \prime} \right\} = x ^ {\prime \prime 2} y ^ {\prime \prime}.}
+\]
+
+The function in braces does not vanish identically on $F_1''$, so it is a unit in $\mathcal{O}_{F_1''}$. This means that $x''$ is a uniformizer for $F_1''$ and $\mathrm{ord}_{F_1''}(\pi'') = 2\, \mathrm{ord}_{F_1''}(x'') = 2$. Hence
+
+\[
+\fitformula{\mathrm{ord} _ {F _ {1} ^ {\prime \prime}} (\tilde {\mathcal {U}} ^ {\prime \prime}) = \mathrm{ord} _ {F _ {1} ^ {\prime \prime}} (\pi) = \mathrm{ord} _ {F _ {1} ^ {\prime \prime}} (x ^ {\prime \prime 2} y ^ {\prime \prime} \pi^ {\prime \prime}) = 4.}
+\]
+
+So we now have a chain of components of multiplicities 1, 2, 3, and 4. Notice how the fibers of Type III* and II* are emerging.
+
+A similar calculation shows that $\operatorname{ord}_{F_{2}^{\prime\prime}}(\widetilde{\mathcal{U}}^{\prime\prime})=2$. Further, our Step 9 assumption that $\pi^{4}\nmid a_{4}$ implies that $U^{\prime\prime}$ is regular at the point $\pi^{\prime\prime}=x^{\prime\prime}=y^{\prime\prime}=0$ where $F_{1}^{\prime\prime}$ and $F_{2}^{\prime\prime}$ intersect. Hence there is a multiplicity-2 component attached to the multiplicity-4 component of the regular minimal model. This means that the fiber is of Type III*, which completes our analysis of Step 9. For those who wish to recover the full Type III* fiber, we mention that $U^{\prime\prime}$ is singular at the intersection of $F_{1}$ and $F_{3}$, that is, at the point $\pi^{\prime\prime}=x^{\prime\prime}=y^{\prime\prime}-a_{4,3}=0$.
+
+Proof of Step 10. We now assume that $\boxed{\pi^4|a_4}$. Then $\mathcal{U}''$ is singular at the point $\pi'' = x'' = y'' = 0$, so we blow it up using the substitution
+
+\[
+\fitformula{\pi^ {\prime \prime} = \pi^ {\prime \prime \prime} y ^ {\prime \prime \prime}, \qquad x ^ {\prime \prime} = x ^ {\prime \prime \prime} y ^ {\prime \prime \prime}, \qquad y ^ {\prime \prime} = y ^ {\prime \prime \prime}.}
+\]
+
+This gives the scheme
+
+\[
+\fitformula{\begin{array}{r l r} & & {\mathcal {U} ^ {\prime \prime \prime}: \pi^ {\prime \prime \prime} + a _ {1, 1} x ^ {\prime \prime \prime} y ^ {\prime \prime \prime} \pi^ {\prime \prime \prime} + a _ {3, 3} x ^ {\prime \prime \prime} y ^ {\prime \prime \prime 2} \pi^ {\prime \prime \prime 2}} \\ & & {= x ^ {\prime \prime \prime 2} y ^ {\prime \prime \prime} + a _ {2, 2} x ^ {\prime \prime \prime 2} y ^ {\prime \prime \prime 2} \pi^ {\prime \prime \prime} + a _ {4, 4} x ^ {\prime \prime \prime 2} y ^ {\prime \prime \prime 3} \pi^ {\prime \prime \prime 2} + a _ {6, 5} \pi^ {\prime \prime \prime 2},} \\ & & {\pi = x ^ {\prime \prime \prime 2} y ^ {\prime \prime \prime 4} \pi^ {\prime \prime \prime}.} \end{array}}
+\]
+
+The special fiber $\tilde{\mathcal{U}}'''$ consists of four components,
+
+\[
+\fitformula{F _ {1} ^ {\prime \prime \prime}: x ^ {\prime \prime \prime} = \pi^ {\prime \prime \prime} = 0, \quad F _ {2} ^ {\prime \prime \prime}: y ^ {\prime \prime \prime} = \pi^ {\prime \prime \prime} = 0,}
+\]
+
+\[
+\fitformula{F _ {3} ^ {\prime \prime \prime}: x ^ {\prime \prime \prime} = 1 - \tilde {a} _ {6, 5} \pi^ {\prime \prime \prime} = 0, F _ {4} ^ {\prime \prime \prime}: y ^ {\prime \prime \prime} = 1 - \tilde {a} _ {6, 5} \pi^ {\prime \prime \prime} = 0.}
+\]
+
+% Source PDF p. 389
+
+We compute the multiplicity of $F_{2}^{\prime\prime\prime}$ in the special fiber by writing
+
+\[
+\fitformula{\begin{array}{r} \pi^ {\prime \prime \prime} \big \{1 + a _ {1, 1} x ^ {\prime \prime \prime} y ^ {\prime \prime \prime} + a _ {3, 3} x ^ {\prime \prime \prime} y ^ {\prime \prime \prime 2} \pi^ {\prime \prime \prime} - a _ {2, 2} x ^ {\prime \prime \prime 2} y ^ {\prime \prime \prime 2} \\ - a _ {4, 4} x ^ {\prime \prime \prime 2} y ^ {\prime \prime \prime 3} \pi^ {\prime \prime \prime} - a _ {6, 5} \pi^ {\prime \prime \prime} \big \} = x ^ {\prime \prime \prime 2} y ^ {\prime \prime \prime}. \end{array}}
+\]
+
+Both $x'''$ and the quantity in braces are units in $O_{F_{2}''}$, which shows that $\pi'''$ and $y'''$ each vanish to order 1 on $F_{2}'''$. This allows us to compute
+
+\[
+\fitformula{\mathrm{ord} _ {F _ {2} ^ {\prime \prime \prime}} (\tilde {\mathcal {U}} ^ {\prime \prime \prime}) = \mathrm{ord} _ {F _ {2} ^ {\prime \prime \prime}} (\pi) = \mathrm{ord} _ {F _ {2} ^ {\prime \prime \prime}} (x ^ {\prime \prime \prime 2} y ^ {\prime \prime \prime 4} \pi^ {\prime \prime \prime}) = 5.}
+\]
+
+Further, the Step 10 assumption that $\pi^6 \nmid a_6$ implies that $\mathcal{U}'''$ is regular at the intersection point $\pi''' = x''' = y''' = 0$ of $F_1'''$ and $F_2'''$. Hence the appearance of the multiplicity-5 component $F_2'''$ tells us that the fiber is of Type II*. As usual, we leave for the reader the enthralling task of performing the additional blow-ups necessary to find the other II* components.
+
+Proof of Step 11. Finally, suppose that $\boxed{\pi^6 |a_6}$. Our cumulative assumptions to this point are that $\pi |a_1,\pi^2 |a_2,\pi^3 |a_3,\pi^4 |a_4$, and $\pi^6 |a_6$. In $\mathcal{U}'''$ we make the substitutions
+
+\[
+\fitformula{\pi^ {\prime \prime \prime} = 1 / \pi y _ {2} ^ {2}, \qquad x ^ {\prime \prime \prime} = x _ {3} ^ {2} / \pi y _ {2} ^ {3} \qquad y ^ {\prime \prime \prime} = \pi y _ {2} ^ {2} / x _ {3},}
+\]
+
+which leads to the R-scheme
+
+\[
+\fitformula{y _ {3} ^ {2} + a _ {1, 1} x _ {2} y _ {3} + a _ {3, 3} y _ {3} = x _ {2} ^ {3} + a _ {2, 2} x _ {2} ^ {2} + a _ {4, 4} x _ {2} + a _ {6, 6}}
+\]
+
+defined by a Weierstrass equation whose discriminant is $\pi^{-12}\Delta$. We can now begin again at Step 1 using this “smaller” Weierstrass equation. Note that each time we pass through Step 11, we will have shown that the original discriminant is divisible by an additional $\pi^{12}$. Therefore the algorithm will terminate. This concludes the proof of Tate’s algorithm (9.4). \hfill$\square$
+
+\noindent\textbf{Remark 9.6.} During our verification of Tate's algorithm (9.4), we left the case of multiplicative reduction (Type $\mathrm{I}_n$) for the reader to analyze. There is another approach to multiplicative reduction using Tate's $p$-adic analytic uniformization. We will describe Tate's uniformization in the next chapter (V.3.1, V.5.3), but briefly, if $E$ has split multiplicative reduction and $K$ is a complete local field, then there is a $q \in K^*$ with $v(q) = v(\Delta) > 0$ and an isomorphism of groups
+
+\[
+K ^ {*} / q ^ {\mathbb {Z}} \stackrel {{\sim}} {{\longrightarrow}} E (K).
+\]
+
+This isomorphism is given by v-adically convergent power series. Further, the isomorphism identifies the subgroups $R^{*} \cong E_{0}(K)$, so we get isomorphisms
+
+\[
+\fitformula{E (K) / E _ {0} (K) \stackrel {{\sim}} {{\longrightarrow}} K ^ {*} / q ^ {\mathbb {Z}} R ^ {*} \stackrel {{\sim}} {{\longrightarrow}} \mathbb {Z} / n \mathbb {Z}.}
+\]
+
+% Source PDF p. 390
+
+Here the second map is induced by the valuation $v: K^{*} \to Z$, and
+
+\[
+n = v (q) = v (\Delta).
+\]
+
+We know that $E(K) = \mathcal{E}(R)$, and it is clear from the definitions that $E_0(K) = \mathcal{W}^0(R)$. Further, one can show that $\mathcal{W}^0(R) = \mathcal{E}^0(R)$, either by a direct calculation or using the argument in (V §4). It follows that $\mathcal{E}(R) / \mathcal{E}^0(R) \cong \mathbb{Z} / n\mathbb{Z}$, and then (9.2b) gives $c = n$.
+
+Similarly, if E has non-split reduction, then (V.5.4) says that we can find an unramified quadratic extension $K^{\prime}/K$ with residue field $k^{\prime}$ such that E has split reduction over $K^{\prime}$. Then
+
+\[
+E (K ^ {\prime}) \cong K ^ {\prime *} / q ^ {\mathbb {Z}},
+\]
+
+\[
+\fitformula{E (K) \cong \big \{u \in K ^ {\prime *} / q ^ {\mathbb {Z}}: \mathrm{N} _ {K} ^ {K ^ {\prime}} (u) \in q ^ {\mathbb {Z}} / q ^ {2 \mathbb {Z}} \big \},}
+\]
+
+\[
+\fitformula{E _ {0} (K) \cong \left\{u \in R ^ {\prime^ {*}}: \mathrm{N} _ {K} ^ {K ^ {\prime}} (u) = 1 \right\} \cong \left\{u \in k ^ {\prime^ {*}}: \mathrm{N} _ {k} ^ {k ^ {\prime}} (u) = 1 \right\}.}
+\]
+
+Note the last isomorphism depends on the fact that $K'/K$ is unramified. Finally, we have
+
+\[
+\fitformula{\tilde {\mathcal {E}} (k) / \tilde {\mathcal {E}} ^ {0} (k) \cong \mathcal {E} (R) / \mathcal {E} ^ {0} (R) \cong E (K) / E _ {0} (K) \cong (\mathrm{N} _ {K} ^ {K ^ {\prime}}) ^ {- 1} (q ^ {\mathbb {Z}}) / q ^ {\mathbb {Z}} (\mathrm{N} _ {K} ^ {K ^ {\prime}}) ^ {- 1} (1).}
+\]
+
+The fact that $K^{\prime}/K$ is unramified means that the norm map is surjective on units, $N_{K}^{L}: R'^{*} \twoheadrightarrow R^{*}$, from which one easily deduces that this last group is trivial if n is odd, and has order 2 if n is even.
+
+PROOF (of Corollary 9.1). If we start with a minimal Weierstrass equation for E/K, then we never get to Step 11 of Tate's algorithm, so the original equation defining W never changes. Tracing through the various stages of Tate's algorithm, we see that the non-singular part $W^{0}$ of the Weierstrass equation ends up as an open subset of the minimal regular model C. Since $W^{0}$ clearly contains the image of the zero section, and since the special fiber $\widetilde{W}$ is irreducible, we see that $\widetilde{W}$ is the identity component of the special fiber of C. Equivalently, $W^{0} = E^{0}$. (For an alternative proof of (9.1) which uses a bit more algebro-geometric machinery and does not rely on a case-by-case analysis, see Liu [1].)
+
+PROOF (of Corollary 9.2). (a) First, the equality $E(K) = \mathcal{E}(R)$ follows from the definition of the Néron model (5.1.3). Next we observe that the definitions of $E_0$ and $\mathcal{W}^0$ are both given in terms of the reduction of the given Weierstrass equation, so $E_0(K) = \mathcal{W}^0(R)$ is automatic. Now (9.1) says that $\mathcal{W}^0 = \mathcal{E}^0$, so we get the middle equality $E_0(K) = \mathcal{E}^0(R)$. Finally, $E_1(K)$ and $\mathcal{E}^1(R)$ each consists of the points which reduce to the identity on the special fiber, and these reductions are compatible since we already know that $E_0(K) = \mathcal{E}^0(R)$. This proves the third equality $E_1(K) = \mathcal{E}^1(R)$.
+
+% Source PDF p. 391
+
+(b) The isomorphisms $E(K) / E_0(K) \cong \mathcal{E}(R) / \mathcal{E}^0(R)$ and $E(K) / E_1(K) \cong \mathcal{E}(R) / \mathcal{E}^1(R)$ are immediate from the identifications proven in (a). Further, the reduction map $\mathcal{E}(R) \to \tilde{\mathcal{E}}(k)$ has kernel $\mathcal{E}^1(R)$, and the inverse image of $\tilde{\mathcal{E}}^0(k)$ is $\mathcal{E}^0(R)$ by definition, which gives the injectivity of the right-hand maps. Finally, if $R$ is complete (or merely Henselian), then the reduction map $\mathcal{E}(R) \to \tilde{\mathcal{E}}(k)$ is surjective (6.4a), so in this case the right-hand maps are isomorphisms.
+
+(c) We have $\tilde{E}_{\mathrm{ns}}(k) = \mathcal{W}^0 (k)$ directly from the definitions. Now (9.1) implies that $\widetilde{\mathcal{W}}^0 (k) = \tilde{\mathcal{E}}^0 (k)$, which gives the desired result.
+
+(d) From (b) we have an injection $E(K) / E_0(K) \hookrightarrow \tilde{\mathcal{E}}(k) / \tilde{\mathcal{E}}^0(k)$. The group $\tilde{\mathcal{E}}(k) / \tilde{\mathcal{E}}^0(k)$ is formed by looking at the special fiber $\tilde{\mathcal{C}}$ of the minimal proper regular model and taking the components that have multiplicity 1 and are defined over $k$. A quick perusal of the list of reduction types shows that only Type $\mathbf{I}_n$ has more than four multiplicity-1 components. Further, Tate's algorithm (Step 2, see also (9.6)) says that if a fiber of Type $\mathbf{I}_n$ has non-split reduction, then it has at most two components defined over $k$. This proves that $E(K) / E_0(K)$ has order at most 4 unless $E / K$ has split multiplicative reduction. Finally, if $E / K$ has split multiplicative reduction, say with a Type $\mathbf{I}_n$ fiber, then Step 2 of Tate's algorithm says that $n$ equals the valuation of the minimal discriminant, which is also equal to $-v(j(E))$.
+\par
+

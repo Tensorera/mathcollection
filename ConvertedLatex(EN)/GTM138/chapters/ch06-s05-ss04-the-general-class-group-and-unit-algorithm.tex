@@ -1,0 +1,31 @@
+\subsection*{6.5.4 The General Class Group and Unit Algorithm}
+
+We are now ready to give a general algorithm for class group, regulator and fundamental unit computation.
+
+\par\medskip\noindent\textbf{Algorithm 6.5.9} (Class Group, Regulator and Units for General Number Fields). Let $K = Q[\theta]$ be a number field of degree n given by a primitive algebraic number $\theta$, let T be the minimal monic polynomial of $\theta$. We assume that we have already computed the signature $(r_{1}, r_{2})$ of K using Algorithm 4.1.11. This algorithm computes the class number $h(K)$, the class group $Cl(K)$, the order of the subgroup of roots of unity $w(K)$, the regulator $R(K)$ and a system of fundamental units of $Z_{K}$.
+
+% Source PDF p. 373
+
+\par\noindent\textbf{1. [Compute relation matrices and Euler product]} Using Algorithm 6.5.6, compute the discriminant $D(K)$, a $k \times k_2$ integral relation matrix $M$, a $r_u \times k_2$ complex logarithm matrix $M_C$ and an Euler product $z$.
+
+\par\noindent\textbf{2. [Compute roots of unity]} Using Algorithm 4.9.9 compute the order $w(K)$ of the group of roots of unity in $K$. Output $w(K)$ and set
+
+\[
+\fitformula{z \leftarrow 2 ^ {- r _ {1}} (2 \pi) ^ {- r _ {2}} w (K) \sqrt {| D (K) |} \cdot z}
+\]
+
+(now $z$ should be close to $h(K)R(K)$).
+
+\par\noindent\textbf{3. [Simple HNF]} Perform a preliminary simple Hermite reduction on the matrix M as described in the remarks after Algorithm 5.5.2. All column operations done on the matrix M should also be done on the corresponding columns of the matrix $M_{C}$. Denote by $M'$ and $M'_{C}$ the matrices obtained in this way.
+
+\par\noindent\textbf{4. [Compute probable regulator and units]} Using Algorithm 2.7.2, compute the LLL-reduced integral kernel A of $M'$ as a rectangular matrix, and set $C \leftarrow M_{C}'A$. By applying Algorithm 6.5.7 and if desired also Algorithm 6.5.8, compute a probable value for the regulator R and the corresponding system of units which will be fundamental if R is correct.
+
+\par\noindent\textbf{5. [HNF reduction]} Using Algorithm 2.4.8, compute the Hermite normal form $H = (h_{i,j})$ of the matrix $M'$ using modulo $d$ techniques, where $d$ can be computed using standard Gaussian elimination (or simply use Algorithm 2.4.5). If the matrix is not of maximal rank, get 10 more relations as in steps 6 and 7 of Algorithm 6.5.6 and go to step 3. (It will not be necessary to recompute the whole HNF.)
+
+\par\noindent\textbf{6. [Simplify H]} For every i such that $h_{i,i} = 1$, suppress row and column i, and let W be the resulting matrix.
+
+\par\noindent\textbf{7. [Finished?]} Let $h \leftarrow \det(W)$ (i.e. the product of the diagonal elements). If $hR \geq z\sqrt{2}$, get 10 more relations in steps 6 and 7 of Algorithm 6.5.6 and go to step 3 (same remark as above). Otherwise, output h as the class number, R as the regulator, and the system of fundamental units if it has been computed.
+
+\par\noindent\textbf{8. [Class group]} Compute the Smith normal form of W using Algorithm 2.4.14. Output those among the diagonal elements $d_{i}$ which are greater than 1 as the invariants of the class group (i.e. $Cl(K) = \bigoplus \mathbb{Z}/d_{i}\mathbb{Z}$) and terminate the algorithm.
+\par
+

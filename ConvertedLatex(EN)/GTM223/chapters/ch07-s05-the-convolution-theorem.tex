@@ -1,0 +1,146 @@
+\section*{7.5 The convolution theorem}\addcontentsline{toc}{section}{7.5 The convolution theorem}
+% Source PDF p. 182
+
+Let $f$ and $g$ be two functions belonging to $L^1(\mathbf{R})$. The convolution $f * g$ of them is now defined to be the function defined on $\mathbf{R}$ by the formula
+
+\[
+\VolumeFit{$\displaystyle
+(f * g) (t) = f * g (t) = \int_{\mathbf{R}} f (t - y) g (y) d y = \int_{\mathbf{R}} f (y) g (t - y) d y.
+$}
+\]
+
+% Source PDF p. 183
+
+It can be proved, using deeper insights in the theory of integration, that this integral is actually convergent and that the new function also belongs to $L^{1}(\mathbf{R})$. We content ourselves here with accepting these facts as true. The act of forming $f * g$ is also phrased as convolving f and g.
+\par
+% Source PDF p. 183
+
+\textbf{Theorem 7.6} (Convolution theorem)
+
+\[
+\VolumeFit{$\displaystyle
+\mathcal{F} [ f * g ] = \mathcal{F} [ f ] \mathcal{F} [ g ].
+$}
+\]
+
+Formally, the proof runs like this:
+
+\[
+\VolumeFit{$\displaystyle
+\begin{array}{r l} & {\mathcal{F} [ f * g ] (\omega) = \int_{\mathbf{R}} e^{- i \omega t} \left(\int_{\mathbf{R}} f (t - y) g (y) d y\right) d t} \\ & {\qquad = \iint_{\mathbf{R}^{2}} e^{- i \omega (t - y + y)} f (t - y) g (y) d t d y} \\ & {\qquad = \int_{\mathbf{R}} e^{- i \omega y} g (y) d y \int_{\mathbf{R}} e^{- i \omega (t - y)} f (t - y) d t} \\ & {\qquad = \int_{\mathbf{R}} e^{- i \omega y} g (y) d y \int_{\mathbf{R}} e^{- i \omega t} f (t) d t = \widehat{g} (\omega) \widehat{f} (\omega).} \end{array}
+$}
+\]
+
+The legitimacy of changing the order of integration is taken for granted.
+\par
+% Source PDF p. 183
+
+\textbf{Example 7.7.} What function $f$ has the Fourier transform
+
+\[
+\VolumeFit{$\displaystyle
+\widehat{f} (\omega) = \frac{1}{(1 + \omega^{2})^{2}}?
+$}
+\]
+
+Solution. We start from the formula
+
+\[
+\VolumeFit{$\displaystyle
+\widehat{g} (\omega) = \frac{2}{1 + \omega^{2}} \quad \text{ if } \quad g (t) = e^{- | t |}.
+$}
+\]
+
+By the convolution theorem we get
+
+\[
+\VolumeFit{$\displaystyle
+\mathcal{F} [ g * g ] (\omega) = \left(\widehat{g} (\omega)\right)^{2} = \frac{4}{(1 + \omega^{2})^{2}} = 4 \widehat{f} (\omega).
+$}
+\]
+
+Clearly, $f = \frac{1}{4}(g * g)$, and we thus have to convolve g with itself. For t > 0 we get
+
+\[
+\VolumeFit{$\displaystyle
+\begin{array}{r l} & 4 f (t) = g * g (t) = \int_{- \infty}^{\infty} e^{- | t - y |} e^{- | y |} d y = \int_{- \infty}^{0} + \int_{0}^{t} + \int_{t}^{\infty} \\ & \qquad = \int_{- \infty}^{0} e^{- (t - y)} e^{y} d y + \int_{0}^{t} e^{- (t - y)} e^{- y} d y + \int_{t}^{\infty} e^{t - y} e^{- y} d y \\ & \qquad = e^{- t} \int_{- \infty}^{0} e^{2 y} d y + e^{- t} \int_{0}^{t} d t + e^{t} \int_{t}^{\infty} e^{- 2 y} d y = (1 + t) e^{- t}. \end{array}
+$}
+\]
+
+% Source PDF p. 184
+
+(Check the computations for yourself!) Since $\widehat{f}$ is an even function, $f$ is also even, and so we must have
+
+\[
+\VolumeFit{$\displaystyle
+f (t) = \frac{1}{4} (1 + | t |) e^{- | t |}.
+$}
+\]
+\par
+% Source PDF p. 184
+
+\textbf{Example 7.8.} If $f(t) = 1 / (1 + t^2)$, find $f * f$.
+
+Solution. Put $g = f * f$. Computing the convolution directly is toilsome. Instead, we make use of Theorem 7.6. Let us start from the fact that $\widehat{f}(\omega) = \pi e^{-|\omega|}$ (Example 7.3, p. 174), which means that
+
+\[
+\VolumeFit[.85\linewidth]{$\displaystyle
+\int_{\mathbf{R}} \frac{e^{- i \omega t}}{1 + t^{2}} d t = \pi e^{- | \omega |}.
+$}\tag{7.18}
+\]
+\par
+% Source PDF p. 184
+
+\textbf{Theorem 7.6} gives $\widehat{g} (\omega) = \left(\widehat{f} (\omega)\right)^2 = \pi^2 e^{-|2\omega |}$. In (7.18) we now exchange $\omega$ for $2\omega$, multiply by $\pi$ and make the change of variable $2t = y$:
+
+\[
+\VolumeFit{$\displaystyle
+\widehat{g} (\omega) = \pi^{2} e^{- 2 | \omega |} = \int_{\mathbf{R}} \frac{\pi e^{- i t \cdot 2 \omega}}{1 + t^{2}} d t = \int_{\mathbf{R}} \frac{\pi e^{- i y \omega}}{1 + \left(\frac{y}{2}\right)^{2}} \frac{d y}{2} = \int_{\mathbf{R}} \frac{2 \pi e^{- i \omega t}}{4 + t^{2}} d t.
+$}
+\]
+
+We find that $g(t) = \frac{2\pi}{4 + t^2}$. Thus, we have proved the formula
+
+\[
+\VolumeFit{$\displaystyle
+\int_{- \infty}^{\infty} \frac{d y}{(1 + y^{2}) (1 + (t - y)^{2})} = \frac{2 \pi}{4 + t^{2}}, \qquad t \in \mathbf{R}.
+$}
+\]
+
+Just as in Example 7.7, convolution can be employed to find inverse Fourier transforms. Other applications occur in the solution of certain partial differential equations, whose solutions are given in the form of convolution integrals; and convolutions occur frequently in probability theory.
+\par
+% Source PDF p. 184
+
+\textbf{Example 7.9.} Prove the formula
+
+\[
+\VolumeFit[.85\linewidth]{$\displaystyle
+\int_{- 1}^{1} \frac{\sin (t - y)}{t - y} d y = \int_{- 1}^{1} \frac{\sin y}{y} e^{i y t} d y, \quad t \in \mathbf{R}.
+$}\tag{7.19}
+\]
+
+Solution. Let $f(t) = H(t + 1) - H(t - 1)$, and $g(t) = (\sin t)/t$. From the table of Fourier transforms we recognize that $\widehat{f}(\omega) = g(\omega)/\pi$, and by the inversion formula we have $\widehat{g}(\omega) = \frac{1}{2} f(\omega)$. The right-hand member of (7.19) can be written like this:
+
+\[
+\VolumeFit{$\displaystyle
+\begin{array}{r l} & {\int_{- 1}^{1} \frac{\sin y}{y} e^{i y t} d y = \int_{\mathbf{R}} f (y) g (y) e^{i y t} d y} \\ & {\qquad = \int_{\widehat{\mathbf{R}}} 2 g (\omega) \cdot \pi f (\omega) e^{i \omega t} d \omega = 2 \pi \int_{\widehat{\mathbf{R}}} \widehat{g} (\omega) \widehat{f} (\omega) e^{i \omega t} d \omega .} \end{array}
+$}
+\]
+
+% Source PDF p. 185
+
+The last formula consists of the inversion formula for the function whose Fourier transform is $2\pi\widehat{f}\widehat{g}$, and this function must be the convolution of f and g. But that convolution is just the left-hand member of (7.19). \ensuremath{\square}
+\par
+% Source PDF p. 185
+
+\textbf{Example 7.10.} Because of the formal symmetry between the Fourier transformation and the inversion formula, one can expect that there exists a formula involving the convolution of transforms. Indeed, if $\widehat{f}$ and $\widehat{g}$ are sufficiently nice, to ensure that the necessary integrals converge, it is true that the Fourier transform of the product fg is the convolution of the transforms (modified by a factor of $1/(2\pi)$):
+
+\[
+\VolumeFit{$\displaystyle
+\widehat{f} g (\omega) = \frac{1}{2 \pi} \int_{\widehat{\mathbf{R}}} \widehat{f} (\omega - \alpha) g (\alpha) d \alpha = \frac{1}{2 \pi} \widehat{f} * \widehat{g} (\omega).
+$}
+\]
+
+\ensuremath{\square}
+\par
+

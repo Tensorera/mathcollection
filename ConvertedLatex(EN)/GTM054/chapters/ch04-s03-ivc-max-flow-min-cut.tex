@@ -1,0 +1,135 @@
+\section*{IVC Max-Flow-Min-Cut}\BookContentsLine{section}{IVC Max-Flow-Min-Cut}{108}
+% Source PDF p. 121
+
+A network is a pair \((V, k)\) where V is a set, and \(k \in \mathbb{Q}^{W}\) with \(k(e) \geq 0\) for all \(e \in W\). The function k is called the capacity, and the value \(k(e)\) is called the capacity of e. A flow \(h \in F(V)\) is said to be feasible if
+\[
+0 \leq h (e) \leq k (e) \quad \text{ for all } e \in W.
+\]
+
+If \((V, k)\) is a network and \(K = \sigma(k)\), then \((V, K)\) is a directed graph. It is a “sub-directed graph” of the directed graph \((V, W)\) discussed at the beginning of the previous section. In line with the interpretation developed there, the values of the capacity function represent the actual “capacities” of the various links in the highway system or pipeline, etc. When two “vertices” are joined by no road or pipe, we assign a capacity of 0 to the corresponding edge. The directed graph \((V, K)\) is then an abstraction of the highway system or pipeline, etc. If h is a feasible flow, the numbers assigned to each edge of \((V, K)\) are nonnegative but do not exceed the capacity of that edge. The sum of these numbers over the edges entering a vertex equals the sum of the numbers assigned to the edges leaving that vertex. Hence a feasible flow represents a possible flow of traffic or fluid or money, etc. through the system.
+
+% Source PDF p. 122
+
+A cut of \((V, k)\) is a cocycle of the multigraph \(\Gamma = (V, f, W)\) and a cut through e will mean, of course, a cut containing the edge e.
+
+Let \(C\) be any cut through \(e_0 = (y_0, x_0)\). Then for some \(U \subseteq V\), \(C = \sum_{x \in U} f^*(x)\). Replacing \(U\) by \(V + U\) if necessary, we may assume \(x_0 \in U \subseteq V + \{y_0\}\). For all \((x, y) \in W\), define:
+\begin{equation*}
+\tag*{\textbf{C1}}
+g_{U} (x, y) = \left\{ \begin{array}{c l}
+  1 & \text{ if } \{x, y \} \cap U = \{x \}; \\
+  - 1 & \text{ if } \{x, y \} \cap U = \{y \}; \\
+  0 & \text{ otherwise }.
+\end{array} \right.
+\end{equation*}
+
+Clearly \(g_{U} = \sum_{x \in U} g_{x}\). Hence \(g_{U} \in F^{\perp}\) by B12a, and \(g_{U}(e_{0}) = -1\). Furthermore, since \(\Gamma\) is connected, U is uniquely determined by C and \(e_{0}\). In terms of this function \(g_{U}\), we define the capacity of the cut C through \(e_{0}\) to be
+\[
+k (C; e_{0}) = \sum_{g_{U} (e) = 1} k (e).
+\]
+
+\noindent\textbf{C2} \textbf{Proposition.} \textit{Let \(e_0 \in W\). Then \(h(e_0) \leq k(C; e_0)\) for every feasible flow \(h\) and every cut \(C\) through \(e_0\).}
+
+\noindent\textsc{Proof.} Let \(h \in F\) be feasible, let \(C\) be a cut, and let \(g\) be the function \(g_U\) determined by \(C\) and \(e_0\) as above. Since Since \(g \in F^\perp\), we have
+\[
+0 = h \cdot g = \sum_{e \in W} h (e) g (e) = \sum_{g (e) = 1} h (e) - \sum_{g (e) = - 1} h (e).
+\]
+
+Hence \(\sum_{g(e) = 1}h(e) = \sum_{g(e) = -1}h(e)\). Since \(h\) is feasible,
+\[
+h (e_{0}) \leq \sum_{g (e) = - 1} h (e) = \sum_{g (e) = 1} h (e) \leq \sum_{g (e) = 1} k (e) = k (C; e_{0}),
+\]
+
+as required.
+
+\BookEndProof{}
+
+If \(e_{0} \in W\), a feasible flow h is said to be a maximum flow through \(e_{0}\) if \(h(e_{0}) \geq h'(e_{0})\) for any feasible flow \(h'\). Clearly if h is a feasible flow and if \(h(e_{0}) = k(e_{0})\), then h is a maximum flow through \(e_{0}\). A cut through \(e_{0}\) is said to be a minimum cut through \(e_{0}\) if \(k(C; e_{0}) \leq k(C'; e_{0})\) for any cut \(C'\) through \(e_{0}\). The following result is immediate from these definitions.
+
+\noindent\textbf{C3} \textbf{Corollary.} \textit{Let \(e_0 \in W\), let \(h\) be a feasible flow, and let \(C\) be a cut through \(e_0\). If \(h(e_0) = k(C; e_0)\), then \(h\) is a maximum flow through \(e_0\) and \(C\) is a minimum cut through \(e_0\).}
+
+Example. Let \(V = \{1, 2, \ldots, 9\}\). Define \(k \in Q^{w}\) to be 0 except as follows: \(k(1, 2) = 3\), \(k(1, 3) = 1\), \(k(3, 1) = 2\), \(k(4, 1) = 1\), \(k(5, 1) = 1\), \(k(1, 7) = 5\), \(k(1, 9) = 5\), \(k(9, 8) = 6\), \(k(8, 2) = 6\), \(k(2, 3) = 7\), \(k(3, 4) = 4\), \(k(4, 5) = 3\), \(k(5, 6) = 1\), \(k(6, 7) = 1\) and \(k(7, 8) = 1\). We have drawn the directed graph \((V, K)\) in Figure C4, listing the capacity of each edge beside it.
+
+% Source PDF p. 123
+
+\begin{center}
+\includegraphics[width=0.960\linewidth,height=.72\textheight,keepaspectratio]{images/879607df9163ac407f16a9b52a7c96279ae68b4942274c140891dbb0b89ac7df.jpg}%
+\end{center}
+
+Define \(h(i,j)\) to be 1 either if \(j=i+1\) and \(i=2,3,\ldots,7\) or if \((i,j)=(8,2)\), and to be 0 otherwise. This may be visualized as a flow of one unit “around the outer rim” of the figure. It is clearly a feasible flow. If \(e_{0}=(8,2)\), the cut C determined by \(U=\{1,2,3,4\}\) is a cut through \(e_{0}\). The edges which appear in the figure and belong to C are \((8,2)\), \((1,9)\), \((1,7)\), \((5,1)\), and \((4,5)\). Furthermore, \(k(C;e_{0})=13\).
+
+\begin{exercise}
+\textbf{C5} \textit{Problem.} Find an integer-valued feasible flow for the network described in C4 which has support as large as is possible. Let
+\[
+C = \{(8, 2), (1, 2), (1, 3), (3, 1), (3, 4) \}.
+\]
+
+What is its capacity as a cut through \((8,2)\)? through \((3,1)\)? Verify Proposition C2 for this flow and these cuts. Find a maximum flow through \((8,2)\) and a minimum cut through \((8,2)\).
+
+\end{exercise}
+
+A function \(h \in Q^{w}\) is said to be integral if \(h \in Z^{w}\). We may thus speak of an integral capacity and an integral flow. A network \((V, k)\) is an integral network if k is an integral capacity.
+
+The next theorem is the main result of the present chapter. It is also the point of departure for both Chapters V and VI.
+
+\noindent\textbf{C6} \textbf{The Max-Flow-Min-Cut Theorem.} Let \((V, k)\) be a network and let \(e_0 = (y_0, x_0) \in W\). Then there exists a maximum flow \(h\) through \(e_0\) such that
+\[
+h (e_{0}) = \min (\{k (e_{0}) \} \cup \{k (C; e_{0}): C \text{ is a cut through } e_{0} \}).
+\]
+
+Furthermore, if \((V,k)\) is an integral network, h may be taken to be an integral flow.
+
+\noindent\textsc{Proof.} Let n be the least positive integer such that nk is integral. Let
+\[
+F^{\prime} = \{h \in F: h \text{ is feasible; } n h \text{ is integral } \}.
+\]
+
+% Source PDF p. 124
+
+Then for all \(h' \in F'\) and all \(e \in W\),
+\[
+h^{\prime} (e) \in \{0, 1 / n, 2 / n, \dots , k (e) \}.
+\]
+
+Moreover,
+\[
+\mathbf{C 7} (\mathbf{a}) h^{\prime} (e) > 0 \Rightarrow h^{\prime} (e) \geq 1 / n; (\mathbf{b}) h^{\prime} (e) < k (e) \Rightarrow h^{\prime} (e) \leq k (e) - 1 / n.
+\]
+
+Clearly there exists a flow \(h \in F'\) such that \(h(e_{0}) \geq h'(e_{0})\) for all \(h' \in F'\). In particular, if k is integral, then n = 1 and h is integral. If \(h(e_{0}) = k(e_{0})\), then h is a maximum flow through \(e_{0}\) and the theorem is proved. Hence suppose
+\begin{equation*}
+\tag*{\textbf{C8}}
+h (e_{0}) < k (e_{0}).
+\end{equation*}
+
+An \(x_{0}x\)-path \(x_{0}, e_{1}, x_{1}, \ldots, e_{m}, x\) is said to be unsaturated with respect to h if
+\[
+\begin{array}{l}
+  e_{i} \neq e_{0} \quad \text{for} i = 1, \ldots , m; \\
+  e_{i} = (x_{i - 1}, x_{i}) \Rightarrow h (e_{i}) < k (e_{i}); \\
+  e_{i} = (x_{i}, x_{i - 1}) \Rightarrow h (e_{i}) > 0.
+\end{array}
+\]
+
+Let \(U = \{x \in V: \text{there exists an unsaturated } x_0x\text{-path}\}\). Trivially \(x_0 \in U\). Also if \(x \in U\), then so is every vertex on an unsaturated \(x_0x\)-path.
+
+Case 1: \(y_0 \in U\). Let \(x_0, e_1, x_1, \ldots, e_m, y_0\) be an unsaturated \(x_0y_0\)-path, and let D be the circuit \(x_0, e_1, x_1, \ldots, e_m, y_0, e_0, x_0\). From the definition of “unsaturated”, C8, and C7, it follows that \(h + (1/n)h_{\mathbb{D}} \in F'\). This is a contradiction since \((h + (1/n)h_{\mathbb{D}})(e_0) = h(e_0) + 1/n > h(e_0)\).
+
+Case 2: \(y_0 \notin U\). The cocycle \(C = \sum_{x \in U} f^*(x)\) is then a cut through \(e_0\). Let \(g_U\) be defined as in C1. Since \(g_U \in F^\perp\) and \(h \in F\),
+\begin{equation*}
+\tag*{\textbf{C9}}
+0 = \sum_{e \in W} h (e) g_{U} (e) = \sum_{g_{U} (e) = 1} h (e) - \sum_{g_{U} (e) = - 1} h (e).
+\end{equation*}
+
+Let \(e = (x, y)\) and suppose \(g_U(x, y) = 1\). Thus \(x \in U\) and \(y \notin U\). Hence there exists an unsaturated \(x_0x\)-path \(x_0, e_1, \ldots, e_m, x\). If \(h(e) < k(e)\), the \(x_0y\)-path \(x_0, e_1, \ldots, e_m, x, e, y\) would be unsaturated, which is impossible since \(y \notin U\). We conclude that if \(g_U(e) = 1\), then \(h(e) = k(e)\). Similarly one can show that if \(g_U(e) = -1\) and \(e \neq e_0\), then \(h(e) = 0\). Substituting these values into C9 we get
+\[
+0 = \left(\sum_{g (e) = 1} k (e)\right) - h (e_{0}) = k (C; e_{0}) - h (e_{0}).
+\]
+
+Thus \(h(e_0) = k(C; e_0)\). By C3, \(h\) is a maximum flow through \(e_0\) and \(C\) is a minimum cut through \(e_0\).
+
+\begin{exercise}
+\textbf{C10} \textit{Problem.} Let \((V, k)\) be defined by Figure C4. Find a maximum flow Through \((1, 9)\) and the corresponding minimum cut. (Hint: Start with the flow you produced in C5 and try to find an unsaturated path from 9 to 1. If you can find such a path, increase the flow by one unit as in Case 1 above. If there is no such path, construct the cut as in Case 2 above.)
+
+\end{exercise}
+\par
+

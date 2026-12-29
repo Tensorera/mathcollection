@@ -1,0 +1,444 @@
+\section*{9.3 Dimensions and the Hilbert Function}\addcontentsline{toc}{section}{9.3 Dimensions and the Hilbert Function}
+% Source PDF p. 455
+
+As in the previous section, we let $I$ be a proper ideal of the polynomial ring $K[\underline{X}] = K[X_1, \ldots, X_n]$ over the field $K$, and we denote by $A$ the $K$-algebra $K[\underline{X}]/I$. Moreover, we will denote by $T$ the set $T(\underline{X})$ of all terms in the variables $X_1, \ldots, X_n$. Whenever $\{U_1, \ldots, U_r\}$ is a subset of $\{X_1, \ldots, X_n\}$, then we again denote by $T(\underline{U})$ and $K[\underline{U}]$ the set of all terms $t \in T$ and of all polynomials $f \in K[\underline{X}]$, respectively, that contain only variables $X_i \in \{U_1, \ldots, U_r\}$. Recall that if $I$ is a proper ideal of $K[\underline{X}]$, then $\{U_1, \ldots, U_r\}$ is independent modulo $I$ if $K[\underline{U}] \cap I = \{0\}$, and the dimension $\dim(I)$ of $I$ is the maximum of the cardinalities of independent sets modulo $I$.
+
+The only way to compute the dimension $\dim(I)$ that we have thus far is to compute all independent sets modulo I by means of Gröbner basis computations and then determine what the largest cardinality is among all these. We do know, however, that deciding zero-dimensionality of I is much easier than that: all we have to do is look at any Gröbner basis of I and see if it contains a univariate head term in each variable (Theorem 6.54). It is true that essentially the same method works for arbitrary dimensions: the dimension of I is the greatest cardinality of any set $\{U_{1},\ldots,U_{r}\}$ of variables with $T(\underline{U})\cap\mathrm{HT}(G)=\emptyset$. The aim of this section is to prove this result for Gröbner bases w.r.t. total degree orders. Since these tend to be the easiest to compute, this special case is the most relevant for actual computations of dimensions. The generalization of the proof to arbitrary term orders will be outlined in the Notes to this chapter on p. 451.
+
+The case of dimension zero being settled, we are mainly interested in the case $\dim(I) > 0$. By Theorem 6.54, this means we are considering infinite-dimensional K-algebras $A = K[\underline{X}]/I$. Our goal is nevertheless to find a way to distinguish between the different “sizes” of these algebras. The idea is to consider, instead of all of A, subspaces $A_{m}$ of A obtained by bounding the total degree of polynomials by $m \in N$. Then each $A_{m}$ is finite-dimensional, and we can measure the order of growth of $\dim_{K}(A_{m})$ as $m \longrightarrow \infty$. This is the idea behind the Hilbert function, a concept that has numerous applications in the theory of polynomial ideals. For $m \in N$, we set
+
+\[
+\fitformula{T _ {m} = \{t \in T \mid \deg (t) \leq m \} \quad \text { and } \quad A _ {m} = \{\overline {{f}} \in A / I \mid \deg (f) \leq m \}.}
+\]
+
+Then $A_{m}$ is closed under addition and under multiplication by elements of K and hence is a subspace of the K-vector space $K[\underline{X}]/I$. It is easy to see that the finite set $\overline{T_{m}}$ is a generating system for $A_{m}$ and thus $A_{m}$ is finite-dimensional. The function
+
+% Source PDF p. 456
+
+\[
+\fitformula{\begin{array}{c c c c} H _ {I}: & \mathbb {N} & \longrightarrow & \mathbb {N} \\ & m & \longmapsto & \dim_ {K} (A _ {m}) \end{array}}
+\]
+
+is called the Hilbert function of the ideal I. It is clear from Theorem 6.54 that I is zero-dimensional iff the Hilbert function $H_{I}$ is eventually constant. Note that $1 \leq H_{I}(m)$ for all $m \in N$ since $A_{m}$ is never empty.
+
+Our first goal now is to find upper and lower bounds for $H_{I}(m)$. To this end, we need to know what $|T_{m}|$ is, i.e., how many terms there are of total degree $\leq m$.
+\par
+% Source PDF p. 456
+
+\noindent\textbf{Lemma 9.20} $|T_m| = \binom{m+n}{n}$ for all $m \in \mathbb{N}$.
+
+\noindent\textit{Proof} Let $B = \{0,1\}^{m + n}$, i.e., the set of all $(m + n)$-tuples with entries from $\{0,1\}$. We define a map $\varphi : T_m \longrightarrow B$ as follows. If $t = X_1^{\nu_1} \cdots X_n^{\nu_n} \in T_m$, then we set $\varphi(t) = (a_1, \ldots, a_{m + n})$ with
+
+\[
+\fitformula{a _ {k} = \left\{ \begin{array}{l l} 0 & \text { if } k = \nu_ {1} + \dots + \nu_ {i} + i \text {   for   some   } 1 \leq i \leq n \\ 1 & \text { otherwise. } \end{array} \right.}
+\]
+
+The definition of $\varphi(t)$ can be visualized as follows: write down $\nu_{1}$ many ones, then a zero to mark the end of the first exponent, then $\nu_{2}$ many ones, and so on through $\nu_{n}$ many ones, then another zero, and finally $m-\deg(t)$ many ones.
+
+\[
+\fitformula{\varphi (t) = (\underbrace {1 , \ldots , 1} _ {\nu_ {1} \text {times}}, 0, \underbrace {1 , \ldots , 1} _ {\nu_ {2} \text {times}}, 0, \ldots , \underbrace {1 , \ldots , 1} _ {\nu_ {n} \text {times}}, 0, \underbrace {1 , \ldots , 1} _ {m - \deg (t)})}
+\]
+
+It is now an easy exercise to prove that $\varphi$ is injective, and that the image of $\varphi$ consists of all those $(a_1, \ldots, a_{m+n}) \in B$ with $a_k = 0$ for exactly $n$ different indices $k$. It is clear that there are exactly $\binom{m+n}{n}$ such tuples. $\square$
+\par
+% Source PDF p. 456
+
+\noindent\textbf{Lemma 9.21} The Hilbert function $H_{I}$ of I satisfies
+
+\[
+\fitformula{\binom {m + d} {d} \leq H _ {I} (m) \leq \binom {m + n} {n}}
+\]
+
+for all $m \in \mathbb{N}$, where $d = \dim(I)$.
+
+\noindent\textit{Proof} The second inequality is immediate from Lemma 9.20 and the fact that $\overline{T_m}$ is a generating system for the $K$-vector space $A_m$. The first inequality is trivial for $d = 0$ since $1 \leq H_I(m)$ always holds. Now let $d > 0$. Then there exists an independent set $\{U_1, \ldots, U_r\}$ modulo $I$ with cardinality $d$. It is an easy consequence of Lemma 6.53 (ii) and the definition of independence that the set $\overline{T(U) \cap T_m}$ is linearly independent in $A_m$. Furthermore, we must have
+
+\[
+\fitformula{\left| T (\underline {{U}}) \cap T _ {m} \right| = \left| \overline {{{T (\underline {{U}}) \cap T _ {m}}}} \right|,}
+\]
+
+% Source PDF p. 457
+
+since otherwise $I$ would contain a polynomial of the form $0 \neq t_1 - t_2$ with $t_1, t_2 \in T(\underline{U})$. Together with Lemma 9.20 applied to $T(\underline{U})$, we conclude that
+
+\[
+\fitformula{\binom {m + d} {d} = | T (\underline {{U}}) \cap T _ {m} | = \left| \overline {{{T (\underline {{U}}) \cap T _ {m}}}} \right| \leq \dim_ {K} (A _ {m}) = H _ {I} (m). \square}
+\]
+
+Recall that when a term order $\leq$ has been fixed, we denote by $\mathbf{RT}(I)$ the set $T\setminus \mathbf{HT}(I)$ of reduced terms w.r.t. $I$.
+\par
+% Source PDF p. 457
+
+\noindent\textbf{Definition 9.22} Let $\leq$ be a term order on $T$. A subset $\{U_1, \ldots, U_r\}$ of $\{X_1, \ldots, X_n\}$ is called strongly independent modulo the ideal $I$ (w.r.t. to $\leq$) if $T(\underline{U}) \cap \mathrm{HT}(I) = \emptyset$, i.e., if $T(\underline{U}) \subseteq \mathrm{RT}(I)$. The number
+
+$d = \max \left\{ |U| \mid U \subseteq \underline{X} \text{ and } U \text{ is strongly independent mod } I \right\}$
+
+is called the strong dimension of $I$ (w.r.t. $\leq$).
+
+Note that according to its definition, the strong dimension of I appears to depend on the term order in question, while the dimension of I obviously does not. What we are going to prove here is that for total degree orders, strong dimension and dimension coincide. It can actually be shown (cf. Section “Notes” on p. 451) that this is true for arbitrary term order, so that really the strong dimension does not depend on the term order at all. The following lemma tells us, among other things, that the strong dimension of I w.r.t. $≤$ can be found by inspecting the head terms of a single Gröbner basis of I w.r.t. $≤$.
+\par
+% Source PDF p. 457
+
+\noindent\textbf{Lemma 9.23} Let $d$ and $d'$ be the dimension and strong dimension of $I$, respectively. Suppose $G$ is a Gröbner basis of $I$ w.r.t. any term order, and let $\{U_1, \ldots, U_r\} \subseteq \{X_1, \ldots, X_n\}$. Then the following hold:
+
+(i) If $\{U_1, \ldots, U_r\}$ is strongly independent mod $I$, then it is independent mod $I$. The converse fails in general.
+
+(ii) $d^{\prime}\leq d$
+
+(iii) $\{U_1, \ldots, U_r\}$ is strongly independent mod $I$ iff $T(\underline{U}) \cap \mathrm{HT}(G) = \emptyset$.
+
+(iv) The strong dimension $d'$ equals the maximum of the cardinalities of those subsets $\{U_1, \ldots, U_r\}$ of $\{X_1, \ldots, X_n\}$ that satisfy
+
+\[
+\fitformula{T (\underline {{{U}}}) \cap \mathrm{HT} (G) = \emptyset .}
+\]
+
+\noindent\textit{Proof} (i) If $\{U_1, \ldots, U_r\}$ is dependent mod $I$, then there exists $f \in K[\underline{U}] \cap I$ with $f \neq 0$. It follows that $\mathrm{HT}(f) \in T(\underline{U}) \cap \mathrm{HT}(I)$, and so $\{U_1, \ldots, U_r\}$ is not strongly independent mod $I$. To obtain a simple counterexample for the converse, consider the ideal $I = \operatorname{Id}(X_2 - X_1)$ of $K[X_1, X_2]$ with $X_1 < X_2$. Then $\{X_2\}$ is independent but not strongly independent mod $I$.
+
+% Source PDF p. 458
+
+Statement (ii) is an immediate consequence of (i). Part (iii) follows easily from the fact that $\mathrm{HT}(I) = \mathrm{mult}(\mathrm{HT}(G))$, and this easily implies (iv).
+
+We need a few more technicalities before we can relate the Hilbert function, the dimension, and the strong dimension to obtain the main results of this section. Let $M \in N$ and $t \in T$. Then we define
+
+\[
+\fitformula{\operatorname{top} _ {M} (t) = \left\{i \in \{1, \dots , n \} \mid \deg_ {X _ {i}} (t) \geq M \right\},}
+\]
+
+i.e., $\operatorname{top}_{M}(t)$ is the set of indices where “t tops M.” Furthermore, we set
+
+\[
+\fitformula{\operatorname{sh}_{M}(t) = \prod_{i\in \operatorname{top}_{M}(t)}X_{i}^{M}\cdot \prod_{\substack{i = 1\\ i\notin \operatorname{top}_{M}(t)}}^{n}X_{i}^{\deg_{X_{i}}(t)},}
+\]
+
+i.e., $\operatorname{sh}_M(t)$ is " $t$ shaved at $M$." It is easy to see that for $t \in T$ and $M \in \mathbb{N}$, we have
+
+\[
+\fitformula{\operatorname{sh} _ {M} \left(\operatorname{sh} _ {M} (t)\right) = \operatorname{sh} _ {M} (t).}
+\]
+
+With this observation in mind, the proof of the following lemma is elementary and straightforward.
+\par
+% Source PDF p. 458
+
+\noindent\textbf{Lemma 9.24} Let S be a subset of T and $M \in N$. Then the following hold:
+
+(i) The relation $\sim_{M}$ defined by
+
+\[
+\fitformula{s \sim_ {M} t \quad \text { iff } \quad \operatorname{sh} _ {M} (s) = \operatorname{sh} _ {M} (t)}
+\]
+
+is an equivalence relation on $S$.
+
+(ii) If $S$ is such that $\operatorname{sh}_M(s) \in S$ for all $s \in S$, then the set
+
+\[
+\fitformula{R _ {M} = \{t \in S | \operatorname{sh} _ {M} (t) = t \}}
+\]
+
+of “already shaved terms” is a system of unique representatives for the partition of S into equivalence classes w.r.t. $\sim_{M}$. The set $R_{M}$ can also be described as
+
+\[
+\fitformula{R _ {M} = \{t \in S \mid \deg_ {X _ {i}} (t) \leq M \text {   for   } 1 \leq i \leq n \}.}
+\]
+
+(iii) With $[t]_{\sim_M}$ denoting the equivalence class of $t\in R_M$ w.r.t. $\sim_{M}$, we have
+
+\[
+\fitformula{[ t ] _ {\sim_ {M}} = \{s t \mid s t \in S, \deg_ {X _ {i}} (s) = 0 \text {   for   all   } i \notin \operatorname{top} _ {M} (t) \},}
+\]
+
+i.e., the elements of $[t]_{\sim_{M}}$ are obtained by raising those exponents in t that equal M in such a way that the result remains in S. $□$
+\par
+% Source PDF p. 459
+
+\noindent\textbf{Lemma 9.25} Let $\leq$ be a term order on $T$ and $G$ a Gröbner basis of $I$ w.r.t. $\leq$. Let $d'$ be the strong dimension of $I$ w.r.t $\leq$, and set
+
+\[
+\fitformula{M = \max \left\{\deg_ {X _ {i}} (\mathrm{HT} (g)) \mid g \in G, 1 \leq i \leq n \right\}.}
+\]
+
+Then the following hold for all $t \in T$:
+
+(i) Whenever $i \in \operatorname{top}_M(t)$ and $\nu \in \mathbb{N}$, then $t \in \mathrm{RT}(I)$ iff $t \cdot X_i^\nu \in \mathrm{RT}(I)$.
+
+(ii) If $m \in \mathbb{N}$ with $m \geq n \cdot M$, then
+
+\[
+\fitformula{\max \left\{\left| \operatorname{top} _ {M} (t) \right| \mid t \in \mathrm{RT} (I) \cap T _ {m} \right\} = d ^ {\prime}.}
+\]
+
+\noindent\textit{Proof} (i) This is immediate from the definition of M: divisibility of t by an element of $\mathrm{HT}(G)$ is not affected by changing an exponent that exceeds M to something else exceeding M.
+
+(ii) To prove the inequality “$\leq$,” assume for a contradiction that there exists $t \in \mathrm{RT}(I) \cap T_m$ with $\deg_{X_i}(t) \geq M$ for more than $d'$ many indices. Then there exists a subset $\{U_1, \ldots, U_r\}$ of $\{X_1, \ldots, X_n\}$ with more than $d'$ many elements and a decomposition $t = t_1 \cdot t_2$ with $t_1 \in T(\underline{U})$ and $t_2 \in T(\underline{X} \setminus \underline{U})$ such that
+
+\[
+\fitformula{\deg_ {X _ {i}} (t _ {1}) \geq M \quad \text { for   all } \quad X _ {i} \in \{U _ {1}, \dots , U _ {r} \}.}
+\]
+
+We must have $t_1 \in \mathrm{RT}(I)$ because $t_1$ is a factor of $t$. On the other hand, the set $\{U_1, \ldots, U_r\}$ cannot be strongly independent, and so there exists $g \in G$ with $\mathrm{HT}(g) \in T(\underline{U})$. From the fact that the degree in each variable of $\mathrm{HT}(g)$ is less than or equal to $M$, it now follows that $\mathrm{HT}(g) | t_1$ and thus $t \in \mathrm{HT}(I)$, a contradiction.
+
+For the inequality “$≥$” of (ii), let $i_{1}, \ldots, i_{d'}$ be pairwise different indices such that $\{X_{i_{1}}, \ldots, X_{i_{d'}}\}$ is strongly independent. Using the fact that $m \geq n \cdot M$, it is easy to see that
+
+\[
+\fitformula{X _ {i _ {1}} ^ {M} \cdot \dots \cdot X _ {i _ {d ^ {\prime}}} ^ {M} \in \mathrm{RT} (I) \cap T _ {m} \quad \text {and} \quad \left| \operatorname{top} _ {M} (X _ {i _ {1}} ^ {M} \cdot \dots \cdot X _ {i _ {d ^ {\prime}}} ^ {M}) \right| = d ^ {\prime}.}
+\]
+
+We are now getting to a point where we need to specialize to total degree orders (see Example 5.8 (iii)).
+\par
+% Source PDF p. 459
+
+\noindent\textbf{Lemma 9.26} Suppose $\leq$ is a total degree term order on $T$, and let $m \in \mathbb{N}$. Then the following hold:
+
+(i) The set $\overline{\mathrm{RT}(I)\cap T_m}$ is a basis of $A_{m}$, and it has as many elements as $\mathrm{RT}(I)\cap T_m$.
+
+(ii) $H_{I}(m) = |\mathrm{RT}(I)\cap T_{m}|$ for all $m\in \mathbb{N}$.
+
+% Source PDF p. 460
+
+\noindent\textit{Proof} (i) It is an immediate consequence of Proposition 6.52 that
+
+\[
+\fitformula{\overline {{\mathrm{RT} (I) \cap T _ {m}}}}
+\]
+
+is linearly independent in $A_{m}$ and has as many elements as $\mathrm{RT}(I)\cap T_{m}$. To see that it generates $A_{m}$, let $f\in K[\underline{X}]$ with $\deg(f)\leq m$. From the fact that $\leq$ is a total degree order it is easy to see that the unique normal form h of f modulo any Gröbner basis w.r.t. $\leq$ must satisfy the same degree bound
+
+\[
+\fitformula{\deg (h) \leq m.}
+\]
+
+It follows that all residue classes of terms in the representation of $\overline{f}$ as a linear combination of elements of $\overline{\mathrm{RT}(I)}$ (see Lemma 6.53 (iv)) are actually in $\overline{\mathrm{RT}(I)\cap T_{m}}$.
+
+(ii) This is immediate from (i). $□$
+
+In the proof of the next theorem, which is the main theorem of this section, we will need the following elementary observation. If $k \in \mathbb{N}$, and we set
+
+\[
+\fitformula{q = \frac {X \cdot (X - 1) \cdot \cdots \cdot (X - k + 1)}{k !},}
+\]
+
+then $q \in \mathbb{Q}[X]$ with $\deg(q) = k$, and for all $N \in \mathbb{N}$ with $N \geq k$, we obtain
+
+\[
+\fitformula{q (N) = \binom {N} {k}.}
+\]
+
+It is in fact customary to write $q = \binom{X}{k}$ in this case.
+\par
+% Source PDF p. 460
+
+\noindent\textbf{Theorem 9.27} Let $\leq$ be a total degree order on $T$ and $G$ a Gröbner basis of $I$ w.r.t. $\leq$. Let $d$ be the dimension of $I$ and $d'$ the strong dimension of $I$ w.r.t $\leq$. Finally, set
+
+\[
+\fitformula{M = \max \left\{\deg_ {X _ {i}} (\mathrm{HT} (g)) \mid g \in G, 1 \leq i \leq n \right\}.}
+\]
+
+Then the following hold:
+
+(i) $d = d'$, so that in particular, the strong dimension does not depend on the choice of the term order.
+
+(ii) There exists a unique polynomial $h \in \mathbb{Q}[X]$ of degree $d$ such that $H_I(m) = h(m)$ for all $m \geq n \cdot M$. If the ground field $K$ is computable, then $h$ and the number $n \cdot M$ can be computed from any given basis of $I$.
+
+\noindent\textit{Proof} We begin by showing (ii) with d replaced by $d'$; the actual claim (ii) will then clearly follow from (i). By the previous lemma, the desired polynomial h must satisfy
+
+\[
+\fitformula[4em]{h (m) = | \mathrm{RT} (I) \cap T _ {m} |}\tag{*}
+\]
+
+% Source PDF p. 461
+
+for all $m \geq n \cdot M$. We will arrive at such a polynomial by counting the elements of $\operatorname{RT}(I) \cap T_{m}$. To this end, we let $m \in N$ with $m \geq n \cdot M$. Now $\operatorname{RT}(I) \cap T_{m}$ is the disjoint union of the equivalence classes w.r.t. the equivalence relation $\sim_{M}$ of (i) of Lemma 9.24. Using the set $R_{M}$ of “shaved terms” of (ii) of that lemma as a system of unique representatives, we have
+
+\[
+\fitformula[4em]{\left| \mathrm{RT} (I) \cap T _ {m} \right| = \sum_ {t \in R _ {M}} \left| [ t ] _ {\sim_ {M}} \right|,}\tag{**}
+\]
+
+where of course $[t]_{\sim_{M}}$ is the equivalence class of t w.r.t. $\sim_{M}$. Note that $\deg(t) \leq n \cdot M$ for all $t \in R_{M}$. We need a more explicit expression for the summands on the right hand side of ($^{**}$).
+
+So given $t \in R_M$, what is the size of $[t]_{\sim_M}$, i.e., how many $s$ are there in $\mathrm{RT}(I) \cap T_m$ with $\mathrm{sh}_M(s) = t$? It easy to see from Lemma 9.24 (iii) and Lemma 9.25 (i) that
+
+\[
+\fitformula{\begin{array}{c} [ t ] _ {\sim_ {M}} = \left\{s t \mid s \in T, \deg (s) \leq m - \deg (t), \text { and } \right. \\ \left. \deg_ {X _ {i}} (s) = 0 \text {   for   all   } i \notin \operatorname{top} _ {M} (t) \right\}, \end{array}}
+\]
+
+i.e., $[t]_{\sim_{M}}$ is obtained by multiplying t by terms of total degree less than or equal to $m - \deg(t)$ that contain only variables with indices where “t reaches M.” In view of Lemma 9.20, this means that
+
+\[
+\fitformula{\left| [ t ] _ {\sim_ {M}} \right| = \binom{m - \deg (t) + | \operatorname{top} _ {M} (t) |}{| \operatorname{top} _ {M} (t) |},}
+\]
+
+and we can thus improve (**) to
+
+\[
+\fitformula{| \mathrm{RT} (I) \cap T _ {m} | = \sum_ {t \in R _ {M}} \binom {m - \deg (t) + | \operatorname{top} _ {M} (t) |} {| \operatorname{top} _ {M} (t) |}.}
+\]
+
+According to the remark preceding the theorem, it is now clear that a polynomial in $\mathbb{Q}[X]$ satisfying (*) is given by $h = q(X - \deg(t) + |\operatorname{top}_M(t)|)$, where
+
+\[
+\fitformula[4em]{q = \sum_ {t \in R _ {M}} \binom{X}{| \mathrm{top} _ {M} (t) |}.}\tag{***}
+\]
+
+Moreover, a typical summand on the right hand side of ($^{***}$) has degree $\left|\operatorname{top}_{M}(t)\right|$ and a positive head coefficient, and we see that
+
+\[
+\fitformula{\begin{array}{r c l} \deg (h) & = & \max \big \{\left. | \operatorname{top} _ {M} (t) | \right| t \in R _ {M} \big \} \\ & = & \max \big \{\left. | \operatorname{top} _ {M} (t) | \right| t \in \mathrm{RT} (I) \cap T _ {m} \big \}. \end{array}}
+\]
+\par
+% Source PDF p. 461
+
+\noindent\textbf{Lemma 9.25} (ii) tells us that this maximum equals the strong dimension $d'$. The existence proof of the polynomial $h$ that we have just given shows that the last statement of (ii) concerning computability is true. It is clear that there can be only one $h \in \mathbb{Q}[X]$ satisfying $H_I(m) = h(m)$ for infinitely many $m \in \mathbb{N}$: if there were two different ones, then their difference would be a non-zero polynomial with infinitely many zeroes.
+
+% Source PDF p. 462
+
+In order to prove (i), we first recall from Lemma 9.23 (ii) that $d' \leq d$. Furthermore, (ii) and Lemma 9.21 tell us that
+
+\[
+\fitformula{\binom {m + d} {d} \leq H _ {I} (m) = h (m)}
+\]
+
+for all sufficiently large $m \in \mathbb{N}$. By the remark preceding the theorem, there exists a polynomial $f \in \mathbb{Q}[X]$ of degree $d$ and with positive head coefficient such that
+
+\[
+\fitformula{f (m) = \binom {m + d} {d}}
+\]
+
+for all $m \in N$, and thus $f(m) \leq h(m)$ for all sufficiently large $m \in N$. Now if $d'$ —which equals $\deg(h)$ —were strictly less than d, then f - h would be a polynomial with positive head coefficient, and Lemma 8.113 would allow us to conclude that $f(m) > h(m)$ for all sufficiently large $m \in N$, a contradiction. $□$
+
+The polynomial described in (ii) of the theorem above is called the Hilbert polynomial of the ideal I.
+\par
+% Source PDF p. 462
+
+\noindent\textbf{Corollary 9.28} Suppose $\leq$ is a total degree term order on T, and let U be a strongly independent set mod I of maximal cardinality. Then $|U| = \dim I$, and U is maximally independent mod I.
+
+\noindent\textit{Proof} By definition, $|U|$ equals the strong dimension of I, which in turn equals $\dim(I)$ by the theorem above. U is independent mod I by Lemma 9.23 (i), and having the greatest possible cardinality $\dim(I)$, it must be maximally independent. $□$
+
+In view of Lemma 9.23 (ii) and the corollary above, it is now clear that the dimension of I can be computed from a Gröbner basis w.r.t. a total degree order of I by determining the set
+
+\[
+\fitformula{M = \left\{\{U _ {1}, \dots , U _ {r} \} \subseteq \{X _ {1}, \dots , X _ {n} \} \mid T (\underline {{U}}) \cap \mathrm{HT} (G) = \emptyset \right\}}
+\]
+
+of all strongly independent sets mod I and then finding the maximum of the cardinalities of elements of M. Furthermore, any element of M having this cardinality is maximally independent mod I. Let us emphasize again that by a similar but considerably deeper proof which is outlined in the Notes on p. 451, all this is true for arbitrary term orders. A maximal strongly independent set mod I is of course a strongly independent set mod I which is not properly contained in any strongly independent set mod I. The reader who has a background in computer science will recognize the algorithm of the following proposition as one that searches a finite tree for branches that are maximal with a certain property. The tree is $\mathcal{P}(\{X_{1},\ldots,X_{n}\})$, partially ordered by the reflexive-transitive closure of the relation
+
+\[
+\fitformula{U r V \quad \text { iff } \quad V = U \cup \{X _ {i} \} \text {   with   } \min \{j \mid X _ {j} \in U \} <   i,}
+\]
+
+% Source PDF p. 463
+
+and the property is being strongly independent mod I. The correctness proof of the algorithm provides the necessary comment to understand the action of the subalgorithm DIMREC.
+\par
+% Source PDF p. 463
+
+\noindent\textbf{Proposition 9.29} Assume that G is a Gröbner basis of the proper ideal I of $K[\underline{X}]$ w.r.t. a decidable total degree order. Then the algorithm DIMENSION of Table 9.6 computes the set of all maximal strongly independent sets mod I, the dimension of I, and a maximally independent set mod I.
+\par
+
+\section*{TABLE 9.6. Algorithm DIMENSION}\addcontentsline{toc}{section}{TABLE 9.6. Algorithm DIMENSION}
+% Source PDF p. 463
+
+\begingroup\small\singlespacing\parindent=0pt\relax
+\textbf{Specification:} $(M,d,U)\leftarrow DIMENSION(G)$\par
+\textbf{Given:} a Gröbner basis w.r.t. a decidable total degree order, with Id(G) proper\par
+\textbf{Find:} the dimension d of Id(G), the set M of all maximal strongly independent sets mod I, and a maximally independent set U mod Id(G)\par
+Subalgorithm DIMREC\par
+\textbf{Specification:} $M'\leftarrow DIMREC(S,k,U,M)$\par
+where $M', M \subseteq \mathcal{P}(\{X_1,\ldots,X_n\}), S \subseteq T(X_1,\ldots,X_n), k \in \mathbb{N}, \text{and } U \in \mathcal{P}(\{X_1,\ldots,X_n\})$\par
+\textbf{begin} DIMREC\par
+$M'\leftarrow M$\par
+for i = k to n do\par
+\textbf{if} $T(U \cup \{X_i\}) \cap S = \emptyset$ then\par
+$M'\leftarrow DIMREC(S,i+1,U \cup \{X_i\}, M')$ end\par
+\textbf{end}\par
+\textbf{if} U is not contained in any $V \in M'$ then\par
+$M'\leftarrow M' \cup \{U\}$ end\par
+\textbf{end} DIMREC\par
+\textbf{begin}\par
+$M \leftarrow DIMREC(HT(G), 1, \emptyset, \emptyset)$\par
+$d \leftarrow \max\{|U| | U \in M\}$\par
+$U \leftarrow$ an element of M of cardinality d\par
+return $(M,d,U)$\par
+\textbf{end} DIMENSION\par
+\endgroup
+
+\noindent\textit{Proof} For simplicity, we call a (maximal) strongly independent set mod I an (m.)s.i. set. In view of the remarks preceding the proposition, it suffices to prove that DIMREC(HT(G), 1, 0, 0) is the set of all m.s.i. sets. This in turn is easily deduced from the following claim.
+
+Claim: Suppose DIMREC is called with input $(\mathrm{HT}(G), k, U, M)$, where $1 \leq k \in N$, U is an s.i. set, and M is a set of m.s.i. sets that already contains all m.s.i. sets $V$ with $U \subseteq V$ with the possible exception of $U$ itself and those with
+
+% Source PDF p. 464
+
+\[
+\fitformula{\min \{l \mid X _ {l} \in V \setminus U \} \geq k.}
+\]
+
+Then DIMREC outputs the union of M and the set of all m.s.i. sets that contain U.
+
+\noindent\textit{Proof:} Termination of DIMREC with any input is immediate from the fact that it calls itself only when $k \leq n$, and in that case, it does so at most $n - k + 1$ times, and with each recursive call, the value of k increases by 1.
+
+To prove the correctness of DIMREC, we first consider the case k > n. Then M contains all m.s.i. sets V with $U \subseteq V$ with the possible exception of U itself. The for-loop is skipped, and it is easy to see that U itself is added to M if and only if it is an m.s.i. set. We see that the algorithm is correct in the sense of the claim.
+
+Let now $k \leq n$. The case k > n being settled, we may use a “downward induction” on k and assume that DIMREC runs correctly as claimed whenever its second argument is strictly greater than k. It is not hard to see that it now suffices to prove the following statement.
+
+(*) During the run $i = j$ through the for-loop, where $k \leq j \leq n$, $M'$ is enlarged by all m.s.i. sets $V$ with $U \subseteq V$, $U \neq V$, and
+
+\[
+\fitformula{\min \{l \mid X _ {l} \in V \setminus U \} = j,}
+\]
+
+and that at the end, DIMREC adds U to $M'$ if and only if U itself is an m.s.i. set.
+
+The second part of this statement is easily seen to be true once the first part has been proved. For the first part, we use induction on j, presenting the cases j = k and j > k simultaneously. So let us consider the run i = j of the for-loop. If
+
+\[
+\fitformula{T (U \cup \{X _ {j} \}) \cap \mathrm{HT} (G) \neq \emptyset ,}
+\]
+
+then $U \cup \{X_{j}\}$ is dependent and there is nothing to be added to $M'$ in this run. We claim that else, the input
+
+\[
+\fitformula{(\mathrm{HT} (G), j + 1, U \cup \{X _ {j} \}, M ^ {\prime})}
+\]
+
+of the recursive call of DIMREC satisfies the premise of the claim. If $V$ is an m.s.i. set that satisfies $U \cup \{X_j\} \subseteq V$, is not equal to $U \cup \{X_j\}$, and has the property that
+
+\[
+\fitformula{\min \left\{l \mid X _ {l} \in V \setminus (U \cup \{X _ {j} \}) \right\} <   j + 1,}
+\]
+
+then it is easy to see that $U \subseteq V$, $U \neq V$, and
+
+\[
+\fitformula{\min \{l \mid X _ {l} \in V \setminus U \} <   j.}
+\]
+
+% Source PDF p. 465
+
+But this implies that $V \in M'$: for the case j = k, it follows from our assumption on the input $(\mathrm{HT}(G), k, U, M)$, and for the induction step j > k, it follows from that assumption together with the fact that $M'$ has already been enlarged by all m.s.i. sets V with $U \subseteq V$, $U \neq V$, and
+
+\[
+\fitformula{k \leq \min \{l \mid X _ {l} \in V \setminus U \} <   j.}
+\]
+
+Since $j + 1 > k$, we may now use our “downward” induction hypothesis concerning k to conclude that the output of the recursive call
+
+\[
+\fitformula{\operatorname{DIMREC} (\mathrm{HT} (G), j + 1, U \cup \{X _ {j} \}, M ^ {\prime})}
+\]
+
+is the union of $M'$ and all m.s.i. sets $V$ with $U \cup \{X_j\} \subseteq V$. Since $M'$ already contained all m.s.i. sets $V$ with $U \subseteq V$, $U \neq V$, and
+
+\[
+\fitformula{\min \{l \mid X _ {l} \in V \setminus U \} <   j,}
+\]
+
+it is thus enlarged by all those with
+
+\[
+\fitformula{\min \{l \mid X _ {l} \in V \setminus U \} = j,}
+\]
+
+and we have proved statement (*). $□$
+\par
+

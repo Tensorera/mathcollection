@@ -1,0 +1,56 @@
+\subsection*{Isomorphism Pruning}\addcontentsline{toc}{subsection}{Isomorphism Pruning}
+% Source PDF p. 386
+
+Consider a branch-and-bound algorithm for solving (BIP), in which we perform branching on the variables. At any node $N_{a}$ of the enumeration tree, let $F_{a}^{0}$ and $F_{a}^{1}$ be the set of indices of the variables that have been fixed to 0 and to 1 respectively. Two nodes $N_{a}$ and $N_{b}$ of the enumeration tree are isomorphic if there exists some permutation $\pi \in \Gamma$ in the symmetry group of (BIP) such that $\pi(F_{b}^{1}) = F_{a}^{1}$ and $\pi(F_{b}^{0}) = F_{a}^{0}$. We are interested in strategies that avoid enumerating isomorphic subproblems. One obvious possibility is to check, every time a new node is generated, if there is an isomorphic node already in the tree, but this is computationally impractical because checking isomorphism is too expensive to be performed multiple times at every node.
+
+% Source PDF p. 387
+
+We now present isomorphism pruning, which can be performed locally at each node without explicitly checking isomorphism to other nodes of the tree. Despite its simplicity, isomorphism pruning guarantees that we never solve two isomorphic subproblems.
+
+Let $N_{a}$ be a node of the enumeration tree, and let $p_1, \ldots, p_\ell$ be the sequence of indices of the variables that have been branched on, on the path from the root to node $N_{a}$.
+
+Isomorphism Pruning Rule. If there exists $\pi \in \Gamma$ and $t \in \{1, \ldots, \ell\}$ such that
+
+\[
+\begin{array}{l} p _ {i} \in F _ {a} ^ {1} \Rightarrow \pi (p _ {i}) \in F _ {a} ^ {1}, i = 1, \ldots , t - 1; \\ p _ {t} \in F _ {a} ^ {0}, \pi (p _ {t}) \in F _ {a} ^ {1}; \end{array}\tag{9.14}
+\]
+
+then prune node $N_{a}$.
+\par
+% Source PDF p. 387
+
+\textbf{Example 9.12.} Consider a 0,1 linear program (BIP) with three variables and assume that $\pi = (3,1,2)$ belongs to the symmetry group of (BIP). This implies that, whenever $(\bar{x}_1,\bar{x}_2,\bar{x}_3)$ is feasible to (BIP), $(\bar{x}_3,\bar{x}_1,\bar{x}_2)$ is also feasible to (BIP) and has the same objective value. Consider the enumeration tree of Fig. 9.6. We can apply the isomorphic pruning rule with the above permutation $\pi$ and $t = 2$: indeed $1\in F_a^1$ and $\pi (1) = 3\in F_a^1$; and $2\in F_a^0$ and $\pi (2) = 1\in F_a^1$. The isomorphic pruning rule tells us to prune node $N_{a}$. Note that it makes sense in this case because node $N_{b}$ must still be solved and it contains the solution (1,1,0) which is isomorphic to the solution (1,0,1) that we are pruning in node $N_{a}$.
+
+\par\noindent\makebox[\linewidth]{\includegraphics[width=.65\linewidth,height=.32\textheight,keepaspectratio]{images/e9da34afb960b0bea1637328d866cf39be5e7a27feea2ad3964f52a918a973de.jpg}}\par\nobreak
+
+\textbf{Figure 9.6:} Example of isomorphic pruning
+
+% Source PDF p. 388
+
+Next we explain why the isomorphism pruning rule ensures that we never consider isomorphic subproblems, and that we always keep at least one optimal solution of (BIP). We assume that, when branching on a variable $x_{k}$ at a given node in the enumeration tree, we create two children, the left child obtained by fixing $x_{k}=1$, and the right child obtained by fixing $x_{k}=0$. Given two nodes $N_{a}$ and $N_{b}$ in the enumeration tree, we say that $N_{b}$ is to the left of $N_{a}$ if $N_{b}$ is a descendant of the left child of the common ancestor $N_{d}$ of $N_{a}$ and $N_{b}$, and $N_{a}$ is a descendant of the right child of $N_{d}$. We say that a vector $\bar{x}$ is a solution in node $N_{a}$ if it is feasible for (BIP) and $\bar{x}_{i}=1$ for all $i\in F_{a}^{1}$, $\bar{x}_{i}=0$ for all $i\in F_{a}^{0}$ (in particular $\bar{x}$ must be a 0,1 vector).
+\par
+% Source PDF p. 388
+
+\textbf{Proposition 9.13.} If node $N_{a}$ has an isomorphic node to its left in the enumeration tree, then node $N_{a}$ is pruned by isomorphism.
+
+Conversely, if node $N_{a}$ is pruned by isomorphism, then for every solution $\bar{x}$ in node $N_{a}$ there is a node $N_{b}$ to the left of node $N_{a}$ containing a solution isomorphic to $\bar{x}$.
+
+\emph{Proof.} Suppose $N_{a}$ has an isomorphic node $N_{b}$ to its left. Then there exists a permutation $\pi \in \Gamma$ such that $\pi(F_{b}^{1}) = F_{a}^{1}$ and $\pi(F_{b}^{0}) = F_{a}^{0}$. Let $N_{d}$ be the common ancestor of $N_{a}$ and $N_{b}$ and $p_{t}$ be the index of the branching variable at node $N_{d}$. Thus, for $i = 1, \ldots, t - 1$, if $p_{i} \in F_{a}^{1}$, then $p_{i} \in F_{b}^{1}$, because the paths from the root to $N_{a}$ and $N_{b}$ coincide up to node $N_{d}$. By definition of $\pi$, this implies that $\pi(p_{i}) \in F_{a}^{1}$ for $i = 1, \ldots, t - 1$. Since $N_{b}$ is a descendant of the left child of $N_{d}$, and $N_{a}$ is a descendant of the right child of $N_{d}$, it follows that $p_{t} \in F_{a}^{0}$ and $p_{t} \in F_{b}^{1}$. Again by definition of $\pi$, this implies that $\pi(p_{t}) \in F_{a}^{1}$. This shows that $\pi$ and t satisfy the conditions (9.14). Therefore $N_{a}$ is pruned by isomorphism.
+
+For the second part of the statement, assume that $N_{a}$ is pruned by isomorphism. Let $\pi$ and t satisfy conditions (9.14). Given a solution $\bar{x}$ in $N_{a}$, let $\tilde{x} = \pi(\bar{x})$. Consider the minimum index k such that $\bar{x}_{p_{k}} \neq \tilde{x}_{p_{k}}$. It follows from the conditions (9.14) that $k \leq t$ and $\bar{x}_{p_{k}} = 0$, $\tilde{x}_{p_{k}} = 1$. Thus, if $N_{d}$ is the kth node on the path from the root to $N_{a}$ (that is, $N_{d}$ is the node where we branched on $x_{p_{k}}$ ), it follows that $\tilde{x}$ is feasible for the left child $N_{b}$ of $N_{d}$. Hence $\bar{x}$ is isomorphic to a feasible solution of $N_{b}$, which is a node to the left of $N_{a}$.
+
+The above proposition shows that a branch-and-bound algorithm that implements isomorphism pruning will produce an optimal solution of (BIP).
+
+Various procedures are often incorporated in branch-and-bound to fix variables at the nodes, such as reduced cost fixing or implication based fixing. Let $x^{*}$ be the current best feasible solution found. A variable $x_{j}$ can be fixed to 0 (resp. to 1) at a node $N_{a}$ of the enumeration tree when it is determined that no better solution $\bar{x}$ than $x^{*}$ can exist in $N_{a}$ with $\bar{x}_{j}=1$ (resp. $\bar{x}_{j}=0$ ). We call any such procedure variable fixing by bounds. We can describe such a fixing in the enumeration tree by branching at node $N_{a}$ on variable $x_{j}$, and pruning one of the two children by bound. Namely, we prune the left child if no better solution than $x^{*}$ can exist in $N_{a}$ with $x_{j}=1$, and similarly for the right child. With this convention, all variables fixed in the enumeration tree are branching variables. Therefore these fixing procedures are still valid even when isomorphism pruning is performed.
+
+% Source PDF p. 389
+
+We also remark that the proof of Proposition 9.13 depends on the set of solutions of (BIP) in a give node $N_{a}$, and not on the specific linear programming relaxation at that node. In particular, one can add cutting planes to the formulation at node $N_{a}$ as long as they are valid for the set of 0,1 solutions in $N_{a}$.
+
+The above discussion implies that one can incorporate isomorphism pruning in a general branch-and-cut framework for (BIP).
+
+In order to implement the isomorphism pruning rule, one needs to compute the symmetry group $\Gamma$ defined in (9.13). Furthermore, at each node of the enumeration tree one needs to compute a permutation $\pi$ satisfying (9.14), if any exists. The computation of $\Gamma$ needs to be performed only once. Note that applying isomorphism pruning using a subgroup of $\Gamma$ instead of $\Gamma$ itself will still produce a correct algorithm, although in this case there may be isomorphic nodes in the enumeration tree. It is often the case that the user has knowledge of the group $\Gamma$, or at least a large subgroup of $\Gamma$, as for example in the operating room scheduling problem. The group $\Gamma$ can be also generated automatically using tools from computational group theory. While the status of computing a set of generators for $\Gamma$ in polynomial time is an open problem, there is software that runs efficiently in practice, such as nauty by McKay [275]. Furthermore, permutation groups can be represented in a compact form, called the Schreier–Sims representation (see for example [328]). Algorithms that are based on this representation, to detect a permutation $\pi$ satisfying (9.14) if any exists, are typically efficient in practice [267].
+
+In principle, one would like to work with a larger group of permutations than $\Gamma$, namely the group $\Gamma'$ of all permutations $\pi$ such that, for any $\bar{x} \in R^{n}$, $\bar{x}$ is an optimal solution for (BIP) if and only if $\pi(\bar{x})$ is optimal for (BIP). Using $\Gamma'$ for isomorphism pruning would still produce a correct algorithm (as this would guarantee that at least one optimal solution is kept in the enumeration tree), while resulting in smaller trees. However, computing $\Gamma'$ is not possible without “a priori” knowledge of the symmetries of the optimal solutions, and in practice one is able to detect symmetries only if they are “displayed” by the formulation.
+\par
+

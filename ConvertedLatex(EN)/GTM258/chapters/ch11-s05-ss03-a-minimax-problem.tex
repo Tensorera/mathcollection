@@ -1,0 +1,105 @@
+\subsection*{11.5.3 A Minimax Problem}
+
+Consider the problem
+
+\[
+\fitformula{\min _ {x \in \mathbb {R} ^ {n}} \max \{f _ {1} (x), \ldots , f _ {m} (x) \},}\tag{P}
+\]
+
+where $f_{i}:\mathbb{R}^{n}\to \mathbb{R}$ are convex functions. We will reformulate $(P)$ in order to first define a Lagrangian function for it. We begin with a preliminary result.
+\par
+% Source PDF p. 301
+
+\noindent\textbf{Lemma 11.20.} Let $a_1, \ldots, a_m$ be real numbers. We have
+
+\[
+\fitformula{\max \{a _ {1}, \dots , a _ {m} \} = \max _ {\lambda \in \Delta_ {m - 1}} \sum_ {i = 1} ^ {m} \lambda_ {i} a _ {i},}
+\]
+
+where $\Delta_{m-1}$ is the standard unit simplex in $\mathbb{R}^m$.
+
+% Source PDF p. 302
+
+\emph{Proof.} We may assume that $a_1 = \max \{a_1, \ldots, a_m\}$ without any loss of generality. If $\lambda \in \Sigma_m$, we clearly have
+
+\[
+\fitformula{\sum_ {i = 1} ^ {m} \lambda_ {i} a _ {i} \leq \sum_ {i = 1} ^ {m} \lambda_ {i} a _ {1} = a _ {1}.}
+\]
+
+This proves that
+
+\[
+\fitformula{\max _ {\lambda \in \Sigma_ {m}} \sum_ {i = 1} ^ {m} \lambda_ {i} a _ {i} \leq \max \{a _ {1}, \dots , a _ {m} \}.}
+\]
+
+We achieve equality in the above inequality by taking $\lambda = (1,0,\ldots ,0)\in \Sigma_{m}$. The lemma is proved.
+
+Using this result, we have
+
+\[
+\fitformula{\max \{f _ {1} (x), \ldots , f _ {m} (x) \} = \max _ {\lambda \in \Sigma_ {m}} \sum_ {i = 1} ^ {m} \lambda_ {i} f _ {i} (x),}
+\]
+
+so that $(P)$ can be rewritten in the form
+
+\[
+\fitformula{\min _ {x \in \mathbb {R} ^ {n}} \max _ {\lambda \in \Sigma_ {m}} \sum_ {i = 1} ^ {m} \lambda_ {i} f _ {i} (x).}
+\]
+
+A natural Lagrangian function for $(P)$ is then
+
+\[
+\fitformula{L (x, \lambda) = \sum_ {i = 1} ^ {m} \lambda_ {i} f _ {i} (x), \quad x \in \mathbb {R} ^ {n}, \lambda \in \Sigma_ {m}.}
+\]
+
+We note that the Lagrangian $L$ is linear, thus concave in $\lambda$; since the functions $\{f_i(x)\}_1^m$ are convex, $L$ is convex in $x$.
+
+The dual of the problem $(P)$ is
+
+\[
+\fitformula{\max _ {\lambda \in \Sigma_ {m}} \min _ {x \in \mathbb {R} ^ {n}} \sum_ {i = 1} ^ {m} \lambda_ {i} f _ {i} (x).}\tag{D}
+\]
+
+Let $(x^{*},\lambda^{*})$ be a saddle point of L. We have
+
+\[
+\fitformula{L \left(x ^ {*}, \lambda\right) \leq L \left(x ^ {*}, \lambda^ {*}\right) \leq L \left(x, \lambda^ {*}\right) \text {for all} x \in \mathbb {R} ^ {n}, \lambda \in \Sigma_ {m}.}
+\]
+
+Note that if all the functions $f_{i}$ are differentiable, then the second inequality above gives
+
+\[
+\fitformula{\sum_ {i = 1} ^ {m} \lambda_ {i} ^ {*} \nabla f _ {i} (x ^ {*}) = 0.}
+\]
+
+Also, it follows immediately from Theorem 11.5 that $x^{*}$ is a minimizer of $(P)$. Define $I(x^{*}) := \{i : f_{i}(x^{*}) = \max\{f_{1}(x^{*}), \ldots, f_{m}(x^{*})\}\}$, that is, $I(x^{*})$ is the indices of $f_{i}$ that attain the maximum value $\max_{i \leq j \leq m} \{f_{j}(x^{*})\}$.
+\par
+% Source PDF p. 303
+
+\noindent\textbf{Lemma 11.21.} If $i \notin I(x^{*})$, then $\lambda_{i}^{*} = 0$.
+
+\emph{Proof.} We have
+
+\[
+\fitformula{\begin{array}{l} f ^ {*} := \max _ {i \in I (x ^ {*})} f _ {i} (x ^ {*}) = \max _ {1 \leq i \leq m} f _ {i} (x ^ {*}) = \sum_ {i = 1} ^ {m} \lambda_ {i} ^ {*} f _ {i} (x ^ {*}) \\ = \Big (\sum_ {i \in I (x ^ {*})} \lambda_ {i} ^ {*} \Big) f ^ {*} + \sum_ {i \notin I (x ^ {*})} \lambda_ {i} ^ {*} f _ {i} (x ^ {*}), \end{array}}
+\]
+
+where the third equality follows because $(x^{*},\lambda^{*})$ is a saddle point of L. If $\lambda_{k}^{*}>0$ for an index $k\notin I(x^{*})$, then we have $\lambda_{k}^{*}f_{k}(x^{*})<\lambda_{k}^{*}f^{*}$, and the above equalities imply
+
+\[
+\fitformula{f ^ {*} <   \left(\sum_ {i \in I (x ^ {*})} \lambda_ {i} ^ {*}\right) f ^ {*} + \sum_ {i \notin I (x ^ {*})} \lambda_ {i} ^ {*} f ^ {*} = f ^ {*},}
+\]
+
+a contradiction.
+
+\ensuremath{\square}
+
+\noindent\textbf{Remark 11.22.} An alternative approach to dualizing $(P)$ is to reformulate it as the constrained optimization problem
+
+\[
+\fitformula{\begin{array}{l l} \min & z \\ \text {s.t.} & f _ {i} (x) - z \leq 0, \quad i = 1, \ldots , m, \end{array}}
+\]
+
+and then apply the standard Lagrangian approach to obtain a dual for it. This approach leads to the same dual $(D)$ obtained above; we leave the details to the reader. In addition, we can now apply the strong duality theorem, Theorem 11.15: since the constraints satisfy Slater's condition (pick any point $x_{0}$ and $z_{0}$ large enough that $f_{i}(x_{0}) - z_{0} < 0$), we see that if $(P)$ is feasible and $\inf(P) > -\infty$, then $(D)$ has an optimal solution and $\inf(P) = \max(D)$.
+\par
+

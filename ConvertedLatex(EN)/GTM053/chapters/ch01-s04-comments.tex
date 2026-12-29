@@ -1,0 +1,69 @@
+\section*{1.4. Comments}\addcontentsline{toc}{section}{1.4. Comments}
+% Source PDF p. 191
+
+(a) The most basic of these three concepts is semicomputability, since computability reduces to this property. In fact, to determine whether a semi-computable function is computable, we proceed as follows.
+
+Let $X \subset Y$ be two sets. By the characteristic function of $X$ in $Y$ we mean the function $\chi_X : Y \to \mathbf{Z}^+$ such that
+
+\[
+\chi_{X} (x) = \left\{ \begin{array}{l l}
+1, & \text{ if } x \in X; \\
+2, & \text{ if } x \notin X.
+\end{array} \right.
+\]
+
+Note that $\chi_X$ is everywhere defined on $Y$.
+
+Now let f be a semicomputable function from $(\mathbf{Z}^{+})^{m}$ to $(\mathbf{Z}^{+})^{n}$. If f were computable as well, then the characteristic function of $D(f)$ would also be computable: simply add to the program that computes f the instructions “send 0 to 2, and anything not 0 to 1, and print as output.” Conversely, if $\chi_{D(f)}$ is computable, then so is f: in front of the program that semicomputes f, put the program that computes $\chi_{D(f)}$ and then the instruction to give 0 as output immediately if $\chi_{D(f)}(x)=2$ and to continue with the program for f with x as the argument if $\chi_{D(f)}(x)=1$. Thus, since the everywhere defined function $\chi_{D(f)}$ is computable if and only if it is semicomputable, we have f is computable $\Leftrightarrow f$ is semicomputable and $\chi_{D(f)}$ semicomputable. Later, we shall first formalize the concept of semicomputability, and then take the right side of this equivalence as the formalization of computability.
+
+% Source PDF p. 192
+
+(b) There exist noncomputable functions. In fact, any program is a finite text in a finite alphabet, so that the set of programs is countable, while the set of all functions $Z^{+} \rightarrow Z^{+}$ is uncountable. (For a critical discussion of this argument, see 1.5 below.)
+
+AN EXAMPLE OF A NONCOMPUTABLE FUNCTION. We consider the language of arithmetic SAr, which was described in §10 of Chapter II, and number the formulas of this language as explained in §11 of Chapter II. We define a function f by stipulating that
+
+\[
+f (x) \left\{ \begin{array}{l l}
+= 1, & \text{ if the } x \text{ th formula is true in the standard } \\
+& \text{ interpretation; } \\
+\text{ is not defined, } & \text{ if the } x \text{ th formula is false. }
+\end{array} \right.
+\]
+
+The function $f$ is noncomputable. In Chapter VII we shall see that this follows because the set $D(f)$ is not definable in arithmetic, by Tarski's theorem.
+
+In other words, it is impossible (even in principle) to distinguish the set of all number-theoretic truths by writing a single program (even a very long and complicated one) that could tell from a statement's formulation whether it is true. Of course, to prove this result requires a much deeper analysis of the concept of computability.
+
+(c) There exist functions that are semicomputable but not computable. We first give a typical example of a program that semicomputes a function. We consider the following function $f$ from $\mathbf{Z}^{+}$ to $\mathbf{Z}^{+}$, which is defined in terms of Fermat's problem:
+
+\[
+f (n) \left\{ \begin{array}{l l}
+= 1, & \text{ if there exist } x, y, z \in \mathbf{Z}^{+} \text{ for which } \\
+& x^{n + 2} + y^{n + 2} = z^{n + 2}; \\
+\text{ is not defined }, & \text{ otherwise }.
+\end{array} \right.
+\]
+
+Here is a program that semicomputes f: after entering n in the input, run through all vectors $\langle x,y,z\rangle$ in a suitable order. (For example, according to increasing $x+y+z$, and for given $x+y+z$, in lexicographic order.) For each such vector verify whether $x^{n+2}+y^{n+2}=z^{n+2}$. If this equation holds, give 1 as output; otherwise, go on to the next $\langle x,y,z\rangle$.
+
+Hence, $f$ is semicomputable. But it is not known whether $f$ is computable. According to Fermat's conjecture, $f$ is nowhere defined (and hence computable!). The strongest theoretical results known concerning f—the so-called criteria of Kummer, Wieferich, Vandiver, and others—may be regarded as a sort of approximation to proving that f is computable, not that f is nowhere defined. That is, in order to verify the Fermat conjecture successively for various values of n, we must perform a (machine) computation (whose size grows rapidly with n) to determine $\chi_{D(f)}$ at the point n, when this determination is possible.\footnote[1]{Since the publication of the first Edition, Fermat’s conjecture was proved by Wiles, so now we know that $f$ is computable and empty. The reader may wish to replace in our discussion $f$ by another function, say characteristic function of the set of numbers $n$ of such primes $p_n$ that $p_{n+1} = p_{n+2}$. This is another old number-theoretic problem. It remains unsolved.}
+
+% Source PDF p. 193
+
+There is an analogous example of a semicomputable function that we actually know is not computable. In Chapter VI we prove that there exists a polynomial $P(t, x_{1}, \ldots, x_{n})$ with integer coefficients such that the function
+
+\[
+g (t) \left\{ \begin{array}{l l}
+= 1, & \text{ if the equation } P (t, x_{1}, \ldots , x_{n}) = 0 \text{ is solvable } \\
+& \text{ with } x_{1}, \ldots , x_{n} \in \mathbf{Z}^{q}; \\
+\text{ is not defined }, & \text{ otherwise },
+\end{array} \right.
+\]
+
+is not computable. This function is semicomputable by the same argument as in the case of the function connected with Fermat's equation.
+
+\textbf{1.5.} Critical discussion of the above proofs. Before proceeding further, we consider from a more critical point of view, for example, the argument in 1.4(b). The first weak point that catches our attention is that we did not say precisely what a program is. But this is not essential; for any fixed definition we choose, a program must in any case be a text in a finite alphabet if it at all corresponds to our intuitive notions, and there are countably many such texts. A much stronger objection to the argument goes roughly as follows: what justification do we have for working with just one definition of what a program is? Could there perhaps exist an increasing hierarchy of precisely describable “methods of computation,” so that for every function from $Z^{+}$ to $Z^{+}$ we could choose a corresponding program that could compute this function?
+
+A fundamental discovery in the theory of computability was that this last question has a negative answer. We now have a unique and final formal notion that corresponds to the intuitive idea of semicomputability. It can be stated as follows:
+\par
+

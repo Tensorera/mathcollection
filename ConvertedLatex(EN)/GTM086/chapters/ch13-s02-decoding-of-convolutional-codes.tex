@@ -1,0 +1,38 @@
+\section*{§13.2. Decoding of Convolutional Codes}\addcontentsline{toc}{section}{§13.2. Decoding of Convolutional Codes}
+% Source PDF p. 198
+
+There are several algorithms used in practice for decoding convolutional codes. They are more or less similar and all mathematically not very deep. In fact they resemble the decoding of block codes by simply comparing a received word with all codewords. Since the codewords of a convolutional code are infinitely long this comparison has to be truncated, i.e., one only considers the first l symbols of the received message. After the comparison one decides on say the first information symbol and then repeats the procedure for subsequent symbols. We sketch the so-called Viterbi-algorithm in more detail using the example of Figures 4 and 5.
+
+Suppose the received message is 10 00 01 10 00.... The diagram of Figure 6 shows the possible states at time \(t = 0, 1, 2, 3\), the arrows showing the path through Figure 5. Four of the lines in Figure 6 are dashed and these
+
+% Source PDF p. 199
+
+\sourcefigure[trim=0 44bp 0 0,clip]{0.554}{images/40e8fc5779b98cd5498d108db7c70517c94395a125d0493612ebb878f109a49a.jpg}{Figure 6}
+
+\sourcefigure[trim=0 44bp 0 0,clip]{0.838}{images/30814028fc526e7b03c61d1ae80a13491c234f010971a3e1376ed04fd87fed60.jpg}{Figure 7}
+
+\noindent will be omitted in the next figure. To see why, let us assume that at \(t = 3\) the register is in the state 00. One way to get in this state is the horizontal path which would correspond to output 00 00 00... and hence this assumption means that at \(t = 3\) two errors have already been made. If, on the other hand the state 00 was reached via 10 and 01, there would have been output 11 01 11 and so there are already three errors. We do not know whether the register is in state 00 but if it is, then the horizontal path is the more likely way of having gotten there. Furthermore this path involves two errors. Let us extend Figure 6 to Figure 7 where \(t = 4\) and \(t = 5\) are included and we also show the number of errors involved in reaching the different stages.
+
+Of course it can happen that there are two equally likely ways to reach a certain state in which case one chooses one of them and discards the other. Corresponding to each time and state, one can list the most likely outputs corresponding to that assumption. In this way Figure 7 would lead to the following list of outputs.
+
+% Source PDF p. 200
+
+\begin{center}
+\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+\multicolumn{2}{c}{} & t=1 & t=2 & t=3 & t=4 & t=5 \\
+\midrule
+\multirow{4}{*}{state} & 00 & 00 & 00 00 & 00 00 00 & 00 00 00 00 & 00 00 00 00 00 \\
+ & 01 & — & 11 01 & 00 11 01 & 11 10 01 10 & 00 00 11 10 10 \\
+ & 10 & 11 & 00 11 & 00 00 11 & 00 00 00 11 & 11 10 01 10 00 \\
+ & 11 & — & 11 10 & 11 10 01 & 00 00 11 10 & 00 00 11 10 01 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{center}
+
+Clearly at \(t = 5\) a maximum likelihood decision would be that the register is in state 10, that two errors have been made and that the output was 11 10 01 10 00. The corresponding input can be found from Figure 7. The easiest way is to mark each edge with the input symbol corresponding to that edge. We leave it to the reader to invent several ways of continuing after truncation. It is clear that we have come upon problems of computing time and storage. A mathematically more interesting question is to calculate the effect of an incorrect decision on subsequent decoding decisions and also to find out what is the influence of the free distance of the code on the decoding accuracy. For a more detailed treatment of these questions we refer to [51].
+\par
+

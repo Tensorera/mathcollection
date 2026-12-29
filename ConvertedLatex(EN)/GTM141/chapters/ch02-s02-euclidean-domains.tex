@@ -1,0 +1,347 @@
+\section*{2.2 Euclidean Domains}\addcontentsline{toc}{section}{2.2 Euclidean Domains}
+% Source PDF p. 96
+
+Univariate polynomial rings over a field stand out in the class of all polynomials rings as having particularly nice ring theoretic properties. This is due to the fact that they allow long division of polynomials. Euclidean domains are classically defined as domains with a property that is modeled after division with remainder of integers and long division of polynomials. Here, we use a seemingly weaker property which imitates a single step in the division process. We then prove that this is equivalent to the classical definition.
+\par
+% Source PDF p. 96
+
+\noindent\textbf{Definition 2.23} A ring $R$ is called a Euclidean domain if it is a domain and there exists a map $\varphi : R \setminus \{0\} \longrightarrow \mathbb{N}$ with the following properties.
+
+(i) $\varphi(ab) \geq \varphi(a)$ for all $a, b \in R$ with $a, b \neq 0$.
+
+(ii) For all $a, b \in R$ with $a, b \neq 0$ and $\varphi(a) \geq \varphi(b)$, there exist $s, t \in R$ such that $a - sb = t$, and $\varphi(t) < \varphi(a)$ or $t = 0$.
+
+If, in addition, $R$ is a computable ring and $s$ and $t$ as above can be computed effectively from $a$ and $b$, then $R$ is called a computable Euclidean domain.
+
+We will refer to the function $\varphi$ as the abstract degree function of $R$, a terminology explained by the next proposition.
+\par
+% Source PDF p. 97
+
+\noindent\textbf{Proposition 2.24} Let K be a field. If we take for $\varphi: K[X] \longrightarrow N$ the degree function, then $K[X]$ is a Euclidean domain. If, in addition, K is computable, then $K[X]$ is even a computable Euclidean domain.
+
+\noindent\textit{Proof} Condition (i) of the definition above is immediate from Lemma 2.18. Now let $0 \neq f$, $g \in K[X]$ with $\deg(f) \geq \deg(g)$, say
+
+\[
+\fitformula{f = \sum_ {i = 0} ^ {m} a _ {i} X ^ {i} \quad \text { and } \quad g = \sum_ {i = 0} ^ {n} b _ {i} X ^ {i}}
+\]
+
+with $a_{m}, b_{n} \neq 0$ and $m \geq n$. Then we can satisfy condition (ii) by writing
+
+\[
+\fitformula{f - \underbrace {\frac {a _ {m}}{b _ {n}} \cdot X ^ {m - n}} _ {s} \cdot g = t}
+\]
+
+because the monomial $a_{m}X^{m}$ cancels out and hence t either equals zero or has a degree less than m. This can clearly be done effectively if we can compute with elements of K. $□$
+\par
+% Source PDF p. 97
+
+\noindent\textbf{Proposition 2.25} Z becomes a computable Euclidean domain if we take for $\varphi : \mathbb{Z} \longrightarrow \mathbb{N}$ the absolute value function.
+
+\noindent\textit{Proof} Condition (i) of the definition is an elementary property of the absolute value function. Now let $0 \neq m$, $n \in Z$ with $|m| \geq |n|$. If m and n both have the same sign, then we may take s = 1 and t = m - n: then m - sn = t, and it is easy to see that $|m - n| < |m|$. If m and n have opposite signs, then it is equally easy to see that s = -1 and $t = m + n$ have the required properties. $□$
+
+Next, we prove that our definition of Euclidean domains is equivalent to the classical one. The ring elements q and r of condition (ii) below are called, respectively, the quotient and remainder of a upon division by b.
+\par
+% Source PDF p. 97
+
+\noindent\textbf{Proposition 2.26} Let $R$ be a domain, and suppose there exists a map $\varphi : R \setminus \{0\} \longrightarrow \mathbb{N}$ such that $\varphi(ab) \geq \varphi(a)$ for all $0 \neq a, b \in R$. Then the following are equivalent:
+
+(i) $R$ is a Euclidean domain with abstract degree function $\varphi$.
+
+(ii) For all $a, b \in R$ with $b \neq 0$, there exist $q, r \in R$ such that $a = qb + r$, and $\varphi(r) < \varphi(b)$ or $r = 0$.
+
+Moreover, if $R$ is a computable Euclidean domain, then $q$ and $r$ as described in (ii) can be computed effectively from $a$ and $b$.
+
+\noindent\textit{Proof} (ii) $\Longrightarrow$ (i) is trivial: we may simply take, for $s$ and $t$, the elements $q$ and $r$ whose existence is guaranteed by (ii). For the proof of (i) $\Longrightarrow$ (ii) and the additional statement concerning computability, we give an algorithm DIV (Table 2.1) that computes $q$ and $r$ from $a$ and $b$. For a general
+\par
+
+\section*{TABLE 2.1. Algorithm DIV}\addcontentsline{toc}{section}{TABLE 2.1. Algorithm DIV}
+% Source PDF p. 98
+
+\begingroup\small\singlespacing\parindent=0pt\relax
+\textbf{Specification:}  $(q, r) \leftarrow \text{DIV}(a, b)$\par
+Computation of quotient and remainder in a\par
+Euclidean domain\par
+\textbf{Given:}  $a, b \in R$  with  $b \neq 0$\par
+\textbf{Find:}  $q, r \in R$  with  $a = qb + r$, and  $\varphi(r) < \varphi(b)$  or r = 0\par
+\textbf{begin}\par
+REM  $\leftarrow a$; QUOT  $\leftarrow 0$\par
+\textbf{while} REM  $\neq 0$  and  $\varphi(\text{REM}) \geq \varphi(b)$  do\par
+- choose s,  $t \in R$  with REM - sb = t and  $\varphi(t) < \varphi(\text{REM})$  or t = 0\par
+REM  $\leftarrow t$\par
+QUOT  $\leftarrow \text{QUOT} + s$\par
+\textbf{end}\par
+return((QUOT, REM))\par
+\textbf{end} DIV\par
+\endgroup
+
+Euclidean domain R we may interpret the assignments of the algorithm as mathematical constructions and thus read the algorithm together with the proof of its correctness and termination as an existence proof. The algorithm terminates since after each execution of the while-loop, either REM = 0 or the abstract degree of REM is less than before the loop was entered. The equation $a = QUOT \cdot b + REM$ is a loop invariant: it is trivially true after initialization, and during each execution of the while-loop, a certain ring element s is added to QUOT, while sb is subtracted from REM. Hence the equation holds for the output values of QUOT and REM. It follows immediately from the while-clause that QUOT and REM have the required properties upon termination. $□$
+
+If we apply the proposition above to the integers, then we see that we could also have quoted Proposition 0.6 to show that Z is a Euclidean domain: the quotient and remainder of Proposition 0.6 clearly satisfy (ii) above. Note that their uniqueness is not guaranteed by that condition, because it is only required that the remainder r of m upon division by n satisfies $-|n| < r < |n|$. The algorithm DIV provides a (rather crude) method of dividing with remainder under the assumption that integer arithmetic is available.
+
+If we take R = K[X] with computable field K, then it is clear that DIV becomes long division of polynomials. In order to do the outstanding importance of this algorithm justice we have formulated it explicitly in Table 2.2. The algorithm DIVPOL cannot in general be applied to polynomials over an arbitrary ring because it involves division of coefficients. We will later see that, indeed, R[X] is not a Euclidean domain unless R is a field. However, inspection of DIVPOL shows that all divisions occurring are by the head coefficient $b_{m}$ of the divisor g. So if g is monic, i.e., $b_{m} = 1$, then no division at all is required. We have proved the following lemma.
+
+% Source PDF p. 99
+
+\begingroup\small\singlespacing\parindent=0pt\relax
+\textbf{Specification:}  $(q,r)\leftarrow\text{DIVPOL}(f,g)$\par
+Divide f by g with remainder\par
+\textbf{Given:}  $f, g \in K[X]$  with  $g \neq 0$\par
+\textbf{Find:}  $q, r \in K[X]$  with  $f = qg + r$,  $\deg(r) < \deg(g)$  or r = 0\par
+\textbf{begin}\par
+$R \leftarrow f; \quad G \leftarrow g; \quad Q \leftarrow 0$\par
+\textbf{while}  $R \neq 0$  and  $\deg(R) \geq \deg(G)$  do\par
+$R \leftarrow R - (a_n/b_m)X^{n-m}G,$\par
+where  $R = \sum_{i=0}^{n} a_i X^i$  and  $G = \sum_{i=0}^{m} b_i X^i$  with  $a_n, b_m \neq 0$\par
+$Q \leftarrow Q + (a_n/b_m)X^{n-m}$\par
+\textbf{end}\par
+return((Q,R))\par
+\textbf{end} DIVPOL\par
+\endgroup
+\par
+% Source PDF p. 99
+
+\noindent\textbf{Lemma 2.27} Let R be a ring and $f, g \in R$ with $g \neq 0$ and g monic. Then there exist $q, r \in R[X]$ with $f = qg + r$, and $\deg(r) < \deg(g)$ or r = 0. Moreover, if R is a computable ring, then q and r can be computed from f and g by means of the algorithm DIVPOL. $□$
+
+In contrast to the situation in Z, quotient and remainder of polynomials are automatically unique.
+\par
+% Source PDF p. 99
+
+\noindent\textbf{Proposition 2.28} Let K be a field and f, $g \in K[X]$ with $g \neq 0$. Then quotient and remainder of f upon division by g are uniquely determined by f and g.
+
+\noindent\textit{Proof} Let $q, r, q', r' \in K[X]$ such that $q, r$ and $q', r'$ satisfy (ii) of Proposition 2.26. Then we have
+
+\[
+\fitformula{(q ^ {\prime} - q) g = r - r ^ {\prime}.}
+\]
+
+Since $g \neq 0$ and $K[X]$ is a domain, we conclude that $q' - q \neq 0$ iff $r - r' \neq 0$. Assume for a contradiction that they were both different from 0. Then
+
+\[
+\fitformula{\begin{array}{r c l} \deg (r - r ^ {\prime}) & <   & \deg (g), \quad \text { and } \\ \deg (r - r ^ {\prime}) & = & \deg (q ^ {\prime} - q) + \deg (g) \\ & \geq & \deg (g), \end{array}}
+\]
+
+a contradiction. $□$
+
+The next lemma shows that, in a manner of speaking, a remainder zero is always unique.
+\par
+% Source PDF p. 100
+
+\noindent\textbf{Lemma 2.29} Let $R$ be a Euclidean domain with abstract degree function $\varphi$, and let $a, b \in R$ with $b \neq 0$. Then the following are equivalent:
+
+(i) $a$ lies in the ideal generated by $b$.
+
+(ii) Zero is a remainder of $a$ upon division by $b$.
+
+(iii) Every possible remainder of $a$ upon division by $b$ equals zero.
+
+\noindent\textit{Proof} The implications (i) $\Longrightarrow$ (ii) and (iii) $\Longrightarrow$ (i) are trivial. For the proof of (ii) $\Longrightarrow$ (iii), suppose $a = q_1b$ with $q_{1} \in R$, and assume for a contradiction that there exist $q_{2}, r \in R$ with $r \neq 0$ and $\varphi(r) < \varphi(b)$ such that $a = q_2b + r$. Then $(q_1 - q_2)b = r$, and so
+
+\[
+\fitformula{\varphi (r) = \varphi \big ((q _ {1} - q _ {2}) \cdot b \big) \geq \varphi (b),}
+\]
+
+a contradiction. $□$
+
+Euclidean domains have practically all the pleasant properties that a ring can have.
+\par
+% Source PDF p. 100
+
+\noindent\textbf{Proposition 2.30} Every Euclidean domain is a PID.
+
+\noindent\textit{Proof} Let R be a Euclidean domain with abstract degree function $\varphi$, I an ideal of R. If I = 0, then $I = 0 \cdot R$ is principal. Otherwise, the set
+
+\[
+\fitformula{\{\varphi (r) \mid 0 \neq r \in I \} \subseteq \mathbb {N}}
+\]
+
+is not empty and thus has a least element, say $m$. Let $a \in I$ with $\varphi(a) = m$. We claim that $I = aR$. The inclusion $aR \subseteq I$ follows from $a \in I$. Now let $b \in I$. Then there exist $q, r \in R$ such that $b = qa + r$, and $\varphi(r) < \varphi(a) = m$ or $r = 0$. Since $r = b - aq \in I$, we must have $r = 0$ by the minimality of $m$. We see that $b \in aR$.
+
+The proof of the proposition actually shows a little more: if I is a non-trivial ideal of a Euclidean domain, then every element of I of minimal degree generates I. But it was one of the more elementary results of Section 1.7 that any two generators of a principal ideal are associated, i.e., differ by a unit factor. In the case of a univariate polynomial ring over a field, the units are precisely the constants, and we have proved the following corollary.
+\par
+% Source PDF p. 100
+
+\noindent\textbf{Corollary 2.31} Let $K$ be a field, $I$ a non-trivial ideal of $K[X]$. Then $I$ contains a unique monic polynomial $f$ of minimal degree, and $I = \operatorname{Id}(f)$.
+
+From Propositions 1.74 and 2.30 we conclude that any two elements a and b of a Euclidean domain R have a gcd d in R, and there exist $s, t \in R$ with $d = sa + tb$. The eminent importance of Euclidean domains stems from the fact that in the computable case, we can compute d, s, and t from a and b. For a computable Euclidean domain R, we will denote by DIV an algorithm that returns, after input of any pair $a, b \in R$ with $b \neq 0$, a pair consisting of quotient and remainder of a upon division by b. Note that by Exercise 1.68 (v), the computation of $\gcd(a, b)$ requires no effort if one of a and b equals zero.
+\par
+% Source PDF p. 101
+
+\noindent\textbf{Theorem 2.32} Let R be a computable Euclidean domain with abstract degree function $\varphi$. Then the algorithm EXTEUC of Table 2.3 computes, for given $a, b \in R$ with $a, b \neq 0$, a gcd d of a and b, and s, $t \in R$ with $d = sa + tb$.
+\par
+
+\section*{TABLE 2.3. Algorithm EXTEUC}\addcontentsline{toc}{section}{TABLE 2.3. Algorithm EXTEUC}
+% Source PDF p. 101
+
+\begingroup\small\singlespacing\parindent=0pt\relax
+\textbf{Specification:}  $(d, s, t) \leftarrow \text{EXTEUC}(a, b)$\par
+Extended Euclidean Algorithm\par
+\textbf{Given:}  $0 \neq a, b \in R$\par
+\textbf{Find:} a gcd d of a and b in R, and  $s, t \in R$  with  $d = sa + tb$\par
+\textbf{begin}\par
+$A \leftarrow a; \quad B \leftarrow b$\par
+$S \leftarrow 1; \quad T \leftarrow 0$\par
+$U \leftarrow 0; \quad V \leftarrow 1$\par
+\textbf{while}  $B \neq 0$  do\par
+$(\text{QUOT}, \text{REM}) \leftarrow \text{DIV}(A, B)$\par
+$A \leftarrow B; \quad B \leftarrow \text{REM}$\par
+$S1 \leftarrow S; \quad T1 \leftarrow T$\par
+$S \leftarrow U; \quad T \leftarrow V$\par
+$U \leftarrow S1 - \text{QUOT} \cdot U; \quad V \leftarrow T1 - \text{QUOT} \cdot V$\par
+\textbf{end}\par
+return(A, S, T)\par
+\textbf{end} EXTEUC\par
+\endgroup
+
+\noindent\textit{Proof} Termination: During one execution of the while-loop, the value of B is replaced by the remainder of A upon division by B. This means that either the abstract degree of the value of B decreases, or B is set to 0. It is now immediate from Corollary 0.4 that the while-condition B = 0 must be reached eventually.
+
+\noindent\textit{Correctness:} Let the value of any of the variables after n executions of the loop be denoted by that variable with a subscript n, and assume that there are N executions altogether. We claim that the ideal $I_{n} = A_{n} \cdot R + B_{n} \cdot R$ is a loop invariant. Indeed, the equations
+
+\[
+\fitformula{A _ {n} = B _ {n - 1} \quad \text { and } \quad B _ {n} = A _ {n - 1} - \mathrm{QUOT} _ {n} \cdot B _ {n - 1} \quad (n \geq 1)}
+\]
+
+show that $A_{n}, B_{n} \in I_{n-1}$ and thus $I_{n} \subseteq I_{n-1}$. If we rewrite the second equation as
+
+\[
+\fitformula{A _ {n - 1} = B _ {n} + \mathrm{QUOT} _ {n} \cdot A _ {n},}
+\]
+
+% Source PDF p. 102
+
+then we see that $A_{n-1}, B_{n-1} \in I_n$, and so $I_{n-1} \subseteq I_n$. We have $I_0 = aR + bR$ and $I_N = A_N \cdot R$, and we get
+
+\[
+\fitformula{A _ {N} \cdot R = a R + b R.}
+\]
+\par
+% Source PDF p. 102
+
+\noindent\textbf{Lemma 1.70} now tells us that $A_N$ is indeed a gcd of $a$ and $b$. It remains to show that $S_N$ and $T_N$ have the desired property. We claim that the two equations
+
+\[
+\fitformula{A = S \cdot a + T \cdot b \quad \text { and } \quad B = U \cdot a + V \cdot b}
+\]
+
+are invariants of the while-loop. They are trivially true after initialization. Let $1 \leq n \leq N$. Assuming that the stated equations are true after n - 1 executions of the loop, we see that they remain true after the next one:
+
+\[
+\fitformula{\begin{array}{r c l} A _ {n} & = & B _ {n - 1} \\ & = & U _ {n - 1} \cdot a + V _ {n - 1} \cdot b \\ & = & S _ {n} \cdot a + T _ {n} \cdot b, \end{array}}
+\]
+
+and
+
+\[
+\fitformula{\begin{array}{r c l} B _ {n} & = & A _ {n - 1} - \mathrm{QUOT} _ {n} \cdot B _ {n - 1} \\ & = & S _ {n - 1} \cdot a + T _ {n - 1} \cdot b - \mathrm{QUOT} _ {n} \cdot (U _ {n - 1} \cdot a + V _ {n - 1} \cdot b) \\ & = & U _ {n} \cdot a + V _ {n} \cdot b. \end{array}}
+\]
+
+In particular, we have $A_N = S_N \cdot a + T_N \cdot b$. $□$
+
+The algorithm of Theorem 2.32 is called the extended Euclidean algorithm. If one computes just d but not s and t, it is called the Euclidean algorithm.
+\par
+% Source PDF p. 102
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 2.33} (i) Compute the gcd of 124 and 56 in $\mathbb{Z}$, and integers $s$ and $t$ with $\gcd(124, 56) = 124s + 56t$.
+
+(ii) Compute the gcd of $f = X^4 + X^2 + 1$ and $g = 2X^3 + X^2 + 2X + 1$ in $\mathbb{Z}/3\mathbb{Z}[X]$, and $p, q \in \mathbb{Z}/3\mathbb{Z}[X]$ with $\gcd(f, g) = pf + qg$.
+
+\end{exercise}
+\par
+% Source PDF p. 102
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 2.34} Let R be a computable Euclidean domain, $2 \leq m \in N$, and let $a_{1}, \ldots, a_{m} \in R$. Combine Theorem 2.32 and Lemma 1.79 to show how one can compute a gcd d of $a_{1}, \ldots, a_{m}$ in R and $s_{1}, \ldots, s_{m} \in R$ with $d = s_{1}a_{1} + \cdots + s_{m}a_{m}$.
+
+\end{exercise}
+\par
+% Source PDF p. 102
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 2.35} Let $K$ be a field and $f, g \in K[X]$ both non-zero. Show the following:
+
+(i) If $0 \neq h \in \operatorname{Id}(f, g)$ is such that $\deg(h) < \deg(fg)$, then there exist $s, t \in K[X]$ with
+
+\[
+\fitformula{h = s f + t g, \quad \deg (s) <   \deg (g), \quad \text { and } \quad \deg (t) <   \deg (f).}
+\]
+
+In particular, this holds for $h = \gcd(f, g)$. Moreover, polynomials s and t with these properties can be computed from f and g in case K is computable. (Hint: Use the extended Euclidean algorithm, then divide s by g with remainder.)
+
+% Source PDF p. 103
+
+(ii) Show that $s$ and $t$ as in (i) are uniquely determined by $h, f$, and $g$ if $\gcd(f, g) = 1$. (Hint: Use the fact that here, $\operatorname{lcm}(f, g) = fg$.)
+
+(iii) Make up a counterexample to the claim of (ii) in case $\gcd(f, g)$ is not a constant.
+
+\end{exercise}
+\par
+% Source PDF p. 103
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 2.36} Let $2 \leq m \in N$, and let a be an m-tuple of positive integers. Consider an algorithm which non-deterministically performs one of the following actions as long as this is possible.
+
+(i) Find two entries $a_i$ and $a_j$ of $\pmb{a}$ with $i \neq j$ and $a_i \geq a_j$, and replace $a_i$ by $a_i - a_j$.
+
+(ii) Drop a zero entry from a.
+
+Show that the algorithm always terminates and outputs a 1-tuple whose entry is the integer gcd of the entries of a.
+
+\end{exercise}
+
+An important application of EXTEUC is the following method to compute inverses in the field $K = \mathbb{Z} / p\mathbb{Z}$ where $p$ is a prime number. For $m \in \mathbb{Z}$, let us denote the residue class $m + \mathbb{Z}$ by $\overline{m}$. If $\overline{m} \neq 0$, then there exists $s \in \mathbb{Z}$ with $\overline{s\overline{m}} = 1$ in $K$, i.e., $1 - sm \in p\mathbb{Z}$, which means that there exists $t \in \mathbb{Z}$ with $1 = sm + tp$. It follows that $\gcd(m, p) = 1$ (see the remark following Lemma 1.70), and we can thus compute $s$, $t \in \mathbb{Z}$ with $1 = sm + tp$ by means of the extended Euclidean algorithm. We see that $1 - sm \in p\mathbb{Z}$, which means that $\overline{s}$ is the inverse of $\overline{m}$ in $K$.
+
+Note that by Lemma 1.69, Example 1.17, and Lemma 2.18, integer gcd's are unique up to a sign, whereas gcd's in K[X], where K is a field, are unique up to a non-zero constant factor. The following corollary summarizes our present knowledge about gcd's in polynomial rings.
+\par
+% Source PDF p. 103
+
+\noindent\textbf{Corollary 2.37} Let K be a field, $f, g \in K[X]$. Then f and g have a gcd d in $K[X]$, and there exist s, $t \in K[X]$ with $d = sf + tg$. Here, d is uniquely determined by f and g up to a non-zero constant factor. Moreover, if K is a computable field, then d, s, and t can be computed from f and g. $□$
+
+Apart from the fact that the Euclidean algorithm provides a way to effectively compute gcd's, it also has the remarkable theoretical consequence that polynomial gcd's are invariant under extensions of the ground field.
+\par
+% Source PDF p. 103
+
+\noindent\textbf{Proposition 2.38} Let $K'$ be a field, $K$ a subfield of $K'$, and $f, g \in K[X] \subseteq K'[X]$. Then the gcd of $f$ and $g$ in the ring $K[X]$ equals the one in the ring $K'[X]$.
+
+\noindent\textit{Proof} We have stated the Euclidean algorithm only for computable field, because we already had a general existence proof for gcd's in PID's. But it is clear that the algorithm can also be viewed as an abstract mathematical construction that arrives at a gcd of f and g by means of a finite number of divisions with remainder starting with division of f by g. These divisions involve only addition, multiplication, and division of coefficients, and so the construction will be the same regardless of whether we view $f$ and $g$ as elements of $K[X]$ or of $K'[X]$.
+
+% Source PDF p. 104
+
+The reader should note that there are other constructions involving polynomials whose outcome depends strongly on the ground field: if, for example, we wish to factor $f = X^{2} + 1$, then the result will depend on whether we view f as an element of Q[X] or of C[X].
+
+We may now combine our results on computable Euclidean domains to obtain the following ideal membership test.
+\par
+% Source PDF p. 104
+
+\noindent\textbf{Proposition 2.39} Let R be a computable Euclidean domain, and suppose $a, b_{1}, \ldots, b_{m} \in R$ are given. Then we can effectively decide whether or not $a \in \operatorname{Id}(b_{1}, \ldots, b_{m})$.
+
+\noindent\textit{Proof} By Theorem 2.32 and Lemma 1.79, it is possible to compute $d = \gcd(b_1, \ldots, b_m)$. By Exercise 1.80, $d$ generates the ideal $\operatorname{Id}(b_1, \ldots, b_m)$, and Lemma 2.29 allows us to decide whether or not $a \in \operatorname{Id}(d)$.
+
+There are PID's that are not Euclidean. The class of non-Euclidean PID's is of little interest to us, though: we are now going to show that if we drop either one of the conditions that $R$ be a field or that $n = 1$, then $R[X_1, \ldots, X_n]$ is no longer a PID (and hence, of course, not Euclidean).
+\par
+% Source PDF p. 104
+
+\noindent\textbf{Proposition 2.40} Let $R$ be a domain. Then $R[X_1, \ldots, X_n]$ is a PID iff $R$ is a field and $n = 1$.
+
+\noindent\textit{Proof} The implication “$\Longleftarrow$” is immediate from Proposition 2.24 and Proposition 2.30. For “$\Longrightarrow$,” assume that $R$ is not a field and $n = 1$. Then there exists a non-unit $a \neq 0$ of $R$, and we consider the ideal $I$ generated by $a$ and $X$ in $R[X]$:
+
+\[
+\fitformula{I = \operatorname{Id} (a, X) = \left\{a f _ {1} + X f _ {2} \mid f _ {1}, f _ {2} \in R [ X ] \right\}.}
+\]
+
+Then $I$ is a proper ideal, for if there would exist $f_1, f_2 \in R[X]$ with $1 = af_1 + Xf_2$, then the constant monomial of $f_1$ would be an inverse of $a$ in $R$. Now assume for a contradiction that $I = \operatorname{Id}(g)$ for some $g \in R$. Then $g$ is constant since $g|a$. It is easy to see that a constant $g$ satisfying $g|X$ must be a unit of $R$. But then $\operatorname{Id}(g) = R[X]$, a contradiction. Finally, if $n > 1$, then $R[X_1, \ldots, X_n] = R[X_1, \ldots, X_{n-1}][X_n]$ and $R[X_1, \ldots, X_{n-1}]$ is not a field by Lemma 2.18 (iii), so $R[X_1, \ldots, X_n]$ is not a PID by the above argument.
+\par
+% Source PDF p. 104
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 2.41} Let R be a domain, $n \geq 2$. Show that any ideal generated by more than one of the underminates is a non-principal ideal of $R[X_{1}, \ldots, X_{n}]$.
+
+\end{exercise}
+
+So all polynomial rings except those of the form $K[X]$ are not Euclidean and not PID's. Much of the theory of polynomial rings is concerned with the question of how bad it really is, i.e., how much of the nice properties of Euclidean domains (more of which we will soon discuss) can be saved for non-Euclidean polynomial rings. One classical result is the Hilbert basis theorem, which implies that every ideal of $K[X_{1},\ldots,X_{n}]$, where K is a field, is still finitely generated (see Definition 1.36). Rings with this property are called noetherian. Although Hilbert's theorem was obviously known long before the arrival of Gröbner bases, we will obtain a proof of it in the course of the development of Gröbner basis theory. Gröbner basis theory is actually a step further in the same direction: it shows that the division algorithm for $K[X]$ can be generalized to a kind of division of one polynomial by finitely many others in $K[X_{1},\ldots,X_{n}]$ in such a way that one still obtains an ideal membership test as in Proposition 2.39 (and many more nice algorithms). In the remaining sections of this chapter, we will pursue the theory of polynomial rings in a slightly different direction. We will discuss the theoretical foundations and some rudimentary algorithms concerning gcd computations, squarefree decomposition, and factoring of polynomials.
+\par
+

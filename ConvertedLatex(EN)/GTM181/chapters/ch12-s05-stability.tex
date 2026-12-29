@@ -1,0 +1,106 @@
+\section*{12.5 Stability}\addcontentsline{toc}{section}{12.5 Stability}
+% Source PDF p. 322
+
+For finite-dimensional approximations of a given operator equation we have to distinguish three condition numbers, namely, the condition numbers of the original operator and of the approximating operator as mappings in the underlying normed spaces, and the condition number of the linear system for the actual numerical solution. This latter system we can influence, for example in the collocation method by the choice of the basis for the approximating subspaces.
+
+Consider an equation of the second kind $\varphi - A\varphi = f$ in a Banach space X and approximating equations $\varphi_{n} - A_{n}\varphi_{n} = f_{n}$ under the assumptions of Theorem 12.6, i.e., norm convergence, or of Theorem 12.10, i.e., collective compactness and pointwise convergence. Then, recalling Definition 5.2 of the condition number, from Theorems 12.6 and 12.10 it follows that the condition numbers $\text{cond}(I - A_{n})$ are uniformly bounded. Hence, for the condition of the approximating scheme, we mainly have to be concerned with the condition of the linear system for the actual computation of the solution of $\varphi_{n} - A_{n}\varphi_{n} = f_{n}$.
+
+For the discussion of the condition number for the Nyström method we recall the linear system (12.14) and denote by $\tilde{A}_{n}$ the matrix with the entries $a_{k}K(x_{j},x_{k})$. We introduce operators $R_{n}:C[a,b]\to\mathbb{R}^{n+1}$ by
+\[
+R_{n}: f \mapsto (f (x_{0}), \dots , f (x_{n}))^{T}, \quad f \in C [ a, b ],
+\]
+and $M_{n}:\mathbb{R}^{n + 1}\to C[a,b]$, where $M_{n}\Phi$ is the piecewise linear interpolation with $(M_n\Phi)(x_j) = \Phi_j$, $j = 0,\dots ,n$, for $\Phi = (\Phi_0,\dots ,\Phi_n)^T$. (If $a < x_0$, we set $(M_n\Phi)(x) = \Phi_0$ for $a \leq x \leq x_0$; and if $x_n < b$, we set $(M_n\Phi)(x) = \Phi_n$ for $x_n \leq x \leq b$.) Then clearly, $\| R_n \|_{\infty} = \| M_n \|_{\infty} = 1$.
+
+% Source PDF p. 323
+
+From Theorem 12.11 we conclude that
+\[
+(I - \tilde {A}_{n}) = R_{n} (I - A_{n}) M_{n}
+\]
+and
+\[
+(I - \tilde {A}_{n})^{- 1} = R_{n} (I - A_{n})^{- 1} M_{n}.
+\]
+From these relations we immediately obtain the following theorem.
+\par
+% Source PDF p. 323
+
+\noindent\textbf{Theorem 12.23} For the Nyström method the condition numbers for the linear system are uniformly bounded.
+
+This theorem states that the Nyström method essentially preserves the stability of the original integral equation.
+
+For the collocation method, we introduce the matrices $E_{n}$ with entries $u_{k}(x_{j})$ and $\tilde{A}_{n}$ with entries $(Au_{k})(x_{j})$. Since $X_{n} = \operatorname{span}\{u_{0}, \ldots, u_{n}\}$ is assumed to be such that the interpolation problem with respect to the collocation points $x_{0}, \ldots, x_{n}$ is uniquely solvable, the matrix $E_{n}$ is invertible (see Problem 8.1). In addition, let the operator $W_{n}: R^{n+1} \to C[a, b]$ be defined by
+\[
+W_{n}: \gamma \mapsto \sum_{k = 0}^{n} \gamma_{k} u_{k}
+\]
+for $\gamma = (\gamma_0, \ldots, \gamma_n)^T$ and recall the operators $R_n$ and $M_n$ from above. Then we have
+\[
+W_{n} = L_{n} M_{n} E_{n}.
+\]
+From (12.25) we can conclude that
+\[
+(E_{n} - \tilde {A}_{n}) = R_{n} L_{n} (I - A) W_{n}
+\]
+and
+\[
+(E_{n} - \tilde {A}_{n})^{- 1} = E_{n}^{- 1} R_{n} (I - L_{n} A)^{- 1} L_{n} M_{n}.
+\]
+From these three relations, and the fact that by Theorems 12.7 and 12.16 the sequence of operators $(I - L_{n}A)^{-1}L_{n}$ is uniformly bounded, we obtain the following theorem.
+\par
+% Source PDF p. 323
+
+\noindent\textbf{Theorem 12.24} Under the assumptions of Theorem 12.16, for the collocation method the condition number of the linear system satisfies
+\[
+\operatorname{cond} \left(E_{n} - \tilde {A}_{n}\right) \leq C \| L_{n} \|_{\infty}^{2} \operatorname{cond} E_{n}
+\]
+for all sufficiently large $n$ and some constant $C$.
+
+% Source PDF p. 324
+
+This theorem suggests that the basis functions must be chosen with caution. For a poor choice, like monomials, the condition number of $E_{n}$ can grow quite rapidly. However, for the Lagrange basis, i.e., for the linear system (12.26), $E_{n}$ becomes the identity matrix with condition number one. In addition, $\|L_{n}\|$ enters in the estimate on the condition number of the linear system, and for example, for polynomial or trigonometric polynomial interpolation we have $\|L_{n}\|\to\infty$, $n\to\infty$ (see Theorem 8.16).
+
+In the context of stability we will conclude this chapter with a few remarks on integral equations of the first kind.
+\par
+% Source PDF p. 324
+
+\noindent\textbf{Theorem 12.25} Let X and Y be normed spaces and let $A: X \to Y$ be a compact linear operator. Then A has a bounded inverse if and only if X is finite-dimensional.
+
+\noindent\emph{Proof.} Assume that A has a bounded inverse $A^{-1}: Y \to X$. Then we have $A^{-1}A = I$, and therefore the identity operator must be compact, since the product of a bounded and a compact operator is compact (see Problem 12.2). However, the identity operator on X is compact if and only if X has finite dimension. $\square$
+\par
+% Source PDF p. 324
+
+\noindent\textbf{Theorem 12.25} implies that integral equations of the first kind with continuous (or weakly singular) kernels are improperly posed problems in the sense of Hadamard, as described in Chapter 5.
+
+Of course, the ill-posed nature of an equation has consequences for its numerical treatment. The fact that an operator does not have a bounded inverse means that the condition numbers of its finite-dimensional approximations grow with the quality of the approximation. Hence, a careless discretization of ill-posed problems leads to a numerical behavior that at first glance seems to be paradoxical. Namely, increasing the degree of discretization, i.e., increasing the accuracy of the approximation for the operator, will cause the approximate solution to the equation to become less and less reliable. Therefore, straightforward application of the methods described in this chapter to integral equations of the first kind with continuous kernels will generate numerical nonsense.
+
+To make this remark more vivid, we consider the approximate solution of an integral equation of the first kind
+\[
+\int_{a}^{b} K (x, y) \varphi (y) d y = f (x), \quad x \in [ a, b ],
+\]
+by the analogue of the linear system (12.14) for the Nyström method, i.e., by
+\[
+\sum_{k = 0}^{n} a_{k} K (x_{j}, x_{k}) \varphi_{k}^{(n)} = f (x_{j}), \quad j = 0, \dots , n.
+\]
+% Source PDF p. 325
+
+The equation of the first kind
+\[
+\int_{0}^{1} (x + 1) e^{- x y} \varphi (y) d y = 1 - e^{- (x + 1)}, \quad 0 \leq x \leq 1,\tag{12.37}
+\]
+has the unique solution $\varphi(x)=e^{-x}$ (see Problem 12.20). Table 12.6 gives the difference between the exact solution and the solution obtained by the quadrature method using the (composite) trapezoidal rule.
+
+\begin{center}\begin{adjustbox}{max width=\linewidth}\begin{tabular}{cccc}\toprule
+n & x = 0 & x = 0.5 & x = 1 \\
+4 & 0.4057 & 0.3705 & 0.1704 \\
+8 & -4.5989 & 14.6094 & -4.4770 \\
+16 & -8.5957 & 2.2626 & -153.4805 \\
+32 & 3.8965 & -32.2907 & 22.5570 \\
+64 & -88.6474 & -6.4484 & -182.6745 \\\bottomrule\end{tabular}\end{adjustbox}\end{center}
+
+\noindent\textbf{TABLE 12.6.} Numerical solution of (12.37)
+
+We observe that the approximation is completely useless and that in agreement with the above remarks, the quality of the approximation decreases when the accuracy of the quadrature is increased. (Of course, the actual numerical values for the solution of the ill-conditioned linear system of this example will depend on the actual computer and the code for solving the linear system that is used.)
+
+Hence, the numerical solution of integral equations of the first kind with continuous kernels requires regularization methods such as Tikhonov regularization or singular value cutoff, which we discussed in Chapter 5 for the finite-dimensional case. These regularization techniques now, of course, need to be analyzed in an appropriate function space setting. We recall the corresponding references to $[14, 22, 28, 37, 39, 43]$ from Chapter 5 for the foundation of regularization methods in Hilbert spaces.
+\par
+

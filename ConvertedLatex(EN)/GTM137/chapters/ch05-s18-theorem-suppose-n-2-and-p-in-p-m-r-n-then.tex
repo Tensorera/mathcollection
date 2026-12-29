@@ -1,0 +1,128 @@
+\section*{5.18 Theorem: Suppose n > 2 and \(p \in \mathcal{P}_{m}(\mathbf{R}^{n})\). Then:}\addcontentsline{toc}{section}{5.18 Theorem: Suppose n > 2 and \texorpdfstring{\(p \in \mathcal{P}_{m}(\mathbf{R}^{n})\)}{p ∈ Pₘ(Rⁿ)} . Then:}
+% Source PDF p. 98
+
+(a) The canonical projection of $p$ onto $\mathcal{H}_m(\mathbf{R}^n)$ is $K[p(D)|x|^{2 - n}] / c_m$.
+
+(b) The orthogonal projection of $p|_S$ onto $\mathcal{H}_m(S)$ is $p(D)|x|^{2 - n} / c_m$.
+
+\noindent\textbf{PROOF:} By Lemma 5.17, we can write
+\par
+
+\section*{5.19}\addcontentsline{toc}{section}{5.19}
+% Source PDF p. 98
+\[
+p = K [ p (D) | x |^{2 - n} ] / c_{m} + | x |^{2} q
+\]
+for some $q \in \mathcal{P}_{m-2}(\mathbf{R}^{n})$. Lemma 5.15 shows that the first term on the right side of this equation is in $\mathcal{H}_{m}(\mathbf{R}^{n})$. Thus this equation is the unique decomposition of $p$ promised by Proposition 5.5, and furthermore $K[p(D)|x|^{2-n}] / c_{m}$ is the canonical projection of $p$ onto $\mathcal{H}_{m}(\mathbf{R}^{n})$, which proves (a).
+
+To prove (b), restrict both sides of 5.19 to $S$, getting
+\[
+p |_{S} = p (D) | x |^{2 - n} / c_{m} + q |_{S}.
+\]
+% Source PDF p. 99
+
+By Proposition 5.9, $q|_{S}$ is orthogonal to $\mathcal{H}_m(S)$. Thus taking the orthogonal projection onto $\mathcal{H}_m(S)$ of both sides of the equation above gives (b).
+
+See Exercise 14 of this chapter for the analogue of the preceding theorem for $n = 2$.
+
+As an immediate corollary of the theorem above, we get the following unusual identity for homogeneous harmonic polynomials.
+\par
+% Source PDF p. 99
+
+\noindent\textbf{5.20 Corollary:} If $n > 2$ and $p \in \mathcal{H}_m(\mathbb{R}^n)$, then
+\[
+p = K [ p (D) | x |^{2 - n} ] / c_{m}.
+\]
+Recall from Theorem 5.7 that for $p \in \mathcal{P}_m(\mathbf{R}^n)$, there is a unique decomposition of the form
+\[
+p = p_{m} + | x |^{2} p_{m - 2} + \dots + | x |^{2 k} p_{m - 2 k},
+\]
+where $k = \left[\frac{m}{2}\right]$ and each $p_{j} \in \mathcal{H}_{j}(\mathbf{R}^{n})$. Recall also that the solution to the Dirichlet problem for $B$ with boundary data $p|_{S}$ equals
+\[
+p_{m} + p_{m - 2} + \dots + p_{m - 2 k}.
+\]
+Part (a) of the previous theorem gives a fast algorithm for computing $p_{m}, p_{m-2}, \ldots, p_{m-2k}$ and thus for computing the Poisson integral of any polynomial. Specifically, $p_{m}$ can be computed from the formula $p_{m} = K[p(D)|x|^{2-n}] / c_{m}$. Use this to then solve for $q \in \mathcal{P}_{m-2}(\mathbf{R}^{n})$ in the decomposition $p = p_{m} + |x|^{2}q$. To find $p_{m-2}$, repeat this procedure with $q$ in place of $p$ and $m$ - 2 in place of $m$. Continue in this fashion, finding $p_{m}, p_{m-2}, \ldots, p_{m-2k}$.
+
+The algorithm for computing the Poisson integral of a polynomial described in the paragraph above relies on differentiation rather than integration. We have found it typically to be several orders of magnitude faster than algorithms involving integration. The next theorem gives another algorithm, also using only differentiation, for the exact computation of Poisson integrals of polynomials. We have found it to be even faster than the algorithm described in the paragraph above, typically by a factor of about 2.
+
+% Source PDF p. 100
+
+The algorithm described by the next theorem is used by the software discussed in Appendix $B$. This software shows, for example, that if $n = 5$ then the Poisson integral of $x_{1}^{5}x_{2}$ equals
+\[
+x_{1}^{5} x_{2} - \frac{10 x_{1}^{3} x_{2} | x |^{2}}{13} + \frac{15 x_{1} x_{2} | x |^{4}}{143} + \frac{10 x_{1}^{3} x_{2}}{13} - \frac{10 x_{1} x_{2} | x |^{2}}{39} + \frac{5 x_{1} x_{2}}{33}.
+\]
+Note that in the solution above, the homogeneous part $p_{6}$ of highest order (the first three terms above) consists of the original function $x_{1}^{5}x_{2}$ plus a polynomial multiple of $|x|^{2}$. This is expected, as we know that $p_{6}=x_{1}^{5}x_{2}-|x|^{2}q$ for some $q\in\mathcal{P}_{4}(\mathbf{R}^{5})$.
+
+Finally, we need one bit of notation. Define $\Delta^{0}p = p$, and then for i a positive integer inductively define $\Delta^{i}p = \Delta(\Delta^{i-1}p)$.
+
+In the theorem below, we could have obtained a formula for $c_{i,j}$ in closed form. However, in the inductive formulas given here are more efficient for computation. These formulas come from [4], which in turn partially based its derivation on ideas from [6].
+\par
+% Source PDF p. 100
+
+\noindent\textbf{5.21 Theorem:} Suppose $p \in \mathcal{P}_{m}(\mathbf{R}^{n})$ has the decomposition
+\[
+p = p_{m} + | x |^{2} p_{m - 2} + \dots + | x |^{2 k} p_{m - 2 k},
+\]
+where $k = \left[\frac{m}{2}\right]$ and each $p_{m - 2j} \in \mathcal{H}_{m - 2j}(\mathbf{R}^n)$. Then
+\[
+p_{m - 2 j} = \sum_{i = j}^{k} c_{i, j} | x |^{2 (i - j)} \Delta^{i} p
+\]
+for $j = 0, \ldots, k$, where $c_{0,0} = 1$ and
+\[
+c_{j, j} = \frac{c_{j - 1 , j - 1} (2 m + n - 2 j)}{2 j (2 m + n + 2 - 4 j) (2 m + n - 4 j)}
+\]
+for $j = 1, \ldots, k$ and
+\[
+c_{i, j} = \frac{c_{i - 1 , j}}{2 (j - i) (2 m + n - 2 - 2 j - 2 i)}
+\]
+for $i = j + 1,\dots ,k$
+
+\noindent\textbf{PROOF:} As a special case of 4.5, we have
+\[
+\Delta (| x |^{2 i} q) = 2 i (2 m + n - 2 - 2 i) | x |^{2 i - 2} q
+\]
+% Source PDF p. 101
+
+for $q \in \mathcal{H}_{m-2i}(\mathbf{R}^{n})$. Repeated application of this equation shows that for every nonnegative integer $j$, the operator $|x|^{2j}\Delta^{j}$ equals a constant times the identity operator on $|x|^{2i}\mathcal{H}_{m-2i}(\mathbf{R}^{n})$. Denoting this constant by $b_{i,j}$, note that $b_{i,j} = 0$ if and only if $j$ > i. Furthermore, the reader should verify that
+\par
+
+\section*{5.22}\addcontentsline{toc}{section}{5.22}
+% Source PDF p. 101
+\[
+b_{j, j} = 2^{j} j! \prod_{i = 1}^{j} (2 m + n - 2 j - 2 i).
+\]
+For $j = 0, \ldots, k$, apply the operator $|x|^{2j} \Delta^j$ to both sides of the equation $p = \sum_{i=0}^{k} |x|^2 i p_{m-2i}$, getting the lower-triangular system
+\par
+
+\section*{5.23}\addcontentsline{toc}{section}{5.23}
+% Source PDF p. 101
+\[
+| x |^{2 j} \Delta^{j} p = \sum_{i = j}^{k} b_{i, j} | x |^{2 i} p_{m - 2 i}.
+\]
+Let $(c_{i,j})$ denote the matrix inverse of the $(k+1)$-by- $(k+1)$ matrix $(b_{i,j})$; thus $(c_{i,j})$ is also a lower-triangular matrix. View the system 5.23 as a matrix equation whose right side consists of the row matrix of unknowns $|x|^{2i}p_{m-2i}$ times the matrix $(b_{i,j})$. Now multiply (on the right) both sides of this matrix equation by the matrix $(c_{i,j})$ to solve for $|x|^{2i}p_{m-2i}$, then divide by $|x|^{2i}$ and interchange i and $j$ to obtain
+\par
+
+\section*{5.24}\addcontentsline{toc}{section}{5.24}
+% Source PDF p. 101
+\[
+p_{m - 2 j} = \sum_{i = j}^{k} c_{i, j} | x |^{2 (i - j)} \Delta^{i} p,
+\]
+for $j = 0, \ldots, k$, as desired.
+
+The only remaining task is to prove the inductive formulas for $c_{j,j}$ and $c_{i,j}$. The diagonal entries of the inverse of a lower-triangular matrix are easy to compute. Specifically, we have $c_{j,j} = 1/b_{j,j}$. The claimed inductive formula for $c_{j,j}$ now follows from 5.22.
+
+To prove the inductive formula for $c_{i,j}$, fix $j$ and use 4.5 to take the Laplacian of both sides of 5.24, then multiply by $|x|^{2j}$, getting
+\[
+\begin{array}{l} 0 = \sum_{i = j}^{k} c_{i, j} \left(| x |^{2 i} \Delta^{i + 1} p + 2 (i - j) (2 m + n - 2 - 2 j - 2 i) | x |^{2 i - 2} \Delta^{i} p\right) \\ = \sum_{i = j + 1}^{k} \left(c_{i - 1, j} + 2 (i - j) (2 m + n - 2 - 2 j - 2 i) c_{i, j}\right) | x |^{2 i - 2} \Delta^{i} p, \end{array}
+\]
+% Source PDF p. 102
+
+where the second equality is obtained from the first by breaking the sum into two parts, replacing i by i-1 in the first part, and recombining the two sums (after the change of summation, the first summation should go to $k+1$, but the $(k+1)$-term equals 0; similarly, the second sum should start at $j$, but the $j$-term equals 0).
+
+The equality above must hold for all $p \in \mathcal{P}_{m}(\mathbf{R}^{n})$ (the $c_{i,j}$ are independent of $p$). This can happen only if
+\[
+c_{i - 1, j} + 2 (i - j) (2 m + n - 2 - 2 j - 2 i) c_{i, j} = 0,
+\]
+which gives our desired inductive formula.
+\par
+

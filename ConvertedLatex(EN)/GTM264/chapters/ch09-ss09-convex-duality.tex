@@ -1,0 +1,194 @@
+\subsection*{9.3 Convex duality}\addcontentsline{toc}{subsection}{9.3 Convex duality}
+% Source PDF p. 194
+
+An important feature of convex optimization is the possibility of developing a theory in which one associates to the original, or primal, problem another optimization problem, the dual, which is linked to the primal through multipliers (of some type or other). This idea has important theoretical and even numerical consequences, in such areas as game theory, optimal transport, operations research, mechanics, and economics. We take a brief look at the topic in this section, in order to establish its connection to the multiplier rule.
+
+% Source PDF p. 195
+
+We continue to be interested in the problem (P) of the preceding section, which we think of as the primal. The dual problem (D) associated to (P) is defined as follows:
+
+\[
+\text { Maximize } \varphi (\gamma , \lambda) \text { subject   to } (\gamma , \lambda) \in \mathbb {R} _ {+} ^ {m} \times \mathbb {R} ^ {n}\tag{D}
+\]
+
+where the (concave) function $\varphi:\mathbb{R}^{m}\times\mathbb{R}^{n}\to[-\infty,+\infty)$ is defined by
+
+\[
+\varphi (\gamma , \lambda) = \inf _ {x \in S} \left\{f + \langle \gamma , g \rangle + \langle \lambda , h \rangle \right\} (x).
+\]
+
+The dual problem is of greatest interest when it can be rendered more explicit. Let's illustrate this now.
+
+\noindent\textbf{9.12 Example.} We are given $c \in R^{n}$, $b \in R^{m}$, and a matrix M which is $m \times n$, and we consider the following instance of the problem (P):
+
+\[
+\text { Minimize } \langle c, x \rangle \text { subject   to } x \in \mathbb {R} _ {+} ^ {n}, M x \leqslant b.
+\]
+
+(As usual, points in Euclidean space, in their dealings with matrices, are viewed as columns.) This is a problem in what is called linear programming. We are dealing, then, with the convex case of (P), in the absence of equality constraints. Let us make explicit the dual problem (D). We have
+
+\[
+\begin{array}{l} \varphi (\gamma) = \inf \left\{\langle c, x \rangle + \langle \gamma , M x - b \rangle : x \in \mathbb {R} _ {+} ^ {n} \right\} \\ = \inf \left\{\langle c + M ^ {*} \gamma , x \rangle - \langle \gamma , b \rangle : x \in \mathbb {R} _ {+} ^ {n} \right\} = \left\{ \begin{array}{l l} - \langle \gamma , b \rangle & \text { if } c + M ^ {*} \gamma \geqslant 0 \\ - \infty & \text { otherwise. } \end{array} \right. \end{array}
+\]
+
+It turns out then, that (D) can be expressed as follows:
+
+\[
+\text { Maximize } \langle - b, \gamma \rangle \text { subject   to } \gamma \in \mathbb {R} _ {+} ^ {m}, - M ^ {*} \gamma \leqslant c.
+\]
+
+Thus, the dual problem has essentially the same form as the primal; this fact is exploited to great effect in the subject.
+
+We now describe the link between the primal and the dual problem.
+
+\noindent\textbf{9.13 Theorem.} (Lagrangian duality) We consider the basic problem (P) in the convex case. We suppose that there is a solution of (P) which admits a normal multiplier. Then
+
+\[
+\min (P) = \max (D).
+\]
+
+Furthermore, any solution $x_*$ of (P) admits a normal multiplier, and a vector $(1, \gamma_*, \lambda_*) \in \mathbb{R} \times \mathbb{R}_+^m \times \mathbb{R}^n$ is a multiplier for $x_*$ if and only if $(\gamma_*, \lambda_*)$ solves the dual problem (D).
+
+% Source PDF p. 196
+
+\noindent\textbf{Proof.}
+
+A. Let $(\gamma, \lambda) \in \mathbb{R}_+^m \times \mathbb{R}^n$. Observe that
+
+\[
+\varphi (\gamma , \lambda) \leqslant \left\{f + \langle \gamma , g \rangle + \langle \lambda , h \rangle \right\} (x _ {*}) \leqslant f (x _ {*}) = \min (P).
+\]
+
+It follows that $\sup(D) \leqslant \min(P)$. Now let $(1, \gamma_{*}, \lambda_{*})$ be a multiplier for a solution $x_{*}$ of (P). (By hypothesis, at least one such normal multiplier and solution exist.) The minimization condition asserts
+
+\[
+\left\{f + \langle \gamma_ {*}, g \rangle + \langle \lambda_ {*}, h \rangle \right\} (x) \geqslant \left\{f + \langle \gamma_ {*}, g \rangle + \langle \lambda_ {*}, h \rangle \right\} (x _ {*}) = f (x _ {*}) \forall x \in S,
+\]
+
+whence
+
+\[
+\sup (\mathrm{D}) \geqslant \varphi \left(\gamma_ {*}, \lambda_ {*}\right) \geqslant f \left(x _ {*}\right) = \min (\mathrm{P}) \geqslant \sup (\mathrm{D}).
+\]
+
+We deduce that $(\gamma_{*}, \lambda_{*})$ solves the dual problem, and that $\min(P) = \max(D)$.
+
+B. Now let $(\gamma_{*},\lambda_{*})$ be any solution of the dual problem, and let $x_{*}$ be any solution of the primal problem. Then $\gamma_{*}\in R_{+}^{m}$, and we have
+
+\[
+\sup (D) = \varphi (\gamma_ {*}, \lambda_ {*}) \leqslant \left\{f + \langle \gamma_ {*}, g \rangle + \langle \lambda_ {*}, h \rangle \right\} (x _ {*}) \leqslant f (x _ {*}) = \min (P) = \sup (D),
+\]
+
+which implies $\langle \gamma_{*}, g(x_{*}) \rangle = 0$, the complementary slackness condition. We also have, for any $x \in S$,
+
+\[
+\left\{f + \langle \gamma_ {*}, g \rangle + \langle \lambda_ {*}, h \rangle \right\} (x) \geqslant \varphi (\gamma_ {*}, \lambda_ {*}) = \sup (D) = \min (P) = f (x _ {*}),
+\]
+
+which yields the minimization condition for $(1, \gamma_{*}, \lambda_{*})$, and confirms that this vector has all the properties of a multiplier for $x_{*}$.
+
+\begin{exercise}
+
+\noindent\textbf{9.14 Exercise.} Under the hypotheses of Theorem 9.13, let $x_{*}$ be a solution of (P), and let $(1, \gamma_{*}, \lambda_{*})$ be a (normal) multiplier associated to $x_{*}$. The Lagrangian L of the problem is defined to be the function
+
+\[
+L (x, \gamma , \lambda) = \left\{f + \langle \gamma , g \rangle + \langle \lambda , h \rangle \right\} (x).
+\]
+
+Prove that $(x_{*}, \gamma_{*}, \lambda_{*})$ is a saddle point of L, meaning that
+
+\[
+L \left(x _ {*}, \gamma , \lambda\right) \leqslant L \left(x _ {*}, \gamma_ {*}, \lambda_ {*}\right) \leqslant L \left(x, \gamma_ {*}, \lambda_ {*}\right) \forall x \in S, \gamma \in \mathbb {R} _ {+} ^ {m}, \lambda \in \mathbb {R} ^ {n}.
+\]
+
+\noindent\textbf{Remark.} If x is admissible for (P), we know, of course, that $\min(P) \leqslant f(x)$. Similarly, if $(\gamma, \lambda)$ is admissible for (D), we obtain $\max(D) \geqslant \varphi(\gamma, \lambda)$. But now, suppose that duality holds: $\min(P) = \max(D)$. Then we deduce
+
+\[
+\varphi (\gamma , \lambda) \leqslant \min (P) \leqslant f (x).
+\]
+
+\end{exercise}
+
+The generating of bilateral bounds of this type is of evident interest in developing numerical methods, a task to which duality has been effectively applied. Under more subtle hypotheses than those of Theorem 9.13 (in linear programming, or in the presence of infinite-dimensional equality constraints, for example), it can be a delicate matter to establish duality.
+
+% Source PDF p. 197
+
+Another salient point, as evidenced by Theorem 9.10, is the possibility of finding the multipliers for the primal problem by solving the dual problem. We illustrate this procedure now.
+
+\begin{exercise}
+
+\noindent\textbf{9.15 Exercise.} We are given n continuous, convex functions $f_{i}:[0,\infty)\to\mathbb{R}$, and a positive parameter q. We study the following simple allocation problem, of a type that frequently arises in economics and operations research:
+
+Minimize $f(x) = \sum_{i=1}^{n} f_i(x_i)$ subject to $x \in S := \mathbb{R}_+^n$, $\sum_{i=1}^{n} x_i \leqslant q$.
+
+(P)
+
+Note that this is a convex case of (P), with no equality constraints.
+
+The i-th cost component $f_{i}$ depends only on $x_{i}$; the difficulty (especially when n is large) lies in determining what optimal $x_{i} \geqslant 0$ to allocate to $f_{i}$, while respecting the upper bound on the sum of the $x_{i}$.
+
+(a) Prove that a solution $x_{*}$ exists, verify the Slater condition, and deduce that $x_{*}$ admits a normal multiplier $(1, \gamma_{*})$.
+
+(b) Prove that, for each index i, the value $x_{*i}$ is a solution of the problem
+
+\[
+\min \left\{f _ {i} (u) + \gamma_ {*} u: u \in \mathbb {R} _ {+} \right\}.
+\]
+
+It turns out then, that if we know $\gamma_{*}$, we may use it to calculate $x_{*}$ one coordinate at a time, while completely ignoring the constraint $\sum_{i}x_{i}\leqslant q$. The problem is said to have been decomposed. $^{4}$
+
+How might we effectively calculate $\gamma_{*}$, however? For this purpose, we define the following function closely related to the conjugate of $f_{i}$:
+
+\[
+\theta_ {i} (\gamma) = \inf \left\{\gamma u + f _ {i} (u): u \geqslant 0 \right\}, \gamma \in \mathbb {R}.
+\]
+
+(c) Show that the dual problem (D) consists of maximizing over $\mathbb{R}_+$ the following function of a single variable:
+
+\[
+\varphi (\gamma) = \sum_ {i = 1} ^ {n} \theta_ {i} (\gamma) - \gamma q.
+\]
+
+Why is this problem relatively simple? How do we know a maximum exists?
+
+We suppose henceforth, in order to permit explicit calculation, that each $f_{i}$ has the form
+
+\[
+f _ {i} (u) = p _ {i} u + u \ln u \text {   for   } u > 0, \text {   with   } f _ {i} (0) = 0.
+\]
+
+% Page note: $\gamma_{*}$
+
+% Page note: $x_{*}i$
+
+\footnotetext[4]{Thus, the computation could be envisaged on a $decentralized$ basis, where each component, having been informed of the internal unit cost $\gamma_{*}$, can calculate its own allocation $x_{*i}$ by maximizing its own profit. These individually motivated calculations would lead to $global$ optimality: Adam Smith's invisible hand at work.}
+
+% Source PDF p. 198
+
+(d) Let $\psi : \mathbb{R}_{+} \to \mathbb{R}$ be defined by
+
+\[
+\psi (u) = u \ln u \text {   for   } u > 0, \psi (0) = 0,
+\]
+
+and let $c \in \mathbb{R}$. Prove that the function $u \mapsto \psi(u) - cu$ attains a minimum over $\mathbb{R}_+$ at $u = e^{c-1}$, the corresponding value of $\psi$ being $-e^{c-1}$.
+
+e) Deduce from this the evident solution to problem (P) when $q$ is no less than
+
+\[
+\sigma := \sum_ {i = 1} ^ {n} e ^ {- p _ {i} - 1}.
+\]
+
+Prove that when $q < \sigma$, the solution $\gamma_{*}$ of the dual problem is $\ln(\sigma/q)$. Use this to show that the optimal allocation is given by $x_{*i} = e^{-p_i - 1}q/\sigma$.
+
+(f) Prove that the value $V(q)$ of the problem (P) is given by
+
+\[
+V (q) = \left\{ \begin{array}{l l} - \sigma & \text { if } q \geqslant \sigma \\ q (\ln q - 1 - \ln \sigma) & \text { if } q \leqslant \sigma . \end{array} \right.
+\]
+
+Show that $V'(q) = -\gamma_{*}$ (the expected sensitivity relation).
+
+\end{exercise}
+\par
+

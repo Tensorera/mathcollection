@@ -1,0 +1,93 @@
+\section*{1.1 Integer Programming}\addcontentsline{toc}{section}{1.1 Integer Programming}
+% Source PDF p. 14
+
+A pure integer linear program is a problem of the form
+
+\[
+\begin{array}{r c l} \max & c x \\ \text {subject to} & A x & \leq b \\ & x & \geq 0 \text {integral} \end{array}\tag{1.1}
+\]
+
+% Source PDF p. 15
+
+where the data, usually rational, are the row vector $c = (c_{1}, \ldots, c_{n})$, the $m \times n$ matrix $A = (a_{ij})$, and the column vector $b = \begin{pmatrix} b_{1} \\ \vdots \\ b_{m} \end{pmatrix}$. The column vector $x = \begin{pmatrix} x_{1} \\ \vdots \\ x_{n} \end{pmatrix}$ contains the variables to be optimized. An n-vector x is said to be integral when $x \in Z^{n}$. The set $S := \{x \in Z_{+}^{n} : Ax \leq b\}$ of feasible solutions to (1.1) is called a pure integer linear set.
+
+In this book we also consider mixed integer linear programs. These are problems of the form
+
+\[
+\begin{array}{r c l} \max & c x + h y \\ \text {subject to} & A x + G y & \leq b \\ & x & \geq 0 \text {integral} \\ & y & \geq 0, \end{array}\tag{1.2}
+\]
+
+where the data are row vectors $c = (c_{1}, \ldots, c_{n})$, $h = (h_{1}, \ldots, h_{p})$, an $m \times n$ matrix $A = (a_{ij})$, an $m \times p$ matrix $G = (g_{ij})$ and a column vector $b = \begin{pmatrix} b_{1} \\ \vdots \\ b_{m} \end{pmatrix}$. We will usually assume that all entries of c, h, A, G, b are rational. The column vectors $x = \begin{pmatrix} x_{1} \\ \vdots \\ x_{n} \end{pmatrix}$ and $y = \begin{pmatrix} y_{1} \\ \vdots \\ y_{p} \end{pmatrix}$ contain the variables to be optimized. The variables $x_{j}$ are constrained to be nonnegative integers while the variables $y_{j}$ are allowed to take any nonnegative real value. We will always assume that there is at least one integer variable, i.e., $n \geq 1$. The pure integer linear program (1.1) is the special case of the mixed integer linear program (1.2) where p = 0. For convenience, we refer to mixed integer linear programs simply as integer programs in this book.
+
+The set of feasible solutions to (1.2)
+
+\[
+S := \{(x, y) \in \mathbb {Z} _ {+} ^ {n} \times \mathbb {R} _ {+} ^ {p}: A x + G y \leq b \}\tag{1.3}
+\]
+
+is called a mixed integer linear set (Fig. 1.1).
+
+A mixed 0,1 linear set is a set of the form (1.3) in which the integer variables are restricted to take the value 0 or 1:
+
+\[
+S := \{(x, y) \in \{0, 1 \} ^ {n} \times \mathbb {R} _ {+} ^ {p}: A x + G y \leq b \}.
+\]
+
+% Source PDF p. 16
+
+\par\noindent\makebox[\linewidth]{\includegraphics[width=.65\linewidth,height=.32\textheight,keepaspectratio]{images/04a2e2d4c35a22703afefdeef4669648bd5df5c1c2e81ba8cf85ca933dd25475.jpg}}\par\nobreak
+
+\par\noindent\makebox[\linewidth]{\includegraphics[width=.65\linewidth,height=.32\textheight,keepaspectratio]{images/0031ad3fb87b5b575c5913736f1118d0b79b1483a82b91a0fe38cd0407ffe61a.jpg}}\par\nobreak
+
+\textbf{Figure 1.1:} A mixed integer linear set and a pure integer linear set
+
+A mixed 0,1 linear program is an integer program whose set of feasible solutions is a mixed 0,1 linear set.
+
+Solving integer programs is a difficult task in general. One approach that is commonly used in computational mathematics is to find a relaxation that is easier to solve numerically and gives a good approximation. In this book we focus mostly on linear programming relaxations.
+
+We will use the symbols “$\subseteq$” to denote inclusion and “$\subset$” to denote strict inclusion. Given a mixed integer set $S \subseteq Z^{n} \times R^{p}$, a linear relaxation of S is a set of the form $P' := \{(x, y) \in \mathbb{R}^{n} \times \mathbb{R}^{p} : A' x + G' y \leq b'\}$ that contains S. A linear programming relaxation of (1.2) is a linear program $\max\{cx + hy : (x, y) \in P'\}$. Why linear programming relaxations? Mainly for two reasons. First, solving linear programs is one of the greatest successes in computational mathematics. There are algorithms that are efficient in theory and practice and therefore one can solve these relaxations in a reasonable amount of time. Second, one can generate a sequence of linear relaxations of S that provide increasingly tighter approximations of the set S.
+
+For the mixed integer linear set $S$ defined in (1.3), there is a natural linear relaxation, namely the relaxation
+
+\[
+P _ {0} := \{(x, y) \in \mathbb {R} _ {+} ^ {n} \times \mathbb {R} _ {+} ^ {p}: A x + G y \leq b \}
+\]
+
+obtained from S by discarding the integrality requirement on the vector x. The natural linear programming relaxation of $(1.2)$ is the linear program $\max\{cx + hy : (x, y) \in P_{0}\}$.
+
+% Source PDF p. 17
+
+For example, the 2-variable pure integer program
+
+\[
+\begin{array}{r l} \max & 5. 5 x _ {1} + 2. 1 x _ {2} \\ & - x _ {1} + x _ {2} \leq 2 \\ & 8 x _ {1} + 2 x _ {2} \leq 1 7 \\ & x _ {1}, x _ {2} \geq 0 \\ & x _ {1}, x _ {2} \text {integer} \end{array}
+\]
+
+\par\noindent\makebox[\linewidth]{\includegraphics[width=.65\linewidth,height=.32\textheight,keepaspectratio]{images/dcace52e9767d49f5a024d3bd3c7e00b0114b9666eef2172945e59feacd8f0f6.jpg}}\par\nobreak
+
+\textbf{Figure 1.2:} A 2-variable integer program
+
+has eight feasible solutions represented by the dots in Fig. 1.2. One can verify that the optimal solution of this integer program is $x_{1} = 1$, $x_{2} = 3$ with objective value 11.8. The solution of the natural linear programming relaxation is $x_{1} = 1.3$, $x_{2} = 3.3$, with objective value 14.08.
+
+A pure mathematician might dismiss integer programming as trivial. For example, how difficult can it be to solve a 0,1 linear program $\max\{cx : x \in S\}$ when $S := \{x \in \{0,1\}^n : Ax \leq b\}$? After all, one can check whether $S$ is empty by enumerating all vectors $x \in \{0,1\}^n$ and, if $S \neq \emptyset$, pick a vector $x \in S$ that results in the largest value of $cx$, again by complete enumeration. Yes, this is possible in theory, but it is not practical when $n$ is large. The key algorithmic question is: Can an optimal solution be found more efficiently than by total enumeration? As an example, consider the following assignment problem. There are $n$ jobs to be performed by $n$ workers. We know the cost $c_{ij}$ of assigning job $i$ to worker $j$ for each pair $i, j$. What is the cheapest way of assigning one job to each of the $n$ workers (the same job cannot be assigned to two different workers)? The number of possible assignments is $n!$, the number of permutations of $n$ elements, since the first job can be assigned to any of the $n$ workers, the second job to any of the remaining n - 1 workers and so on. However, total enumeration is only practical for small values of n as should be evident from the following table.
+
+% Source PDF p. 18
+
+\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{ll}
+n & n! \\
+10 & $3.6 \times 10^{6}$ \\
+100 & $9.3 \times 10^{157}$ \\
+1000 & $4 \times 10^{2567}$ \\
+\end{tabular}\end{center}
+
+Already for n = 100, the value of $n!$ exceeds the number of atoms in the universe, which is approximately $10^{80}$ according to Wolfram (http://www.wolframalpha.com).
+
+A 0,1 programming formulation of the assignment problem is as follows. Let $x_{ij} = 1$ if job i is assigned to worker j, and 0 otherwise. The integer program is
+
+\[
+\begin{array}{r l} \min & \sum_ {i = 1} ^ {n} \sum_ {j = 1} ^ {n} c _ {i j} x _ {i j} \\ \text {subject to} & \sum_ {i = 1} ^ {n} x _ {i j} = 1 \quad \text {for} j = 1, \ldots , n \\ & \sum_ {j = 1} ^ {n} x _ {i j} = 1 \quad \text {for} i = 1, \ldots , n \\ & x \in \{0, 1 \} ^ {n \times n} \end{array}\tag{1.4}
+\]
+
+where the objective is to minimize the overall cost of the assignments, the first constraint guarantees that each worker is assigned exactly one job, and the second constraint guarantees that each job is assigned only once. Assignment problems with n = 1000 can be solved in seconds on a computer, using the Hungarian method $[245, 281]$ (This algorithm will be presented in Sect. 4.4.3). We will also show in Chap. 4 that solving the natural linear programming relaxation of $(1.4)$ is enough to find an optimal solution of the assignment problem. This is much more efficient than total enumeration!
+\par
+

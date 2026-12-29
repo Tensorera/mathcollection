@@ -1,0 +1,248 @@
+\section*{4.1 Discretization}\addcontentsline{toc}{section}{4.1 Discretization}
+% Source PDF p. 179
+
+The term “discretize” has come to mean the replacement of a continuum by a finite subset (or at least a discrete subset) of it. A discrete set is characterized by the property that each of its points has a neighborhood that contains no other points of the set. A function defined on the continuum can be restricted to that discrete set, and the restricted function is a simpler object to determine. For example, in the numerical solution of a differential equation on an interval $[a, b]$, it is usual to determine an approximate solution only on a discrete subset of that interval, say at points $a = t_{0} < t_{1} < \cdots < t_{n+1} = b$. From values of a function u at these points, one can create a function $\overline{u}$ on $[a, b]$ by some interpolation process. It is important to recognize that the problem itself is usually changed by the passage to a discrete set.
+
+% Source PDF p. 180
+
+Let us consider an idealized situation, and enumerate the steps involved in a solution by “discretization.”
+
+1. At the beginning, a problem P is posed that has as its solution a function u defined on a domain D. Our objective is to determine u, or an approximation to it.
+
+2. The domain D is replaced by a discrete subset $D_{h}$, where h is a parameter that ideally will be allowed to approach zero in order to get finer discrete sets. The problem P is replaced by a “discrete version” $P_{h}$.
+
+3. Problem $\mathbf{P}_h$ is solved, yielding a function $v_h$ defined on $D_h$.
+
+4. By means of an interpolation process, a function $\overline{v}_{h}$ is obtained whose domain is D and whose values agree with $v_{h}$ on $D_{h}$.
+
+5. The function $\overline{v}_{h}$ is regarded as an approximate solution of the original problem P. Error estimates are made to justify this. In particular, as $h \to 0$, $\overline{v}_{h}$ should converge to a solution of P.
+\par
+% Source PDF p. 180
+
+\noindent\textbf{Example 1.} This strategy will now be illustrated by a two-point boundary-value problem:
+
+\[
+\fitformula{\left\{ \begin{array}{l l} u ^ {\prime \prime} + a u ^ {\prime} + b u = c & 0 <   t <   1 \\ u (0) = 0 \qquad u (1) = 0 \end{array} \right.}\tag{1}
+\]
+
+The coefficients a, b, and c are allowed to be functions, assumed to be continuous in the independent variable t. Notice that the differential equation is linear. That is, the unknown function u occurs in a linear fashion. The boundary-value problem (1) is problem P in the previous discussion. The domain D is the interval $[0, 1]$.
+
+For a discretization, let us choose equally spaced points in the interval as follows:
+
+\[
+\fitformula{0 = t _ {0} <   t _ {1} <   \dots <   t _ {n} <   t _ {n + 1} = 1 \quad t _ {i} = i h, \quad h = 1 / (n + 1)}
+\]
+
+The parameter h in the previous discussion is just the step size in the boundary-value problem.
+
+Directly from Equations (1), we have
+
+\[
+\fitformula{u ^ {\prime \prime} (t _ {i}) + a (t _ {i}) u ^ {\prime} (t _ {i}) + b (t _ {i}) u (t _ {i}) = c (t _ {i}) \quad (1 \leqslant i \leqslant n)}
+\]
+
+That equation is written in abbreviated form as
+
+\[
+\fitformula{u _ {i} ^ {\prime \prime} + a _ {i} u _ {i} ^ {\prime} + b _ {i} u _ {i} = c _ {i} \quad (1 \leqslant i \leqslant n)}
+\]
+
+% Source PDF p. 181
+
+A “discrete version” of the original problem is obtained by replacing derivatives in Equation (1) by approximations. Two commonly used formulas (discussed later, in Lemma 2) are these:
+
+(2)
+
+\[
+\fitformula{f ^ {\prime \prime} (t) = \frac {f (t + h) - 2 f (t) + f (t - h)}{h ^ {2}} - \frac {1}{1 2} h ^ {2} f ^ {(4)} (\tau)}\tag{3}
+\]
+
+\[
+\fitformula{f ^ {\prime} (t) = \frac {f (t + h) - f (t - h)}{2 h} - \frac {1}{6} h ^ {2} f ^ {\prime \prime \prime} (\tau)}
+\]
+
+We use these (without the error terms involving $\tau$) to approximate $u'$ and $u''$ at the points $t_{i}$. Since we wish to use u as the solution of the original problem, we use a different letter to denote the solution of the discretized problem. Thus v will be a vector of $n+2$ components, and $v_{i}$ is expected to be an approximate value of $u(t_{i})$. The problem $P_{h}$ is
+
+\[
+\fitformula{\left\{ \begin{array}{l l} \frac {v _ {i + 1} - 2 v _ {i} + v _ {i - 1}}{h ^ {2}} + a _ {i} \frac {v _ {i + 1} - v _ {i - 1}}{2 h} + b _ {i} v _ {i} = c _ {i} & (1 \leqslant i \leqslant n) \\ v _ {0} = v _ {n + 1} = 0 \end{array} \right.}\tag{4}
+\]
+
+Here we have written $a_{i}=a(t_{i})$, and so on. Problem (4) is a system of n linear equations in n unknowns $v_{i}$. It is solved by standard methods of linear algebra, such as Gaussian elimination. The ith equation in the system can be written in the form
+
+\[
+\fitformula{v _ {i - 1} \Big (h ^ {- 2} - \frac {1}{2} h ^ {- 1} a _ {i} \Big) + v _ {i} (- 2 h ^ {- 2} + b _ {i}) + v _ {i + 1} \Big (h ^ {- 2} + \frac {1}{2} h ^ {- 1} a _ {i} \Big) = c _ {i}}\tag{5}
+\]
+
+It is clear that the coefficient matrix for this system is tridiagonal, because the ith equation contains only the three unknowns $v_{i-1}$, $v_{i}$, and $v_{i+1}$. Furthermore, if h is small enough and if $b(t) < 0$, the matrix will be diagonally dominant. Indeed, assume that $h|a_{i}| \leqslant 2$. Then $h^{-2} \pm \frac{1}{2}h^{-1}a_{i}$ is nonnegative and $-2h^{-2} + b_{i}$ is nonpositive. The condition for diagonal dominance in a generic $n \times n$ matrix $A = (A_{ij})$ is
+
+\[
+\fitformula{\left|A_{ii}\right| - \sum_{\substack{j = 1\\ j\neq i}}^{n}\left|A_{ij}\right| > 0\quad (i = 1,\ldots ,n)}
+\]
+
+In this particular case, the condition becomes
+
+\[
+\fitformula{2 h ^ {- 2} - b _ {i} - \left(h ^ {- 2} - \frac {1}{2} h ^ {- 1} a _ {i}\right) - \left(h ^ {- 2} + \frac {1}{2} h ^ {- 1} a _ {i}\right) \equiv - b _ {i} > 0}\tag{6}
+\]
+
+We write System (5) in the form Av = c, where A is the tridiagonal matrix and c now denotes the vector having components $c_{i}$. The vectors v and c should be “column vectors.”
+
+Let us assume that the linear system has been solved to produce the vector v. The next step is to “fill in” the values of a continuous function $\bar{v}$ such that $\overline{v}(t_{i}) = v_{i} (1 \leqslant i \leqslant n)$. This can be done in many ways, such as by means of a cubic spline interpolant. Another way of interpreting this step is to say that we have extended the function v to the function $\bar{v}$.
+
+% Source PDF p. 182
+
+In order to investigate how close the approximate solution may be to the true solution, we begin by recording three equations that are satisfied by the true solution:
+
+\[
+\fitformula{u ^ {\prime \prime} + a u ^ {\prime} + b u = c}
+\]
+
+\[
+\fitformula{u ^ {\prime \prime} (t _ {i}) + a (t _ {i}) u ^ {\prime} (t _ {i}) + b (t _ {i}) u (t _ {i}) = c (t _ {i})}
+\]
+
+\[
+\fitformula{\frac {u _ {i + 1} - 2 u _ {i} + u _ {i - 1}}{h ^ {2}} - \frac {h ^ {2} u ^ {(4)} (\tau_ {i})}{1 2} + a _ {i} \left[ \frac {u _ {i + 1} - u _ {i - 1}}{2 h} - \frac {h ^ {2} u ^ {(3)} (\xi_ {i})}{6} \right] + b _ {i} u _ {i} = c _ {i} }\tag {7}
+\]
+
+On the other hand, the solution to the discrete problem satisfies the equation
+
+\[
+\fitformula{h ^ {- 2} (v _ {i + 1} - 2 v _ {i} + v _ {i - 1}) + a _ {i} (2 h) ^ {- 1} (v _ {i + 1} - v _ {i - 1}) + b _ {i} v _ {i} = c _ {i}}\tag{8}
+\]
+
+By subtracting one equation from the other, we arrive at an equation for the “error” e = u - v:
+
+\[
+\fitformula{h ^ {- 2} \left(e _ {i + 1} - 2 e _ {i} + e _ {i - 1}\right) + a _ {i} (2 h) ^ {- 1} \left(e _ {i + 1} - e _ {i - 1}\right) + b _ {i} e _ {i} = h ^ {2} d _ {i}}\tag{9}
+\]
+
+Here $d_{i} = \frac{1}{12} u^{(4)}(\tau_{i}) + \frac{1}{6} a_{i}u^{(3)}(\xi_{i})$. Equation (9) has the same coefficient matrix as Equation (8). If we denote that matrix by $A_{h}$, Equation (9) has the form
+
+\[
+\fitformula{A _ {h} e = h ^ {2} d}
+\]
+
+Now by the lemma that follows, and by Equation (6),
+
+\[
+\fitformula{\left\| A _ {h} ^ {- 1} \right\| _ {\infty} \leqslant \max_ {i} \left\{| a _ {i i} | - \sum_ {\substack {j = 1 \\ j \neq i}} ^ {n} | a _ {i j} |\right) ^ {- 1} = \max_ {i} (- b _ {i}) ^ {- 1}}
+\]
+
+Since $b$ is continuous and negative on $[0,1]$, there is a positive $\delta$, independent of $i$ and $h$, such that $-b_i \geqslant \delta$. Thus $\| A_h^{-1} \|_{\infty} \leqslant 1 / \delta$, and we have
+
+\[
+\fitformula{\left\| e \right\| _ {\infty} \leqslant h ^ {2} \left\| A _ {h} ^ {- 1} \right\| _ {\infty} \left\| d \right\| _ {\infty} \leqslant h ^ {2} \delta^ {- 1} \left(\frac {1}{1 2} \left\| u ^ {(4)} \right\| _ {\infty} + \frac {1}{6} \left\| u ^ {(3)} \right\| _ {\infty}\right)}
+\]
+
+Thus as $h \to \infty$, the discrete solution converges to the true solution at the speed $\mathcal{O}(h^{2})$. $(\mathcal{O}(h)$ is a generic function such that $|\mathcal{O}(h)| \leqslant ch.$
+\par
+% Source PDF p. 182
+
+\noindent\textbf{Lemma 1.} If an $n \times n$ matrix $A$ is diagonally dominant, then it is nonsingular, and
+
+\[
+\fitformula{\left\| A ^ {- 1} \right\| _ {\infty} \leqslant \max_ {i} \left\{| a _ {i i} | - \sum_ {\substack {j = 1 \\ j \neq i}} ^ {n} | a _ {i j} |\right) ^ {- 1}}
+\]
+
+% Source PDF p. 183
+
+\noindent\textbf{Proof.} Let $x$ be any nonzero vector, and let $y = Ax$. Select $i$ so that $|x_i| = \| x\|_{\infty}$. Then
+
+\[
+\fitformula{a_{ii}x_{i} + \sum_{\substack{j = 1\\ j\neq i}}^{n}a_{ij}x_{j} = y_{i}}
+\]
+
+\[
+\fitformula{\left|a_{ii}x_{i}\right|\leqslant \left|y_{i}\right| + \sum_{\substack{j = 1\\ j\neq i}}^{n}\left|a_{ij}\right|\left|x_{j}\right|}
+\]
+
+\[
+\fitformula{\left|a_{ii}\right|\left\| x\right\|_{\infty}\leqslant \left|y_{i}\right| + \left|x_{i}\right|\sum_{\substack{j = 1\\ j\neq i}}^{n}\left|a_{ij}\right|\leqslant \left\| y\right\|_{\infty} + \left\| x\right\|_{\infty}\sum_{\substack{j = 1\\ j\neq i}}^{n}\left|a_{ij}\right|}
+\]
+
+Hence
+
+\[
+\fitformula{\left\| x\right\|_{\infty}\Bigg(|a_{ii} | - \sum_{\substack{j = 1\\ j\neq i}}^{n}|a_{ij}|\Bigg)\leqslant \left\| y\right\|_{\infty}}
+\]
+
+This shows that $y \neq 0$. Thus $A$ maps no nonzero vector into 0, and $A$ is nonsingular. If we write $x = A^{-1}y$ in the above inequality, we obtain
+
+\[
+\fitformula{\left\| A ^ {- 1} y \right\| _ {\infty} \leqslant \left\| y \right\| _ {\infty} \Bigg (| a _ {i i} | - \sum_ {\substack{j = 1 \\ j \neq i}} ^ {n} | a _ {i j} | \Bigg) ^ {- 1}}
+\]
+
+and this implies the upper bound in the lemma.
+\par
+% Source PDF p. 183
+
+\noindent\textbf{Lemma 2.} If $f^{(4)}$ is continuous on $(t - h, t + h)$, then
+
+\[
+\fitformula{f ^ {\prime \prime} (t) = h ^ {- 2} \big [ f (t + h) - 2 f (t) + f (t - h) \big ] - \frac {1}{1 2} h ^ {2} f ^ {(4)} (\xi)}
+\]
+
+\[
+\fitformula{f ^ {\prime} (t) = (2 h) ^ {- 1} \left[ f (t + h) - f (t - h) \right] - \frac {1}{6} h ^ {2} f ^ {\prime \prime \prime} (\eta)}
+\]
+
+\noindent\textbf{Proof.} We derive the first formula and leave the second as a problem. By Taylor's Theorem we have
+
+\[
+\fitformula{f (t + h) = f (t) + h f ^ {\prime} (t) + \frac {1}{2} h ^ {2} f ^ {\prime \prime} (t) + \frac {1}{6} h ^ {3} f ^ {\prime \prime \prime} (t) + \frac {1}{2 4} h ^ {4} f ^ {(4)} (\xi_ {1})}
+\]
+
+\[
+\fitformula{f (t - h) = f (t) - h f ^ {\prime} (t) + \frac {1}{2} h ^ {2} f ^ {\prime \prime} (t) - \frac {1}{6} h ^ {3} f ^ {\prime \prime \prime} (t) + \frac {1}{2 4} h ^ {4} f ^ {(4)} (\xi_ {2})}
+\]
+
+Upon adding these two equations, we get
+
+\[
+\fitformula{f (t + h) + f (t - h) = 2 f (t) + h ^ {2} f ^ {\prime \prime} (t) + \frac {1}{2 4} h ^ {4} \left[ f ^ {(4)} (\xi_ {1}) + f ^ {(4)} (\xi_ {2}) \right]}
+\]
+
+% Source PDF p. 184
+
+Upon rearranging this, we obtain
+
+\[
+\fitformula{f ^ {\prime \prime} (t) = h ^ {- 2} \big [ f (t + h) - 2 f (t) + f (t - h) \big ] - \frac {1}{2 4} h ^ {2} \big [ f ^ {(4)} (\xi_ {1}) + f ^ {(4)} (\xi_ {2}) \big ]}
+\]
+
+Observe that the expression $\frac{1}{2}[f^{(4)}(\xi_{1})+f^{(4)}(\xi_{2})]$ is the average of two values of $f^{(4)}$ on the interval $[t-h,t+h]$. Its value therefore lies between the maximum and minimum of $f^{(4)}$ on this interval. If $f^{(4)}$ is continuous, this value is assumed at some point $\xi$ in the same interval. Hence the error term can be written as $-h^{2}f^{(4)}(\xi)/12$.
+\par
+% Source PDF p. 184
+
+\noindent\textbf{Example 2.} We give another illustration of the discretization strategy. Consider a linear integral equation, such as
+
+\[
+\fitformula{\int_ {a} ^ {b} k (s, t) x (s) d s = v (t) \quad (a \leqslant t \leqslant b)}
+\]
+
+In this equation, the kernel k and the function v are prescribed. We seek the unknown function x.
+
+Suppose that a quadrature formula of the type
+
+\[
+\fitformula{\int_ {a} ^ {b} f (s) d s \approx \sum_ {j = 1} ^ {n} c _ {j} f (s _ {j})}
+\]
+
+is available. (The points $s_j$ need not be equally spaced.) Taking $t = s_i$ in the integral equation, we have
+
+\[
+\fitformula{\int_ {a} ^ {b} k (s, s _ {i}) x (s) d s = v (s _ {i}) \quad (1 \leqslant i \leqslant n)}
+\]
+
+Applying the quadrature formula leads to a discrete version of the integral equation:
+
+\[
+\fitformula{\sum_ {j = 1} ^ {n} c _ {j} k (s _ {j}, s _ {i}) x (s _ {j}) = v (s _ {i}) \quad (1 \leqslant i \leqslant n)}
+\]
+
+This is a system of n linear equations in the unknowns $x(s_{j})$; it can be solved by standard methods. Then an interpolation method can be used to reconstruct $x(t)$ on the interval $a \leqslant t \leqslant b$. Approximations have been made at two stages, and the resulting function x is not the solution of the original problem. This strategy is considered later in more detail (Section 4.7).
+
+References for this chapter are [AR], [AY], [AlG], [At], [Au], [Bak], [Bar], [Brez], [BrS], [CCC], [CMY], [Cia], [CH], [Dav], [DMo], [Det], [Dzy], [Eav], [Fic], [GG], [GZ1], [GZ2], [GZ3], [Gold], [Gre], [Gri], [Hen], [HS], [IK], [KA], [KK], [Kee], [KC], [Kras], [Kr], [LSU], [Leis], [Li], [LM], [Lo], [Lue1], [Lue2], [Mey], [Mil], [Moo], [Mor1], [Mor2], [Naz1], [Naz2], [OD], [OR], [Ped], [Pry], [Red], [Rh1], [Rh2], [Ros], [Sa], [Sm], [Tod], [Wac], [Was], [Wat], [Wilf], and [Zien].
+\par
+

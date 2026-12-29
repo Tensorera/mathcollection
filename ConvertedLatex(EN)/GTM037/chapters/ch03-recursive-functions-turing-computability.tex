@@ -1,0 +1,953 @@
+\chapter*{Chapter 3: Recursive Functions; Turing Computability}\addcontentsline{toc}{chapter}{Chapter 3: Recursive Functions; Turing Computability}\markboth{Chapter 3: Recursive Functions; Turing Computability}{Chapter 3: Recursive Functions; Turing Computability}
+% Source PDF p. 54
+
+\noindent\textbf{Theorem 3.2.}\enspace{}If A is closed under recursive operations, then A is closed under primitive recursive operations. In particular, every primitive recursive function is recursive.
+
+Now we want to see that there is a recursive function which is not primitive recursive. The argument which we shall use for this purpose is of some independent interest, so we shall first formulate it somewhat abstractly.
+\par
+% Source PDF p. 54
+
+\noindent\textbf{Definition 3.3.}\enspace{}Let A be a collection of number-theoretic functions. A binary number-theoretic function f is said to be universal for unary members of A provided that for every unary $g \in A$ there is an $m \in \omega$ such that for every $n \in \omega$, $f(m, n) = gn$.
+\par
+% Source PDF p. 54
+
+\noindent\textbf{Theorem 3.4.}\enspace{}Let A be a set of number-theoretic functions closed under elementary recursive operations. If f is universal for unary members of A, then $f \notin A$.
+
+\noindent\textsc{Proof}.\enspace{}Assume that $f \in A$. Let $gm = f(m, m) + 1$ for all $m \in \omega$. Thus $g \in A$. Since $f$ is universal for unary members of $A$, choose $m \in \omega$ such that $f(m, n) = gn$ for all $n \in \omega$. Then $gm = f(m, m) = f(m, m) + 1$, contradiction.
+
+The proof just given is an instance of the Cantor diagonal argument. Other instances will play an important role in this part as well as in Part III; see, e.g., 15.18 and 15.20.
+\par
+% Source PDF p. 54
+
+\noindent\textbf{Lemma 3.5.}\enspace{}There is a general recursive function which is universal for unary primitive recursive functions.
+
+\noindent\textsc{Proof}.\enspace{}We first define an auxiliary binary function h by a kind of recursion which is not primitive recursion, and afterwards we will show that h is actually general recursive. We accompany the recursive definition with informal comments. We think of a number x as coding information about an associated primitive recursive function $f: (x)_{0}$ is the number of arguments of f, and the next prime factor of x indicates in which case of the construction of 2.29 we are in. The definition of $h(x, y)$ for arbitrary $x, y \in \omega$ breaks into the following cases depending upon x:
+
+Case 1 (Successor). $x = 2$. Let $h(x, y) = (y)_0 + 1$ for all $y$.
+
+Case 2 (Identity functions). $x = 2^n \cdot 3^{i+1}$, where $i < n$. Let $h(x, y) = (y)_i$ for all $y$.
+
+Case 3 (Composition). $x = 2^n \cdot 5^m \cdot p_3^q \cdot p_4^{r0} \cdot \ldots \cdot p_{m+3}^{r(m-1)}$, with $n, m > 0$. For any $y$, let
+
+\[
+\BookDisplay{\linewidth}{h (x, y) = h \left(q, p_{0}^{h (r 0, y)} \cdot \dots \cdot p_{m - 1}^{h (r (m - 1), y)}\right).}
+\]
+
+Note here that $q < x$ and $r0, \ldots, r(m - 1) < x$, so the recursion is legal.
+
+% Source PDF p. 55
+
+Case 4 (Primitive recursion without parameters). $x = 2 \cdot 7^{q} \cdot 11^{a}$ with $q > 0$. We define $h(x, y)$ by recursion on $y$:
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{c} h (x, 1) = a, \\
+  h (x, 2^{y + 1}) = h (q, 2^{y} \cdot 3^{h (x, \exp {(2, y)})}), \\
+  h (x, z) = 0 \quad \text{ for } z \text{ not of the form } 2^{u}. \end{array}}
+\]
+
+Case 5 (Primitive recursion with parameters). $x = 2^{m + 1} \cdot 11^q \cdot 13^r$ with $m > 0$ and $q > 0$. We define $h(x, y)$ by recursion on $y$. First let $y$ be given with $(y)_m = 0$. We set
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{c} h (x, y) = h (q, y) \\
+  h (x, y \cdot \mathrm{p}_{m}^{z + 1}) = h (r, y \cdot \mathrm{p}_{m}^{z} \cdot \mathrm{p}_{m + 1}^{h (x, y \cdot \exp {(p m, z)})}). \end{array}}
+\]
+
+Case 6. For $x$ not of one of the above forms, let $h(x, y) = 0$ for all $y$.
+
+This completes the recursive definition of h. We first claim:
+
+(1) for every $m \in \omega \sim 1$ and for every $m$-ary primitive recursive function $f$ there is an $x \in \omega \sim 1$ such that, for all $y_0, \ldots, y_{m-1} \in \omega$,
+
+\[
+\BookDisplay{\linewidth}{f \left(y_{0}, \dots , y_{m - 1}\right) = h \left(x, p_{0}^{y 0} \cdot \dots \cdot p_{m - 1}^{y (m - 1)}\right).}
+\]
+
+Indeed, let $\Gamma$ be the set of all $f$ such that an $x$ exists. Then, for all $y$,
+
+\[
+\BookDisplay{\linewidth}{h (2, 2^{y}) = y + 1,}
+\]
+
+so $\mathscr{J} \in \Gamma$. Next, suppose $i < n$. Then for any $y_0, \ldots, y_{n-1} \in \omega$,
+
+\[
+\BookDisplay{\linewidth}{h (2^{n} \cdot 3^{i + 1}, p_{0}^{y 0} \cdot \dots \cdot p_{n - 1}^{y (n - 1)}) = y_{i},}
+\]
+
+so $U_{i}^{n} \in \Gamma$. To show that $\Gamma$ is closed under composition, suppose that $f \in \Gamma$, $g_{0}, \ldots, g_{m-1} \in \Gamma$, f m-ary, and $g_{0}, \ldots, g_{m-1}$ each n-ary. Choose $u \in \omega$ for f and $v_{0}, \ldots, v_{m-1} \in \omega$ for $g_{0}, \ldots, g_{m-1}$ respectively so that (1) holds for f, $u; g_{0}, v_{0}; \ldots; g_{m-1}, v_{m-1}$. Let $x = 2^{n} \cdot 5^{m} \cdot p_{3}^{u} \cdot p_{4}^{v_{0}} \cdot \ldots \cdot p_{m+3}^{v(m-1)}$. Then for any $y_{0}, \ldots, y_{n-1} \in \omega$ we have, with $z = p_{0}^{y_{0}} \cdot \ldots \cdot p_{n-1}^{y(n-1)}$, $g_{i}(y_{0}, \ldots, y_{n-1}) = t_{i}$ for each i < m,
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{l} h (x, z) = h (u, \mathsf {p}_{0}^{h (v 0, z)} \cdot \ldots \cdot \mathsf {p}_{m - 1}^{h (v (m - 1), z)}) \\
+  = h (u, \mathsf {p}_{0}^{t 0} \cdot \ldots \cdot \mathsf {p}_{m - 1}^{t (m - 1)}) \\
+  = f (g_{0} (y_{0}, \ldots , y_{n - 1}), \ldots , g_{m - 1} (y_{0}, \ldots , y_{n - 1})). \end{array}}
+\]
+
+Thus $\Gamma$ is closed under composition. To show that $\Gamma$ is closed under primitive recursion without parameters, suppose $f \in \Gamma, f$ binary, with associated number $q$ so that (1) works, and suppose that $x = 2^{1} \cdot 7^{q} \cdot 11^{a}$. Let $k0 = a$, $k(n + 1) = f(n, kn)$ for all $n \in \omega$. Then we show that $ky = h(x, 2^{y})$ for all $y \in \omega$ by induction on $y$:
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{c} h (x, 2^{0}) = a = k 0, \\
+  h (x, 2^{y + 1}) = h (q, 2^{y} \cdot 3^{h (x, \exp {(2, y)})}) \\
+  = h (q, 2^{y} \cdot 3^{k y}) \\
+  = f (y, k y) = k (y + 1). \end{array}}
+\]
+
+% Source PDF p. 56
+
+It is similarly show that $\Gamma$ is closed under primitive recursion with parameters. Thus (1) holds.
+
+Now let $f(x, y) = h(x, 2^{y})$ for all $x, y \in \omega$. Then by (1), f is universal for unary primitive recursive functions. Hence it only remains to show that h (and hence f) is general recursive. This proof can easily be modified to show that almost any legal kind of recursion leads to a general recursive function. This kind of proof is, however, very laborious. There is a much easier way of proving this kind of thing; see the comments following the recursion theorem in Chapter 5.
+
+The computation of $h(x, y)$ can be done in finitely many steps, in which we compute successively certain other values of $h: h(a_0, b_0), \ldots, h(a_{m-1}, b_{m-1})$. We identify this sequence of computations with the number $p_0^{c0} \cdot \ldots \cdot p_{m-1}^{c(m-1)}$, where, for each $i < m$, $ci = 2^{ai} \cdot 3^{bi} \cdot 5^{h(ai, bi)}$. This intuitive idea should be kept in mind in checking the following statement, which clearly shows that $h$ is general recursive. For brevity, we write $(a)_{ij}$ (or $(a)_{i,j}$ or $(a)(i,j)$) in place of $((a)_i)_j$; similar abbreviations hold for $(((a)_i)_j)_k$, etc.
+
+Statement. For any $x, y \in \omega$, $h(x, y) = (z)_{1z,2}$, where $z$ is the least $u$ such that $u \geq 2$, $(u)_{1u,0} = x$, $(u)_{1u,1} = y$, and for each $i \leq 1u$ one of the following holds:
+
+(2) $(u)_{i0} = 2$ and $(u)_{i2} = (u)_{i10} + 1$;
+
+(3) $\mathrm{l}(u)_{i0} = 1$ and $(u)_{i01} - 1 < (u)_{i00}$ and $(u)_{i2} = (u)(i, 1, (u)_{i01} - 1)$;
+
+(4) $(u)_{i00} \neq 0$, $(u)_{i01} = 0$, $(u)_{i02} \neq 0$, $l(u)_{i0} \leq (u)_{i02} + 3$, and there is a $j < i$ such that $(u)_{j0} = (u)_{i03}$, $l(u)_{j1} \leq (u)_{i02} - 1$, for all $k < (u)_{i02}$ there is a $q < i$ such that $(u)_{q0} = (u)_{i,0,k+4}$, $(u)_{q1} = (u)_{i1}$, and $(u)_{q2} = (u)_{j1k}$, and, finally, $(u)_{j2} = (u)_{i2}$;
+
+(5) $(u)_{i00} = 1$, $(u)_{i01} = (u)_{i02} = 0$, $(u)_{i03} \neq 0$, $l(u)_{i0} \leq 4$, and one of the following three cases holds:
+
+$(5^{\prime}) (u)_{i1} = 1$ and $(u)_{i2} = (u)_{i04}$;
+
+(5") there is a $w < (u)_i$ such that $(u)_{i1} = 2^{w + 1}$, and there is a $j < i$ such that $(u)_{j0} = (u)_{i03}$ and for some $k < i$, $(u)_{k0} = (u)_{i0}$, $(u)_{k1} = 2^w$, $(u)_{j1} = 2^w \cdot 3^{(u)k2}$, and $(u)_{j2} = (u)_{i2}$;
+
+(5") there is no $w < (u)_i$ such that $(u)_{i1} = 2^w$, and $(u)_{i2} = 0$;
+
+(6) $(u)_{i00} > 1$, $(u)_{i01} = (u)_{i02} = (u)_{i03} = 0$, $(u)_{i04} \neq 0$, $l(u)_{i0} \leq 5$, and one of the following conditions holds (with $(u)_{i00} - 1 = m$ for brevity):
+
+(6') $(u)_{i1m} = 0$ and there is a $j < i$ such that $(u)_{j0} = (u)_{i04}, (u)_{j1} = (u)_{i1}$, and $(u)_{j2} = (u)_{i2}$;
+
+(6") $(u)_{i1m} \neq 0$, say $(u)_{i1} = t \cdot p_m$, and there exist $j, k < i$ such that $(u)_{j0} =$
+
+$(u)_{i05}, (u)_{j1} = t \cdot \exp(p_{m+1}, (u)_{k2}), (u)_{k0} = (u)_{i0}, (u)_{k1} = t, \text{and } (u)_{j2} = (u)_{i2};$
+
+(7) none of the above, and $(u)_{i2} = 0$.
+
+To check this statement carefully, let A be the set of all $u \geq 2$ satisfying the condition above beginning “for each $i \leq lu$”. Then the following condition is clear:
+
+% Source PDF p. 57
+
+(8) if $u, v \in A$, then $u \cdot \prod_{i \leqslant 1v} p_{1u + i + 1}^{(v)i} \in A$.
+
+(9) for all $x, y \in \omega$, there is a $u \in A$ with $(u)_{1u,0} = x$ and $(u)_{1u,1} = y$; for any such $u, (u)_{1u,2} = h(x, y)$.
+
+Condition (9) is established by induction on $x$.
+
+This completes the proof of 3.5.
+\par
+% Source PDF p. 57
+
+\noindent\textbf{Theorem 3.6.}\enspace{}There is a recursive function which is not primitive recursive.
+\par
+% Source PDF p. 57
+
+\noindent\textbf{Theorem 3.7.}\enspace{}There are exactly $\aleph_0$ recursive functions.
+
+\noindent\textsc{Proof}.\enspace{}Let $A_0$ consist of all of the functions $s, \mathbf{U}_i^n$ with $i < n$. Thus $|A_0| = \aleph_0$. Having defined $A_n$, let $A_{n+1}$ consist of all members of $A_n$ together with all functions obtainable from members of $A_n$ by one application of composition, primitive recursion, or minimalization (applied to special functions). Thus if $|A_n| = \aleph_0$, then $|A_{n+1}| = \aleph_0$. Clearly, then, $|\bigcup_{n\in\omega} A_n| = \aleph_0$. Obviously $\bigcup_{n\in\omega} A_n$ is exactly the set of all recursive functions.
+\par
+% Source PDF p. 57
+
+\noindent\textbf{Theorem 3.8.}\enspace{}There is a number-theoretic function which is not recursive.
+
+Although Theorem 3.8 follows from 3.7 purely on grounds of cardinality, we can also explicitly exhibit a nonrecursive function. Let $f_0, f_1, \ldots$ be an enumeration of all unary recursive functions (by 3.7). Define $gm = f_m m + 1$ for all $m \in \omega$. Then $g$ is obviously not in our enumeration, so $g$ is not recursive. We are really just repeating the proof of Theorem 3.4 here in a special case.
+
+We now turn to the notion of a Turing computable function.
+\par
+% Source PDF p. 57
+
+\noindent\textbf{Definition 3.9}
+
+(i) If $g = \langle g_0, \ldots, g_{m-1} \rangle$ is a finite sequence of 0's and 1's and $F$ is a tape description (recall Definition 1.2), then we say that $g$ lies on $F$ beginning at $q$ and ending at $n$ (where $q, n \in \mathbb{Z}$), provided that $Fq = g0, F(q + 1) = g_1, \ldots, F_n = g_{m-1}$ (thus $n = q + m - 1$).
+
+(ii) An $m$-ary number-theoretic function $f$ is Turing computable iff there is a Turing machine $M$, with notation as in Definition 1.1, such that for every tape description $F$, all $q, n \in \mathbb{Z}$, and all $x_0, \ldots, x_{m-1} \in \omega$, if $01^{(x_0 + 1)} 0 \cdots 01^{(x(m-1) + 1)}$ lies on $F$ beginning at $q$ and ending at $n$, and if $Fi = 0$ for all $i > n$, then there is a computation $\langle (F, c_1, n + 1), (G_1, a_1, b_1), \ldots, (G_{p-1}, a_{p-1}, b_{p-1}) \rangle$ of $M$ having the following properties:
+
+(1) $G_{p - 1}i = Fi$ for all $i\leq n + 1$
+
+(2) $1^{(f(x0,\dots ,x(m - 1)) + 1)}$ lies on $G_{p - 1}$ beginning at $n + 2$ and ending at $b_{p - 1} - 1$;
+
+(3) $G_{p - 1}i = 0$ for all $i\geq b_{p - 1}$
+
+We then say that $f$ is computed by $M$.
+
+There are, of course, several arbitrary aspects in this definition of computable function. Many details could be changed without modifying in an essential way the power of the notion. We have simply specified in a detailed way how an input for the machine is to be presented and how the output is to be located. The condition (1) is particularly useful in combining several computations. Now we show that every recursive function is Turing computable.
+\par
+% Source PDF p. 58
+
+\noindent\textbf{Lemma 3.10.}\enspace$\mathfrak{s}$ is Turing computable.
+
+\noindent\textsc{Proof}.\enspace{}A machine for $\mathfrak{z}$ is:
+
+\[
+\BookDisplay{\linewidth}{T_{\text{ copy }} \rightarrow T_{1} \rightarrow T_{\text{ left }}.}
+\]
+\par
+% Source PDF p. 58
+
+\noindent\textbf{Lemma 3.11.}\enspace$\mathbf{U}_i^n$ is Turing computable.
+
+\noindent\textsc{Proof}.\enspace{}The machine is $T_{(n-i)\text{copy}}$.
+\par
+% Source PDF p. 58
+
+\noindent\textbf{Lemma 3.12.}\enspace{}The class of Turing computable functions is closed under composition.
+
+\noindent\textsc{Proof}.\enspace{}Suppose $f$ m-ary, $g_0, \ldots, g_{m-1}$ n-ary. Suppose $f, g_0, \ldots, g_{m-1}$ are computed by $M, N_0, \ldots, N_{m-1}$ respectively. Then the following machine computes $K_n^m(f; g_0, \ldots, g_{m-1})$:
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{l}T_{\text{left}} \rightarrow T_{1} \rightarrow T_{\text{left}} \rightarrow T_{(n + 1) \text{copy}}^{n} \rightarrow T_{l \text{seek} 0}^{n} \rightarrow T_{\text{right}} \rightarrow T_{0} \rightarrow T_{\text{rend}} \rightarrow\\
+  N_{0} \rightarrow T_{(n + 1) \text{copy}}^{n} \rightarrow N_{1} \rightarrow \dots \rightarrow T_{(n + 1) \text{copy}}^{n} \rightarrow N_{m - 1} \rightarrow T_{(m + (m - 1) n) \text{copy}} \rightarrow\\
+  T_{(m + (m - 2) n) \text{copy}} \rightarrow \dots \rightarrow T_{m \text{copy}} \rightarrow M \rightarrow T_{\text{fin}}.\end{array}}
+\]
+\par
+% Source PDF p. 58
+
+\noindent\textbf{Lemma 3.13.}\enspace{}The class of Turing computable functions is closed under primitive recursion without a parameter.
+
+\noindent\textsc{Proof}.\enspace{}Suppose that f is a binary operation on $\omega$, computed by a machine M, and $a \in \omega$. Let $g0 = a$, $g(n + 1) = f(n, gn)$ for all $n \in \omega$. Then the following machine computes g:
+
+\begin{center}
+\includegraphics[width=1.000\linewidth,height=.45\textheight,keepaspectratio]{images/a2a009aebe91014234585bf87324e1b1fde0afb28a8ae6583592bb3fd2836e79.jpg}
+\end{center}
+\par
+% Source PDF p. 58
+
+\noindent\textbf{Lemma 3.14.}\enspace{}The class of Turing computable functions is closed under primitive recursion with parameters.
+
+\noindent\textsc{Proof}.\enspace{}Suppose that $f$ is $m$-ary, $m > 0$, $g$ is $(m + 2)$-ary and that they are computed by $M$ and $N$ respectively. Let $h(x_0, \ldots, x_{m-1}, 0) = f(x_0, \ldots, x_{m-1})$, $h(x_{0},\ldots,x_{m-1},y+1)=g(x_{0},\ldots,x_{m-1},y,g(x_{0},\ldots,x_{m-1},y))$. Then the following machine computes h:
+
+% Source PDF p. 59
+
+\begin{center}
+\includegraphics[width=0.989\linewidth,height=.45\textheight,keepaspectratio]{images/d0daef42f2cbc0a3dd5cf1946a33f2fce1070b958fe971a21a9d367d3b2952d8.jpg}
+\end{center}
+\par
+% Source PDF p. 59
+
+\noindent\textbf{Lemma 3.15.}\enspace{}The class of Turing computable functions is closed under minimalization (applied to special functions).
+
+\noindent\textsc{Proof}.\enspace{}Let f be an m-ary special function, m > 1, and suppose that f is computed by a machine M. Let $g(x_{0}, \ldots, x_{m-2}) = \mu y[f(x_{0}, \ldots, x_{m-2}, y) = 0]$ for all $x_{0}, \ldots, x_{m-2} \in \omega$. Then the following machine computes g:
+
+\begin{center}
+\includegraphics[width=0.863\linewidth,height=.45\textheight,keepaspectratio]{images/90f913cf1afb0feb785e2327a1f66d94183a104b4ab958eb12d8e8c686d24f7f.jpg}
+\end{center}
+
+Summarizing Lemmas 3.10–3.15, we have:
+\par
+% Source PDF p. 59
+
+\noindent\textbf{Lemma 3.16.}\enspace{}Every general recursive function is Turing computable.
+
+We now want to get the converse of 3.16. This requires Gödel numbering. This process, whose name is just a catch-word for the process of number-theoretically effectivizing nonnumber-theoretic concepts (already hinted at in the introduction to this part), has already been used twice in less crucial contexts. In discussing course-of-values recursion, we numbered finite sequences of numbers; see 2.31. And in constructing a function universal for unary primitive recursive functions essentially we numbered construction sequences for primitive recursive functions; see 3.5. Now we want to effectively number various of the concepts surrounding the notion of Turing machine. Besides our immediate purpose of proving the equivalence of Turing computability and recursiveness, this effectivization will be important for our later discussion of general recursion theory.
+
+The script letter $\gamma$ will be used for Gödel numbering functions throughout this book; we will usually just depend on the context to distinguish the various particular uses of “$\gamma$.”
+\par
+% Source PDF p. 60
+
+\noindent\textbf{Definition 3.17.}\enspace{}Let E be the set of even numbers. Let T be the class of all Turing machines. If M is a Turing machine, with notation as in 1.1, we let the Gödel number of M, gM, be the number
+
+\[
+\BookDisplay{\linewidth}{\prod_{i <   2 m} \mathrm{p}_{i}^{t i},}
+\]
+
+where, for each $i < 2m$, $ti = 2^{c[i + 2/2]} \cdot 3^{(\chi E)(i + 1)} \cdot 5^{v(i + 1)} \cdot 7^{d(i + 1)}$.
+\par
+% Source PDF p. 60
+
+\noindent\textbf{Lemma 3.18.}\enspace$g^{*}T$ is elementary.
+
+\noindent\textsc{Proof}.\enspace{}For any $x \in \omega$, $x \in \mathcal{G}^*T$ if $lx$ is odd, $x > 1$, for every $i \leq lx$ we have $((x)_i)_2 < 5$, for every $i \leq lx$ there is a $j \leq lx$ such that $((x)_i)_3 = ((x)_j)_0$, for every $i \leq lx$, if $i$ is even then $((x)_i)_0 = ((x)_{i+1})_0$, and for all $i, j \leq lx$, if $i + 2 \leq j$, then $((x)_i)_0 \neq ((x)_j)_0$, and if $i$ is even then $((x)_i)_1 = 0$, while if $i$ is odd, $((x)_i)_1 = 1$.
+\par
+% Source PDF p. 60
+
+\noindent\textbf{Definition 3.19.}\enspace{}If $F$ is a tape description, then the Gödel number of $F$, $gF$, is the number
+
+\[
+\BookDisplay{\linewidth}{\prod_{i = 0}^{\infty} \mathbf{p}_{i}^{k i},}
+\]
+
+where
+
+\[
+\BookDisplay{\linewidth}{k_{i} = \left\{ \begin{array}{l l} F (i / 2) & \text{ if } i \text{ is even }, \\
+  F (- (i + 1) / 2) & \text{ if } i \text{ is odd }. \end{array} \right.}
+\]
+
+Note that a natural number m is the Gödel number of some tape description iff $\forall x < \operatorname{Im}((m)_{x} < 2)$ and $m \neq 0$.
+\par
+% Source PDF p. 60
+
+\noindent\textbf{Definition 3.20.}\enspace{}A complete configuration is a quadruple $(M, F, d, e)$ such that $(F, d, e)$ is a configuration in the Turing machine M. C is the set of all complete configurations. The Gödel number $g(M, F, d, e)$ of such a complete configuration is the number
+
+\[
+\BookDisplay{\linewidth}{2 g^{M} \cdot 3 g^{F} \cdot 5^{d} \cdot 7^{n},}
+\]
+
+where
+
+\[
+\BookDisplay{\linewidth}{n = \left\{ \begin{array}{l l} 2 e & \text{ if } e \geq 0, \\
+  - 2 e - 1 & \text{ if } e <   0. \end{array} \right.}
+\]
+\par
+% Source PDF p. 60
+
+\noindent\textbf{Lemma 3.21.}\enspace$g^{*}\mathbb{C}$ is elementary.
+
+\noindent\textsc{Proof}.\enspace{}For any $x \in \omega$, $x \in g^* \mathbb{C}$ iff $\forall i \leq l(x)_1(((x)_1)_i < 2)$, $(x)_1 \neq 0$, $(x)_0 \in g^* T$, and there is an $i \leq l(x)_0$ such that $(x)_2 = (((x)_0)_i)_0$, and $lx \leq 3$.
+\par
+% Source PDF p. 60
+
+\noindent\textbf{Definition 3.22.}\enspace(i) For any $e \in \mathbb{Z}$, let
+
+\[
+\BookDisplay{\linewidth}{g e = \left\{ \begin{array}{l l} 2 e & \text{ if } e \geq 0, \\
+  - 2 e - 1 & \text{ if } e <   0. \end{array} \right.}
+\]
+
+% Source PDF p. 61
+
+For any $x \in \omega$, let
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{l} f_{0} x = \left\{ \begin{array}{l l} x + 2 & \text{ if } x \text{ is even }, \\
+  0 & \text{ if } x = 1, \\
+  x - 2 & \text{ if } x \text{ is odd and } x > 1, \end{array} \right. \\
+  f_{1} x = \left\{ \begin{array}{l l} x - 2 & \text{ if } x \text{ is even and } x > 0, \\
+  1 & \text{ if } x = 0, \\
+  x + 2 & \text{ if } x \text{ is odd }. \end{array} \right. \end{array}}
+\]
+\par
+% Source PDF p. 61
+
+\noindent\textbf{Lemma 3.23.}\enspace$f_0$ and $f_1$ are elementary. For any $e \in \mathbb{Z}$ we have $f_0ge = g(e + 1)$ and $f_1ge = g(e - 1)$.
+
+\noindent\textsc{Proof}\enspace{}\[
+\BookDisplay{\linewidth}{f_{0} g e = \left\{ \begin{array}{c c} f_{0} 2 e & e \geq 0 \\
+  f_{0} (- 2 e - 1) & e <   0 \end{array} \right\} = \left\{ \begin{array}{c c} 2 (e + 1) & e \geq 0 \\
+  0 & e = - 1 \\
+  - 2 e - 3 & e <   - 1 \end{array} \right\} = g (e + 1);}
+\]
+
+\[
+\BookDisplay{\linewidth}{f_{1} g e = \left\{ \begin{array}{c c} f_{1} 2 e & e \geq 0 \\
+  f_{1} (- 2 e - 1) & e <   0 \end{array} \right\} = \left\{ \begin{array}{c c} 2 (e - 1) & e > 0 \\
+  1 & e = 0 \\
+  - 2 e + 1 & e <   0 \end{array} \right\} = g (e - 1). \square}
+\]
+\par
+% Source PDF p. 61
+
+\noindent\textbf{Lemma 3.24.}\enspace{}Let $R_0 = \{(x, n, \varepsilon, y) : x = gF \text{ for some tape description } F, n = ge \text{ for some } e \in \mathbb{Z}, \varepsilon = 0 \text{ or } \varepsilon = 1, \text{ and } y = g(F_e^e)\}$. Then $R_0$ is elementary.
+
+\noindent\textsc{Proof}.\enspace$(x, n, \varepsilon, y) \in R_{0}$ iff $\forall i \leq \mathrm{lx}((x)_{i} < 2), x \neq 0, \varepsilon < 2, \text{ and } y = [x / p_{n}^{(x)n}] \cdot p_{n}^{\varepsilon}.$
+\par
+% Source PDF p. 61
+
+\noindent\textbf{Lemma 3.25.}\enspace{}Let $R_1 = \{(x, y) : x$ is the Gödel number of a complete configuration $(M, F, d, e), y$ is the Gödel number of a complete configuration $(M, F', d', e')$ (same $M),$ and $((F, d, e), (F', d', e'))$ is a computation step$\}$. Then $R_1$ is elementary.
+
+\noindent\textsc{Proof}.\enspace{}For any $x, y, (x, y) \in R_1$ iff $x \in g^*\mathbb{C}$, $y \in g^*\mathbb{C}$, $(x)_0 = (y)_0$, and there is an $i \leq l((x)_0)$ such that $(x)_2 = (((x)_0)_i)_0$, $((x)_0)_i)_1 = ((x)_1)_{(x)_3}$, and one of the following conditions holds:
+
+(a) $((x)_0)_2 = 0, ((x)_1, (x)_3, 0, (y)_1) \in R_0, (y)_2 = (((x)_0)_i)_3$, and $(y)_3 = (x)_3$;
+(b) $((x)_0)_i)_2 = 1, ((x)_1, (x)_3, 1, (y)_1) \in R_0, (y)_2 = (((x)_0)_i)_3$, and $(y)_3 = (x)_3$;
+(c) $((x)_0)_i)_2 = 2, (y)_1 = (x)_1, (y)_2 = (((x)_0)_i)_3$, and $(y)_3 = f_1((x)_3)$;
+(d) $((x)_0)_i)_2 = 3, (y)_1 = (x)_1, (y)_2 = (((x)_0)_i)_3$, and $(y)_3 = f_0((x)_3)$.
+\par
+% Source PDF p. 61
+
+\noindent\textbf{Definition 3.26.}\enspace{}A complete computation is a sequence $\mathfrak{M} = \langle (M, F_0, d_0, e_0), \ldots, (M, F_m, d_m, e_m) \rangle$ such that $\langle (F_0, d_0, e_0), \ldots, (F_m, d_m, e_m) \rangle$ is a computation in $M$. The Gödel number of such a complete computation is the number
+
+\[
+\BookDisplay{\linewidth}{\prod_{i <   m} \mathrm{p}_{i}^{\mathcal{g} (M, F_{i}, d_{i} e_{i})}.}
+\]
+
+Let $R_{2}$ be the set of all Gödel numbers of complete computations.
+\par
+% Source PDF p. 62
+
+\noindent\textbf{Lemma 3.27.}\enspace$R_{2}$ is elementary.
+
+\noindent\textsc{Proof}.\enspace{}For any $x, x \in R_2$ iff for every $i \leq \mathrm{lx}$, $(x)_i \in g^*\mathbb{C}$, and $((x)_0)_0)_0 = ((x)_0)_2$, and for every $i < \mathrm{lx}$, $((x)_i, (x)_{i+1}) \in R_1$, and there is an $i \leq \mathrm{l}((x)_0)_0$ such that $((x)_0)_i)_0 = ((x)_{1x})_2$, $((x)_0)_0)_1 = ((x)_{1x})_1)_{(x)_{1x})3}$, and
+
+\[
+\BookDisplay{\linewidth}{(((x)_{0})_{0})_{i})_{2} = 4.}
+\]
+\par
+% Source PDF p. 62
+
+\noindent\textbf{Definition 3.28.}\enspace{}If $h$ is a finite sequence of 0's and 1's, we let
+
+\[
+\BookDisplay{\linewidth}{g h = \prod_{i <   \mathrm{Dmn} h} \mathrm{p}_{i}^{h i + 1}.}
+\]
+
+For any $x \in \omega$, let $f_{2}x = \prod_{i \leq x} p_{i}^{2}$.
+\par
+% Source PDF p. 62
+
+\noindent\textbf{Lemma 3.29.}\enspace$f_{2}$ is elementary, and $f_{2}x = g1^{(x + 1)}$ for any $x$.
+\par
+% Source PDF p. 62
+
+\noindent\textbf{Definition 3.30.}\enspace{}For any $x, y \in \omega$, $\operatorname{Cat}(x, y) = x \cdot \prod_{i \leq 1y} \mathrm{p}_{ix + i + 1}^{(y)i}$.
+\par
+% Source PDF p. 62
+
+\noindent\textbf{Lemma 3.31.}\enspace{}If $h$ and $k$ are finite sequences of 0's and 1's, then $g(hk) = \operatorname{Cat}(gh, gk)$. (Recall the definition of hk from 1.11.)
+\par
+% Source PDF p. 62
+
+\noindent\textbf{Definition 3.32.}\enspace$f_{3}^{1}x = \operatorname{Cat}(2, f_{2}x)$. For $m > 1$,
+
+\[
+\BookDisplay{\linewidth}{f_{3}^{m} (x_{0}, \dots , x_{m - 1}) = \operatorname{Cat} \left(f_{3}^{m - 1} (x_{0}, \dots , x_{m - 2}), \operatorname{Cat} \left(2, f_{2} x_{m - 1}\right)\right).}
+\]
+\par
+% Source PDF p. 62
+
+\noindent\textbf{Lemma 3.33.}\enspace$f_3^m$ is elementary for each $m$, and $f_3^m(x_0, \ldots, x_{m-1}) = g(0 \ 1^{(x_0+1)} \ 0 \ldots 0 \ 1^{(x(m-1)+1)})$.
+\par
+% Source PDF p. 62
+
+\noindent\textbf{Lemma 3.34.}\enspace{}Let $R_3=\{(x,y,m,n):x$ is the Gödel number of a tape description $F$, $y$ is the Gödel number of a finite sequence $h$ of $0$'s and $1$'s, $m=\mathscr g e$ and $n=\mathscr g e'$ for certain $e,e'\in\mathbb Z$, and $h$ lies on $F$ beginning at $e$ and ending at $e'\}$. Then $R_3$ is elementary.
+
+\noindent\textsc{Proof}.\enspace{}For any $x, y, m, n$ ($x, y, m, n$) $\in R_3$ iff $y \neq 0$, $\forall i \leq \mathrm{l}x((x)_i < 2)$, $x \neq 0$, either $y = 1$ and $m = n$, or else $y > 1$, for every $i \leq \mathrm{l}y[(y)_i = 1$ or $(y)_i = 2]$, and there is a $z \leq (m + 2y)^y$ such that $(z)_0 = m$, $f_0((z)_i) = (z)_{i+1}$ for each $i < \mathrm{l}z$, $\mathrm{l}z = \mathrm{l}y$, $(z)_{\mathrm{l}z} = n$, and for each $i \leq \mathrm{l}z$, $(x)_{(z)_i} = (y)_i \dotminus 1$.\hfill$\square$
+
+The notations $f_{0}, f_{1}, f_{2}, f_{3}^{m}, R_{0}, R_{1}, R_{2}, R_{3}$ will not be used beyond the present section. The relations $T_{m}$ introduced next, however, are fundamental for the aspects of recursion theory dealt with in Chapters 5 and 6.
+\par
+% Source PDF p. 62
+
+\noindent\textbf{Definition 3.35.}\enspace{}For m > 0 let $T_{m} = \{(e, x_{0}, \ldots, x_{m-1}, u): e$ is the Gödel number of a Turing machine M, and $u$ is the Gödel number of a complete computation $\langle (M, F_{0}, d_{0}, v_{0}), \ldots, (M, F_{n}, d_{n}, v_{n}) \rangle$ such that $01^{(x_{0}+1)} 0 \cdots 01^{(x(m-1)+1)}$ lies on $F_{0}$ ending at $-1, F_{0}$ is zero otherwise, $v_{0} = 0,$ and $F_{n}1 = 1.\}$
+
+% Source PDF p. 63
+
+Note that for any $e, x_0, \ldots, x_{m-1} \in \omega$ there is at most one $u$ such that $(e, x_0, \ldots, x_{m-1}, u) \in \mathbf{T}_m$.
+\par
+% Source PDF p. 63
+
+\noindent\textbf{Lemma 3.36.}\enspace$\mathrm{T}_m$ is elementary.
+
+\noindent\textsc{Proof}.\enspace{}For any $e, x_0, \ldots, x_{m-1}, u, (e, x_0, \ldots, x_{m-1}, u) \in \mathbb{T}_m$ iff $e \in \mathcal{G}^*\mathbb{T}$, $u \in R_2, ((u)_0)_0 = e, (((u)_0)_1, f_3^m(x_0, \ldots, x_{m-1}), s, 1) \in R_3$ and $\forall t \leq ((u)_0)_1$ ($t$ odd and $t > s \Rightarrow (((u)_0)_1)_t = 0$) and $\forall t \leq ((u)_0)_1$ ($t$ even $\Rightarrow (((u)_0)_1)_t = 0$) for some $s \leq ((u)_0)_1, ((u)_0)_3 = 0$, and $(((u)_{\mathrm{lu}})_1)_2 = 1$.
+\par
+% Source PDF p. 63
+
+\noindent\textbf{Definition 3.37.}\enspace{}For any $x \in \omega$ let
+
+\[
+\BookDisplay{\linewidth}{\mathrm{V} x = \mu y \leq x [ ((x)_{1 x})_{1}, \text{ Cat } (f_{2} y, 2), 2, 2 y + 4) \in R_{3} ]}
+\]
+
+Obviously V is elementary.
+\par
+% Source PDF p. 63
+
+\noindent\textbf{Lemma 3.38.}\enspace{}Every Turing computable function is recursive.
+
+\noindent\textsc{Proof}.\enspace{}Let M be a Turing machine which computes f as described in Definition 3.9(ii), and let $e = gM$. Then for any $x_{0}, \ldots, x_{m-1} \in \omega$,
+
+\[
+\BookDisplay{\linewidth}{f (x_{0}, \dots , x_{m - 1}) = \mathrm{V} \mu u [ (e, x_{0}, \dots , x_{m - 1}, u) \in \mathrm{T}_{m} ],}
+\]
+
+as desired.
+\par
+% Source PDF p. 63
+
+\noindent\textbf{Theorem 3.39.}\enspace{}A function is Turing computable iff it is recursive.
+
+We close this chapter with a variant of the notion of recursiveness due to Julia Robinson [3]. It will be useful to us later on. The idea is to simplify the definition of recursive function by using rather complicated initial functions but very simple recursive operations.
+\par
+% Source PDF p. 63
+
+\noindent\textbf{Definition 3.40.}\enspace[$\surd$] is the function such that $[\sqrt{x}] = \text{greatest integer} \leq \sqrt{x}$ for each $x \in \omega$. Also, for any $x \in \omega$ we let $\operatorname{Exc} x = x - [\sqrt{x}]^2$; this is the excess of $x$ over a square.
+\par
+% Source PDF p. 63
+
+\noindent\textbf{Lemma 3.41.}\enspace[$\surd$] and Exc are elementary.
+
+\noindent\textsc{Proof}.\enspace$[\sqrt{x}] \leq x$ for all $x \in \omega$. Further,
+
+\[
+\BookDisplay{\linewidth}{[ \sqrt {0} ] = 0}
+\]
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{l} [ \sqrt {(n + 1)} ] = \left\{ \begin{array}{l l} [ \sqrt {n} ] & \text{ if } n + 1 \neq ([ \sqrt {n} ] + 1)^{2}, \\
+  {} [ \sqrt {n} ] + 1 & \text{ otherwise } \end{array} \right. \\
+  = [ \sqrt {n} ] + \overline {{\mathrm{sg}}} | n + 1 - ([ \sqrt {n} ] + 1)^{2} | \end{array}}
+\]
+
+Thus we may use 2.34. Finally, $\operatorname{Exc} n = n \dotminus [\sqrt{n}]^2$.
+
+The next definition and theorem introduce special cases of the important device of pairing functions, extensively used in recursive function theory.
+\par
+% Source PDF p. 64
+
+\noindent\textbf{Definition 3.42.}\enspace(i) $\mathbf{J}(a,b) = ((a + b)^2 +b)^2 +a$ for all $a,b\in \omega$. (ii) $\mathrm{L}x =$ Exc $[\sqrt{x} ]$ for all $x\in \omega$.
+\par
+% Source PDF p. 64
+
+\noindent\textbf{Theorem 3.43}
+
+(i) J and L are elementary;
+
+(ii) $\operatorname{Exc} 0 = 0$ and $L0 = 0$;
+
+(iii) if $\operatorname{Exc}(a + 1) \neq 0$, then $\operatorname{Exc}(a + 1) = \operatorname{Exc} a + 1$ and $\mathrm{L}(a + 1) = \mathrm{La}$;
+
+(iv) $\operatorname{Exc} \mathrm{J}(a, b) = a$;
+
+(v) $\operatorname{LJ}(a, b) = b$;
+
+(vi) J is 1 - 1.
+
+\noindent\textsc{Proof}.\enspace(i) and (ii) are obvious. As to (iii), choose $x$ such that $a = x^2 + \operatorname{Exc} a < (x + 1)^2$. Since $\operatorname{Exc}(a + 1) \neq 0$, it is then clear that $\operatorname{Exc}(a + 1) = \operatorname{Exc} a + 1$. Furthermore, clearly $x^2 \leq a < (x + 1)^2$ and $x^2 \leq a + 1 < (x + 1)^2$, so $x = [\sqrt{a}] = [\sqrt{(a + 1)}]$ and hence $L_a = L(a + 1)$.
+
+To prove $(iv)$, note that
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{r l} ((a + b)^{2} + b)^{2} & \leq \mathrm{J} (a, b) \\
+  & <   ((a + b)^{2} + b)^{2} + 2 (a + b)^{2} + 2 b + 1 \\
+  & = ((a + b)^{2} + b + 1)^{2}. \end{array}}
+\]
+
+Hence $\operatorname{Exc} J(a, b) = a$, and $(iv)$ holds. Furthermore, clearly from the above $[\sqrt{J(a, b)}] = (a + b)^2 + b$; since
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{r l} (a + b)^{2} & \leq [ \sqrt {\mathrm{J}} (a, b) ] \\
+  & <   (a + b)^{2} + 2 a + 2 b + 1 \\
+  & = (a + b + 1)^{2}, \end{array}}
+\]
+
+we infer that $\mathrm{LJ}(a,b)=\mathrm{Exc}[\sqrt{\mathrm{J}(a,b)}]=b$, as desired in $(v)$. Finally, $(vi)$ is a purely set-theoretical consequence of $(iv)$ and $(v)$. $\square$
+
+For the next results we assume a very modest acquaintance with number theory; see any number theory textbook.
+\par
+% Source PDF p. 64
+
+\noindent\textbf{Theorem 3.44}\enspace(Number-theoretic: The Chinese remainder theorem). Let $m_0, \ldots, m_{r-1}$ be natural numbers $> 1$, with $r > 1$, the $m_i$'s pairwise relatively prime. Let $a_0, \ldots, a_{r-1}$ be any $r$ natural numbers. Then there is an $x \in \omega$ such that $x \equiv a_i (\bmod m_i)$ for all $i < r$.
+
+\noindent\textsc{Proof}.\enspace{}By induction on $r$; we first take the case $r = 2$. Since $m_0$ and $m_1$ are relatively prime, there exist integers (positive, negative, or zero) $s$ and $t$ such that $1 = m_0s + m_1t$. Then $a_0 - a_1 = m_0s(a_0 - a_1) + m_1t(a_0 - a_1)$. Choose $u \in \omega$ such that $a_0 - m_0s(a_0 - a_1) + um_0m_1 > 0$, and let $x = a_0 - m_0s(a_0 - a_1) + um_0m_1$. Then $x \equiv a_0(\bmod m_0)$, and $x = a_1 + m_1t(a_0 - a_1) + um_0m_1 \equiv a_1(\bmod m_1)$, as desired.
+
+Now we assume the theorem true for r and prove it with “r” replaced by “$r + 1$”. With $s, t, u$ as above, choose $x \in \omega$ such that $x \equiv a_0 - m_0 s(a_0 - a_1) + um_0 m_1 (\bmod m_0 m_1)$, $x \equiv a_2 (\bmod m_2), \ldots, x \equiv a_r (\bmod m_r)$. Then $x \equiv a_0 (\bmod m_0)$ and, since $a_0 - m_0 s(a_0 - a_1) = a_1 + m_1 t(a_0 - a_1)$, $x \equiv a_1 (\bmod m_1)$ as desired.
+\par
+% Source PDF p. 65
+
+\noindent\textbf{Definition 3.45.}\enspace{}For all $x, i \in \omega$ let $\beta(x, i) = \operatorname{rm}(\operatorname{Exc} x, 1 + (i + 1)Lx)$.
+\par
+% Source PDF p. 65
+
+\noindent\textbf{Theorem 3.46}\enspace(Number-theoretic: Gödel's $\beta$ -function lemma). For any finite sequence $y_0, \ldots, y_{n-1}$ of natural numbers there is an $x \in \omega$ such that $\beta(x, i) = y_i$ for each $i < n$.
+
+\noindent\textsc{Proof}.\enspace{}Let $s$ be the maximum of $y_0, \ldots, y_{n-1}, n$. For each $i < n$ let $m_i = 1 + (i + 1) \cdot s!$. Then for $i < j < n$ the integers $m_i$ and $m_j$ are relatively prime. For, if a prime $p$ divides both $m_i$ and $m_j$, it also divides $m_j - m_i = (j + 1) \cdot s! - (i + 1) \cdot s! = (j - i) \cdot s!$. Now $p \nmid s!$, since $p|1 + (i + 1)s!$. Hence $p|j - i$. But $j - i < n \leq s$, and hence this would imply that $p|s!$, which we know is impossible. Thus indeed $m_i$ and $m_j$ are relatively prime.
+
+Hence by the Chinese remainder theorem choose v such that
+
+\[
+\BookDisplay{\linewidth}{v \equiv y_{i} (\mathrm{mod} m_{i}) \quad \text{ for each } i <   n.}
+\]
+
+Let $x = \mathbf{J}(v, s!)$. Then $\operatorname{Exc} x = v$ by 3.43(iv), and $Lx = s!$ by 3.43(v). Hence if $i < n$ we have
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{r l} \beta (x, i) & = \operatorname{rm} (\operatorname{Exc} x, 1 + (i + 1) \operatorname{L} x) \\
+  & = \operatorname{rm} (v, m_{i}) \\
+  & = y_{i}. \end{array}}
+\]
+\par
+% Source PDF p. 65
+
+\noindent\textbf{Definition 3.47.}\enspace{}If $f$ is a 1-place function with range $\omega$, let $f^{(-1)}y = \mu x(fx = y)$ for all $y \in \omega$. We say that $f^{(-1)}$ is obtained from $f$ by inversion.
+\par
+% Source PDF p. 65
+
+\noindent\textbf{Theorem 3.48}\enspace(Julia Robinson). The class of recursive functions is the intersection of all classes $A$ of functions such that $+, \mathfrak{s}$, $\operatorname{Exc}$, $\mathrm{U}_i^n \in A$ (for $0 \leq i < n$), and such that $A$ is closed under the operations of composition, and of inversion (applied to functions with range $\omega$).
+
+\noindent\textsc{Proof}.\enspace{}Clearly the indicated intersection is a subset of the class of recursive functions $(f^{(-1)}y = \mu x(|fx - y| = 0)$, so we have here a special case of minimalization). Now suppose that A is a class with the properties indicated in the statement of the theorem. We want to show that every recursive function is in A. This will take several steps.
+
+The general idea of the proof is this: Inversion is a special case of minimalization, and the general case is obtained from inversion by using pairing functions. Primitive recursion is obtained by representing the computation of a function f as a finite sequence of the successive values of f, coding the sequence into one number using the $\beta$ function, and selecting that number out by minimalization.
+
+Our proof will begin with some preliminaries, giving a stock of members of A, which leads to the fact that the pairing functions are in A. First note that for any $x \in \omega$, $x^2 \leq x^2 + x < (x + 1)^2$, and hence $\operatorname{Exc}(x^2 + x) = x$. Thus
+
+% Source PDF p. 66
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{\text{ Exc has range } \omega .}
+\tag{1}
+\]
+
+Next,
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{\operatorname{Exc}^{(- 1)} (2 x) = x^{2} + 2 x \quad \text{ for all } x \in \omega .}
+\tag{2}
+\]
+
+For, obviously $\operatorname{Exc}(x^2 + 2x) = 2x$. If $\operatorname{Exc}(y) = 2x$ with $y < x^2 + 2x$, we may write $y = z^2 + 2x < (z + 1)^2$ and so $z < x$ and hence $(z + 1)^2 = z^2 + 2z + 1 \leq z^2 + 2x < (z + 1)^2$, a contradiction. Thus (2) holds. Again,
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{\operatorname{Exc}^{(- 1)} (2 x + 1) = x^{2} + 4 x + 2 \quad \text{ for all } x \in \omega .}
+\tag{3}
+\]
+
+For, $(x+1)^{2}=x^{2}+2x+1<x^{2}+4x+2<x^{2}+4x+4=(x+2)^{2}$, and hence $\operatorname{Exc}(x^{2}+4x+2)=2x+1$. Now suppose $\operatorname{Exc}(y)=2x+1$, with $y<x^{2}+4x+2$. Choose z such that $y=z^{2}+2x+1<(z+1)^{2}$. Then $z^{2}+2x+1=y<x^{2}+4x+2=(x+1)^{2}+2x+1$, and hence $z\leq x$. Hence $(z+1)^{2}=z^{2}+2z+1\leq z^{2}+2x+1=y<(z+1)^{2}$, a contradiction. Thus (3) holds.
+
+From (2) we see that $C_0^1 x = 0 = \operatorname{Exc} \cup \operatorname{Exc}^{(-1)}(x + x)$ for all $x \in \omega$; hence
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{\mathbf{C}_{0}^{1} \in A.}
+\tag{4}
+\]
+
+Hence by composition with $j$,
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{\mathbf{C}_{m}^{n} \in A \quad \text{ for all } n > 0 \text{ and all } m \in \omega .}
+\tag{5}
+\]
+
+Now let $x \ominus y = \operatorname{Exc}(\operatorname{Exc}^{(-1)}(2x + 2y) + 3x + y + 4)$ for all $x, y \in \omega$. Thus
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{\ominus \in A.}
+\tag{6}
+\]
+
+Now if $x \geq y$, then
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{\begin{array}{r l} (x + y + 2)^{2} & = (x + y)^{2} + 4 x + 4 y + 4 \\
+  & \leq (x + y)^{2} + 2 (x + y) + 3 x + y + 4 \\
+  & = \operatorname{Exc}^{(- 1)} (2 x + 2 y) + 3 x + y + 4 \\
+  & <   (x + y)^{2} + 6 x + 6 y + 9 \\
+  & = (x + y + 3)^{2}. \end{array}}
+\tag{by (2)}
+\]
+
+Hence
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{x \ominus y = x - y \quad \text{ if } y \leq x.}
+\tag{7}
+\]
+
+Let $f x = x^2$ for all $x \in \omega$. Then by (2), (7), $f x = \operatorname{Exc}^{(-1)}(2x) - 2x$ for all $x \in \omega$, so
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{f \in A.}
+\tag{8}
+\]
+
+Next note that $\operatorname{sg} x = \operatorname{Exc} \mathcal{J}(x^2)$ and $\overline{\operatorname{sg}} x = 1 \ominus \operatorname{sg} x$ for all $x \in \omega$. Thus
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{\mathrm{sg}, \overline {{\mathrm{sg}}} \in A.}
+\tag{9}
+\]
+
+% Source PDF p. 67
+
+by (3)
+
+Furthermore,
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{\text{ Exc } \circ \mathfrak{s} \text{ has range } \omega .}
+\tag{10}
+\]
+
+For, $\operatorname{Exc} \mathscr{A}0 = 0$, and if $x \neq 0$, then $\operatorname{Exc} \mathscr{A}(x^2 + x - 1) = x$.
+
+Now using 3.43(iii) we see that $\mu x = \operatorname{Exc} (\operatorname{Exc} \circ \mathcal{O})^{(-1)}(x)$ for all $x \in \omega$. Hence
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{f \in A.}
+\tag{1.1}
+\]
+
+Recall that E is the set of even numbers. Next we show
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{\chi \mathbb{E} (x) = \operatorname{Exc} \mathscr{s o} \operatorname{Exc}^{(- 1)} x \quad \text{ for all } x \in \omega .}
+\tag{12}
+\]
+
+For, if $x = 2y$, then
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{\begin{array}{r l} \operatorname{Exc} \mathscr{s s} \operatorname{Exc}^{(- 1)} x & = \operatorname{Exc} \mathscr{s s} (y^{2} + 2 y) \\
+  & = \operatorname{Exc} (y^{2} + 2 y + 2) \\
+  & = 1; \end{array}}
+\tag{by (2)}
+\]
+
+if $x = 2y + 1$, then
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{r l} \operatorname{Exc} \mathscr{s s} \operatorname{Exc}^{(- 1)} x & = \operatorname{Exc} \mathscr{s s} (y^{2} + 4 y + 2) \\
+  & = \operatorname{Exc} (y^{2} + 4 y + 4) \\
+  & = 0. \end{array}}
+\]
+
+From (12) we have:
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{\chi \mathbb{E} \in A.}
+\tag{13}
+\]
+
+Now let $gx = 2\operatorname{Exc}x + \overline{\operatorname{sg}}\chi \mathbb{E}x$ for all $x\in \omega$. Thus
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{g \in A.}
+\tag{14}
+\]
+
+We claim:
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{g \text{ has range } \omega .}
+\tag{15}
+\]
+
+For, if $x = 2y$ then, since $y^2 + y$ is even, $g(y^2 + y) = 2\operatorname{Exc}(y^2 + y) = 2y = x$. If $x = 2y + 1$ then, since $(y + 1)^2 + y$ is odd, $g((y + 1)^2 + y) = 2y + 1 = x$.
+
+Let $hx = [x / 2] =$ greatest integer $y \leq x / 2$ for all $x \in \omega$. Then
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{h x = \operatorname{Exc} g^{(- 1)} x \quad \text{ for all } x \in \omega , \text{ and hence } h \in A.}
+\tag{16}
+\]
+
+For, 2 $\operatorname{Exc} g^{(-1)}x + \overline{\operatorname{sg}}\chi \mathbb{E}g^{(-1)}x = x$ for any $x$; thus if $x$ is even, then 2 $\operatorname{Exc} g^{(-1)}x = x$; while if $x$ is odd, 2 $\operatorname{Exc} g^{(-1)}x + 1 = x$, as desired.
+
+For any $x \in \omega$, let $kx = [(Exc / kx) / 2] + \operatorname{sg} x$. Thus
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{k \in A.}
+\tag{17}
+\]
+
+Furthermore,
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{k (x^{2}) = x \quad \text{ for all } x.}
+\tag{18}
+\]
+
+For, if $x = 0$ the result is obvious. If $x \neq 0$, then $\mu x^2 = x^2 - 1 = (x - 1)^2 + 2x - 2$, $\operatorname{Exc} \mu x^2 = 2x - 2$, and hence $k(x^2) = x$, as desired.
+
+% Source PDF p. 68
+
+Let $lx = [\sqrt{x}]$ for all $x \in \omega$. Then by (18), $lx = k(x \ominus \operatorname{Exc} x)$, so
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{l \in A.}
+\tag{19}
+\]
+
+Hence by (8) and (19)
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{\mathrm{J}, \mathrm{L} \in A.}
+\tag{20}
+\]
+
+(21) if $x < y$, then $x \ominus y = 3x + y + 3$.
+
+For,
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{r l} (x + y + 1)^{2} & = (x + y)^{2} + 2 x + 2 y + 1 \\
+  & <   (x + y)^{2} + 5 x + 3 y + 4 \\
+  & <   (x + y)^{2} + 4 x + 4 y + 4 \\
+  & = (x + y + 2)^{2}. \end{array}}
+\]
+
+Since $x \ominus y = \operatorname{Exc}((x + y)^2 + 2(x + y) + 3x + y + 4)$, (21) now follows.
+
+(22) $\chi_{\geq}(x, y) = \operatorname{sg} [(x \ominus y) \ominus (3x + y + 3)]$ for all $x, y \in \omega$, and hence $\chi_{\geq} \in A$.
+
+For, if $x \geq y$ then
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{r l} \operatorname{sg} [ (x \ominus y) \ominus (3 x + y + 3) ] & = \operatorname{sg} [ (x - y) \ominus (3 x + y + 3) ] \quad \text{ by (7) } \\
+  & = \operatorname{sg} (3 x - 3 y + 3 x + y + 3 + 3) \text{ by (21) } \\
+  & = \operatorname{sg} (6 x - 2 y + 6) \\
+  & = 1 \end{array}}
+\]
+
+If $x < y$, then
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{\begin{array}{r l} \operatorname{sg} [ (x \ominus y) \ominus (3 x + y + 3) ] & = (3 x + y + 3) \ominus (3 x + y + 3) \text{ by (21)} \\
+  & = 0 \quad \text{(by (7)} \end{array}}
+\tag{23}
+\]
+
+\[
+\BookDisplay{\linewidth}{\cdot \in A.}
+\]
+
+For, $x \cdot y = [(((x + y)^2 \ominus x^2) \ominus y^2)/2]$ for all $x, y \in \omega$. Let $m(x, y) = |x - y|$ for all $x, y \in \omega$. Then
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{m \in A,}
+\tag{24}
+\]
+
+for $m(x,y) = \chi_{\geq}(x,y)\cdot (x\ominus y) + \chi_{\geq}(y,x)\cdot (y\ominus x).$
+
+With the aid of the auxiliary functions which we have shown to be in A, we can now show how minimalization can be reduced to inversion.
+
+Suppose $f$ is a 2-ary special function, $f \in A$. Let $gx = \mu y(f(x, y)) =$
+
+(25) 0), for all $x \in \omega$. Then for all $x \in \omega$, $gx = \mathrm{L}\mu z(f(\operatorname{Exc} z, \mathrm{L}z) = 0$, $\operatorname{Exc} z + \mathrm{L}z = [\sqrt{[\sqrt{z}]}]$, and $\operatorname{Exc} z = x$) (and for each $x$ there always is a $z$ satisfying the conditions in parentheses).
+
+To prove this, let $x \in \omega$ be given. Let $z = \mathrm{J}(x, gx)$. Then $f(\text{Exc } z, \text{L}z) = f(x, gx) = 0$ by 3.43; $\text{Exc } z + \text{L}z = x + gx = [\sqrt{[\sqrt{z}]}]$ by direct computation, and $\text{Exc } z = x$. Clearly also $Lz = gx$. It remains to show that our choice of z gives the least integer s satisfying the conditions of the $\mu - operator$. Assume that $f(\text{Exc } s, \text{L}s) = 0$, $\text{Exc } s + \text{L}s = [\sqrt{[\sqrt{s}]}]$, and $\text{Exc } s = x$. Say $s = p^{2} + x < (p + 1)^{2}$. Then $[\sqrt{s}] = p$, and $Ls = Exc\, p$. Say $p = q^{2} + Ls < (q + 1)^{2}$. Then $[\sqrt{[\sqrt{s}]}] = q$. Thus $x + Ls = q$. Since $f(\text{Exc}\, s, Ls) = 0$, we have $gx \leq Ls$. Hence $x + gx \leq q$, $(x + gx)^{2} \leq q^{2}$, $(x + gx)^{2} + gx \leq p$, $[(x + gx)^{2} + gx]^{2} \leq p^{2}$, and $z = J(x, gx) \leq p^{2} + x = s$, as desired. Thus (25) is established.
+
+% Source PDF p. 69
+
+(26) Under the hypothesis of (25) we have $g \in A$.
+
+For, let $nz = \overline{\operatorname{sg}} f(\operatorname{Exc} z, \operatorname{L}z) \cdot \overline{\operatorname{sg}} (|\operatorname{Exc} z + \operatorname{L}z - [\sqrt{[\sqrt{z}]}]) \cdot \operatorname{Exc} z$. By (25), $n$ has range $\omega$, and clearly $n \in A$. Clearly for any $x \in \omega$ we have $gx = \overline{\operatorname{sg}} x \cdot g0 + \operatorname{Ln}^{(-1)}x$, so $g \in A$.
+
+Next,
+
+(27) if $f$ is special, $f \in A$, and $g$ is obtained from $f$ by minimalization, then $g \in A$.
+
+For suppose $f$ is $m$-ary, $m > 1$. We proceed by induction on $m$; the case $m = 2$ is given by (26). Inductively assume that $m > 2$. Define $f'$ by
+
+\[
+\BookDisplay{\linewidth}{f^{\prime} (x_{0}, \dots , x_{m - 2}) = f (\operatorname{Exc} x_{0}, \mathrm{L} x_{0}, x_{1}, \dots , x_{m - 2}),}
+\]
+
+for all $x_{0},\ldots,x_{m-2}\in\omega$. Clearly $f'$ is special, since f is. Let $g'$ be obtained from $f'$ by minimalization. By the induction hypothesis, $g'\in A$. Now if $x_{0},\ldots,x_{m-2}\in\omega$, then
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{l} g (x_{0}, \ldots , x_{m - 2}) = \mu y (f (x_{0}, \ldots , x_{m - 2}, y) = 0) \\
+  \quad = \mu y (f (\operatorname{Exc} \mathrm{J} (x_{0}, x_{1}), \mathrm{LJ} (x_{0}, x_{1}), x_{2}, \ldots , x_{m - 2}, y) = 0) \\
+  \quad = \mu y (f^{\prime} (\mathrm{J} (x_{0}, x_{1}), x_{2}, \ldots , x_{m - 2}, y) = 0) \\
+  \quad = g^{\prime} (\mathrm{J} (x_{0}, x_{1}), x_{2}, \ldots , x_{m - 2}); \end{array}}
+\]
+
+hence $g \in A$ by (20).
+
+For all $x, y \in \omega$ let $g(x, y) = [x / y]$.
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{g \in A.}
+\tag{28}
+\]
+
+For, if $x, y \in \omega$ then
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{r l} [ x / y ] & = \mu z (y \cdot s z > z \text{ or } y = 0) \\
+  & = \mu z (\chi_{\geq} (x, y \cdot s z) \cdot y = 0), \end{array}}
+\]
+
+so $g \in A$ by (27) and (22).
+
+Now since $\operatorname{rm}(x, y) = x \ominus ([x / y] \cdot y)$, we have
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{\mathbf{r m} \in A.}
+\tag{29}
+\]
+
+Hence by (20),
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{\beta \in A.}
+\tag{30}
+\]
+
+Now we can take care of primitive recursion.
+
+Suppose g is obtained from f and h by primitive recursion, f m-ary and h $(m + 2)$-ary, m > 0. Then for any $x_{0}, \ldots, x_{m-1}, y \in \omega$,
+
+(31) $g(x_0, \ldots, x_{m-1}, y) = \beta(\mu z[\beta(z, 0) = f(x_0, \ldots, x_{m-1}) \text{ and } \mu w(\beta(z, w) \neq h(x_0, \ldots, x_{m-1}, w, \beta(z, w)) \text{ or } w = y) = y], y);$ such $z$ and $w$ always exist, for any $x_0, \ldots, x_{m-1}, y \in \omega$.
+
+% Source PDF p. 70
+
+To prove (31), let $x_0, \ldots, x_{m-1}, y \in \omega$ be given. By Theorem 3.46 choose $z$ such that $\beta(z, i) = g(x_0, \ldots, x_{m-1}, i)$ for each $i \leq y$. Thus if $sw \leq y$ we have
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{r l} \beta (z, \mathscr{s} w) & = g (x_{0}, \ldots , x_{m - 1}, \mathscr{s} w) \\
+  & = h (x_{0}, \ldots , x_{m - 1}, w, g (x_{0}, \ldots , x_{m - 1}, w)) \\
+  & = h (x_{0}, \ldots , x_{m - 1}, w, \beta (z, w)). \end{array}}
+\]
+
+Hence
+
+\[
+\BookDisplay{\linewidth}{\mu w (\beta (z, \mathscr{s} w) \neq h (x_{0}, \dots , x_{m - 1}, w, \beta (z, w)) \text{ or } w = y) = y.}
+\]
+
+Furthermore, $\beta(z,0) = g(x_0,\ldots ,x_{m - 1},0) = f(x_0,\ldots ,x_{m - 1})$. Hence there is a $z$ of the sort mentioned in (31). Let $t$ be the least such $z$. By induction on $i$ it is easily seen that for any $i\leq y$ we have $\beta (t,i) = g(x_0,\dots ,x_{m - 1},i)$. Hence $\beta (t,y) = g(x_0,\dots ,x_{m - 1},y)$, as desired.
+
+(32) Under the hypothesis of (31), if in addition $f$ and $h$ are in $A$, then $g \in A$.
+
+For, first let
+
+\[
+\BookDisplay{\linewidth}{k^{\prime} \left(x_{0}, \dots , x_{m - 1}, y, z, w\right) = \overline {{\operatorname{sg}}} | \beta (z, \mathscr{s} w) - h \left(x_{0}, \dots , x_{m - 1}, w, \beta (z, w)\right) | \cdot \operatorname{sg} (| w - y |)}
+\]
+
+for all $x_0, \ldots, x_{m-1}, y, z, w \in \omega$. Then $k' \in A$ by (9), (24), and (30). Furthermore, obviously $k'$ is special and
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{c} g (x_{0}, \dots , x_{m - 1}, y) = \beta (\mu z [ \beta (z, 0) = f (x_{0}, \dots , x_{m - 1}) \quad \text{ and } \\
+  \mu w (k^{\prime} (x_{0}, \dots , x_{m - 1}, y, z, w) = 0) = y ], y) \end{array}}
+\]
+
+Let $k''(x_0, \ldots, x_{m-1}, y, z) = \mu w(k'(x_0, \ldots, x_{m-1}, y, z, w) = 0)$ for all $x_0, \ldots, x_{m-1}, y, z \in \omega$. Then $k'' \in A$ by (27). Let $k'''(x_0, \ldots, x_{m-1}, y, z) = \operatorname{sg}(|\beta(z, 0) - f(x_0, \ldots, x_{m-1})|) + \operatorname{sg}(|k''(x_0, \ldots, x_{m-1}, y, z) - y|)$. Then $k''' \in A$, and by (31) $k'''$ is special; moreover,
+
+\[
+\BookDisplay{\linewidth}{g (x_{0}, \dots , x_{m - 1}, y) = \beta (\mu z (k^{m} (x_{0}, \dots , x_{m - 1}, y, z) = 0), y).}
+\]
+
+Hence $g \in A$, as desired.
+
+(33) If $g$ is obtained from $a$ and $h$ by primitive recursion, $a \in \omega$ and $h$ binary and $h \in A$, then $g \in A$.
+
+The proof is similar to that of (32).
+
+Thus $\mathfrak{a}$, $\mathbf{U}_i^n \in A$, and $A$ is closed under composition, primitive recursion, and minimalization (applied to special functions). Hence, every recursive function is in $A$, and the proof of 3.48 is complete.
+\par
+% Source PDF p. 70
+
+\noindent\textbf{Definition 3.49.}\enspace{}Let $\mathbf{P}$ be the two-place operation on one place functions such that
+
+\[
+\BookDisplay{\linewidth}{\mathrm{P} (f, g) (x) = f x + g x}
+\]
+
+for all one place functions $f, g$ and all $x \in \omega$.
+\par
+% Source PDF p. 71
+
+\noindent\textbf{Theorem 3.50.}\enspace{}The class of 1-place recursive functions is the intersection of all sets A of 1-place functions such that s, $Exc \in A$ and A is closed under $K_{1}^{1}$, P, and inversion (applied to functions with range $\omega$).
+
+\noindent\textsc{Proof}.\enspace{}Clearly the intersection indicated is included in the class of 1-place recursive functions. Now suppose that A satisfies the conditions of the theorem. Note that $U_{0}^{1} \in A$, since $U_{0}^{1} = K_{1}^{1}$ (Exc, $Exc^{(-1)}$). If f is a 1-place recursive function, then $f = K_{1}^{1} \left( f, U_{0}^{1} \right)$. Hence in order to show that all 1-place recursive functions are in A (which is all that remains for the proof), it suffices to prove the statement
+
+(*) if $f$ is an $m$-ary general recursive function and $g_0, \ldots, g_{m-1} \in A$, then $\mathbf{K}_1^m(f; g_0, \ldots, g_{m-1}) \in A$.
+
+To prove (*), let $B$ be the set of all $f$ such that if $f$ is $m$-ary and $g_0, \ldots, g_{m-1} \in A$ then $K_1^m(f; g_0, \ldots, g_{m-1}) \in A$. Note that for $f$ unary we have $f \in A$ iff $f \in B$. Hence $+, \jmath$, $\operatorname{Exc}, U_i^n \in B$ (for $0 \leq i < n < \omega$) and $B$ is closed under inversion, applied to functions with range $\omega$. To show that $B$ is closed under composition, assume that $f(m\text{-ary})$ is in $B$, that $h_0, \ldots, h_{m-1}$ (all $n$-ary) are in $B$, and that $g_0, \ldots, g_{n-1} \in A$. Then by 2.2,
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{l} \mathrm{K}_{1}^{n} \left(\mathrm{K}_{n}^{m} \left(f; h_{0}, \ldots , h_{m - 1}\right); g_{0}, \ldots , g_{n - 1}\right) \\
+  = \mathrm{K}_{1}^{n} \left(f; \mathrm{K}_{1}^{n} \left(h_{0}; g_{0}, \ldots , g_{n - 1}\right), \ldots , \mathrm{K}_{1}^{n} \left(h_{m - 1}; g_{0}, \ldots , g_{n - 1}\right)\right). \end{array}}
+\]
+
+Now $\mathbf{K}_1^n (h_0;g_0,\dots ,g_{n - 1}),\dots ,\mathbf{K}_1^n (h_{m - 1};g_0,\dots ,g_{n - 1})\in A$, so
+
+\[
+\BookDisplay{\linewidth}{\mathrm{K}_{1}^{n} \left(\mathrm{K}_{n}^{m} (f; h_{0}, \dots , h_{m - 1}); g_{0}, \dots , g_{n - 1}\right) \in A.}
+\]
+
+Thus, $g_0, \ldots, g_{n-1}$ being arbitrary, $\mathbf{K}_n^m(f; h_0, \ldots, h_{m-1}) \in B$. Hence by 3.48 the proof is complete.
+\par
+

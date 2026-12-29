@@ -1,0 +1,68 @@
+\section*{7.1 Examples}\addcontentsline{toc}{section}{7.1 Examples}
+% Source PDF p. 132
+
+We begin by illustrating how the discretization of eigenvalue problems for differential operators leads to eigenvalue problems for large matrices.
+\par
+% Source PDF p. 132
+
+\noindent\textbf{Example 7.1} The vibrations of a string are modeled by the so-called wave equation
+\[
+\frac{\partial^{2} w}{\partial x^{2}} = \frac{1}{c^{2}} \frac{\partial^{2} w}{\partial t^{2}},
+\]
+where $w = w(x, t)$ denotes the vertical elongation and c is the speed of sound in the string. Assuming that the string is clamped at x = 0 and x = 1, the boundary conditions $w(0, t) = w(1, t) = 0$ must be satisfied for all times t. Obviously, the time-harmonic wave
+\[
+w (x, t) = v (x) e^{i \omega t}
+\]
+with frequency $\omega$ solves the wave equation, provided that the space-dependent part $v$ satisfies
+\[
+- v^{\prime \prime} = \lambda v \quad \text{ on } [ 0, 1 ],
+\]
+where $\lambda := \omega^2 / c^2$. The boundary conditions $w(0, t) = w(1, t) = 0$ are satisfied if $v$ satisfies the boundary conditions
+\[
+v (0) = v (1) = 0.
+\]
+Hence, introducing the linear space
+
+$U := \{v \in C[0,1] : v \text{ is twice continuously differentiable}, v(0) = v(1) = 0\}$
+
+and defining the differential operator $D: U \to C[0,1]$ by $D: v \mapsto -v''$, we are led to the eigenvalue problem $Dv = \lambda v$. Elementary calculations show that the functions $v_{m}(x)=\sin m\pi x$ are eigenfunctions of D with the eigenvalues $\lambda_{m}=m^{2}\pi^{2}$ for $m=1,2,\ldots$. It can be shown that these are the only eigenvalues and eigenfunctions of D.
+
+% Source PDF p. 133
+
+For discussing an approximate solution we consider the slightly more general differential equation
+\[
+- v^{\prime \prime} + p v = \lambda v \quad \text{ on } [ 0, 1 ]
+\]
+with boundary conditions $v(0) = v(1) = 0$, where $p \in C[0,1]$ is a given positive function. We can proceed as in Example 2.1 and choose an equidistant mesh $x_{j} = jh$, $j = 0, \ldots, n + 1$, with step size $h = 1/(n+1)$ and $n \in N$. At the internal grid points $x_{j}$, $j = 1, \ldots, n$, we replace the differential quotient by the difference quotient
+\[
+v^{\prime \prime} (x_{j}) \approx \frac{1}{h^{2}} \left\{v (x_{j + 1}) - 2 v (x_{j}) + v (x_{j - 1}) \right\}
+\]
+to obtain the system of equations
+\[
+\frac{1}{h^{2}} \{- v_{j - 1} + 2 v_{j} - v_{j + 1} \} + p_{j} v_{j} = \lambda v_{j}, \quad j = 1, \dots , n,
+\]
+for approximate values $v_{j}$ to the exact solution $v(x_{j})$. Here, we have set $p_{j} := p(x_{j})$ for $j = 0, \ldots, n + 1$. This system has to be complemented by the two boundary conditions $v_{0} = v_{n+1} = 0$. For an abbreviated notation we introduce the $n \times n$ tridiagonal matrix
+\[
+A = \frac{1}{h^{2}} \left( \begin{array}{c c c c c c} 2 + h^{2} p_{1} & - 1 & & & & \\ - 1 & 2 + h^{2} p_{2} & - 1 & & & \\ & - 1 & 2 + h^{2} p_{3} & - 1 & & \\ & . & . & . & & \\ & & & - 1 & 2 + h^{2} p_{n - 1} & - 1 \\ & & & & - 1 & 2 + h^{2} p_{n} \end{array} \right)
+\]
+and the vector $u = (v_{1},\ldots ,v_{n})^{T}$. Then the above system of equations, including the boundary conditions, reads
+\[
+A u = \lambda u;
+\]
+i.e., the eigenvalue problem for the differential operator D is approximated by the eigenvalue problem for the matrix A. $\square$
+
+The important question as to how well the matrix eigenvalues approximate the eigenvalues of the differential operator and whether we have convergence of the eigenvalues as $h \rightarrow 0$ is beyond the scope of this book (see Problem 7.2). The example is meant only as an illustration of the fact that eigenvalue problems for large matrices arise through the discretization of eigenvalue problems for ordinary differential operators and also for partial differential operators. In the same spirit, eigenvalue problems for integral operators can be approximated by matrix eigenvalue problems, as indicated in the following example.
+\par
+% Source PDF p. 134
+
+\noindent\textbf{Example 7.2} Consider the eigenvalue problem
+\[
+\int_{0}^{1} K (x, y) \varphi (y) d y = \lambda \varphi (x), \quad x \in [ 0, 1 ],
+\]
+for a linear integral operator with continuous kernel K. For the numerical approximation we proceed as in Example 2.3 and approximate the integral by the rectangular rule with equidistant quadrature points $x_{k} = k/n$ for $k = 1, \ldots, n$. If we require the approximated equation to be satisfied only at the grid points, we arrive at the approximating system of equations
+\[
+\frac{1}{n} \sum_{k = 1}^{n} K (x_{j}, x_{k}) \varphi_{k} = \lambda \varphi_{j}, \quad j = 1, \dots , n,
+\]
+for approximate values $\varphi_{j}$ to the exact solution $\varphi(x_{j})$. Hence, we approximate the eigenvalues of the integral operator by the eigenvalues of the matrix with entries $K(x_{j}, x_{k})/n$. Of course, instead of the rectangular rule any other quadrature rule can be used. A discussion of the convergence of the matrix eigenvalues to the eigenvalues of the integral operator is again beyond the aim of this introduction. $\square$
+\par
+

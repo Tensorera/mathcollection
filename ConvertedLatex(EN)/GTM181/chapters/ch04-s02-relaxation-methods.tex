@@ -1,0 +1,312 @@
+\section*{4.2 Relaxation Methods}\addcontentsline{toc}{section}{4.2 Relaxation Methods}
+% Source PDF p. 72
+
+From combining the a priori error estimate of Theorem 3.48 with Theorem 4.1 we see that the spectral radius $\rho(B)$ of the iteration matrix B may be considered as a measure for the speed of convergence of the successive approximations. Therefore, it is desirable to design the iterative scheme such that $\rho(B)$ becomes small. This aim is the motivation of the relaxation methods to be discussed in this section.
+
+% Source PDF p. 73
+
+Each step of the Jacobi iterations can be written in the form
+\[
+x_{\nu + 1} = x_{\nu} + D^{- 1} (y - A x_{\nu}),
+\]
+indicating how the new approximation $x_{\nu+1}$ is obtained by correcting the previous approximation $x_{\nu}$. The basic idea of the relaxation methods is to multiply the correction term by some weight factor. Note that if the following relaxation iterations converge, then they converge to a solution of Ax = y.
+\par
+% Source PDF p. 73
+
+\noindent\textbf{Definition 4.8} The iterative scheme
+\[
+x_{\nu + 1} := x_{\nu} + \omega D^{- 1} (y - A x_{\nu}), \quad \nu = 0, 1, 2, \ldots ,
+\]
+i.e., in components
+\[
+x_{\nu + 1, j} = x_{\nu , j} + \frac{\omega}{a_{j j}} \left[ y_{j} - \sum_{k = 1}^{n} a_{j k} x_{\nu , k} \right], \quad j = 1, \dots , n,
+\]
+is known as the Jacobi method with relaxation. The weight factor $\omega > 0$ is called the relaxation parameter.
+\par
+% Source PDF p. 73
+
+\noindent\textbf{Theorem 4.9} Assume that the Jacobi matrix $B := -D^{-1}(A_{L} + A_{R})$ has real eigenvalues and spectral radius less than one. Then the spectral radius of the iteration matrix
+\[
+I - \omega D^{- 1} A = (1 - \omega) I - \omega D^{- 1} (A_{L} + A_{R})
+\]
+for the Jacobi method with relaxation becomes minimal for the relaxation parameter
+\[
+\omega_{\mathrm{opt}} = \frac{2}{2 - \lambda_{\max} - \lambda_{\min}}
+\]
+and has spectral radius
+\[
+\rho (I - \omega_{\mathrm{opt}} D^{- 1} A) = \frac{\lambda_{\mathrm{max}} - \lambda_{\mathrm{min}}}{2 - \lambda_{\mathrm{max}} - \lambda_{\mathrm{min}}},
+\]
+where $\lambda_{min}$ and $\lambda_{max}$ denote the smallest and the largest eigenvalue of B, respectively. In the case $\lambda_{min} \neq -\lambda_{max}$ the convergence of the Jacobi method with optimal relaxation parameter is faster than the convergence of the Jacobi method without relaxation.
+
+\noindent\emph{Proof.} For $\omega > 0$ the equation $Bu = \lambda u$ is equivalent to
+\[
+[ (1 - \omega) I + \omega B ] u = [ 1 - \omega + \omega \lambda ] u.
+\]
+Hence the eigenvalues $\lambda$ of $B$ correspond to the eigenvalues $1 - \omega + \omega \lambda$ of $(1 - \omega)I + \omega B$. Therefore, the eigenvalues of $(1 - \omega)I + \omega B$ are real, and the smallest eigenvalue of $(1-\omega)I+\omega B$ is given by $1-\omega+\omega\lambda_{min}$ and the largest by $1-\omega+\omega\lambda_{max}$. Obviously, the spectral radius becomes minimal if the smallest and the largest eigenvalue are of opposite sign and have the same absolute value, i.e., if
+
+% Source PDF p. 74
+\[
+1 - \omega_{\mathrm{opt}} + \omega_{\mathrm{opt}} \lambda_{\mathrm{min}} = - 1 + \omega_{\mathrm{opt}} - \omega_{\mathrm{opt}} \lambda_{\mathrm{max}}.
+\]
+From this, elementary algebra yields the optimal parameter $\omega_{opt}$ and the spectral radius $\rho(I - \omega_{\mathrm{opt}}D^{-1}A)$ as stated in the theorem. $\square$
+
+For the Gauss-Seidel iterations, from $(D + A_L)x_{\nu +1} = -A_Rx_\nu +y$ it follows that
+\[
+x_{\nu + 1} = x_{\nu} + D^{- 1} \left[ y - A_{L} x_{\nu + 1} - (D + A_{R}) x_{\nu} \right].
+\]
+Hence, the corresponding relaxation method is defined as follows. Note again that if the relaxation iterations converge, then they converge to a solution of Ax = y.
+\par
+% Source PDF p. 74
+
+\noindent\textbf{Definition 4.10} The iterative scheme
+\[
+x_{\nu + 1} = x_{\nu} + \omega D^{- 1} [ y - A_{L} x_{\nu + 1} - (D + A_{R}) x_{\nu} ], \quad \nu = 0, 1, 2, \ldots ,
+\]
+i.e., in components
+\[
+x_{\nu + 1, j} = x_{\nu , j} + \frac{\omega}{a_{j j}} \left[ y_{j} - \sum_{k = 1}^{j - 1} a_{j k} x_{\nu + 1, k} - \sum_{k = j}^{n} a_{j k} x_{\nu , k} \right], \quad j = 1, \dots , n,
+\]
+is known as the Gauss-Seidel method with relaxation or as the successive overrelaxation (SOR) method with relaxation coefficient $\omega > 0$.
+
+From
+\[
+(D + \omega A_{L}) x_{\nu + 1} = \omega y + [ (1 - \omega) D - \omega A_{R} ] x_{\nu}
+\]
+we obtain that the iteration matrix of the SOR method is given by
+\[
+B (\omega) := (D + \omega A_{L})^{- 1} [ (1 - \omega) D - \omega A_{R} ].
+\]
+Here, as opposed to the relaxation of the Jacobi method, the iteration matrix depends nonlinearly on the relaxation parameter. This makes the convergence analysis of the SOR method more complicated.
+\par
+% Source PDF p. 74
+
+\noindent\textbf{Theorem 4.11} (Kahan) A necessary condition for the SOR method to be convergent is that $0 < \omega < 2$.
+
+\noindent\emph{Proof.} Since the eigenvalues $\mu_1, \ldots, \mu_n$ of $B(\omega)$ are the zeros of the characteristic polynomial, they satisfy
+\[
+\prod_{j = 1}^{n} \mu_{j} = \det B (\omega)
+\]
+% Source PDF p. 75
+
+(where multiple eigenvalues are repeated according to their algebraic multiplicity). From this, by the multiplication rules for determinants and since $D + \omega A_{L}$ and $(1 - \omega)D - \omega A_{R}$ are triangular matrices, it follows that
+\[
+\prod_{j = 1}^{n} \mu_{j} = \det (D + \omega A_{L})^{- 1} \det [ (1 - \omega) D - \omega A_{R} ] = (1 - \omega)^{n}.
+\]
+This now implies
+\[
+\rho [ B (\omega) ] \geq | 1 - \omega |,
+\]
+and from Theorem 4.1 we conclude the necessity of $0 < \omega < 2$ for convergence.
+\par
+% Source PDF p. 75
+
+\noindent\textbf{Theorem 4.12} (Ostrowski) If A is Hermitian and positive definite, then the SOR method converges for all $x_{0} \in C^{n}$, all $y \in C^{n}$, and all $0 < \omega < 2$ to the unique solution of Ax = y.
+
+\noindent\emph{Proof.} Let $\mu$ be an eigenvalue of $B(\omega)$ with eigenvector $x$; i.e.,
+\[
+[ (1 - \omega) D - \omega A_{R} ] x = \mu (D + \omega A_{L}) x.
+\]
+With the aid of
+\[
+(2 - \omega) D - \omega A - \omega (A_{R} - A_{L}) = 2 [ (1 - \omega) D - \omega A_{R} ]
+\]
+and
+\[
+(2 - \omega) D + \omega A - \omega (A_{R} - A_{L}) = 2 [ D + \omega A_{L} ]
+\]
+we deduce that
+\[
+[ (2 - \omega) D - \omega A - \omega (A_{R} - A_{L}) ] x = \mu [ (2 - \omega) D + \omega A - \omega (A_{R} - A_{L}) ] x.
+\]
+Taking the Euclidean scalar product with $x$, it now follows that
+\[
+\mu = \frac{(2 - \omega) d - \omega a + i \omega s}{(2 - \omega) d + \omega a + i \omega s},
+\]
+where we have set
+\[
+a := (A x, x), \quad d := (D x, x), \quad s := i \left(A_{R} x - A_{L} x, x\right).
+\]
+Since $A$ is positive definite, we have $a > 0$ and $d > 0$, and since $A$ is Hermitean, $s$ is real. From
+\[
+\left| (2 - \omega) d - \omega a \right| <   \left| (2 - \omega) d + \omega a \right|
+\]
+for $0 < \omega < 2$ we now can conclude that $|\mu| < 1$ for $0 < \omega < 2$. Hence convergence of the SOR method for $0 < \omega < 2$ follows from Theorem 4.1. $\square$
+
+% Source PDF p. 76
+
+The calculation of the optimal relaxation parameter, i.e., the parameter minimizing the spectral radius, is difficult except in some simple cases. Usually it is obtained only approximately by trial and error, based on trying several values of $\omega$ and observing the effect on the speed of convergence. However, the effort is well worth the time, since the resulting improvement of the convergence can be considerably large, as we will indicate by the following analysis, which relates the convergence of the SOR method to that of the Jacobi method for a certain class of matrices that occurs in the discretization of boundary value problems.
+\par
+% Source PDF p. 76
+
+\noindent\textbf{Definition 4.13} A matrix $A = D + A_{L} + A_{R}$ with nonsingular diagonal D is called consistently ordered if the eigenvalues of
+\[
+C (\alpha) := - \alpha D^{- 1} A_{L} - \frac{1}{\alpha}   D^{- 1} A_{R}, \quad \alpha \in \mathbb{C} \setminus \{0 \},
+\]
+do not depend on $\alpha$.
+
+The following theorem ensures that the analysis we are going to develop applies to the matrix of Example 2.1, i.e., of Example 4.5.
+
+\noindent\textbf{Remark 4.14} Tridiagonal matrices with nonzero diagonal elements are consistently ordered.
+
+\noindent\emph{Proof.} After introducing the diagonal matrix
+\[
+S (\alpha) := \operatorname{diag} (1, \alpha , \alpha^{2}, \dots , \alpha^{n - 1})
+\]
+for tridiagonal matrices $A = D + A_{L} + A_{R}$, we have that
+\[
+S (\alpha) C (1) S (\alpha)^{- 1} = C (\alpha);
+\]
+i.e., all matrices $C(\alpha)$ are similar, and therefore they have the same eigenvalues. $\square$
+
+Without going into detail, we wish to say that a much wider class of matrices arising in the discretization of differential equations enjoys the property of being consistently ordered in the sense of Definition 4.13. For a more comprehensive study we refer to [61, 63, 66].
+\par
+% Source PDF p. 76
+
+\noindent\textbf{Theorem 4.15} (Young) Assume that A is a consistently ordered matrix and that the eigenvalues of the Jacobi matrix $-D^{-1}(A_{L} + A_{R})$ are real with spectral radius $\Lambda = \rho[-D^{-1}(A_{L} + A_{R})] < 1$. Then the SOR method converges for all $0 < \omega < 2$. The spectral radius of the SOR matrix $B(\omega)$ is minimal for
+\[
+\omega_{\mathrm{opt}} = \frac{2}{1 + \sqrt{1 - \Lambda^{2}}} \geq 1.
+\]
+In this case we have
+\[
+\rho [ B (\omega_{\mathrm{opt}}) ] = \frac{1 - \sqrt{1 - \Lambda^{2}}}{1 + \sqrt{1 - \Lambda^{2}}}.
+\]
+% Source PDF p. 77
+
+\noindent\emph{Proof.} From
+\[
+\begin{array}{r l} & {(I + \omega D^{- 1} A_{L}) [ \mu I - B (\omega) ] = \mu (I + \omega D^{- 1} A_{L}) - D^{- 1} [ (1 - \omega) D - \omega A_{R} ]} \\ & {\qquad = (\mu + \omega - 1) I + \sqrt{\mu}   \omega \left(\sqrt{\mu}   D^{- 1} A_{L} + \frac{1}{\sqrt{\mu}}   D^{- 1} A_{R}\right)} \end{array}
+\]
+and the fact that $I + \omega D^{-1}A_{L}$ is nonsingular it can be seen that $\mu \neq 0$ is an eigenvalue of $B(\omega)$ if and only if
+\[
+\lambda = \frac{\mu + \omega - 1}{\sqrt{\mu} \omega}\tag{4.8}
+\]
+is an eigenvalue of
+\[
+- \sqrt{\mu} D^{- 1} A_{L} - \frac{1}{\sqrt{\mu}} D^{- 1} A_{R}.
+\]
+Since A is assumed to be consistently ordered, it follows that $\mu \neq 0$ is an eigenvalue of $B(\omega)$ if and only if $\lambda$ is an eigenvalue of $-D^{-1}(A_{L} + A_{R})$.
+
+Solving the quadratic equation
+\[
+\mu + \omega - 1 = \sqrt{\mu} \omega \lambda
+\]
+yields
+\[
+\mu = \left(\frac{\omega \lambda}{2} \pm \sqrt{\frac{\omega^{2} \lambda^{2}}{4} + 1 - \omega}\right)^{2}.
+\]
+Setting $\alpha = -1$ in Definition 4.13, it is obvious that if $\lambda$ is an eigenvalue of $-D^{-1}(A_{L} + A_{R})$, then $-\lambda$ also is an eigenvalue of $-D^{-1}(A_{L} + A_{R})$. Therefore, since we are interested only in the spectral radius of $B(\omega)$, we can confine our considerations to
+\[
+\mu = \left(\frac{\omega | \lambda |}{2} + \sqrt{\frac{\omega^{2} \lambda^{2}}{4} + 1 - \omega}\right)^{2}.
+\]
+Because of $|\lambda| < 1$, the quadratic equation
+\[
+\omega^{2} \lambda^{2} - 4 \omega + 4 = 0
+\]
+has two real solutions, and only one of them belongs to the interval $(0,2)$, namely
+\[
+\omega_{0} (\lambda) = \frac{2}{1 + \sqrt{1 - \lambda^{2}}} \geq 1.
+\]
+This implies that
+\[
+\omega^{2} \lambda^{2} - 4 \omega + 4 \geq 0, \quad 0 <   \omega \leq \omega_{0} (\lambda).
+\]
+% Source PDF p. 78
+
+Therefore, we have
+\[
+| \mu (\omega) | = \left(\frac{\omega | \lambda |}{2} + \sqrt{\frac{\omega^{2} \lambda^{2}}{4} + 1 - \omega}\right)^{2}, \quad 0 <   \omega \leq \omega_{0} (\lambda).\tag{4.9}
+\]
+For $\omega_0(\lambda) < \omega < 2$ the eigenvalues are complex, with
+\[
+| \mu (\omega) | = \omega - 1, \quad \omega_{0} (\lambda) <   \omega <   2.\tag{4.10}
+\]
+From the expressions (4.9) and (4.10) it can be seen that $|\mu(\omega)|$ is monotonically nondecreasing with respect to $|\lambda|$. Hence
+\[
+\rho [ B (\omega) ] = \left\{ \begin{array}{l l} \left(\frac{\omega \Lambda}{2} + \sqrt{\frac{\omega^{2} \Lambda^{2}}{4} + 1 - \omega}\right)^{2}, & 0 <   \omega \leq \omega_{0} (\Lambda), \\ \omega - 1, & \omega_{0} (\Lambda) <   \omega <   2. \end{array} \right.\tag{4.11}
+\]
+The function
+\[
+f (\omega) := \frac{\omega \Lambda}{2} + \sqrt{\frac{\omega^{2} \Lambda^{2}}{4} + 1 - \omega}
+\]
+has the properties $f(0) = 1$ and
+\[
+f^{\prime} (\omega) = \frac{\Lambda}{2} + \frac{\omega \Lambda^{2} - 2}{2 \sqrt{\omega^{2} \Lambda^{2} + 4 - 4 \omega}} <   0.
+\]
+The latter follows from
+\[
+\Lambda^{2} (4 - 4 \omega + \omega^{2} \Lambda^{2}) <   4 - 4 \omega \Lambda^{2} + \omega^{2} \Lambda^{4} = (2 - \omega \Lambda^{2})^{2}.
+\]
+Therefore, the spectral radius described by (4.11) is strictly monotonically decreasing for $0 < \omega < \omega_{0}$ and strictly monotonically increasing for $\omega_{0} < \omega < 2$ (see Figure 4.1). Since $\rho[B(0)] = \rho[B(2)] = 1$, we finally obtain that $\rho[B(\omega)] < 1$ for all $0 < \omega < 2$ and that $\rho[B(\omega)]$ assumes its minimum for $\omega = \omega_{0}(\Lambda)$ with value $\rho[B(\omega_{0}(\Lambda))] = \omega_{0}(\Lambda) - 1$. $\square$
+\par
+% Source PDF p. 78
+
+\noindent\textbf{Corollary 4.16} Under the assumptions of Theorem 4.15 the Gauss-Seidel method converges twice as fast as the Jacobi method.
+
+\noindent\emph{Proof.} From (4.8) we observe that $\mu = \lambda^2$ for $\omega = 1$; i.e., we have
+\[
+\rho [ B (1) ] = \{\rho [ - D^{- 1} (A_{L} + A_{R}) ] \}^{2}
+\]
+for the spectral radii of the Gauss–Seidel matrix $B(1)$ and the Jacobi matrix $-D^{-1}(A_{L}+A_{R})$. Now the statement follows from the observation that by the a priori estimate of Theorem 3.48 the number N of iterations required for a desired accuracy is inversely proportional to the modulus of the logarithm of the spectral radius; i.e.,
+\[
+\frac{N (\mathrm{Gauss-Seidel})}{N (\mathrm{Jacobi})} \approx \frac{\ln \rho [ - D^{- 1} (A_{L} + A_{R}) ]}{\ln \rho [ B (1) ]} = \frac{1}{2},
+\]
+and this proves the assertion.
+
+% Source PDF p. 79
+
+\begin{center}\includegraphics[width=.72\linewidth,height=.39\textheight,keepaspectratio]{images/6cb07fce225945e9f4f942a295bf65c5d9ac94b7b086ae380041b13463c03660.jpg}\end{center}
+
+\noindent\textbf{FIGURE 4.1.} Spectral radius for SOR
+\par
+% Source PDF p. 79
+
+\noindent\textbf{Example 4.17} For the tridiagonal matrix A from Example 4.5 we have
+\[
+\frac{N (\mathrm{SOR})}{N (\mathrm{Jacobi})} \approx \frac{\pi}{4 (n + 1)}
+\]
+for the optimal relaxation parameter.
+
+\noindent\emph{Proof.} Using the trigonometric addition theorem
+\[
+\frac{1}{2} \sin \frac{\pi j (k - 1)}{n + 1} + \frac{1}{2} \sin \frac{\pi j (k + 1)}{n + 1} = \cos \frac{\pi j}{n + 1} \sin \frac{\pi j k}{n + 1},
+\]
+it can be seen that the Jacobi matrix
+\[
+- D^{- 1} (A_{L} + A_{R}) = \frac{1}{2} \left( \begin{array}{c c c c c c} 0 & 1 & & & & \\ 1 & 0 & 1 & & & \\ & 1 & 0 & 1 & & \\ . & . & . & . & . & . \\ & & & 1 & 0 & 1 \\ & & & & 1 & 0 \end{array} \right)
+\]
+corresponding to Example 4.5 has the eigenvalues
+\[
+\lambda_{j} = \cos {\frac{\pi j}{n + 1}}, \quad j = 1, \dots , n,
+\]
+and associated eigenvectors $v_{j}$ with components
+\[
+v_{j, k} = \sin \frac{\pi j k}{n + 1}, \quad k = 1, \dots , n, \quad j = 1, \dots , n.
+\]
+Hence,
+\[
+\Lambda = \rho [ - D^{- 1} (A_{L} + A_{R}) ] = \cos {\frac{\pi}{n + 1}} \approx 1 - \frac{\pi^{2}}{2 (n + 1)^{2}}
+\]
+% Source PDF p. 80
+
+and
+\[
+- \ln \rho [ - D^{- 1} (A_{L} + A_{R}) ] \approx \frac{\pi^{2}}{2 (n + 1)^{2}}.
+\]
+From Theorem 4.15 we obtain
+\[
+\omega_{\mathrm{opt}} = \frac{2}{1 + \sin \frac{\pi}{n + 1}}
+\]
+and
+\[
+\rho [ B (\omega_{\mathrm{opt}}) ] = \frac{1 - \sin \frac{\pi}{n + 1}}{1 + \sin \frac{\pi}{n + 1}} \approx 1 - \frac{2 \pi}{n + 1},
+\]
+whence
+\[
+- \ln \rho [ B (\omega_{\mathrm{opt}}) ] \approx \frac{2 \pi}{n + 1}
+\]
+follows. This concludes the proof.
+
+For example, for n = 30 the optimal SOR method is about forty times as fast as the Jacobi method. Note that the improvement on the speed of convergence improves as n increases. The fact that in Example 4.17, and, more generally, in almost all linear systems arising in the discretization of boundary value problems, the optimal relaxation parameter has the property $\omega > 1$ explains why the method is known as the overrelaxation method.
+\par
+

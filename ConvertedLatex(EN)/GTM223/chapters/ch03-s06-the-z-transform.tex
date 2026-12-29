@@ -1,0 +1,384 @@
+\section*{3.6 The \(Z\) transform}\addcontentsline{toc}{section}{3.6 The \texorpdfstring{\(Z\)}{Z} transform}
+% Source PDF p. 69
+
+In this section we sketch the theory of a discrete analogue of the Laplace transform. We have so far been considering functions $t \mapsto f(t)$, where t is a real variable (mostly thought of as representing time). Now, we shall think of t as a variable that only assumes the values 0, 1, 2, $\ldots$, i.e., non-negative integer values. In applications, this is sometimes more realistic than considering a continuous variable; it corresponds to taking measurements at equidistant points in time.
+
+A function of an integer variable is mostly written as a sequence of numbers. This will be the way we do it, at least at the beginning of the section. Let $\{a_{n}\}_{n=0}^{\infty}$ be a sequence of numbers. We form the infinite series
+
+\[
+\VolumeFit{$\displaystyle
+A (z) = \sum_{n = 0}^{\infty} \frac{a_{n}}{z^{n}} = \sum_{n = 0}^{\infty} a_{n} z^{- n}.
+$}
+\]
+
+If the series is convergent for some z, then it converges absolutely outside of some circle in the complex plane. More precisely, the domain of convergence is a set of the type $|z| > \sigma$, where $0 \leq \sigma \leq \infty$. (It may also happen that the series converges at certain points on the circle $|z| = \sigma$, but this is rarely of any importance.) Power series of this kind, that may encompass both positive and negative powers of z, are called LAURENT series. (A particular case is Taylor series that do not contain any negative powers of z; in the present situation we are considering a reversed case, with no positive powers.) A necessary and sufficient condition for the series to converge at all is that there exist constants M and R such that $|a_{n}| \leq MR^{n}$ for all n. This condition is analogous to the condition of exponential growth for functions to have a Laplace transform.
+
+The function $A(z)$ is called the Z transform of the sequence $\{a_{n}\}_{n=0}^{\infty}$. It can be employed to solve certain problems concerning sequences, in a manner that is largely analogous to the way that Laplace transforms can be used for solving problems for ordinary functions. Important applications occur in the theory of electronics, systems engineering, and automatic control.
+
+When working with the Z transformation, one should be familiar with the geometric series. Recall that this is the series
+
+\[
+\VolumeFit{$\displaystyle
+\sum_{n = 0}^{\infty} w^{n},
+$}
+\]
+
+where w is a real or complex number. It is convergent precisely if $|w| < 1$, and its sum is then $1/(1 - w)$. This fact is used “in both directions,” as the following example shows.
+\par
+% Source PDF p. 70
+
+\textbf{Example 3.20.} If $a_{n} = 1$ for all $n \geq 0$, the $Z$ transform is
+
+\[
+\VolumeFit{$\displaystyle
+\sum_{n = 0}^{\infty} \frac{1}{z^{n}} = \sum_{n = 0}^{\infty} \left(\frac{1}{z}\right)^{n} = \frac{1}{1 - \frac{1}{z}} = \frac{z}{z - 1},
+$}
+\]
+
+which is convergent for all z such that $|z| > 1$. On the other hand, if $\lambda$ is a nonzero complex number, we can rewrite the function $B(z) = z/(z - \lambda)$ in this way:
+
+\[
+\VolumeFit{$\displaystyle
+B (z) = \frac{z}{z - \lambda} = \frac{1}{1 - \frac{\lambda}{z}} = \sum_{n = 0}^{\infty} \left(\frac{\lambda}{z}\right)^{n} = \sum_{n = 0}^{\infty} \frac{\lambda^{n}}{z^{n}}, \quad | z | > | \lambda |,
+$}
+\]
+
+which shows that $B(z)$ is the transform of the sequence $b_{n} = \lambda^{n} (n \geq 0)$. (Here we actually use the fact that Laurent expansions are unique, which implies that two different sequences cannot have the same transform.) \ensuremath{\square}
+
+We next present a simple, but typical, problem where the transform can be used.
+\par
+% Source PDF p. 70
+
+\textbf{Example 3.21.} If we know that $a_0 = 1$, $a_1 = 2$ and
+
+\[
+\VolumeFit[.85\linewidth]{$\displaystyle
+a_{n + 2} = 3 a_{n + 1} - 2 a_{n}, \qquad n = 0, 1, 2, \ldots ,
+$}\tag{3.9}
+\]
+
+find a formula for $a_{n}$.
+
+An equation of the type (3.9) is often called a difference equation. In many respects, it is analogous to a differential equation: if differential equations are used for the description of processes taking place in “continuous time,” difference equations can do the corresponding thing in “discrete time.”
+
+To solve the problem in Example 3.21, we multiply the formula (3.9) by $z^{-n}$ and add up for $n = 0, 1, 2, \ldots$:
+
+\[
+\VolumeFit[.85\linewidth]{$\displaystyle
+\sum_{n = 0}^{\infty} a_{n + 2} z^{- n} = 3 \sum_{n = 0}^{\infty} a_{n + 1} z^{- n} - 2 \sum_{n = 0}^{\infty} a_{n} z^{- n}.
+$}\tag{3.10}
+\]
+
+Now we introduce the $Z$ transform of the sequence $\{a_n\}_{n=0}^{\infty}$:
+
+\[
+\VolumeFit[.85\linewidth]{$\displaystyle
+A (z) = \sum_{n = 0}^{\infty} a_{n} z^{- n} = 1 + \frac{2}{z} + \frac{a_{2}}{z^{2}} + \frac{a_{3}}{z^{3}} + \dots .
+$}\tag{3.11}
+\]
+
+We notice that, firstly,
+
+\[
+\VolumeFit{$\displaystyle
+\begin{array}{c} \sum_{n = 0}^{\infty} a_{n + 1} z^{- n} = \sum_{k = 1}^{\infty} a_{k} z^{- (k - 1)} = z \left(\sum_{k = 1}^{\infty} a_{k} z^{- k}\right) = z \left(\sum_{n = 0}^{\infty} a_{n} z^{- n} - a_{0}\right) \\ = z (A (z) - 1), \end{array}
+$}
+\]
+
+and, secondly,
+
+% Source PDF p. 71
+
+\[
+\VolumeFit{$\displaystyle
+\begin{array}{c} \sum_{n = 0}^{\infty} a_{n + 2} z^{- n} = \sum_{k = 2}^{\infty} a_{k} z^{- (k - 2)} = z^{2} \left(\sum_{k = 2}^{\infty} a_{k} z^{- k}\right) \\ = z^{2} \left(\sum_{n = 0}^{\infty} a_{n} z^{- n} - a_{0} - \frac{a_{1}}{z}\right) = z^{2} \bigg (A (z) - 1 - \frac{2}{z} \bigg). \end{array}
+$}
+\]
+
+Thus, the equation (3.10) can be written as
+
+\[
+\VolumeFit{$\displaystyle
+z^{2} \left(A (z) - 1 - \frac{2}{z}\right) = 3 z (A (z) - 1) - 2 A (z),
+$}
+\]
+
+from which $A(z)$ can be solved. After simplification we have
+
+\[
+\VolumeFit{$\displaystyle
+A (z) = \frac{z}{z - 2}.
+$}
+\]
+
+We saw in the preceding example that this is the $Z$ transform of the sequence
+
+\[
+\VolumeFit{$\displaystyle
+a_{n} = 2^{n}, \quad n = 0, 1, 2, \dots .
+$}
+\]
+
+We can check the result by returning to the statement of the problem: $a_0 = 1$ and $a_1 = 2$ are all right; and if $a_n = 2^n$ and $a_{n+1} = 2^{n+1}$, then
+
+\[
+\VolumeFit{$\displaystyle
+3 a_{n + 1} - 2 a_{n} = 3 \cdot 2^{n + 1} - 2 \cdot 2^{n} = 3 \cdot 2^{n + 1} - 2^{n + 1} = 2 \cdot 2^{n + 1} = 2^{n + 2},
+$}
+\]
+
+which is also right.
+
+In the example, it is obvious from the beginning that the solution is unique. If $a_{0}$ and $a_{1}$ are given, the formula (3.9) produces the subsequent values of the $a_{n}$ in an unequivocal way. In general, problems about number sequences are often uniquely determined in the same manner. However, just as for the Laplace transform, the Z transform cannot be expected to give solutions if these are very fast-growing sequences.
+
+We take a closer look at the correspondence between sequences $\{a_{n}\}_{n=0}^{\infty}$ and their Z transforms $A(z)$. In order to have an efficient notation we write $a=\{a_{n}\}_{n=0}^{\infty}$ and $A=\mathcal{Z}[a]$. Thus, Z denotes a mapping from (a subset of) the set of number sequences to the set of Laurent series convergent outside of some circle.
+\par
+% Source PDF p. 71
+
+\textbf{Example 3.22.} We have already seen that if $a = \{\lambda^n\}_0^\infty$, then
+
+\[
+\VolumeFit{$\displaystyle
+\mathcal{Z} [ a ] (z) = \sum_{n = 0}^{\infty} \lambda^{n} z^{- n} = \frac{z}{z - \lambda}, \quad | z | > | \lambda |.
+$}
+\]
+\par
+% Source PDF p. 71
+
+\textbf{Example 3.23.} If $a = \{1 / n! \}_{0}^{\infty}$, then $\mathcal{Z}[a](z) = \sum_{n=0}^{\infty} \frac{z^{-n}}{n!} = e^{1/z}$, $|z| > 0$.
+\par
+% Source PDF p. 72
+
+\textbf{Example 3.24.} The sequence $a = \{n!\}_{0}^{\infty}$ has no $Z$ transform, because the series $\sum_{n=0}^{\infty} n! z^{-n}$ diverges for all $z$.
+
+As stated at the beginning of this section, a sufficient (and actually necessary) condition for $A(z)$ to exist is that the numbers $a_{n}$ grow at most exponentially: $|a_{n}| \leq MR^{n}$ for some numbers M and R. It is easy to see that this condition implies the convergence of the series for all z with $|z| > R$.
+
+Some computational rules for the transformation Z have been collected in the following theorem. In the interest of brevity we introduce some notation for operations on number sequences (which can be viewed as functions $N \rightarrow C$). If we let $a = \{a_n\}_{n=0}^\infty$ and $b = \{b_n\}_{n=0}^\infty$, we write $a + b = \{a_n + b_n\}_{n=0}^\infty$; and if furthermore $\lambda$ is a complex number, we put $\lambda a = \{\lambda a_n\}_{n=0}^\infty$. We also agree to write
+
+\[
+\VolumeFit{$\displaystyle
+A = \mathcal{Z} [ a ], \quad B = \mathcal{Z} [ b ].
+$}
+\]
+
+The “radius of convergence” of the Z transform of a is denoted by $\sigma_{a}$: this means that the series is convergent for $|z| > \sigma_{a}$ (and divergent for $|z| < \sigma_{a}$).
+\par
+% Source PDF p. 72
+
+\textbf{Theorem 3.7} (i) The transformation $\mathcal{Z}$ is linear, i.e.,
+
+\[
+\VolumeFit{$\displaystyle
+\begin{array}{c} \mathcal{Z} [ \lambda a ] (z) = \lambda \mathcal{Z} [ a ] (z), \qquad | z | > \sigma_{a}, \\ \mathcal{Z} [ a + b ] (z) = \mathcal{Z} [ a ] (z) + \mathcal{Z} [ b ] (z), \quad | z | > \max (\sigma_{a}, \sigma_{b}). \end{array}
+$}
+\]
+
+(ii) If $\lambda$ is a complex number and $b_{n} = \lambda^{n}a_{n}$, $n = 0,1,2,\ldots$, then
+
+\[
+\VolumeFit{$\displaystyle
+B (z) = A (z / \lambda), \quad | z | > \lambda \sigma_{a}.
+$}
+\]
+
+(iii) If $k$ is a fixed integer $> 0$ and $b_{n} = a_{n + k}, n = 0,1,2,\ldots$, then
+
+\[
+\VolumeFit{$\displaystyle
+\begin{array}{c} B (z) = z^{k} \left(A (z) - a_{0} - \frac{a_{1}}{z} - \dots - \frac{a_{k - 1}}{z^{k - 1}}\right) \\ = z^{k} A (z) - a_{0} z^{k} - a_{1} z^{k - 1} - \dots - a_{k - 1} z, \qquad | z | > \sigma_{a}. \end{array}
+$}
+\]
+
+(iv) Conversely, if $k$ is a positive integer and $b_{n} = a_{n - k}$ for $n \geq k$ and $b_{n} = 0$ for $n < k$, then $B(z) = z^{-k}A(z)$.
+
+(v) If $b_{n} = na_{n}$, $n = 0,1,2,\ldots$, then
+
+\[
+\VolumeFit{$\displaystyle
+B (z) = - z A^{\prime} (z), \quad | z | > \sigma_{a}.
+$}
+\]
+
+\textbf{Proof.} The assertions follow rather immediately from the definitions. We saw a couple of cases of (iii) in Example 3.21 above. We content ourselves by sketching the proofs of (ii) and (v). For (ii) we find
+
+\[
+\VolumeFit{$\displaystyle
+B (z) = \sum_{n = 0}^{\infty} b_{n} z^{- n} = \sum_{n = 0}^{\infty} \lambda^{n} a_{n} z^{- n} = \sum_{n = 0}^{\infty} a_{n} \left(\frac{z}{\lambda}\right)^{- n} = A (z / \lambda).
+$}
+\]
+
+% Source PDF p. 73
+
+And as for (v), the right-hand side is
+
+\[
+\VolumeFit{$\displaystyle
+- z \cdot \frac{d}{d z} \sum_{n = 0}^{\infty} a_{n} z^{- n} = - z \sum_{n = 0}^{\infty} (- n) a_{n} z^{- n - 1} = \sum_{n = 0}^{\infty} n a_{n} z^{- n} = \text{left - hand side.}
+$}
+\]
+\par
+% Source PDF p. 73
+
+\textbf{Example 3.25.} Example 3.23 and rule (ii) give us the transform of the sequence $\{\lambda^n / n!\}_{0}^{\infty}$, viz.,
+
+\[
+\VolumeFit{$\displaystyle
+\Lambda (z) = e^{1 / (z / \lambda)} = e^{\lambda / z}.
+$}
+\]
+
+When solving problems concerning the Z transform, you should have a table at hand, containing rules of computation as well as actual transforms. Such a table is included at the end of this book (p. 250).
+\par
+% Source PDF p. 73
+
+\textbf{Example 3.26.} Find a formula for the so-called FIBONACCI numbers, which are defined by $f_{0}=f_{1}=1$, $f_{n+2}=f_{n+1}+f_{n}$ for $n\geq0$.
+
+Solution. Let $F = \mathcal{Z}[f]$. If we $Z$ -transform the recursion formula, using (iii) from the theorem, we get
+
+\[
+\VolumeFit{$\displaystyle
+z^{2} F (z) - z^{2} - z = (z F (z) - z) + F (z),
+$}
+\]
+
+whence $(z^{2} - z - 1)F(z) = z^{2}$ and
+
+\[
+\VolumeFit{$\displaystyle
+F (z) = \frac{z^{2}}{z^{2} - z - 1} = z \cdot \frac{z}{z^{2} - z - 1}.
+$}
+\]
+
+In order to recover $f_{n}$, a good idea would be to expand into partial fractions, in the hope that simple expressions could be looked up in the table on page 250. A closer look at this table reveals, however, that it would be a good thing to have a z in the numerator of the partial fractions, instead of just a constant. Thus, here we have peeled off a factor z from $F(z)$ and proceed to expand the remaining expression:
+
+\[
+\VolumeFit{$\displaystyle
+{\frac{F (z)}{z}} = {\frac{z}{z^{2} - z - 1}} = {\frac{A}{z - \alpha}} + {\frac{B}{z - \beta}},
+$}
+\]
+
+where
+
+\[
+\VolumeFit{$\displaystyle
+\alpha = \frac{1 + \sqrt{5}}{2}, \quad \beta = \frac{1 - \sqrt{5}}{2}, \quad A = \frac{\sqrt{5} + 1}{2 \sqrt{5}}, \quad B = \frac{\sqrt{5} - 1}{2 \sqrt{5}}.
+$}
+\]
+
+This gives
+
+\[
+\VolumeFit{$\displaystyle
+F (z) = \frac{A z}{z - \alpha} + \frac{B z}{z - \beta}
+$}
+\]
+
+% Source PDF p. 74
+
+and from the table we conclude that
+
+\[
+\VolumeFit{$\displaystyle
+f_{n} = A \alpha^{n} + B \beta^{n} = \frac{\sqrt{5} + 1}{2 \sqrt{5}} \left(\frac{1 + \sqrt{5}}{2}\right)^{n} + \frac{\sqrt{5} - 1}{2 \sqrt{5}} \left(\frac{1 - \sqrt{5}}{2}\right)^{n}.
+$}
+\]
+
+This can be rewritten as
+
+\[
+\VolumeFit{$\displaystyle
+f_{n} = \frac{1}{\sqrt{5}} \left[ \left(\frac{1 + \sqrt{5}}{2}\right)^{n + 1} - \left(\frac{1 - \sqrt{5}}{2}\right)^{n + 1} \right], \quad n = 0, 1, 2, \ldots .
+$}
+\]
+
+(In spite of all the appearances of $\sqrt{5}$ in the expression, it is an integer for all $n \geq 0$.)
+
+As you can see in this example, the method of expanding rational functions into partial fractions can be useful in dealing with Z transforms, provided one starts out by securing an extra factor z to be reintroduced in the numerators after the expansion.
+
+If a and b are two number sequences, we can form a third sequence, c, called the convolution of a and b, by writing
+
+\[
+\VolumeFit{$\displaystyle
+c_{n} = \sum_{k = 0}^{n} a_{n - k} b_{k} = \sum_{k = 0}^{n} a_{k} b_{n - k}, \quad n = 0, 1, 2, \dots .
+$}
+\]
+
+One writes $c = a * b$, and we also permit ourselves to write things like $c_n = (a * b)_n$. We determine the $Z$ transform $C = \mathcal{Z}[c]$:
+
+\[
+\VolumeFit{$\displaystyle
+\begin{array}{r l} & C (z) = \sum_{n = 0}^{\infty} \sum_{k = 0}^{n} a_{n - k} b_{k} z^{- n} = \sum_{k = 0}^{\infty} \sum_{n = k}^{\infty} a_{n - k} b_{k} z^{- n} \\ & \qquad = \sum_{k = 0}^{\infty} \sum_{n = k}^{\infty} a_{n - k} z^{- (n - k)} b_{k} z^{- k} = \sum_{k = 0}^{\infty} b_{k} z^{- k} \sum_{n = k}^{\infty} a_{n - k} z^{- (n - k)} \\ & \qquad = \sum_{k = 0}^{\infty} b_{k} z^{- k} \sum_{m = 0}^{\infty} a_{m} z^{- m} = A (z) B (z). \end{array}
+$}
+\]
+
+The manipulations of the double series are permitted for $|z| > \max(\sigma_a, \sigma_b)$, because in that region everything converges absolutely.
+
+This notion of convolution appears in, e.g., control theory, if a system is considered in discrete time (see Appendix A).
+\par
+% Source PDF p. 74
+
+\textbf{Example 3.27.} Find $x(t), t = 0,1,2,\ldots$, from the equation
+
+\[
+\VolumeFit{$\displaystyle
+\sum_{k = 0}^{t} 3^{- k} x (t - k) = 2^{- t}, \quad t = 0, 1, 2, \ldots .
+$}
+\]
+
+% Source PDF p. 75
+
+Solution. The left-hand side is the convolution of x and the function $t \mapsto (1/3)^{t}$, so that taking Z transforms of both members gives
+
+\[
+\VolumeFit{$\displaystyle
+{\frac{z}{z - {\frac{1}{3}}}} \cdot X (z) = {\frac{z}{z - {\frac{1}{2}}}}.
+$}
+\]
+
+(We have used the result of Example 3.22.) We get
+
+\[
+\VolumeFit{$\displaystyle
+z) = \frac{z - \frac{1}{3}}{z - \frac{1}{2}} = \frac{z}{z - \frac{1}{2}} - \frac{1}{3} \cdot \frac{1}{z - \frac{1}{2}},
+$}
+\]
+
+and, using Example 3.22 and rule (iv) of Theorem 3.7, we see that
+
+\[
+\VolumeFit{$\displaystyle
+x (t) = \left\{ \begin{array}{l l} 1 & \mathrm{for} t = 0, \\ \left(\frac{1}{2}\right)^{t} - \frac{1}{3} \cdot \left(\frac{1}{2}\right)^{t - 1} & \mathrm{for} t \geq 1. \end{array} \right.
+$}
+\]
+
+The final expression can be rewritten as
+
+\[
+\VolumeFit{$\displaystyle
+x (t) = \left(\frac{1}{2} - \frac{1}{3}\right) \cdot \left(\frac{1}{2}\right)^{t - 1} = \frac{1}{6} \cdot 2^{1 - t} = \frac{1}{3} \cdot 2^{- t}, \quad t \geq 1.
+$}
+\]
+
+In a final example, we indicate a way of viewing the Z transform as a particular case of the Laplace transform. Here we use translates of the Dirac delta “function,” as in Sec. 3.5.
+\par
+% Source PDF p. 75
+
+\textbf{Example 3.28.} Let $\{a_n\}_{n=0}^{\infty}$ be a sequence having a $Z$ transform $A(z)$, and define a function $f$ by
+
+\[
+\VolumeFit{$\displaystyle
+f (t) = \sum_{n = 0}^{\infty} a_{n} \delta_{n} (t) = \sum_{n = 0}^{\infty} a_{n} \delta (t - n).
+$}
+\]
+
+The convergence of this series is no problem, because for any particular t at most one of the terms is different from zero. Its Laplace transform must be
+
+\[
+\VolumeFit{$\displaystyle
+\widetilde{f} (s) = \sum_{n = 0}^{\infty} \int_{0 -}^{\infty} e^{- s t} a_{n} \delta (t - n) d t = \sum_{n = 0}^{\infty} a_{n} e^{- n s} = \sum_{n = 0}^{\infty} a_{n} \left(e^{s}\right)^{- n} = A \left(e^{s}\right).
+$}
+\]
+
+Thus, via a change of variable $z = e^{s}$, the two transforms are more or less the same thing.
+\par
+

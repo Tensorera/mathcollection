@@ -1,0 +1,104 @@
+\subsection*{8.1.2 Subgradient Algorithm}\addcontentsline{toc}{subsection}{8.1.2 Subgradient Algorithm}
+% Source PDF p. 338
+
+To use the Lagrangian dual bound in a branch-and-bound algorithm, we need to compute $z_{LD}$ or at least approximate it from above. Let $\{v^{k}\}_{k\in K}$ denote the extreme points of $\mathrm{conv}(Q)$ and let $\{r^h\}_{h\in H}$ denote its extreme rays. Let $P:=\{\lambda\in\mathbb{R}_+^{m_1}:(c-\lambda A_1)r^h\leq 0$ for all $h\in H\}$. By (8.4),
+
+% Source PDF p. 339
+
+\[
+z _ {L D} = \min _ {\lambda \in P} \max _ {k \in K} c v ^ {k} + \lambda (b ^ {1} - A _ {1} v ^ {k}).\tag{8.8}
+\]
+
+Therefore we need to solve a problem of the form
+
+\[
+\min _ {\lambda \in P} g (\lambda)\tag{8.9}
+\]
+
+where P is a polyhedron and g is a convex nondifferentiable function (Corollary 8.3).
+
+For any convex function $g : R^{n} \to R$, the vector $s \in R^{n}$ is a subgradient of g at point $\lambda^{*} \in R^{n}$ if
+
+\[
+(\lambda - \lambda^ {*}) s \leq g (\lambda) - g (\lambda^ {*}) \quad \text { for   all } \lambda \in \mathbb {R} ^ {n}.
+\]
+
+Every convex function g has a subgradient at every point of its domain (the proof is left as an exercise, see Exercise 8.9). Note that, if g is differentiable at $\lambda^{*}$, then the subgradient of g at $\lambda^{*}$ is uniquely defined and it is the gradient of g at $\lambda^{*}$. In general, the set of subgradients of g at a point $\lambda^{*}$ is a convex set. Note that, if the zero vector is a subgradient of g at $\lambda^{*}$, then $g(\lambda^{*}) \leq g(\lambda)$ for all $\lambda \in R^{n}$, and therefore $\lambda^{*}$ is a minimizer of g. Conversely, if $\lambda^{*}$ is a minimizer of g, then $g(\lambda) - g(\lambda^{*}) \geq 0$ for all $\lambda \in R^{n}$, and therefore the zero vector is a subgradient at $\lambda^{*}$, but $\lambda^{*}$ may have other nonzero subgradients.
+
+Subgradients are easily available in our case, as shown by the following proposition.
+\par
+% Source PDF p. 339
+
+\textbf{Proposition 8.10.} If $x^{*}$ is an optimal solution of $LR(\lambda^{*})$ as defined in (8.2), then $s^{*} := b^{1} - A_{1}x^{*}$ is a subgradient of the function $z_{LR}$ at point $\lambda^{*}$.
+
+\[
+\lambda \geq 0
+\]
+
+\[
+\begin{array}{r c l} z _ {L R} (\lambda) & \geq & c x ^ {*} + \lambda (b ^ {1} - A _ {1} x ^ {*}) = c x ^ {*} + \lambda^ {*} (b ^ {1} - A _ {1} x ^ {*}) + (\lambda - \lambda^ {*}) (b ^ {1} - A _ {1} x ^ {*}) \\ & = & z _ {L R} (\lambda^ {*}) + (\lambda - \lambda^ {*}) s ^ {*}. \end{array}
+\]
+
+For example, for the Lagrangian relaxation of the uncapacitated facility location problem given in (8.6), a subgradient of the function $z_{LR}$ at $\lambda$ is given by $s_{i} = 1 - \sum_{j} y_{ij}(\lambda)$, $i = 1, \ldots, m$, where $y(\lambda)$ is defined in Proposition 8.7. For the Lagrangian relaxation of the traveling salesman problem defined in (8.7), a subgradient of the function $z_{LR}$ at $\lambda$ is given by $s_{i} = 2 - |\delta(i) \cap T|$ for all $i \in V \setminus \{1\}$, where T is a minimum-cost 1-tree with respect to $\lambda$.
+
+% Source PDF p. 340
+
+A simple idea to minimize $g(\lambda)$ is to take steps in a direction opposite to a current subgradient direction. Since we want $\lambda \in P$, we project onto P at each iteration. We denote by $\operatorname{proj}_{P}(\lambda)$ the projection of $\lambda$ onto P, that is, the point $\lambda' \in P$ at minimum Euclidean distance from $\lambda$. In practice, P is often a simple set such as the nonnegative orthant, in which case the projection step is straightforward. We will show that, for an appropriate choice of the step size, such a scheme converges to an optimum.
+
+Subgradient algorithm for $\min_{\lambda\in P}g(\lambda)$:
+
+Step 1 (initialization) Choose a starting point $\lambda^1\in P$, set $g_{best}^{1}:= g(\lambda^{1})$, and set the iteration counter $t:= 1$.
+
+Step 2 (finding a subgradient) Choose a subgradient $s^t$ of $g$ at point $\lambda^t$. If $s^t = 0$, stop: $\lambda^t$ is optimal. Otherwise, go to Step 3.
+
+Step 3 (step size) Let $\lambda^{t + 1} = \mathrm{proj}_P(\lambda^t -\alpha_ts^t)$ for some $\alpha_{t} > 0$. Set $g_{best}^{t + 1} = \min \{g_{best}^t,g(\lambda^{t + 1})\}$. Increment $t$ by 1. If $t$ is greater than some prespecified iteration limit, stop. Otherwise return to Step 2.
+
+The choice of the step size $\alpha_{t}$ remains to be specified. We will consider several options, some guaranteeing convergence to the optimal value, others guaranteeing fast convergence, albeit not necessarily to an optimum.
+
+We first consider a divergent series $\sum_{t=1}^{\infty}\alpha_{t}=+\infty$ where $\alpha_{t}>0$ converges to 0 as t increases. For example $\alpha_{t}=\frac{1}{t}$ is such a series. Poljak [310] proved that the subgradient algorithm converges to the optimal value with such a choice of $\alpha_{t}$.
+\par
+% Source PDF p. 340
+
+\textbf{Theorem 8.11} (Poljak [310]). Assume that problem (8.9) has finite value $g^*$, and that the length of all subgradients of $g$ is bounded by a constant $S \in \mathbb{R}_+$. If the sequence $(\alpha_t)_{t=1}^\infty$ converges to 0 and $\sum_{t=1}^{+\infty} \alpha_t = +\infty$, then the sequence $(g_{best}^t)_{t=1}^\infty$ generated by the subgradient algorithm converges to $g^*$.
+
+\emph{Proof.} The key to the proof is to study the Euclidean distance of the current point $\lambda$ to an optimal solution $\lambda^{*}$ of (8.9).
+
+\[
+\begin{array}{r c l} \| \lambda^ {t + 1} - \lambda^ {*} \| ^ {2} & = & \| \mathrm{proj} _ {P} (\lambda^ {t} - \alpha_ {t} s ^ {t}) - \lambda^ {*} \| ^ {2} \\ & \leq & \| \lambda^ {t} - \alpha_ {t} s ^ {t} - \lambda^ {*} \| ^ {2} \\ & = & \| \lambda^ {t} - \lambda^ {*} \| ^ {2} - 2 \alpha_ {t} s ^ {t} (\lambda^ {t} - \lambda^ {*}) + \alpha_ {t} ^ {2} \| s ^ {t} \| ^ {2} \\ & \leq & \| \lambda^ {t} - \lambda^ {*} \| ^ {2} - 2 \alpha_ {t} (g (\lambda^ {t}) - g (\lambda^ {*})) + \alpha_ {t} ^ {2} \| s ^ {t} \| ^ {2} \end{array}\tag{8.10}
+\]
+
+(8.11)
+
+% Source PDF p. 341
+
+where (8.10) follows from the fact that $\lambda^{*} \in P$ and that the projection onto a convex set does not increase the distance to points in the set, while (8.11) follows from the definition of subgradient.
+
+Note that $g_{best}^{k} = \min_{t=1,\ldots,k} g(\lambda^{t})$ and $g^{*} = g(\lambda^{*})$. Combining the above inequalities for $t = 1, \ldots, k$, we get
+
+\[
+\| \lambda^ {k + 1} - \lambda^ {*} \| _ {2} ^ {2} \leq \| \lambda^ {1} - \lambda^ {*} \| _ {2} ^ {2} - 2 (\sum_ {t = 1} ^ {k} \alpha_ {t}) (g _ {b e s t} ^ {k} - g ^ {*}) + (\sum_ {t = 1} ^ {k} \alpha_ {t} ^ {2}) S ^ {2}.
+\]
+
+This implies
+
+\[
+g _ {b e s t} ^ {k} - g ^ {*} \leq \frac {\| \lambda^ {1} - \lambda^ {*} \| _ {2} ^ {2} + S ^ {2} (\sum_ {t = 1} ^ {k} \alpha_ {t} ^ {2})}{2 \sum_ {t = 1} ^ {k} \alpha_ {t}}
+\]
+
+Since $\sum_{t=1}^{+\infty}\alpha_t = +\infty$, one can show that $\lim_{k\to+\infty}\frac{\sum_{t=1}^{k}\alpha_t^2}{\sum_{t=1}^{k}\alpha_t} = 0$, thus $\lim_{k\to+\infty}g_{best}^k = g^*$.
+
+However Poljak [310] also proved that convergence is slow. To reach an objective value within a given $\epsilon > 0$ of the optimum value $g^{*}$, $O\left(\frac{1}{\epsilon^{2}}\right)$ iterations are needed.
+
+Nesterov [287] shows how to go from $O(\frac{1}{\epsilon^{2}})$ iterations to $O(\frac{1}{\epsilon})$ by exploiting the special form of the function g, which is the maximum of a finite number of affine functions. Although this direction is promising, we do not discuss it any further in this textbook.
+
+In the context of branch-and-bound algorithms, it may be preferable to get bounds even more quickly than by Nesterov's approach. This motivates the next two schemes for choosing $\alpha_{t}$.
+
+(i) A geometric series $\alpha_{t} := \alpha_{0}\rho^{t}$ where $0 < \rho < 1$. Poljak [310] proved that the subgradient algorithm converges fast in this case, but not necessarily to an optimum solution. The Lagrangian relaxation bound obtained this way is a valid bound for use in a branch-and-bound algorithm (Proposition 8.1). The following variation of (i) works well in practice:
+
+(ii) $\alpha_{t} := \frac{(g(\lambda^{t}) - g^{*})\rho_{t}}{||s^{t}||^{2}}$ where $g^{*}$ is a target value, usually a lower bound (obtained, for example, from a feasible solution to the integer program), and $\rho_{0} = 2$,
+
+$\rho_{t}:=\left\{\begin{array}{ll}\frac{\rho_{t-1}}{2}&\quad\text{if the objective value }g(\lambda_{t})\text{ did not improve for }K\text{ consecutive}\\ &\quad\text{iterations},\\ \rho_{t-1}&\quad\text{otherwise.}\end{array}\right.$
+
+Choosing K around 7 seems to work well in practice but the best choice may depend on the application. There is clearly an empirical component in choosing a “good” step size $\alpha_{t}$, the goal being to obtain good upper bounds fast.
+\par
+

@@ -1,0 +1,254 @@
+\chapter*{Chapter 13 Gödel's Incompleteness Theorems}\addcontentsline{toc}{chapter}{Chapter 13 Gödel's Incompleteness Theorems}\markboth{Chapter 13 Gödel's Incompleteness Theorems}{Chapter 13 Gödel's Incompleteness Theorems}
+% Source PDF p. 215
+
+Mathematical Logic developed rapidly in the early part the twentieth century motivated largely by three central problems in the foundations of mathematics.
+
+(1) Does every mathematical truth about the natural numbers have a meaningful finitistic proof? While it is arguable what a “finitistic proof” is, one precise way of saying this is that there is a reasonably simple natural set of axioms, all of which we understand to be true in N, from which we can derive all truths about the natural numbers. For example, Peano Arithmetic (PA) would be a good candidate—arguably, every result proved in either classical number theory or combinatorics about the natural numbers can be formalized in PA. Is every sentence that is true in N provable in PA?
+
+(2) (Conservation Problem): If a mathematical truth about $\mathbb{N}$ can be proved by strong methods (say, using set theoretic methods), then must it also be provable by finitistic methods?
+
+(3) (Consistency Problem): Can we give a finitistic proof of the consistency of our methods?
+
+Hilbert's Program was an attempt to provide positive answers to these questions. Gödel showed that all of this is impossible.
+\par
+% Source PDF p. 215
+
+\noindent\textbf{Theorem 13.1} (First Incompleteness Theorem) There is a sentence $\phi$ such that $\mathbb{N} \models \phi$ and $\mathrm{PA} \nvdash \phi$. Indeed, if $T$ is a recursively axiomatized theory such that $T \supseteq \mathrm{PA}$ and $\mathbb{N} \models T$, then there is a sentence $\phi$ such that $T \nvdash \phi$ and $T \nvdash \neg \phi$.
+
+\footnotetext[1]{There is an issue here of what we mean for a set of sentences to be computable (or later in this chapter, computably enumerable or arithmetic). To make these precise we need the idea of Gödel codes which we will see later in the chapter, but for the moment, as we have done in earlier chapters, we use the informal notion that there is an algorithm that decides if $\phi \in T$.}
+
+% Source PDF p. 216
+
+(Second Incompleteness Theorem) Let $T$ be as above. Then $T$ does not prove the consistency of $T$.
+
+The First Incompleteness Theorem shows that (1) will fail. The Second Incompleteness Theorem shows that Consistency Problem fails. Using set theory we can show that Peano Arithmetic is consistent. Thus the Conservation Problem fails as well.
+
+In this chapter we begin by proving the First Incompleteness Theorem using ideas from Chap. 11 and results we prove here about definability in N. Later we will introduce Gödel's ideas of coding formulas and proofs, give Gödel's original proof of the First Incompleteness Theorem, and sketch the proof of the Second Incompleteness Theorem. We conclude with a discussion of the Hilbert–Bernays formalization of the Completeness Theorem in Peano Arithmetic and Kreisel's use of this to give another proof of the Second Incompleteness Theorem.
+
+Let $\mathcal{L} = \{+, \cdot, <, 0, 1\}$ be the language of arithmetic.
+
+For $n\in \mathbb{N}$, let $\widehat{n}$ denote the $\mathcal{L}$-term $\underbrace{1 + \ldots + 1}_{\text{}}$
+
+\[
+\underbrace {1 + \ldots + 1} _ {n - \text { times }}.
+\]
+\par
+% Source PDF p. 216
+
+\noindent\textbf{Definition 13.2} We say that an L-theory T represents $A \subseteq N^{k}$ if there is an L-formula $\phi_{A}(v_{1},\ldots,v_{k})$ such that:
+
+(i) If $(n_1, \ldots, n_k) \in A$, then $T \vdash \phi_A(\widehat{n}_1, \ldots, \widehat{n}_k)$.
+
+(ii) If $(n_1, \ldots, n_k) \notin A$, then $T \vdash \neg \phi_A(\widehat{n}_1, \ldots, \widehat{n}_k)$.
+
+Furthermore, we say that $T$ represents $f:\mathbb{N}^k\to \mathbb{N}$ if there is an $\mathcal{L}$-formula $\phi_f(\overline{v},w)$ such that:
+
+(i) If $f(n_{1},\ldots ,n_{k}) = m$, then $T\vdash \phi_f(\widehat{n}_1,\dots ,\widehat{n}_k,\widehat{m})$.
+
+(ii) If $f(n_{1},\ldots ,n_{k})\neq m$, then $T\vdash \neg \phi_f(\widehat{n}_1,\dots ,\widehat{n}_k,\widehat{m})$.
+
+The key step is to show that Peano Arithmetic represents all primitive recursive functions—indeed, all computable partial functions. In fact, we only need a very weak fragment of Peano Arithmetic, which we will call $PA^{-}$. Let $PA^{-}$ be the L-theory asserting the following basic properties of the natural numbers:
+
+\noindent\textbullet\enspace Addition and multiplication are commutative and associative.
+
+\textbullet{} The distributive law
+
+\noindent\textbullet\enspace $\forall x (x + 0 = x \land x \cdot 0 = 0 \land x \cdot 1 = x)$.
+
+\noindent\textbullet\enspace < is a linear order.
+
+\noindent\textbullet\enspace $\forall x (x = 0 \lor 0 < x)$.
+
+\noindent\textbullet\enspace $\forall x \neg (0 < x \land x < 1)$.
+
+\noindent\textbullet\enspace $\forall x\forall y\forall z (x < y \to x + z < y + z)$.
+
+% OCR page-note fragment: $\phi \in T$
+
+% OCR page-note fragment: done in earlier chapters, we use the informal notion that there is an algorithm that decides if $\phi \in T$.
+
+% Source PDF p. 217
+
+\noindent\textbullet\enspace $\forall x\forall y\forall z[(x<y\land0<z)\to x\cdot z<y\cdot z]$.
+
+\textbullet{} $\forall x\forall y [x < y \rightarrow \exists z x + z = y].$
+
+Models of $PA^{-}$ are the nonnegative parts of discrete ordered rings.
+
+The next lemma will be our key tool.
+\par
+% Source PDF p. 217
+
+\noindent\textbf{Lemma 13.3} (Representation Lemma) $\mathrm{PA}^{-}$ represents every primitive recursive function.
+
+If $f: \mathbb{N}^k \to \{0,1\}$ is the characteristic function of $A \subseteq \mathbb{N}^k$ and $\phi_f(\overline{v}, w)$ represents $f$, then $\phi_f(\overline{v}, \widehat{1})$ represents $A$. Thus $\mathrm{PA}^-$ also represents all primitive recursive relations.
+
+For some applications, we can get by with a simpler corollary.
+\par
+% Source PDF p. 217
+
+\noindent\textbf{Corollary 13.4} (Weak Representation Lemma) The graph of every primitive recursive function is definable in N.
+
+\noindent\textit{Proof} If $\phi$ represents f, then
+
+\[
+f (\overline {{m}}) = n \Leftrightarrow \mathbb {N} \models \phi (\widehat {\overline {{m}}}, \widehat {n}).
+\]
+
+So, $\phi$ defines the graph of f.
+
+We will postpone the proof of the Representation Lemma for the moment and first show how we can apply it and the results of Chap. 11 to prove the First Incompleteness Theorem.
+
+Suppose $A \subseteq \mathbb{N}$ is $\Sigma_n^0$. Say,
+
+\[
+x \in A \Leftrightarrow \exists y _ {1} \forall y _ {2} \dots Q y _ {n} R (x, \overline {{y}}),
+\]
+
+where $R$ is recursive and $Q$ is $\exists$ if $n$ is odd and $\forall$ if $n$ is even. Let $R = W_{e}$. Then
+
+\[
+\overline {{x}} \in R \Leftrightarrow \exists s T (e, \overline {{x}}, s),
+\]
+
+where $T$ is Kleene's $T$-predicate (see Definition 10.3). Then
+
+\[
+x \in A \Leftrightarrow \exists y _ {1} \forall y _ {2} \dots Q y _ {n} \exists s T (e, x, \overline {{y}}, s).
+\]
+
+Let $\psi_A(v)$ be the formula
+
+\[
+\exists y _ {1} \forall y _ {2} \dots Q y _ {n} \exists s \phi_ {T} (\widehat {e}, v, \overline {{y}}, s),
+\]
+
+where $\phi_T$ is the formula which represents $T$.
+
+It is clear that
+
+\[
+n \in A \Leftrightarrow \mathbb {N} \models \psi_ {A} (\widehat {n}),
+\]
+
+% Source PDF p. 218
+
+i.e., $\psi_{A}$ defines A. We have proved that every arithmetic set is definable. Note that we proved the converse in Exercise 11.18.
+\par
+% Source PDF p. 218
+
+\noindent\textbf{Proposition 13.5} $A \subseteq \mathbb{N}^k$ is arithmetic if and only if it is definable in $\mathbb{N}$.
+
+Recall that $\mathrm{Th}(\mathbb{N}) = \{\psi : \mathbb{N} \models \psi\}$. The function
+
+\[
+n \mapsto \psi_ {A} (\widehat {n})
+\]
+
+gives a many-one reduction of $A$ to $\operatorname{Th}(\mathbb{N})$.
+
+We can now deduce a strong form of the First Incompleteness Theorem.
+\par
+% Source PDF p. 218
+
+\noindent\textbf{Theorem 13.6} Th(N) is not arithmetic.
+
+\noindent\textit{Proof} Suppose $\mathrm{Th}(\mathbb{N})$ is $\Sigma_n^0$. By Proposition 11.28, there is a $\Sigma_{n+1}^0$ set $A$ which is not $\Sigma_n^0$. By the above arguments, $A \leq_m \mathrm{Th}(\mathbb{N})$, and by Proposition 11.17 vi), $A \in \Sigma_n^0$, a contradiction.
+\par
+% Source PDF p. 218
+
+\noindent\textbf{Corollary 13.7} If $T \supseteq \mathrm{PA}^{-}$ is a recursively axiomatized $\mathcal{L}$-theory such that $\mathbb{N} \models T$, there is $\phi$ such that $\mathbb{N} \models \phi$ and $T \not\models \phi$. In particular, PA is incomplete.
+
+\noindent\textit{Proof} If T is recursively axiomatized, then $\{\phi : T \vdash \phi\}$ is a computably enumerable subset of Th(N). Since Th(N) is not computably enumerable, there is a sentence $\phi$ such that Nmodels $\phi$ but $T \not\models \phi$. $□$
+
+Note that these results needed only the Weak Representation Lemma. The next version of the Incompleteness Theorem weakens the assumption that $N \models T$ but assumes $T \supseteq PA$ and uses more of the force of the Representation Lemma.
+
+Let $T \supseteq PA$ be recursively axiomatized. Let
+
+\[
+P (T) = \{\phi : T \vdash \phi \} \mathrm{and} R (T) = \{\phi : T \vdash \neg \phi \}
+\]
+
+be the sentences provable and refutable from T. Note that since T is recursively axiomatized, $P(T)$ and $R(T)$ are computably enumerable. Moreover, if T is consistent, then $P(T)$ and $R(T)$ are disjoint. Recall from 11.13 that two disjoint computably enumerable sets A and B are computably inseparable if there is no computable C with $A \subseteq C$ and $B \cap C = \emptyset$.
+\par
+% Source PDF p. 218
+
+\noindent\textbf{Theorem 13.8} (Rosser's Incompleteness Theorem) If $T \supseteq \mathrm{PA}$ is consistent and recursively axiomatizable, then $P(T)$ and $R(T)$ are computably inseparable. It follows that $T$ is incomplete.
+
+\noindent\textit{Proof} We argue the latter point first. If $T$ is complete and $\phi$ is a sentence, then
+
+\[
+\phi \not \in P (T) \Leftrightarrow \phi \in R (T).
+\]
+
+% Source PDF p. 219
+
+Thus the complement of $P(T)$ is also computably enumerable, and hence $P(T)$ is computable. But this contradicts the computable inseparability of $P(T)$ and $R(T)$.
+
+Note that to prove the computable inseparability of $P(T)$ and $R(T)$, it suffices to show that $P(\mathrm{PA})$ and $R(\mathrm{PA})$ are computably inseparable since
+
+\[
+P (\mathrm{PA}) \subseteq P (T), R (\mathrm{PA}) \subseteq R (T) \text { and } P (T) \cap R (T) = \emptyset .
+\]
+
+Thus any set that separates $P(T)$ and $R(T)$ also separates $P(\mathrm{PA})$ and $R(\mathrm{PA})$. For i = 0, 1, let $A_{i}(e, x, s)$ be the primitive recursive relation asserting that “$\phi_{e}(x)$ halts in at most s steps with output i,” and let $\psi_{i}(u, v, w)$ be an L-formula representing $A_{i}$ in PA $^{-}$.
+
+Let $\theta_0(x)$ be the formula
+
+\[
+\exists y \left(\psi_ {0} (x, x, y) \land \forall z <   y \lnot \psi_ {1} (x, x, z)\right),
+\]
+
+and let $\theta_{1}(x)$ be the formula
+
+\[
+\exists y \left(\psi_ {1} (x, x, y) \land \forall z \leq y \neg \psi_ {0} (x, x, z)\right).
+\]
+
+Intuitively, $\theta_{0}(e)$ says that we find a witness that $\phi_{e}(e)=0$ at least as soon as we find a witness that $\phi_{e}(e)=1$, and $\theta_{1}(e)$ says that we see $\phi_{e}(e)=1$ before we see $\phi_{e}(e)=0.^{2}$
+
+Note that $\mathrm{PA}^{-}\vdash\forall x\neg(\theta_{0}(x)\land\theta_{1}(x))$.
+
+\[
+\text { Claim } \mathrm{PA} \vdash \forall x [ \exists y (\psi_ {0} (x, x, y) \vee \psi_ {1} (x, x, y)) \rightarrow (\theta_ {0} (x) \vee \theta_ {1} (x)) ].
+\]
+
+If $\exists y$ ($\psi_0(x,x,y) \vee \psi_1(x,x,y)$), then using induction in PA, there is a least $y_0$ such that
+
+\[
+\psi_ {0} (x, x, y _ {0}) \vee \psi_ {1} (x, x, y _ {0}).
+\]
+
+If $\psi_0(x,x,y_0)$, then $\theta_0(x)$; otherwise, $\theta_1(x)$.
+
+Let $A = \{e \in \mathbb{N} : \phi_e(e) = 0\}$ and $B = \{e \in \mathbb{N} : \phi_e(e) = 1\}$. By Theorem 11.14, $A$ and $B$ are computably inseparable.
+
+Suppose for purposes of contradiction that there is a computable set of sentences C such that $P(\mathrm{PA}) \subseteq C$ and $C \cap R(\mathrm{PA}) = \emptyset$. Let
+
+\[
+D = \{e \in \mathbb {N}: \theta_ {0} (\widehat {e}) \in C \}.
+\]
+
+Clearly D is computable. We claim that D separates A and B.
+
+% OCR page-note fragment: $\phi_e(e)$
+
+% OCR page-note fragment: $\mathcal{M} \models \psi_0(e, e, s) \land \psi_1(e, e, t)$.
+
+\footnotetext[2]{Note that if $\phi_{e}(e)$ does not halt, it is still possible that in a nonstandard model M we might find nonstandard s and t with $\mathcal{M} \models \psi_0(e, e, s) \land \psi_1(e, e, t)$.}
+
+% Source PDF p. 220
+
+Let $e \in A$. There is $s \in N$ such that $A_0(e, e, s)$ and $\neg A_1(e, e, t)$ for all $t \leq s$. Since $\psi_i$ represents $A_i$,
+
+\[
+\mathrm{PA} ^ {-} \vdash \psi_ {0} (e, e, s) \text {   and   for   all   } t \leq s \mathrm{PA} ^ {-} \vdash \psi_ {1} (e, e, t).
+\]
+
+It follows that $\mathrm{PA}^{-}\vdash \theta_0(e)$ and $e\in D$.
+
+A similar argument shows that if $e \in B$, then $\mathrm{PA}^{-} \vdash \theta_{1}(e)$. Hence $\mathrm{PA} \nmid \theta_{0}(e)$, so $e \notin D$. Thus D separates A and B, a contradiction, since they are computably inseparable. $□$
+
+In particular, there is no complete consistent recursively axiomatized $T \supseteq PA$. On the other hand, Corollary 12.27 shows that there are arithmetic complete extensions of PA, and the Low Basis Theorem 12.30 shows these can even be taken low.
+\par
+

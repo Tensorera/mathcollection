@@ -1,0 +1,90 @@
+\section*{DECODING WITH A CYCLIC CODE}\addcontentsline{toc}{section}{DECODING WITH A CYCLIC CODE}
+% Source PDF p. 363
+
+Since a cyclic code is a linear code, we can decode using the polynomial form of syndrome decoding. Let C be a cyclic code. If $c(x) \in C$ is the codeword sent and $u(x)$ is the received polynomial, then $err(x) = u(x) - c(x)$ is the error polynomial. The weight of a polynomial is the number of nonzero coefficients.
+
+Definition Let $C = \langle g(x) \rangle$ be a cyclic [n,n-r]-code. The syndrome of a polynomial $u(x)$, denoted by $\text{syn}(u(x))$, is the remainder upon dividing $u(x)$ by $g(x)$, that is,
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \mathrm{u} (\mathrm{x}) = \mathrm{q} (\mathrm{x}) \mathrm{g} (\mathrm{x}) + s y n (\mathrm{u} (\mathrm{x})), \quad \deg (s y n (\mathrm{u} (\mathrm{x})) <   \mathrm{r}$}
+\]
+
+In the exercises, we ask the reader to show that this definition of syndrome coincides with the definition of syndrome given for linear codes in Chapter 5.
+
+As expected, a received polynomial $u(x)$ is a codeword if and only if its syndrome is the zero polynomial. Also, two polynomials have the same syndrome if and only if they lie in the same coset of C. Thus, the polynomial form of syndrome decoding is analogous to the vector form. Let us continue Example 7.5.1.
+
+% Source PDF p. 364
+
+\par\noindent\begin{adjustbox}{center,max totalsize={\linewidth}{.88\textheight}}
+\small\begin{tabular}{*{2}{c}}\toprule
+\multicolumn{2}{c}{Table 7.5.1} \\
+coset leader & syndrome \\
+0 & 0 \\
+1 & 1 \\
+x & x \\
+ $x^{2}$  &  $x^{2}$  \\
+ $x^{3}$  &  $x + 1$  \\
+ $x^{4}$  &  $x^{2} + x$  \\
+ $x^{5}$  &  $x^{2} + x + 1$  \\
+ $x^{6}$  &  $x^{2} + 1$  \\ \bottomrule
+\end{tabular}\end{adjustbox}\par
+
+Example 7.5.2 Since the code $\mathfrak{H}_2(3)$ is single-error-correcting, it is capable of correcting all error polynomials of weight at most 1. Hence, the coset leaders and corresponding syndromes are
+
+If, for example, the polynomial $u(x) = x^{6} + x + 1$ is received, we compute its syndrome
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \mathrm{x} ^ {6} + \mathrm{x} + 1 = (\mathrm{x} ^ {3} + \mathrm{x} + 1) (\mathrm{x} ^ {3} + \mathrm{x} + 1) + (\mathrm{x} ^ {2} + \mathrm{x})$}
+\]
+
+Since $\text{syn}(u(x)) = x^{2} + x$, Table 7.5.1 shows that the coset leader is $a(x) = x^{4}$, and so we decode $u(x)$ as
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \mathbf {c} (\mathbf {x}) = \mathbf {u} (\mathbf {x}) - \mathbf {a} (\mathbf {x}) = \mathbf {x} ^ {6} + \mathbf {x} ^ {4} + \mathbf {x} + 1$}
+\]
+
+The main practical difficulty with syndrome decoding is that coset leader-syndrome decoding tables become quite long. However, we can take advantage of the fact that the code in question is cyclic as follows.
+
+Suppose we have a method for decoding the leading coefficient of any received word, which for the purposes of this discussion is the coefficient of $x^{n-1}$, regardless of whether or not that coefficient is nonzero. Then, if $u(x)$ is received, we can decode its leading coefficient, perform a cyclic shift modulo $x^{n}-1$, and decode the new leading coefficient, which is the coefficient of $x^{n-2}$ in $u(x)$. Repeating this process will decode the entire received word. The reason that this method may save time is that we only need those rows of the coset leader-syndrome table that contain coset leaders of degree n-1.
+\par
+% Source PDF p. 364
+
+Example 7.5.3 Referring to Example 7.5.2, the only coset leader of weight 1 and degree n-1=6 is $x^{6}$, and so we need only a one-row table
+
+% Source PDF p. 365
+
+\par\noindent\begin{adjustbox}{center,max totalsize={\linewidth}{.88\textheight}}
+\small\begin{tabular}{*{2}{c}}\toprule
+coset leader & syndrome \\
+ $x^{6}$  &  $x^{2} + 1$  \\ \bottomrule
+\end{tabular}\end{adjustbox}\par
+
+As in Example 7.5.2, suppose we receive $u(x) = x^6 + x + 1$. Since $syn(u(x)) = x^2 + x$ is not in the table, we assume that the leading coefficient of $u(x)$ is correct.
+
+Then we shift $\mathbf{u}(\mathbf{x})$
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \mathrm{x} \left(\mathrm{x} ^ {6} + \mathrm{x} + 1\right) \bmod \left(\mathrm{x} ^ {7} - 1\right) = \mathrm{x} ^ {2} + \mathrm{x} + 1$}
+\]
+
+and compute its syndrome, which is just $x^{2} + x + 1$. Again this is not in the table, and so the coefficient of $x^{5}$ in $u(x)$ is assumed to be correct. Shifting again and computing the syndrome gives
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \mathrm{x} (\mathrm{x} ^ {2} + \mathrm{x} + 1) = \mathrm{x} ^ {3} + \mathrm{x} ^ {2} + \mathrm{x} = (\mathrm{x} ^ {3} + \mathrm{x} + 1) + \mathrm{x} ^ {2} + 1$}
+\]
+
+Since the syndrome $x^{2} + 1$ is in the table, we deduce that the coefficient of $x^{4}$ in $u(x)$ is incorrect. Continuing in this manner, we decode $u(x)$ as $x^{6} + x^{4} + x + 1$, just as before.
+
+The encoding and decoding of cyclic codes can be achieved using linear switching circuits, which can perform polynomial multiplication and division over finite fields quite efficiently. We will not discuss such circuits in this book, but refer the interested reader to Peterson and Weldon (1972). Suffice it to say that the following theorem, whose proof we leave as an exercise, can sometimes be used to advantage when implementing syndrome decoding using linear circuits.
+\par
+% Source PDF p. 365
+
+Theorem 7.5.6 (Meggitt (1960)) Let $C = \langle g(x) \rangle$ be a cyclic code in $R_n$. For any polynomial $u(x) \in R_n$,
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \operatorname{syn} [ \mathrm{xu} (\mathrm{x}) \mod (\mathrm{x} ^ {\mathrm{n}} - 1) ] = \operatorname{syn} (\mathrm{xsyn} (\mathrm{u} (\mathrm{x})))$}
+\]
+
+In words, the cyclic shift of $u(x)$, taken modulo $x^{n}-1$, and the cyclic shift of the syndrome of $u(x)$ both have the same syndrome. $\square$
+\par
+

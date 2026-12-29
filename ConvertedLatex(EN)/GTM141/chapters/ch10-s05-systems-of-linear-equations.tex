@@ -1,0 +1,286 @@
+\section*{10.5 Systems of Linear Equations}\addcontentsline{toc}{section}{10.5 Systems of Linear Equations}
+% Source PDF p. 502
+
+Recall that by a ring, we always mean a commutative ring with unity. Let $R$ be a ring. We will write $R[\underline{Y}]$ for $R[Y_1, \ldots, Y_n]$. Suppose $f_1, \ldots, f_m \in R[\underline{Y}]$ are such that for $1 \leq j \leq m$, the polynomial $f_j$ is either the zero polynomial or has total degree less than or equal to 1, i.e.,
+
+\[
+\fitformula{T (f _ {j}) \subseteq \{Y _ {1}, \dots , Y _ {n}, 1 \}}
+\]
+
+% Source PDF p. 503
+
+if $f_{j}$ is not the zero polynomial. Then
+
+\[
+\fitformula{f _ {j} = 0 \quad (1 \leq j \leq m)}
+\]
+
+is called a system of linear equations over the ring R. More explicitly, a system of linear equations can be written in the form
+
+\[
+\fitformula{\begin{array}{r l r} {a _ {1 1} Y _ {1} + a _ {1 2} Y _ {2} + \dots + a _ {1 n} Y _ {n} + b _ {1}} & = & 0 \\ {a _ {2 1} Y _ {1} + a _ {2 2} Y _ {2} + \dots + a _ {2 n} Y _ {n} + b _ {2}} & = & 0 \\ & \vdots \\ {a _ {m 1} Y _ {1} + a _ {m 2} Y _ {2} + \dots + a _ {m n} Y _ {n} + b _ {m}} & = & 0 \end{array}}
+\]
+
+with $a_{ji}, b_{j} \in R$. A solution of such a system is a common zero of the $f_{j}$ in $R^{n}$. The problem of solving the system is thus the problem of determining all common zeroes of the $f_{j}$ in $R^{n}$. In this context, the variables $Y_{1}, \ldots, Y_{n}$ are referred to as unknowns. The system is called homogeneous if $b_{j} = 0$ for $1 \leq j \leq m$, inhomogeneous otherwise. In the latter case, the system obtained by replacing each $b_{j}$ with 0 is referred to as the associated homogeneous system.
+
+A solution of a system of linear equations over R is by definition an element of $R^{n}$. Viewing $R^{n}$ as an R-module in the sense of Example 3.28 (iv), we obtain the following results on the set of solutions of the system. The proofs are straightforward from the definitions.
+\par
+% Source PDF p. 503
+
+\noindent\textbf{Lemma 10.63} Let $S \subseteq R^{n}$ be the set of all solutions of a given system of linear equations over a ring R, and let $S_{0}$ be the set of solutions of the associated homogeneous system. Then the following hold:
+
+(i) $S_0$ is a submodule of $R^n$.
+
+(ii) If $S \neq \emptyset$, then $S = \{c + d \mid d \in S_0\}$ for every $c \in S$.
+
+(iii) If $S \neq \emptyset$, then $|S| = 1$ iff $S_0 = \{0\}$.
+
+With the notation of the lemma, the problem of solving a system of linear equations can now be made more precise. We must first decide if S is non-empty, and if so, we must produce an element of S and a set of generators for the R-module $S_{0}$.
+
+The main purpose of this section is to show how Gröbner bases can be employed to solve this problem when R is a polynomial ring over a field. Before doing so, we will discuss the “classical” case, where R is a field. We mention that the theory of Gröbner bases is, in a sense, inappropriate here: the theory of systems of linear equations over a field really belongs with the theory of finite-dimensional vector spaces, and actual implementations should be specifically tailored to the problem. However, it is interesting to see how Gröbner basis theory also provides the complete algorithmic solution. As a matter of fact, our results on polynomial reduction alone will suffice here.
+
+% Source PDF p. 504
+
+In view of (iii) of the previous lemma, the set of all solutions of a homogeneous system of linear equations over a field is a subspace of the K-vector space $K^{n}$; we will refer to it as the solution space of the system. The following lemma basically says that the algorithm REDUCTION of Proposition 5.30, when applied to a set of polynomials of total degree at most 1, becomes the classical Gaussian elimination algorithm.
+\par
+% Source PDF p. 504
+
+\noindent\textbf{Lemma 10.64} Let $K$ be a computable field, and suppose
+
+\[
+\fitformula{F = \{f _ {1}, \dots , f _ {m} \} \subseteq K [ \underline {{{Y}}} ]}
+\]
+
+is a set of non-zero polynomials of total degree less than or equal to 1. Let $\leq$ be a term order on $T(\underline{Y})$ that satisfies $Y_{n} < \cdots < Y_{1}$. Then with $G = \text{REDUCTION}(F)$, the following hold:
+
+(i) $F$ and $G$ have the same zeroes in $K^n$. In particular, if $1 \in G$, then $F$ does not have a zero in $K^n$.
+
+(ii) Each $g \in G$ has total degree less than or equal to 1.
+
+(iii) If $1 \notin G$, then $G$ is of the form $\{g_1, \ldots, g_r\}$ with $r \leq n$, where for $1 \leq j \leq r$, we have $\mathrm{HM}(g_j) = Y_i$ for some $1 \leq i \leq n$. Moreover, $\mathrm{HM}(g_j) \neq \mathrm{HM}(g_k)$ for $1 \leq j < k \leq r$.
+
+(iv) If $1 \notin G$, then a zero of F in $K^{n}$ can be read off from G as follows.
+For $1 \leq j \leq r$, let $g_{j} = a_{j1} Y_{1} + \cdots + a_{jn} Y_{n} + b_{j}$. Let
+
+\[
+\fitformula{N = \{i _ {1}, \dots , i _ {s} \} \subseteq \{1, \dots , n \}}
+\]
+
+be the set of those indices $i$ for which $Y_{i} \notin \mathrm{HT}(G)$. Then the element $\pmb{c} = (c_{1},\ldots ,c_{n})$ of $K^n$ defined by
+
+\[
+\fitformula{c _ {i} = \left\{ \begin{array}{l l} 0 & \text { if } i \in N \\ - b _ {j} \text { where } Y _ {i} = \mathrm{HT} (g _ {j}) & \text { otherwise } \end{array} \right.}
+\]
+
+is a zero of $F$.
+
+(v) If $1 \notin G$, then with the notation of (iv) above, a basis for the solution space of the homogeneous system associated with the system
+
+\[
+\fitformula{f _ {j} = 0 \quad (1 \leq j \leq m)}
+\]
+
+of linear equations is given by $\{\pmb{v}_1, \ldots, \pmb{v}_s\}$, where $\pmb{v}_k = (v_{k1}, \ldots, v_{kn})$ with
+
+\[
+\fitformula{v _ {k i} = \left\{ \begin{array}{l l} 0 & \text {if} \quad i \in N \text {and} i \neq i _ {k} \\ 1 & \text {if} \quad i = i _ {k} \\ - a _ {j i _ {k}} \text {where} Y _ {i} = \mathrm{HT} (g _ {j}) & \text {otherwise.} \end{array} \right.}
+\]
+
+% Source PDF p. 505
+
+Before we prove the lemma, we show how the implied algorithm may be visualized in case $1 \notin G$. Suppose we order the monomials of each $g \in G$ in descending order, then order the elements of G by descending head terms, and finally display G by writing the coefficients of each $g \in G$ in a row. We thus obtain an array of width $n + 1$ and height r which would typically be of the form
+
+\[
+\fitformula{\begin{array}{c c c c c c c c c c c c c c} 1 & & * & * & & & * & & \dots & \dots & * \\ & 1 & * & * & & & * & & \dots & \dots & * \\ & & & & 1 & & * & & \dots & \dots & * \\ & & & & & 1 & * & & \dots & \dots & * \\ & & & & & & & 1 & \dots & \dots & * \\ & & & & & & & & \ddots & \vdots & \vdots \\ , \end{array}}
+\]
+
+where an * stands for a possibly non-zero entry, blank space stands for zeroes, and we have separated the constant coefficients from the linear ones by a vertical line. Next, we insert n - r rows each of which has one entry 1 and all other entries 0 in such a way that the entries on the diagonal of the square to the left of the vertical line all equal 1. Moreover, we switch the sign on all entries except those on the diagonal. This yields the array
+
+\[
+\fitformula{\begin{array}{c c c c c c c c c c c} 1 & & - * & - * & & & - * & & \dots & & - * \\ & 1 & - * & - * & & & - * & & \dots & & - * \\ & & 1 & & & & & & \dots & \\ & & & 1 & & & & & \dots & \\ & & & & 1 & & - * & & \dots & & - * \\ & & & & & 1 & - * & & \dots & & - * \\ & & & & & & 1 & & \dots & \\ & & & & & & & 1 & \dots & & - * \\ & & & & & & & & \ddots & \\ & & & & & & & & & 1 \end{array}}
+\]
+
+Items (iv) and (v) of the lemma now tell us that the rightmost column is a special solution of the system
+
+\[
+\fitformula{f _ {i} = 0 \quad (1 \leq i \leq r),}
+\]
+
+and that a basis of the solution space of the associated homogeneous system is given by the set of all those column vectors that share a diagonal element with one of the newly added rows.
+
+We also mention that in case $1 \in G$, i.e., when there is no solution, the application of REDUCTION destroys all information because it outputs $G = \{1\}$. If one is still interested in the solution space of the associated homogeneous system in this case, then this collapsing can be prevented by homogenizing the input first by means of an additional variable which must be placed less than all others in the term order.
+
+% Source PDF p. 506
+
+\noindent\textit{Proof} of Lemma 10.64 (i) This is immediate from the fact that $F$ and $G$ generate the same ideal in $K[\underline{Y}]$.
+
+(ii) If $f, p, g \in K[\underline{Y}]$ are such that the total degrees of $f$ and $p$ both equal 1 and $f \xrightarrow[p]{\longrightarrow} g$, say $g = f - mp$ with a monomial $m$, then it is easy to see that $m$ must be a constant. It follows easily that REDUCTION applied to a set of polynomials of total degree at most one will produce an output with the same property.
+
+(iii) Suppose $1 \notin G$. Then $\mathrm{HT}(G) \subseteq \{Y_1, \ldots, Y_n\}$ by (ii) above. Since $G$ is reduced, no two elements of $G$ can have the same variable as their head term, and this observation easily implies the claim.
+
+(iv) By (i) above, it suffices to show that $g(\pmb{c}) = 0$ for all $g \in G$. Let $1 \leq j \leq r$, and suppose $\mathrm{HM}(g_j) = Y_l$. Then $a_{jl} = 1$, and since $G$ is reduced, we have $a_{ji} = 0$ whenever $i \neq l$ and $i \notin N$. It follows easily that
+
+\[
+\fitformula{g (\boldsymbol {c}) = \sum_ {i = 1} ^ {n} a _ {j i} c _ {i} + b _ {j} = 1 \cdot (- b _ {j}) + b _ {j} = 0.}
+\]
+
+(v) Let $S_0$ be the solution space in question, and let $S_0'$ be the solution space of the homogeneous system
+
+\[
+\fitformula{a _ {j 1} Y _ {1} + \dots + a _ {j n} Y _ {n} = 0 \quad (1 \leq j \leq r)}
+\]
+
+associated with $\{g_j = 0 \mid 1 \leq j \leq r\}$. We claim that $S_0 = S_0'$. With $c$ as in (iv), we know from the previous lemma that the set of all zeroes of $F$ in $K^n$ equals $c + S_0$, and the set of all zeroes of $G$ in $K^n$ equals $c + S_0'$. From the fact that $F$ and $G$ have the same zeroes in $K^n$, one now easily concludes that indeed $S_0 = S_0'$. We must thus prove that $\{\boldsymbol{v}_1, \ldots, \boldsymbol{v}_s\}$ is a basis of the solution space of
+
+\[
+\fitformula[4em]{h _ {j} = 0 \quad (1 \leq j \leq r),}\tag{*}
+\]
+
+where we have set $h_{j}=a_{j1}Y_{1}+\cdots+a_{jn}Y_{n}$. Note that $\mathrm{HT}(h_{j})=\mathrm{HT}(g_{j})$.
+We begin by showing that $v_{1},\ldots,v_{s}$ are indeed solutions of the homogeneous system (*). To this end, let $1 \leq j \leq r$ and $1 \leq k \leq s$, and suppose $\mathrm{HT}(h_{j}) = Y_{l}$. Recall that here, $a_{jl} = 1$, and $a_{ji} = 0$ whenever $i \neq l$ and $i \notin N$. Discussing the indices i between 1 and n according to whether they are in N or not, one easily proves that
+
+\[
+\fitformula{h _ {j} (\boldsymbol {v} _ {k}) = \sum_ {i = 1} ^ {n} a _ {j i} v _ {k i} = 1 \cdot (- a _ {j i _ {k}}) + a _ {j i _ {k}} \cdot 1 = 0,}
+\]
+
+where the subindexing of $i$ refers to $N = \{i_1, \ldots, i_s\}$ as in the definition of $\pmb{v}_k$. To see that $\{\pmb{v}_1, \ldots, \pmb{v}_s\}$ are linearly independent, suppose
+
+\[
+\fitformula{\sum_ {k = 1} ^ {s} \lambda_ {k} \boldsymbol {v} _ {k} = 0 \quad (\lambda_ {k} \in K).}
+\]
+
+% Source PDF p. 507
+
+This equation holds componentwise, and the $i_{k}$-th component of the equation reads $\lambda_{k}=0$ for $1\leq k\leq r$.
+
+It remains to prove that $\{\pmb{v}_1, \ldots, \pmb{v}_s\}$ is a generating system for the solution space of (*). Suppose $\pmb{d} = (d_1, \ldots, d_n) \in K^n$ is a solution of (*). We claim that
+
+\[
+\fitformula[4em]{\boldsymbol {d} = \sum_ {k = 1} ^ {s} d _ {i _ {k}} \boldsymbol {v} _ {k}.}\tag{**}
+\]
+
+We first prove that this equation holds in the $i$ th component for each $i \in N$. But if $i \in N$, then $i = i_k$ for some $1 \leq k \leq s$, and the $i$ th component reads $d_{i_k} = d_{i_k} \cdot 1$. To see that the equation (** ) actually holds true in its entirety, we may assume w.l.o.g. that the indexing of the elements $g_1, \ldots, g_r$ of $G$ is such that the head terms are in descending order. Then looking at the equations of the system (*) from bottom up, one easily sees that for any solution $e$ of (*), those components $e_i$ of $e$ that satisfy $i \in N$ determine $e$ completely: for $l \notin N$, we must have
+
+\[
+\fitformula{e _ {l} = - \sum_ {i = l + 1} ^ {n} a _ {j i} e _ {i},}
+\]
+
+where $j$ is such that $Y_{l} = \mathrm{HT}(g_{j})$. But the right-hand side of (**) is an element of the solution space of (*) which agrees with $d$ on the $i$ th component for all $i \in N$, and so the two must be equal.
+
+As we have mentioned before in Section 5.5, the output of REDUCTION is already a Gröbner basis here because the head terms are pairwise disjoint; however, this fact is not really relevant in this context.
+\par
+% Source PDF p. 507
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 10.65} Write an algorithm for the computation of the set of solutions of a system of linear equations over a computable field based on the last two lemmas.
+
+\end{exercise}
+
+We will now discuss a type of system of linear equations where Gröbner basis techniques are truly appropriate. It is the case where R is a polynomial ring over a field, say $R = K[X_{1}, \ldots, X_{r}]$, which, as usual, will be denoted by $K[\underline{X}]$. Here, we will move constant coefficients to the right-hand side, so that we are trying to solve a system of the form
+
+\[
+\fitformula{\begin{array}{r c l} a _ {1 1} Y _ {1} + a _ {1 2} Y _ {2} + \dots + a _ {1 n} Y _ {n} & = & b _ {1} \\ a _ {2 1} Y _ {1} + a _ {2 2} Y _ {2} + \dots + a _ {2 n} Y _ {n} & = & b _ {2} \\ & \vdots & (a _ {j i}, b _ {j} \in K [ \underline {{X}} ]). \\ a _ {m 1} Y _ {1} + a _ {n 2} Y _ {2} + \dots + a _ {m n} Y _ {n} & = & b _ {m} \end{array}}
+\]
+
+The case $m = 1$ of one linear equation has been discussed already in Section 6.1. If $m > 1$, then we consider the $K[\underline{X}]$-module $(K[\underline{X}])^m$, which we will once again denote by $M_{mr}^{K}$. For $1 \leq i \leq n$, we define an element $a_j$ of $M_{mr}^{K}$ by setting
+
+\[
+\fitformula{\boldsymbol {a} _ {i} = (a _ {1 i}, \dots , a _ {m i}),}
+\]
+
+% Source PDF p. 508
+
+and we let $\pmb{b} = (b_1, \ldots, b_m)$. Solving the system of linear equations above then amounts to finding values in $K[\underline{X}]$ for the unknowns $Y_1, \ldots, Y_n$ such that the equation
+
+\[
+\fitformula[4em]{Y _ {1} \cdot \boldsymbol {a} _ {1} + \dots + Y _ {n} \cdot \boldsymbol {a} _ {n} = \boldsymbol {b}}\tag{*}
+\]
+
+holds in the module $M_{mr}^{K}$. Such values obviously exist if and only if b lies in the linear span $\text{lin}(a_{1},\ldots,a_{n})$ of $a_{1},\ldots,a_{n}$ in the module $M_{mr}^{K}$. Let us recall from the previous section how this condition can be decided. We let $Z_{1},\ldots,Z_{m}$ be new indeterminates and consider the polynomial ring
+
+\[
+\fitformula{K [ \underline {{{X}}}, \underline {{{Z}}} ] = K [ X _ {1}, \dots , X _ {r}, Z _ {1}, \dots , Z _ {m} ].}
+\]
+
+We then let $\Gamma$ be the grading on $K[\underline{X},\underline{Z}]$ that assigns weight 0 to $X_{1}$, ..., $X_{r}$ and weight 1 to $Z_{1},\ldots,Z_{m}$. We denote by $H_{1}(K[\underline{X},\underline{Z}])$ the subset of $K[\underline{X},\underline{Z}]$ consisting of 0 and all homogeneous polynomials of $\Gamma$-degree 1, i.e.,
+
+\[
+\fitformula{H _ {1} (K [ \underline {{{X}}}, \underline {{{Z}}} ]) = \left\{h _ {1} \cdot Z _ {1} + \dots + h _ {m} \cdot Z _ {m} \mid h _ {1}, \dots , h _ {m} \in K [ \underline {{{X}}} ] \right\}.}
+\]
+
+Then $H_{1}(K[\underline{X},\underline{Z}])$ is a $K[\underline{X}]$-module under the obvious operations, and it is naturally isomorphic to $M_{mr}^{K}$ under the map
+
+\[
+\fitformula{\begin{array}{c c c c} \varphi : & M _ {m r} ^ {K} & \longrightarrow & H _ {1} (K [ \underline {{X}}, \underline {{Z}} ]) \\ & (h _ {1}, \ldots , h _ {m}) & \longmapsto & h _ {1} Z _ {1} + \dots + h _ {m} Z _ {m}. \end{array}}
+\]
+
+In order to decide the condition
+
+\[
+\fitformula{\varphi (\boldsymbol {b}) \in \operatorname{lin} \left(\varphi (\boldsymbol {a} _ {1}), \dots , \varphi (\boldsymbol {a} _ {n})\right),}
+\]
+
+we must compute a 1-Gröbner basis $G$ of $\operatorname{Id}(\varphi(a_1), \ldots, \varphi(a_n))$ in $K[\underline{X}, \underline{Z}]$ and test whether $\varphi(\boldsymbol{b}) \xrightarrow[G]{*} 0$. A positive answer is equivalent to the solvability of (*). If this is the case, then values for $Y_1, \ldots, Y_n$ can be found as follows. For the computation of the 1-Gröbner basis $G = \{g_1, \ldots, g_s\}$, we may employ a truncated version of the extended Gröbner basis algorithm so that for $1 \leq j \leq s$, we obtain representations
+
+\[
+\fitformula{g _ {j} = \sum_ {i = 1} ^ {n} c _ {j i} \cdot \varphi (\boldsymbol {a} _ {i}) \quad (c _ {j i} \in K [ \underline {{{X}}}, \underline {{{Z}}} ]).}
+\]
+
+Moreover, when reducing $\varphi(\boldsymbol{b})$ to 0 modulo $G$, we may let the algorithm REDPOL provide $q_1, \ldots, q_s \in K[\underline{X}, \underline{Z}]$ with
+
+\[
+\fitformula{\varphi (\boldsymbol {b}) = q _ {1} g _ {1} + \dots + q _ {s} g _ {s},}
+\]
+
+and it follows easily that
+
+\[
+\fitformula{\sum_ {j = 1} ^ {s} q _ {j} c _ {j 1} \cdot \varphi (\boldsymbol {a} _ {1}) + \dots + \sum_ {j = 1} ^ {s} q _ {j} c _ {j n} \cdot \varphi (\boldsymbol {a} _ {n}) = \varphi (\boldsymbol {b}).}
+\]
+
+% Source PDF p. 509
+
+We have already mentioned in the previous section that all monomials that occur in the formation of S-polynomials and in reduction steps when computing the 1-Gröbner basis in the present situation are actually in $K[\underline{X}]$, and the same holds true for the monomials that occur in the reduction steps of $\varphi(\boldsymbol{b}) \xrightarrow[G]{*} 0$. This means that for $1 \leq i \leq n$, we have
+
+\[
+\fitformula{\sum_ {j = 1} ^ {s} q _ {j} c _ {j i} \in K [ \underline {{X}} ],}
+\]
+
+and this together with the fact that $\varphi$ is an isomorphism of $K[\underline{X}]$-modules shows that
+
+\[
+\fitformula{Y _ {i} = \sum_ {j = 1} ^ {s} q _ {j} c _ {j i} \quad (1 \leq i \leq n)}
+\]
+
+solves the equation (*).
+
+It remains to discuss the solution of the equation
+
+\[
+\fitformula{Y _ {1} \cdot \boldsymbol {a} _ {1} + \dots + Y _ {n} \cdot \boldsymbol {a} _ {n} = 0,}
+\]
+
+which of course corresponds to the homogeneous system associated to our original system of linear equations over $K[\underline{X}]$. Once again, we use the fact that $\varphi$ is an isomorphism of modules and investigate the equation
+
+\[
+\fitformula[4em]{Y _ {1} \cdot \varphi (\boldsymbol {a} _ {1}) + \dots + Y _ {n} \cdot \varphi (\boldsymbol {a} _ {n}) = 0}\tag{**}
+\]
+
+instead. The $\varphi(a_i)$ are elements of $K[\underline{X},\underline{Z}]$. The results of Section 6.1 tell us how to find the set of all solutions of (**) in $K[\underline{X},\underline{Z}]$: this is precisely the module of syzygies of
+
+\[
+\fitformula{\left(\varphi (\boldsymbol {a} _ {1}), \dots , \varphi (\boldsymbol {a} _ {n})\right)}
+\]
+
+in $K[\underline{X}, \underline{Z}]$. What we are looking for is the intersection of this module with $H_1(K[\underline{X}, \underline{Z}])$. It is now a matter of retracing the proofs of Proposition 6.1 and Theorem 6.4 to see that the following holds. The set of solutions in $K[\underline{X}]$ of (**) is obtained by essentially the same procedure that lead to Theorem 6.4. Instead of a full Gröbner basis computation, however, one uses the truncated one that computes the 1-Gröbner basis w.r.t. $\Gamma$. The elements of $A$ of Theorem 6.4 will then come out to be in $K[\underline{X}]$. As for $B^*$ of the same theorem, one must include in the set $B$ of Proposition 6.1—which $B^*$ is a transformation of—only those $r_{ij}$ that correspond to S-polynomials of $\Gamma$-degree 1.
+\par
+% Source PDF p. 509
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 10.66} Write an algorithm for the solution of systems of linear equations over a polynomial ring $K[\underline{X}]$, where $K$ is a computable field.
+
+\end{exercise}
+\par
+

@@ -1,0 +1,588 @@
+\section*{6.1 Computation of Syzygies}\addcontentsline{toc}{section}{6.1 Computation of Syzygies}
+% Source PDF p. 259
+
+The results of this section will be needed for Proposition 6.33 and its corollary, and then again in Section 10.5. Since Proposition 6.33 and its corollary have no further applications in this book, this section can be skipped for now by those who are mainly interested in ideal theory.
+
+We will use some terminology and notation (but not really any theory) from Section 3.3. Let $R$ be any ring. Then a homogeneous linear equation over $R$ in the indeterminates $Y_{1},\ldots ,Y_{m}$ with coefficients $f_{1},\ldots ,f_{m}\in R$ is an equation of the form
+
+% Source PDF p. 260
+
+\[
+\fitformula[4em]{Y _ {1} f _ {1} + \dots + Y _ {m} f _ {m} = 0.}\tag{1}
+\]
+
+A solution of the equation (1) is any $m$-tuple $(h_1, \ldots, h_m)$ of elements of $R$ with
+
+\[
+\fitformula{h _ {1} f _ {1} + \dots + h _ {m} f _ {m} = 0.}
+\]
+
+Quite obviously, the $m$-tuple $(0, \ldots, 0)$ is always a solution, called the trivial solution; any other solution is called non-trivial.
+
+Let $S \subseteq R^{m}$ denote the set of all solutions of (1). Recall from Section 3.3 that $R^{m}$ forms an R-module under componentwise addition and scalar multiplication. It is easy to see that a scalar multiple of a solution and a sum of two solutions of (1) is again a solution, and thus S is an R-submodule of $R^{m}$. It is clear that S is precisely what we have called the (first) module of syzygies of $(f_{1},\ldots,f_{m})$ in Section 3.3.
+
+The goal of this section is to describe the $R$-module $\pmb{S}$ by specifying a finite set of generators of $\pmb{S}$ for the case that $R$ is a multivariate polynomial ring $K[\underline{X}] = K[X_1, \ldots, X_n]$ over a field $K$, and to compute this set of generators from the coefficients of the equation in case that $K$ is computable. We will approach the problem in two steps. For the first step, we assume that the coefficients $f_1, \ldots, f_m$ of (1) form a Gröbner basis in $K[\underline{X}]$ with respect to some term order; in the second step, we reduce the general problem to the first case by passing from the given coefficients $f_1, \ldots, f_m \in K[\underline{X}]$ to a Gröbner basis of the ideal $\operatorname{Id}(f_1, \ldots, f_m)$.
+
+For the first step, let $F = \{f_1, \ldots, f_m\}$ be a Gröbner basis in $K[\underline{X}]$ with respect to some term order $\leq$ on the set $T = T(X_1, \ldots, X_n)$. To be sure that the set $F$ determines the equation (1), we assume that the coefficients of the given equation are pairwise different; this is certainly a reasonable supposition. Furthermore, it will turn out to be convenient to assume that $F$ is monic, i.e., $\mathrm{HC}(f_i) = 1$ for $1 \leq i \leq m$. If this is not already the case, then we replace $f_i$ by $f_i / \mathrm{HC}(f_i)$ for $1 \leq i \leq m$. It is obvious that if $(h_1, \ldots, h_m)$ is a solution of the modified equation (1), then
+
+\[
+\fitformula{\left(h _ {1} / \mathrm{HC} (f _ {1}), \dots , h _ {m} / \mathrm{HC} (f _ {m})\right)}
+\]
+
+is a solution of the original equation.
+
+For $1 \leq i < j \leq m$, we let
+
+\[
+\fitformula[4em]{p _ {i j} = \operatorname{spol} (f _ {i}, f _ {j}) = s _ {i j} f _ {i} - s _ {j i} f _ {j}}\tag{2}
+\]
+
+with $s_{ij}, s_{ji} \in T$ be the S-polynomial of $f_i$ and $f_j$. Note that the constants appearing in the definition of the S-polynomial equal 1 because F is monic. Each $p_{ij}$ is an element of $\operatorname{Id}(F)$, and so it reduces to 0 modulo the Gröbner basis F of $\operatorname{Id}(F)$. This means that either $p_{ij}$ equals 0, or else there exist, by Proposition 5.22, polynomials $q_{ijk}$ ($1 \leq k \leq m$) such that
+
+% Source PDF p. 261
+
+\[
+\fitformula[4em]{p _ {i j} = \sum_ {k = 1} ^ {m} q _ {i j k} f _ {k} \quad \text { with } \quad \mathrm{HT} (q _ {i j k} f _ {k}) \leq \mathrm{HT} (p _ {i j}) \text {   for   } 1 \leq k \leq m.}\tag{3}
+\]
+
+For simplicity, let us agree to ignore all references to $\mathrm{HT}(q_{ijk}f_k)$ whenever $q_{ijk}=0$; if $p_{ij}=0$, then this convention applies to all $q_{ijk}$ for $1\leq k\leq m$. Subtracting (2) from (3) yields
+
+\[
+\fitformula[4em]{(q_{iji} - s_{ij})f_{i} + (q_{ijj} + s_{ji})f_{j} + \sum_{\substack{k = 1\\ k\neq i,j}}^{m}q_{ijk}f_{k} = 0,}\tag{4}
+\]
+
+and we see that we have found solutions of (1), one for each $(i,j)$ with $1 \leq i < j \leq m$. We are going to prove that this set of solutions is already the desired generating system for the module S of syzygies in question. To this end, we introduce the following notation:
+
+\[
+\fitformula{r _ {i j k} = \left\{ \begin{array}{l l} q _ {i j i} - s _ {i j} & \text { if } \quad k = i \\ q _ {i j j} + s _ {j i} & \text { if } \quad k = j \\ q _ {i j k} & \text { otherwise }, \end{array} \right.}
+\]
+
+and
+
+\[
+\fitformula{\boldsymbol {r} _ {i j} = \left(r _ {i j 1}, \dots , r _ {i j m}\right).}
+\]
+\par
+% Source PDF p. 261
+
+\noindent\textbf{Proposition 6.1} The set $B = \{\boldsymbol{r}_{ij} \mid 1 \leq i < j \leq m\}$ generates $S$ as an $K[\underline{X}]$-module.
+
+\noindent\textit{Proof} Assume for a contradiction that the set $M = S \setminus \text{lin}(B)$ is non-empty. Let $(h_1, \ldots, h_m) \in M$ be such that
+
+\[
+\fitformula{t = \max \left\{\mathrm{HT} (h _ {k} f _ {k}) \mid 1 \leq k \leq m \right\}}
+\]
+
+is minimal w.r.t. the term order $\leq$ in the set
+
+\[
+\fitformula{\left\{\max \left\{\mathrm{HT} \left(g _ {k} f _ {k}\right) \mid 1 \leq k \leq m \right\} \mid \left(g _ {1}, \dots , g _ {m}\right) \in M \right\} \subseteq T.}
+\]
+
+Assume further that among all possible choices that satisfy this requirement, $(h_{1},\ldots,h_{m})$ is such that the cardinality of the set
+
+\[
+\fitformula{J = \{k \mid 1 \leq k \leq m, \mathrm{HT} (h _ {k} f _ {k}) = t \}}
+\]
+
+is minimal. We have
+
+\[
+\fitformula[4em]{\sum_ {k = 1} ^ {m} h _ {k} f _ {k} = 0}\tag{5}
+\]
+
+% Source PDF p. 262
+
+since $(h_1, \ldots, h_m) \in S$, and it follows that the sum of all monomials in this sum that have $t$ as their term equals 0. So the set $J$ must contain at least two different elements, say $i$ and $j$ with $i < j$. This means that
+
+\[
+\fitformula{t = \mathrm{HT} (h _ {i}) \cdot \mathrm{HT} (f _ {i}) = \mathrm{HT} (h _ {j}) \cdot \mathrm{HT} (f _ {j})}
+\]
+
+is a common multiple of $\mathrm{HT}(f_i)$ and $\mathrm{HT}(f_j)$. By the definition of $p_{ij}$ as the S-polynomial of $f_i$ and $f_j$, we know that
+
+\[
+\fitformula{s = s _ {i j} \cdot \mathrm{HT} (f _ {i}) = s _ {j i} \cdot \mathrm{HT} (f _ {j})}
+\]
+
+is the least common multiple of $\mathrm{HT}(f_i)$ and $\mathrm{HT}(f_j)$, and we may conclude that $s$ divides $t$, say $t = us$. With $a_i = \mathrm{HC}(h_i)$, we now add $a_i u$ times (4) to (5) and obtain
+
+\[
+\fitformula{\sum_ {k = 1} ^ {m} (h _ {k} + a _ {i} u r _ {i j k}) f _ {k} = 0.}
+\]
+
+Setting $g_{k} = h_{k} + a_{i}ur_{ijk}$ for $1 \leq k \leq m$, we see that $(g_{1},\ldots ,g_{m})\in S$.
+
+Claim: $\mathrm{HT}(g_{k}f_{k})\leq t$ for $1\leq k\leq m$, and the number of occurrences of t in the sum $g_{1}f_{1}+\cdots+g_{m}f_{m}$ is less than the cardinality of J.
+
+\noindent\textit{Proof:} We first note that (3) together with Exercise 5.47 (ii) implies that $\mathrm{HT}(q_{ijk}f_k) < s$ for all $1 \leq k \leq m$. The claim is an easy consequence of the following three statements. For $k \neq i, j$, we have
+
+\[
+\fitformula{\begin{array}{r c l} \mathrm{HT} (a _ {i} u r _ {i j k} f _ {k}) & = & u \cdot \mathrm{HT} (q _ {i j k} f _ {k}) \\ & <   & u s = t, \end{array}}
+\]
+
+and so $\mathrm{HT}(g_k f_k) \leq t$, and $\mathrm{HT}(h_k f_k) < t$ implies $\mathrm{HT}(g_k f_k) < t$. For $k = j$, we get
+
+\[
+\fitformula{\begin{array}{r c l} \mathrm{HT} (a _ {i} u r _ {i j k} f _ {k}) & = & u \cdot \mathrm{HT} (q _ {i j j} f _ {j} + s _ {j i} f _ {j}) \\ & = & u s = t, \end{array}}
+\]
+
+and so $\mathrm{HT}(g_j f_j) \leq t$. Finally, for $k = i$,
+
+\[
+\fitformula{\begin{array}{r c l} \mathrm{HM} (a _ {i} u r _ {i j i} f _ {i}) & = & a _ {i} u \cdot \mathrm{HM} (q _ {i j i} f _ {i} - s _ {i j} f _ {i}) \\ & = & - a _ {i} u s = - a _ {i} t = - \mathrm{HM} (h _ {i} f _ {i}), \end{array}}
+\]
+
+and so $\mathrm{HT}(g_i f_i) < t$.
+
+By the minimal choice of $(h_1, \ldots, h_m)$, it now follows that $(g_1, \ldots, g_m) \in \operatorname{lin}(B)$. But
+
+\[
+\fitformula{\left(h _ {1}, \dots , h _ {m}\right) = \left(g _ {1}, \dots , g _ {m}\right) - a _ {i} u \cdot r _ {i j},}
+\]
+
+and so $(h_1, \ldots, h_m) \in \operatorname{lin}(B)$ as well, a contradiction. $\square$
+\par
+% Source PDF p. 262
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 6.2} Let $1 \leq i < j \leq m$, and suppose there is $1 \leq k \leq m$ with $k \neq i, j$ and
+
+\[
+\fitformula{\mathrm{HT} (f _ {k}) \mid \operatorname{lcm} \left(\mathrm{HT} (f _ {i}), \mathrm{HT} (f _ {j})\right).}
+\]
+
+Show that $B \setminus \{\boldsymbol{r}_{ij}\}$ still generates $S$. (Hint: Cf. the proof of Proposition 5.70.)
+
+\end{exercise}
+
+% Source PDF p. 263
+
+The special case where $F = \{f_1, \ldots, f_m\}$ is a Gröbner basis being settled, let now $f_1, \ldots, f_m$ be arbitrary polynomials in $K[\underline{X}]$. Let $g_1, \ldots, g_r \in K[\underline{X}]$ be pairwise different such that $G = \{g_1, \ldots, g_r\}$ is a monic Gröbner basis of the ideal $\operatorname{Id}(F)$, and let us denote by $S_F$ and $S_G$ the module of syzygies of $(f_1, \ldots, f_m)$ and $(g_1, \ldots, g_r)$, respectively. We know how to find a generating system for $S_G$, and we are now going to show how this can be used to obtain a generating system for $S_F$. Since $F$ and $G$ generate the same ideal $I$ in $K[\underline{X}]$, we have "forward" and "backward" transformations between these ideal bases, i.e., there exist $c_{ij}, d_{ji} \in K[\underline{X}]$ with
+
+\[
+\fitformula{g _ {i} = \sum_ {j = 1} ^ {m} c _ {i j} f _ {j} \quad \text { for } \quad 1 \leq i \leq r, \quad \text { and }}
+\]
+
+\[
+\fitformula{f _ {j} = \sum_ {i = 1} ^ {r} d _ {j i} g _ {i} \quad \text { for } \quad 1 \leq j \leq m.}
+\]
+
+Composing these transformation both ways, we obtain
+
+\[
+\fitformula{g _ {i} = \sum_ {j = 1} ^ {m} c _ {i j} f _ {j} = \sum_ {j = 1} ^ {m} c _ {i j} \sum_ {k = 1} ^ {r} d _ {j k} g _ {k} = \sum_ {k = 1} ^ {r} \left(\sum_ {j = 1} ^ {m} c _ {i j} d _ {j k}\right) g _ {k}}
+\]
+
+for $1 \leq i \leq r$, and
+
+\[
+\fitformula[4em]{f _ {j} = \sum_ {i = 1} ^ {r} d _ {j i} g _ {i} = \sum_ {i = 1} ^ {r} d _ {j i} \sum_ {l = 1} ^ {m} c _ {i l} f _ {l} = \sum_ {l = 1} ^ {m} \left(\sum_ {i = 1} ^ {r} d _ {j i} c _ {i l}\right) f _ {l}}\tag{6}
+\]
+
+for $1 \leq j \leq m$. Let $\delta_{ij}$ be the Kronecker symbol, i.e., $\delta_{ii} = 1$ and $\delta_{ij} = 0$ for $i \neq j$. There is a certain temptation to conclude from the equations above that
+
+\[
+\fitformula{\sum_ {j = 1} ^ {m} c _ {i j} d _ {j k} = \delta_ {i k} \quad \text { and } \quad \sum_ {i = 1} ^ {r} d _ {j i} c _ {i l} = \delta_ {j l}.}
+\]
+
+Unfortunately, this conjecture is false in general, even when the transformations are obtained from a Gröbner basis computation and polynomial reduction.
+\par
+% Source PDF p. 263
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 6.3} Let $F = \{f_1, f_2\} \subseteq \mathbb{Q}[X, Y, Z]$ with $f_1 = XY + 1$ and $f_2 = XZ + 1$. Use the algorithms EXTGRÖBNER and REDPOL to compute a Gröbner basis $G$ of $F$ w.r.t. the total degree–lexicographical term order (where $X \gg Y \gg Z$), and back-and-forth transformations between $F$ and $G$. Show that these refute the above conjecture.
+
+\end{exercise}
+
+We can, however, rewrite the equation (6) in the form
+
+\[
+\fitformula{\sum_ {l = 1} ^ {m} \left(\delta_ {j l} - \sum_ {i = 1} ^ {r} d _ {j i} c _ {i l}\right) f _ {l} = 0 \quad \text { for } \quad 1 \leq j \leq m.}
+\]
+
+% Source PDF p. 264
+
+Now if we set
+
+\[
+\fitformula{a _ {j l} = \delta_ {j l} - \sum_ {i = 1} ^ {r} d _ {j i} c _ {i l} \quad \text { for } \quad 1 \leq j, l \leq m,}
+\]
+
+then we see that the $m$-tuple $\pmb{a}_j = (a_{j1},\dots ,a_{jm})$ is an element of $\pmb{S}_F$ for $1\leq j\leq m$.
+
+To obtain the desired generating system for $S_F$, we set $A = \{a_1, \ldots, a_m\}$. Let $B = \{b_1, \ldots, b_s\}$ be a generating system for the $K[\underline{X}]$-module $S_G$ of syzygies of $(g_1, \ldots, g_r)$, and let $B^* = \{b_1^*, \ldots, b_s^*\}$ where
+
+\[
+\fitformula{\boldsymbol {b} _ {l} ^ {*} = \left(b _ {l 1} ^ {*}, \dots , b _ {l m} ^ {*}\right) \quad \text { with } \quad b _ {l j} ^ {*} = \sum_ {i = 1} ^ {r} b _ {l i} c _ {i j}}
+\]
+
+for $1 \leq l \leq s$. The proof of the following theorem is based on the fact that we can use the transformations between F and G to transform elements of $S_{F}$ into elements of $S_{G}$ and vice versa. As we will see shortly, $B^{*}$ is in fact a transformation of B to a set of solutions of $S_{F}$.
+\par
+% Source PDF p. 264
+
+\noindent\textbf{Theorem 6.4} $A \cup B^{*}$ is a generating system for the $K[\underline{X}]$-module $S_{F}$ of syzygies of $(f_{1}, \ldots, f_{m})$.
+
+\noindent\textit{Proof} From the fact that $\boldsymbol{b}_{l}=(b_{l1},\ldots,b_{lr})$ are elements of $S_{G}$, we conclude that
+
+\[
+\fitformula{\begin{array}{r c l} 0 & = & \sum_ {i = 1} ^ {r} b _ {l i} g _ {i} = \sum_ {i = 1} ^ {r} b _ {l i} \sum_ {j = 1} ^ {m} c _ {i j} f _ {j} \\ & = & \sum_ {j = 1} ^ {m} \left(\sum_ {i = 1} ^ {r} b _ {l i} c _ {i j}\right) f _ {j} = \sum_ {j = 1} ^ {m} b _ {l j} ^ {*} f _ {j}. \end{array}}
+\]
+
+This shows that $B^{*} \subseteq S_{F}$, and thus $A \cup B^{*} \subseteq S_{F}$. In order to show that $A \cup B^{*}$ generates $S_{F}$ as $K[\underline{X}]$-module, let $\boldsymbol{h} = (h_1, \ldots, h_m) \in S_F$ be arbitrary and define $\boldsymbol{h}_{*} = (h_{*1}, \ldots, h_{*r})$ by
+
+\[
+\fitformula{h _ {* i} = \sum_ {j = 1} ^ {m} h _ {j} d _ {j i}.}
+\]
+
+Then $\pmb{h}\in S_F$ implies
+
+\[
+\fitformula{\begin{array}{r c l} 0 & = & \sum_ {j = 1} ^ {m} h _ {j} f _ {j} = \sum_ {j = 1} ^ {m} h _ {j} \sum_ {i = 1} ^ {r} d _ {j i} g _ {i} \\ & = & \sum_ {i = 1} ^ {r} \left(\sum_ {j = 1} ^ {m} h _ {j} d _ {j i}\right) g _ {i} = \sum_ {i = 1} ^ {r} h _ {* i} g _ {i}, \end{array}}
+\]
+
+% Source PDF p. 265
+
+and so $\pmb{h}_{*} \in S_{G}$. Now $S_{G}$ is generated by $B$, and so $\pmb{h}_{*}$ is a linear combination of elements of $B$, i.e., there exist $\alpha_{1}, \ldots, \alpha_{s} \in K[\underline{X}]$ with
+
+\[
+\fitformula{\boldsymbol {h} _ {*} = \sum_ {l = 1} ^ {s} \alpha_ {l} \boldsymbol {b} _ {l}.}
+\]
+
+Define $\pmb{k} = (k_{1},\dots ,k_{m})$ by setting
+
+\[
+\fitformula{k _ {j} = \sum_ {i = 1} ^ {r} h _ {* i} c _ {i j} \quad \text { for } \quad 1 \leq j \leq m.}
+\]
+
+Then
+
+\[
+\fitformula{k _ {j} = \sum_ {i = 1} ^ {r} \left(\sum_ {l = 1} ^ {s} \alpha_ {l} b _ {l i}\right) c _ {i j} = \sum_ {l = 1} ^ {s} \alpha_ {l} \sum_ {i = 1} ^ {r} b _ {l i} c _ {i j} = \sum_ {l = 1} ^ {s} \alpha_ {l} b _ {l j} ^ {*},}
+\]
+
+and so $\pmb{k} = \sum_{l=1}^{s} \alpha_l \pmb{b}_l^* \in \mathrm{lin}(B^*)$. We claim that $\pmb{h} - \pmb{k}$ (where subtraction is performed componentwise) is in $\mathrm{lin}(A)$. Indeed,
+
+\[
+\fitformula{\begin{array}{r c l} h _ {j} - k _ {j} & = & h _ {j} - \sum_ {i = 1} ^ {r} h _ {* i} c _ {i j} \\ & = & h _ {j} - \sum_ {i = 1} ^ {r} \left(\sum_ {l = 1} ^ {m} h _ {l} d _ {l i}\right) c _ {i j} \\ & = & h _ {j} - \sum_ {l = 1} ^ {m} h _ {l} \left(\sum_ {i = 1} ^ {r} d _ {l i} c _ {i j}\right) \\ & = & \sum_ {l = 1} ^ {m} h _ {l} \left(\delta_ {l j} - \sum_ {i = 1} ^ {r} d _ {l i} c _ {i j}\right) \\ & = & \sum_ {l = 1} ^ {m} h _ {l} a _ {l j} \end{array}}
+\]
+
+for $1 \leq j \leq m$, and so $\pmb{h} - \pmb{k} \in \mathrm{lin}(A)$. Together, we conclude that
+
+\[
+\fitformula{\boldsymbol {h} = \boldsymbol {k} + (\boldsymbol {h} - \boldsymbol {k}) \in \operatorname{lin} (A \cup B ^ {*}). \square}
+\]
+
+If the ground field K is computable, then it is a simple matter of going through the constructions described thus far to prove that a generating system for the module of syzygies of any given m-tuple of elements of $K[\underline{X}]$ can actually be computed: all that is needed are the algorithms REDPOL and EXTGRÖBNER (and EXTREDGRÖBNER if one wishes to work with reduced Gröbner bases) w.r.t. a term order of our choice.
+\par
+% Source PDF p. 265
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 6.5} Let $(f_1, f_2, f_3) \subseteq (\mathbb{Q}[X, Y, Z])^3$ with $f_1 = XY + 1$, $f_2 = XZ + 1$, and $f_3 = Y^2 - YZ$. Compute a generating system for the first module of syzygies of $(f_1, f_2, f_3)$.
+
+\end{exercise}
+\par
+% Source PDF p. 266
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 6.6} Write an algorithm that computes a generating system for the module of syzygies of any given m-tuple of elements of $K[\underline{X}]$.
+
+\end{exercise}
+
+Having dealt with the solution of a homogeneous linear equation, we will now discuss the general linear equation
+
+\[
+\fitformula[4em]{Y _ {1} f _ {1} + \dots + Y _ {m} f _ {m} = g \quad (f _ {1}, \dots , f _ {m}, g \in K [ \underline {{{X}}} ]).}\tag{7}
+\]
+
+As before, we will assume that the $f_{i}$ are pairwise different. A solution of (7) is of course an m-tuple $(h_{1},\ldots,h_{m})$ of elements of $K[\underline{X}]$ such that
+
+\[
+\fitformula{h _ {1} f _ {1} + \dots + h _ {m} f _ {m} = g.}
+\]
+
+It is obvious that such a solution exists if and only if $g \in \text{Id}(f_1, \ldots, f_m)$. If h is a solution of (7) and $h_0$ is a solution of the corresponding homogeneous equation
+
+\[
+\fitformula[4em]{Y _ {1} f _ {1} + \dots + Y _ {m} f _ {m} = 0,}\tag{8}
+\]
+
+then it is easy to see that $h + h_{0}$ (where addition is performed componentwise) is again a solution of (7). Conversely, whenever $h_{1}$ and $h_{2}$ are solutions of (7), then $h_{1} - h_{2}$ is a solution of (8). We have proved the following lemma.
+\par
+% Source PDF p. 266
+
+\noindent\textbf{Lemma 6.7} Let S be the set of solutions of the linear equation (7). Then $S \neq \emptyset$ iff $g \in \text{Id}(f_1, \ldots, f_m)$. In that case, $S = h + S'$, where h is a solution of (7) and $S'$ is the module of syzygies of $(f_1, \ldots, f_m)$. $□$
+
+Now suppose $K$ is computable. We wish to decide whether (7) has a solution and compute the set of solutions in case of a positive answer. The mere decision of solvability is an ideal membership test which we know how to do (Theorem 5.55). For the computation of a solution it suffices, by the lemma above and the earlier results of this section, to compute one special solution. This is easy enough if $F = \{f_1, \ldots, f_m\}$ is a Gröbner basis w.r.t. some term order. In that case, we simply do REDPOL($g, F$). If the resulting normal form $h$ of $g$ is not zero, then $g \notin \text{Id}(F)$ and (7) has no solution. Otherwise, REDPOL provides $h_1, \ldots, h_m \in K[\underline{X}]$ with
+
+\[
+\fitformula{h _ {1} f _ {1} + \dots + h _ {m} f _ {m} = g,}
+\]
+
+and we have found a solution. If $F$ is not a Gröbner basis, then we may compute one w.r.t. a term order of our choice, say $G = \{g_{1},\ldots g_{r}\}$, and using the algorithm EXTGRÖBNER, we also obtain polynomials $c_{ij}$ with
+
+\[
+\fitformula{g _ {i} = \sum_ {j = 1} ^ {m} c _ {i j} f _ {j} \quad \text { for } \quad 1 \leq i \leq r.}
+\]
+
+Now we do REDPOL(g, G). If the resulting normal form h of g is not zero, then $g \notin \text{Id}(G) = \text{Id}(F)$ and (7) has no solution. Otherwise, REDPOL provides $q_{1}, \ldots, q_{m} \in K[\underline{X}]$ with
+
+\[
+\fitformula{q _ {1} g _ {1} + \dots + q _ {m} g _ {r} = g,}
+\]
+
+% Source PDF p. 267
+
+and a now familiar argument shows that a solution of (7) is given by $(h_1, \ldots, h_m)$ with
+
+\[
+\fitformula{h _ {j} = \sum_ {i = 1} ^ {r} q _ {i} c _ {i j} \quad \text { for } \quad 1 \leq j \leq m.}
+\]
+\par
+% Source PDF p. 267
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 6.8} Write an algorithm that decides solvability of a linear equation over $K[\underline{X}]$ and computes the set of solutions if the latter is not empty.
+
+\end{exercise}
+
+As an application, we can now strengthen Theorem 5.55 (ii) as follows.
+\par
+% Source PDF p. 267
+
+\noindent\textbf{Lemma 6.9} Let F be a finite subset of $K[\underline{X}]$, and let $I = \text{Id}(F)$. Suppose the ground field is computable and the term order on T is decidable. Then there is an algorithm that decides whether an element of $K[\underline{X}]/I$ is a unit and computes the inverse if it exists. In particular, if I is maximal, then $K[\underline{X}]/I$ is a computable field.
+
+\noindent\textit{Proof} The residue class $g + I$ is a unit in $K[\underline{X}] / I$ iff there exist $h \in K[\underline{X}]$ and $q_f \in K[\underline{X}]$, one for each $f \in F$, such that
+
+\[
+\fitformula[4em]{h g + \sum_ {f \in F} q _ {f} f = 1.}\tag{9}
+\]
+
+Solvability in $K[\underline{X}]$ of the equation
+
+\[
+\fitformula{Y g + \sum_ {f \in F} Y _ {f} f = 1}
+\]
+
+can be decided and a solution can be computed if it exists. With the notation of (9), the desired inverse is then $h + I$. $□$
+
+Note that a different Gröbner basis is needed for each computation of an inverse according to the lemma above. In practice, it would be advantageous to compute a Gröbner basis of F first, so that afterwards, the set $G \cup \{f\}$ is already “close” to being a Gröbner basis.
+
+We close this section with a result that can be viewed as an abstract version of Buchberger's second criterion. For the rest of this section, $F = \{f_1, \ldots, f_m\}$ will be a finite subset of $K[\underline{X}]$, and $\leq$ will be a term order on $T = T(X_1, \ldots, X_n)$. We assume w.l.o.g. that all $f_i$ are monic, and using the same notation as earlier on in this section, we let, for $1 \leq i < j \leq n$, the terms $s_{ij}$ and $s_{ji}$ be such that
+
+\[
+\fitformula{\operatorname{lcm} \left(\mathrm{HT} (f _ {i}), \mathrm{HT} (f _ {j})\right) = s _ {i j} \cdot \mathrm{HT} (f _ {i}) = s _ {j i} \cdot \mathrm{HT} (f _ {j}).}
+\]
+
+We then have
+
+\[
+\fitformula{\operatorname{spol} \left(\mathrm{HT} \left(f _ {i}\right), \mathrm{HT} \left(f _ {j}\right)\right) = s _ {i j} \cdot \mathrm{HT} \left(f _ {i}\right) - s _ {j i} \cdot \mathrm{HT} \left(f _ {j}\right) = 0.}
+\]
+
+% Source PDF p. 268
+
+We see that the set $\mathrm{HT}(F)=\{\mathrm{HT}(f_{1}),\ldots,\mathrm{HT}(f_{m})\}$ is a Gröbner basis in $K[\underline{X}]$. (This has in fact already been observed in Corollary 5.49.) Moreover, Proposition 6.1 tells us that the $K[\underline{X}]$-module
+
+\[
+\fitformula{\boldsymbol {S} = \left\{\left(h _ {1}, \dots , h _ {m}\right) \in \left(K [ \underline {{{X}}} ]\right) ^ {m} \mid \sum_ {i = 1} ^ {m} h _ {i} \cdot \mathrm{HT} (f _ {i}) = 0 \right\}}
+\]
+
+of syzygies of $(\mathrm{HT}(f_1),\ldots ,\mathrm{HT}(f_m))$ is generated by the set
+
+\[
+\fitformula{B = \{\boldsymbol {r} _ {i j} \mid 1 \leq i <   j \leq n \},}
+\]
+
+where $\pmb{r}_{ij} = (r_{ij1},\dots ,r_{ijm})$ with
+
+\[
+\fitformula{r _ {i j k} = \left\{ \begin{array}{l l} s _ {i j} & \text { if } \quad k = i \\ - s _ {j i} & \text { if } \quad k = j \\ 0 & \text { otherwise. } \end{array} \right.}
+\]
+
+This generating system is not in general a minimal one: whenever we are in the situation of Buchbeger's second criterion, say we have $f_{i}, f_{j}, f_{k} \in F$ satisfying the equivalent conditions (cf. Exercise 5.69)
+
+\[
+\fitformula{\operatorname{lcm} \left(\mathrm{HT} (f _ {i}), \mathrm{HT} (f _ {j})\right) = u \cdot \operatorname{lcm} \left(\mathrm{HT} (f _ {i}), \mathrm{HT} (f _ {k})\right) \quad \text { with } \quad u \in T}
+\]
+
+and
+
+\[
+\fitformula{\operatorname{lcm} \left(\mathrm{HT} \left(f _ {i}\right), \mathrm{HT} \left(f _ {j}\right)\right) = v \cdot \operatorname{lcm} \left(\mathrm{HT} \left(f _ {k}\right), \mathrm{HT} \left(f _ {j}\right)\right) \quad \text { with } \quad v \in T,}
+\]
+
+then, as one easily sees, $r_{ij} = u \cdot r_{ik} + v \cdot r_{kj}$ (cf. the proof of Proposition 5.70). Loosely speaking, the content of Buchberger's second criterion was that in this situation, $\text{spol}(f_i, f_j)$ can be disregarded when testing the original set F for the Gröbner basis property. The aim of the rest of this section is to show that whenever $C \subseteq B$ is a generating system for S, then to conclude that F is a Gröbner basis, it suffices to know that $\text{spol}(f_i, f_j) \xrightarrow{*} F \to 0$ for those pairs $(i, j)$ of indices that satisfy $r_{ij} \in C$. This will be proved in two steps. First, we prove a more general proposition on generating systems for S that satisfy a certain hypothesis; then we show that C as described above satisfies this hypothesis. The proof of the proposition will employ standard representations and t-representations; we will be using the “polynomial versions” as opposed to the “monomial versions” (see the remarks following the definitions in Section 5.4).
+\par
+% Source PDF p. 268
+
+\noindent\textbf{Proposition 6.10} (LIFTING OF SYZYGIES) Let $\{\pmb{d}_1, \ldots, \pmb{d}_s\}$ be a generating system for $S$ with the following property: for all $1 \leq i < j \leq m$, there exist $q_1, \ldots, q_s \in K[\underline{X}]$ with
+
+\[
+\fitformula[4em]{\boldsymbol {r} _ {i j} = \sum_ {k = 1} ^ {s} q _ {k} \cdot \boldsymbol {d} _ {k}}\tag{10}
+\]
+
+% Source PDF p. 269
+
+and
+
+\[
+\fitformula[4em]{\max \left\{\mathrm{HT} \left(f _ {l}\right) \cdot \mathrm{HT} \left(q _ {k} d _ {k l}\right) \mid 1 \leq l \leq m \right\} \leq \operatorname{lcm} \left(\mathrm{HT} \left(f _ {i}\right), \mathrm{HT} \left(f _ {j}\right)\right)}\tag{11}
+\]
+
+for $1 \leq k \leq s$, where $d_k = (d_{k1}, \ldots, d_{km})$ for $1 \leq k \leq s$. Then the following are equivalent:
+
+(i) $F$ is a Gröbner basis.
+
+(ii) For all $1 \leq k \leq s$,
+
+\[
+\fitformula{\sum_ {l = 1} ^ {m} d _ {k l} f _ {l} \xrightarrow [ F ]{*} 0.}
+\]
+
+\noindent\textit{Proof} The direction “(i)$⇒$(ii)” is trivial in view of Theorem 5.35 because the sum in (ii) is in Id(F). For the direction “(ii)$⇒$(i),” we verify the hypothesis of Theorem 5.64. Let $1 \leq i < j \leq m$ and $q_{1}, \ldots, q_{s} \in K[\underline{X}]$ satisfying (10) and (11). Recalling the definition of $r_{ij}$, we conclude from (10) that
+
+\[
+\fitformula[4em]{\begin{array}{r c l} \operatorname{spol} (f _ {i}, f _ {j}) & = & s _ {i j} f _ {i} - s _ {j i} f _ {j} \\ & = & \sum_ {l = 1} ^ {m} r _ {i j l} f _ {l} \\ & = & \sum_ {l = 1} ^ {m} \sum_ {k = 1} ^ {s} q _ {k} d _ {k l} f _ {l} \\ & = & \sum_ {k = 1} ^ {s} q _ {k} \sum_ {l = 1} ^ {m} d _ {k l} f _ {l}. \end{array}}\tag{12}
+\]
+
+Condition (ii) together with Lemma 5.60 provides us with representations
+
+\[
+\fitformula[4em]{\sum_ {l = 1} ^ {m} d _ {k l} f _ {l} = \sum_ {l = 1} ^ {m} p _ {k l} f _ {l} \quad (p _ {k l} \in K [ \underline {{{X}}} ])}\tag{13}
+\]
+
+such that for $1 \leq k \leq s$,
+
+\[
+\fitformula[4em]{\max \left\{\mathrm{HT} \left(p _ {k l} f _ {l}\right) \mid 1 \leq l \leq m \right\} \leq \mathrm{HT} \left(\sum_ {l = 1} ^ {m} d _ {k l} f _ {l}\right).}\tag{14}
+\]
+
+Substituting from (13) into (12), we obtain the representation
+
+\[
+\fitformula[4em]{\operatorname{spol} \left(f _ {i}, f _ {j}\right) = \sum_ {k = 1} ^ {s} q _ {k} \sum_ {l = 1} ^ {m} p _ {k l} f _ {l} = \sum_ {l = 1} ^ {m} \left(\sum_ {k = 1} ^ {s} q _ {k} p _ {k l}\right) f _ {l}.}\tag{15}
+\]
+
+We claim that this is a $t$-representation of $\operatorname{spol}(f_i, f_j)$ for some $t \in T$ with
+
+\[
+\fitformula{t <   \operatorname{lcm} \left(\mathrm{HT} (f _ {i}), \mathrm{HT} (f _ {j})\right)}
+\]
+
+% Source PDF p. 270
+
+as desired. We set
+
+\[
+\fitformula{t = \max \left\{\mathrm{HT} \left(\sum_ {k = 1} ^ {s} q _ {k} p _ {k l} f _ {l}\right) \mid 1 \leq l \leq m \right\}}
+\]
+
+Then (15) is clearly a t-representation of $\text{spol}(f_i, f_j)$. Furthermore, from the fact the $d_k$ are elements of S, we conclude that for $1 \leq k \leq s$,
+
+\[
+\fitformula{\sum_ {l = 1} ^ {m} d _ {k l} \cdot \mathrm{HT} (f _ {l}) = 0,}
+\]
+
+and it follows easily that
+
+\[
+\fitformula{\mathrm{HT} \left(\sum_ {l = 1} ^ {m} d _ {k l} f _ {l}\right) <   \max \{\mathrm{HT} (d _ {k l}) \cdot \mathrm{HT} (f _ {l}) \mid 1 \leq l \leq m \}.}
+\]
+
+From this together with (11), we may conclude that for $1 \leq k \leq s$,
+
+\[
+\fitformula{\mathrm{HT} \left(q _ {k} \sum_ {l = 1} ^ {m} d _ {k l} f _ {l}\right) <   \operatorname{lcm} \left(\mathrm{HT} \left(f _ {i}\right), \mathrm{HT} \left(f _ {j}\right)\right).}
+\]
+
+Combining this last inequality with (14), we see that for $1 \leq l \leq m$ and $1 \leq k \leq s$,
+
+\[
+\fitformula{\mathrm{HT} (q _ {k} p _ {k l} f _ {l}) <   \operatorname{lcm} \big (\mathrm{HT} (f _ {i}), \mathrm{HT} (f _ {j}) \big),}
+\]
+
+and it now follows easily that indeed
+
+\[
+\fitformula{t <   \operatorname{lcm} \bigl (\mathrm{HT} (f _ {i}), \mathrm{HT} (f _ {j}) \bigr). \quad \square}
+\]
+
+The following simple example shows that the equivalence of the proposition above does not hold for arbitrary generating systems for S.
+\par
+% Source PDF p. 270
+
+\noindent\textbf{Example 6.11} Let $F = \{X, X + 1\} \subseteq \mathbb{Q}[X]$. It is easy to see that the module $S$ of "head term syzygies" is generated by the single element $(1, -1)$ in this case. It is now clear that the set $\{(X + 1, -X - 1), (X, -X)\}$ is another generating system, and it is even a minimal one. The "liftings" of condition (ii) of Proposition 6.10 are $-X - 1$ and $-X$, both of which reduce to 0 modulo $F$. But $F$ is obviously not a Gröbner basis.
+\par
+% Source PDF p. 270
+
+\noindent\textbf{Lemma 6.12} Let $C = \{\boldsymbol{r}_{i_1j_1}, \ldots, \boldsymbol{r}_{i_s j_s}\}$ be a subset of $B$ that still generates $S$. Then $C$ satisfies the hypothesis of the previous proposition.
+
+\noindent\textit{Proof} For all $1 \leq i < j \leq m$, we define $\pmb{p}_{ij} = (p_{ij1}, \ldots, p_{ijm})$ to be $\pmb{r}_{ij}$ multiplied by $\mathrm{HT}(f_l)$ in the $l$ th component, so that
+
+\[
+\fitformula{p _ {i j l} = \left\{ \begin{array}{l l} \operatorname{lcm} \big (\mathrm{HT} (f _ {i}), \mathrm{HT} (f _ {j}) \big) & \text {if} l = i \text {or} l = j \\ 0 & \text {otherwise.} \end{array} \right.}
+\]
+
+% Source PDF p. 271
+
+Now let $1 \leq i < j \leq m$. Since $C$ generates $S$ and $r_{ij} \in S$, there exist $q_1, \ldots, q_s \in K[\underline{X}]$ such that
+
+\[
+\fitformula{\boldsymbol {r} _ {i j} = \sum_ {k = 1} ^ {s} q _ {k} \cdot \boldsymbol {r} _ {i _ {k} j _ {k}}.}
+\]
+
+If we write the equation componentwise and multiply the $l$ th equation by $\mathrm{HT}(f_l)$ for $1 \leq l \leq m$, we obtain
+
+\[
+\fitformula[4em]{\sum_ {k = 1} ^ {s} q _ {k} p _ {i _ {k} j _ {k} l} = p _ {i j l} = \left\{ \begin{array}{l l} \operatorname{lcm} \big (\mathrm{HT} (f _ {i}), \mathrm{HT} (f _ {j}) \big) & \text { if } \quad l = i \text { or } l = j \\ 0 & \text { otherwise. } \end{array} \right.}\tag{16}
+\]
+
+Next, we define monomials $m_k$ for $1 \leq k \leq s$ as follows. If there exists a monomial $a_k t_k$ in $M(q_k)$ with
+
+\[
+\fitformula{t _ {k} p _ {i _ {k} j _ {k} i _ {k}} = \operatorname{lcm} \left(\mathrm{HT} (f _ {i}), \mathrm{HT} (f _ {j})\right),}
+\]
+
+then we let $m_{k}=a_{k}t_{k}$, and we set $m_{k}=0$ otherwise. For each $1\leq k\leq s$, the non-zero entries of the m-tuple $p_{i_{k}j_{k}}$ (of which there are exactly two, namely, $p_{i_{k}j_{k}i_{k}}$ and $p_{i_{k}j_{k}j_{k}}$) agree, and so for $1\leq k\leq s$ with $m_{k}\neq0$,
+
+\[
+\fitformula{t _ {k} p _ {i _ {k} j _ {k} l} = \left\{ \begin{array}{l l} \operatorname{lcm} \bigl (\mathrm{HT} (f _ {i}), \mathrm{HT} (f _ {j}) \bigr) & \text { if } \quad l = i \text { or } l = j \\ 0 & \text { otherwise. } \end{array} \right.}
+\]
+
+Comparing coefficients of $\operatorname{lcm}\bigl (\mathrm{HT}(f_i),\mathrm{HT}(f_j)\bigr)$ in (16), we see that
+
+\[
+\fitformula{\sum_ {k = 1} ^ {s} m _ {k} p _ {i _ {k} j _ {k} l} = p _ {i j l} = \left\{ \begin{array}{l l} \operatorname{lcm} \big (\mathrm{HT} (f _ {i}), \mathrm{HT} (f _ {j}) \big) & \text { if } l = i \text { or } l = j \\ 0 & \text { otherwise } \end{array} \right.}
+\]
+
+for $1 \leq l \leq m$. Now if we divide $\mathrm{HT}(f_l)$ back out of the $l$ th equation, we obtain
+
+\[
+\fitformula{\boldsymbol {r} _ {i j} = \sum_ {k = 1} ^ {s} m _ {k} \cdot \boldsymbol {r} _ {i _ {k} j _ {k}}.}
+\]
+
+This representation of $r_{ij}$ does indeed satisfy (11) of the previous proposition: if $1 \leq k \leq s$ with $m_{k} \neq 0$, then
+
+\[
+\fitformula{\begin{array}{l l l} \mathrm{HT} (f _ {l}) \cdot \mathrm{HT} (m _ {k} r _ {i _ {k} j _ {k} l}) & = & \left\{ \begin{array}{l l} \mathrm{HT} (f _ {l}) \cdot t _ {k} r _ {i _ {k} j _ {k} l} & \text {if} l = i _ {k} \text {or} l = j _ {k} \\ 0 & \text {otherwise} \end{array} \right. \\ & = & \left\{ \begin{array}{l l} t _ {k} p _ {i _ {k} j _ {k} l} & \text {if} l = i _ {k} \text {or} l = j _ {k} \\ 0 & \text {otherwise} \end{array} \right. \\ & = & \left\{ \begin{array}{l l} \operatorname{lcm} (\mathrm{HT} (f _ {i}), \mathrm{HT} (f _ {j})) & \text {if} l = i _ {k} \text {or} l = j _ {k} \\ 0 & \text {otherwise} \end{array} \right. \end{array}}
+\]
+
+for $1 \leq l \leq m$. $\square$
+
+Combining the lemma and the proposition, we get the following theorem.
+\par
+% Source PDF p. 272
+
+\noindent\textbf{Theorem 6.13} Let $C$ be a subset of $B$ that generates $S$. Then the following are equivalent:
+
+(i) $F$ is a Gröbner basis.
+
+(ii) $\operatorname{spol}(f_i, f_j) \xrightarrow[F]{*} 0$ for all pairs $(i, j)$ of indices with $r_{ij} \in C$.
+\par
+

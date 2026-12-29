@@ -1,0 +1,766 @@
+\section*{Solutions for Chapter 4}\addcontentsline{toc}{section}{Solutions for Chapter 4}
+% Source PDF p. 142
+
+\begin{exercise}
+\textbf{(4.1.1)} Such a Turing machine is given by the state diagram in Figure 28.
+\end{exercise}
+
+\begin{exercise}
+\textbf{(4.1.2)} Suppose there exists such a Turing machine M, and consider its behaviour when, in its start state, it is given a nonempty input string $w \in \{0\}^{*}$. Since M halts on the input w, there is a positive integer $N > |w|$ such that, during the computation in question, M never reads a cell beyond the $\mathbf{N}^{th}$ from the left. Now consider what happens when the left of the tape contains w, followed by blanks in all cells up to and including the $\mathbf{N}^{th}$, and 0 in the $(N+1)^{th}$ cell. When started on the left, M will mimic its behaviour on reading w; so M will never reach the $(N+1)^{th}$ cell, and therefore will not delete the 0 contained therein. This contradiction completes the proof.
+\end{exercise}
+
+\begin{exercise}
+\textbf{(4.5.1)} Define a total computable function $h: \mathbf{N}^2 \to \mathbf{N}$ by
+
+\[
+\begin{array}{r c l}
+h (n, k) & = & 1 \quad \text{ if } \mathcal{M} _{n} \text{halts in at most} k \text{steps on the input} n, \\
+& = & 0 \quad \text{otherwise.}
+\end{array}
+\]
+
+By following the arrows in the diagram at the top of the next page, we can produce a recursive enumeration of the range of h.
+
+\[
+\begin{array}{c c c c c c c c}
+h (0, 0) & \to & h (0, 1) & & h (0, 2) & \to & h (0, 3) & \ldots \\
+& \swarrow & & \nearrow & & \swarrow \\
+h (1, 0) & & h (1, 1) & & h (1, 2) & \ldots \\
+\downarrow & \nearrow & & \swarrow \\
+h (2, 0) & & h (2, 1) & \ldots \\
+& \swarrow \\
+h (3, 0) & \ldots \\
+\downarrow \\
+\vdots
+\end{array}
+\]
+
+If we go through this list and delete all terms $h(n,k)$ with the value 0, we obtain a list, say
+
+\[
+h (n_{0}, k_{0}), h (n_{1}, k_{1}), h (n_{2}, k_{2}), \ldots ,
+\]
+
+of all the values $h(n,k)$ equal to 1. Then $n_{0}, n_{1}, n_{2}, \ldots$ is a recursive enumeration of K.
+\end{exercise}
+
+\begin{exercise}
+\textbf{(4.5.2)} Suppose $\bar{K}$ is recursively enumerable. By Theorem (3.3), $\bar{K} = \operatorname{domain}(\varphi_{\nu})$ for some $\nu$. Then
+
+\[
+\begin{array}{r c l}
+\nu \in \bar{K} & \Leftrightarrow & \varphi_{\nu} (\nu) \text{is defined} \\
+& \Leftrightarrow & \nu \in K \\
+& \Leftrightarrow & \nu \notin \bar{K},
+\end{array}
+\]
+
+a contradiction.
+
+% Source PDF p. 143
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.92\linewidth,height=.67\textheight,keepaspectratio]{images/a3fe8cb77006962b0d862a56a7b941b0ae961ebdde719f4af97163db0811ad40.jpg}\par\smallskip
+{\small \textsc{FIGURE 28.} The Turing machine for solution (4.1.1).\par}
+\end{figure}
+\end{exercise}
+
+\begin{exercise}
+\textbf{(4.5.3)} If $S$ is recursive, then so is $\mathbf{N} \backslash S$, as the characteristic function of the latter is $1 - \chi_S$, which is certainly computable. Then, as recursive implies recursively enumerable (Exercise (3.5.2)), both $S$ and $\mathbf{N} \backslash S$ are recursively enumerable.
+
+Conversely, suppose that both S and $\mathbf{N} \backslash S$ are recursively enumerable. If either of these sets is empty, then the other is N and both are certainly recursive. So we may assume that both S and $\mathbf{N} \backslash S$ are nonvoid; whence there exist total computable functions f, g on N such that $\operatorname{range}(f) = S$ and $\operatorname{range}(g) = \mathbf{N} \backslash S$. An informal description of an algorithm for computing $\chi_S$ goes as follows. Given $n \in  \mathbf{N}$, compare it in turn with
+
+\[
+f (0), g (0), f (1), g (1), \dots
+\]
+
+until either we find k with $f(k)=n$, in which case we set the output equal to 1, or else we find k such that $g(k)=n$, in which case we set the output equal to 0. Since
+
+\[
+\operatorname{range} (f) \cup \operatorname{range} (g) = \mathbf{N}
+\]
+
+and
+
+\[
+\operatorname{range} (f) \cap \operatorname{range} (g) = \emptyset ,
+\]
+
+for each $n \in \mathbf{N}$ exactly one of the two alternatives for the algorithm's behaviour must occur.
+
+Now suppose that K is recursive. Then $\bar{K}$ is recursively enumerable, by the foregoing; but this contradicts Exercise (4.5.2). Hence K is not recursive.
+
+% Source PDF p. 144
+\end{exercise}
+
+\begin{exercise}
+\textbf{(4.7.1)} Let $\mathcal{P}(\mathbf{N})$ denote the power set of N—that is, the set of all subsets of N. For each subset S of N let $F(S)$ be the number with binary expansion
+
+\[
+0 \cdot \chi_{S} (0) \chi_{S} (1) \chi_{S} (2) \dots .
+\]
+
+Note that $F$ maps $\mathcal{P}(\mathbf{N})$ onto $[0,1]$: for if $x \in [0,1]$ and $0 \cdot x_0 x_1 x_2 \ldots$ is a binary expansion of $x$, then $x = F(S)$, where $S \equiv \{i \in \mathbf{N} : x_i = 1\}$.
+
+Now suppose that $\mathcal{P}(\mathbf{N})$ is countable. Then there exists a mapping g of N onto $\mathcal{P}(\mathbf{N})$; so $F \circ g$ is a mapping of N onto [0,1], and therefore [0,1] is countable. This contradicts Cantor's Theorem (4.6).
+\end{exercise}
+
+\begin{exercise}
+\textbf{(4.7.2)} By definition, a nonempty recursively enumerable subset S of N is the range of some total computable function on N. Since the set of all computable partial functions from N to N is countable, the set of all total computable functions from N to N is also countable. Let
+
+\[
+f_{0}, f_{1}, f_{2}, \ldots
+\]
+
+be a listing\footnote[2]{Note that this enumeration is not effective: see Proposition (5.1).} of all the total computable functions from N to N. Then
+
+\[
+\emptyset , \operatorname{range} (f_{0}), \operatorname{range} (f_{1}), \operatorname{range} (f_{2}), \dots
+\]
+
+is a listing of all the recursively enumerable subsets of N; so the set of recursively enumerable subsets of N is countable. By Exercise (4.7.1), the set of all subsets of N is uncountable. Hence not all subsets of N are recursively enumerable—that is, there exists a subset of N that is not recursively enumerable.
+\end{exercise}
+
+\begin{exercise}
+\textbf{(4.8.2)} Let x be a computable real number; so there exists a total computable function $s : \mathbf{N} \to  \mathbf{Q}$ such that $|x - s(k)| \leq 2^{-k}$ for each k. Given a natural number k, first compute a positive integer N such that
+
+\[
+\left| e^{x} - \sum_{n = 0} ^{N} x^{n} / n! \right| \leq 2^{- k - 1}.
+\]
+
+Next compute a positive integer $m$ such that if $|x - t| \leq 2^{-m}$, then
+
+\[
+\left| \sum_{n = 0} ^{N} x^{n} / n! - \sum_{n = 0} ^{N} t^{n} / n! \right| \leq 2^{- k - 1}.
+\]
+
+% Source PDF p. 145
+
+Then $r(k) \equiv \sum_{n=0}^{N} s(m)^n / n!$ is a rational number, and
+
+\[
+\begin{array}{r c l}
+| e^{x} - r (k) | & \leq & \left| e^{x} - \sum_{n = 0} ^{N} x^{n} / n! \right| \\
+& & + \left| \sum_{n = 0} ^{N} x^{n} / n! - \sum_{n = 0} ^{N} s (m) ^{n} / n! \right| \\
+& \leq & 2^{- k - 1} + 2^{- k - 1} \\
+& = & 2^{- k}.
+\end{array}
+\]
+
+We have described (informally) an algorithm for computing a total function $r : \mathbf{N} \to  \mathbf{Q}$ such that $|e^{x} - r(k)| \leq 2^{-k}$ for each k. Hence $e^{x}$ is a computable real number.
+
+Additional Exercise: Show in detail how $r(k)$ can be constructed as a computable function of k.
+\end{exercise}
+
+\begin{exercise}
+\textbf{(4.8.3)} Let $x$ and $y$ be computable real numbers, and choose total computable functions $s: \mathbf{N} \to \mathbf{Q}$ and $t: \mathbf{N} \to \mathbf{Q}$ such that $|x - s(n)| \leq 2^{-n}$ and $|y - t(n)| \leq 2^{-n}$ for each $n$. Define total computable functions $u, v: \mathbf{N} \to \mathbf{Q}$ by
+
+\[
+\begin{array}{l}
+u (n) \equiv s (n + 1) + t (n + 1), \\
+v (n) \equiv s (n + 1) - t (n + 1).
+\end{array}
+\]
+
+For each $n$ we have
+
+\[
+\begin{array}{r c l}
+| (x + y) - u (n) | & \leq & | x - s (n + 1) | + | y - t (n + 1) | \\
+& \leq & 2^{- n - 1} + 2^{- n - 1} \\
+& = & 2^{- n}
+\end{array}
+\]
+
+and similarly
+
+\[
+\left| (x - y) - v (n) \right| \leq 2^{- n}.
+\]
+
+Hence $x + y$ and $x - y$ are computable.
+
+To handle the product $xy$, first compute a positive integer $m$ such that if either $|x - z| \leq 1$ or $|y - z| \leq 1$, then $|z| \leq 2^m$. For each $n$ we have
+
+\[
+\begin{array}{r c l}
+| x y - s (n) \cdot t (n) | & \leq & | x - s (n) | \cdot | y | + | y - t (n) | \cdot | s (n) | \\
+& \leq & 2^{- n} 2^{m} + 2^{- n} 2^{m} \\
+& = & 2^{m - n + 1}.
+\end{array}
+\]
+
+Setting
+
+\[
+r (n) \equiv s (m + n + 1) \cdot t (m + n + 1),
+\]
+
+we see that $r: \mathbf{N} \to \mathbf{Q}$ is a total computable function such that $|xy - r(n)| \leq 2^{-n}$ for each $n$.
+
+% Source PDF p. 146
+\end{exercise}
+
+\begin{exercise}
+\textbf{(4.8.4)} There exists a total computable function $s: \mathbf{N} \to \mathbf{Q}$ such that $|x - s(n)| \leq 2^{-n}$ for each $n$. Choose a positive integer $m$ such that $|x| > 2^{-m}$. Then $|s(n)| > 2^{-m-1}$ for all $n > m$. For such $n$ we have
+
+\[
+\begin{array}{r c l}
+| 1 / x - 1 / s (n) | & = & | x | ^{- 1} | s (n) | ^{- 1} | x - s (n) | \\
+& \leq & 2^{m} 2^{m + 1} 2^{- n} \\
+& = & 2^{2 m - n + 1}.
+\end{array}
+\]
+
+Setting
+
+\[
+r (n) \equiv 1 / s (2 m + n + 1),
+\]
+
+we see that $r$ is a total computable function from $\mathbf{N}$ to $\mathbf{Q}$ and that
+
+\[
+\vert 1 / x - r (n) \vert \leq 2^{- n}
+\]
+
+for each n.
+\end{exercise}
+
+\begin{exercise}
+\textbf{(4.8.6)} Choosing indices i, j for $\varphi$ and $\psi$, respectively, run $M_{i}$ on the input n. If it completes a computation, store $\varphi(n)$ and run $M_{j}$ on the input n. If that also completes a computation, call a Turing machine module T that compares the stored value of $\varphi(n)$ with $\psi(n)$ to decide whether $\varphi(n) = \psi(n)$ or $\varphi(n) \neq \psi(n)$.
+\end{exercise}
+
+\begin{exercise}
+\textbf{(4.8.7)} Choose indices i, j for s and f, respectively. Given $n \in  \mathbf{N}$, first run $M_{j}$ on the input n, to compute and store $f(n)$. For $k = 0, 1, \ldots$ use $M_{i}$ to compute $s(k)$, and then call a Turing machine module that compares $s(k)$ with $f(n)$ (cf. the solution of Exercise (4.8.6)). If $s(k) - f(n) > 2^{-k}$, then
+
+\[
+\begin{array}{r c l}
+x - f (n) & \geq & s (k) - f (n) - | x - s (k) | \\
+& > & 2^{- k} - 2^{- k} \\
+& = & 0
+\end{array}
+\]
+
+and so $x > f(n)$; in that case we stop the computation. If $f(n) - s(k) > 2^{-k}$, then a similar argument shows that $f(n) > x$; in which case we stop the computation. On the other hand, if $|s(k) - f(n)| \leq 2^{-k}$, we carry on with the computation of $s(k + 1)$. Note that we are guaranteed to find a value k such that either $s(k) - f(n) > 2^{-k}$ or $f(n) - s(k) > 2^{-k}$: for as x is irrational, there exists k such that $|x - f(n)| > 2^{-k + 1}$ and therefore
+
+\[
+\begin{array}{r c l}
+| s (k) - f (n) | & \geq & | x - f (n) | - | x - s (k) | \\
+& > & 2^{- k + 1} - 2^{- k} \\
+& = & 2^{- k}.
+\end{array}
+\]
+
+Thus we can be certain that our algorithm terminates.
+
+% Source PDF p. 147
+\end{exercise}
+
+\begin{exercise}
+\textbf{(4.11.1)} Suppose we have a list $r_{1}, r_{2}, \ldots$ of all numbers in the closed interval [0,1]. Write each $r_{i}$ as a decimal, and define a nonnegative real number
+
+\[
+x \equiv 0 \cdot d_{1} d_{2} d_{3} \dots
+\]
+
+by setting
+
+\[
+\begin{array}{r c l}
+d_{i} & = & 9 \quad \text{if the }i^{\mathrm{th}}\text{ decimal digit of }r_i\text{ is less than }5, \\
+& = & 0 \quad \text{otherwise}.
+\end{array}
+\]
+
+As $x$ differs from $r_i$ by 5 in the $i^{\text{th}}$ decimal place, it cannot be in the list $r_1, r_2, \ldots$ (see the lemma below). But this list includes all numbers in [0, 1]; so we have a contradiction from which Cantor's Theorem follows.
+
+A diagram should help to make Cantor's argument clear:
+
+\[
+\begin{array}{r c l r c l r c l}
+r_{0} & = & \cdot \mathbf{2} & 5 & 6 & \ldots & 3 & \ldots \\
+r_{1} & = & \cdot 0 & \mathbf{6} & 7 & \ldots & 4 & \ldots \\
+r_{3} & = & \cdot 7 & 8 & \mathbf{1} & \ldots & 8 & \ldots \\
+\vdots \\
+r_{n} & = & \cdot 6 & 1 & 0 & \ldots & \mathbf{3} & \ldots \\
+\vdots
+\end{array}
+\]
+
+With the listing suggested by this diagram, since the first decimal place of $r_{1}$ is less than 5, we make the first decimal place of x equal to 9; since the second decimal place of $r_{2}$ is greater than 4, we make the second decimal place of x equal to 0; and so on. Thus
+
+\[
+x = \cdot 909 \dots 9 \dots ,
+\]
+
+where the $n^{\text{th}}$ decimal place is 9 as $r_i$ has $n^{\text{th}}$ place equal to 3. Clearly, $x$ is different from each $r_i$.
+
+The lemma referred to in the above solution is the following.
+
+Lemma. Let $a \equiv a_{0} \cdot a_{1}a_{2} \ldots$ and $b \equiv b_{0} \cdot b_{1}b_{2} \ldots$ be decimal expansions of two real numbers, and suppose that there exists n such that $a_{n}$ and $b_{n}$ differ by at least 2 (modulo 10). Then $a \neq b$.
+
+\textit{Proof.} Suppose first that $|a_{0}-b_{0}|\geq2$, and without loss of generality take $a_{0}\geq b_{0}+2$. Then
+
+% Source PDF p. 148
+
+\[
+\begin{array}{r c l}
+a - b & = & a_{0} - b_{0} + \sum_{i = 1} ^{\infty} (a_{i} - b_{i}) 10^{- i} \\
+& \geq & 2 - \sum_{i = 1} ^{\infty} | a_{i} - b_{i} |   10^{- i} \\
+& \geq & 2 - \sum_{i = 1} ^{\infty} 9. 10^{- i} \\
+& = & 2 - (9 / 10) (1 + 1 / 10 + 1 / 10^{2} + \dots) \\
+& = & 2 - \frac{9 / 10}{1 - 1 / 10} = 1;
+\end{array}
+\]
+
+whence $a \neq b$.
+
+In general, if $a_{n}$ and $b_{n}$ differ by at least 2, then the integer parts of $10^{n}a$ and $10^{n}b$ differ by at least 2; so, by the case discussed above, $10^{n}a \neq 10^{n}b$, and therefore $a \neq b$.
+\end{exercise}
+
+\begin{exercise}
+\textbf{(4.11.2)} Apply the proof, suitably adapted, of Cantor's Theorem given in the main body of the text.
+\end{exercise}
+
+\begin{exercise}
+\textbf{(4.11.3)} First proof. Since $f$ is increasing, there exists $N$ such that $f(n + 1) = f(n)$ for each $n \geq N$. Hence
+
+\[
+x \equiv \sum_{n = 0} ^{\infty} 2 f (n) 3^{- n}
+\]
+
+has a recurring ternary expansion and is therefore rational. By Exercise (4.8.1), x is computable. It follows from Lemma (4.10) that the function 2f, and therefore f itself, is computable.
+
+Second proof. For each $N \in  \mathbf{N}$ let $f_{N}$ be the total computable function defined on N by
+
+\[
+\begin{array}{r c l}
+f_{N} (n) & = & 0 \quad \text{ if } n \leq N, \\
+& = & 1 \quad \text{ if } n > N.
+\end{array}
+\]
+
+Clearly, $f_{N}$ is computable. Since $f = f_{N}$ for some value of N, f is computable.
+\end{exercise}
+
+\begin{exercise}
+\textbf{(4.14.1)} (i) A partial function $\Theta: \mathbf{R}_c \to \mathbf{N}$ is computable if there exists a computable partial function $\theta: \mathbf{N} \to \mathbf{N}$ such that if $\varphi_i$ is a computable real number generator converging to a limit $x$ in the domain of $\Theta$, then $i \in \operatorname{domain}(\theta)$ and $\Theta(x) = \theta(i)$.
+
+% Source PDF p. 149
+
+\textbf{(4.14.1)} (ii) Let $q : \mathbf{N} \to  \mathbf{Q}$ be the one-one mapping of Q onto N introduced on page 52. A partial function $\Theta : Q \to R_{c}$ is computable if there exists a computable partial function $\theta : Q \to  \mathbf{N}$ such that if $i \in  \mathbf{N}$ and $q(i) \in \operatorname{domain}(\Theta)$, then $q(i) \in \operatorname{domain}(\theta)$ and $\varphi_{\theta(q(i))}$ is a computable real number generator converging to $\Theta(q(i))$.
+
+\textbf{(4.14.1)} (iii) A partial function $\Theta: \mathbf{N} \times R_{c} \to R_{c}$ is computable if there exists a computable partial function $\theta: \mathbf{N} \times \mathbf{N} \to  \mathbf{N}$ such that if $i \in  \mathbf{N}$, and $\varphi_{j}$ is a computable real number generator converging to a limit x such that $(i, x) \in \operatorname{domain}(\Theta)$, then $(i, j) \in \operatorname{domain}(\theta)$ and $\varphi_{\theta(i,j)}$ is a computable real number generator converging to $\Theta(i, x)$.
+\end{exercise}
+
+\begin{exercise}
+\textbf{(4.14.2)} Define a computable partial function $\Psi : \mathbf{N}^3 \to \mathbf{N}$ as follows.
+
+\[
+\begin{array}{r c l l}
+\Psi (i, j, n) & = & \varphi_{i} (n + 1) + \varphi_{j} (n + 1) & \text{ if } \varphi_{i} (n + 1), \varphi_{j} (n + 1) \text{ are } \\
+& & & \text{ both defined }, \\
+& = & \text{ undefined } & \text{ otherwise }.
+\end{array}
+\]
+
+By the s-m-n theorem, there exists a total computable function $s: \mathbf{N}^{2} \to  \mathbf{N}$ such that $\Psi(i,j,\cdot) = \varphi_{s(i,j)}$ for all i,j. Now consider computable real number generators $\varphi_{i}, \varphi_{j}$ converging to computable real numbers x and y, respectively. The solution to Exercise (4.8.3) shows that $\varphi_{s(i,j)}$ is a computable real number generator converging to $x + y$. It follows that the addition function plus: $R_{c} \times R_{c} \to R_{c}$ is computable.
+
+A similar argument proves the computability of minus: $R_{c} \times R_{c} \to R_{c}$. It remains to deal with times: $R_{c} \times R_{c} \to R_{c}$. To this end, we first observe that if $\varphi_{i}, \varphi_{j}$ are computable real number generators converging to computable real numbers x and y, respectively, then for each k,
+
+\[
+\begin{array}{r c l}
+| x y - \varphi_{i} (k) \varphi_{j} (k) | & \leq & | x - \varphi_{i} (k) | \cdot | y | + | y - \varphi_{j} (k) | \cdot | \varphi_{i} (k) | \\
+& \leq & 2^{- k} (| \varphi_{j} (k) | + 1) + 2^{- k} | \varphi_{i} (k) | \\
+& = & 2^{- k} (1 + | \varphi_{i} (k) | + | \varphi_{j} (k) |).
+\end{array}
+\]
+
+Define a partial function $\Psi : \mathbf{N}^3 \to \mathbf{N}$ by
+
+\[
+\Psi (i, j, n) \equiv \min k \left[ 2^{- k} (1 + | \varphi_{i} (k) | + | \varphi_{j} (k) |) \leq 2^{- n} \right].
+\]
+
+$\Psi$ is computable in view of Exercises (2.6.5) and (2.7.3). Thus
+
+\[
+(i, j, n) \mapsto \varphi_{i} (\Psi (i, j, n)) \cdot \varphi_{j} (\Psi (i, j, n))
+\]
+
+is a computable partial function from $\mathbf{N}^{3}$ to Q. By the s-m-n theorem, there exists a total computable function $f : \mathbf{N}^{2} \to  \mathbf{N}$ such that
+
+% Source PDF p. 150
+
+\[
+\varphi_{f (i, j)} = \varphi_{i} (\Psi (i, j, \cdot)) \cdot \varphi_{j} (\Psi (i, j, \cdot))
+\]
+
+for all i, j.
+
+Now consider computable real number generators $\varphi_{i}, \varphi_{j}$ converging to computable real numbers x and y, respectively. Since
+
+\[
+\begin{array}{r c l}
+1 + | \varphi_{i} (k) | + | \varphi_{j} (k) | & \leq & 1 + (| x | + 2^{- k}) + (| y | + 2^{- k}) \\
+& \leq & | x | + | y | + 3,
+\end{array}
+\]
+
+we see that
+
+\[
+2^{- k} \left(1 + | \varphi_{i} (k) | + | \varphi_{j} (k) |\right)\rightarrow 0 \text{ as } k \rightarrow \infty .
+\]
+
+It follows that $\varphi_{f(i,j)}$ is a total computable function on N. Moreover, by the observation above,
+
+\[
+\begin{array}{r c l}
+\left| x y - \varphi_{f (i, j)} (n) \right| & = & | x y - \varphi_{i} (\Psi (i, j, n)) \cdot \varphi_{j} (\Psi (i, j, n)) | \\
+& \leq & 2^{- \Psi (i, j, n)} \left(1 + | \varphi_{i} (\Psi (i, j, n)) | + | \varphi_{j} (\Psi (i, j, n)) |\right) \\
+& \leq & 2^{- n}
+\end{array}
+\]
+
+for each $n$. Hence $\varphi_{f(i,j)}$ is a computable real number generator converging to $xy$.
+\end{exercise}
+
+\begin{exercise}
+\textbf{(4.14.3)} Let M be a normalised binary Turing machine that computes $\psi$. To compute $\Psi(m,n)$, first run M on the input m. If M completes the computation, run $M_{m}$ on the input $2\psi(m)+n-2$. If that computation is completed, run a Turing machine module that checks whether or not $\varphi_{m}(2\psi(m)+n-2)=0$; finally, if $\varphi_{m}(2\psi(m)+n-2)\neq0$, run a Turing machine module that computes $1/\varphi_{m}(2\psi(m)+n-2)$.
+\end{exercise}
+
+\begin{exercise}
+\textbf{(4.14.4)} There exist computable partial functions $\theta : \mathbf{N} \to \mathbf{N}$ and $\psi : \mathbf{N} \to \mathbf{N}$ such that
+
+(i) if $\varphi_{i}$ is a computable real number generator converging to a computable real number $x\in \operatorname{domain}(\Theta)$, then $i\in \operatorname{domain}(\theta)$ and $\varphi_{\theta (i)}$ is a computable real number generator converging to $\Theta (x)$;
+\par
+% Source PDF p. 150
+
+(ii) if $i \in \operatorname{domain}(\Psi)$, then $i \in \operatorname{domain}(\psi)$ and $\varphi_{\psi(i)}$ is a computable real number generator converging to $\Psi(i)$.
+
+If $i \in \operatorname{domain}(\Theta \circ \Psi)$, then $i \in \operatorname{domain}(\Psi)$ and $\Psi(i) \in \operatorname{domain}(\Theta)$. So $i \in \operatorname{domain}(\psi)$ and $\varphi_{\psi(i)}$ is a computable real number generator converging to the computable real number $\Psi(i)$; whence $\psi(i) \in \operatorname{domain}(\theta)$ and $\varphi_{\theta(\psi(i))}$ is a computable real number generator converging to the computable real number $\Theta(\Psi(i))$. Thus $\Theta \circ \Psi$ is a computable partial function from N to $R_{c}$.
+
+% Source PDF p. 151
+
+On the other hand, there exists a computable partial function $\psi':\mathbf{N}\to\mathbf{N}$ such that if $\varphi_{i}$ is a computable real number generator converging to a computable real number $x\in\operatorname{domain}(\Psi')$, then $i\in\operatorname{domain}(\psi')$ and $\varphi_{\psi'(i)}$ is a computable real number generator converging to $\Psi'(x)$. Let $\varphi_{i}$ be a computable real number generator converging to $x\in\operatorname{domain}(\Theta\circ\Psi')$. Then $i\in\operatorname{domain}(\psi')$, $\varphi_{\psi'(i)}$ is a computable real number generator converging to $\Psi'(x)$, and $\Psi'(x)\in\operatorname{domain}(\Theta)$. Hence $\psi'(i)\in\operatorname{domain}(\theta)$ and $\varphi_{\theta(\psi'(i))}$ is a computable real number generator converging to $\Theta(\Psi'(i))$. Thus $\Theta\circ\Psi'$ is a computable partial function from $\mathbf{R}_{c}$ to $\mathbf{R}_{c}$.
+\end{exercise}
+
+\begin{exercise}
+\textbf{(4.14.5)} First note that (cf. Exercise (4.14.1)) a partial function $\Theta: \mathbf{R}_c \times \mathbf{R}_c \to \mathbf{N}$ is computable if there exists a computable partial function $\theta: \mathbf{N}^2 \to \mathbf{N}$ with the following property: if $\varphi_i, \varphi_j$ are computable real number generators converging to computable real numbers $x$ and $y$, respectively, such that $(x, y) \in \operatorname{domain}(\Theta)$, then $(i, j) \in \operatorname{domain}(\theta)$ and $\theta(i, j) = \Theta(x, y)$.
+
+Now let $\Theta : \mathbf{R}_c \times \mathbf{R}_c \to \mathbf{N}$ be a computable partial function, fix $a \in \mathbf{R}_c$, and let $\Psi$ be the partial function $x \mapsto \Theta(x, a)$ on $\mathbf{R}_c$. Choose the computable partial function $\theta : \mathbf{N}^2 \to \mathbf{N}$ as above, let $\nu$ be an index of a computable real number generator that converges to $a$, and define a computable partial function $\varphi : \mathbf{N} \to \mathbf{N}$ by $\varphi \equiv \theta(\cdot, \nu)$. If $\varphi_i$ is a computable real number generator converging to a computable real number $x \in \operatorname{domain}(\Psi)$, then $i \in \operatorname{domain}(\varphi)$ and
+
+\[
+\varphi (i) = \theta (i, \nu) = \Theta (x, a).
+\]
+
+Hence $\theta$ is computable.
+\end{exercise}
+
+\begin{exercise}
+\textbf{(4.14.6)} To begin with, suppose that $\Theta$ is computable; so there exists a computable partial function $\theta: \mathbf{N} \to  \mathbf{N}$ such that if $i \in \operatorname{domain}(\Theta)$, then $i \in \operatorname{domain}(\theta)$ and $\varphi_{\theta(i)}$ is a computable real number generator converging to $\Theta(i)$. Define a computable partial function $\gamma: \mathbf{N} \to  \mathbf{N}$ by
+
+\[
+\gamma (j) \equiv \min k [ | \varphi_{j} (2) - k | <   1 / 2 ].
+\]
+
+Define also a computable partial function $\Psi : \mathbf{N}^2 \to \mathbf{N}$ by
+
+\[
+\Psi (j, n) \equiv \varphi_{\theta (\gamma (j))} (n).
+\]
+
+Choose a total computable function $s: \mathbf{N} \to \mathbf{N}$ such that $\Psi(j, \cdot) = \varphi_{s(j)}$ for each $j$. Let $\varphi_j$ be a computable real number generator converging to $i \in \mathbf{N}$. Then as $|i - \varphi_j(2)| < 1/2$, we see that $\gamma(j) = i$. Thus
+
+\[
+\varphi_{s (j)} = \varphi_{\theta (\gamma (j))} = \varphi_{\theta (i)},
+\]
+
+which is a computable real number generator converging to $\Theta^{*}(i)$. Hence $\Theta^{*}$ is computable.
+
+% Source PDF p. 152
+
+Conversely, suppose that $\Theta^{*}$ is computable, and choose a computable partial function $\theta^{*}:\mathbf{N}\to  \mathbf{N}$ such that if $\varphi_{j}$ is a computable real number generator converging to $i\in \operatorname{domain}(\Theta^{*})$, then $j\in \operatorname{domain}(\theta^{*})$ and $\varphi_{\theta^{*}(j)}$ is a computable real number generator converging to $\Theta^{*}(i)$. Define a total computable function $F:\mathbf{N}^{2}\to  \mathbf{N}$ by
+
+\[
+F (i, n) \equiv i \quad (i, n \in \mathbf{N}).
+\]
+
+Applying the s-m-n theorem, construct a total computable function $t : \mathbf{N} \to  \mathbf{N}$ such that $F(i, \cdot) = \varphi_{t(i)}$ for each i. Let $\theta \equiv \theta^{*} \circ t$; then $\theta$ is a computable partial function from N to N. If $i \in \operatorname{domain}(\Theta)$, then $\varphi_{t(i)}$ is, trivially, a computable real number generator converging to i, so $t(i) \in \operatorname{domain}(\theta^{*})$ and $\varphi_{\theta(i)}$ is a computable real number generator converging to $\Theta^{*}(i) = \Theta(i)$. Hence $\Theta$ is computable.
+\end{exercise}
+
+\begin{exercise}
+\textbf{(4.17.1)} It is clear from the definition of the mapping q on page 52 that there exist total computable functions $f : \mathbf{N} \to  \mathbf{N}$, $g : \mathbf{N} \to  \mathbf{N}$, and $s : \mathbf{N} \to \{0, 1\}$ such that for each i,
+
+\[
+q (i) = (- 1) ^{s (i)} f (i) / g (i).
+\]
+
+Given $i \in  \mathbf{N}$, and working relative to the number base d, we now divide $g(i)$ into $f(i)$ by the standard long division algorithm from elementary school to produce successively the digits of a d-ary expansion of $|q(i)|$. Thus
+
+\[
+\begin{array}{r c l}
+\Phi (i, n) & \equiv & \text{ the } (n + 1) ^{\text{ th }} \text{ digit produced by the long } \\
+& & \text{ division of } f (i) \text{ by } g (i)
+\end{array}
+\]
+
+defines a total computable function $\Phi : \mathbf{N}^{2} \to  \mathbf{N}$. Using the s-m-n theorem, we now obtain a total computable function $r : \mathbf{N} \to  \mathbf{N}$ such that
+
+\[
+q (i) = (- 1) ^{s (i)} \sum_{n = 0} ^{\infty} \varphi_{r (i)} (n) d^{- n}
+\]
+
+for each i.
+\end{exercise}
+
+\begin{exercise}
+\textbf{(4.17.2)} We begin with the following observation from Exercise (4.8.7): If $\varphi_{i}$ is a computable real number generator converging to an irrational computable real number x, and $f: \mathbf{N} \rightarrow  \mathbf{Q}$ is a total computable function, then
+
+(i) for each $n \in \mathbf{N}$ there exists $k$ such that $|\varphi_i(k) - f(n)| > 2^{-k}$;
+
+(ii) if $\varphi_{i}(k) - f(n) > 2^{-k}$, then $x > f(n)$;
+
+(iii) if $f(n) - \varphi_i(k) > 2^{-k}$, then $x < f(n)$.
+
+The solution of the present exercise is modelled on the proof of Proposition (4.16). We define simultaneously computable partial functions $\alpha$:
+% Source PDF p. 153
+$\mathbf{N}^3\to \mathbf{N}$ and $\Psi :\mathbf{N}^2\rightarrow \mathbf{N}$ as follows. First set
+
+\[
+\begin{array}{r c l}
+\alpha (0, i, n) & \equiv & \min m \left[ | \varphi_{i} (m) - n | > 2^{- m} \right], \\
+\Psi (i, 0) & \equiv & \min n \left[ n - \varphi_{i} (\alpha (0, i, n)) > 2^{- \alpha (0, i, n)} \right] - 1.
+\end{array}
+\]
+
+Having defined $\Psi(i, j)$ ($0 \leq j \leq k$), if $t \in \{0, \ldots, d-1\}$ set
+
+\[
+\alpha (k + 1, i, t) \equiv \min m \left[ \left| \varphi_{i} (m) - \sum_{j = 0} ^{k} \Psi (i, j) d^{- j} - (t + 1) d^{- k - 1} \right| > 2^{- m} \right];
+\]
+
+otherwise set
+
+\[
+\alpha (k + 1, i, t) \equiv \text{ undefined }.
+\]
+
+Define also
+
+\[
+\begin{array}{l l}
+& \Psi (i, k + 1) \\
+\equiv & \min t \left[ t \in \{0, \ldots , d - 1 \} \text{ and } \sum_{j = 0} ^{k} \Psi (i, j) d^{- j} + (t + 1) d^{- k - 1} \right. \\
+& \left. - \varphi_{i} (\alpha (k + 1, i, t)) > 2^{- \alpha (k + 1, i, t)} \right] - 1.
+\end{array}
+\]
+
+Using the s-m-n theorem, choose a total computable function $s : \mathbf{N} \to  \mathbf{N}$ such that $\varphi_{s(i)} = \Psi(i, \cdot)$ for each i. Now consider $i \in  \mathbf{N}$ such that $\varphi_i$ is a computable real number generator converging to a positive irrational number $x \in R_c$. Taking $f(n) \equiv n$ in the observation at the start of this solution, we see that $\alpha(0, i, \cdot)$ is a total function on N and that $\Psi(i, 0)$ is the unique natural number N such that N < x < N + 1. Now suppose that the values $\Psi(i, j) (0 \leq j \leq k)$ have been computed so that
+
+\[
+\Psi (i, j) \in \{0, 1, \dots , d - 1 \} \quad (1 \leq j \leq k).
+\]
+
+Taking
+
+\[
+\begin{array}{r c l l}
+f (t) & = & \sum_{j = 0} ^{k} \Psi (i, j) d^{- j} + (t + 1) d^{- k - 1} & \text{ if } 0 \leq t \leq d - 1, \\
+& = & - 1 & \text{ if } t \geq d,
+\end{array}
+\]
+
+and applying the observation at the start of this solution, we see that $\alpha(k+1,i,t)$ is defined for each $t\in\{0,\ldots,d-1\}$ and that $\Psi(i,k+1)$ is the unique $t\in\{0,\ldots,d-1\}$ such that
+
+\[
+\sum_{j = 0} ^{k} \Psi (i, j) d^{- j} + t d^{- k - 1} <   x <   \sum_{j = 0} ^{k} \Psi (i, j) d^{- j} + (t + 1) d^{- k - 1}.
+\]
+
+It follows that
+
+\[
+x = \sum_{n = 0} ^{\infty} \Psi (i, n) d^{- n} = \sum_{n = 0} ^{\infty} \varphi_{s (i)} (n) d^{- n}.
+\]
+
+% Source PDF p. 154
+\end{exercise}
+
+\begin{exercise}
+\textbf{(4.23.1)} Define a total computable function $H:\mathbf{N}^2\to \{0,1\}$ by
+
+\[
+\begin{array}{r c l}
+H (m, n) & = & 1 \quad \text{ if } \mathcal{M} _{m} \text{computes} \varphi_{m} (m) \text{in at most} n \text{steps}, \\
+& = & 0 \quad \text{otherwise}.
+\end{array}
+\]
+
+By Corollary (3.9), there exists a total computable function $s: \mathbf{N} \to \mathbf{N}$ such that $\varphi_{s(m)} = H(m, \cdot)$ for each $m \in \mathbf{N}$. Suppose there exists a computable partial function $\theta$ with the stated properties. For each $i$, $\varphi_{s(i)}$ is a total computable function from $\mathbf{N}$ into $\{0, 1\}$, so $s(i) \in \operatorname{domain}(\theta)$. If $\theta(s(i)) = 0$, then $\varphi_{s(i)}(n) = 0$ for all $n$, so $\varphi_i(i)$ is undefined. If $\theta(s(i)) = 1$, then there exists $n$ such that $\varphi_{s(i)}(n) = 1$, so $\varphi_i(i)$ is defined. Thus $K$ is recursive, which contradicts Corollary (4.3).
+
+Comment: It is easily seen that there is no computable partial function $\theta : \mathbf{N} \to  \mathbf{N}$ such that if $\varphi_{i} : \mathbf{N} \to \{0,1\}$ is an increasing total function, then $i \in \operatorname{domain}(\theta)$ and
+
+\[
+\begin{array}{l l l}
+\theta (i) = 0 & \Rightarrow & \varphi_{i} (n) = 0 \text{ for all } n, \\
+\theta (i) = 1 & \Rightarrow & \text{ there exists } n \text{ such that } \varphi_{i} (n) = 1.
+\end{array}
+\]
+\end{exercise}
+
+\begin{exercise}
+\textbf{(4.23.2)} Suppose there exists a computable partial function $\theta: \mathbf{N} \to  \mathbf{N}$ with the stated properties. Given i such that $\varphi_{i}$ is a total function from N into $\{0,1\}$, define
+
+\[
+x \equiv - \sum_{n = 0} ^{\infty} 2^{- n} \varphi_{i} (n).
+\]
+
+Then (cf. Exercise (4.8.5)) $x$ is a computable real number, and
+
+\[
+s (k) \equiv - \sum_{n = 0} ^{k} 2^{- n} \varphi_{i} (n) \quad (k \in \mathbf{N})
+\]
+
+defines a computable real number generator s converging to x. Choose m such that $s = q \circ \varphi_{m}$. If $\theta(m) = 0$, then x < 0, so there exists n such that $\varphi_{i}(n) = 1$. If $\theta(m) = 1$, then $x \geq 0$, so $\varphi_{i}(n) = 0$ for all n. It follows that the value of $\theta(m)$ is independent of the index m of s and that
+
+\[
+\psi (i) \equiv 1 - \theta (m)
+\]
+
+defines a computable partial function $\psi : \mathbf{N} \to \{0,1\}$ such that if $\varphi_i$ is a total function from $\mathbf{N}$ into $\{0,1\}$, then $i \in \operatorname{domain}(\psi)$,
+
+\[
+\begin{array}{l l l}
+\psi (m) = 0 & \Rightarrow & \varphi_{i} (n) = 0 \text{ for all } n, \text{ and } \\
+\psi (m) = 1 & \Rightarrow & \text{there exists} n \text{such that} \varphi_{i} (n) = 1.
+\end{array}
+\]
+
+This contradicts Exercise (4.23.1).
+\end{exercise}
+
+\begin{exercise}
+\textbf{(4.23.3)} Suppose such a total computable function $f$ exists. Thus there exists a computable partial function $\psi : \mathbf{N} \to \{0,1\}$ such that if $\varphi_{k}$ is a computable real number generator converging to a computable real number x, then $k \in \operatorname{domain}(\psi)$ and $\psi(k) = f(x)$. Define a computable partial function $\Psi: \mathbf{N}^{2} \to  \mathbf{N}$ by
+
+% Source PDF p. 155
+
+\[
+\Psi (i, k) \equiv \sum_{n = 0} ^{k} 2^{- n} \varphi_{i} (n).
+\]
+
+Using the s-m-n theorem, construct a total computable function $s: \mathbf{N} \to  \mathbf{N}$ such that $\varphi_{s(i)} = \Psi(i, \cdot)$ for each i. Then $\theta \equiv \psi \circ s$ is a computable partial function from N to $\{0, 1\}$. If $\varphi_i: \mathbf{N} \to \{0, 1\}$ is total, then $\varphi_{s(i)}$ is a computable real number generator converging to the computable real number
+
+\[
+x \equiv \sum_{n = 0} ^{\infty} 2^{- n} \varphi_{i} (n),
+\]
+
+so $s(i) \in \operatorname{domain}(\psi)$, $i \in \operatorname{domain}(\theta)$, and $\theta(i) = \psi(s(i)) = f(x)$. If $\theta(i) = 0$, then $x = 0$, so $\varphi_i(n) = 0$ for all $n$; if $\theta(i) \neq 0$, then $x \neq 0$, so $\varphi_i(n) = 1$ for some $n$. This contradicts Exercise (4.23.1).
+
+There is no algorithm which, applied to any rational number x, will decide whether x = 0 or $x \neq 0$. To see this, suppose there is such an algorithm. Then there exists a total computable function $g : Q \to \{0,1\}$ such that
+
+\[
+\begin{array}{l l l}
+g (x) = 0 & \Rightarrow & x = 0, \\
+g (x) = 1 & \Rightarrow & x \neq 0.
+\end{array}
+\]
+
+If $\varphi_{i}$ is an increasing total computable function from $\mathbf{N}$ to $\{0,1\}$, then
+
+\[
+x \equiv \sum_{n = 0} ^{\infty} 2^{- n} \varphi_{i} (n)
+\]
+
+has a recurring binary expansion and so is rational. By considering $g(x)$, we can decide whether $\varphi_{i}(n)=0$ for all n or there exists N such that $\varphi_{i}(N)=1$. This contradicts the comment at the end of the solution of Exercise (4.23.1). (The details are left to you.)
+\end{exercise}
+
+\begin{exercise}
+\textbf{(4.23.5)} Suppose such a function $f$ exists. Then there exists a computable partial function $\psi : \mathbf{N} \to \{0,1\}$ such that if $\varphi_m$ is a computable real number generator converging to the computable real number $x$, then $m \in \operatorname{domain}(\psi)$ and $\psi(m) = f(x)$. Choose a strictly increasing sequence $(\nu_k)_{k=0}^\infty$ such that
+
+\[
+\left| e - \sum_{n = 0} ^{\nu_{k}} 1 / n! \right| \leq 2^{- k} \quad (k \in \mathbf{N}).
+\]
+
+% Source PDF p. 156
+
+Define a computable partial function $\Phi : \mathbf{N}^2 \to \mathbf{N}$ by
+
+\[
+\Phi (i, k) \equiv \sum_{n = 0} ^{\nu_{k}} \varphi_{i} (n) / n!
+\]
+
+By the s-m-n theorem, there exists a total computable function $s : \mathbf{N} \to  \mathbf{N}$ such that $\varphi_{s(i)} = \Phi(i, \cdot)$ for each i. Let $\theta \equiv \psi \circ s$ (a computable partial function from N to $\{0, 1\}$). Given i such that $\varphi_i : \mathbf{N} \to \{0, 1\}$ is total and increasing, we see that $\varphi_{s(i)}$ is a computable real number generator converging to the computable real number
+
+\[
+x \equiv \sum_{n = 0} ^{\infty} \varphi_{i} (n) / n!
+\]
+
+Note that x is irrational if and only if there exists N such that $\varphi_{i}(N)=0$ and $\varphi_{i}(N+1)=1$. For if there is no such N, then $\varphi_{i}(n)=0$ for all n, and therefore x=0; on the other hand, if such N exists, then
+
+\[
+x = e - \sum_{n = 0} ^{N} (1 / n!),
+\]
+
+which, being the difference of an irrational number and a rational number, is irrational. Since $s(i) \in \operatorname{domain}(\psi)$, $i \in \operatorname{domain}(\theta)$. If $\theta(i) = 0$, then $f(x) = \psi(s(i)) = 0$; so x is rational, and therefore $\varphi_i(n) = 0$ for all n. If $\theta(i) = 1$, then $f(x) \neq 0$; so x is irrational, and therefore there exists n such that $\varphi_i(n) = 1$. This contradicts the comment at the end of the solution of (4.23.1).
+\end{exercise}
+
+\begin{exercise}
+\textbf{(4.24.1)} Let $(x_{n})_{n=0}^{\infty}$ be a computable sequence of computable real numbers that converges effectively to a real number x. So there exist total computable functions $f : \mathbf{N} \to  \mathbf{N}$ and $h : \mathbf{N} \to  \mathbf{N}$ such that for each n,
+
+(i) $\varphi_{f(n)}$ is a computable real number generator converging
+
+to $x_{n}$, and
+
+(ii) if $k \geq h(n)$, then $|x - x_k| \leq 2^{-n}$.
+
+Define a total computable function $g:\mathbf{N}\to \mathbf{Q}$ by
+
+\[
+g (n) \equiv \varphi_{f \circ h (n + 1)} (n + 1).
+\]
+
+Then
+
+\[
+\begin{array}{r c l}
+| x - g (n) | & \leq & \left| x - x_{h (n + 1)} \right| + \left| x_{h (n + 1)} - \varphi_{f \circ h (n + 1)} (n + 1) \right| \\
+& \leq & 2^{- n - 1} + 2^{- n - 1} \\
+& = & 2^{- n}.
+\end{array}
+\]
+
+Hence $x$ is a computable real number.
+
+% Source PDF p. 157
+\end{exercise}
+
+\begin{exercise}
+\textbf{(4.24.2)} Referring to Exercise (4.5.1), choose a total computable function f from N onto K. Define
+
+\[
+a_{n} \equiv \sum_{m = 0} ^{n} 2^{- f (m) - 1} \quad (n = 0, 1, 2, \dots).
+\]
+
+Then each $a_{n}$ is rational and therefore computable, and $a_{0} < a_{1} < \cdots$. Suppose that $(a_{n})$ converges effectively to a real number a, and let $g : \mathbf{N} \to  \mathbf{N}$ be a total computable function such that $|a - a_{n}| \leq 2^{-k}$ whenever $n \geq g(k)$. If $n > g(i + 2)$, then
+
+\[
+\begin{array}{r c l}
+2^{- f (n) - 1} & \leq & a_{n} - a_{g (i + 2)} \\
+& \leq & | a_{n} - a | + | a - a_{g (i + 2)} | \\
+& \leq & 2^{- i - 2} + 2^{- i - 2} \\
+& <   & 2^{- i - 1}
+\end{array}
+\]
+
+so $f(n) > i$. It follows that $i \in K$ if and only if there exists $n \leq g(i + 2)$ such that $f(n) = i$. Comparing $i$ with
+
+\[
+f (1), \dots , f (g (i + 2))
+\]
+
+in turn, we can decide whether $i \in K$. Hence K is recursive. This contradiction completes the proof that $(a_{n})$ does not converge effectively.
+\end{exercise}
+\par
+

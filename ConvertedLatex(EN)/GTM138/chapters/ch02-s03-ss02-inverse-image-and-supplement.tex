@@ -1,0 +1,70 @@
+\subsection*{2.3.2 Inverse Image and Supplement}
+
+A common problem is to solve linear systems whose matrix is either not square or not invertible. In other words, we want to generalize algorithm 2.2.1 for solving MX = B where M is an $m \times n$ matrix. If $X_{0}$ is a particular solution of this system, the general solution is given by $X = X_{0} + Y$ where $Y \in \ker(M)$, and $\ker(M)$ can be computed using Algorithm 2.3.1, so the only problem is to find one particular solution to our system (or to show that none exist). We will naturally call this the inverse image problem.
+
+If we want the complete inverse image and not just a single solution, the best way is probably to use the kernel Algorithm 2.3.1. Indeed, consider the augmented $m \times (n + 1)$ matrix $M_{1}$ obtained by adding B as an $n + 1$-st column to the matrix M. If X is a solution to MX = B, and if $X_{1}$ is the $n + 1$-vector obtained from X by adding -1 as $n + 1$-st component, we clearly have $M_{1}X_{1} = 0$. Conversely, if $X_{1}$ is any solution of $M_{1}X_{1} = 0$, then either the $n + 1$-st component of $X_{1}$ is equal to 0 (corresponding to elements of the kernel of M), or it is non-zero, and by a suitable normalization we may assume that it is equal to -1, and then the first n components give a solution to MX = B. This leads to the following algorithm.
+
+\par\medskip\noindent\textbf{Algorithm 2.3.4} (Inverse Image). Given an $m \times n$ matrix M and an m-dimensional column vector B, this algorithm outputs a solution to MX = B or outputs a message saying that none exist. (The algorithm can be trivially modified to output the complete inverse image if desired.)
+
+\par\noindent\textbf{1. [Compute kernel]} Let $M_{1}$ be the $m \times (n + 1)$ matrix whose first n columns are those of M and whose $n + 1$-st column is equal to B. Using Algorithm 2.3.1, compute a matrix V whose columns form a basis for the kernel of $M_{1}$. Let r be the number of columns of V.
+
+\par\noindent\textbf{2. [Solution exists?]} If $v_{n+1,j}=0$ for all j such that $1\leq j\leq r$, output a message saying that the equation MX=B has no solution. Otherwise, let $j\leq r$ be such that $v_{n+1,j}\neq0$ and set $d\leftarrow-1/v_{n+1,j}$.
+
+\par\noindent\textbf{3. [Output solution]} Let $X = (x_{i})_{1 \leq i \leq n}$ be the column vector obtained by setting $x_{i} \leftarrow dv_{i,j}$. Output X and terminate the algorithm.
+
+Note that as for the kernel algorithm, this requires asymptotically $n^{2}m/2$ multiplications/divisions, hence is roughly three times slower than algorithm 2.2.1 when n = m.
+
+If we want only one solution, or if we want several inverse images corresponding to the same matrix but different vectors, it is more efficient to directly use Gaussian elimination once again. A simple modification of Algorithm 2.2.2 does this as follows.
+
+\par\medskip\noindent\textbf{Algorithm 2.3.5} (Inverse Image Matrix). Let M be an $m \times n$ matrix and V be a $m \times r$ matrix, where $r \leq n \leq m$. This algorithm either outputs a message saying that some column vector of V is not in the image of M, or outputs a $n \times r$ matrix X such that V = MX. We assume that the columns of M are linearly independent. We use an auxiliary column vector C and we recall that $B_{i}^{\prime}$ (resp. $X_{i}^{\prime}$) denotes the i-th row of B (resp. X).
+
+% Source PDF p. 80
+
+\par\noindent\textbf{1. [Initialize]} Set $j \leftarrow 0$ and $B \leftarrow V$.
+
+\par\noindent\textbf{2. [Finished?]} Let $j \leftarrow j + 1$. If $j > n$ go to step 6.
+
+\par\noindent\textbf{3. [Find non-zero entry]} If $m_{i,j} = 0$ for all i such that $m \geq i \geq j$, output a message saying that the columns of M are not linearly independent and terminate the algorithm. Otherwise, let i be some index such that $m \geq i \geq j$ and $m_{i,j} \neq 0$.
+
+\par\noindent\textbf{4. [Swap?]} If $i > j$, for $l = j, \ldots, n$ exchange $m_{i,l}$ and $m_{j,l}$, and exchange the rows $B_i'$ and $B_j'$.
+
+\par\noindent\textbf{5. [Eliminate]} (Here $m_{j,j} \neq 0$.) Set $d \leftarrow m_{j,j}^{-1}$ and for all $k$ such that $m \geq k > j$ set $c_k \leftarrow dm_{k,j}$. Then for all $k$ and $l$ such that $m \geq k > j$ and $n \geq l > j$ set $m_{k,l} \leftarrow m_{k,l} - c_k m_{j,l}$. Finally, for all $k$ such that $m \geq k > j$ set $B_k' \leftarrow B_k' - c_k B_j'$ and go to step 2.
+
+\par\noindent\textbf{6. [Solve triangular system]} (Here the first $n$ rows of $M$ form an upper triangular matrix.) For $i = n, n - 1, \ldots, 1$ (in that order) set $X_i' \leftarrow (B_i' - \sum_{i < j \leq n} m_{i,j} X_j') / m_{i,i}$.
+
+\par\noindent\textbf{7. [Check rest of matrix]} Check whether for each k such that $m \geq k > n$ we have $B_{k}^{\prime} = M_{k}^{\prime} X$. If this is not the case, output a message that some column vector of V is not in the image of M. Otherwise, output the matrix X and terminate the algorithm.
+
+Note that in practice the columns of M represent a basis of some vector space hence are linearly independent. However, it is not difficult to modify this algorithm to work without the assumption that the columns of M are linearly independent.
+
+Another problem which often arises is to find a supplement to a subspace in a vector space. The subspace can be considered as given by the coordinates of a basis on some basis of the full space, hence as an $n \times k$ matrix M with $k \leq n$ of rank equal to k. The problem is to supplement this basis, i.e. to find an invertible $n \times n$ matrix B such that the first k columns of B form the matrix M. A basis for a supplement of our subspace is then given by the last n - k columns of B.
+
+This can be done using the following algorithm.
+
+\par\medskip\noindent\textbf{Algorithm 2.3.6} (Supplement a Basis). Given an $n \times k$ matrix M with $k \leq n$ having coefficients in a field K, this algorithm either outputs a message saying that M is of rank less than k, or outputs an invertible $n \times n$ matrix B such that the first k columns of B form the matrix M. Recall that we denote by $B_{j}$ the columns of B.
+
+\par\noindent\textbf{1. [Initialize]} Set $s \leftarrow 0$ and $B \leftarrow I_n$.
+
+% Source PDF p. 81
+
+\par\noindent\textbf{2. [Finished?]} If s = k, then output B and terminate the algorithm.
+
+\par\noindent\textbf{3. [Search for non-zero]} Set $s \leftarrow s + 1$. Let t be the smallest $j \geq s$ such that $m_{t,s} \neq 0$, and set $d \leftarrow m_{t,s}^{-1}$. If such a $t \leq n$ does not exist, output a message saying that the matrix M is of rank less than k and terminate the algorithm.
+
+\par\noindent\textbf{4. [Modify basis and eliminate]} Set $B_{t} \leftarrow B_{s}$ (if $t \neq s$), then set $B_{s} \leftarrow M_{s}$. Then for $j = s + 1, \ldots, k$, do as follows. Set $m_{s,j} \leftarrow dm_{t,j}$ and if $t \neq s$, set $m_{t,j} \leftarrow m_{s,j}$; Then, for all $i \neq s$ and $i \neq t$, set $m_{i,j} \leftarrow m_{i,j} - m_{i,s}m_{t,j}$. Finally, go to step 2.
+
+\par\medskip\noindent\textbf{Proof.} This is an easy exercise in linear algebra and is left to the reader (Exercise 9). Note that the elimination part of step 4 ensures that the matrix BM stays constant throughout the algorithm, and at the end of the algorithm the first k rows of the matrix M form the identity matrix $I_{k}$, and the last n-k rows are equal to 0. $\square$
+
+Often one needs to find the supplement of a subspace in another subspace and not in the whole space. In this case, the simplest solution is to use a combination of Algorithms 2.3.5 and 2.3.6 as follows.
+
+\par\medskip\noindent\textbf{Algorithm 2.3.7} (Supplement a Subspace in Another). Let V (resp. M) be an $m \times r$ (resp. $m \times n$) matrix whose column form a basis of some subspace F (resp. E) of $K^{m}$ with $r \leq n \leq m$. This algorithm either finds a basis for a supplement of F in E or outputs a message saying that F is not a subspace of E.
+
+\par\noindent\textbf{1. [Find new coordinates]} Using Algorithm 2.3.5, find an $n \times r$ inverse image matrix X such that V = MX. If such a matrix does not exist, output a message saying that F is not a subspace of E and terminate the algorithm.
+
+\par\noindent\textbf{2. [Supplement X]} Apply Algorithm 2.3.6 to the matrix X, thus giving an $n \times n$ matrix B whose first r columns form the matrix X.
+
+\par\noindent\textbf{3. [Supplement F in E]} Let C be the $n \times n - r$ matrix formed by the last n - r columns of B. Output MC and terminate the algorithm (the columns of MC will form a basis for a supplement of F in E).
+
+Note that in addition to the error message of step 1, Algorithms 2.3.5 and 2.3.6 will also output error messages if the columns of V or M are not linearly independent.
+\par
+% Source PDF p. 81
+

@@ -1,0 +1,96 @@
+\section*{7.5 Up to Higher Dimension: Triangles in Space}\addcontentsline{toc}{section}{7.5 Up to Higher Dimension: Triangles in Space}
+% Source PDF p. 195
+
+As we have seen, lower envelopes in the plane can be handled by means of a simple combinatorial abstraction, the Davenport–Schinzel sequences. Unfortunately, so far, no reasonable combinatorial model has been found for higher-dimensional lower envelopes. The known upper bounds are usually much cruder than those in the plane, but their proofs are quite complex and technical. We start with almost the simplest possible case: triangles in $R^{3}$.
+
+Here is an example of the lower envelope of triangles viewed from below:
+
+\begin{center}\includegraphics[width=.75\linewidth,height=.34\textheight,keepaspectratio]{images/72555184b2279004be093785a6280bcf1f3a0716ae0c951baecd57593f37c143.jpg}\end{center}
+
+It is actually the vertical projection of the lower envelope on a horizontal plane lying below all the triangles. The projection consists of polygons, both convex and nonconvex, and the combinatorial complexity of the lower envelope is the total number of these polygons plus the number of their edges and vertices. Simple arguments, say using the Euler relation for planar graphs, show that if we do not care about constant factors, it suffices to consider the vertices of the polygons.
+
+It turns out that the worst-case complexity of the lower envelope is of order $n^{2}\alpha(n)$. Here we prove a simpler, suboptimal bound:
+
+% Source PDF p. 196
+
+\noindent\textbf{7.5.1 Proposition.} The combinatorial complexity of the lower envelope of n triangles in $R^{3}$ is at most $O(n\sigma(n)\log n)=O(n^{2}\alpha(n)\log n)$, where $\sigma(n)$ stands for the maximum complexity of the lower envelope of n segments in the plane.
+
+It is convenient, although not really essential, to work with triangles in general position. As usual, a perturbation argument shows that this is where the maximum complexity of the lower envelope is attained. The precise general position requirements can be found by inspecting the forthcoming proof, and we leave this to the reader.
+
+\noindent\textbf{Walls and boundary vertices.} Let H be a set of n triangles in $R^{3}$ in general position. We need to bound the total number of vertices in the projection of the lower envelope. The vertices are of two types: those that lie on the vertical projection of an edge of some of the triangles (boundary vertices), and those obtained from intersections of 3 triangles (inner vertices). In the above picture there are many boundary vertices but only two inner vertices. Yet the boundary vertices are rather easy to deal with, while the inner vertices present the real challenge.
+
+We claim that the total number of boundary vertices is at most $O(n\sigma(n))$. To see this, let a be an edge of a triangle $h \in H$ and let $\pi_{a}$ be the “vertical wall” through a, i.e., the union of all vertical lines that intersect a. Each triangle of H intersects $\pi_{a}$ in a (possibly empty) segment. The following drawing shows the triangle h, the wall $\pi_{a}$, and the segments within it:
+
+\begin{center}\includegraphics[width=.75\linewidth,height=.34\textheight,keepaspectratio]{images/045ade1379fdfb501e786c28d0873b36477c1806c3a8a0468ba7ecb858a7cbed.jpg}\end{center}
+
+Essentially, the boundary vertices lying on the vertical projection of a correspond to breakpoints of the lower envelope of these segments within $\pi_{a}$. Only the segment a needs special treatment, since on the one hand, its intersections with other segments can give rise to boundary vertices, but on the other hand, it does not obscure things lying above it. To take care of this, we can consider two lower envelopes, one for the arrangement including a and another without a. So each edge a contributes at most $2\sigma(n)$ boundary vertices, and the total number of boundary vertices is $O(n\sigma(n))$.
+
+\noindent\textbf{Levels.} Each inner vertex of the projected lower envelope corresponds to a vertex of the arrangement of H lying on the lower envelope, i.e., of level 0 (recall that according to our definition of arrangement, the vertices are intersections of 3 triangles). The level of a vertex v is defined in the usual way: It is the number of triangles of H that intersect the open ray emanating from v vertically downwards. Let $f_{k}(H)$ denote the number of vertices of level k, $k = 0,1,\ldots$. Further, let $f_{k}(n)$ be the maximum of $f_{k}(H)$ over all sets $H$ of $n$ triangles (in general position). So our goal is to estimate $f_{0}(n)$.
+
+% Source PDF p. 197
+
+The first part of the proof of Proposition 7.5.1 employs a probabilistic argument, very similar to the one in the proof of the zone theorem (Theorem 6.4.1), to relate $f_{0}(H)$ and $f_{1}(H)$ to $f_{0}(n-1)$.
+
+\noindent\textbf{7.5.2 Lemma.} For every set H of n triangles in general position, we have
+
+\[
+\frac {n - 3}{n} f _ {0} (H) \leq f _ {0} (n - 1) - \frac {1}{n} f _ {1} (H).
+\]
+
+\noindent\textit{Proof.} We pick one triangle $h \in H$ at random and estimate $\mathbf{E}[f_{0}(H \setminus \{h\})]$, the expected number of vertices of the lower envelope after removing h. Every vertex of the lower envelope of H is determined by 3 triangles, and so its chances of surviving the removal of h are $\frac{n-3}{n}$. For a vertex v of level 1, the probability of its appearing on the lower envelope is $\frac{1}{n}$, since we must remove the single triangle lying below v. Therefore,
+
+\[
+\mathbf {E} [ f _ {0} (H \setminus \{h \}) ] = \frac {n - 3}{n} f _ {0} (H) + \frac {1}{n} f _ {1} (H).
+\]
+
+The lemma follows by using $f_0(H \setminus \{h\}) \leq f_0(n - 1)$.
+
+Before proceeding, let us inspect the inequality in the lemma just proved. Let H be a set of n triangles with $f_{0}(H) = f_{0}(n)$. If we ignored the term $\frac{1}{n} f_{1}(H)$, we would obtain the recurrence $\frac{n-3}{n} f_{0}(n) \leq f_{0}(n-1)$. This yields only the trivial estimate $f_{0}(n) = O(n^{3})$, which is not surprising, since we have used practically no geometric information about the triangles. In order to do better, we now want to show that $f_{1}(H)$ is almost as big as $f_{0}(H)$, in which case the term $\frac{1}{n} f_{1}(H)$ decreases the right-hand side significantly. Namely, we prove that
+
+\[
+f _ {1} (H) \geq f _ {0} (H) - O (n \sigma (n)).\tag{7.1}
+\]
+
+Substituting this into the inequality in Lemma 7.5.2, we arrive at
+
+\[
+\frac {n - 2}{n} f _ {0} (n) \leq f _ {0} (n - 1) + O (\sigma (n)).
+\]
+
+We practiced this kind of recurrences in Section 6.4: The substitution $\varphi(n) = \frac{f_0(n)}{n(n-1)}$ quickly yields $f_0(n) = O(n\sigma(n)\log n)$. So in order to prove Proposition 7.5.1, it remains to derive (7.1), and this is the geometric heart of the proof.
+
+Making someone pay for the level-0 vertices. We are going to relate the number of level-0 vertices to the number of level-1 vertices by a local charging scheme: From each vertex v of level 0, we walk around a little and find suitable vertices of level 1 to pay for v, as follows.
+
+The level-0 vertex v is incident to 6 edges, 3 of them having level 0 and 3 level 1:
+
+% Source PDF p. 198
+
+\begin{center}\includegraphics[width=.75\linewidth,height=.34\textheight,keepaspectratio]{images/edbdf148760ad482275572405c0c787113feffbe11425786b1dedb5d502bfa17.jpg}\end{center}
+
+The picture shows only a small square piece from each of the triangles incident to v. The lower envelope is on the bottom, and the edges of level 1 emanating from v are marked by arrows. Let e be one of the level-1 edges going from v away from the lower envelope. We follow it until one of the following events occurs:
+
+(i) We reach the intersection $v'$ of $e$ with a vertical wall $\pi_a$ erected from an edge $a$ of some triangle. This $v'$ pays 1 unit to $v$.
+
+(ii) We reach the intersection $v'$ of $e$ with another triangle; i.e., $v'$ is a vertex of the arrangement of $H$. This $v'$ pays $\frac{1}{3}$ of a unit to $v$.
+
+This is done for all 3 level-1 edges emanating from v and for all vertices v of level 0. Clearly, every v receives at least 1 unit in total. It remains to discuss what kind of vertices the $v'$ are and to estimate the total charge paid by them.
+
+Since there is no other vertex on e between v and $v'$, a particular $v'$ can be reached from at most 2 distinct v in case (i) and from at most 3 distinct v in case (ii). So a $v'$ is charged at most 2 according to case (i) or at most 1 according to case (ii) (because of the general position of H, these cases are never combined, since no intersection of 3 triangles lies in any of the vertical walls $\pi_{a}$).
+
+Next, we observe that in case (i), $v'$ has level at most 2, and in case (ii), it has level exactly 1. This is best seen by considering the situation within the vertical plane containing the edge e. As we move along e, just after leaving v we are at level 1, with exactly one triangle h below, as is illustrated next:
+
+\begin{center}\includegraphics[width=.75\linewidth,height=.34\textheight,keepaspectratio]{images/ab1ec2db4d65bbd720443f696ce193884d3ab9dbb95ccf4aa2fc192b47820361.jpg}\end{center}
+
+The level does not change unless we enter a vertical wall $\pi_{a}$ or another triangle $h^{\prime} \in H$. If we first enter some $\pi_{a}$, then case (i) occurs with $v^{\prime} = e \cap \pi_{a}$, and the level cannot change by more than 1 by entering $\pi_{a}$. If we first reach a triangle $h^{\prime}$, we have case (ii) with $v^{\prime} = e \cap h^{\prime}$, and $v^{\prime}$ has level 1.
+
+Each $v'$ reached in case (i) is a vertex in the arrangement of segments within one of the walls $\pi_{a}$, and it has level at most 2 there. It is easy to show by the technique of the proof of Clarkson's theorem on levels (Theorem 6.3.1) that the number of vertices of level at most 2 in an arrangement of $n$ segments is $O(\sigma(n))$ (Exercise 2). Since we have $3n$ walls $\pi_a$, the total amount paid according to case (i) is $O(n\sigma(n))$.
+
+% Source PDF p. 199
+
+As for case (ii), all the $v'$ are at level 1, and each pays at most 1, so the total charge is at most $f_{1}(H)$.
+
+Therefore, $f_0(H) \leq f_1(H) + O(n\sigma(n))$, which establishes (7.1) and concludes the proof of Proposition 7.5.1.
+
+\noindent\textbf{Bibliography and remarks.} The sharp bound of $O(n^{2}\alpha(n))$ for the lower envelope of n triangles in $R^{3}$ was first proved by Pach and Sharir [PS89] using a divide-and-conquer argument. A tight bound of $O(n^{d-1}\alpha(n))$ for $(d-1)$-dimensional simplices in $R^{d}$ was established a little later by Edelsbrunner [Ede89]. Tagansky [Tag96] found a considerably simpler argument and also proved some new results. We used his method in the proof of Proposition 7.5.1, but since we omitted a subtler analysis of the charging scheme, we obtained a suboptimal bound. To improve the bound to $O(n^{2}\alpha(n))$, the charging scheme is modified a little: The $v'$ reached in case (i) pays $\frac{4}{3}$ instead of 1, and the $v'$ reached in case (ii) pays $\frac{1}{k}$ if it was reached from $k \leq 3$ distinct v. Then it can be shown, with some work, that every vertex of the lower envelope receives a charge of at least $\frac{4}{3}$ (and not only 1); see [Tag96]. Hence $f_{1}(H) \geq \frac{4}{3}f_{0}(H) - O(n\sigma(n))$, and the resulting recurrence becomes $\frac{n-5/3}{n}f_{0}(n) \leq f_{0}(n-1) + O(\sigma(n))$. It implies $f_{0}(n) = O(n\sigma(n))$; proving this is somewhat complicated, since the simple substitution trick does not work here.
+\par
+

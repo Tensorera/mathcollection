@@ -1,0 +1,340 @@
+\section*{5.3 Gröbner Bases—Construction}\addcontentsline{toc}{section}{5.3 Gröbner Bases—Construction}
+% Source PDF p. 226
+
+We keep the conventions of the last section: $K[\underline{X}] = K[X_{1}, \ldots, X_{n}]$ is a polynomial ring over the field K, and $\leq$ is a term order on T that extends canonically to a well-founded linear quasi-order on $K[\underline{X}]$. Our first goal is to find a characterization of Gröbner bases that involves only finitely many tests. This will show that the property of being a Gröbner basis is algorithmically decidable.
+
+Consider the following example. Let $K[\underline{X}]=\mathbb{Q}[X,Y,Z]$, $P=\{p_{1},p_{2}\}$ where $p_{1}=XY+1$ and $p_{2}=YZ+1$. Then $f=Z-X\in\mathrm{Id}(P)$ since $f=Zp_{1}-Xp_{2}$, but f is in normal form modulo P w.r.t. every term order since XY and YZ are necessarily the head terms of $p_{1}$ and $p_{2}$, respectively. We have found a member of $\mathrm{Id}(P)$ which does not reduce to 0 modulo P, so P is not a Gröbner basis. The way we have created the problem polynomial was to lift the head terms of $p_{1}$ and $p_{2}$ to their least common multiple XYZ and then to subtract so that the head monomials drop out. It is clear that there is no reason why the result of this subtraction should be reducible modulo P in general. Gröbner basis algorithms are based on the remarkable fact that if the finitely many differences of the above kind are all benign, i.e., reduce to 0, then every $f\in\mathrm{Id}(P)$ reduces to 0 and hence P is a Gröbner basis.
+
+The following lemma provides a characterization of Gröbner bases that still involves infinitely many tests but is an important step towards the reduction to finitely many tests.
+\par
+% Source PDF p. 226
+
+\noindent\textbf{Lemma 5.44} Let G be a finite subset of $K[\underline{X}]$ with $0 \notin G$. Assume that whenever $g_{1}, g_{2} \in G$ with $g_{1} \neq g_{2}$ and $m_{1}$ and $m_{2}$ are monomials such that
+
+\[
+\fitformula{\mathrm{HM} (m _ {1} g _ {1}) = \mathrm{HM} (m _ {2} g _ {2}),}
+\]
+
+it follows that $m_1g_1 - m_2g_2 \xrightarrow[G]{*} 0$. Then $G$ is a Gröbner basis.
+
+\noindent\textit{Proof} We show that $\overrightarrow{G}$ is locally confluent. Let $f, f_1, f_2 \in K[\underline{X}]$ with $f \overrightarrow{G} f_i$, where $f_i = f - m_i g_i$ for some $m_i \in M$ and $g_i \in G$ for $i = 1, 2$. Then by the translation lemma, $f_1 G \downarrow f_2$ provided that
+
+\[
+\fitformula{m _ {1} g _ {1} - m _ {2} g _ {2} = f _ {2} - f _ {1} \xrightarrow [ G ]{*} 0.}
+\]
+
+Case 1: $\mathrm{HT}(m_1g_1) \neq \mathrm{HT}(m_2g_2)$, say $\mathrm{HT}(m_1g_1) > \mathrm{HT}(m_2g_2)$. Then we may reduce $m_1g_1 - m_2g_2$ to 0 modulo $G$ by means of two top-reductions:
+
+\[
+\fitformula{m _ {1} g _ {1} - m _ {2} g _ {2} \xrightarrow [ g _ {1} ]{} - m _ {2} g _ {2} \xrightarrow [ g _ {2} ]{} 0.}
+\]
+
+Case 2: $\mathrm{HT}(m_1g_1) = \mathrm{HT}(m_2g_2) = t$. Then $\mathrm{HM}(m_1g_1) = \mathrm{HM}(m_2g_2)$ since both eliminate the same term $t$ from $f$. It follows that
+
+\[
+\fitformula{m _ {1} g _ {1} - m _ {2} g _ {2} \xrightarrow [ G ]{*} 0}
+\]
+
+by the hypothesis of the lemma. $\square$
+\par
+% Source PDF p. 227
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 5.45} Let $s, t \in T$,
+
+\[
+\fitformula{s = X _ {1} ^ {k _ {1}} \cdot \dots \cdot X _ {n} ^ {k _ {n}} \quad \text { and } \quad t = X _ {1} ^ {l _ {1}} \cdot \dots \cdot X _ {n} ^ {l _ {n}}.}
+\]
+
+Define $\operatorname{lcm}(s,t)$ as $X_1^{m_1} \cdot \dots \cdot X_n^{m_n}$, where $m_i = \max(k_i, l_i)$ for $1 \leq i \leq n$. Show that $\operatorname{lcm}(s,t)$ has the properties of a least common multiple (lcm):
+
+\[
+\fitformula{s \mid \operatorname{lcm} (s, t) \quad \text { and } \quad t \mid \operatorname{lcm} (s, t),}
+\]
+
+and $\operatorname{lcm}(s,t)|u$ whenever $s|u$ and $t|u$ for $u\in T$.
+
+\end{exercise}
+\par
+% Source PDF p. 227
+
+\noindent\textbf{Definition 5.46} For $i = 1, 2$, let $0 \neq g_i \in K[\underline{X}]$, $t_i = \mathrm{HT}(g_i)$, $a_i = \mathrm{HC}(g_i)$, and $t = s_it_i = \operatorname{lcm}(t_1, t_2)$ with $s_i \in T$. Then the S-polynomial of $g_1$ and $g_2$ is defined as
+
+\[
+\fitformula{\operatorname{spol} (g _ {1}, g _ {2}) = a _ {2} s _ {1} g _ {1} - a _ {1} s _ {2} g _ {2}.}
+\]
+\par
+% Source PDF p. 227
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 5.47} Let $g_1, g_2 \in K[\underline{X}]$. Show the following:
+
+(i) If $g_1 = g_2$, then $\operatorname{spol}(g_1, g_2) = 0$. Similarly, if both $g_1$ and $g_2$ are monomials, then $\operatorname{spol}(g_1, g_2) = 0$.
+
+(ii) If $g_1 \neq g_2$, then either $\operatorname{spol}(g_1, g_2) = 0$, or else
+
+\[
+\fitformula{\mathrm{HT} \left(\operatorname{spol} \left(g _ {1}, g _ {2}\right)\right) <   \operatorname{lcm} \left(\mathrm{HT} \left(g _ {1}\right), \mathrm{HT} \left(g _ {2}\right)\right).}
+\]
+
+(iii) If $\mathrm{HT}(g_2)|\mathrm{HT}(g_1)$, then $\mathrm{HC}(g_2)\cdot g_1\xrightarrow{g_2}\operatorname{spol}(g_1,g_2)$, and this is actually a top reduction.
+
+\end{exercise}
+\par
+% Source PDF p. 227
+
+\noindent\textbf{Theorem 5.48} Let $G$ be a finite subset of $K[\underline{X}]$ with $0 \notin G$. Then the following are equivalent:
+
+(i) $G$ is a Gröbner basis.
+
+(ii) Whenever $g_1, g_2 \in G$ and $h \in K[\underline{X}]$ is a normal form of $\operatorname{spol}(g_1, g_2)$ modulo $G$, then $h = 0$.
+
+(iii) $\operatorname{spol}(g_1, g_2) \xrightarrow[G]{*} 0$ for all $g_1, g_2 \in G$.
+
+\noindent\textit{Proof} (i) $\Longrightarrow$ (ii): $\operatorname{spol}(g_1, g_2)$ is obviously in $\operatorname{Id}(G)$ for all $g_1, g_2 \in G$. So by Theorem 5.35, $\operatorname{spol}(g_1, g_2)$ has 0 as a normal form modulo $G$. Since moreover normal forms are unique, it follows that $h = 0$.
+
+(ii) $\Longrightarrow$ (iii) is trivial.
+
+(iii) $\Longrightarrow$ (i): By the last lemma, it suffices to show that polynomials of the form $m_1g_1 - m_2g_2$ with $g_{1} \neq g_{2}$ in $G$, monomials $m_{1}$ and $m_{2}$, and
+
+\[
+\fitformula[4em]{\mathrm{HM} (m _ {1} g _ {1}) = \mathrm{HM} (m _ {2} g _ {2})}\tag{*}
+\]
+
+reduce to 0 modulo $G$. For $i = 1, 2$, let $t_i = \mathrm{HT}(g_i)$, $a_i = \mathrm{HC}(g_i)$, and $m_i = b_i u_i$ with $b_i \in K$ and $u_i \in T$. Then the equation (*) becomes
+
+\[
+\fitformula[4em]{b _ {1} a _ {1} u _ {1} t _ {1} = b _ {2} a _ {2} u _ {2} t _ {2}.}\tag{**}
+\]
+
+% Source PDF p. 228
+
+Now let $s_1, s_2 \in T$ such that $s_i t_i = \operatorname{lcm}(t_1, t_2)$ for $i = 1, 2$. From (**) we see that $u_1 t_1 = u_2 t_2$ is a common multiple of $t_1$ and $t_2$. It follows that there exists $v \in T$ such that for $i = 1, 2$,
+
+\[
+\fitformula{u _ {i} t _ {i} = v \cdot \operatorname{lcm} (t _ {1}, t _ {2}) = v s _ {i} t _ {i}.}
+\]
+
+We see that $u_{i} = vs_{i}$. Furthermore, (**) implies that $(b_{1} / a_{2}) = (b_{2} / a_{1})$, and we obtain
+
+\[
+\fitformula{\begin{array}{r c l} m _ {1} g _ {1} - m _ {2} g _ {2} & = & b _ {1} u _ {1} g _ {1} - b _ {2} u _ {2} g _ {2} \\ & = & b _ {1} v s _ {1} g _ {1} - b _ {2} v s _ {2} g _ {2} \\ & = & \frac {b _ {1}}{a _ {2}} \cdot v \cdot (a _ {2} s _ {1} g _ {1} - a _ {1} s _ {2} g _ {2}) \\ & = & \frac {b _ {1}}{a _ {2}} \cdot v \cdot \operatorname{spol} (g _ {1}, g _ {2}). \end{array}}
+\]
+
+From Lemma 5.24 and the fact that $\operatorname{spol}(g_1, g_2) \xrightarrow[G]{*} 0$, we conclude that
+
+\[
+\fitformula{\frac {b _ {1}}{a _ {2}} \cdot v \cdot \operatorname{spol} (g _ {1}, g _ {2}) \xrightarrow [ G ]{*} 0. \quad \square}
+\]
+
+The following corollary is now immediate from the fact that the S-polynomial of two monomials equals zero.
+\par
+% Source PDF p. 228
+
+\noindent\textbf{Corollary 5.49} Let $G \subseteq K[\underline{X}]$ be a finite set of monomials. Then $G$ is a Gröbner basis. $□$
+
+As another consequence of this theorem, we can now show that the Gröbner basis property is preserved under extensions of the polynomial ring $K[\underline{X}]$. It is clear that for $n, n' \in \mathbb{N}$ with $n < n'$, the restriction of a term order on $T' = T(X_1, \ldots, X_{n'})$ to $T = T(X_1, \ldots, X_n)$ is a term order on $T$.
+\par
+% Source PDF p. 228
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 5.50} Show that every term order on $T$ is the restriction of some term order on $T'$.
+
+\end{exercise}
+\par
+% Source PDF p. 228
+
+\noindent\textbf{Corollary 5.51} Let $K[\underline{X}] = K[X_1, \ldots, X_n]$, $K$ a subfield of $K'$, $n' \geq n$, and $K'[\underline{X}'] = K'[X_1, \ldots, X_{n}']$. Then the following hold:
+
+(i) Suppose $\leq$ is a term order on $T'$. Then every Gröbner basis $G$ in $K[\underline{X}]$ w.r.t. the restriction of $\leq$ to $T$ is a Gröbner basis in $K'[\underline{X}']$ w.r.t. $\leq$.
+
+(ii) Let $F$ be a finite subset of $K[\underline{X}]$ and denote by
+
+\[
+\fitformula{\operatorname{Id} _ {K [ \underline {{{X}}} ]} (F) \quad \text { and } \quad \operatorname{Id} _ {K ^ {\prime} [ \underline {{{X}}} ^ {\prime} ]} (F)}
+\]
+
+the ideals generated by $F$ in $K[\underline{X}]$ and $K'[\underline{X}']$, respectively. Then
+
+\[
+\fitformula{\operatorname{Id} _ {K ^ {\prime} [ \underline {{{X}}} ^ {\prime} ]} (F) \cap K [ \underline {{{X}}} ] = \operatorname{Id} _ {K [ \underline {{{X}}} ]} (F).}
+\]
+
+% Source PDF p. 229
+
+\noindent\textit{Proof} (i) Let $g_1, g_2 \in G$. Then $\text{spol}(g_1, g_2)$ is the same in $K[\underline{X}]$ and in $K'[\underline{X}']$. So $\text{spol}(g_1, g_2) \xrightarrow[G]{*} 0$ in $K[\underline{X}]$ and hence in $K'[\underline{X}']$. So by the theorem above, $G$ is a Gröbner basis in $K'[\underline{X}']$.
+
+(ii) The inclusion “$⊃$” is trivial. Now let
+
+\[
+\fitformula{f \in \operatorname{Id} _ {K ^ {\prime} [ \underline {{{X}}} ^ {\prime} ]} (F) \cap K [ \underline {{{X}}} ].}
+\]
+
+Let $G \subseteq K[\underline{X}]$ be a Gröbner basis of $\operatorname{Id}_{K[\underline{X}]}(F)$ w.r.t. some term order $\leq$. By (i), $G$ is a Gröbner basis in $K'[\underline{X}']$ w.r.t any term order on $T'$ whose restriction to $T$ equals $\leq$. From the fact that $\operatorname{Id}_{K[\underline{X}]}(F) = \operatorname{Id}_{K[\underline{X}]}(G)$ one easily concludes that
+
+\[
+\fitformula{\operatorname{Id} _ {K ^ {\prime} [ \underline {{{X}}} ^ {\prime} ]} (G) = \operatorname{Id} _ {K ^ {\prime} [ \underline {{{X}}} ^ {\prime} ]} (F).}
+\]
+
+It follows that $f \xrightarrow[G]{*} 0$. Since $f \in K[\underline{X}]$ and $G \subseteq K[\underline{X}]$, this reduction takes place in $K[\underline{X}]$, and we see that $f \in \operatorname{Id}_{K[\underline{X}]}(G) = \operatorname{Id}_{K[\underline{X}]}(F)$ by Lemma 5.26.
+
+As an immediate consequence of Theorem 5.48, we obtain an algorithm that decides whether or not a given finite set of polynomials is a Gröbner basis. It is clear that we can test all S-polynomials for reduction to 0 if we have computability of the ground field and decidability of the term order. Termination of the following algorithm is trivial, correctness follows immediately from Theorem 5.48. It is clear that the requirement $0 \notin G$ is not in any way critical when it comes to algorithms involving Gröbner bases; we will therefore henceforth assume that 0 is removed by default from all finite sets of polynomials occurring in algorithms (but not, of course, in theorems).
+\par
+% Source PDF p. 229
+
+\noindent\textbf{Corollary 5.52} Let G be a finite subset of $K[\underline{X}]$. Suppose the ground field is computable, and the term order on T is decidable. Then the algorithm GRÖBNERTEST of Table 5.3 decides whether G is a Gröbner basis. $□$
+
+A more important consequence of Theorem 5.48 is the following algorithm for the construction of a Gröbner basis from an arbitrary ideal basis. The algorithm of the following theorem that achieves this is also called the Buchberger algorithm.
+\par
+% Source PDF p. 229
+
+\noindent\textbf{Theorem 5.53} (BUCHBERGER ALGORITHM) Let F be a finite subset of $K[\underline{X}]$. Suppose the ground field is computable, and the term order on T is decidable. Then the algorithm GRÖBNER of Table 5.4 computes a Gröbner basis G in $K[\underline{X}]$ such that $F \subseteq G$ and $\operatorname{Id}(G) = \operatorname{Id}(F)$.
+
+\noindent\textit{Proof} Termination: Assume for a contradiction that the while-loop does not terminate. Let $F = G_{0} \subset G_{1} \subset G_{2} \subset \cdots$ be the successive values of G. Considering those runs through the while-loop that actually enlarge G, we see that there exists an ascending sequence $\{n_{i}\}_{i \in N}$ of natural numbers such that for all $1 \leq i \in N$, there exist $h_{i} \in G_{n_{i}} \setminus G_{n_{i-1}}$ which is in normal
+\par
+
+\section*{TABLE 5.3. Algorithm GRÖBNERTEST}\addcontentsline{toc}{section}{TABLE 5.3. Algorithm GRÖBNERTEST}
+% Source PDF p. 230
+
+\begingroup\small\singlespacing\parindent=0pt\relax
+\textbf{Specification:} $v \leftarrow \text{GRÖBNERTEST}(G)$\par
+Test whether $G$ is a Gröbner basis\par
+\textbf{Given:} $G =$ a finite subset of $K[\underline{X}]$\par
+\textbf{Find:} $v \in \{\text{true},\text{false}\}$ such that $v = \text{true}$ iff $G$ is a Gröbner basis\par
+\textbf{begin}\par
+$B \leftarrow \{ \{g_1,g_2\} | g_1,g_2 \in G \text{ with } g_1 \neq g_2 \}$\par
+\textbf{while} $B \neq \emptyset$ do\par
+select $\{g_1,g_2\}$ from $B$\par
+$h \leftarrow$ some normal form of $\text{spol}(g_1,g_2)$ modulo $G$\par
+\textbf{if} $h = 0$ then\par
+$B \leftarrow B \setminus \{ \{g_1,g_2\} \}$\par
+\textbf{else} return(false)\par
+\textbf{end}\par
+\textbf{end}\par
+return(true)\par
+\textbf{end} GRÖBNERTEST\par
+\endgroup
+\par
+
+\section*{TABLE 5.4. Algorithm GRÖBNER}\addcontentsline{toc}{section}{TABLE 5.4. Algorithm GRÖBNER}
+% Source PDF p. 230
+
+\begingroup\small\singlespacing\parindent=0pt\relax
+\textbf{Specification:}  $G \leftarrow \text{GRÖBNER}(F)$\par
+Construction of a Gröbner basis G of  $\text{Id}(F)$\par
+\textbf{Given:} F = a finite subset of  $K[\underline{X}]$\par
+\textbf{Find:} G = a finite subset of  $K[\underline{X}]$  such that G is a Gröbner basis in  $K[\underline{X}]$  with  $F \subseteq G$  and  $\text{Id}(G) = \text{Id}(F)$\par
+\textbf{begin}\par
+$G \leftarrow F$\par
+$B \leftarrow \{\{g_1, g_2\} \mid g_1, g_2 \in G \text{ with } g_1 \neq g_2\}$\par
+\textbf{while}  $B \neq \emptyset$  do\par
+select  $\{g_1, g_2\}$  from B\par
+$B \leftarrow B \setminus \{\{g_1, g_2\}\}$\par
+$h \leftarrow \text{spol}(g_1, g_2)$\par
+$h_0 \leftarrow \text{some normal form of } h \text{ modulo } G$\par
+\textbf{if}  $h_0 \neq 0$  then\par
+$B \leftarrow B \cup \{\{g, h_0\} \mid g \in G\}$\par
+$G \leftarrow G \cup \{h_0\}$\par
+\textbf{end}\par
+\textbf{end}\par
+\textbf{end} GRÖBNER\par
+\endgroup
+
+% Source PDF p. 231
+
+form modulo $G_{n_{i-1}}$. Let $t_{k} = \mathrm{HT}(h_{k})$ for all $k \in N$; then i < j implies that $t_{i}$ does not divide $t_{j}$, for otherwise $h_{j}$ would be top-reducible modulo $\{h_{i}\}$ and hence modulo $\{G_{n_{j-1}}\}$. Since divisibility of terms is a Dickson partial order, this contradicts Proposition 4.42 (ii).
+
+\noindent\textit{Correctness:} We claim that the following are loop invariants of the while-loop: $G$ is a finite subset of $K[\underline{X}]$ such that $F \subseteq G \subseteq \operatorname{Id}(F)$, and
+
+\[
+\fitformula{\operatorname{spol} (g _ {1}, g _ {2}) \xrightarrow [ G ]{*} 0}
+\]
+
+for all $g_{1}, g_{2} \in G$ such that $\{g_{1}, g_{2}\} \notin B$. The first claim follows easily from the fact that a normal form of an S-polynomial of two elements of G is in $\operatorname{Id}(G)$. For the second one, it suffices to note that
+
+\[
+\fitformula{\operatorname{spol} \left(g _ {1}, g _ {2}\right) \xrightarrow [ G ]{*} h _ {0} \quad \text { implies } \quad \operatorname{spol} \left(g _ {1}, g _ {2}\right) \xrightarrow [ G \cup \{h _ {0} \} ]{*} 0.}
+\]
+
+Upon termination, we have $B = \emptyset$, and so $\operatorname{spol}(g_1, g_2) \xrightarrow[G]{*} 0$ for all $g_1, g_2 \in G$. It now follows from Theorem 5.48 that $G$ is a Gröbner basis.
+
+Note that this algorithm is non-deterministic; the resulting Gröbner basis is not uniquely determined by the input F. The pairs that get placed in the set B are often referred to as critical pairs. It is clear that the algorithm is potentially rather complex: every newly added reduced S-polynomial enlarges the set B by all its descendants. In the next section, we will see how this combinatorial growth can be controlled to some extent by eliminating unnecessary critical pairs.
+\par
+% Source PDF p. 231
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 5.54} Let $K[\underline{X}] = \mathbb{Q}[X, Y, Z]$, $F = \{X + 1, Y + 1, XY + Z\}$. Compute a Gröbner basis for $\operatorname{Id}(F)$ w.r.t. the lexicographical term order where $Z \ll Y \ll X$. Get a feeling for the complexity of the algorithm by making up your own examples w.r.t. different term orders.
+
+\end{exercise}
+
+Recall that if R is a ring and I a proper ideal of R, then the equivalence problem for R/I is the problem to effectively decide whether $a \equiv_{I} b$ (i.e., whether $a - b \in I$) for $a, b \in R$. We can now combine the results obtained thus far in this chapter to prove the following important theorem. (Cf. Proposition 2.39, the remarks following Exercise 2.41, and also the remarks at the end of this section.)
+\par
+% Source PDF p. 231
+
+\noindent\textbf{Theorem 5.55} Let $F$ be a finite subset of $K[\underline{X}]$, let $I = \operatorname{Id}(F)$, and assume that $K$ is computable. Then the following hold:
+
+(i) The equivalence problem for the ideal I is decidable. In particular, one can decide membership in I.
+
+(ii) The residue class ring $K[\underline{X} ] / I$ (which may be formed if $I$ is proper) is computable.
+
+% Source PDF p. 232
+
+\noindent\textit{Proof} (i) Let $\leq$ be a decidable term order on T. By Theorem 5.53, we may compute a Gröbner basis w.r.t. $\leq$ of I. Now let $f, g \in K[\underline{X}]$. By Theorem 5.21 and Lemma 5.19, we can compute a normal form h of f - g w.r.t. this Gröbner basis. By Theorem 5.35, h = 0 if and only if $f - g \in I$. To decide membership in I, simply take g = 0.
+
+(ii) By (i), we are in the situation of Example 4.83, so $K[\underline{X}]/I$ is a computable ring. (We are in an even better position since we can represent each residue class uniquely by the normal form it contains.) $□$
+
+Next, we show how the unique reduced Gröbner basis of an ideal $\operatorname{Id}(F)$ can be computed from a given ideal basis $F \subseteq K[\underline{X}]$. One way to achieve this would be to apply the algorithm REDUCTION to the Gröbner basis $\operatorname{GRÖBNER}(F)$. It is clear that the output is reduced, and it is possible to show that it is still a Gröbner basis of $\operatorname{Id}(F)$. This procedure, however, is far more costly than necessary in general. The following algorithm first throws away all those polynomials of a given Gröbner basis of $\operatorname{Id}(F)$ whose head terms are multiples of head terms of others and then performs the remaining non-top reductions.
+\par
+% Source PDF p. 232
+
+\noindent\textbf{Proposition 5.56} Let G be a Gröbner basis in $K[\underline{X}]$. Suppose K is computable and the term order on T is decidable. Then the algorithm REDGRÖBNER of Table 5.5 computes the reduced Gröbner basis of $\operatorname{Id}(G)$.
+\par
+
+\section*{TABLE 5.5. Algorithm REDGRÖBNER}\addcontentsline{toc}{section}{TABLE 5.5. Algorithm REDGRÖBNER}
+% Source PDF p. 232
+
+\begingroup\small\singlespacing\parindent=0pt\relax
+\textbf{Specification:} $H \leftarrow \text{REDGRÖBNER}(G)$\par
+Construction of the reduced Gröbner basis of $\text{Id}(G)$\par
+\textbf{Given:} $G = \text{a Gröbner basis in } K[\underline{X}]$\par
+\textbf{Find:} $H = \text{the reduced Gröbner basis of } \text{Id}(G)$\par
+\textbf{begin}\par
+$H \leftarrow \emptyset; \quad F \leftarrow G$\par
+\textbf{while} $F \neq \emptyset$ do\par
+select $f_0$ from $F$\par
+$F \leftarrow F \setminus \{f_0\}$\par
+\textbf{if} $\text{HT}(f) \nmid \text{HT}(f_0)$ for all $f \in F$ and\par
+$\text{HT}(h) \nmid \text{HT}(f_0)$ for all $h \in H$ then\par
+$H \leftarrow H \cup \{f_0\}$ end\par
+\textbf{end}\par
+$H \leftarrow \text{REDUCTION}(H)$\par
+\textbf{end} REDGRÖBNER\par
+\endgroup
+
+\noindent\textit{Proof} Termination: The while-loop terminates trivially, and termination of REDUCTION has been proved for an arbitrary finite input set.
+
+\noindent\textit{Correctness:} It is clear that $\text{mult}(\text{HT}(H \cup F))$ is an invariant of the while-loop. At the beginning, $H = \emptyset$, while at the end, $F = \emptyset$. It is now immediate from Proposition 5.38 (v) that at the end of the loop, $H$ is still a Gröbner basis of $\operatorname{Id}(G)$. The other loop invariant is that $\operatorname{HT}(f) \nmid \operatorname{HT}(h)$ for all $h \in H$ and $f \in F \cup (H \setminus \{h\})$. We see that when $F = \emptyset$, then $\operatorname{HT}(h_1) \nmid \operatorname{HT}(h_2)$ for all $h_1, h_2 \in H$ with $h_1 \neq h_2$. It is clear that REDUCTION's first reduction step will not be a top reduction in this case. A non-top-reduction does not change any head terms; so none of REDUCTION's reduction steps ever will be a top reduction, and $\operatorname{HT}(H)$ is an invariant of the entire computation. It follows that at the very end, $H$ is still a Gröbner basis of $\operatorname{Id}(G)$, and we already know that the output of REDUCTION is a reduced set.
+\par
+% Source PDF p. 233
+
+\noindent\textbf{Corollary 5.57} Let F be a finite subset of $K[\underline{X}]$. Suppose the ground field is computable and the term order on T is decidable. Then the composition of the algorithms GRÖBNER and REDGRÖBNER computes the unique reduced Gröbner basis of $\operatorname{Id}(F)$. $□$
+\par
+% Source PDF p. 233
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 5.58} Denote by $\leq'$ the linear quasi-order on $\mathcal{P}_{\mathrm{fin}}(K[\underline{X}])$ induced by $\leq$ on $K[\underline{X}]$ according to Exercise 4.70. Let $F$ be a finite subset of $K[\underline{X}]$, and denote by $\mathcal{G}$ the set of all monic Gröbner bases of $\operatorname{Id}(F)$. Show that $G \in \mathcal{G}$ is the unique reduced Gröbner basis of $\operatorname{Id}(F)$ if and only if the following two conditions are satisfied.
+
+(i) $G$ is $\leq'$-minimal in $\mathcal{G}$.
+
+(ii) $|G| \leq |G'|$ for all $G' \in \mathcal{G}$ with $G \leq ' G'$ and $G' \leq ' G$.
+
+\end{exercise}
+
+We have already mentioned at the beginning of Section 5.2 that for univariate polynomials, the Gröbner basis problem leads back to gcd computations by means of the Euclidean algorithm. Indeed, if $f, g \in K[X]$, where $K$ is a field, and $h = \gcd(f, g)$, then $h$ is a generator for the ideal generated by $f$ and $g$ (Lemma 1.70). Moreover, $\{h\}$ is trivially a Gröbner basis for this ideal since there are no S-polynomials to be tested (cf. Proposition 5.33), and if we set the head coefficient of $h$ to 1, then it is even a reduced Gröbner basis. Now if we apply the plain algorithm GRÖBNER to the set $F = \{f, g\}$, then $F$ will be enlarged by reduced S-polynomials the last one of which will be $h$: once $h$ has been added, every member of the ideal, in particular every S-polynomial, reduces to 0 mod $h$. These considerations remain of course valid for the gcd of more than two univariate polynomials. It is important to note though that in the univariate case, the algorithm GRÖBNER does not provide any improvement—either theoretical or practical—over the Euclidean algorithm: in view of Exercise 5.47 (iii), it is easy to see that the plain algorithm GRÖBNER is nothing but a tremendously blown-up Euclidean algorithm in this case. (Cf. also the discussion at the end of Section 5.1.)
+\par
+

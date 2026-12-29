@@ -1,0 +1,146 @@
+\section*{11.5 The Finite Element Method}\addcontentsline{toc}{section}{11.5 The Finite Element Method}
+% Source PDF p. 291
+
+The finite element method for the boundary value problem (11.36)-(11.37) consists in the application of the Galerkin method (11.34) to the weak formulation (11.38) by using spline spaces as approximating subspaces. Then, for appropriate basis functions, the matrix $S(w_{j}, w_{k})$ will be sparse; i.e., most of the matrix entries will be zero. Polynomials as approximating subspaces are not suitable, since analogously to Example 5.1, they lead to ill-conditioned linear systems with full matrices.
+
+% Source PDF p. 292
+
+We consider the case of linear splines. For the equidistant grid
+\[
+x_{j} := a + j h, \quad j = 0, \dots , n + 1,
+\]
+with step size $h = (b - a)/(n + 1)$ and $n \in N$ we choose for $X_{n}$ the space of continuous piecewise linear functions; i.e., $X_{n}$ consists of the functions $u \in C[a, b]$ that satisfy $u(a) = u(b) = 0$ and coincide on each subinterval $[x_{j-1}, x_{j}]$ with a polynomial in $P_{1}$ for $j = 1, \ldots, n$. The functions in this spline space belong to $H_{0}^{1}[a, b]$ with piecewise constant weak derivatives. As basis elements in $X_{n}$ we take the so-called hat functions
+\[
+w_{k} (x) := \left\{ \begin{array}{l l} \frac{1}{h} (x - x_{k - 1}), & x \in [ x_{k - 1}, x_{k} ], \\ \frac{1}{h} (x_{k + 1} - x), & x \in [ x_{k}, x_{k + 1} ], \\ 0, & x \not \in [ x_{k - 1}, x_{k + 1} ]. \end{array} \right.
+\]
+Each $u \in X_n$ can be represented in the form
+\[
+u = \sum_{k = 1}^{n} \alpha_{k} w_{k},
+\]
+where $\alpha_{k} = u(x_{k})$, $k = 1, \ldots, n$. Obviously, we have
+\[
+S (w_{j}, w_{k}) = \int_{a}^{b} \left\{p w_{j}^{\prime} w_{k}^{\prime} + q w_{j} w_{k} \right\} d x = 0
+\]
+if $(x_{j - 1},x_{j + 1})\cap (x_{k - 1},x_{k + 1}) = \emptyset$, i.e., if $|j - k| > 2$. Therefore, the matrix $S(w_{j},w_{k})$ is tridiagonal. We compute the matrix elements
+\[
+\begin{array}{l} S (w_{j}, w_{j}) = \frac{1}{h^{2}} \int_{x_{j - 1}}^{x_{j + 1}} p (x) d x \\ \quad + \frac{1}{h^{2}} \left\{\int_{x_{j - 1}}^{x_{j}} q (x) (x - x_{j - 1})^{2} d x + \int_{x_{j}}^{x_{j + 1}} q (x) (x_{j + 1} - x)^{2} d x \right\} \end{array}
+\]
+and
+\[
+\begin{array}{l} S (w_{j}, w_{j + 1}) = S (w_{j + 1}, w_{j}) \\ \qquad = \frac{- 1}{h^{2}} \int_{x_{j}}^{x_{j + 1}} p (x) d x + \frac{1}{h^{2}} \int_{x_{j}}^{x_{j + 1}} q (x) (x_{j + 1} - x) (x - x_{j}) d x, \end{array}
+\]
+% Source PDF p. 293
+
+and the right-hand sides
+\[
+F (w_{j}) = \frac{1}{h} \left\{\int_{x_{j - 1}}^{x_{j}} r (x) \left(x - x_{j - 1}\right) d x + \int_{x_{j}}^{x_{j + 1}} r (x) \left(x_{j + 1} - x\right) d x \right\}.
+\]
+These equations illustrate two general features of the finite element methods. Firstly, it is characteristic for the finite element method that the coefficients are computed by the same formula for each subinterval, i.e., for each of the finite elements into which the total interval is subdivided.
+
+Secondly, as already mentioned earlier, the Galerkin method is only semidiscrete. In order to make it fully discrete, a numerical quadrature has to be applied. If we remain within our framework of approximations and approximate p, q, and r by linear splines, we obtain
+\[
+S (w_{j}, w_{j}) \approx \frac{1}{2 h} \left(p_{j - 1} + 2 p_{j} + p_{j + 1}\right) + \frac{h}{12} \left(q_{j - 1} + 6 q_{j} + q_{j + 1}\right)
+\]
+and
+\[
+S (w_{j}, w_{j + 1}) \approx \frac{- 1}{2 h} (p_{j} + p_{j + 1}) + \frac{h}{12} (q_{j} + q_{j + 1})
+\]
+for the matrix elements, and
+\[
+F (w_{j}) \approx \frac{h}{6} (r_{j - 1} + 4 r_{j} + r_{j + 1})
+\]
+for the right-hand sides. Here, as above, we have set $p_{j}=p(x_{j})$, $q_{j}=q(x_{j})$, and $r_{j}=r(x_{j})$. Similar to the linear system (11.10)–(11.11) for the finite difference method, the tridiagonal linear system is irreducible and weakly row-diagonally dominant. It also is accessible to convergence acceleration of the Jacobi iterations by relaxation and multigrid methods.
+
+In order to derive an error estimate for the semidiscrete version of the finite element method with linear splines from Theorem 11.17, we need an estimate for the interpolation error for linear splines with respect to the $H^{1}$ norm (see also Theorem 8.33).
+\par
+% Source PDF p. 293
+
+\noindent\textbf{Lemma 11.26} Let $f[a, b] \in C^2[a, b]$. Then the remainder $R_1f := f - L_1f$ for the linear interpolation at the two endpoints $a$ and $b$ can be estimated by
+\[
+\begin{array}{c} \| R_{1} f \|_{L^{2}} \leq (b - a)^{2} \| f^{\prime \prime} \|_{L^{2}}, \\ \| (R_{1} f)^{\prime} \|_{L^{2}} \leq (b - a) \| f^{\prime \prime} \|_{L^{2}}. \end{array}\tag{11.49}
+\]
+\noindent\emph{Proof.} For each function $g \in C^1[a, b]$ satisfying $g(a) = 0$, from
+\[
+g (x) = \int_{a}^{x} g^{\prime} (\xi) d \xi ,
+\]
+% Source PDF p. 294
+
+by using the Cauchy–Schwarz inequality we obtain
+\[
+\left| g (x) \right|^{2} \leq (b - a) \left\| g^{\prime} \right\|_{L^{2}}^{2}, \quad x \in [ a, b ].
+\]
+From this, by integration we derive the Friedrich inequality
+\[
+\| g \|_{L^{2}} \leq (b - a) \| g^{\prime} \|_{L^{2}}\tag{11.50}
+\]
+for functions $g \in C^1[a, b]$ with $g(a) = 0$ (or $g(b) = 0$ ). Using the interpolation property $(R_1f)(a) = (R_1f)(b) = 0$, by partial integration we obtain
+\[
+\int_{a}^{b} [ f^{\prime} - (L_{1} f)^{\prime} ]^{2} d x = \int_{a}^{b} f^{\prime \prime} (L_{1} f - f) d x.
+\]
+From this, again applying the Cauchy–Schwarz inequality, we have
+\[
+\| (R_{1} f)^{\prime} \|_{L^{2}}^{2} \leq \| f^{\prime \prime} \|_{L^{2}} \| R_{1} f \|_{L^{2}},
+\]
+whence (11.49) follows with the aid of Friedrich's inequality (11.50) for $g = R_{1}f$.
+\par
+% Source PDF p. 294
+
+\noindent\textbf{Theorem 11.27} The error in the finite element approximation by linear splines for the boundary value problem (11.36)-(11.37) can be estimated by
+\[
+\left\| u_{n} - u \right\|_{H^{1}} \leq C \left\| u^{\prime \prime} \right\|_{L^{2}} h\tag{11.51}
+\]
+for some positive constant $C$.
+
+\noindent\emph{Proof.} By summing up the inequalities (11.49), applied to each of the subintervals of length h, for the interpolating linear spline $w_{n} \in X_{n}$ with $w_{n}(x_{j}) = u(x_{j})$ for $j = 0, \ldots, n$ we find that
+\[
+\left\| w_{n}^{\prime} - u^{\prime} \right\|_{L^{2}} \leq \left\| u^{\prime \prime} \right\|_{L^{2}} h
+\]
+and
+\[
+\| w_{n} - u \|_{L^{2}} \leq \| u^{\prime \prime} \|_{L^{2}} h^{2},
+\]
+whence
+\[
+\inf_{v \in X_{n}} \| v - u \|_{H^{1}} \leq \| w_{n} - u \|_{H^{1}} \leq (1 + b - a) \| u^{\prime \prime} \|_{L^{2}} h
+\]
+follows. Now (11.51) is a consequence of the error estimate for the Galerkin method of Theorem 11.17.
+
+By the following trick, which was independently developed by Aubin (1967) and Nitsche (1968), we can improve the error estimate in the $L_{2}$ norm to the order $O(h^{2})$ that we expect for approximations using linear splines.
+\par
+% Source PDF p. 295
+
+\noindent\textbf{Theorem 11.28} The error in the finite element approximation by linear splines for the boundary value problem (11.36)-(11.37) can be estimated by
+\[
+\left\| u_{n} - u \right\|_{L^{2}} \leq C \left\| u^{\prime \prime} \right\|_{L^{2}} h^{2}
+\]
+with some positive constant $C$.
+
+\noindent\emph{Proof.} Denote by $z_{n}$ the weak solution to the boundary value problem with the right-hand side $u - u_{n}$; i.e.,
+\[
+S (v, z_{n}) = (v, u - u_{n})_{L^{2}}
+\]
+for all $v \in H_0^1[a, b]$. In particular, inserting $v = u - u_n$, it follows that
+\[
+S (u - u_{n}, z_{n}) = \| u - u_{n} \|_{L^{2}}^{2}.\tag{11.52}
+\]
+Since $S(v, u) = F(v)$ and $S(v, u_n) = F(v)$ for all $v \in X_n$, using the symmetry of $S$ we have
+\[
+S (u - u_{n}, v) = 0
+\]
+for all $v \in X_{n}$. Inserting the Galerkin approximation to $z_{n}$, which we denote by $\tilde{z}_{n}$, into the last equation and subtracting from (11.52), we obtain
+\[
+\left\| u - u_{n} \right\|_{L^{2}}^{2} = S (u - u_{n}, z_{n} - \tilde {z}_{n}).\tag{11.53}
+\]
+Since $S$ is bounded, from (11.53) and (11.51), applied to $u - u_{n}$ and $z_{n} - \tilde{z}_{n}$, we can conclude that
+\[
+\| u - u_{n} \|_{L^{2}}^{2} \leq C_{1} \| u^{\prime \prime} \|_{L^{2}} \| z_{n}^{\prime \prime} \|_{L^{2}} h^{2}
+\]
+for some constant $C_1$. However, from (11.47) we also have that
+\[
+\| z_{n}^{\prime \prime} \|_{L^{2}} \leq C_{2} \| u - u_{n} \|_{L^{2}}
+\]
+for some constant $C_{2}$. Now the assertion of the theorem follows from the last two inequalities. $\square$
+
+We refrain from describing both the extension of this analysis to higher-order splines such as cubic splines (see Problem 11.19) and the extension to partial differential equations. For the latter we refer to [4, 11].
+\par
+

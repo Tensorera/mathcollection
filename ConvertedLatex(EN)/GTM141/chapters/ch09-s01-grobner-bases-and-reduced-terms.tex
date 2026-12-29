@@ -1,0 +1,413 @@
+\section*{9.1 Gröbner Bases and Reduced Terms}\addcontentsline{toc}{section}{9.1 Gröbner Bases and Reduced Terms}
+% Source PDF p. 437
+
+Throughout this section, $K$ will be a field, $I$ a proper ideal in $K[\underline{X}] = K[X_1, \ldots, X_n]$, and $T = T(X_1, \ldots, X_n)$. If $f \in K[\underline{X}]$, then the residue class $f + I \in K[\underline{X}]/I$ of $f$ modulo $I$ will be denoted by $\overline{f}$. Recall that $\mathrm{RT}(I)$ stands for the set $T \setminus \mathrm{HT}(I)$ of reduced terms modulo $I$. We begin with an easy algorithm that computes the set of reduced terms up to a degree bound in each variable.
+\par
+% Source PDF p. 437
+
+\noindent\textbf{Proposition 9.1} Let G be a Gröbner basis in $K[\underline{X}]$. Assume that K is computable and the term order $\leq$ is decidable, and let $k_{1}, \ldots, k_{n} \in N$. Then the algorithm REDTERMS of Table 9.1 computes the set of all reduced terms $t \in \mathrm{RT}(I(G))$ that satisfy $\deg_{X_{i}}(t) \leq k_{i}$.
+\par
+% Source PDF p. 437
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 9.2} Prove correctness and termination of the above algorithm.
+
+\end{exercise}
+
+Suppose now we have established zero-dimensionality of I by computing a Gröbner basis of I w.r.t. some term order $\leq$ and verifying criterion (iii) of Theorem 6.54 It is then clear that $\mathrm{RT}(I)$ w.r.t. $\leq$ can be computed by applying REDTERMS to G and the minimal values $\nu_{i}$ satisfying the criterion. Recall from Proposition 6.52 that $\overline{\mathrm{RT}(I)}$ is a basis of the K-vector space $K[\underline{X}]/I$. The fact that we can, for given zero-dimensional ideal I, actually compute a natural basis of $K[\underline{X}]/I$ from a Gröbner basis of I will be of great importance in this chapter. The following exercise helps to visualize the situation.
+\par
+% Source PDF p. 437
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 9.3} Draw the first quadrant of a Cartesian coordinate system, and label the points 0–10 on each axis. Draw horizontal and vertical lines through
+
+% Source PDF p. 438
+
+these points. Consider the set
+
+\[
+\fitformula{G = \{X ^ {5}, X ^ {4} Y, X ^ {3} Y ^ {2}, X Y ^ {3}, Y ^ {4} \} \subseteq \mathbb {Q} [ X, Y ],}
+\]
+
+and let $I = \operatorname{Id}(G)$. Then $G$ is the reduced Gröbner basis of $I$ w.r.t. every term order because it consists of monomials with no divisibilities between them. We see that $G = \operatorname{HT}(G)$. Identifying the term $X^i Y^j$ with the point $(i,j)$, draw $G$ into your coordinate system. Following the algorithm REDTERMS, determine RT(I) and add it into the picture. Now shade every square in your grid that has a point drawn at each of its corners. Point out where the set $\text{mult}(\text{HT}(G)) = \text{HT}(I)$ is. If you had to make up a terminology for the set of head terms of the reduced Gröbner basis of an ideal w.r.t. a term order, what would you choose?
+
+\end{exercise}
+
+\begingroup\small\singlespacing\parindent=0pt\relax
+\textbf{Specification:}  $R \leftarrow \text{REDTERMS}(G, (k_1, \ldots, k_n))$\par
+Construction of the set R of reduced terms\par
+$t \in \text{RT}(I(G))$  such that  $\deg_{X_i}(t) \leq k_i$  for  $1 \leq i \leq n$\par
+\textbf{Given:} a Gröbner basis G for a proper ideal  $I(G)$  and  $k_1, \ldots, k_n \in N$\par
+\textbf{Find:} the set R of reduced terms  $t \in \text{RT}(I(G))$\par
+such that  $\deg_{X_i}(t) \leq k_i$  for  $1 \leq i \leq n$\par
+\textbf{begin}\par
+$R \leftarrow \{1\}$\par
+for i = 1 to n do\par
+$S \leftarrow R$\par
+\textbf{while}  $S \neq \emptyset$  do\par
+$t \leftarrow$  some element of S\par
+$S \leftarrow S \setminus \{t\}$\par
+for l = 1 to  $k_i$  do\par
+$t \leftarrow t \cdot X_i$\par
+\textbf{if} t is in normal form modulo G then\par
+$R \leftarrow R \cup \{t\}$  end\par
+\textbf{end}\par
+\textbf{end}\par
+\textbf{end}\par
+\textbf{end}\par
+\textbf{end} REDTERMS\par
+\endgroup
+
+The stairs $\operatorname{st}(I)$ of I is the unique minimal finite basis of the set $\operatorname{HT}(I)$ w.r.t. the divisibility relation on T. Recall that the unique reduced Gröbner basis G of I (w.r.t. $\leq$) satisfies $\operatorname{HT}(G) = \operatorname{st}(I)$. Moreover, each $g \in G$ is monic by our definition of the reduced Gröbner basis, so that in fact $\operatorname{HM}(G) = \operatorname{st}(I)$.
+
+If I is not zero-dimensional, i.e., the dimension of $K[X]/I$ is infinite, then the algorithm REDTERMS computes a basis of the subspace
+
+$\{\overline{f} \in K[\underline{X}] / I \mid f \text{ in normal form mod } G \text{ and } \deg_{X_i}(f) \leq k_i\}$ of $K[\underline{X}]/I$. We will now look at a dual problem: it is easy to see that the ideal $I$ itself is a subspace of the $K$-vector space $K[\underline{X}]$, and so is
+
+% Source PDF p. 439
+
+\[
+\fitformula{I _ {k} = \{0 \neq f \in I | \deg (f) \leq k \} \cup \{0 \}}
+\]
+
+for each $k \in N$.
+\par
+% Source PDF p. 439
+
+\noindent\textbf{Proposition 9.4} Let $G = \{g_1, \ldots, g_m\}$ be a Gröbner basis of $I$ w.r.t. a total degree order, and let $k \in \mathbb{N}$. For $1 \leq i \leq m$ set
+
+\[
+\fitformula{B _ {i} = \left\{t g _ {i} \mid t \in T, \deg (\mathrm{HT} (t g _ {i})) \leq k, \mathrm{HT} (g _ {j}) \nmid \mathrm{HT} (t g _ {i}) \text {   for   all   } j <   i \right\}.}
+\]
+
+Then $B = \bigcup_{i=1}^{m} B_i$ is a basis of the $K$-vector space $I_k$.
+
+\noindent\textit{Proof} We have $B \subseteq I_{k}$ by the choice of the term order. It is clear that the head terms of elements of $B_{i}$ are pairwise different for fixed $1 \leq i \leq m$. If there were $tg_{i}, sg_{j} \in B$ with i < j and $\mathrm{HT}(tg_{i}) = \mathrm{HT}(sg_{j})$, then we would have $\mathrm{HT}(g_{i}) | \mathrm{HT}(sg_{j})$ contrary to the construction of $B_{j}$. To prove the linear independence of B, let
+
+\[
+\fitformula{p = \sum_ {q \in B} \lambda_ {q} \cdot q \quad (\lambda_ {q} \in K),}
+\]
+
+where not all $\lambda_q$ equal zero. Then $\max\{\mathrm{HT}(q) \mid \lambda_q \neq 0\} = \mathrm{HT}(h)$ for exactly one $h \in B$, and we see that $\mathrm{HT}(h)$ is a term in $p$. In particular, $p \neq 0$. It remains to show that $B$ is a generating system for $I_k$. Let $f \in I_k$. Then $f \xrightarrow{*} G \to 0$. Among all possible reduction chains, consider the one where each reduction step $f_k \xrightarrow{g_i} f_{k+1}$ is a top reduction and has the property $\mathrm{HT}(g_j) \nmid \mathrm{HT}(f_k)$ for all $j < i$. It is then easy to see that the resulting representation of $f$ as a sum of monomial multiples of elements of $G$ (Lemma 5.60) is in fact a linear combination of elements of $B$.
+
+If $\dim(I)=0$, then we know from Lemma 6.50 that I contains a unique non-zero monic univariate polynomial in $X_{i}$ for $1\leq i\leq n$, namely, the monic generator of the ideal $I\cap K[X_{i}]$. It is often necessary to compute these univariate polynomials from a given finite ideal basis of I. We already know that in principle this can be done by computing the elimination ideals $I\cap K[X_{i}]$ by means of n Gröbner basis computations for term orders satisfying
+
+\[
+\fitformula{\{X _ {i} \} \ll \{X _ {1}, \dots , X _ {i - 1}, X _ {i + 1}, \dots , X _ {n} \}.}
+\]
+
+We are now going to show how the same result can be achieved using a single Gröbner basis together with some linear algebra computations in $K[\underline{X}]/I$.
+
+As a matter of fact, the necessary theory and algorithms are already at our disposal. Suppose we have computed a Gröbner basis of I w.r.t. any term order $\leq$. To compute the univariate polynomial in any one variable
+
+% Source PDF p. 440
+
+$X_{i}$, we consider the sets $C_{m} = \{1, \overline{X_{i}}, \overline{X_{i}^{2}}, \ldots, \overline{X_{i}^{m}}\}$ for $m \in \mathbb{N}$. By Lemma 6.53 (i) and (ii), the polynomials
+
+\[
+\fitformula{\{0 \neq f \in I \cap K [ X _ {i} ] \mid \deg (f) \leq m \}}
+\]
+
+correspond to the non-trivial linear combinations of elements of $C_{m}$ that equal zero. By Lemma 6.53 (iv) and (v), we can express $\overline{X_{i}^{k}}$ as a linear combination of elements of the canonical term basis $\overline{\mathrm{RT}(I)}$ w.r.t. $\leq$ for each $k \in N$. Using the algorithm LINDEP of Proposition 3.15, we can now, for each $m \in N$, decide whether $C_{m}$ is linearly dependent, and if so, produce a non-trivial linear combination of its elements that equals zero. So all we have to do is apply LINDEP to $C_{m}$ for increasing m until we find it to be linearly dependent. The coefficients produced by LINDEP are then the coefficients of the desired polynomial. We will now show how one can actually avoid an explicit call of LINDEP by coding much of its action into a rather elegant computation with polynomials.
+
+Let $G$ be any Gröbner basis of $I$, let $t, s_1, \ldots, s_m \in T$, and let $h, h_1, \ldots, h_m$, respectively, be normal forms of these modulo $G$. Let $Y_1, \ldots, Y_m$ be new indeterminates, and set
+
+\[
+\fitformula{p = h + \sum_ {i = 1} ^ {m} Y _ {i} h _ {i} \in K [ \underline {{{Y}}}, \underline {{{X}}} ],}
+\]
+
+where $K[\underline{Y}, \underline{X}]$ stands for $K[Y_1, \ldots, Y_m, X_1, \ldots, X_n]$. Finally, let $C$ be the set of all coefficients in $K[\underline{Y}]$ of $p \in K[\underline{Y}][\underline{X}]$. It is clear that each $f \in C$ is linear in each $Y_i$, and we may thus consider the system
+
+\[
+\fitformula{\mathcal {S} = \{f = 0 \mid f \in C \}}
+\]
+
+of linear equations in $Y_{1}, \ldots, Y_{m}$.
+\par
+% Source PDF p. 440
+
+\noindent\textbf{Lemma 9.5} In the situation explained above, an $m$-tuple $(a_1, \ldots, a_m) \in K^m$ is a solution of $S$ if and only if the polynomial
+
+\[
+\fitformula{g = t + \sum_ {i = 1} ^ {m} a _ {i} s _ {i}}
+\]
+
+lies in the ideal $I$.
+
+\noindent\textit{Proof} We have $t - h \in I$ and $s_i - h_i \in I$ for $1 \leq i \leq m$. It follows that
+
+\[
+\fitformula{t + \sum_ {i = 1} ^ {m} a _ {i} s _ {i} - \left(h + \sum_ {i = 1} ^ {m} a _ {i} h _ {i}\right) \in I.}
+\]
+
+for every $m$-tuple $\pmb{a} = (a_1, \ldots, a_m) \in K^m$. Since the substitution of $a_i$ for $Y_i$ is a homomorphism, the expression in parenthesis equals $p(\pmb{a}, \underline{\pmb{X}})$. We
+
+% Source PDF p. 441
+
+may now conclude that
+
+\[
+\fitformula{t + \sum_ {i = 1} ^ {m} a _ {i} s _ {i} \in I \quad \text { iff } \quad p (\boldsymbol {a}, \underline {{X}}) \in I.}
+\]
+
+It is not hard to see from the definition of $p(\underline{Y}, \underline{X})$ that the terms of $p(a, \underline{X})$ in $T(\underline{X})$ are all reduced, so it is in $I$ if and only if its coefficients
+
+\[
+\fitformula{\{f (\boldsymbol {a}) \mid f \in C \}}
+\]
+
+all equal zero. $□$
+
+With the lemma and the discussion preceding it it is now easy to prove correctness and termination of the following algorithm.
+\par
+% Source PDF p. 441
+
+\noindent\textbf{Proposition 9.6} Assume $\dim(I) = 0$, $K$ is computable, and a Gröbner basis $G$ of $I$ w.r.t. some decidable term order has been computed. Let $1 \leq i \leq n$. Then the algorithm UNIVPOL of Table 9.2 computes the monic polynomial $f \in I \cap K[X_i]$ of minimal degree. $\square$
+
+Since the algorithm stops when it has found the first solvable system of linear equations, it is obviously advantageous to choose among the various algorithms for the treatment of such systems one that tends to detect unsolvability fast.
+
+Next, we show how a similar but more sophisticated algorithm uses linear algebra to convert a given Gröbner basis of a zero-dimensional ideal to another one w.r.t. a different term order. This conversion process can be considerably less expensive than a new Gröbner basis computation. Since Gröbner bases w.r.t. total degree orders tend to be much easier to compute than those w.r.t. lexicographical orders, it is often advantageous to compute the former by means of a Buchberger algorithm and then convert to the latter.
+
+The conversion algorithm uses much the same ideas as UNIVPOL. It picks terms t by increasing new term order $\leq$ and looks for polynomials in the ideal with head term t to be placed in the new Gröbner basis. If it does not find one, it puts t in a set R which builds up to the set of reduced terms w.r.t. $\leq$. Termination is assured by the facts that the ideal has dimension zero and that the algorithm skips all terms that are multiples of a head term that is already in the new Gröbner basis. It should be obvious by now that the new term order will have to satisfy the following condition.
+
+(D) Whenever $t \in T$ and a finite subset $S$ of $T$ are given, then one can decide whether the set
+
+\[
+\fitformula{N = \left\{u \in T \mid t <   u, \text {   and   } s \nmid u \text {   for   all   } s \in S \right\}}
+\]
+
+is empty and compute its $\leq$-minimal element if it is not.
+
+% Source PDF p. 442
+
+\begingroup\small\singlespacing\parindent=0pt\relax
+\textbf{Specification:}  $f \leftarrow \text{UNIVPOL}(G, i)$\par
+Computation of univariate polynomial\par
+\textbf{Given:} a Gröbner basis G w.r.t. any term order such that\par
+Id(G) is proper with dim(Id(G)) = 0, and  $1 \leq i \leq n$\par
+\textbf{Find:} the unique monic polynomial of minimal\par
+degree in  $I \cap K[X_i]$\par
+\textbf{begin}\par
+$N \leftarrow \min\{\nu - 1 \mid X_i^\nu \in \text{HT}(G)\}$\par
+create new indeterminates  $Y_0, \ldots, Y_N$\par
+$q \leftarrow Y_N X_i^N + \cdots + Y_1 X_i + Y_0$\par
+$t \leftarrow X_i^N$\par
+loop  $t \leftarrow t \cdot X_i$\par
+h  $\leftarrow$  a normal form of t modulo G\par
+p  $\leftarrow h + q$\par
+C  $\leftarrow$  the set of coefficients in  $K[Y_0, \ldots, Y_N]$  of\par
+$p \in K[Y_0, \ldots, Y_N][X_1, \ldots, X_n]$\par
+\textbf{if} the system  $S = \{f = 0 \mid f \in C\}$  of linear equations in\par
+the indeterminates  $Y_0, \ldots, Y_N$  has a solution then\par
+$\{c_j \in K \mid 0 \leq j \leq N\} \leftarrow$  a solution of S\par
+$f \leftarrow X_i^{N+1} + \sum_{j=0}^N c_j X_i^j$\par
+return(f)\par
+\textbf{else}  $N \leftarrow N + 1$\par
+create a new indeterminate  $Y_N$\par
+$q \leftarrow Y_N h + q$\par
+\textbf{end}\par
+\textbf{end}\par
+\textbf{end} UNIVPOL\par
+\endgroup
+
+Whenever $\leq$ satisfies (D), it will be understood that MINTERM(S,t) is an algorithm that performs the computation described in (D): it outputs false if N is empty, (true,u) where u is the $\leq$-least element of N otherwise. For the lexicographical term order, MINTERM will be given explicitly below.
+\par
+% Source PDF p. 442
+
+\noindent\textbf{Proposition 9.7} Assume K is computable, and G is a Gröbner basis of a zero-dimensional ideal in $K[\underline{X}]$ w.r.t. some decidable term order. Let $\leq$ be a decidable term order on T that satisfies condition (D). Then the algorithm CONVGRÖBNER of Table 9.3 computes the reduced Gröbner basis of $\operatorname{Id}(G)$ w.r.t. $\leq$.
+
+\noindent\textit{Proof} Termination: Assume for a contradiction that the algorithm does not terminate for some input. Suppose first that the if-condition is satisfied infinitely many times, and let $\{t_{k}\}_{k\in N}$ be the terms in H indexed in the
+\par
+
+\section*{TABLE 9.3. Algorithm CONVGRÖBNER}\addcontentsline{toc}{section}{TABLE 9.3. Algorithm CONVGRÖBNER}
+% Source PDF p. 443
+
+\begingroup\small\singlespacing\parindent=0pt\relax
+\textbf{Specification:}  $(F, R) \leftarrow \text{CONVGRÖBNER}(G)$\par
+Conversion of an arbitrary Gröbner basis of a zero-dimensional ideal to one w.r.t.  $\leq$\par
+\textbf{Given:} a Gröbner basis G w.r.t. some decidable term order  $\leq'$  such that  $\text{Id}(G)$  is zero-dimensional, and a new term order  $\leq$  that satisfies (D)\par
+\textbf{Find:} the reduced Gröbner basis F of  $\text{Id}(G)$  w.r.t.  $\leq$  and the set R of reduced terms w.r.t.  $\text{Id}(G)$  and  $\leq$\par
+\textbf{begin}\par
+$F \leftarrow \emptyset; H \leftarrow \emptyset$\par
+$t \leftarrow 1; R \leftarrow \{t\}$\par
+create a new indeterminate  $Y_1$\par
+$Y \leftarrow \{Y_1\}; q \leftarrow Y_1$\par
+\textbf{while} MINTERM(H,t) $≠$ false do\par
+$t \leftarrow u$  where MINTERM(H,t) = (true,u)\par
+$h \leftarrow$  a normal form of t modulo G w.r.t. the old term order  $\leq'$\par
+$p \leftarrow h + q$\par
+$C \leftarrow$  the set of coefficients in  $K[\underline{Y}]$  of\par
+$p \in K[\underline{Y}][X_1, \ldots, X_n]$\par
+\textbf{if} the system  $S = \{f = 0 \mid f \in C\}$  of linear equations in the indeterminates Y has a solution then\par
+$\{c_s \in K \mid s \in R\} \leftarrow$  a solution of S\par
+$g \leftarrow t + \sum_{s \in R} c_s s$\par
+$H \leftarrow H \cup \{t\}$\par
+$F \leftarrow F \cup \{g\}$\par
+\textbf{else}  $R \leftarrow R \cup \{t\}$\par
+create a new indeterminate  $Y_t$\par
+$Y \leftarrow Y \cup \{Y_t\}$\par
+$q \leftarrow Y_t h + q$\par
+\textbf{end}\par
+\textbf{end}\par
+return(F,R)\par
+\textbf{end} CONVGRÖBNER\par
+\endgroup
+
+order that they are placed into $H$. Then by the way MINTERM chooses the $t_k$, the infinite sequence $\{t_k\}_{k \in \mathbb{N}}$ would have the property that $t_i \nmid t_j$ for all $i < j$, contradicting Dickson's lemma. Now assume the else-condition is satisfied infinitely many times. Note that the following invariant holds at the end of each run through the while-loop:
+
+\[
+\fitformula{q = \sum_ {s \in R} Y _ {s} h _ {s} \quad (h _ {s} \text {   the   normal   form   of   } s \text {   modulo   } G).}
+\]
+
+% Source PDF p. 444
+
+Now let $\{s_{k}\}_{k\in N}$ be the terms in R indexed in the order that they are placed into R. Then by Lemma 9.5 and the fact that the if-condition was false when $s_{k}$ was placed into R, the ideal $\operatorname{Id}(G)$ contains no polynomial of the form
+
+\[
+\fitformula{f _ {k} = s _ {k} + \sum_ {i = 1} ^ {k - 1} a _ {i} s _ {i} \quad (k \in \mathbb {N}).}
+\]
+
+From this we easily conclude that $\overline{s_i} \neq \overline{s_j}$ for $i \neq j$, and that $\{\overline{s_k} \mid k \in \mathbb{N}\}$ is linearly independent in $K[\underline{X}] / \mathrm{Id}(G)$, contradicting the zero-dimensionality of $\mathrm{Id}(G)$.
+
+\noindent\textit{Correctness:} We will repeatedly make use of the fact that the sequence of terms chosen by MINTERM in the successive runs through the while-loop is strictly ascending. A moment's thought shows that the following are invariants that hold at the end of each run through the while-loop:
+
+(i) $F \subseteq \operatorname{Id}(G)$, and
+
+(ii) $R = \{v\in T\mid v\leq t,$ and $s\nmid v$ for all $s\in H\}$.
+
+Now let the output set F consist of the polynomials $\{g_{1},\ldots,g_{m}\}$ indexed in the order of their placement into F, let $s_{i}$ be the value of t at the time when $g_{i}$ was placed into F, and let $H_{i}$ and $R_{i}$ be the values of H and R, respectively, at that point in time. Then clearly
+
+\[
+\fitformula{H _ {i} = \{s _ {1}, \dots , s _ {i} \}.}
+\]
+
+Also, $s_{1} < \cdots < s_{m}$, and $s_{j} \nmid s_{k}$ for j < k. It follows that there are no divisibilities among the $s_{i}$ at all. Furthermore,
+
+\[
+\fitformula{T (g _ {i}) \setminus \{s _ {i} \} \subseteq R _ {i} \quad (1 \leq i \leq m)}
+\]
+
+by the construction of $g_i$, and so $s_i = \mathrm{HT}(g_i)$ w.r.t. $\leq$ because the elements of $R_i$ are earlier choices made by MINTERM. Moreover, the invariant (ii) above implies that $g_i$ is in normal form modulo $\{g_1, \ldots, g_{i-1}\}$ and thus modulo $F \setminus \{g_i\}$.
+
+We have proved that $F$ is reduced. By (i) above, we also have $F \subseteq I$, where $I = \operatorname{Id}(G)$. To see that it is a Gröbner basis of $I$, we show that for every $s \in \mathrm{HT}(I)$, there exists $1 \leq i \leq m$ with $s_i | s$. Assume for a contradiction that this is not the case for some $s = \mathrm{HT}(f)$ with $f \in I$. We may assume w.l.o.g. that $f$ is in normal form modulo $F$. Now $s$ cannot be above the value of $t$ in the last run through the loop because then the algorithm would have continued to run. Hence $s$ must satisfy
+
+\[
+\fitformula{t _ {1} <   s \leq t _ {2}}
+\]
+
+for two successive values $t_1$ and $t_2$ of $t$. Since it is not divisible by any $s_j$ ($1 \leq j \leq m$) at all, $s$ is not divisible by any element of the value of $H$ at the time when $t_{2}$ was chosen by MINTERM. It follows that $t_{2} = s$. Let $s' \in T(f) \setminus \{s\}$. Then $s' < s$, and $s'$ is not divisible by anything in $\mathrm{HT}(F)$, hence not by anything in the current value of H. Everything that is strictly between $t_{1}$ and s is divisible by something in that value of H by the choices that MINTERM makes. We see that $s' \leq t_{1}$, and thus $s'$ is in the current value of R by (ii) above. It now follows that the if-condition must detect f and place s into H, a contradiction.
+
+% Source PDF p. 445
+
+It remains to prove that the final value of $R$ equals $\mathrm{RT}(I)$ w.r.t. $\leq$. This is immediate from (ii) above together with the fact that all terms above the final value of $t$ are multiples of $H_m = \mathrm{HT}(F)$.
+
+We will now prove that the lexicographical term order satisfies (D) and give the algorithm MINTERM for this special case. We need a combinatorial lemma.
+\par
+% Source PDF p. 445
+
+\noindent\textbf{Lemma 9.8} Let $\leq$ be the lexicographical term order on $T$ (where $X_{1} \gg X_{2} \gg \cdots \gg X_{n}$). Suppose $t = X_{1}^{\nu_{1}} \cdot \cdots \cdot X_{j+1}^{\nu_{j+1}}$ for some $1 \leq j < n$ with $\nu_{j+1} \neq 0$. Then
+
+\[
+\fitformula{\min \left\{s \in T \mid t <   s \text {   and   } t \nmid s \right\} = X _ {1} ^ {\nu_ {1}} \cdot \dots \cdot X _ {j - 1} ^ {\nu_ {j - 1}} \cdot X _ {j} ^ {\nu_ {j + 1}}.}
+\]
+
+\noindent\textit{Proof} From the fact that $\nu_{j+1} \neq 0$ we conclude that the term
+
+\[
+\fitformula{s _ {\min} = X _ {1} ^ {\nu_ {1}} \cdot \dots \cdot X _ {j - 1} ^ {\nu_ {j - 1}} \cdot X _ {j} ^ {\nu_ {j} + 1}}
+\]
+
+satisfies $t < s_{\min}$ and $t \nmid s_{\min}$. Now assume for a contradiction that $s \in T$ with $s < s_{\min}$ also has these properties. Then we must have
+
+\[
+\fitformula[4em]{\deg_ {X _ {k}} (s) <   \nu_ {k}}\tag{*}
+\]
+
+for at least one $k$ with $1 \leq k \leq j + 1$ since $t \nmid s$. Furthermore, $t < s < s_{\min}$ implies that
+
+\[
+\fitformula{\deg_ {X _ {k}} (s) = \nu_ {k} \quad \text { for } \quad 1 \leq k \leq j - 1,}
+\]
+
+and
+
+\[
+\fitformula{\nu_ {j} \leq \deg_ {X _ {j}} (s) \leq \nu_ {j} + 1.}
+\]
+
+If $\deg_{X_j}(s) = \nu_j$, then (*) requires $\deg_{X_{j+1}}(s) < \nu_{j+1}$ and thus $s < t$ which is a contradiction. If $\deg_{X_j}(s) = \nu_j + 1$, then $s < s_{\min}$ means $\deg_{X_k}(s) < 0$ for some $j + 1 \leq k \leq n$, which is absurd. $\square$
+\par
+% Source PDF p. 445
+
+\noindent\textbf{Lemma 9.9} Let $\leq$ be the lexicographical term order on $T$, $S$ a finite subset of $T$, and $t \in T$. Then the algorithm LMINTERM of Table 9.4 decides whether the set
+
+\[
+\fitformula{M = \left\{u \in T \mid t <   u, \text {   and   } s \nmid u \text {   for   all   } s \in S \right\}}
+\]
+
+is empty and computes its $\leq$-minimal element if it is not.
+
+% Source PDF p. 446
+
+\begingroup\small\singlespacing\parindent=0pt\relax
+\textbf{Specification:}  $w \leftarrow \text{LMINTERM}(S, t)$\par
+\textbf{Given:} a finite subset S of T and  $t \in T$\par
+\textbf{Find:}  $w \in \{\text{false}\} \cup (\{\text{true}\} \times T)$  such that\par
+$v = \begin{cases} \text{false} & \text{if } M = \emptyset \\ (\text{true}, u) & \text{otherwise,} \end{cases}$\par
+where u is the  $\leq$-minimal element of M\par
+\textbf{begin}\par
+$u \leftarrow t$\par
+for i = n to 1 do\par
+$u \leftarrow u \cdot X_i$\par
+\textbf{if}  $s \nmid u$  for all  $s \in S$  then return((true, u)) end\par
+$u \leftarrow u / X_i^\nu$  where  $\nu = \deg_{X_i}(u)$\par
+\textbf{end}\par
+return(false) end\par
+\textbf{end} LMINTERM\par
+\endgroup
+
+\noindent\textit{Proof} Termination of the algorithm is trivial. It is also trivial that the division of u by $X_{i}^{\nu}$ with $\nu = \deg_{X_{i}}(u)$ yields an element of T. For correctness, let us now consider a call of the algorithm on a particular pair $(S, t)$ of arguments. Let $n \geq k \geq 1$ be the least value assigned to i by the for-command, and for $n \geq j \geq k$, denote by $u_{j}$ the value of u when testing the if-condition in the run i = j through the for-loop. Then we have, for $n > j \geq k$,
+
+\[
+\fitformula[4em]{u _ {j} = \frac {u _ {j + 1}}{X _ {j + 1} ^ {\nu}} \cdot X _ {j},}\tag{*}
+\]
+
+where $\nu = \deg_{X_{j+1}}(u_{j+1})$. We first show that the following three statements are true for $n \geq j \geq k$:
+
+(i) $u_{j}\in T(X_{1},\ldots ,X_{j})$ with $\deg_{X_j}(u_j) > 0,$
+
+(ii) $t <   u_{j}$, and
+
+(iii) for each term $v$ with $t < v < u_j$, there exists $s \in S$ with $s \mid v$.
+
+When $j = n$, then (i) is trivial, and (ii) and (iii) follow immediately from the fact that $u_{n} = t \cdot X_{n}$ is the immediate lexicographical successor of $t$. Now let $j < n$, and assume that the conditions hold for $u_{j+1}$. It follows immediately from (*) that (i) continues to hold and that $u_{j} > u_{j+1} > t$, i.e., (ii) continues to hold too. Since the loop was entered with $i = j$, we must have had $s|u_{j+1}$ for some $s \in S$. It follows that $s|u'$ for each multiple $u'$ of $u_{j+1}$. By the last lemma together with (i) for $u_{j+1}$ and (*), the $\leq$-least term above $u_{j+1}$ which is not a multiple of $u_{j+1}$ is $u_{j}$. This together with (iii) for $u_{j+1}$ implies (iii) for $u_{j}$.
+
+% Source PDF p. 447
+
+Now if the if-condition is found to be true for $u_{k}$, then correctness of this call of the algorithm follows easily from (ii) and (iii) for $u_{k}$. If not, then we must have k = 1, and $u_{1} = X_{1}^{\nu}$ by (i) for $u_{1}$. Furthermore, since the if-condition is not satisfied, there exists $s = X_{1}^{\mu} \in S$ with $\mu \leq \nu$. By (iii) for $u_{1}$, there is no possible true-output below $u_{1}$, $u_{1}$ itself is not good, and all terms u above $u_{1}$ obviously satisfy $\deg_{X_{1}}(u) \geq \nu$, so they are divisible by s and thus not good either. We see that M is indeed empty, as our output would have us believe. $□$
+\par
+% Source PDF p. 447
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 9.10} Let $T = T(X, Y, Z)$, $\leq$ the lexicographical term order with $X \gg Y \gg Z$. Furthermore, let
+
+\[
+\fitformula{S = \{X ^ {4}, Y ^ {3}, Y Z, Z ^ {2} \}}
+\]
+
+and $t = X^{3}$. Use repeated calls of LMINTERM to make a lexicographically ascending list of those terms above t that are not divided by any element of S. Why is the list finite?
+
+\end{exercise}
+\par
+% Source PDF p. 447
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 9.11} Modify the algorithm CONVGRÖBNER in such a way that it converts a given Gröbner basis w.r.t. any term order to a Gröbner basis w.r.t. a total degree order of the same ideal. Do not require that this ideal must be zero-dimensional. (Hint: You can realize MINTERM in this case by simply going through all terms in ascending order and dumping those that are multiples of elements of H. This will work fine, except that it does not tell you when you're done, i.e., when the new Gröbner basis has been picked up completely. There is an easy way of checking this.)
+
+\end{exercise}
+\par
+

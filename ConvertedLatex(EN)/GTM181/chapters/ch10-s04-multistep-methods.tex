@@ -1,0 +1,436 @@
+\section*{10.4 Multistep Methods}\addcontentsline{toc}{section}{10.4 Multistep Methods}
+% Source PDF p. 255
+
+In the single-step methods each computed function value of f is used only in one step. It is natural to try to design methods where each computed function value of f is used in several steps. This leads to multistep methods, as described in the following definition.
+\par
+% Source PDF p. 255
+
+\noindent\textbf{Definition 10.27} Multistep methods for the approximate solution of the initial value problem
+\[
+u^{\prime} = f (x, u), \quad u (x_{0}) = u_{0},
+\]
+construct approximations $u_{j}$ to the exact solution $u(x_{j})$ at the equidistant grid points
+\[
+x_{j} := x_{0} + j h, \quad j = 1, 2, \dots ,
+\]
+with step size $h$ by
+\[
+u_{j + r} + a_{r - 1} u_{j + r - 1} + \dots + a_{0} u_{j} = h \varphi (x_{j}, u_{j}, \ldots , u_{j + r - 1}; h)
+\]
+for $j = 0,1,\ldots$. Here $\varphi$ is a function of $r + 2$ variables given in terms of $f$, and $a_0,\ldots ,a_{r - 1}$ are constants.
+
+% Source PDF p. 256
+
+To start such a multistep method involving r steps, r starting values $u_{0}, u_{1}, \ldots, u_{r-1}$ are required. For example, these can be approximately computed from the initial value $u_{0}$ by a single-step method such as the Runge–Kutta method.
+
+A particular class of multistep methods is obtained by approximating the integral in
+\[
+u (x_{j + r}) - u (x_{j + r - k}) = \int_{x_{j + r - k}}^{x_{j + r}} f (\xi , u (\xi)) d \xi
+\]
+with $1 \leq k \leq r$ by an interpolatory quadrature, i.e., by
+\[
+\int_{x_{j + r - k}}^{x_{j + r}} f (\xi , u (\xi)) d \xi \approx \int_{x_{j + r - k}}^{x_{j + r}} p (\xi) d \xi ,
+\]
+where $p \in P_s$ with $0 \leq s \leq r$ is the uniquely determined polynomial with the interpolation property
+\[
+p (x_{j + m}) = f (x_{j + m}, u_{j + m}), \quad m = 0, \dots , s,
+\]
+i.e., by setting
+\[
+u_{j + r} - u_{j + r - k} = \int_{x_{j + r - k}}^{x_{j + r}} p (\xi) d \xi .\tag{10.21}
+\]
+Integrating the Lagrange representation (8.2) of the interpolation polynomial shows that these multistep methods are of the form
+\[
+u_{j + r} - u_{j + r - k} = h \sum_{m = 0}^{s} b_{m} f (x_{j + m}, u_{j + m})
+\]
+with coefficients $b_0, \ldots, b_s$ depending on $r, k$, and $s$.
+
+From (10.21) we can generate a variety of methods by choosing the number of steps r, the number $s + 1$ of interpolation points, and the number k of integration intervals appropriately. We briefly report on some of these methods.
+
+The Adams-Bashforth method, introduced by Adams and Bashforth in 1883, is obtained by taking $k = 1$ and $s = r - 1$. For $r = 1$ the interpolation polynomial is a constant, and therefore
+\[
+u_{j + 1} = u_{j} + h f (x_{j}, u_{j}).\tag{10.22}
+\]
+For $r = 2$ the interpolation is linear and leads to
+\[
+u_{j + 2} = u_{j + 1} + \frac{h}{2} [ 3 f (x_{j + 1}, u_{j + 1}) - f (x_{j}, u_{j}) ]\tag{10.23}
+\]
+(see Problem 10.12). The Adams–Bashforth method is explicit. Clearly. (10.22) coincides with the Euler method from Definition 10.8.
+
+% Source PDF p. 257
+
+The Adams–Moulton method, devised by Moulton during World War I, is given by k = 1 and s = r. For r = 1 the interpolation is linear, whence
+\[
+u_{j + 1} = u_{j} + \frac{h}{2} [ f (x_{j + 1}, u_{j + 1}) + f (x_{j}, u_{j}) ].\tag{10.24}
+\]
+For $r = 2$ the interpolation is quadratic, leading to
+\[
+u_{j + 2} = u_{j + 1} + \frac{h}{12} \left[ 5 f (x_{j + 2}, u_{j + 2}) + 8 f (x_{j + 1}, u_{j + 1}) - f (x_{j}, u_{j}) \right]\tag{10.25}
+\]
+(see Problem 10.12). The Adams–Moulton method is implicit. One iteration step for the solution of the nonlinear equation for $u_{j+r}$ starting with the approximation given by the corresponding Adams–Bashforth method leads to a predictor corrector method. Clearly, (10.24) coincides with the implicit Euler method from Definition 10.10.
+
+The explicit method for k = 2 and s = r - 1 is known as the Nyström method, and the implicit method for k = 2 and s = r is called the Milne-Thomson method (see Problem 10.14).
+\par
+% Source PDF p. 257
+
+\noindent\textbf{Definition 10.28} For each $(x,u)\in G$ denote by $\eta = \eta (\xi)$ the unique solution to the initial value problem
+\[
+\eta^{\prime} = f (\xi , \eta), \quad \eta (x) = u,
+\]
+for the initial data $(x,u)$. Then
+\[
+\begin{array}{l} \Delta (x, u; h) := \frac{1}{h} \left[ \eta (x + r h) + \sum_{m = 0}^{r - 1} a_{m} \eta (x + m h) \right] \\ \qquad - \varphi (x, \eta (x), \dots , \eta (x + (r - 1) h); h) \end{array}
+\]
+is called the local discretization error. The multistep method is called consistent (with the initial value problem) if
+\[
+\lim_{h \to 0} \Delta (x, u; h) = 0
+\]
+uniformly for all $(x,u)\in G$, and it is said to have consistency order $p$ if
+\[
+| \Delta (x, u; h) | \leq K h^{p}
+\]
+for all $(x,u)\in G$, all $h > 0$, and some constant $K$.
+\par
+% Source PDF p. 257
+
+\noindent\textbf{Theorem 10.29} If $f$ is $(s + 1)$ -times continuously differentiable, then the multistep methods (10.21) are consistent of order $s + 1$.
+
+\noindent\emph{Proof.} By construction we have that
+\[
+\Delta (x, u; h) = \frac{1}{h} \int_{x + (r - k) h}^{x + r h} [ f (\xi , u (\xi)) - p (\xi) ] d \xi ,
+\]
+% Source PDF p. 258
+
+where p denotes the polynomial satisfying the interpolation condition
+\[
+p (x + m h) = f (x + m h, \eta (x + m h)), \quad m = 0, \dots , s.
+\]
+By Theorem 8.10 on the remainder in polynomial interpolation, we can estimate
+\[
+\left| f (\xi , \eta (\xi)) - p (\xi) \right| \leq K h^{s + 1}
+\]
+for all $\xi$ in the interval $x + (r - k)h \leq \xi \leq x + rh$ and some constant K depending on f and its derivatives up to order $s + 1$. $\square$
+
+Analyzing the convergence for multistep methods is more involved than for single-step methods for the following two reasons. Firstly, the approximation obtained by a multistep method is, of course, also influenced by the errors
+\[
+e_{j} := u_{j} - u (x_{j}), \quad j = 0, \ldots , r - 1,
+\]
+in the starting values. Hence we give the following definition.
+\par
+% Source PDF p. 258
+
+\noindent\textbf{Definition 10.30} The starting values $u_{j}$, $j = 0, \ldots, r - 1$, are called consistent if
+\[
+\lim_{h \rightarrow 0} [ u_{j} (h) - u (x_{j}) ] = 0, \quad j = 0, \dots , r - 1.
+\]
+They are said to have consistency order $p$ if
+\[
+\left| u_{j} (h) - u \left(x_{j}\right) \right| \leq K^{*} h^{p}, \quad j = 0, \dots , r - 1,
+\]
+for all $h > 0$ and some constant $K^*$.
+
+To make sure that the consistency order of the starting values coincides with the consistency order of the multistep method, the single-step method for computing the starting values has to be chosen accordingly.
+
+Secondly, multistep methods can be unstable, as illustrated by the following example.
+\par
+% Source PDF p. 258
+
+\noindent\textbf{Example 10.31} Let p be the quadratic interpolation polynomial satisfying
+\[
+p (x_{j}) = u (x_{j}), \quad j = 0, 1, 2,
+\]
+and approximate
+\[
+u^{\prime} (x_{0}) \approx p^{\prime} (x_{0}).
+\]
+Using the fact that the approximation for the derivative is exact for polynomials of degree less than or equal to two, simple calculations show that (see Problem 10.15)
+\[
+p^{\prime} (x_{0}) = \frac{1}{2 h} \left[ - u (x_{2}) + 4 u (x_{1}) - 3 u (x_{0}) \right].\tag{10.26}
+\]
+% Source PDF p. 259
+
+If $u$ is three times continuously differentiable, by Theorem 8.10 we have
+\[
+\left| \frac{u (x) - p (x)}{x - x_{0}} \right| \leq \frac{1}{6} | | u^{\prime \prime \prime} | |_{\infty} | (x - x_{1}) (x - x_{2}) |,
+\]
+and from this, passing to the limit $x \rightarrow x_{0}$, it follows that the error for the derivative can be estimated by
+\[
+| u^{\prime} (x_{0}) - p^{\prime} (x_{0}) | \leq \frac{h^{2}}{3} \| u^{\prime \prime \prime} \|_{\infty}.\tag{10.27}
+\]
+By approximating
+\[
+p^{\prime} (x_{0}) \approx u^{\prime} (x_{0}) = f (x_{0}, u_{0})
+\]
+we derive a multistep method of the form
+\[
+u_{j + 2} - 4 u_{j + 1} + 3 u_{j} = - 2 h f (x_{j}, u_{j}), \quad j = 0, 1, \dots .\tag{10.28}
+\]
+From (10.27) it follows that (10.28) is consistent with order two if $f$ is twice continuously differentiable.
+
+Now we consider the initial value problem
+\[
+u^{\prime} = - u, \quad u (0) = 1,
+\]
+with the solution $u(x) = e^{-x}$. Here the multistep method (10.28) reads
+\[
+u_{j + 2} - 4 u_{j + 1} + (3 - 2 h) u_{j} = 0, \quad j = 0, 1, \dots .\tag{10.29}
+\]
+Table 10.3 gives the error $e_{j}=u_{j}-e^{-x_{j}}$ between the approximate and exact solutions for the step sizes h=0.1 and h=0.01. For the starting values, $u_{0}=1$ and $u_{1}=e^{-h}$ have been used with ten-decimal-digits accuracy. The last column gives the quotient $q_{j}:=e_{j}/e_{j-1}$ of the error in two consecutive steps.
+
+\begin{center}\begin{adjustbox}{max width=\linewidth}\begin{tabular}{cccc}\toprule
+\multicolumn{4}{c}{h=0.1} \\
+j & $x_j$ & $e_j$ & $q_j$ \\
+4 & 0.4 & 0.0109 & 3.60 \\
+6 & 0.6 & 0.1123 & 3.15 \\
+8 & 0.8 & 1.0858 & 3.10 \\
+10 & 1.0 & 10.4143 & 3.10 \\\bottomrule\end{tabular}\end{adjustbox}\end{center}
+
+\noindent\textbf{TABLE 10.3.} Numerical results for Example 10.31
+
+\begin{center}\begin{adjustbox}{max width=\linewidth}\begin{tabular}{cccc}\toprule
+\multicolumn{4}{c}{h=0.01} \\
+j & $x_j$ & $e_j$ & $q_j$ \\
+5 & 0.05 & 0.0000 & 3.23 \\
+10 & 0.10 & 0.0099 & 3.01 \\
+15 & 0.15 & 2.4456 & 3.01 \\
+20 & 0.20 & 604.1985 & 3.01 \\\bottomrule\end{tabular}\end{adjustbox}\end{center}
+
+In order to explain the numerical failure indicated by the results in Table 10.3, we solve the difference equation (10.29) by looking for solutions of the form
+\[
+u_{j} = a \lambda^{j},\tag{10.30}
+\]
+% Source PDF p. 260
+
+where $a$ and $\lambda$ are complex numbers. Substituting into (10.29) shows that (10.30) solves (10.29) if and only if $\lambda$ is a solution of the so-called characteristic equation
+\[
+\lambda^{2} - 4 \lambda + (3 - 2 h) = 0.
+\]
+This quadratic equation has two solutions, namely
+\[
+\lambda_{1, 2} = 2 \mp \sqrt{1 + 2 h}.
+\]
+Therefore, the general solution of (10.29) is given by
+\[
+u_{j} = a \lambda_{1}^{j} + b \lambda_{2}^{j}.
+\]
+The two constants $a$ and $b$ are determined by the conditions $u_0 = 1$ and $u_1 = e^{-h}$ and have the values
+\[
+a = \frac{\lambda_{2} - e^{- h}}{\lambda_{2} - \lambda_{1}} = 1 + O (h^{2})
+\]
+and
+\[
+b = \frac{e^{- h} - \lambda_{1}}{\lambda_{2} - \lambda_{1}}.
+\]
+The term $a\lambda_{1}^{j}$ in the solution to the difference equation approximates the solution $e^{-x_{j}} = e^{-jh}$ to the initial value problem, since
+\[
+a \lambda_{1}^{j} = [ 1 + O (h^{2}) ] [ 1 - h + O (h^{2}) ]^{j} \approx e^{- j h}.
+\]
+However, the additional term $b\lambda_{2}^{j}$ grows exponentially, and the relation
+\[
+\frac{u_{j} - u (x_{j})}{u_{j - 1} - u (x_{j - 1})} \approx \lambda_{2} = 3 + h + O (h^{2})
+\]
+explains the last column of Table 10.3.
+
+Roughly speaking, for multistep methods with $r \geq 2$, the (homogeneous) difference equation of order r occurring in the multistep method has r linearly independent solutions, whereas the approximated differential equation has only one solution. Hence only one of the solutions to the difference equation corresponds to the differential equation. Therefore, convergence of the multistep method can be expected only when the additional solutions to the difference equation remain bounded. Note that these additional solutions will always be activated by errors in the starting values and by round-off errors. For this reason we proceed by investigating the stability of the difference equation.
+\par
+% Source PDF p. 260
+
+\noindent\textbf{Definition 10.32} The linear difference equation
+\[
+u_{j + r} + \sum_{m = 0}^{r - 1} a_{m} u_{j + m} = 0, \quad j = 0, 1, \dots ,\tag{10.31}
+\]
+with constant coefficients $a_{0},\ldots,a_{r-1}$ is called stable if all its solutions are bounded.
+\par
+% Source PDF p. 261
+
+\noindent\textbf{Theorem 10.33} The linear difference equation (10.31) is stable if and only if it satisfies the root condition, i.e., if all the zeros $\lambda$ of the characteristic polynomial
+\[
+p (\lambda) := \lambda^{r} + \sum_{m = 0}^{r - 1} a_{m} \lambda^{m}\tag{10.32}
+\]
+have absolute value $|\lambda| \leq 1$, and zeros satisfying $|\lambda| = 1$ are simple zeros.
+
+\noindent\emph{Proof.} We begin by noting that each solution to the difference equation (10.31) is uniquely determined by its r initial values $u_{0}, u_{1}, \ldots, u_{r-1}$. Obviously, from these initial values the remaining terms $u_{r}, u_{r+1}, \ldots$ are recursively determined by (10.31).
+
+For convenience we set $a_r = 1$ and denote by $A$ the differential operator given by $(Af)(\lambda) = \lambda f'(\lambda)$. Then for the sequence
+\[
+u_{j} = j^{n} \lambda^{j}, \quad j = 0, 1, \ldots ,\tag{10.33}
+\]
+we have that
+\[
+\begin{array}{l} u_{j + r} + \sum_{m = 0}^{r - 1} a_{m} u_{j + m} = \sum_{m = 0}^{r} a_{m} (j + m)^{n} \lambda^{j + m} \\ \qquad = \lambda^{j} \sum_{k = 0}^{n} \binom {n} {k} j^{k} \sum_{m = 0}^{r} a_{m} m^{n - k} \lambda^{m} \\ \qquad = \lambda^{j} \sum_{k = 0}^{n} \binom {n} {k} j^{k} (A^{n - k} p) (\lambda). \end{array}
+\]
+From this it can be deduced that if $\lambda$ is a zero of the characteristic polynomial p of multiplicity s, then for $n = 0, 1, \ldots, s - 1$ the sequence (10.33) solves the difference equation.
+
+Now assume that $\lambda_1, \ldots, \lambda_k$ are the zeros of the characteristic polynomial (10.32) and have multiplicities $s_1, \ldots, s_k$; i.e.,
+\[
+p (\lambda) = \prod_{l = 1}^{k} \left(\lambda - \lambda_{l}\right)^{s_{l}}.
+\]
+Then the general solution of the homogeneous difference equation (10.31) is given by
+\[
+u_{j} = \sum_{l = 1}^{k} \sum_{s = 0}^{s_{l} - 1} \alpha_{l s} j^{s} \lambda_{l}^{j}\tag{10.34}
+\]
+with r arbitrary constants $\alpha_{ls}$. To establish this we need to show that the coefficients $\alpha_{ls}$ can be chosen such that arbitrarily given initial conditions
+\[
+\sum_{l = 1}^{k} \sum_{s = 0}^{s_{l} - 1} \alpha_{l s} j^{s} \lambda_{l}^{j} = u_{j}, \quad j = 0, \dots , r - 1,\tag{10.35}
+\]
+% Source PDF p. 262
+
+are fulfilled. The homogeneous adjoint system to the system (10.35) reads
+\[
+\sum_{j = 0}^{r - 1} \beta_{j} j^{s} \lambda_{l}^{j} = 0, \quad s = 0, \dots , s_{l} - 1, l = 1, \dots , k.
+\]
+Assume that $\beta_{j}, j = 0, \ldots, r - 1$ is a solution. Then the polynomial
+\[
+q (\lambda) := \sum_{j = 0}^{r - 1} \beta_{j} \lambda^{j}
+\]
+of degree r-1 has the zeros $\lambda_{l}$ with multiplicity $s_{l}$ for $l=1,\ldots,k$; i.e., the polynomial has r zeros and therefore, by Theorem 8.1, must vanish identically. This implies $\beta_{0}=\cdots=\beta_{r-1}=0$. Hence, for each given right-hand side the system (10.35) has a unique solution.
+
+Now from the form (10.34) of the general solution to the difference equation, the equivalence of stability and the root condition is obvious. $\square$
+
+Besides the solution (10.34) of the homogeneous difference equation, we also will need an explicit expression for the solution to the inhomogeneous difference equation.
+\par
+% Source PDF p. 262
+
+\noindent\textbf{Lemma 10.34} For $k = 0, 1, \ldots, r - 1$, let $u_{j,k}$ denote the unique solutions to the homogeneous difference equation (10.31) with initial values
+\[
+u_{j, k} = \delta_{j, k}, \quad j = 0, 1, \dots , r - 1.
+\]
+Then for a given right-hand side $c_{r}, c_{r+1}, \ldots$, the unique solution to the inhomogeneous difference equation
+\[
+z_{j + r} + \sum_{m = 0}^{r - 1} a_{m} z_{j + m} = c_{j + r}, \quad j = 0, 1, \dots ,\tag{10.36}
+\]
+with initial values $z_0, z_1, \ldots, z_{r-1}$ is given by
+\[
+z_{j + r} = \sum_{k = 0}^{r - 1} z_{k} u_{j + r, k} + \sum_{k = 0}^{j} c_{k + r} u_{j + r - k - 1, r - 1}, \quad j = 0, 1, \dots .\tag{10.37}
+\]
+\noindent\emph{Proof.} Setting $u_{m,r-1} = 0$ for $m = -1, -2, \ldots$, we can rewrite (10.37) in the form
+\[
+z_{j} = \sum_{k = 0}^{r - 1} z_{k} u_{j, k} + w_{j}, \quad j = 0, 1, \dots ,
+\]
+where
+\[
+w_{j} := \sum_{k = 0}^{\infty} c_{k + r} u_{j - k - 1, r - 1}, \quad j = 0, 1, \dots .
+\]
+% Source PDF p. 263
+
+Obviously, $w_{j} = 0$ for $j = 0, \ldots, r - 1$, and therefore it remains to show that $w_{j}$ satisfies the inhomogeneous difference equation (10.36).
+
+As in the proof of Theorem 10.33 we set $a_r = 1$. Then, using $u_{m,r-1} = 0$ for $m < r - 1$, $u_{r-1,r-1} = 1$, and the homogeneous difference equation for $u_{m,r-1}$, we compute
+\[
+\begin{array}{r l} \sum_{m = 0}^{r} a_{m} w_{j + m} & = \sum_{m = 0}^{r} a_{m} \sum_{k = 0}^{\infty} c_{k + r} u_{j + m - k - 1, r - 1} \\ & = \sum_{m = 0}^{r} a_{m} \sum_{k = 0}^{j} c_{k + r} u_{j + m - k - 1, r - 1} \\ & = \sum_{k = 0}^{j} c_{k + r} \sum_{m = 0}^{r} a_{m} u_{j + m - k - 1, r - 1} = c_{j + r}. \end{array}
+\]
+Now the proof is completed by noting that each solution to the inhomogeneous difference equation (10.36) is uniquely determined by its r initial values $z_{0}, z_{1}, \ldots, z_{r-1}$. $\square$
+\par
+% Source PDF p. 263
+
+\noindent\textbf{Definition 10.35} The multistep method of Definition 10.27 is called stable if the associated difference equation
+\[
+u_{j + r} + \sum_{m = 0}^{r - 1} a_{m} u_{j + m} = 0
+\]
+is stable.
+
+Single-step methods are always stable, since the associated difference equation $u_{j+1} - u_j = 0$ clearly satisfies the root condition.
+
+\noindent\textbf{Remark 10.36} The multistep methods (10.21) are stable.
+
+\noindent\emph{Proof.} The corresponding characteristic polynomial $p(\lambda) := \lambda^{r} - \lambda^{r-k}$ fulfills the root condition. $\square$
+
+For establishing convergence of multistep methods, we will need the following extension of Lemma 10.21.
+\par
+% Source PDF p. 263
+
+\noindent\textbf{Lemma 10.37} Let $(\xi_j)$ be a sequence in $\mathbb{R}$ with the property
+\[
+| \xi_{j} | \leq A \sum_{m = 0}^{j - 1} | \xi_{m} | + B, \quad j = 1, 2, \dots ,
+\]
+for some constants $A > 0$ and $B \geq 0$. Then the estimate
+\[
+| \xi_{j} | \leq (A | \xi_{0} | + B) e^{(j - 1) A}, \quad j = 1, 2, \dots ,
+\]
+holds.
+
+% Source PDF p. 264
+
+\noindent\emph{Proof.} We prove by induction that
+\[
+| \xi_{j} | \leq (A | \xi_{0} | + B) (1 + A)^{j - 1}, \quad j = 1, 2, \dots .\tag{10.38}
+\]
+Then the assertion follows by using the estimate $1 + A \leq e^{A}$. The inequality (10.38) is true for j = 1. Assume that it has been proven up to some $j \geq 1$. Then we have
+\[
+\begin{array}{l} \left| \xi_{j + 1} \right| \leq A \sum_{m = 0}^{j} \left| \xi_{m} \right| + B \leq (A | \xi_{0} | + B) + A \sum_{m = 1}^{j} (A | \xi_{0} | + B) (1 + A)^{m - 1} \\ = (A | \xi_{0} | + B) (1 + A)^{j}; \end{array}
+\]
+i.e., the estimate is also true for $j + 1$.
+\par
+% Source PDF p. 264
+
+\noindent\textbf{Theorem 10.38} Assume that the function $\varphi$ describing the multistep method is continuous and satisfies a Lipschitz condition; i.e.,
+\[
+\left| \varphi (x, u_{0}, u_{1}, \dots , u_{r - 1}; h) - \varphi (x, v_{0}, v_{1}, \dots , v_{r - 1}; h) \right| \leq M \sum_{m = 0}^{r - 1} \left| u_{m} - v_{m} \right|
+\]
+for all $(x,u_{0}),\ldots,(x,u_{r-1})(x,v_{0}),\ldots,(x,v_{r-1})\in G$, all (sufficiently small) h, and a Lipschitz constant M. Furthermore, assume that the multistep method is consistent and stable and that the starting values are consistent. Then the multistep method is convergent. If both the multistep method and the starting values have consistency order p, then the convergence also is of order p.
+
+\noindent\emph{Proof.} (Compare to the proof of Theorem 10.22.) For the errors
+\[
+e_{j} := u_{j} - u (x_{j})
+\]
+we obtain
+\[
+\begin{array}{r l} e_{j + r} + \sum_{m = 0}^{r - 1} a_{m} e_{j + m} & = u_{j + r} + \sum_{m = 0}^{r - 1} a_{m} u_{j + m} - u (x_{j + r}) - \sum_{m = 0}^{r - 1} a_{m} u (x_{j + m}) \\ & = h \varphi (x_{j}, u_{j}, \dots , u_{j + r - 1}; h) - h \Delta (x_{j}, u (x_{j}); h) \\ & \quad - h \varphi (x_{j}, u (x_{j}), \dots , u (x_{j + r - 1}); h). \end{array}
+\]
+We rewrite this into the form
+\[
+e_{j + r} + \sum_{m = 0}^{r - 1} a_{m} e_{j + m} = h c_{j + r}, \quad j = 0, 1, \dots ,\tag{10.39}
+\]
+% Source PDF p. 265
+
+where
+\[
+\begin{array}{c} c_{j + r} := \varphi (x_{j}, u_{j}, \ldots , u_{j + r - 1}; h) - \Delta (x_{j}, u (x_{j}); h) \\ - \varphi (x_{j}, u (x_{j}), \ldots , u (x_{j + r - 1}); h). \end{array}
+\]
+We can estimate the right-hand side by
+\[
+\left| c_{j + r} \right| \leq M \sum_{m = 0}^{r - 1} \left| e_{j + m} \right| + c (h), \quad j = 0, 1, \dots ,\tag{10.40}
+\]
+where
+\[
+c (h) = \max_{a \leq x \leq b} | \Delta (x, u (x); h) |
+\]
+satisfies $c(h) \to 0$, $h \to 0$, since we assume consistency. By Lemma 10.34 we can express the solution of (10.39) in the form
+\[
+e_{j + r} = \sum_{k = 0}^{r - 1} e_{k} u_{j + r, k} + h \sum_{k = 0}^{j} c_{k + r} u_{j + r - k - 1, r - 1}, \quad j = 0, 1, \dots .
+\]
+From this, since we assume stability, we can estimate
+\[
+\left| e_{j + r} \right| \leq N \left\{d (h) + h \sum_{k = 0}^{j} \left| c_{k + r} \right| \right\}, \quad j = 0, 1, \dots ,
+\]
+for some constant $N$ and
+\[
+d (h) := \sum_{k = 0}^{r - 1} | e_{k} |.
+\]
+We note that $d(h) \to 0$, $h \to 0$, since the starting values are assumed to be consistent. Inserting (10.40) into the last inequality now yields
+\[
+\left| e_{j + r} \right| \leq N \left\{d (h) + h M \sum_{k = 0}^{j} \sum_{m = 0}^{r - 1} \left| e_{k + m} \right| + (j + 1) h c (h) \right\}, \quad j = 0, 1, \dots .
+\]
+Because of
+\[
+\sum_{k = 0}^{j} \sum_{m = 0}^{r - 1} | e_{k + m} | = \sum_{m = 0}^{r - 1} \sum_{k = m}^{m + j} | e_{k} | \leq r \sum_{k = 0}^{r + j - 1} | e_{k} | = r \sum_{k = r}^{r + j - 1} | e_{k} | + r d (h)
+\]
+and $(j + 1)h\leq x_{j + 1} - x_0\leq 2(b - a)$ we obtain that $|e_r|\leq C\gamma (h)$ and
+\[
+\left| e_{j + r} \right| \leq C \left\{\gamma (h) + h \sum_{k = r}^{r + j - 1} \left| e_{k} \right| \right\}, \quad j = 1, 2, \dots ,
+\]
+% Source PDF p. 266
+
+for some constant $C$ and $\gamma(h) := d(h) + c(h)$. Now Lemma 10.37 implies that
+\[
+\left| e_{j + r} \right| \leq C \left[ \left| e_{r} \right| h + \gamma (h) \right] e^{(j - 1) C h} \leq C (1 + C h) \gamma (h) e^{\left(x_{j} - x_{0}\right) C}, \quad j = 1, 2, \dots ,
+\]
+whence
+\[
+E (h) \leq C (1 + C h) \gamma (h) e^{(b - a) C} \to 0, \quad h \to 0,
+\]
+follows, since $\gamma(h) \to 0$, $h \to 0$. For consistency order $p$ we have that $\gamma(h) = O(h^p)$; i.e., the convergence is also of order $p$.
+
+The basic advantage of multistep methods results from the fact that for arbitrary convergence order, in each step only one new evaluation of the function f is required. In contrast, for single-step methods the number of function evaluations required in each step is equal, in general, to the convergence order. Therefore, multistep methods are much faster than single-step methods. However, it should be noted that readjusting the step size during the computation is more involved due to the need to recompute the corresponding starting values for the new step size.
+\par
+

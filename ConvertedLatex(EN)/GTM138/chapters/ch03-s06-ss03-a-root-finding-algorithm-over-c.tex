@@ -1,0 +1,37 @@
+\subsection*{3.6.3 A Root Finding Algorithm over $\mathbb{C}$}
+
+In many situations, it is useful to compute explicitly, to some desired approximation, all the complex roots of a polynomial. There exist many methods for doing this. It is a difficult problem of numerical analysis and it is not my intention to give a complete description here, or even to give a description of the “best” method if there is one such. I want to give one reasonably simple algorithm which works most of the time quite well, although it may fail in some situations. In practice, it is quite sufficient, especially if one uses a multi-precision package which allows you to increase the precision in case of failure.
+
+This method is based on the following proposition.
+\par
+% Source PDF p. 165
+
+\par\medskip\noindent\textbf{Proposition 3.6.5.} If $P(X) \in \mathbb{C}[X]$ and $x \in \mathbb{C}$, then if $P(x) \neq 0$ and $P'(x) \neq 0$ there exists a positive real number $\lambda$ such that
+
+\[
+\fitformula{\left| P \left(x - \lambda \frac {P (x)}{P ^ {\prime} (x)}\right) \right| <   | P (x) |.}
+\]
+
+\par\medskip\noindent\textbf{Proof.} Trivial by Taylor's theorem. In fact, this proposition is valid for any analytic function in the neighborhood of x, and not only for polynomials. $\square$
+
+Note also that as soon as $x$ is sufficiently close to a simple root of $P$, we can take $\lambda = 1$, and then the formula is nothing but Newton's formula, and as usual the speed of convergence is quadratic.
+
+This leads to the following algorithm, which I call Newton's modified algorithm. Since we will be using this algorithm for irreducible polynomials over $\mathbb{Q}$, we can assume that the polynomial we are dealing with is at least square-free. The modifications necessary to handle the general case are easy and left to the reader.
+
+\par\medskip\noindent\textbf{Algorithm 3.6.6} (Complex Roots). Given a squarefree polynomial P, this algorithm outputs its complex roots (in a random order). In quite rare cases the algorithm may fail. On the other hand it is absolutely necessary that the polynomial be squarefree (this can be achieved by replacing P by $P/(P, P')$).
+
+\par\noindent\textbf{1. [Initializations]} Set $Q \leftarrow P$, compute $P'$, set $Q' \leftarrow P'$, and set $n \leftarrow \deg(P)$. Finally, set $f \leftarrow 1$ if $P$ has real coefficients, otherwise set $f \leftarrow 0$.
+
+\par\noindent\textbf{2. [Initialize root finding]} Set $x \leftarrow 1.3 + 0.314159i$, $v \leftarrow Q(x)$ and $m \leftarrow |v|^2$.
+
+\par\noindent\textbf{3. [Initialize recursion]} Set $c \leftarrow 0$ and $dx \leftarrow v/Q'(x)$. If $|dx|$ is smaller than the desired absolute accuracy, go to step 5.
+
+4. [Try a $\lambda$ ] Set $y \leftarrow x - dx$, $v_1 \leftarrow Q(y)$ and $m_1 \leftarrow |v_1|^2$. If $m_1 < m$, set $x \leftarrow y$, $v \leftarrow v_1$, $m \leftarrow m_1$ and go to step 3. Otherwise, set $c \leftarrow c + 1$, $dx \leftarrow dx / 4$. If $c < 20$ go to step 4, otherwise output an error message saying that the algorithm has failed.
+
+% Source PDF p. 166
+
+\par\noindent\textbf{5. [Polish root]} Set $x \leftarrow x - P(x)/P'(x)$ twice.
+
+\par\noindent\textbf{6. [Divide]} If $f = 0$ or if $f = 1$ and the absolute value of the imaginary part of $x$ is less than the required accuracy, set it equal to 0, output $x$, set $Q(X) \leftarrow Q(X) / (X - x)$ and $n \leftarrow n - 1$. Otherwise, output $x$ and $\bar{x}$, set $Q(X) \leftarrow Q(X) / (X^2 - 2\operatorname{Re}(x)X + |x|^2)$ and $n \leftarrow n - 2$. Finally, if $n > 0$ then go to step 2, otherwise terminate the algorithm.
+\par
+

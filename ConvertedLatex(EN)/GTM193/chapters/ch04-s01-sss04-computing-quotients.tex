@@ -1,0 +1,38 @@
+\subsubsection*{4.1.3 Computing Quotients}
+
+Let
+\[
+\fitvolume{$\displaystyle \mathcal {A} \xrightarrow {\psi} \mathcal {B} \xrightarrow {\phi} \mathcal {C} \longrightarrow 1$}
+\]
+be an exact sequence of Abelian groups. In this section, we assume that A and B are known (in the sense of Definition 4.1.4) and that we want to compute C. We assume also that the maps $\psi$ and $\phi$ are effective. We do not necessarily assume that $\psi$ is injective. Let $(A, D_{A})$ (resp., $(B, D_{B})$ ) be a Smith normal form of A (resp., B) (it is only necessary for these to be generators and relations, but usually they will be in SNF).
+
+Since $\phi$ is surjective, it is clear that if we set $B' = \phi(B)$, $B'$ is a system of generators of C. We must find all the relations between them. Let V be such a relation, expressed as a column vector. Then
+\[
+\fitvolume{$\displaystyle B ^ {\prime} V = 1 _ {\mathcal {C}} \iff \phi (B V) = 1 _ {\mathcal {C}} \iff B V \in \operatorname{Im} (\psi) \iff B V = \psi (A) X$}
+\]
+for a certain integer vector $X$.
+
+Since the group B is known, we know how to compute algorithmically a matrix P such that $\psi(A) = BP$. Hence
+\[
+\fitvolume{$\displaystyle \begin{array}{r l} B ^ {\prime} V = 1 _ {\mathcal {C}} \iff B V = B P X & \iff B (V - P X) = 1 _ {\mathcal {B}} \\ \iff V - P X \in \mathrm{Im} (D _ {B}) \iff V \in \mathrm{Im} (P | D _ {B}). \end{array}$}
+\]
+It follows that $(\phi(B), (P|D_{B}))$ is a system of generators and relations for C, and we finish using Algorithm 4.1.3. Formally, this gives the following.
+
+% Source PDF p. 184
+
+\noindent\textbf{Algorithm 4.1.7} (Quotient of Groups). Given two groups $\mathcal{A} = (A, D_A)$ and $\mathcal{B} = (B, D_B)$ in SNF and an exact sequence $\mathcal{A} \xrightarrow{\psi} \mathcal{B} \xrightarrow{\phi} \mathcal{C} \longrightarrow 1$, this algorithm computes the SNF of the group $\mathcal{C}$.
+
+1. [Compute P] Using the discrete logarithm algorithm in B, compute a matrix P such that $\psi(A) = BP$.
+
+2. [Compute SNF] Apply Algorithm 4.1.3 to $(\phi(B), (P|D_{B}))$, output the SNF $(C, D_{C})$ of the result and the auxiliary matrix $U_{a}$, and terminate the algorithm.
+
+To obtain a corresponding discrete logarithm algorithm, we proceed as follows. Let $\gamma \in C$. Since $\phi$ is surjective and is effective, we can find $\beta \in B$ such that $\gamma = \phi(\beta)$. Since we know how to compute discrete logarithms in B, we can find X such that $\beta = BX$. Hence
+\[
+\fitvolume{$\displaystyle \gamma = \phi (B X) = \phi (B) X = C U _ {a} X,$}
+\]
+where $U_{a}$ is the auxiliary matrix output by Algorithm 4.1.3. It follows that the discrete logarithm of $\gamma$ on the generators C is given by the vector $U_{a}X$.
+
+Remark. If the group A is given as a subgroup of B by a left HNF divisor H of $D_{B}$, and the map $\psi$ is the natural injection, the algorithm simplifies considerably since the HNF of $(P|D_{B})$ is equal to H, since P = H is a left divisor of $D_{B}$. Thus we simply apply Algorithm 4.1.3 to the system of generators and relations $(\phi(B), H)$.
+\par
+% Source PDF p. 184
+

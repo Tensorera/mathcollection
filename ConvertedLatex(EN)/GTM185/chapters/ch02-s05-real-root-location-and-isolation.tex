@@ -1,0 +1,156 @@
+\section*{§5 Real Root Location and Isolation}\addcontentsline{toc}{section}{§5 Real Root Location and Isolation}
+% Source PDF p. 80
+
+The eigenvalue techniques for solving equations from §4 are only a first way that we can use the results of §2 for finding roots of systems of polynomial equations. In this section we will discuss a second application that is more sophisticated. We follow a recent paper of Pedersen, Roy, and Szpirglas [PRS] and consider the problem of determining the real roots of a system of polynomial equations with coefficients in a field $k \subset R$ (usually $k = Q$ or a finite extension field of Q). The underlying principle here is that for many purposes, explicitly determined, bounded regions $R \subset R^{n}$, each guaranteed to contain exactly one solution of the system can be just as useful as a collection of numerical approximations. Note also that if we wanted numerical approximations, once we had such an R, the job of finding that one root would generally be much simpler than a search for all of the roots! (Think of the choice of the initial approximation for an iterative method such as Newton-Raphson.) For one-variable equations, this is also the key idea of the interval arithmetic approach to computation with real algebraic numbers (see [Mis]). We note that there are also other methods known for locating and isolating the real roots of a polynomial system (see §8.8 of [BW] for a different type of algorithm).
+
+To define our regions R in $R^{n}$, we will use polynomial functions in the following way. Let $h \in k[x_{1}, \ldots, x_{n}]$ be a nonzero polynomial. The real points where h takes the value 0 form the variety $\mathbf{V}(h) \cap \mathbb{R}^{n}$. We will denote this by $\mathbf{V}_{\mathbb{R}}(h)$ in the discussion that follows. In typical cases, $\mathbf{V}_{\mathbb{R}}(h)$ will be a hypersurface—an $(n - 1)$-dimensional variety in $R^{n}$. The complement of $\mathbf{V}_{\mathbb{R}}(h)$ in $R^{n}$ is the union of connected open subsets on which h takes either all positive values or all negative values. We obtain in this way a decomposition of $R^{n}$ as a disjoint union
+
+\[
+\mathbb {R} ^ {n} = H ^ {+} \cup H ^ {-} \cup \mathbf {V} _ {\mathbb {R}} (h),\tag{5.1}
+\]
+
+where $H^{+} = \{a \in \mathbb{R}^{n} : h(a) > 0\}$, and similarly for $H^{-}$. Here are some concrete examples.
+\par
+% Source PDF p. 81
+
+\begin{exercise}
+\textbf{Exercise 1.}
+
+a. Let $h = (x^{2} + y^{2} - 1)(x^{2} + y^{2} - 2)$ in R[x, y]. Identify the regions $H^{+}$ and $H^{-}$ for this polynomial. How many connected components does each of them have?
+
+b. In this part of the exercise, we will see how regions like rectangular “boxes” in $R^{n}$ may be obtained by intersecting several regions $H^{+}$ or $H^{-}$. For instance, consider the box
+
+\[
+R = \{(x, y) \in \mathbb {R} ^ {2}: a <   x <   b, c <   y <   d \}.
+\]
+
+If $h_1(x, y) = (x - a)(x - b)$ and $h_2(x, y) = (y - c)(y - d)$, show that
+
+\[
+R = H _ {1} ^ {-} \cap H _ {2} ^ {-} = \{(x, y) \in \mathbb {R} ^ {2}: h _ {i} (x, y) <   0, i = 1, 2 \}.
+\]
+
+What do $H_{1}^{+}$, $H_{2}^{+}$ and $H_{1}^{+} \cap H_{2}^{+}$ look like in this example?
+
+\end{exercise}
+Given a region R like the box from part b of the above exercise, and a system of equations, we can ask whether there are roots of the system in R. The results of [PRS] give a way to answer questions like this, using an extension of the results of §2 and §4. Let I be a zero-dimensional ideal and let B be the monomial basis of $A = k[x_{1}, \ldots, x_{n}]/I$ for any monomial order. Recall that the trace of a square matrix is just the sum of its diagonal entries. This gives a mapping Tr from $d \times d$ matrices to k. Using the trace, we define a symmetric bilinear form S by the rule:
+
+\[
+S (f, g) = \mathrm{Tr} (m _ {f} \cdot m _ {g}) = \mathrm{Tr} (m _ {f g})
+\]
+
+(the last equality follows from part b of Proposition (4.2)).
+\par
+% Source PDF p. 81
+
+\begin{exercise}
+\textbf{Exercise 2.}
+
+a. Prove that $S$ defined as above is a symmetric bilinear form on $A$, as claimed. That is, show that $S$ is symmetric, meaning $S(f,g) = S(g,f)$ for all $f,g \in A$, and linear in the first variable, meaning
+
+\[
+S (c f _ {1} + f _ {2}, g) = c S (f _ {1}, g) + S (f _ {2}, g)
+\]
+
+for all $f_{1}, f_{2}, g \in A$ and all $c \in k$. It follows that S is linear in the second variable as well.
+
+b. Given a symmetric bilinear form $S$ on a vector space $V$ with basis $\{v_1, \ldots, v_d\}$, the matrix of $S$ is the $d \times d$ matrix $M = (S(v_i, v_j))$. Show that the matrix of $S$ with respect to the monomial basis $B = \{x^{\alpha(i)}\}$ for $A$ is given by:
+
+\[
+M = \big (\mathrm{Tr} \big (m _ {x ^ {\alpha (i)} x ^ {\alpha (j)}} \big) \big) = \big (\mathrm{Tr} \big (m _ {x ^ {\alpha (i)} + \alpha (j)} \big) \big).
+\]
+
+\end{exercise}
+Similarly, given the polynomial $h \in k[x_1, \ldots, x_n]$ used in the decomposition (5.1), we can construct a bilinear form
+
+\[
+S _ {h} (f, g) = \mathrm{Tr} (m _ {h f} \cdot m _ {g}) = \mathrm{Tr} (m _ {h f g}).
+\]
+
+Let $M_{h}$ be the matrix of $S_{h}$ with respect to B.
+\par
+% Source PDF p. 82
+
+\begin{exercise}
+\textbf{Exercise 3.} Show that $S_h$ is also a symmetric bilinear form on $A$. What is the $i, j$ entry of $M_h$?
+
+\end{exercise}
+Since we assume $k \subset R$, the matrices M and $M_{h}$ are symmetric matrices with real entries. It follows from the real spectral theorem (or principal axis theorem) of linear algebra that all of the eigenvalues of M and $M_{h}$ will be real. For our purposes the exact values of these eigenvalues are much less important than their signs.
+
+Under a change of basis defined by an invertible matrix Q, the matrix M of a symmetric bilinear form S is taken to $Q^{t}MQ$. There are two fundamental invariants of S under such changes of basis—the signature $\sigma(S)$, which equals the difference between the number of positive eigenvalues and the number of negative eigenvalues of M, and the rank $\rho(S)$, which equals the rank of the matrix M. (See, for instance, Chapter 6 of [Her] for more information on the signature and rank of bilinear forms.)
+
+We are now ready to state the main result of this section.
+
+\textbf{(5.2) Theorem.} Let I be a zero-dimensional ideal generated by polynomials in $k[x_{1},\ldots,x_{n}]$ ($k \subset R$), so that $\mathbf{V}(I) \subset \mathbb{C}^{n}$ is finite. Then, for $h \in k[x_{1},\ldots,x_{n}]$, the signature and rank of the bilinear form $S_{h}$ satisfy:
+
+\[
+\begin{array}{l} \sigma (S _ {h}) = \# \{a \in \mathbf {V} (I) \cap \mathbb {R} ^ {n}: h (a) > 0 \} - \# \{a \in \mathbf {V} (I) \cap \mathbb {R} ^ {n}: h (a) <   0 \} \\ \rho (S _ {h}) = \# \{a \in \mathbf {V} (I): h (a) \neq 0 \}. \end{array}
+\]
+
+\textbf{PROOF.} This result is essentially a direct consequence of the reasoning leading up to Theorem (4.5) of this chapter. However, to give a full proof it is necessary to take into account the multiplicities of the points in $\mathbf{V}(I)$ as defined in Chapter 4. Hence we will only sketch the proof in the special case when I is radical. By Theorem (2.10), this means that $\mathbf{V}(I)=\{p_{1},\ldots,p_{m}\}$, where m is the dimension of the algebra A. Given the basis $B=\{[x^{\alpha(i)}]\}$ of A, Proposition (4.7) implies that $(p_{j}^{\alpha(i)})$ is an invertible matrix.
+
+By Theorem (4.5), for any $f$, we know that the set of eigenvalues of $m_f$ coincides with the set of values of the $f$ at the points in $\mathbf{V}(I)$. The key new fact we will need is that using the structure of the algebra $A$, for each point $p$ in $\mathbf{V}(I)$ it is possible to define a positive integer $m(p)$ (the multiplicity) so that $\sum_{p} m(p) = d = \dim(A)$, and so that $(t - f(p))^{m(p)}$ is a factor of the characteristic polynomial of $m_f$. (See §2 of Chapter 4 for the details.)
+
+By definition, the i, j entry of the matrix $M_{h}$ is equal to
+
+\[
+\mathrm{Tr} \big (m _ {h \cdot x ^ {\alpha (i)} \cdot x ^ {\alpha (j)}} \big).
+\]
+
+The trace of the multiplication operator equals the sum of its eigenvalues. By the previous paragraph, the sum of these eigenvalues is
+
+\[
+\sum_ {p \in \mathbf {V} (I)} m (p) h (p) p ^ {\alpha (i)} p ^ {\alpha (j)},\tag{5.3}
+\]
+
+% Source PDF p. 83
+
+where $p^{\alpha(i)}$ denotes the value of the monomial $x^{\alpha(i)}$ at the point p. List the points in $\mathbf{V}(I)$ as $p_{1},\ldots,p_{d}$, where each point p in $\mathbf{V}(I)$ is repeated $m(p)$ times consecutively. Let U be the $d\times d$ matrix whose jth column consists of the values $p_{j}^{\alpha(i)}$ for $i=1,\ldots,d$. From (5.3), we obtain a matrix factorization $M_{h}=UDU^{t}$, where D is the diagonal matrix with entries $h(p_{1}),\ldots,h(p_{d})$. The equation for the rank follows since U is invertible. Both U and D may have nonreal entries. However, the equation for the signature follows from this factorization as well, using the facts that $M_{h}$ has real entries and that the nonreal points in $\mathbf{V}(I)$ occur in complex conjugate pairs. We refer the reader to Theorem 2.1 of [PRS] for the details. \ensuremath{\square}
+
+The theorem may be used to determine how the real points in $\mathbf{V}(I)$ are distributed among the sets $H^{+}, H^{-}$ and $\mathbf{V}_{\mathbb{R}}(h)$ determined by h in (5.1). Theorem (5.2) implies that we can count the number of real points of $\mathbf{V}(I)$ in $H^{+}$ and in $H^{-}$ as follows. The signature of $S_{h}$ gives the difference between the number of solutions in $H^{+}$ and the number in $H^{-}$. By the same reasoning, computing the signature of $S_{h^{2}}$ we get the number of solutions in $H^{+} \cup H^{-}$, since $h^{2} > 0$ at every point of $H^{+} \cup H^{-}$. From this we can recover $\#V(I) \cap H^{+}$ and $\#V(I) \cap H^{-}$ by simple arithmetic. Finally, we need to find $\#V(I) \cap V_{\mathbb{R}}(h)$, which is done in the following exercise.
+\par
+% Source PDF p. 83
+
+\begin{exercise}
+\textbf{Exercise 4.} Using the form $S_{1}$ in addition to $S_{h}$ and $S_{h^{2}}$, show that the three signatures $\sigma(S), \sigma(S_{h}), \sigma(S_{h^{2}})$ give all the information needed to determine $\#V(I) \cap H^{+}, \#V(I) \cap H^{-}$ and $\#V(I) \cap V_{\mathbb{R}}(h)$.
+
+\end{exercise}
+From the discussion above, it might appear that we need to compute the eigenvalues of the forms $S_{h}$ to count the numbers of solutions of the equations in $H^{+}$ and $H^{-}$, but the situation is actually much better than that. Namely, the entire calculation can be done symbolically, so no recourse to numerical methods is needed. The reason is the following consequence of the classical Descartes Rule of Signs.
+
+\textbf{(5.4) Proposition.} Let $M_h$ be the matrix of $S_h$, and let
+
+\[
+p _ {h} (t) = \det (M _ {h} - t I)
+\]
+
+be its characteristic polynomial. Then the number of positive eigenvalues of $S_{h}$ is equal to the number of sign changes in the sequence of coefficients of $p_{h}(t)$. (In counting sign changes, any zero coefficients are ignored.)
+
+\textbf{PROOF.} See Proposition 2.8 of [PRS], or Exercise 5 below for a proof. $\square$
+
+% Source PDF p. 84
+
+For instance, consider the real symmetric matrix
+
+\[
+M = \left( \begin{array}{c c c c} 3 & 1 & 5 & 4 \\ 1 & 2 & 6 & 9 \\ 5 & 6 & 7 & - 1 \\ 4 & 9 & - 1 & 0 \end{array} \right).
+\]
+
+The characteristic polynomial of M is $t^{4} - 12t^{3} - 119t^{2} + 1098t - 1251$, giving three sign changes in the sequence of coefficients. Thus M has three positive eigenvalues, as one can check.
+\par
+% Source PDF p. 84
+
+\begin{exercise}
+\textbf{Exercise 5.} The usual version of Descartes' Rule of Signs asserts that the number of positive roots of a polynomial $p(t)$ in $\mathbb{R}[t]$ equals the number of sign changes in its coefficient sequence minus a non-negative even integer.
+
+a. Using this, show that the number of negative roots equals the number of sign changes in the coefficient sequence of $p(-t)$ minus another non-negative even integer.
+
+b. Deduce (5.4) from Descartes' Rule of Signs, part a, and the fact that all eigenvalues of $M_h$ are real.
+
+\end{exercise}
+Using these ideas to find and isolate roots requires a good searching strategy. We will not consider such questions here. For an example showing how to certify the presence of exactly one root of a system in a given region, see Exercise 6 below.
+
+The problem of counting real solutions of polynomial systems in regions $R \subset R^{n}$ defined by several polynomial inequalities and/or equalities has been considered in general by Ben-Or, Kozen, and Reif (see, for instance, [BKR]). Using the signature calculations as above gives an approach which is very well suited to parallel computation, and whose complexity is relatively manageable. We refer the interested reader to [PRS] once again for a discussion of these issues.
+
+For a recent exposition of the material in this section, we refer the reader to Chapter 6 of [GRRT]. One topic not mentioned in our treatment is semidefinite programming. As explained in Chapter 7 of [Stu5], this has interesting relations to real solutions and sums of squares.
+\par
+

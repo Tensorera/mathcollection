@@ -1,0 +1,142 @@
+\section*{10.1 Sufficient conditions}\addcontentsline{toc}{section}{10.1 Sufficient conditions}
+% Source PDF p. 326
+
+What kind of condition might be sufficient for the existence of a Hamilton cycle in a graph G? Purely global assumptions, like high edge density, will not be enough: we cannot do without the local property that every vertex has at least two neighbours. But neither is any large (but constant) minimum degree sufficient: it is easy to find graphs without a Hamilton cycle whose minimum degree exceeds any given constant bound.
+
+The following classic result derives its significance from this background:
+
+Hamilton cycle
+Hamilton path
+
+% Page note
+\footnotetext[1]{…or indeed expected to exist; see the notes for details.}
+\par
+% Source PDF p. 327
+
+\par\medskip\noindent\textbf{Theorem 10.1.1. (Dirac 1952)}
+
+Every graph with $n \geqslant 3$ vertices and minimum degree at least $n/2$ has a Hamilton cycle.
+
+\noindent\textit{Proof.} Let $G = (V, E)$ be a graph with $|G| = n \geqslant 3$ and $\delta(G) \geqslant n/2$. Then G is connected: otherwise, the degree of any vertex in the smallest component C of G would be less than $|C| \leqslant n/2$.
+
+Let $P = v_{0} \ldots v_{k}$ be a longest path in G. Let us call $v_{i}$ the left end of the edge $v_{i}v_{i+1}$, and $v_{i+1}$ its right end. By the maximality of P, each of the $d(v_{0}) \geqslant n/2$ neighbours of $v_{0}$ is the right end of an edge of P, and these $d(v_{0})$ edges are distinct. Similarly, at least n/2 edges of P are such that their left end is adjacent to $v_{k}$. Since P has fewer than n edges, it has an edge $v_{i}v_{i+1}$ with both properties (Fig. 10.1.1).
+
+\begin{center}\includegraphics[width=.68\linewidth,height=.32\textheight,keepaspectratio]{images/a8e50662b515f821490b0d80e8d904d4aabee7bf1277ec3c999426775ccbf5c1.jpg}\end{center}
+
+{\small\noindent Fig. 10.1.1. Finding a Hamilton cycle in the proof Theorem 10.1.1\par}
+
+We claim that the cycle $C := v_{0}v_{i+1}Pv_{k}v_{i}Pv_{0}$ is a Hamilton cycle of G. Indeed, since G is connected, C would otherwise have a neighbour in G - C, which could be combined with a spanning path of C into a path longer than P. \ensuremath{\square}
+\par
+% Source PDF p. 327
+
+Theorem 10.1.1 is best possible in that we cannot replace the bound of $n / 2$ with $\lfloor n / 2 \rfloor$: if $n$ is odd and $G$ is the union of two copies of $K^{\lceil n / 2 \rceil}$ meeting in one vertex, then $\delta(G) = \lfloor n / 2 \rfloor$ but $\kappa(G) = 1$, so $G$ cannot have a Hamilton cycle. In other words, the high level of the bound of $\delta \geqslant n / 2$ is needed to ensure, if nothing else, that $G$ is 2-connected: a condition just as trivially necessary for hamiltonicity as a minimum degree of at least 2. It would seem, therefore, that prescribing some high (constant) value for $\kappa$ rather than for $\delta$ stands a better chance of implying hamiltonicity. However, this is not so: although every large enough $k$-connected graph contains a cycle of length at least $2k$ (Ex. 21, Ch. 3), the graphs $K_{k,n}$ show that this is already best possible.
+
+Slightly more generally, a graph G with a separating set S of k vertices such that G - S has more than k components is clearly not hamiltonian. Could it be true that all non-hamiltonian graphs have such a separating set, one that leaves many components compared with its size? We shall return to this question at the end of this section.
+
+For now, just note that such graphs as above also have relatively large independent sets: pick one vertex from each component of G - S to obtain one of order at least $k + 1$. Might we be able to force a Hamilton cycle by forbidding large independent sets?
+
+% Source PDF p. 328
+
+By itself, the assumption of $\alpha(G) \leqslant k$ already guarantees a cycle of length at least $|G|/k$ (Ex. 13, Ch. 5). And combined with the assumption of k-connectedness, it does indeed imply hamiltonicity:
+\par
+% Source PDF p. 328
+
+\par\medskip\noindent\textbf{Proposition 10.1.2.} Every graph G with $|G| \geqslant 3$ and $\alpha(G) \leqslant \kappa(G)$ has a Hamilton cycle.
+
+(3.3.4)
+
+\noindent\textit{Proof.} Put $\kappa(G) =: k$, and let $C$ be a longest cycle in $G$. Enumerate the vertices of $C$ cyclically, say as $V(C) = \{v_i \mid i \in \mathbb{Z}_n\}$ with $v_i v_{i+1} \in E(C)$ for all $i \in \mathbb{Z}_n$. If $C$ is not a Hamilton cycle, pick a vertex $u \in G - C$ and a $u - C$ fan $\mathcal{F} = \{P_i \mid i \in I\}$ in $G$, where $I \subseteq \mathbb{Z}_n$ and each $P_i$ ends in $v_i$. Let $\mathcal{F}$ be chosen with maximum cardinality; then $uv_j \notin E(G)$ for any $j \notin I$, and
+
+\[
+| \mathcal {F} | \geqslant \min \{k, | C | \}\tag{1}
+\]
+
+by Menger's theorem (3.3.4).
+
+\begin{center}\includegraphics[width=.68\linewidth,height=.32\textheight,keepaspectratio]{images/dbd0e95066634f577d1ba31fff690e2fe6c624cb80e54260accc1d2afb98a387.jpg}\end{center}
+
+{\small\noindent Fig. 10.1.2. Two cycles longer than $C$\par}
+
+For every $i \in I$, we have $i + 1 \notin I$: otherwise, $(C \cup P_i u P_{i+1}) - v_i v_{i+1}$ would be a cycle longer than C (Fig. 10.1.2, left). Thus $|F| < |C|$, and hence $|I| = |F| \geqslant k$ by (1). Furthermore, $v_{i+1} v_{j+1} \notin E(G)$ for all $i, j \in I$, as otherwise $(C \cup P_i u P_j) + v_{i+1} v_{j+1} - v_i v_{i+1} - v_j v_{j+1}$ would be a cycle longer than C (Fig. 10.1.2, right). Hence $\{v_{i+1} \mid i \in I\} \cup \{u\}$ is a set of $k + 1$ or more independent vertices in G, contradicting $\alpha(G) \leqslant k$. \ensuremath{\square}
+
+Our next result uses the ideas from the proof of Proposition 10.1.2 to establish a local degree condition for hamiltonicity, considerably strengthening Dirac's theorem and several similar results proved later in its wake:
+\par
+% Source PDF p. 328
+
+\par\medskip\noindent\textbf{Theorem 10.1.3. (Asratian \& Khachatrian 1990)}
+
+A connected graph G of order at least 3 is hamiltonian if
+
+\[
+d (u) + d (w) \geqslant | N (u) \cup N (v) \cup N (w) |
+\]
+
+for every induced path uvw.
+
+% Source PDF p. 329
+
+\noindent\textit{Proof.} Consider any induced path uvw in G. Since $d(u) + d(w) = |N(u) \cup N(w)| + |N(u) \cap N(w)|$, our degree assumption implies that
+
+\[
+\begin{array}{c} | N (u) \cap N (w) | \geqslant | N (u) \cup N (v) \cup N (w) | - | N (u) \cup N (w) | \\ = | N (v) \smallsetminus N (\{u, w \}) | \geqslant | \{u, w \} | \geqslant 2. \end{array}\tag{1}
+\]
+
+In particular, $G$ contains a cycle.
+
+Let C be a longest cycle in G. Assuming that G is not hamiltonian, pick a vertex $u \notin C$ that has a neighbour on C and put $V := N(u) \cap V(C)$. For vertices $v \in V$ let $v^{+}$ denote the successor of v on C along some fixed orientation of C, and put $V^{+} := \{v^{+} \mid v \in V\}$.
+
+Since C is a longest cycle, we have $V \cap V^{+} = \emptyset$, and
+
+no two vertices of $V^{+} \cup \{u\}$ are adjacent or have a common neighbour outside C
+
+(2)
+
+(compare Fig. 10.1.2). In particular, the paths $uvv^{+}$ are induced. Hence every $v \in V$ satisfies
+
+\[
+| N (u) \cap N (v ^ {+}) | \underset {(1)} {\geqslant} | N (v) \smallsetminus N (\{u, v ^ {+} \}) | \geqslant | N (v) \cap V ^ {+} | + 1;
+\]
+
+the last inequality comes from the fact that, by (2), both u and the vertices of $V^{+}$ lie outside $N(\{u,v^{+}\})$. The number $\|V,V^{+}\|$ of $V-V^{+}$ edges of G therefore satisfies
+
+\[
+\| V, V ^ {+} \| = \sum_ {v \in V} | N (v) \cap V ^ {+} | \leqslant \sum_ {v \in V} \left(| N (u) \cap N (v ^ {+}) | - 1\right) \underset {(2)} {=} \| V, V ^ {+} \| - | V |
+\]
+
+(a contradiction); for the last equality note that, by (2), $v^{+}$ has all its common neighbours with u in V. \ensuremath{\square}
+
+Let us return to the question of whether an assumption that no small separator leaves many components can guarantee a Hamilton cycle. A graph G is called t-tough, where t > 0 is any real number, if for every separator S the graph G - S has at most $|S|/t$ components. Clearly, hamiltonian graphs must be 1-tough—so what about the converse?
+
+Unfortunately, it is not difficult to find even small graphs that are 1-tough but have no Hamilton cycle (Exercise 6), so toughness does not provide a characterization of hamiltonian graphs in the spirit of Menger's theorem or Tutte's 1-factor theorem. However, a famous conjecture asserts that t-toughness for some t will force hamiltonicity:
+
+Toughness Conjecture. (Chvátal 1973)
+
+There exists an integer t such that every t-tough graph has a Hamilton cycle.
+
+C
+u
+V $V^{+}$
+
+t-tough
+
+% Source PDF p. 330
+
+The toughness conjecture was long expected to hold even with t = 2. This was disproved after many years, but the general conjecture remains open. See the exercises for how the conjecture ties in with the results given in the remainder of this chapter.
+
+It may come as a surprise to learn that hamiltonicity is also related to the four colour problem. As we noted in Chapter 6.6, the four colour theorem is equivalent to the non-existence of a planar snark, i.e. to the assertion that every bridgeless planar cubic graph has a 4-flow. It is easily checked that ‘bridgeless’ can be replaced with ‘3-connected’ in this assertion, and that every hamiltonian graph has a 4-flow (Ex. 16, Ch. 6). For a proof of the four colour theorem, therefore, it would suffice to show that every 3-connected planar cubic graph has a Hamilton cycle!
+
+Unfortunately, this is not the case: the first counterexample was found by Tutte in 1946. Ten years later, Tutte proved the following deep theorem as a best possible weakening:
+\par
+% Source PDF p. 330
+
+\par\medskip\noindent\textbf{Theorem 10.1.4.} (Tutte 1956)
+
+Every 4-connected planar graph has a Hamilton cycle.
+
+Although, at first glance, it appears that the study of Hamilton cycles is a part of graph theory that cannot possibly extend to infinite graphs, there is a fascinating conjecture that does just that. Recall that a circle in an infinite graph G is a homeomorphic copy of the unit circle $S^{1}$ in the topological space $|G|$ formed by G and its ends (see Chapter 8.6). A Hamilton circle of G is a circle that contains every vertex of G.
+
+Conjecture. (Bruhn 2003)
+
+Every locally finite 4-connected planar graph has a Hamilton circle.
+\par
+

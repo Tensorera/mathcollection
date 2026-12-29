@@ -1,0 +1,70 @@
+\subsection*{8.5.2 Methods for Detecting Periodicity}
+
+From now on, we consider a sequence $y_{k+1} = f(y_k)$ from a finite set E into itself. Such a sequence will be ultimately periodic, i.e. there exists M and T > 0 such that for $k \geq M$, $y_{k+T} = y_k$ but $y_{M-1+T} \neq y_{M-1}$. The number M will be called the preperiod, and T (chosen as small as possible) will be the period. If the iterates are drawn on a piece of paper starting at the bottom and ending in a circle the figure that one obtains has the shape of the Greek letter $\rho$, whence the name of the method.
+
+We would like to find a reasonably efficient method for finding k and t > 0 such that $y_{k+t} = y_k$ (we do not need to compute M and T). The initial method suggested by Pollard and Floyd is to compute simultaneously with the sequence $y_k$ the sequence $z_k$ defined by $z_0 = y_0$, $z_{k+1} = f(f(z_k))$. Clearly $z_k = y_{2k}$, and if k is any multiple of T which is larger than M, we must have $z_k = y_{2k} = y_k$, hence our problem is solved. This leads to a simple-minded but nonetheless efficient version of Pollard's $\rho$ method. Unfortunately we need three function evaluations per step, and this may seem too many.
+
+An improvement due to Brent is the following. Let $l(m)$ be the largest power of 2 less than or equal to $m$, i.e.
+
+\[
+\fitformula{l (m) = 2 ^ {\lfloor \lg m \rfloor} ,}
+\]
+
+so that in particular $l(m) \leq m < 2l(m)$. Then I claim that there exists an $m$ such that $y_{m} = y_{l(m)-1}$. Indeed, if one chooses
+
+\[
+\fitformula{m = 2 ^ {\lceil \lg \max (M + 1, T) \rceil} + T - 1,}
+\]
+
+we clearly have $l(m) = 2^{\lceil \lg \max (M + 1,T)\rceil}$ hence $l(m) - 1 \geq M$ and $m - (l(m) - 1) = T$, thus proving our claim.
+
+If instead of computing an extra sequence $z_{k}$ we compute only the sequence $y_{k}$ and keep $y_{2^{e}-1}$ each time we hit a power of two minus one, for every m such that $2^{e} \leq m < 2^{e+1}$ it will be enough to compare $y_{m}$ with $y_{2^{e}-1}$ (note that at any time there is only one value of y to be kept).
+
+Hence Brent's method at first seems definitely superior. It can however be shown that the number of comparisons needed before finding an equality $y_{m} = y_{l(m) - 1}$ will be on average almost double that of the initial Pollard-Floyd method. In practice this means that the methods are comparable, the lower number of function evaluations being compensated by the increased number of comparisons which are needed.
+
+However a modification of Brent's method gives results which are generally better than the above two methods. It is based on the following proposition.
+\par
+% Source PDF p. 441
+
+\par\medskip\noindent\textbf{Proposition 8.5.1.}
+
+(1) There exists an $m$ such that
+
+\[
+\fitformula{y _ {m} = y _ {l (m) - 1} \quad a n d \quad \frac {3}{2} l (m) \leq m <   2 l (m).}
+\]
+
+(2) the least such $m$ is $m_0 = 3$ if $M = 0$ and $T = 1$ (i.e. if $y_1 = y_0$), and otherwise is given by
+
+\[
+\fitformula{m _ {0} = 2 ^ {\lceil \lg \max (M + 1, T) \rceil} + T \left\lceil \frac {l (M) + 1}{T} \right\rceil - 1,}
+\]
+
+where we set $l(0) = 0$.
+
+\par\medskip\noindent\textbf{Proof.} Set $e = \lceil \lg \max(M + 1, T) \rceil$. We claim that, as in Brent's original method, we still have $l(m_0) = 2^e$. Clearly, $2^e \leq m_0$, so we must prove that $m_0 < 2^{e+1}$ or equivalently that
+
+\[
+\fitformula{T \left\lceil \frac {l (M) + 1}{T} \right\rceil \leq 2 ^ {e}.}
+\]
+
+We consider two cases. First, if $T \leq l(M)$, then
+
+\[
+\fitformula{T \left\lceil \frac {l (M) + 1}{T} \right\rceil \leq l (M) + T \leq 2 l (M) = 2 ^ {\lceil \lg (M + 1) \rceil} \leq 2 ^ {e},}
+\]
+
+since $\lfloor \lg M \rfloor + 1 = \lceil \lg(M + 1) \rceil$. On the other hand, if $T \geq l(M) + 1$, then $\left\lceil \frac{l(M) + 1}{T} \right\rceil = 1$, and we clearly have $T \leq 2^e$.
+
+Now that our claim is proved, since $m_{0} \geq M$ and $m_{0} - (l(m_{0}) - 1)$ is a multiple of T we indeed have $y_{m} = y_{l(m)-1}$ for $m = m_{0}$. To finish proving the first part of the proposition, we must show that $\frac{3}{2}l(m_{0}) \leq m_{0}$ (the other inequality being trivial), or equivalently, keeping our notations above, that
+
+\[
+\fitformula{T \left[ \frac {l (M) + 1}{T} \right] - 1 \geq 2 ^ {e - 1}.}
+\]
+
+Now clearly the left hand side is greater than or equal to T-1, and on the other hand $2^{\lceil\lg T\rceil-1} \leq 2^{lgT} - 1 = T - 1$. Furthermore, the left hand side is also greater than or equal to $l(M) = 2^{\lfloor\lg M\rfloor}$, but one sees easily that $2^{\lceil\lg(M+1)\rceil-1} = 2^{\lfloor\lg M\rfloor}$, thus showing the first part of the proposition. The proof of the second part (that is, the claim that $m_{0}$ is indeed the smallest) is similar (i.e. not illuminating) and is left to the reader. $\square$
+
+Using this proposition, we can decrease the number of comparisons in Brent's method since it will not be necessary to do anything (apart from a function evaluation) while $m$ is between $2^e$ and $\frac{3}{2} 2^e$.
+\par
+% Source PDF p. 442
+

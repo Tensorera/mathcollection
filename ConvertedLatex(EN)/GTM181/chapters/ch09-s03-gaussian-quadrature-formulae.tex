@@ -1,0 +1,300 @@
+\section*{9.3 Gaussian Quadrature Formulae}\addcontentsline{toc}{section}{9.3 Gaussian Quadrature Formulae}
+% Source PDF p. 212
+
+Given the arbitrary quadrature points $x_{0},\ldots,x_{n}$ in $[a,b]$, the quadrature weights $a_{0},\ldots,a_{n}$ of a polynomial interpolatory quadrature are determined such that all polynomials of degree less than or equal to n are integrated exactly. In this section we will examine the problem of whether the quadrature points can be chosen in such a way that polynomials of degree less than or equal to $2n+1$ are also integrated exactly. Obviously, to achieve this degree of exactness the quadrature points and the quadrature weights have to satisfy the conditions
+\[
+\sum_{k = 0}^{n} a_{k} x_{k}^{i} = \int_{a}^{b} x^{i} d x, \quad i = 0, \dots , 2 n + 1.
+\]
+We shall see that this system of $2n + 2$ nonlinear equations for the $2n + 2$ unknowns $x_0, \ldots, x_n \in [a, b]$ and $a_0, \ldots, a_n \in \mathbb{R}$ has a unique solution and that for this solution the points $x_0, \ldots, x_n$ are distinct.
+
+We shall proceed slightly more generally by considering quadrature formulae for the integral
+\[
+Q (f) := \int_{a}^{b} w (x) f (x) d x,\tag{9.14}
+\]
+where w denotes some weight function. We assume that $w : (a, b) \to \mathbb{R}$ is continuous and positive and that the integral $\int_{a}^{b} w(x) \, dx$ exists. Typical examples are given by
+\[
+w (x) = 1, \quad w (x) = \sqrt{1 - x^{2}}, \quad w (x) = \frac{1}{\sqrt{1 - x^{2}}},
+\]
+where for the two latter cases the interval is assumed to be $[a,b]=[-1,1]$. Analogously to the case $w(x)=1$, interpolatory quadrature rules for (9.14) are obtained by replacing f through its interpolation polynomial $L_{n}f$ and then integrating exactly, i.e., by approximating Qf through
+\[
+Q_{n} (f) := \int_{a}^{b} w (x) \left(L_{n} f\right) (x) d x.
+\]
+Note that the separation of a weight function w for interpolatory quadrature formulae has the advantage that in general, $wL_{n}f$ is a better approximation to wf than $L_{n}(wf)$ due to possible singularities of w and its derivatives at the endpoints of the interval.
+\par
+% Source PDF p. 213
+
+\noindent\textbf{Definition 9.12} A quadrature formula
+\[
+\int_{a}^{b} w (x) f (x) d x \approx \sum_{k = 0}^{n} a_{k} f (x_{k})
+\]
+with $n + 1$ distinct quadrature points is called a Gaussian quadrature formula if it integrates all polynomials $p \in P_{2n + 1}$ exactly, i.e., if
+\[
+\sum_{k = 0}^{n} a_{k} p (x_{k}) = \int_{a}^{b} w (x) p (x) d x\tag{9.15}
+\]
+for all $p \in P_{2n+1}$.
+\par
+% Source PDF p. 213
+
+\noindent\textbf{Lemma 9.13} Let $x_0, \ldots, x_n$ be the $n + 1$ distinct quadrature points of a Gaussian quadrature formula. Then
+\[
+\int_{a}^{b} w (x) q_{n + 1} (x) q (x) d x = 0\tag{9.16}
+\]
+for $q_{n+1}(x):=(x-x_{0})\cdots(x-x_{n})$ and all $q\in P_{n}$.
+
+\noindent\emph{Proof.} Since $q_{n+1}q \in P_{2n+1}$ and $q_{n+1}(x_k) = 0$, we have that
+\[
+\int_{a}^{b} w (x) q_{n + 1} (x) q (x) d x = \sum_{k = 0}^{n} a_{k} q_{n + 1} \left(x_{k}\right) q \left(x_{k}\right) = 0
+\]
+for all $q \in P_n$.
+\par
+% Source PDF p. 213
+
+\noindent\textbf{Lemma 9.14} Let $x_{0},\ldots,x_{n}$ be $n+1$ distinct points satisfying the condition (9.16). Then the corresponding polynomial interpolatory quadrature is a Gaussian quadrature formula.
+
+\noindent\emph{Proof.} Let $L_{n}$ denote the polynomial interpolation operator for the interpolation points $x_{0},\ldots,x_{n}$. By construction, for the interpolatory quadrature we have
+\[
+\sum_{k = 0}^{n} a_{k} f (x_{k}) = \int_{a}^{b} w (x) \left(L_{n} f\right) (x) d x\tag{9.17}
+\]
+for all $f \in C[a, b]$. Each $p \in P_{2n+1}$ can be represented in the form
+\[
+p = L_{n} p + q_{n + 1} q
+\]
+for some $q \in P_n$, since the polynomial $p - L_n p$ vanishes at the points $x_0, \ldots, x_n$. Then from (9.16) and (9.17) we obtain that
+\[
+\int_{a}^{b} w (x) p (x) d x = \int_{a}^{b} w (x) \left(L_{n} p\right) (x) d x = \sum_{k = 0}^{n} a_{k} p \left(x_{k}\right)
+\]
+for all $p \in P_{2n+1}$.
+\par
+% Source PDF p. 214
+
+\noindent\textbf{Lemma 9.15} There exists a unique sequence $(q_{n})$ of polynomials of the form $q_{0} = 1$ and
+\[
+q_{n} (x) = x^{n} + r_{n - 1} (x), \quad n = 1, 2, \dots ,
+\]
+with $r_{n - 1}\in P_{n - 1}$ satisfying the orthogonality relation
+\[
+\int_{a}^{b} w (x) q_{n} (x) q_{m} (x) d x = 0, \quad n \neq m,\tag{9.18}
+\]
+and
+\[
+P_{n} = \operatorname{span} \left\{q_{0}, \dots , q_{n} \right\}, \quad n = 0, 1, \dots .\tag{9.19}
+\]
+\noindent\emph{Proof.} This follows by the Gram–Schmidt orthogonalization procedure from Theorem 3.18 applied to the linearly independent functions $u_{n}(x) := x^{n}$ for $n = 0, 1, \ldots$ and the scalar product
+\[
+(f, g) := \int_{a}^{b} w (x) f (x) g (x) d x
+\]
+for $f, g \in C[a, b]$. The positive definiteness of the scalar product is a consequence of $w$ being positive in $(a, b)$.
+\par
+% Source PDF p. 214
+
+\noindent\textbf{Lemma 9.16} Each of the orthogonal polynomials $q_{n}$ from Lemma 9.15 has $n$ simple zeros in $(a, b)$.
+
+\noindent\emph{Proof.} For $m = 0$, from (9.18) we have that
+\[
+\int_{a}^{b} w (x) q_{n} (x) d x = 0
+\]
+for n > 0. Hence, since w is positive on $(a, b)$, the polynomial $q_{n}$ must have at least one zero in $(a, b)$ where the sign of $q_{n}$ changes. Denote by $x_{1}, \ldots, x_{m}$ the zeros of $q_{n}$ in $(a, b)$ where $q_{n}$ changes its sign. We assume that m < n and set $r_{m}(x) := (x - x_{1}) \cdots (x - x_{m})$. Then $r_{m} \in P_{n-1}$ and therefore
+\[
+\int_{a}^{b} w (x) r_{m} (x) q_{n} (x) d x = 0.
+\]
+However, this integral must be different from zero, since $r_{m}q_{n}$ does not change its sign on $(a,b)$ and does not vanish identically. Hence, we have arrived at a contradiction, and consequently m=n. $\square$
+\par
+% Source PDF p. 214
+
+\noindent\textbf{Theorem 9.17} For each $n = 0,1,\ldots$ there exists a unique Gaussian quadrature formula of order $n$. Its quadrature points are given by the zeros of the orthogonal polynomial $q_{n + 1}$ of degree $n + 1$.
+
+\noindent\emph{Proof.} This is a consequence of Lemmas 9.13-9.16.
+\par
+% Source PDF p. 215
+
+\noindent\textbf{Theorem 9.18} The weights of the Gaussian quadrature formulae are all positive.
+
+\noindent\emph{Proof.} Define
+\[
+f_{k} (x) := \left[ \frac{q_{n + 1} (x)}{x - x_{k}} \right]^{2}, \quad k = 0, \dots , n.
+\]
+Then
+\[
+a_{k} \left[ q_{n + 1}^{\prime} \left(x_{k}\right) \right]^{2} = \sum_{j = 0}^{n} a_{j} f_{k} \left(x_{j}\right) = \int_{a}^{b} w (x) f_{k} (x) d x > 0,
+\]
+since $f_{k} \in P_{2n}$, and the theorem is proven.
+
+$\square$
+\par
+% Source PDF p. 215
+
+\noindent\textbf{Corollary 9.19} The sequence of Gaussian quadrature formulae is convergent.
+
+\noindent\emph{Proof.} For each polynomial $p$ we have
+\[
+Q_{n} (p) = \int_{a}^{b} w (x) p (x) d x,
+\]
+provided that $2n + 1$ is greater than or equal to the degree of p. From their proofs it is obvious that Theorem 9.10 and its Corollary 9.11 remain valid for the integral with the weight function w. Hence, the statement of the theorem follows from Theorem 9.18. $\square$
+\par
+% Source PDF p. 215
+
+\noindent\textbf{Theorem 9.20} Let $f \in C^{2n+2}[a, b]$. Then the error for the Gaussian quadrature formula of order $n$ is given by
+\[
+\int_{a}^{b} w (x) f (x) d x - \sum_{k = 0}^{n} a_{k} f \left(x_{k}\right) = \frac{f^{(2 n + 2)} (\xi)}{(2 n + 2) !} \int_{a}^{b} w (x) \left[ q_{n + 1} (x) \right]^{2} d x
+\]
+for some $\xi \in [a,b]$.
+
+\noindent\emph{Proof.} Recall the Hermite interpolation polynomial $H_{n}f \in P_{2n + 1}$ for $f$ from Theorem 8.18. Since $(H_{n}f)(x_{k}) = f(x_{k}), k = 0, \ldots, n$, for the error
+\[
+E_{n} (f) := \int_{a}^{b} w (x) f (x) d x - \sum_{k = 0}^{n} a_{k} f \left(x_{k}\right)
+\]
+we can write
+\[
+E_{n} (f) = \int_{a}^{b} w (x) [ f (x) - (H_{n} f) (x) ] d x.
+\]
+Then as in the proofs of Theorems 9.7 and 9.8, using the mean value theorem we obtain
+\[
+E_{n} (f) = \frac{f (z) - (H_{n} f) (z)}{\left[ q_{n + 1} (z) \right]^{2}} \int_{a}^{b} w (x) \left[ q_{n + 1} (x) \right]^{2} d x
+\]
+for some $z \in [a, b]$. Now the proof is finished with the aid of the error representation for Hermite interpolation from Theorem 8.19. $\square$
+\par
+% Source PDF p. 216
+
+\noindent\textbf{Example 9.21} We consider the Gaussian quadrature formulae for the weight function
+\[
+w (x) = \frac{1}{\sqrt{1 - x^{2}}}, \quad x \in [ - 1, 1 ].
+\]
+The Chebyshev polynomial $T_{n}$ of degree n is defined by
+\[
+T_{n} (x) := \cos (n \arccos x), \quad - 1 \leq x \leq 1.
+\]
+Obviously $T_{0}(x)=1$ and $T_{1}(x)=x$. From the addition theorem for the cosine function, $\cos(n+1)t+\cos(n-1)t=2\cos t\cos nt$, we can deduce the recursion formula
+\[
+T_{n + 1} (x) + T_{n - 1} (x) = 2 x T_{n} (x), \quad n = 1, 2, \dots .
+\]
+Hence we have that $T_{n} \in P_{n}$ with leading term
+\[
+T_{n} (x) = 2^{n - 1} x^{n} + \dots , \quad n = 1, 2, \dots .
+\]
+Substituting $x = \cos t$ we find that
+\[
+\int_{- 1}^{1} \frac{T_{n} (x) T_{m} (x)}{\sqrt{1 - x^{2}}} d x = \int_{0}^{\pi} \cos n t \cos m t d t = \left\{ \begin{array}{l l} \pi , & n = m = 0, \\ \frac{\pi}{2}, & n = m > 0, \\ 0, & n \neq m. \end{array} \right.
+\]
+Hence, the orthogonal polynomials $q_{n}$ of Lemma 9.15 are given by $q_{n}=2^{1-n}T_{n}$. The zeros of $T_{n}$ and hence the quadrature points are given by
+\[
+x_{k} = \cos \left(\frac{2 k + 1}{2 n} \pi\right), \quad k = 0, \dots , n - 1.
+\]
+The weights can be most easily derived from the exactness conditions
+\[
+\sum_{k = 0}^{n - 1} a_{k} T_{m} (x_{k}) = \int_{- 1}^{1} \frac{T_{m} (x)}{\sqrt{1 - x^{2}}} d x, \quad m = 0, \dots , n - 1,
+\]
+for the interpolation quadrature, i.e., from
+\[
+\sum_{k = 0}^{n - 1} a_{k} \cos \frac{(2 k + 1) m}{2 n} \pi = \left\{ \begin{array}{l l} \pi , & m = 0, \\ 0, & m = 1, \ldots , n - 1. \end{array} \right.
+\]
+From our analysis of trigonometric interpolation, i.e., from (8.19), we see that the unique solution of this linear system is given by
+\[
+a_{k} = \frac{\pi}{n}, \quad k = 0, \dots , n - 1.
+\]
+% Source PDF p. 217
+
+Hence, for $n = 1,2,\ldots$ the Gauss-Chebyshev quadrature of order $n - 1$ is given by
+\[
+\int_{- 1}^{1} \frac{f (x)}{\sqrt{1 - x^{2}}} d x \approx \frac{\pi}{n} \sum_{k = 0}^{n - 1} f \left(\cos \frac{2 k + 1}{2 n} \pi\right).
+\]
+From Theorem 9.20 we have the error representation
+\[
+\int_{- 1}^{1} \frac{f (x)}{\sqrt{1 - x^{2}}} d x - \frac{\pi}{n} \sum_{k = 0}^{n - 1} f \left(\cos \frac{2 k + 1}{2 n} \pi\right) = \frac{\pi f^{(2 n)} (\xi)}{2^{2 n - 1} (2 n) !}
+\]
+for some $\xi \in [-1, 1]$.
+
+$\square$
+\par
+% Source PDF p. 217
+
+\noindent\textbf{Example 9.22} We now consider the weight function
+\[
+w (x) = 1, \quad x \in [ - 1, 1 ].
+\]
+The Legendre polynomial $L_{n}$ of degree $n$ is defined by
+\[
+L_{n} (x) := \frac{1}{2^{n} n !} \frac{d^{n}}{d x^{n}} (x^{2} - 1)^{n}.
+\]
+Obviously, $L_{n} \in P_{n}$. If $m < n$, by repeated partial integration we see that
+\[
+\int_{- 1}^{1} x^{m} \frac{d^{n}}{d x^{n}} (x^{2} - 1)^{n} d x = 0,
+\]
+since $(x^{2} - 1)^{n}$ has zeros of order $n$ at the endpoints -1 and 1. Therefore,
+\[
+\int_{- 1}^{1} L_{n} (x) L_{m} (x) d x = 0, \quad n \neq m.
+\]
+The zeros of the Legendre polynomials, and therefore the quadrature points and weights of the corresponding Gauss–Legendre quadratures, cannot be given explicitly by a simple expression. We consider only the cases n = 1 and n = 2 and note that
+\[
+q_{0} (x) = 1, \quad q_{1} (x) = x, \quad q_{2} (x) = x^{2} - \frac{1}{3},
+\]
+where the coefficient of $q_{2}$ can be determined from $\int_{-1}^{1} q_{2}(x) dx = 0$.
+
+The quadrature point for the first Gauss–Legendre formula is $x_{1} = 0$, and the weight $a_{1}$ can be obtained from the exactness condition
+\[
+a_{1} = \int_{- 1}^{1} d x = 2.
+\]
+Hence the first Gauss-Legendre formula is given by
+\[
+\int_{- 1}^{1} f (x) d x \approx 2 f (0)\tag{9.20}
+\]
+% Source PDF p. 218
+
+with the error representation
+\[
+\int_{- 1}^{1} f (x) d x - 2 f (0) = \frac{1}{3} f^{\prime \prime} (\xi)
+\]
+for some $\xi \in [-1, 1]$. The coefficient of the derivative on the right-hand side follows most easily by inserting $f(x) = x^2$. For obvious reasons, this Gauss-Legendre formula is also known as the midpoint rule.
+
+The quadrature points for the second Gauss-Legendre formula are $x_{1} = -1 / \sqrt{3}$ and $x_{2} = 1 / \sqrt{3}$. The weights can be obtained from the exactness conditions
+\[
+a_{1} + a_{2} = \int_{- 1}^{1} d x = 2,
+\]
+\[
+a_{1} x_{1} + a_{2} x_{2} = \int_{- 1}^{1} x d x = 0,
+\]
+and they have the values $a_1 = a_2 = 1$. Hence the second Gauss-Legendre formula is given by
+\[
+\int_{- 1}^{1} f (x) d x \approx f \left(\frac{- 1}{\sqrt{3}}\right) + f \left(\frac{1}{\sqrt{3}}\right)
+\]
+with the error representation
+\[
+\int_{- 1}^{1} f (x) d x - f \left(\frac{- 1}{\sqrt{3}}\right) - f \left(\frac{1}{\sqrt{3}}\right) = \frac{1}{135} f^{(4)} (\xi)
+\]
+for some $\xi \in [-1,1]$. The coefficient on the right-hand side follows by inserting $f(x) = x^4$.
+
+From the Gaussian quadrature formula
+\[
+\int_{- 1}^{1} g (z) d z \approx \sum_{k = 0}^{n} a_{k} g (x_{k})
+\]
+of order $n$ for the interval $[-1, 1]$, by substituting
+\[
+x = \frac{a + b}{2} + \frac{b - a}{2} z
+\]
+and $f(x) = g(z)$ we obtain the Gaussian quadrature formula
+\[
+\int_{a}^{b} f (x) d x \approx \frac{b - a}{2} \sum_{k = 0}^{n} a_{k} f \left(\frac{a + b}{2} + \frac{b - a}{2} x_{k}\right)
+\]
+for an arbitrary interval $[a, b]$. The error representation
+\[
+\int_{- 1}^{1} g (z) d z - \sum_{k = 0}^{n} a_{k} g \left(x_{k}\right) = \frac{g^{(2 n)} (\zeta)}{(2 n + 2) !} \int_{- 1}^{1} \left[ q_{n + 1} (x) \right]^{2} d x
+\]
+% Source PDF p. 219
+
+with $\zeta\in[-1,1]$ can be transformed accordingly. Subdividing the interval $[a,b]$ into m equidistant subintervals with step width $h=(b-a)/m$ and then applying to each subinterval the Gaussian quadrature formula of order n, we obtain the composite Gaussian quadrature
+\[
+\int_{a}^{b} f (x) d x \approx \frac{h}{2} \sum_{j = 0}^{m - 1} \sum_{k = 0}^{n} a_{k} f \left(a + j h + \frac{h}{2} + \frac{h}{2} x_{k}\right)
+\]
+with an error of order $O(h^{2n})$. These composite Gaussian rules are used quite frequently in practice. We illustrate their convergence behavior by Table 9.3, which gives the error between the exact value of the integral from Example 9.6 and its numerical approximation by composite Gaussian quadrature of orders one and two. As predicted by our error analysis, if the number n of quadrature points is doubled, i.e., if the step size h is halved, then the error for the Gaussian quadrature of orders one and two is reduced roughly by the factor 1/4 and 1/16, respectively.
+
+\begin{center}\begin{adjustbox}{max width=\linewidth}\begin{tabular}{ccc}\toprule
+m & n = 1 & n = 2 \\
+1 & 0.02648051 & 0.00083949 \\
+2 & 0.00743289 & 0.00007054 \\
+4 & 0.00192729 & 0.00000489 \\
+8 & 0.00048663 & 0.00000031 \\
+16 & 0.00012197 & 0.00000002 \\
+32 & 0.00003051 & 0.00000000 \\\bottomrule\end{tabular}\end{adjustbox}\end{center}
+
+\noindent\textbf{TABLE 9.3.} Gaussian quadrature for Example 9.6
+\par
+

@@ -1,0 +1,90 @@
+\section*{Discretization}\addcontentsline{toc}{section}{Discretization}
+% Source PDF p. 341
+
+We apply the same idea as in the one-dimensional case and define an equidistant grid (also called uniform mesh) analogous to $(9.5)$
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+\Omega_ {h} := \{(x, y) \in \overline {{\Omega}}: x = k h, \quad y = \ell h, \quad 0 \leq k, \ell \leq N + 1 \}
+$}\tag{9.17}
+\]
+
+% Source PDF p. 342
+
+for $h := \frac{1}{N+1}$, $N = N_{h} \in N$, as above. The boundary now consists of more than two points, namely
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+\begin{array}{l} \partial \Omega_ {h} := \Gamma \cap \Omega_ {h} = \{(x, y) \in \Gamma : x = k h \text {or} y = \ell h, 0 \leq k, \ell \leq N + 1 \} \\ \qquad = \{(x, y) \in \Gamma : x = k h \text {and} y = \ell h, 0 \leq k, \ell \leq N + 1 \}, \end{array}
+$}\tag{9.18}
+\]
+
+(9.19)
+
+cf. Figure 9.3. As in the one-dimensional case we define $\mathring{\Omega}_{h} := \Omega_{h} \setminus \partial \Omega_{h}$.
+
+\par\noindent\begin{adjustbox}{max width=.94\linewidth,max height=.58\textheight,center}\includegraphics{images/96a03a97c6693d08de4a93a3337ecffe05a59e4913561a51a558551807abbc77.jpg}\end{adjustbox}\par\nopagebreak
+
+{\small\noindent Fig. 9.3 Equidistant grid on $\overline{\Omega} = [0,1]^2$. The interior points $(\mathring{\Omega}_h)$ are represented by the solid black dots, $\partial \Omega_h$ by the empty white circles $(\circ)$.\par}
+
+We will again approximate the derivatives, in this case second order partial derivatives, by the central difference quotients (9.6), that is,
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+\begin{array}{l} \Delta u (x, y) = \frac {\partial^ {2}}{\partial x ^ {2}} u (x, y) + \frac {\partial^ {2}}{\partial y ^ {2}} u (x, y) \\ \approx \frac {u (x + h , y) - 2 u (x , y) + u (x - h , y)}{h ^ {2}} \\ \quad + \frac {u (x , y + h) - 2 u (x , y) + u (x , y - h)}{h ^ {2}} \\ = \frac {u (x + h , y) + u (x - h , y) + u (x , y + h) + u (x , y - h) - 4 u (x , y)}{h ^ {2}} \\ =: \Delta_ {h} (x, y). \end{array}
+$}\tag{9.20}
+\]
+
+Entirely analogously to Lemma 9.2, one can show using Taylor expansions that $\|\Delta u - \Delta_{h}u\|_{\infty} = O(h^{2})$ as $h \to 0+$ if $u \in C^{4}(\overline{\Omega})$. One thus obtains consistency order 2, as before. With similar (albeit technically more involved) methods, one can prove a convergene theorem which states that on the square one has
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\| u - u _ {h} \| _ {h, \infty} = \mathcal {O} (h ^ {2}) \text {   as   } h \to 0 +, \text {   if   } u \in C ^ {4} (\overline {{\Omega}}).
+$}
+\]
+
+We now wish to show that the regularity assumption $u \in C^{4}(\overline{\Omega})$ is particularly restrictive in dimension two: even if the right-hand side is smooth, the solution may not have the required regularity.
+\par
+% Source PDF p. 343
+
+\textbf{Example 9.13} We consider the L-shaped domain $\Omega := (-1, 1)^2 \setminus \{[0, 1) \times (-1, 0]\} \subset \mathbb{R}^2$. In Example 6.88 we found a function $f \in C^\infty(\overline{\Omega})$ such that the solution of the Poisson problem $-\Delta u(x) = f(x)$, $x \in \Omega$ and $u(x) = 0$, $x \in \Gamma := \partial \Omega$, belongs to $H_0^1(\Omega) \cap H_{\mathrm{loc}}^2(\Omega)$ but not $H^2(\Omega)$. In this example, $u \in C(\overline{\Omega})$ and $u_{|\Gamma} = 0$. Hence the L-shaped domain does not allow maximal $H^2$ -regularity. In particular, there is no shift theorem as in Lemma 9.1 (b).
+
+\par\noindent\begin{adjustbox}{max width=.94\linewidth,max height=.58\textheight,center}\includegraphics{images/82ef17a5c6f2e585c9493f1b0edff5ddc013c18f6d186d881fd60d6702daf9d4.jpg}\end{adjustbox}\par\nopagebreak
+
+\par\noindent\begin{adjustbox}{max width=.94\linewidth,max height=.58\textheight,center}\includegraphics{images/d4baff122fa25967bf779d9344cc4ac1ce5762bb97aab67ddde01a111ac73c90.jpg}\end{adjustbox}\par\nopagebreak
+
+{\small\noindent Fig. 9.4 Finite difference method on the L-shaped domain, error between approximate and exact solutions (left) and convergence history (right)\par}
+
+Now one could of course hope that the FDM nevertheless converges at the optimal rate since, for example, the analytic estimates are not optimal. We thus describe a numerical experiment with a given weak solution $u \in H^{1}(\Omega) \setminus \{C^{2}(\Omega) \cap C(\overline{\Omega})\}$, which we already met in Section 6.11:
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+u (x, y) = r ^ {2 / 3} \sin \left(\frac {2}{3} \varphi\right), \quad (x, y) = (r \cos \varphi , r \sin \varphi).
+$}
+\]
+
+In Figure 9.4 we show the error for a uniform mesh of size $h = \frac{1}{80}$ (left) and the convergence history (right). Note that here we have displayed the mesh size h on the x-axis; thus the curve has positive slope (unlike in Figure 9.2). We first observe that the corners do in fact cause problems, as large errors occur in these points. We also note that the inverse of the slope of the line in the plot of the convergence history is approximately 1.3 (cf. the accompanying triangle), which gives the order of convergence. This is noteworthy for two reasons:
+
+– the lack of $H^2$ -regularity would appear to lead to a rate of convergence which is genuinely lower than 2;
+
+– the FDM converges in this case even though the solution is not $C^4$; the rate of convergence is also superlinear.
+
+A further problem with the FDM occurs if the domain has a more complicated geometry than one just involving right angles, as was the case with $(0,1)^{2}$ and the L-shaped domain, cf. Figure 9.5.
+
+% Source PDF p. 344
+
+\par\noindent\begin{adjustbox}{max width=.94\linewidth,max height=.58\textheight,center}\includegraphics{images/e1f0ecd013ffe3d8030ecfcf467a2246c3346adae47bedf3c963951e7a4379ce.jpg}\end{adjustbox}\par\nopagebreak
+
+{\small\noindent Fig. 9.5 Equidistant mesh $\mathring{\Omega}_h$ (solid dots) and boundary mesh $\partial \Omega_h(\circ)$ for a curvilinear domain $\Omega \subset \mathbb{R}^2$.\par}
+
+For curvilinear domains $\Omega$ the definitions (9.17) and (9.18) no longer make sense; instead, we use
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\begin{array}{r l} & {\mathring {\Omega} _ {h} := \{(x, y) \in \Omega : x = k \cdot h, y = \ell \cdot h, k, \ell \in \mathbb {Z} \},} \\ & {\partial \Omega_ {h} := \{(x, y) \in \Gamma : x = k \cdot h \text {or} y = \ell \cdot h, k, \ell \in \mathbb {Z} \}.} \end{array}
+$}
+\]
+
+It is immediate that $\Omega_{h}$ does not represent the geometric structure of $\Omega$ well; the discrepancy between $\partial\Omega_{h}$ and $\Gamma$ is even more pronounced.
+\par
+

@@ -1,0 +1,40 @@
+\section*{Equivalence of Separation and Optimization for Convex Sets}\addcontentsline{toc}{section}{Equivalence of Separation and Optimization for Convex Sets}
+% Source PDF p. 326
+
+The ellipsoid method was first introduced by Yudin and Nemirovski $[356]$ and Shor $[332]$ for convex nonlinear programming, and was used by Khachiyan $[235]$ in a seminal paper in 1979 to give the first polynomial-time algorithm for linear programming. Several researchers realized, soon after Khachiyan's breakthrough, that the method could be modified to run in polynomial time even if the polyhedron is implicitly described by a separation oracle. The strongest version of this result is given by Grötschel et al. $[186]$ (see also $[188]$ ), and it can be extended to general convex sets, but similar results have also been discovered by Karp and Papadimitriou $[233]$ and Padberg and Rao $[299]$.
+
+As mentioned above, the equivalence of linear optimization and separation holds also for general convex sets. However, given a convex set $K \subset R^{n}$ and $c \in Q^{n}$, it may very well be that the optimal solutions of $\max\{cx : x \in K\}$ have irrational components. Analogously, given $y \notin K$, there is no guarantee that a rational hyperplane separating y from K exists, in general. Therefore optimization and separation over K can only be solved in an approximate sense. Formally, given a convex set $K \subseteq R^{n}$ and a number $\varepsilon > 0$, let $S(K, \varepsilon) := \{x \in \mathbb{R}^{n} : \|x - y\| \leq \varepsilon \text{ for some } y \in K\}$ and $S(K, -\varepsilon) := \{x \in K : S(\{x\}, \varepsilon) \subseteq K\}$.
+
+The weak optimization problem is the following: given a vector $c \in Q^{n}$, and a rational number $\varepsilon > 0$, either determine that $S(K, -\varepsilon)$ is empty, or find $y \in S(K, \varepsilon) \cap \mathbb{Q}^{n}$ such that $cx \leq cy + \varepsilon$ for all $x \in S(K, -\varepsilon)$.
+
+The weak separation problem is the following: given a point $y \in Q^{n}$, and a rational number $\delta > 0$, either determine that $y \in S(K, \delta)$, or find $c \in Q^{n}$, $\|c\|_{\infty} = 1$, such that $cx \leq cy + \delta$ for all $x \in K$.
+
+In order to state the equivalence of the two problems, one needs to specify how K is described. Furthermore, the equivalence holds under some restrictive assumptions. Namely, we say that a convex set K is circumscribed if the following information is given as part of the input: a positive integer n such that $K \subset R^{n}$, and a rational positive number R such that K is contained in the ball of radius R centered at 0. A circumscribed convex set K is denoted by $(K; n, R)$.
+
+We say that a circumscribed convex set $(K;n,R)$ is given by a weak separation oracle if we have access to an oracle that provides a solution c to the weak separation problem for every choice of y and $\delta$, where the encoding size of c is polynomially bounded by n and the encoding sizes of R, y, and $\delta$.
+
+We say that a circumscribed convex set $(K;n,R)$ is given by a weak optimization oracle if we have access to an oracle providing a solution y to the weak optimization problem for every choice of c and $\varepsilon$, where the encoding size of y is polynomially bounded by n and the encoding sizes of R, c and $\varepsilon$.
+
+% Source PDF p. 327
+
+If $(K;n,R)$ is expressed by a weak separation or a weak optimization oracle, an algorithm involving K is said to be oracle-polynomial time if the total number of operations, including calls to the oracle, is bounded by a polynomial in n and the encoding sizes of R and of other input data (such as objective function c and tolerance $\varepsilon$ ).
+\par
+% Source PDF p. 327
+
+\textbf{Theorem 7.27} (Grötschel et al. [186]). There exists an oracle-polynomial time algorithm that solves the weak optimization problem for every circumscribed convex set $(K;n,R)$ given by a weak separation oracle and every choice of $c\in Q^{n}$ and $\varepsilon>0$.
+
+There exists an oracle-polynomial time algorithm that solves the weak separation problem for every circumscribed convex set $(K;n,R)$ given by a weak optimization oracle and every choice of $y\in Q^{n}$ and $\delta>0$.
+
+The equivalence hinges on an approximate version of the ellipsoid method. Below we give a high-level description of the method.
+
+Input. A rational number $\varepsilon > 0$ and a circumscribed closed convex set $(K; n, R)$ given by a separation oracle.
+
+Output. Either a rational point $y \in S(K, \varepsilon)$, or an ellipsoid E such that $K \subseteq E$ and $\operatorname{vol}(E) < \varepsilon$.
+
+Initialize with a large enough integer $t^{*}$ and a small enough $\delta < \varepsilon$. Set t = 0, and let $E^{0}$ be the ball of radius R centered at 0.
+
+Iteration t. Let $x^{t}$ be the center of the current ellipsoid $E^{t}$ containing K. Make a call to the separation oracle with $y = x^{t}$. If the oracle concludes that $x^{t}$ is in $S(K, \delta)$, then $x^{t} \in S(K, \varepsilon)$, stop. If the oracle returns $c \in Q^{n}$ such that $cx \leq cx^{t} + \delta$ for all $x \in K$, then find an ellipsoid $E^{t+1}$ that is an appropriate approximation of the smallest ellipsoid containing $E^{t} \cap \{cx \leq cx^{t} + \delta\}$. Increment t by 1. If $t < t^{*}$, perform the next iteration. If $t = t^{*}$, stop: $\text{vol}(E^{t}) < \varepsilon$.
+
+The algorithm described above is oracle-polynomial time because it can be shown that $t^{*}$ and $\delta$ can be chosen so that their encoding size is polynomial in n and in the encoding sizes of R and $\varepsilon$. Furthermore, the ellipsoid $E^{t+1}$ can be computed by a closed form formula.
+\par
+

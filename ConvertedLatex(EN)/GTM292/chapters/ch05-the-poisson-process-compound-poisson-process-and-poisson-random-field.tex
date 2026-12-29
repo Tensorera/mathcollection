@@ -1,0 +1,324 @@
+\chapter*{Chapter 5 The Poisson Process, Compound Poisson Process, and Poisson Random Field}\addcontentsline{toc}{chapter}{Chapter 5 The Poisson Process, Compound Poisson Process, and Poisson Random Field}\markboth{Chapter 5}{Chapter 5}
+% Source PDF p. 58
+
+Poisson processes broadly refer to stochastic processes that are the result of counting occurrences of some random phenomena (points) in time or space such that occurrences of points in disjoint regions are statistically independent, and counts of two or more occurrences in an infinitesimally small region are negligible. This chapter provides the definition and some characteristic properties of both homogeneous and inhomogeneous Poisson processes, and more general random fields; the latter refers to occurrences in non-linearly ordered (e.g., non-temporal) spaces. The compound Poisson process is a fundamentally important example from the perspective of both applications and general representations of processes with independent increments. As such it may be viewed as a continuous parameter generalization of the random walk.
+
+The law of rare events provides the Poisson distribution, $p_{k} = \frac{\nu^{k}}{k!} e^{-\nu}, k = 0, 1, 2, \ldots$, with parameter $\nu > 0$ as an approximation to the Binomial distribution, $\binom{n}{k} p^{k}(1 - p)^{n-k}, k = 0, 1, 2, \ldots, n$, with parameters n, p in the limit as $n \to \infty$, $p \downarrow 0$, $np = \nu > 0$. This is a rather simple calculus exercise to verify (see Exercise 1) also referred to as the Poisson approximation to the binomial distribution.
+
+A probabilistic derivation that also provides error bounds was given by Lucien Le Cam\textsuperscript{1} using a remarkable concept referred to as coupling. For this, let $X = \{X_{1}, X_{2}, \ldots X_{n}\}$ be i.i.d. Bernoulli 0 - 1-valued random variables with parameter $p = P(X_{i} = 1), i \geq 1$, and let $Y = \{Y_{1}, Y_{2}, \ldots Y_{n}\}$ be an i.i.d. sequence of
+
+\footnotetext[1]{Le Cam (1960a).}
+
+{\let\thefootnote\relax\footnotetext{© Springer Nature Switzerland AG 2021. R. Bhattacharya, E. C. Waymire, Random Walk, Brownian Motion, and Martingales, Graduate Texts in Mathematics 292, \url{https://doi.org/10.1007/978-3-030-78939-8_5}}}
+
+% Source PDF p. 59
+
+Poisson distributed random variables with parameter $\nu/n$. Then $S = \sum_{j=1}^{n} X_{j}$ has the desired Binomial distribution, and $T = \sum_{j=1}^{n} Y_{j}$ has the desired Poisson distribution.
+\par
+% Source PDF p. 59
+
+\noindent\textbf{Lemma 1} (Coupling Inequality). For any set A of non-negative integers one has
+
+\[
+\volumeformula{| P (S \in A) - P (T \in A) | \leq P (S \neq T).}
+\]
+
+\noindent\textbf{Proof.} One has
+
+\[
+\volumeformula{\begin{array}{l} | P (S \in A) - P (T \in A) | \\ \quad = | P (S \in A, T \in A) + P (S \in A, T \in A ^ {c}) - P (S \in A, T \in A) - P (S \in A ^ {c}, T \in A) | \\ \quad \leq P (S \neq T). \end{array}}
+\]
+
+The innovation involved in coupling is that of reducing the chance of $S \neq T$ by introducing correlations (statistical dependence) between the random variables. First observe that
+
+\[
+\volumeformula{P (S \neq T) = P (\sum_ {j = 1} ^ {n} X _ {j} \neq \sum_ {j = 1} ^ {n} Y _ {j}) \leq P (\cup_ {j = 1} ^ {n} [ X _ {j} \neq Y _ {j} ]) \leq n P (X _ {1} \neq Y _ {1}).}
+\]
+
+The probability is reduced by the construction given in the following proof.
+\par
+% Source PDF p. 59
+
+\noindent\textbf{Proposition 5.1} (Poisson Approximation to Binomial Distribution). For $\nu = np$,
+
+\[
+\volumeformula{| \binom {n} {k} p ^ {k} (1 - p) ^ {n - k} - \frac {\nu^ {k}}{k !} e ^ {- \nu} | \leq n p ^ {2}.}
+\]
+
+\noindent\textbf{Proof.} Let $U_{1}, U_{2}, \ldots, U_{n}$ be i.i.d. uniformly distributed random variables on the interval [0, 1]. Define
+
+\[
+\volumeformula{X _ {j} = \left\{ \begin{array}{l l} 0 & 0 \leq U _ {j} <   1 - p \\ 1 & 1 - p \leq U _ {j} <   1, \end{array} \right.}\tag{5.1}
+\]
+
+and
+
+\[
+\volumeformula{Y _ {j} = \left\{ \begin{array}{l l} 0 & 0 \leq U _ {j} <   e ^ {- p} \\ 1 & e ^ {- p} \leq U _ {j} <   e ^ {- p} + p e ^ {- p} \\ 2 & e ^ {- p} + p e ^ {- p} \leq U _ {j} <   e ^ {- p} + p e ^ {- p} + \frac {p ^ {2}}{2 !} e ^ {- p} \\ \vdots & \text {etc.} \end{array} \right.}\tag{5.2}
+\]
+
+% Source PDF p. 60
+
+This provides a coupled construction of $X_{1}, \ldots, X_{n}$ and $Y_{1}, \ldots, Y_{n}$ with the desired distributions. Moreover, using $e^{-p} \geq 1 - p$, one has
+
+\[
+\volumeformula{\begin{array}{l} P (S \neq T) \leq n P (X _ {1} \neq Y _ {1}) \\ = n \{P (X _ {1} = 0, Y _ {1} \geq 1) + P (X _ {1} = 1, Y _ {1} = 0) + P (X _ {1} = 1, Y _ {1} \geq 2) \} \\ = n \{P (U _ {j} <   1 - p, U _ {j} \geq e ^ {- p}) + P (U _ {j} \geq 1 - p, U _ {j} <   e ^ {- p}) \\ \quad + P (U _ {j} \geq e ^ {- p} + p e ^ {- p}, U _ {j} \geq 1 - p) \} \\ = n \{0 + (e ^ {- p} - 1 + p) + (1 - e ^ {- p} - p e ^ {- p}) \} \\ = n p (1 - e ^ {- p}) \leq n p ^ {2}. \end{array}}
+\]
+
+An inspection of the proof shows that in fact one may approximate the sum of independent Bernoulli random variables with parameters $p_j = P(X_j = 1)$, $1 \leq j \leq n$, by a Poisson distribution with parameter $\nu = \sum_{j=1}^{n} p_j$ with an error at most $\sum_{j=1}^{n} p_j^2 \leq \max_{1 \leq j \leq n} p_j \sum_{j=1}^{n} p_j$; see Exercise 2.
+
+The Poisson process is a renewal counting process with i.i.d. exponential inter-arrival times; see Chapters 25, 26. Let $T_0, T_1, \ldots$ be i.i.d. exponentially distributed random variables with parameter $\lambda > 0$ defined on a probability space $(\Omega, \mathcal{F}, P)$. Fixing a time origin at $t = 0$, $T_0$ denotes the time to the first occurrence, $T_1$ the time between the first and second occurrences, and so on. Thus $T_k$ may be viewed as an inter-arrival time, or as a holding time in the state $k$, for a particle moving on $\{0, 1, 2, \ldots\}$, one step at a time. For $t \geq 0$, the total number of occurrences by time $t$ is counted by
+
+\[
+\volumeformula{X _ {t} = \left\{ \begin{array}{l l} 0 & \text { if } T _ {0} > t \\ \sup \{n \geq 1: T _ {0} + \dots + T _ {n - 1} \leq t \} & \text { else. } \end{array} \right.}\tag{5.3}
+\]
+
+Here the indexing set is $\Lambda = [0, \infty)$ and a priori $S = Z_{+} \cup \{\infty\}$ with $S = 2^{S}$, the power set of S. Note that $P(X_{t} = 0) = P(T_{0} > t) = e^{-\lambda t}, t \geq 0$. Also, for $k \geq 1$, the k-fold convolution of exponential densities $\lambda e^{-\lambda t}, t \geq 0$, is the Gamma density $\lambda^{k} t^{k-1} e^{-\lambda t} / (k - 1)!$, $t \geq 0$, with parameters k, $\lambda$. In particular, therefore, the time $A_{k} := T_{0} + \cdots + T_{k-1}$ of the kth arrival has a Gamma distribution with parameters k, $\lambda$ and
+
+\[
+\volumeformula{\begin{array}{r l} Q _ {t} (\{k \}) & = P (X _ {t} = k) = P (T _ {0} + \dots + T _ {k - 1} \leq t <   T _ {0} + \dots + T _ {k}) \\ & = P (T _ {0} + \dots + T _ {k} > t) - P (T _ {0} + \dots + T _ {k - 1} > t) \\ & = \frac {(\lambda t) ^ {k}}{k !} e ^ {- \lambda t} + P (T _ {0} + \dots + T _ {k - 1} > t) \\ & \quad - P (T _ {0} + \dots + T _ {k - 1} > t) \end{array}}
+\]
+
+% Source PDF p. 61
+
+\[
+\volumeformula{= \frac {(\lambda t) ^ {k}}{k !} e ^ {- \lambda t},}\tag{5.4}
+\]
+
+where the first term of the third line results from integration by parts of the Gamma density; see Exercise 8. More generally let us show that $\{X_{t}: t \geq 0\}$ is a process with independent and stationary (or homogeneous) Poisson distributed increments in a sense made precise as follows.
+\par
+% Source PDF p. 61
+
+\noindent\textbf{Proposition 5.2.} For any $0 = t_{0} < t_{1} < \cdots < t_{m}, k_{i} \in Z_{+}, 1 \leq i \leq m,$
+
+\[
+\volumeformula{P (X _ {t _ {i}} - X _ {t _ {i - 1}} = k _ {i}, i = 1, \dots , m) = \prod_ {i = 1} ^ {m} P (X _ {t _ {i}} - X _ {t _ {i - 1}} = k _ {i})}\tag{5.5}
+\]
+
+with
+
+\[
+\volumeformula{P \left(X _ {t _ {i}} - X _ {t _ {i - 1}} = k _ {i}\right) = \frac {[ \lambda (t _ {i} - t _ {i - 1}) ] ^ {k _ {i}}}{k _ {i} !} e ^ {- \lambda (t _ {i} - t _ {i - 1})} = P \left(X _ {t _ {i} - t _ {i - 1}} = k _ {i}\right).}\tag{5.6}
+\]
+
+To verify $(5.5)$, $(5.6)$ we will first derive an interesting and useful property concerning the conditional distribution of the successive arrival times in the period from 0 to t given the number of arrivals in $[0, t]$. Proposition 5.2 will essentially follow as a corollary.
+\par
+% Source PDF p. 61
+
+\noindent\textbf{Proposition 5.3} (Order Statistic Property (o.s.p.)). Let $A_{1} = T_{0}$, $A_{2} = T_{0} + T_{1}, \ldots, A_{j} = T_{0} + T_{2} + \cdots + T_{j-1}, \ldots$, denote successive arrival times of the process $\{X_{t} : t \geq 0\}$. Then the conditional distribution of $(A_{1}, A_{2}, \ldots, A_{k})$ given $[X_{t} = k]$ is the same as that of k increasingly ordered independent random variables each having the uniform distribution on $(0, t]$.
+
+\noindent\textbf{Proof.} Let $U_{0}, U_{1}, \ldots, U_{k-1}$ be k i.i.d. random variables uniformly distributed on $(0, t]$. Let $U_{(0)}$ be the smallest of $\{U_{0}, U_{1}, \ldots, U_{k-1}, U_{(1)}\}$ the next smallest, etc., so that with probability one $U_{(0)} < U_{(1)} < \cdots < U_{(k-1)}$. Since each realization of the order statistic defined by $(U_{(0)}, U_{(1)}, \ldots, U_{(k-1)})$ corresponds to exactly one of k! permutations of $(U_{0}, U_{1}, \ldots, U_{k-1})$, each with the same probability density $1/t^{k}$, the joint density of $(U_{(0)}, U_{(1)}, \ldots, U_{(k-1)})$ is given by
+
+\[
+\volumeformula{g (s _ {0}, \ldots , s _ {k - 1}) = \left\{ \begin{array}{l l} \frac {k !}{t ^ {k}} & \text { if } 0 <   s _ {0} <   s _ {1} <   \dots <   s _ {k - 1} \leq t \\ 0 & \text { otherwise. } \end{array} \right.}\tag{5.7}
+\]
+
+For the remainder of the proof of Proposition 5.3 we simply compute the conditional density of $(A_{1},\ldots,A_{k})$ given $[X_{t}=k]$ and compare it to (5.7). First note that $T_{0}$, $T_{1}$, $\ldots$, $T_{k}$ are i.i.d. with joint density given by
+
+% Source PDF p. 62
+
+\[
+\volumeformula{f (x _ {0}, x _ {1}, \ldots , x _ {k}) = \left\{ \begin{array}{l l} \lambda^ {k + 1} \exp \left\{- \lambda \sum_ {i = 0} ^ {k} x _ {i} \right\} & \text { if } x _ {i} > 0 \text { for   all } i, \\ 0 & \text { otherwise. } \end{array} \right.}\tag{5.8}
+\]
+
+Since the Jacobian of the transformation
+
+\[
+\volumeformula{(x _ {0}, x _ {1}, \dots , x _ {k}) \rightarrow (x _ {0}, x _ {0} + x _ {1}, \dots , x _ {0} + x _ {1} + \dots + x _ {k})}
+\]
+
+is 1, the joint density of $T_{0}$, $T_{0} + T_{1}$, $\ldots$, $T_{0} + T_{1} + \cdots + T_{k}$ is obtained from (5.8) as
+
+\[
+\volumeformula{h \left(t _ {0}, t _ {1}, \dots , t _ {k}\right) = \lambda^ {k + 1} e ^ {- \lambda t _ {k}} \quad \text { for } 0 <   t _ {0} <   t _ {1} <   t _ {2} <   \dots <   t _ {k}.}\tag{5.9}
+\]
+
+The density of the conditional distribution of $T_{0}, T_{0} + T_{1}, \ldots, T_{0} + T_{1} + \cdots + T_{k}$ given $[X_{t} = k] \equiv [T_{0} + T_{1} + \cdots + T_{k-1} \leq t < T_{0} + T_{1} + \cdots + T_{k}]$ is therefore
+
+\[
+\volumeformula{q (s _ {0}, s _ {1}, \dots s _ {k}) = \left\{ \begin{array}{l l} \lambda^ {k + 1} e ^ {- \lambda s _ {k}} \\ \hline P (T _ {0} + T _ {1} + \dots + T _ {k - 1} \leq t <   T _ {0} + T _ {1} + \dots + T _ {k}) \\ \text {   if   } 0 <   s _ {0} <   s _ {1}, \dots <   s _ {k} \text {   and   } s _ {k - 1} \leq t <   s _ {k}, \\ 0 \quad \text {   otherwise.   } \end{array} \right.}\tag{5.10}
+\]
+
+Therefore, using (5.4),
+
+\[
+\volumeformula{q (s _ {0}, s _ {1}, \ldots , s _ {k}) = \left\{ \begin{array}{l} \frac {\lambda^ {k + 1} e ^ {- \lambda s _ {k}}}{e ^ {- \lambda t} \frac {(\lambda t) ^ {k}}{k !}} = \frac {\lambda k ! e ^ {- \lambda s _ {k}}}{e ^ {- \lambda t} t ^ {k}} \\ \text { if } 0 <   s _ {0} <   \dots <   s _ {k},   s _ {k - 1} \leq t <   s _ {k}, \\ 0 \quad \text { otherwise }. \end{array} \right.}\tag{5.11}
+\]
+
+Integrating this over $s_{k}$ we get the conditional density of $T_{0}, T_{0} + T_{1}, \ldots, T_{0} + T_{1} + \cdots + T_{k-1}$ given $[X_{t} = k]$ as
+
+\[
+\volumeformula{p (s _ {0}, s _ {1}, \dots , s _ {k - 1}) = \left\{ \begin{array}{l} \frac {(\lambda) k !}{t ^ {k} e ^ {- \lambda t}} \int_ {t} ^ {\infty} e ^ {- \lambda s _ {k}} d s _ {k} = \frac {k !}{e ^ {- \lambda t} t ^ {k}} e ^ {- \lambda t} = \frac {k !}{t ^ {k}} \\ \text {   if   } 0 <   s _ {0} <   s _ {1} <   \dots <   s _ {k - 1} \leq t, \\ 0 \quad \text {   otherwise.   } \end{array} \right.}\tag{5.12}
+\]
+
+Thus, as asserted, $p$ is the same as $g$ in (5.7).
+
+The verification of $(5.5)$, $(5.6)$ can now be made using Proposition 5.3 and $(5.4)$ as follows:
+
+\noindent\textbf{Proof.} (of Proposition 5.2) Writing $k = k_{1} + \cdots + k_{m}$, one uses (5.4) to get
+
+\[
+\volumeformula{P (X _ {t _ {i}} - X _ {t _ {i - 1}} = k _ {i}, i = 1, \dots , m)}
+\]
+
+% Source PDF p. 63
+
+\[
+\volumeformula{= P (X _ {t _ {i}} - X _ {t _ {i - 1}} = k _ {i}, i = 1, \dots , m \mid X _ {t _ {m}} = k) \cdot e ^ {- \lambda t _ {m}} \frac {(\lambda t _ {m}) ^ {k}}{k !}.}\tag{5.13}
+\]
+
+By Proposition 5.3, the conditional probability above equals the probability that of k independent random variables each uniformly distributed on $(0, t_{m}]$, $k_{1}$ are in $(0, t_{1})$, $k_{2}$ are in $(t_{1}, t_{2}]$, $\ldots$, $k_{m}$ are in $(t_{m-1}, t_{m}]$. This latter probability is
+
+\[
+\volumeformula{\frac {k !}{k _ {1} ! k _ {2} ! \cdots k _ {m} !} \left(\frac {t _ {1}}{t _ {m}}\right) ^ {k _ {1}} \left(\frac {t _ {2} - t _ {1}}{t _ {m}}\right) ^ {k _ {2}} \dots \left(\frac {t _ {m} - t _ {m - 1}}{t _ {m}}\right) ^ {k _ {m}}.}\tag{5.14}
+\]
+
+Using this in (5.13), one arrives at (5.5), (5.6).
+
+Outside a subset of $\Omega$ of zero probability $X_{t}$ takes values in $\mathbb{Z}_{+}$ for all $t\geq 0$. Such a subset may be removed and $S = \mathbb{Z}_{+}$ may then be taken as the state space. Also, for each $\omega \in \Omega$, the function $t\to X_t(\omega)$, referred to as a sample path of the process $\{X_{t}:t\geq 0\}$, defined by (5.3) is a right-continuous non-decreasing step function. This stochastic process is called a Poisson process. Note that by (5.5) the increments $X_{t_i} - X_{t_{i - 1}}$, $i = 1,\dots,m$, are independent with Poisson distributions having means $\lambda (t_i - t_{i - 1})$, respectively. The parameter $\lambda >0$ is called the intensity parameter.
+
+As noted above, for fixed $\omega \in \Omega$, the sample paths $t \to X_t(\omega)$ are right-continuous step functions. Moreover, for any $t > 0$, $P(X_t < \infty) = \sum_{k=0}^{\infty} \frac{(\lambda t)^k}{k!} e^{-\lambda t} = 1$ so that there can be at most finitely many occurrences in any finite time interval. In this regard one says that the process is non-explosive; see Exercise 13 for contrast. By (5.3), one may view the stochastic process $\{X_t : t \geq 0\}$ as a random path in the path space $\Gamma$ of right-continuous non-decreasing step functions on $[0, \infty)$. The distribution of the stochastic process $X := \{X_t : t \geq 0\}$ is the induced probability measure $Q = P \circ X^{-1}$ on $\Gamma$ which is uniquely specified by the probabilities assigned to finite-dimensional events as follows: Let $\mathcal{G}$ be the $\sigma$-field generated by finite-dimensional subsets of $\Gamma$ of the form
+
+\[
+\volumeformula{F = \{g \in \Gamma : g (t _ {i}) = k _ {i}, \quad i = 1, \dots , m \},}\tag{5.15}
+\]
+
+where $k_{i} \in Z_{+}, 0 = t_{0} < t_{1} < \cdots < t_{m}$; alternative see Exercise 4. Then $Q = P \circ X^{-1}$ is a probability on the path space $(\Gamma, \mathcal{G})$ and, in particular, the probability of a finite-dimensional event has the following formula
+
+\[
+\volumeformula{Q (F) = P (\{\omega \in \Omega : X _ {t _ {i}} (\omega) = k _ {i}, \quad i = 1, \dots , m \})}\tag{5.16}
+\]
+
+\[
+\volumeformula{= \prod_ {j = 1} ^ {m} \frac {[ \lambda (t _ {j} - t _ {t - 1}) ] ^ {k _ {j} - k _ {j - 1}}}{(k _ {j} - k _ {j - 1}) !} e ^ {- \lambda (t _ {j} - t _ {j - 1})},}\tag{5.17}
+\]
+
+for $0 = k_{0} \leq k_{1} \leq k_{2} \leq \cdots \leq k_{m} \in Z_{+}$, $t_{0} = 0$, see Exercise 9. The finite-dimensional distributions of $\{X_{t} : t \geq 0\}$ refer to these joint distributions of $(X_{t_{1}}, \ldots, X_{t_{m}})$ for fixed but arbitrary $0 \leq t_{1} < t_{2} < \cdots < t_{m}$.
+
+% Source PDF p. 64
+
+\noindent\textbf{Remark 5.1.} In view of the above developments, an equivalent alternative definition of the homogeneous Poisson process X may be given by simply specifying a process having right-continuous and non-decreasing unit jump step functions as sample paths starting at $X_{0} = 0$, and having stationary independent Poisson distributed increments $X_{t} - X_{s}, s < t$, with mean $\lambda(t - s)$, for some $\lambda > 0$.
+
+\noindent\textbf{Remark 5.2.} A martingale characterization of the Poisson process is given in Chapter 15.
+
+The implicit order structure of the real numbers is both natural and essential for the previous definition of the Poisson process on $\Lambda = [0, \infty)$ in terms of a sequence of i.i.d. exponential inter-arrival times. However, one may extract certain basic structure, in particular the independence of the numbers of points in disjoint regions, for an extension of the model to the random occurrence of points in higher dimensional (unordered) spaces. To motivate the extension, consider again the Poisson process $X = \{X_{t} : t \geq 0\}$ on $\Lambda = [0, \infty)$ in terms of the corresponding random counting measure M defined on the Borel $\sigma$-field $\mathcal{B}(\Lambda)$ by regarding X as its distribution function, i.e.,
+
+\[
+\volumeformula{M (a, b ] = X _ {b} - X _ {a}, \quad 0 \leq a \leq b.}\tag{5.18}
+\]
+
+Equivalently $M(dt) = \sum_{n=1}^{\infty} \delta_{A_n}(dt)$, where $A_1 = T_0, A_2 = T_0 + T_1, \ldots$, (Exercise 6). That is, the random points $A_1, A_2, \ldots$ distributed in $\Lambda$ may be represented in terms of the random atoms of the counting measure M.
+
+To proceed with the general definition of a Poisson random field, let $(\Lambda, \mathcal{L}, \rho)$ be a measure space with an arbitrary non-negative sigma-finite measure $\rho(ds)$. Let M denote the space of all non-negative, integer-valued measures on $(\Lambda, \mathcal{L})$ and give M the $\sigma$-field $F_{M}$ generated by sets of the form $\{\mu \in M : \mu(B) = n\}$ for $B \in L$, and integral $n \geq 0$ or $n = \infty$.
+\par
+% Source PDF p. 64
+
+\noindent\textbf{Definition 5.1.} The random field $M = \{M(B) : B \in \mathcal{L}\}$ defined on a probability space $(\Omega, \mathcal{F}, P)$ is called the Poisson random field with intensity $\rho(dx)$ if
+
+1. $M: \Omega \to \mathcal{M}$ is measurable with respect to the designated $\sigma$-fields $\mathcal{F}$ and $\mathcal{F}_{\mathcal{M}}$, respectively.
+
+2. For each $B \in \mathcal{L}$ such that $\rho(B) < \infty$, $P(M(B) = n) = \frac{\rho(B)^n}{n!} e^{-\rho(B)}$, $n = 0, 1, \ldots$. If $\rho(B) = \infty$, then $M(B) = \infty$ a.s.
+
+3. For pairwise disjoint sets $B_{k}, k = 1, \ldots, n$ in $\mathcal{L}, n \geq 1$, the random variables $M(B_{1}), \ldots, M(B_{n})$ are independent.
+
+As a special case this definition includes the inhomogeneous Poisson process on $\Lambda = [0,\infty)$, or even $\Lambda = \mathbf{R}$, with non-constant intensity $\rho(dx) = \lambda(x)dx$ for a non-negative (measurable) function $\lambda$ on $\Lambda$; see Exercise 14.
+
+The problem now is to show that a Poisson random field exists on a given $\sigma$-finite measure space $(\varLambda, \mathcal{L}, \rho)$.
+\par
+% Source PDF p. 65
+
+\noindent\textbf{Theorem 5.4.} Let $(\Lambda, \mathcal{L}, \rho)$ be a $\sigma$-finite measure space, $\rho \neq 0$. Then there is a Poisson random field M on $\Lambda$ with intensity $\rho$.
+
+\noindent\textbf{Proof.} Since $\rho$ is $\sigma$-finite there is a collection of disjoint measurable subsets $\Lambda_1, \Lambda_2, \ldots$ of $\Lambda$ with $0 < \rho(\Lambda_j) < \infty, j \geq 1$, and $\Lambda = \cup_{j=1}^{\infty} \Lambda_j$. Using the Kolmogorov extension theorem, construct a probability space $(\Omega, \mathcal{F}, P)$ with a sequence $X_1, X_2, \ldots$ of independent Poisson distributed random variables with respective means $\rho(\Lambda_j), j \geq 1$, and, for each $j \geq 1$, a sequence of i.i.d. random variables $A_1^{(j)}, A_2^{(j)}, \ldots$, also independent of $X_1, X_2, \ldots$, such that $A_i^{(j)}$ is distributed on $\Lambda_j$ according to the probability distribution $\rho(dx) / \rho(\Lambda_j)$. Now, for $B \in \mathcal{L}$ define
+
+\[
+\volumeformula{M (B) = \sum_ {j = 1} ^ {\infty} \mathbf {1} [ X _ {j} \geq 1 ] \sum_ {k = 1} ^ {X _ {j}} \mathbf {1} [ A _ {k} ^ {(j)} \in B \cap \Lambda_ {j} ].}
+\]
+
+Note that $M(\cdot) = \lim_{N\to \infty}\sum_{j = 1}^{N}\mathbf{1}[X_j\geq 1]\sum_{k = 1}^{X_j}\delta_{A_k^{(j)}}(\cdot)$ is the a.s. limit of $\mathcal{F}_{\mathcal{M}}$ measurable maps of $\Omega$ into $\mathcal{M}$, and is therefore measurable. It is also a simple calculation to see that for disjoint sets $B_{1},\ldots ,B_{m}$ in $\mathcal{L}$ one has for any positive $r_1,\dots ,r_m$ that (Exercise 5)
+
+\[
+\volumeformula{\mathbb {E} \exp \{- \sum_ {i = 1} ^ {m} r _ {i} M (B _ {i}) \} = \prod_ {i = 1} ^ {m} \exp \{(e ^ {- r _ {i}} - 1) \rho (B _ {i}) \},}\tag{5.19}
+\]
+
+since the factors $\exp\{-r_{i}M(B_{i})\}$ are independent for $i=1,2,\ldots,m$.
+\par
+% Source PDF p. 65
+
+\noindent\textbf{Example 1.} Suppose that M is a non-homogeneous Poisson process on $\Lambda = R$ with intensity measure $\rho(dx) = e^{-x} dx$. Then let us observe that since $\int_{0}^{\infty} e^{-x} dx < \infty$, there is a right-most occurrence, say $T_{max}$, for M. Specifically one has
+
+\[
+\volumeformula{\mathbb {E} M (0, \infty) = \int_ {0} ^ {\infty} \rho (x) d x <   \infty ,}
+\]
+
+and therefore $M(0, \infty) < \infty$ with probability one. Since there is a.s. at most a finite number of occurrences to the right of 0, there must be a largest one. The distribution is easily calculated by
+
+\[
+\volumeformula{P (T _ {\max} \leq x) = P (M (x, \infty) = 0) = \exp \{- e ^ {- x} \}, \quad x \in \mathbb {R}.}
+\]
+
+This is referred to as the standard Gumbel or Frechet extreme value distribution.
+
+Although time-inhomogeneous Poisson processes occur naturally in various counting scenarios, for example, as a result of seasonality in rain shower counts, rush-hours in traffic accident counts, etc., the inhomogeneity may be removed by a change of time-scale.
+\par
+% Source PDF p. 66
+
+\noindent\textbf{Proposition 5.5} (Homogenization of the Poisson Process). Suppose that $\mathbf{X} = \{X_t : t \geq 0\}$ is an inhomogeneous Poisson process with intensity measure $\rho(dt) = \rho(t)dt$ on $\Lambda = [0, \infty)$. If $\rho(t)$ is strictly positive and $\int_0^\infty \rho(s)ds = \infty$, then there is a time-change function $\tau : [0, \infty) \to [0, \infty)$ such that $\tilde{\mathbf{X}} = \{X_{\tau(t)} : t \geq 0\}$ is a Poisson process with (constant) unit intensity with respect to Lebesgue measure.
+
+\noindent\textbf{Proof.} The function $\gamma(t) = \int_0^t \rho(s) ds, t \geq 0$, is continuous, one-to-one, and onto $[0, \infty)$. Define $\tau(t) = \gamma^{-1}(t), t \geq 0$. From here it is simple to check that $\tilde{\mathbf{X}}$ has non-decreasing sample paths with non-negative, independent Poisson distributed increments with, $\tilde{X}_0 = 0$, $\mathbb{E}(\tilde{X}_t - \tilde{X}_s) = t - s, 0 \leq s < t$.
+
+In another direction, the Poisson process leads to a natural continuous parameter generalization of the random walk as follows.
+\par
+% Source PDF p. 66
+
+\noindent\textbf{Definition 5.2.} Let $N = \{N_t : t \geq 0\}$ be a homogeneous Poisson process and let $Y_1, Y_2, \ldots$ be an i.i.d. sequence in $\mathbb{R}^n$, independent of $X$. Then the process $X_t = \sum_{j=1}^{N_t} Y_j$ is referred to as a compound Poisson process on $\mathbb{R}^n$.
+
+The sample paths of the compound Poisson process can be depicted as in Figure 1.1, but with the +1 unit increments now replaced by realizations of $Y_{1}, Y_{2}, \ldots$ in the up or down directions according to their positive or negative values, respectively.
+
+The compound Poisson process enjoys many interesting properties inherited from the random walk and the Poisson process that are delineated in exercises. In particular, one can readily check the following property (Exercise) of the distribution $Q_{t}$ of $X_{t}$ for each t:
+\par
+% Source PDF p. 66
+
+\noindent\textbf{Definition 5.3.} A probability distribution Q on the Borel $\sigma$-field of R is said to be infinitely divisible if for each integer $n \geq 1$ there is a probability distribution $Q_{n}$ such that Q is the n-fold convolution $Q = Q^{*n}$.
+\par
+% Source PDF p. 66
+
+\noindent\textbf{Proposition 5.6.} The compound Poisson process X is a process with stationary, independent increments. For each t > 0, the distribution of $X_{t}$ is infinitely divisible.
+
+Along these same lines note that, given $N_{t}$, the conditional distribution of $X_{t}$ is given by an $N_{t}$-fold convolution of the distribution Q of $Y_{1}$. In particular, denoting the (unconditional) distribution of $X_{t}$ by $Q_{t}$, one has the “continuous convolution property”
+\par
+% Source PDF p. 66
+
+\noindent\textbf{Proposition 5.7.}
+
+\[
+\volumeformula{Q _ {t + s} = Q _ {t} * Q _ {s}, \quad s, t \geq 0.}\tag{5.20}
+\]
+
+\noindent\textbf{Proof.} Simply condition on $N_{t+s}$, apply the binomial theorem, and make a change of variable in the sum as follows: For $B \in \mathcal{B}(\mathbb{R}^{n})$,
+
+\[
+\volumeformula{Q _ {t + s} (B) = \mathbb {E} Q ^ {* N _ {t + s}} (B)}
+\]
+
+% Source PDF p. 67
+
+\[
+\volumeformula{\begin{array}{l} = \sum_ {k = 0} ^ {\infty} Q ^ {* k} (B) \frac {\lambda^ {k} (t + s) ^ {k}}{k !} e ^ {- \lambda (t + s)} \\ = \sum_ {k = 0} ^ {\infty} \frac {\lambda^ {k}}{k !} Q ^ {* k} (B) \sum_ {j = 0} ^ {k} \binom {k} {j} t ^ {j} e ^ {- \lambda t} s ^ {k - j} e ^ {- \lambda s} \\ = \big (\sum_ {j = 0} ^ {\infty} \frac {(\lambda t) ^ {j}}{j !} Q ^ {* j} e ^ {- \lambda t} * \sum_ {i = 0} ^ {\infty} \frac {(\lambda s) ^ {i}}{i !} Q ^ {* i} e ^ {- \lambda s} \big) (B) \\ = Q _ {t} * Q _ {s} (B). \end{array}}\tag{5.21}
+\]
+
+Here the factorization $Q^{*k} = Q^{*j}Q^{*(k - j)}$ is used as well.
+
+This structure leads to a special representation of the characteristic function of $X_{t}$, referred to as a Lévy–Khinchine formula, as follows (Exercise 16).
+\par
+% Source PDF p. 67
+
+\noindent\textbf{Proposition 5.8.} For the compound Poisson process X one has
+
+\[
+\volumeformula{\mathbb {E} e ^ {i \xi X _ {t}} = \exp \{\int_ {\mathbb {R} ^ {k}} (e ^ {i \xi y} - 1) \nu_ {t} (d y) \}, \quad \xi \in \mathbb {R} ^ {n},}
+\]
+
+where $\nu_{t}(dy) = \lambda tQ(dy)$, and $Q$ is the distribution of $Y_{1}$.
+\par
+

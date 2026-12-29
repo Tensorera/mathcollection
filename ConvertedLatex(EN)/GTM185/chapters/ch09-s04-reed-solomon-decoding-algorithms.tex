@@ -1,0 +1,466 @@
+\section*{§4 Reed-Solomon Decoding Algorithms}\addcontentsline{toc}{section}{§4 Reed-Solomon Decoding Algorithms}
+% Source PDF p. 491
+
+The syndrome decoding method that we described in §2 can be applied to decode any linear code. However, as noted there, for codes with large codimension n - k, a very large amount of information must be stored to carry it out. In this section, we will see that there are much better methods available for the Reed-Solomon codes introduced in §3—methods which exploit their extra algebraic structure. Several different but related decoding algorithms for these codes have been considered. One well-known method is due to Berlekamp and Massey (see [Bla]). With suitable modifications, it also applies to the larger class of BCH codes mentioned in §3, and it is commonly used in practice. Other algorithms paralleling the Euclidean algorithm for the GCD of two polynomials have also been considered. Our presentation will follow two papers of Fitzpatrick ([Fit1], [Fit2]) which show how Gröbner bases for modules over polynomial rings (see Chapter 5) can be used to give a framework for the computations involved. Decoding algorithms for m-dimensional cyclic codes using similar ideas have been considered by Sakata ([Sak]), Heegard-Saints ([HeS]) and others.
+
+To begin, we introduce some notation. We fix a field $F_{q}$ and a primitive element $\alpha$, and consider the Reed-Solomon code $C \subset \mathbb{F}_{q}/\langle x^{q-1} - 1\rangle$ given by a generator polynomial
+
+\[
+g = (x - \alpha) \cdot \cdot \cdot (x - \alpha^ {d - 1})
+\]
+
+of degree $d - 1$. By Proposition (3.7), we know that the dimension of $C$ is $k = q - d$, and the minimum distance of $C$ is $d$. For simplicity we will assume that $d$ is odd: $d = 2t + 1$. Then by Proposition (2.1), any error vector of weight $t$ or less should be correctable.
+
+Let $c = \sum_{j=0}^{q-2} c_j x^j$ be a codeword of $C$. Since $C$ has generator polynomial $g(x)$, this means that in $\mathbb{F}_q[x]$, $c$ is divisible by $g$. Suppose that $c$ is transmitted, but some errors are introduced, so that the received word is $y = c + e$ for some $e = \sum_{i \in I} e_i x^i$. $I$ is called the set of error locations and the coefficients $e_i$ are known as the error values. To decode, we must solve the following problem.
+
+\textbf{(4.1) Problem.} Given a received word y, determine the set of error locations I and the error values $e_{i}$. Then the decoding function will return $E^{-1}(y - e)$.
+
+The set of values $E_{j} = y(\alpha^{j}), j = 1, \ldots, d - 1$, serves the same purpose as the syndrome of the received word for a general linear code. (It is not the same thing though—the direct analog of the syndrome would be the remainder on division by the generator. See Exercise 7 below.) First, we can determine whether errors have occurred by computing the values $E_{j}$. If $E_{j} = y(\alpha^{j}) = 0$ for all $j = 1, \ldots, d - 1$, then $y$ is divisible by $g$. Assuming the error vector has a weight at most $t$, $y$ must be the codeword we intended to send. If some $E_{j} \neq 0$, then there are errors and we can try to use the information included in the $E_{j}$ to solve Problem (4.1). Note that the $E_{j}$ are the values of the error polynomial for $j = 1, \ldots, d - 1$:
+
+% Source PDF p. 492
+
+\[
+E _ {j} = y (\alpha^ {j}) = c (\alpha^ {j}) + e (\alpha^ {j}) = e (\alpha^ {j}),
+\]
+
+since c is a multiple of g. (As in Exercise 10 from §3, we could also think of the $E_{j}$ as a portion of the transform of the error polynomial.) The polynomial
+
+\[
+S (x) = \sum_ {j = 1} ^ {d - 1} E _ {j} x ^ {j - 1}
+\]
+
+is called the syndrome polynomial for y. Its degree is d - 2 or less. By extending the definition of $E_{j} = e(\alpha^{j})$ to all exponents j we can also consider the formal power series
+
+\[
+E (x) = \sum_ {j = 1} ^ {\infty} E _ {j} x ^ {j - 1}.\tag{4.2}
+\]
+
+(Since $\alpha^{q} = \alpha$, the coefficients in E are periodic, with period at most q, and consequently E is actually the series expansion of a rational function of x; see (4.3) below. One can also solve the decoding problem by finding the recurrence relation of minimal order on the coefficients in E. For the basics of this approach see Exercise 6 below.)
+
+Suppose we knew the error polynomial e. Then
+
+\[
+E _ {j} = \sum_ {i \in I} e _ {i} (\alpha^ {j}) ^ {i} = \sum_ {i \in I} e _ {i} (\alpha^ {i}) ^ {j}.
+\]
+
+By expanding in formal geometric series, $E(x)$ from (4.2) can be written as
+
+\[
+\begin{array}{c} E (x) = \sum_ {i \in I} \frac {e _ {i} \alpha^ {i}}{(1 - \alpha^ {i} x)} \\ = \frac {\Omega (x)}{\Lambda (x)}, \end{array}\tag{4.3}
+\]
+
+where
+
+\[
+\Lambda = \prod_ {i \in I} (1 - \alpha^ {i} x)
+\]
+
+% Source PDF p. 493
+
+and
+
+\[
+\Omega = \sum_{i\in I}e_{i}\alpha^{i}\prod_{\substack{j\neq i\\ j\in I}}(1 - \alpha^{j}x).
+\]
+
+The roots of $\Lambda$ are precisely the $\alpha^{-i}$ for $i \in I$. Since the error locations can be determined easily from these roots, we call $\Lambda$ the error locator polynomial. Turning to the numerator $\Omega$, we see that
+
+\[
+\deg (\Omega) \leq \deg (\Lambda) - 1.
+\]
+
+In addition,
+
+\[
+\Omega (\alpha^ {- i}) = e _ {i} \alpha^ {i} \prod_ {j \neq i, j \in I} (1 - \alpha^ {j} \alpha^ {- i}) \neq 0.
+\]
+
+Hence $\Omega$ has no roots in common with $\Lambda$. From this we deduce the important observation that the polynomials $\Omega$ and $\Lambda$ must be relatively prime.
+
+Similarly, if we consider the “tail” of the series E,
+
+\[
+\begin{array}{c} E (x) - S (x) = \sum_ {j = d} ^ {\infty} \left(\sum_ {i \in I} e _ {i} (\alpha^ {i}) ^ {j}\right) x ^ {j - 1} \\ = x ^ {d - 1} \cdot \frac {\Gamma (x)}{\Lambda (x)}, \end{array}\tag{4.4}
+\]
+
+where
+
+\[
+\Gamma = \sum_{i\in I}e_{i}\alpha^{id}\prod_{\substack{j\neq i\\ j\in I}}(1 - \alpha^{j}x).
+\]
+
+The degree of $\Gamma$ is also at most $\deg (\Lambda) - 1$.
+
+Combining (4.3) and (4.4), and writing d - 1 = 2t we obtain the relation
+
+\[
+\Omega = \Lambda S + x ^ {2 t} \Gamma .\tag{4.5}
+\]
+
+For some purposes, it will be more convenient to regard (4.5) as a congruence. The equation (4.5) implies that
+
+\[
+\Omega \equiv \Lambda S \bmod x ^ {2 t}.\tag{4.6}
+\]
+
+Conversely, if (4.6) holds, there is some polynomial $\Gamma$ such that (4.5) holds. The congruence (4.6), or sometimes its explicit form (4.5), is called the key equation for decoding.
+
+The derivation of the key equation (4.6) assumed e was known. But now consider the situation in an actual decoding problem, assuming an error vector of weight at most t. Given the received word y, S is computed. The key equation (4.6) is now viewed as a relation between the known polynomials $S, x^{2t}$, and the unknowns $\Omega, \Lambda$. Suppose a solution $(\overline{\Omega}, \overline{\Lambda})$ of the key equation is found, which satisfies the following degree conditions:
+
+% Source PDF p. 494
+
+\[
+\left\{ \begin{array}{l} \deg (\overline {{\Lambda}}) \leq t \\ \deg (\overline {{\Omega}}) <   \deg (\overline {{\Lambda}}) \end{array} \right.\tag{4.7}
+\]
+
+and in which $\overline{\Omega},\overline{\Lambda}$ are relatively prime. We claim that in such a solution $\overline{\Lambda}$ must be a factor of $x^{q-1}-1$, and its roots give the inverses of the error locations. This is a consequence of the following uniqueness statement.
+
+\textbf{(4.8) Theorem.} Let S be the syndrome polynomial corresponding to a received word y with an error of weight at most t. Up to a constant multiple, there exists a unique solution $(\Omega,\Lambda)$ of (4.6) that satisfies the degree conditions (4.7), and in which $\Omega$ and $\Lambda$ are relatively prime.
+
+\textbf{PROOF.} As above, the actual error locator $\Lambda$ and the corresponding $\Omega$ give one such solution. Let $(\overline{\Omega},\overline{\Lambda})$ be any other. From the congruences
+
+\[
+\begin{array}{l} \overline {{\Omega}} \equiv \overline {{\Lambda}} S \bmod x ^ {2 t} \\ \Omega \equiv \Lambda S \bmod x ^ {2 t}, \end{array}
+\]
+
+multiplying the second by $\overline{\Lambda}$, the first by $\Lambda$ and subtracting, we obtain
+
+\[
+\overline {{\Omega}} \Lambda \equiv \Omega \overline {{\Lambda}} \bmod x ^ {2 t}.
+\]
+
+Since the degree conditions (4.7) are satisfied for both solutions, both sides of this congruence are actually polynomials of degree at most 2t - 1, so it follows that
+
+\[
+\overline {{\Omega}} \Lambda = \Omega \overline {{\Lambda}}.
+\]
+
+Since $\Lambda$ and $\Omega$ are relatively prime, and similarly for $\overline{\Lambda}$ and $\overline{\Omega}$, $\Lambda$ must divide $\overline{\Lambda}$ and vice versa. Similarly for $\Omega$ and $\overline{\Omega}$. As a result, $\Lambda$ and $\overline{\Lambda}$ differ at most by a constant multiple. Similarly for $\Omega$ and $\overline{\Omega}$, and the constants must agree.
+
+Given a solution of (4.6) for which the conditions of Theorem (4.8) are satisfied, working backwards, we can determine the roots of $\overline{\Lambda}=0$ in $F_{q}^{*}$, and hence the error locations—if $\alpha^{-i}$ appears as a root, then $i\in I$ is an error location. Finally, the error values can be determined by the following observation.
+\par
+% Source PDF p. 494
+
+\begin{exercise}
+\textbf{Exercise 1.} Let $(\Omega, \Lambda)$ be the solution of (4.6) in which the actual error locator polynomial $\Lambda$ (with constant term 1) appears. If $i \in I$, show that
+
+\[
+\Omega (\alpha^ {- i}) = \alpha^ {i} e _ {i} \chi_ {i} (\alpha^ {- i}),
+\]
+
+where $\chi_{i}=\prod_{j\neq i}(1-\alpha^{j}x)$. Hence we can solve for $e_{i}$, knowing the error locations. The resulting expression is called the Forney formula for the error value.
+
+% Source PDF p. 495
+
+\end{exercise}
+Theorem (4.8) and the preceding discussion show that solving the decoding problem (4.1) can be accomplished by solving the key equation (4.6). It is here that the theory of module Gröbner bases can be applied to good effect. Namely, given the integer t and $S \in F_{q}[x]$, consider the set of all pairs $(\Omega, \Lambda) \in \mathbb{F}_{q}[x]^{2}$ satisfying (4.6):
+
+\[
+K = \{(\Omega , \Lambda): \Omega \equiv \Lambda S \bmod x ^ {2 t} \}.
+\]
+\par
+% Source PDF p. 495
+
+\begin{exercise}
+\textbf{Exercise 2.} Show that K is a $F_{q}[x]$-submodule of $F_{q}[x]^{2}$. Also show that every element of K can be written as a combination (with polynomial coefficients) of the two generators
+
+\[
+g _ {1} = (x ^ {2 t}, 0) \text {   and   } g _ {2} = (S, 1).\tag{4.9}
+\]
+
+\textbf{Hint:} For the last part it may help to consider the related module
+
+\[
+\overline {{K}} = \{(\Omega , \Lambda , \Gamma): \Omega = \Lambda S + x ^ {2 t} \Gamma \}
+\]
+
+and the elements $(\Omega, \Lambda, \Gamma) = (x^{2t}, 0, 1), (S, 1, 0)$ in $\overline{K}$.
+
+\end{exercise}
+The generators for K given in (4.9) involve only the known polynomials for the decoding problem with syndrome S. Following Fitzpatrick, we will now show that (4.9) is a Gröbner basis for K with respect to one monomial order on $F_{q}[x]^{2}$. Moreover, one of the special solutions $(\Lambda,\Omega)\in K$ given by Theorem (4.8) is guaranteed to occur in a Gröbner basis for K with respect to a second monomial order on $F_{q}[x]^{2}$. These results form the basis for two different decoding methods that we will indicate.
+
+To prepare for this, we need to begin by developing some preliminary facts about submodules of $F_{q}[x]^{2}$ and monomial orders. The situation here is very simple compared to the general situation studied in Chapter 5. We will restrict our attention to submodules $M \subset F_{q}[x]^{2}$ such that the quotient $F_{q}[x]^{2}/M$ is finite-dimensional as a vector space over $F_{q}$. We will see below that this is always the case for the module K with generators as in (4.9). There is a characterization of these submodules that is very similar to the Finiteness Theorem for quotients $k[x_{1},\ldots,x_{n}]/I$ from Chapter 2, §2.
+
+\textbf{(4.10) Proposition.} Let k be any field, and let M be a submodule of $k[x]^{2}$. Let > be any monomial order on $k[x]^{2}$. Then the following conditions are equivalent:
+
+a. The $k$-vector space $k[x]^2 / M$ is finite-dimensional.
+
+b. $\langle\mathrm{LT}_{>}(M)\rangle$ contains elements of the form $x^{u}e_{1}=(x^{u},0)$ and $x^{v}e_{2}=(0,x^{v})$ for some $u,v\geq0$.
+
+\textbf{PROOF.} Let G be a Gröbner basis for M with respect to the monomial order >. As in the ideal case, the elements of $k[x]^{2}/M$ are linear combinations of monomials in the complement of $\langle\mathrm{LT}_{>}(\mathcal{M})\rangle$. There is a finite number of such monomials if and only if $\langle\mathrm{LT}_{>}(\mathcal{M})\rangle$ contains multiples of both $e_{1}$ and $e_{2}$.
+
+% Source PDF p. 496
+
+Every submodule we consider from now on in this section will satisfy the equivalent conditions in $(4.10)$, even if no explicit mention is made of that fact.
+
+The monomial orders that come into play in decoding are special cases of weight orders on $F_{q}[x]^{2}$. They can also be described very simply “from scratch” as follows.
+
+\textbf{(4.11) Definition.} Let $r \in Z$, and define an order $>_{r}$ by the following rules. First, $x^{m}e_{i} >_{r} x^{n}e_{i}$ if m > n and i = 1 or 2. Second, $x^{m}e_{2} >_{r} x^{n}e_{1}$ if and only if $m + r \geq n$.
+
+For example, with r = 2, the monomials in $k[x]^{2}$ are ordered by $>_{2}$ as follows:
+
+\[
+\mathbf {e} _ {1} <   _ {2} x \mathbf {e} _ {1} <   _ {2} x ^ {2} \mathbf {e} _ {1} <   _ {2} \mathbf {e} _ {2} <   _ {2} x ^ {3} \mathbf {e} _ {1} <   _ {2} x \mathbf {e} _ {2} <   _ {2} x ^ {4} \mathbf {e} _ {1} <   _ {2} \dots .
+\]
+\par
+% Source PDF p. 496
+
+\begin{exercise}
+\textbf{Exercise 3.}
+
+a. Show that $>_{r}$ defines a monomial order on $k[x]^{2}$ for each $r \in \mathbb{Z}$.
+
+b. How are the monomials in $k[x]^2$ ordered under $>_{-2}$?
+
+c. Show that the $>_{0}$ and $>_{-1}$ orders coincide with TOP (term over position) orders as introduced in Chapter 5 (for different orderings of the standard basis).
+
+d. Are the POT (position over term) orders special cases of the $>_{r}$ orders?
+Why or why not?
+
+\end{exercise}
+Gröbner bases for submodules with respect to the $>_{r}$ orders have very special forms.
+
+\textbf{(4.12) Proposition.} Let M be a submodule of $k[x]^{2}$, and fix $r \in Z$. Assume $\langle_{\mathrm{LT}_{>r}}(M)\rangle$ is generated by $x^{u}\mathbf{e}_{1} = (x^{u}, 0)$ and $x^{v}\mathbf{e}_{2} = (0, x^{v})$ for some $u, v \geq 0$. Then a subset $G \subset M$ is a reduced Gröbner basis of M with respect to $>_{r}$ if and only if $\mathcal{G} = \{g_{1} = (g_{11}, g_{12}), g_{2} = (g_{21}, g_{22})\}$, where the $g_{i}$ satisfy the following two properties:
+
+a. $\mathrm{LT}(g_1) = x^u\mathbf{e}_1$ (in $g_{11}$), and $\mathrm{LT}(g_2) = x^v\mathbf{e}_2$ (in $g_{22}$) for $u, v$ as above.
+b. $\deg(g_{21}) < u$ and $\deg(g_{12}) < v$.
+
+\textbf{PROOF.} Suppose G is a subset of M satisfying conditions a,b. By a, the leading terms of the elements of G generate $\langle\mathrm{LT}(M)\rangle$, so by definition G is a Gröbner basis for M. Condition b implies that no terms in $g_{1}$ can be removed by division with respect to $g_{2}$ and vice versa, so G is reduced. Conversely, if G is a reduced Gröbner basis for M with respect to $>_{r}$ it must contain exactly two elements. Numbering the generators $g_{1}$ and $g_{2}$ as above condition a must hold. Finally b must hold if G is reduced. (Note, fixing the leading terms in $g_{1}$ and $g_{2}$ implies that the other components satisfy $\deg(g_{12}) + r < u$ and $\deg(g_{21}) \leq v + r$.
+
+% Source PDF p. 497
+
+An immediate, but important, consequence of Proposition (4.12) is the following observation.
+
+\textbf{(4.13) Corollary.} Let $\mathcal{G} = \{(S,1),(x^{2t},0)\}$ be the generators for the module K of solutions of the key equation in the decoding problem with syndrome S. Then G is a Gröbner basis for K with respect to the order $>_{\deg(S)}$.
+
+Note $\mathrm{LT}_{\mathrm{deg}(S)}((S,1))=(0,1)=\mathbf{e}_{2}$, so the module of solutions of the key equation always satisfies the finiteness condition from Proposition (4.10). We leave the proof of Corollary (4.13) as an exercise for the reader.
+
+The final general fact we will need to know is another consequence of the definition of a Gröbner basis. First we introduce some terminology.
+
+\textbf{(4.14) Definition.} Let $M$ be a nonzero submodule of $k[x]^2$. A minimal element of $M$ with respect to a monomial order $>$ is a $g \in M \setminus \{0\}$ such that $\mathrm{LT}(g)$ is minimal with respect to $>$.
+
+For instance, from (4.13), $(S,1)$ is minimal with respect to the order $>_{\mathrm{deg}(S)}$ in $\langle (S,1),(x^{2t},0)\rangle$ since
+
+\[
+\mathbf {e} _ {2} = \operatorname{LT} ((S, 1)) <   _ {\deg (S)} \operatorname{LT} ((x ^ {2 t}, 0)) = x ^ {2 t} \mathbf {e} _ {1},
+\]
+
+and these leading terms generate $\langle \mathrm{LT}(K)\rangle$ for the $>\mathrm{deg}(S)$ order.
+\par
+% Source PDF p. 497
+
+\begin{exercise}
+\textbf{Exercise 4.} Show that minimal elements of $M \subset k[x]^2$ are unique, up to a nonzero constant multiple.
+
+\end{exercise}
+As in the example above, once we fix an order $>_{r}$, a minimal element for M with respect to that order is guaranteed to appear in a Gröbner basis for M with respect to $>_{r}$.
+
+\textbf{(4.15) Proposition.} Fix any $>_{r}$ order on $k[x]^{2}$, and let M be a submodule. Every Gröbner basis for M with respect to $>_{r}$ contains a minimal element of M with respect to $>_{r}$.
+
+We leave the easy proof to the reader. Now we come to the main point. The special solution of the key equation (4.6) guaranteed by Theorem (4.8) can be characterized as the minimal element of the module K with respect to a suitable order.
+
+\textbf{(4.16) Proposition.} Let $g = (\overline{\Omega}, \overline{\Lambda})$ be a solution of the key equation satisfying the degree conditions (4.7) and with components relatively prime (which is unique up to constant multiple by Theorem (4.8)). Then $g$ is a minimal element of $K$ under the $>_{-1}$ order.
+
+% Source PDF p. 498
+
+\textbf{PROOF.} An element $\overline{g} = (\overline{\Omega}, \overline{\Lambda}) \in K$ satisfies $\deg(\overline{\Lambda}) > \deg(\overline{\Omega})$ if and only if its leading term with respect to $>_{-1}$ is a multiple of $e_{2}$. The elements of K given by Theorem (4.8) have this property and have minimal possible $\deg(\Lambda)$, so their leading term is minimal among leading terms which are multiples of $e_{2}$.
+
+Aiming for a contradiction now, suppose that $\overline{g}$ is not minimal, or equivalently that there is some nonzero $h = (A, B)$ in K such that $\mathrm{LT}(h) <_{-1} \mathrm{LT}(\overline{g})$. Then by the remarks above, $\mathrm{LT}(h)$ must be a multiple of $e_{1}$, that is, it must appear in A, so
+
+\[
+\deg (\overline {{\Lambda}}) > \deg (A) \geq \deg (B).\tag{4.17}
+\]
+
+But both h and $\overline{g}$ are solutions of the key equation:
+
+\[
+\begin{array}{r l} & A \equiv S B \bmod x ^ {2 t} \\ & \overline {{\Omega}} \equiv S \overline {{\Lambda}} \bmod x ^ {2 t}. \end{array}
+\]
+
+Multiplying the second congruence by $B$, the first by $\overline{\Lambda}$, and subtracting, we obtain
+
+\[
+\overline {{\Lambda}} A \equiv B \overline {{\Omega}} \bmod x ^ {2 t}.\tag{4.18}
+\]
+
+We claim this contradicts the inequalities on degrees above. Recall that $\deg(\overline{\Lambda}) \leq t$ and $\deg(\overline{\Omega}) < \deg(\overline{\Lambda})$, hence $\deg(\overline{\Omega}) \leq t - 1$. But from (4.17), it follows that $\deg(A) \leq t - 1$. The product on the left of (4.18) has degree at most 2t - 1, and the product on the right side has degree strictly less than the product on the left. But that is absurd. \ensuremath{\square}
+
+Combining (4.16) and (4.15), we see that the special solution of the key equation that we seek can be found in a Gröbner basis for K with respect to the $>_{-1}$ order. This gives at least two possible ways to proceed in decoding.
+
+1. We could use the generating set
+
+\[
+\{(S, 1), (x ^ {2 t}, 0) \}
+\]
+
+for $K$, apply Buchberger's algorithm (or a suitable variant adapted to the special properties of modules over the one variable polynomial ring $\mathbb{F}_q[x]$), and compute a Gröbner basis for $K$ with respect to $>_{-1}$ directly. Then the minimal element $\overline{g}$ which solves the decoding problem will appear in the Gröbner basis.
+
+2. Alternatively, we could make use of the fact recorded in Corollary (4.13). Since $\mathcal{G} = \{(S, 1), (x^{2t}, 0)\}$ is already a Gröbner basis for K with respect to another order, and $F_{q}[x]^{2}/M$ is finite-dimensional over $F_{q}$, we can use an extension of the FGLM Gröbner basis conversion algorithm from §3 of Chapter 2 (see [Fit2]) to convert $\{(S, 1), (x^{2t}, 0)\}$ into a Gröbner basis
+
+% Source PDF p. 499
+
+$G'$ for the same module, but with respect to the $>_{-1}$ order. Then as in approach 1, the minimal element in K will be an element of $G'$.
+
+Yet another possibility would be to build up to the desired solution of the key equation inductively, solving the congruences
+
+\[
+\Omega \equiv \Lambda S \bmod x ^ {\ell}
+\]
+
+for $\ell=1,2,\ldots,2t$ in turn. This approach gives one way to understand the operations from the Berlekamp-Massey algorithm mentioned above. See [Fit1] for a Gröbner basis interpretation of this method.
+
+Of the two approaches detailed above, a deeper analysis shows that the first approach is more efficient for long codes. But both are interesting from the mathematical standpoint. We will discuss the second approach in the text to conclude this section, and indicate how the first might proceed in the exercises. One observation we can make here is that the full analog of the FGLM algorithm need not be carried out. Instead, we need only consider the monomials in $F_{q}[x]^{2}$ one by one in increasing $>_{-1}$ order and stop on the first instance of a linear dependence among the remainders of those monomials on division by G. Here is the algorithm (see [Fit2], Algorithm 3.5). It uses a subalgorithm called nextmonom which takes a monomial u and returns the next monomial after u in $F_{q}[x]^{2}$ in the $>_{-1}$ order. (Since we will stop after one element of the new Gröbner basis is obtained, we do not need to check whether the next monomial is a multiple of the leading terms of the other new basis elements as we did in the full FGLM algorithm in Chapter 2.)
+
+\textbf{(4.19) Proposition.} The following algorithm computes the minimal element of the module K of solutions of the key equation with respect to the $>_{-1}$ order.
+
+$Input: \mathcal{G} = \{(S, 1), (x^{2t}, 0)\}$
+
+Output: $(\overline{\Omega},\overline{\Lambda})$ minimal in $K = \langle \mathcal{G}\rangle$ with respect to $>_{-1}$
+
+Uses: Division algorithm with respect to G, using $>_{\deg(S)}$ order,
+
+nextmonom
+
+\[
+t _ {1} := (0, 1); R _ {1} := \overline {{t _ {1}}} ^ {\mathcal {G}}
+\]
+
+done := false
+
+WHILE done = false DO
+
+\[
+t _ {j + 1} := \text { nextmonom } (t _ {j})
+\]
+
+\[
+R _ {j + 1} := \overline {{t _ {j + 1}}} ^ {\mathcal {G}}
+\]
+
+IF there are $c_{i} \in F_{q}$ with $R_{j+1} = \sum_{i=1}^{j} c_{i} R_{i}$ THEN
+
+% Source PDF p. 500
+
+\[
+\begin{array}{c} (\overline {{\Omega}}, \overline {{\Lambda}}) := t _ {j + 1} - \sum_ {i = 1} ^ {j} c _ {i} t _ {i} \\ d o n e := t r u e \\ E L S E \\ j := j + 1 \end{array}
+\]
+\par
+% Source PDF p. 500
+
+\begin{exercise}
+\textbf{Exercise 5.} Prove that this algorithm always terminates and correctly computes the minimal element of $K = \langle G \rangle$ with respect to $>_{-1}$. Hint: See the proof of Theorem (3.4) in Chapter 2; this situation is simpler in several ways, though.
+
+\end{exercise}
+We illustrate the decoding method based on this algorithm with an example. Let C be the Reed-Solomon code over $F_{9}$, with
+
+\[
+g = (x - \alpha) (x - \alpha^ {2}) (x - \alpha^ {3}) (x - \alpha^ {4}),
+\]
+
+and $d = 5$. We expect to be able to correct any error vector of weight 2 or less. We claim that
+
+\[
+c = x ^ {7} + 2 x ^ {5} + x ^ {2} + 2 x + 1
+\]
+
+is a codeword for C. This follows for instance from a Maple computation such as this one. After initializing the field (a below is the primitive element $\alpha$ for $F_{9}$), setting c equal to the polynomial above, and g equal to the generator,
+
+\[
+\operatorname{Rem} (c, g, x) \mod 3;
+\]
+
+returns 0, showing that g divides c.
+
+Suppose that errors occur in transmission of c, yielding the received word
+
+\[
+y = x ^ {7} + \alpha x ^ {5} + (\alpha + 2) x ^ {2} + 2 x + 1.
+\]
+
+(Do you see where the errors occurred?) We begin by computing the syndrome S. Using Maple, we find $y(\alpha) = \alpha + 2$, $y(\alpha^{2}) = y(\alpha^{3}) = 2$, and $y(\alpha^{4}) = 0$. For example, the calculation of $y(\alpha)$ can be done simply by initializing the field, defining y as above, then computing
+
+\[
+\text { Normal } (\text { subs } (x = a, y)) \mod 3;
+\]
+
+So we have
+
+\[
+S = 2 x ^ {2} + 2 x + \alpha + 2.
+\]
+
+By Theorem (4.8), we need to consider the module $K$ of solutions of the key equation
+
+\[
+\Omega \equiv \Lambda S \bmod x ^ {4}.
+\]
+
+% Source PDF p. 501
+
+By Corollary (4.13), $\mathcal{G}=\{(x^{4},0),(2x^{2}+2x+\alpha+2,1)\}$ is the reduced Gröbner basis for K with respect to the order $>_{2}$. Applying Proposition (4.19), we find
+
+\[
+t _ {1} = (0, 1) \qquad R _ {1} = (x ^ {2} + x + 2 \alpha + 1, 0)
+\]
+
+\[
+t _ {2} = (1, 0) \qquad R _ {2} = (1, 0)
+\]
+
+\[
+t _ {3} = (0, x) R _ {3} = (x ^ {3} + x ^ {2} + (2 \alpha + 1) x, 0)
+\]
+
+\[
+t _ {4} = (x, 0) \qquad R _ {4} = (x, 0)
+\]
+
+\[
+t _ {5} = (0, x ^ {2}) R _ {5} = (x ^ {3} + (2 \alpha + 1) x ^ {2}, 0).
+\]
+
+Here for the first time we obtain a linear dependence:
+
+\[
+R _ {5} = - (\alpha R _ {1} + (\alpha + 1) R _ {2} + 2 R _ {3} + (\alpha + 1) R _ {4}).
+\]
+
+Hence,
+
+\[
+\alpha t _ {1} + (\alpha + 1) t _ {2} + 2 t _ {3} + (\alpha + 1) t _ {4} + t _ {5} = (\alpha + 1 + (\alpha + 1) x, \alpha + 2 x + x ^ {2})
+\]
+
+is the minimal element $(\overline{\Omega},\overline{\Lambda})$ of $K$ that we are looking for.
+
+The error locations are found by solving
+
+\[
+\overline {{\Lambda (x)}} = x ^ {2} + 2 x + \alpha = 0.
+\]
+
+Recall, by definition $\Lambda = \prod_{i \in I}(1 - \alpha^{i}x)$ has constant term 1, so we need to adjust constants to get the actual error locator polynomial and the correct $\Omega$ to use in the determination of the error values, using the Forney formula of Exercise 1. Dividing by $\alpha$, we obtain $\Lambda = (\alpha + 1)x^{2} + (2\alpha + 2)x + 1$. By factoring, or by an exhaustive search for the roots as in
+
+\[
+\begin{array}{l} \text { for   j   to   8   do } \\ \quad \text { Normal(subs(x = a\textasciicircum{}j,Lambda) mod 3; } \\ \text { end   do; } \end{array}
+\]
+
+we find that the roots are $x = \alpha^{3}$ and $x = \alpha^{6}$. Taking the exponents of the inverses gives the error locations: $(\alpha^{3})^{-1} = \alpha^{5}$ and $(\alpha^{6})^{-1} = \alpha^{2}$, so the errors occurred in the coefficients of $x^{2}$ and $x^{5}$. (Check the codeword c and the received word y above to see that this is correct.) Next, we apply Exercise 1 to obtain the error values. We have
+
+\[
+\Omega = (1 / \alpha) ((\alpha + 1) x + \alpha + 1) = (\alpha + 2) x + \alpha + 2.
+\]
+
+For the error location i = 2, for instance, we have $\chi_{2}(x) = 1 - \alpha^{5}x$, and
+
+\[
+\begin{array}{r} e _ {2} = \frac {\Omega (\alpha^ {- 2})}{\alpha^ {2} \chi_ {2} (\alpha^ {- 2})} \\ = \alpha + 1. \end{array}
+\]
+
+This also checks. The error value $e_{5} = \alpha + 1$ is determined similarly; to decode we subtract $e = (\alpha + 1)x^{5} + (\alpha + 1)x^{2}$ from y, and we recover the correct codeword.
+
+% Source PDF p. 502
+
+In the Exercises below, we will consider how (part of) a direct calculation of the Gröbner basis for K with respect to $>_{-1}$ can also be used for decoding. Other applications of computational commutative algebra to coding theory are discussed in [dBP1] and [dBP2].
+\par
+

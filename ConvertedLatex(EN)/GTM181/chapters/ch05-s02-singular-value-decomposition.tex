@@ -1,0 +1,180 @@
+\section*{5.2 Singular Value Decomposition}\addcontentsline{toc}{section}{5.2 Singular Value Decomposition}
+% Source PDF p. 93
+
+In the sequel we wish to introduce some of the basic concepts for the approximate solution of ill-conditioned linear systems. Our approach will be based on the singular value decomposition of a matrix A, which need not be a square matrix.
+
+For each $m \times n$ matrix A, representing an operator $A : C^{n} \to C^{m}$, the $n \times n$ matrix $A^{*}A$ is Hermitian and positive semidefinite (see Problem 5.9). Therefore, the eigenvalues of $A^{*}A$ are real and nonnegative (see Theorem 3.29). The nonnegative square roots of these eigenvalues are called the singular values of A.
+
+For the remainder of this chapter, by $(\cdot,\cdot)$ we denote the Euclidean scalar product in $C^{n}$. For an $m \times n$ matrix A of rank r, the nullspace
+
+% Source PDF p. 94
+
+$N(A) = \{x \in \mathbb{C}^n : Ax = 0\}$ has dimension $\dim N(A) = n - r$. We note that $A^*Au = 0$ implies that
+\[
+\left\| A u \right\|_{2} = (A u, A u) = (u, A^{*} A u) = 0;
+\]
+i.e., the nullspaces of A and $A^{*}A$ coincide. Hence $\dim N(A^{*}A) = n - r$, and therefore A has exactly r positive singular values $\mu$ (counted according to their geometric multiplicity, i.e., according to the dimension of the nullspace of $\mu^{2}I - A^{*}A$ ).
+\par
+% Source PDF p. 94
+
+\noindent\textbf{Theorem 5.4} Let A be an $m \times n$ matrix of rank r. Then there exist nonnegative numbers
+\[
+\mu_{1} \geq \mu_{2} \geq \dots \geq \mu_{r} > \mu_{r + 1} = \dots = \mu_{n} = 0
+\]
+and orthonormal vectors $u_1, \ldots, u_n \in \mathbb{C}^n$ and $v_1, \ldots, v_m \in \mathbb{C}^m$ such that
+\[
+A u_{j} = \mu_{j} v_{j}, \quad A^{*} v_{j} = \mu_{j} u_{j}, \quad j = 1, \dots , r,
+\]
+\[
+A u_{j} = 0, \quad j = r + 1, \dots , n,\tag{5.5}
+\]
+\[
+A^{*} v_{j} = 0, \quad j = r + 1, \dots , m.
+\]
+For each $x \in \mathbb{C}^n$ we have the singular value decomposition
+\[
+A x = \sum_{j = 1}^{r} \mu_{j} (x, u_{j}) v_{j}.\tag{5.6}
+\]
+Each system $(\mu_{j}, u_{j}, v_{j})$ with these properties is called a singular system of the matrix A.
+
+\noindent\emph{Proof.} The Hermitian and semipositive definite matrix $A^{*}A$ of rank r has n orthonormal eigenvectors $u_{1},\ldots,u_{n}$ with nonnegative eigenvalues
+\[
+A^{*} A u_{j} = \mu_{j}^{2} u_{j}, \quad j = 1, \dots , n,\tag{5.7}
+\]
+which we may assume to be ordered according to $\mu_{1} \geq \mu_{2} \geq \cdots \geq \mu_{r} > 0$ and $\mu_{r+1} = \cdots = \mu_{n} = 0$. We define
+\[
+v_{j} := \frac{1}{\mu_{j}} A u_{j}, \quad j = 1, \dots , r.
+\]
+Then, using (5.7) we have
+\[
+(v_{j}, v_{k}) = \frac{1}{\mu_{j} \mu_{k}} (A u_{j}, A u_{k}) = \frac{1}{\mu_{j} \mu_{k}} (u_{j}, A^{*} A u_{k}) = \delta_{j k}, \quad j, k = 1, \dots , r,
+\]
+where $\delta_{jk}=1$ for k=j, and $\delta_{jk}=0$ for $k\neq j$. Further, we compute that $A^{*}v_{j}=\mu_{j}u_{j}, j=1,\ldots,r$, and hence the first line of (5.5) is proven. The second line of (5.5) is a consequence of $N(A)=N(A^{*}A)$.
+
+% Source PDF p. 95
+
+If $r < m$, by the Gram-Schmidt orthogonalization procedure from Theorem 3.18 we can extend $v_{1}, \ldots, v_{r}$ to an orthonormal basis $v_{1}, \ldots, v_{m}$ of $\mathbb{C}^{m}$. Since $A^{*}$ has rank $r$, we have $\dim N(A^{*}) = m - r$. From this we can conclude the third line of (5.5).
+
+Since the $u_{1},\ldots ,u_{n}$ form an orthonormal basis of $\mathbb{C}^n$, we can represent
+\[
+x = \sum_{j = 1}^{n} (x, u_{j}) u_{j},
+\]
+and (5.6) follows by applying $A$ and observing (5.5).
+
+Clearly, we can rewrite the equations (5.5) in the form
+\[
+A = V D U^{*},\tag{5.8}
+\]
+where $U = (u_{1},\ldots ,u_{n})$ and $V = (v_{1},\dots,v_{m})$ are unitary $n\times n$ and $m\times m$ matrices, respectively, and where $D$ is an $m\times n$ diagonal matrix with entries $d_{jj} = \mu_j$ for $j = 1,\dots,r$ and $d_{jk} = 0$ otherwise.
+\par
+% Source PDF p. 95
+
+\noindent\textbf{Theorem 5.5} Let A be an $m \times n$ matrix of rank r with singular system $(\mu_{j}, u_{j}, v_{j})$. The linear system
+\[
+A x = y\tag{5.9}
+\]
+is solvable if and only if
+\[
+(y, z) = 0\tag{5.10}
+\]
+for all $z \in \mathbb{C}^m$ with $A^* z = 0$. In this case a solution of (5.9) is given by
+\[
+x_{0} = \sum_{j = 1}^{r} \frac{1}{\mu_{j}} (y, v_{j}) u_{j}.\tag{5.11}
+\]
+\noindent\emph{Proof.} Let $x$ be a solution of (5.9) and let $A^{*}z = 0$. Then
+\[
+(y, z) = (A x, z) = (x, A^{*} z) = 0.
+\]
+This implies the necessity of condition (5.10) for the solvability of (5.9).
+
+Conversely, assume that (5.10) is satisfied. In terms of the orthonormal basis $v_{1}, \ldots, v_{m}$ of $\mathbb{C}^{m}$ condition (5.10) implies that
+\[
+y = \sum_{j = 1}^{r} (y, v_{j}) v_{j},\tag{5.12}
+\]
+since $A^{*}v_{j} = 0$ for $j = r + 1, \ldots, m$. For the vector $x_{0}$ defined by (5.11) we have that
+\[
+A x_{0} = \sum_{j = 1}^{r} (y, v_{j}) v_{j}.
+\]
+In view of (5.12) this implies that $Ax_0 = y$, and the proof is complete.
+
+% Source PDF p. 96
+
+Since $N(A) = \operatorname{span}\{u_{r+1}, \ldots, u_n\}$, the vector $x_0$ defined by (5.11) has the property
+\[
+(x_{0}, x) = 0
+\]
+for all $x \in N(A)$. In the case where equation (5.9) has more than one solution, the general solution is obtained from (5.11) by adding an arbitrary solution x of the homogeneous equation Ax = 0. Then from
+\[
+\| x_{0} + x \|_{2}^{2} = \| x_{0} \|_{2}^{2} + 2 \operatorname{Re} (x_{0}, x) + \| x \|_{2}^{2} = \| x_{0} \|_{2}^{2} + \| x \|_{2}^{2}
+\]
+we observe that (5.11) represents the uniquely determined solution of (5.9) with minimal Euclidean norm.
+
+In the case where equation (5.9) has no solution, we represent
+\[
+y = \sum_{j = 1}^{m} (y, v_{j}) v_{j}
+\]
+in terms of the orthonormal basis $v_{1}, \ldots, v_{m}$. Let $x_{0}$ be given by (5.11) and let $x \in \mathbb{C}^{n}$ be arbitrary. Then
+\[
+(A x - A x_{0}, A x_{0} - y) = 0,
+\]
+since $Ax - Ax_0 \in \operatorname{span}\{v_1, \ldots, v_r\}$ and $Ax_0 - y \in \operatorname{span}\{v_{r+1}, \ldots, v_m\}$. This implies
+\[
+\left\| A x - y \right\|_{2}^{2} = \left\| A x - A x_{0} \right\|_{2}^{2} + \left\| A x_{0} - y \right\|_{2}^{2},
+\]
+whence (5.11) represents a least squares solution of (5.9) (see Example 2.4). Again, it can be shown that (5.11) is the uniquely determined least squares solution of (5.9) with minimal Euclidean norm (see Problem 5.11).
+
+Hence, (5.11) defines a linear operator $A^{\dagger}:\mathbb{C}^{m}\to \mathbb{C}^{n}$ by
+\[
+A^{\dagger} y := \sum_{j = 1}^{r} \frac{1}{\mu_{j}} (y, v_{j}) u_{j}, \quad y \in \mathbb{C}^{m},\tag{5.13}
+\]
+which of course also allows a representation by an $n \times m$ matrix. Due to the properties of $A^{\dagger}y$ as discussed above, this operator or matrix is known as the pseudo-inverse or Moore–Penrose inverse of A (see [7]). It was first introduced by Moore in 1920 and independently rediscovered by Penrose in 1955. For an alternative introduction of $A^{\dagger}$ see Problem 5.12.
+
+By Theorem 3.31 the condition number of a nonsingular matrix with respect to the Euclidean norm is given by the quotient of the largest and smallest singular value. Theorem 5.5 demonstrates the influence of small singular values on the condition of the matrix A. If for some $\delta \in C$ we perturb the right-hand side by setting $y^{\delta} = y + \delta v_{j}$, we obtain a perturbed solution $x^{\delta} = x + \delta u_{j}/\mu_{j}$. Hence, the ratio $\|x^{\delta} - x\|_{2}/\|y^{\delta} - y\|_{2} = 1/\mu_{j}$ becomes large if A possesses small singular values.
+
+% Source PDF p. 97
+
+This observation suggests stabilizing an ill-conditioned linear system by damping or filtering out the influence of the factor $1/\mu_{j}$ in the solution formula (5.11). In the so-called spectral cutoff, the terms in (5.11) corresponding to small singular values are simply neglected. Of course, this requires some strategy on how to determine the number of terms being summed up in (5.11). A very effective strategy is provided by the following discrepancy principle. If the right-hand side y of a linear system is known only within an error level $\delta$ then it is quite natural to require Ax = y to be satisfied only up to the same accuracy $\delta$, since it does not make much sense to try to satisfy the linear system more accurately than the right-hand side is known. To describe the discrepancy principle more precisely, given an erroneous right-hand side $y^{\delta}$ with known error level $\|y^{\delta} - y\|_{2} \leq \delta$, in the spectral cutoff the solution $x = A^{\dagger}y$ of Ax = y is approximated by
+\[
+x_{p} := \sum_{j = 1}^{p} \frac{1}{\mu_{j}} \left(y^{\delta}, v_{j}\right) u_{j}\tag{5.14}
+\]
+for some $0 \leq p \leq r$. For the following theorem we have to assume that $Ax = y$ is solvable.
+\par
+% Source PDF p. 97
+
+\noindent\textbf{Theorem 5.6} Let $A$ be an $m \times n$ matrix with singular system $(\mu_j, u_j, v_j)$ and let $y \in A(\mathbb{C}^n)$, $y^\delta \in \mathbb{C}^m$ satisfy
+\[
+\| y^{\delta} - y \|_{2} \leq \delta \leq \| y^{\delta} \|_{2}
+\]
+for $\delta > 0$. Then there exists a smallest integer $p = p(\delta)$ such that
+\[
+\left\| A x_{p} - y^{\delta} \right\|_{2} \leq \delta .\tag{5.15}
+\]
+This discrepancy principle for the spectral cutoff is regular in the sense that if the error level $\delta$ tends to zero, then
+\[
+x_{p} \rightarrow A^{\dagger} y, \quad \delta \rightarrow 0.\tag{5.16}
+\]
+\noindent\emph{Proof.} Consider the function $F:\{0,1,\ldots,r\}\to\mathbb{R}$ defined by
+\[
+F (p) := \left\| A x_{p} - y^{\delta} \right\|_{2}^{2} - \delta^{2}.
+\]
+In terms of the singular system, we can write
+\[
+F (p) = \sum_{j = p + 1}^{m} | (y^{\delta}, v_{j}) |^{2} - \delta^{2}.\tag{5.17}
+\]
+Hence, $F$ is monotonically nonincreasing with $F(0) = \| y^{\delta} \|^{2} - \delta^{2} \geq 0$ and $F(r) = -\delta^{2} < 0$ if the rank $r$ of $A$ is equal to $m$. If $r < m$, then using $(y, v_{j}) = 0$, $j = r + 1, \ldots, m$ (see the proof of Theorem 5.5), we have
+\[
+F (r) = \sum_{j = r + 1}^{m} | (y^{\delta} - y, v_{j}) |^{2} - \delta^{2} \leq \| y^{\delta} - y \|_{2}^{2} - \delta^{2} \leq 0.
+\]
+% Source PDF p. 98
+
+Therefore, there exists a smallest integer $p = p(\delta)$ such that $F(p) \leq 0$. Note that $p \leq r$. In actual computations, this stopping parameter p is determined by terminating the sum (5.14) when the right-hand side of (5.17) becomes smaller or equal to zero for the first time.
+
+In order to show the convergence (5.16), we note that $\|Ax_{p}-y^{\delta}\|_{2}\leq\delta$ implies
+\[
+\| A x_{p} - y \|_{2} \leq \| A x_{p} - y^{\delta} \|_{2} + \| y^{\delta} - y \|_{2} \leq 2 \delta \rightarrow 0, \quad \delta \rightarrow 0,
+\]
+i.e., $Ax_{p} \to y$, $\delta \to 0$. From this, since $A^{\dagger}Av = v$ for all $v \in \operatorname{span}\{v_1, \ldots, v_r\}$, we finally can conclude that $x_{p} \to A^{\dagger}y$, $\delta \to 0$.
+
+The spectral cutoff method requires the full solution of the eigenvalue problem for the matrix $A^{*}A$, which we will describe in Chapter 7. As an alternative, in the following section we shall describe the Tikhonov regularization, which can be performed without explicitly knowing the singular value decomposition.
+\par
+

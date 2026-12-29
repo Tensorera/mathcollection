@@ -1,0 +1,147 @@
+\section*{10.2 Euler's Method}\addcontentsline{toc}{section}{10.2 Euler's Method}
+% Source PDF p. 243
+
+In the sequel we confine our presentation to the initial value problem for a differential equation of the first order. The generalization to systems and henceforth to equations of higher order is straightforward. We shall always tacitly assume that the assumptions of the Picard–Lindelöf Theorem 10.5 are satisfied.
+
+The following simple method for the numerical solution of the initial value problem
+\[
+u^{\prime} = f (x, u), \quad u (x_{0}) = u_{0},\tag{10.7}
+\]
+was first used by Euler. Given a step size h > 0, it consists in replacing the derivative $u' = f(x, u)$ throughout the interval $[x_{0}, x_{0} + h]$ by the derivative $u_{0}' = f(x_{0}, u_{0})$ at the initial point, i.e., geometrically speaking, by replacing the solution by its tangent line at the initial point $x_{0}$. This leads to the approximation
+\[
+u_{1} = u_{0} + h f (x_{0}, u_{0})\tag{10.8}
+\]
+for the value $u(x_{1})$ of the exact solution at the point $x_{1} = x_{0} + h$. Repeating this procedure leads to the Euler method as described in the following definition. For obvious reason, this method is also known as the polygon method, since it approximates the exact solution curve by a polygon.
+\par
+% Source PDF p. 243
+
+\noindent\textbf{Definition 10.8} The Euler method for the numerical solution of the initial value problem (10.7) constructs approximations $u_j$ to the exact solution $u(x_j)$ at the equidistant grid points
+\[
+x_{j} := x_{0} + j h, \quad j = 1, 2, \dots ,
+\]
+\par
+
+% Source PDF p. 244
+
+with step size $h$ by
+\[
+u_{j + 1} := u_{j} + h f (x_{j}, u_{j}), \quad j = 0, 1, \dots .
+\]
+\par
+% Source PDF p. 244
+
+\noindent\textbf{Example 10.9} Consider the initial value problem
+\[
+u^{\prime} = x^{2} + u^{2}, \quad u (0) = 0,
+\]
+from Example 10.7. Table 10.1 gives the difference between the exact solution as computed by the Picard–Lindelöf iterations in Example 10.7 and the approximate solution obtained by Euler's method for various step sizes h. We observe a linear convergence as $h \rightarrow 0$. $\square$
+
+\begin{center}\begin{adjustbox}{max width=\linewidth}\begin{tabular}{ccccc}\toprule
+x & h=0.1 & h=0.01 & h=0.001 & h=0.0001 \\
+0.1 & 0.000333 & 0.000048 & 0.000005 & 0.000000 \\
+
+0.2 & 0.001667 & 0.000197 & 0.000020 & 0.000002 \\
+
+0.3 & 0.004003 & 0.000446 & 0.000045 & 0.000005 \\
+
+0.4 & 0.007357 & 0.000798 & 0.000080 & 0.000008 \\
+
+0.5 & 0.011769 & 0.001258 & 0.000127 & 0.000013 \\\bottomrule\end{tabular}\end{adjustbox}\end{center}
+
+\noindent\textbf{TABLE 10.1.} Numerical example for the Euler method
+
+There are three different interpretations of the approximation formula of Euler's method:
+
+1. Replace the derivative by the difference quotient
+\[
+\frac{u (x_{1}) - u (x_{0})}{h} \approx u^{\prime} (x_{0}) = f (x_{0}, u_{0})
+\]
+and solve for $u(x_{1})$.
+
+2. Integrate in the equivalent integral equation (10.5), i.e., in
+\[
+u (x_{1}) = u (x_{0}) + \int_{x_{0}}^{x_{1}} f (\xi , u (\xi)) d \xi
+\]
+approximately by the rectangular rule
+\[
+\int_{x_{0}}^{x_{1}} f (\xi , u (\xi)) d \xi \approx h f (x_{0}, u_{0}).
+\]
+\par
+
+3. Use Taylor's formula
+% Source PDF p. 244
+\[
+u (x_{1}) = u (x_{0}) + h u^{\prime} (x_{0}) + \frac{h^{2}}{2} u^{\prime \prime} (x_{0} + \theta h)
+\]
+with $0 < \theta < 1$ and neglect the remainder term; i.e., approximate $u(x_{1}) \approx u(x_{0}) + hu'(x_{0})$.
+
+% Source PDF p. 245
+
+Each of these three interpretations opens up possibilities for improvements of Euler's method. For example, instead of the rectangular rule we can use the more accurate trapezoidal rule
+\[
+\int_{x_{0}}^{x_{1}} f (\xi , u (\xi)) d \xi \approx \frac{h}{2} [ f (x_{0}, u (x_{0})) + f (x_{1}, u (x_{1})) ],
+\]
+which yields
+\[
+u_{1} = u_{0} + \frac{h}{2} [ f (x_{0}, u_{0}) + f (x_{1}, u_{1}) ].\tag{10.9}
+\]
+Repeating this procedure leads to the following method.
+\par
+% Source PDF p. 245
+
+\noindent\textbf{Definition 10.10} The implicit Euler method for the numerical solution of the initial value problem (10.7) constructs approximations $u_{j}$ to the exact solution $u(x_{j})$ at the equidistant grid points
+\[
+x_{j} := x_{0} + j h, \quad j = 1, 2, \dots ,
+\]
+with step size $h$ by
+\[
+u_{j + 1} = u_{j} + \frac{h}{2} [ f (x_{j}, u_{j}) + f (x_{j + 1}, u_{j + 1}) ], \quad j = 0, 1, \dots .
+\]
+This method is called an implicit method, since determining $u_{j+1}$ requires the solution of an equation that in general is nonlinear. In contrast, the Euler method of Definition 10.8 is an explicit method, since it provides an explicit expression for the computation of $u_{j+1}$.
+
+\noindent\textbf{Remark 10.11} The nonlinear equations of the implicit Euler method can be solved by successive approximations, provided that the Lipschitz constant L for f and the step size h satisfy Lh < 2.
+
+\noindent\emph{Proof.} We have to solve equation (10.9) for $u_{1}$. Setting
+\[
+g (u) := u_{0} + \frac{h}{2} [ f (x_{0}, u_{0}) + f (x_{1}, u) ]
+\]
+we can rewrite (10.9) as the fixed point equation $u_{1} = g(u_{1})$. The function $g$ is a contraction, since
+\[
+| g (u) - g (v) | = \frac{h}{2} | f (x_{1}, u) - f (x_{1}, v) | \leq \frac{h L}{2} | u - v |,
+\]
+and therefore the assertion follows from Theorem 3.46.
+
+Since the solution of the nonlinear equation (10.9) will deliver only an approximation to the solution of the initial value problem, there is no need to solve (10.9) with high accuracy. Using the approximate value from the explicit Euler method as a starting point and carrying out only one iteration, we arrive at the following method.
+\par
+% Source PDF p. 246
+
+\noindent\textbf{Definition 10.12} The predictor corrector method for the Euler method for the numerical solution of the initial value problem (10.7), also known as the improved Euler method or Heun method, constructs approximations $u_{j}$ to the exact solution $u(x_{j})$ at the equidistant grid points
+\[
+x_{j} := x_{0} + j h, \quad j = 1, 2, \dots ,
+\]
+by
+\[
+u_{j + 1} := u_{j} + \frac{h}{2} [ f (x_{j}, u_{j}) + f (x_{j + 1}, u_{j} + h f (x_{j}, u_{j})) ], \quad j = 0, 1, \dots .
+\]
+\par
+% Source PDF p. 246
+
+\noindent\textbf{Example 10.13} Consider again the initial value problem from Example 10.7. Table 10.2 gives the difference between the exact solution as computed by the Picard–Lindelöf iterations and the approximate solution obtained by the improved Euler method for various step sizes h. We observe quadratic convergence as $h \rightarrow 0$. $\square$
+
+\begin{center}\begin{adjustbox}{max width=\linewidth}\begin{tabular}{cccc}\toprule
+x & h=0.1 & h=0.01 & h=0.001 \\
+0.1 & -0.00016667 & -0.00000167 & -0.00000002 \\
+
+0.2 & -0.00033326 & -0.00000333 & -0.00000003 \\
+
+0.3 & -0.00049955 & -0.00000500 & -0.00000005 \\
+
+0.4 & -0.00066530 & -0.00000668 & -0.00000007 \\
+
+0.5 & -0.00083027 & -0.00000837 & -0.00000009 \\\bottomrule\end{tabular}\end{adjustbox}\end{center}
+
+\noindent\textbf{TABLE 10.2.} Numerical example for the improved Euler method
+
+In the following section we will show that the Euler method and the improved Euler method are convergent with convergence order one and two, respectively, as observed in the special cases of Examples 10.9 and 10.13.
+\par
+

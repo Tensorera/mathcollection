@@ -1,0 +1,107 @@
+\subsubsection*{10.3.6 Numerical Computation of Euler Products and Sums}
+
+Functions such as Dirichlet L-functions (and in particular the Riemann zeta function) or more general L-functions can be expressed in two quite different ways, related by the underlying number theory: they are both Dirichlet series and Euler products. To compute numerically an L-function to reasonably high accuracy (say 28 decimal digits), we must use the Dirichlet series and not the Euler product since there are several available methods to accelerate the convergence of the series, such as for instance methods based on the Euler–MacLaurin summation formula, or on the functional equation. In this section we make the important remark that conversely, any reasonable Euler product or sum (i.e., a product or sum over prime numbers) can be computed to high accuracy using Dirichlet series. We first give a useful notation.
+\par
+% Source PDF p. 231
+
+\textbf{Definition 10.3.20.} Let $Z(s) = \prod_{p} Z_{p}(s)$ be an Euler product. We denote by $Z_{p > N}$ the Euler product
+
+\[
+\fitformula{Z _ {p > N} (s) = \prod_ {p > N} Z _ {p} (s) = \frac {Z (s)}{\prod_ {p \leqslant N} Z _ {p} (s)}.}
+\]
+
+The following proposition gives a basic example of the computation of sums over primes.
+\par
+% Source PDF p. 231
+
+\textbf{Proposition 10.3.21.} Let $A(x) = \sum_{m \geqslant 1} a(m)x^m$ be a power series with radius of convergence strictly larger than $1/2$ and such that $A(0) = A'(0) = 0$ (hence with $a(1) = 0$), and set $S(A) = \sum_p A(1/p)$. Define
+
+\[
+\fitformula{c (n) = \sum_ {d | n} \frac {\mu (d)}{d} a \left(\frac {n}{d}\right).}
+\]
+
+Then for all $N \geqslant 1$ we have
+
+% Source PDF p. 232
+
+\[
+\fitformula{S (A) = \sum_ {p \leqslant N} A \left(\frac {1}{p}\right) + \sum_ {n \geqslant 2} c (n) \log \left(\zeta_ {p > N} (n)\right).}
+\]
+
+\textbf{Proof.} Using the Euler product for the zeta function we have for $n \geqslant 2$,
+
+\[
+\fitformula{\log (\zeta_ {p > N} (n)) = \sum_ {p > N} \sum_ {k \geqslant 1} \frac {1}{k p ^ {k n}} = \sum_ {k \geqslant 1} \frac {n}{k n} \sum_ {p > N} \frac {1}{p ^ {k n}}.}
+\]
+
+By the second form of the Möbius inversion formula (Proposition 10.1.5 (2)) we thus have
+
+\[
+\fitformula{\frac {1}{n} \sum_ {p > N} \frac {1}{p ^ {n}} = \sum_ {k \geqslant 1} \mu (k) \frac {\log (\zeta_ {p > N} (k n))}{k n},}
+\]
+
+so that
+
+\[
+\fitformula{\begin{array}{l} S (A) = \sum_ {p \leqslant N} A \left(\frac {1}{p}\right) + \sum_ {p > N} \sum_ {m \geqslant 2} a (m) \frac {1}{p ^ {m}} \\ = \sum_ {p \leqslant N} A \left(\frac {1}{p}\right) + \sum_ {m \geqslant 2} a (m) \sum_ {k \geqslant 1} \mu (k) \frac {\log (\zeta_ {p > N} (m k))}{k} \\ = \sum_ {p \leqslant N} A \left(\frac {1}{p}\right) + \sum_ {n \geqslant 1} \log (\zeta_ {p > N} (n)) \sum_ {k | n} \frac {\mu (k)}{k} a (n / k), \end{array}}
+\]
+
+where the interchanges of summations are justified by absolute convergence, proving the proposition.
+
+Example. In milliseconds, we can in this way compute that
+
+\[
+\fitformula{\sum_ {p} \frac {1}{p ^ {2}} = 0. 4 5 2 2 4 7 4 2 0 0 4 1 0 6 5 4 9 8 5 0 6 5 4 3 3 6 4 8 3 2 2 4 7 9 3 4 1 7 3 2 3 1 3 4 3 2 3 9 8 9 \dots ,}
+\]
+
+although the sum is over primes, which do not display a regular behavior.
+
+This basic example can be generalized in many different ways; see Exercise 53. A particularly important application is to the computation of Euler products as follows.
+\par
+% Source PDF p. 232
+
+\textbf{Corollary 10.3.22.} Let $B(x) = 1 + \sum_{m \geqslant 1} b(m)x^m$ be a power series with radius of convergence strictly greater than $1/2$, and such that $B(0) = 1$ and $B'(0) = 0$ (hence with $b(1) = 0$), and set $P(B) = \prod_p B(1/p)$. Write $\log(B(x)) = \sum_{m \geqslant 1} a(m)x^m$ and define
+
+\[
+\fitformula{c (n) = \sum_ {d | n} \frac {\mu (d)}{d} a \left(\frac {n}{d}\right).}
+\]
+
+Then for all $N \geqslant 1$ we have
+
+% Source PDF p. 233
+
+\[
+\fitformula{P (B) = \prod_ {p \leqslant N} B \left(\frac {1}{p}\right) \prod_ {n \geqslant 2} \zeta_ {p > N} (n) ^ {c _ {n}}.}
+\]
+
+In addition, $c(n)$ satisfies the recurrence
+
+\[
+\fitformula{c (n) = b (n) - \frac {1}{n} \sum_ {1 \leqslant k \leqslant n - 1} k c (k) \sum_ {1 \leqslant q \leqslant n / k} b (n - q k).}
+\]
+
+\textbf{Proof.} If we write $A(X) = \log(B(x))$ we have $P(B) = e^{S(A)}$, so the first formula follows from the proposition. For the second we note that by definition $nc(n) = \mu * na(n)$, where $*$ is the arithmetic convolution, so that $\sum_{d|n} dc(d) = na(n)$ (we are simply reversing Möbius inversion). The last formula now follows from
+
+\[
+\fitformula{B ^ {\prime} (x) = \sum_ {m \geqslant 1} m b (m) x ^ {m - 1} = B (x) \frac {B ^ {\prime} (x)}{B (x)} = B (x) \sum_ {m \geqslant 1} m a (m) x ^ {m - 1}}
+\]
+
+after computing explicitly the product of the power series.
+
+Remarks. (1) The coefficients $c(n)$ are simply the unique integers such that we have the formal expansions
+
+\[
+\fitformula{B (x) = 1 + \sum_ {m \geqslant 1} b (m) x ^ {m} = \prod_ {n \geqslant 1} \left(\frac {1}{1 - x ^ {n}}\right) ^ {c (n)}.}
+\]
+
+(2) It is usually better to use the definition of $c(n)$. However, in some cases the function $a(n)$ is not easy to compute directly, and it is then necessary to use the recurrence for $c(n)$.
+
+Example. Again in milliseconds we compute that
+
+\[
+\fitformula{\prod_ {p} \left(1 - \frac {1}{p (p - 1)}\right) = 0. 3 7 3 9 5 5 8 1 3 6 1 9 2 0 2 2 8 8 0 5 4 7 2 8 0 5 4 3 4 6 4 1 6 4 1 5 1 1 1 6 \dots .}
+\]
+
+I refer to the author's unpublished and unfinished preprint at the URL \url{http://www.math.u-bordeaux1.fr/~cohen/hardylw.dvi} for many more examples and details on this subject.
+\par
+

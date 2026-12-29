@@ -1,0 +1,190 @@
+\section*{The explicit Euler method}\addcontentsline{toc}{section}{The explicit Euler method}
+% Source PDF p. 377
+
+To this end we discretize the time derivative $\dot{u}$ using the forward difference operator $D_{\Delta t}^{+}$ and arrive at the explicit Euler method:
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+D _ {\Delta t} ^ {+} U _ {i} ^ {k} = D _ {h} ^ {2} U _ {i} ^ {k}, \qquad 1 \leq i \leq M - 1, 0 \leq k \leq N,
+$}\tag{9.50a}
+\]
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+U _ {0} ^ {k} = U _ {M} ^ {k} = 0, \qquad 0 \leq k \leq N,
+$}\tag{9.50b}
+\]
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+U _ {i} ^ {0} = u _ {0, i} = u _ {0} (x _ {i}), 0 \leq i \leq M.
+$}\tag{9.50c}
+\]
+
+This system of equations for the unknowns $U_{i}^{k} \in \mathbb{R}$ can be easily solved. Firstly, (9.50a) reads
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\Delta t ^ {- 1} (U _ {i} ^ {k + 1} - U _ {i} ^ {k}) = h ^ {- 2} (U _ {i + 1} ^ {k} - 2 U _ {i} ^ {k} + U _ {i - 1} ^ {k});
+$}
+\]
+
+if we introduce the abbreviation
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\lambda := \frac {\Delta t}{h ^ {2}},
+$}
+\]
+
+then (9.50a) becomes
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+U _ {i} ^ {k + 1} = \lambda U _ {i + 1} ^ {k} + (1 - 2 \lambda) U _ {i} ^ {k} + \lambda U _ {i - 1} ^ {k} =: (E _ {\lambda} U ^ {k}) _ {i},
+$}
+\]
+
+complemented by the boundary conditions $U_{0}^{k+1} = U_{M}^{k+1} = 0$. We can now recognize the origin of the name “explicit”. Starting with the known initial condition (9.50c) we can calculate $U^{k+1} := (U_{i}^{k+1})_{0 \leq i \leq M} \in \mathbb{R}^{M+1}$ directly from $U^{k}$, that is, $U^{k+1}$ is given explicitly in terms of $U^{k}$. In order to analyze (9.50) we (re-)introduce the discrete maximum norm (in the space variables):
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\| U ^ {k} \| _ {h, \infty} := \max _ {0 \leq j \leq M} | U _ {j} ^ {k} | \quad (\text { recall   } h = \frac {1}{M}).
+$}
+\]
+
+We suppose for the meantime that
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+0 <   \lambda = \frac {\Delta t}{h ^ {2}} \leq \frac {1}{2}, \quad \text { that   is, } \Delta t \leq \frac {1}{2} h ^ {2}.
+$}\tag{9.51}
+\]
+
+Then $1 - 2\lambda \geq 0$, and it follows that
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\begin{array}{r l} & {\| E _ {\lambda} U ^ {k} \| _ {h, \infty} = \| U ^ {k + 1} \| _ {h, \infty} \leq \lambda \| U ^ {k} \| _ {h, \infty} + | 1 - 2 \lambda | \| U ^ {k} \| _ {h, \infty} + \lambda \| U ^ {k} \| _ {h, \infty}} \\ & {\qquad = \| U ^ {k} \| _ {h, \infty} \leq \dots \leq \| U ^ {0} \| _ {h, \infty} \leq \| u _ {0} \| _ {\infty}.} \end{array}
+$}
+\]
+
+% Source PDF p. 378
+
+Hence the operator $E_{\lambda}$ is bounded (i.e. stable), with $\| E_{\lambda}\| \leq 1$, in the case where $\lambda \leq \frac{1}{2}$.
+
+\textbf{Remark 9.47} It is not hard to see that the condition $\lambda \leq \frac{1}{2}$ is necessary for the stability of the operator. To show this, choose the initial condition $u_0$ so that $U_i^0 = (-1)^i \sin(i h \pi)$, $0 \leq i \leq M$. Then
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\begin{array}{l} U _ {i} ^ {1} = \lambda U _ {i + 1} ^ {0} + (1 - 2 \lambda) U _ {i} ^ {0} + \lambda U _ {i - 1} ^ {0} \\ \quad = (- 1) ^ {i} \{- \lambda \sin ((i + 1) h \pi) + (1 - 2 \lambda) \sin (i h \pi) - \lambda \sin ((i - 1) h \pi) \} \\ \quad = (- 1) ^ {i} \sin (i h \pi) \{- \lambda \cos (h \pi) + (1 - 2 \lambda) - \lambda \cos (h \pi) \} \\ \quad + (- 1) ^ {i} \{- \lambda \cos (i h \pi) \sin (h \pi) + \lambda \cos (i h \pi) \sin (h \pi) \} \\ \quad = (1 - 2 \lambda - 2 \lambda \cos (h \pi)) U _ {i} ^ {0} \end{array}
+$}
+\]
+
+and, by induction $U_{i}^{k} = (1 - 2\lambda - 2\lambda \cos(h\pi))^{k} U_{i}^{0}$. Now, for every $\lambda > \frac{1}{2}$ we can choose h so small that $|1 - 2\lambda - 2\lambda \cos(h\pi)| = 2\lambda (\cos(h\pi) + 1) - 1 > 1$, and so $U^{k}$ diverges as $k \to \infty$.
+
+\textbf{Remark 9.48} The condition (9.51) expresses the relationship between the respective step sizes in time and space. Such a condition arises in general in the context of numerical methods for time-dependent problems, not only parabolic ones (see Section 9.5 below for the wave equation, a hyperbolic problem). It is often called a Courant–Friedrichs–Lewy (CFL) condition. In the above case $\lambda$ is also called the CFL number.
+
+Analogously to the FDM for elliptic problems we define the local discretization error as follows:
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+\tau_ {i} ^ {k} := D _ {\Delta t} ^ {+} u _ {i} ^ {k} - D _ {h} ^ {2} u _ {i} ^ {k}, \qquad u _ {i} ^ {k} := u (t ^ {k}, x _ {i}).
+$}\tag{9.52}
+\]
+
+For the analysis of the error $\tau^{k}$ we will require the following seminorm for functions $v \in C^{4}([0,1])$:
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+| v | _ {C ^ {4}} := \sup _ {x \in (0, 1)} | v _ {x x x x} (x) | = \sup _ {x \in (0, 1)} \left| \frac {d ^ {4}}{d x ^ {4}} v (x) \right| = \sup _ {x \in (0, 1)} | v ^ {(4)} (x) |.
+$}\tag{9.53}
+\]
+
+We now have the following consistency estimate.
+\par
+% Source PDF p. 378
+
+\textbf{Theorem 9.49} Let $\lambda \leq \frac{1}{2}$, suppose that (9.49) holds, and suppose that $u \in C^{2,4}([0,T] \times [0,1])$ is the unique solution of (9.48). Then $\| \tau^k \|_{h,\infty} \leq c h^2 |u_0|_{C^4}$ for some constant $c > 0$.
+
+Proof Performing a Taylor expansion of the exact solution $u(t, x)$, we have that
+
+% Source PDF p. 379
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\begin{array}{r l} & u _ {i} ^ {k + 1} = u (t ^ {k + 1}, x _ {i}) = u (t ^ {k}, x _ {i}) + (t ^ {k + 1} - t ^ {k}) \dot {u} (t ^ {k}, x _ {i}) + \frac {1}{2} (t ^ {k + 1} - t ^ {k}) ^ {2} \ddot {u} (\sigma^ {k}, x _ {i}) \\ & \qquad = u _ {i} ^ {k} + \Delta t \dot {u} (t ^ {k}, x _ {i}) + \frac {1}{2} (\Delta t) ^ {2} \ddot {u} (\sigma^ {k}, x _ {i}) \end{array}
+$}
+\]
+
+for a suitable $\sigma^k\in (t^k,t^{k + 1})$, and analogously
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\left| u _ {x x} \left(t ^ {k}, x _ {i}\right) - D _ {h} ^ {2} u \left(t ^ {k}, x _ {i}\right) \right| \leq \frac {1}{1 2} h ^ {2} \max _ {x \in \left(x _ {i - 1}, x _ {i + 1}\right)} \left| u _ {x x x x} \left(t ^ {k}, x\right) \right|
+$}
+\]
+
+for some $\xi_{i}\in (x_{i},x_{i + 1})$. Since $u_{t} = u_{xx}$, it follows that
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\begin{array}{r l} & {\tau_ {i} ^ {k} = D _ {\Delta t} ^ {+} u _ {i} ^ {k} - D _ {h} ^ {2} u _ {i} ^ {k} - (u _ {t} (t ^ {k}, x _ {i}) - u _ {x x} (t ^ {k}, x _ {i}))} \\ & {\quad = (D _ {\Delta t} ^ {+} u (t ^ {k}, x _ {i}) - u _ {t} (t ^ {k}, x _ {i})) - (D _ {h} ^ {2} u (t ^ {k}, x _ {i}) - u _ {x x} (t ^ {k}, x _ {i}))} \\ & {\quad = \frac {1}{2} \Delta t u _ {t t} (\sigma^ {k}, x _ {i}) - (D _ {h} ^ {2} u (t ^ {k}, x _ {i}) - u _ {x x} (t ^ {k}, x _ {i})).} \end{array}
+$}
+\]
+
+Since $u \in C^{2,4}([0,T] \times [0,1])$, we have $u_{tt} = (u_{xx})_t = (u_t)_{xx} = u_{xxxx}$ and hence, since $\Delta t \leq \frac{1}{2} h^2$.
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\begin{array}{l} | \tau_ {i} ^ {k} | \leq \frac {1}{2}   \Delta t \max _ {t \in (t ^ {k}, t ^ {k + 1})} | u _ {t t} (t, x _ {i}) | + \frac {1}{1 2}   h ^ {2} \max _ {x \in (x _ {i - 1}, x _ {i + 1})} | u _ {x x x x} (t ^ {k}, x) | \\ \quad \leq c   h ^ {2} \max _ {t \in (t ^ {k}, t ^ {k + 1})} \max _ {x \in (x _ {i - 1}, x _ {i + 1})} | u _ {x x x x} (t, x) |. \end{array}
+$}
+\]
+
+Finally, we use the smoothing property of parabolic equations, which in particular states that $|u(t,\cdot)|_{C^{4}} \leq |u_{0}|_{C^{4}}$ for all $t \in [0,T]$, as follows immediately from (8.13). Hence $\|\tau^{k}\|_{h,\infty} \leq c h^{2}|u_{0}|_{C^{4}}$, which was the claim. \ensuremath{\square}
+
+With the help of the above consistency estimate we can now turn to the principal convergence theorem.
+\par
+% Source PDF p. 379
+
+\textbf{Theorem 9.50} Let $\lambda \leq \frac{1}{2}$, suppose that (9.49) holds, let $u \in C^{2,4}([0,T] \times [0,1])$ be the unique solution of (9.48), write $u^k := u(t^k,\cdot)$, and take $U^k$ to be the discrete solution of (9.50). Then there exists a constant $c > 0$ such that
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\| U ^ {k} - u ^ {k} \| _ {h, \infty} \leq c t _ {k} h ^ {2} | u _ {0} | _ {C ^ {4}}
+$}
+\]
+
+for all $0 \leq k \leq N$.
+
+Proof We define the error $e^{k} := U^{k} - u^{k}$. Since $U^{k}$ is the discrete solution of (9.50), it follows that $D_{\Delta t}^{+}e_{i}^{k} - D_{h}^{2}e_{i}^{k} = (D_{\Delta t}^{+} - D_{h}^{2})U_{i}^{k} - (D_{\Delta t}^{+} - D_{h}^{2})u_{i}^{k} = -\tau_{i}^{k}$, that is, $(\Delta t)^{-1}(e_{i}^{k+1} - e_{i}^{k}) = D_{h}^{2}e_{i}^{k} - \tau_{i}^{k}$, and thus
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\begin{array}{r l} & e _ {i} ^ {k + 1} = e _ {i} ^ {k} + \Delta t D _ {h} ^ {2} e _ {i} ^ {k} - \Delta t \tau_ {i} ^ {k} = \lambda e _ {i - 1} ^ {k} + (1 - 2 \lambda) e _ {i} ^ {k} + \lambda e _ {i + 1} ^ {k} - \Delta t \tau_ {i} ^ {k} \\ & \qquad = (E _ {\lambda} e ^ {k}) _ {i} - \Delta t \tau_ {i} ^ {k}. \end{array}
+$}
+\]
+
+% Source PDF p. 380
+
+It follows by induction that
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+e ^ {k + 1} = E _ {\lambda} e ^ {k} - \Delta t \tau^ {k} = E _ {\lambda} ^ {k + 1} e ^ {0} - \Delta t \sum_ {\ell = 0} ^ {k} E _ {\lambda} ^ {k - \ell} \tau^ {\ell}.
+$}
+\]
+
+Since $e^0 = U^0 - u^0 = 0$, by Theorem 9.49 and the fact that $\| E_{\lambda} \| \leq 1$,
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\begin{array}{r l} & {\| e ^ {k} \| _ {h, \infty} \leq \Delta t \sum_ {\ell = 0} ^ {k - 1} \| E _ {\lambda} ^ {k - \ell} \tau^ {\ell} \| _ {h, \infty} \leq \Delta t \sum_ {\ell = 0} ^ {k - 1} \| \tau^ {\ell} \| _ {h, \infty}} \\ & {\qquad \leq c k \Delta t h ^ {2} | u _ {0} | _ {C ^ {4}} = c t _ {k} h ^ {2} | u _ {0} | _ {C ^ {4}},} \end{array}
+$}
+\]
+
+whence the claim.
+
+\textbf{Remark 9.51} With the help of Fourier transforms and what is known as von Neumann stability theory one can obtain $L_{2}$ -estimates on the errors, in particular $\| U^k - u^k \|_{L_2(0,1)} \leq c t_k h^2 |u_0|_{H^4(0,1)}, u_0 \in H^4(0,1)$, cf. [46, Ch. 9].
+\par
+

@@ -1,0 +1,162 @@
+\section*{6.3 Zeros of Polynomials}\addcontentsline{toc}{section}{6.3 Zeros of Polynomials}
+% Source PDF p. 122
+
+In this section we shall apply Newton's method to the computation of the zeros of polynomials. Finding the zeros of polynomials is a classical problem in mathematics and numerical analysis despite the fact that it very seldom occurs in applications. We first observe that Newton's method also works for a complex function of a complex variable, allowing the computation of complex zeros.
+
+Consider the polynomial
+\[
+p (x) = a_{0} x^{n} + a_{1} x^{n - 1} + a_{2} x^{n - 2} + \dots + a_{n - 1} x + a_{n}
+\]
+with real or complex coefficients $a_{0}, a_{1}, \ldots, a_{n}$. For the application of Newton's method, in each iteration step we need to compute the values of p and $p'$ at the point $x_{\nu}$. This can be effectively done by the Horner scheme. This is based on writing the polynomial in the form of nested multiplications
+\[
+p (z) = (\dots ((a_{0} z + a_{1}) z + a_{2}) z + \dots + a_{n - 1}) z + a_{n},
+\]
+% Source PDF p. 123
+
+which suggests the recursion
+\[
+b_{m} = b_{m - 1} z + a_{m}, \quad m = 1, \dots , n,\tag{6.10}
+\]
+starting with $b_{0} = a_{0}$. Performing these n multiplications and additions, we arrive at the value of the polynomial $p(z) = b_{n}$.
+
+For the polynomial
+\[
+p_{1} (x) := b_{0} x^{n - 1} + b_{1} x^{n - 2} + b_{2} x^{n - 3} + \dots + b_{n - 2} x + b_{n - 1},
+\]
+using (6.10) we compute
+\[
+p_{1} (x) (x - z) + b_{n} = \sum_{m = 0}^{n - 1} b_{m} x^{n - 1 - m} (x - z) + b_{n} = \sum_{m = 0}^{n} a_{m} x^{n - m} = p (x).
+\]
+This implies that for a zero z the Horner scheme provides the coefficients of the polynomial obtained by dividing p by the linear factor x - z. In addition, we have that
+\[
+p^{\prime} (x) = p_{1}^{\prime} (x) (x - z) + p_{1} (x),\tag{6.11}
+\]
+and in particular,
+\[
+p^{\prime} (z) = p_{1} (z).
+\]
+Hence, applying the Horner recursion to the polynomial $p_{1}$ yields the value of the derivative $p'(z)$. By repeating this process recursively, we can determine all the derivatives of p at the point z, since by induction, from (6.11) we obtain that
+\[
+p^{(k)} (x) = p_{1}^{(k)} (x) (x - z) + k p_{1}^{(k - 1)} (x),
+\]
+whence
+\[
+p^{(k)} (z) = k p_{1}^{(k - 1)} (z)
+\]
+follows for $k = 1, \ldots, n$. Therefore, defining recursively polynomials $p_{k}$ of degree n - k by applying the Horner scheme to the preceding polynomial $p_{k-1}$ leads to
+\[
+p^{(k)} (z) = k! p_{k} (z), \quad k = 1, \dots , n.
+\]
+We can summarize this in the following theorem.
+\par
+% Source PDF p. 123
+
+\noindent\textbf{Theorem 6.22} Let
+\[
+p (x) = a_{0} x^{n} + a_{1} x^{n - 1} + a_{2} x^{n - 2} + \dots + a_{n - 1} x + a_{n}
+\]
+be a polynomial of degree $n$. For $z \in \mathbb{C}$ the complete Horner scheme
+
+% Source PDF p. 124
+
+\begin{center}\begin{adjustbox}{max width=\linewidth}\begin{tabular}{cccccccc}\toprule
+ & $a_0$ & $a_1$ & $a_2$ & $\cdot$ & $\cdot$ & $a_{n-1}$ & $a_n$ \\
+z & $b_0$ & $b_1$ & $b_2$ & $\cdot$ & $\cdot$ & $b_{n-1}$ & $b_n$ \\
+z & $b'_0$ & $b'_1$ & $b'_2$ & $\cdot$ & $\cdot$ & $b'_{n-1}$ &  \\
+z & $b''_0$ & $b''_1$ & $b''_2$ & $\cdot$ & $b''_{n-2}$ &  &  \\
+$\cdot$ & $\cdot$ & $\cdot$ &  &  &  &  &  \\
+z & $b_{0}^{(n-1)}$ & $b_{1}^{(n-1)}$ &  &  &  &  &  \\
+z & $b_{0}^{(n)}$ &  &  &  &  &  &  \\\bottomrule\end{tabular}\end{adjustbox}\end{center}
+
+contains the derivatives
+\[
+b_{n - k}^{(k)} = \frac{p^{(k)} (z)}{k !}, \quad k = 0, 1, \dots , n,
+\]
+of the polynomial $p$ at the point $z$. The scheme is recursively defined by $b_{m}^{(-1)} := a_{m}, m = 0, \ldots, n$, and
+\[
+b_{0}^{(k)} := b_{0}^{(k - 1)}, \quad b_{m}^{(k)} := z b_{m - 1}^{(k)} + b_{m}^{(k - 1)}, \quad m = 1, \dots , n - k,
+\]
+for $k = 0, \ldots, n$.
+\par
+% Source PDF p. 124
+
+\noindent\textbf{Example 6.23} For the polynomial $p(x) := x^3 - x^2 + 3x - 5$ the Horner scheme
+
+\begin{center}\begin{adjustbox}{max width=\linewidth}\begin{tabular}{ccccc}\toprule
+z & 1 & -1 & 3 & -5 \\
+2 & 1 & 1 & 5 & 5 \\
+2 & 1 & 3 & 11 &  \\
+2 & 1 & 5 &  &  \\
+2 & 1 &  &  &  \\\bottomrule\end{tabular}\end{adjustbox}\end{center}
+
+for $z = 2$ leads to $p(2) = 5$, $p'(2) = 11$, $p''(2) = 10$, $p'''(2) = 6$.
+
+We continue by outlining how to compute all the zeros of a polynomial $p$ of degree $n$ with real coefficients. We first assume that $p$ has only simple real zeros and proceed as follows:
+
+1. Either from analytic considerations or by plotting a graph of the polynomial we obtain a rough estimate of the location of the zeros $z_{n} < z_{n-1} < \cdots < z_{2} < z_{1}$.
+
+2. Starting with some $x_0 > z_1$, by Newton iteration we compute the largest zero $z_1$. The global convergence of Newton's method in this case follows from monotonicity arguments (see Problem 6.13).
+
+3. By the Horner scheme we divide p by the linear factor $x - z_{1}$ and carry out step two for the reduced polynomial to compute $z_{2}$. Repeating this procedure, we successively obtain approximations for all zeros.
+
+4. In order to improve the accuracy, for all zeros Newton's method is applied to the full polynomial $p$ with the starting points of the iteration given by the approximations obtained in step three.
+
+% Source PDF p. 125
+
+Now we consider the case of multiple real zeros. If z is a zero of order m, then we can write
+\[
+p (x) = (x - z)^{m} q (x),\tag{6.12}
+\]
+where the polynomial q of degree n - m has a value $q(z) \neq 0$. To see the effect of (6.12) on Newton's method we consider it as a fixed-point iteration $x_{\nu+1} := g(x_{\nu})$ with g defined by
+\[
+g (x) := x - \frac{p (x)}{p^{\prime} (x)}.
+\]
+Using (6.12), by elementary differentiation we obtain
+\[
+g^{\prime} (z) = 1 - \frac{1}{m}.
+\]
+Therefore, by Theorem 6.2, at a multiple zero Newton's method is locally convergent. Obviously, the convergence at a multiple zero is only linear. However, one can modify Newton's method for multiple zeros such that the quadratic convergence is preserved (see Problem 6.14).
+
+For finding complex zeros, in principle one can apply Newton's method in C. For this one has to keep in mind that for polynomials with real coefficients, the starting values need to be complex, since otherwise Newton's method would produce only real approximations. For the conjugate complex zeros of a polynomial with real coefficients Bairstow's method avoids working in the complex plane by using the fact that for two conjugate zeros, the product of the linear factors $(x - z)(x - \bar{z})$ is a polynomial of degree two with real coefficients. The basic idea is to write the polynomial p of degree n in the form
+\[
+p (x) = \left(x^{2} - u x - v\right) q (x) + a (x - u) + b,
+\]
+where $q$ is a polynomial of degree $n - 2$, and $a$ and $b$ are constants depending on $u, v \in \mathbb{R}$. The factor $x^2 - ux - v$ corresponds to two conjugate complex zeros of $p$ if the pair $u, v$ solves the nonlinear system $a(u, v) = 0$, $b(u, v) = 0$. The latter can be solved by Newton's method, and once the solution $u, v$ is known, the two zeros of $p$ are obtained by solving the quadratic equation $x^2 - ux - v = 0$.
+
+We conclude this section with some consideration of the question of stability. In particular, we show that the zeros of polynomials can be quite sensitive to small changes in the coefficients even if all the zeros are simple and well separated from each other.
+
+Let $p$ and $q$ be polynomials of degree $n$ and assume that $z_0$ is a simple zero of $p$. Consider the perturbed polynomial
+\[
+p (\cdot , \varepsilon) := p + \varepsilon q,
+\]
+where $\varepsilon$ is small. Using the theory of functions of a complex variable, it can be shown that in a neighborhood of $\varepsilon = 0$ the zero $z(\varepsilon)$ depends analytically
+\par
+
+% Source PDF p. 126
+
+on the parameter $\varepsilon$. The derivative $z'$ can be obtained by differentiating $p[z(\varepsilon), \varepsilon] = 0$ with respect to $\varepsilon$. This yields
+\[
+\{p^{\prime} [ z (\varepsilon) ] + \varepsilon q^{\prime} [ z (\varepsilon) ] \} z^{\prime} (\varepsilon) + q [ z (\varepsilon) ] = 0,
+\]
+and setting $\varepsilon = 0$, it follows that
+\[
+z^{\prime} (0) = - \frac{q (z_{0})}{p^{\prime} (z_{0})}.
+\]
+Hence, for small $\varepsilon$ we have that
+\[
+z (\varepsilon) \approx z_{0} - \varepsilon \frac{q (z_{0})}{p^{\prime} (z_{0})}.\tag{6.13}
+\]
+\par
+% Source PDF p. 126
+
+\noindent\textbf{Example 6.24} The polynomial
+\[
+p (x) := (x - 1) (x - 2) \dots (x - 10) = x^{10} - 55 x^{9} + \dots + 10!
+\]
+has the zeros 1, 2, ..., 10, which are well separated from each other. We perturb the coefficient of $x^9$ by choosing $q(x) := 55x^9$. Since $p'(10) = 9!$, by (6.13), the zero $z_0 = 10$ of the polynomial $p$ is perturbed into
+\[
+10 - \frac{55 \cdot 10^{9}}{9 !} \varepsilon \approx 10 - 1. 5 \cdot 10^{5} \varepsilon .
+\]
+This illustrates that finding the zeros of p is an ill-conditioned problem and that a reliable approximation of the zeros is impossible. $\square$
+\par
+

@@ -1,0 +1,28 @@
+\section*{6.1 Tree-Search}\addcontentsline{toc}{section}{6.1 Tree-Search}
+% Source PDF p. 143
+
+We have seen that connectedness is a basic property of graphs. But how does one determine whether a graph is connected? In the case of small graphs, it is a routine matter to do so by inspection, searching for paths between all pairs of vertices. However, in large graphs, such an approach could be time-consuming because the number of paths to examine might be prohibitive. It is therefore desirable to have a systematic procedure, or algorithm, which is both efficient and applicable to all graphs. The following property of the trees of a graph provides the basis for such a procedure. For a subgraph F of a graph G, we simply write $\partial(F)$ for $\partial(V(F))$, and refer to this set as the edge cut associated with F.
+
+Let $T$ be a tree in a graph $G$. If $V(T) = V(G)$, then $T$ is a spanning tree of $G$ and we may conclude, by Theorem 4.6, that $G$ is connected. But if $V(T) \subset V(G)$, two possibilities arise: either $\partial(T) = \emptyset$, in which case $G$ is disconnected, or $\partial(T) \neq \emptyset$. In the latter case, for any edge $xy \in \partial(T)$, where $x \in V(T)$ and $y \in V(G) \setminus V(T)$, the subgraph of G obtained by adding the vertex y and the edge xy to T is again a tree in G (see Figure 6.1).
+
+% Source PDF p. 144
+
+\begin{center}\includegraphics[width=.72\linewidth,height=.48\textheight,keepaspectratio]{images/67bd0fa0c4516310068f5d50ec06d4ed2d0d61825978929422e6a95a99d98cd4.jpg}\end{center}
+
+{\small\noindent Fig. 6.1. Growing a tree in a graph\par}
+
+Using the above idea, one may generate a sequence of rooted trees in G, starting with the trivial tree consisting of a single root vertex r, and terminating either with a spanning tree of the graph or with a nonspanning tree whose associated edge cut is empty. (In practice, this involves scanning the adjacency lists of the vertices already in the tree, one by one, to determine which vertex and edge to add to the tree.) We refer to such a procedure as a tree-search and the resulting tree as a search tree.
+
+If our objective is just to determine whether a graph is connected, any tree-search will do. In other words, the order in which the adjacency lists are considered is immaterial. However, tree-searches in which specific criteria are used to determine this order can provide additional information on the structure of the graph. For example, a tree-search known as breadth-first search may be used to find the distances in a graph, and another, depth-first search, to find the cut vertices of a graph.
+
+The following terminology is useful in describing the properties of search trees. Recall that an r-tree is a tree with root r. Let T be such a tree. The level of a vertex v in T is the length of the path rTv. Each edge of T joins vertices on consecutive levels, and it is convenient to think of these edges as being oriented from the lower to the higher level, so as to form a branching. Several other terms customarily used in the study of rooted trees are borrowed from genealogy. For instance, each vertex on the path rTv, including the vertex v itself, is called an ancestor of v, and each vertex of which v is an ancestor is a descendant of v. An ancestor or descendant of a vertex is proper if it is not the vertex itself. Two vertices are related in T if one is an ancestor of the other. The immediate proper ancestor of a vertex v other than the root is its predecessor or parent, denoted $p(v)$, and the vertices whose predecessor is v are its successors or children. Note that the (oriented) edge set of a rooted tree $T := (V(T), E(T))$ is determined by its predecessor function p, and conversely
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle E (T) = \{(p (v), v): v \in V (T) \setminus \{r \} \}$}\]
+
+% Source PDF p. 145
+
+where $r$ is the root of $T$. We often find it convenient to describe a rooted tree by specifying its vertex set and predecessor function.
+
+For the sake of simplicity, we assume throughout this chapter that our graphs and digraphs are connected. This assumption results in no real loss of generality. We may suppose that the components have already been found by means of a tree-search. Each component may then be treated individually. We also assume that our graphs and digraphs are free of loops, which play an insignificant role here.
+\par
+

@@ -1,0 +1,153 @@
+\section*{Quantifier Rules}\addcontentsline{toc}{section}{Quantifier Rules}
+% Source PDF p. 62
+
+Q1. (right $\exists$-introduction) Let $\phi(v)$ be a formula in which v is a free variable (there may be others). Suppose t is a term and $\phi(t)$ is the formula obtained by replacing all free occurrences of v by t.
+
+\[
+\frac {\Gamma \vdash \phi (t)}{\Gamma \vdash \exists v \phi (v)}
+\]
+
+Q2. (left $\exists$-introduction) Let $\phi(v)$ be a formula in which v is a free variable. Let y be either i) a constant symbol not occurring in $\Gamma$ or $\psi$ or ii) a variable not occurring freely in $\Gamma$ or $\psi$. $^{2}$
+
+\[
+\frac {\Gamma , \phi (y) \vdash \psi}{\Gamma , \exists v \phi (v) \vdash \psi}
+\]
+
+% OCR page-note fragment: Q2
+
+\footnotetext[2]{In Exercise 4.18 we will show that it would suffice to only have Q2 in the case when y is a variable.}
+
+% Source PDF p. 63
+
+Q2 expresses the usual way that we prove $\psi$ from $\exists v \phi(v)$. We assume that $\phi(v)$ holds for some v and show that $\phi(v) \vdash \psi$. We then conclude $\psi$ follows from $\exists v \phi(v)$. See Exercise 1.50.
+
+This completes our list of inference rules. We give one more useful lemma and two sample derivations.
+\par
+% Source PDF p. 63
+
+\noindent\textbf{Example 3.11} $\vdash \exists x x = x$
+
+Let $t$ be a term. Let $\phi(v)$ be $v = v$.
+
+\[
+\begin{array}{l l} 1. & \vdash t = t \\ 2. & \vdash \exists x x = x \end{array} \quad \begin{array}{l l} \text {E1} \\ \text {Q1} \end{array}
+\]
+
+Note that in our definition of a structure $\mathcal{M} = (M, \ldots)$ we required that the universe M be non-empty. While we could choose a formalism where we allowed the empty structure, we would need to choose a different proof system as we would not want to be able to prove $\exists v \quad v = v$.
+\par
+% Source PDF p. 63
+
+\noindent\textbf{Lemma 3.12} (Right $\forall$-Introduction) Suppose $v$ does not occur freely in $\Gamma$ then
+
+\[
+\frac {\Gamma \vdash \phi (v)}{\Gamma \vdash \forall v \phi (v) .}
+\]
+
+\noindent\textit{Proof} Let $\psi$ be any sentence. Recall that $\forall v\phi (v)$ is an abbreviation for $\neg \exists v\neg \phi (v)$.
+
+1. $\Gamma \vdash \phi (v)$ Premise
+
+2. $\Gamma, \neg \phi(v) \vdash \phi(v)$ S2
+
+3. $\Gamma, \neg \phi(v) \vdash \neg \phi(v)$ S1
+
+4. $\Gamma, \neg \phi(v) \vdash \psi$ Apply Lemma 3.4 to 2,3
+
+5. $\Gamma, \exists v \neg \phi(v) \vdash \psi$ Q2
+
+6. $\Gamma, \neg \psi \vdash \neg \exists v \neg \phi(v)$ Apply Lemma 3.6 to 5
+
+7. $\Gamma, \neg \phi(v) \vdash \neg \psi$ Apply Lemma 3.4 to 2,3
+
+8. $\Gamma, \exists v \neg \phi(v) \vdash \neg \psi$ Q2
+
+9. $\Gamma, \psi \vdash \neg \exists v \neg \phi(v)$ Apply Exercise 3.7 to 8
+
+10. $\Gamma \vdash \neg \exists v\neg \phi (v)$ By S2 from 6,9
+\par
+% Source PDF p. 64
+
+\noindent\textbf{Example 3.13} $\exists x\forall y\;\phi(x,y)\vdash\forall y\exists x\;\phi(x,y).$
+
+1. $\neg \phi (x,y)\vdash \neg \phi (x,y)$ S1\par
+2. $\neg \phi (x,y)\vdash \exists y\neg \phi (x,y)$ Q1\par
+3. $\neg \exists y\neg \phi (x,y)\vdash \phi (x,y)$ Apply Exercise 3.7 to 2.\par
+4. $\neg \exists y\neg \phi (x,y)\vdash \exists x\phi (x,y)$ Q1\par
+5. $\neg \exists y\neg \phi (x,y)\vdash \forall y\exists x\phi (x,y)$ Lemma 3.12\par
+6. $\exists x\neg \exists y\neg \phi (x,y)\vdash \forall y\exists x\phi (x,y)$ Q2
+
+Does our proof system have the desired properties we described above? Proofs are clearly finite. There are only finitely many proof rules so if we are given a purported proof $\Gamma_{1}\vdash\phi_{1},\ldots,\Gamma_{n}\vdash\phi_{n}$ it is not hard to check if each statement follows from earlier ones by one of our inference rules. Indeed, if our language were finite, a competent computer programmer could write a program that would do this for us. We next show that our system is sound. This will be an induction on the length of the proof using the fact that all of our inference rules are uncontroversial.
+\par
+% Source PDF p. 64
+
+\noindent\textbf{Theorem 3.14} (Soundness Theorem) Suppose that the assertion $\Gamma \vdash \phi$ can be derived using the inference rules given above. Then $\Gamma \models \phi$.
+
+\noindent\textit{Proof} Recall that $\Gamma \models \phi$ if for any $\mathcal{L}$-structure $\mathcal{M}$ and any assignment $\sigma : V \to M$, if $\mathcal{M} \models_{\sigma} \Gamma$, then $\mathcal{M} \models_{\sigma} \phi$.
+
+We prove the Soundness Theorem by induction on proofs.
+
+Base Cases
+
+S1. Clearly if $\phi \in \Gamma$, then $\Gamma \models \phi$.
+
+E1. Clearly $M \models_{\sigma} t = t$ for any assignment $\sigma$.
+
+Inference Rules If we have an inference rule
+
+\[
+\frac {\Gamma_ {1} \vdash \phi_ {1} \dots \Gamma_ {n} \vdash \phi_ {n}}{, \Delta \vdash \psi}
+\]
+
+then we must show that if $\Gamma_{i} \models \phi_{i}$ for all $i$, then $\Delta \models \psi$.
+
+This is obvious for S2, C2, C3, E2, and Q1.
+
+S3. Suppose $\Gamma, \phi \models \psi$ and $\Gamma, \neg \phi \models \psi$. If $\mathcal{M} \models \Gamma$, then $\mathcal{M} \models \phi$ or $\mathcal{M} \models \neg \phi$. In either case $\mathcal{M} \models \psi$.
+
+C1. Suppose $\Gamma, \neg\phi \models \psi$ and $\Gamma, \neg\phi \models \neg\psi$. Let $\mathcal{M} \models \Gamma$. Since we cannot have $\mathcal{M} \models \psi$ and $\mathcal{M} \models \neg\psi$ we must have $\mathcal{M} \models \phi$.
+
+Q2. See Exercise 1.50
+
+Since all of the inference rules preserve truth the Soundness Theorem holds.
+\par
+% Source PDF p. 65
+
+\noindent\textbf{Definition 3.15} Suppose $\Gamma$ is a (possibly infinite) set of sentences. We say that $\phi$ is provable from $\Gamma$ if for some finite $\Delta \subseteq \Gamma$ the assertion $\Delta \vdash \phi$ is derivable in our calculus. If $\phi$ is provable from $\Gamma$ we write $\Gamma \vdash \phi$.
+
+This is a slight abuse of notation, but should cause no confusion.
+\par
+% Source PDF p. 65
+
+\noindent\textbf{Corollary 3.16} If $\Gamma \vdash \phi$, then $\Gamma \models \phi$.
+
+\noindent\textit{Proof} Let $\Delta$ be a finite subset of $\Gamma$ such that $\Delta \vdash \phi$ is derivable. Then $\Delta \models \phi$. Since any model of $\Gamma$ is a model of $\Delta$, $\Gamma \models \phi$.
+\par
+% Source PDF p. 65
+
+\noindent\textbf{Definition 3.17} We say that $\Gamma$ is inconsistent if $\Gamma \vdash \phi$ and $\Gamma \vdash \neg \phi$ for some formula $\phi$. Otherwise, we say that $\Gamma$ is consistent.
+\par
+% Source PDF p. 65
+
+\noindent\textbf{Proposition 3.18}
+
+(i) $\Gamma$ is inconsistent if and only if $\Gamma \vdash \psi$ for every formula $\psi$.
+
+(ii) If $\Gamma$ is satisfiable, then $\Gamma$ is consistent.
+
+(iii) If $\Gamma$ is consistent, then for any formula $\phi$ either $\Gamma \cup \{\phi\}$ is consistent or $\Gamma \cup \{\neg \phi\}$ is consistent (or both).
+
+(iv) If $\Gamma \nvdash \phi$, then $\Gamma \cup \{\neg \phi\}$ is consistent.
+
+\noindent\textit{Proof}
+
+(i) If $\Gamma \vdash \phi$ and $\Gamma \vdash \neg \phi$, then $\Gamma \vdash \psi$ by Lemma 3.4. Certainly if every sentence is derivable from $\Gamma$, then $\Gamma$ is inconsistent.
+
+(ii) If $\mathcal{M} \models_{\sigma} \Gamma$ either $\mathcal{M} \not\models_{\sigma} \phi$ or $\mathcal{M} \not\models_{\sigma} \neg \phi$. Thus by the Soundness Theorem, $\Gamma \not\models \phi$ or $\Gamma \not\models \neg \phi$.
+
+(iii) Suppose not. Let $\psi$ be any sentence. By i) $\Gamma, \phi \vdash \psi$ and $\Gamma, \neg \phi \vdash \psi$. By S3, $\Gamma \vdash \psi$. Thus $\Gamma$ is inconsistent.
+
+(iv) Suppose $\Gamma \cup \{\neg \phi\}$ is inconsistent. Then $\Gamma \cup \{\neg \phi\} \vdash \phi$. Since $\Gamma \cup \{\phi\} \vdash \phi$, by S3, $\Gamma \vdash \phi$.
+
+In Chap. 4 we will prove the converse of Proposition 3.18 (ii). Thus the syntactic notion of consistency is the same as the semantic notion of satisfiability. We will see that the converse is just a restatement of Gödel's Completeness Theorem.
+\par
+

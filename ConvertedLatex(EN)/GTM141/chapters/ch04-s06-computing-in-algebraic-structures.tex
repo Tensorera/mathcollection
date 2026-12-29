@@ -1,0 +1,132 @@
+\section*{4.6 Computing in Algebraic Structures}\addcontentsline{toc}{section}{4.6 Computing in Algebraic Structures}
+% Source PDF p. 195
+
+In Chapter 2, we already worked with an intuitive definition of computable rings and fields. We are now in a position to make this more precise. Computability is of course a concept that verges on practical problems of conceiving computer algebra systems and implementing algorithms. Neither will we go into any technical details here, nor is it our aim to discuss space-time optimal solutions. On the other hand, every attempt to define computability also raises foundational and philosophical questions on the mathematical side. We will suppress these issues as well. All we are interested in is a reasonably rigorous definition of computability that is based on common sense insofar as it reflects the capabilities of today's computers. (See also the discussion of decidability of sets in the last section.)
+\par
+% Source PDF p. 195
+
+\noindent\textbf{Definition 4.80} A monoid M (a ring R) is called computable if the elements of M (of R) are given in such a way that M (R) is decidable as a set, and there is an algorithm (there are algorithms) which, upon input of $a, b \in M$ (of $a, b \in R$) computes $ab \in M$ (compute $ab, a + b$, and $-a \in R$).
+
+% Source PDF p. 196
+
+\begingroup\small\singlespacing\parindent=0pt\relax
+\textbf{Specification:}  $v \leftarrow \text{EQUIV}(a, b)$\par
+Test whether  $a \sim b$\par
+\textbf{Given:}  $a, b \in M$\par
+\textbf{Find:}  $v \in \{\text{true}, \text{false}\}$  such that  $v = \text{true}$  iff  $a \sim b$\par
+\textbf{begin}\par
+$A \leftarrow a; \quad B \leftarrow b$\par
+\textbf{while} A is reducible with respect to  $\longrightarrow$  do\par
+- select  $C \in M$  with  $A \longrightarrow C$\par
+$A \leftarrow C$\par
+\textbf{end}\par
+\textbf{while} B is reducible with respect to  $\longrightarrow$  do\par
+- select  $D \in M$  with  $B \longrightarrow D$\par
+$B \leftarrow D$\par
+\textbf{end}\par
+\textbf{if} A = B return(true)\par
+\textbf{else} return(false) end\par
+\textbf{end} EQUIV\par
+\endgroup
+
+A field K is called a computable field if it is a computable ring and there is an algorithm which, upon input of $0 \neq a \in K$, computes $a^{-1} \in K$. A computable Euclidean domain is a Euclidean domain R which is a computable ring and for which there is an algorithm that computes, possibly non-deterministically, a quotient and remainder of $a \in R$ upon division by $0 \neq b \in R$. An order $\leq$ on a set M is called decidable if there is an algorithm that decides, for $a, b \in M$, whether $a \leq b$.
+\par
+% Source PDF p. 196
+
+\noindent\textbf{Example 4.81} Z is a computable ring: integers can be uniquely represented as strings of digits w.r.t. some base in N, and since handling digits and carries is a finite affair, integer arithmetic can then be performed effectively. Moreover, we can certainly, by means of iterated subtraction, effectively divide with remainder in Z; so Z is even a computable Euclidean domain.
+\par
+% Source PDF p. 196
+
+\noindent\textbf{Example 4.82} If R is a computable domain, i.e., a computable ring with no zero divisors, then we claim that the field of quotients $Q_{R}$ of R is a computable field. The elements of $Q_{R}$ are given as formal fractions p/q, where $p, q \in R$ with $q \neq 0$, and two such fractions p/q and r/s represent the same element of $Q_{R}$ iff ps = rq. The latter condition can be decided by our assumption on R, and so $Q_{R}$ is decidable as a set. It is clear that rational arithmetic can be performed on the basis of the ring operations. If $R = Z$, then the elements of $Q_{R} = Q$ can even be uniquely represented as fractions with a positive denominator that are reduced to lowest terms. A gcd computation by means of the Euclidean algorithm must then be invoked after each addition or multiplication to get the result in this normal form.
+\par
+% Source PDF p. 197
+
+\noindent\textbf{Example 4.83} Let R be a computable ring, $\{0\} \neq I$ an ideal of R such that there is an algorithm which, upon input of $a \in R$, decides whether or not $a \in I$. We claim that then the residue class ring R/I is a computable ring. The elements $a + I$ of R/I are obviously given as elements of R viewed as residue classes modulo I. Two elements a and b of R represent the same residue class iff $a - b \in I$, which condition we can effectively test by our assumption on I. Addition, subtraction, and multiplication in R/I are performed by doing the respective operation in R on representatives, which is possible by the assumption on R.
+\par
+% Source PDF p. 197
+
+\noindent\textbf{Example 4.84} The situation of the previous example is given whenever R is a computable Euclidean domain and an ideal I of R is given by a generating element $0 \neq b \in R$: for $a \in R$, we then have $a \in I$ iff every remainder of a upon division by b is zero iff some such remainder is zero (cf. Proposition 2.39). By assumption, we can compute such a remainder r, and r = 0 iff $r + r = r$. If b is a prime element of R, e.g., a prime number in Z, then R/I is even a computable field: if $a + I \neq I$, then $\gcd(a, b) = 1$ (cf. Exercise 2.46), so the extended Euclidean algorithm computes s, $t \in R$ with $1 = as + bt$, and we see that $(a + I)(s + I) = 1 + I$ since $bt \in I$.
+
+If, in the situation of the above example, remainders in R are either unique, or the division algorithm deterministically computes a specific one for each pair of dividend and divisor, then the elements of R/I can even be uniquely represented by the set of these remainders: clearly, $a + I = r + I$ if $a = qb + r$ for some $q \in R$. This is the case in Z, where remainders can be specified to be in a certain range like $[0, b)$ or $[-b/2, b/2)$. It is also the case in univariate polynomial rings over fields, where remainders are unique to begin with. In this case, the set of unique remainders is a system of unique representatives for the partition $\{a + I \mid a \in R\}$ of R.
+
+Throughout Chapter 2, we have been assuming that polynomial rings over computable rings are again computable. The rest of this section is devoted to a rigorous argument for this on the basis of our definition of computability. Let $X_{1}, \ldots, X_{n}$ be indeterminate symbols and
+
+\[
+\fitformula{T = T (X _ {1}, \dots , X _ {n})}
+\]
+
+the set of all terms, i.e., power products, in these indeterminates. Recall that T is a multiplicative Abelian monoid which is isomorphic to the additive monoid $N^{n}$ under the exponent map. An element of T can thus be uniquely represented as the n-tuple of its exponents, and under this representation, multiplication of terms is simply componentwise addition of n-tuples of natural numbers. We see that T with this multiplication is a computable monoid.
+
+Now, in addition, let R be a computable ring. We proved that every monomial in the polynomial ring $R[X_{1},\ldots,X_{n}]$ has a unique representation of the form at with $a \in R$ and $t \in T$. This means that the elements of M can be uniquely represented as ordered pairs with one entry from R and one from T, and these are multiplied componentwise: $(a, s)(b, t) = (ab, st)$. We have demonstrated that M is a computable monoid.
+
+% Source PDF p. 198
+
+Back in Section 2.1, we argued further that every polynomial has a unique representation as the sum of its monomials. So the obvious thing to do is to represent every polynomial as an ordered m-tuple (or a list, as the programmer would say) of monomials:
+
+\[
+\fitformula[4em]{\left(a _ {1} t _ {1}, \dots , a _ {m} t _ {m}\right) \quad \text { represents } \quad \sum_ {i = 1} ^ {m} a _ {i} t _ {i}.}\tag{*}
+\]
+
+Contrary to the rigorous mathematical definition, we will, in this context, allow “monomials” of the form $0 \cdot t$ with $t \in T$ and refer to these as dummy monomials. It is clear that under the representation (*), polynomials can be added by appending lists, the negative of a polynomial is obtained by taking the negative of each monomial in the list, and the product of two polynomials
+
+\[
+\fitformula{\left(a _ {1} s _ {1}, \dots , a _ {k} s _ {k}\right) \quad \text { and } \quad \left(b _ {1} t _ {1}, \dots , b _ {m} t _ {m}\right)}
+\]
+
+is obtained by appending the lists
+
+\[
+\fitformula{((a _ {i} b _ {1}) (s _ {i} t _ {1}), \dots , (a _ {i} b _ {m}) (s _ {i} t _ {m}))}
+\]
+
+for $1 \leq i \leq k$. The obvious problem that remains to be solved is decidability. The representation of a polynomial as a sum of monomials is unique only when the monomials have pairwise different terms (see Section 2.1), and since we are using lists, this uniqueness is only up to the order of the summands. So what we need is an algorithm that effectively decides whether or not the polynomials represented by two lists are equal in $R[X_{1}, \ldots, X_{n}]$. We are going to show that we can even compute normal forms of lists in such a way that two normal forms are equal iff they represent the same polynomial. Rather obviously, a normal form will be a list where all like terms have been combined, all dummy monomials have been dropped, and the monomials are arranged in some specified order by their terms.
+
+Orders on T will play a crucial role in the theory of Gröbner bases, and the more important ones will be decidable. For the moment, it suffices to note that there is at least one decidable order on T: given $s \neq t \in T$, look through their representations $(\mu_{1}, \ldots, \mu_{n})$ and $(\nu_{1}, \ldots, \nu_{n})$ as n-tuples of exponents by increasing indices, stop at the first index i where $\mu_{i} \neq \nu_{i}$, and declare s < t iff $\mu_{i} < \nu_{i}$.
+\par
+% Source PDF p. 198
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 4.85} Show that $<$ as defined above is the strict part of an order on $T$.
+
+\end{exercise}
+
+Let now L be the set of all lists (i.e., ordered tuples) of monomials as described above, and let $\longrightarrow$ be the following relation on $L: l_{1} \longrightarrow l_{2}$ iff $l_{2}$ can be obtained from $l_{1}$ in one of the following ways:
+
+% Source PDF p. 199
+
+(i) drop a dummy monomial,
+
+(ii) combine two like terms, i.e., find two entries of the form at and bt, replace at with $(a + b)t$, and drop bt, or
+
+(iii) switch two adjacent entries $a_{i}t_{i}$ and $a_{i + 1}t_{i + 1}$ with $t_{i + 1} > t_i$.
+
+From the fact that (i) and (ii) shorten the list and that (iii) can be performed at most once on each pair of entries, we easily conclude that $\longrightarrow$ is a noetherian reduction relation. The following tedious exercise is recommended (to be worked at least partly) although we won't need its statement.
+\par
+% Source PDF p. 199
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 4.86} Show that $\longrightarrow$ is locally confluent and thus has unique normal forms by Newman's lemma.
+
+\end{exercise}
+
+The reason why we don't have to invoke Newman's lemma and the theory surrounding it is that the polynomial ring is not defined as $L$ modulo some equivalence relation: we have an a priori definition of $R[X_1, \ldots, X_n]$, we have the correspondence (*), and we know that two sums of monomials are equal in the polynomial ring iff they both add up to the same function from $\mathbb{N}^n$ to $R$. On the basis of this understanding, we can now argue as follows.
+
+(1) It is immediate from the definition of the polynomial ring that $l_{1} \longrightarrow l_{2}$ implies that $l_{1}$ and $l_{2}$ represent the same polynomial. It follows by induction on the length of the reduction chain that the same is true with $\longrightarrow$ replaced by $\stackrel{*}{\longrightarrow}$.
+
+(2) A list $l$ of monomials is obviously $\longrightarrow$-maximal iff it contains no zero entries and the terms of the entries are pairwise different and in descending order.
+
+(3) Now let $l_1 \neq l_2$ be $\longrightarrow$-maximal. By the above characterization of $\longrightarrow$-maximality, $l_1$ and $l_2$ must be different as sets, i.e., there exists an entry at in $l_1$ such that either $t$ does not occur in $l_2$ at all, or it occurs exactly once in a monomial bt with $a \neq b$. We see that the corresponding polynomials have different coefficients on the term $t$ and are thus different.
+
+Claim: $\longrightarrow$ has unique normal forms, and $l_{1}$ and $l_{2}$ have the same normal form iff they represent the same polynomial.
+
+\noindent\textit{Proof:} If $l_{1}$ and $l_{2}$ are normal forms of l, then by (1), they both represent the same polynomial as l and thus must be equal by (3). If $l_{1}$ and $l_{2}$ have the same normal form l, then they both represent the same polynomial as l by (1). Conversely, if $l_{1}$ and $l_{2}$ represent the same polynomial, then so do their respective normal forms by (1), and (3) tells us that these normal forms are equal.
+
+Since the reduction relation $\longrightarrow$ is obviously decidable in the sense of Definition 4.78, the above claim provides the desired decidability of the set of polynomials under the representation as lists of monomials. Moreover, by passing to unique normal forms after each algebraic operation, we can even turn this into a unique representation.
+
+% Source PDF p. 200
+
+The representation of polynomials as lists of monomials with each monomial consisting of a coefficient and a list of exponents is in fact the most common choice in computer algebra systems. It is often called the sparse representation. When working with univariate polynomials, one may consider the dense representation consisting of a list $(a_{0},\ldots,a_{m})$ with the understanding that $a_{i}$ is the coefficient of $X^{i}$. It may also be advantageous to represent multivariate polynomials recursively as univariate ones in one of their variables.
+\par
+

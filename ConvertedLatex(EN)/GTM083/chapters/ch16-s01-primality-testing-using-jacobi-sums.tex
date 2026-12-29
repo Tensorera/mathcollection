@@ -1,0 +1,372 @@
+\section*{§16.1. Primality Testing Using Jacobi Sums}\addcontentsline{toc}{section}{§16.1. Primality Testing Using Jacobi Sums}
+% Source PDF p. 387
+
+Suppose \(n\) is a large odd number that we want to test for primality. A standard procedure is to compute, for example, \(2^{n-1} (\bmod n)\). If the answer is not 1 (mod \(n\)), then \(n\) is composite, and if the answer is 1 (mod \(n\)), we suspect \(n\) might be prime. Stronger “pseudoprimality” tests involve checking to see if \(a^{(n-1)/2} \equiv \left(\frac{a}{n}\right) (\bmod n)\) for various \(a\), where the right side is the Jacobi symbol,
+
+which may be computed via quadratic reciprocity (and without factoring n). However, none of these tests proves that n is prime. In the following, we discuss a method due to Adleman–Pomerance–Rumely [1], and simplified by Cohen–H. Lenstra [1], which uses information obtained from certain pseudoprimality tests to obtain a very small list for the possible divisors of n (see Theorem 16.7). It is then possible to test each of these potential divisors and prove primality.
+
+The pseudoprimality tests used here are implicit in Lemma 16.5 and take the form \((x + y)^{n} \equiv x^{n} + y^{n} \pmod{n}\) when n is prime. It might seem that Theorem 16.7 provides a way of factoring composite n by giving a list of potential divisors; however, this is very unlikely, since usually such n will fail at least one pseudoprimality test and therefore not satisfy the hypotheses of the theorem.
+
+The algorithm given below can be improved somewhat. For example, we have restricted the power of 2 in the auxiliary number s in order to simplify the exposition; also, it is possible to work with s satisfying \(s > n^{1/3}\) (see Cohen–H. Lenstra [1]). Versions of the algorithm have proved primality of numbers of 200 decimal digits in a few minutes (see Cohen–A. Lenstra [1]).
+
+% Source PDF p. 388
+
+For significantly larger numbers, the method has mostly been supplanted by methods using elliptic curves (see Atkin–Morain [1] and Morain [1]).
+
+Let \(E\) be a finite set of odd primes. In practice, each prime in \(E\) should be small, for example less than 10. Assume also that \(n^{p-1} \not\equiv 1 (\text{mod } p^2)\) for each \(p \in E\). Choose exponents \(a_p > 0\) and let
+
+\[
+t = 2 \cdot \prod_{p \in E} p^{a_{p}}.
+\]
+
+Let
+
+\[
+s = \prod_{q - 1 | t} q^{v_{q} (t) + 1},
+\]
+where q runs through primes. In practice, t is chosen so that \(s > \sqrt{n}\). If s is much larger than \(\sqrt{n}\), it is permissible to remove a few primes q from s, as long as we still have \(s > \sqrt{n}\). Assume moreover that \((n, st) = 1\), since otherwise the primality of n is easily checked. The choice of s and t implies that
+
+\[
+n^{t} \equiv 1 \pmod{s}.
+\]
+
+Our goal is to prove Theorem 16.7, which gives the desired primality test, but first we need several preliminary steps.
+
+The assumption that \(n^{p-1} \not\equiv 1 \pmod{p^2}\) for \(p \in E\) implies that \(n^{p-1}\) generates \((1 + p\mathbb{Z}_p)/(1 + p^{1+a_p}\mathbb{Z}_p)\), since any number congruent to 1 mod \(p\) but not mod \(p^2\) is a generator. For any integer \(r\) with \((r,p) = 1\), we may write
+
+\[
+r^{p - 1} \equiv (n^{p - 1})^{\ell_{p} (r)} \pmod{p^{1 + a_{p}}}
+\]
+for some integer \(\ell_p(r)\) uniquely determined mod \(p^{a_p}\).
+
+The prime 2 causes slight technical difficulties, which is why we require \(4 \nmid t\). However, the following lemma will allow us to define a suitable \(\ell_2(r)\) for \(r|n\).
+\par
+% Source PDF p. 388
+
+\begin{gtmstatement}{Lemma 16.1.} Suppose there is an integer \(c\) with \(c^{(n - 1) / 2} \equiv -1 \pmod{n}\). Then
+
+\[
+v_{2} (r - 1) \geq v_{2} (n - 1)
+\]
+for all r|n.
+
+\end{gtmstatement}
+
+\noindent\textbf{Proof.} Let \(x_r\) be the order of \(c \mod r\). Since \(c^{(n-1)/2} \not\equiv 1 (\bmod r)\) (note that \(n\) is odd, hence \(r \neq 2\)), and \(c^{n-1} \equiv 1 (\bmod r)\), we have \(v_2(x_r) = v_2(n-1)\). When \(r\) is prime, \(x_r|r - 1\), so \(v_2(x_r) \leq v_2(r-1)\). Therefore the lemma holds for all prime divisors of \(n\), hence for all divisors of \(n\). \GTMqed{}
+
+If n is prime, half of the integers c from 1 to n - 1 satisfy the hypothesis of the lemma, and in practice it should not be difficult to find such a c. We will henceforth assume such a c exists. The lemma implies that for each \(r|n\) we may write
+
+\[
+r \equiv n^{\ell_{2} (r)} \pmod{2^{k + 1}},
+\]
+where \(k = v_{2}(n - 1)\) and \(\ell_2(r)\) is determined mod 2.
+
+% Source PDF p. 389
+
+For each \(r|n\), choose an integer \(\ell(r)\) such that \(\ell(r) \equiv \ell_p(r) (\text{mod } p^{a_p})\) for all \(p \in E\) and \(\ell(r) \equiv \ell_2(r) (\text{mod } 2)\). Then
+
+\[
+r^{p - 1} \equiv n^{(p - 1) \ell (r)} \pmod{p^{1 + a_{p}}}
+\]
+for all \(p \in E\), and also \(r \equiv n^{\ell(r)} (\bmod 2^{v_2(n-1)+1})\).
+
+Let \(q\) be a prime divisor of \(s\). For each prime \(p|q - 1\), fix a Dirichlet character \(\chi_{q,p}\) of conductor \(q\) and order \(p^k\), where
+
+\[
+k = v_{p} (q - 1) \leq a_{p}.
+\]
+
+Note that the set of such \(\chi_{q,p}\), as \(p\) runs through the prime divisors of \(q - 1\), generates the group of Dirichlet characters mod \(q\).
+
+We first consider the case of odd \(p\). Choose integers \(a\) and \(b\) such that \(ab(a + b) \not\equiv 0 \pmod{p}\) and \((a + b)^p \not\equiv a^p + b^p \pmod{p^2}\) (this is always possible). Let
+
+\[
+J = J \left(\chi_{q, p}^{a}, \chi_{q, p}^{b}\right) = - \sum_{y = 0}^{q - 1} \chi_{q, p}^{a} (y) \chi_{q, p}^{b} (1 - y)
+\]
+be a Jacobi sum, as in Section 6.1. Let \(G = \operatorname{Gal}(\mathbb{Q}(\zeta_{p^k}) / \mathbb{Q})\) and let
+
+\[
+\alpha = \sum_{\substack{x = 1 \\ p \nmid x}}^{p^{k}} \left[ \frac{n x}{p^{k}} \right] \sigma_{x}^{- 1} \in \mathbb{Z} [ G ],
+\]
+where \([y]\) denotes the greatest integer less than or equal to \(y\) and \(\sigma_x\colon \zeta_{p^k}\mapsto \zeta_{p^k}^x\) is in \(G\).
+\par
+% Source PDF p. 389
+
+\begin{gtmstatement}{Proposition 16.2.} Let \(p\) be odd and let \(J\) (and \(a\) and \(b\)) be as above. If \(J^{\alpha}\) is not congruent to a \(p^{k}\)th root of unity mod \(n\mathbb{Z}[\zeta_{p^k}]\), then \(n\) is composite. If \(J^{\alpha} \equiv \zeta (\bmod n)\) with \(\zeta^{p^k} = 1\), then
+
+\[
+\chi_{q, p} (r) = \chi_{q, p} (n)^{\prime (r)}
+\]
+for all \(r|n\).
+
+\end{gtmstatement}
+
+\noindent\textbf{Proof.} We need three lemmas.
+\par
+% Source PDF p. 389
+
+\begin{gtmstatement}{Lemma 16.3.} Assume \(ab(a + b) \not\equiv 0 \pmod{p}\). Let
+
+\[
+\beta = \sum_{\substack{x = 1 \\ p \nmid x}}^{p^{k}} \left(\left[ \frac{(a + b) x}{p^{k}} \right] - \left[ \frac{a x}{p^{k}} \right] - \left[ \frac{b x}{p^{k}} \right]\right) \sigma_{x}^{- 1}.
+\]
+
+\end{gtmstatement}
+
+Then \((n - \sigma_{n})\beta = (\sigma_{a} + \sigma_{b} - \sigma_{a + b})\alpha .\)
+
+\noindent\textbf{Proof.} Let
+
+\[
+\theta = \frac{1}{p^{k}}\sum_{\substack{x = 1\\ p\nmid x}}^{p^{k}}x\sigma_{x}^{-1} = \sum_{\substack{x = 1\\ p\nmid x}}^{p^{k}}\left\{\frac{x}{p^{k}}\right\} \sigma_{x}^{-1}
+\]
+
+% Source PDF p. 390
+
+be the Stickelberger element, as in Chapter 6, where \(\{y\}\) denotes the fractional part of \(y\). For \((m,p) = 1\), we have
+
+\[
+(m - \sigma_{m}) \theta = \sum_{x} \left(m \left\{\frac{x}{p^{k}} \right\} - \left\{\frac{m x}{p^{k}} \right\}\right) \sigma_{x}^{- 1} = \sum_{x} \left[ \frac{m x}{p^{k}} \right] \sigma_{x}^{- 1}.
+\]
+
+Therefore \((n - \sigma_{n})\theta = \alpha\) and
+
+\[
+(\sigma_{a} + \sigma_{b} - \sigma_{a + b}) \theta = ((a + b - \sigma_{a + b}) - (a - \sigma_{a}) - (b - \sigma_{b})) \theta = \beta .
+\]
+
+Multiplying by \(n - \sigma_{n}\) yields the result.
+
+\GTMqed{}
+\par
+% Source PDF p. 390
+
+\begin{gtmstatement}{Lemma 16.4.} If \((a + b)^p \not\equiv a^p + b^p (\bmod p^2)\) and \(ab(a + b) \not\equiv 0 (\bmod p)\), then
+
+\[
+\sum_{\substack{x = 1 \\ p \nmid x}}^{p^{k}} \left(\left[ \frac{(a + b) x}{p^{k}} \right] - \left[ \frac{a x}{p^{k}} \right] - \left[ \frac{b x}{p^{k}} \right]\right) x^{- 1} \not \equiv 0 \pmod{p}.
+\]
+
+\end{gtmstatement}
+
+\noindent\textbf{Proof.} If \(x \equiv y \pmod{p^k}\), then \(x^p \equiv y^p \pmod{p^{k+1}}\), so there is a well-defined ring homomorphism
+
+\[
+\begin{array}{l}\mathbb{Z} [ G ] \rightarrow \mathbb{Z} / p^{k + 1} \mathbb{Z}\\\sum_{x} c_{x} \sigma_{x} \mapsto \sum_{x} c_{x} x^{p} \pmod{p^{k + 1}}.\end{array}
+\]
+
+Applying this to the relation \((\sigma_{a} + \sigma_{b} - \sigma_{a + b})(p^{k}\theta) = p^{k}\beta\), we obtain
+
+\[
+\begin{array}{l} (a^{p} + b^{p} - (a + b)^{p}) \sum_{\substack{x = 1 \\ p \nmid x}}^{p^{k}} x^{1 - p} \\ \equiv p^{k} \sum_{x} \left(\left[ \frac{(a + b) x}{p^{k}} \right] - \left[ \frac{a x}{p^{k}} \right] - \left[ \frac{b x}{p^{k}} \right]\right) x^{- p} \pmod{p^{k + 1}} \\ \equiv p^{k} \sum_{x} \left(\left[ \frac{(a + b) x}{p^{k}} \right] - \left[ \frac{a x}{p^{k}} \right] - \left[ \frac{b x}{p^{k}} \right]\right) x^{- 1} \pmod{p^{k + 1}}, \end{array}
+\]
+since \(x^p \equiv x (\bmod p)\). But \(x^{1 - p}\) runs through all \(y (\bmod p^k)\) with \(y \equiv 1 (\bmod p)\), and each value of \(y\) occurs \(p - 1\) times. Therefore
+
+\[
+\sum_{x} x^{1 - p} \equiv (p - 1) \sum_{j = 0}^{p^{k - 1} - 1} (1 + j p) \equiv - p^{k - 1} \pmod{p^{k}},
+\]
+so the left side of the previous congruence is not divisible by \(p^{k+1}\). \GTMqed{}
+
+Let \(g(\chi_{q,p}) = -\sum_{y=1}^{q-1}\chi_{q,p}(y)\zeta_{q}^{y} \in \mathbb{Z}[\zeta_{p^{k}},\zeta_{q}]\) be a Gauss sum, as in Section 6.1. Extend each \(\sigma_x \in G\) so that \(\sigma_x(\zeta_q) = \zeta_q\). Then, by Lemma 6.2(d),
+
+\[
+\begin{array}{r l} J^{\alpha} = & g (\chi_{q, p}^{a})^{\alpha} g (\chi_{q, p}^{b})^{\alpha} / g (\chi_{q, p}^{a + b})^{\alpha} \\ = & g (\chi_{q, p})^{(\sigma_{a} + \sigma_{b} - \sigma_{a + b}) \alpha} \\ = & g (\chi_{q, p})^{(n - \sigma_{n}) \beta}. \end{array}
+\]
+\par
+% Source PDF p. 391
+
+\begin{gtmstatement}{Lemma 16.5.} Let \(r\) be any prime with \((r, pq) = 1\). Then
+
+\[
+g \left(\chi_{q, p}\right)^{r - \sigma_{r}} \equiv \chi_{q, p} (r)^{- r} \quad \left(\operatorname{mod} r \mathbb{Z} \left[ \frac{1}{q}, \zeta_{q}, \zeta_{p^{k}} \right]\right).
+\]
+
+\end{gtmstatement}
+
+\noindent\textbf{Proof.} It suffices to invert \(q\) since \(g(\chi_{q,p})\) is divisible only by primes above \(q\). We have
+
+\[
+\begin{array}{l} g (\chi_{q, p})^{r} \equiv (- 1)^{r} \sum_{y = 1}^{q - 1} \chi_{q, p} (y)^{r} \zeta_{q}^{r y} \quad \text{(since r is prime)} \\ \equiv - \chi_{q, p} (r)^{- r} \sum_{y = 1}^{q - 1} \chi_{q, p} (y)^{r} \zeta_{q}^{y} \quad \text{(change y to y / r)} \\ \equiv \chi_{q, p} (r)^{- r} g (\chi_{q, p})^{\sigma_{r}} \pmod{r}. \end{array}
+\]
+\noindent\GTMqed{}\par
+
+We now return to the proof of Proposition 16.2. From Lemma 16.5, if n is prime then \(J^{\alpha} \equiv \chi_{q,p}(n)^{-n\beta} \pmod{n}\), so \(J^{\alpha}\) is congruent mod n to a \(p^{k}\)th root of unity. This proves the first statement of the proposition.
+
+Assume now that \(n\) is not yet known to be prime, but that \(J^{\alpha} \equiv \zeta (\bmod n)\) with \(\zeta^{p^k} = 1\). Let \(u = g(\chi_{q,p})^\beta\). Then \(u^{n - \sigma_n} = J^\alpha \equiv \zeta (\bmod n)\), where we are working in the ring \(\mathbb{Z}\left[ \begin{array}{c}1\\ q,\zeta_q,\zeta_{p^k} \end{array} \right]\). For \(i\geq 1\),
+
+\[
+u^{n^{i} - \sigma_{n}^{i}} = u^{(n - \sigma_{n}) (n^{i - 1} + \dots + \sigma_{n}^{i - 1})} \equiv \zeta^{i n^{i - 1}} \pmod{n},
+\]
+since \(\sigma_{n}(\zeta) = \zeta^{n}\). Letting \(i = (p - 1)p^{k}\) yields
+
+\[
+u^{n^{(p - 1) p^{k}} - 1} \equiv 1 \pmod{n}.
+\]
+
+Now let \(r\) be any prime divisor of \(n\). Lemma 16.5 implies that
+
+\[
+u^{r^{i} - \sigma_{r}^{i}} \equiv \chi_{q, p} (r)^{- r (r^{i - 1} + \dots + \sigma_{r}^{i - 1}) \beta} \equiv \chi_{q, p} (r)^{- i r^{i} \beta} \pmod{r}.
+\]
+
+Letting \(i = p - 1\) yields
+
+\[
+u^{r p - 1 - \sigma_{r}^{p - 1}} \equiv \chi_{q, p} (r)^{- (p - 1) r^{p - 1} \beta} \pmod{r}.
+\]
+
+By Lemma 16.4, \(\beta\) acts on the \(p^k\)th roots of unity via an integer not divisible by \(p\). Therefore there exists a \(p^k\)th root of unity \(\eta\) such that \(\zeta = \eta^{-n\beta}\).
+
+Let \(\ell = \ell (r)\), so \(r^{p - 1} \equiv n^{(p - 1) / }\) (mod \(p^{k + 1}\)) and \(\sigma_r^{p - 1} = \sigma_n^{(p - 1) / }\). Therefore
+
+\[
+\begin{array}{l} u^{n^{(p - 1) \ell} - r^{p - 1}} = u^{n^{(p - 1) \ell} - \sigma_{n}^{(p - 1) \ell}} u^{\sigma_{r}^{p - 1} - r^{p - 1}} \\ \equiv \eta^{- \beta (p - 1) / n^{(p - 1) \ell}} \chi_{q, p} (r)^{(p - 1) r^{p - 1} \beta} \\ = (\chi_{q, p} (r) / \eta^{\ell})^{(p - 1) r^{p - 1} \beta} \pmod{r}. \end{array}
+\]
+
+Since \(n^{p - 1} \not\equiv 1 (\mathrm{mod} p^2)\), it follows that
+
+\[
+z = \frac{n^{(p - 1) p^{k}} - 1}{p^{k + 1}} \not \equiv 0 \pmod{p}.
+\]
+
+% Source PDF p. 392
+
+Since \(n^{(p - 1)\ell} - r^{p - 1}\equiv 0\) (mod \(p^{k + 1}\)), we have
+
+\[
+(z) (n^{(p - 1) \ell} - r^{p - 1}) \equiv 0 \pmod{n^{(p - 1) p^{k}} - 1}.
+\]
+
+Therefore
+
+\[
+1 \equiv (\chi_{q, p} (r) / \eta^{\ell})^{z (p - 1) r^{p - 1} \beta} \pmod{r}.
+\]
+
+But \(p \nmid z(p - 1)r^{p-1}\) and \(\beta\) acts via an integer prime to \(p\), by Lemma 16.4. Since \(\chi_{q,p}(r)/\eta^{\ell}\) is a \(p\)-power root of unity, \(\chi_{q,p}(r)/\eta^{\ell} \equiv 1 \pmod{r}\). Lemma 2.12 implies that \(\chi_{q,p}(r) = \eta^{\ell}\). Therefore \(\chi_{q,p}(r) = \eta^{\ell(r)}\) for all prime divisors \(r\) of \(n\). Note that \(\eta\) is independent of \(r\). Since \(\ell(r_1r_2) \equiv \ell(r_1) + \ell(r_2) \pmod{p^k}\), we have \(\chi_{q,p}(r) = \eta^{\ell(r)}\) for all divisors of \(n\). In particular, \(\chi_{q,p}(n) = \eta^{\ell(n)} = \eta\), so \(\chi_{q,p}(r) = \chi_{q,p}(n)^{\ell(r)}\) for all \(r|n\). This completes the proof of Proposition 16.2.
+
+We now consider the case \(p = 2\). Let \(\chi_{q,2}\) be the nontrivial quadratic character mod \(q\). By Lemma 6.1(b), \(g(\chi_{q,2})^2 = \chi_{q,2}(-1)q\), so \(g(\chi_{q,2})^{n-1} = (\pm q)^{(n-1)/2}\).
+\par
+% Source PDF p. 392
+
+\begin{gtmstatement}{Proposition 16.6.} If \(q^{(n-1)/2} \not\equiv \pm 1 \pmod{n}\), then \(n\) is composite. If \(q^{(n-1)/2} \equiv \pm 1 \pmod{n}\), then
+
+\[
+\chi_{q, 2} (r) = \chi_{q, 2} (n)^{\ell (r)}
+\]
+for all \(r|n\).
+
+\end{gtmstatement}
+
+\noindent\textbf{Proof.} If \(n\) is prime, \(q^{n-1} \equiv 1 (\bmod n)\), so \(q^{(n-1)/2} \equiv \pm 1 (\bmod n)\). Assume now that \(n\) is not yet known to be prime. By Lemma 16.5, \(g(\chi_{q,2})^{r-1} \equiv \chi_{q,2}(r)^{-r} = \chi_{q,2}(r) (\bmod r)\) if \(r\) is an odd prime. Also, \(g(\chi_{q,2})^{n-1} = (\pm q)^{(n-1)/2} \equiv \eta (\bmod n)\) with \(\eta = \pm 1\), by assumption.
+
+Let \(r\) be a prime divisor of \(n\) and let \(\ell = \ell(r)\). We have
+
+\[
+g (\chi_{q, 2})^{n^{\prime} - 1} \equiv \eta^{n^{\prime} - 1 + \dots + 1} \equiv \eta^{\prime} \pmod{n};
+\]
+hence
+
+\[
+g (\chi_{q, 2})^{n^{\ell} - r} \equiv g (\chi_{q, 2})^{n^{\ell} - 1} g (\chi_{q, 2})^{1 - r} \equiv \eta^{\ell} / \chi_{q, 2} (r) \pmod{r}.
+\]
+
+Let \(k = v_{2}(n - 1)\), so \(2(n - 1) = 2^{k + 1}z\) with \(z\) odd. Since \(n' - r \equiv 0 \pmod{2^{k + 1}}\), and \(g(\chi_{q,2})^{2(n - 1)} \equiv \eta^2 = 1 \pmod{n}\), we have
+
+\[
+(\eta^{\prime} / \chi_{q, 2} (r))^{z} \equiv g (\chi_{q, 2})^{(n^{\prime} - r) z} \equiv 1 \pmod{r}.
+\]
+
+Since \(z\) is odd and \(\eta^{\prime} / \chi_{q,2}(r) = \pm 1\), it follows that \(\chi_{q,2}(r) = \eta^{\prime (r)}\). The remainder of the proof is the same as the end of the proof of Proposition 16.2.
+\par
+% Source PDF p. 392
+
+\begin{gtmstatement}{Theorem 16.7.} Let \(n, s\), and \(t\) be as above. Suppose
+
+(1) \(q^{(n - 1) / 2}\equiv \pm 1\) (mod \(n\)) for all \(q|s\);
+
+(2) \(J(\chi_{q,p}^{a}, \chi_{q,p}^{b})^{\alpha} \equiv \zeta (\mathrm{mod} n)\) with \(\zeta^{p^k} = 1\) for all primes \(q|s\) and all odd primes \(p|q - 1\) (where \(k = v_p(q - 1)\) and \(\alpha\) are as above and \(a\) and \(b\) are chosen to satisfy the hypotheses of Lemma 16.4);
+
+(3) there exists \(c \in \mathbb{Z}\) with \(c^{(q - 1) / 2} \equiv -1 \pmod{n}\).
+
+% Source PDF p. 393
+
+\end{gtmstatement}
+
+Then every divisor \(r\) of \(n\) satisfies
+
+\[
+r \equiv n^{i} \pmod{s}
+\]
+with \(0 \leq i < t\). If (1), (2), or (3) fails, then \(n\) is composite.
+
+\noindent\textbf{Remark.} The conclusion of the theorem is closely related to the fact that \(n > 1\) is prime if and only if every divisor of \(n\) is a power of \(n\).
+
+\noindent\textbf{Proof.} Let \(r|n\) and let \(q|s\). Propositions 16.2 and 16.6 imply that \(\chi_{q,p}(r) = \chi_{q,p}(n)^{\prime(r)}\) for all \(p|q - 1\). Since these characters generate the group of Dirichlet characters mod \(q\),
+
+\[
+\chi (r) = \chi (n)^{\ell (r)}
+\]
+for all Dirichlet characters mod \(q\). Therefore \(r \equiv n^{\ell(r)} \pmod{q}\).
+
+If \(q\) is odd and \(q^2 | s\), then \(q \in E\) and \(q^{1 + a_q}\) is the exact power of \(q\) dividing \(s\). Also,
+
+\[
+r^{q - 1} \equiv (n^{q - 1})^{\ell (r)} \pmod{q^{1 + a_{q}}},
+\]
+by the definition of \(\ell(r)\). Consider the isomorphism
+
+\[
+(\mathbb{Z} / q^{1 + a_{q}} \mathbb{Z})^{\times} \simeq (\mathbb{Z} / q \mathbb{Z})^{\times} \oplus ((1 + q \mathbb{Z}_{q}) / (1 + q^{1 + a_{q}} \mathbb{Z}_{q}))
+\]
+that sends \(x\) to \((x, x^{q-1})\). Since \(r\) and \(n^{\prime(r)}\) have the same image, \(r \equiv n^{\prime(r)} \pmod{q^{1 + a_q}}\).
+
+For \(q = 2\), the definition of \(s\) implies that 4, but not 8, divides \(s\). We have \(r \equiv n'^{(r)} \pmod{4}\).
+
+Putting everything together yields \(r \equiv n^{/(r)} (\text{mod } s)\). Since \(n^{t} \equiv 1 (\text{mod } s)\), it follows that \(r \equiv n^{i} (\text{mod } s)\) with \(0 \leq i < t\). \GTMqed{}
+
+As an example, let \(n = 48611\). Let \(t = 6\), so \(E = \{3\}\). Since \((48611)^2 \not\equiv 1 \pmod{9}\), this choice is allowed. We have \(s = 2^2 \cdot 3^2 \cdot 7 = 252\). Note that \(252 > \sqrt{48611} \simeq 220.48\). We have \(2^{24305} \equiv -1\), \(3^{24305} \equiv 1\), and \(7^{24305} \equiv 1 \pmod{48611}\), so condition (1) of Theorem 16.7 is satisfied, and also condition (3) is satisfied with \(c = 2\). It remains to check condition (2). We only need to consider \(q = 7\) and \(p = 3\). Let \(\rho\) be a primitive cube root of unity. A character \(\chi = \chi_{7,3}\) of conductor 7 and of order 3 can be found by choosing the primitive root 3 (mod 7) and setting \(\chi(3) = \rho\). Then we have \(\chi(y) = 1\) for \(y = \pm 1\), \(\chi(y) = \rho\) for \(y = \pm 3\), and \(\chi(y) = \rho^2\) for \(y = \pm 2\). Let \(a = b = 1\). Then \(J(\chi, \chi) = 1 + 3\rho\). We have
+
+\[
+\alpha = \left[ \frac{n}{3} \right] + \left[ \frac{2 n}{3} \right] \sigma = 1 6 2 0 3 + 3 2 4 0 7 \sigma,
+\]
+where \(\sigma\) is complex conjugation. Therefore
+
+\[
+J^{\alpha} = (1 + 3 \rho)^{1 6 2 0 3} (1 + 3 \rho^{2})^{3 2 4 0 7}.
+\]
+
+This may be calculated fairly quickly mod 48611 via successive squaring. More explicitly, calculate the square of \((1 + 3\rho)\), then reduce mod n. Repeat this process of squaring until the \(2^{13}\)th power is reached. Then multiply the appropriate powers corresponding to the base 2 expansion
+
+% Source PDF p. 394
+
+\[
+1 6 2 0 3 = 2^{1 3} + 2^{1 2} + 2^{1 1} + 2^{1 0} + 2^{9} + 2^{8} + 2^{6} + 2^{3} + 2 + 1.
+\]
+
+This yields
+
+\[
+(1 + 3 \rho)^{1 6 2 0 3} \equiv 4 6 6 3 6 + 3 1 7 4 9 \rho \pmod{n}.
+\]
+
+The second factor is easily obtained by squaring this, multiplying by \(1 + 3\rho\), then taking the complex conjugate. We obtain
+
+\[
+(1 + 3 \rho^{2})^{3 2 4 0 7} \equiv 2 1 2 0 6 + 3 0 3 4 1 \rho \pmod{n}.
+\]
+
+The product yields
+
+\[
+J^{\alpha} \equiv \rho^{2} \pmod{n},
+\]
+so condition (2) is satisfied. Theorem 16.7 implies that \(r \equiv n^i (\bmod s)\) for each \(r|s\), where \(0 \leq i < 6\). Since \(n \equiv 227 (\bmod s)\),
+
+\[
+r \equiv 1, 2 2 7, 1 2 1, 2 5 1, 2 5, \text{ or } 1 3 1 \pmod{2 5 2}.
+\]
+
+If 48611 is composite, then it must have a factor \(r \leq \sqrt{48611} \simeq 220.48\). The only possible such nontrivial factors are 121, 25, and 131. Since these are not divisors of 48611, we conclude that 48611 is prime.
+\par
+

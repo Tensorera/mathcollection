@@ -1,0 +1,234 @@
+\subsection*{Satisfaction}\addcontentsline{toc}{subsection}{Satisfaction}
+% Source PDF p. 23
+
+We want to define when a formula is true in a structure. The first example above already illustrates one problem we have to consider. Let R be the real numbers. Is the formula $v_{1} \geq 0$ true? Of course the answer is “it depends.” If $v_{1} = 2$, then it is true, while if $v_{1} = -7$, then it is false. Similarly, in the $L_{or}$-structure (Z, +, -, ·, <, 0, 1), the formula $\exists v_{2} \quad v_{2} \cdot v_{2} = v_{1}$ would be true if $v_{1} = 9$ but false if $v_{1} = 8$. It should be clear that to decide if a formula is true or false we need to consider how we interpret the variables.
+\par
+% Source PDF p. 23
+
+\noindent\textbf{Definition 1.7} Let $V = \{v_{0}, v_{1}, \ldots\}$. If M is an L-structure, an assignment is a function $\sigma : V \to M$.
+
+We start by showing how to evaluate terms. Suppose M is an L-structure and $\sigma: V \to M$ is an assignment. We inductively define $t^{M}[\sigma] \in M$ as follows:
+
+(i) If $t = c \in \mathcal{C}$ is a constant, then $t^{\mathcal{M}}[\sigma] = c^{\mathcal{M}}$.
+
+(ii) If $t = v_{i}$ is a variable, then $t^{\mathcal{M}}[\sigma] = \sigma(v_{i})$.
+
+(iii) If $t_1, \ldots, t_m$ are terms, $f$ is an $m$-ary function symbol and $t = f(t_1, \ldots, t_m)$, then
+
+% OCR page-note fragment: $v_{1} = 0 \vee v_{1} > 0$
+
+\footnotetext[2]{When no confusion arises, we will sometimes drop the parenthesis. In this case, we could write $v_{1}=0\vee v_{1}>0$.}
+
+% Source PDF p. 24
+
+\[
+t ^ {\mathcal {M}} [ \sigma ] = f ^ {\mathcal {M}} (t _ {1} ^ {\mathcal {M}} [ \sigma ], \ldots , t _ {m} ^ {\mathcal {M}} [ \sigma ]).
+\]
+
+For example, let $L = \{f, g, c\}$, where f is a unary function symbol, g is a binary function symbol, and c is a constant symbol. We will consider the L-terms $t_{1} = g(v_{1}, c)$, $t_{2} = f(g(c, f(v_{1})))$, and $t_{3} = g(f(g(v_{1}, v_{2})), g(v_{1}, f(v_{2})))$. Let M be the L-structure (R, exp, +, 1); that is, $f^{M} = \exp$, $g^{M} = +$, and $c^{M} = 1$.
+
+Then
+
+\[
+t _ {1} ^ {\mathcal {M}} [ \sigma ] = \sigma (v _ {1}) + 1,
+\]
+
+\[
+t _ {2} ^ {\mathcal {M}} [ \sigma ] = e ^ {1 + e ^ {\sigma (v _ {1})}}, \mathrm{and}
+\]
+
+\[
+t _ {3} ^ {\mathcal {M}} [ \sigma ] = e ^ {\sigma (v _ {1}) + \sigma (v _ {2})} + (\sigma (v _ {1}) + e ^ {\sigma (v _ {2})}).
+\]
+
+If $\sigma : V \to M$ is an assignment, $v \in V$ and $a \in M$ we let $\sigma[\frac{a}{v}]$ be the assignment
+
+\[
+\sigma \left[ \frac {a}{v} \right] (v _ {i}) = \left\{ \begin{array}{l l} \sigma (v _ {i}) & \text{if }v_{i} \neq v \\ a & \text{if }v_{i} = v \end{array} \right.,
+\]
+
+i.e., the assignment where we assign a to v and defer to $\sigma$ on the assignment of all other variables.
+
+Before defining truth for formulas, we need to isolate one other important concept.
+\par
+% Source PDF p. 24
+
+\noindent\textbf{Definition 1.8} We say that an occurrence of a variable v in a formula $\phi$ is free it is not inside a $\exists v$ or $\forall v$ quantifier; otherwise, we say that it is bound.
+
+For example, in the formula
+
+\[
+\forall v _ {2} (v _ {0} > 0 \land \exists v _ {1} v _ {1} \cdot v _ {2} = v _ {0})
+\]
+
+$v_{0}$ occurs freely while $v_{1}$ and $v_{2}$ are bound. A more complicated example is the formula
+
+\[
+v _ {0} > 0 \lor \exists v _ {0} v _ {1} + v _ {0} = 0.
+\]
+
+Clearly $v_{1}$ occurs freely, but $v_{0}$ has both free and bound occurrences. The first occurrence is free, while the second is bound. While formulas like this one will have an assigned meaning, they are usually confusing and we try to avoid them. Here the formula
+
+% Source PDF p. 25
+
+\[
+v _ {0} > 0 \lor \exists v _ {2} v _ {1} + v _ {2} = 0
+\]
+
+would be an equivalent, but clearer, formula,
+\par
+% Source PDF p. 25
+
+\noindent\textbf{Definition 1.9} Let M be an L-structure. We inductively define $M \models_{\sigma} \phi$ for all L-formulas $\phi$ and all assignments $\sigma$. Intuitively, $M \models_{\sigma} \phi$ means “$\phi$ is true in M under assignment $\sigma$.”
+
+(i) If $\phi$ is $t_1 = t_2$, then $\mathcal{M} \models_{\sigma} \phi$ if and only if $t_1^{\mathcal{M}}[\sigma] = t_2^{\mathcal{M}}[\sigma]$.
+
+(ii) If $\phi$ is $R(t_{1},\ldots ,t_{n_{R}})$, then $\mathcal{M}\models_{\sigma}\phi$ if and only if $(t_1^{\mathcal{M}}[\sigma ],\dots ,t_{n_R}^{\mathcal{M}}[\sigma ]) \in R^{\mathcal{M}}$.
+
+(iii) If $\phi$ is $\neg\psi$, then $\mathcal{M} \models_{\sigma} \phi$ if and only if $\mathcal{M} \not\models_{\sigma} \psi$.
+
+(iv) If $\phi$ is $(\psi \wedge \theta)$, then $\mathcal{M} \models_{\sigma} \phi$ if and only if $\mathcal{M} \models_{\sigma} \psi$ and $\mathcal{M} \models_{\sigma} \theta$.
+
+(v) If $\phi$ is $(\psi \vee \theta)$, then $\mathcal{M} \models_{\sigma} \phi$ if and only if $\mathcal{M} \models_{\sigma} \psi$ or $\mathcal{M} \models_{\sigma} \theta$.
+
+(vi) If $\phi$ is $\exists v_j\psi$, then $\mathcal{M} \models_{\sigma} \phi$ if and only if there is $a \in M$ such that $\mathcal{M} \models_{\sigma[\frac{a}{v_j}]} \psi$.
+
+(vii) If $\phi$ is $\forall v_j\psi$, then $\mathcal{M} \models_{\sigma} \phi$ if and only if $\mathcal{M} \models_{\sigma[\frac{a}{v_j}]} \psi$ for all $a \in M$.
+
+If $\mathcal{M} \models_{\sigma} \phi$ we say that $\mathcal{M}$ with assignment $\sigma$ satisfies $\phi$ or $\phi$ is true in $\mathcal{M}$ with assignment $\sigma$. We call $\models$ the satisfaction relation.
+
+Tarski [98] first formalized the definition of satisfaction. A key insight was that it was important to consider truth relative to a specific structure. See [37] for a discussion of his work.
+
+\noindent\textbf{Remark 1.10} (First Order Logic) In this book we are only considering first order logic, or more precisely finitary first order logic. This imposes two restrictions on the expressive power of our language. First, the quantifiers $\exists$ and $\forall$ only range over elements of the structure not over subsets of the structure or functions on the structure. For example, when studying the real field we can write down formulas like
+
+\[
+\forall a \forall b \forall c \exists x x ^ {3} + a x ^ {2} + b x + c = 0
+\]
+
+that asserts any monic polynomial of degree 3 has a zero. Here we quantified over $a, b, c, x \in \mathbb{R}$. But we can not quantify over subsets of $\mathbb{R}$ in a formula like
+
+\[
+\forall S \subset \mathbb {R} [ (\exists x x \in S) \rightarrow \exists x (x \in S \land \forall y (y \in S \rightarrow x \leq y)) ]
+\]
+
+that asserts that every nonempty set of reals has a least element, i.e., that the real field is complete. If we could express the completeness of the reals, then we could describe the reals up to isomorphism as it is the unique complete ordered field. Formulas where we are allowed to quantify over subsets are called second order. Similarly, while the formula above shows us how to quantify over polynomials of degree 3, there is no way to quantify over all polynomials in a single formula.
+
+% Source PDF p. 26
+
+A second restriction is that formulas are finite. When studying additive Abelian groups we can write down a formula
+
+\[
+\forall x x + x = 0
+\]
+
+asserting that every element has order 2. But we can not write down the infinite formula
+
+\[
+\forall x [ x + x = 0 \lor x + x + x = 0 \lor x + x + x + x = 0 \lor \dots ]
+\]
+
+asserting that every element has finite order.
+
+It is possible to consider more general logics like second order logic, where we are allowed to quantify over subsets and functions, or infinitary logic, where we are allowed to write down infinite conjunctions and disjunctions and, in some cases, infinite strings of quantifiers like the formula
+
+\[
+\neg \exists x _ {1} \exists x _ {2} \dots (x _ {1} > x _ {2} \land x _ {2} > x _ {3} \land \dots)
+\]
+
+that asserts that an ordering is a well-order (see Appendix A). These logics have great expressive power but it comes at a cost. One of the big selling points of first order logic is the intimate connection between truth and an effective notion of proof that we will develop in the rest of Part I. Another is the usefulness of model theoretic methods in algebraic applications that we will see in Part II. Nevertheless, second order logic has proved useful in set theory and in studying finite model theory and applications to computer science (see $[102]$ and $[33]$) and there is much to be said on the model theory of infinitary languages (see $[47]$ or $[64]$). See $[4]$ for surveys on a number of ways to extend first order logic.
+\par
+% Source PDF p. 26
+
+\noindent\textbf{Definition 1.11} We say that an L-formula is valid if $M \models_{\sigma} \phi$ for every L-structure M and every assignment $\sigma : V \to M$.
+\par
+% Source PDF p. 26
+
+\noindent\textbf{Example 1.12} ($\phi \vee \neg\phi$) is valid.
+
+For any $\mathcal{L}$-structure $\mathcal{M}$ and any assignment $\sigma: V \to M$,
+
+\[
+\mathcal {M} \models_ {\sigma} \lnot \phi \Leftrightarrow \mathcal {M} \not \models_ {\sigma} \phi .
+\]
+
+Thus $\mathcal{M} \models \phi$ or $\mathcal{M} \models \neg \phi$ and $\mathcal{M} \models (\phi \lor \neg \phi)$.
+\par
+% Source PDF p. 26
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 1.13} Prove that $\neg (((\phi \lor \psi) \land \neg \phi) \land \neg \psi)$ is valid.
+
+\end{exercise}
+
+Among the important valid formulas are those that allow us to say two formulas always have the same meaning.
+\par
+% Source PDF p. 27
+
+\noindent\textbf{Definition 1.14} We say that two formulas are equivalent and write $\phi \approx \psi$ if for any $\mathcal{L}$-structure $\mathcal{M}$ and any assignment $\sigma$
+
+\[
+\mathcal {M} \models_ {\sigma} \phi \Leftrightarrow \mathcal {M} \models_ {\sigma} \psi .
+\]
+\par
+% Source PDF p. 27
+
+\noindent\textbf{Example 1.15} For and L-formulas $\phi$ and $\psi$ the formula $(\phi\vee\psi)$ is equivalent to $\neg(\neg\phi\wedge\neg\psi)$.
+
+\[
+\begin{array}{r l} & {\mathcal {M} \models_ {\sigma} \neg (\neg \phi \land \neg \psi) \Leftrightarrow \mathcal {M} \not \models_ {\sigma} \neg \phi \land \neg \psi} \\ & {\qquad \Leftrightarrow \mathcal {M} \not \models_ {\sigma} \neg \phi \text {or} \mathcal {M} \not \models_ {\sigma} \neg \psi} \\ & {\qquad \Leftrightarrow \mathcal {M} \models_ {\sigma} \phi \text {or} \mathcal {M} \models_ {\sigma} \psi} \\ & {\qquad \Leftrightarrow \mathcal {M} \models_ {\sigma} \phi \lor \psi} \end{array}
+\]
+\par
+% Source PDF p. 27
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 1.16} Prove the following equivalences.
+
+(a) $\neg\neg\phi\approx\phi.$
+
+(b) $(\phi \vee \psi) \approx \neg(\neg\phi \wedge \neg\psi).$
+
+(c) $\forall x \phi \approx \neg \exists x \neg \phi.$
+
+(d) $(\phi \vee (\psi \vee \theta)) \approx ((\phi \vee \psi) \vee \theta)$. Thus $\vee$ is associative. The same is true for $\wedge$.
+
+\end{exercise}
+\par
+% Source PDF p. 27
+
+\noindent\textbf{Lemma 1.17} Every formula is equivalent to a formula built from the atomic formulas using $\neg$, $\wedge$, and $\exists$.
+
+\noindent\textit{Proof} We prove that for any formula $\phi$ there is an equivalent formula $\phi^{*}$ built from the atomic formulas using $\neg, \wedge$, and $\exists$. We prove this by induction on the complexity of $\phi$.
+
+If $\phi$ is atomic, then we can take $\phi^{*} = \phi$.
+
+Suppose, by induction, that $\phi$ and $\psi$ are equivalent to formulas $\phi^{*}$ and $\psi^{*}$ built using only $\neg$, $\wedge$, and $\exists$. Then
+
+\[
+\neg \phi \approx \neg \phi^ {*}
+\]
+
+\[
+\phi \wedge \psi \approx \phi^ {*} \wedge \psi^ {*}
+\]
+
+\[
+\phi \wedge \psi \approx \neg (\neg \phi^ {*} \vee \neg \psi^ {*})
+\]
+
+\[
+\exists v _ {i} \phi \approx \exists v _ {i} \phi^ {*}
+\]
+
+and
+
+\[
+\forall v _ {i} \phi \approx \neg \exists v _ {i} \neg \phi^ {*}.
+\]
+
+By induction, the lemma holds for all $\phi$.
+
+$□$
+\par
+

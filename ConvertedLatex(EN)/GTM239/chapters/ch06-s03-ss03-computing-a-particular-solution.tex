@@ -1,0 +1,85 @@
+\subsection*{6.3.3 Computing a Particular Solution}
+
+We see from the above results that the main task for finding a parametrization of a homogeneous ternary equation $X^{t}QX = 0$ is to find a particular solution $X_{0}$. Note that the proof of the Hasse–Minkowski theorem is completely effective, but it leads to a rather inefficient algorithm for finding $X_{0}$. Although this book is not mainly algorithmic in nature, we give a very elegant and efficient algorithm for doing so, initially due to Gauss and Legendre, but streamlined in the present nice form by D. Simon; see [Sim1]. We begin with two lemmas of independent interest, where as usual we denote by $\mathcal{M}_{n}(\mathbb{Z})$ the ring of $n \times n$ matrices with integral entries.
+\par
+% Source PDF p. 368
+
+\noindent\textbf{Lemma 6.3.9.} Let $M \in \mathcal{M}_n(\mathbb{Z})$, let $p$ be a prime number, and let $d = \dim_{\mathbb{F}_p}(\mathrm{Ker}(\overline{M}))$, where $\overline{M}$ denotes the reduction of $M$ modulo $p$. Then $p^d \mid \det(M)$; in other words, $d \leqslant v_p(\det(M))$.
+
+\noindent\emph{Proof.} Let $\overline{U_{1}},\ldots,\overline{U_{d}}$ be an $F_{p}$-basis of $\operatorname{Ker}(\overline{M})$, let $\overline{U_{1}},\ldots,\overline{U_{n}}$ be a completion to an $F_{p}$-basis of $F_{p}^{n}$, let $\overline{U}\in\operatorname{GL}_{n}(\mathbb{F}_{p})$ be the matrix whose columns are the $\overline{U_{j}}$, and finally let U be any lift of $\overline{U}$ to $\mathcal{M}_{n}(\mathbb{Z})$. By assumption the first d columns of the matrix MU are divisible by p, so $p^{d}\mid\det(MU)=\det(M)\det(U)$. On the other hand, $p\nmid\det(U)$ since $\overline{U}\in\operatorname{GL}_{n}(\mathbb{F}_{p})$, so $p^{d}\mid\det(M)$ as claimed. \ensuremath{\square}
+\par
+% Source PDF p. 368
+
+\noindent\textbf{Lemma 6.3.10.} For any $\overline{M} \in \mathrm{SL}_{n}(\mathbb{Z}/p\mathbb{Z})$ there exists a lift M such that $M \in \mathrm{SL}_{n}(\mathbb{Z})$; in other words, the natural reduction map from $\mathrm{SL}_{n}(\mathbb{Z})$ to $\mathrm{SL}_{n}(\mathbb{Z}/p\mathbb{Z})$ is surjective (here p is not necessarily a prime number).
+
+\noindent\emph{Proof.} The following proof is taken from [Shi]. We prove this by induction on the size n of the matrix, the result being trivial for n = 1. Assume n > 1 and the result true for n - 1, and let N be any lift to $\mathcal{M}_{n}(\mathbb{Z})$ of the matrix $\overline{M}$. By the elementary divisor theorem (i.e., the Smith normal form in algorithmic terms) we can find two matrices U and V in $\mathrm{SL}_{n}(\mathbb{Z})$ such that $UNV = D = \mathrm{diag}(d_{1}, \ldots, d_{n})$ is a diagonal matrix with diagonal elements $d_{i}$ such that $d_{n} \mid d_{n-1} \mid \cdots \mid d_{1}$, and we have $\det(D) = d_{1} \cdots d_{n} \equiv 1 \pmod{p}$. If we can find a matrix $E \in \mathrm{SL}_{n}(\mathbb{Z})$ such that $E \equiv D \pmod{p}$ then $U^{-1}EV^{-1} \in \mathrm{SL}_{n}(\mathbb{Z})$ will be such that $U^{-1}EV^{-1} \equiv N \equiv \overline{M} \pmod{p}$. Thus we may assume that N = D and forget the matrices U and V. Set $b = d_{2} \cdots d_{n}$, $a = \det(D) = d_{1}b$, and define
+
+\[
+\VolumeMath{W = \left( \begin{array}{c c} 1 & - 1 \\ 1 - b & b \end{array} \right) \quad \text { and } \quad X = \left( \begin{array}{c c} 1 & d _ {2} \\ 0 & 1 \end{array} \right)  ,}
+\]
+
+both of determinant 1. We check that
+
+\[
+\VolumeMath{W \left( \begin{array}{c c} 1 & 0 \\ 1 - d _ {1} & d _ {1} d _ {2} \end{array} \right) X = \left( \begin{array}{c c} d _ {1} & 0 \\ 1 - a & d _ {2} \end{array} \right) \equiv \left( \begin{array}{c c} d _ {1} & 0 \\ 0 & d _ {2} \end{array} \right) (\mathrm{mod} p)}
+\]
+
+since $a \equiv 1 \pmod{p}$ by assumption.
+
+% Source PDF p. 369
+
+By our induction hypothesis there exists a matrix $C \in \mathrm{SL}_{n-1}(\mathbb{Z})$ such that $C \equiv \mathrm{diag}(d_{1}d_{2}, d_{3}, \ldots, d_{n}) \pmod{p}$. It follows that if we let $W_{1}, X_{1}$ in $\mathrm{SL}_{n}(\mathbb{Z})$ be defined as block matrices by
+
+\[
+\VolumeMath{W _ {1} = \left( \begin{array}{c c} W & 0 \\ 0 & I _ {n - 2} \end{array} \right) \quad \text { and } \quad X _ {1} = \left( \begin{array}{c c} X & 0 \\ 0 & I _ {n - 2} \end{array} \right)  ,}
+\]
+
+where as usual $I_{n-2}$ is the identity matrix of order n-2, and if we set
+
+\[
+\VolumeMath{C _ {1} = \left( \begin{array}{c c c c} 1 & 0 & \ldots & 0 \\ 1 - d _ {1} & & & \\ 0 & & & \\ \vdots & & C & \\ 0 & & & \end{array} \right),}
+\]
+
+which is also clearly in $\mathrm{SL}_{n}(\mathbb{Z})$, then $W_{1}C_{1}X_{1} \equiv D \pmod{p}$ and $W_{1}C_{1}X_{1} \in \mathrm{SL}_{n}(\mathbb{Z})$, proving the lemma by induction. \ensuremath{\square}
+
+The algorithm for finding a particular solution to a homogeneous ternary quadratic equation is based on the following theorem.
+\par
+% Source PDF p. 369
+
+\noindent\textbf{Theorem 6.3.11.} Let $Q \in \mathcal{M}_{3}(\mathbb{Z})$ be the (symmetric) matrix of a nondegenerate ternary quadratic form that has a nontrivial solution in $Q_{p}$ for every $p \mid \det(Q)$. There exists a matrix $V \in \mathcal{M}_{3}(\mathbb{Z})$ such that
+
+\[
+\VolumeMath{\det (V) = | \det (Q) | \quad a n d \quad Q _ {1} = \frac {1}{\det (Q)} V ^ {t} Q V \in \mathcal {M} _ {3} (\mathbb {Z}),}
+\]
+
+and in particular $\operatorname{det}(Q_1) = 1$.
+
+Furthermore, if the prime factorization of $\det(Q)$ is known, V can be found by a polynomial-time algorithm, and the entries of V are bounded by a polynomial in $\det(Q)$.
+
+\noindent\emph{Proof.} We prove the theorem by induction on $|\det(Q)| \geqslant 1$. If $\det(Q) = \pm 1$ there is nothing to prove. Thus let p be a prime number dividing $\det(Q)$, so that in particular $\operatorname{Ker}(\overline{Q})$ is nontrivial, and let $d = \dim_{\mathbb{F}_{p}} (\operatorname{Ker}(\overline{Q})) \geqslant 1$, so that $p^{d} \mid \det(Q)$ by the above lemma. We consider three cases.
+
+Case 1: $v_{p}(\det(Q)) = 1$. By Lemma 6.3.9 we must have $d = \dim_{\mathbb{F}_p} (\operatorname{Ker}(\overline{Q})) = 1$, and as in the proof of that lemma let $\overline{U} \in \mathrm{GL}_3(\mathbb{F}_p)$ such that the first column of $\overline{U}$ forms a basis of $\operatorname{Ker}(\overline{Q})$. Multiplying a column of $\overline{U}$ by a suitable element of $\mathbb{F}_p^*$ we may assume that $\overline{U} \in \mathrm{SL}_3(\mathbb{F}_p)$. From Lemma 6.3.10 it follows that we can lift $\overline{U}$ to a matrix $U \in \mathrm{SL}_3(\mathbb{Z})$, whose columns we denote by $U_i$. By assumption we know that $p \mid QU_1$, so $p \mid U_i^t QU_1$ for all $i$. Thus if we set $R = U^t QU = (r_{i,j})$, the first column (hence the first row) of $R$ is divisible by $p$. Clearly $p^2 \nmid r_{1,1}$; otherwise, $p^2 \mid \det(R) = \det(Q)$, contrary to our assumption, as can be seen by dividing by $p$ the first row and then the first column. By assumption, we know that $X^{t}RX = 0$ has a nontrivial p-adic solution $X = (a_{1}, a_{2}, a_{3})^{t}$, where after suitable rescaling we may assume that the $a_{i}$ are p-integral with one of them a p-adic unit. I claim that either $a_{2}$ or $a_{3}$ is a p-adic unit. Indeed, otherwise we would have $v_{p}(a_{2}) \geqslant 1$, $v_{p}(a_{3}) \geqslant 1$, hence $v_{p}(a_{1}) = 0$, so setting $Y = (0, a_{2}, a_{3})^{t}$ and $e_{1} = (1, 0, 0)^{t}$ we would have
+
+% Source PDF p. 370
+
+\[
+\VolumeMath{0 = X ^ {t} R X = a _ {1} ^ {2} e _ {1} ^ {t} R e _ {1} + 2 a _ {1} Y ^ {t} R e _ {1} + Y ^ {t} R Y,}
+\]
+
+and we would have
+
+\[
+\VolumeMath{v _ {p} (a _ {1} ^ {2} e _ {1} ^ {t} R e _ {1}) = 2 v _ {p} (a _ {1}) + v _ {p} (r _ {1, 1}) = 1,}
+\]
+
+$v_{p}(2a_{1}Y^{t}Re_{1}) \geqslant 2$ (since $p \mid Y$ and $p \mid Re_{1}$, which is the first column of $R$), and $v_{p}(Y^{t}RY) \geqslant 2$ since $p \mid Y$, leading to a contradiction and proving my claim.
+
+Exchanging the indexes 2 and 3 if necessary we may assume that $v_{p}(a_{2}) = 0$, and let $x \in \mathbb{Z}$ be such that $x \equiv a_{3}a_{2}^{-1} \pmod{p}$. Set
+
+\[
+\VolumeMath{N = \left( \begin{array}{c c c} 1 & 0 & 0 \\ 0 & p & x \\ 0 & 0 & 1 \end{array} \right)}
+\]
+
+and V = UN. It is clear that $V \in \mathcal{M}_{3}(\mathbb{Z})$ with $\det(V) = p$. Furthermore, the above computation of $X^{t}RX$ shows that $Y^{t}RY \equiv 0 \pmod{p}$; hence $N_{3}^{t}RN_{3} \equiv 0 \pmod{p}$, where as usual $N_{j}$ denotes the jth column of N. Since $p \mid N_{2}$ and $N_{1} = e_{1}$, it immediately follows that the matrix $N^{t}RN = V^{t}QV$ is divisible by p. Thus we can replace Q by $V^{t}QV/p$, whose determinant is equal to $\det(Q)/p$, hence is strictly smaller than that of Q in absolute value.
+\par
+

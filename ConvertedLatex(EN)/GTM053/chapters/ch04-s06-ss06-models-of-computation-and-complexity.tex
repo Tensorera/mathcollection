@@ -1,0 +1,250 @@
+\subsection*{6 Models of Computation and Complexity}\addcontentsline{toc}{subsection}{6 Models of Computation and Complexity}
+% Source PDF p. 315
+
+In this section we are gradually zooming, passing from the macroscopic view of the constructive universe to “human scale” to microscopic (Boolean and Turing’s) level.
+
+\textbf{6.1.} Normal models. Let U be an infinite set. In this subsection we will be considering partial functions $U \rightarrow U$ that can be constructed by iteration. In other contexts, they might be called dynamical systems with discrete time, or cascades.
+
+A normal model of computation M is the structure $(P,U,I,F,s)$ consisting of four sets and a map
+
+\[
+I, F \subset P \times U, \quad s: P \times U \to P \times U.
+\]
+
+% Source PDF p. 316
+
+Here s is an everywhere defined function such that $s(p,u) = (p,s_{p}(u))$ for any $(p,u) \in P \times U$. Intuitively, p is a program, u is a configuration of the deterministic discrete-time computing device, and $s_{p}(u)$ is the new configuration obtained from u after one unit of time (clock tick). The subset I is that of initial data, or inputs. The subset $F \subset P \times U$ (final configurations, outputs) must be a part of the set of fixed points of s: if $(p,u) \in F$, then $s(p,u) = (p,u)$.
+
+In this setting, we denote by $f_{p}$ the partial function $f_{p}: U \to U$ such that we have $u \in D(f_{p})$, $f_{p}(u) = v$, if and only if
+
+\[
+(p, u) \in I, \text{ and for some } n \geq 0, (p, s_{p}^{n} (u)) \in F \text{ and } s_{p}^{n} (u) = v.
+\]
+
+The minimal such n will be called the time (number of clock ticks) needed to calculate $f_{p}(u)$ using the program p.
+
+Any finite sequence
+
+\[
+(p, u, s_{p} (u), \dots , s_{p}^{m} (u)), u \in I,
+\]
+
+will be called a protocol of computation of length m for the model M.
+
+We now add the constructivity conditions.
+
+We require P, U to be constructive worlds, s computable. In addition, we require I, F to be decidable subsets of $P \times U$. Then $f_{p}$ are computable, and protocols of given length (resp. of arbitrary length, resp. or those stopping at F) form constructive worlds. If we denote by $Q_{M}$ the world of protocols stopping at F and by ev: $Q_{M} \times U \to U$ the map $(p, u) \mapsto s_{p}^{\max}(u)$, we get a programming method.
+
+Such a model M is called versal if the respective programming method $Q_{M}$ is versal.
+
+The notion of normal model of computation includes both normal algorithms and Turing machines.
+
+Consider, for example, the standard description of the constructive world T of Turing machines T slightly adapted to our conventions. It includes the following data:
+
+(a) The constructive world $U = \{0,1\}^*$ of, say, binary words that can be written on the tape of any $T$ from our world.
+
+(b) For each $T$, a finite set of internal states $J_{T}$, containing initial state, accepting state rejecting state, and remaining intermediate states $J_{T}^{0}$. All $J_{T}$ must be elements of a constructive world of states $J$, and the map $T \mapsto J_{T}$ must be computable.
+
+(c) The computable partial map $\tau: J \times \mathbf{N} \times U \to J \times \mathbf{N} \times U$, where $\mathbf{N}$ are natural numbers (including 0). For each $T$, it must send the subset $J_T \times \mathbf{N} \times U$ into itself.
+
+A triple $(i,n,u)\in J_{T}\times\mathbf{N}\times U$ is the configuration of T in which T is in state i, and the head is scanning the nth square of the tape (the initial bit of u is counted as the first square, the square to the left of it is the zeroth square). The domain of definition of $\tau_{T}$ consists only of those triples for which $n\leq|u|+1$, where $|u|$ is the length of u: the head must scan either one of the bits of u, or one of the next-door neighbors. The triple $\tau_{T}(i,n,u)=(i_{1},n_{1},u_{1})$ depicts the next internal state of the machine, position of the head, and the new word on the tape. The usual restrictions on the $\tau_{T}$ are $n_{1}=n\pm1$, and $u_{1}$ may differ from u only at the nth bit.
+
+% Source PDF p. 317
+
+The fixed points of $\tau$ are triples for which i = accepting or rejecting state.
+
+We can reduce such a description to our normal form by putting $U = \{0, 1\}^{*}$,
+
+\[
+P := J \times \mathbf{N}, I := \{\text{ initial states } \} \times \{1 \} \times U.
+\]
+
+States F are those triples (accepting state, n, u) that can be reached from some point of I after a finite iteration of $\tau$. Finally, to get an everywhere defined s coinciding with $\tau$ on its definition domain, we can extend $\tau$ to a computable map in some trivial way. For example, starting with some triple $(i, n, u)$ not in I, we can prescribe s to move the head to the left until it reaches the first nonempty tape square, to continue moving until it reaches the next empty square, and then move one square to the right.
+
+Turing machines have one feature that we did not keep in our definition of normal models. It is sometimes called locality of the iteration map, which depends only on the restricted number of bits in of the current position and changes only a restricted number of bits in moving to the next position. Discussing complexity later, we will suggest a useful and sufficiently general weakening of this requirement.
+
+\textbf{6.2.} Boolean circuits. Boolean circuits are classical models of computation well suited for studying maps between the finite sets whose elements are encoded by binary words. Discussing them, we will identify the alphabet $\{0,1\}$ with the 2-element field $F_{2}$.
+
+Consider the commutative polynomial algebra generated over $F_{2}$ by a countable sequence of independent variables, say $x_{1}, x_{2}, x_{3}, \ldots$. Define the Boolean algebra B as the quotient algebra of $F_{2}[x_{1}, x_{2}, \ldots]$ modulo the ideal generated by polynomials $x_{i}^{2} - x_{i}$. Each Boolean polynomial, element of B, determines a function on $\oplus_{i=1}^{\infty} F_{2}$ with values in $F_{2} = \{0, 1\}$.
+
+We start with the following simple fact.
+
+\textbf{6.3.} Claim. Any map $f: \mathbf{F}_2^m \to \mathbf{F}_2^n$ can be represented by a unique vector of Boolean polynomials.
+
+\textsc{Proof.} It suffices to consider the case $n = 1$. Then this map is surjective, because $f$ is represented by
+
+\[
+F (x_{1}, \dots , x_{m}) := \sum_{y = (y_{i}) \in \mathbf{F}_{2}^{m}} f (y) \prod_{i} (x_{i} + y_{i} + 1).
+\]
+
+In fact, the product at $f(y)$ is the Kronecker delta $\delta_{x,y}$.
+
+Moreover, the vector spaces of such maps and of Boolean polynomials over $F_{2}$ have the common dimension $2^{m}$. In fact, Boolean polynomials are represented by linear combinations of monomials $x_{i_{1}}\cdots x_{i_{k}}$, one for each subset $\{i_{1},\ldots,i_{k}\}\subset\{1,\ldots,m\}$. This completes the proof.
+
+% Source PDF p. 318
+
+Now we can calculate any vector of Boolean polynomials by iterating operations from a small finite list, which is chosen and fixed, e.g., $B := \{x, 1, x + y, xy, (x, x)\}$. Such operators are called classical gates. A sequence of such operators, together with an indication of their arguments from the previously computed bits, is called a Boolean circuit. The number of steps in such a circuit is considered (a measure of) the time of computation.
+
+As the word circuit suggests, one may consider even better representations by flowcharts, which are oriented graphs, with vertices decorated by the names of gates.
+
+When the relevant finite sets are not $F_{2}^{m}$, and perhaps have a wrong cardinality (not a power of 2), we encode their elements by finite sequences of bits and consider the restriction of Boolean polynomials to the relevant subset.
+
+As above, a protocol of computation in this model can be represented as the finite table consisting of rows (generally of variable length) that accommodate sequences of 0's and 1's. The initial line of the table is the input. Each subsequent line must be obtainable from the previous one by the application of one the basic functions in B to the sequence of neighboring bits (the remaining bits are copied unchanged). The last line is the output. The exact location of the bits that are changed in each row and the nature of change must be a part of the protocol.
+
+Physically, one can implement the rows as the different registers of the memory, or else as the consecutive states of the same register (then we have to make a prescription for how to cope with the variable length, e.g., using blank symbols).
+
+\textbf{6.4.} Turing machines vs. Boolean circuits. Any protocol of the Turing computation of a function can be treated as such a protocol of an appropriate Boolean circuit, and in this case we have only one register (the initial part of the tape) whose states are consecutively changed by the head/processor. We will still use the term “gate” in this context.
+
+A computable function f with infinite domain is the limit of a sequence of functions $f_{i}$ between finite sets whose graphs extend each other. A Turing program for f furnishes a computable sequence of Boolean circuits, which compute all $f_{i}$ in turn. Such a sequence is sometimes called uniform.
+
+\textbf{6.5.} Size, complexity, and polynomial-time computability. The quantitative theory of computational models deals simultaneously with the space and time dimensions of protocols. The preceding subsection focused on time; here we introduce space. For Boolean (and Turing machine) protocols this is easy: the length of each row of the protocol plus specifications for the next step is the space required at that moment. The maximum of these lengths, up to a multiplicative constant, bounds the total space required from above and from below.
+
+The case of normal models and infinite constructive worlds $U$ is more interesting.
+
+Generally we will say that a size function $U \to N$ is any function such that for every $H \in N$, there are only finitely many objects of size $\leq H$. Thus the number of bits $|n| = [\log_{2} n] + 1$ and the identical function $\|n\| = n$ are both size functions on $Z^{+}$. Using a numbering, we can transfer them to any constructive world. In these two examples, the number of constructive objects of size $\leq H$ grows as $\exp cH$, resp. cH. Such a count in more general cases allows one to make a distinction between the bit size, measuring the length of a description of the object, and the volume of the object.
+
+% Source PDF p. 319
+
+In most cases we require computability of size functions. However, there are exceptions: for example, Kolmogorov complexity is a noncomputable size function with very important properties: see VI.9.
+
+Given a size function (on all relevant worlds) and a versal normal model of computations M, we can consider the following complexity problems:
+
+(A) For a given morphism (computable map) $f: U \to V$, estimate the smallest bit size $K_{M}(f)$ of the program $p$ such that $f = f_{p}$.
+
+According to V.9, there exists an optimal universal model of computation U such that with P = N and the bit size function, for any other model S there exists a constant c such that for any f,
+
+\[
+K_{\mathcal{U}} (f) \leq K_{M} (f) + c.
+\]
+
+When U is chosen, $K_{\mathcal{U}}(f)$ is called the Kolmogorov complexity of f. With a different choice of U we will get the same complexity function up to $O(1)$-summand.
+
+This complexity measure is highly nontrivial (and especially interesting) in the case of one-point U. It measures, then, the size of the most compressed description of a variable constructive object in V. This complexity is quite “objective,” being almost independent of arbitrary choices. Being uncomputable, it cannot be directly used in computer science. However, it furnishes some basic restrictions on computability, strikingly similar to those provided by conservation laws in physics.
+
+Recall that on N we have $K_{\mathcal{U}}(n) \leq |n| + O(1) = \log_{2} \|n\| + O(1)$. The first inequality “generically” can be replaced by equality, but infinitely often $K_{\mathcal{U}}(n)$ becomes much smaller than $|n|$.
+
+(B) For a given morphism (recursive map) $f: U \to V$, estimate the time needed to calculate $f(u), u \in D(f)$, using the program p and compare the results for different p and different models of computation.
+
+(C) The same for the function “maximal size of intermediate configurations in the protocol of the computation of $f(u)$ using the program p” (space, or memory).
+
+In the last two problems, we have to compare functions rather than numbers: time and space depend on the size of input. Here a cruder polynomial scale appears naturally. Let us show how this happens.
+
+Fix a computational model S with the transition function s computing functions $U \rightarrow U$, and choose a bit size function $u \mapsto |u|$ on U satisfying the following crucial assumption, a weakening of the locality requirement valid for Turing machines:
+
+% Source PDF p. 320
+
+(i) $|u| - c \leq |s_p(u)| \leq |u| + c$, where the constant $c$ may depend on $p$ but not on $u$.
+
+In this case we have $|s_{p}^{m}(u)| \leq |u| + c_{p}m$: the required space grows no more than linearly with time.
+
+Let now $(\mathcal{S}^{'}, s^{'})$ be another model such that $s_{p} = s_{q}^{'}$ for some q. For example, such q always exists if $S^{' }$ is versal. Assume that $s^{' }$ satisfies (i) as well, and moreover,
+
+(ii) $s$ can be computed in the model $\mathcal{S}'$ in time bounded by a polynomial $F$ in the bit size of input.
+
+This requirement is certainly satisfied for Turing and Markov models, and is generally reasonable, because an elementary step of an algorithm deserves its name only if it is computationally tractable.
+
+Then we can replace one application of $s_{p}$ to $s_{p}^{m}(u)$ by $\leq F(|u| + cm)$ applications of $s_{q}^{\prime}$. And if we needed $T(u)$ steps in order to calculate $f_{p}(u)$ using S, we will need no more than $\leq \sum_{m=1}^{T(u)} F(|u| + cm)$ steps to calculate the same function using $S^{\prime}$ and q. In a detailed model, there might be a small additional cost of merging two protocols. This is an example of the compilation morphism lifted to the worlds of protocols.
+
+Thus, from the assumptions (i) and (ii) it follows that functions computable in polynomial-time by S have the same property for all reasonable models. Notice also that for such functions, $|f(u)| \leq G(|u|)$ for some polynomial G and that the domain $D(f)$ of such a function is decidable: if after $T(|u|)$ iterations of $s_{p}$ we are not in a final state, then $u \notin D(f)$.
+
+Thus we can define the class PF of functions, say $N^{k} \rightarrow N$, computable in polynomial-time using a fixed universal Turing machine and arguing as above that this definition is model-independent.
+
+If we want to extend it to a constructive universe C, however, we will have to postulate additionally that any constructive world U comes together with a natural class of numberings that together with their inverses are computable in polynomial-time. The bit size will be defined in terms of one of these numberings.
+
+This postulate, accepted for “all constructive worlds,” seems to be a part of the content of the “polynomial Church thesis” invoked by M. Freedman in his talk at the Berlin ICM, 1998.
+
+If we take this strengthening of Church is thesis for granted, and take two bit-size functions determined by two polynomial numberings, then the quotient of two such size functions is bounded from above and away from zero.
+
+Below we will be considering only the universes $\mathcal{C}$ and worlds $U$ with these properties, and $|u|$ will always denote a computable bit size. Gödel's numbering for $\mathbf{N} \times \mathbf{N}$ shows that such $\mathcal{C}$ is still closed with respect to finite products. (Notice, however, that the beautiful numbering of $\mathbf{N}^*$ using primes is not polynomial-time computable; it may be replaced by another one that is in PF).
+
+% Source PDF p. 321
+
+\textbf{6.6.} P/NP problem. Let $U$ be a constructive world. By definition, a subset $E \subset U$ belongs to the class $\mathrm{P}$ if its characteristic function $\chi_E$ (equal to 1 on $E$ and 0 outside) belongs to the class PF.
+
+Furthermore, $E \subset U$ belongs to the class NP if there exists a subset $E' \subset U \times V$ belonging to $\mathrm{P}$ and a polynomial $G$ such that
+
+\[
+u \in E \iff \exists (u, v) \in E^{\prime} \text{ with } | v | \leq G (| u |).
+\]
+
+Here $V$ is another constructive world (which may coincide with $U$). We will say that $E$ is obtained from $E'$ by a polynomially truncated projection.
+
+Such a v can be called a witness of the inclusion $u \in E$. The polynomial-time calculation establishing that $\chi_{E'}(u,v)=1$ is a short proof that $u \in E$.
+
+The discussion above establishes in what sense this definition is model-independent.
+
+Clearly, $\mathrm{P}\subset \mathrm{NP}$
+
+The question whether these two classes coincide is the celebrated $P / NP$ problem.
+
+A naive algorithm calculating $\chi_{E}$ from $\chi_{E'}$ by searching for v with $|v| \leq G(|u|)$ and $\chi_{E'}(u,v)=1$ will generally take exponential time v (because $|u|$ is a bit-size function). Of course, if one can treat all such v simultaneously, using massive parallelism, the required time will be polynomial: time will be traded for space. Or else, if an oracle tells you that $u \in E$ and supplies an appropriate v, you can convince yourself that this is indeed so in polynomial-time, by computing $\chi_{E'}(u,v)=1$.
+
+Notice that enumerable sets can be alternatively described as projections of decidable ones, and that in this context projection does create undecidable sets. Nobody as yet has been able to translate the diagonalization argument used to establish this to the P/NP domain.
+
+It has long been known that the P/NP problem can be reduced to checking whether some very particular sets—NP-complete ones—belong to P.
+
+\textbf{6.7. Definition.} The set $E \subset U$ is called NP-complete if, for any other set $D \subset V, D \in \mathrm{NP}$, there exists a function $f: V \to U, f \in \mathrm{PF}$, such that $D = f^{-1}(E)$, that is, $\chi_D(v) = \chi_E(f(v))$.
+
+We will sketch the classical argument (due to S. Cook, L. Levin, R. Karp) showing the existence of NP-complete sets. In fact, the reasoning is constructive: it furnishes a polynomially computable map producing f from the descriptions of $\chi_{E'}$ and the truncating polynomial G.
+
+In order to describe one NP-complete problem, we will define an infinite family of Boolean polynomials $b_{u}$ indexed by the following data, constituting objects u of the constructive world U. One u is a collection
+
+\[
+m \in \mathbf{N}; (S_{1}, T_{1}), \dots , (S_{N}, T_{N}),
+\]
+
+where $S_{i}, T_{i} \subset \{1, \ldots, m\}$, and $b_{u}$ is defined as
+
+\[
+b_{u} \left(x_{1}, \dots , x_{m}\right) = \prod_{i = 1}^{N} \left(1 + \prod_{k \in S_{i}} \left(1 + x_{k}\right) \prod_{j \in T_{i}} x_{j}\right).
+\]
+\par
+% Source PDF p. 322
+
+We choose the bit size of $u$ as $|u| = mN$.
+
+Put
+
+\[
+E = \{u \in U | \exists v \in \mathbf{F}_{2}^{m}, b_{u} (v) = 1 \}.
+\]
+
+Using the language of Boolean truth values, one says that v satisfies $b_{u}$ if $b_{u}(v)=1$, and E is called the satisfiability problem, or SAT.
+\par
+% Source PDF p. 322
+
+\noindent\textbf{6.8. Proposition. SAT \ensuremath{\in} NP.}\par
+
+\textsc{Proof.} In fact, let
+
+\[
+E^{\prime} = \left\{(u, v) \mid b_{u} (v) = 1 \right\} \subset U \times \left(\oplus_{i = 1}^{\infty} \mathbf{F}_{2}\right).
+\]
+
+Clearly, E is the full projection of $E'$. A bit of contemplation will convince the reader that $E' \in P$. In fact, we can calculate $b_{u}(v)$ performing $O(Nm)$ Boolean multiplications and additions. The projection to E can be replaced by a polynomially truncated projection, because we have to check only v of bit size $|v| \leq m$.
+\par
+% Source PDF p. 322
+
+\noindent\textbf{6.9. Theorem. SAT is NP-complete.}\par
+
+PROOF (sketch). In fact, let $D \in NP$, $D \subset A$, where A is some constructive world. Take a representation of D as a polynomially truncated projection of some set $D' \subset A \times B$, $D' \in P$. Choose a normal, say Turing, model of computation and consider the Turing protocols of computation of $\chi_{D'}(a,b)$ with fixed a and variable polynomially bounded b. As we have explained above, for a given a, any such protocol can be imagined as a table of a fixed polynomially bounded size whose rows are the consecutive states of the computation. In the “microscopic” description, the positions in this table can be filled only by 0 or 1. In addition, each row is supplied by the specification of the position and the inner state of the head/processor. Some of the arrangements are valid protocols, others are not, but the local nature of the Turing computation allows one to produce a Boolean polynomial $b_u$ in appropriate variables such that the valid protocols are recognized by the fact that this polynomial takes value 1. This defines the function f reducing D to E. The construction is so direct that the polynomial-time computability of f is straightforward.
+
+Many natural problems are known to be NP-complete, in particular 3-SAT. It is defined as the subset of SAT consisting of those u for which $\text{card}(S_{i} \cup T_{i}) = 3$ for all i.
+
+\textbf{6.10. Remark.} Most Boolean functions are not computable in polynomial-time. Several versions of this statement can be proved by simple counting.
+
+First of all, fix a finite basis B of Boolean operations as in 6.3, each acting on $\leq a$ bits. Then sequences of these operations of length t generate $O((bn^{a})^{t})$ Boolean functions $F_{2}^{n} \to F_{2}^{n}$, where b = card B. On the other hand, the number of all functions $2^{n2^{n}}$ grows as a double exponential of n and for large n cannot be obtained in time t polynomially bounded in n.
+
+The same conclusion holds if we consider not all functions but only permutations: Stirling's formula for card $S_{2^n} = 2^n!$ involves a double exponential.
+
+% Source PDF p. 323
+
+Here is one more variation of this problem: define the time complexity of a conjugacy class in $S_{2^{n}}$ as the minimal number of steps needed to calculate some permutation in this class. This notion arises if we are interested in calculating automorphisms of a finite world of cardinality $2^{n}$ that is not supplied with a specific encoding by binary words. Then it can happen that a judicious choice of encoding will drastically simplify the calculation of a given function. However, for most functions we still will not be able to achieve polynomial-time computability, because the asymptotic formula for the number of conjugacy classes (partitions)
+
+\[
+p (2^{n}) \sim \frac{\exp \left(\pi \sqrt{\frac{2}{3} (2^{n} - \frac{1}{2 4}}\right)}{4 \sqrt{3} (2^{n} - \frac{1}{2 4})}
+\]
+
+again displays double exponential growth.
+\par
+

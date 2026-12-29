@@ -1,0 +1,254 @@
+\section*{12.3 Primality Testing: Euclidean Algorithm}\addcontentsline{toc}{section}{12.3 Primality Testing: Euclidean Algorithm}
+% Source PDF p. 256
+
+The two most natural arithmetic problems of computational interest are the following. Firstly, to decide if a given integer is a prime. Secondly, to factorize an integer known to be composite.
+
+Lucas proved that $M_{67} = 147573952589676412927$ is composite without exhibiting any factors. In fact, $M_{67}$ is a difficult number to factorize in the sense that it has no small factors:
+
+\[
+2 ^ {6 7} - 1 = 1 9 3 7 0 7 7 2 1 \cdot 7 6 1 8 3 8 2 5 7 2 8 7
+\]
+
+is the prime factorization of $M_{67}$. Being able to prove that a number is composite without exhibiting any of its factors seems unlikely, but as we have already seen in Section 1.5, Fermat's Little Theorem sometimes allows this. For example, the fact that $2^{90} \equiv 64$ modulo 91 implies that 91 must be a composite number.
+
+This idea - exploiting known properties of primes as a test for primality - leads to very efficient tests for primality that only rarely give the wrong answer. The first ingredients needed are complexity estimates for modular arithmetic and the Euclidean Algorithm.
+\par
+% Source PDF p. 256
+
+\textbf{Lemma 12.10.} C(multiply $a$ modulo $m$ by $b$ modulo $m) = \mathrm{O}\big((\log m)^2\big)$.
+
+PROOF. If m has k bits, then the residues of a and b modulo m are numbers with no more than k bits. Computing $a \cdot b$ takes $\mathrm{O}(k^{2})$ bit operations by Lemma 12.6, and $a \cdot b$ has no more than 2k bits. Finding the residue of $a \cdot b$ modulo m takes $\mathrm{O}(k^{2})$, giving a total time of $\mathrm{O}(k^{2}) + \mathrm{O}(k^{2}) = \mathrm{O}(k^{2})$. \ensuremath{\square}
+
+The Euclidean Algorithm finds the greatest common divisor of two integers without factorizing them. Given integers a > b > 0, the algorithm proceeds by the following successive divisions:
+
+\[
+\begin{array}{c} a = b q _ {1} + r _ {1}, \quad 0 <   r _ {1} <   b \\ b = r _ {1} q _ {2} + r _ {2}, \quad 0 <   r _ {2} <   r _ {1} \\ \vdots \end{array}
+\]
+
+\[
+\begin{array}{l} r _ {n - 2} = r _ {n - 1} q _ {n} + r _ {n}, \quad 0 <   r _ {n} <   r _ {n - 1} \\ r _ {n - 1} = r _ {n} q _ {n + 1} \end{array}
+\]
+
+and then
+
+\[
+\operatorname * {g c d} (a, b) = r _ {n}.
+\]
+\par
+% Source PDF p. 256
+
+\textbf{Theorem 12.11.} C(find gcd(a, b)) = O((log a) $^{3}$ ).
+
+PROOF. Each step involves a simple division of integers that are less than $a$, so each step has complexity $\mathrm{O}\left((\log a)^2\right)$. We need to estimate how many steps are taken before the algorithm terminates. Since the remainders $r_i$ are nonnegative integers, the number of steps can be bounded if we know that the remainders $r_{i}$ are decreasing rapidly. We claim that
+
+% Source PDF p. 257
+
+\[
+r _ {i + 2} \leqslant \frac {1}{2} r _ {i} \text { for } i = 1, 2, \dots .\tag{12.2}
+\]
+
+There are two ways to see this. The claim follows by noticing that every two steps, the bit length of the remainders must go down by at least 1. This becomes clear with an explicit approach to long division; if after one step the bit length has not gone down, then the next step involves dividing two binary integers of the same bit length, and hence the quotient is 1 and the remainder must be shortened.
+
+To prove this in a more rigorous manner, consider the following possibilities for a fixed i. If
+
+\[
+r _ {i + 1} \leqslant \frac {1}{2} r _ {i},\tag{12.3}
+\]
+
+then $r_{i + 2} < r_{i + 1} \leqslant \frac{1}{2} r_i$, as required. If the inequality (12.3) does not hold, then
+
+\[
+r _ {i + 1} > \frac {1}{2} r _ {i}.\tag{12.4}
+\]
+
+Now
+
+\[
+r _ {i} = r _ {i + 1} q _ {i + 2} + r _ {i + 2},
+\]
+
+so if $q_{i+2} \geqslant 2$ then $r_{i} \geqslant 2r_{i+1} + r_{i+2} \geqslant 2r_{i+1}$, which contradicts the inequality (12.4). It follows that $q_{i+2} = 1$ (as we predicted), so
+
+\[
+r _ {i + 2} = r _ {i} - r _ {i + 1} <   r _ {i} - \frac {1}{2} r _ {i} = \frac {1}{2} r _ {i},
+\]
+
+proving the inequality (12.2).
+
+The inequality (12.2) gives the following rapid decay in the size of the remainders:
+
+\[
+\begin{array}{c} r _ {3} <   \frac {1}{2} r _ {1}, \\ r _ {5} <   \frac {1}{2} r _ {3} <   \frac {1}{4} r _ {1}, \\ \vdots \\ r _ {2 n + 1} <   \frac {1}{2 ^ {n}} r _ {1}. \end{array}
+\]
+
+It follows that
+
+\[
+n > \frac {\log a}{\log 2} \implies \frac {1}{2 ^ {n}} r _ {1} <   \frac {1}{2 ^ {n}} a <   1 \implies r _ {2 n + 1} = 0,
+\]
+
+so the number of steps is $n = \mathrm{O}(\log a)$.
+
+Thus, the total time taken to complete the algorithm is $\mathrm{O}\big((\log a)^{3}\big)$. \ensuremath{\square}
+\par
+% Source PDF p. 257
+
+\textbf{Corollary 12.12.} Let $a > b > 0$ be integers. Then integers $m, n$ can be found with $|m| \leqslant b$, $|n| \leqslant a$, and
+
+\[
+a m + b n = \operatorname * {g c d} (a, b)
+\]
+
+in complexity $\mathrm{O}\big((\log a)^3\big)$.
+\par
+% Source PDF p. 258
+
+\textbf{Corollary 12.13.} Let $m \geqslant 2$ be an integer and let $a, 1 \leqslant a \leqslant m$, be an integer with $\gcd(m, a) = 1$. Then the inverse of a modulo $m$ can be found with complexity $\mathrm{O}\big((\log m)^3\big)$.
+\par
+% Source PDF p. 258
+
+\textbf{Example 12.14.} Let m = 31 and a = 12. Since $\gcd(31, 12) = 1$, there is an x with $12x \equiv 1 \mod 31$. Apply the Euclidean Algorithm:
+
+\[
+3 1 = 1 2 \cdot 2 + 7,
+\]
+
+\[
+1 2 = 7 \cdot 1 + 5,
+\]
+
+\[
+7 = 5 \cdot 1 + 2,
+\]
+
+\[
+5 = 2 \cdot 2 + 1.
+\]
+
+It follows that
+
+\[
+\begin{array}{l} 1 = 5 - 2 \cdot 2 \\ \quad = 5 - 2 (7 - 5) = 3 \cdot 5 - 2 \cdot 7 \\ \quad = 3 (1 2 - 7) - 2 \cdot 7 = 3 \cdot 1 2 - 5 \cdot 7 \\ \quad = 3 \cdot 1 2 - 5 (3 1 - 2 \cdot 1 2) = 1 3 \cdot 1 2 - 5 \cdot 3 1, \end{array}
+\]
+
+so $12^{-1} \equiv 13$ modulo 31.
+
+We will exploit the speed of the Euclidean Algorithm in what follows. The first goal is to extend our use of Fermat's Little Theorem to construct a primality test. This involves exponentiation modulo $m$, so the first step is to find a way to compute $b^n$ modulo $m$ for large values of $m, n$, and $b$. Certainly, in a calculation such as $2^{90} \equiv 64$ modulo 91 the huge intermediate number $2^{90}$ should not be computed - all the intermediate steps should be done modulo $m$. On the face of it, this still leaves $n$ possible multiplications and reductions modulo $m$ of numbers as large as $m$. It turns out that there is an additional simplification that reduces the order of complexity dramatically: Carry out the multiplications using the Repeated Squaring algorithm.
+\par
+% Source PDF p. 258
+
+\textbf{Theorem 12.15.} Given $m \geqslant 2$ and $b, n \in N$, $0 \leqslant b < m$,
+
+\[
+\mathsf {C} (\text { compute   } b ^ {n} \text { modulo } m) = \mathrm{O} \big ((\log m) ^ {2} \log n \big).
+\]
+
+PROOF. Assume that n is presented as a binary number
+
+\[
+n = n _ {0} + 2 n _ {1} + \dots + 2 ^ {k} n _ {k}
+\]
+
+with bits $n_i \in \{0,1\}$. Now carry out the following calculations (all modulo $m$ ).
+
+% Source PDF p. 259
+
+\[
+\begin{array}{r l} & \text{Step 1: compute }b_{0} = b^{n_{0}}; \\ & \text{Step 2: compute }b^{2}; \\ & \text{Step 3: compute }b_{1} = b_{0}(b^{2})^{n_{1}}; \\ & \text{Step 4: compute }b^{4} = (b^{2})^{2}; \\ & \text{Step 5: compute }b_{2} = b_{1}(b^{2^{2}})^{n_{2}}; \\ & \text{Step 6: compute }b^{8} = (b^{2^{2}})^{2}; \\ & \text{Step 7: compute }b_{3} = b_{2}(b^{8})^{n_{3}}; \\ & \vdots \\ & \text{Step 2k + 1: compute }b_{n} = b^{n}. \end{array}
+\]
+
+The total number of steps is $2k + 1 = \mathrm{O}(k)$. The complexity of each step is $\mathrm{O}\big((\log m)^{2} \big)$ because it involves multiplying two integers modulo m. It follows that the total complexity is
+
+\[
+\mathrm{O} (k) \cdot \mathrm{O} \big ((\log m) ^ {2} \big) = \mathrm{O} \big (k (\log m) ^ {2} \big) = \mathrm{O} \big ((\log m) ^ {2} \log n \big).
+\]
+
+We also need a general result about solutions to simultaneous linear congruences, the Chinese Remainder Theorem (see p. 61). We know how to solve linear congruencies of the form
+
+\[
+a x \equiv b \pmod {m}
+\]
+
+if $\gcd(a,m)=1$ using the Euclidean Algorithm. It is often useful to be able to solve simultaneous congruences.
+\par
+% Source PDF p. 259
+
+\textbf{Theorem 12.16.} Suppose that $m_1, \ldots, m_r$ are integers with $\gcd(m_i, m_j) = 1$ for all $i \neq j$. Then the simultaneous congruences
+
+\[
+\begin{array}{c c} x \equiv a _ {1} & (\text {mod} m _ {1}) \\ x \equiv a _ {2} & (\text {mod} m _ {2}) \\ \vdots \\ x \equiv a _ {r} & (\text {mod} m _ {r}) \end{array}
+\]
+
+have a solution, and this solution is unique modulo $M = m_{1} \cdots m_{r}$.
+
+The uniqueness means that if x and y are integers solving all the congruences, then $x \equiv y$ modulo M.
+
+PROOF. If x and y both satisfy the congruences, then
+
+\[
+x - y \equiv 0 \pmod {m _ {i}} \text {   for   } i = 1, \ldots , r.
+\]
+
+% Source PDF p. 260
+
+Since the $m_{i}$ are all coprime, this means $(x - y)$ is divisible by $M$ as required.
+
+We show that there is a solution by constructing one. Let
+
+\[
+M _ {i} = \frac {M}{m _ {i}} = m _ {1} \dots m _ {i - 1} m _ {i + 1} \dots m _ {r} \mathrm{for} i = 1, \ldots , r.
+\]
+
+Then $\gcd(M_i, m_i) = 1$ for all $i$, so by the Euclidean Algorithm there are integers $N_i$, $0 \leqslant N_i \leqslant m_i$, with
+
+\[
+M _ {i} N _ {i} \equiv 1 \pmod {m _ {i}} \text {   for   } i = 1, \ldots , r.
+\]
+
+Let
+
+\[
+x = \sum_ {i = 1} ^ {r} a _ {i} M _ {i} N _ {i}.
+\]
+
+Then $x$ satisfies all the congruences.
+
+\ensuremath{\square}
+\par
+% Source PDF p. 260
+
+\textbf{Example 12.17.} Consider the simultaneous congruences
+
+\[
+\begin{array}{l l} x \equiv 2 \pmod {3}, \\ x \equiv 3 \pmod {4}, \\ x \equiv 4 \pmod {5}. \end{array}
+\]
+
+The Chinese Remainder Theorem predicts a solution that is unique modulo 60. Working through the proof gives
+
+\[
+\begin{array}{l l} M _ {1} = 2 0 \text {so} 2 0 N _ {1} \equiv 1 & (\text {mod} 3) \text {and} N _ {1} = 2, \\ M _ {2} = 1 5 \text {so} 1 5 N _ {2} \equiv 1 & (\text {mod} 4) \text {and} N _ {2} = 3, \\ M _ {3} = 1 2 \text {so} 1 2 N _ {3} \equiv 1 & (\text {mod} 5) \text {and} N _ {3} = 3. \end{array}
+\]
+
+Hence a solution is
+
+\[
+\begin{array}{r l} x & = a _ {1} M _ {1} N _ {1} + a _ {2} M _ {2} N _ {2} + a _ {3} M _ {3} N _ {3} \\ & = 2. 2 0. 2 + 3. 1 5. 3 + 4. 1 2. 3 \\ & = 8 0 + 1 3 5 + 1 4 4 \\ & = 3 5 9 \equiv 5 9 \pmod {6 0} \end{array}
+\]
+\par
+% Source PDF p. 260
+
+\begin{exercise}
+
+\textbf{Exercise 12.4.} Find an estimate for C(compute $(n-1)!$ modulo n) (see the discussion in Section 1.5 concerning the practicality of using al-Haytham's Theorem for primality testing).
+
+\end{exercise}
+\par
+% Source PDF p. 260
+
+\begin{exercise}
+
+\textbf{Exercise 12.5.} Estimate the complexity of the steps involved in the RSA algorithm from Section 12.2
+
+\end{exercise}
+\par
+

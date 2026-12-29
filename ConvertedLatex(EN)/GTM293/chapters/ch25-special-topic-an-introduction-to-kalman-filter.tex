@@ -1,0 +1,202 @@
+\chapter*{Chapter 25 Special Topic: An Introduction to Kalman Filter}\addcontentsline{toc}{chapter}{Chapter 25 Special Topic: An Introduction to Kalman Filter}\markboth{Chapter 25 Special Topic: An Introduction to Kalman Filter}{Chapter 25 Special Topic: An Introduction to Kalman Filter}
+% Source PDF p. 403
+
+The Kalman filter is often heralded as among the most impactful mathematical plural concepts and algorithms of applied mathematics of the twentieth century. The basic mathematical theory is presented in this chapter, together with an often cited example to illustrate the nature of the computations required for estimation and prediction with the Kalman filter.
+
+The Kalman $^{1}$ filter provides an approach to estimation and prediction of the state of a linear dynamical system based on indirect measurements (observations), possibly lower dimensional than the state variables. Its applications and extensions are far reaching, including navigation systems, robotics, and time series models arising in signal processing and econometrics.
+
+Consider a state variable $x \in R^{p}$ of interest governed by an autonomous (or time-invariant) randomly forced linear dynamical system
+
+\[
+\fitformula[.85\linewidth]{X_{t + 1} = F X_{t} + W_{t + 1} \quad t = 0, 1, 2, \ldots ,}\tag{25.1}
+\]
+
+where F is a $p \times p$ matrix and $\{W_{1}, W_{2}, \ldots\}$ is a sequence of $R^{p}$-valued i.i.d. random variables with zero mean and covariance matrix Q, independent of the initial state $X_{0}$. Our interest here lies in the situation in which the state process is not directly observable, and information about the state is to be gleaned from the $R^{m}$-valued measurements $Z_{t}, t = 0, 1, \ldots$, governed by the relation
+
+\[
+\fitformula[.85\linewidth]{Z_{t} = H X_{t} + V_{t} \quad t = 0, 1, 2, \ldots ,}\tag{25.2}
+\]
+
+\footnotetext[1]{Kalman (1960).}
+
+% Source PDF p. 404
+
+with H being a $m \times p$ matrix and $\{V_{t} : t = 0, 1, 2, \ldots\}$ an i.i.d. mean-zero sequence of $R^{m}$-valued random variables with covariance matrix S, independent of the sequence $\{W_{t} : t \geq 0\}$ and $X_{0}$. It is assumed that F and H are known, as well as the covariance matrices Q, S of $W_{t}$ and $V_{t}$, respectively.
+
+In summary, the Kalman state space and measurement equations are given:
+
+\[
+\fitformula[.85\linewidth]{\begin{array}{c} X_{t + 1} = F X_{t} + W_{t + 1} \\ Z_{t} = H X_{t} + V_{t}, \quad t = 0, 1, 2, \ldots \end{array}}\tag{25.3}
+\]
+
+The estimation problem is to provide an estimate $\widehat{X}_{t}$ of $X_{t}$ from (measurements) observations $\{Z_{0}, Z_{1}, \ldots, Z_{t}\}$ and $X_{0}$, based on minimizing the expected squared error $E|X_{t}-\widehat{X}_{t}|^{2}$, or equivalently, minimizing the trace tr $D_{t}$ of the estimation error covariance matrix $D_{t}=\mathbb{E}(X_{t}-\widehat{X}_{t})(X_{t}-\widehat{X}_{t})'$. Related prediction problems are to update the estimation error covariance and the state vector to the next time step $t+1$, based on measurements up to time t.
+
+This may be thought of as a generalized hidden Markov model. In the hidden Markov model, $X_{t}$ is estimated from $Z_{t}$ (and not $Z_{0}, Z_{1}, \ldots, Z_{t-1}, Z_{t}$; see Exercise 1). In any case, the Kalman filter is a recursive method of estimating $X_{t}$ and predicting $X_{t+1}$ as linear combinations of the measurements $Z_{0}, Z_{1}, \ldots, Z_{t}$ (with a given $X_{0}$) that minimizes the expected squared error of estimation. The estimate for the present state is denoted as $\widehat{X}_{t}$ (filtering), while the estimate of the next step $X_{t+1}$ is called the predictor.
+
+The procedure begins with a prior estimate of $X_{t}$, say $\widetilde{X}_t$, and corrects or updates it according to
+
+\[
+\fitformula[.85\linewidth]{\widehat{X}_{t} = \widetilde {X}_{t} + K_{g, t} (Z_{t} - H \widetilde {X}_{t}),}\tag{25.4}
+\]
+
+for a special determination the $p \times m$ matrix $K_{g,t}$, referred to as the Kalman gain, and so chosen as to minimize the expected squared error $E|X_{t} - \widehat{X}_{t}|^{2}$ among all linear combinations of $Z_{0}, Z_{1}, \ldots, Z_{t}$. For this purpose, (25.4) may be expressed as
+
+\[
+\fitformula[.85\linewidth]{\widehat{X}_{t} = \widetilde {X}_{t} + K_{g, t} (H X_{t} + V_{t} - H \widetilde {X}_{t}) = (I - K_{g, t} H) \widetilde {X}_{t} + K_{g, t} (H X_{t} + V_{t}).}\tag{25.5}
+\]
+
+Then, for the next time step, the estimate (25.4) is used to obtain the prior estimate of $X_{t + 1}$, i.e., $\widetilde{X}_{t + 1} = F\widehat{X}_t$. This completes the recursion, starting with some estimate $X_0$ of the initial state at time $t = 0$. This initial estimate may be a constant, e.g., a guess of the expected value of the state at time zero.
+
+The main problem is then to find the Kalman gain $K_{g,t}$. For this, observe that using bi-linearity, the error covariance matrix $X_{t}-\widehat{X}_{t}$ can be expressed as
+
+\[
+\fitformula{\begin{array}{r l} & D_{t} = \mathbb{E} (X_{t} - \widehat{X}_{t}) (X_{t} - \widehat{X}_{t})^{\prime} \\ & \quad = \mathbb{E} (X_{t} - \widetilde {X}_{t} - K_{g, t} (H X_{t} + V_{t} - H \widetilde {X}_{t})) (X_{t} - \widetilde {X}_{t} - K_{g, t} (H X_{t} + V_{t} - H \widetilde {X}_{t})^{\prime} \\ & \quad = (I - K_{g, t} H) [ E (X_{t} - \widetilde {X}_{t}) (X_{t} - \widetilde {X}_{t})^{\prime} (I - K_{g, t} H)^{\prime} + K_{g, t} \mathbb{E} (V_{t} V_{t}^{\prime}) K_{g, t}^{\prime} \end{array}}
+\]
+
+% Source PDF p. 405
+
+\[
+\fitformula[.85\linewidth]{\begin{array}{r l} & {= (I - K_{g, t} H) \widetilde {D}_{t} (I - K_{g, t} H)^{\prime} + K_{g, t} S K_{g, t}^{\prime}} \\ & {= \widetilde {D}_{t} - K_{g, t} H \widetilde {D}_{t} - \widetilde {D}_{t} H^{\prime} K_{g, t}^{\prime} + K_{g, t} (H \widetilde {D}_{t} H^{\prime} + S) K_{g, t}^{\prime},} \end{array}}\tag{25.6}
+\]
+
+where $D_{t}$ is the error covariance matrix and $\widetilde{D}_{t}$ denotes the prior error covariance matrix $\mathbb{E}(X_{t} - \widetilde{X}_{t})(X_{t} - \widetilde{X}_{t})'$. The expected squared error $\mathbb{E}|X_{t} - \widehat{X}_{t}|^{2}$ is the trace $trD_{t}$.
+
+\[
+\fitformula[.85\linewidth]{\mathbb{E} \left| X_{t} - \widehat{X}_{t} \right|^{2} = t r \widetilde {D}_{t} - t r K_{g, t} H \widetilde {D}_{t} - t r \widetilde {D}_{t} \left(K_{g, t} H\right)^{\prime} + t r K_{g, t} H \widetilde {D}_{t} \left(K_{g, t} H\right)^{\prime} + t r K_{g, t} S K_{g, t}^{\prime}.}\tag{25.7}
+\]
+
+Minimization of this is achieved by differentiating this with respect to $K_{g,t}$ and setting the derivative to be zero. This equation is (Exercise 2)
+
+\[
+\fitformula[.85\linewidth]{- 2 H \widetilde {D}_{t} + 2 H \widetilde {D}_{t} (K_{g, t} H)^{\prime} + 2 S K_{g, t}^{\prime} = 0,}\tag{25.8}
+\]
+
+or taking the transpose, and recalling that $\widetilde{D}_{t}$ and S are symmetric,
+
+\[
+\fitformula{- 2 (H \widetilde {D}_{t})^{\prime} + 2 K_{g, t} H \widetilde {D}_{t} H^{\prime} + 2 K_{g, t} S = 0,}
+\]
+
+whose solution is given by the Kalman gain formula
+
+\[
+\fitformula[.85\linewidth]{K_{g, t} = (\widetilde {D}_{t} H^{\prime}) (H \widetilde {D}_{t} H^{\prime} + S)^{- 1}.}\tag{25.9}
+\]
+
+Using this optimal $K_{g,t}$ in (25.6), one arrives at the covariance matrix of the error as
+
+\[
+\fitformula[.85\linewidth]{\begin{array}{l} D_{t} = \widetilde {D}_{t} - K_{g, t} H \widetilde {D}_{t} - \widetilde {D}_{t} H K_{g, t}^{\prime} + K_{g, t} (H \widetilde {D}_{t} H^{\prime} + S) K_{g, t}^{\prime} \\ \qquad = (I - K_{g, t} H) \widetilde {D}_{t} - [ \widetilde {D}_{t} H - K_{g, t} (H \widetilde {D}_{t} H^{\prime} + S) ] K_{g, T}^{\prime} \\ \qquad = (I - K_{g, t} H) \widetilde {D}_{t} - [ \widetilde {D}_{t} H - \widetilde {D}_{t} H ] K_{g, T}^{\prime} \\ \qquad = \widetilde {D}_{t} - K_{g, t} H \widetilde {D}_{t} \\ \qquad = (I - K_{g, t} H) \widetilde {D}_{t}. \end{array}}\tag{25.10}
+\]
+
+The recursive equation of the prior error covariance matrix $\widetilde{D}_{t}$ is by
+
+\[
+\fitformula[.85\linewidth]{\begin{array}{r l} \widetilde {D}_{t + 1} & = \mathbb{E} (X_{t + 1} - \widetilde {X}_{t + 1}) (X_{t + 1} - \widetilde {X}_{t + 1})^{\prime} \\ & = \mathbb{E} (F X_{t} + W_{t + 1} - F \widehat{X}_{t}) (F X_{t} + W_{t + 1} - F \widehat{X}_{t})^{\prime} \\ & = \mathbb{E} (F (X_{t} - \widehat{X}_{t}) + W_{t + 1}) (F (X_{t} - \widehat{X}_{t}) + W_{t + 1})^{\prime} \\ & = \mathbb{E} F (X_{t} - \widehat{X}_{t}) (X_{t} - \widehat{X}_{t})^{\prime} F^{\prime} + Q \\ & = F \widetilde {D}_{t} F^{\prime} + Q. \end{array}}\tag{25.11}
+\]
+
+% Source PDF p. 406
+
+From now on, we will denote by $\widetilde{D}_t$ the sequence obtained by the recursion (25.11), beginning with an initial guess, or estimate $\widetilde{D}_0$. Using this sequence, we will express $D_t$ by (25.10) or, equivalently, by the last line of (25.6).
+
+Finally, one begins with $\tilde{X}_{0} = X_{0}$ as a guess, perhaps a constant, e.g., what the expected value of $X_{0}$ at time zero might be. Similarly, one begins with a guess of the (prior) error covariance matrix $\widetilde{D}_{0}$. Putting it altogether, the results can be summarized in a theorem as follows.
+\par
+% Source PDF p. 406
+
+\noindent\textbf{Theorem 25.1} (Kalman Recursion). Consider the state space and measurement models defined by (25.3) with given initial state vector $\widetilde{X}_{0}$ and initial (prior) error covariance $\widetilde{D}_{0}$. The Kalman filter prediction $\widetilde{X}_{t+1}$ of the state vector at time $t+1$ can be generated recursively
+
+\[
+\fitformula[.85\linewidth]{\widetilde {X}_{t + 1} = F \widehat{S}_{t} = F \widetilde {X}_{t} + F \widetilde {D}_{t} F^{\prime} (H \widetilde {D}_{t} H^{\prime} + S)^{- 1} (Z_{k} - H \widetilde {X}_{t}),}\tag{25.12}
+\]
+
+where $\widetilde{D}_{t}$ is the error covariance of $\widehat{X}_{t}$ and recursively generated via
+
+\[
+\fitformula[.85\linewidth]{\widetilde {D}_{t + 1} = F \widetilde {D}_{t} \big (I - H^{\prime} (H \widetilde {D}_{t} H^{\prime} + S)^{- 1} H \widetilde {D}_{t} \big) F^{\prime} + Q.}\tag{25.13}
+\]
+
+\noindent\textit{Proof.} The predicted state $\widehat{X}_t$ at time $t$ is then given by (25.4), where the Kalman gain $K_{g,t}$ is given by (25.9). The prediction error covariance matrix $D_t$ is given by (25.10) and (25.9).
+
+If the matrix $F$ is stable (i.e., all its eigenvalues lie in the interior of the unit circle in the complex plane), then even a bad guess gets corrected pretty quickly. From then on, one uses $\widetilde{X}_t = F\widehat{X}_{t - 1}$, and the recursion proceeds using (25.11), (25.10), (25.9), and (25.4). As mentioned earlier, the optimal predictor of the state $X_{t + 1}$, based on measurements up to time $t$, is $F\widehat{X}_t = \widetilde{X}_{t + 1}$.
+
+\noindent\textbf{Remark 25.1.} If S is non-singular, then so is the matrix in (25.9). Even if S = 0, but Q is non-singular and H is of full rank, then $H\tilde{D}_{t}H'$ is also non-singular.
+
+One may think of the optimization with respect to the Kalman gain as a convenient way to obtain the best linear predictor $^{2}$ based on $Z_{1},\ldots,Z_{t}$.
+
+\noindent\textbf{Remark 25.2.} It is possible to change the linear models (25.1), (25.2) to affine linear models by absorbing a constant in $W_{t}$ (and/or in $V_{t}$). This, however, complicates the algebra, e.g., see how (25.6) changes with covariance $S$ replaced by $\mathbb{E}(W_t + a)(W_t + a)' = \mathbb{E}W_tW_t' + a'a$.
+
+\noindent\textbf{Remark 25.3.} In case of non-linearity in the deterministic part of (25.4) or (25.5), one may use linear approximations over small time steps. In such a case, one need to use time dependence of the matrices F or H (see Exercise 3).
+
+\footnotetext[2]{See Brockwell and Davis (1991): §12.2.}
+
+% Source PDF p. 407
+
+\noindent\textbf{Remark 25.4.} It is important to note that the derivation of the Kalman filter does not require the hypotheses of independence stated at the outset of this chapter. One only needs the random variables $W_{t}$ as well as $V_{t}$ to be only uncorrelated over time. $^{3}$
+\par
+% Source PDF p. 407
+
+\noindent\textbf{Example 1} (Fuel Tank Depths). A common illustrative application of Kalman filters occurs in the estimation of tank depths, e.g., fuel tank level, based on depth measurements from a floating sensor. One assumes that the level increases at a constant fill rate r per unit time, so that the depth levels at successive time units $\Delta$ are given by $L_{t+1} = L_t + rt + W_{t+1}^{(1)}, t = 0, 1, \ldots, L_0 = 0$. To view this linear, rather than affine linear, dynamical system, one may consider the state variable as $X_t = (L_t, R_t)'$, $t \geq 0$. In continuous time, $R_t = \frac{dL_t}{dt}$ is the derivative of the depth level. Then
+
+\[
+\fitformula[.85\linewidth]{X_{t + 1} = \binom{L_{t + 1}}{R_{t + 1}} = \left( \begin{array}{c c} 1 & \varDelta \\ 0 & 1 \end{array} \right) \binom{L_{t}}{R_{t}} + \binom{W_{t + 1}^{(1)}}{W_{t + 1}^{(1)}} = F X_{t} + W_{t + 1}, t = 0, 1, \ldots .}\tag{25.14}
+\]
+
+Suppose that the sensor measurements provide readings for $L_{t}$ but not the rate $R_{t}$. So,
+
+\[
+\fitformula[.85\linewidth]{Z_{t + 1} = H X_{t} + V_{t}, \quad t = 0, 1, \ldots}\tag{25.15}
+\]
+
+Here
+
+\[
+\fitformula[.85\linewidth]{F = \left( \begin{array}{c c} 1 & \varDelta \\ 0 & 1 \end{array} \right)}\tag{25.16}
+\]
+
+is a $2 \times 2$ matrix with eigenvalues $\lambda = 1$, and
+
+\[
+\fitformula[.85\linewidth]{H = (1 0)}\tag{25.17}
+\]
+
+is a $1 \times 2$ matrix. Thus, setting $\Delta = 1$,
+
+\[
+\fitformula[.85\linewidth]{\binom{L_{t + 1}}{R_{t + 1}} = \binom{L_{t} + R_{t} + W_{t + 1}^{(1)}}{R_{t} + W_{t + 1}^{(2)},}}\tag{25.18}
+\]
+
+and
+
+\[
+\fitformula[.85\linewidth]{Z_{t} = L_{t} + V_{t}, \quad t = 0, 1, 2, \ldots}\tag{25.19}
+\]
+
+Assume $V_{t}$ has mean zero and variance $S = s^{2} > 0$, and $W_{t}$ has mean zero and covariance matrix $Q = \begin{pmatrix} \sigma^{2} & \gamma \\ \gamma & \sigma^{2} \end{pmatrix}$. If one guesses $\widetilde{D}_{0} = \begin{pmatrix} \kappa^{2} & 0 \\ 0 & \kappa^{2} \end{pmatrix}$, then the initial
+
+\footnotetext[3]{The succinct treatment presented here follows Lacey (2020).}
+
+% Source PDF p. 408
+
+Kalman gain is given by $K_{g,0} = H\widetilde{D}_0'(H\widetilde{D}_0H' + S)^{-1}$. In particular,
+
+\[
+\fitformula[.85\linewidth]{K_{g, 0} = \kappa^{2} \binom{(\kappa^{2} + s^{2})^{- 1}}{0}.}\tag{25.20}
+\]
+
+\[
+\fitformula[.85\linewidth]{\begin{array}{l} \widetilde {X}_{1} = F \widetilde {X}_{0} + F \widetilde {D}_{0} H^{\prime} (H \widetilde {D}_{0} H^{\prime} + S)^{- 1} (Z_{0} - H \widetilde {X}_{0}) \\ \qquad = \binom {r} {r} + \binom {\kappa^{2}} {0} \frac{1}{\kappa^{2} + s^{2}} z_{0} \\ \qquad = \binom {r + \frac{z_{0} \kappa^{2}}{\kappa^{2} + s^{2}}} {r}. \end{array}}\tag{25.21}
+\]
+
+After further tedious matrix multiplications, one obtains
+
+\[
+\fitformula[.85\linewidth]{\begin{array}{c} \widetilde {D}_{1} = F \widetilde {D}_{0} (I - H^{\prime} (H \widetilde {D}_{0} H^{\prime} + S)^{- 1} H \widetilde {D}_{0}) F^{\prime} + Q \\ = \left( \begin{array}{c c} \kappa^{2} + \sigma^{2} + \frac{\kappa^{2} s^{2}}{\kappa^{2} + s^{2}} & \kappa^{2} + \gamma \\ \kappa^{2} + \gamma & \kappa^{2} + \sigma^{2} \end{array} \right). \end{array}}\tag{25.22}
+\]
+
+For this example, the eigenvalue 1 of F is not interior to the unit circle. Notice that the variance in the fluid level and rate are larger than $\sigma^{2}$.
+
+Full implementation of the recursions will clearly be aided by computational software. $^{4}$ The intention here is to merely indicate the nature of the computations in a realistic example.
+
+\noindent\textbf{Remark 25.5.} There has been a great deal of work on nonlinear filters during the past fifty years or so. We refer to Budhiraja (2003) for references and for the asymptotic properties of the filter in the model $Y_{t} = \int_{[0,t]} h(X_{s}) ds + W_{t}, t \geq 0$, where the signal process $\{X_{t}\}$ is a Markov process on a Polish space S, h is a function on S to $R^{d}$, $\{W_{t}\}$ is a standard d-dimensional Brownian motion, and $\{Y_{t}\}$ is the observation process. The objective is to find the conditional distribution of $X_{t}$ given the process $\{Y_{s} : 0 \leq s \leq t\}$.
+\par
+

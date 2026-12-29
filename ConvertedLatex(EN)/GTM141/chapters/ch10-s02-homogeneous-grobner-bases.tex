@@ -1,0 +1,480 @@
+\section*{10.2 Homogeneous Gröbner Bases}\addcontentsline{toc}{section}{10.2 Homogeneous Gröbner Bases}
+% Source PDF p. 480
+
+Even with the improvements of Section 5.5, the time and space consumption of the algorithm GRÖBNER is often unsatisfactory. A natural attempt to improve the situation further is to look for degree bounds by means of which one could compute a partial Gröbner basis for certain limited purposes. Unfortunately, there is no obvious way of achieving this. S-polynomials of high degree that occur during a run of the algorithm GRÖBNER may, after reduction, contribute a polynomial of much lower degree or even a constant. It is by no means clear how this phenomenon could be controlled. In this section, we show that homogeneous polynomials behave nicely in this respect. The next section will explain how the results for the homogeneous case can be put to use via homogenization, although most of the beauty of the homogeneous theory is lost in the process. We can obtain more powerful results at no extra cost by considering an arbitrary grading instead of the regular degree. Throughout this section, K will be a field,
+
+\[
+\fitformula{K [ \underline {{{X}}} ] = K [ X _ {1}, \dots , X _ {n} ],}
+\]
+
+and $T$ the set of terms in the variables $X_{1},\ldots ,X_{n}$.
+\par
+% Source PDF p. 480
+
+\noindent\textbf{Definition 10.25} A grading $\Gamma$ of $K[\underline{X}]$ is a monoid homomorphism
+
+\[
+\fitformula{\Gamma : (T, 1, \cdot) \longrightarrow (\mathbb {N}, (0), +),}
+\]
+
+i.e., a map $\Gamma: T \longrightarrow \mathbb{N}$ such that $\Gamma(1) = 0$ and $\Gamma(s \cdot t) = \Gamma(s) + \Gamma(t)$ for $s, t \in T$. For $0 \neq f \in K[\underline{X}]$, we define the $\Gamma$-degree of $f$ as
+
+\[
+\fitformula{\max \{\Gamma (t) \mid t \in T (f) \}.}
+\]
+
+By an abuse of notation, we denote the $\Gamma$-degree of $f$ by $\Gamma(f)$ too. A nonzero polynomial $f \in K[\underline{X}]$ is called $\Gamma$-homogeneous if $\Gamma(s) = \Gamma(t)$ for all $s, t \in T(f)$. A term order $\leq$ on $T$ is $\Gamma$-compatible if $\Gamma(s) < \Gamma(t)$ implies $s < t$ for all $s, t \in T$.
+
+% Source PDF p. 481
+
+\noindent\textbf{Examples 10.26} Let $a_{1},\ldots,a_{n}\in\mathbb{N}$ and define $\Gamma:T\longrightarrow\mathbb{N}$ by
+
+\[
+\fitformula{\Gamma (X _ {1} ^ {\nu_ {1}} \cdot \dots \cdot X _ {n} ^ {\nu_ {n}}) = a _ {1} \nu_ {1} + \dots + a _ {n} \nu_ {n}.}
+\]
+
+Then $\Gamma$ is obviously a grading of $K[\underline{X}]$. Taking in particular $a_1 = \cdots = a_n = 1$, this yields the grading by total degree where $\Gamma(f)$ is simply $\deg(f)$. This example should be used to visualize the statements and proofs in this section. If we fix an index $j$ with $1 \leq j \leq n$ and set $a_j = 1$ and $a_i = 0$ for $i \neq j$, then we obtain the grading by degree in the variable $X_j$. More generally, for any subset $J$ of $\{1, \ldots, n\}$, we may set $a_i = 1$ for $i \in J$ and $a_i = 0$ for $i \notin J$. The resulting grading $\Gamma$ yields the total degree in the variables $\{X_i \mid i \in J\}$. Taking $a_1 = \cdots = a_n = 0$, we get the trivial grading $\Gamma_0$ of $K[\underline{X}]$ where all degrees are zero and every non-zero polynomial is $\Gamma$-homogeneous. In fact any grading $\Gamma$ of $K[\underline{X}]$ arises from a linear form in this manner: set $a_i = \Gamma(X_i) \in \mathbb{N}$ for $1 \leq i \leq n$. Then
+
+\[
+\fitformula{\Gamma (X _ {1} ^ {\nu_ {1}} \cdot \dots \cdot X _ {n} ^ {\nu_ {n}}) = a _ {1} \nu_ {1} + \dots + a _ {n} \nu_ {n}.}
+\]
+
+This is expressed by saying that $\Gamma$ is determined by the weights $a_{i}$ of the indeterminates $X_{i}$.
+
+For the rest of this section, whenever a grading $\Gamma$ occurs in connection with a computation or an algorithm, we will assume that the weights $\Gamma(X_{i})$ are given for $1 \leq i \leq n$, so that we may actually compute $\Gamma(t)$ for arbitrary $t \in T$.
+\par
+% Source PDF p. 481
+
+\noindent\textbf{Lemma 10.27} Let $\Gamma$ be a grading of $K[\underline{X}]$ and $\leq$ a term order on $T$.
+
+(i) Define the relation $\leq'$ on $T$ by setting $s \leq' t$ iff the following holds:
+
+\[
+\fitformula{\begin{array}{r c l} \Gamma (s) & <   & \Gamma (t), \quad \text { or } \\ \Gamma (s) & = & \Gamma (t) \quad \text { and } \quad s \leq t. \end{array}}
+\]
+
+Then $\leq'$ is a $\Gamma$-compatible term order on $T$.
+
+(ii) $s \mid t$ implies $\Gamma(s) \leq \Gamma(t)$ for all $s, t \in T$.
+
+(iii) $\Gamma(f + g) \leq \max(\Gamma(f), \Gamma(g))$ for $f, g \in K[\underline{X}]$ with $f, g \neq 0$ and $f + g \neq 0$.
+
+(iv) $\Gamma(fg) = \Gamma(f) + \Gamma(g)$ for $0 \neq f, g \in K[\underline{X}]$.
+
+(v) Let $0 \neq c \in K$ and let $f, g \in K[\underline{X}]$ be $\Gamma$-homogeneous with $\Gamma(f) = \Gamma(g)$ and $f, g, f + g \neq 0$. Then $cf$ and $f + g$ are $\Gamma$-homogeneous with $\Gamma(cf) = \Gamma(f + g) = \Gamma(f)$.
+
+(vi) Let $0 \neq f, g \in K[\underline{X}]$ be $\Gamma$-homogeneous. Then $fg$ is $\Gamma$-homogeneous.
+
+% Source PDF p. 482
+
+\noindent\textit{Proof} Statements (i), (ii), (iii), (v), and (vi) are easy to verify. In order to prove (iv), we use (i) to find a $\Gamma$-compatible term order $\leq'$ on T. Then we apply Lemma 5.17 to the head terms of fg, f, and g w.r.t. $\leq'$ and obtain:
+
+\[
+\fitformula{\begin{array}{r c l} \Gamma (f g) & = & \Gamma (\mathrm{HT} (f g)) = \Gamma (\mathrm{HT} (f) \cdot \mathrm{HT} (g)) \\ & = & \Gamma (\mathrm{HT} (f)) + \Gamma (\mathrm{HT} (g)) = \Gamma (f) + \Gamma (g). \square \end{array}}
+\]
+\par
+% Source PDF p. 482
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 10.28} What is the relationship between the grading by total degree on $K[\underline{X}]$, the total degree-lexicographical order on $T$, and the lexicographical order on $T$?
+
+\end{exercise}
+
+For the rest of this section, we let $\Gamma$ be a fixed grading and $\leq$ a fixed term order on T. “Homogeneous” will from now on mean “$\Gamma$-homogeneous.” Note that our fixed term order $\leq$ need not be $\Gamma$-compatible. The following lemma is crucial to the theory of homogeneous Gröbner bases.
+\par
+% Source PDF p. 482
+
+\noindent\textbf{Lemma 10.29} Let $d \in \mathbb{N}$ and $0 \neq f, p, g \in K[\underline{X}]$ with $\Gamma(f) = d$. Suppose $p$ is homogeneous and $f \xrightarrow{p} g$. Then $\Gamma(p), \Gamma(g) \leq d$. If, in addition, $f$ is homogeneous too, then $g$ is homogeneous with $\Gamma(g) = d$.
+
+\noindent\textit{Proof} From $f \xrightarrow{p} g$ it follows that $g = f - mp$ for some monomial $m = at \in K[\underline{X}]$ such that $t \cdot \mathrm{HT}(p) \in T(f)$. It now follows from Lemma 10.27 (ii), (iv), and (vi) and the homogeneity of $p$ that $\Gamma(p) \leq \Gamma(mp) \leq d$. From Lemma 10.27 (iii), we then see that $\Gamma(g) \leq d$. If $f$ is homogeneous too, then
+
+\[
+\fitformula{\Gamma (m p) = \Gamma (t \cdot \mathrm{HT} (p)) = d,}
+\]
+
+and Lemma 10.27 (v) implies homogeneity of $g$ with $\Gamma(g) = d$.
+\par
+% Source PDF p. 482
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 10.30} Show that the previous proposition continues to hold with $\overrightarrow{p}$ replaced by $\overrightarrow{*P}$ where $P$ is a set of homogeneous polynomials.
+
+\end{exercise}
+
+The following lemma is immediate from the definition of S-polynomials together with Lemma 10.27 (v).
+\par
+% Source PDF p. 482
+
+\noindent\textbf{Lemma 10.31} Let $g_1, g_2 \in K[\underline{X}]$ be homogeneous with $\text{spol}(g_1, g_2) \neq 0$. Then $\text{spol}(g_1, g_2)$ is homogeneous and
+
+\[
+\fitformula{\Gamma \left(\operatorname{spol} \left(g _ {1}, g _ {2}\right)\right) = \Gamma \left(\operatorname{lcm} \left(\mathrm{HT} \left(g _ {1}\right), \mathrm{HT} \left(g _ {2}\right)\right)\right). \quad \square}
+\]
+\par
+% Source PDF p. 482
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 10.32} Go back to Theorem 5.53 and make sure that you thoroughly understand the algorithm GRÖBNER and the proof of its correctness and termination.
+
+\end{exercise}
+
+In our treatment of Gröbner bases thus far, we have considered the algorithm GRÖBNER only for computable fields and decidable term orders. The existence of Gröbner bases in the general case had been proved earlier by different means. The homogeneous case can be treated in the same manner. However, the theory becomes much more elegant if we note that an application of GRÖBNER to a finite set $F \subseteq K[\underline{X}]$ can also be viewed as an abstract mathematical construction. It amounts to defining a sequence $\{G_i\}_{i \in \mathbb{N}}$ such that $G_0 = F$, and for $i > 0$, $G_i = G_{i-1} \cup \{h\}$ where $h$ is a non-zero normal form of an S-polynomial of two elements in $G_{i-1}$ if such a normal form exists, $G_i = G_{i-1}$ otherwise. The termination proof of the algorithm shows that there exists $m \in \mathbb{N}$ with $G_i = G_m$ for all $i \geq m$, and the correctness proof shows that $G_m$ is a Gröbner basis of $\text{Id}(F)$. In the sequel, we will talk about variants of the algorithm GRÖBNER that treat only S-polynomials satisfying a certain degree bound. In the case of computable field and decidable term order, these are to be viewed as actual algorithms; else, they amount to mathematical existence proofs. It is not hard to translate arguments concerning the algorithm into abstract mathematics. If, for example, we say, "let $g$ be the first polynomial with property $P$ showing up during computation," then this translates into "let $k$ be the least natural number such that $G_k$ contains an element with property $P$, and let $g$ be the element of $G_k \setminus G_{k-1}$."
+
+% Source PDF p. 483
+
+If $d_1 \in \mathbb{N}$, and $d_2 \in \mathbb{N}$ or $d_2$ is the symbol $\infty$, then we define
+
+\[
+\fitformula{K [ \underline {{{X}}} ] _ {[ d _ {1}, d _ {2} ]} = \left\{f \in K [ \underline {{{X}}} ] \mid d _ {1} \leq \Gamma (f) \leq d _ {2} \right\},}
+\]
+
+with the understanding that $k < \infty$ for all $k \in \mathbb{N}$. With $d_1$ and $d_2$ as before, we let $[d_1, d_2]$-GRÖBNER be the algorithm GRÖBNER with the sole modification that it considers only those critical pairs $\{g_1, g_2\}$ that satisfy
+
+\[
+\fitformula{d _ {1} \leq \Gamma \left(\operatorname{lcm} \left(\mathrm{HT} (g _ {1}), \mathrm{HT} (g _ {2})\right)\right) \leq d _ {2}.}
+\]
+
+Then $[d_{1}, d_{2}]$-GRÖBNER applied to any finite set of polynomials must terminate since an infinite loop would be an infinite loop of the algorithm GRÖBNER. It is also obvious that the output set of the algorithm is a superset of the input set that generates the same ideal as the latter.
+\par
+% Source PDF p. 483
+
+\noindent\textbf{Proposition 10.33} Let $d_1 \in \mathbb{N}$, and $d_2 \in \mathbb{N}$ or $d_2 = \infty$. Let $F$ be a finite subset of $K[\underline{X}]$ such that each $f \in F$ is homogeneous, and set
+
+\[
+\fitformula{G = [ d _ {1}, d _ {2} ] \text {-GRÖBNER} (F).}
+\]
+
+Then the following hold:
+
+(i) Every $g \in G$ is homogeneous, and $G \setminus F \subseteq K[\underline{X}]_{[d_1, d_2]}$.
+
+(ii) $\operatorname{spol}(g_1, g_2) \xrightarrow[G]{*} 0$ for all $g_1, g_2 \in G$ that satisfy
+
+\[
+\fitformula{d _ {1} \leq \Gamma \left(\operatorname{lcm} \left(\mathrm{HT} (g _ {1}), \mathrm{HT} (g _ {2})\right)\right) \leq d _ {2}.}
+\]
+
+% Source PDF p. 484
+
+\noindent\textit{Proof} (i) The elements of $F$ are homogeneous by assumption. Now assume for a contradiction that there is $g \in G \setminus F$ that is not homogeneous or does not satisfy $d_1 \leq \Gamma(g) \leq d_2$. We may assume that $g$ is the first such polynomial that shows up during computation. Then $g$ is a normal form modulo a set of homogeneous polynomials of an S-polynomial of a pair $\{g_1, g_2\}$ of homogeneous polynomials with
+
+\[
+\fitformula{d _ {1} \leq \Gamma \left(\operatorname{lcm} \left(\mathrm{HT} (g _ {1}), \mathrm{HT} (g _ {2})\right)\right) \leq d _ {2}.}
+\]
+
+By Lemmas 10.31 and 10.29, g is homogeneous and in $K[\underline{X}]_{[d_{1},d_{2}]}$. Part (ii) is immediate from the fact that the algorithm terminates precisely when all S-polynomials of the indicated type reduce to zero. $□$
+
+We do not claim that $[d_{1}, d_{2}]$-GRÖBNER(F) does anything meaningful in the way of reducing arbitrary members of $\operatorname{Id}(F)$ to zero; the only interesting case will be $d_{1} = 0$. It will soon be obvious why we chose the more general definition. Also, note that those $f \in F$ with $\Gamma(f) > d_{2}$ play no role in the algorithm. They are carried along for no other reason than to preserve the generated ideal. Those $f \in F$ with $\Gamma(f) < d_{1}$ can of course occur in critical pairs and may also be used during reduction of S-polynomials.
+\par
+% Source PDF p. 484
+
+\noindent\textbf{Corollary 10.34} Let F be a finite subset of $K[\underline{X}]$ with f homogeneous for each $f \in F$. Then $[0, \infty)$-GRÖBNER(F) is a Gröbner basis of $\operatorname{Id}(F)$ that consists entirely of homogeneous polynomials. $□$
+\par
+% Source PDF p. 484
+
+\noindent\textbf{Lemma 10.35} Let $d_1, d_2 \in \mathbb{N}$, and $d_3 \in \mathbb{N}$ or $d_3 = \infty$, such that $d_1 \leq d_2 \leq d_3$. Let $F$ be a finite subset of $K[\underline{X}]$ consisting of homogeneous polynomials, and set
+
+\[
+\fitformula{G = \left[ d _ {2} + 1, d _ {3} \right] - \text { GRÖBNER } \left(\left[ d _ {1}, d _ {2} \right] - \text { GRÖBNER } (F)\right).}
+\]
+
+Then $G$ consists again of homogeneous polynomials, and
+
+\[
+\fitformula{[ d _ {1}, d _ {3} ] \text {-GRÖBNER} (G) = G.}
+\]
+
+\noindent\textit{Proof} It is clear from the previous proposition that every $g \in G$ is homogeneous. We must show that
+
+\[
+\fitformula{\operatorname{spol} (g _ {1}, g _ {2}) \xrightarrow [ G ]{*} 0}
+\]
+
+for all $g_1, g_2 \in G$ that satisfy $d_1 \leq d \leq d_3$, where
+
+\[
+\fitformula{d = \Gamma \left(\operatorname{lcm} \left(\mathrm{HT} (g _ {1}), \mathrm{HT} (g _ {2})\right)\right).}
+\]
+
+If $d_2 < d \leq d_3$, then this is immediate from Proposition 10.33 (ii) since $G$ is an output of $[d_2 + 1, d_3]$-GRÖBNER. If $d_1 \leq d \leq d_2$, then we must have $\Gamma(g_1), \Gamma(g_2) \leq d_2$. It follows that
+
+\[
+\fitformula{g _ {1}, g _ {2} \in [ d _ {1}, d _ {2} ] - \text { GRÖBNER } (F)}
+\]
+
+% Source PDF p. 485
+
+since the application of $[d_{2}+1,d_{3}]$-GRÖBNER did not bring in anything of degree less than $d_{2}+1$ by Proposition 10.33 (i). The claim now follows again from Proposition 10.33 (ii). $□$
+\par
+% Source PDF p. 485
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 10.36} Show that the lemma above continues to hold if we modify the definition of $G$ to
+
+\[
+\fitformula{G = \left[ d _ {1}, d _ {2} \right] - \text { GRÖBNER } \left(\left[ d _ {2} + 1, d _ {3} \right] - \text { GRÖBNER } (F)\right).}
+\]
+
+\end{exercise}
+\par
+% Source PDF p. 485
+
+\noindent\textbf{Lemma 10.37} Let $d \in \mathbb{N}^+$, and let $F$ be a finite subset of $K[\underline{X}]_{[d,\infty]}$ with every $f \in F$ homogeneous. Then
+
+\[
+\fitformula{[ d, d ^ {\prime} ] \text {-GRÖBNER} (F) = [ 0, d ^ {\prime} ] \text {-GRÖBNER} (F),}
+\]
+
+and
+
+\[
+\fitformula{[ d, d ^ {\prime} ] \text {-GRÖBNER} (F) \cap K [ \underline {{X}} ] _ {[ 0, d - 1 ]} = \emptyset}
+\]
+
+whenever $d \leq d' \in \mathbb{N}$ or $d' = \infty$.
+
+\noindent\textit{Proof} It is clear that $[0, d-1]$-GRÖBNER(F) = F. The claim now follows from Lemma 10.35 applied to F and 0, d-1, $d'$, and from Proposition 10.33(i). $□$
+\par
+% Source PDF p. 485
+
+\noindent\textbf{Proposition 10.38} Let $d \in \mathbb{N}$, $F$ a finite subset of $K[\underline{X}]$ consisting of homogeneous polynomials, and set
+
+\[
+\fitformula{G _ {d} = [ 0, d ] \text {- - GRÖBNER } (F).}
+\]
+
+Then there exists a Gröbner basis $G$ of $\operatorname{Id}(F)$ that consists entirely of homogeneous polynomials and satisfies
+
+\[
+\fitformula{G _ {d} \supseteq G \cap K [ \underline {{{X}}} ] _ {[ 0, d ]}.}
+\]
+
+\noindent\textit{Proof} It follows immediately from Lemma 10.35, Corollary 10.34, and Proposition 10.33 (i) that
+
+\[
+\fitformula{G = [ d, \infty ] - \mathrm{GR} \ddot {\mathrm{OBNER}} (G _ {d})}
+\]
+
+has the desired properties. $□$
+
+We are now going to prove that the output of the algorithm $[0,d]$-GRÖBNER with homogeneous input has all the nice properties of a Gröbner basis for polynomials (not necessarily homogeneous) of degree less than or equal to d. For any finite set $P \subseteq K[\underline{X}]$, we denote by $\xrightarrow{d/P}$ the restriction of $\xrightarrow{P}$ to $K[\underline{X}]_{[0,d]}$.
+\par
+% Source PDF p. 485
+
+\noindent\textbf{Theorem 10.39} Let $G$ be a finite subset of $K[\underline{X}]$ consisting of homogeneous polynomials, and let $d \in \mathbb{N}$. Then the following are all equivalent:
+
+(i) $\xrightarrow{d}$ is locally confluent.
+
+% Source PDF p. 486
+
+(ii) $\xrightarrow[G]{d}$ is confluent.
+
+(iii) $\xrightarrow{d}$ has the Church-Rosser property.
+
+(iv) $\xrightarrow{d}$ has unique normal forms.
+
+(v) $\operatorname{spol}(g_1, g_2) \xrightarrow[G]{*} 0$ for all $g_1, g_2 \in G$ with
+
+\[
+\fitformula{\Gamma \left(\operatorname{lcm} \left(\mathrm{HT} (g _ {1}), \mathrm{HT} (g _ {2})\right)\right) <   d.}
+\]
+
+(vi) Every $0 \neq f \in \operatorname{Id}(G) \cap K[\underline{X}]_{[0,d]}$ is reducible modulo $G$.
+
+(vii) $f \xrightarrow[G]{*} 0$ for all $f \in \operatorname{Id}(G) \cap K[\underline{X}]_{[0,d]}$.
+
+(viii) Every $0 \neq f \in \operatorname{Id}(G) \cap K[\underline{X}]_{[0,d]}$ is top-reducible modulo $G$.
+
+(ix) For every $s \in \mathrm{HT}(\mathrm{Id}(G) \cap K[\underline{X}]_{[0,d]})$ there exists $t \in \mathrm{HT}(G)$ with $t \mid s$.
+
+(x) $\mathrm{HT}(\mathrm{Id}(G)\cap K[\underline{X}]_{[0,d]})\subseteq \mathrm{Mult}(\mathrm{HT}(G)).$
+
+(xi) The polynomials $h \in K[\underline{X}]_{[0,d]}$ that are in normal form w.r.t. $\overrightarrow{G}$ form a system of unique representatives for the partition
+
+\[
+\fitformula{\left\{\left(f + \operatorname{Id} (G)\right) \cap K [ \underline {{{X}}} ] _ {[ 0, d ]} \mid f \in K [ \underline {{{X}}} ] _ {[ 0, d ]} \right\}}
+\]
+
+of $K[\underline{X}]_{[0,d]}$.
+
+\noindent\textit{Proof} It is clear that the restriction $\frac{d}{G}$ of $\overrightarrow{G}$ to $K[\underline{X}]_{[0,d]}$ is still a noetherian reduction relation. The equivalence of (i), (ii), (iii), and (iv) is thus Newman's lemma.
+
+The equivalence of (vi), (vii), (viii), (ix), (x), and (xi) is easy to prove (cf. the proof of Theorem 5.35) if we bear in mind that reduction modulo a homogeneous polynomial does not increase the $\Gamma$-degree.
+
+$(\mathrm{iv}) \Longrightarrow (\mathrm{v})$: Assume for a contradiction that $h$ is a non-zero normal form w.r.t $\overrightarrow{G}$ of $\operatorname{spol}(g_1, g_2)$ for a pair $g_1, g_2 \in G$ that satisfies the indicated condition on the $\Gamma$-degree. Then $\operatorname{spol}(g_1, g_2) \in K[\underline{X}]_{[0,d]}$. By Exercise 10.30, $h$ and each intermediate polynomial in the reduction chain $\operatorname{spol}(g_1, g_2) \xrightarrow[G]{*} h$ are in $K[\underline{X}]_{[0,d]}$ too, so that in fact
+
+\[
+\fitformula{\operatorname{spol} (g _ {1}, g _ {2}) \xrightarrow [ G ]{d *} h.}
+\]
+
+Let
+
+\[
+\fitformula{\operatorname{spol} (g _ {1}, g _ {2}) = a _ {2} s _ {2} g _ {1} - a _ {1} s _ {1} g _ {2}}
+\]
+
+with constants $a_1, a_2$ and terms $s_1, s_2$. Then $a_2s_2g_1, a_1s_1g_2 \in K[\underline{X}]_{[0,d]}$. We see that
+
+\[
+\fitformula{\begin{array}{c c c} d _ {\downarrow} \swarrow g _ {1} & & g _ {2} \searrow d \\ 0 & & \operatorname{spol} (g _ {1}, g _ {2}) \quad \xrightarrow [ G ]{d *} \quad h, \end{array}}
+\]
+
+% Source PDF p. 487
+
+and thus $h$ and 0 are two different normal forms of $a_2s_2g_1$ w.r.t $\frac{d}{G}$.
+
+(v) $\Longrightarrow$ (vi): Let $0 \neq f \in \operatorname{Id}(G) \cap K[\underline{X}]_{[0,d]}$. By Proposition 10.38, there exists a Gröbner basis $G'$ of $\operatorname{Id}(G)$ consisting of homogeneous polynomials with
+
+\[
+\fitformula{G \supseteq G ^ {\prime} \cap K [ \underline {{{X}}} ] _ {[ 0, d ]}.}
+\]
+
+Then $f$ is reducible modulo $G'$, and by Lemma 10.29, this reduction is modulo $g$ for some $g \in G' \cap K[\underline{X}]_{[0,d]}$. We see that $f$ is indeed reducible modulo $G$.
+
+$(\mathrm{vi}) \Longrightarrow (\mathrm{iv})$: Let $g_1$ and $g_2$ be two different normal forms of $f$ w.r.t $\frac{d}{G}$. Then $g_1$ and $g_2$ must be in $K[\underline{X}]_{[0,d]}$ by the definition of $\frac{d}{G}$. The difference $g_1 - g_2$ is in $\operatorname{Id}(G)$ by Lemma 5.26 and in $K[\underline{X}]_{[0,d]}$ by Lemma 10.27 (iii). So $g_1 - g_2$ is reducible modulo $G$. It follows that at least one of $g_1$ and $g_2$ is reducible modulo $G$, and this must in fact be a $\frac{d}{G}$-reduction step by Lemma 10.29, a contradiction.
+\par
+% Source PDF p. 487
+
+\noindent\textbf{Definition 10.40} Let G be a finite subset of $K[\underline{X}]$ consisting of homogeneous polynomials, and let $d \in N$. Then we call G a d-Gröbner basis (w.r.t. $\Gamma$ and $\leq$) if it satisfies the equivalent conditions of Theorem 10.39.
+
+We can now summarize the results of this section thus far as follows. Given a finite set $F$ of polynomials each of which is homogeneous w.r.t. a given grading $\Gamma$, we can compute a $d$-Gröbner basis ($d \in \mathbb{N}$) of $\operatorname{Id}(F)$ by running on $F$ a truncated algorithm GRÖBNER which ignores all S-polynomials of $\Gamma$-degree greater than $d$. The result is good enough to test for membership in $\operatorname{Id}(F)$ any polynomial $f$ with $\Gamma(f) \leq d$. Moreover, if a $d$-Gröbner basis has already been computed, then this can be extended to a $d'$-Gröbner basis ($d < d'$) by applying an algorithm GRÖBNER which treats only those S-polynomials whose $\Gamma$-degree is in the interval $[d + 1, d']$. All polynomials that are being added in the process will have a $\Gamma$-degree in the same interval. In particular, if the polynomials in the original set $F$ satisfy a lower $\Gamma$-degree bound $l$, then nothing happens below $\Gamma$-degree $l$ at all during any computation of a $d$-Gröbner basis.
+
+A natural question that arises at this point is if we can use truncated versions of the algorithms GRÖBNERNEW1 and GRÖBNERNEW2 instead of GRÖBNER, i.e., if we can still eliminate superfluous critical pairs according to Buchberger's criteria. Buchberger's first criterion deletes critical pairs $\{g_{1}, g_{2}\}$ with disjoint head terms because they reduce to zero by means of $g_{1}$ and $g_{2}$ themselves. It is thus completely unaffected by any truncation of the algorithm.
+
+The second criterion skips $\{g_{1}, g_{2}\}$ because of the presence of two other critical pairs, namely, $\{g_{1}, h\}$ and $\{h, g_{2}\}$ for some h with
+
+\[
+\fitformula{\mathrm{HT} (h) \mid \operatorname{lcm} \left(\mathrm{HT} \left(g _ {1}\right), \mathrm{HT} \left(g _ {2}\right)\right).}
+\]
+
+% Source PDF p. 488
+
+We know that then
+
+\[
+\fitformula{\begin{array}{l} \operatorname{lcm} \bigl (\mathrm{HT} (g _ {1}), \mathrm{HT} (h) \bigr) \mid \operatorname{lcm} \bigl (\mathrm{HT} (g _ {1}), \mathrm{HT} (g _ {2}) \bigr) \quad \text { and } \\ \operatorname{lcm} \bigl (\mathrm{HT} (h), \mathrm{HT} (g _ {2}) \bigr) \mid \operatorname{lcm} \bigl (\mathrm{HT} (g _ {1}), \mathrm{HT} (g _ {2}) \bigr). \end{array}}
+\]
+
+So if $\Gamma(\text{lcm}(\text{HT}(g_1), \text{HT}(g_2)))$ was below the degree bound $d$, then so are the $\Gamma$-degrees of the other two lcm's, and thus the other two critical pairs will not be the victims of truncation. The only thing that must be observed is that when a $d$-Gröbner basis is extended to a $d'$-Gröbner basis for $d' > d$ by means of GRÖBNERNEW1, then the critical pairs that have already been treated in the first computation must be properly marked at the beginning of the second computation.
+
+There is an obvious immediate application of d-Gröbner basis computations in practice. Suppose we know that each element in a given finite set of polynomials is homogeneous w.r.t. a grading $\Gamma$ whose weights are known to us. Now if we wish to test a particular polynomial f for membership in $\operatorname{Id}(F)$, then it suffices to compute a $\Gamma(f)$-Gröbner basis of $\operatorname{Id}(F)$. If, however, we do not have any a priori information on homogeneity w.r.t. any grading, then it will not usually be obvious to the eye whether or not there exists a grading that makes every $f \in F$ homogeneous. We will now explain how this question can be decided, and how the weights of a suitable grading can be computed in case of a positive answer.
+
+Let $a_{1},\ldots,a_{n}$ be unknowns, and for any term $t=X_{1}^{\nu_{1}}\cdot\cdots\cdot X_{n}^{\nu_{n}}$, set
+
+\[
+\fitformula{\Gamma_ {a} (t) = \sum_ {i = 1} ^ {n} a _ {i} \nu_ {i}.}
+\]
+
+For each $f \in F$, pick a term $t_{f} \in T(f)$. It is clear that the n-tuples of weights whose corresponding gradings will make each $f \in F$ homogeneous are precisely the non-negative integer solutions of the system
+
+\[
+\fitformula{\Gamma_ {\boldsymbol {a}} (t _ {f}) = \Gamma_ {\boldsymbol {a}} (t) \quad (f \in F, t _ {f} \neq t \in T (f))}
+\]
+
+of linear equations. We have thus reduced the problem to deciding the solvability in the non-negative integers of a system of linear equations and computing a solution if it exists. This can be achieved by an algorithm known as integer linear programming (ILP). Although ILP is itself among the unpleasantly complex algorithms, experience has shown that checking for homogeneity takes only a negligible fraction of the time required for the full Gröbner basis computation.
+
+We close this section with a discussion of the ideal theoretic aspects of homogeneity. As before, $\Gamma$ is a fixed grading. If $f \in K[\underline{X}]$ and $d \in \mathbb{N}$, then we denote by $f_{(d)}$ the sum of all monomials of $f$ whose $\Gamma$-degree equals $d$. It is clear that either $f_{(d)} = 0$ or $f_{(d)}$ is homogeneous with $\Gamma(f_{(d)}) = d$. In the latter case, $f_{(d)}$ is called the $d$-homogeneous part of $f$. It is now easy to see that every polynomial has a unique representation as the sum of its homogeneous parts by descending degree. An ideal $I$ of $K[\underline{X}]$ is called homogeneous if $f_{(d)} \in I$ for all $f \in I$ and $d \in \mathbb{N}$.
+\par
+% Source PDF p. 489
+
+\noindent\textbf{Proposition 10.41} (i) Suppose $F \subseteq K[\underline{X}]$ and all $f \in F$ are homogeneous. Then $\operatorname{Id}(F)$ is homogeneous.
+
+(ii) Every homogeneous ideal $I$ in $K[\underline{X}]$ has a finite basis consisting of homogeneous polynomials.
+
+\noindent\textit{Proof} (i) Every $g \in \operatorname{Id}(F)$ is a sum of homogeneous polynomials of the form $mf$ where $m$ is a monomial and $f \in F$, say $g = \sum_{i=1}^{r} m_i f_i$. Then for $d \in \mathbb{N}$,
+
+\[
+\fitformula{g _ {(d)} = \sum \left\{m _ {i} f _ {i} \mid 1 \leq i \leq r, \Gamma (m _ {i} f _ {i}) = d \right\},}
+\]
+
+and so $g_{(d)} \in \operatorname{Id}(F)$.
+
+(ii) By the Hilbert basis theorem, there exists a finite set $P$ of polynomials in $K[\underline{X}]$ such that $\operatorname{Id}(P) = I$; let $F = \{p_{(d)} \mid p \in P, d \in \mathbb{N}\}$. Then $F$ is finite, every $f \in F$ is homogeneous, and $F \subseteq I$. Moreover, every $p \in P$ is a sum of elements of $F$; so $I = \operatorname{Id}(P) = \operatorname{Id}(F)$.
+
+By a d-Gröbner basis of an ideal I we mean of course a d-Gröbner basis G with $\operatorname{Id}(G) = I$. If I is a homogeneous ideal and $d \in N$, then I has a finite basis F of homogeneous polynomials, and $[0, d]$-GRÖBNER(F) is then a d-Gröbner basis of I. We have thus proved the following corollary.
+\par
+% Source PDF p. 489
+
+\noindent\textbf{Corollary 10.42} Every homogeneous ideal has a d-Gröbner basis. $□$
+
+The concept of homogeneous parts can also be used to make a connection between d-Gröbner bases and standard representations.
+\par
+% Source PDF p. 489
+
+\noindent\textbf{Lemma 10.43} Let $F$ be a finite subset of $K[\underline{X}]$ consisting of homogeneous polynomials, and let $f \in \operatorname{Id}(F)$, say
+
+\[
+\fitformula{f = \sum_ {i = 1} ^ {k} m _ {i} f _ {i}}
+\]
+
+with monomials $0 \neq m_i$ and $f_i \in F$ for $1 \leq i \leq k$. Then it is possible to delete summands on the right-hand side such that equality is preserved and $\Gamma(m_i f_i) \leq \Gamma(f)$ for $1 \leq i \leq k$. If $f$ is itself homogeneous, then one can even achieve $\Gamma(m_i f_i) = \Gamma(f)$ for $1 \leq i \leq k$.
+
+\noindent\textit{Proof} It is clear that each summand $m_i f_i$ is again homogeneous. It follows that for all $d \in \mathbb{N}$, $f_{(d)}$ equals the sum of all those summands $m_i f_i$ with $\Gamma(m_i f_i) = d$. We see that our goal is achieved if we drop each summand with $f_{(\Gamma(m_i f_i))} = 0$.
+
+Cutting off a degree overhang according to the lemma above does clearly not destroy the property of a representation $f = \sum_{i=1}^{k} m_i f_i$ to be a standard representation. With this and Lemmas 5.60 and 5.61 in mind, the reader will find it easy to prove the following proposition.
+\par
+% Source PDF p. 490
+
+\noindent\textbf{Proposition 10.44} The following two conditions may be added to the equivalent conditions of Theorem 10.39:
+
+(xii) Every $f \in K[\underline{X}]_{[0,d]}$ has a standard representation w.r.t. $G$.
+
+(xiii) Every $f \in K[\underline{X}]_{[0,d]}$ has a standard representation w.r.t. $G$ in which the $\Gamma$-degrees of the summands do not exceed the $\Gamma$-degree of $f$.
+
+In Exercise 5.40, we saw that the head terms of a Gröbner basis of an ideal are a Gröbner basis of the ideal generated by the head terms of elements of the ideal. The following exercise provides a similar result w.r.t. gradings.
+\par
+% Source PDF p. 490
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 10.45} If $0 \neq f \in K[\underline{X}]$, then the $\Gamma(f)$-homogeneous part of $f$ is called the $\Gamma$-highest form of $f$, or highest form of $f$ for short, and we will denote it by $\mathrm{HF}(f)$. The set of highest forms of elements of a subset $F$ of $K[\underline{X}]$ will be written as $\mathrm{HF}(F)$. Show the following:
+
+(i) If $m \in K[\underline{X}]$ is a monomial and $0 \neq f \in K[\underline{X}]$, then $m \cdot \mathrm{HF}(f) = \mathrm{HF}(mf)$.
+
+(ii) If $f_1, \ldots, f_m \in K[\underline{X}]$ are all non-zero, all have the same $\Gamma$-degree, and satisfy
+
+\[
+\fitformula{\mathrm{HF} (f _ {1}) + \dots + \mathrm{HF} (f _ {m}) \neq 0,}
+\]
+
+then
+
+\[
+\fitformula{\mathrm{HF} (f _ {1}) + \dots + \mathrm{HF} (f _ {m}) = \mathrm{HF} (f _ {1} + \dots + f _ {m}).}
+\]
+
+(iii) If $I$ is an ideal of $K[\underline{X}]$ and $f$ is an element of the ideal $\operatorname{Id}(\operatorname{HF}(I))$, then every $\Gamma$-homogeneous part of $f$ is an element of $\operatorname{HF}(I)$.
+
+(iv) If $G \subseteq K[\underline{X}]$ is a Gröbner basis of the ideal $I$ of $K[\underline{X}]$ w.r.t. some $\Gamma$-compatible term order $\leq$, then $\mathrm{HF}(G)$ is a Gröbner basis w.r.t. $\leq$ of the ideal $\operatorname{Id}(\mathrm{HF}(I))$ of $K[\underline{X}]$. In fact, if $f \in \operatorname{Id}(\mathrm{HF}(I))$, then every homogeneous part of $f$ contains a term that is reducible modulo $\mathrm{HF}(G)$.
+
+\end{exercise}
+
+If one wishes to develop the theory of homogeneous Gröbner bases in perfect analogy to our general treatment of Gröbner bases in Sections 5.2 and 5.3, then one needs the following technical result.
+\par
+% Source PDF p. 490
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 10.46} Let $P$ be a finite subset of $K[\underline{X}]$ consisting of $\Gamma$-homogeneous polynomials. Show the following:
+
+(i) Let $f, g, h \in K[\underline{X}]$, and assume
+
+\[
+\fitformula{f \xleftrightarrow [ P ]{} g \xleftrightarrow [ P ]{} h,}
+\]
+
+where $g = f + asp$, $h = g + btq$ with $a, b \in K$, $s, t \in T$, $p, q \in P$, and $\Gamma(sp) \neq \Gamma(tq)$. Set $g_1 = f + btq$. Then
+
+\[
+\fitformula{f \xleftrightarrow [ P ]{} g _ {1} \xleftrightarrow [ P ]{} h.}
+\]
+
+(ii) Let $d \in \mathbb{N}$, $f, g \in K[\underline{X}]_{[0,d]}$, and suppose $f \xleftarrow{*}_{P} g$. Then there exists a chain $f \xleftarrow{*}_{P} g$ in which every intermediate polynomial is in $K[\underline{X}]_{[0,d]}$.
+
+\end{exercise}
+\par
+

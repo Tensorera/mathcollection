@@ -1,0 +1,120 @@
+\section*{1.7 The Smith Normal Form Algorithm in Dedekind Domains}\addcontentsline{toc}{section}{1.7 The Smith Normal Form Algorithm in Dedekind Domains}
+% Source PDF p. 58
+
+Recall the elementary divisor theorem for torsion-free modules (Theorem 1.2.35).
+
+Theorem. Let $P$ and $N$ be two torsion-free modules of rank $p$ and $n$, respectively, such that $N \subset P$ (so $n \leq p$ ). There exist fractional ideals $\mathfrak{b}_1, \ldots, \mathfrak{b}_p$ of $R$, a basis $(\omega_1, \ldots, \omega_p)$ of $V = PK$, and integral ideals $\mathfrak{d}_1, \ldots, \mathfrak{d}_n$ such that
+\[
+\fitvolume{$\displaystyle P = \mathfrak {b} _ {1} \omega_ {1} \oplus \dots \oplus \mathfrak {b} _ {p} \omega_ {p} \quad a n d \quad N = \mathfrak {d} _ {1} \mathfrak {b} _ {1} \omega_ {1} \oplus \dots \oplus \mathfrak {d} _ {n} \mathfrak {b} _ {n} \omega_ {n}$}
+\]
+and such that $\mathfrak{d}_{i-1} \subset \mathfrak{d}_i$ for $2 \leq i \leq n$.
+
+The ideals $\mathfrak{d}_i$ (for $1 \leq i \leq n$ ) and the ideal classes of the ideal products $\mathfrak{b}_1 \cdots \mathfrak{b}_n$ and $\mathfrak{b}_{n+1} \cdots \mathfrak{b}_p$ depend only on $P$ and $N$.
+
+In other words, this theorem says that we can find pseudo-bases of P and N that differ only in their ideals, in a specific way. Our main goal is to give an algorithm to find these pseudo-bases. This will be the Smith normal form algorithm (SNF).
+
+Before doing this, we must generalize the notion of a pseudo-matrix. If $(A,I)$ is a pseudo-matrix with $A=(a_{i,j})$ an $n\times k$ matrix with entries in K, and $I=(\mathfrak{a}_{i})$ a vector of k ideals, it is natural to consider the linear map f from $a_{1}\times\cdots\times a_{k}$ to $K^{n}$, defined by
+\[
+\fitvolume{$\displaystyle f (a _ {1}, \dots , a _ {k}) = \sum_ {1 \leq j \leq k} a _ {j} A _ {j},$}
+\]
+where as usual $A_{j}$ denotes the jth column of A, considered as an element of $K^{n}$. The image of this map f is exactly the module $M = \sum_{j} a_{j} A_{j}$ with which we have worked.
+
+% Source PDF p. 59
+
+We must now consider the more general situation where the map f is a linear map from $N = a_{1} \times \cdots \times a_{n}$ to $P = b_{1} \times \cdots \times b_{p}$ for some other ideals $b_{i}$. If we call $i_{j}$ the jth canonical injection from $a_{j}$ to N (defined by $i_{j}(a) = (0, \ldots, 0, a, 0, \ldots, 0)$, where a is at the jth component) and $p_{i}$ the ith canonical projection from P to $b_{i}$ (defined by $p_{i}(b_{1}, \ldots, b_{n}) = b_{i}$ ), we will set
+\[
+\fitvolume{$\displaystyle f _ {i, j} = p _ {i} \circ f \circ i _ {j}.$}
+\]
+This is a linear map from $\mathfrak{a}_j$ to $\mathfrak{b}_i$. Conversely, given any family of linear maps $g_{i,j}$ from $\mathfrak{a}_j$ to $\mathfrak{b}_i$, we can define in a unique manner a linear map $f$ from $N$ to $P$ such that $f_{i,j} = g_{i,j}$.
+
+Let $\mathfrak{a}$ and $\mathfrak{b}$ be two ideals and $g$ an $R$-linear map from $\mathfrak{a}$ to $\mathfrak{b}$. By tensoring with the field $K$ we can extend this to a $K$-linear map from $K$ to $K$ (which we denote again by $g$ ); such a map is of the form $g(x) = \lambda x$ for some $\lambda \in K$. Conversely, such a $\lambda$ gives a map from $\mathfrak{a}$ to $\mathfrak{b}$ if and only if $\lambda \mathfrak{a} \subset \mathfrak{b}$, hence if and only if $\lambda \in \mathfrak{ba}^{-1}$. This leads us to the following definition.
+
+Definition and Proposition 1.7.1. Let $N = \mathfrak{a}_1\omega_1 \oplus \cdots \oplus \mathfrak{a}_n\omega_n$ and $P = \mathfrak{b}_1\eta_1 \oplus \cdots \oplus \mathfrak{b}_p\eta_p$ be two torsion-free $R$-modules given by pseudo-bases, and let $A = (a_{i,j})$ be a $p \times n$ matrix. Let $I = (\mathfrak{b}_1, \ldots, \mathfrak{b}_p)$ and $J = (\mathfrak{a}_1, \ldots, \mathfrak{a}_n)$.
+
+(1) We will say that $(A, I, J)$ is an integral pseudo-matrix if for each $i$ and $j$ we have $a_{i,j} \in \mathfrak{b}_i\mathfrak{a}_j^{-1}$.
+
+(2) Given such a pseudo-matrix $(A, I, J)$, the map $f$ from $N$ to $P$ associated with it is the map defined by setting
+\[
+\fitvolume{$\displaystyle f \left(\sum_ {j} x _ {j} \omega_ {j}\right) = \sum_ {j} x _ {j} f (\omega_ {j}) = \sum_ {j} x _ {j} \sum_ {i} a _ {i, j} \eta_ {i} = \sum_ {i} \eta_ {i} \left(\sum_ {j} a _ {i, j} x _ {j}\right),$}
+\]
+which makes sense since $a_{i,j}x_j \in \mathfrak{b}_i$.
+
+(3) The module $M$ associated with $(A, I, J)$ is the quotient module
+\[
+\fitvolume{$\displaystyle P / f (N) = \left(\mathfrak {b} _ {1} \eta_ {1} \oplus \dots \oplus \mathfrak {b} _ {p} \eta_ {p}\right) / f \left(\mathfrak {a} _ {1} \omega_ {1} \oplus \dots \oplus \mathfrak {a} _ {n} \omega_ {n}\right).$}
+\]
+Note that the module M associated with a pseudo-matrix $(A, I, J)$ is a torsion module if and only if p = n, that is, if A is a square matrix of nonzero determinant.
+
+We can now state the main theorem of this section. For simplicity we state it for square matrices, but it is easily extended to the general case.
+\par
+% Source PDF p. 59
+
+\noindent\textbf{Theorem 1.7.2} (Smith Normal Form in Dedekind Domains). Let $(A, I, J)$ be an integral pseudo-matrix as above, with $A = (a_{i,j})$ an $n \times n$ matrix and $I = (\mathfrak{b}_1, \ldots, \mathfrak{b}_n)$, and $J = (\mathfrak{a}_1, \ldots, \mathfrak{a}_n)$ two vectors of $n$ ideals such that $a_{i,j} \in \mathfrak{b}_i \mathfrak{a}_j^{-1}$.
+
+There exist vectors of ideals $(\mathfrak{b}_{1}^{\prime},\ldots,\mathfrak{b}_{n}^{\prime})$ and $(\mathfrak{a}_{1}^{\prime},\ldots,\mathfrak{a}_{n}^{\prime})$ and two $n\times n$ matrices $U=(u_{i,j})$ and $V=(v_{i,j})$ satisfying the following conditions, where for all i we set $d_{i}=a_{i}^{\prime}b_{i}^{\prime-1}$, and we set $a=a_{1}\cdots a_{n}$, $b=b_{1}\cdots b_{n}$, $a^{\prime}=a_{1}^{\prime}\cdots a_{n}^{\prime}$, and $b^{\prime}=b_{1}^{\prime}\cdots b_{n}^{\prime}$.
+
+% Source PDF p. 60
+
+(1) $\mathfrak{a} = \det (U)\mathfrak{a}'$ and $\mathfrak{b}' = \det (V)\mathfrak{b}$ (note the reversal).
+
+(2) The matrix VAU is the $n \times n$ identity matrix.
+
+(3) The $\mathfrak{d}_i$ are integral ideals, and for $2 \leq i \leq n$ we have $\mathfrak{d}_{i-1} \subset \mathfrak{d}_i$.
+
+(4) For all $i$, $j$ we have $u_{i,j} \in \mathfrak{a}_i \mathfrak{a}_j^{-1}$ and $v_{i,j} \in \mathfrak{b}_i' \mathfrak{b}_j^{-1}$.
+
+\noindent\textbf{Proof.} Again we prove this theorem by giving an explicit algorithm for constructing the Smith normal form. We follow closely [Coh0, Algorithm 2.4.14], except that we do not work modulo the determinant (although such a modular version of the Smith normal form algorithm is easily written).
+
+\noindent\textbf{Algorithm 1.7.3} (SNF Algorithm in Dedekind Domains). Given an invertible $n \times n$ matrix $A = (a_{i,j})$, and two lists of $n$ (fractional) ideals $I = (\mathfrak{b}_i)$ and $J = (\mathfrak{a}_j)$ in a number field $K$, this algorithm computes two other lists of $n$ ideals $\mathfrak{b}_i'$ and $\mathfrak{a}_j'$ and two $n \times n$ matrices $U$ and $V$ such that these data satisfy the conditions of Theorem 1.7.2. We will only make use of elementary transformations of the type given in Theorem 1.3.3 combined with Corollary 1.3.5. We denote by $A_j$ (resp., $U_j$ ) the columns of $A$ (resp., $U$ ), and by $A_j'$ (resp., $V_j'$ ) the rows of $A$ (resp., $V$ ).
+
+1. [Initialize i] Set $i \leftarrow n$, and let U and V be the $n \times n$ identity matrix. If n = 1, output $b_{1}$, $a_{1}$, U, and V, and terminate the algorithm.
+
+2. [Initialize j for row reduction] Set $j \leftarrow i$ and $c \leftarrow 0$.
+
+3. [Check zero] If $j = 1$, go to step 5. Otherwise, set $j \leftarrow j - 1$. If $a_{i,j} = 0$, go to step 3.
+
+4. [Euclidean step] Using the algorithm of Theorem 1.3.3, set $\mathfrak{d} \leftarrow a_{i,i}\mathfrak{a}_i + a_{i,j}\mathfrak{a}_j$ and find $u \in \mathfrak{a}_i\mathfrak{d}^{-1}$ and $v \in \mathfrak{a}_j\mathfrak{d}^{-1}$ such that $a_{i,i}u + a_{i,j}v = 1$. Then set $(A_j, A_i) \leftarrow (a_{i,j}A_j - a_{i,i}A_i, uA_i + vA_j)$, $(U_j, U_i) \leftarrow (a_{i,j}U_j - a_{i,i}U_i, uU_i + vU_j)$, $(\mathfrak{a}_j, \mathfrak{a}_i) \leftarrow (\mathfrak{a}_i\mathfrak{a}_j\mathfrak{d}^{-1}, \mathfrak{d})$. Finally, go to step 3.
+
+5. [Initialize $j$ for column reduction] Set $j \leftarrow i$, and if $a_{i,i} \neq 1$, set $U_i \leftarrow U_i / a_{i,i}$, $a_i \leftarrow a_{i,i}a_i$, $a_{i,i} \leftarrow 1$.
+
+6. [Check zero] If $j = 1$, go to step 8. Otherwise, set $j \leftarrow j - 1$. If $a_{j,i} = 0$, go to step 6.
+
+7. [Euclidean step] Using the algorithm of Theorem 1.3.3, set $\mathfrak{d} \leftarrow \mathfrak{b}_i^{-1} + a_{j,i}\mathfrak{b}_j^{-1}$ and find $u \in \mathfrak{b}_i^{-1}\mathfrak{d}^{-1}$ and $v \in \mathfrak{b}_j^{-1}\mathfrak{d}^{-1}$ such that $u + a_{j,i}v = 1$. Then set $(A_j', A_i') \leftarrow (a_{j,i}A_j' - A_i', uA_i' + vA_j')$, $(V_j', V_i') \leftarrow (a_{j,i}V_j' - V_i', uV_i' + vV_j')$, $(\mathfrak{b}_j, \mathfrak{b}_i) \leftarrow (\mathfrak{b}_i\mathfrak{b}_j\mathfrak{d}, \mathfrak{d}^{-1})$. Finally, set $c \leftarrow c + 1$ and go to step 6.
+
+8. [Repeat stage i?] If $c > 0$, go to step 2.
+
+9. [Check the rest of the matrix] Set $\mathfrak{b} \leftarrow \mathfrak{a}_i\mathfrak{b}_i^{-1}$. For $1 \leq k, l < i$, check whether $a_{k,l}\mathfrak{a}_l\mathfrak{b}_k^{-1} \subset \mathfrak{b}$. As soon as this is not the case, set $\mathfrak{d} \leftarrow \mathfrak{b}_i\mathfrak{b}_k^{-1}$. Let $d$ be an element of $\mathfrak{d}$ such that $a_{k,l}d \notin \mathfrak{a}_i\mathfrak{a}_l^{-1}$ (such an element must exist and is easy to find — for example, by looking at the $\mathbb{Z}$-basis of $\mathfrak{d}$ given by the ordinary HNF). Set $A_i' \leftarrow A_i' + dA_k'$ and $V_i' \leftarrow V_i' + dV_k'$, and go to step 2.
+
+10. [Next stage] (Here $a_{k,l}a_l b_k^{-1} \subset \mathfrak{b}$ for all $k,l < i$.) If $i \geq 3$, set $i \leftarrow i - 1$ and go to step 2. Otherwise, set $U_1 \leftarrow U_1 / a_{1,1}$, $a_1 \leftarrow a_{1,1}a_1$, and $a_{1,1} \leftarrow 1$, output the matrices U and V, the two ideal lists $(\mathfrak{b}_{i})$ and $(\mathfrak{a}_{j})$, and terminate the algorithm.
+
+% Source PDF p. 61
+
+\noindent\textbf{Proof.} Contrary to the HNF algorithm whose proof was immediate, there are several things to be checked. First we must check that this algorithm is valid. It is easily verified that all the elementary operations used are legal ones and that the identities $\mathfrak{a} = \det(U)\mathfrak{a}'$ and $\mathfrak{b}' = \det(V)\mathfrak{b}$ are preserved throughout. Furthermore, upon termination the matrix A will be the identity matrix and we will have $a_{j,j}\mathfrak{b}_{j}^{\prime-1}\mathfrak{a}_{j}^{\prime} \subset a_{i,i}\mathfrak{b}_{i}^{\prime-1}\mathfrak{a}_{i}^{\prime}$ for all j < i. Hence, since $a_{i,i} = a_{j,j} = 1$, we obtain from the definition of the $d_{i}$ that $d_{j} \subset d_{i}$ for all j < i. In addition, it is easily checked that the ideal $c = \sum_{i,j} a_{i,j}a_{j}b_{i}^{-1}$ is preserved by all the elementary transformations of rows and columns that we perform. Since we have assumed that $a_{i,j} \in b_{i}a_{j}^{-1}$, it follows that c is an integral ideal. But in the final pseudo-matrix we have $c = \sum_{i} a_{i}^{\prime}b_{i}^{\prime} = \sum_{i} d_{i} = d_{n}$, since $d_{j} \subset d_{i}$ for j < i. Thus $d_{n}$ is an integral ideal; hence all the $d_{i}$ are integral ideals.
+
+Note that we could interpret all the $\mathfrak{d}_i$ in the same way by taking the sum of all $(n - i) \times (n - i)$ minor-ideals of the pseudo-matrix, where the minor-ideals of an integral pseudo-matrix $(A, I, J)$ are defined as for a pseudo-matrix $(A, I)$ (Definition 1.4.8), except that we must multiply the determinant $d$ by the product of the ideals $\mathfrak{a}_j\mathfrak{b}_i^{-1}$ and not only by the product of the ideals $\mathfrak{a}_j$.
+
+We must now show that the algorithm terminates. First note that the effect of steps 2 to 8 on the triplet $(a_{i,i}, \mathfrak{a}_{i}, \mathfrak{b}_{i}^{-1})$ is to transform it into
+\[
+\fitvolume{$\displaystyle \left(1, \sum_ {j \leq i} a _ {i, j} \mathfrak {a} _ {j}, \mathfrak {b} _ {i} ^ {- 1} + \sum_ {j <   i} a _ {j, i} ^ {\prime} \mathfrak {b} _ {j} ^ {- 1}\right),$}
+\]
+where the $a_{j,i}^{\prime}$ are the entries of the matrix after step 4. Hence, the product $a_{i,i}a_{i}b_{i}^{-1}$, which is an integral ideal throughout the algorithm (since it is included in the ideal $c = \vartheta_{n}$ ), can only get larger. Since all the ideals are nonzero, steps 2 to 8 can leave this product unchanged only if $a_{i,j} = 0$ and $a_{j,i}^{\prime} = 0$ for all j < i, and this implies that c = 0, which is the termination condition of the loop from steps 2 to 8. Thus, we have a strictly increasing sequence of integral ideals, which is therefore finite. Hence we reach step 9 after a finite number of steps.
+
+One loop from step 9 back to step 5 again transforms the triplet $(1, \mathfrak{a}_i, \mathfrak{b}_i^{-1})$ into
+\[
+\fitvolume{$\displaystyle \left(1, \mathfrak {a} _ {i} + \sum_ {j <   i} d a _ {k, j} \mathfrak {a} _ {j}, \mathfrak {b} _ {i} ^ {- 1}\right).$}
+\]
+Hence, since $da_{k,l} \notin a_i a_l^{-1}$, it follows that the new ideal $a_i$ is strictly larger, and hence the new $a_{i,i} a_i b_i^{-1}$ also. We again have a strictly increasing sequence of integral ideals, which is therefore finite; hence we execute step 9 only a finite number of times, and so the algorithm terminates. \ensuremath{\square}
+
+% Source PDF p. 62
+
+(1) Considering step 7 of the algorithm, in practice it will probably be better to keep the ideals $\mathfrak{b}_i^{-1}$ and not the ideals $\mathfrak{b}_i$ themselves, so as to diminish the number of ideal inversions.
+
+(2) As mentioned earlier, it is very easy to introduce a modular version of the SNF algorithm, as in [Coh0, Algorithm 2.4.14]. Such a variant is necessary in certain cases to avoid coefficient explosion. In addition, the algorithm is easily modified to deal with singular or nonsquare matrices.
+
+(3) Note that the module M associated with the pseudo-matrix $(A, I, J)$ will be isomorphic to
+\[
+\fitvolume{$\displaystyle R / \mathfrak {d} _ {1} \oplus \dots \oplus R / \mathfrak {d} _ {n},$}
+\]
+and thus this gives the complete structure of M as an R-module.
+\par
+

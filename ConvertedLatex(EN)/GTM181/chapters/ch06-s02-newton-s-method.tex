@@ -1,0 +1,344 @@
+\section*{6.2 Newton's Method}\addcontentsline{toc}{section}{6.2 Newton's Method}
+% Source PDF p. 113
+
+We now want to determine zeros of a function of $n$ variables; i.e., we want to solve equations of the form
+\[
+f (x) = 0,
+\]
+% Source PDF p. 114
+
+where $f: D \to \mathbb{R}^n$ is a continuously differentiable function defined on some open subset $D \subset \mathbb{R}^n$.
+
+We begin by considering a function of one variable. Let $x_{0}$ be an approximation to a zero of the function f. In a neighborhood of $x_{0}$, by Taylor's formula we have that
+\[
+f (x) \approx f (x_{0}) + f^{\prime} (x_{0}) (x - x_{0}) =: g (x).\tag{6.2}
+\]
+Therefore, we may consider the zero of the affine linear function g as a new approximation to the zero of f and denote it by $x_{1}$. From the linear equation
+\[
+f (x_{0}) + f^{\prime} (x_{0}) \left(x_{1} - x_{0}\right) = 0\tag{6.3}
+\]
+we immediately obtain
+\[
+x_{1} = x_{0} - \frac{f (x_{0})}{f^{\prime} (x_{0})}.
+\]
+Geometrically, the affine linear function g describes the tangent line to the graph of the function f at the point $x_{0}$.
+
+This consideration can be extended to the case of more than one variable. Given an approximation $x_0$ to a zero of $f$, by Taylor's formula we still have the approximation (6.2), where now, as in the previous section,
+\[
+f^{\prime} (x) = \left(\frac{\partial f_{j}}{\partial x_{k}} (x)\right)_{j, k = 1, \dots , n}
+\]
+denotes the Jacobian matrix of f. Again we obtain a new approximation $x_{1}$ for the solution of $f(x)=0$ by solving the linearized equation (6.3), i.e., by
+\[
+x_{1} = x_{0} - \left[ f^{\prime} (x_{0}) \right]^{- 1} f (x_{0}).
+\]
+Geometrically, the function g of (6.2) corresponds to the hyperplane tangent to f at the point $x_{0}$.
+
+Iterating this procedure leads to Newton's method, as described in the following definition. In the case of one variable, the geometric situation is shown in Figure 6.4.
+\par
+% Source PDF p. 114
+
+\noindent\textbf{Definition 6.11} Let $D \subset \mathbb{R}^n$ be open and let $f: D \to \mathbb{R}^n$ be a continuously differentiable function such that the Jacobian matrix $f'(x)$ is nonsingular for all $x \in D$. Then Newton's method for the solution of the equation
+\[
+f (x) = 0
+\]
+is given by the iteration scheme
+\[
+x_{\nu + 1} := x_{\nu} - \left[ f^{\prime} (x_{\nu}) \right]^{- 1} f (x_{\nu}), \quad \nu = 0, 1, \dots ,
+\]
+starting with some $x_0 \in D$.
+
+% Source PDF p. 115
+
+\begin{center}\includegraphics[width=.72\linewidth,height=.39\textheight,keepaspectratio]{images/849511ae72588fed677646b446dcad9ea56a7958ea90c7033e2181dc185a0c3f.jpg}\end{center}
+
+\noindent\textbf{FIGURE 6.4.} Newton's method
+
+We explicitly note that $x_{\nu + 1}$ is obtained by solving the system of linear equations
+\[
+f^{\prime} (x_{\nu}) \left(x_{\nu} - x_{\nu + 1}\right) = f (x_{\nu})
+\]
+for $x_{\nu} - x_{\nu + 1}$; i.e., no matrix inversion is required.
+\par
+% Source PDF p. 115
+
+\noindent\textbf{Example 6.12} For the function
+\[
+f (x) := a - \frac{1}{x}
+\]
+where $a > 0$, the Newton iteration is given by
+\[
+x_{\nu + 1} := 2 x_{\nu} - a x_{\nu}^{2}.
+\]
+By Example 6.3 we have convergence for all $x_0 \in (0, 2/a)$.
+\par
+% Source PDF p. 115
+
+\noindent\textbf{Example 6.13} For the function
+\[
+f (x) =: x^{2} - a
+\]
+where $a > 0$, the Newton iteration is given by
+\[
+x_{\nu + 1} := \frac{1}{2} \left(x_{\nu} + \frac{a}{x_{\nu}}\right).
+\]
+By Example 6.4 we have convergence for all $x_0 \in (0, \infty)$.
+
+Of course, we cannot expect that Newton method's will always converge. However, by the following analysis we can assure local convergence.
+\par
+% Source PDF p. 115
+
+\noindent\textbf{Theorem 6.14} Let $D \subset \mathbb{R}^n$ be open and convex and let $f: D \to \mathbb{R}^n$ be continuously differentiable. Assume that for some norm $\| \cdot \|$ on $\mathbb{R}^n$ and some $x_0 \in D$ the following conditions hold:
+
+% Source PDF p. 116
+
+(a) $f$ satisfies
+\[
+\| f^{\prime} (x) - f^{\prime} (y) \| \leq \gamma \| x - y \|
+\]
+for all $x, y \in D$ and some constant $\gamma > 0$.
+
+(b) The Jacobian matrix $f'(x)$ is nonsingular for all $x \in D$, and there exists a constant $\beta > 0$ such that
+\[
+\| [ f^{\prime} (x) ]^{- 1} \| \leq \beta , \quad x \in D.
+\]
+(c) For the constants
+\[
+\alpha := \left| \left| \left[ f^{\prime} (x_{0}) \right]^{- 1} f (x_{0}) \right| \right| \quad \text{and} \quad q := \alpha \beta \gamma
+\]
+the inequality
+\[
+q <   \frac{1}{2}
+\]
+is satisfied.
+
+(d) For $r := 2\alpha$ the closed ball $B[x_0, r] := \{x : \| x - x_0 \| \leq r\}$ is contained in $D$.
+
+Then $f$ has a unique zero $x^{*}$ in $B[x_0, r]$. Starting with $x_0$ the Newton iteration
+\[
+x_{\nu + 1} := x_{\nu} - \left[ f^{\prime} (x_{\nu}) \right]^{- 1} f (x_{\nu}), \quad \nu = 0, 1, \dots ,\tag{6.4}
+\]
+is well-defined. The sequence $(x_{\nu})$ converges to the zero $x^{*}$ of $f$, and we have the error estimate
+\[
+\left\| x_{\nu} - x^{*} \right\| \leq 2 \alpha q^{2^{\nu} - 1}, \quad \nu = 0, 1, \dots .
+\]
+\noindent\emph{Proof.} 1. Let $x, y, z \in D$. From the proof of Theorem 6.7 we know that
+\[
+f (y) - f (x) = \int_{0}^{1} f^{\prime} [ \lambda x + (1 - \lambda) y ] (y - x) d \lambda .
+\]
+Hence
+\[
+f (y) - f (x) - f^{\prime} (z) (y - x) = \int_{0}^{1} \left\{f^{\prime} [ \lambda x + (1 - \lambda) y ] - f^{\prime} (z) \right\} (y - x) d \lambda ,
+\]
+and estimating with the aid of (6.1) and condition (a) we find that
+\[
+\begin{array}{l} \left\| f (y) - f (x) - f^{\prime} (z) (y - x) \right\| \\ \leq \gamma \| y - x \| \int_{0}^{1} \| \lambda (x - z) + (1 - \lambda) (y - z) \| d \lambda \\ \leq \frac{\gamma}{2} \| y - x \| \left\{\| x - z \| + \| y - z \| \right\}. \end{array}
+\]
+% Source PDF p. 117
+
+Choosing $z = x$ shows that
+\[
+\left\| f (y) - f (x) - f^{\prime} (x) (y - x) \right\| \leq \frac{\gamma}{2} \| y - x \|^{2}\tag{6.5}
+\]
+for all $x, y \in D$, and choosing $z = x_0$ yields
+\[
+\left\| f (y) - f (x) - f^{\prime} \left(x_{0}\right) (y - x) \right\| \leq r \gamma \| y - x \|\tag{6.6}
+\]
+for all $x, y \in B[x_0, r]$.
+
+2. We proceed by proving through induction that
+\[
+\| x_{\nu} - x_{0} \| \leq r \quad \mathrm{and} \quad \| x_{\nu} - x_{\nu - 1} \| \leq \alpha q^{2^{\nu - 1} - 1}, \quad \nu = 1, 2, \ldots .\tag{6.7}
+\]
+This is valid for $\nu = 1$, since
+\[
+\left\| x_{1} - x_{0} \right\| = \left\| \left[ f^{\prime} (x_{0}) \right]^{- 1} f (x_{0}) \right\| = \alpha = \frac{r}{2} <   r
+\]
+as a consequence of conditions (c) and (d). Assume that the inequalities (6.7) are proven up to some $\nu \geq 1$. Then by condition (b) and since $x_{\nu} \in B[x_{0}, r] \subset D$, the element $x_{\nu+1}$ is well-defined. With the aid of condition (b), the definition (6.4) applied to $x_{\nu}$, the estimate (6.5), the induction assumption, and the definition of q we can estimate
+\[
+\begin{array}{l} \| x_{\nu + 1} - x_{\nu} \| = \| [ f^{\prime} (x_{\nu}) ]^{- 1} f (x_{\nu}) \| \leq \beta \| f (x_{\nu}) \| \\ \qquad = \beta \| f (x_{\nu}) - f (x_{\nu - 1}) - f^{\prime} (x_{\nu - 1}) (x_{\nu} - x_{\nu - 1}) \| \\ \qquad \leq \frac{\beta \gamma}{2} \| x_{\nu} - x_{\nu - 1} \|^{2} \leq \frac{\beta \gamma}{2} \left[ \alpha q^{2^{\nu - 1} - 1} \right]^{2} = \frac{\alpha}{2} q^{2^{\nu} - 1} <   \alpha q^{2^{\nu} - 1}. \end{array}
+\]
+From this, with the help of the triangle inequality, the induction assumption, and condition (c), we obtain that
+\[
+\begin{aligned}
+\|x_{\nu+1}-x_0\| &\leq \|x_{\nu+1}-x_\nu\|+\dots+\|x_1-x_0\|\\
+&\leq \alpha\left(1+q+q^3+q^7+\dots+q^{2^\nu-1}\right)
+\leq \frac{\alpha}{1-q}\leq 2\alpha=r;
+\end{aligned}
+\]
+i.e., the inequalities (6.7) also hold for $\nu + 1$.
+
+3. For $\mu > 0$, using $q < 1/2$, we now can estimate
+\[
+\begin{array}{r l} & {\| x_{\nu} - x_{\nu + \mu} \| \leq \| x_{\nu} - x_{\nu + 1} \| + \dots + \| x_{\nu + \mu - 1} - x_{\nu + \mu} \|} \\ & {\qquad \leq \alpha \left(q^{2^{\nu} - 1} + q^{2^{\nu + 1} - 1} + \dots + q^{2^{\nu + \mu - 1} - 1}\right)} \\ & {\qquad = \alpha q^{2^{\nu} - 1} \left(1 + q^{2^{\nu}} + \dots + \left[ q^{2^{\nu}} \right]^{2^{\mu - 1} - 1}\right) \leq 2 \alpha q^{2^{\nu} - 1}.} \end{array}\tag{6.8}
+\]
+% Source PDF p. 118
+
+From this we observe that $(x_{\nu})$ is a Cauchy sequence, since $q < 1/2$ and by Theorem 3.39 the limit
+\[
+x^{*} = \lim_{\nu \rightarrow \infty} x_{\nu}
+\]
+exists. Passing to the limit $\nu\to\infty$ in (6.7) we obtain $\|x^{*}-x_{0}\|\leq r$, i.e., $x^{*}\in B[x_{0},r]$, and passing to the limit $\mu\to\infty$ in (6.8) the error estimate of the theorem follows.
+
+4. We now show that the limit $x^{*}$ is a zero of the function $f$. With the aid of (6.4) and condition (a) we can estimate
+\[
+\begin{array}{l} \| f (x_{\nu}) \| = \| f^{\prime} (x_{\nu}) (x_{\nu + 1} - x_{\nu}) \| \\ \qquad \leq \| f^{\prime} (x_{\nu}) - f^{\prime} (x_{0}) + f^{\prime} (x_{0}) \|   \| x_{\nu + 1} - x_{\nu} \| \\ \qquad \leq [ \gamma \| x_{\nu} - x_{0} \| + \| f^{\prime} (x_{0}) \| ]   \| x_{\nu + 1} - x_{\nu} \| \to 0, \quad \nu \to \infty . \end{array}
+\]
+Hence $f(x_{\nu}) \to 0, \nu \to \infty$, and the continuity of $f$ implies that indeed $f(x^{*}) = 0$.
+
+5. We conclude the proof by showing that $x^{*}$ is the only zero of $f$ in the ball $B[x_0, r]$. For this we consider the function $g: B[x_0, r] \to \mathbb{R}^n$ defined by
+\[
+g (x) := x - \left[ f^{\prime} (x_{0}) \right]^{- 1} f (x).
+\]
+From conditions (b) and (c) and the inequality (6.6), by writing
+\[
+g (x) - g (y) = \left[ f^{\prime} \left(x_{0}\right) \right]^{- 1} \left\{f (y) - f (x) - f^{\prime} \left(x_{0}\right) (y - x) \right\}
+\]
+wededuce that
+\[
+\| g (x) - g (y) \| \leq \beta \gamma r \| y - x \| \leq 2 q \| y - x \|
+\]
+for all $x, y \in B[x_{0}, r]$; i.e., g is a contraction. Therefore, by Theorem 3.44 the function g has at most one fixed point in $B[x_{0}, r]$. Now uniqueness of the zero of f in $B[x_{0}, r]$ follows from the equivalence of the equations $g(x) = x$ and $f(x) = 0$. $\square$
+
+Our main application of Theorem 6.14 consists in deriving the following local convergence result for Newton's method.
+\par
+% Source PDF p. 118
+
+\noindent\textbf{Corollary 6.15} Let $D \subset \mathbb{R}^n$ be open and let $f: D \to \mathbb{R}^n$ be twice continuously differentiable, and assume that $x^*$ is a zero of $f$ such that the Jacobian $f'(x^*)$ is nonsingular. Then Newton's method is locally convergent; i.e., there exists a neighborhood $B$ of the zero $x^*$ such that the Newton iterations converge to $x^*$ for all $x_0 \in B$.
+
+\noindent\emph{Proof.} Since $f$ is twice continuously differentiable, by the mean value Theorem 6.7 applied to the components of $f'$ there exists $\gamma > 0$ such that
+\[
+\left\| f^{\prime} (x) - f^{\prime} (y) \right\| \leq \gamma \| x - y \|
+\]
+% Source PDF p. 119
+
+for all $x, y$ in some closed ball $B[x^{*}, \rho]$ centered at $x^{*}$. We write
+\[
+f^{\prime} (x) = f^{\prime} \left(x^{*}\right) \left\{I + \left[ f^{\prime} \left(x^{*}\right) \right]^{- 1} \left[ f^{\prime} (x) - f^{\prime} \left(x^{*}\right) \right] \right\}
+\]
+and deduce from the above estimate and Theorem 3.48 that the radius $\rho$ of $B[x^{*},\rho]$ can be chosen such that $f^{\prime}(x)$ is nonsingular on $B[x^{*},\rho]$ and $\| [f'(x^{*})]^{-1}\| \leq \beta$ for all $x\in B[x^{*},\rho]$ and some constant $\beta >0$.
+
+Since $f$ is continuous, $f(x^{*}) = 0$ implies that there exists $\delta < \rho / 2$ such that
+\[
+\left\| f \left(x_{0}\right) \right\| <   \min \left\{\frac{\rho}{4 \beta}, \frac{1}{2 \beta^{2} \gamma} \right\}
+\]
+for all $\|x_{0}-x^{*}\|<\delta$. Then, after setting $\alpha:=\|\left[f'(x_{0})\right]^{-1}f(x_{0})\|$ we have the inequalities
+\[
+\alpha \beta \gamma \leq \| f (x_{0}) \| \beta^{2} \gamma <   \frac{1}{2}
+\]
+and
+\[
+2 \alpha \leq 2 \beta \| f (x_{0}) \| <   \frac{\rho}{2}.
+\]
+Hence for the open and convex ball $B(x^{*},\rho)$ and for each $x_{0}$ with $\|x_{0}-x^{*}\|<\delta$ the assumptions of Theorem 6.14 are satisfied. $\square$
+\par
+% Source PDF p. 119
+
+\noindent\textbf{Corollary 6.16} Let $f: (a, b) \to \mathbb{R}$ be twice continuously differentiable and assume that $x^*$ is a simple zero of $f$. Then Newton's method is locally convergent.
+
+\noindent\emph{Proof.} For simple zeros we have $f'(x^*) \neq 0$.
+\par
+% Source PDF p. 119
+
+\noindent\textbf{Example 6.17} For the function $f(x) := x - \cos x$ the Newton iteration reads
+\[
+x_{\nu + 1} := x_{\nu} - \frac{x_{\nu} - \cos x_{\nu}}{1 + \sin x_{\nu}}
+\]
+and leads to the numerical values of Table 6.2.
+
+\begin{center}\begin{adjustbox}{max width=\linewidth}\begin{tabular}{cc}\toprule
+$\nu$ & $x_{\nu}$ \\
+0 & 1.00000000 \\
+1 & 0.75036387 \\
+2 & 0.73911289 \\
+3 & 0.73908513 \\
+4 & 0.73908513 \\\bottomrule\end{tabular}\end{adjustbox}\end{center}
+
+\noindent\textbf{TABLE 6.2.} Newton iterations for Example 6.17
+\par
+% Source PDF p. 120
+
+\noindent\textbf{Example 6.18} For the function $f(x) := x - e^{-x}$ the Newton iteration reads
+\[
+x_{\nu + 1} := x_{\nu} - \frac{x_{\nu} - e^{- x_{\nu}}}{1 + e^{- x_{\nu}}}
+\]
+and leads to the numerical values of Table 6.3.
+
+$\square$
+
+\begin{center}\begin{adjustbox}{max width=\linewidth}\begin{tabular}{cc}\toprule
+$\nu$ & $x_{\nu}$ \\
+0 & 1.00000000 \\
+1 & 0.53788284 \\
+2 & 0.56698699 \\
+3 & 0.56714329 \\
+4 & 0.56714329 \\\bottomrule\end{tabular}\end{adjustbox}\end{center}
+
+\noindent\textbf{TABLE 6.3.} Newton iterations for Example 6.18
+
+In both examples we observe that the speed of convergence is considerably improved as compared with the simple successive approximations of Examples 6.5 and 6.6. For a general description of this more rapid convergence of Newton's method we need the following definition.
+\par
+% Source PDF p. 120
+
+\noindent\textbf{Definition 6.19} A convergent sequence $(x_{\nu})$ from a normed space with limit $x$ is said to be convergent of order $p \geq 1$ if there exists a constant $C > 0$ such that
+\[
+\| x_{\nu + 1} - x \| \leq C \| x_{\nu} - x \|^{p}, \quad \nu = 1, 2, \dots .
+\]
+Convergence of order one or two is also called linear or quadratic convergence, respectively. We note that the convergence in Banach's fixed point Theorem 3.45 is, in general, linear.
+\par
+% Source PDF p. 120
+
+\noindent\textbf{Theorem 6.20} Under the assumptions of Theorem 6.14 Newton's method converges quadratically.
+
+\noindent\emph{Proof.} Using condition (b) of Theorem 6.14 and the inequality (6.5) we can estimate
+\[
+\begin{array}{r l} & {\| x^{*} - x_{\nu + 1} \| = \| x^{*} - x_{\nu} + [ f^{\prime} (x_{\nu}) ]^{- 1} f (x_{\nu}) \|} \\ & {\qquad \leq | | [ f^{\prime} (x_{\nu}) ]^{- 1} | | \| f (x^{*}) - f (x_{\nu}) - f^{\prime} (x_{\nu}) (x^{*} - x_{\nu}) \|} \\ & {\qquad \leq \frac{\beta \gamma}{2} \| x^{*} - x_{\nu} \|^{2},} \end{array}
+\]
+since $f(x^{*}) = 0$.
+
+% Source PDF p. 121
+
+Roughly speaking, the quadratic convergence of Newton's method means that the number of correct digits in the numerical approximation is doubled in each iteration step, as observed in Examples 6.3, 6.4, 6.17, and 6.18. Although by this property Newton's method is very attractive, it has to be observed that one step of the Newton iteration for nonlinear systems can be very costly both through the need for evaluating the entries of the Jacobian $f'(x_{\nu})$ and through the cost of solving the linear system to arrive at the new iteration $x_{\nu + 1}$. Therefore, a great variety of modifications of Newton's method have been developed that mitigate, in particular, the first difficulty. These modified Newton methods, in general, are of the form
+\[
+x_{\nu + 1} := x_{\nu} - A_{\nu} f (x_{\nu}), \quad \nu = 0, 1, \dots ;
+\]
+i.e., the inverse $[f'(x_{\nu})]^{-1}$ of the Jacobian is replaced by some approximating matrix $A_{\nu}$. Here we will only briefly mention two classical and simple possibilities for avoiding the evaluation of the Jacobian at each iteration step.
+
+In the simplified, or frozen, Newton method, for all steps the matrix $A_{\nu}$ is kept the same and chosen as the inverse of the Jacobian for the starting point; i.e., the iteration scheme is
+\[
+x_{\nu + 1} := x_{\nu} - \left[ f^{\prime} (x_{0}) \right]^{- 1} f (x_{\nu}), \quad \nu = 0, 1, \dots .
+\]
+Geometrically, in the one-dimensional case this means that the tangent line of f at $x_{\nu}$ is replaced by the parallel to the tangent line of f at $x_{0}$ passing through $(x_{\nu}, f(x_{\nu}))$.
+\par
+% Source PDF p. 121
+
+\noindent\textbf{Theorem 6.21} Under the assumptions of Theorem 6.14 the simplified Newton method converges linearly to the unique zero of f in $B[x_{0}, r]$.
+
+\noindent\emph{Proof.} Recall that the function
+\[
+g (x) := x - \left[ f^{\prime} \left(x_{0}\right) \right]^{- 1} f (x)
+\]
+defined in the proof of Theorem 6.14 is a contraction. We show that $g$ maps $B[x_0, r]$ into itself. For this we write
+\[
+x_{0} - g (x) = \left[ f^{\prime} \left(x_{0}\right) \right]^{- 1} \left\{f (x) - f \left(x_{0}\right) - f^{\prime} \left(x_{0}\right) \left(x - x_{0}\right) + f \left(x_{0}\right) \right\}.
+\]
+Then estimating with the help of conditions (b), (c) and (d) and the inequality (6.5) we obtain
+\[
+\| g (x) - x_{0} \| \leq \frac{\beta \gamma}{2} \| x - x_{0} \|^{2} + \alpha \leq 2 \alpha^{2} \beta \gamma + \alpha = (2 q + 1) \alpha <   2 \alpha = r
+\]
+for all $x$ with $\| x - x_0 \| \leq r$. Now the statement of the theorem follows from the Banach fixed point Theorem 3.46.
+
+% Source PDF p. 122
+
+In the secant method for a function of one variable the derivative $f'(x_{\nu})$ is approximated by the difference quotient and the corresponding iterative scheme is given by
+\[
+x_{\nu + 1} := x_{\nu} - \frac{x_{\nu} - x_{\nu - 1}}{f (x_{\nu}) - f (x_{\nu - 1})} f (x_{\nu}), \quad \nu = 0, 1, \dots .\tag{6.9}
+\]
+Geometrically, this means that the tangent line at $x_{\nu}$ is replaced by the secant line through the two points $x_{\nu}$ and $x_{\nu-1}$. Obviously, this method needs two initial elements $x_{0}$ and $x_{1}$. Generalizations to functions in $R^{n}$ are possible (see [47]).
+
+In general, for the simplified Newton method and for the secant method we can expect only linear convergence. The idea underlying the more sophisticated modified Newton methods is to choose the approximating matrices $A_{\nu}$ in a manner leading to an improvement over linear convergence without requiring the computational costs of the full Newton method. In the so called rank one methods suggested by Broyden in 1965, in each iteration step the matrix $A_{\nu}$ is updated from the previous matrix $A_{\nu-1}$ by adding only a matrix of rank one such that the resulting iteration scheme is superlinearly convergent. Roughly speaking, the latter means that for the sequence $x_{\nu} \to x$, $\nu \to \infty$, we have that
+\[
+\| x_{\nu + 1} - x \| \leq C_{\nu} \| x_{\nu} - x \|, \quad \nu = 1, 2, \dots ,
+\]
+such that $C_{\nu} \to 0, \nu \to \infty$. For details we refer to the literature (see [20, 47]).
+\par
+

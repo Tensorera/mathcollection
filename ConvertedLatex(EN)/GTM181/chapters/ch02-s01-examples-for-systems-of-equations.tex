@@ -1,0 +1,158 @@
+\section*{2.1 Examples for Systems of Equations}\addcontentsline{toc}{section}{2.1 Examples for Systems of Equations}
+% Source PDF p. 18
+
+\noindent\textbf{Example 2.1} We consider the discretization of the boundary value problem for the ordinary differential equation
+\[
+- u^{\prime \prime} (x) = f (x, u (x)), \quad x \in [ 0, 1 ],\tag{2.1}
+\]
+with boundary condition
+\[
+u (0) = u (1) = 0.\tag{2.2}
+\]
+Here, $f:[0,1] \times \mathbb{R} \to \mathbb{R}$ is a given continuous function, and we are looking for a twice continuously differentiable solution $u:[0,1] \to \mathbb{R}$. Boundary value problems of this type occur, for example, in the mathematical treatment of vibrations of a string or a rod and in the solution of heat conduction problems. They often also arise in the solution of problems like the following Example 2.2 after applying separation of variables. The theory of ordinary differential equations (see [12]) provides conditions on the right-hand side $f$ of (2.1), ensuring existence and uniqueness of a solution $u$ to the boundary value problem (2.1)-(2.2) (for the case of linear differential equations see also Chapter 11).
+
+For the approximate solution we choose an equidistant subdivision of the interval $[0,1]$ by setting
+\[
+x_{j} = j h, \quad j = 0, \dots , n + 1,
+\]
+where the step size is given by $h = 1/(n + 1)$ with $n \in N$. At the internal grid points $x_{j}, j = 1, \ldots, n$, we replace the differential quotient in the differential equation (2.1) by the difference quotient
+\[
+u^{\prime \prime} (x_{j}) \approx \frac{1}{h^{2}} [ u (x_{j + 1}) - 2 u (x_{j}) + u (x_{j - 1}) ]
+\]
+% Source PDF p. 19
+
+to obtain the system of equations
+\[
+- \frac{1}{h^{2}} \left[ u_{j - 1} - 2 u_{j} + u_{j + 1} \right] = f (x_{j}, u_{j}), \quad j = 1, \dots , n,
+\]
+for approximate values $u_{j}$ to the exact solution $u(x_{j})$. This system has to be complemented by the two boundary conditions $u_{0} = u_{n+1} = 0$. For an abbreviated notation we introduce the $n \times n$ matrix
+\[
+A = \frac{1}{h^{2}} \left( \begin{array}{c c c c c c} 2 & - 1 & & & & \\ - 1 & 2 & - 1 & & & \\ & - 1 & 2 & - 1 & & \\ . & . & . & . & . & . \\ & & & - 1 & 2 & - 1 \\ & & & & - 1 & 2 \end{array} \right)
+\]
+and the vectors $U = (u_{1},\ldots ,u_{n})^{T}$ and $F(U) = (f(x_1,u_1),\dots ,f(x_n,u_n))^T$. Then our system of equations, including the boundary conditions, reads
+\[
+A U = F (U).\tag{2.3}
+\]
+For obvious reasons, the above matrix A is called a tridiagonal matrix, and the vector F is diagonal; i.e., the jth component of F depends only on the jth component of u. If (2.1) is a linear differential equation, i.e., if f depends linearly on the second variable u, then the tridiagonal system of equations (2.3) also is linear.
+
+The following two questions will be addressed later in the book (see Chapter 11):
+
+1. Can we establish existence and uniqueness of a solution to the system of equations (2.3) for sufficiently small step size $h$, provided that the boundary value problem (2.1)-(2.2) itself is uniquely solvable?
+
+2. How large is the error between the approximate solution $u_{j}$ and the exact solution $u(x_{j})$ ? Do we have convergence of the approximate solution towards the exact solution as $h \rightarrow 0$ ?
+
+At this point we would like only to point out that the discretization of boundary value problems for ordinary differential equations leads to systems of equations with a large number of unknowns, since we expect that in order to achieve a reasonably accurate approximation we need to choose the step size h sufficiently small. $\square$
+\par
+% Source PDF p. 19
+
+\noindent\textbf{Example 2.2} We now consider the discretization of the boundary value problem for the elliptic partial differential equation
+\[
+- \triangle u (x) = f (x, u (x)), \quad x \in D,\tag{2.4}
+\]
+with Dirichlet boundary condition
+\[
+u (x) = 0, \quad x \in \partial D.\tag{2.5}
+\]
+% Source PDF p. 20
+
+Here, $D\subset \mathbb{R}^2$ is a bounded domain, $\Delta$ denotes the Laplacian
+\[
+\triangle u := \frac{\partial^{2} u}{\partial x_{1}^{2}} + \frac{\partial^{2} u}{\partial x_{2}^{2}},
+\]
+$f : D \times R \to R$ is a given continuous function, and we are looking for a solution $u : \bar{D} \to R$ that is continuous in $\bar{D}$ and twice continuously differentiable in $D$. Boundary value problems of this type arise, for example, in potential theory and in heat conduction problems. The theory of elliptic partial differential equations (see [24]) provides conditions on the given function $f$ that ensure existence and uniqueness of a solution $u$.
+
+For describing a numerical approximation method we restrict ourselves to the case of the square $D = (0,1) \times (0,1)$. We choose an equidistant quadratic grid with grid points
+\[
+x_{i j} = (i h, j h), \quad i, j = 0, \dots , n + 1,
+\]
+where the step size again is given by $h = 1/(n+1)$ with $n \in N$. Analogously to the previous example, at the internal grid points $x_{ij}, i, j = 1, \ldots, n$, we replace the Laplacian by the Laplace difference operator
+\[
+\triangle u (x_{i, j}) \approx \frac{1}{h^{2}} \left[ u (x_{i + 1, j}) + u (x_{i - 1, j}) + u (x_{i, j + 1}) + u (x_{i, j - 1}) - 4 u (x_{i j}) \right].
+\]
+Obviously, for each point $x_{ij}$, this difference operator has nonvanishing weights only at the four neighboring points on the vertical and horizontal line through $x_{ij}$. This observation also illustrates why the set of grid points with nonvanishing weights is called the star associated with the Laplace difference operator. Using this difference approximation leads to the system of equations
+\[
+\frac{1}{h^{2}} \left[ 4 u_{i j} - u_{i + 1, j} - u_{i - 1, j} - u_{i, j + 1} - u_{i, j - 1} \right] = f (x_{i j}, u_{i j}), \quad i, j = 1, \dots , n,
+\]
+for approximate values $u_{ij}$ to the exact solution $u(x_{ij})$. This system has to be complemented by the boundary conditions
+\[
+u_{0, j} = u_{n + 1, j} = 0, \quad j = 0, \dots , n + 1,
+\]
+at the grid points on the vertical parts and
+\[
+u_{i, 0} = u_{i, n + 1} = 0, \quad i = 1, \dots , n,
+\]
+at the grid points on the horizontal parts of the boundary $\partial D$. In order to write this system in matrix form we rearrange the unknowns by ordering them row by row and setting
+\[
+u_{1} = u_{11}, u_{2} = u_{21}, \dots , u_{n} = u_{n, 1}, u_{n + 1} = u_{12}, \dots , u_{m} = u_{n n},
+\]
+% Source PDF p. 21
+
+where $m = n^{2}$. Furthermore, we introduce an $m \times m$ matrix A in the form of an $n \times n$ block tridiagonal matrix
+\[
+A = \frac{1}{h^{2}} \left( \begin{array}{c c c c c c} B & - I & & & & \\ - I & B & - I & & & \\ & - I & B & - I & & \\ . & . & . & . & . & . \\ & & & - I & B & - I \\ & & & & - I & B \end{array} \right),
+\]
+where $I$ denotes the $n \times n$ identity matrix and $B$ is the $n \times n$ tridiagonal matrix
+\[
+B = \left( \begin{array}{c c c c c c} 4 & - 1 & & & & \\ - 1 & 4 & - 1 & & & \\ & - 1 & 4 & - 1 & & \\ . & . & . & . & . & . \\ & & & - 1 & 4 & - 1 \\ & & & & - 1 & 4 \end{array} \right).
+\]
+After introducing the vectors U and $F(U)$ analogously to Example 2.1, we can rewrite the system of equations in the short form
+\[
+A U = F (U),\tag{2.6}
+\]
+which also includes the boundary conditions.
+
+Again we postpone the questions of unique solvability of the system (2.6) and the problem of convergence and error estimates for later parts of the book (see Chapter 11). Here, we conclude the example with the observation that the system has $n^{2}$ unknowns, where n will be fairly large if the step size h is sufficiently small in order to achieve a reasonably accurate approximation to the solution of the boundary value problem. These large systems of equations arising in the discretization of partial differential equations call for efficient solution methods. $\square$
+\par
+% Source PDF p. 21
+
+\noindent\textbf{Example 2.3} Consider the linear integral equation
+\[
+\varphi (x) - \int_{0}^{1} K (x, y) \varphi (y) d y = f (x), \quad x \in [ 0, 1 ],
+\]
+where $K : [0,1] \times [0,1] \to R$ and $f : [0,1] \to R$ are given continuous functions and where we seek a continuous solution $\varphi : [0,1] \to R$. Such integral equations either arise directly in the solution of applied problems, or more often they occur indirectly in the solution of boundary value problems for differential equations. If the homogeneous form of this equation, i.e., the integral equation with the right-hand side f = 0, admits only the trivial solution $\varphi = 0$, then for each f the inhomogeneous integral equation has a unique solution $\varphi$ (see Chapter 12).
+
+% Source PDF p. 22
+
+For the numerical approximation we replace the integral by the rectangular sum
+\[
+\int_{0}^{1} K (x, y) \varphi (y) d y \approx \frac{1}{n} \sum_{k = 1}^{n} K (x, x_{k}) \varphi (x_{k})
+\]
+with equidistant grid points $x_{k} = k/n, k = 1, \ldots, n$. If we require the approximated equation to be satisfied only at the grid points, we arrive at the system of linear equations
+\[
+\varphi_{j} - \frac{1}{n} \sum_{k = 1}^{n} K (x_{j}, x_{k}) \varphi_{k} = f (x_{j}), \quad j = 1, \dots , n,
+\]
+for approximate values $\varphi_{j}$ to the exact solution $\varphi(x_{j})$. As in the preceding examples, we postpone the question of unique solvability of the linear system and the convergence and error analysis (see Chapter 12). $\square$
+\par
+% Source PDF p. 22
+
+\noindent\textbf{Example 2.4} In this last example we will briefly touch on the method of least squares. Consider some (physical) quantity u depending on time t and a parameter vector $a = (a_{1}, \ldots, a_{n})^{T} \in \mathbb{R}^{n}$ in terms of a known function
+\[
+u (t) = f (t; a).
+\]
+In order to determine the values of the parameter a (representing some physical constants), one can take m measurements of u at different times $t_{1},\ldots,t_{m}$ and then try to find a by solving the system of equations
+\[
+u (t_{j}) = f (t_{j}; a), \quad j = 1, \dots , m.
+\]
+If m = n, this system consists of n equations for the n unknowns $a_{1}, \ldots, a_{n}$. However, in general, the measurements will be contaminated by errors. Therefore, usually one will take m > n measurements and then will try to determine a by requiring the deviations
+\[
+u (t_{j}) - f (t_{j}; a), \quad j = 1, \dots , m,
+\]
+to be as small as possible. Usually the latter requirement is posed in the least squares sense, i.e., the parameter a is chosen such that
+\[
+g (a) := \sum_{k = 1}^{m} [ u (t_{k}) - f (t_{k}; a) ]^{2}
+\]
+attains a minimal value. The necessary conditions for a minimum,
+\[
+\frac{\partial g}{\partial a_{j}} = 0, \quad j = 1, \ldots , n,
+\]
+lead to the normal equations
+\[
+\sum_{k = 1}^{m} \left[ u \left(t_{k}\right) - f \left(t_{k}; a\right) \right] \frac{\partial f \left(t_{k} ; a\right)}{\partial a_{j}} = 0, \quad j = 1, \dots , n,
+\]
+% Source PDF p. 23
+
+for the method of least squares. These constitute a system of n, in general, nonlinear equations for the n unknowns $a_{1},\ldots,a_{n}$. $\square$
+
+At this point, the reader should be convinced of the need for effective methods for solving large systems of linear and nonlinear equations and be willing to be introduced to such methods in the subsequent chapters. We also wish to note that the discretization of differential equations leads to sparse matrices, whereas for the least squares problem and the discretization of integral equations one is faced with full matrices.
+\par
+

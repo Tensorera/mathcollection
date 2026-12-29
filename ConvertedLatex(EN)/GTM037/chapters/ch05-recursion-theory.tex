@@ -1,0 +1,716 @@
+\chapter*{Chapter 5: Recursion Theory}\addcontentsline{toc}{chapter}{Chapter 5: Recursion Theory}\markboth{Chapter 5: Recursion Theory}{Chapter 5: Recursion Theory}
+% Source PDF p. 84
+
+(i) $(x_0, \ldots, x_{m-1}) \in \mathrm{Dmn} F$,
+
+(ii) there is a computation of $M$ beginning with $(F, c_1, n + 1)$
+
+are equivalent; and if one of them holds, and $\langle F, c_1, n + 1), (G_1, a_1, b_1), \ldots, (G_{p-1}, a_{p-1}, b_{p-1}) \rangle$ is a computation of $M$, then (1)-(3) of 3.9(ii) hold.
+
+Clearly any partial Turing computable function is effectively calculable.
+\par
+% Source PDF p. 84
+
+\noindent\textbf{Corollary 5.2.}\enspace{}Every Turing computable function is partial Turing computable. Every total partial Turing computable function is Turing computable.
+
+Next, we want to generalize our Definition 3.1 of recursive functions. To shorten some of our following exposition we shall use the informal notation
+
+to mean that $\cdots$ is defined iff $\cdots$ is defined, and if $\cdots$ is defined, then $\cdots = -\cdots$. For example, if f is the function with domain $\{2, 3\}$ then when we say
+
+\[
+\BookDisplay{\linewidth}{g x + h x \simeq f (x + 2) \quad \text{ for all } x \in \omega ,}
+\]
+
+we mean that $\mathrm{Dmn}g\cap \mathrm{Dmn}h = \{0,1\}$ and for any $x\in \{0,1\}$, $gx + hx = f(x + 2)$.
+\par
+% Source PDF p. 84
+
+\noindent\textbf{Definition 5.3}
+
+(i) Composition. We extend the operator $K_{n}^{m}$ of 2.1 to act upon partial functions. Let f be an m-ary partial function, and $g_{0}, \ldots, g_{m-1}$ n-ary partial functions. Then $K_{n}^{m}$ is the n-ary partial function h such that for any $x_{0}, \ldots, x_{n-1} \in \omega$,
+
+\[
+\BookDisplay{\linewidth}{h (x_{0}, \dots , x_{n - 1}) \simeq f (g_{0} (x_{0}, \dots , x_{n - 1}), \dots , g_{m - 1} (x_{0}, \dots , x_{n - 1})).}
+\]
+
+(ii) Primitive recursion with parameters. If $f$ is an $m$-ary partial function and $h$ is an $(m + 2)$-ary partial function, then $\mathbf{R}^m(f, h)$ is the $(m + 1)$-ary partial function defined recursively by:
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{c} g (x_{0}, \ldots , x_{m - 1}, 0) \simeq f (x_{0}, \ldots , x_{m - 1}) \\
+  g (x_{0}, \ldots , x_{m - 1}, y) \simeq h (x_{0}, \ldots , x_{m - 1}, y, g (x_{0}, \ldots , x_{m - 1}, y)) \end{array}}
+\]
+
+for all $x_0, \ldots, x_{m-1}, y \in \omega$.
+
+(iii) Primitive recursion without parameters. If $a \in \omega$ and h is a 2-ary partial function, then $\mathrm{R}^{0}(a, h)$ is the unary partial function g defined recursively by
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{c} g 0 = a \\
+  g \circ y \simeq h (y, g y) \end{array}}
+\]
+
+for all $y \in \omega$.
+
+% Source PDF p. 85
+
+(iv) Minimalization. Let $f$ be an $(m + 1)$-ary partial function. An $m$-ary partial function $g$ is obtained from $f$ by minimalization provided that for all $x_0, \ldots, x_{m-1} \in \omega$,
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{l} g (x_{0}, \dots , x_{m - 1}) \simeq \text{ least } y \text{ such that } \forall z \leq y ((x_{0}, \dots , x_{m - 1}, z) \in \mathrm{Dmn} f) \\
+  \quad \text{ and } f (x_{0}, \dots , x_{m - 1}, y) = 0. \end{array}}
+\]
+
+We then write $g(x_0, \ldots, x_{m-1}) \simeq \mu y(f(x_0, \ldots, x_{m-1}, y) = 0)$.
+
+(v) The class of partial recursive functions is the intersection of all classes C of partial functions such that $s \in C$, $U_{i}^{n} \in C$ whenever $i < n \in \omega$, and C is closed under composition, primitive recursion, and minimalization.
+
+Clearly every partial recursive function is effectively calculable. Note that it is not appropriate to simplify the definition of minimalization to
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{c} g (x_{0}, \dots , x_{m - 1}) \simeq \text{ least } y \text{ such that } (x_{0}, \dots , x_{m - 1}, y) \in \mathrm{Dmn} f \text{ and } \\
+  f (x_{0}, \dots , x_{m - 1}, y) = 0, \end{array}}
+\]
+
+for all $x_{0},\ldots,x_{m-1}\in\omega$. For, even if f is calculable there may be no clear way to calculate g. For example, suppose that $(x_{0},\ldots,x_{m-1},0)\notin\text{Dmn }f$, while $(x_{0},\ldots,x_{m-1},1)\in\text{Dmn }f$ and $f(x_{0},\ldots,x_{m-1},1)=0$. Without knowing that $(x_{0},\ldots,x_{m-1},0)\notin\text{Dmn }f$ it is unclear at what point in a computation of $g(x_{0},\ldots,x_{m-1})$ one would be justified in setting $g(x_{0},\ldots,x_{m-1})=1$. The above definition of minimalization clearly avoids this difficulty. One can give explicit examples where f is partial recursive but g, defined in this new way, is not. (See Exercise 5.38.)
+
+Note that there are nontotal partial recursive functions. For example, clearly $C_{1}^{2}$ is partial recursive, and hence by 5.3(iv) so is the function g such that $gx \simeq \mu y(C_{1}^{2}(x, y) = 0)$. Obviously, however, g is the empty function.
+\par
+% Source PDF p. 85
+
+\noindent\textbf{Corollary 5.4.}\enspace{}Every general recursive function is partial recursive.
+
+In contrast to the situation for Turing computability, it is not at all immediately clear that every total partial recursive function is general recursive; this is, however, true, as our next theorem shows. The proof of this theorem is rather long when carried out from the beginning.
+\par
+% Source PDF p. 85
+
+\noindent\textbf{Theorem 5.5.}\enspace{}Partial Turing computable = partial recursive.
+
+\noindent\textsc{Proof}.\enspace{}PARTIAL RECURSIVE $\Rightarrow$ PARTIAL TURING COMPUTABLE. Here it is only necessary to read again the proofs of Lemmas 3.10–3.16 and check that they adapt to the situation of partial functions and the new Definitions 5.1 and 5.3.
+
+PARTIAL TURING COMPUTABLE $\Rightarrow$ PARTIAL RECURSIVE. Again one needs only to reread 3.17-3.38.
+\par
+% Source PDF p. 85
+
+\noindent\textbf{Corollary 5.6.}\enspace{}Any total partial recursive function is recursive.
+
+% Source PDF p. 86
+
+A natural question occurs as to whether every partial recursive function can be extended to a recursive function; the answer is no:
+\par
+% Source PDF p. 86
+
+\noindent\textbf{Theorem 5.7.}\enspace{}There is a partial recursive function f such that f cannot be extended to a recursive function.
+
+\noindent\textsc{Proof}.\enspace{}The rule for computing $f$ is as follows. For a given $x \in \omega$, determine whether or not $x$ is the Gödel number of a Turing machine. If it is not, set $fx = 0$. If it is, test in succession whether or not $(x, x, 0) \in T_1$, $(x, x, 1) \in T_1$, $(x, x, 2) \in T_1$, etc. The first time we find a $u$ such that $(x, x, u) \in T_1$, set $fx = Vu + 1$. If we never find such a $u$, the computation never ends. Clearly $f$ is intuitively a calculable partial function, and it has the following property: for any $x \in \omega$,
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{\begin{array}{l l} f x = 0 & \text{ if } x \text{ is not the Gödel number of a Turing machine, } \\
+  & \quad \mathrm{V} \mu u ((x, x, u) \in T_{1}) + 1 \text{ if } x \text{ is the Gödel number } \\
+  & \text{ of a Turing machine and there is such a } u, \end{array}}
+\tag{1}
+\]
+
+fx is undefined, otherwise.
+
+It is routine to show that $f$ is partial recursive; we will prove this formally in this case, but usually not in the future. We can define $f$ by (1). Clearly then, for any $x \in \omega$
+
+\[
+\BookDisplay{\linewidth}{f x \simeq [ \mathrm{V} \mu u (\chi_{\mathrm{T}_{1}} (x, x, u) = 1 \text{ or } \chi_{\mathrm{T}} x = 0) + 1 ] \cdot \chi_{\mathrm{T}} x,}
+\]
+
+so $f$ is partial recursive.
+
+Now $f$ cannot be extended to a general recursive function. For, suppose $f \subseteq h$ with $h$ general recursive. By the proof of 3.38 there is an $e \in \omega$ such that, for all $x \in \omega$,
+
+\[
+\BookDisplay{\linewidth}{h x = \mathrm{V} \mu u (e, x, u) \in \mathrm{T}_{1}).}
+\]
+
+In particular, $he = \mathrm{V}\mu u((e, e, u) \in \mathrm{T}_{1})$ and (by the definition of $T_{1}$, 3.35) e is the Gödel number of a Turing machine. Thus fe is defined, and
+
+\[
+\BookDisplay{\linewidth}{f e = \mathrm{V} \mu u ((e, e, u) \in \mathrm{T}_{1}) + 1 = h e + 1 = f e + 1,}
+\]
+
+contradiction.
+
+We now turn to the formulation of some basic results called the normal form, iteration, and recursion theorems.
+\par
+% Source PDF p. 86
+
+\noindent\textbf{Definition 5.8.}\enspace{}For any $e \in \omega$ and $m \in \omega$ let $\varphi_e^m$ be the $m$-ary partial recursive function such that for all $x_0, \ldots, x_{m-1} \in \omega$,
+
+\[
+\BookDisplay{\linewidth}{\symbfit{\varphi}_{e}^{m} (x_{0}, \dots , x_{m - 1}) \simeq \mathrm{V} \mu u ((e, x_{0}, \dots , x_{m - 1}, u) \in \mathrm{T}_{m}).}
+\]
+
+Note also that the $(m + 1)$-ary partial function $\varphi'$ defined by
+
+\[
+\BookDisplay{\linewidth}{\symbfit{\varphi}^{\prime} (x_{0}, \dots , x_{m - 1}, e) \simeq \mathrm{V} \mu u ((e, x_{0}, \dots , x_{m - 1}, u) \in \mathrm{T}_{m})}
+\]
+
+for all $x_0, \ldots, x_{m-1}, e \in \omega$, is also partial recursive. This remark will be frequently useful in what follows.
+\par
+% Source PDF p. 87
+
+\noindent\textbf{Theorem 5.9}\enspace(Normal form theorem). For any partial recursive function $f$ (say $m$-ary) there is an $e \in \omega$ such that $f = \varphi_e^m$.
+
+\noindent\textsc{Proof}.\enspace{}By the proof of 5.5, second part.
+
+This theorem, which was implicitly used already in the proof of 5.7, has many important corollaries, which we shall now explore. First of all, its normal form nature is made a little more explicit in the following corollary.
+\par
+% Source PDF p. 87
+
+\noindent\textbf{Corollary 5.10.}\enspace{}For each $m \in \omega \sim 1$ there exist a 1-place elementary function $f$ and an $(m + 2)$-place elementary function $g$ such that for any $m$-ary partial recursive function $h$ there is an $e \in \omega$ such that for all $x_0, \ldots, x_{m-1} \in \omega$,
+
+\[
+\BookDisplay{\linewidth}{h (x_{0}, \dots , x_{m - 1}) \simeq f \mu u [ g (e, x_{0}, \dots , x_{m - 1}, u) = 0 ].}
+\]
+
+\noindent\textsc{Proof}.\enspace{}Let $f = \mathbf{V}$ and $g = \overline{\mathrm{s}}\overline{\mathrm{g}} \circ \chi_{\mathrm{T}m}$.
+
+This formulation suggests the possibility of improving the result by dropping f. (Another possibility, dropping $\mu$, is impossible since there are recursive functions which are not primitive recursive.) As to this possibility, see Exercise 5.43; the answer is no.
+\par
+% Source PDF p. 87
+
+\noindent\textbf{Theorem 5.9}\enspace{}and its proof give rise to a certain universal phenomenon as follows.
+\par
+% Source PDF p. 87
+
+\noindent\textbf{Corollary 5.11}\enspace(Universal Turing machines). There is a Turing machine M with the following property. If f is any unary partial Turing computable function and a Turing machine N computes it, and if e is the Gödel number of N, then if $0 \ 1^{(e+1)} \ 0 \ 1^{(x+1)} \ 0$ is placed upon an otherwise blank tape ending at -1 and if M is started at 0, then M will stop iff $x \in Dmn \ f$, and if $x \in Dmn \ f$, then after the machine stops $1^{(fx+1)} \ 0$ will lie on the tape beginning at 1.
+
+\noindent\textsc{Proof}.\enspace{}Let g be the partial recursive function defined by
+
+\[
+\BookDisplay{\linewidth}{g (e, x) \simeq \mathrm{V} \mu u [ (e, x, u) \in \mathrm{T}_{1} ]}
+\]
+
+for all $e, x \in \omega$. Let M compute g. Clearly M is as desired.
+
+In more intuitive terms we can describe the way M is to act as follows: M is presented with two numbers e and x. First M checks if e is the Gödel number of some Turing machine. If it is, say $e = gN$, then M begins checking one after the other whether 0 or 1 or $\cdots$ is the Gödel number of a computation under N with input x. If there is such a number, M takes the first such and reads off the result of the computation. It may be that e is not the Gödel number of a Turing machine or that there is no computation with input x; then M does not give an answer.
+\par
+% Source PDF p. 88
+
+\noindent\textbf{Corollary 5.12}\enspace(Universal partial recursive function). There is a partial recursive function g of two variables such that for any partial recursive function f of one variable there is an $e \in \omega$ such that for all $x \in \omega$, $g(e, x) \simeq fx$.
+
+\noindent\textsc{Proof}.\enspace{}Let $g$ be as in the proof of 5.11.
+
+In view of the proof of 3.4, the reader might view 5.12 with some suspicion. Let us see what happens if we try the diagonal method on the g of 5.12. For any $x \in \omega$, let $fx \simeq g(x, x) + 1$. Then f is partial recursive, so by 5.12 there is an $e \in \omega$ such that for all $x \in \omega$, $g(e, x) \simeq fx$. Now if $g(e, e)$ is defined, then $g(e, e) = fe = g(e, e) + 1$. Conclusion: $g(e, e)$ is not defined. We are saved by g being a partial function. No contradiction arises.
+
+We now turn to the iteration theorem. This basic result, although of a rather technical nature, is basic for most of the deeper results in recursion theory. See, e.g., the proofs of 5.15, 6.19, and 6.25.
+\par
+% Source PDF p. 88
+
+\noindent\textbf{Theorem 5.13}\enspace(Iteration theorem). For any $m, n \in \omega \sim 1$ there is an $(m + 1)$-ary recursive function $s_n^m$ such that for all $e, y_1, \ldots, y_m, x_1, \ldots, x_n \in \omega$,
+
+\[
+\BookDisplay{\linewidth}{\symbfit{\varphi}_{e}^{m + n} \left(x_{1}, \dots , x_{n}, y_{1}, \dots , y_{m}\right) \simeq \left(\symbfit{\varphi}^{n} \left(s_{n}^{m} \left(e, y_{1}, \dots , y_{m}\right)\right)\right) \left(x_{1}, \dots , x_{n}\right).}
+\]
+
+\noindent\textsc{Proof}.\enspace{}If M is any Turing machine and $y_{1}, \ldots, y_{m} \in \omega$, let $M_{y_{1}, \ldots, y_{m}}^{*}$ be the following Turing machine:
+
+\[
+\BookDisplay{\linewidth}{\begin{aligned}
+\text{Start} &\to (T_{\text{left}}\to T_1)^{y_1}\to (T_{\text{left}}\to T_1)^{y_1}\to \cdots\\
+ &\to (T_{\text{left}}\to T_1)^{y_m}\to T_{\text{left}}\to M\to T_{l\text{shift}}^{m}\to \text{Stop}
+\end{aligned}}
+\]
+
+Clearly there is an $(m + 1)$-ary recursive function $s_n^m$ such that for any $e, y_1, \ldots, y_m \in \omega$, if $e$ is the Gödel number of a Turing machine $M$, then $s_n^m(e, y_1, \ldots, y_m)$ is the Gödel number of $M_{y1,\ldots,ym}^*$. Obviously $s_n^m$ is as desired in the theorem. $\square$
+
+Actually a more detailed analysis would show that $s_{n}^{m}$ in 5.13 can be taken to be elementary recursive, but we shall not use this fact. As a first application of the iteration theorem we give
+\par
+% Source PDF p. 88
+
+\noindent\textbf{Corollary 5.14.}\enspace{}There is no binary function $f$ such that for all $x, y \in \omega$,
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{l l} f (x, y) = 1 & \text{ if } y \in \mathrm{Dmn}   \varphi_{x}^{1}, \\
+  f (x, y) = 0 & \text{ if } y \notin \mathrm{Dmn}   \varphi_{x}^{1}. \end{array}}
+\]
+
+\noindent\textsc{Proof}.\enspace{}Suppose there is such an $f$; say $f = \varphi_{e}^{2}$. Now for any $x, y \in \omega$ let
+
+\[
+\BookDisplay{\linewidth}{g (x, y) \simeq \mu z [ \mathrm{V} \mu u ((y, x, x, u) \in \mathrm{T}_{2}) = 0 ].}
+\]
+
+Hence for any $x, y \in \omega$,
+
+$g(x,y) = 0$ if $y$ is the Gödel number of a Turing machine,
+
+\[
+\BookDisplay{\linewidth}{(x, x) \in \mathrm{Dmn} \varphi_{y}^{2}, \text{ and } \varphi_{y}^{2} (x, x) = 0;}
+\]
+
+$g(x,y)$ is undefined, otherwise.
+
+% Source PDF p. 89
+
+Say $g = \varphi_r^2$. Then by the iteration theorem,
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{l l} \mathrm{s}_{1}^{1} (r, e) \in \mathrm{Dmn} \varphi^{\prime} (\mathrm{s}_{1}^{1} (r, e)) & \text{ iff } (\mathrm{s}_{1}^{1} (r, e), e) \in \mathrm{Dmn} \varphi_{r}^{2} \\
+  & \text{ iff } f (\mathrm{s}_{1}^{1} (r, e), \mathrm{s}_{1}^{1} (r, e)) = 0 \end{array}}
+\]
+
+\[
+\BookDisplay{\linewidth}{\text{ iff } \mathrm{s}_{1}^{1} (r, e) \notin \mathrm{Dmn} \varphi^{\prime} (\mathrm{s}_{1}^{1} (r, e)),}
+\]
+
+a contradiction.
+
+Thus there is no automatic method for determining of a pair $(x, y)$ whether $y \in Dmn \varphi_{x}^{1}$. Otherwise stated, there is no automatic method of determining of a Turing machine M and a number y whether M will eventually stop with an output when presented with input y. Thus Corollary 5.14 shows the recursive unsolvability of the Halting problem for Turing machines. We can give a more intuitive, informal proof of this result. Suppose we have an automatic method telling us whether a Turing machine M will stop with input y. Then we can construct a machine N such that for any $y \in \omega$ the following conditions are equivalent:
+
+(1) $N$ stops when given input $y$;
+
+(2) y is not the Gödel number of a Turing machine, or it is the number of a machine T such that T does not stop when given input y.
+
+Let N have Gödel number e. By (1) and (2) we reach a contradiction in trying to decide whether N stops, given input e.
+\par
+% Source PDF p. 89
+
+\noindent\textbf{Theorem 5.15}\enspace(Recursion theorem). If m > 1 and f is an m-ary partial recursive function, then there is an $e \in \omega$ such that for all $x_{0}, \ldots, x_{m-2} \in \omega$,
+
+\[
+\BookDisplay{\linewidth}{f (x_{0}, \dots , x_{m - 2}, e) \simeq \varphi_{e}^{m - 1} (x_{0}, \dots , x_{m - 2}).}
+\]
+
+\noindent\textsc{Proof}.\enspace{}For any $x_0, \ldots, x_{m-1} \in \omega$ let
+
+\[
+\BookDisplay{\linewidth}{g (x_{0}, \dots , x_{m - 1}) \simeq f (x_{0}, \dots , x_{m - 2}, \mathrm{s}_{n - 1}^{1} (x_{m - 1}, x_{m - 1})).}
+\]
+
+Thus $g$ is partial recursive; say $g = \varphi_r^m$. Let $e = \mathrm{s}_{m-1}^1 (r,r)$. Then by the iteration theorem, for all $x_0,\ldots ,x_{m-2}\in \omega$,
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{r l} \symbfit{\varphi}_{e}^{m - 1} (x_{0}, \ldots , x_{m - 2}) & \simeq \symbfit{\varphi}_{r}^{m} (x_{0}, \ldots , x_{m - 2}, r) \\
+  & \simeq g (x_{0}, \ldots , x_{m - 2}, r) \\
+  & \simeq f (x_{0}, \ldots , x_{m - 2}, e). \end{array}}
+\]
+
+The recursion theorem is extremely useful in checking that functions defined by rather complicated recursive conditions are, in fact, general recursive. We shall illustrate its use by verifying again that the functions of 3.5 and 3.52 are recursive.
+
+In the case of 3.5, we first define an auxiliary three-place function $h'$ that is obviously partial recursive from the form of its definition, which goes by cases as in the definition of $h$, as follows. Let $x, y, e \in \omega$.
+
+% Source PDF p. 90
+
+Case 1. $x = 2$. Let $h'(x, y, e) = (y)_0 + 1$ for all $y$.
+
+Case 2. $x = 2^{n} \cdot 3^{i+1}$, where $i < n$. Let $h'(x, y, e) = (y)_{i}$ for all $y$.
+
+Case 3. $x = 2^{n} \cdot 5^{n} \cdot p_{3}^{q} \cdot p_{4}^{r0} \cdot \ldots \cdot p_{m+3}^{r(m-1)}$, with $n, m > 0$. Let
+
+\[
+\BookDisplay{\linewidth}{h^{\prime} (x, y, e) \simeq \varphi_{e}^{2} (q, p_{0}^{t 0} \cdot \dots \cdot p_{m - 1}^{t (m - 1)}),}
+\]
+
+where $ti\simeq \varphi_e^2 (ri,y)$ for each $i <   m$
+
+Case 4. $x = 2 \cdot 7^{q} \cdot 11^{a}$ with $q > 0$. Let
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{c} {h^{\prime} (x, 1, e) = a,} \\
+  {h^{\prime} (x, 2^{y + 1}, e) \simeq \varphi_{e}^{2} (q, 2^{y} \cdot 3^{v}),} \end{array}}
+\]
+
+where $v \simeq \varphi_{e}^{2}(x, 2^{y})$,
+
+\[
+\BookDisplay{\linewidth}{h^{\prime} (x, z, e) = 0}
+\]
+
+for z not of the form $2^{u}$.
+
+Case 5. $x = 2^{m+1} \cdot 11^q \cdot 13^r$ with $m > 0$ and $q > 0$. Let $y$ be given with $(y)_m = 0$. We set
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{r} h^{\prime} (x, y, e) \simeq \varphi_{e}^{2} (q, y), \\
+  h^{\prime} (x, y \cdot \mathbf{p}_{m}^{z + 1}, e) \simeq \varphi_{e}^{2} (r, y \cdot \mathbf{p}_{m}^{z} \cdot \mathbf{p}_{m + 1}^{v}), \end{array}}
+\]
+
+where $v \simeq \varphi_{e}^{2}(x, y \cdot p_{m}^{z})$.
+
+Case 6. For x not of one of the above forms, let $h'(x, y, e) = 0$ for all y, e. Now we apply the recursion theorem and obtain an $e \in \omega$ such that for all $x, y \in \omega$,
+
+\[
+\BookDisplay{\linewidth}{h^{\prime} (x, y, e) \simeq \varphi_{e}^{2} (x, y).}
+\]
+
+Now it is straightforward to check by complete induction on $x$ that for all $x, y \in \omega$, $h(x, y) \simeq \varphi_e^2(x, y)$. Thus $h = \varphi_e^2$ is recursive.
+
+It is similarly shown that the function in 3.52 is recursive. Namely, we define a partial recursive function $f'$ as follows:
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{r} f^{\prime} (0, y, e) = y + 1, \\
+  f^{\prime} (x + 1, 0, e) \simeq \varphi_{e}^{2} (x, 1), \\
+  f^{\prime} (x + 1, y + 1, e) \simeq \varphi_{e}^{2} (x, \varphi_{e}^{2} (x + 1, y)). \end{array}}
+\]
+
+Let $e \in \omega$ be such that $f'(x, y, e) \simeq \varphi_e^2(x, y)$ for all $x, y \in \omega$. Then it is easily proved by induction on $x$, with induction on $y$ in the induction step, that $f(x, y) \simeq \varphi_e^2(x, y)$ for all $x, y \in \omega$. Thus $f = \varphi_e^2$.
+\par
+% Source PDF p. 90
+
+\noindent\textbf{Theorem 5.16}\enspace(Fixed point theorem). If $f$ is a unary recursive function then there is an $e \in \omega$ such that $\pmb{\varphi}_e^1 = \pmb{\varphi}_{fe}^1$.
+
+\noindent\textsc{Proof}.\enspace{}For any $x, y \in \omega$ let
+
+\[
+\BookDisplay{\linewidth}{g (x, y) \simeq \mathrm{V} \mu u ((f y, x, u) \in \mathrm{T}_{1}).}
+\]
+
+Thus $g$ is partial recursive, and $g(x, y) \simeq \varphi_{fy}^{1}x$ for all $x, y \in \omega$. Now we apply the recursion theorem to obtain on $e \in \omega$ such that $g(x, e) \simeq \varphi_{e}^{1}x$ for all $x \in \omega$. Thus $\varphi_{e}^{1} = \varphi_{fe}^{1}$, as desired.
+
+% Source PDF p. 91
+
+An important consequence of the fixed-point theorem is given in
+\par
+% Source PDF p. 91
+
+\noindent\textbf{Theorem 5.17}\enspace(Rice). Let F be a set of one-place partial recursive functions such that $0 \neq F$ and F does not consist of all one-place partial recursive functions. Then $A = \{e : \varphi_{e}^{1} \in F\}$ is not recursive.
+
+\noindent\textsc{Proof}.\enspace{}Suppose it is. Let $a \in A$ and $b \notin A$. Now define
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{l l} g x = a & \quad x \notin A, \\
+  g x = b & \quad x \in A. \end{array}}
+\]
+
+Then $g$ is recursive. By 5.16 choose $e$ such that $\symbfit{\varphi}_e^1 = \symbfit{\varphi}_{ge}^1$. Then if $e \in A$ we see that $\symbfit{\varphi}_e^1 \in F$ (by the definition of $A$), hence $\symbfit{\varphi}_{ge}^1 \in F$, so $ge \in A$; but $e \in A$ implies also $ge = b \notin A$, contradiction. Also, $e \notin A$ implies on the one hand $\symbfit{\varphi}_e^1 \notin F$, $\symbfit{\varphi}_{ge}^1 \notin F$, $ge \notin A$, and on the other hand implies $ge = a \in A$, contradiction.
+
+Rice's theorem has many important corollaries; we shall mention a few.
+\par
+% Source PDF p. 91
+
+\noindent\textbf{Corollary 5.18.}\enspace{}For any unary partial recursive function $f$, $\{e : \symbfit{\varphi}_e^1 = f\}$ is not recursive.
+\par
+% Source PDF p. 91
+
+\noindent\textbf{Corollary 5.19.}\enspace$\{x:\varphi_x^1$ is a constant function $\}$ is not recursive.
+\par
+% Source PDF p. 91
+
+\noindent\textbf{Corollary 5.20.}\enspace$\{(x, y) : y \text{ is in the range of } \varphi_x^1\}$ is not recursive.
+
+\noindent\textsc{Proof}.\enspace{}If the given set is recursive, then clearly so is
+
+\[
+\BookDisplay{\linewidth}{\{x: 0 \text{ is in the range of } \varphi_{x}^{1} \},}
+\]
+
+contradicting 5.17.
+\par
+% Source PDF p. 91
+
+\noindent\textbf{Corollary 5.21.}\enspace$\{(x, y) : \varphi_x^1 = \varphi_y^1\}$ is not recursive.
+
+\noindent\textsc{Proof}.\enspace{}If the given set is recursive, and $e \in \omega$, then
+
+\[
+\BookDisplay{\linewidth}{\{x: \symbfit{\varphi}_{x}^{1} = \symbfit{\varphi}_{e}^{1} \}}
+\]
+
+is recursive, contradicting 5.17.
+
+Thus there is no automatic procedure for determining whether or not $\varphi_{e}^{1}$ is a given unary partial recursive function; or whether or not $\varphi_{x}^{1}$ is a constant function; or whether or not y is in the range of $\varphi_{x}^{1}$; or whether or not $\varphi_{x}^{1} = \varphi_{y}^{1}$. Clearly 5.14 is also a consequence of Rice's theorem.
+
+We can use 5.14 to establish the following result concerning the length of computations.
+\par
+% Source PDF p. 91
+
+\noindent\textbf{Theorem 5.22.}\enspace{}There is no binary recursive function $f$ such that for all $e, x \in \omega$, $\exists u((e, x, u) \in \mathrm{T}_1)$ iff $\exists u \leq f(e, x)((e, x, u) \in \mathrm{T}_1)$.
+
+% Source PDF p. 92
+
+\noindent\textsc{Proof}.\enspace{}Suppose there is such an f. Let
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{l l} g (e, x) = 1 & \text{ if } \exists u \leq f (e, x) ((e, x, u) \in T_{1}), \\
+  g (e, x) = 0 & \text{ otherwise }. \end{array}}
+\]
+
+Thus $g$ is recursive and
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{r l} {g (e, x) = 1} & {\quad \mathrm{if} x \in \mathrm{Dmn} \varphi_{e}^{1},} \\
+  {g (e, x) = 0} & {\quad \mathrm{if} x \notin \mathrm{Dmn} \varphi_{e}^{1},} \end{array}}
+\]
+
+contradicting 5.14.
+
+Thus there is no automatic procedure P such that, given a Turing machine M and a number x, P determines the maximum number of steps in an M-computation starting with x.
+
+Our final topic of this section is the arithmetical hierarchy. The recursive relations, as we have argued, coincide with the effective number-theoretic relations. Certain other relations, namely those obtained by using the quantifiers $\exists$ or $\forall$ on the recursive relations, are also very natural relations to consider in many contexts. They can be arranged in the so-called arithmetical hierarchy, according to the depth of quantifiers used in defining them. We shall describe this hierarchy and its most important properties.
+
+Our main result, 5.36, depends on the following normal form theorem.
+\par
+% Source PDF p. 92
+
+\noindent\textbf{Theorem 5.23.}\enspace{}Let $m > 1$. If $R$ is an $m$-ary recursive relation, then there exist $e, e' \in \omega$ such that for all $x_0, \ldots, x_{m-2} \in \omega$,
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{l l} (i) \exists y ((x_{0}, \ldots , x_{m - 2}, y) \in R) & \text{ iff } \exists y ((e, x_{0}, \ldots , x_{m - 2}, y) \in \mathrm{T}_{m - 1}). \\
+  (i i) \forall y ((x_{0}, \ldots , x_{m - 2}, y) \in R) & \text{ iff } \forall y ((e^{\prime}, x_{0}, \ldots , x_{m - 2}, y) \notin \mathrm{T}_{m - 1}). \end{array}}
+\]
+
+\noindent\textsc{Proof}.\enspace{}For any $x_0, \ldots, x_{m-2} \in \omega$ let
+
+\[
+\BookDisplay{\linewidth}{f (x_{0}, \dots , x_{m - 2}) \simeq \mu y ((x_{0}, \dots , x_{m - 2}, y) \in R).}
+\]
+
+Thus $f$ is partial recursive, so by 5.9 there is an $e \in \omega$ such that for all $x_0, \ldots, x_{m-2} \in \omega$,
+
+\[
+\BookDisplay{\linewidth}{f (x_{0}, \dots , x_{m - 2}) \simeq \mathrm{V} \mu u ((e, x_{0}, \dots , x_{m - 2}, u) \in \mathrm{T}_{m - 1}).}
+\]
+
+Thus
+
+\[
+\BookDisplay{\linewidth}{\exists y ((x_{0}, \ldots , x_{m - 2}, y) \in R) \quad \text{ iff } (x_{0}, \ldots , x_{m - 2}) \in \mathrm{Dmn}   f, \quad \text{ iff } \exists y ((e, x_{0}, \ldots , x_{m - 2}, y) \in \mathrm{T}_{m - 1}).}
+\]
+
+Thus (i) holds. Condition (ii) is easily obtained from (i).
+\par
+% Source PDF p. 92
+
+\noindent\textbf{Definition 5.24.}\enspace{}Let $\Sigma_0 = \Pi_0 =$ set of all recursive relations. If $n, m > 0$, then an $n$-ary relation $R$ is in $\Sigma_m$ (respectively $\Pi_m$) provided there is an $(m + n)$-ary recursive relation $S$ such that, if $m$ is odd,
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{c} R = \{(x_{0}, \dots , x_{n - 1}) \in {}^{n} \omega : \exists y_{0} \in \omega \forall y_{1} \in \omega \exists y_{2} \in \omega \dots \\
+  \forall y_{m - 2} \in \omega \exists y_{m - 1} \in \omega [ (x_{0}, \dots , x_{n - 1}, y_{0}, \dots , y_{m - 1}) \in S ] \} \end{array}}
+\]
+
+(respectively
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{c} R = \{(x_{0}, \ldots , x_{n - 1}) \in {}^{n} \omega : \forall y_{0} \in \omega   \exists y_{1} \in \omega   \forall y_{2} \in \omega \dots \\
+  \exists y_{m - 2} \in \omega   \forall y_{m - 1} \in \omega [ (x_{0}, \ldots , x_{n - 1}, y_{0}, \ldots , y_{m - 1}) \in S ] \}), \end{array}}
+\]
+
+% Source PDF p. 93
+
+while, if $m$ is even,
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{c} R = \{(x_{0}, \ldots , x_{m - 1}) \in {}^{n} \omega : \exists y_{0} \in \omega   \forall y_{1} \in \omega   \exists y_{2} \in \omega \dots \\
+  \exists y_{m - 2} \in \omega   \forall y_{m - 1} \in \omega [ (x_{0}, \ldots , x_{n - 1}, y_{0}, \ldots , y_{m - 1}) \in S ] \} \end{array}}
+\]
+
+(respectively
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{c} R = \{(x_{0}, \ldots , x_{n - 1}) \in {}^{n} \omega : \forall y_{0} \in \omega   \exists y_{1} \in \omega   \forall y_{2} \in \omega \dots \\
+  \forall y_{m - 2} \in \omega   \exists y_{m - 1} \in \omega [ (x_{0}, \ldots , x_{n - 1}, y_{0}, \ldots , y_{m - 1}) \in S ] \}. \end{array}}
+\]
+
+Members of $\Sigma_{m}$ (respectively $\Pi_{m}$) are called $\Sigma_{m}$ -relations (respectively $\Pi_{m}$ -relations). Also let $\Delta_{m} = \Sigma_{m} \cap \Pi_{m}$. Any member of $\bigcup_{m \in \omega \sim 1} (\Sigma_{m} \cup \Pi_{m})$ is said to be arithmetical.
+
+Note that there are only $\aleph_{0}$ arithmetic relations, and hence most number-theoretic relations are not arithmetical. Now we want to describe the relationships between the various classes $\Sigma_{m}, \Pi_{m}$, and indicate some operations under which these classes are closed. The following obvious proposition indicates how these classes can be inductively defined, and furnishes a basis for inductive proofs of our further results.
+\par
+% Source PDF p. 93
+
+\noindent\textbf{Proposition 5.25}
+
+(i) An $n$-ary relation $R$ is in $\Sigma_{m+1}$ iff there is an $(n+1)$-ary relation $S$ in $\Pi_m$ such that for all $x_0, \ldots, x_{n-1} \in \omega$, $(x_0, \ldots, x_{n-1}) \in R$ iff $\exists y \in \omega$ $((x_0, \ldots, x_{n-1}, y) \in S)$.
+
+(ii) An $n$-ary relation $R$ is in $\Pi_{m+1}$ iff there is an $(n+1)$-ary relation $S$ in $\Sigma_m$ such that for all $x_0, \ldots, x_{n-1} \in \omega$, $(x_0, \ldots, x_{n-1}) \in R$ iff $\forall y \in \omega ((x_0, \ldots, x_{n-1}, y) \in S)$.
+
+The following three propositions are now easily established by induction, using 5.25:
+\par
+% Source PDF p. 93
+
+\noindent\textbf{Proposition 5.26.}\enspace{}If $R$ is an $n$-ary $\Sigma_{m}$ -relation, $f_{0}, \ldots, f_{n-1}$ are $n$-ary recursive functions, and
+
+\[
+\BookDisplay{\linewidth}{S = \{(x_{0}, \dots , x_{n - 1}): (f_{0} (x_{0}, \dots , x_{n - 1}), \dots , f_{n - 1} (x_{0}, \dots , x_{n - 1})) \in R \},}
+\]
+
+then $S \in \Sigma_{m}$. Similarly for $\Pi_{m}$ and $\Delta_{m}$.
+\par
+% Source PDF p. 93
+
+\noindent\textbf{Proposition 5.27}\enspace(Adjunction of apparent variables). If $R$ is an $n$-ary $\Sigma_{m}$ -relation and $S = \{(x_0, \ldots, x_n) : (x_1, \ldots, x_n) \in R\}$, then $S \in \Sigma_m$. Similarly for $\Pi_m$ and $\Delta_m$.
+\par
+% Source PDF p. 93
+
+\noindent\textbf{Proposition 5.28}\enspace(Identification of variables). If $R$ is an $n$-ary $\Sigma_{m}$ -relation, $n > 1$, and $S = \{(x_0, \ldots, x_{n-2}) : (x_0, x_0, x_1, x_2, \ldots, x_{n-2}) \in R\}$, then $R \in \Sigma_m$. Similarly for $\Pi_m$ and $\Delta_m$.
+\par
+% Source PDF p. 93
+
+\noindent\textbf{Proposition 5.29.}\enspace{}If $R$ and $S$ are $n$-ary $\Sigma_{m}$ -relations, then so are $R \cup S$ and $R \cap S$. Similarly for $\Pi_{m}$ and $\Delta_{m}$.
+
+% Source PDF p. 94
+
+\noindent\textsc{Proof}.\enspace{}The assertions for $\Delta_{m}$ follow from those for $\Sigma_{m}$ and $\Pi_{m}$. The assertions for $\Sigma_{m}$ and $\Pi_{m}$ are proved simultaneously by induction on m. The case m = 0 is trivial. Now assume the assertions for m. We take just one typical assertion for $m + 1$:
+
+Assume $R, S \in \Sigma_{m+1}$; we show that $R \cap S \in \Sigma_{m+1}$. By 5.25, choose $(n + 1)$-ary $\Pi_m$ -relations $R'$, $S'$ such that for all $x_0, \ldots, x_{n-1} \in \omega$,
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{l l} (x_{0}, \ldots , x_{n - 1}) \in R & \text{ iff } \exists y \in \omega [ (x_{0}, \ldots , x_{n - 1}, y) \in R^{\prime} ], \\
+  (x_{0}, \ldots , x_{n - 1}) \in S & \text{ iff } \exists y \in \omega [ (x_{0}, \ldots , x_{n - 1}, y) \in S^{\prime} ]. \end{array}}
+\]
+
+Then for any $x_0, \ldots, x_{n-1} \in \omega$,
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{l l} (x_{0}, \dots , x_{n - 1}) \in R \cap S & \text{ iff } \exists y \in \omega \exists z \in \omega [ (x_{0}, \dots , x_{n - 1}, y) \in R^{\prime} \\
+  & \text{ and } (x_{0}, \dots , x_{n - 1}, z) \in S^{\prime} ]. \end{array}}
+\]
+
+Now let $R'' = \{(x_0, \ldots, x_{n+1}) : (x_0, \ldots, x_n) \in R'\}$ and $S'' = \{(x_0, \ldots, x_{n+1}) : (x_0, \ldots, x_{n-1}, x_{n+1}) \in S'\}$. Using 5.26 and 5.27 it is easy to see that $R'', S'' \in \Pi_m$. Now, continuing from above, for any $x_0, \ldots, x_{n-1} \in \omega$,
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{l l} (x_{0}, \ldots , x_{n - 1}) \in R \cap S & \text{ iff } \exists y \in \omega \exists z \in \omega [ (x_{0}, \ldots , x_{n - 1}, y, z) \in R^{\prime \prime} \cap S^{\prime \prime} ] \\
+  & \text{ iff } \exists y \in \omega [ (x_{0}, \ldots , x_{n - 1}, (y)_{0}, (y)_{1}) \in R^{\prime \prime} \cap S^{\prime \prime} ]. \end{array}}
+\]
+
+Since $R'' \cap S'' \in \Pi_m$ by the induction hypothesis, we get $R \cap S \in \Sigma_{m+1}$ by 5.25.
+
+For $m > 0$, neither $\Sigma_{m}$ nor $\Pi_{m}$ nor $\Delta_{m}$ is closed under complementation; see 5.36. The following proposition is evident.
+\par
+% Source PDF p. 94
+
+\noindent\textbf{Proposition 5.30.}\enspace{}If $R$ is an $n$-ary $\Sigma_{m}$ -relation with $n > 1$ and $m > 0$, and if $S = \{(x_0, \ldots, x_{n-2}) : \exists y \in \omega(x_0, \ldots, x_{n-2}, y) \in R\}$, then $S \in \Sigma_m$. Similarly with $\Pi_m$ and $\forall$.
+\par
+% Source PDF p. 94
+
+\noindent\textbf{Proposition 5.31.}\enspace{}If $R$ is an $n$-ary $\Sigma_{m}$ -relation, then so are the two relations
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{l} S = \{(x_{0}, \ldots , x_{n - 1}): \exists y <   x_{n - 1} [ (x_{0}, \ldots , x_{n - 2}, y) \in R ], \\
+  T = \{(x_{0}, \ldots , x_{n - 1}): \forall y <   x_{n - 1} [ (x_{0}, \ldots , x_{n - 2}, y) \in R ]. \end{array}}
+\]
+
+Similarly for $\Pi_{m}$ and $\Delta_{m}$.
+
+\noindent\textsc{Proof}.\enspace{}Again we prove all cases simultaneously by induction on m. The case m = 0 is trivial. Assume that all of the statements are true for m. We take one typical case for $m + 1$:
+
+Let $R$ be an $n$-ary $\Sigma_{m+1}$ -relation, and let $T$ be as above. By 5.25, let $R'$ be a $\Pi_m$ -relation such that for all $x_0, \ldots, x_{n-1} \in \omega$,
+
+\[
+\BookDisplay{\linewidth}{\left(x_{0}, \dots , x_{n - 1}\right) \in R \quad \text{ iff } \exists z \in \omega [ (x_{0}, \dots , x_{n - 1}, z) \in R^{\prime} ].}
+\]
+
+Clearly, then, it suffices to show that for all $x_0, \ldots, x_{n-1} \in \omega$,
+
+\[
+\BookDisplay{\dimexpr\linewidth-5em\relax}{\forall y <   x_{n - 1} \exists z \in \omega [ (x_{0}, \dots , x_{n - 2}, y, z) \in R^{\prime} ]}
+\tag{1}
+\]
+
+\[
+\BookDisplay{\linewidth}{\text{ iff } \exists z \in \omega \forall y <   x_{n - 1} [ (x_{0}, \dots , x_{n - 2}, y, (z)_{y}) \in R^{\prime} ].}
+\]
+
+% Source PDF p. 95
+
+Clearly the right side of (1) implies the left side. If the left side holds, choose for each $y < x_{n-1}$ an integer $w_y \in \omega$ such that $(x_0, \ldots, x_{n-2}, y, w_y) \in R'$, and let $z = \Pi_{y < x(n-1)} p_y^{w_y}$; clearly then $z$ is as desired in the right side of (1).
+
+The following proposition is obvious:
+\par
+% Source PDF p. 95
+
+\noindent\textbf{Proposition 5.32.}\enspace{}If $R$ is an $n$-ary relation, then $R \in \Sigma_m$ iff $^n\omega \sim R \in \Pi_m$.
+\par
+% Source PDF p. 95
+
+\noindent\textbf{Proposition 5.33.}\enspace$\Sigma_{m} \cup \Pi_{m} \subseteq \Delta_{m+1}$.
+
+\noindent\textsc{Proof}.\enspace{}Let $R \in \Sigma_m$, say $R$ is $n$-ary. Let $S = \{(x_0, \ldots, x_n) : (x_0, \ldots, x_{n-1}) \in R\}$. Then $S \in \Sigma_m$ by 5.26 and 5.27. Clearly $R = \{(x_0, \ldots, x_{n-1}) : \forall y \in \omega[(x_0, \ldots, x_{n-1}, y) \in S]\}$, so $R \in \Pi_{m+1}$. Thus $\Sigma_m \subseteq \Pi_{m+1}$, and similarly $\Pi_m \subseteq \Sigma_{m+1}$. An easy inductive argument shows that $\Sigma_m \subseteq \Sigma_{m+1}$ and $\Pi_m \subseteq \Pi_{m+1}$.
+
+We will return to the following important result several times later on:
+\par
+% Source PDF p. 95
+
+\noindent\textbf{Theorem 5.34.}\enspace$\Delta_1 = \Delta_0$.
+
+\noindent\textsc{Proof}.\enspace{}We know that $\Delta_0 \subseteq \Delta_1$. Suppose $R \in \Delta_1$, say $R$ is $n$-ary. Then there are recursive $S$, $T((n + 1)$-ary) such that for all $x_0, \ldots, x_{n-1} \in \omega$,
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{l l} (x_{0}, \ldots , x_{n - 1}) \in R & \text{ iff } \exists y [ (x_{0}, \ldots , x_{n - 1}, y) \in S ] \\
+  & \text{ iff } \forall y [ (x_{0}, \ldots , x_{n - 1}, y) \in T ]. \end{array}}
+\]
+
+Hence, as is easily seen,
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{l} \chi_{R} (x_{0}, \ldots , x_{n - 1}) \\
+  \qquad = \chi_{S} (x_{0}, \ldots , x_{n - 1}, \mu y [ (x_{0}, \ldots , x_{n - 1}, y) \in S \text{or} (x_{0}, \ldots , x_{n - 1}, y) \notin T ]), \end{array}}
+\]
+
+so $R$ is recursive.
+
+Intuitively, to determine whether or not $(x_{0},\ldots,x_{n-1})\in R$ we check in succession $(x_{0},\ldots,x_{n-1},0)$, $(x_{0},\ldots,x_{n-1},1)$, $\ldots$ for membership in S and T. Eventually one of these is in S (hence $(x_{0},\ldots,x_{n-1})\in R$), or else one of them fails to be in T (hence $(x_{0},\ldots,x_{n-1})\notin R$).
+
+Now we extend our normal form results up into the arithmetical hierarchy:
+\par
+% Source PDF p. 95
+
+\noindent\textbf{Theorem 5.35.}\enspace{}For $m, n > 0$ there is an $(n + 1)$-ary $\Sigma_{m}$ -relation $R_{m}^{n}$ with the following properties:
+
+(i) for every $n$-ary $\Sigma_{m}$ -relation $S$ there is an $e \in \omega$ such that $S = \{(x_0, \ldots, x_{n-1}) : (e, x_0, \ldots, x_{n-1}) \in R_m^n\}$;
+
+(ii) for every $n$-ary $\Pi_m$ -relation $S$ there is an $e \in \omega$ such that $S = \{(x_0, \ldots, x_{n-1}) : (e, x_0, \ldots, x_{n-1}) \notin R_m^n\}$.
+
+\noindent\textsc{Proof}.\enspace{}We construct $R_{m}^{n}$ by recursion on $m$. Let
+
+\[
+\BookDisplay{\linewidth}{R_{1}^{n} = \{(x_{0}, \dots , x_{n}): \exists y \in \omega [ (x_{0}, \dots , x_{n}, y) \in \mathrm{T}_{n} ] \}.}
+\]
+
+% Source PDF p. 96
+
+If $R_{m}^{n}$ has been defined for all $n$, let
+
+\[
+\BookDisplay{\linewidth}{R_{m + 1}^{n} = \left\{\left(x_{0}, \dots , x_{n}\right): \exists y \in \omega \left[ \left(x_{0}, \dots , x_{n}, y\right) \notin R_{m}^{n + 1} \right] \right\}.}
+\]
+
+It is easily seen by induction on $m$, using 5.23, that the desired conditions hold.
+\par
+% Source PDF p. 96
+
+\noindent\textbf{Theorem 5.36}\enspace(Hierarchy theorem). For any $m, n > 0$ there exists an $n$-ary relation $T \in \Sigma_m \sim \Pi_m$. Hence $^n\omega \sim T \in \Pi_m \sim \Sigma_m$. Furthermore, there is an $n$-ary relation $W \in \Delta_{m+1} \sim (\Sigma_m \cup \Pi_m)$.
+
+\noindent\textsc{Proof}.\enspace{}Let $R_{m}^{n}$ be as in 5.35. Let
+
+\[
+\BookDisplay{\linewidth}{T = \left\{\left(x_{0}, \dots , x_{n - 1}\right): \left(x_{0}, x_{0}, x_{1}, x_{2}, \dots , x_{n - 1}\right) \in R_{m}^{n} \right\}.}
+\]
+
+Thus $T \in \Sigma_m$. If $T \in \Pi_m$, by 5.35 choose $e \in \omega$ so that $T = \{(x_0, \ldots, x_{n-1}) : (e, x_0, \ldots, x_{n-1}) \notin R_m^n\}$. Then
+
+\[
+\BookDisplay{\linewidth}{e^{(n + 1)} \in R_{m}^{n} \quad \text{ iff } e^{(n)} \in T \quad \text{ iff } e^{(n+1)} \notin R_{m}^{n},}
+\]
+
+a contradiction. Thus $T \notin \Pi_{m}$.
+
+For the second part of the theorem, let $T$ be as in the first part. Set
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{c} W = \{(x_{0}, \ldots , x_{n - 1}): ((x_{0})_{0}, (x_{1})_{0}, \ldots , (x_{n - 1})_{0}) \notin T \qquad \text{ and } \\
+  ((x_{0})_{1}, (x_{1})_{1}, \ldots , (x_{n - 1})_{1}) \in T \}. \end{array}}
+\]
+
+Now $T$, $^n\omega \sim T \in \Delta_{m+1}$ by 5.33, so $W \in \Delta_{m+1}$. Suppose $W \in \Sigma_m$. Choose $(t_0, \ldots, t_{n-1}) \in T$ ($T$ is obviously nonempty since $0 \in \Pi_m$). For any $x_0, \ldots, x_{n-1} \in \omega$ we have
+
+\[
+\BookDisplay{\linewidth}{\left(x_{0}, \dots , x_{n - 1}\right) \notin T \quad \text{ iff } \left(2^{x0}\cdot 3^{t0}, \dots , 2^{x (n - 1)} \cdot 3^{t (n - 1)}\right) \in W,}
+\]
+
+so $^n\omega \sim T \in \Sigma_m$, contradiction. Similarly, $W \in \Pi_m$ leads to a contradiction.\hfill$\square$
+
+Thus the arithmetical hierarchy appears as in the following diagram, where the lines indicate proper inclusions:
+
+\begin{center}
+\includegraphics[width=\linewidth,height=.76\textheight,keepaspectratio]{images/8d59fcc8e4dda1c63e1a396efba4e41fcde63cd0dd7a68d630f71d43ff773dc7.jpg}
+
+\end{center}
+
+% Source PDF p. 97
+

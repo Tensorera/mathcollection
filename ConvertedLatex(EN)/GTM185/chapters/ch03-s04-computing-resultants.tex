@@ -1,0 +1,354 @@
+\section*{§4 Computing Resultants}\addcontentsline{toc}{section}{§4 Computing Resultants}
+% Source PDF p. 113
+
+Our next task is to discuss methods for computing resultants. While Theorem (3.4) allows one to compute resultants inductively (see Exercise 5 of §3 for an example), it is useful to have other tools for working with resultants. In this section, we will give some further formulas for the resultant and then discuss the practical aspects of computing $Res_{d_{0},\ldots,d_{n}}$. We will begin by generalizing the method used in Proposition (2.10) to find a formula for $Res_{1,1,2}$. Recall that the essence of what we did in (2.11) was to multiply each equation by appropriate monomials so that we got a square matrix whose determinant we could take.
+
+% Source PDF p. 114
+
+To do this in general, suppose we have $F_{0},\ldots,F_{n}\in\mathbb{C}[x_{0},\ldots,x_{n}]$ of total degrees $d_{0},\ldots,d_{n}$. Then set
+
+\[
+d = \sum_ {i = 0} ^ {n} (d _ {i} - 1) + 1 = \sum_ {i = 0} ^ {n} d _ {i} - n.
+\]
+
+For instance, when $(d_{0}, d_{1}, d_{2}) = (1, 1, 2)$ as in the example in Section 2, one computes that d = 2, which is precisely the degree of the monomials on the left hand side of the equations following (2.11).
+\par
+% Source PDF p. 114
+
+\begin{exercise}
+\textbf{Exercise 1.} Monomials of total degree d have the following special property which will be very important below: each such monomial is divisible by $x_{i}^{d_{i}}$ for at least one i between 0 and n. Prove this. Hint: Argue by contradiction.
+
+\end{exercise}
+Now take the monomials $x^{\alpha} = x_{0}^{a_{0}} \cdots x_{n}^{a_{n}}$ of total degree d and divide them into $n + 1$ sets as follows:
+
+\[
+\begin{array}{c} S _ {0} = \{x ^ {\alpha}: | \alpha | = d, x _ {0} ^ {d _ {0}} \text {divides} x ^ {\alpha} \} \\ S _ {1} = \{x ^ {\alpha}: | \alpha | = d, x _ {0} ^ {d _ {0}} \text {doesn't divide} x ^ {\alpha} \text {but} x _ {1} ^ {d _ {1}} \text {does} \} \\ \vdots \\ S _ {n} = \{x ^ {\alpha}: | \alpha | = d, x _ {0} ^ {d _ {0}}, \ldots , x _ {n - 1} ^ {d _ {n - 1}} \text {don't divide} x ^ {\alpha} \text {but} x _ {n} ^ {d _ {n}} \text {does} \}. \end{array}
+\]
+
+By Exercise 1, every monomial of total degree d lies in one of $S_{0}, \ldots, S_{n}$. Note also that these sets are mutually disjoint. One observation we will need is the following:
+
+\[
+\text {   if   } x ^ {\alpha} \in S _ {i}, \text {   then   we   can   write   } x ^ {\alpha} = x _ {i} ^ {d _ {i}} \cdot x ^ {\alpha} / x _ {i} ^ {d _ {i}}.
+\]
+
+Notice that $x^{\alpha} / x_{i}^{d_{i}}$ is a monomial of total degree $d - d_{i}$ since $x^{\alpha} \in S_{i}$.
+\par
+% Source PDF p. 114
+
+\begin{exercise}
+\textbf{Exercise 2.} When $(d_{0}, d_{1}, d_{2}) = (1, 1, 2)$, show that $S_{0} = \{x^{2}, xy, xz\}$, $S_{1} = \{y^{2}, yz\}$, and $S_{2} = \{z^{2}\}$, where we are using x, y, z as variables. Write down all of the $x^{\alpha}/x_{i}^{d_{i}}$ in this case and see if you can find these monomials in the equations (2.11).
+\end{exercise}
+\par
+% Source PDF p. 114
+
+\begin{exercise}
+\textbf{Exercise 3.} Prove that the number of monomials in $S_{n}$ is exactly $d_{0}\cdots d_{n-1}$. This fact will play an extremely important role in what follows. Hint: Given integers $a_{0},\ldots,a_{n-1}$ with $0\leq a_{i}\leq d_{i}-1$, prove that there is a unique $a_{n}$ such that $x_{0}^{a_{0}}\cdots x_{n}^{a_{n}}\in S_{n}$. Exercise 1 will also be useful.
+
+% Source PDF p. 115
+
+\end{exercise}
+Now we can write down a system of equations that generalizes (2.11). Namely, consider the equations
+
+\[
+\begin{array}{c l} x ^ {\alpha} / x _ {0} ^ {d _ {0}} \cdot F _ {0} = 0 & \text {for all} x ^ {\alpha} \in S _ {0} \\ \vdots \\ x ^ {\alpha} / x _ {n} ^ {d _ {n}} \cdot F _ {n} = 0 & \text {for all} x ^ {\alpha} \in S _ {n}. \end{array}\tag{4.1}
+\]
+\par
+% Source PDF p. 115
+
+\begin{exercise}
+\textbf{Exercise 4.} When $(d_{0}, d_{1}, d_{2}) = (1, 1, 2)$, check that the system of equations given by (4.1) is exactly what we wrote down in (2.11).
+
+\end{exercise}
+Since $F_{i}$ has total degree $d_{i}$, it follows that $x^{\alpha}/x_{i}^{d_{i}} \cdot F_{i}$ has total degree d. Thus each polynomial on the left side of (4.1) can be written as a linear combination of monomials of total degree d. Suppose that there are N such monomials. (In the exercises at the end of the section, you will show that N equals the binomial coefficient $\binom{d+n}{n}$ .) Then observe that the total number of equations is the number of elements in $S_{0} \cup \cdots \cup S_{n}$, which is also N. Thus, regarding the monomials of total degree d as unknowns, we get a system of N linear equations in N unknowns.
+
+\textbf{(4.2) Definition.} The determinant of the coefficient matrix of the $N \times N$ system of equations given by (4.1) is denoted $D_{n}$.
+
+For example, if we have
+
+\[
+\begin{array}{r l} & F _ {0} = a _ {1} x + a _ {2} y + a _ {3} z = 0 \\ & F _ {1} = b _ {1} x + b _ {2} y + b _ {3} z = 0 \\ & F _ {2} = c _ {1} x ^ {2} + c _ {2} y ^ {2} + c _ {3} z ^ {2} + c _ {4} x y + c _ {5} x z + c _ {6} y z = 0, \end{array}\tag{4.3}
+\]
+
+then the equations following (2.11) imply that
+
+\[
+D _ {2} = \det \left( \begin{array}{c c c c c c} a _ {1} & 0 & 0 & a _ {2} & a _ {3} & 0 \\ 0 & a _ {2} & 0 & a _ {1} & 0 & a _ {3} \\ 0 & 0 & a _ {3} & 0 & a _ {1} & a _ {2} \\ 0 & b _ {2} & 0 & b _ {1} & 0 & b _ {3} \\ 0 & 0 & b _ {3} & 0 & b _ {1} & b _ {2} \\ c _ {1} & c _ {2} & c _ {3} & c _ {4} & c _ {5} & c _ {6} \end{array} \right).\tag{4.4}
+\]
+\par
+% Source PDF p. 115
+
+\begin{exercise}
+\textbf{Exercise 5.} When we have polynomials $F_{0}, F_{1} \in C[x, y]$ as in (1.6), show that the coefficient matrix of (4.1) is exactly the transpose of the matrix (1.2). Thus, $D_{1} = \operatorname{Res}(F_{0}, F_{1})$ in this case.
+
+\end{exercise}
+Here are some general properties of $D_{n}$:
+\par
+% Source PDF p. 116
+
+\begin{exercise}
+\textbf{Exercise 6.} Since $D_{n}$ is the determinant of the coefficient matrix of (4.1), it is clearly a polynomial in the coefficients of the $F_{i}$.
+
+a. For a fixed i between 0 and n, show that $D_{n}$ is homogeneous in the coefficients of $F_{i}$ of degree equal to the number $\mu_{i}$ of elements in $S_{i}$. Hint: Show that replacing $F_{i}$ by $\lambda F_{i}$ has the effect of multiplying a certain number (how many?) equations of (4.1) by $\lambda$. How does this affect the determinant of the coefficient matrix?
+
+b. Use Exercise 3 to show that $D_{n}$ has degree $d_{0}\cdots d_{n-1}$ as a polynomial in the coefficients of $F_{n}$. Hint: If you multiply each coefficient of $F_{n}$ by $\lambda\in C$, show that $D_{n}$ gets multiplied by $\lambda^{d_{0}\cdots d_{n-1}}$.
+
+c. What is the total degree of $D_{n}$? Hint: Exercise 19 will be useful.
+\end{exercise}
+\par
+% Source PDF p. 116
+
+\begin{exercise}
+\textbf{Exercise 7.} In this exercise, you will prove that $D_{n}$ is divisible by the resultant.
+
+a. Prove that $D_{n}$ vanishes whenever $F_{0} = \cdots = F_{n} = 0$ has a nontrivial solution. Hint: If the $F_{i}$ all vanish at $(c_{0}, \ldots, c_{n}) \neq (0, \ldots, 0)$, then show that the monomials of total degree d in $c_{0}, \ldots, c_{n}$ give a nontrivial solution of (4.1).
+
+b. Using the notation from the end of §2, we have $\mathbf{V}(\mathrm{Res}) \subset \mathbb{C}^N$, where $\mathbb{C}^N$ is the affine space whose variables are the coefficients $u_{i,\alpha}$ of $F_0, \ldots, F_n$. Explain why part a implies that $D_n$ vanishes on $\mathbf{V}(\mathrm{Res})$.
+
+c. Adapt the argument of Proposition (2.10) to prove that $D_{n} \in \langle \mathrm{Res} \rangle$, so that Res divides $D_{n}$.
+\end{exercise}
+\par
+% Source PDF p. 116
+
+Exercise 7 shows that we are getting close to the resultant, for it enables us to write
+
+\[
+D _ {n} = \mathrm{Res} \cdot \mathrm{extraneousfactor}.\tag{4.5}
+\]
+
+We next show that the extraneous factor doesn't involve the coefficients of $F_{n}$ and in fact uses only some of the coefficients of $F_{0},\ldots ,F_{n - 1}$.
+
+\textbf{(4.6) Proposition.} The extraneous factor in (4.5) is an integer polynomial in the coefficients of $\overline{F}_{0},\ldots,\overline{F}_{n-1}$, where $\overline{F}_{i}=F_{i}(x_{0},\ldots,x_{n-1},0)$. PROOF. Since $D_{n}$ is a determinant, it is a polynomial in $Z[u_{i,\alpha}]$, and we also know that $Res\in Z[u_{i,\alpha}]$. Exercise 7 took place in $C[u_{i,\alpha}]$ (because of the Nullstellensatz), but in fact, the extraneous factor (let's call it $E_{n}$) must lie in $Q[u_{i,\alpha}]$ since dividing $D_{n}$ by Res produces at worst rational coefficients. Since Res is irreducible in $Z[u_{i,\alpha}]$, standard results about polynomial rings over Z imply that $E_{n}\in Z[u_{i,\alpha}]$ (see Exercise 20 for details).
+
+Since $D_{n} = \operatorname{Res} \cdot E_{n}$ is homogeneous in the coefficients of $F_{n}$, Exercise 20 at the end of the section implies that Res and $E_{n}$ are also homogeneous in these coefficients. But by Theorem (3.1) and Exercise 6, both Res and $D_{n}$ have degree $d_{0} \cdots d_{n-1}$ in the coefficients of $F_{n}$. It follows immediately that $E_{n}$ has degree zero in the coefficients of $F_{n}$, so that it depends only on the coefficients of $F_{0}, \ldots, F_{n-1}$.
+
+% Source PDF p. 117
+
+To complete the proof, we must show that $E_{n}$ depends only on the coefficients of the $\overline{F}_{i}$. This means that coefficients of $F_{0},\ldots,F_{n-1}$ with $x_{n}$ to a positive power don't appear in $E_{n}$. To prove this, we use the following clever argument of Macaulay (see [Mac1]). As above, we think of Res, $D_{n}$ and $E_{n}$ as polynomials in the $u_{i,\alpha}$, and we define the weight of $u_{i,\alpha}$ to be the exponent $a_{n}$ of $x_{n}$ (where $\alpha=(a_{0},\ldots,a_{n})$). Then, the weight of a monomial in the $u_{i,\alpha}$, say $u_{i_{1},\alpha_{1}}^{m_{1}}\cdots u_{i_{l},\alpha_{l}}^{m_{l}}$, is defined to be the sum of the weights of each $u_{i_{j},\alpha_{j}}$ multiplied by the corresponding exponents. Finally, a polynomial in the $u_{i,\alpha}$ is said to be isobaric if every term in the polynomial has the same weight.
+
+In Exercise 23 at the end of the section, you will prove that every term in $D_{n}$ has weight $d_{0}\cdots d_{n}$, so that $D_{n}$ is isobaric. The same exercise will show that $D_{n} = Res \cdot E_{n}$ implies that Res and $E_{n}$ are isobaric and that the weight of $D_{n}$ is the sum of the weights of Res and $E_{n}$. Hence, it suffices to prove that $E_{n}$ has weight zero (be sure you understand this). To simplify notation, let $u_{i}$ be the variable representing the coefficient of $x_{i}^{d_{i}}$ in $F_{i}$. Note that $u_{0}, \ldots, u_{n-1}$ have weight zero while $u_{n}$ has weight $d_{n}$. Then Theorems (2.3) and (3.1) imply that one of the terms of Res is
+
+\[
+\pm u _ {0} ^ {d _ {1} \dots d _ {n}} u _ {1} ^ {d _ {0} d _ {2} \dots d _ {n}} \cdot \cdot \cdot u _ {n} ^ {d _ {0} \dots d _ {n - 1}}
+\]
+
+(see Exercise 23). This term has weight $d_{0} \cdots d_{n}$, which shows that the weight of Res is $d_{0} \cdots d_{n}$. We saw above that $D_{n}$ has the same weight, and it follows that $E_{n}$ has weight zero, as desired. \ensuremath{\square}
+
+Although the extraneous factor in $(4.5)$ involves fewer coefficients than the resultant, it can have a very large degree, as shown by the following example.
+\par
+% Source PDF p. 117
+
+\begin{exercise}
+\textbf{Exercise 8.} When $d_{i}=2$ for $0\leq i\leq4$, show that the resultant has total degree 80 while $D_{4}$ has total degree 420. What happens when $d_{i}=3$ for $0\leq i\leq4$? Hint: Use Exercises 6 and 19.
+
+\end{exercise}
+Notice that Proposition (4.6) also gives a method for computing the resultant: just factor $D_{n}$ into irreducibles, and the only irreducible factor in which all variables appear is the resultant! Unfortunately, this method is wildly impractical owing to the slowness of multivariable factorization (especially for polynomials as large as $D_{n}$).
+
+In the above discussion, the sets $S_{0},\ldots,S_{n}$ and the determinant $D_{n}$ depended on how the variables $x_{0},\ldots,x_{n}$ were ordered. In fact, the notation $D_{n}$ was chosen to emphasize that the variable $x_{n}$ came last. If we fix i between 0 and n-1 and order the variables so that $x_{i}$ comes last, then we get slightly different sets $S_{0},\ldots,S_{n}$ and a slightly different system of equations (4.1). We will let $D_{i}$ denote the determinant of this system of equations. (Note that there are many different orderings of the variables for which $x_{i}$ is the last. We pick just one when computing $D_{i}$ .)
+\par
+% Source PDF p. 118
+
+\begin{exercise}
+\textbf{Exercise 9.} Show that $D_{i}$ is homogeneous in the coefficients of each $F_{j}$ and in particular, is homogeneous of degree $d_{0}\cdots d_{i-1}d_{i+1}\cdots d_{n}$ in the coefficients of $F_{i}$.
+
+\end{exercise}
+We can now prove the following classical formula for Res.
+
+\textbf{(4.7) Proposition.} When $F_{0},\ldots,F_{n}$ are universal polynomials as at the end of §2, the resultant is the greatest common divisor of the polynomials $D_{0},\ldots,D_{n}$ in the ring $Z[u_{i,\alpha}]$, i.e.,
+
+\[
+\operatorname{Res} = \pm \operatorname{GCD} (D _ {0}, \dots , D _ {n}).
+\]
+
+\textbf{PROOF.} For each i, there are many choices for $D_{i}$ (corresponding to the $(n-1)!$ ways of ordering the variables with $x_{i}$ last). We need to prove that no matter which of the various $D_{i}$ we pick for each i, the greatest common divisor of $D_{0},\ldots,D_{n}$ is the resultant (up to a sign).
+
+By Exercise 7, we know that Res divides $D_{n}$, and the same is clearly true for $D_0, \ldots, D_{n-1}$. Furthermore, the argument used in the proof of Proposition (4.6) shows that $D_{i} = \operatorname{Res} \cdot E_{i}$, where $E_{i} \in \mathbb{Z}[u_{i,\alpha}]$ doesn't involve the coefficients of $F_{i}$. It follows that
+
+\[
+\operatorname{GCD} \left(D _ {0}, \dots , D _ {n}\right) = \operatorname{Res} \cdot \operatorname{GCD} \left(E _ {0}, \dots , E _ {n}\right).
+\]
+
+Since each $E_{i}$ doesn't involve the variables $u_{i,\alpha}$, the GCD on the right must be constant, i.e., an integer. However, since the coefficients of $D_{n}$ are relatively prime (see Exercise 10 below), this integer must be $\pm 1$, and we are done. Note that GCD's are only determined up to invertible elements, and in $\mathbb{Z}[u_{i,\alpha}]$, the only invertible elements are $\pm 1$.
+\par
+% Source PDF p. 118
+
+\begin{exercise}
+\textbf{Exercise 10.} Show that $D_{n}(x_{0}^{d_{0}},\ldots,x_{n}^{d_{n}})=\pm1$, and conclude that as a polynomial in $Z[u_{i,\alpha}]$, the coefficients of $D_{n}$ are relatively prime. Hint: If you order the monomials of total degree d appropriately, the matrix of (4.1) will be the identity matrix when $F_{i}=x_{i}^{d_{i}}$.
+
+\end{exercise}
+While the formula of Proposition (4.7) is very pretty, it is not particularly useful in practice. This brings us to our final resultant formula, which will tell us exactly how to find the extraneous factor in (4.5). The key idea, due to Macaulay, is that the extraneous factor is in fact a minor (i.e., the determinant of a submatrix) of the $N \times N$ matrix from (4.1). To describe this minor, we need to know which rows and columns of the matrix to delete. Recall also that we can label the rows and columns of the matrix of (4.1) using all monomials of total degree $d = \sum_{i=0}^{n} d_i - n$. Given such a monomial $x^\alpha$, Exercise 1 implies that $x_i^{d_i}$ divides $x^\alpha$ for at least one i.
+
+\textbf{(4.8) Definition.} Let $d_0, \ldots, d_n$ and $d$ be as usual.
+
+a. A monomial $x^{\alpha}$ of total degree $d$ is reduced if $x_{i}^{d_{i}}$ divides $x^{\alpha}$ for exactly one $i$.
+
+% Source PDF p. 119
+
+b. $D_{n}^{\prime}$ is the determinant of the submatrix of the coefficient matrix of (4.1) obtained by deleting all rows and columns corresponding to reduced monomials $x^{\alpha}$.
+\par
+% Source PDF p. 119
+
+\begin{exercise}
+\textbf{Exercise 11.} When $(d_{0}, d_{1}, d_{2}) = (1, 1, 2)$, we have d = 2. Show that all monomials of degree 2 are reduced except for xy. Then show that the $D_{3}^{\prime} = a_{1}$ corresponding to the submatrix (4.4) obtained by deleting everything but row 2 and column 4.
+\end{exercise}
+\par
+% Source PDF p. 119
+
+\begin{exercise}
+\textbf{Exercise 12.} Here are some properties of reduced monomials and $D_n'$. a. Show that the number of reduced monomials is equal to
+
+\[
+\sum_ {j = 0} ^ {n} d _ {0} \dots d _ {j - 1} d _ {j + 1} \dots d _ {n}.
+\]
+
+\textbf{Hint:} Adapt the argument used in Exercise 3.
+
+b. Show that $D_n'$ has the same total degree as the extraneous factor in (4.5) and that it doesn't depend on the coefficients of $F_n$. Hint: Use part a and note that all monomials in $S_n$ are reduced.
+
+\end{exercise}
+Macaulay's observation is that the extraneous factor in (4.5) is exactly $D_n'$ up to a sign. This gives the following formula for the resultant as a quotient of two determinants.
+
+\textbf{(4.9) Theorem.} When $F_0, \ldots, F_n$ are universal polynomials, the resultant is given by
+
+\[
+\mathrm{Res} = \pm \frac {D _ {n}}{D _ {n} ^ {\prime}}.
+\]
+
+Further, if $k$ is any field and $F_0, \ldots, F_n \in k[x_0, \ldots, x_n]$, then the above formula for Res holds whenever $D_n' \neq 0$.
+
+\textbf{PROOF.} This is proved in Macaulay's paper [Mac2]. For a modern proof, see [Jou2].
+\par
+% Source PDF p. 119
+
+\begin{exercise}
+\textbf{Exercise 13.} Using $x_0, x_1, x_2$ as variables with $x_0$ regarded as last, write $\mathrm{Res}_{1,2,2}$ as a quotient $D_0 / D_0'$ of two determinants and write down the matrices involved (of sizes $10 \times 10$ and $2 \times 2$ respectively). The reason for using $D_0 / D_0'$ instead of $D_2 / D_2'$ will become clear in Exercise 2 of §5. A similar example is worked out in detail in [BGW].
+
+\end{exercise}
+While Theorem (4.9) applies to all resultants, it has some disadvantages. In the universal case, it requires dividing two very large polynomials, which can be very time consuming, and in the numerical case, we have the awkward situation where both $D_{n}^{\prime}$ and $D_{n}$ vanish, as shown by the following exercise.
+\par
+% Source PDF p. 120
+
+\begin{exercise}
+\textbf{Exercise 14.} Give an example of polynomials of degrees 1, 1, 2 for which the resultant is nonzero yet the determinants $D_{2}$ and $D_{2}^{\prime}$ both vanish. Hint: See Exercise 10.
+
+\end{exercise}
+Because of this phenomenon, it would be nice if the resultant could be expressed as a single determinant, as happens with $Res_{l,m}$. It is not known if this is possible in general, though many special cases have been found. We saw one example in the formula (2.8) for $Res_{2,2,2}$. This can be generalized (in several ways) to give formulas for $Res_{l,l,l}$ and $Res_{l,l,l,l}$ when $l \geq 2$ (see [GKZ], Chapter 3, §4 and Chapter 13, §1, and [Sal], Arts. 90 and 91). As an example of these formulas, the following exercise will show how to express $Res_{l,l,l}$ as a single determinant of size $2l^{2} - l$ when $l \geq 2$.
+\par
+% Source PDF p. 120
+
+\begin{exercise}
+\textbf{Exercise 15.} Suppose that $F_0, F_1, F_2 \in \mathbb{C}[x, y, z]$ have total degree $l \geq 2$. Before we can state our formula, we need to create some auxiliary equations. Given nonnegative integers $a, b, c$ with $a + b + c = l - 1$, show that every monomial of total degree $l$ in $x, y, z$ is divisible by either $x^{a+1}, y^{b+1}$, or $z^{c+1}$, and conclude that we can write $F_0, F_1, F_2$ in the form
+
+\[
+\begin{array}{r l} & F _ {0} = x ^ {a + 1} P _ {0} + y ^ {b + 1} Q _ {0} + z ^ {c + 1} R _ {0} \\ & F _ {1} = x ^ {a + 1} P _ {1} + y ^ {b + 1} Q _ {1} + z ^ {c + 1} R _ {1} \\ & F _ {2} = x ^ {a + 1} P _ {2} + y ^ {b + 1} Q _ {2} + z ^ {c + 1} R _ {2}. \end{array}\tag{4.10}
+\]
+
+There may be many ways of doing this. We will regard $F_0, F_1, F_2$ as universal polynomials and pick one particular choice for (4.10). Then set
+
+\[
+F _ {a, b, c} = \det \left( \begin{array}{c c c} P _ {0} & Q _ {0} & R _ {0} \\ P _ {1} & Q _ {1} & R _ {1} \\ P _ {2} & Q _ {2} & R _ {2} \end{array} \right).
+\]
+
+You should check that $F_{a,b,c}$ has total degree $2l - 2$.
+
+Then consider the equations
+
+\[
+x ^ {\alpha} \cdot F _ {0} = 0, \qquad x ^ {\alpha} \mathrm{oftotaldegree} l - 2\tag{4.11}
+\]
+
+\[
+x ^ {\alpha} \cdot F _ {1} = 0, \qquad x ^ {\alpha} \text {   of   total   degree   } l - 2
+\]
+
+\[
+x ^ {\alpha} \cdot F _ {2} = 0, \qquad x ^ {\alpha} \mathrm{oftotaldegree} l - 2
+\]
+
+\[
+F _ {a, b, c} = 0, \qquad x ^ {a} y ^ {b} z ^ {c} \text {   of   total   degree   } l - 1.
+\]
+
+Each polynomial on the left hand side has total degree 2l - 2, and you should prove that there are $2l^{2} - l$ monomials of this total degree. Thus we can regard the equations in (4.11) as having $2l^{2} - l$ unknowns. You should also prove that the number of equations is $2l^{2} - l$. Thus the coefficient matrix of (4.11), which we will denote $C_{l}$, is a $(2l^{2} - l) \times (2l^{2} - l)$ matrix.
+
+In the following steps, you will prove that the resultant is given by
+
+\[
+\mathrm{Res} _ {l, l, l} (F _ {0}, F _ {1}, F _ {2}) = \pm \det (C _ {l}).
+\]
+
+% Source PDF p. 121
+
+a. If $(u,v,w)\neq (0,0,0)$ is a solution of $F_0 = F_1 = F_2 = 0$, show that $F_{a,b,c}$ vanishes at $(u,v,w)$. Hint: Regard (4.10) as a system of equations in unknowns $x^{a + 1},y^{b + 1},z^{c + 1}$.
+
+b. Use standard arguments to show that $\operatorname{Res}_{l,l,l}$ divides $\det(C_l)$.
+
+c. Show that $\det(C_{l})$ has degree $l^{2}$ in the coefficients of $F_{0}$. Show that the same is true for $F_{1}$ and $F_{2}$.
+
+d. Conclude that $\operatorname{Res}_{l,l,l}$ is a multiple of $\det(C_l)$.
+
+e. When $(F_0, F_1, F_2) = (x^l, y^l, z^l)$, show that $\det(C_l) = \pm 1$. Hint: Show that $F_{a,b,c} = x^{l-1-a}y^{l-1-b}z^{l-1-c}$ and that all monomials of total degree $2l - 2$ not divisible by $x^l, y^l, z^l$ can be written uniquely in this form. Then show that $C_l$ is the identity matrix when the equations and monomials in (4.11) are ordered appropriately.
+
+f. Conclude that $\operatorname{Res}_{l,l,l}(F_0, F_1, F_2) = \pm \det(C_l)$.
+\end{exercise}
+\par
+% Source PDF p. 121
+
+\begin{exercise}
+\textbf{Exercise 16.} Use Exercise 15 to compute the following resultants.
+
+a. $\operatorname{Res}(x^{2}+y^{2}+z^{2},xy+xz+yz,x^{2}+2xz+3y^{2}).$
+
+b. $\operatorname{Res}(st + su + tu + u^2(1 - x), st + su + t^2 + u^2(2 - y), s^2 + su + tu - u^2z)$, where the variables are $s, t, u$, and $x, y, z$ are part of the coefficients. Note that your answer should agree with what you found in Exercise 3 of §2.
+
+\end{exercise}
+Other determinantal formulas for resultants can be found in [DD], [SZ], and [WZ]. We should also mention that besides the quotient formula given in Theorem (4.9), there are other ways to represent resultants as quotients. These go under a variety of names, including Morley forms [Jou1], Bezoutians [ElM1], and Dixon matrices [KSY]. See [EmM] for a survey. Computer implementations of resultants are available in [Lew] (for the Dixon formulation of [KSY]) and [WEM] (for the Macaulay formulation of Theorem (4.9)). Also, the Maple package MR implementing Theorem (4.9) can be found at http://minimair.org/MR.mpl.
+
+We will end this section with a brief discussion of some of the practical aspects of computing resultants. All of the methods we've seen involve computing determinants or ratios of determinants. Since the usual formula for an $N \times N$ determinant involves $N!$ terms, we will need some clever methods for computing large determinants.
+
+As Exercise 16 illustrates, the determinants can be either numerical, with purely numerical coefficients (as in part a of the exercise), or symbolic, with coefficients involving other variables (as in part b). Let's begin with numerical determinants. In most cases, this means determinants whose entries are rational numbers, which can be reduced to integer entries by clearing denominators. The key idea here is to reduce modulo a prime $p$ and do arithmetic over the finite field $\mathbb{F}_p$ of the integers mod $p$. Computing the determinant here is easier since we are working over a field, which allows us to use standard algorithms from linear algebra (using row and column operations) to find the determinant. Another benefit is that we don't have to worry how big the numbers are getting (since we always reduce mod p). Hence we can compute the determinant mod p fairly easily. Then we do this for several primes $p_{1}, \ldots, p_{r}$ and use the Chinese Remainder Theorem to recover the original determinant. Strategies for how to choose the size and number of primes $p_{i}$ are discussed in [CM] and [Man2], and the sparseness properties of the matrices in Theorem (4.9) are exploited in [CKL].
+
+% Source PDF p. 122
+
+This method works fine provided that the resultant is given as a single determinant or a quotient where the denominator is nonzero. But when we have a situation like Exercise 14, where the denominator of the quotient is zero, something else is needed. One way to avoid this problem, due to Canny [Can1], is to prevent determinants from vanishing by making some coefficients symbolic. Suppose we have $F_0, \ldots, F_n \in \mathbb{Z}[x_0, \ldots, x_n]$. The determinants $D_n$ and $D_n'$ from Theorem (4.9) come from matrices we will denote $M_n$ and $M_n'$. Thus the formula of the theorem becomes
+
+\[
+\operatorname{Res} (F _ {0}, \dots , F _ {n}) = \pm \frac {\det (M _ {n})}{\det (M _ {n} ^ {\prime})}
+\]
+
+provided $\operatorname{det}(M_n') \neq 0$. When $\operatorname{det}(M_n') = 0$, Canny's method is to introduce a new variable $u$ and consider the resultant
+
+\[
+\operatorname{Res} (F _ {0} - u x _ {0} ^ {d _ {0}}, \dots , F _ {n} - u x _ {n} ^ {d _ {n}}).\tag{4.12}
+\]
+\par
+% Source PDF p. 122
+
+\begin{exercise}
+\textbf{Exercise 17.} Fix an ordering of the monomials of total degree $d$. Since each equation in (4.1) corresponds to such a monomial, we can order the equations in the same way. The ordering of the monomials and equations determines the matrices $M_{n}$ and $M_{n}^{\prime}$. Then consider the new system of equations we get by replacing $F_{i}$ by $F_{i} - u x_{i}^{d_{i}}$ in (4.1) for $0 \leq i \leq n$. a. Show that the matrix of the new system of equations is $M_{n} - u I$, where a. Show that the matrix of the new system of equations is $M_{n} - uI$, where $I$ is the identity matrix of the same size as $M_{n}$.
+
+b. Show that the matrix we get by deleting all rows and columns corresponding to reduced monomials, show that the matrix we get is $M_{n}^{\prime}-uI$ where I is the appropriate identity matrix.
+
+\end{exercise}
+This exercise shows that the resultant (4.12) is given by
+
+\[
+\operatorname{Res} (F _ {0} - u x _ {0} ^ {d _ {0}}, \dots , F _ {n} - u x _ {n} ^ {d _ {n}}) = \pm \frac {\det (M _ {n} - u I)}{\det (M _ {n} ^ {\prime} - u I)}
+\]
+
+since $\det(M_{n}^{\prime}-uI)\neq0$ (it is the characteristic polynomial of $M_{n}^{\prime}$). It follows that the resultant $\operatorname{Res}(F_{0},\ldots,F_{n})$ is the constant term of the polynomial obtained by dividing $\det(M_{n}-uI)$ by $\det(M_{n}^{\prime}-uI)$. In fact, as the following exercise shows, we can find the constant term directly from these polynomials:
+\par
+% Source PDF p. 122
+
+\begin{exercise}
+\textbf{Exercise 18.} Let F and G be polynomials in u such that F is a multiple of G. Let $G = b_{r}u^{r} + \text{higher order terms}$, where $b_{r} \neq 0$. Then $F = a_{r}u^{r} + \text{higher order terms}$. Prove that the constant term of F/G is $a_{r}/b_{r}$.
+
+% Source PDF p. 123
+
+\end{exercise}
+It follows that the problem of finding the resultant is reduced to computing the determinants $\det(M_{n}-uI)$ and $\det(M_{n}^{\prime}-uI)$. These are called generalized characteristic polynomials in [Can1].
+
+This brings us to the second part of our discussion, the computation of symbolic determinants. The methods described above for the numerical case don't apply here, so something new is needed. One of the most interesting methods involves interpolation, as described in [CM]. The basic idea is that one can reconstruct a polynomial from its values at a sufficiently large number of points. More precisely, suppose we have a symbolic determinant, say involving variables $u_0, \ldots, u_n$. The determinant is then a polynomial $D(u_0, \ldots, u_n)$. Substituting $u_i = a_i$, where $a_i \in \mathbb{Z}$ for $0 \leq i \leq n$, we get a numerical determinant, which we can evaluate using the above method. Then, once we determine $D(a_0, \ldots, a_n)$ for sufficiently many points $(a_0, \ldots, a_n)$, we can reconstruct $D(u_0, \ldots, u_n)$. Roughly speaking, the number of points chosen depends on the degree of $D$ in the variables $u_0, \ldots, u_n$. There are several methods for choosing points $(a_0, \ldots, a_n)$, leading to various interpolation schemes (Vandermonde, dense, sparse, probabilistic) which are discussed in [CM]. We should also mention that in the case of a single variable, there is a method of Manocha [Man2] for finding the determinant without interpolation.
+
+Now that we know how to compute resultants, it's time to put them to work. In the next section, we will explain how resultants can be used to solve systems of polynomial equations. We should also mention that a more general notion of resultant, called the sparse resultant, will be discussed in Chapter 7.
+\par
+

@@ -1,0 +1,46 @@
+\section*{The InfoUpdate Procedure}\addcontentsline{toc}{section}{The InfoUpdate Procedure}
+% Source PDF p. 537
+
+The following theorem gives the key InfoUpdate procedure of the BMS algorithm, showing how to produce $\text{Info}(k)$ from $\text{Info}(k-1)$. The correctness proof for this algorithm will complete the proof of Theorem (2.20). Note how many of the same facts used to develop the FRMV procedure also underlie the different updating steps performed here.
+
+\textbf{(3.11) Theorem.} Assume $\text{Info}(k-1) = (\sigma_{k-1}, F_{k-1}, \delta_{k-1}, G_{k-1})$ satisfies $\sigma_{k-1} = \min_{\gg}(\Sigma_{k-1})$, $\delta_{k-1} = \max_{\gg}(\Delta_{k-1})$, and for each $s \in \sigma_{k-1}$, $o(F_{k-1}(s)) = s$ and $\text{fail}_{e}(F_{k-1}(s)) > k-1$, and for each $c \in \delta_{k-1}$, $\text{span}_{e}(G_{k-1}(c)) = c$, $\text{fail}_{e}(G_{k-1}(c)) \leq k-1$, and $S_{e}(G_{k-1}(c)z_{c}) = 1$. Then the output of the InfoUpdate algorithm on the following page is the
+
+% Source PDF p. 538
+
+\begin{flushleft}\small
+correct Info(k), satisfying the above conditions, with k - 1 replaced by k everywhere.\par
+Input: Info(k - 1), R, a normalized basis $\{z_i\}$, Syn(k)\par
+Output: Info(k) = ($\sigma_k$, $F_k$, $\delta_k$, $G_k$)\par
+$\delta' := \emptyset$\par
+FOR $s \in \sigma_{k-1}$ DO\par
+IF $k \gg s$ THEN\par
+$\beta(s) := S_e(F_{k-1}(s)z_{k \ominus s})$\par
+IF $\beta(s) \neq 0$ and $k \ominus s \in \Sigma_{k-1}$ THEN\par
+$\delta' := \delta' \cup \{k \ominus s\}$ $\delta_k := \max_{\gg} (\delta' \cup \delta_{k-1})$ $\sigma_k := \min_{\gg} \{t \in \mathbb{Z}_{\geq 0} : \text{there is no } c \in \delta_k \text{ such that } c \gg t\}$\par
+FOR $c \in \delta_k$ DO\par
+IF $c \in \delta_{k-1}$ THEN\par
+$G_k(c) := G_{k-1}(c)$\par
+ELSE\par
+$G_k(c) := (\beta(k \ominus c))^{-1} F_{k-1}(k \ominus c)$\par
+FOR $t \in \sigma_k$ DO\par
+find $s \in \sigma_{k-1}$, $u$ such that $t = s \oplus u$\par
+IF there exist $c \in \delta_{k-1}$, $b \in \mathbb{Z}_{\geq 0}$ such that $k \ominus t = c \ominus b$ THEN\par
+$F_k(t) := F_{k-1}(s)z_u - \beta(s)G_{k-1}(c)z_b$\par
+ELSE\par
+$F_k(t) := F_{k-1}(s)z_u$\par
+\end{flushleft}
+\textbf{PROOF.} The first loop over $s \in \sigma_{k-1}$ is designed to find the $\gg$-maximal elements of $W_k$ using Proposition (3.2), part c. We claim that $\beta(s) \neq 0$ and $k \ominus s \in \Sigma_{k-1}$ if and only if $s \in \sigma_{k-1} \setminus \sigma_k$. First, if $s \in \sigma_{k-1} \setminus \sigma_k$, then $s \in \Delta_k \setminus \Delta_{k-1} = W_k$, hence $k \ominus s \in W_k \subset \Sigma_{k-1}$ by Proposition (3.2), part b. Moreover, $\beta(s) \neq 0$ follows easily since fl$_e(s) = k$ by part a of Proposition (3.2). Conversely, if $\beta(s) \neq 0$ and $k \ominus s \in \Sigma_{k-1}$, then $s \in \sigma_{k-1} \setminus \sigma_k$ by Corollary (3.3). The value $k \ominus s = \text{span}_e(F_{k-1}(s))$ is inserted into $\delta'$ for those $s$. After that first loop is complete, the set $\delta_{k-1} \cup \delta'$ contains the $\gg$-maximal elements of $\Delta_{k-1}$ and of $W_k = \Delta_k \setminus \Delta_{k-1}$. Hence the assignment for $\delta_k$ will yield max$\gg(\Delta_k)$. The assignment for $\sigma_k$ is correct since $\delta_k$ is the set of $\gg$-maximal elements of the delta-set $\Delta_k$, so $\Sigma_k = \{t \in \mathbb{Z}_{\geq 0} : \text{there is no } c \in \delta_k \text{ such that } c \gg t\}$. The idea for an algorithm for determining $\sigma_k$ from $\Delta_k$ is indicated in Exercise 13 of §2.
+
+% Source PDF p. 539
+
+The next loop over $c \in \delta_k$ produces $G_k(c)$ satisfying $\mathrm{span}_e(G_k(c)) = c$ and $\mathrm{faile}_e(G_k(c)) \leq k$. If $c \in \delta_{k-1}$, then by hypothesis $G_{k-1}(c)$ has span $c$ and fail at most $k - 1 < k$, so no change is necessary. On the other hand, if $c \in \delta_k \setminus \delta_{k-1}$, then $c$ is one of the $k \ominus s$ from $\delta'$ in the first loop and $F_{k-1}(k \ominus c) = F_{k-1}(s)$ has fail exactly $k$. Multiplying by $(\beta(k \ominus c))^{-1}$ normalizes $G_k(c)$ so that $S_e(G_k(c)z_{k\ominus c}) = 1$.
+
+Finally, the loop over $t \in \sigma_k$ produces $F_{k}(t)$ satisfying $o(F_{k}(t)) = t$ and $\mathrm{fail}_{e}(F_{k}(t)) > k$. For each such $t$, there exists $s \in \sigma_{k-1}$ and $u \geq 0$ such that $t = s \oplus u$ since $\sigma_{k} \subset \Sigma_{k-1}$. There are three cases here.
+
+First, assume $k \gg t$. This implies the condition in the if statement cannot be satisfied, so the else block will be executed. We have $o(F_{k-1}(s)z_u) = s \oplus u = t$. Moreover $\text{fail}_e(F_{k-1}(s)z_u) > k - 1$ by hypothesis and Exercise 8 of §2. It cannot equal $k$ since $k \gg t$, so there are no $g \in R$ with $o(F_{k-1}(s)z_u g) = k$. Therefore, $\text{fail}_e(F_{k-1}(s)z_u) > k$.
+
+Second, suppose $k \gg t$, but $t = s \oplus u \notin \sigma_{k-1}$. Then Proposition (3.4) implies $k \ominus t \in \Delta_{k-1}$. So $k \ominus t = c \ominus b$ for some $c \in \delta_{k-1}$ and $b \in \mathbb{Z}_{\geq 0}$, and the condition in the if statement will be true. Write $v = k \ominus t = c \ominus b$, so $k = s \oplus u \oplus v$ and $c = b \oplus v$. We must show first that $o(F_k(t)) = t$. We have $o(F_{k-1}(s)z_u) = s \oplus u = t$ as in the first case, so to show $o(F_k(t)) = t$, it suffices to see that $o(G_{k-1}(c)z_b) = o(G_{k-1}(c)) \oplus b < t$. But by hypothesis, $\text{fail}_e(G_{k-1}(c)) = o(G_{k-1}(c)) \oplus c \leq k - 1$. Therefore, $o(G_{k-1}(c)) \oplus c \oplus b < k \oplus b = t \oplus c$. It follows that $o(G_{k-1}(c)) \oplus b < t$ as desired. Next, we must show that $\text{fail}_e(F_k(t)) > k$. If the value of $\beta(s)$ computed in the first loop was zero, then $\text{fail}_e(F_{k-1}(s)) > k$. But then $F_k(t) = F_{k-1}(s)z_u$ has $\text{fail}_e(F_k(t)) > k$ by part a of Exercise 8 from §2. Hence to conclude this case, we can assume $\beta(s) \neq 0$, so $\text{fail}_e(F_{k-1}(s)) = k$. We have $k = t \oplus v$ and $t = s \oplus u$, so $\text{span}_e(F_{k-1}(s)z_u) = v = k \ominus t = c \ominus b$. However, $\text{span}_e(G_{k-1}(c)) = c$, so $\text{span}_e(G_{k-1}(c)z_b) = c \ominus b$ also. By part c of Exercise 3 of §2, some linear combination of $F_{k-1}(s)z_u$ and $G_{k-1}(c)z_b$ will have a larger span\_e value, hence fail\_e value > k. The appropriate linear combination uses the $\beta(s)$ computed in the first loop. Since $k \ominus s = u \oplus v$, and the $z_i$ are assumed to be a normalized basis, we have $o(z_u z_v - z_{k \ominus s}) < k \ominus s$ and $o(z_b z_v - z_c) < c$. So $S_e(F_{k-1}(s)(z_u z_v - z_{k \ominus s})) = 0$ and $S_e(G_{k-1}(c)(z_b z_v - z_c)) = 0$. It follows that $S_e(F_{k-1}(s)z_u z_v) = S_e(F_{k-1}(s)z_{k \ominus s}) = \beta(s)$, and $S_e(G_k(c)z_b z_v) = S_e(G_k(c)z_c) = 1$. Hence $S_e(F_k(t)z_v) = 0$, which shows fail\_e($F_k(t) > k$).
+
+Third, we must handle the case $k \gg t$ and $t \in \sigma_{k-1}$. In this case $s = t$ and $u = 0$. If $k \ominus t \in \Delta_{k-1}$, then the previous paragraph applies. If not, then $k \ominus t \in \Sigma_{k-1}$. This is precisely the case covered by Corollary (3.3), and $F_k(t) = F_{k-1}(t)$ has $\text{fail}_e(F_k(t)) > k$.
+\par
+

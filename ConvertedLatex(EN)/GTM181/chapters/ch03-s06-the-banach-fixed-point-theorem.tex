@@ -1,0 +1,184 @@
+\section*{3.6 The Banach Fixed Point Theorem}\addcontentsline{toc}{section}{3.6 The Banach Fixed Point Theorem}
+% Source PDF p. 55
+
+\noindent\textbf{Definition 3.41} Let U be a subset of a normed space X. An operator $A : U \to X$ is called a contraction operator if there exists a constant $q \in [0,1)$ such that
+\[
+\| A x - A y \| \leq q \| x - y \|
+\]
+for all $x, y \in U$. Each constant q satisfying this inequality is called a contraction number of the operator A.
+
+Frequently, we will call a contraction operator simply a contraction.
+
+\noindent\textbf{Remark 3.42} Each contraction operator is continuous.
+
+\noindent\emph{Proof.} This is trivial, since the convergence $\|x_{n}-x\|\to0$, $n\to\infty$, implies that $\|Ax_{n}-Ax\|\leq q\|x_{n}-x\|\to0$, $n\to\infty$. $\square$
+
+An operator $A: U \rightarrow X$ is called Lipschitz continuous with Lipschitz constant L if there exists a positive constant L such that
+\[
+\| A x - A y \| \leq L \| x - y \|
+\]
+for all $x, y \in U$. Thus, contraction operators are Lipschitz continuous operators with Lipschitz constant less than one.
+\par
+% Source PDF p. 55
+
+\noindent\textbf{Definition 3.43} An element $x$ of a normed space $X$ is called a fixed point of an operator $A: U \subset X \to X$ if
+\[
+A \symbfit{x} = \symbfit{x}.
+\]
+\par
+% Source PDF p. 55
+
+\noindent\textbf{Theorem 3.44} Each contraction operator has at most one fixed point.
+
+\noindent\emph{Proof.} Assume that x and y are two different fixed points of the contraction operator A. Then
+\[
+0 \neq \| x - y \| = \| A x - A y \| \leq q \| x - y \|,
+\]
+whence $1 \leq q$ follows. This is a contradiction to the fact that A is a contraction operator. $\square$
+\par
+% Source PDF p. 55
+
+\noindent\textbf{Theorem 3.45} (Banach) Let U be a complete subset of a normed space X and let $A: U \to U$ be a contraction operator. Then A has a unique fixed point.
+
+% Source PDF p. 56
+
+\noindent\emph{Proof.} Starting from an arbitrary element $x_0 \in U$ we define a sequence $(x_n)$ in $U$ by the recursion
+\[
+x_{n + 1} := A x_{n}, \quad n = 0, 1, 2, \dots .
+\]
+Then we have
+\[
+\left\| x_{n + 1} - x_{n} \right\| = \left\| A x_{n} - A x_{n - 1} \right\| \leq q \| x_{n} - x_{n - 1} \|,
+\]
+and from this we deduce by induction that
+\[
+\| x_{n + 1} - x_{n} \| \leq q^{n} \| x_{1} - x_{0} \|, \quad n = 1, 2, \ldots .
+\]
+Hence, for $m > n$, by the triangle inequality and the geometric series it follows that
+\[
+\left\| x_{n} - x_{m} \right\| \leq \left\| x_{n} - x_{n + 1} \right\| + \left\| x_{n + 1} - x_{n + 2} \right\| + \dots + \left\| x_{m - 1} - x_{m} \right\|\tag{3.12}
+\]
+\[
+\leq (q^{n} + q^{n + 1} + \dots + q^{m - 1}) \| x_{1} - x_{0} \| \leq \frac{q^{n}}{1 - q} \| x_{1} - x_{0} \|.
+\]
+Since $q^{n} \rightarrow 0$, $n \rightarrow \infty$, this implies that $(x_{n})$ is a Cauchy sequence, and therefore because U is complete there exists an element $x \in U$ such that $x_{n} \rightarrow x$, $n \rightarrow \infty$. Finally, the continuity of A from Remark 3.42 yields
+\[
+x = \lim_{n \rightarrow \infty} x_{n + 1} = \lim_{n \rightarrow \infty} A x_{n} = A x;
+\]
+i.e., x is a fixed point of A. That this fixed point is unique we have already settled by Theorem 3.44. $\square$
+
+The main importance of Banach's fixed point theorem in numerical analysis originates from its constructive proof. Besides establishing existence of a fixed point by the method of successive approximations, it also provides an algorithm for obtaining numerical approximations. And this algorithm is very easy to program because of its iterative nature. We explicitly state this in the following theorem.
+\par
+% Source PDF p. 56
+
+\noindent\textbf{Theorem 3.46} Let A be a contraction operator with contraction constant q mapping a complete subset U of a normed space X into itself. Then the successive approximations
+\[
+x_{n + 1} := A x_{n}, \quad n = 0, 1, 2, \dots ,
+\]
+with arbitrary $x_{0} \in U$ converge to the unique fixed point x of A. We have the a priori error estimate
+\[
+\| x_{n} - x \| \leq \frac{q^{n}}{1 - q} \| x_{1} - x_{0} \|
+\]
+% Source PDF p. 57
+
+and the a posteriori error estimate
+\[
+\| x_{n} - x \| \leq \frac{q}{1 - q} \| x_{n} - x_{n - 1} \|
+\]
+for all $n \in \mathbb{N}$.
+
+\noindent\emph{Proof.} The a priori error estimate follows from (3.12) by passing to the limit $m \to \infty$. The a posteriori estimate follows from the a priori estimate applied with starting element $x_{0} = x_{n-1}$. $\square$
+
+The a priori estimate is used in order to obtain upper bounds on the number of iteration steps, which are necessary to achieve a desired accuracy. In order to guarantee that
+\[
+\| x_{n} - x \| \leq \varepsilon
+\]
+for a given accuracy $\varepsilon$, by the a priori estimate we need
+\[
+n \geq \frac{\ln \tilde {\varepsilon}}{\ln q}
+\]
+iterations, where $\tilde{\varepsilon}=(1-q)\varepsilon/\|x_{1}-x_{0}\|$. The smaller the contraction constant q, the fewer iteration steps are required. The a posteriori estimate, which in general yields better estimates as compared with the a priori estimate, is used to check the accuracy during the computation and terminate the iterations when the required accuracy is reached.
+
+The property
+\[
+\left\| A x - A y \right\| <   \left\| x - y \right\|
+\]
+for all x, y with $x \neq y$, which is weaker than the contraction property, is not sufficient in general to ensure the existence of a fixed point, as illustrated in the following example (see also Problem 3.18).
+\par
+% Source PDF p. 57
+
+\noindent\textbf{Example 3.47} The function $f:[0,\infty)\to [0,\infty)$ given by
+\[
+f (x) := x + \frac{1}{1 + x}
+\]
+as a consequence of
+\[
+f (x) - f (y) = \frac{x + y + x y}{1 + x + y + x y} (x - y)
+\]
+fulfills the condition
+\[
+| f (x) - f (y) | <   | x - y |
+\]
+for $x \neq y$. However, because of
+\[
+\frac{1}{1 + x} > 0
+\]
+for all $x \geq 0$, it does not have a fixed point.
+
+% Source PDF p. 58
+
+We conclude this section by considering the special case of linear operators, i.e., by considering the Neumann series (see Problem 3.16).
+
+Let $A: X \to Y$ be an operator mapping a set $X$ into a set $Y$. If for each $y \in A(X)$ there is only one element $x \in X$ with $Ax = y$, then $A$ is said to be injective and to have an inverse $A^{-1}: A(X) \to X$ defined by $A^{-1}y := x$. The inverse mapping satisfies $A^{-1}A = I$ on $X$ and $AA^{-1} = I$ on $A(X)$, where $I$ denotes the identity operator mapping each element into itself. If $A(X) = Y$, then the mapping is said to be surjective. The mapping is called bijective if it is injective and surjective, i.e., if the inverse mapping $A^{-1}: Y \to X$ exists.
+\par
+% Source PDF p. 58
+
+\noindent\textbf{Theorem 3.48} Let $B: X \to X$ be a bounded linear operator on a Banach space $X$ with $\|B\| < 1$, and let $I: X \to X$ denote the identity operator. Then $I - B$ is bijective; i.e., for each $z \in X$ the equation
+\[
+x - B x = z
+\]
+has a unique solution $x \in X$. The successive approximations
+\[
+x_{n + 1} := B x_{n} + z, \quad n = 0, 1, 2, \dots ,
+\]
+with arbitrary $x_0 \in X$ converge to this solution, and we have the a priori estimate
+\[
+\left\| x_{n} - x \right\| \leq \frac{\left\| B \right\|^{n}}{1 - \left\| B \right\|} \left\| x_{1} - x_{0} \right\|
+\]
+and the a posteriori estimate
+\[
+\left\| x_{n} - x \right\| \leq \frac{\left\| B \right\|}{1 - \left\| B \right\|} \left\| x_{n} - x_{n - 1} \right\|
+\]
+for all $n \in \mathbb{N}$. Furthermore, the inverse operator $(I - B)^{-1}$ is bounded by
+\[
+\left\| (I - B)^{- \frac{1}{2}} \right\| \leq \frac{1}{1 - \| B \|}.
+\]
+\noindent\emph{Proof.} For fixed, but arbitrary, $z \in X$ we define the operator $A: X \to X$ by
+\[
+A x := B x + z, \quad x \in X.
+\]
+Then we have
+\[
+\left\| A x - A y \right\| = \left\| B (x - y) \right\| \leq \left\| B \right\| \left\| x - y \right\|
+\]
+for all $x, y \in X$; i.e., $A$ is a contraction with contraction number $q = \| B \|$. Now the statements of the theorem can be deduced from Theorem 3.46.
+
+With the starting element $x_{0}=z$ the successive approximations lead to
+\[
+x_{n} = \sum_{k = 0}^{n} B^{k} z
+\]
+% Source PDF p. 59
+
+with the iterated operators $B^{k}: X \to X$ defined recursively by $B^{0} := I$ and $B^{k} := BB^{k-1}$ for $k \in N$. Hence, in view of Remark 3.25, we have
+\[
+\left\| x_{n} \right\| \leq \sum_{k = 0}^{n} \left\| B^{k} z \right\| \leq \sum_{k = 0}^{n} \left\| B \right\|^{k} \| z \| \leq \frac{\left\| z \right\|}{1 - \left\| B \right\|},
+\]
+and therefore, since $x_{n} \to (I - B)^{-1}z$, $n \to \infty$, it follows that
+\[
+\| (I - B)^{- 1} z \| \leq \frac{\| z \|}{1 - \| B \|}
+\]
+for all $z\in X$
+
+$\square$
+\par
+

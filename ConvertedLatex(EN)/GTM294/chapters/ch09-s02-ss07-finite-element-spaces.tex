@@ -1,0 +1,158 @@
+\subsection*{9.2.7 Finite element spaces}\addcontentsline{toc}{subsection}{9.2.7 Finite element spaces}
+% Source PDF p. 357
+
+Up until now we have only considered a single, fixed triangle $T \subset \mathbb{R}^2$. We now return to the triangulation of a polygon $\Omega \subset \mathbb{R}^2$ introduced in Section 9.2.2; an example is depicted in Figure 9.10. On $\Omega$ we define the vector space
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+V _ {\mathcal {T}} := \{v \in C _ {0} (\Omega): v _ {| \overline {{T}}} \in \mathcal {P} _ {1} (T), T \in \mathcal {T} \}
+$}
+\]
+
+of globally continuous, piecewise affine functions which satisfy homogeneous Dirichlet boundary conditions. Here, as before, $C_{0}(\Omega) = \{u \in C(\overline{\Omega}) : u_{|\partial\Omega} = 0\}$. Note that $V_{T}$ is a subspace of $H_{0}^{1}(\Omega)$ (see Exercise 7.6 and Theorem 6.30). We call the elements of $V_{T}$ linear finite elements, as the functions in $V_{T}$ are piecewise affine.
+
+\par\noindent\begin{adjustbox}{max width=.94\linewidth,max height=.58\textheight,center}\includegraphics{images/e23a781b72c35d5858f1bb34c165641d3f07c62b2676db27ac46bb4e768bcf4b.jpg}\end{adjustbox}\par\nopagebreak
+
+{\small\noindent Fig. 9.10 Triangulation of a polygon $\Omega$. The interior nodes are numbered arbitrarily.\par}
+
+We next wish to determine the dimension of the space $V_{T}$; this will also be the dimension of the linear system of equations which we will have to solve in order to determine the numerical solution in $V_{T}$. Here we will also impose an additional “goodness” property on the triangulation.
+\par
+% Source PDF p. 358
+
+\textbf{Definition 9.24} A triangulation T will be called admissible if the following conditions are satisfied:
+
+(i) If, given $T_{i}, T_{j} \in \mathcal{T}$, $\overline{T}_{i} \cap \overline{T}_{j}$ consists of exactly one point, then this point is a vertex of both $T_{i}$ and $T_{j}$.
+
+(ii) If, given $T_{i}, T_{j} \in \mathcal{T}, i \neq j, \overline{T}_{i} \cap \overline{T}_{j}$ consists of more than one point, then $\overline{T}_{i} \cap \overline{T}_{j}$ is an edge of both $T_{i}$ and $T_{j}$.
+
+\par\noindent\begin{adjustbox}{max width=.94\linewidth,max height=.58\textheight,center}\includegraphics{images/6f15053d6324dd07c8d6c838b4e1bc2408ad78458b5a71935e7150201bb3a198.jpg}\end{adjustbox}\par\nopagebreak
+
+{\small\noindent Fig. 9.11 Non-admissible partitions. On the left, condition (i) of Definition 9.24 is violated, on the right condition (ii).\par}
+
+Figure 9.11 should help to clarify this definition, as it describes two non-admissible partitions: conditions (i) and (ii) prevent hanging nodes. Let $\mathcal{T}$ be an admissible triangulation. If $z\in \overline{\Omega}$ is a vertex of two distinct triangles in $\mathcal{T}$, then we call $z$ a node. We will denote by $\mathring{\mathcal{T}}$ the set of interior nodes, i.e., all nodes lying in $\Omega$, and by $|\mathring{\mathcal{T}}|$ the number of interior nodes, cf. Figure 9.10. Using $\mathring{\mathcal{T}}$ we can now construct a basis of $V_{\mathcal{T}}$, as follows.
+\par
+% Source PDF p. 358
+
+\textbf{Lemma 9.25} Let $\mathcal{T}$ be an admissible triangulation of a polygon $\Omega \subset \mathbb{R}^2$. Then for every $t_i \in \mathring{\mathcal{T}} = \{t_1, \ldots, t_N\}$, $N = |\mathring{\mathcal{T}}|$, there exists a unique $\varphi_i \in V_{\mathcal{T}}$ such that
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+\varphi_ {i} (t _ {j}) = \delta_ {i, j}, \qquad j = 1, \ldots , N.
+$}\tag{9.35}
+\]
+
+The functions $\{\varphi_1,\dots ,\varphi_N\}$ form a basis of $V_{\mathcal{T}}$, known as the Lagrange basis or the nodal basis of $V_{\mathcal{T}}$.
+
+Proof Fix $i \in \{1, \ldots, N\}$ and let $T \in T$ be a triangle which has $t_i$ as a vertex. There exists a unique $f_T \in \mathcal{P}_1(T)$ such that $f_T(t_i) = 1$ but $f_T$ vanishes in the other two vertices of T. Now let $S \in T$ be such that $\overline{T} \cap \overline{S} \neq \emptyset$, $S \neq T$. We will show that $f_T = f_S$ on $\overline{T} \cap \overline{S}$. This will mean that $\varphi_i(x) := f_T(x)$ is well defined for all $x \in \overline{T}$, and so $\varphi_i \in V_T$ will be the desired function which satisfies (9.35). Since the triangulation is admissible, $\overline{T} \cap \overline{S}$ is either a node or a common edge, as hanging nodes have been ruled out. If $\overline{T} \cap \overline{S} = \{z\}$ is a common vertex of T and S, then $f_T(z) = f_S(z)$. In the second case we may write $\overline{T} \cap \overline{S} = \{\lambda x + (1 - \lambda)y : 0 \leq \lambda \leq 1\}$, where x and y are two common vertices of T and S. Then we have, for all $0 \leq \lambda \leq 1$,
+
+% Source PDF p. 359
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\begin{array}{c} f _ {T} (\lambda x + (1 - \lambda) y) = \lambda f _ {T} (x) + (1 - \lambda) f _ {T} (y) = \lambda f _ {S} (x) + (1 - \lambda) f _ {S} (y) \\ = f _ {S} (\lambda + (1 - \lambda) y), \end{array}
+$}
+\]
+
+meaning that $f_{S} = f_{T}$ on $\overline{T} \cap \overline{S}$. This proves (9.35).
+
+We still need to show that $\{\varphi_1, \ldots, \varphi_N\}$ is a basis of $V_{\mathcal{T}}$. By (9.35) it is clear that these functions are linearly independent. Now take any $u \in V_{\mathcal{T}}$, then $v := u - \sum_{i=1}^{N} u(t_i)\varphi_i \in V_{\mathcal{T}}$ and we have $v(t_j) = 0$ for all $j = 1, \ldots, N$. Since $v \in V_{\mathcal{T}}$ vanishes on the boundary $\partial\Omega$ of $\Omega$, it follows that $v(x) = 0$ for every vertex $x$ of every triangle $T \in \mathcal{T}$. Since $V_{|\overline{T}} \in \mathcal{P}_1(T)$, we thus have $v_{|\overline{T}} = 0$ for all $T \in \mathcal{T}$, and so $v \equiv 0$. This means that $u$ admits the expansion $u = \sum_{i=1}^{N} u(t_i)\varphi_i$.
+
+Using the Lagrange basis we can now define an interpolation operator
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+I _ {\mathcal {T}}: C _ {0} (\Omega) \to V _ {\mathcal {T}} \text { as   follows: } I _ {\mathcal {T}} u := \sum_ {i = 1} ^ {N} u (t _ {i}) \varphi_ {i}, u \in C _ {0} (\Omega).
+$}\tag{9.36}
+\]
+
+That is, $I_{T}u$ is the uniquely determined element of $V_{T}$ which coincides with u in all nodes. The operator $I_{T}$ is linear and continuous, and $I_{T}^{2} = I_{T}$, that is, it is a continuous projection of $C_{0}(\Omega)$ onto $V_{T}$. We also call $I_{T}$ the Clément operator. We now wish to study convergence properties of such triangulations. We will consider a family $\{T_{h}\}_{h>0}$ of regular triangulations of the polygon $\Omega$; the notation $T_{h}$ is used to indicate the assumption, which we will always take, that
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+r _ {T} \leq h \quad \text { for   all } T \in \mathcal {T} _ {h}.
+$}
+\]
+
+We will show that under suitable assumptions
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\| v - I _ {\mathcal {T}} v \| _ {L _ {2} (\Omega)} = \mathcal {O} (h ^ {2}) \quad \text { as } \quad h \to 0 +, \text {   for   all   } v \in H ^ {2} (\Omega).
+$}
+\]
+
+Of course we will need to eliminate the possibility that the triangles may degenerate for small h; such a case could occur if the ratio of the longest to the shortest size should blow up as $h \downarrow 0$. The following definition will prevent this from happening.
+\par
+% Source PDF p. 359
+
+\textbf{Definition 9.26} A family $\{\mathcal{T}_h\}_{h > 0}$ of triangulations is said to be quasi-uniform if $r_T \leq h$ for all $T \in \mathcal{T}_h$ and there exists some $\kappa \geq 1$ such that
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\frac {r _ {T}}{\rho_ {T}} \leq \kappa
+$}
+\]
+
+for all $T \in \mathcal{T}_h$ and all $h > 0$.
+
+The condition of quasi-uniformity imposes that the ratio of the circumradius to the inradius is uniformly bounded by $\kappa$, for all $T \in T_{h}$ and all h > 0. Thus narrow, drawn-out triangles are ruled out as $h \to 0+$. For every h > 0 we now consider the finite element space
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+V _ {h} := \{v \in C _ {0} (\Omega): v _ {| \overline {{T}}} \in \mathcal {P} _ {1} (T) \text { for   all } T \in \mathcal {T} _ {h} \},
+$}\tag{9.37}
+\]
+
+% Source PDF p. 360
+
+as well as the Clément operator $I_{h}: C_{0}(\Omega) \to V_{h}$ defined above. For these we have the following error estimates.
+\par
+% Source PDF p. 360
+
+\textbf{Theorem 9.27} Let $\{\mathcal{T}_h\}_{h > 0}$ be a quasi-uniform family of admissible triangulations of a polygon $\Omega \subset \mathbb{R}^2$. Then the following error estimates hold:
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\| v - I _ {h} v \| _ {L _ {2} (\Omega)} \leq 1 2 \hat {C} h ^ {2} | v | _ {H ^ {2} (\Omega)}, \quad \| v - I _ {h} v \| _ {H ^ {1} (\Omega)} \leq 1 6 \hat {C} \kappa h | v | _ {H ^ {2} (\Omega)},
+$}
+\]
+
+for all $v \in H^2(\Omega)$ and all $0 < h \leq 1$, where $\hat{C}$ is as in (9.31).
+
+Proof By assumption, $r_{T} \leq h$ for all $T \in T_{h}$. Furthermore,
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\begin{array}{l} \| v - I _ {h} v \| _ {L _ {2} (\Omega)} ^ {2} = \sum_ {T \in \mathcal {T} _ {h}} \| v - I _ {h} v \| _ {L _ {2} (T)} ^ {2} \\ \qquad \leq 1 4 4   \hat {C} ^ {2}   h ^ {4} \sum_ {T \in \mathcal {T} _ {h}} | v | _ {H ^ {2} (T)} ^ {2} = 1 4 4   \hat {C} ^ {2}   h ^ {4}   | v | _ {H ^ {2} (\Omega)} ^ {2} \end{array}
+$}
+\]
+
+by Theorem 9.23. The proof of the second inequality is entirely analogous, using that $\rho_{T} \leq r_{T} \leq h \leq 1$; indeed, we have that $81(2 + \rho_{T}^{-2}) \leq 243 \rho_{T}^{-2}$ and so, by Theorem 9.23,
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\begin{array}{l} \| v - I _ {h} v \| _ {H ^ {1} (\Omega)} ^ {2} = \sum_ {T \in \mathcal {T} _ {h}} \| v - I _ {h} v \| _ {H ^ {1} (T)} ^ {2} \leq 8 1   \hat {C} ^ {2}   \sum_ {T \in \mathcal {T} _ {h}} r _ {T} ^ {4} (2 + \rho_ {T} ^ {- 2})   | v | _ {H ^ {2} (T)} ^ {2} \\ \quad \leq 2 4 3   \hat {C} ^ {2}   \sum_ {T \in \mathcal {T} _ {h}} r _ {T} ^ {2} \frac {r _ {T} ^ {2}}{\rho_ {T} ^ {2}}   | v | _ {H ^ {2} (T)} ^ {2} \leq 2 4 3   \hat {C} ^ {2}   h ^ {2}   \kappa^ {2}   \sum_ {T \in \mathcal {T} _ {h}} | v | _ {H ^ {2} (T)} ^ {2} \\ \quad = 2 4 3   \hat {C} ^ {2}   h ^ {2}   \kappa^ {2} | v | _ {H ^ {2} (\Omega)} ^ {2}, \end{array}
+$}
+\]
+
+whence the second estimate.
+
+As a consequence of Theorem 9.27 we have the following estimates, which will be important in conjunction with Céa's lemma.
+\par
+% Source PDF p. 360
+
+\textbf{Corollary 9.28} Under the assumptions of Theorem 9.27, the following estimates hold for all $v \in H^2(\Omega)$ and $0 < h \leq 1$:
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\inf _ {\chi \in V _ {h}} \| v - \chi \| _ {L _ {2} (\Omega)} \leq 1 2 \hat {C} h ^ {2} | v | _ {H ^ {2} (\Omega)},
+$}
+\]
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\inf _ {\chi \in V _ {h}} \| v - \chi \| _ {H ^ {1} (\Omega)} \leq 1 6 \hat {C} \kappa h | v | _ {H ^ {2} (\Omega)}.
+$}
+\]
+\par
+

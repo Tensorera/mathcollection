@@ -1,0 +1,424 @@
+\chapter*{Part 1: Recursive Function Theory}\addcontentsline{toc}{chapter}{Part 1: Recursive Function Theory}\markboth{Part 1: Recursive Function Theory}{Part 1: Recursive Function Theory}
+% Source PDF p. 23
+
+that: if the line of the Turing machine beginning with $(d, Fe)$ is $(d, Fe, w, f)$, then:
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{l l l l l} \text{if w = 0} & \text{then} & F^{\prime} = F_{0}^{e}, & d^{\prime} = f, & e^{\prime} = e; \\
+  \text{if w = 1} & \text{then} & F^{\prime} = F_{1}^{e}, & d^{\prime} = f, & e^{\prime} = e; \\
+  \text{if w = 2} & \text{then} & F^{\prime} = F, & d^{\prime} = f, & e^{\prime} = e - 1; \\
+  \text{if w = 3} & \text{then} & F^{\prime} = F, & d^{\prime} = f, & e^{\prime} = e + 1. \end{array}}
+\]
+
+Here $F_{\varepsilon}^{e}$ is the function $(F \sim \{(e, Fe)\}) \cup \{(e, \varepsilon)\}$. Thus $F_{\varepsilon}^{e}$ is the tape description acting like $F$ except possibly at $e$, and $F_{\varepsilon}^{e}e = \varepsilon$. A computation of $T$ is a finite sequence $\langle (F_0, d_0, e_0), \ldots, (F_m, d_m, e_m) \rangle$ of configurations such that $d_0 = c_1$, $((F_i, d_i, e_i), (F_{i+1}, d_{i+1}, e_{i+1}))$ is a computation step for each $i < m$, and the row of the Turing machine beginning $(d_m, Fe_m)$ has 4 as its third entry.
+
+The way a Turing machine runs has now been described. To compute a function f, roughly speaking we hand the machine a number x and it produces fx as an output. Since only zeros and ones appear on a tape, we cannot literally hand x to the machine; it must be coded by zeros and ones. The mathematically most obvious way of coding x is to use its binary representation as a “decimal” with base 2. However, this is inconvenient, in view of the very primitive operations which a Turing machine can perform. We elect instead to represent x by a sequence of $x + 1$ one's. (This is sometimes called the tally notation.) The extra “one” is added in order to be able to recognize the code of the number zero as different from a zero entry on the tape whose purpose is just as a blank. The precise way in which functions are computed by a Turing machine will be defined in Chapter 3. In this chapter we want to see how these rather primitive looking machines can nevertheless perform some intricate operations on strings of zeros and ones. These results will be useful in Chapter 3 and later work.
+
+Using the intuitive notion of coding we can argue as follows that Turing machines are really quite powerful: We have seen informally how to represent any number on a tape. A sequence of numbers can be represented by putting blanks (zeros) between the strings of ones representing the numbers. By using two blanks one can code several blocks of numbers, or one can use the two blanks to recognize a portion of the tape set aside for a special purpose. By repeated adjoining of a one, it is possible to add with a Turing machine; and by repeated addition, one can multiply. Since a new state depends on the currently scanned symbol, it is possible to set up different actions depending upon what is on the tape. And we are not really restricted to just one square in this decision making, since by using several states we can examine any restricted portion of the tape.
+
+In the general theory of Turing machines, one allows several symbols instead of just 0 and 1 (see, e.g., [2]). However, it is clearly possible to code these different symbols by different strings of 1's. Several tapes may also be allowed. Again such a modification can be coded within our machines; in the case of two tapes, for example, one may instead use odd and even numbered squares on a single tape.
+
+% Source PDF p. 24
+
+These intuitive comments on the strength of Turing machines of course would require proof. Some of them will be proved later, and we hope that they will all seem plausible after we have worked with Turing machines a while. For a more detailed argument on the strength of Turing machines see the introduction to $[2]$.
+\par
+% Source PDF p. 24
+
+\noindent\textbf{Definition 1.3.}\enspace$T_{\mathrm{right}}$ is the following machine:
+
+\begin{center}
+\normalsize
+\begin{tabular}{cccc}
+0 & 0 & 2 & 1 \\
+0 & 1 & 2 & 1 \\
+1 & 0 & 4 & 1 \\
+1 & 1 & 4 & 1 \\
+\end{tabular}
+\end{center}
+\par
+% Source PDF p. 24
+
+\noindent\textbf{Proposition 1.4.}\enspace{}For any tape description $F$ and any $e \in \mathbb{Z}$, $\langle (F, 0, e), (F, 1, e - 1) \rangle$ is a computation of $T_{\text{right}}$.
+
+Thus $T_{right}$ merely moves the tape one square to the right, and then stops.
+\par
+% Source PDF p. 24
+
+\noindent\textbf{Definition 1.5.}\enspace$T_{\mathrm{left}}$ is the following machine:
+
+\begin{center}
+\normalsize
+\begin{tabular}{cccc}
+0 & 0 & 3 & 1 \\
+0 & 1 & 3 & 1 \\
+1 & 0 & 4 & 1 \\
+1 & 1 & 4 & 1 \\
+\end{tabular}
+\end{center}
+\par
+% Source PDF p. 24
+
+\noindent\textbf{Proposition 1.6.}\enspace{}For any tape description $F$ and any $e \in \mathbb{Z}$, $\langle (F, 0, e), (F, 1, e + 1) \rangle$ is a computation of $T_{\mathrm{left}}$.
+
+Thus $T_{\text{left}}$ moves the tape one square to the left and then stops.
+\par
+% Source PDF p. 24
+
+\noindent\textbf{Definition 1.7.}\enspace$T_{0}$ is the following machine:
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{c c c c} 0 & 0 & 4 & 0 \\
+  0 & 1 & 0 & 0 \end{array}}
+\]
+\par
+% Source PDF p. 24
+
+\noindent\textbf{Proposition 1.8.}\enspace{}For any tape description $F$ and any $e \in \mathbb{Z}$, (i) if $Fe = 0$, then $\langle (F, 0, e) \rangle$ is a computation of $T_0$; (ii) if $Fe = 1$, then $\langle (F, 0, e), (F_0^e, 0, e) \rangle$ is a computation of $T_0$. Thus $T_0$ writes a 0 if a zero is not here, but does not move the tape.
+\par
+% Source PDF p. 25
+
+\noindent\textbf{Definition 1.9.}\enspace$T_{1}$ is the following machine:
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{c c c c} 0 & 0 & 1 & 0 \\
+  0 & 1 & 4 & 0 \end{array}}
+\]
+\par
+% Source PDF p. 25
+
+\noindent\textbf{Proposition 1.10.}\enspace{}For any tape description $F$ and any $e \in \mathbb{Z}$, (i) if $Fe = 0$, then $\langle (F, 0, e), (F_1^e, 0, e) \rangle$ is a computation of $T_1$; (ii) if $Fe = 1$, then $\langle (F, 0, e) \rangle$ is a computation of $T_1$. $T_1$ writes a 1 if a 1 is not there, but does not move the tape.
+\par
+% Source PDF p. 25
+
+\noindent\textbf{Definition 1.11.}\enspace{}If $a$ is any set and $m \in \omega$, let $a^{(m)}$ be the unique element of $^m\{a\}$. Thus $a^{(m)}$ is an $m$ -termed sequence of $a$'s, $a^{(m)} = \langle a, a, \ldots, a \rangle$ ($m$ times). If $x$ and $y$ are finite sequences, say $x = \langle x_0, \ldots, x_{m-1} \rangle$ and $y = \langle y_0, \ldots, y_{n-1} \rangle$, we let $xy = \langle x_0, \ldots, x_{m-1}, y_0, \ldots, y_{n-1} \rangle$. Frequently we write $a$ for $\langle a \rangle$.
+\par
+% Source PDF p. 25
+
+\noindent\textbf{Definition 1.12.}\enspace$T_{l\text{seek}0}$ is the following machine:
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{c c c c} 0 & 0 & 2 & 1 \\
+  0 & 1 & 2 & 1 \\
+  1 & 0 & 4 & 1 \\
+  1 & 1 & 1 & 0 \end{array}}
+\]
+
+A computation with $T_{l\text{seek}0}$ can be indicated as follows, where we use an obvious notation:
+
+\begin{center}
+\includegraphics[width=0.411\linewidth,height=.45\textheight,keepaspectratio]{images/4f8c779c685c02a7de366402769e3aa32e23b4fd572f6527433cab4f54380a06.jpg}
+\end{center}
+
+Thus $T_{l\text{seek}0}$ finds the first 0 to the left of the square it first looks at and stops at that 0. In this and future cases we shall not formulate an exact theorem describing such a fact; we now feel the reader can in principle translate such informal statements as the above into a rigorous form.
+\par
+% Source PDF p. 26
+
+\noindent\textbf{Definition 1.13.}\enspace$T_{r\ seek0}$ is the following machine:
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{c c c c} 0 & 0 & 3 & 1 \\
+  0 & 1 & 3 & 1 \\
+  1 & 0 & 4 & 1 \\
+  1 & 1 & 1 & 0 \end{array}}
+\]
+
+$T_{r\text{seek}0}$ finds the first 0 to the right of the square it first looks at and stops at that 0.
+\par
+% Source PDF p. 26
+
+\noindent\textbf{Definition 1.14.}\enspace$T_{l\text{seek}0}$ is the following machine:
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{c c c c} 0 & 0 & 2 & 1 \\
+  0 & 1 & 2 & 1 \\
+  1 & 0 & 0 & 0 \\
+  1 & 1 & 4 & 1 \end{array}}
+\]
+
+$T_{l\text{seek1}}$ finds the first 1 to the left of the square it first looks at and stops at that 1. It may be that no such 1 exists; then the machine continues forever, and no computation exists.
+\par
+% Source PDF p. 26
+
+\noindent\textbf{Definition 1.15.}\enspace$T_{r\text{seek}1}$ is the following machine:
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{c c c c} 0 & 0 & 3 & 1 \\
+  0 & 1 & 3 & 1 \\
+  1 & 0 & 0 & 0 \\
+  1 & 1 & 4 & 1 \end{array}}
+\]
+
+$T_{r\text{seek}1}$ finds the first 1 to the right of the square it first looks at and stops at that 1. But again, it may be that no such 1 exists.
+\par
+% Source PDF p. 26
+
+\noindent\textbf{Definition 1.16.}\enspace{}Suppose M, N, and P are Turing machines with pairwise disjoint sets of states. By $M \rightarrow N$ we mean the machine obtained by writing down N after M, after first replacing all rows of M of the forms (c 0 4 d) or (c' 1 4 d') by the rows (c, 0 0 e) or (c' 1 1 e) respectively, where e is the initial state of N. By
+
+\begin{center}
+\includegraphics[width=0.168\linewidth,height=.45\textheight,keepaspectratio]{images/0602264c0479245672828fd9b0439d102e0858d929b8ad08cd65d7f5d0ed762b.jpg}
+\end{center}
+
+we mean the machine obtained by writing down M, then N, then P, after first replacing all rows of M of the forms $(c\ 0\ 4\ d)$ or $(c'\ 1\ 4\ d')$ by the rows $(c\ 0\ 0\ e)$ or $(c'\ 1\ 1\ e')$ respectively, where e is the initial state of N and $e'$ is the initial state of P.
+
+% Source PDF p. 27
+
+Obviously we can change the states of a Turing machine by a one-one mapping without effecting what it does to a tape description. Hence we can apply the notation just introduced to machines even if they do not have pairwise disjoint sets of states. Furthermore, the above notation can be combined into large “flow charts” in an obvious way.
+\par
+% Source PDF p. 27
+
+\noindent\textbf{Definition 1.17.}\enspace$T_{\text{seek 1}}$ is the following machine:
+
+\begin{center}
+\includegraphics[width=1.000\linewidth,height=.45\textheight,keepaspectratio]{images/f0a0bdbabffff74699e1dce6bf77010401d12afcf43db6450ae4d055d91f1b04.jpg}
+\end{center}
+
+(Here by $T_{\text{right}} \xrightarrow{\text{if } 1}$ Stop we mean that the row (1 1 4 1) of $T_{\text{right}}$ is not to be changed.)
+
+This machine just finds a 1 and stops there. It must look both left and right to find such a 1; 1's are written (but later erased) to keep track of how far the search has gone, so that the final tape description is the same as the initial one. If the tape is blank initially the computation continues forever.
+
+Since this is a rather complicated procedure we again indicate in detail a computation using $T_{seek1}$. First we have two trivial cases:
+
+\[
+\begin{array}{l@{\qquad\qquad}l}
+\textit{Starting with}\quad 1\ \underset{\wedge}{a}
+ & \textit{Starting with}\quad 0\ \underset{\wedge}{1}\\[3pt]
+1\ \underset{\wedge}{a} & 0\ \underset{\wedge}{1}\\[3pt]
+\underset{\wedge}{1}\ a & \underset{\wedge}{0}\ 1\\[3pt]
+ & \underset{\wedge}{1}\ 1\\[3pt]
+ & 1\ \underset{\wedge}{1}\\[3pt]
+ & \underset{\wedge}{1}\ 1\\[3pt]
+ & \underset{\wedge}{0}\ 1\\[3pt]
+ & 0\ \underset{\wedge}{1}
+\end{array}
+\]
+
+% Source PDF p. 28
+
+In the nontrivial case we start with $-0^{(m)} \underset{\wedge}{0} 0^{(n)} -; m > 0$:
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{c c c c c c} & & & \text{Start} \\
+  & & 0^{(m)} & 0 & 0^{(n)} \\
+  & & & \wedge \\
+  & & 0^{(m - 1)} & 0 & 0^{(n + 1)} \\
+  & & & \wedge \\
+  & & 0^{(m - 1)} & 1 & 0^{(n + 1)} \\
+  & & & \wedge \\
+  & 0^{(m - 1)} & 1 & 0 & 0^{(n)} \\
+  & & & \wedge \\
+  & & & \vdots \\
+  0^{(m - i)} & 1 & 0^{(2 i - 2)} & 0 & 0^{(n - i + 1)} \\
+  & & & \wedge \\
+  0^{(m - i)} & 1 & 0^{(2 i - 2)} & 1 & 0^{(n - i + 1)} \\
+  & & & \wedge \\
+  & & 0^{(m - i)} & 1 & 0^{(2 i - 2)} & 1 \\
+  & & & \wedge \\
+  & & 0^{(m - i)} & 0 & 0^{(2 i - 2)} & 1 \\
+  & & & \wedge \\
+  & & 0^{(m - i - 1)} & 0 & 0^{(2 i - 1)} & 1 \\
+  & & & \wedge \\
+  & & 0^{(m - i - 1)} & 1 & 0^{(2 i - 1)} & 1 \\
+  & & & \wedge \\
+  0^{(m - i - 1)} & 1 & 0^{(2 i - 1)} & 1 & 0^{(n - i + 1)} \\
+  & & & \wedge \\
+  0^{(m - i - 1)} & 1 & 0^{(2 i - 1)} & 0 & 0^{(n - i + 1)} \\
+  & & & \wedge \\
+  0^{(m - i - 1)} & 1 & 0^{(2 i)} & 0 & 0^{(n - i)} \\
+  & & & \wedge \end{array}}
+\]
+
+Here $i = 1$ initially, and the portion beyond $0^{(m-1)}$ $1$ $0^{(2i-2)}$ $0$ $0^{(n-i+1)}$ takes place only if $i < m$ and $i \leq n$. Thus, if we start with $-1$ $0^{(m)}$ $0$ $0^{(n)}$, and $n + 1 \geq m$, we end as follows (setting $i = m$):
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{c c c c c c} 1 & 1 & 0^{(2 m - 2)} & 0 & 0^{(n - m + 1)} \\
+  & & & \wedge \\
+  1 & 1 & 0^{(2 m - 2)} & 1 & 0^{(n - m + 1)} \\
+  & & & \wedge \\
+  & & & 1 & 1 & 0^{(2 m - 2)} \\
+  & & & \wedge \\
+  & & & 1 & 0 & 0^{(2 m - 2)} \\
+  & & & \wedge \\
+  & & & 1 & 0^{(2 m - 1)} \\
+  & & & \wedge \\
+  & 1 & 0^{(2 m - 1)} & 1 & 0^{(n - m + 1)} \\
+  & & & \wedge \\
+  & 1 & 0^{(2 m - 1)} & 0 & 0^{(n - m + 1)} \\
+  & & & \wedge \\
+  & & & 1 & 0^{(n + m + 1)} \\
+  & & & \wedge \end{array}}
+\]
+
+% Source PDF p. 29
+
+On the other hand, if we start with $-0^{(m)} \underset{\wedge}{0} 0^{(n)} 1$ —, and $n + 1 < m$ we end as follows (setting $i = n + 1$):
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{c c c c c c c} 0^{(m - n - 1)} & 1 & 0^{(2 n)} & 0 & 1 \\
+  & & & \wedge \\
+  0^{(m - n - 1)} & 1 & 0^{(2 n)} & 1 & 1 \\
+  & & & \wedge \\
+  & & 0^{(m - n - 1)} & 1 & 0^{(2 n)} & 1 & 1 \\
+  & & & \wedge \\
+  & & 0^{(m - n - 1)} & 0 & 0^{(2 n)} & 1 & 1 \\
+  & & & \wedge \\
+  & & 0^{(m - n - 2)} & 0 & 0^{(2 n + 1)} & 1 & 1 \\
+  & & & \wedge \\
+  & & 0^{(m - n - 2)} & 1 & 0^{(2 n + 1)} & 1 & 1 \\
+  & & & \wedge \\
+  0^{(m - n - 2)} & 1 & 0^{(2 n + 1)} & 1 & 1 \\
+  & & & \wedge \\
+  0^{(m - n - 2)} & 1 & 0^{(2 n + 1)} & 0 & 1 \\
+  & & & \wedge \\
+  0^{(m - n - 2)} & 1 & 0^{(2 n + 2)} & 1 \\
+  & & & \wedge \\
+  & & 0^{(m - n - 2)} & 1 & 0^{(2 n + 2)} & 1 \\
+  & & & \wedge \\
+  & & 0^{(m - n - 2)} & 0 & 0^{(2 n + 2)} & 1 \\
+  & & & \wedge \\
+  & & 0^{(m + n + 1)} & 1 \\
+  & & & \wedge \end{array}}
+\]
+\par
+% Source PDF p. 29
+
+\noindent\textbf{Definition 1.18.}\enspace$T_{lend}$ is the following machine:
+
+\begin{center}
+\includegraphics[width=0.447\linewidth,height=.45\textheight,keepaspectratio]{images/d5da810d7cc5e8d18b479d4382a7d6f8bb33b7298a24d38027281c6491c296d2.jpg}
+\end{center}
+
+$T_{lend}$ moves the tape to the right until finding 00, and stops on the rightmost of these two zeros. $T_{lend}$ does not start counting zeros until moving the tape.
+\par
+% Source PDF p. 29
+
+\noindent\textbf{Definition 1.19.}\enspace$T_{\text{rend}}$ is the following machine:
+
+\[
+\BookDisplay{\linewidth}{\text{ Start } \longrightarrow T_{r \text{ seek } 0} \longrightarrow T_{\text{ left }} \overset {\text{ if } 1} {\longrightarrow} T_{\text{ right }}}
+\]
+
+$T_{rend}$ moves the tape to the left until finding 00, and stops on the left-most of these two zeros. $T_{rend}$ does not start counting zeros until moving the tape.
+\par
+% Source PDF p. 30
+
+\noindent\textbf{Definition 1.20.}\enspace$T_{l\text{trans}}$ is the following machine:
+
+\begin{center}
+\includegraphics[width=0.572\linewidth,height=.45\textheight,keepaspectratio]{images/56ea6626558b1d7d33172903d8c3e48bde6ab5c81f33289e88ae1bb0aba6f32c.jpg}
+\end{center}
+
+The action of $T_{ltrans}$ is indicated thus, in the case of interest to us:
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{c} \hline \text{ a } 0 1^{(b + 1)} 0 - \\
+  \wedge \\
+  \vdots \\
+  \text{ a } 1^{(b + 1)} 0 0 - \\
+  \wedge \end{array}}
+\]
+
+The tape is otherwise unchanged.
+\par
+% Source PDF p. 30
+
+\noindent\textbf{Definition 1.21.}\enspace$T_{l\text{shift}}$ is the following machine:
+
+\begin{center}
+\includegraphics[width=0.567\linewidth,height=.45\textheight,keepaspectratio]{images/1538b3eb1153c5489181ef447ca019983ddbb0f135f5059db2e3682b8bdc47b7.jpg}
+\end{center}
+
+$T_{l\text{ shift}}$ acts as follows in the case of interest to us:
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{c c c c c} \text{ - - - } & 0 & 1^{(x + 1)} & 0 & 1^{(y + 1)} \\
+  & & & & \wedge \\
+  & & & & \vdots \\
+  & \text{ - - - } & 0 & 1^{(y + 1)} & 0 \\
+  & & & & \wedge \end{array} \begin{array}{c c c c c} \text{ - - - } \\
+  & 0 & 1^{(x + 2)} \\
+  & & & & \wedge \end{array}}
+\]
+
+The tape to the left and right of this portion of $x + y + 5$ symbols is unchanged.
+\par
+% Source PDF p. 30
+
+\noindent\textbf{Definition 1.22.}\enspace$T_{fin}$ is the following machine:
+
+\begin{center}
+\includegraphics[width=0.709\linewidth,height=.45\textheight,keepaspectratio]{images/ab73f81ae47313e632f4f026596547b015ea0dbe55f8e798cc5fd63562804ed0.jpg}
+\end{center}
+
+% Source PDF p. 31
+
+$T_{fin}$ acts as follows in the case of interest to us:
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{c} \text{——} 0^{(2)} 1^{(x 0 + 1)} 0 1^{(x 1 + 1)} 0 \dots 0 1^{(x (m - 1) + 1)} 0 1^{(y + 1)} 0 \\
+  \wedge \\
+  \vdots \\
+  \text{——} 1^{(y + 1)} 0 0^{(p)} \\
+  \wedge \end{array}}
+\]
+
+where $p = x_{0} + x_{1} + \cdots + x_{m-1} + 2m + 2$. In case m = 0, it works like this:
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{c c c c} \hline & 0^{(2)} & 1^{(y + 1)} & 0 \\
+  & & \wedge \\
+  & & \vdots \\
+  \hline & 1^{(y + 1)} & 0 & 0^{(2)} \\
+  & & \wedge \end{array}}
+\]
+
+In each case the tape is otherwise unchanged. Here “fin” abbreviates “finish.”
+
+This machine will be used at the end of computations to erase scratchwork.
+\par
+% Source PDF p. 31
+
+\noindent\textbf{Definition 1.23.}\enspace$T_{\mathrm{copy}}$ is the following machine:
+
+\begin{center}
+\includegraphics[width=1.000\linewidth,height=.45\textheight,keepaspectratio]{images/f6939552b75e693cd391e99cc6ee552cc1ce4a82058c714c7753cab48f8b9577.jpg}
+\end{center}
+
+$T_{\mathrm{copy}}$ acts as follows:
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{c c c c c} \hline & 0 & 1^{(x + 1)} & 0 & 0^{(x + 2)} \\
+  & & & \wedge \\
+  & & & \vdots \\
+  \hline & 0 & 1^{(x + 1)} & 0 & 1^{(x + 1)} \\
+  & & & & 0 \\
+  & & & & \wedge \end{array}}
+\]
+
+The tape is otherwise unchanged.
+
+A machine M repeated m > 0 times will be indicated by $M^{m}$ in our diagrams.
+\par
+% Source PDF p. 31
+
+\noindent\textbf{Definition 1.24.}\enspace{}For $n > 0$, $T_{n\text{copy}}$ is the following machine:
+
+\begin{center}
+\includegraphics[width=0.846\linewidth,height=.45\textheight,keepaspectratio]{images/ea37e2ce1f1d83c3743a5009cd888e75e880976a19715f7f994f7d29642f0a2d.jpg}
+\end{center}
+
+% Source PDF p. 32
+
+$T_{n\mathrm{copy}}$ acts as follows:
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{c c c c c c c c c c c} & 0 & 1^{(x 0 + 1)} & 0 & 1^{(x 1 + 1)} & 0 & \dots & 1^{(x (n - 1) + 1)} & 0 \\
+  & & & & & & & \wedge \\
+  0 & 1^{(x 0 + 1)} & 0 & 1^{(x 1 + 1)} & 0 & \dots & 0 & 1^{(x (n - 1) + 1)} & 0 & \dots & 1^{(x 0 + 1)} \\
+  & & & & & & & \wedge \end{array}}
+\]
+
+The tape is otherwise unchanged. This machine copies the nth block to the left.
+
+These are all the basic machines needed to compute functions. We shall return to Turing machines after discussing some classes of number-theoretic functions.
+\par
+

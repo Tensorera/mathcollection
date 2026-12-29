@@ -1,0 +1,115 @@
+\subsection*{9.2.2 Atkin's Test}
+
+Using the same basic idea, i.e. Proposition 9.2.1, Atkin has succeeded in finding a practical version of the elliptic curve test. It involves a number of new ideas. This version has been implemented by Atkin and by Morain, and has been able to prove the primality of titanic numbers, i.e. numbers having more than 1000 decimal digits. The Jacobi sum test could of course do the same, but time comparisons have not yet been done, although it seems that at least up to 800 digits the Jacobi sum test is slightly faster. Of course, since asymptotically Atkin's test is polynomial while the Jacobi sum test is not, the former must win for N sufficiently large.
+
+The main (if not the sole) practical stumbling block in the algorithm of Goldwasser-Kilian is the computation of $m = |E(\mathbb{Z}/N\mathbb{Z})|$ using Schoof's algorithm. Although progress has been made in the direction of making Schoof's algorithm practical, for example by Atkin and Miller, Atkin has found a much better idea.
+
+Instead of taking random elliptic curves, we choose instead elliptic curves with complex multiplication by an order in a quadratic number field $K = \mathbb{Q}(\sqrt{D})$ where N splits as a product of two elements. This will enable us to use Theorem 7.2.15 which (if N is prime) gives us immediately the cardinality of $E(\mathbb{Z}/N\mathbb{Z})$.
+
+The test proceeds as follows. As always we can work as if N was prime. We must first find a negative discriminant D such that N splits in the order of discriminant D as a product of two elements. This is achieved by using Cornacchia's Algorithm 1.5.3. Indeed, Cornacchia's algorithm gives us, if it exists, a solution to the equation $x^{2} + dy^{2} = 4p$, where d = -D, hence $\pi\overline{\pi} = p$, with
+
+% Source PDF p. 484
+
+\[
+\fitformula{\pi = \frac {x + y \sqrt {D}}{2}.}
+\]
+
+Once such a $D$ is found, using Theorem 7.2.15 we obtain that, if $N$ is prime,
+
+\[
+\fitformula{m = | E (\mathbb {Z} / N \mathbb {Z}) | = N + 1 - \pi - \overline {{{\pi}}} = N + 1 - x}
+\]
+
+with the above notations, if E is an elliptic curve with complex multiplication by the order of discriminant D. We now check whether m satisfies the condition which will enable us to apply Proposition 9.2.1, i.e. that m is not prime, but its largest prime factor is larger than $(\sqrt[4]{N} + 1)^{2}$. Since we are describing a practical algorithm, this is done much more seriously than in Goldwasser-Kilian's test: we trial divide m up to a much higher bound, and then we can also use Pollard $\rho$ and p - 1 to factor m.
+
+If m is not suitable, we still have at least another chance. Recall from Section 5.3 that we denote by $w(D)$ the number of roots of unity in the quadratic order of discriminant D, hence $w(D) = 2$ if D < -4, $w(-4) = 4$ and $w(-3) = 6$.
+
+Then it can be shown that there exist exactly $w(D)$ isomorphism classes of elliptic curves modulo N with complex multiplication by the quadratic order of discriminant D. These correspond to the factorizations $N = (\zeta\pi)(\overline{\zeta\pi})$ where $\zeta$ runs over all $w(D)$-th roots of unity (in particular $\zeta = \pm1$ if D < -4).
+
+Hence we can compute $w(D)$ different values of m in this way and hope that at least one of them is suitable. If none are, we go on to another discriminant.
+
+Therefore, let us assume that we have found a suitable value for m corresponding to a certain discriminant D. It remains to find explicitly the equations of elliptic curves modulo N with complex multiplication by the order of discriminant D.
+
+Now since N splits in the order of discriminant D, we have $w(D) \mid N - 1$ and there exist $(N - 1)/2$ values of $g \in Z/NZ$ ($(N - 1)/3$ if D = -3) such that $g^{(N-1)/p} \neq 1$ for each prime $p \mid w(D)$. Choose one of these values of g.
+
+If D = -4 (resp. D = -3), then the four (resp. 6) isomorphism classes of elliptic curves with complex multiplication by the order of discriminant -4 are given by the affine equations
+
+\[
+\fitformula{y ^ {2} = x ^ {3} - g ^ {k} x \quad \mathrm{for} \quad 0 \leq k \leq 3}
+\]
+
+(resp.
+
+\[
+\fitformula{y ^ {2} = x ^ {3} - g ^ {k} \quad \text { for } \quad 0 \leq k \leq 5) .}
+\]
+
+If $D$ is not equal to $-3$ or $-4$, we set
+
+\[
+\fitformula{c = j / (j - 1 7 2 8), \quad \text { where } \quad j = j \left(\frac {D + \sqrt {D}}{2}\right)}
+\]
+
+% Source PDF p. 485
+
+is the j-invariant which corresponds to the order of discriminant D. Then the two isomorphism classes of elliptic curves with complex multiplication by the order of discriminant D can be given by the affine equations
+
+\[
+\fitformula{y ^ {2} = x ^ {3} - 3 c g ^ {2 k} x + 2 c g ^ {3 k} \quad \mathrm{for} \quad k = 0 \mathrm{or} 1.}
+\]
+
+Note that $j = j((D + \sqrt{D})/2)$ has been defined in Section 7.2.1 as a complex number, and not as an element of Z/NZ. Hence we must make sense of the above definition.
+
+Recall that according to Theorem 7.2.14, j is an algebraic integer of degree exactly equal to $h(D)$. Furthermore, it can easily be shown that our hypothesis that N splits into a product of two elements is equivalent (if N is prime) to the fact that the minimal monic polynomial T of j in Z[X] splits completely modulo N as a product of linear factors. Since the roots of T in C are the conjugates of $j((D + \sqrt{D})/2)$, any one will define by the above equations the isomorphism classes of elliptic curves with complex multiplication by the order of discriminant D, hence we define j as being any of the $h(D)$ roots of $T(X)$ in Z/NZ.
+
+Once the elliptic curve has been found, the rest of the algorithm proceeds as in the Goldwasser-Kilian algorithm, i.e. we must find a point P on the curve satisfying the required properties, etc ...
+
+There are, however, two remarks to be made. First, we have $w(D)$ elliptic curves modulo N at our disposal, but a priori only one corresponds to a suitable value of m, and it is not clear which one. For D = -3 and D = -4, it is easy to give a recipe that will tell us which elliptic curve to choose. For D < -4, such a recipe is more difficult to find, and we then simply compute $m \cdot P$ for our suitable m and a random P on one of the two curves. If this is not equal to the identity, we are on the wrong curve. If it is equal to the identity, this does not prove that we are on the right curve, but if P has really been chosen randomly, we can probably still use the curve to satisfy the hypotheses of Proposition 9.2.1.
+
+The second remark is much more important. To obtain the equation of the curve, it is necessary to obtain the value of j modulo N. This clearly is more difficult if the class number $h(D)$ is large. Hence, we start by considering discriminants whose class number is as small as possible. So we start by looking at the 13 quadratic orders with class number 1, then class number 2, etc ...
+
+But now a new difficulty appears. The coefficients in the minimal polynomial T of j become large when the class number grows. Of course, they will afterwards be reduced modulo N, but to compute them we will need to use high precision computations of the values of $j(\tau)$ for every quadratic irrational $\tau$ corresponding to a reduced quadratic form of discriminant D. Since this computation is independent of N, it could be done only once and the results stored, but the coefficients are so large that even for a moderately sized table we would need an enormous amount of storage.
+
+% Source PDF p. 486
+
+Several methods are available to avoid this. First, one can use the notion of genus field to reduce the computations to a combination of relative computations of smaller degree. Second, we can use Weber functions, which are meromorphic functions closely related to the function $j(\tau)$ and which have analogous arithmetic properties. In the best cases, these functions reduce the number of digits of the coefficients of the minimal polynomial T by a factor 24 (see Section 7.6.3).
+
+All these tricks and many more, and the detailed implementation procedures, are described completely in [Atk-Mor] and in Morain's thesis [Mor2]. Here, we will simply give a formal presentation of Atkin's algorithm without any attempt at efficiency.
+
+\par\medskip\noindent\textbf{Algorithm 9.2.4} (Atkin). Given an integer N coprime to 6 and different from 1, this algorithm tries to prove that N is prime. It is assumed that N is already known to be a strong pseudo-prime in the sense of the Rabin-Miller test 8.2.2. We assume that we have a list of negative discriminants $D_{n}$ ($n \geq 1$) ordered by increasing computational complexity (for example as a first approximation by increasing class number).
+
+\par\noindent\textbf{1. [Initialize]} Set $i \leftarrow 0$, $n \leftarrow 0$ and $N_{i} \leftarrow N$.
+
+2. [Is $N_{i}$ small?] If $N_{i} < 2^{30}$, trial divide $N_{i}$ by the primes up to $2^{15}$. If $N_{i}$ is not prime go to step 14.
+
+\par\noindent\textbf{3. [Choose next discriminant]} Let $n \leftarrow n + 1$ and $D \leftarrow D_n$. If $\left(\frac{D}{N}\right) \neq 1$, go to step 3. Otherwise, use Cornacchia's Algorithm 1.5.3 to find a solution, if it exists, of the equation $x^2 + |D|y^2 = 4N$. If no solution exists, go to step 3.
+
+\par\noindent\textbf{4. [Factor m]} For $m = N + 1 + x$, $m = N + 1 - x$ (and in addition for $m = N + 1 + 2y$, $m = N + 1 - 2y$ if D = -4, or $m = N + 1 + (x + 3y)$, $m = N + 1 - (x + 3y)$, $m = N + 1 + (x - 3y)$, $m = N + 1 - (x - 3y)$ if D = -3), factor m using trial division (up to 1000000, say), then Pollard $\rho$ and p - 1. It is worthwhile to spend some time factoring m here.
+
+\par\noindent\textbf{5. [Does a suitable m exist?]} If, using the preceding step, for at least one value of m we can find a q dividing m which passes the Rabin-Miller test 8.2.2 and is larger than $(\sqrt[4]{N_i} + 1)^2$, then go to step 6, otherwise go to step 3.
+
+\par\noindent\textbf{6. [Compute elliptic curve]} If $D = -4$, set $a \leftarrow -1$ and $b \leftarrow 0$. If $D = -3$, set $a \leftarrow 0$, $b \leftarrow -1$. Otherwise, using Algorithm 7.6.1, compute the minimal polynomial $T \in \mathbb{Z}[X]$ of $j((D + \sqrt{D}) / 2)$. Then reduce $T$ modulo $N_i$ and let $j$ be one of the roots of $\overline{T} = T \mod N_i$ obtained by using Algorithm 1.6.1 (note that we know that $\overline{T} \mid X^{N_i} - X$ so the computation of $A(X)$ in step 1 of that algorithm is not necessary, we can simply set $A \leftarrow \overline{T}$). Then set $c \leftarrow j / (j - 1728) \mod N_i$, $a \leftarrow -3c \mod N_i$, $b \leftarrow 2c \mod N_i$.
+
+\par\noindent\textbf{7. [Find g]} By making several random choices of g, find g such that g is a quadratic non-residue modulo $N_{i}$ and in addition if D = -3, $g^{(N_{i}-1)/3} \not\equiv 1 \pmod{N_{i}}$.
+
+% Source PDF p. 487
+
+8. [Find $P$ ] Choose at random $x \in \mathbb{Z} / N_i\mathbb{Z}$ until the Legendre-Jacobi symbol $\left(\frac{x^3 + ax + b}{N_i}\right)$ is equal to 0 or 1 (this will occur after a few trials at most). Then using Algorithm 1.5.1, compute $y \in \mathbb{Z} / N_i\mathbb{Z}$ such that $y^2 = x^3 + ax + b$. (If this algorithm fails, go to step 14, but see also Exercise 6.) Finally, set $k \gets 0$.
+
+\par\noindent\textbf{9. [Find right curve]} Compute $P_{2} \leftarrow (m/q) \cdot P$ and $P_{1} \leftarrow q \cdot P_{2}$ on the curve whose affine equation is $y^{2} = x^{3} + ax + b$. If during the computations some division was impossible, go to step 14. If $P_{1} = (0 : 1 : 0)$ go to step 12.
+
+10. Set $k \leftarrow k + 1$. If $k \geq w(D)$ go to step 14, else if $D < -4$ set $a \leftarrow ag^2$, $b \leftarrow bg^3$, if $D = -4$ set $a \leftarrow ag$, if $D = -3$ set $b \leftarrow bg$ and go to step 8.
+
+11. [Find a new $P$ ] Choose at random $x \in \mathbb{Z}/N_i\mathbb{Z}$ until the Legendre-Jacobi symbol $\left(\frac{x^3 + ax + b}{N_i}\right)$ is equal to 0 or 1 (this will occur after a few trials at most). Then using Algorithm 1.5.1, compute $y \in \mathbb{Z}/N_i\mathbb{Z}$ such that $y^2 = x^3 + ax + b$ (if this algorithm fails, go to step 14). If $P_1 \neq (0:1:0)$ go to step 10.
+
+\par\noindent\textbf{12. [Check P]} If $P_{2} = O_{E}$, go to step 11.
+
+\par\noindent\textbf{13. [Recurse]} Set $i \leftarrow i + 1$, $N_{i} \leftarrow q$ and go to step 2.
+
+\par\noindent\textbf{14. [Backtrack]} (We are here when $N_{i}$ is not prime, which is unlikely.) If i = 0, output a message saying that N is composite and terminate the algorithm. Otherwise, set $i \leftarrow i - 1$ and go to step 3.
+
+Most remarks that we have made about the Goldwasser-Kilian algorithm are still valid here. In particular, this algorithm is probabilistic, but its expected running time is polynomial in $\ln N$. More important, it is practical, and as already mentioned, it has been used to prove the primality of numbers having more than 1000 decimal digits, by using weeks of workstation time.
+
+Also, as for the Goldwasser-Kilian test, it gives a certificate of primality for the number N, hence the primality of N can be re-checked much faster.
+\par
+

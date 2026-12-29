@@ -1,0 +1,164 @@
+\section*{4.9 Conjugate Direction Methods}\addcontentsline{toc}{section}{4.9 Conjugate Direction Methods}
+% Source PDF p. 241
+
+In this section we continue our study of algorithms for solving the equation
+
+\[
+\fitformula{A x = b}\tag{1}
+\]
+
+assuming throughout that A is an operator on a real Hilbert space X. Later, the application of these methods to general optimization problems will be considered.
+
+Recall (from Theorem 2 in the preceding section, page 228) that when A is self-adjoint and positive definite, solving Equation (1) is equivalent to minimizing the functional
+
+\[
+\fitformula{\Phi (x) = \langle A x - 2 b, x \rangle}\tag{2}
+\]
+
+A general descent algorithm goes as follows. At the nth step, a vector $x_{n}$ is available from prior computations. By means of some strategy, a “search direction” is determined. This is a vector $v_{n}$. Then we let
+
+\[
+\fitformula{x _ {n + 1} = x _ {n} + \alpha_ {n} v _ {n} \quad \alpha_ {n} = \langle b - A x _ {n}, v _ {n} \rangle / \langle A v _ {n}, v _ {n} \rangle}\tag{3}
+\]
+
+Formula (3) ensures that $\Phi(x_{n+1})$ will be as small as possible when $x_{n+1}$ is restricted to the ray $x_{n} + tv_{n}$.
+
+In this algorithm, considerable freedom is present in choosing the search direction $v_{n}$. For example, in the method of steepest descent, $v_{n} = b - Ax_{n}$. We shall discuss an alternative that has many advantages over steepest descent. One advantage is that the idea of searching for a minimum value of a functional is abandoned, and we retain only the algorithm in Equations (3). The operator (or matrix in the finite-dimensional case) need not be self-adjoint or positive definite. Finally, the direction vectors $v_{n}$ are subject to weaker hypotheses.
+
+% Source PDF p. 242
+
+First some definitions are needed. For an operator A, a sequence of vectors $v_{1}, v_{2}, \ldots$ in X is said to be A-orthogonal if
+
+\[
+\fitformula{\langle v _ {i}, A v _ {j} \rangle = 0 \text { when } i \neq j}\tag{4}
+\]
+
+This new concept reduces to the familiar type of orthogonality if A is the identity operator. The descent algorithm (3) is called a conjugate direction method if the search directions $v_{1}, v_{2}, \ldots$ are nonzero and form an A-orthogonal set.
+
+A slightly stronger hypothesis is that our set of vectors $v_{i}$ is A-orthonormal, meaning that the condition $\langle v_{i}, Av_{j} \rangle = \delta_{ij}$ is fulfilled. The formula for $\alpha_{n}$ in Equation (3) is then simpler.
+\par
+% Source PDF p. 242
+
+\noindent\textbf{Theorem 1.} In the conjugate direction algorithm (3), using an A-orthonormal set of direction vectors, each residual $r_{n} = b - Ax_{n}$ is orthogonal to all the previous search directions $v_{1}, \ldots, v_{n-1}$.
+
+\noindent\textbf{Proof.} Let $r_n = b - Ax_n$. We wish to prove that
+
+\[
+\fitformula{r _ {n} \perp v _ {1}, v _ {2}, \dots , v _ {n - 1} \quad (n = 2, 3, \dots)}\tag{5}
+\]
+
+First we observe that
+
+\[
+\fitformula{r _ {n + 1} = b - A x _ {n + 1} = b - A \left(x _ {n} + \alpha_ {n} v _ {n}\right) = r _ {n} - \alpha_ {n} A v _ {n}}\tag{6}
+\]
+
+Consequently, by the definition of $\alpha_{1}$, we have
+
+\[
+\fitformula{\langle r _ {2}, v _ {1} \rangle = \langle r _ {1}, v _ {1} \rangle - \alpha_ {1} \langle A v _ {1}, v _ {1} \rangle = \langle r _ {1}, v _ {1} \rangle - \langle r _ {1}, v _ {1} \rangle = 0}\tag{7}
+\]
+
+Now assume that Equation (5) is true for a certain index $n$. In order to prove Equation (5) for $n + 1$, let $1 \leqslant i \leqslant n$ and use Equation (6) to write
+
+\[
+\fitformula{\langle r _ {n + 1}, v _ {i} \rangle = \langle r _ {n}, v _ {i} \rangle - \alpha_ {n} \langle A v _ {n}, v _ {i} \rangle}\tag{8}
+\]
+
+For $i < n$, both terms on the right side of Equation (8) are zero. For $i = n$ the definition of $\alpha_{n}$ shows that the right side is zero, as in Equation (7).
+
+\noindent\textbf{Corollary.} Let A be an $m \times m$ matrix. Let $\{v_{1}, \ldots, v_{m}\}$ be an A-orthonormal set of vectors. Then the conjugate direction algorithm (3) produces a solution to the problem in (1) no later than the $(m + 1)$ st step. Thus $Ax_{m+1} = b$.
+
+\noindent\textbf{Proof.} By the preceding theorem, $r_{m+1} \perp \{v_1, \ldots, v_m\}$. But this set of $m$ vectors is linearly independent, because
+
+\[
+\fitformula{\left\langle \sum_ {j = 1} ^ {m} c _ {j} v _ {j}, A v _ {i} \right\rangle = c _ {i} \langle v _ {i}, A v _ {i} \rangle = c _ {i}}
+\]
+
+Hence $r_{m+1} = 0$. Thus $b - Ax_{m+1} = 0$.
+
+% Source PDF p. 243
+
+\noindent\textbf{Lemma.} If $A$ is an Hermitian operator on a Hilbert space and satisfies the inequality
+
+\[
+\fitformula{\left\| A x \right\| \geqslant m \| x \| \quad (m > 0)}\tag{9}
+\]
+
+then $A$ is invertible, and $\| A^{-1}\| \leqslant 1 / m$.
+
+\noindent\textbf{Proof.} (The techniques of this proof were used previously, in Theorem 3 of Section 4.5, page 201.) Recall from Theorem 3 of Section 2.3 (page 84) that the Hermitian property implies continuity and self-adjointness. In order to prove that the range of $A$, $\mathcal{R}(A)$, is closed, let $[y_n]$ be a convergent sequence in $\mathcal{R}(A)$. Write $y_n = Ax_n$ and $y_n \to y$. Then $[y_n]$ has the Cauchy property. By using (9) we get
+
+\[
+\fitformula{m \left\| x _ {n} - x _ {m} \right\| \leqslant \left\| A (x _ {n} - x _ {m}) \right\| = \left\| y _ {n} - y _ {m} \right\|}
+\]
+
+This shows that $[x_n]$ is a Cauchy sequence. Hence $x_n \to x$ for some $x$. By the continuity of $A$, $y_n = Ax_n \to Ax$, and $y = Ax \in \mathcal{R}(A)$.
+
+Next we observe that $\mathcal{R}(A)^{\perp} = 0$. Indeed, if $y \in \mathcal{R}(A)^{\perp}$ then for every $x$,
+
+\[
+\fitformula{\langle A y, x \rangle = \langle y, A x \rangle = 0}
+\]
+
+This implies that $Ay = 0$, and then $y = 0$ by Inequality (9). Since $\mathcal{R}(A)$ is closed and $\mathcal{R}(A)^{\perp} = 0$, we infer that $\mathcal{R}(A) = X$. Since the null space of $A$ is 0, $A^{-1}$ exists as a (possibly unbounded) operator. But if $y = Ax$, then
+
+\[
+\fitformula{\left\| y \right\| = \left\| A x \right\| \geqslant m \| x \| = m \| A ^ {- 1} y \|}
+\]
+
+whence $\| A^{-1}y\| \leqslant \frac{1}{m}\| y\|$.
+\par
+% Source PDF p. 243
+
+\noindent\textbf{Theorem 2.} Let $A$ be a self-adjoint operator on a Hilbert space $X$. Assume that
+
+\[
+\fitformula{m \left\| x \right\| ^ {2} \leqslant \langle x, A x \rangle \leqslant M \left\| x \right\| ^ {2} \quad (m > 0)}\tag{10}
+\]
+
+Let $v_{1}, v_{2}, \ldots$ be an A-orthonormal sequence whose linear span is dense in X. Then the conjugate direction algorithm
+
+\[
+\fitformula{x _ {n + 1} = x _ {n} + \langle v _ {n}, b - A x _ {n} \rangle v _ {n}}\tag{11}
+\]
+
+produces a sequence that converges to $A^{-1}b$ from any starting point $x_{1}$.
+
+\noindent\textbf{Proof.} (After [Lue2]) Putting $\alpha_{n} = \langle v_{n}, b - Ax_{n} \rangle$, we have, from Equation (11),
+
+\[
+\fitformula{\begin{array}{l} {x _ {2} = x _ {1} + \alpha_ {1} v _ {1}} \\ {x _ {3} = x _ {2} + \alpha_ {2} v _ {2} = x _ {1} + \alpha_ {1} v _ {1} + \alpha_ {2} v _ {2}} \end{array}}
+\]
+
+and so on. Thus, in general,
+
+\[
+\fitformula{x _ {n} - x _ {1} = \alpha_ {1} v _ {1} + \alpha_ {o} 2 v _ {2} + \dots + \alpha_ {n - 1} v _ {n - 1}}\tag{12}
+\]
+
+% Source PDF p. 244
+
+From Equation (12) and the $A$-orthogonal property,
+
+\[
+\fitformula{\langle x _ {n} - x _ {1}, A v _ {n} \rangle = 0 = \langle A x _ {n} - A x _ {1}, v _ {n} \rangle}\tag{13}
+\]
+
+From the definition of $\alpha_{n}$ and Equation (13), we get
+
+\[
+\fitformula{\begin{array}{r l} \alpha_ {n} & = \langle v _ {n}, b - A x _ {n} \rangle = \langle v _ {n}, b - A x _ {1} - A x _ {n} + A x _ {1} \rangle \\ & = \langle v _ {n}, b - A x _ {1} \rangle = \langle v _ {n}, A (A ^ {- 1} b - x _ {1}) \rangle \end{array}}
+\]
+
+This shows that the right side of Equation (12) represents the partial sum of the Fourier series of $A^{-1}b - x_{1}$, if we use for this expansion the inner product
+
+\[
+\fitformula{[ x, y ] = \langle x, A y \rangle}
+\]
+
+These two inner products lead to the same topology on $X$ because of Equation (10). Hence $x_{n} - x_{1} \to A^{-1}b - x_{1}$.
+
+In the conjugate direction algorithm, there is still some freedom in the choice of the direction vectors $v_{i}$. In the conjugate gradient method, these vectors are generated in such a way that (for each n) $x_{n}$ minimizes $\Phi$ on a certain linear variety of dimension n - 1. The conjugate gradient algorithm appears in a number of different versions. For a theoretical analysis of the method, this version seems to be the best:
+\par
+

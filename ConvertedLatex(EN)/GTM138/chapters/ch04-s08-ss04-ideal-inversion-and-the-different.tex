@@ -1,0 +1,81 @@
+\subsection*{4.8.4 Ideal Inversion and the Different}
+
+The preceding algorithms will allow us to give a satisfactory answer to a problem which we have not yet studied, that of ideal inversion in $Z_{K}$.
+
+Let I be an ideal of $Z_{K}$ (which we can assume to be integral without loss of generality) given by a $Z_{K}$-generating system $\gamma_{1}, \ldots, \gamma_{m}$. We can for example take the HNF basis of I in which case m = n, but often I will be given in a simpler way, for example by only 2 elements. We can try to mimic the first two steps of Algorithm 4.8.17 which, as remarked above, amount to computing the inverse of the prime ideal p.
+
+Hence, let $\omega_1, \ldots, \omega_n$ be an integral basis of $\mathbb{Z}_K$. Then by definition of the inverse, $x \in I^{-1}$ if and only if $x\gamma_j \in \mathbb{Z}_K$ for all $j \leq k$. Fix a positive integer $d$ belonging to $I$. Then $dx \in \mathbb{Z}_K$ so we can write $dx = \sum_{1 \leq k \leq n} x_k \omega_k$ with $x_k \in \mathbb{Z}$ and the condition $x \in I^{-1}$ can be written
+
+\[
+\fitformula{\sum_ {1 \leq i \leq n} x _ {k} \gamma_ {j} \omega_ {k} \in d \mathbb {Z} _ {K} \quad \text { for   all } \quad j.}
+\]
+
+If we define coefficients $u_{i,j,k} \in \mathbb{Z}$ by
+
+\[
+\fitformula{\gamma_ {j} \omega_ {k} = \sum_ {i = 1} ^ {n} u _ {i, j, k} \omega_ {i}}
+\]
+
+we are thus led to the $nm \times n$ system of congruences $\sum_{1 \leq k \leq n} x_k u_{i,j,k} \equiv 0 \pmod{d}$ for all $i$ and $j$.
+
+In the special case where I is a prime ideal as in Algorithm 4.8.17, we can choose d = p a prime number, and hence our system of congruences can be considered as a system of equations in the finite field $F_{p}$, and we can apply Algorithm 2.3.1 to find a basis for the set of solutions. Here, I is not a prime ideal in general, and we could try to solve the system of congruences by factoring d and working modulo powers of primes. A better method is probably as follows. Introduce extra integer variables $y_{i,j}$. Then our system is equivalent to the $nm \times (n + nm)$ linear system $\sum_{1 \leq k \leq n} x_{k} u_{i,j,k} - dy_{i,j} = 0$ for all i and j. We must find a Z-basis of the solutions of this system, and for this we use the integral kernel Algorithm 2.7.2. The kernel will be of dimension n, and a Z-basis of $dI^{-1}$ is then obtained by keeping only the first n rows of the kernel (corresponding to the variables $x_{k}$).
+
+% Source PDF p. 223
+
+In the common case where m = n, this algorithm involves $n^{2} \times (n^{2} + n)$ matrices, and this becomes large rather rapidly. Thus the algorithm is very slow as soon as n is at all large, and hence we must find a better method. For this, we introduce an important notion in algebraic number theory, the different, referring to the introductory books mentioned at the beginning of this chapter for more details.
+\par
+% Source PDF p. 223
+
+\par\medskip\noindent\textbf{Definition 4.8.18.} Let K be a number field. The different $\mathfrak{d}(K)$ of K is defined as the inverse of the ideal (called the codifferent)
+
+\[
+\fitformula{\left\{x \in K, \quad \operatorname{Tr} _ {K / \mathbb {Q}} (x \mathbb {Z} _ {K}) \subset \mathbb {Z} \right\}.}
+\]
+
+It is clear that the different $\mathfrak{d}(K)$ is an integral ideal. What makes the different interesting in our context is the following proposition.
+\par
+% Source PDF p. 223
+
+\par\medskip\noindent\textbf{Proposition 4.8.19.} Let $(\omega_{i})_{1\leq i\leq n}$ be an integral basis and let $I$ be an ideal of $\mathbb{Z}_K$ given by an $n\times n$ matrix $M$ whose columns give the coordinates of a $\mathbb{Z}$-basis $(\gamma_i)_{1\leq i\leq n}$ of $I$ on the chosen integral basis. Let $T = (t_{i,j})$ be the $n\times n$ matrix such that $t_{i,j} = \mathrm{Tr}_{K / \mathbb{Q}}(\omega_i\omega_j)$. Then the columns of the matrix $(M^t T)^{-1}$ (again considered as coordinates on our integral basis) form a $\mathbb{Z}$-basis of the ideal $I^{-1}\mathfrak{d}(K)^{-1}$.
+
+\par\medskip\noindent\textbf{Proof.} First, note that by definition of $M$, the coefficient of row $i$ and column $j$ in $M^t T$ is equal to $\mathrm{Tr}_{K / \mathbb{Q}}(\gamma_i\omega_j)$. Furthermore, if $V = (v_i)$ is a column vector, then $V$ belongs to the lattice spanned by the columns of $(M^t T)^{-1}$ if and only if $M^t TV$ has integer coefficients. This implies that for all $i$ $\mathrm{Tr}_{K / \mathbb{Q}}(\gamma_i(\sum_j v_j\omega_j)) \in \mathbb{Z}$, in other words that $\mathrm{Tr}_{K / \mathbb{Q}}(xI) \subset \mathbb{Z}$, where we have set $x = \sum_j v_j\omega_j$. Since $xI = xI\mathbb{Z}_K$, the proposition follows.
+
+In particular, when $I = Z_{K}$ and $\gamma_{i} = \omega_{i}$ is an integral basis, this proposition shows that a Z-basis of $\mathfrak{d}(K)^{-1}$ is obtained by computing the inverse of the matrix $\operatorname{Tr}_{K/\mathbb{Q}}(\omega_{i}\omega_{j})$. Since the determinant of this matrix is by definition equal to $d(K)$, this also shows that $\mathcal{N}(\mathfrak{d}(K)) = |d(K)|$.
+
+The following theorem is a refinement of Theorem 4.8.8 (see [Mar]).
+\par
+% Source PDF p. 223
+
+\par\medskip\noindent\textbf{Theorem 4.8.20.} The prime ideals dividing the different are exactly the ramified prime ideals, i.e. the prime ideals whose ramification index is greater than 1.
+
+To compute the inverse of an ideal, we can thus proceed as follows. We compute first the different $\mathfrak{d}(K)$. Then, for any ideal I, using Proposition 4.8.19 we easily compute $J = I^{-1}\mathfrak{d}(K)^{-1}$ and we recover the inverse of I by using ideal multiplication (see Section 4.7.2) and the formula $I^{-1} = J\mathfrak{d}(K)$.
+
+% Source PDF p. 224
+
+There remains the problem of computing $\mathfrak{d}(K)$ itself. Notice that we already know its inverse by Proposition 4.8.19 applied to $I = Z_{K}$. We suggest the following algorithm.
+
+\par\medskip\noindent\textbf{Algorithm 4.8.21} (Different). Given an integral basis $\omega_{i}$ of a number field K, this algorithm computes the HNF of the different $\mathfrak{d}(K)$ of K in the basis $\omega_{i}$.
+
+\par\noindent\textbf{1. [Compute matrix]} Compute the $n \times n$ matrix $T = (t_{i,j})$ such that $t_{i,j} = \operatorname{Tr}_{K/\mathbb{Q}}(\omega_i \omega_j)$.
+
+2. [Compute $d(K)\mathfrak{d}(K)^{-1}$ ] Set $d \leftarrow \det(T)$ (this is the discriminant $d(K)$ of $K$ hence is usually available with the $\omega_i$ already). Let $M$ be the Hermite Normal Form of the integral matrix $dT^{-1}$. ($M$ is now the HNF of $J = d(K)\mathfrak{d}(K)^{-1}$.) Finally, set $I \leftarrow \mathbb{Z}_K$.
+
+\par\noindent\textbf{3. [Loop on ramified primes]} For each prime number $p$ dividing $d$, do as follows. Set $v \leftarrow v_{p}(d)$ and let $p\mathbb{Z}_{K} = \prod_{i}\mathfrak{p}_{i}^{e_{i}}$ be the prime decomposition of $p\mathbb{Z}_{K}$ obtained using Theorem 4.8.13 (or Algorithm 6.2.9 if $p$ divides the index). For each $i$ such that $e_{i} > 1$, compute $v_{i} \leftarrow v_{\mathfrak{p}_{i}}(J)$ using Algorithm 4.8.17 (where $J$ is the ideal whose HNF is the matrix $M$), set $m \leftarrow ve_{i} - v_{i}$ and $I \leftarrow I \cdot \mathfrak{p}_{i}^{m}$ using the ideal multiplication operations described in Section 4.7.2.
+
+\par\noindent\textbf{4. [Terminate]} Output the ideal I and terminate the algorithm.
+
+It should be stressed that the ideal products of Step 3 should be done using the two-element representations of the prime ideals $p_{i}$, since this involves Hermite-reducing $n \times 2n$ matrices instead of $n \times n^{2}$ matrices. Hence, even though we have written $I \leftarrow I \cdot p_{i}^{m}$ which tempts us to use the binary powering algorithms of Chapter 1, it is usually preferable to perform m times the multiplication by the prime ideal $p_{i}$ given by its two-element representation.
+
+The proof of the validity of the algorithm (i.e. of the formula giving m) is easy and left to the reader. $\square$
+
+Now that we know how to compute the inverse of an ideal, we can give an algorithm to compute intersections. This is based on the following formula, which is valid if I and J are integral ideals of $Z_{K}$:
+
+\[
+\fitformula{I \cap J = I \cdot J \cdot (I + J) ^ {- 1}.}
+\]
+
+This corresponds to the usual formula $\operatorname{lcm}(a,b)=a\cdot b\cdot(\gcd(a,b))^{-1}$. We have seen above how to compute the HNF of sums and products of modules, and in particular of ideals, knowing the HNF of each operand. Since we have just seen an algorithm to compute the inverse of an ideal, this gives an algorithm for the intersection of two ideals.
+
+However, a more direct (and usually better) way to compute the intersection of two ideals is described in Exercise 18.
+\par
+

@@ -1,0 +1,238 @@
+\section*{§2 Error-Correcting Codes}\addcontentsline{toc}{section}{§2 Error-Correcting Codes}
+% Source PDF p. 470
+
+In this section, we will introduce some of the basic standard notions from algebraic coding theory. For more complete treatments of the subject, we refer the reader to [vLi], [Bla], or [MS].
+
+Communication of information often takes place over “noisy” channels which can introduce errors in the transmitted message. This is the case for instance in satellite transmissions, in the transfer of information within computer systems, and in the process of storing information (numeric data, music, images, etc.) on tape, on compact disks or other media, and retrieving it for use at a later time. In these situations, it is desirable to encode the information in such a way that errors can be detected and/or corrected when they occur. The design of coding schemes, together with efficient techniques for encoding and decoding (i.e. recovering the original message from its encoded form) is one of the main goals of coding theory.
+
+In some situations, it might also be desirable to encode information in such a way that unauthorized readers of the received message will not be able to decode it. The construction of codes for secrecy is the domain of cryptography, a related but distinct field that will not be considered here. Interestingly enough, ideas from number theory and algebraic geometry have assumed a major role there as well. The book [Kob] includes some applications of computational algebraic geometry in modern cryptography.
+
+In this chapter, we will study one specific type of code, in which all information to be encoded consists of strings or words of some fixed length k using symbols from a fixed alphabet, and all encoded messages are divided into strings called codewords of a fixed block length n, using symbols from the same alphabet. In order to detect and/or correct errors, some redundancy must be introduced in the encoding process, hence we will always have n > k.
+
+Because of the design of most electronic circuitry, it is natural to consider a binary alphabet consisting of the two symbols $\{0,1\}$, and to identify the alphabet with the finite field $F_{2}$. As in §1, strings of r bits (thought of as the coefficients in a polynomial of degree r-1) can also represent elements of a field $F_{2^{r}}$, and it will be advantageous in some cases to think of $F_{2^{r}}$ as the alphabet. But the constructions we will present are valid with an arbitrary finite field $F_{q}$ as the alphabet.
+
+In mathematical terms, the encoding process for a string from the message will be a one-to-one function $E : F_{q}^{k} \to F_{q}^{n}$. The image $C = E(\mathbb{F}_{q}^{k}) \subset \mathbb{F}_{q}^{n}$ is referred to as the set of codewords, or more succinctly as the code. Mathematically, the decoding operation can be viewed as a function $D : F_{q}^{n} \to F_{q}^{k}$ such that $D \circ E$ is the identity on $F_{q}^{k}$. (This is actually an over-simplification—most real-world decoding functions will also return something like an “error” value in certain situations.)
+
+% Source PDF p. 471
+
+In principle, the set of codewords can be an arbitrary subset of $F_{q}^{n}$. However, we will almost always restrict our attention to a class of codes with additional structure that is very convenient for encoding and decoding. This is the class of linear codes. By definition, a linear code is one where the set of codewords C forms a vector subspace of $F_{q}^{n}$ of dimension k. In this case, as encoding function $E : F_{q}^{k} \to F_{q}^{n}$ we may use a linear mapping whose image is the subspace C. The matrix of E with respect to the standard bases in the domain and target is often called the generator matrix G corresponding to E.
+
+It is customary in coding theory to write generator matrices for linear codes as $k \times n$ matrices and to view the strings in $F_{q}^{k}$ as row vectors w. Then the encoding operation can be viewed as matrix multiplication of a row vector on the right by the generator matrix, and the rows of G form a basis for C. As always in linear algebra, the subspace C may also be described as the set of solutions of a system of n - k independent linear equations in n variables. The matrix of coefficients of such a system is often called a parity check matrix for C. This name comes from the fact that one simple error-detection scheme for binary codes is to require that all codewords have an even (or odd) number of nonzero digits. If one bit error (in fact, any odd number of errors) is introduced in transmission, that fact can be recognized by multiplication of the received word by the parity check matrix $H = (1 \quad 1 \quad \cdots \quad 1)^{T}$. The parity check matrix for a linear code can be seen as an extension of this idea, in which more sophisticated tests for the validity of the received word are performed by multiplication by the parity check matrix.
+\par
+% Source PDF p. 471
+
+\begin{exercise}
+\textbf{Exercise 1.} Consider the linear code C with n = 4, k = 2 given by the generator matrix
+
+\[
+G = \left( \begin{array}{c c c c} 1 & 1 & 1 & 1 \\ 1 & 0 & 1 & 0 \end{array} \right).
+\]
+
+a. Show that since we have only the two scalars $0, 1 \in \mathbb{F}_2$ to use in making linear combinations, there are exactly four elements of $C$:
+
+\[
+(0, 0) G = (0, 0, 0, 0), \quad (1, 0) G = (1, 1, 1, 1),
+\]
+
+\[
+(0, 1) G = (1, 0, 1, 0), \quad (1, 1) G = (0, 1, 0, 1).
+\]
+
+b. Show that
+
+\[
+H = \left( \begin{array}{c c} 1 & 1 \\ 1 & 0 \\ 1 & 1 \\ 1 & 0 \end{array} \right)
+\]
+
+is a parity check matrix for $C$ by verifying that $xH = 0$ for all $x \in C$.
+\end{exercise}
+\par
+% Source PDF p. 472
+
+\begin{exercise}
+\textbf{Exercise 2.} Let $\mathbb{F}_4 = \mathbb{F}_2[\alpha] / \langle \alpha^2 +\alpha +1\rangle$, and consider the linear code $C$ in $\mathbb{F}_4^5$ with generator matrix
+
+\[
+\left( \begin{array}{c c c c c} \alpha & 0 & \alpha + 1 & 1 & 0 \\ 1 & 1 & \alpha & 0 & 1 \end{array} \right).
+\]
+
+How many distinct codewords are there in C? Find them. Also find a parity check matrix for C. Hint: Recall from linear algebra that there is a general procedure using matrix operations for finding a system of linear equations defining a given subspace.
+
+\end{exercise}
+To study the error-correcting capability of codes, we need a measure of how close elements of $F_{q}^{n}$ are, and for this we will use the Hamming distance. Let $x, y \in F_{q}^{n}$. Then the Hamming distance between x and y is defined to be
+
+\[
+d (x, y) = | \{i, 1 \leq i \leq n: x _ {i} \neq y _ {i} \} |.
+\]
+
+For instance, if $x = (0,0,1,1,0)$, and $y = (1,0,1,0,0)$ in $\mathbb{F}_2^5$, then $d(x,y) = 2$ since only the first and fourth bits in $x$ and $y$ differ.
+
+Let 0 denote the zero vector in $F_{q}^{n}$ and let $x \in F_{q}^{n}$ be arbitrary. Then $d(x,0)$, the number of nonzero components in x, is called the weight of x and denoted $\operatorname{wt}(x)$.
+\par
+% Source PDF p. 472
+
+\begin{exercise}
+\textbf{Exercise 3.} Verify that the Hamming distance has all the properties of a metric or distance function on $F_{q}^{n}$. (That is, show $d(x,y) \geq 0$ for all x,y and $d(x,y) = 0$ if and only if x = y, the symmetry property $d(x,y) = d(y,x)$ holds for all x,y, and the triangle inequality $d(x,y) \leq d(x,z) + d(z,y)$ is valid for all x,y,z.)
+
+\end{exercise}
+Given $x \in \mathbb{F}_q^n$, we will denote by $B_r(x)$ the closed ball of radius $r$ (in the Hamming distance) centered at $x$:
+
+\[
+B _ {r} (x) = \{y \in \mathbb {F} _ {q} ^ {n}: d (y, x) \leq r \}.
+\]
+
+(In other words, $B_r(x)$ is the set of $y$ differing from $x$ in at most $r$ components.)
+
+The Hamming distance gives a simple but extremely useful way to measure the error-correcting capability of a code. Namely, suppose that every pair of distinct codewords x, y in a code $C \subset F_{q}^{n}$ satisfies $d(x, y) \geq d$ for some $d \geq 1$. If a codeword x is transmitted and errors are introduced, we can view the received word as $z = x + e$ for some nonzero error vector e. If $\operatorname{wt}(e) = d(x, z) \leq d - 1$, then under our hypothesis z is not another codeword. Hence any error vector of weight at most d - 1 can be detected.
+
+Moreover if $d \geq 2t + 1$ for some $t \geq 1$, then for any $z \in F_{q}^{n}$, by the triangle inequality, $d(x, z) + d(z, y) \geq d(x, y) \geq 2t + 1$. It follows immediately that either $d(x, z) > t$ or $d(y, z) > t$, so $B_{t}(x) \cap B_{t}(y) = \emptyset$. As a result the only codeword in $B_{t}(x)$ is x itself. In other words, if an error vector of weight at most t is introduced in transmission of a codeword, those errors can be corrected by the nearest neighbor decoding function
+
+% Source PDF p. 473
+
+$D(x) = E^{-1}(c)$, where $c \in C$ minimizes $d(x, c)$
+
+(and an "error" value if there is no unique closest element in $C$).
+
+From this discussion it is clear that the minimum distance
+
+\[
+d = \min \{d (x, y): x \neq y \in C \}
+\]
+
+is an important parameter of codes, and our observations above can be summarized in the following way.
+
+\textbf{(2.1) Proposition.} Let C be a code with minimum distance d. All error vectors of weight $\leq d - 1$ can be detected. Moreover, if $d \geq 2t + 1$, then all error vectors of weight $\leq t$ can be corrected by nearest neighbor decoding.
+
+Since the minimum distance of a code contains so much information, it is convenient that for linear codes we need only examine the codewords themselves to determine this parameter.
+\par
+% Source PDF p. 473
+
+\begin{exercise}
+\textbf{Exercise 4.} Show that for any linear code C the minimum distance d is the same as $\min_{x\in C\setminus\{0\}}|\{i:x_{i}\neq0\}|$ (the minimum number of nonzero entries in a nonzero codeword). Hint: Since the set of codewords is closed under vector sums, $x-y\in C$ whenever x and y are.
+
+\end{exercise}
+The Hamming codes form a famous family of examples with interesting error-correcting capabilities. One code in the family is a code over $F_{2}$ with n = 7, k = 4. (The others are considered in Exercise 11 below.) For this Hamming code, the generator matrix is
+
+\[
+G = \left( \begin{array}{c c c c c c c} 1 & 0 & 0 & 0 & 0 & 1 & 1 \\ 0 & 1 & 0 & 0 & 1 & 0 & 1 \\ 0 & 0 & 1 & 0 & 1 & 1 & 0 \\ 0 & 0 & 0 & 1 & 1 & 1 & 1 \end{array} \right).\tag{2.2}
+\]
+
+For example $w = (1, 1, 0, 1) \in \mathbb{F}_{2}^{4}$ is encoded by multiplication on the right by G, yielding $E(w) = wG = (1, 1, 0, 1, 0, 0, 1)$. From the form of the first four columns of G, the first four components of $E(w)$ will always consist of the four components of w itself.
+
+The reader should check that the $7 \times 3$ matrix
+
+\[
+H = \left( \begin{array}{c c c} 0 & 1 & 1 \\ 1 & 0 & 1 \\ 1 & 1 & 0 \\ 1 & 1 & 1 \\ 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{array} \right)\tag{2.3}
+\]
+
+% Source PDF p. 474
+
+has rank 3 and satisfies GH = 0. Hence H is a parity check matrix for the Hamming code (why?). It is easy to check directly that each of the 15 nonzero codewords of the Hamming code contains at least 3 nonzero components. This implies that $d(x, y)$ is at least 3 when $x \neq y$. Hence the minimum distance of the Hamming code is d = 3, since there are exactly three nonzero entries in row 1 of G for example. By Proposition (2.1), any error vector of weight 2 or less can be detected, and any error vector of weight 1 can be corrected by nearest neighbor decoding. The following exercise gives another interesting property of the Hamming code.
+\par
+% Source PDF p. 474
+
+\begin{exercise}
+\textbf{Exercise 5.} Show that the balls of radius 1 centered at each of the words of the Hamming code are pairwise disjoint, and cover $F_{2}^{7}$ completely. (A code C with minimum distance $d = 2t + 1$ is called a perfect code if the union of the balls of radius t centered at the codewords equals $F_{q}^{n}$ .)
+
+\end{exercise}
+Generalizing a property of the generator matrix (2.2) noted above, encoding functions with the property that the symbols of the input word appear unchanged in some components of the codeword are known as systematic encoders. It is customary to call those components of the codewords the information positions. The remaining components of the codewords are called parity checks. Systematic encoders are sometimes desirable from a practical point of view because the information positions can be copied directly from the word to be encoded; only the parity checks need to be computed. There are corresponding savings in the decoding operation as well. If information is systematically encoded and no errors occur in transmission, the words in the message can be obtained directly from the received words by simply removing the parity checks. (It is perhaps worthwhile to mention again at this point that the goal of the encoding schemes we are considering here is reliability of information transmission, not secrecy!)
+\par
+% Source PDF p. 474
+
+\begin{exercise}
+\textbf{Exercise 6.} Suppose that the generator matrix for a linear code C has the systematic form $G = (I_k \mid P)$, where $I_k$ is a $k \times k$ identity matrix, and P is some $k \times (n - k)$ matrix. Show that
+
+\[
+H = \binom{- P}{I _ {n - k}}
+\]
+
+is a parity check matrix for $C$.
+
+\end{exercise}
+We will refer to a linear code with block length n, dimension k, and minimum distance d as an $[n, k, d]$ code. For instance, the Hamming code given by the generator matrix (2.2) is a $[7, 4, 3]$ code.
+
+Determining which triples of parameters $[n, k, d]$ can be realized by codes over a given finite field $F_{q}$ and constructing such codes are two important problems in coding theory. These questions are directly motivated by the decisions an engineer would need to make in selecting a code for a given application. Since an $[n, k, d]$ code has $q^{k}$ distinct codewords, the choice of the parameter k will be determined by the size of the collection of words appearing in the messages to be transmitted. Based on the characteristics of the channel over which the transmission takes place (in particular the probability that an error occurs in transmission of a symbol), a value of d would be chosen to ensure that the probability of receiving a word that could not be correctly decoded was acceptably small. The remaining question would be how big to take n to ensure that a code with the desired parameters k and d actually exists. It is easy to see that, fixing k, we can construct codes with d as large as we like by taking n very large. (For instance, our codewords could consist of many concatenated copies of the corresponding words in $F_{q}^{k}$ .) However, the resulting codes would usually be too redundant to be practically useful. “Good” codes are ones for which the information rate R = k/n is not too small, but for which d is relatively large. There is a famous result known as Shannon’s Theorem (for the precise statement see, e.g., [vLi]) that ensures the existence of “good” codes in this sense, but the actual construction of “good” codes is one of the main problems in coding theory.
+\par
+% Source PDF p. 475
+
+\begin{exercise}
+\textbf{Exercise 7.} In the following exercises, we explore some theoretical results giving various bounds on the parameters of codes. One way to try to produce good codes is to fix a block length n and a minimum distance d, then attempt to maximize k by choosing the codewords one by one so as to keep $d(x,y) \geq d$ for all distinct pairs $x \neq y$.
+
+a. Show that $b = |B_{d-1}(c)|$ is given by $b = \sum_{i=0}^{d-1}\binom{n}{i}(q - 1)^i$ for each $c\in\mathbb{F}_q^n$.
+
+b. Let $d$ be a given positive integer, and let $C$ be a subset $C \subset \mathbb{F}_q^n$ (not necessarily a linear code) such that $d(x,y) \geq d$ for all pairs $x \neq y$ in $C$. Assume that for all $z \in \mathbb{F}_q^n \setminus C$, $d(z,c) \leq d - 1$ for some $c \in C$. Then show that $b \cdot |C| \geq q^n$ ($b$ as in part a). This result gives one form of the Gilbert-Varshamov bound. Hint: An equivalent statement is that if $b \cdot |C| < q^n$, then there exists some $z$ such that every pair of distinct elements in $C \cup \{z\}$ is still separated by at least $d$.
+
+c. Show that if $k$ satisfies $b < q^{n - k + 1}$, then an $[n, k, d]$ linear code exists. Hint: By induction, we may assume that an $[n, k - 1, d]$ linear code $C$ exists. Using part b, consider the linear code $C'$ spanned by $C$ and $z$, where the distance from $z$ to any word in $C$ is $\geq d$. Show that $C'$ still has minimum distance $d$.
+
+d. On the other hand, show that for any linear code $d \leq n - k + 1$. This result is known as the Singleton bound. Hint: Consider what happens when a subset of d - 1 components is deleted from each of the codewords.
+
+\end{exercise}
+Many other theoretical results, including both upper and lower bounds on the n, k, d parameters of codes, are also known. See the coding theory texts mentioned at the start of this section.
+
+% Source PDF p. 476
+
+We now turn to the encoding and decoding operations. Our first observation is that encoding is much simpler to perform for linear codes than for arbitrary codes. For a completely arbitrary C of size $q^{k}$ there would be little alternative to using some form of table look-up to compute the encoding function. On the other hand, for a linear code all the information about the code necessary for encoding is contained in the generator matrix (only k basis vectors for C rather than the whole set of $q^{k}$ codewords), and all operations necessary for encoding may be performed using linear algebra.
+
+Decoding a linear code is also correspondingly simpler. A general method, known as syndrome decoding, is based on the following observation. If c = wG is a codeword, and some errors $e \in F_{q}^{n}$ are introduced on transmission of c, the received word will be $x = c + e$. Then cH = 0 implies that $xH = (c + e)H = cH + eH = 0 + eH = eH$. Hence xH depends only on the error. The possible values for $eH \in F_{q}^{n-k}$ are known as syndromes, and it is easy to see that the syndromes are in one-to-one correspondence with the cosets of C in $F_{q}^{n}$ (or elements of the quotient space $F_{q}^{n}/C \cong F_{q}^{n-k}$), so there are exactly $q^{n-k}$ of them. (See Exercise 12 below.)
+
+Syndrome decoding works as follows. First, a preliminary calculation is performed, before any decoding. We construct a table, indexed by the possible values of the syndrome s = xH, of the element(s) in the corresponding coset with the smallest number of nonzero entries. These special elements of the cosets of C are called the coset leaders.
+\par
+% Source PDF p. 476
+
+\begin{exercise}
+\textbf{Exercise 8.} Say $d = 2t + 1$, so we know that any error vector of weight t or less can be corrected. Show that if there are any elements of a coset of C which have t or fewer nonzero entries, then there is only one such element, and as a result the coset leader is unique.
+
+\end{exercise}
+If $x \in F_{q}^{n}$ is received, we first compute the syndrome s = xH and look up the coset leader(s) $\ell$ corresponding to s in our table. If there is a unique leader, we replace x by $x' = x - \ell$, which is in C (why?). (If s = 0, then $\ell = 0$, and $x' = x$ is itself a codeword.) Otherwise, we report an “error” value. By Exercise 8, if no more than t errors occurred in x, then we have found the unique codeword closest to the received word x and we return $E^{-1}(x')$. Note that by this method we have accomplished nearest neighbor decoding without computing $d(x, c)$ for all $q^{k}$ codewords. However, a potentially large collection of information must be maintained to carry out this procedure—the table of coset leader(s) for each of the $q^{n-k}$ cosets of C. In cases of practical interest, n - k and q can be large, so $q^{n-k}$ can be huge.
+\par
+% Source PDF p. 476
+
+\begin{exercise}
+\textbf{Exercise 9.} Compute the table of coset leaders for the [7,4,3] Hamming code from (2.2). Use syndrome decoding to decode the received word (1, 1, 0, 1, 1, 1, 0).
+
+% Source PDF p. 477
+
+\end{exercise}
+Here is another example of a linear code, this time over the field $F_{4} = F_{2}[\alpha]/\langle\alpha^{2} + \alpha + 1\rangle$. Consider the code C with n = 8, k = 3 over $F_{4}$ defined by the generator matrix:
+
+\[
+G = \left( \begin{array}{c c c c c c c c} 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 \\ 0 & 0 & 1 & 1 & \alpha & \alpha & \alpha^ {2} & \alpha^ {2} \\ 0 & 1 & \alpha & \alpha^ {2} & \alpha & \alpha^ {2} & \alpha & \alpha^ {2} \end{array} \right).\tag{2.4}
+\]
+
+Note that G does not have the systematic form we saw above for the Hamming code's generator matrix. Though this is not an impediment to encoding, we can also obtain a systematic generator matrix for C by row-reduction (Gauss-Jordan elimination). This corresponds to changing basis in C; the image of the encoding map $E : F_{4}^{3} \to F_{4}^{8}$ is not changed. It is a good exercise in finite field arithmetic to perform this computation by hand. It can also be done in Maple as follows. For simplicity, we will write a for $\alpha$ within Maple. To work in $F_{4}$ we begin by defining a as a root of the polynomial $x^{2} + x + 1$ as above.
+
+\[
+\text { alias } (a = \text { RootOf } (x ^ {2} + x + 1)):
+\]
+
+The generator matrix G is entered as
+
+\[
+\begin{array}{l} \text {m} := \text {array} (1.. 3, 1.. 8, [ [ 1, 1, 1, 1, 1, 1, 1, 1, 1 ], \\ \qquad [ 0, 0, 1, 1, a, a, a ^ {\wedge} 2, a ^ {\wedge} 2 ], [ 0, 1, a, a ^ {\wedge} 2, a, a ^ {\wedge} 2, a, a ^ {\wedge} 2 ] ]) \end{array} :
+\]
+
+Then the command
+
+\[
+\mathrm{mr} := \text { Gaussjord } (\mathrm{m}) \mod 2;
+\]
+
+will perform Gauss-Jordan elimination with coefficients treated as elements of $\mathbb{F}_4$. (Recall Maple's capitalization convention for unevaluated function calls, discussed in §1.) The result should be
+
+\[
+\left( \begin{array}{c c c c c c c c} 1 & 0 & 0 & 1 & a & a + 1 & 1 & 0 \\ 0 & 1 & 0 & 1 & 1 & 0 & a + 1 & a \\ 0 & 0 & 1 & 1 & a & a & a + 1 & a + 1 \end{array} \right).
+\]
+
+Note that $a^{2}$ is replaced by its reduced form $a + 1$ everywhere here.
+
+In the reduced matrix, the second row has five nonzero entries. Hence the minimum distance d for this code is $\leq 5$. By computing all $4^{3}-1=63$ nonzero codewords, it can be seen that d=5. It is often quite difficult to determine the exact minimum distance of a code (especially when the number of nonzero codewords, $q^{k}-1$, is large).
+
+To conclude this section, we will develop a relationship between the minimum distance of a linear code and the form of parity check matrices for the code.
+
+\textbf{(2.5) Proposition.} Let C be a linear code with parity check matrix H. If no collection of $\delta - 1$ distinct rows of H is a linearly dependent subset of $F_{q}^{n-k}$, then the minimum distance d of C satisfies $d \geq \delta$.
+
+% Source PDF p. 478
+
+\textbf{PROOF.} We use the result of Exercise 4. Let $x \in C$ be a nonzero codeword. From the equation xH = 0 in $F_{q}^{n-k}$, we see that the components of x are the coefficients in a linear combination of the rows of H summing to the zero vector. If no collection of $\delta - 1$ distinct rows is linearly dependent, then x must have at least $\delta$ nonzero entries. Hence $d \geq \delta$. \ensuremath{\square}
+\par
+

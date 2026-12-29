@@ -1,0 +1,50 @@
+\section*{Term Rewriting}\addcontentsline{toc}{section}{Term Rewriting}
+% Source PDF p. 536
+
+In this section, the word “term” is used in the sense of its definition in logic and model theory, where it means a well-formed formal expression involving variables and function symbols of a first-order language. If, for example, L is the language of rings consisting of the constants 0 and 1 and the binary function symbols “+,” “-,” and “·,” and we use infix notation with the usual rules of preference, then $(x \cdot y - 1) \cdot ((1 + x) + 0 \cdot y)$ is an L-term.
+
+The problem of term rewriting has been posed in a number of variants; see, e.g., Jantzen (1988) for a comprehensive treatment. In its most basic form, the problem is as follows. Suppose we are given a first-order language L and finitely many equations between L-terms, say $u_{i} = v_{i}$ for $1 \leq i \leq m$. What one is looking for is a finite set of rules for rewriting L-terms such that for each L-term s and each rule, it can be decided whether the rule is applicable to s, and if so, application of the rule to s produces a term t such that the implication
+
+\[
+\fitformula{\forall x _ {1} \dots \forall x _ {n} \left(\bigwedge_ {i = 1} ^ {m} u _ {i} = v _ {i}\right) \longrightarrow \forall x _ {1} \dots \forall x _ {n} (s = t)}
+\]
+
+holds in the class of all L-structures, where the variables occurring in s, t, and the $u_{i}$ and $v_{i}$ are among $x_{1}, \ldots, x_{n}$. Equivalently, one could say that the equation s = t holds in the equational class of all L-structures in which the equations $u_{i} = v_{i}$ hold for $1 \leq i \leq m$.
+
+The point of doing all this is that one hopes to find a set of rules such that the relation
+
+$s\longrightarrow t$ iff $t$ is the result of an application of a rule to $s$
+
+on the set of L-terms satisfies the following two conditions.
+
+(i) $\longrightarrow$ is a noetherian, confluent reduction relation.
+
+(ii) $\longrightarrow$ is adequate for the equational class $\Sigma$ in question in the sense that $s \xleftrightarrow{*} t$ if and only if $s = t$ holds in $\Sigma$, i.e., is valid in every structure in $\Sigma$.
+
+% Source PDF p. 537
+
+If this is the case, then one may, according to Newman's lemma, compute unique normal forms of $L$-terms w.r.t. $\longrightarrow$. Moreover, one can then decide whether $s = t$ holds in $\Sigma$: this will be the case if and only if the normal forms of $s$ and $t$ agree. One has thus found a decision method in the sense of the section on automatic theorem proving for formulas of the form $s = t$ w.r.t. $\Sigma$.
+
+In the section on automatic theorem proving, we have focused on Gröbner basis methods as a tool for solving decision problems. The approach via term rewriting systems, which will be further described below, is not really an application of Gröbner bases; what makes it interesting in this context is the fact that it uses a critical pair completion procedure which makes it resemble the Buchberger algorithm. As we have already pointed out in the notes to Chapter 5, the concept of critical pair completion was actually found independently by Buchberger (1965) for his Gröbner basis algorithm and by Knuth and Bendix (1970) in connection with term rewriting.
+
+More precisely, the Knuth–Bendix approach proceeds as follows. One starts with an “orientation” of the given equations, i.e., a set of pairs
+
+\[
+\fitformula{R = \left\{\left(u _ {i}, v _ {i}\right) \mid 1 \leq i \leq m \right\},}
+\]
+
+the set of rewrite rules, such that $\{u_{i}=v_{i}\mid1\leq i\leq m\}$ is the set of given equations that define the class $\Sigma$. Then R induces a relation $\longrightarrow$ on the set of L-terms as follows: $s\longrightarrow t$ iff there exists a rule $(u,v)\in R$ and a substitution $\sigma$ of terms for variables such that the term $\overline{\sigma}(u)$ obtained from u by the substitution $\sigma$ has some occurrence in s, and t is obtained from s by replacing this specific occurrence of $\overline{\sigma}(u)$ in s by $\overline{\sigma}(v)$. Unfortunately, $\longrightarrow$ will not in general be a noetherian reduction relation: it is easy to see that for example, the presence of an equation expressing commutativity of a function will prevent $\longrightarrow$ from being strictly antisymmetric. There are, however, many interesting instances where R is such that the relation R is indeed a noetherian reduction relation which is adequate for the class $\Sigma$. The hard part is to ensure confluence of $\longrightarrow$. This is where the concept of critical pair completion comes in.
+
+Roughly speaking, a critical pair is a pair $(s \longrightarrow t_{1}, s \longrightarrow t_{2})$ of reductions given by specializations of two rules via two substitutions that act on nested subterms $s_{1}$ and $s_{2}$ of s. One shows that if for every such critical pair, one has $t_{1} \downarrow t_{2}$, then the reduction is locally confluent and thus confluent by Newman's lemma. In analogy to the Buchberger algorithm, the strategy to achieve this situation is to complete the set R of rewrite rules as follows. For every critical pair $(s \longrightarrow t_{1}, s \longrightarrow t_{2})$, one computes normal forms $t_{1}^{*}$ of $t_{1}$ and $t_{2}^{*}$ of $t_{2}$. If these do not agree, then one forces $t_{1} \downarrow t_{2}$ by adding to R the rule $(t_{1}^{*}, t_{2}^{*})$ or $(t_{2}^{*}, t_{1}^{*})$. There are two obvious problems to this procedure. Firstly, the new rules have to be selected in such a way that the induced relation $\longrightarrow$ is still a noetherian reduction relation. Secondly, one must be able to prove termination. If and how this can be achieved will of course depend on the class $\Sigma$ that one is talking about; in most cases, the analogy to the Buchberger algorithm will come to an end at this point. For a more detailed discussion of the relationship between Knuth–Bendix algorithm and the Buchberger algorithm, we refer the reader to Winkler (1984, 1989).
+
+% Source PDF p. 538
+
+Of the many variants of term rewriting that one encounters in mathematics and computer science, we mention a more general version of the problem that we have just discussed: here, one modifies the definition of adequacy of $\longrightarrow$ in such a way that $s \stackrel{*}{\longleftrightarrow} t$ is equivalent not to the validity of s = t, but of
+
+\[
+\fitformula{\forall x _ {1} \dots \forall x _ {n} \left(\bigwedge_ {i = 1} ^ {r} s _ {i} = t _ {i} \longrightarrow s = t\right)}
+\]
+
+in the equational class $\Sigma$, where the $s_{i}$ and $t_{i}$ are L-terms. It is easy to see that this amounts to solving the word problem for $\Sigma$ by means of term rewriting and normal forms.
+\par
+

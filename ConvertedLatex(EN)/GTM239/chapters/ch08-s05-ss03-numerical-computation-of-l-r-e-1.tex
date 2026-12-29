@@ -1,0 +1,134 @@
+\subsection*{8.5.3 Numerical Computation of $L^{(r)}(E,1)$}
+
+In this section we will explain how to compute numerically the derivatives of $L(E, s)$. Once again we emphasize that using a suitable error analysis it is always easy to prove that a given real number (here $L^{(r)}(E, 1)$) is not equal to 0 (of course when it is not), while it is impossible to prove that it is equal to 0. The only thing we can do is have a reasonable certainty if the value we obtain is less in absolute value than $10^{-20}$, say.
+
+% Source PDF p. 594
+
+We refer to [Dok] for a detailed analysis and implementation of the general problem of computing special values of L-functions and their derivatives, using a slightly different approach from that given here.
+
+By Wiles et al., we know that $L(E,s)$ satisfies a functional equation of standard form. It is not sufficiently well known that this automatically implies that there exists an exponentially convergent series for computing $L(E,s)$ and its derivatives numerically. The result is as follows (see for instance [Coh1] Section 10.3 for a proof). Recall first the following definition:
+\par
+% Source PDF p. 594
+
+\noindent\textbf{Definition 8.5.9.} The incomplete gamma function is defined for $\Re(x) > 0$ and all $s \in \mathbb{C}$ by
+
+\[
+\VolumeMath{\Gamma (s, x) = x ^ {s} \int_ {1} ^ {\infty} e ^ {- x t} t ^ {s} \frac {d t}{t},}
+\]
+
+so that in particular if $x \in \mathbb{R}_{>0}$
+
+\[
+\VolumeMath{\Gamma (s, x) = \int_ {x} ^ {\infty} t ^ {s} e ^ {- t} \frac {d t}{t}.}
+\]
+\par
+% Source PDF p. 594
+
+\noindent\textbf{Proposition 8.5.10.} Write $L(E, s) = \sum_{n \geqslant 1} a_n(E)n^{-s}$, and let $N$ and $\varepsilon(E)$ be as above. Then for all $t_0$ such that $\Re(t_0) > 0$ we have
+
+\[
+\VolumeMath{L (E, s) = F (E, s, t _ {0}) + \varepsilon (E) \big (2 \pi / \sqrt {N} \big) ^ {2 s - 2} F (E, 2 - s, 1 / t _ {0}),}
+\]
+
+where
+
+\[
+\VolumeMath{F (E, s, t _ {0}) = \sum_ {n \geqslant 1} \frac {a _ {n} (E)}{n ^ {s}} \Gamma \left(s, \frac {2 \pi n}{t _ {0} \sqrt {N}}\right).}
+\]
+
+If $\varepsilon(E) = -1$ we clearly have $L(E, 1) = 0$. If $\varepsilon(E) = 1$ we obtain the following:
+\par
+% Source PDF p. 594
+
+\noindent\textbf{Corollary 8.5.11.} Assume that $\varepsilon(E) = 1$. Then
+
+\[
+\VolumeMath{L (E, 1) = 2 \sum_ {n \geqslant 1} \frac {a _ {n} (E)}{n} e ^ {- 2 \pi n / \sqrt {N}}.}
+\]
+
+\noindent\emph{Proof.} We simply choose $t_{0}=1$ in the proposition, and note that
+
+\[
+\VolumeMath{\Gamma (1, x) = \int_ {x} ^ {\infty} e ^ {- t} d t = e ^ {- x}.}
+\]
+
+We see that we obtain an exceedingly simple and fast formula for $L(E,1)$. Note however that it is useful only when N is not too large, say $N < 10^{15}$. If N is much larger, it is difficult to estimate $L(E,1)$ by this method.
+
+% Source PDF p. 595
+
+Remark. Most number-theory-oriented packages such as Pari/GP and magma provide built-in functions for computing the conductor N and the sign of the functional equation $\varepsilon(E)$, which are necessary in using the above formulas. However, if these are not available we can easily compute them indirectly using the free parameter $t_{0}$ occurring in the formula for $L(E, s)$. Since the result must be independent of $t_{0}$, it is not difficult to compute N and $\varepsilon(E)$, aided by the fact that the prime divisors of N are the same as those of $\text{disc}(E)$. In practice it is reasonably easy to compute N using Tate's algorithm, and so the only quantity that we really need to compute if we do not have a suitable CAS available is $\varepsilon(E)$, and this requires only two distinct values of $t_{0}$.
+
+We now need to compute derivatives. For this we set the following definition.
+\par
+% Source PDF p. 595
+
+\noindent\textbf{Definition 8.5.12.} We define by induction the functions $\Gamma_r(s,x)$ by
+
+\[
+\VolumeMath{\Gamma_ {- 1} (s, x) = e ^ {- x} x ^ {s} \quad a n d \quad \Gamma_ {r} (s, x) = \int_ {x} ^ {\infty} \frac {\Gamma_ {r - 1} (s , t)}{t} d t \quad f o r \quad r \geqslant 0.}
+\]
+
+For instance, $\Gamma_0(s,x) = \Gamma (s,x)$, the incomplete gamma function; hence for example $\Gamma_0(1,x) = e^{-x}$ and
+
+\[
+\VolumeMath{\Gamma_ {1} (1, x) = \int_ {x} ^ {\infty} \frac {e ^ {- t}}{t} d t = E _ {1} (x),}
+\]
+
+the exponential integral.
+
+The functions $\Gamma_{r}$ should not be confused with the higher gamma functions of Barnes.
+\par
+% Source PDF p. 595
+
+\noindent\textbf{Proposition 8.5.13.} Set
+
+\[
+\VolumeMath{\omega = \log \left(\frac {2 \pi}{t _ {0} \sqrt {N}}\right) .}
+\]
+
+We have the formula
+
+\[
+\VolumeMath{\begin{array}{l} \frac {L ^ {(r)} (E , s)}{r !} = \sum_ {n \geqslant 1} \frac {a _ {n} (E)}{n ^ {s}} \Gamma_ {r} \Big (s, \frac {2 \pi n}{t _ {0} \sqrt {N}} \Big) \\ \qquad + (- 1) ^ {r} \varepsilon (E) \Big (\frac {2 \pi}{\sqrt {N}} \Big) ^ {2 s - 2} \sum_ {n \geqslant 1} \frac {a _ {n} (E)}{n ^ {2 - s}} \Gamma_ {r} \Big (2 - s, \frac {2 \pi n t _ {0}}{\sqrt {N}} \Big) \\ \qquad + \sum_ {k = 1} ^ {r} (- 1) ^ {k - 1} \frac {L ^ {(r - k)} (E , s)}{(r - k) !} \frac {\omega^ {k}}{k !}. \end{array}}
+\]
+
+\noindent\emph{Proof.} It immediately follows from the first formula of Proposition 8.5.15 below that
+
+% Source PDF p. 596
+
+\[
+\VolumeMath{\frac {d}{d s} \Gamma_ {r} (s, x) = \Gamma_ {r} (s, x) \log (x) + (r + 1) \Gamma_ {r + 1} (s, x).}
+\]
+
+Using Proposition 8.5.10, the above proposition easily follows by induction on $r$.
+
+Generalizing Corollary 8.5.11, we have the following.
+\par
+% Source PDF p. 596
+
+\noindent\textbf{Corollary 8.5.14.} Assume that $\varepsilon(E) = (-1)^{r}$ and in addition that $L^{(k)}(E,1) = 0$ when $0 \leqslant k \leqslant r - 1$, $k \equiv r \pmod{2}$. Then
+
+\[
+\VolumeMath{\frac {L ^ {(r)} (E , 1)}{r !} = 2 \sum_ {n \geqslant 1} \frac {a _ {n} (E)}{n} \Gamma_ {r} \left(1, \frac {2 \pi n}{\sqrt {N}}\right).}
+\]
+
+In particular, if $\varepsilon(E) = -1$ then
+
+\[
+\VolumeMath{L ^ {\prime} (E, 1) = 2 \sum_ {n \geqslant 1} \frac {a _ {n} (E)}{n} E _ {1} \left(\frac {2 \pi n}{\sqrt {N}}\right),}
+\]
+
+where as above,
+
+\[
+\VolumeMath{E _ {1} (x) = \int_ {x} ^ {\infty} \frac {e ^ {- t}}{t} d t}
+\]
+
+is the exponential integral function.
+
+\noindent\emph{Proof.} Since $\varepsilon(E)=(-1)^{r}$, the functional equation implies that $L^{(k)}(E,1)=0$ for all $k\not\equiv r \pmod{2}$. Thus the hypotheses of the corollary and the above proposition applied with $t_{0}=1$ give the first formula, and the second follows from $\Gamma_{1}(1,x)=E_{1}(x)$. \ensuremath{\square}
+
+There remains the problem of numerically computing the functions $\Gamma_{r}(1,x)$ for positive x. This is done in two completely different ways depending on whether x is small or large, and we will treat these cases separately.
+\par
+% Source PDF p. 596
+

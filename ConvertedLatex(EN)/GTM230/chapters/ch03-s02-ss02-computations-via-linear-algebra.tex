@@ -1,0 +1,170 @@
+\subsection*{3.2.2 Computations via Linear Algebra}\addcontentsline{toc}{subsection}{3.2.2 Computations via Linear Algebra}
+% Source PDF p. 72
+
+Our next goal is to find a formula for the stationary probability when there is only one, and the procedure that we will give uses elementary linear algebra. Recall that if A is a square matrix indexed by an N element set S, then its eigenvalues are the roots of its characteristic polynomial $\lambda \in C \longmapsto \det(\lambda I - A) \in C$. An eigenvalue that is different from all the other is said to be a simple eigenvalue.
+
+Given an $N \times N$-matrix $\mathbf{A}$, let $\operatorname{cof}(\mathbf{A})$ denote its cofactor matrix. That is, $\operatorname{cof}(\mathbf{A})_{ij}$ is $(-1)^{i+j}$ times the determinant of the $(N-1) \times (N-1)$-matrix obtained by removing the $i$ th column and the $j$ th row from $\mathbf{A}$. By Cramer's formula, $\mathbf{A}\operatorname{cof}(\mathbf{A}) = \operatorname{cof}(\mathbf{A})\mathbf{A}$ equals $\det(\mathbf{A})$ times the identity matrix. From this it is easy to see that $\operatorname{cof}(\mathbf{A})_{ji}$ is equal to the derivative of $\det(\mathbf{A})$ with respect to its $(i,j)$ th entry $(\mathbf{A})_{ij}$.
+\par
+% Source PDF p. 72
+
+\noindent\textbf{Lemma 3.2.2} If each row of $\mathbf{A}$ sums to 0, then $\operatorname{cof}(\mathbf{A})_{ij} = \operatorname{cof}(\mathbf{A})_{jj}$ for all $1 \leq i, j \leq N$ and
+
+\[
+\fitformula{\sum_ {i = 1} ^ {N} \operatorname{cof} (\mathbf {A}) _ {i i} = \Pi_ {\mathbf {A}},}
+\]
+
+where $\Pi_{A}$ equals the product of the non-zero eigenvalues of A if 0 is a simple eigenvalue of A and is equal to 0 otherwise.
+
+% Source PDF p. 73
+
+\noindent\textbf{Proof} Given $i_{1} \neq i_{2}$ and j, let B be the matrix whose $(j, i_{1})$ st entry is 1, whose $(j, i_{2})$ th entry is -1, and whose other entries are all 0. Then, for each $t \in \mathbb{R}$, all the rows of $A + tB$ sum to 0 and therefore $\det(A + tB) = 0$. Hence
+
+\[
+\fitformula{\operatorname{cof} (\mathbf {A}) _ {i _ {2} j} - \operatorname{cof} (\mathbf {A}) _ {i _ {1} j} = \frac {d}{d t} \det (\mathbf {A} + t \mathbf {B}) \Bigg | _ {t = 0} = 0.}
+\]
+
+To prove the second assertion, consider the polynomial $\lambda \rightsquigarrow \operatorname{det}(\lambda \mathbf{I} + \mathbf{A})$. Because $\operatorname{det}(\mathbf{A}) = 0$, this polynomial vanishes at 0. Furthermore, using Cramer's formula, it is easy to check that $\sum_{i=1}^{N} \operatorname{cof}(\mathbf{A})_{ii}$ is the coefficient of $\lambda$. At the same time, $\operatorname{det}(\lambda \mathbf{I} + \mathbf{A}) = \prod_{k=1}^{N} (\lambda + \lambda_k)$, where $\lambda_1, \ldots, \lambda_N$ are the eigenvalues of $\mathbf{A}$. Hence, since 0 is one of these eigenvalues, we can take $\lambda_1 = 0$ and thereby see that
+
+\[
+\fitformula{\prod_ {k = 2} ^ {N} \lambda_ {k} = \lim _ {\lambda \rightarrow 0} \frac {\det (\lambda \mathbf {I} + \mathbf {A})}{\lambda} = \sum_ {i = 1} ^ {N} \operatorname{cof} (\mathbf {A}) _ {i i}.}
+\]
+\par
+% Source PDF p. 73
+
+\noindent\textbf{Theorem 3.2.3} Assume that each row of A sums to 0 and that 0 is a simple eigenvalue of A. Determine the row vector $\pi$ by
+
+\[
+\fitformula{(\symbfit{\pi}) _ {i} = \frac {\operatorname{cof} (\mathbf {A}) _ {i i}}{\Pi_ {\mathbf {A}}}, \quad 1 \leq i \leq N,}
+\]
+
+where $\Pi_{A}$ is the product of the non-zero eigenvalues of A. Then $\pi$ is the unique row vector $v \in C^{N}$ such that $vA = 0$ and $\sum_{i=1}^{N}(v)_{i} = 1$.
+
+\noindent\textbf{Proof} Since the null space of $\mathbf{A}^{\top}$ has the same dimension as that of $\mathbf{A}$ and the latter has dimension 1, we know that there is at most one $\mathbf{v}$. Furthermore, by Lemma 3.2.2, we know that $\sum_{i=1}^{N} (\pi)_i = 1$. Finally, by that same lemma and Cramer's formula,
+
+\[
+\fitformula{\varPi_ {\mathbf {A}} \sum_ {i = 1} ^ {N} (\symbfit{\pi}) _ {i} a _ {i j} = \sum_ {i = 1} ^ {N} \operatorname{cof} (\mathbf {A}) _ {j i} a _ {i j} = \det (\mathbf {A}) = 0 \quad \text { for } 1 \leq j \leq N.}
+\]
+
+In what follows, it will be useful to have introduced the following notation. Given a matrix $\mathbf{A}$ indexed by some finite set $\mathbb{S}$ and $\Delta \subseteq \mathbb{S}$, when $\Delta \neq \mathbb{S}$ let $\mathbf{A}^{\Delta}$ be the matrix indexed by $\mathbb{S} \setminus \Delta$ obtained by eliminating the rows and columns with indices in $\Delta$ and when $\Delta = \mathbb{S}$ define $\mathbf{A}^{\Delta} = 1$. In this notation, for each $i \in \mathbb{S}$, $\det(\mathbf{A}^{\{i\}})$ equals $\operatorname{cof}(\mathbf{A})_{ii}$, and therefore, if $i \notin \Delta$ and $\det(\mathbf{A}^{\Delta}) \neq 0$, then Cramer's formula says that
+
+\[
+\fitformula{\left(\left(\mathbf {A} ^ {\Delta}\right) ^ {- 1}\right) _ {i i} = \frac {\det (\mathbf {A} ^ {\Delta \cup \{i \}})}{\det (\mathbf {A} ^ {\Delta})}.}
+\]
+
+More generally, if $\Delta \subsetneq \Delta'$ and $(i_1,\ldots ,i_K)$ is an ordering of the elements of $\Delta^{\prime}\setminus \Delta$, set $\Delta (1) = \Delta$, $\Delta (k) = \Delta \cup \{i_1,\dots ,i_{k - 1}\}$ for $2\leq k\leq K$, and assume that $\operatorname{det}(\mathbf{A}^{\Delta(k)}) \neq 0$ for all $1 \leq k \leq K$. Then, by induction on $K$, one sees that
+
+% Source PDF p. 74
+
+\[
+\fitformula{\frac {\det (\mathbf {A} ^ {\Delta^ {\prime}})}{\det (\mathbf {A} ^ {\Delta})} = \prod_ {k = 1} ^ {K} \left(\left(\mathbf {A} ^ {\Delta (k)}\right) ^ {- 1}\right) _ {i _ {k} i _ {k}}.}\tag{3.2.4}
+\]
+
+In conjunction with the next lemma, Theorem 3.2.3 will give us a formula for computing stationary probabilities when there is only one.
+\par
+% Source PDF p. 74
+
+\noindent\textbf{Lemma 3.2.5} Let P be a transition probability on a finite state space S. Then all the eigenvalues of P lie inside the closed unit disk D in C centered at 0. Also, $\det((\mathbf{I}-\mathbf{P})^{\{i\}})\geq0$ for all $i\in \mathbb{S}$. Finally, there is only one stationary probability $\pi$ for P if and only if 0 is a simple eigenvalue for I-P, in which case $(\pi)_{i}>0$ if and only if i is recurrent.
+
+\noindent\textbf{Proof} Let $N$ be the cardinality of $\mathbb{S}$.
+
+Suppose that $\lambda$ is an eigenvalue of $\mathbf{P}$. Then there is a non-zero $\mathbf{v} \in \mathbb{C}^N$ satisfying $\| \mathbf{v} \|_{\mathrm{u}} = 1$ and $\mathbf{P}\mathbf{v} = \lambda \mathbf{v}$. Hence $1 \geq \| \mathbf{P}\mathbf{v} \|_{\mathrm{u}} \geq |\lambda|$.
+
+Knowing that the eigenvalues of P lie in D, we know that $\alpha I - P$ is invertible for all $\alpha > 1$. Furthermore, for any $\alpha > 1$ and v, the series $\sum_{m=0}^{\infty} \alpha^{-m-1} P^{m} v$ converges in uniform norm to a limit $v_{\alpha}$ which satisfies $(\alpha I - P) v_{\alpha} = v$. Hence, $v_{\alpha} = (\alpha I - P)^{-1} v$. In particular, this means that
+
+\[
+\fitformula{\left((\alpha \mathbf {I} - \mathbf {P}) ^ {- 1}\right) _ {i i} = \sum_ {m = 0} ^ {\infty} \alpha^ {- m - 1} \left(\mathbf {P} ^ {m}\right) _ {i i} > 0 \quad \text { for   all } \alpha > 1 \text { and } i \in \mathbb {S}.}
+\]
+
+In addition, because all the real eigenvalues of I - P are non-negative and the ones with non-zero imaginary parts must come in conjugate pairs, we have that $\det(\alpha\mathbf{I}-\mathbf{P})>0$, and therefore (3.2.4) now implies that
+
+\[
+\fitformula{\det \left((\alpha \mathbf {I} - \mathbf {P}) ^ {\{i \}}\right) = \left((\alpha \mathbf {I} - \mathbf {P}) ^ {- 1}\right) _ {i i} \det (\alpha \mathbf {I} - \mathbf {P}) > 0 \quad \text { for   all } \alpha > 1 \text { and } i \in \mathbb {S}.}
+\]
+
+Hence, after letting $\alpha \searrow 1$, we conclude that $\det((\mathbf{I} - \mathbf{P})^{\{i\}}) \geq 0$.
+
+If 0 is a simple eigenvalue of I - P, then the null space of I - P and, therefore of $(\mathbf{I}-\mathbf{P})^{\top}$, is one dimensional. Hence, there can be only one stationary probability.
+
+Now assume that there is only one stationary probability $\pi$. If 0 were not a simple eigenvalue of $\mathbf{I} - \mathbf{P}$, then there would exist a non-zero column vector $\mathbf{v} \in \mathbb{R}^{\mathbb{S}}$ and an $1 \leq n \leq N$ such that $\pi\mathbf{v} = 0$, $(\mathbf{I} - \mathbf{P})^{n-1}\mathbf{v} \neq \mathbf{0}$, and $(\mathbf{I} - \mathbf{P})^n\mathbf{v} = \mathbf{0}$. If $n = 1$, then $\mathbf{v} = \mathbf{A}_M\mathbf{v}$ for all $M \geq 1$, and so, by Theorems 3.2.1 and 2.2.5, we would get the contradiction $\mathbf{v} = \pi\mathbf{v}\mathbf{1} = \mathbf{0}$. Next suppose that $n \geq 2$. For $\alpha > 1$, construct $\mathbf{v}_{\alpha}$ as above. Then $\|\mathbf{v}_{\alpha}\|_{\mathrm{u}} \leq (\alpha - 1)^{-1}\|\mathbf{v}\|_{\mathrm{u}}$. At the same time, if $\mathbf{w} = \sum_{m=0}^{n-1}(-1)^m (\alpha - 1)^m (\mathbf{I} - \mathbf{P})^m\mathbf{v}$, then, because $(\mathbf{I} - \mathbf{P})^n\mathbf{v} = \mathbf{0}$, $(\alpha\mathbf{I} - \mathbf{P})\mathbf{w} = \mathbf{v}$, and therefore $\mathbf{v}_{\alpha} = \mathbf{w}$. But this means that
+
+% Source PDF p. 75
+
+\[
+\fitformula{\begin{array}{l} (\alpha - 1) ^ {- 1} \| \mathbf {v} \| _ {\mathrm{u}} \geq \left\| \sum_ {m = 0} ^ {n - 1} (- 1) ^ {m} (\alpha - 1) ^ {- m - 1} (\mathbf {I} - \mathbf {P}) ^ {m} \mathbf {v} \right\| _ {\mathrm{u}} \\ \qquad \geq (\alpha - 1) ^ {- n} \left\| (\mathbf {I} - \mathbf {P}) ^ {n - 1} \mathbf {v} \right\| - \sum_ {m = 0} ^ {n - 2} (\alpha - 1) ^ {- m - 1} \left\| (\mathbf {I} - \mathbf {P}) ^ {m} \mathbf {v} \right\| _ {\mathrm{v}} \end{array}}
+\]
+
+for all $\alpha > 1$. Hence, after multiplying both sides by $(\alpha - 1)^n$ and letting $\alpha \searrow 1$, we would get the contradiction that $(\mathbf{I} - \mathbf{P})^{n-1}\mathbf{v} = \mathbf{0}$.
+
+Turning to the final assertion, Theorem 3.1.5 says that $(\pi)_{i}=0$ if i is transient. Hence, all that remains is to check that $(\pi)_{i}>0$ if i is recurrent. But we know that $(\pi)_{i}>0$ for some recurrent i, and, by Theorem 3.2.1, we know that all recurrent states communicate with one another. Hence, the desired conclusion follows from Theorem 3.1.5. \(\square\)
+\par
+% Source PDF p. 75
+
+\noindent\textbf{Theorem 3.2.6} Let P be a transition probability on a finite state space S, and assume that $\pi$ is the one and only stationary probability for P. Then 0 is a simple eigenvalue of I - P and, if $\Pi_{I-P}$ is the product of the other eigenvalues of I - P, then $\Pi_{I-P} > 0$ and
+
+\[
+\fitformula{(\symbfit{\pi}) _ {i} = \frac {\det ((\mathbf {I} - \mathbf {P}) ^ {\{i \}})}{\Pi_ {\mathbf {I} - \mathbf {P}}} = \frac {\det ((\mathbf {I} - \mathbf {P}) ^ {\{i \}})}{\sum_ {j \in \mathbb {S}} \det ((\mathbf {I} - \mathbf {P}) ^ {\{j \}})} \quad \text{ for all } i \in \mathbb {S}.}\tag{3.2.7}
+\]
+
+In particular, $i$ is transient if and only if $\det((\mathbf{I} - \mathbf{P})^{\{i\}}) = 0$ and $i$ is recurrent if and only if $\det((\mathbf{I} - \mathbf{P})^{\{i\}}) > 0$.
+
+\noindent\textbf{Proof} To prove (3.2.7), take $\mathbf{A} = \mathbf{I} - \mathbf{P}$. Clearly the rows of $\mathbf{A}$ each sum to 0, and, by Lemma 3.2.5, 0 is a simple eigenvalue of $\mathbf{A}$. In addition, again by Lemma 3.2.5, the $\pi$ in (3.2.7) is a probability vector and, by Theorem 3.2.3, it is the one and only stationary probability for $\mathbf{P}$.
+
+The following theorem can sometimes simplify calculations.
+\par
+% Source PDF p. 75
+
+\noindent\textbf{Corollary 3.2.8} Let P and $\pi$ be as in Theorem 3.2.6, and denote by T the set of transient states. Then $(\pi)_{i}=0$ for $i\in T$ and
+
+\[
+\fitformula{(\pi) _ {i} = \frac {\det ((\mathbf {I} - \mathbf {P}) ^ {\mathcal {T} \cup \{i \}})}{\varPi_ {(\mathbf {I} - \mathbf {P}) ^ {\mathcal {T}}}} = \frac {\det ((\mathbf {I} - \mathbf {P}) ^ {\mathcal {T} \cup \{i \}})}{\sum_ {j \in \mathbb {S}} \det ((\mathbf {I} - \mathbf {P}) ^ {\mathcal {T} \cup \{j \}})} \quad \text{ for } i \in \mathbb {S} \setminus \mathcal {T}.}
+\]
+
+\noindent\textbf{Proof} First notice that $P^{T}$ is a transition probability on $S \setminus T$ and that $\pi^{T} = \pi^{T} P^{T}$ if $\pi^{T}$ is the restriction of $\pi$ to $S \setminus T$. Conversely, observe that if $\mu^{T}$ is a stationary probability for $P^{T}$ and $\mu$ is the extension of $\mu^{T}$ that is 0 on T, then $\mu$ is a stationary probability for P. Hence, $\pi^{T}$ is the unique stationary probability for $P^{T}$ and therefore, by (3.2.7) applied to $P^{T}$, the assertion is proved. \(\square\)
+
+% Source PDF p. 76
+
+Another interesting application of the ideas here is contained in the following theorem.
+\par
+% Source PDF p. 76
+
+\noindent\textbf{Theorem 3.2.9} Let $\mathbf{P}$ and $\mathbb{S}$ be as in Theorem 3.2.6. If $i$ is recurrent and $i\in \Delta \subsetneq \mathbb{S}$, then $(\mathbf{I} - \mathbf{P})^{\Delta}$ is invertible and
+
+\[
+\fitformula{\left(\left((\mathbf {I} - \mathbf {P}) ^ {\varDelta}\right) ^ {- 1}\right) _ {j k} = \mathbb {E} \Biggl [ \sum_ {m = 0} ^ {\zeta^ {\varDelta} - 1} \mathbf {1} _ {\{k \}} (X _ {m})   \Big |   X _ {0} = j \Biggr ] \quad \text{ for } j, k \in \mathbb {S} \setminus \varDelta ,}\tag{3.2.10}
+\]
+
+where $\zeta^{\Delta}\equiv\inf\{n\geq0:X_{n}\in\Delta\}$ is the time of the first visit by $\{X_{n}:n\geq0\}$ to $\Delta$. In particular,
+
+\[
+\fitformula{\mathbb {E} \left[ \sum_ {m = 0} ^ {\zeta^ {\Delta} - 1} \mathbf {1} _ {\{j \}} (X _ {m}) \Big | X _ {0} = j \right] = \frac {\det ((\mathbf {I} - \mathbf {P}) ^ {\Delta \cup \{j \}})}{\det ((\mathbf {I} - \mathbf {P}) ^ {\Delta})} \quad \text{ for } j \in \mathbb {S} \setminus \Delta .}\tag{3.2.11}
+\]
+
+(See Exercise 4.2.8 for an interesting application of (3.2.11).)
+
+\noindent\textbf{Proof} First observe that
+
+\[
+\fitformula{\begin{array}{l} \mathbb {P} \big (X _ {m} = j _ {m} \text {   for   } 0 \leq m \leq n \& \zeta^ {\Delta} > n \big | X _ {0} = j _ {0} \big) \\ = \mathbf {1} _ {\Delta \mathbb {C}} (j _ {0}) \prod_ {m = 1} ^ {n} \mathbf {1} _ {\Delta \mathbb {C}} (j _ {m}) (\mathbf {P}) _ {j _ {m - 1} j _ {m}} \end{array}}
+\]
+
+and therefore that
+
+\[
+\fitformula{\mathbb {P} \left(X _ {n} = k \& \zeta^ {\Delta} > n \mid X _ {0} = j\right) = \left(\mathbf {P} ^ {\Delta}\right) _ {j k} ^ {n} \quad \text { for } j, k \in \mathbb {S} \setminus \Delta .}
+\]
+
+From this it follows that
+
+\[
+\fitformula{\mathbb {E} \left[ \sum_ {m = 0} ^ {n \wedge \zeta^ {\Delta} - 1} \mathbf {1} _ {\{k \}} (X _ {m}) \mid X _ {0} = j \right] = \sum_ {m = 0} ^ {n - 1} \left(\mathbf {P} ^ {\Delta}\right) _ {j k} ^ {m} \quad \text { for   all } n \geq 1.}\tag{\(\ast\)}
+\]
+
+Hence, since $\mathbb{E}[\rho_i\mid X_0 = j]\geq \mathbb{E}[\zeta^\varDelta \mid X_0 = j]$ and, by Theorems 2.3.8 and 3.2.1, we know that $\mathbb{E}[\rho_i\mid X_0 = j] < \infty$, we have that
+
+\[
+\fitformula{\sum_ {k \in \mathbb {S}} \sum_ {m = 0} ^ {\infty} \left(\mathbf {P} ^ {\Delta}\right) _ {j k} = \sum_ {k \in \mathbb {S}} \mathbb {E} \left[ \sum_ {m = 0} ^ {\zeta^ {\Delta} - 1} \mathbf {1} _ {\{k \}} (X _ {m}) \mid X _ {0} = j \right] = \mathbb {E} \left[ \zeta^ {\Delta} \mid X _ {0} = j \right] <   \infty}
+\]
+
+for all $j \in \mathbb{S}$. In particular, if $v \in \mathbb{R}^{S \setminus \Delta}$, then $\sum_{m=0}^{\infty} (\mathbf{P}^{\Delta})^{m} \mathbf{v}$ converges to a $w \in \mathbb{R}^{S}$, and it is easy to see that $(\mathbf{I}-\mathbf{P})^{\Delta} \mathbf{w} = \mathbf{v}$. This proves that $(\mathbf{I}-\mathbf{P})^{\Delta}$ is invertible and, after letting $n \to \infty$ in ($\ast$), that (3.2.10) holds. Furthermore, (3.2.11) is just (3.2.10) followed by an application of (3.2.4).
+\par
+

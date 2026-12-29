@@ -1,0 +1,198 @@
+\section*{XI.7 Logic Programming}\addcontentsline{toc}{section}{XI.7 Logic Programming}
+% Source PDF p. 245
+
+Consider the situation given by the hypotheses of Theorem 6.9:
+
+If $\Phi \vdash \exists x_1 \ldots \exists x_m (\psi_0 \wedge \ldots \wedge \psi_l)$, then an algorithm, which systematically produces all H-derivations from $\mathrm{GI}(\Phi)$ and $(\neg \psi_0 \vee \ldots \vee \neg \psi_l)(x^m | t^m)$ for all terms $t_1, \ldots, t_m \in T_0^S$, will finally yield an H-derivation of $\emptyset$ from $\mathrm{GI}(\Phi)$ and $(\neg \psi_0 \vee \ldots \vee \neg \psi_l)(x^m | t^m)$ for certain terms $t_1, \ldots, t_m \in T_0^S$. Then $\Phi \vdash (\psi_0 \wedge \ldots \wedge \psi_l)(x^m | t^m)$, i.e., we have found a "solution" $t_1, \ldots, t_m$ for the existential formula.
+
+PROLOG programs do not simply work through the terms from $T_{0}^{S}$ in a fixed order, independently of the problem, but they search for suitable terms in a “goal-directed” manner, at the same time aiming at efficient substitutions as indicated after Example 6.6. The guiding idea here is to choose the terms “as general as possible and as special as necessary.” We begin by expressing the notion of substitution in a suitable form.
+
+\par\medskip\noindent \textbf{7.1 Definition.} A substitutor is a map $\sigma: V \to T^S$ from the set $V$ of variables to the set of $S$-terms such that $\sigma(x) = x$ for almost all $x$.
+
+For a substitutor $\sigma$ there are $n\in\mathbb{N}$ and pairwise distinct variables $x_{1},\ldots,x_{n}$ with $\sigma(x)=x$ for all $x\neq x_{1},\ldots,x_{n}$. We write $t_{i}:=\sigma(x_{i})$ for $i=1,\ldots,n$. For $t\in T^{S}$ and $\varphi\in L^{S}$ we set
+
+\[
+\logicdisplay{t \sigma := t \frac {t _ {1} \dots t _ {n}}{x _ {1} \dots x _ {n}} \quad \text { and } \quad \varphi \sigma := \varphi \frac {t _ {1} \dots t _ {n}}{x _ {1} \dots x _ {n}}   (= \varphi (x ^ {n} | t ^ {n}))}
+\]
+
+(by Lemma III.8.4, $t\sigma$ and $\varphi \sigma$ are well-defined). Accordingly, we sometimes write $\frac{t_1\ldots t_n}{x_1\ldots x_n}$ for $\sigma$. In particular, $\sigma(x) = x\sigma$.
+
+Let $\iota$ be the substitutor with $\iota(x) = x$ for all $x$, the so-called identity substitutor. For substitutors $\sigma$ and $\tau$ let $\sigma\tau: V \to T^S$ denote the substitutor with $x(\sigma\tau) := (x\sigma)\tau$. For a clause $K$ (of atomic or negated atomic formulas) let $K\sigma := \{\varphi\sigma \mid \varphi \in K\}$. From simple properties of the substitution we immediately obtain:
+
+% Source PDF p. 246
+
+\par\medskip\noindent \textbf{7.2.} (a) $t\iota = t$ and $\varphi \iota = \varphi$ for all $t \in T^S$ and $\varphi \in L^S$.
+
+(b) $t(\sigma \tau) = (t\sigma)\tau$ and $\varphi (\sigma \tau) = (\varphi \sigma)\tau$ for all $t\in T^{S}$ and quantifier-free $\varphi \in L^S$
+
+(c) $(\rho\sigma)\tau=\rho(\sigma\tau)$ for substitutors $\rho,\sigma,\tau$.
+
+(b) and (c) justify the use of parenthesis free notations such as $\varphi\rho\sigma\tau$.
+
+We call a substitutor $\xi$ a renaming if $\xi$ is a bijective map from V onto V. If $\xi$ is a renaming, so is the inverse map $\xi^{-1}: V \to V$, and we have $\xi\xi^{-1} = \xi^{-1}\xi = \iota$.
+
+\par\medskip\noindent \textbf{7.3 Definition.} Let $K_{1}$ and $K_{2}$ be clauses. A renaming $\xi$ is called a separator of $K_{1}$ and $K_{2}$ if $\text{free}(K_{1}\xi) \cap \text{free}(K_{2}) = \emptyset$.
+
+For example, $\xi = \frac{v_4v_5v_2v_3}{v_2v_3v_4v_5}$ is a separator of $\{Pv_0v_2,Pv_3v_2\}$ and $\{Qv_1,Pv_2v_3\}$.
+
+The following example will serve to explain the strategy of carefully handling term instantiations; it anticipates, in a concrete case, the general considerations, which form the subject of the remainder of this section. Thereby it also indicates the course we take and the goal we want to reach.
+
+\par\medskip\noindent \textbf{7.4 Example.} Let $S := \{P, R, f, g, c\}$ with ternary P, binary R and unary f, g and let
+
+\[
+\logicdisplay{\Phi := \{\forall x \forall y (P x y c \rightarrow R y g f x), \forall x \forall y P f x y c \}}
+\]
+
+We look for a proof that $\Phi\vdash\exists x\exists yRfxgy$, as well as for a solution (all solutions) $t_{1}$ and $t_{2}$ of this existential problem. To apply the method of H-resolutions from Theorem 6.9 in a more goal-directed manner and to keep the term instantiations as general as possible, we first represent $\Phi$ by the “unsubstituted” clauses
+
+\[
+\logicdisplay{K _ {1} := \{\neg P x y c, R y g f x \} \quad \text { and } \quad K _ {2} := \{P f x y c \}}
+\]
+
+and $\exists x\exists y Rfxgy$ by the clause
+
+\[
+\logicdisplay{N _ {1} := \{\neg R f x g y \}.}
+\]
+
+Then, we try to prepare $K_{1}$ and $N_{1}$ for resolution by a specialization (as weak as possible) of the occurring terms.
+
+For this purpose we choose a separator of $K_{1}$ and $N_{1}$, say $\xi_{1} := \frac{uvxy}{xyuv}$. Then
+
+\[
+\logicdisplay{K _ {1} ^ {\prime} := K _ {1} \xi_ {1} = \{\neg P u v c, R v g f u \}.}
+\]
+
+With the substitutor $\sigma_{1} := \frac{fx}{v} \frac{fu}{y}$ we get
+
+\[
+\logicdisplay{K _ {1} ^ {\prime} \sigma_ {1} = \{\neg P u f x c, R f x g f u \} \quad \text { and } \quad N _ {1} \sigma_ {1} = \{\neg R f x g f u \}.}
+\]
+
+Now $N_{2}:=\{\neg Pufxc\}$ is a resolvent of $K_{1}^{\prime}\sigma_{1}$ and $N_{1}\sigma_{1}$.
+
+For the separator $\xi_{2}:=\frac{zx}{xz}$ of $K_{2}$ and $N_{2}$ we have
+
+\[
+\logicdisplay{K _ {2} ^ {\prime} := K _ {2} \xi_ {2} = \{P f z y c \},}
+\]
+
+and with the substitutor $\sigma_{2}:=\frac{f z f x}{u y}$ we get
+
+\[
+\logicdisplay{K _ {2} ^ {\prime} \sigma_ {2} = \{P f z f x c \} \quad \text { and } \quad N _ {2} \sigma_ {2} = \{\neg P f z f x c \},}
+\]
+
+and $\varnothing$ is a resolvent of $K_2^\prime \sigma_2$ and $N_{2}\sigma_{2}$.
+
+% Source PDF p. 247
+
+In Figure XI.8 this derivation is represented schematically.
+
+\begin{center}\adjustbox{max width=\linewidth,max totalheight=.68\textheight}{\includegraphics{images/c470659a0f884615b798a308fba34eea35499f6f835817fde2d193d8376d8f4b.jpg}}\end{center}
+
+Fig. XI.8
+
+Now $[Rfxgy]\sigma_{1}\sigma_{2}=Rfxgffz$. Indeed we have (and the following considerations will show this in general):
+
+\[
+\logicdisplay{\Phi \vdash R f x g f f z}
+\]
+
+and therefore
+
+\[
+\logicdisplay{\Phi \vdash \forall x \forall z R f x g f f z.}
+\]
+
+So the existential problem $\exists x\exists yRfxgy$ has “$x\sigma_{1}\sigma_{2}$ and $y\sigma_{1}\sigma_{2}$”, i.e., “x and ffz” as a “family of solutions.” In particular, x = gc and y = ffc (for x = gc and z = c) is a solution in $T_{0}^{S}$.
+
+By the substitutor $\sigma_{1}$, the formulas Rvgfu in $K_{1}^{\prime}$ and $\neg Rfxgy$ in $N_{1}$ were made equal (except for $\neg$) “in the most efficient manner.” In the sense of the following considerations, $\sigma_{1}$ can be called a general unifier of $\{Rvgfu,Rfxgy\}$ (cf. Example 7.7(a)).
+
+\par\medskip\noindent \textbf{7.5 Definition.} Let K be a clause. K is called unifiable :iff there is a substitu-tor $\sigma$ for which $K\sigma$ has a single element. In this case $\sigma$ is called a unifier of K.
+
+So the empty clause is not unifiable.
+
+\par\medskip\noindent \textbf{7.6 Lemma on the Unifier.} The following algorithm, the so-called unification algorithm, decides for every clause K whether it is unifiable and, in the positive case, yields a general unifier of K, i.e., a unifier $\eta$ of K for which the following holds:
+
+If $\sigma$ is a unifier of K, then there is a substitutor $\tau$ with $\sigma = \eta\tau$.
+
+We call the general unifier produced as output of the algorithm the general unifier of $K$.
+
+Starting with (UA1), the unification algorithm is carried out step by step.
+
+(UA1) If K is empty or K contains atomic as well as negated atomic formulas or if the formulas in K do not all contain the same relation symbol, then stop with the answer “K is not unifiable.”
+
+(UA2) Set i := 0 and $\sigma_{0} := \iota$.
+
+(UA3) If $K\sigma_{i}$ contains a single element, stop with the answer “K is unifiable and $\sigma_{i}$ is a general unifier.”
+
+% Source PDF p. 248
+
+(UA4) If $K\sigma_{i}$ contains more than one element, let $\psi_{1}$ and $\psi_{2}$ be two distinct literals in $K\sigma_{i}$ (say the first two with respect to a fixed order, e.g., the lexicographic order). Determine the first place where the words $\psi_{1}$ and $\psi_{2}$ differ. Let $\S_{1}$ and $\S_{2}$ be the letters at this place in $\psi_{1}$ and $\psi_{2}$, respectively.
+
+(UA5) If the (different) letters §1 and §2 are function symbols or constants, stop with the answer “K is not unifiable.”
+
+(UA6) One of the letters $\S_1, \S_2$ is a variable $x$, say $\S_1$. Determine the term $t$ which starts with $\S_2$ in $\psi_2$ ($t$ can be a variable; by Exercise II.4.9 $t$ exists and is uniquely determined).
+
+(UA7) If x occurs in t, stop with the answer “K is not unifiable.”
+
+(UA8) Set $\sigma_{i+1} := \sigma_i \frac{t}{\chi}$ and $i := i + 1$.
+
+(UA9) Go to (UA3).
+
+\emph{Proof.} We have to show that the unification algorithm stops for every clause K and gives the right answer to the question “Is K unifiable?”, and, in the positive case, yields a general unifier.
+
+If the algorithm stops at (UA1), then obviously K is not unifiable. Therefore we may assume that K is a nonempty clause whose literals are all atomic or all negated atomic formulas that, moreover, contain the same relation symbol.
+
+The algorithm will stop for K after finitely many steps: Since applying (UA8) causes the variable x to disappear (x does not occur in $t!$), the only possible loop from (UA3) to (UA9) can be passed through only as often as there are different variables in K.
+
+If the algorithm stops at (UA3), K is unifiable. Therefore, if K is not unifiable, it can stop only after (UA5) or (UA7). Thus the algorithm yields the right answer in case K is not unifiable.
+
+Now let K be unifiable. We will show:
+
+If $\tau$ is a unifier of $K$, then for every value $i$ reached by the algorithm (*)
+
+\[
+\logicdisplay{\tau_ {i}}
+\]
+
+\[
+\logicdisplay{\sigma_ {i} \tau_ {i} = \tau .}
+\]
+
+Then we are done: If $k$ is the last value of $i$, then the clause $K\sigma_k$ is unifiable since $K\sigma_k\tau_k = K\tau$; so the algorithm cannot end with (UA5) or (UA7). (If it would end, e.g., with (UA7), there would be two different literals in $K\sigma_k$ of the form $\ldots x \sim$ and $\ldots t \_\_\_$ where $t \neq x$ and $x$ occurs in $t$; after any substitutions are carried out, there would always be terms of different length starting at the places corresponding to $x$ and $t$ respectively, and hence $K$ would not be unifiable.) Therefore the algorithm must end with (UA3), i.e., $\sigma_k$ is a unifier and by (*) a general unifier of $K$.
+
+We prove (*) by induction on i.
+
+For i = 0 we set $\tau_{0} := \tau$. Then $\sigma_{0}\tau_{0} = \iota\tau_{0} = \tau$. In the induction step let $\sigma_{i}\tau_{i} = \tau$ and suppose the value $i + 1$ has been reached. By (UA8) we have $\sigma_{i+1} = \sigma_{i}\frac{t}{x}$. Next, we observe $(K\sigma_{i}\tau_{i}$ has a single element!):
+
+\[
+\logicdisplay{x \tau_ {i} = t \tau_ {i}.}\tag{1}
+\]
+
+We define $\tau_{i + 1}$ by
+
+% Source PDF p. 249
+
+\[
+\logicdisplay{y \tau_ {i + 1} := \left\{ \begin{array}{l l} y \tau_ {i} & \text { if } y \neq x, \\ x & \text { if } y = x. \end{array} \right.}
+\]
+
+Since x does not occur in t, we have
+
+\[
+\logicdisplay{t \tau_ {i + 1} = t \tau_ {i}.}\tag{2}
+\]
+
+Now $\frac{t}{x}\tau_{i + 1} = \tau_i$; namely, if $y\neq x$, then $y(\frac{t}{x}\tau_{i + 1}) = y\tau_{i + 1} = y\tau_i$, and if $y = x$, we have $y(\frac{t}{x}\tau_{i + 1}) = t\tau_{i + 1} = t\tau_i = x\tau_i = y\tau_i$ (cf. (1) and (2)).
+
+Altogether:
+
+\[
+\logicdisplay{\sigma_ {i + 1} \tau_ {i + 1} = (\sigma_ {i} \frac {t}{x}) \tau_ {i + 1} = \sigma_ {i} (\frac {t}{x} \tau_ {i + 1}) = \sigma_ {i} \tau_ {i} = \tau}
+\]
+
+and we have finished the induction step.
+\par
+

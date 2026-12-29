@@ -1,0 +1,583 @@
+\section*{1. INTRODUCTION}\addcontentsline{toc}{section}{1. INTRODUCTION}
+% Source PDF p. 16
+
+The simplest definition of random walk is an analytical one. It has nothing to do with probability theory, except insofar as probabilistic ideas motivate the definition. In other words, probability theory will “lurk in the background” from the very beginning. Nevertheless there is a certain challenge in seeing how far one can go without introducing the formal (and formidable) apparatus of measure theory which constitutes the mathematical language of probability theory. Thus we shall introduce measure theory (in section 3) only when confronted by problems sufficiently complicated that they would sound contrived if expressed as purely analytic problems, i.e., as problems concerning the transition function which we are about to define.
+
+Throughout the book R will denote the space of d-dimensional integers. In other words R is the set of ordered d-tuples (lattice points)
+
+\[
+x = (x^{1}, x^{2}, \dots , x^{d}), \quad x^{i} = \text{ integer for } i = 1, 2, \dots , d.
+\]
+
+As soon as we have defined what is meant by a random walk, it will be natural to call R the state space of the random walk.
+
+For each pair x and y in R we define a real number $P(x,y)$, and the function $P(x,y)$ will be called the transition function of the random walk. It is required to have the properties
+
+\begin{equation*}
+0 \leq P (x, y) = P (0, y - x), \quad \sum_{x \in R} P (0, x) = 1.\tag{1}
+\end{equation*}
+
+The most restrictive of these properties perhaps is the spatial homogeneity expressed by $P(x,y) = P(0,y - x)$, where, of course, y - x is the point in R with coordinates $y^{i} - x^{i}, i = 1, 2, \ldots, d$. It shows that the transition function is really determined by a single function $p(x) = P(0, x)$ on R with the properties
+
+% Source PDF p. 17
+
+\[
+0 \leq p (x), \quad \sum_{x \in R} p (x) = 1.
+\]
+
+In other words, specifying a transition function is equivalent to specifying a probability measure on R (a non-negative function $p(x)$ whose sum over R is one).
+
+Now we are finished—not in the sense that there is no need for further definitions, for there is, but in the sense that all further definitions will be given in terms of $P(x,y)$. We may even say, informally, that the transition function $P(x,y)$ is a random walk. Quite formally, we define a random walk as a function $P(x,y)$ possessing property (1) defined for all pairs x,y in a space of lattice points R, and a random walk is said to be d-dimensional if the dimension of R is d.\booknote{1}{This definition will serve us in the first two sections. In D3.2 of section 3 it will be superseded by a more sophisticated version.}
+
+\bookexample{E1} The so-called simple random walks constitute a particularly important class of random walks. If R is d-dimensional, let
+
+\[
+| x | = \left[ \sum_{i = 1} ^{d} (x^{i}) ^{2} \right] ^{1 / 2}
+\]
+
+denote the Euclidean distance of the point $x$ from the origin. Then $P(0,x)$ defines $d$-dimensional simple random walk if
+
+\[
+\begin{array}{r l} P (0, x) = \frac{1}{2 d} & \text{ when } | x | = 1, \\
+= 0 & \text{ when } | x | \neq 1. \end{array}
+\]
+
+When $d = 1$, a somewhat wider class than simple random walk is of considerable interest. When
+
+\[
+P (0, 1) = p, \quad P (0, - 1) = q, \quad p \geq 0, \quad q \geq 0, \quad p + q = 1,
+\]
+
+we shall call $P(x,y)$ the transition function of Bernoulli random walk. Since $P(0,x)$ corresponds to our intuitive notion of the probability of a “one-step” transition from 0 to $x$, it is tempting to denote by $P_n(0,x)$ the probability of an “$n$-step” transition from 0 to $x$ (the probability that a “particle,” starting at 0, finds itself at $x$ after $n$ transitions governed by $P(x,y)$). Suppose that $n$ and $x$ are both even or both odd and that $|x| \leq n$ (otherwise $P_n(0,x)$ will be zero). Then $P_n(0,x)$ should be the probability of $\frac{1}{2}(x + n)$ successes in $n$ Bernoulli (independent) trials, where the probability of success is $p$ (and of failure $q$). These considerations suggest that
+
+% Source PDF p. 18
+
+we should define $P_{n}(0,x)$ for arbitrary random walk in such a way that we get for Bernoulli random walk
+
+\begin{equation*}
+P_{n} (0, x) = p^{(n + x) / 2} q^{(n - x) / 2} \binom{n} {(n + x) / 2}\tag{1}
+\end{equation*}
+
+when the sum $n + x$ is even and $|x| \leq n$, and $P_{n}(0, x) = 0$ otherwise. It is easy to check that one gets just this result from the definition in D1 below, according to which
+
+\begin{equation*}
+P_{n} (0, x) = \sum_{x_{1} \in R} \sum_{x_{2} \in R} \dots \sum_{x_{n - 1} \in R} P (0, x_{1}) P (x_{1}, x_{2}) \dots P (x_{n - 1}, x);\tag{2}
+\end{equation*}
+
+for if we define the generating function
+
+\[
+f (z) = \sum_{x \in R} P (0, x) z^{x}, \quad z \text{ complex and not zero },
+\]
+
+for Bernoulli random walk, then
+
+\[
+f (z) = p z + \frac{q}{z}, \quad z \neq 0.
+\]
+
+But equation (2) implies that $P_{n}(0,x)$ is the coefficient of $z^{x}$ in the (Laurent) series for $[f(z)]^{n}$, and it is easy to check, using the Binomial Theorem, that this coefficient is given by (1). Note that this calculation also suggests P1 (below) to the effect that the coefficient of $[f(z)]^{n + m}$ is given by the convolution of the coefficients of $[f(z)]^{n}$ and $[f(z)]^{m}$.
+
+\bookstatement{D1}{For all $x, y$ in $R$, $P_0(x, y) = \delta(x, y) = 1$ if $x = y$, 0 otherwise, and}
+
+\[
+P_{1} (x, y) = P (x, y), \quad P_{n} (x, y) = \sum_{\substack{x_{i} \in R, i = 1, \dots , n - 1}} P (x, x_{1}) P (x_{1}, x_{2}) \dots P (x_{n - 1}, y), \quad n \geq 2.
+\]
+
+Here the sum extends, as briefly indicated, over all $(n-1)$ tuples $x_{1}, x_{2}, \ldots, x_{n-1}$ of points in R.
+
+Our first result, based on D1, is
+
+\bookstatement{P1}{For all $x, y$ in $R$,}
+
+\[
+P_{n + m} (x, y) = \sum_{i \in R} P_{n} (x, t) P_{m} (t, y) \quad\text{ for } n \geq 0, m \geq 0,
+\]
+
+\[
+\sum_{y \in R} P_{n} (x, y) = 1, \quad P_{n} (x, y) = P_{n} (0, y - x) \quad\text{ for } n \geq 0.
+\]
+
+\textbf{Proof:} The most natural proof results from the interpretation of definition D1 as the definition of matrix multiplication. To be sure, $P(x,y)$ is an infinite matrix, but that makes no difference at all as the sum in D1 converges absolutely. The first result in P1 is easily obtained if one writes out the definition of $P_{m+n}(x,y)$ according to D1. The resulting sum is then over $x_{1}, x_{2}, \ldots, x_{m+n-1}$. Now (using absolute convergence) one may perform the summation over all the variables except $x_{m}$. If one then applies D1 to the result, one obtains precisely the first equation in P1, with $x_{m}$ taking the place of the variable of summation t. We leave it to the reader to check the case when m = 0 or n = 0, where the preceding argument is not strictly correct.
+
+% Source PDF p. 19
+
+The last two statements of P1 (which incidentally amount to the assertion that $P_{n}(x,y)$ is again a transition function of a random walk) are also easy to prove. One simply performs the indicated summation (over n) or translation (by -x) in D1.
+
+The probability interpretation of $P_{n}(x,y)$ is evident. It represents the probability that a “particle,” executing the random walk, and starting at the point x at time 0, will be at the point y at time n. The next definition concerns a function of the same type: the probability, again starting at the point x at time 0, that the first visit to the point y should occur at time n. This function (unlike $P_{n}(x,y)$ it is not a transition function) will be called $F_{n}(x,y)$. In D2 we shall write $\{y\}$ to denote the subset of R consisting of the element y, and $R - \{y\}$ will denote the state space R with the point y excluded.
+
+\[
+\mathbf{D 2} F_{0} (x, y) = 0, \quad F_{1} (x, y) = P (x, y),
+\]
+
+\[
+F_{n}(x,y) = \sum_{\substack{x_{i}\in R - (y)\\
+i = 1,2,\ldots ,n - 1}}P(x,x_{1})P(x_{1},x_{2})\dots P(x_{n - 1},y),\qquad n\geq 2,
+\]
+
+for all $x, y$ in $R$.
+
+The most important properties of $F_{n}(x,y)$ are
+
+\bookstatement{P2}{(a)}
+
+\[
+F_{n} (x, y) = F_{n} (0, y - x),
+\]
+
+\begin{equation*}
+\sum_{k = 1} ^{n} F_{k} (x, y) \leq 1,\tag{b}
+\end{equation*}
+
+\begin{equation*}
+P_{n} (x, y) = \sum_{k = 1} ^{n} F_{k} (x, y) P_{n - k} (y, y),\tag{c}
+\end{equation*}
+
+for $n \geq 1$ and arbitrary $x, y$ in $R$.
+
+\textbf{Proof:} The truth of part (a) is immediate from D2, using only the spatial homogeneity of $P(x,y)$. The proof of part (b) is considerably more delicate. The statement (b) is “probabilistically obvious” as the sum in part (b) represents a probability—the probability that the first visit to y, starting at x, occurs before or at time n. Fortunately it is not hard to base an elementary proof on this idea. (The skeptical reader will observe that we are indeed about to introduce the notion of measure—but measure of a very simple sort, the total number of elementary events being countably infinite.)
+
+% Source PDF p. 20
+
+Let us define as the set of “elementary events” the set of sequences $\omega$ of the form $\omega = \{x_{0}, x_{1}, x_{2}, \ldots, x_{n-1}, x_{n}\}$ where $x_{0} = x$, and where $x_{1}, x_{2}, \ldots, x_{n}$ may assume any value in R. Since R is countable, this set of sequences, which we denote $\Omega_{n}$, is also countable. With each $\omega$ in $\Omega_{n}$ we associate the measure
+
+\[
+p (\omega) = P (x, x_{1}) P (x_{1}, x_{2}) \dots P (x_{n - 1}, x_{n}).
+\]
+
+It follows from D1 and P1 that
+
+\[
+\sum_{[ \omega | \omega \in \Omega_{n}, x_{n} = y ]} p (\omega) = P_{n} (x, y), \quad \sum_{\omega \in \Omega_{n}} p (\omega) = \sum_{y \in R} P_{n} (x, y) = 1.
+\]
+
+On the other hand, if
+
+\[
+A_{k} = [ \omega | \omega \in \Omega_{n}; x_{1} \neq y, x_{2} \neq y, \dots , x_{k - 1} \neq y, x_{k} = y ], \quad 1 \leq k \leq n,
+\]
+
+then the sets $A_{k}$ are disjoint subsets of $\Omega_{n}$, and it is obvious from D2 that
+
+\[
+F_{k} (x, y) = \sum_{\omega \in A_{k}} p (\omega), \quad 1 \leq k \leq n.
+\]
+
+The $A_{k}$ being disjoint, one obtains
+
+\[
+\sum_{k = 1} ^{n} F_{k} (x, y) \leq \sum_{\omega \in \Omega_{3}} p (\omega) = 1.
+\]
+
+Part (c) can be proved in a similar fashion, but we shall use mathematical induction instead. Suppose that (c) holds when n = j. Then one can write, using P1 and the induction hypothesis,
+
+\[
+P_{j + 1} (x, y) = \sum_{t \in R} P (x, t) P_{j} (t, y) = \sum_{t \in R} P (x, t) \sum_{k = 1} ^{j} F_{k} (t, y) P_{j - k} (y, y).
+\]
+
+However, D2 shows that
+
+\[
+\begin{array}{r l} \sum_{t \in R} P (x, t) F_{k} (t, y) & = \sum_{t \in R - (y)} P (x, t) F_{k} (t, y) + P (x, y) F_{k} (y, y) \\
+& = F_{k + 1} (x, y) + P (x, y) F_{k} (y, y). \end{array}
+\]
+
+% Source PDF p. 21
+
+It follows, using the induction hypothesis again, that
+
+\[
+\begin{array}{r l} P_{j + 1} (x, y) & = \sum_{k = 1} ^{j} F_{k + 1} (x, y) P_{j - k} (y, y) + \sum_{k = 1} ^{j} P (x, y) F_{k} (y, y) P_{j - k} (y, y) \\
+& = \sum_{m = 2} ^{j + 1} F_{m} (x, y) P_{j + 1 - m} (y, y) + F_{1} (x, y) P_{j} (y, y) \\
+& = \sum_{m = 1} ^{j + 1} F_{m} (x, y) P_{j + 1 - m} (y, y). \end{array}
+\]
+
+That completes the induction, and also the proof, since (c) is evidently correct when $n = 1$.
+
+Next we define, in D3 below, the function $G_{n}(x,y)$ to correspond to the expected number of visits of the random walk, starting at x, to the point y within time n. (As soon as we develop the simplest probabilistic apparatus, this function will of course be an expectation, being defined as a sum of probabilities.) Then we prove, in P3, a result comparing $G_{n}(x,y)$ to the expected number of visits to the starting point of the random walk.
+
+\bookstatement{D3}{}
+
+\[
+G_{n} (x, y) = \sum_{k = 0} ^{n} P_{k} (x, y), \quad n = 0, 1, \dots , x, y \in R.
+\]
+
+\bookstatement{P3}{}
+
+\[
+G_{n} (x, y) \leq G_{n} (0, 0) \quad\text{ for } n \geq 0 \text{ and all } x, y \text{ in } R.
+\]
+
+\textbf{Proof:} As $G_{n}(x,y) = G_{n}(x - y,0)$ in view of P1, it suffices to prove P3 in the case $y = 0$ and $x \neq 0$. Using part (c) of P2 we have
+
+\[
+G_{n} (x, 0) = \sum_{k = 1} ^{n} P_{k} (x, 0) = \sum_{k = 1} ^{n} \sum_{j = 0} ^{k} F_{k - j} (x, 0) P_{j} (0, 0)
+\]
+
+and a simple interchange of the order of summation gives
+
+\[
+G_{n} (x, 0) = \sum_{j = 0} ^{n} P_{j} (0, 0) \sum_{i = 0} ^{n - j} F_{i} (x, 0).
+\]
+
+Using part (b) of P2,
+
+\[
+G_{n} (x, 0) \leq \sum_{j = 0} ^{n} P_{j} (0, 0) = G_{n} (0, 0).
+\]
+
+% Source PDF p. 22
+
+The stage is now set for the most important classification of random walks, according to whether they are recurrent\booknote{2}{In the general theory of Markov chains it is possible that the probability of return to the starting point is one for some, but not all, points of the state space. Such points are then called recurrent or persistent, and the points with return probability less than one are transient, cf. [31], Vol. 1, p. 353, and [9], p. 19. As every random walk has the property that either all states are recurrent or all are transient, we shall apply these adjectives directly to the random walk rather than to its states.} or transient (nonrecurrent). The basic idea is that the sum $\sum_{k=1}^{n} F_{k}(0,0)$ represents the probability of a return to the starting point before or at time n. The sequence of the sums $\sum_{k=1}^{n} F_{k}(0,0)$ is nondecreasing as n increases, and by P2 they are bounded by one. Hence they have a limit, which we shall call F, and $F \leq 1$. Therefore it is reasonable to call the random walk recurrent if F = 1 and transient if F < 1.
+
+Actually it turns out that there is another, equivalent, classification, based on the number G, the limit of the monotone sequence $G_{n}(0,0)$. G may be finite or infinite (in which case we write $G = +\infty$) and it will be shown (in P4) that $G < \infty$ when F < 1 and $G = +\infty$ when F = 1. But first we make two more definitions designed mainly to simplify the notation.
+
+\bookstatement{D4}{}
+
+\[
+\begin{array}{l} G (x, y) = \sum_{n = 0} ^{\infty} P_{n} (x, y) \leq \infty ; \quad F (x, y) = \sum_{n = 1} ^{\infty} F_{n} (x, y) \leq 1, \\
+G_{n} (0, 0) = G_{n}, \quad G (0, 0) = G; \quad F_{n} (0, 0) = F_{n}, \quad F (0, 0) = F. \end{array}
+\]
+
+\bookstatement{D5}{The random walk defined by the transition function P is said to be recurrent if F = 1 and transient if F < 1.}
+
+\bookstatement{P4}{$G = \frac{1}{1 - F}$, with the interpretation that $G = +\infty$ when $F = 1$ and $F = 1$ when $G = +\infty$.}
+
+\textbf{Proof:} It would perhaps be natural to use the method of generating functions, applied to the convolution equation
+
+\begin{equation*}
+P_{n} (0, 0) = \sum_{k = 0} ^{n} F_{k} P_{n - k} (0, 0), \quad n \geq 1,\tag{1}
+\end{equation*}
+
+which is a direct consequence of P2 (part (c)) and the notation introduced in D4. But P4 can also be obtained directly, as follows.
+
+% Source PDF p. 23
+
+Summing the convolution equation (1) over $n = 1, 2, \ldots, m$, and adding $P_{0}(0,0) = 1$ on each side, gives
+
+\begin{equation*}
+G_{m} = \sum_{k = 0} ^{m} F_{k} G_{m - k} + 1, \quad m \geq 1.\tag{2}
+\end{equation*}
+
+Letting $m \rightarrow \infty$,
+
+\[
+G = 1 + \lim _{m \rightarrow \infty} \sum_{k = 0} ^{m} F_{k} G_{m - k} \geq 1 + G \sum_{k = 0} ^{N} F_{k},
+\]
+
+for every integer $N$, and therefore
+
+\[
+G \geq 1 + G F.
+\]
+
+This proves, by the way, that $G = +\infty$ when F = 1, since the inequality $G \geq 1 + G$ has no finite solutions.
+
+On the other hand, equation (2) gives
+
+\begin{equation*}
+1 = G_{m} - \sum_{k = 0} ^{m} G_{k} F_{m - k} \geq G_{m} - G_{m} \sum_{k = 0} ^{m} F_{m - k} \geq G_{m} (1 - F),\tag{3}
+\end{equation*}
+
+so that $1 \geq G(1 - F)$, which shows that $G < \infty$ when $F < 1$. That completes the proof of the identity $G(1 - F) = 1$, and hence of P4.
+
+\bookexample{E2} Consider Bernoulli random walk with $P(0,1)=p$, $P(0,-1)=q$. An easy calculation (see E1) gives $P_{n}(0,0)=0$ when n is an odd integer, and
+
+\begin{equation*}
+P_{2 n} (0, 0) = (p q) ^{n} \binom{2 n} {n} = (- 1) ^{n} (4 p q) ^{n} \binom{- 1 / _{2}} {n}.\tag{1}
+\end{equation*}
+
+Since p and q are not arbitrary, but $0 \leq p = 1 - q$, it follows that $4pq \leq 1$. Thus the Binomial Theorem yields the power series (generating function)
+
+\begin{equation*}
+\sum_{n = 0} ^{\infty} t^{n} P_{2 n} (0, 0) = (1 - 4 p q t) ^{- 1 / 2}\tag{2}
+\end{equation*}
+
+valid for all complex t in the unit disc $|t| < 1$. Letting t approach one through the real numbers less than one (we shall habitually write “$t \nearrow 1$” for this type of limit), it is clear that
+
+\begin{equation*}
+\begin{array}{r l} \lim_{t
+earrow1} \sum_{n = 0} ^{\infty} t^{n} P_{2 n} (0, 0) & = \sum_{n = 0} ^{\infty} P_{2 n} (0, 0) \\
+& = \sum_{n = 0} ^{\infty} P_{n} (0, 0) = G \leq \infty . \end{array}\tag{3}
+\end{equation*}
+
+% Source PDF p. 24
+
+It follows from (2), compared to (3), that
+
+\begin{equation*}
+G = \left\{ \begin{array}{l l} (1 - 4 p q) ^{- 1 / 2} <   \infty & \text{ when } p \neq q \\
++ \infty & \text{ when } p = q = ^{1} / _{2}. \end{array} \right.\tag{4}
+\end{equation*}
+
+In view of P4, we have shown that Bernoulli random walk in one-dimension is recurrent if and only if $p = q = \frac{1}{2}$, i.e., simple random walk is the only recurrent Bernoulli random walk.
+
+For the sake of completeness, let us repeat the above argument, working with F instead of with G. Setting x = y = 0 in part (c) of P2,
+
+\[
+P_{n} (0, 0) = \sum_{k = 0} ^{n} P_{n - k} (0, 0) F_{k} (0, 0) \text{ for } n \geq 1,
+\]
+
+or
+
+\[
+P_{n} (0, 0) = \sum_{k = 0} ^{n} P_{n - k} (0, 0) F_{k} (0, 0) + \delta (n, 0) \text{ for } n \geq 0.
+\]
+
+That gives
+
+\[
+\sum_{n = 0} ^{\infty} t^{n} P_{n} (0, 0) = \sum_{n = 0} ^{\infty} t^{n} P_{n} (0, 0) \sum_{n = 1} ^{\infty} t^{n} F_{n} (0, 0) + 1, \quad 0 \leq t <   1.
+\]
+
+Replacing t by $\sqrt{t}$, one concludes from equation (2) that
+
+\begin{equation*}
+\sum_{n = 0} ^{\infty} t^{n} F_{2 n} (0, 0) = 1 - \sqrt{1 - 4 p q t}, \quad 0 \leq t <   1.\tag{5}
+\end{equation*}
+
+Again one arrives at the conclusion that
+
+\[
+F = \lim_{t
+earrow1} \sum_{n = 1} ^{\infty} t^{n} F_{2 n} (0, 0) = 1 - \sqrt{1 - 4 p q} = 1
+\]
+
+if and only if $4pq = 1$, which happens when $p = q = ^{1}/_{2}$.
+
+In the unsymmetric case (when $p \neq q$) we know from P3 that $G(0, x) \leq G(0, 0) = G < \infty$ for all $x$ in $R$. For convenience we shall assume that $p > q$, and proceed to calculate $G(0, x)$, by deriving, and then solving, a difference equation satisfied by $G(0, x)$. From P1 one obtains
+
+\[
+\begin{array}{r l} P_{n + 1} (0, x) = & \sum_{y \in R} P (0, y) P_{n} (y, x) = p P_{n} (1, x) + q P_{n} (- 1, x) \\
+= & p P_{n} (0, x - 1) + q P_{n} (0, x + 1), \end{array}
+\]
+
+for all $n \geq 0$ and all $x$ in $R$. Summation over $n \geq 0$ yields
+
+\begin{equation*}
+G (0, x) - \delta (x, 0) = p G (0, x - 1) + q G (0, x + 1), \quad x \in R.\tag{6}
+\end{equation*}
+
+It is not difficult to solve (6). The associated homogeneous difference equation
+
+\[
+f (x) = p f (x - 1) + q f (x + 1)
+\]
+\par
+% Source PDF p. 24
+
+has the solutions
+
+\begin{equation*}
+f (x) = A r_{1} ^{z} + B r_{2} ^{z}\tag{7}
+\end{equation*}
+
+% Source PDF p. 25
+
+where $r_{1}=p/q$, $r_{2}=1$ are the zeros of the polynomial $qt^{2}-t+p$. Now we need a “particular” solution $\varphi(x)$ of the nonhomogeneous equation
+
+\begin{equation*}
+\varphi (x) - \delta (x, 0) = p \varphi (x - 1) + q \varphi (x + 1).\tag{8}
+\end{equation*}
+
+Let us choose $\varphi(0) = \varphi(1) = 0$. Then the function $\varphi(x)$ has a unique extension to $R$ which satisfies (8), and it is simple to calculate, recursively, that
+
+\begin{equation*}
+\varphi (x) = 0 \text{ for } x \geq 0, \quad \varphi (x) = (p - q) ^{- 1} \left[ \left(\frac{p}{q}\right) ^{s} - 1 \right] \text{ for } x \leq 0. \tag{9}
+\end{equation*}
+
+It follows from the elementary theory of difference equations that $G(0,x)$ must be obtainable by superposition of functions in (7) and (9), i.e.,
+
+\begin{equation*}
+G (0, x) = \varphi (x) + A \left(\frac{p}{q}\right) ^{2} + B.\tag{10}
+\end{equation*}
+
+Observe now that the function $\varphi(x)$ in (9) is bounded (since we are assuming that $p > q$). According to P3 we have $G(0,x) \leq G < \infty$ which implies that $A = 0$. Thus it remains only to evaluate the constant $B$, using equation (4), to the effect that
+
+\[
+G (0, 0) = (1 - 4 p q) ^{- 1 / 2} = \frac{1}{p - q}.
+\]
+
+From (9) and (10) one therefore obtains the result that $B = (p - q)^{-1}$, and we have proved that for Bernoulli random walk with $p > q$,
+
+\begin{equation*}
+G (0, x) = \left\{ \begin{array}{l l} (p - q) ^{- 1} & \text{ for } x \geq 0 \\
+(p - q) ^{- 1} \left(\frac{p}{q}\right) ^{x} & \text{ for } x \leq 0. \end{array} \right.\tag{11}
+\end{equation*}
+
+One last result, easily within reach of the elementary methods of this section, is the “weak” ratio ergodic theorem (a “strong” version of which is proved in T5.1 (Theorem 1 of section 5)).
+\par
+
+\bookstatement{P5}{For every random walk}
+% Source PDF p. 25
+
+\[
+\lim _{n \rightarrow \infty} \frac{G_{n} (x , y)}{G_{n} (0 , 0)} = F (x, y) \quad\text{ whenever } x \neq y.
+\]
+
+\textbf{Remark:} Although the statement of P5 makes no distinction between recurrent and transient random walk, such a distinction will nevertheless arise in the proof. The result of P5 is correct in both cases, but for entirely different reasons! The proof will show further that in the transient case P5 is false, as it stands, when x = y, whereas it is obviously correct for recurrent random walk, even when x = y.
+
+% Source PDF p. 26
+
+\textbf{Proof:} First we observe that it suffices to prove P5 in the special case when y = 0. Thus we may use part (c) of P2 in the form
+
+\[
+\begin{array}{r l} G_{n} (x, 0) & = \delta (x, 0) + \sum_{k = 1} ^{n} P_{k} (x, 0) \\
+& = \delta (x, 0) + \sum_{j = 0} ^{n} P_{j} (0, 0) \sum_{k = 1} ^{n - j} F_{k} (x, 0), \end{array}
+\]
+
+so that
+
+\[
+\frac{G_{n} (x , 0)}{G_{n} (0 , 0)} = \frac{\delta (x , 0)}{\sum_{j = 0} ^{n} P_{j} (0 , 0)} + \frac{\sum_{j = 0} ^{n} P_{j} (0 , 0) \sum_{k = 0} ^{n - j} F_{k} (x , 0)}{\sum_{j = 0} ^{n} P_{j} (0 , 0)}, \quad x \in R.
+\]
+
+In the transient case the denominators have a finite limit, so that one obtains
+
+\[
+\lim _{n \rightarrow \infty} \frac{G_{n} (x , 0)}{G_{n} (0 , 0)} = \frac{\delta (x , 0)}{G} + F (x, 0)
+\]
+
+for all $x$ in $R$, and in particular the limit $F(x,0)$ when $x \neq 0$.
+
+To obtain a proof when the random walk is recurrent, let
+
+\[
+a_{n} = \sum_{k = 0} ^{n} F_{k} (x, 0), \quad b_{n} = P_{n} (0, 0), \quad n \geq 0.
+\]
+
+The problem is then to show that
+
+\[
+\lim _{n \rightarrow \infty} \frac{\sum_{j = 0} ^{n} b_{j} a_{n - j}}{\sum_{k = 0} ^{n} b_{k}} = \lim _{n \rightarrow \infty} a_{n} = F (x, 0).
+\]
+
+For every positive integer N one can decompose
+
+\[
+\begin{array}{r l} \frac{\sum_{j = 0} ^{n} b_{j} a_{n - j}}{\sum_{k = 0} ^{n} b_{k}} & - \alpha \\
+& = \frac{\sum_{j = 0} ^{n - N} b_{j} (a_{n - j} - \alpha)}{\sum_{k = 0} ^{n} b_{k}} + \frac{\sum_{j = n - N + 1} ^{n} b_{j} a_{n - j}}{\sum_{k = 0} ^{n} b_{k}} - \alpha \frac{\sum_{j = n - N + 1} ^{n} b_{j}}{\sum_{k = 0} ^{n} b_{k}}. \end{array}
+\]
+
+% Source PDF p. 27
+
+This decomposition is valid for all $n > N$ and for every real $\alpha$, but we shall of course set $\alpha = F(x,0)$. Since $b_{n}$ is a bounded sequence such that the series $\sum b_{n}$ diverges, it is clear that the last two terms tend to zero as $n \to \infty$, for each fixed $N$. We can now choose $N = N(\epsilon)$ so that $|a_{n} - \alpha| < \epsilon$ when $n > N$. With this choice of $N$ one obtains
+
+\[
+\varlimsup_{n \rightarrow \infty} \left| \frac{\sum_{j = 0} ^{n} b_{j} a_{n - j}}{\sum_{k = 0} ^{n} b_{k}} - F (x, 0) \right| \leq \epsilon
+\]
+
+and as $\epsilon$ is an arbitrary positive number, the proof of P5 is complete.
+
+\bookexample{E3} Let us now apply P5 to Bernoulli random walk. When p > q, P5 tells us that $F(0, x) = 1$ for every x > 0, since
+
+\[
+F (0, x) = \frac{G (0 , x)}{G (0 , 0)}
+\]
+
+and $G(0,x) = (p - q)^{-1}$, for every $x \geq 0$, according to E2. Inasmuch as $F(0,x)$ represents the probability that the first visit to $x$ occurs at some finite time (i.e., that $x$ is visited at all), it was of course to be expected that $F(0,x) = 1$ for all positive $x$ when $p > q$. In this case one would also expect that $F(0,x) < 1$ when $x < 1$, and E2 together with P5 actually shows that $F(0,x)$ goes to zero geometrically as $x \to -\infty$. One obtains
+
+\[
+F (0, x) = \left(\frac{p}{q}\right) ^{x} \text{ when } x <   0.
+\]
+
+Finally, consider the simple random walk, with $p = q = ^1 / _2$. According to P5,
+
+\[
+\lim _{n \rightarrow \infty} \frac{G_{n} (0 , x)}{G_{n} (0 , 0)} = F (0, x)
+\]
+
+for every $x$, but it still remains to evaluate the limit function $F(0, x)$. We know only that $F(0, 0) = 1$, but it would indeed be surprising if there were a point $x_0$ such that $F(0, x_0) < 1$.
+
+In fact, one could argue that $F(0,x) \equiv 1$ on the following intuitive grounds. Return to 0 is certain (since $F(0,0) = 1$). However, a visit to $x_0$ before the first return to 0 is certainly possible, in fact it has a probability $p(x_0) \geq 2^{-1z_0!}$. But once the random walk has reached $x_0$, the probability that it will ever return to 0 is $F(x_0,0) = F(0, -x_0)$, and by symmetry $F(0, -x_0) = F(0,x_0)$. Hence we seem to have shown that
+
+\[
+1 = F (0, 0) \leq 1 - p (x_{0}) + p (x_{0}) F (0, x_{0}) = 1 - p (x_{0}) [ 1 - F (0, x_{0}) ]
+\]
+
+which implies that $F(0,x_{0})=1$.
+
+% Source PDF p. 28
+
+The only trouble is that we used certain intuitively plausible facts about properties of the probability measures induced by the transition function $P(x,y)$, before having described the method by which probability measures are to be assigned. In particular we argued that if $p(x_{0})$ is the probability of visiting $x_{0}$ before the first return to 0, then the probability of visiting $x_{0}$ before 0, and then 0, is $p(x_{0})F(x_{0},0)$. This relation of independence is indeed a property of any reasonable assignment of probability measure under which $P_{n}(x,y)$ retains the obvious interpretation as n-step transition probabilities, but the proof must wait until section 3.
+
+It is, however, of some interest to see if one can show analytically that $F(0,x) \equiv 1$ when $p = q$, and we offer the following three alternative methods of proof.
+
+(a) From Stirling's formula
+
+\[
+n! \sim \sqrt{2 \pi n} e^{- n} n^{n}
+\]
+
+(here and in the sequel $a_{n} \sim b_{n}$ means that the ratio $a_{n}/b_{n} \to 1$ as $n \to \infty$), one obtains
+
+\[
+P_{2 n} (0, 0) = (- 1) ^{n} \binom{- 1 / 2} {n} \sim (\pi n) ^{- 1 / 2}.
+\]
+
+It is equally easy to show that
+
+\[
+\begin{array}{r l} P_{2 n} (0, x) & \sim (\pi n) ^{- 1 / 2} \quad \text{ when } x \text{ is an even integer }, \\
+P_{2 n + 1} (0, x) & \sim (\pi n) ^{- 1 / 2} \quad \text{ when } x \text{ is odd }. \end{array}
+\]
+
+Finally, summing on n yields, for every x,
+
+\[
+G_{n} (0, x) \sim \frac{1}{2} \sum_{k = 1} ^{n} \left(\frac{\pi k}{2}\right) ^{- 1 / 2} \sim \frac{1}{2} \left(\frac{n}{2 \pi}\right) ^{1 / 2},
+\]
+
+so that
+
+\[
+F (0, x) = \lim _{n \rightarrow \infty} \frac{G_{n} (0 , x)}{G_{n} (0 , 0)} = 1.
+\]
+
+(b) A more careful study of the transition functions $P_{n}(x,y)$ (easy for instance by the methods of Fourier analysis in Chapter II) shows that one can dispense with Stirling's formula and in fact prove a much stronger result, namely
+
+\[
+\sum_{n = 0} ^{\infty} \left[ P_{n} (0, 0) - P_{n} (0, x) \right] = \lim _{n \rightarrow \infty} \left[ G_{n} (0, 0) - G_{n} (0, x) \right] = | x |.
+\]
+
+Clearly it follows that
+
+\[
+\lim _{n \rightarrow \infty} \frac{G_{n} (0 , x)}{G_{n} (0 , 0)} = F (0, x) = 1, \quad x \in R.
+\]
+
+(c) In view of P3
+
+\[
+0 \leq \frac{G_{n} (0 , x)}{G_{n} (0 , 0)} \leq 1.
+\]
+
+% Source PDF p. 29
+
+Furthermore P1 and D3 give
+
+\[
+\sum_{t \in R} P (x, t) \frac{G_{n} (t , y)}{G_{n} (0 , 0)} = \frac{1}{G_{n} (0 , 0)} [ G_{n} (x, y) + P_{n + 1} (x, y) - \delta (x, y) ].
+\]
+
+Now we let n tend to infinity. The left-hand side of the above equation then tends to
+
+\[
+\sum_{t \in R} P (x, t) F (t, y).
+\]
+
+The right-hand side goes to $F(x, y)$ since $G_{n}(0, 0) \to \infty$ and $|P_{n+1}(x, y)| \leq 1$. Hence
+
+\[
+\sum_{t \in R} P (x, t) F (t, y) = F (x, y),
+\]
+
+and specializing by setting $y = 0$, we find that
+
+\[
+\sum_{t \in R} P (x, t) F (t, 0) = \frac{1}{2} F (x + 1, 0) + \frac{1}{2} F (x - 1, 0) = F (x, 0).
+\]
+
+But this equation has solutions only of the form $F(x,0)=ax+b$. Since $0\leq F(0,x)\leq1$ and $F(0,0)=1$, we conclude again that simple random walk in one dimension has the property that $F(0,x)=1$ for all x.
+\par
+

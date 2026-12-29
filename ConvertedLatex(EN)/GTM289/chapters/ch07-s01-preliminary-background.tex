@@ -1,0 +1,106 @@
+\section*{7.1 Preliminary Background}\addcontentsline{toc}{section}{7.1 Preliminary Background}
+% Source PDF p. 118
+
+Throughout this chapter, each matrix $A = (a_{ij})$, $i, j = 1, \ldots n$ is an $n \times n$ matrix. If each $a_{ij} \geq 0$, we write $A \geq 0$, and call $A$ a nonnegative matrix. If $a_{ij} > 0$ for all $i, j$, we write $A > 0$, and say $A$ is positive. For a vector $v \in \mathbb{R}^n$, $v \geq 0$ and $v > 0$ mean $v_j \geq 0$ and $v_j > 0$ for all $j$, respectively. We use $I$ to denote the $n \times n$ identity matrix. On finite dimensional spaces all norms are equivalent; we use the following norms on matrices and vectors, convenient for our setting. For $v \in \mathbb{R}^n$, $\|v\|_\infty = \max_{1 \leq j \leq n} |v_j|$, and for $A$ an $n \times n$ matrix, $\|A\|_\infty = \sup\{\|Av\|_\infty : \|v\|_\infty = 1\}$. We write $\|v\|$ and $\|A\|$ for these norms throughout this chapter; the reader is referred to Appendix B, Section B.1.2 for more about norms. We note that sometimes $v \in \mathbb{R}^n$ is naturally a row vector, and other times a column vector (to make multiplication work). We assume it will be clear from the context, but when we need to change left multiplication of $A$ by $v$ to right multiplication of $A^t$, we use $(vA)^t = A^t v^t$ and vice versa, where $A^t = (a_{ji})$ is the transpose of $A = (a_{ij})$. For two vectors $v, w \in \mathbb{R}^n$, by $(v, w)$ we denote the usual inner product (dot product).
+
+Of particular interest in dynamics are nonnegative matrices and vectors whose rows all sum to 1, stochastic matrices, introduced in Remark 6.18. The $(ij)$ th entry in a stochastic matrix represents the probability of going from state i to state j in one time step. A stochastic vector gives the probabilities of initial states in the process being modelled. We draw on the next key result for the proof of the Perron–Frobenius Theorem.
+\par
+% Source PDF p. 118
+
+\par\medskip\noindent\textbf{Proposition 7.1} Suppose A > 0 is a stochastic $n \times n$ matrix. If a vector $v = (v_{1}, \ldots, v_{n}) \in \mathbb{R}^{n}$ is not of the form $v = (t, t, \ldots, t)$ for any $t \in R$, then $\|Av\| < \|v\|$.
+
+\par\noindent\textit{Proof} By hypothesis, given $v \neq (0, \ldots, 0)$, let $\|v\| = \alpha > 0$; then $\alpha = |v_{j_o}|$ for some $j_o = 1, \ldots, n$. By using $-v$ instead of $v$ if needed, assume $\alpha = v_{j_o}$.
+
+Note that $|(Av)_k| = |\sum_{i=1}^{n} a_{ki} v_i|$; also $\alpha = \sum_{i=1}^{n} a_{ki} v_{j_o}$. By hypothesis, there is some $v_m \neq v_{j_o}$. If $v_m \leq 0$, then
+
+\[
+| (A v) _ {k} | = \left| \sum_ {i = 1} ^ {n} a _ {k i} v _ {i} \right| \leq \left| \sum_ {i = 1, i \neq m} ^ {n} a _ {k i} v _ {i} \right| \leq \sum_ {i = 1, i \neq m} ^ {n} a _ {k i} | v _ {i} | <   \sum_ {i = 1} ^ {n} a _ {k i} v _ {j _ {o}}.
+\]
+
+The last inequality holds since $a_{ki} > 0$ for each $k$, including $m$; so $|(Av)_k| < \alpha$. Otherwise all $v_m > 0$, and
+
+\[
+| (A v) _ {k} | = \sum_ {i = 1} ^ {n} a _ {k i} v _ {i} \leq \sum_ {i = 1, i \neq m} ^ {n} a _ {k i} v _ {i} + a _ {k m} v _ {m} <   \sum_ {i = 1} ^ {n} a _ {k i} v _ {j _ {o}},
+\]
+
+and again $|(Av)_k| < \alpha$ since $v_m < v_{j_o}$. Therefore $\|Av\| = \max_k|(Av)_k| < \alpha$ as claimed.
+\par
+% Source PDF p. 119
+
+\par\medskip\noindent\textbf{Corollary 7.2} Every $n \times n$ stochastic matrix A > 0 has 1 as an eigenvalue with a 1-dimensional eigenspace spanned by $\eta = (1, 1, \ldots, 1)$.
+
+\par\noindent\textit{Proof} $(A\eta)_k = \sum_{i=1}^{n} a_{ki}\eta_i = 1$ for each $k$. By Proposition 7.1 there is no other vector $v \in \mathbb{R}^n$ such that $Av = v$ apart from scalar multiples of $\eta$.
+
+For a square matrix $A$, the $\ell$-fold product of $A$ with itself is well-defined; we write it as $A^{\ell} = (a_{ij}^{(\ell)}), i, j = 1, \ldots n$. A nonnegative matrix $A$ is irreducible if for each $i, j$, there exists some $\ell = \ell(i, j)$ such that $a_{ij}^{(\ell)} > 0$. (This is consistent with Definition 6.15 and Remark 6.17). A stronger condition is that $A$ is primitive, which is defined by the property that there is some $\ell \in \mathbb{N}$ such that $a_{ij}^{(\ell)} > 0$ for all $i, j = 1, \ldots, n$, i.e., $A^{\ell}$ is positive.
+
+After several intermediate results, we give a version of the Perron–Frobenius Theorem whose proof, and the proof of a stronger version, appears in Section 7.2 If r is an eigenvalue for A, then it is an eigenvalue for $A^{t}$ as well, and we say v is a left eigenvector for r if vA = rv, or equivalently if $A^{t}v^{t} = rv^{t}$.
+\par
+% Source PDF p. 119
+
+\par\medskip\noindent\textbf{Theorem 7.3} (Perron–Frobenius Theorem) Assume that $A \geq 0$ is an irreducible $n \times n$ matrix.
+
+1. A has an eigenvalue $r > 0$, which is a simple root of the characteristic polynomial of $A$. There exists an eigenvector $v > 0$ such that $Av = rv$.
+
+2. Every other eigenvalue $\lambda$ of $A$ satisfies $|\lambda| \leq r$.
+
+3. If $A$ is primitive, then every eigenvalue $\lambda \neq r$ satisfies $|\lambda| < r$.
+
+The matrices
+
+\[
+A _ {1} = \left( \begin{array}{c c} 0 & 1 \\ 1 & 0 \end{array} \right) \quad \text { and } \quad A _ {2} = \left( \begin{array}{c c c} 0 & 1 & 0 \\ \frac {1}{2} & 0 & \frac {1}{2} \\ 0 & 1 & 0 \end{array} \right)
+\]
+
+provide the simplest examples of stochastic matrices that are irreducible but not primitive, and for which the last statement of Theorem 7.3 does not hold since each has both -1 and 1 as eigenvalues.
+
+\par\medskip\noindent\textbf{Remark 7.4} If $A$ is a square matrix, we define the exponential of $A$ by
+
+\[
+e ^ {A} = \sum_ {k = 0} ^ {\infty} \frac {A ^ {k}}{k !},\tag{7.2}
+\]
+
+where the convergence is in the matrix norm topology.
+
+We note that if $Av = \lambda v$, then $e^Av = e^\lambda v$. In addition, each eigenspace and generalized eigenspace for $A$ and $\lambda$ is also an eigenspace and generalized eigenspace for $e^A$ and $e^\lambda$. Suppose $A \geq 0$; an important observation is that $e^A - I \geq 0$, and if in addition $A$ is irreducible, then $e^A - I > 0$, since for each $i, j = 1, \ldots, n$, we have $a_{ij}^{(k)} > 0$ for some $k \in \mathbb{N}$. Then (7.2) gives
+
+% Source PDF p. 120
+
+\[
+e ^ {A} = I + A + \frac {A ^ {2}}{2 !} + \dots \text { implies } e ^ {A} - I = A + \frac {A ^ {2}}{2 !} + \dots + \frac {A ^ {j}}{j !} \dots .
+\]
+
+Therefore each entry will eventually be strictly positive in the matrix sum on the right.
+
+We have the following lemma about the action of $A$ and $A^t$ on nonnegative vectors when $A$ is irreducible.
+\par
+% Source PDF p. 120
+
+\par\medskip\noindent\textbf{Lemma 7.5} Given an irreducible $n \times n$ matrix $A \geq 0$, let $Q = \{v \in \mathbb{R}^n : v_i \geq 0, i = 1, \ldots, n\}$ denote the positive cone of $\mathbb{R}^n$. If $v \in Q$, then both $Av \in Q$ and $A^t v \in Q$, and if $v \neq 0$, then both $Av$ and $A^t v$ are nonzero.
+
+Moreover if $v \in Q \setminus \{0\}$, and $Av = rv$, $r > 0$, then $v > 0$. Similarly, if $u$ is an eigenvector for $A^t$ in $Q$, for $r > 0$, then $u > 0$ (all coordinates of $u$ and $v$ are strictly positive).
+
+\par\noindent\textit{Proof} We consider the matrix $B = e^{A} - I = \sum_{k=1}^{\infty} \frac{A^{k}}{k!}$; $A$ irreducible gives that $B > 0$ by Remark 7.4. Now we have
+
+\[
+B > 0 \text {   and   } v \in Q \setminus \{0 \} \quad \Rightarrow \quad B v > 0.\tag{7.3}
+\]
+
+However, if $Av = 0$, then by definition of $B$, $Bv = 0$ as well. Therefore, $v \in Q \setminus \{0\}$ implies $Av \neq 0$ by (7.3), and $Av \geq 0$, so $Av \in Q$. This proves the first statement for $A$.
+
+If $v \in Q \setminus \{0\}$ satisfies $Av = rv$ for some $r > 0$, then using Eqn (7.3) $(e^A - I)v = (e^r - 1)v > 0$. Therefore $v > 0$.
+
+Since $A^{t}$ is irreducible if and only if A is, the remaining statements follow by the same argument replacing A with $A^{t}$, and using that $B^{t} = (e^{A} - I)^{t} = e^{A^{t}} - I > 0$.
+
+For $A \geq 0$ irreducible, we consider the simplex in $S \subset Q$ defined by $S = \{v \in Q : (v, \eta) = 1\}$, with $\eta = (1, \ldots, 1)$. Using the norm on $\mathbb{R}^n$ given by $\| v \|_1 = \sum_{j=1}^{n} |v_j|$, we have $S = \{v \in Q : \| v \|_1 = 1\}$, and from Lemma 7.5, the map $\hat{A} : S \to S$ defined by: $\hat{A}(v) = Av / \|Av \|_1$ is well-defined and continuous on $S$.
+\par
+% Source PDF p. 120
+
+\par\medskip\noindent\textbf{Lemma 7.6} The map $\hat{A}: S \to S$ defined by $\hat{A}(v) = \frac{Av}{\|Av\|_1}$ has a fixed point.
+
+\par\noindent\textit{Proof} Since S is a compact convex subset of $R^{n}$ of dimension n - 1, S is homeomorphic to a ball in $R^{n-1}$. Since $\hat{A}$ is continuous, the result follows from the Brouwer Fixed Point Theorem [142]. To see that S is convex, if $t \in (0, 1)$, and $v, w \in S$, then
+
+\[
+\begin{array}{r l} \| t v + (1 - t) w \| _ {1} & = (t v + (1 - t) w, \eta) \\ & = t (v, \eta) + (1 - t) (w, \eta) \\ & = t + (1 - t) = 1. \end{array}
+\]
+\par
+

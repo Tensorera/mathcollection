@@ -1,0 +1,112 @@
+\subsection*{Computably Enumerable Sets}\addcontentsline{toc}{subsection}{Computably Enumerable Sets}
+% Source PDF p. 185
+
+While the sets H and K are not computable, they have the property that if an element is in the set we will eventually be able to see that it is in the set. For example, if $e \in K$, we can convince ourselves of that by running program e on input e. The program will eventually halt, and we will see that $e \in K$. Of course, if $e \notin K$, we will keep waiting and the program will never halt. Formally, K is the domain of the partial recursive function f which on input e runs the program e on input e and halts if and only if that program halts. Domains of partial recursive functions play a very important role in mathematical logic.
+\par
+% Source PDF p. 185
+
+\noindent\textbf{Definition 11.1} A set $X \subseteq \mathbb{N}$ is computably enumerable if $X$ is the domain of a partial computable function.
+
+The next proposition gives equivalent characterizations of computably enumerable. The second characterization justifies the intuition behind the name. A nonempty set is computably enumerable if there is a total computable function f such that $f(0), f(1), \ldots$ enumerates f.
+\par
+% Source PDF p. 185
+
+\noindent\textbf{Proposition 11.2} Let $X \subseteq \mathbb{N}$. The following are equivalent:
+
+(i) $X$ is computably enumerable.
+
+(ii) $X = \emptyset$ or $X$ is the image of a total computable function.
+
+(iii) There is a computable $Y \subseteq \mathbb{N}^{m+1}$ such that $X = \{y : \exists \overline{x} (\overline{x}, y) \in Y\}$.
+
+(iv) $X$ is the image of a partial computable function.
+
+\noindent\textit{Proof}
+
+(i)$⇒$ (ii) Suppose $X \neq \emptyset$ is the image of the partial computable function f. Let $x_{0} \in X$. Let $g : N^{2} \to N$ by
+
+% Source PDF p. 186
+
+\[
+g (x, s) = \left\{ \begin{array}{l l} f (x) & \text { if } T (e, x, s) \\ x _ {0} & \text { otherwise }, \end{array} \right.
+\]
+
+where $T(e,x,s)$ is the Kleene T-predicate asserting $P_{e}$ halts on input x by stage s. Then g is total computable, and the range of X is equal to the range of g. If $\sigma : N \to N^{2}$ is a computable bijection, then $\widehat{g} = g \circ \sigma$ is the desired function.
+
+(ii)$⇒$(iii) Let X be the image of f. Let $Y = \{(x, y) : f(x) = y\}$. Then Y is computable and $X = \{y : \exists x f(x) = y\}$.
+
+(iii)$⇒$(iv) Let $Y \subset N^{m+1}$. Let $\sigma : N \to N^{m}$ be a computable bijection. Consider the program which on input n starts to check if $(\sigma(0), n) \in Y, (\sigma(1), n) \in Y, (\sigma(2), n) \in Y, \ldots$. If we ever find an m such that $(\sigma(m), n) \in Y$, our program halts and outputs n. This program computes a partial computable function with image $\{y : \exists(\overline{x}, y) \in Y\}$.
+
+(iv)$⇒$(i) Suppose X is the image of the partial computable function $\phi_{e}$. Let $\tau:N\to N^{2}$ be a computable bijection. Let $\tau(i)=(m_{i},s_{i})$. Consider the program that on input n successively runs program $P_{e}$ in input $m_{i}$ for $s_{i}$ steps for $i=0,1,2,\ldots$. If at any point we see a computation of $\phi_{e}(m_{i})=n$, then we halt. If not, we keep searching. This program computes a function with domain X. $□$
+
+From Chap. 10 we have $\phi_{0},\phi_{1},\ldots$ an enumeration of all partial computable functions. For notational convenience we say that $\phi_{e}(n)\downarrow$ if the computation of program $P_{e}$ on input n eventually halts at some stage and $\phi_{e}(n)\uparrow$ if it does not.
+\par
+% Source PDF p. 186
+
+\noindent\textbf{Definition 11.3} Let $W_{e} = \{x : \phi_{e}(x) \downarrow\} = \text{dom } \phi_{e}$. Then $W_{0}, W_{1}, W_{2}, \ldots$ is an enumeration of the computably enumerable sets.
+
+The Halting set $H = \{(e, x) : \phi_e(x) \downarrow\}$ is the domain of the universal function $\Psi$. Thus H is computably enumerable. Similarly $K = \{e : \phi_e(e) \downarrow\}$ is the domain of $e \mapsto \psi(e, e)$ and hence computably enumerable. Thus there are computably enumerable sets that are not computable.
+
+Computably enumerable sets arise naturally in logic when we take the set of logical consequences of a theory. For the moment this will be informal (since we are talking about sets of sentences rather than natural numbers). This will be made precise in Chap. 13 when we talk about coding formulas.
+
+Suppose $T$ is a computable set of sentences. Then the set of logical consequences $Cn(T) = \{\phi : T \models \phi\}$ is computably enumerable as
+
+\[
+C n (T) = \{\phi : T \vdash \phi \} = \{\phi : \exists p p \text {   is   a   proof   of   } \phi \text {   from   } T \}.
+\]
+
+By (ii) $Cn(T)$ is computably enumerable. This remains true if $T$ is a computably enumerable set of sentences.
+\par
+% Source PDF p. 187
+
+\noindent\textbf{Proposition 11.4} If $A$ and $B$ are computably enumerable, then $A \cup B$ and $A \cap B$ are computably enumerable.
+
+\noindent\textit{Proof} We give intuitive arguments and then show how they can be made precise.
+
+Suppose we have programs enumerating A and B. We begin running both enumerations. To enumerate $A \cup B$, we enumerate x whenever we see x appear in either the enumeration of A or the enumeration of B.
+
+To enumerate $A \cap B$, we enumerate $x$ once we see $x$ appear in the enumeration of both $A$ and $B$.
+
+More formally, suppose $A = dom \phi_{i}$ and $B = dom \phi_{j}$. Consider a program that on input n does the following:
+
+1. $s \leftarrow 0;$
+
+2. if $\phi_{i}(n)$ or $\phi(n)$ halt by stage s, output 1 and HALT;
+
+3. $s \leftarrow s + 1;$
+
+4. Goto 2
+
+This program computes a function with domain $A \cup B$.
+
+Changing “or” to “and” in Line 3 yields a program computing a function with domain $A \cap B$. $\square$
+\par
+% Source PDF p. 187
+
+\noindent\textbf{Proposition 11.5} Every computable set is computably enumerable.
+
+\noindent\textit{Proof} Let f be the characteristic function for A and let
+
+\[
+g (x) = \left\{ \begin{array}{l l} 1 & f (x) = 1 \\ \uparrow & f (x) \neq 0. \end{array} \right.
+\]
+
+Then $A = \operatorname{dom} g$.
+
+If $A \subseteq \mathbb{N}^k$, we let $\neg A$ denote $\mathbb{N}^k \setminus A$.
+\par
+% Source PDF p. 187
+
+\noindent\textbf{Proposition 11.6} A is computable if and only if A and $\neg A$ are computably enumerable.
+
+\noindent\textit{Proof} If A is computable, then $\neg A$ is computable. Thus, by Proposition 11.5 both A and $\neg A$ are computably enumerable.
+
+If A and $\neg A$ are computably enumerable, then we can decide if $x \in A$ as follows: Start enumerating A and $\neg A$. We will eventually find x in exactly one of the two lists. If x is enumerated into A, then output x. If x is enumerated into $\neg A$, output no. $\square$
+\par
+% Source PDF p. 187
+
+\noindent\textbf{Corollary 11.7} $\neg K$ and $\neg H$ are not computably enumerable.
+
+\noindent\textit{Proof} Otherwise, K, respectively H, is computable by Proposition 11.6. $□$
+\par
+

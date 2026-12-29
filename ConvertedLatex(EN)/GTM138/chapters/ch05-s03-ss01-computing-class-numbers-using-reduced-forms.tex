@@ -1,0 +1,114 @@
+\subsection*{5.3.1 Computing Class Numbers Using Reduced Forms}
+\par
+% Source PDF p. 246
+
+\par\medskip\noindent\textbf{Definition 5.3.2.} A positive definite quadratic form $(a,b,c)$ of discriminant D is said to be reduced if $|b| \leq a \leq c$ and if, in addition, when one of the two inequalities is an equality (i.e either $|b| = a$ or a = c), then $b \geq 0$.
+
+This definition is equivalent to saying that the number $\tau = (-b + \sqrt{D})/(2a)$ corresponding to f as above is in the standard fundamental domain D of $\mathcal{H}/\mathrm{PSL}_{2}(\mathbb{Z})$ (where $H = \{\tau \in C, \operatorname{Im}(\tau) > 0\}$), defined by
+
+\[
+\fitformula{\mathcal {D} = \left\{\tau \in \mathcal {H}, \operatorname{Re} (\tau) \in [ - \frac {1}{2}, \frac {1}{2}), | \tau | > 1 \text {or} | \tau | = 1 \text {and} \operatorname{Re} (\tau) \leq 0 \right\}.}
+\]
+
+The nice thing about this notion is the following:
+\par
+% Source PDF p. 246
+
+\par\medskip\noindent\textbf{Proposition 5.3.3.} In every class of quadratic forms of discriminant D < 0 there exists exactly one reduced form. In particular $h(D)$ is equal to the number of primitive reduced forms of discriminant D.
+
+% Source PDF p. 247
+
+An equivalent form of this proposition is that the set D defined above is a fundamental domain for $\mathcal{H}/\mathrm{PSL}_{2}(\mathbb{Z})$.
+
+\par\medskip\noindent\textbf{Proof.} Among all forms $(a,b,c)$ in a given class, consider one for which a is minimal. Note that for any such form we have $c \geq a$ since $(a,b,c)$ is equivalent to $(c,-b,a)$ (change $(x,y)$ into $(-y,x)$). Changing $(x,y)$ into $(x+ky,y)$ for a suitable integer k (precisely for $k = \lfloor (a-b)/(2a) \rfloor$) will not change a and put b in the interval $[-a,a]$. Since a is minimal, we will still have $a \leq c$, hence the form that we have obtained is essentially reduced. If c = a, changing $(a,b,c)$ again in $(c,-b,a)$ sets $b \geq 0$ as required. This shows that in every class there exists a reduced form.
+
+Let us show the converse. If $(a,b,c)$ is reduced, I claim that a is minimal among all the forms equivalent to $(a,b,c)$. Indeed, every other $a'$ has the form $a' = am^{2} + bmn + cn^{2}$ with m and n coprime integers, and the identities
+
+\[
+\fitformula{a m ^ {2} + b m n + c n ^ {2} = a m ^ {2} \left(1 + \frac {b}{a} \frac {n}{m}\right) + c n ^ {2} = a m ^ {2} + c n ^ {2} \left(1 + \frac {b}{c} \frac {m}{n}\right)}
+\]
+
+immediately imply our claim, since $|b| \leq a \leq c$. Now in fact these same identities show that the only forms equivalent to $(a, b, c)$ with $a' = a$ are obtained by changing $(x, y)$ into $(x + ky, y)$ (corresponding to m = 1 and n = 0), and this finishes the proof of the proposition. $\square$
+
+We also have the following lemma.
+\par
+% Source PDF p. 247
+
+\par\medskip\noindent\textbf{Lemma 5.3.4.} Let $f = (a, b, c)$ is a positive definite binary quadratic form of discriminant $D = b^2 - 4ac < 0$.
+
+(1) If $f$ is reduced, we have the inequality
+
+\[
+\fitformula{a \leq \sqrt {| D | / 3}.}
+\]
+
+(2) Conversely, if
+
+\[
+\fitformula{a <   \sqrt {| D | / 4} \quad a n d \quad - a <   b \leq a}
+\]
+
+then $f$ is reduced.
+
+\par\medskip\noindent\textbf{Proof.} For (1) we note that if $f$ is reduced then $|D| = 4ac - b^2 \geq 4a^2 - a^2$ hence $a \leq \sqrt{|D| / 3}$. For (2), we have $c = (b^2 + |D|) / (4a) \geq |D| / (4a) > a^2 / a = a$, therefore $f$ is reduced.
+
+As a consequence, we deduce that when D < 0 the class number $h(D)$ of $\mathbb{Q}(\sqrt{D})$ can be obtained simply by counting reduced forms of discriminant D (since in that case all forms of discriminant D are primitive), using the inequalities $|b| \leq a \leq \sqrt{|D|/3}$. This leads to the following algorithm.
+
+% Source PDF p. 248
+
+\par\medskip\noindent\textbf{Algorithm 5.3.5} (h(D) Counting Reduced Forms). Given a negative discriminant D, this algorithm outputs the class number of quadratic forms of discriminant D, i.e. $h(D)$ when D is a fundamental discriminant.
+
+1. [Initialize $b$ ] Set $h \leftarrow 1$, $b \leftarrow D \mod 2$ (i.e. 0 if $D \equiv 0 \pmod{4}$), 1 if $D \equiv 1 \pmod{4}$), $B \leftarrow \left\lfloor \sqrt{|D| / 3} \right\rfloor$.
+
+\par\noindent\textbf{2. [Initialize a]} Set $q \leftarrow (b^{2} - D)/4$, $a \leftarrow b$, and if $a \leq 1$ set $a \leftarrow 1$ and go to step 4.
+
+\par\noindent\textbf{3. [Test]} If $a \mid q$ then if $a = b$ or $a^2 = q$ or $b = 0$ set $h \leftarrow h + 1$, otherwise (still in the case $a \mid q$) set $h \leftarrow h + 2$.
+
+\par\noindent\textbf{4. [Loop on a]} Set $a \leftarrow a + 1$. If $a^{2} \leq q$ go to step 3.
+
+\par\noindent\textbf{5. [Loop on b]} Set $b \leftarrow b + 2$. If $b \leq B$ go to step 2, otherwise output h and terminate the algorithm.
+
+It can easily be shown that this algorithm indeed counts reduced forms. One must be careful in the formulation of this algorithm since the extra boundary conditions which occur if $|b|=a$ or a=c complicate things. It is also easy to give some cosmetic improvements to the above algorithm, but these have little effect on its efficiency.
+
+The running time of this algorithm is clearly $O(|D|)$, but the O constant is very small since very few computations are involved. Hence it is quite a reasonable algorithm to use for discriminants up to a few million in absolute value. The typical running time for a discriminant of the order of $10^{6}$ is at most a few seconds on modern microcomputers.
+
+\par\medskip\noindent\textbf{Remark.} If we want to compute $h(D)$ for a non-fundamental discriminant D, we must only count primitive forms. Therefore the above algorithm must be modified by replacing the condition “if $a \mid q$ ” of Step 3 by “if $a \mid q$ and $\gcd(a, b, q/a) = 1$ ”.
+
+A better method is as follows. Write $D = D_0 f^2$ where $D_0$ is a fundamental discriminant. The general theory seen in Chapter 4 tells us that $h(D)$ is a multiple of $h(D_0)$, but in fact Proposition 5.3.12 implies the following precise formula:
+
+\[
+\fitformula{\frac {h (D)}{w (D)} = \frac {h (D _ {0})}{w (D _ {0})} f \prod_ {p | f} \left(1 - \frac {\left(\frac {D _ {0}}{p}\right)}{p}\right).}
+\]
+
+Hence, we compute $h(D_0)$ using the above algorithm, and deduce $h(D)$ from this formula.
+
+Reduced forms are also very useful for making tables of class numbers of quadratic fields or forms up to a certain discriminant bound. Although each individual computation takes time $O(|D|)$, hence for $|D| \leq M$ the time would be $O(M^{2})$, it is easy to see that a simultaneous computation (needing of course $O(M)$ memory locations to hold the class numbers) takes only $O(M^{3/2})$, hence an average of $O(|D|^{1/2})$ per class number.
+
+% Source PDF p. 249
+
+Since class numbers of imaginary quadratic fields occur so frequently, it is useful to have a small table available. Such a table can be found in Appendix C. Some selected values are:
+
+\noindent\textbullet\ Class number 1 occurs only for $D = -3, -4, -7, -8, -11, -19, -43, -67$ and $-163$.
+
+\noindent\textbullet\ Class number 2 occurs only for $D = -15, -20, -24, -35, -40, -51$,
+
+\[
+\fitformula{- 5 2, - 8 8, - 9 1, - 1 1 5, - 1 2 3, - 1 4 8, - 1 8 7, - 2 3 2, - 2 3 5, - 2 6 7, - 4 0 3, - 4 2 7.}
+\]
+
+\noindent\textbullet\ Class number 3 occurs for $D = -23, -31, -59, -83, -107, -139, -211, -283,$ $-307, -331, -379, -499, -547, -643, -883, -907$.
+
+\noindent\textbullet\ Class number 4 occurs for $D = -39, -55, -56, -68, \ldots, -1555$.
+
+\noindent\textbullet\ Class number 5 occurs for $D = -47, -79, -103, -127, \ldots$
+
+\noindent\textbullet\ Class number 6 occurs for $D = -87, -104, -116, -152, \ldots$
+
+\noindent\textbullet\ Class number 7 occurs for $D = -71, -151, -223, -251, \ldots$ etc ...
+
+Note that the first two statements concerning class numbers 1 and 2 are very difficult theorems proved in 1952 by Heegner and in 1968-1970 by Stark and Baker (see [Cox]). The general problem of determining all imaginary quadratic fields with a given class number has been solved in principle by Goldfeld-Gross-Zagier ([Gol], [Gro-Zag2]), but to my knowledge the explicit computations have been carried to the end only for class numbers 3 and 4 (in addition to the already known class numbers 1 and 2).
+
+The method using reduced forms is a very simple method to implement and is eminently suitable for computing tables of class numbers or for computing class numbers of reasonable discriminant, say less than a few million in absolute value. Since it is only a simple counting process, it does not give the structure of the class group. Also, it becomes too slow for larger discriminants, therefore we must find better methods.
+\par
+% Source PDF p. 249
+

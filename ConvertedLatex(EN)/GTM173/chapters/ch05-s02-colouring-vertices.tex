@@ -1,0 +1,206 @@
+\section*{5.2 Colouring vertices}\addcontentsline{toc}{section}{5.2 Colouring vertices}
+% Source PDF p. 141
+
+How do we determine the chromatic number of a given graph? How can we find a vertex-colouring with as few colours as possible? How does the chromatic number relate to other graph invariants, such as average degree, connectivity or girth?
+
+Straight from the definition of the chromatic number we may derive the following upper bound:
+\par
+% Source PDF p. 141
+
+\par\medskip\noindent\textbf{Proposition 5.2.1.} Every graph G with m edges satisfies
+
+\[
+\chi (G) \leqslant \frac {1}{2} + \sqrt {2 m + \frac {1}{4}}.
+\]
+
+\noindent\textit{Proof.} Let c be a vertex colouring of G with $k = \chi(G)$ colours. Then G has at least one edge between any two colour classes: if not, we could have used the same colour for both classes. Thus, $m \geqslant \frac{1}{2}k(k-1)$. Solving this inequality for k, we obtain the assertion claimed. \ensuremath{\square}
+
+One obvious way to colour a graph G with not too many colours is the following greedy algorithm: starting from a fixed vertex enumeration $v_{1},\ldots,v_{n}$ of G, we consider the vertices in turn and colour each $v_{i}$ with the first available colour—e.g., with the smallest positive integer not already used to colour any neighbour of $v_{i}$ among $v_{1},\ldots,v_{i-1}$. In this way, we never use more than $\Delta(G)+1$ colours, even for unfavourable choices of the enumeration $v_{1},\ldots,v_{n}$. If G is complete or an odd cycle, then this is even best possible.
+
+In general, though, this upper bound of $\Delta+1$ is rather generous, even for greedy colourings. Indeed, when we come to colour the vertex $v_{i}$ in the above algorithm, we only need a supply of $d_{G[v_{1},\ldots,v_{i}]}(v_{i})+1$ rather than $d_{G}(v_{i})+1$ colours to proceed; recall that, at this stage, the algorithm ignores any neighbours $v_{j}$ of $v_{i}$ with j>i. Hence in most graphs, there will be scope for an improvement of the $\Delta+1$ bound by choosing a particularly suitable vertex ordering to start with: one that picks vertices of large degree early (when most neighbours are ignored) and vertices of small degree last. Locally, the number $d_{G[v_{1},\ldots,v_{i}]}(v_{i})+1$ of colours required will be smallest if $v_{i}$ has minimum degree in $G[v_{1},\ldots,v_{i}]$. But this is easily achieved: we just choose $v_{n}$ first, with $d(v_{n})=\delta(G)$, then choose as $v_{n-1}$ a vertex of minimum degree in $G-v_{n}$, and so on.
+
+The least number k such that G has a vertex enumeration in which each vertex is preceded by fewer than k of its neighbours is called the colouring number $\operatorname{col}(G)$ of G. The enumeration we just discussed shows that $\operatorname{col}(G) \leqslant \max_{H \subseteq G} \delta(H) + 1$. But for $H \subseteq G$ clearly also $\operatorname{col}(G) \geqslant \operatorname{col}(H)$ and $\operatorname{col}(H) \geqslant \delta(H) + 1$, since the ‘back-degree’ of the last vertex in any enumeration of H is just its ordinary degree in H, which is at least $\delta(H)$. So we have proved the following:
+
+greedy algorithm
+
+colouring number col(G)
+\par
+% Source PDF p. 142
+
+\par\medskip\noindent\textbf{Proposition 5.2.2.} Every graph G satisfies
+
+\[
+\chi (G) \leqslant \operatorname{col} (G) = \max \left\{\delta (H) \mid H \subseteq G \right\} + 1.
+\]
+
+The colouring number of a graph is closely related to its arboricity; see the remark following Theorem 2.4.3.
+\par
+% Source PDF p. 142
+
+Proposition 5.2.2 shows that every k-chromatic graph has a subgraph of minimum degree at least k-1. In fact, it has a k-chromatic such subgraph:
+\par
+% Source PDF p. 142
+
+\par\medskip\noindent\textbf{Lemma 5.2.3.} Every $k$-chromatic graph has a $k$-chromatic subgraph of minimum degree at least $k - 1$.
+
+\noindent\textit{Proof.} Given G with $\chi(G)=k$, let $H\subseteq G$ be minimal with $\chi(H)=k$. If H had a vertex v of degree $d_{H}(v)\leqslant k-2$, we could extend a $(k-1)$-colouring of H-v to one of H, contradicting the choice of H. \ensuremath{\square}
+
+As we have seen, every graph G satisfies $\chi(G) \leqslant \Delta(G) + 1$, with equality for complete graphs and odd cycles. In all other cases, this general bound can be improved a little:
+\par
+% Source PDF p. 142
+
+\par\medskip\noindent\textbf{Theorem 5.2.4. (Brooks 1941)}
+
+Let $G$ be a connected graph. If $G$ is neither complete nor an odd cycle, then
+
+\[
+\chi (G) \leqslant \Delta (G).
+\]
+
+\noindent\textit{Proof.} We apply induction on $|G|$. If $\Delta(G) \leqslant 2$, then G is a path or a cycle, and the assertion is trivial. We therefore assume that $\Delta := \Delta(G) \geqslant 3$, and that the assertion holds for graphs of smaller order. Suppose that $\chi(G) > \Delta$.
+
+Let $v \in G$ be a vertex and $H := G - v$. Then $\chi(H) \leqslant \Delta$: by induction, every component $H'$ of $H$ satisfies $\chi(H') \leqslant \Delta(H') \leqslant \Delta$ unless $H'$ is complete or an odd cycle, in which case $\chi(H') = \Delta(H') + 1 \leqslant \Delta$ as every vertex of $H'$ has maximum degree in $H'$ and one such vertex is also adjacent to $v$ in $G$.
+
+Since $H$ can be $\Delta$-coloured but $G$ cannot, we have the following:
+
+Every $\Delta$-colouring of $H$ uses all the colours $1, \ldots, \Delta$ on the neighbours of $v$; in particular, $d(v) = \Delta$.
+
+(1)
+
+Given any $\Delta$-colouring of H, let us denote the neighbour of v coloured i by $v_{i}, i = 1, \ldots, \Delta$. For all $i \neq j$, let $H_{i,j}$ denote the subgraph of H spanned by all the vertices coloured i or j.
+
+\[
+v _ {1}, \ldots , v _ {\Delta}
+\]
+
+\[
+H _ {i, j}
+\]
+
+[7.3] [9.2.1] [9.2.3] [11.2.3]
+
+% Source PDF p. 143
+
+\[
+C _ {i, j}
+\]
+
+For all $i \neq j$, the vertices $v_{i}$ and $v_{j}$ lie in a common component $C_{i,j}$ of $H_{i,j}$.
+
+(2)
+
+Otherwise we could interchange the colours i and j in one of those components; then $v_{i}$ and $v_{j}$ would be coloured the same, contrary to (1).
+
+\[
+C _ {i, j} \text {   is   always   a   } v _ {i} - v _ {j} \text {   path. }\tag{3}
+\]
+
+Indeed, let P be a $v_{i}-v_{j}$ path in $C_{i,j}$. As $d_{H}(v_{i}) \leqslant \Delta - 1$, the neighbours of $v_{i}$ have pairwise different colours: otherwise we could recolour $v_{i}$, contrary to (1). Hence the neighbour of $v_{i}$ on P is its only neighbour in $C_{i,j}$, and similarly for $v_{j}$. Thus if $C_{i,j} \neq P$, then P has an inner vertex with three identically coloured neighbours in H; let u be the first such vertex on P (Fig. 5.2.1). Since at most $\Delta - 2$ colours are used on the neighbours of u, we may recolour u. But this makes $P\ddot{u}$ into a component of $H_{i,j}$, contradicting (2).
+
+\begin{center}\includegraphics[width=.68\linewidth,height=.32\textheight,keepaspectratio]{images/4fdf88fb6cca95d91c60e000fe83cf9d924175b7d6697c0c6fb6ab9fbc2cd186.jpg}\end{center}
+
+{\small\noindent Fig. 5.2.1. The proof of (3) in Brooks's theorem\par}
+
+For distinct $i,j,k$, the paths $C_{i,j}$ and $C_{i,k}$ meet only in $v_i$.
+
+(4)
+
+For if $v_{i} \neq u \in C_{i,j} \cap C_{i,k}$, then $u$ has two neighbours coloured $j$ and two coloured $k$, so we may recolour $u$. In the new colouring, $v_{i}$ and $v_{j}$ lie in different components of $H_{i,j}$, contrary to (2).
+
+The proof of the theorem now follows easily. If the neighbours of v are pairwise adjacent, then each has $\Delta$ neighbours in $N(v) \cup \{v\}$ already, so $G = G[N(v) \cup \{v\}] = K^{\Delta+1}$. As G is complete, there is nothing to show. We may thus assume that $v_{1}v_{2} \notin G$, where $v_{1}, \ldots, v_{\Delta}$ derive their names from some fixed $\Delta$-colouring c of H. Let $u \neq v_{2}$ be the neighbour of $v_{1}$ on the path $C_{1,2}$; then $c(u) = 2$. Interchanging the colours 1 and 3 in $C_{1,3}$, we obtain a new colouring $c'$ of H; let $v_{i}', H_{i,j}', C_{i,j}'$ etc. be defined with respect to $c'$ in the obvious way. As a neighbour of $v_{1} = v_{3}'$, our vertex u now lies in $C_{2,3}'$, since $c'(u) = c(u) = 2$. By (4) for c, however, the path $\mathring{v}_{1}C_{1,2}$ retained its original colouring, so $u \in \mathring{v}_{1}C_{1,2} \subseteq C_{1,2}'$. Hence $u \in C_{2,3}' \cap C_{1,2}'$, contradicting (4) for $c'$.
+
+$v_{1},\ldots ,v_{\Delta}$ $c$ $u$ $c^{\prime}$
+
+% Source PDF p. 144
+
+We have so far seen some necessary conditions for high chromaticity, in the form of upper bounds on $\chi$. If $\chi(G) \geqslant k$, for example, then also $\Delta \geqslant k$ (unless G is complete or an odd cycle), and G has a subgraph of minimum degree at least k - 1. These conditions are far from sufficient, though: if $G = K_{n,n}$, say, they hold for all $k \leqslant n$ but $\chi(G) = 2$.
+
+It would be nice also to have some sufficient conditions for $\chi \geqslant k$. If they are easy to check, they might provide useful certificates for why we are unable to colour a given graph with few colours. If they could even be shown to be necessary too, they would ‘explain’ why certain graphs are highly chromatic—just as the marriage condition in Hall’s theorem ‘explains’ why certain matchings in bipartite graphs fail: its violation clearly prevents a graph from having the desired matching, and it is violated every time such a matching fails to exist.
+
+For example, we might try to determine the class $X_{k}$ of $\subseteq$-minimal graphs that cannot be coloured with fewer than k colours. As is easy to check (cf. Lemma 12.6.1.), a given graph G satisfies $\chi(G) \geqslant k$ if and only if it has a subgraph in $X_{k}$, just as in Kuratowski's planarity theorem with minors or topological minors. So containing any graph from $X_{k}$ is a certificate for $\chi \geqslant k$, and these certificates together 'explain' this phenomenon in the sense discussed.
+
+(12.6.1)
+
+But will these certificates be easy to find in an arbitrary k-chromatic graph, or at least easy to check? That is, will it be easy to verify that a given graph $X \in X_{k}$ is indeed in $X_{k}$, or even just that $\chi(X) \geqslant k$? We shall return to this question in a moment.
+
+One obvious sufficient condition for $\chi(G) \geqslant k$ is that $K^{k} \subseteq G$. But this condition is not necessary: as Theorem 5.2.5 will show, k-chromatic graphs need not even contain a triangle. Hence while $K^{k}$ certainly lies in $X_{k}$, it is not its only element. Conversely, Lemma 5.2.3 implies that all the graphs in $X_{k}$ have minimum degree at least k-1; but not all graphs of minimum degree k-1 are in $X_{k}$, since they need not satisfy $\chi \geqslant k$.
+
+The following theorem of Erdős implies that $X_{k}$ cannot be finite. In fact, it implies that for no k is there a finite set X of graphs X with $\chi(X) \geqslant 3$ such that every k-chromatic graph has a subgraph in X:
+\par
+% Source PDF p. 144
+
+\par\medskip\noindent\textbf{Theorem 5.2.5. (Erdős 1959)}
+
+[9.2.3]
+
+For every integer $k$ there exists a graph $G$ with girth $g(G) > k$ and chromatic number $\chi(G) > k$.
+\par
+% Source PDF p. 144
+
+Theorem 5.2.5 was first proved non-constructively using random graphs, and we shall give this proof in Chapter 11.2. Constructing graphs of large chromatic number and girth directly is not easy; cf. Exercise 24 for the simplest case.
+
+The message of Erdős's theorem is that, contrary perhaps to what we had hoped, large chromatic number can occur as a purely global phenomenon: locally, around each vertex, a graph of large girth looks just like a tree, and in particular is 2-colourable there. But what exactly can cause high chromaticity as a global phenomenon remains a mystery.
+
+% Source PDF p. 145
+
+Nevertheless, there exists a simple—though not always short—procedure to construct all the graphs of chromatic number at least k. For each $k \in N$, let us define the class of k-constructible graphs recursively as follows:
+
+(i) $K^k$ is $k$-constructible.
+
+(ii) If $G$ is $k$-constructible and two vertices $x, y$ of $G$ are non-adjacent, then also $(G + xy) / xy$ is $k$-constructible.
+
+(iii) If $G_{1}, G_{2}$ are $k$-constructible and there are vertices $x, y_{1}, y_{2}$ such that $G_{1} \cap G_{2} = \{x\}$ and $xy_{1} \in E(G_{1})$ and $xy_{2} \in E(G_{2})$, then also $(G_{1} \cup G_{2}) - xy_{1} - xy_{2} + y_{1}y_{2}$ is $k$-constructible (Fig. 5.2.2).
+
+\begin{center}\includegraphics[width=.68\linewidth,height=.32\textheight,keepaspectratio]{images/94002e0f14b33d356e0065361a66a27cbf568c58134c7f6f876f18c8661959ab.jpg}\end{center}
+
+{\small\noindent Fig. 5.2.2. The Hajós construction (iii)\par}
+
+One easily checks inductively that all k-constructible graphs—and hence their supergraphs—are at least k-chromatic. For example, any colouring of the graph $(G + xy)/xy$ in (ii) induces a colouring of G, and hence by inductive assumption uses at least k colours. Similarly, in any colouring of the graph constructed in (iii) the vertices $y_{1}$ and $y_{2}$ do not both have the same colour as x, so this colouring induces a colouring of either $G_{1}$ or $G_{2}$ and hence uses at least k colours.
+
+It is remarkable, though, that the converse holds too:
+\par
+% Source PDF p. 145
+
+\par\medskip\noindent\textbf{Theorem 5.2.6. (Hajós 1961)}
+
+Let $G$ be a graph and $k \in \mathbb{N}$. Then $\chi(G) \geqslant k$ if and only if $G$ has a $k$-constructible subgraph.
+
+\noindent\textit{Proof.} Let G be a graph with $\chi(G) \geqslant k$; we show that G has a k-constructible subgraph. Suppose not; then $k \geqslant 3$. Adding some edges if necessary, let us make G edge-maximal with the property that none of its subgraphs is k-constructible. Now G is not a complete r-partite graph for any r: for then $\chi(G) \geqslant k$ would imply $r \geqslant k$, and G would contain the k-constructible graph $K^{k}$.
+
+Since G is not a complete multipartite graph, non-adjacency is not an equivalence relation on $V(G)$. So there are vertices $y_{1}, x, y_{2}$ such that $y_{1}x, xy_{2} \notin E(G)$ but $y_{1}y_{2} \in E(G)$. Since G is edge-maximal without a k-constructible subgraph, each edge $xy_{i}$ lies in some k-constructible subgraph $H_{i}$ of $G + xy_{i}$ (i = 1, 2).
+
+k-con-structible
+
+$x,y_{1},y_{2}$
+
+% Source PDF p. 146
+
+\[
+H _ {1}, H _ {2}
+\]
+
+Let $H_2'$ be an isomorphic copy of $H_2$ that contains $x$ and $H_2 - H_1$ but is otherwise disjoint from $G$, together with an isomorphism $v \mapsto v'$ from $H_2$ to $H_2'$ that fixes $H_2 \cap H_2'$ pointwise. Then $H_1 \cap H_2' = \{x\}$, so
+
+\[
+H _ {2} ^ {\prime}
+\]
+
+\[
+v ^ {\prime}
+\]
+
+\[
+H := \left(H _ {1} \cup H _ {2} ^ {\prime}\right) - x y _ {1} - x y _ {2} ^ {\prime} + y _ {1} y _ {2} ^ {\prime}
+\]
+
+is k-constructible by (iii). One vertex at a time, let us identify in H each vertex $v' \in H_{2}' - G$ with its partner v; since $vv'$ is never an edge of H, each of these identifications amounts to a construction step of type (ii). Eventually, we obtain the graph
+
+\[
+\left(H _ {1} \cup H _ {2}\right) - x y _ {1} - x y _ {2} + y _ {1} y _ {2} \subseteq G;
+\]
+
+this is the desired k-constructible subgraph of G.
+
+Does Hajós's theorem solve our Kuratowski-type problem for highly chromatic graphs, which was to find a class of graphs of chromatic number at least $k$ with the property that every such graph has a subgraph in this class? Formally, it does—albeit with an infinite characterizing class (the class of $k$-constructible graphs) that contains $\mathcal{X}_k$ properly. Unlike Kuratowski's characterization of planar graphs, however, this does not—at least not obviously—make Hajós's theorem a good characterization of the graphs of chromatic number $< k$: as one can show, proving that a given $k$-constructible graph is indeed $k$-constructible is just as hard as proving that a graph of chromatic number $\geqslant k$ does indeed need at least $k$ colours. See the notes for details.
+\par
+

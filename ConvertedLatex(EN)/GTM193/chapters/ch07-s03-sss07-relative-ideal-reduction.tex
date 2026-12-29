@@ -1,0 +1,35 @@
+\subsubsection*{7.3.2 Relative Ideal Reduction}
+
+The main ingredient necessary for class and unit group algorithms is the possibility to reduce an ideal. Whatever this means, starting with an ideal I, we must be able to compute an ideal J that is in the same ideal class as I (hence of the form $I/\alpha$ in the absolute case or of the form $I/(\alpha\mathfrak{a})$ with a an ideal of the base field K in the relative case) and that in some sense is “small”, which for us means that it must have a reasonably good chance of having nonzero valuation only at small prime ideals. We have already given such a definition (although not very pleasing) in the relative quadratic case (Definition 2.6.11).
+
+% Source PDF p. 380
+
+Instead of giving formal definitions, which probably will be superseded by further research, I prefer to give a generic driver algorithm and an instance that achieves the above-mentioned result.
+
+\noindent\textbf{Algorithm 7.3.7} (Reduction of an Ideal (Driver Algorithm)). Given an ideal $I$ of $L$ by a pseudo-matrix $(H, \mathfrak{c}_j)$ on some relative integral basis $(\omega_i, \mathfrak{q}_i^{-1})$, this algorithm outputs a pseudo-element $\alpha\alpha$ (as usual, with $\alpha$ ideal of $K$ and $\alpha \in L^*$ ) and the ideal $J = I / (\alpha\alpha)$ such that $J$ is a primitive ideal (necessarily equivalent to $I$ in $Cl_i(L / K)$ ) that should be reasonably "small" for our purposes.
+
+1. [Initialize] Set $\mathfrak{a} \leftarrow \mathbb{Z}_K$, $J \leftarrow I$, $\alpha \leftarrow 1$, $n \leftarrow \prod_{1 \leq i \leq n} \mathcal{N}_{K / \mathbb{Q}}(\mathfrak{q}_i)$, and $m \leftarrow 0$.
+
+2. [Reduce to primitive] If $J = ((h_{i,j}), \mathfrak{c}_j)$, set $\mathfrak{b} \leftarrow \oplus_{1 \leq i \leq j} h_{i,j} \mathfrak{c}_j \mathfrak{q}_i$, $J \leftarrow \mathfrak{b}^{-1} J$ (in other words for all $j$, set $\mathfrak{c}_j \leftarrow \mathfrak{b}^{-1} \mathfrak{c}_j$ ), and $\mathfrak{a} \leftarrow \mathfrak{ab}$.
+
+3. [Compute norm of $J$ ] Compute $d \leftarrow n\left(\prod_{j} \mathcal{N}_{K/\mathbb{Q}}(\mathfrak{c}_j)\right)$.
+
+4. [Finished?] If $m > 0$ and $d \geq m$, output $\alpha \alpha$ and $J$, and terminate the algorithm. Otherwise, set $m \leftarrow d$.
+
+5. [Reduce] Using a subalgorithm such as the one given below, choose some element $\beta \in L^{*}$, set $\alpha \leftarrow \alpha \beta$ and $J \leftarrow J / \beta$ (see remark below), and go to step 2.
+
+\noindent\textbf{Proof.} By Proposition 2.3.5, the ideal b computed in step 2 is the content of the ideal J, hence $b^{-1}J$ is a primitive ideal. By Proposition 2.3.1, the number d computed in step 3 is equal to the absolute norm of the ideal J. The number m initially contains 0 to indicate that no ideal norms have yet been computed, but afterwards is a strictly decreasing sequence of positive integers (the successive norms of the ideals J), hence the algorithm terminates. Furthermore, we clearly have throughout the algorithm the equality $J = I / (\mathfrak{a}\alpha)$, proving the algorithm's validity. \ensuremath{\square}
+
+Remark. The computation of $J \leftarrow J/\beta$ in step 5 is performed as follows. Let $(\gamma_{j}, \mathfrak{c}_{j})$ be the pseudo-basis of J corresponding to the pseudo-matrix $((h_{i,j}), \mathfrak{c}_{j})$. Then $(\gamma_{j}/\beta, \mathfrak{c}_{j})$ is a pseudo-basis of $J/\beta$ which is in general not in relative HNF. To apply step 2 it is necessary to have an HNF pseudo-matrix on the relative pseudo-basis; hence we compute the matrix $H'$ of the $(\gamma_{j}/\beta)$ on the $\omega_{i}$, and we apply a relative HNF algorithm (for example, Algorithm 1.6.2) to the pseudo-matrix $(H', \mathfrak{c}_{j})$.
+
+Evidently, the most important and difficult thing that remains to be done is to explain the choice of $\beta \in L^{*}$ in step 5. A naive method is as follows.
+
+Subalgorithm 7.3.8 (Naive Relative Ideal Reduction). Given a primitive ideal J by a relative HNF $((h_{i,j}, c_{j}))$ on an integral pseudo-basis $(\omega_{i}, q_{i}^{-1})$, this algorithm computes a $\beta \in L^{*}$ suitable for step 5 of Algorithm 7.3.7.
+
+% Source PDF p. 381
+
+1. [Find small HNF matrix for $J$ ] Using Algorithm 2.3.3, compute a small HNF pseudo-matrix $((h_{i,j}', c_j')$ for the ideal $J$.
+
+2. [Reduce] Let $\beta \leftarrow \omega_2 + h_{1,2}'\omega_1$ be the element of $L^*$ corresponding to the second column of the matrix $(h_{i,j}')$, output $\beta$, and terminate the subalgorithm.
+\par
+

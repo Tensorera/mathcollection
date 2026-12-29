@@ -1,0 +1,53 @@
+\section*{§10.7. Some Geometric Codes}\addcontentsline{toc}{section}{§10.7. Some Geometric Codes}
+% Source PDF p. 175
+
+We know that to find good codes, we must find long codes. To use the methods from algebraic geometry, it is necessary to find rational points on a given curve. The number of these is a bound on the length of the code. A central problem in algebraic geometry is finding bounds for the number of rational points on a variety. In order to appreciate some of the examples in this paragraph, we mention without proof the Hasse-Weil bound.
+
+\noindent\textbf{(10.7.1)}\enspace \textbf{Theorem.} Let \(\mathcal{X}\) be a curve of genus \(g\) over \(\mathbb{F}_q\). If \(N_q(\mathcal{X})\) denotes the number of rational points on \(\mathcal{X}\), then
+\[
+\left| N_{q} (\mathcal{X}) - (q + 1) \right| \leq 2 g \sqrt{q}.
+\]
+
+We first give an example that does not yield anything new.
+
+\noindent\textbf{(10.7.2)}\enspace \textbf{EXAMPLE.} Let \(\mathcal{X}\) be the projective line over \(\mathbb{F}_{q^m}\). Let \(n := q^m - 1\). We define \(P_0 := (0:1)\), \(P_\infty := (1:0)\) and we define the divisor \(D\) as \(\sum_{j=1}^{n} P_j\), where \(P_j := (\beta^j:1)\), \((1 \leq j \leq n)\). We define \(G := aP_0 + bP_\infty, a \geq 0, b \geq 0\). (Here \(\beta\) is a primitive \(n\) th root of unity.) By Theorem 10.5.1, \(\mathcal{L}(G)\) has dimension \(a + b + 1\) and one immediately sees that the functions \((x/y)^i, -a \leq i \leq b\) form a basis of \(\mathcal{L}(G)\). Consider the code \(C(D, G)\). A generator matrix for this code has as rows \((\beta^i, \beta^{2i}, \ldots, \beta^{ni})\) with \(-a \leq i \leq b\). One easily checks that \((c_1, c_2, \ldots, c_n)\) is a codeword in \(C(D, G)\) iff \(\sum_{j=1}^{n} c_j(\beta^l)^j = 0\) for all \(l\) with \(a < l < n - b\). It follows that \(C(D, G)\) is a Reed-Solomon code. The subfield subcode with coordinates in \(\mathbb{F}_q\) is a BCH code.
+
+% Source PDF p. 176
+
+\noindent\textbf{(10.7.3)}\enspace \textbf{EXAMPLE.} In this example we consider codes from Hermitian curves. Let \(q = r^2 = 2^l\). A Hermitian curve \(\mathcal{X}\) in \(\mathbb{P}^2\) over \(\mathbb{F}_q\) is defined by the equation
+\begin{equation}
+x^{r + 1} + y^{r + 1} + z^{r + 1} = 0.\tag{10.7.4}
+\end{equation}
+
+By Theorem 10.4.6, the genus \(g\) of \(\mathcal{X}\) equals \(\frac{1}{2} r(r - 1) = \frac{1}{2}(q - \sqrt{q})\). We shall first show that \(\mathcal{X}\) has the maximal number of rational points, i.e. by Theorem 10.7.1 exactly \(1 + q\sqrt{q}\) rational points. If in (10.7.4) one of the coordinates is 0, then w.l.o.g. one of the others is 1 and the third one is one of the solutions of \(\xi^{r+1} = 1\), which has \(r + 1\) solutions in \(\mathbb{F}_q\). This shows that \(\mathcal{X}\) has \(3(r + 1)\) points with \(xyz = 0\). If \(xyz \neq 0\), we may take \(z = 1\) and \(y\) any element in \(\mathbb{F}_q^*\) such that \(y^{r+1} \neq 1\). For each choice of \(y\), there are \(r + 1\) solutions \(x\). This yields \((r - 2)(r + 1)^2\) pairs \((x, y)\). It follows that \(\mathcal{X}\) has \(3(r + 1) + (r - 2)(r + 1)^2 = 1 + q\sqrt{q}\) rational points. (We remark that this calculation could have been made for other primes than 2.)
+
+We take \(G := mQ\), where \(Q := (0:1:1)\) and \(q - \sqrt{q} < m < q\sqrt{q}\). The code \(C(D, G)\) over \(\mathbb{F}_q\) has length \(n = q\sqrt{q}\), dimension \(k = m - g + 1\), and distance \(d \geq n - m\). To see how good these codes are, we take as example \(q = 16\). A basis for \(\mathcal{L}(G)\) is easily found. The functions \(f_{i,j}(x, y, z) := x^i y^j / (y + z)^{i+j}, 0 \leq i \leq 4, 4i + 5j \leq m\) will do the job. First, observe that there are \(m - 5 = m - g + 1\) pairs \((i, j)\) satisfying these conditions. The functions \(x / (y + z)\) and \(y / (y + z)\) can be treated in exactly the same way as in Example 10.2.13, showing that \(f_{i,j}\) has a pole of order \(4i + 5j\) in \(Q\). Hence, these functions are independent. Therefore, the code is easily constructed. Decoding is another question! Let us try to get some idea of the quality of this code. Suppose that we intend to send a long message (say \(10^9\) bits) over a channel with an error probability \(p_e = 0.01\) (quite a bad channel). We compare coding using a rate \(\frac{1}{2}\) Reed-Solomon code over \(\mathbb{F}_{16}\) with using \(C(D, G)\), where we take \(m = 37\) to also have rate \(\frac{1}{2}\). In this case, \(C(D, G)\) has distance 27. The RS code has word length 16 (so 64 bits) and distance 9. If a word is received incorrectly, we assume that all the bits are wrong when we count the number of errors. For the RS code, the error probability after decoding is roughly \(3 \cdot 10^{-4}\) (indeed a nice improvement); however, for the code \(C(D, G)\), the error probability after decoding is less than \(2 \cdot 10^{-7}\). In this example, it is important to keep in mind that we are fixing the alphabet (in this case \(\mathbb{F}_{16}\)). If we compare the code \(C(D, G)\), for which the words are strings of 256 bits, with a rate \(\frac{1}{2}\) RS code over \(\mathbb{F}_{2^5}\) (words are 160 bits long), the latter will come close in performance (error probability \(2 \cdot 10^{-6}\)) and a rate \(\frac{1}{2}\) RS code over \(\mathbb{F}_{2^6}\) (words are 384 bits long) performs better (roughly \(10^{-7}\)).
+
+One could also compare our code with a binary BCH code of length 255 and rate about \(\frac{1}{2}\). The BCH code wins when we are concerned with random errors. If we are using a bursty channel, then the code \(C(D, G)\) can handle bursts of length up to 46 bits (which influence at most 13 letters of a codeword) while the BCH code would fail completely. Although one could argue about the question which of these comparisons really says something, it was this example (used by the author) that convinced several engineers, who believed firmly that RS codes were the only useful codes for them, to look more closely at codes from algebraic geometry. This has led to nice results on decoding, a problem we neglect in this book, but clearly central to applications.
+
+% Source PDF p. 177
+
+\noindent\textbf{(10.7.4)}\enspace \textbf{EXAMPLE.} Let X be the Klein quartic over \(\mathbb{F}_{8}\) of Example 10.2.12. By Theorem 10.4.6, the genus is 3. By Theorem 10.7.1, X can have at most 25 rational points and as we saw in Example 10.2.12, it has 24 rational points; (in fact, this is optimal by an improvement of Theorem 10.7.1, due to J.-P.Serre [99]). Let \(Q := (0 : 0 : 1)\) and let D be the sum of the other 23 rational points, \(G := 10Q\). From Theorem 10.6.3, we find that \(C(D, G)\) has dimension \(10 - g + 1 = 8\) and minimum distance \(d \geq 23 - 10 = 13\). We now concatenate this code with the [4,3,2] single parity check code as follows. The symbols in codewords of \(C(D, G)\) are elements of \(\mathbb{F}_{8}\) which we interpret as column vectors of length 3 over \(\mathbb{F}_{2}\) and then we adjoin the parity check. The resulting code C is a binary [92, 24, 26] code. The punctured code, a [91, 24, 25] code (constructed by A. M. Barg et al. [82] in 1987) set a new world record for codes with n = 91, d = 25. Several other codes of this kind are given in the same paper.
+
+\noindent\textbf{(10.7.5)}\enspace \textbf{EXAMPLE.} We show how to construct a generator matrix for the code of the previous example. We consider the functions \(y / z, z / x\), and \(x / y\). The points where these functions can have zeros or poles are \(P_{1} := (1:0:0)\), \(P_{2} := (0:1:0)\), and \(Q = (0:0:1)\). Since the line with equation \(y = 0\) (in affine coordinates) is not a tangent at \(Q\) of the curve with affine equation \(x^{3}y + y^{3} + x = 0\), we see that \(y / z\) is a local parameter in \(Q\) (an idea that has been used in earlier examples). Similarly, \(z / x\) is a local parameter in \(P_{1}\), and \(x / y\) is a local parameter in \(P_{2}\). We analyze the behavior of \(y / z\) in \(P_{1}\) and \(P_{2}\). In \(P_{1}\) we have
+\[
+\frac{y}{z} = \left(\frac{z}{x}\right)^{2} \frac{x^{3}}{x^{3} + y^{2} z},
+\]
+
+so \(y / z\) has a zero with multiplicity 2 in \(P_{1}\). Similarly in \(P_{2}\) we have
+\[
+\frac{y}{z} = \left(\frac{y}{x}\right)^{3} \frac{y^{3} + z^{2} x}{y^{3}},
+\]
+
+so \(P_{2}\) is a pole of order 3 for the function \(y / z\). Therefore \(\left(\frac{y}{z}\right) = 2P_{1} - 3P_{2} + Q\). In the same way one calculates \(\left(\frac{z}{x}\right) = P_{1} + 2P_{2} - 3Q\) and \(\left(\frac{x}{y}\right) = -3P_{1} + P_{2} + 2Q\). From these divisors, we can deduce that the functions \((z / x)^{i}(y / x)^{j}\) with \(0 \leq 3i + 2j \leq 10\), \(0 \leq j \leq 2i\) are in \(\mathcal{L}(10Q)\). We thus have eight functions in \(\mathcal{L}(10Q)\) with poles in \(Q\) of order 0,3,5,6,7,8,9, and 10 respectively. Hence they are independent and since \(l(10Q) = 8\), they are a basis of \(\mathcal{L}(10Q)\). By substituting the coordinates of the rational points of \(\mathcal{X}\) in these functions, we find the 8 by 23 generator matrix of the code.
+
+\noindent\textbf{(10.7.6)}\enspace \textbf{EXAMPLE.} Let \(\mathbb{F}_4 = \{0, 1, \alpha, \overline{\alpha}\}\), where \(\alpha^2 = \alpha + 1 = \overline{\alpha}\). Consider the curve \(\mathcal{X}\) over \(\mathbb{F}_4\) given by the equation \(x^2y + \alpha y^2z + \overline{\alpha}z^2x = 0\). This is a nonsingular curve with genus 1. Its nine rational points are given by
+\[
+\begin{array}{c c c c c c c c c c} & P_{1} & P_{2} & P_{3} & P_{4} & P_{5} & P_{6} & Q_{1} & Q_{2} & Q_{3} \\ x & 1 & 0 & 0 & 1 & 1 & 1 & \alpha & 1 & 1 \\ y & 0 & 1 & 0 & \alpha & \overline{{\alpha}} & 1 & 1 & \alpha & 1 \\ z & 0 & 0 & 1 & \overline{{\alpha}} & \alpha & 1 & 1 & 1 & \alpha \end{array}
+\]
+
+% Source PDF p. 178
+
+Let \(D := P_1 + P_2 + \ldots + P_6\), \(G := 2Q_1 + Q_2\). We claim that the functions \(x / (x + y + \overline{\alpha}z)\), \(y / (x + y + \overline{\alpha}z)\), \(\overline{\alpha}z / (x + y + \overline{\alpha}z)\) are a basis of \(\mathcal{L}(G)\). To see this, note that the numerators in these fractions are not 0 in \(Q_1\) and \(Q_2\) and that the line with equation \(x + y + \overline{\alpha}z = 0\) meets \(\mathcal{X}\) in \(Q_2\) and is tangent to \(\mathcal{X}\) in \(Q_1\). By Theorem 10.6.2, the code \(C(D, G)\) of length 6 has minimum distance at least 3. However, the code is in fact an MDS code, namely the hexacode of §4.2.
+\par
+

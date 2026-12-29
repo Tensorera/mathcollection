@@ -1,0 +1,156 @@
+\section*{III.1 Flows in Directed Graphs}\addcontentsline{toc}{section}{III.1 Flows in Directed Graphs}
+% Source PDF p. 82
+
+Let $\vec{G}$ be a (finite) directed graph with vertex set $V$ and edge set $\vec{E}$. We shall study (static) flows in $\vec{G}$ from a vertex $s$ (the source) to a vertex $t$ (the sink). A flow $f$ is a non-negative function defined on the edges; the value $f(\overrightarrow{x\hat{y}})$ is the amount of flow or current in the edge $\overrightarrow{x\hat{y}}$. For notational simplicity we shall write $f(x,y)$ instead of $f(\overrightarrow{x\hat{y}})$ and a similar convention will be used for other functions. Also, we take $f(x,y)$ to be 0 whenever $\overrightarrow{x\hat{y}} \notin \vec{E}$. The only condition a flow from $s$ to $t$ has to satisfy is Kirchhoff's current law: the total current flowing into each intermediate vertex (that is, vertex different from $s$ and $t$) is equal to the total current leaving the vertex. Thus if for $x \in V$ we put
+
+\[
+\fitformula{\begin{array}{r l} & {\Gamma^ {+} (x) = \{y \in V: \overrightarrow {x y} \in \vec {E} \},} \\ & {\Gamma^ {-} (x) = \{y \in V: \overrightarrow {y x} \in \vec {E} \},} \end{array}}
+\]
+
+then a flow from $s$ to $t$ satisfies the following condition:
+
+\[
+\fitformula{\sum_ {y \in \Gamma^ {+} (x)} f (x, y) = \sum_ {z \in \Gamma^ {-} (x)} f (z, x)}
+\]
+
+for each $x \in V - \{s, t\}$. Since
+
+\[
+\fitformula{\begin{array}{l} 0 = \sum_ {x \in V - \{s, t \}} \left\{\sum_ {y \in \Gamma^ {+} (x)} f (x, y) - \sum_ {z \in \Gamma^ {-} (x)} f (z, x) \right\} \\ = \sum_ {u \in \{s, t \}} \left\{\sum_ {z \in \Gamma^ {-} (u)} f (z, u) - \sum_ {y \in \Gamma^ {+} (u)} f (u, y) \right\}, \end{array}}
+\]
+
+% Source PDF p. 83
+
+we find that
+
+\[
+\fitformula{\sum_ {y \in \Gamma^ {+} (s)} f (s, y) - \sum_ {y \in \Gamma^ {-} (s)} f (y, s) = \sum_ {y \in \Gamma^ {-} (t)} f (y, t) - \sum_ {y \in \Gamma^ {+} (t)} f (t, y).}
+\]
+
+In other words, the net current leaving $s$ equals the net current flowing into t. The common value, denoted by $v(f)$, is called the value of $f$ or the amount of flow from $s$ to $t$.
+
+We wish to determine the maximal flow value from $s$ to $t$ provided the flow satisfies certain constraints. First we shall deal with the case when the so called capacity of an edge restricts the current through the edge. It will turn out that several other seemingly more complicated restrictions can be reduced to this case.
+
+Let us fix our directed graph $\vec{G} = (V, \vec{E})$ and two vertices in it, say $s$ and $t$. With each edge $\vec{xy}$ of $\vec{G}$ we associate a non-negative number $c(x, y)$, called the capacity of the edge. We shall assume that the current flowing through the edge $\vec{xy}$ cannot be more than the capacity $c(x, y)$.
+
+Given two subsets $X, Y$ of $V$, we write $\vec{E}(X, Y)$ for the set of directed $X - Y$ edges:
+
+\[
+\fitformula{\vec {E} (X, Y) = \{\vec {x y} \in \vec {E}: x \in X, y \in Y \}.}
+\]
+
+Whenever $g: \vec{E} \to \mathbb{R}$ is a function, we put
+
+\[
+\fitformula{g (X, Y) = \sum g (x, y),}
+\]
+
+where the summation is over $\vec{E}(X,Y)$. If $S$ is a subset of $V$ containing $s$ but not $t$ then $\vec{E}(S,\overline{S})$ is called a cut separating $s$ from t. Here $\overline{S}=V-S$ is the complement of S. If we delete the edges of a cut then no positive-valued flow from $s$ to $t$ can be defined on the remainder. Conversely, it is easily seen that if $F$ is a set of edges after whose deletion there is no flow from $s$ to $t$ (that is, $v(f)=0$ for every flow from $s$ to $t$) then $F$ contains a cut (Exercise 1). The capacity of a cut $\vec{E}(S,\overline{S})$ is $c(S,\overline{S})$ (see Fig. III.1). It is easily seen (Exercise 2) that the capacity of a cut is at least as large as the value of any flow, so the minimum of all cut capacities is at least as large as the maximum of all flow values. The celebrated max-flow min-cut theorem of Ford and Fulkerson states that this trivial inequality is, in fact, an equality. Before stating this theorem and getting down to the proof, let us justify the above use of the words ‘minimum’ and ‘maximum’. Since there are only finitely many cuts, there is a cut whose capacity is minimal. The existence of a flow with maximal value is only slightly less trivial. Indeed, rather crudely,
+
+\[
+\fitformula{v (f) \leq \sum_ {\vec {x} y \in \vec {E}} c (x, y)}
+\]
+
+for every flow $f$, so $v = \sup v(f) < \infty$. Let $f_1, f_2, \ldots$ be a sequence of flows with $\lim_n v(f_n) = v$. Then, by passing to a subsequence, we may assume that for each $\vec{xy} \in \vec{E}$ the sequence $(f_n(x, y))$ is convergent, say to $f(x, y)$. The function $f$ is a flow with value $v$, that is, a flow with maximal value. In a similar way one can show that even if some of the edges have infinite capacity, there is a flow with maximal value which can be either finite or infinite (Exercise 3).
+
+% Source PDF p. 84
+
+\begin{center}\includegraphics[width=.68\linewidth,height=.31\textheight,keepaspectratio]{images/de6263f12c0ffcaef26b57557229faf8ab4f4285627d3e3b98fa8c8baf9ecee7.jpg}\end{center}
+
+{\small\noindent\textbf{FIGURE III.1.} A cut with capacity 12. (The numbers next to the edges indicate their capacity.)\par}
+\par
+% Source PDF p. 84
+
+\noindent\textbf{Theorem 1} (Max-Flow Min-Cut Theorem.) The maximal flow value from $s$ to $t$ is equal to the minimum of the capacities of cuts separating $s$ from $t$.
+
+\noindent\textbf{Proof.} We have remarked already that there is a flow $f$ with maximal value, say $v$, and the capacity of every cut is at least v. Thus, in order to prove the theorem we have to show that there is a cut with capacity v. We shall, in fact, do considerably more than this: we shall give a very simple procedure for constructing such a cut from a flow $f$ with maximal value.
+
+Define a subset $S \subset V$ recursively as follows. Let $s \in S$. If $x \in S$, and
+
+\[
+\fitformula{c (x, y) > f (x, y)}
+\]
+
+or
+
+\[
+\fitformula{f (y, x) > 0,}
+\]
+
+then let $y \in S$.
+
+We claim that $\vec{E}(S,\overline{S})$ is a cut separating $s$ from $t$ with capacity $v=v(f)$. Let us see first why $t$ cannot belong to S. If $t$ belongs to $S$, we can find vertices $x_{0}=s,x_{1},\ldots,x_{\ell}=t$ such that
+
+\[
+\fitformula{\varepsilon_ {i} = \max \left\{c \left(x _ {i}, x _ {i + 1}\right) - f \left(x _ {i}, x _ {i + 1}\right), f \left(x _ {i + 1}, x _ {i}\right) \right\} > 0}
+\]
+
+for every $i, 0 \leq i \leq l - 1$. Put $\varepsilon = \min_{i} \varepsilon_{i}$. Then $f$ can be augmented to a flow $f^{*}$ in the following way: if $\varepsilon_{i} > f(x_{i+1}, x_{i})$ then increase the flow in $\overrightarrow{x_{i}x_{i+1}}$ by $\varepsilon$; otherwise, decrease the flow in $\overrightarrow{x_{i+1}x_{i}}$ by $\varepsilon$. Clearly, $f^{*}$ is a flow and its value is $v(f^{*}) = v(f) + \varepsilon$, contradicting the maximality of $f$. This shows that $t \notin S$ so $\vec{E}(S, \overline{S})$ is a cut separating $s$ from $t$.
+
+Now, $v(f)$ is equal to the value of the flow from $S$ to $\overline{S}$ defined in the obvious way:
+
+\[
+\fitformula{\sum_ {x \in S, y \in \overline {{{S}}}} f (x, y) - \sum_ {x \in \overline {{{S}}}, y \in S} f (x, y).}
+\]
+
+% Source PDF p. 85
+
+By the definition of $S$ the first sum is exactly
+
+\[
+\fitformula{\sum_ {x \in S, y \in \overline {{S}}} c (x, y) = c (S, \overline {{S}}),}
+\]
+
+and each summand in the second sum is zero. Hence $c(S, \overline{S}) = v(f)$, as required.
+
+The max-flow min-cut theorem is the cornerstone of the theory to be presented in this chapter. Note that the theorem remains valid (with exactly the same proof) if some of the edges have infinite capacity but the maximal flow value is finite.
+
+The above proof of the theorem also provides a surprisingly efficient algorithm for finding a flow with maximal value if the capacity function is integral, that is, if $c(x, y)$ is an integer for every edge $\overrightarrow{xy}$. We start with the identically zero flow: $f_0(x, y) = 0$ for every $\overrightarrow{xy} \in \overrightarrow{E}$. We shall construct an increasing sequence of flows $f_0, f_1, f_2, \ldots$ that has to terminate in a maximal flow. Suppose we have constructed $f_i$. As in the proof above, we find the set $S$ belonging to $f_i$. Now, if $t \notin S$ then $f_i$ is a maximal flow (and $E(S, \overline{S})$ is a minimal cut) so we terminate the sequence. If, on the other hand, $t \in S$, then $f_i$ can be augmented to a flow $f_{i+1}$ by increasing the flow along a path from $s$ to $t$, precisely as in the proof. Since each $v(f_i)$ is an integer, we have $v(f_{i+1}) \geq v(f_i) + 1$, and the sequence must end in at most $\sum_{x,y} c(x, y)$ steps.
+
+Moreover, if $c$ is integral then the algorithm constructs a maximal flow which is also integral, that is, a flow whose value is an integer in every edge. Indeed, $f_{0}$ is integral, and if $f_{i}$ is integral then so is $f_{i+1}$, since it is obtained from $f_{i}$ by increasing the flow in a path by a value that is the minimum of a set of positive integers. This result is often called the integrality theorem.
+\par
+% Source PDF p. 85
+
+\noindent\textbf{Theorem 2} If the capacity function is integral then there is a maximal flow that is also integral. $\square$
+
+We shall rely on this simple result when we use the max-flow min-cut theorem to find various paths in graphs. It is important to note that the results do not claim uniqueness: the algorithm finds one of the maximal flows (usually there are many), and Theorem 2 claims that one of the maximal flows is integral.
+
+The existence of the algorithm proves some other intuitively obvious results as well. For instance, there is a maximal acyclic flow, that is, one that does not contain a flow around a cycle (see Exercise 4); in other words, for no cycle $x_{1}x_{2}\cdots x_{k}$ do we have
+
+\[
+\fitformula{f (x _ {1}, x _ {2}) > 0, f (x _ {2}, x _ {3}) > 0, \dots , f (x _ {k - 1}, x _ {k}) > 0, f (x _ {k}, x _ {1}) > 0.}
+\]
+
+Just as in the case of electrical networks, if instead of one source and one sink we take several of each, the problem becomes only a little more complicated. In fact, the only difference is that we have to be careful when we define a cut. If $s_{1}, \ldots, s_{k}$ are the sources and $t_{1}, \ldots, t_{l}$ are the sinks then $\vec{E}(S, \overline{S})$ is a cut if $s_{i} \in S$ and $t_{j} \in \overline{S}$ for every i, $j$, $1 \leq i \leq k$, $1 \leq j \leq l$.
+
+% Source PDF p. 86
+
+In order to be able to apply the max-flow min-cut theorem, let us add a new source $s$ and a new sink $t$ to $\vec{G}$, together with all the edges $\overrightarrow{ss_{i}}$ and $\overrightarrow{t_{j}t}$, each having infinite capacity. Let $\vec{H}$ be the graph obtained in this way. Consider those flows from $s_{1},\ldots,s_{k}$ to $t_{1},\ldots,t_{l}$ in $\vec{G}$ in which the total current entering (leaving) a source (sink) is not greater than the total current leaving (entering) it. These flows can easily be extended to a flow from $s$ to $t$ in $\vec{H}$, and this extension establishes a 1-to-1 correspondence between the two sets of flows. Furthermore, a cut separating $s$ from $t$ in $\vec{H}$ that has finite capacity cannot contain an edge of the form $\overrightarrow{ss_{i}}$ or $\overrightarrow{t_{j}t}$ so it corresponds to a cut of the same capacity in $\vec{G}$, separating $s_{1},\ldots,s_{k}$ from $t_{1},\ldots,t_{l}$. Thus Theorem 1 has the following extension.
+\par
+% Source PDF p. 86
+
+\noindent\textbf{Theorem 3} The maximum of the flow value from a set of sources to a set of sinks is equal to the minimum of the capacities of cuts separating the sources from the sinks.
+
+Let us assume now that we have capacity restrictions on the vertices, except for the source and the sink. Thus we are given a function $c: V - \{s, t\} \to R^{+}$ and every flow $f$ from $s$ to $t$ has to satisfy the following inequality for every $x \in V - \{s, t\}$:
+
+\[
+\fitformula{\sum_ {y \in \Gamma^ {+} (x)} f (x, y) = \sum_ {z \in \Gamma^ {+} (x)} f (z, x) \leq c (x).}
+\]
+
+How should we define a cut in this situation? A cut is a subset $S$ of $V - \{s, t\}$ such that no positive-valued flow from $s$ to $t$ can be defined on $G$ - S. In order to distinguish the two kinds of cuts, we sometimes call this a vertex-cut and the other one an edge-cut. However, it is almost always clear which cut is in question. Can we carry over the max-flow min-cut theorem to this case? Yes, very easily, if we notice that a flow can be interpreted to flow in a vertex as well, namely from the part where all the currents enter it to the part where all the currents leave it. More precisely, we can turn each vertex of $\vec{G}$ into an edge (without changing the nature of the directed graph) in such a way that any current entering (and leaving) the vertex will be forced through the edge. To do this, replace each vertex $x \in V - \{s, t\}$ by two vertices, say $x_{-}$ and $x_{+}$; send each incoming edge to $x_{-}$ and send each outgoing edge out of $x_{+}$. Finally, for each $x$, add an edge from $x_{-}$ to $x_{+}$ with capacity $c(x_{-}, x_{+}) = c(x)$ (see Fig. III.2).
+
+\begin{center}\includegraphics[width=.68\linewidth,height=.31\textheight,keepaspectratio]{images/07429b72f97846770c56a63b60824981da297b680f03c2e48a43136ca6dcb944.jpg}\end{center}
+
+{\small\noindent\textbf{FIGURE III.2.} Replacing a graph $\vec{G}$ with restrictions on the capacity of the vertices by a graph $\vec{H}$ with restrictions on the capacity of the edges.\par}
+
+% Source PDF p. 87
+
+There is a simple 1-to-1 correspondence between the flows from $s$ to $t$ in $\vec{G}$ and the flows in the new graph $\vec{H}$ satisfying the capacity restrictions on (some of) the edges. Since in $\vec{H}$ only the edges $\overrightarrow{x_{-}\overrightarrow{x}_{+}}$ have finite capacities, an edge-cut of finite capacity in $\vec{H}$ consists entirely of edges of the form $\overrightarrow{x_{-}\overrightarrow{x}_{+}}$, so it corresponds to a vertex-cut in $\vec{G}$ of the same capacity. Thus we have the following form of Theorem 1.
+\par
+% Source PDF p. 87
+
+\noindent\textbf{Theorem 4} Let $\vec{G}$ be a directed graph with capacity bounds on the vertices other than the source $s$ and the sink $t$. Then the minimum of the capacity of a vertex-cut is equal to the maximum of the flow value from $s$ to $t$.
+
+Theorems 1, 3 and 4 can easily be combined into a single theorem. We leave this to the reader (Exercise 6).
+\par
+

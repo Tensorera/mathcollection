@@ -1,0 +1,286 @@
+\section*{6.1 Successive Approximations}\addcontentsline{toc}{section}{6.1 Successive Approximations}
+% Source PDF p. 106
+
+In this section, we will consider systems of $n$ nonlinear equations for $n$ unknowns of the form
+\[
+f (x) = x,
+\]
+where $x = (x_{1}, \ldots, x_{n})^{T}$ and $f(x) = (f_{1}(x_{1}, \ldots, x_{n}), \ldots, f_{n}(x_{1}, \ldots, x_{n})^{T}$. We begin by studying the case of a single nonlinear equation with one unknown. Obviously, in one dimension, solving $f(x) = x$ geometrically corresponds to determining the intersection of the graph of the function f with the straight line described by the function $x \mapsto x$.
+\par
+% Source PDF p. 106
+
+\noindent\textbf{Theorem 6.1} Let $D \subset \mathbb{R}$ be a closed interval and let $f: D \to D$ be a continuously differentiable function with the property
+\[
+q := \sup_{x \in D} | f^{\prime} (x) | <   1.
+\]
+Then the equation $f(x) = x$ has a unique solution $x \in D$, and the successive approximations
+\[
+x_{\nu + 1} := f (x_{\nu}), \quad \nu = 0, 1, 2, \dots ,
+\]
+with arbitrary $x_0 \in D$ converge to this solution. We have the a priori error estimate
+\[
+\left| x_{\nu} - x \right| \leq \frac{q^{\nu}}{1 - q} \left| x_{1} - x_{0} \right|
+\]
+and the a posteriori error estimate
+\[
+\left| x_{\nu} - x \right| \leq \frac{q}{1 - q} \left| x_{\nu} - x_{\nu - 1} \right|
+\]
+for all $\nu \in \mathbb{N}$.
+
+\noindent\emph{Proof.} Equipped with the norm $\|\cdot\| = |\cdot|$ the space IR is complete. By the mean value theorem, for $x, y \in D$ with x < y, we have that
+\[
+f (x) - f (y) = f^{\prime} (\xi) (x - y)
+\]
+for some intermediate point $\xi \in (x,y)$. Hence
+\[
+| f (x) - f (y) | \leq \sup_{\xi \in D} | f^{\prime} (\xi) | | x - y | = q | x - y |,
+\]
+which is also valid for $x, y \in D$ with $x \geq y$. Therefore, f is a contraction, and the assertion follows from the Banach fixed point Theorem 3.46. $\square$
+
+Figure 6.1 illustrates graphically the successive approximations for functions f with positive and negative slope, respectively, of absolute value less than one. Note that the sequence $(x_{\nu})$ converges to the fixed point monotonically if f has positive slope and that it converges with values alternating above and below the fixed point if f has negative slope. In both cases the slope of the function f has absolute value less than one in a neighborhood of the fixed point. From drawing a corresponding figure for a function with a slope of absolute value greater than one it can be seen that the corresponding iteration will move away from the fixed point (see Problem 6.2).
+
+% Source PDF p. 107
+
+\begin{center}\includegraphics[width=.72\linewidth,height=.39\textheight,keepaspectratio]{images/f6c82a632c963c3c6aee7945b06873497099c8674d370b73de1372ed887f9c40.jpg}\end{center}
+
+\begin{center}\includegraphics[width=.72\linewidth,height=.39\textheight,keepaspectratio]{images/444710cd63e50616abbc5c0a8ac2f03adac95f867b4cedc49fe7d4c9ae04d14e.jpg}\end{center}
+
+\noindent\textbf{FIGURE 6.1.} Fixed point iteration
+
+The following theorem states that for a fixed point x with $|f'(x)| < 1$ we always can find starting points $x_{0}$ ensuring convergence of the successive approximations.
+\par
+% Source PDF p. 107
+
+\noindent\textbf{Theorem 6.2} Let x be a fixed point of a continuously differentiable function f such that $|f'(x)| < 1$. Then the method of successive approximations $x_{\nu+1} := f(x_{\nu})$ is locally convergent; i.e., there exists a neighborhood B of the fixed point x such that the successive approximations converge to x for all $x_{0} \in B$.
+
+\noindent\emph{Proof.} Since $f'$ is continuous and $|f'(x)| < 1$, there exist constants $0 < q < 1$ and $\delta > 0$ such that $|f'(y)| \leq q$ for all $y \in B := [x - \delta, x + \delta]$. Then we have that
+\[
+| f (y) - x | = | f (y) - f (x) | \leq q | y - x | \leq | y - x | \leq \delta
+\]
+for all $y \in B$; i.e., $f$ maps $B$ into itself and is a contraction $f: B \to B$. Now the statement of the theorem follows from Theorem 6.1.
+\par
+% Source PDF p. 107
+
+\noindent\textbf{Theorem 6.2} expresses the fact that for a fixed point x with $|f'(x)| < 1$ the sequence $x_{\nu+1} := f(x_{\nu})$ converges if the starting point $x_{0}$ is sufficiently close to x. In practical situations the problem of how to obtain such a good initial guess is unresolved in general. Frequently, however, a good estimate of the fixed point might be known a priori from the underlying application or might be deduced from analytic observations.
+
+The following examples illustrate that in some cases we also have global convergence, where the successive approximations converge for each starting point in the domain of definition of the function f.
+\par
+% Source PDF p. 108
+
+\noindent\textbf{Example 6.3} In order to describe a division by iteration, for $a > 0$ we consider the function $f: \mathbb{R} \to \mathbb{R}$ given by $f(x) := 2x - ax^2$. The graph of this function is a parabola with maximum value $1/a$ attained at $1/a$. By solving the quadratic equation $f(x) = x$ it can be seen that $f$ has the fixed points $x = 0$ and $x = 1/a$. Obviously, $f$ maps the open interval $(0, 2/a)$ into $(0, 1/a)$. Since $f'(x) = 2(1 - ax)$, we have $f'(0) = 2$ and $f'(1/a) = 0$. From the property $x < f(x) < 1/a$, which is valid for $0 < x < 1/a$, it follows that the sequence $x_{\nu+1} := 2x_{\nu} - ax_{\nu}^2$ is monotonically increasing and bounded. Hence, the successive approximations converge to the fixed point $x = 1/a$ for arbitrarily chosen $x_0 \in (0, 2/a)$. Figure 6.2 illustrates the convergence. The numerical results are for $a = 2$ and two different starting points, $x_0 = 0.3$ and $x_0 = 0.4$.
+
+\begin{center}\includegraphics[width=.72\linewidth,height=.39\textheight,keepaspectratio]{images/24ac307128601e6a4fc79b9ad9241432f44eeb7cb98bea14eaa9e570796d5f84.jpg}\end{center}
+
+\begin{center}\begin{adjustbox}{max width=\linewidth}\begin{tabular}{ccc}\toprule
+$\nu$ & $x_{\nu}$ & $x_{\nu}$ \\
+0 & 0.30000000 & 0.40000000 \\
+1 & 0.42000000 & 0.48000000 \\
+2 & 0.48720000 & 0.49920000 \\
+3 & 0.49967232 & 0.49999872 \\\bottomrule\end{tabular}\end{adjustbox}\end{center}
+
+\noindent\textbf{FIGURE 6.2.} Division by iteration
+\par
+% Source PDF p. 108
+
+\noindent\textbf{Example 6.4} For computing the square root of a positive real number $a$ by an iterative method we consider the function $f:(0,\infty)\to(0,\infty)$ given by
+\[
+f (x) := \frac{1}{2} \left(x + \frac{a}{x}\right).
+\]
+By solving the quadratic equation $f(x) = x$ it can be seen that $f$ has the fixed point $x = \sqrt{a}$. By the arithmetic geometric mean inequality we have that $f(x) > \sqrt{a}$ for $x > 0$; i.e., $f$ maps the open interval $(0, \infty)$ into $[\sqrt{a}, \infty)$, and therefore it maps the closed interval $[\sqrt{a}, \infty)$ into itself. From
+\[
+f^{\prime} (x) = \frac{1}{2} \left(1 - \frac{a}{x^{2}}\right)
+\]
+it follows that
+\[
+q := \sup_{\sqrt{a} \leq x <   \infty} | f^{\prime} (x) | = \frac{1}{2}.
+\]
+Hence $f:[\sqrt{a},\infty)\to[\sqrt{a},\infty)$ is a contraction. Therefore, by Theorem 6.1 the successive approximations
+\[
+x_{\nu + 1} := \frac{1}{2} \left(x_{\nu} + \frac{a}{x_{\nu}}\right), \quad \nu = 0, 1, \dots ,
+\]
+% Source PDF p. 109
+
+converge to the square root $\sqrt{a}$ for each $x_{0} > 0$, and we have the a posteriori error estimate
+\[
+\left| \sqrt{a} - x_{\nu} \right| \leq \left| x_{\nu} - x_{\nu - 1} \right|.
+\]
+Figure 6.3 illustrates the convergence. The numerical results again are for $a = 2$.
+
+\begin{center}\includegraphics[width=.72\linewidth,height=.39\textheight,keepaspectratio]{images/fe0fb0964e4ff2cfe686f7e4b7c1e3e3411eab4a12c8c957d630a99788baefe4.jpg}\end{center}
+
+\noindent\textbf{FIGURE 6.3.} Square root by iteration
+
+In both of Examples 6.3 and 6.4 the numerical values exhibit a very rapid convergence. This is due to the fact that because of $f'(x) = 0$ at the fixed point, the contraction number is very small. We shall elaborate on this observation later when we consider Newton's method.
+
+\begin{center}\begin{adjustbox}{max width=\linewidth}\begin{tabular}{ccccc}\toprule
+$\nu$ & $x_{\nu}$ &  & $\nu$ & $x_{\nu}$ \\
+0 & 1.00000000 &  & 7 & 0.72210243 \\
+1 & 0.54030231 &  & · & · \\
+2 & 0.85755322 &  & · & · \\
+3 & 0.65428979 &  & 45 & 0.73908513 \\
+4 & 0.79348036 &  & 46 & 0.73908514 \\
+5 & 0.70136877 &  & 47 & 0.73908513 \\
+6 & 0.76395968 &  & 48 & 0.73908513 \\\bottomrule\end{tabular}\end{adjustbox}\end{center}
+
+\noindent\textbf{TABLE 6.1.} Iterations for Example 6.5
+
+\noindent\textbf{Example 6.5} Consider the function $f:[0,1] \to [0,1]$ given by
+\[
+f (x) := \cos x.
+\]
+Here we have
+\[
+q = \sup_{0 \leq x \leq 1} | f^{\prime} (x) | = \sin 1 <   1,
+\]
+% Source PDF p. 110
+
+and Theorem 6.1 implies that the successive approximations $x_{\nu + 1} := \cos x_{\nu}$ converge to the unique solution $x$ of $\cos x = x$ for each $x_0 \in [0,1]$. Table 6.1 illustrates the convergence, which is notably slower than in the two previous examples.
+
+By the following example we illustrate how to obtain a fixed point of a function with derivative greater than one by working with the inverse function.
+\par
+% Source PDF p. 110
+
+\noindent\textbf{Example 6.6} The function $h:(0,1)\to (-\infty ,\infty)$ given by $h(x):= x + \ln x$ is strictly monotonically increasing with limits $\lim_{x\to 0}h(x) = -\infty$ and $\lim_{x\to \infty}h(x) = \infty$. Therefore, the function $f(x):=-\ln x$ has a unique fixed point $x$. Since this fixed point must satisfy $0 < x < 1$, the derivative
+\[
+| f^{\prime} (x) | = \frac{1}{x} > 1
+\]
+implies that $f$ is not contracting in a neighborhood of the fixed point. However, we can still design a convergent scheme because $x = -\ln x$ is equivalent to $e^{-x} = x$. We consider the inverse function
+\[
+g (x) := e^{- x}
+\]
+of $f$, which has derivative $|g'(x)| = e^{-x} < 1$ at the fixed point, so that we can apply Theorem 6.2. Obviously, for each $0 < a < 1 / e$ the exponential function $g$ maps the interval $[a, 1]$ into itself. Since
+\[
+q = \sup_{a \leq x \leq 1} | g^{\prime} (x) | = e^{- a} <   1,
+\]
+by Theorem 6.1 it follows that for arbitrary $x_0 > 0$ the successive approximations $x_{\nu + 1} = e^{-x_\nu}$ converge to the unique solution of $x = e^{-x}$.
+
+Now we will extend Theorem 6.1 to systems of nonlinear equations. A subset D of a linear space X is called convex if
+\[
+\lambda x + (1 - \lambda) y \in D
+\]
+for all $x, y \in D$ and all $\lambda \in (0,1)$, i.e., if the straight line connecting $x$ and $y$ is contained in $D$.
+\par
+% Source PDF p. 110
+
+\noindent\textbf{Theorem 6.7} Let $D \subset \mathbb{R}^n$ be open and convex and let $f: D \to \mathbb{R}^n$ be a mapping
+\[
+f (x) = \left(f_{1} \left(x_{1}, \dots , x_{n}\right), \dots , f_{n} \left(x_{1}, \dots , x_{n}\right)^{T}, \right.
+\]
+where the $f_{j}: D \to \mathbb{R}, j = 1, \ldots, n$, are continuously differentiable functions. By
+\[
+f^{\prime} (x) = \left(\frac{\partial f_{j}}{\partial x_{k}} (x)\right)_{j, k = 1, \dots , n}
+\]
+% Source PDF p. 111
+
+we denote the Jacobian matrix of $f$. Then we have the mean value theorem
+\[
+\| f (x) - f (y) \| \leq \max_{0 \leq \lambda \leq 1} \| f^{\prime} [ \lambda x + (1 - \lambda) y ] \| \| x - y \|
+\]
+for all $x, y \in D$ (and all norms $\| \cdot \|$ on $\mathbb{R}^n$ ).
+
+\noindent\emph{Proof.} Let $g:[0,1] \to \mathbb{R}^n$ be continuous. We will show that
+\[
+\left\| \int_{0}^{1} g (\lambda) d \lambda \right\| \leq \int_{0}^{1} \| g (\lambda) \| d \lambda ,\tag{6.1}
+\]
+where the integral on the left-hand side has to be understood as the vector of the integrals over the components of g. The function $\lambda \mapsto \|g(\lambda)\|$ is continuous, since the norm is a continuous function. Therefore, the integral on the right-hand side of (6.1) is well-defined. Consider the equidistant subdivision $\lambda_{i} = i/m, i = 0, 1, \ldots, m$, for $m \in N$. Then we have the converging Riemann sums
+\[
+\sum_{i = 1}^{m} \left\| g (\lambda_{i}) \right\|\left(\lambda_{i} - \lambda_{i - 1}\right)\rightarrow \int_{0}^{1} \left\| g (\lambda) \right\| d \lambda , \quad m \rightarrow \infty ,
+\]
+and
+\[
+\sum_{i = 1}^{m} g \left(\lambda_{i}\right)\left(\lambda_{i} - \lambda_{i - 1}\right)\rightarrow \int_{0}^{1} g (\lambda) d \lambda , \quad m \rightarrow \infty .
+\]
+From the second limit, by the continuity of the norm we conclude that
+\[
+\left\| \sum_{i = 1}^{m} g (\lambda_{i}) (\lambda_{i} - \lambda_{i - 1}) \right\|\rightarrow \left\| \int_{0}^{1} g (\lambda) d \lambda \right\|, \quad m \rightarrow \infty .
+\]
+Now (6.1) follows by passing to the limit $m \to \infty$ in the inequality
+\[
+\left\| \sum_{i = 1}^{m} g (\lambda_{i}) (\lambda_{i} - \lambda_{i - 1}) \right\| \leq \sum_{i = 1}^{m} \| g (\lambda_{i}) \| (\lambda_{i} - \lambda_{i - 1}),
+\]
+which is a consequence of the triangle inequality.
+
+Since $D$ is convex, for all $x, y \in D$ we have that
+\[
+f_{j} (x) - f_{j} (y) = \int_{0}^{1} \frac{d}{d \lambda} f_{j} [ \lambda x + (1 - \lambda) y ] d \lambda , \quad j = 1, \dots , n.
+\]
+By the chain rule we compute
+\[
+\frac{d}{d \lambda} f_{j} [ \lambda x + (1 - \lambda) y ] = \sum_{k = 1}^{n} \frac{\partial f_{j}}{\partial x_{k}} [ \lambda x + (1 - \lambda) y ] (x_{k} - y_{k}),
+\]
+% Source PDF p. 112
+
+and therefore
+\[
+f_{j} (x) - f_{j} (y) = \int_{0}^{1} \sum_{k = 1}^{n} \frac{\partial f_{j}}{\partial x_{k}} [ \lambda x + (1 - \lambda) y ] (x_{k} - y_{k}) d \lambda ;
+\]
+i.e., in vector form,
+\[
+f (x) - f (y) = \int_{0}^{1} f^{\prime} [ \lambda x + (1 - \lambda) y ] (x - y) d \lambda .
+\]
+From this, with the aid of (6.1) and the continuity of $\lambda \mapsto f'[\lambda x + (1 - \lambda)y]$, we obtain
+\[
+\begin{array}{l} \| f (x) - f (y) \| \leq \int_{0}^{1} \| f^{\prime} [ \lambda x + (1 - \lambda) y ] \| \| x - y \| d \lambda \\ \qquad \leq \max_{0 \leq \lambda \leq 1} \| f^{\prime} [ \lambda x + (1 - \lambda) y ] \| \| x - y \|, \end{array}
+\]
+which ends the proof.
+\par
+% Source PDF p. 112
+
+\noindent\textbf{Theorem 6.8} Let $D \subset \mathbb{R}^n$ be closed and convex (with a nonempty interior) and let $f: D \to D$ be a continuous mapping. Assume further that $f$ is continuously differentiable in the interior of $D$ and that its Jacobian can be continuously extended to all of $D$ such that
+\[
+\sup_{x \in D} \| f^{\prime} (x) \| <   1
+\]
+in some norm $||\cdot ||$ on $\mathbb{R}^n$. Then the equation $f(x) = x$ has a unique solution $x \in D$, and the successive approximations
+\[
+x_{\nu + 1} := f (x_{\nu}), \quad \nu = 0, 1, 2, \dots ,
+\]
+converge for each $x_0 \in D$ to this fixed point. We have the a priori error estimate
+\[
+\| x_{\nu} - x \| \leq \frac{q^{\nu}}{1 - q} \| x_{1} - x_{0} \|
+\]
+and the a posteriori error estimate
+\[
+\left\| x_{\nu} - x \right\| \leq \frac{q}{1 - q} \left\| x_{\nu} - x_{\nu - 1} \right\|
+\]
+for all $\nu \in \mathbb{N}$.
+
+\noindent\emph{Proof.} By the mean value Theorem 6.7 the mapping $f: D \to D$ is a contraction.
+
+% Source PDF p. 113
+
+By Theorem 3.26 we have that each of the conditions
+\[
+\sup_{x \in D} \max_{j = 1, \ldots , n} \sum_{k = 1}^{n} \left| \frac{\partial f_{j}}{\partial x_{k}} (x) \right| <   1,
+\]
+\[
+\sup_{x \in D} \max_{k = 1, \dots , n} \sum_{j = 1}^{n} \left| \frac{\partial f_{j}}{\partial x_{k}} (x) \right| <   1,
+\]
+\[
+\sup_{x \in D} \left[ \sum_{j, k = 1}^{n} \left| \frac{\partial f_{j}}{\partial x_{k}} (x) \right|^{2}, \right]^{1 / 2} <   1
+\]
+ensures convergence of the successive approximations in Theorem 6.8.
+
+The following local convergence theorem can be proven analogously to Theorem 6.2.
+\par
+% Source PDF p. 113
+
+\noindent\textbf{Theorem 6.9} Let x be a fixed point of a continuously differentiable function f such that $\|f'(x)\| < 1$ in some norm $\|\cdot\|$ on $R^{n}$. Then the method of successive approximations $x_{\nu+1} := f(x_{\nu})$ is locally convergent; i.e., there exists a neighborhood B of the fixed point x such that the successive approximations converge to x for all starting elements $x_{0} \in B$.
+\par
+% Source PDF p. 113
+
+\noindent\textbf{Example 6.10} For the system
+\[
+x_{1} = 0. 5 \cos x_{1} - 0. 5 \sin x_{2}
+\]
+\[
+x_{2} = 0. 5 \sin x_{1} + 0. 5 \cos x_{2}
+\]
+we have
+\[
+f^{\prime} (x) = \left( \begin{array}{c c} - 0. 5 \sin x_{1} & - 0. 5 \cos x_{2} \\ 0. 5 \cos x_{1} & - 0. 5 \sin x_{2} \end{array} \right),
+\]
+and therefore $\|f'(x)\|_{2} \leq \sqrt{0.5}$ for all $x \in R^{2}$. Hence Theorem 6.8 is applicable. $\square$
+
+The reader will not be surprised to learn that for speeding up convergence of the successive approximations, concepts developed for linear equations like relaxation methods or multigrid methods can also be successfully employed in the nonlinear case. However, since we discussed these methods in some detail in Sections 4.2 and 4.3 for linear equations, we shall refrain from repeating the analysis for nonlinear equations.
+\par
+

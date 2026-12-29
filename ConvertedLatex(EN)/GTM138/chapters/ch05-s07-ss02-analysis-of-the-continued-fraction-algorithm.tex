@@ -1,0 +1,288 @@
+\subsection*{5.7.2 Analysis of the Continued Fraction Algorithm}
+
+To do this, we must analyze the behavior of the continued fraction algorithm, and along the way we will prove the validity of Algorithm 5.7.1. We assume for the sake of simplicity that a > 0 (hence c < 0), although the same analysis holds in general.
+
+Call $p_{i}, q_{i}, A_{i}, u_{1,i}, u_{2,i}, v_{1,i}, v_{2,i}$ the quantities occurring in step i of the algorithm, where the initializations correspond to step 0, and set for $i \geq -1$, $a_{i} = u_{1,i+1}$, $b_{i} = v_{1,i+1}$. Then we can summarize the recursion implicit in the algorithm by the following formulas:
+
+For all $i \geq 0$, $u_{1,i} = a_{i-1}$, $u_{2,i} = a_i$, $v_{1,i} = b_{i-1}$, $v_{2,i} = b_i$. Furthermore:
+
+$p_{0}=b,\ q_{0}=2a,\ a_{-1}=-b,\ a_{0}=2a,\ b_{-1}=1,\ b_{0}=0$ (recall that a=1 in Algorithm 5.7.2), and for $i\geq0$:
+
+\[
+\fitformula{\begin{array}{c} A _ {i} = \lfloor (p _ {i} + d) / q _ {i} \rfloor , p _ {i + 1} = A _ {i} q _ {i} - p _ {i}, q _ {i + 1} = (D - p _ {i + 1} ^ {2}) / q _ {i}, a _ {i + 1} = \\ A _ {i} a _ {i} + a _ {i - 1}, b _ {i + 1} = A _ {i} b _ {i} + b _ {i - 1}. \end{array}}
+\]
+
+By the choice of $b$, we know that $q_0 \mid D - p_0^2$, and if by induction we assume that all the above quantities are integers and that $q_i \mid D - p_i^2$, one sees that $D - p_{i+1}^2 \equiv D - p_i^2 \equiv 0 \pmod{q_i}$, hence $q_{i+1}$ is an integer. In addition, we clearly have $q_{i+1} \mid D - p_{i+1}^2$ since the quotient is simply $q_i$, thus proving our claim by induction. We also have $q_{i+1} - q_{i-1} = (D - p_{i+1}^2)/q_i - (D - p_i^2)/q_i = (p_i - p_{i+1})(p_i + p_{i+1})/q_i$, hence we obtain the formula
+
+% Source PDF p. 287
+
+\[
+\fitformula{q _ {i + 1} = q _ {i - 1} - A _ {i} (p _ {i + 1} - p _ {i}),}
+\]
+
+which is in general computationally simpler than the formula used in the algorithms.
+
+That the algorithms above correspond to the continued fraction expansion of $(b+\sqrt{D})/(2a)$ (where in Algorithm 5.7.2 it is understood that we take a=1) is quite clear. Set $\zeta_{i}=(p_{i}+\sqrt{D})/q_{i}$. Then we have $\zeta_{0}=(b+\sqrt{D})/(2a)$, $A_{i}=\lfloor\zeta_{i}\rfloor$, and hence
+
+\[
+\fitformula{\frac {1}{\zeta_ {i} - \lfloor \zeta_ {i} \rfloor} = \frac {q _ {i}}{p _ {i} - A _ {i} q _ {i} + \sqrt {D}} = \frac {A _ {i} q _ {i} - p _ {i} + \sqrt {D}}{(D - (A _ {i} q _ {i} - p _ {i}) ^ {2}) / q _ {i}} = \zeta_ {i + 1},}
+\]
+
+thus giving the above formulas.
+
+This is of course nothing other than the translation of the formula giving $\psi_{FQ}(\rho^{-1}(f))$ in terms of $\psi_{FQ}(f)$.
+
+Note that in practice the computations on the pair $(p,q)$ should be done in the following way: use three extra variables r and $p_{1}, q_{1}$. Replace steps 1 and 2 of Algorithm 5.7.2 by
+
+1'. [Initialize] Set $d \leftarrow \lfloor \sqrt{D} \rfloor$. If $d \equiv D \pmod{2}$, set $b \leftarrow d$ otherwise set $b \leftarrow d - 1$. Then set $u_1 \leftarrow -b$, $u_2 \leftarrow 2$, $v_1 \leftarrow 1$, $v_2 \leftarrow 0$, $p \leftarrow b$ and $q \leftarrow 2$, $q_1 \leftarrow (D - p^2)/q$.
+
+2'. [Euclidean step] Let $p + d = qA + r$ with $0 \leq r < q$ be the Euclidean division of $p + d$ by $q$, and set $p_1 \leftarrow p, p \leftarrow d - r$. If $p_1 = p$ and $v_2 \neq 0$, then go to step 4, otherwise set $t \leftarrow Au_2 + u_1, u_1 \leftarrow u_2, u_2 \leftarrow t, t \leftarrow Av_2 + v_1, v_1 \leftarrow v_2$, and $v_2 \leftarrow t, t \leftarrow q, q \leftarrow q_1 - A(p - p_1), q_1 \leftarrow t$.
+
+This has the same effect as steps 1 and 2 of Algorithm 5.7.2, but avoids one division in each loop. Note that this method can also be used in general.
+
+Now that we have seen that we are computing the continued fraction expansion of $(b + \sqrt{D})/(2a)$, we must study the behavior of the sequences $a_{i}$ and $b_{i}$. This is summarized in the following proposition.
+\par
+% Source PDF p. 287
+
+\par\medskip\noindent\textbf{Proposition 5.7.3.} With the above notations, we have
+
+(1)
+
+\[
+\frac {a _ {i + 1} + b _ {i + 1} \sqrt {D}}{a _ {i} + b _ {i} \sqrt {D}} = \frac {p _ {i + 1} + \sqrt {D}}{q _ {i}},\tag{2}
+\]
+
+\[
+a _ {i} b _ {i - 1} - a _ {i - 1} b _ {i} = (- 1) ^ {i} 2 a,\tag{3}
+\]
+
+\[
+a _ {i} ^ {2} - b _ {i} ^ {2} D = (- 1) ^ {i} 2 a q _ {i},\tag{4}
+\]
+
+\[
+\fitformula{a _ {i} a _ {i - 1} - b _ {i} b _ {i - 1} D = (- 1) ^ {i - 1} 2 a p _ {i},}
+\]
+
+% Source PDF p. 288
+
+\[
+\sqrt {D} = \frac {a _ {i} \zeta_ {i} + a _ {i - 1}}{b _ {i} \zeta_ {i} + b _ {i - 1}},\tag{5}
+\]
+
+where as before $\zeta_{i} = (p_{i} + \sqrt{D}) / q_{i}$.
+
+\par\medskip\noindent\textbf{Proof.} Denote real conjugation $\sqrt{D} \mapsto -\sqrt{D}$ in the field $\mathbb{Q}(\sqrt{D})$ by $\sigma$, and set $\rho_i = (p_i + \sqrt{D}) / q_{i-1}$. Then $\rho_{i+1} = A_i - \sigma(\zeta_i)$ and since $\zeta_{i+1} = 1 / (\zeta_i - A_i)$ we have by applying $\sigma$,
+
+\[
+\fitformula{\sigma (\zeta_ {i + 1}) = 1 / (\sigma (\zeta_ {i}) - A _ {i}) = - 1 / \rho_ {i + 1}.}
+\]
+
+Therefore $\rho_{i+1}=A_{i}-\sigma(\zeta_{i})=A_{i}+1/\rho_{i}$. On the other hand, to be compatible with the recursions, we must define $q_{-1}=(D-b^{2})/(2a)$. Thus we see that $\rho_{0}=2a/(\sqrt{D}-b)$ (which comes also from the formula $\rho_{i}=-1/\sigma(\zeta_{i})$). If we set $\alpha_{i}=a_{i}+b_{i}\sqrt{D}$, the recursions show that $\alpha_{i+1}=A_{i}\alpha_{i}+\alpha_{i-1}$. Therefore if we set $\beta_{i}=\alpha_{i}/\alpha_{i-1}$, we have $\beta_{i+1}=A_{i}+1/\beta_{i}$, and this is the same recursion satisfied by $\rho_{i}$. Since we have $\beta_{0}=2a/(\sqrt{D}-b)=\rho_{0}$, this shows that $\beta_{i}=\rho_{i}$ for all i, thus showing (1).
+
+Formula (2) is a standard formula in continued fraction expansions: we have the matrix recursion
+
+\[
+\fitformula{\left( \begin{array}{c c} a _ {i + 1} & b _ {i + 1} \\ a _ {i} & b _ {i} \end{array} \right) = \left( \begin{array}{c c} A _ {i} & 1 \\ 1 & 0 \end{array} \right) \left( \begin{array}{c c} a _ {i} & b _ {i} \\ a _ {i - 1} & b _ {i - 1} \end{array} \right) ,}
+\]
+
+hence formula (2) follows trivially on taking determinants and noticing that $a_0b_{-1} - a_{-1}b_0 = 2a$.
+
+To prove (3), we take the norm (with respect to $\mathbb{Q}(\sqrt{D}) / \mathbb{Q}$) of formula (1). We obtain:
+
+\[
+\fitformula{\frac {a _ {i + 1} ^ {2} - b _ {i + 1} ^ {2} D}{a _ {i} ^ {2} - b _ {i} ^ {2} D} = \frac {p _ {i + 1} ^ {2} - D}{q _ {i} ^ {2}} = - \frac {q _ {i + 1}}{q _ {i}},}
+\]
+
+hence by multiplying out we obtain
+
+\[
+\fitformula{a _ {i} ^ {2} - b _ {i} ^ {2} D = (- 1) ^ {i} q _ {i} \frac {a _ {0} ^ {2} - b _ {0} ^ {2} D}{q _ {0}} = (- 1) ^ {i} 2 a q _ {i},}
+\]
+
+showing (3).
+
+Finally, to prove (4) we take the trace (with respect to $\mathbb{Q}(\sqrt{D}) / \mathbb{Q}$) of formula (1). We obtain:
+
+\[
+\fitformula{\frac {a _ {i + 1} + b _ {i + 1} \sqrt {D}}{a _ {i} + b _ {i} \sqrt {D}} + \frac {a _ {i + 1} - b _ {i + 1} \sqrt {D}}{a _ {i} - b _ {i} \sqrt {D}} = \frac {2 p _ {i + 1}}{q _ {i}},}
+\]
+
+hence grouping and using (3) we get
+
+\[
+\fitformula{\frac {2 a _ {i + 1} a _ {i} - 2 b _ {i + 1} b _ {i} D}{(- 1) ^ {i} 2 a q _ {i}} = \frac {2 p _ {i + 1}}{q _ {i}},}
+\]
+
+% Source PDF p. 289
+
+and this proves (4).
+
+Formula (5) follows easily from (1) and its proof is left to the reader. $\square$
+\par
+% Source PDF p. 289
+
+\par\medskip\noindent\textbf{Corollary 5.7.4.} Set $c = (b^2 - D) / (4a)$, so $D = b^2 - 4ac$. Define two sequences $c_i$ and $d_i$ by $c_{-1} = 0$, $c_0 = 1$, $c_{i+1} = A_i c_i + c_{i-1}$, and $d_{-1} = -2c$, $d_0 = b$ and $d_{i+1} = A_i d_i + d_{i-1}$. Then the five formulas of Proposition 5.7.3 hold with $(a, a_i, b_i)$ replaced by $(c, d_i, c_i)$.
+
+The proof is easy and left to the reader.
+
+Now for simplicity let us consider the case of Algorithm 5.7.1. Let i = k be the stage at which we stop, i.e. for which $q_{k} = 2a$ and $p_{k} \equiv b \pmod{2a}$. Then we output $\varepsilon = (|a_{k}| + |b_{k}|\sqrt{D})/|2a|$. We are going to show that this is indeed the correct result. First, I claim that $\varepsilon$ is a unit. Indeed, notice that using (3), the norm of $\varepsilon$ is equal to $(-1)^{k}$. Hence, to show that $\varepsilon$ is a unit, it is only necessary to show that it is an algebraic integer. Moreover, since its norm is equal to $\pm1$, hence integral, we must only show that the trace of $\varepsilon$ is integral, i.e. that $a_{k} \equiv 0 \pmod{a}$.
+
+For this, we use the sequence $c_{i}$ defined in Corollary 5.7.4. It is clear that we have $a_{i}=2ac_{i}-bb_{i}$. From Proposition 5.7.3 (3) an easy computation gives
+
+\[
+\fitformula{b _ {k} (c b _ {k} - b c _ {k}) = a ((- 1) ^ {k} \frac {q _ {k}}{2 a} - c _ {k} ^ {2}) \equiv 0 \pmod {a},}
+\]
+
+since $q_{k} = 2a$. Similarly, since $p_k \equiv b \pmod{2a}$, from (4) a similar computation gives
+
+\[
+\fitformula{b _ {k} (c b _ {k - 1} - b c _ {k - 1}) = a \left((- 1) ^ {k - 1} \frac {p _ {k} - b}{2 a} - c _ {k} c _ {k - 1}\right) \equiv 0 \pmod {a}.}
+\]
+
+If we set $\delta_{i} = cb_{i} - bc_{i}$, it is clear by induction that
+
+\[
+\fitformula{\operatorname * {g c d} \left(\delta_ {k}, \delta_ {k - 1}\right) = \operatorname * {g c d} \left(\delta_ {k - 1}, \delta_ {k - 2}\right) = \dots = \operatorname * {g c d} \left(\delta_ {0}, \delta_ {- 1}\right) = \operatorname * {g c d} (b, c).}
+\]
+
+From the two congruences proved above and the existence of $u$ and $v$ such that $u\delta_k + v\delta_{k-1} = \gcd(b, c)$, it follows that
+
+\[
+\fitformula{b _ {k} \operatorname * {g c d} (b, c) \equiv 0 \pmod {a}.}
+\]
+
+But since D is a fundamental discriminant, the quadratic form $(a,b,c)$ is primitive, hence $\gcd(a,b,c)=1=\gcd(\gcd(b,c),a)$, so we obtain $b_{k}\equiv0\pmod{a}$, hence also $a_{k}=2ac_{k}-bb_{k}\equiv0\pmod{a}$ as was to be shown.
+
+Now that we know that $\varepsilon$ is a unit, we will show it is the fundamental unit. Since clearly $\varepsilon > 1$, this will follow from the following more general result. We say that an algebraic integer $\alpha$ is primitive if for any integer n, $\alpha/n$ is an algebraic integer only for $n = \pm1$. Then we have:
+\par
+% Source PDF p. 289
+
+\par\medskip\noindent\textbf{Proposition 5.7.5.} Let us keep all the above notations. Let $N \geq 1$ be a squarefree integer such that $\gcd(a, N) = 1$. Assume that $2|a|N < \sqrt{D}$.
+
+% Source PDF p. 290
+
+Then the solutions $(A,B)$ of the Diophantine equation
+
+\[
+\fitformula{A ^ {2} - B ^ {2} D = \pm 4 N, \quad \text {with} A > 0, B > 0 \text {and} \frac {A + B \sqrt {D}}{2} \text {primitive}}
+\]
+
+are given by $(A,B) = (|a_n / a|, |b_n / a|)$, for every $n$ such that $q_n = 2|a|N$ and $p_n \equiv b \pmod{2a}$.
+
+\par\medskip\noindent\textbf{Proof.} We have proven above that $\varepsilon$ was an algebraic integer using only $q_{k} \equiv 0 \pmod{2a}$ and not precisely the value $q_{k} = 2a$. This shows that if the conditions of Proposition 5.7.5 are satisfied, we will have $a \mid a_{n}$ and $a \mid b_{n}$, and since by Proposition 5.7.3 (3) we have $a_{n}^{2} - b_{n}^{2}D = \pm 2aq_{n} = \pm 4a^{2}N$, the pair $(A, B) = (|a_{n}/a|, |b_{n}/a|)$ is indeed a solution to our Diophantine equation with A > 0, B > 0, and since $\mathcal{N}((a_{n} + b_{n}\sqrt{D})/(2a)) = \pm N$ and that N is squarefree, $(A + B\sqrt{D})/2$ is primitive.
+
+We must now show the converse. Assume that $A^{2}-B^{2}D=4sN$ with $s=\pm1$. Let $\tau'=-\sigma(\tau)=(b+\sqrt{D})/(2a)$ as in Algorithm 5.7.1. Then an easy calculation gives
+
+\[
+\fitformula{\left| \tau^ {\prime} - \frac {A + b B}{2 a B} \right| = \left| \frac {4 N}{2 a B ^ {2} | \sqrt {D} + A / B |} \right|.}
+\]
+
+Now, $A / B = \sqrt{D\pm 4N / B^2}\geq \sqrt{D - 4N / B^2}$, hence
+
+\[
+\fitformula{\left| \tau^ {\prime} - \frac {(A + b B) / 2}{a B} \right| \leq \frac {4 N}{2 | a | B ^ {2} (\sqrt {D} + \sqrt {D - 4 N / B ^ {2}})}.}
+\]
+
+We also have the following lemma whose proof is left to the reader. (See [H-W] for a slightly weaker version, but the proof is the same, see Exercise 21.)
+\par
+% Source PDF p. 290
+
+\par\medskip\noindent\textbf{Lemma 5.7.6.} If p and q are integers such that
+
+\[
+\fitformula{\left| \tau^ {\prime} - \frac {p}{q} \right| \leq \frac {1}{q (\max (2 q - 1 , 2))}}
+\]
+
+then p/q is a convergent in the continued fraction expansion of $\tau'$.
+
+Consider first the case $|a| > 1$. One easily checks that $4a^{2}N^{2} - 4N/B^{2} > (2|a|N - 2N/B)^{2}$ is equivalent to $2|a|BN > N + 1$ which is clearly true. Hence, since $\sqrt{D} > 2|a|N$, we have $\sqrt{D} + \sqrt{D - 4N/B^{2}} > 4|a|N - 2N/B$ and therefore
+
+\[
+\fitformula{\left| \tau^ {\prime} - \frac {(A + b B) / 2}{a B} \right| <   \frac {1}{| a | B (2 | a | B - 1)}.}
+\]
+
+Since $b \equiv D \pmod{2}$ and $A \equiv BD \pmod{2}$, $(A + bB)/2$ is an integer, and so we can apply the lemma. This shows that $\frac{(A+bB)/2}{aB}$ is a convergent to $\tau'$. A similar proof applies to the case $|a| = 1$, except when B = 1. But in the case $|a| = B = 1$, we have $D - 2\sqrt{D} < A^{2} < D + 2\sqrt{D}$ hence either $\sqrt{D} - 1 < A < \sqrt{D} + 1$, and hence $|\tau' - (A + b)/2| < 1/2$ and we can conclude as before that $(A + b)/2$ is a convergent, or else $D - 2\sqrt{D} < A^{2} < D - 2\sqrt{D} + 1$ which implies that $\tau' - 1 < (b + A)/2 < \tau'$ hence $(b + A)/2 = \lfloor \tau' \rfloor$ is also a convergent to $\tau'$.
+
+% Source PDF p. 291
+
+By definition, the convergents to $\tau'$ are $c_{n} / b_{n}$, and the equation $(A + bB) / (2aB) = c_{n} / b_{n}$ is equivalent to $A / B = a_{n} / b_{n}$.
+
+Now we have the following lemma:
+\par
+% Source PDF p. 291
+
+\par\medskip\noindent\textbf{Lemma 5.7.7.} We have for all i,
+
+\[
+\fitformula{\left(\frac {p _ {i} - b}{2}, \frac {q _ {i}}{2}, a\right) = (b _ {i}, a),}
+\]
+
+and
+
+\[
+\fitformula{\frac {a _ {i} + b _ {i} \sqrt {D}}{2 (b _ {i} , a)}}
+\]
+
+is a primitive algebraic integer.
+
+\par\medskip\noindent\textbf{Proof.} We know that
+
+\[
+\fitformula{b _ {i} (c b _ {i} - b c _ {i}) = (- 1) ^ {i} \frac {q _ {i}}{2} - a c _ {i} ^ {2} \quad \text {and} \quad b _ {i} (c b _ {i - 1} - b c _ {i - 1}) = (- 1) ^ {i - 1} \frac {p _ {i} - b}{2} - a c _ {i} c _ {i - 1}}
+\]
+
+hence as above $b_{i}(b,c) \equiv 0 \pmod{(p_{i} - b)/2, q_{i}/2, a)}$, and since $(a, b, c) = 1$, we obtain $((p_{i} - b)/2, q_{i}/2, a) \mid (b_{i}, a)$. Conversely, the same relations show immediately that $(b_{i}, a) \mid ((p_{i} - b)/2, q_{i}/2, a)$, thus giving the first formula of the lemma. For the second, we note that $a_{i} = 2ac_{i} - bb_{i}$, hence $(b_{i}, a) \mid a_{i}$, and since by Proposition 5.7.3 (3) $a_{i}^{2} - b_{i}^{2}D = (-1)^{i}2aq_{i}$, we see that $4(b_{i}, a)^{2} \mid a_{i}^{2} - b_{i}^{2}D$ since we have proved that $(b_{i}, a) \mid q_{i}/2$, and these two divisibility conditions show that $\alpha = (a_{i} + b_{i}\sqrt{D})/(2(b_{i}, a))$ is an algebraic integer.
+
+Let us show that it is primitive. Note first that since $a_{i} = 2ac_{i} - bb_{i}$ and $(c_{i}, b_{i}) = 1$, we have $(a_{i}, b_{i}) = (b_{i}, 2a)$. This shows that if we write $\alpha = (A' + B' \sqrt{D}) / 2$, we have $(A', B') = (b_{i}, 2a) / (b_{i}, a)$ and therefore $(A', B') \mid 2$. If $D \equiv 1 \pmod{4}$, it can easily be seen that this is the only required condition for primitivity. If $D \equiv 0 \pmod{4}$, we must show that $A'$ is even and that $(A'/2, B') = 1$. In this case however, $b \equiv D \equiv 0 \pmod{2}$, hence $a_{i}/2 = ac_{i} - (b/2)b_{i}$ showing that $A' = a_{i} / (b_{i}, a)$ is even, and $(a_{i}/2, b_{i}) = (a, b_{i})$ so $(A'/2, B') = 1$ as was to be shown.
+
+Now that we have this lemma, we can finish the proof of Proposition 5.7.5. We have shown that $A / B = a_{n} / b_{n}$, and since $(A + B\sqrt{D}) / 2$ was assumed primitive, we obtain from the lemma the equalities $A = |a_n| / (b_n,a)$, $B = |b_n| / (b_n,a)$. Plugging this in the Diophantine equation gives, using Proposition 5.7.3 (3), $\pm 4N = 2aq_{n} / (b_{n},a)^{2}$ or in other words since it is clear by induction that $aq_{i} > 0$ for all $i$:
+
+% Source PDF p. 292
+
+\[
+\fitformula{N = \frac {a}{(b _ {n} , a)} \frac {q _ {n} / 2}{(b _ {n} , a)}.}
+\]
+
+Since we have assumed $(N,a)=1$, it follows that $a/(b_{n},a)=\pm1$, so that $a\mid b_{n}$, hence also $a\mid a_{n}$, and hence $q_{n}=2aN$, thus finishing the proof of Proposition 5.7.5. $\square$
+
+Although we have proved a lot, we are still not finished. We need to show that we do indeed obtain the fundamental unit and not a power of it for every reduced $(a,b,c)$, and not simply for $2|a| < \sqrt{D}$. To do this, it would be necessary to relax the condition $2|a|N < \sqrt{D}$ to $|a|N < \sqrt{D}$ for instance, but this is false as can easily be seen (take for example D = 136, $(a,b,c) = (5,6,-5)$ and N = 2. This is only a random example). In the special case N = 1 however, which is the case we are most interested in, we can prove our claim by using the symmetry between a and c, i.e. by also using Corollary 5.7.4. First, we note the proposition which is symmetric to Proposition 5.7.5.
+\par
+% Source PDF p. 292
+
+\par\medskip\noindent\textbf{Proposition 5.7.8.} Let us keep all the above notations, and, in particular, those of Corollary 5.7.4. Let $N \geq 1$ be a squarefree integer such that $\gcd(c, N) = 1$ and $2|c|N < \sqrt{D}$.
+
+Then the solutions $(A,B)$ of the Diophantine equation
+
+\[
+\fitformula{A ^ {2} - B ^ {2} D = \pm 4 N, \quad \text {with} A > 0, B > 0 \text {and} \frac {A + B \sqrt {D}}{2} \text {primitive}}
+\]
+
+are given by $(A,B) = (|d_n / c|, |c_n / c|)$, for every $n$ such that $q_n = 2|c|N$ and $p_n \equiv -b \pmod{2c}$.
+
+The proof is identical to that of Proposition 5.7.5, but uses the formulas of Corollary 5.7.4 instead of those of Proposition 5.7.3. $\square$
+
+Now we can prove:
+\par
+% Source PDF p. 292
+
+\par\medskip\noindent\textbf{Proposition 5.7.9.} The conclusion of Proposition 5.7.5 is valid for N = 1, with the only needed condition being that $(a, b, c)$ is a reduced quadratic form.
+
+\par\medskip\noindent\textbf{Proof.} If $|a| < \sqrt{D}/2$, then the result follows from Proposition 5.7.5. Assume now $|a| > \sqrt{D}/2$. By Proposition 5.6.3 (2), we have $|c| < \sqrt{D}/2$, hence we can apply Proposition 5.7.8. We obtain $(A, B) = (|d_n/c|, |c_n/c|)$ for an n such that $p_n \equiv -b \pmod{2c}$ and $q_n = 2|c|$. This implies that $p_{n+1} = A_n q_n - p_n \equiv b \pmod{2c}$ and furthermore, by definition of $A_n$, that $\sqrt{D} - 2|c| < p_{n+1} < \sqrt{D}$. Hence, since $|c| < \sqrt{D}/2$ and $(a, b, c)$ is reduced, we have $p_{n+1} = b$, so $q_{n+1} = 2|a|$. Now from Proposition 5.7.3 and Corollary 5.7.4, we obtain immediately that
+
+\[
+\fitformula{\frac {d _ {n + 1} + c _ {n + 1} \sqrt {D}}{a _ {n + 1} + b _ {n + 1} \sqrt {D}} = \frac {d _ {n} + c _ {n} \sqrt {D}}{a _ {n} + b _ {n} \sqrt {D}},}
+\]
+
+% Source PDF p. 293
+
+hence by induction
+
+\[
+\fitformula{\frac {d _ {n} + c _ {n} \sqrt {D}}{a _ {n} + b _ {n} \sqrt {D}} = \frac {b + \sqrt {D}}{2 a},}
+\]
+
+and from this, Proposition 5.7.3 (1), Lemma 5.7.7 and its analog for c instead of a, we obtain the identities $|a_{n+1}/a| = |d_n/c|$ and $|b_{n+1}/a| = |c_n/c|$, proving the proposition. $\square$
+\par
+% Source PDF p. 293
+

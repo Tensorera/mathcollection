@@ -1,0 +1,77 @@
+\subsection*{(5.3) Exercise}
+
+\begin{exercise}
+\textbf{(5.3)} Prove Corollary (5.2).
+\end{exercise}
+
+We now discuss the second of the three questions posed in Chapter 4 at the start of our discussion of computability theory. To this end, we prove that there is no algorithm for deciding whether a given computable partial function on N is equal to the identity function id : $\mathbf{N} \to \mathbf{N}$. This requires a lemma.
+
+% Source PDF p. 84
+
+\noindent\textbf{(5.4) Lemma.} If $\varphi : \mathbf{N} \to \mathbf{N}$ is a computable partial function, then the partial function $\Psi : \mathbf{N}^2 \to \mathbf{N}$ defined by
+
+\[
+\begin{array}{r c l l}
+\Psi (i, j) & = & \varphi (j) & \text{ if } j \in \operatorname{domain} (\varphi_{i}) \cap \operatorname{domain} (\varphi), \\
+& = & \text{undefined} & \text{otherwise}
+\end{array}
+\]
+
+is computable.
+
+\textit{Proof.} Choose $\nu$ so that $M_{\nu}$ computes $\varphi$. For each $i \in  \mathbf{N}$ modify $M_{i}$ to create a binary Turing machine $T_{i}$ with the following properties. Given an input $j \in  \mathbf{N}$, $T_{i}$ first replaces j on the left of the tape by $BjBj$. $T_{i}$ then calls a module that, without affecting the cells to the left of the rightmost instance of j, mimics the action of $M_{i}$ on that instance of j. If $j \in \operatorname{domain}(\varphi_{i})$, this module will arrive at a configuration in which the tape contains $BjB\varphi_{i}(j)$ and the read/write head is against the leftmost symbol of $\varphi_{i}(j)$. $T_{i}$ then
+
+deletes $\varphi_{i}(j)$;
+
+moves each unit of j one place to the left on the tape, leaving blanks everywhere else;
+
+places the read/write head against the leftmost cell; and calls a module that mimics the action of $M_{\nu}$ on j.
+
+It is easy to see that $T_{i}$ computes the partial function $\Psi$. $\square$
+
+\noindent\textbf{(5.5) Theorem.} The set $\{i\in \mathbf{N}:\varphi_i = \mathbf{id}\}$ is not recursive.
+
+\textit{Proof.} By Lemma (5.4) and the s-m-n theorem, there exists a total computable function $s : \mathbf{N} \to  \mathbf{N}$ such that
+
+\[
+\begin{array}{r c l l}
+\varphi_{s (i)} (j) & = & j & \text{ if } j \in \operatorname{domain} (\varphi_{i}), \\
+& = & \text{ undefined } & \text{ otherwise }.
+\end{array}
+\]
+
+Suppose the total function $f: \mathbf{N} \to \mathbf{N}$, defined by
+
+\[
+\begin{array}{r c l}
+f (i) & = & 1 \quad \text{ if } \varphi_{i} = \mathbf{id}, \\
+& = & 0 \quad \text{ otherwise },
+\end{array}
+\]
+
+is computable. Then the composite function $f \circ s : \mathbf{N} \to \{0, 1\}$ is total and computable. But
+
+\[
+\begin{array}{r c l}
+f (s (i)) = 1 & \Leftrightarrow & \varphi_{s (i)} = \mathbf{id}, \\
+& \Leftrightarrow & \varphi_{i} \text{is total}.
+\end{array}
+\]
+
+% Source PDF p. 85
+
+It follows that $f \circ s$ is the characteristic function of
+
+\[
+\{i \in \mathbf{N}: \varphi_{i} \text{ is total } \},
+\]
+
+which is therefore a recursive set. This contradicts Corollary (5.2).
+
+We can now prove the unsolvability of the equivalence problem.
+
+\noindent\textbf{(5.6) Corollary.} There is no total computable function $F: \mathbf{N}^2 \to \{0,1\}$ such that $F(i,j) = 1$ if and only if $\varphi_i = \varphi_j$.
+
+\textit{Proof.} Suppose such a function $F$ exists. Then, choosing $j$ such that $\mathbf{id} = \varphi_j$, we see that the total computable function $i \mapsto F(i,j)$ on $\mathbf{N}$ is the characteristic function of $\{i \in \mathbf{N} : \varphi_i = \mathbf{id}\}$. This contradicts Theorem (5.5).
+\par
+

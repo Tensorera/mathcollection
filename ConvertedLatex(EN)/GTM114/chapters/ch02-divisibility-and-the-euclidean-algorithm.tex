@@ -1,0 +1,102 @@
+\chapter*{2 Divisibility and the Euclidean algorithm}\addcontentsline{toc}{chapter}{2 Divisibility and the Euclidean algorithm}\markboth{2 Divisibility and the Euclidean algorithm}{2 Divisibility and the Euclidean algorithm}
+% Source PDF p. 22
+
+\textit{Divisors and divisibility.} Given integers a and b, we say that a divides b (or "b is divisible by a") and we write $a|b$ if there exists an integer d such that b = ad. In that case we call a divisor of b. Every integer b > 1 has at least two positive divisors: 1 and b. By a proper divisor of b we mean a positive divisor not equal to b itself, and by a nontrivial divisor of b we mean a positive divisor not equal to 1 or b. A prime number, by definition, is an integer greater than one which has no positive divisors other than 1 and itself; a number is called composite if it has at least one nontrivial divisor. The following properties of divisibility are easy to verify directly from the definition:
+
+1. If $a|b$ and $c$ is any integer, then $a|bc$.
+
+2. If $a|b$ and $b|c$, then $a|c$.
+
+3. If $a|b$ and $a|c$, then $a|b \pm c$.
+
+If $p$ is a prime number and $\alpha$ is a nonnegative integer, then we use the notation $p^{\alpha}||b$ to mean that $p^{\alpha}$ is the highest power of $p$ dividing $b$, i.e., that $p^{\alpha}|b$ and $p^{\alpha + 1}|b$. In that case we say that $p^{\alpha}$ exactly divides $b$.
+
+The Fundamental Theorem of Arithmetic states that any natural number n can be written uniquely (except for the order of factors) as a product of prime numbers. It is customary to write this factorization as a product of distinct primes to the appropriate powers, listing the primes in increasing order. For example, $4200 = 2^{3} \cdot 3 \cdot 5^{2} \cdot 7$.
+
+Two consequences of the Fundamental Theorem (actually, equivalent assertions) are the following properties of divisibility:
+
+4. If a prime number p divides ab, then either $p|a$ or $p|b$.
+
+5. If $m|a$ and $n|a$, and if $m$ and $n$ have no divisors greater than 1 in common, then $mn|a$.
+
+Another consequence of unique factorization is that it gives a systematic method for finding all divisors of n once n is written as a product of prime powers. Namely, any divisor d of n must be a product of the same primes raised to powers not exceeding the power that exactly divides n. That is, if $p^{\alpha}||n$, then $p^{\beta}||d$ for some $\beta$ satisfying $0 \leq \beta \leq \alpha$. To find the divisors of 4200, for example, one takes 2 to the 0-, 1-, 2- or 3-power, multiplied by 3 to the 0- or 1-power, times 5 to the 0-, 1- or 2-power, times 7 to the 0- or 1-power. The number of possible divisors is thus the product of the number of possibilities for each prime power, which, in turn, is $\alpha + 1$. That is, a number $n = p_{1}^{\alpha_{1}} p_{2}^{\alpha_{2}} \cdots p_{r}^{\alpha_{r}}$ has $(\alpha_{1} + 1)(\alpha_{2} + 1) \cdots (\alpha_{r} + 1)$ different divisors. For example, there are 48 divisors of 4200.
+
+Given two integers a and b, not both zero, the greatest common divisor of a and b, denoted $g.c.d.(a,b)$ (or sometimes simply $(a,b)$) is the largest integer d dividing both a and b. It is not hard to show that another equivalent definition of $g.c.d.(a,b)$ is the following: it is the only positive integer d which divides a and b and is divisible by any other number which divides both a and b.
+
+% Source PDF p. 23
+
+If you happen to have the prime factorization of $a$ and $b$ in front of you, then it's very easy to write down $g.c.d.(a,b)$. Simply take all primes which occur in both factorizations raised to the minimum of the two exponents. For example, comparing the factorization $10780 = 2^2 \cdot 5 \cdot 7^2 \cdot 11$ with the above factorization of 4200, we see that $g.c.d.(4200,10780) = 2^2 \cdot 5 \cdot 7 = 140$.
+
+One also occasionally uses the least common multiple of a and b, denoted $l.c.m.(a,b)$. It is the smallest positive integer that both a and b divide. If you have the factorization of a and b, then you can get $l.c.m.(a,b)$ by taking all of the primes which occur in either factorization raised to the maximum of the exponents. It is easy to prove that $l.c.m.(a,b)=|ab|/g.c.d.(a,b)$.
+
+\textit{The Euclidean algorithm.} If you're working with very large numbers, it's likely that you won't know their prime factorizations. In fact, an important area of research in number theory is the search for quicker methods of factoring large integers. Fortunately, there's a relatively quick way to find $g.c.d.(a,b)$ even when you have no idea of the prime factors of $a$ or $b$. It's called the Euclidean algorithm.
+
+The Euclidean algorithm works as follows. To find $g.c.d.(a,b)$, where a > b, we first divide b into a and write down the quotient $q_{1}$ and the remainder $r_{1}: a = q_{1}b + r_{1}$. Next, we perform a second division with b playing the role of a and $r_{1}$ playing the role of b: $b = q_{2}r_{1} + r_{2}$. Next, we divide $r_{2}$ into $r_{1}: r_{1} = q_{3}r_{2} + r_{3}$. We continue in this way, each time dividing the last remainder into the second-to-last remainder, obtaining a new quotient and remainder. When we finally obtain a remainder that divides the previous remainder, we are done: that final nonzero remainder is the greatest common divisor of a and b.
+\par
+% Source PDF p. 23
+
+\textit{Example 1.} Find g.c.d.(1547, 560).
+
+Solution:
+
+\[
+\begin{array}{c} 1547 = 2 \cdot 560 + 427 \\ 560 = 1 \cdot 427 + 133 \\ 427 = 3 \cdot 133 + 28 \\ 133 = 4 \cdot 28 + 21 \\ 28 = 1 \cdot 21 + 7. \end{array}
+\]
+
+Since 7|21, we are done: g.c.d.(1547, 560) = 7.
+
+\textit{Proposition I.2.1.} The Euclidean algorithm always gives the greatest common divisor in a finite number of steps. In addition, for $a > b$
+
+Time(finding $g.c.d.(a,b)$ by the Euclidean algorithm) = $O(\log^3(a))$.
+
+\textit{Proof.} The proof of the first assertion is given in detail in many elementary number theory textbooks, so we merely summarize the argument. First, it is easy to see that the remainders are strictly decreasing from one step to the next, and so must eventually reach zero. To see that the last remainder is the g.c.d., use the second definition of the g.c.d. That is, if any number divides both a and b, it must divide $r_{1}$, and then, since it divides b and $r_{1}$, it must divide $r_{2}$, and so on, until you finally conclude that it must divide the last nonzero remainder. On the other hand, working from the last row up, one quickly sees that the last remainder must divide all of the previous remainders and also a and b. Thus, it is the g.c.d., because the g.c.d. is the only number which divides both a and b and at the same time is divisible by any other number which divides a and b.
+
+% Source PDF p. 24
+
+We next prove the time estimate. The main question that must be resolved is how many divisions we're performing. We claim that the remainders are not only decreasing, but they're decreasing rather rapidly. More precisely:
+
+\textit{Claim.} $r_{j + 2} < \frac{1}{2} r_j$.
+
+\textit{Proof of claim.} First, if $r_{j+1} \leq \frac{1}{2} r_j$, then immediately we have $r_{j+2} < r_{j+1} \leq \frac{1}{2} r_j$. So suppose that $r_{j+1} > \frac{1}{2} r_j$. In that case the next division gives: $r_j = 1 \cdot r_{j+1} + r_{j+2}$, and so $r_{j+2} = r_j - r_{j+1} < \frac{1}{2} r_j$, as claimed.
+
+We now return to the proof of the time estimate. Since every two steps must result in cutting the size of the remainder at least in half, and since the remainder never gets below 1, it follows that there are at most $2 \cdot \left[ \log_{2} a \right]$ divisions. This is $O(\log a)$. Each division involves numbers no larger than a, and so takes $O(\log^{2} a)$ bit operations. Thus, the total time required is $O(\log a) \cdot O(\log^{2} a) = O(\log^{3} a)$. This concludes the proof of the proposition.
+
+\textit{Remark.} If one makes a more careful analysis of the number of bit operations, taking into account the decreasing size of the numbers in the successive divisions, one can improve the time estimate for the Euclidean algorithm to $O(\log^{2}a)$.
+
+\textit{Proposition I.2.2.} Let $d = g.c.d.(a, b)$, where a > b. Then there exist integers u and v such that $d = ua + bv$. In other words, the g.c.d. of two numbers can be expressed as a linear combination of the numbers with integer coefficients. In addition, finding the integers u and v can be done in $O(\log^{3}a)$ bit operations.
+
+\textit{Outline of proof.} The procedure is to use the sequence of equalities in the Euclidean algorithm from the bottom up, at each stage writing d in terms of earlier and earlier remainders, until finally you get to a and b. At each stage you need a multiplication and an addition or subtraction. So it is easy to see that the number of bit operations is once again $O(\log^{3}a)$.
+\par
+% Source PDF p. 24
+
+Example 1 (continued). To express 7 as a linear combination of 1547 and 560, we successively compute:
+
+\[
+{ \begin{array}{r l} & {7 = 28 - 1 \cdot 21 = 28 - 1 (133 - 4 \cdot 28)} \\ & {\quad = 5 \cdot 28 - 1 \cdot 133 = 5 (427 - 3 \cdot 133) - 1 \cdot 133} \\ & {\quad = 5 \cdot 427 - 16 \cdot 133 = 5 \cdot 427 - 16 (560 - 1 \cdot 427)} \\ & {\quad = 21 \cdot 427 - 16 \cdot 560 = 21 (1547 - 2 \cdot 560) - 16 \cdot 560} \\ & {\quad = 21 \cdot 1547 - 58 \cdot 560.} \end{array} }
+\]
+
+\textit{Definition.} We say that two integers $a$ and $b$ are relatively prime (or that "a is prime to $b$) if $g.c.d.(a,b) = 1$, i.e., if they have no common
+
+% Source PDF p. 25
+
+divisor greater than 1.
+
+\textit{Corollary.} If a > b are relatively prime integers, then 1 can be written as an integer linear combination of a and b in polynomial time, more precisely, in $O(\log^{3}a)$ bit operations.
+
+\textit{Definition.} Let n be a positive integer. The Euler phi-function $\varphi(n)$ is defined to be the number of nonnegative integers b less than n which are prime to n:
+
+\[
+\varphi (n) \underset {\text { def }} {=} \left| \{0 \leq b <   n \mid g. c. d. (b, n) = 1 \} \right|.
+\]
+
+It is easy to see that $\varphi(1) = 1$ and that $\varphi(p) = p - 1$ for any prime $p$. We can also see that for any prime power
+
+\[
+\varphi (p ^ {\alpha}) = p ^ {\alpha} - p ^ {\alpha - 1} = p ^ {\alpha} \left(1 - \frac {1}{p}\right).
+\]
+
+To see this, it suffices to note that the numbers from 0 to $p^{\alpha} - 1$ which are not prime to $p^{\alpha}$ are precisely those that are divisible by $p$, and there are $p^{\alpha - 1}$ of those.
+
+In the next section we shall show that the Euler $\varphi$-function has a “multiplicative property” that enables us to evaluate $\varphi(n)$ quickly, provided that we have the prime factorization of n. Namely, if n is written as a product of powers of distinct primes $p^{\alpha}$; then it turns out that $\varphi(n)$ is equal to the product of the $\varphi(p^{\alpha})$.
+\par
+

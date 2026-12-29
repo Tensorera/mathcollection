@@ -1,0 +1,130 @@
+\section*{(2.7) Exercises}\addcontentsline{toc}{section}{(2.7) Exercises}
+% Source PDF p. 39
+
+\begin{exercise}
+\textbf{(2.7.1)} Prove that each of the base functions is Turing machine computable.
+
+% Source PDF p. 40
+\end{exercise}
+
+\begin{exercise}
+\textbf{(2.7.2)} Let $\psi: \mathbf{N}^{m} \to  \mathbf{N}$ and $\theta_{1}, \ldots, \theta_{m}: \mathbf{N}^{n} \to  \mathbf{N}$ be Turing machine computable partial functions. Prove that the composite function $\varphi \equiv \psi \circ (\theta_{1}, \ldots, \theta_{m})$ is a Turing machine computable partial function from $\mathbf{N}^{n}$ to N.
+\end{exercise}
+
+\begin{exercise}
+\textbf{(2.7.3)} Let $\psi$ be a Turing machine computable partial function from $\mathbf{N}^{n+1}$ to N. Prove that the partial function obtained from $\psi$ by minimisation is Turing machine computable.
+\end{exercise}
+
+\noindent\textbf{(2.8) Theorem.} Every partial recursive function $\varphi : \mathbf{N}^n \to \mathbf{N}$ is Turing machine computable.
+
+\textit{Proof.} Given Turing machine computable partial functions
+
+\[
+\psi : \mathbf{N} ^{n - 1} \rightarrow \mathbf{N}, \theta : \mathbf{N} ^{n + 1} \rightarrow \mathbf{N},
+\]
+
+define the partial function $\varphi : \mathbf{N}^n \to \mathbf{N}$ recursively by
+
+\[
+\begin{array}{r c l l}
+\varphi (i, u) & = & \psi (u) & \text{if }i = 0, \\
+& = & \theta (i - 1, \varphi (i - 1, u), u) & \text{if }i\geq 1.
+\end{array}
+\]
+
+In view of Exercises (2.7), we need only describe a binary Turing machine M that computes $\varphi$; for simplicity, we take the case n = 2. Let i, j be natural numbers, and consider the behaviour of M when it is started in the start state with the input string $\lceil i\rceil 0\lceil j\rceil$ on the left of the tape. M begins by reading and rewriting 1 in the leftmost cell, moving one square right, and entering a special “checking” state q. If it then reads 0 in the second cell on the left (in which case i = 0), it calls a module that writes $\lceil\psi(j)\rceil$ in the leftmost cells, leaves all the other cells blank, and parks the head. If, on the other hand, M, in the state q, reads 1 in the second cell on the left (in which case $i \geq 1$), it moves the input string $\lceil i\rceil 0\lceil j\rceil$ one place to the right, writes B in the leftmost cell, and writes $00\lceil(i-1)\rceil 0\lceil j\rceil$ on the right of $\lceil j\rceil$. Leaving each of the zeroes unchanged in position on the tape, M then calls a module that
+
+leaves the tape unchanged at and to the left of the rightmost copy of $\lceil j \rceil$.
+
+writes $0010\lceil\psi(j)\rceil$ on the right of that copy of $\lceil j\rceil$,
+
+leaves the read/write head against the cell immediately to the right of the leftmost instance of 00, and
+
+enters a special state $q_{1}$.
+
+Now assume that M is in the state $q_{1}$ with the read/write head against the cell immediately to the right of the leftmost instance of 00; that the leftmost cells of the tape contain
+
+% Source PDF p. 41
+
+\[
+\mathbf{B} \lceil i \rceil 0 \lceil j \rceil 00 w s 0 \lceil j \rceil 00 \lceil k \rceil 0 \lceil \varphi (k, j) \rceil
+\]
+
+where $0 \leq k < i$, $w \in \{1\}^{*}$, $s \in \{B\}^{*}$, and the number of cells occupied by ws is i; and that the rest of the tape is blank. M then calls a Turing machine module T that first examines the left symbol of ws. If that bit is 1—so that $|s| < i$ —then T changes the rightmost bit of w to B; thus $ws = w's'$, where
+
+\[
+w^{\prime} \in \{1 \} ^{*}, s^{\prime} \in \{\mathbf{B} \} ^{*},
+\]
+
+\[
+\left| w^{\prime} \right| = | w | - 1, \left| s^{\prime} \right| = | s | + 1, \text{ and } \left| w^{\prime} s^{\prime} \right| = | w s | = i.
+\]
+
+$\mathcal{T}$ then writes $0 \lceil j\rceil$ on the right of the string $\lceil \varphi (k,j)\rceil$ on the right of the tape, and places the read/write head against the cell to the right of the rightmost instance of 00. Next, $\mathcal{T}$ calls a module that, leaving the tape unchanged to the left of the string $\lceil k\rceil 0 \lceil \varphi (k,j)\rceil0 \lceil j\rceil$,
+
+replaces that string with $\lceil (k + 1)\rceil 0\lceil \theta (k,\varphi (k,j),j)\rceil$
+
+leaves the read/write head against the cell immediately to the right of the leftmost instance of 00, and
+
+enters the special state $q_{1}$.
+
+This completes the action of the module T and leaves M ready for a further call of that same module.
+
+On the other hand, if, on its initial examination of the left symbol of ws, T discovers that that symbol is B, then $w = \Lambda$ and $|s| = i$; in that case, T (and therefore M) moves right, replacing each B that it reads by 0, until it reaches the rightmost instance of 0. It then
+
+copies the string $\varphi(i, j)$ from the right to the far left of the tape,
+
+leaving all other tape cells blank, and
+
+halts with the read/write head parked on the left (cf. Exercise (1.3.3)).
+
+(M recognises the leftmost cell on the tape by the blank it deposited there early in its execution.) In that case, M has completed a computation with output $\varphi(i,j)$. $\square$
+
+You should note that as long as Exercises (2.7) have been carried out correctly, Theorem (2.8) provides an effective method of obtaining a binary Turing machine that computes a given partial recursive function from $\mathbf{N}^{n}$ to N.
+
+Designing binary Turing machines to carry out even simple computational tasks such as the addition of two integers can be an intricate business; indeed, in its need for careful attention to fine details, Turing machine design is reminiscent of machine language programming. Fortunately, in theoretical studies of computability it is customary to believe the overwhelming mass of evidence that supports the Church-Markov-Turing thesis\footnote[3]{This is commonly known as Church's thesis; but our name for it reflects more accurately its origins.} :
+
+% Source PDF p. 42
+
+A partial function $\varphi : \mathbf{N}^n \to \mathbf{N}$ is computable (in any accepted informal sense) if and only if it is computable by some binary Turing machine—that is, if and only if $\varphi = \varphi_k$ for some $k$.
+
+By accepting this thesis, as we shall do from now on, we are able to dispense with a formal proof of Turing machine computability, provided that the partial function under consideration is clearly computable in some informal sense.
+
+For example, if $\varphi : \mathbf{N} \to  \mathbf{N}$ is a Turing machine computable partial function, then in order to prove that the composite partial function $\varphi \circ \varphi$ is Turing machine computable, we first note the following informal algorithm for computing $\varphi \circ \varphi(k)$: choose a binary Turing machine M that computes $\varphi$, and run M on the input $[k]$; if M completes a computation, run M again, this time with the input $[\varphi(k)]$. We then invoke the Church-Markov-Turing thesis.
+
+We shall use such informal arguments, with an (often unstated) appeal to the Church-Markov-Turing thesis, throughout the remainder of this book. Nevertheless, there will be situations where a given partial function is not obviously computable in any informal sense; in such circumstances we shall confirm the function's computability by describing a Turing machine that computes it.
+
+It is important to realise that the Church-Markov-Turing thesis is not susceptible of proof: it is an unsubstantiable claim that all notions, formal and informal, of a computable partial function from $\mathbf{N}^{n}$ to N are equivalent to the formal notion of a Turing machine computable partial function. Our willingness to accept the Church-Markov-Turing thesis is based on
+
+\begin{itemize}
+\item the fact, mentioned above, that all attempts to formalise the intuitive notion of a computable partial function from $\mathbf{N}^{n}$ to N have led to the same class of functions, and
+
+\item the absence of any convincing example of a computable partial function that is not Turing machine computable.\footnote[4]{[19] contains an argument against the Church-Markov-Turing thesis; this is discussed briefly on page 142 of [25].}
+
+\end{itemize}
+
+Theorem (2.8) proves part of the identification of the partial recursive functions with the Turing machine computable functions; for the remainder of that proof, and proofs of other such identifications, see Chapter 1 of [23].
+
+% Source PDF p. 43
+
+We shall not pursue those proofs here, since we are primarily interested in the consequences of the Church-Markov-Turing thesis, rather than the detailed justification of the thesis itself.
+
+We end this chapter with an observation about the classes P and R. Although the extension from P to R was made in order to accommodate partial functions within Kleene's theory of computation, there are total partial recursive functions over N that are not primitive recursive. A standard example of such a function is Ackermann's function $A : \mathbf{N}^{2} \rightarrow  \mathbf{N}$, defined by the equations
+
+\[
+\begin{array}{r c l}
+A (0, n) & \equiv & n + 1, \\
+A (m + 1, 0) & \equiv & A (m, 1), \\
+A (m + 1, n + 1) & \equiv & A (m, A (m + 1, n)).
+\end{array}
+\]
+
+It is intuitively clear that A is computable, and hence, by the Church-Markov-Turing thesis, that it is partial recursive. Thus the function $A' : \mathbf{N} \rightarrow  \mathbf{N}$ given by
+
+\[
+A^{\prime} (n) \equiv A (n, n)
+\]
+
+is a total partial recursive function on N. But, as is shown by an involved argument that can be found on pages 11-21 of [9], to each primitive recursive function $f : \mathbf{N} \to  \mathbf{N}$ there correspond m and k such that $A(m, n) > f(n)$ whenever $n \geq k$. It follows from this that $A'$, and therefore A, cannot be primitive recursive; see Exercise (2.9.2).
+\par
+

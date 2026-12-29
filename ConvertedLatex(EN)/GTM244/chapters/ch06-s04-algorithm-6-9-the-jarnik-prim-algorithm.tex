@@ -1,0 +1,88 @@
+\section*{Algorithm 6.9 THE JARNÍK-PRIM ALGORITHM}\addcontentsline{toc}{section}{Algorithm 6.9 THE JARNÍK-PRIM ALGORITHM}
+% Source PDF p. 154
+
+INPUT: a weighted connected graph $(G, w)$
+
+OUTPUT: an optimal tree T of G with predecessor function p, and its weight $w(T)$
+
+\noindent 1:\quad set $p(v) := \emptyset$ and $c(v) := \infty$, $v \in V$, and $w(T) := 0$
+
+\noindent 2:\quad choose any vertex r (as root)
+
+\noindent 3:\quad replace c(r) by 0
+
+\noindent 4:\quad while there is an uncoloured vertex do
+
+\noindent 5:\quad choose such a vertex u of minimum cost c(u)
+
+\noindent 6:\quad colour u black
+
+\noindent 7:\quad for each uncoloured vertex v such that w(uv) < c(v) do
+
+\noindent 8:\quad replace $p(v)$ by u and $c(v)$ by $w(uv)$
+
+\noindent 9:\quad replace $w(T)$ by $w(T) + c(u)$
+
+\noindent 10:\quad end for
+
+\noindent 11:\quad end while
+
+\noindent 12:\quad return $(p, w(T))$
+
+% Source PDF p. 155
+
+In practice, the set of uncoloured vertices and their costs are kept in a structure called a priority queue. Although this is not strictly a queue as defined earlier, the vertex of minimum cost is always located at the head of the queue (hence the 'priority') and can therefore be accessed immediately. Furthermore, the 'queue' is structured so that it can be updated rather quickly when this vertex is removed (coloured black), or when the costs are modified (as in line 9 of the Jarník–Prim Algorithm). As to how this can be achieved is outlined in Section 6.4.
+
+We call a rooted spanning tree output by the Jarník–Prim Algorithm a Jarník–Prim tree. The construction of such a tree in the electric grid graph is illustrated (not to scale) in Figure 6.6, the edges being numbered according to the order in which they are added.
+
+In step 1, Yichang (Y) is chosen as the root. No vertex has yet been coloured. Because $c(Y)=0$, and $c(v)=\infty$ for every other vertex v, vertex Y is chosen as u in step 2, and coloured black. All uncoloured vertices are assigned Y as predecessor, and their costs are reduced to:
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle c (B) = 1 1 1 7, c (C) = 4 7 3, c (G) = 8 6 7$}\]
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle c (N) = 7 2 7, c (S) = 9 6 2, c (T) = 1 0 8 0, c (W) = 2 8 5$}\]
+
+The weight of the tree $T$ remains zero.
+
+In the second iteration of step 2, W is selected as the vertex u and coloured black. The predecessors of the uncoloured vertices, and their costs, become:
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle p (B) = W, p (C) = Y, p (G) = W, p (N) = W, p (S) = W, p (T) = W$}\]
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle c (B) = 1 0 5 7, c (C) = 4 7 3, c (G) = 8 3 7, c (N) = 4 5 9, c (S) = 6 8 1, c (T) = 9 8 8$}\]
+
+and $w(T)$ is increased to 285.
+
+In the third iteration of step 2, N is selected as the vertex u and coloured black. The predecessors of the uncoloured vertices, and their costs, become:
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle p (B) = N, p (C) = Y, p (G) = W, p (S) = N, p (T) = N$}\]
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle c (B) = 9 0 1, \quad c (C) = 4 7 3, \quad c (G) = 8 3 7, \quad c (S) = 2 6 7, \quad c (T) = 8 0 0$}\]
+
+and $w(T)$ is increased to $285 + 459 = 744$.
+
+This procedure continues until all the vertices are coloured black. The total length of the grid thereby constructed is 3232 kilometres.
+
+The following theorem shows that the algorithm runs correctly.
+\par
+% Source PDF p. 155
+
+\par\medskip\noindent\textbf{Theorem 6.10 Every Jarník–Prim tree is an optimal tree.}
+
+\textbf{Proof} Let T be a Jarník–Prim tree with root r. We prove, by induction on $v(T)$, that T is an optimal tree. The first edge added to T is an edge e of least weight in the edge cut associated with $\{r\}$; in other words, $w(e) \leq w(f)$ for all edges f incident with r. To begin with, we show that some optimal tree includes this edge e. Let $T^{*}$ be an optimal tree. We may assume that $e \notin E(T^{*})$. Thus $T^{*} + e$ contains a unique cycle C. Let f be the other edge of C incident with r. Then $T^{**} := (T^{*} + e) \setminus f$ is a spanning tree of G. Moreover, because $w(e) \leq w(f)$,
+
+% Source PDF p. 156
+
+\begin{center}\includegraphics[width=.72\linewidth,height=.48\textheight,keepaspectratio]{images/ef1ba944e41cbf746b32962ad6b32bc7ae75af1c23c72150b239abfb08d0059a.jpg}\end{center}
+
+{\small\noindent Fig. 6.6. An optimal tree returned by the Jarník–Prim Algorithm\par}
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle w (T ^ {* *}) = w (T ^ {*}) + w (e) - w (f) \leq w (T ^ {*})$}\]
+
+As $T^{*}$ is an optimal tree, equality must hold, so $T^{**}$ is also an optimal tree. Moreover, $T^{**}$ contains e.
+
+Now consider the graph $G' := G / e$, and denote by $r'$ the vertex resulting from the contraction of e. There is a one-to-one correspondence between the set of spanning trees of G that contain e and the set of all spanning trees of $G'$ (Exercise 4.2.1a). Thus, to show that the final tree T is an optimal tree of G, it suffices to show that $T' := T / e$ is an optimal tree of $G'$. We claim that $T'$ is a Jarník–Prim tree of $G'$ rooted at $r'$.
+
+Consider the current tree T at some stage of the Jarník–Prim Algorithm. We assume that T is not simply the root vertex r, and thus includes the edge e. Let $T' := T / e$. Then $\partial(T) = \partial(T')$, so an edge of minimum weight in $\partial(T)$ is also an edge of minimum weight in $\partial(T')$. Because the final tree T is a Jarník–Prim tree of G, we deduce that the final tree $T'$ is a Jarník–Prim tree of $G'$. As $G'$ has fewer vertices than G, it follows by induction that $T'$ is an optimal tree of $G'$. We conclude that T is an optimal tree of G. \(\square\)
+
+The history of the Jarník–Prim Algorithm is described by Korte and Nešetřil (2001). A second algorithm for solving Problem 6.8, based on another approach, is presented in Section 8.5.
+\par
+

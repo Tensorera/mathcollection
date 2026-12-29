@@ -1,0 +1,91 @@
+\section*{8.1 Lagrangian Relaxation}\addcontentsline{toc}{section}{8.1 Lagrangian Relaxation}
+% Source PDF p. 333
+
+Consider a mixed integer linear program
+
+\[
+\begin{array}{l l} z _ {I} := \max & c x \\ & A x \leq b \\ & x _ {j} \in \mathbb {Z} \quad \text{for }j = 1,\ldots,p \\ & x _ {j} \geq 0 \quad \text{for }j = 1,\ldots,n, \end{array}\tag{8.1}
+\]
+
+% Page note
+\begingroup\renewcommand{\thefootnote}{}\footnotetext{© Springer International Publishing Switzerland 2014 M. Conforti et al., Integer Programming, Graduate Texts in Mathematics 271, DOI 10.1007/978-3-319-11008-0\_8}\endgroup
+
+% Source PDF p. 334
+
+where $p \leq n$ and all data are assumed to be rational. Following the convention introduced in Remark 3.10, define $z_{I} := +\infty$ when (8.1) is unbounded and $z_{I} := -\infty$ when (8.1) is infeasible.
+
+Partition the constraints $Ax \leq b$ into two subsystems $A_{1}x \leq b^{1}$, $A_{2}x \leq b^{2}$ and let $m_{i}$ denote the number of rows of $A_{i}$ for i = 1, 2. Let
+
+\[
+Q := \{x \in \mathbb {R} _ {+} ^ {n}: A _ {2} x \leq b ^ {2}, x _ {j} \in \mathbb {Z} \text { for } j = 1, \dots , p \}.
+\]
+
+For any $\lambda \in \mathbb{R}_+^{m_1}$, consider the problem LR( $\lambda$ ), called Lagrangian relaxation:
+
+\[
+z _ {L R} (\lambda) := \max _ {x \in Q} c x + \lambda (b ^ {1} - A _ {1} x)\tag{8.2}
+\]
+
+Problem LR( $\lambda$ ) is a relaxation of (8.1) in the following sense.
+\par
+% Source PDF p. 334
+
+\textbf{Proposition 8.1.} $z_{LR}(\lambda)\geq z_I$ for every $\lambda \in \mathbb{R}_+^{m_1}$
+
+\emph{Proof.} The result holds when $z_{I} = -\infty$, so we may assume that a feasible solution of (8.1) exists. Let $\bar{x}$ be any feasible solution of (8.1). Since $\bar{x} \in Q$, $\bar{x}$ is feasible to $\mathrm{LR}(\lambda)$ and since $A_{1}\bar{x} \leq b^{1}$ and $\lambda \geq 0$, we have $z_{LR}(\lambda) \geq c\bar{x} + \lambda(b^{1} - A_{1}\bar{x}) \geq c\bar{x}$. This implies $z_{LR}(\lambda) \geq z_{I}$. $\square$
+
+The choice of the partition of $Ax \leq b$ into $A_{1}x \leq b^{1}$, $A_{2}x \leq b^{2}$ depends on the application and is based on the structure of the problem. Typically, the constraints $A_{2}x \leq b^{2}$ should be “nice” in the sense that one should be able to optimize a linear function over the set Q, and thus evaluate $z_{LR}(\lambda)$, efficiently, while $A_{1}x \leq b^{1}$ are typically viewed as “complicating” constraints.
+
+The smallest upper bound that we can obtain from Proposition 8.1 is
+
+\[
+z _ {L D} := \min _ {\lambda \geq 0} z _ {L R} (\lambda).\tag{8.3}
+\]
+
+This problem is called the Lagrangian dual of the integer program (8.1).
+\par
+% Source PDF p. 334
+
+\textbf{Theorem 8.2.} Assume $\{x : A_1x \leq b^1, x \in \mathrm{conv}(Q)\} \neq \emptyset$. Then $z_{LD} = \max\{cx : A_1x \leq b^1, x \in \mathrm{conv}(Q)\}$.
+
+\emph{Proof.} Since $A_{2}x \leq b^{2}$ is a rational system, by Meyer's theorem (Theorem 4.30), conv(Q) is a rational polyhedron. Let $Cx \leq d$ be a system of linear inequalities such that conv(Q) = $\{x \in R^{n} : Cx \leq d\}$. Since $Q \neq \emptyset$, by linear programming duality $z_{LR}(\lambda) = \max\{cx + \lambda(b^{1} - A_{1}x) : Cx \leq d\} = \min\{\lambda b^{1} + \mu d : \mu C = c - \lambda A_{1}, \mu \geq 0\}$ for all $\lambda \geq 0$. It follows that $z_{LD} = \min_{\lambda \geq 0} z_{LR}(\lambda) = \min\{\lambda b^{1} + \mu d : \lambda A_{1} + \mu C = c, \lambda \geq 0, \mu \geq 0\}$. The latter is precisely the dual of the linear program $\max\{cx : A_{1}x \leq b^{1}, Cx \leq d\}$. Their optimal values coincide because the primal is feasible by assumption.
+
+% Source PDF p. 335
+
+Note that when the assumption stated in the theorem does not hold, it is possible that $z_{LD} = +\infty$ and $\max\{cx : A_{1}x \leq b^{1}, x \in \text{conv}(Q)\} = -\infty$, as the reader can verify using the integer program $\max\{x_{1} + x_{2} : x_{1} - x_{2} \leq -1, -x_{1} + x_{2} \leq -1, x_{1}, x_{2} \in \mathbb{Z}_{+}\}$. We leave the details as Exercise 8.4.
+
+In the remainder of this chapter, we assume that $\{x : A_1x \leq b^1, x \in \mathrm{conv}(Q)\} \neq \emptyset$. This implies that $Q \neq \emptyset$.
+
+Let $\{v^k\}_{k\in K}$ denote the extreme points of $\mathrm{conv}(Q)$ and let $\{r^h\}_{h\in H}$ denote its extreme rays. The Lagrangian bound $z_{LR}(\lambda)$ is finite if and only if $(c - \lambda A_1)r\leq 0$ for every $r\in \mathrm{rec}(\mathrm{conv}(Q))$, that is, if and only if $\lambda$ belongs to the polyhedron $P:= \{\lambda \in \mathbb{R}_+^{m_1}:\lambda A_1r^h\geq cr^h$ for all $h\in H\}$. In this case,
+
+\[
+z _ {L R} (\lambda) = \lambda b ^ {1} + \max _ {k \in K} (c - \lambda A _ {1}) v ^ {k}\tag{8.4}
+\]
+\par
+% Source PDF p. 335
+
+\textbf{Corollary 8.3.} The function $z_{LR}$ defined in (8.2) is a piecewise linear convex function of $\lambda$ over its domain.
+
+\emph{Proof.} By (8.4) the function $z_{LR}$ is the maximum of a finite number of affine functions, therefore it is convex and piecewise linear. $\square$
+
+Let $z_{LP}$ denote the optimal value of the linear programming relaxation of (8.1). Theorem 8.2 implies the following.
+\par
+% Source PDF p. 335
+
+\textbf{Corollary 8.4.} $z_{I} \leq z_{LD} \leq z_{LP}$
+
+\emph{Proof.} $\text{conv}(S) \subseteq \text{conv}(Q) \cap \{x \in \mathbb{R}_{+}^{n} : A_{1}x \leq b^{1}\} \subseteq \{x \in \mathbb{R}_{+}^{n} : Ax \leq b\}$. Maximizing the linear function cx over these three sets gives the desired inequalities. $\square$
+
+Thus the Lagrangian dual bound is always at least as tight as the linear programming bound obtained from the usual linear programming relaxation. However, Theorem 8.2 implies the following.
+\par
+% Source PDF p. 335
+
+\textbf{Corollary 8.5.} $z_{LD} = z_{LP}$ for all $c \in \mathbb{R}^n$ if $\operatorname{conv}(Q) = \{x \in \mathbb{R}_+^n : A_2x \leq b^2\}$.
+
+In particular, for pure integer programs, when $A_{2}$ is totally unimodular and $b^{2}$ is an integral vector, we have $z_{LD} = z_{LP}$, i.e., the Lagrangian dual bound is no better that the usual linear programming relaxation bound.
+
+% Source PDF p. 336
+
+\textbf{Remark 8.6.} The above theory easily extends to the case where some of the constraints of the integer program (8.1) are equality constraints. For example, if the constraints of the integer program partition into $A_{1}x = b^{1}$ and $A_{2}x \leq b^{2}$, then the theory goes through by replacing $\lambda \in R_{+}^{m_{1}}$ by $\lambda \in R^{m_{1}}$, i.e., the multiplier $\lambda_{i}$ is unrestricted in sign when it is associated with an equality constraint.
+\par
+

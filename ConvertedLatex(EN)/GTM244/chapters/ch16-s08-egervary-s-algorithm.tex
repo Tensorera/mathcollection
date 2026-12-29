@@ -1,0 +1,80 @@
+\section*{EGERVÁRY'S ALGORITHM}\addcontentsline{toc}{section}{EGERVÁRY'S ALGORITHM}
+% Source PDF p. 444
+
+Let $G[X,Y]$ be a bipartite graph. In searching for a maximum matching of $G$, we start with an arbitrary matching $M$ of $G$ (for instance, the empty matching) and apply APS to search for an $M$-augmenting $u$-path, where $u$ is an uncovered vertex. (If there are no such vertices, $M$ is a perfect matching.) The output of APS is either an $M$-augmenting $u$-path $P$, or else an APS-tree $T$ rooted at $u$. In the former case, we replace the matching $M$ by $M \triangle E(P)$ and apply APS once more, starting with an uncovered vertex of $G$ with respect to the new matching $M$, if there is one. In the latter eventuality, by Proposition 16.19 we may restrict our attention to the subgraph $G - V(T)$ in continuing our search for an $M$-augmenting path. We simply record the set $M(T) := M \cap E(T)$ (this set will be part of our maximum matching), replace the matching $M$ by the residual matching $M \setminus E(T)$ and the graph $G$ by the subgraph $G - V(T)$, and then apply APS once more, starting with an uncovered vertex of this subgraph, if there is one. We proceed in this way until the subgraph we are left with has no uncovered vertex (so has a perfect matching). The output of this algorithm is as follows.
+
+$\triangleright$ A set $\mathcal{T}$ of pairwise disjoint APS-trees.
+
+$\triangleright$ A set $R:=\cup\{R(T):T\in\mathcal{T}\}$ of red vertices.
+
+$\triangleright$ A set $B := \cup \{B(T) : T \in \mathcal{T}\}$ of blue vertices.
+
+$\triangleright$ A subgraph $F := G - (R \cup B)$ with a perfect matching $M(F)$.
+
+$\triangleright$ A matching $M^{*}:= \cup \{M(T):T\in \mathcal{T}\} \cup M(F)$ of $G$.
+
+$\triangleright$ A set $U := \{u(T) : T \in \mathcal{T}\}$ of vertices not covered by $M^{*}$.
+
+(When the initial matching $M$ is perfect, $\mathcal{T} = R = B = \emptyset$, $F = G$, $M^{*} = M$, and $U = \emptyset$.)
+\par
+% Source PDF p. 444
+
+\textbf{Example 16.20} Consider the bipartite graph in Figure 16.12a, with the indicated matching M. Figure 16.12b shows an M-alternating $x_{1}$-tree, which is grown until the M-augmenting $x_{1}$-path $P := x_{1}y_{2}x_{2}y_{1}$ is found. As before, the red vertices are indicated by solid dots and the blue vertices by shaded dots. Figure 16.12c shows the augmented matching $M \triangle E(P)$ (the new matching M), and Figure 16.12d an M-alternating $x_{4}$-tree which contains no M-augmenting $x_{4}$-path and can be grown no further, and thus is an APS-tree $T_{1}$ with $R(T_{1}) = \{x_{1}, x_{3}, x_{4}\}$ and $B(T_{1}) = \{y_{2}, y_{3}\}$. The set of all vertices reachable in G from $x_{4}$ by M-alternating paths is therefore $V(T_{1}) = \{x_{1}, x_{3}, x_{4}, y_{2}, y_{3}\}$. This set does not include $y_{4}$, the only other vertex not covered by M. Thus we may conclude that $M^{*} := M$ is a maximum matching. However, for the purpose of illustrating the entire algorithm, we continue, deleting $V(T_{1})$ from G and growing an M-alternating $y_{4}$-tree in the resulting subgraph (see Figure 16.12e), thereby obtaining the APS-tree $T_{2}$ with $R(T_{2}) = \{y_{1}, y_{4}, y_{5}\}$ and $B(T_{2}) = \{x_{2}, x_{5}\}$, as shown in Figure 16.12f. The procedure ends there, because every vertex of the graph $F := G - V(T_{1} \cup T_{2})$, which consists of the vertices $x_{6}$ and $y_{6}$ and the edge $x_{6}y_{6}$, is covered by M. The output of the algorithm is therefore:
+
+% Source PDF p. 445
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle \mathcal {T} = \{T _ {1}, T _ {2} \}, \quad R = \{x _ {1}, x _ {3}, x _ {4}, y _ {1}, y _ {4}, y _ {5} \}, \quad B = \{y _ {2}, y _ {3}, x _ {2}, x _ {5} \}$}\]
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle V (F) = \{x _ {6}, y _ {6} \}, E (F) = \{x _ {6} y _ {6} \}$}\]
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle M ^ {*} = \{x _ {1} y _ {2}, x _ {2} y _ {1}, x _ {3} y _ {3}, x _ {5} y _ {5}, x _ {6} y _ {6} \}, U = \{x _ {4}, y _ {4} \}$}\]
+
+\begin{center}\includegraphics[width=.72\linewidth,height=.48\textheight,keepaspectratio]{images/35aa72aec17714a914239549cda74c7daa38fa93d8dc4ce0e4410230c48c519b.jpg}\end{center}
+
+(a)
+
+\begin{center}\includegraphics[width=.72\linewidth,height=.48\textheight,keepaspectratio]{images/8f5dcc964be8bf3e40e5128cde876b16daa0148abac10d0e8307238ee4048708.jpg}\end{center}
+
+(b)
+
+\begin{center}\includegraphics[width=.72\linewidth,height=.48\textheight,keepaspectratio]{images/37d76d3fc53620a621a1fa663fcf95838cee28f6c069ba0d70ff9f89bc1dafbf.jpg}\end{center}
+
+(c)
+
+\begin{center}\includegraphics[width=.72\linewidth,height=.48\textheight,keepaspectratio]{images/c0e757265db5cc6219f4af7386cb421cc53d541209f69a6bf3572ae97b651794.jpg}\end{center}
+
+(d)
+
+\begin{center}\includegraphics[width=.72\linewidth,height=.48\textheight,keepaspectratio]{images/c2041f1b4a66a5a596b58fd317008c15c7203aa5443e32d3591d7ffb456cd2ce.jpg}\end{center}
+
+(e)
+
+\begin{center}\includegraphics[width=.72\linewidth,height=.48\textheight,keepaspectratio]{images/65424a89ae627ad7cb5eed029197c8ef332368c8a6105e04b251d13e9d2f4221.jpg}\end{center}
+
+(f)
+
+{\small\noindent Fig. 16.12. Egerváry's Algorithm: finding a maximum matching in a bipartite graph\par}
+
+We now verify the correctness of Egerváry's Algorithm.
+\par
+% Source PDF p. 446
+
+\textbf{Theorem 16.21} The matching $M^{*}$ returned by Egerváry's Algorithm is a maximum matching.
+
+\textbf{Proof} Let T, R, B, and U be the sets of trees, red vertices, blue vertices, and uncovered vertices returned by Egerváry's Algorithm. Because each tree $T \in T$ contains exactly one uncovered vertex, namely its root $u(T)$, we have $|U| = |T|$. Also, by (16.5), $|B(T)| = |R(T)| - 1$ for each tree $T \in T$. Summing this identity over all $T \in T$ gives
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle | B | = | R | - | \mathcal {T} |$}\]
+
+Therefore
+
+\[\adjustbox{max width=.87\linewidth}{$\displaystyle | U | = | R | - | B |$}\tag{16.9}\]
+
+Because red vertices are adjacent in G only to blue vertices, in any matching M of G, red vertices can only be matched with blue vertices. There are therefore at least $|R| - |B|$ red vertices not covered by M. Thus, by (16.9), there are at least $|U|$ such vertices, no matter what the matching M. Because there are exactly this number of vertices not covered by $M^{*}$, we conclude that $M^{*}$ is a maximum matching. \(\square\)
+
+Egerváry's Algorithm returns not only a maximum matching $M^{*}$ but also a covering $K^{*}$ of the same size, which is consequently a minimum covering. To see this, let $G[X,Y]$ be a bipartite graph, and let $M^{*}$ be a maximum matching of $G$. Consider the sets $R$ and $B$ of red and blue vertices output by Egerváry's Algorithm when applied to $G$ with input matching $M^{*}$. Set $F := G - (R \cup B)$.
+
+By (16.6) and (16.7), $N(R) = B$. Thus B covers all edges of G except those of F. Because $X \cap V(F)$ clearly covers $E(F)$, the union $B \cup (X \cap V(F))$ of these two sets is a covering $K^{*}$ of G. Moreover, there is a bijection between $M^{*}$ and $K^{*}$ because each vertex of $K^{*}$ is covered by $M^{*}$ and each edge of $M^{*}$ is incident with just one vertex of $K^{*}$. Hence $|M^{*}| = |K^{*}|$. It follows from Proposition 16.7 that the covering $K^{*}$ is a minimum covering.
+
+In view of the relationship between matchings in bipartite graphs and families of internally disjoint directed paths in digraphs (as described in Exercise 8.6.7), Egerváry's Algorithm may be viewed as a special case of the Max-Flow Min-Cut Algorithm presented in Chapter 7.
+\par
+

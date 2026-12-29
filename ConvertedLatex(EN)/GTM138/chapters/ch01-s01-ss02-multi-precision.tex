@@ -1,0 +1,70 @@
+\subsection*{1.1.2 Multi-precision}
+
+Since the numbers involved in our algorithms will almost always become quite large, a prerequisite to any implementation is some sort of multi-precision package. This package should be able to handle numbers having up to 1000 decimal digits. Such a package is easily to write, and one is described in detail in Riesel's book ([Rie]). One can also use existing packages or languages, such as Axiom, Bignum, Cayley/Magma, Derive, Gmp, Lisp, Macsyma, Maple, Mathematica, Pari, Reduce, or Ubasic (see Appendix A). Even without a multi-precision package, some algorithms can be nicely tested, but their scope becomes more limited.
+
+% Source PDF p. 23
+
+The pencil and paper method for doing the usual operations can be implemented without difficulty. One should not use a base-10 representation, but rather a base suited to the computer's hardware.
+
+Such a bare-bones multi-precision package must include at the very least:
+
+\noindent\textbullet\ Addition and subtraction of two $n$-bit numbers (time linear in $n$).
+
+\noindent\textbullet\ Multiplication and Euclidean division of two $n$-bit numbers (time linear in $n^2$).
+
+\noindent\textbullet\ Multiplication and division of an $n$-bit number by a short integer (time linear in $n$). Here the meaning of short integer depends on the machine. Usually this means a number of absolute value less than $2^{15}$, $2^{31}$, $2^{35}$ or $2^{63}$.
+
+\noindent\textbullet\ Left and right shifts of an $n$ bit number by small integers (time linear in $n$).
+
+\noindent\textbullet\ Input and output of an $n$-bit number (time linear in $n$ or in $n^2$ depending whether the base is a power of 10 or not.
+
+\par\medskip\noindent\textbf{Remark.} Contrary to the choice made by some systems such as Maple, I strongly advise using a power of 2 as a base, since usually the time needed for input/output is only a very small part of the total time, and it is also often dominated by the time needed for physical printing or displaying the results.
+
+There exist algorithms for multiplication and division which as n gets large are much faster than $O(n^{2})$, the best, due to Schönhage and Strassen, running in $O(n \ln n \ln \ln n)$ bit operations. Since we will be working mostly with numbers of up to roughly 100 decimal digits, it is not worthwhile to implement these more sophisticated algorithms. (These algorithms become practical only for numbers having more than several hundred decimal digits.) On the other hand, simpler schemes such as the method of Karatsuba (see [Knu2] and Exercise 2) can be useful for much smaller numbers.
+
+The times given above for the basic operations should constantly be kept in mind.
+
+Implementation advice. For people who want to write their own bare-bones multi-precision package as described above, by far the best reference is [Knu2] (see also [Rie]). A few words of advice are however necessary. A priori, one can write the package in one's favorite high level language. As will be immediately seen, this limits the multi-precision base to roughly the square root of the word size. For example, on a typical 32 bit machine, a high level language will be able to multiply two 16-bit numbers, but not two 32-bit ones since the result would not fit. Since the multiplication algorithm used is quadratic, this immediately implies a loss of a factor 4, which in fact usually becomes a factor of 8 or 10 compared to what could be done with the machine's central processor. This is intolerable. Another alternative is to write everything in assembly language. This is extremely long and painful, usually bug-ridden, and in addition not portable, but at least it is fast. This is the solution used in systems such as Pari and Ubasic, which are much faster than their competitors when it comes to pure number crunching.
+
+% Source PDF p. 24
+
+There is a third possibility which is a reasonable compromise. Declare global variables (known to all the files, including the assembly language files if any) which we will call remainder and overflow say.
+
+Then write in any way you like (in assembly language or as high level language macros) nine functions that do the following. Assume a,b,c are unsigned word-sized variables, and let M be the chosen multi-precision base, so all variables will be less than M (for example $M = 2^{32}$). Then we need the following functions, where $0 \leq c < M$ and overflow is equal to 0 or 1:
+
+c=add(a,b) corresponding to the formula $a+b=overflow\cdot M+c$.
+
+c=addx(a,b) corresponding to the formula a+b+overflow=overflow·M+c.
+
+c=sub(a,b) corresponding to the formula a-b=c-overflow·M.
+
+c=subx(a,b) corresponding to the formula a-b-overflow=c-overflow·M.
+
+c=mul(a,b) corresponding to the formula a·b=remainder·M+c,
+
+in other words c contains the low order part of the product, and remainder the high order part.
+
+c=div(a,b) corresponding to the formula remainder·M+a=b·c+remainder, where we may assume that remainder<b.
+
+For the last three functions we assume that $\mathbf{M}$ is equal to a power of 2, say $\mathbf{M} = 2^{\mathbf{m}}$.
+
+c=shiftl(a,k) corresponding to the formula $2^{k}a=remainder\cdot M+c$.
+
+c=shiftr(a,k) corresponding to the formula $a\cdot M/2^{k}=c\cdot M+remainder$,
+
+where we assume for these last two functions that $0 \leq k < m$.
+
+$\mathbf{k} = \text{bfff}\circ (\mathbf{a})$ corresponding to the formula $M / 2 \leq 2^{\mathbf{k}}\mathbf{a} < M$, i.e. $\mathbf{k} = \lceil \lg (M / (2\mathbf{a})) \rceil$ when $\mathbf{a} \neq 0$, $\mathbf{k} = \mathfrak{m}$ when $\mathbf{a} = 0$.
+
+The advantage of this scheme is that the rest of the multi-precision package can be written in a high level language without much sacrifice of speed, and that the black boxes described above are short and easy to write in assembly language. The portability problem also disappears since these functions can easily be rewritten for another machine.
+
+Knowledgeable readers may have noticed that the functions above correspond to a simulation of a few machine language instructions of the 68020/68030/68040 processors. It may be worthwhile to work at a higher level, for example by implementing in assembly language a few of the multi-precision functions mentioned at the beginning of this section. By doing this to a limited extent one can avoid many debugging problems. This also avoids much function call overhead, and allows easier optimizing. As usual, the price paid is portability and robustness.
+
+\par\medskip\noindent\textbf{Remark.} One of the most common operations used in number theory is modular multiplication, i.e. the computation of $a * b$ modulo some number N, where a and b are non-negative integers less than N. This can, of course,
+
+% Source PDF p. 25
+
+be trivially done using the formula $\text{div}(\text{mul}(a,b),N)$, the result being the value of remainder. When many such operations are needed using the same modulus N (this happens for example in most factoring methods, see Chapters 8, 9 and 10), there is a more clever way of doing this, due to P. Montgomery which can save 10 to 20 percent of the running time, and this is not a negligible saving since it is an absolutely basic operation. We refer to his paper [Mon1] for the description of this method.
+\par
+% Source PDF p. 25
+

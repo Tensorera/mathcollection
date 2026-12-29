@@ -1,0 +1,267 @@
+\section*{12.4 The Collocation Method}\addcontentsline{toc}{section}{12.4 The Collocation Method}
+% Source PDF p. 314
+
+The collocation method for approximately solving an equation of the second kind
+\[
+\varphi - A \varphi = f\tag{12.22}
+\]
+consists in seeking an approximate solution from a finite-dimensional subspace by requiring that the equation (12.22) be satisfied at only a finite number of so-called collocation points. Assume that $A: C[a, b] \to C[a, b]$ is a bounded linear operator and let $X_n = \text{span}\{u_0^{(n)}, \ldots, u_n^{(n)}\} \subset C[a, b]$ denote a sequence of subspaces with $\dim X_n = n + 1$. Choose $n + 1$ points $a \leq x_0^{(n)} < \cdots < x_n^{(n)} \leq b$ such that the interpolation at these grid points with respect to the subspace $X_n$ is uniquely solvable. Typical examples for the choice of $X_n$ are polynomials, trigonometric polynomials, and splines (see also Problem 8.1). For convenience we will again write $x_0, \ldots, x_n$ instead of $x_0^{(n)}, \ldots, x_n^{(n)}$, and $u_0, \ldots, u_n$ instead of $u_0^{(n)}, \ldots, u_n^{(n)}$. By $L_n: C[a, b] \to X_n$ we denote the operator that maps the function $f \in C[a, b]$ into its uniquely determined interpolating function $L_n f \in X_n$ with the property
+\[
+(L_{n} f) (x_{j}) = f (x_{j}), \quad j = 0, \dots , n.
+\]
+Representing $L_{n}$ in terms of the Lagrange basis, i.e., in terms of the uniquely determined functions $\ell_{0},\ldots,\ell_{n}\in X_{n}$ with the interpolation property
+\[
+\ell_{k} (x_{j}) = \delta_{j k}, \quad j, k = 0, \dots , n,
+\]
+in the form
+\[
+L_{n} f = \sum_{k = 0}^{n} f (x_{k}) \ell_{k}\tag{12.23}
+\]
+it can be seen that the operator $L_{n}: C[a,b] \to X_{n}$ is linear and bounded (with respect to the maximum norm). Moreover, since $L_{n}f = f$ for all $f \in X_{n}$, the interpolation operator is a projection operator; i.e., $L_{n}^{2} = L_{n}$ (see p. 157 and Problem 8.4)
+
+% Source PDF p. 315
+
+The collocation method approximates the solution of (12.22) by an element $\varphi_{n} \in X_{n}$ satisfying
+\[
+\varphi_{n} (x_{j}) - (A \varphi_{n}) (x_{j}) = f (x_{j}), \quad j = 0, \dots , n.\tag{12.24}
+\]
+We express $\varphi_{n}$ as a linear combination
+\[
+\varphi_{n} = \sum_{k = 0}^{n} \gamma_{k} u_{k}
+\]
+and immediately see that equation (12.24) is equivalent to the linear system
+\[
+\sum_{k = 0}^{n} \gamma_{k} \left\{u_{k} \left(x_{j}\right) - \left(A u_{k}\right) \left(x_{j}\right) \right\} = f \left(x_{j}\right), \quad j = 0, \dots , n,\tag{12.25}
+\]
+for the coefficients $\gamma_0, \ldots, \gamma_n$. If we use the Lagrange basis for $X_n$ and write
+\[
+\varphi_{n} = \sum_{k = 0}^{n} \gamma_{k} \ell_{k},
+\]
+then of course $\gamma_{j} = \varphi_{n}(x_{j}), j = 0, \ldots, n$, and the system (12.25) becomes
+\[
+\gamma_{j} - \sum_{k = 0}^{n} \gamma_{k} (A \ell_{k}) (x_{j}) = f (x_{j}), \quad j = 0, \dots , n.\tag{12.26}
+\]
+From the systems (12.25) and (12.26) it is obvious that the collocation method is only semidiscrete, since in general, additional approximations are needed in order to compute the matrix entries $(Au_{k})(x_{j})$ or $(A\ell_{k})(x_{j})$.
+
+The collocation method can be interpreted as a projection method; i.e., since the interpolating function is uniquely determined by its values at the interpolation points, equation (12.24) is equivalent to
+\[
+\varphi_{n} - L_{n} A \varphi_{n} = L_{n} f.\tag{12.27}
+\]
+This equation can be considered as an equation in the whole space $C[a,b]$ because any solution $\varphi_{n}=L_{n}A\varphi_{n}+L_{n}f$ automatically belongs to $X_{n}$. Hence, our general error and convergence results for operator equations of the second kind can be applied to the collocation method.
+\par
+% Source PDF p. 315
+
+\noindent\textbf{Theorem 12.16} Let $A: C[a, b] \to C[a, b]$ be a compact linear operator such that $I - A$ is injective, and assume that the interpolation operators $L_n: C[a, b] \to X_n$ satisfy $\| L_n A - A \|_{\infty} \to 0$, $n \to \infty$. Then, for sufficiently large $n$, the approximate equation (12.27) is uniquely solvable for all $f \in C[a, b]$, and we have the error estimate
+\[
+\| \varphi_{n} - \varphi \|_{\infty} \leq C \| L_{n} \varphi - \varphi \|_{\infty}\tag{12.28}
+\]
+for some positive constant $C$ depending on $A$.
+
+% Source PDF p. 316
+
+\noindent\emph{Proof.} From Theorem 12.6 applied to $A_{n} = L_{n}A$, we conclude that for all sufficiently large n the inverse operators $(I - L_{n}A)^{-1}$ exist and are uniformly bounded. To verify the error bound, we apply the interpolation operator $L_{n}$ to (12.22) and get
+\[
+\varphi - L_{n} A \varphi = L_{n} f + \varphi - L_{n} \varphi .
+\]
+Subtracting this from (12.27) we find
+\[
+(I - L_{n} A) (\varphi_{n} - \varphi) = L_{n} \varphi - \varphi ,
+\]
+whence the estimate (12.28) follows.
+\par
+% Source PDF p. 316
+
+\noindent\textbf{Corollary 12.17} Let $A: C[a, b] \to C[a, b]$ be a compact linear operator such that $I - A$ is injective, and assume that the interpolation operators $L_n: C[a, b] \to X_n$ are pointwise convergent; i.e., $L_n\varphi \to \varphi$, $n \to \infty$, for all $\varphi \in C[a, b]$. Then, for sufficiently large $n$, the approximate equation (12.27) is uniquely solvable for all $f \in C[a, b]$, and the estimate (12.28) holds.
+
+\noindent\emph{Proof.} By Lemma 12.9 the pointwise convergence of the interpolation operators $L_{n}$ and the compactness of A imply that $\|L_{n}A-A\|_{\infty}\to0, n\to\infty$. Now the statement follows from the preceding theorem. $\square$
+
+We note that the collocation method may of course also be applied in function spaces other than the space $C[a, b]$.
+
+We proceed by considering the collocation method for integral equations of the second kind
+\[
+\varphi (x) - \int_{a}^{b} K (x, y) \varphi (y) d y = f (x), \quad x \in [ a, b ],\tag{12.29}
+\]
+with continuous kernel K. Using the interpolation operator, in this case we can rewrite the collocation equation (12.26) in the form
+\[
+\varphi_{n} (x) - \int_{a}^{b} [ L_{n} K (\cdot , y) ] (x) \varphi_{n} (y) d y = (L_{n} f) (x), \quad x \in [ a, b ],\tag{12.30}
+\]
+and the systems (12.25) and (12.26) become
+\[
+\sum_{k = 0}^{n} \gamma_{k} \left\{u_{k} (x_{j}) - \int_{a}^{b} K (x_{j}, y) u_{k} (y) d y \right\} = f (x_{j}), \quad j = 0, \dots , n,\tag{12.31}
+\]
+and
+\[
+\gamma_{j} - \sum_{k = 0}^{n} \gamma_{k} \int_{a}^{b} K (x_{j}, y) \ell_{k} (y) d y = f (x_{j}), \quad j = 0, \dots , n,\tag{12.32}
+\]
+respectively. There exists a broad variety of collocation methods corresponding to various choices for the subspaces $X_{n}$, for the basis functions $u_{0},\ldots,u_{n}$, and for the collocation points $x_{0},\ldots,x_{n}$. We briefly discuss two possibilities, based on linear splines and on trigonometric polynomials.
+
+% Source PDF p. 317
+
+First we consider piecewise linear interpolation. Let $x_{j} = a + jh$, $j = 0, \ldots, n$, denote an equidistant subdivision with step size $h = (b - a)/n$ and let $X_{n}$ be the space of continuous functions on $[a, b]$ whose restrictions on each of the subintervals $[x_{j-1}, x_{j}]$, $j = 1, \ldots, n$, coincide with a linear function. As in Section 11.5, the Lagrange basis is given by
+\[
+\ell_{k} (x) := \left\{ \begin{array}{l l} \frac{1}{h}   (x - x_{k - 1}), & x \in [ x_{k - 1}, x_{k} ], \\ \frac{1}{h}   (x_{k + 1} - x), & x \in [ x_{k}, x_{k + 1} ], \\ 0, & x \not \in [ x_{k - 1}, x_{k + 1} ], \end{array} \right.
+\]
+for $k = 0, \ldots, n$. Since for piecewise linear interpolation we have that
+\[
+\| L_{n} f \|_{\infty} \leq \max_{j = 0, \dots , n} | f (x_{j}) | \leq \| f \|_{\infty},
+\]
+with equality holding if $f$ is constant, we observe that $\| L_n\|_{\infty} = 1$ for the corresponding interpolation operator $L_{n}$. Here, we have pointwise convergence $L_{n}\varphi \to \varphi$, $n\to \infty$. This can be seen from the error estimate (8.9) and the Weierstrass approximation theorem, analogous to the proof of the Szegő Theorem 9.10. Therefore, in this case Corollary 12.17 applies, and we can state the following result.
+\par
+% Source PDF p. 317
+
+\noindent\textbf{Theorem 12.18} The collocation method with linear splines converges for integral equations of the second kind with continuous kernels.
+
+Provided that the exact solution of the integral equation is twice continuously differentiable, then from the error estimate (8.9) for linear interpolation and Corollary 12.17 we derive an error estimate of the form
+\[
+\| \varphi_{n} - \varphi \|_{\infty} \leq C \| \varphi^{\prime \prime} \|_{\infty} h^{2}
+\]
+for the linear spline collocation approximate solution $\varphi_{n}$. Here, C denotes some constant depending on the kernel K.
+
+In general, in most practical problems the evaluation of the matrix entries in (12.32) will require a numerical quadrature for integrals of the form $\int_{a}^{b} K(x_{j}, y) \ell_{k}(y) dy$. To be consistent with our approximations, we replace $K(x_{j}, \cdot)$ by its piecewise linear interpolation; i.e., we approximate
+\[
+\int_{a}^{b} K (x_{j}, y) \ell_{k} (y) d y \approx \sum_{i = 0}^{n} K (x_{j}, x_{i}) \int_{a}^{b} \ell_{i} (y) \ell_{k} (y) d y
+\]
+% Source PDF p. 318
+
+for $j, k = 0, \ldots, n$. Straightforward calculations yield the tridiagonal matrix
+\[
+W = \frac{h}{6} \left( \begin{array}{c c c c c c} 2 & 1 & & & & \\ 1 & 4 & 1 & & & \\ & 1 & 4 & 1 & & \\ . & . & . & . & . & . \\ & & & 1 & 4 & 1 \\ & & & & 1 & 2 \end{array} \right)
+\]
+for the weights $w_{ik} = \int_{a}^{b}\ell_{i}(y)\ell_{k}(y)dy$.
+
+We now investigate the influence of these approximations on the error analysis. We interpret the solution of the system (12.32) with the approximate values for the coefficients as the solution $\tilde{\varphi}_{n}$ of an additional approximate equation
+\[
+\tilde {\varphi}_{n} - A_{n} \tilde {\varphi}_{n} = L_{n} f,\tag{12.33}
+\]
+namely of the collocation equation
+\[
+\tilde {\varphi}_{n} (x) - \int_{a}^{b} [ L_{n} K_{n} (\cdot , y) ] (x) \tilde {\varphi}_{n} (y) d y = (L_{n} f) (x), \quad a \leq x \leq b,
+\]
+with
+\[
+K_{n} (x, y) := \sum_{i = 0}^{n} K (x, x_{i}) \ell_{i} (y);
+\]
+i.e., $K_{n}(x,y) = [L_{n}K_{n}(x,\cdot)](y)$ interpolates K with respect to the second variable. We assume that the kernel K is twice continuously differentiable on $[a,b] \times [a,b]$. Then, using the error estimate (8.9), we have
+\[
+\left| K (x, y) - K_{n} (x, y) \right| \leq \frac{h^{2}}{8} \left\| \frac{\partial^{2} K}{\partial y^{2}} \right\|_{\infty}
+\]
+for all $a \leq x, y \leq b$. Writing
+\[
+K_{n} (x, y) - [ L_{n} K_{n} (\cdot , y) ] (x) = L_{n} \{K (x, \cdot) - [ L_{n} K_{n} (\cdot , \cdot) ] (x) \} (y)
+\]
+and using the fact that for the piecewise linear spline interpolation we have $\|L_{n}\|_{\infty}=1$, from (8.9) we obtain
+\[
+\left| K_{n} (x, y) - \left[ L_{n} K_{n} (\cdot , y) \right] (x) \right| \leq \frac{h^{2}}{8} \left\| \frac{\partial^{2} K}{\partial x^{2}} \right\|_{\infty}
+\]
+for all $a \leq x, y \leq b$. Hence, in view of (12.4), for the integral operator $A_{n}$ with kernel $K_{n}$ we have $\|A_{n}-A\|_{\infty}=O(h^{2})$. When f is twice continuously differentiable, we also have $\|L_{n}f-f\|_{\infty}=O(h^{2})$. Therefore, from Theorem 12.6 we can now conclude that the approximate equation (12.33) is uniquely solvable for sufficiently large n and that for the approximate solution we have an error estimate $\|\tilde{\varphi}_{n}-\varphi\|_{\infty}=O(h^{2})$. Therefore, the fully discrete approximation still is of order $O(h^{2})$.
+\par
+% Source PDF p. 319
+
+\noindent\textbf{Example 12.19} Consider the integral equation (12.19) of Example 12.14. Table 12.4 gives the error between the exact solution and the fully discrete collocation approximation with linear splines. It clearly exhibits the error behavior $O(h^{2})$. $\square$
+
+\begin{center}\begin{adjustbox}{max width=\linewidth}\begin{tabular}{cccccc}\toprule
+n & x = 0 & x = 0.25 & x = 0.5 & x = 0.75 & x = 1 \\
+4 & 0.004808 & 0.005430 & 0.006178 & 0.007128 & 0.008331 \\
+8 & 0.001199 & 0.001354 & 0.001541 & 0.001778 & 0.002078 \\
+16 & 0.000300 & 0.000338 & 0.000385 & 0.000444 & 0.000519 \\
+32 & 0.000075 & 0.000085 & 0.000096 & 0.000111 & 0.000130 \\\bottomrule\end{tabular}\end{adjustbox}\end{center}
+
+\noindent\textbf{TABLE 12.4.} Numerical results for spline collocation
+
+We note that in principle, a collocation method with error $O(h^{4})$ can be obtained from cubic spline interpolation (see Theorem 8.34). However, the numerical implementation is much more involved. This again illustrates that the Nyström method is more practical, since there it is quite easy to change the order from $O(h^{2})$ to $O(h^{4})$ by simply replacing the weights of the trapezoidal rule by those of Simpson's rule.
+
+We proceed by discussing the collocation method based on trigonometric interpolation with equidistant knots $t_{j} = j\pi/n$, $j = 0, \ldots, 2n - 1$. First, we establish a convergence result for the trigonometric interpolation of differentiable functions (see Problem 8.12).
+\par
+% Source PDF p. 319
+
+\noindent\textbf{Lemma 12.20} Let $f \in C^1[0, 2\pi]$. Then for the remainder in trigonometric interpolation we have
+\[
+\left\| L_{n} f - f \right\|_{\infty} \leq c_{n} \left\| f^{\prime} \right\|_{2},\tag{12.34}
+\]
+where $c_{n}\to 0,n\to \infty$
+
+\noindent\emph{Proof.} Consider the trigonometric monomials $f_{m}(t) = e^{imt}$ and write $m = (2k + 1)n + q$ with $k \in \mathbb{Z}$ and $0 \leq q < 2n$. Since $f_{m}(t_{j}) = f_{q - n}(t_{j})$ for $j = 0, \ldots, 2n - 1$, the trigonometric interpolation polynomials for $f_{m}$ and $f_{q - n}$ coincide. Therefore, we have
+\[
+\left\| L_{n} f_{m} - f_{m} \right\|_{\infty} \leq 2
+\]
+for all $|m| \geq n$. Since f is continuously differentiable, we can expand it into a uniformly convergent Fourier series (see Problem 12.14)
+\[
+f = \sum_{m = - \infty}^{\infty} a_{m} f_{m}.
+\]
+% Source PDF p. 320
+
+From the relation
+\[
+\int_{0}^{2 \pi} f^{\prime} (t) e^{- i m t} d t = i m \int_{0}^{2 \pi} f (t) e^{- i m t} d t = 2 \pi i m a_{m}
+\]
+for the Fourier coefficients it follows that
+\[
+\| f^{\prime} \|_{2}^{2} = \int_{0}^{2 \pi} | f^{\prime} (t) |^{2} d t = 2 \pi \sum_{m = - \infty}^{\infty} m^{2} | a_{m} |^{2}.
+\]
+Using this identity and the Cauchy–Schwarz inequality, we derive
+\[
+\left\| L_{n} f - f \right\|_{\infty}^{2} \leq 4 \left\{\sum_{| m | = n}^{\infty} \left| a_{m} \right| \right\}^{2} \leq \frac{4}{\pi} \left\| f^{\prime} \right\|_{2}^{2} \sum_{m = n}^{\infty} \frac{1}{m^{2}}.
+\]
+This implies (12.34).
+
+Now, consider an integral equation of the second kind with $2\pi$ -periodic continuously differentiable kernel K and right-hand side f. The corresponding integral operator A maps $C[0,2\pi]$ into $C^{1}[0,2\pi]$ and satisfies $\|(A\varphi)^{\prime}\|_{2} \leq M\|\varphi\|_{\infty}$, where $M = \sqrt{2\pi} \left\|\partial K/\partial t\right\|_{\infty}$. Therefore, making use of (12.34), we find
+\[
+\| L_{n} A \varphi - A \varphi \|_{\infty} \leq c_{n} \| (A \varphi)^{\prime} \|_{2} \leq c_{n} M \| \varphi \|_{\infty}
+\]
+for all $\varphi \in C[0,2\pi]$. Hence, $\| L_n A - A \|_{\infty} \leq c_n M \to 0, n \to \infty$, and Theorem 12.16 can be applied to obtain the following result.
+\par
+% Source PDF p. 320
+
+\noindent\textbf{Theorem 12.21} The collocation method with trigonometric polynomials converges for integral equations of the second kind with continuously differentiable periodic kernels and right-hand sides.
+
+One possibility for the implementation of the collocation method is to use the trigonometric monomials as basis functions. Then the integrals $\int_{0}^{2\pi} K(t_{j}, \tau)e^{ik\tau} d\tau$ have to be integrated numerically. Replacing the kernel by its trigonometric interpolation leads to the quadrature formula
+\[
+\int_{0}^{2 \pi} K (t_{j}, \tau) e^{i k \tau} d \tau \approx \frac{\pi}{n} \sum_{m = 0}^{2 n - 1} K (t_{j}, t_{m}) e^{i k t_{m}}
+\]
+for $j = 0, \ldots, 2n - 1$. Using fast Fourier transform techniques (see Section 8.2) these quadratures can be carried out very rapidly. A second, even more efficient, possibility is to use the Lagrange basis
+\[
+\ell_{k} (t) = \frac{1}{2 n} \left\{1 + 2 \sum_{m = 1}^{n - 1} \cos m \left(t - t_{k}\right) + \cos n \left(t - t_{k}\right) \right\}\tag{12.35}
+\]
+% Source PDF p. 321
+
+for $k = 0, \ldots, 2n - 1$ which can be derived from Theorem 8.25 (see Problem 12.13).
+
+For the evaluation of the matrix coefficients $\int_{0}^{2\pi} K(t_{j}, \tau) \ell_{k}(\tau) \, d\tau$ we proceed analogously to the preceding case of linear splines. We approximate these integrals by replacing $K(t_{j}, \cdot)$ by its trigonometric interpolation polynomial, i.e., we approximate
+\[
+\int_{0}^{2 \pi} K (t_{j}, \tau) \ell_{k} (\tau) d \tau \approx \sum_{m = 0}^{2 n - 1} K (t_{j}, t_{m}) \int_{0}^{2 \pi} \ell_{m} (\tau) \ell_{k} (\tau) d \tau
+\]
+for $j, k = 0, \ldots, 2n - 1$. Using (12.35), elementary integrations yield (see Problem 12.13)
+\[
+\int_{0}^{2 \pi} \ell_{m} (\tau) \ell_{k} (\tau) d \tau = \frac{\pi}{n} \delta_{m k} - (- 1)^{m - k} \frac{\pi}{4 n^{2}},\tag{12.36}
+\]
+for $m, k = 0, \ldots, 2n - 1$. Note that despite the global nature of the trigonometric interpolation and its Lagrange basis, due to the simple structure of the weights (12.36) in the quadrature rule, the computation of the matrix elements is not too costly. The only additional computational effort besides the kernel evaluation is the computation of the row sums
+\[
+\sum_{m = 0}^{2 n - 1} (- 1)^{m} K (t_{j}, t_{m})
+\]
+for $j = 0, \ldots, 2n - 1$. We omit the analysis of the additional error in the fully discrete method caused by the numerical quadrature.
+\par
+% Source PDF p. 321
+
+\noindent\textbf{Example 12.22} For the integral equation (12.20) from Example 12.15, Table 12.5 gives the error between the exact solution and the collocation approximation.
+
+\begin{center}\begin{adjustbox}{max width=\linewidth}\begin{tabular}{ccccc}\toprule
+ & n & t=0 & t=$\pi$/2 & t=$\pi$ \\
+a=1, b=0.5 & 4 & -0.10752855 & -0.03243176 & 0.03961310 \\
+ & 8 & -0.00231537 & 0.00059809 & 0.00045961 \\
+ & 16 & -0.00000044 & 0.00000002 & -0.00000000 \\
+a=1, b=0.2 & 4 & -0.56984945 & -0.18357135 & 0.06022598 \\
+ & 8 & -0.14414257 & -0.00368787 & -0.00571394 \\
+ & 16 & -0.00602543 & -0.00035953 & -0.00045408 \\
+ & 32 & -0.00000919 & -0.00000055 & -0.00000069 \\\bottomrule\end{tabular}\end{adjustbox}\end{center}
+
+\noindent\textbf{TABLE 12.5.} Collocation method for equation (12.20)
+
+% Source PDF p. 322
+
+Again we have exponential convergence, as is to be expected from the estimate (12.28) and the error analysis for the trigonometric interpolation for analytic functions [38].
+
+In general, the fully discrete implementation of the collocation method as described by our two examples can be used in all situations where the required numerical quadratures for the matrix elements can be carried out in closed form for the chosen approximating subspace and collocation points. In all these cases, of course, the quadrature formulae that are required for the related Nyström method will also be available. Because the approximation order for both methods usually will be the same, Nyström's method is preferable, since it requires the least computational effort for evaluating the matrix elements. However, the situation changes in cases where no straightforward quadrature rules for the application of Nyström's method are available.
+
+Again, for a greater variety of collocation methods the reader is referred to [1, 3, 6, 19, 25, 30, 39, 49].
+\par
+

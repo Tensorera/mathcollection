@@ -1,0 +1,42 @@
+\subsubsection*{7.3.3 Using Relative Algorithms}
+
+The main inefficiency of the absolute methods described in Section 7.3.1 is the necessity to compute the absolute invariants $Cl(L)$ and $U(L)$ directly.
+
+In the present section, we show how it is possible to compute the relative invariants directly. This is, of course, one of the main motivations for introducing these relative invariants in the first place.
+
+We will proceed as follows. We will first compute the invariants $Cl_{i}(L/K)$, $Cl_{i}(K)$, $U_{i}(L/K)$ attached to the map $i_{L/K}$. Indeed, as we will see, this is the natural setting for relative algorithms, while this is not the case for the invariants attached to the map $N_{L/K}$.
+
+Once we know the invariants attached to $i_{L/K}$, we use Algorithm 4.1.9 on the exact sequence (1) to compute $Cl(L)$ and Algorithm 4.1.13 on the exact sequence (4) to compute $U(L)$. We can then compute the groups attached to $N_{L/K}$ as explained in the preceding section.
+
+We briefly sketch the complete algorithm, without writing it formally. Most details are very close to the absolute case, and we refer to [Coh0, Chapter 6] for this. The main work is to write an implementation of relative prime ideal decomposition (Algorithm 2.4.13), of the algorithms to compute valuations (Algorithms 2.3.13 and 2.3.14), of a pseudo-two-element representation of an ideal (Algorithm 2.3.8), and of ideal multiplication and powering (as explained in Section 2.3.4). The rest of the implementation can be copied almost verbatim from the absolute case. A preliminary version of this algorithm for the relative quadratic case can be found in [Co-Di-Ol5].
+
+% Source PDF p. 382
+
+Let $L / K$ be a given extension.
+
+A) As a first initialization step, compute everything that will be needed about the base field K, including its class and unit groups as well as data for using the principal ideal algorithm in K.
+
+B) Compute basic data about the relative extension L/K, in particular a pseudo-integral basis and the data allowing to go back and forth from ideals of K to L.
+
+C) After choosing a suitable constant A, compute the prime ideals P of L of absolute norm less than A which are not above inert primes of K, represented with five elements as explained after Algorithm 2.4.13. This will be the factor base, and the five-element representation will be used to compute P-adic valuations of ideals of L using Algorithm 2.3.13. At the same time, store the corresponding trivial relations including the pseudo-elements.
+
+D) Choose small values $s, l_1$, and $l_2$ (for example, $s = 3, l_1 = -8, l_2 = 8$ ). Extract from the factor base the $s$ unramified prime ideals $\mathfrak{P}_j$ of smallest norm, and compute in relative HNF the ideals $\mathfrak{P}_j^m$ for $1 \leq j \leq s$ and $l_1 \leq m < l_2$.
+
+E) For $1 \leq j \leq s$, choose random exponents $m_{j}$ such that $l_{1} \leq m_{j} < l_{2}$, and compute a reduced ideal F equivalent to $\prod_{1 \leq j \leq s} P_{j}^{m_{j}}$. Using P-adic valuations, try to factor F on our factor base. If it does factor, store the resulting relation in the format explained above: a column vector of integer exponents, together with a pseudo-element generating a principal ideal.
+
+F) If one believes that one has enough relations, simultaneously compute the Hermite normal form of the relation matrix and the corresponding pseudo-elements. As in the absolute case, the pseudo-elements that correspond to zero columns will be relative units for $i_{L/K}$, in other words, pseudo-elements $\alpha a$ such that $\alpha a Z_{L} = Z_{L}$.
+
+G) Compute a tentative relative class group (the Smith normal form of our relation matrix) and class number (its determinant). From this and knowledge of the class group of the base field K, one easily deduces a tentative absolute class number. Similarly, using the principal ideal algorithm in the base field, from the relative units that we have obtained we can obtain a set of absolute units of L and compute a tentative absolute regulator.
+
+H) As in the absolute case, since we have assumed GRH, we check that a suitable partial Euler product coming from the absolute Dedekind zeta function of L is sufficiently close (up to a factor of 2) to the tentative product of the class number by the regulator. If it is not, compute more relations and go back to step F (equivalently, we can compute a partial Euler product coming from the quotient $\zeta_{L}(s)/\zeta_{K}(s)$ ).
+
+% Source PDF p. 383
+
+I) Otherwise, we have computed the relative class group and regulator under some reasonable hypotheses. By definition, the ideals occurring in the pseudo-elements that have been kept for computing the relative units will generate the capitulation subgroup $Cl_{i}(K)$, which we thus compute at the same time. As in the absolute case, we can also compute a fundamental system of units if desired.
+
+A word about the correctness of the result. As in the absolute case, we need to assume GRH in two essential places: first in the numerical verification of the product $h(L)R(L)$, to ensure fast convergence of the Euler product; second, we also need our factor base to generate the class group, by taking as constant A the value $12\log(|d(L)|)^{2}$ and using a theorem of E. Bach. As in the absolute case, however, we choose a much lower constant A, and then we must “be honest”, that is, we must check that all the prime ideals of norm between A and Bach’s bound are generated in the relative class group by the prime ideals of norm less than A. This can easily be done by generating more random relations involving the specific prime that is considered.
+
+Finally, note that, as in the absolute case, if we keep the full HNF of the reduction matrix and the corresponding pseudo-elements (and not only the class group and the relative units), it is easy to obtain a principal ideal algorithm in L (more precisely, a pseudo-principal ideal algorithm).
+\par
+% Source PDF p. 383
+

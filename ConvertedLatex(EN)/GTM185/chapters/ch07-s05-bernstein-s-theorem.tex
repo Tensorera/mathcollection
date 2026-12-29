@@ -1,0 +1,435 @@
+\section*{§5 Bernstein's Theorem}\addcontentsline{toc}{section}{§5 Bernstein's Theorem}
+% Source PDF p. 353
+
+In this section, we will study how the geometry of polytopes can be used to predict the number of solutions of a general system of n polynomial (or Laurent polynomial) equations $f_{i}(x_{1},\ldots,x_{n})=0$. We will also indicate how these results are related to a particular class of numerical root-finding methods called homotopy continuation methods.
+
+Throughout the section, we will use the following system of equations to illustrate the main ideas:
+
+\[
+\begin{array}{r l} & 0 = f _ {1} (x, y) = a x ^ {3} y ^ {2} + b x + c y ^ {2} + d \\ & 0 = f _ {2} (x, y) = e x y ^ {4} + f x ^ {3} + g y, \end{array}\tag{5.1}
+\]
+
+% Source PDF p. 354
+
+where the coefficients $a, \ldots, g$ are in $\mathbb{C}$. These are the same polynomials used in §4. We want to know how many solutions these equations have. We will begin by studying this question using the methods of Chapters 2 and 3, and then we will see that the mixed volume discussed in §4 has an important role to play. This will lead naturally to Bernstein's Theorem, which is the main result of the section.
+
+Let's first proceed as in §1 of Chapter 2 to find the solutions of (5.1). Since different choices of $a, \ldots, g$ could potentially lead to different numbers of solutions, we will initially treat the coefficients $a, \ldots, g$ in (5.1) as symbolic parameters. This means working over the field $\mathbb{C}(a, \ldots, g)$ of rational functions in $a, \ldots, g$. Using a lex Gröbner basis to eliminate $y$, it is easy to check that the reduced Gröbner basis for the ideal $\langle f_1, f_2 \rangle$ in the ring $\mathbb{C}(a, \ldots, g)[x, y]$ has the form
+
+\[
+\begin{array}{l} 0 = y + p _ {1 7} (x) \\ 0 = p _ {1 8} (x), \end{array}\tag{5.2}
+\]
+
+where $p_{17}(x)$ and $p_{18}(x)$ are polynomials in x alone, of degrees 17 and 18 respectively. The coefficients in $p_{17}$ and $p_{18}$ are rational functions in $a,\ldots,g$. Gröbner basis theory tells us that we can transform (5.2) back into our original equations (5.1), and vice versa. These transformations will also have coefficients in $\mathbb{C}(a,\ldots,g)$.
+
+Now assign numerical values in C to $a, \ldots, g$. We claim that for “most” choices of $a, \ldots, g \in C$, (5.1) is still equivalent (5.2). This is because transforming (5.1) into (5.2) and back involves a finite number of elements of $\mathbb{C}(a, \ldots, g)$. If we pick $a, \ldots, g \in C$ so that none of the denominators appearing in these elements vanish, then our transformations will still work for the chosen numerical values of $a, \ldots, g$. In fact, for most choices, (5.2) remains a Gröbner basis for (5.1)—this is related to the idea of specialization of a Gröbner basis, which is discussed in Chapter 6, §3 of [CLO], especially Exercises 7–9.
+
+The equivalence of (5.1) and (5.2) for most choices of $a,\ldots,g\in C$ can be stated more geometrically as follows. Let $C^{7}$ denote the affine space consisting of all possible ways of choosing $a,\ldots,g\in C$, and let P be the product of all of the denominators appearing in the transformation of (5.1) to (5.2) and back. Note that $P(a,\ldots,g)\neq0$ implies that all of the denominators are nonvanishing. Thus, (5.1) is equivalent to (5.2) for all coefficients $(a,\ldots,g)\in\mathbb{C}^{7}$ such that $P(a,\ldots,g)\neq0$. As defined in §5 of Chapter 3, this means that the two systems of equations are equivalent generically. We will make frequent use of the term “generic” in this section.
+\par
+% Source PDF p. 354
+
+\begin{exercise}
+\textbf{Exercise 1.} Consider the equations (5.1) with symbolic coefficients.
+
+a. Using Maple or another computer algebra system, compute the exact form of the Gröbner basis (5.2) and identify explicitly a polynomial $P$ such that if $P(a,\ldots ,g)\neq 0$, then (5.1) is equivalent to a system of the form (5.2). Hint: One can transform (5.1) into (5.2) using the division algorithm. Going the other way is more difficult. The Maple package described in the section on Maple in Appendix D of [CLO] can be used for this purpose.
+
+% Source PDF p. 355
+
+b. Show that there is another polynomial $P'$ such that if $P'(a, \ldots, g) \neq 0$, then the solutions lie in $(\mathbb{C}^*)^2$, where as usual $\mathbb{C}^* = \mathbb{C} \setminus \{0\}$.
+
+\end{exercise}
+Since (5.2) clearly has at most 18 distinct solutions in $\mathbb{C}^2$, the same is true generically for (5.1). Exercise 8 will show that for generic $(a,\dots,g)$, $p_{18}$ has distinct solutions, so that (5.1) has precisely 18 solutions in the generic case. Then, using part b of Exercise 1, we conclude that generically, (5.1) has 18 solutions, all of which lie in $(\mathbb{C}^*)^2$. This will be useful below.
+
+We next turn to §5 of Chapter 3, where we learned about Bézout's Theorem and solving equations via resultants. Since the polynomials $f_{1}$ and $f_{2}$ have total degree 5, Bézout's Theorem predicts that (5.1) should have at most $5 \cdot 5 = 25$ solutions in $\mathbb{P}^2$. If we homogenize these equations using a third variable $z$, we get
+
+\[
+\begin{array}{l} 0 = F _ {1} (x, y) = a x ^ {3} y ^ {2} + b x z ^ {4} + c y ^ {2} z ^ {3} + d z ^ {5} \\ 0 = f _ {2} (x, y) = e x y ^ {4} + f x ^ {3} z ^ {2} + g y z ^ {4}. \end{array}
+\]
+
+Here, solutions come in two flavors: affine solutions, which are the solutions of (5.1), and solutions “at $\infty$ ”, which have z = 0. Assuming $ae \neq 0$ (which holds generically), it is easy to see that the solutions at $\infty$ are $(0, 1, 0)$ and $(1, 0, 0)$. This, combined with Bézout’s Theorem, tells us that (5.1) has at most 23 solutions in $C^{2}$.
+
+Why do we get 23 instead of 18, which is the actual number? One way to resolve this discrepancy is to realize that the solutions $(0,1,0)$ and $(1,0,0)$ at $\infty$ have multiplicities (in the sense of Chapter 4) bigger than 1. By computing these multiplicities, one can prove that there are 18 solutions. However, it is more important to realize that by Bézout's Theorem, generic equations $f_{1}=f_{2}=0$ of total degree 5 in x,y have 25 solutions in $C^{2}$. The key point is that the equations in (5.1) are not generic in this sense—a typical polynomial $f(x,y)$ of total degree 5 has 21 terms, while those in (5.1) have far fewer. In the terminology of §2, we have sparse polynomials—those with fixed Newton polytopes—and what we're looking for is a sparse Bézout's Theorem. As we will see below, this is precisely what Bernstein's Theorem does for us.
+
+At this point, the reader might be confused about our use of the word “generic”. We just finished saying that the equations (5.1) aren’t generic, yet in our discussion of Gröbner bases, we showed that generically, (5.1) has 18 solutions. This awkwardness is resolved by observing that generic is always relative to a particular set of Newton polytopes. To state this more precisely, suppose we fix finite sets $A_{1},\ldots,A_{l}\subset Z^{n}$. Each $A_{i}$ gives the set
+
+% Source PDF p. 356
+
+$L(\mathcal{A}_i)$ of Laurent polynomials
+
+\[
+f _ {i} = \sum_ {\alpha \in \mathcal {A} _ {i}} c _ {i, \alpha} x ^ {\alpha}.
+\]
+
+Note that we can regard each $L(\mathcal{A}_{i})$ as an affine space with the coefficients $c_{i,\alpha}$ as coordinates. Then we can define generic as follows.
+
+\textbf{(5.3) Definition.} A property is said to hold generically for Laurent polynomials $(f_{1},\ldots,f_{l})\in L(\mathcal{A}_{1})\times\cdots\times L(\mathcal{A}_{l})$ if there is a nonzero polynomial in the coefficients of the $f_{i}$ such that the property holds for all $f_{1},\ldots,f_{l}$ for which the polynomial is nonvanishing.
+
+This definition generalizes Definition (5.6) from Chapter 3. Also observe that by Exercise 10 of §1, the Newton polytope $NP(f_{i})$ of a generic $f_{i} \in L(\mathcal{A}_{i})$ satisfies $NP(f_{i}) = \text{Conv}(\mathcal{A}_{i})$. Thus we can speak of generic polynomials with fixed Newton polytopes. In particular, for polynomials of total degree 5, Bézout's Theorem deals with generic relative to the Newton polytope determined by all monomials $x^{i}y^{j}$ with $i + j \leq 5$, while for (5.1), generic means relative to the Newton polytopes of $f_{1}$ and $f_{2}$. The difference in Newton polytopes explains why there is no conflict between our various uses of the term “generic”.
+
+One also could ask if resultants can help solve (5.1). This was discussed in §5 of Chapter 3, where we usually assumed our equations had no solutions at $\infty$. Since (5.1) does have solutions at $\infty$, standard procedure suggests making a random change of coordinates in (5.1). With high probability, this would make all of the solutions affine, but it would destroy the sparseness of the equations. In fact, it should be clear that rather than the classical multipolynomial resultants of Chapter 3, we want to use the sparse resultants of §2 of this chapter. Actually, we need something slightly more general, since §2 assumes that the Newton polytopes are all equal, which is not the case for (5.1). In §6 we will learn about more general sparse resultants which can be used to study (5.1).
+
+The above discussion leads to the first main question of the section. Suppose we have Laurent polynomials $f_{1},\ldots,f_{n}\in\mathbb{C}[x_{1}^{\pm1},\ldots,x_{n}^{\pm1}]$ such that $f_{1}=\cdots=f_{n}=0$ have finitely many solutions in $(\mathbb{C}^{*})^{n}$. Then we want to know if there is a way to predict an upper bound on the number of solutions of $f_{1}=\cdots=f_{n}=0$ in $(\mathbb{C}^{*})^{n}$ that is more refined than the Bézout Theorem bound $\deg(f_{1})\cdot\deg(f_{2})\cdots\deg(f_{n})$. Ideally, we want a bound that uses only information about the forms of the polynomials $f_{i}$ themselves. In particular, we want to avoid computing Gröbner bases and studying the ring $A=\mathbb{C}[x_{1},\ldots,x_{n}]/\langle f_{1},\ldots,f_{n}\rangle$ as in Chapter 2, if possible.
+
+To see how mixed volumes enter the picture, let $P_{1}$ and $P_{2}$ denote the Newton polytopes of the polynomials $f_{1}, f_{2}$ in (5.1). Referring back to equation (4.13) from the previous section, note that the mixed volume of
+
+% Source PDF p. 357
+
+these polytopes satisfies
+
+\[
+M V _ {2} (P _ {1}, P _ {2}) = 1 8,
+\]
+
+which agrees with the number of solutions of the system (5.1) for generic choices of the coefficients. Surely this is no coincidence! As a further test, consider instead two generic polynomials of total degree 5. Here, the Newton polytopes are both the simplex $Q_{5} \subset \mathbb{R}^{2}$ described in Exercise 2 of §1, which has volume $\mathrm{Vol}_2(Q_5) = 25/2$ by Exercise 3 of that section. Using Exercise 7 of §4, we conclude that
+
+\[
+M V _ {2} (Q _ {5}, Q _ {5}) = 2 \operatorname{Vol} _ {2} (Q _ {5}) = 2 5,
+\]
+
+so that again, the mixed volume predicts the number of solutions.
+\par
+% Source PDF p. 357
+
+\begin{exercise}
+\textbf{Exercise 2.} More generally, polynomials of total degrees $d_{1},\ldots,d_{n}$ in $x_{1},\ldots,x_{n}$ have Newton polytopes given by the simplices $Q_{d_{1}},\ldots,Q_{d_{n}}$ respectively. Use the properties of mixed volume from §4 to prove that
+
+\[
+M V _ {n} (Q _ {d _ {1}}, \dots , Q _ {d _ {n}}) = d _ {1} \dots d _ {n},
+\]
+
+so that the general Bézout bound is the mixed volume of the appropriate Newton polytopes.
+
+\end{exercise}
+The main result of this section is a theorem of Bernstein relating the number of solutions to the mixed volume of the Newton polytopes of the equations. A slightly unexpected fact is that the theorem predicts the numbers of solutions in $(\mathbb{C}^{*})^{n}$ rather than in $C^{n}$. We will explain why at the end of the section.
+
+\textbf{(5.4) Theorem} (Bernstein's Theorem). Given Laurent polynomials $f_1, \ldots, f_n$ over $\mathbb{C}$ with finitely many common zeroes in $(\mathbb{C}^*)^n$, let $P_i = \mathrm{NP}(f_i)$ be the Newton polytope of $f_i$ in $\mathbb{R}^n$. Then the number of common zeroes of the $f_i$ in $(\mathbb{C}^*)^n$ is bounded above by the mixed volume $MV_n(P_1, \ldots, P_n)$. Moreover, for generic choices of the coefficients in the $f_i$, the number of common solutions is exactly $MV_n(P_1, \ldots, P_n)$.
+
+\textbf{PROOF.} We will sketch the main ideas in Bernstein's proof, and indicate how $MV_{n}(P_{1},\ldots,P_{n})$ solutions of a generic system can be found. However, proving that this construction finds all the solutions of a generic system in $(\mathbb{C}^{*})^{n}$ requires some additional machinery. Bernstein uses the theory of Puiseux expansions of algebraic functions for this; a more geometric understanding is obtained via the theory of projective toric varieties. We will state the relevant facts here without proof. For this and other details of the proof, we will refer the reader to [Ber] (references to other proofs will be given below).
+
+The proof is by induction on n. For n = 1, we have a single Laurent polynomial $f(x) = 0$ in one variable. After multiplying by a suitable Laurent monomial $x^{a}$, we obtain a polynomial equation
+
+% Source PDF p. 358
+
+\[
+0 = \hat {f} (x) = x ^ {a} f (x) = c _ {m} x ^ {m} + c _ {m - 1} x ^ {m - 1} + \dots + c _ {0},\tag{5.5}
+\]
+
+where $m \geq 0$. Multiplying by $x^{a}$ does not affect the solutions of $f(x) = 0$ in $C^{*}$. By the Fundamental Theorem of Algebra, we see that both (5.5) and the original equation f = 0 have m roots (counting multiplicity) in $C^{*}$ provided $c_{m}c_{0} \neq 0$. Furthermore, as explained in Exercise 8 at the end of the section, $\hat{f}$ has distinct roots when $c_{0}, \ldots, c_{m}$ are generic. Thus, generically, f = 0 has m distinct roots in $C^{*}$. However, the Newton polytope $P = \mathrm{NP}(f)$ is a translate of $\mathrm{NP}(\hat{f})$, which is the interval [0, m] in R. By Exercise 7 of §4, the mixed volume $MV_{1}(P)$ equals the length of P, which is m. This establishes the base case of the induction.
+
+The induction step will use the geometry of the Minkowski sum $P = P_{1} + \cdots + P_{n}$. The basic idea is that for each primitive inward pointing facet normal $\nu \in Z^{n}$ of P, we will deform the equations $f_{1} = \cdots = f_{n} = 0$ by varying the coefficients until some of them are zero. Using the induction hypothesis, we will show that in the limit, the number of solutions of the deformed equations is given by
+
+\[
+a _ {P _ {1}} (\nu) M V _ {n - 1} ^ {\prime} ((P _ {2}) _ {\nu}, \ldots , (P _ {n}) _ {\nu}),\tag{5.6}
+\]
+
+where $a_{P_{1}}(\nu)$ is defined in (1.3) and $MV_{n-1}^{\prime}((P_{2})_{\nu},\ldots,(P_{n})_{\nu})$ is the normalized $(n-1)$-dimensional mixed volume defined in Theorem (4.12). We will also explain how each of these solutions contributes a solution to our original system. Adding up these solutions over all facet normals $\nu$ of P gives the sum
+
+\[
+\sum_ {\nu} a _ {P _ {1}} (\nu) M V _ {n - 1} ^ {\prime} ((P _ {2}) _ {\nu}, \ldots , (P _ {n}) _ {\nu}) = M V _ {n} (P _ {1}, \ldots , P _ {n}),\tag{5.7}
+\]
+
+where the equality follows from Theorem (4.12). To complete the induction step, we would need to show that the total number of solutions of the original system in $(\mathbb{C}^{*})^{n}$ is generically equal to, and in any case no larger than, the sum given by (5.7). The proof is beyond the scope of this book, so we will not do this. Instead, we will content ourselves with showing explicitly how each facet normal $\nu$ of P gives a deformation of the equations $f_{1} = \cdots = f_{n} = 0$ which in the limit has (5.6) as its generic number of solutions.
+
+To carry out this strategy, let $\nu\in Z^{n}$ be the primitive inward pointing normal to a facet of P. As usual, the facet is denoted $P_{\nu}$, and we know from §4 that
+
+\[
+P _ {\nu} = (P _ {1}) _ {\nu} + \dots + (P _ {n}) _ {\nu},
+\]
+
+where $(P_{i})_{\nu}$ is the face (not necessarily a facet) of the Newton polytope $P_{i} = \mathrm{NP}(f_{i})$ determined by $\nu$. By §1, $(P_{i})_{\nu}$ is the convex hull of those $\alpha$ minimizing $\nu \cdot \alpha$ among the monomials $x^{\alpha}$ from $f_{i}$. In other words, if the face $(P_{i})_{\nu}$ lies in the hyperplane $m \cdot \nu = -a_{P_{i}}(\nu)$, then for all exponents $\alpha$
+
+% Source PDF p. 359
+
+of $f_{i}$, we have
+
+\[
+\alpha \cdot \nu \geq - a _ {P _ {i}} (\nu),
+\]
+
+with equality holding if and only if $\alpha\in(P_{i})_{\nu}$. This means that $f_{i}$ can be written
+
+\[
+f _ {i} = \sum_ {\nu \cdot \alpha = - a _ {P _ {i}} (\nu)} c _ {i, \alpha} x ^ {\alpha} + \sum_ {\nu \cdot \alpha > - a _ {P _ {i}} (\nu)} c _ {i, \alpha} x ^ {\alpha}.\tag{5.8}
+\]
+
+Before we can deform our equations, we first need to change $f_{1}$ slightly. If we multiply $f_{1}$ by $x^{-\alpha}$ for some $\alpha \in P_{1}$, then we may assume that there is a nonzero constant term $c_{1}$ in $f_{1}$. This means $0 \in P_{1}$, so that $a_{P_{1}}(\nu) \geq 0$ by the above inequality. As noted in the base case, changing $f_{1}$ in this way affects neither the solutions of the system in $(\mathbb{C}^{*})^{n}$ nor the mixed volume of the Newton polytopes.
+
+We also need to introduce some new coordinates. In Exercise 9 below, you will show that since $\nu$ is primitive, there is an invertible $n \times n$ integer matrix B such that $\nu$ is its first row and its inverse is also an integer matrix. If we write $B = (b_{ij})$, then consider the coordinate change
+
+\[
+x _ {j} \mapsto \prod_ {i = 1} ^ {n} y _ {i} ^ {- b _ {i j}}.\tag{5.9}
+\]
+
+This maps $x_{j}$ to the Laurent monomial in the new variables $y_{1},\ldots,y_{n}$ whose exponents are the integers appearing in the jth column of the matrix -B. (The minus sign is needed because $\nu$ is an inward pointing normal.) Under this change of coordinates, it is easy to check that the Laurent monomial $x^{\alpha}$ maps to the Laurent monomial $y^{-B\alpha}$, where $B\alpha$ is the usual matrix multiplication, regarding $\alpha$ as a column vector. See Exercise 10 below.
+
+If we apply this coordinate change to $f_{i}$, note that a monomial $x^{\alpha}$ appearing in the first sum of (5.8) becomes
+
+\[
+y ^ {- B \alpha} = y _ {1} ^ {a _ {P _ {i}} (\nu)} y _ {2} ^ {\beta_ {2}} \cdot \cdot \cdot y _ {n} ^ {\beta_ {n}}
+\]
+
+(for some integers $\beta_{2},\ldots ,\beta_{n}$) since $\nu \cdot \alpha = -a_{P_i}(\nu)$ and $\nu$ is the first row of $B$. Similarly, a monomial $x^{\alpha}$ in the second sum of (5.8) becomes
+
+\[
+y ^ {- B \alpha} = y _ {1} ^ {\beta_ {1}} y _ {2} ^ {\beta_ {2}} \dots y _ {n} ^ {\beta_ {n}}, \quad \beta_ {1} <   a _ {P _ {i}} (\nu).
+\]
+
+It follows from (5.8) that $f_{i}$ transforms into a polynomial of the form
+
+\[
+g _ {i \nu} (y _ {2}, \dots , y _ {n}) y _ {1} ^ {a _ {P _ {i}} (\nu)} + \sum_ {j <   a _ {P _ {i}} (\nu)} g _ {i j \nu} (y _ {2}, \dots , y _ {n}) y _ {1} ^ {j}.
+\]
+
+Note also that the Newton polytope of $g_{i\nu}(y_{2},\ldots,y_{n})$ is equal to the image under the linear mapping defined by the matrix B of the face $(P_{i})_{\nu}$.
+
+% Source PDF p. 360
+
+Thus the equations $f_{1} = \cdots = f_{n} = 0$ map to the new system
+
+\[
+\begin{array}{l} 0 = g _ {1 \nu} (y _ {2}, \ldots , y _ {n}) y _ {1} ^ {a _ {P _ {1}} (\nu)} + \sum_ {j <   a _ {P _ {1}} (\nu)} g _ {1 j \nu} (y _ {2}, \ldots , y _ {n}) y _ {1} ^ {j} \\ 0 = g _ {2 \nu} (y _ {2}, \ldots , y _ {n}) y _ {1} ^ {a _ {P _ {2}} (\nu)} + \sum_ {j <   a _ {P _ {2}} (\nu)} g _ {2 j \nu} (y _ {2}, \ldots , y _ {n}) y _ {1} ^ {j} \\ \vdots \\ 0 = g _ {n \nu} (y _ {2}, \ldots , y _ {n}) y _ {1} ^ {a _ {P _ {n}} (\nu)} + \sum_ {j <   a _ {P _ {n}} (\nu)} g _ {n j \nu} (y _ {2}, \ldots , y _ {n}) y _ {1} ^ {j} \end{array}\tag{5.10}
+\]
+
+under the coordinate change $x^{\alpha} \mapsto y^{-B\alpha}$. As above, the constant term of $f_{1}$ is denoted $c_{1}$, and we now deform these equations by substituting
+
+\[
+c _ {1} \mapsto \frac {c _ {1}}{t ^ {a _ {P _ {1}} (\nu)}}, y _ {1} \mapsto \frac {y _ {1}}{t}
+\]
+
+in (5.10), where t is a new variable, and then multiplying the ith equation by $t^{a_{P_{i}}(\nu)}$. To see what this looks like, first suppose that $a_{P_{1}}(\nu) > 0$. This means that in the first equation of (5.10), $c_{1}$ is the j = 0 term in the sum. Then you can check that the deformation has the effect of leaving $c_{1}$ and the $g_{i\nu}$ unchanged, and multiplying all other terms by positive powers of t. It follows that the deformed equations can be written in the form
+
+\[
+\begin{array}{r l} & 0 = g _ {1 \nu} (y _ {2}, \ldots , y _ {n}) y _ {1} ^ {a _ {P _ {1}} (\nu)} + c _ {1} + O (t) \\ & 0 = g _ {2 \nu} (y _ {2}, \ldots , y _ {n}) y _ {1} ^ {a _ {P _ {2}} (\nu)} + O (t) \\ & \vdots \\ & 0 = g _ {n \nu} (y _ {2}, \ldots , y _ {n}) y _ {1} ^ {a _ {P _ {n}} (\nu)} + O (t), \end{array}\tag{5.11}
+\]
+
+where the notation $O(t)$ means a sum of terms each divisible by t.
+
+When t = 1, the equations (5.11) coincide with (5.10). Also, from the point of view of our original equations $f_{i} = 0$, note that (5.11) corresponds to multiplying each term in the second sum of (5.8) by a positive power of t, with the exception of the constant term $c_{1}$ of $f_{1}$, which is unchanged.
+
+Now, in (5.11), let $t \to 0$ along a general path in $\mathbb{C}$. This gives the equations
+
+\[
+\begin{array}{r l} & 0 = g _ {1 \nu} (y _ {2}, \ldots , y _ {n}) y _ {1} ^ {a _ {P _ {1}} (\nu)} + c _ {1} \\ & 0 = g _ {2 \nu} (y _ {2}, \ldots , y _ {n}) y _ {1} ^ {a _ {P _ {2}} (\nu)} \\ & \vdots \\ & 0 = g _ {n \nu} (y _ {2}, \ldots , y _ {n}) y _ {1} ^ {a _ {P _ {n}} (\nu)}, \end{array}
+\]
+
+% Source PDF p. 361
+
+which, in terms of solutions in $(\mathbb{C}^*)^n$, are equivalent to
+
+\[
+\begin{array}{c} 0 = g _ {1 \nu} (y _ {2}, \ldots , y _ {n}) y _ {1} ^ {a _ {P _ {1}} (\nu)} + c _ {1} \\ 0 = g _ {2 \nu} (y _ {2}, \ldots , y _ {n}) \\ \vdots \\ 0 = g _ {n \nu} (y _ {2}, \ldots , y _ {n}). \end{array}\tag{5.12}
+\]
+
+It can be shown that for a sufficiently generic original system of equations, the equations $g_{2\nu} = \cdots = g_{n\nu} = 0$ in (5.12) are generic with respect to $B \cdot (P_{2})_{\nu}, \ldots, B \cdot (P_{n})_{\nu}$. Hence, applying the induction hypothesis to the last n - 1 equations in (5.12), we see that there are
+
+\[
+M V _ {n - 1} (B \cdot (P _ {2}) _ {\nu}, \ldots , B \cdot (P _ {n}) _ {\nu})
+\]
+
+possible solutions $(y_{2},\ldots ,y_{n})\in (\mathbb{C}^{*})^{n - 1}$ of these $n - 1$ equations. In Exercise 11 below, you will show that
+
+\[
+M V _ {n - 1} (B \cdot (P _ {2}) _ {\nu}, \dots , B \cdot (P _ {n}) _ {\nu}) = M V _ {n - 1} ^ {\prime} ((P _ {2}) _ {\nu}, \dots , (P _ {n}) _ {\nu}),
+\]
+
+where $MV_{n - 1}^{\prime}$ is the normalized mixed volume from Theorem (4.12).
+
+For each $(y_{2},\ldots,y_{n})$ solving the last n-1 equations in (5.12), there are $a_{P_{1}}(\nu)$ possible values for $y_{1}\in C^{*}$ provided $g_{1\nu}(y_{2},\ldots,y_{n})\neq0$ and $c_{1}\neq0$. This is true generically (we omit the proof), so that the total number of solutions of (5.12) is
+
+\[
+a _ {P _ {1}} (\nu) M V _ {n - 1} ^ {\prime} ((P _ {2}) _ {\nu}, \dots , (P _ {n}) _ {\nu}),
+\]
+
+which agrees with (5.6).
+
+The next step is to prove that for each solution $(y_{1},\ldots ,y_{n})$ of (5.12), one can find parametrized solutions $(y_{1}(t),\dots ,y_{n}(t))$ of the deformed equations (5.11) satisfying $(y_{1}(0),\ldots ,y_{n}(0)) = (y_{1},\ldots ,y_{n})$. This step involves some concepts we haven't discussed (the functions $y_{i}(t)$ are not polynomials in $t$), so we will not go into the details here, though the discussion following the proof will shed some light on what is involved.
+
+Once we have the parametrized solutions $(y_{1}(t),\ldots,y_{n}(t))$, we can follow them back to t=1 to get solutions $(y_{1}(1),\ldots,y_{n}(1))$ of (5.10). Since the inverse of the matrix B has integer entries, each of these solutions $(y_{1}(1),\ldots,y_{n}(1))$ can be converted back to a unique $(x_{1},\ldots,x_{n})$ using the inverse of (5.9) (see Exercise 10 below). It follows that the equations (5.12) give rise to (5.6) many solutions of our original equations.
+
+This takes care of the case when $a_{P_{1}}(\nu) > 0$. Since we arranged $f_{1}$ so that $a_{P_{1}}(\nu) \geq 0$, we still need to consider what happens when $a_{P_{1}}(\nu) = 0$. Here, $c_{1}$ lies in the first sum of (5.8) for $f_{1}$, so that under our coordinate change, it becomes the constant term of $g_{1\nu}$. This means that instead of (5.11), the first deformed equation can be written as
+
+\[
+0 = g _ {1 \nu} (y _ {2}, \ldots , y _ {n}) + O (t)
+\]
+
+% Source PDF p. 362
+
+since $a_{P_{1}}(\nu) = 0$ and $c_{1}$ appears in $g_{1\nu}$. Combined with the deformed equations from (5.11) for $2 \leq i \leq n$, the limit as $t \to 0$ gives the equations
+
+\[
+0 = g _ {i \nu} (y _ {2}, \ldots , y _ {n}) y _ {1} ^ {a _ {P _ {i}} (\nu)}, 1 \leq i \leq n.
+\]
+
+As before, the $(\mathbb{C}^{*})^{n}$ solutions are the same as the solutions of the equations
+
+\[
+0 = g _ {i \nu} (y _ {2}, \dots , y _ {n}), \quad 1 \leq i \leq n.
+\]
+
+However, one can show that $g_{1\nu}$ is generic and hence doesn't vanish at the solutions of $g_{2\nu} = \cdots = g_{n\nu} = 0$. This means that generically, the $t \to 0$ limit of the deformed system has no solutions, which agrees with (5.6).
+
+We conclude that each facet contributes (5.6) many solutions to our original equations, and adding these up as in (5.7), we get the mixed volume $MV_{n}(P_{1},\ldots,P_{n})$. This completes our sketch of the proof. \ensuremath{\square}
+
+In addition to Bernstein's original paper [Ber], there are closely related papers by Kushnirenko [Kus] and Khovanskii [Kho]. For this reason, the mixed volume bound $MV_{n}(P_{1},\ldots ,P_{n})$ on the number of solutions given in Theorem (5.4) is sometimes called the BKK bound. A geometric interpretation of the BKK bound in the context of toric varieties is given in [Ful] and [GKZ], and a more refined version can be found in [Roj3]. Also, [HuS1] and [Roj1] study the genericity conditions needed to ensure that exactly $MV_{n}(P_{1},\dots ,P_{n})$ different solutions exist in $(\mathbb{C}^{*})^{n}$. These papers use a variety of methods, including sparse elimination theory and toric varieties.
+
+The proof we sketched for the BKK bound uses the formula
+
+\[
+\sum_ {\nu} a _ {P _ {1}} (\nu) \cdot M V _ {n - 1} ^ {\prime} ((P _ {2}) _ {\nu}, \ldots , (P _ {n}) _ {\nu}) = M V _ {n} (P _ {1}, \ldots , P _ {n})
+\]
+
+from Theorem (4.12). If you look back at the statement of this theorem in §4, you'll see that the sum is actually taken over all facet normals $\nu$ such that $(P_2)_\nu, \ldots, (P_n)_\nu$ all have dimension at least one. This restriction on $\nu$ relates nicely to the proof of the BKK bound as follows.
+\par
+% Source PDF p. 362
+
+\begin{exercise}
+\textbf{Exercise 3.} In the proof of Theorem (5.4), we obtained the system (5.10) of transformed equations. Suppose that for some i between 2 and n, $(P_{i})_{\nu}$ has dimension zero. Then show that in (5.10), the corresponding $g_{i\nu}$ consists of a single term, and conclude that in the limit (5.12) of the deformed equations, the last n - 1 equations have no solutions generically.
+\end{exercise}
+\par
+% Source PDF p. 362
+
+\begin{exercise}
+\textbf{Exercise 4.} Consider the equations $f_{1} = f_{2} = 0$ from (5.1). In this exercise, you will explicitly construct the coordinate changes used in the proof of Bernstein's theorem.
+
+a. Use the previous exercise to show that in this case, the vectors $\nu$ that must be considered are all among the facet normals of the polytope $P_{2} = NP(f_{2})$. These normals, denoted $\nu_{F}, \nu_{G}$ and $\nu_{H}$, were computed in Exercise 5 of §4 and in the discussion preceding that exercise. Also, the mixed volume $MV_{2}(P_{1}, P_{2}) = 18$ was computed in (4.13).
+
+% Source PDF p. 363
+
+b. Show that $a_{P_1}(\nu_{\mathcal{F}}) = 0$. Hence the term from (5.7) with $\nu = \nu_{\mathcal{F}}$ is zero.
+c. For $\nu = \nu_{\mathcal{G}}$, show that
+
+\[
+B = \left( \begin{array}{c c} - 2 & - 1 \\ 1 & 0 \end{array} \right)
+\]
+
+has $\nu$ as first row. Also show that $B^{-1}$ has integer entries.
+
+d. Apply the corresponding change of variables
+
+\[
+x \mapsto z ^ {2} w ^ {- 1}, \qquad y \mapsto z
+\]
+
+to (5.1). Note that we are calling the “old” variables x, y and the “new” ones z, w rather than using subscripts. In particular, z plays the role of the variable $y_{1}$ used in the proof.
+
+e. After substituting $d \mapsto d/t$ and $z \mapsto z/t$, multiply by the appropriate powers of t to obtain
+
+\[
+\begin{array}{l} 0 = a w ^ {- 3} z ^ {8} + d + t ^ {6} \cdot b w ^ {- 1} z ^ {2} + t ^ {6} \cdot c z ^ {2} \\ 0 = (e w ^ {- 1} + f w ^ {- 3}) z ^ {6} + t ^ {5} \cdot g z. \end{array}
+\]
+
+f. Let $t \to 0$ and count the number of solutions of the deformed system. Show that this number equals $a_{P_1}(\nu_{\mathcal{G}})MV_1'(\mathcal{G})$.
+
+g. Finally, carry out steps c-f for the facet $\mathcal{H}$ of $P_{2}$, and show we obtain 18 solutions.
+\end{exercise}
+\par
+% Source PDF p. 363
+
+\begin{exercise}
+\textbf{Exercise 5.} Use Bernstein's theorem to deduce a statement about the number of solutions in $(\mathbb{C}^*)^n$ of a generic system of Laurent polynomial equations $f_1 = \dots = f_n = 0$ when the Newton polytopes of the $f_i$ are all equal. (This was the case considered by Khovanskii in [Kho].)
+\end{exercise}
+\par
+% Source PDF p. 363
+
+\begin{exercise}
+\textbf{Exercise 6.} Use Bernstein's Theorem and Exercise 2 to obtain a version of the usual Bézout theorem. Your version will be slightly different from those discussed in §5 of Chapter 3 because of the $(\mathbb{C}^*)^n$ restriction.
+
+\end{exercise}
+While the BKK bound tells us about the number of solutions in $(\mathbb{C}^{*})^{n}$, one could also ask about the number of solutions in $C^{n}$. For example, for (5.1), we checked earlier that generically, these equations have $MV_{2}(P_{1}, P_{2}) = 18$ solutions in either $C^{2}$ or $(\mathbb{C}^{*})^{2}$. However, some surprising things happen if we change the equations slightly.
+\par
+% Source PDF p. 363
+
+\begin{exercise}
+\textbf{Exercise 7.} Suppose that the equations of (5.1) are $f_{1} = f_{2} = 0$.
+
+a. Show that generically, the equations $f_{1} = x f_{2} = 0$ have 18 solutions in $(\mathbb{C}^{*})^{2}$ and 20 solutions in $\mathbb{C}^2$. Also show that
+
+\[
+M V _ {2} (\mathrm{NP} (f _ {1}), \mathrm{NP} (x f _ {2})) = 1 8.
+\]
+
+\textbf{Hint:} Mixed volume is unaffected by translation.
+
+% Source PDF p. 364
+
+b. Show that generically, the equations $y f_{1} = x f_{2} = 0$ have 18 solutions in $(\mathbb{C}^{*})^{2}$ and 21 solutions in $C^{2}$. Also show that
+
+\[
+M V _ {2} (\mathrm{NP} (y f _ {1}), \mathrm{NP} (x f _ {2})) = 1 8.
+\]
+
+This exercise illustrates that multiplying $f_{1}$ and $f_{2}$ by monomials changes neither the solutions in $(\mathbb{C}^{*})^{2}$ nor the mixed volume, while the number of solutions in $C^{2}$ can change. There are also examples, not obtained by multiplying by monomials, which have more solutions in $C^{n}$ than in $(\mathbb{C}^{*})^{n}$ (see Exercise 13 below). The consequence is that the mixed volume is really tied to the solutions in $(\mathbb{C}^{*})^{n}$. In general, finding the generic number of solutions in $C^{n}$ is a more subtle problem. For some recent progress in this area, see [HuS2], [LW], [Roj1], [Roj3], and [RW]. An analysis of genericity conditions for solutions in $C^{n}$ appears in [Roj3] and an expository account of recent work in this area (including proofs) can be found in [Roj5].
+
+\end{exercise}
+We will conclude this section with some remarks on how the BKK bound can be combined with numerical methods to actually find the solutions of equations like (5.1). First, recall that for (5.1), Bézout's Theorem gives the upper bound of 25 for the number of solutions, while the BKK bound of 18 is smaller (and gives the exact number generically). For the task of computing numerically all complex solutions of (5.1), the better upper bound 18 is useful information to have, since once we have found 18 solutions, there are no others, and whatever method we are using can terminate.
+
+But what sort of numerical method should we use? Earlier, we discussed methods based on Gröbner bases and resultants. Now we will say a few words about numerical homotopy continuation methods, which give another approach to practical polynomial equation solving. The method we will sketch is especially useful for systems whose coefficients are known only in some finite precision approximations, or whose coefficients vary widely in size. Our presentation follows [VVC].
+
+We begin with a point we did not address in the proof of Theorem (5.4): exactly how do we extend a solution $(y_{1},\ldots,y_{n})$ of (5.12) to a parametric solution $(y_{1}(t),\ldots,y_{n}(t))$ of the deformed equations (5.11)? In general, the problem is to “track” solutions of systems of equations such as (5.11) where the coefficients depend on a parameter t, and the solutions are thought of as functions of t. General methods for doing this were developed by numerical analysts independently, at about the same time as the BKK bound. See [AG] and [Dre] for general discussion of these homotopy continuation methods. The idea is the following. For brevity, we will write a system of equations
+
+\[
+f _ {1} (x _ {1}, \ldots , x _ {n}) = \dots = f _ {n} (x _ {1}, \ldots , x _ {n}) = 0
+\]
+
+more compactly as $f(x) = 0$. To solve $f(x) = 0$, we start with a second system $g(x) = 0$ whose solutions are known in advance. In some versions of this approach, $g(x)$ might have a simpler form than $f(x)$. In others, as we will do below, one takes a known system which we expect has the same number of solutions as $f(x) = 0$.
+
+% Source PDF p. 365
+
+Then we consider the continuous family of systems
+
+\[
+0 = h (x, t) = c (1 - t) g (x) + t f (x),\tag{5.13}
+\]
+
+depending on a parameter t, where $c \in C$ is some constant which is chosen generically to avoid possible bad special behavior.
+
+When t = 0, we get the known system $g(x) = 0$ (up to a constant). Indeed, $g(x) = 0$ is often called the start system and (5.13) is called a homotopy or continuation system. As t changes continuously from 0 to 1 along the real line (or more generally along a path in the complex plane), suppose the rank of the Jacobian matrix of $h(x, t)$ with respect to x:
+
+\[
+J (x, t) = \Big (\frac {\partial h _ {i}}{\partial x _ {j}} (x, t) \Big)
+\]
+
+is n for all values of t. Then, by the Implicit Function Theorem, if $x_{0}$ is a solution of $g(x) = 0$, we obtain a solution curve $x(t)$ with $x(0) = x_{0}$ that is parametrized by algebraic functions of t. The goal is to determine the values of $x(t)$ at t = 1, since these will yield the solutions of the system $f(x) = 0$ we are interested in.
+
+To find these parametrized solutions, we proceed as follows. Since we want $h(x(t), t)$ to be identically zero as a function of t, its derivative $\frac{d}{dt}h(x(t), t)$ should also vanish identically. By the multivariable chain rule, we see that the solution functions $x(t)$ satisfy
+
+\[
+0 = \frac {d}{d t} h (x (t), t) = J (x (t), t) \frac {d x (t)}{d t} + \frac {\partial h}{\partial t} (x (t), t),
+\]
+
+which gives a system of ordinary differential equations (ODEs):
+
+\[
+J (x (t), t) \frac {d x (t)}{d t} = - \frac {\partial h}{\partial t} (x (t), t)
+\]
+
+for the solution functions $x(t)$. Since we also know the initial value $x(0) = x_{0}$, one possible approach is to use the well-developed theory of numerical methods for ODE initial value problems to construct approximate solutions, continuing this process until approximations to the solution $x(1)$ are obtained.
+
+Alternatively, we could apply an iterative numerical root-finding method (such as the Newton-Raphson method) to solve $(5.13)$. The idea is to take a known solution of $(5.13)$ for t = 0 and propagate it in steps of size $\Delta t$ until t = 1. Thus, if we start with a solution $x_{0} = x(0)$ for t = 0, we can use it as the initial guess for solving
+
+\[
+h (x (\Delta t), \Delta t) = 0
+\]
+
+% Source PDF p. 366
+
+using our given numerical method. Then, once we have $x(\Delta t)$, we use it as the initial guess for solving
+
+\[
+h (x (2 \Delta t), 2 \Delta t) = 0
+\]
+
+by our chosen method. We continue in this way until we have solved $h(x(1), 1) = 0$, which will give the desired solution. This method works because $x(t)$ is a continuous function of t, so that at the step with $t = (k + 1)\Delta t$, we will generally have fairly good estimates for initial points from the results of the previous step (i.e., for $t = k\Delta t$), provided $\Delta t$ is sufficiently small.
+
+When homotopy continuation methods were first developed, the best commonly known bound on the number of expected solutions was the Bézout theorem bound. A common choice for $g(x)$ was a random dense system with equations of the same total degrees as $f(x)$. But many polynomial systems (for instance (5.1)) have fewer solutions than general dense systems of the same total degrees! When this is true, some of the numerically generated approximate solution paths diverge to infinity as $t \to 1$. This is because the start equations $g(x) = 0$ would typically have many more solutions than the sparse system $f(x) = 0$. Much computational effort can be wasted trying to track them accurately.
+
+As a result, the more refined BKK bound is an important tool in applying homotopy continuation methods. Instead of a random dense start system $g(x) = 0$, a much better choice in many cases is a randomly chosen start system for which the $g_{i}$ have the same Newton polytopes as the corresponding $f_{i}$:
+
+\[
+\mathrm{NP} (g _ {i}) = \mathrm{NP} (f _ {i}).
+\]
+
+Of course, the solutions of $g(x) = 0$ must be determined as well. Unless solutions of some specific system with precisely these Newton polytopes is known, some work must be done to solve the start system before the homotopy continuation method can be applied. For this, the authors of [VVC] propose adapting the deformations used in the proof of Bernstein's theorem, and applying a continuation method again to determine the solutions of $g(x) = 0$. A closely related method, described in [HuS1] and [VGC], uses the mixed subdivisions to be defined in §6. Also, some interesting numerical issues are addressed in [HV]. Some other recent papers on this subject include [DKK], [Li], and [Ver2]. The software PHCpack described in [Ver1] solves systems of equations using the polynomial homotopy continuation method described here. This package is available at http://www2.math.uic.edu/\\textasciitilde{}jan/PHCpack/phcpack.html. Other software for polynomial homotopies is described in [Li].
+
+The geometry of polytopes provides powerful tools for understanding sparse systems of polynomial equations. The mixed volume is an efficient bound for the number of solutions, and homotopy continuation methods give practical methods for finding the solutions. This is an active area of research, and further progress is likely in the future.
+\par
+

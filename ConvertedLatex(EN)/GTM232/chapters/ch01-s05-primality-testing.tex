@@ -1,0 +1,156 @@
+\section*{1.5 Primality Testing}\addcontentsline{toc}{section}{1.5 Primality Testing}
+% Source PDF p. 38
+
+We have covered enough ground to take a first look at the challenges thrown up by primality testing. Given a small integer, one can determine if it is prime by testing for divisibility by known small primes. This method becomes totally unfeasible very quickly. We are really trying to factorize. The ability to rapidly factorize large integers remains the Holy Grail of computational number theory. Later we will look at some more sophisticated techniques and estimate the range of integers for which they are applicable.
+
+% Source PDF p. 39
+
+For now, we concentrate on properties of primes that can be used to help determine primality. Fermat's Little Theorem is an example, although it does not give a necessary and sufficient condition for primality, just a necessary one. The next result does give a necessary and sufficient condition; it is known as Wilson's Theorem because of a remark to this effect allegedly made by John Wilson in 1770 to the mathematician Edward Waring. An early proof was published by Lagrange in 1772. The theorem first seems to have been noted by al-Haytham $^{4}$ some 750 years before Wilson.
+\par
+% Source PDF p. 39
+
+\textbf{Theorem 1.19.} An integer n > 1 is prime if and only if
+
+\[
+(n - 1)! \equiv - 1 \pmod {n}.
+\]
+
+PROOF OF ‘ONLY IF’ DIRECTION. We prove that the congruence is satisfied when n is prime and leave the converse as an exercise. Assume that n = p is an odd prime. (The congruence is clear for n = 2.)
+
+Each of the integers 1 < a < p - 1 has a unique multiplicative inverse distinct from a modulo p (see Corollary 1.25). Uniqueness is obvious; for distinctness, note that $a^{2} \equiv 1$ modulo p implies $p|(a+1)(a-1)$, forcing $a \equiv \pm 1$ modulo p by primality. Thus in the product
+
+\[
+(p - 1)! = (p - 1) (p - 2) \dots 3 \cdot 2 \cdot 1,
+\]
+
+all the terms cancel out modulo p except the first and the last. Their product is clearly -1 modulo p. \ensuremath{\square}
+\par
+% Source PDF p. 39
+
+\begin{exercise}
+
+\textbf{Exercise 1.21.} Prove the converse: If n > 1 and $(n - 1)! \equiv -1 \mod n$, then n is prime.
+
+\end{exercise}
+\par
+% Source PDF p. 39
+
+\begin{exercise}
+
+\textbf{Exercise 1.22.} [GAUSS] Prove the following generalization of Theorem 1.19. Let
+
+\[
+P_{n} = \prod_{\substack{m <   n,\\ \gcd (m,n) = 1}}m
+\]
+
+be the product of all positive integers less than n and coprime to n. Then $P_{n}+1$ is divisible by n if n is equal to 4, $p^{k}$, or $2p^{k}$ for some odd prime p, and $P_{n}-1$ is divisible by n if n is not of that form.
+
+\footnotetext[4]{Abu Ali al-Hasan ibn al-Haytham (964–1040) lived in Persia and Egypt. He is most famous for Alhazen's Problem: Find the point on a spherical mirror where a light will be reflected to an observer. In number theory, in addition to proving what we often call Wilson's Theorem, al-Haytham worked on perfect numbers (see Exercise 1.13).}
+
+\end{exercise}
+\par
+% Source PDF p. 40
+
+\begin{exercise}
+
+\textbf{Exercise 1.23.} [CLEMENT] (a) Use al-Haytham's Theorem (Theorem 1.19) to prove that, for $n > 1$, $n$ and $n + 2$ are both prime if and only if
+
+\[
+4 \left((n - 1)! + 1\right) + n \equiv 0 \pmod {n (n + 2)}.
+\]
+
+(b) Prove that, for $n > 13$, the triple $n, n + 2$, and $n + 6$ are all prime if and only if
+
+\[
+4 3 2 0 \left(4 ((n - 1)! + 1) + n\right) + 3 6 1 n (n + 2) \equiv 0 \bmod (n (n + 2) (n + 6)).
+\]
+
+(c) Find a similar characterization of prime triples of the form $n$, $n + 4$, and $n + 6$.
+
+\end{exercise}
+
+Primes p for which $p + 2$ is also a prime are called twin primes, and it is a long-standing conjecture that there are infinitely many twin primes. A remarkable result of Brun from 1919 is that the reciprocals of the twin primes (whether there are infinitely many or not) are summable:
+
+\[
+\sum_ {p, p + 2 \in \mathbb {P}} \frac {1}{p} = B <   \infty .\tag{1.25}
+\]
+
+Numerical estimation of Brun's constant $B$ is very difficult.
+\par
+% Source PDF p. 40
+
+\begin{exercise}
+
+\textbf{Exercise 1.24.} Theorem 1.19 gives another ‘formula’ for the primes. Show that $(n-2)!$ is congruent to 1 or 0 modulo n depending on whether n is prime or not, for $n \geqslant 3$.
+
+(a) Deduce that the prime counting function $\pi(X) = |\{p \in \mathbb{P} \mid p \leqslant X\}|$ may be written
+
+\[
+\pi (X) = 1 + \sum_ {j = 3} ^ {X} \left((j - 2)! - j \left\lfloor \frac {(j - 2) !}{j} \right\rfloor\right), X \geqslant 3,
+\]
+
+with $\pi(1) = 0$, $\pi(2) = 1$.
+
+(b) Define a function $f$ by $f(x,x) = 0$ and
+
+\[
+f (x, y) = \frac {1}{2} \left(1 + \frac {x - y}{| x - y |}\right) \text { for } x \neq y.
+\]
+
+Use Theorem 1.9 to prove that
+
+\[
+p _ {n} = 1 + \sum_ {j = 1} ^ {2 ^ {n}} f (n, \pi (j)).
+\]
+
+\end{exercise}
+
+In principle, Theorem 1.19 seems to offer a general primality test because the condition is necessary and sufficient. The problem is that in practice it is impossible to compute $(n - 1)!$ modulo $n$ in a reasonable amount of time for any integer that is not quite small. In Chapter 12 we will seek to give a better understanding of what counts as “small” or “large” in terms of modern computing.
+
+% Source PDF p. 41
+
+Fermat's Little Theorem offers another hope. Taking $a = 2$, Fermat's Little Theorem implies that
+
+\[
+2 ^ {p - 1} \equiv 1 \pmod {p} \text { whenever } p \text { is   prime. }\tag{1.26}
+\]
+
+At various times in history, it has been thought that a kind of converse might be true: If n is odd and $2^{n-1} \equiv 1$ modulo n, might it follow that n is prime? Calculations tend to support this, and for n < 341 this does indeed successfully detect primality.
+\par
+% Source PDF p. 41
+
+\textbf{Example 1.20.} Testing the congruence $2^{n-1} \equiv 1$ modulo $n$ fails to detect the fact that $n = 341 = 11 \cdot 31$ is composite. By Fermat's Little Theorem, $2^{10} \equiv 1$ modulo 11 so $2^{340} \equiv 1^{34} \equiv 1$ modulo 11. Also $2^5 = 32 \equiv 1$ modulo 31, so
+
+\[
+2 ^ {3 4 0} = (2 ^ {5}) ^ {6 8} \equiv 1 ^ {6 8} = 1 \pmod {3 1}.
+\]
+
+Thus $2^{340}-1$ is divisible by the coprime numbers 11 and 31, and hence by their product 341, so $2^{340} \equiv 1$ modulo 341.
+
+However, Fermat's Little Theorem says more than Equation (1.26): It gives the congruence
+
+\[
+a ^ {p - 1} \equiv 1 \pmod {p}
+\]
+
+for any base $a$, not just $a = 2$. Taking $a = 3$ in Example 1.20, we quickly find
+
+\[
+3 ^ {3 4 0} \equiv 5 6 \pmod {3 4 1},
+\]
+
+which contradicts Fermat's Little Theorem with $a = 3$, showing that 341 cannot be prime. Notice the recurrence of a phenomenon encountered before: Using $a = 3$, we have shown that a number is not prime without exhibiting a nontrivial factor.
+
+This method suggests the following as a primality test. Given an integer n, choose numbers a at random with 1 < a < n and test to see if $a^{n-1} \equiv 1$ modulo n. If not, then n is definitely composite. If the congruence is satisfied for several such a, we might view this as compelling evidence that n must be prime. Unfortunately, this also fails as a primality test.
+\par
+% Source PDF p. 41
+
+\begin{exercise}
+
+\textbf{Exercise 1.25.} Prove that n = 561 is a composite number that satisfies Fermat's Little Theorem for every possible base by showing that $a^{560} \equiv 1 \mod 561$ for every a, 1 < a < n with $\gcd(a, 561) = 1$. (Hint: Use Fermat's Little Theorem on each of the factors 3, 11, and 17 of 561.)
+
+\end{exercise}
+
+A composite integer that satisfies the congruence of Fermat's Little Theorem for all bases coprime to itself is known as a Carmichael number; these will be discussed in more detail in Section 12.5. It was not known whether there are infinitely many Carmichael numbers until 1994, when Alford, Granville, and Pomerance not only proved that there are infinitely many but gave some measure of how many there are asymptotically. The existence of infinitely many Carmichael numbers renders the test based on Fermat's Little Theorem test too unreliable. Later, we will see however that a more sophisticated version is salvageable as a primality test.
+\par
+

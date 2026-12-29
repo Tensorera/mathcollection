@@ -1,0 +1,26 @@
+\section*{Heuristics}\addcontentsline{toc}{section}{Heuristics}
+% Source PDF p. 382
+
+Several types of heuristics are routinely applied in integer programming solvers. Heuristics help to improve the bound $\underline{z}$, which is used in Step 4 for pruning the enumeration tree. Heuristic solutions are even more important when the branch-and-cut algorithm has to be terminated before completion, returning a solution of value $\underline{z}$ without a proof of its optimality. We present two successful ideas, diving and local branching. Each can be applied at any node $N_{i}$ of the branch-and-cut tree and can be implemented in many different variations. In some applications, even finding a feasible solution might be an issue, in which case heuristics such as the feasibility pump are essential.
+
+Diving heuristics can be viewed as depth-first searches in the context of the node selection strategy presented above. One chooses an integer variable $x_{j}$ that is fractional in the current linear programming solution $\bar{x}$ and adds the constraint $x_{j} \leq \lfloor \bar{x}_{j} \rfloor$ or $x_{j} \geq \lceil \bar{x}_{j} \rceil$; one then solves the new linear program; the process is repeated until a solution of (MILP) is found or infeasibility is reached. Solvers usually contain several different heuristic rules for choosing the variable $x_{j}$ and the constraint to add in this procedure. One option is to choose a variable with smallest fractionality $\min(\bar{f}_{j}, 1 - \bar{f}_{j})$ among the integer variables $x_{j}$ that have nonzero fractionality at $\bar{x}$, where $\bar{f}_{j} = \bar{x}_{j} - \lfloor \bar{x}_{j} \rfloor$, and to add the constraint $x_{j} \leq \lfloor \bar{x}_{j} \rfloor$ if $\bar{f}_{j} < \frac{1}{2}$, and $x_{j} \geq \lceil \bar{x}_{j} \rceil$ otherwise. Other more sophisticated rules use strong branching or pseudocost information to choose the variable $x_{j}$ to branch on, and move down the branch that corresponds to the largest estimate of the objective value of the integer program at the children nodes, using the function $E_{i}$ introduced earlier. Diving heuristics can be repeated from a variety of starting points $N_{i}$ to improve the chance of getting good solutions.
+
+Once a feasible solution $x^{*}$ is available, local branching [140] can be applied to try to improve upon it. For simplicity of exposition, assume that all the integer variables are 0,1 valued. The idea is to define a neighborhood of $x^{*}$ as follows:
+
+\[
+\sum_ {j = 1} ^ {p} | x _ {j} - x _ {j} ^ {*} | \leq k
+\]
+
+where k is an integer chosen by the user (for example k = 20 seems to work well), to then add this constraint to (MILP) and to apply your favorite integer programming solver. Instead of getting lost in a huge enumeration tree, the search is restricted to the neighborhood of $x^{*}$ by this constraint. Note that the constraint should be linearized before adding it to the formulation, which is easy to do:
+
+% Source PDF p. 383
+
+\[
+\sum_ {j \in I: x _ {j} ^ {*} = 0} x _ {j} + \sum_ {j \in I: x _ {j} ^ {*} = 1} (1 - x _ {j}) \leq k.
+\]
+
+If a better solution than $x^{*}$ is found, the neighborhood is redefined relatively to this new solution, and the procedure is repeated until no better solution is found. This heuristic can be modified into appealing variations, by changing the definition of the neighborhood. One such example is called RINS (which stands for relaxation induced neighborhood search) [101]. RINS needs a feasible solution $x^{*}$ and a solution $\bar{x}$ of some linear program in the branch-and-cut tree. It fixes the variables that have the same value in $x^{*}$ and $\bar{x}$. The resulting smaller integer program is then processed by the integer programming solver (for a limited time or a limited number of nodes) in the hope of finding a better feasible solution than $x^{*}$. This recursive use of the integer programming solver is a clever feature of local branching heuristics.
+
+For some instances of (MILP), just finding a feasible solution might be an issue. Heuristics such as the feasibility pump are specifically designed for this purpose $[139]$. The main idea is to construct two sequences of points that hopefully converge to a feasible solution of (MILP). Let P denote the polyhedron defined by the linear constraints of (MILP). One sequence consists of points in P, possibly integer infeasible, the other one of integer feasible points, but possibly not in P. These two sequences are produced by alternately rounding a point $\bar{x}^{i} \in P$ to an integer feasible point $x^{i}$, and finding a point $\bar{x}^{i+1}$ in the polyhedron P that is closest to $x^{i}$ (using the $\ell_{1}$ -norm) by solving a linear program. All current integer programming solvers incorporate some variant of this basic idea (see $[6]$ for an improved feasibility pump).
+\par
+

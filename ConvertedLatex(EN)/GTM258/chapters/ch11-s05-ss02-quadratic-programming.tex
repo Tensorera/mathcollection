@@ -1,0 +1,108 @@
+\subsection*{11.5.2 Quadratic Programming}
+
+We now consider the convex quadratic program
+
+\[
+\fitformula{\begin{array}{l l} \min & \frac {1}{2} \langle Q x, x \rangle + \langle c, x \rangle \\ \text {s.t.} & A x = b, \\ & x \geq 0, \end{array}}\tag{P}
+\]
+
+where $Q$ is an $n \times n$ symmetric positive semidefinite matrix, $A$ an $m \times n$ matrix, $c \in \mathbb{R}^n$, and $b \in \mathbb{R}^m$.
+
+Defining $C = R^{n}$ (the reader is invited to work out the dual problem by choosing $C = R_{+}^{n}$), we have the Lagrangian function
+
+\[
+\fitformula{\begin{array}{c} L (x, \lambda , \mu) = \frac {1}{2} \langle Q x, x \rangle + \langle c, x \rangle + \langle \mu , b - A x \rangle - \langle \lambda , x \rangle \\ = \langle b, \mu \rangle + \frac {1}{2} \langle Q x, x \rangle - \langle A ^ {T} \mu + \lambda - c, x \rangle . \end{array}}
+\]
+
+The dual problem $(D)$ is, by definition,
+
+\[
+\fitformula{\sup _ {\mu \in \mathbb {R} ^ {m}, 0 \leq \lambda \in \mathbb {R} ^ {n}} \inf _ {x \in \mathbb {R} ^ {n}} L (x, \lambda , \mu).}
+\]
+
+The inner optimization problem is the unconstrained minimization of the convex quadratic function
+
+\[
+\fitformula{q (x) := \frac {1}{2} \langle Q x, x \rangle - \langle A ^ {T} \mu + \lambda - c, x \rangle}
+\]
+
+on $\mathbb{R}^n$. It follows from Corollary 4.30 on page 99 that $q$ is bounded from below if and only if it has a minimizer, and this happens if and only if the equation
+
+\[
+\fitformula{Q x = A ^ {T} \mu + \lambda - c}\tag{11.9}
+\]
+
+is solvable for $x$. The set $X$ of solutions to this linear equation is then the set of minimizers of $q$. Note the important fact that
+
+% Source PDF p. 300
+
+\[
+\fitformula{\langle Q x ^ {*}, x ^ {*} \rangle = \left\langle A ^ {T} \mu + \lambda - c, x ^ {*} \right\rangle = - 2 \min _ {\mathbb {R} ^ {n}} q \text { for   all } x ^ {*} \in X.}
+\]
+
+Consequently, the dual program $(D)$ is given by
+
+\[
+\fitformula{\begin{array}{r l} \max & \langle b, \mu \rangle - \frac {1}{2} \langle A ^ {T} \mu + \lambda - c, x ^ {*} \rangle \\ \mathrm{s.t.} & A ^ {T} \mu + \lambda - c = Q x ^ {*}, \\ & \mu \in \mathbb {R} ^ {m}, \quad \mathbb {R} ^ {n} \ni \lambda \geq 0, \end{array}}
+\]
+
+where $x^{*}$ is any point satisfying the equation (11.9). We can choose $x^{*}$ as a linear function of $\lambda, \mu$; for example, we can choose
+
+\[
+\fitformula{x ^ {*} = Q ^ {\dagger} (A ^ {T} \mu + \lambda - c),}
+\]
+
+where $Q^{\dagger}$ is the pseudoinverse or Moore–Penrose inverse of Q. We recall that
+
+\[
+\fitformula{Q ^ {\dagger} = U \varLambda^ {\dagger} U ^ {T}, \qquad \varLambda^ {\dagger} = \mathrm{diag} \{\lambda_ {1} ^ {\dagger}, \ldots , \lambda_ {n} ^ {\dagger} \},}
+\]
+
+where $Q = U\Lambda U^{T}$ is the spectral decomposition of Q, $\lambda_{i}^{\dagger} = (\lambda_{i})^{-1}$ if $\lambda_{i} \neq 0$, and $\lambda_{i}^{\dagger} = 0$ when $\lambda_{i} = 0$; see Golub and van Loan [108] and [218]. Since Q is positive semidefinite, we see that $Q^{\dagger}$ is also positive semidefinite. Thus, the dual program is
+
+\[
+\fitformula{\begin{array}{l l} \max & \langle b, \mu \rangle - \frac {1}{2} \left\langle Q ^ {\dagger} (A ^ {T} \mu + \lambda - c), A ^ {T} \mu + \lambda - c \right\rangle \\ \text {s.t.} & A ^ {T} \mu + \lambda - c \in R (Q), \lambda \geq 0. \end{array}}\tag{D}
+\]
+
+This is a maximization quadratic program whose objective function is a concave function; thus $(D)$ is equivalent to the convex quadratic program
+
+\[
+\fitformula{\begin{array}{l l} \min & \frac {1}{2} \left\langle Q ^ {\dagger} (A ^ {T} \mu + \lambda - c), A ^ {T} \mu + \lambda - c \right\rangle - \langle b, \mu \rangle \\ \text {s.t.} & A ^ {T} \mu + \lambda - c \in R (Q), \lambda \geq 0. \end{array}}
+\]
+
+If one wishes, one can further eliminate $\mu$ from this formulation by minimizing over $\mu \in R^{m}$.
+
+In the case that $Q$ is positive definite, then $Q^{\dagger} = Q^{-1}$, and $(D)$ becomes
+
+\[
+\fitformula{\begin{array}{l l} \max & \langle b, \mu \rangle - \frac {1}{2} \langle Q ^ {- 1} (A ^ {T} \mu + \lambda - c), A ^ {T} \mu + \lambda - c \rangle \\ \text {s.t.} & \lambda \geq 0, \mu . \end{array}}
+\]
+
+We summarize the strong duality properties of the primal-dual pair $(P)$ and $(D)$:
+\par
+% Source PDF p. 300
+
+\noindent\textbf{Theorem 11.18.} Let $(P)$ be the convex quadratic program above. The dual program is also a convex quadratic program.
+
+% Source PDF p. 301
+
+If $(P)$ is unbounded, then $(D)$ is infeasible.
+
+If $(P)$ is feasible and bounded from below, then both $(P)$ and $(D)$ have optimal solutions that are then the saddle points of the Lagrangian function $L(x,\lambda,\mu)$.
+
+Finally, if (P) is infeasible, then (D) is either unbounded or infeasible.
+
+\emph{Proof.} If $(P)$ is unbounded, then Corollary 11.3 implies that $(D)$ is infeasible. If $(P)$ is feasible and bounded from below, then Corollary 11.17 on page 287 implies that the dual program $(D)$ has an optimal solution $(\lambda^{*},\mu^{*})$. Since the dual of $(D)$ is $(P)$, applying the same theorem, this time to $(D)$, shows that $(P)$ also has an optimal solution $x^{*}$. Then Theorem 11.5 shows that $(x^{*},\lambda^{*},\mu^{*})$ is a saddle point of $L(x,\lambda,\mu)$, and conversely.
+
+Finally, if $(P)$ is infeasible, then the above considerations show that $(D)$ is either unbounded or infeasible. Furthermore, since linear programming is a quadratic program with Q = 0, there are examples showing that each of these two cases is possible.
+
+\noindent\textbf{Remark 11.19.} Part of the above theorem asserts that if a convex quadratic program is bounded from below, then it has a (global) minimizer. The same result is true for any quadratic programming problem regardless of whether the quadratic objective function is convex. This was first proved by Frank and Wolfe [98] in 1956 and has been re-proved numerous times since then. A particularly interesting solution to this problem is given in [99].
+
+We leave to the reader as an exercise (see Exercise 7 on page 303) to compute the dual of the quadratic program
+
+\[
+\fitformula{\begin{array}{l l} \min & \frac {1}{2} \langle Q x, x \rangle + \langle c, x \rangle \\ \text {s.t.} & A x \geq b. \end{array}}
+\]
+\par
+% Source PDF p. 301
+

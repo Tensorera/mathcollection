@@ -1,0 +1,48 @@
+\subsection*{1.5.1 The Greatest Common Divisor}\addcontentsline{toc}{subsection}{1.5.1 The Greatest Common Divisor}
+% Source PDF p. 39
+
+Let $a, b \in Z$, $(a, b) \neq (0, 0)$. The greatest common divisor of $a$ and $b$, $\gcd(a, b)$, is the largest positive integer $d$ that divides both $a$ and $b$, i.e., $a = dx$ and $b = dy$ for some integers $x, y$. That is,
+
+\[
+\operatorname * {g c d} (a, b) := \max \{d \in \mathbb {Z} _ {+} \setminus \{0 \}: d \mid a, d \mid b \},
+\]
+
+where the notation $d \mid c$ means d divides c. The following proposition shows that the problem of computing $\gcd(a, b)$ can be formulated as a pure integer program.
+\par
+% Source PDF p. 39
+
+\textbf{Proposition 1.6.} Let $a, b \in \mathbb{Z}$, $(a, b) \neq (0, 0)$. Then
+
+\[
+\operatorname * {g c d} (a, b) = \min \{a x + b y: x, y \in \mathbb {Z}, a x + b y \geq 1 \}.\tag{1.14}
+\]
+
+\emph{Proof.} Let $m := \min\{ax + by : x, y \in Z, ax + by \geq 1\}$ (it is clear that this set is not empty, as $(a, b) \neq (0, 0)$, thus this minimum exists). Clearly, if $d \mid a$ and $d \mid b$ then $d \mid ax + by$ for every $x, y \in Z$ and so $d \mid m$. Thus $\gcd(a, b) \mid m$. We show that $m \mid \gcd(a, b)$. We need to show that $m \mid a$ and $m \mid b$. It suffices to show that $m \mid a$. Suppose not, then there exist $q, r \in Z$ with $1 \leq r < m$ such that $a = qm + r$. Let $\bar{x}, \bar{y} \in Z$ such that $m = a\bar{x} + b\bar{y}$. We have $r = a - q(a\bar{x} + b\bar{y}) = a(1 - q\bar{x}) - bq\bar{y}$ and so $r \in \{ax + by : x, y \in Z, ax + by \geq 1\}$, a contradiction since r < m. $\square$
+
+The problem of finding the greatest common divisor of two given integers $(a,b)\neq(0,0)$ can be solved by the Euclidean algorithm. Since $\gcd(a,b)=\gcd(|a|,|b|)$, we can assume that $a\geq b\geq0$ and a>0.
+
+The Euclidean Algorithm
+
+Input. $a, b \in Z_{+}$ such that $a \geq b$ and a > 0.
+
+Output. $\gcd(a, b)$.
+
+Iterative Step.
+
+If $b = 0$, return $\gcd(a, b) = a$.
+
+Otherwise, let $r := a - \left\lfloor \frac{a}{b} \right\rfloor b$.
+
+Let $a := b$, $b := r$ and repeat the iterative step.
+\par
+% Source PDF p. 39
+
+\textbf{Proposition 1.7.} Given $a, b \in \mathbb{Z}_{+}$ such that $a \geq b$ and $a > 0$, the Euclidean algorithm runs in polynomial time and correctly returns $\gcd(a, b)$.
+
+% Source PDF p. 40
+
+\emph{Proof.} At each iteration the pair $(a,b)$ is replaced by $(b,r)$, where $r = a - \lfloor a/b \rfloor b$. Therefore r < a/2. Furthermore, in the pair $(a,b)$, r replaces a after two iterations. Therefore the Euclidean algorithm terminates after at most $1 + 2\log_{2}a$ iterations. Noting that the size of the input a,b is $2 + \lceil \log_{2}(a+1) \rceil + \lceil \log_{2}(b+1) \rceil$ (using binary encoding of integers as discussed in Sect. 1.3.1) and that the work in each iteration is polynomial in this size, we conclude that the Euclidean algorithm runs in polynomial time.
+
+Note that $d \mid a$ and $d \mid b$ if and only if $d \mid b$ and $d \mid r$. It follows that the set of common divisors of $(a, b)$ is precisely the set of common divisors of $(b, r)$. Thus $\gcd(a, b) = \gcd(b, r)$. Since $\gcd(a, 0) = a$, the algorithm correctly computes $\gcd(a, b)$. $\square$
+\par
+

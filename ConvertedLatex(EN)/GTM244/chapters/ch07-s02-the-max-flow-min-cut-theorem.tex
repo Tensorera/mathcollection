@@ -1,0 +1,64 @@
+\section*{7.2 The Max-Flow Min-Cut Theorem}\addcontentsline{toc}{section}{7.2 The Max-Flow Min-Cut Theorem}
+% Source PDF p. 169
+
+We establish here the converse of Corollary 7.4, namely that the value of a maximum flow is always equal to the capacity of a minimum cut.
+
+Let f be a flow in a network $N := N(x, y)$. With each x-path P in N (not necessarily a directed path), we associate a nonnegative integer $\epsilon(P)$ defined by:
+
+% Source PDF p. 170
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle \epsilon (P) := \min \{\epsilon (a): a \in A (P) \}$}\]
+
+where
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle \epsilon (a) := \left\{ \begin{array}{c l} c (a) - f (a) & \text { if a is a forward arc of P } \\ f (a) & \text { if a is a reverse arc of P } \end{array} \right.$}\]
+
+As we now explain, $\epsilon(P)$ is the largest amount by which the flow f can be increased along P without violating the constraints (7.2). The path P is said to be f-saturated if $\epsilon(P)=0$ and f-unsaturated if $\epsilon(P)>0$ (that is, if each forward arc of P is f-unsaturated and each reverse arc of P is f-positive). Put simply, an f-unsaturated path is one that is not being used to its full capacity. An f-incrementing path is an f-unsaturated $(x,y)$-path. For example, in the network of Figure 7.3a, the path $P:=xv_{1}v_{2}v_{3}y$ is such a path. The forward arcs of P are $(x,v_{1})$ and $(v_{3},y)$, and $\epsilon(P)=\min\{5,2,5,4\}=2$.
+
+The existence of an f-incrementing path P is significant because it implies that f is not a maximum flow. By sending an additional flow of $\epsilon(P)$ along P, one obtains a new flow $f'$ of greater value. More precisely, define $f': A \to R$ by:
+
+\[\adjustbox{max width=.87\linewidth}{$\displaystyle f ^ {\prime} (a) := \left\{ \begin{array}{l l} f (a) + \epsilon (P) & \text { if   a   is   a   forward   arc   of   P } \\ f (a) - \epsilon (P) & \text { if   a   is   a   reverse   arc   of   P } \\ f (a) & \text { otherwise } \end{array} \right.$}\tag{7.5}\]
+
+We then have the following proposition, whose proof is left as an exercise (7.2.1).
+\par
+% Source PDF p. 170
+
+\textbf{Proposition 7.5} Let f be a flow in a network N. If there is an f-incrementing path P, then f is not a maximum flow. More precisely, the function $f'$ defined by (7.5) is a flow in N of value $\text{val}(f') = \text{val}(f) + \epsilon(P)$. \(\square\)
+
+We refer to the flow $f'$ defined by (7.5) as the incremented flow based on P. Figure 7.3b shows the incremented flow in the network of Figure 7.3a based on the f-incrementing path $xv_{1}v_{2}v_{3}y$.
+
+What if there is no f-incrementing path? The following proposition addresses this eventuality.
+\par
+% Source PDF p. 170
+
+\textbf{Proposition 7.6} Let f be a flow in a network $N := N(x, y)$. Suppose that there is no f-incrementing path in N. Let X be the set of all vertices reachable from x by f-unsaturated paths, and set $K := \partial^{+}(X)$. Then f is a maximum flow in N and K is a minimum cut.
+
+\textbf{Proof} Clearly $x \in X$. Also, $y \in V \setminus X$ because there is no f-incrementing path. Therefore K is a cut in N.
+
+Consider an arc $a \in \partial^{+}(X)$, with tail $u$ and head $v$. Because $u \in X$, there exists an $f$-unsaturated $(x, u)$-path $Q$. If $a$ were $f$-unsaturated, $Q$ could be extended by the arc $a$ to yield an $f$-unsaturated $(x, v)$-path. But $v \in V \setminus X$, so there is no such path. Therefore $a$ must be $f$-saturated. Similar reasoning shows that if $a \in \partial^{-}(X)$, then a must be f-zero. By Theorem 7.3, we have $\text{val}(f) = \text{cap}(K)$. Corollary 7.4 now implies that f is a maximum flow in N and that K is a minimum cut. \(\square\)
+
+% Source PDF p. 171
+
+\begin{center}\includegraphics[width=.72\linewidth,height=.48\textheight,keepaspectratio]{images/f08ba5b09fa202adc3312177ad94d6eaf2eed5c648cd7afcf7c09f5fd2226015.jpg}\end{center}
+
+(a)
+
+\begin{center}\includegraphics[width=.72\linewidth,height=.48\textheight,keepaspectratio]{images/a9475a7a9cbb317ef8f08561881cfe3ac4928a79234f8317d96fdbfe85d45311.jpg}\end{center}
+
+(b)
+
+{\small\noindent Fig. 7.3. (a) An f-incrementing path P, and (b) the incremented flow based on P\par}
+
+A far-reaching consequence of Propositions 7.5 and 7.6 is the following theorem, due independently to Elias et al. (1956) and Ford and Fulkerson (1956).
+\par
+% Source PDF p. 171
+
+\par\medskip\noindent\textbf{Theorem 7.7 THE MAX-FLOW MIN-CUT THEOREM}
+
+In any network, the value of a maximum flow is equal to the capacity of a minimum cut.
+
+\textbf{Proof} Let f be a maximum flow. By Proposition 7.5, there can be no f-incrementing path. The theorem now follows from Proposition 7.6. \(\square\)
+
+The Max-Flow Min-Cut Theorem (7.7) shows that one can always demonstrate the optimality of a maximum flow simply by exhibiting a cut whose capacity is equal to the value of the flow. Many results in graph theory are straightforward consequences of this theorem, as applied to suitably chosen networks. Among these are two fundamental theorems due to K. Menger, discussed at the end of this chapter (Theorems 7.16 and 7.17). Other important applications of network flows are given in Chapter 16.
+\par
+

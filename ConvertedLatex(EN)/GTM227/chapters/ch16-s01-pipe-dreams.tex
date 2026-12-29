@@ -1,0 +1,102 @@
+\section*{16.1 Pipe dreams}\addcontentsline{toc}{section}{16.1 Pipe dreams}
+% Source PDF p. 321
+
+Combinatorics of Schubert polynomials—and as it will turn out in Section 16.4, of Schubert determinantal ideals—is governed by certain “drawings” of (partial) permutations. Consider a $k \times \ell$ grid of squares, with the box in row i and column j labeled $(i, j)$, as in a $k \times \ell$ matrix. If each box in the grid is covered with a square tile containing either + or $\not\sim$, then the tiled grid looks like a network of pipes. Each such tiling corresponds to a subset of the $k \times \ell$ rectangle, namely the set of its crossing tiles:
+
+\begin{center}\includegraphics[width=.76\linewidth,height=.52\textheight,keepaspectratio]{images/0688920442e988a56cf732cb4308e2ae8e087438d4e74710d1d2e420c004bb69.jpg}\end{center}
+
+We omit the square tile boundaries in the right-hand versions.
+\par
+% Source PDF p. 321
+
+\noindent\textbf{Definition 16.2} A $k \times \ell$ pipe dream is a tiling of the $k \times \ell$ rectangle by crosses + and elbow joints $\nearrow$. A pipe dream is reduced if each pair of pipes crosses at most once. The set $\mathcal{RP}(w)$ of reduced pipe dreams for a $k \times \ell$ partial permutation $w$ consists of those pipe dreams $D$ with $l(w)$ crossing tiles such that the pipe entering row $i$ exits from column $w(i)$.
+\par
+% Source PDF p. 321
+
+\noindent\textbf{Example 16.3} The long permutation $w_0 = n \ldots 321$ in $S_n$ has a unique $n \times n$ reduced pipe dream $D_0$, whose $+$ tiles fill the region strictly above the main antidiagonal, in spots $(i,j)$ with $i + j \leq n$. The right-hand pipe dream displayed before Definition 16.2 is $D_0$ for $n = 5$.
+\par
+% Source PDF p. 321
+
+\noindent\textbf{Example 16.4} The permutation w = 2143 has three reduced pipe dreams:
+
+\begin{center}\includegraphics[width=.76\linewidth,height=.52\textheight,keepaspectratio]{images/fe1688f1aacaeba11299ccdaea4d852b12bd1d2052eb3f45350b3783f91940db.jpg}\end{center}
+
+The permutation is written down the left edge of each pipe dream; thus each row is labeled with the destination of its pipe. Reduced pipe dreams for permutations are contained in $D_{0}$ (Exercise 16.1), so the crossing tiles only occur strictly above the main antidiagonal. Therefore we omit the wavy “sea” of elbow pipes below the main antidiagonal.
+
+If $\widetilde{w}$ is the minimal-length extension of a $k\times \ell$ partial permutation $w$ to an $n\times n$ permutation, then $\mathcal{RP}(w)$ is the set of $k\times \ell$ pipe dreams to which adding elbow tiles in the region $(n\times n)\smallsetminus (k\times \ell)$ yields a reduced pipe dream for $\widetilde{w}$. In other words, $\mathcal{RP}(w) = \mathcal{RP}(\widetilde{w})_{k\times \ell}$ consists of the restrictions to the northwest $k\times \ell$ rectangle of reduced pipe dreams for $\widetilde{w}$ (Exercise 16.2). Pipes can exit out of the east side of a pipe dream $D\in \mathcal{RP}(w)$, rather than out the top; when w is zero in row i, for example, this holds for the pipe entering row i.
+
+% Source PDF p. 322
+
+Although we always draw crossing tiles as some sort of cross (either “+” or “+”, the former with square tile boundary and the latter without), we often leave elbow tiles blank or denote them by dots, to minimize clutter.
+
+Here is an easy criterion, to be used in Theorem 16.11, for when removing a + from a pipe dream $D \in \mathcal{RP}(w)$ leaves a pipe dream in $\mathcal{RP}(\sigma_i w)$.
+\par
+% Source PDF p. 322
+
+\noindent\textbf{Lemma 16.5} Suppose that $D \in \mathcal{RP}(w)$, and let $j$ be a fixed column index with $(i + 1,j) \notin D$, but $(i,p) \in D$ for all $p \leq j$, and $(i + 1,p) \in D$ for all $p < j$. Then $l(\sigma_i w) < l(w)$, and if $D' = D \setminus (i,j)$, then $D' \in \mathcal{RP}(\sigma_i w)$.
+
+The hypotheses of the lemma say precisely that D looks like
+
+\begin{center}\includegraphics[width=.76\linewidth,height=.52\textheight,keepaspectratio]{images/4d1c0d126917d5fe07152833117958a9881e4219062d51adf414dc9e6fa46270.jpg}\end{center}
+
+at the left end of rows $i$ and $i + 1$ in $D$, and the $\pm$ to be deleted sits at $(i,j)$.
+
+\textit{Proof.} Removing $(i,j)$ only switches the exit points of the two pipes starting in rows i and $i+1$. Thus the pipe starting in row p of $D'$ exits out of column $\sigma_{i}w(p)$ for every row index p. No pair of pipes can cross twice in $D'$ because there are $l(\sigma_{i}w)=l(w)-1$ crossings. $□$
+\par
+% Source PDF p. 322
+
+\noindent\textbf{Definition 16.6} A chutable rectangle is a $2 \times r$ block $C$ of $\pm$ and $\nearrow$ tiles such that $r \geq 2$, and the only elbows in $C$ are its northwest, southwest, and southeast corners. Applying a chute move to a pipe dream $D$ is accomplished by placing a $\pm$ in the southwest corner of a chutable rectangle $C \subseteq D$ and removing the $\pm$ from the northeast corner of the same $C$.
+
+Heuristically, chuting looks like the following:
+
+\begin{center}\includegraphics[width=.76\linewidth,height=.52\textheight,keepaspectratio]{images/742cb76f1f944a30e097036168070a1d2e7e1de555c8c72d0cb468b1a19a660c.jpg}\end{center}
+
+\noindent\textbf{Lemma 16.7} Chuting $D \in \mathcal{RP}(w)$ yields another reduced pipe dream for $w$.
+
+\textit{Proof.} If two pipes intersect at the + in the northeast corner of a chutable rectangle C, then chuting that + only relocates the crossing point of those two pipes to the southwest corner of C. No other pipes are affected. $□$
+
+% Source PDF p. 323
+
+The rest of this section is devoted to a procedure generating all reduced pipe dreams. Given a $k \times \ell$ pipe dream D, row i of D is filled solidly with + tiles until the first elbow tile (or until the end of the row). In what follows, we need a notation for the column index of this first elbow:
+
+\[\adjustbox{max width=.99\linewidth}{$\displaystyle \operatorname{start} _ {i} (D) = \min \left(\{j \mid (i, j) \text {   is   an   elbow   tile   in   } D \} \cup \{k + 1 \}\right).$}\]
+\par
+% Source PDF p. 323
+
+\noindent\textbf{Definition 16.8} Let $D$ be a pipe dream, and fix a row index $i$. Suppose there is a smallest column index $j$ such that $(i + 1,j)$ is an elbow tile but $(i,p)$ is a $+$ tile in $D$ for all $p \leq j$. Construct the $m^{\text{th}}$ offspring of $D$ by 1. removing $(i,j)$, and then
+
+2. performing m-1 chute moves west of $\text{start}_{i}(D)$ from row i to row $i+1$. The $i^{th}$ mitosis operator sends a pipe dream $D \in \mathcal{RP}(w)$ to the set $\text{mitosis}_{i}(D)$ of its offspring. Write $\text{mitosis}_{i}(\mathcal{P}) = \bigcup_{D \in \mathcal{P}} \text{mitosis}_{i}(D)$ whenever P is a set of pipe dreams.
+
+The total number of offspring is the number of $\boxed{+}$ configurations in rows $i$ and $i + 1$ that are west of $\mathrm{start}_i(D)$. This number, which is allowed to equal zero (so $D$ is "barren"), equals 3 in the next example.
+\par
+% Source PDF p. 323
+
+\noindent\textbf{Example 16.9} The pipe dream D at left is a reduced pipe dream for w = 13865742. Applying mitosis $_{3}$ yields the indicated set of pipe dreams:
+
+\begin{center}\includegraphics[width=.76\linewidth,height=.52\textheight,keepaspectratio]{images/dadc4a615b897be64a02214b5bb7fcd3a91d19503a15237f7d5df817d2e4d7d4.jpg}\end{center}
+
+The three offspring on the right are listed in the order they are produced by successive chute moves.
+
+Mitosis can be reversed. Equivalently, “Parentage can be determined.”
+\par
+% Source PDF p. 323
+
+\noindent\textbf{Lemma 16.10} Fix a $k \times \ell$ partial permutation $w$, and suppose that $i < k$ satisfies $\sigma_i w < w$. Then every pipe dream $D' \in \mathcal{RP}(\sigma_i w)$ lies in $\mathrm{mitosis}_i(D)$ for some pipe dream $D \in \mathcal{RP}(w)$.
+
+\textit{Proof.} In column $\text{start}_{i+1}(D')$, rows i and $i+1$ in $D'$ look like $\square$, because otherwise one of two illegal things must happen: the pipes passing through the row i of column $\text{start}_{i+1}$ in $D'$ intersect again at the closest $\square$ column to the left in rows i and $i+1$ of $D'$, or the pipe entering row $i+1$ of $D'$ crosses the pipe entering row i of $D'$. This latter occurrence is illegal because $\sigma_{i}w < w$, so $\sigma_{i}w$ has no descent at i.
+
+Consequently, we can perform a sequence of inverse chute moves on $D'$, the first one with its northeast corner at $(i, \text{start}_{i+1}(D'))$, and the last with its west end immediately east of the solid $\boxplus$ part of rows $i$ and $i + 1$. These chute moves preserve the property of being in $\mathcal{RP}(\sigma_i w)$ by Lemma 16.7. Now adding the $\pm$ into row $i$ of the last vacated column yields a pipe dream $D$ whose pipes go to the correct destinations to be in $\mathcal{RP}(w)$ (see Lemma 16.5). That $D$ is reduced follows because it has $l(w)$ crossing tiles. That $D' \in \mathrm{mitosis}_i(D)$ is by construction.
+\par
+% Source PDF p. 324
+
+\noindent\textbf{Theorem 16.11} If w is a $k \times \ell$ partial permutation and i < k is a row index that satisfies $\sigma_{i}w < w$, then the set of reduced pipe dreams for $\sigma_{i}w$ is the disjoint union $\bigcup_{D \in \mathcal{RP}(w)} \text{mitosis}_{i}(D)$.
+
+\textit{Proof.} Lemmas 16.5 and 16.7 imply that $\operatorname{mitosis}_{i}(D) \subseteq \mathcal{RP}(\sigma_{i}w)$ whenever $D \in \mathcal{RP}(w)$, and Lemma 16.10 gives the reverse containment. That the union is disjoint (i.e., that $\operatorname{mitosis}_{i}(D) \cap \operatorname{mitosis}_{i}(D') = \varnothing$ if $D \neq D'$ are reduced pipe dreams for w) is easy to deduce directly from Definition 16.8. $□$
+\par
+% Source PDF p. 324
+
+\noindent\textbf{Corollary 16.12} Let w be an $n \times n$ permutation. If $w = \sigma_{i_{1}} \cdots \sigma_{i_{m}} w_{0}$ with $m = l(w_{0}) - l(w)$, then $\mathcal{RP}(w) = \text{mitosis}_{i_{m}} \cdots \text{mitosis}_{i_{1}}(D_{0})$.
+
+The previous corollary says that mitosis (irredundantly) generates all reduced pipe dreams for honest permutations. By replacing a partial permutation w with an extension $\widetilde{w}$ to a permutation, this implies that mitosis generates all reduced pipe dreams for w, with no restriction on w.
+\par
+

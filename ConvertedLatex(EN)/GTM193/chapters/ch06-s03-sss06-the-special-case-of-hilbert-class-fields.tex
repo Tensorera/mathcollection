@@ -1,0 +1,55 @@
+\subsubsection*{6.2.6 The Special Case of Hilbert Class Fields}
+
+In the special case of Hilbert class fields, we can modify the defining polynomial $P(X)$ so that in fact $P(X) \in \mathbb{Z}[X]$. We begin with the following theorem (see [Cor-Ros]).
+\par
+% Source PDF p. 325
+
+\noindent\textbf{Theorem 6.2.8.} Let $K$ be a number field such that $K / \mathbb{Q}$ is a cyclic extension, and let $L = K(1)$ be its Hilbert class field. There exists a number field $L_K$ (called a splitting field for $L$ ) such that $K \cap L_K = \mathbb{Q}$ and such that
+
+% Source PDF p. 326
+
+$L = KL_{K}$. In other words, there exists a relative defining polynomial for the Hilbert class field that belongs to $\mathbb{Q}[X]$.
+
+In particular, to give the Hilbert class field of a quadratic field, it is enough to give the field extension $L_{K}/Q$. Note that this theorem is trivially false if $K/Q$ is noncyclic (see Exercise 6).
+
+In the case of imaginary quadratic fields, complex multiplication methods such as the standard use of the j-function or Schertz's improved functions (see Theorem 6.3.7 below) directly give the field extension $L_{K}/Q$, since the defining polynomial of $K(1)/K$ belongs to Z[X].
+
+In the real quadratic case, however, Algorithm 6.2.6 really gives a defining polynomial $P_{2}(X) \in K[X]$ and not in $\mathbb{Z}[X]$ in general.
+
+To find a defining polynomial in $\mathbb{Z}[X]$, we use the following simple-minded yet efficient algorithm.
+
+\noindent\textbf{Algorithm 6.2.9} (Computation of $P(X) \in \mathbb{Z}[X]$ for Hilbert Class Fields). Given an irreducible polynomial $P_2(X) \in K[X]$ defining the Hilbert class field $K(1)$ of a real quadratic field $K$ of discriminant $D$, this algorithm computes a polynomial $P(X) \in \mathbb{Z}[X]$ that is irreducible in $K[X]$, a root of which also defines $K(1)/K$.
+
+1. [Compute absolute defining polynomial] Using Algorithm 2.1.11, compute an absolute defining polynomial $Q(X)$ for $K(1)/\mathbb{Q}$, set $h \leftarrow \deg(Q)/2 = [K(1):K] = |Cl(K)|$, and set $d(L) \leftarrow D^h$.
+
+2. [First use Polred] Using a polynomial reduction algorithm ([Coh0, Algorithm 4.4.11]) on the polynomial $Q$, find a list $\mathcal{L}_1$ of polynomials defining some subfields of $K(1)/\mathbb{Q}$, and set $j \leftarrow 0$ ( $j$ will be a pointer to the list $\mathcal{L}_1$ ).
+
+3. [Next element of $\mathcal{L}_1$ ] Set $j \leftarrow j + 1$. If $j > |\mathcal{L}_1|$, go to step 5. Otherwise, let $P(X)$ be the $j$ th polynomial in the list $\mathcal{L}_1$.
+
+4. [Test if suitable] Using Subalgorithm 6.2.10 below, test if the polynomial $P(X)$ is suitable. If it is, output $P(X)$ and terminate the algorithm. Otherwise go to step 3.
+
+5. [Find subfields] Using [Klu], find a list $L_{2}$ of polynomials defining all the subfields of $K(1)$ of degree h (see below), and set $j \leftarrow 0$ (j will be a pointer to the list $L_{2}$ ).
+
+6. [Next element of $\mathcal{L}_2$ ] Set $j \leftarrow j + 1$. If $j > |\mathcal{L}_2|$, output an error message saying that there is a bug in the algorithm and terminate. Otherwise, let $P(X)$ be the $j$ th polynomial in the list $\mathcal{L}_2$.
+
+7. [Test if suitable] Using Subalgorithm 6.2.10 below, test if the polynomial $P(X)$ is suitable. If it is, output $P(X)$ and terminate the algorithm. Otherwise, go to step 6.
+
+Subalgorithm 6.2.10 (Test if $P(X)$ is Suitable). Given a monic polynomial $P(X) \in \mathbb{Z}[X]$ irreducible in $\mathbb{Z}[X]$, this subalgorithm tests whether $P$ defines a number field $L_{K}$ over Q such that $L_{K} \cap K = Q$ and $KL_{K} = K(1)$. We use all the quantities computed in the main algorithm.
+
+% Source PDF p. 327
+
+1. [Easy case I] If $\deg(P) \neq h$, $P$ is not suitable and terminate.
+
+2. [Easy case II] If $h$ is odd, $P(X)$ is suitable and terminate. Otherwise, compute the discriminant $d(L_K)$ of the number field defined by $P(X)$. If $d(L) \neq d(L_K)^2$, $P(X)$ is suitable and terminate.
+
+3. [Harder case] (Here $P(X)$ is of degree $h$ and $d(L_K)^2 = d_L$.) Using [Coh0, Algorithm 3.6.4], check if $P(X)$ is irreducible in $K[X]$. If it is, $P(X)$ is suitable; otherwise, $P(X)$ is not suitable. Terminate the subalgorithm.
+
+\noindent\textbf{Proof.} (1). Main algorithm. We must find a subfield $L_{K}$ of $L = K(1)$ such that $L_{K} \cap Q = Q$ and $KL_{K} = L$; hence, in particular, $[L_{K} : Q] = [L : K] = h$. The Polred algorithm is a fast algorithm that gives h subfields of L (including the trivial subfields Q and L), hence we may hope to find the desired subfield $L_{K}$ among those given by Polred. This is the reason for which we begin by using it.
+
+If none of the number fields thus found is suitable, we have to use a more systematic procedure. One such procedure is to generate more subfields than h in the Polred algorithm (see Exercise 7), but this may be very costly. Another probably preferable procedure is to use an algorithm for finding subfields of given degree. We have not given any such algorithm in this book or in [Coh0] since it is quite technical, so I refer to [Klu] or to [Klu-Poh] for a detailed description.
+
+(2). Subalgorithm. As above, call $L_K$ the number field defined by a root of $P(X)$ (note that the polynomials given by Polred and by the subfield algorithm are all irreducible over $\mathbb{Q}$, but not necessarily over $K$ ). Clearly a necessary condition for $P(X)$ to be suitable is that $\deg(P) = h$. On the other hand, it is clear that if $\deg(P) = h$, then $P(X)$ is suitable if and only if $K \not\subset L_K$. If $h$ is odd, this is trivially the case. If $h$ is even and $K \subset L_K$, then $L / L_K$ is a subextension of $L / K$, hence is unramified (since $L = K(1)$ ), so $d(L) = d(L_K)^2$. Hence if this condition is not satisfied, $P(X)$ is suitable.
+
+Finally, if none of these simple criteria suffices to determine whether or not $P(X)$ is suitable, we factor $P(X)$ in K[X], and clearly $K \not\subset L_{K}$ if and only if $P(X)$ is irreducible in K[X]. \ensuremath{\square}
+\par
+

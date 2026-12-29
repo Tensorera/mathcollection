@@ -1,0 +1,424 @@
+\section*{2.6 Squarefree Decomposition of Polynomials}\addcontentsline{toc}{section}{2.6 Squarefree Decomposition of Polynomials}
+% Source PDF p. 117
+
+In this section, we will frequently make use of the fact that a polynomial ring over a field is a UFD, and that the notions of prime and irreducible elements coincide in UFD's.
+
+Let $R$ be a UFD and $0 \neq a \in R$ a non-unit of $R$. By Lemma 2.54, there exists a unit $u \in R$, pairwise non-associated, irreducible elements $p_1, \ldots, p_k \in R$, and positive natural numbers $\nu_1, \ldots, \nu_k$ with $a = up_1^{\nu_1} \cdots p_k^{\nu_k}$. We may now combine all factors that carry the same exponent and fill up the product with factors of the form $1^\nu (\nu \in \mathbb{N})$ to arrive at a representation of the form
+
+\[
+\fitformula{a = u b _ {1} b _ {2} ^ {2} b _ {3} ^ {3} \cdot \cdot \cdot b_ {m} ^ {m},}
+\]
+
+% Source PDF p. 118
+
+where $b_{1}, \ldots, b_{m}$ are pairwise relatively prime, and each of them is a product of irreducible elements that are pairwise relatively prime. This latter property can obviously also be expressed by saying that whenever $p^{s} \mid b_{i}$ with $p \in R$ irreducible, then $s \leq 1$. Yet another way of saying it is that $p^{2} \nmid b_{i}$ whenever $p \in R$ is irreducible.
+\par
+% Source PDF p. 118
+
+\noindent\textbf{Definition 2.74} Let $R$ be a UFD. An element $a \in R$ is called squarefree if $p^2 \nmid a$ whenever $p \in R$ is irreducible. Now let $0 \neq a$ be a non-unit of $R$. A squarefree decomposition of $a$ is a representation of the form
+
+\[
+\fitformula{a = u b _ {1} b _ {2} ^ {2} b _ {3} ^ {3} \cdot \dots \cdot b _ {m} ^ {m},}
+\]
+
+where $u \in R$ is a unit and $b_{1}, \ldots, b_{m} \in R$ are squarefree and pairwise relatively prime. The product $b_{1} \cdot \cdots \cdot b_{m}$ is then called a squarefree part of a.
+
+Note that by our definition, every unit of R is squarefree, because it is not divisible by any non-unit at all. The zero element of R, however, is not squarefree because it is divided by everything. The label “squarefree part of a” for the product $b_{1} \cdot \cdots \cdot b_{m}$ in the definition above suggests, quite strongly, that this product is squarefree. The next lemma says that this is indeed so.
+\par
+% Source PDF p. 118
+
+\noindent\textbf{Lemma 2.75} Let R be a UFD, and let $b_{1}, \ldots, b_{m} \in R$. Then the following are equivalent:
+
+(i) $b_{1},\ldots ,b_{m}$ are squarefree and pairwise relatively prime.
+
+(ii) The product $b = b_{1} \cdot \dots \cdot b_{m}$ is squarefree.
+
+\noindent\textit{Proof} Using the unique prime factor decomposition, it is easy to see that any $a \in R$ is squarefree iff it is either a unit or a product of pairwise relatively prime irreducible elements. Now if this is true for $b = b_{1} \cdots b_{m}$, then it is clearly true for each factor $b_{i}$. Conversely, if it is true for each $b_{i}$ and the $b_{i}$ are pairwise relatively prime, then it is true for their product b: if we write down the product of the prime factor decompositions of those $b_{i}$ that are not units, then there cannot occur a pair of associated prime factors, because these would either have to come from one factor $b_{i}$ or from two factors $b_{i}$ and $b_{j}$. $□$
+\par
+% Source PDF p. 118
+
+\noindent\textbf{Proposition 2.76} Let $R$ be a UFD, and let $0 \neq a \in R$. Then the following hold:
+
+(i) a has a squarefree decomposition in $R$.
+
+(ii) Whenever $a$ is not a unit and
+
+\[
+\fitformula{a = u b _ {1} b _ {2} ^ {2} b _ {3} ^ {3} \cdot \dots \cdot b _ {m} ^ {m} = v c _ {1} c _ {2} ^ {2} c _ {3} ^ {3} \cdot \dots \cdot c _ {n} ^ {n}}
+\]
+
+are squarefree decompositions of a with non-units $b_{m}$ and $c_{n}$, then $m = n$, and $b_{i}$ and $c_{i}$ are associated for $1 \leq i \leq n$.
+
+% Source PDF p. 119
+
+\noindent\textit{Proof} (i) If a is a unit, then it is its own squarefree decomposition. Otherwise, the discussion at the beginning of this section shows how to arrive at a squarefree decomposition of a.
+
+(ii) We manipulate each of the two given squarefree decompositions as follows.
+
+\- Combine all unit factors to one unit and move it up front.
+
+\- Write out each of the remaining factors, which must now be of the form $f^{s}$ with f squarefree and not a unit, in the form $f^{s} = p_{1}^{s} \cdots p_{r}^{s}$ with $p_{1}, \ldots, p_{r}$ irreducible and pairwise relatively prime.
+
+It is easy to see that we obtain two representations of a as discussed in Lemma 2.54. This means that up to order and unit factors, we are looking at the same prime factors and exponents, and this easily implies our claim. $□$
+
+We will continue our bad habit of speaking of the such-and-such if such-and-such is unique up to unit factors.
+
+In this section, we will show how one can compute squarefree decompositions (meaning find the individual $b_{i}$) in certain polynomial rings. From a theoretical point of view, one could show how to do the complete factorization into irreducible elements in these polynomial rings and then get squarefree decompositions as a by-product. However, the discussion of effective squarefree decompositions will provide us with quite a bit of mathematical insight that will be useful later. Moreover, it turns out that squarefree decompositions can be computed much faster directly. There are situations where one needs no more than the squarefree decomposition, and even if one is looking for the complete factorization, it is much more efficient to do the squarefree decomposition first and then factor each of the $b_{i}$, which then of course provides the complete factorization of the original input polynomial.
+\par
+% Source PDF p. 119
+
+\noindent\textbf{Definition 2.77} Let $R$ be a ring,
+
+\[
+\fitformula{f = \sum_ {i = 0} ^ {m} a _ {i} X ^ {i}}
+\]
+
+a polynomial in $R[X]$. Then the derivative $f'$ of $f$ is defined as
+
+\[
+\fitformula{f ^ {\prime} = \sum_ {i = 1} ^ {m} i \cdot a _ {i} X ^ {i - 1}.}
+\]
+
+(See Section 1.9 for the meaning of $i \cdot a_i$.)
+
+The following exercise is tedious but straightforward.
+\par
+% Source PDF p. 119
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 2.78} Let R be a ring and $f, g \in R[X]$. Show the following:
+
+% Source PDF p. 120
+
+(i) $(f + g)' = f' + g'$.
+
+(ii) $(fg)' = f'g + fg'$.
+
+(iii) $(f^{m})^{\prime} = m\cdot f^{\prime}f^{m - 1}$ for $m\in \mathbb{N}$. (Hint: This is easily proved from (ii).)
+
+(iv) $(f(g))' = f'(g) \cdot g'$. (Hint: Use (i)-(iii).)
+
+\end{exercise}
+
+Note that for $R = R$, the algebraic definition of the derivative is the same as the one that is used in calculus. However, derivatives have a way of behaving somewhat strangely when $\text{char}(R) \neq 0$, as the following two lemmas show.
+\par
+% Source PDF p. 120
+
+\noindent\textbf{Lemma 2.79} Let R be a domain and $f \in R[X]$. Then the following hold:
+
+(i) If $\operatorname{char}(R) = 0$, then $f' = 0$ iff $f$ is constant.
+
+(ii) If $\operatorname{char}(R) = p \neq 0$, then $f' = 0$ iff there exists $g \in R[X]$ with $f = g(X^p)$.
+
+\noindent\textit{Proof} Let $f = \sum_{i=0}^{m} a_i X^i$. Then we have
+
+\[
+\fitformula{f ^ {\prime} = \sum_ {i = 1} ^ {m} i \cdot a _ {i} X ^ {i - 1}.}
+\]
+
+We see that in the characteristic zero case, $f' = 0$ is equivalent to $a_i = 0$ for all $i > 0$. If $\text{char}(R) = p \neq 0$, then we conclude with Lemma 1.101 that $f' = 0$ is equivalent to $a_i = 0$ for all $i$ with $p \nmid i$, and so it is equivalent to $f$ being of the form
+
+\[
+\fitformula{f = \sum_ {i = 0} ^ {m ^ {\prime}} a _ {i p} X ^ {i p} = \sum_ {i = 0} ^ {m ^ {\prime}} a _ {i p} (X ^ {p}) ^ {i}. \quad \square}
+\]
+\par
+% Source PDF p. 120
+
+\noindent\textbf{Lemma 2.80} Let R be a domain with $\text{char}(R) = p \neq 0$, and let $f \in R[X]$. If $f = g^{p}$ for some $g \in R[X]$, then $f' = 0$. If, in addition, R is finite (and hence a field), then the converse is true too: $f' = 0$ implies that there exists $g \in R[X]$ with $g^{p} = f$.
+
+\noindent\textit{Proof} If $f = g^p$, then $f' = p \cdot g'g^{p-1} = 0$ by Lemma 1.101 and Exercise 2.20. Next, let $R$ be a finite field and assume that $f' = 0$. Then $f = g(X^p)$ for some $g \in R[X]$ by the previous lemma, say
+
+\[
+\fitformula{f = \sum_ {i = 0} ^ {m} a _ {i} (X ^ {p}) ^ {i}.}
+\]
+
+Since every element of $R$ has a $p$ th root by Lemma 1.107, we can write
+
+\[
+\fitformula{f = \sum_ {i = 0} ^ {m} b _ {i} ^ {p} (X ^ {i}) ^ {p} = \left(\sum_ {i = 0} ^ {m} b _ {i} X ^ {i}\right) ^ {p},}
+\]
+
+the latter equation being true by Lemma 1.106. $□$
+\par
+% Source PDF p. 121
+
+\noindent\textbf{Lemma 2.81} Let K be a field, $\text{char}(K) = p$, and assume that K is finite or p = 0. Let $f, q \in K[X]$ with q irreducible, k a positive integer such that $q^{k} \mid f$ but $q^{k+1} \nmid f$. Then the following hold:
+
+(i) If $p \nmid k$ (in particular, if $p = 0$), then $q^{k-1} \mid f'$ and $q^k \nmid f'$.
+
+(ii) If $p \mid k$, then $q^k \mid f'$.
+
+\noindent\textit{Proof} From $q^k \mid f$ and $q^{k+1} \nmid f$ we conclude that $f \neq 0$ and that there exists $g \in K[X]$ with $f = gg^k$ and $q \nmid g$. We obtain
+
+\[
+\fitformula{f ^ {\prime} = (g q ^ {k}) ^ {\prime} = g ^ {\prime} q ^ {k} + k \cdot g q ^ {\prime} q ^ {k - 1}.}
+\]
+
+If $p|k$, then the last summand is zero by Lemma 1.101, and we see that $q^k | f'$. Now assume that $p \nmid k$. It is obvious that $q^{k-1}$ must divide $f'$. If $p = 0$, then $q' \neq 0$ since $q$ is not a constant. If $p \neq 0$, then $q' \neq 0$ because $q$, being irreducible, is not a $p$ th power. We see that the last summand is not zero in either case. Assume for a contradiction that $q^k | f'$. Then $q|g'q + k \cdot gq'$. It follows that $q|k \cdot gq'$. Viewing $k \cdot gq'$ as $g(k \cdot q')$ and using the fact that $q$ is prime, we see that $q|g$ or $q|k \cdot q'$. The former contradicts an earlier conclusion, the latter is impossible since $\deg(k \cdot q') < \deg(q)$.
+
+Recall that by Proposition 2.56, the gcd of two elements a and b of a UFD can be produced by collecting all prime factors that a and b have in common, where associated ones are treated as equal. From this together with the last two lemmas, we obtain the following two results.
+\par
+% Source PDF p. 121
+
+\noindent\textbf{Lemma 2.82} Let K be a field with $\text{char}(K) = 0$, f a non-constant polynomial in $K[X]$, $f = cg_{1}g_{2}^{2} \cdot \cdots \cdot g_{m}^{m}$ the squarefree decomposition of f. Then
+
+\[
+\fitformula{\operatorname * {g c d} (f, f ^ {\prime}) = g _ {2} g _ {3} ^ {2} \cdot \dots \cdot g _ {m} ^ {m - 1},}
+\]
+
+and $f / \gcd(f, f') = cg_1g_2g_3 \cdot \cdots \cdot g_m$ is the squarefree part of $f$.
+\par
+% Source PDF p. 121
+
+\noindent\textbf{Lemma 2.83} Let K be a finite field with $\text{char}(K) = p \neq 0$, f a non-constant polynomial in $K[X]$, $f = cg_{1}g_{2}^{2} \cdot \cdots \cdot g_{m}^{m}$ the squarefree decomposition of f.
+
+(i) If $g_{i} = 1$ for all $i \notin p\mathbb{Z}$, i.e., if $f$ is a $p$ th power, then $f' = 0$.
+
+(ii) Otherwise,
+
+\[
+\fitformula{\gcd (f,f^{\prime}) = \prod_{\substack{1\leq i\leq m\\ i\in p\mathbb{Z}}}g_{i}^{i}\cdot \prod_{\substack{1\leq i\leq m\\ i\notin p\mathbb{Z}}}g_{i}^{i - 1}. \square}
+\]
+
+Before we show how to compute squarefree decompositions, we point out that—as so often happens with algorithmic problems—it is much easier to decide whether a given decomposition $f = cg_{1}g_{2}^{2} \cdots g_{m}^{m}$ of a polynomial is the squarefree one or not. What we must be able to decide is whether $g_{1} \cdot \cdots \cdot g_{m}$ is squarefree. We will show that over the kind of field that we are considering here, squarefreeness of f is equivalent to $\gcd(f, f') = 1$, a condition that can be decided by means of the Euclidean algorithm. One direction is actually true for an arbitrary field.
+\par
+% Source PDF p. 122
+
+\noindent\textbf{Lemma 2.84} Let $K$ be a field, and let $f \in K[X]$ with $\gcd(f, f') = 1$. Then $f$ is squarefree.
+
+\noindent\textit{Proof} Assume for a contradiction that $f$ is not squarefree. Then there exist $g, h \in K[X]$ with $g$ non-constant and $f = g^2 h$. It follows that
+
+\[
+\fitformula{f ^ {\prime} = 2 \cdot g g ^ {\prime} h + g ^ {2} h ^ {\prime},}
+\]
+
+and we see that $g$ is a common divisor of $f$ and $f'$.
+
+Using Lemmas 2.82 and 2.83, it is not hard to prove the following partial converse to the lemma above. (The case where f is constant is trivial.) Recall from Section 1.9 that fields of characteristic zero are necessarily infinite.
+\par
+% Source PDF p. 122
+
+\noindent\textbf{Lemma 2.85} Let K be a field such that either $\text{char}(K) = 0$ or K is finite, and let f be a squarefree polynomial in $K[X]$. Then $\gcd(f, f') = 1$. $□$
+
+It will be proved in Section 7.3 that this last lemma actually holds for a larger class of fields, and it will also be shown that it is not true over every field.
+\par
+% Source PDF p. 122
+
+\noindent\textbf{Proposition 2.86} Let K be a computable field such that either $\text{char}(K) = 0$ or K is finite. Then one can find an algorithm that computes the square-free decomposition of any non-constant polynomial in $K[X]$.
+
+\noindent\textit{Proof} Since constant factors, being units of $K[X]$, are irrelevant to the problem, we may divide the input polynomial by its highest coefficient and assume henceforth that all polynomials involved have highest coefficient 1. Let $f \in K[X]$ with squarefree decomposition $f = g_1g_2^2 \cdot \cdots \cdot g_m^m$. Assume first that $\text{char}(K) = 0$. Set $F_0 = f$, and for $1 \leq i \in \mathbb{N}$,
+
+\[
+\fitformula{F _ {i} = \operatorname * {g c d} (F _ {i - 1}, F _ {i - 1} ^ {\prime})}
+\]
+
+It is easy to see that there exists $1 \leq s \in \mathbb{N}$ with $F_{s+1} = 0$ and $F_i \neq 0$ for $0 \leq i \leq s$. Now if we set
+
+\[
+\fitformula{H _ {i} = F _ {i - 1} / F _ {i} \quad \text { for } \quad 1 \leq i \leq s,}
+\]
+
+then, in view of Lemma 2.82, the following self-explanatory diagram exhibits the desired algorithm for the computation of $g_1, \ldots, g_m$.
+
+\[
+\fitformula{\begin{array}{c c c c c c} F _ {0} = g _ {1} g _ {2} ^ {2} g _ {3} ^ {3} g _ {4} ^ {4} \dots & \longrightarrow & F _ {1} = g _ {2} g _ {3} ^ {2} g _ {4} ^ {3} \dots & \longrightarrow & F _ {2} = g _ {3} g _ {4} ^ {2} \dots & \longrightarrow \\ \downarrow & \swarrow & \downarrow & \swarrow & \downarrow & \swarrow \\ H _ {1} = g _ {1} g _ {2} g _ {3} g _ {4} \dots & & H _ {2} = g _ {2} g _ {3} g _ {4} \dots & & H _ {3} = g _ {3} g _ {4} \dots \\ \downarrow & \swarrow & \downarrow & \swarrow & \downarrow & \swarrow \\ g _ {1} & & g _ {2} & & g _ {3} \end{array}}
+\]
+
+% Source PDF p. 123
+
+Now assume that K is finite and $\text{char}(K) = p \neq 0$. We will define the $F_{i}$ as before, but in order to understand what we obtain, we arrange the factors $g_{i}$ of the squarefree decomposition not by ascending indices, but by the residue classes mod p that these belong to:
+
+\[
+\fitformula{f = (g _ {p} ^ {p} g _ {2 p} ^ {2 p} \dots) (g _ {1} g _ {p + 1} ^ {p + 1} g _ {2 p + 1} ^ {2 p + 1} \dots) (g _ {2} ^ {2} g _ {p + 2} ^ {p + 2} g _ {2 p + 2} ^ {2 p + 2} \dots) \dots (g _ {p - 1} ^ {p - 1} g _ {p + (p - 1)} ^ {p + (p - 1)} \dots).}
+\]
+
+Let $0 \leq s \leq p - 1$ be maximal with the property that there exists an index $i \in s + p\mathbb{Z}$ with $g_i \neq 1$. Then we have
+
+\[
+\fitformula{f = (g _ {p} ^ {p} g _ {2 p} ^ {2 p} \dots) (g _ {1} g _ {p + 1} ^ {p + 1} g _ {2 p + 1} ^ {2 p + 1} \dots) (g _ {2} ^ {2} g _ {p + 2} ^ {p + 2} g _ {2 p + 2} ^ {2 p + 2} \dots) \dots (g _ {s} ^ {s} g _ {p + s} ^ {p + s} \dots),}
+\]
+
+and the rightmost expression is not equal to 1. Lemma 2.83 tells us that upon taking the gcd of f and $f'$, those exponents that are a multiple of p will remain the same, while all others will go down by 1. If we now define $F_{i}$ for $0 \leq i \leq s$ as before, we obtain
+
+\[
+\fitformula{\begin{array}{l} F _ {0} = (g _ {p} ^ {p} g _ {2 p} ^ {2 p} \dots) (g _ {1} g _ {p + 1} ^ {p + 1} g _ {2 p + 1} ^ {2 p + 1} \dots) (g _ {2} ^ {2} g _ {p + 2} ^ {p + 2} g _ {2 p + 2} ^ {2 p + 2} \dots) \dots (g _ {s} ^ {s} \quad g _ {p + s} ^ {p + s} \qquad \dots) \\ F _ {1} = (g _ {p} ^ {p} g _ {2 p} ^ {2 p} \dots) \quad (g _ {p + 1} ^ {p} g _ {2 p + 1} ^ {2 p} \dots) (g _ {2} g _ {p + 2} ^ {p + 1} g _ {2 p + 2} ^ {2 p + 1} \dots) \dots (g _ {s} ^ {s - 1} g _ {p + s} ^ {p + (s - 1)} \dots) \\ F _ {2} = (g _ {p} ^ {p} g _ {2 p} ^ {2 p} \dots) \quad (g _ {p + 1} ^ {p} g _ {2 p + 1} ^ {2 p} \dots) \quad (g _ {p + 2} ^ {p} g _ {2 p + 2} ^ {2 p} \dots) \dots (g _ {s} ^ {s - 2} g _ {p + s} ^ {p + (s - 2)} \dots) \\ \vdots \\ F _ {s} = (g _ {p} ^ {p} g _ {2 p} ^ {2 p} \dots) \quad (g _ {p + 1} ^ {p} g _ {2 p + 1} ^ {2 p} \dots) \quad (g _ {p + 2} ^ {p} g _ {2 p + 2} ^ {2 p} \dots) \dots \qquad (g _ {p + s} ^ {p} \qquad \dots). \end{array}}
+\]
+
+Since $F_{s}$ is a $p$ th power, we get $F_{s}^{\prime} = 0$, while $F_{i} \neq 0$ for $0 \leq i \leq s$. In particular, when computing the $F_{i}$, we will find out what $s$ is. If $s = 0$ (i.e., if $f$ itself is a $p$ th power), then we continue at the paragraph marked (*) below, with $f_{L} = f$. Otherwise, we perform essentially the same computations as before in the characteristic zero case, setting $H_{i} = F_{i-1} / F_{i}$ for $1 \leq i \leq s$, and it is obvious that we get
+
+\[
+\fitformula{\begin{array}{c c} H _ {1} = (g _ {1} g _ {p + 1} g _ {2 p + 1} \dots) (g _ {2} g _ {p + 2} g _ {2 p + 2} \dots) \dots (g _ {s} g _ {p + s} g _ {2 p + s} \dots) \\ H _ {2} = & (g _ {2} g _ {p + 2} g _ {2 p + 2} \dots) \dots (g _ {s} g _ {p + s} g _ {2 p + s} \dots) \\ \vdots \\ H _ {s} = & (g _ {s} g _ {p + s} g _ {2 p + s} \dots). \end{array}}
+\]
+
+Setting $G_{i} = H_{i} / H_{i + 1}$ for $1 \leq i \leq s - 1$ and $G_{s} = H_{s}$ now gives us
+
+\[
+\fitformula{\begin{array}{r c l} G _ {1} & = & g _ {1} g _ {p + 1} g _ {2 p + 1} \dots \\ G _ {2} & = & g _ {2} g _ {p + 2} g _ {2 p + 2} \dots \\ & \vdots \\ G _ {s} & = & g _ {s} g _ {p + s} g _ {2 p + s} \dots . \end{array}}
+\]
+
+% Source PDF p. 124
+
+Going back to $F_{0}, \ldots, F_{s}$, we see that in passing from $F_{i}$ to $F_{i+1}$, it is precisely the factor $g_{i+1}$ that drops out, while everything else remains there, albeit with a possibly lower exponent. This means that if we set $Q_{i} = \gcd(G_{i}, F_{i})$ for $1 \leq i \leq s$, then the result will be
+
+\[
+\fitformula{\begin{array}{r c l} Q _ {1} & = & g _ {p + 1} g _ {2 p + 1} \dots \\ Q _ {2} & = & g _ {p + 2} g _ {2 p + 2} \dots \\ & \vdots \\ Q _ {s} & = & g _ {p + s} g _ {2 p + s} \dots . \end{array}}
+\]
+
+If we finally divide $Q_{1}, \ldots, Q_{s}$ out of $G_{1}, \ldots, G_{s}$, respectively, then we have isolated $g_{1}, \ldots, g_{s}$, and since we already knew that
+
+\[
+\fitformula{g _ {s + 1} = \dots = g _ {p - 1} = 1,}
+\]
+
+we have in fact isolated $g_{1}, \ldots, g_{p-1}$. Next, we form the product
+
+\[
+\fitformula{P _ {1} = g _ {1} Q _ {1} ^ {p} g _ {2} ^ {2} Q _ {2} ^ {p} \dots g _ {s} ^ {s} Q _ {s} ^ {p}}
+\]
+
+to obtain
+
+\[
+\fitformula{P _ {1} = (g _ {1} g _ {p + 1} ^ {p} g _ {2 p + 1} ^ {p} \dots) (g _ {2} ^ {2} g _ {p + 2} ^ {p} g _ {2 p + 2} ^ {p} \dots) \dots (g _ {s} ^ {s} g _ {p + s} ^ {p} g _ {2 p + s} ^ {p} \dots).}
+\]
+
+Now if we divide this out of the original $f$, setting $f_{1} = F_{0} / P_{1}$, then we get
+
+\[
+\fitformula{f _ {1} = (g _ {p} ^ {p} g _ {2 p} ^ {2 p} \dots) (g _ {p + 1} g _ {2 p + 1} ^ {p + 1} \dots) (g _ {p + 2} ^ {2} g _ {2 p + 2} ^ {p + 2} \dots) \dots (g _ {p + s} ^ {s} g _ {2 p + s} ^ {p + s} \dots).}
+\]
+
+We see that $\deg(f_1) < \deg(f)$, and we find ourselves in a position to make a recursive call of the procedure on $f_1$. Referring to the original call as the zeroth call, let us denote the polynomial on which the $k$ th call is made by $f_k$. It is clear that the $k$ th call will isolate the factors $g_{kp+1}, \ldots, g_{kp+(p-1)}$. We will thus eventually have isolated all those $g_i \neq 1$ with $p \nmid i$, say after $L-1$ calls. Then
+
+\[
+\fitformula{f _ {L} = g _ {p} ^ {p} g _ {2 p} ^ {2 p} g _ {3 p} ^ {3 p} \dots ,}
+\]
+
+and this will be made obvious to us by the fact that $f_{L}^{\prime} = 0$. If $f_{L} = 1$, we are done. It remains to treat the case $f_{L} \neq 1$.
+
+$(*)$ Since $f_{L} = g_{p}^{p}g_{2p}^{2p}g_{3p}^{3p}\dots$, we must have
+
+\[
+\fitformula{f _ {L} = \sum_ {i = 0} ^ {r} a _ {i} X ^ {i}}
+\]
+
+with $a_{i}=0$ unless p|i. Since K is a finite field of characteristic p, we can effectively extract a pth root from each $a_{i}$ (Lemma 1.107) and thus, by Lemma 1.106, write
+
+\[
+\fitformula{f _ {L} = \sum_ {i = 0} ^ {s} b _ {i} ^ {p} X ^ {i p} = \left(\sum_ {i = 0} ^ {s} b _ {i} X ^ {i}\right) ^ {p} = h ^ {p}}
+\]
+
+% Source PDF p. 125
+
+with $h = g_{p}g_{2p}^{2}g_{3p}^{3}$. Since the degree of h is less than that of $f_{L}$, a recursive call of the entire procedure on h must eventually terminate with a constant. $□$
+
+\begin{exercise}
+
+\noindent\textbf{Exercises 2.87} (i) Write a programming-style version of the algorithm displayed in the proof of Proposition 2.86 for the case $\operatorname{char}(K) = 0$.
+
+(ii) If you really enjoy writing computer programs, do the same for non-zero characteristic.
+
+\end{exercise}
+\par
+% Source PDF p. 125
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 2.88} If you have a computer algebra system at your disposal which computes derivatives and univariate polynomial gcd's, then compute the square-free decomposition in $\mathbb{Q}[X]$ of
+
+\[
+\fitformula{\begin{aligned}
+f ={}& 2X^{17}-9X^{16}-38X^{15}+329X^{14}-390X^{13}-2{,}898X^{12}+11{,}700X^{11}-{}\\
+&9{,}320X^{10}-44{,}792X^9+149{,}900X^8-187{,}976X^7+36{,}840X^6+{}\\
+&191{,}040X^5-230{,}384X^4+59{,}680X^3+74{,}592X^2-62{,}208X+13{,}824.
+\end{aligned}}
+\]
+
+\end{exercise}
+
+Our results thus far allow us to compute squarefree decompositions in $\mathbb{Q}[X]$ and $\mathbb{Z} / p\mathbb{Z}[X]$. The treatment of multivariate polynomials parallels that for gcd's.
+\par
+% Source PDF p. 125
+
+\noindent\textbf{Lemma 2.89} Let $R$ be a UFD, $f$ a non-constant polynomial in $R[X]$. Let
+
+\[
+\fitformula{\mathbf {c} (f) = u a _ {1} a _ {2} ^ {2} \cdot \dots \cdot a _ {k} ^ {k} \quad \text {and} \quad \operatorname{pp} (f) = v g _ {1} g _ {2} ^ {2} \cdot \dots \cdot g _ {m} ^ {m}}
+\]
+
+be the squarefree decompositions of $c(f)$ and $\mathrm{pp}(f)$ in R and R[X], respectively. Filling up with factors of the form $1^{i}$, we may assume that k = m. Then
+
+\[
+\fitformula{(u v) (a _ {1} g _ {1}) (a _ {2} g _ {2}) ^ {2} \cdot \dots \cdot (a _ {m} g _ {m}) ^ {m}}
+\]
+
+is a squarefree decomposition of $f$ in $R[X]$.
+
+\noindent\textit{Proof} The unique prime factor decomposition of $c(f)$ in R is the same as that in R[X] since $c(f)$ is a constant. The decomposition of $pp(f)$ in R[X] does not contain any constants since otherwise $pp(f)$ would not be primitive. The claim now follows from the definition of the squarefree decomposition as a partially combined prime factor decomposition. $□$
+\par
+% Source PDF p. 125
+
+\noindent\textbf{Lemma 2.90} Let R be a UFD, f a non-constant, primitive polynomial in R[X]. Let $f = ug_{1}g_{2}^{2} \cdot \cdots \cdot g_{m}^{m}$ be the squarefree decomposition of f in $Q_{R}[X]$. For $1 \leq i \leq m$, let $d_{i}$ be the product of all denominators of coefficients of $g_{i}$, and $h_{i} = \text{pp}(d_{i}g_{i}) \in R[X]$. Then there exists a unit $v \in R$ such that $f = vh_{1}h_{2}^{2} \cdot \cdots \cdot h_{m}^{m}$ is a squarefree decomposition of f in R[X].
+
+\noindent\textit{Proof} Since $g_{1}\cdot\cdots\cdot g_{m}$ is squarefree in $Q_{R}[X]$ and $g_{i}$ is associated to $h_{i}$ in $Q_{R}[X]$, $h_{1}\cdot\cdots\cdot h_{m}$ is still squarefree in $Q_{R}[X]$. By Corollary 2.62 (ii), every prime factor decomposition of $h_{1}\cdot\cdots\cdot h_{m}$ in R[X] is one in $Q_{R}[X]$, and $h_{1}\cdot\cdots\cdot h_{m}$, being primitive by the Gaussian lemma, cannot have any constant prime factors, so it is still squarefree in R[X]. It now suffices to find the unit v to make the equation $f = v h_{1} h_{2}^{2} \cdot \cdots \cdot h_{m}^{m}$ hold. We have $f = u g_{1} g_{2}^{2} \cdot \cdots \cdot g_{m}^{m}$, and if we multiply this by $d = d_{1} d_{2}^{2} \cdot \cdots \cdot d_{m}^{m}$, we get
+
+% Source PDF p. 126
+
+\[
+\fitformula{\begin{array}{r c l} d f & = & u d _ {1} g _ {1} (d _ {2} g _ {2}) ^ {2} \cdot \cdot \cdot (d _ {m} g _ {m}) ^ {m} \\ & = & u c h _ {1} h _ {2} ^ {2} \cdot \cdot \cdot h _ {m} ^ {m}, \end{array}}
+\]
+
+where
+
+\[
+\fitformula{c = \mathrm{c} (d _ {1} g _ {1}) \cdot (\mathrm{c} (d _ {2} g _ {2})) ^ {2} \cdot \dots \cdot (\mathrm{c} (d _ {m} g _ {m})) ^ {m}.}
+\]
+
+By the Gaussian lemma, $h_{1}h_{2}^{2}\cdot\cdots\cdot h_{m}^{m}$ is primitive. Since f is primitive too, there must be a unit v of R such that uc = vd. Substituting this in the above equation and cancelling d yields the desired result. $□$
+\par
+% Source PDF p. 126
+
+\noindent\textbf{Theorem 2.91} Let R be a computable ring which is a UFD, has characteristic zero, allows effective gcd computations, and for which an algorithm is known that computes the squarefree decomposition of any non-zero non-unit. Then one can find an algorithm that does the same in $R[X]$.
+
+\noindent\textit{Proof} Let f be a non-constant polynomial in R[X]. By the previous two lemmas, we may proceed as follows. First, we decompose f into content and primitive part, which is a gcd computation in R. Then we compute the squarefree decomposition of $c(f)$ in R and the one of $\mathrm{pp}(f)$ in $Q_{R}[X]$. The former is possible by assumption. The latter can be done by Proposition 2.86 since we have already convinced ourselves in the proof of Theorem 2.70 that $Q_{R}$ is a computable field, and it is easy to see that $Q_{R}[X]$ has again characteristic zero. The lifting of the squarefree decomposition of $\mathrm{pp}(f)$ from $Q_{R}[X]$ to R[X] as described in the previous lemma and the final combination of the two decompositions are trivially computable. $□$
+\par
+% Source PDF p. 126
+
+\noindent\textbf{Corollary 2.92} Let R be a computable ring with $\text{char}(R) = 0$. Assume further that R is either a field or a UFD which allows gcd computations and effective squarefree decompositions. Then one can find an algorithm that computes squarefree decompositions in $R[X_{1}, \ldots, X_{n}]$.
+
+\noindent\textit{Proof} We proceed by induction on n. If n = 1, then the claim is Proposition 2.86 or Theorem 2.91. If n > 1, then
+
+\[
+\fitformula{R [ X _ {1}, \dots , X _ {n} ] = R [ X _ {1}, \dots , X _ {n - 1} ] [ X _ {n} ],}
+\]
+
+and the claim follows from Theorem 2.91, Corollary 2.71, and Exercise 2.20 together with the induction hypothesis. $□$
+\par
+% Source PDF p. 126
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 2.93} Write down a programming-style version of the recursive algorithm that is implicit in the proof of Corollary 2.92.
+
+\end{exercise}
+
+By the above corollary, we can now do squarefree decompositions in all polynomial rings over Z and Q. In the case of Z, the algorithm is usually applied to primitive polynomials only, because the derivative-gcd technique that makes squarefree decompositions interesting cannot be applied to constants. We already mentioned that we can do squarefree decompositions in $\mathbb{Z} / p\mathbb{Z}[X]$ (Proposition 2.86). There is a problem though with multivariate polynomials over $\mathbb{Z} / p\mathbb{Z}$. The recursive method of Theorem 2.91 and Corollary 2.92 requires us to compute squarefree decompositions in $\mathbb{Z} / p\mathbb{Z}(X_1,\ldots ,X_{n - 1})[X_n]$. But the rational function field
+
+% Source PDF p. 127
+
+\[
+\fitformula{\mathbb {Z} / p \mathbb {Z} (X _ {1}, \dots , X _ {n - 1})}
+\]
+
+is an infinite field of characteristic $p$ to which Proposition 2.86 does not apply.
+\par
+% Source PDF p. 127
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 2.94} Is there anything one can do in the way of squarefree decompositions in $\mathbb{Z} / p\mathbb{Z}[X_1,\ldots ,X_n]$?
+
+\end{exercise}
+\par
+

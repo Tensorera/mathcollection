@@ -1,0 +1,236 @@
+\section*{4.8. KNUTH'S ALGORITHM}\addcontentsline{toc}{section}{4.8. KNUTH'S ALGORITHM}
+% Source PDF p. 182
+
+\medskip\noindent\textbf{Theorem 4.7.4}\quad  The map $\operatorname{ch}: R \to \Lambda$ is an isomorphism of algebras.
+
+\noindent\emph{Proof.} By Proposition 4.7.2, it suffices to check that products are preserved. If $\chi$ and $\psi$ are characters in $S_{n}$ and $S_{m}$, respectively, then using part 2 of Theorem 1.11.2 yields
+
+\[
+\begin{array}{rcl}\operatorname{ch}(\chi \cdot \psi) & = & \langle \chi \cdot \psi ,p\rangle^{\prime}\\ & = & \langle (\chi \otimes \psi)\uparrow^{\mathcal{S}_{n + m}},p\rangle^{\prime}\\ & = & \langle \chi \otimes \psi ,p\downarrow_{\mathcal{S}_ {n}\times \mathcal{S}_ {m}}\rangle^{\prime}\\ & = & \frac{1}{n!m!}\sum_{\pi \sigma \in \mathcal{S}_{n}\times \mathcal{S}_{m}}(\chi \otimes \psi)(\pi \sigma)p_{\pi \sigma}\\ & = & \frac{1}{n!m!}\sum_{\substack{\pi \in \mathcal{S}_{n}\\ \sigma \in \mathcal{S}_{m}}}\chi (\pi)\psi (\sigma)p_{\pi}p_{\sigma}\\ & = & \left[\frac{1}{n!}\sum_{\pi \in \mathcal{S}_{n}}\chi (\pi)p_{\pi}\right]\left[\frac{1}{m!}\sum_{\sigma \in \mathcal{S}_{m}}\psi (\sigma)p_{\sigma}\right]\\ & = & \operatorname{ch}(\chi)\operatorname{ch}(\psi).\\ \blacksquare \end{array}
+\]
+\par
+
+\section*{4.8 Knuth's Algorithm}\addcontentsline{toc}{section}{4.8 Knuth's Algorithm}
+% Source PDF p. 182
+
+Schensted [Sch 61] realized that his algorithm could be generalized to the case where the first output tableau is semistandard. Knuth [Knu 70] took this one step further, showing how to get a Robinson-Schensted map when both tableaux allow repetitions and thus making connection with the Cauchy identity [Lit 50, p. 103]. Many of the properties of the original algorithm are preserved. In addition, one obtains a new procedure that is dual to the first.
+
+Just as we are to allow repetitions in our tableaux, we must also permit them in our permutations.
+\par
+% Source PDF p. 182
+
+\medskip\noindent\textbf{Definition 4.8.1}\quad  A generalized permutation is a two-line array of positive integers
+
+\[
+\pi = \begin{array}{l l l l} i _ {1} & i _ {2} & \ldots & i _ {n} \\ j _ {1} & j _ {2} & \ldots & j _ {n} \end{array}
+\]
+
+whose columns are in lexicographic order, with the top entry taking precedence. Let $\hat{\pi}$ and $\check{\pi}$ stand for the top and bottom rows of $\pi$, respectively. The set of all generalized permutations is denoted by GP. \ensuremath{\blacksquare}
+
+Note that the lexicographic condition can be restated: $\hat{\pi}$ is weakly increasing and in $\tilde{\pi}$, $j_{k} \leq j_{k+1}$ whenever $i_{k} = i_{k+1}$. An example of a generalized permutation is
+
+\[
+\pi = \begin{array}{c c c c c c} 1 & 1 & 1 & 2 & 2 & 3 \\ 2 & 3 & 3 & 1 & 2 & 1 \end{array} .\tag{4.24}
+\]
+
+If $T$ is any tableau, then let $\text{cont } T$ be the content of $T$. If $\pi \in \mathrm{GP}$, then $\hat{\pi}$ and $\check{\pi}$ can be viewed as (one-rowed) tableaux, so their contents are defined. In the preceding example $\text{cont } \hat{\pi} = (3, 2, 1)$ and $\text{cont } \check{\pi} = (2, 2, 2)$.
+
+The Robinson-Schensted-Knuth correspondence is as follows.
+\par
+% Source PDF p. 183
+
+\medskip\noindent\textbf{Theorem 4.8.2}\quad  ([Knu 70]) There is a bijection between generalized permutations and pairs of semistandard tableaux of the same shape,
+
+\[
+\pi \stackrel {\mathrm{R-S-K}} {\longleftrightarrow} (T, U)
+\]
+
+such that $\operatorname{cont} \check{\pi} = \operatorname{cont} T$ and $\operatorname{cont} \hat{\pi} = \operatorname{cont} U$.
+
+\noindent\emph{Proof.} “ $\pi \stackrel{R-S-K}{\longrightarrow}(T,U)$ ” We form, as before, a sequence of tableau pairs
+
+\[
+(T _ {0}, U _ {0}) = (\phi , \phi), (T _ {1}, U _ {1}), (T _ {2}, U _ {2}), \dots , (T _ {n}, U _ {n}) = (T, U),
+\]
+
+where the elements of $\tilde{\pi}$ are inserted into the T's and the elements of $\hat{\pi}$ are placed in the U's. The rules of insertion and placement are exactly the same as for tableaux without repetitions. Applying this algorithm to the preceding permutation, we obtain
+
+\[
+\begin{array}{l l} T _ {i}: & \phi , 2, 2 3, 2 3 3, 1 3 3, 1 2 3, 1 1 3 \\ & 2 3 2 2 = T, \\ & 3 \\ U _ {i}: & \phi , 1, 1 1, 1 1 1, 1 1 1, 1 1 1, 1 1 1, 1 1 1 \\ & 2 2 2 = U. \\ & 3 \end{array}
+\]
+
+It is easy to verify that the insertion rules ensure semistandardness of $T$. Also, $U$ has weakly increasing rows because $\hat{\pi}$ is weakly increasing. To show that $U$ 's columns strictly increase, we must make sure that no two equal elements of $\hat{\pi}$ can end up in the same column. But if $i_k = i_{k+1} = i$ in the upper row, then we must have $j_k \leq j_{k+1}$. This implies that the insertion path for $j_{k+1}$ will always lie strictly to the right of the path for $j_k$, which implies the desired result. Note that we have shown that all elements equal to $i$ are placed in $U$ from left to right as the algorithm proceeds.
+
+$\left(T, U\right)^{\mathrm{K} - \mathrm{S} - \mathrm{R}}\pi$ Proceed as in the standard case. One problem is deciding which of the maximum elements of $U$ corresponds to the last insertion. But from the observation just made, the rightmost of these maxima is the correct choice with which to start the deletion process.
+
+We also need to verify that the elements removed from T corresponding to equal elements in U come out in weakly decreasing order. This is an easy exercise left to the reader. \ensuremath{\blacksquare}
+
+Knuth's original formulation of this algorithm had a slightly different point of departure. Just as one can consider a permutation as a matrix of zeros and ones, generalized permutations can be viewed as matrices with nonnegative integral entries. Specifically, with each $\pi \in \mathrm{GP}$, we can associate a matrix of $M = M(\pi)$ with $(i,j)$ entry
+
+$M_{i,j} =$ the number of times $\binom{i}{j}$ occurs as a column of $\pi$.
+
+% Source PDF p. 184
+
+Our example permutation has
+
+\[
+M (\pi) = \left( \begin{array}{c c c} 0 & 1 & 2 \\ 1 & 1 & 0 \\ 1 & 0 & 0 \end{array} \right).
+\]
+
+We can clearly reverse this process, so we have a bijection
+
+\[
+\pi \longleftrightarrow M
+\]
+
+between GP and $\operatorname{Mat} = \operatorname{Mat}(\mathbf{N})$, the set of all matrices with nonnegative integral entries and no final rows or columns of zeros (which contribute nothing to $\pi$). Note that in translating from $\pi$ to M, the number of i's in $\hat{\pi}$ (respectively, the number of j's in $\tilde{\pi}$) becomes the sum of row i (respectively, column j) of M. Thus Theorem 4.8.2 can be restated.
+\par
+% Source PDF p. 184
+
+\medskip\noindent\textbf{Corollary 4.8.3}\quad  There is a bijection between matrices $M \in Mat$ and pairs of semistandard tableaux of the same shape,
+
+\[
+M \stackrel {{\mathrm{R} - \mathrm{S} - \mathrm{K}}} {{\longleftrightarrow}} (T, U),
+\]
+
+such that cont T and cont U give the vectors of column and row sums, respectively, of M. \ensuremath{\blacksquare}
+
+To translate these results into generating functions, we use two sets of variables, $x = \{x_{1}, x_{2}, \ldots\}$ and $y = \{y_{1}, y_{2}, \ldots\}$. Let the weight of a generalized permutation $\pi$ be
+
+\[
+\mathrm{wt} \pi = \mathbf {x} ^ {\hat {\pi}} \mathbf {y} ^ {\check {\pi}} = \mathbf {x} ^ {\mathrm{cont} \hat {\pi}} \mathbf {y} ^ {\mathrm{cont} \check {\pi}}.
+\]
+
+To illustrate, the permutation in (4.24) has
+
+\[
+\mathrm{wt} \pi = x _ {1} ^ {3} x _ {2} ^ {2} x _ {3} y _ {1} ^ {2} y _ {2} ^ {2} y _ {3} ^ {2}.
+\]
+
+If the column $\binom{i}{j}$ occurs $k$ times in $\pi$, then it gives a contribution of $x_{i}^{k}y_{j}^{k}$ to the weight. Thus the generating function for generalized permutations is
+
+\[
+\sum_ {\pi \in \mathrm{GP}} \operatorname{wt} \pi = \prod_ {i, j \geq 1} \sum_ {k \geq 0} x _ {i} ^ {k} y _ {j} ^ {k} = \prod_ {i, j \geq 1} \frac {1}{1 - x _ {i} y _ {j}}.
+\]
+
+As for tableau pairs $(T,U)$, let
+
+\[
+\operatorname{wt} (T, U) = \mathbf {x} ^ {U} \mathbf {y} ^ {T} = \mathbf {x} ^ {\text { cont } U} \mathbf {y} ^ {\text { cont } T}
+\]
+
+as in equation (4.8). Restricting to pairs of the same shape,
+
+\[
+\sum_ {\operatorname{sh} T = \operatorname{sh} U} \operatorname{wt} (T, U) = \sum_ {\lambda} \left(\sum_ {\operatorname{sh} U = \lambda} \mathbf {x} ^ {U}\right) \left(\sum_ {\operatorname{sh} T = \lambda} \mathbf {y} ^ {T}\right) = \sum_ {\lambda} s _ {\lambda} (\mathbf {x}) s _ {\lambda} (\mathbf {y}).
+\]
+
+Since the Robinson-Schensted-Knuth map is weight preserving, we have given a proof of Cauchy's formula.
+\par
+% Source PDF p. 185
+
+\medskip\noindent\textbf{Theorem 4.8.4}\quad  ([Lit 50]) We have
+
+\[
+\sum_ {\lambda} s _ {\lambda} (\mathbf {x}) s _ {\lambda} (\mathbf {y}) = \prod_ {i, j \geq 1} \frac {1}{1 - x _ {i} y _ {j}}. \text { \ensuremath{\blacksquare} }
+\]
+
+Note that just as the Robinson-Schensted correspondence is gotten by restricting Knuth's generalization to the case where all entries are distinct, we can obtain
+
+\[
+n! = \sum_ {\lambda \vdash n} (f ^ {\lambda}) ^ {2}
+\]
+
+by taking the coefficient of $x_{1}\cdots x_{n}y_{1}\cdots y_{n}$ on both sides of Theorem 4.8.4.
+
+Because the semistandard condition does not treat rows and columns uniformly, there is a second algorithm related to the one just given. It is called the dual map. (This is a different notion of “dual” from the one introduced in Chapter 3, e.g., Definition 3.6.8.) Let GP' denote all those permutations in GP where no column is repeated. These correspond to the 0–1 matrices in Mat.
+\par
+% Source PDF p. 185
+
+\medskip\noindent\textbf{Theorem 4.8.5}\quad  ([Knu 70]) There is a bijection between $\pi \in \mathrm{GP}'$ and pairs $(T,U)$ of tableaux of the same shape with $T,U^{t}$ semistandard,
+
+\[
+\pi \stackrel {R - S - K ^ {\prime}} {\longleftrightarrow} (T, U),
+\]
+
+such that cont $\check{\pi} = \text{cont } T$ and cont $\hat{\pi} = \text{cont } U$.
+
+\noindent\emph{Proof.} “ $\pi^{\mathrm{R-S-K}'}(T,U)$ ” We merely replace row insertion in the R-S-K correspondence with a modification of column insertion. This is done by insisting that at each stage the element entering a column displaces the smallest entry greater than or equal to it. For example,
+
+\[
+c _ {2} \left( \begin{array}{c c c} 1 & 1 & 3 \\ 2 & 3 \\ 3 \end{array} \right) = \begin{array}{c c c c} 1 & 1 & 3 & 3 \\ 2 & 2 \\ 3 \end{array} .
+\]
+
+Note that this is exactly what is needed to ensure that T will be column-strict. The fact that U will be row-strict follows because a subsequence of $\tilde{\pi}$ corresponding to equal elements in $\hat{\pi}$ must be strictly increasing (since $\pi \in GP'$).
+
+“ $(T,U)^{\mathrm{K-S-R}^{\prime}}\pi$ ” The details of the step-by-step reversal and verification that $\pi\in GP^{\prime}$ are routine. \ensuremath{\blacksquare}
+
+Taking generating functions with the same weights as before yields the dual Cauchy identity.
+\par
+% Source PDF p. 185
+
+\medskip\noindent\textbf{Theorem 4.8.6}\quad  ([Lit 50]) We have
+
+\[
+\sum_ {\lambda} s _ {\lambda} (\mathbf {x}) s _ {\lambda^ {\prime}} (\mathbf {y}) = \prod_ {i, j \geq 1} (1 + x _ {i} y _ {j}),
+\]
+
+where $\lambda'$ is the conjugate of $\lambda$.
+
+% Source PDF p. 186
+
+Most of the results of Chapter 3 about Robinson-Schensted have generalizations for the Knuth map. We survey a few of them next.
+
+Taking the inverse of a permutation corresponds to transposing the associated permutation matrix. So the following strengthening of Schützenberger's Theorem 3.6.6 should come as no surprise.
+\par
+% Source PDF p. 186
+
+\medskip\noindent\textbf{Theorem 4.8.7}\quad  If $M \in \mathrm{Mat}$ and $M \stackrel{\mathrm{R - S - K}}{\longleftrightarrow} (T,U)$, then
+
+\[
+M ^ {t} \stackrel {{\mathrm{R-S-K}}} {{\longleftrightarrow}} (U, T). \blacksquare
+\]
+
+We can also deal with the reversal of a generalized permutation. Row and modified column insertion commute as in Proposition 3.2.2. So we obtain the following analogue of Theorem 3.2.3.
+\par
+% Source PDF p. 186
+
+\medskip\noindent\textbf{Theorem 4.8.8}\quad  If $\pi \in \mathrm{GP}$, then $T(\check{\pi}^r) = T'(\check{\pi})$, where $T'$ denotes modified column insertion.
+
+The Knuth relations become
+
+replace $xzy$ by $zxy$ if $x \leq y < z$
+
+and
+
+replace yxz by yzx if $x < y \leq z$.
+\par
+% Source PDF p. 186
+
+\medskip\noindent\textbf{Theorem 3.4.3}\quad  remains true.
+\par
+% Source PDF p. 186
+
+\medskip\noindent\textbf{Theorem 4.8.9}\quad  ([Knu 70]) A pair of generalized permutations are Knuth equivalent if and only if they have the same T-tableau. \ensuremath{\blacksquare}
+
+Putting together the last two results, we can prove a stronger version of Greene's theorem.
+\par
+% Source PDF p. 186
+
+\medskip\noindent\textbf{Theorem 4.8.10}\quad  ([Gre 74]) Given $\pi \in \mathrm{GP}$, let $\operatorname{sh} T(\pi) = (\lambda_1, \lambda_2, \ldots, \lambda_l)$ with conjugate $(\lambda_1', \lambda_2', \ldots, \lambda_m')$. Then for any $k$, $\lambda_1 + \lambda_2 + \cdots + \lambda_k$ and $\lambda_1' + \lambda_2' + \cdots + \lambda_k'$ give the lengths of the longest weakly $k$-increasing and strictly $k$-decreasing subsequences of $\pi$, respectively.
+
+For the jeu de taquin, we need to break ties when the two elements of T adjacent to the cell to be filled are equal. The correct choice is forced on us by semistandardness. In this case, both the forward and backward slides always move the element that changes rows rather than the one that would change columns. The fundamental results of Schützenberger continue to hold (see Theorems 3.7.7 and 3.7.8).
+\par
+% Source PDF p. 186
+
+\medskip\noindent\textbf{Theorem 4.8.11}\quad  ([Scü 76]) Let T and U be skew semistandard tableaux. Then T and U have Knuth equivalent row words if and only if they are connected by a sequence of slides. Furthermore, any such sequence bringing them to normal shape results in the first output tableau of the Robinson-Schensted-Knuth correspondence. \ensuremath{\blacksquare}
+
+% Source PDF p. 187
+
+Finally, we can define dual equivalence, $\cong$, in exactly the same way as before (Definition 3.8.2). The result concerning this relation, analogous to Proposition 3.8.1 and Theorem 3.8.8, needed for the Littlewood-Richardson rule is the following.
+\par
+% Source PDF p. 187
+
+\medskip\noindent\textbf{Theorem 4.8.12}\quad  If $T$ and $U$ are semistandard of the same normal shape, then $T \cong U$.
+\par
+

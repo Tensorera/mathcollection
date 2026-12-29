@@ -1,0 +1,425 @@
+\chapter*{1. Basics of cyclic homology}\addcontentsline{toc}{chapter}{1. Basics of cyclic homology}\markboth{1. Basics of cyclic homology}{1. Basics of cyclic homology}
+% Source PDF p. 312
+
+In this chapter, we introduce the reader to the homology theory for algebras known as cyclic homology. As we shall see in the next section, cyclic homology may be viewed as the “linearization” of K-theory, in the same sense in which the matrix ring $M_{n}(R)$ is the “linearization” of the general linear group $GL(n, R)$. For motivation, it is useful to think of the case where the ring R is R or C. Then $GL(n, R)$ is a Lie group, and the space $BGL(n, R)^{+}$ giving rise to the higher K-groups is by its construction an H-space whose homology agrees with the homology of this Lie group (never mind for the moment that we are forgetting the topology!). On the other hand, one of the basic principles of Lie theory is that the best way to study Lie groups (which are “non-linear” objects) is often by way of their Lie algebras (which can be studied using linear algebra). For example, it is a famous result that for any compact Lie group G with Lie algebra g, the topological cohomology $H^{\bullet}(G; \mathbb{R})$ (here we are just thinking of G as a space and ignoring the group structure) is canonically isomorphic to the Lie algebra cohomology $H^{\bullet}(\mathfrak{g}; \mathbb{R})$, which can at least in principle be computed using only finite-dimensional linear algebra. This suggests that some construction with the Lie algebra $M_{n}(R)$ of $GL(n, R)$ ought to yield a reasonable approximation to the K-theory of R, at least in the limit as $n \to \infty$. While the actual construction of cyclic homology and of the Chern character which relates it to K-theory is a bit roundabout, this philosophy turns out to be basically correct.
+
+Hochschild Homology. Cyclic homology is in fact a modification of a better-known homology theory for algebras, known as Hochschild homology. We begin by defining the latter, and then by discussing the definition(s) of cyclic homology and the relationship between the two homology theories. The connection with K-theory will be saved for the next section of this chapter.
+
+% Source PDF p. 313
+
+\par\smallskip\noindent\textbf{6.1.1. Definition.} Let k be a commutative ring and let R be a k-algebra. (In practice, k will usually be either Z, in which case R is just an arbitrary ring, or a field. While it is possible to generalize the theory to the non-unital case, we will always assume here that R has an identity.) We write $R^{\otimes n}$ for
+
+\[
+\fitmath{\underbrace {R \otimes_ {k} R \cdots \otimes_ {k} R} _ {n \text {factors}}.}
+\]
+
+The Hochshild homology of $R$ (here $k$ is understood, since it plays a role in the definition) is by definition the homology $HH_{\bullet}(R)$ of the complex
+
+\[
+\fitmath{C _ {\bullet} (R): \quad \dots \xrightarrow {b _ {n + 2}} R ^ {\otimes n + 2} \xrightarrow {b _ {n + 1}} R ^ {\otimes n + 1} \xrightarrow {b _ {n}} R ^ {\otimes n} \xrightarrow {b _ {n - 1}} \dots \xrightarrow {b _ {1}} R,}
+\]
+
+where $R^{\otimes n + 1}$ occurs in degree $n$ and the boundary map $b$ is the $k$-linear map defined by the formula
+
+\[
+\fitmath{b _ {n} \left(a _ {0} \otimes a _ {1} \otimes \dots \otimes a _ {n}\right) = b _ {n} ^ {\prime} \left(a _ {0} \otimes a _ {1} \otimes \dots \otimes a _ {n}\right) + (- 1) ^ {n} \left(a _ {n} a _ {0} \otimes a _ {1} \otimes \dots \otimes a _ {n - 1}\right),}\tag{6.1.2}
+\]
+
+where
+
+\[
+\fitmath{b _ {n} ^ {\prime} (a _ {0} \otimes a _ {1} \otimes \dots \otimes a _ {n}) = \sum_ {i = 0} ^ {n - 1} (- 1) ^ {i} a _ {0} \otimes \dots \otimes a _ {i} a _ {i + 1} \otimes \dots \otimes a _ {n}.}
+\]
+
+Since the differential is k-linear, $HH_{i}(R)$ is a k-module for each i (though usually not an R-module). It is useful to note, however, that if R is commutative, $b'$ and b commute with multiplication by R on the left, so $HH_{i}(R)$ is an R-module.
+
+The fact that $b^2 = 0$ is fairly easy to check here, since we can rewrite $b_n$ as $\sum_{i=0}^{n} (-1)^i d_i^n$, where
+
+\[
+\fitmath{d _ {i} ^ {n} (a _ {0} \otimes a _ {1} \otimes \dots \otimes a _ {n}) = \left\{ \begin{array}{l l} a _ {0} \otimes \dots \otimes a _ {i} a _ {i + 1} \otimes \dots \otimes a _ {n}, & i <   n, \\ a _ {n} a _ {0} \otimes a _ {1} \otimes \dots \otimes a _ {n - 1}, & i = n. \end{array} \right.}
+\]
+
+Then
+
+\[
+\fitmath{b _ {n - 1} \circ b _ {n} = \left(\sum_ {j = 0} ^ {n - 1} (- 1) ^ {j} d _ {j} ^ {n - 1}\right) \circ \left(\sum_ {i = 0} ^ {n} (- 1) ^ {i} d _ {i} ^ {n}\right) = \sum_ {i = 0} ^ {n} \sum_ {j = 0} ^ {n - 1} (- 1) ^ {i + j} d _ {j} ^ {n - 1} \circ d _ {i} ^ {n},}
+\]
+
+but for $j < i$,
+
+\[
+\fitmath{d _ {j} ^ {n - 1} \circ d _ {i} ^ {n} = d _ {i - 1} ^ {n - 1} \circ d _ {j} ^ {n},}\tag{6.1.3}
+\]
+
+so each term occurs twice with opposite signs.
+
+This rather ad hoc definition has an explanation which makes it seem somewhat more canonical.
+
+% Source PDF p. 314
+
+\par\smallskip\noindent\textbf{6.1.4. Proposition.} Let $k$ be a commutative ring and let $R$ be a $k$-algebra which is projective as a module over $k$ (this is of course automatic if $k$ is a field). The Hochschild homology $HH_{\bullet}(R)$ is just $\operatorname{Tor}_{\bullet}^{R \otimes_k R^{\mathrm{op}}}(R, R)$, where $R^{\mathrm{op}}$ denotes $R$ with multiplication reversed, and we identify two-sided $R$-modules with left or right modules for $R \otimes_k R^{\mathrm{op}}$.
+
+\noindent\textit{Proof.} Clearly we can think of right R-modules as left $R^{op}$-modules and of left R-modules as right $R^{op}$-modules, and thus of two-sided R-modules as left or right modules for $R \otimes_{k} R^{op}$. Thus R is both a left and a right module over $R \otimes_{k} R^{op}$. To compute $\operatorname{Tor}_{\bullet}^{R \otimes_{k} R^{\mathrm{op}}} (R, R)$, we need to choose a projective resolution over $R \otimes_{k} R^{op}$ of one copy of R, then tensor this resolution over $R \otimes_{k} R^{op}$ with another copy of R, and take the homology of the resulting complex.
+
+First let's verify that
+
+\[
+\fitmath{B _ {\bullet} (R): \quad \dots \xrightarrow {b _ {n + 2} ^ {\prime}} R ^ {\otimes n + 2} \xrightarrow {b _ {n + 1} ^ {\prime}} R ^ {\otimes n + 1} \xrightarrow {b _ {n} ^ {\prime}} R ^ {\otimes n} \xrightarrow {b _ {n - 1} ^ {\prime}} \dots \xrightarrow {b _ {1} ^ {\prime}} R,}
+\]
+
+with $b'$ defined as in (6.1.2), is a projective resolution of R in the category of right $R \otimes_{k} R^{op}$-modules. Here the right action of $x \otimes y \in R \otimes_{k} R^{op}$ on $(a_{0} \otimes a_{1} \otimes \cdots \otimes a_{n}) \in R^{\otimes n+1}$ is given by
+
+\[
+\fitmath{\left(a _ {0} \otimes a _ {1} \otimes \dots \otimes a _ {n}\right) \cdot (x \otimes y) = y a _ {0} \otimes a _ {1} \otimes \dots \otimes a _ {n} x.}
+\]
+
+It is obvious that $b'$ commutes with the module action, and $(b')^{2}=0$ by another application of (6.1.3). Furthermore, since R is projective as a module over k, so are its tensor powers, and we see that
+
+\[
+\fitmath{R ^ {\otimes n} \cong (1 \otimes R ^ {\otimes n - 2} \otimes 1) \cdot (R \otimes_ {k} R ^ {\mathrm{op}})}
+\]
+
+is projective over $R \otimes_k R^{\mathrm{op}}$ for $n \geq 2$. So we need only show that $B_{\bullet}(R)$ is acyclic. For this we show it is chain-contractible as a complex of $k$-modules (recall Definition 1.7.2). Define $s_{n-1}: R^{\otimes n} \to R^{\otimes n+1}$ by
+
+\[
+\fitmath{s _ {n - 1} \left(a _ {0} \otimes a _ {1} \otimes \dots \otimes a _ {n - 1}\right) = 1 \otimes a _ {0} \otimes a _ {1} \otimes \dots \otimes a _ {n - 1}.}\tag{6.1.5}
+\]
+
+This is $k$-linear (though not $R \otimes_k R^{\mathrm{op}}$-linear) and it's easy to check that $sb' + b's = id$, so $B_{\bullet}(R)$ is acyclic. Thus we have a projective resolution of $R$.
+
+Now we can compute $\operatorname{Tor}_{\bullet}^{R\otimes_k R^{\mathrm{op}}}(R, R)$ as the homology of
+
+\[
+\fitmath{B _ {\bullet} (R) \otimes_ {R \otimes_ {k} R ^ {\mathrm{op}}} R}
+\]
+
+(where we first knock off the final $R$ from $B_{\bullet}(R)$). The $n$-th term of this complex is
+
+\[
+\fitmath{R ^ {\otimes n + 2} \otimes_ {R \otimes_ {k} R ^ {\mathrm{op}}} R = (1 \otimes R ^ {\otimes n - 2} \otimes 1) \cdot (R \otimes_ {k} R ^ {\mathrm{op}}) \otimes_ {R \otimes_ {k} R ^ {\mathrm{op}}} R = R ^ {\otimes n + 1},}
+\]
+
+% Source PDF p. 315
+
+and the differential is given by
+
+\[
+\fitmath{\begin{array}{r l} & a _ {0} \otimes a _ {1} \otimes \dots \otimes a _ {n} \cong (a _ {0} \otimes a _ {1} \otimes \dots \otimes a _ {n} \otimes 1) \otimes_ {R \otimes_ {k} R ^ {\mathrm{op}}} 1 \\ & \qquad \mapsto b _ {n + 1} ^ {\prime} (a _ {0} \otimes a _ {1} \otimes \dots \otimes a _ {n} \otimes 1) \otimes_ {R \otimes_ {k} R ^ {\mathrm{op}}} 1 \\ & \qquad = b _ {n} ^ {\prime} (a _ {0} \otimes a _ {1} \otimes \dots \otimes a _ {n}) \\ & \qquad \qquad + (- 1) ^ {n} (a _ {0} \otimes a _ {1} \otimes \dots \otimes a _ {n}) \otimes_ {R \otimes_ {k} R ^ {\mathrm{op}}} 1 \\ & \qquad = b _ {n} ^ {\prime} (a _ {0} \otimes a _ {1} \otimes \dots \otimes a _ {n}) \\ & \qquad \qquad + (- 1) ^ {n} (a _ {n} a _ {0} \otimes a _ {1} \otimes \dots \otimes a _ {n - 1}) \\ & \qquad = d _ {n} (a _ {0} \otimes a _ {1} \otimes \dots \otimes a _ {n}). \end{array}}
+\]
+
+Thus our complex for computing $\operatorname{Tor}_{\bullet}^{R \otimes_k R^{\mathrm{op}}}(R, R)$ is just $C_{\bullet}(R)$, and the result follows. $\square$
+
+\par\smallskip\noindent\textbf{6.1.6. Corollary.} If R = k is a commutative ring (viewed as an algebra over itself), $HH_{0}(R) = R$ and $HH_{i}(R) = 0$ for i > 0. For a general k-algebra, $HH_{0}(R) = R/[R, R]$. (Here [R, R] denotes the k-submodule of R generated by commutators.) If R is a commutative k-algebra, then $HH_{1}(R) \cong \Omega_{\mathrm{ab}}^{1}(R)$, the universal k-module on elements $a_{1} da_{2}$, where $a_{1}, a_{2} \in R$, subject to the relations that $a_{1} da_{2}$ is k-bilinear in $a_{1}$ and $a_{2}$ and that $a_{2} \mapsto da_{2}$ is a k-linear derivation. (The subscript “ab” here is to distinguish this from a variant of this construction to be introduced in Definition 6.1.38 below.)
+
+\noindent\textit{Proof.} For any $k$-algebra $R$, $HH_0(R)$ is by definition just $R / b_1(R^{\otimes 2})$, and $b_{1}(a_{0}\otimes a_{1}) = a_{0}a_{1} - a_{1}a_{0} = [a_{0},a_{1}]$. So $HH_0(R) = R / [R,R]$. If $R$ is commutative this is simply $R$. And if $R = k$, $R\otimes_k R^{\mathrm{op}} = R$. Since $R$ is projective as a module over itself, the higher Tor's vanish.
+
+As for the statement about $HH_{1}(R)$ in the commutative case, we have already noted that $b_{1} \equiv 0$ if R is commutative, so in this case
+
+\[
+\fitmath{\begin{array}{c} H H _ {1} (R) = (R \otimes_ {k} R) / \operatorname{im} b _ {2} \\ = (R \otimes_ {k} R) / \operatorname{span} \left\{a _ {0} a _ {1} \otimes a _ {2} - a _ {0} \otimes a _ {1} a _ {2} + a _ {2} a _ {0} \otimes a _ {1} \right| \\ a _ {0},   a _ {1},   a _ {2} \in R \}. \end{array}}
+\]
+
+Note that
+
+\[
+\fitmath{1 \otimes a _ {1} a _ {2} \equiv a _ {1} \otimes a _ {2} + a _ {2} \otimes a _ {1} \mod \operatorname{im} b _ {2}.}
+\]
+
+Hence if we write $a_{1} da_{2}$ for the image in the quotient of $a_{1} \otimes a_{2}$, then the fact that we have divided out by the image of $b_{2}$ means exactly that we are requiring $a_{2} \mapsto da_{2}$ to be a k-linear derivation. $\square$
+
+\par\smallskip\noindent\textbf{6.1.7. Examples.} (a) Let $R = k[t]$ be a polynomial ring in one variable. This is free over $k$ (with basis the monomials $t^i$), hence certainly $k$-projective. Also $R = R^{\mathrm{op}}$ (since $R$ is commutative) and $R \otimes_k R^{\mathrm{op}} \cong k[t, s]$. As a $k[t, s]$-module, $R$ is just $k[t, s] / (t - s)$. So
+
+\[
+\fitmath{k [ t, s ] \xrightarrow {(t - s)} k [ t, s ] \twoheadrightarrow R}
+\]
+
+% Source PDF p. 316
+
+is a $R \otimes_k R^{\mathrm{op}}$-projective resolution of $R$, and thus $HH_1(R) \cong HH_0(R) \cong R$, $HH_i(R) = 0$ for $i > 1$.
+
+(b) Another perhaps more interesting example is $R = k[t]/(t^{2})$, sometimes called the algebra of dual numbers over k. Here R is free of rank 2 over k and $R \otimes_{k} R^{\mathrm{op}} = S \cong k[t, s]/(t^{2}, s^{2})$. As a module over this ring S, R is $S/(t - s)$, but, this time, multiplication by t - s on S has a non-zero kernel (the ideal generated by $t + s$). For computing the Tor-group, we can use the periodic S-projective resolution
+
+\[
+\fitmath{\dots \rightarrow S \xrightarrow {(t - s)} S \xrightarrow {(t + s)} S \xrightarrow {(t - s)} S \twoheadrightarrow R.}
+\]
+
+Tensoring this with $R$ gives the complex
+
+\[
+\fitmath{\dots \rightarrow R \stackrel {0} {\rightarrow} R \stackrel {2 t} {\rightarrow} R \stackrel {0} {\rightarrow} R,}
+\]
+
+from which we see that $HH_{i}(R) \cong R$ for all i if $k \supseteq F_{2}$, while $HH_{i}(R)$ has rank 1 over k for all i > 0 if 2 is invertible in k.
+
+Just as with K-theory, one also has relative groups for pairs $(R, I)$, where I is a two-sided ideal in R, and a long exact sequence relating the relative groups to the absolute groups.
+
+\par\smallskip\noindent\textbf{6.1.8. Definition.} Let k be a commutative ring and let R be a k-algebra, I a two-sided ideal in R. There is an obvious surjective map of chain complexes $C_{\bullet}(R) \to C_{\bullet}(R/I)$. We denote the kernel by $C_{\bullet}(R, I)$ and its homology groups by $HH_{\bullet}(R, I)$. By Theorem 1.7.6, there is a long exact sequence, called the long exact sequence of the pair $(R, I)$:
+
+\[
+\fitmath{\begin{array}{r l} \dots \to H H _ {n + 1} (R / I) & \xrightarrow {\partial} H H _ {n} (R, I) \to H H _ {n} (R) \\ & \to H H _ {n} (R / I) \xrightarrow {\partial} H H _ {n - 1} (R, I) \to \dots . \end{array}}
+\]
+
+\par\smallskip\noindent\textbf{6.1.9. Examples.} Let $R = k[t]$ be a polynomial ring in one variable, and let $I = (t)$. Then $R/I \cong k$ and so by the results of Corollary 6.1.6 and Example 6.1.7(a), together with the long exact sequence of 6.1.8, $HH_{i}(R, I)$ vanishes for i > 1 and is isomorphic to R when i = 1, to I (the kernel of the map $R \to R/I$) for i = 0. Similarly, $HH_{0}(R, I)$ can always be identified with I when R is commutative.
+
+When $R = k[t] / (t^2)$ and $I = (t)$, again $R / I \cong k$. Now Example 6.1.7(b) together with the long exact sequence of 6.1.8 shows that $HH_i(R, I)$ is non-zero for all $i$. For instance, if 2 is invertible in $k$, $HH_i(R, I)$ has rank 1 over $k$ for all $i \geq 0$.
+
+Cyclic Homology. While it will turn out that there are natural maps $K_{i}(R) \to HH_{i}(R)$ which can be used in the study of K-theory, these are rarely close to being isomorphisms. (For instance, if R is commutative, then regardless of the choice of the ground ring k, we have $HH_{0}(R) = R$, which usually bears no resemblance to $K_{0}(R)$. Furthermore, though k and k[t] have the same K-theory if k is regular, we have seen that the Hochschild homology of these two algebras is different in degree 1.) To get something closer to K-theory, we need to introduce the cyclic homology groups. These were originally defined by Connes (in two different ways, one fairly computational [Connes1] and one more in the spirit of homological algebra [Connes2]), by Loday and Quillen [LodayQuil], and by Feigin and Tsygan (see especially [Tsy]). The theory has since been simplified and reworked, especially by Hood and Jones [HoodJones]. Aside from the original papers, good sources are the short survey by Cartier [Cartier] (quite readable but a little out of date) and the very comprehensive book of Loday [LodayCH].
+
+% Source PDF p. 317
+
+\par\smallskip\noindent\textbf{6.1.10. Definition.} Let $k$ be a commutative ring and let $R$ be a $k$-algebra. We retain the notation of Definition 6.1.1. Let $t_n: R^{\otimes n+1} \to R^{\otimes n+1}$ be defined by
+
+\[
+\fitmath{t _ {n} \left(a _ {0} \otimes a _ {1} \otimes \dots \otimes a _ {n}\right) = (- 1) ^ {n} \left(a _ {n} \otimes a _ {0} \otimes a _ {1} \otimes \dots \otimes a _ {n - 1}\right).}
+\]
+
+Note that $(t_{n})^{n+1}=1$, so that $t_{n}$ gives rise to an action of a cyclic group of order $n+1$ on $R^{\otimes n+1}$. (This is the origin of the name “cyclic homology.”) The linear operator $N_{n}=1+t_{n}+(t_{n})^{2}+\cdots+(t_{n})^{n}$ is called the norm operator on $R^{\otimes n+1}$. We also introduce the map $B_{n}:R^{\otimes n+1}\to R^{\otimes n+2}$ defined by $B_{n}=(1-t_{n+1})\circ s_{n}\circ N_{n}$, where $s_{n}$ is as defined in (6.1.5). The cyclic double complex $CC_{\bullet\bullet}(R)$ of R is the diagram
+
+\[
+\fitmath{\begin{array}{c c c c c c c c} & & \vdots & & \vdots & & \vdots \\ & & \Big \downarrow b _ {3} & & \Big \downarrow - b _ {3} ^ {\prime} & & \Big \downarrow b _ {3} \\ j = 2 & & \dots \xleftarrow {N _ {2}} R ^ {\otimes 3} \xleftarrow {1 - t _ {2}} R ^ {\otimes 3} \xleftarrow {N _ {2}} R ^ {\otimes 3} \xleftarrow {1 - t _ {2}} & \dots \\ & & \Big \downarrow b _ {2} & & \Big \downarrow - b _ {2} ^ {\prime} & & \Big \downarrow b _ {2} \\ j = 1 & & \dots \xleftarrow {N _ {1}} R ^ {\otimes 2} \xleftarrow {1 - t _ {1}} R ^ {\otimes 2} \xleftarrow {N _ {1}} R ^ {\otimes 2} \xleftarrow {1 - t _ {1}} & \dots \\ & & \Big \downarrow b _ {1} & & \Big \downarrow - b _ {1} ^ {\prime} & & \Big \downarrow b _ {1} \\ j = 0 & & \dots \xleftarrow {N _ {0}} R \xleftarrow {1 - t _ {0}} R \xleftarrow {N _ {0}} R \xleftarrow {1 - t _ {0}} & \dots , \end{array}}
+\]
+
+in which the even-numbered vertical columns are copies of the Hochschild complex $C_{\bullet}(R)$ of (6.1.1), and the odd-numbered vertical columns are similar but with b replaced by $-b'$ (recall (6.1.2) for the definitions). The horizontal rows consist of alternating copies of N and 1-t; note from Exercise 4.1.25 that these rows are complexes from which one can compute the homology of the cyclic group action on $R^{\otimes n+1}$.
+
+\par\smallskip\noindent\textbf{6.1.11. Lemma.} The cyclic double complex $CC_{\bullet\bullet}(R)$ of Definition 6.1.10 is a true “double complex,” in that the rows and columns are chain complexes (of k-modules) and each square anticommutes.
+
+\noindent\textit{Proof.} We've already observed that the horizontal rows are complexes (for computing cyclic group homology) and that the even-numbered vertical rows are complexes (for computing Hochschild homology). The odd-numbered vertical rows are not only complexes but in fact exact, since up to sign, they are copies of the acyclic complex $B_{\bullet}(R)$ from the proof of Proposition 6.1.4. So we need to check the relations
+
+% Source PDF p. 318
+
+\[
+\fitmath{b _ {n} \circ (1 - t _ {n}) = (1 - t _ {n - 1}) \circ b _ {n} ^ {\prime}, \quad b _ {n} ^ {\prime} \circ N _ {n} = N _ {n - 1} \circ b _ {n}.}
+\]
+
+We go back to the definitions
+
+\[
+\fitmath{\begin{array}{c} b _ {n} = \sum_ {i = 0} ^ {n} (- 1) ^ {i} d _ {i} ^ {n}, \\ b _ {n} ^ {\prime} = \sum_ {i = 0} ^ {n - 1} (- 1) ^ {i} d _ {i} ^ {n}, \\ d _ {i} ^ {n} (a _ {0} \otimes a _ {1} \otimes \dots \otimes a _ {n}) = \left\{ \begin{array}{l l} a _ {0} \otimes \dots \otimes a _ {i} a _ {i + 1} \otimes \dots \otimes a _ {n}, & i <   n, \\ a _ {n} a _ {0} \otimes a _ {1} \otimes \dots \otimes a _ {n - 1}, & i = n. \end{array} \right. \end{array}}
+\]
+\par
+% Source PDF p. 318
+
+Thus $d_0^n \circ t_n = (-1)^n d_n^n$, and for $i < n - 1$,
+
+\[
+\fitmath{\begin{array}{r l} & t _ {n - 1} \circ d _ {i} ^ {n} (a _ {0} \otimes a _ {1} \otimes \dots \otimes a _ {n}) = t _ {n - 1} (a _ {0} \otimes \dots \otimes a _ {i} a _ {i + 1} \otimes \dots \otimes a _ {n}) \\ & \qquad = (- 1) ^ {n - 1} (a _ {n} \otimes a _ {0} \otimes \dots \otimes a _ {i} a _ {i + 1} \otimes \dots), \\ & d _ {i + 1} ^ {n} \circ t _ {n} (a _ {0} \otimes a _ {1} \otimes \dots \otimes a _ {n}) = (- 1) ^ {n} d _ {i + 1} ^ {n} (a _ {n} \otimes a _ {0} \otimes a _ {1} \otimes \dots \otimes a _ {n - 1}) \\ & \qquad = (- 1) ^ {n} (a _ {n} \otimes a _ {0} \otimes \dots \otimes a _ {i} a _ {i + 1} \otimes \dots) \\ & \qquad = - t _ {n - 1} \circ d _ {i} ^ {n} (a _ {0} \otimes a _ {1} \otimes \dots \otimes a _ {n}). \end{array}}
+\]
+
+Similarly,
+
+\[
+\fitmath{\begin{array}{r l} & t _ {n - 1} \circ d _ {n - 1} ^ {n} (a _ {0} \otimes a _ {1} \otimes \dots \otimes a _ {n}) = t _ {n - 1} (a _ {0} \otimes a _ {1} \otimes \dots \otimes a _ {n - 1} a _ {n}) \\ & \qquad = (- 1) ^ {n - 1} (a _ {n - 1} a _ {n} \otimes a _ {0} \otimes \dots \otimes a _ {n - 2}), \\ & d _ {n} ^ {n} \circ t _ {n} (a _ {0} \otimes a _ {1} \otimes \dots \otimes a _ {n}) = (- 1) ^ {n} d _ {n} ^ {n} (a _ {n} \otimes a _ {0} \otimes a _ {1} \otimes \dots \otimes a _ {n - 1}) \\ & \qquad = (- 1) ^ {n} (a _ {n - 1} a _ {n} \otimes a _ {0} \otimes \dots \otimes a _ {n - 2}) \\ & \qquad = - t _ {n - 1} \circ d _ {n - 1} ^ {n} (a _ {0} \otimes a _ {1} \otimes \dots \otimes a _ {n}). \end{array}}
+\]
+
+Thus
+
+\[
+\fitmath{\begin{array}{r l} & b _ {n} \circ (1 - t _ {n}) = \sum_ {i = 0} ^ {n} (- 1) ^ {i} d _ {i} ^ {n} \circ (1 - t _ {n}) \\ & \qquad = \left(\sum_ {i = 0} ^ {n} (- 1) ^ {i} d _ {i} ^ {n}\right) - \sum_ {i = 0} ^ {n} (- 1) ^ {i} d _ {i} ^ {n} \circ t _ {n} \\ & \qquad = b _ {n} ^ {\prime} + (- 1) ^ {n} d _ {n} ^ {n} - (- 1) ^ {n} d _ {n} ^ {n} - \sum_ {i = 1} ^ {n} (- 1) ^ {i} \left(- t _ {n - 1} \circ d _ {i - 1} ^ {n}\right) \\ & \qquad = b _ {n} ^ {\prime} - \sum_ {i = 0} ^ {n - 1} (- 1) ^ {i} t _ {n - 1} \circ d _ {i} ^ {n} \\ & \qquad = b _ {n} ^ {\prime} - t _ {n - 1} b _ {n} ^ {\prime} = (1 - t _ {n - 1}) \circ b _ {n} ^ {\prime}. \end{array}}
+\]
+
+% Source PDF p. 319
+
+This proves the first of the desired relations. As for the other, note first that
+
+\[
+\fitmath{\begin{array}{r l} & {d _ {i} ^ {n} \circ t _ {n} ^ {j} = (d _ {i} ^ {n} \circ t _ {n}) \circ t _ {n} ^ {j - 1}} \\ & {\qquad = \left\{ \begin{array}{l l} (t _ {n - 1} \circ d _ {i - 1} ^ {n}) \circ t _ {n} ^ {j - 1}, & i > 0, \\ (- 1) ^ {n} d _ {n} ^ {n} \circ t _ {n} ^ {j - 1}, & i = 0, \end{array} \right.} \\ & {\qquad = \left\{ \begin{array}{l l} (- 1) ^ {j} t _ {n - 1} ^ {j} \circ d _ {i - j} ^ {n}, & j \leq i, \\ (- 1) ^ {i} t _ {n - 1} ^ {i} \circ d _ {0} ^ {n} \circ t _ {n} ^ {j - i}, & j > i, \end{array} \right.} \\ & {\qquad = \left\{ \begin{array}{l l} (- 1) ^ {j} t _ {n - 1} ^ {j} \circ d _ {i - j} ^ {n}, & j \leq i, \\ (- 1) ^ {i + n} t _ {n - 1} ^ {i} \circ d _ {n} ^ {n} \circ t _ {n} ^ {j - i - 1}, & j > i, \end{array} \right.} \\ & {\qquad = \left\{ \begin{array}{l l} (- 1) ^ {j} t _ {n - 1} ^ {j} \circ d _ {i - j} ^ {n}, & j \leq i, \\ (- 1) ^ {n + j + 1} t _ {n - 1} ^ {j - 1} \circ d _ {i + n - j + 1} ^ {n}, & j > i. \end{array} \right.} \end{array}}
+\]
+
+Thus
+
+\[
+\fitmath{\begin{array}{l} b _ {n} ^ {\prime} \circ N _ {n} = \sum_ {i = 0} ^ {n - 1} \sum_ {j = 0} ^ {n - 1} (- 1) ^ {i} d _ {i} ^ {n} \circ t _ {n} ^ {j} \\ \qquad = \left(\sum_ {0 \leq j \leq i \leq n - 1} (- 1) ^ {i + j} t _ {n - 1} ^ {j} \circ d _ {i - j} ^ {n}\right) \\ \qquad + \sum_ {0 \leq i <   j \leq n - 1} (- 1) ^ {n + i + j - 1} t _ {n - 1} ^ {j - 1} \circ d _ {i + n - j + 1} ^ {n} \\ \qquad = \left(\sum_ {j = 0} ^ {n - 1} t _ {n - 1} ^ {j}\right) \circ \left(\sum_ {i \leq j} (- 1) ^ {n + i + j} d _ {i + n - j} ^ {n} + \sum_ {i \geq j} (- 1) ^ {i + j} d _ {i - j} ^ {n}\right) \\ \qquad = N _ {n - 1} \circ b _ {n}. \quad \square \end{array}}
+\]
+
+Now we're ready to define cyclic homology. There are various versions, depending on whether one chooses the double complex of Definition 6.1.10 to live in the first quadrant, in the upper half-plane, or mostly in the second quadrant.
+
+\par\smallskip\noindent\textbf{6.1.12. Definition.} Let k be a commutative ring and let R be a k-algebra. The cyclic homology $HC_{\bullet}(R)$ (which implicitly depends on the choice of the ground ring k as well) is the homology of the total complex associated to the cyclic double complex $CC_{\bullet\bullet}(R)$ of R, chosen to live in the first quadrant. (The notation HC, which is starting to become standard, stands for the French “homologie cyclique.”) In other words, $HC_{\bullet}(R)$ is the homology of the chain complex (concentrated in non-negative degrees) whose term in degree n is
+
+\[
+\fitmath{\bigoplus_{\substack{i + j = n\\ i,j\geq 0}}CC_{i,j}(R) = \bigoplus_{j = 0}^{n}R^{\otimes j + 1},}\tag{6.1.13}
+\]
+
+% Source PDF p. 320
+
+and whose boundary map is the sum of all the maps in the diagram of (6.1.10) from something of total degree n to something of total degree n-1. (Lemma 6.1.11 guarantees that this boundary map has square = 0.) In particular,
+
+\[
+\fitmath{\begin{array}{r l} & H C _ {0} (R) = R / \left\{\mathrm{im} \left(b _ {1} \colon R ^ {\otimes 2} \to R\right) + \mathrm{im} \left(1 - t _ {0} \colon R \to R\right) \right\} \\ & \qquad = R / [ R, R ] \cong H H _ {0} (R). \end{array}}
+\]
+
+(Since $t_0$ is the identity map on $R$, $\operatorname{im}(1 - t_0) = 0$.) Similarly, because of the fact that the bottom row of the double complex of Definition 6.1.10 is acyclic, $CC_{1,0}$ doesn't contribute to $HC_1(R)$, and
+
+\[
+\fitmath{\begin{array}{l} H C _ {1} (R) = \\ \quad \ker \left(b _ {1} \colon R ^ {\otimes 2} \to R\right) / \left\{\mathrm{im} \left(b _ {2} \colon R ^ {\otimes 3} \to R ^ {\otimes 2}\right) + \mathrm{im} \left(1 - t _ {1} \colon R ^ {\otimes 2} \to R ^ {\otimes 2}\right) \right\}, \end{array}}
+\]
+
+which is the quotient of $HH_{1}(R)$ by the image of the map which is the quotient of $HH_{1}(R)$ by the image of the map induced by $1 - t_{1}$. We will get to the general relationship between $HC_{\bullet}(R)$ and $HH_{\bullet}(R)$ shortly.
+
+We will also need certain modifications of $HC_{\bullet}(R)$ known as $HC_{\bullet}^{-}(R)$ and as $HP_{\bullet}(R)$ (the notation HP stands for the French “homologie [cyclique] périodique”). To define HP, we use the same construction as for HC, but dropping the condition that $i \geq 0$ and replacing $\bigoplus$ by $\prod$ in (6.1.13) (this makes a difference since one now has infinitely many terms with the same total degree). In other words, $HP_{\bullet}(R)$ is the homology of the chain complex whose term in degree n is
+
+\[
+\fitmath{\prod_ {j = 0} ^ {\infty} C C _ {n - j, j} (R) = \prod_ {j = 0} ^ {\infty} R ^ {\otimes j + 1}.}\tag{6.1.14}
+\]
+
+This complex is obviously periodic with period 2, as only the parity of n matters, and thus $HP_{\bullet}(R)$ is called the periodic cyclic homology of R. Finally, $HC_{\bullet}^{-}(R)$ is the homology of the subcomplex of this complex where we only take terms with $i \leq 1$, in other words, the homology of the chain complex whose term in degree n is
+
+\[
+\fitmath{\prod_ {j \geq n - 1} ^ {\infty} C C _ {n - j, j} (R) = \prod_ {j = \max (n - 1, 0)} ^ {\infty} R ^ {\otimes j + 1}.}\tag{6.1.15}
+\]
+
+\par\smallskip\noindent\textbf{6.1.16. Example.} Suppose R = k, the commutative ground ring. Then $R^{\otimes n+1} \cong k$, generated as a k-module by $1 \otimes 1 \otimes \cdots \otimes 1$, so $t_n$ is multiplication by $(-1)^n$. Thus $1 - t_n$ is 0 for n even, multiplication by 2 for n odd, and $N_n$ is multiplication by $n + 1$ for n even, 0 for n odd. Similarly, $b_n' = \sum_{j=0}^{n-1} (-1)^n$ and $b_n = \sum_{j=0}^{n} (-1)^n$. Thus $b_n = 0$ for n odd and $b_n' = 0$
+
+% Source PDF p. 321
+
+for $n$ even. So $CC_{\bullet \bullet}(k)$ collapses to
+
+\par\noindent\makebox[\linewidth]{\adjustbox{max width=.97\linewidth,max totalheight=.65\textheight}{\includegraphics{images/972ae01216526ae0770ac827f0085ca7ad049db2433a2281b42408476f8c7dc1.jpg}}}\par
+
+Here the odd-numbered columns are acyclic and the even-numbered columns are acyclic except at the bottom, so we claim only the even-numbered terms in the bottom row contribute to (any of the three forms of) the cyclic homology. We check this for $HP_{\bullet}$, which is the hardest case. An element of the associated complex of total degree n is an infinite sequence $a = \{a_j\}_{j \geq 0}$ of elements of k, where $a_j$ is located in the $(n - j)$-th row and j-th column of the double complex. Note that the differentials from terms of odd total degree to terms of even total degree vanish, so if n is odd such an element is a cycle. But then a is the boundary of
+
+\[
+\fitmath{(0, - a _ {0}, a _ {1} + 2 a _ {0}, - a _ {2} + 3 a _ {1} + 6 a _ {0}, \dots).}
+\]
+
+If $n$ is even, there are no boundaries, but if $a$ is a cycle, we have
+
+\[
+\fitmath{a _ {0} - a _ {1} = 0, 2 a _ {1} + a _ {2} = 0, 3 a _ {2} - a _ {3} = 0, \dots ,}
+\]
+
+which enables us to solve inductively for $a_{1}, a_{2}, \ldots$ in terms of $a_{0}$. Thus the space of even-dimensional cycles is a free module of rank one. Similar calculations work for $HC_{\bullet}$ and $HC_{\bullet}^{-}$. So $HC_{n}(k) = HP_{n}(k) = HC_{n}^{-}(k) = 0$ for n odd, $HP_{n}(k) \cong k$ for all n even, $HC_{n}(k) \cong k$ for all n even and non-negative, and $HC_{n}^{-}(k) \cong k$ for all n even and non-positive. Some of the original motivation for the development of cyclic homology as a “linearized version” of K-theory derives from the observed similarity between the groups $HP_{n}(k)$ and the topological K-groups $KU^{-n}(pt)$.
+
+\par\smallskip\noindent\textbf{6.1.17. Remark.} For the same reasons as with Hochschild homology, it is obvious that $R \sim HC_{\bullet}(R)$ (or $HC_{\bullet}^{-}(R)$ or $HP_{\bullet}(R)$) is a functor on the category of k-algebras. Also, just as in the case of Hochschild homology, if I is a two-sided ideal in R, the complex defining any of the three kinds of cyclic homology for R surjects onto the corresponding complex for R/I. The kernel of the map of complexes can therefore be used to define relative cyclic homology groups $HC_{\bullet}(R, I)$, $HC_{\bullet}^{-}(R, I)$, and $HP_{\bullet}(R, I)$ that fit into long exact sequences such as that of Definition 6.1.8.
+
+% Source PDF p. 322
+
+\par\smallskip\noindent\textbf{6.1.18. Definition.} The Connes periodicity operator is the self-map S of the cyclic double complex $CC_{\bullet\bullet}(R)$ that shifts everything two columns to the left. This induces self-maps of the complexes used to define $HC_{\bullet}(R)$, $HC_{\bullet}^{-}(R)$, and $HP_{\bullet}(R)$, as well as maps on the corresponding homology groups. With slight abuse of notation, we customarily denote all of these maps by S.
+
+It is obvious that $S: HP_{\bullet}(R) \to HP_{\bullet-2}(R)$ is an isomorphism. However, while $S$ is surjective as a self-map on the double complex defining $HC_{\bullet}(R)$, it has a non-trivial kernel, namely the columns numbered $i = 0$ and $i = 1$. Since the column numbered $i = 1$ is acyclic, the total complex
+
+\[
+\fitmath{\bigoplus_{\substack{i + j = n\\ i = 0\text{or} 1}}CC_{i,j}(R)}
+\]
+
+has the same homology as the column numbered i = 0, which is a copy of the Hochschild complex. Thus we obtain the following.
+
+\par\smallskip\noindent\textbf{6.1.19. Theorem} (Connes). Let k be a commutative ring and let R be a k-algebra. There is a functorial long exact sequence
+
+\[
+\fitmath{\begin{array}{c} \dots \xrightarrow {S} H C _ {n - 1} (R) \xrightarrow {B} H H _ {n} (R) \xrightarrow {I} H C _ {n} (R) \\ \xrightarrow {S} H C _ {n - 2} (R) \xrightarrow {B} H H _ {n - 1} (R) \to \dots . \end{array}}
+\]
+
+Here the map I comes from the inclusion of the Hochschild complex into the cyclic double complex as the 0-th column. This map is always an isomorphism for n = 0 and a surjection for n = 1.
+
+\noindent\textit{Proof.} This follows from applying Theorem 1.7.6 to the short exact sequence of chain complexes coming from the map S of double complexes. The map I in the long exact sequence initially comes from the inclusion of the columns numbered i = 0 and i = 1, but since the column numbered i = 1 is acyclic, it doesn't have any effect. Since $HC_{n}(R) = 0$ and $HH_{n}(R) = 0$ for n < 0 (for any k-algebra R), the exact sequence begins with
+
+\[
+\fitmath{0 = H C _ {- 1} (R) \rightarrow H H _ {0} (R) \xrightarrow {I} H C _ {0} (R) \xrightarrow {S} H C _ {- 2} (R) = 0}
+\]
+
+and with
+
+\[
+\fitmath{H C _ {0} (R) \stackrel {B} {\longrightarrow} H H _ {1} (R) \stackrel {I} {\longrightarrow} H C _ {1} (R) \stackrel {S} {\longrightarrow} H C _ {- 1} (R) = 0,}
+\]
+
+so that $I$ is always an isomorphism for $n = 0$ and a surjection for $n = 1$. $\square$
+\par\smallskip\noindent\textbf{6.1.20. Examples.} (a) First consider the case where $R = k$ is the ground ring. By Corollary 6.1.6, $HH_0(k) \cong k$ and $HH_n(k) = 0$ for $n > 0$. Since $I$ is surjective in degree 1 by Theorem 6.1.19, $HC_1(k) = 0$. Then one sees by induction on $n$ that $HC_n(k) \xrightarrow{S} HC_{n-2}(k)$ must be an isomorphism when $n$ is even and $n \geq 2$, and that $HC_n(k)$ must vanish for $n$ odd. This is in keeping with Example 6.1.16.
+
+% Source PDF p. 323
+
+(b) Now take $R = k[t]$, a polynomial ring in one variable. By Example 6.1.7(a), $HH_{1}(R) \cong R$ and $HH_{n}(R) = 0$ for $n > 1$. We have an exact sequence
+
+\[
+\fitmath{\begin{array}{c} 0 = H H _ {2} (R) \xrightarrow {I} H C _ {2} (R) \xrightarrow {S} H C _ {0} (R) \\ \xrightarrow {B} H H _ {1} (R) \xrightarrow {I} H C _ {1} (R) \xrightarrow {S} H C _ {- 1} (R) = 0, \end{array}}
+\]
+
+so a computation of $HC_{0}(R) \cong R \xrightarrow{B} R \cong HH_{1}(R)$ will yield a calculation of $HC_{1}(R)$ and $HC_{2}(R)$. Then since the Hochschild homology vanishes past degree 1, the higher cyclic homology groups must be periodic with period 2.
+
+To compute the map $B$, we need to trace through the proof of Theorem 1.7.6 in this context. If $x \in R$, it defines an element of $C_{0,0}(R)$ and thus a class in $HC_0(R)$. To see where this maps under $B$, note that $x$ is the image under $S$ of the corresponding element of $C_{2,0}(R)$. Under the differential $N_0$, this maps to element corresponding to $x$ in $C_{1,0}(R) \cong R$. Now the map $-b_1' \colon R^{\otimes 2} \to R$ sends $a_0 \otimes a_1$ to $-a_0a_1$. Thus $-1 \otimes x \in C_{1,1}(R)$ maps to $x \in C_{1,0}(R)$, but it also maps under $1 - t_1$ to $-(1 \otimes x + x \otimes 1)$. Thus $B$ sends the element corresponding to $x$ to the Hochschild homology class of the 1-cycle $-(1 \otimes x + x \otimes 1)$. So far this discussion is completely general and applies to any $R$.
+
+If we specialize now to the case where $R = k[t]$, the identification of $R$ with $HH_1(R) \cong \Omega_{\mathbf{ab}}^1(R)$ in Corollary 6.1.6 is via $f(t) \mapsto f(t)dt$. On the other hand, $B$ sends $x = t^m$ to the image of $-(1 \otimes x + x \otimes 1)$, in other words, to $-1d(t^m) + t^md1 = -d(t^m) = -mt^{m-1}dt$. Thus in this case $B: HC_0(R) \to HH_1(R)$ viewed as a map $R \to R$ corresponds to $t^m \mapsto -mt^{m-1}$, the derivative (up to sign). The kernel and cokernel of $B$ now depend on the ground ring. If $k \supseteq \mathbb{Z}$, the only polynomials with derivative $= 0$ are the constants, so $HC_2(R) \cong k$. If $k \supseteq \mathbb{Q}$, then $B$ is surjective and so the odd cyclic homology of $R = k[t]$ vanishes. On the other hand, if $k = \mathbb{Z}$, then $HC_1(R) \cong \bigoplus_{m > 0} \mathbb{Z}/m$.
+
+Now that we've seen how $HC_{\bullet}(R)$ is related to Hochschild homology, we shall study the relations among the three different versions of cyclic homology, and see how the other two also relate to Hochschild homology. Again, the basic tool is the shift map $S$ on the cyclic double complex. If we truncate the double complex on the right instead of on the left (corresponding to the choice giving $HC_{\bullet}^{-}$), then $S$ becomes injective instead of surjective, with cokernel the complex concentrated in the columns numbered 0 and 1. So Theorem 6.1.19 is replaced by the following.
+
+% Source PDF p. 324
+
+\par\smallskip\noindent\textbf{6.1.21. Theorem.} Let $k$ be a commutative ring and let $R$ be a $k$-algebra. There is a functorial commutative diagram whose rows are exact sequences:
+
+\[
+\fitmath{\begin{array}{c c c c cccc} \dots \longrightarrow H C _ {n - 1} ^ {-} (R) & \longrightarrow & H H _ {n - 1} (R) & \longrightarrow \\ \Big \downarrow & & \Big \downarrow \\ \dots \longrightarrow H P _ {n - 1} (R) & \longrightarrow & H C _ {n - 1} (R) & \longrightarrow \\ \longrightarrow & H C _ {n} ^ {-} (R) & \stackrel {{S}} {{\longrightarrow}} & H C _ {n - 2} ^ {-} (R) & \longrightarrow & H H _ {n - 2} (R) & \longrightarrow & \dots \\ \Big \| & & \Big \downarrow & & \Big \downarrow \\ \longrightarrow & H C _ {n} ^ {-} (R) & \stackrel {{S}} {{\longrightarrow}} & H P _ {n - 2} (R) & \longrightarrow & H C _ {n - 2} (R) & \longrightarrow & \dots . \end{array}}
+\]
+
+\noindent\textit{Proof.} Consider the shift map S restricted to the part of the cyclic double complex with columns numbered $\leq 1$, viewed either as a self-map of this truncated double complex, or as a map into the whole double complex (living in both the first and second quadrants). In the first case the cokernel is the complex concentrated in the columns numbered 0 and 1, which gives rise to the Hochschild homology HH, and in the second case, it is the complex concentrated in non-negative degrees, which gives rise to HC. Applying Theorem 1.7.6, we get the two exact sequences of the theorem. The vertical maps between them come from the obvious inclusions of double complexes. $\square$
+
+Another relationship between periodic and non-periodic cyclic homology comes from the fact that the complex giving rise to HP is the direct limit (under the shift map S) of copies of the complex giving rise to $HC^{-}$, and the inverse limit of copies of the complex giving rise to HC (recall that formulas (6.1.14) and (6.1.15) involve (infinite) products, whereas (6.1.13) involves (finite) sums). Since homology commutes with direct limits but not necessarily with inverse limits, we may deduce the following.
+
+\par\smallskip\noindent\textbf{6.1.22. Theorem.} Let $k$ be a commutative ring and let $R$ be a $k$-algebra. Then $HP_{\bullet}(R) \cong \varinjlim_{S} HC_{\bullet}^{-}(R)$, and also $HP_{\bullet}(R)$ surjects onto $\varprojlim_{S} HC_{\bullet}(R)$. (However in the second case there may be a non-zero kernel.) The map $HP_{\bullet}(R) \to \varprojlim_{S} HC_{\bullet}(R)$ is an isomorphism if the Mittag-Leffler condition is satisfied, that is, if for each $n$, $S^j(HC_{n+2j}(R))$ is independent of $j$ for $j$ sufficiently large ("how large" may depend on $n$).
+
+\noindent\textit{Proof.} The first statement is immediate from the fact that homology commutes with direct limits. The second statement comes from the fact that the complex $E_{\bullet}(R)$ giving rise to $HP_{\bullet}(R)$ is the inverse limit of truncated complexes $E_{\bullet}^{i}(R)$ corresponding to shifts under $S$ of the complex for computing $HC_{\bullet}(R)$. Furthermore, $E_{\bullet}^{i}(R)$ surjects onto $E_{\bullet}^{i - 1}(R)$. A class in $\varprojlim HC_n(R)$ is represented by a sequence $\{z_i\}$, where $z_i \in E_n^i (R), d(z_i) = 0$ in $E_{n-1}^{i}(R)$, and $z_{i}$ maps to $z_{i-1}$ modulo boundaries. In other words, there are elements $c_{i} \in E_{n+1}^{i}(R)$ such that $z_{i}$ maps to $z_{i-1} + d(c_{i-1})$. We can inductively lift $c_{i}$ to an element $c_{i+1}' \in E_{n+1}^{i+1}(R)$. Then if we replace $z_{i}$ by $z_{i} + d(c_{i+1}')$, we can, without changing the homology class of $z_{i}$, arrange for $z_{i}$ to map to $z_{i-1}$ (exactly). This shows the homology of $\varprojlim E_n^i(R)$, i.e., $HP_n(R)$, surjects onto $\varprojlim HC_n(R)$.
+\par
+% Source PDF p. 325
+
+Finally, suppose the Mittag-Leffler condition is satisfied, and suppose a class in $HP_{n}(R)$ maps to 0 in $\varprojlim_{S} HC_{n}(R)$. Let the given class be the homology class of a cycle $\{z_{i}\}$ in $\varprojlim E_{n}^{i}(R)$, where $z_{i} \in E_{n}^{i}(R)$, $d(z_{i}) = 0$ in $E_{n-1}^{i}(R)$, and $z_{i}$ maps to $z_{i-1}$. Since the class maps to 0 in $\varprojlim_{S} HC_{n}(R)$, we
+
+may suppose each $z_i$ is a boundary. Without loss of generality (otherwise start the sequence $\{E_{\bullet}^{i}(R)\}$ further out), we may assume (by the Mittag-Leffler condition) that the maps $H_{n+1}(E^{i}(R)) \to H_{n+1}(E^{i-1}(R))$ are all surjective. We need to inductively choose $c_i \in E_{k+1}^i(R)$ such that $d(c_i) = z_i$ and $c_i$ maps to $c_{i-1}$ in $E_{n+1}^{i-1}(R)$; then $d(\{c_i\}) = \{z_i\}$ and so our class is trivial in $HP_n(R)$. To begin the induction, choose any $c_1$ with $d(c_1) = z_1$. Assuming $c_1, \ldots, c_m$ are constructed so that $d(c_i) = z_i$ and $c_i$ maps to $c_{i-1}$ for $i \leq m$, choose any $c \in E_{n+1}^{m+1}(R)$ such that $d(c) = z_{m+1}$. Then $c$ maps to an element $c' \in E_{n+1}^m(R)$ and $d(c') = d(c_m) = z_m$, so $c_m - c'$ is a cycle. Since the map $H_{n+1}(E^{m+1}(R)) \to H_{n+1}(E^m(R))$ is surjective, there is a cycle $x \in E_{n+1}^{m+1}(R)$ mapping to its homology class, and we may assume that in fact $x$ maps to $c_m - c'$. Then if $c_{m+1} = c + x$, $d(c_{m+1}) = z_{m+1}$ and $c_{m+1}$ maps to $c_m$, completing the inductive step.
+
+\par\smallskip\noindent\textbf{6.1.23. Corollary.} Let $k$ be a commutative ring and let $R$ be a $k$-algebra. If $HH_{n}(R) = 0$ for $n$ sufficiently large, then
+
+\[
+\fitmath{H P _ {\bullet} (R) \cong \varprojlim_ {S} H C _ {\bullet} (R).}
+\]
+
+\noindent\textit{Proof.} By Theorem 6.1.19, S is an isomorphism from $HC_{n+2}(R)$ to $HC_{n}(R)$ for n sufficiently large. Hence the Mittag-Leffler condition is satisfied, and the result follows from Theorem 6.1.22. $\square$
+
+Alternatively, we may reformulate things in the form of universal coefficient theorems as stated in [HoodJones].
+
+\par\smallskip\noindent\textbf{6.1.24. Theorem.} Let k be a commutative ring and let R be a k-algebra. View the various cyclic homology groups as graded modules over the polynomial ring $k[u]$, where the generator u has degree -2 and corresponds to the Connes S-operator. Then $HP_{\bullet}(R) \cong k[u, u^{-1}] \otimes_{k[u]} HC_{\bullet}^{-}(R)$. If k is a field, there is a natural short exact sequence (which splits, but only non-canonically)
+
+\[
+\fitmath{\begin{array}{r}0\to (k[u,u^{-1}]/uk[u])\otimes_{k[u]}HC^-_{\bullet}(R)\to HC_{\bullet}(R)\qquad\qquad\\ \to\operatorname{Tor}_{k[u]}(k[u,u^{-1}]/uk[u],HC^-_{\bullet-1}(R))\to0.\end{array}}
+\]
+
+% Source PDF p. 326
+
+\noindent\textit{Proof.} The assertion that $HP_{\bullet}(R) \cong k[u, u^{-1}] \otimes_{k[u]} HC_{\bullet}^{-}(R)$ is just a reformulation of the first statement of Theorem 6.1.22. For the second statement, first observe that if $E_{\bullet}^{-}(R)$ is the complex for computing $HC_{\bullet}^{-}(R)$, then the complex for computing $HC_{\bullet}(R)$ may be identified with $(k[u, u^{-1}]/uk[u]) \otimes_{k[u]} E_{\bullet}^{-}(R)$. Now we have a short exact sequence of chain complexes
+
+\[
+\fitmath{\begin{array}{r l} 0 \to E _ {\bullet} ^ {-} (R) \xrightarrow {u} k [ u, u ^ {- 1} ] \otimes_ {k [ u ]} E _ {\bullet} ^ {-} (R) \\ & \to \big (k [ u, u ^ {- 1} ] / u k [ u ] \big) \otimes_ {k [ u ]} E _ {\bullet} ^ {-} (R) \to 0, \end{array}}
+\]
+
+and applying Theorem 1.7.6 gives an exact sequence (which also appeared in Theorem 6.1.21) which sandwiches $HC_{\bullet}(R)$ between two copies (one shifted in degree by 1) of
+
+\[
+\fitmath{H C _ {\bullet} ^ {-} (R) \xrightarrow {u} k [ u, u ^ {- 1} ] \otimes_ {k [ u ]} H C _ {\bullet} ^ {-} (R).}
+\]
+
+Assuming k is a field, taking the cokernel and kernel of this map gives the tensor and Tor terms in the statement of the theorem. The sequence splits (non-canonically) since the image of the boundary map on the complex $(k[u, u^{-1}]) \otimes_{k[u]} E_{\bullet}^{-}(R)$ is a free $k[u]$-module. Thus on this image one can choose a splitting to the boundary map, which induces a splitting of the exact sequence. $\square$
+
+Next we discuss a number of simplified ways for computing cyclic homology groups, the first of which was actually used in [Connes1] to define cyclic homology in the first place.
+
+\par\smallskip\noindent\textbf{6.1.25. Definition.} Let $k$ be a commutative ring and let $R$ be a $k$-algebra. Let $C_{\bullet}^{\lambda}(R)$ be the chain complex with $C_n^\lambda(R) = R^{\otimes n+1} / (1 - t_n)R^{\otimes n+1}$, where $t_n$ is defined in Definition 6.1.10, and where the differential is induced by $b_n: R^{\otimes n+1} \to R^{\otimes n}$. To see that this makes sense, recall that by Lemma 6.1.11, $b_n \circ (1 - t_n) = (1 - t_{n-1}) \circ b_n'$. Thus $b_n$ maps the image of $1 - t_n$ into the image of $1 - t_{n-1}$ and passes to the quotient. It gives a legitimate differential since we also had $b_{n-1} \circ b_n = 0$. We define $H_{\bullet}^{\lambda}(R)$ to be the homology of the complex $C_{\bullet}^{\lambda}(R)$; clearly this is a functor of the $k$-algebra $R$.
+
+\par\smallskip\noindent\textbf{6.1.26. Theorem.} Let $k$ be a commutative ring and let $R$ be a $k$-algebra. If $k \supseteq \mathbb{Q}$, there is a canonical isomorphism $HC_{\bullet}(R) \xrightarrow{\cong} H_{\bullet}^{\lambda}(R)$ induced by the quotient maps $CC_{0,n}(R) \to C_n^\lambda(R)$.
+
+\noindent\textit{Proof.} Clearly, mapping $CC_{0,n}(R)$ onto $C_{n}^{\lambda}(R)$ and sending $CC_{i,n}(R)$ to 0 for $i \neq 0$ gives a map of chain complexes, from the complex computing $HC_{\bullet}(R)$ to the one computing $H_{\bullet}^{\lambda}(R)$. The kernel of this map of complexes is the total complex of the double complex
+
+% Source PDF p. 327
+
+\[
+\fitmath{\begin{array}{c c c c c c} & \vdots & & \vdots & & \vdots \\ & \Big \downarrow b _ {3} & & \Big \downarrow - b _ {3} ^ {\prime} & & \Big \downarrow b _ {3} \\ j = 2 & & \mathrm{im} (1 - t _ {2}) \xleftarrow {1 - t _ {2}} R ^ {\otimes 3} \xleftarrow {N _ {2}} R ^ {\otimes 3} \xleftarrow {1 - t _ {2}} & \dots \\ & \Big \downarrow b _ {2} & & \Big \downarrow - b _ {2} ^ {\prime} & & \Big \downarrow b _ {2} \\ j = 1 & & \mathrm{im} (1 - t _ {1}) \xleftarrow {1 - t _ {1}} R ^ {\otimes 2} \xleftarrow {N _ {1}} R ^ {\otimes 2} \xleftarrow {1 - t _ {1}} & \dots \\ & \Big \downarrow b _ {1} & & \Big \downarrow - b _ {1} ^ {\prime} & & \Big \downarrow b _ {1} \\ j = 0 & & \mathrm{im} (1 - t _ {0}) \xleftarrow {1 - t _ {0}} R \xleftarrow {N _ {0}} R \xleftarrow {1 - t _ {0}} & \dots . \end{array}}
+\]
+
+The rows of this double complex are Q-vector spaces with maps alternating between $1 - t_{j}$ and $N_{j}$. Since $(t_{n})^{n+1} = 1$ and the polynomial $t^{n+1} - 1$ factors in Q[t] as $(t - 1)(1 + \cdots + t^{n})$, $1 - t_{j}$ and $N_{j}$ are (up to invertible scalar factors) the projections onto complementary subspaces. Thus each row is acyclic, and so it is easy to see that the whole total complex of the double complex is acyclic. Applying Theorem 1.7.6, we see that our map of complexes induces an isomorphism on homology. $\square$
+\par
+% Source PDF p. 327
+
+\par\smallskip\noindent\textbf{6.1.27. Examples.}
+
+(1) If $R = k$, $R^{\otimes n + 1} \cong k$, with generator $1 \otimes 1 \otimes \dots \otimes 1$. Also, $t_n$ acts on this element by multiplication by $(-1)^n$. So $(1 - t_n)R^{\otimes n + 1} = 0$ if $n$ is even, and if 2 is invertible in $k$, $(1 - t_n)R^{\otimes n + 1} = R^{\otimes n + 1}$ if $n$ is odd. Thus $C_n^\lambda(R) = R^{\otimes n + 1} / (1 - t_n)R^{\otimes n + 1}$ is isomorphic to $k$ for $n$ even, 0 for $n$ odd, and $H_n^\lambda(R)$ is isomorphic to $k$ for $n$ even, 0 for $n$ odd. If $k \supseteq \mathbb{Q}$, Theorem 6.1.26 now gives a quicker reconfirmation of the result of (6.1.16).
+
+(2) Suppose $k \supseteq \mathbb{Q}$ and as in Example 6.1.7(b), let $R = k[t] / (t^2)$, the ring of dual numbers over $k$. Then $R^{\otimes n + 1}$ is a free $k$-module of rank $2^{n + 1}$, with basis all tensor products of sequences of $t$ 's and $1$ 's. Since the map $R \to k$ obtained by sending $t \mapsto 0$ is split, $C_{\bullet}^{\lambda}(R)$ contains $C_{\bullet}^{\lambda}(k)$ as a direct summand, and $HC_{\bullet}(R) \cong HC_{\bullet}(k) \oplus H_{\bullet}^{\lambda}(R, I)$, where $I$ is the ideal generated by $t$ and $C_n^\lambda(R, I)$ is spanned by the images of tensor products of sequences of $t$ 's and $1$ 's containing at least one $t$. If such a sequence contains a 1, it can be moved by a cyclic permutation to one of the form $s \otimes 1$, and $b_n(s \otimes 1) = b_{n-1}'(s) \otimes 1$. Thus $C_n^\lambda(R, I)$ splits as a direct sum of the complex generated by the $t \otimes t \otimes \cdots \otimes t$ in even degrees and the complex generated by images of tensor products of sequences of $t$ 's and $1$ 's containing at least one $t$ and at least one 1. The latter is acyclic since the $b'$ complex is acyclic, so we find that $HC_n(R)$ has rank 2 for $n$ even, rank 0 for $n$ odd.
+
+(3) More generally, the same calculations as in (2) prove the following. Suppose $k \supseteq \mathbb{Q}$ and $R$ is a $k$-algebra with an augmentation (surjec-
+\par
+

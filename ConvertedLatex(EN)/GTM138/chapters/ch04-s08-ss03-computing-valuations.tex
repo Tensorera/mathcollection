@@ -1,0 +1,104 @@
+\subsection*{4.8.3 Computing Valuations}
+
+Once prime ideals are known in a number field K, we will often need to compute the p-adic valuation v of an ideal I given in its Hermite normal form, where p is a prime ideal above p. We may, of course, assume that I is an integral ideal. Then an obvious necessary condition for $v \neq 0$ is that $p \mid \mathcal{N}(I)$. Clearly this condition is not sufficient, since all primes above p must “share” in some way the exponent of p in $\mathcal{N}(I)$.
+
+We assume that our prime ideal is given as $\mathfrak{p} = p\mathbb{Z}_K + \alpha \mathbb{Z}_K$ for a certain $\alpha \in \mathbb{Z}_K$. We will now describe an algorithm to compute $v_{\mathfrak{p}}(I)$, which was explained to me by H. W. Lenstra, but which was certainly known to Dedekind. It is based on the following proposition.
+\par
+% Source PDF p. 219
+
+\par\medskip\noindent\textbf{Proposition 4.8.15.} Let $R$ be an order in $K$ and $\mathfrak{p}$ a prime ideal of $R$. Then there exists $a \in K \setminus R$ such that $\mathfrak{ap} \subset R$. Furthermore, $\mathfrak{p}$ is invertible in $R$ if and only if $\mathfrak{ap} \not\subset \mathfrak{p}$, and in that case we have $\mathfrak{p}^{-1} = R + aR$.
+
+\par\medskip\noindent\textbf{Proof.} Let $x \in p$ be a non-zero element of p, and consider the non-zero ideal xR. By Proposition 4.6.13, there exist non-zero prime ideals $q_{i}$ such that $xR \supset \prod_{i \in E} q_{i}$ for some finite set E. Assume E is chosen to be minimal in the sense that no proper subset of E can have the same property. Since $\prod q_{i} \subset xR \subset p$, by Proposition 4.6.12 we must have $q_{j} \subset p$ for some $j \in E$, hence $q_{j} = p$ since both are maximal ideals. Set
+
+\[
+\fitformula{\mathfrak {q} = \prod_ {i \in E, i \neq j} \mathfrak {q} _ {i}.}
+\]
+
+Then $\mathfrak{pq} \subset xR$ and $\mathfrak{q} \not\subset xR$ by the minimality of $E$. So choose $y \in \mathfrak{q}$ such that $y \notin xR$. Then $y \notin xR$ and $y\mathfrak{p} \subset xR$, hence $a = y/x$ satisfies the conditions of the proposition.
+
+Finally, consider the ideal $\mathfrak{p} + a\mathfrak{p}$. Since it sits between the maximal ideal $\mathfrak{p}$ and $R$, it must be equal to one of the two. If it is equal to $R$, we cannot have $a\mathfrak{p} \subset \mathfrak{p}$, and since $(R + aR)\mathfrak{p} = R$, $\mathfrak{p}$ is invertible and $p^{-1} = R + aR$. If it is equal to $\mathfrak{p}$, then $a\mathfrak{p} \subset \mathfrak{p}$, and $(R + aR)\mathfrak{p} = R\mathfrak{p}$. This implies that $\mathfrak{p}$ is not invertible since otherwise, by simplifying, we would have $R + aR = R$, hence $a \in R$. This proves the proposition.
+
+Knowing this proposition, it is easy to obtain an algorithm for computing a suitable value of $a$. Note that $ap \subset R$ hence $ap \in R$, so we write $a = \beta / p$ with $\beta \in R$. The conditions to be satisfied for $\beta$ are then $\beta \in R \setminus pR$ and $\beta \mathfrak{p} \subset pR$.
+
+Let $\omega_1, \ldots, \omega_n$ be a $\mathbb{Z}$-basis of $R$, and let $\gamma_1, \ldots, \gamma_m$ be generators of $\mathfrak{p}$ (for example if $\mathfrak{p} = pR + \alpha R$ we take $\gamma_1 = p$ and $\gamma_2 = \alpha$). Then, if we write
+
+\[
+\fitformula{\beta = \sum_ {1 \leq i \leq n} x _ {i} \omega_ {i},}
+\]
+
+we want to find integers $x_{i}$ which are not all divisible by p such that for all j with $1 \leq j \leq m$ the coordinates of $(\sum x_{i}\omega_{i})\gamma_{j}$ on the $\omega_{i}$ are all divisible by p. If we set
+
+\[
+\fitformula{\omega_ {i} \gamma_ {j} = \sum_ {1 \leq k \leq n} a _ {i, j, k} \omega_ {k},}
+\]
+
+we obtain for all $j$ and $k$
+
+\[
+\fitformula{\sum_ {1 \leq i \leq n} a _ {i, j, k} x _ {i} \equiv 0 \pmod {p}}
+\]
+
+% Source PDF p. 220
+
+which is a system of mn equations in n unknowns in Z/pZ for which we want a non-trivial solution. Since there are many more equations than unknowns (if m > 1), there is, a priori, no reason for this system to have a non-trivial solution. The proposition that we have just proved shows that it does, and we can find one by standard Gaussian elimination in Z/pZ (for example using Algorithm 2.3.1).
+
+In the frequent special case where $m = 2$, $\gamma_1 = p$ and $\gamma_2 = \alpha$ for some $\alpha \in \mathbb{Z}_K$, the system simplifies considerably. For $j = 1$ the equations are trivial, hence we must simply solve the square linear system
+
+\[
+\fitformula{\sum_ {1 \leq \leq n} a _ {i, k} x _ {i} \equiv 0 \pmod {p}}
+\]
+
+where $\omega_{i}\alpha = \sum_{1\leq k\leq n}a_{i,k}\omega_{k}$.
+
+From now on, we assume that $R = \mathbb{Z}_K$ so that all ideals are invertible. Let $I$ be an ideal of $\mathbb{Z}_K$ given by its HNF $(M,d)$ with respect to $\theta$, where $M$ is an $n \times n$ matrix. We want to compute $v_{\mathfrak{p}}(I)$, where $\mathfrak{p}$ is a prime ideal of $\mathbb{Z}_K$ (hence invertible). By the method explained above, we first compute $a$ such that $a \in K \setminus \mathbb{Z}_K$ and $a\mathfrak{p} \subset \mathbb{Z}_K$, and as above we set $\beta = ap \in \mathbb{Z}_K$. We may assume that $I$ is an integral ideal of $\mathbb{Z}_K$. (If $I = I'/d'$ with $I'$ an integral ideal and $d' \in \mathbb{Z}$, then clearly $v_{\mathfrak{p}}(I) = v_{\mathfrak{p}}(I') - ev_p(d')$, where $e$ is the ramification index of $\mathfrak{p}$.) Now we have the following lemma which is the raison d'être of $a$.
+\par
+% Source PDF p. 220
+
+\par\medskip\noindent\textbf{Lemma 4.8.16.} With the above notations, if I is an integral ideal of $Z_{K}$, then $I \subset p$ if and only if $aI \subset Z_{K}$. In particular, $v_{\mathfrak{p}}(I)$ is the largest integer v such that $a^{v}I \subset Z_{K}$.
+
+\par\medskip\noindent\textbf{Proof.} If $I \subset p$, then $aI \subset ap \subset Z_{K}$. Conversely, assume that $aI \subset Z_{K}$, hence $apI \subset p$. Since the prime ideal p contains the product of the integral ideals ap and I, Proposition 4.6.12 shows that p contains one of the two. Now since p is invertible, p cannot contain ap by the above proposition, hence $p \supset I$. The final claim about the value of $v_{\mathfrak{p}}(I)$ is an immediate consequence of the definitions. $\square$
+
+If, as above we set $a = \beta / p$ with $\beta \in \mathbb{Z}_K \setminus p\mathbb{Z}_K$, the condition $a^v I \subset \mathbb{Z}_K$ is equivalent to $\beta^v I \subset p^v\mathbb{Z}_K$. Let $(N, d)$ be the HNF of the maximal order $\mathbb{Z}_K$. By Corollary 4.7.6, we may assume that $N_{n,n} = 1$, by choosing $d = d_n$. Now since $I$ is an integral ideal, we have $dI \subset d\mathbb{Z}_K$, and $d\mathbb{Z}_K$ is represented by an integral matrix, hence $dI$ also, so the HNF with respect to $\theta$ of any integral ideal can be chosen of the form $(M, d)$ with the same $d$. Conversely, given $(M, d)$ where $M$ is an integral matrix in Hermite normal form representing a fractional ideal $I$, we can test whether $I$ is integral by checking $I + \mathbb{Z}_K = \mathbb{Z}_K$, hence by computing the HNF of a $n \times 2n$ matrix as explained in Section 2.4.3. In our situation, a better way is to compute the HNF $M'$ of $I$ with respect to the HNF basis of $\mathbb{Z}_K$ given by the matrix $N$ instead of with respect to $\theta$, where we allow $M'$ to have fractional entries. We clearly have
+
+% Source PDF p. 221
+
+\[
+\fitformula{M ^ {\prime} = N ^ {- 1} M,}
+\]
+
+except that the non-diagonal entries may have to be reduced, and I is an integral ideal if and only if $M'$ has integral entries.
+
+Hence, let $(M_{v}, d)$ be the HNF of $\beta^{v}I$ with respect to $\theta$, $M_{v}^{\prime} = N^{-1}M_{v}$ and set $c_{v} = (M_{v}^{\prime})_{n,n}$. Then a necessary condition for $\beta^{v}I$ to be contained in $p^{v}Z_{K}$ is that $p^{v} \mid c_{v}$. This condition is in general not sufficient, but very often it is. For example, it is easy to show (see Exercise 21) that the condition is sufficient when p does not divide the index $[\mathbb{Z}_{K} : \mathbb{Z}[\theta]]$, and in particular if $Z_{K} = Z[\theta]$. In the general case, we have to check the divisibility of all the coefficients of $M_{v}$ by $p^{v}$. This leads to the following algorithm.
+
+\par\medskip\noindent\textbf{Algorithm 4.8.17} (Valuation at a Prime Ideal). Let $(N,d)$ be the HNF of the maximal order $\mathbb{Z}_K$, let $p$ be a prime ideal of $\mathbb{Z}_K$ above $p$ given by a generating system $\gamma_1, \ldots, \gamma_m$ over $\mathbb{Z}_K$ (for example $\gamma_1 = p$, $\gamma_2 = \alpha$ for some $\alpha \in \mathbb{Z}_K$), and let $I$ be an integral ideal of $\mathbb{Z}_K$ given by its HNF $(M,d')$. This algorithm computes the $p$-adic valuation $v_{p}(I)$ of the ideal $I$.
+
+\par\noindent\textbf{1. [Compute structure constants]} Let $\omega_{i}$ be the HNF basis of $Z_{K}$ corresponding to $(N,d)$. Compute the integers $a_{i,j,k}$ such that
+
+\[
+\fitformula{\omega_ {i} \gamma_ {j} = \sum_ {1 \leq k \leq n} a _ {i, j, k} \omega_ {k}}
+\]
+
+for $1 \leq i \leq n$ and $1 \leq j \leq m$. Note that $\omega_{i}\gamma_{j}$ is computed as a polynomial in $\theta$, and since N is an upper triangular matrix it is easy to compute inductively the $a_{i,j,k}$ from k = n down to k = 1.
+
+2. [Compute $\beta$ ] Using ordinary Gaussian elimination over $F_{p}$ or Algorithm 2.3.1, find a non-trivial solution to the system of congruences
+
+\[
+\fitformula{\sum_ {1 \leq i \leq n} a _ {i, j, k} x _ {i} \equiv 0 \pmod {p}.}
+\]
+
+Then set $\beta \leftarrow \sum_{i}x_{i}\omega_{i}$.
+
+3. [Compute $\mathcal{N}(I)$ ] Set $A \leftarrow d/d'N^{-1}M$ which must be a matrix with integral entries (otherwise I is not an integral ideal). Let P be the product of the diagonal elements of A. If $p \nmid P$, output 0 and terminate the algorithm. Otherwise, set $v \leftarrow 0$.
+
+\par\noindent\textbf{4. [Multiply]} Set $A \leftarrow \beta A$ in the following sense. Each column of A corresponds to an element of K in the basis $\omega_{i}$, and these elements are multiplied by $\beta$ and expressed again in the basis $\omega_{i}$, using the multiplication table for the $\omega_{i}$.
+
+\par\noindent\textbf{5. [Simple test]} If $p \nmid A_{n,n}$, output $v$ and terminate the algorithm. Otherwise, if $p$ does not divide the index $[\mathbb{Z}_K : Z[\theta]] = d^n / \det(N)$, set $v \leftarrow v + 1$, $A \leftarrow A/p$ (which will be integral) and go to step 4.
+
+\par\noindent\textbf{6. [Complete test]} Set $A \leftarrow A/p$. If A is not integral, output v and terminate the algorithm. Otherwise, set $v \leftarrow v + 1$ and go to step 4.
+
+% Source PDF p. 222
+
+Note that steps 1 and 2 depend only on the ideal p, hence need be done only once if many p-adic valuations have to be computed for the same prime ideal p. Hence, a reasonable way to represent a prime ideal p is as a quintuplet $(p,\alpha,e,f,\beta)$. Here p is the prime number over which p lies, $\alpha\in Z_{K}$ is such that $p=pZ_{K}+\alpha \mathbb{Z}_{K}$, e is the ramification index and f the residual index of p, and $\beta$ is the element of $Z_{K}$ computed by steps 1 and 2 of the above algorithm, given by its coordinates $x_{i}$ in the basis $\omega_{i}$. Note also that Proposition 4.8.15 tells us that $pp^{-1}=pZ_{K}+\beta \mathbb{Z}_{K}$.
+\par
+% Source PDF p. 222
+

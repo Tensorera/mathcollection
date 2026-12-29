@@ -1,0 +1,66 @@
+\section*{Application: Comparing Formulations for the Traveling Salesman Problem}\addcontentsline{toc}{section}{Application: Comparing Formulations for the Traveling Salesman Problem}
+% Source PDF p. 149
+
+In Sect. 2.7 we described several formulations for the traveling salesman problem; the one proposed by Dantzig et al. [103] in 1954 is based on subtour elimination constraints; the one proposed by Miller et al. [278] in 1960 is more compact but involves additional variables. How do these two formulations compare? To answer this question, we will apply what we learned about circulations. Since the Miller–Tucker–Zemlin formulation involves more variables, in order to compare it with the subtour formulation we will need to project out these extra variables using Theorem 3.46.
+
+Consider a digraph $D = (V, A)$ with costs $c_{a}, a \in A$, on the arcs. Assume $V = \{1, \ldots, n\}$. Recall from Sect. 2.7 that both formulations have binary variables $x_{ij}$ for every arc $ij \in A$, that must satisfy the constraints
+
+\[
+\begin{array}{l l} \sum_ {a \in \delta^ {+} (i)} x _ {a} = 1 & \text{for all }i\in V \\ \sum_ {a \in \delta^ {-} (i)} x _ {a} = 1 & \text{for all }i\in V \\ x _ {a} \geq 0 & \text{for all }a\in A.  \end{array}\tag{4.2}
+\]
+
+These constraints ensure that every node has exactly one arc of the tour entering and one arc leaving, but additional constraints are needed to exclude subtours. In the Dantzig–Fulkerson–Johnson formulation this is achieved using exponentially many constraints
+
+\[
+\sum_ {a \in \delta^ {+} (S)} x _ {a} \geq 1 \quad \text { for } \emptyset \subset S \subset V.\tag{4.3}
+\]
+
+Summing the equations $\sum_{a\in \delta^{+}(i)}x_{a} = 1$ from (4.2) for all $i\in S$ and subtracting (4.3), we get an equivalent form of (4.3):
+
+\[
+\sum_ {i, j \in S: i j \in A} x _ {i j} \leq | S | - 1 \quad \text { for } \emptyset \subset S \subset V.\tag{4.4}
+\]
+
+In the Miller–Tucker–Zemlin formulation, instead of $(4.4)$, we have extra variables $u_{i}$ that represent the position of node $i \geq 2$ in the tour, and we have the following constraints
+
+\[
+u _ {i} - u _ {j} + 1 \leq n (1 - x _ {i j}) \quad \text {   for   all   } i j \in A \text {   such   that   } i, j \neq 1.\tag{4.5}
+\]
+
+In order to compare the two formulations, define
+
+\[
+P _ {M T Z} := \{(x, u) \in \mathbb {R} ^ {A} \times \mathbb {R} ^ {V \setminus \{1 \}}: (x, u) \text {   satisfies   } (4. 2), (4. 5) \},
+\]
+
+\[
+{P _ {s u b t o u r}} {:=} {\{x \in \mathbb {R} ^ {A}: \mathrm{satisfies(4.2),(4.4)} \}.}
+\]
+
+We project $P_{MTZ}$ onto the x-space to be able to compare it with $P_{subtour}$.
+\par
+% Source PDF p. 150
+
+\textbf{Theorem 4.11.} $P_{subtour} \subset \operatorname{proj}_{x}(P_{MTZ})$.
+
+\emph{Proof.} By Theorem 3.46 we have that
+
+$\operatorname{proj}_x(P_{MTZ}) = \{x \in \mathbb{R}^A : x \text{ satisfies (4.2) and } v((n-1)\mathbf{1}-nx) \geq 0 \text{ for all } v \in Q\}$
+
+where $Q := \{v \geq 0 : \sum_{j \neq 1:ij \in A} v_{ij} - \sum_{j \neq 1:ji \in A} v_{ji} = 0 \text{ for all } i \in V \setminus \{1\}\}$ is the projection cone.
+
+Observe that the polyhedral cone $Q$ is the set of circulations in $D \setminus \{1\}$. By Lemma 4.10, the extreme rays of $Q$ are the characteristic vectors of the simple circuits of $D \setminus \{1\}$. Then, if we denote by $\mathcal{C}$ the set of simple circuits of $D \setminus \{1\}$,
+
+$\operatorname{proj}_x(P_{MTZ}) = \{x \in \mathbb{R}^A : x \text{ satisfies (4.2) and } (n-1)|C| - n \sum_{ij \in C} x_{ij} \geq 0 \text{ for all } C \in \mathcal{C}\}$.
+
+The inequality $(n-1)|C|-n\sum_{ij\in C}x_{ij}\geq0$ can be rewritten as
+
+\[
+\sum_ {i j \in C} x _ {i j} \leq | C | - \frac {| C |}{n}.
+\]
+
+This inequality is much weaker than the inequality $(4.4)$ for the set S of nodes in the simple circuit C, since the latter has more terms on the left-hand side as well as a smaller right-hand side. $\square$
+
+It is therefore not surprising that the Miller–Tucker–Zemlin formulation is effective only for small values of n. For large instances, tighter formulations such as $P_{subtour}$ are needed. We will come back to the solution of traveling salesman problems in Chap. 7.
+\par
+

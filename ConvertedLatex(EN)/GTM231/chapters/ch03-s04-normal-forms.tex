@@ -1,0 +1,144 @@
+\section*{3.4 Normal forms}\addcontentsline{toc}{section}{3.4 Normal forms}
+% Source PDF p. 88
+
+When computing in a Coxeter group, whether by hand or by machine, one faces the problem of how to efficiently represent its elements. If the group admits a nice combinatorial description, such as those discussed in Chapter 8, then this problem disappears. This is one of the reasons why those Coxeter systems are particularly pleasant to work with. In general, however, good combinatorial representations are not available.\footnote[1]{The so-called “numbers game” (Section 4.3) offers a general method for finding combinatorial representatives of the group elements. However, there are certain shortcomings: (1) It is in general not at all clear which assignments of numbers to the nodes of the Coxeter graph correspond to actual positions in the numbers game (i.e., to actual group elements) and (2) there is in general no simple algorithmic procedure for multiplying two positions in the numbers game (i.e., to compute the product of the corresponding group elements).}
+
+The most straightforward way of representing the elements of a Coxeter system is via a choice of “special” reduced decompositions. In general, every group element corresponds to a very high number of reduced decompositions. The counting of these reduced decompositions is in itself an interesting problem leading to some beautiful and deep combinatorial results; see Chapter 7. Among this multitude, we have to choose a specific reduced decomposition for each element of the group, usually called its normal form. There are, of course, several systematic ways to choose these specific reduced decompositions, and hence there are several normal forms.
+
+Having made a choice, one faces the problem of how to algorithmically convert a product of generators (a word in $S^{*}$) into its normal form. A good solution to this problem will allow us to describe multiplication in terms of normal forms, since if we have the normal forms of two elements $u, v \in W$, then their concatenation (as words) will not, in general, be the normal form of uv. It will also allow us to solve word problems, since two words in $S^{*}$ represent the same group element if and only if their normal forms are the same.
+
+In this section, we study what is probably the most common normal form for the elements of a Coxeter group, namely the lexicographically first reduced word. We show how for this choice of normal form one can rather easily compute the normal form of uv, given those of u and v. As will be seen, the properties of the lexicographically first normal form are not only useful for computations but are also interesting and elegant from a combinatorial point of view.
+
+Let $(W,S)$ be a Coxeter group with $S=\{s_{1},\ldots,s_{n}\}$. In this section, we identify, for simplicity, $s_{i}$ with i, for $i=1,\ldots,n$. In particular, we will identify a sequence $(s_{i_{1}},\ldots,s_{i_{p}})\in S^{p}$ with $i_{1}\ldots i_{p}\in[n]^{p}$. (To simplify notation, we write $i_{1}\ldots i_{p}$ instead of $(i_{1},\ldots,i_{p})$.) The normal form of an element $w\in W$ is $\min\mathcal{R}(w)$, where the minimum is taken with respect to lexicographic order. Given $w \in W$, we denote by $NF(w)$ its normal form (so $NF(w) \in [n]^{*}$). Note that $NF(w)$ depends on the choice of indexing $s_{1}, \ldots, s_{n}$ for the elements of S.
+
+
+
+% Source PDF p. 89
+
+As an example, let us compute the normal form of $w = 21543 \in S_{5}$. With the usual indexing $s_{i} \stackrel{\operatorname{def}}{=} (i, i + 1)$, we have
+
+\[
+\fitbook{$\displaystyle \mathcal {R} (w) = \{1 3 4 3, 1 4 3 4, 3 1 4 3, 3 4 1 3, 3 4 3 1, 4 1 3 4, 4 3 1 4, 4 3 4 1 \}.$}
+\]
+
+Thus, $NF(w) = \min \mathcal{R}(w) = 1343$.
+
+Note that if $i_{1}\ldots i_{p}$ is a normal form, then necessarily any factor $i_{j}i_{j+1}\ldots i_{k}$, $1 \leq j \leq k \leq p$, is also a normal form. Also note that if $J \subseteq S$, then, by Corollary 1.4.8, $\mathcal{R}(W_{J}) \subseteq J^{*}$. Hence, if $w \in W_{J}$, then the normal form of w as an element of $W_{J}$ coincides with its normal form as an element of W.
+
+We call an element $w \in W$ distinguished if w = e or the normal form of w begins with “n.” So, for example, $21543 \in S_{5}$ is not distinguished since, as we have seen, $NF(21543) = 1343$. It is easy to characterize distinguished elements, even without knowing their normal form. Recall from definition (2.11) the notation $[n-1]W$ for the system of minimal right coset representatives modulo the subgroup $W_{[n-1]} = W_{\{s_{1}, \ldots, s_{n-1}\}}$.
+\par
+% Source PDF p. 89
+
+\par\medskip\noindent\textbf{Lemma 3.4.1} Let $w \in W$. Then, $w$ is distinguished if and only if $w \in [^{n-1}]W$.
+
+\noindent\emph{Proof.} We know from Proposition 2.4.3 that $w \in [^{n-1}]W$ if and only if no reduced word for w begins with one of the letters $s_{1}, \ldots, s_{n-1}$. However, this is precisely what it means for w to be distinguished. \ensuremath{\square}
+
+The following result is a key to the combinatorics of normal forms.
+\par
+% Source PDF p. 89
+
+\par\medskip\noindent\textbf{Proposition 3.4.2} Let $w \in W$. Then, $w$ can be uniquely written as $w = x_1 \cdots x_n$, where $x_i \in {}^{[i-1]}(W_{[i]})$ for $i = 1, \ldots, n$. Furthermore, $NF(w) = NF(x_1) \cdots NF(x_n)$.
+
+\noindent\emph{Proof.} The existence of the unique factorization $w = x_{1} \cdots x_{n}$ is a consequence of Corollary 2.4.6. It remains only to prove the statement about normal forms.
+
+If $w \in W_{[n-1]}$, the result holds by induction, since then $x_{n} = e \in {}^{[n-1]}W$. So, assume that $w \notin W_{[n-1]}$. Then, $s_{n}$ appears in every reduced decomposition of w, and hence n appears in the normal form of w. So, let $i_{1} \ldots i_{p} \stackrel{\operatorname{def}}{=} NF(w)$ and let $r \stackrel{\operatorname{def}}{=} \min\{j \in [p] : i_{j} = n\}$. Then, $s_{i_{r}} \ldots s_{i_{p}}$ is a distinguished group element, hence (by Lemma 3.4.1) $s_{i_{r}} \ldots s_{i_{p}} \in {}^{[n-1]}W$, hence $s_{i_{r}} \ldots s_{i_{p}} = x_{n}$ and $NF(x_{n}) = i_{r} \ldots i_{p}$. Let $u \stackrel{\operatorname{def}}{=} s_{i_{1}} \ldots s_{i_{r-1}}$. Then, $u = x_{1} \ldots x_{n-1} \in W_{[n-1]}$, $NF(u) = i_{1} \ldots i_{r-1}$, and, by induction, $NF(u) = NF(x_{1}) \ldots NF(x_{n-1})$. \ensuremath{\square}
+
+% Source PDF p. 90
+
+We illustrate with a small example. Let $w = 21543 \in S_{5}$ (so n = 4). Then, since $NF(w) = 1343$, we deduce from the preceding proof that $x_{4} = s_{4}s_{3}$, $x_{3} = s_{3}$, $x_{2} = e$, and $x_{1} = s_{1}$.
+\par
+% Source PDF p. 90
+
+\par\medskip\noindent\textbf{Example 3.4.3} For the symmetric group $S_{n}$, the factorization $w = x_{1}x_{2}\ldots x_{n}$ of Proposition 3.4.2 amounts to a version of the sorting procedure for permutations known as “bubble sort.” Namely, written as $wx_{n}^{-1}x_{n - 1}^{-1}\ldots x_{1}^{-1} = e$, it can be interpreted as follows, keeping in mind that $x_{i}\in^{[i - 1]}(W_{[i]})$ here means that $x_{i} = e$ or $x_{i} = s_{i}s_{i - 1}\ldots s_{i - j}$ for some $0\leq j < i$. Start with the permutation $w$. Then, move the value “ $n$ ” by adjacent transpositions to the right until it is in the last position; this gives the permutation $ws_{n - j_n}\ldots s_{n - 1}s_n = wx_n^{-1}$. Next, move the value “ $n - 1$ ” to the right until it is in the next to last position; this gives $wx_{n}^{-1}s_{n - 1 - j_{n - 1}}\ldots s_{n - 2}s_{n - 1} = wx_n^{-1}x_{n - 1}^{-1}$. Then, continue with “ $n - 2$,” and so on.
+
+For finite groups, there is a useful way of viewing the factorization of normal forms given by Proposition 3.4.2. The normal form forest of a finite Coxeter group $(W,S)$ (with a total order of the set S assumed) consists of edge-labeled rooted trees $\tau_{1},\ldots,\tau_{|S|}$. The nodes of $\tau_{i}$ correspond to the elements of the quotient $[^{i-1}](W_{[i]})$, and the edges are labeled by elements from S in such a way that the path from the root of $\tau_{i}$ to the node w generates the word $NF(w)$. Then, the set of all normal forms is obtained by concatenating such rooted paths from $\tau_{1},\ldots,\tau_{|S|}$ (in this order).
+\par
+% Source PDF p. 90
+
+\par\medskip\noindent\textbf{Example 3.4.4} For instance, order the generators of the group $F_{4}$ as shown in Figure 3.6.
+
+\begin{center}\includegraphics[width=.67\linewidth,height=.39\textheight,keepaspectratio]{images/9a40e063b00f748fc12c39dcd3e87733052ee1242832152dda8ff129b69c3732.jpg}\end{center}
+
+\par\medskip\noindent\textbf{Figure 3.6.} An order of the nodes of $F_{4}$.
+
+The corresponding normal form forest is shown in Figure 3.7. We see from a glance at this forest, for example, that 13241213 is a normal form, whereas 21412141 is not. \ensuremath{\square}
+\par
+% Source PDF p. 90
+
+\par\medskip\noindent\textbf{Proposition 3.4.2} shows that it is enough to compute the normal form of distinguished elements, so we now concentrate on them.
+\par
+% Source PDF p. 90
+
+\par\medskip\noindent\textbf{Lemma 3.4.5} Let $w \in W$ be distinguished and $s \in S$. Then, we have the following:
+
+(i) If $s \in D_R(w)$, then $ws$ is distinguished.
+
+(ii) If $s \notin D_R(w)$, then either $ws$ is distinguished or there is $s' \in S \setminus \{s_n\}$ such that $ws = s'w$.
+
+% Source PDF p. 91
+
+\begin{center}\includegraphics[width=.67\linewidth,height=.39\textheight,keepaspectratio]{images/25fb5487320041c8b596e364052f4d9cace767b78d8ef9a1b0ac5ab1be7245f0.jpg}\end{center}
+
+\par\medskip\noindent\textbf{Figure 3.7.} Normal form forest for $F_{4}$.
+
+\noindent\emph{Proof.} We have that $\ell(ws) = \ell(w) - 1$ and $\ell(s'w) = \ell(w) + 1$ if $s' \neq s_n$. Hence, $\ell(s'ws) = \ell(w) > \ell(ws)$ for all $s' \neq s_n$, which means that $ws$ is distinguished.
+
+Part (ii) follows directly from Corollary 2.5.2. \ensuremath{\square}
+\par
+% Source PDF p. 91
+
+\par\medskip\noindent\textbf{Lemma 3.4.6} Let $w \in W$ be distinguished, and $s \in S$ (excluding the case $w = s = s_n$). Then, there exists $j \in [n - 1]$ such that
+
+\[
+\fitbook{$\displaystyle N F (w s) = \left\{ \begin{array}{l l} n N F (s _ {n} w s), & \text { if } w s \in {} ^ {[ n - 1 ]} W, \\ j N F (w), & \text { if } w s \not \in {} ^ {[ n - 1 ]} W. \end{array} \right.$}
+\]
+
+\noindent\emph{Proof.} If $ws \in {}^{[n-1]}W$, then the result follows immediately from Lemma 3.4.1. If $ws \not\in {}^{[n-1]}W$, then, by Lemma 3.4.5, there exists $s' \in S \setminus \{s_n\}$ such that $ws = s'w$. However, $s' \in W_{[n-1]}$ and $w \in {}^{[n-1]}W$. Hence, we conclude from Proposition 3.4.2 that $NF(ws) = NF(s'w) = NF(s')NF(w)$, as desired. \ensuremath{\square}
+
+% Source PDF p. 92
+
+We can now prove the first main result of this section. In the sequel, the notation $v = v_{[n-1]} \cdot {}^{[n-1]}v$ denotes the canonical factorization with $v_{[n-1]} \in W_{[n-1]}$ and ${}^{[n-1]}v \in {}^{[n-1]}W$, as in equation (2.12).
+\par
+% Source PDF p. 92
+
+\par\medskip\noindent\textbf{Theorem 3.4.7} Let $v \in W$ and $s \in S$. Then, there exists $s' \in S \setminus \{s_n\}$ such that
+
+\[
+\fitbook{$\displaystyle N F (v s) = \left\{ \begin{array}{l l} N F (u), & \text { if } w = s = s _ {n}, \\ N F (u) n N F (s _ {n} w s), & \text { if } w s \in {} ^ {[ n - 1 ]} W \setminus \{e \}, \\ N F (u s ^ {\prime}) N F (w), & \text { if } w s \not \in {} ^ {[ n - 1 ]} W, \end{array} \right.$}
+\]
+
+where $u \stackrel{\mathrm{def}}{=} v_{[n-1]}$ and $w \stackrel{\mathrm{def}}{=} [n-1]v$.
+
+\noindent\emph{Proof.} If $ws \in {}^{[n-1]}W$, then $(vs)_{[n-1]} = u$ and ${}^{[n-1]}(vs) = ws$, and the result follows from Proposition 3.4.2 and Lemma 3.4.6. If $ws \not\in {}^{[n-1]}W$, then, by Lemma 3.4.5, there exists $s' \in S \setminus \{s_n\}$ such that $ws = s'w$. Hence, vs = uws = us'w and, therefore, $(vs)_{[n-1]} = us'$ and ${}^{[n-1]}(vs) = w$, and the result again follows from Proposition 3.4.2. \ensuremath{\square}
+
+The preceding theorem can be used to inductively compute the normal form of any product of generators. In fact, if $(s_{i_{1}},\ldots,s_{i_{p}})\in S^{p}$, then applying Theorem 3.4.7 to $v\stackrel{\operatorname{def}}{=}s_{i_{1}}\ldots s_{i_{p-1}}$ and $s\stackrel{\operatorname{def}}{=}s_{i_{p}}$ expresses $NF(s_{i_{1}}\ldots s_{i_{p}})$ in terms of $NF(u)$, $NF(w)$, $NF(us')$, and $NF(s_{n}ws)$ (where $u=v_{[n-1]}$ and $w=[^{n-1}]v$). We may consider $NF(v)$ known; say $NF(v)=j_{1}\ldots j_{q}$. If k is minimal such that $j_{k}=n$, then $NF(u)=j_{1}\ldots j_{k-1}$ and $NF(w)=j_{k}\ldots j_{q}$, by Proposition 3.4.2. Thus, what has to be computed is $NF(us')$ and $NF(s_{n}ws)$. We have that $NF(s_{n}w)=j_{k+1}\ldots j_{q}$, so the computation of $NF(s_{n}ws)$ is an instance of the same problem but starting from a shorter normal form. On the other hand, $us'$ can be expressed in terms of the first n-1 generators (since $s'\neq s_{n}$), so the computation of $NF(us')$ from $NF(u)=j_{1}\ldots j_{k-1}$ takes place in the subgroup $W_{[n-1]}$ of smaller rank. Thus, by double induction on rank and length, the procedure will compute $NF(vs)$.
+
+Note, however, that the procedure that we have just described is as stated not yet an algorithm for computing $NF(vs)$. In fact, to make the procedure entirely self-contained, one needs to be able to decide if $ws \in [^{n-1}]W$, and (if not) to compute $s'$ explicitly. Both problems can be solved for the finite Coxeter groups by constructing and using appropriate tables, and the tables themselves can be computed (once and for all) with “ad hoc” algorithms. To describe those algorithms and tables would take us too far afield — we refer the interested reader to [143, 145].
+
+We now come to the second main result of this section.
+\par
+% Source PDF p. 93
+
+\par\medskip\noindent\textbf{Theorem 3.4.8} Let $v \in W$, $a_1 \ldots a_r = NF(v)$ and $s \in S$. Then, we have the following:
+
+(i) If $s \in D_R(v)$, then there exists $1 \leq j \leq r$ such that $NF(vs) = a_1 \ldots \widehat{a_j} \ldots a_r$.
+
+(ii) If $s \notin D_R(v)$, then there exist $0 \leq j \leq r$ and $k \in [n]$ such that $NF(vs) = a_1 \ldots a_j ka_{j+1} \ldots a_r$.
+
+\noindent\emph{Proof.} We proceed by induction on $n + r$, the $n + r \leq 2$ cases being clear. By Proposition 3.4.2, we may write v = uw, where $u \in W_{[n-1]}$, w is distinguished, and $NF(v) = NF(u)NF(w)$. If w = e, then $v \in W_{[n-1]}$, and if $s \neq s_n$, we are done by the induction assumption, whereas if $s = s_n$, we have that $NF(vs) = a_1 \ldots a_r n$.
+
+So, we may assume that $w \neq e$. Note that since w is distinguished, we then have that $D_{L}(w) = \{s_{n}\}$. Let, for convenience, $i_{1} \ldots i_{p} \stackrel{\operatorname{def}}{=} NF(w)$. Then, $i_{1} = n$, $p = \ell(w)$, and
+
+\[
+\fitbook{$\displaystyle i _ {2} \dots i _ {p} = N F (s _ {n} w).$}\tag{3.6}
+\]
+
+We have to distinguish three cases.
+
+Case 1: $s \in D_R(w)$. Then, by Lemma 3.4.5, $ws$ is distinguished. The case $s = w = s_n$ is easily taken care of, so we may assume that $ws \neq e$. Hence, the normal form of $ws$ begins with $n$ and $s_n \in D_L(ws)$. Therefore, we have that $\ell(s_nws) = \ell(ws) - 1 = \ell(w) - 2 = \ell(s_nw) - 1$, and hence that $s \in D_R(s_nw)$. By the induction hypothesis, applied to $s_nw$, we conclude that $NF((s_nw)s)$ is obtained by deleting one entry in $NF(s_nw)$. Hence, by equation (3.6), $NF((s_nw)s) = i_2 \ldots \widehat{i}_j \ldots i_p$ for some $j \in [2,p]$. On the other hand, if $nb_1 \ldots b_{p-2} \stackrel{\text{def}}{=} NF(ws)$, then $b_1 \ldots b_{p-2} = NF(s_nws)$. Therefore, we conclude that $i_2 \ldots \widehat{i}_j \ldots i_p = b_1 \ldots b_{p-2}$ and, hence, that $NF(ws) = ni_2 \ldots \widehat{i}_j \ldots i_p$. However, since $ws$ is distinguished, we have that $(vs)_{[n-1]} = u$ and $^{[n-1]}(vs) = ws$ and, hence, that $NF(vs) = NF(u)NF(ws)$. The result now follows.
+
+Case 2: $s \notin D_R(w)$ and $ws$ is distinguished. Then, $D_L(ws) = \{s_n\}$ and the normal form of $ws$ begins with $n$. Therefore, $\ell(s_nws) = \ell(ws) - 1 = \ell(w) = \ell(s_nw) + 1$ and, hence, $s \notin D_R(s_nw)$. By the induction hypothesis, we conclude that $NF((s_nw)s)$ is obtained by inserting an element in $NF(s_nw)$. Hence, by (3.6), $NF(s_nws) = i_2 \ldots i_jki_{j+1} \ldots i_p$ for some $k \in [n]$ and $j \in [p]$. On the other hand, if $nb_1 \ldots b_p \stackrel{\text{def}}{=} NF(ws)$, then $b_1 \ldots b_p = NF(s_nws)$. Hence, $b_1 \ldots b_p = i_2 \ldots i_jki_{j+1} \ldots i_p$ and, therefore, $ni_2 \ldots i_jki_{j+1} \ldots i_p = NF(ws)$. Again, since $ws$ is distinguished, we conclude, as at the end of Case 1, that $NF(vs) = NF(u)NF(ws)$, and the result follows.
+
+Case 3: $s \notin D_R(w)$ and $ws$ is not distinguished. Then, by Lemma 3.4.5, there exists $s' \in S \setminus \{s_n\}$ such that $ws = s'w$. Hence, $(vs)_{[n-1]} = us'$, $^{[n-1]}(vs) = w$ and, therefore, $NF(vs) = NF(us')NF(w)$. The theorem follows by induction, since $u \in W_{[n-1]}$ and $s' \in S \setminus \{s_n\}$.
+\par
+

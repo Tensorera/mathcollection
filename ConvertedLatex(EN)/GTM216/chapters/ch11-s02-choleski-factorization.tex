@@ -1,0 +1,67 @@
+\section*{11.2 Choleski Factorization}\addcontentsline{toc}{section}{11.2 Choleski Factorization}
+% Source PDF p. 221
+
+because of $\frac{4}{7} < 1$. Finally,
+
+\[
+\pi_ {\ell} \leq \frac {21}{2} 7 ^ {\ell}.
+\]
+
+When n is not a power of two, one chooses $\ell$ such that $n \leq 2^{\ell} < 2n$ and we obtain the following result.
+% Source PDF p. 221
+
+\textbf{Proposition 11.3} The complexity of the multiplication of $n \times n$ matrices is $O(n^{\alpha})$, with $\alpha = \log 7 / \log 2 = 2.807\ldots$. More precisely,
+
+\[
+P _ {n} \leq \frac {147}{2} n ^ {\log 7 / \log 2}.
+\]
+
+The exponent $\alpha$ can be improved, at the cost of greater complication and a larger constant $c_{\alpha}$. The best exponent known in 2009, due to Coppersmith and Winograd [11], is $\alpha = 2.376\ldots$. It is fifteen years old, whereas Strassen's is forty years old. A rather complete analysis can be found in the book by Bürgisser, Clausen, and Shokrollahi [7].
+
+Here is Strassen's formula [37]. Let $M, N \in \mathbf{M}_2(A)$, with
+
+\[
+M = \left( \begin{array}{c c} a & b \\ c & d \end{array} \right), \quad N = \left( \begin{array}{c c} x & y \\ z & t \end{array} \right).
+\]
+
+One first forms the expressions $x_{1}=(a+d)(x+t)$, $x_{2}=(c+d)x$, $x_{3}=a(y-t)$, $x_{4}=d(z-x)$, $x_{5}=(a+b)t$, $x_{6}=(c-a)(x+y)$, $x_{7}=(b-d)(z+t)$. Each one involves one multiplication and either one or two addition(s). Then the product is given by eight more additions:
+
+\[
+M N = \left( \begin{array}{c c} x _ {1} + x _ {4} - x _ {5} + x _ {7} & x _ {3} + x _ {5} \\ x _ {2} + x _ {4} & x _ {1} - x _ {2} + x _ {3} + x _ {6} \end{array} \right).
+\]
+% Source PDF p. 221
+
+\subsection*{Remark}
+
+The use of a fast method for matrix multiplication does reduce the complexity of many algorithms. Let us consider for instance the calculation of the characteristic polynomial $P(A)$ in the form improved by Preparata and Sawarte (see Section 3.10.2). If matrix multiplication is done in $O(n^{\alpha})$ operations, then $P_{A}$ is obtained in $O(n^{\beta})$ operations, with $\beta = \max\{\alpha + \frac{1}{2}, 3\}$. If one has a not too cumbersome method with some $\alpha \leq 2.5$, it is thus useless to try to reduce $\alpha$.
+% Source PDF p. 221
+
+In this section $k=\mathbb{R}$, and we consider symmetric positive-definite matrices.
+% Source PDF p. 222
+
+\textbf{Theorem 11.2} Let $M \in SPD_{n}$. Then there exists a unique lower-triangular matrix $L \in \mathbf{M}_{n}(\mathbb{R})$, with strictly positive diagonal entries, satisfying $M = LL^{T}$.
+
+We warn the reader that, because of the symmetry between the lower- and upper-triangular factors, the diagonal entries of the matrix L are not units in general.
+
+\emph{Proof.} Uniqueness. If $L_{1}$ and $L_{2}$ have the properties stated above, then $I_{n} = LL^{T}$, for $L = L_{2}^{-1}L_{1}$, which still has the same form. In other words, $L = L^{-T}$, where both sides are triangular matrices, but of opposite types (lower and upper). This equality shows that $L$ is actually diagonal, with $L^2 = I_n$. Because its diagonal is positive, we obtain $L = I_n$; that is, $L_{2} = L_{1}$. We give two constructions of $L$.
+
+First method. The matrix $M^{(p)}$ is positive-definite (test the quadratic form induced by $M$ on the linear subspace $\mathbb{R}^p \times \{0\}$ ). The leading principal minors of $M$ are thus nonzero and there exists an LU factorization $M = L_0U_0$. Let $D$ be the diagonal of $U_0$, which is invertible. Then $U_0 = DU_1$, where the diagonal entries of $U_1$ equal 1. By transposition, we have $M = U_1^T D_0L_0^T$. From uniqueness of the LU factorization, we deduce $U_1 = L_0^T$ and $M = L_0DL_0^T$. Then $L = \sqrt{DL}_0$ satisfies the conditions of the theorem. Observe that $D > 0$ because $D = PMP^T$ with $P = L_0^{-1}$, and thus $D$ is positive-definite.
+
+Second method. We proceed by induction over $n$. The statement is clear if $n = 1$. Otherwise, we seek an $L$ of the form
+
+\[
+L = \left( \begin{array}{c c} L ^ {\prime} & 0 \\ X ^ {T} & \ell \end{array} \right),
+\]
+
+knowing that
+
+\[
+M = \left( \begin{array}{c c} M ^ {\prime} & R \\ R ^ {T} & m \end{array} \right).
+\]
+
+The matrix $L'$ is obtained by Choleski factorization of $M'$, which belongs to $\mathbf{SPD}_{n-1}$. Then $X$ is obtained by solving $L'X = R$. Finally, $\ell$ is a square root of $m - \|X\|^2$. Because $0 < \det M = (\ell \det L')^2$, we see that $m - \|X\|^2 > 0$; we thus choose $\ell = \sqrt{m - \|X\|^2}$. This method again shows uniqueness.
+% Source PDF p. 222
+
+\subsection*{Remark}
+
+Choleski factorization extends to Hermitian positive-definite matrices. In that case, L has complex entries, but its diagonal entries are still real and positive.

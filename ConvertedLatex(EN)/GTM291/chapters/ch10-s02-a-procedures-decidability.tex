@@ -1,0 +1,74 @@
+\section*{A. Procedures, Decidability}\addcontentsline{toc}{section}{A. Procedures, Decidability}
+% Source PDF p. 151
+
+It is well-known how to decide whether an arbitrary natural number n is prime: If n = 0 or n = 1, n is not prime. If n = 2, then n is prime. If $n \geq 3$, one tests the numbers $2, \ldots, n - 1$ to see whether they divide n. If none of these numbers divide n, then n is prime; otherwise it is not.
+
+This procedure operates with strings of symbols. For example, in the case of decimal representation of natural numbers it operates with strings over the alphabet $\{0,\ldots,9\}$. Our description has not specified it in complete detail (for instance, we have not described how division is to be carried out), but it should be clear that it is possible to fill these gaps in order to ensure that all steps are completely determined. In view of its purpose we call the procedure a decision procedure for the set of primes.
+
+Other well-known procedures include those for
+
+(a) multiplication of two natural numbers,
+
+(b) computing the square root of a natural number,
+
+(c) listing the primes in increasing order.
+
+Common to all of these procedures is the fact that they proceed step by step, they operate on symbol strings and they can be carried out by a suitably programmed computer. A procedure can operate on one or more inputs (as in (a) or (b)) or it can be started without any particular input (as in (c)). It can stop after finitely many steps and yield an output (as in (a) for any input and in (b) for inputs that are squares), or it can run without ever stopping, possibly giving an output from time to time (as in (c)).
+
+Procedures in our sense are also called algorithms, sometimes processes. They operate with concrete objects such as symbol strings. Occasionally, mathematicians use these notions in a wider sense, speaking, for instance, of the Gram–Schmidt orthogonalization process even when referring to “abstract” vector spaces.
+
+% Source PDF p. 152
+
+Often, we indicate the existence of a procedure by the term “effective”. For example, we use formulations like “with each formula one can associate a number effectively (or: in an effective way)”, to express that there exists a procedure for obtaining from every formula the associated number.
+
+Concerning the following definition and the subsequent discussion the reader should bear in mind that the notion of procedure has so far been introduced only in an intuitive way and by examples.
+
+\par\medskip\noindent \textbf{1.1 Definition.} Let A be an alphabet, W a set of words over A, i.e., $W \subseteq A^{*}$, and P a procedure.
+
+(a) $\mathfrak{P}$ is a decision procedure for $W$ if, for every input $\zeta \in \mathbb{A}^*$, $\mathfrak{P}$ eventually stops, having previously given exactly one output $\eta \in \mathbb{A}^*$, where
+
+\[
+\logicdisplay{\eta = \square \text {   if   } \zeta \in W \quad \text { and } \quad \eta \neq \square \text {   if   } \zeta \notin W.}
+\]
+
+(b) W is decidable if there is a decision procedure for W.
+
+Thus, when a decision procedure for W is applied to an arbitrary word $\zeta$ over A, it yields an answer to the question “$\zeta \in W$?” in finitely many steps. The answer is “yes” if the output is the empty word; it is “no” if the output is a nonempty word.
+
+To formulate the above decision procedure for the set of primes according to Definition 1.1 we set $A := \{0, \ldots, 9\}$ and W := set of primes (in decimal representation). The empty word shall be the output for primes and, say, the word 1 the output for nonprimes.
+
+Further examples of decidable sets are the set of terms and the set of formulas for a concretely given symbol set. In the case of $S_{\infty}$ (cf. Section II.2) for instance, terms and formulas are strings over the alphabet
+
+\[
+\logicdisplay{\mathbb {A} _ {\infty} := \left\{v _ {0}, v _ {1}, \dots , \neg , \vee , \exists , \equiv ,\right), (\} \cup S _ {\infty}.}
+\]
+
+We sketch a decision procedure for the terms.
+
+Let $\zeta \in \mathbb{A}_{\infty}^{*}$ be given. First, determine the length $l(\zeta)$ of $\zeta$. If $l(\zeta) = 0$, $\zeta$ is not a term. If $l(\zeta) = 1$, $\zeta$ is a term if and only if $\zeta$ is a variable or a constant. If $l(\zeta) > 1$, then $\zeta$ is not a term unless it begins with a function symbol. If $\zeta$ begins with a function symbol, say $\zeta = f_1^3 \zeta'$, then check whether there is a decomposition $\zeta_1 \zeta_2 \zeta_3$ of $\zeta'$, where the $\zeta_i$ are terms. $\zeta$ is a term if and only if such a decomposition exists. To check whether each $\zeta_i$ is a term, use the same procedure as for $\zeta$. Clearly, since the $\zeta_i$ are shorter than $\zeta$, an answer will be obtained after finitely many steps.
+
+If one analyzes this procedure or tries to write a computer program for it, a difficulty arises: programs (or descriptions of procedures) are finite and therefore can only refer to finitely many symbols in $A_{\infty}$, whereas $A_{\infty}$ contains, among other things, the infinite list of symbols $v_{0}, v_{1}, v_{2}, \ldots$. Therefore we introduce the new finite alphabet
+
+% Source PDF p. 153
+
+\[
+\logicdisplay{\mathbb {A} _ {0} := \{v, \underline {{0}}, \underline {{1}}, \dots , \underline {{9}}, \overline {{0}}, \overline {{1}}, \dots , \overline {{9}}, \neg , \vee , \exists , \equiv ,), (, R, f, c \}}
+\]
+
+and then represent the symbols in $\mathbb{A}_{\infty}$ using the symbols of $\mathbb{A}_0$ in the natural way. For example, we represent $v_{71}$ by $v\underline{7}\underline{1}$, $c_{11}$ by $c\underline{1}\underline{1}$, $R_{18}^{3}$ by $R\overline{3}\underline{1}\underline{8}$ and the $S_{\infty}$-formula $\exists v_3(R_1^1 v_3 \vee c_{11} \equiv f_0^1 v_1)$ by $\exists v\underline{3}(R\overline{1}\underline{1}v\underline{3} \vee c\underline{1}\underline{1} \equiv f\overline{1}\underline{0}v\underline{1})$.
+
+With this in mind, we only consider finite alphabets in the sequel.
+
+\begin{exercise}
+\par\medskip\noindent \textbf{1.2 Exercise.} Let $\mathbb{A}$ be an alphabet, and let $W, W'$ be decidable subsets of $\mathbb{A}^*$. Show that $W \cup W'$, $W \cap W'$, and $\mathbb{A}^* \setminus W$ are also decidable.
+
+\end{exercise}
+\begin{exercise}
+\par\medskip\noindent \textbf{1.3 Exercise.} Describe decision procedures for the following subsets of $\mathbb{A}_0^*$:
+
+(a) the set of strings $x\varphi$ over $\mathbb{A}_0$ such that $x\in \mathrm{free}(\varphi)$,
+
+(b) the set of $S_{\infty}$-sentences.
+\end{exercise}
+\par
+

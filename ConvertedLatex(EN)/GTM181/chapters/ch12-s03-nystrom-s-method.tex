@@ -1,0 +1,224 @@
+\section*{12.3 Nyström's Method}\addcontentsline{toc}{section}{12.3 Nyström's Method}
+% Source PDF p. 308
+
+Recalling Chapter 9, we choose a convergent sequence
+\[
+Q_{n} (g) = \sum_{k = 0}^{n} a_{k}^{(n)} g (x_{k}^{(n)})
+\]
+of quadrature formulae for the integral
+\[
+Q (g) = \int_{a}^{b} g (x) d x
+\]
+with quadrature points $x_0^{(n)}, \ldots, x_n^{(n)} \in [a, b]$ and real quadrature weights $a_0^{(n)}, \ldots, a_n^{(n)}$. For convenience we write $x_0, \ldots, x_n$ instead of $x_0^{(n)}, \ldots, x_n^{(n)}$, and $a_0, \ldots, a_n$ instead of $a_0^{(n)}, \ldots, a_n^{(n)}$. We approximate the integral operator
+\[
+(A \varphi) (x) = \int_{a}^{b} K (x, y) \varphi (y) d y, \quad x \in [ a, b ],
+\]
+with continuous kernel K by a sequence of numerical integration operators
+\[
+(A_{n} \varphi) (x) := \sum_{k = 0}^{n} a_{k} K (x, x_{k}) \varphi (x_{k}), \quad x \in [ a, b ];
+\]
+i.e., we apply the quadrature formulae for $g = K(x, \cdot) \varphi$. Then the solution to the integral equation of the second kind
+\[
+\varphi - A \varphi = f
+\]
+is approximated by the solution of
+\[
+\varphi_{n} - A_{n} \varphi_{n} = f,
+\]
+which reduces to solving a finite-dimensional linear system.
+\par
+% Source PDF p. 308
+
+\noindent\textbf{Theorem 12.11} Let $\varphi_{n}$ be a solution of
+\[
+\varphi_{n} (x) - \sum_{k = 0}^{n} a_{k} K (x, x_{k}) \varphi_{n} (x_{k}) = f (x), \quad x \in [ a, b ].\tag{12.13}
+\]
+Then the values $\varphi_j^{(n)} := \varphi_n(x_j)$, $j = 0, \ldots, n$, at the quadrature points satisfy the linear system
+\[
+\varphi_{j}^{(n)} - \sum_{k = 0}^{n} a_{k} K (x_{j}, x_{k}) \varphi_{k}^{(n)} = f (x_{j}), \quad j = 0, \dots , n.\tag{12.14}
+\]
+% Source PDF p. 309
+
+Conversely, let $\varphi_j^{(n)}$, $j = 0, \ldots, n$, be a solution of the system (12.14). Then the function $\varphi_n$ defined by
+\[
+\varphi_{n} (x) := f (x) + \sum_{k = 0}^{n} a_{k} K (x, x_{k}) \varphi_{k}^{(n)}, \quad x \in [ a, b ],\tag{12.15}
+\]
+solves equation (12.13).
+
+\noindent\emph{Proof.} The first statement is trivial. For a solution $\varphi_j^{(n)}$, $j = 0, \ldots, n$, of the system (12.14) the function $\varphi_n$ defined by (12.15) has values
+\[
+\varphi_{n} (x_{j}) = f (x_{j}) + \sum_{k = 0}^{n} a_{k} K (x_{j}, x_{k}) \varphi_{k}^{(n)} = \varphi_{j}^{(n)}, \quad j = 0, \dots , n.
+\]
+Inserting this into (12.15), we see that $\varphi_{n}$ satisfies (12.13).
+
+The formula (12.15) may be viewed as a natural interpolation of the values $\varphi_{j}^{(n)}$, $j = 0, \ldots, n$, at the quadrature points to obtain the approximating function $\varphi_{n}$. It was introduced by Nyström in 1930.
+
+For convenience we note the following analogue of Theorem 12.5.
+\par
+% Source PDF p. 309
+
+\noindent\textbf{Theorem 12.12} The norm of the quadrature operators $A_{n}$ is given by
+\[
+\left\| A_{n} \right\|_{\infty} = \max_{a \leq x \leq b} \sum_{k = 0}^{n} \left| a_{k} K (x, x_{k}) \right|.\tag{12.16}
+\]
+\noindent\emph{Proof.} For each $\varphi \in C[a,b]$ with $\| \varphi \|_{\infty}\leq 1$ we have
+\[
+\left| \left| A_{n} \varphi \right| \right|_{\infty} \leq \max_{a \leq x \leq b} \sum_{k = 0}^{n} \left| a_{k} K (x, x_{k}) \right|,
+\]
+and therefore $\| A_n\|_{\infty}$ is smaller than or equal to the right-hand side of (12.16). Let $z\in [a,b]$ be such that
+\[
+\sum_{k = 0}^{n} \left| a_{k} K (z, x_{k}) \right| = \max_{a \leq x \leq b} \sum_{k = 0}^{n} \left| a_{k} K (x, x_{k}) \right|
+\]
+and choose $\psi \in C[a,b]$ with $\| \psi \|_{\infty} = 1$ and
+\[
+a_{k} K (z, x_{k}) \psi (x_{k}) = | a_{k} K (z, x_{k}) |, \quad k = 0, \dots , n.
+\]
+Then
+\[
+\| A_{n} \|_{\infty} \geq \| A_{n} \psi \|_{\infty} \geq | (A_{n} \psi) (z) | = \sum_{k = 0}^{n} | a_{k} K (z, x_{k}) |,
+\]
+and (12.16) is proven.
+
+The error analysis will be based on the following theorem.
+\par
+% Source PDF p. 310
+
+\noindent\textbf{Theorem 12.13} Assume the quadrature formulae $(Q_{n})$ to be convergent. Then the sequence $(A_{n})$ is collectively compact and pointwise convergent (i.e., $A_{n}\varphi \to A\varphi$, $n \to \infty$, for all $\varphi \in C[a,b]$ ) but not norm convergent.
+
+\noindent\emph{Proof.} Since the quadrature formulae $(Q_{n})$ are assumed to be convergent, by (9.13) and the uniform boundedness principle Theorem 12.7 there exists a constant $C$ such that the weights satisfy
+\[
+\sum_{k = 0}^{n} \left| a_{k}^{(n)} \right| \leq C
+\]
+for all $n \in \mathbb{N}$ (see Theorem 9.10). Then we can estimate
+\[
+\| A_{n} \varphi \|_{\infty} \leq C \max_{a \leq x, y \leq b} | K (x, y) | \| \varphi \|_{\infty}\tag{12.17}
+\]
+and
+\[
+\left| \left(A_{n} \varphi\right) \left(x_{1}\right) - \left(A_{n} \varphi\right) \left(x_{2}\right) \right| \leq C \max_{a \leq y \leq b} | K (x_{1}, y) - K (x_{2}, y) | \| \varphi \|_{\infty}\tag{12.18}
+\]
+for all $x_{1}, x_{2} \in [a, b]$. From (12.17) and (12.18) we see that
+\[
+\{A_{n} \varphi : \varphi \in C [ a, b ], \| \varphi \|_{\infty} \leq 1, n \in \mathbb{N} \}
+\]
+is bounded and equicontinuous because the kernel $K$ is uniformly continuous on $[a,b]\times [a,b]$. Therefore, by the Arzelà-Ascoli Theorem 12.3 the sequence $(A_{n})$ is collectively compact.
+
+Since the quadrature is convergent, for fixed $\varphi \in C[a,b]$ the sequence $(A_{n}\varphi)$ is pointwise convergent; i.e., $(A_{n}\varphi)(x) \to (A\varphi)(x)$, $n \to \infty$, for all $x \in [a,b]$. As a consequence of (12.18), the sequence $(A_{n}\varphi)$ is equicontinuous. Hence it is uniformly convergent: $\|A_{n}\varphi - A\varphi\|_{\infty} \to 0$, $n \to \infty$. That is, we have pointwise convergence: $A_{n}\varphi \to A\varphi$, $n \to \infty$, for all $\varphi \in C[a,b]$ (see Problem 12.7).
+
+For $\varepsilon > 0$ choose a function $\psi_{\varepsilon} \in C[a, b]$ with $0 \leq \psi_{\varepsilon}(x) \leq 1$ for all $x \in [a, b]$ such that $\psi_{\varepsilon}(x) = 1$ if $\min_{j=0, \ldots, n} |x - x_j| \geq \varepsilon$ and $\psi_{\varepsilon}(x_j) = 0$, $j = 0, \ldots, n$. Then
+\[
+\left\| A \left(\varphi \psi_{\varepsilon}\right) - A \varphi \right\|_{\infty} \leq \max_{x, y \in [ a, b ]} | K (x, y) | \int_{a}^{b} \left\{1 - \psi_{\varepsilon} (y) \right\} d y \rightarrow 0, \quad \varepsilon \rightarrow 0,
+\]
+for all $\varphi \in C[a,b]$ with $\| \varphi \|_{\infty} = 1$. Using this result, we derive
+\[
+\begin{array}{c} \| A - A_{n} \|_{\infty} = \sup_{\| \varphi \|_{\infty} = 1} \| (A - A_{n}) \varphi \|_{\infty} \geq \sup_{\| \varphi \|_{\infty} = 1} \sup_{\varepsilon > 0} \| (A - A_{n}) (\varphi \psi_{\varepsilon}) \|_{\infty} \\ = \sup_{\| \varphi \|_{\infty} = 1} \sup_{\varepsilon > 0} \| A (\varphi \psi_{\varepsilon}) \|_{\infty} \geq \sup_{\| \varphi \|_{\infty} = 1} \| A \varphi \|_{\infty} = \| A \|_{\infty}, \end{array}
+\]
+whence we see that the sequence $(A_{n})$ cannot be norm convergent.
+\par
+% Source PDF p. 311
+
+\noindent\textbf{Theorem 12.13} enables us to apply the approximation theory of Theorem 12.10. For the discussion of the error based on the estimate (12.11) we need the norm $\|A\varphi - A_{n}\varphi\|_{\infty}$. It can be expressed in terms of the error for the corresponding numerical quadrature by
+\[
+\| A \varphi - A_{n} \varphi \|_{\infty} = \max_{a \leq x \leq b} \left| \int_{a}^{b} K (x, y) \varphi (y) d y - \sum_{k = 0}^{n} a_{k} K (x, x_{k}) \varphi (x_{k}) \right|
+\]
+and requires a uniform estimate for the error of the quadrature applied to the integration of $K(x,\cdot)\varphi$. Therefore, from the error estimate (12.11), it follows that under suitable regularity assumptions on the kernel K and the exact solution $\varphi$, the convergence order of the underlying quadrature formulae carries over to the convergence order of the approximate solutions to the integral equation. We illustrate this by the case of the trapezoidal rule. Under the assumption $\varphi\in C^{2}[a,b]$ and $K\in C^{2}([a,b]\times[a,b])$, by Theorem 9.7, we can estimate
+\[
+\left\| A \varphi - A_{n} \varphi \right\|_{\infty} \leq \frac{1}{12} h^{2} (b - a) \max_{a \leq x, y \leq b} \left| \frac{\partial^{2}}{\partial y^{2}} [ K (x, y) \varphi (y) ] \right|.
+\]
+\par
+% Source PDF p. 311
+
+\noindent\textbf{Example 12.14} Consider the integral equation
+\[
+\varphi (x) - \frac{1}{2} \int_{0}^{1} (x + 1) e^{- x y} \varphi (y) d y = e^{- x} - \frac{1}{2} + \frac{1}{2} e^{- (x + 1)}, \quad 0 \leq x \leq 1,\tag{12.19}
+\]
+with exact solution $\varphi(x) = e^{-x}$. For its kernel we have
+\[
+\max_{0 \leq x \leq 1} \int_{0}^{1} \frac{1}{2} (x + 1) e^{- x y} d y = \sup_{0 <   x \leq 1} \frac{x + 1}{2 x} (1 - e^{- x}) <   1.
+\]
+Therefore, by the Neumann series Theorem 3.48 and the operator norm (12.4), equation (12.19) is uniquely solvable.
+
+We use the (composite) trapezoidal rule for approximately solving the integral equation (12.19) by the Nyström method. Table 12.1 gives the difference between the exact and approximate solutions and clearly shows the expected convergence rate $O(h^{2})$.
+
+\begin{center}\begin{adjustbox}{max width=\linewidth}\begin{tabular}{cccccc}\toprule
+n & x=0 & x=0.25 & x=0.5 & x=0.75 & x=1 \\
+4 & 0.007146 & 0.008878 & 0.010816 & 0.013007 & 0.015479 \\
+8 & 0.001788 & 0.002224 & 0.002711 & 0.003261 & 0.003882 \\
+16 & 0.000447 & 0.000556 & 0.000678 & 0.000816 & 0.000971 \\
+32 & 0.000112 & 0.000139 & 0.000170 & 0.000204 & 0.000243 \\\bottomrule\end{tabular}\end{adjustbox}\end{center}
+
+\noindent\textbf{TABLE 12.1.} Numerical solution of (12.19) by the trapezoidal rule
+
+% Source PDF p. 312
+
+We now use the (composite) Simpson's rule for the integral equation (12.19). The numerical results in Table 12.2 show the convergence order $O(h^4)$, which we expect from the error estimate (12.11) and the convergence order for Simpson's rule from Theorem 9.8.
+
+\begin{center}\begin{adjustbox}{max width=\linewidth}\begin{tabular}{cccccc}\toprule
+n & x = 0 & x = 0.25 & x = 0.5 & x = 0.75 & x = 1 \\
+4 & 0.00006652 & 0.00008311 & 0.00010905 & 0.00015046 & 0.00021416 \\
+8 & 0.00000422 & 0.00000527 & 0.00000692 & 0.00000956 & 0.00001366 \\
+16 & 0.00000026 & 0.00000033 & 0.00000043 & 0.00000060 & 0.00000086 \\\bottomrule\end{tabular}\end{adjustbox}\end{center}
+
+\noindent\textbf{TABLE 12.2.} Numerical solution of (12.19) by Simpson's rule
+
+After comparing Tables 12.1 and 12.2, we wish to emphasize the major advantage of Nyström's method over other methods like the collocation method, which we will discuss in the next section. The matrix and the right-hand side of the linear system (12.14) are obtained by just evaluating the kernel K and the given function f at the quadrature points. Therefore, without any further computational effort we can improve considerably on the approximations by choosing a more accurate numerical quadrature formula.
+
+In the next example we consider an integral equation with a periodic kernel and a periodic solution.
+\par
+% Source PDF p. 312
+
+\noindent\textbf{Example 12.15} Consider the integral equation
+\[
+\varphi (t) + \frac{a b}{\pi} \int_{0}^{2 \pi} \frac{\varphi (\tau) d \tau}{a^{2} + b^{2} - \left(a^{2} - b^{2}\right) \cos (t + \tau)} = f (t), \quad 0 \leq t \leq 2 \pi ,\tag{12.20}
+\]
+where $a \geq b > 0$. This integral equation arises from the solution of the Dirichlet problem for the Laplace equation in an ellipse with semiaxis a and b (see [39]). Any solution $\varphi$ to the homogeneous form of equation (12.20) clearly must be a $2\pi$ -periodic analytic function, since the kernel is a $2\pi$ -periodic analytic function with respect to the variable t. Hence, we can expand $\varphi$ into a uniformly convergent Fourier series
+\[
+\varphi (t) = \sum_{n = 0}^{\infty} \alpha_{n} \cos n t + \sum_{n = 1}^{\infty} \beta_{n} \sin n t.
+\]
+Inserting this into the homogeneous integral equation and using the integrals (see Problem 12.10)
+\[
+\frac{a b}{\pi} \int_{0}^{2 \pi} \frac{e^{i n \tau} d \tau}{(a^{2} + b^{2}) - (a^{2} - b^{2}) \cos (t + \tau)} = \left(\frac{a - b}{a + b}\right)^{n} e^{- i n t}\tag{12.21}
+\]
+% Source PDF p. 313
+
+for $n = 0,1,2,\ldots$, it follows that
+\[
+\alpha_{n} \left[ 1 + \left(\frac{a - b}{a + b}\right)^{n} \right] = \beta_{n} \left[ 1 - \left(\frac{a - b}{a + b}\right)^{n} \right] = 0
+\]
+for $n = 0,1,2,\ldots$. Hence, $\alpha_{n} = \beta_{n} = 0$ for $n = 0,1,2,\ldots$, and therefore $\varphi = 0$. Now the Riesz Theorem 12.2 implies that the integral equation (12.20) is uniquely solvable for each right-hand side $f$.
+
+We numerically want to solve (12.20) in the case where the unique solution is given by
+\[
+\varphi (t) = e^{\cos t} \cos (\sin t), \quad 0 \leq t \leq 2 \pi .
+\]
+Using the integrals (12.21), it can be seen that the right-hand side becomes
+\[
+f (t) = \varphi (t) + e^{c \cos t} \cos (c \sin t), \quad 0 \leq t \leq 2 \pi ,
+\]
+where $c = (a - b) / (a + b)$.
+
+Since we are dealing with periodic analytic functions, we use the rectangular rule. From Theorem 9.28 we expect an exponentially decreasing error behavior, which is exhibited by the numerical results in Table 12.3 giving the difference between the exact and approximate solutions. Doubling the number of quadrature points doubles the number of correct digits in the approximate solution.
+
+\begin{center}\begin{adjustbox}{max width=\linewidth}\begin{tabular}{ccccc}\toprule
+ & n & t=0 & t=$\pi$/2 & t=$\pi$ \\
+a=1, b=0.5 & 4 & -0.15350443 & 0.01354412 & -0.00636277 \\
+ & 8 & -0.00281745 & 0.00009601 & -0.00004247 \\
+ & 16 & -0.00000044 & 0.00000001 & -0.00000001 \\
+a=1, b=0.2 & 4 & -0.69224130 & -0.06117951 & -0.06216587 \\
+ & 8 & -0.15017166 & -0.00971695 & -0.01174302 \\
+ & 16 & -0.00602633 & -0.00036043 & -0.00045498 \\
+ & 32 & -0.00000919 & -0.00000055 & -0.00000069 \\\bottomrule\end{tabular}\end{adjustbox}\end{center}
+
+\noindent\textbf{TABLE 12.3.} Nyström method for equation (12.20)
+
+The actual size of the error, i.e., the constant factor in the exponential decay, depends on the parameters a and b, which describe the location of the singularities of the integrands in the complex plane; i.e., they determine the width of the strip of the complex plane into which the kernel can be extended as a holomorphic function.
+
+Note that for periodic analytic functions the rectangular rule generally yields better approximations than Simpson's rule (see Problem 9.12). $\square$
+
+% Source PDF p. 314
+
+We confine ourselves to these few examples for the application of the Nyström method. For a greater variety the reader is referred to $[1, 3, 6, 19, 25, 30, 39, 49]$.
+
+With the aid of appropriately chosen quadrature formulae, which take care of the singularity by a weighted product rule, the Nyström method can also be successfully applied to weakly singular integral equations of the second kind (see [39]).
+\par
+

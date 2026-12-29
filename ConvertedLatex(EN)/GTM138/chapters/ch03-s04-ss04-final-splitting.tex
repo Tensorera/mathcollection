@@ -1,0 +1,213 @@
+\subsection*{3.4.4 Final Splitting}
+
+Finally we must consider the most important and central part of Algorithm 3.4.1, its step 3, which in fact does most of the work. After the preceding steps we are left with the following problem. Given a polynomial A which is known to be squarefree and equal to a product of irreducible polynomials of degree exactly equal to d, find these factors. Of course, $\deg(A)$ is a multiple of d, and if $\deg(A)=d$ we know that A is itself irreducible and there is nothing to do. A simple and efficient way to do this was found by Cantor and Zassenhaus. Assume first that p>2. Then we have the following lemma:
+\par
+% Source PDF p. 146
+
+\par\medskip\noindent\textbf{Proposition 3.4.5.} If $A$ is as above, then for any polynomial $T \in \mathbb{F}_p[X]$ we have the identity:
+
+% Source PDF p. 147
+
+\[
+\fitformula{A = (A, T) \cdot (A, T ^ {(p ^ {d} - 1) / 2} + 1) \cdot (A, T ^ {(p ^ {d} - 1) / 2} - 1).}
+\]
+
+\par\medskip\noindent\textbf{Proof.} The roots of the polynomial $X^{p^{d}} - X$, being the elements of $F_{p^{d}}$, are all distinct. It follows that for any $T \in F_{p}[X]$, the polynomial $T(X)^{p^{d}} - T(X)$ also has all the elements of $F_{p^{d}}$ as roots, hence is divisible by $X^{p^{d}} - X$. In particular, as we have seen in the preceding section, it is a multiple of every irreducible polynomial of degree d, hence of A, since A is squarefree. The claimed identity follows immediately by noting that
+
+\[
+\fitformula{T ^ {p ^ {d}} - T = T \cdot (T ^ {(p ^ {d} - 1) / 2} + 1) \cdot (T ^ {(p ^ {d} - 1) / 2} - 1)}
+\]
+
+with the three factors pairwise coprime.
+
+Now it is not difficult to show that if one takes for T a random monic polynomial of degree less than or equal to 2d-1, then $(A,T^{(p^{d}-1)/2}-1)$ will be a non-trivial factor of A with probability close to 1/2. Hence, we can use the following algorithm to factor A:
+
+\par\medskip\noindent\textbf{Algorithm 3.4.6} (Cantor-Zassenhaus Split). Given A as above, this algorithm outputs its irreducible factors (which are all of degree d). This algorithm will be called recursively.
+
+\par\noindent\textbf{1. [Initialize]} Set $k \leftarrow \deg(A)/d$. If k = 1, output A and terminate the algorithm.
+
+2. [Try a $T$ ] Choose $T \in \mathbb{F}_p[X]$ randomly such that $T$ is monic of degree less than or equal to $2d - 1$. Set $B \leftarrow (A, T^{(p^d - 1)/2} - 1)$. If $\deg(B) = 0$ or $\deg(B) = \deg(A)$ go to step 2.
+
+\par\noindent\textbf{3. [Recurse]} Factor B and A/B using the present algorithm recursively, and terminate the algorithm.
+
+Note that, as has already been mentioned after Proposition 3.4.4, to compute B in step 2 one first computes $C \leftarrow T^{(p^{d}-1)/2} \mod A$ using the powering algorithm, and then $B \leftarrow (A, C-1)$.
+
+Finally, we must consider the case where p = 2. In that case, the following result is the analog of Proposition 3.4.5:
+\par
+% Source PDF p. 147
+
+\par\medskip\noindent\textbf{Proposition 3.4.7.} Set
+
+\[
+\fitformula{U (X) = X + X ^ {2} + X ^ {4} + \dots + X ^ {2 ^ {d - 1}}.}
+\]
+
+If $p = 2$ and $A$ is as above, then for any polynomial $T \in \mathbb{F}_2[X]$ we have the identity
+
+\[
+\fitformula{A = (A, U \circ T) \cdot (A, U \circ T + 1).}
+\]
+
+% Source PDF p. 148
+
+\par\medskip\noindent\textbf{Proof.} Note that $(U \circ T)^{2} = T^{2} + T^{4} + \cdots + T^{2^{d}}$, hence $(U \circ T) \cdot (U \circ T + 1) = T^{2^{d}} - T$ (remember that we are in characteristic 2). By the proof of Proposition 3.4.5 we know that this is a multiple of A, and the identity follows. $\square$
+
+Exactly as in the case of p = 2, one can show that the probability that $(A, U \circ T)$ is a non-trivial factor of A is close to 1/2, hence essentially the same algorithm as Algorithm 3.4.6 can be used. Simply replace in step 2 $B \leftarrow (A, T^{(p^{d}-1)/2} - 1)$ by $B \leftarrow (A, U \circ T)$. Here, however, we can do better than choosing random polynomials T in step 2 as follows.
+
+\par\medskip\noindent\textbf{Algorithm 3.4.8} (Split for p = 2). Given $A \in F_{2}[X]$ as above, this algorithm outputs its irreducible factors (which are all of degree d). This algorithm will be called recursively.
+
+\par\noindent\textbf{1. [Initialize]} Set $k \leftarrow \deg(A)/d$. If $k = 1$, output $A$ and terminate the algorithm, otherwise set $T \leftarrow X$.
+
+2. [Test $T$ ] Set $C \leftarrow T$, $D \leftarrow T$, and then repeat $d - 1$ times $D \leftarrow D^2 \mod A$ and $C \leftarrow C + D$. Then set $B \leftarrow (A, C)$. If $\deg(B) = 0$ or $\deg(B) = \deg(A)$ then set $T \leftarrow T \cdot X^2$ and go to step 2.
+
+\par\noindent\textbf{3. [Recurse]} Factor B and A/B using the present algorithm recursively, and terminate the algorithm.
+
+\par\medskip\noindent\textbf{Proof.} If this algorithm terminates, it is clear that the output is a factorization of A, hence the algorithm is correct. We must show that it terminates. Notice first that the computation of C done in step 2 is nothing but the computation of $U \circ T$ (note that on page 630 of [Knu2], Knuth gives simply $C \leftarrow (C + C^{2} \mod A)$ repeated d - 1 times, but this is clearly false when d is not equal to a power of 2).
+
+Now, since for any $T \in \mathbb{F}_2[X]$, we have by Proposition 3.4.7 $U(T) \cdot (U(T) + 1) \equiv 0 \pmod{A}$, it is clear that $(U(T), A) = 1$ is equivalent to $U(T) \equiv 1 \pmod{A}$. Furthermore, one immediately checks that $U(T^2) \equiv U(T) \pmod{A}$, and that $U(T_1 + T_2) = U(T_1) + U(T_2)$.
+
+Now I claim that the algorithm terminates when $T = X^{e}$ in step 2 for some odd value of e such that $e \leq 2d - 1$. Indeed, assume the contrary. Then we have for every odd $e \leq 2d - 1$, $(U(X^{e}), A) = 1$ or A, hence $U(X^{e}) \equiv 0$ or 1 modulo A. Since $U(T^{2}) \equiv U(T) \pmod{A}$, this is true also for even values of $e \leq 2d$, and the linearity of U implies that this is true for every polynomial of degree less than or equal to 2d. Now U is a polynomial of degree $2^{d-1}$, and has at most (in fact exactly, see Exercise 15) $2^{d-1}$ roots in $F_{2^{d}}$. Let $\beta \in F_{2^{d}}$ not a root of U. The number of irreducible factors of A is at least equal to 2 (otherwise we would have stopped at step 1), and let $A_{1}$ and $A_{2}$ be two such factors, both of degree d. Let $\alpha$ be a root of $A_{2}$ in $F_{2^{d}}$ (notice that all the roots of $A_{2}$ are in $F_{2^{d}}$). Since $A_{2}$ is irreducible, $\alpha$ generates $F_{2^{d}}$ over $F_{2}$. Hence, there exists a polynomial $P \in F_{2}[X]$ such that $\beta = P(\alpha)$.
+
+By the Chinese remainder theorem, since $A_{1}$ and $A_{2}$ are coprime we can choose a polynomial $T$ such that $T \equiv 0 \pmod{A_{1}}$ and $T \equiv P \pmod{A_{2}}$, and
+
+% Source PDF p. 149
+
+$T$ is defined modulo the product $A_{1}A_{2}$. Hence, we can choose $T$ of degree less than $2d$. But
+
+\[
+\fitformula{U (T) \equiv U (0) \equiv 0 \pmod {A _ {1}}}
+\]
+
+and
+
+\[
+\fitformula{U (T) \equiv U (P) \not \equiv 0 \pmod {A _ {2}}}
+\]
+
+since
+
+\[
+\fitformula{U (P (\alpha)) = U (\beta) \neq 0.}
+\]
+
+This contradicts $U(T) \equiv 0$ or 1 modulo A, thus proving the validity of the algorithm. The same proof applied to $T^{p^{d}} - T$ instead of $U(T)$ explains why one can limit ourselves to $\deg(T) \leq 2d - 1$ in Algorithm 3.4.6. $\square$
+\par
+% Source PDF p. 149
+
+\par\medskip\noindent\textbf{Proposition 3.4.7} and Algorithm 3.4.8 can be extended to general primes p, but are useful in practice only if p is small (see Exercise 14).
+
+There is another method for doing the final splitting due to Berlekamp which predates that of Cantor-Zassenhaus, and which is better in many cases. This method could be used as soon as the polynomial is squarefree. (In other words, if desirable, we can skip the distinct degree factorization.) It is based on the following proposition.
+\par
+% Source PDF p. 149
+
+\par\medskip\noindent\textbf{Proposition 3.4.9.} Let $A \in \mathbb{F}_p[X]$ be a squarefree polynomial, and let
+
+\[
+\fitformula{A (X) = \prod_ {1 \leq i \leq r} A _ {i} (X)}
+\]
+
+be its decomposition into irreducible factors. The polynomials $T \in F_{p}[X]$ with $\deg(T) < \deg(A)$ for which for each i with $1 \leq i \leq r$ there exist $s_{i} \in F_{p}$ such that $T(X) \equiv s_{i} \pmod{A_{i}(X)}$, are exactly the $p^{r}$ polynomials T such that $\deg(T) < \deg(A)$ and $T(X)^{p} \equiv T(X) \pmod{A(X)}$.
+
+\par\medskip\noindent\textbf{Proof.} By the Chinese remainder Theorem 1.3.9 generalized to the Euclidean ring $F_{p}[X]$, for each of the $p^{r}$ possible choices of $s_{i} \in F_{p}$ ($1 \leq i \leq r$), there exists a unique polynomial $T \in F_{p}[X]$ such that $\deg(T) < \deg(A)$ and for each i
+
+\[
+\fitformula{T (X) \equiv s _ {i} \pmod {A _ {i} (X)}.}
+\]
+
+Now if $T$ is a solution of such a system, we have
+
+\[
+\fitformula{T (X) ^ {p} \equiv s _ {i} ^ {p} = s _ {i} \equiv T (X) \pmod {A _ {i} (X)}}
+\]
+
+for each $i$, hence
+
+\[
+\fitformula{T (X) ^ {p} \equiv T (X) \pmod {A (X)}.}
+\]
+
+Conversely, note that we have in $\mathbb{F}_p[X]$ the polynomial identity $X^p - X = \prod_{0 \leq s \leq p-1}(X - s)$, hence
+
+% Source PDF p. 150
+
+\[
+\fitformula{T (X) ^ {p} - T (X) = \prod_ {0 \leq s \leq p - 1} (T (X) - s).}
+\]
+
+Hence, if $T(X)^p \equiv T(X) \pmod{A(X)}$, we have for all $i$
+
+\[
+\fitformula{A _ {i} (X) \mid \prod_ {0 \leq s \leq p - 1} (T (X) - s),}
+\]
+
+and since the $A_{i}$ are irreducible this means that $A_{i}(X) \mid T(X) - s_{i}$ for some $s_{i} \in F_{p}$ thus proving the proposition. $\square$
+
+The relevance of this proposition to our splitting problem is the following. If T is a solution of such a system of congruences with, say, $s_{1} \neq s_{2}$, then $\gcd(A(X), T(X) - s_{1})$ will be divisible by $A_{1}$ and not by $A_{2}$, hence it will be a non-trivial divisor of A. The above proposition tells us that to look for such nice polynomials T it is not necessary to know the $A_{i}$, but simply to solve the congruence $T(X)^{p} \equiv T(X) \pmod{A(X)}$.
+
+To solve this, write $T(X) = \sum_{0 \leq j < n} t_j X^j$, where $n = \deg(A)$, with $t_j \in \mathbb{F}_p$. Then $T(X)^p = \sum_j t_j X^{pj}$, hence if we set
+
+\[
+\fitformula{X ^ {p k} \equiv \sum_ {0 \leq i <   n} q _ {i, k} X ^ {i} \pmod {A (X)}}
+\]
+
+we have
+
+\[
+\fitformula{T (X) ^ {p} \equiv \sum_ {j} t _ {j} \sum_ {i} q _ {i, j} X ^ {i} \pmod {A (X)}}
+\]
+
+so the congruence $T(X)^p \equiv T(X) \pmod{A(X)}$ is equivalent to
+
+\[
+\fitformula{\sum_ {j} t _ {j} q _ {i, j} = t _ {i} \quad \text { for } \quad 1 \leq i <   n.}
+\]
+
+If, in matrix terms, we set $Q = (q_{i,j})$, $V = (t_j)$ (column vector), and I the identity matrix, this means that QV = V. In other words $(Q - I)V = 0$, so V belongs to the kernel of the matrix Q - I.
+
+\par\medskip\noindent\textbf{Algorithm 2.3.1} will allow us to compute this kernel, and it is especially efficient since we work in a finite field where no coefficient explosion or instability occurs.
+
+Thus we will obtain a basis of the kernel of Q-I, which will be of dimension r by Proposition 3.4.9. Note that trivially $q_{i,0} = 0$ if i > 0 and $q_{0,0} = 1$, hence the column vector $(1,0,\ldots,0)^{t}$ will always be an element of the kernel, corresponding to the trivial choice $T(X) = 1$. Any other basis element of the kernel will be useful. If $T(X)$ is the polynomial corresponding to a V in the kernel of Q-I, we compute $(A(X),T(X)-s)$ for $0 \leq s \leq p-1$. Since by Proposition 3.4.9 there exists an s such that $T(X) \equiv s \pmod{A_{1}(X)}$, there will exist an s which will give a non-trivial GCD, hence a splitting of A. We apply this to all values of s and all basis vectors of the kernel until the r irreducible factors of A have been isolated (note that it is better to proceed in this way than to use the algorithm recursively once a split is found as in Algorithm 3.4.6 since it avoids the recomputation of Q and of the kernel of Q - I).
+
+% Source PDF p. 151
+
+This leads to the following algorithm.
+
+\par\medskip\noindent\textbf{Algorithm 3.4.10} (Berlekamp for Small p). Given a squarefree polynomial $A \in F_{p}[X]$ of degree n, this algorithm computes the factorization of A into irreducible factors.
+
+1. [Compute $Q$ ] Compute inductively for $0 \leq k < n$ the elements $q_{i,k} \in \mathbb{F}_p$ such that
+
+\[
+\fitformula{X ^ {p k} \equiv \sum_ {0 \leq i <   n} q _ {i, k} X ^ {i}.}
+\]
+
+\par\noindent\textbf{2. [Compute kernel]} Using Algorithm 2.3.1, find a basis $V_{1}, \ldots, V_{r}$ of the kernel of $Q - I$. Then $r$ will be the number of irreducible factors of $A$, and $V_{1} = (1,0,\ldots,0)^{t}$. Set $E \leftarrow \{A\}$, $k \leftarrow 1$, $j \leftarrow 1$ ($E$ will be a set of polynomials whose product is equal to $A$, $k$ its cardinality and $j$ is the index of the vector of the kernel which we will use).
+
+\par\noindent\textbf{3. [Finished?]} If $k = r$, output $E$ as the set of irreducible factors of $A$ and terminate the algorithm. Otherwise, set $j \leftarrow j + 1$, and let $T(X)$ be the polynomial corresponding to the vector $V_{j}$ (i.e. $T(X) \leftarrow \sum_{0 \leq i < n}(V_{j})_{i} X^{i}$).
+
+\par\noindent\textbf{4. [Split]} For each element $B \in E$ such that $\deg(B) > 1$ do the following. For each $s \in \mathbb{F}_p$ compute $(B(X), T(X) - s)$. Let $F$ be the set of such GCD's whose degree is greater or equal to 1. Set $E \leftarrow (E \setminus \{B\}) \cup F$ and $k \leftarrow k - 1 + |F|$. If in the course of this computation we reach $k = r$, output $E$ and terminate the algorithm. Otherwise, go to step 3.
+
+The main drawback of this algorithm is that the running time of step 4 is proportional to p, and this is slower than Algorithm 3.4.6 as soon as p gets above 100 say. On the other hand, if p is small, a careful implementation of this algorithm will be faster than Algorithm 3.4.6. This is important, since in many applications such as factoring polynomials over Z, we will first factor the polynomial over a few fields $F_{p}$ for small primes p where Berlekamp's algorithm is superior.
+
+If we use the idea of the Cantor-Zassenhaus split, we can however improve considerably Berlekamp's algorithm when p is large. In steps 3 and 4, instead of considering the polynomials corresponding to the vectors $V_{j}-sV_{1}$ for $2 \leq j \leq r$ and $s \in F_{p}$, we instead choose a random linear combination $V = \sum_{i=1}^{r} a_{i} V_{i}$ with $a_{i} \in F_{p}$ and compute $(B(X), T(X)^{(p-1)/2} - 1)$, where T is the polynomial corresponding to V. It is easy to show that this GCD will give a non-trivial factor of $B(X)$ with probability greater than or equal to 4/9 when $p \geq 3$ and B is reducible (see Exercise 17 and [Knu2] p. 429). This gives the following algorithm.
+
+% Source PDF p. 152
+
+\par\medskip\noindent\textbf{Algorithm 3.4.11} (Berlekamp). Given a squarefree polynomial $A \in F_{p}[X]$ of degree n, this algorithm computes the factorization of A into irreducible factors.
+
+1. [Compute $Q$ ] Compute inductively for $0 \leq k < n$ the elements $q_{i,k} \in \mathbb{F}_p$ such that
+
+\[
+\fitformula{X ^ {p k} \equiv \sum_ {0 \leq i <   n} q _ {i, k} X ^ {i}.}
+\]
+
+\par\noindent\textbf{2. [Compute kernel]} Using Algorithm 2.3.1, find a basis $V_{1}, \ldots, V_{r}$ of the kernel of $Q - I$, and let $T_{1}, \ldots, T_{r}$ be the corresponding polynomials. Then $r$ will be the number of irreducible factors of $A$, and $V_{1} = (1,0,\ldots,0)^{t}$ hence $T_{1} = 1$. Set $E \leftarrow \{A\}$, $k \leftarrow 1$, ($E$ will be a set of polynomials whose product is equal to $A$ and $k$ its cardinality).
+
+\par\noindent\textbf{3. [Finished?]} If $k = r$, output $E$ as the set of irreducible factors of $A$ and terminate the algorithm. Otherwise, choose $r$ random elements $a_i \in \mathbb{F}_p$, and set $T(X) \leftarrow \sum_{1 < i < r} a_i T_i(X)$.
+
+\par\noindent\textbf{4. [Split]} For each element $B \in E$ such that $\deg(B) > 1$ do the following. Let $D(X) \leftarrow (B(X), T(X)^{(p-1)/2} - 1)$. If $\deg(D) > 1$ and $\deg(D) < \deg(B)$, set $E \leftarrow (E \setminus \{B\}) \cup \{D, B/D\}$ and $k \leftarrow k + 1$. If in the course of this computations we reach $k = r$, output $E$ and terminate the algorithm. Otherwise, go to step 3.
+
+Note that if we precede any of these two Berlekamp algorithms by the distinct degree factorization procedure (Algorithm 3.4.3), we should replace the condition $\deg(B) > 1$ of step 4 by $\deg(B) > d$, since we know that all the irreducible factors of A have degree d.
+
+Using the algorithms of this section, we now have at our disposal several efficient methods for completely factoring polynomials modulo a prime p. We will now consider the more difficult problem of factoring over Z.
+\par
+

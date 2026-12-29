@@ -1,0 +1,124 @@
+\section*{SATISFIABILITY OF BOOLEAN FORMULAE}\addcontentsline{toc}{section}{SATISFIABILITY OF BOOLEAN FORMULAE}
+% Source PDF p. 190
+
+A boolean formula is satisfiable if there is a truth assignment of its variables for which the value of the formula is 1. In this case, we say that the formula is satisfied by the assignment. It can be seen that formula (8.2) is satisfiable, for instance by the truth assignment $x_{1} = 0$, $x_{2} = 1$, $x_{3} = 0$. But not all boolean formulae are satisfiable ($x \wedge \overline{x}$ being a trivial example). This poses the general problem:
+\par
+% Source PDF p. 190
+
+\par\medskip\noindent\textbf{Problem 8.7 BOOLEAN SATISFIABILITY (SAT)}
+
+Given: a boolean formula f,
+
+DECIDE: Is f satisfiable?
+
+% Source PDF p. 191
+
+Observe that SAT belongs to NP: given appropriate values of the variables, it can be checked in polynomial time that the value of the formula is indeed 1. These values of the variables therefore constitute a succinct certificate. Cook (1971) and Levin (1973) proved, independently, that SAT is an example of an NP-complete problem.
+\par
+% Source PDF p. 191
+
+\par\medskip\noindent\textbf{Theorem 8.8 THE COOK–LEVIN THEOREM The problem SAT is NP-complete.}
+
+The proof of the Cook–Levin Theorem involves the notion of a Turing machine, and is beyond the scope of this book. A proof may be found in Garey and Johnson (1979) or Sipser (2005).
+
+By applying Theorem 8.8, Karp (1972) showed that many combinatorial problems are NP-complete. One of these is DIRECTED HAMILTON CYCLE. In order to explain the ideas underlying his approach, we need a few more definitions.
+
+A variable x, or its negation $\overline{x}$, is a literal, and a disjunction or conjunction of literals is a disjunctive or conjunctive clause. Because the operations of disjunction and conjunction are associative, parentheses may be dispensed with within clauses. There is no ambiguity, for example, in the following formula, a conjunction of three disjunctive clauses, each consisting of three literals.
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle f := \left(x _ {1} \vee \overline {{x _ {2}}} \vee x _ {3}\right) \wedge \left(x _ {2} \vee \overline {{x _ {3}}} \vee x _ {4}\right) \wedge \left(\overline {{x _ {1}}} \vee \overline {{x _ {3}}} \vee \overline {{x _ {4}}}\right)$}\]
+
+Any conjunction of disjunctive clauses such as this one is referred to as a formula in conjunctive normal form. It can be shown that every boolean formula is equivalent, via a polynomial reduction, to one in conjunctive normal form (Exercise 8.3.1). Furthermore, as we explain below in the proof of Theorem 8.10, every boolean formula in conjunctive normal form is equivalent, again via a polynomial reduction, to one in conjunctive normal form with exactly three literals per clause. The decision problem for such boolean formulae is known as 3-SAT.
+\par
+% Source PDF p. 191
+
+Problem 8.9 BOOLEAN 3-SATISFIABILITY (3-SAT)
+
+Given: a boolean formula $f$ in conjunctive normal form with three literals per clause,
+
+DECIDE: Is f satisfiable?
+\par
+% Source PDF p. 191
+
+\textbf{Theorem 8.10} The problem 3-SAT is NP-complete.
+
+\textbf{Proof} By the Cook–Levin Theorem (8.8), it suffices to prove that SAT $\preceq$ 3-SAT. Let f be a boolean formula in conjunctive normal form. We show how to construct, in polynomial time, a boolean formula $f'$ in conjunctive normal form such that:
+
+\noindent i)\quad each clause in $f'$ has three literals,
+
+ii) $f$ is satisfiable if and only if $f'$ is satisfiable.
+
+Such a formula $f'$ may be obtained by the addition of new variables and clauses, as follows.
+
+% Source PDF p. 192
+
+Suppose that some clause of f has just two literals, for instance the clause $(x_{1} \vee x_{2})$. In this case, we simply replace this clause by two clauses with three literals, $(x_{1} \vee x_{2} \vee x)$ and $(\overline{x} \vee x_{1} \vee x_{2})$, where x is a new variable. Clearly,
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle (x _ {1} \vee x _ {2}) \equiv (x _ {1} \vee x _ {2} \vee x) \wedge (\overline {{x}} \vee x _ {1} \vee x _ {2})$}\]
+
+Clauses with single literals may be dealt with in a similar manner (Exercise 8.3.2).
+
+Clauses with single literals may be dealt with in a similar manner (Exercise 8.3.2). Now suppose that some clause $(x_{1} \vee x_{2} \vee \cdots \vee x_{k})$ of f has k literals, where $k \geq 4$. In this case, we add k - 3 new variables $y_{1}, y_{2}, \ldots, y_{k-3}$ and form the following k - 2 clauses, each with three literals.
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle (x _ {1} \vee x _ {2} \vee y _ {1}), (\overline {{y}} _ {1} \vee x _ {3} \vee y _ {2}), (\overline {{y}} _ {2} \vee x _ {4} \vee y _ {3}), \dots (\overline {{y}} _ {k - 4} \vee x _ {k - 2} \vee y _ {k - 3}), (\overline {{y}} _ {k - 3} \vee x _ {k - 1} \vee x _ {k})$}\]
+
+One may verify that $(x_{1}\vee x_{2}\vee\cdots\vee x_{k})$ is equivalent to the conjunction of these k-2 clauses. We leave the details as an exercise (8.3.3). \(\square\)
+\par
+% Source PDF p. 192
+
+\textbf{Theorem 8.10} may be used to establish the NP-completeness of decision problems in graph theory such as DIRECTED HAMILTON CYCLE by means of polynomial reductions.
+
+As we have observed, in order to show that a decision problem Q in NP is NP-complete, it suffices to find a polynomial reduction to Q of a known NP-complete problem P. This is generally easier said than done. What is needed is to first decide on an appropriate NP-complete problem P and then come up with a suitable polynomial reduction. In the case of graphs, the latter step is often achieved by means of a construction whereby certain special subgraphs, referred to as 'gadgets', are inserted into the instance of P so as to obtain an instance of Q with the required properties. An illustration of this technique is described in the inset overleaf, where we show how 3-SAT may be reduced to DIRECTED HAMILTON CYCLE via an intermediate problem, EXACT COVER.
+
+Almost all of the decision problems that we come across in this book are known to belong either to the class P or to the class NPC. One notable exception is the isomorphism problem:
+\par
+% Source PDF p. 192
+
+Problem 8.11 GRAPH ISOMORPHISM
+
+Given: two graphs G and H,
+
+Decide: Are G and H isomorphic?
+
+The complexity status of this problem remains a mystery. Whilst the problem clearly belongs to NP, whether it belongs to P, to co-NP, or to NPC is not known. Polynomial-time isomorphism-testing algorithms have been found for certain classes of graphs, including planar graphs (Hopcroft and Wong (1974)) and graphs of bounded degree (Luks (1982)), but these algorithms are not valid for all graphs. GRAPH ISOMORPHISM might, conceivably, be a counterexample to Conjecture 8.3.
+
+% Source PDF p. 193
+
+\par\medskip\noindent\textbf{PROOF TECHNIQUE: POLYNOMIAL REDUCTION}
+
+We establish the NP-completeness of DIRECTED HAMILTON CYCLE by reducing 3-SAT to it via an intermediate problem, EXACT COVER, which we now describe.
+
+Let A be a family of subsets of a finite set X. An exact cover of X by A is a partition of X, each member of which belongs to A. For instance, if $X := \{x_{1}, x_{2}, x_{3}\}$ and $A := \{\{x_{1}\}, \{x_{1}, x_{2}\}, \{x_{2}, x_{3}\}\}$, then $\{\{x_{1}\}, \{x_{2}, x_{3}\}\}$ is an exact cover of X by A. This notion gives rise to the following decision problem.
+\par
+% Source PDF p. 193
+
+\par\medskip\noindent\textbf{Problem 8.12 EXACT COVER}
+
+Given: a set $X$ and a family $\mathcal{A}$ of subsets of $X$,
+
+DECIDE: Is there an exact cover of $X$ by $\mathcal{A}$?
+
+We first describe a polynomial reduction of 3-SAT to EXACT COVER, and then a polynomial reduction of EXACT COVER to DIRECTED HAMILTON CYCLE. The chain of reductions:
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle \mathrm{SAT} \preceq 3 - \mathrm{SAT} \preceq \text {   EXACT   COVER   } \preceq \text {   DIRECTED   HAMILTON   CYCLE   }$}\]
+
+will then imply that DIRECTED HAMILTON CYCLE is NP-complete, by virtue of the Cook–Levin Theorem (8.8).
+\par
+% Source PDF p. 193
+
+\textbf{Theorem 8.13} 3-SAT $\preceq$ EXACT COVER.
+
+\textbf{Proof} Let f be an instance of 3-SAT, with clauses $f_{1},\ldots,f_{n}$ and variables $x_{1},\ldots,x_{m}$. The first step is to construct a graph G from f, by setting:
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle V (G) := \{x _ {i}: 1 \leq i \leq m \} \cup \{\overline {{x _ {i}}}: 1 \leq i \leq m \} \cup \{f _ {j}: 1 \leq j \leq n \}$}\]
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle E (G) := \{x _ {i} \overline {{x _ {i}}}: 1 \leq i \leq m \} \cup \{x _ {i} f _ {j}: x _ {i} \in f _ {j} \} \cup \{\overline {{x _ {i}}} f _ {j}: \overline {{x _ {i}}} \in f _ {j} \}$}\]
+
+where the notation $x_{i} \in f_{j}$ ($\overline{x_{i}} \in f_{j}$) signifies that $x_{i}$ ($\overline{x_{i}}$) is a literal of the clause $f_{j}$. The next step is to obtain an instance $(X, \mathcal{A})$ of EXACT COVER from this graph G. We do so by setting:
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle X := \{f _ {j}: 1 \leq j \leq n \} \cup E (G)$}\]
+
+\[\adjustbox{max width=\linewidth}{$\displaystyle \begin{array}{l l} \mathcal {A} := & \{\partial (x _ {i}): 1 \leq i \leq m \} \cup \{\partial (\overline {{x _ {i}}}): 1 \leq i \leq m \} \\ & \cup \{\{f _ {j} \} \cup F _ {j}: F _ {j} \subset \partial (f _ {j}), 1 \leq j \leq n \} \end{array}$}\]
+
+It can be verified that the formula $f$ is satisfiable if and only if the set $X$ has an exact cover by the family $\mathcal{A}$ (Exercise 8.3.4).
+\par
+

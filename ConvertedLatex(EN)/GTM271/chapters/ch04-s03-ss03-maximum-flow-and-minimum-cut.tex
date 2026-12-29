@@ -1,0 +1,136 @@
+\subsection*{4.3.3 Maximum Flow and Minimum Cut}\addcontentsline{toc}{subsection}{4.3.3 Maximum Flow and Minimum Cut}
+% Source PDF p. 152
+
+Given a digraph $D = (V, A)$ and two distinct nodes $s, t \in V$, an s, t-flow in D is a nonnegative vector $x \in R^{A}$ – where the quantity $x_{e}, e \in A$, is called the flow on arc e—such that the total amount of flow entering any node $v \neq s, t$ equals the total amount of flow leaving v. That is,
+
+\[
+\sum_ {e \in \delta^ {-} (v)} x _ {e} - \sum_ {e \in \delta^ {+} (v)} x _ {e} = 0, v \in V \setminus \{s, t \}.
+\]
+
+% Source PDF p. 153
+
+It can be verified that the total amount of flow leaving node s equals the total amount of flow entering node t. Such quantity is called the value of the s, t-flow x, denoted by
+
+\[
+\operatorname{val} (x) := \sum_ {e \in \delta^ {+} (s)} x _ {e} - \sum_ {e \in \delta^ {-} (s)} x _ {e}.
+\]
+
+Given nonnegative capacities $c_{e}, e \in A$, on the arcs, a feasible s, t-flow is an s, t-flow which does not exceed the arc capacities, that is $x_{e} \leq c_{e}, e \in A$. An s, t-flow x is integral if it is an integral vector.
+
+The maximum flow problem consists in finding a feasible s, t-flow of maximum value. See Fig. 4.1 for an example. The maximum flow problem can be formulated as the following linear program
+
+\[
+\begin{array}{r l r l} \max \nu & \\ & \sum_ {e \in \delta^ {-} (v)} x _ {e} - \sum_ {e \in \delta^ {+} (v)} x _ {e} = 0 & v \in V \setminus \{s, t \} \\ \nu + & \sum_ {e \in \delta^ {-} (s)} x _ {e} - \sum_ {e \in \delta^ {+} (s)} x _ {e} = 0 \\ - \nu + & \sum_ {e \in \delta^ {-} (t)} x _ {e} - \sum_ {e \in \delta^ {+} (t)} x _ {e} = 0 \\ & 0 \leq x _ {e} \leq c _ {e} & e \in A. \end{array}\tag{4.8}
+\]
+
+Note that the constraint matrix of the $|V|$ equations in the above linear program is the incidence matrix of the digraph $D'$ obtained by adding to D a new arc from t to s, corresponding to the variable $\nu$. Thus the constraint matrix of the above problem is totally unimodular. Whenever the capacities $c_{e}, e \in A$, are all integer numbers, Theorem 4.5 implies that the system of linear constraints (4.8) describes an integral polyhedron. In particular, finding a maximum integral s, t-flow amounts to solving a linear program. For a thorough account on algorithms for solving max-flow problems we refer the reader to [17].
+
+\par\noindent\makebox[\linewidth]{\includegraphics[width=.65\linewidth,height=.32\textheight,keepaspectratio]{images/c79f2929917c9ef9fa3ff241d155c16109968710c80e4def21c307f3823e1a33.jpg}}\par\nobreak
+
+\textbf{Figure 4.1:} (a) Network with capacities, (b) Maximum flow, (c) Minimum cut
+
+A closely related problem is the min-cut problem. An $s, t$ -cut is a set of arcs of the form $\Gamma := \delta^{+}(S)$ where $s \in S \subseteq V \setminus \{t\}$. The capacity of the cut $\Gamma$ is $c(\Gamma) := \sum_{e \in \delta^{+}(S)} c_e$. The min-cut problem consists in finding an $s, t$ -cut of minimum capacity.
+\par
+% Source PDF p. 154
+
+\textbf{Lemma 4.14.} Given a digraph D, two distinct nodes $s, t \in V$, nonnegative capacities $c_{e}, e \in A$, a feasible s, t-flow x and an s, t-cut $\Gamma = \delta^{+}(S)$, we have that $\text{val}(x) \leq c(\Gamma)$. Furthermore $\text{val}(x) = c(\Gamma)$ if and only if $x_{e} = c_{e}, e \in \delta^{+}(S)$ and $x_{e} = 0, e \in \delta^{-}(S)$. In this case x is a maximum s, t-flow and $\Gamma$ is an s, t-cut of minimum capacity.
+
+\emph{Proof.} Since $\Gamma := \delta^{+}(S)$ is an $s, t$ -cut, $s \in S$ and $t \notin S$. Therefore adding all the equations (4.8) for the nodes in $S$ one obtains
+
+\[
+\operatorname{val} (x) = \sum_ {e \in \delta^ {+} (S)} x _ {e} - \sum_ {e \in \delta^ {-} (S)} x _ {e} \leq c (\Gamma)
+\]
+
+where the inequality follows from $x_{e} \leq c_{e}$, $e \in \delta^{+}(S)$ and $-x_{e} \leq 0$, $e \in \delta^{-}(S)$. Therefore $\text{val}(x) = c(\Gamma)$ if and only if x satisfies all these inequalities at equality. $\square$
+
+A classical theorem of Ford and Fulkerson states that the maximum value of an s, t-flow and the minimum capacity of an s, t-cut coincide. We give two proofs of this fact. The first one uses linear programming duality and total unimodularity, while the second is based on an algorithm that explicitly computes a feasible s, t-flow x and an s, t-cut $\Gamma$ such that $\text{val}(x) = c(\Gamma)$.
+
+The following is the dual of the linear program (4.8), where the dual variable $y_{v}$ corresponds to the equation relative to node v, and the dual variable $z_{e}$ to the constraint $x_{e} \leq c_{e}, e \in A$.
+
+\[
+\begin{array}{r c l} \min \sum_ {e \in A} c _ {e} z _ {e} \\ y _ {v} - y _ {u} + z _ {u v} & \geq & 0 \\ y _ {s} - y _ {t} & = & 1 \\ z & \geq & 0. \end{array} \quad u v \in A\tag{4.9}
+\]
+\par
+% Source PDF p. 154
+
+\textbf{Theorem 4.15} (Max-Flow Min-Cut Theorem). Given a digraph D, two distinct nodes $s, t \in V$, and nonnegative capacities $c_{e}, e \in A$,
+
+\[
+\max \{\text { val } (x): x \text {   is   a   feasible   } s, t \text {-flow} \} = \min \{c (\Gamma): \Gamma \text {   is   an   } s, t \text {-cut} \}.\tag{4.10}
+\]
+
+\emph{Proof.} Let $x^{*}$ be a feasible $s, t$ -flow of maximum value. By Lemma 4.14 it suffices to show that there exists an $s, t$ -cut $\Gamma$ such that $\mathrm{val}(x^{*}) \geq c(\Gamma)$. Let $(y^{*}, z^{*})$ be an optimal solution for (4.9). Since the constraint matrix of (4.9) is totally unimodular and the right-hand side is integral, we may assume that $(y^{*}, z^{*})$ is an integral vector. By linear programming duality (Theorem 3.7), $\mathrm{val}(x^{*}) = \sum_{e \in A} c_{e} z_{e}^{*}$. Let $\bar{A} = \{e \in A : z_{e}^{*} > 0\}$. We will show that $\bar{A}$ contains some s, t-cut $\Gamma$. It will then follow that $\text{val}(x^{*}) = \sum_{e \in A} c_{e} z_{e}^{*} \geq \sum_{e \in \bar{A}} \bar{c}_{e} \geq c(\Gamma)$, where the first inequality follows from the fact that $z^{*}$ is a nonnegative integral vector, and the second from the fact that $\Gamma \subseteq \bar{A}$.
+
+% Source PDF p. 155
+
+Consider an $s,t$ -path $P = v_0v_1, v_1v_2, \ldots, v_{k-1}v_k$ (thus $v_0 = s$, $v_k = t$ ). We have $\sum_{e \in P} z_e^* = \sum_{i=1}^{k} z_{v_{i-1}v_i}^* \geq \sum_{i=1}^{k} (y_{v_{i-1}}^* - y_{v_i}^*) = y_s^* - y_t^* = 1$. Thus, every $s,t$ -path $P$ in $D$ has at least one arc in $\bar{A}$, that is, there is no $s,t$ -path in $A \setminus \bar{A}$. Let $S$ be the set of all nodes $v \in V$ such that there exists an $s,v$ -path in $A \setminus \bar{A}$ (in particular $s \in S$ ), and let $\Gamma := \delta^+(S)$. Since there is no $s,t$ -path in $A \setminus \bar{A}$, it follows that $t \notin S$ and $\Gamma \subseteq \bar{A}$.
+
+Given a digraph $D = (V, A)$, nodes s, t in V, nonnegative capacities $c_{e}$, $e \in A$ and a feasible s, t-flow x, the residual digraph (relative to x) $D_{x} := (V, A_{x})$ has the same node set as D and $A_{x} := \overrightarrow{A}_{x} \cup \overleftarrow{A}_{x}$ (Fig. 4.2), where
+
+\[
+\overrightarrow {A} _ {x} := \{u v: u v \in A, x _ {u v} <   c _ {u v} \} \text {and} \overleftarrow {A} _ {x} := \{v u: u v \in A, x _ {u v} > 0 \}.
+\]
+
+\par\noindent\makebox[\linewidth]{\includegraphics[width=.65\linewidth,height=.32\textheight,keepaspectratio]{images/1f79b85411cacfcfe8f72cf33cb2d48c199d240c27591c47fe505e58733308e0.jpg}}\par\nobreak
+
+\textbf{Figure 4.2:} Figure to the left: labels on the arcs are pairs of numbers, where the first component represents the arc capacity and the second represents the flow on the arc. Figure to the right: residual graph. Dashed arcs represent an augmenting path
+\par
+% Source PDF p. 155
+
+\textbf{Theorem 4.16.} Given a digraph D, two distinct nodes $s, t \in V$, and nonnegative capacities $c_{e}, e \in A$, a feasible flow x is maximum if and only if the residual digraph $D_{x} = (V, A_{x})$ contains no s, t-path.
+
+\emph{Proof.} Assume first $D_{x} = (V, A_{x})$ contains an $s, t$ -path $P$. Let
+
+\[
+\varepsilon := \min \left\{\min _ {u v \in \overrightarrow {A} _ {x} \cap P} c _ {u v} - x _ {u v}, \min _ {v u \in \overleftarrow {A} _ {x} \cap P} x _ {u v} \right\}.
+\]
+
+% Source PDF p. 156
+
+Since $P$ is a path in $D_x$, $\varepsilon > 0$. Let $x'$ be defined as follows:
+
+\[
+x _ {u v} ^ {\prime} = \left\{ \begin{array}{l l} x _ {u v} + \varepsilon & u v \in \overrightarrow {A} _ {x} \cap P \\ x _ {u v} - \varepsilon & v u \in \overleftarrow {A} _ {x} \cap P \\ x _ {u v} & \text {otherwise.} \end{array} \right.\tag{4.11}
+\]
+
+It is routine to check that $x'$ is a feasible flow and $\text{val}(x') = \text{val}(x) + \varepsilon$. Thus x is not a maximum flow.
+
+For the converse, assume that $D_{x}$ contains no s, t-path. Let S be the subset of nodes of V that can be reached by a directed path in $D_{x}$ originating at s. Then $s \in S$ and $t \notin S$, so $\Gamma := \delta^{+}(S)$ is an s, t-cut. Since no arc of $A_{x}$ leaves S, it follows by construction of $D_{x}$ that $x_{uv} = c_{uv}$ for every arc $uv \in \delta^{+}(S)$ and $x_{uv} = 0$ for every arc of $uv \in \delta^{-}(S)$. Thus, by Lemma 4.14, x is a maximum s, t-flow and $\Gamma$ is a minimum s, t-cut.
+
+Given a feasible s, t-flow x, an s, t-path P in $D_{x}$ is called an x-augmenting path, and the new flow $x'$ defined in (4.11) is said to be obtained by augmenting x along P. The above proof gives an algorithm to solve the max-flow problem.
+
+Augmenting Paths Algorithm. Start with the initial flow x := 0. While there exists an s, t-path P in the residual digraph $D_{x}$, augment the current s, t-flow x along P.
+
+Upon termination of the algorithm, x is a maximum s, t-flow. Moreover, if we let S be the set of nodes reachable from s by a directed path in $D_{x}$ at termination of the algorithm, the proof of Theorem 4.16 shows that $\delta^{+}(S)$ is a minimum s, t-cut whose capacity equals the value of the optimum flow.
+
+If the capacities $c_{e}$ are rational, the algorithm terminates because in each iteration the flow augmentation $\varepsilon$ is bounded away from 0 by $\frac{1}{D}$ where D is the least common denominator of the positive capacities. If the capacities $c_{e}$ are integer, then $\varepsilon$ is an integer whenever the current s, t-flow is integral, and therefore the s, t-flow obtained by augmenting along P is also integral. Since we start with the feasible integral s, t-flow x := 0, the algorithm terminates with an s, t-flow of maximum value which is integral.
+
+The augmenting paths algorithm does not guarantee polynomial-time convergence in general (see Exercise 4.16 for an example). However, it can be easily modified to run in polynomial time as follows. At each iteration, given the current feasible flow x, if x is not maximal then augment x along a shortest s, t-path P in $D_{x}$ (here the length of a path is its number of arcs).
+
+% Source PDF p. 157
+
+This algorithm is referred to as the shortest augmenting path algorithm. The following theorem was discovered independently by Dinic $[120]$ and Edmonds-Karp $[129]$.
+\par
+% Source PDF p. 157
+
+\textbf{Theorem 4.17.} Given a digraph $D = (V, A)$, distinct nodes $s, t \in V$, and nonnegative capacities $c_e$, $e \in A$, the shortest augmenting path algorithm terminates in at most $|V||A|$ iterations.
+
+\emph{Proof.} Given a feasible s, t-flow x, denote by $d(u, v)$ the distance from $u \in V$ to $v \in V$ in the residual digraph $D_x = (V, A_x)$. Let us say that an arc of $A_x$ is relevant in $D_x$ if it is contained in a shortest s, t-path in $D_x$. If there is no s, t-path, then no arc is relevant in $D_x$. Note that for every $uv \in A_x$ we have $d(s, v) \leq d(s, u) + 1$, and if uv is relevant in $D_x$ we have $d(s, v) = d(s, u) + 1$.
+
+Let $x'$ be the s, t-flow obtained by augmenting x along a shortest s, t-path P in $D_x$. Then
+
+\[
+A _ {x} \setminus A _ {x ^ {\prime}} = \{u v \in \overrightarrow {A} _ {x} \cap P: c _ {u v} - x _ {u v} = \varepsilon \} \cup \{u v \in \overleftarrow {A} _ {x} \cap P: x _ {v u} = \varepsilon \} \neq \emptyset ;\tag{4.12}
+\]
+
+\[
+A _ {x ^ {\prime}} \setminus A _ {x} = \{u v: v u \in \overrightarrow {A} _ {x} \cap P, x _ {v u} = 0 \} \cup \{u v: v u \in \overleftarrow {A} _ {x} \cap P: x _ {u v} = c _ {u v} \}.\tag{4.13}
+\]
+
+Denote by $d'(u,v)$ the distance from $u \in V$ to $v \in V$ in $D_{x'}$. We prove next that, for every $v \in V$, $d(s,v) \leq d'(s,v)$ and $d(v,t) \leq d'(v,t)$. If not, there must exist at least one arc $uw \in A_{x'}$ such that $d(s,w) > d(s,u)+1$. It follows that $uw \notin A_x$, so $wu \in P$ by (4.13), but we should have $d(s,u) = d(s,w)+1$ because P is a shortest path, a contradiction.
+
+We now show that, if $d'(s,t)=d(s,t)$, then the number of relevant arcs in $D_{x'}$ is strictly less than in $D_{x}$. Note that (4.12) implies that at least one relevant arc of $D_{x}$ is not present in $A_{x'}$. Thus it suffices to show that, for any relevant arc uv of $D_{x'}$, uv is also relevant in $D_{x}$. Suppose $uv\notin A_{x}$. By (4.13) $vu\in P$, thus $d'(s,u)\geq d(s,u)=d(s,v)+1$ and $d'(v,t)\geq d(v,t)=d(s,t)-d(s,v)$. It follows that any s,t-path in $D_{x'}$ that uses uv has length at least $d(s,t)+2$, contradicting the fact that uv is relevant in $D_{x'}$. Thus $uv\in A_{x}$. We have that $d(s,u)+d(v,t)\leq d'(s,u)+d'(v,t)=d(s,t)-1$, therefore uv is relevant in $D_{x}$.
+
+Thus, at each iteration, the distance from s to t in the residual graph does not increase, and when it does not decrease the number of relevant arcs decreases. The distance from s to t is never more than $|V|-1$, and the number of relevant arcs is never more than $|A|$. It follows that the shortest augmenting path algorithm terminates after at most $|V||A|$ iterations. $\square$
+\par
+

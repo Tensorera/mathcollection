@@ -1,0 +1,156 @@
+\section*{X.3 The Halting Problem for Register Machines}\addcontentsline{toc}{section}{X.3 The Halting Problem for Register Machines}
+% Source PDF p. 161
+
+Again we fix an alphabet $A = \{a_{0}, \ldots, a_{r}\}$. Our aim is to present a subset of $A^{*}$ that is not R-decidable. The set will consist of register programs (over A) suitably coded as words over A.
+
+For this purpose we associate with every program P (over A) a word $\xi_{P} \in A^{*}$. First we extend A by new symbols to an alphabet B,
+
+\[
+\logicdisplay{(+) \mathbb {B} := \mathbb {A} \cup \{A, B, C, \dots , X, Y, Z \} \cup \{0, 1, \dots , 8, 9 \} \cup \{= , +, -, \square , \S \},}
+\]
+
+and we order $\mathbb{B}^*$ lexicographically according to the order of letters given in (+). We represent a program P as a word over $\mathbb{B}$, e.g., the program
+
+0 LET $R_{1} = R_{1} - a_{0}$
+
+1 PRINT
+
+2 HALT
+
+is represented by the word
+
+\[
+\logicdisplay{0 \text { LETR1 } = \text { R1 } - a _ {0} \S 1 \text { PRINT } \S 2 \text { HALT }}
+\]
+
+If this word is the $n$ th word in the lexicographic ordering on $\mathbb{B}^*$, let $\xi_{\mathrm{P}} := \underbrace{a_0 \ldots a_0}_{n \text{ times}}$.
+
+Set $\Pi := \{\xi_{\mathrm{P}} \mid \mathrm{P}$ is a program over $\mathbb{A}\}$.
+
+The transition from P to $\xi_{P}$ (i.e., the “numbering” of programs over A with words in $\{a_{0}\}^{*}$) is an example of a Gödel numbering (Gödel was the first to apply this method); and $\xi_{P}$ is called the Gödel number of P.
+
+% Source PDF p. 162
+
+Clearly, for each P we can effectively (i.e., by means of an algorithm) determine the corresponding $\xi_{P} \in A^{*}$; conversely, given $\zeta \in A^{*}$, we can decide whether it belongs to $\Pi$ or not, and if it does we can effectively determine the program P with $\xi_{P} = \zeta$. The corresponding procedures can be programmed for register machines (cf. the discussion at the end of Section 2). In particular, we have
+\par
+% Source PDF p. 162
+
+\par\medskip\noindent \textbf{3.1 Lemma.} $\Pi$ is R-decidable.
+
+The following theorem presents first examples of R-undecidable sets.
+\par
+% Source PDF p. 162
+
+\par\medskip\noindent \textbf{3.2} Theorem (Undecidability of the Halting Problem).
+
+(a) The set
+
+\[
+\logicdisplay{\Pi_ {\text { halt }} ^ {\prime} := \{\xi_ {\mathrm{P}} \mid \mathrm{P} \text {   is   a   program   over   } \mathbb {A} \text {   and   } \mathrm{P} \colon \xi_ {\mathrm{P}} \to h a l t \}}
+\]
+
+is not $R$-decidable.
+
+(b) The set
+
+\[
+\logicdisplay{\Pi_ {\text { halt }} := \{\xi_ {\mathrm{P}} \mid \mathrm{P} \text {   is   a   program   over   } \mathbb {A} \text {   and   } \mathrm{P} \colon \square \to h a l t \}}
+\]
+
+is not $R$-decidable.
+
+Part (b) says that there is no register program that decides the set $\Pi_{\mathrm{halt}}$. Hence, by Church's Thesis there is no procedure whatsoever that decides $\Pi_{\mathrm{halt}}$. From this we obtain the following formulation of (b):
+
+There is no procedure that decides for any given program P whether P: $\square$ $→$ halt.
+
+For, if such a procedure P did exist, one could use it to decide $\Pi_{halt}$ as follows. First, for a given $\zeta$, check whether $\zeta \in \Pi$ (cf. Lemma 3.1). If $\zeta \notin \Pi$ then $\zeta \notin \Pi_{halt}$. If $\zeta \in \Pi$, construct the program P for which $\xi_{P} = \zeta$ and then apply P to P.
+
+Proof of Theorem 3.2. (a) Towards a contradiction, suppose that there is a program $\mathrm{P}_0$ deciding $\Pi_{\mathrm{halt}}^{\prime}$. Then for all $\mathrm{P}$:
+
+\[
+\logicdisplay{\begin{array}{l l}&\mathrm{P} _ {0}: \xi_ {\mathrm{P}} \rightarrow \square , \quad \text { if   P }: \xi_ {\mathrm{P}} \rightarrow \text { halt },\\&\mathrm{P} _ {0}: \xi_ {\mathrm{P}} \rightarrow \eta \text {   for   some   } \eta \neq \square , \quad \text { if   P }: \xi_ {\mathrm{P}} \rightarrow \infty .\end{array}}\tag {1}
+\]
+
+From this we easily obtain a program $P_{1}$ (see below) such that
+
+(2)
+
+\[
+\logicdisplay{\begin{array}{l} \mathrm{P} _ {1}: \xi_ {\mathrm{P}} \to \infty , \quad \text { if   P: } \xi_ {\mathrm{P}} \to \text { halt }, \\ \mathrm{P} _ {1}: \xi_ {\mathrm{P}} \to \text { halt }, \quad \text { if   P: } \xi_ {\mathrm{P}} \to \infty . \end{array}}
+\]
+
+Then the following holds for all programs P:
+
+\[
+\logicdisplay{\mathrm{P} _ {1}: \xi_ {\mathrm{P}} \rightarrow \infty \quad \text { iff } \quad \mathrm{P}: \xi_ {\mathrm{P}} \rightarrow \text { halt }. }\tag {3}
+\]
+
+In particular, if we set $\mathrm{P} = \mathrm{P}_1$, we have
+
+\[
+\logicdisplay{\mathrm{P} _ {1}: \xi_ {\mathrm{P} _ {1}} \rightarrow \infty \quad \text { iff } \quad \mathrm{P} _ {1}: \xi_ {\mathrm{P} _ {1}} \rightarrow \text { halt },}
+\]
+
+a contradiction.
+
+% Source PDF p. 163
+
+To complete the proof we show how to construct $P_{1}$ from $P_{0}$: We change $P_{0}$ in such a way that if $P_{0}$ prints the empty word, the new program $P_{1}$ will not reach the halt instruction. This is achieved by replacing the last instruction k HALT in $P_{0}$ by
+
+\[
+\logicdisplay{\begin{array}{l} k \text { IF } R _ {0} = \square \text { THEN } k \text { ELSE } k + 1 \text { OR } \dots \text { OR } k + 1 \\ k + 1 \text { HALT } \end{array}}
+\]
+
+and all instructions of the form L PRINT by L GOTO k.
+
+(b) To each program P we assign in an effective way a program $P^{+}$ such that
+
+\[
+\logicdisplay{(*) \quad \begin{array}{l l l} \mathrm{P} \colon \xi_ {\mathrm{P}} \to \text { halt } & \text { iff } & \mathrm{P} ^ {+} \colon \Box \to \text { halt }, \\ \text { i.e.,   } \xi_ {\mathrm{P}} \in \Pi_ {\text { halt }} ^ {\prime} & \text { iff } & \xi_ {\mathrm{P} ^ {+}} \in \Pi_ {\text { halt }}. \end{array}}
+\]
+
+Using a program $P^{+}$ such that (*) holds we can prove (b) indirectly as follows: Suppose that $\Pi_{halt}$ is R-decidable, say by means of the program $P_{0}$. Then, in contradiction to (a), we obtain the following decision procedure for $\Pi_{halt}^{\prime}$: For an arbitrarily given $\zeta \in A^{*}$ first check whether $\zeta \in \Pi$ (cf. Lemma 3.1). If $\zeta \notin \Pi$, then $\zeta \notin \Pi_{halt}^{\prime}$. If $\zeta \in \Pi$, take the program P with Gödel number $\zeta$, i.e., with $\xi_{P} = \zeta$, and construct $P^{+}$. Using $P_{0}$, decide whether $\xi_{P^{+}} \in \Pi_{halt}^{\prime}$. On account of (*) one thus obtains an answer to the question of whether $\xi_{P} \in \Pi_{halt}^{\prime}$, i.e., whether $\zeta \in \Pi_{halt}^{\prime}$.
+
+It remains to define a program $\mathrm{P}^+$ satisfying (*). If $\xi_{\mathrm{P}} = \underbrace{a_0\ldots a_0}_{n\text{ times}}$, let $\mathrm{P}^+$ be the
+
+program that begins with the lines
+
+\[
+\logicdisplay{\begin{array}{c} 0 \text{ LET }R_0=R_0+a_0 \\ \vdots \\ n - 1 \text{ LET }R_0=R_0+a_0 \end{array}}
+\]
+
+followed by the lines of P with all labels increased by n. When $P^{+}$ is started with $\square$ as input, it first builds up the word $\xi_{P}$ in $R_{0}$ and then operates in the same way as the program P applied to $\xi_{P}$. Hence (*) holds. Since we can build the word $\xi_{P}$ from P in an effective way, we can also build $P^{+}$ from P in an effective way.
+
+The reader should note that the only properties of the map $P \mapsto \xi_{P}$ used in the proof were its injectivity and properties of effectiveness as mentioned before Lemma 3.1. Therefore the undecidability of the halting problem does not depend on our particular choice of the Gödel numbering.
+
+Of course, for some programs P it may be easy to determine whether P: $\Box \rightarrow$ halt or not. But Theorem 3.2 tells us that there cannot exist a procedure which decides this question “uniformly” for each P. Strictly speaking, Theorem 3.2 only refers to procedures which can be simulated by register programs. However, we obtain our preceding formulation if we accept Church’s Thesis. Henceforth we shall tacitly do this in explanatory remarks.
+
+The following lemma together with Theorem 3.2 shows that $\Pi_{\mathrm{halt}}$ is an example of an enumerable set which is not decidable.
+\par
+% Source PDF p. 164
+
+\par\medskip\noindent \textbf{3.3 Lemma.} $\Pi_{halt}$ is R-enumerable.
+
+\emph{Proof.} We sketch an enumeration procedure: For $n = 1, 2, 3, \ldots$ generate the finitely many programs whose Gödel numbers are of length $\leq n$. Start each such program with $\square$ as input, and let each one perform n steps of its computation. To compile the desired list, note each program that stops.
+
+Applying Theorem 1.8 (cf. Exercise 2.10(b)), we obtain
+\par
+% Source PDF p. 164
+
+\par\medskip\noindent \textbf{3.4 Corollary.} $\mathbb{A}^{*}\setminus\Pi_{\mathrm{halt}}$ is not $R$-enumerable.
+
+Before discussing questions about decidability in first-order and second-order logic in the next sections, we briefly consider the aspect of costs of computations, which we will not get into otherwise.
+
+Propositional formulas are built up from propositional variables $p_{0}, p_{1}, \ldots$ using $\neg$ and $\vee$ (in the same way as quantifier-free first-order formulas are built up from atomic formulas). A propositional formula is said to be satisfiable if one can assign the truth values T (true) and F (false)) to the occurring propositional variables in such a way that the truth value T is assigned to the whole formula if we interpret $\neg$ and $\vee$ in the usual way. (We will give a precise definition of propositional logic in Section XI.4.)
+
+The set SAT of satisfiable propositional formulas $\alpha$ is decidable: Suppose the propositional variables occurring in $\alpha$ are among $p_{0},\ldots,p_{n}$. Then check systematically for all $b_{0},\ldots,b_{n}\in\{T,F\}$ whether $\alpha$ is assigned the truth value T if we assign $b_{i}$ to $p_{i}$ (for $i\leq n$). If $\alpha$ contains, say, 1000 propositional variables then, in the worst case, we have to check this for $2^{1000}$ tuples. Not even with the fastest existent computers is this possible within a human life time. Therefore, even for “relatively short” inputs it may be impossible to carry out a decision procedure. Thus it is conceivable that a set is “theoretically”, but not “practically” decidable, since all decision procedures are too costly, e.g., they need too many computation steps or too much memory (in the registers). Questions of this kind are the subject of complexity theory (cf. [12, 22, 32]). We give a first impression by considering the number of computation steps, the so-called time complexity. Let $t:\mathbb{N}\to\mathbb{N}$. Then a register program P over A is said to be t-bounded in time if for all $n\in N$ the following holds: If $\zeta\in A^{*}$ is a word of length n, then, started with $\zeta$, the program P stops after at most $t(n)$ many steps. We say that a program is polynomially bounded in time if it is t-bounded in time for a suitable polynomial t (with coefficients in the natural numbers). Let P be the class of R-decidable sets that can be decided by a program polynomially bounded in time.
+
+Experience shows that, as far as problems in practical applications are concerned (or problems that arise naturally in mathematics), the existence of a procedure executable in practice corresponds to the existence of a procedure polynomially bounded in time. Therefore, one often identifies the “practically decidable” sets with the sets in P. This “Church’s Thesis of practical computability” (also called Thesis of Cobham and Edmonds) can only be justified to a certain extent: note, for example, that no restriction is imposed on the degree of the polynomials.
+
+% Source PDF p. 165
+
+The set $\Pi$ of register programs lies in $\mathbf{P}$; on the other hand it is not known whether the set SAT lies in $\mathbf{P}$. It is conjectured that $\mathrm{SAT} \notin \mathbf{P}$.
+
+The set SAT lies in NP, the class of sets accepted by so-called non-deterministic register programs polynomially bounded in time. In non-deterministic programs instructions of the form
+\par
+

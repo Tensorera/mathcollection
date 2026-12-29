@@ -1,0 +1,130 @@
+\section*{6.1 Corner Polyhedron}\addcontentsline{toc}{section}{6.1 Corner Polyhedron}
+% Source PDF p. 248
+
+We consider a mixed integer linear set defined by the following constraints
+
+\[
+\begin{array}{l l} A x = b \\ x _ {j} \in \mathbb {Z} & \text { for } j = 1, \ldots , p \\ x _ {j} \geq 0 & \text { for } j = 1, \ldots , n \end{array}\tag{6.1}
+\]
+
+where $p \leq n$, $A \in Q^{m \times n}$ and $b \in Q^{m}$ is a column vector. We assume that the matrix A has full row rank m. Given a feasible basis B, let $N := \{1, \ldots, n\} \setminus B$ index the nonbasic variables. We rewrite the system Ax = b as
+
+\[
+{x _ {i}} = {\bar {b} _ {i} - \sum_ {j \in N} \bar {a} _ {i j} x _ {j} \quad \mathrm{for} i \in B}\tag{6.2}
+\]
+
+where $\bar{b}_i \geq 0$, $i \in B$. The corresponding basic solution is $\bar{x}_i = \bar{b}_i$, $i \in B$, $\bar{x}_j = 0, j \in N$. If $\bar{b}_i \in \mathbb{Z}$ for all $i \in B \cap \{1, \ldots, p\}$, then $\bar{x}$ is a feasible solution to (6.1).
+
+% Source PDF p. 249
+
+If this is not the case, we address the problem of finding valid inequalities for the set $(6.1)$ that are violated by the point $\bar{x}$. Typically, $\bar{x}$ is an optimal solution of the linear programming relaxation of a mixed integer linear program having $(6.1)$ as feasible set.
+
+The key idea is to work with the corner polyhedron introduced by Gomory [178], which is obtained from (6.1) by dropping the nonnegativity restriction on all the basic variables $x_{i}, i \in B$. Note that in this relaxation we can drop the constraints $x_{i} = \bar{b}_{i} - \sum_{j \in N} \bar{a}_{ij} x_{j}$ for all $i \in B \cap \{p + 1, \dots, n\}$ because these variables $x_{i}$ are continuous and they only appear in one equation and no other constraint (recall that we dropped the nonnegativity constraint on these variables). Therefore from now on we assume that all basic variables in (6.2) are integer variables, i.e., $B \subseteq \{1, \dots, p\}$.
+
+Under this assumption, the relaxation of $(6.1)$ introduced by Gomory is
+
+\[
+\begin{array}{r c l l} x _ {i} & = & \bar {b} _ {i} - \sum_ {j \in N} \bar {a} _ {i j} x _ {j} & \text{for }i\in B \\ x _ {i} & \in & \mathbb {Z} & \text{for }i = 1,\ldots,p \\ x _ {j} & \geq & 0 & \text{for }j\in N. \end{array}\tag{6.3}
+\]
+
+The convex hull of the feasible solutions to $(6.3)$ is called the corner polyhedron relative to the basis B and it is denoted by corner(B) (Fig. 6.1). Any valid inequality for the corner polyhedron is valid for the set $(6.1)$.
+
+\par\noindent\makebox[\linewidth]{\includegraphics[width=.65\linewidth,height=.32\textheight,keepaspectratio]{images/cd957862cea2dd82bb39ef7a2387030a46e600d50797b952543664c3716d6229.jpg}}\par\nobreak
+
+\textbf{Figure 6.1:} Corner polyhedron viewed in the space of the basic variables
+
+Let $P(B)$ be the linear relaxation of (6.3). $P(B)$ is a polyhedron whose vertices and extreme rays are simple to describe, a property that will be useful in generating valid inequalities for corner $(B)$. Indeed, the point $\bar{x}$ defined by $\bar{x}_i = \bar{b}_i$, for $i \in B$, $\bar{x}_j = 0$, for $j \in N$, is the unique vertex of $P(B)$. In particular $P(B)$ is a translate of its recession cone, that is $P(B) = \{\bar{x}\} + \text{rec}(P(B))$. The recession cone of $P(B)$ is defined by the following linear system.
+
+% Source PDF p. 250
+
+\[
+\begin{array}{r c l l} x _ {i} & = & - \sum_ {j \in N} \bar {a} _ {i j} x _ {j} & \text { for } i \in B \\ x _ {j} & \geq & 0 & \text { for } j \in N. \end{array}
+\]
+
+Since the projection of this cone onto $R^{N}$ is defined by the inequalities $x_{j} \geq 0$, $j \in N$, and the variables $x_{i}$, $i \in B$, are defined by the above equations, its extreme rays are the vectors satisfying at equality all but one of the nonnegativity constraints. Thus there are $|N|$ extreme rays, $\bar{r}^{j}$ for $j \in N$, defined by
+
+\[
+\bar {r} _ {h} ^ {j} = \left\{ \begin{array}{l l} - \bar {a} _ {h j} & \text {if} h \in B, \\ 1 & \text {if} h = j, \\ 0 & \text {if} h \in N \setminus \{j \}. \end{array} \right.\tag{6.4}
+\]
+
+\textbf{Remark 6.1.} The vectors $\bar{r}^j$, $j \in N$, are linearly independent. Hence $P(B)$ is an $|N|$ -dimensional polyhedron whose affine hull is defined by the equations $x_i = \bar{b}_i - \sum_{j \in N} \bar{a}_{ij} x_j$ for $i \in B$.
+
+The rationality assumption of the matrix $A$ will be used in the proof of the next lemma.
+\par
+% Source PDF p. 250
+
+\textbf{Lemma 6.2.} If the affine hull of $P(B)$ contains a point in $\mathbb{Z}^p \times \mathbb{R}^{n - p}$, then $\text{corner}(B)$ is an $|N|$ -dimensional polyhedron. Otherwise $\text{corner}(B)$ is empty.
+
+\emph{Proof.} Since $\operatorname{corner}(B)$ is contained in the affine hull of $P(B)$, $\operatorname{corner}(B)$ is empty when the affine hull of $P(B)$ contains no point in $\mathbb{Z}^p \times \mathbb{R}^{n - p}$.
+
+Next we assume that the affine hull of $P(B)$ contains a point in $\mathbb{Z}^p \times \mathbb{R}^{n - p}$, and we show that $\text{corner}(B)$ is an $|N|$ -dimensional polyhedron. We first show that $\text{corner}(B)$ is nonempty.
+
+Let $x' \in \mathbb{Z}^p \times \mathbb{R}^{n-p}$ belong to the affine hull of $P(B)$. By Remark 6.1 $x_i' = \bar{b}_i - \sum_{j \in N} \bar{a}_{ij} x_j'$ for $i \in B$.
+
+Let $N^{-} := \{ j \in N : x_j' < 0 \}$. If $N^{-}$ is empty, then $x' \in \text{corner}(B)$. Let $D \in \mathbb{Z}_+$ be such that $D\bar{a}_{ij} \in \mathbb{Z}$ for all $i \in B$ and $j \in N^{-}$. Define the point $x''$ as follows
+
+\[
+x _ {j} ^ {\prime \prime} := x _ {j} ^ {\prime}, j \in N \setminus N ^ {-}; \quad x _ {j} ^ {\prime \prime} := x _ {j} ^ {\prime} - D \lfloor \frac {x _ {j} ^ {\prime}}{D} \rfloor , j \in N ^ {-}; \quad x _ {i} ^ {\prime \prime} := \bar {b} _ {i} - \sum_ {j \in N} \bar {a} _ {i j} x _ {j} ^ {\prime \prime}, i \in B.
+\]
+
+By construction, $x_{j}^{\prime\prime} \geq 0$ for all $j \in N$ and $x_{i}^{\prime\prime}$ is integer for $i = 1, \ldots, p$. Since $x^{\prime\prime}$ satisfies $x_{i}^{\prime\prime} = \bar{b}_{i} - \sum_{j \in N} \bar{a}_{ij} x_{j}^{\prime\prime}$, $x^{\prime\prime}$ belongs to corner(B). This shows that corner(B) is nonempty.
+
+The recession cones of $P(B)$ and $\text{corner}(B)$ coincide by Theorem 4.30, because $P(B)$ is a rational polyhedron. By Remark 6.1, this implies that the dimension of $\text{corner}(B)$ is $|N|$. $\square$
+\par
+% Source PDF p. 251
+
+\textbf{Example 6.3.} Consider the pure integer program
+
+\[
+\begin{array}{r c l} \max \frac {1}{2} x _ {2} + x _ {3} \\ x _ {1} + x _ {2} + x _ {3} & \leq & 2 \\ x _ {1} - \frac {1}{2} x _ {3} & \geq & 0 \\ x _ {2} - \frac {1}{2} x _ {3} & \geq & 0 \\ x _ {1} + \frac {1}{2} x _ {3} & \leq & 1 \\ - x _ {1} + x _ {2} + x _ {3} & \leq & 1 \\ x _ {1}, x _ {2}, x _ {3} \in \mathbb {Z} \\ x _ {1}, x _ {2}, x _ {3} \geq 0. \end{array}\tag{6.5}
+\]
+
+This problem has four feasible solutions $(0,0,0)$, $(1,0,0)$, $(0,1,0)$, and $(1,1,0)$, all satisfying $x_{3} = 0$. These four points are shown in the $(x_{1}, x_{2})$ -space in Fig. 6.2.
+
+We first write the problem in standard form (6.1) by introducing continuous slack or surplus variables $x_{4},\ldots,x_{8}$. Solving the linear programming relaxation, we obtain
+
+\[
+\begin{array}{r c l r c l} x _ {1} & = & \frac {1}{2} & + \frac {1}{4} x _ {6} & - \frac {3}{4} x _ {7} & + \frac {1}{4} x _ {8} \\ x _ {2} & = & \frac {1}{2} & + \frac {3}{4} x _ {6} & - \frac {1}{4} x _ {7} & - \frac {1}{4} x _ {8} \\ x _ {3} & = & 1 & - \frac {1}{2} x _ {6} & - \frac {1}{2} x _ {7} & - \frac {1}{2} x _ {8} \\ x _ {4} & = & 0 & - \frac {1}{2} x _ {6} & + \frac {3}{2} x _ {7} & + \frac {1}{2} x _ {8} \\ x _ {5} & = & 0 & + \frac {1}{2} x _ {6} & - \frac {1}{2} x _ {7} & + \frac {1}{2} x _ {8} \end{array}
+\]
+
+The optimal basic solution is $x_{1}=x_{2}=\frac{1}{2}$, $x_{3}=1$, $x_{4}=\ldots=x_{8}=0$.
+
+Relaxing the nonnegativity of the basic variables and dropping the two constraints relative to the continuous basic variables $x_{4}$ and $x_{5}$, we obtain the following realization of formulation (6.3) for this example:
+
+\[
+\begin{array}{r c l r c l} x _ {1} & = & \frac {1}{2} & + \frac {1}{4} x _ {6} & - \frac {3}{4} x _ {7} & + \frac {1}{4} x _ {8} \\ x _ {2} & = & \frac {1}{2} & + \frac {3}{4} x _ {6} & - \frac {1}{4} x _ {7} & - \frac {1}{4} x _ {8} \\ x _ {3} & = & 1 & - \frac {1}{2} x _ {6} & - \frac {1}{2} x _ {7} & - \frac {1}{2} x _ {8} \\ & & x _ {1}, x _ {2}, x _ {3} \in \mathbb {Z} \\ & & x _ {6}, x _ {7}, x _ {8} \geq 0. \end{array}\tag{6.6}
+\]
+
+Let $P(B)$ be the linear relaxation of (6.6). The projection of $P(B)$ in the space of original variables $x_{1}, x_{2}, x_{3}$ is a polyhedron with unique vertex $\bar{b} = (\frac{1}{2}, \frac{1}{2}, 1)$. The extreme rays of its recession cone are $v^{1} = (\frac{1}{2}, \frac{3}{2}, -1)$, $v^{2} = (-\frac{3}{2}, -\frac{1}{2}, -1)$ and $v^{3} = (\frac{1}{2}, -\frac{1}{2}, -1)$. In Fig. 6.2, the shaded region (both light and dark) is the intersection of $P(B)$ with the plane $x_{3} = 0$.
+
+The last equation in (6.6) and the facts that $x_{6} + x_{7} + x_{8} > 0$ and $x_{3} \in \mathbb{Z}$ in every solution of (6.6) imply that $x_{3} \leq 0$ is a valid inequality for corner(B). In fact, corner(B) is exactly the intersection of $P(B)$ with $x_{3} \leq 0$ since this later polyhedron has integral vertices and the same recession cone as $P(B)$. Therefore corner(B) is entirely defined by the inequalities $x_{3} \leq 0$ and $x_{6}, x_{7}, x_{8} \geq 0$. Equivalently, in the original $(x_{1}, x_{2}, x_{3})$ -space, corner(B) is entirely defined by $x_{3} \leq 0$, $x_{2} - \frac{1}{2}x_{3} \geq 0$, $x_{1} + \frac{1}{2}x_{3} \leq 1$, $-x_{1} + x_{2} + x_{3} \leq 1$. In Fig. 6.2, the shaded region (both light and dark) is therefore also the intersection of corner(B) with the plane $x_{3} = 0$.
+
+% Source PDF p. 252
+
+\par\noindent\makebox[\linewidth]{\includegraphics[width=.65\linewidth,height=.32\textheight,keepaspectratio]{images/de67f24e49e27cfd401e375ae0740efbb96b7bc0d963dcf0ea885748c441d782.jpg}}\par\nobreak
+
+\textbf{Figure 6.2:} Intersection of the corner polyhedron with the plane $x_{3}=0$
+
+Let P be the polyhedron defined by the inequalities of $(6.5)$ that are satisfied at equality by the point $\bar{b} = (\frac{1}{2}, \frac{1}{2}, 1)$. The intersection of P with the plane $x_{3} = 0$ is the dark shaded region in Fig. 6.2. Thus P is strictly contained in $P(B)$. $\blacksquare$
+
+Using the fact that every basic variable is a linear combination of nonbasic ones, note that every valid linear inequality for $\text{corner}(B)$ can be written in terms of the nonbasic variables $x_{j}$ for $j \in N$ only, as $\sum_{j \in N} \gamma_{j} x_{j} \geq \delta$. We say that a valid inequality $\sum_{j \in N} \gamma_{j} x_{j} \geq \delta$ for $\text{corner}(B)$ is trivial if it is implied by the nonnegativity constraints $x_{j} \geq 0$, $j \in N$. This is the case if and only if $\gamma_{j} \geq 0$ for all $j \in N$ and $\delta \leq 0$. A valid inequality is said to be nontrivial otherwise.
+\par
+% Source PDF p. 252
+
+\textbf{Lemma 6.4.} Assume corner(B) is nonempty. Every nontrivial valid inequality for corner(B) can be written in the form $\sum_{j\in N}\gamma_{j}x_{j}\geq1$ where $\gamma_{j}\geq0$ for all $j\in N$.
+
+\emph{Proof.} We already observed that every valid linear inequality for $\text{corner}(B)$ can be written as $\sum_{j\in N}\gamma_{j}x_{j}\geq\delta$. We argue next that $\gamma_{j}\geq0$ for all $j\in N$. Indeed, if $\gamma_{k}<0$ for some $k\in N$, then consider $\bar{r}^{k}$ defined in (6.4). We have $\sum_{j\in N}\gamma_{j}\bar{r}_{j}^{k}=\gamma_{k}<0$, hence $\min\{\sum_{j\in N}\gamma_{j}x_{j}:x\in\text{corner}(B)\}$ is unbounded, because $\bar{r}^{k}$ is in the recession cone of $\text{corner}(B)$, contradicting the fact that $\sum_{j\in N}\gamma_{j}x_{j}\geq\delta$ is valid for $\text{corner}(B)$.
+
+% Source PDF p. 253
+
+If $\delta\leq0$, the inequality $\sum_{j\in N}\gamma_{j}x_{j}\geq\delta$ is trivial since it is implied by the nonnegativity constraints $x_{j}\geq0$, $j\in N$. Hence $\delta>0$ and, up to multiplying by $\delta^{-1}$, we may assume that $\delta=1$. $\square$
+
+Since the variables $x_{i}, i \in B$, are free integer variables, (6.3) can be reformulated as follows:
+
+\[
+\begin{array}{r c l l l} \sum_ {j \in N} \bar {a} _ {i j} x _ {j} & \equiv & \bar {b} _ {i} & \text {mod 1} & \text{for }i\in B \\ x _ {j} & \in & \mathbb {Z} & & \text{for }j\in\{1,\ldots,p\}\cap N \\ x _ {j} & \geq & 0 & & \text{for }j\in N. \end{array}\tag{6.7}
+\]
+
+This point of view was introduced by Gomory and extensively studied by Gomory and Johnson. We will discuss it in Sect. 6.3.
+\par
+

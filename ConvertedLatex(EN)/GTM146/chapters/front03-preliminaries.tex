@@ -1,0 +1,147 @@
+\chapter*{Preliminaries}\addcontentsline{toc}{chapter}{Preliminaries}\markboth{Preliminaries}{Preliminaries}
+% Source PDF p. 12
+
+Throughout this book we assume familiarity with the standard notations and basic results of informal set theory, as found in [18]. We use the following notation for sets of numbers.
+
+The set of natural numbers: $\mathbf{N} \equiv \{0, 1, 2, \ldots\}$.
+
+The set of rational numbers: $\mathbf{Q} \equiv \{\pm m / n : m, n \in \mathbf{N}, n \neq 0\}$.
+
+The set of real numbers: $\mathbf{R}$.
+
+For $n \geq 1$ we write $X^{n}$ for the n-fold Cartesian product $X \times X \times \cdots \times X$ (n factors) of X, and $P_{i}^{n}$ for the $i^{th}$ projection of $X^{n}$ —that is, the mapping from $X^{n}$ onto X defined by\footnote[1]{The symbol $\equiv$ means is defined as or is identical to.}
+
+\[
+P_{i} ^{n} (x_{1}, \dots , x_{n}) \equiv x_{i}.
+\]
+
+We denote by $(x_{n})_{n = 0}^{\infty}$, or $(x_0,x_1,\ldots)$, or even just $(x_{n})$, the sequence whose terms are indexed by $\mathbf{N}$ and whose $n^{\mathrm{th}}$ term is $x_{n}$.
+
+We shall be particularly interested in what happens when a computer is programmed to compute natural number outputs from inputs in $\mathbf{N}^{n}$. Since the execution of a program may fail to terminate when the machine is run with certain inputs—for example, a program for computing the reciprocal of a natural number will not normally output a natural number if it is run with the input 0—we are forced to deal with functions that are defined on subsets of $\mathbf{N}^{n}$ and not necessarily on the entire set $\mathbf{N}^{n}$. This leads us to the notion of a partial function $\varphi$ from a set A to a set B: that is, a function $\varphi$ whose domain is a subset of A and which takes values in B; the domain of $\varphi$ may be empty and is usually not the entire set A. We refer to such a function $\varphi$ as the partial function $\varphi: A \to B$; we write domain($\varphi$) for its domain, and range($\varphi$) for its range. We also say that $\varphi(x)$ is defined if $x \in \operatorname{domain}(\varphi)$, and that $\varphi(x)$ is undefined if $x \in A$ and $x \notin \operatorname{domain}(\varphi)$. A partial function from A to B whose domain is the entire set A is called, oxymoronically, a total partial function from A to B.
+
+There is an unwritten convention (not followed by all authors) that uses Greek letters to denote partial functions and Roman letters to denote total ones. We shall usually follow that convention, although some partial functions that are not initially known to be total and are therefore denoted by Greek letters will eventually turn out to be total.
+
+% Source PDF p. 13
+
+We often give explicit definitions of partial functions, of the following form\footnote[2]{Here and throughout the book, we use $\sqrt{n}$ to denote the nonnegative square root of a nonnegative real number.} :
+
+\[
+\begin{array}{r c l l}
+\varphi (n) & = & \sqrt{n} & \text{if }n\text{ is a perfect square,} \\
+& = & \text{undefined} & \text{otherwise.}
+\end{array}
+\]
+
+In this example, $\varphi$ is a partial function from N to N, and
+
+\[
+\operatorname{domain} (\varphi) = \{n \in \mathbf{N}: n \text{ is a perfect square } \}.
+\]
+
+We also describe $\varphi$ as the partial function $n \mapsto \sqrt{n}$ from N to N. We use the arrow $\rightarrow$ as in ‘the partial function $\varphi : A \to B$’, and the barred arrow $\mapsto$ as in ‘the partial function $x \mapsto \sin x$ on R’. If, for example, $\Phi$ is a partial function from $\mathbf{N}^{2}$ to N, then for each $m \in  \mathbf{N}$ we also denote the partial function $n \mapsto \Phi(m, n)$ on N by $\Phi(m, \cdot)$.
+
+Partial functions can be operated on in the obvious ways. For example, if $\varphi,\psi$ are partial functions from N to N, then their sum, product, and composite are defined respectively as follows:
+
+\[
+\begin{array}{r c l l}
+(\varphi + \psi) (n) & = & \varphi (n) + \psi (n) & \text{ if } \varphi (n), \psi (n) \text{are both defined}, \\
+& = & \text{undefined} & \text{otherwise};
+\end{array}
+\]
+
+\[
+\begin{array}{r c l l}
+(\varphi \cdot \psi) (n) & = & \varphi (n) \cdot \psi (n) & \text{ if } \varphi (n), \psi (n) \text{are both defined}, \\
+& = & \text{undefined} & \text{otherwise};
+\end{array}
+\]
+
+\[
+\begin{array}{r c l l}
+\varphi \circ \psi (n) & = & \varphi (\psi (n)) & \text{if }\psi(n)\text{ is defined and belongs} \\
+& & & \text{to }\operatorname{domain}(\varphi)\text{,} \\
+& = & \text{undefined} & \text{otherwise;}
+\end{array}
+\]
+
+In general, if a partial function $\Phi: \mathbf{N}^{m} \to \mathbf{N}^{n}$ is defined in terms of already constructed partial functions $\varphi_{i}: \mathbf{N}^{m} \to  \mathbf{N} (1 \leq i \leq j)$ and $\Psi: \mathbf{N}^{j} \to \mathbf{N}^{n}$ by an equation of the type
+
+\[
+\Phi (k_{1}, \dots , k_{m}) = \Psi (\varphi_{1} (k_{1}, \dots , k_{m}), \dots , \varphi_{j} (k_{1}, \dots , k_{m})),
+\]
+
+it is assumed that the left hand side is defined if and only if the right hand side is defined; thus
+
+\[
+\begin{array}{r c l}
+\operatorname{domain} (\Phi) & = & \{u \in \mathbf{N} ^{m}: u \in \bigcap_{i = 1} ^{j} \operatorname{domain} (\varphi_{i}) \text{ and } \\
+& & (\varphi_{1} (u), \ldots , \varphi_{j} (u)) \in \operatorname{domain} (\Psi) \}.
+\end{array}
+\]
+
+Likewise, when we write
+
+\[
+\varphi (n) \leq k,
+\]
+% Source PDF p. 14
+where $\varphi : \mathbf{N} \to \mathbf{N}$ is a partial function, we imply that $\varphi(n)$ is defined and less than or equal to $k$.
+
+For computational purposes a natural number n is usually represented by a string of symbols drawn from some suitable set. For example, 5 may be represented by the string aaaaa whose symbols are drawn from the singleton set $\{a\}$, by the binary string 101, by the single decimal digit 5, and so on. Strings appear so frequently in the early chapters of our book that it is a good idea to give a formal definition of them here.
+
+By a string of length n over the set X we mean an element $(x_{1},\ldots,x_{n})$ of the n-fold Cartesian product $X^{n}\equiv X\times\cdots\times X$ (n factors); the elements $x_{1},\ldots,x_{n}$ are called the terms of the string, $x_{k}$ being the $k^{th}$ term. When we consider $(x_{1},\ldots,x_{n})$ as a string over X, we usually omit the parentheses and commas, and simply write $x_{1}\ldots x_{n}$. We assume that there is a unique empty string $\Lambda$ of length 0 over X; informally, $\Lambda$ is the unique string with no terms over X. We denote by $X^{*}$ the set of strings over X, and by $|u|$ the length of the string $u\in X^{*}$.
+
+Strings u, v over X can be combined to form a string $u \cdot v$, usually written uv, by the operation of concatenation. Informally, this involves writing one string next to another. The following is a formal inductive definition: for all strings u, v over X, and all elements x of X,
+
+\[
+\begin{array}{r c l}
+\Lambda \cdot u & \equiv & u, \\
+(x u) \cdot v & \equiv & x (u \cdot v).
+\end{array}
+\]
+
+It is a simple exercise in induction to show that concatenation has the properties you would expect it to have. For example, the length of uv is the sum of the lengths of u and v; $u(vw) = (uv)w$ (so we write either side as uvw); and
+
+\[
+\Lambda u = u = u \Lambda .
+\]
+
+In the context of computability and formal language theory a nonempty finite set X is often called an alphabet, and a subset of $X^{*}$ a language over X. (The set of words defined in the Oxford English Dictionary is a language over the alphabet $\{a, b, c, \ldots, z\}$; British readers might argue that this is the English language!) The following are useful constructions with languages A, B over a finite alphabet X :
+
+\begin{itemize}
+\item The concatenation of A and B :
+
+\[
+A \cdot B \equiv \{u v: u \in A, v \in B \}.
+\]
+
+\item The iterate (or Kleene star) of $A$:
+
+\[
+A^{*} \equiv \left\{u_{1} u_{2} \dots u_{n}: n \geq 0, \forall k (u_{k} \in A) \right\}.
+\]
+
+\end{itemize}
+
+In this context the union of $A$ and $B$ is often written $A + B$, rather than $A \cup B$.
+\par
+
+\chapter*{Preliminaries}\addcontentsline{toc}{chapter}{Preliminaries}\markboth{Preliminaries}{Preliminaries}
+% Source PDF p. 15
+
+For example, if $X = \{0,1,2\}$, $A = \{0,1\}^{*}$, and $B = \{2\}$, then $A \cdot B$ consists of the string 2, together with all strings of the form $x_{1} \ldots x_{n}2$ with $x_{i} \in \{0,1\}$ for $1 \leq i \leq n$; $A^{*} = A$, and $B^{*}$ consists of all finite (possibly empty) strings with each term equal to 2; and $A + B$ consists of all binary strings together with the single string 2.
+
+There are common shorthand notations which avoid cumbersome expressions for combinations of languages. For example, we write AB instead of $A \cdot B$,
+
+and
+
+\[
+010^{*} 1^{*} 0 \text{ instead of } \{01 \} \cdot \{0 \} ^{*} \cdot \{1 \} ^{*} \cdot \{0 \},
+\]
+
+\[
+a b b (a b) ^{*} + (a + b) ^{*} b a^{*} \text{ instead of } \{a b b \} \cdot \{a b \} ^{*} + \{a, b \} ^{*} \cdot \{b \} \cdot \{a \} ^{*}.
+\]
+\par
+\mainmatter
+

@@ -1,0 +1,44 @@
+\subsection*{5.2.4 Gomory's Fractional Cuts}\addcontentsline{toc}{subsection}{5.2.4 Gomory's Fractional Cuts}
+% Source PDF p. 225
+
+The first general-purpose cutting plane method was proposed by Gomory $[175]$. The method is based on the so-called fractional cuts, and it applies to pure integer linear programming problems. Gomory showed how to ensure finite convergence of this method $[177]$.
+
+Given a rational $m \times n$ matrix A and a rational vector $b \in R^{n}$, let $P := \{x \in R_{+}^{n} : Ax = b\}$ and let $S := P \cap Z^{n}$.
+
+Let $c \in R^n$, and consider the pure integer programming problem $\max\{cx : x \in S\}$. Let $B$ be an optimal basis of the linear programming relaxation $\max\{cx : x \in P\}$, and let $N := \{1, \ldots, n\} \setminus B$. The tableau relative to $B$ is of the form
+
+\[
+x _ {i} + \sum_ {j \in N} \bar {a} _ {i j} x _ {j} = \bar {b} _ {i}, \quad i \in B.\tag{5.22}
+\]
+
+The corresponding optimal solution to the linear programming relaxation is $x_{i}^{*} = \bar{b}_{i}, i \in B, x_{j}^{*} = 0, j \in N$. If $x^{*}$ is integral, then it is an optimal solution to the integer programming problem. Otherwise, there exists some $h \in B$ such that $\bar{b}_{h} \notin Z$.
+
+The Chvátal inequality relative to the hth row of the tableau is
+
+\[
+x _ {h} + \sum_ {j \in N} \lfloor \bar {a} _ {h j} \rfloor x _ {j} \leq \lfloor \bar {b} _ {h} \rfloor .\tag{5.23}
+\]
+
+Note that (5.23) cuts off $x^{*}$, since $x_{h}^{*} = \bar{b}_{h} > \lfloor \bar{b}_{h} \rfloor$ and $x_{j}^{*} = 0$ for all $j \in N$. Introducing a nonnegative slack variables $x_{n+1}$, the above inequality becomes
+
+\[
+x _ {h} + \sum_ {j \in N} \lfloor \bar {a} _ {h j} \rfloor x _ {j} + x _ {n + 1} = \lfloor \bar {b} _ {h} \rfloor .\tag{5.24}
+\]
+
+Note that, since all the coefficients of $(5.23)$ are integer, $x_{n+1}$ takes an integer value for every integer solution x. Therefore we may impose the constraint that $x_{n+1}$ is also an integer variable. Finally, by subtracting the hth tableau row $x_{h} + \sum_{j \in N} \bar{a}_{hj} = \bar{b}_{h}$ from $(5.24)$, we obtain the Gomory fractional cut
+
+\[
+\sum_ {j \in N} - f _ {j} x _ {j} + x _ {n + 1} = - f _ {0},\tag{5.25}
+\]
+
+where $f_{j} := \bar{a}_{hj} - \lfloor \bar{a}_{hj} \rfloor$ and $f_{0} := \bar{b}_{h} - \lfloor \bar{b}_{h} \rfloor$.
+
+Juxtaposing the latter equation at the bottom of the tableau (5.22), we obtain the tableau with respect to the basis $B' := B \cup \{n + 1\}$. The new tableau is not primal feasible, since in the primal solution associated with the tableau the variable $x_{n+1}$ has value $-f_{0} < 0$. However, the new tableau
+
+% Source PDF p. 226
+
+is dual feasible because the reduced costs are unchanged, and so they are all nonpositive. We may therefore apply the dual simplex method starting from the basis $B'$ to solve the linear relaxation of the new problem, and repeat the argument starting from the new optimal solution.
+
+An example of this method was given in Sect. 1.2.2. We remark that the method, as just described, does not guarantee finite convergence, but we will show in the next section how the above cutting-plane scheme can be turned into a finite algorithm by carefully choosing both the optimal basis of each linear relaxation and the tableau row from which the cut is generated.
+\par
+

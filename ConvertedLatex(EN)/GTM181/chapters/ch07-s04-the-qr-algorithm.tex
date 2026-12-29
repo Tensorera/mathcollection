@@ -1,0 +1,429 @@
+\section*{7.4 The QR Algorithm}\addcontentsline{toc}{section}{7.4 The QR Algorithm}
+% Source PDF p. 145
+
+The QR algorithm was suggested by Francis in 1961 and is an iterative method for computing all eigenvalues and eigenvectors for arbitrary complex matrices. In applications, it is the most commonly used method for eigenvalue computations. Our presentation of the QR algorithm follows [62].
+
+For motivation we first consider the power method introduced by von Mises in 1929 for finding the eigenvalue with largest modulus.
+\par
+% Source PDF p. 145
+
+\noindent\textbf{Definition 7.16} A matrix A is called diagonalizable if there exists a nonsingular matrix C such that $C^{-1}AC$ is a diagonal matrix; i.e., A is similar to a diagonal matrix.
+\par
+% Source PDF p. 145
+
+\noindent\textbf{Theorem 7.17} An $n \times n$ matrix $A$ is diagonalizable if and only if it has $n$ linearly independent eigenvectors.
+
+\noindent\emph{Proof.} Assume that $C^{-1}AC = D$, where $D = \text{diag}(\lambda_1, \ldots, \lambda_n)$, is diagonal. Then $De_j = \lambda_j e_j$, $j = 1, \ldots, n$, with the canonical orthonormal basis $e_1, \ldots, e_n$ of $C^n$. This implies that the vectors $x_j := Ce_j$, $j = 1, \ldots, n$, are eigenvectors of A, since
+\[
+A x_{j} = A C e_{j} = C D e_{j} = C \lambda_{j} e_{j} = \lambda_{j} x_{j}.
+\]
+% Source PDF p. 146
+
+The vectors $x_{1}, \ldots, x_{n}$ are linearly independent because $C$ is nonsingular and the $e_{1}, \ldots, e_{n}$ are linearly independent.
+
+Conversely, assume that $x_{1},\ldots,x_{n}$ are n linearly independent eigenvectors of A for the eigenvalues $\lambda_{1},\ldots,\lambda_{n}$. Then the matrix $C=(x_{1},\ldots,x_{n})$ formed by the eigenvectors as columns is nonsingular, and we have that
+\[
+A C = \left(A x_{1}, \dots , A x_{n}\right) = \left(\lambda_{1} x_{1}, \dots , \lambda_{n} x_{n}\right) = C D,
+\]
+where $D = \mathrm{diag}(\lambda_1, \ldots, \lambda_n)$. Hence $C^{-1}AC = D$.
+
+We order the eigenvalues of a diagonalizable $n \times n$ matrix A according to their absolute values and assume that
+\[
+| \lambda_{1} | > | \lambda_{2} | \geq | \lambda_{3} | \geq \dots \geq | \lambda_{n} |;
+\]
+i.e., there is only one eigenvalue of maximal modulus. Starting from an arbitrary vector $v_{0} \in C^{n}$ we construct the sequence
+\[
+v_{\nu} = A^{\nu} v_{0}, \quad \nu = 1, 2, \dots ,
+\]
+by the successive iterations $v_{\nu} := Av_{\nu-1}$. Note that in order to avoid numerical overflow or underflow we need to scale after each step. Since the n linearly independent eigenvectors $x_{1}, \ldots, x_{n}$ of A form a basis of $C^{n}$, we can represent
+\[
+v_{0} = \sum_{k = 1}^{n} \alpha_{k} x_{k},
+\]
+whence
+\[
+A^{\nu} v_{0} = \sum_{k = 1}^{n} \alpha_{k} \lambda_{k}^{\nu} x_{k}
+\]
+follows. Scaling after each step by the factor $1/\lambda_{1}$ leads to
+\[
+\frac{A^{\nu} v_{0}}{\lambda_{1}^{\nu}} = \sum_{k = 1}^{n} \alpha_{k} \left(\frac{\lambda_{k}}{\lambda_{1}}\right)^{\nu} x_{k},
+\]
+and consequently
+\[
+\frac{A^{\nu} v_{0}}{\lambda_{1}^{\nu}} \rightarrow \alpha_{1} x_{1} \quad \text{ and } \quad \frac{\| v_{\nu + 1} \|_{2}}{\| v_{\nu} \|_{2}} \rightarrow | \lambda_{1} |
+\]
+as $\nu\to\infty$, provided that $\alpha_{1}\neq0$. Of course, in principle, $\lambda_{1}$ cannot be used as a scaling factor, since it is not known. However, this is irrelevant, since the eigenvector is determined only up to multiplication by a complex constant; i.e., only the direction of the eigenvector is relevant. In practical computations, the condition $\alpha_{1}\neq0$, i.e., $v_{0}\not\in\operatorname{span}\{x_{2},\ldots,x_{n}\}$, will be automatically satisfied through roundoff errors.
+
+% Source PDF p. 147
+
+The fact that we need to find only the direction of the eigenvectors motivates us to interpret the power method as a successive iteration of subspaces. For
+\[
+S := \operatorname{span} \left\{v_{0} \right\} \quad \text{ and } \quad A^{\nu} S = \operatorname{span} \left\{A^{\nu} v_{0} \right\}
+\]
+from the above we have that $A^{\nu}S \to \operatorname{span}\{x_1\}, \nu \to \infty$. More generally, we can choose any subspace $S$ of dimension $1 \leq \dim S < n$ and iterate $A^{\nu}S = \{A^{\nu}v : v \in S\}$.
+\par
+% Source PDF p. 147
+
+\noindent\textbf{Lemma 7.18} Let $A$ be a diagonalizable $n \times n$ matrix with eigenvalues
+\[
+| \lambda_{1} | \geq | \lambda_{2} | \geq \dots \geq | \lambda_{n} |
+\]
+and corresponding eigenvectors $x_{1}, x_{2}, \ldots, x_{n}$. Assume that for some $m$ with $1 \leq m < n$ we have that $|\lambda_{m}| > |\lambda_{m+1}|$ and define
+\[
+T := \operatorname{span} \left\{x_{1}, \dots , x_{m} \right\} \quad \text{and} \quad U := \operatorname{span} \left\{x_{m + 1}, \dots , x_{n} \right\}.
+\]
+Further, assume that $S$ is a subspace of $\mathbb{C}^n$ with dimension $m$ satisfying
+\[
+S \cap U = \{0 \}.
+\]
+Then the orthogonal projections $P_{A^{\nu}S}$ and $P_T$ of $\mathbb{C}^n$ onto $A^{\nu}S$ and $T$, respectively, satisfy
+\[
+\left\| P_{A^{\nu} S} - P_{T} \right\|_{2} \leq M \left| \frac{\lambda_{m + 1}}{\lambda_{m}} \right|^{\nu}, \quad \nu \in \mathbb{N},
+\]
+for some constant M; i.e., the subspaces $A^{\nu}S$ converge to T.
+
+\noindent\emph{Proof.} 1. First, we show that we can choose a convenient basis for S. Let $y_{1}, \ldots, y_{m}$ denote a given basis of S. Then, for $i = 1, \ldots, m$, we can represent
+\[
+y_{j} = \sum_{k = 1}^{m} b_{j k} x_{k} + v_{j},\tag{7.5}
+\]
+where $v_{j} \in U$. We prove that the $m \times m$ matrix $B = (b_{jk})$ is nonsingular. To accomplish this, assume that $\alpha_{1}, \ldots, \alpha_{m}$ solve the homogeneous adjoint system
+\[
+\sum_{j = 1}^{m} b_{j k} \alpha_{j} = 0, \quad k = 1, \dots , m.
+\]
+Then from (7.5) it follows that
+\[
+\sum_{j = 1}^{m} \alpha_{j} y_{j} = \sum_{j = 1}^{m} \alpha_{j} v_{j},
+\]
+% Source PDF p. 148
+
+and from this, with the aid of $S \cap U = \{0\}$ and the linear independence of the $y_{j}$, we conclude that $\alpha_{1} = \cdots = \alpha_{m} = 0$. Hence, B indeed is nonsingular.
+
+We denote the entries of the inverse of $B$ by $B^{-1} = (c_{jk})$. Then
+\[
+z_{j} := \sum_{k = 1}^{m} c_{j k} y_{k}, \quad j = 1, \dots , m,
+\]
+defines a new basis for $S$ of the form
+\[
+z_{j} = x_{j} + u_{j},
+\]
+where $u_{j} \in U$ for $j = 1, \ldots, m$. Because of
+\[
+A^{\nu} z_{j} = \lambda_{j}^{\nu} x_{j} + A^{\nu} u_{j}, \quad j = 1, \dots , m,
+\]
+the linearly independent vectors
+\[
+w_{j \nu} := \frac{A^{\nu} z_{j}}{\lambda_{j}^{\nu}} = x_{j} + \frac{A^{\nu} u_{j}}{\lambda_{j}^{\nu}}, \quad j = 1, \dots , m,
+\]
+form a basis of $A^{\nu}S$. Since we can represent any $u \in U$ in the form
+\[
+u = \sum_{k = m + 1}^{n} \alpha_{k} x_{k},
+\]
+from
+\[
+A^{\nu} u = \sum_{k = m + 1}^{n} \alpha_{k} \lambda_{k}^{\nu} x_{k}
+\]
+we conclude that there exists a constant L > 0 such that
+\[
+\left\| w_{j \nu} - x_{j} \right\|_{2} \leq L \left| \frac{\lambda_{m + 1}}{\lambda_{m}} \right|^{\nu}, \quad j = 1, \dots , m,\tag{7.6}
+\]
+for all $\nu \in \mathbb{N}$.
+
+2. By Corollary 3.53, the orthogonal projection of an element $\eta \in \mathbb{C}^n$ onto the subspace $T$ is given by
+\[
+P_{T} \eta = \sum_{k = 1}^{m} \alpha_{k} x_{k},\tag{7.7}
+\]
+where the coefficients $\alpha_{1},\ldots ,\alpha_{m}$ solve the normal equations
+\[
+\sum_{k = 1}^{m} \alpha_{k} (x_{k}, x_{j}) = (\eta , x_{j}), \quad j = 1, \dots , m.\tag{7.8}
+\]
+Analogously, we have
+\[
+P_{A^{\nu} S} \eta = \sum_{k = 1}^{m} \beta_{k \nu} w_{k \nu}\tag{7.9}
+\]
+% Source PDF p. 149
+
+and
+\[
+\sum_{k = 1}^{m} \beta_{k \nu} (w_{k \nu}, w_{j \nu}) = (\eta , w_{j \nu}), \quad j = 1, \dots , m.\tag{7.10}
+\]
+We denote the $m \times m$ matrices of the linear systems (7.8) and (7.10) by X and $W_{\nu}$, respectively. Then, with the aid of the Cauchy–Schwarz inequality, (7.6) implies that
+\[
+\| W_{\nu} - X \|_{2} \leq C_{1} \left| \frac{\lambda_{m + 1}}{\lambda_{m}} \right|^{\nu}, \quad \nu \in \mathbb{N},\tag{7.11}
+\]
+for some constant $C_{1}$. We denote the right-hand sides of (7.8) and (7.10) by a and $b_{\nu}$, respectively. Again from (7.6) and the Cauchy–Schwarz inequality we have that
+\[
+\| b_{\nu} - a \|_{2} \leq C_{2} \left| \frac{\lambda_{m + 1}}{\lambda_{m}} \right|^{\nu} \| \eta \|_{2}, \quad \nu \in \mathbb{N},\tag{7.12}
+\]
+for some constant $C_{2}$. Now, considering the linear system (7.10) as a perturbation of (7.8), from Theorem 5.3 we can conclude that
+\[
+\| \beta_{\nu} - \alpha \|_{2} \leq C_{3} \left| \frac{\lambda_{m + 1}}{\lambda_{m}} \right|^{\nu} \| \alpha \|_{2}, \quad \nu \in \mathbb{N},\tag{7.13}
+\]
+for the vectors $\alpha = (\alpha_{1}, \ldots, \alpha_{m})^{T}$ and $\beta_{\nu} = (\beta_{1\nu}, \ldots, \beta_{m\nu})^{T}$ and some constant $C_{3}$. From (7.7) and (7.9), using (7.6), (7.13), and the triangle inequality, the assertion of the lemma follows.
+
+The subspace T of Lemma 7.18 is invariant with respect to A; i.e., $A(T) = T$. By a knowledge of invariant subspaces the eigenvalue problem for the full matrix A can be reduced to eigenvalue problems for two smaller matrices. Assume that
+\[
+P = (P_{1}, P_{2})
+\]
+is a unitary matrix such that its first m columns represented by the matrix $P_{1}$ form a basis of T. Then $P_{2}^{*}AP_{1}=0$, since T is invariant with respect to A, and $P_{2}^{*}P_{1}=0$. Therefore, the unitary transformation yields
+\[
+P^{*} A P = \left( \begin{array}{c c} P_{1}^{*} A P_{1} & P_{1}^{*} A P_{2} \\ P_{2}^{*} A P_{1} & P_{2}^{*} A P_{2} \end{array} \right) = \left( \begin{array}{c c} A_{11} & A_{12} \\ 0 & A_{22} \end{array} \right);
+\]
+i.e., the eigenvalue problem for $A$ is reduced to two smaller eigenvalue problems for the $m \times m$ matrix $A_{11}$ and the $(n - m) \times (n - m)$ matrix $A_{22}$.
+
+The successive iterations of Lemma 7.18 yield only approximations $A^{\nu}S$ to the invariant subspace $T$. However, if
+\[
+Q_{\nu} = (Q_{1 \nu}, Q_{2 \nu})
+\]
+% Source PDF p. 150
+
+denotes a unitary matrix such that its first m columns represented by the matrix $Q_{1\nu}$ form a basis of $A^{\nu}S$, then for
+\[
+Q_{\nu}^{*} A Q_{\nu} = \left( \begin{array}{c c} B_{11, \nu} & B_{12, \nu} \\ B_{21, \nu} & B_{22, \nu} \end{array} \right)
+\]
+we expect that $B_{21,\nu} \to 0, \nu \to \infty$. Before we can establish this result we need to investigate further the iteration of subspaces.
+
+Choose a basis $y_{1},\ldots ,y_{n}$ of $\mathbb{C}^n$ and consider the subspaces
+\[
+S_{m} := \operatorname{span} \{y_{1}, \ldots , y_{m} \}, \quad m = 1, \ldots , n - 1.
+\]
+For a simultaneous iteration of all the subspaces $A^{\nu}S_{m}$ it clearly suffices to iterate the basis vectors $A^{\nu}y_{1},\ldots,A^{\nu}y_{n}$. If the assumptions of Lemma 7.18 are satisfied for each $m=1,\ldots,n-1$, then
+\[
+A^{\nu} S_{m} \rightarrow T_{m} := \operatorname{span} \left\{x_{1}, \dots , x_{m} \right\}, \quad \nu \rightarrow \infty ,
+\]
+for $m = 1, \ldots, n - 1$. Hence we expect to be able to construct unitary matrices $Q_{\nu}$ such that $Q_{\nu}^{*}AQ_{\nu} \to R$, $\nu \to \infty$, where R is an upper triangular matrix that is similar to A.
+
+For the actual computation two difficulties arise. Firstly, the iterated vectors have to be scaled in order to avoid numerical overflow or underflow. Secondly, by Theorem 7.17, as $\nu \to \infty$ each of the $n$ sequences $(A^{\nu}y_{1}),\ldots ,(A^{\nu}y_{n})$ will converge to the subspace span $\{x_1\}$ spanned by the eigenvector for the eigenvalue $\lambda_{1}$ with largest modulus. Hence, for large $\nu$ the vectors $A^\nu y_1,\dots ,A^\nu y_n$ will be almost collinear; i.e., the basis elements $A^\nu y_1,\dots ,A^\nu y_n$ are almost linearly dependent and therefore ill-conditioned for spanning the iterated subspaces.
+
+Both these difficulties can be remedied by orthonormalizing the basis after each step. Assume that $q_{1\nu},\ldots,q_{n\nu}$ are orthonormal vectors such that
+\[
+A^{\nu} S_{m} = \operatorname{span} \left\{q_{1 \nu}, \dots , q_{m \nu} \right\}, \quad m = 1, \dots , n - 1.
+\]
+Then we compute $Aq_{1\nu},\ldots,Aq_{n\nu}$ and orthonormalize these vectors from left to right to obtain the vectors $r_{1\nu},\ldots,r_{n\nu}$. This procedure preserves the property
+\[
+\begin{array}{r l} \operatorname{span} \{r_{1 \nu}, \ldots , r_{m \nu} \} & = \operatorname{span} \{A q_{1 \nu}, \ldots , A q_{m \nu} \} \\ & = A (\operatorname{span} \{q_{1 \nu}, \ldots , q_{k \nu} \}) = A^{\nu + 1} S_{m} \end{array}
+\]
+for $m = 1,\dots ,n - 1$
+\par
+% Source PDF p. 150
+
+\noindent\textbf{Theorem 7.19} Assume that $A$ is a diagonalizable $n \times n$ matrix with eigenvalues
+\[
+\left| \lambda_{1} \right| > \left| \lambda_{2} \right| > \dots > \left| \lambda_{n} \right|
+\]
+% Source PDF p. 151
+
+and corresponding eigenvectors $x_{1}, x_{2}, \ldots, x_{n}$, and set
+\[
+T_{m} := \operatorname{span} \left\{x_{1}, \dots , x_{m} \right\} \quad \text{and} \quad U_{m} := \operatorname{span} \left\{x_{m + 1}, \dots , x_{n} \right\}
+\]
+for $m = 1, \ldots, n - 1$. Let $q_{10}, \ldots, q_{n0}$ be an orthonormal basis of $\mathbb{C}^n$ and let the subspaces
+\[
+S_{m} := \operatorname{span} \left\{q_{10}, \dots , q_{m 0} \right\}
+\]
+satisfy
+\[
+S_{m} \cap U_{m} = \{0 \}, \quad m = 1, \dots , n - 1.
+\]
+Assume that for each $\nu \in \mathbb{N}$ we have constructed an orthonormal system $q_{1\nu},\ldots ,q_{n\nu}$ with the property
+\[
+A^{\nu} S_{m} = \operatorname{span} \left\{q_{1 \nu}, \dots , q_{m \nu} \right\}, \quad m = 1, \dots , n - 1,\tag{7.14}
+\]
+and define $\tilde{Q}_{\nu} = (q_{1\nu},\ldots ,q_{n\nu})$. Then for the sequence of matrices $A_{\nu} = (a_{jk,\nu})$ given by
+\[
+A_{\nu + 1} := \tilde {Q}_{\nu}^{*} A \tilde {Q}_{\nu}\tag{7.15}
+\]
+we have convergence:
+\[
+\lim_{\nu \rightarrow \infty} a_{j k, \nu} = 0, \quad 1 <   k <   j \leq n,
+\]
+and
+\[
+\lim_{\nu \rightarrow \infty} a_{j j, \nu} = \lambda_{j}, \quad j = 1, \dots , n.
+\]
+\noindent\emph{Proof.} 1. Without loss of generality we may assume that $\| x_{j}\|_{2} = 1$ for $j = 1,\dots ,n$. From Lemma 7.18 it follows that
+\[
+\left\| P_{A^{\nu} S_{m}} - P_{T_{m}} \right\|_{2} \leq M r^{\nu}, \quad m = 1, \dots , n - 1, \quad \nu \in \mathbb{N},\tag{7.16}
+\]
+for some constant $M$ and
+\[
+r := \max_{m = 1, \dots , n - 1} \left| \frac{\lambda_{m + 1}}{\lambda_{m}} \right| <   1.
+\]
+From this, for the projections
+\[
+w_{m \nu} := P_{A^{\nu} S_{m}} x_{m}, \quad m = 1, \dots , n - 1,
+\]
+and $w_{n\nu}:=x_n$, we conclude that
+\[
+\left\| w_{m \nu} - x_{m} \right\|_{2} \leq M r^{\nu}, \quad m = 1, \dots , n, \quad \nu \in \mathbb{N}.\tag{7.17}
+\]
+For sufficiently large $\nu$ the vectors $w_{1\nu},\ldots,w_{n\nu}$ are linearly independent, and we have that
+\[
+\operatorname{span} \left\{w_{1 \nu}, \dots , w_{m \nu} \right\} = A^{\nu} S_{m}, \quad m = 1, \dots , n - 1.
+\]
+% Source PDF p. 152
+
+To prove this we assume to the contrary that the vectors $w_{1\nu},\ldots,w_{n\nu}$ are not linearly independent for all sufficiently large $\nu$. Then there exists a sequence $\nu_{\ell}$ such that the vectors $w_{1\nu_{\ell}},\ldots,w_{n\nu_{\ell}}$ are linearly dependent for each $\ell\in N$. Hence there exist complex numbers $\alpha_{1\ell},\ldots,\alpha_{n\ell}$ such that
+\[
+\sum_{k = 1}^{n} \alpha_{k \ell} w_{k n_{\ell}} = 0 \quad \text{ and } \quad \sum_{k = 1}^{n} | \alpha_{k \ell} |^{2} = 1.\tag{7.18}
+\]
+By the Bolzano-Weierstrass theorem, without loss of generality, we may assume that
+\[
+\alpha_{k \ell} \rightarrow \alpha_{k}, \quad \ell \rightarrow \infty , \quad k = 1, \dots , n.
+\]
+Passing to the limit $\ell \to \infty$ in (7.18) with the aid of (7.17) now leads to
+\[
+\sum_{k = 1}^{n} \alpha_{k} x_{k} = 0 \quad \text{ and } \quad \sum_{k = 1}^{n} | \alpha_{k} |^{2} = 1,
+\]
+which contradicts the linear independence of the eigenvectors $x_{1},\ldots,x_{n}$.
+2. We orthonormalize by setting $\tilde{p}_{1} := x_{1}$ and
+\[
+\tilde {p}_{m} := x_{m} - P_{T_{m - 1}} x_{m}, \quad m = 2, \dots , n,
+\]
+\[
+p_{m} := \frac{\tilde {p}_{m}}{\| \tilde {p}_{m} \|_{2}}, \quad m = 1, \dots , n,
+\]
+and, analogously, $\tilde{v}_{1\nu} := w_{1\nu}$ and
+\[
+\tilde {v}_{m \nu} := w_{m \nu} - P_{A^{\nu} S_{m - 1}} w_{m \nu}, \quad m = 2, \dots , n,
+\]
+\[
+v_{m \nu} := \frac{\tilde {v}_{m \nu}}{\| \tilde {v}_{m \nu} \|_{2}}, \quad m = 1, \dots , n.
+\]
+Then
+\[
+\operatorname{span} \left\{p_{1}, \dots , p_{m} \right\} = T_{m}, \quad m = 1, \dots , n - 1,
+\]
+and by repeating the above argument,
+\[
+\operatorname{span} \left\{v_{1 \nu}, \dots , v_{m \nu} \right\} = A^{\nu} S_{m}, \quad m = 1, \dots , n - 1,\tag{7.19}
+\]
+for sufficiently large $\pmb{\nu}$. Writing
+\[
+\tilde {p}_{m} - \tilde {v}_{m \nu} = x_{m} - w_{m \nu} + (P_{A^{\nu} S_{m - 1}} - P_{T_{m - 1}}) x_{m} + P_{A^{\nu} S_{m - 1}} (w_{m \nu} - x_{m}),
+\]
+with the aid of (7.16) and (7.17) we obtain that
+\[
+\left\| \tilde {v}_{m \nu} - \tilde {p}_{m} \right\|_{2} \leq 3 M r^{\nu}, \quad m = 1, \dots , n, \quad \nu \in \mathbb{N}.
+\]
+From this and the representation
+\[
+v_{m \nu} - p_{m} = \frac{\tilde {v}_{m \nu}}{\| \tilde {v}_{m \nu} \|_{2}} \frac{\| \tilde {p}_{m} \|_{2} - \| \tilde {v}_{m \nu} \|_{2}}{\| \tilde {p}_{m} \|_{2}} + \frac{\tilde {v}_{m \nu} - \tilde {p}_{m}}{\| \tilde {p}_{m} \|_{2}}
+\]
+% Source PDF p. 153
+
+it follows that
+\[
+\left\| v_{m \nu} - p_{m} \right\|_{2} \leq C r^{\nu}, \quad m = 1, \dots , n, \quad \nu \in \mathbb{N},\tag{7.20}
+\]
+for some constant $C$.
+
+3. From (7.14) and (7.19), by induction, we deduce the existence of phase factors $\varphi_{m\nu} \in \mathbb{C}$ with $|\varphi_{m\nu}| = 1$ such that
+\[
+q_{m \nu} = \varphi_{m \nu} v_{m \nu}, \quad m = 1, \dots , n.
+\]
+Therefore, defining the diagonal matrices $D_{\nu} = \text{diag}(\varphi_{1\nu}, \ldots, \varphi_{n\nu})$ and the unitary matrices $V_{\nu} = (v_{1\nu}, \ldots, v_{n\nu})$, we have the relation
+\[
+D_{\nu} V_{\nu} = V_{\nu} D_{\nu} = \tilde {Q}_{\nu}.
+\]
+This implies that
+\[
+\begin{array}{r l} A_{\nu + 1} & = \tilde {Q}_{\nu}^{*} A \tilde {Q}_{\nu} = D_{\nu}^{*} V_{\nu}^{*} A V_{\nu} D_{\nu} \\ & = D_{\nu}^{*} (V_{\nu}^{*} - P^{*}) A V_{\nu} D_{\nu} + D_{\nu}^{*} P^{*} A (V_{\nu} - P) D_{\nu} + D_{\nu}^{*} P^{*} A P D_{\nu}, \end{array}\tag{7.21}
+\]
+where $P = (p_1, \ldots, p_n)$. Because of (7.20) we have that
+\[
+\left\| V_{\nu} - P \right\|_{2} = \left\| V_{\nu}^{*} - P^{*} \right\|_{2} \rightarrow 0, \quad \nu \rightarrow \infty .
+\]
+Furthermore, $D_{\nu}^{*}P^{*}APD_{\nu}$ is an upper triangular matrix with diagonal elements $\mathrm{diag}(\lambda_{1},\ldots,\lambda_{n})$. Hence, the assertion of the theorem follows by passing to the limit $\nu\to\infty$ in (7.21). We note that for the elements above the diagonal we do not, in general, have convergence because of the occurrence of the phase factors. $\square$
+
+For the actual numerical implementation we have to describe the computation of $A_{\nu+1}$ according to (7.15). From page 20 we recall that orthonormalizing n vectors $a_{1},\ldots,a_{n}$ from left to right is equivalent to determining orthonormal vectors $q_{1},\ldots,q_{n}$ and an upper triangular matrix $R=(r_{jk})$ such that
+\[
+a_{k} = \sum_{i = 1}^{k} r_{i k} q_{i}, \quad k = 1, \dots , n.
+\]
+For the matrices $A = (a_{1},\ldots ,a_{n})$ and $Q = (q_{1},\dots ,q_{n})$ this corresponds to a QR decomposition
+\[
+A = Q R
+\]
+as described in detail in Section 2.4. Now assume that $A_{\nu} = \tilde{Q}_{\nu-1}^{*} A \tilde{Q}_{\nu-1}$ has been determined according to (7.15). To generate $A_{\nu+1}$ from this, a QR decomposition of the matrix $A \tilde{Q}_{\nu-1}$ is required, since
+\[
+A^{\nu} S_{m} = A A^{\nu - 1} S_{m} = \operatorname{span} \left\{A q_{1, \nu - 1}, \dots , A q_{m, \nu - 1} \right\}.
+\]
+% Source PDF p. 154
+
+This is obtained from a QR decomposition
+\[
+A_{\nu} = Q_{\nu} R_{\nu}\tag{7.22}
+\]
+of $A_{\nu}$ by
+\[
+A \tilde {Q}_{\nu - 1} = \tilde {Q}_{\nu - 1} A_{\nu} = \tilde {Q}_{\nu - 1} Q_{\nu} R_{\nu} = \tilde {Q}_{\nu} R_{\nu},
+\]
+where $\tilde{Q}_{\nu} = \tilde{Q}_{\nu -1}Q_{\nu}$. From this we find that
+\[
+A_{\nu + 1} = \tilde {Q}_{\nu}^{*} A \tilde {Q}_{\nu} = Q_{\nu}^{*} A_{\nu} Q_{\nu} = R_{\nu} Q_{\nu}.\tag{7.23}
+\]
+Hence the two equations (7.22) and (7.23) represent one step of the successive iterations of subspaces as described in Theorem 7.19.
+
+Now the QR algorithm consists in performing these iterations starting from the canonical basis $e_{1},\ldots,e_{n}$, which means that in the first step a QR decomposition is required for $A_{1}=A=(Ae_{1},\ldots,Ae_{n})$.
+\par
+% Source PDF p. 154
+
+\noindent\textbf{Theorem 7.20} (QR algorithm) Let A be a diagonalizable matrix with eigenvalues
+\[
+\left| \lambda_{1} \right| > \left| \lambda_{2} \right| > \dots > \left| \lambda_{n} \right|
+\]
+and corresponding eigenvectors $x_{1}, x_{2}, \ldots, x_{n}$, and assume that
+\[
+\operatorname{span} \left\{e_{1}, \dots , e_{m} \right\} \cap \operatorname{span} \left\{x_{m + 1}, \dots , x_{n} \right\} = \{0 \}\tag{7.24}
+\]
+for $m = 1, \ldots, n - 1$. Starting with $A_1 = A$, construct a sequence $(A_\nu)$ by determining a QR decomposition
+\[
+A_{\nu} = Q_{\nu} R_{\nu}
+\]
+and setting
+\[
+A_{\nu + 1} := R_{\nu} Q_{\nu}
+\]
+for $\nu = 0,1,2,\ldots$. Then for $A_{\nu} = (a_{jk,\nu})$ we have convergence:
+\[
+\lim_{\nu \rightarrow \infty} a_{j k, \nu} = 0, \quad 1 <   k <   j \leq n,
+\]
+and
+\[
+\lim_{\nu \rightarrow \infty} a_{j j, \nu} = \lambda_{j}, \quad j = 1, \dots , n.
+\]
+\noindent\emph{Proof.} This is just a special case of Theorem 7.19.
+
+We proceed with a discussion of the assumption (7.24). Define the matrices $X := (x_{1}, \ldots, x_{n})$ and $Y := X^{-1} = (y_{jk})$. Then the identity I = XY means that
+\[
+e_{j} = \sum_{k = 1}^{n} x_{k} y_{k j}, \quad j = 1, \dots , n.
+\]
+% Source PDF p. 155
+
+For fixed $m = 1, \ldots, n - 1$ the property (7.24) holds if and only if
+\[
+\sum_{j = 1}^{m} \alpha_{j} e_{j} \in \operatorname{span} \{x_{m + 1}, \dots , x_{n} \}
+\]
+implies that $\alpha_{1}=\cdots=\alpha_{m}=0$. This in turn is satisfied if and only if the homogeneous linear system
+\[
+\sum_{j = 1}^{m} y_{k j} \alpha_{j} = 0, \quad k = 1, \dots , m,
+\]
+admits only the trivial solution, since
+\[
+\sum_{j = 1}^{k} \alpha_{j} e_{j} = \sum_{k = 1}^{n} x_{k} \sum_{j = 1}^{m} y_{k j} \alpha_{j}.
+\]
+Hence (7.24) holds if and only if for $m = 1, \ldots, n - 1$ the $m \times m$ submatrices $(y_{kj})$, $k, j = 1, \ldots, m$, are nonsingular. This means that for the matrix Y, Gaussian elimination works without interchanging columns; i.e., the matrix Y has an LR decomposition. Since Gaussian elimination with column pivoting always works, there exists a permutation matrix P such that we have an LR decomposition PY = LR (see Problem 2.16). Hence it is plausible that the assumption (7.24) is not very restrictive. Indeed, it can be shown that convergence of the QR algorithm also holds when (7.24) is not satisfied. However, in general, the eigenvalues on the diagonal will not occur ordered according to their size (see [65]). Furthermore, it can be shown that in the case of eigenvalues with the same modulus, the QR algorithm still works in the sense of an appropriately modified version of Theorem 7.20. For example, for two conjugate complex eigenvalues, the upper rectangular matrix will be distorted through a two-by-two block on the diagonal. The blocks do not converge, but still the conjugate complex eigenvalues can be obtained as eigenvalues of the individual two-by-two blocks (see [65]).
+
+In principle, the QR decomposition required in each step of the QR algorithm can be done through the Gram–Schmidt procedure. However, in practice, because of the ill-conditioning of the Gram–Schmidt procedure, orthogonalizing by Householder transformations is preferable. For details we refer back to Section 2.4.
+
+The basic form of the QR algorithm as described above is not yet efficient enough for applications, since each iteration step requires $O(n^{3})$ operations. The speed of convergence is determined by the location of the eigenvalues with respect to one another. The matrix $A - \sigma I$ has the eigenvalues $\lambda_{j} - \sigma$ for $j = 1, \ldots, n$. If we choose for $\sigma$ an approximate value of the eigenvalue $\lambda_{n}$ of smallest absolute value, then $\lambda_{n} - \sigma$ becomes small. This will speed up the convergence in the last row of the matrix, since
+
+% Source PDF p. 156
+\[
+\frac{\left| \lambda_{n} - \sigma \right|}{\left| \lambda_{n - 1} - \sigma \right|} \ll 1.
+\]
+Having reduced the elements of the last row to almost zero, the last row and column of the matrix may be neglected. This means that the smallest eigenvalue is deflated by canceling the last row and column, and the same procedure can be applied to the remaining $(n-1)\times(n-1)$ matrix with the parameter $\sigma$ changed to be close to $\lambda_{n-1}$. This so-called shift and deflation strategy leads to a tremendous speeding up of the convergence. For details we refer to [27, 65].
+
+The computational costs of one step of the QR algorithm is reduced when the matrix has a large number of zero entries. For example, for tridiagonal matrices all matrices generated in the QR algorithm remain tridiagonal. In the following section we will consider so-called Hessenberg matrices, which differ from upper triangular matrices only by a non-zero first subdiagonal. It can be shown (see Problem 7.16) that the Hessenberg form is also invariant with respect to the QR algorithm. Hence, for practical computations it is convenient first to transform the matrix into Hessenberg form.
+
+In general, comparing the computational costs, for symmetric matrices the QR algorithm is superior to the Jacobi method. However, the actual programming for the Jacobi method is very simple as compared with the QR algorithm. Hence for small matrix size n the Jacobi method is still attractive.
+\par
+

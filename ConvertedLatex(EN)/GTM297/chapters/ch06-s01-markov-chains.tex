@@ -1,0 +1,231 @@
+\section*{6.1 Markov Chains}\addcontentsline{toc}{section}{6.1 Markov Chains}
+% Source PDF p. 115
+
+The study of transient random walks is inextricably tied to the theory of harmonic functions for the step distribution, as these functions determine hitting probabilities of various sorts. Much of the theory of harmonic functions does not require the homogeneity of the transition probabilities that comes with random walks; rather, the natural setting for the theory is the world of countable-state Markov chains. Random walks on finitely generated groups are Markov chains; as we will see, so are a number of auxiliary processes constructed from random walks.
+\par
+% Source PDF p. 115
+
+\noindent\textbf{Definition 6.1.1} A Markov kernel (also called a transition probability matrix) on a finite or countable set $\Theta$ (called the state space) is a function $p: \Theta \times \Theta \to [0,1]$ such that
+
+\[
+\walkmath{\sum_ {y \in \Theta} p (x, y) = 1 \quad \text { for   every } x \in \Theta .}\tag{6.1.1}
+\]
+
+A Markov chain with transition probability matrix p and initial point $x \in \Theta$ is a sequence of $\Theta$-valued random variables $X_{0}, X_{1}, X_{2}, \cdots$ defined on a probability space $^{1}$ ( $\Omega, F, P^{x}$ ) such that for each finite sequence $x_{0}, x_{1}, x_{2}, \cdots, x_{m} \in \Theta$,
+
+\[
+\walkmath{P ^ {x} \left(\bigcap_ {i = 0} ^ {m} \{X _ {i} = x _ {i} \}\right) = \delta (x, x _ {0}) \prod_ {i = 0} ^ {m - 1} p (x _ {i}, x _ {i + 1}),}\tag{6.1.2}
+\]
+
+{\footnotesize\noindent $P^x$\par}
+
+\footnotetext[1]{As for random walks, we indicate the initial point x of the Markov chain by a superscript on the probability measure. This is primarily for notational convenience. It can always be arranged that the probability measures $P^{x}$ are all defined on the same measurable space $(\Omega, \mathbb{F})$.}
+
+% Source PDF p. 116
+
+where $\delta(\cdot,\cdot)$ is the Kronecker delta function. A Markov chain (or its transition probability matrix) is said to be irreducible if for any two states x, y there is a positive probability path from x to y, that is, a finite sequence $x=x_{0}, x_{1}, x_{2}, \cdots, x_{m}=y\in\Theta$ such that the probability (6.1.2) is positive. The Markov operator associated to a Markov kernel p is the linear transformation $\mathbb{M}: C_{0}(\Theta)\to C_{0}(\Theta)$ on the space $C_{0}(\Theta)$ finitely supported, real-valued functions u on $\Theta$ defined by
+
+\[
+\walkmath{\mathbb {M} u (x) := \sum_ {y \in \Theta} p (x, y) u (y) \quad \text { for   all } x \in \Theta .}\tag{6.1.3}
+\]
+\par
+% Source PDF p. 116
+
+\begin{exercise}
+\noindent\textbf{Exercise 6.1.2} (Chapman-Kolmogorov Equations) Let $(X_{n})_{n\geq0}$ be a Markov chain on $\Theta$ with transition probabilities $p(\cdot,\cdot)$, and for each $n\geq1$ define the n-step transition probabilities $p_{n}(\cdot,\cdot)$ by
+
+\[
+\walkmath{p _ {n} (x, y) := P ^ {x} \left\{X _ {n} = y \right\}.}\tag{6.1.4}
+\]
+
+Show that for any integers $n, m \geq 0$,
+
+\[
+\walkmath{p _ {n + m} (x, y) = \sum_ {z \in \Theta} p _ {n} (x, z) p _ {m} (z, y).}\tag{6.1.5}
+\]
+\end{exercise}
+\par
+% Source PDF p. 116
+
+\begin{exercise}
+\noindent\textbf{Exercise 6.1.3} (Coset Markov Chain) Let $\Gamma$ be a finitely generated group with a subgroup $H$, and let $(X_{n})_{n\geq 0}$ be a random walk on $\Gamma$. Let $(Hx_{i})_{i\in I}$ be an enumeration of the distinct right cosets of $H$ in $\Gamma$, and let $\psi : \Gamma \to I$ be the function that assigns to each group element $y$ the index $i$ of its coset. Show that the sequence $(\psi (X_n))_{n\geq 0}$ is a Markov chain on the state space $I$, and show that if the random walk $X_{n}$ is irreducible, then so is the Markov Chain $\psi (X_n)_{n\geq 0}$.
+
+\noindent\textbf{HINT:} Use Proposition 6.1.4 below.
+
+NOTE: If H is a normal subgroup then G/H is a group, and in this case the Coset Chain will be a random walk on the group G/H.
+\end{exercise}
+
+A transition probability matrix p on a state space $\Theta$ determines a directed graph $\mathbf{G} = (\Theta, \mathcal{E})$ with vertex set $\Theta$ and directed edge set
+
+\[
+\walkmath{\mathcal {E} := \{(x, y) \in \Theta \times \Theta : p (x, y) > 0 \}.}\tag{6.1.6}
+\]
+
+The digraph $\mathbf{G}$ is the natural analogue for a Markov chain of the Cayley graph $G_{\Gamma; \mathbb{A}}$ for a nearest-neighbor random walk on a finitely generated group $\Gamma$ with generating set $\mathbb{A}$: in particular, a Markov chain $(X_n)_{n \geq 0}$ with transition probability matrix $p$ is a (random) path in $\mathbf{G}$. Observe that $\mathbf{G}$ can have self-loops $(x, x) \in \mathcal{E}$, and vertices $x \in \Theta$ can have infinitely many nearest neighbors (points $y \in \Theta$ such that $(x, y) \in \mathcal{E}$ ).
+
+For any Markov kernel p there exist probability spaces that support Markov chains with transition probability matrix p. One way to construct a Markov chain uses an auxiliary sequence of independent, identically distributed random variables to provide random mappings of the state space to itself.
+
+\par
+% Source PDF p. 117
+
+\noindent\textbf{Proposition 6.1.4} Let $(\Omega, \mathcal{F}, P)$ be a probability space equipped with a sequence of independent, identically distributed, random variables $U_{1}, U_{2}, \cdots$ taking values in a measurable space $(\Upsilon, \mathcal{G})$, and let $F : \Theta \times \Upsilon \to \Theta$ be a function such that for any two states $x, y \in \Theta$,
+
+\[
+\walkmath{P \left\{F (x, U _ {i}) = y \right\} = p (x, y).}\tag{6.1.7}
+\]
+
+Then for any state $x$, the sequence $(X_{n})_{n\geq 0}$ of $\Theta$-valued random variables defined inductively by
+
+\[
+\walkmath{X _ {0} = x \quad a n d \quad X _ {n + 1} = F (X _ {n}, U _ {n + 1})}\tag{6.1.8}
+\]
+
+is a Markov chain with transition probabilities $p(\cdot, \cdot)$ and initial state x.
+\par
+% Source PDF p. 117
+
+\begin{exercise}
+\noindent\textbf{Exercise 6.1.5} Prove this.
+
+\noindent\textbf{HINT:} Verify (6.1.2) by induction, using Proposition A.3.4.
+\end{exercise}
+\par
+% Source PDF p. 117
+
+\begin{exercise}
+\noindent\textbf{Exercise 6.1.6} Verify that for any Markov kernel p there is a Markov chain of the form (6.1.8) with i.i.d. random variables $U_{1}, U_{2}, \cdots$ that are uniformly distributed on the unit interval.
+\end{exercise}
+
+The construction (6.1.8) is called a random mapping representation. A random mapping representation is, in a certain sense, a (left) “random walk” on the semigroup of self-mappings of the state space $\Theta$. This can be seen as follows. For each $n \in N$, define $\Phi_{n} : \Theta \to \Theta$ to be the random mapping
+
+\[
+\walkmath{\Phi_ {n} (x) = F (x, U _ {n});}\tag{6.1.9}
+\]
+
+since the random variables $U_{n}$ are independent and identically distributed, so are the random mappings $\Phi_{1}, \Phi_{2}, \cdots$. The inductive rule (6.1.8) can be rewritten as
+
+\[
+\walkmath{X _ {n} = \Phi_ {n} \circ \Phi_ {n - 1} \circ \dots \circ \Phi_ {1} (X _ {0}).}\tag{6.1.10}
+\]
+
+A Markov chain $\mathbf{X} = (X_{0}, X_{1}, X_{2}, \cdots)$ on a state space $\Theta$ can be viewed as a random variable taking values in the space $\Theta^{\infty}$ of one-sided sequences $\mathbf{x} = (x_{n})_{n \geq 0}$ with entries in $\Theta$. The relevant $\sigma$-algebra on $\Theta^{\infty}$ is the Borel $\sigma$-algebra $B_{\infty}$, defined to be the $\sigma$-algebra generated by the coordinate random variables $\hat{X}_{n} : \Theta^{\infty} \to \Theta$ (that is, the minimal $\sigma$-algebra containing all events of the form $\left\{\hat{X}_{n} = x\right\}$ ).
+
+\par
+% Source PDF p. 117
+
+\noindent\textbf{Definition 6.1.7} The law (or joint distribution) of a Markov chain $\mathbf{X} = (X_0, X_1, X_2, \cdots)$ on the state space $\Theta$ with initial state $x$ and transition probability kernel $p$ is the induced probability measure
+
+% Source PDF p. 118
+
+\[
+\walkmath{\hat {P} ^ {x} := P ^ {x} \circ \mathbf {X} ^ {- 1}.}\tag{6.1.11}
+\]
+
+on $(\Theta^{\infty},\mathcal{B}_{\infty})$. Equivalently, $\hat{P}^{x}$ is the unique probability measure on $(\Theta^{\infty},\mathcal{B}_{\infty})$ such that for any finite sequence $x_{0}, x_{1}, \cdots, x_{m} \in \Theta$,
+
+\[
+\walkmath{\hat {P} ^ {x} \left(\bigcap_ {i = 0} ^ {m} \left\{\hat {X} _ {i} = x _ {i} \right\}\right) = \delta (x, x _ {0}) \prod_ {i = 0} ^ {m - 1} p (x _ {i}, x _ {i + 1}).}\tag{6.1.12}
+\]
+
+Clearly, under the measure $\hat{P}^x$ the sequence of coordinate random variables $\hat{X}_n$ is itself a Markov chain with the same initial point and transition probability matrix as $\mathbf{X} = (X_n)_{n\geq 0}$.
+
+The defining property (6.1.2) has a trivial but important consequence, known as the Markov property. In its elemental form, this property asserts that probabilities of cylinder events factor. Cylinder events for Markov chains are defined as follows: for any sequence of states $x_{0}, x_{1}, \cdots$ and any integer $n \geq 0$,
+
+\[
+\walkmath{C (x _ {0}, x _ {1}, \dots , x _ {n}) := \bigcap_ {i = 0} ^ {m} \left\{X _ {i} = x _ {i} \right\}.}\tag{6.1.13}
+\]
+
+Equation (6.1.2) implies that for any sequence $x_{0}, x_{1}, \cdots$ and all $m, n \geq 0$,
+
+\[
+\walkmath{\begin{array}{c} P ^ {x _ {0}} (C (x _ {0}, x _ {1}, \dots , x _ {m + n})) \\ = P ^ {x _ {0}} (C (x _ {0}, x _ {1}, \dots , x _ {m})) P ^ {x _ {m}} (C (x _ {m}, x _ {m + 1}, \dots , x _ {m + n})). \end{array}}\tag{6.1.14}
+\]
+
+This equation can be reformulated using the notation of conditional probability as follows: for any cylinder event $C = C(x_{0}, x_{1}, \cdots, x_{m})$ with positive probability $P^{x_{0}}(C) > 0$, define the conditional probability measure $P^{x_{0}}(\cdot | C)$ on F by
+
+\[
+\walkmath{P ^ {x _ {0}} (F \mid C) = P ^ {x _ {0}} (F \cap C) / P ^ {x _ {0}} (C).}\tag{6.1.15}
+\]
+\par
+% Source PDF p. 118
+
+\noindent\textbf{Proposition 6.1.8} (Markov Property) If $C = C(x_{0}, x_{1}, \cdots, x_{m})$ is a cylinder event with positive probability $P^{x_{0}}(C) > 0$ then the distribution of the sequence $(X_{n+m})_{n \geq 0}$ under the conditional measure $P^{x_{0}}(\cdot \mid C)$ is $\hat{P}^{x_{m}}$, that is, under $P^{x_{0}}(\cdot \mid C)$ the sequence $(X_{n+m})_{n \geq 0}$ is a Markov chain with transition probability matrix p and initial point $x_{m}$.
+
+\noindent\textbf{Proof.} This follows directly from (6.1.14), because measures on the $\sigma$-algebra $\sigma((X_{n}))_{n\geq m}$ are uniquely determined by their values on cylinder events, by Corollary A.2.3 of the Appendix. \ensuremath{\square}
+\par
+% Source PDF p. 118
+
+\noindent\textbf{Definition 6.1.9} Let $(X_{n})_{n\geq 0}$ be a Markov chain on a countable state space $\Theta$. A state $z\in \Theta$ is recurrent if $P^z\{T_z < \infty \} = 1$, where $T_{z} = \min \{n\geq 1:X_{n} = z\}$ is the time of first return to $z$. If the state $z$ is not recurrent, then it is transient.
+
+% Source PDF p. 119
+
+A Markov chain is said to be recurrent (respectively, transient) if every state is recurrent (respectively, transient).
+\par
+% Source PDF p. 119
+
+\begin{exercise}
+\noindent\textbf{Exercise 6.1.10} (a) Prove Pólya's Criterion for Markov chains: a state z is recurrent if and only if $\sum_{n=0}^{\infty} P^{z} \{X_{n} = z\} = \infty$. (b) Show that if the Markov chain $X_{n}$ is irreducible then all states are of the same type (transient or recurrent).
+\end{exercise}
+
+We will mostly be interested in transient Markov chains. For transient chains, finite subsets of the state space are visited only finitely many times. It is natural to want to know where they go when they exit; for this purpose, we introduce the notion of a first exit time.
+
+\par
+% Source PDF p. 119
+
+\noindent\textbf{Definition 6.1.11} Let $(X_{n})_{n\geq 0}$ be a Markov chain on a finite or countable state space $\Theta$. For any nonempty subset $U\subset \Theta$, define $\tau_U$, the first exit time from $U$, by
+
+\[
+\walkmath{\tau_ {U} = \min \left\{n \geq 0: X _ {n} \notin U \right\} \quad \text { or }}\tag{6.1.16}
+\]
+
+\[
+\walkmath{\tau_ {U} = \infty \quad \text { if   there   is   no   such } n.}
+\]
+\par
+% Source PDF p. 119
+
+\noindent\textbf{Lemma 6.1.12} Let $(X_{n})_{n\geq0}$ be a Markov chain on $\Theta$, and let $U\subset\Theta$ be a finite subset such that for every $x\in U$ there is a positive-probability path beginning at x and ending at a point $y\in U^{c}$. Then for every $x\in U$,
+
+\[
+\walkmath{P ^ {x} \left\{\tau_ {U} <   \infty \right\} = 1;}\tag{6.1.17}
+\]
+
+moreover, for some $\varrho \in (0,1)$,
+
+\[
+\walkmath{P ^ {x} \left\{\tau_ {U} \geq n \right\} \leq \varrho^ {n} \quad \text{for all } n \in \mathbb {N}.}\tag{6.1.18}
+\]
+
+\noindent\textbf{Proof.} Since U is finite, there exists $m \in N$ such that for every $x \in U$ there is a positive-probability path from x to $U^{c}$ of length $\leq m$. Let $\varepsilon > 0$ be the minimum of the probabilities of these paths; then
+
+\[
+\walkmath{\max _ {z \in U} P ^ {z} \left\{\tau_ {U} > m \right\} <   1 - \varepsilon .}
+\]
+
+This, together with the Markov property and a routine induction argument (exercise!), implies that for every $n \geq 1$,
+
+\[
+\walkmath{\max _ {z \in U} P ^ {z} \left\{\tau_ {U} > n m \right\} <   (1 - \varepsilon) ^ {n}.}
+\]
+
+The evolution of a Markov chain up to the time of first exit from a set $U \subset \Theta$ does not depend in any way on the transition probabilities $p(x, y)$ for states $x \notin U$, since the probabilities (6.1.2) of cylinder sets $C(x_{0}, x_{1}, \cdots, x_{m})$ for which $x_{i} \in U$ for all i < n involve only transition probabilities $p(x, y)$ for states $x \in U$. Thus, changing the transition probabilities $p(x, y)$ for states $x \notin U$ will not change the behavior of the Markov chain up to the first exit time. One useful modification is as follows.
+\par
+% Source PDF p. 120
+
+\noindent\textbf{Definition 6.1.13} Let $p(\cdot, \cdot)$ be the transition probabilities of a Markov chain on $\Theta$, and let $U \subset \Theta$ be a nonempty subset of $\Theta$. The associated Markov chain with absorption in $U^c$ is the Markov chain with transition probabilities
+
+\[
+\walkmath{p ^ {U} (x, y) = p (x, y) \quad \mathrm{if} x \in U,}\tag{6.1.19}
+\]
+
+\[
+\walkmath{p ^ {U} (x, y) = \delta (x, y) \quad \text { if } x \not \in U.}\tag{6.1.20}
+\]
+\par
+% Source PDF p. 120
+
+\noindent\textbf{Proposition 6.1.14} Let $(X_{n})_{n\geq0}$ be a Markov chain on the state space $\Theta$ with transition probabilities $p(x,y)$, and let $\tau_{U}$ be the first exit time from a nonempty subset $U\subset\Theta$. Then the sequence $(X_{n\wedge\tau_{U}})_{n\geq0}$ is a Markov chain with absorption in $U^{c}$, that is, it is a Markov chain on $\Theta$ with transition probabilities $p^{U}(x,y)$.
+
+\noindent\textbf{Proof.} Exercise.
+\par
+

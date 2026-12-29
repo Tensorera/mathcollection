@@ -1,0 +1,66 @@
+\subsubsection*{9.3.2 The Basic Tanh-Sinh Numerical Integration Method}
+
+We now consider a little-known but much more powerful method, due to Takahashi and Mori, see [Tak-Mor] and [Mori], which the author learned from [Bor-Bai-Gir]. Apart from the evident fact that this method is quite recent, the main reason that this method is not widespread is that the usual practitioners of numerical integration are engineers and numerical analysts, who in general do not need more than 15 correct decimal places. In contrast, in number theory we often want to identify certain integrals using linear dependence techniques (see Section 2.3.5). For this we often need hundreds if not thousands of decimal places, and the standard methods are totally unsuitable for that purpose.
+
+% Source PDF p. 61
+
+Assume first that $F \in C^{\infty}(\mathbb{R})$ is such that for all $k \geqslant 0$ the derivatives $F^{(k)}(x)$ tend to 0 as $|x| \to \infty$ at least as fast as $1/|x|^{\alpha}$ for some $\alpha > 1$, and let h be a small positive parameter. Applying Corollary 9.2.3 with N replaced by 2N and $f(t)$ replaced by $F(h(t - N))$, we obtain the following formula valid for all $k \geqslant 1$:
+
+\[
+\fitformula{\begin{array}{l} h \sum_ {m = - N} ^ {N} F (m h) = \int_ {- N} ^ {N} F (t) d t + h \frac {F (N) + F (- N)}{2} \\ \qquad + \sum_ {j = 1} ^ {k} \frac {B _ {2 j} h ^ {2 j}}{(2 j) !} \left(F ^ {(2 j - 1)} (N) - F ^ {(2 j - 1)} (- N)\right) + h ^ {2 k + 1} R _ {2 k} (F, N), \end{array}}
+\]
+
+with
+
+\[
+\fitformula{R _ {2 k} (F, N) = - \frac {1}{(2 k) !} \int_ {- N} ^ {N} F ^ {(2 k)} (t) B _ {2 k} (\{t \}) d t.}
+\]
+
+From the assumptions on F we can let N tend to infinity and we obtain the simple estimate
+
+\[
+\fitformula{\left| \int_ {- \infty} ^ {\infty} F (t) d t - h \sum_ {m = - \infty} ^ {\infty} F (m h) \right| \leqslant C _ {2 k} h ^ {2 k + 1},}
+\]
+
+with
+
+\[
+\fitformula{C _ {2 k} = \frac {\left| B _ {2 k} \right|}{(2 k) !} \int_ {- \infty} ^ {\infty} \left| F ^ {(2 k)} (t) \right| d t.}
+\]
+
+In other words, for such functions F, as h tends to 0 the difference between the sum and the integral tends to 0 faster than any power of h. In actual practice the convergence is usually (although not always) at least as fast as $e^{-C/|h|}$ for some C > 0; see Exercise 47.
+
+Now let $f \in C^{\infty}(| - 1,1|)$ be integrable on $[-1,1]$ (it may have singularities at the endpoints). The fundamental trick is as follows. We introduce the magic function $\phi(t) = \tanh(\sinh(t))$. This function has the following evident properties: it is a one-to-one odd map from $\mathbb{R}$ to $] - 1,1[$, and as $t \to \pm \infty$ it tends to $\pm 1$ doubly exponentially fast; more precisely, $\mathrm{sign}(t) - \tanh(\sinh(t))$ behaves approximately like $2 / \exp (\exp (|t|))$. Thus the function $F(t) = f(\phi (t))\phi'(t)$ will certainly satisfy our assumptions above, and in fact its derivatives will tend to zero extremely rapidly (and in particular $F(t)$ will be in the so-called Schwartz class). Changing variables and applying the above remark based on Euler-MacLaurin we obtain
+
+\[
+\fitformula{\int_ {- 1} ^ {1} f (x) d x = \int_ {- \infty} ^ {\infty} f (\phi (t)) \phi^ {\prime} (t) d t = h \sum_ {m = - \infty} ^ {\infty} f (\phi (m h)) \phi^ {\prime} (m h) + R (h),}
+\]
+
+where the remainder term $R(h)$ tends to 0 very fast.
+
+If $f$ is a meromorphic function in $\mathbb{C}$, and not only a $C^\infty$ function on $\mathbb{R}$, it can be shown that $|R(h)| < e^{-C / |h|}$ for some $C > 0$, and that with $N$ function evaluations we can reach an accuracy on the order of $\exp(-CN/\log(N))$ for some (other) C > 0.
+
+% Source PDF p. 62
+
+Remark. It can also be shown that double-exponential convergence at infinity is optimal: choosing for instance functions giving triple-exponential convergence would give worse results. In particular, as we will see below, it is necessary to adapt the magic function $\phi(t)$ to the class of functions to be integrated.
+
+Assume for instance that we want to compute the integral with an accuracy of approximately 500 decimal digits (this would be completely impossible with classical methods). We note that, due to the doubly exponential behavior, we have $\phi(t) < 10^{-500}$ for $t \geqslant 7.05$, so we sum only for $|m| < 7.05/h$. Although it is not easy to estimate $R(h)$ accurately we try successive values $h = 1/2^r$ for $r = 2, 3$, etc., until the value of the sum stabilizes. For instance, for 500 decimals, $h = 1/2^8$ is almost always sufficient.
+
+Since this method is so useful we give an explicit algorithm essentially copied from [Bor-Bai-Gir] (the case in which we want to integrate on more general intervals than $[-1,1]$ is studied in the next section). The algorithm needs to be given a small integral parameter r such that $h = 1/2^{r}$, which is found empirically by trying two or three values (for instance, as mentioned above we choose r = 8 for 500 decimal digits).
+
+\textbf{Algorithm 9.3.2} (Tanh-Sinh Numerical Integration) Given an integrable $C^\infty$ function $f$ on $] - 1, 1[$, an accuracy $\varepsilon$, and a small integral parameter $r \geqslant 2$ as above, this algorithm computes an approximation to $\int_{-1}^{1} f(x) dx$ of order $\varepsilon$.
+
+1. [Initialize] Set $h \leftarrow 1/2^{r}$, $e_{1} \leftarrow e^{h}$, $e_{2} \leftarrow 1$, $i \leftarrow 0$.
+
+2. [Fill Arrays $x[]$ and $w[]$ ] Set $c \leftarrow e_2 + 1 / e_2$, $s \leftarrow e_2 - c$, $e_3 \leftarrow 2 / (e^{2s} + 1)$, $x[i] = 1 - e_3$, $w[i] \leftarrow ce_3(1 + x[i])$, $e_2 \leftarrow e_1e_2$. If $e_3 > \varepsilon$, set $i \leftarrow i + 1$ and go to Step 2. Otherwise set $w[0] \leftarrow w[0] / 2$, $n \leftarrow i$, $S \leftarrow 0$, and $p \leftarrow 2^r$ ( $n$ will be the largest index $i$ for which we have computed $x[i]$ and $w[i]$; it will never exceed $20 \cdot 2^r$).
+
+3. [Outer Loop] Set $p \leftarrow p/2$ and $i \leftarrow 0$.
+
+4. [Inner Loop] If $(2p) \nmid i$ or if $p = 2^{r-1}$ then set $S \leftarrow S + w[i](f(-x[i]) + f(x[i]))$. Set $i \leftarrow i + p$, and if $i \leqslant n$ go to Step 4.
+
+5. [Terminate?] If $p \geqslant 2$ go to Step 3; otherwise, output $pS/2^{r}$ and terminate the algorithm.
+
+Steps 1 and 2 should of course be done once and for all, independently of the function $f$.
+\par
+% Source PDF p. 62
+

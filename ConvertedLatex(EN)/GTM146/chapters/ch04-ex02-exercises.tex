@@ -1,0 +1,97 @@
+\section*{(4.5) Exercises}\addcontentsline{toc}{section}{(4.5) Exercises}
+% Source PDF p. 57
+
+\begin{exercise}
+\textbf{(4.5.1)} Prove that $K$ is recursively enumerable. (Hint: Use step counting.)
+\end{exercise}
+
+\begin{exercise}
+\textbf{(4.5.2)} Prove that $\bar{K}$ is not recursively enumerable. (Hint: Assume that $\bar{K}$ is recursively enumerable and use Theorem (3.3).)
+\end{exercise}
+
+\begin{exercise}
+\textbf{(4.5.3)} Prove that a subset S of N is recursive if and only if both S and $\mathbf{N} \setminus S$ are recursively enumerable. Use this result to give another proof that K is not recursive.
+\end{exercise}
+
+To clarify the proof of Theorem (4.2), let us look more closely at the behaviour of its putative Turing machine M. Consider the following diagram, in which the unparenthesised arrow in position $(i,j)$ (at the intersection of row i and column j) represents the behaviour of the Turing machine $M_{i}$ on the (unary form of) the input j: a downward directed arrow says that $M_{i}$ halts, and an upward directed arrow says that $M_{i}$ fails to halt, when given the input j.
+
+% Source PDF p. 58
+
+\begin{center}
+\small
+\begin{tabular}{ccccccc}
+\toprule
+ & $0$ & $1$ & 2 & $\cdots$ & n & $\cdots$ \\
+\midrule
+$\mathcal{M}_{0}$ & $\uparrow (\downarrow)$ & $\uparrow$ & $\downarrow$ &  & $\uparrow$ &  \\
+$\mathcal{M}_{1}$ & $\downarrow$ & $\downarrow (\uparrow)$ & $\uparrow$ &  & $\downarrow$ &  \\
+$\mathcal{M}_{2}$ & $\downarrow$ & $\downarrow$ & $\downarrow (\uparrow)$ &  & $\uparrow$ &  \\
+$\vdots$ &  &  &  &  &  &  \\
+$\mathcal{M}_{n}$ & $\downarrow$ & $\uparrow$ & $\uparrow$ &  & $\uparrow (\downarrow)$ &  \\
+$\vdots$ &  &  &  &  &  &  \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The parenthesised arrows indicate the behaviour of M; ($\downarrow$) indicates that M halts, and ($\uparrow$) that M fails to halt; thus ($\uparrow$) at position (2, 2) indicates that M fails to halt on the input 2. This example from the diagram illustrates a general feature of the construction of our Turing machine M: when given the input n, $M_{n}$ and M have precisely the opposite halting behaviour; if $M_{n}$ halts, then M fails to halt, and if $M_{n}$ fails to halt, then M halts. It follows that M differs from each of the Turing machines in the list $M_{0}, M_{1}, M_{2}, \ldots$. As this list contains all the normalised binary Turing machines, we conclude that M, and hence the required algorithm for deciding the halting problem, cannot possibly exist.
+
+An argument of the type just described, in which the entries along the top-left-to-bottom-right diagonal of a two-by-two array are manipulated to secure a contradiction from certain hypotheses, is called a diagonal argument. Diagonal arguments were first used, towards the end of last century, by the German mathematician Georg Cantor to answer the question: Can we list all the real numbers? The negative answer to this question is an immediate consequence of Cantor's Theorem:
+
+\noindent\textbf{(4.6) Theorem.} If $(a_{n})_{n = 1}^{\infty}$ is a sequence of real numbers, then in any nondegenerate interval of $\mathbf{R}$ there exists a real number $x$ such that $x\neq a_{n}$ for each $n$.
+
+\textit{Proof.} Let $I_{0}$ be a nondegenerate interval of R; we may assume that $I_{0}$ is closed. We construct a sequence $I_{0}, I_{1}, I_{2}, \ldots$ of closed intervals such that for each $n \geq 1$,
+
+% Source PDF p. 59
+
+(i) $I_{n}$ is either the left third or the right third of $I_{n - 1}$;
+
+(ii) $a_{k} \notin I_{n}$ for $k = 1, \ldots, n$.
+
+Assuming that we have constructed $I_{0}, I_{1}, \ldots, I_{n-1}$ with the relevant properties, let $J_{0}$ be the left third, $J_{1}$ the middle third, and $J_{2}$ the right third, of $I_{n-1}$. Either $a_{n} \notin J_{0}$, in which case we set $I_{n} \equiv J_{0}$; or else $a_{n} \notin J_{2}$ and we set $I_{n} \equiv J_{2}$. This completes the inductive construction of $I_{n}$.
+
+For each $k$ choose a rational number $x_{k}$ within $|I_k| / 6$ of the midpoint of $I_{k}$. It follows from (i) that
+
+\[
+\left| x_{k + 1} - x_{k} \right| \leq \frac{1}{3} \left| I_{k} \right| + \frac{1}{6} \left| I_{k} \right| + \frac{1}{6} \left| I_{k + 1} \right| = \frac{5}{9} \left| I_{k} \right| = \frac{5}{9} 3^{- k} \left| I_{0} \right|.
+\]
+
+So for m > n,
+
+\[
+\begin{array}{r l r}
+{| x_{m} - x_{n} |}&=&{\left| \sum_{k = n} ^{m - 1} (x_{k + 1} - x_{k}) \right|}\\
+&\leq&{\sum_{k = n} ^{m - 1} | x_{k + 1} - x_{k} |}\\
+&\leq&{\sum_{k = n} ^{m - 1} \frac{5}{9} 3^{- k} | I_{0} |}\\
+&< &{\frac{5}{9} | I_{0} | \sum_{k = n} ^{\infty} 3^{- k}}\\
+&=&{\frac{5}{18} | I_{0} | 3^{- n + 1}}\\
+&\rightarrow&{0 \mathrm{as} n \to \infty .}
+\end{array}
+\]
+
+Hence $(x_{n})_{n=1}^{\infty}$ is a Cauchy sequence and therefore converges to a limit $x \in  \mathbf{R}$. Moreover, for each n, since $x_{m} \in I_{n}$ whenever $m \geq n$, and since $I_{n}$ is closed, we see that $x \in I_{n}$; whence, by (ii), $x \neq a_{n}$. $\square$
+
+The construction of $x_{n}$ in the above proof need not have been so complicated: it would have sufficed, and would have made the rest of the proof simpler, if we had taken $x_{n}$ as the midpoint of $I_{n}$. We could also have followed Cantor's original approach, which uses decimal expansions. However, by constructing $x_{n}$ as a rational number we have made it possible to use the above proof mutatis mutandis to establish a related result about sequences of computable real numbers; see Exercise (4.11.2). Why we chose not to use decimal expansions will be made clear later in this chapter.
+
+A diagram may help to clarify the argument used in our proof of Cantor's Theorem:
+
+% Source PDF p. 60
+
+\begin{center}
+\small
+\begin{tabular}{ccccccc}
+\toprule
+ & $1$ & 2 & 3 & ... & n & ... \\
+\midrule
+$a_1$ & R(L) &  &  &  &  &  \\
+$a_2$ &  & L(R) &  &  &  &  \\
+$a_3$ &  &  & L(R) &  &  &  \\
+$\vdots$ &  &  &  & $\ddots$ &  &  \\
+$a_n$ &  &  &  &  & R(L) &  \\
+$\vdots$ &  &  &  &  &  & $\ddots$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In this illustration, if the unparenthesised symbol in position $(n,n)$ is R, then $a_{n}$ is not in the left third of $I_{n-1}$; if it is L, then $a_{n}$ is not in the right third of $I_{n-1}$. Since we are only interested in the diagonal entries of this array, these are the only ones we have given. The parenthesised symbol in position $(n,n)$ is L if $x_{n}$ is in the left third of $I_{n-1}$, and R if $x_{n}$ is in the right third of $I_{n-1}$. Again we see the fingerprint of a diagonal argument: the construction of $x_{n}$ in the proof of Theorem (4.6) is such that $x_{n}$ is in a third of the interval $I_{n-1}$ that does not contain $a_{n}$.
+\par
+

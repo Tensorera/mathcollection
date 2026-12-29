@@ -1,0 +1,78 @@
+\subsubsection*{1.3.2 Deterministic Algorithms for the Approximation Theorem}
+
+It will also be useful (although not essential) to have some algorithms linked to the approximation theorem in Dedekind domains. In this section, we give straightforward deterministic versions, but in practice it is much better to use the randomized methods that we explain in the next section.
+\par
+% Source PDF p. 37
+
+\noindent\textbf{Proposition 1.3.7.} Given ideals $\mathfrak{a}_i$ for $1 \leq i \leq k$ whose sum is equal to $R$, we can in polynomial time find elements $a_i \in \mathfrak{a}_i$ such that $\sum_i a_i = 1$.
+
+\noindent\textbf{Proof.} Same proof as for Proposition 1.3.1, except that we concatenate the k HNF matrices of the ideals and we split Z into k pieces at the end. Note that the matrix U will be an $nk \times nk$ unimodular matrix, which can become quite large. \ensuremath{\square}
+\par
+% Source PDF p. 37
+
+\noindent\textbf{Proposition 1.3.8.} Let $S$ be a finite set of prime ideals of $R$ and let $(e_{\mathfrak{p}})_{\mathfrak{p} \in S} \in \mathbb{Z}^S$. There exists a polynomial-time algorithm that finds $a \in K$ such that $v_{\mathfrak{p}}(a) = e_{\mathfrak{p}}$ for $\mathfrak{p} \in S$ and $v_{\mathfrak{p}}(a) \geq 0$ for $\mathfrak{p} \notin S$.
+
+\noindent\textbf{Proof.} We can write $e_{p} = f_{p} - g_{p}$ with $f_{p} \geq 0$ and $g_{p} \geq 0$. If we can find n (resp., d) such that the conditions are satisfied with $e_{p}$ replaced by $f_{p}$ (resp., $g_{p}$ ), it is clear that a = n/d satisfies our conditions. Thus, we may assume that $e_{p} \geq 0$ for $p \in S$. Following the classical proof (see, for example, [Coh0, Proposition 4.7.8]), we compute the ideal product
+\[
+\fitvolume{$\displaystyle I = \prod_ {\mathfrak {p} \in S} \mathfrak {p} ^ {e _ {\mathfrak {p}} + 1}$}
+\]
+and we set for each $\mathfrak{p} \in S$
+\[
+\fitvolume{$\displaystyle \mathfrak {a} _ {\mathfrak {p}} = I \cdot \mathfrak {p} ^ {- e _ {\mathfrak {p}} - 1}.$}
+\]
+Then the $a_{p}$ are integral ideals that sum to R, so by Proposition 1.3.7, we can in polynomial time find $a_{p} \in a_{p}$ whose sum is equal to 1. Furthermore, we can find $b_{p} \in p^{e_{p}} \setminus p^{e_{p}+1}$ (for example, by taking the $e_{p}$ th power of an element of $p \setminus p^{2}$ which can be found in polynomial time). Then $a = \sum_{p \in S} a_{p} b_{p}$ is a solution to our problem.
+\par
+% Source PDF p. 37
+
+\noindent\textbf{Corollary 1.3.9.} Given two integral ideals $\mathfrak{a}$ and $\mathfrak{b}$ of $R$ such that the factorization of the norm of $\mathfrak{b}$ is known, there exists a polynomial-time algorithm that finds $x \in K$ such that $xa$ is an integral ideal coprime to $\mathfrak{b}$, and similarly finds $y \in K$ such that $ya^{-1}$ is an integral ideal coprime to $\mathfrak{b}$.
+
+\noindent\textbf{Proof.} For $x$, apply Proposition 1.3.8 to $S$ equal to the prime ideal factors of $\mathfrak{b}$ and to $e_{\mathfrak{p}} = -v_{\mathfrak{p}}(\mathfrak{a})$ for all $\mathfrak{p} \in S$. For $y$, apply Proposition 1.3.8 to $S$ equal to the prime ideal factors of $\mathfrak{a}$ and $\mathfrak{b}$ and to $e_{\mathfrak{p}} = v_{\mathfrak{p}}(\mathfrak{a})$ for all $\mathfrak{p} \in S$.
+\par
+% Source PDF p. 37
+
+\noindent\textbf{Proposition 1.3.10.} Let a be an integral ideal of R and $a \in a$, $a \neq 0$. Assume that the prime ideal factorization of a is known. Then there exists a polynomial-time algorithm that finds $b \in a$ such that $a = aR + bR$.
+
+\noindent\textbf{Proof.} Write $aR = \prod_{\mathfrak{p}} \mathfrak{p}^{e_{\mathfrak{p}}}$ with $e_{\mathfrak{p}} \geq 0$. Thus, $\mathfrak{a} = \prod_{\mathfrak{p}} \mathfrak{p}^{v_{\mathfrak{p}}(\mathfrak{a})}$ with $0 \leq v_{\mathfrak{p}}(\mathfrak{a}) \leq e_{\mathfrak{p}}$. By Proposition 1.3.8 we can, in polynomial time, find $b \in R$ such that $v_{\mathfrak{p}}(b) = v_{\mathfrak{p}}(\mathfrak{a})$ for all $\mathfrak{p} \mid a$; by looking at $\mathfrak{p}$-adic valuations, it is clear that $\mathfrak{a} = aR + bR$.
+
+% Source PDF p. 38
+
+Recall that R is the ring of integers of a number field.
+
+(1) If $\mathfrak{p}$ is a prime ideal given by a $\mathbb{Z}$-basis, the above proposition shows that we can, in polynomial time, find a two-element generating system for $\mathfrak{p}$. Indeed, we take $a = p$, and using the polynomial-time algorithm of Buchmann and Lenstra (see [Coh0, Algorithm 6.2.9]), we can factor $pR$ into prime ideals so the condition is satisfied.
+
+(2) To factor $a$ it is enough to factor the absolute norm $\mathcal{N}(a) \in \mathbb{Z}$ of $a$, since we can use the Buchmann–Lenstra algorithm to factor into prime ideals the prime factors of $\mathcal{N}(a)$, then use [Coh0, Algorithm 4.8.17] for computing $\mathfrak{p}$-adic valuations, which is also polynomial-time as soon as a two-element generating set is known for every prime ideal $\mathfrak{p}$, which is the case by (1).
+
+(3) As mentioned earlier, it is much faster in practice to perform a search for the elements that we need in Corollary 1.2.11 and Proposition 1.3.10. Of course, the time to perform this search is a priori exponential, but in practice it will always be very fast (see Algorithms 1.3.14 and 1.3.15 below).
+
+The strong form of the approximation theorem can be dealt with in the same manner:
+\par
+% Source PDF p. 38
+
+\noindent\textbf{Proposition 1.3.11.} Let $S$ be a finite set of prime ideals of $R$, let $(e_{\mathfrak{p}})_{\mathfrak{p} \in S} \in \mathbb{Z}^S$, and let $(x_{\mathfrak{p}})_{\mathfrak{p} \in S} \in K^S$. Then there exists a polynomial-time algorithm that finds $x \in K$ such that $v_{\mathfrak{p}}(x - x_{\mathfrak{p}}) = e_{\mathfrak{p}}$ for $\mathfrak{p} \in S$ and $v_{\mathfrak{p}}(x) \geq 0$ for $\mathfrak{p} \notin S$.
+
+\noindent\textbf{Proof.} Assume first that the $e_{p}$ are nonnegative and $x_{p} \in R$. Then we introduce the same ideals I and $a_{p}$ and elements $a_{p}$ as in the proof of Proposition 1.3.8. If we set
+\[
+\fitvolume{$\displaystyle x = \sum_ {\mathfrak {p} \in S} a _ {\mathfrak {p}} x _ {\mathfrak {p}},$}
+\]
+it is easy to see that x satisfies the required conditions.
+
+Consider now the general case. Let $d \in R$ be a common denominator for the $x_{p}$, and multiply d by suitable elements of R so that $e_{\mathfrak{p}} + v_{\mathfrak{p}}(d) \geq 0$ for all $p \in S$. According to what we have just proved, there exists $y \in R$ such that
+\[
+\fitvolume{$\displaystyle \begin{array}{r l} \forall \mathfrak {p} \in S, & v _ {\mathfrak {p}} (y - d x _ {\mathfrak {p}}) = e _ {\mathfrak {p}} + v _ {\mathfrak {p}} (d) \quad \text { and } \\ \forall \mathfrak {p} \mid d,   \mathfrak {p} \notin S, & v _ {\mathfrak {p}} (y - d x _ {\mathfrak {p}}) = v _ {\mathfrak {p}} (d) . \end{array}$}
+\]
+It follows that $x = y / d$ satisfies the given conditions.
+
+% Source PDF p. 39
+
+Finally, we show how to find elements satisfying Corollary 1.3.6.
+\par
+% Source PDF p. 39
+
+\noindent\textbf{Proposition 1.3.12.} Let $\mathfrak{a}$ and $\mathfrak{b}$ be two (fractional) ideals in $R$. Assume that the prime ideal factorization of $\mathfrak{a}$ or of $\mathfrak{b}$ is known. Then it is possible to find in polynomial time elements $a \in \mathfrak{a}$, $b \in \mathfrak{b}$, $c \in \mathfrak{b}^{-1}$, and $d \in \mathfrak{a}^{-1}$ such that $ad - bc = 1$.
+
+\noindent\textbf{Proof.} Multiplying if necessary a and b by an element of $Q^{*}$, we can reduce to the case where a and b are integral ideals. Assume, for example, that the factorization of b is known. According to Corollary 1.2.11, we can, in polynomial time, find $a \in R$ such that $aa^{-1}$ is an integral ideal (or, equivalently, $a \in a$ ) and coprime to b. According to Proposition 1.3.1, we can thus find $e \in aa^{-1}$ and $f \in b$ such that $e + f = 1$. Clearly, b = f, c = -1, and d = e/a satisfy the required conditions. \ensuremath{\square}
+
+Remark. All of the above can also be done in polynomial time without knowing any prime ideal factorizations by using factor refinement, which we will not explain here (see [Bac-Sha1]).
+\par
+% Source PDF p. 39
+

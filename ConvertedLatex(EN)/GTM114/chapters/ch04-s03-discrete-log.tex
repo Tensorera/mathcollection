@@ -1,0 +1,178 @@
+\section*{3 Discrete log}\addcontentsline{toc}{section}{3 Discrete log}
+% Source PDF p. 107
+
+The RSA system discussed in the last section is based on the fact that finding two large primes and multiplying them together to get n is far easier than going in the other direction (given n, finding the two primes). There are other fundamental processes in number theory which apparently also have this “trapdoor” or “one-way” property. One of the most important is raising to a power in a large finite field.
+
+When working with the real numbers, exponentiation (finding $b^{x}$ to a prescribed accuracy) is not significantly easier than the inverse operation (finding $\log_{b}x$ to a prescribed accuracy). But now suppose we have a finite group, such as $(\mathbf{Z}/n\mathbf{Z})^{*}$ or $F_{q}^{*}$ (with the group operation of multiplication). Because of the repeated–squaring method (see §I.3), one can compute $b^{x}$ for large x rather rapidly (in time which is polynomial in $\log x$). But, if we're given an element y which we know to be of the form $b^{x}$ (we suppose that the “base” b is fixed), how can we find the power of b that gives y, i.e., how can we compute $x = \log_{b}y$ (where here “log” has a different but analogous meaning than before)? This question is called the “discrete logarithm problem.” The word “discrete” distinguishes the finite group situation from the classical (continuous) situation.
+
+% Source PDF p. 108
+
+\textit{Definition.} If G is a finite group, b is an element of G, and y is an element of G which is a power of b, then the discrete logarithm of y to the base b is any integer x such that $b^{x} = y$.
+\par
+% Source PDF p. 108
+
+\textit{Example 1.} If we take $G = \mathbf{F}_{19}^{*} = (\mathbf{Z} / 19\mathbf{Z})^{*}$ and let $b$ be the generator 2 (see Example 1 of § II.1), then the discrete logarithm of 7 to the base 2 is 6.
+\par
+% Source PDF p. 108
+
+\textit{Example 2.} In $\mathbf{F}_9^*$ with $\alpha$ a root of $X^2 - X - 1$ (see Example 2 of § II.1), the discrete logarithm of $-1$ to the base $\alpha$ is 4.
+
+At the end of this section we shall briefly discuss the present state of algorithms to solve the discrete logarithm problem in finite fields. First we describe several public key cryptosystems or special purpose public key arrangements that are based on the computational difficulty of solving the discrete logarithm problem in finite fields.
+
+\textit{The Diffie–Hellman key exchange system.} Because public key cryptosystems are relatively slow compared to classical cryptosystems (at least at our present stage of technology and theoretical knowledge), it is often more realistic to use them in a limited role in conjunction with a classical cryptosystem in which the actual messages are transmitted. In particular, the process of agreeing on a key for a classical cryptosystem can be accomplished fairly efficiently using a public key system. The first detailed proposal for doing this, due to W. Diffie and M. E. Hellman, was based on the discrete logarithm problem.
+
+We suppose that the key for the classical cryptosystem is a large randomly chosen positive integer (or a collection of such integers). For example, suppose we want to use an affine matrix transformation of pairs of digraphs (see § III.2)
+
+\[
+C \equiv \left( \begin{array}{c c} a & b \\ c & d \end{array} \right) P + \binom{e}{f} \bmod N ^ {2},
+\]
+
+where $0 \leq a, b, c, d, e, f < N^{2}$ and P is a column vector consisting of the numerical equivalents of two successive plaintext digraphs (i.e., altogether a four-letter block) in an N-letter alphabet. Once we have a randomly selected integer k between 0 and $N^{12}$, we can take a, b, c, d, e, f to be the six digits in k written to the base $N^{2}$. (We must check that ad - bc is invertible modulo $N^{2}$; i.e., that it has no common factor with N; otherwise we choose another random integer k.)
+
+We observe that choosing a random integer in some interval is equivalent to choosing a random element of a large finite field of roughly the same size. Let us suppose, for example, that we want to choose a random positive $k < N^{12}$. If our finite field is a prime field of p elements, we simply let an element of $F_{p}$ correspond to an integer from 0 to p - 1 in the usual way; if the resulting integer is larger than $N^{12}$, we reduce it modulo $N^{12}$.
+
+% Source PDF p. 109
+
+If our finite field is $F_{p^{f}}$, we first choose an $F_{p}$-basis of this field, so that every element corresponds to an f-tuple of elements of $F_{p}$; then such an f-tuple gives an integer less than $p^{f}$ if we consider the coordinates as digits of an integer written to the base p. Warning: This gives a 1-to-1 correspondence between $F_{p^{f}}$ and $Z/p^{f}Z=\{0,1,2,\ldots,p^{f}-1\}$. But these two sets have a very different structure under addition and multiplication. The first is a field, i.e., all of the $p^{f}-1$ nonzero elements have inverses, while the second is a ring in which $p^{f-1}$ of the $p^{f}$ elements (the multiples of p) fail to have inverses.
+
+We now describe the Diffie–Hellman method for generating a random element of a large finite field $F_{q}$. We suppose that q is public knowledge: everyone knows what finite field our key will be in. We also suppose that g is some fixed element of $F_{q}$, which is also not kept secret. Ideally, g should be a generator of $F_{q}^{*}$; however, this is not absolutely necessary. The method described below for generating a key will lead only to elements of $F_{q}$ which are powers of g; thus, if we really want our random element of $F_{q}^{*}$ to have a chance of being any element, g must be a generator.
+
+Suppose that two users A (Aïda) and B (Bernardo) want to agree upon a key — a random element of $F_{q}^{*}$ — which they will use to encrypt their subsequent messages to one another. Aïda chooses a random integer a between 1 and q - 1, which she keeps secret, and computes $g^{a} \in F_{q}$, which she makes public. Bernardo does the same: he chooses a random b and makes public $g^{b}$. The secret key they use is then $g^{ab}$. Both users can compute this key. For example, Aïda knows $g^{b}$ (which is public knowledge) and her own secret a. However, a third party knows only $g^{a}$ and $g^{b}$. If the following assumption holds for the multiplicative group $F_{q}^{*}$, then an unauthorized third party will be unable to determine the key.
+
+\textit{Diffie-Hellman assumption.} It is computationally infeasible to compute $g^{ab}$ knowing only $g^a$ and $g^b$.
+
+The Diffie–Hellman assumption is a priori at least as strong as the assumption that discrete logarithms cannot be feasibly computed in the group. That is, if discrete logarithms can be computed, then obviously the Diffie–Hellman assumption fails. Some people would conjecture that the converse implication also holds, but that is still an open question. In other words, no one can imagine a way of passing from $g^{a}$ and $g^{b}$ to $g^{ab}$ without first being able to determine a or b; but it is conceivable that such a way might exist.
+\par
+% Source PDF p. 109
+
+\textit{Example 3.} Suppose we're using a shift encryption of single-letter message units in the 26-letter alphabet (see Example 1 of §III.1): $C \equiv P + B \mod 26$. (We're using $B$ rather than $b$ to denote the shift key so as not to confuse it with the $b$ in the last paragraph.) To choose $B$, take the least nonnegative residue modulo 26 of a random element in $\mathbf{F}_{53}$. Let $g = 2$ (which is a generator of $\mathbf{F}_{53}$). Suppose Aïda picked at random $a = 29$, and looked up Bernardo's public $2^b$, which is, say, $12 \in \mathbf{F}_{53}$. She then knows that the enciphering key is $12^{29} = 21 \in \mathbf{F}_{53}$, i.e., $B = 21$. Meanwhile, she has made public $2^{29}=45$, and so Bernardo can also find the key B=21 by raising 45 to the b-th power (his secret exponent is b=19). Of course, there is no security in working with such a small field; an outsider could easily find the discrete logarithm to the base 2 of 12 or 45 modulo 53. And in any case there is no security in using a shift encryption of single-letter message units. But this example illustrates the mechanics of the Diffie–Hellman key exchange system.
+
+% Source PDF p. 110
+
+The Massey–Omura cryptosystem for message transmission. We suppose that everyone has agreed upon a finite field $F_{q}$, which is fixed and publicly known. Each user of the system secretly selects a random integer e between 0 and q-1 such that $g.c.d.(e,q-1)=1$ and, using the Euclidean algorithm, computes its inverse $d=e^{-1}\mod q-1$, i.e., $de\equiv1\mod q-1$. If user A (Alice) wants to send a message P to Bob, first she sends him the element $P^{e_{A}}$. This means nothing to Bob, who, not knowing $d_{A}$ (or $e_{A}$, for that matter), cannot recover P. But, without attempting to make sense of it, he raises it to his $e_{B}$, and sends $P^{e_{A}e_{B}}$ back to Alice. The third step is for Alice to unravel the message part of the way by raising to the $d_{A}$-th power; because $P^{d_{A}e_{A}}=P$ (by Proposition II.1.1), this means that she returns $P^{e_{B}}$ to Bob, who can read the message by raising this to the $d_{B}$-th power.
+
+The idea behind this system is rather simple, and it can be generalized to settings where one is using other processes besides exponentiation in finite fields. However, some words of caution are in order. First of all, notice that it is absolutely necessary to use a good signature scheme along with the Massey–Omura system. Otherwise, any person C who is not supposed to know the message P could pretend to be Bob, returning to Alice $P^{e_{A}e_{C}}$; not knowing that an intruder was using his own $e_{C}$, she would proceed to raise to the $d_{A}$ and make it possible for C to read the message. Thus, the message $P^{e_{A}e_{B}}$ from Bob to Alice must be accompanied by some authentication, i.e., some message in some signature scheme which only Bob could have sent.
+
+In the second place, it is important that, after a user such as B or C has deciphered various messages P, and so knows various pairs $(P, P^{e_{A}})$, he cannot use that information to determine $e_{A}$. That is, suppose Bob could solve the discrete log problem in $F_{q}^{*}$, thereby determining from P and $P^{e_{A}}$ what $e_{A}$ must be. In that case he could quickly compute $d_{A} = e_{A}^{-1} \mod q - 1$ and then intercept and read all future messages from Alice, whether intended for him or not.
+
+\textit{The ElGamal cryptosystem.} We start by fixing a very large finite field $F_{q}$ and an element $g \in F_{q}^{*}$ (preferably, but not necessarily, a generator). We suppose that we are using plaintext message units with numerical equivalents P in $F_{q}$. Each user A randomly chooses an integer $a = a_{A}$, say in the range 0 < a < q - 1. This integer a is the secret deciphering key. The public enciphering key is the element $g^{a} \in F_{q}$.
+
+To send a message P to the user A, we choose an integer k at random,
+
+% Source PDF p. 111
+
+and then send $A$ the following pair of elements of $\mathbf{F}_q$:
+
+\[
+(g ^ {k}, P g ^ {a k}).
+\]
+
+Notice that we can compute $g^{ak}$ without knowing a, simply by raising $g^{a}$ to the k-th power. Now A, who knows a, can recover P from this pair by raising the first element $g^{k}$ to the a-th power and dividing the result into the second element (or, equivalently, raising $g^{k}$ to the $(q-1-a)$-th power and multiplying by the second element). In other words, what we send A consists of a disguised form of the message — P is “wearing a mask” $g^{ak}$ — along with a “clue,” namely $g^{k}$, which can be used to take off the mask (but the clue can be used only by someone who knows a).
+
+Someone who can solve the discrete log problem in $F_{q}$ breaks the cryptosystem by finding the secret deciphering key a from the public enciphering key $g^{a}$. In theory, there could be a way to use knowledge of $g^{k}$ and $g^{a}$ to find $g^{ak}$ — and hence break the cipher — without solving the discrete log problem. However, as we mentioned in our discussion of the Diffie–Hellman key exchange system, it is conjectured that there is no way to go from $g^{k}$ and $g^{a}$ to $g^{ak}$ without essentially solving the discrete logarithm problem.
+
+\textit{The Digital Signature Standard.} In 1991 the U.S. government's National Institute of Standards and Technology (NIST) proposed a Digital Signature Standard (DSS). The role of DSS is expected to be analogous to that of the much older Data Encryption Standard (DES), i.e., it is supposed to provide a standard digital signature method for use by government and commercial organizations. But while DES is a classical (“private key”) cryptosystem, in order to construct digital signatures it is necessary to use public key cryptography. NIST chose to base their signature scheme on the discrete log problem in a prime finite field. The DSS is very similar to a signature scheme that was originally proposed by Schnorr (see the references below). It is also similar to a signature scheme of ElGamal (see Exercise 9 below). We now describe how the DSS works.
+
+To set up the scheme (in order later to be able to sign messages), each user Alice proceeds as follows: (1) she chooses a prime q of about 160 bits (to do this, she uses a random number generator and a primality test); (2) she then chooses a second prime p that is $\equiv 1 \pmod{q}$ and has about 512 bits; (3) she chooses a generator of the unique cyclic subgroup of $F_{p}^{*}$ of order q (by computing $g_{0}^{(p-1)/q} \pmod{p}$) for a random integer $g_{0}$; if this number is $\neq 1$, it will be a generator); (4) she takes a random integer x in the range 0 < x < q as her secret key, and sets her public key equal to $y = g^{x} \pmod{p}$.
+
+Now suppose that Alice wants to sign a message. She first applies a hash function to her plaintext (see §1), obtaining an integer h in the range 0 < h < q. She next picks a random integer k in the same range, computes $g^{k} \pmod{p}$, and sets r equal to the least nonnegative residue modulo q of the latter number (i.e., $g^{k}$ is first computed modulo p, and the result is then reduced modulo the smaller prime q). Finally, Alice finds an integer s such that $sk \equiv h + xr \pmod{q}$. Her signature is then the pair $(r, s)$ of integers modulo q.
+
+% Source PDF p. 112
+
+To verify the signature, the recipient Bob computes $u_1 = s^{-1}h \pmod{q}$ and $u_2 = s^{-1}r \pmod{q}$. He then computes $g^{u_1}y^{u_2} \pmod{p}$. If the result agrees modulo $q$ with $r$, he is satisfied. (Note that $g^{u_1}y^{u_2} = g^{s^{-1}(h + xr)} = g^k \pmod{p}$.)
+
+This signature scheme has the advantage that signatures are fairly short, consisting of two 160-bit numbers (the magnitude of q). On the other hand, the security of the system seems to depend upon intractability of the discrete log problem in the multiplicative group of the rather large field $F_{p}$. Although to break the system it would suffice to find discrete logs in the smaller subgroup generated by g, in practice this seems to be no easier than finding arbitrary discrete logarithms in $F_{p}^{*}$. Thus, the DSS seems to have attained a fairly high level of security without sacrificing small signature storage and implementation time.
+
+Algorithms for finding discrete logs in finite fields. We first suppose that all of the prime factors of q-1 are small. In this case we sometimes say that q-1 is “smooth.” With this assumption there is a fast algorithm for finding the discrete log of an element $y \in F_{q}^{*}$ to the base b. For simplicity, we shall suppose that b is a generator of $F_{q}^{*}$. We now describe this algorithm, which is due to Silver, Pohlig and Hellman.
+
+First, for each prime $p$ dividing $q - 1$, we compute the $p$-th roots of unity $r_{p,j} = b^{j(q - 1) / p}$ for $j = 0, 1, \ldots, p - 1$. (As usual, we use the repeated squaring method to raise $b$ to a large power.) With our table of $\{r_{p,j}\}$ we are ready to compute the discrete log of any $y \in \mathbf{F}_q^*$. (Note that, if $b$ is fixed, this first computation needs only be done once, after which the same table is used for any $y$.)
+
+Our object is to find $x, 0 \leq x < q - 1$, such that $b^x = y$. If $q - 1 = \prod_p p^\alpha$ is the prime factorization of $q - 1$, then it suffices to find $x \mod p^\alpha$ for each $p$ dividing $q - 1$; from this $x$ is uniquely determined using the algorithm in the proof of the Chinese Remainder Theorem (Proposition I.3.3). So we now fix a prime $p$ dividing $q - 1$, and show how to determine $x \mod p^\alpha$.
+
+Suppose that $x \equiv x_{0} + x_{1}p + \cdots + x_{\alpha-1}p^{\alpha-1} \pmod{p^{\alpha}}$ with $0 \leq x_{i} < p$. To find $x_{0}$ we compute $y^{(q-1)/p}$. We get a p-th root of 1, since $y^{q-1} = 1$. Since $y = b^{x}$, it follows that $y^{(q-1)/p} = b^{x(q-1)/p} = b^{x_{0}(q-1)/p} = r_{p,x_{0}}$. Thus, we compare $y^{(q-1)/p}$ with the $\{r_{p,j}\}_{0 \leq j < p}$ and set $x_{0}$ equal to the value of j for which $y^{(q-1)/p} = r_{p,j}$.
+
+Next, to find $x_{1}$, we replace y by $y_{1}=y/b^{x_{0}}$. Then $y_{1}$ has discrete $\log x-x_{0}\equiv x_{1}p+\cdots x_{\alpha-1}p^{\alpha-1}$ (mod $p^{\alpha}$). Since $y_{1}$ is a p-th power, we have $y_{1}^{(q-1)/p}=1$ and $y_{1}^{(q-1)/p^{2}}=b^{(x-x_{0})(q-1)/p^{2}}=b^{(x_{1}+x_{2}p+\cdots)(q-1)/p}=b^{x_{1}(q-1)/p}=r_{p,x_{1}}$. So we can compare $y_{1}^{(q-1)/p^{2}}$ with $\{r_{p,j}\}$ and set $x_{1}$ equal to the value of j for which $y_{1}^{(q-1)/p^{2}}=r_{p,j}$.
+
+It should now be clear how we can proceed inductively to find all $x_0, x_1$,
+
+% Source PDF p. 113
+
+$\ldots, x_{\alpha - 1}$. Namely, for each $i = 1, 2, \ldots, \alpha - 1$ set
+
+\[
+y _ {i} = y / b ^ {x _ {0} + x _ {1} p + \dots + x _ {i - 1} p ^ {i - 1}},
+\]
+
+which has discrete log congruent $mod p^{\alpha}$ to $x_{i}p^{i}+\cdots+x_{\alpha-1}p^{\alpha-1}$. Since $y_{i}$ is a $p^{i}$-th power, we have $y_{i}^{(q-1)/p^{i}}=1$ and $y_{i}^{(q-1)/p^{i+1}}=b^{(x_{i}+x_{i+1}p+\cdots)(q-1)/p}=b^{x_{i}(q-1)/p}=r_{p,x_{i}}$. So we set $x_{i}$ equal to the value of j for which $y_{i}^{(q-1)/p^{i+1}}=r_{p,j}$.
+
+When we are done we will have $x \mod p^{\alpha}$. After doing this for each $p|q - 1$, we finally use the Chinese Remainder Theorem to find $x$.
+
+This algorithm works well when all of the primes dividing q - 1 are small. But clearly the computation of the table of $\{r_{p,j}\}$ and the comparison of the $y_{i}^{(q-1)/p^{i+1}}$ with this table will take a long time if q - 1 is divisible by a large prime. (By “large” we mean of at least about 20 digits. If $p|q - 1$ is smaller than about $10^{20}$, then one can combine the Silver–Pohlig–Hellman algorithm with Shanks’ “giant step — baby step” method; see pp. 9, 575–576 of Knuth, Vol. 2.)
+\par
+% Source PDF p. 113
+
+\textit{Example 4.} Find the discrete log of 28 to the base 2 in $\mathbf{F}_{37}^{*}$ using the Silver-Pohlig-Hellman algorithm. (2 is a generator of $\mathbf{F}_{37}^{*}$.)
+
+\textit{Solution.} Here $37 - 1 = 2^{2} \cdot 3^{2}$. We compute $2^{18} \equiv 1 \pmod{37}$, and so $r_{2,0} = 1$, $r_{2,1} = -1$. (For p = 2, always $\{r_{2,j}\} = \{\pm 1\}$.) Next, $2^{36/3} \equiv 26$, $2^{2 \cdot 36/3} \equiv 10 \pmod{37}$, and so $\{r_{3,j}\} = \{1, 26, 10\}$. Now let $28 \equiv 2^{x} \pmod{37}$. We first take p = 2 and find x mod 4, which we write as $x_{0} + 2x_{1}$. We compute $28^{36/2} \equiv 1 \pmod{37}$, and hence $x_{0} = 0$. We then compute $28^{36/4} \equiv -1 \pmod{37}$, and hence $x_{1} = 1$, i.e., $x \equiv 2 \pmod{4}$. Next we take p = 3 and find x mod 9, which we write as $x_{0} + 3x_{1}$. (Of course, for each p the $x_{i}$ are defined differently.) To find $x_{0}$, we compute $28^{36/3} \equiv 26 \pmod{37}$, and so $x_{0} = 1$. We then compute $(28/2)^{36/9} = 14^{4} \equiv 10 \pmod{37}$; thus, $x_{1} = 2$, and so $x \equiv 1 + 2 \cdot 3 = 7 \pmod{9}$. It remains to find the unique x mod 36 such that $x \equiv 2 \pmod{4}$ and $x \equiv 7 \pmod{9}$. This is x = 34. Thus, $28 = 2^{34}$ in $F_{37}^{*}$.
+
+The index–calculus algorithm for discrete logs. The reader may want to skip this subsection for now, or read it lightly, and come back to it for a closer examination while reading §V.3, since the index–calculus algorithm for computing discrete logs in finite fields has much in common with the factor–base method for factoring large integers.
+
+Here we shall suppose that $q = p^n$ is a fairly large power of a small prime $p$, and $b$ is a generator of $\mathbf{F}_q^*$. The index-calculus algorithm finds for any $y \in \mathbf{F}_q^*$ the value of $x \mod q - 1$ such that $y = b^x$.
+
+Let $f(X) \in \mathbf{F}_p[X]$ be any irreducible polynomial of degree $n$; then $\mathbf{F}_q$ is isomorphic to the residue ring $\mathbf{F}_p[X]/f(X)$. Any element $a \in \mathbf{F}_q = \mathbf{F}_p[X]/f(X)$ can be written (uniquely) as a polynomial $a(X) \in \mathbf{F}_p[X]$ of degree at most $n-1$. In particular, our base $b = b(X)$ is such a polynomial. The “constants” are the elements of $\mathbf{F}_p \subset \mathbf{F}_q$.
+
+% Source PDF p. 114
+
+We first note that $b' = b^{(q-1)/(p-1)}$ is a generator of $F_{p}^{*}$ (see Exercise 17 of §II.1). Thus, we immediately know the discrete logs to the base b of these constants once we solve the discrete log problem in $F_{p}^{*}$ (to the base $b'$). But we have assumed that p is small, and so a table of such discrete logs can easily be constructed. In the important special case p = 2, in fact, the only nonzero constant is 1, whose discrete log to any base is 0. In what follows we shall suppose that we can easily find the discrete log of a constant.
+
+For the rest of this section we shall let $ind(a(X))$ (from the word “index”) denote the discrete log of $a(X) \in \mathbf{F}_{q}^{*}$ to the base $b(X)$. The base $b(X)$ is fixed throughout the discussion, and so will not be indicated in the notation.
+
+There are two basic stages of the index–calculus algorithm. The first stage is called a “precomputation,” because it does not depend on the element $y(X) \in \mathbf{F}_{q}^{*}$ whose discrete log we ultimately want to determine. It has only to be carried out once, and can then be used for many computations of various discrete logs to the fixed base $b(X)$. (Recall that there was also an analogous precomputation stage in the Silver–Pohlig–Hellman algorithm, namely, the compilation of the table of $\{r_{p,j}\}$.)
+
+We first choose a subset $B \subset F_{q}$ which will serve as our “basis.” Usually B consists of all monic irreducible polynomials over $F_{p}$ of degree $\leq m$, where m < n is determined in some optimal way so that the set B has a suitable size $h = \#(B)$ of intermediate magnitude between $p = \#(\mathbf{F}_{p})$ and $q = p^{n} = \#(\mathbf{F}_{q})$. The precomputation stage consists in determining the discrete logs of all $a(X) \in B$, as follows.
+
+Choose a random integer $t$ between 1 and $q - 2$, and compute $b^t \in \mathbf{F}_q$, i.e., compute the polynomial $c(X) \in \mathbf{F}_p[X]$ of degree $< n$ such that
+
+\[
+c (X) \equiv b (X) ^ {t} \mod f (X).
+\]
+
+(Here one uses the repeated squaring method, at each step reducing modulo $f(X)$.) Factor out the leading coefficient $c_{0}$ from $c(x)$, and determine whether or not the resulting monic polynomial can be written as a product of the $a(X) \in B$, i.e., whether or not $c(X)$ can be written in the form
+
+\[
+c (X) = c _ {0} \prod_ {a \in B} a (X) ^ {\alpha_ {c, a}}.
+\]
+
+One way to determine this is to run through all $a(X) \in B$ and divide $c(X)$ successively by $a(X)^{\alpha_{c,a}}$ (where $\alpha_{c,a}$ is the highest power of $a(X)$ which divides $c(X)$ in $\mathbf{F}_p[X]$). If the constant $c_0$ is all that remains after dividing by powers of all of the $a(X) \in B$, then $c(X)$ has the above form; otherwise, start over again at the beginning of this paragraph with a different random integer $t$. (A second way — in some cases quicker — to determine whether $c(X)$ factors into a product of $a(X) \in B$ is simply to factor $c(X)$ using an algorithm for factoring elements of $\mathbf{F}_p[X]$. For a description of a good algorithm for this purpose (due to Berlekamp), see Volume II of Knuth, §4.6.2.)
+
+% Source PDF p. 115
+
+Now suppose that we have found a $c(X) \equiv b(X)^{t} \mod f(X)$ which has the desired type of factorization. Taking the discrete log of both sides of the above equality, we obtain
+
+\[
+i n d (c (X)) - i n d (c _ {0}) = \sum_ {a \in B} \alpha_ {c, a} i n d (a (X)),
+\]
+
+where equality here should be interpreted as congruence modulo q-1 (since the discrete log is defined only modulo q-1). The left side of this equality is known, since $ind(c(X)) = t$ and the discrete logs of constants are assumed to be known. The coefficients $\alpha_{c,a}$ on the right are also known. The unknowns are the h values $ind(a(X))$, $a(X) \in B$, on the right.
+
+Thus, we have obtained a linear equation in $\mathbf{Z}/(q-1)\mathbf{Z}$ with h unknowns. Now suppose we continue to choose random integers t until we obtain a large number of different $c(X)$ 's which factor into a product of $a(X)$ 's. As soon as we obtain h independent congruences of the type
+
+\[
+t - i n d (c _ {0}) \equiv \sum_ {a \in B} \alpha_ {c, a} i n d (a (X)) \mod q - 1
+\]
+
+(here “independent” means that the determinant of the coefficient matrix $\{\alpha_{c,a}\}$ is prime to q-1), then we can solve the system for the unknowns modulo q-1. (See §III.2 for a discussion of linear algebra modulo N=q-1.) This completes the first stage of the index–calculus algorithm. The precomputation has given us a large “data-base,” namely the discrete logs of all $a(X)\in B$, from which to compute any discrete log we are interested in.
+
+Before proceeding to a description of the second stage of the index-calculus algorithm, we should comment on the choice of m, which was not specified when we described $B \subset F_{p}[X]$ as the set of all monic irreducible polynomials of degree $\leq m$. The size h of the set B grows rapidly as m increases. For example, if m is prime, then we saw (Corollary to Proposition II.1.8) that in degree m alone there are $(p^{m}-p)/m$ monic irreducible polynomials. Since we are required to find at least h different $c(X)$ 's which give us the $h \times h$ system of independent linear congruences in the h unknowns $ind(a(X))$, and then we have to solve the system, it would be helpful if h were not too large, i.e., if m were not too large. On the other hand, if m is small, then a “typical” monic polynomial $c_{0}^{-1}c(X)$ of degree $\leq n-1$ is not likely to factor into a product of $a(X)$ of degree $\leq m$; it is more likely to have at least one irreducible factor of degree > m. That is, if m is small, it will take us an inordinate amount of time to make even a single lucky random choice of t for which $c(X) \equiv b(X)^{t} \mod f(X)$ has the desired type of factorization. Thus, m must be not too small, though quite a bit smaller than n. The optimal choice of m — depending, of course, on p and n — requires a lengthy analysis of probabilities and time estimates, which go beyond the scope of this book. For example, when p = 2 and n = 127, the best choice turns out to be m = 17 (in which case h = 16510). The value $q = 2^{127}$ is a popular choice, because $\#(\mathbf{F}_{2^{127}}^{*}) = 2^{127} - 1$ is a Mersenne prime.
+
+% Source PDF p. 116
+
+We now return to the index–calculus algorithm, and describe the final stage. Here we suppose that $y(X) \in \mathbf{F}_{q}^{*}$ is the element whose discrete log we wish to compute, and that stage one has already given us the values of $ind(a(X))$ for all $a(X) \in B$. We again choose a random t between 1 and q - 2, and compute $y_{1} = y b^{t}$, i.e., the unique polynomial $y_{1}(X) \in \mathbf{F}_{p}[X]$ of degree < n satisfying $y_{1}(X) \equiv y(X)b(X)^{t} \mod f(X)$. As in the first stage of the algorithm, we test whether $y_{1}(X)$ factors into a constant $y_{0}$ times a product of powers of $a(X)$, $a(X) \in B$. If not, we choose another random t, and so on, until we finally have an integer t such that $y_{1}(X) \equiv y_{0} \prod_{a \in B} a(X)^{\alpha_{a}}$. As soon as this happens, we are done, because $ind(y) = ind(y_{1}) - t$, by the definition of $y_{1}$; and $ind(y_{1}) = ind(y_{0}) + \sum \alpha_{a} ind(a(X))$, in which we know all of the terms on the right. This completes the description of the index–calculus algorithm.
+
+It should be mentioned that in the popular case p = 2, an improved method due to D. Coppersmith has significantly speeded up the process of finding discrete logs. For this reason, a discrete log cryptosystem using $F_{2^{n}}^{*}$ is no longer regarded as secure unless n is of the order of 1000. Despite this, these fields $F_{2^{n}}$ remain popular because they lend themselves to efficient programming. For a good survey (covering what was known as of 1985), the reader is referred to A. Odlyzko's article (see References below).
+
+If $q = p^{n}$ is an odd prime power which is k bits long, it turns out that, roughly speaking, the order of magnitude of time needed to solve the discrete log problem in $F_{q}^{*}$ is comparable to what is needed to factor a k-bit integer. That is, from an empirical point of view, the discrete log problem seems to be about as difficult as factoring (though no one has been able to prove a theorem to this effect). In fact, when we discuss factoring algorithms and time estimates for them in the next chapter, we will see that one of the fundamental methods of factoring large integers bears a striking resemblance to the index–calculus algorithm for finding discrete logs.
+
+Thus, at this point it is too early to say whether the public key cryptosystems of the RSA type (based on the difficulty of factoring integers) or the discrete log cryptosystems will eventually prove to be the more secure.
+\par
+

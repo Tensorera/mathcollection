@@ -1,0 +1,137 @@
+\subsection*{2.5.1 Newton's Method}
+
+Newton's method is an iterative process that relies on a notion of approximation by a linear map. We formulate it as follows.
+\par
+% Source PDF p. 165
+
+\textbf{Definition 2.63.} The map $f: W \to Y$ has a Newton approximation at $\bar{x} \in W$ if there exist $r > 0$, $\alpha > 0$ and a map $A: B(\bar{x}, r) \to L(X, Y)$ such that $B(\bar{x}, r) \subset W$ and
+
+\[
+\FitFormula{\forall x \in B (\overline {{x}}, r), \quad \| f (x) - f (\overline {{x}}) - A (x) (x - \overline {{x}}) \| \leq \alpha \| x - \overline {{x}} \|.}\tag{2.15}
+\]
+
+A map $A: V \to L(X, Y)$ is a slant derivative of $f$ at $\overline{x}$ if $V$ is a neighborhood of $\overline{x}$ contained in $W$ and if for every $\alpha > 0$ there exists some $r > 0$ such that $B(\overline{x}, r) \subset V$ and relation (2.15) holds.
+
+Thus f is differentiable at $\bar{x}$ if and only if f has a slant derivative at $\bar{x}$ that is constant on some neighborhood of $\bar{x}$. But condition (2.15) is much less demanding, as the next lemma shows.
+\par
+% Source PDF p. 165
+
+\textbf{Lemma 2.64.} The following assertions are equivalent:
+
+(a) $f$ has a Newton approximation $A$ that is bounded near $\overline{x}$
+
+(b) $f$ has a slant derivative $A$ at $\overline{x}$ that is bounded on some neighborhood of $\overline{x}$
+
+(c) $f$ is stable at $\overline{x}$, i.e., there exist $c > 0$, $r > 0$ such that
+
+\[
+\FitFormula{\forall x \in B (\overline {{x}}, r), \quad \| f (x) - f (\overline {{x}}) \| \leq c \| x - \overline {{x}} \|.}\tag{2.16}
+\]
+
+\emph{Proof.} (a)$⇒$(c) If for some $\alpha$, $\beta > 0$ and some r > 0 a map $A : B(\overline{x}, r) \to L(X, Y)$ is such that (2.15) holds with $\|A(x)\| \leq \beta$ for all $x \in B(\overline{x}, r)$, then by the triangle inequality, relation (2.16) holds with $c := \alpha + \beta$.
+
+(c)$⇒$(b) We use a corollary of the Hahn–Banach theorem asserting the existence of some map $s: X \to X^{*}$ such that $s(x)(x) = \|x\|$ and $\|s(x)\| = 1$ for all $x \in X$. Suppose (2.16) holds. Then setting $A(\bar{x}) = 0$ and for $w \in W \setminus \{\bar{x}\}, x \in X$,
+
+\[
+\FitFormula{A (w) (x) = \langle s (w - \bar {x}), x \rangle \frac {f (w) - f (\bar {x})}{\| w - \bar {x} \|},}
+\]
+
+we easily check that $\|A(w)\|\leq c$ for all $w\in W$ and that $A(x)(x-\overline{x})=f(x)-f(\overline{x})$ for all $x\in W$, so that (2.15) holds with $\alpha=0$ and A is a slant derivative of f at $\overline{x}$.
+
+(b)$⇒$(a) is obvious, a slant derivative of f at $\bar{x}$ being a Newton approximation of f at $\bar{x}$. \hfill\(\square\)
+
+In the elementary Newton method that follows, we first assume that (2.14) has a solution $\overline{x}$.
+\par
+% Source PDF p. 165
+
+\textbf{Proposition 2.65.} Let $\bar{x}$ be a solution to (2.14), let $\alpha, \beta, r > 0$ satisfy $\gamma := \alpha\beta < 1$, and let $A : B(\bar{x}, r) \to L(X, Y)$ be such that (2.15) holds, $A(x)$ being invertible with $\|A(x)^{-1}\| \leq \beta$ for all $x \in B(\bar{x}, r)$. Then the sequence $(x_n)$ given by
+
+% Source PDF p. 166
+
+\[
+\FitFormula{x _ {n + 1} := x _ {n} - A (x _ {n}) ^ {- 1} (f (x _ {n}))}\tag{2.17}
+\]
+
+is well defined for every initial point $x_0 \in B(\overline{x}, r)$ and converges linearly to $\overline{x}$ with rate $\gamma$.
+
+The last assertion means that $\|x_{n+1}-\bar{x}\|\leq\gamma\|x_{n}-\bar{x}\|$, hence $\|x_{n}-\bar{x}\|\leq c\gamma^{n}$ for some c>0 (in fact $c:=\|x_{0}-\bar{x}\|$). Thus, if A is a slant derivative of f at $\bar{x}$, then $(x_{n})$ converges superlinearly to $\bar{x}$: for all $\varepsilon>0$ there is some $k\in N$ such that $\|x_{n+1}-\bar{x}\|\leq\varepsilon\|x_{n}-\bar{x}\|$ for all $n\geq k$.
+
+\emph{Proof.} Using the fact that $f(\overline{x}) = 0$, so that
+
+\[
+\FitFormula{x _ {n + 1} - \overline {{x}} = A (x _ {n}) ^ {- 1} \left(f (\overline {{x}}) - f (x _ {n}) + A (x _ {n}) (x _ {n} - \overline {{x}})\right),}
+\]
+
+we inductively obtain that
+
+\[
+\FitFormula{\left\| x _ {n + 1} - \bar {x} \right\| \leq \beta \left\| f (x _ {n}) - f (\bar {x}) - A (x _ {n}) (x _ {n} - \bar {x}) \right\| \leq \alpha \beta \left\| x _ {n} - \bar {x} \right\|,}
+\]
+
+so that $x_{n+1} \in B(\overline{x}, r)$: the whole sequence $(x_n)$ is well defined and converges to $\overline{x}$.
+
+Under reinforced assumptions, one can show the existence of a solution.
+\par
+% Source PDF p. 166
+
+\textbf{Theorem 2.66} (Kantorovich). Let $x_0 \in W$, $\alpha$, $\beta > 0$, $r > 0$ with $\gamma := \alpha \beta < 1$, $B(x_0, r) \subset W$ and let $A: B(x_0, r) \to L(X, Y)$ be such that for all $x \in B(x_0, r)$ the map $A(x): X \to Y$ has a right inverse $B(x): Y \to X$ satisfying $\| B(x)(\cdot) \| \leq \beta \| \cdot \|$ and
+
+\[
+\FitFormula{\forall w, x \in B (x _ {0}, r), \quad \| f (w) - f (x) - A (x) (w - x) \| \leq \alpha \| w - x \|.}\tag{2.18}
+\]
+
+If $\| f(x_0)\| < \beta^{-1}(1 - \gamma)r$ and if $f$ is continuous, the sequence given by the Newton iteration
+
+\[
+\FitFormula{x _ {n + 1} := x _ {n} - B (x _ {n}) \big (f (x _ {n}) \big)}\tag{2.19}
+\]
+
+is well defined and converges to a solution $\overline{x}$ of (2.14). Moreover, one has $\|x_n - \overline{x}\| \leq r\gamma^n$ for all $n \in \mathbb{N}$ and $\|\overline{x} - x_0\| \leq \beta(1 - \gamma)^{-1} \|f(x_0)\| < r$.
+
+Here $B(x)$ is a right inverse of $A(x)$ if $A(x) \circ B(x) = I_{Y}$; $B(x)$ is not assumed to be linear.
+
+\emph{Proof.} Let us prove by induction that $x_{n} \in B(x_{0}, r)$, $\| x_{n+1} - x_{n} \| \leq \beta \gamma^{n} \| f(x_{0}) \|$, and $\| f(x_{n}) \| \leq \gamma^{n} \| f(x_{0}) \|$. For $n = 0$ these relations are obvious. Assuming that they are valid for $n < k$, we get
+
+\[
+\FitFormula{\left\| x _ {k} - x _ {0} \right\| \leq \sum_ {n = 0} ^ {k - 1} \left\| x _ {n + 1} - x _ {n} \right\| \leq \beta \| f (x _ {0}) \| \sum_ {n = 0} ^ {\infty} \gamma^ {n} = \beta \| f (x _ {0}) \| (1 - \gamma) ^ {- 1} <   r,}
+\]
+
+or $x_{k} \in B(x_{0}, r)$, and since $f(x_{k-1}) + A(x_{k-1})(x_{k} - x_{k-1}) = 0$, from (2.18), (2.19), we have
+
+% Source PDF p. 167
+
+\[
+\FitFormula{\left\| f \left(x _ {k}\right) \right\| \leq \left\| f \left(x _ {k}\right) - f \left(x _ {k - 1}\right) - A \left(x _ {k - 1}\right) \left(x _ {k} - x _ {k - 1}\right) \right\| \leq \alpha \| x _ {k} - x _ {k - 1} \| \leq \gamma^ {k} \| f \left(x _ {0}\right) \|}
+\]
+
+and
+
+\[
+\FitFormula{\left\| x _ {k + 1} - x _ {k} \right\| \leq \beta \left\| f (x _ {k}) \right\| \leq \beta \gamma^ {k} \left\| f (x _ {0}) \right\|.}
+\]
+
+Since $\gamma < 1$, the sequence $(x_{n})$ is a Cauchy sequence, hence converges to some $\overline{x} \in X$ satisfying $\| \overline{x} - x_0 \| \leq \beta \| f(x_0) \| (1 - \gamma)^{-1} < r$. Moreover, by the continuity of $f$, we get $f(\overline{x}) = \lim_n f(x_n) = 0$. Finally,
+
+\[
+\FitFormula{\left\| x _ {n} - \bar {x} \right\| \leq \lim _ {p \rightarrow + \infty} \left\| x _ {n} - x _ {p} \right\| \leq \lim _ {p \rightarrow + \infty} \sum_ {k = n} ^ {p - 1} \left\| x _ {k + 1} - x _ {k} \right\| \leq r \gamma^ {n}.}
+\]
+
+We deduce from Kantorovich's theorem a result that is the root of important estimates in nonlinear analysis.
+\par
+% Source PDF p. 167
+
+\textbf{Theorem 2.67} (Lyusternik–Graves theorem). Let X and Y be Banach spaces, let W be an open subset of X, and let $g: W \to Y$ be circa-differentiable at some $\bar{x} \in W$ with a surjective derivative $Dg(\bar{x})$. Then g is open at $\bar{x}$. More precisely, there exist some $\rho, \sigma, \kappa > 0$ such that g has a right inverse $h: B(g(\bar{x}), \sigma) \to W$ satisfying $\|h(y) - \bar{x}\| \leq \kappa \|g(\bar{x}) - y\|$ for all $y \in B(g(\bar{x}), \sigma)$ and
+
+\[
+\FitFormula{\forall (w, y) \in B (\bar {x}, \rho) \times B (g (\bar {x}), \sigma) \quad \exists x \in W: g (x) = y, \| x - w \| \leq \kappa \| g (w) - y \|.}\tag{2.20}
+\]
+
+\emph{Proof.} Let $A: W \to L(X, Y)$ be the constant map with value $A := Dg(\overline{x})$ (we use a familiar abuse of notation). The open mapping theorem yields some $\beta > 0$ and some right inverse $B: Y \to X$ of A such that $\|B(\cdot)\| \leq \beta \| \cdot\|$. Let $\alpha, r > 0$ be such that $\gamma := \alpha \beta < 1$, $B(\overline{x}, 2r) \subset W$ and
+
+\[
+\FitFormula{\forall w, x \in B (\bar {x}, 2 r), \quad \| g (w) - g (x) - D g (\bar {x}) (w - x) \| \leq \alpha \| w - x \|.}\tag{2.21}
+\]
+
+Let $\sigma, \tau > 0$ be such that $\sigma + \tau < \beta^{-1}(1 - \gamma)r$, and let $\rho \in (0, r]$ be such that $g(w) \in B(g(\bar{x}), \tau)$ for all $w \in B(\bar{x}, \rho)$. Given $w \in B(\bar{x}, \rho)$, $y \in B(g(\bar{x}), \sigma)$, let us set $f(x) := g(x) - y$ for $x \in B(\bar{x}, \rho)$, so that $\|f(w)\| \leq \|g(w) - g(\bar{x})\| + \|g(\bar{x}) - y\| < \beta^{-1}(1 - \gamma)r$, and by (2.21), we have that (2.18) holds in the ball $B(x_0, r)$, with $x_0 := w$. Using the estimate $\|x - x_0\| \leq \beta \|f(x_0)\|(1 - \gamma)^{-1} < r$ obtained in the proof of Kantorovich's theorem for a solution $x$ of the equation $f(x) = 0$, we get some $x \in W$ such that $g(x) = y$, $\|x - w\| \leq \kappa \|g(w) - y\|$ with $\kappa := \beta(1 - \gamma)^{-1}$. The right inverse $h$ is obtained by taking $w := \bar{x}$ in (2.20).
+\par
+

@@ -1,0 +1,139 @@
+\section*{SYNDROME DECODING}\addcontentsline{toc}{section}{SYNDROME DECODING}
+% Source PDF p. 220
+
+An efficient decoding process for linear codes can be obtained through the use of parity check matrices.
+
+Definition Let L be an $[n,k]$-code, with parity check matrix H. For any $x \in V(n,q)$, the word $xH^{+}$ is called the syndrome of x. $\square$
+
+Thus, $x \in L$ if and only if the syndrome of x is 0.
+
+Let us recall a few simple facts about quotient spaces. If $L \subset V(n,q)$ is a linear code (i.e., subspace), the quotient space of $V(n,q)$ modulo L is defined by
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \frac {\mathrm{V} (\mathrm{n} , \mathrm{q})}{\mathrm{L}} = \{\mathbf {x} + \mathrm{L} | \mathbf {x} \in \mathrm{V} (\mathrm{n}, \mathrm{q}) \}$}
+\]
+
+The set $x + L = \{x + c \mid c \in L\}$ is called a coset of L. The quotient
+
+% Source PDF p. 221
+
+space is also a vector space over $F_{q}$, where
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \mathbf {a} (\mathbf {x} + \mathbf {L}) = \mathbf {a x} + \mathbf {L} \quad \text {and} \quad (\mathbf {x} + \mathbf {L}) + (\mathbf {y} + \mathbf {L}) = (\mathbf {x} + \mathbf {y}) + \mathbf {L}$}
+\]
+
+Recall also that $\mathbf{x} + \mathrm{L} = \mathbf{y} + \mathrm{L}$ if and only if $\mathbf{x} - \mathbf{y} \in \mathrm{L}$.
+
+Now we can state the following result.
+\par
+% Source PDF p. 221
+
+Theorem 5.1.6 Let L be an [n,k]-code, with parity check matrix H. Then x and y in V(n,q) have the same syndrome if and only if they be in the same coset of the quotient space V(n,q)/L.
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \mathbf {x} + \mathrm{L} = \mathbf {y} + \mathrm{L} \quad \text {iff} \quad \mathbf {x} - \mathbf {y} \in \mathrm{L} \quad \text {iff} \quad (\mathbf {x} - \mathbf {y}) \mathbf {H} ^ {\boldsymbol {\tau}} = \mathbf {0} \quad \text {iff} \quad \mathbf {x} \mathbf {H} ^ {\boldsymbol {\tau}} = \mathbf {y} \mathbf {H} ^ {\boldsymbol {\tau}}$}
+\]
+
+Now let us suppose that a word x is received. Minimum distance coding requires that we decode x as a codeword c for which a = -c has smallest weight. But as c ranges over L, a ranges over coset x + L. Hence, minimum distance decoding requires that we code x as the codeword
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \mathbf {c} = \mathbf {x} - \mathbf {a}$}
+\]
+
+where a is a word in $x + L$ of smallest weight, that is, a word of smallest weight among those words with the same syndrome as x.
+\par
+% Source PDF p. 221
+
+Theorem 5.1.7 Let L be a linear code with parity check matrix H. Then minimum distance decoding is equivalent to decoding a received word x as a word c = x - a, where a is a word of smallest weight in the coset x + L, or equivalently, where a is a word of smallest weight with the same syndrome as x.
+
+The decoding process in Theorem 5.1.7 can be described in terms of a so-called standard array for L,
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \begin{array}{l l l l l} \mathbf {0} & \mathbf {c} _ {1} & \mathbf {c} _ {2} & \dots & \mathbf {c} _ {\mathrm{m}} \\ \mathbf {a} _ {1} & \mathbf {c} _ {1} + \mathbf {a} _ {1} & \mathbf {c} _ {2} + \mathbf {a} _ {1} & \dots & \mathbf {c} _ {\mathrm{m}} + \mathbf {a} _ {1} \\ \mathbf {a} _ {2} & \mathbf {c} _ {1} + \mathbf {a} _ {2} & \mathbf {c} _ {2} + \mathbf {a} _ {2} & \dots & \mathbf {c} _ {\mathrm{m}} + \mathbf {a} _ {2} \\ & & & \vdots \\ \mathbf {a} _ {\mathrm{s}} & \mathbf {c} _ {1} + \mathbf {a} _ {\mathrm{s}} & \mathbf {c} _ {2} + \mathbf {a} _ {\mathrm{s}} & \dots & \mathbf {c} _ {\mathrm{m}} + \mathbf {a} _ {\mathrm{s}} \end{array}$}
+\]
+
+The first row of the array consists of the codewords in L. To form the second row, we choose a word $a_{1}$ of smallest weight that is not in the first row, and add it to each word of the first row. This forms the coset $a_{1} + L$. In general, the i-th row of the array is formed by choosing a word $a_{i}$ of smallest weight that is not yet in the array, and adding it to each word of the first row, to form the coset $a_{i} + L$. This process continues until the array contains all words in $V(n,q)$. The elements $a_{i}$ are called the coset leaders of the array.
+
+% Source PDF p. 222
+
+Since each row of the standard array is a coset of L, two words in V(n,q) have the same syndrome if and only if they lie in the same row of the array.
+
+In view of the way that the coset leaders were selected, if a received word x is in the j-th column of the array, then $x = c_{j} + a_{i}$ for some i, where $a_{i}$ is a word of smallest weight in the coset $x + L$. Hence, x is decoded as the codeword $c_{j}$. Put another way, we decode x as the codeword at the top of the column containing x.
+
+Fortunately, we can avoid having to maintain the entire standard array by determining the coset leader $a_{i}$, rather than the codeword $c_{j}$. Of course, determining the coset leader is equivalent to determining the codeword, since $c_{j} = x - a_{i}$. The point is that, since each row is uniquely determined by the syndrome of its members, we need only maintain a table of coset leaders and their syndromes. Then if x is received, we compute its syndrome, find the coset leader $a_{i}$ with the same syndrome, and decode x as $c = x - a_{i}$. This process is referred to as syndrome decoding.
+\par
+% Source PDF p. 222
+
+Example 5.1.5 Let L be the binary [4,2]-code with generator matrix
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \mathbf {G} = \left[ \begin{array}{l l l l} 1 & 1 & 0 & 1 \\ 0 & 1 & 0 & 0 \end{array} \right]$}
+\]
+
+The cosets of L are
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \mathbf {0} + \mathrm{C} = \{0 0 0 0, 0 1 0 0, 1 1 0 1, 1 0 0 1 \}$}
+\]
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle 1 0 0 0 + C = \{1 0 0 0, 1 1 0 0, 0 1 0 1, 0 0 0 1 \}$}
+\]
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle 0 0 1 0 + C = \{0 0 1 0, 0 1 1 0, 1 1 1 1, 1 0 1 1 \}$}
+\]
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle 1 0 1 0 + C = \{1 0 1 0, 1 1 1 0, 0 1 1 1, 0 0 1 1 \}$}
+\]
+
+Since the coset leaders were chosen with minimum weight, the standard array is
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \begin{array}{l l l l} 0 0 0 0 & 0 1 0 0 & 1 1 0 1 & 1 0 0 1 \\ 1 0 0 0 & 1 1 0 0 & 0 1 0 1 & 0 0 0 1 \\ 0 0 1 0 & 0 1 1 0 & 1 1 1 1 & 1 0 1 1 \\ 1 0 1 0 & 1 1 1 0 & 0 1 1 1 & 0 0 1 1 \end{array}$}
+\]
+
+Now, by adding the second row of G to the first row, we obtain a generating matrix in standard form
+
+% Source PDF p. 223
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \mathbf {G} ^ {\prime} = \left[ \begin{array}{l l l l} 1 & 0 & 0 & 1 \\ 0 & 1 & 0 & 0 \end{array} \right]$}
+\]
+
+which gives the parity check matrix
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \mathbf {H} = \left[ \begin{array}{l l l l} 0 & 0 & 1 & 0 \\ 1 & 0 & 0 & 1 \end{array} \right]$}
+\]
+
+From this we can create a table of coset leaders and their syndromes.
+
+\par\noindent\begin{adjustbox}{center,max totalsize={\linewidth}{.88\textheight}}
+\small\begin{tabular}{*{2}{c}}\toprule
+Coset leader & Syndrome \\
+0000 & 00 \\
+1000 & 01 \\
+0010 & 10 \\
+1010 & 11 \\ \bottomrule
+\end{tabular}\end{adjustbox}\par
+
+To decode the received word x = 1110, for instance, we compute syndrome
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle 1 1 1 0 \cdot \mathrm{H} ^ {\intercal} = 1 1$}
+\]
+
+nce, according to the syndrome table, the coset leader is 1010, and we decode x as
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle 1 1 1 0 + 1 0 1 0 = 0 1 0 0$}
+\]
+
+We should observe that errors in transmission will be corrected if and only if those errors correspond to one of the coset leaders. To see this, suppose that c is the codeword that was actually sent, and x = +e is received, where e is the error vector. If e is a coset leader, then x lies in the row headed by e, and so decoding x will give the correct codeword x - e = c. On the other hand, if e is not a coset leader but lies in the j-th row of the standard array, then x is in the th row as well and will be decoded incorrectly as x - a $≠$ x - e = c.
+
+In particular, if L has minimum distance d, then all of the words in V(n,q) of weight at most $t=\lfloor(d-1)/2\rfloor$ must be coset readers. This can also be seen by noting that if two words x and y weight at most t were in the same coset, then their difference x-y would be a codeword of weight at most $2t\leq d-1$, which is not possible.
+\par
+

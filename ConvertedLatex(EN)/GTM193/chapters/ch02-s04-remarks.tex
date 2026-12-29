@@ -1,0 +1,119 @@
+\section*{Remarks}\addcontentsline{toc}{section}{Remarks}
+% Source PDF p. 110
+
+(1) This method for computing ideal products is evidently also very useful in the absolute case and is not stressed enough in [Coh0] since a two-element representation was thought to be costly to compute at the time of writing. Practice has shown that this is not the case. In fact, it is not difficult to give complexity estimates for this problem, which show that finding a two-element representation is rather fast (see Algorithm 1.3.15).
+
+(2) To compute an ideal product, one could also think of using both pseudo-two-element representations. This would involve computing only $2 \times 2 = 4$ products. Unfortunately, this is only superficially attractive since it then becomes costly to obtain either a pseudo-two-element representation or an HNF from this four-element representation. For example, to obtain the HNF, one would need to multiply each of the four products by the n pseudo-basis elements, and HNF-reducing an $n \times 4n$ pseudo-matrix. This is twice as expensive as the method that we have suggested. Indeed, the use of at least one of the HNFs for the ideals avoids extra multiplications by pseudo-basis elements (see Exercise 29). It seems, however, that suitably implemented, this method can be very slightly faster than the one we suggest for very large degrees (see [Hop]).
+
+Another important algorithm not mentioned in $[Coh0]$, but essential for many applications, is that of raising an ideal I to an integer power. We could, of course, use one of the binary powering algorithms, using the method explained above for ideal multiplication. There is, however, a much better method based on the following proposition, whose absolute counterpart was also not sufficiently stressed in $[Coh0]$.
+\par
+% Source PDF p. 110
+
+\noindent\textbf{Proposition 2.3.15.} Let $I = \alpha \mathfrak{a}\mathbb{Z}_L + \beta \mathfrak{b}\mathbb{Z}_L$ be a pseudo-two-element representation of an ideal $I$, and let $k$ be a nonnegative integer. Then
+
+% Source PDF p. 111
+\[
+\fitvolume{$\displaystyle I ^ {k} = \alpha^ {k} \mathfrak {a} ^ {k} \mathbb {Z} _ {L} + \beta^ {k} \mathfrak {b} ^ {k} \mathbb {Z} _ {L}.$}
+\]
+In the special case where $\mathfrak{P} = \mathfrak{p}\mathbb{Z}_L + \alpha \mathfrak{a}\mathbb{Z}_L$ is a prime ideal, we even have
+\[
+\fitvolume{$\displaystyle \mathfrak {P} ^ {k} = \mathfrak {p} ^ {s} \mathbb {Z} _ {L} + \alpha^ {k} \mathfrak {a} ^ {k} \mathbb {Z} _ {L} \quad w i t h \quad s = \left\lceil \frac {k}{e (\mathfrak {P} / \mathfrak {p})} \right\rceil .$}
+\]
+\noindent\textbf{Proof.} The equality $I = \alpha \mathfrak{a}\mathbb{Z}_L + \beta \mathfrak{b}\mathbb{Z}_L$ is equivalent to
+\[
+\fitvolume{$\displaystyle v _ {\mathfrak {P}} (I) = \min (v _ {\mathfrak {P}} (\alpha \mathfrak {a}), v _ {\mathfrak {P}} (\beta \mathfrak {b}))$}
+\]
+for all prime ideals $\mathfrak{P}$ of $L$, and hence
+\[
+\fitvolume{$\displaystyle v _ {\mathfrak {P}} (I ^ {k}) = k v _ {\mathfrak {P}} (I) = \min (v _ {\mathfrak {P}} (\alpha^ {k} \mathfrak {a} ^ {k}), v _ {\mathfrak {P}} (\beta^ {k} \mathfrak {b} ^ {k})) ,$}
+\]
+\begingroup\emergencystretch=6em\rightskip=0pt plus 2em proving our first claim. In the case of a prime ideal $\mathfrak{P} = \mathfrak{p}\mathbb{Z}_L + \alpha \mathfrak{a}\mathbb{Z}_L$, we have $\min(v_{\mathfrak{Q}}(\mathfrak{p}), v_{\mathfrak{Q}}(\alpha \mathfrak{a})) = 0$ for any prime ideal $\mathfrak{Q}$ different from $\mathfrak{P}$, while $\min(v_{\mathfrak{P}}(\mathfrak{p}), v_{\mathfrak{P}}(\alpha \mathfrak{a})) = \min(e(\mathfrak{P}/\mathfrak{p}), v_{\mathfrak{P}}(\alpha \mathfrak{a})) = 1$.\par\endgroup
+
+It follows that $\min(v_{\mathfrak{Q}}(\mathfrak{p}^{s}), v_{\mathfrak{Q}}(\alpha^{k} \mathfrak{a}^{k})) = 0$ for any such prime ideal Q and any strictly positive s. For the prime ideal P, we may assume that P is ramified; otherwise the result is not any stronger than the general claim. If $e(\mathfrak{P}/p) > 1$, we necessarily have $v_{\mathfrak{P}}(\alpha \mathfrak{a}) = 1$, and so
+\[
+\fitvolume{$\displaystyle \min (v _ {\mathfrak {P}} (\mathfrak {p} ^ {s}), v _ {\mathfrak {P}} (\alpha^ {k} \mathfrak {a} ^ {k})) = \min (s \cdot e (\mathfrak {P} / p), k) = k$}
+\]
+if and only if $s \geq k/e(\mathfrak{P}/\mathfrak{p})$, proving the proposition.
+
+Thus, to compute $I^k$, we first compute a pseudo-two-element representation $I = \alpha \mathfrak{a} \mathbb{Z}_L + \beta \mathfrak{b} \mathbb{Z}_L$ using Algorithm 2.3.8. We then compute $I^k = \alpha^k \mathfrak{a}^k \mathbb{Z}_L + \beta^k \mathfrak{b}^k \mathbb{Z}_K$ (or $\mathfrak{P}^k = \mathfrak{p}^s \mathbb{Z}_L + \alpha^k \mathfrak{a}^k \mathbb{Z}_L$ in the case of a prime ideal) by a binary powering method. Finally, if desired we transform this into an HNF representation as usual by doing an HNF reduction of an $n \times 2n$ pseudo-matrix. Evidently this method is much less costly than the naive method, since we simply have to compute powers of two ideals in the base field $K$, and only powers of two elements of $L$.
+
+Finally, consider the question of computing the inverse of an ideal. We proceed essentially as in [Coh0, Section 4.8.4].
+\par
+% Source PDF p. 111
+
+\noindent\textbf{Definition 2.3.16.} Let L/K be an extension of number fields. The relative different $\mathfrak{D}(L/K)$ is the ideal of $Z_{L}$ defined as the inverse of the ideal (called the relative codifferent)
+\[
+\fitvolume{$\displaystyle \mathfrak {D} (L / K) ^ {- 1} = \{x \in L, \operatorname{Tr} _ {L / K} (x \mathbb {Z} _ {L}) \subset \mathbb {Z} _ {K} \}.$}
+\]
+As in the absolute case, the relative different is an integral ideal of $Z_{L}$ whose relative norm is the relative discriminant ideal $\mathfrak{d}(L/K)$, and the prime ideals that divide $\mathfrak{D}(L/K)$ are exactly the prime ideals of L that are ramified.
+
+% Source PDF p. 112
+
+We will also need the following easy, but important, result.
+\par
+% Source PDF p. 112
+
+\noindent\textbf{Proposition 2.3.17} (Transitivity of the Different). Let L/K be a relative extension of number fields, and let k be a subfield of K (for example, k = Q). Then $\mathfrak{D}(L/k) = \mathfrak{D}(L/K)\mathfrak{D}(K/k)$.
+
+\noindent\textbf{Proof.} Let $\mathfrak{a}$ be an ideal of $L$. Using the transitivity of the trace, by definition of the codifferent, we have
+\[
+\fitvolume{$\displaystyle \begin{array}{r l} \mathfrak {a} \subset \mathfrak {D} (L / K) ^ {- 1} & \Longleftrightarrow \operatorname{Tr} _ {L / K} (\mathfrak {a}) \subset \mathbb {Z} _ {K} \\ & \Longleftrightarrow \mathfrak {D} (K / k) ^ {- 1} \operatorname{Tr} _ {L / K} (\mathfrak {a}) \subset \mathfrak {D} (K / k) ^ {- 1} \\ & \Longleftrightarrow \operatorname{Tr} _ {K / k} (\mathfrak {D} (K / k) ^ {- 1} \operatorname{Tr} _ {L / K} (\mathfrak {a})) \subset \mathbb {Z} _ {k} \\ & \Longleftrightarrow \operatorname{Tr} _ {K / k} (\operatorname{Tr} _ {L / K} (\mathfrak {D} (K / k) ^ {- 1} \mathfrak {a})) \subset \mathbb {Z} _ {k} \\ & \Longleftrightarrow \operatorname{Tr} _ {L / k} (\mathfrak {D} (K / k) ^ {- 1} \mathfrak {a}) \subset \mathbb {Z} _ {k} \\ & \Longleftrightarrow \mathfrak {D} (K / k) ^ {- 1} \mathfrak {a} \subset \mathfrak {D} (L / k) ^ {- 1} \\ & \Longleftrightarrow \mathfrak {a} \subset \mathfrak {D} (K / k) \mathfrak {D} (L / k) ^ {- 1}. \end{array}$}
+\]
+It follows that $\mathfrak{D}(L / K)^{-1} = \mathfrak{D}(K / k)\mathfrak{D}(L / k)^{-1}$, proving the proposition.
+
+As we shall see in Theorem 2.5.1, an important consequence of this proposition is the transitivity property for relative discriminants.
+
+The analog of [Coh0, Proposition 4.8.19] is the following.
+\par
+% Source PDF p. 112
+
+\noindent\textbf{Proposition 2.3.18.} Let $(\omega_i, \mathfrak{a}_i)$ be an integral pseudo-basis of $\mathbb{Z}_L$, and let $I$ be an ideal of $\mathbb{Z}_L$ given by a pseudo-matrix $(M, \mathfrak{c}_i)$, where the columns of $(M, \mathfrak{c}_i)$ give the coordinates of a pseudo-basis $(\gamma_i, \mathfrak{c}_i)$ on the $\omega_i$. If $T = (\mathrm{Tr}_{L / K}(\omega_i\omega_j))$, the pseudo-matrix $((M^t T)^{-1}, \mathfrak{c}_i^{-1})$ represents a pseudo-basis of the ideal $I^{-1}\mathfrak{D}(L / K)^{-1}$ on the $\omega_i$.
+
+\noindent\textbf{Proof.} The proof is almost identical to the absolute case. By definition of $M$, the entry of row $i$ and column $j$ in $M^t T$ is equal to $\operatorname{Tr}_{L / K}(\gamma_i\omega_j)$. If $V = (v_i)$ is a column vector with $v_i \in K$, then $V$ belongs to the image of the pseudo-matrix $((M^t T)^{-1}, \mathfrak{c}_i^{-1})$ if and only if $M^t TV$ is a vector $(x_i)$ with $x_i \in \mathfrak{c}_i^{-1}$. This implies that for all $i$,
+\[
+\fitvolume{$\displaystyle \operatorname{Tr} _ {L / K} \left(\gamma_ {i} \mathfrak {c} _ {i} \left(\sum_ {j} v _ {j} \omega_ {j}\right)\right) \subset \mathbb {Z} _ {K},$}
+\]
+hence that $\operatorname{Tr}_{L / K}(xI) \subset \mathbb{Z}_K$ with $x = \sum_{j} v_j \omega_j$. Since $xI = xI\mathbb{Z}_L$, the proposition follows. Note that, in the same way that $\mathfrak{D}(L / K)^{-1}$ is the dual of $\mathbb{Z}_L$ for the trace form, the ideal $I^{-1}\mathfrak{D}(L / K)^{-1}$ is the dual of the ideal $I$ for the trace form.
+
+% Source PDF p. 113
+
+The analog of [Coh0, Algorithm 4.8.21] is thus as follows.
+
+\noindent\textbf{Algorithm 2.3.19} (Ideal Inversion). Given a relative integral pseudo-basis $(\omega_{i},\mathfrak{a}_{i})$ of $Z_{L}$ and an integral ideal I of $Z_{L}$ given by an $n\times n$ pseudo-matrix $(M,\mathfrak{c}_{i})$ whose columns give the coordinates of a relative pseudo-basis $(\gamma_{i},\mathfrak{c}_{i})$ of I on the $\omega_{i}$, this algorithm computes the HNF of the inverse ideal $I^{-1}$.
+
+1. [Compute $\mathfrak{d}(L / K)\mathfrak{D}(L / K)^{-1}$ ] Compute the $n\times n$ matrix $T = (\mathrm{Tr}_{L / K}(\omega_i\omega_j))$. Let $\mathfrak{d}\gets \det (T)\prod_{1\leq i\leq n}\mathfrak{a}_i^2$ (this is the relative ideal-determinant $\mathfrak{d}(L / K)$ of $L$ and hence is usually available with the $\omega_{i}$ ). Finally, call $\delta_j$ the elements of $L$ whose coordinates on the $\omega_{i}$ are the columns of $T^{-1}$ (thus, $(\delta_j,\mathfrak{d}\mathfrak{a}_j^{-1})$ will be a pseudo-basis of the integral ideal $\mathfrak{d}(L / K)\mathfrak{D}(L / K)^{-1}$ ).
+
+2. [Find a pseudo-two-element representation] Using Algorithm 2.3.8, compute a pseudo-two-element representation $((\alpha, \mathfrak{a}), (\beta, \mathfrak{b}))$ of $\mathfrak{d}(L / K)\mathfrak{D}(L / K)^{-1}$ corresponding to the pseudo-basis $(\delta_j, \mathfrak{da}_j^{-1})$ computed in step 1.
+
+3. [Compute $\mathfrak{d}(L / K)\mathfrak{D}(L / K)^{-1}I$ ] Let $(N,\mathfrak{b}_i)$ be the HNF of the $n\times 2n$ pseudomatrix whose columns are the coordinates on the integral basis of the products $\gamma_{i}\alpha$ and $\gamma_{i}\beta$ with corresponding ideals $\mathfrak{c}_i\mathfrak{a}$ and $\mathfrak{c}_i\mathfrak{b}$ (this will be a pseudo-basis of $\mathfrak{d}(L / K)\mathfrak{D}(L / K)^{-1}I$ ).
+
+4. [Compute $I^{-1}$ ] Set $P \leftarrow (N^{t}T)^{-1}$. Output the HNF of the pseudo-matrix $(P, \mathfrak{ob}_{i}^{-1})$ and terminate the algorithm.
+
+The proof of this algorithm's validity is left to the reader. We have included in this algorithm one of the remarks made after [Coh0, Algorithm 4.8.21] to speed up step 3. The other remarks are also applicable here. In particular, the computations in steps 1 and 2 are independent of the ideal $I$.
+
+There exists a completely different and faster method for computing ideal inverses, both in the absolute and in the relative case, that can be used when a two-element representation is known (as we have seen in Algorithm 2.3.8, this is in general quite easy to compute). It is based on the following easy lemma.
+\par
+% Source PDF p. 113
+
+\noindent\textbf{Lemma 2.3.20.} Let $I = \alpha \mathfrak{a}\mathbb{Z}_L + \beta \mathfrak{b}\mathbb{Z}_L$ be a pseudo-two-element representation of an ideal of $L$. Then
+\[
+\fitvolume{$\displaystyle I ^ {- 1} = \left(\alpha^ {- 1} \mathfrak {a} ^ {- 1} \mathbb {Z} _ {L}\right) \cap \left(\beta^ {- 1} \mathfrak {b} ^ {- 1} \mathbb {Z} _ {L}\right).$}
+\]
+\noindent\textbf{Proof.} Indeed, by looking at valuations, it is clear that for any two ideals $I$ and $J$ in a Dedekind domain we have $(I + J)(I \cap J) = IJ$ (which is the generalization to ideals of the formula $\gcd(a, b) \operatorname{lcm}(a, b) = ab$ ). Applying this to the two ideals $\alpha^{-1} \mathfrak{a}^{-1} \mathbb{Z}_L$ and $\beta^{-1} \mathfrak{b}^{-1} \mathbb{Z}_L$ of $\mathbb{Z}_L$ and multiplying by $\alpha \beta \mathfrak{ab}$ immediately gives the desired result.
+
+The main operation which must be done is thus ideal intersection, which is computed using Algorithm 1.5.1. This gives the following algorithm.
+
+% Source PDF p. 114
+
+\noindent\textbf{Algorithm 2.3.21} (Ideal Inversion). Given a fractional ideal I of L, this algorithm computes the HNF of the inverse ideal $I^{-1}$.
+
+1. [Compute two-element] If not already in this form, using Algorithm 2.3.8 compute a pseudo-two-element representation $I = \alpha \mathfrak{a}\mathbb{Z}_L + \beta \mathfrak{b}\mathbb{Z}_L$.
+
+2. [Compute inverses] Using the present algorithm in the absolute case, using true two-element representations of $\mathfrak{a}$ and $\mathfrak{b}$, compute $I_1 \leftarrow (\mathfrak{a}^{-1}/\alpha)\mathbb{Z}_L$ and $I_2 \leftarrow (\mathfrak{b}^{-1}/\beta)\mathbb{Z}_L$.
+
+3. [Compute intersection] Using Algorithm 1.5.1, compute an HNF pseudo-basis $(\gamma_i, \mathfrak{c}_i)$ for the intersection $I_3 \leftarrow I_1 \cap I_2$.
+
+4. [Terminate] For each $i$ set $\alpha_{i} \leftarrow \alpha\beta\gamma_{i}$ and $\mathfrak{a}_{i} \leftarrow \mathfrak{abc}_{i}$, output the HNF of the pseudo-basis $(\alpha_{i}, \mathfrak{a}_{i})$ of $I^{-1}$, and terminate the algorithm.
+\par
+% Source PDF p. 114
+

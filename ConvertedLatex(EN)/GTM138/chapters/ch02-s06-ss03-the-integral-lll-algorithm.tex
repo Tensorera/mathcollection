@@ -1,0 +1,104 @@
+\subsection*{2.6.3 The Integral LLL Algorithm}
+
+If the Gram matrix of the $b_{i}$ has integral coefficients, the $\mu_{i,j}$ and the $B_{k}$ will be rational and it may be tempting to do all the computation with rational numbers. Unfortunately, the repeated GCD computations necessary for performing rational arithmetic during the algorithm slows it down considerably. There are essentially two ways to overcome this problem. The first is to do only approximate computations of the $\mu_{i,j}$ and the $B_{i}$ as mentioned above.
+
+The second is as follows. In the proof of Algorithm 2.6.3 we have introduced quantities $d_{i}$ which are clearly integral in our case, since they are equal to sub-determinants of our Gram matrix. We have the following integrality results.
+\par
+% Source PDF p. 111
+
+\par\medskip\noindent\textbf{Proposition 2.6.5.} Assume that the Gram matrix $(\mathbf{b}_i\cdot \mathbf{b}_j)$ is integral, and set
+
+\[
+\fitformula{d _ {i} = \det ((\mathbf {b} _ {r} \cdot \mathbf {b} _ {s}) _ {1 \leq r, s \leq i}) = \prod_ {1 \leq j \leq i} B _ {j}.}
+\]
+
+Then for all i and for all j < i
+
+\[
+d _ {i - 1} B _ {i} \in \mathbb {Z} \quad a n d \quad d _ {j} \mu_ {i, j} \in \mathbb {Z}.\tag{1}
+\]
+
+(2) for all $m$ such that $j < m \leq i$
+
+\[
+\fitformula{d _ {j} \sum_ {1 \leq k \leq j} \mu_ {i, k} \mu_ {m, k} B _ {k} \in \mathbb {Z}.}
+\]
+
+\par\medskip\noindent\textbf{Proof.} We have seen above that $d_i = \prod_{1 \leq k \leq i} B_k$ hence $d_{i-1}B_i = d_i \in \mathbb{Z}$. For the second statement of (1), let $j < i$ and consider the vector
+
+\[
+\fitformula{\mathbf {v} = \mathbf {b} _ {i} - \sum_ {1 \leq k \leq j} \mu_ {i, k} \mathbf {b} _ {k} ^ {*} = \mathbf {b} _ {i} ^ {*} + \sum_ {j <   k <   i} \mu_ {i, k} \mathbf {b} _ {k} ^ {*}.}
+\]
+
+From the second expression it is clear that $b_{k}^{*}\cdot v=0$ for all k such that $1\leq k\leq j$, or equivalently since the R-span of the $b_{k}^{*}\left(1\leq k\leq j\right)$ is equal to the R-span of the $b_{k}$,
+
+% Source PDF p. 112
+
+\[
+\fitformula{\mathbf {b} _ {k} \cdot \mathbf {v} = 0 \quad \text { for } \quad 1 \leq k \leq j.}
+\]
+
+For the same reason, we can write
+
+\[
+\fitformula{\mathbf {v} = \mathbf {b} _ {i} - \sum_ {1 \leq k \leq j} x _ {k} \mathbf {b} _ {k}}
+\]
+
+for some $x_{k} \in R$. Then the above equations can be written in matrix form
+
+\[
+\fitformula{\left( \begin{array}{c c c} \mathbf {b} _ {1} \cdot \mathbf {b} _ {1} & \ldots & \mathbf {b} _ {1} \cdot \mathbf {b} _ {j} \\ \vdots & \ddots & \vdots \\ \mathbf {b} _ {j} \cdot \mathbf {b} _ {1} & \ldots & \mathbf {b} _ {j} \cdot \mathbf {b} _ {j} \end{array} \right) \left( \begin{array}{c} x _ {1} \\ \vdots \\ x _ {j} \end{array} \right) = \left( \begin{array}{c} \mathbf {b} _ {i} \cdot \mathbf {b} _ {1} \\ \vdots \\ \mathbf {b} _ {i} \cdot \mathbf {b} _ {j} \end{array} \right) .}
+\]
+
+In particular, since the determinant of the matrix is equal by definition to $d_{j}$, by inverting the matrix we see that the $x_{k}$ are of the form $m_{k}/d_{j}$ for some $m_{k} \in Z$ (since the Gram matrix is integral). Furthermore, the equality $\sum_{1 \leq k \leq j} x_{k} b_{k} = \sum_{1 \leq k \leq j} \mu_{i,k} b_{k}^{*}$ shows by projection on $b_{j}^{*}$ that $x_{j} = \mu_{i,j}$, thus proving (1).
+
+For (2) we note that by what we have proved, $d_j \mathbf{v}$ is an integral linear combination of the $\mathbf{b}_k$ (in other words it belongs to the lattice), hence in particular $d_j \mathbf{v} \cdot \mathbf{b}_m \in \mathbb{Z}$ for all $m$ such that $1 \leq m \leq n$. Since $\mathbf{v} = \mathbf{b}_i - \sum_{1 \leq k \leq j} \mu_{i,k} \mathbf{b}_k^*$, we obtain (2).
+\par
+% Source PDF p. 112
+
+\par\medskip\noindent\textbf{Corollary 2.6.6.} With the same hypotheses and notations as the proposition, set $\lambda_{i,j} = d_j\mu_{i,j}$ for $j < i$ (so $\lambda_{i,j} \in \mathbb{Z}$) and $\lambda_{i,i} = d_i$. Then for $j \leq i$ fixed, if we define the sequence $u_k$ by $u_0 = \mathbf{b}_i \cdot \mathbf{b}_j$ and for $1 \leq k < j$
+
+\[
+\fitformula{u _ {k} = \frac {d _ {k} u _ {k - 1} - \lambda_ {i , k} \lambda_ {j , k}}{d _ {k - 1}},}
+\]
+
+then $u_{k} \in \mathbb{Z}$ and $u_{j-1} = \lambda_{i,j}$.
+
+\par\medskip\noindent\textbf{Proof.} It is easy to check by induction on $k$ that
+
+\[
+\fitformula{u _ {k} = d _ {k} \left(\mathbf {b} _ {i} \cdot \mathbf {b} _ {j} - \sum_ {1 \leq l \leq k} \frac {\lambda_ {i , l} \lambda_ {j , l}}{d _ {l} d _ {l - 1}}\right) = d _ {k} \left(\mathbf {b} _ {i} \cdot \mathbf {b} _ {j} - \sum_ {1 \leq l \leq k} \mu_ {i, l} \mu_ {j, l} B _ {l}\right)}
+\]
+
+and the proposition shows that this last expression is integral. We also have $u_{j - 1} = B_j d_{j - 1}\mu_{i,j} = d_j\mu_{i,j} = \lambda_{i,j}$ thus proving the corollary.
+
+Using these results, it is easy to modify Algorithm 2.6.3 so as to work entirely with integers. This leads to the following algorithm, where it is assumed that the basis is given by its Gram-Schmidt matrix. (Hence, if the basis is given in terms of coordinates, compute first the Gram-Schmidt matrix before applying the algorithm, or modify appropriately the formulas of step 1.) Essentially the same algorithm is given in [de Weg].
+
+% Source PDF p. 113
+
+\par\medskip\noindent\textbf{Algorithm 2.6.7} (Integral LLL Algorithm). Given a basis $b_{1}, b_{2}, \ldots, b_{n}$ of a lattice $(L, q)$ by its Gram matrix which is assumed to have integral coefficients, this algorithm transforms the vectors $b_{i}$ so that when the algorithm terminates, the $b_{i}$ form an LLL-reduced basis. The algorithm outputs a matrix H giving the coordinates of the LLL-reduced basis in terms of the initial basis. We will denote by $H_{i}$ the column vectors of H. All computations are done using integers only.
+
+\par\noindent\textbf{1. [Initialize]} Set $k \leftarrow 2$, $k_{\max} \leftarrow 1$, $d_{0} \leftarrow 1$, $d_{1} \leftarrow b_{1} \cdot b_{1}$ and $H \leftarrow I_{n}$.
+
+\par\noindent\textbf{2. [Incremental Gram-Schmidt]} If $k \leq k_{\max}$ go to step 3. Otherwise, set $k_{\max} \leftarrow k$ and for $j = 1, \ldots, k$ (in that order) do as follows: set $u \leftarrow \mathbf{b}_k \cdot \mathbf{b}_j$ and for $i = 1, \ldots, j - 1$ set
+
+\[
+\fitformula{u \leftarrow \frac {d _ {i} u - \lambda_ {k , i} \lambda_ {j , i}}{d _ {i - 1}}}
+\]
+
+(the result is in Z), then if j < k set $\lambda_{k,j} \leftarrow u$ and if j = k set $d_k \leftarrow u$. If $d_k = 0$, the $b_i$ did not form a basis, hence output an error message and terminate the algorithm (but see also Algorithm 2.6.8).
+
+\par\noindent\textbf{3. [Test LLL condition]} Execute Sub-algorithm REDI(k, k-1) below. If $d_{k}d_{k-2} < \frac{3}{4}d_{k-1}^{2} - \lambda_{k,k-1}^{2}$, execute algorithm SWAPI(k) below, set $k \leftarrow \max(2, k-1)$ and go to step 3. Otherwise, for l = k-2, k-3, $\ldots$, 1 execute Sub-algorithm REDI(k, l), then set $k \leftarrow k+1$.
+
+\par\noindent\textbf{4. [Finished?]} If $k \leq n$ go to step 2. Otherwise, output the transformation matrix $H \in \mathrm{GL}_n(\mathbb{Z})$ and terminate the algorithm.
+
+Sub-algorithm REDI(k,l). If $|2\lambda_{k,l}| \leq d_{l}$ terminate the sub-algorithm. Otherwise, let q be the integer nearest to $\lambda_{k,l}/d_{l}$, i.e. the quotient of the Euclidean division of $2\lambda_{k,l} + d_{l}$ by $2d_{l}$. Set $H_{k} \leftarrow H_{k} - qH_{l}$, $\lambda_{k,l} \leftarrow \lambda_{k,l} - qd_{l}$, for all i such that $1 \leq i \leq l - 1$ set $\lambda_{k,i} \leftarrow \lambda_{k,i} - q\lambda_{l,i}$ and terminate the sub-algorithm.
+
+Sub-algorithm SWAPI(k). Exchange the vectors $H_{k}$ and $H_{k-1}$, and if k > 2, for all j such that $1 \leq j \leq k-2$ exchange $\lambda_{k,j}$ with $\lambda_{k-1,j}$. Then set $\lambda \leftarrow \lambda_{k,k-1}$, $B \leftarrow (d_{k-2}d_k + \lambda^2)/d_{k-1}$, then for $i = k + 1, k + 2, \ldots k_{\max}$ set (in this order) $t \leftarrow \lambda_{i,k}$, $\lambda_{i,k} \leftarrow (d_k\lambda_{i,k-1} - \lambda t)/d_{k-1}$ and $\lambda_{i,k-1} \leftarrow t + \lambda\lambda_{i,k}/B$. Finally, set $d_{k-1} \leftarrow B$ and terminate the sub-algorithm.
+
+It is an easy exercise (Exercise 24) to check that these formulas correspond exactly to the formulas of Algorithm 2.6.3.
+
+\par\medskip\noindent\textbf{Remark.} In step 3, the fundamental LLL comparison $d_{k}d_{k-2} < \frac{3}{4}d_{k-1}^{2} - \lambda_{k,k-1}^{2}$ involves the non-integral number $\frac{3}{4}$ (it could also be 0.99). This is not really a problem since this comparison can be done any way one likes (by multiplying by 4, or using floating point arithmetic), since a roundoff error at that point is totally unimportant.
+\par
+% Source PDF p. 114
+

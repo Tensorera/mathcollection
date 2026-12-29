@@ -1,0 +1,73 @@
+\subsubsection*{4.1.11 Application to the Solution of Linear Equations and Congruences}
+
+It is easy to apply the above techniques to the solution of a system of linear equations in integers or to a system of linear congruences. For the first problem, we can use the following algorithm (which should be in [Coh0]).
+
+\noindent\textbf{Algorithm 4.1.21} (Solving Linear Systems in Integers). Given an $m \times n$ matrix P with integer entries and an m-component integral column vector B, this algorithm either says that the system of linear equations PX = B has no integral solution, or gives the general solution as a particular solution together with the general solution of the homogeneous system.
+
+1. [Compute HNF] Using an HNF algorithm, compute a unimodular $n \times n$ matrix U and a (not necessarily square) HNF matrix H such that $PU = (0|H)$, let k be the number of columns equal to 0 in the right-hand side, and write $U = (U_{1}|U_{2})$, where $U_{1}$ is an $n \times k$ and $U_{2}$ is an $(n - k) \times n$ matrix.
+
+% Source PDF p. 198
+
+2. [Compute inverse image] Using [Coh0, Algorithm 2.3.4], check whether there exists an inverse image $Z_{2}$ of Y by H (if it exists it will be unique). If it does not exist or if it does not have integral entries, the system has no solution, so terminate the algorithm.
+
+3. [Solve system] Output $X_{0} \leftarrow U_{2}Z_{2}$ as a particular solution of our linear system, the columns of the matrix $U_{1}$ as a Z-basis of the homogeneous system, and terminate the algorithm.
+
+\noindent\textbf{Proof.} The easy proof is left to the reader (Exercise 13).
+
+Consider now the similar problem with congruences. Let $P = (p_{i,j})$ be an $m \times n$ matrix with integer entries, let $(d_{1}, \ldots, d_{m})$ be a set of positive integers, and let $B = (b_{1}, \ldots, b_{m})^{t}$ be an integral column vector. We want to solve the system of m linear congruences in the n unknowns $x_{j}$
+\[
+\fitvolume{$\displaystyle \sum_ {1 \leq j \leq n} p _ {i, j} x _ {j} \equiv b _ {i} (\mathrm{mod} d _ {i}) \quad \text { for } \quad 1 \leq i \leq m.$}
+\]
+We must first give a meaning to the problem. Let
+\[
+\fitvolume{$\displaystyle \mathcal {C} = \bigoplus_ {1 \leq i \leq m} (\mathbb {Z} / d _ {i} \mathbb {Z}),$}
+\]
+and, if V is an integer column vector with m components, denote by $\overline{V}$ the image of V in C by the natural surjection from $Z^{m}$ to C. The matrix P defines a natural map from $Z^{n}$ to C which sends X to $\overline{PX}$. Since C is a finite group, the kernel of this map is a lattice in $Z^{n}$ that can therefore be represented as an HNF matrix H. If $X_{0}$ is a particular solution of our system (if it exists), the set of solutions to our system of congruences is then equal to $X_{0} + HZ$ for any integer vector Z.
+
+This solution is not completely satisfactory, however. Since we are dealing only with finite groups, we really want a finite solution set. Let d be the lowest common multiple (LCM) of the $d_{i}$, in other words the exponent of the group C. Then clearly we can ask for solution vectors modulo d; in other words, we introduce $\mathcal{B} = (\mathbb{Z}/d\mathbb{Z})^{n}$ and consider P as a map from B to C. The kernel of this map can now be computed by Algorithm 4.1.11 as a subgroup of $(\mathbb{Z}/d\mathbb{Z})^{n}$, and we can then compute its SNF in its own right, giving the solution set of the homogeneous system as a group $(A, D_{A})$, where the generators A are elements of $(\mathbb{Z}/d\mathbb{Z})^{n}$ and $D_{A} = \text{diag}(a_{1}, \ldots, a_{r})$ is a diagonal matrix in SNF such that $a_{i} \mid d$ for all i.
+
+To transform this into an algorithm, let $D = \text{diag}(d_1, \ldots, d_m)$ be the diagonal matrix of the $d_i$ (which is not in SNF in general). Using the techniques of Section 4.1.6, we proceed as follows. Let U be an $(m + n) \times (m + n)$ unimodular matrix such that $(P|D)U = (0|H)$ with H in HNF, and write $U = \begin{pmatrix} U_1 & U_2 \\ U_3 & U_4 \end{pmatrix}$. If $X = (x_1, \ldots, x_n)^t$ is a column vector representing a solution to our system of congruences, there exists another column vector
+
+% Source PDF p. 199
+
+$Y$ such that $(P|D)\left(\frac{X}{Y}\right) = B$ or, equivalently, $(P|D)U\left(\frac{Z_1}{Z_2}\right) = B$ if we set $\left(\frac{Z_1}{Z_2}\right) = U^{-1}\left(\frac{X}{Y}\right)$. Since $(P|D)U = (0|H)$, we obtain $HZ_{2} = B$. Thus, our system has a solution if and only if $H^{-1}B$ is an integral vector. The general solution to our system is thus $\left(\frac{Z_1}{Z_2}\right) = \left(\frac{Z_1}{H^{-1}B}\right)$ for an arbitrary integral vector $Z_{1}$; hence $\left(\frac{X}{Y}\right) = U\left(\frac{Z_1}{H^{-1}B}\right)$, so
+\[
+\fitvolume{$\displaystyle X = U _ {1} Z _ {1} + U _ {2} H ^ {- 1} B$}
+\]
+is the general solution in $\mathbb{Z}^n$ of our system of congruences.
+
+The vector $U_{2}H^{-1}B$ represents a particular solution to our system, while $U_{1}Z_{1}$ is the general solution of the homogeneous system. To obtain the solution as a subgroup of $\mathcal{B} = (\mathbb{Z}/d\mathbb{Z})^{n}$, as in the final step of Algorithm 4.1.11 we compute the HNF $H_{B}$ of $(U_{1}|dI_{n})$.
+
+Putting all this together gives the following algorithm.
+
+\noindent\textbf{Algorithm 4.1.22} (Linear System of Congruences). Let $\sum_{1\leq j\leq n}p_{i,j}x_j\equiv b_i$ (mod $d_{i}$ ) for $1\leq i\leq m$ be a system of $m$ linear congruences in the $n$ unknowns $x_{j}$, and let $d$ be the LCM of the $d_{i}$. This algorithm either says that the system has no solution, or gives the general solution as a particular solution together with the general solution of the homogeneous system, considered in $(\mathbb{Z}/d\mathbb{Z})^n$. We will denote by $P$ the $m\times n$ matrix of the $p_{i,j}$, by $D$ the diagonal matrix of the $d_{i}$, by $B$ the column vector of the $b_{i}$, and represent solutions to our system by column vectors $X$ with $n$ components.
+
+1. [Compute HNF of $(P|D)]$ Apply an HNF algorithm to the matrix $(P|D)$, and let $U = \begin{pmatrix} U_1 & U_2 \\ U_3 & U_4 \end{pmatrix}$ be a unimodular matrix and $H$ an HNF matrix such that $(P|D)U = (0|H)$. We can discard the matrices $U_3$ and $U_4$.
+
+2. [Test if solution] Let $Z_{2} \leftarrow H^{-1}B$. If $Z_{2}$ is not an integral vector, the system has no solution, so terminate the algorithm. Otherwise, set $X_{0} \leftarrow U_{2}Z_{2}$ (this is a particular solution to our system).
+
+3. [Terminate] Let $H_B$ be the HNF of the matrix $(U_1|dI_n)$. Output $H_B$ and terminate the algorithm (the general solution to our system in $\mathcal{B} = (\mathbb{Z}/d\mathbb{Z})^n$ will be $X_0 + H_B Z$ for an arbitrary vector $Z \in \mathcal{B}$ ).
+
+Note in particular that the number of solutions of our system modulo $d$ is either 0 (if $H^{-1}B$ is not integral) or equal to $d^n / \det(H_B)$.
+
+If we want the solution of the homogeneous system as a group in its own right, we apply Algorithm 4.1.3 to the system of generators and relations $(EH_{B}, dH_{B}^{-1})$, where E is the canonical basis of $(\mathbb{Z}/d\mathbb{Z})^{n}$.
+
+Finally, consider the problem of a combined system of linear congruences and linear equations. This simply corresponds to the choice of some $d_{i}$ equal to 0 in the congruences. We cannot directly use Algorithm 4.1.22 since the matrix $D = \text{diag}(d_{i})$ is not of maximal rank. We call such a system a mixed linear system.
+
+% Source PDF p. 200
+
+There are two ways to solve the problem. The first one is to start by solving the linear system using Algorithm 4.1.21, finding (if it exists) a particular solution plus the general solution of the homogeneous system. We then plug this into the system of congruences, giving a new system of congruences in new variables, which we can then solve using Algorithm 4.1.22. We leave the details to the reader (Exercise 14).
+
+The second method is direct and gives the following algorithm, which is only a slight modification of Algorithm 4.1.22, and we leave its proof to the reader (Exercise 15).
+
+\noindent\textbf{Algorithm 4.1.23} (Mixed Linear System). Let $\sum_{1\leq j\leq n}p_{i,j}x_j = b_i$ for $1\leq i\leq m_1$ and $\sum_{1\leq j\leq n}p_{i,j}x_j\equiv b_i$ (mod $d_{i}$ ) for $m_1 < i\leq m = m_1 + m_2$ be a system of $m_{1}$ linear equations and $m_{2}$ linear congruences in the $n$ unknowns $x_{i}$, and let $d$ be the LCM of the $d_{i}$. This algorithm either says that the system has no solution, or gives the general solution as a particular solution together with the general solution of the homogeneous system. We will denote by $P$ the $m\times n$ matrix of the $p_{i,j}$, by $D$ the diagonal matrix of the $d_{i}$, by $B$ the $m$-component column vector of the $b_{i}$, and represent solutions to our system by column vectors $X$ with $n$ components. We assume that there do exist linear equations, in other words, that there exists $(i,j)$ with $1\leq i\leq m_1$ and $1\leq j\leq n$ such that $p_{i,j}\neq 0$ (otherwise, use Algorithm 4.1.22).
+
+1. [Compute HNF of $(P|D_{0})$ ] Let $D_{0} \leftarrow \left(\frac{0}{D}\right)$ be the $m \times m_{2}$ matrix obtained by vertically concatenating an $m_{1} \times m_{2}$ zero matrix with the diagonal matrix D. Apply an HNF algorithm to the matrix $(P|D_{0})$, and let $U = \begin{pmatrix} U_{1} & U_{2} \\ U_{3} & U_{4} \end{pmatrix}$ be a unimodular matrix and H an HNF matrix such that $(P|D_{0})U = (0|H)$. We can discard the matrices $U_{3}$ and $U_{4}$. Note that the matrix H will not necessarily be square, but its columns are independent.
+
+2. [Test if solution] Using [Coh0, Algorithm 2.3.4], check whether there exists an inverse image $Z_{2}$ of B by H (if it exists, it will be unique). If it does not exist or if $Z_{2}$ is not an integral vector, the system has no solution, so terminate the algorithm. Otherwise, set $X_{0} \leftarrow U_{2}Z_{2}$ (this is a particular solution to our system).
+
+3. [Compute integer kernel] Let $P_{1} = (p_{i,j})_{1 \leq i \leq m_{1}, 1 \leq j \leq n}$ be the matrix of the linear system (obtained by extracting the first $m_{1}$ rows of P). Using an integer kernel algorithm (for example, [Coh0, Algorithm 2.4.10]), compute a matrix J whose columns give a Z-basis for the integer kernel of $P_{1}$.
+
+4. [Terminate] Let $H_{B}$ be the HNF of the matrix $(U_{1}|dJ)$. Output $H_{B}$ and terminate the algorithm (the general solution to our system in $Z^{n}$ will be $X_{0} + H_{B}Z$ for an arbitrary integer vector Z).
+\par
+

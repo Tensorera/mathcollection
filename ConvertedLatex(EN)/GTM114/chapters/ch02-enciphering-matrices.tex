@@ -1,0 +1,308 @@
+\chapter*{2 Enciphering Matrices}\addcontentsline{toc}{chapter}{2 Enciphering Matrices}\markboth{2 Enciphering Matrices}{2 Enciphering Matrices}
+% Source PDF p. 75
+
+Suppose we have an $N$-letter alphabet and want to send digraphs (two-letter blocks) as our message units. In §1 we saw how we can let each digraph correspond to an integer considered modulo $N^2$, i.e., to an element of $\mathbf{Z}/N^2\mathbf{Z}$. An alternate possibility is to let each digraph correspond to a vector, i.e., to a pair of integers $\binom{x}{y}$ with $x$ and $y$ each considered modulo $N$. For example, if we're using the 26-letter alphabet A—Z with numerical equivalents 0—25, respectively, then the digraph NO corresponds to the vector $\binom{13}{14}$. See the diagram at the top of the next page.
+
+We picture each digraph P as a point on an $N \times N$ square array. That is, we have an “xy-plane,” except that each axis, rather than being a copy of the real number line, is now a copy of $\mathbf{Z}/N\mathbf{Z}$. Just as the real $xy$-plane is often denoted $\mathbf{R}^{2}$, this $N \times N$ array is denoted $(\mathbf{Z}/N\mathbf{Z})^{2}$.
+
+% Source PDF p. 76
+
+\begin{center}\includegraphics[width=.78\linewidth,height=.42\textheight,keepaspectratio]{images/0c2aa84c9b62aad71c80cf87f65f7e144585003ab37baca96c01c39fdde3d8f0.jpg}\end{center}
+
+Once we visualize digraphs as vectors (points in the plane), we then interpret an “enciphering transformation” as a rearrangement of the $N \times N$ array of points. More precisely, an enciphering map is a 1-to-1 function from $(\mathbf{Z}/N\mathbf{Z})^{2}$ to itself.
+
+\textit{Remark.} For several centuries one of the most popular methods of encryption was the so-called “Vigenère cipher.” This can be described as follows. For some fixed k, regard blocks of k letters as vectors in $(\mathbf{Z}/NZ)^{k}$: Choose some fixed vector $b \in (\mathbf{Z}/NZ)^{k}$ (usually b was the vector corresponding to some easily remembered “key-word”), and encipher by means of the vector translation $C = P + b$ (where the ciphertext message unit C and the plaintext message unit P are k-tuples of integers modulo N). This cryptosystem, unfortunately, is almost as easy to break as a single-letter translation (see Example 1 of the last section). Namely, if one knows (or can guess) N and k, then one simply breaks up the ciphertext in blocks of k letters and performs a frequency analysis on the first letter in each block to determine the first component of b, then the same for the second letter in each block, and so on.
+
+\textit{Review of linear algebra.} We now review how one works with vectors in the real $xy$-plane and with $2 \times 2$-matrices with real entries. Recall that, given a $2 \times 2$ array of numbers
+
+\[
+\left( \begin{array}{c c} a & b \\ c & d \end{array} \right)
+\]
+
+\[
+\text { and   a   vector   in   the   plane }
+\]
+
+\[
+\binom{x}{y}
+\]
+
+(we shall write vectors as columns), one can apply the matrix to the vector to obtain a new vector, as follows:
+
+% Source PDF p. 77
+
+\[
+\left( \begin{array}{c c} a & b \\ c & d \end{array} \right) \binom{x}{y} = _ {d e f} \binom{a x + b y}{c x + d y}.
+\]
+
+For a fixed matrix, this function from one vector to another vector is called a linear transformation, meaning that it preserves sums and constant multiples of vectors. Using this notation, we can view any set of simultaneous equations of the form $ax + by = e$, $cx + dy = f$ as equivalent to a single matrix equation AX = B, where A denotes the matrix
+
+\[
+\left( \begin{array}{c c} a & b \\ c & d \end{array} \right),
+\]
+
+X denotes the vector of unknowns $\binom{x}{y}$, and B denotes the vector of constants $\binom{e}{f}$. Stated in words, the simultaneous equations can thus be interpreted as asking to find a vector which when “multiplied” by a certain known matrix gives a certain known vector. Thus, it is analogous to the simple equation ax = b, which is solved by multiplying both sides by $a^{-1}$ (assuming $a \neq 0$). Similarly, one way to solve the matrix equation AX = B is to find the inverse of the matrix A, and then apply $A^{-1}$ to both sides to obtain the unique vector solution $X = A^{-1}B$.
+
+By the inverse of the matrix A we mean the matrix which multiplies by it to give the identity matrix
+
+\[
+\left( \begin{array}{c c} 1 & 0 \\ 0 & 1 \end{array} \right)
+\]
+
+(the matrix which, when applied to any vector, keeps that vector the same). But not all matrices have inverses. It is not hard to prove that a matrix
+
+\[
+A = \left( \begin{array}{c c} a & b \\ c & d \end{array} \right)
+\]
+
+has an inverse if and only if its determinant $D =_{def} ad - bc$ is nonzero, and that its inverse in that case is
+
+\[
+\frac {1}{D} \left( \begin{array}{c c} d & - b \\ - c & a \end{array} \right) = \left( \begin{array}{c c} D ^ {- 1} d & - D ^ {- 1} b \\ - D ^ {- 1} c & D ^ {- 1} a \end{array} \right).
+\]
+
+There are three possibilities for the solutions of the system of simultaneous equations AX = B. First, if the determinant D is nonzero, then there is precisely one solution $X = \binom{x}{y}$. If D = 0, then either there are no solutions or there are infinitely many. The three possibilities have a simple geometric interpretation. The two equations give straight lines in the xy-plane. If $D \neq 0$, then they intersect in exactly one point $(x, y)$. Otherwise, they are parallel lines, which means either that they don't meet at all (the simultaneous equations have no common solution) or else that they are really the same line (the equations have infinitely many common solutions).
+
+% Source PDF p. 78
+
+Next, let us suppose that we have a bunch of vectors $X_{1} = \binom{x_{1}}{y_{1}}, \ldots, X_{k} = \binom{x_{k}}{y_{k}}$, arranged as the columns of a $2 \times k$-matrix. Then we define the matrix product
+
+\[
+A X = \left( \begin{array}{c c} a & b \\ c & d \end{array} \right) \left( \begin{array}{c c c} x _ {1} & \ldots & x _ {k} \\ y _ {1} & \ldots & y _ {k} \end{array} \right) = _ {d e f} \left( \begin{array}{c c c} a x _ {1} + b y _ {1} & \ldots & a x _ {k} + b y _ {k} \\ c x _ {1} + d y _ {1} & \ldots & c x _ {k} + d y _ {k} \end{array} \right),
+\]
+
+i.e., we simply apply the matrix A to each column vector in order, obtaining new column vectors. For example, the product of two $2 \times 2$-matrices is:
+
+\[
+\left( \begin{array}{c c} a & b \\ c & d \end{array} \right) \left( \begin{array}{c c} a ^ {\prime} & b ^ {\prime} \\ c ^ {\prime} & d ^ {\prime} \end{array} \right) = \left( \begin{array}{c c} a a ^ {\prime} + b c ^ {\prime} & a b ^ {\prime} + b d ^ {\prime} \\ c a ^ {\prime} + d c ^ {\prime} & c b ^ {\prime} + d d ^ {\prime} \end{array} \right).
+\]
+
+Similar facts hold for $3 \times 3$-matrices, which can be applied to 3-dimensional column-vectors, and so on. However, the formulas for the determinant and inverse matrix are more complicated. This concludes our brief review of linear algebra over the real numbers.
+
+Linear algebra modulo $N$. In §1, when we were dealing with single characters and enciphering maps of $\mathbf{Z} / N\mathbf{Z}$, we found that two easy types of maps to work with were:
+
+(a) “linear” maps C = aP, where a is invertible in Z/NZ;
+
+(b) “affine” maps $C = aP + b$, where $a$ is invertible in $\mathbf{Z} / N\mathbf{Z}$.
+
+We have a similar situation when our message units are digraph-vectors. We first consider linear maps. The difference when we work with $(\mathbf{Z}/N\mathbf{Z})^{2}$ rather than Z/NZ is that now instead of an integer a we need a $2\times2$-matrix, which we shall denote A. We start by giving a systematic explanation of the type of matrices we need.
+
+Let $R$ be any commutative ring, i.e., a set with multiplication and addition satisfying the same rules as in a field, except that we do not require that any nonzero element have a multiplicative inverse. For example, $\mathbf{Z} / N\mathbf{Z}$ is always a ring, but it is not a field unless $N$ is prime. We let $R^*$ denote the subset of invertible elements of $R$. For example, $(\mathbf{Z} / N\mathbf{Z})^* = \{0 < j < N \mid g.c.d.(j, N) = 1\}$.
+
+If R is a commutative ring, we let $M_{2}(R)$ denote the set of all $2 \times 2$-matrices with entries in R, with addition and multiplication defined in the usual way for matrices. We call $M_{2}(R)$ a “matrix ring over R”; $M_{2}(R)$ itself is a ring, but it is not a commutative ring, i.e., in matrix multiplication the order of the factors makes a difference.
+
+Earlier in this section, the matrices considered were the case when R = R is the ring (actually, field) of real numbers. Recall that a matrix
+
+\[
+\left( \begin{array}{c c} a & b \\ c & d \end{array} \right)
+\]
+
+with real numbers $a, b, c, d$ has a multiplicative inverse if and only if the determinant $D = ad - bc$ is nonzero, and in that case the inverse matrix is
+
+% Source PDF p. 79
+
+\[
+\left( \begin{array}{c c} D ^ {- 1} d & - D ^ {- 1} b \\ - D ^ {- 1} c & D ^ {- 1} a \end{array} \right).
+\]
+
+We have a similar situation when we work over an arbitrary ring $R$. Namely, suppose that
+
+\[
+A = \left( \begin{array}{c c} a & b \\ c & d \end{array} \right) \in M _ {2} (R)
+\]
+
+and $D = \det(A) =_{def} ad - bc$ is in $R^*$. Let $D^{-1}$ denote the multiplicative inverse of $D$ in $R$. Then
+
+\[
+\begin{array}{c} \left( \begin{array}{c c} D ^ {- 1} d & - D ^ {- 1} b \\ - D ^ {- 1} c & D ^ {- 1} a \end{array} \right) \left( \begin{array}{c c} a & b \\ c & d \end{array} \right) = \left( \begin{array}{c c} D ^ {- 1} (d a - b c) & 0 \\ 0 & D ^ {- 1} (- c b + a d) \end{array} \right) \\ = \left( \begin{array}{c c} 1 & 0 \\ 0 & 1 \end{array} \right), \end{array}
+\]
+
+and we obtain the same result
+
+\[
+\left( \begin{array}{c c} 1 & 0 \\ 0 & 1 \end{array} \right)
+\]
+
+if we multiply in the opposite order. Thus, $A$ has an inverse matrix given by the same formula as in the real number case:
+
+\[
+A ^ {- 1} = \left( \begin{array}{c c} D ^ {- 1} d & - D ^ {- 1} b \\ - D ^ {- 1} c & D ^ {- 1} a \end{array} \right).
+\]
+\par
+% Source PDF p. 79
+
+\textit{Example 1.} Find the inverse of
+
+\[
+A = \left( \begin{array}{c c} 2 & 3 \\ 7 & 8 \end{array} \right) \in M _ {2} (\mathbf {Z} / 26 \mathbf {Z}).
+\]
+
+\textit{Solution.} Here $D = 2 \cdot 8 - 3 \cdot 7 = -5 = 21$ in $\mathbf{Z}/26\mathbf{Z}$. Since $g.c.d.(21,26) = 1$, the determinant $D$ has an inverse, namely $21^{-1} = 5$. Thus,
+
+\[
+A ^ {- 1} = \left( \begin{array}{c c} 5 \cdot 8 & - 5 \cdot 3 \\ - 5 \cdot 7 & 5 \cdot 2 \end{array} \right) = \left( \begin{array}{c c} 40 & - 15 \\ - 35 & 10 \end{array} \right) = \left( \begin{array}{c c} 14 & 11 \\ 17 & 10 \end{array} \right).
+\]
+
+We check that $\begin{pmatrix}14 & 11 \\ 17 & 10\end{pmatrix}\begin{pmatrix}2 & 3 \\ 7 & 8\end{pmatrix} = \begin{pmatrix}105 & 130 \\ 104 & 131\end{pmatrix} = \begin{pmatrix}1 & 0 \\ 0 & 1\end{pmatrix}$. Here, since we are working in Z/26Z, we are using “=” to mean that the entries are congruent modulo 26.
+
+Just as in the real number case, a $2 \times 2$-matrix
+
+\[
+\left( \begin{array}{c c} a & b \\ c & d \end{array} \right)
+\]
+
+% Source PDF p. 80
+
+with entries in a ring $R$ can be multiplied by a column-vector $\binom{x}{y}$ with $x, y \in R$ to get a new vector $\binom{x'}{y'}$:
+
+\[
+\binom{x ^ {\prime}}{y ^ {\prime}} = \left( \begin{array}{c c} a & b \\ c & d \end{array} \right) \binom{x}{y} = \binom{a x + b y}{c x + d y}.
+\]
+
+This gives a “linear map” from vectors to vectors, meaning that a linear combination $\binom{k_{1}x_{1}+k_{2}x_{2}}{k_{1}y_{1}+k_{2}y_{2}}$, where $k_{1}$ and $k_{2}$ are in the ring R, is taken to $\binom{k_{1}x_{1}^{\prime}+k_{2}x_{2}^{\prime}}{k_{1}y_{1}^{\prime}+k_{2}y_{2}^{\prime}}$. The only difference with the situation earlier in our review of linear algebra is that now everything is in our ring R rather than in the real numbers.
+
+We shall want to apply all of this when our ring is $R = Z/NZ$. The next proposition will be stated in that case, although the analogous proposition is true for any R.
+
+\textit{Proposition III.2.1.} Let
+
+\[
+A = \left( \begin{array}{c c} a & b \\ c & d \end{array} \right) \in M _ {2} (\mathbf {Z} / N \mathbf {Z}) \quad \text { and   set } \quad D = a d - b c.
+\]
+
+The following are equivalent:
+
+(a) g.c.d. $(D,N)=1;$
+
+(b) A has an inverse matrix;
+
+(c) if $x$ and $y$ are not both 0 in $\mathbf{Z} / N\mathbf{Z}$, then $A\binom{x}{y} \neq \binom{0}{0}$;
+
+(d) A gives a 1-to-1 correspondence of $(\mathbf{Z} / N\mathbf{Z})^2$ with itself.
+
+\textit{Proof.} We already showed that (a) $\Longrightarrow$ (b). It suffices now to prove that (b) $\Longrightarrow$ (d) $\Longrightarrow$ (c) $\Longrightarrow$ (a).
+
+Suppose that (b) holds. Then part (d) also holds, because $A^{-1}$ gives the inverse map from $\binom{x'}{y'}$ to $\binom{x}{y}$. Next, if we have (d), then $\binom{x}{y} \neq \binom{0}{0}$ implies that $A\binom{x}{y} \neq A\binom{0}{0} = \binom{0}{0}$, and so (c) holds. Finally, we prove (c) $\Longrightarrow$ (a) by showing that (a) false $\Longrightarrow$ (c) false. So suppose that (a) is false, and set $m = g.c.d.(D,N) > 1$ and let $m' = N/m$. Three cases are possible.
+
+Case (i). If all four entries of $A$ are divisible by $m$, set $\binom{x}{y} = \binom{m'}{m'}$, to get a contradiction to (c).
+
+Case (ii). If $a$ and $b$ are not both divisible by $m$, set $\binom{x}{y} = \binom{-bm'}{am'}$. Then
+
+\[
+A \binom{x}{y} = \left( \begin{array}{c c} a & b \\ c & d \end{array} \right) \binom{- b m ^ {\prime}}{a m ^ {\prime}} = \binom{- a b m ^ {\prime} + b a m ^ {\prime}}{- c b m ^ {\prime} + d a m ^ {\prime}} = \binom{0}{D m ^ {\prime}} = \binom{0}{0},
+\]
+
+because $m|D$ and so $N = mm' | Dm!$.
+
+Case (iii). If $c$ and $d$ are not both divisible by $m$, set $\binom{x}{y} = \binom{dm'}{-cm'}$, and proceed as in case (ii). These three cases exhaust all possibilities. Thus, (a) false implies (c) false. This completes the proof of Proposition III.2.1.
+\par
+% Source PDF p. 80
+
+\textit{Example 2.} Solve the following systems of simultaneous congruences:
+
+% Source PDF p. 81
+
+(a)
+
+\[
+\begin{array}{l} 2 x + 3 y \equiv 1 \bmod 26, \\ 7 x + 8 y \equiv 2 \bmod 26; \end{array}\tag{b}
+\]
+
+\[
+\begin{array}{c} {x + 3 y \equiv 1 \bmod 26,} \\ {7 x + 9 y \equiv 2 \bmod 26;} \end{array}\tag{c}
+\]
+
+\[
+\begin{array}{c} {x + 3 y \equiv 1 \bmod 26,} \\ {7 x + 9 y \equiv 1 \bmod 26.} \end{array}
+\]
+
+\textit{Solution.} The matrix form of the system (a) is $AX \equiv B \mod 26$, where A is the matrix in Example 1, $X = \binom{x}{y}$, and $B = \binom{1}{2}$. We obtain the unique solution
+
+\[
+X \equiv A ^ {- 1} B \equiv \left( \begin{array}{c c} 14 & 11 \\ 17 & 10 \end{array} \right) \binom{1}{2} \equiv \binom{10}{11} \bmod 26.
+\]
+
+The matrix of the systems (b)-(c) does not have an inverse modulo 26, since its determinant is 14, which has a common factor of 2 with 26. However, we can work modulo 13, i.e., we can find the solution to the same congruence mod 13 and see if it gives a solution which works modulo 26. Modulo 13 we obtain
+
+\[
+\binom{x}{y} \equiv \left( \begin{array}{c c} 9 & 10 \\ 6 & 1 \end{array} \right) \binom{e}{f}
+\]
+
+(where $\binom{e}{f} = \binom{1}{2}$ in part (b) and $\binom{1}{1}$ in part (c)). This gives $\binom{x}{y} \equiv \binom{3}{8}$ and $\binom{6}{7} \mod 13$, respectively. Testing the possibilities modulo 26, we find that in part (b) there are no solutions, and in part (c) there are two solutions: $x = 6$, $y = 7$ and $x = 19$, $y = 20$.
+
+Another way to solve systems of equations (preferable sometimes, especially when the matrix is not invertible) is to eliminate one of the variables (e.g., in parts (b) and (c), one could subtract 7 times the first congruence from the second).
+
+To return to cryptography, we see from Proposition III.2.1 that we can get enciphering transformations of our digraph-vectors by using matrices $A \in M_{2}(\mathbf{Z}/NZ)$ whose determinant has no common factor with N:
+
+\[
+A = \left( \begin{array}{c c} a & b \\ c & d \end{array} \right), \qquad D = a d - b c, \qquad g. c. d. (D, N) = 1.
+\]
+
+Namely, each plaintext message unit $P = \binom{x}{y}$ is taken to a ciphertext $C = \binom{x'}{y'}$ by the rule
+
+% Source PDF p. 82
+
+\[
+C = A P, \qquad \text { i.e., } \qquad \binom{x ^ {\prime}}{y ^ {\prime}} = \left( \begin{array}{c c} a & b \\ c & d \end{array} \right) \binom{x}{y}.
+\]
+
+To decipher a message, we simply apply the inverse matrix:
+
+\[
+P = A ^ {- 1} A P = A ^ {- 1} C, \qquad \text {i.e.,}, \qquad \binom{x}{y} = \left( \begin{array}{c c} D ^ {- 1} d & - D ^ {- 1} b \\ - D ^ {- 1} c & D ^ {- 1} a \end{array} \right) \binom{x ^ {\prime}}{y ^ {\prime}}.
+\]
+\par
+% Source PDF p. 82
+
+\textit{Example 3.} Working in the 26-letter alphabet, use the matrix A in Example 1 to encipher the message unit "NO."
+
+\textit{Solution.} We have:
+
+\[
+A P = \left( \begin{array}{c c} 2 & 3 \\ 7 & 8 \end{array} \right) \binom{13}{14} = \binom{68}{203} = \binom{16}{21},
+\]
+
+and so $C = AP$ is "QV."
+
+\textit{Remark.} To encipher a plaintext sequence of k digraphs $P = P_{1}P_{2}P_{3}\cdots P_{k}$, we can write the k vectors as columns of a $2 \times k$-matrix, which we also denote P, and then multiply the $2 \times 2$-matrix A by the $2 \times k$-matrix P to get a $2 \times k$-matrix C = AP of coded digraph-vectors.
+\par
+% Source PDF p. 82
+
+\textit{Example 4.} Continue as in Example 3 to encipher the plaintext "NOANSWER."
+
+\textit{Solution.} The numerical equivalent of “NOANSWER” is the sequence of vectors $\binom{13}{14}\binom{0}{13}\binom{18}{22}\binom{4}{17}$. We have
+
+\[
+\begin{array}{r l} C = A P & = \left( \begin{array}{c c} 2 & 3 \\ 7 & 8 \end{array} \right) \left( \begin{array}{c c c c} 13 & 0 & 18 & 4 \\ 14 & 13 & 22 & 17 \end{array} \right) = \left( \begin{array}{c c c c} 68 & 39 & 102 & 59 \\ 203 & 104 & 302 & 164 \end{array} \right) \\ & = \left( \begin{array}{c c c c} 16 & 13 & 24 & 7 \\ 21 & 0 & 16 & 8 \end{array} \right), \end{array}
+\]
+
+i.e., the coded message is "QVNAYQHI."
+\par
+% Source PDF p. 82
+
+\textit{Example 5.} In the situation of Examples 3–4, decipher the ciphertext "FWMDIQ."
+
+\textit{Solution.} We have:
+
+\[
+\begin{array}{r l} P = A ^ {- 1} C & = \left( \begin{array}{c c} 14 & 11 \\ 17 & 10 \end{array} \right) \left( \begin{array}{c c c} 5 & 12 & 8 \\ 22 & 3 & 16 \end{array} \right) \\ & = \left( \begin{array}{c c c} 0 & 19 & 2 \\ 19 & 0 & 10 \end{array} \right) = \text {“ATTACK.”} \end{array}
+\]
+
+As in §1, suppose that we have some limited information from which we want to analyze how to decipher a string of ciphertext. We know that the “enemy” is using digraph-vectors in an N-letter alphabet and a linear enciphering transformation C = AP. However, we do not have the enciphering “key” — the matrix A — or the deciphering “key” — the matrix $A^{-1}$. But suppose we are able to determine two pairs of plaintext and ciphertext digraphs: $C_{1} = AP_{1}$ and $C_{2} = AP_{2}$. Perhaps we learned this information from an analysis of the frequency of occurrence of digraphs in a long string of ciphertext. Or perhaps we know from some outside source that a certain 4-letter plaintext segment corresponds to a certain 4-letter ciphertext. In that case we can proceed as follows to determine A and $A^{-1}$. We put the two columns $P_{1}$ and $P_{2}$ together into a $2 \times 2$-matrix P, and similarly for the ciphertext columns. We obtain an equation of $2 \times 2$-matrices: C = AP, in which C and P are known to us, and A is the unknown. We can solve for A by multiplying both sides by $P^{-1}$:
+
+% Source PDF p. 83
+
+\[
+A = A P P ^ {- 1} = C P ^ {- 1}.
+\]
+
+Similarly, from the equation $P = A^{-1}C$ we can solve for $A^{-1}$:
+
+\[
+A ^ {- 1} = P C ^ {- 1}.
+\]
+\par
+% Source PDF p. 83
+
+\textit{Example 6.} Suppose that we know that our adversary is using a $2 \times 2$ enciphering matrix with a 29-letter alphabet, where A—Z have the usual numerical equivalents, blank=26, ?=27, !=28. We receive the message
+\par
+

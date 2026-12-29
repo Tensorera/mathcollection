@@ -1,0 +1,482 @@
+\chapter*{Chapter 14 Hilbert's Tenth Problem}\addcontentsline{toc}{chapter}{Chapter 14 Hilbert's Tenth Problem}\markboth{Chapter 14 Hilbert's Tenth Problem}{Chapter 14 Hilbert's Tenth Problem}
+% Source PDF p. 244
+
+In his address to the International Congress of Mathematicians in Paris in 1900, Hilbert posed 23 problems that would greatly influence the course of twentieth century mathematics. His tenth problem asked for an algorithm to decide, given $f \in \mathbb{Z}[X_1, \ldots, X_n]$, a polynomial with integer coefficients, whether there are $x_1 \ldots, x_n \in \mathbb{Z}$ such that $f(\overline{x}) = 0$. Equations of this form are called Diophantine equations.
+
+There are several equivalent ways to formulate the problem. First we could ask about a system of equations $f_{1}(\overline{X}) = f_{2}(\overline{X}) = \ldots = f_{m}(\overline{X}) = 0$, but this is equivalent to asking about a single equation since the system has an integer solution if and only if $\sum f_{i}(\overline{X})^{2} = 0$ has an integer solution.
+
+We can also ask about solutions in either Z or N.
+\par
+% Source PDF p. 244
+
+\noindent\textbf{Lemma 14.1} The following are equivalent:
+
+(i) There is an algorithm to decide for any polynomial $f \in \mathbb{Z}[X_1, \ldots, X_k]$ whether $f(\overline{x}) = 0$ has an integer solution.
+
+(ii) There is an algorithm to decide for any polynomial $f \in \mathbb{Z}[X_1, \ldots, X_k]$ whether $f(\overline{x}) = 0$ has a solution in $\mathbb{N}^k$.
+
+\noindent\textit{Proof} (i)$⇒$ (ii) By Lagrange's theorem, every natural number is a sum of four squares. Let
+
+\[
+g _ {i} (X _ {i}, U _ {i}, V _ {i}, Y _ {i}, Z _ {i}) = X _ {i} - (U _ {i} ^ {2} + V _ {i} ^ {2} + Y _ {i} ^ {2} + Z _ {i} ^ {2}).
+\]
+
+Then $f(\overline{X}) = 0$ has a solution in the natural numbers if and only if
+
+\[
+f (\overline {{X}}) ^ {2} + \sum g _ {i} ^ {2} (\overline {{X}}, \overline {{U}}, \overline {{V}}, \overline {{Y}}, \overline {{Z}}) = 0
+\]
+
+has a solution in the integers.
+
+% Source PDF p. 245
+
+(ii) $\Rightarrow$ (i) For $\sigma = (\sigma_{1}, \ldots, \sigma_{n})$ a sequence of 0s and 1s, let
+
+\[
+f _ {\sigma} (X _ {1}, \dots , X _ {n}) = f ((- 1) ^ {\sigma_ {1}} X _ {1}, \dots , (- 1) ^ {\sigma_ {n}} X _ {n}).
+\]
+
+Then f has an integer zero if and only if at least one of the $f_{\sigma}$ has a zero in the natural numbers. Thus f has an integer zero if and only if $\prod f_{\sigma}$ has a zero in the natural numbers. $□$
+
+Matiyasevich [68], standing on the shoulders of Davis, Putnam, and Julia Robinson [14], showed that there is no such algorithm.
+\par
+% Source PDF p. 245
+
+\noindent\textbf{Definition 14.2} We say that $A \subseteq \mathbb{N}^m$ is Diophantine if there is a polynomial $f \in \mathbb{Z}[X_1, \ldots, X_m, Y_1, \ldots Y_n]$ for some $n$ such that
+
+\[
+\overline {{x}} \in A \Leftrightarrow \exists \overline {{y}} \in \mathbb {N} ^ {n} f (\overline {{x}}, \overline {{y}}) = 0.
+\]
+
+We say that a function $f: \mathbb{N}^k \to \mathbb{N}$ is Diophantine if it has a Diophantine graph.
+
+In other words, $A \subset \mathbb{N}^n$ is Diophantine if and only if there is an integer polynomial $f(X_1, \ldots, X_n\overline{Y}) \in \mathbb{Z}[\overline{X}, \overline{Y}]$ such that
+
+\[
+\overline {{{x}}} \in A \Leftrightarrow \exists \overline {{{y}}} f (\overline {{{x}}}, \overline {{{y}}}) = 0.
+\]
+
+It is easy to see that every Diophantine set is computably enumerable. Remarkably, the converse is also true.
+\par
+% Source PDF p. 245
+
+\noindent\textbf{Theorem 14.3} $A \subseteq \mathbb{N}^k$ is computably enumerable if and only if it is Diophantine.
+
+It follows immediately that there can be no algorithm to decide if a Diophantine equation has an integer solution. Suppose A is a non-computable computably enumerable set. There is $f(X,Y_{1},\ldots,Y_{n}) \in \mathbb{Z}[\overline{X}]$ such that $x \in A$ if and only if $\exists \overline{y} \in N^{n} f(x,\overline{y}) = 0$. If there were an algorithm to decide if Diophantine equations have natural number solutions, then we could define if $x \in A$ by asking if $f(x,\overline{Y}) = 0$ has a solution in N.
+\par
+% Source PDF p. 245
+
+\noindent\textbf{Theorem 14.3} was proved in two steps. Davis, Putnam, and Robinson [14] showed that if $y = 2^x$ is Diophantine, then any computably enumerable set is Diophantine. Indeed, they showed, roughly, that if there was any Diophantine function of exponential growth, then every computably enumerable set is Diophantine. Matiyasevich [68] then finished the proof by constructing a Diophantine function of exponential growth.
+
+In this chapter we will prove Theorem 14.3 under the assumption that $y = 2^x$ is Diophantine and give some of the background on how you can find a Diophantine function of exponential growth. An excellent presentation of the full proof can be found in [72].
+
+% Source PDF p. 246
+
+In Corollary 13.19 we proved that every computably enumerable set can be defined in N by a $\Sigma_{1}$-formula. Thus it will suffice to show that every $\Sigma_{1}$-definable set is Diophantine. We first look at the quantifier-free definable sets.
+\par
+% Source PDF p. 246
+
+\noindent\textbf{Lemma 14.4}
+
+(i) Every atomic formula defines a Diophantine set.
+
+(ii) The negation of every atomic formula defines a Diophantine set.
+
+(iii) If $A, B \subset \mathbb{N}^k$ are Diophantine, then $A \cap B$ and $A \cup B$ are Diophantine.
+
+(iv) Every quantifier-free definable set is Diophantine.
+
+(v) If $A \subseteq \mathbb{N}^{k+l}$ is Diophantine, then $\{\overline{x} \in \mathbb{N}^k : \exists \overline{y} (\overline{x}, \overline{y}) \in A\}$ is Diophantine.
+
+\noindent\textit{Proof}
+
+(i) and (ii) Suppose $A = \{\overline{x} : f(\overline{x}) = g(\overline{x})\}$, where $f, g \in \mathbb{N}[\overline{X}]$; then
+
+\[
+A = \{\overline {{x}}: \exists y f (\overline {{x}}) - g (\overline {{x}}) = 0 \} \text { and } \mathbb {N} \backslash A = \{\overline {{x}}: \exists y (f (\overline {{x}}) - g (\overline {{x}})) ^ {2} - (y + 1) = 0 \}
+\]
+
+are Diophantine.
+
+\[
+\text {   If   } A = \{\overline {{x}}: f (\overline {{x}}) <   g (\overline {{y}}) \}, \text {   then   }
+\]
+
+\[
+A = \{\overline {{x}}: \exists z f (\overline {{x}}) + z + 1 - g (\overline {{x}}) = 0 \} \text { and } \mathbb {N} \backslash A = \{\overline {{x}}: \exists z g (\overline {{x}}) + z - f (\overline {{x}}) = 0 \}
+\]
+
+are Diophantine.
+
+(iii) Suppose $A = \{\overline{x} : \exists \overline{y} f(\overline{x}, \overline{y}) = 0\}$ and $B = \{\overline{x} : \exists \overline{z} g(\overline{x}, \overline{z}) = 0\}$. Then
+
+\[
+A \cup B = \{\overline {{x}}: \exists \overline {{y}} \exists \overline {{z}} f g = 0 \}.
+\]
+
+\[
+A \cap B = \{\overline {{x}}: \exists \overline {{y}} \exists \overline {{x}} f ^ {2} + g ^ {2} = 0 \}.
+\]
+
+(iv) Claim iv) follows, by induction, from (i), (ii), and (iii).
+
+(v) Clear.
+
+The remaining obstacle to proving that every $\Sigma_{1}$-definable set is Diophantine is proving that the Diophantine sets are closed under bounded universal quantification, i.e., we need to know that if A is Diophantine, then so is $\{(\overline{x},z):\forall y<z(\overline{x},y,z)\in A\}$. We will prove this assuming $y=2^{x}$ is Diophantine. We begin by showing that some other important functions are Diophantine.
+\par
+% Source PDF p. 246
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 14.5}
+
+(a) Let $\mathrm{quo}(x,y)$ and $\mathrm{rem}(x,y)$ be, respectively, the quotient and the remainder when $x$ is divided by $y$, i.e., $x = \mathrm{quo}(x,y)y + \mathrm{rem}(x,y)$ and $0 \leq \mathrm{rem}(x,y) < y$. Show that quo and rem are Diophantine functions.
+
+% Source PDF p. 247
+
+(b) Show that $x \equiv y \mod z$ is Diophantine.
+
+\end{exercise}
+\par
+% Source PDF p. 247
+
+\noindent\textbf{Lemma 14.6} Assume that $y = 2^{x}$ is Diophantine, then so are:
+
+\[
+(i) z = x ^ {y}.
+\]
+
+$(ii)\ z = \binom{x}{y}.$
+
+(iii) $y = x!$.
+
+\noindent\textit{Proof}
+
+(i) For y > 1,
+
+\[
+2 ^ {x y} \equiv x \bmod (2 ^ {x y} - x)
+\]
+
+\[
+(2 ^ {x y}) ^ {y} \equiv x ^ {y} \bmod (2 ^ {x y} - x)
+\]
+
+\[
+2 ^ {x y ^ {2}} \equiv x ^ {y} \bmod (2 ^ {x y} - x).
+\]
+
+But $x^{y} < 2^{xy} - x$ for y > 1 and $x^{y}$ is the remainder when $2^{xy^{2}}$ is divided by $2^{xy} - x$. Thus $z = x^{y}$ if and only if
+
+\[
+\exists u \exists v \left[ u = 2 ^ {x y ^ {2}} \wedge v = 2 ^ {x y} \wedge z = \mathrm{quo} (u, v - x) \right],
+\]
+
+and if $y = 2^x$ is Diophantine so is $z = x^y$.
+
+(ii) For any M,
+
+\[
+(1 + M) ^ {x} = \sum_ {i = 0} ^ {x} {\binom {x} {i}} M ^ {i}.
+\]
+\par
+% Source PDF p. 247
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 14.7} Suppose $M = 2^x$. Show that
+
+\[
+\sum_ {i = 0} ^ {n} \binom {x} {i} M ^ {i} <   M ^ {n}
+\]
+
+for all $n \leq x$.
+
+\end{exercise}
+
+Suppose $M = 2^{x}$. Note that
+
+\[
+(1 + M) ^ {x} = u + \binom {x} {y} M ^ {y} + v M ^ {y + 1}
+\]
+
+for some $0 \leq u < M^y$ and some $v$. Thus $z = \binom{x}{y}$ if and only if
+
+\[
+\exists M \exists u [ M = 2 ^ {x} \wedge u <   M ^ {y} \wedge z \equiv (1 + M) ^ {x} \bmod M ^ {y + 1} ].
+\]
+
+% Source PDF p. 248
+
+Using the fact that $y = 2^x$ and $z = x^y$ is Diophantine, we see that so is $z = \binom{x}{y}$.
+
+(iii) For any a > x,
+
+\[
+\begin{array}{c} x! \binom {a} {x} = a (a - 1) \dots (a - (x - 1)) <   a ^ {x} = a (a - 1) \\ \dots (a - (x - 1)) \frac {a}{(a - 1)} \dots \frac {a}{a - (x - 1)}. \end{array}
+\]
+
+Thus
+
+\[
+a ^ {x} <   x! \binom {a} {x} \frac {1}{(1 - \frac {1}{a}) \cdots (1 - \frac {x - 1}{a})}.
+\]
+\par
+% Source PDF p. 248
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 14.8} Show by induction that if $0 < w_{i} < 1$ for $i = 1, \ldots, n$, then $\prod(1 - w_{i}) \geq 1 - \sum w_{i}$.
+
+\end{exercise}
+
+Thus
+
+\[
+\begin{array}{c} \frac {1}{(1 - \frac {1}{a}) \cdots (1 - \frac {x - 1}{a})} \leq \frac {1}{1 - \sum_ {i = 1} ^ {x - 1} \frac {i}{a}} \\ = \frac {1}{1 - \frac {x (x - 1)}{2 a}}. \end{array}
+\]
+\par
+% Source PDF p. 248
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 14.9} Suppose $a > x^{2}$. Prove that
+
+\[
+{\frac {1}{1 - \frac {x (x - 1)}{2 a}}} <   1 + {\frac {x ^ {2}}{a}}.
+\]
+
+\end{exercise}
+
+Thus, if $a > x^{2}$,
+
+\[
+x! \binom{a}{x} <   a ^ {x} <   x! \binom{a}{x} \left(1 + \frac {x ^ {2}}{a}\right) = x! \binom{a}{x} + \frac {x ^ {2} x !}{a} \binom{a}{x}.
+\]
+
+Finally, choose $a = 2x^{x + 2}$. Then $\frac{x^2x!}{a} < 1$. It follows that $x!$ is the quotient when $a^x$ is divided by $\binom{a}{x}$.
+
+This gives a Diophantine definition of $y = x!$
+
+\[
+\exists z \exists w \left[ z = 2 x ^ {x + 2} \wedge w = \binom{a}{x} \wedge y = \mathrm{rem} (z, w) \right].
+\]
+
+% Source PDF p. 249
+
+The next lemma is a generalization of Lemma 14.6 (iii). We refer to [72] 5.19 for a proof.
+\par
+% Source PDF p. 249
+
+\noindent\textbf{Lemma 14.10} Suppose $y = 2^x$ is Diophantine. Then for any $a$ and $b$, $y = \prod_{i=1}^{x}(a + bi)$ is Diophantine.
+
+The main step to eliminating bounded universal quantifiers will be showing that
+
+\[
+\forall z \leq u \exists y _ {1} \leq v \dots \exists y _ {n} \leq v f (\overline {{x}}, \overline {{y}}, z, u) = 0
+\]
+
+is Diophantine for $f \in Z[\overline{X}, \overline{Y}, Z, U]$. We will need the following exercise.
+\par
+% Source PDF p. 249
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 14.11} Let $f$ be as above. There is $g \in \mathbb{Z}[\overline{X}, U, V]$ such that for all $\overline{x}, u, v, z \leq u$, and $\overline{y} \leq v$:
+
+(i) $g(\overline{x}, u, v) \geq u.$
+
+(ii) $g(\overline{x}, u, v)) \geq v.$
+
+(iii) $|f(\overline{x},\overline{y},z,u)|\leq g(\overline{x},u,v).$
+
+\end{exercise}
+\par
+% Source PDF p. 249
+
+\noindent\textbf{Lemma 14.12} Let f and g be as above. Fix $\overline{x}$, u, and v. Let
+
+\[
+M = g (\overline {{x}}, u, v)!.
+\]
+
+Choose N such that
+
+\[
+1 + (N + 1) M = \prod_ {i = 0} ^ {u} (1 + (i + 1) M).
+\]
+
+Then
+
+\[
+\forall z \leq u \exists y _ {1} \leq v \dots \exists y _ {n} \leq v f (\overline {{x}}, \overline {{y}}, z, u) = 0
+\]
+
+if and only if there are $a_1, \ldots, a_m$ such that for all $0 \leq i \leq n$
+
+\[
+1 + (N + 1) M | \prod_ {j = 0} ^ {v} (a _ {i} - j)
+\]
+
+and
+
+\[
+f (y, N, \overline {{x}}, \overline {{a}}) \equiv 0 \bmod (1 + (N + 1) M).
+\]
+
+Before proving the lemma, we show that, assuming $y = 2^{x}$ is Diophantine, the Diophantine sets are closed under bounded universal quantification. Suppose $f(\overline{X}, \overline{Y}, Z, U)$ is a polynomial with integer coefficients. We want to know that
+
+% Source PDF p. 250
+
+\[
+\forall z \leq u \exists \overline {{y}} f (\overline {{x}}, \overline {{y}}, z, u) = 0
+\]
+
+is Diophantine. We first note that
+
+\[
+\forall z \leq u \exists \overline {{y}} f (\overline {{x}}, \overline {{y}}, z, u) = 0 \Leftrightarrow \exists v \forall z <   u \exists y _ {1} \leq v \dots \exists y _ {n} \leq v f (\overline {{x}}, \overline {{y}}, z, u) = 0.
+\]
+
+By the lemma, the right-hand side is equivalent to $\exists v\exists M\exists N\exists\overline{a}$ such that:
+
+(i) $M = g(\overline{x}, u, v)!$.
+
+(ii) $1 + (N + 1)M = \prod_{i=0}^{u}(1 + (i + 1)M)$.
+
+(iii) $1 + (N + 1)M|\prod_{j = 0}^{v}(a_{1} - j),\ldots ,1 + (N + 1)M|\prod_{j = 0}^{y}(a_{n} - j).$
+
+(iv) $f(\overline{x}, \overline{a}, N, u) \equiv 0 \mod (1 + (N + 1)M).$
+
+Assuming $y = 2^{x}$ is Diophantine, each of (i)–(iv) is Diophantine. Thus the right-hand side is Diophantine.
+
+\noindent\textit{Proof} of Lemma 14.12
+
+($⇒$) Note that
+
+\[
+\prod_ {i = 0} ^ {u} (1 + (i + 1) M) \equiv 1 \bmod M.
+\]
+
+Thus there is an $N$ such that
+
+\[
+1 + (N + 1) M = \prod_ {i = 0} ^ {u} (1 + (i + 1) M).
+\]
+
+Claim The numbers $1 + M, 1 + 2M, \ldots, 1 + (u + 1)M$ are relatively prime.
+
+Suppose for contradiction that $p$ is a prime with $p|1 + iM$ and $p|1 + jM$, where $i < j \leq u$. Then $p \nmid M$ and $p|(j - i)M$. Thus $p|(j - i)$. In particular $p < u \leq g(\overline{x}, u, v)$. Thus $p|g(\overline{x}, u, v)! = M$, a contradiction.
+
+For all $z \leq u$, we can find $y_{z,1}, \ldots, y_{z,n} \leq v$ such that
+
+\[
+f (\overline {{x}}, y _ {z, 1}, \dots , y _ {z _ {n}}, z, u) = 0.
+\]
+
+By the Chinese Remainder Theorem 13.13, for $1 \leq i \leq n$ we can find $a_i$ such that
+
+\[
+a _ {i} \equiv y _ {z, i} \bmod (1 + (z + 1) M)
+\]
+
+for $0 \leq z \leq u$. Without loss of generality, we may assume all $a_i > v$. In particular, $a_i > y_{z,i}$ for all $z$.
+
+Since $1 + (z + 1)M|a_i - y_{z,i}$ for all $z$ and $i$, all $y_{z_i} \leq u$ and $1 + M, \ldots, 1 + (u + 1)M$ are relatively prime
+
+% Source PDF p. 251
+
+\[
+1 + (N + 1) M | \prod_ {j = 0} ^ {u} (a _ {i} - j),
+\]
+
+as desired.
+
+For $0 \leq z \leq u$,
+
+\[
+1 + (z + 1) M | 1 + (N + 1).
+\]
+
+Therefore
+
+\[
+1 + (z + 1) M | (N - z) M
+\]
+
+and
+
+\[
+1 + (z + 1) M | N - z
+\]
+
+since $1 + (z + 1)M$ and $M$ are relatively prime. Thus $z \equiv N \bmod (1 + (z + 1)M)$. It follows that
+
+\[
+f (\overline {{x}}, y _ {z, 1}, \dots , y _ {z _ {n}}, z, u) \equiv f (\overline {{x}}, a _ {1}, \dots , a _ {m}, N, u) \bmod (1 + (z + 1) M)
+\]
+
+and
+
+\[
+f (\overline {{x}}, a _ {1}, \dots , a _ {m}, N, u) \equiv 0 \bmod (1 + (z + 1) M)
+\]
+
+for all $0 \leq z \leq u$. Since $1 + M, \ldots, 1 + (u + 1)M$ are relatively prime,
+
+\[
+f (\overline {{x}}, a _ {1}, \dots , a _ {m}, N, u) \equiv 0 \bmod (1 + (N + 1) M),
+\]
+
+as desired.
+
+$(\Leftarrow)$ For all $z \leq u$, let $p_z$ be a prime with $p_z|1 + (N + 1)M$. We know $p_z \nmid M$, and $M = g(\overline{x}, u, v)!$. Thus $p_z > M > v$.
+
+Since $1 + M, \ldots, 1 + (u + 1)M$ are relatively prime, $p_0, \ldots, p_u$ are distinct. As each $p_z|1 + (N + 1)M$,
+
+\[
+p _ {z} | \prod_ {j = 0} ^ {v} (a _ {i} - j),
+\]
+
+and there is some $j \leq v$ such that $a_i \equiv j \bmod (p_z)$. Let $y_{z,i}$ be the remainder when $a_i$ is divided by $p_z$. We must have $y_{z,i} \leq v$.
+
+Since $p_z|1 + (z + 1)M, p_z|1 + (N + 1)M$ and $p_z$ does not divide $M$, we must have $z \equiv N \bmod(p_z)$. Thus
+
+% Source PDF p. 252
+
+\[
+f (\overline {{x}}, y _ {z, 1}, \dots , y _ {z, n}, z, u) \equiv f (\overline {{x}}, a _ {1}, \dots , a _ {n}, N, u) \equiv 0 \bmod (p _ {z}).
+\]
+
+But
+
+\[
+| f (\overline {{x}}, y _ {z, 1}, \ldots , y _ {z, n}, z, u) | \leq g (\overline {{x}}, u, v) <   M <   p _ {z}.
+\]
+
+Thus
+
+\[
+f (\overline {{x}}, y _ {z, 1}, \ldots , y _ {z, n}, z, u) = 0.
+\]
+
+Thus, assuming $y = 2^{x}$ is Diophantine, we have proved that the Diophantine sets contain the quantifier-free definable sets and are closed under union and intersection, bounded universal quantification, and existential quantification. In other words, every $\Sigma_{1}$-definable set is Diophantine. Clearly all Diophantine sets are $\Sigma_{1}$-definable. Thus the Diophantine sets are exactly the $\Sigma_{1}$-definable sets, and we showed in Corollary 13.19 that the $\Sigma_{1}$-definable sets are exactly the computably enumerable sets. Thus the Diophantine sets are exactly the computably enumerable sets.
+
+The existence of a universal computably enumerable set leads us to an interesting conclusion. Suppose $U \subset N^{2}$ is universal computably enumerable, i.e., U is computably enumerable, and for every computably enumerable set $A \subseteq N$, there is an $\widehat{e}$ such that $A = \{x : (\widehat{e}, x) \in U\}$. Thus there is a polynomial $f(X, Y, Z_{1}, \ldots, Z_{m})$ with integer coefficients such that
+
+\[
+(n, x) \in U \Leftrightarrow \exists \overline {{z}} f (n, x, \overline {{z}}) = 0 \}
+\]
+
+and
+
+\[
+A = \{x: \exists \overline {{z}} f (\widehat {e}, x, \overline {{z}}) = 0 \}.
+\]
+
+In particular, every computably enumerable set can be defined as a Diophantine set where the Diophantine equation has $m+1$ variables and degree $\deg(f)$. Thus, there is an M such that asking if Diophantine equations in M variables are already an undecidable problem. How many variables do we need? Matiyasevich and Robinson showed that the original proof could be done with 13 variables. Matiyasevich later reduced that to 9. There is no good guess for what the optimal bound might be. It is suspected that the two-variable case might be decidable, but proofs of that would require major advances in number theory. One could also ask how sharply we can bound the degree of the polynomial in our Diophantine definition. Here, Skolem in the 1920s had already shown that, at the cost of adding extra variables, you can always reduce to a degree 4 polynomial.
+
+\footnotetext[1]{Kreisel, in his review [55] of [14], expressed skepticism that one could reduce all questions about Diophantine equations to ones of a bounded degree and thought this was evidence their program would fail.}
+\par
+

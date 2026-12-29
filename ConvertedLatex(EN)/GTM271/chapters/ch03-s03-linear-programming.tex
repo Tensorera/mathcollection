@@ -1,0 +1,42 @@
+\section*{3.3 Linear Programming}\addcontentsline{toc}{section}{3.3 Linear Programming}
+% Source PDF p. 102
+
+Linear programming is the problem of maximizing a linear function subject to a finite number of linear constraints. Given a matrix $A \in R^{m \times n}$ and vectors $c \in R^{n}$, $b \in R^{m}$, the dual of the linear programming problem $\max\{cx : Ax \leq b\}$ is the problem $\min\{ub : uA = c, u \geq 0\}$. Next we derive the fundamental theorem of linear programming, stating that the optimum values of the primal and dual problems coincide whenever both problems have a feasible solution. This property is called strong duality.
+\par
+% Source PDF p. 103
+
+\textbf{Theorem 3.7} (Linear Programming Duality). Given a matrix $A \in \mathbb{R}^{m \times n}$ and vectors $c \in \mathbb{R}^n$, $b \in \mathbb{R}^m$, let $P := \{x : Ax \leq b\}$ and $D := \{u : uA = c, u \geq 0\}$. If $P$ and $D$ are both nonempty, then
+
+\[
+\max \{c x: A x \leq b \} = \min \{u b: u A = c, u \geq 0 \},\tag{3.4}
+\]
+
+and there exist $x^{*} \in P$ and $y^{*} \in D$ such that $cx^{*} = u^{*}b$.
+
+\emph{Proof.} For every $x \in P$ and $u \in D$, we have $cx = uAx \leq ub$, where the equality follows from uA = c and the inequality follows from $u \geq 0$, $Ax \leq b$. Hence $\max\{cx : x \in P\} \leq \min\{ub : u \in D\}$. Since $D \neq \emptyset$, this also implies that $\max\{cx : x \in P\}$ is bounded.
+
+Note that $\max\{cx : x \in P\} = \max\{z : z - cx \leq 0, Ax \leq b\}$. Apply Fourier's method to the system $z - cx \leq 0$, $Ax \leq b$, to eliminate the variables $x_{1}, \ldots, x_{n}$. The result is a system $\bar{a}z \leq \bar{b}$ in the variable z, where $\bar{a}$ and $\bar{b}$ are vectors. We may assume that the entries of $\bar{a}$ are $0, \pm1$. By Theorem 3.1, $\max\{z : z - cx \leq 0, Ax \leq b\} = \max\{z : \bar{a}z \leq \bar{b}\}$, and there exists $x^{*} \in P$ such that $cx^{*}$ achieves the maximum. Since $\max\{z : \bar{a}z \leq \bar{b}\}$ is bounded, at least one entry of $\bar{a}$ equals 1, and $\max\{z : \bar{a}z \leq \bar{b}\} = \min_{i: \bar{a}_{i}=1} \bar{b}_{i}$. Let h be an index achieving the minimum in the previous equation. By Remark 3.2(iii), inequality $z \leq \bar{b}_{h}$ is a nonnegative combination of the $m+1$ inequalities $z - cx \leq 0$, $Ax \leq b$. Thus there exists a nonnegative vector $(u_{0}, u^{*}) \in \mathbb{R}_{+} \times \mathbb{R}_{+}^{m}$ such that $u_{0} = 1$, $(u_{0}, u^{*})\binom{-c}{A} = 0$ and $u^{*}b = \bar{b}_{h}$. It follows that $u^{*} \in D$ and $u^{*}b = \max\{cx : x \in P\}$.
+\par
+% Source PDF p. 103
+
+\textbf{Theorem 3.8} (Complementary Slackness). Given a matrix $A \in \mathbb{R}^{m \times n}$ and vectors $c \in \mathbb{R}^n$, $b \in \mathbb{R}^m$, let $P := \{x : Ax \leq b\}$ and $D := \{u : uA = c, u \geq 0\}$. Given $x^* \in P$ and $u^* \in D$, $x^*$ and $u^*$ are optimal solutions for the primal and dual problem $\max\{cx : x \in P\}$ and $\min\{ub : u \in D\}$, respectively, if and only if the following complementary slackness conditions hold
+
+\[
+u _ {i} ^ {*} (a ^ {i} x ^ {*} - b _ {i}) = 0 \text {   for   } i = 1, \ldots , m.
+\]
+
+\emph{Proof.} We have that $cx^{*} = u^{*}Ax^{*} \leq u^{*}b$, and by Theorem 3.7 equality holds if and only if $x^{*}$ and $u^{*}$ are optimal solutions for $\max\{cx : x \in P\}$ and $\min\{ub : u \in D\}$. Since $a^{i}x^{*} \leq b_{i}$ and $u_{i}^{*} \geq 0$, equality holds if and only if, for $i = 1, \ldots, m$, $u_{i}^{*}(a^{i}x^{*} - b_{i}) = 0$. $\square$
+
+Here is another consequence of Farkas' lemma:
+\par
+% Source PDF p. 103
+
+\textbf{Proposition 3.9.} Let $P := \{x : Ax \leq b\}$ and $D := \{u : uA = c, u \geq 0\}$, and suppose $P \neq \emptyset$. Then $\max \{cx : x \in P\}$ is unbounded if and only if $D = \emptyset$. Equivalently, $\max \{cx : x \in P\}$ is unbounded if and only if there exists a vector $\bar{y}$ such that $A\bar{y} \leq 0$ and $c\bar{y} > 0$.
+
+% Source PDF p. 104
+
+\emph{Proof.} By Farkas' lemma (Theorem 3.5), $D = \emptyset$ if and only if there exists a vector $\bar{y}$ such that $A\bar{y} \leq 0$ and $c\bar{y} > 0$. If $D \neq \emptyset$, then by Theorem 3.7 $\max \{cx : x \in P\} = \min \{ub : u \in D\}$, therefore $\max \{cx : x \in P\}$ is bounded. Conversely, assume $D = \emptyset$. Given $\bar{x} \in P$ and $\bar{y}$ such that $A\bar{y} \leq 0$ and $c\bar{y} > 0$, it follows that $\bar{x} + \lambda\bar{y} \in P$ for every $\lambda \geq 0$ and $\lim_{\lambda \to +\infty} c(\bar{x} + \lambda\bar{y}) = +\infty$. Thus $\max \{cx : x \in P\}$ is unbounded.
+
+\textbf{Remark 3.10.} Let $P := \{x : Ax \leq b\}$. Define $\max\{cx : x \in P\}$ to be $-\infty$ when $P = \emptyset$ and $+\infty$ when the problem is unbounded; similarly $\min\{cx : x \in P\} = +\infty$ when $P = \emptyset$ and $-\infty$ when this minimization problem is unbounded. Then, for $P := \{x : Ax \leq b\}$ and $D := \{u : uA = c, u \geq 0\}$, the duality equation $\max\{cx : x \in P\} = \min\{ub : u \in D\}$ holds in all cases except when $P$ and $D$ are both empty.
+\par
+

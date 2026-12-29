@@ -1,0 +1,270 @@
+\section*{13.3 The Radon Transform and the Fourier transform}\addcontentsline{toc}{section}{13.3 The Radon Transform and the Fourier transform}
+% Source PDF p. 339
+
+The Radon transform is defined by
+
+\[
+Q (k, p) = \int_ {L} q (x _ {1}, x _ {2}) d \tau ,
+\]
+
+where the integral is taken along a line L with direction determined by the unit vector $\mathbf{k} = \left(\frac{1}{\sqrt{1+k^{2}}}, \frac{k}{\sqrt{1+k^{2}}}\right)$, at a distance p from the origin, and $\tau$ is a parameter on this line; see Figure 13.4. This transform plays a fundamental role in the mathematical formulation of computerized tomography (CT): the reconstruction of a function from the knowledge of its line integrals, irrespective of the particular field of application. The most prominent application of CT is in diagnostic radiology. Here a cross section of the human body is scanned by a thin X-ray beam whose intensity loss is recorded by a detector and processed by a computer to produce a two-dimensional image that in turn is displayed on a screen.
+
+A simple physical model is as follows; see Figure 13.5. Let $f(x_{1}, x_{2})$ be the X-ray attenuation coefficient of the tissue at the point $\mathbf{x} = (x_{1}, x_{2})$. This means that X-ray traversing a small distance $\Delta\tau$ along the line L suffers the relative intensity loss
+
+% Source PDF p. 340
+
+\begin{center}\includegraphics[width=.62\linewidth,height=.34\textheight,keepaspectratio]{images/ae9f0dd4e7d1b112ff00508bca8b91cb9343779ae29267ba5bb6e374aed0a839.jpg}\end{center}
+
+\par\noindent\textbf{Fig. 13.4} Line L, distance p
+
+\[
+\frac {\Delta I}{I} = - f (x _ {1}, x _ {2}) \Delta \tau .
+\]
+
+Let $I_{0}$ and $I_{1}$ be the initial and final intensities of the beam, before and after leaving the body, respectively. In the limit $\Delta\tau \rightarrow 0$, it follows from the above equation that
+
+\[
+\frac {I _ {1}}{I _ {0}} = e ^ {- \int_ {L} f (x _ {1}, x _ {2}) d \tau},
+\]
+
+that is, the scanning process determines an integral of the function $f(x_{1}, x_{2})$ along each line L. Given all these integrals, one wishes to reconstruct the function f.
+
+\begin{center}\includegraphics[width=.62\linewidth,height=.34\textheight,keepaspectratio]{images/cc330bf2927a6765cbd5b4bcd99d443d5a7cf10b244d2b46f4146d2cb99a2f96.jpg}\end{center}
+
+\par\noindent\textbf{Fig. 13.5} Simple physical model of CT
+
+Let $\mathbf{k}=(1/\sqrt{1+k^{2}},k/\sqrt{1+k^{2}})$ be a unit vector along L and let $k^{\perp}$ be the unit vector orthogonal to k, that is, $k^{\perp}=(-k/\sqrt{1+k^{2}},1/\sqrt{1+k^{2}})$. Then any point $\mathbf{x}=(x_{1},x_{2})$ can be written as $x=pk^{\perp}+\tau k$. For fixed k and p, we write
+
+% Source PDF p. 341
+
+\[
+x _ {1} (\tau) = \frac {\tau - p k}{\sqrt {1 + k ^ {2}}}; x _ {2} (\tau) = \frac {\tau k + p}{\sqrt {1 + k ^ {2}}}.
+\]
+
+Note that as $\tau$ varies, $\mathbf{x} = (x_{1}(\tau), x_{2}(\tau))$ moves along the line as depicted in Figure 13.5. Therefore the Radon transform can also be written as
+
+\[
+\widetilde {q} (k, p) = \int_ {- \infty} ^ {\infty} q \left(\frac {\tau - p k}{\sqrt {1 + k ^ {2}}}, \frac {\tau k + p}{\sqrt {1 + k ^ {2}}}\right) d \tau .\tag{13.3.1}
+\]
+
+Along the line of integration in (13.3.1), the derivative of a function $\mu (\tau)$ is
+
+\[
+\frac {d \mu}{d \tau} = \frac {1}{\sqrt {1 + k ^ {2}}} \left[ \frac {\partial \mu}{\partial x _ {1}} + k \frac {\partial \mu}{\partial x _ {2}} \right],
+\]
+
+so in order to calculate $\widetilde{q}$ in (13.3.1), we are led to the partial differential equation
+
+\[
+\frac {\partial \mu}{\partial x _ {1}} + k \frac {\partial \mu}{\partial x _ {2}} = q (x _ {1}, x _ {2}).\tag{13.3.2}
+\]
+
+Then
+
+\[
+\widetilde {q} (k, p) = \sqrt {1 + k ^ {2}} \cdot \mu (x _ {1} (t), x _ {2} (\tau)) \bigg | _ {- \infty} ^ {\infty}.\tag{13.3.3}
+\]
+
+As we shall see, equation (13.3.2) leads naturally to a Riemann–Hilbert problem. Let us begin with a simpler model, the differential equation
+
+\[
+\frac {d \mu}{d x} (x) - i k \mu = \sqrt {1 + k ^ {2}} q (x), \quad - \infty <   x <   \infty , k \in \mathbb {C}.\tag{13.3.4}
+\]
+
+Assuming that q and $q_{x}$ belong to $L^{1}$, we have the following particular solutions:
+
+\[
+\begin{array}{l} \mu^ {+} (x, k) = \int_ {- \infty} ^ {x} q (\xi) e ^ {i k (x - \xi)} d \xi , \\ \mu^ {-} (x, k) = - \int_ {x} ^ {\infty} q (\xi) e ^ {i k (x - \xi)} d \xi . \end{array}\tag{13.3.5}
+\]
+
+We define a solution of (13.3.4) by
+
+\[
+\mu (x, k)   =   \left\{ \begin{array}{l l} \mu^ {+} (x, k), & \quad k _ {I}   \geq   0, \\ \mu^ {-} (x, k), & \quad k _ {I}   \leq   0, \end{array} \right. \quad k   =   k _ {R} + i k _ {I}.\tag{13.3.6}
+\]
+
+Taking into account (13.3.5), it is readily seen that $\mu^{+}$ is holomorphic in the upper half-plane ( $k_{I}>0$ ) and $\mu^{-}$ is holomorphic in the lower half-plane ( $k_{I}<0$ ). Furthermore, the large x behavior of both $\mu^{+}$ and $\mu^{-}$ is uniquely determined by $\widehat{q}(k)$, which is defined by
+
+% Source PDF p. 342
+
+\[
+\widehat {q} (k) = \int_ {- \infty} ^ {\infty} q (x) e ^ {- i k x} d x, \quad k \in \mathbb {R}.\tag{13.3.7}
+\]
+
+Indeed,
+
+\[
+\lim _ {x \to - \infty} \left(e ^ {- i k x} \mu^ {-}\right) = - \widehat {q} (k), \quad \lim _ {x \to \infty} \left(e ^ {- i k x} \mu^ {+}\right) = \widehat {q} (k).\tag{13.3.8}
+\]
+
+Equation (13.3.7) defines $\widehat{q}$ in terms of q. To invert this relationship we will formulate the problem as a Riemann–Hilbert problem. Taking the difference of the two equations in (13.3.5), we have
+
+\[
+\mu^ {+} (x, k) - \mu^ {-} (x, k) = e ^ {- i k x} \widehat {q} (k), \quad k \in \mathbb {R}.\tag{13.3.9}
+\]
+
+By integrating by parts, it can be seen from (13.3.5) that
+
+\[
+\mu = O \left(\frac {1}{k}\right) \quad \text { as } k \to \infty .
+\]
+
+Then equation (13.3.9), with $\mu \to 0$ as $k \to \infty$, defines a Riemann-Hilbert problem for the function $\mu(x, k)$; see (13.2.4) and the following remark. The solution is given by
+
+\[
+\mu (x, k) = \frac {1}{2 \pi i} \int_ {- \infty} ^ {\infty} \frac {e ^ {i x l} \widehat {q} (l)}{l - k} d l, \quad k \in \mathbb {C}.\tag{13.3.10}
+\]
+
+Given $\widehat{q}(l)$, equation (13.3.10) yields $\mu(x,k)$, which then gives $q(x)$ through equation (13.3.4). An elegant formula for q can be obtained by comparing the large k asymptotics of equations (13.3.4) and (13.3.10). Equation (13.3.4) implies $q = -i \lim_{k \to \infty} (k\mu)$, while (13.3.10) yields
+
+\[
+\lim _ {k \rightarrow \infty} k \mu = - \frac {1}{2 \pi i} \int_ {- \infty} ^ {\infty} e ^ {i x l} \widehat {q} (l) d l.
+\]
+
+Hence
+
+\[
+q (x) = \frac {1}{2 \pi} \int_ {- \infty} ^ {\infty} e ^ {i x k} \widehat {q} (k) d k.\tag{13.3.11}
+\]
+
+Equations (13.3.7) and (13.3.11) are the usual formulas for the direct and inverse Fourier transform.
+
+Let us now turn this argument around. To solve (13.3.4), write the proposed solution $\mu$ and the right-hand side in terms of their Fourier transforms:
+
+\[
+\mu (x) = \frac {1}{2 \pi} \int_ {- \infty} ^ {\infty} e ^ {i l x} \widehat {\mu} (l) d l.\tag{13.3.12}
+\]
+
+Then the differential equation (13.3.4) becomes
+
+\[
+\frac {d \mu}{d x} (x) - i k \mu (x) = \frac {1}{2 \pi} \int_ {- \infty} ^ {\infty} i (l - k) e ^ {i l x} \widehat {\mu} (l) d l = \frac {1}{2 \pi} \int_ {- \infty} ^ {\infty} e ^ {i l x} q (l) d l.
+\]
+
+% Source PDF p. 343
+
+Thus we expect $\widehat{\mu}(l) = \widehat{q} / (il - ik)$. With this choice, the inversion formula gives (13.3.10).
+
+Let us take a second look at this, writing the solution in terms of a Green's function $G$ for the operator $d / dx - ik$, i.e. we want to obtain the solution $\mu$ as an integral
+
+\[
+\mu (x) = \int_ {- \infty} ^ {\infty} G (x - y) q (y) d y.
+\]
+
+(The form $G(x, y) = G(x - y)$ reflects the fact that the operator is invariant under translation.) A simple computation shows that taking the Fourier transform gives
+
+\[
+\widehat {\mu} = \widehat {G} \cdot \widehat {q}.
+\]
+
+In view of this and (13.3.12), we want $\widehat{G}(l) = 1 / i(l - k)$, so
+
+\[
+G (x, k) = \frac {1}{2 \pi i} \int_ {- \infty} ^ {\infty} e ^ {i x l} \frac {1}{l - k} d l, \quad k \notin \mathbb {R}.
+\]
+
+The limits as $\pm\operatorname{Im} k \downarrow 0$ can be computed (see Exercise 3), and we recover (13.3.5).
+
+Making use of the analogy with $(13.3.4)$, let us return to equation $(13.3.2)$, with k allowed to be complex:
+
+\[
+\frac {\partial \mu}{\partial x _ {1}} + k \frac {\partial \mu}{\partial x _ {2}} = q, \quad - \infty <   x _ {1}, x _ {2} <   \infty , \quad k \in \mathbb {C}.\tag{13.3.13}
+\]
+
+As in the case of (13.3.4), we make use of the Fourier transform, this time in two dimensions. Treating one variable at a time, it is easy to see that under appropriate assumptions on $q(x) = q(x_{1}, x_{2})$ we have the relation between q and its Fourier transform $\widehat{q}$:
+
+\[
+\begin{array}{l} \widehat {q} (l) = \int_ {- \infty} ^ {\infty} \int_ {- \infty} ^ {\infty} e ^ {- i (l _ {1} x _ {1} + l _ {2} x _ {2})} q (x)   d x _ {1}   d x _ {2}; \\ q (x) = \frac {1}{(2 \pi) ^ {2}} \int_ {- \infty} ^ {\infty} \int_ {- \infty} ^ {\infty} e ^ {i (l _ {1} x _ {1} + l _ {2} x _ {2})} \widehat {q} (l)   d l _ {1}   d l _ {2}. \end{array}
+\]
+
+In analogy with the argument given above with respect to (13.3.4), we look for a Green's function $G$ for the equation (13.3.13):
+
+\[
+\mu (x) = \int_ {- \infty} ^ {\infty} \int_ {- \infty} ^ {\infty} G (x - y) q (y) \mu (y) d y _ {1} d y _ {2},\tag{13.3.14}
+\]
+
+and derive the equation
+
+\[
+G (x _ {1}, x _ {2}, k) = \frac {1}{i (2 \pi) ^ {2}} \int_ {\mathbb {R} ^ {2}} \frac {e ^ {i (x _ {1} \xi_ {1} + x _ {2} \xi_ {2})}}{\xi_ {1} + k \xi_ {2}} d \xi_ {1} d \xi_ {2}.\tag{13.3.15}
+\]
+
+% Source PDF p. 344
+
+The above integral can be evaluated by using contour integration (Exercise 3), and we have $\operatorname{sgn}(\operatorname{Im} k)$
+
+\[
+G (x _ {1}, x _ {2}, k) = \frac {\operatorname{sgn} (\operatorname{Im} k)}{2 \pi i (x _ {1} - k x _ {2})}, \quad \operatorname{Im} k \neq 0.\tag{13.3.16}
+\]
+
+Putting (13.3.16) into (13.3.14) we obtain
+
+\[
+\mu_ {\pm} \left(x _ {1}, x _ {2}, k\right) = \pm \frac {1}{2 \pi i} \int_ {\mathbb {R} ^ {2}} \frac {q \left(y _ {1} , y _ {2}\right)}{\left[ \left(x _ {2} - y _ {2}\right) - k \left(x _ {1} - y _ {1}\right) \right]} d y _ {1} d y _ {2}, \quad k \in \mathbb {C} ^ {\pm}, \operatorname{Im} k \neq 0.
+\]
+
+Applying the Sokhotski–Plemelj formulas, we obtain
+
+\[
+\begin{array}{l} \mu_ {\pm} (x _ {1}, x _ {2}, k) = \pm \frac {1}{2 \pi i} \int_ {- \infty} ^ {\infty} \left(p. v. \int_ {- \infty} ^ {\infty} \frac {q (y _ {1} , y _ {2})}{(x _ {2} - y _ {2}) - k (x _ {1} - y _ {1})} d y _ {2}\right) d y _ {1} \\ \qquad + \frac {1}{2} \left(\int_ {- \infty} ^ {x _ {1}} - \int_ {x _ {1}} ^ {\infty}\right) q (y _ {1}, x _ {2} - k (x _ {1} - y _ {1})) d y _ {1}, \qquad k \in \mathbb {R}; \end{array}
+\]
+
+see Exercise 4. The difference of these two equations gives
+
+\[
+\begin{array}{r l} (\mu_ {+} - \mu_ {-}) (x _ {1}, x _ {2}, k) = & \frac {1}{\pi i} \int_ {- \infty} ^ {\infty} p. v. \int_ {- \infty} ^ {\infty} \frac {q (y _ {1} , y _ {2})}{(x _ {2} - y _ {2}) - k (x _ {1} - y _ {1})} d y _ {2} d y _ {1}, \\ & k \in \mathbb {R}. \end{array} \tag{13.3.17}
+\]
+
+The right-hand side of this equation can be written in terms of the Radon transform of the function $q(x_{1}, x_{2})$ defined by
+
+\[
+\widetilde {q} (k, p) = \int_ {- \infty} ^ {\infty} q \left(\frac {\tau - p k}{\sqrt {1 + k ^ {2}}}, \frac {\tau k + p}{\sqrt {1 + k ^ {2}}}\right) d \tau .\tag{13.3.18}
+\]
+
+Indeed, changing variables from $(y_{1}, y_{2})$ to $(p', \tau')$ where
+
+\[
+y _ {1} = \frac {\tau^ {\prime} - p ^ {\prime} k}{\sqrt {1 + k ^ {2}}}, \quad y _ {2} = \frac {\tau^ {\prime} k + p ^ {\prime}}{\sqrt {1 + k ^ {2}}}
+\]
+
+and using equation (13.3.17) and the Jacobian of the transformation
+
+\[
+J = \left| \det \left( \begin{array}{c c} \frac {\partial y _ {1}}{\partial \tau^ {\prime}} & \frac {\partial y _ {2}}{\partial \tau^ {\prime}} \\ \frac {\partial y _ {1}}{\partial p ^ {\prime}} & \frac {\partial y _ {2}}{\partial p ^ {\prime}} \end{array} \right) \right| = 1,
+\]
+
+it follows that
+
+\[
+\begin{array}{l} \mu_ {+} (x _ {1}, x _ {2}, k) - \mu_ {-} (x _ {1}, x _ {2}, k) \\ = \frac {1}{i \pi} p. v. \int_ {- \infty} ^ {\infty} \frac {\widetilde {q} (k , p ^ {\prime})}{x _ {2} - k x _ {1} - p ^ {\prime} \sqrt {1 + k ^ {2}}} d p ^ {\prime}, \quad k \in \mathbb {R}. \end{array}\tag{13.3.19}
+\]
+
+% Source PDF p. 345
+
+Equation (13.3.14) implies that
+
+\[
+\mu = O \left(\frac {1}{k}\right), \quad k \to \infty ,\tag{13.3.20}
+\]
+
+so equations (13.3.19) and (13.3.20) define a Riemann–Hilbert problem for the function $\mu(x_{1}, x_{2}, k)$. Its unique solution, for $Im k \neq 0$, is
+
+\[
+\mu (x _ {1}, x _ {2}, k) = \frac {1}{2 \pi i} \int_ {- \infty} ^ {\infty} \left(\frac {1}{\pi i} p. v. \int_ {- \infty} ^ {\infty} \frac {\widetilde {q} (k , p ^ {\prime}) d p ^ {\prime}}{x _ {2} - k x _ {1} - p ^ {\prime} \sqrt {1 + k ^ {2}}}\right) \frac {d k ^ {\prime}}{k ^ {\prime} - k};
+\]
+
+see (13.3.19). Comparing the large-k asymptotics of equations (13.3.13), (13.3.14) and (13.3.20), it follows that
+
+\[
+q = \lim _ {k \rightarrow \infty} \frac {\partial}{\partial x _ {2}} (k \mu)
+\]
+
+or
+
+\[
+q \left(x _ {1}, x _ {2}\right) = \frac {1}{2 \pi^ {2}} \frac {\partial}{\partial x _ {2}} \int_ {- \infty} ^ {\infty} \left(p. v. \int_ {- \infty} ^ {\infty} \frac {\widetilde {q} (k , p)}{x _ {2} - k x _ {1} - p \sqrt {1 + k ^ {2}}} d p\right) d k.\tag{13.3.21}
+\]
+
+Equations (13.3.18) and (13.3.21) are the usual formulas for the direct and inverse Radon transform.
+\par
+

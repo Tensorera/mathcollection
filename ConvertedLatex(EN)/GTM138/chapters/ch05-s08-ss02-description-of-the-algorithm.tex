@@ -1,0 +1,98 @@
+\subsection*{5.8.2 Description of the Algorithm}
+
+We consider the set S of pairs $(f,z)$, where f is a reduced form of discriminant D in the principal cycle, and $z=\delta(\mathbf{1},f)$. We can transfer the action of $\rho$ to S by setting $\rho(f,z)=(\rho(f),z+\ln|(b+\sqrt{D})/(b-\sqrt{D})|/2)$ if $f=(a,b,c)$, using the above notations. Furthermore, we can transfer the composition operation by setting
+
+\[
+\fitformula{\left(f _ {1}, z _ {1}\right) \cdot \left(f _ {2}, z _ {2}\right) = \left(f _ {3}, z _ {1} + z _ {2} + \delta (g, f _ {3})\right),}
+\]
+
+using the notations of Proposition 5.8.4. Similar formulas are valid with $\delta$ replaced by $\delta'$. Recall that $f_3$ is not uniquely defined, but this does not matter for our purposes as long as we choose $f_3$ not too far away from the first reduced form that one meets after applying $\rho$ to $f_1 \cdot f_2$.
+
+Using these notations, we can apply Shanks's baby-step giant-step method to compute $R(D)$. Indeed, although the principal cycle is not a group, because of the set $S$ we can follow the value of $\delta$ through composition and reduction. This means that Shanks's method allows us to find the regulator in $O(D^{1/4+\epsilon})$ steps instead of the usual $O(D^{1/2+\epsilon})$. If, as for negative discriminants, we also use that the inverse of a form $(a,b,c)$ is a form equivalent to $(a,-b,c)$, i.e. $(a,r(-b,a),(r(-b,a)^{2}-D)/4a)$, we obtain the following algorithm, due in essence to Shanks, and modified by Williams. Note that we give the algorithm using Shanks's distance $\delta'$ instead of $\delta$ since it is slightly more efficient, and also we use the language of continued fractions as in Algorithm 5.7.10, in other words, instead of $(a,b,c)$ we use $(p,q)=(b,2|a|)$.
+
+\par\medskip\noindent\textbf{Algorithm 5.8.5} (Regulator Using Infrastructure). Given a positive fundamental discriminant D, this algorithm computes $R(D)$. We assume that all the real numbers involved are computed with a finite and reasonably small accuracy. We make use of an auxiliary table T of quadruplets $(q, p, e, R)$ where p, q, e are integers and R is a real number.
+
+\par\noindent\textbf{1. [Initialize]} Precompute $f \leftarrow \sqrt{D}$, and set $d \leftarrow \lfloor \sqrt{D} \rfloor$, $e \leftarrow 0$, $R \leftarrow 1$, $s \leftarrow \lceil 1.5\sqrt{d} \rceil$, $T \leftarrow s + \lceil \ln(4d) / (2\ln((1 + \sqrt{5}) / 2)) \rceil$ and $q \leftarrow 2$. If $d \equiv D \pmod{2}$, set $p \leftarrow d$, otherwise set $p \leftarrow d - 1$. Set $q_1 = (D - p^2) / q$, $i \leftarrow 0$, and store the $(q, p, e, R)$ in $\mathcal{T}$. Finally, let $2^L f$ be the highest power of 2 such that $2^L f$ does not give an exponent overflow.
+
+\par\noindent\textbf{2. [Small steps]} Set $i \leftarrow i + 1$, and let $p + d = Aq + r$ with $0 \leq r < q$ be the Euclidean division of $p + d$ by $q$. Set $p_1 \leftarrow p, p \leftarrow d - r, t \leftarrow q$, $q \leftarrow q_{1} - A(p - p_{1}), q_{1} \leftarrow t, R \leftarrow R(p + f) / q_{1}$. If $R \geq 2^{L}$, set $R \leftarrow R / 2^{L}$, $e \leftarrow e + 1$. If $q \leq d$, store $(q, p, e, R)$ in $\mathcal{T}$.
+
+% Source PDF p. 299
+
+\par\noindent\textbf{3. [Finished already?]} If $p_{1} = p$ and i > 1, then output
+
+\[
+\fitformula{R (D) = 2 (\ln (R) + e L \ln (2)) - \ln (q _ {1} / 2)}
+\]
+
+and terminate the algorithm. If $q_{1} = q$ and i > 1, then output
+
+\[
+\fitformula{R (D) = 2 (\ln (R) + e L \ln (2)) - \ln ((p + f) / 2)}
+\]
+
+and terminate the algorithm. If i = s, then if $q \leq d$ set $(Q, P, E, R_{1}) \leftarrow (q, p, e, R)$ otherwise (still if i = s) set $s \leftarrow s + 1$ and $T \leftarrow T + 1$. Finally, if i < T go to step 2.
+
+\par\noindent\textbf{4. [Initialize for giant steps]} Sort table T lexicographically (or in any other way). Then using the composition Algorithm 5.8.6 given below, compute
+
+\[
+\fitformula{(Q, P, E, R _ {1}) \leftarrow (Q, P, E, R _ {1}) \cdot (Q, P, E, R _ {1}),}
+\]
+
+and set $R \leftarrow 1$, $e \leftarrow 0$, $j \leftarrow 1$, and $q \leftarrow Q$, $p \leftarrow P$.
+
+\par\noindent\textbf{5. [Match found?]} If $(q,p)=(q_{1},p_{1})$ for some $(q_{1},p_{1},e_{1},r_{1})\in\mathcal{T}$, output
+
+\[
+\fitformula{R (D) = j (\ln (R _ {1}) + E L \ln (2)) + \ln (R) + e L \ln (2) - \ln (r _ {1}) - e _ {1} L \ln (2)}
+\]
+
+and terminate the algorithm.
+
+If $(q,r(-p,q)) = (q_{1},p_{1})$ for some $(q_{1},p_{1},e_{1},r_{1})\in \mathcal{T}$, output
+
+\[
+\fitformula{R (D) = j \left(\ln \left(R _ {1}\right) + E L \ln (2)\right) + \ln (R) + e L \ln (2) + \ln \left(r _ {1}\right) + e _ {1} L \ln (2) - \ln \left(q _ {1} / 2\right)}
+\]
+
+and terminate the algorithm.
+
+\par\noindent\textbf{6. [Giant steps]} Using the composition Algorithm 5.8.6 below, compute
+
+\[
+\fitformula{(q, p, e, R) \leftarrow (q, p, e, R) \cdot (Q, P, E, R _ {1}),}
+\]
+
+set $j \leftarrow j + 1$ and go to step 5.
+
+We need to compose two quadratic forms of positive discriminant D, expressed as quadruplets $(q,p,e,R)$, where the pair $(e,R)$ keeps track of the distance from 1 (more precisely $\delta'(1,f)=eL\ln2+\ln R$), and the form itself is $(q,p,(p^{2}-D)/q)$ or $(-q,p,(D-p^{2})/q)$. The algorithm is identical to the positive definite case (Algorithm 5.4.7), except that the reduction in step 4 must be done using Algorithm 5.6.5 (i.e. powers of $\rho$) instead of Algorithm 5.4.2. We must also keep track of the distance function, and, since we use $\delta'$ instead of $\delta$, we must subtract a $\ln(d_{1})$ (i.e. divide by $d_{1}$) where $d_{1}$ is the computed GCD.
+
+This leads to the following algorithm.
+
+% Source PDF p. 300
+
+\par\medskip\noindent\textbf{Algorithm 5.8.6} (Composition of Indefinite Forms with Distance Function). Given two quadruplets $(q_{1}, p_{1}, e_{1}, R_{1})$ and $(q_{2}, p_{2}, e_{2}, R_{2})$ as above (in particular with $q_{i}$ even and positive), this algorithm computes the composition
+
+\[
+\fitformula{(q _ {3}, p _ {3}, e _ {3}, R _ {3}) = (q _ {1}, p _ {1}, e _ {1}, R _ {1}) \cdot (q _ {2}, p _ {2}, e _ {2}, R _ {2}).}
+\]
+
+We assume $f \leftarrow \sqrt{D}$ already computed to sufficient accuracy.
+
+\par\noindent\textbf{1. [Initialize]} If $q_{1} > q_{2}$, exchange the quadruplets. Then set $s \leftarrow \frac{1}{2}(p_{1} + p_{2})$, $n \leftarrow p_{2} - s$.
+
+\par\noindent\textbf{2. [First Euclidean step]} If $q_1 \mid q_2$, set $y_1 \leftarrow 0$ and $d \leftarrow q_1 / 2$. Otherwise, using Euclid's extended algorithm, compute $(u, v, d)$ such that $uq_2 / 2 + vq_1 / 2 = d = \gcd(q_2 / 2, q_1 / 2)$ and set $y_1 \leftarrow u$.
+
+\par\noindent\textbf{3. [Second Euclidean step]} If $d \mid s$, set $y_2 \leftarrow -1$, $x_2 \leftarrow 0$ and $d_1 \leftarrow d$. Otherwise, using Euclid's extended algorithm, compute $(u, v, d_1)$ such that $us + vd = d_1 = \gcd(s, d)$, and set $x_2 \leftarrow u$, $y_2 \leftarrow -v$.
+
+\par\noindent\textbf{4. [Compose]} Set $v_1 \leftarrow q_1 / (2d_1)$, $v_2 \leftarrow q_2 / (2d_1)$, $r \leftarrow ((y_1y_2n - x_2(p_2^2 - D) / (2q_2) \bmod v_1)$, $p_3 \leftarrow p_2 + 2v_2r$, $q_3 \leftarrow 2v_1v_2$.
+
+\par\noindent\textbf{5. [initialize reduction]} Set $e_{3} \leftarrow e_{1} + e_{2}$ and $R_{3} \leftarrow R_{1}R_{2}/d_{1}$. If $R_{3} \geq 2^{L}$, set $R_{3} \leftarrow R_{3}/2^{L}$ and $e_{3} \leftarrow e_{3} + 1$.
+
+\par\noindent\textbf{6. [Reduced?]} If $|f - q_{3}| < p_{3}$, then output $(q_{3}, p_{3}, e_{3}, R_{3})$ and terminate the algorithm. Otherwise, set $p_{3} \leftarrow r(-p_{3}, q_{3}/2)$, $R_{3} \leftarrow R_{3}(p_{3} + f)/q_{3}$, $q_{3} \leftarrow (D - p_{3}^{2})/q_{3}$, and if $R_{3} \geq 2^{L}$ set $R_{3} \leftarrow R_{3}/2^{L}$ and $e_{3} \leftarrow e_{3} + 1$. Finally, go to step 6.
+
+Note that $r(-p_{3}, q_{3}/2)$ is easily computed by a suitable Euclidean division.
+
+This algorithm performs very well, and one can compute regulators of real quadratic fields with discriminants with up to 20 digits in reasonable time. To go beyond this requires new ideas which are essentially the same as the ones used in McCurley's sub-exponential algorithm and will in fact give us simultaneously the regulator and the class group. We will study this in Section 5.9.
+\par
+% Source PDF p. 300
+

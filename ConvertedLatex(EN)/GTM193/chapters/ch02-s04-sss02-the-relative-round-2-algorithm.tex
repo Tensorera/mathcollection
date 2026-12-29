@@ -1,0 +1,165 @@
+\subsubsection*{2.4.1 The Relative Round 2 Algorithm}
+
+In this section, we explain how to generalize the round 2 algorithm to the relative case. We assume that we know everything needed about the base ring $\mathbb{Z}_K$, and we must find an algorithm for computing a $\mathbb{Z}_K$-pseudo-basis of $\mathbb{Z}_L$, in other words a relative integral pseudo-basis. We set $R = \mathbb{Z}_K$, $n = [L:K]$, $m = [K:\mathbb{Q}]$, and we assume that $L$ is given as $L = K(\theta)$ for some algebraic integer $\theta$ whose minimal monic polynomial over $K$ is denoted by $T(X) \in \mathbb{Z}_K[X]$.
+
+We follow closely the exposition given in [Coh0, Chapter 6].
+\par
+% Source PDF p. 117
+
+\noindent\textbf{Definition 2.4.1.} Let $\mathcal{O} \subset \mathbb{Z}_L$ be an order in $L$ and let $\mathfrak{p}$ be a prime ideal of $\mathbb{Z}_K$.
+
+(1) We will say that $\mathcal{O}$ is $\mathfrak{p}$-maximal if the order-ideal (see Definition 1.2.33) of the torsion module $\mathbb{Z}_L / \mathcal{O}$ is not divisible by the ideal $\mathfrak{p}$ or, equivalently, if $\mathfrak{p}\mathbb{Z}_L + \mathcal{O} = \mathbb{Z}_L$.
+
+(2) We define the $\mathfrak{p}$-radical $I_{\mathfrak{p}}$ of $\mathcal{O}$ as follows:
+\[
+\fitvolume{$\displaystyle I _ {\mathfrak {p}} = \{x \in \mathcal {O} \mid \exists m \geq 1 \text { such   that } x ^ {m} \in \mathfrak {p O} \}.$}
+\]
+Then, as in the absolute case, it is easy to prove that $I_{p}$ is an ideal of O equal to the product of all distinct prime ideals of O lying above p. To compute $I_{p}$ (or more precisely $I_{p}/pO$ ) explicitly, we may use the following proposition, which is also proved as in the absolute case.
+\par
+% Source PDF p. 117
+
+\noindent\textbf{Proposition 2.4.2.} Let $q = \mathcal{N}_{K / \mathbb{Q}}(\mathfrak{p}) = |\mathbb{Z}_K / \mathfrak{p}|$ and let $j \geq 1$ be such that $q^j \geq n$, where $n = [L : K]$. Then $I_{\mathfrak{p}} / \mathfrak{pO}$ is the kernel of the $\mathbb{Z}_K / \mathfrak{p}$-linear map $x \mapsto x^{q^j}$ from $\mathcal{O} / \mathfrak{pO}$ into itself.
+
+% Source PDF p. 118
+
+When p is large, however, there is a more efficient method for computing the p-radical based on the following proposition, which should have been included in [Coh0] for the absolute case.
+\par
+% Source PDF p. 118
+
+\noindent\textbf{Proposition 2.4.3.} Let $p$ be the prime number below $\mathfrak{p}$, assume that $p > n = [L:K]$, and let $\alpha \in \mathcal{O}$. The following three properties are equivalent.
+
+(1) $\alpha \in I_{\mathfrak{p}}$.
+
+(2) The characteristic polynomial $C_{\alpha}(X)$ of $\alpha$ over $K$ satisfies $C_{\alpha}(X) \equiv X^n \pmod{\mathfrak{p}}$.
+
+(3) For all $\beta \in \mathcal{O}$ we have $\operatorname{Tr}_{L / K}(\alpha \beta) \in \mathfrak{p}$.
+
+\noindent\textbf{Proof.} The proof that (1) implies (2) is the same as the proof of Proposition 2.4.2 (see [Coh0], Lemma 6.1.6): if $\alpha \in I_{\mathfrak{p}}$, multiplication by $\alpha$ induces a nilpotent map from the $\mathbb{Z}_K / \mathfrak{p}$-vector space $\mathcal{O} / \mathfrak{p}\mathcal{O}$ to itself, hence its eigenvalues are all equal to 0, so its characteristic polynomial is equal to $X^n$ modulo $\mathfrak{p}$. Conversely, (2) implies (1) by the Cayley–Hamilton theorem (note that the equivalence of (1) and (2) does not use the condition $p > n$ ).
+
+Assume now that $\alpha \in I_{\mathfrak{p}}$. Then for all $\beta \in \mathcal{O}$ we have $\alpha \beta \in I_{\mathfrak{p}}$; hence by what we have just proved, $C_{\alpha \beta}(X) \equiv X^n (\mathrm{mod} \mathfrak{p})$, and in particular $\operatorname{Tr}_{L / K}(\alpha \beta) \in \mathfrak{p}$.
+
+Conversely, assume (3). If we apply (3) to $\beta = \alpha^{k-1}$ for $k \geq 1$, we deduce that $\mathrm{Tr}_{L/K}(\alpha^k) \in \mathfrak{p}$ for all $k \geq 1$. Let $C_{\alpha}(X) = X^n + \sum_{j=1}^{n} (-1)^j a_j X^{n-j}$ be the characteristic polynomial of $\alpha$, where the $a_j \in \mathbb{Z}_K$ are the elementary symmetric functions of $\alpha$. Newton's relations between elementary symmetric functions and sums of powers give the recursion
+\[
+\fitvolume{$\displaystyle k a _ {k} = \sum_ {j = 1} ^ {k} (- 1) ^ {j - 1} a _ {k - j} \operatorname{Tr} _ {L / K} (\alpha^ {j}).$}
+\]
+Since $\operatorname{Tr}_{L / K}(\alpha^j)\in \mathfrak{p}$ for $j\geq 1$, it follows by induction that $a_{k}\in \mathfrak{p}$ for $k < p$, since $k < p$ implies $k\notin \mathfrak{p}$. Since $p$ has been assumed to be larger than $n$, it follows that $a_{k}\in \mathfrak{p}$ for $1\leq k\leq n$, proving (2).
+
+Condition (3) can easily be transformed into an algorithm for computing the $\mathfrak{p}$-radical as follows. Let $(\overline{\omega_i})_{1\leq i\leq n}$ be a $\mathbb{Z}_K / \mathfrak{p}$-basis of $\mathcal{O} / \mathfrak{p}\mathcal{O}$. It is clear that (3) is equivalent to $\operatorname{Tr}_{L / K}(\alpha \omega_i)\in \mathfrak{p}$ for $1\leq i\leq n$. Thus, if we write $\alpha \equiv \sum_{1\leq j\leq n}x_j\omega_j$ (mod $\mathfrak{p}$ ), we obtain the following linear system in $\mathbb{Z}_K / \mathfrak{p}$:
+\[
+\fitvolume{$\displaystyle \sum_ {1 \leq i \leq n} x _ {i} \operatorname{Tr} _ {L / K} (\omega_ {i} \omega_ {j}) \equiv 0 (\mathrm{mod} \mathfrak {p});$}
+\]
+hence $I_{p}/pO$ is the kernel of the matrix $(\mathrm{Tr}_{L/K}(\omega_{i}\omega_{j}))$ over $Z_{K}/p$, which can easily be found using Gaussian elimination. If p is large, the resulting computation will be much shorter than the computation based on Proposition
+
+% Source PDF p. 119
+
+2.4.2. We leave the details of the resulting algorithm to the reader (Exercise 32).
+
+Zassenhaus's theorem, being a local statement, goes through without change:
+\par
+% Source PDF p. 119
+
+\subsubsection*{Proposition 2.4.4. Set}
+\[
+\fitvolume{$\displaystyle \mathcal {O} ^ {\prime} = \left\{x \in L \mid x I _ {\mathfrak {p}} \subset I _ {\mathfrak {p}} \right\}.$}
+\]
+Then
+
+(1) $\mathcal{O}'$ is an order in $L$ containing $\mathcal{O}$;
+
+(2) $\mathcal{O}' = \mathcal{O}$ if and only if $\mathcal{O}$ is $\mathfrak{p}$-maximal;
+
+(3) if $\mathcal{O}' \neq \mathcal{O}$, then the order-ideal of $\mathcal{O}' / \mathcal{O}$ is equal to $\mathfrak{p}^k$ for some $k$ such that $1 \leq k \leq n$.
+
+To compute $O'$ algorithmically, we use the following proposition, whose proof is immediate.
+\par
+% Source PDF p. 119
+
+\subsubsection*{Proposition 2.4.5. Let U be the kernel of the $Z_{K}$-linear map}
+\[
+\fitvolume{$\displaystyle \alpha \longmapsto (\overline {{{{\beta}}}} \mapsto \overline {{{{\alpha \beta}}}})$}
+\]
+from $\mathcal{O}$ to $\operatorname{End}_{\mathbb{Z}_K / \mathfrak{p}}(I_{\mathfrak{p}} / \mathfrak{p}I_{\mathfrak{p}})$; then $\mathcal{O}' = \mathfrak{p}^{-1}U$.
+
+Finally, we must explain how to find a $Z_{K}/p$-basis of $I_{p}/pI_{p}$ knowing one of $I_{p}/pO$. There are slight differences with the absolute case, so we give all the details.
+
+As in [Coh0, Chapter 6], let $\beta_{1},\ldots ,\beta_{l}$ in $I_{\mathfrak{p}}$ be such that $(\overline{\beta_i})_{1\leq i\leq l}$ is a basis of $I_{\mathfrak{p}} / \mathfrak{p}\mathcal{O}$ as a $\mathbb{Z}_K / \mathfrak{p}$-vector space. Using Algorithm 1.5.2, from a given pseudo-basis $(\omega_i,a_i)$ of $\mathcal{O}$, we may compute a $\mathbb{Z}_K / \mathfrak{p}$-basis of $\mathcal{O} / \mathfrak{p}\mathcal{O}$. Thus, we can use [Coh0, Algorithm 2.3.6] to supplement the $\overline{\beta_i}$ with $\beta_{l + 1},\ldots ,\beta_n$ so that the $(\overline{\beta_i})_{1 < i < n}$ form a basis of $\mathcal{O} / \mathfrak{p}\mathcal{O}$.
+
+Let $\pi \in \mathfrak{p} \setminus \overline{\mathfrak{p}}^2$, so that $\pi$ is an element of $\mathbb{Z}_K$ whose valuation at $\mathfrak{p}$ is exactly equal to 1 (if $\mathfrak{p} = p\mathbb{Z}_K + \alpha\mathbb{Z}_K$, then $\pi$ can be taken to be either $\alpha$ or $\alpha + p$ ). I claim that if we set $\alpha_i = \beta_i$ for $1 \leq i \leq l$ and $\alpha_i = \pi\beta_i$ for $l + 1 \leq i \leq n$, then $(\overline{\alpha_i})_{1 \leq i \leq n}$ is a basis of $I_{\mathfrak{p}}/\mathfrak{p}I_{\mathfrak{p}}$ (by abuse of notation we will write $\overline{x}$ for the reduction of $x$ mod $\mathfrak{p}$, $\mathfrak{pO}$, or $\mathfrak{p}I_{\mathfrak{p}}$ ).
+
+First, it is clear that $\alpha_{i} \in I_{\mathfrak{p}}$ for all $i$, since $\pi \in \mathfrak{p}$ and $\mathfrak{pO} \subset I_{\mathfrak{p}}$. Furthermore, $I_{\mathfrak{p}} / \mathfrak{p}I_{\mathfrak{p}}$ is a $\mathbb{Z}_K / \mathfrak{p}$-vector space of dimension $n$. Hence we must simply prove that the $\overline{\alpha_i}$ are $\mathbb{Z}_K / \mathfrak{p}$-linearly independent. So assume that there exist $a_i \in \mathbb{Z}_K$ such that $\sum_{i=1}^{n} \overline{a_i \alpha_i} = \overline{0}$ or, equivalently,
+\[
+\fitvolume{$\displaystyle \sum_ {i = 1} ^ {n} a _ {i} \alpha_ {i} \in \mathfrak {p} I _ {\mathfrak {p}}.$}
+\]
+% Source PDF p. 120
+
+Since $I_{\mathfrak{p}} \subset \mathcal{O}$ and $\pi \in \mathfrak{p}$, this implies that $\sum_{i=1}^{l} a_i \beta_i \in \mathfrak{p}\mathcal{O}$; hence $a_i \in \mathfrak{p}$ for $1 \leq i \leq l$, since the $\overline{\beta_i}$ are $\mathbb{Z}_K / \mathfrak{p}$-linearly independent.
+
+Hence we have
+\[
+\fitvolume{$\displaystyle \pi \sum_ {i = l + 1} ^ {n} a _ {i} \beta_ {i} \in \mathfrak {p} I _ {\mathfrak {p}}.$}
+\]
+Since $\pi \notin \mathfrak{p}^2$, we can write $\pi \mathbb{Z}_K = \mathfrak{p}\mathfrak{b}$ for some ideal $\mathfrak{b}$ prime to $\mathfrak{p}$. Let $u \in \mathfrak{b}$ such that $u \notin \mathfrak{p}$. Then $(u / \pi)\mathfrak{p} \subset \mathbb{Z}_K$. Multiplying our relation by $u / \pi$, we obtain
+\[
+\fitvolume{$\displaystyle u \sum_ {l + 1 \leq i \leq n} a _ {i} \beta_ {i} \in (u / \pi) \mathfrak {p} I _ {\mathfrak {p}} \subset I _ {\mathfrak {p}};$}
+\]
+hence $\sum_{l+1 \leq i \leq n} \overline{a_i \beta_i} \in I_{\mathfrak{p}} / \mathfrak{pO}$ since $\overline{u}$ is invertible in $\mathbb{Z}_K / \mathfrak{p}$. But since the subspace generated by the $\overline{\beta_i}$ for $l+1 \leq i \leq n$ is in direct sum with $I_{\mathfrak{p}} / \mathfrak{pO}$, this implies that $a_i \in \mathfrak{p}$ also for $i \geq l+1$, thus proving our claim.
+
+Finally, an important point must be clarified. Most of the computations are done in the residue field $Z_{K}/p$. Since this is not simply Z/pZ, we must explain how elements are represented. The way that we have chosen is based on the following proposition.
+\par
+% Source PDF p. 120
+
+\noindent\textbf{Proposition 2.4.6.} Let $(\omega_1, \ldots, \omega_m)$ be a $\mathbb{Z}$-integral basis of a number field $K$, let $\mathfrak{p}$ be a prime ideal of degree $f$ of $\mathbb{Z}_K$, and let $A = (a_{i,j})_{1 \leq i,j \leq m}$ be its Hermite normal form on the integral basis. Let $D_1$ (resp., $D_p$ ) be the set of indices $i \in [1,m]$ such that $a_{i,i} = 1$ (resp., $a_{i,i} = p$ ). Then
+
+(1) $|D_p| = f$ and $|D_1| = m - f$;
+
+(2) if $i \in D_1$, then $a_{i,j} = 0$ for $j > i$ (each off-diagonal entry of row $i$ is equal to zero);
+
+(3) if $j \in D_p$, then $a_{i,j} = 0$ for $i < j$ (each off-diagonal entry of column $j$ is equal to zero).
+
+\noindent\textbf{Proof.} Call $\alpha_{j}$ the HNF basis elements of $\mathfrak{p}$ given by the matrix $A$. The determinant of $A$ is equal to the index of $\mathfrak{p}$ in $\mathbb{Z}_K$, hence is equal to $\mathcal{N}(\mathfrak{p}) = p^f$, so the diagonal entries of the HNF matrix must be powers of $p$. Assume that $a_{j,j} = p^k$. Since $p\mathbb{Z}_K \subset \mathfrak{p}$, we have $p\omega_j = \sum_{1 \leq i \leq m} x_i \alpha_i$ for some integers $x_i$. Since the matrix $A$ is triangular, we deduce that $x_i = 0$ for $i > j$, and in addition $p = x_j a_{j,j} = x_j p^k$, and it follows that $k = 0$ or $k = 1$, so the diagonal entries are equal to 1 or $p$. Since the determinant is equal to $p^f$, we have $f$ diagonal entries equal to $p$, proving (1). (2) is a trivial consequence of the definition of the HNF.
+
+For (3), let $j$ be such that $a_{j,j} = p$. Then
+\[
+\fitvolume{$\displaystyle \sum_ {i <   j} a _ {i, j} \omega_ {i} = \alpha_ {j} - p \omega_ {j} \in \mathfrak {p}.$}
+\]
+Let $i_0$ be the largest index $i$ in the sum (if it exists) such that $a_{i,j} \neq 0$. Thus,
+
+% Source PDF p. 121
+\[
+\fitvolume{$\displaystyle \beta = a _ {i _ {0}, j} \omega_ {i _ {0}} + \sum_ {i <   i _ {0}} a _ {i, j} \omega_ {i} \in \mathfrak {p}.$}
+\]
+Since $a_{i_0,j} \neq 0$, by definition of the HNF we have $a_{i_0,i_0} > 1$, so $a_{i_0,i_0} = p$. But then, once again writing $\beta = \sum x_i\alpha_i$, we obtain $x_i = 0$ for $i > i_0$ and $x_{i_0}a_{i_0,i_0} = x_{i_0}p = a_{i_0,j}$. Since $0 \leq a_{i_0,j} < p$, this implies that $a_{i_0,j} = 0$, a contradiction. It follows that $\alpha_j = p\omega_j$, which is (3).
+\par
+% Source PDF p. 121
+
+\noindent\textbf{Corollary 2.4.7.} Keep the notation of the preceding proposition. The classes modulo p of the $\omega_{i}$ for $i \in D_{p}$ form an $F_{p}$-basis of $Z_{K}/p$.
+
+\noindent\textbf{Proof.} Since $|D_p| = f = \dim_{\mathbb{F}_p}(\mathbb{Z}_K / \mathfrak{p})$, we must simply show that the classes $\overline{\omega_i}$ for $i \in D_p$ are $\mathbb{F}_p$-linearly independent. Assume that $\sum_{i \in D_p} \overline{x_i \omega_i} = \overline{0}$, in other words that $\sum_{i \in D_p} x_i \omega_i \in \mathfrak{p}$, where we can assume that $0 \leq x_i < p$. Using the same method as in the proof of the proposition, letting $i_0$ be the largest index $i \in D_p$ (if it exists) such that $x_i \neq 0$, the triangular form of the HNF implies that $a_{i_0, i_0} \mid x_{i_0}$. Since $0 \leq x_{i_0} < p$ and $a_{i_0, i_0} = p$, we have $x_{i_0} = 0$, which is absurd, proving the corollary.
+
+We will thus represent an element of $Z_{K}/p$ as an m-tuple $v = (v_{i})$ of elements of Z/pZ, where $v_{i} = \overline{0}$ when $i \in D_{1}$. If $x \in Z_{K}$ is represented as an m-tuple on the integral basis, we can then reduce x modulo p by subtracting $x_{i}A_{i}$ to x for each $i \in D_{1}$ (where $A_{i}$ is the ith column of A) and reducing $x_{i} \mod p$ for all other i. Since our HNF matrices are upper-triangular, the subtraction of the $x_{i}A_{i}$ must be done from bottom up. Also, by (3) above, we may reduce $x_{i} \mod p$ for $i \in D_{p}$ without subtracting a multiple of $A_{i}$ from x since all the off-diagonal entries of $A_{i}$ are equal to zero. Note that this is a special case of Algorithm 1.4.12.
+
+We will also want to reduce elements that are not in $Z_{K}$ but in $S^{-1}Z_{K}$, where $S = Z_{K} \setminus p$. In this case the above procedure may not work since some of the $x_{i}$ can have a denominator divisible by p (even though x itself is in $S^{-1}Z_{K}$ ). In that case, we proceed as follows. Using Algorithm 1.3.2, we compute an element $\alpha$ such that $\alpha \equiv 1 \pmod{p}$ and $\alpha \in p/p^{e(p/p)}$. If k is the largest exponent of p appearing in the coefficients of x, it is clear that $x\alpha^{k} \in Z_{K}$ and $x\alpha^{k} \equiv x \pmod{p}$ so we may apply the reduction procedure to $x\alpha^{k}$ instead of x. It is clear that the result is independent of the choice of $\alpha$.
+
+Finally, the Dedekind criterion ([Coh0, Theorem 6.1.4]) can also be easily generalized as follows.
+\par
+% Source PDF p. 121
+
+\noindent\textbf{Theorem 2.4.8.} Let $L / K$ be a relative extension, with $L = K(\theta)$ and $\theta$ an algebraic integer whose minimal monic polynomial in $K[X]$ is denoted $T(X)$; let $\mathfrak{p}$ be a prime ideal of $\mathbb{Z}_K$, and let $\beta$ be a uniformizer of $\mathfrak{p}^{-1}$, so that $\beta \in \mathbb{Z}_K \setminus \mathfrak{p}^{-1}$.
+
+% Source PDF p. 122
+
+Let $\overline{T(X)} = \prod_{1\leq i\leq k}\overline{T_i(X)^{e_i}}$ be the factorization of $\overline{T(X)}$ in $(\mathbb{Z}_K / \mathfrak{p})[X]$ with the $T_{i}$ monic. Set
+\[
+\fitvolume{$\displaystyle g (X) = \prod_ {1 \leq i \leq k} T _ {i} (X), \quad h (X) = \prod_ {1 \leq i \leq k} T _ {i} (X) ^ {e _ {i} - 1},$}
+\]
+so that $g(X)h(X) - T(X) \in \mathfrak{p}[X]$. Set
+\[
+\fitvolume{$\displaystyle f (X) = \beta \cdot (g (X) h (X) - T (X)) \in \mathbb {Z} _ {K} [ X ],$}
+\]
+and let $U$ be a monic lift of $\overline{T}/(\overline{f},\overline{g},\overline{h})$ to $\mathbb{Z}_K[X]$. The order given by Zassenhaus's theorem starting with $\mathcal{O}=\mathbb{Z}_K[\theta]$ is equal to
+\[
+\fitvolume{$\displaystyle \mathcal {O} ^ {\prime} = \mathbb {Z} _ {K} [ \theta ] + \mathfrak {p} ^ {- 1} U (\theta) \mathbb {Z} _ {K} [ \theta ].$}
+\]
+In particular, $\mathcal{O}$ is $\mathfrak{p}$-maximal if and only if $(\overline{f},\overline{g},\overline{h}) = 1$ in $(\mathbb{Z}_K / \mathfrak{p})[X]$.
+\par
+

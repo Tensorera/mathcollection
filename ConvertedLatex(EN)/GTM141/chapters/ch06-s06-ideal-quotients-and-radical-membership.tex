@@ -1,0 +1,263 @@
+\section*{IDEAL QUOTIENTS AND RADICAL MEMBERSHIP}\addcontentsline{toc}{section}{IDEAL QUOTIENTS AND RADICAL MEMBERSHIP}
+% Source PDF p. 280
+
+Let $I$ be an ideal of $K[\underline{X}]$, $F \subseteq K[\underline{X}]$. Then we define the quotient $I: F$ of $I$ by $F$ as
+
+\[
+\fitformula{I: F = \{g \in K [ \underline {{{X}}} ] \mid g f \in I \text {   for   all   } f \in F \}.}
+\]
+
+% Source PDF p. 281
+
+For ideals $I$ and $J$, $I: J$ is also called the ideal quotient of $I$ by $J$. If $F = \{f\}$, then we also write $I: f$ instead of $I: F$.
+\par
+% Source PDF p. 281
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 6.31} Let $I$ be an ideal of $K[\underline{X}]$, $F \subseteq K[\underline{X}]$. Show the following:
+
+(i) $I: F$ is an ideal of $K[\underline{X}]$.
+
+(ii) $I: F = \bigcap_{f \in F} I: f$.
+
+(iii) $I: F = I: \operatorname{Id}(F)$, so only ideal quotients need to be considered.
+
+\end{exercise}
+\par
+% Source PDF p. 281
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 6.32} Let $I_1, I_2, J_1, J_2$ be ideals of $K[\underline{X}]$. Show the following:
+
+(i) $(I_1\cap I_2):(J_1 + J_2) = (I_1:J_1)\cap (I_2:J_2)\cap (I_1:J_2)\cap (I_2:J_1).$
+
+(ii) If $I_1 \subseteq I_2$ and $J_2 \subseteq J_1$, then $I_1: J_1 \subseteq I_2: J_2$.
+
+\end{exercise}
+
+We now show how Gröbner bases can be used to compute I: J from finite bases of I and J. If $F_{J}$ is a finite basis of J, then we already know that
+
+\[
+\fitformula{I: J = I: \operatorname{Id} (F _ {J}) = I: F _ {J} = \bigcap_ {f \in F _ {J}} I: f,}
+\]
+
+and so it will suffice to show how to compute $I: f$ for an ideal $I$ and an element $f$ of $K[\underline{X}]$.
+\par
+% Source PDF p. 281
+
+\noindent\textbf{Proposition 6.33} Let $F = \{f_1, \ldots, f_m\} \subseteq K[\underline{X}]$, and let $f \in K[\underline{X}]$. Assume that $G \subseteq (K[\underline{X}])^{m+1}$ is a generating set for the module $S$ of syzygies of $(f, f_1, \ldots, f_m)$, and let
+
+$H = \{h\in K[\underline{X} ]\mid$ there are $h_1,\ldots ,h_m$ with $(h,h_1,\dots ,h_m)\in G\}$
+
+Then $H$ is a basis of the ideal $\operatorname{Id}(F): f$.
+
+\noindent\textit{Proof} If $h \in H$, then there are $h_1, \ldots, h_m \in K[\underline{X}]$ with
+
+\[
+\fitformula{h f + h _ {1} f _ {1} + \dots + h _ {m} f _ {m} = 0,}
+\]
+
+and so clearly $hf \in \operatorname{Id}(F)$. We see that $H \subseteq \operatorname{Id}(F): f$. To show that $H$ generates $\operatorname{Id}(F): f$, let $g \in \operatorname{Id}(F): f$. Then there are $g_1, \ldots, g_m \in K[\underline{X}]$ with
+
+\[
+\fitformula{g f = g _ {1} f _ {1} + \dots + g _ {m} f _ {m}.}
+\]
+
+This means that $\pmb{g} = (g, - g_1, \dots, - g_m)$ is an element of $S$. It follows that there exist $(m + 1)$-tuples $\pmb{g}_1, \dots, \pmb{g}_k \in G$ and $q_1, \dots, q_k \in K[\underline{X}]$ with
+
+\[
+\fitformula{\boldsymbol {g} = \sum_ {i = 1} ^ {k} q _ {i} \boldsymbol {g} _ {i},}
+\]
+
+where addition and multiplication are performed componentwise. Looking at the first component only, we recognize g as a sum of polynomial multiples of elements of H, i.e., as an element of $\operatorname{Id}(H)$. $□$
+
+Together with the remarks preceding the proposition, we have proved the following.
+\par
+% Source PDF p. 282
+
+\noindent\textbf{Corollary 6.34} Assume that K is computable, and let $F_{1}$ and $F_{2}$ be finite subsets of $K[\underline{X}]$. Then the algorithm IDEALDIV1 of Table 6.5 computes a Gröbner basis of the ideal $\operatorname{Id}(F_{1}):\operatorname{Id}(F_{2})$. $□$
+\par
+
+\section*{TABLE 6.5. Algorithm IDEALDIV1}\addcontentsline{toc}{section}{TABLE 6.5. Algorithm IDEALDIV1}
+% Source PDF p. 282
+
+\begingroup\small\singlespacing\parindent=0pt\relax
+\textbf{Specification:}  $G \leftarrow \text{IDEALDIV1}(F_1, F_2)$\par
+Computation of the ideal  $\text{Id}(F_1) : \text{Id}(F_2)$\par
+\textbf{Given:}  $F_1, F_2 = \text{finite subsets of } K[\underline{X}]$\par
+\textbf{Find:} a Gröbner basis G of the ideal  $\text{Id}(F_1) : \text{Id}(F_2)$\par
+\textbf{begin}\par
+for all  $f \in F_2$  do\par
+$G_f \leftarrow \text{a generating system for the module of syzygies}$\par
+of  $(f, f_1, \ldots, f_m)$, where  $\{f_1, \ldots, f_m\} = F_1$\par
+$H_f \leftarrow \{h \in K[\underline{X}] \mid \text{there exist } h_1, \ldots, h_m$\par
+with  $(h, h_1, \ldots, h_m) \in G_f$\par
+\textbf{end}\par
+$G \leftarrow \text{INTERSECTION}(\{H_f\}_{f \in F_2})$\par
+\textbf{end} IDEALDIV1\par
+\endgroup
+\par
+% Source PDF p. 282
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 6.35} Find an algorithm for the computation of the intersection of ideals that uses the computation of syzygies.
+
+\end{exercise}
+
+Next we discuss a construction similar to the division of ideals that is needed for a number of algorithms in ideal theory.
+\par
+% Source PDF p. 282
+
+\noindent\textbf{Lemma 6.36} Let $I$ be an ideal of $K[\underline{X}]$, $f \in K[\underline{X}]$. Then there exists $s \in \mathbb{N}$ with
+
+\[
+\fitformula{I: f ^ {s} = I: f ^ {s + 1} = \bigcup_ {i \in \mathbb {N}} I: f ^ {i}.}
+\]
+
+\noindent\textit{Proof} By Exercise 6.32 (ii), we have
+
+\[
+\fitformula{I = I: f ^ {0} \subseteq I: f \subseteq I: f ^ {2} \subseteq \dots .}
+\]
+
+Since $K[\underline{X}]$ is noetherian, this chain of ideals must eventually become constant. The claim of the lemma is now obvious. $□$
+
+We will now show how the natural number s of the lemma and $I : f^{s}$ can be computed from I and f. We write $I : f^{\infty}$ for $\bigcup_{i \in N} I : f^{i}$.
+\par
+% Source PDF p. 282
+
+\noindent\textbf{Proposition 6.37} Let $I$ be an ideal of $K[\underline{X}]$, $0 \neq f \in K[\underline{X}]$, and let $J$ be the ideal $\operatorname{Id}(I, 1 - Yf)$ of $K[\underline{X}, Y]$. Then $I: f^{\infty}$ equals the elimination ideal $J_{\underline{X}}$. If $\{f_1, \ldots, f_k\}$ is a basis of $I$ and $\{g_1, \ldots, g_m\}$ is a basis of $J_{\underline{X}}$ with
+
+\[
+\fitformula{g _ {i} = h _ {i} (1 - Y f) + \sum_ {j = 1} ^ {k} h _ {i j} f _ {j} \quad (1 \leq i \leq m, h _ {i}, h _ {i j} \in K [ \underline {{{X}}}, Y ]),}
+\]
+
+% Source PDF p. 283
+
+then
+
+\[
+\fitformula{s = \max \left\{\deg_ {Y} \left(h _ {i j}\right) \mid 1 \leq i \leq m, 1 \leq j \leq k \right\}}
+\]
+
+satisfies $I:f^{s} = I:f^{\infty}$
+
+\noindent\textit{Proof} If $g \in J_{\underline{X}}$, then $g = q_1p + q_2(1 - Yf)$ with $q_1, q_2 \in K[\underline{X}, Y]$ and $p \in I$. Temporarily passing to the field of quotients $K(\underline{X}, Y)$ of $K[\underline{X}, Y]$, we may replace $Y$ by $1/f$ and then multiply the equation by $f^d$, where $d = \deg_Y(q_1)$. We thus obtain an equation $f^d g = qp$ with $q \in K[\underline{X}]$. Conversely, let $g \in I : f^\infty$, say $f^d g \in I \subseteq J$. From $1 \equiv Yf \mod J$ we conclude $1 \equiv (Yf)^d \mod J$. We then have
+
+\[
+\fitformula{g \equiv Y ^ {d} f ^ {d} g \equiv 0 \mod J.}
+\]
+
+It remains to show that $I: f^{\infty} = I: f^{s}$. Let $g \in I: f^{\infty}$. Then
+
+\[
+\fitformula{\begin{array}{r c l} g & = & \sum_ {i = 1} ^ {m} q _ {i} g _ {i} \quad (q _ {i} \in K [ \underline {{X}} ]) \\ & = & \sum_ {i = 1} ^ {m} q _ {i} \left(h _ {i} (1 - Y f) + \sum_ {j = 1} ^ {k} h _ {i j} f _ {j}\right) \end{array}}
+\]
+
+If we now once again replace $Y$ by $1 / f$ and multiply the equation by $f^s$, then we see that $f^s g \in I$.
+
+Recall that the algorithm EXTGRÖBNER is capable of producing representations of the polynomials of the Gröbner basis it computes in terms of the input basis.
+\par
+% Source PDF p. 283
+
+\noindent\textbf{Corollary 6.38} Assume that $K$ is computable. Let $F$ be a finite subset of $K[\underline{X}]$ and $0 \neq f \in K[\underline{X}]$. Then the algorithm IDEALDIV2 of Table 6.6 computes a Gröbner basis of the ideal $\operatorname{Id}(F): f^{\infty}$ as well as $s \in \mathbb{N}$ with $\operatorname{Id}(F): f^{\infty} = \operatorname{Id}(F): f^{s}$.
+
+The exponent s that IDEALDIV2 computes need of course not be minimal because we have not placed any requirements on the $h_{gp}$ at all. It is clear, however, that the least possible s could be found by trial and error using IDEALDIV1.
+\par
+% Source PDF p. 283
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 6.39} Let $F = \{X_1^2 + X_3, X_2^2 + X_3\} \subseteq \mathbb{Q}[X_1, X_2, X_3]$ and $f = X_1 - X_2 \in \mathbb{Q}[X_1, X_2, X_3]$. Compute $\operatorname{Id}(F): f^\infty$ and the least $s \in \mathbb{N}$ with $\operatorname{Id}(F): f^\infty = \operatorname{Id}(F): f^s$.
+
+\end{exercise}
+\par
+% Source PDF p. 283
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 6.40} Let $p_1, \ldots, p_m \in K[\underline{X}]$ be irreducible, and suppose
+
+\[
+\fitformula{g = p _ {1} ^ {\nu_ {1}} \cdot \dots \cdot p _ {m} ^ {\nu_ {m}} \quad (\nu_ {1}, \dots , \nu_ {m} \in \mathbb {N}),}
+\]
+
+and
+
+\[
+\fitformula{f = p _ {1} ^ {\mu_ {1}} \dots p _ {k} ^ {\mu_ {k}} \quad (1 \leq k \leq m, \mu_ {1}, \dots , \mu_ {k} \in \mathbb {N}).}
+\]
+
+Show that $\operatorname{Id}(g): f^{\infty} = \operatorname{Id}(p_{k+1}^{\nu_{k+1}} \cdots p_{m}^{\nu_{m}})$ (where the empty product is defined to be 1), and that the least $s$ with $\operatorname{Id}(g): f^{\infty} = \operatorname{Id}(g): f^{s}$ is given by
+
+\[
+\fitformula{s = \min \{\sigma \in \mathbb {N} | \sigma \cdot \mu_ {i} \geq \nu_ {i} \text {   for   } 1 \leq i \leq k \}.}
+\]
+
+\end{exercise}
+\par
+
+\section*{TABLE 6.6. Algorithm IDEALDIV2}\addcontentsline{toc}{section}{TABLE 6.6. Algorithm IDEALDIV2}
+% Source PDF p. 284
+
+\begingroup\small\singlespacing\parindent=0pt\relax
+\textbf{Specification:}  $(G, s) \leftarrow \text{IDEALDIV2}(F, f)$\par
+Computation of the ideal  $\text{Id}(F) : f^{\infty}$\par
+and  $s \in N$  with  $\text{Id}(F) : f^{\infty} = \text{Id}(F) : f^{s}$\par
+\textbf{Given:} F = a finite subset of  $K[\underline{X}]$  and  $0 \neq f \in K[\underline{X}]$\par
+\textbf{Find:}  $(G, s)$  where G = a Gröbner basis of  $\text{Id}(F) : f^{\infty}$,\par
+$s \in N$  with  $\text{Id}(F) : f^{\infty} = \text{Id}(F) : f^{s}$\par
+\textbf{begin}\par
+$G \leftarrow \text{ELIMINATION}(F \cup \{1 - Yf\}, \underline{X})$\par
+$s \leftarrow \max\{\deg_{Y}(h_{gp}) | g \in G, p \in F\}$, where\par
+$g = h_{g}(1 - Yf) + \sum_{p \in F} h_{gp}p$  for all  $g \in G$\par
+\textbf{end} IDEALDIV2\par
+\endgroup
+
+Combining the above algorithm with Corollary 6.18, we can now decide whether or not some power of a polynomial f lies in a given ideal I: this is obviously equivalent to $1 \in I : f^{\infty}$. What we are looking at is of course a radical membership test (see Definition 4.12).
+\par
+% Source PDF p. 284
+
+\noindent\textbf{Corollary 6.41} Assume that K is computable. Let F be a finite subset of $K[\underline{X}]$ and $0 \neq f \in K[\underline{X}]$. Then the algorithm RADICALMEMTEST of Table 6.7 decides whether or not there exists $s \in N$ with $f^{s} \in \operatorname{Id}(F)$, and if so, it computes such an s. $□$
+\par
+
+\section*{TABLE 6.7. Algorithm RADICALMEMTEST}\addcontentsline{toc}{section}{TABLE 6.7. Algorithm RADICALMEMTEST}
+% Source PDF p. 284
+
+\begingroup\small\singlespacing\parindent=0pt\relax
+\textbf{Specification:} $v \leftarrow \text{RADICALMEMTEST}(F, f)$\par
+Computation of $s \in \mathbb{N}$ with $f^s \in I$ if existent,\par
+message otherwise\par
+\textbf{Given:} $F = \text{a finite subset of } K[\underline{X}] \text{ and } 0 \neq f \in K[\underline{X}]$\par
+\textbf{Find:} $v \in \{\text{false}\} \cup (\{\text{true}\} \times \mathbb{N}) \text{ such that}$ $v = \text{false implies } f^s \notin I \text{ for all } s \in \mathbb{N}, \text{ and}$ $v = (\text{true}, s) \text{ implies } f^s \in I$\par
+\textbf{begin}\par
+$(G, s) \leftarrow \text{IDEALDIV2}(F, f)$\par
+\textbf{if} $G \cap K = \emptyset$ then return(false)\par
+\textbf{else} return(true, s) end\par
+\textbf{end} RADICALMEMTEST\par
+\endgroup
+
+If one wishes to just decide membership in the radical without computing the exponent $s$, then it clearly suffices to do
+
+\[
+\fitformula{\operatorname{PROPER} (F \cup \{1 - Y f \}).}
+\]
+\par
+% Source PDF p. 285
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 6.42} Let $p$ be a prime number and $K = \mathbb{Z} / p\mathbb{Z}$. Let $I$ be the ideal
+
+\[
+\fitformula{\operatorname{Id} (X ^ {p} - 1, Y ^ {p} + 1)}
+\]
+
+of $K[X, Y]$. Use the algorithm RADICALMEMTEST to decide whether or not $X + Y \in \operatorname{rad}(I)$. Use Lemma 1.106 to confirm your answer.
+
+\end{exercise}
+\par
+

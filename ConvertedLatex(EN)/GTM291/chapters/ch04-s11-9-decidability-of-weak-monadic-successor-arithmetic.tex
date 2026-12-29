@@ -1,0 +1,134 @@
+\section*{X.9 Decidability of Weak Monadic Successor Arithmetic}\addcontentsline{toc}{section}{X.9 Decidability of Weak Monadic Successor Arithmetic}
+% Source PDF p. 191
+
+In this section we look at results on the decidability of second-order theories of arithmetic. We make use of concepts and results from the theory of finite automata which we develop as far as required.
+
+We start with a theorem which shows how severely we are constrained when aiming at decidability results in second-order logic. For this purpose we consider the structure $\mathfrak{N}_{\sigma} = (\mathbb{N}, \sigma, 0)$ of the natural numbers with the successor function $\sigma : n \mapsto n + 1$ that was introduced in Section III.7 in connection with Dedekind's Theorem. This structure is a kind of minimal framework for arithmetic.
+
+% Source PDF p. 192
+
+\par\medskip\noindent \textbf{9.1 Theorem.} The second-order theory $\mathrm{Th}_{\mathrm{II}}(\mathfrak{N}_{\sigma}) = \{\varphi L_{\mathrm{II}}^{\{\pmb{\sigma},0\}}\text{-sentence}|\mathfrak{N}_{\sigma}\models \varphi \}$ of $\mathfrak{N}_{\sigma}$ is not $R$-decidable.
+
+\emph{Proof.} We use Theorem 6.9 on the undecidability of the first-order theory of the structure $\mathfrak{N} = (\mathbb{N}, +, \cdot, 0, 1)$. To each first-order $S_{\mathrm{ar}}$-sentence $\varphi$ we associate a second-order $\{\pmb{\sigma}, 0\}$-sentence $\varphi'$ such that
+
+\[
+\logicdisplay{\mathfrak {N} \models \varphi \quad \text { iff } \quad \mathfrak {N} _ {\sigma} \models \varphi^ {\prime}.}
+\]
+
+If the second-order theory of $N_{\sigma}$ were R-decidable, then so were the first-order theory of N.
+
+The inductive definition of the translation $\varphi \mapsto \varphi'$ for formulas is clear once this is done for the atomic formulas $1 \equiv x$, $x + y \equiv z$, and $x \cdot y \equiv z$ (cf. Section VIII.1). We set $(1 \equiv x)' := \sigma 0 \equiv x$, and we take $(x + y \equiv z)'$ to be the $\{\sigma, 0\}$-formula
+
+\[
+\logicdisplay{\varphi_ {+} (x, y, z) := \forall X ((X 0 x \land \forall u \forall v (X u v \to X \sigma u \sigma v)) \to X y z).}
+\]
+
+In order to prove
+
+\[
+\logicdisplay{\mathfrak {N} \models x + y \equiv z [ k, l, m ] \text {   iff   } \mathfrak {N} _ {\sigma} \models \varphi_ {+} [ k, l, m ],}
+\]
+
+we first show the direction from right to left. Suppose $\mathfrak{N}_{\sigma} \models \varphi_{+}[k,l,m]$. If we set $R_{0} := \{(i,k+i) \mid i \in \mathbb{N}\}$, the premise
+
+\[
+\logicdisplay{X 0 x \wedge \forall u \forall v (X u v \rightarrow X \sigma u \sigma v)}
+\]
+
+holds with $R_0$ for $X$ and $k$ for $x$. Hence we have $\mathfrak{N}_{\sigma} \models Xyz[R_0, l, m]$ and thus $R_0lm$, i.e., $k + l = m$.
+
+Conversely, suppose $k + l = m$ and let $R$ be a binary relation over $\mathbb{N}$. Assume the premise with $R$ for $X$ and $k$ for $x$. Then $(0,k) \in R$, $(1,k + 1) \in R$, $(2,k + 2) \in R$, ..., hence $R_0 \subseteq R$ and thus $(l,m) \in R$.
+
+For the formula $(x \cdot y \equiv z)'$ we proceed analogously and take the formula
+
+\[
+\logicdisplay{\forall X ((X 0 0 \land \forall u \forall v (X u v \rightarrow \exists w (\varphi_ {+} (v, x, w) \land X \sigma u w))) \rightarrow X y z)}
+\]
+
+for $\varphi.(x,y,z)$, using $\varphi_{+}(x,y,z)$.
+\par
+% Source PDF p. 192
+
+Theorem 9.1 shows that even for the structure $N_{\sigma}$ second-order logic yields an undecidable theory. Is there a fragment of second-order logic that extends first-order logic such that the corresponding theory of $N_{\sigma}$ is decidable? In this section we present such a fragment.
+
+For this purpose we restrict second-order logic in two respects. First we include only second-order formulas in which all second-order variables are unary (monadic).
+
+% Source PDF p. 193
+
+This restriction is called monadic second-order logic, MSO-logic for short. Already in Section III.7 we used MSO-logic in connection with the structure $N_{\sigma}$: The induction principle presented there,
+
+\[
+\logicdisplay{\forall X ((X 0 \land \forall x (X x \to X \sigma x)) \to \forall y X y),}
+\]
+
+is a sentence of MSO-logic which is true in $N_{\sigma}$.
+
+Let us turn to the second restriction. First we note that in $N_{\sigma}$ the MSO-formula
+
+\[
+\logicdisplay{\varphi_ {\text { init }} (Y) := \exists y \neg Y y \land \forall z (Y \sigma z \to Y z)}
+\]
+
+says that Y is a finite initial segment of N, hence of the form $\{j \mid j < i\}$ for some $i \in N$. Since a subset of N is finite if and only if it is a subset of a finite initial segment, the MSO-formula
+
+\[
+\logicdisplay{\varphi_ {\text { fin }} (X) := \exists Y (\varphi_ {\text { init }} (Y) \land \forall z (X z \to Y z))}
+\]
+
+expresses in $N_{\sigma}$ that X is finite.
+
+Thus in MSO-logic, interpreted in $N_{\sigma}$, we can quantify over finite subsets of N: For an MSO-formula $\varphi := \varphi(x_1, \ldots, x_n, Y_1, \ldots, Y_m, X)$, the formulas
+
+\[
+\logicdisplay{\forall X (\varphi_ {\text { fin }} (X) \rightarrow \varphi) \quad \text { and } \quad \exists X (\varphi_ {\text { fin }} (X) \land \varphi)}\tag{1}
+\]
+
+say, respectively, that for all finite subsets of N the formula $\varphi$ holds, and that $\varphi$ holds for at least one finite subset of N.
+
+Informally speaking, in the second restriction we want quantified set variables to range only over finite subsets. To accomplish this we can limit ourselves to the fragment of MSO-logic that consists of those formulas in which all occurring quantifiers over unary relation variables are of one of the forms in (1). To make things easier, we preserve the syntax of MSO-logic but change the semantics: We read $\forall X\ldots$ as “for all finite subsets X of the domain we have …”, and $\exists X\ldots$ as “there is a finite subset X of the domain with …”.
+
+With this convention for the interpretation of set variables, monadic second-order logic is called weak monadic second-order logic, WMSO-logic for short. $^{11}$ Correspondingly one calls the set of all sentences of WMSO-logic that are true in the structure A the WMSO-theory of A; we also use the notation WMSO-Th(A).
+
+We start with some examples to get an impression of the expressive power of WMSO-logic over $N_{\sigma}$.
+
+The relation $\leq$ is definable by
+
+\[
+\logicdisplay{x \leq y \quad \text { iff } \quad \forall X ((\varphi_ {\text { init }} (X) \land X y) \to X x).}\tag{2}
+\]
+
+\footnotetext[11]{Here we do not deal with the proof of basic semantic properties, e.g., that the Coincidence Lemma III.6.4 holds with the obvious changes regarding second-order quantifiers.}
+
+% Source PDF p. 194
+
+Using this, the statement “Each finite nonempty set has a maximum”, which is true in $N_{\sigma}$, can be formalized by
+
+\[
+\logicdisplay{\forall X (\exists x X x \rightarrow \exists y (X y \land \forall z (X z \rightarrow z \leq y))).}
+\]
+
+Also properties of divisibility can be expressed, for example the condition “x is even” by
+
+\[
+\logicdisplay{\varphi_ {\text { even }} (x) := \forall X ((X x \land \forall z (X \sigma \sigma z \to X z)) \to X 0).}
+\]
+
+Furthermore, the statement “For each number x we have that x or $x+1$ is even” is expressible by
+
+\[
+\logicdisplay{\forall x \left(\varphi_ {\text { even }} (x) \vee \varphi_ {\text { even }} (\sigma x)\right).}
+\]
+
+The aim of this section is the following result which goes back to Büchi and Elgot (1958) and Trakhtenbrot (1958):
+\par
+% Source PDF p. 194
+
+\par\medskip\noindent \textbf{9.2 Theorem.} WMSO-Th($N_{\sigma}$) is R-decidable.
+
+This theorem on the so-called weak monadic successor arithmetic is the first of a series of decidability results in which two aspects come together: They are shown using concepts of the theory of finite automata, and apart from their significance for the study of arithmetic theories they are also of interest for applications in computer science. The latter aspect will be discussed at the end of the section.
+
+The connection between formulas of weak monadic second-order logic and finite automata is based on a simple idea: In $N_{\sigma}$ one can represent the assignments of the free variables of a formula by words over an appropriate alphabet. We shall see that the sets of words that correspond to the assignments satisfying a formula can be “defined” by finite automata. For the satisfaction of sentences of WMSO-logic in $N_{\sigma}$ we thus effectively obtain an equivalent condition on finite automata which can be checked by an algorithm. From this we conclude the decidability of WMSO-Th($N_{\sigma}$).
+
+We proceed in four steps: First we make precise the above mentioned connection between assignments and words. Then we introduce finite automata. Next we prove some simple facts about finite automata. Finally we show as the technical main result that to each formula $\varphi$ we can associate a finite automaton $A_{\varphi}$ which defines the set of words that represent assignments satisfying $\varphi$. From this we obtain Theorem 9.2.
+\par
+

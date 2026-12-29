@@ -1,0 +1,330 @@
+\subsection*{Primitive Recursive Functions}\addcontentsline{toc}{subsection}{Primitive Recursive Functions}
+% Source PDF p. 155
+
+\noindent\textbf{Definition 9.8} The class of primitive recursive functions is the smallest class C of functions such that:
+
+(i) The zero function, $z(x) = 0$, is in $\mathcal{C}$.
+
+(ii) The successor function $s(x) = x + 1$ is in $\mathcal{C}$.
+
+(iii) For all $n$ and all $i \leq n$, the projection function $\pi_i^n(x_1 \ldots x_n) = x_i$ is in $\mathcal{C}$ (in particular, the identity function on $\mathbb{N}$ is in $\mathcal{C}$).
+
+(iv) (Composition) If $g_1 \ldots g_m, h \in \mathcal{C}$, where $g_i: \mathbb{N}^n \to \mathbb{N}$ and $h: \mathbb{N}^m \to \mathbb{N}$, then
+
+\[
+f (\overline {{{x}}}) = h (g _ {1} (\overline {{{x}}}) \dots g _ {m} (\overline {{{x}}}))
+\]
+
+is in $\mathcal{C}$.
+
+(v) (Primitive Recursion) If $g, h \in \mathcal{C}$, where $g: \mathbb{N}^{n-1} \to \mathbb{N}$ and $h: \mathbb{N}^{n+1} \to \mathbb{N}$, then $f \in \mathcal{C}$ where
+
+\[
+\begin{array}{c} f (\overline {{x}}, 0) = g (\overline {{x}}) \\ f (\overline {{x}}, y + 1) = h (\overline {{x}}, y, f (\overline {{x}}, y)). \end{array}
+\]
+
+We now give a large number of examples of primitive recursive functions with derivations showing that they are primitive recursive. A derivation is a sequence of functions $f_{1},\ldots,f_{m}$ such that each $f_{i}$ is either z,s or $\pi_{i}^{n}$ or is obtained from earlier functions by composition or primitive recursion.
+
+(1) The $n$-ary zero function: $(x_{1} \ldots x_{n}) \mapsto 0$
+
+\[
+f _ {1} = \pi_ {i} ^ {n}, f _ {2} = z, f _ {3} = f _ {2} \circ f _ {1}.
+\]
+
+(2) The constant function $x \mapsto 2$
+
+\[
+f _ {1} = s, f _ {2} = z, f _ {3} = s \circ z, f _ {4} = s \circ f _ {3}.
+\]
+
+(3) $(x,y)\mapsto x + y$
+
+$f_{1} = \pi_{1}^{1}, f_{2} = \pi_{3}^{3}, f_{3} = s, f_{4} = f_{3} \circ f_{2}$ is $(x,y,z) \mapsto z + 1$, and $f_{5}$ is $(x,y) \mapsto x + y$ (by primitive recursion using $g = f_{1}$ and $h = f_{4}$).
+
+The formal derivations are not very enlightening, so we give an informal primitive recursive definition of addition (and henceforth only give informal definitions):
+
+\[
+x + 0 = x.
+\]
+
+\[
+x + (y + 1) = s (x + y).
+\]
+
+% Source PDF p. 156
+
+(4) Multiplication
+
+\[
+x \cdot 0 = 0.
+\]
+
+\[
+x \cdot (y + 1) = x y + x.
+\]
+
+(5) Exponentiation
+
+\[
+x ^ {0} = 1.
+\]
+
+\[
+x ^ {y + 1} = x ^ {y} \cdot x.
+\]
+
+(6) Predecessor:
+
+\[
+\operatorname{pr} (x) = \left\{ \begin{array}{l l} 0, & \text {if x = 0 ;} \\ x - 1, & \text {otherwise.} \end{array} \right.
+\]
+
+$\operatorname{pr}(0) = 0.$ $\operatorname{pr}(y + 1) = y.$
+
+(7) Sign
+
+\[
+\operatorname{sgn} (x) = \left\{ \begin{array}{l l} 0, & \text { if } x = 0; \\ 1, & \text { otherwise }. \end{array} \right.
+\]
+
+\[
+\begin{array}{l} \operatorname{sgn} (0) = 0. \\ \operatorname{sgn} (y + 1) = 1. \end{array}
+\]
+
+(8) ÷
+
+\[
+x \div y = \left\{ \begin{array}{l l} 0, & \text { if } x \leq y; \\ x - y, & \text { otherwise }. \end{array} \right.
+\]
+
+\[
+\begin{array}{l} x \div 0 = x. \\ x \div (y + 1) = \operatorname * {p r} (x \div y). \end{array}
+\]
+
+(9) Factorials
+
+\[
+\begin{array}{l} 0! = 1. \\ (n + 1)! = n! (n + 1). \end{array}
+\]
+\par
+% Source PDF p. 156
+
+\noindent\textbf{Lemma 9.9} If $f(\overline{x},y)$ is primitive recursive, then so is
+
+\[
+(\overline {{x}}, n) \mapsto \sum_ {y \leq n} f (\overline {{x}}, y).
+\]
+
+\noindent\textit{Proof} $F(\overline{x},0) = f(\overline{x},0)$.
+
+\[
+F (\overline {{x}}, y + 1) = F (\overline {{x}}, y) + f (\overline {{x}}, y + 1).
+\]
+
+Similarly, $(\overline{x}, n) \mapsto \prod_{y \leq n} f(\overline{x}, y)$ is primitive recursive.
+\par
+% Source PDF p. 157
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 9.10} If $f(\overline{x}, y)$ and $g(\overline{x})$ are primitive recursive, show that
+
+\[
+h (\overline {{x}}) = \sum_ {y \leq g (\overline {{x}})} f (\overline {{x}}, y)
+\]
+
+is primitive recursive.
+
+\end{exercise}
+
+We say that $R(\overline{x})$ is a primitive recursive relation if it is a 0–1 valued primitive recursive function. We think of $R(\overline{x}) = 1$ as asserting R is true of $\overline{x}$.
+\par
+% Source PDF p. 157
+
+\noindent\textbf{Lemma 9.11} If P and Q are primitive recursive relations, then so are
+
+\[
+P \wedge Q (\overline {{x}}) = P (\overline {{x}}) \cdot Q (\overline {{x}});
+\]
+
+\[
+P \vee Q (\overline {{x}}) = \operatorname{sgn} (P (\overline {{x}}) + Q (\overline {{x}}));
+\]
+
+\[
+\neg P (\overline {{x}}) = 1 \div P (\overline {{x}}).
+\]
+
+(10) $x = y$ is a primitive recursive relation.
+
+The characteristic function of x = y is $1 \div (\text{sgn}(x \div y) + \text{sgn}(y \div x))$.
+\par
+% Source PDF p. 157
+
+\noindent\textbf{Lemma 9.12} (Bounded Quantification) If $P(\overline{x}, y)$ is a primitive recursive relation and $g(\overline{x})$ is primitive recursive, then
+
+\[
+\exists y \leq g (\overline {{x}}) P (\overline {{x}}, y) = \operatorname{sgn} \left(\sum_ {y \leq g (\overline {{x}})} P (\overline {{x}}, y)\right) \text {   and   }
+\]
+
+\[
+\forall y \leq g (\overline {{x}}) P (\overline {{x}}, y) = \operatorname{sgn} \left(\prod_ {y \leq g (\overline {{x}})} P (\overline {{x}}, y)\right)
+\]
+
+are primitive recursive relations.
+
+For example:
+
+(11) $x|y = \exists z \leq y \, xz = y$ is primitive recursive.
+\par
+% Source PDF p. 157
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 9.13} Show that $x \leq y$ and x < y are primitive recursive relations.
+
+\end{exercise}
+\par
+% Source PDF p. 157
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 9.14} (Definition by Cases) Suppose g and h are primitive recursive functions, and P is a primitive recursive relation. Then f is primitive recursive where
+
+\[
+f (\overline {{x}}) = \left\{ \begin{array}{l l} g (\overline {{x}}), & \text { if } P (\overline {{x}}); \\ h (\overline {{x}}) & \text { otherwise }. \end{array} \right.
+\]
+
+\end{exercise}
+\par
+% Source PDF p. 158
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 9.15} Suppose $f(\overline{x},y)$ is primitive recursive. Let $g(\overline{x},z) = \max\{f(\overline{x},y) : y \leq z\}$ and $h(\overline{x},z) = \min\{f(\overline{x},y) : y \leq z\}$. Show that g and h are primitive recursive.
+
+\end{exercise}
+
+The primitive recursive functions will not be enough to capture all functions we think of as computable. A first objection is that no partial function can be primitive recursive.
+\par
+% Source PDF p. 158
+
+\noindent\textbf{Lemma 9.16} If f is primitive recursive, then f is total.
+
+\noindent\textit{Proof} We prove this by induction on the length of the derivation of f. We can find $f_{0}, f_{1}, \ldots, f_{n}$ primitive recursive functions such that each $f_{s}$ is either z, s, $\pi_{i}^{n}$ or built from previous functions by composition or primitive recursion. The composition of total functions is clearly total. Thus, the result follows from the following exercise. $□$
+\par
+% Source PDF p. 158
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 9.17} Suppose $g: \mathbb{N}^k \to \mathbb{N}$ and $h: \mathbb{N}^{k+2} \to \mathbb{N}$ are total and
+
+\[
+\begin{array}{c} f (\overline {{x}}, 0) = g (\overline {{x}}) \\ f (\overline {{x}}, y + 1) = h (\overline {{x}}, y, f (\overline {{x}}, y)). \end{array}
+\]
+
+Then $f:\mathbb{N}^{k + 1}\to \mathbb{N}$ is total.
+
+\end{exercise}
+\par
+% Source PDF p. 158
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 9.18} Let $P(\overline{x},y)$ be a primitive recursive relation and $g(\overline{x})$ a primitive recursive function. Let
+
+\[
+f (\overline {{x}}) = \left\{ \begin{array}{l l} 0, & \text { if } \forall y \leq g (x) \neg P (\overline {{x}}, y); \\ \mu y P (\overline {{x}}, y), & \text { otherwise }. \end{array} \right.
+\]
+
+Then $f$ is primitive recursive.
+
+\end{exercise}
+
+We next give a method of coding sequences $(n_{0},\ldots,n_{k})\in\mathbb{N}^{k+1}$. Let $p_{0},p_{1},\ldots$ be an increasing list of the prime numbers. So $p_{0}=2, p_{1}=3,\ldots$. We will code $(n_{0},\ldots n_{k})$ by the number
+
+\[
+\prod_ {i = 0} ^ {k} p _ {i} ^ {k + 1}.
+\]
+
+Not all natural numbers code sequences, but, by the Fundamental Theorem of Arithmetic, no two sequences are given the same code.
+
+(12) $Prime(x)$ is a primitive recursive relation, where $Prime(x) = 1$ when $x$ is prime and 0 otherwise.
+
+x is prime if and only if $x \neq 0 \land x \neq 1 \land \forall y \leq \Pr(x) \neg(y|x)$.
+
+% Source PDF p. 159
+
+(13) We next show that the function $n \mapsto p_n$ is primitive recursive, where $p_n$ is the $n$ th prime number (note we set $p_0 = 2, p_1 = 3, \ldots$). To show this we use the following consequence of Euclid's proof that there are infinitely many primes. For any number $n \geq 1$, there is a prime number $p$ such that $n < p \leq n! + 1$. Thus:
+
+\[
+p _ {0} = 1.
+\]
+
+\[
+p _ {n + 1} = \mu x \leq p _ {n}! + 1 \text { Prime } (x).
+\]
+\par
+% Source PDF p. 159
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 9.19} Show that this is a legitimate primitive recursive definition.
+
+\end{exercise}
+
+We code the sequence $(n_1, \ldots, n_m)$ by $x = \prod_{i=1}^{n} p_i^{n_i + 1}$. We say that 1 codes the empty sequence.
+
+(14) $x$ codes a sequence is a primitive recursive relation.
+
+$Seq(x)$ if and only if $x \neq 0 \land \forall p \leq x \forall q \leq p$ [(Prime(p) $\land$ Prime(q) $\land$ p|x) $\rightarrow$ q|x].
+
+(15) Define $l(x)$ to be 0 if x does not code a sequence; otherwise let $l(x)$ be the length of the sequence coded by x.
+
+\[
+l (x) = \left\{ \begin{array}{l l} 0, & \neg S e q (x), \\ \max m (p _ {m} | x), & \text {otherwise.} \end{array} \right.
+\]
+
+(16) Define $(x)_{i}$ to be the ith element of the sequence coded by x if x codes a sequence of length at least i; otherwise it is zero.
+
+\[
+(x) _ {i} = \left\{ \begin{array}{l l} \max n (p _ {i} ^ {n + 1} | x), & S e q (x) \wedge i \leq l (x), \\ 0, & \text { otherwise }. \end{array} \right.
+\]
+
+We next show that we can simultaneously define several functions by primitive recursion.
+\par
+% Source PDF p. 159
+
+\noindent\textbf{Lemma 9.20} Suppose $g_1, \ldots, g_n: \mathbb{N}^k \to \mathbb{N}$ and $h_1, \ldots, h_n: \mathbb{N}^{k+n+1} \to \mathbb{N}$ are primitive recursive, and we define $f_1, \ldots, f_n: \mathbb{N}^{k+1} \to \mathbb{N}$ by
+
+\[
+\begin{array}{c} f _ {i} (\overline {{x}}, 0) = g _ {i} (\overline {{x}}) \\ f _ {i} (\overline {{x}}, m + 1) = h _ {i} (\overline {{x}}, m, f _ {1} (\overline {{x}}, m), \ldots , f _ {n} (\overline {{x}}, m)). \end{array}
+\]
+
+Then $f_{1}, \ldots, f_{n}$ are primitive recursive.
+
+% Source PDF p. 160
+
+\noindent\textit{Proof} We define a primitive recursive function $F: \mathbb{N}^{k+1} \to \mathbb{N}$ such that $F(\overline{x}, m) = \prod_{i=1}^{n} p_i^{f_i(\overline{x}, m)}$. Then we will have $f_i(\overline{x}, m) = v(p_i, F(\overline{x}, m))$. Let
+
+\[
+\begin{array}{c} F (\overline {{x}}, 0) = \prod_ {i = 1} ^ {n} p _ {i} ^ {g _ {i} (\overline {{x}})} \\ F (\overline {{x}}, m + 1) = \prod_ {i = 1} ^ {n} p _ {i} ^ {h _ {i} (\overline {{x}}, m, v (p _ {1}, F (\overline {{x}}, m)), \ldots , v (p _ {n}, F (\overline {{x}}, m))}. \end{array}
+\]
+
+Then F is primitive recursive, and $f_{1},\ldots,f_{m}$ are primitive recursive. $\square$
+
+We noted above that one limitation of the primitive recursive functions is that every primitive recursive function is total, but it is also true that we can imagine total computable functions that are not primitive recursive. The first example of a total computable function that is not primitive recursive can be obtained by diagonalization.
+
+Each primitive recursive function has a derivation. We can think of computably creating a list $D_{0}, D_{1}, D_{2}, \ldots$ of all possible derivations. If $D_{n}$ is a derivation of a function of one variable, we let $F_{n}$ be that function; otherwise we let $F_{n} = z$. Then $F_{0}, F_{1}, F_{2}, \ldots$ will be a list of all primitive recursive functions. Intuitively, we should be able to do this so that the function $G(n, m) = F_{n}(m)$ is “computable.” But then consider the function $f(n) = G(n, n) + 1$. This is a computable function, but we claim it cannot be in our list. Suppose $f = F_{n}$, then
+
+\[
+f (n) = G (n, n) + 1 = F _ {n} (n) + 1
+\]
+
+and $f \neq F_{n}$.
+
+This argument shows that we cannot give an exhaustive listing $H_0, H_1, \ldots$ of all total computable functions such that the function $(x, y) \mapsto H_x(y)$ is computable. In the next chapter we will see that this is possible when we consider partial computable functions.
+
+In Exercise 9.36 we will give an explicit example of a total computable function that is not primitive recursive.
+\par
+

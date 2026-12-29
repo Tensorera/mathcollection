@@ -1,0 +1,420 @@
+\section*{4.3 Foundedness Properties}\addcontentsline{toc}{section}{4.3 Foundedness Properties}
+% Source PDF p. 172
+
+\noindent\textbf{Definition 4.30} Let r be a relation on M with strict part $r_{s}$, and let $N \subseteq M$. Then an element a of N is called r-minimal (r-maximal) in N if there is no $b \in N$ with $b r_{s} a$ (with $a r_{s} b$). For N = M the reference to N is omitted. A strictly descending (strictly ascending) r-chain in
+
+% Source PDF p. 173
+
+M is an infinite sequence $\{a_{n}\}_{n\in N}$ of elements of M such that $a_{n+1} r_{s} a_{n}$ (such that $a_{n} r_{s} a_{n+1}$) for all $n \in N$. The relation r is called well-founded (noetherian) if every non-empty subset N of M has an r-minimal (an r-maximal) element. r is a well-order on M if r is a well-founded linear order on M.
+
+When it is clear from the context what relation r is being referred to, we will often speak of just minimal (maximal) elements and chains. In this section, these concepts will be applied to quasi-orders only, but they will also be relevant for other types of relations later on. It is an easy observation that minimality of a in N can be expressed by the condition “b r a implies a r b for all $b \in N$,” and its maximality by “a r b implies b r a for all $b \in N$.” Examples for the concepts defined above will be easier to give after the following proposition.
+\par
+% Source PDF p. 173
+
+\noindent\textbf{Proposition 4.31} Let r be a relation on M. Then r is well-founded (noetherian) iff there are no strictly descending (no strictly ascending) r-chains in M.
+
+\noindent\textit{Proof} If $\{a_n\}_{n\in \mathbb{N}}$ is a strictly descending $r$-chain in $M$, then the set
+
+\[
+\fitformula{N = \left\{a _ {n} \mid n \in \mathbb {N} \right\}}
+\]
+
+has no r-minimal element. Conversely, suppose $\emptyset \neq N \subseteq M$ and N has no r-minimal element. Then the set
+
+\[
+\fitformula{A _ {a} = \left\{b \in N \mid b r _ {\mathrm{s}} a \right\}}
+\]
+
+is not empty for each $a \in N$. The axiom of choice, applied to the family $\{A_a\}_{a \in N}$, provides a function
+
+\[
+\fitformula{f: N \longrightarrow \bigcup_ {a \in N} A _ {a} \subseteq N}
+\]
+
+with $f(a) \ r_s \ a$ for all $a \in N$. Let $a_0 \in N$. Now the sequence $\{a_n\}_{n \in \mathbb{N}}$ defined recursively by $a_{n+1} = f(a_n)$ forms a strictly descending $r$-chain. The case in parentheses is handled analogously.
+
+\noindent\textbf{Examples 4.32} (i) Corollary 0.4 states that the natural order on $\mathbb{N}$ is a well-order.
+
+(ii) Lemma 4.2 says that the divisibility relation | on a PID is well-founded.
+
+(iii) Z, Q, and R with their natural orders are not well-founded. In the case of Z, the entire set Z, or also the set of all even integers, do not have minimal elements. In Q and R, there are many more examples of subsets without minimal elements, e.g., half-open intervals of the form $(a,b]$. For similar reasons, none of these orders is noetherian.
+
+% Source PDF p. 174
+
+(iv) We claim that the relation $\subseteq$ on the set $\mathcal{I}(R)$ of ideals of a PID $R$ is noetherian. Indeed, suppose there was an infinite sequence $\{I_n\}_{n\in \mathbb{N}}$ of ideals of $R$ such that $I_{n}$ was properly contained in $I_{n + 1}$ for all $n\in \mathbb{N}$. The axiom of choice provides us with a sequence $\{a_n\}_{n\in \mathbb{N}}$ of generators of the $I_{n}$, which, according to Exercise 1.68 (xi), would be an infinite sequence in which each member is properly divided by its successor, contradicting Lemma 4.2.
+\par
+% Source PDF p. 174
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 4.33} Let R be a domain. Show the following:
+
+(i) $a \in R$ is |-minimal in $R$ iff it is a unit of $R$.
+
+(ii) A non-zero non-unit $a \in R$ is irreducible iff it is a |-minimal element of $R \setminus U_R$.
+
+(iii) If there exists $0 \neq b \in R$ which is $|-\text{maximal in } R \setminus \{0\}$, then $R$ is a field.
+
+\end{exercise}
+
+Before we discuss the theory of well-founded and noetherian relations, we describe two applications that should give an idea of the relevance of these concepts. Suppose first r is a well-founded (noetherian) relation on the set M, and P is a property that an element of M may or may not have. Then the claim “$P(a)$ for all $a \in M$” can often be proved as follows. One assumes for a contradiction that the set
+
+\[
+\fitformula{N = \{a \in M \mid P (a) \text {   does   not   hold   } \}}
+\]
+
+is not empty. Then there exists an r-minimal (an r-maximal) element $b \in N$, and one then tries to achieve the desired contradiction by proving the existence of an element $c \in N$ with $c r_{s} b$ (with $b r_{s} c$). This type of argument is often referred to as noetherian induction, a terminology that is further explained by the following variant of the argument.
+\par
+% Source PDF p. 174
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 4.34} Let r be a well-founded (noetherian) relation on the set M, and let P be a property that elements of M may or may not have. Suppose that the following can be proved: whenever $a \in M$ and $P(b)$ holds for all $b \in M$ with $b r_{s} a$ (with $a r_{s} b$), then $P(a)$ holds. Show that then $P(a)$ for all $a \in M$.
+
+\end{exercise}
+
+The second application concerns a fundamental problem of computer science and computational mathematics, namely, termination proofs for algorithms. To prove that an algorithm terminates for any input that meets certain specifications, one must essentially proceed as follows. Suppose that the algorithm employs m different variables. Let us call an m-tuple s of values, one for each variable, a state of the algorithm if there is a possible course of the computation that starts with an input as specified and encounters the configuration s of values for the variables at some point. One must now try to find a set M with a well-founded relation r and a map $\varphi$ from the set S of all states to M such that the following holds: whenever $s_{1}$ and $s_{2}$ are states such that the algorithm, being in state $s_{1}$, may move to $s_{2}$ as its next state, then $\varphi(s_{2})r_{s}\varphi(s_{1})$. It is clear that the algorithm must then terminate, because an infinite run would give rise to a strictly descending $r$-chain in $M$. The argument can of course be modified to employ a noetherian instead of a well-founded relation.
+
+% Source PDF p. 175
+
+Recall that for a quasi-order $\preceq$ on a set M, the equivalence relation $\sim$ associated with $\preceq$ is defined by $a \sim b$ iff $a \preceq b$ and $b \preceq a$. In order to show that a given quasi-order is well-founded, the following lemma is sometimes useful.
+\par
+% Source PDF p. 175
+
+\noindent\textbf{Lemma 4.35} Let $\preceq$ be a quasi-order on $M$ with associated equivalence relation $\sim$, let $\leq$ be a well-founded partial order on $N$, and let $\varphi: M \longrightarrow N$ be a map such that for all $a, b \in M$, the following hold:
+
+(i) $a \preceq b$ implies $\varphi(a) \leq \varphi(b)$, and
+
+(ii) $\varphi(a) = \varphi(b)$ implies $a \sim b$.
+
+Then $\preceq$ is well-founded.
+
+\noindent\textit{Proof} Assume for a contradiction that $\{a_n\}_{n\in \mathbb{N}}$ is a sequence of elements of $M$ such that $a_{j}\prec a_{i}$ for $i < j$. Then $\varphi (a_j)\leq \varphi (a_i)$, and $\varphi (a_i)\neq \varphi (a_j)$ since otherwise $a_{i}\sim a_{j}$. So $\{\varphi (a_n)\}_{n\in \mathbb{N}}$ forms a strictly descending $\leq$-chain, a contradiction.
+
+Let us take another look at the equivalence relation $\sim$ associated with a quasi-order $\preceq$ on a set M. It is defined in such a way that the $\sim$-equivalence class [a] of $a \in M$ collects all $b \in M$ that satisfy $a \preceq b$ and $b \preceq a$. If we are given a subset N of M, then we may of course consider the restriction of $\preceq$ to N and combine elements into such equivalence classes within N. It is easy to see that for $a \in N$, this “restricted equivalence class” equals [a] $\cap N$, where, as before, [a] is the equivalence class of a w.r.t. $\sim$.
+\par
+% Source PDF p. 175
+
+\noindent\textbf{Lemma 4.36} If, in the situation described above, the intersection $[a] \cap N$ contains one element $b$ which is $\preceq$-minimal in $N$, then every element of $[a] \cap N$ is $\preceq$-minimal in $N$.
+
+\noindent\textit{Proof} If an element c of N is in the same $\sim$-equivalence class as the minimal element b, then $c \sim b$, and so in particular, $c \preceq b$. To prove that c is minimal in N, suppose $d \preceq c$ for some $d \in N$. Then $d \preceq b$ by transitivity. From the minimality of b, it follows that $b \preceq d$, and so $c \preceq d$ again by transitivity. $□$
+
+The intersections with N of $\sim$-equivalence classes of minimal elements of a set N will turn out to be an important tool in describing and visualizing various kinds of quasi-orders; we therefore call such an intersection a min-class in N.
+
+There is now an obvious description of well-foundedness in terms of min-classes: $\preceq$ on M is well-founded iff every non-empty subset of M has at least one min-class. There can, however, be anything from one to infinitely many such min-classes. If we take, for example, the divisibility relation on Z and consider the subset $N = Z \setminus \{1, -1\}$, then N has the infinitely many different min-classes $\{p, -p\}$, where p runs through all prime numbers (cf. Example 4.25). The next lemma characterizes those quasi-orders where the number of min-classes is always one.
+\par
+% Source PDF p. 176
+
+\noindent\textbf{Lemma 4.37} Let $\preceq$ be a quasi-order on $M$. Then the following are equivalent:
+
+(i) Each non-empty subset $N$ of $M$ has exactly one min-class in $N$.
+
+(ii) $\preceq$ is linear and well-founded.
+
+\noindent\textit{Proof} (i) $\Longrightarrow$ (ii): To see that $\preceq$ is linear, let $a, b \in M$. If we had $a \not\preceq b$ and $b \not\preceq a$, then, as one easily proves, the set $N = \{a, b\}$ would have the two different min-classes $\{a\}$ and $\{b\}$. Well-foundedness of $\preceq$ is now immediate from the fact that min-classes are not empty by definition.
+
+(ii) $\Longrightarrow$ (i): Let $N \subseteq M$. Well-foundedness of $\preceq$ clearly implies the existence of at least one min-class in $N$. Now let $a$ and $b$ be two minimal elements in $N$. Linearity of $\preceq$ implies that at least one of $a \preceq b$ and $b \preceq a$ holds, and from the minimality of $a$ and $b$, it follows that each of these implies the other. We see that $a \sim b$, and so the two are in the same $\sim$-equivalence class. $\square$
+
+We have already noted in Exercise 4.27 that for a partial order, each min-class contains exactly one element. We thus obtain the following important lemma.
+\par
+% Source PDF p. 176
+
+\noindent\textbf{Lemma 4.38} A partial order on M is a well-order iff every non-empty subset of M contains a unique minimal element. $□$.
+
+The direction “$\Longrightarrow$” of the lemma above will be used frequently throughout this book. It is reflected in a common choice of terminology: the unique minimal element of a subset w.r.t. a well-order is called its least element. An example is of course N with its natural order. For an example of a linear, well-founded quasi-order that is really “quasi,” i.e., not antisymmetric, we can modify Exercise 4.20 (vi): take for $M$ the set of those functions in $\mathrm{C}(\boldsymbol{I},\mathbb{R})$ that satisfy $f(x_0)\in \mathbb{N}$. Then if $N\subseteq M$, the unique min-class in $N$ equals
+
+\[
+\fitformula{\{f \in N \mid f (x _ {0}) = m \},}
+\]
+
+where $m$ is the least element of $\{g(x_0) \mid g \in N\}$.
+
+What we have not seen is an example where there are finitely many, but more than one min-classes. This can be achieved in a trivial way with a finite set: let $M = \{a, b, c\}$, and take $\preceq = \Delta M$. Then M itself has the three min-classes $\{a\}$, $\{b\}$, and $\{c\}$. Infinite sets that have this property in a non-trivial way are not easily constructed. They are, in fact, our next object of study.
+\par
+% Source PDF p. 176
+
+\noindent\textbf{Definition 4.39} Let $\preceq$ be a quasi-order on $M$ and let $N \subseteq M$. Then a subset $B$ of $N$ is called a Dickson basis, or simply basis of $N$ w.r.t. $\preceq$ if for every $a \in N$ there exists some $b \in B$ with $b \preceq a$. We say that $\preceq$ has the Dickson property, or is a Dickson quasi-order, if every subset N of M has a finite basis w.r.t. $\preceq$.
+
+% Source PDF p. 177
+
+In the literature, Dickson quasi-orders are also called well-quasi-orders. The authors of this book agree that one should generally make every effort to conform with existing terminology. In this particular case though, using the term well-quasi-order makes it exceedingly difficult for the beginner to understand the ensuing theory: we will often discuss two or more closely related orders and quasi-orders and investigate whether they are well-founded and/or Dickson. It is therefore desirable to make a sharp terminological distinction between well-foundedness and the Dickson property, especially in view of the fact that a well-founded order is called a well-order. Besides, the term well-quasi-order is not universally agreed upon: Dickson quasi-orders have also been called narrow quasi-orders.
+
+Note that a finite set always has a finite basis, namely, itself, so the Dickson property is relevant only for infinite $N \subseteq M$. The next lemma provides a natural class of examples of Dickson quasi-orders.
+\par
+% Source PDF p. 177
+
+\noindent\textbf{Lemma 4.40} Every well-founded linear quasi-order has the Dickson property. In particular, every well-order has the Dickson property.
+
+\noindent\textit{Proof} Let $\preceq$ be a well-founded linear quasi-order on the set M, and let $\emptyset \neq N \subseteq M$. Then N has a minimal element b, and we claim that $B = \{b\}$ is a basis of N. Indeed, every $a \in N$ satisfies at least one of $a \preceq b$ and $b \preceq a$, and we cannot have the former without the latter by the minimality of b. $□$
+
+We see that the most obvious example of a Dickson quasi-order is the natural linear order on N, where a basis of a non-empty set N is given by the one-element set consisting of the least element of N. The Dickson property is much more interesting for non-linear quasi-orders, but examples of those are not easy to come by. We will have to do a little theory out in mid-air before we can construct them.
+\par
+% Source PDF p. 177
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 4.41} Show the following: If a quasi-order $\preceq$ is Dickson, then so is every quasi-order $\preceq'$ extending $\preceq$.
+
+\end{exercise}
+
+Condition (iii) of the proposition below is the best we will have for a while to visualize Dickson quasi-orders. Together with Lemma 4.37, it also provides an immediate second proof of Lemma 4.40.
+\par
+% Source PDF p. 177
+
+\noindent\textbf{Proposition 4.42} Let $\preceq$ be a quasi-order on $M$ with associated equivalence relation $\sim$. Then the following are equivalent:
+
+(i) $\preceq$ is a Dickson quasi-order.
+
+(ii) Whenever $\{a_n\}_{n\in \mathbb{N}}$ is a sequence of elements of $M$, then there exists $i < j$ with $a_i \preceq a_j$.
+
+% Source PDF p. 178
+
+(iii) For every nonempty subset $N$ of $M$, the number of min-classes in $N$ is finite and non-zero.
+
+\noindent\textit{Proof} (i) $\Longrightarrow$ (ii): Set $N = \{a_n \mid n \in \mathbb{N}\}$ and let $B$ be a finite basis of $N$. Pick $j \in \mathbb{N}$ such that $j > i$ for all $i \in \mathbb{N}$ with $a_i \in B$. Then $a_{i_0} \preceq a_j$ for some $a_{i_0} \in B$, and the choice of $j$ implies $i_0 < j$.
+
+(ii) $\Longrightarrow$ (iii): Suppose there exist infinitely many min-classes in some non-empty subset $N$ of $M$. Using the axiom of choice, we get an infinite sequence $\{a_n\}_{n \in \mathbb{N}}$ of pairwise $\sim$-inequivalent minimal elements in $N$. By our assumption (ii), $a_i \preceq a_j$ for some $i < j$. From the minimality of $a_j$, we conclude that $a_j \preceq a_i$ and so $a_i \sim a_j$, a contradiction. If, on the other hand, $N$ has no minimal element, then we can produce a strictly descending $\preceq$-chain as in the proof of Proposition 4.31, contradicting (ii).
+
+(iii) $\Longrightarrow$ (i): Let N be a non-empty subset of M. Choosing one element out of each of the finitely many min-classes, we can find a finite subset B of N such that each $b \in B$ is minimal, and such that every minimal $a \in N$ is $\sim$-equivalent to some $b \in B$. We claim that B is a basis of N. Let $a \in N$. Then the set
+
+\[
+\fitformula{N ^ {\prime} = \{d \in N \mid d \preceq a \}}
+\]
+
+contains a minimal element c. It is easy to see that c is minimal in N too, and so $c \sim b$ for some $b \in B$. We now have $b \preceq c \preceq a$ and hence $b \preceq a$. $□$
+
+There are two important corollaries to the above proposition. The first one deals with Dickson quasi-orders that are actually partial orders. In its proof, we will use the statement of Exercise 4.27.
+\par
+% Source PDF p. 178
+
+\noindent\textbf{Corollary 4.43} Let $\leq$ be a Dickson partial order on $M$. Then every non-empty subset $N$ of $M$ has a unique minimal finite basis $B$, i.e., a finite basis $B$ such that $B \subseteq C$ for all other bases $C$ of $N$. $B$ consists of all minimal elements of $N$.
+
+\noindent\textit{Proof} Let B be the set of all minimal elements of N. Then by the proposition, B is finite and non-empty. Moreover, for every $a \in N$ there exists some $b \in B$ with $b \leq a$. So B is a basis of N. Let now C be another basis of N. Then for every $b \in B$ there exists some $c \in C$ such that $c \leq b$, and so c = b by the minimality of b. This shows that $B \subseteq C$. $□$
+
+The next corollary is immediate from condition (iii) of Proposition 4.42.
+\par
+% Source PDF p. 178
+
+\noindent\textbf{Corollary 4.44} Every Dickson quasi-order is well-founded. $□$
+
+The converse of this last corollary is false in general: consider the divisibility relation | on Z. We know that | is well-founded (Example 4.32 (ii)), and we have already mentioned that in $N = Z \setminus \{1, -1\}$, there are the infinitely many min-classes $\{p, -p\}$ (p prime). This counterexample also nicely illustrates the equivalences of Proposition 4.42: if $\{p_{n}\}_{n \in N}$ is a sequence of pairwise different prime numbers, then there are no divisibilities in this sequence, and so | does not satisfy Proposition 4.42 (ii). Only in the presence of linearity does well-foundedness indeed imply the Dickson property, because then the number of min-classes in each subset shrinks to one (Lemma 4.37).
+
+% Source PDF p. 179
+
+The following proposition strengthens condition (ii) of Proposition 4.42.
+\par
+% Source PDF p. 179
+
+\noindent\textbf{Proposition 4.45} Let $\preceq$ be a Dickson quasi-order on $M$, and let $\{a_n\}_{n \in \mathbb{N}}$ be a sequence of elements of $M$. Then there exists a strictly ascending sequence $\{n_i\}_{i \in \mathbb{N}}$ of natural numbers such that $a_{n_i} \preceq a_{n_j}$ for all $i < j$.
+
+\noindent\textit{Proof} We define the sequence $\{n_i\}_{i\in \mathbb{N}}$ recursively, and by simultaneous induction on $i$ we verify the following properties:
+
+(i) $a_{n_i} \preceq a_{n_{i+1}}$ for all $i \in \mathbb{N}$, and
+
+(ii) for all $i \in \mathbb{N}$, the set $\{n \in \mathbb{N} \mid a_{n_i} \preceq a_n\}$ is infinite.
+
+For $i = 0$, let $\{b_1, \ldots, b_k\}$ be a finite basis of the set $\{a_n \mid n \in \mathbb{N}\}$, and for each $j$ with $1 \leq j \leq k$, set
+
+\[
+\fitformula{B _ {j} = \{n \in \mathbb {N} | b _ {j} \preceq a _ {n} \}.}
+\]
+
+Then $\bigcup_{j=1}^{k} B_j = \mathbb{N}$ by the choice of $B$. Since the union of finitely many finite sets is finite, we can find a $B_j$ which is infinite. Moreover, $b_j = a_m$ for some $m \in \mathbb{N}$, and we set $n_0 = m$. For $i+1$, we consider the set
+
+\[
+\fitformula{U _ {i} = \left\{a _ {n} \mid a _ {n _ {1}} \preceq a _ {n}, n _ {i} <   n \right\}.}
+\]
+
+By condition (ii) for $i$, the set $\{n \in \mathbb{N} \mid a_n \in U_i\}$ is infinite. Choosing some finite basis of $U_i$, we can, as before, find an element $a_m$ in this basis such that $a_m \preceq a_n$ for infinitely many different $n \in \mathbb{N}$, and we take $n_{i+1} = m$. Conditions (i) and (ii) obviously continue to hold. It now follows easily from condition (i) and the transitivity of $\preceq$ that $\{n_i\}_{i \in \mathbb{N}}$ has the desired property. $\square$
+
+For greater clarity, we did not mention the axiom of choice explicitly in the above proof. It is important to note, however, that we have used AC. This is because whenever a sequence $\{n_i\}_{i\in \mathbb{N}}$ is defined recursively, then really $n_{i + 1}$ is defined as $F(n_{i})$ (or, more generally, as $F(\{n_0,\ldots ,n_i\})$), where $F$ is a function whose existence must be a priori guaranteed. Here, $F$ is a function that assigns to each $k\in \mathbb{N}$ with the property that $a_{k}\preceq a_{n}$ for infinitely many $n\in \mathbb{N}$ a natural number $F(k) > k$ such that $a_{k}\preceq a_{F(k)}$ and $a_{F(k)}$ again has the property that $a_{F(k)}\preceq a_n$ for infinitely many $n\in \mathbb{N}$.
+
+If $\preceq$ is a (Dickson) quasi-order on $M$, then we call $(M, \preceq)$ a (Dickson) quasi-ordered set; similarly for partial orders, orders, and well-orders on $M$. Recall that if $M$ and $N$ are sets, then the Cartesian product $M \times N$ of $M$ and $N$ is the set of all ordered pairs $(a, b)$ with $a \in M$ and $b \in N$. Let now $(M, \preceq)$ and $(N, \preceq)$ be quasi-ordered sets (where the quasi-orders on $M$ and $N$ may be different). Then we define a quasi-order $\preceq'$ on $M \times N$ as follows:
+
+% Source PDF p. 180
+
+\[
+\fitformula{(a, b) \preceq^ {\prime} (c, d) \quad \text { iff } \quad a \preceq c \text {   and   } b \preceq d}
+\]
+
+for all $(a,b)$, $(c,d)\in M\times N$. It is easy to see that that $\preceq'$ is indeed reflexive and transitive. $(M\times N,\preceq')$ is called the direct product of the quasi-ordered sets $(M,\preceq)$ and $(N,\preceq)$.
+
+It is obvious that direct products of linear quasi-orders are not again linear in general: if we form $N \times N$ with the natural order on each copy of N, then the elements $(0,1)$ and $(1,0)$ are incomparable. Therefore, the following important theorem finally provides us with a means to construct non-linear Dickson quasi-orders from the linear ones that we had before.
+\par
+% Source PDF p. 180
+
+\noindent\textbf{Theorem 4.46} Let $(M, \preceq)$ and $(N, \preceq)$ be Dickson quasi-ordered sets, and let $(M \times N, \preceq')$ be their direct product. Then $(M \times N, \preceq')$ is a Dickson quasi-ordered set.
+
+\noindent\textit{Proof} We verify (ii) of Proposition 4.42. Let $\{(a_n, b_n)\}_{n \in \mathbb{N}}$ be a sequence of elements of $M \times N$. By Proposition 4.45, there exists a strictly ascending sequence $\{n_i\}_{i \in \mathbb{N}}$ such that $a_{n_i} \preceq a_{n_j}$, for all $i < j$. By (ii) of Proposition 4.42 applied to the sequence $\{b_{n_i}\}_{i \in \mathbb{N}}$, there exist $i < j$ with $b_{n_i} \preceq b_{n_j}$ and thus $(a_{n_i}, b_{n_i}) \preceq'(a_{n_j}, b_{n_j})$.
+
+The definition of a direct product of two quasi-ordered sets extends naturally to an arbitrary finite number n of factors: if $(M_{i}, \preceq)$ are quasi-ordered sets for $1 \leq i \leq n$ and $M = M_{1} \times \cdots \times M_{n}$ is their Cartesian product, then the direct product of the $(M_{i}, \preceq)$ is the quasi-ordered set $(M, \preceq')$, where $\preceq'$ is defined by
+
+\[
+\fitformula{\left(a _ {1}, \dots , a _ {n}\right) \preceq^ {\prime} \left(b _ {1}, \dots , b _ {n}\right) \quad \Longleftrightarrow \quad a _ {i} \preceq b _ {i} \text {   for   all   } 1 \leq i \leq n.}
+\]
+
+The following corollary can now easily be proved from Theorem 4.46 using induction on the number of factors.
+\par
+% Source PDF p. 180
+
+\noindent\textbf{Corollary 4.47} Let $(M_i, \preceq)$ be Dickson quasi-ordered sets for $1 \leq i \leq n$, and let $(M, \preceq')$ be the direct product of the $(M_i, \preceq)$. Then $(M, \preceq')$ is a Dickson quasi-ordered set.
+
+The following special case which is known as Dickson's lemma is of utmost importance for the theory of Gröbner bases. (Recall that the natural order on N, being linear and well-founded, is Dickson.)
+\par
+% Source PDF p. 180
+
+\noindent\textbf{Corollary 4.48} (DICKSON'S LEMMA) Let $(\mathbb{N}^n, \leq')$ be the direct product of $n$ copies of the natural numbers $(\mathbb{N}, \leq)$ with their natural ordering. Then $(\mathbb{N}^n, \leq')$ is a Dickson partially ordered set. More explicitly, every subset $S$ of $\mathbb{N}^n$ has a finite subset $B$ such that for every $(m_1, \ldots, m_n) \in S$, there exists $(k_1, \ldots, k_n) \in B$ with $k_i \leq m_i$ for $1 \leq i \leq n$.
+
+% Source PDF p. 181
+
+Our proof of Dickson's lemma requires the axiom of choice since the proof of Theorem 4.46 uses the implication (ii) $\Longrightarrow$ (i) of Proposition 4.42 as well as Proposition 4.45. It is worthwhile noting that if one is content with Dickson's lemma itself rather than the more general Corollary 4.47, then one does not need the axiom of choice; the following proposition can obviously replace Theorem 4.46 in the proof of Dickson's lemma.
+\par
+% Source PDF p. 181
+
+\noindent\textbf{Proposition 4.49} Let $(M, \preceq)$ be a Dickson quasi-ordered set, $(\mathbb{N}, \leq)$ the natural numbers with the natural order. Then the direct product $(M \times \mathbb{N}, \preceq')$ is a Dickson quasi-ordered set.
+
+\noindent\textit{Proof} Let $S$ be a non-empty subset of $(M \times \mathbb{N}, \preceq')$. For every $n \in \mathbb{N}$, we set
+
+\[
+\fitformula{M _ {n} = \{a \in M | (a, n) \in S \},}
+\]
+
+and we let $B_{n}$ be a finite basis of $M_{n}$ and $C$ a finite basis of $\bigcup_{n\in \mathbb{N}}B_n$. Finally, let $r\in \mathbb{N}$ be such that $C\subseteq \bigcup_{i = 1}^{r}B_{i}$, and set
+
+\[
+\fitformula{B = \{(a, i) \in M \times \mathbb {N} \mid 1 \leq i \leq r, a \in B _ {i} \}.}
+\]
+
+It is clear that $B$ is a finite set, and we claim that it is also a basis of $S$. Let $(a, n) \in S$. Then $a \in M_n$, and so we can find $b \in B_n$ with $b \preceq a$ and thus $(b, n) \preceq'(a, n)$. If $n \leq r$, then $(b, n) \in B$ and we are done. Otherwise, there exists $c \in C$ with $c \preceq b \preceq a$, and $c \in B_i$ for some $i \leq r < n$. We see that $(c, i) \in B$ and $(c, i) \preceq'(a, n)$.
+\par
+% Source PDF p. 181
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 4.50} Draw a two-dimensional coordinate system (of which you will need the first quadrant only) with the points 1–10 labeled on each axis. Identifying the element $(m,n)$ of $N^{2}$ with the point whose x- and y-coordinates are m and n, respectively, use shading to indicate the following subsets of $N^{2}$ in your picture.
+
+\[
+\fitformula{\begin{array}{r c l} A & = & \{(m, n) \in \mathbb {N} ^ {2} | 3 \leq m, 4 \leq n \} \\ B & = & \{(m, n) \in \mathbb {N} ^ {2} | 5 \leq m, 1 \leq n \} \\ C & = & \{(m, n) \in \mathbb {N} ^ {2} | 1 \leq m, 2 \leq n \} \end{array}}
+\]
+
+Now indicate the set $D = (A \cup B) \cap C$, and find a finite basis of $D$ according to Dickson's lemma. Do it with common sense first, then try to follow the proof of the proposition above.
+
+\end{exercise}
+
+We conclude the discussion of the Dickson property by taking another look at the relationship between the Dickson property and well-foundedness. We saw that every Dickson quasi-order is well-founded, but not vice versa (Corollary 4.44 and the discussion following it). Since every quasi-order that extends a given Dickson quasi-order is Dickson too, we immediately obtain the following lemma which will be of great importance in the theory of Gröbner bases.
+\par
+% Source PDF p. 181
+
+\noindent\textbf{Lemma 4.51} Let $\preceq$ be a Dickson quasi-order on $M$. Then every quasi-order $\preceq'$ on $M$ extending $\preceq$ is well-founded. $\square$
+
+% Source PDF p. 182
+
+The following lemma (which is of much less importance to us than the previous one) shows that the converse is true too.
+\par
+% Source PDF p. 182
+
+\noindent\textbf{Lemma 4.52} Let $\preceq$ be a quasi-order on $M$. Then $\preceq$ has the Dickson property iff all quasi-orders $\preceq'$ on $M$ extending $\preceq$ are well-founded.
+
+\noindent\textit{Proof} The direction “$\Longrightarrow$” is Lemma 4.51. Conversely, suppose $\preceq$ is not Dickson. Then by Proposition 4.42 there exists a sequence $\{a_n\}_{n\in\mathbb{N}}$ of elements of $M$ such that $a_i \preceq a_j$ for all $i < j$. We will define a quasi-order $\preceq'$ on $M$ which extends $\preceq$ and is not well-founded. We set $b \preceq' c$ iff $b \preceq c$ or there exist $i < j$ such that $b \preceq a_j$ and $a_i \preceq c$. Then $\preceq'$ clearly extends $\preceq$. Moreover, $\preceq'$ is obviously reflexive, and a straightforward though somewhat tedious argument shows that it is also transitive and hence a quasi-order on $M$. We claim that $\{a_n\}_{n\in\mathbb{N}}$ is a strictly descending $\preceq'$-chain. It is immediate from the definition of $\preceq'$ that $a_j \preceq' a_i$ for $i < j$, and it remains to prove that $a_i \preceq' a_j$ for all $i < j$. Assume for a contradiction that $a_i \preceq' a_j$ with $i < j$. Since $a_i \preceq a_j$, there must exist $l, k \in \mathbb{N}$ with $k < l$ such that $a_i \preceq a_l$ and $a_k \preceq a_j$. But this implies that $l \leq i$ and $j \leq k$, which in turn implies $l < k$, a contradiction. $\square$
+
+We will now discuss a condition on partially ordered sets that will turn out to be a weakening of the Dickson property.
+\par
+% Source PDF p. 182
+
+\noindent\textbf{Definition 4.53} Let $\leq$ be a partial order on the set $M$. If $a \in M$, then we call the set
+
+\[
+\fitformula{U _ {a} = \{b \in M \mid a <   b \}}
+\]
+
+the upper set (w.r.t. $≤$) of a in M. We say that $≤$ has the König property, or is a König partial order, if for all $a \in M$, the upper set $U_{a}$ has a finite basis, and so does the entire set M.
+
+The above definition would also make sense for quasi-orders, but is really relevant only for partial orders. It is clear that every Dickson partial order is König; the example below shows that the converse is not true.
+\par
+% Source PDF p. 182
+
+\noindent\textbf{Example 4.54} Let $M$ be the set of all finite tuples whose entries are either 0 or 1, i.e.,
+
+\[
+\fitformula{M = \bigcup_ {n \in \mathbb {N}} \{0, 1 \} ^ {n}.}
+\]
+
+It is easy to see that the relation $\leq$ on $M$ defined by
+
+\[
+\fitformula{(a _ {1}, \dots , a _ {m}) \leq (b _ {1}, \dots , b _ {n}) \quad \Longleftrightarrow \quad m \leq n \text {   and   } a _ {i} = b _ {i} \text {   for   } 1 \leq i \leq m}
+\]
+
+is a partial order on M. The partially ordered set $(M,\leq)$ is also called the full binary tree, and the following diagram indicates how it should be visualized.
+
+% Source PDF p. 183
+
+\begin{center}\includegraphics[width=.82\linewidth,height=.68\textheight,keepaspectratio]{images/a77c1799958f1d787e844cce84c3ccd93c0671d2420153a8eeb96abe3db1cbc0.jpg}\end{center}
+
+From the definition of $\leq$, it is easy to see that a finite basis of the upper set of an element $(a_{1},\ldots,a_{m})\in M$ is given by the set
+
+\[
+\fitformula{\{(a _ {1}, \dots , a _ {m}, 0), (a _ {1}, \dots , a _ {m}, 1) \}.}
+\]
+
+Moreover, $\{\emptyset\}$ is a basis of all of $M$, and so $\leq$ has the König property. On the other hand, the elements of the set
+
+\[
+\fitformula{N = \left\{\left(a _ {1}, \dots , a _ {n + 1}\right) \in M \mid n \in \mathbb {N}, a _ {i} = 0 \text {   for   } 1 \leq i \leq n, \text {   and   } a _ {n + 1} = 1 \right\}}
+\]
+
+are all incomparable under $\leq$. So $N$ cannot have a finite basis, and we see that $\leq$ does not have the Dickson property.
+
+The main theorem on König partial orders states that the following weaker version of the property of Proposition 4.45 holds.
+\par
+% Source PDF p. 183
+
+\noindent\textbf{Theorem 4.55} (KÖNIG'S LEMMA) Let $\leq$ be a König partial order on the infinite set $M$. Then there exists a sequence $\{a_n\}_{n\in \mathbb{N}}$ of elements of $M$ such that $a_{m} < a_{n}$ for all $m < n$.
+
+\noindent\textit{Proof} We define the desired sequence recursively, and by simultaneous induction on $n$, we verify the following properties for all $n \in \mathbb{N}$.
+
+(i) $a_{n} < a_{n + 1}$.
+
+(ii) The upper set $U_{a_n}$ of $a_n$ is infinite.
+
+Let $B$ be a finite basis of all of $M$. It is clear that then
+
+\[
+\fitformula{M = \bigcup_ {b \in B} (\{b \} \cup U _ {b}).}
+\]
+
+% Source PDF p. 184
+
+Since $M$ is an infinite set, there must exist $b \in B$ such that $U_b$ is infinite, and we take for $a_0$ such an element of $B$. Now suppose $a_i$ has been defined for $0 \leq i \leq n$. Let $B_n$ be a finite basis of the upper set $U_{a_n}$ of $a_n$. Then clearly
+
+\[
+\fitformula{U _ {a _ {n}} = \bigcup_ {b \in B _ {n}} \big (\{b \} \cup U _ {b} \big),}
+\]
+
+and since $U_{a_n}$ is infinite by induction hypothesis, $U_b$ must be infinite for at least one $b \in B_n$. Now if we take for $a_{n+1}$ such an element of $B_n$, then $a_{n+1}$ satisfies conditions (i) and (ii).
+\par
+% Source PDF p. 184
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 4.56} Explain how the above proof of König's lemma uses AC. (Hint: Cf. the remarks following the proof of Proposition 4.45.)
+
+\end{exercise}
+\par
+% Source PDF p. 184
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 4.57} Use König's lemma to give an alternate proof of Proposition 4.45 for partial orders.
+
+\end{exercise}
+\par
+% Source PDF p. 184
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 4.58} Let $\leq$ be a partial order on the non-empty set $M$. Show that $\leq$ has the König property iff the number of $\leq$-minimal elements in $M$ and in every non-empty upper set $U_{a}$ ($a \in M$) is finite and non-zero. (Hint: Imitate the proof of Proposition 4.42.)
+
+\end{exercise}
+\par
+

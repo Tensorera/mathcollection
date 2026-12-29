@@ -1,0 +1,30 @@
+\subsubsection*{4.4.1 Computations on Congruence Subgroups}
+
+First of all, we must enumerate congruence subgroups C modulo m or, equivalently, subgroups $\overline{C}$ of $Cl_{\mathfrak{m}}(K)$. This is, of course, done by enumerating HNF left divisors of the SNF of $Cl_{\mathfrak{m}}(K)$, as explained in Section 4.1.10. Usually, $Cl_{\mathfrak{m}}(K)$ does not have too many cyclic components, so this computation is not difficult in practice. In addition, if we are interested only in subgroups of given index, corresponding to Abelian extensions L/K of given degree, the enumeration is much simpler in general, as can be seen, for example, in Algorithm 4.1.20.
+
+% Source PDF p. 229
+
+Thus, if the SNF of $Cl_{\mathfrak{m}}(K)$ is equal to $(A, D_{A})$ and the HNF left divisor of $D_{A}$ corresponding to the subgroup $\overline{C}$ is equal to $H_{A}$, we will represent the congruence subgroup $(\mathfrak{m}, C)$ by the triplet $(A, D_{A}, H_{A})$. The following algorithm, which is a reformulation in our special case of Algorithm 4.1.10, shows how to go from a modulus to a divisor.
+
+\noindent\textbf{Algorithm 4.4.1} (Computation of $CP_{\mathfrak{n}}$ ). Let $(\mathfrak{m}, C)$ be a congruence subgroup, and let $\mathfrak{n}$ be a divisor of $\mathfrak{m}$ such that $I_{\mathfrak{m}} \cap P_{\mathfrak{n}} \subset C$, so that by Proposition 3.3.5 we have $(\mathfrak{m}, C) \sim (\mathfrak{n}, CP_{\mathfrak{n}})$. Let $Cl_{\mathfrak{m}}(K) = (A, D_A)$ and $Cl_{\mathfrak{n}}(K) = (B, D_B)$ be the respective SNFs, with $A = (\overline{\mathfrak{a}_i})$, and let $H_A$ the HNF left divisor of $D_A$ representing the subgroup $\overline{C}$ of $Cl_{\mathfrak{m}}(K)$. This algorithm computes the HNF left divisor $H_B$ of $D_B$ representing the subgroup $\overline{CP_{\mathfrak{n}}}$ of $Cl_{\mathfrak{n}}(K)$.
+
+1. [Compute matrix $P$ ] Using Algorithm 4.3.2, compute the discrete logarithms of the ideals $\mathfrak{a}_i$ in $Cl_{\mathfrak{n}}(K)$, thus obtaining a matrix $P$ such that $s_{\mathfrak{m},\mathfrak{n}}(A) = BP$, where $s_{\mathfrak{m},\mathfrak{n}}$ is the canonical surjection from $Cl_{\mathfrak{m}}(K)$ to $Cl_{\mathfrak{n}}(K)$.
+
+2. [Compute $H_{B}$ ] Let $M \leftarrow (PH_{A}|D_{B})$. Compute the HNF $H_{B}$ of M, output $H_{B}$, and terminate the algorithm.
+
+We also need to compute the conductor of the congruence subgroup $(\mathfrak{m}, C)$. This is done by applying Corollary 3.3.13 as follows.
+
+\noindent\textbf{Algorithm 4.4.2} (Conductor of a Congruence Subgroup). Let $(\mathfrak{m}, C)$ be a congruence subgroup. This algorithm computes the conductor $f$ of $(\mathfrak{m}, C)$. Recall that for any congruence subgroup $(\mathfrak{n}, D)$ we denote by $h_{\mathfrak{n}, D}$ the cardinality of the group $Cl_{\mathfrak{n}} / \overline{D}$.
+
+1. [Initialize] Set $f \leftarrow m, D \leftarrow C, h \leftarrow h_{f,D}$.
+
+2. [Loop] For each $\mathfrak{p} \mid \mathfrak{f}$ (finite or infinite), compute $D_{\mathfrak{p}} \leftarrow DP_{\mathfrak{f} / \mathfrak{p}}$ using Algorithm 4.4.1, compute $h_{\mathfrak{p}} \leftarrow h_{\mathfrak{f} / \mathfrak{p}, D_{\mathfrak{p}}}$, and test whether $h_{\mathfrak{p}} = h$. If this is true for some $\mathfrak{p}$, set $\mathfrak{f} \leftarrow \mathfrak{f} / \mathfrak{p}$, $D \leftarrow D_{\mathfrak{p}}$, $h \leftarrow h_{\mathfrak{p}}$, and go to step 2.
+
+3. [Terminate] Output f (and $D = CP_{f}$ if desired) and terminate the algorithm.
+
+\noindent\textbf{Proof.} If $h_{f/p,DP_{f/p}} = h_{f,D}$, then f is not the conductor by Corollary 3.3.13, and by Proposition 3.3.6 we have $(\mathfrak{f}/\mathfrak{p}, DP_{\mathfrak{f}/\mathfrak{p}}) \sim (\mathfrak{f}, D)$, so we can replace f by f/p. Conversely, if for all p we have $h_{f/p,DP_{f/p}} < h_{f,D}$, then Corollary 3.3.13 tells us that f is the conductor. \ensuremath{\square}
+
+Remark. If we do not need to compute the conductor but simply need to check whether or not m is equal to the conductor, we exit the algorithm as soon as we find some p | m such that $h_{p} = h$.
+\par
+% Source PDF p. 229
+

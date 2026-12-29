@@ -1,0 +1,186 @@
+\section*{11.1 Shooting Methods}\addcontentsline{toc}{section}{11.1 Shooting Methods}
+% Source PDF p. 270
+
+Consider the boundary value problem for the differential equation of the second order
+\[
+u^{\prime \prime} = f (x, u, u^{\prime}), \quad a \leq x \leq b,\tag{11.1}
+\]
+with boundary conditions
+\[
+u (a) = \alpha , \quad u (b) = \beta .\tag{11.2}
+\]
+For the sake of simplicity we assume that the function $f$ is defined on $[a, b] \times \mathbb{R}^2$.
+
+Shooting methods attempt to employ the numerical methods described in the previous chapter for initial value problems where, roughly speaking, the initial conditions at x = a are adjusted so that the solution satisfies the required boundary conditions (11.2). For this, in addition to the boundary value problem, we also consider the initial value problem
+\[
+u^{\prime \prime} = f (x, u, u^{\prime}), \quad u (a) = \alpha , \quad u^{\prime} (a) = s,\tag{11.3}
+\]
+with a real parameter s. Geometrically speaking, the parameter s prescribes the initial slope of the solution curve.
+
+If we assume that $f$ is continuous and satisfies a Lipschitz condition with respect to $u$ and $u'$, then by the Picard-Lindelöf Theorem 10.5, for each $s \in \mathbb{R}$ there exists a unique solution $u(\cdot, s)$ of the initial value problem (11.3). To arrive at a solution to the boundary value problem (11.1)-(11.2), the parameter $s$ has to be chosen such that $u(b, s) = \beta$; i.e., we have to solve the equation
+\[
+F (s) = 0,
+\]
+where the function $F:\mathbb{R}\to\mathbb{R}$ is defined by
+\[
+F (s) := u (b, s) - \beta .
+\]
+% Source PDF p. 271
+
+For each s the value $F(s)$ can be computed approximately by one of the numerical methods of Chapter 10 for the solution of initial value problems, extended appropriately to the case of a second-order equation. Note that for a nonlinear differential equation the equation $F(s)=0$ is nonlinear.
+
+For finding a zero of $F$ the Newton method of Section 6.2 can be employed. For the computation of the derivative $F'(s)$, which is required for Newton's method, we assume that the solution $u$ to the initial value problem (11.3) depends in a continuously differentiable manner on the parameter $s$. This can be assured by appropriate assumptions on $f$ (see [12]). We set
+\[
+v := \frac{\partial u}{\partial s}
+\]
+and differentiate the differential equation and the initial condition (11.3) with respect to s to obtain
+\[
+\begin{array}{r l} v^{\prime \prime} (x, s) & = f_{u} (x, u (x, s), u^{\prime} (x, s)) v (x, s) \\ & + f_{u^{\prime}} (x, u (x, s), u^{\prime} (x, s)) v^{\prime} (x, s) \end{array}\tag{11.4}
+\]
+and
+\[
+v (a, s) = 0, \quad v^{\prime} (a, s) = 1.\tag{11.5}
+\]
+Since
+\[
+F^{\prime} (s) = v (b, s),
+\]
+computing the derivative of F requires solving the additional linear initial value problem (11.4)–(11.5) for v, where u is known from solving (11.3). Note that from a numerical approximation, u is known only at grid points. Summarizing, we obtain the following method.
+
+\noindent\textbf{Algorithm 11.1} The shooting method with Newton iterations consists of the following steps:
+
+1. Choose an initial slope $s \in \mathbb{R}$.
+
+2. Solve numerically the initial value problem for
+\[
+u^{\prime \prime} = f (x, u, u^{\prime})
+\]
+with initial conditions $u(a) = \alpha$, $u'(a) = s$ and the initial value problem for
+\[
+v^{\prime \prime} = f_{u} (x, u, u^{\prime}) v + f_{u^{\prime}} (x, u, u^{\prime}) v^{\prime}
+\]
+with initial conditions $v(a) = 0$, $v'(a) = 1$.
+
+3. If $u(b) = \beta$ is satisfied within the required accuracy, then stop; otherwise, replace $s$ by
+\[
+s - \frac{u (b) - \beta}{v (b)}
+\]
+and go back to step 2.
+\par
+% Source PDF p. 272
+
+\noindent\textbf{Example 11.2} Consider the boundary value problem
+\[
+u^{\prime \prime} = u^{3}, \quad u (1) = \sqrt{2}, \quad u (2) = \frac{1}{2} \sqrt{2},
+\]
+with the exact solution $u(x) = \sqrt{2} / x$. We solve numerically the associated initial value problem
+\[
+u^{\prime \prime} = u^{3}, \quad u (1) = \sqrt{2}, \quad u^{\prime} (1) = s,
+\]
+by the improved Euler method of Section 10.2 with step sizes h = 0.1, h = 0.01, and h = 0.001. For this we transform the initial value problem for the equation of second order into the initial value problem for the system
+\[
+u^{\prime} = w, \quad w^{\prime} = u^{3}, \quad u (1) = \sqrt{2}, \quad w (1) = s.
+\]
+As starting value for the Newton iteration we choose s = 0. The exact initial condition is $s = -\sqrt{2} = -1.414214$. The numerical results represented in Table 11.1 illustrate the feasibility of the shooting method with Newton iterations. $\square$
+
+\begin{center}\begin{adjustbox}{max width=\linewidth}\begin{tabular}{cc}\toprule
+\multicolumn{2}{c}{h=0.1} \\
+s & F(s) \\
+0.00000 & 3.61648 \\
+-0.81116 & 1.10056 \\
+-1.31684 & 0.15879 \\
+-1.41553 & 0.00373 \\
+-1.41796 & 0.00000 \\
+-1.41796 & 0.00000 \\\bottomrule\end{tabular}\end{adjustbox}\end{center}
+
+\noindent\textbf{TABLE 11.1.} Numerical results for Example 11.2.
+
+\begin{center}\begin{adjustbox}{max width=\linewidth}\begin{tabular}{cc}\toprule
+\multicolumn{2}{c}{h=0.01} \\
+s & F(s) \\
+
+0.00000 & 3.84079 \\
+-0.74681 & 1.26284 \\
+-1.28234 & 0.21124 \\
+-1.40987 & 0.00678 \\
+-1.41424 & 0.00000 \\
+-1.41424 & 0.00000 \\\bottomrule\end{tabular}\end{adjustbox}\end{center}
+
+\begin{center}\begin{adjustbox}{max width=\linewidth}\begin{tabular}{cc}\toprule
+\multicolumn{2}{c}{h=0.001} \\
+s & F(s) \\
+
+0.00000 & 3.84400 \\
+-0.74584 & 1.26538 \\
+-1.28180 & 0.21210 \\
+-1.40980 & 0.00684 \\
+-1.41420 & 0.00000 \\
+-1.41421 & 0.00000 \\\bottomrule\end{tabular}\end{adjustbox}\end{center}
+
+Numerical problems with ill-conditioning will arise in cases where small changes in the initial data s will cause large changes in the solution $u(\cdot, s)$. This is illustrated by the following example.
+\par
+% Source PDF p. 272
+
+\noindent\textbf{Example 11.3} The linear boundary value problem
+\[
+u^{\prime \prime} - u^{\prime} - 110 u = 0, \quad u (0) = u (10) = 1,
+\]
+has the unique solution
+\[
+u (x) = \frac{1}{e^{110} - e^{- 100}} \left\{\left(e^{110} - 1\right) e^{- 10 x} + \left(1 - e^{- 100}\right) e^{11 x} \right\}.
+\]
+The unique solution to the associated initial value problem with initial conditions $u(0)=1$ and $u'(0)=s$ is given by
+\[
+u (x) = \frac{11 - s}{21} e^{- 10 x} + \frac{10 + s}{21} e^{11 x}.
+\]
+% Source PDF p. 273
+
+Hence, in this case we have
+\[
+F (s) = \frac{11 - s}{21} e^{- 100} + \frac{10 + s}{21} e^{110} - 1.
+\]
+From $F(s) = 0$ we deduce that the exact initial slope $s$ satisfies
+\[
+- 10 <   s = - 10 + 21 \frac{e^{- 110} - e^{- 210}}{1 - e^{- 210}}.
+\]
+In a numerical computation with ten-decimal-digit accuracy the best approximation $\tilde{s}$ to the exact zero s we can expect is such that
+\[
+- 10 \leq \tilde {s} \leq - 10 + 10^{- 9}.
+\]
+Within this interval of initial conditions we now have
+\[
+u (10, - 10) = e^{- 100} \approx 0
+\]
+and
+\[
+u (10, - 10 + 10^{- 9}) = \frac{21 - 10^{- 9}}{21} e^{- 100} + \frac{10^{- 9}}{21} e^{110} \approx 2. 8 \cdot 10^{37};
+\]
+i.e., small changes in s will cause very large changes in the values of the solution at the other endpoint. Hence, we cannot expect that this boundary value problem can be numerically solved by the simple version of the shooting method. $\square$
+
+This difficulty can be remedied by a multiple shooting method as follows. The interval $[a, b]$ is subdivided into n subintervals according to
+\[
+a = x_{0} <   x_{1} <   \dots <   x_{n - 1} <   x_{n} = b.
+\]
+Then for given vectors $u = (u_0, \ldots, u_{n-1})^T$ and $s = (s_0, \ldots, s_{n-1})^T$ in $\mathbb{R}^n$ such that $u_0 = \alpha$, for $j = 0, \ldots, n-1$ consider the $n$ initial value problems for
+\[
+u^{\prime \prime} = f (x, u, u^{\prime})
+\]
+on the subintervals $[x_j, x_{j+1}]$ with initial conditions
+\[
+u (x_{j}) = u_{j}, \quad u^{\prime} (x_{j}) = s_{j}.
+\]
+In order to obtain from this a solution to the differential equation on all of the interval $[a,b]$, the solutions $u(\cdot,u_{j},s_{j})$ on the subintervals $[x_{j},x_{j+1}]$ have to coincide at the grid points $x_{1},\ldots,x_{n-1}$ together with their first derivatives. Then the differential equation ensures that the function is twice continuously differentiable on $[a,b]$. In addition, the boundary condition $u(b) = \beta$ must be satisfied. Altogether we have the following $2n - 1$ nonlinear equations for the $2n - 1$ unknowns $u_{1},\ldots ,u_{n - 1}$ and $s_0,\ldots ,s_{n - 1}$:
+
+% Source PDF p. 274
+\[
+u (x_{j + 1}, u_{j}, s_{j}) - u_{j + 1} = 0, \quad j = 0, \dots , n - 2,
+\]
+\[
+u^{\prime} (x_{j + 1}, u_{j}, s_{j}) - s_{j + 1} = 0, \quad j = 0, \dots , n - 2,\tag{11.6}
+\]
+\[
+u (x_{n}, u_{n - 1}, s_{n - 1}) - \beta = 0.
+\]
+For the solution of this system Newton's method can again be used. For details we refer to [36, 50].
+\par
+

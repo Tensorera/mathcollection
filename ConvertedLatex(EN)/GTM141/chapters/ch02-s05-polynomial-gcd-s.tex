@@ -1,0 +1,78 @@
+\section*{2.5 Polynomial Gcd's}\addcontentsline{toc}{section}{2.5 Polynomial Gcd's}
+% Source PDF p. 115
+
+There are a variety of techniques for the fast computation of polynomial gcd's. They are based on the extended Euclidean algorithm combined with the following two lemmas.
+\par
+% Source PDF p. 115
+
+\noindent\textbf{Lemma 2.68} Let R be a UFD and $f, g \in R[X]$ with $f, g \neq 0$. Suppose d is a gcd of $c(f)$ and $c(g)$ in R and h a gcd of $\text{pp}(f)$ and $\text{pp}(g)$ in R[X]. Then dh is a gcd of f and g in R[X].
+
+\noindent\textit{Proof} Clearly, d divides $c(f)$ and $c(g)$ in R and hence in R[X], and h divides $\mathrm{pp}(f)$ and $\mathrm{pp}(g)$ in R[X]. Consequently, dh is a common divisor of f and g by Exercise 1.68 (xiv). Now let q be any common divisor of f and g in R[X]. Then there exist s, $t \in R[X]$ with f = qs and g = qt. Removing contents, we obtain
+
+\[
+\fitformula{\begin{array}{r c l} \mathbf {c} (f) \cdot \mathbf {p p} (f) & = & \mathbf {c} (q) \cdot \mathbf {c} (s) \cdot \mathbf {p p} (q) \cdot \mathbf {p p} (s), \quad \text {and} \\ \mathbf {c} (g) \cdot \mathbf {p p} (g) & = & \mathbf {c} (q) \cdot \mathbf {c} (t) \cdot \mathbf {p p} (q) \cdot \mathbf {p p} (t). \end{array}}
+\]
+
+The products of the primitive parts are again primitive by the Gaussian lemma; hence there exist units $u, v \in R$ with
+
+\[
+\fitformula{\begin{array}{r c l} \mathrm{c} (f) & = & u \cdot \mathrm{c} (q) \cdot \mathrm{c} (s) \\ \mathrm{c} (g) & = & v \cdot \mathrm{c} (q) \cdot \mathrm{c} (t) \end{array} \quad \text {and} \quad \begin{array}{r c l} \mathrm{pp} (f) & = & u ^ {- 1} \cdot \mathrm{pp} (q) \cdot \mathrm{pp} (s) \\ \mathrm{pp} (g) & = & v ^ {- 1} \cdot \mathrm{pp} (q) \cdot \mathrm{pp} (t). \end{array}}
+\]
+
+We see that $c(q)$ is a common divisor of $c(f)$ and $c(g)$ in R, and that $\mathrm{pp}(q)$ is a common divisor of $\mathrm{pp}(f)$ and $\mathrm{pp}(g)$ in R[X]. Since d and h were gcd's, $c(q)$ must divide d in R and hence in R[X], and $\mathrm{pp}(q)$ must divide h in R[X]. Again by Exercise 1.68 (xiv), it follows that $q = c(q) \cdot \mathrm{pp}(q)$ divides dh in R[X]. $□$
+\par
+% Source PDF p. 116
+
+\noindent\textbf{Lemma 2.69} Let $R$ be a UFD, $0 \neq f$, $g \in R[X]$ primitive polynomials, $h$ a gcd of $f$ and $g$ in $Q_R[X]$. Let $d$ be the product of all denominators of coefficients of $h$, so that $dh \in R[X]$. Then the primitive part $\text{pp}(dh)$ of $dh$ is a gcd of $f$ and $g$ in $R[X]$.
+
+\noindent\textit{Proof} It is clear that $\mathrm{pp}(dh) \in R[X]$. Moreover, h and $\mathrm{pp}(dh)$ are associated in $Q_{R}[X]$ since $\mathrm{pp}(dh) = (d/\mathrm{c}(dh)) \cdot h$, and hence $\mathrm{pp}(dh)$ is still a gcd of f and g in $Q_{R}[X]$. It remains to show that this is the case even in $R[X]$. $\mathrm{pp}(dh)$ is a common divisor of f and g in $Q_{R}[X]$, f, g, and $\mathrm{pp}(dh)$ are in $R[X]$, and $\mathrm{pp}(dh)$ is primitive. By Corollary 2.62 (i), it follows that $\mathrm{pp}(dh)$ is a common divisor of f and g in $R[X]$. Now let q be any common divisor of f and g in $R[X]$. Then trivially, q is a common divisor of f and g in $Q_{R}[X]$, so $q | \mathrm{pp}(dh)$ in $Q_{R}[X]$. q is primitive by Exercise 2.64 (i) since it divides the primitive polynomial f in $R[X]$, so by Corollary 2.62 (i), $q | \mathrm{pp}(dh)$ in $R[X]$. $□$
+\par
+% Source PDF p. 116
+
+\noindent\textbf{Theorem 2.70} Let R be a computable ring that is a UFD and for which an algorithm is known that computes the gcd of any two elements. Then one can find an algorithm that computes the gcd of any two polynomials in R[X].
+
+\noindent\textit{Proof} Let $0 \neq f$, $g \in R[X]$. By the two previous lemmas, it suffices to compute gcd's of the contents and the primitive parts of f and g in R and $Q_{R}[X]$, respectively, then lift the latter to R[X] by multiplying it by the product of all denominators of coefficients and then taking its primitive part, and finally multiplying those two gcd's together. Factoring f and g into content and primitive part is a gcd computation in R which can be performed by assumption. The same is true for finding the gcd of the contents. Now $Q_{R}[X]$ is a Euclidean domain. To see that we can actually compute gcd's in this domain by means of the Euclidean algorithm, we must, by Corollary 2.37, convince ourselves that $Q_{R}$ is a computable field. It is clear that if we can add and multiply elements of R, then we can add and multiply fractions, and we can certainly invert them simply by turning them upside down. We may even, if we wish, reduce them to lowest terms (i.e., make numerator and denominator relatively prime) by a gcd computation in R. Even when reduced to lowest terms, though, two fractions that are actually the same may still look very different due to the presence of unit factors other than -1 in numerator and denominator. We can, however, effectively decide whether or not two fractions are equal: p/q equals r/s iff ps = rq, and the latter condition can be decided by a computation in R. This decidability of equality is good enough for effective computations, even though there is no longer a computable unique representation for each element. (Sections 4.5 and 4.6 have a more rigorous discussion of the phenomenon.) The lifting back to R[X] of the gcd computed in $Q_{R}[X]$ and the final multiplication can obviously be performed effectively. $□$
+\par
+% Source PDF p. 117
+
+\noindent\textbf{Corollary 2.71} Let R be either a computable field, or a computable ring that is a UFD and for which an algorithm is known that computes the gcd of any two elements. Then one can find an algorithm that computes the gcd of any two polynomials in $R[X_{1},\ldots,X_{n}]$.
+
+\noindent\textit{Proof} We proceed by induction on n. If n = 1, then the claim is identical with Corollary 2.37 or Theorem 2.70. For n > 1,
+
+\[
+\fitformula{R [ X _ {1}, \dots , X _ {n} ] = R [ X _ {1}, \dots , X _ {n - 1} ] [ X _ {n} ],}
+\]
+
+and $R[X_{1},\ldots,X_{n-1}]$ is a computable ring that is a UFD and allows effective gcd computations by the induction hypothesis. Again our claim follows from Theorem 2.70. $□$
+
+By the above corollary, we can effectively compute gcd's in $R[X_1, \ldots, X_n]$ when $R$ is $\mathbb{Z}$, $\mathbb{Q}$, or $\mathbb{Z}/p\mathbb{Z}$. The inductive proof of the corollary of course translates into a recursive algorithm.
+\par
+% Source PDF p. 117
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 2.72} Write a programming-style version of the algorithm that is implicit in the proof of Corollary 2.71.
+
+\end{exercise}
+\par
+% Source PDF p. 117
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 2.73} Find the gcd in $\mathbb{Z}[X,Y]$ of
+
+\[
+\fitformula{f = X ^ {2} Y ^ {2} - X Y ^ {2} + 2 X ^ {2} Y - 2 Y ^ {2} - 2 X Y + X ^ {2} - 4 Y - X - 2 \quad \text { and }}
+\]
+
+\[
+\fitformula{g = X Y ^ {2} + X ^ {2} Y + Y ^ {2} + 2 X Y + X ^ {2} + Y + X.}
+\]
+
+Do this one by hand. You won't have to do a Euclidean algorithm. You will get an opportunity to use your nifty computer algebra system in the next section.
+
+\end{exercise}
+
+It is noteworthy that in the multivariate case, we can not in general write the gcd of f and g in the form $sf + tg$. The gcd of X and Y in R[X,Y], for example, equals 1, but we cannot write $1 = tX + sY$. This is of course due to the fact that $\operatorname{Id}(X,Y)$ is not a principal ideal and hence is not generated by the gcd of X and Y (cf. Lemma 1.70 and Exercise 2.41).
+\par
+

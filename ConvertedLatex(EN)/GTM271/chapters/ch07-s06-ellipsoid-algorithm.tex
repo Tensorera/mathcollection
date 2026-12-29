@@ -1,0 +1,92 @@
+\section*{Ellipsoid Algorithm}\addcontentsline{toc}{section}{Ellipsoid Algorithm}
+% Source PDF p. 321
+
+Input. A matrix $A \in \mathbb{Q}^{m \times n}$ and a vector $b \in \mathbb{Q}^m$.
+
+Output. A point of $P := \{x \in R^{n} : Ax \leq b\}$ or a proof that P is not full dimensional.
+
+Initialize with a large enough integer $t^{*}$ and an ellipsoid $E_{0}$ that is guaranteed to contain P. Set t = 0.
+
+Iteration t. If the center $x^{t}$ of $E^{t}$ is in P, stop. Otherwise find a constraint $a^{i}x \leq b_{i}$ from $Ax \leq b$ such that $a^{i}x^{t} > b_{i}$. Find the smallest ellipsoid $E_{t+1}$ containing $E_{t} \cap \{a^{i}x \leq b_{i}\}$. Increment t by 1. If $t < t^{*}$, perform the next iteration. If $t = t^{*}$, stop: P is not full-dimensional.
+
+\par\noindent\makebox[\linewidth]{\includegraphics[width=.65\linewidth,height=.32\textheight,keepaspectratio]{images/21164deb235f1af402ae4b7ef3f576a214ad477e8c781ab5afdb75825f808297.jpg}}\par\nobreak
+
+\textbf{Figure 7.5:} Illustration of the ellipsoid algorithm
+
+\textbf{Figure 7.5} illustrates an iteration of the ellipsoid algorithm. Khachiyan [235] showed that the ellipsoid algorithm can be made to run in polynomial time.
+\par
+% Source PDF p. 321
+
+\textbf{Theorem 7.22.} The ellipsoid algorithm terminates with a correct output if $E_{0}$ and $t^{*}$ are chosen large enough. Furthermore this choice can be made so that the number of iterations is polynomial.
+
+% Source PDF p. 322
+
+The following observations about volumes are key to proving that only a polynomial number of iterations are required. We state them without proof.
+
+\par\noindent\textbullet\enspace The smallest ellipsoid $E_{t+1}$ containing $E_t \cap \{a^i x \leq b_i\}$ can be computed in closed form.
+
+\par\noindent\textbullet\enspace $\operatorname{Vol}(E_{t+1}) \leq \rho \operatorname{Vol}(E_t)$, where $\rho < 1$ is a constant that depends only on $n$.
+
+\par\noindent\textbullet\enspace There exists $\epsilon > 0$, whose encoding size is polynomial in $n$ and in the size of the coefficients of $(A, b)$, such that either $P$ has no interior, or $\operatorname{Vol}(P) \geq \epsilon$.
+
+\par\noindent\textbullet\enspace $\operatorname{Vol}(E_0) \leq \Delta$, where the encoding size of $\Delta$ is polynomial in $n$ and in the size of the coefficients of $(A, b)$.
+
+Since $\operatorname{Vol}(E_{t}) \leq \rho^{t}\operatorname{Vol}(E_{0})$, the ellipsoid algorithm requires at most $t^{*} = \log \frac{\Delta}{\epsilon}$ iterations before one can conclude that P has an empty interior. Thus the number of iterations is polynomial. To turn the ellipsoid algorithm into a polynomial algorithm, one needs to keep a polynomial description of the ellipsoids used in the algorithm. This can be achieved by working with slightly larger ellipsoids, instead of the family $E_{t}$ defined above. We skip the details.
+
+The ellipsoid algorithm returns a point in P whenever P is full dimensional. Dealing with non-full dimensional polyhedra is tricky. Grötschel et al. [187] describe a polynomial-time algorithm that, upon termination of the ellipsoid algorithm with the outcome that P is not full-dimensional, determines an equation $\alpha x = \beta$ satisfied by all $x \in P$. Once such equation is known, one can reduce the dimension of the problem by one, and iterate. A detailed description can be found in [188].
+
+Another issue is the optimization of a linear function cx over P, instead of just finding a feasible point, as described in the above algorithm. This can be done in polynomial time by using binary search on the objective value, or a “sliding objective.” Again, we refer to $[188]$ for a description of these techniques.
+
+Finally, we note a beautiful aspect of the ellipsoid algorithm: It does not require an explicit description of P as $\{x \in R^{n} : Ax \leq b\}$, but instead it can rely on a separation algorithm that, given the point $x^{t}$, either shows that this point is in P, or produces a valid inequality $a^{i}x \leq b_{i}$ for P such that $a^{i}x^{t} > b_{i}$.
+
+% Source PDF p. 323
+
+As a consequence, if we have a separation algorithm at our disposal, the ellipsoid algorithm with a sliding objective solves the optimization problem.
+\par
+% Source PDF p. 323
+
+\textbf{Example 7.23.} Consider the traveling salesman problem in an undirected graph $G = (V, E)$. As observed in Sect. 7.4.1, the separation problem for the subtour elimination polytope can be solved in polynomial time (as it amounts to finding a minimum cut in G). Therefore, by applying the ellipsoid algorithm, one can optimize over the subtour elimination polytope in polynomial time. $\blacksquare$
+
+The complexity of the separation algorithm depends on how P is given to us. We will need P to be “well-described” in the following sense.
+\par
+% Source PDF p. 323
+
+\textbf{Definition 7.24.} A polyhedron $P \subset R^{n}$ belongs to a well-described family if the length L of the input needed to describe P satisfies $n \leq L$, and there exists a rational matrix $(A, b)$ such that $P = \{x \in R^{n} : Ax \leq b\}$ and the encoding size of each of the entries in the matrix $(A, b)$ is polynomially bounded by L.
+
+Examples of well-described polyhedra are
+
+\par\noindent\textbullet\enspace $P := \{x \in \mathbb{R}^n : Ax \leq b\}$, where $A, b$ have rational entries and are given as input.
+
+\par\noindent\textbullet\enspace $P := \text{conv}\{x \in \mathbb{Z}^n : Ax \leq b\}$, where $A, b$ have rational entries and are given as input.
+
+\par\noindent\textbullet\enspace $P$ is the subtour elimination polytope of a graph $G$, where $G$ is given as input.
+
+On the other hand, the subtour elimination polytope of a complete graph on n nodes in not well-described if the given input is just the positive integer n in binary encoding, because in this case the length of the input is $\lceil\log_{2}(n+1)\rceil$, which is smaller than n for $n \geq 3$.
+
+\textbf{Remark 7.25.} It follows from Theorems 3.38 and 3.39 that P belongs to a well-described family of polyhedra if and only if there exist rational vectors $x^{1},\ldots,x^{k},r^{1},\ldots,r^{t}$ each of which has an encoding size that is polynomially bounded by the length L of the input used to describe P, and such that $P=\operatorname{conv}\{x^{1},\ldots,x^{k}\}+\operatorname{cone}\{r^{1},\ldots,r^{t}\}$.
+\par
+% Source PDF p. 323
+
+\textbf{Theorem 7.26.} For well-described polyhedra, the separation problem is solvable in polynomial time if and only if the optimization problem is.
+
+% Source PDF p. 324
+
+\emph{Proof.} We give the proof for the case when $P$ is full-dimensional and bounded. The proof is more complicated when $P$ is not full-dimensional, and we refer the reader to [188] in that case.
+
+“Polynomial Separation $\Rightarrow$ Polynomial Optimization.” This follows from the ellipsoid algorithm.
+
+“Polynomial Optimization $\Rightarrow$ Polynomial Separation.”
+
+\textbf{Claim 1:} If Optimization can be solved in polynomial time on P, then an interior point of P can be found in polynomial time.
+
+Indeed, find a first point $x^{0}$ by maximizing any objective function over P. Assume affinely independent points $x^{0},\ldots,x^{i}$ have been found. Choose c orthogonal to the affine hull of $x^{0},\ldots,x^{i}$. Solve max cx and max -cx over P, respectively. At least one of these programs gives an optimal solution $x^{i+1}$ that is affinely independent of $x^{0},\ldots,x^{i}$. Repeat until i=n. Now $\bar{x}=\frac{1}{n+1}\sum_{i=0}^{n}x^{i}$ is an interior point of P. This proves Claim 1.
+
+Translate P so that the origin is in the interior of P. By Claim 1, this can be done in polynomial time; indeed, if $\bar{x}$ is an interior point of P, $P - \bar{x}$ contains the origin in the interior.
+
+\textbf{Claim 2:} If Optimization can be solved in polynomial time on P, then Separation can be solved in polynomial time on its polar $P^{*}$.
+
+Given $\pi^{*}\in R^{n}$, let $x^{*}$ be an optimal solution to $\max\{\pi^{*}x:x\in P\}$. If $\pi^{*}x^{*}\leq1$, then $\pi^{*}\in P^{*}$. If $\pi^{*}x^{*}>1$, then $\pi x^{*}\leq1$ is a valid inequality for $P^{*}$ which cuts off $\pi^{*}$. Its description is polynomial in the input size of the separation problem on $P^{*}$ (the input is the description of P (by Remark 7.25 $P^{*}$ is well-described by the same input) and $\pi^{*}$ ). This proves the claim.
+
+By Claim 2 and by the first part of the proof (Polynomial Separation $\Rightarrow$ Polynomial Optimization), it follows that Optimization can be solved in polynomial time on $P^{*}$. Applying Claim 2 to $P^{*}$, we get that Separation can be solved in polynomial time on $P^{**}$. Since $P$ contain the origin in its interior, it follows from Corollary 3.50 that $P^{**} = P$.
+\par
+

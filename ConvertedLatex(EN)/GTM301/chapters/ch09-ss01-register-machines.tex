@@ -1,0 +1,157 @@
+\subsection*{Register Machines}\addcontentsline{toc}{subsection}{Register Machines}
+% Source PDF p. 152
+
+Frequently in a first course in mathematical logic, Turing machines are introduced as a simple machine-based model of computation. For pedagogical reasons, we will take register machines, introduced in $[89]$, as our basic model of computation. The programming language for register machines will be a simple type of assembly language. This choice is something of a compromise. Register machines are not as simple as Turing machines, but they are much easier to program. Though, of course, it is not as easy to write complicated programs as it would be in a modern programming language.
+
+In our model of computation we have infinitely many registers $R_{1}, R_{2}, \ldots$. At any stage of the computation register $R_{i}$ will store a nonnegative integer $r_{i}$.
+\par
+% Source PDF p. 152
+
+\noindent\textbf{Definition 9.1} A register machine program is a finite sequence of instructions $I_{1}, \ldots, I_{M}$, where each $I_{j}$ is one of the following:
+
+(i) Z(n): set $R_{n}$ to zero; $r_{n} \leftarrow 0$.
+
+(ii) S(n): increment $R_{n}$ by one; $r_n \leftarrow r_n + 1$.
+
+(iii) T(n,m): transfer contents of $R_{n}$ to $R_{m}$; $r_{m} \leftarrow r_{n}$.
+
+(iv) J(n,m,s), where $1 \leq s \leq M$: If $r_n = r_m$, then go to $I_s$, otherwise go to the next Instruction.
+
+(v) HALT
+
+and $I_M$ is HALT.
+
+A register machine must be provided with both a program and an initial configuration of the registers. A computation proceeds by sequentially following the instructions. Note that for any program P there is a number N such that no matter what the initial configuration of the registers is, any computation with P will use at most registers $R_{1}, \ldots, R_{N}$.
+
+\footnotetext[1]{See [43] for a survey of DNA-based computing and [73] for a survey on quantum computing. Either type of computation can be simulated on a classical computing device, so we gain no new computable functions.}
+
+\footnotetext[2]{We will not address here the notion of feasibility of computation. It is possible to get a polynomial speedup by switching, say, from a Turing machine to a register machine. Adding probabilistic computations seems also to increase efficiency. An extended form of the Church–Turing Thesis says that this is all that is possible. Namely, that any realistic model of computation is polynomial time reducible to probabilistic register machines or Turing machines. That quantum computers can efficiently factor is, likely, a refutation of the strong form of the thesis.}
+\par
+% Source PDF p. 153
+
+\noindent\textbf{Example 9.2} We give a program which, if we start with n in $R_{1}$, ends with $R_{1}$ containing n - 1 if n > 0 and 0 if n = 0.
+
+(1) Z(2)
+
+(2) J(1,2,10)
+
+(3) Z(3) We first test to see if $R_{1}$ contains 0. If it does, we halt. If
+
+(4) S(2) not, we make $r_2 = 1$ and $r_3 = 0$ and test to see if
+
+(1) $s(2)$ $r_1 = r_2$. If they do, we move $r_3$ to $R_1$ and halt. (5) $J(1,2,0)$
+
+(5) J(1,2,9) $r_1 = r_2$. If they do, we move $r_3$ to $r_{1}$ and half. Otherwise, we increment $r_2$ and $r_3$ until $r_1 = r_2$. Since
+
+(6) S(2) $r_3$ will always be one less than $r_2$, this produces the
+
+(7) S(3) desired result.
+
+(8) J(1,1,4)
+
+(9) T(3,1)
+
+(10) HALT
+\par
+% Source PDF p. 153
+
+\noindent\textbf{Example 9.3} We give a program that adds the contents of $R_{1}$ and $R_{2}$ and leaves the sum in $R_{1}$.
+
+(1) Z(3)
+
+(2) $\mathrm{J}(2,3,6)$ We set $r_3 \leftarrow 0$. We increment $R_3$ and $R_1$ until $r_3 = r_2$.
+
+(3) S(1)
+
+(4) S(3)
+
+(5) J(1,1,2)
+
+(6) HALT
+\par
+% Source PDF p. 153
+
+\noindent\textbf{Example 9.4} We give a program to multiply the contents of $R_{1}$ and $R_{2}$ and leave the product in $R_{1}$.
+
+(1) Z(3)
+
+(2) Z(4)
+
+(3) J(2,4,11) The main idea is that we will add $r_1$ to itself $r_2$ times
+
+(4) Z(5) using $R_{3}$ to store the intermediate results. $R_{4}$ will be a counter to tell us how many times we have already added
+(5) J(1,5,0)
+
+(5) J(1,5,9) counter to tell as how many times we have already a $r_1$ to itself. We add $r_1$ to $r_3$ by incrementing $R_3 r_1$
+
+(6) S(3) times. We use $R_5$ to count how many times we have
+
+(7) S(5) incremented $R_{3}$.
+
+(8) J(1,1,5)
+
+(9) S(4)
+
+(10) J(1,1,3)
+
+(11) T(3,1)
+
+(12) HALT
+
+Note that lines 4)–8) are just a slightly modified version of Example 9.3. We add $r_{1}$ to $r_{3}$ storing the result in $R_{3}$. We can think of this as a “subroutine.”
+
+% Source PDF p. 154
+
+It is easy to see that we could add a command to our language $\mathrm{A}(\mathrm{n},\mathrm{m},\mathrm{s})$ that does
+
+\[
+r _ {s} \leftarrow r _ {n} + r _ {m}.
+\]
+
+Any program written with this additional command could be rewritten in our original language. Similarly, using Example 9.2, we could add a command $D(n)$ that decrements $R_{n}$ if $r_{n} > 0$ and leaves $R_{n}$ unchanged if $r_{n} = 0$.
+
+Of course, there is no reason to believe we ever reach a halting state.
+\par
+% Source PDF p. 154
+
+\noindent\textbf{Example 9.5} The following program never leaves the first instruction:
+
+(1) J(1,1,1)
+
+(2) HALT
+
+We give an example of a program that halts on even inputs but not on odd inputs.
+\par
+% Source PDF p. 154
+
+\noindent\textbf{Example 9.6} We give an example of a program that halts with $r_{1}/2$ in $R_{1}$ if $r_{1}$ is even and does not halt if $r_{1}$ is odd.
+
+(1) Z(2)\par
+(2) Z(3)\par
+(3) J(1,2,8) We start with $r_2 = r_3 = 0$. We keep incrementing $r_2$ by 2 and $r_3$ by 1 and testing to see if $r_1 = r_2$. If this happens, we set $r_1 \to r_3$.\par
+(4) S(2)\par
+(5) S(2)\par
+(6) S(3)\par
+(7) J(1,1,3)\par
+(8) T(3,1)\par
+(9) HALT
+
+We next define what it means for a function $f : N^{k} \to N$ to be computable by a register machine. The last example shows that we need to take partial functions into account.
+
+Suppose P is a register machine program. If $\overline{x} = (x_{1}, \ldots, x_{k})$, we consider the computation where we begin with initial configuration $r_{1} = x_{1}, \ldots, r_{k} = x_{k}$ and $r_{n} = 0$ for n > k. If this computation halts, we say that P halts on input $\overline{x}$.
+\par
+% Source PDF p. 154
+
+\noindent\textbf{Definition 9.7} Suppose $A \subseteq N^{k}$. We say $f : A \to N$ is an RM-computable partial function if there is a register machine program P such that:
+
+(i) If $\overline{x} \notin A$, then $P$ does not halt on input $\overline{x}$.
+
+(ii) If $\overline{x} \in A$, then P halts on input $\overline{x}$ with $f(\overline{x})$ in register $R_{1}$.
+
+Alternatively, we could think of a register machine as computing $f : N^{k} \to N \cup \{\uparrow\}$, where $f(\overline{x}) = \uparrow$ means the machine does not halt on input $\overline{x}$.
+
+% Source PDF p. 155
+
+We could start showing more and more functions are RM-computable by writing more complicated programs. Instead, we will mathematically define an interesting class of functions and prove it is exactly the class of RM-computable functions.
+\par
+

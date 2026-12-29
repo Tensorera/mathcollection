@@ -1,0 +1,364 @@
+\section*{12.8 Factorizing}\addcontentsline{toc}{section}{12.8 Factorizing}
+% Source PDF p. 272
+
+Given an integer n, the Fundamental Theorem of Arithmetic guarantees that n can be factorized. A natural question is to ask if we can find polynomial complexity algorithms to do this, and the answer seems to be no. Much hangs upon this question; the success of the RSA cryptosystem relies upon the apparent intractability of finding a fast factorizing algorithm. There are even large rewards for finding factors of some apparently difficult numbers. RSA Laboratories offers rewards of up to \$200000 for factorizing certain RSA numbers, the name given to numbers with just two distinct prime factors. There are methods that are substantially faster than trial division for factorizing while not having polynomial complexity. On the other hand, they can be difficult to analyze; we simply describe three approaches whose implementation is easily understood and that will enable the reader to be able to enter into the literature with a good grasp of basic principles.
+
+To give an idea about the way that primality testing and factorizing differ in practice, it might be helpful to consider the relative sizes of the integers to which the known methods can be applied with a hope of success. A well-chosen integer with approximately 200 decimal digits has a good chance of resisting factorization today, even using the best method, the number field sieve. (It will become clear later what is meant by the term “well-chosen”.) By contrast, modern primality testing techniques installed on a PC can verify (with the earlier probabilistic caveat) the primality of integers with tens of thousands of digits in a matter of seconds. The Cunningham Project is an online attempt to tabulate factorizations of integers of the shape $b^{n} \pm 1$, where b is small (up to 12) and n is very large – the Fermat and Mersenne numbers, for example. The tables give a good indication of the successes, as well as the current limitations of factoring techniques.
+
+% Source PDF p. 273
+
+In case this sounds pessimistic, it should be acknowledged how rapid developments in the field have been. Carl Pomerance has pointed out that in the 1970s, even 20-digit integers were difficult to factorize. By 1980, the factorization of 50-digit integers was becoming commonplace and by 1990, the record stood at 116-digits (in each case, these are difficult numbers, constructed as products of two large primes). In 1994, a 129-digit integer was factorized, which was remarkable because in an article in 1976, this number was predicted to be safe for 40 quadrillion years.
+\par
+% Source PDF p. 273
+
+\par\medskip\noindent\textbf{12.8.1 The Rho Method}\par
+
+This method generates test numbers as candidates to be factors of the given number in a particular way, and the logical structure of the algorithm resembles the Greek letter $\rho$ (rho), hence the name.
+
+Start with a map $f : Z/nZ \to Z/nZ$, typically a polynomial of degree greater than 1. Pick a starting value $x_{0} \in Z/nZ$ and compute differences between iterates of f applied to $x_{0}$ as follows. Let $x_{1} = f(x_{0})$, $x_{2} = f(x_{1})$ and so on, and then compute $\gcd(x_{1} - x_{0}, n)$, $\gcd(x_{2} - x_{1}, n)$, and so on. The hope is that the iterates of f are randomly distributed among the residue classes of proper divisors of n, so among the calculations of $\gcd(x_{r} - x_{r-1}, n)$ we hope to quickly find a factor of n. The name “rho” is given to this method because the algorithm is said to run in the shape of a letter $\rho$.
+\par
+% Source PDF p. 273
+
+\textbf{Example 12.34.} Let $n = 91$ and $f(x) = x^2 + 1$. Then take $x_0 = 1$ and compute
+
+\[
+x _ {1} = 2, x _ {2} = 5, x _ {3} = 2 6, x _ {4} = 4 0,
+\]
+
+and so on. (Remember that these are residues modulo n.) We find
+
+\[
+\operatorname * {g c d} (x _ {3} - x _ {2}, n) = \operatorname * {g c d} (2 6 - 5, 9 1) = \operatorname * {g c d} (2 1, 9 1) = 7.
+\]
+
+Thus we have found a factor of n after carrying out relatively few calculations.
+\par
+% Source PDF p. 273
+
+\textbf{Example 12.35.} Let $n = 323$ and $f(x) = x^2 + 1$. Take $x_0 = 1$, then
+
+\[
+x _ {1} = 2, x _ {2} = 5, x _ {3} = 2 6, x _ {4} = 3 1.
+\]
+
+We find that
+
+\[
+\operatorname * {g c d} \left(x _ {5} - x _ {4}, n\right) = \operatorname * {g c d} (3 1 6 - 3 1, 3 2 3) = \operatorname * {g c d} (2 8 5, 3 2 3) = 1 9,
+\]
+
+so 323 is divisible by 19.
+\par
+% Source PDF p. 273
+
+\begin{exercise}
+
+\textbf{Exercise 12.8.} Apply this method with n = 437, $f(x) = x^{2} + 1$, and $x_{0} = 1$. Confirm that $\gcd(x_{5} - x_{4}, n)$ finds a nontrivial factor of n.
+
+% Source PDF p. 274
+
+\end{exercise}
+
+Several questions present themselves immediately. How do you know which iterates to compare? How do you pick f and $x_{0}$? In the literature, the following iterates are often compared:
+
+\[
+x _ {1} - x _ {0}, x _ {4} - x _ {3}, x _ {8} - x _ {7}, x _ {1 6} - x _ {1 5}, x _ {3 2} - x _ {3 1}, \ldots
+\]
+
+\[
+x _ {2} - x _ {1}, x _ {5} - x _ {3}, x _ {9} - x _ {7}, x _ {1 7} - x _ {1 5}, x _ {3 3} - x _ {3 1}, \ldots
+\]
+
+\[
+\begin{array}{c} x _ {3} - x _ {1}, x _ {6} - x _ {3}, x _ {1 0} - x _ {7}, x _ {1 8} - x _ {1 5}, x _ {3 4} - x _ {3 1}, \ldots \\ x _ {7} - x _ {3}, x _ {1 1} - x _ {7}, x _ {1 9} - x _ {1 5}, x _ {3 5} - x _ {3 1}, \ldots \\ x _ {1 2} - x _ {7}, x _ {2 0} - x _ {1 5}, x _ {3 6} - x _ {3 1}, \ldots \\ \vdots \qquad x _ {2 1} - x _ {1 5}, x _ {3 7} - x _ {3 1}, \ldots \\ x _ {1 5} - x _ {7}, \qquad \vdots \qquad x _ {3 8} - x _ {3 1}, \ldots \\ x _ {3 1} - x _ {1 5}, \qquad \vdots \qquad \ldots \\ x _ {6 3} - x _ {3 1}, \ldots \end{array}
+\]
+
+and so on. This appears to leave gaps but, in fact, the gaps can be accounted for.
+\par
+% Source PDF p. 274
+
+\textbf{Example 12.36.} Let n = 4087 and $f(x) = x^{2} + x + 1$. Pick $x_{0} = 2$ and compute
+
+\[
+\operatorname * {g c d} (x _ {1} - x _ {0}, n) = \operatorname * {g c d} (7 - 2, 4 0 8 7) = 1,
+\]
+
+\[
+\operatorname * {g c d} (x _ {2} - x _ {1}, n) = \operatorname * {g c d} (5 7 - 7, 4 0 8 7) = 1,
+\]
+
+\[
+\operatorname * {g c d} (x _ {3} - x _ {1}, n) = \operatorname * {g c d} (3 3 0 7 - 7, 4 0 8 7) = 1,
+\]
+
+\[
+\operatorname * {g c d} (x _ {4} - x _ {3}, n) = \operatorname * {g c d} (2 7 4 5 - 3 3 0 7, 4 0 8 7) = 1,
+\]
+
+\[
+\operatorname * {g c d} (x _ {5} - x _ {3}, n) = \operatorname * {g c d} (1 3 4 3 - 3 3 0 7, 4 0 8 7) = 1,
+\]
+
+\[
+\operatorname * {g c d} (x _ {6} - x _ {3}, n) = \operatorname * {g c d} (2 6 2 6 - 3 3 0 7, 4 0 8 7) = 1,
+\]
+
+\[
+\operatorname * {g c d} (x _ {7} - x _ {3}, n) = \operatorname * {g c d} (3 7 3 4 - 3 3 0 7, 4 0 8 7) = 6 1;
+\]
+
+we have found a factor of 4087.
+
+Frustratingly, this method seems to work when it chooses. Deciding when and how it will work – and how quickly it will work when it does – involves a complicated and unsatisfactory argument. There are several reasons for this difficulty.
+
+1. It is difficult to make the “spreading” property (through the residue classes modulo n) of f precise. Even having done so, it is difficult to check the property for concrete functions.
+
+2. Even if you satisfy yourself about the spreading property, the complexity estimate is well away from being polynomial in $\log n$.
+
+3. It is a probabilistic approach in character (but this is not such a serious difficulty).
+\par
+% Source PDF p. 275
+
+\par\medskip\noindent\textbf{12.8.2 The Factor Base Method}\par
+
+This method has been quite successful in the sense that the largest non-trivial factorizations have been performed using it, often using many computers operating in tandem. It is not really viable in general, however, as we will see. On the other hand, the number field sieve (often referred to as NFS), extensively refined by many workers, is a successful factoring method based on this method. The complexity of the NFS can be shown to be $\mathrm{O}(\exp[(\log n)^{1/3}(\log \log n)^{2/3}])$.
+
+The basic idea goes as follows. Suppose a large integer n can be expressed in the form $n = s^{2} - t^{2}$ with $s, t \in Z$. Then obviously $(s + t)$ and $(s - t)$ are factors of n. Of course, there is no hope of doing this in general, and even if such a representation exists, it is not clear how to find it. If we suppose further that $(s + t)$ and $(s - t)$ are approximately equal (relative to the size of n), then we could hope to find them. Start with $x = \lfloor \sqrt{n} \rfloor$ and then check
+
+\[
+(x + 1) ^ {2} - n, (x + 2) ^ {2} - n, (x + 3) ^ {2} - n,
+\]
+
+and so on to see if the result is a square.
+
+This is still not of much practical use because the hypothesis is much too strong. In the RSA cryptosystem, the security depends on the practical impossibility (at present) of finding the factors of a product pq = n, where p and q are very large distinct primes. The user of such a system guarantees that p and q are not close, giving no hope of expressing n in the form
+
+\[
+n = s ^ {2} - t ^ {2}
+\]
+
+in a reasonable amount of time. However, the basic idea becomes quite workable if we replace equality by congruences. We try to solve
+
+\[
+s ^ {2} - t ^ {2} \equiv 0 \pmod {n}.
+\]
+
+This is much easier to solve, and if we have a solution pair $(s,t)$, then we can compute $\gcd(s\pm t,n)$ and hope this will yield a nontrivial factor. The factor base method relies upon generating a large number of solutions of the congruence that can be tested.
+\par
+% Source PDF p. 275
+
+\textbf{Definition 12.37.} Given an integer n known to be composite (perhaps it has failed a primality test or perhaps it is a known public key in an RSA cryptosystem), let B denote the set $\{-1, p_{1}, \ldots, p_{n}\}$, where the $p_{i}$ are distinct primes. We say x is a B-number for n if $x^{2}$ modulo n can be expressed as a product of powers of elements of B.
+\par
+% Source PDF p. 275
+
+\textbf{Example 12.38.} Let $n = 4633$ and choose $B = \{-1, 2, 3\}$. Then 67, 68, 69 are $B$ -numbers:
+
+\[
+6 7 ^ {2} \equiv - 1 4 4 \equiv - 2 ^ {4} 3 ^ {2} \pmod {4 6 3 3},
+\]
+
+\[
+6 8 ^ {2} \equiv - 9 \equiv - 3 ^ {2} \pmod {4 6 3 3},
+\]
+
+% Source PDF p. 276
+
+and
+
+\[
+6 9 ^ {2} \equiv 1 2 8 \equiv 2 ^ {7} \pmod {4 6 3 3}.
+\]
+
+Solve $s^{2} \equiv t^{2} \pmod{n}$:
+
+\[
+(- 7 7) ^ {2} \equiv (6 7 \cdot 6 8) ^ {2} \equiv 2 ^ {4} 3 ^ {4} \equiv (2 ^ {2} 3 ^ {2}) ^ {2} \equiv 3 6 ^ {2} \pmod {4 6 3 3}.
+\]
+
+We check $\gcd(-77+36,n)=41$ and $\gcd(-77-36,n)=113$, giving nontrivial factors of n.
+
+In general, given n, B, and several B-numbers $b_{1}, \ldots, b_{k}$, the problem is turned into one in linear algebra. Each $b_{i}$ gives rise to a vector over the field $F_{2} = Z/2Z$ as follows. Assume that $B = \{-1, p_{1}, \ldots, p_{h-1}\}$; then each of the squares of the B-numbers has a unique factorization
+
+\[
+(- 1) ^ {e _ {0}} p _ {1} ^ {e _ {1}} \dots p _ {h - 1} ^ {e _ {h - 1}} \text { with } e _ {i} \in \mathbb {N},
+\]
+
+and we associate to this the vector $(e_{0},\ldots,e_{h-1})$ modulo 2. Doing this for each of the given B-numbers produces a $k\times h$ matrix over $F_{2}$. We then look for linear dependence relations among the rows of the matrix.
+\par
+% Source PDF p. 276
+
+\textbf{Example 12.39.} Let $n = 4633$ and $B = \{-1, 2, 3\}$. Then the calculation in Example 12.38 gives
+
+\[
+\left[ \begin{array}{l l l} 1 & 4 & 2 \\ 1 & 0 & 2 \\ 0 & 7 & 0 \end{array} \right] \equiv \left[ \begin{array}{l l l} 1 & 0 & 0 \\ 1 & 0 & 0 \\ 0 & 1 & 0 \end{array} \right] \pmod {2}
+\]
+
+and the first two rows give the desired relation.
+
+Of course, a dependence relation will not necessarily yield a factorization, so the more B-numbers we can find, the greater will be our chances of success.
+\par
+% Source PDF p. 276
+
+\textbf{Example 12.40.} Let $n = 1829$ and $B = \{-1, 2, 3, 5, 7, 11, 13\}$. Then
+
+\[
+4 2, 4 3, 6 1, 7 4, 8 5, 8 6 \mathrm{are} B \mathrm{-numbers}.
+\]
+
+Factorizing them gives the vectors
+
+\[
+4 2 ^ {2} \equiv - 5 \cdot 1 3 \rightarrow (1, 0, 0, 1, 0, 0, 1),
+\]
+
+\[
+4 3 ^ {2} \equiv 2 ^ {2} \cdot 5 \rightarrow (0, 2, 0, 1, 0, 0, 0),
+\]
+
+\[
+6 1 ^ {2} \equiv 3 ^ {2} \cdot 7 \rightarrow (0, 2, 0, 0, 1, 0, 0),
+\]
+
+\[
+7 4 ^ {2} \equiv - 1 1 \rightarrow (1, 0, 0, 0, 0, 1, 0),
+\]
+
+\[
+8 5 ^ {2} \equiv - 7 \cdot 1 3 \rightarrow (1, 0, 0, 0, 1, 0, 1),
+\]
+
+\[
+8 6 ^ {2} \equiv 2 ^ {4} \cdot 5 \rightarrow (0, 4, 0, 1, 0, 0, 0),
+\]
+
+from which we find the following reduced matrix:
+
+% Source PDF p. 277
+
+\[
+\left[ \begin{array}{c c c c c c c} 1 & 0 & 0 & 1 & 0 & 0 & 1 \\ 0 & 0 & 0 & 1 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 1 & 0 & 0 \\ 1 & 0 & 0 & 0 & 0 & 1 & 0 \\ 1 & 0 & 0 & 0 & 1 & 0 & 1 \\ 0 & 0 & 0 & 1 & 0 & 0 & 0 \end{array} \right].
+\]
+
+Notice that $r_2 = r_6$, so
+
+\[
+(4 3 \cdot 8 6) ^ {2} \equiv 2 ^ {6} 5 ^ {2} \equiv (2 ^ {3} 5) ^ {2} \equiv 4 0 ^ {2}.
+\]
+
+Unfortunately, $43 \cdot 86 \equiv 40$, so we have found $40^2 \equiv 40^2$. Thus we find a solution of the congruence but no factor. Try another dependence relation:
+
+\[
+r _ {1} + r _ {2} + r _ {3} + r _ {5}
+\]
+
+is the zero row. This gives a solution of the congruence,
+
+\[
+(1 4 5 9) ^ {2} \equiv (b _ {1} b _ {2} b _ {3} b _ {5}) ^ {2} \equiv (2 \cdot 3 \cdot 5 \cdot 7 \cdot 1 3) ^ {2} \equiv (9 0 1) ^ {2}.
+\]
+
+We find
+
+\[
+\operatorname * {g c d} (1 4 5 9 + 9 0 1, 1 8 2 7) = 5 9,
+\]
+
+giving a nontrivial factor of n.
+\par
+% Source PDF p. 277
+
+\textbf{Example 12.41.} Let n = 2201, and compute a few candidates for B-numbers modulo n:
+
+\[
+\begin{array}{r l} & 4 7 ^ {2} \equiv 8 = 2 ^ {3}, \\ & 4 8 ^ {2} \equiv 1 0 3 \text {has no small factors}, \\ & 4 9 ^ {3} \equiv 2 0 0 = 2 ^ {3} \cdot 5 ^ {2}, \\ & 5 0 ^ {2} \equiv 2 9 9 = 1 3 \cdot 2 3, \\ & 5 1 ^ {2} \equiv 4 0 0 = 2 ^ {4} \cdot 5 ^ {2}, \\ & 5 2 ^ {2} \equiv 5 0 3 \text {has no small factors}. \end{array}
+\]
+
+So choose $B = \{-1, 2, 5\}$ and select as $B$ -numbers 47, 49, and 51. The factorizations give the matrix
+
+\[
+\left[ \begin{array}{c c c} 0 & 1 & 0 \\ 0 & 3 & 2 \\ 0 & 4 & 2 \end{array} \right] \equiv \left[ \begin{array}{c c c} 0 & 1 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 0 \end{array} \right] \pmod {2},
+\]
+
+which has the relation $r_1 = r_2$. This gives
+
+\[
+(4 7 \cdot 4 9) ^ {2} \equiv 1 6 0 0 = 4 0 ^ {2};
+\]
+
+we find that $47 \cdot 49 \equiv 102$ modulo $n$, and
+
+\[
+\operatorname * {g c d} (1 0 2 + 4 0, n) = 7 1
+\]
+
+identifies the factor 71 of n.
+
+% Source PDF p. 278
+
+One of the things that makes this method so effective is the ability of computers to do linear algebra - row reduction in particular - over $\mathbb{F}_2$ very rapidly.
+\par
+% Source PDF p. 278
+
+\par\medskip\noindent\textbf{12.8.3 Elliptic Curves}\par
+
+The third and final factorizing method we mention is the easiest to describe but by far the hardest to analyze. It was invented by Lenstra and is implemented in many computer packages. Suppose you are given an integer n that is known not to be prime. The idea is to choose an elliptic curve E defined over Z, together with a rational nontorsion point P, and then try to compute the sequence of points $P, 2P, 3P, \ldots$ modulo n. This sounds simple, yet it is based on some hard analysis, and it does work for integers in a certain range. The idea behind the method is that adding points on an elliptic curve using the addition formulas always entails some division. Doing division modulo n can only be achieved by inverting an integer modulo n, and this is only possible if that integer is coprime to n. Thus failure to produce the next point in the sequence finds a factor of n.
+
+In order to follow the discussion below, it may be helpful to review the explicit formulas for addition on an elliptic curve from Section 5.3 and recall that addition, multiplication, and division (via the Euclidean Algorithm) modulo n have polynomial complexity.
+\par
+% Source PDF p. 278
+
+\textbf{Example 12.42.} Let $n = 21$, and choose the elliptic curve
+
+\[
+E: y ^ {2} + y = x ^ {3} - x
+\]
+
+together with the point $P = (0,0)$. The first few multiples of P modulo 21 can be computed without any problem:
+
+\[
+2 P = (1, 0), 3 P = (2 0, 2 0), 4 P = (2, 1 8), 5 P = (1 6, 2), 6 P = (6, 1 4).
+\]
+
+However, the computer will refuse to calculate 7P modulo 21. In order to find this value, it would need to invert 6 modulo 21; this is done using the Euclidean Algorithm, which rapidly detects the factor 3 of 21. Notice that if the initial point is $P = (0, 0)$, then it is $\gcd(x(kP), n)$ that potentially reveals a factor of n.
+\par
+% Source PDF p. 278
+
+\textbf{Example 12.43.} For a slightly more impressive example, let n = 39701558597. Working with the same elliptic curve and the same point, this time the computer will find
+
+\[
+5 2 6 P = (3 3 4 1 1 7 3 0 4 7, 1 2 4 7 6 7 9 4 4 6 0) \pmod {n},
+\]
+
+but refuses to go any further. The reason is that
+
+\[
+\operatorname * {g c d} (3 3 4 1 1 7 3 0 4 7, n) = 1 0 4 9
+\]
+
+yields a factor of n. The other factor, 37847053, is now easily found.
+
+% Source PDF p. 279
+
+Lenstra's idea was that the flexibility of choosing curves $E$ and points $P$, together with a suitable multiplier $k$, might make it possible to detect when computing $kP$ modulo $n$ becomes impossible - in other words, when you stumble onto a factor of $n$. There are much fuller accounts of this topic than we are able to give in the notes at the end of the chapter. An important aspect of the complexity of Lenstra's method is that the running time depends on the second largest prime factor of $n$, which may be much smaller than the square root of $n$. Rather than seek to analyze this method, we suggest the following as a worthwhile exercise.
+\par
+% Source PDF p. 279
+
+\begin{exercise}
+
+\textbf{Exercise 12.9.} Using a computer package programmed with the arithmetic of elliptic curves, try to factorize some large integers of your choosing using Lenstra's method.
+
+\end{exercise}
+\par
+% Source PDF p. 279
+
+\par\medskip\noindent\textbf{12.8.4 Elliptic Curve Factorizing in Practice}\par
+
+As an example of how Lenstra's method has been used in practice we include the following. A repeated theme in the book has been the phenomenon whereby an integer can be known as a composite with only a partial factorization (or none at all). On April 25th 1998, the complete factorization of the Mersenne number $M_{589}$ was obtained. Since 589 is divisible by 19 and 31, two obvious factors present themselves; $M_{19}$ and $M_{31}$. There are two others, the smallest of which is the 46 digit prime
+\par
+
+\section*{2023706519999643990585239115064336980154410119.}\addcontentsline{toc}{section}{2023706519999643990585239115064336980154410119.}
+% Source PDF p. 279
+
+The other prime factor has 227 decimal digits. In this instance, the second largest prime factor is quite a bit smaller than the square root of the number to be factored, which is an ideal situation for the application of Lenstra's method.
+\par
+

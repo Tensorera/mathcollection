@@ -1,0 +1,276 @@
+\section*{4.1 Introduction to Generating Functions}\addcontentsline{toc}{section}{4.1 Introduction to Generating Functions}
+% Source PDF p. 155
+
+We start with the most basic definition.
+\par
+% Source PDF p. 155
+
+\medskip\noindent\textbf{Definition 4.1.1}\quad  Given a sequence $(a_{n})_{n\geq0}=a_{0},a_{1},a_{2},\ldots$ of complex numbers, the corresponding generating function is the power series
+
+\[
+f (x) = \sum_ {n \geq 0} a _ {n} x ^ {n}.
+\]
+
+If the $a_{n}$ enumerate some set of combinatorial objects, then we say that $f(x)$ is the generating function for those objects. We also write
+
+\[
+[ x ^ {n} ] f (x) = \text {   the   coefficient   of   } x ^ {n} \text {   in   } f (x) = a _ {n}. \tag {1}
+\]
+
+For example, if
+
+\[
+a _ {n} = \text {   the   number   of   } n \text {-element subsets   of   } \{1, 2, 3 \} \stackrel {\text { def }} {=} \binom {3} {n}
+\]
+
+then
+
+\[
+a _ {0} = 1, a _ {1} = 3, a _ {2} = 3, a _ {3} = 1, \text { and } a _ {n} = 0 \text { for } n \geq 4,
+\]
+
+SO
+
+\[
+f (x) = \sum_ {n \geq 0} \binom {3} {n} x ^ {n} = 1 + 3 x + 3 x ^ {2} + x ^ {3} = (1 + x) ^ {3}
+\]
+
+is the generating function for subsets of $\{1,2,3\}$. Equivalently,
+
+\[
+[ x ^ {n} ] (1 + x) ^ {3} = \binom{3}{n}.
+\]
+
+It may seem surprising, but to obtain information about a sequence it is often easier to manipulate its generating function. In particular, as we will see shortly, sometimes there is no known simple expression for $a_{n}$ and yet $f(x)$ is easy to compute. Extensive discussions of generating function techniques can be found in the texts of Goulden and Jackson [G-J 83], Stanley [Stn 97, Stn 99], and Wilf [Wil 90].
+
+Note that all our power series are members of the formal power series ring
+
+\[
+\mathbb {C} [ [ x ] ] = \left\{\sum_ {n \geq 0} a _ {n} x ^ {n}: a _ {n} \in \mathbb {C} \text {   for   all   } n \right\},
+\]
+
+which is a ring under the usual operations of addition and multiplication. The adjective formal refers to the fact that convergence questions are immaterial, since we will never substitute a value for x. The variable and its powers are merely being used to keep track of the coefficients.
+
+We need techniques for deriving generating functions. The basic counting rules for sets state that the English words or and and are the equivalent of the mathematical operations + and \ensuremath{×}. Formally, we have the following.
+\par
+% Source PDF p. 156
+
+\medskip\noindent\textbf{Proposition 4.1.2}\quad  Let $S$ and $T$ be finite sets.
+
+1. If $S \cap T = \emptyset$, then
+
+\[
+| S \uplus T | = | S | + | T |.
+\]
+
+2. If $S$ and $T$ are arbitrary, then
+
+\[
+| S \times T | = | S | \cdot | T |. \text {\ensuremath{\blacksquare}}
+\]
+
+This result has an analogue for generating functions (see Proposition 4.1.6). First, however, let us see how these rules can be used informally to compute a few examples.
+
+A basic method for finding the generating function for a given sequence $(a_{n})_{n\geq0}$ is as follows:
+
+1. Find a set $S$ with a parameter such that the number of elements of $S$ whose parameter equals $n$ is $a_{n}$.
+
+2. Express the elements of S in terms of or, and, and the parameter.
+
+3. Translate this expression into a generating function using $+, \times,$ and $x^n$.
+
+In our previous example, $a_{n} = \binom{3}{n}$, so we can take
+
+\[
+S = \text {   all   subsets   } T \text {   of   } \{1, 2, 3 \}.
+\]
+
+The parameter that will produce the sequence is
+
+\[
+n = n (T) = \text {   the   number   of   elements   in   } T.
+\]
+
+Now we can express any such subset as
+
+\[
+T = (1 \notin T \text {   or   } 1 \in T) \quad \text { and } \quad (2 \notin T \text {   or   } 2 \in T) \quad \text { and } \quad (3 \notin T \text {   or   } 3 \in T).
+\]
+
+Finally, translate this expression into a generating function. Remember that the n in $x^{n}$ is the number of elements in T, so the statements $i \notin T$ and $i \in T$ become $x^{0}$ and $x^{1}$, respectively. So
+
+\[
+f (x) = \left(x ^ {0} + x ^ {1}\right) \cdot \left(x ^ {0} + x ^ {1}\right) \cdot \left(x ^ {0} + x ^ {1}\right) = (1 + x) ^ {3}
+\]
+
+as before.
+
+For a more substantial example of the method, let us find the generating function
+
+\[
+\sum_ {n \geq 0} p (n) x ^ {n},
+\]
+
+where $p(n)$ is the number of partitions of $n$. Here, $S$ is all partitions $\lambda = (1^{m_1}, 2^{m_2}, \ldots)$ and $n = |\lambda|$ is the sum of the parts. We have
+
+\[
+\begin{array}{r c l} \lambda & = & (1 ^ {0} \in \lambda \text {or} 1 ^ {1} \in \lambda \text {or} 1 ^ {2} \in \lambda \text {or} \dots) \\ & & \text {and} \quad (2 ^ {0} \in \lambda \text {or} 2 ^ {1} \in \lambda \text {or} 2 ^ {2} \in \lambda \text {or} \dots) \\ & & \text {and} \quad (3 ^ {0} \in \lambda \text {or} 3 ^ {1} \in \lambda \text {or} 3 ^ {2} \in \lambda \text {or} \dots) \quad \text {and} \dots , \end{array}
+\]
+
+% Source PDF p. 157
+
+which translates as
+
+\[
+f (x) = (x ^ {0} + x ^ {1} + x ^ {1 + 1} + \dots) (x ^ {0} + x ^ {2} + x ^ {2 + 2} + \dots) (x ^ {0} + x ^ {3} + x ^ {3 + 3} + \dots) \cdot \cdot \cdot .\tag{4.1}
+\]
+
+Thus we have proved a famous theorem of Euler [Eul 48].
+\par
+% Source PDF p. 157
+
+\medskip\noindent\textbf{Theorem 4.1.3}\quad  The generating function for partitions is
+
+\[
+\sum_ {n \geq 0} p (n) x ^ {n} = \frac {1}{1 - x} \frac {1}{1 - x ^ {2}} \frac {1}{1 - x ^ {3}}. \dots \text { \ensuremath{\blacksquare} }\tag{4.2}
+\]
+
+Several remarks about this result are in order. Despite the simplicity of this generating function, there is no known closed-form formula for $p(n)$ itself. (However, there is an expression for $p(n)$ as a sum due to Hardy, Ramanujan, and Rademacher; see Theorem 5.1 on page 69 of Andrews [And 76].) This illustrates the power of our approach.
+
+Also, the reader should be suspicious of infinite products such as (4.2). Are they really well-defined elements of $\mathbb{C}[[x]]$? To see what can go wrong, try to find the coefficient of $x$ in $\prod_{i=1}^{\infty}(1+x)$. To deal with this problem, we need some definitions. Consider $f(x), f_1(x), f_2(x), \ldots \in \mathbb{C}[[x]]$. Then we write $\prod_{i \geq 1} f_i(x) = f(x)$ and say that the product converges to $f(x)$ if, for every $n$,
+
+\[
+[ x ^ {n} ] f (x) = [ x ^ {n} ] \prod_ {i = 1} ^ {N} f _ {i} (x)
+\]
+
+whenever N is sufficiently large. Of course, how large N needs to be depends on n.
+
+A convenient condition for convergence is expressed in terms of the degree of $f(x) \in \mathbb{C}[[x]]$, where
+
+$\deg f(x) =$ smallest $n$ such that $x^n$ has nonzero coefficient in $f(x)$.
+
+For example,
+
+\[
+\deg (x ^ {2} + x ^ {3} + x ^ {4} + \dots) = 2.
+\]
+
+The following proposition is not hard to prove and is left to the reader.
+\par
+% Source PDF p. 157
+
+\medskip\noindent\textbf{Proposition 4.1.4}\quad  If $f_{i}(x) \in \mathbb{C}[[x]]$ for $i \geq 1$ and $\lim_{i \to \infty} \deg(f_{i}(x) - 1) = \infty$, then $\prod_{i \geq 1} f_{i}(x)$ converges.
+
+Note that this shows that the right-hand side of equation (4.2) makes sense, since there $\deg(f_{i}(x)-1)=i$.
+
+By carefully examining the derivation of Euler's result, we see that the term $1 / (1 - x^i)$ in the product counts the occurrences of $i$ in the partition $\lambda$. Thus we can automatically construct other generating functions. For example, if we let
+
+\[
+p _ {o} (n) = \text {   the   number   of   } \lambda \vdash n \text {   with   all   parts   odd,   }
+\]
+
+% Source PDF p. 158
+
+then
+
+\[
+\sum_ {n \geq 0} p _ {o} (n) x ^ {n} = \prod_ {i \geq 1} \frac {1}{1 - x ^ {2 i - 1}}.
+\]
+
+We can also keep track of the number of parts. To illustrate, consider
+
+\[
+p _ {d} (n) = \text {   the   number   of   } \lambda \vdash n \text {   with   all   parts   distinct,   }
+\]
+
+i.e., no part of $\lambda$ appears more than once. Thus the only possibilities for a part i are $i^{0} \in \lambda$ or $i^{1} \in \lambda$. This amounts to cutting off the generating function in (4.1) after the first two terms, so
+
+\[
+\sum_ {n \geq 0} p _ {d} (n) x ^ {n} = \prod_ {i \geq 1} (1 + x ^ {i}).
+\]
+
+As a final demonstration of the utility of generating functions, we use them to derive another theorem of Euler [Eul 48].
+\par
+% Source PDF p. 158
+
+\medskip\noindent\textbf{Theorem 4.1.5}\quad  For all $n$, $p_d(n) = p_o(n)$.
+
+\noindent\emph{Proof.} It suffices to show that $p_d(n)$ and $p_o(n)$ have the same generating function. But
+
+\[
+\begin{array}{r c l} \prod_ {i \geq 1} (1 + x ^ {i}) & = & \prod_ {i \geq 1} (1 + x ^ {i}) \prod_ {i \geq 1} \frac {1 - x ^ {i}}{1 - x ^ {i}} \\ & = & \prod_ {i \geq 1} \frac {1 - x ^ {2 i}}{1 - x ^ {i}} \\ & = & \prod_ {i \geq 1} \frac {1}{1 - x ^ {2 i - 1}}. \end{array}
+\]
+
+It is high time to make more rigorous the steps used to derive generating functions. The crucial definition is as follows. Let S be a se. Then a weighting of S is a function
+
+\[
+\operatorname{wt}: S \to \mathbb {C} [ [ x ] ].
+\]
+
+If $s \in S$, then we usually let $\operatorname{wt} s = x^n$ for some $n$, what we were calling a parameter earlier. The associated weight generating function is
+
+\[
+f _ {S} (x) = \sum_ {s \in S} \mathrm{wt} s.
+\]
+
+It is a well-defined element of $\mathbb{C}[[x]]$ as long as the number of $s \in S$ with $\deg \operatorname{wt} s = n$ is finite for every $n$. To redo our example for the partition function, let $S$ be the set of all partitions, and if $\lambda \in S$, then define
+
+\[
+\mathrm{wt} \lambda = x ^ {| \lambda |}.
+\]
+
+% Source PDF p. 159
+
+This gives the weight generating function
+
+\[
+\begin{array}{r c l} f _ {S} (x) & = & \sum_ {\lambda \in S} x ^ {| \lambda |} \\ & = & \sum_ {n \geq 0} \sum_ {\lambda \vdash n} x ^ {n} \\ & = & \sum_ {n \geq 0} p (n) x ^ {n}, \end{array}
+\]
+
+which is exactly what we wish to evaluate.
+
+In order to manipulate weights, we need the corresponding and-or rules.
+\par
+% Source PDF p. 159
+
+\medskip\noindent\textbf{Proposition 4.1.6}\quad  Let S and T be weighted sets.
+
+1. If $S \cap T = \emptyset$, then
+
+\[
+f _ {S \uplus T} (x) = f _ {S} (x) + f _ {T} (x).
+\]
+
+2. Let $S$ and $T$ be arbitrary and weight $S \times T$ by $\operatorname{wt}(s, t) = \operatorname{wt}s\operatorname{wt}t$. Then
+
+\[
+f _ {S \times T} = f _ {S} (x) \cdot f _ {T} (x).
+\]
+
+\noindent\emph{Proof.} 1. If S and T do not intersect, then
+
+\[
+\begin{array}{r c l} {f _ {S \uplus T} (x)} & = & {\sum_ {s \in S \uplus T} \mathrm{wt} s} \\ & = & {\sum_ {s \in S} \mathrm{wt} s + \sum_ {s \in T} \mathrm{wt} s} \\ & = & {f _ {S} (x) + f _ {T} (x).} \end{array}
+\]
+
+2. For any two sets $S, T$, we have
+
+\[
+\begin{array}{rcl}f_{S\times T}(x) & = & \sum_{(s,t)\in S\times T}\operatorname{wt}(s,t)\\ & = & \sum_{\substack{s\in S\\ t\in T}}\operatorname{wt}s\operatorname{wt}t\\ & = & \sum_{s\in S}\operatorname{wt}s\sum_{t\in T}\operatorname{wt}t\\ & = & f_{S}(x)f_{T}(x). \end{array}
+\]
+
+Under suitable convergence conditions, this result can be extended to infinite sums and products. Returning to the partition example:
+
+\[
+\begin{array}{r c l} S & = & \{\lambda = (1 ^ {m _ {1}}, 2 ^ {m _ {2}}, \ldots): m _ {i} \geq 0 \} \\ & = & (1 ^ {0}, 1 ^ {1}, 1 ^ {2}, \ldots) \amalg (2 ^ {0}, 2 ^ {1}, 2 ^ {2}, \ldots) \amalg \dots \\ & = & (\{1 ^ {0} \} \uplus \{1 ^ {1} \} \uplus \{1 ^ {2} \} \uplus \dots) \amalg (\{2 ^ {0} \} \uplus \{2 ^ {1} \} \uplus \{2 ^ {2} \} \uplus \dots) \amalg \dots , \end{array}
+\]
+
+where II rather than $\times$ is being used, since one is allowed to take only a finite number of components $i^{m_{i}}$ such that $m_{i} \neq 0$. So
+
+\[
+f _ {S} (x) = \left(f _ {\{1 ^ {0} \}} + f _ {\{1 ^ {1} \}} + f _ {\{1 ^ {2} \}} + \dots\right) \left(f _ {\{2 ^ {0} \}} + f _ {\{2 ^ {1} \}} + f _ {\{2 ^ {2} \}} + \dots\right) \dots .
+\]
+
+Since $f_{\{\lambda\}}(x) = \mathrm{wt}\lambda = x^{|\lambda|}$, we recover (4.1) as desired.
+\par
+

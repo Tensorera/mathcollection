@@ -1,0 +1,136 @@
+\section*{XI.3 Counting the Number of Points in \(E(\mathbb{F}_{q})\)}\addcontentsline{toc}{section}{XI.3 Counting the Number of Points in \texorpdfstring{\(E(\mathbb{F}_{q})\)}{E(Fq)}}
+% Source PDF p. 387
+
+Let $E / \mathbb{F}_q$ be an elliptic curve defined over a finite field. Hasse's theorem (V.1.1) says that
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \# E (\mathbb {F} _ {q}) = q + 1 - a _ {q} \quad \text { with } \quad | a _ {q} | \leq 2 \sqrt {q}.$}
+\]
+
+For many applications, especially in cryptography, it is important to have an efficient way to compute the number of points in $E(\mathbb{F}_{q})$. For simplicity, we assume that q is odd and that E is given by a Weierstrass equation of the form
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle E: y ^ {2} = f (x) = 4 x ^ {3} + b _ {2} x ^ {2} + 2 b _ {4} x + b _ {6},$}
+\]
+
+but with minor modifications, everything that we do also works in characteristic 2.
+
+A straightforward, but not very efficient, method to find $\#E(\mathbb{F}_{q})$ is to compute the sum (cf. (V.1.3))
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle a _ {q} = - \sum_ {x \in \mathbb {F} _ {q}} \left(\frac {f (x)}{q}\right).$}
+\]
+
+Each Legendre symbol $\left(\frac{f(x)}{q}\right)$ can be computed by quadratic reciprocity in $O(\log q)$ steps, so this explicit formula takes $O(q\log q)$ steps, making it an exponential-time algorithm. (See also Exercise 11.14 for an algorithm that computes $\# E(\mathbb{F}_q)$ in $O(\sqrt{q})$ steps.)
+
+In this section we describe Schoof's algorithm [223], which computes $\# E(\mathbb{F}_q)$ in polynomial time, i.e., it computes $\# E(\mathbb{F}_q)$ in $O\big((\log q)^c\big)$ steps, where $c$ is fixed, independent of $q$. The idea is to compute the value of $a_q$ modulo $\ell$ for a lot of small primes $\ell$ and then use the Chinese remainder theorem to reconstruct $a_q$.
+
+Let
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \tau : E (\bar {\mathbb {F}} _ {q}) \longrightarrow E (\bar {\mathbb {F}} _ {q}), \quad (x, y) \longmapsto (x ^ {q}, y ^ {q}),$}
+\]
+
+be the q-power Frobenius map, so (V.2.3.1b) tells us that
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \tau^ {2} - a _ {q} \tau + q = 0 \quad \text { in } \operatorname{End} (E).$}
+\]
+
+In particular, if $P \in E(\bar{\mathbb{F}}_{q})[\ell]$, then
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \tau^ {2} (P) - [ a _ {q} ] \tau (P) + [ q ] P = O,$}
+\]
+
+so if we write $P = (x, y)$ (we assume that $P \neq O$ ), then
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle (x ^ {q ^ {2}}, y ^ {q ^ {2}}) - [ a _ {q} ] (x ^ {q}, y ^ {q}) + [ q ] (x, y) = O.$}
+\]
+
+A key observation is that since the point $P = (x, y)$ is assumed to have order $\ell$, we have
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle [ a _ {q} ] (x ^ {q}, y ^ {q}) = [ n _ {\ell} ] (x ^ {q}, y ^ {q}), \quad \text { where } n _ {\ell} \equiv a _ {q} (\mathrm{mod} \ell) \text { with } 0 \leq n _ {\ell} <   \ell .$}
+\]
+
+Similarly, we can compute $[q](x,y)$ by first reducing q modulo $\ell$.
+
+% Source PDF p. 388
+
+Of course, we don't know the value of $n_{\ell}$, so for each integer $n$ between 0 and $\ell$ we compute $[n](x^q, y^q)$ for a point $(x, y) \in E[\ell] \setminus \{O\}$ and check to see whether it satisfies
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle [ n ] (x ^ {q}, y ^ {q}) = (x ^ {q ^ {2}}, y ^ {q ^ {2}}) + [ q ] (x, y).$}
+\]
+
+However, the individual points in $E[\ell]$ tend to be defined over fairly large extension fields of $F_{q}$, so we instead work with all of the $\ell$-torsion points simultaneously. To do this, we use the division polynomial (see Exercise 3.7)
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \psi_ {\ell} (x) \in \mathbb {F} _ {q} [ x ],$}
+\]
+
+whose roots are the $x$-coordinates of the nonzero $\ell$-torsion points of $E$. (For simplicity, we assume that $\ell \neq 2$.) This division polynomial has degree $\frac{1}{2} (\ell^2 - 1)$ since $\ell \nmid q$, and it is easily computed using the recurrence described in Exercise 3.7. We now perform all computations in the quotient ring
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle R _ {\ell} = \frac {\mathbb {F} _ {q} [ x , y ]}{\big (\psi_ {\ell} (x) , y ^ {2} - f (x) \big)}.$}
+\]
+
+Thus anytime we have a nonlinear power of $y$, we replace $y^2$ with $f(x)$, and anytime we have a power $x^d$ with $d \geq \frac{1}{2} (\ell^2 - 1)$, we divide by $\psi_\ell(x)$ and take the remainder. In this way we never have to work with polynomials of degree greater than $\frac{1}{2} (\ell^2 - 3)$.
+
+Our goal is to compute the value of $a_{q}$ mod $\ell$ for enough primes $\ell$ to determine $a_{q}$. Hasse's theorem (V.1.1) says that $|a_{q}| \leq 2\sqrt{q}$, so it suffices to use all primes $\ell \leq \ell_{\max}$ such that
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \prod_ {\ell \leq \ell_ {\max}} \ell \geq 4 \sqrt {q}.$}
+\]
+
+The preceding discussion shows that the following algorithm computes $\# E(\mathbb{F}_q)$. The subsequent proof estimates how long the computation takes.
+
+Schoof's Algorithm 3.1. Let $E / \mathbb{F}_q$ be an elliptic curve. The algorithm described in Figure 11.4 is a polynomial-time algorithm to compute $\# E(\mathbb{F}_q)$; more precisely, it computes $\# E(\mathbb{F}_q)$ in $O\big((\log q)^8\big)$ steps.
+
+PROOF. We prove that the running time of Schoof's algorithm is $O\big((\log q)^8 \big)$. We begin by verifying three claims.
+
+(a) The largest prime $\ell$ used by the algorithm satisfies $\ell \leq O(\log q)$.
+
+The prime number theorem is equivalent to the statement [4, Theorem 4.4(9)]
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \lim_{X\to \infty}\frac{1}{X}\sum_{\substack{\ell \leq X\\ \ell \text{prime}}}\log \ell = 1.$}
+\]
+
+Hence $\prod_{\ell \leq X} \ell \approx e^X$, so in order to make the product larger than $4\sqrt{q}$, it suffices to take $X \approx \frac{1}{2} \log(16q)$.
+
+% Source PDF p. 389
+
+(1) Set $A = 1$ and $\ell = 3$.
+
+(2) Loop while $A < 4\sqrt{q}$.
+
+(3) Loop $n = 0,1,2,\ldots ,\ell -1$
+
+(4) Working in the ring $R_{\ell}$, if
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle (x ^ {q ^ {2}}, y ^ {q ^ {2}}) + [ q ] (x, y) = [ n ] (x ^ {q}, y ^ {q}),$}
+\]
+
+then break out of the n loop.
+
+(5) End n Loop
+
+(6) Set $A = \ell \cdot A$
+
+(7) Set $n_{\ell} = n$
+
+(8) Replace $\ell$ by the next largest prime.
+
+(9) End A Loop
+
+(10) Use the Chinese remainder theorem to find an integer $a$ satisfying $a \equiv n_{\ell} (\bmod \ell)$ for all of the stored values of $n_{\ell}$.
+
+(11) Return the value $\#E(\mathbb{F}_{q}) = q + 1 - a.$
+
+\noindent\textbf{Figure 11.4:} Schoof's algorithm.
+\par
+

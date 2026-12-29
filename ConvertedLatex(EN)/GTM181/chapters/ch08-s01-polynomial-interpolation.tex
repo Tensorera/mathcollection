@@ -1,0 +1,325 @@
+\section*{8.1 Polynomial Interpolation}\addcontentsline{toc}{section}{8.1 Polynomial Interpolation}
+% Source PDF p. 164
+
+For $n\in \mathbb{N}\cup \{0\}$, we denote by $P_{n}$ the linear space of polynomials
+\[
+p (x) = \sum_{k = 0}^{n} a_{k} x^{k}
+\]
+for a real (or complex) variable $x$ and with real (or complex) coefficients $a_0, \ldots, a_n$. A polynomial $p \in P_n$ is said to be of degree $n$ if $a_n \neq 0$. In this chapter, we consider $P_n$ as a subspace of the linear space $C[a, b]$ of continuous real- (or complex-) valued functions on the interval $[a, b]$, where $a < b$. For $m \in \mathbb{N}$ we denote by $C^m[a, b]$ the linear space of $m$ times continuously differentiable real- (or complex-) valued functions on $[a, b]$.
+
+We recall the following basic uniqueness property of algebraic polynomials as part of the fundamental theorem of algebra. Since we will use this property frequently, it is appropriate to include a simple proof by induction.
+\par
+% Source PDF p. 164
+
+\noindent\textbf{Theorem 8.1} For $n \in N \cup \{0\}$, each polynomial in $P_{n}$ that has more than n (complex) zeros, where each zero is counted repeatedly according to its multiplicity, must vanish identically; i.e., all its coefficients must be equal to zero.
+
+\noindent\emph{Proof.} Obviously, the statement is true for n = 0. Assume that it has been proven for some $n \geq 0$. By using the binomial formula for $x^{k} = [(x - z) + z]^{k}$ we can rewrite the polynomial $p \in P_{n+1}$ in the form
+\[
+p (x) = \sum_{k = 1}^{n + 1} b_{k} (x - z)^{k} + b_{0}
+\]
+with the coefficients $b_{0}, b_{1}, \ldots, b_{n+1}$ depending on $a_{0}, a_{1}, \ldots, a_{n+1}$ and z. If z is a zero of p, then we must have $b_{0} = 0$, and this implies that $p(x) = (x - z)q(x)$ with $q \in P_{n}$. Obviously, q has more than n zeros, since p has more than $n + 1$ zeros. Hence, by the induction assumption, q must vanish identically, and this implies that p vanishes identically. $\square$
+\par
+% Source PDF p. 164
+
+\noindent\textbf{Theorem 8.2} The monomials $u_{k}(x) := x^{k}$, $k = 0, \ldots, n$, are linearly independent.
+
+% Source PDF p. 165
+
+\noindent\emph{Proof.} In order to prove this, assume that
+\[
+\sum_{k = 0}^{n} a_{k} u_{k} = 0,
+\]
+that is,
+\[
+\sum_{k = 0}^{n} a_{k} x^{k} = 0, \quad x \in [ a, b ].
+\]
+Then the polynomial with coefficients $a_{0}, a_{1}, \ldots, a_{n}$ has more than n distinct zeros, and from Theorem 8.1 it follows that all the coefficients must be zero. $\square$
+
+The linear independence of the monomials $u_{0},\ldots,u_{n}$ implies that they form a basis for $P_{n}$ and that $P_{n}$ has dimension $n+1$.
+\par
+% Source PDF p. 165
+
+\noindent\textbf{Theorem 8.3} Given $n + 1$ distinct points $x_0, \ldots, x_n \in [a, b]$ and $n + 1$ values $y_0, \ldots, y_n \in \mathbb{R}$, there exists a unique polynomial $p_n \in P_n$ with the property
+\[
+p_{n} (x_{j}) = y_{j}, \quad j = 0, \dots , n.\tag{8.1}
+\]
+In the Lagrange representation, this interpolation polynomial is given by
+\[
+p_{n} = \sum_{k = 0}^{n} y_{k} \ell_{k}\tag{8.2}
+\]
+with the Lagrange factors
+\[
+\ell_{k}(x) = \prod_{\substack{i = 0\\ i\neq k}}^{n}\frac{x - x_{i}}{x_{k} - x_{i}},\quad k = 0,\ldots ,n.
+\]
+\noindent\emph{Proof.} We note that $\ell_k\in P_n$ for $k = 0,\ldots ,n$ and that the equations
+\[
+\ell_{k} (x_{j}) = \delta_{j k}, \quad j, k = 0, \dots , n,\tag{8.3}
+\]
+hold, where $\delta_{jk} = 1$ for $k = j$, and $\delta_{jk} = 0$ for $k \neq j$. It follows that $p_n$ given by (8.2) is in $P_n$, and it fulfills the required interpolation conditions $p_n(x_j) = y_j$, $j = 0, \ldots, n$.
+
+To prove uniqueness of the interpolation polynomial we assume that $p_{n,1}, p_{n,2} \in P_n$ are two polynomials satisfying (8.1). Then the difference $p_n := p_{n,1} - p_{n,2}$ satisfies $p_n(x_j) = 0, j = 0, \ldots, n$; i.e., the polynomial $p_n \in P_n$ has $n + 1$ zeros and therefore by Theorem 8.1 must be identically zero. This implies that $p_{n,1} = p_{n,2}$.
+
+The representation (8.2), which was discovered by Lagrange in 1794, is very convenient for theoretical investigations because of its simple structure. However, for practical computations it is suitable only for small n. For n large the Lagrange factors become very large and highly oscillatory, which causes ill-conditioning of the Lagrange interpolation polynomial. Already in 1676, in his study of quadrature formulae (see Theorem 9.3), Newton had obtained a representation of the interpolation polynomial that is more practical for computational purposes. For its description we need to give the following definition.
+\par
+% Source PDF p. 166
+
+\noindent\textbf{Definition 8.4} Given $n + 1$ distinct points $x_0, \ldots, x_n \in [a, b]$ and $n + 1$ values $y_0, \ldots, y_n \in \mathbb{R}$, the divided differences $D_j^k$ of order $k$ at the point $x_j$ are recursively defined by
+\[
+D_{j}^{0} := y_{j}, \quad j = 0, \dots , n,
+\]
+\[
+D_{j}^{k} := \frac{D_{j + 1}^{k - 1} - D_{j}^{k - 1}}{x_{j + k} - x_{j}}, \quad j = 0, \dots , n - k, \quad k = 1, \dots , n.
+\]
+We notice that the points $x_{0},\ldots,x_{n}$ need not be in ascending order. It is convenient to arrange the divided differences according to the tableau
+\[
+\begin{array}{l l l l l} x_{0} & y_{0} = D_{0}^{0} & & \\ & & D_{0}^{1} & \\ x_{1} & y_{1} = D_{1}^{0} & & D_{0}^{2} \\ & & D_{1}^{1} & & D_{0}^{3} \\ x_{2} & y_{2} = D_{2}^{0} & & D_{1}^{2} \\ & & D_{2}^{1} & \\ x_{3} & y_{3} = D_{3}^{0} & \end{array}
+\]
+which we illustrate by the following example. Obviously, for the full tableau the computational cost is of order $O(n^{2})$.
+\par
+% Source PDF p. 166
+
+\noindent\textbf{Example 8.5} For the points $x_0 = 0, x_1 = 1, x_2 = 3, x_4 = 4$ and the values $y_0 = 0, y_1 = 2, y_2 = 8, y_4 = 9$ the tableau of the divided differences is given by
+\[
+\begin{array}{c c c c c} 0 & 0 & & & \\ & & 2 & & \\ 1 & 2 & & 1 / 3 & \\ & & 3 & & - 1 / 4 \\ 3 & 8 & & - 2 / 3 & \\ & & 1 & & \\ 4 & 9 & & \end{array}
+\]
+Each value $D_{j}^{k}$ in the kth column is obtained by taking the difference of the two neighboring values $D_{j+1}^{k-1}$ and $D_{j}^{k-1}$ in the preceding column and dividing it by the difference $x_{j+k}-x_{j}$ of the points $x_{j+k}$ and $x_{j}$. $\square$
+\par
+% Source PDF p. 167
+
+\noindent\textbf{Lemma 8.6} The divided differences satisfy the relation
+\[
+D_{j}^{k} = \sum_{m = j}^{j + k}y_{m}\prod_{\substack{i = j\\ i\neq m}}^{j + k}\frac{1}{x_{m} - x_{i}},\quad j = 0,\ldots ,n - k,\quad k = 1,\ldots ,n.\tag{8.4}
+\]
+\noindent\emph{Proof.} We proceed by induction with respect to the order k. Trivially, (8.4) holds for k = 1. We assume that (8.4) has been proven for order k - 1 for some $k \geq 2$. Then, using Definition 8.4, the induction assumption, and the identity
+\[
+\frac{1}{x_{j + k} - x_{j}} \left\{\frac{1}{x_{m} - x_{j + k}} - \frac{1}{x_{m} - x_{j}} \right\} = \frac{1}{(x_{m} - x_{j + k}) (x_{m} - x_{j})},
+\]
+we obtain
+\[
+\begin{aligned} D_{j}^{k} & = \frac{1}{x_{j + k} - x_{j}}\left\{\sum_{m = j + 1}^{j + k}y_{m}\prod_{\substack{i = j + 1\\ i\neq m}}^{j + k}\frac{1}{x_{m} - x_{i}} -\sum_{m = j}^{j + k - 1}y_{m}\prod_{\substack{i = j\\ i\neq m}}^{j + k - 1}\frac{1}{x_{m} - x_{i}}\right\} \\ & = \frac{1}{x_{j + k} - x_{j}}\sum_{m = j + 1}^{j + k - 1}y_{m}\left\{\frac{1}{x_{m} - x_{j + k}} -\frac{1}{x_{m} - x_{j}}\right\} \prod_{\substack{i = j + 1\\ i\neq m}}^{j + k - 1}\frac{1}{x_{m} - x_{i}} \\ & + y_{j + k}\prod_{i = j}^{j + k - 1}\frac{1}{x_{j + k} - x_{i}} +y_{j}\prod_{i = j + 1}^{j + k}\frac{1}{x_{j} - x_{i}} = \sum_{m = j}^{j + k}y_{m}\prod_{\substack{i = j\\ i\neq m}}^{j + k}\frac{1}{x_{m} - x_{i}}; \end{aligned}
+\]
+i.e., (8.4) also holds for order $k$.
+\par
+% Source PDF p. 167
+
+\noindent\textbf{Theorem 8.7} In the Newton representation, for $n \geq 1$ the uniquely determined interpolation polynomial $p_{n}$ of Theorem 8.3 is given by
+\[
+p_{n} (x) = y_{0} + \sum_{k = 1}^{n} D_{0}^{k} \prod_{i = 0}^{k - 1} \left(x - x_{i}\right).\tag{8.5}
+\]
+\noindent\emph{Proof.} We denote the right-hand side of (8.5) by $\tilde{p}_{n}$ and establish $p_{n} = \tilde{p}_{n}$ by induction with respect to the degree n. For n = 1 the representation (8.5) is correct. We assume that (8.5) has been proven for degree n - 1 for some $n \geq 2$ and consider the difference $d_{n} := p_{n} - \tilde{p}_{n}$. Since
+\[
+d_{n} (x) = p_{n} (x) - \tilde {p}_{n - 1} (x) - D_{0}^{n} \prod_{i = 0}^{n - 1} \left(x - x_{i}\right),
+\]
+% Source PDF p. 168
+
+as a consequence of Theorem 8.3 and Lemma 8.6 the coefficient of $x^{n}$ in the polynomial $d_{n}$ vanishes; i.e., $d_{n} \in P_{n-1}$. Using the induction assumption, we have that
+\[
+\tilde {p}_{n - 1} (x_{j}) = y_{j} = p_{n} (x_{j}), \quad j = 0, \dots , n - 1,
+\]
+and therefore
+\[
+d_{n} (x_{j}) = 0, \quad j = 0, \dots , n - 1.
+\]
+Hence, by Theorem 8.1 it follows that $d_n = 0$, and therefore $p_n = \tilde{p}_n$.
+\par
+% Source PDF p. 168
+
+\noindent\textbf{Example 8.8} The interpolation polynomial corresponding to Example 8.5 is given by
+\[
+p_{3} (x) = 2 x + \frac{1}{3} x (x - 1) - \frac{1}{4} x (x - 1) (x - 3).
+\]
+Analogously to the Horner scheme (see $(6.10)$ ), the value of the Newton interpolation polynomial at a point x can be obtained by nested multiplications according to
+\[
+\begin{array}{r l} p_{n} (x) & = a_{n} (x - x_{0}) (x - x_{1}) \dots (x - x_{n - 1}) + \dots + a_{1} (x - x_{0}) + a_{0} \\ & = (\ldots (a_{n} (x - x_{n - 1}) + a_{n - 1}) (x - x_{n - 2}) + \dots + a_{1}) (x - x_{0}) + a_{0} \end{array}
+\]
+by $O(n)$ multiplications and additions. For an evaluation of the interpolation polynomial at a single point x without explicitly computing the coefficients of the polynomial, the following Neville scheme is very practical. From the formal coincidence of the recursion (8.6) and Definition 8.4 for the divided differences, it is obvious that the computations for (8.6) can be arranged in a tableau analogous to the tableau for the divided differences.
+\par
+% Source PDF p. 168
+
+\noindent\textbf{Theorem 8.9} Given $n + 1$ distinct points $x_0, \ldots, x_n \in [a, b]$ and $n + 1$ values $y_0, \ldots, y_n \in \mathbb{R}$, the uniquely determined interpolation polynomials $p_i^k \in P_k$, $i = 0, \ldots, n - k$, $k = 0, \ldots, n$, with the interpolation property
+\[
+p_{i}^{k} (x_{j}) = y_{j}, \quad j = i, \dots , i + k,
+\]
+satisfy the recursive relation
+\[
+p_{i}^{0} (x) = y_{i},
+\]
+\[
+p_{i}^{k} (x) = \frac{(x - x_{i}) p_{i + 1}^{k - 1} (x) - (x - x_{i + k}) p_{i}^{k - 1} (x)}{x_{i + k} - x_{i}}, \quad k = 1, \dots , n.\tag{8.6}
+\]
+\noindent\emph{Proof.} We again proceed by induction with respect to the degree k. Obviously, the statement is true for k = 1. Assume that the assertion has been proven for degree $k - 1$ for some $k \geq 2$. Then the right-hand side of (8.6) describes a polynomial $p \in P_k$, and by the induction assumption we find that the interpolation conditions
+
+% Source PDF p. 169
+\[
+p (x_{j}) = \frac{(x_{j} - x_{i}) y_{j} - (x_{j} - x_{i + k}) y_{j}}{x_{i + k} - x_{i}} = y_{j}, \quad j = i + 1, \dots , i + k - 1,
+\]
+as well as $p(x_{i}) = y_{i}$ and $p(x_{i + k}) = y_{i + k}$ are fulfilled.
+
+The main application of polynomial interpolation consists in the approximation of continuous functions $f:[a,b] \to \mathbb{R}$. In this case, given $n + 1$ distinct points $x_0, \ldots, x_n \in [a,b]$, by
+\[
+L_{n}: C [ a, b ] \rightarrow P_{n}
+\]
+we denote the interpolation operator that maps the function $f \in C[a, b]$ onto its uniquely determined interpolation polynomial $L_{n}f \in P_{n}$ with the property
+\[
+(L_{n} f) (x_{j}) = f (x_{j}), \quad j = 0, \dots , n.\tag{8.7}
+\]
+From the Lagrange representation (8.2) it can be seen that the operator $L_{n}$ is linear and bounded (see Problem 8.4). Moreover, since $L_{n}p = p$ for all $p \in P_{n}$, the interpolation operator is a projection; i.e., $L_{n}^{2} = L_{n}$.
+
+The interpolation polynomial $L_{n}f$ is used as an approximation for the function f, since in general, the polynomial $L_{n}f$ is better suited for computational purposes than the original function f. In the sequel we shall be concerned with estimating the approximation error $f - L_{n}f$.
+\par
+% Source PDF p. 169
+
+\noindent\textbf{Theorem 8.10} Let $f:[a,b] \to \mathbb{R}$ be $(n + 1)$ -times continuously differentiable. Then the remainder $R_{n}f := f - L_{n}f$ for polynomial interpolation with $n + 1$ distinct points $x_0, \ldots, x_n \in [a,b]$ can be represented in the form
+\[
+(R_{n} f) (x) = \frac{f^{(n + 1)} (\xi)}{(n + 1) !} \prod_{j = 0}^{n} (x - x_{j}), \quad x \in [ a, b ],\tag{8.8}
+\]
+for some $\xi \in [a,b]$ depending on $x$.
+
+\noindent\emph{Proof.} Since (8.8) is trivially satisfied if x coincides with one of the interpolation points $x_{0}, \ldots, x_{n}$, we need be concerned only with the case where x does not coincide with one of the interpolation points. We define
+\[
+q_{n + 1} (x) := \prod_{j = 0}^{n} (x - x_{j})
+\]
+and, keeping $x$ fixed, consider $g:[a,b] \to \mathbb{R}$ given by
+\[
+g (y) := f (y) - \left(L_{n} f\right) (y) - q_{n + 1} (y) \frac{f (x) - \left(L_{n} f\right) (x)}{q_{n + 1} (x)}, \quad y \in [ a, b ].
+\]
+% Source PDF p. 170
+
+By the assumption on $f$, the function $g$ is also $(n + 1)$ -times continuously differentiable. Obviously, $g$ has at least $n + 2$ zeros, namely $x$ and $x_0, \ldots, x_n$. Then, by Rolle's theorem the derivative $g'$ has at least $n + 1$ zeros. Repeating the argument, by induction we deduce that the derivative $g^{(n + 1)}$ has at least one zero in $[a, b]$, which we denote by $\xi$. For this zero we have that
+\[
+0 = f^{(n + 1)} (\xi) - (n + 1)! \frac{(R_{n} f) (x)}{q_{n + 1} (x)},
+\]
+and from this we obtain (8.8).
+
+$\square$
+
+The intermediate point $\xi$ in the error representation (8.8) is not, in general, known explicitly. Therefore, the interpolation error is estimated by the following corollary.
+\par
+% Source PDF p. 170
+
+\noindent\textbf{Corollary 8.11} Under the assumptions of Theorem 8.10 we have the error estimate
+\[
+\| R_{n} f \|_{\infty} \leq \frac{1}{(n + 1) !} \| q_{n + 1} \|_{\infty} \| f^{(n + 1)} \|_{\infty}.
+\]
+\par
+% Source PDF p. 170
+
+\noindent\textbf{Example 8.12} The linear interpolation is given by
+\[
+(L_{1} f) (x) = \frac{1}{h} [ f (x_{0}) (x_{1} - x) + f (x_{1}) (x - x_{0}) ]
+\]
+with the step width $h = x_{1} - x_{0}$. For the polynomial $q_{2}(x) = (x - x_{0})(x - x_{1})$ we have that
+\[
+\max_{x \in [ x_{0}, x_{1} ]} | q_{2} (x) | = \frac{h^{2}}{4}.
+\]
+Therefore, by Corollary 8.11, the error occurring in linear interpolation of a twice continuously differentiable function f can be estimated by
+\[
+\left| \left(R_{1} f\right) (x) \right| \leq \frac{h^{2}}{8} \max_{y \in \left[ x_{0}, x_{1} \right]} \left| f^{\prime \prime} (y) \right|, \quad x \in \left[ x_{0}, x_{1} \right].\tag{8.9}
+\]
+For example, the error in linear interpolation with step size h = 0.01 for the sine function is less than or equal to $h^{2}/8 = 0.0000125$. $\square$
+
+By the following examples we want to introduce the question of whether the interpolation polynomials converge when the number $n + 1$ of interpolation points, and hence the degree n of the interpolation polynomials, tends to infinity.
+\par
+% Source PDF p. 170
+
+\noindent\textbf{Example 8.13} Let $f(x) := \sin x$ and let $x_0, \ldots, x_n \in [0, \pi]$ be $n + 1$ distinct points. Since
+\[
+\left| f^{(n + 1)} (x) \right| \leq 1, \quad x \in [ 0, \pi ],
+\]
+and
+\[
+\left| q_{n + 1} (x) \right| \leq \pi^{n + 1}, \quad x \in [ 0, \pi ],
+\]
+% Source PDF p. 171
+
+by Corollary 8.11, we have the estimate
+\[
+| (R_{n} f) (x) | \leq \frac{\pi^{n + 1}}{(n + 1) !}, \quad x \in [ 0, \pi ].
+\]
+Hence the sequence $(L_{n}f)$ of interpolation polynomials converges to the interpolated function f uniformly on $[0,\pi]$ as $n\to\infty$. $\square$
+\par
+% Source PDF p. 171
+
+\noindent\textbf{Example 8.14} A first detailed example of the insufficiency of polynomial interpolation even for analytic functions was investigated by Runge in 1901. He considered the simple function
+\[
+f (x) = \frac{1}{1 + 25 x^{2}}
+\]
+on the interval $[-1,1]$ with equidistant interpolation points. He discovered that as the degree n tends to infinity, the interpolation polynomials diverge for $0.726 \leq |x| \leq 1$, whereas the approximation works satisfactorily in the central portion of the interval (see Problem 8.6). Although f is analytic in all of IR, its poles in the complex plane at $\pm i/5$ are responsible for this divergence. $\square$
+\par
+% Source PDF p. 171
+
+\noindent\textbf{Example 8.15} Consider the continuous function
+\[
+f (x) := \left\{ \begin{array}{l l} x \sin \frac{\pi}{x}, & x \in (0, 1 ], \\ 0, & x = 0. \end{array} \right.
+\]
+With the interpolation points chosen as
+\[
+x_{j} = \frac{1}{j + 1}, \quad j = 0, \dots , n,
+\]
+we have that $f(x_{j}) = 0, j = 0, \ldots, n$, and therefore $L_{n}f = 0$ for all n. Hence, in this case the sequence $(L_{n}f)$ converges only at the points $x_{j}, j \in N \cup \{0\}$, to the interpolated function f. $\square$
+
+These three examples illustrate that for polynomial interpolation both convergence and divergence are possible. We complement the examples by stating the following two theorems without detailed proofs.
+\par
+% Source PDF p. 171
+
+\noindent\textbf{Theorem 8.16} (Marcinkiewicz) For each function $f \in C[a, b]$ there exists a sequence of interpolation points $(x_j^{(n)})$, $j = 0, \ldots, n$, $n = 0, 1, \ldots$, such that the sequence $(L_n f)$ of interpolation polynomials $L_n f \in P_n$ with $(L_n f)(x_j^{(n)}) = f(x_j^{(n)})$, $j = 0, \ldots, n$, converges to $f$ uniformly on $[a, b]$.
+
+\noindent\emph{Proof.} The proof relies on the Weierstrass approximation theorem and the Chebyshev alternation theorem. The Weierstrass approximation theorem (see [16]) ensures that for each $f \in C[a, b]$ there exists a sequence of polynomials $p_n \in P_n$ such that $\| p_n - f \|_{\infty} \to 0$ as $n \to \infty$. As a consequence of the Chebyshev alternation theorem from approximation theory (see [16]), for the uniquely determined best approximation $\tilde{p}_n$ to $f$ in the maximum norm with respect to $P_n$, the error $\tilde{p}_n - f$ has at least $n + 1$ zeros in $[a, b]$. Then taking the sequence of these zeros as the sequence of interpolation points implies the statement of the theorem.
+\par
+% Source PDF p. 172
+
+\noindent\textbf{Theorem 8.17} (Faber) For each sequence of interpolation points $(x_j^{(n)})$ there exists a function $f\in C[a,b]$ such that the sequence $(L_{n}f)$ of interpolation polynomials $L_{n}f\in P_{n}$ does not converge to $f$ uniformly on $[a,b]$.
+
+\noindent\emph{Proof.} This is a consequence of the uniform boundedness principle, Theorem 12.7. It implies that from the convergence of the sequence $(L_{n}f)$ for all $f\in C[a,b]$ it follows that there must exist a constant $C > 0$ such that $\| L_n\|_{\infty}\leq C$ for all $n\in \mathbb{N}$. Then the statement of the theorem is obtained by showing that the interpolation operator $L_{n}$ satisfies $\| L_n\|_{\infty}\geq c\ln n$ for all $n\in \mathbb{N}$ and some $c > 0$ (see [16]).
+
+We conclude this section by briefly describing Hermite interpolation, where in addition to the values of the polynomial, the values of its first derivative at the interpolation points are also prescribed.
+\par
+% Source PDF p. 172
+
+\noindent\textbf{Theorem 8.18} Given $n + 1$ distinct points $x_0, \ldots, x_n \in [a, b]$ and $2n + 2$ values $y_0, \ldots, y_n \in \mathbb{R}$ and $y_0', \ldots, y_n' \in \mathbb{R}$, there exists a unique polynomial $p_{2n+1} \in P_{2n+1}$ with the property
+\[
+p_{2 n + 1} (x_{j}) = y_{j}, \quad p_{2 n + 1}^{\prime} (x_{j}) = y_{j}^{\prime}, \quad j = 0, \dots , n.\tag{8.10}
+\]
+This Hermite interpolation polynomial is given by
+\[
+p_{2 n + 1} = \sum_{k = 0}^{n} [ y_{k} H_{k}^{0} + y_{k}^{\prime} H_{k}^{1} ]\tag{8.11}
+\]
+with the Hermite factors
+\[
+H_{k}^{0} (x) := \left[ 1 - 2 \ell_{k}^{\prime} \left(x_{k}\right) \left(x - x_{k}\right) \right] \left[ \ell_{k} (x) \right]^{2}, \quad H_{k}^{1} (x) := \left(x - x_{k}\right) \left[ \ell_{k} (x) \right]^{2}
+\]
+expressed in terms of the Lagrange factors from Theorem 8.3.
+
+\noindent\emph{Proof.} Obviously, the polynomial $p_{2n+1}$ belongs to $P_{2n+1}$, since the Hermite factors have degree $2n + 1$. From (8.3), by elementary calculations it can be seen that (see Problem 8.7)
+\[
+\begin{array}{l l} H_{k}^{0} (x_{j}) = H_{k}^{1 \prime} (x_{j}) = \delta_{j k}, & \\ & j, k = 0, \ldots , n. \\ H_{k}^{0 \prime} (x_{j}) = H_{k}^{1} (x_{j}) = 0, \end{array}\tag{8.12}
+\]
+% Source PDF p. 173
+
+From this it follows that the polynomial (8.11) satisfies the Hermite interpolation property (8.10).
+
+To prove uniqueness of the Hermite interpolation polynomial we assume that $p_{2n+1,1}$, $p_{2n+1,2} \in P_{2n+1}$ are two polynomials having the interpolation property (8.10). Then the difference $p_{2n+1} := p_{2n+1,1} - p_{2n+1,2}$ satisfies
+\[
+p_{2 n + 1} (x_{j}) = p_{2 n + 1}^{\prime} (x_{j}) = 0, \quad j = 0, \dots , n;
+\]
+i.e., the polynomial $p_{2n+1} \in P_{2n+1}$ has $n + 1$ zeros of order two and therefore, by Theorem 8.1, must be identically equal to zero. This implies that $p_{2n+1,1} = p_{2n+1,2}$.
+
+The main application of Hermite interpolation consists in the approximation of a given function $f \in C^1[a, b]$ by interpolating its function values and the values of its derivative at $n + 1$ distinct points $x_0, \ldots, x_n \in [a, b]$. By
+\[
+H_{n}: C^{1} [ a, b ] \rightarrow P_{2 n + 1}
+\]
+we denote the Hermite interpolation operator that maps continuously differentiable functions $f : [a, b] \to R$ into the uniquely determined Hermite interpolation polynomial $H_{n}f \in P_{2n+1}$ with the property
+\[
+(H_{n} f) (x_{j}) = f (x_{j}), \quad (H_{n} f)^{\prime} (x_{j}) = f^{\prime} (x_{j}), \quad j = 0, \dots , n.
+\]
+The following theorem can be proven analogously to Theorem 8.10 (see Problem 8.8).
+\par
+% Source PDF p. 173
+
+\noindent\textbf{Theorem 8.19} Let $f:[a,b] \to \mathbb{R}$ be $(2n + 2)$ -times continuously differentiable. Then the remainder $R_{n}f := f - H_{n}f$ for Hermite interpolation with $n + 1$ distinct points $x_0, \ldots, x_n \in [a,b]$ can be represented in the form
+\[
+(R_{n} f) (x) = \frac{f^{(2 n + 2)} (\xi)}{(2 n + 2) !} \prod_{j = 0}^{n} (x - x_{j})^{2}, \quad x \in [ a, b ],\tag{8.13}
+\]
+for some $\xi \in [a,b]$ depending on $x$.
+\par
+

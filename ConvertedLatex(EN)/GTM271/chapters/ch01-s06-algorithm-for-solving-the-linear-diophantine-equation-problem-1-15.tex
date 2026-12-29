@@ -1,0 +1,114 @@
+\section*{Algorithm for Solving the Linear Diophantine Equation Problem (1.15)}\addcontentsline{toc}{section}{Algorithm for Solving the Linear Diophantine Equation Problem (1.15)}
+% Source PDF p. 46
+
+Step 1. Check whether A has full row rank. If not, either the system Ax = b is infeasible and $(1.15)$ has no solution or it contains redundant equations that can be removed.
+
+Step 2. Transform A into a matrix H in Hermite normal form by a sequence of unimodular operations (this is possible by Theorem 1.12). By Remark 1.15 and Lemma 1.16, H = AU for some square unimodular matrix U.
+
+Step 3. Solve $Hy = b$, $y \in \mathbb{Z}^n$ as in Remark 1.11. If this problem is infeasible, (1.15) has no solution. Otherwise let $\bar{y}$ be a solution. Then $\bar{x} = U\bar{y}$ is a solution of (1.15).
+
+Step 1 of the algorithm can be performed by Gaussian elimination. If an equation $0x = \alpha$ is produced and $\alpha \neq 0$, then Ax = b is infeasible and (1.15) has no solution. If $\alpha = 0$, the equation is redundant.
+\par
+% Source PDF p. 46
+
+\textbf{Example 1.18.} Solve the system
+
+\[
+\left( \begin{array}{c c c c} 1 0 & 4 & 3 & 0 \\ 5 8 & 2 4 & 1 9 & 2 \\ 3 & 2 & 0 & 0 \end{array} \right) x = \left( \begin{array}{c} 3 \\ 5 \\ 5 \end{array} \right) \qquad \text {   with   } x \in \mathbb {Z} ^ {4}.\tag{1.16}
+\]
+
+% Source PDF p. 47
+
+Solution: We first transform the matrix $A = \begin{pmatrix} 10 & 4 & 3 & 0 \\ 58 & 24 & 19 & 2 \\ 3 & 2 & 0 & 0 \end{pmatrix}$ into Hermite normal form by performing unimodular operations. We start by subtracting 3 times column 3 from column 1. We get
+
+\[
+A _ {1} = \left( \begin{array}{c c c c} 1 & 4 & 3 & 0 \\ 1 & 2 4 & 1 9 & 2 \\ 3 & 2 & 0 & 0 \end{array} \right) = \left( \begin{array}{c c c c} 1 0 & 4 & 3 & 0 \\ 5 8 & 2 4 & 1 9 & 2 \\ 3 & 2 & 0 & 0 \end{array} \right) \left( \begin{array}{c c c c} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ - 3 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{array} \right).
+\]
+
+We now use column 1 of $A_{1}$ to cancel out the nonzero entries in the first row of columns 2 and 3.
+
+\[
+A _ {2} = \left( \begin{array}{c c c c} 1 & 0 & 0 & 0 \\ 1 & 2 0 & 1 6 & 2 \\ 3 & - 1 0 & - 9 & 0 \end{array} \right) = \left( \begin{array}{c c c c} 1 & 4 & 3 & 0 \\ 1 & 2 4 & 1 9 & 2 \\ 3 & 2 & 0 & 0 \end{array} \right) \left( \begin{array}{c c c c} 1 & - 4 & - 3 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{array} \right).
+\]
+
+Next we interchange columns 2 and 4 of $A_{2}$. We get
+
+\[
+A _ {3} = \left( \begin{array}{c c c c} 1 & 0 & 0 & 0 \\ 1 & 2 & 1 6 & 2 0 \\ 3 & 0 & - 9 & - 1 0 \end{array} \right) = \left( \begin{array}{c c c c} 1 & 0 & 0 & 0 \\ 1 & 2 0 & 1 6 & 2 \\ 3 & - 1 0 & - 9 & 0 \end{array} \right) \left( \begin{array}{c c c c} 1 & 0 & 0 & 0 \\ 0 & 0 & 0 & 1 \\ 0 & 0 & 1 & 0 \\ 0 & 1 & 0 & 0 \end{array} \right).
+\]
+
+Then we cancel out the nonzero entries in the second row of columns 3 and 4 using column 2 of $A_{3}$.
+
+\[
+A _ {4} = \left( \begin{array}{c c c c} 1 & 0 & 0 & 0 \\ 1 & 2 & 0 & 0 \\ 3 & 0 & - 9 & - 1 0 \end{array} \right) = \left( \begin{array}{c c c c} 1 & 0 & 0 & 0 \\ 1 & 2 & 1 6 & 2 0 \\ 3 & 0 & - 9 & - 1 0 \end{array} \right) \left( \begin{array}{c c c c} 1 & 0 & 0 & 0 \\ 0 & 1 & - 8 & - 1 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{array} \right).
+\]
+
+To get the matrix in lower triangular form, we subtract column 4 of $A_{4}$ from column 3, and then add 10 times column 3 to column 4. This gives
+
+\[
+A _ {5} = \left( \begin{array}{c c c c} 1 & 0 & 0 & 0 \\ 1 & 2 & 0 & 0 \\ 3 & 0 & 1 & 0 \end{array} \right) = \left( \begin{array}{c c c c} 1 & 0 & 0 & 0 \\ 1 & 2 & 0 & 0 \\ 3 & 0 & - 9 & - 1 0 \end{array} \right) \left( \begin{array}{c c c c} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & - 1 & 1 \end{array} \right) \left( \begin{array}{c c c c} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 1 0 \\ 0 & 0 & 0 & 1 \end{array} \right)
+\]
+
+Finally, in order to satisfy the condition $d_{ij} < d_{ii}$ for j < i, we subtract 3 times column 3 of $A_{5}$ from column 1.
+
+\[
+H = \left( \begin{array}{c c c c} 1 & 0 & 0 & 0 \\ 1 & 2 & 0 & 0 \\ 0 & 0 & 1 & 0 \end{array} \right) = \left( \begin{array}{c c c c} 1 & 0 & 0 & 0 \\ 1 & 2 & 0 & 0 \\ 3 & 0 & 1 & 0 \end{array} \right) \left( \begin{array}{c c c c} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ - 3 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{array} \right).
+\]
+
+% Source PDF p. 48
+
+Matrix H is the Hermite normal form of A. Note that H = AU where
+
+\[
+U = \left( \begin{array}{c c c c} - 2 & 0 & 1 & 6 \\ 3 & 0 & - 1 & - 9 \\ 3 & 0 & - 2 & - 8 \\ - 6 & 1 & 2 & 1 0 \end{array} \right)
+\]
+
+is obtained by multiplying the $4 \times 4$ matrices that were used above to perform the column operations.
+
+We now return to question (1.16), namely to solve Ax = b with $x \in Z^{4}$. This is equivalent to solving $HU^{-1}x = b$ with $x \in Z^{4}$. Set $y := U^{-1}x$. Since U is unimodular, this is equivalent to solving Hy = b with $y \in Z^{4}$. If D denotes the $3 \times 3$ submatrix of H induced by the first 3 columns of H, the system is equivalent to $(D\ 0)y = b$ with $y \in Z^{4}$. The answer is
+
+\[
+\left( \begin{array}{c} y _ {1} \\ y _ {2} \\ y _ {3} \end{array} \right) = D ^ {- 1} b, \qquad y _ {4} \in \mathbb {Z}.
+\]
+
+Going back to x through x = Uy we get $x = U_{1}D^{-1}b + U_{2}Z$ where $U_{1}$ and $U_{2}$ are the column submatrices of U associated with the first 3 columns, and the last one respectively. Here
+
+\[
+\resizebox{.98\linewidth}{!}{$\displaystyle D = \left( \begin{array}{c c c} 1 & 0 & 0 \\ 1 & 2 & 0 \\ 0 & 0 & 1 \end{array} \right), \quad D ^ {- 1} = \left( \begin{array}{c c c} 1 & 0 & 0 \\ - \frac {1}{2} & \frac {1}{2} & 0 \\ 0 & 0 & 1 \end{array} \right), \quad U _ {1} = \left( \begin{array}{c c c} - 2 & 0 & 1 \\ 3 & 0 & - 1 \\ 3 & 0 & - 2 \\ - 6 & 1 & 2 \end{array} \right), \quad U _ {2} = \left( \begin{array}{c} 6 \\ - 9 \\ - 8 \\ 1 0 \end{array} \right).$}
+\]
+
+Therefore the solutions of (1.16) are
+
+\[
+x = \left( \begin{array}{c} - 1 \\ 4 \\ - 1 \\ - 7 \end{array} \right) + \left( \begin{array}{c} 6 \\ - 9 \\ - 8 \\ 1 0 \end{array} \right) k \qquad \text { with } k \in \mathbb {Z}.
+\]
+
+$\blacksquare$
+
+There is a simple characterization of when a system of linear equations does not have a solution in integers. The characterization is similar to the Fredholm alternative.
+\par
+% Source PDF p. 48
+
+\textbf{Theorem 1.19} (Fredholm Alternative). A system of linear equations $Ax = b$ is infeasible if and only if there exists a vector $u \in \mathbb{R}^m$ such that $uA = 0$, $ub \neq 0$.
+
+% Source PDF p. 49
+
+A constructive proof of Theorem 1.19 is straightforward using Gaussian elimination on the system Ax = b.
+\par
+% Source PDF p. 49
+
+\textbf{Theorem 1.20} (Integer Farkas Lemma or Kronecker Approximation Theorem). Let A be a rational matrix and b a rational vector. The system Ax = b admits no integral solution if and only if there exists a vector $u \in R^{m}$ such that $uA \in Z^{n}$, $ub \notin Z$.
+
+\emph{Proof.} Assume that Ax = b admits an integral solution x. Then, for any vector u such that uA is integral, ub = uAx is an integer.
+
+Suppose now that Ax = b does not have an integral solution. If system Ax = b is infeasible, Theorem 1.19 shows that there exists u such that uA = 0 and $ub \notin Z$ (note that u may have to be scaled appropriately). So the theorem holds in this case, and we may assume that Ax = b is feasible and that A has full row rank.
+
+By Theorem 1.12 and Remark 1.14, there exists a matrix in Hermite normal form $(D\quad0)$ and a square unimodular matrix U such that $(D\quad0)=AU$. By Theorem 1.17, $D^{-1}b\notin Z^{m}$, say, the ith component of $D^{-1}b$ is fractional. Let u be the ith row of $D^{-1}$. Then the ith component of the vector $D^{-1}b$ is ub, so $ub\notin Z$. We conclude the proof by showing that uA is integral. Indeed
+
+\[
+u A = u \left( \begin{array}{c c} D & 0 \end{array} \right) U ^ {- 1} = e ^ {i} U ^ {- 1},
+\]
+
+where $e^{i}$ denotes the ith unit row-vector in $R^{n}$. Since $U^{-1}$ is integral, it follows that uA is integral. $\square$
+\par
+

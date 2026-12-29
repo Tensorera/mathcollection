@@ -1,0 +1,88 @@
+\section*{C. Elementary Facts about Finite Automata}\addcontentsline{toc}{section}{C. Elementary Facts about Finite Automata}
+% Source PDF p. 200
+
+We present some results needed in part D in order to establish the connection between automata and WMSO-logic.
+
+\par\medskip\noindent \textbf{9.5 Theorem.} Let A be an alphabet. There is an algorithm which decides for any given NFA A over A whether $W(\mathcal{A}) \neq \emptyset$.
+
+\emph{Proof.} Let $\mathcal{A} = (Q, (T_a)_{a \in \mathbb{A}}, q_0, Q_+)$ be an NFA. For any set $Z$ of states of $\mathcal{A}$ let $T(Z)$ be the set of states that are reachable from a state in $Z$ in one step. More formally: $T: \operatorname{Pow}(Q) \to \operatorname{Pow}(Q)$ is the map with
+
+\[
+\logicdisplay{T (Z) = \{q \mid \text { there   is   a } p \in Z \text { and   an } a \in \mathbb {A} \text { with } (p, q) \in T _ {a} \}}
+\]
+
+for $Z \subseteq Q$. We define the set $Z_{s}$ of states inductively over $s \in \mathbb{N}$ as follows:
+
+\[
+\logicdisplay{Z _ {0} := \{q _ {0} \} \quad \text { and } \quad Z _ {s + 1} := Z _ {s} \cup T (Z _ {s}).}
+\]
+
+By induction on s it is easily verified that $Z_{s}$ is the set of states that are reachable from $q_{0}$ via a word of length $\leq s$. Hence,
+
+\[
+\logicdisplay{\left\{q _ {0} \right\} = Z _ {0} \subseteq Z _ {1} \subseteq Z _ {2} \subseteq Z _ {3} \subseteq \dots \subseteq Q.}
+\]
+
+Moreover from $T(Z_{s}) = Z_{s}$ we get $T(Z_{s+i}) = Z_{s}$ for all $i \geq 1$. Hence $Z_{|Q|-1}$ is the set of states that are reachable from $q_{0}$ via a word over A. In particular, we have
+
+\[
+\logicdisplay{W (\mathscr {A}) \neq \emptyset \quad \text { iff } \quad Q _ {+} \cap Z _ {| Q | - 1} \neq \emptyset .}
+\]
+
+Since the sequence $(Z_s)_{s\in \mathbb{N}}$ is computable, one can easily present the desired algorithm.
+
+We have just shown that for every alphabet $\mathbb{A}$ there is an algorithm deciding for each NFA over $\mathbb{A}$ whether it accepts at least one word. In contrast, there is no alphabet $\mathbb{A}$ for which an algorithm exists that decides for any register machine over $\mathbb{A}$ whether it accepts at least one word (cf. Exercise 3.6). This indicates that NFA's are weaker than register machines. Indeed, this is the case: Every set of words recognizable by an NFA is R-decidable, since a DFA equivalent to the NFA constitutes a decision procedure. However, there are R-decidable sets that are not recognizable by any NFA (cf. Exercise 9.13).
+
+In the next lemma we show that for every NFA A there is an automaton which accepts, for an m-admissible word accepted by A, all m-admissible words of at most the same length that induce the same assignment, more precisely (denoting by $l(\zeta)$ the length of the word $\zeta$):
+
+% Source PDF p. 201
+
+\par\medskip\noindent \textbf{9.6 Lemma.} Let $\hat{0}$ be the letter in $\{0,1\}^{m + n}$ that has 0 in each component. For every automaton $\mathcal{A}$ over $\{0,1\}^{m + n}$ one can construct an automaton $\overline{\mathcal{A}}$ over $\{0,1\}^{m + n}$ such that for all $\zeta \in (\{0,1\}^{m + n})^*$ we have:
+
+$\zeta \in W(\overline{\mathcal{A}})$ iff there is a $\zeta' \in W(\mathcal{A})$ with $l(\zeta') \geq l(\zeta)$ and $\zeta' = \zeta \hat{0} \ldots \hat{0}$.
+
+In particular, we have $W(\mathcal{A}) \subseteq W(\overline{\mathcal{A}})$.
+
+\emph{Proof.} Let $\mathcal{A} = (Q, (T_a)_{a \in \{0,1\}^{m+n}}, q_0, Q_+)$. The desired NFA $\overline{\mathcal{A}}$ has to accept a word $\zeta$ iff $\zeta$ can be extended, by adding letters $\hat{0}$ at the end, to a word that is accepted by $\mathcal{A}$. Therefore a state $q$ should be accepting if the set $Q(q)$ of states that are reachable from $q$ via a word of $\{\hat{0}\}^*$ contains a state of $Q_+$. Hence we define
+
+\[
+\logicdisplay{\overline {{{\mathscr {A}}}} := (Q, (T _ {a}) _ {a \in \{0, 1 \} ^ {m + n}}, q _ {0}, \{q \in Q \mid Q (q) \cap Q _ {+} \neq \emptyset \}).}
+\]
+
+We still have to show that for $q \in Q$ the set $Q(q)$ can be computed effectively. We have $q' \in Q(q)$ iff $q'$ can be reached by $\mathcal{A}$ from $q$ via a word of $\{\hat{0}\}^*$, i.e., if the NFA $\mathcal{A}_{q,q'} = (Q, T_{\hat{0}}, q, \{q'\})$ over the alphabet $\{\hat{0}\}$ (with initial state $q$, accepting state $q'$, and the transition relation $T_{\hat{0}}$ of $\mathcal{A}$) accepts such a word. We obtain
+
+\[
+\logicdisplay{q ^ {\prime} \in Q (q) \text {   iff   } W (\mathscr {A} _ {q, q ^ {\prime}}) \neq \emptyset ,}
+\]
+
+hence by Theorem 9.5 the set $Q(q)$ is determined effectively.
+
+Now we show that the sets recognized by finite automata over a given alphabet A are closed under complement and intersection (and thus also under union).
+\par
+% Source PDF p. 201
+
+\par\medskip\noindent \textbf{9.7 Remark.} Let A be an alphabet.
+
+(a) For an NFA $\mathcal{A} = (Q,(T_a)_{a\in \mathbb{A}},q_0,Q_+)$ one can construct an NFA $\mathcal{A}'$ with $W(\mathcal{A}') = \mathbb{A}^*\setminus W(\mathcal{A})$.
+
+(b) For NFA's $\mathcal{A}^1 = (Q^1,(T_a^1)_{a\in \mathbb{A}},q_0^1,Q_+^1)$ and $\mathcal{A}^2 = (Q^2,(T_a^2)_{a\in \mathbb{A}},q_0^2,Q_+^2)$ one can construct an NFA $\mathcal{A}$ with $W(\mathcal{A}) = W(\mathcal{A}^1)\cap W(\mathcal{A}^2)$.
+
+\emph{Proof.} (a) A DFA $\mathcal{A} = (Q, (\tau_a)_{a \in \mathbb{A}}, q_0, Q_+)$ has, for each input word $\zeta$, exactly one state $q$ that is reachable from $q_0$ via the word $\zeta$. If this state $q$ is in $Q_+$ the word $\zeta$ is accepted, else $\zeta$ is not accepted. Thus the set $\mathbb{A}^* \setminus W(\mathcal{A})$ is recognized by the DFA $(Q, (\tau_a)_{a \in \mathbb{A}}, q_0, Q \setminus Q_+)$. The claim for NFAs now follows with Remark 9.3.
+
+(b) We set
+
+\[
+\logicdisplay{\mathscr {A} := (Q ^ {1} \times Q ^ {2}, (T _ {a}) _ {a \in \mathbb {A}}, (q _ {0} ^ {1}, q _ {0} ^ {2}), Q _ {+} ^ {1} \times Q _ {+} ^ {2})}
+\]
+
+with
+
+\[
+\logicdisplay{T _ {a} := \left\{\left(\left(p ^ {1}, p ^ {2}\right), \left(q ^ {1}, q ^ {2}\right)\right) \mid \left(p ^ {1}, q ^ {1}\right) \in T _ {a} ^ {1} \text { and } \left(p ^ {2}, q ^ {2}\right) \in T _ {a} ^ {2} \right\}.}
+\]
+
+% Source PDF p. 202
+
+By induction on the length of words $\zeta \in \mathbb{A}^*$ it is easy to show that in $\mathcal{A}$ from state $(p^1, p^2)$ a state $(q^1, q^2)$ is reachable via $\zeta$ iff for $i = 1, 2$ in $\mathcal{A}^i$ from state $p^i$ the state $q^i$ is reachable via $\zeta$. This immediately yields the claim.
+\par
+

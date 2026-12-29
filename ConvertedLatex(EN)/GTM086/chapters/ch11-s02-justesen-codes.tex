@@ -1,0 +1,112 @@
+\section*{§11.2. Justesen Codes}\addcontentsline{toc}{section}{§11.2. Justesen Codes}
+% Source PDF p. 181
+
+The codes we shall describe are a generalization of concatenated codes which were introduced by G. D. Forney [22] in 1966. The idea is to construct a code in two steps by starting with a code \(C_1\) and interpreting words of \(C_1\) as symbols of a new alphabet with which \(C_2\) is constructed. We discuss this in more detail. Let \(C_2\) be a code over \(\mathbb{F}_{2^m}\). The symbols \(c_i\) of a codeword \((c_0, c_1, \ldots, c_{n-1})\) can be written as \(m\)-tuples over \(\mathbb{F}_2\), i.e. \(c_i = (c_{i1}, c_{i2}, \ldots, c_{im})\) (\(i = 0, 1, \ldots, n-1\)), where \(c_{ij} \in \mathbb{F}_2\). Such an \(m\)-tuple is the sequence of information symbols for a word in the so-called inner code \(C_1\). Let us consider the simplest case where the rate is \(\frac{1}{2}\). Corresponding to \(c_i = (c_{i1}, c_{i2}, \ldots, c_{im})\) we have a word of length \(2m\) in the inner code.
+
+The rate of the concatenated code is half of the rate of \(C_{2}\). Justesen's idea was to vary the inner code \(C_{1}\), i.e. to let the choice of \(C_{1}\) depend on i. As in the previous section, the inner codes are chosen in such a way that a word of length 2m starts with the symbols of \(c_{i}\). For the outer code \(C_{2}\) we take a Reed-Solomon code.
+
+The details of the construction are as follows. Since we intend to let m tend to infinity, we must have a simple construction for \(\mathbb{F}_{2^m}\). We use Theorem 1.1.28. So take \(m = 2 \cdot 3^{l-1}\) and \(\mathbb{F}_{2^m}\) in the representation as \(\mathbb{F}_{2}[x] \pmod{g(x)}\), where \(g(x) = x^{m} + x^{m/2} + 1\). The Reed-Solomon code \(C_{2}\) which is our outer code is represented as follows (cf. Section 6.8). An m-tuple of information symbols \((i_{0}, i_{1}, \ldots, i_{m-1})\) is interpreted as the element \(i_{0} + i_{1}x + \cdots + i_{m-1}x^{m-1} \in \mathbb{F}_{2^m}\). Take K successive m-tuples \(a_{0}, a_{1}, \ldots, a_{K-1}\) and form the polynomial \(a(Z) := a_{0} + a_{1}Z + \cdots + a_{K-1}Z^{K-1} \in \mathbb{F}_{2m}[Z]\). For j = 1, 2, ..., \(2^{m} - 1 =: N\), define \(j(x)\) by \(j(x) = \sum_{i=0}^{m-1} \varepsilon_{i}x^{i}\) if \(\sum_{i=0}^{m-1} \varepsilon_{i}2^{i}\) is the binary representation of j. Then \(j(x)\) runs through the nonzero elements of \(\mathbb{F}_{2^m}\). We substitute these in \(a(Z)\) and thus obtain a sequence of N elements of \(\mathbb{F}_{2^m}\). This is a codeword in the linear code \(C_{2}\), which has rate K/N. Since \(a(Z)\) has degree \(\leq K - 1\), it has at most K - 1 zeros, i.e. \(C_{2}\) has minimum weight \(D \geq N - K + 1\) (cf. Section 6.8). This is a completely constructive way of producing a sequence of Reed-Solomon codes. We proceed in a similar way to form the inner codes. If \(c_{j}\) is the jth symbol in a codeword of the outer code (still in the representation as polynomial over \(\mathbb{F}_{2}\)) we replace it by \((c_{j}, j(x)c_{j})\), where multiplication is again to be taken mod \(g(x)\). Finally, we interpret this as a 2m-tuple of elements of \(\mathbb{F}_{2}\).
+
+% Source PDF p. 182
+
+\noindent\textbf{(11.2.1)}\enspace \textbf{Definition.} Let \(m = 2 \cdot 3^{l-1}\), \(N = 2^m - 1\). \(K\) will be chosen in a suitable way below; \(D = N + 1 - K\). The binary code with word length \(n := n_m := 2mN\) defined above will be denoted by \(\mathcal{C}_m\). It is called a Justesen code. The dimension of \(\mathcal{C}_m\) is \(k := mK\) and the rate is \(\frac{1}{2}K/N\).
+
+In our analysis of \(C_{m}\) we use the same idea as in Section 11.1, namely the fact that a nonzero 2m-tuple \((c_{j}, j(x)c_{j})\) occurring in a codeword of \(C_{m}\) determines the value of j.
+
+\noindent\textbf{(11.2.2)}\enspace \textbf{Lemma.} Let \(\gamma \in (0,1)\), \(\delta \in (0,1)\). Let \((M_L)_{L \in \mathbb{N}}\) be a sequence of natural numbers with the property \(M_L \cdot 2^{-L\delta} = \gamma + o(1) (L \to \infty)\). Let \(W\) be the sum of the weights of \(M_L\) distinct words in \(\mathbb{F}_2^L\). Then
+\[
+W \geq \gamma L 2^{L \delta} \{H^{\leftarrow} (\delta) + o (1) \}, \quad (L \rightarrow \infty).
+\]
+
+\noindent\textsc{Proof.} For L sufficiently large we define
+\[
+\lambda := H^{\leftarrow} \left(\delta - \frac{1}{\log L}\right).
+\]
+
+By Theorem 1.4.5 we have
+\[
+\sum_{0 \leq i \leq \lambda L} \binom{L} {i} \leq 2^{L (\delta - (1 / \log L))}.
+\]
+
+Hence
+\[
+\begin{array}{l}W \geq \left\{M_{L} - \sum_{0 \leq i \leq \lambda L} \binom{L} {i} \right\} \lambda L \geq \lambda L \left\{M_{L} - 2^{L (\delta - (1 / \log L))} \right\}\\= \lambda L 2^{L \delta} \{\gamma + o (1) \} = \gamma L 2^{L \delta} \{H^{\leftarrow} (\delta) + o (1) \}, \quad (L \rightarrow \infty).\end{array}
+\]
+
+We choose a rate \(R, 0 < R < \frac{1}{2}\). The number \(K\) in (11.2.1) is taken to be the minimal value for which \(R_m := \frac{1}{2} K / N \geq R\). This ensures that the sequence of codes \(\mathcal{C}_m\) obtained by taking \(l = 1, 2, \ldots\) in (11.2.1) has rate \(R_m \to R (l \to \infty)\). What about the minimum distance of \(\mathcal{C}_m\)? A nonzero word in the outer code has weight at least \(N - K + 1 = D\).
+
+Furthermore
+\begin{equation}
+\begin{array}{r l} N - K + 1 > N - K & = N (1 - 2 R_{m}) \\ & = (2^{m} - 1) \bigl \{1 - 2 R + o (1) \bigr \}, \quad (m \to \infty). \end{array}\tag{11.2.3}
+\end{equation}
+
+% Source PDF p. 183
+
+Every nonzero symbol in a codeword of the outer code yields a 2m-tuple \((c_{j}, j(x)c_{j})\) in the corresponding codeword c of \(C_{m}\) and these must all be different (by the remark following (11.2.1)). Apply Lemma 11.2.2 to estimate the weight of c. We take L = 2m, \(\delta = \frac{1}{2}\), \(\gamma = 1 - 2R\) and \(M_{L} = D\). By (11.2.3) the conditions of the lemma are satisfied. Hence
+\[
+w (\mathbf{c}) \geq (1 - 2 R) \cdot 2 m \cdot 2^{m} \left\{H^{\leftarrow} \left(\frac{1}{2}\right) + o (1) \right\}, \quad (m \rightarrow \infty).
+\]
+
+Therefore
+\[
+d_{m} / n \geq (1 - 2 R) \left\{H^{\leftarrow} (\frac{1}{2}) + o (1) \right\}, \quad (m \rightarrow \infty),
+\]
+
+We have proved the following theorem.
+
+\noindent\textbf{(11.2.4)Theorem.} Let \(0 < R < \frac{1}{2}\). The Justesen codes \(\mathcal{C}_m\) defined above have word length \(n = 2m(2^m - 1)\), rate \(R_m\) and minimum distance \(d_m\), where
+
+\subpart{(i)} \(R_{m}\rightarrow R,(m\to \infty),\)
+
+\subpart{(ii)} \(\liminf_{m\to\infty}d_m/n\geq(1-2R)H^{\leftarrow}\left(\frac{1}{2}\right)\).
+
+Using the notation of Chapter 5, we now have \(\delta \geq (1 - 2R)H^{\leftarrow}\left(\frac{1}{2}\right)\) for values of \(R\) less than \(\frac{1}{2}\). For the first time \(\delta\) does not tend to 0 for \(n \to \infty\).
+
+A slight modification of the previous construction is necessary to achieve rates larger than \(\frac{1}{2}\). Let \(0 \leq s < m\) (we shall choose s later). Consider \(C_{m}\). For every 2m-tuple \((c_{j}, j(x)c_{j})\) in a codeword c we delete the last s symbols. The resulting code is denoted by \(C_{m,s}\). Let R be fixed, 0 < R < 1. Given m and s, we choose for K the minimal integer such that \(R_{m,s} := [m/(2m - s)](K/N) \geq R\) (this is possible if \(m(2m - s) \geq R\)). In the proof of Theorem 11.2.4 we used the fact that a codeword c contained at least D distinct nonzero 2m-tuples \((c_{j}, j(x)c_{j})\). By truncating, we have obtained \((2m - s)\)-tuples which are no longer necessarily distinct but each possible value will occur at most \(2^{s}\) times. So there are at least
+\[
+M_{s} := 2^{- s} (N - K) = 2^{- s} N \left(1 - \frac{2 m - s}{m} R_{m, s}\right)
+\]
+
+distinct (2m - s)-tuples in a codeword c of \(\mathcal{C}_{m,s}\).
+
+Again we apply Lemma 11.2.2, this time with
+\[
+L = 2 m - s, \quad \delta = \frac{m - s}{L}, \quad \gamma = 1 - \frac{2 m - S}{m} R, \quad M_{L} = M_{s}.
+\]
+
+Let \(d_{m,s}\) be the minimum distance of \(C_{m,s}\). We find
+\[
+d_{m, s} \geq \left(1 - \frac{2 m - s}{m} R\right) (2 m - s) 2^{m - s} \left\{H^{\leftarrow} \left(\frac{m - s}{2 m - s}\right) + o (1) \right\} 2^{s}, \qquad (m \to \infty).
+\]
+
+Therefore
+
+% Source PDF p. 184
+\begin{equation}
+\frac{d_{m , s}}{n} \geq \left(1 - \frac{2 m - s}{m} R\right)\left\{H^{\leftarrow} \left(\frac{m - s}{2 m - s}\right) + o (1) \right\}, \quad (m \rightarrow \infty).\tag{11.2.5}
+\end{equation}
+
+We must now find a choice of \(s\) which produces the best result. Let \(r\) be fixed, \(r \in (\frac{1}{2}, 1)\). Take \(s := \lfloor m(2r - 1) / r \rfloor + 1\). If \(r \geq R\) then we also have \(m / (2m - s) \geq R\). From (11.2.5) we find
+\begin{equation}
+\frac{d_{m , s}}{n} \geq \left(1 - \frac{R}{r}\right) \{H^{\leftarrow} (1 - r) + o (1) \}, \quad (m \rightarrow \infty).\tag{11.2.6}
+\end{equation}
+
+The right-hand side of (11.2.6) is maximal if r satisfies
+\begin{equation}
+R = \frac{r^{2}}{1 + \log \left\{1 - H^{\leftarrow} (1 - r) \right\}}.\tag{11.2.7}
+\end{equation}
+
+If the solution of (11.2.7) is less than \(\frac{1}{2}\), we take \(r = \frac{1}{2}\) instead. The following theorem summarizes this construction.
+
+\noindent\textbf{(11.2.8)}\enspace \textbf{Theorem.} Let \(0 < R < 1\) and let \(r\) be the maximum of \(\frac{1}{2}\) and the solution of (11.2.7). Let \(s = \lfloor m(2r - 1)/r \rfloor + 1\).
+
+The Justesen codes \(C_{m,s}\) have word length n, rate \(R_{m,s}\), and minimum distance \(d_{m,s}\), where
+\[
+\lim \inf \frac{d_{m , s}}{n} \geq \left(1 - \frac{R}{r}\right) H^{\leftarrow} (1 - r).
+\]
+
+In Figure 3 we compare the Justesen codes with the Gilbert bound. For \(r > \frac{1}{2}\), the curve is the envelope of the lines given by (11.2.6).
+
+\sourcefigure{1.000}{images/8adecabe047331cc5bd6f6fa3df8865bd99dc4fda569dcc0a447aa29bf33e498.jpg}{Figure 3}
+\par
+

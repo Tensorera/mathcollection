@@ -1,0 +1,193 @@
+\section*{1.6 Proving the Fundamental Theorem of Arithmetic}\addcontentsline{toc}{section}{1.6 Proving the Fundamental Theorem of Arithmetic}
+% Source PDF p. 42
+
+We uncover Euclid's real genius once we try to prove the Fundamental Theorem of Arithmetic. There are two parts to it: existence and uniqueness. The existence part is not difficult. Let $n > 1$ be an integer, and choose $r$ with $2^r > n$. If $n$ itself is not divisible by any $a$ with $1 < a < n$, then nothing else needs to be said. Otherwise, we can write $n = ab$ with $1 < a, b < n$. Again, if $a$ and $b$ cannot be factorized, further then we are done. If this is not the case then at least one of them can be factorized. Once we have done this $r$ times, we have $n = a_1 \cdots a_r$ with each $1 < a_i < n$. This implies $n \geqslant 2^r$, giving a contradiction. Thus $n$ must be a product of no more than $r$ prime factors.
+
+It is when we come to the uniqueness part of the proof that we uncover a subtlety – namely, that the definition of prime as an irreducible element is not really adequate to prove the Fundamental Theorem of Arithmetic. Suppose we try to argue as follows: Consider two factorizations for n into primes, say
+
+\[
+p _ {1} \dots p _ {r} = n = q _ {1} \dots q _ {s}.
+\]
+
+We would like to say that because $p_{1}$ divides the right-hand side, it must divide one of the $q_{i}$. However, if we are working with the definition of prime as irreducible, then we need a result that tells us that being irreducible forces this divisibility property. Such a result may be found using the Euclidean Algorithm.
+
+Later, we will see examples in rings that are closely related to Z whose elements have genuinely different factorizations into irreducibles.
+\par
+% Source PDF p. 42
+
+\begin{exercise}
+
+\textbf{Exercise 1.26.} Let
+
+\[
+A = \{n \in \mathbb {N} \mid n \equiv 1 \pmod {4} \},
+\]
+
+and call $n \neq 1$ an $A$ -prime if the only divisors of $n$ in $A$ are 1 and $n$.
+
+(a) Show that every element of $A$ except 1 factorizes as a finite product of $A$ -primes.
+
+(b) Show that this factorization into $A$ -primes is not unique.
+
+\end{exercise}
+\par
+% Source PDF p. 42
+
+\par\medskip\noindent\textbf{1.6.1 The Euclidean Algorithm}\par
+
+Given a, b > 0 in Z, we can always find q and r with $a = bq + r$ and $0 \leqslant r < b$. Indeed, for q we can simply take the integer part $\lfloor a/b \rfloor$ of a/b and then show that by defining r = a - bq we must have $0 \leqslant r < b$.
+
+% Source PDF p. 43
+
+Something very interesting happens when we iterate this process. It will help to define $q = q_{1}$ and $r = r_{1}$ and continue to find quotients and remainders as follows:
+
+\[
+\begin{array}{c c} a = b q _ {1} + r _ {1}, & 0 \leqslant r _ {1} <   b \\ b = r _ {1} q _ {2} + r _ {2}, & 0 \leqslant r _ {2} <   r _ {1} \\ \vdots & \vdots \\ r _ {n - 3} = r _ {n - 2} q _ {n - 1} + r _ {n - 1}, & 0 \leqslant r _ {n - 1} <   r _ {n - 2} \\ r _ {n - 2} = r _ {n - 1} q _ {n} + r _ {n}, & 0 \leqslant r _ {n} <   r _ {n - 1} \\ r _ {n - 1} = r _ {n} q _ {n + 1} + 0. \end{array}
+\]
+
+The sequence of remainders is decreasing and each term is nonnegative, so the sequence must terminate. We have written $r_{n}$ for the last nonzero remainder, so $r_{n}|r_{n-1}$. We claim that $r_{n}$ is the greatest common divisor of a and b.
+\par
+% Source PDF p. 43
+
+\textbf{Example 1.21.} Let $a = 17$ and $b = 11$. Then the Euclidean Algorithm gives the equations
+
+\[
+\begin{array}{c} 1 7 = 1 1 \cdot 1 + 6, \\ 1 1 = 6 \cdot 1 + 5, \\ 6 = 5 \cdot 1 + 1, \\ 5 = 1 \cdot 5 + 0. \end{array}
+\]
+
+The last nonzero remainder is the greatest common divisor of 17 and 11, which is clearly 1.
+
+To prove that $r_{n} = \gcd(a, b)$, we need a better notion of greatest common divisor than the intuitive one.
+\par
+% Source PDF p. 43
+
+\textbf{Definition 1.22.} If $a$ and $b$ in $\mathbb{Z}$ are not both zero, $d$ is said to be a greatest common divisor of $a$ and $b$ if
+
+(1) $d|a$ and $d|b$; and
+
+(2) if $d'$ is any number with $d'|a$ and $d'|b$, then $d'|d$.
+
+The first condition says $d$ is a common divisor of $a$ and $b$, while the second says it is the greatest such divisor.
+
+Note that we say “a” greatest common divisor rather than “the” greatest common divisor because if d satisfies this condition then -d will also satisfy the definition. If we work in N, then the greatest common divisor will be unique. The notation $\gcd(a,b)$ denotes the unique nonnegative greatest common divisor of a and b. If $\gcd(a,b)=1$, then we will call a and b coprime.
+\par
+% Source PDF p. 43
+
+\begin{exercise}
+
+\textbf{Exercise 1.27.} Using Definition 1.22, show that $r_{n} = \gcd(a, b)$. (Hint: Work your way up and then down the chain of equations to verify the two properties.)
+
+% Source PDF p. 44
+
+\end{exercise}
+
+The next result is fundamental to the structure of the integers; it is an easy consequence of the Euclidean Algorithm and is sometimes referred to as Bezout's Lemma.
+\par
+% Source PDF p. 44
+
+\textbf{Theorem 1.23.} If $d = \gcd(a, b)$ with $a, b \in \mathbb{Z}$ not both zero, then there are numbers $x, y \in \mathbb{Z}$ with
+
+\[
+d = a x + b y.\tag{1.27}
+\]
+
+PROOF. The idea is to work your way up the chain of equations in the Euclidean Algorithm, always expressing the remainder in terms of the previous two remainders. Writing * for an integer, we get
+
+\[
+\begin{array}{r l} & {\operatorname * {g c d} (a, b) = r _ {n} = r _ {n - 2} - r _ {n - 1} q _ {n}} \\ & {\qquad = r _ {n - 2} (1 + q _ {n} q _ {n - 1}) - r _ {n - 3} q _ {n}} \\ & {\qquad = r _ {n - 3} \cdot * + r _ {n - 4} \cdot *} \\ & {\qquad \vdots} \\ & {\qquad = b \cdot * + r _ {1} \cdot *} \\ & {\qquad = a \cdot * + b \cdot *.} \end{array}
+\]
+\par
+% Source PDF p. 44
+
+\textbf{Example 1.24.} Using the equations from Example 1.21 we find that
+
+\[
+\begin{array}{r l} 1 & = 6 - 5 \\ & = 6 - (1 1 - 6) \\ & = 2 \cdot 6 - 1 1 \\ & = 2 (1 7 - 1 1) - 1 1 \\ & = 2 \cdot 1 7 - 3 \cdot 1 1. \end{array}
+\]
+\par
+% Source PDF p. 44
+
+\textbf{Corollary 1.25.} Let n > 1 and a denote elements of Z. Then a and n are coprime if and only if there exists x with
+
+\[
+a x \equiv 1 \pmod {n}.
+\]
+
+That is, $\gcd(a,n)=1$ if and only if a is invertible modulo n.
+PROOF. The congruence is equivalent to the existence of an integer y with
+
+\[
+a x + n y = 1.
+\]
+
+If a and n have a factor in common then that factor will also divide 1, so the congruence implies a and n are coprime. Conversely, if a and n are coprime then 1 is a greatest common divisor of a and n so we can use Theorem 1.23 to see that there are integers x and y with $ax + ny = 1$, which translates into the congruence. \ensuremath{\square}
+\par
+% Source PDF p. 45
+
+\begin{exercise}
+
+\textbf{Exercise 1.28.} Let p be a prime. Prove that the set $(\mathbb{Z}/p\mathbb{Z})^{*}$ of nonzero elements in Z/pZ forms a group under multiplication modulo p.
+
+\end{exercise}
+
+One of the remarkable things about the Euclidean Algorithm is that it finds the greatest common divisor of two integers without factorizing either of them. We will see later how this has been exploited in powerful ways by computational number theory in recent years.
+\par
+% Source PDF p. 45
+
+\begin{exercise}
+
+\textbf{Exercise 1.29.} Prove the Fundamental Theorem of Arithmetic using Theorem 1.23. (Hint: This is done in greater generality on p. 47.)
+
+\end{exercise}
+\par
+% Source PDF p. 45
+
+\par\medskip\noindent\textbf{1.6.2 An Inductive Proof of Theorem 1.1}\par
+
+We wish to prove that any natural number n has a decomposition $n = p_{1} \cdots p_{r}$ into primes uniquely up to rearrangement of the prime factors.
+
+For n = 2, the theorem is clearly true. We proceed by induction. Suppose that the Fundamental Theorem of Arithmetic holds for all natural numbers strictly less than some a > 1. We want to deduce the Fundamental Theorem of Arithmetic for a. Let
+
+\[
+D = \{d \mid d > 1, d | a \}
+\]
+
+denote the set of non-identity divisors of a. The set D is nonempty since it contains a, so it has a smallest element, which we denote p. This smallest element must be a prime because if it had a nontrivial divisor that would be a smaller element of D. Thus we have a decomposition
+
+\[
+a = p b, p \text {   prime }, b <   a.
+\]
+
+Since b < a, by the inductive hypothesis, the Fundamental Theorem of Arithmetic holds for b, so there is a prime decomposition
+
+\[
+b = p _ {1} \dots p _ {s}
+\]
+
+into primes uniquely up to rearrangement. It follows that
+
+\[
+a = p \cdot p _ {1} \dots p _ {s}
+\]
+
+is a prime decomposition of $a$, and $a$ has no other prime decomposition involving the prime $p$.
+
+Suppose that a has another prime decomposition,
+
+\[
+a = q _ {1} \dots q _ {r},
+\]
+
+in which the prime p does not appear. In particular, $q_{1} \neq p$. Moreover, by the definition of p, $q_{1} > p$ since $q_{1} \in D$, $1 \leqslant q_{1} - p < q_{1}$. Let $c = q_{2} \cdots q_{r}$, and define
+
+\[
+a _ {0} = a - p c = p (b - c) = (q _ {1} - p) c.\tag{1.28}
+\]
+
+% Source PDF p. 46
+
+Now $1 \leqslant a_{0} < a$ and the divisors $(b - c)$, $(q_{1} - p)$, and c are all less than a. By the inductive hypothesis, the numbers $a_{0}$, $(b - c)$, $(q_{1} - p)$, and c all have unique prime decompositions. By Equation (1.28), the prime p must appear in any prime decomposition of $a_{0}$ and therefore (by uniqueness) must also appear in the decomposition of $(q_{1} - p)$ or that of c.
+
+Now p cannot appear in a prime decomposition of $(q_{1}-p)$ because that would require $p|q_{1}$, which is impossible, as p and $q_{1}$ are distinct primes. Nor can p appear in a prime decomposition of $c=q_{2}\cdots q_{r}$ by assumption. Thus the assumption of a second prime decomposition for a leads to a contradiction, completing the proof of the Fundamental Theorem of Arithmetic.
+\par
+

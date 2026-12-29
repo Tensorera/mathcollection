@@ -1,0 +1,138 @@
+\subsection*{8.1.2 Basic Results and Conjectures}
+
+There are basically five main results and conjectures on this subject (not counting the existence of the group law, due in essence to Fermat in the seventeenth century). In increasing order of difficulty, these are the Mordell–Weil theorem, proved in the case of Q by Mordell in the 1920s; Siegel's theorem, proved in the 1930s; the isogeny conjecture, proved by Faltings in the 1980s together with the Mordell conjecture; the Taniyama–Shimura–Weil conjecture, proved by Wiles et al. between 1995 and 2000; and finally the Birch–Swinnerton-Dyer conjecture, still unproved.
+
+We begin with the celebrated theorem of Mordell (or Mordell–Weil in the case of number fields or of Abelian varieties).
+\par
+% Source PDF p. 539
+
+\noindent\textbf{Theorem 8.1.1} (Mordell). Let E be an elliptic curve defined over Q. Then $E(\mathbb{Q})$ is a finitely generated abelian group. In other words, the torsion subgroup $E_{t}(\mathbb{Q})$ of all $T \in E(\mathbb{Q})$ such that there exists a nonzero integer k such that $k \cdot T = 0$ is finite, and there exists an integer r (called the algebraic rank) and points $P_{i} \in E(\mathbb{Q})$ for $1 \leqslant i \leqslant r$ such that any point $P \in E(\mathbb{Q})$ can be written uniquely as $P = T + \sum_{1 \leqslant i \leqslant r} x_{i} \cdot P_{i}$, with $T \in E_{t}(\mathbb{Q})$ and the $x_{i} \in Z$.
+
+The proof of this theorem is not too difficult, and we will give it below (see Theorem 8.2.7 and Corollary 8.3.8). However, an important point must be noted: it is easy to compute $E_{t}(\mathbb{Q})$ algorithmically (more on this below), but it is difficult (and in fact there is no rigorous algorithm known) to compute the rank r and a fortiori the generators $P_{i}$. It is conjectured that r is unbounded, and the present record is r = 28 due to Elkies [Elk2], using a method first introduced by Mestre; see Exercise 11 for a weak but nontrivial version.
+
+The second theorem, due to Siegel, deals with integral points. Here an important remark must be made. The group of rational points does not depend on the particular model chosen for the curve $E$: if we transform the equation(s) of $E$ by a birational transformation, the structure of the group of rational points will be unchanged. This is absolutely not true for the set of integral points, which depends on the chosen model. To give an example in the even simpler case of genus 0, the curve $x^{2} + y^{2} = 1$ has only $(\pm 1,0)$ and $(0,\pm 1)$ as integral points, while the Q-isomorphic curve $x^{2} + y^{2} = 25$ has $(\pm 5,0)$, $(\pm 4,\pm 3)$, $(\pm 3,\pm 4)$, and $(0,\pm 5)$ as integral points. Thus when one speaks of the set of integral points, it is always with respect to an equation or a family of equations. Furthermore, the notion of projective coordinates loses much of its meaning. (When is the projective point $(x,y,z)$ an integral point? it cannot be when $x,y$, and $z$ are integral since any rational point has a representative of that form. It could be when $x / z$ and $y / z$ are integral, but why choose $z$ as special coordinate?) Siegel's theorem is as follows.
+\par
+% Source PDF p. 539
+
+\noindent\textbf{Theorem 8.1.2} (Siegel). Let $f(x,y)=0$ be the affine equation of a nonsingular plane cubic with integer coefficients. There exists only a finite number of pairs $(a,b)\in \mathbb{Z}^2$ such that $f(a,b) = 0$; in other words, the equation has only a finite number of integral points (possibly none).
+
+% Source PDF p. 540
+
+This theorem is fundamentally ineffective; in other words, it does not give any bound on the size of the solutions, or even on their number. A breakthrough in this and many other types of similar subjects was made by Baker at the end of the 1960s by his results on linear forms in logarithms of algebraic numbers (see Chapter 12 for an overview). Baker's results transformed all of this type of problem into effective results, although with huge constants. Soon afterward it was realized that the use of lattice reduction algorithms, and in particular the LLL algorithm when it was invented, could drastically reduce these huge bounds to a point where they can be used for practical computations.
+
+As noted in the introduction, finding integral points on an elliptic curve in practice has become a routine (if not completely trivial) task, and we will devote Section 8.7 to a detailed explanation. We will proceed as follows. We first need a basis $(P_{i})_{1\leqslant i\leqslant n}$ of the torsion-free part of the Mordell–Weil group, and this is of course the hardest part. Second, we use Baker-type bounds on linear forms in elliptic logarithms to find a huge but effective upper bound on the integer coefficients $x_{i}$ of the integral points expressed as a linear combination of the $P_{i}$ (for the group law of the curve). Third, using the LLL algorithm in a suitable manner, possibly two or three times, we reduce the upper bound to something manageable, often less than 10; see Section 2.3.5. As a fourth and final step, we explore systematically all the possible linear combinations of the $P_{i}$ with coefficients up to the bound that has been found, and all the integral points will be found during this search. Of course many things must be explained, and many tricks exist to improve on the above method (see [Sma]), but the main thing to understand is that the method is quite straightforward.
+
+To explain in more detail the other results, we now introduce the notion of minimal model and of reduction modulo a prime. By making a suitable change of variables, we may always assume that our elliptic curve is given by an equation $y^{2} = x^{3} + ax + b$ with a and b integral. If a prime number p does not divide the discriminant of the curve $\text{disc}(E) = -16(4a^{3} + 27b^{2})$, it is clear that the curve obtained by taking the reduction modulo p of a and b is still an elliptic curve, i.e., is nonsingular. For those p that divide $\text{disc}(E)$ the curve is singular, but we may hope that by using other changes of variables certain other p may become acceptable. The fact is that the right context in which to consider this problem (which readily follows from the Riemann–Roch theorem) is that of generalized Weierstrass equations of the form
+
+\[
+\VolumeMath{y ^ {2} + a _ {1} x y + a _ {3} y = x ^ {3} + a _ {2} x ^ {2} + a _ {4} x + a _ {6}}
+\]
+
+already considered in the preceding chapter.
+
+% Source PDF p. 541
+
+The main result is that there exists a minimal model in generalized Weierstrass form with the $a_{i} \in Z$, which among other properties has the smallest possible discriminant. However, this is not a satisfactory definition: the important property is that if p divides this minimal discriminant then whatever birational transformation is applied, the equation of the curve will remain singular at p. It is to be noted that the existence of a minimal model is due in large part (but not only) to the fact that Z is a principal ideal domain. An elliptic curve over a number field of class number strictly greater than 1 does not always have a global minimal model.
+
+Let E be given by a minimal Weierstrass equation. We now introduce the global L-function of E. When p does not divide the (minimal) discriminant of E, the reduction of E modulo p is nonsingular hence defines an elliptic curve over $F_{p}$. We have seen in Section 7.3.4 how to define $L_{p}(E,T)$ in that case. When p does divide the minimal discriminant, we must proceed a little differently. The singularity of the curve is necessarily unique, and by Proposition 7.1.5 (which can easily be extended to more general equations) it can come in one of three types. Assume for simplicity that the equation is $y^{2}=x^{3}+a_{2}x^{2}+a_{4}x+a_{6}$ as in the proposition. The only possible singularity is at a point $P_{0}=(x_{0},0)$, where $x_{0}$ is a multiple root of the third-degree polynomial. If $P_{0}$ is a cusp (respectively a double point with distinct tangents defined over K, respectively a double point with distinct tangents not defined over K), in other words if we have additive (respectively split multiplicative, respectively nonsplit multiplicative) reduction, we set $L_{p}(E,T)=1$ (respectively $L_{p}(E,T)=1/(1-T)$, respectively $L_{p}(E,T)=1/(1+T)$). By the example following Proposition 7.1.5, these three formulas can be unified using the single formula $L_{p}(E,T)=1/(1-a_{p}T)$, where as usual $a_{p}=p+1-|E(\mathbb{F}_{p})|$. Thus for all primes p we can write
+
+\[
+\VolumeMath{L _ {p} (E, T) = \frac {1}{1 - a _ {p} T + \chi (p) p T ^ {2}},}
+\]
+
+where $\chi(p) = 1$ if $p$ is a prime of good reduction, and $\chi(p) = 0$ otherwise.
+
+Now that we have all the local L-functions, the global L-function of E is defined as the Euler product
+
+\[
+\VolumeMath{L (E, s) = \prod_ {p} L _ {p} (E, p ^ {- s}) = \prod_ {p} \frac {1}{1 - a _ {p} p ^ {- s} + \chi (p) p ^ {1 - 2 s}},}
+\]
+
+which gives of course a Dirichlet series $L(E, s) = \sum_{n \geqslant 1} a_n n^{-s}$ by expanding. Hasse's inequality immediately implies that the above Euler product (as well as the Dirichlet series) is absolutely convergent for $\Re(s) > 3/2$. The third important result on elliptic curves is the following:
+\par
+% Source PDF p. 541
+
+\noindent\textbf{Theorem 8.1.3} (Faltings). Let $E$ and $E'$ be two elliptic curves defined over $\mathbb{Q}$. If $E$ and $E'$ are isogenous over $\mathbb{Q}$ then $L(E, s) = L(E', s)$, and conversely, if $L(E, s) = L(E', s)$ then $E$ and $E'$ are isogenous over $\mathbb{Q}$.
+
+% Source PDF p. 542
+
+The first part of this theorem is not difficult, but the converse (known previously as the isogeny conjecture) is a deep theorem of Faltings, proved in the same paper as the proof of Mordell's conjecture. Note that this theorem is important mainly for theoretical reasons.
+
+The fourth important theorem on elliptic curves over $\mathbb{Q}$ is the extremely difficult and famous result of Wiles et al. (which, by using an older but also highly nontrivial result of Ribet, implies FLT; see Chapter 15 for details) proving the Taniyama-Shimura-Weil conjecture, and which states the following.
+\par
+% Source PDF p. 542
+
+\noindent\textbf{Theorem 8.1.4} (Wiles et al.). The function $L(E, s)$ has an analytic continuation to the whole complex plane into a holomorphic function. Furthermore, there exists a positive integer N (which has the same prime divisors as the discriminant $\operatorname{disc}(E)$ of a minimal model, and which divides it), called the conductor of the curve, such that if we set
+
+\[
+\VolumeMath{\Lambda (E, s) = N ^ {s / 2} (2 \pi) ^ {- s} \Gamma (s) L (E, s),}
+\]
+
+then $\Lambda$ satisfies the functional equation $\Lambda(E,2 - s) = \varepsilon(E)\Lambda(E,s)$, where $\varepsilon(E) = \pm 1$.
+
+The number $\varepsilon(E)$ is called the (global) root number, or simply the sign of the functional equation. It is to be noted that there exists a tedious but easy algorithm due to Tate for computing the minimal model and the conductor (see for example [Coh0]). There exists a more recent and even more tedious algorithm for computing $\varepsilon(E)$, due to Mestre–Henniart and Halberstadt.
+
+Another way to state the above theorem that is useful for computation is the following. For lack of space we cannot give the definition and properties of modular forms, but we will come back to them in Chapter 15.
+\par
+% Source PDF p. 542
+
+\noindent\textbf{Theorem 8.1.5.} There exists a modular cusp form f of weight 2 for $\Gamma_{0}(N)$ that is a Hecke eigenform for all Hecke operators (in other words a newform), such that the L-function $L(f,s)$ is equal to $L(E,s)$.
+
+We will also need the following property of the conductor, which we of course assume since we have not defined it.
+\par
+% Source PDF p. 542
+
+\noindent\textbf{Proposition 8.1.6.} Let E be an elliptic curve defined over Q, let N be its conductor, let p be a prime number, and denote by $\overline{E}$ the reduction modulo p of a minimal model of E, considered as a curve over $F_{p}$. Then $p \mid N$ if and only if $\overline{E}$ is singular, $p^{2} \mid N$ if and only if the singularity of $\overline{E}$ is a cusp (i.e., additive reduction); hence $p\|N$ if and only if the singularity of $\overline{E}$ is a node (i.e., multiplicative reduction).
+
+The fifth and last important aspect of the theory of elliptic curves over $\mathbb{Q}$ is unfortunately in a conjectural state: it is the conjecture of Birch and Swinnerton-Dyer (BSD for short). As mentioned elsewhere, in the author's opinion it is the most beautiful and important conjecture in the whole of number theory (together with analogous or more general conjectures of the same type), and probably in the whole of mathematics.
+
+% Source PDF p. 543
+
+\noindent\textbf{Conjecture 8.1.7} (Birch–Swinnerton-Dyer). Let E be an elliptic curve defined over Q. The algebraic rank r defined by Mordell's theorem is equal to the order of vanishing of $L(E, s)$ at s = 1. More precisely,
+
+\[
+\VolumeMath{\lim _ {s \to 1} \frac {L (E , s)}{(s - 1) ^ {r}} = \frac {L ^ {(r)} (E , 1)}{r !} = \omega_ {1} (E) \frac {| \mathrm{III} (E) | R (E) c _ {\infty} (E) \prod_ {p | N} c _ {p} (E)}{| E _ {t} (\mathbb {Q}) | ^ {2}},}
+\]
+
+where $\omega_{1}(E)$ is the real period of E, $\operatorname{III}(E)$ is the so-called Tate–Shafarevich group of E, $R(E)$ is the regulator of E, $c_{\infty}(E)$ is the number of connected components of $E(\mathbb{R})$, and for each $p \mid N$, $c_{p}(E)$ is the Tamagawa number of $E/\mathbb{Q}_{p}$ (see Definition 7.3.25), which is a small easily computed integer.
+
+The real period $\omega_{1}(E)$ has been defined in Section 7.3.2, but we will not give here the definitions of $\operatorname{III}(E)$ and $R(E)$, which will be (partially) introduced when necessary. The main point to note is that all the quantities on the right-hand side are in principle computable (although there is no known algorithm to compute $R(E)$), except for $\operatorname{III}(E)$, which is not even known to be finite in general, except when $r \leqslant 1$. See Section 8.5.6 for an example.
+
+Because of this conjecture the order of $L(E,s)$ at s=1 is called the analytic rank, and the main statement of the conjecture is that it is equal to the ordinary (or algebraic) rank.
+
+The main results concerning this conjecture are due to Coates–Wiles, Gross–Zagier, Kolyvagin, Rubin, and others. A weak but sufficient form of the known results is the following:
+\par
+% Source PDF p. 543
+
+\noindent\textbf{Theorem 8.1.8} (Kolyvagin et al.). Let $E$ be an elliptic curve defined over $\mathbb{Q}$. Then
+
+(1) If the analytic rank is equal to 0, in other words if $L(E,1) \neq 0$, then $r = 0$.
+
+(2) If the analytic rank is equal to 1, in other words if $L(E,1) = 0$ and $L'(E,1) \neq 0$, then $r = 1$.
+
+(3) In both of these cases, $\operatorname{III}(E)$ is finite and the BSD conjecture is valid up to a controlled rational factor.
+
+Remark. Note that it is easy to check numerically that a given quantity such as $L(E,1)$ or $L'(E,1)$ is nonzero, but that it is impossible in general to prove numerically that a certain quantity is equal to 0. Thus, when we say that $L(E,1)=0$, we mean in fact that the sign of the functional equation $\varepsilon(E)$ is equal to -1 (which can be checked algorithmically), so that indeed $L(E,1)=0$. We also have the following:
+\par
+% Source PDF p. 544
+
+\noindent\textbf{Corollary 8.1.9.} Let E be an elliptic curve defined over Q, let r be its (algebraic) rank, denote by $r_{an}$ its analytic rank, and let $\varepsilon(E)$ the sign of the functional equation. Then
+
+(1) If $r \geqslant 2$, then $r_{an} \geqslant 2$, in other words $L(E,1) = L'(E,1) = 0$.
+
+(2) If $r = 2$, $\varepsilon(E) = 1$, and $L''(E, 1) \neq 0$, then $r_{an} = 2$.
+
+(3) If $r = 3$, $\varepsilon(E) = -1$, and $L'''(E, 1) \neq 0$, then $r_{an} = 3$.
+
+\noindent\emph{Proof.} Immediate and left to the reader (Exercise 1).
+
+Notwithstanding this corollary, which is in fact a restatement of the theorem, one can reasonably say that nothing is known on the BSD conjecture when the analytic rank is greater than or equal to 2, even for a single curve.
+
+Let us give two examples. To be able to find explicit lower bounds for the class number of imaginary quadratic fields, Goldfeld had shown long ago that it would be sufficient to find an L-function with suitable properties, and having a zero of order at least 3 at s = 1. The L-functions attached to modular elliptic curves over Q (at the time it was not known that all elliptic curves over Q are modular by Wiles et al.) do satisfy the necessary properties, but there remained to prove that one has a zero of order at least 3. The above corollary tells us that to find such an L-function it is enough to find an elliptic curve of rank at least 3, which is very easy. For instance, there exists a curve of rank 3 of conductor 5077 (and thanks to the work of Cremona, it is known that this is the smallest conductor); see Section 8.5.6 for more properties of this curve. To prove that the L-function has a zero of order 3 is immediate since we can compute algorithmically the sign of the functional equation, which is equal to -1 (it better be, since otherwise BSD would be false!), and using the methods of Section 8.5.3 it is also easy to compute numerically that $L'''(E,1) \neq 0$.
+
+As a second example, let E be an elliptic curve of algebraic rank 4 and $\varepsilon(E)=1$ (infinite families of such curves are known). Then $L'(E,1)=L'''(E,1)=0$ because of the functional equation, by the above corollary we have $r_{an}\geqslant2$, so that in particular $L(E,1)=0$, and a numerical computation easily shows that $L'''(E,1)\neq0$. The BSD conjecture implies that $L''(E,1)=0$. This can easily be checked numerically to as many decimal places as one likes, but nobody has any idea how to prove this. In fact, if it could be proved in a single instance, it would be an exceedingly important advance on the subject, certainly worth a million dollars from the Clay prize plus a Fields medal.
+
+From now on we assume that the curve E is given by a Weierstrass equation $y^{2}z = x^{3} + axz^{2} + bz^{3}$ with $4a^{3} + 27b^{2} \neq 0$, where we may assume without loss of generality that a and b are in Z. Furthermore, we will work in affine coordinates, simply remembering that the point at infinity is the neutral element for the group law, and is the given rational point, so we write our equation as $y^{2} = x^{3} + ax + b$. We would like to determine the group of rational points on this curve. This is extremely difficult to do in complete generality (no algorithm is known), but we can obtain a great deal of information from different points of view, both rigorous and conjectural. In this section some proofs will be omitted, and we refer to the numerous books on the subject such as [Cas2], [Cre2], [Dar], [Sil1], [Sil2], or [Sil-Tat].
+\par
+% Source PDF p. 545
+

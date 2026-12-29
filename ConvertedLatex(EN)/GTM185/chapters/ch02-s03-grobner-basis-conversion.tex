@@ -1,0 +1,184 @@
+\section*{§3 Gröbner Basis Conversion}\addcontentsline{toc}{section}{§3 Gröbner Basis Conversion}
+% Source PDF p. 60
+
+In this section, we will use linear algebra in $A = k[x_{1}, \ldots, x_{n}] / I$ to show that a Gröbner basis G for a zero-dimensional ideal I with respect to one monomial order can be converted to a Gröbner basis $G'$ for the same ideal with respect to any other monomial order. The process is sometimes called Gröbner basis conversion, and the idea comes from a paper of Faugère, Gianni, Lazard, and Mora [FGLM]. We will illustrate the method by converting from an arbitrary Gröbner basis G to a lex Gröbner basis $G_{lex}$ (using any ordering on the variables). The Gröbner basis conversion method is often used in precisely this situation, so that a more favorable monomial order (such as grevlex) can be used in the application of Buchberger's algorithm, and the result can then be converted into a form more suited for equation solving via elimination. For another discussion of this topic, see [BW], §1 of Chapter 9.
+
+The basic idea of the Faugère-Gianni-Lazard-Mora algorithm is quite simple. We start with a Gröbner basis G for a zero-dimensional ideal I, and we want to convert G to a lex Gröbner basis $G_{lex}$ for some lex order. The algorithm steps through monomials in $k[x_{1},\ldots,x_{n}]$ in increasing lex order. At each step of the algorithm, we have a list $G_{lex}=\{g_{1},\ldots,g_{k}\}$ of elements in I (initially empty, and at each stage a subset of the eventual lex Gröbner basis), and a list $B_{lex}$ of monomials (also initially empty, and at each stage a subset of the eventual lex monomial basis for A). For each input monomial $x^{\alpha}$ (initially 1), the algorithm consists of three steps:
+
+% Source PDF p. 61
+
+(3.1) Main Loop. Given the input $x^{\alpha}$, compute $\overline{x^{\alpha}}^{G}$. Then:
+
+a. If $\overline{x^{\alpha}}^G$ is linearly dependent on the remainders (on division by $G$) of the monomials in $B_{lex}$, then we have a linear combination
+
+\[
+\overline {{x ^ {\alpha}}} ^ {G} - \sum_ {j} c _ {j} \overline {{x ^ {\alpha (j)}}} ^ {G} = 0,
+\]
+
+where $x^{\alpha (j)}\in B_{lex}$ and $c_{j}\in k$. This implies that
+
+\[
+g = x ^ {\alpha} - \sum_ {j} c _ {j} x ^ {\alpha (j)} \in I.
+\]
+
+We add $g$ to the list $G_{lex}$ as the last element. Because the $x^{\alpha}$ are considered in increasing lex order (see (3.3) below), whenever a polynomial $g$ is added to $G_{lex}$, its leading term is $\mathrm{LT}(g) = x^{\alpha}$ with coefficient 1.
+
+b. If $\overline{x^{\alpha}}^G$ is linearly independent from the remainders (on division by $G$) of the monomials in $B_{lex}$, then we add $x^{\alpha}$ to $B_{lex}$ as the last element.
+
+After the Main Loop acts on the monomial $x^{\alpha}$, we test $G_{lex}$ to see if we have the desired Gröbner basis. This test needs to be done only if we added a polynomial g to $G_{lex}$ in part a of the Main Loop.
+
+(3.2) Termination Test. If the Main Loop added a polynomial g to $G_{lex}$, then compute $\mathrm{LT}(g)$. If $\mathrm{LT}(g)$ is a power of $x_{1}$, where $x_{1}$ is the greatest variable in our lex order, then the algorithm terminates.
+
+The proof of Theorem (3.4) below will explain why this is the correct way to terminate the algorithm. If the algorithm does not stop at this stage, we use the following procedure to find the next input monomial for the Main Loop:
+
+(3.3) Next Monomial. Replace $x^{\alpha}$ with the next monomial in lex order which is not divisible by any of the monomials $\operatorname{LT}(g_{i})$ for $g_{i} \in G_{lex}$.
+\par
+% Source PDF p. 61
+
+Exercise 3 below will explain how the Next Monomial procedure works. Now repeat the above process by using the new $x^{\alpha}$ as input to the Main Loop, and continue until the Termination Test tells us to stop.
+
+Before we prove the correctness of this algorithm, let's see how it works in an example.
+\par
+% Source PDF p. 61
+
+\begin{exercise}
+\textbf{Exercise 1.} Consider the ideal
+
+\[
+I = \langle x y + z - x z, x ^ {2} - z, 2 x ^ {3} - x ^ {2} y z - 1 \rangle
+\]
+
+% Source PDF p. 62
+
+in $\mathbb{Q}[x,y,z]$. For $grevlex$ order with $x > y > z$, $I$ has a Gröbner basis $G = \{f_1, f_2, f_3, f_4\}$, where
+
+\[
+\begin{array}{l} {f _ {1} = z ^ {4} - 3 z ^ {3} - 4 y z + 2 z ^ {2} - y + 2 z - 2} \\ {f _ {2} = y z ^ {2} + 2 y z - 2 z ^ {2} + 1} \\ {f _ {3} = y ^ {2} - 2 y z + z ^ {2} - z} \\ {f _ {4} = x + y - z.} \end{array}
+\]
+
+Thus $\langle\mathrm{LT}(I)\rangle=\langle z^{4},yz^{2},y^{2},x\rangle$, $B=\{1,y,z,z^{2},z^{3},yz\}$, and a remainder $\overline{f}^{G}$ is a linear combination of elements of B. We will use basis conversion to find a lex Gröbner basis for I, with z>y>x.
+
+a. Carry out the Main Loop for $x^{\alpha}=1$, $x, x^{2}, x^{3}, x^{4}, x^{5}, x^{6}$. At the end of doing this, you should have
+
+\[
+\begin{array}{r} G _ {lex} = \{x ^ {6} - x ^ {5} - 2 x ^ {3} + 1 \} \\ B _ {lex} = \{1, x, x ^ {2}, x ^ {3}, x ^ {4}, x ^ {5} \}. \end{array}
+\]
+
+\textbf{Hint:} The following computations will be useful:
+
+\[
+\begin{array}{r l} & {\overline {{1}} ^ {G} = 1} \\ & {\overline {{x}} ^ {G} = - y + z} \\ & {\overline {{x ^ {2}}} ^ {G} = z} \\ & {\overline {{x ^ {3}}} ^ {G} = - y z + z ^ {2}} \\ & {\overline {{x ^ {4}}} ^ {G} = z ^ {2}} \\ & {\overline {{x ^ {5}}} ^ {G} = z ^ {3} + 2 y z - 2 z ^ {2} + 1} \\ & {\overline {{x ^ {6}}} ^ {G} = z ^ {3}.} \end{array}
+\]
+
+Note that $\overline{1}^{G},\ldots,\overline{x^{5}}^{G}$ are linearly independent while $\overline{x^{6}}^{G}$ is a linear combination of $\overline{x^{5}}^{G},\overline{x^{3}}^{G}$ and $\overline{1}^{G}$. This is similar to Exercise 2 of §2.
+
+b. After we apply the Main Loop to $x^{6}$, show that the monomial provided by the Next Monomial procedure is y, and after y passes through the Main Loop, show that
+
+\[
+\begin{array}{l} {G _ {lex} = \{x ^ {6} - x ^ {5} - 2 x ^ {3} + 1, y - x ^ {2} + x \}} \\ {B _ {lex} = \{1, x, x ^ {2}, x ^ {3}, x ^ {4}, x ^ {5} \}.} \end{array}
+\]
+
+c. Show that after $y$, Next Monomial produces $z$, and after $z$ passes through the Main Loop, show that
+
+\[
+\begin{array}{r l} & G _ {lex} = \{x ^ {6} - x ^ {5} - 2 x ^ {3} + 1, y - x ^ {2} + x, z - x ^ {2} \} \\ & B _ {lex} = \{1, x, x ^ {2}, x ^ {3}, x ^ {4}, x ^ {5} \}. \end{array}
+\]
+
+d. Check that the Termination Test (3.2) terminates the algorithm when $G_{lex}$ is as in part c. Hint: We're using lex order with $z > y > x$.
+
+% Source PDF p. 63
+
+e. Verify that $G_{lex}$ from part c is a lex Gröbner basis for I.
+
+\end{exercise}
+We will now show that the algorithm given by (3.1), (3.2) and (3.3) terminates and correctly computes a lex Gröbner basis for the ideal I.
+
+\textbf{(3.4) Theorem.} The algorithm described above terminates on every input Gröbner basis G generating a zero-dimensional ideal I, and correctly computes a lex Gröbner basis $G_{lex}$ for I and the lex monomial basis $B_{lex}$ for the quotient ring A.
+
+\textbf{PROOF.} We begin with the key observation that monomials are added to the list $B_{lex}$ in strictly increasing lex order. Similarly, if $G_{lex} = \{g_{1}, \ldots, g_{k}\}$, then
+
+\[
+\mathrm{LT} (g _ {1}) <   _ {lex} \dots <   _ {lex} \mathrm{LT} (g _ {k}),
+\]
+
+where $>_{lex}$ is the lex order we are using. We also note that when the Main Loop adds a new polynomial $g_{k+1}$ to $G_{lex} = \{g_1, \ldots, g_k\}$, the leading term $\text{LT}(g_{k+1})$ is the input monomial in the Main Loop. Since the input monomials are provided by the Next Monomial procedure, it follows that for all k,
+
+(3.5) $\mathrm{LT}(g_{k + 1})$ is divisible by none of $\mathrm{LT}(g_1),\ldots ,\mathrm{LT}(g_k)$.
+
+We can now prove that the algorithm terminates for all inputs G generating zero-dimensional ideals. If the algorithm did not terminate for some input G, then the Main Loop would be executed infinitely many times, so one of the two alternatives in (3.1) would be chosen infinitely often. If the first alternative were chosen infinitely often, $G_{lex}$ would give an infinite list $\mathrm{LT}(g_{1}), \mathrm{LT}(g_{2}), \ldots$ of monomials. However, we have:
+
+\noindent\textbullet (Dickson's Lemma) Given an infinite list $x^{\alpha(1)}, x^{\alpha(2)}, \ldots$ of monomials in $k[x_1, \ldots, x_n]$, there is an integer $N$ such that every $x^{\alpha(i)}$ is divisible by one of $x^{\alpha(1)}, \ldots, x^{\alpha(N)}$.
+
+(See, for example, Exercise 7 of [CLO], Chapter 2, §4). When applied to $\mathrm{LT}(g_1), \mathrm{LT}(g_2), \ldots$, Dickson's Lemma would contradict (3.5). On the other hand, if the second alternative were chosen infinitely often, then $B_{lex}$ would give infinitely many monomials $x^{\alpha(j)}$ whose remainders on division by $G$ were linearly independent in $A$. This would contradict the assumption that $I$ is zero-dimensional. As a result, the algorithm always terminates for $G$ generating a zero-dimensional ideal $I$.
+
+Next, suppose that the algorithm terminates with $G_{lex} = \{g_1, \ldots, g_k\}$. By the Termination Test (3.2), $\mathrm{LT}(g_k) = x_1^{a_1}$, where $x_1 >_{lex} \cdots >_{lex} x_n$. We will prove that $G_{lex}$ is a lex Gröbner basis for I by contradiction. Suppose there were some $g \in I$ such that $\mathrm{LT}(g)$ is not a multiple of any of the $\mathrm{LT}(g_i)$, $i = 1, \ldots, k$. Without loss of generality, we may assume that g is reduced with respect to $G_{lex}$ (replace g by $\overline{g}^{G_{lex}}$).
+
+% Source PDF p. 64
+
+If $\mathrm{LT}(g)$ is greater than $\mathrm{LT}(g_k) = x_1^{a_1}$, then one easily sees that $\mathrm{LT}(g)$ is a multiple of $\mathrm{LT}(g_k)$ (see Exercise 2 below). Hence this case can't occur, which means that
+
+\[
+\operatorname{LT} (g _ {i}) <   \operatorname{LT} (g) \leq \operatorname{LT} (g _ {i + 1})
+\]
+
+for some i < k. But recall that the algorithm places monomials into $B_{lex}$ in strictly increasing order, and the same is true for the $\mathrm{LT}(g_i)$. All the non-leading monomials in g must be less than $\mathrm{LT}(g)$ in the lex order. They are not divisible by any of $\mathrm{LT}(g_j)$ for $j \leq i$, since g is reduced. So, the non-leading monomials that appear in g would have been included in $B_{lex}$ by the time $\mathrm{LT}(g)$ was reached by the Next Monomial procedure, and g would have been the next polynomial after $g_i$ included in $G_{lex}$ by the algorithm (i.e., g would equal $g_{i+1}$). This contradicts our assumption on g, which proves that $G_{lex}$ is a lex Gröbner basis for I.
+
+The final step in the proof is to show that when the algorithm terminates, $B_{lex}$ consists of all basis monomials determined by the Gröbner basis $G_{lex}$. We leave this as an exercise for the reader. \ensuremath{\square}
+
+In the literature, the basis conversion algorithm discussed here is called the FGLM algorithm after the authors Faugère, Gianni, Lazard, and Mora of the paper [FGLM] in which the algorithm first appeared. We should also mention that while the FGLM algorithm assumes that I is zero-dimensional, there are methods which apply to the positive-dimensional case. For instance, if degree bounds on the elements of the Gröbner basis with respect to the desired order are known, then the approach described above can also be adapted to treat ideals that are not zero-dimensional. An interesting related “Hilbert function-driven” basis conversion method for homogeneous ideals has been proposed by Traverso (see [Trav]). However, general basis conversion methods that apply even when information such as degree bounds is not available are also desirable. Such a method is the Gröbner Walk to be described in Chapter 8.
+
+The ideas used in Gröbner basis conversion can be applied in other contexts. In order to explain this, we need to recast the above discussion using linear maps. Recall that we began with a Gröbner basis G of a zero-dimensional ideal I and our goal was to find a lex Gröbner basis $G_{lex}$ of I. However, for G, the main thing we used was the normal form $\overline{f}^{G}$ of a polynomial $f \in k[x_{1}, \ldots, x_{n}]$.
+
+Let's write this out carefully. Let $B$ be the monomial basis of $A = k[x_1, \ldots, x_n] / I$ determined by $G$. Denote $\overline{f}^G$ by $L(f)$ and $\operatorname{Span}(B)$ by $V$, so that $L(f) = \overline{f}^G \in V = \operatorname{Span}(B)$. Thus we have a map
+
+\[
+L: k [ x _ {1}, \ldots , x _ {n} ] \longrightarrow V.\tag{3.6}
+\]
+
+In Exercise 10 of §2, you showed that $L$ is linear with kernel equal to $I$. Using this, the Main Loop (3.1) can be written as follows.
+
+% Source PDF p. 65
+
+(3.7) Main Loop, Restated. Given the input $x^{\alpha}$, compute $L(x^{\alpha})$. Then: a. If $L(x^{\alpha})$ is linearly dependent on the images under L of the monomials in $B_{lex}$, then we have a linear combination
+
+\[
+L (x ^ {\alpha}) - \sum_ {j} c _ {j} L (x ^ {\alpha (j)}) = 0,
+\]
+
+where $x^{\alpha(j)} \in B_{lex}$ and $c_j \in k$. This implies that $L\big(x - \sum_{j}c_{j}x^{\alpha(j)}\big) = 0$. Since $I$ is the kernel of $L$, we have
+
+\[
+g = x ^ {\alpha} - \sum_ {j} c _ {j} x ^ {\alpha (j)} \in I.
+\]
+
+We add g to $G_{lex}$ as the last element.
+
+b. If $L(x^{\alpha})$ is linearly independent from the images under $L$ of the monomials in $B_{lex}$, then we add $x^{\alpha}$ to $B_{lex}$ as the last element.
+
+If we combine (3.7) with the Termination Test (3.2) and Next Monomial (3.3), then we get the same algorithm as before. But even more is true, for this algorithm computes a lex Gröbner basis of the kernel for any linear map (3.6), provided that V has finite dimension and the kernel is an ideal of $k[x_{1},\ldots,x_{n}]$. You will prove this in Exercise 9 below.
+
+As an example of how this works, pick distinct points $p_1, \ldots, p_m \in k^n$ and consider the evaluation map
+
+\[
+L: k \left[ x _ {1}, \dots , x _ {n} \right] \longrightarrow k ^ {m}, \quad L (f) = \left(f \left(p _ {1}\right), \dots , f \left(p _ {m}\right)\right).
+\]
+
+The kernel is the ideal $\mathbf{I}(p_{1},\ldots,p_{m})$ of polynomials vanishing at the given points. It follows that we now have an algorithm for computing a lex Gröbner basis of this ideal! This is closely related to the Buchberger-Möller algorithm described in [BuM]. You will work out an explicit example in Exercise 10.
+
+For another example, consider
+
+\[
+I = \{f \in \mathbb {C} [ x, y ]: f (0, 0) = f _ {x} (0, 0) = f _ {y} (0, 0) - f _ {x x} (0, 0) = 0 \}.\tag{3.8}
+\]
+
+In Exercise 11, you will show that $I$ is an ideal of $\mathbb{C}[x,y]$. Since $I$ is the kernel of the linear map
+
+\[
+L: \mathbb {C} [ x, y ] \longrightarrow \mathbb {C} ^ {3}, \quad L (f) = (f (0, 0), f _ {x} (0, 0), f _ {y} (0, 0) - f _ {x x} (0, 0)),
+\]
+
+the above algorithm can be used to show that $\{y^{2}, xy, x^{2} + 2y\}$ is a lex Gröbner basis with x > y for the ideal I. See Exercise 11 for the details.
+
+There are some very interesting ideas related to these examples. Differential conditions like those in (3.8), when combined with primary decomposition, can be used to describe any zero-dimensional ideal in $k[x_{1},\ldots,x_{n}]$. This is explained in [MMM1] and [MöS] (and is where we got (3.8)). The paper [MMM1] also describes other situations where these ideas are useful, and [MMM2] makes a systematic study of the different representations of a zero-dimensional ideal and how one can pass from one representation to another.
+\par
+

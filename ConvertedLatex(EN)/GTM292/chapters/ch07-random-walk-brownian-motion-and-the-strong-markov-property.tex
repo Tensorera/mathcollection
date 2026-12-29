@@ -1,0 +1,822 @@
+\chapter*{Chapter 7}\addcontentsline{toc}{chapter}{Chapter 7}\markboth{Chapter 7}{Chapter 7}
+
+\section*{Random Walk, Brownian Motion, and the Strong Markov Property}\addcontentsline{toc}{section}{Random Walk, Brownian Motion, and the Strong Markov Property}
+% Source PDF p. 81
+
+In this chapter the strong Markov property is derived as an extension of the Markov property to certain random times, called stopping times. A number of consequences of the strong Markov property of Brownian motion and the simple random walk are derived. A derivation of the law of the iterated logarithm for Brownian motion is included in this chapter, from which some fine scale sample path properties of Brownian motion are derived as well.
+
+Discrete parameter Markov processes on general state spaces were introduced in Chapter 1. With this as background, let us turn to a strengthened and more useful version of the (homogeneous) Markov property. For this let $P_z$ denote the distribution of a Markov process $X = \{X_n : n \geq 0\}$, i.e., a probability on the product space $(S^\infty, S^{\otimes \infty})$, with transition probability $p(x, dy)$ and initial distribution $P(X_0 = z) = 1$. Also an expected value of a real-valued function (on $S^\infty$) with respect to $P_z$ is denoted $\mathbb{E}_z, z \in S$.
+\par
+% Source PDF p. 81
+
+\noindent\textbf{Definition 7.1.} Fix $m \geq 0$. The after- $m$ (future) process is defined by $X_{m}^{+} := \{X_{n+m} : n \geq 0\}$.
+\par
+% Source PDF p. 81
+
+\noindent\textbf{Definition 7.2} (Markov Property). We say that $X = \{X_{n} : n \geq 0\}$ has the (homogeneous) Markov Property if for every $m \geq 0$, the conditional distribution of $X_{m}^{+}$, given the $\sigma$-field $\mathcal{F}_{m} = \sigma \{X_{n} : n \leq m\}$, is $P_{X_{m}}$, i.e., equals $P_{y}$ on the set $[X_{m} = y]$.
+
+Suppose now that $\{Z_{n}: n \geq 1\}$ is an i.i.d. $R^{k}$-valued sequence. Let $Z_{0}$ be an $R^{k}$-valued random variable, independent of $\{Z_{n}: n \geq 1\}$. Recall that the stochastic process $S_{0} = Z_{0}$, $S_{n} = Z_{0} + Z_{1} + \cdots + Z_{n}$, $n \geq 1$, defines a (general) random walk on $R^{k}$. As above, let $\mathcal{F}_{m} = \sigma(S_{j}: j = 0, 1, \ldots, m)$, $m \geq 0$.
+
+% Source PDF p. 82
+
+\noindent\textbf{Remark 7.1.} As noted earlier, we write $\mathbb{E}_x$ for expected values with respect to $P_x$. Write $S = \mathbb{R}^k$, and let $S$ be the Borel $\sigma$-field of $\mathbb{R}^k$. Also let $S^\infty = (\mathbb{R}^k)^{\mathbb{Z}_+}$. One proof of the following result may be given by showing that the Markov property of Definition 1.3 of Chapter 1, which may be called the ordinary Markov property, implies the strengthened version given by Definition 7.2 (see Chapter 1, Exercise 1). On the other hand, a direct proof is given below.
+\par
+% Source PDF p. 82
+
+\noindent\textbf{Proposition 7.1} (Markov Property of the Random Walk). A random walk has the Markov property of Definition 7.2.
+
+\noindent\textbf{Proof.} Let $f$ be an arbitrary real-valued bounded measurable function on $\tilde{\Omega} = S^{\infty}$, with $\sigma$-field $S^{\otimes \infty}$. One may express $f(S_m^+) \equiv f(S_m, S_m + Z_{m+1}, S_m + Z_{m+1} + Z_{m+2}, \ldots)$ as $\psi(U, V)$, where $U = S_m$, $V = (Z_{m+1}, Z_{m+2}, \ldots)$, and $\psi$ is a real-valued function defined by $\psi(x_0, z_1, z_2, \ldots) = f(x_0, x_0 + z_1, x_0 + z_1 + z_2, \ldots)$. Let $\mathcal{G} = \mathcal{F}_m = \sigma(S_j : 0 \leq j \leq m)$. Since $V$ is independent of $\mathcal{G}$, it follows from the substitution property for conditional expectations that
+
+\[
+\volumeformula{\mathbb {E} \big [ f (S _ {m} ^ {+}) | \mathcal {G} \big ] \equiv \mathbb {E} \big [ \psi (U, V) | \mathcal {G} \big ] = h (U) \equiv h (S _ {m}),}
+\]
+
+where $h(y) = \mathbb{E}\psi(y, V) \equiv \mathbb{E}f(y, y + Z_{m+1}, y + Z_{m+1} + Z_{m+2}, \ldots) = \mathbb{E}f(y, y + Z_1, y + Z_1 + Z_2, \ldots) = \mathbb{E}_y f.$
+
+Our next task is to further strengthen the Markov property by introducing an extremely useful concept of a stopping time, sometimes also called a Markov time. Consider a sequence of random variables $\{X_{n}: n = 0, 1, \ldots\}$, defined on some probability space $(\Omega, \mathcal{F}, P)$. Stopping times with respect to $\{X_{n}\}_{n=0}^{\infty}$ are defined as follows. Denote by $F_{n}$ the $\sigma$-field $\sigma\{X_{0}, \ldots, X_{n}\}$ comprising all events in F that depend only on the random variables $\{X_{0}, X_{1}, \ldots, X_{n}\}$.
+\par
+% Source PDF p. 82
+
+\noindent\textbf{Definition 7.3.} A stopping time $\tau$ for the process $\{X_{n}\}_{n=0}^{\infty}$ is a random variable taking non-negative integer values, including possibly the value $+\infty$, such that
+
+\[
+\volumeformula{[ \tau \leq n ] \in \mathcal {F} _ {n} (n = 0, 1, \dots).}\tag{7.1}
+\]
+
+Observe that $(7.1)$ is equivalent to the condition
+
+\[
+\volumeformula{[ \tau = n ] \in \mathcal {F} _ {n} (n = 0, 1, \dots),}\tag{7.2}
+\]
+
+since $\mathcal{F}_n$ are increasing $\sigma$-fields (i.e., $\mathcal{F}_n \subset \mathcal{F}_{n+1}$) and $\tau$ is integer-valued.
+
+Informally, (7.1) says that, using $\tau$, the decision to stop or not to stop by time n depends only on the observations $X_{0}, X_{1}, \ldots, X_{n}$. An important example of a stopping time is the first passage time $\tau_{B}$ to a (Borel) set $B \subset R^{1}$,
+
+\[
+\volumeformula{\tau_ {B} := \inf \{n \geq 0: X _ {n} \in B \}.}\tag{7.3}
+\]
+
+% Source PDF p. 83
+
+If $X_{n}$ does not lie in B for any n, one takes $\tau_{B} = \infty$. Sometimes $[X_{0} \in B] \neq \emptyset$ and the infimum in (7.3) is taken over $\{n \geq 1 : X_{n} \in B\}$, in which case we call it the first return time to B, denoted $\eta_{B}$. A less interesting but useful example of a stopping time is a constant time $\tau := m$ where m is a fixed positive integer. It is also useful to make note that if $\tau_{1}, \tau_{2}$ are stopping times then so is the arithmetic sum $\tau_{1} + \tau_{2}$, as well as $\tau_{1} \wedge \tau_{2} := \max\{\tau_{1}, \tau_{2}\}$, and $\tau_{1} \vee \tau_{2} := \min\{\tau_{1}, \tau_{2}\}$ (Exercise 2).
+
+One may define, for every positive integer $r$, the $r$ th passage time $\tau_B^{(r)}$ to $B$ recursively, by
+
+\[
+\volumeformula{\tau_ {B} ^ {(1)} := \tau_ {B}, \quad \tau_ {B} ^ {(r)} := \inf \{n > \tau_ {B} ^ {(r - 1)}: X _ {n} \in B \} \quad (r = 2, \ldots).}\tag{7.4}
+\]
+
+Again, if $X_{n}$ does not lie in $B$ for any $n > \tau_B^{(r - 1)}$, take $\tau_B^{(r)} = \infty$. Also note that if $\tau_B^{(r)} = \infty$ for some $r$, then $\tau_B^{(r')} = \infty$ for all $r' \geq r$. It is a simple exercise to check that each $\tau_B^{(r)}$ is a stopping time (Exercise 1).
+\par
+% Source PDF p. 83
+
+\noindent\textbf{Definition 7.4.} Given a stopping time $\tau$, the pre- $\tau$ $\sigma$-field $\mathcal{F}_{\tau}$ is defined by
+
+\[
+\volumeformula{\mathcal {F} _ {\tau} = \{A \in \mathcal {F}: A \cap [ \tau = m ] \in \mathcal {F} _ {m}, \forall m \geq 0 \}.}\tag{7.5}
+\]
+
+The after- $\tau$ process $X_{\tau}^{+} = \{X_{\tau}, X_{\tau + 1}, X_{\tau + 2}, \ldots\}$ is well-defined on the set $[\tau < \infty]$ by $X_{\tau}^{+} = X_{m}^{+}$ on $[\tau = m]$.
+
+\noindent\textbf{Remark 7.2.} $\mathcal{F}_{\tau}$ is determined by the value of $\tau$ and $X_0, X_1, \ldots, X_{\tau}$ on the set $[\tau < \infty]$. For if $\tau = m$, then $A \cap [\tau = m] \in \sigma(X_j : 0 \leq j \leq m)$.
+\par
+% Source PDF p. 83
+
+\noindent\textbf{Theorem 7.2} (Strong Markov Property\textsuperscript{1}). Let $\tau$ be a stopping time for the process $\{X_{n}: n \geq 0\}$. If this process has the Markov property of Definition 7.2, then, on $[\tau < \infty]$, the conditional distribution of the after- $\tau$ process $X_{\tau}^{+}$, given the pre- $\tau$ $\sigma$-field $F_{\tau}$, is $P_{X_{\tau}}$.
+
+\noindent\textbf{Proof.} Let $f$ be a real-valued bounded measurable function on $(S^{\infty}, S^{\otimes \infty})$, and let $A \in \mathcal{F}_{\tau}$. Then
+
+\[
+\volumeformula{\begin{array}{l} \mathbb {E} (\mathbf {1} _ {[ \tau <   \infty ]} \mathbf {1} _ {A} f (X _ {\tau} ^ {+})) = \sum_ {m = 0} ^ {\infty} \mathbb {E} (\mathbf {1} _ {[ \tau = m ]} \mathbf {1} _ {A} f (X _ {m} ^ {+})) \\ \qquad = \sum_ {m = 0} ^ {\infty} \mathbb {E} (\mathbf {1} _ {[ \tau = m ] \cap A} \mathbb {E} _ {X _ {m}} f) \\ \qquad = \sum_ {m = 0} ^ {\infty} \mathbb {E} (\mathbf {1} _ {[ \tau = m ] \cap A} \mathbb {E} _ {X _ {\tau}} f) = \mathbb {E} (\mathbf {1} _ {[ \tau <   \infty ]} \mathbf {1} _ {A} \mathbb {E} _ {X _ {\tau}} f). \end{array}}\tag{7.6}
+\]
+
+\footnotetext[1]{Although informally used by some authors earlier, the precise derivation of the strong Markov property is due independently to Dynkin and Yushekivic (1956), and Blumenthal (1957).}
+
+% Source PDF p. 84
+
+The second equality follows from the Markov property for random walk proven above since $A \cap [\tau = m] \in F_{m}$. Since f is an arbitrary bounded Borel measurable function it follows that the conditional distribution of $X_{\tau}^{+}$ given $F_{\tau}$ is given by $P_{X_{\tau}}$.
+
+With this and Proposition 7.1 one has the following.
+\par
+% Source PDF p. 84
+
+\noindent\textbf{Corollary 7.3.} The random walk has the strong Markov property.
+
+The following example illustrates the utility of the strong Markov property in a standard calculation. The result was derived in Chapter 2, Corollary 2.4, using Proposition 2.3. Here we present a more detailed proof. See Exercise 6 for another application for simple random walk.
+\par
+% Source PDF p. 84
+
+\noindent\textbf{Example 1} (Recurrence of Simple Symmetric Random Walk). Consider the simple symmetric random walk $S_0^+ = \{S_n : n \geq 0\}$ on $\mathbb{Z}$ started at $x$. Let $\tau_y := \inf \{n : S_n = y\}$ for $y \in \mathbb{Z}$. Suppose one wishes to prove that $P_x(\tau_y < \infty) = 1$ for $y \in \mathbb{Z}$. Let $a < x < y$. By the Markov property,
+
+\[
+\volumeformula{\begin{array}{l} \varphi (x) := P _ {x} (S _ {0} ^ {+} \text {   reaches   } y \text {   before   } a) \\ \quad = P _ {x} (S _ {1} ^ {+} \text {   reaches   } y \text {   before   } a) \\ \quad = \mathbb {E} _ {x} P _ {x} (S _ {1} ^ {+} \text {   reaches   } y \text {   before   } a) | \sigma (S _ {1})) \\ \quad = \mathbb {E} _ {x} \varphi (S _ {1}) \\ \quad = \mathbb {E} _ {x} \varphi (x + Z _ {1}); \text { Definition   7.2 } \\ \quad = \frac {1}{2} \varphi (x + 1) + \frac {1}{2} \varphi (x - 1) \end{array}}\tag{7.7}
+\]
+
+with boundary values $\varphi(y)=1,\varphi(a)=0$. Solving one obtains $\varphi(x)=(x-a)/(y-a)$. Thus, for every x<y, $P_{x}(\tau_{y}<\infty)=1$ follows by letting $a\to-\infty$ using basic “continuity properties” of probability measures. Similarly, letting $y\to\infty$ in $1-\varphi(x)$, one gets $P_{x}(\tau_{a}<\infty)=1$ for all a<x. Finally, $P_{x}(\tau_{x}^{(1)}<\infty)=1$ is shown by conditioning on $S_{1}$ (Exercise 3). Hence $P_{x}(\tau_{y}^{(1)}<\infty)=1$ for all x,y. While this calculation only required the Markov property, next consider the problem of showing that the process will return to y infinitely often. One would like to argue that conditioning on the process up to its return to y, it merely starts over. This of course is the strong Markov property. So let us examine carefully the calculation to show that the r-th passage time to y, $\tau_{y}^{(r)}<\infty$ a.s. for every r=1,2,.... Letting $\tau_{y}^{(2)}:=\inf\{n\geq1:(S_{\tau_{y}^{(1)}}^{+})_{n}=y\}$ denote the first return time to y of the process $S_{\tau_{y}^{(1)}}^{+}$, one has
+
+% Source PDF p. 85
+
+\[
+\volumeformula{\begin{array}{l} P _ {x} (\tau_ {y} ^ {(2)} <   \infty) = \mathbb {E} _ {x} [ P _ {x} (\tau_ {y} ^ {(2)} <   \infty | \mathcal {F} _ {\tau_ {y} ^ {(1)}}) ] \\ \qquad = \mathbb {E} _ {x} P _ {z} (\tau_ {y} <   \infty) | _ {z = S _ {\tau_ {y} ^ {(1)} = y}} \text {(strong Markov property)} \\ \qquad = \mathbb {E} _ {x} P _ {y} (\tau_ {y} ^ {(1)} <   \infty) = 1. \end{array}}\tag{7.8}
+\]
+
+Similarly, $S_{\tau_y^{(1)}} = y$ a.s.
+
+Now this argument remains valid if one replaces $\tau_{y}^{(1)}$ by $\tau_{y}^{(r-1)}$ and $\tau_{y}^{(2)}$ by $\tau_{y}^{(r)}$ and assumes that $\tau_{y}^{(r-1)} < \infty$ almost surely. Hence, by induction, $P_{x}(\tau_{y}^{(r)} < \infty) = 1$ for all positive integers r. This is equivalent to the recurrence of the state y in the sense that
+
+\[
+\volumeformula{P _ {x} (S _ {n} = y \text {   for   infinitely   many   } n) = P _ {x} (\cap_ {r = 1} ^ {\infty} [ \tau_ {y} ^ {(r)} <   \infty ]) = 1.}
+\]
+
+\noindent\textbf{Remark 7.3.} The Markov property in Definition 7.2 is sometimes defined with respect to a filtration, i.e., an increasing family of $\sigma$-fields $\mathcal{F}_1 \subset \mathcal{F}_2 \subset \cdots$, such that $\sigma(X_j : 0 \leq j \leq m) \subset \mathcal{F}_m$ for all $m$. The strong Markov property expressed by Theorem 7.2 then holds with respect to the $\sigma$-fields $\mathcal{F}_{\tau}$ as defined in (7.2), with this filtration $\{\mathcal{F}_m : m \geq 0\}$ in place of $\{\sigma(X_j : 0 \leq j \leq m) : m \geq 0\}$. For example, one may take $\mathcal{F}_m$ to be the $P$-completion $^2$ of $\sigma(X_j : 0 \leq j \leq m)$, for $m \geq 0$. Another example is $\mathcal{F}_m = \sigma(X_j : 0 \leq j \leq m) \vee \mathcal{G}$, where $\mathcal{G} \subset \mathcal{F}$ is a $\sigma$-field independent of $\{X_j : j \geq 0\}$.
+
+Let $\{X_{t}: t \in \Lambda\}$ be a stochastic process defined on $(\Omega, \mathcal{F}, P)$ with parameter space $\Lambda = [0, T]$, or $[0, \infty)$, having state space $(S, \mathcal{S})$, where S is a Polish space and S is its Borel $\sigma$-field. For present purposes it is enough to assume that (1) the map $\omega \to X_{t}(\omega)$, $t \in \Lambda$, is measurable on $\Omega$ into a space $\Gamma$ of right-continuous functions with a $\sigma$-field C, (2) the set C of continuous functions on $\Lambda$ into S is a subset of $\Gamma$ and the Borel $\sigma$-field of C is contained in C, and (3) the finite-dimensional projections $\gamma \to (\gamma(t_{1}), \ldots, \gamma(t_{n}))$ on $\Gamma$ into $(S^{\{t_{1}, \ldots, t_{n}\}}, S^{\otimes\{t_{1}, \ldots, t_{n}\}})$, determine C, i.e., $\sigma(\cup S^{\otimes\{t_{1}, \ldots, t_{n}\}} : 0 < t_{1} < t_{2} < \cdots < t_{n}, n \geq 1) = C$.
+
+\noindent\textbf{Remark 7.4.} One may, in particular, take $\Gamma$ to be the Skorokhod space\textsuperscript{3} of all right-continuous functions with left-hand limits (cadlag in French), which is a Polish space, with $\mathcal{C}$ its Borel $\sigma$-field. It is known that $C$ is a closed subset of $\Gamma$ and the relative topology of $C$ is the uniform topology (on compact subsets of $\Lambda$).
+
+% OCR page-note fragment: $(\Omega ,\mathcal{F},P)$
+
+\footnotetext[2]{See BCPT p. 225, for the measure-theoretic completion of $\sigma$-fields. In particular, completeness can always be achieved and there is no loss in generality in assuming that the underlying probability space $(\Omega, \mathcal{F}, P)$ is complete from the outset.}
+
+\footnotetext[3]{Skorokhod (1956). In the same issue, the paper Kolmogorov (1956) introduced an equivalent metric which also makes it a complete metric space A detailed account of the Skorokhod topology is given in Billingsley (1968).}
+
+% Source PDF p. 86
+
+Suppose now that $\{X_t : t \in \Lambda\}$ has the Markov property as stated in Definition 1.4 of Chapter 1. The following is a strengthened version of that property, most aptly described on the parameter space $\Lambda = [0, \infty)$. For the statement let $\mathcal{F}_s = \sigma(X_u : 0 \leq u \leq s)$, $X_s^+ = (X_{s + u} : u \geq 0)$, i.e., the after-s process. Let $P_x$ denote the distribution of the process $\{X_t : t \in \Lambda\}$ when $X_0 = x$. Note that $P_x$ is the probability measure on $(\Gamma, \mathcal{C})$ induced by the map $\omega \to X_t(\omega)$, $t \in \Lambda$, with $X_0(\omega) = x$, for $P$-a.s. all $\omega \in \Omega$. More generally, $P_\mu$ is the distribution of the process when $X_0$ has (initial) distribution $\mu$. Unless otherwise specified, we will assume that the Markov process $\{X_t : 0 \leq t < \infty\}$ is time-homogeneous, i.e., the conditional distribution of $X_{s + t}$ given $\mathcal{F}_s$, is $p(t; x, dy)$ on $[X_s = x]$. Note also that the Markov property in Definition 1.4 refers to the collection of probability measures $\{P_\mu : \mu$ is a probability measure on $(S, S)\}$, including all $P_x = P_{\delta_x}$, $x \in S$. As a convention, the process $\{X_t : t \geq 0\}$ is generally referred to as a Markov process whatever be the initial state $X_0$, unless one is specified.
+\par
+% Source PDF p. 86
+
+\noindent\textbf{Proposition 7.4} (Markov Property for Right-Continuous Stochastic Processes). Suppose that $\{X_t : 0 \leq t < \infty\}$ is a stochastic process satisfying conditions (1)-(3) of the paragraph before Remark 7.4 above, with the Markov property of Definition 1.4 (Chapter 1). Then the conditional distribution of $X_s^+$ given $\mathcal{F}_s$ is $P_{X_s}$, i.e., $P_x$ on $[X_s = x]$.
+
+\noindent\textbf{Proof.} Let $0 \leq s_{1} < s_{1} < \cdots < s_{m} = s$, and $t_{j} = s + u_{1} + \cdots + u_{j}$, $1 \leq j \leq n$, for $u_{i} > 0, 1 \leq i \leq n$. We first show that the conditional distribution of $(X_{t_{1}}, \ldots, X_{t_{n}})$ given $\sigma(X_{s_{1}}, X_{s_{2}}, \ldots, X_{s_{m}})$ is the $P_{X_{s}}$-distribution of $(X_{u_{1}}, X_{u_{1}+u_{2}}, \ldots, X_{u_{1}+u_{2}+\cdots+u_{n}})$, namely, $p(u_{1}; x, dy_{1})p(u_{2}; y_{1}, dy_{2}) \cdots p(u_{n}; y_{n-1}, dy_{n})$. But this follows essentially as in the proof for discrete parameter case (Chapter 1), replacing $p(x, dy)$ by $p(u_{1}; x, dy_{1})$, $p(u_{2}; y_{1}, dy_{2})$, $\ldots$, $p(u_{n}; y_{n-1}, dy_{n})$, successively (Exercise 7). By the property (3) above, this proves the assertion (Exercise 7).
+\par
+% Source PDF p. 86
+
+\noindent\textbf{Corollary 7.5} (Markov Property of Brownian Motion). The conditional distribution of $(B_{s})^{+}=\{B_{s+t}:t\geq0\}$ given $F_{s}$ is $P_{B_{s}}$.
+
+\noindent\textbf{Proof.} Although the strengthened Markov property of Brownian motion on $R^{k}$, with arbitrary drift parameter $\mu$ and diffusion matrix $\Sigma$, is an immediate consequence of Proposition 7.4, we give a direct proof here due to its importance. Without loss of generality, first consider the standardized case $\mu = 0$, $\Sigma = 1_{k}$, the k-dimensional identity matrix. The general case follows easily from the standardized case (Exercise 7). We can mimic the proof of Proposition 7.1. Let f be a real-valued bounded measurable function on $C([0, \infty) : \mathbb{R}^{k})$. Then $\mathbb{E}f\big((B_{s})^{+} | \mathcal{F}_{s}\big) = \mathbb{E}\big(\psi(U, V) | \mathcal{F}_{s}\big)$, where $U = B_{s}$, $V = \{B_{s+t} - B_{s} : t \geq 0\}$, $\psi(y, \omega) := f(\omega_{y})$, $y \in R$, $\omega \in C[0, \infty)$, and $\omega_{y} \in C[0, \infty)$ by $\omega_{y}(t) = \omega(t) + y$. By the substitution property for conditional expectation, one has
+
+\[
+\volumeformula{\mathbb {E} \big (\psi (U, V) | \mathcal {F} _ {s} \big) = h (U) = h (B _ {s}),}
+\]
+
+% Source PDF p. 87
+
+where
+
+\[
+\volumeformula{h (y) = \mathbb {E} \psi (y, V) = \mathbb {E} \psi (y, \{B _ {t}: t \geq 0 \}) = \mathbb {E} f (B + y) = \int_ {C [ 0, \infty)} f d P _ {y}.}
+\]
+
+As will be illustrated by examples in this chapter, it is sometimes useful to extend the definition of standard Brownian motion as follows.
+\par
+% Source PDF p. 87
+
+\noindent\textbf{Definition 7.5.} Let $(\Omega, \mathcal{F}, P)$ be a probability space and $\mathcal{F}_t$, $t \geq 0$, a filtration. The $k$-dimensional standard Brownian motion with respect to this filtration is a stochastic process $\{B_t : t \geq 0\}$ on $(\Omega, \mathcal{F}, P)$ having (i) stationary, independent Gaussian increments $B_{t+s} - B_s$ with mean zero and covariance matrix $(t-s)I_k$; (ii) a.s. continuous sample paths $t \to B_t$ on $[0, \infty) \to \mathbb{R}^k$; and (iii) for each $t \geq 0$, $B_t$ is $\mathcal{F}_t$-measurable and $B_t - B_s$ is independent of $\mathcal{F}_s$, $0 \leq s < t$. Taking $B_0 = 0$ a.s., then $B^x := \{x + B_t : t \geq 0\}$, is referred to as the standard Brownian motion started at $x \in \mathbb{R}^k$ (with respect to the given filtration).
+
+For example, one may take the completion $\mathcal{F}_{t} = \overline{\sigma}(B_{s} : s \leq t), t \geq 0$, of the $\sigma$-field generated by the coordinate projections $t \to \omega(t), \omega \in C[0, \infty)$. Alternatively, one may have occasion to use $\mathcal{F}_{t} = \sigma(B_{s}, s \leq t) \vee \mathcal{G}$ where G is some $\sigma$-field independent of G. Recall also the right-continuous filtration $F_{t+}, t \geq 0$, introduced in the previous chapter in connection with first passage times. The definition of the Markov property can be modified accordingly as follows.
+\par
+% Source PDF p. 87
+
+\noindent\textbf{Proposition 7.6.} The Markov property of Brownian motions $B^{x}$ on $R^{k}$ defined on $(\Omega, \mathcal{F}, P)$ holds with respect to the filtration
+
+\[
+\volumeformula{\mathcal {F} _ {t +} := \bigcap_ {\varepsilon > 0} \mathcal {F} _ {t + \epsilon}, \quad (t \geq 0),}\tag{7.9}
+\]
+
+where $\mathcal{F}_t = \mathcal{G}_t := \sigma(B_u : 0 \leq u \leq t)$, or $\mathcal{F}_t$ is the $P$-completion of $\mathcal{G}_t$.
+
+\noindent\textbf{Proof.} It is enough to prove that $B_{t + s} - B_s$ is independent of $\mathcal{F}_{s+}$ for every $t > 0$. Let $G \in \mathcal{F}_{s+}$ and $t > 0$. For each $\varepsilon > 0$ such that $t > \varepsilon$, $G \in \mathcal{F}_{s + \varepsilon}$, so that if $f \in C_b(\mathbb{R}^k)$ one has
+
+\[
+\volumeformula{\mathbb {E} \left(\mathbf {1} _ {G} f \left(B _ {t + s} - B _ {s + \varepsilon}\right)\right) = P (G) \cdot \mathbb {E} f \left(B _ {t + s} - B _ {s + \varepsilon}\right).}
+\]
+
+Letting $\varepsilon \downarrow 0$ on both sides,
+
+\[
+\volumeformula{\mathbb {E} (\mathbf {1} _ {G} f (B _ {t + s} - B _ {s})) = P (G) \mathbb {E} f (B _ {t + s} - B _ {s}).}
+\]
+
+One may define the “past up to time $\tau$ ” as the $\sigma$-field of events $F_{\tau}$ given by
+
+% Source PDF p. 88
+
+\[
+\volumeformula{\mathcal {F} _ {\tau} := \sigma (Z _ {t \wedge \tau}: t \geq 0).}\tag{7.10}
+\]
+
+The stochastic process $\{\tilde{Z}_{t}: t \geq 0\} := \{Z_{t \wedge \tau}: t \geq 0\}$ is referred to as the process stopped at $\tau$. Events in $F_{\tau}$ depend only on the process stopped at $\tau$. The stopped process contains no further information about the process $\{Z_{t}: t \geq 0\}$ beyond the time $\tau$. Alternatively, a description of the past up to time $\tau$ which is often more useful for checking whether a particular event belongs to it may be formulated as follows.
+\par
+% Source PDF p. 88
+
+\noindent\textbf{Definition 7.6.} Let $\tau$ be a stopping time with respect to a filtration $\mathcal{F}_t$, $t \geq 0$. The pre- $\tau$ $\sigma$-field is
+
+\[
+\volumeformula{\mathcal {F} _ {\tau} = \{F \in \mathcal {F}: F \cap [ \tau \leq t ] \in \mathcal {F} _ {t} \text {   for   all   } t \geq 0 \}.}
+\]
+
+For example, using this definition it is simple to check that
+
+\[
+\volumeformula{[ \tau \leq t ] \in \mathcal {F} _ {\tau}, \forall t \geq 0, [ \tau <   \infty ] \in \mathcal {F} _ {\tau}.}\tag{7.11}
+\]
+
+\noindent\textbf{Remark 7.5.} We will always use\textsuperscript{4} Definition 7.6, and not (7.10). Note, however, that $t \wedge \tau \leq t$ for all t, so that $\sigma(X_{t \wedge \tau} : t \geq 0)$ is surely contained in $F_{\tau}$ (see Exercises 2 and 13(i).).
+
+The future relative to $\tau$ is the after- $\tau$ process $Z_{\tau}^{+}=\{(Z_{\tau}^{+})_{t}:t\geq0\}$ obtained by viewing $\{Z_{t}:t\geq0\}$ from time $t=\tau$ onwards, for $\tau<\infty$. This is,
+
+\[
+\volumeformula{(Z _ {\tau} ^ {+}) _ {t} (\omega) = Z _ {\tau (\omega) + t} (\omega), \qquad t \geq 0, \qquad \mathrm{on} [ \tau <   \infty ].}\tag{7.12}
+\]
+
+It is useful to record the following definition.
+\par
+% Source PDF p. 88
+
+\noindent\textbf{Definition 7.7.} Let S be a metric space with Borel $\sigma$-field $\mathcal{B}(S)$. The transition probabilities $p(t, x, dy), x \in S, t \geq 0$, on $\mathcal{B}(S)$, are said to have the Feller property if $x \to p(t, x, dy)$ is (weakly) continuous for each $t \geq 0$. Equivalently, the linear operators S defined for bounded, measurable functions $f : S \to R$ by $f(\cdot) \to \int_{S} f(y) p(t; \cdot, dy), t \geq 0$, map bounded continuous functions to bounded continuous functions.
+
+\noindent\textbf{Remark 7.6.} The equivalent statement in Definition 7.7 is merely the definition of weak convergence of $p(t; z, dy) \Rightarrow p(t; x, dy)$, as $z \to x$, for each $x \in S$.
+\par
+% Source PDF p. 88
+
+\noindent\textbf{Theorem 7.7} (Strong Markov Property for Right-Continuous Markov Processes). Let $\{X_{t}: t \geq 0\}$ be a Markov process as in Proposition 7.4, satisfying conditions (1)-(3) above. Assume also that the transition probabilities are Feller continuous. Let $\tau$ be a stopping time. On $[\tau < \infty]$, the conditional distribution of $X_{\tau}^{+}$ given $\mathcal{F}_{\tau}$ is the same as the distribution of the $\{X_{t}: t \geq 0\}$ starting at $X_{\tau}$. In other words, this conditional distribution is $P_{X_{\tau}}$ on $[\tau < \infty]$.
+
+\footnotetext[4]{The proof of the equivalence of $(7.10)$ and that of Definition 7.6 may be found in (Stroock and Varadhan, 1980, p. 33).}
+
+% Source PDF p. 89
+
+\noindent\textbf{Proof.} First assume that $\tau$ has countably many values ordered as $0 \leq s_{1} < s_{2} < \cdots$. Consider a finite-dimensional function of the after- $\tau$ process of the form
+
+\[
+\volumeformula{h (X _ {\tau + t _ {1} ^ {\prime}}, X _ {\tau + t _ {2} ^ {\prime}}, \ldots , X _ {\tau + t _ {r} ^ {\prime}}), \qquad [ \tau <   \infty ],}\tag{7.13}
+\]
+
+where h is a bounded continuous real-valued function on $S^{r}$ and $0 \leq t_{1}^{\prime} < t_{2}^{\prime} < \cdots < t_{r}^{\prime}$. It is enough to prove
+
+\[
+\volumeformula{\mathbb {E} \left[ h (X _ {\tau + t _ {1} ^ {\prime}}, \ldots , X _ {\tau + t _ {r} ^ {\prime}}) \mathbf {1} _ {[ \tau <   \infty ]} \mid \mathcal {F} _ {\tau} \right] = [ \mathbb {E} _ {y} h (X _ {t _ {1} ^ {\prime}}, \ldots , X _ {t _ {r} ^ {\prime}}) ] _ {y = X _ {\tau}} \mathbf {1} _ {[ \tau <   \infty ]}.}\tag{7.14}
+\]
+
+That is, for every $A \in F_{\tau}$ we need to show that
+
+\[
+\volumeformula{\mathbb {E} \left(\mathbf {1} _ {A} h \left(X _ {\tau + t _ {1} ^ {\prime}}, \dots , X _ {\tau + t _ {r} ^ {\prime}}\right) \mathbf {1} _ {[ \tau <   \infty ]}\right) = \mathbb {E} \left(\mathbf {1} _ {A} \left[ \mathbb {E} _ {y} h \left(X _ {t _ {1} ^ {\prime}}, \dots , X _ {t _ {r} ^ {\prime}}\right) \right] _ {y = X _ {\tau}} \mathbf {1} _ {[ \tau <   \infty ]}\right).}\tag{7.15}
+\]
+
+Now
+
+\[
+\volumeformula{[ \tau = s _ {j} ] = [ \tau \leq s _ {j} ] \cap [ \tau \leq s _ {j - 1} ] ^ {c} \in \mathcal {F} _ {s _ {j}},}
+\]
+
+so that $A \cap [\tau = s_j] \in \mathcal{F}_{s_j}$. Express the left side of (7.15) as
+
+\[
+\volumeformula{\sum_ {j = 1} ^ {\infty} \mathbb {E} \left(\mathbf {1} _ {A \cap [ \tau = s _ {j} ]} h \left(X _ {s _ {j} + t _ {1} ^ {\prime}}, \dots , X _ {s _ {j} + t _ {r} ^ {\prime}}\right)\right).}\tag{7.16}
+\]
+
+By the Markov property, the $j$-th summand in (7.16) equals
+
+\[
+\volumeformula{\begin{array}{l} \mathbb {E} (\mathbf {1} _ {A} \mathbf {1} _ {[ \tau = s _ {j} ]} [ \mathbb {E} _ {y} h (X _ {t _ {1} ^ {\prime}}, \ldots , X _ {t _ {r} ^ {\prime}}) ] _ {y = X _ {s _ {j}}}) \\ \qquad = \mathbb {E} (\mathbf {1} _ {A} \mathbf {1} _ {[ \tau = s _ {j} ]} [ \mathbb {E} _ {y} h (X _ {t _ {1} ^ {\prime}}, \ldots , X _ {t _ {r} ^ {\prime}}) ] _ {y = X _ {\tau}}). \end{array}}
+\]
+
+Summing this over j, one obtains the desired relation (7.15). This completes the proof in the case $\tau$ has countably many values $0 \leq s_{1} < s_{2} < \cdots$.
+
+The case of more general $\tau$ may be dealt with by approximating it by stopping times assuming countably many values. Specifically, for each positive integer n define
+
+\[
+\volumeformula{\tau_ {n} = \left\{ \begin{array}{l l} \frac {j}{2 n} & i f \frac {j - 1}{2 ^ {n}} <   \tau \leq \frac {j}{2 ^ {n}}, \quad j = 0, 1, 2, \ldots \\ \infty & i f \tau = \infty . \end{array} \right.}\tag{7.17}
+\]
+
+% Source PDF p. 90
+
+Since
+
+\[
+\volumeformula{\begin{array}{c} [ \tau_ {n} = \frac {j}{2 ^ {n}} ] = [ \frac {j - 1}{2 ^ {n}} <   \tau \leq \frac {j}{2 ^ {n}} ] = [ \tau \leq \frac {j}{2 ^ {n}} ] \backslash [ \tau \leq \frac {j - 1}{2 ^ {n}} ] \in \mathcal {F} _ {j / 2 ^ {n}}, \\ {}[ \tau_ {n} \leq t ] = \bigcup_ {j: j / 2 ^ {n} \leq t} [ \tau_ {n} = \frac {j}{2 ^ {n}} ] \in \mathcal {F} _ {t} \qquad \text { for   all } t \geq 0. \end{array}}
+\]
+
+Therefore, $\tau_{n}$ is a stopping time for each n and $\tau_{n}(\omega) \downarrow \tau(\omega)$ as $n \uparrow \infty$ for each $\omega \in \Omega$. Also one may easily check $F_{\tau} \subset F_{\tau_{n}}$ from definition (see Exercise 2). Let h be a bounded continuous function on $S^{r}$. Define
+
+\[
+\volumeformula{\varphi (y) \equiv \mathbb {E} _ {y} h (X _ {t _ {1} ^ {\prime}}, \ldots , X _ {t _ {r} ^ {\prime}}).}\tag{7.18}
+\]
+
+In view of Feller continuity of $p(t;x,dy)$, $\varphi$ is continuous (Exercise 8). Let $A \in \mathcal{F}_{\tau}(\subset \mathcal{F}_{\tau_n})$. One has
+
+\[
+\volumeformula{\mathbb {E} (\mathbf {1} _ {A} h (X _ {\tau_ {n} + t _ {1} ^ {\prime}}, \dots , X _ {\tau_ {n} + t _ {r} ^ {\prime}}) \mathbf {1} _ {[ \tau_ {n} <   \infty ]}) = \mathbb {E} (\mathbf {1} _ {A} \varphi (X _ {\tau_ {n}}) \mathbf {1} _ {[ \tau_ {n} <   \infty ]}).}\tag{7.19}
+\]
+
+Since $h, \varphi$ are continuous, $\{X_t : t \geq 0\}$ has right-continuous sample paths, and $\tau_n \downarrow \tau$ as $n \to \infty$, Lebesgue's dominated convergence theorem may be used on both sides of (7.19) to get
+
+\[
+\volumeformula{\mathbb {E} (\mathbf {1} _ {A} h (X _ {\tau + t _ {1} ^ {\prime}}, \dots , X _ {\tau + t _ {r} ^ {\prime}}) \mathbf {1} _ {[ \tau <   \infty ]}) = \mathbb {E} (\mathbf {1} _ {A} \varphi (X _ {\tau}) \mathbf {1} _ {[ \tau <   \infty ]}).}\tag{7.20}
+\]
+
+This establishes (7.15), and therefore (7.14). Since finite-dimensional distributions determine a probability on $(\Gamma, \mathcal{C})$, the proof is complete.
+
+In view of the sample path continuity and Markov property of Brownian motion it now follows that
+\par
+% Source PDF p. 90
+
+\noindent\textbf{Corollary 7.8} (Strong Markov Property for Brownian Motion). Brownian motion on $R^{k}$ with drift vector $\mu$ and diffusion matrix $\Sigma$ has the strong Markov property.
+
+Using the construction of the Poisson process, as well as the compound Poisson process, as a right-continuous process with stationary independent increments given in Chapter 5 one obtains the following (Exercise 9).
+\par
+% Source PDF p. 90
+
+\noindent\textbf{Corollary 7.9.} The compound Poisson process has the strong Markov property.
+
+The examples below further illustrate the usefulness of Theorem 7.7 in typical computations. In all these examples $B \equiv B^0 = \{B_t : t \geq 0\}$ is a one-dimensional standard Brownian motion starting at zero. For $\omega \in C([0, \infty) : \mathbb{R})$ define, for every $a \in \mathbb{R}$,
+
+\[
+\volumeformula{\begin{array}{c} \overline {{\tau}} _ {a} (\omega) := \inf \{t \geq 0: \omega (t) = a \}, \\ \tau_ {a} := \overline {{\tau}} _ {a} (B), \end{array}}\tag{7.21}
+\]
+
+with the usual convention that the infimum of an empty set of numbers is $\infty$.
+\par
+% Source PDF p. 91
+
+\noindent\textbf{Example 2} (Independent Increments and Distribution of the First Passage Process). A key result for this application is the reflection principle, to now be obtained as an application of the strong Markov property Theorem 7.7. Reflection of paths of Brownian motion starting at x about a horizontal line at level $a \neq x$ after first contact provides an important transformation under which the starting point x and sample path continuity are clearly preserved. In fact, according to the reflection principle, the path distribution is invariant under such a transformation!
+\par
+% Source PDF p. 91
+
+\noindent\textbf{Theorem 7.10} (The Reflection Principle). Let $B^{x} = \{B_{t}^{x} : t \geq 0\}$ be a one-dimensional standard Brownian motion, with $B_{0}^{x} = x$ a.s. Fix any $a \neq x$. Then the process W defined by
+
+\[
+\volumeformula{W _ {t} = \left\{ \begin{array}{l l} B _ {t} ^ {x} & \text{if }t <   \tau_ {a} \\ 2 a - B _ {t} ^ {x} & \text{if }t\geq\tau_ {a} \end{array} \right.}\tag{7.22}
+\]
+
+is a standard one-dimensional Brownian motion starting at $x$.
+
+\noindent\textbf{Proof.} For simplicity of notation, we will omit the superscript x of $B^{x}$ and $B_{t}^{x}$, here. First note that by the strong Markov property (Theorem 7.7), the conditional distribution of the after- $\tau_{a}$ process $B_{\tau_{a}}^{+} \equiv \{B_{\tau_{a}+t} : t \geq 0\}$, given the pre- $\tau_{a}$ field $F_{\tau_{a}}$ is the same as the distribution of $a + B^{0}$, say, $P_{a}$. Here $F_{\tau_{a}} = \{A \in F : A \cap [\tau_{a} \leq t] \in F_{t} \forall t \geq 0\}$, and $F_{t} := \sigma\{B_{s}, 0 \leq s \leq t\} (t \geq 0)$. In particular, since the latter distribution is constant on $\Omega$, $B_{\tau_{a}}^{+}$ is independent of $F_{\tau_{a}}$. Now $B_{\tau_{a}}^{+} - a$ and $a - B_{\tau_{a}}^{+} = \{a - B_{\tau_{a}+t} : t \geq 0\}$ have the same distribution, namely, $P_{0}$. Therefore, $\{a + a - B_{\tau_{a}+t} : t \geq 0\} \equiv W_{\tau_{a}}^{+}$ is independent of $F_{\tau_{a}}$ and has distribution $P_{a}$, the same holds for $B_{\tau_{a}}^{+}$. Since (a) W is the same function of $Y \equiv \{B_{t \wedge \tau_{a}} : t \geq 0\}$ and $W_{\tau_{a}}^{+}$ as B is of Y and $B_{\tau_{a}}^{+}$, and (b) $(Y, W_{\tau_{a}}^{+})$ and $(Y, B_{\tau_{a}}^{+})$ have the same distribution, it follows that W and B have the same distribution $P_{x}$ (Also see Exercise 13).
+
+For the following Corollaries, and elsewhere in this chapter, $\{B_t : t \geq 0\}$ denotes a standard Brownian motion, started at 0.
+\par
+% Source PDF p. 91
+
+\noindent\textbf{Corollary 7.11.} The joint distribution of the running maximum $M_t := \max\{B_s : 0 \leq s \leq t\}$ and $B_t$ is given by
+
+\[
+\volumeformula{\begin{array}{l} P (M _ {t} \geq a, B _ {t} \leq y) = P (B _ {t} \geq 2 a - y) \\ \qquad = 1 - \int_ {- \infty} ^ {(2 a - y) / \sqrt {t}} (2 \pi) ^ {- \frac {1}{2}} e ^ {- x ^ {2} / 2} d x, (y \leq a). \end{array}}\tag{7.23}
+\]
+
+\noindent\textbf{Proof.} Note that it follows from Theorem 7.10, and the fact that both $B_{\tau_a}^+$ and $W_{\tau_a}^+$ are independent of $\tau_a$ (by the strong Markov property), that for $y \leq a$,
+
+\[
+\volumeformula{\begin{array}{c} P (M _ {t} \geq a, B _ {t} \leq y) \equiv P (\tau_ {a} \leq t, 2 a - W _ {t} \leq y) = P (\tau_ {a} \leq t, 2 a - B _ {t} \leq y) \\ = P (\tau_ {a} \leq t, B _ {t} \geq 2 a - y) = P (B _ {t} \geq 2 a - y), \end{array}}
+\]
+
+% Source PDF p. 92
+
+since $2a - y \geq a$, and $[B_t \geq 2a - y] \subset [\tau_a \leq t]$.
+\par
+% Source PDF p. 92
+
+\noindent\textbf{Corollary 7.12.}
+
+(i) The distribution of $M_{t}$ is given by
+
+\[
+\volumeformula{P (M _ {t} \geq a) = 2 P (B _ {t} \geq a) = \sqrt {\frac {2}{\pi t}} \int_ {a} ^ {\infty} e ^ {- \frac {x ^ {2}}{2 t}} d x \quad (a > 0).}\tag{7.24}
+\]
+
+(ii) The joint probability density function of $(M_t, B_t)$ is
+
+\[
+\volumeformula{f (a, y) = \left\{ \begin{array}{l l} \left(\frac {2}{\pi}\right) ^ {1 / 2} t ^ {- 3 / 2} (2 a - y) e ^ {- (2 a - y) ^ {2} / 2 t} & \text { for   } a > 0, y <   a \\ 0 & \text { otherwise. } \end{array} \right.}\tag{7.25}
+\]
+
+\noindent\textbf{Proof.}
+
+(i) Apply 7.23 with y = a to get $P(M_{t} \geq a) = P(M_{t} \geq a, B_{t} \leq a) + P(M_{t} \geq a, B_{t} > a) = P(B_{t} \geq a) + P(B_{t} > a)$.
+
+(ii) Differentiate the integral in (7.23) with respect to $y$ and $a$ in succession (and change sign).
+\par
+% Source PDF p. 92
+
+\noindent\textbf{Corollary 7.13.} For fixed t > 0, $R_{t} := M_{t} - B_{t}$ has the same distribution as $|B_{t}|$.
+
+\noindent\textbf{Proof.} Since $B_{t}$ has pdf $\varphi_{t}(x) = \frac{1}{\sqrt{2\pi t}} e^{-\frac{x^{2}}{2t}}$, the distribution of $|B_{t}|$ has pdf $\varphi_{t}(x) + \varphi_{t}(-x) = 2\varphi_{t}(x), x \geq 0$. Computing the joint pdf of $(M_{t} - B_{t}, M_{t})$ as a linear transformation of $(M_{t}, B_{t})$ with determinant one, one obtains (Exercise 11) $(\frac{2}{\pi})^{1/2} t^{-3/2}(x + y)e^{-(x+y)^{2}/2t} = -2\frac{d}{dy}\varphi_{t}(x + y)$. Integrating with respect to y therefore yields the marginal pdf of $M_{t} - B_{t}$ as $2\varphi_{t}(x), x \geq 0$.
+
+\noindent\textbf{Remark 7.7} (Lévy-Skorokhod Formula). In Chapter 19 of the present text it is shown that $|B_t|, t \geq 0$, is a Markov process starting at zero with transition probabilities $p(t; x, y) = \varphi_t(y + x) + \varphi_t(y - x), x, y \geq 0$, where $\varphi_t$ is the mean zero, variance $t$ Gaussian density. With a bit more work one shows (Theorem 19.3) that $M_t - B_t, t \geq 0$ is also a Markov process starting at zero, with the same transition probability densities as the reflecting Brownian motion $|B_t|, t \geq 0$. Since $B$ and the reflection $|B|$ have the same zeroes, it will follow that the distribution of the time of the last zero in [0, 1] of Brownian motion coincides with the distribution of the location of the maximum value of Brownian motion on [0, 1]. In Chapter 18 this arcsine distribution is computed.
+
+In reference to the following corollary, recall that a real-valued random variable $Y$ with distribution $Q$ on $\mathbb{R}$ is said to have a stable distribution with exponent $\alpha$ and centering constants $c_{n}, n \geq 1$, if for every $n = 1,2,\ldots$. $Q^{*n}((- \infty ,n^{\frac{1}{\alpha}}z + c_n]) = Q((- \infty ,z]) \forall z \in \mathbb{R}$ or, alternatively, if $Y_{1},Y_{2},\ldots$ are i.i.d. with distribution $Q$, then $(Y_{1}+\cdots+Y_{n}-c_{n})/n^{\frac{1}{\alpha}}$ also has the same distribution Q; here $Q^{*n}$ denotes the n-fold convolution of the probability Q. Familiar examples are the standard normal distribution $(\alpha=2, c_{n}=0, n\geq1)$ and the Cauchy distribution. $(\alpha=1, c_{n}=0, n\geq1)$.
+\par
+% Source PDF p. 93
+
+\noindent\textbf{Corollary 7.14} (First Passage Time Process for Standard Brownian Motion). (i) $\{\tau_{a}: a \geq 0\}$ is an increasing process with stationary independent increments, and (ii) the first passage time $\tau_{a}$ has the stable law distribution of exponent $\frac{1}{2}$, centering constants $c_{n} = 0$, concentrated on $[0, \infty)$ with probability density function
+
+\[
+\volumeformula{g _ {a} (t) = a \left(\frac {1}{2 \pi}\right) ^ {1 / 2} t ^ {- 3 / 2} e ^ {- a ^ {2} / 2 t}, \qquad t > 0.}\tag{7.26}
+\]
+
+\noindent\textbf{Proof.} Let $\mathcal{F}_{t} := \sigma(B_{s} : s \leq t)$, $t \geq 0$. (i) Let 0 < a < b. Since $\tau_{b} = \tau_{a} + \overline{\tau}_{b}(B_{\tau_{a}}^{+})$ (See (7.21)) $\tau_{b} - \tau_{a}$ is a function of $B_{\tau_{a}}^{+}$ which is independent of $F_{\tau_{a}}$. Note that the distribution of $\overline{\tau}_{b}(B_{\tau_{a}})$ is that of the first time Brownian motion B, starting at zero, reaches b - a, i.e., of $\overline{\tau}_{b-a}(B)$. Also, for all $a' < a$, one has $\tau_{a'} \leq \tau_{a}$ and therefore from the definition of stopping times, one may check $F_{\tau_{a'}} \subset F_{\tau_{a}}$ (Exercise 2). It follows that $\tau_{b} - \tau_{a}$ is independent of $\{\tau_{a'} : 0 \leq a' \leq a\}$. In particular, for any given $0 \leq a_{1} < a_{2} < \cdots < a_{k}$, the random variables $\tau_{a_{1}}, \tau_{a_{2}} - \tau_{a_{1}}, \tau_{a_{3}} - \tau_{a_{2}}, \ldots, \tau_{a_{k}} - \tau_{a_{k-1}}$ are independent. (ii) Differentiate the right side of (7.24) with respect to t in order to get (7.26), using the identity $[\tau_{a} \leq t] = [M_{t} \geq a]$. The stable law property follows from the observations: (a) In view of (i) the pdf $\tau_{na}$ equals $g_{a}^{*n}$, and (b) the pdf of $\tau_{a}$ is the same as that of $\tau_{na}/n^{2}$.
+
+As an application one may obtain an otherwise quite challenging integral computation (see Exercise 19) of the Laplace transform of $\tau_{a}$, namely, $\mathbb{E}e^{-\lambda \tau_a}$, $\lambda > 0$.
+\par
+% Source PDF p. 93
+
+\noindent\textbf{Proposition 7.15.} $\mathbb{E}e^{-\lambda \tau_a} = e^{-|a|\sqrt{k\lambda}}$ for all $\lambda > 0$ for a constant $k > 0$.
+
+\noindent\textbf{Proof.} Without loss of generality, take $a > 0$. In view of Corollary 7.14 it follows that $\tau_{a + b} = \tau_{a + b} - \tau_b + \tau_b = \tilde{\tau}_a + \tau_b$ with $\tilde{\tau}_a$ and $\tau_b$ independent first passage times to $a$ and $b$, respectively. Thus, the Laplace transform $\mathbb{E}e^{-\lambda \tau_a}$ is log-linear in $a$. One may obtain $\sqrt{\lambda}$ up to a positive constant $k$ from the Brownian motion scaling $\tau_a = c^{-2}\tau_{ca}, c > 0$. That is, $\tau_a = \inf \{t \geq 0 : B_t = a\} = \inf \{t \geq 0 : c^{-1}B_{c^2 t} = a\} = \inf \{t \geq 0 : B_{c^2 t} = ca\} = \frac{1}{c^2}\inf \{c^2 t \geq 0 : B_{c^2 t} = ca\} = c^{-2}\tau_{ca}$. Thus $\mathbb{E}e^{-\lambda \tau_a} = e^{-|a|\sqrt{k\lambda}}$, for a constant $k > 0$ to be determined.
+
+\noindent\textbf{Remark 7.8.} The explicit evaluation of the integral $\int_0^\infty \frac{|a|}{\sqrt{2\pi}} t^{-\frac{3}{2}}e^{-\lambda t}e^{-\frac{a^2}{2t}}dt$ is a non-trivial exercise in calculus. A very simple approach can be achieved via martingale theory (Chapter 11). However, even the determination of $k = 2$ presents a calculus challenge (see Exercise 19). The Laplace transform will be used in the proof of Proposition 16.3 in Chapter 16; however, it does not require the determination of $k$, only the general form $e^{-|a|\sqrt{k\lambda}},\lambda >0$.
+
+% Source PDF p. 94
+
+One may also explicitly obtain the distribution of the escape time $\tau_{-b,a} = \tau_{-b} \wedge \tau_{a}, a, b > 0$ using the strong Markov property as follows.
+\par
+% Source PDF p. 94
+
+\noindent\textbf{Lemma 1} (First Passage Decomposition). For arbitrary positive $a, b$ and Borel set $C \subset \mathbb{R}$, one has
+
+\[
+\volumeformula{P (\tau_ {- b, a} \leq t, B _ {t} \in C) = \int_ {[ 0, t ] \times \mathbb {R}} P (B _ {t - u} ^ {y} \in C) \Gamma (d u d y),}
+\]
+
+where $\Gamma$ is the (joint) distribution of $(\tau_{-b,a}, B_{\tau_{-b,a}})$.
+\par
+% Source PDF p. 94
+
+\noindent\textbf{Proposition 7.16.} The distribution function $G(t)$ of $\tau_{-b,a}$ is given by
+
+\[
+\volumeformula{\begin{array}{c} G (t) = H _ {a} (t) + H _ {b} (t) - \{H _ {2 a + b} (t) + H _ {a + 2 b} (t) \} + \{H _ {3 a + 2 b} (t) + H _ {2 a + 3 b} (t) \} \\ - \{H _ {4 a + 3 b} (t) + H _ {3 a + 4 b} (t) \} + \{H _ {5 a + 4 b} (t) + H _ {4 a + 5 b} (t) \} - + \ldots , \end{array}}
+\]
+
+where $H_{x}(t)=2(1-\Phi(x/\sqrt{t}),\Phi(\cdot))$ being the distribution function of the standard normal distribution $\mathcal{N}(0,1)$.
+
+\noindent\textbf{Proof.} Since $B_{\tau_{-b,a}} = a$ or -b, with probability one, if one takes $C = [a, \infty) \cup (-\infty, -b]$ in the first passage decomposition (Lemma 1), then
+
+\[
+\volumeformula{\begin{array}{l} P (B _ {t} \geq a \text { or } \leq - b) \\ \equiv P (\tau_ {- b, a} \leq t, B _ {t} \geq a \text { or } \leq - b) \\ = \int_ {[ 0, t ] \times \{a, - b \}} P \left(B _ {t - u} ^ {y} \geq a \text { or } \leq - b\right) \Gamma (d u d y). \end{array}}\tag{7.27}
+\]
+
+But, at $y = a$, the last integrand equals
+
+\[
+\volumeformula{\begin{array}{l} P (B _ {t - u} ^ {a} \geq a \text {or} \leq - b) \\ = P (B _ {t - u} ^ {a} \geq a) + P (B _ {t - u} ^ {a} \leq - b) \\ = \frac {1}{2} + P (B _ {t - u} \leq - a - b) \\ = \frac {1}{2} + P (B _ {t - u} \geq a + b). \end{array}}
+\]
+
+At $y = -b$, the integrand has the same value, since
+
+\[
+\volumeformula{\begin{array}{l} P \left(B _ {t - u} ^ {- b} \geq a \text {or} \leq - b\right) \\ = P \left(B _ {t - u} ^ {- b} \leq - b\right) + P \left(B _ {t - u} ^ {- b} \geq a\right) \\ = \frac {1}{2} + P \left(B _ {t - u} \geq a + b\right). \end{array}}
+\]
+
+% Source PDF p. 95
+
+Hence one has
+
+\[
+\volumeformula{\begin{array}{l} P \left(B _ {t} \geq a\right) + P \left(B _ {t} \geq b\right) = P \left(B _ {t} \geq a \text { or } \leq - b\right) \\ = \int_ {[ 0, t ]} \left(\frac {1}{2} + P (B _ {t - u} \geq a + b)\right) G (d u), \end{array}}\tag{7.28}
+\]
+
+where $G(du) = \int_{\{a, -b\}} \Lambda(dudy)$ is the distribution of $\tau_{a, -b}$. Next, by Corollary 7.12, recalling $\tau_{x} := \inf\{t \geq 0 : B_{t} = x\}$, one has
+
+\[
+\volumeformula{P (B _ {t} \geq x) = \frac {1}{2} P (\tau_ {x} \leq t), \quad (x > 0).}\tag{7.29}
+\]
+
+Using this on both sides of $(7.28)$, and denoting by $H_{y}(du)$ the distribution of $\tau_{y}$ (and by $H_{y}(t)$ its distribution function depending on the mathematical context), one gets
+
+\[
+\volumeformula{\frac {1}{2} H _ {a} (t) + \frac {1}{2} H _ {b} (t) = \frac {1}{2} G (t) + \frac {1}{2} G * H _ {a + b} (t),}
+\]
+
+or,
+
+\[
+\volumeformula{G (t) = H _ {a} (t) + H _ {b} (t) - G * H _ {a + b} (t).}\tag{7.30}
+\]
+
+Iterating repeatedly, and remembering that $H_{c} * H_{d} = H_{c+d}$ (The process $\{\tau_{y} : y \geq 0\}$ has independent homogeneous increments), we arrive at the assertion.
+
+Let $m_t := \min\{B_s : 0 \leq s \leq t\}$ and $M_t := \max\{B_s : 0 \leq s \leq t\}$. Then the distribution of $(m_t, M_t)$ readily follows.
+\par
+% Source PDF p. 95
+
+\noindent\textbf{Corollary 7.17} (Joint Distribution of Maximum and Minimum of Brownian Motion).
+
+\[
+\volumeformula{\begin{array}{l} P \left(M _ {t} <   a \text {   and   } m _ {t} > - b\right) \\ = 1 - H _ {a} (t) - H _ {b} (t) + \left\{H _ {2 a + b} (t) + H _ {a + 2 b} (t) \right\} - \left\{H _ {3 a + 2 b} (t) + H _ {2 a + 3 b} (t) \right\} \\ + \left\{H _ {4 a + 3 b} (t) + H _ {3 a + 4 b} (t) \right\} - \left\{H _ {5 a + 4 b} (t) + H _ {4 a + 5 b} (t) \right\} + \dots , \end{array} }\tag{7.31}
+\]
+
+where $H_{x}(t)=2(1-\Phi(x/\sqrt{t})$.
+
+\noindent\textbf{Proof.} One has
+
+\[
+\volumeformula{P \left(M _ {t} <   a \text { and } m _ {t} > - b\right) = 1 - P \left(\tau_ {- b, a} \leq t\right) = 1 - G (t), (a > 0, b > 0).}
+\]
+
+Just as with the random walk Example 1, the following illustrates a use of the strong Markov property in a similar calculation for Brownian motion.
+\par
+% Source PDF p. 96
+
+\noindent\textbf{Example 3} (Boundary Value Distribution of Brownian Motion). Let $\{Z_t := x + \sigma B_t : t \geq 0\}$ be a one-dimensional Brownian motion with zero drift and diffusion coefficient $\sigma^2 > 0$ started at $x \in [c, d]$ for $c < d$. The stopping time $\tau_c \wedge \tau_d$ denotes the first time to reach the “boundary” states $\{c, d\}$. Define
+
+\[
+\volumeformula{\psi (x) := P _ {x} \left(Z _ {\tau_ {c} \wedge \tau_ {d}} = c\right) \equiv P _ {x} \left(\left\{Z _ {t}: t \geq 0 \right\} \text {reaches} c \text {before} d\right), (c \leq x \leq d).}\tag{7.32}
+\]
+
+Fix $x \in (c, d)$ and h > 0 such that $[x - h, x + h] \subset (c, d)$. Unlike the discrete parameter case there is no “first step” to consider. It will be convenient to consider $\tau = \tau_{x-h} \wedge \tau_{x+h}$, i.e., $\tau$ is the first time $\{Z_t : t \geq 0\}$ reaches x - h or $x + h$. Then $P_x(\tau < \infty) = 1$, by the simple computation
+
+\[
+\volumeformula{\begin{array}{l} P _ {x} (\tau > t) \leq P _ {x} (x - h <   Z _ {t} <   x + h) \\ = \frac {1}{(2 \pi \sigma^ {2} t) ^ {1 / 2}} \int_ {x - h} ^ {x + h} \exp \left\{- \frac {(y - x) ^ {2}}{2 \sigma^ {2} t} \right\} d y \\ = \frac {1}{(2 \pi) ^ {1 / 2}} \int_ {- h / \sigma \sqrt {t}} ^ {h / \sigma \sqrt {t}} \exp \left\{- \frac {z ^ {2}}{2} \right\} d z \to 0 \quad \text { as } t \to \infty . \end{array}}\tag{7.33}
+\]
+
+Now,
+
+\[
+\volumeformula{\begin{array}{l} \psi (x) = P _ {x} (\{Z _ {t}: t \geq 0 \} \text {   reaches   } c \text {   before   } d) \\ \quad = P _ {x} (\{(Z _ {\tau} ^ {+}) _ {t}: t \geq 0 \} \text {   reaches   } c \text {   before   } d) \\ \quad = \mathbb {E} _ {x} (P _ {x} (\{(Z _ {\tau} ^ {+}) _ {t}: t \geq 0 \} \text {   reaches   } c \text {   before   } d \mid \{Z _ {t \wedge \tau}: t \geq 0 \})) \end{array}}\tag{7.34}
+\]
+
+The strong Markov property now gives that
+
+\[
+\volumeformula{\psi (x) = \mathbb {E} _ {x} (\psi (Z _ {\tau}))}\tag{7.35}
+\]
+
+so that by symmetry of the normal distribution,
+
+\[
+\volumeformula{\begin{array}{c} \psi (x) = \psi (x - h) P _ {x} (Z _ {\tau} = x - h) + \psi (x + h) P _ {x} (Z _ {\tau} = x + h) \\ = \psi (x - h) \frac {1}{2} + \psi (x + h) \frac {1}{2}. \end{array}}\tag{7.36}
+\]
+
+Rewriting (7.36) as $\frac{\psi(x+h)-\psi(x)}{2}-\frac{\psi(x)-\psi(x-h)}{2}=0$, then dividing by h, and letting $h \downarrow 0$, one gets $\psi''(x)=0$, i.e., $\psi$ is linear in x. By (7.32), $\psi(x)$ satisfies the boundary conditions $\psi(c)=1$, $\psi(d)=0$. Therefore,
+
+\[
+\volumeformula{\psi (x) = \frac {d - x}{d - c}.}\tag{7.37}
+\]
+
+% Source PDF p. 97
+
+An alternative derivation using martingales is given in Chapter 13, Example 2. Now, by (7.33) and (7.37),
+
+\[
+\volumeformula{P _ {x} (\{Z _ {t}: t \geq 0 \} \text {   reaches   } d \text {   before   } c) = 1 - \psi (x) = \frac {x - c}{d - c}}\tag{7.38}
+\]
+
+for $c \leq x \leq d$. It follows, on letting $d \uparrow \infty$ in (7.37) and $c \downarrow -\infty$ in (7.38) that
+
+\[
+\volumeformula{P _ {x} \left(\tau_ {y} <   \infty\right) = 1 \quad \text {   for   all   } x, y.}\tag{7.39}
+\]
+
+Consider a Brownian motion $\{X_t^x\equiv x + \sigma B_t:t\geq 0\}$ with drift $\mu = 0$ and diffusion coefficient $\sigma^2 >0$, starting at $x$. One has
+
+\[
+\volumeformula{\begin{array}{l} P (\tau_ {c} ^ {x} <   \tau_ {d} ^ {x}) = P (\{X _ {t} ^ {x}: t \geq 0 \} \text {   reaches   } c \text {   before   } d) (c <   x <   d) \\ \qquad = P (\{B _ {t} ^ {\frac {x}{\sigma}}: t \geq 0 \} \text {   reaches   } \frac {c}{\sigma} \text {   before   } \frac {d}{\sigma}), (c <   x <   d), \end{array}}\tag{7.40}
+\]
+
+where
+
+\[
+\volumeformula{\tau_ {y} ^ {x} := \inf \{t \geq 0: X _ {t} ^ {x} = y \}.}\tag{7.41}
+\]
+
+Thus one has
+\par
+% Source PDF p. 97
+
+\noindent\textbf{Proposition 7.18} (Boundary Distribution Under Zero Drift). Let c < x < d. Then
+
+\[
+\volumeformula{P (\tau_ {c} ^ {x} <   \tau_ {d} ^ {x}) = \frac {d - x}{d - c} (c <   x <   d, \mu = 0),}
+\]
+
+\[
+\volumeformula{P (\tau_ {d} ^ {x} <   \tau_ {c} ^ {x}) = \frac {x - c}{d - c} (c <   x <   d, \mu = 0).}
+\]
+
+Letting $d \to +\infty$ in the first result and $c \to -\infty$ in the second, one obtains the following.
+\par
+% Source PDF p. 97
+
+\noindent\textbf{Corollary 7.19} (Pointwise Recurrence Under Zero Drift).
+
+\[
+\volumeformula{P (\tau_ {c} ^ {x} <   \infty) = P (\{X _ {t} ^ {x}: t \geq 0 \} \text {   ever   reaches   } c) = 1 \quad (c <   x, \mu = 0),}
+\]
+
+\[
+\volumeformula{P (\tau_ {d} ^ {x} <   \infty) = P (\{X _ {t} ^ {x}: t \geq 0 \} \text {   ever   reaches   } d) = 1 \quad (x <   d, \mu = 0).}
+\]
+
+Taken with the strong Markov property these relations imply that a (one-dimensional) Brownian B motion with zero drift is (pointwise) recurrent in the sense that $B_{t_{n}} = x, n = 1, 2, \ldots$, for an unbounded, increasing (random) sequence $t_{n}$, just as is a simple symmetric random walk.
+
+It is much simpler to show that Brownian motion X with drift is transient in the sense that, with probability one, $|X_{t}| \to \infty$ as $t \to \infty$, for arbitrarily given starting state x. In fact, one may use the invariance under time-inversion for standard
+
+% Source PDF p. 98
+
+Brownian motion starting at 0 to obtain the distribution of the time of the last visit to 0 by a Brownian motion with (nonzero) drift; see Proposition 16.6 of Chapter 16.
+\par
+% Source PDF p. 98
+
+\noindent\textbf{Proposition 7.20} (Transience of One-Dimensional Brownian Motion with Drift). Let $x \in \mathbb{R}$. With probability one,
+
+\[
+\volumeformula{\lim _ {t \to \infty} x + \mu t + B _ {t} = \left\{ \begin{array}{l l} + \infty & \text { if } \mu > 0 \\ - \infty & \text { if } \mu <   0. \end{array} \right.}
+\]
+
+\noindent\textbf{Proof.} This can be deduced by an appeal to a continuous time version of the strong law of large numbers, just as in (2.9), (2.10) of Chapter 2. The details are left to the reader (Exercise 16).
+
+A proof of the arcsine law is given in Chapter 18, Corollary 18.2, as well.
+
+In anticipation of Corollary 17.6 in Chapter 17, the calculation of the boundary value probabilities when the drift is a nonzero quantity $\mu$ can be made as a limit of the corresponding probabilities for asymmetric random walk. In particular, the following will be proven in Chapter 17.
+\par
+% Source PDF p. 98
+
+\noindent\textbf{Proposition 7.21.} Consider the one-dimensional Brownian motion with nonzero drift $\mu$.
+
+\[
+\volumeformula{P (\tau_ {c} ^ {x} <   \tau_ {d} ^ {x}) = \frac {1 - \exp \{2 (d - x) \mu / \sigma^ {2} \}}{1 - \exp \{2 (d - c) \mu / \sigma^ {2} \}} (c <   x <   d, \mu \neq 0),}
+\]
+
+\[
+\volumeformula{P (\tau_ {d} ^ {x} <   \tau_ {c} ^ {x}) = \frac {1 - \exp \{- 2 (x - c) \mu / \sigma^ {2} \}}{1 - \exp \{- 2 (d - c) \mu / \sigma^ {2} \}} (c <   x <   d, \mu \neq 0).}
+\]
+
+\[
+\volumeformula{P (\tau_ {c} ^ {x} <   \infty) = \exp \left\{- \frac {2 (x - c) \mu}{\sigma^ {2}} \right\} (c <   x, \mu > 0); P (\tau_ {c} ^ {x} <   \infty) = 1 (c <   x, \mu <   0).}
+\]
+
+\[
+\volumeformula{P (\tau_ {d} ^ {x} <   \infty) = 1 (x <   d, \mu > 0); P (\tau_ {d} ^ {x} <   \infty) = \exp \{2 (d - x) \mu / \sigma^ {2} \} (x <   d, \mu <   0).}
+\]
+
+\noindent\textbf{Remark 7.9.} These distributions will also be computed by martingale methods in Chapter 13.
+
+From Proposition 7.21 one also has (Exercise 15),
+\par
+% Source PDF p. 98
+
+\noindent\textbf{Corollary 7.22.} For the one-dimensional Brownian motion $X^0$ with nonzero drift $\mu$ and diffusion coefficient $\sigma^2 > 0$, in the case $\mu > 0$, the extremal random variable $-m = -\inf_{t \geq 0} X_t^0 \geq 0, t \geq 0$, is exponentially distributed on $[0, \infty)$ with parameter $\frac{2\mu}{\sigma^2}$, and in the case $\mu < 0$, $M = \sup_{t \geq 0} X_t^0 \geq 0$ is exponentially distributed on $[0, \infty)$ with parameter $\frac{2|\mu|}{\sigma^2}$.
+
+Of course these results also imply that a Brownian motion with a nonzero drift is transient.
+
+% Source PDF p. 99
+
+As the following proof shows, the law of the iterated logarithm\textsuperscript{5} (LIL) is yet another remarkable and powerful encapsulation of the basic structural properties of Brownian motion.
+\par
+% Source PDF p. 99
+
+\noindent\textbf{Theorem 7.23} (Law of the Iterated Logarithm (LIL) for Brownian Motion). Each of the following holds with probability one:
+
+\[
+\volumeformula{\overline {{\lim}} _ {t \rightarrow \infty} \frac {B _ {t}}{\sqrt {2 t \log \log t}} = 1, \quad \underline {{\lim}} _ {t \rightarrow \infty} \frac {B _ {t}}{\sqrt {2 t \log \log t}} = - 1.}
+\]
+
+\noindent\textbf{Proof.} Let $\varphi(t):=\sqrt{2t\log\log t}, t>0$. Let us first show that for any $0<\delta<1$, one has with probability one that
+
+\[
+\volumeformula{\overline {{\lim}} _ {t \to \infty} \frac {B _ {t}}{\varphi (t)} \leq 1 + \delta .}\tag{7.42}
+\]
+
+For arbitrary $\alpha > 1$, partition the time interval $[0, \infty)$ into subintervals of exponentially growing lengths $t_{n+1} - t_n$, where $t_n = \alpha^n$, and consider the event
+
+\[
+\volumeformula{E _ {n} := \left[ \max _ {t _ {n} \leq t \leq t _ {n + 1}} \frac {B _ {t}}{(1 + \delta) \varphi (t)} > 1 \right].}
+\]
+
+Since $\varphi(t)$ is a non-decreasing function, one has, using Corollary 7.12, a scaling property, and Feller's tail probability estimates\textsuperscript{6} for the normal distribution, that
+
+\[
+\volumeformula{\begin{array}{l} P (E _ {n}) \leq P \left(\max _ {0 \leq t \leq t _ {n + 1}} B _ {t} > (1 + \delta) \varphi (t _ {n})\right) \\ = 2 P \left(B _ {1} > \frac {(1 + \delta) \varphi (t _ {n})}{\sqrt {t _ {n + 1}}}\right) \\ \leq \sqrt {\frac {2}{\pi}} \frac {\sqrt {t _ {n + 1}}}{(1 + \delta) \varphi (t _ {n})} e ^ {- \frac {(1 + \delta) ^ {2} \varphi^ {2} (t _ {n})}{2 t _ {n + 1}}} \leq c \frac {1}{n ^ {(1 + \delta) ^ {2} / \alpha}} \end{array}}\tag{7.43}
+\]
+
+for a constant c > 0 and all $n^{2} \geq (\log \alpha + 1)^{-1}$. For a given $\delta > 0$ one may select $1 < \alpha < (1 + \delta)^{2}$ to obtain $P(E_{n} i.o.) = 0$ from the Borel–Cantelli lemma (Part I). Thus we have (7.42). Since $\delta > 0$ is arbitrary we have with probability one that
+
+\[
+\volumeformula{\overline {{\lim}} _ {t \to \infty} \frac {B _ {t}}{\varphi (t)} \leq 1.}\tag{7.44}
+\]
+
+Next let us show that with probability one,
+
+\[
+\volumeformula{\overline {{\lim}} _ {t \to \infty} \frac {B _ {t}}{\varphi (t)} \geq 1.}\tag{7.45}
+\]
+
+\footnotetext[5]{The LIL for Brownian motion was originally obtained in Khintchine (1933).\textsuperscript{6} See BCPT p.82.}
+
+% Source PDF p. 100
+
+For this consider the independent increments $B_{t_{n + 1}} - B_{t_n}, n \geq 1$. For $\theta = \frac{t_{n + 1} - t_n}{t_{n + 1}} = \frac{\alpha - 1}{\alpha} < 1$, again using Feller's tail probability estimate and Brownian scale change,
+
+\[
+\volumeformula{\begin{array}{l} P \left(B _ {t _ {n + 1}} - B _ {t _ {n}} > \theta \varphi (t _ {n + 1})\right) = P \left(B _ {1} > \sqrt {\frac {\theta}{t _ {n + 1}}} \varphi (t _ {n + 1})\right) \\ \qquad \qquad \qquad \geq \frac {c ^ {\prime}}{\sqrt {2 \theta \log \log t _ {n + 1}}} e ^ {- \theta \log \log t _ {n + 1}} \\ \qquad \qquad \qquad \geq \frac {c}{\sqrt {\log n}} n ^ {- \theta} \end{array}}\tag{7.46}
+\]
+
+for suitable constants $c, c'$ depending on $\alpha$ and for all $n^2 > (\log \alpha + 1)^{-1}$. It follows from the Borel-Cantelli Lemma (Part II) that with probability one,
+
+\[
+\volumeformula{B _ {t _ {n + 1}} - B _ {t _ {n}} > \theta \varphi (t _ {n + 1}) i. o.}\tag{7.47}
+\]
+
+Also, by (7.44) and replacing $\{B_t : t \geq 0\}$ by the standard Brownian motion $\{-B_t : t \geq 0\}$,
+
+\[
+\volumeformula{\underline {{\lim}} _ {t \rightarrow \infty} \frac {B _ {t}}{\varphi (t)} \geq - 1, a. s.}\tag{7.48}
+\]
+
+Since $t_{n+1} = \alpha t_n > t_n$, we have
+
+\[
+\volumeformula{\frac {B _ {t _ {n + 1}}}{\sqrt {2 t _ {n + 1} \log \log t _ {n + 1}}} = \frac {B _ {t _ {n + 1}} - B _ {t _ {n}}}{\sqrt {2 t _ {n + 1} \log \log t _ {n + 1}}} + \frac {1}{\sqrt {\alpha}} \frac {B _ {t _ {n}}}{\sqrt {2 t _ {n} (\log \log t _ {n} + \log \log \alpha)}}.}\tag{7.49}
+\]
+
+Now, using $(7.47)$ and $(7.48)$, it follows that with probability one,
+
+\[
+\volumeformula{\overline {{\lim}} _ {n \rightarrow \infty} \frac {B _ {t _ {n + 1}}}{\varphi (t _ {n + 1})} \geq \theta - \frac {1}{\sqrt {\alpha}} = \frac {\alpha - 1}{\alpha} - \frac {1}{\sqrt {\alpha}}.}\tag{7.50}
+\]
+
+Since $\alpha > 1$ may be selected arbitrarily large, one has with probability one that
+
+\[
+\volumeformula{\overline {{\lim}} _ {t \to \infty} \frac {B _ {t}}{\varphi (t)} \geq \overline {{\lim}} _ {n \to \infty} \frac {B _ {t _ {n + 1}}}{\varphi (t _ {n + 1})} \geq 1.}\tag{7.51}
+\]
+
+This completes the computation of the limit superior. To get the limit inferior simply replace $\{B_t : t \geq 0\}$ by $\{-B_t : t \geq 0\}$.
+
+\noindent\textbf{Remark 7.10.} An important functional generalization of Khinchine's LIL (Theorem 7.23) was obtained later by Strassen (1964), stated without proof as follows.
+\par
+% Source PDF p. 100
+
+\noindent\textbf{Theorem 7.24.} Let $\{X_{n}:n\geq 1\}$ be an i.i.d. sequence with mean zero and variance one. Then, with probability one, the stochastic process on [0, 1] defined by
+
+% Source PDF p. 101
+
+\[
+\volumeformula{S _ {n} (t) = \frac {S _ {i}}{\sqrt {2 n \log \log n}}, t = \frac {i}{n} (i = 1, \ldots , n), S _ {n} (0) = 0,}
+\]
+
+and linearly interpolated for $t \in [i/n, (i + 1)/n]$, $(i = 0, 1, \ldots, n)$, has its set of limit points (in the uniform topology for C[0, 1]) given by the set of all absolutely continuous functions f on [0, 1] satisfying $f(0) = 0$, and such that $\int_{[0,1]} |f'(t)|^{2} dt \leq 1$.
+
+The ordinary LIL is obtained by taking $f(t) = t$, and $f(t) = -t$, respectively, or any absolutely continuous function f satisfying $f(0) = 0$ and $f(1) = \pm 1$. Since $f(1) = \int_{[0,1]} |f'(t)|^{2} dt \leq 1$, it follows that the latter functions lead to the lim sup and lim inf, respectively, of $S_{n}(1)$, as $n \to \infty$.
+
+As another illustrative application of the strong Markov property one may derive a Cantor-like structure of the random set of zeroes of Brownian motion as follows.
+\par
+% Source PDF p. 101
+
+\noindent\textbf{Proposition 7.25.} With probability one, the set $Z := \{t \geq 0 : B_t = 0\}$ of zeros of the sample path of a one-dimensional standard Brownian motion, starting at 0, is uncountable, closed, and unbounded. Moreover, Z a.s. has Lebesgue measure zero.
+
+\noindent\textbf{Proof.} Let $A_0 = \{\omega \in \Omega : B_t(\omega) = 0 \text{ for infinitely many } t \text{ in every interval } [0, \varepsilon], \varepsilon > 0\}$. The law of iterated logarithm (Theorem 7.23) may be applied to the Brownian motion $W_0 = 0$, $W_t = \sqrt{t} B_{\frac{1}{t}}$, $t > 0$, as $t \downarrow 0$ to obtain $P(A_0) = 1$. Since $t \to B_t(\omega)$ is continuous, $\mathcal{Z}(\omega)$ is closed. Applying the LIL as $t \uparrow \infty$, it follows $\mathcal{Z}(\omega)$ is unbounded a.s.
+
+We will now show that, for 0 < c < d, the probability is zero of the event $A(c, d)$, say, that B has a single zero in $[c, d]$. For this consider the stopping time $\tau := \inf\{t \geq c : B_t = 0\}$. By the strong Markov property, $B_\tau^+$ is a standard Brownian motion, starting at zero. In particular, $\tau$ is a point of accumulation of zeros from the right (a.s.). Also, $P(B_d = 0) = 0$. This implies $P(A(c, d)) = 0$. Considering all pairs of rationals c, d with c < d, it follows that Z has no isolated point outside a set of probability zero. Alternatively, let $\mathcal{Z}_1(\omega)$ denote the set of zeros of a sample path $\omega$ of the path $t \to B_t(\omega)$ on $0 \leq t \leq 1$. suppose there is a subset $F \in F$ such that $P(F) = \delta > 0$ and for each $\omega \in F$ there exists an isolated zero $z(\omega)$ of $\mathcal{Z}_1(\omega)$. Then there exists $\ell > 0$ such that the probability of the length of an open interval with center $z(\omega)$, free of other zeros, being larger than $\ell$ has a positive probability. This would imply if $(0, 1)$ is divided into $[3/\ell]$ subintervals of equal length, then, with positive probability, one of these intervals contains isolated zeros of $Z_1$. Finally, for each T > 0 let $H_T = \{(t, \omega) : 0 \leq t \leq T, B_t(\omega) = 0\} \subset [0, T] \times \Omega$. By Fubini's theorem, denoting the Lebesgue measure on $[0, \infty)$ by m, one has
+
+\[
+\volumeformula{\begin{array}{c} (m \times P) (H _ {T}) = \int_ {0} ^ {T} \left\{\int_ {\Omega} \mathbf {1} _ {\{\omega : B _ {t} (\omega) = 0 \}} P (d \omega) \right\} d t \\ = \int_ {0} ^ {T} P (B _ {t} = 0) d t = 0, \end{array}}
+\]
+
+% Source PDF p. 102
+
+so that, $m(\{t \in [0, T] : B_t(\omega) = 0\}) = 0$ for P-almost all $\omega$.
+
+The following distributions can be obtained as a rather direct consequence of the Markov property for Brownian notion.
+\par
+% Source PDF p. 102
+
+\noindent\textbf{Proposition 7.26} (Inverse Trigonometric Laws for First and Last Zeroes of Brownian Motion). Let $S := \sup\{t \leq 1 : B_t = 0\}$, and $T := \inf\{t \geq 1 : B_t = 0\}$. Then, $S$ has the arcsine pdf $\frac{1}{\pi \sqrt{s(1-s)}}, 0 < s < 1$, and $T$ has pdf $\frac{1}{\pi t \sqrt{t-1}}, t > 1$.
+
+\noindent\textbf{Proof.} Conditionally given $B_{u}, u \leq s \leq 1$, the event $[S \leq s]$ is equivalent to there being no zero in the time from s to 1 for the process restarting from $B_{s}$. So,
+
+\[
+\volumeformula{\begin{array}{l} P (S \leq s) \\ = \mathbb {E} P (S \leq s | B _ {u}, u \leq s) \\ = \mathbb {E} P _ {B _ {s}} (\tau_ {0} > 1 - s) \\ = \int_ {- \infty} ^ {\infty} P _ {x} (\tau_ {0} > 1 - s) P (B _ {s} \in d x) \\ = \int_ {- \infty} ^ {\infty} P _ {x} (\tau_ {0} > 1 - s) g _ {s} (x) d x \\ = \frac {1}{\pi} \int_ {0} ^ {s} (1 - t) ^ {- \frac {1}{2}} t ^ {- \frac {1}{2}} d t, \end{array}}
+\]
+
+where $g_{s}(x)$ is the Gaussian density of $B_{s}$ having mean zero and variance s, and $\tau_{0}$ denotes the first passage time to 0 for standard Brownian motion started at x under $P_{x}$. By symmetry, the distribution of the hitting time at 0 starting from x coincides with the distribution of the hitting time of x starting from 0, i.e., with pdf $t \to \frac{|x|}{\sqrt{2\pi}}t^{-\frac{3}{2}}e^{-\frac{x^{2}}{2t}}, t > 0$. The details of the calculus are left as Exercise 12. Similarly, for the distribution of T one has
+
+\[
+\volumeformula{\begin{array}{l} P (T > t) \\ \quad = \mathbb {E} P (T > t | B _ {u}, u \leq 1) \\ \quad = \mathbb {E} P _ {B _ {1}} (\tau_ {0} > t - 1) \\ \quad = \int_ {- \infty} ^ {\infty} P _ {x} (\tau_ {0} > t - 1) g _ {1} (x) d x \\ \quad = \int_ {t} ^ {\infty} \frac {1}{\pi s \sqrt {s - 1}} d s. \end{array}}
+\]
+
+\noindent\textbf{Remark 7.11.} In anticipation of the previously cited Lévy-Skorokhod formula for the present context, one may show that $S^{*} = \arg\max B_{t}, 0 \leq t \leq 1$ is well-defined unique solution to $R_{S^{*}} = M_{S^{*}} - B_{S^{*}} = 0$. So, using the Lévy-Skorokhod formula, the zeroes of $R_{t}$ are distributed as the zeroes of $|B_{t}|$ which, in turn are also the zeroes of $B_{t}$. Thus $S^{*}$ is distributed as S, the last zero of B before t = 1, and therefore has the arcsine distribution.
+
+% Source PDF p. 103
+
+The following general consequence of the Markov property can also be useful in the analysis of the (infinitesimal) fine scale structure of Brownian motion and may be viewed as a corollary to Proposition 7.6. As a consequence, for example, one sees that for any given function $\varphi(t)$, t > 0, the event
+
+\[
+\volumeformula{D _ {\varphi} := \left[ B _ {t} <   \varphi (t) \text {   for   all   sufficiently   small   } t \right]}\tag{7.52}
+\]
+
+will certainly occur or is certain not to occur, i.e., for almost every sample path $\omega \in C[0, \infty)$ there is an $\bar{t}(\omega)$ such that $B_{t} < \varphi(t)$ for all $t > \bar{t}$. Functions $\varphi$ for which $P(D_{\varphi}) = 1$ are said to belong to the upper class at the origin;\textsuperscript{7} see Exercise 20. Note that by a time-inversion this translates to behavior of Brownian motion at infinity as well; see Exercise 20 for the corresponding notion of upper class at infinity.
+\par
+% Source PDF p. 103
+
+\noindent\textbf{Proposition 7.27} (Blumenthal's Zero-One Law). With the notation of Proposition 7.6,
+
+\[
+\volumeformula{P (A) = 0 \text {   or   } 1 \quad \forall A \in \mathcal {F} _ {0 +}.}\tag{7.53}
+\]
+
+\noindent\textbf{Proof.} It follows from (the proof of) Proposition 7.6 that $\mathcal{F}_{s+}$ is independent of $\sigma\{B_{t+s}-B_s:t\geq0\}\forall s\geq0$. Set $s=0$ to conclude that $\mathcal{F}_{0+}$ is independent of $\sigma(B_t:t\geq0)\supset\mathcal{F}_{0+}$. Thus $\mathcal{F}_{0+}$ is independent of $\mathcal{F}_{0+}$ so that $\forall A\in\mathcal{F}_{0+}$ one has $P(A)\equiv P(A\cap A)=P(A)\cdot P(A)$.
+\par
+

@@ -1,0 +1,58 @@
+\section*{Finite Summation.}\addcontentsline{toc}{section}{Finite Summation.}
+% Source PDF p. 167
+
+The Gosper-Zeilberger algorithm can also be used to sum over a specified range, as in the following example.
+
+% Source PDF p. 168
+
+\textbf{Example.} We want to compute $s_{n}(z) = \sum_{k=0}^{n} \binom{n+k}{k} z^{k}$. Elimination will not work, since $\binom{n+k}{k}$ does not become eventually 0. Let us try our new approach with $S(N, n) = t_{0}(n) + t_{1}(n)N$. We obtain
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \begin{array}{c} H (n, k) = t _ {0} \binom {n + k} {k} z ^ {k} + t _ {1} \binom {n + 1 + k} {k} z ^ {k} \\ = \binom {n + k} {k} \frac {z ^ {k}}{n + 1} \big (\underbrace {(n + 1) t _ {0} + (n + 1 + k) t _ {1}} _ {p (k)} \big), \\ \frac {H (n , k)}{H (n , k - 1)} = \frac {p (k)}{p (k - 1)} \frac {n + k}{k} z, q (k) = (n + k) z, r (k) = k, \\ (n + k + 1) z f (k) - k f (k - 1) = (n + 1) t _ {0} + (n + 1 + k) t _ {1}. \end{array}$}
+\]
+
+The functional equation clearly has the solution $f(k) = 1$, $t_{0}(n) = 1$, $t_{1}(n) = z - 1$. So, $S(N, n) = (z - 1)N + I$ is a recurrence operator, leading to $S_{n}(z) = \frac{1}{1-z}S_{n-1}(z)$, and thus with $S_{0}(z) = \frac{1}{1-z}$ to $S_{n}(z) = \frac{1}{(1-z)^{n+1}}$, when we sum over all k. Of course, we have known this expression since Chapter 2, but now we want to compute the finite sum $s_{n}(z)$. Gosper-Zeilberger tells us that
+
+\[
+\adjustbox{max width=.89\linewidth}{$\displaystyle \begin{array}{l} H (n, k) = S (N, n) \binom {n + k} {k} z ^ {k} = \binom {n + k} {k} z ^ {k} + (z - 1) \binom {n + 1 + k} {k} z ^ {k} \\ = G (n, k + 1) - G (n, k), \end{array}$}\tag{4}
+\]
+
+so let us compute the certificate $G(n, k + 1)$. Proceeding as usual, we obtain
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \begin{array}{c} G (n, k + 1) = \frac {H (n , k) q (k + 1)}{p (k)} f (k) = \binom {n + k} {k} z ^ {k + 1} \frac {n + k + 1}{n + 1} \\ = \binom {n + k + 1} {k} z ^ {k + 1}. \end{array}$}
+\]
+
+Summing equation (4) from k = 0 to $k = n + 1$, we get
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle \begin{array}{c} s _ {n} (z) + \binom {2 n + 1} {n + 1} z ^ {n + 1} + (z - 1) s _ {n + 1} (z) = G (n, n + 2) - G (n, 0) \\ = \binom {2 n + 2} {n + 1} z ^ {n + 2}, \end{array}$}
+\]
+
+hence
+
+% Source PDF p. 169
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle s _ {n + 1} (z) = \frac {1}{1 - z} \left[ s _ {n} (z) + (1 - 2 z) \binom {2 n + 1} {n} z ^ {n + 1} \right],$}
+\]
+
+or
+
+\[
+\adjustbox{max width=.89\linewidth}{$\displaystyle s _ {n} (z) = \frac {1}{1 - z} \left[ s _ {n - 1} (z) + (1 - 2 z) \binom {2 n - 1} {n} z ^ {n} \right], s _ {0} (z) = 1.$}\tag{5}
+\]
+
+We immediately see that $s_{n}\left(\frac{1}{2}\right)=2s_{n-1}\left(\frac{1}{2}\right)$, which produces the nice sum $\sum_{k=0}^{n}\binom{n+k}{k}2^{-k}=2^{n}$. And we get a bonus out of (5). Multiplying (5) by $(1-z)^{n}$, we obtain
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle (1 - z) ^ {n} s _ {n} (z) = (1 - z) ^ {n - 1} s _ {n - 1} (z) + (1 - z) ^ {n - 1} (1 - 2 z) \binom {2 n - 1} {n - 1} z ^ {n}.$}
+\]
+
+Unwrapping this recurrence for $(1-z)^{n}s_{n}(z)$, we obtain with some easy manipulations the even nicer identity
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle (1 - z) ^ {n} \sum_ {k = 0} ^ {n} \binom {n + k} {k} z ^ {k} = 1 + \frac {1 - 2 z}{2 - 2 z} \sum_ {k = 1} ^ {n} \binom {2 k} {k} (z (1 - z)) ^ {k}.$}
+\]
+\par
+

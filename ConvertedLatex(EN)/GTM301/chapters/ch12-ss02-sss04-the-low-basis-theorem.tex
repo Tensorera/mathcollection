@@ -1,0 +1,118 @@
+\subsubsection*{The Low Basis Theorem}
+% Source PDF p. 206
+
+If t is a computable perfect tree, then $t(0) \subset t(0,0) \subset t(0,0,0) \subset \ldots$ determines a computable path $f \in [t]$. Finding a path is a more difficult problem if T is not perfect.
+\par
+% Source PDF p. 206
+
+\noindent\textbf{Proposition 12.25} (König's Lemma) If $T \subseteq 2^{<\mathbb{N}}$ is infinite, then $[T] \neq \emptyset$.
+
+\noindent\textit{Proof} For any $\sigma\in T$, if $\{\tau\in T:\tau\supset\sigma\}$ is infinite, then $\{\tau\in T:\tau\supset\sigma,i\}$ is infinite for i=0,1. We can build $\sigma_{0}\subset\sigma_{1}\subset\cdots\subset\sigma_{n}\subset\ldots$ in T such that $\{\tau\in T:\sigma_{n}\subset\tau\}$ is infinite for all n. Let $\sigma_{0}=\emptyset$. Given $\sigma_{i}$, let $\sigma_{i+1}=\sigma_{i},0$ if $\{\tau\in T:\sigma\subset\tau\}$ is infinite and $\sigma_{i+1}=\sigma_{i},1$ otherwise. Then $f=\bigcup\sigma_{i}\in[T]$.
+
+The path we have chosen here is called the left-most path through T, because whenever it was possible to choose 0 we have done so.
+\par
+% Source PDF p. 206
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 12.26} Show that König's lemma follows from the fact that $2^{\mathbb{N}}$ is compact and that if $C_0 \supseteq C_1 \supseteq \ldots$ are nonempty closed subsets of $2^{\mathbb{N}}$, then $\bigcap C_n \neq \emptyset$.
+
+\end{exercise}
+
+In $2^{<N}$ deciding if $\{\tau\in T:\tau\supset\sigma\}$ is infinite is equivalent to deciding if for all $m>|\tau|$ there is $\tau\in T$ with $\tau\supset\sigma$ and $|\tau|=m$, i.e., for each m we have to check if one of the finitely many strings of length m extending $\sigma$ is in $T$. If $T$ is computable, then this is a $\Pi_1^0$ question which can be answered by $0'$.
+\par
+% Source PDF p. 207
+
+\noindent\textbf{Corollary 12.27} (Kreisel) If $T \subset 2^{<\mathbb{N}}$ is a computable, infinite tree, then there is $f \in [T]$ such that $f \leq_T 0'$.
+
+Let us look at a few examples of computable trees where we would like to be able to find an infinite path.
+\par
+% Source PDF p. 207
+
+\noindent\textbf{Example 12.28} Separating computably enumerable sets.
+
+Suppose $A$ and $B$ are infinite disjoint computably enumerable sets. Let $a_0, a_1, \ldots$ and $b_0, b_1, \ldots$ be computable enumerations of $A$ and $B$, respectively. Let $T = \{\sigma \in 2^{<\mathbb{N}} : \text{if } |\sigma| = m, \text{ then for all } i < m, \text{ if } i \in \{a_0, \ldots, a_m\}, \text{ Then } \sigma_i = 1 \text{ and if } i \in \{b_0, \ldots, b_m\}, \text{ then } \sigma(i) = 0\}$. Then $T$ is an infinite computable tree. If $f \in [T]$, then $A \subseteq \{n : f(n) = 1\}$ and $B \subseteq \{n : f(n) = 0\}$. Thus $[T]$ is the set of all ways to separate $A$ and $B$. By Theorem 11.14 there are computably enumerable sets that cannot be separated by a computable set. In this case $T$ will be an infinite computable tree with no computable paths.
+\par
+% Source PDF p. 207
+
+\noindent\textbf{Example 12.29} Completions of theories.
+
+Let $\Sigma$ be a computable theory in a computable language $\mathcal{L}$. Let $\phi_0, \phi_1, \ldots$ be a computable listing of all $\mathcal{L}$-sentences. For $\sigma \in 2^{<\mathcal{N}}$, let $\Phi_{\sigma}$ be the formula
+
+\[
+\bigwedge_ {\sigma (i) = 1} \phi_ {i} \wedge \bigwedge_ {\sigma (i) = 0} \neg \phi_ {i}.
+\]
+
+The completions of $\Sigma$ correspond to paths through the tree
+
+\[
+T ^ {*} = \{\sigma : T + \Phi_ {\sigma} \text {   is   consistent   } \}.
+\]
+
+Unfortunately, $T^{*}$ may not be computable as we may not be able to computably decide consistency. Luckily, we can replace $T^{*}$ be a computable tree such that $[T] = [T^{*}]$. If $\Sigma + \Phi_{\sigma}$ is inconsistent, $\sigma$ might still be in T, but we will have to make sure $\sigma$ does not extend to an infinite path.
+
+Let $p_0, p_1, \ldots$ be a computable listing of all proofs from $\Sigma$. Let $T = \{\sigma : \text{for all } i < |\sigma|, \text{ and } \tau \subset \sigma \, p_i \text{ is not a proof of } \neg\Phi_\tau\}$. Because $\Sigma$ is consistent, for each $m$ there is $\tau$ of length $m$ such that $\Sigma + \Phi_\tau$ is consistent. Thus $T$ is infinite. If $f \in [T]$, let $\Gamma = \{\phi_i : f(i) = 1\} \cup \{\neg\phi_i : f(i) = 0\}$. Note that for all $i$ at least one of $\phi_i, \neg\phi_i$ is in $\Gamma$. Suppose $\Sigma \cap \Gamma$ is inconsistent. Then there is $n$ such that $\Sigma \cap \Phi_{f|n}$ is inconsistent. Let $p_m$ be a proof of $\Sigma \vdash \neg\Phi_{f|n}$. But then $f | \max(m, n) \notin T$, contradicting that $f \in [T]$. Thus $\Sigma \cap \Gamma$ is consistent. In particular, if $\phi_i \in \Sigma$, we must have $\phi_i \in \Gamma$. Thus $\Sigma \subseteq \Gamma$. It follows that $\Gamma$ is a consistent completion of $\Sigma$. Moreover, if $\Gamma_1$ is a consistent completion of $\Sigma$ and $f(i) = 1$ if and only if $\phi \in \Gamma_1$, then $f \in [T]$. Thus $[T]$ corresponds exactly to the completions of $\Sigma$.
+
+% Source PDF p. 208
+
+Finding paths through $T$ is particularly interesting when $\Sigma$ is PA, the axioms of Peano Arithmetic. In Part IV we will prove that PA has no computable completions and that true arithmetic $\mathrm{Th}(\mathbb{N})$ has Turing degree $0^{(\omega)}$. Nevertheless, Corollary 12.27 tell us that there are completions of PA computable in $0'$. The next result will show us there are even simpler completions.
+
+Jockusch and Soare [40] proved that for computable infinite trees on $2^{<\mathbb{N}}$, even if there is no computable path, there is always a path well below $0'$.
+\par
+% Source PDF p. 208
+
+\noindent\textbf{Theorem 12.30} (Low Basis Theorem) If $T \subseteq 2^{<\mathbb{N}}$ is an infinite tree, then there is $f \in [T]$ such that $f' = 0'.^5$
+
+\noindent\textit{Proof} We build a sequence of trees $T = T_0 \supseteq T_1 \supseteq T_2 \supseteq \ldots$ and will take $f \in \cap [T_n]$.
+
+Let $T_0 = T$. Suppose we are given $T_e$. We will choose $T_{e+1}$ such that either $\phi_e^f(e) \uparrow$ for all $f \in [T_{e+1}]$ or $\phi_e^f(e) \downarrow$ for all $f \in [T_{e+1}]$.
+
+Let $U_{e} = \{\sigma \in 2^{<\mathbb{N}} : \phi_{e}^{\sigma}(e) \text{ do not halt by stage } |\sigma|\}$. Then $U_{e}$ is computable, and if $\sigma \in U_{e}$ and $\tau \subseteq \sigma$, then $\tau \in U_{e}$. Thus $U_{e}$ is a tree.
+
+Case 1: $U_{e} \cap T_{e}$ is infinite.
+
+In this case let $T_{e+1} = T_e \cap U_e$. If $f \in [T]$, then $\phi_e^f(e) \uparrow$. If $\phi_e^f(e) \downarrow$ at stage $s$, making only queries about $f|m$, and $\sigma = f| \max(s, m)$, then $\sigma \notin U_e$.
+
+Case 2: $U_{e}\cap T_{e}$ is finite.
+
+Let $T_{e+1} = T_e$. If $f \in [T_e]$, then there is $n$ such that $f|n \notin U_e$. But then $\phi_e^{f|n}(e) \downarrow$. Thus $\phi_e^f(n) \downarrow$.
+
+We can decide using $0'$ if we are in case 1 or case 2. Thus we can build $T_0, T_1, \ldots$ computably in $0'$.
+
+By the compactness of $2^{<\mathbb{N}}$, there is $f \in \bigcap [T_n]$. We claim that $f' \leq 0'$. But
+
+\[
+\phi_ {e} (e) ^ {f} \downarrow \Leftrightarrow T _ {e} \cap U _ {e} \text { is   finite }
+\]
+
+$\Leftrightarrow$ for some $n$, there is no sequence of length $n$ in $T_e \cap U_e$.
+
+Thus $0'$ can decide if $e \in f'$.
+
+We say that $A$ is low if $A' = 0'$. Theorem 12.30 is one way to prove that there are non-computable low sets.
+
+% OCR page-note fragment: $Y\cap X\neq \emptyset$
+
+% OCR page-note fragment: $2^{\mathbb{N}}$
+
+% OCR page-note fragment: $Y\in \mathcal{C}$
+
+% OCR page-note fragment: $X\subset 2^{\mathbb{N}}$
+
+% OCR page-note fragment: $[T_n] \subseteq N_{\sigma_n}$
+
+% OCR page-note fragment: $T_{n}$
+
+% OCR page-note fragment: $\sigma_{n}$
+
+% OCR page-note fragment: $\left|\sigma_{n}\right| \geq n$
+
+% OCR page-note fragment: $f = \bigcup \sigma_{n}$
+
+% OCR page-note fragment: $[T_n]$
+
+\footnotetext[5]{If C is a collection of subsets of $2^{N}$ and $X \subset 2^{N}$, we say that X is a basis for C if $Y \cap X \neq \emptyset$ for all $Y \in C$. The Low Basis Theorem asserts that the low sets are a basis for the collection of sets of paths through computable trees.}
+
+\footnotetext[6]{Alternatively, we could make sure that for each tree $T_{n}$, there is $\sigma_{n}$ with $|\sigma_{n}| \geq n$ such that $[T_{n}] \subseteq N_{\sigma_{n}}$. In which case $f = \bigcup \sigma_{n}$ is the unique element of $[T_{n}]$.}
+\par
+

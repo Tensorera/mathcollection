@@ -1,0 +1,283 @@
+\section*{12.1 Complexity of Arithmetic Computations}\addcontentsline{toc}{section}{12.1 Complexity of Arithmetic Computations}
+% Source PDF p. 248
+
+To begin, let us analyze the basic arithmetic operations. A computer may seem to take no time at all to carry out a simple calculation, but in fact computer calculations run in a time that is approximately proportional to the number of bit operations required. Computers work in binary so instead of expressing integers in decimal notation, we use their binary equivalents: Just as the string of decimal digits $a_{k}a_{k-1}\cdots a_{0}$ is used to denote the integer
+
+\[
+a _ {0} + 1 0 a _ {1} + \dots + 1 0 ^ {k} a _ {k},
+\]
+
+a string of binary (zero-one) digits $b_{k}b_{k-1}\cdots b_{0}$ denotes the integer
+
+\[
+b _ {0} + 2 b _ {1} + \dots + 2 ^ {k} b _ {k}.
+\]
+
+The first few binary numbers are shown in Table 12.1.
+
+Arithmetic in binary is carried out as usual. For example, the long multiplication $120 \cdot 30 = 3600$ becomes
+
+% Source PDF p. 249
+
+\begin{center}\small\begin{tabular}{ll}\toprule
+Decimal number & Binary equivalent \\
+1 & 1 \\
+2 & 10 \\
+3 & 11 \\
+4 & 100 \\
+5 & 101 \\
+6 & 110 \\
+7 & 111 \\
+\bottomrule\end{tabular}\end{center}
+
+\textbf{Table 12.1.} Binary numbers.
+
+\[
+1 1 1 1 0 0 0 \times 1 1 1 1 0 = 1 1 1 0 0 0 0 1 0 0 0 0
+\]
+
+by the calculation shown in Figure 12.1.
+
+Notice that this only involves the repetition of a simple basic operation: Add a binary digit 0 or 1 to a binary digit 0 or 1 and output a 0 or a 1 with a carry of a 0 or a 1 to the next column. This bit operation (bit is an abbreviation of binary digit),
+
+\[
+0 + 0 \rightarrow 0, \quad 1 + 0 \rightarrow 1, \quad 0 + 1 \rightarrow 1, \quad 1 + 1 \rightarrow 0 \text {carry} 1,
+\]
+
+is the building block from which many arithmetic operations can be built. It will be useful to allow a carried digit to be included; for example, 1 plus 1 with a carried digit 1 outputs 1 and a carried 1 in one operation.
+
+\begin{center}\small\begin{tabular}{ll}\toprule
+\multicolumn{2}{c}{1 1 1 1 0 0 0} \\
+\multicolumn{2}{c}{1 1 1 1 0 ×} \\
+1 1 1 1 0 0 0 &  \\
+1 1 1 1 0 0 0 & + \\
+1 1 1 1 0 0 0 & + \\
+1 1 1 1 0 0 0 & + \\
+\multicolumn{2}{c}{1 1 1 0 0 0 0 1 0 0 0 0} \\
+\bottomrule\end{tabular}\end{center}
+
+\textbf{Figure 12.1.} Binary multiplication.
+\par
+% Source PDF p. 249
+
+\textbf{Definition 12.1.} A bit operation is the process of adding or subtracting two binary digits, taking account of any carried or borrowed digits, and outputting an answer and a carry or a borrow.
+
+Now consider the problem of adding two numbers m and n presented in decimal form, outputting the sum in binary. There are two steps to carry out.
+
+1. Convert m and n to binary. Without loss of generality, assume that m has k bits and n has $\ell$ bits with $k \geqslant \ell$.
+
+% Source PDF p. 250
+
+2. Add the two numbers. Notice that no more than $(k+1)$ bit operations will be required.
+\par
+% Source PDF p. 250
+
+\textbf{Definition 12.2.} The complexity C of an arithmetic calculation is the number of bit operations required to carry it out.
+
+The complexity of a calculation is an upper bound on the time it will take to run on a computer.
+
+Thus
+
+\[
+\mathsf {C} (\text { add   a } k \text {-bit   number   to   an } \ell \text {-bit   number }) \leqslant k + 1 \text { if } k \geqslant \ell .
+\]
+\par
+% Source PDF p. 250
+
+\textbf{Example 12.3.} The calculation $23 + 7 = 30$ in binary takes five bit operations:
+
+\[
+\begin{array}{c} 1   0   1   1   1 \\ \underline {{1   1   1 +}} \end{array}
+\]
+
+\[
+\texttt {1 1 1 1 0}
+\]
+
+Recall the following notation for functions $f, g : N \to R$. We say that
+
+\[
+f = \mathrm{O} (g) \text { or } f (x) = \mathrm{O} (g (x))
+\]
+
+if there is a constant $C \geqslant 0$ with
+
+\[
+f (x) \leqslant C g (x) \text {   for   all   } x \in \mathbb {N}.
+\]
+
+This is particularly convenient for complexity calculations because it is only an upper bound: $\mathsf{C} = \mathsf{O}(g)$ is a true statement as soon as we find an algorithm that runs in g bit operations, even if we have missed an ingenious algorithm that runs much faster. Finding lower bounds for the complexity of a calculation is a more subtle problem that we do not touch on here.
+\par
+% Source PDF p. 250
+
+\textbf{Lemma 12.4.} For $k \geqslant \ell$,
+
+\[
+\mathrm{C} (\text { add   a } k \text {-bit   number   to   an } \ell \text {-bit   number }) = \mathrm{O} (k).
+\]
+
+Subtracting one number from another has the same complexity.
+\par
+% Source PDF p. 250
+
+\textbf{Lemma 12.5.} For $k \geqslant \ell$,
+
+\[
+\mathsf {C} (\text { subtract   an } \ell \text {-bit   number   from   a } k \text {-bit   number }) = \mathrm{O} (k).
+\]
+\par
+% Source PDF p. 250
+
+\textbf{Lemma 12.6.} For $k \geqslant \ell$,
+
+\[
+\mathsf {C} (\text { multiply   a } k \text {-bit   number   by   an } \ell \text {-bit   number }) = \mathrm{O} (k ^ {2}).
+\]
+
+% Source PDF p. 251
+
+\begin{center}\includegraphics[width=.72\linewidth,height=.42\textheight,keepaspectratio]{images/1693a54224da091e9924dc526a4b7bab4ed4161ee2c1ee20c257fd0925e01682.jpg}\end{center}
+
+\textbf{Figure 12.2.} Multiplying a k-bit number by an $\ell$ -bit number.
+
+PROOF. Notice that all we need is an upper bound for the number of bit operations required. The long multiplication can be done in the shape shown in Figure 12.2, with arbitrary bits denoted *. We have the following upper bounds. There are no more than $(k+2)$ operations needed to add the lowest two rows, resulting in an integer with no more than $(k+2)$ bits. Adding this to the third lowest row requires no more than $(k+3)$ bit operations, resulting in an integer with no more than $(k+3)$ bits, and so on. The total number of bit operations does not exceed
+
+\[
+\begin{array}{c} (k + 2) + (k + 3) + \dots + (\ell + k + 1) \leqslant k (\ell + k + 1) \\ \leqslant k (2 k + 1) = \mathrm{O} (k ^ {2}). \end{array}
+\]
+
+Dividing one integer by another results in a rational number. In arithmetic, we are primarily interested in integer operations, so division means finding the quotient and remainder.
+\par
+% Source PDF p. 251
+
+\textbf{Lemma 12.7.} For $k \geqslant \ell$,
+
+\[
+\mathsf {C} (\text { divide   a } k \text {-bit   number   by   an } \ell \text {-bit   number }) = \mathrm{O} (k ^ {2}).
+\]
+
+PROOF. This calculation amounts to repeatedly subtracting an $\ell$ -bit number from a k-bit number and testing to see if the answer is less than the $\ell$ -bit number. By Lemma 12.5, this takes no more than $k\mathrm{O}(k)=\mathrm{O}(k^{2})$ bit operations.
+\par
+% Source PDF p. 251
+
+\par\medskip\noindent\textbf{12.1.1 Improving Complexity Estimates}\par
+
+We have been considering only the most obvious methods for doing arithmetic. It is possible to speed up these basic algorithms considerably. For example, Lemma 12.6 says that
+
+% Source PDF p. 252
+
+\[
+\mathsf {C} (\text { multiply   a } k \text {-bit   number   by   a } k \text {-bit   number }) = \mathrm{O} (k ^ {2}).
+\]
+
+Using a different algorithm to do the multiplying allows complexity
+
+\[
+\mathrm{O} (k \cdot \log k \cdot \log \log k \cdot \log \log \log k).
+\]
+
+We will not prove any sophisticated results of this kind, but some indication of how even simple algorithms can be improved is given by the following result.
+\par
+% Source PDF p. 252
+
+\textbf{Theorem 12.8.} C(multiply a k-bit number by a k-bit number) = O( $k^{1.59}$ ).
+
+PROOF. This relies on chopping up the integers m and n to be multiplied in a clever way (as all these methods do). Assume for simplicity that k is even. If m has k bits, then we can write
+
+\[
+m = a \cdot 2 ^ {k / 2} + b,
+\]
+
+where a and b have at most k/2 bits. Similarly,
+
+\[
+n = c \cdot 2 ^ {k / 2} + d,
+\]
+
+where c and d have at most k/2 bits.
+
+Then
+
+\[
+\begin{array}{c} m n = a c 2 ^ {k} + (b c + a d) 2 ^ {k / 2} + b d \\ = a c 2 ^ {k} + [ a c + b d - (a - b) (c - d) ] 2 ^ {k / 2} + b d. \end{array}
+\]
+
+We have computed ac, bd, $(a - b)(c - d)$, all of which are approximately half the bit length of m and n. Notice that multiplying by $2^{k}$ really constitutes a shift of binary data and so can be ignored in complexity terms.
+
+Write $\mathsf{C}(k)$ for the complexity of multiplying two k-bit numbers this way. Then
+
+\[
+\mathrm{C} (k) \leqslant 3 \mathrm{C} (k / 2) + \mathrm{O} (k).
+\]
+
+This means that there is a constant $C_{1}$ with
+
+\[
+\mathsf {C} (k) \leqslant 3 \mathsf {C} (k / 2) + C _ {1} k.
+\]
+
+We want to iterate this to find an estimate for $\mathsf{C}(k)$; the danger is that we cannot add $\mathrm{O}(\cdot)$ terms carelessly. If we abuse notation slightly to also write $\mathsf{C}(k)$ for an upper bound of the functions satisfying the relation for real values of k as well as integral values, then
+
+\[
+\begin{array}{l} \mathsf {C} (k) \leqslant 3 \mathsf {C} (k / 2) + C _ {1} k \\ \quad \leqslant 3 \left(3 \mathsf {C} (k / 2 ^ {2}) + C _ {1} (k / 2)\right) + C _ {1} k \\ \quad \leqslant 3 ^ {2} \mathsf {C} (k / 2 ^ {2}) + (1 + 3 / 2) C _ {1} k \\ \quad \vdots \\ \quad \leqslant 3 ^ {r} \mathsf {C} (k / 2 ^ {r}) + (1 + 3 / 2 + \dots + (3 / 2) ^ {r - 1}) \text {for all} r \geqslant 1, \end{array}
+\]
+
+% Source PDF p. 253
+
+SO
+
+\[
+\mathsf {C} (k) \leqslant 3 ^ {r} \mathsf {C} (k / 2 ^ {r}) + C _ {2} k (3 / 2) ^ {r} \text {   for   all   } r \geqslant 1.
+\]
+
+Choose $r$ so large that $k / 2^r \leqslant 1$; that is, $r = \log k / \log 2$. It follows that
+
+\[
+\begin{array}{r l} \mathsf {C} (k) & = \mathrm{O} \Big (3 ^ {\log k / \log 2} \Big) \\ & = \mathrm{O} \Big (k ^ {\log 3 / \log 2} \Big) \\ & = \mathrm{O} \big (k ^ {1. 5 9} \big). \end{array}
+\]
+
+\ensuremath{\square}
+\par
+% Source PDF p. 253
+
+\par\medskip\noindent\textbf{12.1.2 Polynomial Complexity}\par
+
+All the complexity calculations so far have involved the number of bits in the numbers. Sometimes it is useful to relate this to the size of the numbers in the usual sense. If n has bit length k, then
+
+\[
+2 ^ {k - 1} \leqslant n \leqslant 1 + 2 + \dots + 2 ^ {k - 1} = 2 ^ {k} - 1 \leqslant 2 ^ {k},
+\]
+
+SO
+
+\[
+(k - 1) \log 2 \leqslant \log n \leqslant k \log 2.
+\]
+
+This means that $\log n$ is interchangeable with k in all O-estimates. For example,
+
+\[
+\mathsf {C} (\text { multiply } m \text { by } n) = \mathrm{O} (\log m \cdot \log n).
+\]
+
+The complexity estimates above have been logarithmic in the input variables. In general, a computation involving numbers $n_{1},\ldots,n_{r}$ is said to have polynomial complexity (or to be a polynomial time calculation) if its complexity satisfies
+
+\[
+\mathsf {C} = \mathrm{O} \big ((\log n _ {1}) ^ {d _ {1}} \dots (\log n _ {r}) ^ {d _ {r}} \big),
+\]
+
+where the $d_{i}$ are integers. As a rule of thumb, polynomial complexity estimates are considered computationally feasible for large values of the variables. Of course, in practice, the constant hidden in the O notation will influence the running time. For practical implementation, it is desirable to make this as small as possible. We do not touch on such issues here.
+
+There are several quite basic arithmetic problems that are believed not to be solvable in polynomial time, and this complexity is used in cryptography.
+\par
+% Source PDF p. 253
+
+\textbf{Example 12.9.} [THE KNAPSACK PROBLEM] Given natural numbers $n_1, \ldots, n_d$ and $N$, decide if there is a subset $I$ of the index set $\{1, 2, \ldots, d\}$ with the property that
+
+\[
+\sum_ {i \in I} n _ {i} = N.
+\]
+
+The most naïve approach is to simply try all the subsets, and there are $2^{d}$ of them. No algorithm is known to decide this problem in polynomial time.
+\par
+

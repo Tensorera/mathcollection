@@ -1,0 +1,40 @@
+\section*{2.11 Modeling Disjunctions}\addcontentsline{toc}{section}{2.11 Modeling Disjunctions}
+% Source PDF p. 83
+
+Many applications have disjunctive constraints. For example, when scheduling jobs on a machine, we might need to model that either job i is scheduled before job j or vice versa; if $p_{i}$ and $p_{j}$ denote the processing times of these two jobs on the machine, we then need a constraint stating that the starting times $t_{i}$ and $t_{j}$ of jobs i and j satisfy $t_{j} \geq t_{i} + p_{i}$ or $t_{i} \geq t_{j} + p_{j}$. In such applications, the feasible solutions lie in the union of two or more polyhedra.
+
+In this section, the goal is to model that a point belongs to the union of k polytopes in $R^{n}$, namely bounded sets of the form
+
+\[
+\begin{array}{c} A _ {i} y \leq b _ {i} \\ 0 \leq y \leq u _ {i}, \end{array}\tag{2.20}
+\]
+
+for $i = 1, \ldots, k$. The same modeling question is more complicated for unbounded polyhedra and will be discussed in Sect. 4.9.
+
+A way to model the union of k polytopes in $R^{n}$ is to introduce k variables $x_{i} \in \{0,1\}$, indicating whether y is in the ith polytope, and k vectors of variables $y_{i} \in R^{n}$. The vector $y \in R^{n}$ belongs to the union of the k polytopes (2.20) if and only if
+
+% Source PDF p. 84
+
+\[
+\begin{array}{r c l} \sum_ {i = 1} ^ {k} y _ {i} & = & y \\ A _ {i} y _ {i} & \leq & b _ {i} x _ {i} \qquad i = 1, \ldots , k \\ 0 \leq y _ {i} & \leq & u _ {i} x _ {i} \qquad i = 1, \ldots , k \\ \sum_ {i = 1} ^ {k} x _ {i} & = & 1 \\ x \in \{0, 1 \} ^ {k}. \end{array}\tag{2.21}
+\]
+
+The next proposition shows that formulation $(2.21)$ is perfect in the sense that the convex hull of its solutions is simply obtained by dropping the integrality restriction.
+\par
+% Source PDF p. 84
+
+\textbf{Proposition 2.6.} The convex hull of solutions to (2.21) is
+
+\[
+\begin{array}{r c l} \sum_ {i = 1} ^ {k} y _ {i} & = & y \\ A _ {i} y _ {i} & \leq & b _ {i} x _ {i} \qquad i = 1, \ldots , k \\ 0 \leq y _ {i} & \leq & u _ {i} x _ {i} \qquad i = 1, \ldots , k \\ \sum_ {i = 1} ^ {k} x _ {i} & = & 1 \\ x \in [ 0, 1 ] ^ {k}. \end{array}
+\]
+
+\emph{Proof.} Let $P \subset R^{n} \times R^{kn} \times R^{k}$ be the polytope given in the statement of the proposition. It suffices to show that any point $\bar{z} := (\bar{y}, \bar{y}_{1}, \ldots, \bar{y}_{k}, \bar{x}_{1}, \ldots, \bar{x}_{k})$ in P is a convex combination of solutions to (2.21). For t such that $\bar{x}_{t} \neq 0$, define the point $z^{t} = (y^{t}, y_{1}^{t}, \ldots, y_{k}^{t}, x_{1}^{t}, \ldots, x_{k}^{t})$ where
+
+\[
+y ^ {t} := \frac {\bar {y} _ {t}}{\bar {x} _ {t}}, \qquad y _ {i} ^ {t} := \left\{ \begin{array}{l l} \frac {\bar {y} _ {t}}{\bar {x} _ {t}} & \text {for i = t}, \\ 0 & \text {otherwise}, \end{array} \right. \qquad x _ {i} ^ {t} := \left\{ \begin{array}{l l} 1 & \text {for i = t}, \\ 0 & \text {otherwise}. \end{array} \right.
+\]
+
+The $z^{t}$ s are solutions of (2.21). We claim that $\bar{z}$ is a convex combination of these points, namely $\bar{z} = \sum_{t: \bar{x}_{t} \neq 0} \bar{x}_{t} z^{t}$. To see this, observe first that $\bar{y} = \sum \bar{y}_{i} = \sum_{t: \bar{x}_{t} \neq 0} \bar{y}_{t} = \sum_{t: \bar{x}_{t} \neq 0} \bar{x}_{t} y^{t}$. Second, note that when $\bar{x}_{i} \neq 0$ we have $\bar{y}_{i} = \sum_{t: \bar{x}_{t} \neq 0} \bar{x}_{t} y_{i}^{t}$. This equality also holds when $\bar{x}_{i} = 0$ because then $\bar{y}_{i} = 0$ and $y_{i}^{t} = 0$ for all t such that $\bar{x}_{t} \neq 0$. Finally $\bar{x}_{i} = \sum_{t: \bar{x}_{t} \neq 0} \bar{x}_{t} x_{i}^{t}$ for $i = 1, \ldots, k$.
+\par
+

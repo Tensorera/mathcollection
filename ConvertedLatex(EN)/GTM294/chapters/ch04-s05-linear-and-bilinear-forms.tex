@@ -1,0 +1,226 @@
+\section*{4.5 Linear and bilinear forms}\addcontentsline{toc}{section}{4.5 Linear and bilinear forms}
+% Source PDF p. 146
+
+In this section we will introduce two efficient tools for the mathematical analysis of partial differential equations: the theorem of Riesz–Fréchet and the Lax–Milgram theorem. To simplify matters, and since we will almost exclusively be interested in real partial differential equations, we will always take our underlying field to be K = R, even though the results continue to hold with minimal modifications for K = C.
+
+Let H be a real Hilbert space. A linear form, also known as a (linear) functional, is a linear mapping $\varphi: H \to R$. It can be shown that it is continuous if and only if it is bounded in the sense that there is a constant $c \geq 0$ such that
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+| \varphi (v) | \leq c \| v \| \quad \text { for   all } v \in H.
+$}\tag{4.3}
+\]
+
+In this case we set
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\| \varphi \| := \inf \{c \geq 0: | \varphi (v) | \leq c \| v \| \text {   for   all   } v \in H \};
+$}
+\]
+
+then clearly $|\varphi(v)| \leq \|\varphi\| \|v\|$ for all $v \in H$. We denote the set of all continuous linear forms on H by $H'$. This set is a vector space with respect to pointwise addition and scalar multiplication: for example, if $\varphi, \psi \in H'$, then $\varphi + \psi$ is the mapping from H to R defined by $(\varphi + \psi)(v) = \varphi(v) + \psi(v)$, and so on. We refer to $H'$ as the dual space of H.
+\par
+% Source PDF p. 146
+
+\textbf{Example 4.20} Let $u \in H$ be fixed. Then $\varphi(v) := (u, v)$, $v \in H$, defines a continuous linear form $\varphi$ on H, and moreover $\|\varphi\| = \|u\|$.
+
+Proof The linearity of $\varphi$ follows from the bilinearity of the inner product. The Cauchy-Schwarz inequality $|\varphi(v)| = |(u,v)| \leq \|u\| \|v\|$, $v \in H$, implies that $\varphi$ is continuous and $\|\varphi\| \leq \|u\|$. But $\|u\|^2 = (u,u) = \varphi(u)$ implies that $\|\varphi\| \geq \|u\|$.
+
+The following theorem shows that every continuous linear form on H can be represented by taking the inner product with a given element of H, as in Example 4.20.
+\par
+% Source PDF p. 146
+
+\textbf{Theorem 4.21} (Riesz–Fréchet) Let $\varphi: H \to \mathbb{R}$ be a continuous linear form. Then there exists a unique $u \in H$ such that $\varphi(v) = (u, v)$ for all $v \in H$.
+
+Proof We establish existence and uniqueness of such a $u \in H$ separately.
+
+Uniqueness: This is a consequence of the positive definiteness of the inner product: let $u_{1}, u_{2} \in H$ be such that $(u_{1}, v) = (u_{2}, v)$ for all $v \in H$. With the choice $v = u_{1} - u_{2}$, this means that $\|u_{1} - u_{2}\|^{2} = (u_{1} - u_{2}, v) = 0$, whence $u_{1} = u_{2}$.
+
+Existence: If $\varphi = 0$ (that is, $\varphi(v) = 0$ for all $v \in H$), then we choose u = 0. We may thus assume that $\varphi \neq 0$. Then its kernel $\ker \varphi := \{v \in H : \varphi(v) = 0\}$ is not equal to H. Since $\ker \varphi$ is a closed subspace of H, it follows from the projection theorem that $(\ker \varphi)^{\perp} \neq \{0\}$. We may thus choose $u_{1} \in (\ker \varphi)^{\perp}$ with $u_{1} \neq 0$; without loss of generality, we suppose that $\varphi(u_1) = 1$ (otherwise we multiply $u_1$ by a suitable scalar). For $v \in H$ arbitrary, by definition of $(\ker \varphi)^\perp$ we have $v - \varphi(v)u_1 \in \ker \varphi$. Hence $v - \varphi(v)u_1$ is orthogonal to $u_1$, that is, $(v - \varphi(v)u_1, u_1) = 0$. It follows that $(v, u_1) = \varphi(v)\|u_1\|^2$. If we choose $u := \|u_1\|^{-2}u_1$, then we conclude that $\varphi(v) = \|u_1\|^{-2}(v, u_1) = (v, u) = (u, v)$ for all $v \in H$.
+
+% Source PDF p. 147
+
+\textbf{Remark 4.22} This theorem is also sometimes known as the Riesz representation theorem; the unique element $u = u(\varphi)$ is sometimes called the Riesz representative of $\varphi$. There are however other representation theorems named after Riesz; see Theorem 7.10. To avoid ambiguity, we will always use the name theorem of Riesz–Fréchet for Theorem 4.21 (which is also historically justified).
+
+Next we wish to generalize the theorem of Riesz–Fréchet to non-symmetric bilinear forms; this will greatly expand the number of partial differential equations to which the theorem can be applied to establish existence and uniqueness of solutions. For the generalization, we need to replace the inner product by a more general bilinear form. We will usually denote the domain of definition of such a bilinear form by V; in what follows, we will thus take V to be a real Hilbert space. A bilinear form is thus a mapping $a : V \times V \to R$ such that
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\begin{array}{l} a (\alpha u _ {1} + \beta u _ {2}, v) = \alpha a (u _ {1}, v) + \beta a (u _ {2}, v), \\ a (v, \alpha u _ {1} + \beta u _ {2}) = \alpha a (v, u _ {1}) + \beta a (v, u _ {2}) \end{array}
+$}
+\]
+
+for all $u_{1}, u_{2}, v \in V$ and all $\alpha, \beta \in R$. We thus demand that the mappings $a(\cdot, v)$ and $a(v, \cdot): V \to \mathbb{R}$ be linear for each $v \in V$. A bilinear form is said to be continuous if $\lim_{n \to \infty} a(u_n, v_n) = a(u, v)$ whenever $\lim_{n \to \infty} u_n = u$ and $\lim_{n \to \infty} v_n = v$. One sees, much as in Theorem A.1 (see Exercise 4.4), that $a(\cdot, \cdot)$ is continuous if and only if there exists a constant $C \geq 0$ such that
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+| a (u, v) | \leq C \| u \| \| v \| \quad \text { for   all } u, v \in V.
+$}\tag{4.4}
+\]
+
+We shall use the abbreviation
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+a (u) := a (u, u), \quad u \in V.
+$}\tag{4.5}
+\]
+
+A bilinear form is called coercive if there exists an $\alpha > 0$ such that
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+a (u) \geq \alpha \| u \| ^ {2} \quad \text { for   all } u \in V,
+$}\tag{4.6}
+\]
+
+and symmetric if
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+a (u, v) = a (v, u) \quad \text { for   all } u, v \in V.
+$}
+\]
+
+The following theorem will play a central role in the study of partial differential equations in the sequel.
+\par
+% Source PDF p. 147
+
+\textbf{Theorem 4.23} (Lax–Milgram theorem) Let $a: V \times V \to \mathbb{R}$ be a continuous and coercive bilinear form, and let $\varphi \in V'$. Then there is a unique $u \in V$ such that
+
+% Source PDF p. 148
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+a (u, v) = \varphi (v) \quad f o r a l l v \in V.
+$}\tag{4.7}
+\]
+
+Proof Once again we treat existence and uniqueness separately.
+
+Uniqueness: This is a consequence of the coercivity. Let $u_{1}, u_{2} \in V$ be such that $a(u_{1}, v) = a(u_{2}, v)$ for all $v \in V$. Then $a(u_{1} - u_{2}, v) = 0$ for all $v \in V$. If we choose $v = u_{1} - u_{2}$, then we arrive at $a(u_{1} - u_{2}) = 0$. Since a is coercive, it follows that $u_{1} - u_{2} = 0$.
+
+Existence: Let $u \in V$ be fixed. Then $g(v) := a(u, v)$, $v \in V$ defines a continuous linear form on V. By the theorem of Riesz–Fréchet (Theorem 4.21) there is exactly one $Tu \in V$ such that $a(u, v) = (Tu, v)$ for all $v \in V$. By the uniqueness of Tu and the bilinearity of $a(\cdot, \cdot)$, the mapping $T : V \to V$ is linear. Since $a(\cdot, \cdot)$ is continuous, it follows that $|(Tu, v)| = |a(u, v)| \leq C \|u\| \|v\|$ for all $v \in V$, where C is as in (4.4). Hence $\|Tu\| \leq C \|u\|$ (see Theorem A.1). The operator $T : V \to V$ is thus continuous, with $\|T\| \leq C$.
+
+The coercivity of $a(\cdot, \cdot)$ now implies that $(Tu, u) \geq \alpha \|u\|^2$ for all $u \in V$, for some $\alpha > 0$. The Cauchy-Schwarz inequality implies that
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\alpha \| u \| ^ {2} \leq a (u) = (T u, u) \leq \| T u \| \| u \|
+$}
+\]
+
+and hence
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+\alpha \| u \| \leq \| T u \| \text {   for   all   } u \in V.
+$}\tag{4.8}
+\]
+
+We now wish to show that $T$ is surjective. To this end, we consider the range of $T$, defined as
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+T (V) := \{T u: u \in V \}.
+$}\tag{4.9}
+\]
+
+Since $T$ is linear, $T(V)$ is a subspace of $V$. We claim that $T(V)$ is closed. Given $u_{n} \in V$, $n \in \mathbb{N}$, assume that $v := \lim_{n \to \infty} Tu_{n}$ exists; we have to show that $v \in T(V)$. By (4.8) and the linearity of $T$, we have $\alpha \| u_{n} - u_{m} \| \leq \| Tu_{n} - Tu_{m} \|$. It follows that $(u_{n})_{n \in \mathbb{N}}$ is a Cauchy sequence in the Hilbert space $V$, and hence the limit $u := \lim_{n \to \infty} u_{n}$ exists. Moreover,
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+T u = \lim _ {n \to \infty} T u _ {n} = v,
+$}
+\]
+
+so that $v \in T(V)$. Now by the projection theorem (Theorem 4.16), it follows that $T(V) \oplus (T(V))^{\perp} = V$. Suppose that $u \in (T(V))^{\perp}$, so that $(Tv, u) = 0$ for all $v \in V$ and in particular for $v = u$. Then $\alpha \| u\|^2 \leq (Tu, u) = 0$, whence $u = 0$. We have shown that $T(V)^{\perp} = \{0\}$ and hence that $T(V) = V$, that is, $T$ is surjective.
+
+Now let $\varphi \in V'$. By the theorem of Riesz-Fréchet (Theorem 4.21) there is a $w \in V$ such that $\varphi(v) = (w, v)$ for all $v \in V$. Since $T$ is surjective, there exists $u \in V$ such that $Tu = w$. Hence, by definition of $T$, $a(u, v) = (Tu, v) = (w, v) = \varphi(v)$ for all $v \in V$.
+
+% Source PDF p. 149
+
+If the bilinear form in the Lax–Milgram theorem is also symmetric, then $(4.7)$ can be solved as a minimization problem. In such cases we speak of a variational problem.
+\par
+% Source PDF p. 149
+
+\textbf{Theorem 4.24} (Variational Lax–Milgram) Let $a: V \times V \to \mathbb{R}$ be a continuous, coercive and symmetric bilinear form, and let $\varphi \in V'$, $u \in V$. Then the following are equivalent:
+
+(i) We have $a(u, v) = \varphi(v)$ for all $v \in V$.
+
+(ii) For the functional $J(v) := \frac{1}{2} a(v) - \varphi(v)$, we have $J(u) \leq J(v)$ for all $v \in V$.
+
+Since the vector $u$ is unique by Theorem 4.23, we may write $u = \arg \min_{v\in V}J(v)$.
+
+Proof Statement (ii) is equivalent to $J(u) \leq J(u + w)$ for all $w \in V$ (just choose $v = u + w \in V$). Since
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\begin{array}{c} {J (u + w) = \frac {1}{2} a (u + w) - \varphi (u + w)} \\ {= \frac {1}{2} a (u) + a (u, w) + \frac {1}{2} a (w) - \varphi (u) - \varphi (w),} \end{array}
+$}
+\]
+
+is (ii) thus equivalent to
+
+\[
+\adjustbox{max width=\dimexpr\linewidth-5em\relax}{$\displaystyle
+0 \leq a (u, w) + \frac {1}{2} a (w) - \varphi (w)
+$}\tag{4.10}
+\]
+
+for all $w \in V$. By replacing $w$ by $tw$ for $t > 0$ in (4.10) we obtain
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+0 \leq t a (u, w) + \frac {1}{2} t ^ {2} a (w) - t \varphi (w).
+$}
+\]
+
+Dividing by t yields $0 \leq a(u, w) + \frac{1}{2}ta(w) - \varphi(w)$ for all t > 0 and $w \in V$. If we now let t tend to 0, then we arrive at
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+0 \leq a (u, w) - \varphi (w) \text {   for   all   } w \in V.
+$}
+\]
+
+If we now replace w by -w, then we obtain the reverse inequality $0 \geq a(u, w) - \varphi(w)$ for all $w \in V$. Thus $a(u, w) = \varphi(w)$ for all $w \in V$. We have shown that (ii) implies statement (i). Conversely, inequality (4.10) follows from (i) since $a(w) \geq 0$ for all $w \in V$. But (4.10) is equivalent to (ii), as we have seen. \ensuremath{\square}
+
+The inner product on V is an important special case of a continuous, coercive and symmetric bilinear form on V. As such, the Lax–Milgram theorem contains the theorem of Riesz–Fréchet as a special case. Theorem 4.24 is, among other things, the basis for a number of efficient numerical methods for solving linear systems of equations with symmetric positive definite matrices such as the conjugate gradient method.
+
+\textbf{Remark 4.25} The coercivity of $a$ and the Lax–Milgram theorem also immediately yield continuous dependence on the data. Indeed, let $u \neq 0$ be a solution of (4.7), then $\alpha \| u\|^2 \leq a(u, u) = \varphi(u) \leq \| \varphi \| \| u \|$, that is,
+
+% Source PDF p. 150
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\| u \| \leq \frac {1}{\alpha} \| \varphi \|,
+$}
+\]
+
+and this estimate also holds trivially for u = 0. For this reason, when it comes to the well-posedness of variational problems, we will restrict ourselves to investigating existence and uniqueness of solutions. \ensuremath{\triangle}
+
+We have already seen that the Cauchy–Schwarz inequality is an essential property of the inner product. We will now give a second, less geometric proof of this inequality in a general situation, which will be of use to us later.
+\par
+% Source PDF p. 150
+
+\textbf{Theorem 4.26} (Generalized Cauchy–Schwarz inequality) Let $a : V \times V \to R$ be bilinear and symmetric, and suppose $a(u) \geq 0$ for all $u \in V$. Then for all $u, v \in H$ we have
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+\left| a (u, v) \right| \leq a (u) ^ {\frac {1}{2}} a (v) ^ {\frac {1}{2}}.
+$}
+\]
+
+Proof Let $u, v \in H$, then $0 \leq a(u - tv) = a(u) - 2ta(u, v) + t^{2}a(v)$ for all $t \in R$. If $a(v) = 0$, then it follows that $2ta(u, v) \leq a(u)$ for all $t \in R$ and so $a(u, v) = 0$. Hence this claim is true in this case. If $a(v) \neq 0$, then we make the special choice $t = \frac{a(u, v)}{a(v)}$ and obtain
+
+\[
+\adjustbox{max width=\linewidth}{$\displaystyle
+0 \leq a (u) - 2 \frac {a (u , v) ^ {2}}{a (v)} + \frac {a (u , v) ^ {2}}{a (v)} = a (u) - \frac {a (u , v) ^ {2}}{a (v)}.
+$}
+\]
+
+Hence $a(u,v)^{2}\leq a(u)a(v)$
+\par
+

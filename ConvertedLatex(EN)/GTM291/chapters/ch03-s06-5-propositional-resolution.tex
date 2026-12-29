@@ -1,0 +1,469 @@
+\section*{XI.5 Propositional Resolution}\addcontentsline{toc}{section}{XI.5 Propositional Resolution}
+% Source PDF p. 225
+
+In this section we study techniques for “quickly” testing the satisfiability of propositional formulas of a certain type. Partly these techniques are preliminary versions of methods in logic programming to be considered in the next section.
+
+% Source PDF p. 226
+
+If we want to test whether $\alpha\in PF_{n+1}$ is satisfiable using the definition of the relation of satisfaction, in the worst case we have to calculate the truth-value $\alpha[b_{0},\ldots,b_{n}]$ for $2^{n+1}$ tuples $(b_{0},\ldots,b_{n})\in\{T,F\}^{n+1}$. For n=5, 10, 20 these are already 64, 2048, 2097 152 tuples, respectively. As we mentioned in Section X.3, the following question is equivalent to the “P = NP”-problem of theoretical computer science: Is it possible to test the satisfiability of propositional formulas with a register program which, for suitable $k\in N$, gives the answer for formulas of length $\leq n$ in at most $n^{k}$ steps?
+
+For subclasses of formulas one can give fast algorithms. For instance, one can easily test the satisfiability of formulas in DNF: For $\alpha = (\beta_{0} \vee \ldots \vee \beta_{r})$, $\alpha$ is satisfiable if and only if for some i with $0 \leq i \leq r$ the formula $\beta_{i}$ is satisfiable. For a formula $\beta_{i} = (\lambda_{0} \wedge \ldots \wedge \lambda_{s})$, where the $\lambda_{j}$ are propositional variables or negations of propositional variables, we have that $\beta_{i}$ is satisfiable if and only if for no propositional variable p, both p and $\neg p$ occur among $\lambda_{0}, \ldots, \lambda_{s}$.
+
+Since a formula $\alpha$ is valid if and only if $\neg\alpha$ is not satisfiable, every algorithm for proving satisfiability gives an algorithm for proving validity. Furthermore, for each $\alpha$ in CNF or in DNF one can immediately give a DNF or CNF, respectively, for $\neg\alpha$. For instance, for the formula in CNF
+
+\[
+\logicdisplay{\alpha = (p \vee \neg q \vee r) \wedge (\neg p \vee s \vee t \vee r) \wedge q,}
+\]
+
+the negation $\neg\alpha$ is logically equivalent to
+
+\[
+\logicdisplay{(\neg p \land q \land \neg r) \lor (p \land \neg s \land \neg t \land \neg r) \lor \neg q.}
+\]
+
+Therefore the fast test for satisfiability of formulas in DNF mentioned above gives a fast test for validity of formulas in CNF.
+
+We now show that there is a fast test for satisfiability also of special formulas in CNF, the so-called propositional Horn formulas. For the following definition, see Exercise III.4.16 or Definition 2.2.
+
+\par\medskip\noindent \textbf{5.1 Definition.} The formulas which can be obtained by means of the following calculus are called (propositional) Horn formulas.
+
+\[
+\logicdisplay{\overline {{(\neg q _ {1} \vee \dots \vee \neg q _ {n} \vee q)}} \quad \text { for } n \in \mathbb {N},}\tag{1}
+\]
+
+\[
+\logicdisplay{\begin{array}{l l} \text {(2)} & \frac {}{(\neg q _ {0} \lor \ldots \lor \neg q _ {n})} \quad \text { for   } n \in \mathbb {N}, \\ \text {(3)} & \frac {\alpha , \beta}{(\alpha \land \beta)}. \end{array}}
+\]
+
+Every Horn formula is a formula in conjunctive normal form, where the members of the conjunction are of the form (1) or (2). If, in (1), we distinguish the cases n = 0 and n > 0, every member of the conjunction has the form (PH1), (PH2), or (PH3):
+
+% Source PDF p. 227
+
+(PH1) q
+
+(PH2) $(q_0\wedge \ldots \wedge q_n\to q)$
+
+(PH3) $(\neg q_{0} \lor \ldots \lor \neg q_{n})$.
+
+Horn formulas of the form (PH1) or (PH2) are called positive, those of the form (PH3) negative.
+
+Henceforth, let $\Delta$ be a set of positive Horn formulas. This set is satisfiable: The assignment b with $b(q)=T$ for all propositional variables q is a model of $\Delta$. In addition to this maximal assignment satisfying $\Delta$ (maximal in the sense that a maximal number of propositional variables get the truth-value T) we want to give a minimal assignment $b^{\Delta}$ satisfying $\Delta$. For this purpose we interpret the formulas of the form (PH1) and (PH2) as rules:
+
+(PH1) requires: “T is assigned to q”,
+
+(PH2) requires: “If T is assigned to $q_{0}, \ldots, q_{n}$, then also to q”.
+
+We use this dynamic interpretation of formulas to “construct” $b^{\Delta}$. So we consider the calculus with the rules
+
+(T1) $\frac{1}{q}$ if $q \in \Delta$
+
+(T2) $\frac{q_{0},\ldots,q_{n}}{q}$ if $(q_{0}\wedge\ldots\wedge q_{n}\rightarrow q)\in\Delta,$
+
+and for a propositional variable p we set:
+
+$b^{\Delta}(p) = T \quad : \text{iff} \quad p \text{ is derivable in the calculus with the rules (T1) and (T2).}$
+
+\par\medskip\noindent \textbf{5.2 Lemma.} The assignment $b^{\Delta}$ is a minimal model of $\Delta$, i.e.,
+
+(a) $b^{\Delta}$ is a model of $\Delta$.
+
+(b) For every assignment $b$ which is a model of $\Delta$ and for every propositional variable $q$:
+
+\[
+\logicdisplay{I f b ^ {\Delta} (q) = T, t h e n b (q) = T.}
+\]
+
+\emph{Proof.} (a): For example, if the formula $(q_0 \wedge \ldots \wedge q_n \to q)$ is in $\Delta$ and we have $(q_0 \wedge \ldots \wedge q_n)[b^{\Delta}] = T$, then the variables $q_0, \ldots, q_n$ are derivable in the calculus (by definition of $b^{\Delta}$). Hence, so is $q$ (cf. (T2)). Therefore $b^{\Delta}(q) = T$.
+
+(b): Let $b$ be a model of $\Delta$. By definition of $b^{\Delta}$ it suffices to show that $b(q) = T$ for every derivable $q$. This can easily be proved by induction over the calculus: For instance, if we get $q$ by rule (T1), then $q \in \Delta$ and so $b(q) = T$, since $b$ is a model of $\Delta$.
+
+We drop the hypothesis that $\Delta$ is a set of positive Horn formulas and show:
+
+\par\medskip\noindent \textbf{5.3 Theorem.} Let $\Delta$ be a set of Horn formulas of the form (PH1), (PH2), or (PH3), and let $\Delta^{+}$ and $\Delta^{-}$ be the set of positive and negative formulas in $\Delta$, respectively. Then the following are equivalent:
+
+% Source PDF p. 228
+
+(a) $\Delta$ is satisfiable.
+
+(b) For all $\alpha \in \Delta^{-}$, $\Delta^{+} \cup \{\alpha\}$ is satisfiable.
+
+(c) The assignment $b^{\Delta^{+}}$ is a model of $\Delta$.
+
+\emph{Proof.} The directions from (a) to (b) and from (c) to (a) are trivial. We show how to get (c) from (b). By Lemma 5.2(a), $b^{\Delta^{+}}$ is a model of $\Delta^{+}$. Let $\alpha \in \Delta^{-}$, say, $\alpha = (\neg q_0 \lor \ldots \lor \neg q_n)$. Since we assume (b), there is an assignment $b$ which is a model of $\Delta^{+} \cup \{\neg q_0 \lor \ldots \lor \neg q_n\}$, and therefore there is some $i \in \{0, \ldots, n\}$ with $b(q_i) = F$. Since $b$ is a model of $\Delta^{+}$, Lemma 5.2(b) shows that $b^{\Delta^{+}}(q_i) = F$ and hence, $(\neg q_0 \lor \ldots \lor \neg q_n)[b^{\Delta^{+}}] = T$.
+
+Now we are ready to give a fast algorithm for testing satisfiability of Horn formulas, the underlining algorithm.
+
+Let $\alpha$ be a Horn formula. By the remarks following Definition 5.1, $\alpha$ is a conjunction of formulas $\beta$ of the form (PH1), (PH2), or (PH3). Let $\Delta$ be the set of these $\beta$, i.e., the set of members of the conjunction $\alpha$.
+
+The rules (U1) and (U2) of the underlining algorithm correspond to the rules (T1) and (T2) above:
+
+(U1) Underline in $\alpha$ all occurrences of a propositional variable $q$ which is itself a member of the conjunction $\alpha$.
+
+(U2) If in a member $(q_0 \wedge \ldots \wedge q_n \to q)$ of the conjunction $\alpha$ the propositional variables $q_0, \ldots, q_n$ are already underlined, then underline all occurrences of $q$ in $\alpha$.
+
+The algorithm terminates when none of the two rules can be applied anymore. If $\alpha$ contains, say, r distinct propositional variables, this happens after at most r steps. Then just those variables q are underlined for which $b^{\Delta^{+}}(q)=T$. Hence (cf. Theorem 5.3) $\alpha$ is satisfiable if and only if in no member $(\neg q_{0}\vee\ldots\vee\neg q_{n})$ of the conjunction all propositional variables are underlined.
+
+We illustrate the algorithm with two examples. First, let
+
+\[
+\logicdisplay{\alpha = (\neg p \lor \neg q) \land (p \rightarrow q) \land (p \land r \rightarrow q) \land r.}
+\]
+
+With (U1) we get:
+
+\[
+\logicdisplay{(\neg p \lor \neg q) \land (p \rightarrow q) \land (p \land \underline {{r}} \rightarrow q) \land \underline {{r}}.}
+\]
+
+Now we cannot apply any of the rules (U1), (U2). Therefore, $\alpha$ is satisfiable and the minimal assignment b for $\alpha$ is given by
+
+\[
+\logicdisplay{b (s) = \left\{ \begin{array}{l l} T & \text { for   } s = r \\ F & \text { otherwise. } \end{array} \right.}
+\]
+
+Now let
+
+\[
+\logicdisplay{\alpha = (\neg p \vee \neg q \vee \neg s) \wedge \neg t \wedge (r \rightarrow p) \wedge r \wedge q \wedge (u \rightarrow s) \wedge u}
+\]
+
+with propositional variables p, q, r, s, t, and u. Step by step we get:
+
+% Source PDF p. 229
+
+\[
+\logicdisplay{(\neg p \vee \neg q \vee \neg s) \wedge \neg t \wedge (\underline {{r}} \rightarrow p) \wedge \underline {{r}} \wedge q \wedge (u \rightarrow s) \wedge u \quad (\text { with(U1)) }}
+\]
+
+\[
+\logicdisplay{(\neg \underline {{p}} \vee \neg q \vee \neg s) \wedge \neg t \wedge (\underline {{r}} \rightarrow \underline {{p}}) \wedge \underline {{r}} \wedge q \wedge (u \rightarrow s) \wedge u \quad (\text { with(U2)) }}
+\]
+
+\[
+\logicdisplay{(\neg \underline {{p}} \vee \neg \underline {{q}} \vee \neg s) \wedge \neg t \wedge (\underline {{r}} \rightarrow \underline {{p}}) \wedge \underline {{r}} \wedge \underline {{q}} \wedge (u \rightarrow s) \wedge u \quad (\text { with(U1)) }}
+\]
+
+\[
+\logicdisplay{(\neg \underline {{p}} \vee \neg \underline {{q}} \vee \neg s) \wedge \neg t \wedge (\underline {{r}} \rightarrow \underline {{p}}) \wedge \underline {{r}} \wedge \underline {{q}} \wedge (\underline {{u}} \rightarrow s) \wedge \underline {{u}} \quad (\text { with(U1)) }}
+\]
+
+\[
+\logicdisplay{(\neg \underline {{p}} \vee \neg \underline {{q}} \vee \neg \underline {{s}}) \wedge \neg t \wedge (\underline {{r}} \rightarrow \underline {{p}}) \wedge \underline {{r}} \wedge \underline {{q}} \wedge (\underline {{u}} \rightarrow \underline {{s}}) \wedge \underline {{u}} \quad (\text { with } (\mathrm{U2})).}
+\]
+
+So $\alpha$ is not satisfiable, since all variables in $(\neg p \lor \neg q \lor \neg s)$ are underlined. In fact, not even the formula
+
+\[
+\logicdisplay{\alpha_ {0} = (\neg p \vee \neg q \vee \neg s) \wedge (r \rightarrow p) \wedge r \wedge q \wedge (u \rightarrow s) \wedge u,}
+\]
+
+which can be obtained from $\alpha$ by keeping only $(\neg p \lor \neg q \lor \neg s)$ from the negative members of the conjunction, is satisfiable.
+
+In the algorithm which we will study later under the name Horn resolution, the underlining algorithm is run “backwards”: For example, let $\alpha$ be a Horn formula with only one negative member $(\neg q_{0} \vee \ldots \vee \neg q_{n})$ in the conjunction; if we want to prove that $\alpha$ is not satisfiable using the underlining algorithm, we have to show that all variables in $\{\neg q_{0}, \ldots, \neg q_{n}\}$ (i.e., $q_{0}, \ldots, q_{n}$) will finally be underlined. If $(r_{0} \wedge \ldots \wedge r_{j} \to q)$ (or if q) is a member of the conjunction $\alpha$ and if $q = q_{i}$, by rule (T2) (or by rule (T1)) it suffices to show that each variable in
+
+\[
+\logicdisplay{\begin{array}{c} \{\neg q _ {0}, \ldots , \neg q _ {i - 1}, \neg r _ {0}, \ldots , \neg r _ {j}, \neg q _ {i + 1}, \ldots , \neg q _ {n} \} \\ (\text {   (or   } \{\neg q _ {0}, \ldots , \neg q _ {i - 1}, \neg q _ {i + 1}, \ldots , \neg q _ {n} \}) \end{array}}\tag{*}
+\]
+
+ends up being underlined.
+
+Now this argument can be repeated and applied to the set in (*). It will turn out that $\alpha$ is not satisfiable if in this way one can reach the empty set in finitely many steps. (Then none of the variables remains to be shown to be underlined.) In the case of
+
+\[
+\logicdisplay{\alpha_ {0} = (\neg p \lor \neg q \lor \neg s) \land (r \rightarrow p) \land r \land q \land (u \rightarrow s) \land u}
+\]
+
+we can reach the empty set as follows:
+
+\[
+\logicdisplay{\begin{array}{l l} \{\neg p, \neg q, \neg s \} \\ \{\neg p, \neg q, \neg u \} & (\text { since } (u \to s) \in \Delta^ {+}) \\ \{\neg p, \neg q \} & (\text { since } u \in \Delta^ {+}) \\ \{\neg p \} & (\text { since } q \in \Delta^ {+}) \\ \{\neg r \} & (\text { since } (r \to p) \in \Delta^ {+}) \\ \emptyset & (\text { since } r \in \Delta^ {+}). \end{array}}
+\]
+
+The idea underlying this algorithm can be extended to arbitrary formulas in CNF; in this way one arrives at the resolution method due to J. A. Robinson (1965). There, formulas in CNF are given in set theoretic notation. For instance, one identifies a disjunction $(\alpha_{0} \vee \ldots \vee \alpha_{n})$ with the set $\{\alpha_{0}, \ldots, \alpha_{n}\}$ of its members. In this way the formulas $(\neg p_{0} \vee p_{1} \vee \neg p_{0}), (\neg p_{0} \vee \neg p_{0} \vee p_{1})$, and $(p_{1} \vee \neg p_{0})$ coincide with the set $\{\neg p_{0}, p_{1}\}$. Obviously, disjunctions which lead to the same set are logically equivalent. We introduce the notation in a more precise way.
+
+% Source PDF p. 230
+
+A literal is a formula of the form p or $\neg p$. For literals we write $\lambda, \lambda_{1}, \ldots$. A finite, possibly empty set of literals is called a clause. We use the letters K, L, M, $\ldots$ for clauses and $\Re, \ldots$ for (not necessarily finite) sets of clauses.
+
+For a formula $\alpha$ in CNF,
+
+\[
+\logicdisplay{\alpha = (\lambda_ {0 0} \vee \dots \vee \lambda_ {0 n _ {0}}) \wedge \dots \wedge (\lambda_ {k 0} \vee \dots \vee \lambda_ {k n _ {k}}),}
+\]
+
+let
+
+\[
+\logicdisplay{\mathfrak {K} (\alpha) := \left\{\left\{\lambda_ {0 0}, \dots , \lambda_ {0 n _ {0}} \right\}, \dots , \left\{\lambda_ {k 0}, \dots , \lambda_ {k n _ {k}} \right\} \right\}}
+\]
+
+be the set of clauses associated with $\alpha$.
+
+This transition from a formula to its set of clauses motivates the following definitions:
+
+\par\medskip\noindent \textbf{5.4 Definition.} Let $b$ be an assignment, $K$ a clause and $\mathfrak{K}$ a set of clauses.
+
+(a) b satisfies K (or K holds under b) :iff there is $\lambda\in K$ with $\lambda[b]=T$.
+
+(b) $K$ is satisfiable :iff there is an assignment which satisfies $K$.
+
+(c) b satisfies K :iff b satisfies K for all $K \in K$.
+
+(d) K is satisfiable :iff there is an assignment which satisfies K.
+
+Thus, an assignment $b$ satisfies a clause $\{\lambda_0, \ldots, \lambda_n\}$ iff $(\lambda_0 \vee \ldots \vee \lambda_n)[b] = T$. The empty clause is not satisfiable. Therefore, if $\emptyset \in \mathfrak{K}$, $\mathfrak{K}$ is not satisfiable. On the other hand, the empty set of clauses is satisfiable.
+
+Furthermore, we see immediately: If $\emptyset \notin \mathfrak{K}$ and $\mathfrak{K} \neq \emptyset$, then $b$ satisfies the set $\mathfrak{K}$ if and only if $b$ is a model of $\bigwedge_{K \in \mathfrak{K}} \bigvee_{\lambda \in K} \lambda$. Consequently, a formula $\alpha$ in CNF and its set of clauses $\mathfrak{K}(\alpha)$ hold under the same assignments.
+
+With the resolution method one can check whether a set $\mathcal{K}$ of clauses (and therefore, whether a formula in CNF) is satisfiable. This method is based on a single rule and, therefore, has certain advantages for computer implementation. The rule allows the formation of so-called resolvents.
+
+We extend the notation $p^{F} := \neg p$ to literals by setting $(\neg p)^{F} := p$.
+
+\par\medskip\noindent \textbf{5.5 Definition.} Let $K_{1}$ and $K_{2}$ be clauses. The clause $K$ is called a resolvent of $K_{1}$ and $K_{2}$ if there is a literal $\lambda$ with $\lambda \in K_{1}$ and $\lambda^{F} \in K_{2}$ such that
+
+\[
+\logicdisplay{(K _ {1} \setminus \{\lambda \}) \cup (K _ {2} \setminus \{\lambda^ {F} \}) \subseteq K \subseteq K _ {1} \cup K _ {2}. ^ {4}}
+\]
+
+For $K_{1} = \{\neg r, p, \neg q, s, t\}$ and $K_{2} = \{p, q, \neg s\}$, $\{\neg r, p, s, t, \neg s\}$ is a resolvent of $K_{1}$ and $K_{2}$, as are $\{\neg r, p, \neg q, t, q\}$ and $\{\neg r, p, \neg q, s, t, q, \neg s\}$.
+
+Adding a resolvent to a set of clauses does not change its satisfiability:
+
+
+\footnotetext[4]{The results that follow remain valid if in addition we require that $K = (K_{1} \setminus \{\lambda\}) \cup (K_{2} \setminus \{\lambda^{F}\})$. For the purposes of logic programming, however, it is better to give the definitions as done here.}
+
+% Source PDF p. 231
+
+\par\medskip\noindent \textbf{5.6 Resolution Lemma.} Let $\mathfrak{K}$ be a set of clauses, $K_{1}, K_{2} \in \mathfrak{K}$, and $K$ a resolvent of $K_{1}$ and $K_{2}$. Then for every assignment $b$ the following holds:
+
+\[
+\logicdisplay{b \text {   satisfies   } \mathfrak {K} \cup \{K \} \quad \text { iff } \quad b \text {   satisfies   } \mathfrak {K}.}
+\]
+
+\emph{Proof.} The direction from left to right is trivial. For the other direction let $b$ satisfy the set $\mathfrak{K}$. We have to show that $b$ satisfies the clause $K$. Since $K$ is a resolvent of $K_{1}$ and $K_{2}$, there is a literal $\lambda$ with $\lambda \in K_{1}$, $\lambda^{F} \in K_{2}$, and $(K_{1} \setminus \{\lambda\}) \cup (K_{2} \setminus \{\lambda^{F}\}) \subseteq K \subseteq K_{1} \cup K_{2}$. There are two cases:
+
+$\lambda [b] = F$: Since $K_{1}$ holds under $b$, there is $\lambda^{\prime}\in K_{1}$, $\lambda \neq \lambda^{\prime}$, with $\lambda^{\prime}[b] = T$. Since $\lambda^{\prime}\in K$, $K$ is satisfied by $b$.
+
+$\lambda[b]=T$: Then $\lambda^{F}[b]=F$, and we argue similarly with $K_{2}$ and $\lambda^{F}$.
+
+We now show that an arbitrary set $\mathfrak{K}$ of clauses is not satisfiable if and only if, by forming resolvents and starting from the clauses in $\mathfrak{K}$, one can get to the empty clause in finitely many steps. For this purpose we introduce for $i\in \mathbb{N}$ the set $\mathrm{Res}_i(\mathfrak{K})$ of clauses, which can be obtained from $\mathfrak{K}$ in at most $i$ steps.
+\par
+% Source PDF p. 231
+
+\par\medskip\noindent \textbf{5.7 Definition.} For a set K of clauses let
+
+$\operatorname{Res}(\mathfrak{K}):= \mathfrak{K} \cup \{K \mid \text{there are } K_1, K_2 \in \mathfrak{K} \text{ such that } K \text{ is a resolvent of } K_1 \text{ and } K_2.$
+
+For $i\in \mathbb{N}$ define $\operatorname {Res}_i(\mathfrak{K})$ inductively by
+
+\[
+\logicdisplay{\begin{array}{c} \operatorname{Res} _ {0} (\mathfrak {K}) := \mathfrak {K} \\ \operatorname{Res} _ {i + 1} (\mathfrak {K}) := \operatorname{Res} (\operatorname{Res} _ {i} (\mathfrak {K})). \end{array}}
+\]
+
+Finally, set
+
+\[
+\logicdisplay{\operatorname{Res} _ {\infty} (\mathfrak {K}) := \bigcup_ {i \in \mathbb {N}} \operatorname{Res} _ {i} (\mathfrak {K}).}
+\]
+
+Hence, $\operatorname{Res}_{\infty}(\mathfrak{K})$ consists of those clauses which, starting from the clauses in K, can be obtained by building finitely many resolvents.
+
+Now the result which was already stated several times can be phrased as follows:
+
+\par\medskip\noindent \textbf{5.8 Resolution Theorem.} For a set K of clauses,
+
+\[
+\logicdisplay{\mathfrak {K} \text {   is   satisfiable   } \quad \text {   iff   } \quad \emptyset \notin \operatorname{Res} _ {\infty} (\mathfrak {K}).}
+\]
+
+\emph{Proof.} First, let $\mathfrak{K}$ be satisfiable. Then, by the Resolution Lemma 5.6, $\operatorname{Res}(\mathfrak{K})$ is satisfiable as well. From this we get immediately by induction that $\operatorname{Res}_i(\mathfrak{K})$ is satisfiable for all $i$ and therefore $\emptyset \notin \operatorname{Res}_i(\mathfrak{K})$. Hence $\emptyset \notin \operatorname{Res}_{\infty}(\mathfrak{K})$.
+
+Conversely, assume towards a contradiction that $\emptyset \notin \operatorname{Res}_{\infty}(\mathfrak{K})$ and K is not satisfiable. Since K is a nonempty set of clauses, we get that K is not satisfiable if and only if $\{\bigvee_{\lambda \in K} \lambda \mid K \in K\}$ is not satisfiable. By the Compactness Theorem 4.5 we can assume that K is finite. For $m \in N$ we set
+
+\[
+\logicdisplay{\mathfrak {R} _ {m} := \left\{K \in \operatorname{Res} _ {\infty} (\mathfrak {K}) \mid K \subseteq P F _ {m} \right\}.}
+\]
+
+% Source PDF p. 232
+
+In particular, $\Re_{0} = \emptyset$ or $\Re_{0} = \{\emptyset\}$; but $\emptyset \notin \operatorname{Res}_{\infty}(\mathfrak{K})$ and therefore $\Re_{0} = \emptyset$. We choose $n \in N$ such that $K \subseteq PF_{n}$ for all $K \in K$, i.e., in the clauses of K only the propositional variables $p_{0}, \ldots, p_{n-1}$ and their negations occur. Since this property is preserved by forming resolvents we easily obtain, by induction on i, that $K \subseteq PF_{n}$ for all $K \in \operatorname{Res}_{i}(\mathfrak{K})$, i.e., for all $K \in \operatorname{Res}_{\infty}(\mathfrak{K})$. In particular, $\mathfrak{K} \subseteq \operatorname{Res}_{\infty}(\mathfrak{K}) = \Re_{n}$, and therefore $R_{n}$ is not satisfiable (as K was assumed to be unsatisfiable).
+
+We set
+
+\[
+\logicdisplay{l := \min \{m \mid \mathfrak {R} _ {m} \text {   is   not   satisfiable } \}}
+\]
+
+and distinguish two cases:
+
+$l = 0$: Then $\Re_0$ is not satisfiable which contradicts $\Re_0 = \emptyset$.
+
+$l = k + 1$: By minimality of $l$, the set $\Re_k$ is satisfiable. Since in $\Re_k$ only the variables $p_0, \ldots, p_{k-1}$ occur, there are $b_0, \ldots, b_{k-1} \in \{T, F\}$ with
+
+\[
+\logicdisplay{\left(b _ {0}, \dots , b _ {k - 1}\right) \text {   satisfies   } \mathfrak {R} _ {k}.}\tag{1}
+\]
+
+Since $\Re_{k+1}$ is not satisfiable, there is a clause $K_T$ for the assignment $(b_0, \ldots, b_{k-1}, T)$ such that
+
+\[
+\logicdisplay{K _ {T} \in \mathfrak {R} _ {k + 1} \text { and } (b _ {0}, \dots , b _ {k - 1}, T) \text { does   not   satisfy } K _ {T},}\tag{2}
+\]
+
+and for the assignment $(b_0, \ldots, b_{k-1}, F)$ there is a clause $K_F$ such that
+
+\[
+\logicdisplay{K _ {F} \in \mathfrak {R} _ {k + 1} \text { and } (b _ {0}, \dots , b _ {k - 1}, F) \text { does   not   satisfy } K _ {F}.}\tag{3}
+\]
+
+By (2) and (3) we have
+
+\[
+\logicdisplay{p _ {k} \notin K _ {T} \text { and } \neg p _ {k} \notin K _ {F}.}\tag{4}
+\]
+
+We show
+
+\[
+\logicdisplay{\neg p _ {k} \in K _ {T} \text { and } p _ {k} \in K _ {F}.}\tag{5}
+\]
+
+Namely, if $\neg p_k \notin K_T$, then (with (4)) $K_T \subseteq PF_k$ and therefore $K_T \in \mathfrak{R}_k$. But with $(b_0, \ldots, b_{k-1})$ also $(b_0, \ldots, b_{k-1}, T)$ would satisfy the clause $K_T$ - a contradiction to (2). Similarly one can show that $p_k \in K_F$.
+
+By (5), $K := (K_T \setminus \{\neg p_k\}) \cup (K_F \setminus \{p_k\})$ is a resolvent of $K_T$ and $K_F$, which belongs to $\mathfrak{R}_k$ by (4). By (1), $(b_0, \ldots, b_{k-1})$ satisfies the clause $K$, i.e., $(b_0, \ldots, b_{k-1})$ satisfies a literal from $(K_T \setminus \{\neg p_k\}) \cup (K_F \setminus \{p_k\})$, which contradicts (2) or (3).
+
+We illustrate the resolution method by an example, introducing a transparent notation at the same time. Let
+
+\[
+\logicdisplay{\alpha = (q \vee \neg r) \wedge \neg p \wedge (p \vee r) \wedge (\neg q \vee p \vee \neg r).}
+\]
+
+Then
+
+\[
+\logicdisplay{\mathfrak {K} (\alpha) = \{\{q, \neg r \}, \{\neg p \}, \{p, r \}, \{\neg q, p, \neg r \} \}.}
+\]
+
+The “resolution tree” in Figure XI.1 shows that $\mathfrak{K}(\alpha)$ and therefore $\alpha$ is not satisfiable: The nodes with no upper neighbors are clauses from $\mathfrak{K}(\alpha)$, the remaining nodes are resolvents of their respective upper neighbors.
+
+% Source PDF p. 233
+
+\begin{center}\adjustbox{max width=\linewidth,max totalheight=.68\textheight}{\includegraphics{images/401b8da6ca8b538b52812272d48373a425fd44bdf90d0114cb2a5b15276571c3.jpg}}\end{center}
+
+Fig. XI.1
+
+If every clause in $\mathfrak{K}$ contains only literals from $\{p_0, \ldots, p_{n-1}\} \cup \{\neg p_0, \ldots, \neg p_{n-1}\}$, then in every resolvent at most these literals occur. From this we easily get for such $\mathfrak{K}$ (we leave the details to the reader): $\operatorname{Res}_{2^{2n}}(\mathfrak{K}) = \operatorname{Res}_{\infty}(\mathfrak{K})$. Therefore, if $\mathfrak{K}$ is (and, hence, all $\operatorname{Res}_i(\mathfrak{K})$ are) finite, we get an answer to the question of whether $\mathfrak{K}$ is satisfiable in finitely many steps.
+
+On the other hand, if $\mathfrak{K}$ is infinite, it is possible that infinitely many resolvents can be formed by passing from some $\mathrm{Res}_i(\mathfrak{K})$ to $\mathrm{Res}_{i + 1}(\mathfrak{K})$ or that
+
+\[
+\logicdisplay{\operatorname{Res} _ {0} (\mathfrak {K}) \subset \operatorname{Res} _ {1} (\mathfrak {K}) \subset \dots .}
+\]
+
+In these cases, if K is satisfiable, we can form infinitely many resolvents without getting an answer to the question of whether K is satisfiable or not. For instance, the satisfiable set of clauses
+
+\[
+\logicdisplay{\{\{p _ {0} \} \} \cup \{\{\neg p _ {i}, p _ {i + 1} \} \mid i \in \mathbb {N} \}}
+\]
+
+admits the resolution tree in Figure XI.2.
+
+Even for unsatisfiable infinite $\mathfrak{K}$ we may obtain the empty clause (and with it the answer “$\mathfrak{K}$ is not satisfiable”) in finitely many steps only by an appropriate choice of resolvents. For example, Figure XI.2 also is a resolution tree for the unsatisfiable set of clauses
+
+\[
+\logicdisplay{\{\{p _ {0} \}, \{\neg p _ {0} \} \} \cup \{\{\neg p _ {i}, p _ {i + 1} \} \mid i \in \mathbb {N} \}}
+\]
+
+in which $\emptyset$ does not occur.
+
+Now we return to the special case of Horn formulas, which was, in fact, the starting point of our considerations.
+
+We call a clause of the form $\{q\}$ or $\{\neg q_{0},\ldots,\neg q_{n},q\}$ positive, one of the form $\{\neg q_{1},\ldots,\neg q_{n}\}$ negative. A negative clause can be empty, a positive clause cannot.
+
+% Source PDF p. 234
+
+\begin{center}\adjustbox{max width=\linewidth,max totalheight=.68\textheight}{\includegraphics{images/2bff7c4ad94240bd83d36c135e6d034ec1c2e5ca54beb69b982a9ab0d0ce7dcc.jpg}}\end{center}
+
+Fig. XI.2
+
+Positive clauses correspond to positive Horn formulas and nonempty negative clauses to negative Horn fomulas. For negative clauses we use the letters $N, N_{1}, \ldots$.
+
+In the following we only deal with a single negative clause at a time. Because of Theorem 5.3 this is not an essential restriction.
+
+\par\medskip\noindent \textbf{5.9 Definition.} Let P be a set of positive clauses and let N be negative.
+
+(a) A sequence $N_{0},\ldots ,N_{k}$ of negative clauses is a Horn- (short: $H-$) resolution of $\mathfrak{P}$ and $N$ if there are $K_{0},\ldots ,K_{k - 1}\in \mathfrak{P}$ so that $N = N_0$ and $N_{i + 1}$ is a resolvent of $K_{i}$ and $N_{i}$ for $i < k$.
+
+(b) A negative clause $N'$ is called $H$-derivable from $\mathfrak{P}$ and $N$ if there is an $H$-resolution $N_0, \ldots, N_k$ of $\mathfrak{P}$ and $N$ with $N' = N_k$.
+
+We often represent the H-resolution in (a) as in Figure XI.3 on the next page.
+
+As motivated by our treatment of the “backwards” version of the underlining algorithm, we get:
+
+\par\medskip\noindent \textbf{5.10 Theorem on the H-Resolution.} For a set P of positive clauses and a negative clause N the following are equivalent:
+
+(a) $\mathfrak{P} \cup \{N\}$ is satisfiable.
+
+(b) $\emptyset$ is not $H$-derivable from $\mathfrak{P}$ and $N$.
+
+\emph{Proof.} First, let $b$ be an assignment satisfying $\mathfrak{P} \cup \{N\}$. By the Resolution Lemma 5.6 we have for every H-resolution $N_0, \ldots, N_k$ of $\mathfrak{P}$ and $N$:
+
+b satisfies $N_{0}$, b satisfies $N_{1}$, ..., b satisfies $N_{k}$;
+
+therefore in particular $N_{k} \neq \emptyset$. Hence $\emptyset$ is not H-derivable from $\mathfrak{P}$ and $N$.
+
+For the direction from (b) to (a) we note that the clauses in $\mathfrak{P}$ correspond to a set $\Delta$ of positive Horn formulas. We show:
+
+% Source PDF p. 235
+
+\begin{center}\adjustbox{max width=\linewidth,max totalheight=.68\textheight}{\includegraphics{images/e3f3a6aa9c55481aa79e264fc407103b24b6c4c0045fb4b5423338b43b56cdbb.jpg}}\end{center}
+
+Fig. XI.3
+
+(*) If $k \in \mathbb{N}$ and $b^{\Delta}(q_1) = \ldots = b^{\Delta}(q_k) = T$, then $\emptyset$ is H-derivable from $\mathfrak{P}$ and $\{\neg q_1, \ldots, \neg q_k\}$.
+
+Then we are done: In fact, if $\emptyset$ is not H-derivable from $\mathfrak{P}$ and $N$ and if, say, $N = \{\neg q_1, \ldots, \neg q_k\}$, then (*) shows that there is an $i$ with $b^{\Delta}(q_i) = F$. So $b^{\Delta}$ is a model of $\mathfrak{P} \cup \{N\}$.
+
+We obtain (*) by proving, using induction on l, that (*) holds provided each $q_{i}$ can be obtained in $\leq l$ steps by means of the calculus with the rules (T1) and (T2) associated with $\Delta$ (cf. the considerations leading to Lemma 5.2): Suppose
+
+the last step in the derivation of $q_i$ is of the form $\frac{r_{i1} \ldots r_{ij_i}}{q_i}$ (i.e., a step according to (T1) if $j_i = 0$, and according to (T2) if $j_i > 0$). In particular, the clauses $\{\neg r_{i1}, \ldots, \neg r_{ij_i}, q_i\}$ belong to $\mathfrak{P}$. Furthermore, by definition of $b^\Delta$, $b^\Delta(r_{is}) = T$ for $i = 1, \ldots, k$ and $s = 1, \ldots, j_i$. By the induction hypothesis, $\emptyset$ is H-derivable from $\mathfrak{P}$ and $N' := \{\neg r_{11}, \ldots, \neg r_{1j_1}, \ldots, \neg r_{k1}, \ldots, \neg r_{kj_k}\}$. Let $\bigtriangledown$ denote such a derivation.
+
+Then Figure XI.4 represents an H-derivation of $\emptyset$ from $\mathfrak{P}$ and $\{\neg q_1, \ldots, \neg q_k\}$.
+
+For an application in Section 7 we rephrase the previous theorem in a form which is closer to the Resolution Theorem 5.8. For this purpose we modify the operation Res so that only those resolvents are included which are of the form as permitted in Theorem 5.10:
+
+For a set $\mathfrak{K}$ of clauses let
+
+$\mathrm{HRes}(\mathfrak{K}) := \mathfrak{K} \cup \{N \mid N \text{ is a negative clause and there are a positive } K_1 \in \mathfrak{K} \text{ and a negative } N_1 \in \mathfrak{K} \text{ such that } N \text{ is a resolvent of } K_1 \text{ and } N_1\}$
+
+% Source PDF p. 236
+
+\begin{center}\adjustbox{max width=\linewidth,max totalheight=.68\textheight}{\includegraphics{images/74ece959c91c7349718f0d147cebbd93b6d56dfb11692457e625e279ff6aec9d.jpg}}\end{center}
+
+Fig. XI.4
+
+Again let $\mathrm{HRes}_{0}(\mathfrak{K}):=\mathfrak{K},\quad\mathrm{HRes}_{i+1}(\mathfrak{K}):=\mathrm{HRes}(\mathrm{HRes}_{i}(\mathfrak{K}))$, and $\mathrm{HRes}_{\infty}(\mathfrak{K}):=\bigcup_{i\in\mathbb{N}}\mathrm{HRes}_{i}(\mathfrak{K})$. Then Theorem 5.10 can be phrased as follows:
+
+\par\medskip\noindent \textbf{5.11 Theorem.} For a set $\mathfrak{P}$ of positive clauses and a negative clause $N$,
+
+$\mathfrak{P} \cup \{N\}$ is satisfiable iff $\emptyset \notin \mathrm{HRes}_{\infty}(\mathfrak{P} \cup \{N\})$.
+
+\emph{Proof.} An easy induction on $i \in N$ shows that for a negative clause $N'$:
+
+$N^{\prime}\in \mathrm{HRes}_{i}(\mathfrak{P}\cup \{N\})$ iff there is an H-derivation of $N^{\prime}$
+
+from $\mathfrak{P}$ and $N$ of length $\leq i$.
+
+From this we get the claim immediately with Theorem 5.10.
+
+\begin{exercise}
+\par\medskip\noindent \textbf{5.12 Exercise.} For $\mathfrak{K}:=\{\{p_{0},p_{1},p_{2}\}\}\cup\{\{\neg p_{i}\}\mid i\geq 1\}$ show:
+
+(a) $\operatorname{Res}_{\infty}(\mathfrak{K}) = \operatorname{Res}_2(\mathfrak{K})$;
+
+(b) $\operatorname{Res}_{2}(\mathfrak{K}) \setminus \operatorname{Res}_{1}(\mathfrak{K})$ and $\operatorname{Res}_{1}(\mathfrak{K}) \setminus \mathfrak{K}$ are finite.
+
+(c) $\mathfrak{K}$ is satisfiable.
+\end{exercise}
+\par
+

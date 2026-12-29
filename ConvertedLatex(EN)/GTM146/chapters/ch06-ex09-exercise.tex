@@ -1,0 +1,93 @@
+\section*{(6.16) Exercise}\addcontentsline{toc}{section}{(6.16) Exercise}
+% Source PDF p. 111
+
+\begin{exercise}
+\textbf{(6.16)} Let $\Gamma, \Gamma'$ be complexity measures such that $\gamma_i'(n) \leq \gamma_i(n)$ for all $i$ and for all $n \in \operatorname{domain}(\varphi_i)$, and let $C_f'$ denote the corresponding complexity class associated with $f$. Prove that for each total computable function $t: \mathbf{N} \to \mathbf{N}$ there exists a total computable function $f: \mathbf{N} \to \mathbf{N}$ such that (i) $f(n) \geq t(n)$ almost everywhere and (ii) $C_f = C_f'$. (Hint: Use Theorems (6.4) and (6.13).)
+\end{exercise}
+
+The last exercise has an interpretation in which we consider $\gamma_{i}(n)$ and $\gamma_{i}^{\prime}(n)$ to be the respective times required to compute $\varphi_{i}(n)$ by implementing simulations of $M_{i}$ on two different computers C and $C^{\prime}$: however fast the processor of $C^{\prime}$ is, compared with that of C, there exist arbitrarily large total computable functions whose associated complexity classes with respect to C and $C^{\prime}$ are the same. In other words, increasing the speed of a processor will not necessarily augment the class of partial functions that can be computed within a given time.
+
+If we consider the complexity class of a cost function $\gamma_{i}$, then the picture presented by the gap theorem is totally transformed: a consequence of the following Compression Theorem is that there exists a total computable function F of two variables such that if the complexity bound is increased from $\gamma_{i}$ to $F(\cdot, \gamma_{i}(\cdot))$, then the class of partial functions that can be computed in practice is enlarged to include a computable partial function that is relatively small (in that it is bounded by the identity function throughout its domain) and for which each algorithm costs more almost everywhere than $\gamma_{i}$.
+
+\noindent\textbf{(6.17) Theorem.} There exist total computable functions $s: \mathbf{N} \to \mathbf{N}$ and $F: \mathbf{N}^2 \to \mathbf{N}$ such that for each $i$,
+
+(i) domain $(\varphi_{i}) =$ domain $(\varphi_{s(i)})$;
+
+(ii) $\varphi_{s(i)}(n)\leq n$ for each $n\in$ domain $(\varphi_i)$;
+
+(iii) for each $j \in \mathbf{IND}(\varphi_{s(i)})$, $\gamma_j(n) > \gamma_i(n)$ almost everywhere;
+
+(iv) $\gamma_{s(i)}(n)\leq F(n,\gamma_i(n))$ almost everywhere.
+
+\textit{Proof.} Define predicates $P$ and $Q$ by
+
+\[
+P (i, j, n) \Leftrightarrow j <   n \text{ and } \gamma_{j} (n) \leq \gamma_{i} (n),
+\]
+
+$Q(i,k,n)\Leftrightarrow k\neq \varphi_{j}(n)$ for all $j$ such that $P(i,j,n)$.
+
+You are invited, in Exercise (6.19), to show that
+
+\[
+\begin{array}{r c l l}
+\Psi (i, n) & = & \min \{k: Q (i, k, n) \} & \text{ if } \varphi_{i} (n) \text{ is defined }, \\
+& = & \text{ undefined } & \text{ otherwise }
+\end{array}
+\]
+
+defines a computable partial function on $\mathbf{N}^2$, and that if $\Psi(i,n)$ is defined, then $\Psi(i,n) \leq n$. Using the $s - m - n$ theorem, construct a total computable function $s: \mathbf{N} \to \mathbf{N}$ such that $\varphi_{s(i)} = \Psi(i, \cdot)$ for each $i$. Clearly, both (i) and (ii) hold.
+
+% Source PDF p. 112
+
+Let $j \in \mathbf{IND}(\varphi_{s(i)})$, and consider any $n > j$ such that
+
+\[
+\varphi_{j} (n) = \varphi_{s (i)} (n) = \Psi (i, n)
+\]
+
+is defined. The definition of $\Psi$ ensures that $Q(i, \varphi_j(n), n)$. It follows from the definition of $Q$ that $\neg P(i, j, n)$; whence $\gamma_j(n) > \gamma_i(n)$. This proves (iii).
+
+For all i, n, and k, axiom B2 enables us to decide whether or not $\gamma_{i}(n)$ equals k; if $\gamma_{i}(n) = k$, then, by axiom B1, $\varphi_{i}(n)$ is defined; whence, by the foregoing and B1, both $\varphi_{s(i)}(n)$ and are defined. Thus
+
+\[
+\begin{array}{r c l l}
+H (i, n, k) & = & \gamma_{s (i)} (n) & \text{ if } \gamma_{i} (n) = k, \\
+& = & 0 & \text{ otherwise }
+\end{array}
+\]
+
+defines a total computable function $H: \mathbf{N}^3 \to \mathbf{N}$. Now define a total computable function $F: \mathbf{N}^2 \to \mathbf{N}$ by
+
+\[
+F (n, k) \equiv \max \{H (i, n, k): i \leq n \}.
+\]
+
+Consider any $i$ and $n$ with $n \geq i$. From the foregoing we see that $\gamma_i(n)$ is defined if and only if $\gamma_{s(i)}(n)$ is defined; in which case,
+
+\[
+\gamma_{s (i)} (n) = H (i, n, \gamma_{i} (n)) \leq F (n, \gamma_{i} (n)).
+\]
+
+Thus (iv) obtains, and our proof is complete. $\square$
+
+\noindent\textbf{(6.18) Corollary.} Under the hypotheses of Theorem (6.17),
+
+\[
+C_{\gamma_{i}} \subset C_{F \circ (P_{1} ^{1}, \gamma_{i})} \quad\text{and } C_{\gamma_{i}} \neq C_{F \circ (P_{1} ^{1}, \gamma_{i})}
+\]
+
+for each $i \in \mathbf{N}$.
+
+\textit{Proof.} It follows from (iii) and (iv) of Theorem (6.17) that for each i,
+
+\[
+C_{\gamma_{i}} \subset C_{F \circ (P_{1} ^{1}, \gamma_{i})}
+\]
+
+and
+
+\[
+\varphi_{s (i)} \in C_{F \circ (P_{1} ^{1}, \gamma_{i})} \backslash C_{\gamma_{i}}. \quad \square
+\]
+

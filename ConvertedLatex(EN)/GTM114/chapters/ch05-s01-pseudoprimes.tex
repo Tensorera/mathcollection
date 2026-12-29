@@ -1,0 +1,230 @@
+\section*{1 Pseudoprimes}\addcontentsline{toc}{section}{1 Pseudoprimes}
+% Source PDF p. 136
+
+Have you ever noticed that there's no attempt being made to find really large numbers that aren't prime? I mean, wouldn't you like to see a news report that says "Today the Department of Computer Sciences at the University of Washington announced that $2^{58,111,625,031} + 8$ is even. This is the largest non-prime yet reported."
+
+— bathroom graffiti, University of Washington
+
+Un phénomène dont la probabilité est $10^{-50}$ ne se produira donc jamais, ou du moins ne sera jamais observé.
+
+— Émile Borel, Les Probabilités et la vie
+
+Let n be a large odd integer, and suppose that you want to determine whether or not n is prime. The simplest primality test is “trial division.” This means that you take an odd integer m and see whether or not it divides n. If $m \neq 1$, n and $m|n$, then n is composite; otherwise, n passes the primality test “trial division by m.” As m runs through the odd numbers starting with 3, if n passes all of the trial division tests, then it becomes more and more likely that n is prime. We know for sure that n is prime when m reaches $\sqrt{n}$. Of course, this is an extremely time-consuming way to test whether or not n is prime. The other tests described in this section are much quicker.
+
+Most of the efficient primality tests that are known are similar in general form to the following one.
+
+According to Fermat's Little Theorem, we know that, if $n$ is prime, then for any $b$ such that $g.c.d.(b,n) = 1$ one has
+
+\[
+b ^ {n - 1} \equiv 1 \text {   mod   } n.\tag{1}
+\]
+
+If $n$ is not prime, it is still possible (but probably not very likely) that (1) holds.
+
+\textit{Definition.} If n is an odd composite number and b is an integer such that $g.c.d.(n,b)=1$ and (1) holds, then n is called a pseudoprime to the base b.
+
+In other words, a “pseudoprime” is a number n that “pretends” to be prime by passing the test (1).
+\par
+% Source PDF p. 136
+
+\textit{Example 1.} The number $n = 91$ is a pseudoprime to the base $b = 3$, because $3^{90} \equiv 1 \mod 91$. However, 91 is not a pseudoprime to the base 2, because $2^{90} \equiv 64 \mod 91$. If we hadn't already known that 91 is composite, the fact that $2^{90} \not\equiv 1 \mod 91$ would tell us that it is.
+
+\textit{Proposition V.1.1.} Let $n$ be an odd composite integer.
+
+(a) $n$ is a pseudoprime to the base $b$, where $g.c.d.(b,n)=1$, if and only if the order of $b$ in $(\mathbf{Z}/n\mathbf{Z})^{*}$ (i.e., the least positive power of $b$ which is $\equiv 1 \mod n$) divides $n-1$.
+
+% Source PDF p. 137
+
+(b) If $n$ is a pseudoprime to the bases $b_{1}$ and $b_{2}$ (where $g.c.d.(b_{1},n) = g.c.d.(b_{2},n) = 1$), then $n$ is a pseudoprime to the base $b_{1}b_{2}$ and also to the base $b_{1}b_{2}^{-1}$ (where $b_{2}^{-1}$ is an integer which is inverse to $b_{2}$ modulo $n$).
+
+(c) If $n$ fails the test (1) for a single base $b \in (\mathbf{Z} / n\mathbf{Z})^*$, then $n$ fails (1) for at least half of the possible bases $b \in (\mathbf{Z} / n\mathbf{Z})^*$.
+
+\textit{Proof.} Parts (a) and (b) are very easy, and will be left to the reader. To prove (c), let $\{b_{1}, b_{2}, \ldots, b_{s}\}$ be the set of all bases for which n is a pseudoprime, i.e., the set of all integers $0 < b_{i} < n$ for which the congruence (1) holds. Let b be a fixed base for which n is not a pseudoprime. If n were a pseudoprime for any of the bases $bb_{i}$, then, by part (b), it would be a pseudoprime for the base $b \equiv (bb_{i})b_{i}^{-1} \mod n$, which is not the case. Thus, for the s distinct residues $\{bb_{1}, bb_{2}, \ldots, bb_{s}\}$ the integer n fails the test (1). Hence, there are at least as many bases in $(\mathbf{Z}/n\mathbf{Z})^{*}$ for which n fails to be a pseudoprime as there are bases for which (1) holds. This completes the proof.
+
+Thus, unless n happens to pass the test (1) for all possible b with $g.c.d.(b,n)=1$, we have at least a 50\% chance that n will fail (1) for a randomly chosen b. That is, suppose we want to know if a large odd integer n is prime. We might choose a random b in the range 0<b<n. We first find $d=g.c.d.(b,n)$ using the Euclidean algorithm. If d>1, we know that n is not prime, and in fact we have found a nontrivial factor $d|n$. If d=1, then we raise b to the $(n-1)$-st power (using the repeated squaring method of modular exponentiation, see § I.3). If (1) fails, we know that n is composite. If (1) holds, we have some evidence that perhaps n is prime. We then try another b and go through the same process. If (1) fails for any b, then we can stop, secure in the knowledge that n is composite. Suppose that we try k different b's and find that n is a pseudoprime for all of the k bases. By Proposition V.1.1, the chance that n is still composite despite passing the k tests is at most 1 out of $2^{k}$, unless n happens to have the very special property that (1) holds for every single $b\in(\mathbf{Z}/n\mathbf{Z})^{*}$. If k is large, we can be sure “with a high probability” that n is prime (unless n has the property of being a pseudoprime for all bases). This method of finding prime numbers is called a probabilistic method. It differs from a deterministic method: the word “deterministic” means that the method will either reveal n to be composite or else determine with 100\% certainty that n is prime.
+
+Can it ever happen for a composite n that (1) holds for every b? In that case our probabilistic method fails to reveal the fact that n is composite (unless we are lucky and hit upon a b with $g.c.d.(b,n)>1$). The answer is yes, and such a number is called a Carmichael number.
+
+\textit{Definition.} A Carmichael number is a composite integer $n$ such that (1) holds for every $b \in (\mathbf{Z} / n\mathbf{Z})^*$.
+
+\textit{Proposition V.1.2.} Let $n$ be an odd composite integer.
+
+(a) If $n$ is divisible by a perfect square $> 1$, then $n$ is not a Carmichael number.
+
+% Source PDF p. 138
+
+(b) If $n$ is square free, then $n$ is a Carmichael number if and only if $p - 1|n - 1$ for every prime $p$ dividing $n$.
+
+\textit{Proof.} (a) Suppose that $p^2 | n$. Let $g$ be a generator modulo $p^2$, i.e., an integer such that $g^{p(p-1)}$ is the lowest power of $g$ which is $\equiv 1 \mod p^2$. According to Exercise 2 of § II.1, such a $g$ always exists. Let $n'$ be the product of all primes other than $p$ which divide $n$. By the Chinese Remainder Theorem, there is an integer $b$ satisfying the two congruences: $b \equiv g \mod p^2$ and $b \equiv 1 \mod n'$. Then $b$ is, like $g$, a generator modulo $p^2$, and it also satisfies $g.c.d.(b, n) = 1$, since it is not divisible by $p$ or by any prime which divides $n'$. We claim that $n$ is not a pseudoprime to the base $b$. To see this, we notice that if (1) holds, then, since $p^2 | n$, we automatically have $b^{n-1} \equiv 1 \mod p^2$. But in that case $p(p-1) | n-1$, since $p(p-1)$ is the order of $b$ modulo $p^2$. However, $n-1 \equiv -1 \mod p$, since $p|n$, and this means that $n-1$ is not divisible by $p(p-1)$. This contradiction proves that there is a base $b$ for which $n$ fails to be a pseudoprime.
+
+(b) First suppose that $p - 1|n - 1$ for every $p$ dividing $n$. Let $b$ be any base, where $g.c.d.(b,n) = 1$. Then for every prime $p$ dividing $n$ we have: $b^{n-1}$ is a power of $b^{p-1}$, and so is $\equiv 1 \mod p$. Thus, $b^{n-1} - 1$ is divisible by all of the prime factors $p$ of $n$, and hence by their product, which is $n$. Hence, (1) holds for all bases $b$. Conversely, suppose that there is a $p$ such that $p - 1$ does not divide $n - 1$. Let $g$ be an integer which generates $(\mathbf{Z}/p\mathbf{Z})^*$. As in the proof of part (a), find an integer $b$ which satisfies: $b \equiv g \mod p$ and $b \equiv 1 \mod n/p$. Then $g.c.d.(b,n) = 1$, and $b^{n-1} \equiv g^{n-1} \mod p$. But $g^{n-1}$ is not $\equiv 1 \mod p$, because $n - 1$ is not divisible by the order $p - 1$ of $g$. Hence, $b^{n-1} \not\equiv 1 \mod p$, and so (1) cannot hold. This completes the proof of the proposition.
+\par
+% Source PDF p. 138
+
+\textit{Example 2.} $n = 561 = 3 \cdot 11 \cdot 17$ is a Carmichael number, since 560 is divisible by 3 - 1, 11 - 1 and 17 - 1. In the exercises we shall see that this is the smallest Carmichael number.
+
+\textit{Proposition V.1.3.} A Carmichael number must be the product of at least three distinct primes.
+
+\textit{Proof.} By Proposition V.1.2, we know that a Carmichael number must be a product of distinct primes. So it remains to rule out the possibility that n = pq is the product of two distinct primes. Suppose that p < q. Then, if n were a Carmichael number, we would have $n - 1 \equiv 0 \mod q - 1$, by part (b) of Proposition V.1.2. But $n - 1 = p(q - 1 + 1) - 1 \equiv p - 1 \mod q - 1$, and this is not $\equiv 0 \mod q - 1$, since 0 < p - 1 < q - 1. This concludes the proof.
+
+\textit{Remark.} It was only very recently that it was proved (by Alford, Granville, and Pomerance) that there exist infinitely many Carmichael numbers. See Granville's report in Notices of the Amer. Math. Soc. 39 (1992), 696–700.
+
+\textit{Euler pseudoprimes.} Let n be an odd integer, and let $\left(\frac{b}{n}\right)$ denote the Jacobi symbol (see §II.2). According to Proposition II.2.2, if n is a prime number, then
+
+% Source PDF p. 139
+
+\[
+b ^ {(n - 1) / 2} \equiv \left(\frac {b}{n}\right) \text {   mod   } n\tag{2}
+\]
+
+for any integer $b$. On the other hand, if $n$ is composite, then Exercise 21 of § II.2 shows that at least $50\%$ of all $b \in (\mathbf{Z}/n\mathbf{Z})^*$ fail to satisfy (2). From these two facts we can obtain an efficient probabilistic test for whether or not a large odd integer $n$ is prime. We start with the following definition.
+
+\textit{Definition.} If n is an odd composite number and b is an integer such that $g.c.d.(n,b)=1$ and (2) holds, then n is called an Euler pseudoprime to the base b.
+
+\textit{Proposition V.1.4.} If $n$ is an Euler pseudoprime to the base $b$, then it is a pseudoprime to the base $b$.
+
+\textit{Proof.} We must show that, if (2) holds, then (1) holds. But this is obvious by squaring both sides of the congruence (2).
+\par
+% Source PDF p. 139
+
+\textit{Example 3.} The converse of Proposition V.1.4 is false. For example, in Example 1 we saw that 91 is a pseudoprime to the base 3. However, $3^{45} \equiv 27 \mod 91$, so (2) does not hold for $n = 91$, $b = 3$. (Note that it is easy to raise $b$ to a large power modulo 91 if we know the order of $b$ in $(\mathbf{Z}/91\mathbf{Z})^*$; since $3^6 \equiv 1 \mod 91$, we immediately see that $3^{45} \equiv 3^3 \mod 91$.) An example of a base to which 91 is an Euler pseudoprime is 10, since $10^{45} \equiv 10^3 \equiv -1 \mod 91$, and $(\frac{10}{91}) = -1$.
+\par
+% Source PDF p. 139
+
+\textit{Example 4.} It is easy to see that any odd composite n is an Euler pseudoprime to the base $\pm1$; in what follows we shall rule out these two “trivial” bases b.
+
+We can now describe the Solovay–Strassen primality test. Suppose that n is a positive odd integer, and we would like to know whether n is prime or composite. Choose k integers 0 < b < n at random. For each b, first compute both sides of (2). Finding the left side $b^{(n-1)/2}$ takes $O(\log^{3}n)$ bit operations, using the repeated squaring method (Proposition I.3.6); finding the Jacobi symbol on the right also takes $O(\log^{3}n)$ bit operations (see Exercise 17 of § II.2). If the two sides are not congruent modulo n, then you know that n is composite, and the test stops. Otherwise, move on to the next b. If (2) holds for all k random choices of b, then the probability that n is composite despite passing all of the tests is at most $1/2^{k}$. Thus, the Solovay–Strassen test is a probabilistic algorithm which leads either to the conclusion that n is composite or to the conclusion that it is “probably” prime.
+
+Notice that there are no Euler pseudoprime analogs of Carmichael numbers: for any composite n, the test (2) fails for at least half of the possible bases b.
+
+\textit{Strong pseudoprimes.} We now discuss one more type of primality test, which is in one respect even better than the Solovay–Strassen test based on the definition of an Euler pseudoprime. This is the Miller–Rabin test, which is based on the notion of a “strong pseudoprime,” which will be defined below. Suppose that n is a large positive odd integer, and $b \in (\mathbf{Z}/n\mathbf{Z})^{*}$. Suppose that n is a pseudoprime to the base b, i.e., $b^{n-1} \equiv 1 \mod n$.
+
+% Source PDF p. 140
+
+The idea behind the strong pseudoprime criterion is that, if we successively “extract square roots” of this congruence, i.e., if we raise b to the $((n-1)/2)$-th, $((n-1)/4)$-th, $\ldots$, $((n-1)/2^{s})$-th powers (where $t = (n-1)/2^{s}$ is odd), then the first residue class we get other than 1 must be -1 if n is prime, because $\pm1$ are the only square roots of 1 modulo a prime number. Actually, in practice one proceeds in the other direction, setting $n-1=2^{s}t$ with t odd, then computing $b^{t} \mod n$, then (if that is not $\equiv1\mod n$) squaring to get $b^{2t} \mod n$, then squaring again to get $b^{2^{2}t} \mod n$, etc., until we first obtain the residue 1; then the step before getting 1 we must have had -1, or else we know that n is composite.
+
+\textit{Definition.} Let $n$ be an odd composite number, and write $n - 1 = 2^s t$ with $t$ odd. Let $b \in (\mathbf{Z} / n\mathbf{Z})^*$. If $n$ and $b$ satisfy the condition
+
+either $b^{t} \equiv 1 \mod n$ or
+
+there exists $r, 0 \leq r < s$, such that $b^{2^r t} \equiv -1 \mod n$,
+
+(3)
+
+then n is called a strong pseudoprime to the base b.
+
+\textit{Proposition V.1.5.} If $n \equiv 3 \mod 4$, then n is a strong pseudoprime to the base b if and only if it is an Euler pseudoprime to the base b.
+
+\textit{Proof.} Since in this case $s = 1$ and $t = (n - 1)/2$, we see that $n$ is a strong pseudoprime to the base $b$ if and only if $b^{(n-1)/2} \equiv \pm 1 \mod n$. If $n$ is an Euler pseudoprime, then this congruence holds, by definition. Conversely, suppose that $b^{(n-1)/2} \equiv \pm 1$. We must show that the $\pm 1$ on the right is $(\frac{b}{n})$. But for $n \equiv 3 \mod 4$ we have $\pm 1 = (\frac{\pm 1}{n})$, and so
+
+\[
+\left(\frac {b}{n}\right) = \left(\frac {b \cdot (b ^ {2}) ^ {(n - 3) / 4}}{n}\right) = \left(\frac {b ^ {(n - 1) / 2}}{n}\right) \equiv b ^ {(n - 1) / 2} \mod n,
+\]
+
+as required. The next two important propositions are somewhat harder to prove.
+
+\textit{Proposition V.1.6.} If $n$ is a strong pseudoprime to the base $b$, then it is an Euler pseudoprime to the base $b$.
+
+\textit{Proposition V.1.7.} If n is an odd composite integer, then n is a strong pseudoprime to the base b for at most 25\% of all 0 < b < n.
+
+\textit{Remark.} The converse of Proposition V.1.6 is not true, in general, as we shall see in the exercises below.
+
+Before proving these two propositions, we describe the Miller–Rabin primality test. Suppose we want to determine whether a large positive odd integer n is prime or composite. We write $n-1=2^{s}t$ with t odd, and choose a random integer b, 0<b<n. First we compute $b^{t} \mod n$. If we get $\pm1$, we conclude that n passes the test (3) for our particular b, and we go on to another random choice of b. Otherwise, we square $b^{t}$ modulo n, then square that modulo n, and so on, until we get -1. If we get -1, then n passes the test. However, if we never obtain -1, i.e., if we reach $b^{2^{r+1}}\equiv1\bmod n$ while $b^{2^{r}}\not\equiv-1\bmod n$, then n fails the test and we know that n is composite. If n passes the test (3) for all our random choices of b—suppose we try k different bases b—then we know by Proposition V.1.7 that n has at most a
+
+% Source PDF p. 141
+
+1 out of $4^k$ chance of being composite. This is because, if $n$ is composite, then at most $1/4$ of the bases $0 < b < n$ satisfy (3). Notice that this is somewhat better than for the Solovay–Strassen test, where the analogous estimate is a 1 out of $2^k$ chance (because there exist composite $n$ which are Euler pseudoprimes for half of all bases $0 < b < n$, as we shall see in the exercises).
+
+We now proceed to the proofs of Propositions V.1.6 and V.1.7.
+
+Proof of Proposition V.1.6. We have $n$ and $b$ satisfying (3). We must prove that they satisfy (2). Let $n - 1 = 2^s t$ with $t$ odd.
+
+Case (i). First suppose that $b^t \equiv 1 \mod n$. Then the left side of (2) is clearly 1. We must show that $(\frac{b}{n}) = 1$. But $1 = (\frac{1}{n}) = (\frac{b^t}{n}) = (\frac{b}{n})^t$. Since $t$ is odd, this means that $(\frac{b}{n}) = 1$.
+
+Case (ii). Next suppose that $b^{(n - 1) / 2} \equiv -1 \mod n$. Then we must show that $\left(\frac{b}{n}\right) = -1$. Let $p$ be any of the prime divisors of $n$. We write $p - 1$ in the form $p - 1 = 2^{s'} t'$ with $t'$ odd, and we prove the following claim:
+
+\textit{Claim.} We have $s' \geq s$, and
+
+\[
+\left(\frac {b}{p}\right) = \left\{ \begin{array}{l l} - 1, & i f s ^ {\prime} = s; \\ 1, & i f s ^ {\prime} > s. \end{array} \right.
+\]
+
+\textit{Proof of the claim.} Because $b^{(n-1)/2} = b^{2^{s-1}t} \equiv -1 \mod n$, raising both sides to the $t'$ power gives $(b^{2^{s-1}t'})^t \equiv -1 \mod n$. Since $p|n$, the same congruence holds modulo $p$. But if we had $s' < s$, this would mean that $b^{2^{s'}t'}$ could not be $\equiv 1 \mod p$, as it must be by Fermat's Little Theorem. Thus, $s' \geq s$. If $s' = s$, then the congruence $(b^{2^{s-1}t'})^t \equiv -1 \mod p$ implies that $(\frac{b}{p}) \equiv b^{(p-1)/2} = b^{2^{s'-1}t'} \mod p$ must be -1 rather than 1. On the other hand, if $s' > s$, then the same congruence raised to the $(2^{s'-s})$-th power implies that $(\frac{b}{p})$ must be 1 rather than -1. This proves the claim.
+
+We now return to the proof of Proposition V.1.6 in Case (ii). We write $n$ as a product of primes (not necessarily distinct): $n = \prod p$. Let $k$ denote the number of primes $p$ such that $s' = s$ when one writes $p - 1 = 2^{s'} t'$ with $t'$ odd. ( $k$ counts such a prime $p$ with its multiplicity, i.e., $\alpha$ times if $p^\alpha ||n$.) According to the claim, we always have $s' \geq s$, and $(\frac{b}{n}) = \prod (\frac{b}{p}) = (-1)^k$. On the other hand, working modulo $2^{s+1}$, we see that $p \equiv 1$ unless $p$ is one of the $k$ primes for which $s' = s$, in which case $p \equiv 1 + 2^s$. Since $n = 1 + 2^s t \equiv 1 + 2^s \mod 2^{s+1}$, we have $1 + 2^s \equiv \prod p \equiv (1 + 2^s)^k \equiv 1 + k2^s \mod 2^{s+1}$ (where the last step follows by the binomial expansion). This means that $k$ must be odd, and hence $(\frac{b}{n}) = (-1)^k = -1$, as was to be proved.
+
+Case (iii). Finally, suppose that $b^{2^{r-1}t} \equiv -1 \mod n$ for some $0 < r < s$. (We are using $r-1$ in place of the $r$ in (3).) Since then $b^{(n-1)/2} \equiv 1 \mod n$, we must show that in Case (iii) we have $(\frac{b}{n}) = 1$. Again let $p$ be any prime divisor of $n$, and write $p - 1 = 2^{s'} t'$ with $t'$ odd.
+
+\textit{Claim.} We have $s' \geq r$, and
+
+\[
+\left(\frac {b}{p}\right) = \left\{ \begin{array}{l l} - 1, & \text { if } s ^ {\prime} = r; \\ 1, & \text { if } s ^ {\prime} > r. \end{array} \right.
+\]
+
+% Source PDF p. 142
+
+The proof of this claim is identical to the proof of the claim in Case (ii).
+
+To prove the proposition in Case (iii), we let k denote the number of primes p (not necessarily distinct) in the product $n = \prod p$ for which the first alternative holds, i.e., $s' = r$. Then, as in Case (ii), we obviously have $(\frac{b}{n}) = (-1)^{k}$. On the other hand, since $n = 1 + 2^{s}t \equiv 1 \mod 2^{r+1}$ and also $n = \prod p \equiv (1 + 2^{r})^{k} \mod 2^{r+1}$, it follows that k must be even, i.e., $(\frac{b}{n}) = 1$. This concludes the proof of Proposition V.1.6.
+
+Before proving Proposition V.1.7, we prove a general lemma about the number of solutions to the equation $x^{k}=1$ in a “cyclic group” containing m elements. We already encountered this lemma once at the beginning of § II.2; the proof of the lemma should be compared to the proof of Proposition II.2.1.
+\par
+% Source PDF p. 142
+
+\textit{Lemma 1.} Let $d = g.c.d.(k,m)$. Then there are exactly $d$ elements in the group $\{g,g^2,g^3,\ldots ,g^m = 1\}$ which satisfy $x^{k} = 1$.
+
+\textit{Proof.} An element $g^{j}$ satisfies the equation if and only if $g^{jk} = 1$, i.e., if and only if $m|jk$. This is equivalent to: $\frac{m}{d}|j\frac{k}{d}$, which, since m/d and k/d are relatively prime, is equivalent to: j is a multiple of m/d. There are d such values of j, $1 \leq j \leq m$. This proves the lemma.
+
+We need one more lemma, which has a proof similar to that of Lemma 1.
+\par
+% Source PDF p. 142
+
+\textit{Lemma 2.} Let $p$ be an odd prime, and write $p - 1 = 2^{s'} t'$ with $t'$ odd. Then the number of $x \in (\mathbf{Z} / p\mathbf{Z})^*$ which satisfy $x^{2^r t} \equiv -1 \mod p$ (where $t$ is odd) is equal to 0 if $r \geq s'$ and is equal to $2^r g.c.d.(t, t')$ if $r < s'$.
+
+\textit{Proof.} We let g be a generator of $(\mathbf{Z}/p\mathbf{Z})^{*}$, and we write x in the form $g^{j}$ with $0 \leq j < p - 1$. Since $g^{(p-1)/2} \equiv -1 \mod p$ and $p - 1 = 2^{s'} t'$, the congruence in the lemma is equivalent to: $2^{r}tj \equiv 2^{s'-1}t' \mod 2^{s'} t'$ (with j the unknown). Clearly there is no solution if $r > s' - 1$. Otherwise, we divide out by the g.c.d. of the modulus and the coefficient of the unknown, which is $2^{r}d$, where d = g.c.d. $(t, t')$. The resulting congruence has a unique solution modulo $2^{s'-r}\frac{t'}{d}$, and it has $2^{r}d$ solutions modulo $2^{s'} t'$, as claimed. This proves Lemma 2.
+
+Proof of Proposition V.1.7. Case (i). We first suppose that $n$ is divisible by the square of some prime $p$. Say $p^{\alpha}||n$, $\alpha \geq 2$. We show that in this case $n$ cannot even be a pseudoprime (let alone a strong pseudoprime) for more than $(n - 1)/4$ bases $b, 0 < b < n$. To do this, we suppose that $b^{n-1} \equiv 1 \mod n$, which implies that $b^{n-1} \equiv 1 \mod p^2$, and we find a condition modulo $p^2$ that $b$ must satisfy. Recall that $(\mathbf{Z}/p^2\mathbf{Z})^*$ is a cyclic group of order $p(p - 1)$ (see Exercise 2 of § II.1), i.e., there exists an integer $g$ such that $(\mathbf{Z}/p^2\mathbf{Z})^* = \{g, g^2, g^3, \ldots, g^{p(p-1)}\}$. According to Lemma 1, the number of possibilities for $b$ modulo $p^2$ for which $b^{n-1} \equiv 1 \mod p^2$ is $d = g.c.d.(p(p - 1), n - 1)$. Since $p|n$, it follows that $p \nmid n - 1$, and hence $p \nmid d$. Thus, the largest $d$ can be is $p - 1$. Hence, the proportion of all $b$ not divisible by $p^2$ in the range from 0 to $n$ which satisfy $b^{n-1} \equiv 1 \mod p^2$ is less than or equal to
+
+% Source PDF p. 143
+
+\[
+\frac {p - 1}{p ^ {2} - 1} = \frac {1}{p + 1} \leq \frac {1}{4}.
+\]
+
+Since the proportion of b in the range from 0 to n which satisfy $b^{n-1} \equiv 1 \mod n$ is less than or equal to this, we conclude that n is a pseudoprime to the base b for at most 1/4 of the b, 0 < b < n. This proves the proposition in Case (i). (Remark: This upper bound of 25\% is actually reached in Case (i) in the case when n = 9, i.e., 9 is a (strong) pseudoprime for 2 out of the 8 possible values of b, namely, $b = \pm 1$.)
+
+Case (ii). We next suppose that $n$ is the product of 2 distinct primes $p$ and $q$: $n = pq$. We write $p - 1 = 2^{s'} t'$ with $t'$ odd and $q - 1 = 2^{s''} t''$ with $t''$ odd. Without loss of generality we may suppose that $s' \leq s''$. In order for an element $b \in (\mathbf{Z}/n\mathbf{Z})^*$ to be a base to which $n$ is a strong pseudoprime, one of the following must occur: (1) $b^t \equiv 1 \mod p$ and $b^t \equiv 1 \mod q$, or (2) $b^{2^r t} \equiv -1 \mod p$ and $b^{2^r t} \equiv -1 \mod q$ for some $r, 0 \leq r < s$. According to Lemma 1, the number of $b$ for which the first possibility holds is the product of $g.c.d.(t, t')$ (the number of residue classes modulo $p$) times $g.c.d.(t, t'')$ (the number of residue classes modulo $q$), which is certainly no greater than $t't''$. According to Lemma 2, for each $r < \min(s', s'') = s'$ the number of $b$ for which $b^{2^r t} \equiv -1 \mod n$ is $2^r g.c.d.(t, t') \cdot 2^r g.c.d.(t, t'') < 4^r t't''$. Since we have $n - 1 > \varphi(n) = 2^{s' + s''} t't''$, it follows that the fraction of integers $b, 0 < b < n$, for which $n$ is a strong pseudoprime is at most
+
+\[
+\frac {t ^ {\prime} t ^ {\prime \prime} + t ^ {\prime} t ^ {\prime \prime} + 4 t ^ {\prime} t ^ {\prime \prime} + 4 ^ {2} t ^ {\prime} t ^ {\prime \prime} + \cdots + 4 ^ {s ^ {\prime} - 1} t ^ {\prime} t ^ {\prime \prime}}{2 ^ {s ^ {\prime} + s ^ {\prime \prime}} t ^ {\prime} t ^ {\prime \prime}} = 2 ^ {- s ^ {\prime} - s ^ {\prime \prime}} \left(1 + \frac {4 ^ {s ^ {\prime}} - 1}{4 - 1}\right).
+\]
+
+If $s'' > s'$, then this is at most $2^{-2s' - 1}\left(\frac{2}{3} + \frac{4s'}{3}\right) \leq 2^{-3\frac{2}{3}} + \frac{1}{6} = \frac{1}{4}$, as desired. On the other hand, if $s' = s''$, then we note that one of the two inequalities $g.c.d.(t, t') \leq t'$, $g.c.d.(t, t'') \leq t''$ must be a strict inequality, since if we had $t'|t$ and $t''|t$, we could conclude from the congruence $n - 1 = 2^s t = pq - 1 \equiv q - 1 \mod t'$ that $t'|q - 1 = 2^{s''}t''$, i.e., $t'|t''$, and similarly $t''|t'$; but this would mean that $t' = t''$ and $p = q$, a contradiction. Hence one of the two g.c.d.'s is strictly less than $t'$ or $t''$, and so must be less at least by a factor of 3 (since we're working with odd numbers). Thus, in this case we may replace $t't''$ by $\frac{1}{3} t't''$ in the above estimates for the number of $b$ satisfying each condition for $n$ to be a strong pseudoprime to the base $b$. This leads to the following upper bound for the fraction of integers $b, 0 < b < n$, for which $n$ is a strong pseudoprime:
+
+\[
+\frac {1}{3} 2 ^ {- 2 s ^ {\prime}} \left(\frac {2}{3} + \frac {4 ^ {s ^ {\prime}}}{3}\right) \leq \frac {1}{18} + \frac {1}{9} = \frac {1}{6} <   \frac {1}{4},
+\]
+
+as desired. This completes the proof of the theorem in Case (ii).
+
+Case (iii). Finally, we suppose that n is a product of more than 2 distinct primes: $n = p_{1}p_{2} \cdots p_{k}, k \geq 3$. We write $p_{j} - 1 = 2^{s_{j}}t_{j}$ with $t_{j}$ odd, and we proceed exactly as in Case (ii). Without loss of generality, we may suppose that $s_{1} \leq s_{j}$ is the smallest of the $s_{j}$. We obtain the following upper bound for the fraction of possible b's for which n is a strong pseudoprime:
+
+% Source PDF p. 144
+
+\[
+\begin{array}{r l} & 2 ^ {- s _ {1} - s _ {2} - \dots - s _ {k}} \left(1 + \frac {2 ^ {k s _ {1}} - 1}{2 ^ {k} - 1}\right) \leq 2 ^ {- k s _ {1}} \left(\frac {2 ^ {k} - 2}{2 ^ {k} - 1} + \frac {2 ^ {k s _ {1}}}{2 ^ {k} - 1}\right) = \\ & \quad = 2 ^ {- k s _ {1}} \frac {2 ^ {k} - 2}{2 ^ {k} - 1} + \frac {1}{2 ^ {k} - 1} \leq 2 ^ {- k} \frac {2 ^ {k} - 2}{2 ^ {k} - 1} + \frac {1}{2 ^ {k} - 1} = 2 ^ {1 - k} \leq \frac {1}{4}, \end{array}
+\]
+
+because $k \geq 3$ in Case (iii). This concludes the proof of Proposition V.1.7.
+
+\textit{Remarks.} 1. In fact, in practice one does not have to choose a very large number of bases b to be almost sure that n is prime if it is a strong pseudoprime to each base b. For example, it has been computed that there is only one composite number less than $2.5 \cdot 10^{10}$ — namely, n = 3215031751 — which is a strong pseudoprime to all four bases 2, 3, 5, 7.
+
+2. It is not entirely satisfactory to rely upon a probabilistic test. Despite Émile Borel's assurance, quoted at the beginning of the section, it would be nice to have rapid methods to prove that a given n really is prime (especially, if it is of some special practical or theoretical importance to know that the particular n is prime). For example, suppose we knew that there is some fairly small B (depending on the size of n) such that, if n is composite, then there is some base b < B for which n is not a strong pseudoprime. If we knew that, then in order to be absolutely sure that n is prime it would suffice to test (3) only for the first B bases.
+
+There is such a fact, but it depends upon an unproved conjecture called the “Generalized Riemann Hypothesis.” The usual Riemann Hypothesis is the assertion that all complex zeros of the so-called “Riemann zeta-function” $\zeta(s)$ (which is defined to be the sum of the reciprocal s-th powers when s > 1) which lie in the “critical strip” (where the real part of s is between 0 and 1) must lie on the “critical line” (where the real part of s is 1/2). The Generalized Riemann Hypothesis is the same assertion for certain generalizations of $\zeta(s)$ called “Dirichlet L-series.” The following fact, whose proof is beyond the scope of this book, shows that the Miller–Rabin test (3) gives a deterministic primality test which takes polynomial time (in $\log n$), provided that one is willing to assume the validity of the Generalized Riemann Hypothesis (GRH).
+
+If the GRH is true, and if n is a composite odd integer, then n fails the test (3) for at least one base b less than $2 \log^{2} n$.
+
+3. In the 1980's an efficient deterministic primality test was developed which, while strictly speaking not polynomial in log n, in practice can routinely prove primality of numbers of over a hundred decimal digits in a matter of seconds (on current large computers). This method of Adleman-Pomerance-Rumely and Cohen-Lenstra is based on the same ideas as the primality tests considered above, except that it uses analogs of Fermat's Little Theorem in extension fields of the rational numbers. A basic role is played by Gauss sums (certain types of which were introduced in § II.2 in order to prove quadratic reciprocity) and the closely related "Jacobi sums." A detailed discussion of their method would take us too far afield. A thorough and readable account is given in the Cohen–Lenstra article in Mathematics of Computation.
+\par
+

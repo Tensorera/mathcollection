@@ -1,0 +1,302 @@
+\section*{IX.2 Electrical Networks and Random Walks}\addcontentsline{toc}{section}{IX.2 Electrical Networks and Random Walks}
+% Source PDF p. 313
+
+Given a pair $(G, S)$, where $G$ is a simple graph and $S \subset V(G)$, a function $f: V(G) \to \mathbb{R}$ is said to be harmonic on $G$ with boundary $S$ if
+
+\[
+\fitformula{f (x) = \frac {1}{d (x)} \sum_ {y \in \Gamma (x)} f (y)}\tag{8}
+\]
+
+whenever $x \in V(G) \setminus S$ and $d(x) \geq 1$. Harmonic functions are of central importance in the theory of electrical networks, and we did encounter them in the previous section, without calling them by their name. Indeed, given a graph $G$, turn it into a simple electrical network by giving each edge $xy$ conductance $c_{xy} = 1$, and take $S = \{s_{1}, \ldots, s_{k}\}$. Then (4) states precisely that if no current leaves or enters $G$ at vertices other than the $s_{i}$ then the function of absolute potentials, $V_{x}$, is harmonic on $G$ with boundary $S$:
+
+% Source PDF p. 314
+
+\[
+\fitformula{V _ {x} = \frac {1}{d (x)} \sum_ {y \in \Gamma (x)} V _ {y},}\tag{9}
+\]
+
+whenever $x \in V(G) \setminus S$ and $d(x) \geq 1$.
+
+Another natural source of harmonic functions on a graph is a random walk on the graph. Given a connected graph $G$ with a non-empty set $S \subset V(G)$, let $g$ be a real-valued function on S. For each $x \in V(G)$, play the following game. Starting at $x$, move about in $G$ at random, stopping as soon as you reach a vertex $s$ of $S$: if this happens, $x$ wins $g(s)$. To be precise, set $X_{0} = x$. Having defined $X_{t} = y$, if $y \in S$, stop the sequence; otherwise, pick a neighbour $z$ of $y$ at random, and set $X_{t+1} = z$. If this random walk $X_{0}, X_{1}, \ldots$ terminates in $s \in S$, then $x$ wins $g(s)$. Now, let $E_{x}$ be the expected gain of x. Thus, if $x \in S$ then $E_{x} = g(x)$; otherwise, the expected gain of $x$ is the average of the expectations after one step i.e.,
+
+\[
+\fitformula{E _ {x} = \frac {1}{d (x)} \sum_ {y \in \Gamma (x)} E _ {y}.}\tag{10}
+\]
+
+This shows that $E_{x}$ is a harmonic function on $G$ with boundary S. Also, if $S = \{s_{1}, \ldots, s_{k}\}$ and $g(s_{i}) = V_{s_{i}}$, then equations (9) and (10) imply that $(E_{x})$ is precisely the distribution of absolute potentials if each $s_{i}$ is set at $V_{s_{i}}$ and no current leaves or enters the network at vertices other than the $s_{i}$.
+
+The importance of harmonic functions in the study of both electrical currents and random walks on graphs establishes an intimate connection between the two areas. This alone would suffice to make the study of random walks on graphs worthwhile, but there is another, even more compelling reason: random walks on weighted graphs, to be introduced next, are precisely the reversible finite Markov chains. For an easy justification of this statement see Exercise 11.
+
+The aim of this section is to introduce random walks on graphs and to present the intimate connection between random walks and electrical networks. We shall show that this connection greatly benefits both theories by giving two more proofs of the monotonicity principle, and by making use of electrical networks in the study of random walks.
+
+A (discrete-time) Markov chain on a finite or countable set $V$ of states is a sequence of random variables $X_{0}, X_{1}, \ldots$ taking values in $V$ such that for all $x_{0}, \ldots, x_{t+1} \in V$, the probability of $X_{t+1} = x_{t+1}$, conditional on $X_{0} = x_{0}, \ldots, X_{t} = x_{t}$, depends only on $x_{t}$ and $x_{t+1}$. As most of our Markov chains will be defined by graphs, we shall tend to call them random walks.
+
+Let $G$ be a graph of order $n$ without multiple edges but with a loop allowed at each vertex. To each edge and loop $xy$, we assign a positive weight [avoirdupois weight?] $a_{xy} > 0$. In particular, $a_{xx}$ is the weight of the loop $xx$ at $x$. Writing $a$ for the function $xy \mapsto a_{xy}$, we have obtained the weighted graph $(G, a)$.
+
+% Source PDF p. 315
+
+Now, given a weighted graph $(G, a)$, for every vertex $x \in V(G)$, let $A_x = \sum_{y \in \Gamma(x)} a_{xy}$, and for $x, y \in V(G)$, define
+
+\[
+\fitformula{P _ {x y} = \left\{ \begin{array}{l l} a _ {x y} / A _ {x} & \text { if   } x \text {   is   joined   to   } y \text {   by   an   edge   or   loop }, \\ 0 & \text { otherwise }. \end{array} \right.}
+\]
+
+Thus $P = (P_{xy})$ is an $n \times n$ matrix with non-negative entries in which each row-sum is 1.
+
+A random walk defined by a weighted graph is a Markov chain on $V = V(G)$ with transition probability matrix $(P_{xy})_{x,y \in V}$, so that $P_{xy}$ is the probability of going from $x$ to y. By a random walk (RW) on a weighted graph we shall mean a random walk with this particular transition matrix. Thus an RW is a sequence of random variables $X_{0}, X_{1}, \ldots$, each taking values in the set $V$ of vertices, such that
+
+\[
+\fitformula{\mathbb {P} (X _ {t + 1} = x _ {t + 1} | X _ {0} = x _ {0}, X _ {1} = x _ {1}, \dots , X _ {t} = x _ {t}) = P _ {x _ {t} x _ {t + 1}}}
+\]
+
+for every walk (!) $x_{0}x_{1}\cdots x_{t}$ in the graph G. If $G$ does not contain the walk $x_{0}x_{1}\cdots x_{t}$ then $\mathbb{P}(X_{0}=x_{0},\ldots,X_{t}=x_{t})=0$. If $X_{t}=y$ then we say that at time $t$ the walk is at $y$.
+
+Strictly speaking, we tend to consider the entire class of RWs with the same transition probability matrix $P = (P_{xy})$, so that $(X_t)_0^\infty$ stands for any of the RWs with this transition matrix. To select one of these RWs, we usually fix the initial distribution, i.e., the distribution of $X_0$. In fact, much of the time we start our random walk $(X_i)_0^\infty$ at a given vertex, so that $X_0 = x_0$ for some $x_0 \in V(G)$. It will be convenient to identify ourselves with the random walk; thus we may say that “starting at $x$, we get to $y$ before we get to $z$”.
+
+It is only slightly less natural to define a random walk on a weighted multigraph, with multiple edges and loops allowed. Let $(G, a)$ be a multigraph with weight function $a : E(G) \to \mathbb{R}$, $e \mapsto a_e > 0$. For $x \in V(G)$, let $\overline{A}_x$ be the sum of the weights $a_e$ of all the edges and loops $e$ incident with $x$, and for $x, y \in V(G)$ let $\overline{a}_{xy}$ be the sum of the weights of all the edges or loops joining $x$ to y. Then $P = (P_{xy})$, given by $P_{xy} = \overline{a}_{xy}/\overline{A}_x$, is the transition probability matrix of an RW on the weighted graph $(G, a)$.
+
+Intuitively, in an RW on a weighted multigraph, if we are at a vertex $x$, then we choose at random one of the edges and loops incident with $x$ (rather than one of the neighbouring vertices) according to their weights and traverse that edge to the other endvertex.
+
+Now, the weighted multigraphs we are especially interested in are the electrical networks $(G, c)$, with conductance function $c$: the weight of an edge $e$ is taken to be its conductance $c_{e}$. An RW on an electrical network will always be taken to be an RW with this weight function.
+
+% Source PDF p. 316
+
+To simplify the notation, we shall assume that our electrical network does not have multiple edges and loops, so that we can write $c_{xy}$ for the conductance of the edge from $x$ to y. In fact, it will be convenient to have no loops, although the existence of loops would not affect our formulae: the only difference is that if we have no loops then our RW is not allowed to linger at a vertex. Thus, from now on an electrical network $N = (G, c)$ will be assumed to be on a simple graph $G$, so that an RW on $N$ will have transition probability matrix $P = (P_{xy})$, given by
+
+\[
+\fitformula{P _ {x y} = \left\{ \begin{array}{l l} c _ {x y} / C _ {x} & \text { if } x y \in E (G), \\ 0 & \text { otherwise }, \end{array} \right.}
+\]
+
+where $C_x = \sum_{y\in \Gamma (x)}c_{xy}$
+
+After all this preamble, let us get down to a little mathematics. First we return to the example of absolute potentials given by random walks, but state the result in a slightly different way. We shall again consider only networks with one source and one sink, but we shall prove a little more than in our earlier remarks. To describe the currents, we introduce the probability $P_{\mathrm{esc}} = P_{\mathrm{esc}}(s \rightarrow t)$ of escaping from $s$ to $t$, or simply the escape probability: the probability that, starting at $s$, we get to $t$ before we return to $s$.
+\par
+% Source PDF p. 316
+
+\noindent\textbf{Theorem 8} Let $N = (G, c)$ be a connected electrical network, and let $s, t \in V(G), s \neq t$. For $x \in V(G)$ define
+
+$V_{x} = \mathbb{P}$ (starting at $x$, we get to $s$ before we get to $t$),
+
+so that $V_{s} = 1$ and $V_{t} = 0$. Then $(V_{x})_{x\in V(G)}$ is the distribution of absolute potentials when $s$ is set at 1 and $t$ at 0. The total current from $s$ to $t$ is
+
+\[
+\fitformula{C _ {\text { eff }} (s, t) = C _ {s} P _ {\text { esc }} (s \rightarrow t).}\tag{11}
+\]
+
+Also,
+
+\[
+\fitformula{\frac {P _ {\mathrm{esc}} (s \rightarrow t)}{P _ {\mathrm{esc}} (t \rightarrow s)} = \frac {C _ {t}}{C _ {s}}.}\tag{12}
+\]
+
+\noindent\textbf{Proof.} By considering the very first step of the RW started at $x \neq s$, $t$, we see that
+
+\[
+\fitformula{V _ {x} = \sum_ {y} P _ {x y} V _ {y} = \sum_ {y \in \Gamma (x)} \frac {c _ {x y}}{C _ {x}} V _ {y},}
+\]
+
+so (4) follows:
+
+\[
+\fitformula{C _ {x} V _ {x} = \sum_ {y \in \Gamma (x)} c _ {x y} V _ {y}.}
+\]
+
+Hence $(V_{x})_{x\in V(G)}$ is indeed the claimed distribution of absolute potentials.
+
+% Source PDF p. 317
+
+Note that
+
+\[
+\fitformula{P _ {\mathrm{esc}} (s \rightarrow t) = 1 - \sum_ {y \in \Gamma (s)} P _ {s y} V _ {y},}
+\]
+
+since our first step takes us, with probability $P_{sy}$, to a neighbour $y$ of $s$, and from there with probability $V_{y}$ we get to $s$ before we get to t. Hence the total current is
+
+\[
+\fitformula{\begin{array}{l}C _ {\text {eff}} (s, t) = \sum_ {y \in \Gamma (s)} (V _ {s} - V _ {y}) c _ {s y} = \sum_ {y \in \Gamma (s)} (V _ {s} - V _ {y}) \frac {c _ {s y} C _ {s}}{C _ {s}}\\\qquad = C _ {s} \sum_ {y \in \Gamma (s)} \left(\frac {c _ {s y}}{C _ {s}} - V _ {y} \frac {c _ {s y}}{C _ {s}}\right) = C _ {s} (1 - \sum_ {y \in \Gamma (s)} P _ {s y} V _ {y})\\\qquad = C _ {s} P _ {\text {esc}} (s \rightarrow t),\end{array}}
+\]
+
+giving us (11).
+
+Finally, (12) follows easily:
+
+\[
+\fitformula{\frac {P _ {\mathrm{esc}} (s \rightarrow t)}{P _ {\mathrm{esc}} (t \rightarrow s)} = \frac {C _ {\mathrm{eff}} (s , t) / C _ {s}}{C _ {\mathrm{eff}} (t , s) / C _ {t}} = \frac {C _ {t}}{C _ {s}},}
+\]
+
+since $C_{\mathrm{eff}}(s, t) = C_{\mathrm{eff}}(t, s)$.
+
+At the risk of being too formal, let us express $V_{x}$ and $P_{\mathrm{esc}}(s \rightarrow t)$ in terms of hitting times. For a set $S$ of states, we define two hitting times:
+
+\[
+\fitformula{\tau_ {S} = \min \{t \geq 0: X _ {t} \in S \} \text {   and   } \tau_ {S} ^ {+} = \min \{t \geq 1: X _ {t} \in S \}.}
+\]
+
+As we frequently start our RW at a state $x$ in $S$, it is important to distinguish between the two hitting times. The same definitions can be used for general Markov chains, so that the hitting time defined for random graph processes is precisely $\tau_{S}$. Also, for $x \in V$, let us write $P_{x}$ and $E_{x}$ for the probability and expectation conditional on our RW starting from $x$; if we start from a distribution $p$, then we write $P_{p}$ and $E_{p}$. With this notation,
+
+\[
+\fitformula{V _ {x} = \mathbb {P} _ {x} (X _ {\tau_ {\{s, t \}}} = s)}
+\]
+
+and
+
+\[
+\fitformula{P _ {\mathrm{esc}} (s \rightarrow t) = \mathbb {P} _ {s} (X _ {\tau_ {\{s, t \}} ^ {+}} = t).}
+\]
+
+Analogously to Theorem 8, there is a simple description of absolute potentials and currents in the edges, when a total current of size 1 flows from $s$ to t. The description is in terms of our RW started at $s$ and stopped when we first get to t. For a vertex $x$ of our network, let $S_{x} = S_{x}(s \rightarrow t)$ be the expected sojourn time at $x$: the expected number of times we are at $x$ before we reach $t$, if we start at s. In terms of hitting times and conditional expectations,
+
+\[
+\fitformula{S _ {x} (s \rightarrow t) = \mathbb {E} _ {s} (| \{i <   \tau_ {\{t \}}: X _ {i} = x \} |).}
+\]
+
+% Source PDF p. 318
+
+Thus if our network is the simplest nontrivial network with two vertices, $s$ and $t$, joined by an edge of resistance 1, then $S_{s}(s \rightarrow t) = 1$, since if we start at $s$ then $\tau_{\{t\}} = 1$ and $X_{0} = s$. Also, $S_{t}(s \rightarrow t) = 0$ for every network.
+\par
+% Source PDF p. 318
+
+\noindent\textbf{Theorem 9} Let $N = (G, c)$ be a connected electrical network with $s, t \in V(G)$, $s \neq t$. For $x \in V(G)$, set $V_x = S_x(s \to t) / C_x$. Furthermore, for $xy \in E(G)$, denote by $E_{xy}$ the expected difference between the number of times we traverse the edge $xy$ from $x$ to $y$ and the number of times we traverse it from $y$ to $x$, if we start at $s$ and stop when we get to $t$.
+
+Then, setting $s$ at absolute potential $R_{\mathrm{eff}}(s,t)$ and $t$ at absolute potential 0, so that there is a current of size 1 from $s$ to $t$ through $N$, the distribution of absolute potentials is precisely $(V_{x})$. In particular,
+
+\[
+\fitformula{R _ {\mathrm{eff}} (s, t) = \frac {S _ {s} (s \rightarrow t)}{C _ {s}}.}\tag{13}
+\]
+
+Furthermore, the current in an edge $xy$ is $E_{xy}$.
+
+\noindent\textbf{Proof.} We know that $S_{t} = 0$, so $V_{t} = 0$. Let us check that $(V_{x})$ satisfies (4) for every $x \neq s, t$. Indeed, we get to $x$ from one of its neighbours, so
+
+\[
+\fitformula{S _ {x} = \sum_ {y \in \Gamma (x)} S _ {y} P _ {y x} = \sum_ {y \in \Gamma (x)} S _ {y} \frac {c _ {x y}}{C _ {y}},}
+\]
+
+which is nothing else but (4):
+
+\[
+\fitformula{C _ {x} V _ {x} = \sum_ {y \in \Gamma (x)} c _ {x y} V _ {y}.}
+\]
+
+Hence the distribution $(V_{x})$ of absolute potentials does satisfy KCL at every vertex other than $s$ and t. Therefore, with this distribution of absolute potentials, no current enters or leaves the network anywhere other than $s$ and $t$.
+
+All that remains to check is that we have the claimed current in each edge and that the size of the total current from $s$ to $t$ is 1.
+
+What is the current $w_{xy}$ in the edge $xy$ induced by the potentials $(V_x)$? By Ohm's law it is
+
+\[
+\fitformula{\begin{array}{c} w _ {x y} = (V _ {x} - V _ {y}) c _ {x y} = \left(\frac {S _ {x}}{C _ {x}} - \frac {S _ {y}}{C _ {y}}\right) c _ {x y} \\ = \frac {S _ {x} c _ {x y}}{C _ {x}} - \frac {S _ {y} c _ {y x}}{C _ {y}} = S _ {x} P _ {x y} - S _ {y} P _ {y x}, \end{array}}
+\]
+
+and the last quantity is precisely $E_{xy}$.
+
+Finally, the total current through the network from $s$ to $t$ is indeed 1:
+
+\[
+\fitformula{w _ {s} = \sum_ {y \in \Gamma (s)} w _ {s y} = \sum_ {y \in \Gamma (s)} E _ {s y} = 1,}
+\]
+
+since every walk from $s$ to $t$ takes 1 more step from $s$ (through an edge leaving $s$) than to $s$ (through an edge into $s$). But since $t$ is at absolute potential 0 and the total current from $s$ to $t$ is 1, the vertex $s$ is at absolute potential $R_{\mathrm{eff}}(s \rightarrow t)$, so $V_{s} = R_{\mathrm{eff}}(s \rightarrow t)$, as claimed by (13).
+
+% Source PDF p. 319
+
+Theorems 8 and 9 give two alternative expressions for $R_{\mathrm{eff}}(s, y)$. Equating them, we find that the escape probability is the reciprocal of the expected sojourn time at $s$:
+
+\[
+\fitformula{P _ {\mathrm{esc}} (s \rightarrow t) = \frac {1}{S _ {s} (s \rightarrow t)}.}\tag{14}
+\]
+
+This identity is easily proved directly (see Exercise 18).
+
+Now let us turn to connected and locally finite infinite networks. Thus let $N = (G, c)$, where $G = (V(G), E(G))$ is a connected infinite graph in which every vertex has finite degree, and $c : E(G) \to \mathbb{R}^{+} = (0, \infty)$ is the conductance function. As before, we define an RW on $V(G)$ by defining the transition probability $P_{xy}$ to be $c_{xy}/C_x$ if $xy$ is an edge and 0 otherwise.
+
+Pick a vertex $s \in V(G)$, and let $P_{\mathrm{esc}}^{(\infty)} = P_{\mathrm{esc}}(s, \infty)$ be the probability that, when starting at $s$, we never return to s. Our RW is said to be transient if $P_{\mathrm{esc}}^{(\infty)} > 0$, and it is recurrent if $P_{\mathrm{esc}}^{(\infty)} = 0$. It is easily seen that this definition is independent of our choice of s. Analogously to Theorem 8, we have the following result.
+\par
+% Source PDF p. 319
+
+\noindent\textbf{Theorem 10} The RW on a connected, locally finite, infinite electrical network is transient iff the effective resistance between a vertex $s$ and $\infty$ is finite, and it is recurrent iff the effective resistance is infinite.
+
+Although it is intuitively clear what Theorem 10 means and how it follows from Theorem 8, let us be a little more pedantic.
+
+Let us fix a vertex $s$ and, for $l \in \mathbb{N}$, let $N_l$ be the network obtained from $N$ by shorting all the vertices at distance at least $l$ from $s$ to form a new vertex $t_l$. Let $R_{\mathrm{eff}}^{(l)}$ be the effective resistance of the network $N_l$ between $s$ and $t_l$, and let $C_{\mathrm{eff}}^{(l)} = 1 / R_{\mathrm{eff}}^{(l)}$ be its effective conductance. We know from the monotonicity principle that the sequence $(R_{\mathrm{eff}}^{(l)})$ is increasing and the sequence $(C_{\mathrm{eff}}^{(l)})$ is decreasing, so we may define the effective resistance of $N$ between $s$ and $\infty$ as $R_{\mathrm{eff}}^{(\infty)} = \lim_{l \to \infty} R_{\mathrm{eff}}^{(l)}$, and the effective conductance as $C_{\mathrm{eff}}^{(\infty)} = \lim_{l \to \infty} C_{\mathrm{eff}}^{(l)}$ (see also Exercise 5).
+
+Let $P_{\mathrm{esc}}^{(l)}$ be the probability that, starting at $s$, we get to at least distance $l$ from $s$, before we return to $s$. It is easily seen that $P_{\mathrm{esc}}^{(\infty)} = \lim_{l \to \infty} P_{\mathrm{esc}}^{(l)}$ (see Exercise 6).
+
+It is immediate that $P_{\mathrm{esc}}^{(l)}$ is also the probability of escaping to $t_l$ in $N_l$, when starting at $s$ in $N_l$. By Theorem 8, $P_{\mathrm{esc}}^{(l)} = C_{\mathrm{eff}}^{(l)} / C_s$. Hence $P_{\mathrm{esc}} > 0$ iff $C_{\mathrm{eff}}^{(l)}$ is bounded away from 0, i.e., iff $R_{\mathrm{eff}}^{(l)} = 1 / C_{\mathrm{eff}}^{(l)}$ is at most some real $r$ for every $l$. But this holds iff $R_{\mathrm{eff}}^{(\infty)} \leq r$, proving the result.
+
+In view of Theorem 10, we are interested in ‘practical’ ways of showing that $R_{\mathrm{eff}}^{(\infty)}$ and $C_{\mathrm{eff}}^{(\infty)}$ are bounded by certain quantities. We start with $R_{\mathrm{eff}}^{(\infty)}$.
+\par
+% Source PDF p. 319
+
+\noindent\textbf{Theorem 11} The effective resistance $R_{\mathrm{eff}}^{(\infty)}$ of $N$ between $s$ and infinity is at most $r$ iff there is a current $(u_{xy})$ in the network $N$ such that a flow of size 1 enters the network at $s$, at no other vertex does any current enter or leave the network, and the total energy in the system, $\sum_{xy \in E(G)} u_{xy}^2 r_{xy}$, is at most $r$.
+
+% Source PDF p. 320
+
+\noindent\textbf{Proof.} Suppose that $R_{\mathrm{eff}}^{(l)} \leq r$ for every l. Corollary 6 guarantees a flow $u^{(l)}$ of size 1 from $s$ to $t_{l}$ in $N_{l}$, with total energy at most r. By compactness, a subsequence of $(u^{(l)})$ converges to a flow $u$ with the required properties. By Corollary 6, the converse implication is trivial. \hfill\ensuremath{\square}
+
+The analogous result for $C_{\mathrm{eff}}^{(\infty)}$ is even easier; it follows at once from Corollary 5 and the definition $C_{\mathrm{eff}}^{(\infty)} = \lim_{l\to \infty}C_{\mathrm{eff}}^{(l)}$.
+\par
+% Source PDF p. 320
+
+\noindent\textbf{Theorem 12} We have $C_{\mathrm{eff}}^{(\infty)} \leq C$ iff for every $C' > C$ there is a function $(V_x)$ on the vertex set $V(G)$ such that $V_s = 1$, $V_x = 0$ for all but finitely many vertices $x$, and $\sum_{xy \in E(G)} (V_x - V_y)^2 c_{xy} < C'$.
+
+Theorems 11 and 12 give us the following more explicit version of Theorem 10.
+\par
+% Source PDF p. 320
+
+\noindent\textbf{Theorem 13} Consider the RW on a connected, locally finite infinite electrical network $N = (G, c) = (G, 1/r)$, where $c = 1/r$ is the conductance and $r$ is the resistance. This RW is transient iff there is a flow $(u_{xy})$ of finite energy $\sum_{xy \in E(G)} u_{xy}^2 r_{xy}$ in which no current leaves at any vertex, but some positive current enters at some vertex. Also, this RW is recurrent iff for every $\varepsilon > 0$ there is a function $(V_x)$ on the vertex set such that $V_s \geq 1$ for some vertex $s$, $V_x = 0$ for all but finitely many vertices $x$, and $\sum_{xy \in E(G)} (V_x - V_y)^2 c_{xy} < \varepsilon$.
+\par
+% Source PDF p. 320
+
+\noindent\textbf{Theorem 13} implies the random walk variant of the monotonicity principle: in proving transience, we may cut edges, in proving recurrence, we may short vertices.
+
+As a striking application of Theorem 13, let us prove Pólya's beautiful theorem on random walks on the lattices $\mathbb{Z}^d$.
+\par
+% Source PDF p. 320
+
+\noindent\textbf{Theorem 14} The simple random walk on the $d$-dimensional lattice $\mathbb{Z}^d$ is recurrent for $d = 1, 2$ and transient for $d \geq 3$.
+
+\noindent\textbf{Proof.} The simple random walk (SRW) in question is the RW on the electrical network with graph $Z^{d}$, where each edge has resistance 1. By the monotonicity principle, all we have to show is that the SRW on $Z^{2}$ is recurrent and on $Z^{3}$ it is transient.
+
+To prove the first, for $n \geq 1$ short all 8n vertices $x = (x_{1}, x_{2})$ with $\|x\|_{\infty} = \max(|x_{1}|, |x_{2}|) = n$ to a new vertex $a_{n}$, and set $a_{0} = 0$. The new network is a one-way infinite path $a_{0}a_{1}a_{2}\cdots$, with $r_{a_{n}a_{n+1}} = \frac{1}{8n+4}$. Since $\sum_{n=0}^{\infty} \frac{1}{8n+4} = \infty$, the effective resistance between $a_{0}$ and $\infty$ is $\infty$, so the SRW is indeed recurrent.
+
+Let us give another argument, this time based on Theorem 13. Set $S_{m} = \sum_{i=1}^{m} 1 / i$ and for $x = (x_{1}, x_{2}) \in \mathbb{Z}^{2}$ define
+
+\[
+\fitformula{V _ {x} = \left\{ \begin{array}{l l} 1 - S _ {k} / S _ {n} & \text { if } \max (| x _ {1} |, | x _ {2} |) = k <   n, \\ 0 & \text { otherwise. } \end{array} \right.}
+\]
+
+% Source PDF p. 321
+
+Then
+
+\[
+\fitformula{\sum_ {x y \in E (\mathbb {Z} ^ {2})} (V _ {x} - V _ {y}) ^ {2} \leq \sum_ {k = 1} ^ {n} 8 k (k S _ {n}) ^ {- 2} = \frac {8}{S _ {n}},}
+\]
+
+and the right-hand side tends to 0 as $n \to \infty$.
+
+To see that the SRW on $Z^{3}$ is transient, define a flow $u = (u_{xy})$ in the positive octant as follows. Given a vertex $x = (x_{1}, x_{2}, x_{3})$ with $x_{i} \geq 0$ and $x_{1} + x_{2} + x_{3} = n$, send a current of size $2(x_{i} + 1)/(n + 1)(n + 2)(n + 3)$ to the vertex $x + e_{i}$, where $(e_{1}, e_{2}, e_{3})$ is the standard basis of $R^{3}$. Then a current of size $\frac{1}{3} + \frac{1}{3} + \frac{1}{3} = 1$ enters the network at 0, and KCL is satisfied at every other vertex, since the total current entering at a vertex $x = (x_{1}, x_{2}, x_{3})$, $x_{1}, x_{2}, x_{3} \geq 0$, $x_{1} + x_{2} + x_{3} = n \geq 1$, is $2(x_{1} + x_{2} + x_{3})/n(n + 1)(n + 2) = 2/(n + 1)(n + 2)$, and the total current leaving it is $2(x_{1} + 1 + x_{2} + 1 + x_{3} + 1)/(n + 1)(n + 2)(n + 3) = 2/(n + 1)(n + 2)$. The total energy of this current is
+
+\[
+\fitformula{\begin{array}{r l} \sum_ {n = 0} ^ {\infty} x _ {1}, & \sum_ {x _ {2}, x _ {3} \geq 0, x _ {1} + x _ {2} + x _ {3} = n} \sum_ {i = 1} ^ {3} \frac {4 (x _ {i} + 1) ^ {2}}{(n + 1) ^ {2} (n + 2) ^ {2} (n + 3) ^ {2}} \\ & \leq \sum_ {n = 0} ^ {\infty} \binom {n + 2} {2} \frac {4 (n + 1) (n + 3)}{(n + 1) ^ {2} (n + 2) ^ {2} (n + 3) ^ {2}}, \end{array}}
+\]
+
+since there are $\binom{n+2}{2}$ points $(x_1, x_2, x_3)$ in $\mathbb{Z}^3$ with $x_1 + x_2 + x_3 = n$, and if $x_i \geq 0$ and $x_1 + x_2 + x_3 = n$ then
+
+\[
+\fitformula{(x _ {1} + 1) ^ {2} + (x _ {2} + 1) ^ {2} + (x _ {3} + 1) ^ {2} \leq (n + 1) ^ {2} + 1 + 1 \leq (n + 1) (n + 3).}
+\]
+
+Consequently, the total energy is at most
+
+\[
+\fitformula{\sum_ {n = 0} ^ {\infty} \frac {2}{(n + 2) (n + 3)} = 1.}
+\]
+
+Hence, by Theorem 13, the SRW on $\mathbb{Z}^3$ is transient.
+
+Clearly, this proof of Pólya's theorem did not really test the power of Theorem 13, which can be used to prove the transience or recurrence of random walks on much more general infinite graphs than lattices.
+\par
+

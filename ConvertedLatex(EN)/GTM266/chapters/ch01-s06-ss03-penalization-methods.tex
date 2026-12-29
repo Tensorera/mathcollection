@@ -1,0 +1,97 @@
+\subsection*{1.6.3 Penalization Methods}
+
+The question of dealing with constraints is a delicate one in tackling minimization problems (and with real-life problems, too!). Several possibilities exist to eliminate constraints. The first one is a theoretical means. It consists in replacing the objective function $f: X \to R_{\infty} := R \cup \{+\infty\}$ in the problem with constraint
+
+\[
+\FitFormula{(\mathscr {P}) \quad \text { minimize } f (x), x \in A,}
+\]
+
+where A is some admissible or feasible set, by the modified function $f_{A} := f + \iota_{A}$ given by
+
+\[
+\FitFormula{f _ {A} (x) := f (x) \text {   if   } x \in A, \quad f _ {A} := + \infty \text {   if   } x \in X \setminus A,}
+\]
+
+that takes into account the admissible set A through the indicator function $\iota_{A}$ of A given by $\iota_{A}(x):=0$ if $x\in A$, $\iota_{A}(x):=+\infty$ if $x\in X\setminus A$. Although this trick is of mathematical interest, it is not of great practical use, since the function $f_{A}$ is wildly nonsmooth in general and difficult to handle (see the following chapters, however). When the admissible set is defined by implicit constraints such as
+
+\[
+\FitFormula{A := \{x \in X: g _ {e} (x) = 0, g _ {i} (x) \leq 0, e \in E, i \in I \},}\tag{1.30}
+\]
+
+where I and E are finite sets and $g_{j}: X \to R$ for $j \in I \cup E$, the use of multipliers has proved to be a tool of prominent importance since the work of Lagrange in the eighteenth century. Then the objective is changed into a combination of f and the constraint functions:
+
+\[
+\FitFormula{\ell_ {\lambda , \mu} := f + \sum_ {e \in E} \mu_ {e} g _ {e} + \sum_ {i \in I} \lambda_ {i} g _ {i},}
+\]
+
+where $\lambda_{i}\in R_{+},\mu_{e}\in R$. More generally, when A is the inverse image under some map $g:X\to Z$ of some subset C (for instance a closed convex cone) of a normed space Z,
+
+\[
+\FitFormula{A := \{x \in X: g (x) \in C \},}\tag{1.31}
+\]
+
+the function $\ell_{y} := f + y \circ g$, where $y \in Z^{*}$, known as the Lagrangian function of the problem, plays a key role both for optimality conditions and for algorithms.
+
+A third idea (bearing connections with the other two devices) consists in introducing some penalty terms, replacing the objective f by the penalized objective
+
+\[
+\FitFormula{p _ {r} := f + r \sum_ {e \in E} | g _ {e} | + r \sum_ {i \in I} g _ {i} ^ {+},}
+\]
+
+where $t^{+} := \max(t,0)$ and $r \in R_{+}$ is some well-chosen rate of penalization, or
+
+\[
+\FitFormula{p _ {r} := f + r d _ {C} (g (\cdot))}
+\]
+
+% Source PDF p. 106
+
+in the case $A = g^{-1}(C)$, where $d_{C}(z) := d(z, C) := \inf\{d(z, w) : w \in C\}$ for $z \in Z$. One may expect that by taking r large enough, the value of the infimum of this penalized objective on the whole space will converge to the value of the constrained problem (P). In general, one has to replace r by an infinite sequence $(r_{n}) \to \infty$, so that one has to solve a sequence of unconstrained problems. In some favorable cases a single penalized problem suffices, provided the penalization constant r is large enough. A simple case is presented in the following result that is of frequent use in optimization theory and in nonsmooth analysis.
+\par
+% Source PDF p. 106
+
+\textbf{Proposition 1.121} (Penalization lemma). Let A be a nonempty subset of a metric space X and let $f: X \to R$ be a Lipschitzian function with rate r. Then for every $s \geq r$,
+
+\[
+\FitFormula{\inf _ {x \in A} f (x) = \inf _ {x \in X} \left(f (x) + s d _ {A} (x)\right).}\tag{1.32}
+\]
+
+Moreover, $\bar{x} \in A$ is a minimizer of f on A if and only if $\bar{x}$ is a minimizer of $f_{s} := f + sd_{A}$ on X. If A is closed and if s > r, every minimizer z of $f_{s}$ belongs to A.
+
+Replacing X by a neighborhood of $\bar{x}$, we get a similar statement in terms of local minimizers.
+
+\emph{Proof.} Since $f_{s}=f$ on A, we have $m:=\inf f(A)\geq\inf f_{s}(X)$. If we had strict inequality we could find $x\in X$ such that $f_{s}(x)<m$. Then we would have $sd_{A}(x)<m-f(x)$, so that we could pick $x'\in A$ such that $sd(x,x')<m-f(x)$. Since f is Lipschitzian with rate $r\leq s$, we would get $f(x')\leq f(x)+sd(x,x')<m$, a contradiction. The second assertion follows immediately.
+
+Suppose now that A is closed and that a minimizer z of $f_{s}$ belongs to $X \setminus A$ for some s > r. Then $d_{A}(z)$ is positive, so that by the relations $\inf f(A) = \inf f_{s}(X) = f(z) + sd_{A}(z)$,
+
+\[
+\FitFormula{r d _ {A} (z) <   s d _ {A} (z) = \inf f (A) - f (z),}
+\]
+
+one can find $a \in A$ such that $rd(a,z) < \inf f(A) - f(z)$, a contradiction to the relations $\inf f(A) = \inf f_r(X) \leq f(z) + rd(a,z)$. \hfill\(\square\)
+
+When X is a normed space, we observe that the new function $f_{s}$ is nonsmooth in general. This example is one of the main incentives to the study of nonsmooth analysis. We also note that when the admissible subset A is defined by equations or inequalities, the function $d_{A}$ is not explicitly given and may be difficult to compute. For instance, if A is given by (1.30), it would be preferable to substitute for $f_{s}$ the function
+
+\[
+\FitFormula{p _ {s}: x \mapsto f (x) + s \sum_ {e \in E} | g _ {e} (x) | + s \sum_ {i \in I} g _ {i} (x) ^ {+}}
+\]
+
+mentioned above. This function is still nonsmooth, but it is explicitly determined, and its nonsmoothness is “reasonable” if the $g_{j}$ 's are smooth. More generally, if $A := g^{-1}(C)$, where $g : X \to Z$ is some mapping with values in a metric space Z and C is a closed nonempty subset of Z, as in (1.31), one would like to substitute for $f_{s}$ the function
+
+\[
+\FitFormula{x \mapsto f (x) + s d _ {C} (g (x))}
+\]
+
+% Source PDF p. 107
+
+for some appropriate constant s > 0. When C is simple enough, for instance when C is the negative (resp. positive) cone of some Euclidean space or some Banach lattice, $d_{C}$ may be rather simple: under appropriate assumptions one has $d_{C}(z) = \|z^{+}\|$ (resp. $d_{C}(z) = \|z^{-}\|$), where $z^{+} := \max(z, 0)$, $z^{-} := (-z)^{+}$. Quite often $z^{+}$ is easy to compute (see the exercises below).
+
+In the following section we will consider the case that the mapping g is metrically regular with respect to C around some point $\bar{x}$ in the sense that it satisfies an inequality of the form
+
+\[
+\FitFormula{d (x, g ^ {- 1} (C)) \leq c d (g (x), C)}
+\]
+
+on some neighborhood U of $\bar{x} \in X$. Such an inequality ensures that we can pass from $f + sd_{A}$ to $f + csd(g(\cdot), C)$ as expected. Other reasons justify the interest of such an estimate (calculus of tangent and normal cones, optimality conditions, etc.).
+\par
+

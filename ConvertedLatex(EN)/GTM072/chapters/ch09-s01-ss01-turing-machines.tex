@@ -1,0 +1,102 @@
+\subsection*{9.1.1 Turing Machines}
+
+The concept of a Turing machine was introduced in 0.4.1, as a machine that controls a read/write head moving on an infinite tape. We shall now explain the concept in more detail and give a few examples that illustrate how Turing machines compute functions and solve problems.
+
+A Turing machine consists of a finite alphabet set \(\mathcal{A} = \{\text{blank}, S_1, \ldots, S_m\}\), a finite state set \(\mathcal{2} = \{q_1, \ldots, q_n\}\), and a response function \(\mathcal{R}: \mathcal{A} \times \mathcal{2} \to \mathcal{A} \times \{\text{left}, \text{right}\} \times (\mathcal{2} \cup \{\text{halt}\})\). Since the response function is also a finite set it can be described completely by listing its members. Each member is traditionally written, without commas and brackets, as a quintuple
+\[
+  q_{i} S_{j} S_{j^{\prime}} L q_{i^{\prime}}, \quad \text{ or } \quad q_{i} S_{j} S_{j^{\prime}} R q_{i^{\prime}},
+\]
+which is understood to mean: “in state \(q_{i}\), if the scanned symbol is \(S_{j}\), replace it by \(S_{j'}\), move one square to the left (or right, respectively), and go into state \(q_{i'}\) (where \(q_{i'} = halt\) is allowed).”
+
+Thus we can simply define a Turing machine M to be a finite list of quintuples with the property that no two quintuples start with the same two symbols \(q_{i}S_{j}\). The latter condition expresses the single-valuedness of the response function, also called determinacy of M—the uniqueness of response to a given symbol when in a given state. It is usual to save space by omitting quintuples commencing with a pair \(q_{i}S_{j}\) for which no response is required. One can assume some standard response, for example,
+\[
+  q_{i} S_{j} S_{j} L \text{halt},
+\]
+for all such pairs.
+
+Since nothing is said about a state \(q_{i}\) other than the responses it makes to symbols \(S_{j}\), it is possible (and useful) to regard \(q_{i}\) as merely a label for a set of commands to the read/write head. The formalism of Turing machines is then nothing but a language for programming a read/write head on an infinite tape divided into squares. It is probably the simplest programming language, though unfortunately not the most readable. Apart from the read/write and movement commands, the language includes nothing but the two things most detested by modern programmers—line numbers (the subscripts i) and GOTO commands (the \(q_{i}\)).
+
+One appreciates their detestation of these features as soon as one tries to read a Turing machine program written by someone else. It helps to write comments next to the quintuples, but only slightly. Readers are encouraged to study the following examples and then to try some of their own.
+\par
+% Source PDF p. 284
+
+Example 1. Adding a one to a block of consecutive ones.
+% Source PDF p. 285
+
+It is assumed that the tape is initially blank except for finitely many ones on consecutive squares. The machine starts on the leftmost of these squares in state \(q_{1}\).
+
+\(q_{1} 1 1 \mathrm{R} q_{1}\) Move right as long as the scanned symbol is 1
+
+\(q_{1} \square 1 \symbfsfup{R} q_{2}\) Write 1 in the first blank square
+
+Note the obvious notation \(\square\) for the blank square. The machine halts after writing the extra 1, since no action is specified for state \(q_{2}\).
+
+This machine M illustrates a standard input/output convention for Turing machines. A positive integer n is input as a block of n ones on an otherwise blank tape, and M starts on the leftmost one in state \(q_{1}\). The output is the number of ones on the tape when M halts, at which time the tape is blank except for a block of ones. M may then be considered to compute the function \(f(\text{input}) = \text{output}\), in this case \(f(n) = n + 1\) for positive integers n.
+\par
+% Source PDF p. 285
+
+Example 2. Doubling a block of ones.
+
+Under the same input/output convention as in Example 1, this machine computes \(f(n) = 2n\). It does so by “copying” the input block one symbol at a time, “marking” the copied symbols as it does so. To follow the program it is important to realise that \(q_{1}\) is not just the initial state. It is a state that recurs each time the head returns to the input block after copying a symbol. The program is written with this general situation in mind.
+
+\(q_{1}\) 1 1' L \(q_{2}\) Mark the leftmost 1 in the input block with'.
+
+\(q_{2}1^{\prime}1^{\prime}\mathrm{L}q_{2}\) Move left across any \(1^{\prime}\) (copied part of input block),
+
+\(q_{2} 1 1 \mathrm{~L} q_{2}\) and 1 (these are in the copy).
+
+\(q_{2} \square 1 \mathrm{R} q_{3}\) Write 1 in the first blank square.
+
+\(q_{3}11\mathrm{L}q_{3}\) Move right across any 1,
+
+\(q_{3}\) \(1'\) \(1'\) R \(q_{1}\) and \(1'\) (at which point the initial state is resumed).
+\[
+  q_{1} 1^{\prime} 1^{\prime} R q_{1}
+\]
+
+\(q_{1} \square \square L q_{4}\) If each symbol in the input block is now marked,
+
+\(q_{4}1^{\prime}1\mathrm{L}q_{4}\) move left across the input block, erasing marks.
+\par
+% Source PDF p. 285
+
+Example 3. Deciding whether a number is even.
+
+This example shows how machine states play a role like mental states. The machine has a state \(q_{YES}\) that “remembers” when an even number of ones have been scanned and a state \(q_{NO}\) that “remembers” when an odd number of ones have been scanned. The initial state is \(q_{YES}\) and, as usual, the machine starts on the leftmost one of the block.
+% Source PDF p. 286
+\[
+  q_{\mathrm{YES}} 1 \square \mathrm{R} q_{\mathrm{NO}}
+\]
+\[
+  q_{\mathrm{NO}} 1 \square \mathrm{R} q_{\mathrm{YES}}
+\]
+
+The machine halts on the first blank encountered, in state \(q_{YES}\) if the number of ones in the block is even and in state \(q_{NO}\) otherwise.
+
+Thus the final state answers the question implicit in the input n: is n even? If we take a problem, as in 0.4.1, to be a set of questions, then this machine solves the problem of deciding evenness. Many other conventions for answering questions are possible, and they are equivalent in the sense that the same sets of questions are answerable. In the case of questions with a YES/NO answer we shall compute the characteristic function of the problem using the output convention of Examples 1 and 2. If the problem consists of questions \(Q_{i}\) then its characteristic function is
+\[
+  f (Q_{i}) = \left\{\begin{array}{l l} 1 & \text{ if the answer to } Q_{i} \text{ is YES } \\
+  0 & \text{ if the answer to } Q_{i} \text{ is NO } \end{array} \right.
+\]
+
+In particular, the characteristic function for the evenness problem is computed when we add the following quintuple to the preceding machine
+\[
+  q_{\mathrm{YES}} \square 1 \mathrm{R} q_{3}.
+\]
+
+(This is why the original machine was made to erase all ones on the tape. A blank tape signifies output 0.)
+
+\begin{exercise}
+\textsc{Exercise}~9.1.1.1.\enspace Construct a Turing machine that copies an arbitrary block of \(as\) and \(bs\).
+\end{exercise}
+
+\begin{exercise}
+\textsc{Exercise}~9.1.1.2.\enspace Explain how to convert an arbitrary Turing machine M to a machine \(M'\), which produces tape expressions the same as those produced by M except for “end markers” [ and ] on the nonblank portion of tape.
+\end{exercise}
+
+\begin{exercise}
+\textsc{Exercise}~9.1.1.3.\enspace Construct a Turing machine to erase the tape between [ and ].
+\end{exercise}
+\par
+% Source PDF p. 286
+

@@ -1,0 +1,37 @@
+\section*{Remarks.}\addcontentsline{toc}{section}{Remarks.}
+% Source PDF p. 120
+
+(1) The reason why the first component plays a special role comes from the choice of the quadratic form. To be more symmetrical, one could choose instead
+
+\[
+\fitformula{Q (\mathbf {a}) = a _ {1} ^ {2} + a _ {2} ^ {2} + a _ {3} ^ {2} + \dots + a _ {n} ^ {2} + N | z _ {1} a _ {1} + z _ {2} a _ {2} + \dots + z _ {n} a _ {n} | ^ {2}}
+\]
+
+both in the real and complex case. The result would be more symmetrical in the variables $a_{i}$, but then we cannot avoid executing step 2 of the LLL algorithm, i.e. the Gram-Schmidt reduction procedure, which in practice can take a non-negligible proportion of the running time. Hence the above non-symmetric version (due to W. Neumann) is probably better.
+
+% Source PDF p. 121
+
+(2) We can express the linear dependence algorithm in terms of matrices instead of quadratic forms as follows (for simplicity we use the symmetrical version and we assume the $z_{i}$ real). Set $S = \sqrt{N}$. We must then find the LLL reduction of the following $n + 1 \times n$ matrix:
+
+\[
+\fitformula{\left( \begin{array}{c c c c} 1 & 0 & \ldots & 0 \\ 0 & \ddots & \ddots & \vdots \\ \vdots & \ddots & \ddots & 0 \\ 0 & \ldots & 0 & 1 \\ S z _ {1} & S z _ {2} & \ldots & S z _ {n} \end{array} \right) .}
+\]
+
+(3) We have not used at all the multiplicative structure of the field C. This means that essentially the same algorithm can be used to find linear dependencies between elements of a k-dimensional vector space over R for any k. This essentially reduces to the MLLL algorithm, except that thanks to the number N we can better handle imprecise vectors.
+
+(4) A different method for finding linear dependence relations based on an algorithm which is a little different from the LLL algorithm, is explained and analyzed in detail in [HJLS]. It is not clear which should be preferred.
+
+A special case of Algorithm 2.7.4 is when $z_{i} = \alpha^{i-1}$, where $\alpha$ is a given complex number. Then finding a Z-linear relation between the $z_{i}$ is equivalent to finding a polynomial $A \in Z[X]$ such that $A(\alpha) = 0$, i.e. an algebraic relation for $\alpha$. This is very useful in practice. (From the implementation advice given above we should choose $z_{i} = \alpha^{n-i}$ instead if $\alpha > 1$.)
+
+In this case however, some modifications may be useful. First note that Lemma 2.7.3 stays essentially the same if we replace the quadratic form $Q(\mathbf{a})$ by
+
+\[
+\fitformula{Q (\mathbf {a}) = \lambda_ {2} a _ {2} ^ {2} + \lambda_ {3} a _ {3} ^ {2} + \dots + \lambda_ {n} a _ {n} ^ {2} + N | z _ {1} a _ {1} + z _ {2} a _ {2} + \dots + z _ {n} a _ {n} | ^ {2}}
+\]
+
+where the $\lambda_{i}$ are arbitrary positive real numbers (see Exercise 32). Now when testing for algebraic relations, we may or may not know in advance the degree of the relation. Assume that we do. (For example, if $\alpha = \sqrt{2} + \sqrt{3} + \sqrt{5}$ we know that the relation will be of degree 8.) Then (choosing $z_{i} = \alpha^{n-i}$) we would like to have small coefficients for $\alpha^{n-i}$ with i small, and allow larger ones for i large. This amounts to choosing $\lambda_{i}$ large for small i, and small for large i. One choice could be $\lambda_{i} = A^{n-i}$ for some reasonable constant A > 1 (at least such that $A^{n}$ is much smaller than N). In other words, we look for an algebraic relation for $z_{i}/A$.
+
+In other situations, we do not know in advance the degree of the relation, or even if the number is algebraic or not. In this case, it is probably not necessary to modify Algorithm 2.7.4, i.e. we simply choose $\lambda_{i}=1$ for all i.
+\par
+% Source PDF p. 122
+

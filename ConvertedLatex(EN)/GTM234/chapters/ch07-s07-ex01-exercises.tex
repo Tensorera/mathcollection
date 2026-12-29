@@ -1,0 +1,379 @@
+\subsection*{Exercises}\addcontentsline{toc}{subsection}{Exercises}
+% Source PDF p. 185
+
+Organization. This chapter is longer than the preceding one, and it has more exercises. They are organized as follows: The first seven exercises serve to link the operator theory from inside the text with matrix algorithms. As already stressed in Chapter 1, wavelet bases exist abstractly in an ambient Hilbert space H (which could be $L^{2}\left(\mathbb{R}^{d}\right)$), but for computations, Hilbert spaces as such are not very useful: we need to make a connection from these function spaces to some concrete sequence spaces, i.e., $\ell^{2}$-spaces V, and to efficient matrix representations of the objects and transformations in those spaces. The basic idea of a multiresolution wavelet basis is nothing more nor less than an efficient way to make that connection.
+
+% Source PDF p. 186
+
+A wavelet transform is an operator which relates the sequence space V to a subspace $V_{0}$ of the ambient Hilbert space H. With such a choice the subdivision operators of wavelet geometry are turned into slanted matrices, which we saw are (computationally) fast.
+
+Exercises 7.4–7.7 are a guided tour of the matrix computations connecting the discrete wavelet transform with “real” wavelet computations; see the material in Section 7.6 and Chapters 5 and 8. In a simple case we see that the distribution of expansion coefficients for a given wavelet packet is determined by the measures from (7.6.12) and Theorem 7.6.7. Recall that our starting point is a discrete wavelet transform (7.6.1). As outlined in Lemma 7.6.1, it takes the form of a system of operators $S_{i}$ in the Hilbert space $L^{2}(\mathbb{T})$, or equivalently in $\ell^{2}$, while in contrast a wavelet basis refers to functions in $L^{2}(\mathbb{R})$. In computations, not all Hilbert spaces are equal.
+
+The second block of exercises deals primarily with tensor products of Hilbert space, and the associated geometry for operators and for matrices. One of these, Exercise 7.8, about image processing, serves to link two ideas, slanted matrices and tensor products: For images, i.e., 2D, or other problems in higher dimensions, a popular approach is to build the models simply by taking tensor products of well chosen 1D wavelet algorithms.
+
+The last one, Exercise 7.12, is about representations of the $C^*$-algebra $\mathcal{O}_N$ for $N$ fixed. It stresses that in the present context the representations of $\mathcal{O}_N$ are more important than $\mathcal{O}_N$ itself.
+
+Notational conventions for slanted matrices. The slanted matrices used in this chapter, and later, are infinite-by-infinite, in fact doubly infinite, i.e., with rows and columns infinity in both positive and negative directions. Specifically, both rows and columns are indexed by the integers Z. That is, the counting of rows and columns starts in the negative segment of Z, going up to 0 in the middle, and then continuing the counting with 1, 2, ..., with three dots indicating recursion. Rows are counted from top to bottom, and columns from left to right: So, in each case, the row index increases as we move from top to bottom in a matrix display; and the column index increases from left to right, consistent with the counting of columns. The matrices have uses in computation, where their slanted feature is significant. The slanting of these matrices reflects the subdivision (from scaling) built into the algorithm.
+
+In computations, we rely on matrix multiplication but choose our index convention to be consistent with the associated operator formalism, i.e., with multiplication of the corresponding operators in Hilbert space. An operator and an orthonormal basis (ONB) will always be specified; typically the ONB is chosen to be the standard canonical basis in $\ell^{2}(\mathbb{Z})$. But we will have occasion to use more general bases.
+
+% Source PDF p. 187
+
+Our index convention means that the row/column position $(0, 0)$, i.e., zero row and zero column, is in the center position of each of the slanted matrix displays. We have used shading to illustrate this point: The matrix entries in the center cross, with crossing at $(0, 0)$ is highlighted, meaning that the entries in both row 0 and column 0 are highlighted with a light shading. This is to help the reader see how matrix multiplication is implemented; and it further serves to call attention to the slant in each of the slanted matrices, and to visualize how slanting changes as matrices are multiplied, or as the scaling number changes from one matrix to another.
+\par
+% Source PDF p. 187
+
+\begin{exercise}
+7.1. Let $\mathcal{H}$ be a complex Hilbert space with inner product $\langle \cdot | \cdot \rangle$, and let $A$ be an index set. Two systems of vectors in $\mathcal{H}, (e_n)_{n \in A}$ and $(\tilde{e}_n)_{n \in A}$, are said to form a dual basis system, also called a bi-orthogonal basis in $\mathcal{H}$, if the following three conditions are satisfied:
+
+(i) $\langle e_n \mid \tilde{e}_m \rangle = \delta_{n,m}$ for all $n, m \in A$,
+
+(ii) $\langle e_n \mid f \rangle = 0 \forall n \in A \Rightarrow f = 0$ in $\mathcal{H}$,
+
+(iii) $\langle f|\tilde{e}_n\rangle = 0\forall n\in A\Rightarrow f = 0$ in $\mathcal{H}$.
+
+(a) Prove the following assertion: If $((e_n), (\tilde{e}_m))$ is a dual basis system, then every vector $f \in \mathcal{H}$ has two representations,
+
+\[
+f = \sum_ {n \in A} \langle \tilde {e} _ {n} | f \rangle e _ {n} = \sum_ {n \in A} \langle e _ {n} | f \rangle \tilde {e} _ {n}.
+\]
+
+(b) Make precise the notion of convergence used in (a), and supply a detailed epsilon-delta argument.
+
+(c) Prove that if $(e_n)_{n\in A}$ is a system of vectors in $\mathcal{H}$, then $(e_n)_{n\in A}$ is an orthonormal basis (ONB) in $\mathcal{H}$ if and only if the pair $((e_n)_{n\in A}, (e_n)_{n\in A})$ is a dual basis system, i.e., if and only if we get a dual basis system by taking $\tilde{e}_n = e_n$ for all $n\in A$.
+
+Definition. Let $(e_n)_{n\in A}$ be a system of vectors in $\mathcal{H}$. If there are two constants $c_1, c_2, 0 < c_1 \leq c_2 < \infty$, such that
+
+\[
+c _ {1} \| f \| ^ {2} \leq \sum_ {n \in A} | \langle e _ {n} | f \rangle | ^ {2} \leq c _ {2} \| f \| ^ {2} \quad \text {   for   all   } f \in \mathcal {H},
+\]
+
+then we say that $(e_n)_{n\in A}$ is a frame basis (or just a frame) for the Hilbert space, and $c_{1}$ and $c_{2}$ are called frame bounds.
+
+(d) Suppose $(e_n)_{n\in A}$ is a frame. Then show that there is a system $(\tilde{e}_n)_{n\in A}$ such that $((e_n)_{n\in A}, (\tilde{e}_n)_{n\in A})$ is a dual basis system.
+
+(e) If $(e_n)_{n\in A}$ is a frame for $\mathcal{H}$, show that the operator $T:\mathcal{H}\to \ell^2 (A)$ defined by $Tf = (\langle e_n\mid f\rangle)_{n\in A}$ for $f\in \mathcal{H}$ is bounded.
+
+% Source PDF p. 188
+
+(f) Show that the adjoint operator $T^{*} \colon \ell^{2}(A) \to \mathcal{H}$ is given by the formula
+
+\[
+T ^ {*} \left((x _ {n}) _ {n \in A}\right) = \sum_ {n \in A} x _ {n} e _ {n}.
+\]
+
+(g) Show that $T^{*}T\colon \mathcal{H}\to \mathcal{H}$ is invertible, and that
+
+\[
+T ^ {*} T f = \sum_ {n \in A} \left\langle e _ {n} \mid f \right\rangle e _ {n} \quad \text {   for   all   } f \in \mathcal {H}.
+\]
+
+(h) Setting $\tilde{e}_n := (T^* T)^{-1} e_n$ for $n \in A$, verify that the two reproduction formulas
+
+\[
+f = \sum_ {n \in A} \langle \tilde {e} _ {n} | f \rangle e _ {n} = \sum_ {n \in A} \langle e _ {n} | f \rangle \tilde {e} _ {n}
+\]
+
+hold for all $f \in H$.
+\end{exercise}
+\par
+% Source PDF p. 188
+
+\begin{exercise}
+7.2. Let H and K be two complex Hilbert spaces, and let $T: H \to K$ be a bounded linear operator. Let $(e_{n})_{n \in A}$ and $(f_{m})_{m \in B}$ be ONBs for the respective Hilbert spaces H and K. Hence we have the two representations
+
+\[
+h = \sum_ {n \in A} x _ {n} e _ {n} \quad \text { with } x _ {n} = \langle e _ {n} | h \rangle \text { for } h \in \mathcal {H},
+\]
+
+and
+
+\[
+T h = \sum_ {m \in B} y _ {m} f _ {m} \quad \text { with } y _ {m} = \langle f _ {m} | T h \rangle .
+\]
+
+A matrix $(T(n,k))_{n\in B, k\in A}$ is said to represent the operator $T$ in the two bases if
+
+\[
+y _ {n} = \sum_ {k \in A} T (n, k) x _ {k} \quad \text { for } n \in B.
+\]
+
+Show that when the two ONBs are given, then the matrix representation is unique, and
+
+\[
+T (n, k) = \left\langle f _ {n} \mid T e _ {k} \right\rangle .
+\]
+\end{exercise}
+\par
+% Source PDF p. 188
+
+\begin{exercise}
+7.3. Generalize the result in Exercise 7.2 for $T: \mathcal{H} \to \mathcal{K}$ where $((e_n), (\tilde{e}_n))$ is a dual basis system in $\mathcal{H}$, and $((f_m), (\tilde{f}_m))$ is a dual basis system in $\mathcal{K}$. Specifically, show that then the formula $T(n, k) := \langle \tilde{f}_n | Te_k \rangle$ provides a matrix representation for $T$ relative to the two basis systems.
+\end{exercise}
+\par
+% Source PDF p. 188
+
+\begin{exercise}
+7.4. Consider the Hilbert space $\mathcal{H} = L^2 (\mathbb{T})$ ( $\cong \ell^2 (\mathbb{Z})$), and let $e_k(z) = z^k$, $k \in \mathbb{Z}$, be the usual Fourier basis.
+
+Show that $(e_k)_{k\in \mathbb{Z}}$ is an ONB for $\mathcal{H}$.
+\end{exercise}
+\par
+% Source PDF p. 188
+
+\begin{exercise}
+7.5. Let $m \in L^{\infty}(\mathbb{T})$ and consider the operator
+
+\[
+(S f) (z) = \sqrt {2} m (z) f (z ^ {2}), \qquad f \in \mathcal {H}, z \in \mathbb {T},
+\]
+
+% Source PDF p. 189
+
+and its adjoint operator
+
+\[
+\left(S ^ {*} f\right) (z) = \frac {1}{\sqrt {2}} \left(\bar {m} (\sqrt {z}) f (\sqrt {z}) + \bar {m} (- \sqrt {z}) f (- \sqrt {z})\right), \quad f \in \mathcal {H}, z \in \mathbb {T}.
+\]
+
+Let $m(z) = \sum_{k\in \mathbb{Z}}a_ke_k(z)$ be the Fourier series for $m$.
+
+(a) Now show that the matrix representations for the two operators $S$ and $S^*$ relative to $(e_k)_{k\in \mathbb{Z}}$ are as follows:
+
+\[
+S (n, k) = \sqrt {2} a _ {n - 2 k} \quad \text { and } \quad S ^ {*} (n, k) = \sqrt {2} \bar {a} _ {k - 2 n} \quad \text { for } n, k \in \mathbb {Z}.
+\]
+
+(b) Show that the two matrices in (a) have the following “slanted form”:
+
+\[
+S = \sqrt {2} \left( \begin{array}{c c c c c c c c} & & & k = 0 \\ & \cdot & \cdot & \cdot & \cdot & \cdot & \cdot & \cdot \\ & \cdot & a _ {2} & a _ {0} & a _ {- 2} & a _ {- 4} & a _ {- 6} & \cdot \\ & \cdot & a _ {3} & a _ {1} & a _ {- 1} & a _ {- 3} & a _ {- 5} & \cdot \\ & \cdot & a _ {4} & a _ {2} & a _ {0} & a _ {- 2} & a _ {- 4} & \cdot \\ & \cdot & a _ {5} & a _ {3} & a _ {1} & a _ {- 1} & a _ {- 3} & \cdot \\ & \cdot & a _ {6} & a _ {4} & a _ {2} & a _ {0} & a _ {- 2} & \cdot \\ & \cdot & \cdot & \cdot & \cdot & \cdot & \cdot & \cdot \end{array} \right) n = 0\tag{7E.1}
+\]
+
+and
+
+\[
+F := S ^ {*} = \sqrt {2} \left( \begin{array}{c c c c c c c c} & & & k = 0 \\ & \cdot & \cdot & \cdot & \cdot & \cdot & \cdot & \cdot \\ & \cdot & \bar {a} _ {2} & \bar {a} _ {3} & \bar {a} _ {4} & \bar {a} _ {5} & \bar {a} _ {6} & \cdot \\ & \cdot & \bar {a} _ {0} & \bar {a} _ {1} & \bar {a} _ {2} & \bar {a} _ {3} & \bar {a} _ {4} & \cdot \\ & \cdot & \bar {a} _ {- 2} & \bar {a} _ {- 1} & \bar {a} _ {0} & \bar {a} _ {1} & \bar {a} _ {2} & \cdot \\ & \cdot & \bar {a} _ {- 4} & \bar {a} _ {- 3} & \bar {a} _ {- 2} & \bar {a} _ {- 1} & \bar {a} _ {0} & \cdot \\ & \cdot & \bar {a} _ {- 6} & \bar {a} _ {- 5} & \bar {a} _ {- 4} & \bar {a} _ {- 3} & \bar {a} _ {- 2} & \cdot \\ & \cdot & \cdot & \cdot & \cdot & \cdot & \cdot & \cdot \\ & & & & & & & \end{array} \right) n = 0\tag{7E.2}
+\]
+\end{exercise}
+\par
+% Source PDF p. 190
+
+\begin{exercise}
+7.6. In the case of only two non-zero terms, say $a_0$ and $a_1$, the matrix $F$ from (7E.2) takes the form
+
+\[
+n = 0 \left( \begin{array}{c c c c c c c c c c c c c c c c c} 1 & * & * & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\ \hline 0 & 0 & * & * & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & * & * & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 & 0 & * & * & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\ \hline 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & * & * & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\ \hline 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & * & * & * & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & * & * & * & * & 0 \\ 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & * & * \\ \hline \end{array} \right);
+\]
+
+and hence the term “slanted Toeplitz” matrix.
+
+(a) Identifying the $\infty \times \infty$ matrix with the corresponding transformation in $\ell^2 (\mathbb{Z})$ relative to the standard basis in $\ell^2 (\mathbb{Z})$, find the structure of the invariant subspaces for $F$. Make an infinite list of finite-dimensional subspaces which are invariant under $F$.
+
+(b) Answer the same questions as those listed in part (a), but now in the case of only four non-zero terms (the four-tap case); say $a_0, a_1, a_2$, and $a_3$ non-zero, but $a_k = 0$ if $k \in \mathbb{Z} \setminus \{0, 1, 2, 3\}$.
+
+(c) In the four-tap case from part (b), find some finite-dimensional subspaces in $\ell^2 (\mathbb{Z})$ which are $F$-invariant and minimally $F$-invariant.
+\end{exercise}
+\par
+% Source PDF p. 190
+
+\begin{exercise}
+7.7. Suppose the matrix F has the form from (7E.3) in Exercise 7.6 corresponding to the two-tap case. Then show that $F^{2}$ has the following shape:
+
+\par\noindent\makebox[\linewidth]{\includegraphics[width=.78\linewidth,height=.62\textheight,keepaspectratio]{images/56edcc9a25046ef93ab2231e27dad3c99253e53839b2344b07e603e49427d66d.jpg}}\par
+
+Hint and discussion: From the theory inside the chapter, the reader will notice that there are two numbers which determine the shape of the pair of matrices S and F which occur in Exercises 7.5 to 7.7: First there is the number of taps T (two-tap, four-tap, six-tap, etc.), and secondly there is the scaling number. The scaling number is denoted N, and for the dyadic wavelets, N = 2. Each operator, alias matrix, S and F has two lives: first it is represented as an operator in a function space, and secondly we have outlined how it is represented as a matrix, albeit an infinite-by-infinite matrix. If S is represented as an operator acting on functions (see Exercise 7.5, N = 2), it is composition with $z^{N}$ followed by multiplication with a function of z. In each incarnation, we may talk about an adjoint $F = S^{*}$: In the operator world, the adjoint refers to the inner product of the Hilbert space of functions on the circle T, and in the matrix picture, the adjoint is the usual matrix adjoint, i.e., there the adjoint matrix arises simply as transposed and complex conjugate. We use the same notation in either case, namely $F = S^{*}$, with the * denoting adjoint. The amount of slanting (i.e., shifting of the terms from one column in S to the next) is equal to the number N. But the matrix transposed explains why the direction of the slanting changes from formula (7E.1) for S to (7E.2) for F in Exercise 7.5. The direction of the slanting is significant for computation, as it turns out. As already noted, the number of taps T is even, 2, 4, 6, etc., and it is simply the length of a minimal band in a column of S, or equivalently a row in F. All the terms outside a band are zero, and minimal means “the shortest” such band. In the present discussion, we will arrange the bands so the index runs from 0 to T - 1, so four-tap corresponds to a minimal band $\{a_{0}, a_{1}, a_{2}, a_{3}\}$. Using the function representation, it is easy to see that if S had tap number T and scale number N, then $S^{2}$ has tap number $T + N(T - 1)$, and scale number $N^{2}$. For the present discussion (Exercise 7.7), N = T = 2. Hence, in this case, both the tap number and the scale number for $S^{2}$ are 4.
+
+% Source PDF p. 191
+
+\end{exercise}
+
+Images. The next multipart exercise is about images. It involves two features: First, it is a recursive matrix algorithm, and secondly it is a tensor-product construction. The environment of images is 2D, and the tensor product of two separate 1D algorithms thus serves to create a new 2D algorithm. In fact this simple tensor-product construction is the easiest way of producing the type of 2D wavelet algorithms needed for images.
+\par
+% Source PDF p. 191
+
+\begin{exercise}
+7.8. (a) Search the internet for your favorite visual sequence created with a digital camera, and illustrating image processing for a digital portrait-photo; for example of Lena [WWW5]. Look closely at subdivisions of pictures, and compare the cascading successions. Identify how the pictures change from one subdivision step to the next in the cascade.
+
+(b) Having understood the pictures on the web, then compare with the algorithmic resolution steps in Figures 7.9 and 7.10 in this chapter (pp. 126–126).
+
+A portrait (such as Lena's) consists of numbers arranged into matrix forms: only one matrix is needed for recording of grayscales, but several matrices are used for digitizing color images. An exposure with a digital camera imprints numbers for each pixel. Pixels form checkerboard arrangements which in turn correspond to a chosen resolution. However a digital camera creates both scales of resolution and intermediate differences; and everything is digitized.
+
+So a picture L which is chosen and fixed at the outset will be represented by a vector in the subspace $V_{0}$ from Figure 7.10. Since subdivision in the planar picture is made with horizontal and vertical lines, the first algorithmic analysis step applied to L (in vector form) will split it up into four pieces, i.e., N = 4.
+
+% Source PDF p. 192
+
+(c) In the image of Lena (L) on the Web, identify the corresponding four subpictures. They are usually arranged inside a square, with the NW scaled “quarter-box” showing the same image L but in a slightly more blurred resolution. Identify how the blurring corresponds to “local averages.” The other three scaled pictures represent differences in grayscale (for black/white) in three directions, horizontal, vertical, and diagonal.
+
+In the Hilbert-space representation, each of the four subsquares of a picture is a component in the corresponding four subspaces $V_{1}$ (the coarser resolution), and the three intermediate spaces $W_{1}^{(1)}, W_{1}^{(2)}$, and $W_{1}^{(3)}$ from Figure 7.10.
+
+(d) Work out that the three $W$-subspaces are registers for intermediate differences in grayscales.
+
+(e) Finally, from the pictures on the web, identify how this is the start of a cascading process. Show how the process continues on the part of L in the space $V_{1}$. As you follow the pictures on the web, note that the process is repeated, and at each step the part of L in the NW subsquare is further subdivided. Check that this algorithm corresponds to the pyramid which is illustrated with Figure 7.9, for N = 4.
+
+Note: The following citations throw light on the use of wavelet algorithms/filters in 2D image processing: [Song05] and [StHS+99]. Dr. Myung-Sin Song has created a sample of images which are decomposed this way using the wavelet system of Haar, plus the analogous image decompositions using Coiflets and Symlets. The processing is posted at [Song05a] and the images themselves at [Song05b].
+
+\end{exercise}
+
+Tensor products. The next three exercises, 7.9, 7.10, and 7.11, highlight tensor products of Hilbert space, both finite and infinite tensor products. Each is composed in a multipart format, so that it is easier for the student to work through the concepts step by step. The exercises reinforce fundamental concepts already used in Chapter 7 above; and at the same time, they motivate and introduce some essential facts (such as Schmidt's decomposition in its infinite-dimensional variant) for tensor products that we will need in the remaining chapters. The tensor-product idea for Hilbert space is central in our present basis constructions and in our analysis in general in that it lets us use Hilbert-space geometry to reduce or to factor "complicated" data into its simpler forms or factors. The reader is encouraged to compare Schmidt's decomposition (Exercise 7.11(e)) with the closely related formulas from Exercises 2.7 and 9.8 for the Karhunen–Loève decomposition.
+\par
+% Source PDF p. 192
+
+\begin{exercise}
+7.9. Let $H_{i}, i = 1, 2$, be Hilbert spaces, and consider tensors $f_{1} \otimes f_{2}, f_{i} \in H_{i}$. Set
+
+\[
+\langle f _ {1} \otimes f _ {2} \mid g _ {1} \otimes g _ {2} \rangle := \langle f _ {1} \mid g _ {1} \rangle \langle f _ {2} \mid g _ {2} \rangle .
+\]
+
+(a) Show that this formula extends by sesquilinearity to define an inner product, also denoted $\langle \cdot | \cdot \rangle$, on the space of all finite sums
+
+% Source PDF p. 193
+
+\[
+\sum_ {k} c _ {k} f _ {1} ^ {(k)} \otimes f _ {2} ^ {(k)}, \qquad c _ {k} \in \mathbb {C}, f _ {i} ^ {(k)} \in \mathcal {H} _ {i}.
+\]
+
+(b) Spell out the completion step which turns the tensor product $\mathcal{H}_1\otimes \mathcal{H}_2$ into a Hilbert space.
+
+(c) Let $A$ and $B$ be index sets, and consider two indexed families of vectors $f_{\alpha} \in \mathcal{H}_1$, $g_{\beta} \in \mathcal{H}_2$, $\alpha \in A$, $\beta \in B$, such that $(f_{\alpha})_{\alpha \in A}$ is an ONB in $\mathcal{H}_1$ and $(g_{\beta})_{\beta \in B}$ is an ONB in $\mathcal{H}_2$. Then show that $(f_{\alpha} \otimes g_{\beta})_{(\alpha, \beta) \in A \times B}$ is an ONB in $\mathcal{H}_1 \otimes \mathcal{H}_2$.
+
+(d) Conclude from (c) that the tensor-product formula
+
+\[
+\ell^ {2} (A) \otimes \ell^ {2} (B) = \ell^ {2} (A \times B)
+\]
+
+holds for the respective $\ell^{2}$-sequence Hilbert spaces.
+
+(e) Let $(X_{i}, \mathcal{B}_{i}, \mu_{i}), i = 1, 2$, be two measure spaces, and let B be the $\sigma$-algebra generated by all sets in $X_{1} \times X_{2}$ of the form $E_{1} \times E_{2}$ where $E_{i} \in B_{i}$. Verify that the product measure $\mu := \mu_{1} \times \mu_{2}$ is determined uniquely on B by completion and the ansatz
+
+\[
+\mu \left(E _ {1} \times E _ {2}\right) = \mu_ {1} \left(E _ {1}\right) \mu_ {2} \left(E _ {2}\right).
+\]
+
+(f) Let $(X_{i},\mathcal{B}_{i},\mu_{i})$, $i = 1,2$, and $\mu$ be as in (e). Then prove that there is a "natural" Hilbert-space (isometric) isomorphism
+
+\[
+L ^ {2} \left(X _ {1}, \mu_ {1}\right) \otimes L ^ {2} \left(X _ {2}, \mu_ {2}\right) \cong L ^ {2} \left(X _ {1} \times X _ {2}, \mu\right).
+\]
+
+(g) For $i \in N$, consider compact spaces $X_{i}$ with Borel probability measures $\mu_{i}$. Using Kolmogorov's construction (Lemma 2.5.1), carry out the determination of the infinite-product measure
+
+\[
+\mu := \prod_ {i \in \mathbb {N}} \mu_ {i} \quad \text { on } X := \prod_ {i \in \mathbb {N}} X _ {i}.
+\]
+
+Hint: $\mu\left(\prod_{i=1}^{n}E_i\times\prod_{k=n+1}^{\infty}X_k\right)=\prod_{i=1}^{n}\mu_i(E_i),\qquad E_i\in\mathcal{B}_i.$
+
+(h) Extend the tensor-product formula from (f) above to infinite tensor products.
+\end{exercise}
+\par
+
+% Source PDF p. 193
+
+\begin{exercise}
+7.10. Infinite tensor products
+
+Let H be a Hilbert space, and let $(h_{n})_{n\in\mathbb{N}}$ be an infinite sequence of vectors such that $\|h_{n}\|=1$, and
+
+\noindent\textbullet\enspace $\lim_{n\to \infty}\| h_n - h\| = 0$ for some $h\in \mathcal{H}$,
+
+• $\sum_{n=1}^{\infty}\|h_{n}-h_{n+1}\|<\infty,$
+
+and
+
+% Source PDF p. 194
+
+• $\sum_{n=1}^{\infty}\{\arccos|\langle h_{n}|h\rangle|\}^{2}=\infty.$
+
+Consider infinite tensors $\bigotimes_{1}^{\infty}f_{k}=f_{1}\otimes f_{2}\otimes\cdots$ where all but finitely many of the factors $f_{k}$ agree with the unit vectors $h_{k}$, i.e., from a finite step onwards, $f_{k}=h_{k}$ holds. On such tensors, define the inner product
+
+\[
+\left\langle \bigotimes_ {1} ^ {\infty} f _ {k} \mid \bigotimes_ {1} ^ {\infty} g _ {k} \right\rangle = \prod_ {k = 1} ^ {\infty} \left\langle f _ {k} \mid g _ {k} \right\rangle .
+\]
+
+(a) Use a completion argument to show that this ansatz yields a Hilbert space which depends on the chosen system $(h_k)$.
+
+(b) Give a formula for comparing two Hilbert spaces $\mathcal{H}_{\infty}^{\otimes}(h_k)$ and $\mathcal{H}_{\infty}^{\otimes}\left(h_k'\right)$ constructed this way from sequences $(h_k)$ and $\left(h_k'\right)$ of unit vectors, both satisfying the three conditions stated before (a).
+
+\end{exercise}
+
+\begin{exercise}
+7.11. Let $\mathcal{H}_i$, $i = 1,2$, be Hilbert spaces, and let $C$ be a conjugation in $\mathcal{H}_1$, i.e., $C$ is conjugate linear and satisfies $C^2 = I$. Let $\psi \in \mathcal{H}_1 \otimes \mathcal{H}_2$, $\| \psi \| = 1$, be given.
+
+(a) Show that there is a unique bounded linear operator $K := K_{\psi} \colon \mathcal{H}_2 \to \mathcal{H}_1$ such that
+
+\[
+\langle \psi \mid C f _ {1} \otimes f _ {2} \rangle_ {\mathcal {H} _ {1} \otimes \mathcal {H} _ {2}} = \langle f _ {1} \mid K f _ {2} \rangle_ {\mathcal {H} _ {1}}, \quad \text {   for   all   } f _ {i} \in \mathcal {H} _ {i}, i = 1, 2.
+\]
+
+(b) Show that the operator $T := K^{*}K: \mathcal{H}_{2} \to \mathcal{H}_{2}$ is of trace class with trace one, i.e., that for every ONB $(b_{\alpha})_{a \in A}$ in $\mathcal{H}_{2}$, we have
+
+\[
+\sum_ {a \in A} \left\langle b _ {a} \mid T b _ {a} \right\rangle = \sum_ {a \in A} \| K b _ {a} \| ^ {2} = 1.
+\]
+
+In particular, justify this convergence.
+
+(c) Use the spectral theorem to show that there is an ONB $(b_{\alpha})_{\alpha \in A}$ in $\mathcal{H}_2$ and numbers $\lambda_{\alpha} \geq 0$ such that
+
+\[
+K ^ {*} K = \sum_ {a \in A} \lambda_ {a} | b _ {a} \rangle \langle b _ {a} |.
+\]
+
+(d) Let $K = W(K^{*}K)^{1/2}$ be the polar decomposition of the operator $K$ with $W$ denoting the partial-isometry factor. Then prove that
+
+\[
+K b _ {a} = \sqrt {\lambda_ {a}} W b _ {a} \quad \text {   for   all   } a \in A.
+\]
+
+(e) Schmidt's decomposition (also called Schmidt's theorem or Schmidt's factorization). Let $\psi$ be given, $\psi \in \mathcal{H}_1 \otimes \mathcal{H}_2$ as in (a), and let $C, W, \lambda_a$, and $b_a$ be as specified in (c)-(d). Then prove that
+
+\[
+\psi = \sum_ {a \in A} \sqrt {\lambda_ {a}} C W b _ {a} \otimes b _ {a}.
+\]
+
+% Source PDF p. 195
+
+This last exercise shows that Kolmogorov's extension principle from Lemma 2.5.1 generalizes naturally to the non-commutative setting that we encountered in our use of the $C^*$-algebra $\mathcal{O}_N$. The relations which define $\mathcal{O}_N$ are essential for wavelet algorithms, and for our representation of corresponding processes from subband filtering. The formulation below is adapted from [BrJKW00].
+
+\end{exercise}
+
+\begin{exercise}
+7.12. First some notation: Let $N \in \{2, 3, \ldots\}$ and let $\mathbb{Z}_N$ be a set of $N$ elements. Let $\Omega_{\text{fin}}$ be the set of finite sequences $(i_1, \ldots, i_m)$ where $i_k \in \mathbb{Z}_N$ and $m \in \{1, 2, \ldots\}$. We also include the empty sequence $\varnothing$ in $\Omega_{\text{fin}}$, and denote elements in $\Omega_{\text{fin}}$ by $I, J, \ldots$. If $I = (i_1, \ldots, i_m) \in \Omega_{\text{fin}}$ and $i \in \mathbb{Z}_N$, we let $Ii$ denote the element $(i_1, \ldots, i_m, i)$ in $\Omega_{\text{fin}}$, and $s_I = s_{i_1}s_{i_2}\cdots s_{i_m} \in \mathcal{O}_N$ and $s_I^* = s_{i_m}^*s_{i_{m-1}}^*\cdots s_{i_1}^* \in \mathcal{O}_N$. In particular $s_\varnothing = 1 = s_\varnothing^*$.
+
+Let $N \in \{2, 3, \ldots\}$. Show that there is a canonical one-to-one correspondence between the following objects.
+
+(a) States $P$ on $\mathcal{O}_N$.
+
+(b) Functions $C: \Omega_{\mathrm{fin}} \times \Omega_{\mathrm{fin}} \to \mathbb{C}$ with the following properties:
+
+(i) $C(\varnothing, \varnothing) = 1,$
+
+(ii) for any function $\xi: \Omega_{\mathrm{fin}} \to \mathbb{C}$ with finite support we have
+
+\[
+\sum_ {I, J \in \Omega_ {\text { fin }}} \overline {{\xi (I)}} C (I, J) \xi (J) \geq 0,
+\]
+
+(iii) $\sum_{i\in \mathbb{Z}_N}\tilde{C}(Ii,Ji) = C(I,J)$ for all $I,J\in \Omega_{\mathrm{fin}}$
+
+(c) Unitary equivalence classes of objects $(\mathcal{K}, v_0, V_1, \ldots, V_N)$ where
+
+(i) $\mathcal{K}$ is a Hilbert space,
+
+(ii) $v_{0}$ is a unit vector in K,
+
+(iii) $V_{1}, \ldots, V_{N} \in \mathcal{B}(\mathcal{K})$,
+
+(iv) the linear span of vectors of the form $V_{I}^{*}v_{0}$, where $I\in \Omega_{\mathrm{fin}}$, is dense in $\mathcal{K}$,
+
+(v) $\sum_{i\in \mathbb{Z}_N}V_iV_i^* = 1\kappa .$
+
+The correspondence is given by
+
+(d) $P\left(s_I s_J^*\right) = C(I, J) = \left\langle V_I^* v_0 \mid V_J^* v_0 \right\rangle$.
+\end{exercise}
+\par
+

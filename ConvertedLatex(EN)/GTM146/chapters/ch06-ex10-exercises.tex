@@ -1,0 +1,97 @@
+\section*{(6.22) Exercises}\addcontentsline{toc}{section}{(6.22) Exercises}
+% Source PDF p. 116
+
+\begin{exercise}
+\textbf{(6.22.1)} Prove that if $\mathcal{C}(e, i, n)$ is defined, then it is a finite recursive set. (Hint: Use induction on $n$.)
+\end{exercise}
+
+\begin{exercise}
+\textbf{(6.22.2)*} Prove that if $n \geq 0$, and $\mathcal{C}(e, i, n)$ is defined, then
+
+\[
+\mathcal{C} (e, i, n) = \mathcal{C} (e, 0, n) \cap \{i, i + 1, \dots , n - 1 \}.
+\]
+
+% Source PDF p. 117
+\end{exercise}
+
+\noindent\textbf{(6.23) Corollary.} Let F and s be as in Theorem (6.21). Then the index e can be chosen so that all the conclusions of Theorem (6.21) hold, except that (iii) is replaced by the following: if $i \in \mathbf{IND}(f)$, then $s(e, i+1) \in \mathbf{IND}(f_{i+1})$, and
+
+\[
+F (n, \gamma_{s (e, i + 1)} (n) + n) \leq \gamma_{i} (n) \quad\text{for all } n > i.
+\]
+
+\textit{Proof.} It suffices to show that
+
+\[
+\gamma_{i} ^{\prime} (n) \equiv \gamma_{i} (n) + n
+\]
+
+defines a complexity measure $\Gamma' \equiv \gamma_0', \gamma_1', \ldots$, and then to replace $\gamma_i$ by $\gamma_i'$ in Theorem (6.21). The details are left as an exercise (cf. Exercise (6.1.3)).
+
+We now turn to the long-awaited
+
+\textit{Proof of the Speed-up Theorem.} We first prove the theorem in the special case where the complexity measure is $\gamma_0^*$, $\gamma_1^*$, ..., defined as follows:
+
+\[
+\begin{array}{r c l}
+\gamma_{i} ^{*} (n) & \equiv & \text{the number of distinct cells of }\mathcal{M}_i\text{ visited by the} \\
+& & \text{read/write head when }\mathcal{M}_i\text{ computes }\varphi_i(n)\text{.}
+\end{array}
+\]
+
+With f as in Corollary (6.23), fix a normalised binary Turing machine T that computes f. Consider any $i \in \mathbf{IND}(f)$ and set $k \equiv s(e, i + 1)$. There exists N such that $\varphi_k(n) = f(n)$ for all $n \geq N$. We modify $M_k$ as follows, to produce a normalised binary Turing machine M that computes f. If, in its start state, M is given the input $n \in  \mathbf{N}$, it first checks to see whether n < N. If that is the case, M calls T as a module and completes a computation with output $f(n)$; otherwise, M calls $M_k$ as a submodule and again completes a computation with output $f(n)$. Let j be the index of M. Clearly, we can arrange the construction of M so that there exists a constant c > 0, depending on k and n, such that
+
+\[
+\gamma_{j} ^{*} (n) \leq \gamma_{k} ^{*} (n) + c \quad (n \in \mathbf{N}).
+\]
+
+We assume that this has been done. Since $F$ is an increasing function of its second variable, for $n \geq c$ we have
+
+\[
+F (n, \gamma_{j} ^{*} (n)) \leq F (n, \gamma_{k} ^{*} (n) + c) \leq F (n, \gamma_{k} ^{*} (n) + n).
+\]
+
+But $F(n, \gamma_{k}^{*}(n) + n) \leq \gamma_{i}^{*}(n)$ almost everywhere, by Corollary (6.23). Hence $F(n, \gamma_{j}^{*}(n)) \leq \gamma_{i}^{*}(n)$ almost everywhere, so the proof of our special case of the Speed-up Theorem is complete.
+
+% Source PDF p. 118
+
+We use the Recursive Relatedness Theorem (6.4) to prove the general case. Accordingly, let $\gamma_{0},\gamma_{1},\ldots$ be any complexity measure, $\gamma_{0}^{*},\gamma_{1}^{*},\ldots$ the particular complexity measure defined above, and $G:\mathbf{N}^{2}\to  \mathbf{N}$ a total computable function such that
+
+\[
+\gamma_{i} ^{*} (n) \leq G (n, \gamma_{i} (n)) \text{ and } \gamma_{i} (n) \leq G (n, \gamma_{i} ^{*} (n))
+\]
+
+whenever $n \in \operatorname{domain}(\varphi_i)$ and $n \geq i$. Replacing $G(m, n)$ by
+
+\[
+n + \max_{0 \leq k \leq n} G (m, k)
+\]
+
+if necessary, we may assume that $G(m,n) < G(m,n+1)$ for all m and n. Now let f be the function produced by our special case of the theorem, with F replaced by the function
+
+\[
+(m, n) \mapsto G (m, F (m, G (m, n))).
+\]
+
+Given an index $i$ of $f$, we obtain $j$ such that $\varphi_j = f$ and
+
+\[
+G (n, F (n, G (n, \gamma_{j} ^{*} (n)))) \leq \gamma_{i} ^{*} (n) \text{ almost everywhere. }
+\]
+
+Thus almost everywhere we have
+
+\[
+\begin{array}{r c l}
+G (n, F (n, \gamma_{j} (n))) & \leq & G (n, F (n, G (n, \gamma_{j} ^{*} (n)))) \\
+& \leq & \gamma_{i} ^{*} (n) \\
+& \leq & G (n, \gamma_{i} (n)).
+\end{array}
+\]
+
+Since G is a strictly increasing function of its second argument, it follows that $F(n, \gamma_{j}(n)) \leq \gamma_{i}(n)$ almost everywhere. This completes the proof of the general case of the Speed-up Theorem. $\square$
+
+Let $F: \mathbf{N}^2 \to \mathbf{N}$ and $f: \mathbf{N} \to \mathbf{N}$ be total computable functions. We say that $f$ is $F$ -speedable (relative to the complexity measure $\Gamma$) if for each $i \in \mathbf{IND}(f)$ there exists $j \in \mathbf{IND}(f)$ such that $F(n, \gamma_j(n)) \leq \gamma_i(n)$ almost everywhere. The Speed-up Theorem says that if $F$ is an increasing function of its second argument, then there exist $F$ -speedable functions.
+\par
+

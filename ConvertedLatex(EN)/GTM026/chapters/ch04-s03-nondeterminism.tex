@@ -1,0 +1,529 @@
+\section*{3. Nondeterminism}\addcontentsline{toc}{section}{3. Nondeterminism}
+% Source PDF p. 317
+
+Algebraic theories are used to model “fuzzy theories.” We use this approach to extend the ideas of the previous section to “nondeterministic automata theory,” discovering enroute a rapprochement with Beck distributive laws.
+
+Given a set Q and two elements q, \(q_{0}\) of Q, there are many ways to measure the “degree of certainty” that \(q = q_{0}\). We may know that q is in A for some subset A of Q; that is, “subset” is such a measure. Then again, for each r in Q we may consider the probability \(\lambda_{r}\) that q = r with respect to which \(\lambda_{q_{0}}\) is the “certainty” that \(q = q_{0}\). Without further ado, we have:
+
+\textbf{3.1 Definition.}\enspace Let \(\mathcal{K}\) be a category. A fuzzy theory in \(\mathcal{K}\) is an algebraic theory \(\mathbf{T} = (T, e, \circ, m)\) in \(\mathcal{K}\). (Since other algebraic theories enter the picture later, we write \(e\) for \(\eta\) and \(m\) for \(\mu\).)
+
+The heuristics motivating 3.1 are as follows. For each object Q, QT is the “object of degrees of T-uncertainty over Q.” We may view QT as a “cloud of fuzzy states, the values of \(Qe:Q \longrightarrow QT\) representing the ‘crisp’ or ‘pure’ states.” A morphism \(\alpha:A \longrightarrow B = \alpha:A \longrightarrow BT\) is a “T-fuzzy morphism from A to B.” The fundamental assumption is that the structure of “uncertainty” lies in knowing how fuzzy morphisms compose which is, of course, the role of \(\circ\). The interpretation of a T-algebra \((Q, \xi)\) is as a “decider”; that is, \(\xi\) is “a way of assigning a pure state to each fuzzy one in such a way that pure states are assigned themselves and consistent with the causality implied by the operation of fuzzy morphism composition.”
+
+The “subset” uncertainty measure mentioned above corresponds to T as in 1.3.5, where fuzzy morphisms are relations. Interesting subtheories are “finite subsets,” “nonempty subsets,” “\(QT = Q + \{\varnothing\}\);” in the first three cases the algebras are suitably complete semilattices and in the last case the algebras are sets with base point. The “probability” uncertainty corresponds to the subtheory of the matrices theory of 1.3.6 given by QT = all \((\lambda_{b}: b \in B)\) with each \(\lambda_{b} \geqslant 0\) and \(\sum \lambda_{b} = 1\), that is, QT is the set of probability distributions on Q. Fuzzy morphisms are then row-stochastic matrices and the proof that ‘probability distributions’ forms a subtheory reduces to the well-known result that a composition of row-stochastic matrices is again row-stochastic. While every convex subset of a real vector space is an algebra over this theory there are other examples (see exercise 1).
+
+% Source PDF p. 318
+
+\textbf{3.2 Credibility Values.}\enspace Let M be a monoid “of credibility values” and let \(T_{M}\) be the associated algebraic theory in Set as in 1.3. Given the fuzzy morphism \(\alpha: A \longrightarrow B \times M\), if \(a\alpha = (b, m)\) then “\(a\alpha = b\) with credibility m.” The monoid multiplication determines how credibilities combine. This example seems apt for M the unit interval under multiplication.
+
+\textbf{3.3 L-Relations ([Goguen '67, Section 6]).}\enspace Let \(L\) be a complete distributive lattice, that is, a complete lattice in which for each \(x\) in \(L\) the map \(x \wedge (-): L \longrightarrow L\) preserves suprema. \(L\) induces a fuzzy theory \((T, e, \circ)\) as follows. \(AT = L^{A}\). \(Ae: A \longrightarrow AT\) sends \(a\) to its “characteristic function” \(\chi_{a}: A \longrightarrow L\) defined by \(a' \chi_{a} = 1\) (the greatest element of \(L\)) if \(a' = a\), \(a' \chi_{a} = 0\) (the least element of \(L\)) otherwise. Given \(\alpha: A \longrightarrow L^{B}\), \(\beta: B \longrightarrow L^{C}\) then \(\alpha \circ \beta: A \longrightarrow L^{C}\) is given by
+
+\[
+c (\alpha \circ \beta)_{a} = \operatorname{Sup} ((c \beta_{b}) \wedge (b \alpha_{a}): b \in B)
+\]
+
+Complete distributivity is used to prove that the theory axioms are satisfied. Notice that sets and relations is recovered by taking L to be the two element lattice.
+
+The remainder of this section is concerned with the extension of the realization theory of the previous section to “fuzzy systems.” We begin with a motivating example.
+
+\textbf{3.4 Example.}\enspace Let X have one element, let Y be the set of subsets of \(\{a, b, c, d\}\), and let \(f: X^{*} \longrightarrow Y\) be the response
+
+\[
+f: a / b / c / d / / a b / a c / a d
+\]
+
+(i.e., \(f\) is a sequence, \(f_0 = \{a\}\), \(f_4 = f_7 = \{a, b\}\); // denotes a return point for cycling). Using 2.18 it is clear that the state graph of the minimal realization of \(f\) is
+
+\SourceDiagram{1.000}{images/98fe0cf030f263df060d39564b2e5dd98012dd440b628d6e2bcd15ce0e88ed24.jpg}
+
+% Source PDF p. 319
+
+It is possible to build the following “multiple branching” realization of f which has fewer states:
+
+\SourceDiagram{0.974}{images/408cc024b865d00303ddb997405474251a2179665abff5649ecc311f7e52991c.jpg}
+
+For the first four cycle times this system runs as before; but then the state \(q_{3}\) splits into the “fuzzy state” \(\{q_{1}, q\}\) emitting output \(\{a, b\}\) thence transiting to the fuzzy state \(\{q_{2}, q\}\) emitting output \(\{a, c\}\) and so forth, so that the response is again f.
+
+The dynamics of this multiple branching system takes the form \(\delta:Q \times X \longrightarrow QT\) where QT is the set of nonempty subsets of Q. This motivates the study of dynamics of form \(\delta:QX \longrightarrow QT\) where X is an input process in a category K and T is a fuzzy theory in K. As pointed out in the notes, the concepts introduced in this abstract setting have elucidated certain aspects of realization theory even for the much-studied situation where \(\delta:Q \times X \longrightarrow Q\) is a relation.
+
+Let us begin the general discussion in the specific context of the multiple branching system above by pointing out a specific structural fact: if X is a set and T is the “nonempty subset” theory, there is a canonical map
+
+\[
+\begin{array}{c} Q T \times X \xrightarrow{Q \lambda} (Q \times X) T \\
+(A, x) \longmapsto A \times \{x \} \end{array}
+\tag{3.5}
+\]
+
+Each multiple branching dynamics \(\delta: Q \times X \longrightarrow QT\) induces the ordinary dynamics \(\delta^{\bullet}: QT \times X \longrightarrow QT\) by
+
+\[
+\delta^{\bullet} = Q T \times X \xrightarrow{Q \lambda} (Q \times X) T \xrightarrow{\delta^{\#}} Q T
+\]
+
+Here, \(\delta^{\#}\) is the unique union-preserving extension of \(\delta\). The reader should check that, for the multiple branching machine of 3.4, \(\delta^{\bullet}\) is as expected, e.g. \((\{q_2, q_3\})\delta^{\bullet} = \{q_3, q_1, q\}\).
+
+For the case of general \(X\) and \(\mathbf{T}\) we have:
+
+\textbf{3.6 Definition.}\enspace Let \(X: \mathcal{K} \longrightarrow \mathcal{K}\) be a functor and let \(\mathbf{T} = (T, e, m)\) be an algebraic theory in \(\mathcal{K}\). A distributive law of \(X\) over \(\mathbf{T}\) is a natural transformation \(\lambda: TX \longrightarrow XT\) satisfying
+
+\SourceDiagram{0.376}{images/076e0d8882566a839c91288374b3f9d1dd436aa6cdf7d99064a7871729a2fe28.jpg}
+
+% Source PDF p. 320
+
+\SourceDiagram{0.820}{images/780817989e9c8b50f9cd388ed7c551ea2be0a72bddea005a6a56b5d5ee6fdf54.jpg}
+
+The term “distributive law” comes from the distributive law of ring theory as will gradually be explained below.
+
+The following proposition generalizes 3.5:
+
+\textbf{3.7 Proposition.}\enspace Let \(X\) be a set and let \(\mathbf{T} = (T, e, m)\) be an algebraic theory in Set. Then
+
+\[
+\begin{array}{c} Q T \times X \xrightarrow{Q \lambda} (Q \times X) T \\
+(p, x) \longmapsto \langle p, \operatorname{in}_{x} T \rangle \end{array}
+\]
+
+(where \(\mathrm{in}_x:Q\longrightarrow Q\times X\) sends \(q\) to \((q,x))\) is a distributive law of \(-\times X\) over \(\mathbf{T}\).
+
+\textit{Proof.}\enspace This is an easy consequence of the diagrams
+
+\SourceDiagram{0.489}{images/f66dc697ddded2064dae07b62cf11bf5ac6514764256741c5d6288206bbf5d53.jpg}
+
+\SourceDiagram{0.484}{images/5865de8b84f5f33751c731c7fbe29aa31f90d52791d2c1c66a0d0ab1367b1ad6.jpg}
+
+\SourceDiagram{0.437}{images/d817c1e51397d9986095303637fb256ce378801f6bb69bbd60ea895c9227fba3.jpg}
+
+\SourceDiagram{0.558}{images/d2ff30f8d36c78c2dfea320c8e5a1b58608b8a1333526dbf6f9a3e23390d6f60.jpg}
+
+\textbf{3.8 Example.}\enspace The distributive law of ring theory asserts that multiplication distributes over addition in the sense that we have
+
+% Source PDF p. 321
+
+\[
+(x_{1} + \dots + x_{n}) \cdot (y_{1}, + \dots + y_{n}) = x_{1} y_{1} + x_{1} y_{2} + \dots + x_{n} y_{m}
+\]
+
+The corresponding distributive law in the sense of 3.6 is constructed as follows. Let \(\mathbf{T}\) be the theory for abelian groups and write a typical element of the free abelian group \(QT\) as \(\sum n_q q\) where \(n_q \in \mathbf{Z}\) (e.g. the formal sum \(2q - r\) has \(n_q = 2\), \(n_r = -1\), all other \(n_t = 0\)). Let \(QX = Q \times Q\) so that \(X = X_\Omega\) where \(\Omega_2 = \{\cdot\}\), \(\Omega_n = \emptyset\) if \(n \neq 2\); accordingly, we write a typical element of \(QX\) as \(q \cdot r\) rather than \((q, r)\). Define \(\lambda: TX \longrightarrow XT\) by
+
+\[
+\begin{array}{c} Q T \times Q T \xrightarrow{Q \lambda} (Q \times Q) T \\
+\sum_{q} n_{q} q \cdot \sum_{r} n_{r} r \longmapsto \sum_{q, r} n_{q} n_{r} (q \cdot r) \end{array}
+\]
+
+We leave it as an exercise to check that \(\lambda\) is a distributive law. The precise sense in which a ring is a T-algebra and an X-dynamics which satisfies the above distributive law is discussed in exercise 6(e) below.
+
+As motivated by our earlier discussion, distributive laws provide the key to “running” fuzzy systems. We have:
+
+\textbf{3.9 Fuzzy Systems.}\enspace A \(\lambda\)-automaton with respect to a fuzzy theory (i.e., an algebraic theory) \(\mathbf{T}\) in \(\mathcal{K}\), functor \(X: \mathcal{K} \longrightarrow \mathcal{K}\) and distributive law \(\lambda: TX \longrightarrow XT\), is a 7-tuple \(M = (Q, \delta, I, \tau, Y, \theta, \beta)\) where \((Y, \theta)\) is a \(\mathbf{T}\)-algebra and
+
+\[
+I \xrightarrow{\tau} Q T \quad Q X \xrightarrow{\delta} Q T \quad Q \xrightarrow{\beta} Y
+\]
+
+Notice that \(\beta\) generalizes a map of form \(Q \longrightarrow Y\).
+
+Associated with the \(\lambda\)-automaton \(M\) as above is the \(X\)-automaton \(M^{\bullet} = \allowbreak (QT, \allowbreak \delta^{\bullet}, \allowbreak I, \allowbreak \tau, \allowbreak Y, \allowbreak \beta^{\#})\) where
+
+\[
+\delta^{\bullet} = Q T X \xrightarrow{Q \lambda} Q X T \xrightarrow{\delta^{\#}} Q T
+\]
+
+In case \(IX^{@}\) (the free X-dynamics over I) exists, the response of M is defined to be the response of \(M^{\bullet}\) (as defined in 2.3). Thus, while the definition of a \(\lambda\)-automaton is independent of \(\lambda\), its response is not.
+
+The reader should check that the deterministic and multiple branching machines of 3.4 have the same response (using the distributive law of 3.5 to run the latter).
+
+\textbf{3.10 A Probabilistic System.}\enspace Consider the problem of designing a vending machine subsystem to accept fifteen cents. This means that the machine should reach a “successful” state s from its initial state \(q_{0}\) just in case the input sequence is one of dn, nd, nnn where d represents “dime” (ten cents) and n represents “nickel” (five cents). The following state graph describes the deterministic minimal realization of this subsystem; (it is minimal regardless of whether we regard the output to be the state, \(\beta = id_{Q}\) for \(Q = \{q_{0}, q_{1}, q_{2}, s, v\}\) (as is natural for a subsystem) or choose \(\beta\) to be the characteristic function of \(\{s\}\)). Suppose now that there is a probability \(d'\) for a dime and \(n'\) for a nickel of premature transition to the “overflow” state v. The deterministic diagram below must be modified to take account of these
+
+% Source PDF p. 322
+
+\SourceDiagram{0.526}{images/3aa4ce9841a4416df8a168c0b8df647a39d7b09ae7d8aa129235e3d7926de413.jpg}
+
+probabilities; thus, for example, the n-transition from \(q_{1}\) to \(q_{2}\) now occurs only with probability \(1 - n'\) and there is an n-transition with probability \(n'\) from \(q_{1}\) to v, and so forth. If T is the stochastic matrix theory discussed in 3.1 and \(\lambda\) is the canonical distributive law of \(X = - \times \{d, n\}\) over T of 3.7, then our probabilistic system is sensibly modelled as the (T, X, \(\lambda\))-automaton \(M = (Q, \delta, 1, \tau, [0, 1], \beta)\) described as follows. \(\delta: Q \times \{d, n\} \longrightarrow QT\) assigns to \((q, x)\) the probability distribution on Q of transition from q with input x so that, for example,
+
+\[
+(q_{1}, n) \delta = (0 0 1 - n^{\prime} 0 n^{\prime})
+\]
+
+where the ordering on \(Q\) is \(q_{0}, q_{1}, q_{2}, s, v\). As is easily checked, \(\delta^{\bullet}\) assigns the convex transformations corresponding the row-stochastic matrices given by \(\delta\), so that
+
+\[
+\begin{gathered}
+(-,d)\delta^{\bullet} =
+\begin{bmatrix}
+0&0&1-d'&0&d'\\
+0&0&0&1-d'&d'\\
+0&0&0&0&1\\
+0&0&0&0&1\\
+0&0&0&0&1
+\end{bmatrix}
+\qquad
+(-,n)\delta^{\bullet} =
+\begin{bmatrix}
+0&1-n'&1&0&n'\\
+0&0&1-n'&0&n'\\
+0&0&0&1-n'&n'\\
+0&0&0&0&1\\
+0&0&0&0&1
+\end{bmatrix}
+\end{gathered}
+\]
+
+% Source PDF p. 323
+
+A natural initial state is \(\tau = (10000)\) (i.e. we start in state \(q_0\) with probability 1). If \(r: \{d, n\}^* \longrightarrow Q\) denotes the reachability map of \(M^\bullet\), it is easily checked that \((dn)r = (nd)r = (000a1 - a)\) whereas \((nnn)r = (000b1 - b)\), where \(a = (1 - d')(1 - n')\) and \(b = (1 - n')^3\). The unit interval \([0, 1]\) is a convex set in the usual way, and hence a T-algebra. Let \(\beta: Q \longrightarrow [0, 1]\) send \(s\) to 1 and everything else to 0. Then if \(f = r.\beta^\#\) is the response of \(M\), we have, e.g., \((nnn)f = (1 - n')^3\). In general, \(wf\) is the probability that \(w\) will lead to state \(s\).
+
+In the previous section we saw that the reachability and observability morphisms, fundamental in the discussion of system response, were X-dynamorphisms. For \(\lambda\) a distributive law of X over T, we shall see that the appropriate generalization for the needs of fuzzy system response is from “X-dynamorphism” to “homomorphism of \(\lambda\)-algebras.” We begin with a definition.
+
+\textbf{3.11 Definition.}\enspace Let \(\lambda: TX \longrightarrow XT\) be a distributive law of \(X\) over \(\mathbf{T}\) as in 3.6. A \(\lambda\)-algebra is a triple \((Q, \delta, \xi)\) where \((Q, \delta)\) is an \(X\)-dynamics and \((Q, \xi)\) is a \(\mathbf{T}\)-algebra subject to the \(\lambda\)-law that \(\xi: (QT, Q\lambda.\delta T) \longrightarrow (Q, \xi)\) is an \(X\)-dynamorphism:
+
+\SourceDiagram[(3.12)]{0.434}{images/4665f2fd3aa9ff38a827fc9268dfdf3ba8628e75aa076f3ae809c874dcfd0064.jpg}
+
+The category \(\mathcal{K}^{\lambda}\) of \(\lambda\)-algebras may be regarded as a category of \(\mathcal{K}\)-objects with structure—indeed a full subcategory of \(\mathrm{Dyn}(X) \times \mathcal{K}^{\mathbf{T}}\) in \(\mathrm{Struct}(\mathcal{K})\) —by defining a \(\lambda\)-homomorphism \(f:(Q, \delta, \xi) \longrightarrow (Q, \delta', \xi')\) to be a simultaneous \(X\)-dynamorphism and \(\mathbf{T}\)-homomorphism.
+
+\textbf{3.13 Example.}\enspace Let \(\lambda\) be the distributive law of 3.7. Writing \(q\delta_{x} = (q,x)\delta\), the diagram
+
+% Source PDF p. 324
+
+\SourceDiagram{0.792}{images/3d1f3c9329d88f1a3207dc92e5022f6889866ea3f2117129a4ed466659732fd0.jpg}
+
+shows that the \(\lambda\)-law holds if and only if \(\delta_x\) is a T-homomorphism for all \(x\) in \(X\). Identifying \(\mathrm{Dyn}(X)\) with \(\mathbf{Set}^{\mathbf{X}^{@}}\) as in 2.13, we see that \(\mathbf{Set}^\lambda\) is isomorphic in \(\mathrm{Struct}(\mathbf{Set})\) to \(\mathbf{Set}^{\mathbf{X}^{@}\otimes\mathbf{T}}\) which is algebraic over \(\mathbf{Set}\) (see 3.6.21). We shall prove below in 3.15 that \(\mathcal{K}^\lambda\) is always algebraic over \(\mathcal{K}\).
+
+\textbf{3.14 Example.}\enspace Let \(\mathbf{T}\) be the identity theory in \(\mathcal{K}\), \(QT = Q\), \(Qe = \mathrm{id}_Q\), \(\alpha \circ \beta = \alpha.\beta\). For any \(X: \mathcal{K} \longrightarrow \mathcal{K}\), \(\lambda = \mathrm{id}_X: TX \longrightarrow XT\) is a distributive law and, since \((Q, \xi)\) is a \(\mathbf{T}\)-algebra if and only if \(\xi = \mathrm{id}_Q\), \(\mathcal{K}^\lambda\) is isomorphic to \(\operatorname{Dyn}(X)\) in \(\operatorname{Struct}(\mathcal{K})\). Thus the theory of \(\lambda\)-algebras generalizes \(\operatorname{Dyn}(X)\).
+
+The next two theorems present the fundamental facts about \(\lambda\)-algebras. The proofs of these theorems make crucial use of the axioms assumed about \(\lambda\) in 3.6.
+
+\textbf{3.15 Theorem.}\enspace Let X be an input process in K with induced algebraic theory \(\mathbf{X}^{@} = (X^{@}, \eta, \mu)\), let \(\mathbf{T} = (T, e, m)\) be an algebraic theory in K, and let \(\lambda: TX \longrightarrow XT\) be a distributive law of X over T. Let \(U_{1}: K^{\lambda} \longrightarrow \text{Dyn}(X)\), \(U_{2}: \text{Dyn}(X) \longrightarrow K\), and \(U = U_{1}U_{2}: K^{\lambda} \longrightarrow K\) be the forgetful functors. Then the following three statements are valid:
+
+1. \(U_{1}\) is algebraic and the corresponding algebraic theory in \(\mathbf{Dyn}(X)\) is isomorphic to the theory \(\hat{\mathbf{T}} = (\hat{T}, \hat{e}, \hat{m})\) defined as follows:
+
+\[
+(Q, \delta) \hat{T} = (Q T, Q T X \xrightarrow{Q \lambda} Q X T \xrightarrow{\delta T} Q T)
+\]
+
+\[
+(Q, \delta) \hat{e} = Q e: (Q, \delta) \longrightarrow (Q, \delta) \hat{T}
+\]
+
+\[
+(Q, \delta) \hat{m} = Q m: (Q, \delta) \hat{T} \hat{T} \longrightarrow (Q, \delta) \hat{T}
+\]
+
+2. The algebraic theory in \(\mathcal{K}\) induced by the fact that \(U\) has a left adjoint is isomorphic to the theory \(\mathbf{T}^{\star} = (T^{\star}, e^{\star}, m^{\star})\) defined by
+
+\[
+Q T^{\star} = Q X^{@} T
+\]
+
+\[
+Q e^{\star} = Q \eta . Q X^{@} e = Q \eta e = Q e. Q \eta T
+\]
+
+\[
+Q m^{\star} = Q X^{@} T X^{@} T \xrightarrow{(Q X^{@} \lambda . Q \mu_{0} T)^{@} T} Q X^{@} T T \xrightarrow{Q X^{@} m} Q X^{@} T
+\]
+
+% Source PDF p. 325
+
+\SourceDiagram{0.649}{images/e4ad1574cd626577651bfb6ebdc7fcdb5acadbac7ca4390b737dd6594b47f2ae.jpg}
+
+\SourceDiagram{0.750}{images/1d28bb6e381068126d14a810d137e61d8ab996857612df0f5a1e58a038187290.jpg}
+
+(see 2.13 for the definition of \(\rho\) and see 2.11).
+
+3. U is in fact algebraic, the semantic comparison functor \(\Phi: \mathcal{K}^{\lambda} \longrightarrow \mathcal{K}^{\mathbf{T}^{\star}}\) being given by
+
+\[
+(Q, \delta , \xi) \Phi = (Q, Q X^{@} T \xrightarrow{\delta^{@} T} Q T \xrightarrow{\xi} Q)
+\]
+
+and the inverse passage \(\Phi^{-1}\) being given by
+
+\[
+\begin{array}{l} (Q, \psi) \Phi^{- 1} \\
+= (Q, Q X \xrightarrow{Q \rho} Q X^{@} \xrightarrow{Q X^{@} e} Q X^{@} T \xrightarrow{\psi} Q, Q T \xrightarrow{Q \eta T} Q X^{@} T \xrightarrow{\psi} Q) \end{array}
+\]
+
+\textit{Proof.}\enspace Since \(\mathbf{T}\) is an algebraic theory in \(\mathcal{K}\), the proof that \(\hat{\mathbf{T}}\) is an algebraic theory in \(\mathrm{Dyn}(X)\) requires only that we check that \(\hat{\mathbf{T}}\) is functorial and that \(\hat{e}\) and \(\hat{m}\) are dynamorphisms. This is clear from the three diagrams:
+
+\SourceDiagram{0.459}{images/5fe97d6ab710dce98ea972c487de82ea26039828c54344088139c8db68825dc3.jpg}
+
+\SourceDiagram{0.436}{images/276c0dc516bbefc0ae549499e6d4ddc7565d0f7eca43d1b12a2248b81869c4aa.jpg}
+
+% Source PDF p. 326
+
+\SourceDiagram{0.474}{images/63a2d0bc223d5a8895d574dc6212978b8bceedf517d7fac6b3964e00bcf4a0d4.jpg}
+\par
+% Source PDF p. 326
+
+in which all three axioms for a distributive law have been used. It is clear that a \(\hat{\mathbf{T}}\)-algebra is the same thing as \((Q, \delta, \xi)\) where \((Q, \delta)\) is an \(X\)-dynamics, \((Q, \xi)\) is a \(\mathbf{T}\)-algebra, and \(\xi: (Q, \delta) \hat{T} \longrightarrow (Q, \delta)\) is a dynamorphism; but this last condition is just the \(\lambda\)-law 3.12. This completes the proof of (1).
+
+The formulas for \(\mathbf{T}^{\star}\) are direct consequences of 2.2.30 and 2.2.20. Thus \(m^{\star} = F_{2}F_{1}\varepsilon^{\star}U_{1}U_{2}\) where
+
+\[
+\begin{array}{l} (Q, \delta , \xi) \varepsilon^{\star} = Q F_{2} F_{1} \xrightarrow{U_{1} \varepsilon_{2} F_{1}} (Q, \delta) F_{1} \xrightarrow{\varepsilon_{1}} (Q, \delta , \xi) \\
+= (Q X^{@} T, Q X^{@} \lambda . Q \mu_{0} T, Q X^{@} e) \xrightarrow{\delta^{@} T} (Q T, Q \lambda . \delta T, Q e) \xrightarrow{\xi} (Q, \delta , \xi) \end{array}
+\]
+
+Similarly, the formula for the semantics comparison functor follows from 2.2.20. To complete the proof of the theorem we must show that \(\Phi^{-1}\) is well defined and inverse to \(\Phi\). To begin, the diagrams
+
+\SourceDiagram{0.380}{images/cbe49231769d9884c81c6c9a8fd697b12d05f93dff3b617c4e9d7a9350a9385c.jpg}
+
+% Source PDF p. 327
+
+\SourceDiagram{0.764}{images/ea617e4d4a24ac522fcf2bdc9d629cff912a3c8ffdc17818c076535caa084a41.jpg}
+
+prove that \(\eta T:\mathbf{T}\longrightarrow \mathbf{T}^{\star}\) is a theory map so that, by 3.2.9, \((Q,\psi)\Phi^{-1}\) is at least an \(X\)-dynamics and a \(\mathbf{T}\)-algebra. Now consider the diagram
+
+\SourceDiagram[(3.16)]{1.000}{images/ff749f4f9472634f752f5c3f827ae5a5eaa208679d439f8f70aa44332eff11ec.jpg}
+
+As a first use of diagram 3.16, we have \(QX^{@}T\lambda.(QX^{@}\lambda.Q\mu_{0}T)T.QX^{@}m = QX^{@}mX.(QX^{@}\lambda.Q\mu_{0}T)\) which establishes the \(\lambda\)-law at least for \((QX^{@}T, Qm^{\star})\Phi^{-1}\). Now, one expects the full subcategory of \((Q, \delta, \xi)\) 's satisfying the \(\lambda\)-law to be closed under products, subobjects, and epimorphisms split at the level of \(\mathcal{K}\) because the \(\lambda\)-law is “an equation.” That this is so follows from diagram 3.17. (The only case important to this proof is that in which \((Q, \delta, \xi)\) satisfies the \(\lambda\)-law and the \(X\)-dynamorphism and \(T\)-homomorphism
+
+% Source PDF p. 328
+
+\SourceDiagram[(3.17)]{0.845}{images/d6dbac469b5cabe99bd1296c0738c43c942b21037b9532fc20d1c310fdb18888.jpg}
+
+f is split epi in K; since fTX is epi, we deduce that \((Q', \delta', \xi')\) satisfies the \(\lambda\)-law as well.) But \(\Phi^{-1}\) is functorial, as is clear from the diagrams
+
+\SourceDiagram{0.536}{images/3964c9a27177f9f421e63175886ea45e648a099ee290ac0bb2c24332404f88ab.jpg}
+
+\SourceDiagram{0.505}{images/8d9884faba798e93d737f79df38027bd0ce5f763444c571d1501d5c631dfb239.jpg}
+
+Since \(\psi:(QX^{@}T, Qm^{\star})\Phi^{-1} \longrightarrow (Q, \psi)\Phi^{-1}\) is an \(X\)-dynamorphism \(\mathbf{T}\)-homomorphism split epi in \(\mathcal{K}\), it is now clear that \(\Phi^{-1}\) is a well-defined functor. Very similar arguments are used to show that \((Q, \psi)\Phi^{-1}\Phi = (Q, \psi)\). For we read from 3.16 that \((QX^{@}T, Qm^{\star})\Phi^{-1} = (QX^{@}T, QX^{@}\lambda.Q\mu_{0}T, QX^{@}m)\) so that \((QX^{@}T, Qm^{\star})\Phi^{-1}\Phi = (QX^{@}T, Qm^{\star})\); then, because \(\psi:(QX^{@}T, Qm^{\star}) \longrightarrow (Q, \psi)\Phi^{-1}\Phi\) is a \(\mathbf{T}^{\star}\)-homomorphism, it follows immediately from 3.1.9 that \((Q, \psi)\Phi^{-1}\Phi = (Q, \psi)\).
+
+The last detail to check is that if \((Q, \delta, \xi)\Phi = (Q, \psi)\), so that \(\psi = \delta^{@}T.\xi\),
+% Source PDF p. 329
+that \((Q, \psi)\Phi^{-1} = (Q, \delta, \xi)\). This follows from the diagrams
+
+\SourceDiagram{0.786}{images/8dd1e6f24c48f4fa44d0707a8fe0f551520653006208ae92e75defe8d48e7a8b.jpg}
+
+recalling from 1.4.13 that \(\delta T.\xi\) is the unique T-homomorphic extension of \(\delta\). \(\square\)
+
+\textbf{3.18 Theorem.}\enspace Let X be an output process process in K, let \(\mathbf{T} = (T, e, m)\) be an algebraic theory in K, and let \(\lambda: TX \longrightarrow XT\) be a distributive law of X over T. Then the forgetful functor \(K^{\lambda} \longrightarrow K^{T}\) has a right adjoint. Using notations as in 3.15 and 2.3, the cofree \(\lambda\)-algebra over the T-algebra \((Y, \theta)\) is \((YX_{@}, YL, \theta_{\#})\) with coinclusion of the generators \(Y\Lambda: (YX_{@}, \theta_{\#}) \longrightarrow (Y, \theta)\), where \(\theta_{\#}\) is obtained from \(\theta\) as the unique dynamorphic coextension of the unique T-homomorphic extension \((Y\Lambda)^{\#}\) as shown in the diagram below:
+
+\SourceDiagram{0.757}{images/28b4230684648ae37015c28176f07bcb1be0eb8caf1b341544602c772394db2f.jpg}
+
+% Source PDF p. 330
+
+\textit{Proof.}\enspace We first show that \((YX_{@},\theta_{\#})\) is a T-algebra. The diagram
+
+\SourceDiagram{0.593}{images/c32cdb140c13bb4075fe13921a5ac5dee5fc1af51e64c513bd65ffc98888159b.jpg}
+
+shows that \(YX_{@}e.\theta_{\#} = \operatorname{id}_{YX_{@}}\), since \(YX_{@}e:(YX_{@}, YL) \longrightarrow (YX_{@}, YL)\hat{T}\) is a dynamorphism. Similarly, the diagram
+
+\SourceDiagram{0.949}{images/b2aaedda8fe2008cc34735153f63d9e295e41ca710bffc66da1a300ea5a87f37.jpg}
+
+establishes first that \(YX_{@}m.\theta_{\#}.Y\Lambda\) and \(\theta_{\#}T.\theta_{\#}.Y\Lambda\) are equal T-homomorphisms and thus that \(YX_{@}m.\theta_{\#}\) and \(\theta_{\#}T.\theta_{\#}\) are equal dynamorphisms. That \((YX_{@},YL,\theta_{\#})\) is a \(\lambda\)-algebra is clear since \(\theta_{\#}\) is a dynamorphism. As \(\theta_{\#}.Y\Lambda = (Y\Lambda)^{\#} = Y\Lambda T.\theta, Y\Lambda : (YX_{@},\theta_{\#}) \xrightarrow{} (Y,\theta)\) is a T-homomorphism.
+
+Now suppose given a \(\lambda\)-algebra \((Q, \delta, \xi)\) and a T-homomorphism \(f: (Q, \delta) \longrightarrow (Y, \theta)\). Let \(\Gamma: (Q, \delta) \longrightarrow (YX_{@}, YL)\) be the unique dynamorphic coextension of \(f\). It suffices to show that \(\Gamma: (Q, \xi) \longrightarrow (YX^{@}, \theta_{\#})\) is a T-homomorphism. This is clear from the diagram
+
+% Source PDF p. 331
+
+\SourceDiagram{0.455}{images/95329be2fdf245e99a64e00a009139a695b0e2ef5ffcf8cf35ef78f2eec48e30.jpg}
+
+\SourceDiagram{0.584}{images/50f9b27c5db6260fa73198d5f835d6814887e74671f268a67ebeaedb7576d48b.jpg}
+
+since \(\xi.\Gamma\) and \(\Gamma\hat{T}.\theta_{\#}\) are dynamorphisms. \(\square\)
+
+For the balance of this section we fix an input and output process \(X\colon \mathcal{K}\longrightarrow \mathcal{K}\), an algebraic theory \(\mathbf{T} = (T,e,m)\) in \(\mathcal{K}\) and a distributive law \(\lambda :TX\longrightarrow XT\) of \(X\) over \(\mathbf{T}\). We use the notations introduced after 3.15 without special mention.
+
+Generalizing the \(M^{\bullet}\) of 3.9 (see 3.20), we now present a “state-free” algebraic version of a fuzzy system:
+
+\textbf{3.19 Implicit \(\lambda\)-Automata.}\enspace An implicit \(\lambda\)-automaton is an 8-tuple \(\bar{M} = (\bar{Q}, \bar{\delta}, \xi, I, \bar{\tau}, Y, \theta, \bar{\beta})\) where \((\bar{Q}, \bar{\delta}, \xi)\) is a \(\lambda\)-algebra, \(\bar{\tau}: I \longrightarrow \bar{Q}\) is a \(\mathcal{K}\)-morphism and, \(\bar{\beta}: (\bar{Q}, \xi) \longrightarrow (Y, \theta)\) is a T-homomorphism.
+
+Observe that when T = (id, id, id) and \(\lambda = id\), “implicit \(\lambda\)-automaton” and “\(\lambda\)-automaton” coincide with “X-automaton.”
+
+The X-reachability map of the implicit \(\lambda\)-automaton \(\overline{M}\) is the unique dynamorphic extension \(r:(IX^{@}, I\mu_{0}) \longrightarrow (Q, \delta)\) of \(\tau\). The reachability map of \(\overline{M}\) is the T-homomorphic extension \(r^{\#}:(IX^{@}T, I\mu_{0}, IX^{@}m) \longrightarrow (\overline{Q}, \overline{\delta}, \xi)\) of r. As is clear from the proof of 3.15, \(r^{\#}\) may be viewed as the unique
+% Source PDF p. 332
+\(\lambda\)-homomorphic extension of \(\overline{\tau}\)
+
+\SourceDiagram{0.757}{images/4c9197bde7321977b634f4ed1f1ebebb4a768970e1800e4274e2f6a283394acf.jpg}
+
+The response of \(\bar{M}\) is then the composition \(f = r.\bar{\beta}:IX^{\circ\bar{a}} \longrightarrow Y\).
+
+The observability map of \(\bar{M}\) is the unique \(\lambda\)-homomorphic coextension of \(\bar{\beta}\):
+
+\SourceDiagram{0.379}{images/990061d86b07f3ffa56611233617c2790641f655b539f43105e967e96fb47768.jpg}
+
+In the next two propositions we show that \(\lambda\)-automata and implicit \(\lambda\)-automata compute the same responses.
+
+\textbf{3.20 Proposition.}\enspace Let \(M = (Q, \delta: QX \longrightarrow QT, I, \tau, Y, \theta, \beta)\) be a \(\lambda\)-automaton. Then \(M^{\bullet} = (QT, \delta^{\bullet}, Qm, I, \tau, Y, \beta^{\#})\) as defined in 3.9 is an implicit \(\lambda\)-automaton and the response of \(M\) (as defined in 3.9, i.e., as in 2.3) is the response of \(M^{\bullet}\) (as defined in 3.19).
+
+\textit{Proof.}\enspace That \((QT, \delta^{\bullet}, Qm)\), with \(\delta^{\bullet} = Q\lambda.\delta^{\#}\), is a \(\lambda\)-algebra follows from
+
+\SourceDiagram{0.468}{images/22bbea4df65132c0305159b0fe81de27869998497d4577cbc8c8c1a271efe289.jpg}
+
+The assertion about the responses is clear from the definitions. \(\square\)
+
+% Source PDF p. 333
+
+To prove the converse of 3.20 we need to have a way of associating a \(\lambda\)-automaton M to an implicit \(\lambda\)-automaton \(\bar{M}\). This can be done in such a way that the state-object can be taken to be “any subobject generating \(\bar{Q}\) as a T-algebra” in the following precise sense:
+
+\textbf{3.21 Definition.}\enspace Let \((\overline{Q}, \xi)\) be a T-algebra. A scoop of \((\overline{Q}, \xi)\) is a triple \((Q, i, c)\) where \(i: Q \longrightarrow \overline{Q}\), \(c: \overline{Q} \longrightarrow QT\) are such that \(c.i.^{\#} = id\). By 1.4.31, if K = Set then for each \((Q, i)\) there exists a scoop of form \((Q, i, c)\) if and only
+
+\SourceDiagram{0.722}{images/0a53349bad8e1abcf4c5ee74e75aee6beafc3381dff565af9c79056039897874.jpg}
+
+if the image of \(Q\) in \(\overline{Q}\) generates \(\overline{Q}\) as a T-algebra. Of course there always exists at least one scoop, namely \((\overline{Q}, \text{id}, Qe)\).
+
+\textbf{3.22 Proposition.}\enspace Let \(\bar{M} = (\overline{Q}, \overline{\delta}, \xi, I, \overline{\tau}, Y, \theta, \overline{\beta})\) be an implicit \(\lambda\)-automaton and let \((Q, i, c)\) be any scoop of \(\bar{Q}\). Then the \(\lambda\)-automaton \(M = (Q, \delta, I, \tau, Y, \theta, \beta)\) where
+
+\[
+\begin{array}{l} \delta = Q X \xrightarrow{i X} \overline{{Q}} X \xrightarrow{\overline{{\delta}}} \overline{{Q}} \xrightarrow{c} Q T \\
+\tau = I \xrightarrow{\overline{{\tau}}} \overline{{Q}} \xrightarrow{c} Q T \\
+\beta = Q \xrightarrow{i} \overline{{Q}} \xrightarrow{\overline{{\beta}}} Y \end{array}
+\]
+
+has the same response as \(\bar{M}\).
+
+\textit{Proof.}\enspace Since \(c.i^{\#} = \mathrm{id}_{\overline{Q}}\) we have
+
+\SourceDiagram{0.413}{images/ef1fb6a77f2208ff9a3cda7c9771a02e8991d00d8065852541cc0a08b941a27d.jpg}
+
+It follows that \(iXT.\overline{\delta}T.\xi = (iX.\overline{\delta})^{\#} = (\delta.i^{\#})^{\#} = \delta^{\#}.i^{\#}\). We therefore have the
+% Source PDF p. 334
+diagram
+
+\SourceDiagram{1.000}{images/6d90d7df6ccb6a9c70f795d66a46837257fa09dececdf4a6fd110a3ba7f8a651.jpg}
+
+We also clearly have (since \(\overline{\beta}\) is a T-homomorphism)
+
+\SourceDiagram{0.672}{images/3a88e0f12b624c77a3f853884d7abbf260e79a0ec857ec472190e29d685e8da9.jpg}
+
+Thus \(i^{\#}:(QT,\delta^{\bullet},I,\tau,Y,\beta^{\#})\longrightarrow (\overline{Q},\overline{\delta},I,\overline{\tau},Y,\overline{\beta})\) is a simulation of \(X\)-automata and, in particular, \(M\) and \(\bar{M}\) have the same response.
+
+Although its significance is smaller than we might have hoped, the minimal realization theorem for X-automata (2.18) has a straightforward generalization to implicit \(\lambda\)-automata:
+
+\textbf{3.23 Proposition.}\enspace Let \((\mathsf{E},\mathsf{M})\) be an image factorization system in \(\mathcal{K}\) such that \(X^{@}T\) preserves \(\mathsf{E}\). Let \(I,(Y,\theta)\) be fixed. Then for every \(f:IX^{@}\longrightarrow Y\) there exists an implicit \(\lambda\)-automaton \(\overline{M} = (\overline{Q},\overline{\delta},\xi ,\overline{\tau},\overline{\beta})\) such that the response of \(\overline{M}\) is \(f\), the reachability map \(r^{\#}:IX^{@}T\longrightarrow \overline{Q}\) is in \(\mathsf{E}\), and the observability map \(\sigma :Q\longrightarrow YX_{@}\) is in \(\mathsf{M}\). If \(\overline{M}'\) also satisfies these three conditions then \(\overline{M}\) and \(\overline{M}'\) are isomorphic (i.e., there exists an isomorphism \(\psi :(\overline{Q},\overline{\delta},\xi)\longrightarrow (\overline{Q}',\overline{\delta}',\xi')\) of \(\lambda\)-algebras such that \(\overline{\tau}.\psi = \overline{\tau}',\psi .\overline{\beta}' = \overline{\beta})\).
+
+\textit{Proof.}\enspace Using the notations of 3.18, \(f\) extends to a \(\lambda\)-homomorphism
+% Source PDF p. 335
+\[
+\overline{f}:(IX^{@}T,I\mu_{0},Im)\longrightarrow (YX_{@},YL,\theta_{\#})
+\]
+as shown below:
+
+\SourceDiagram{0.484}{images/1e8ac730f17668a3aff34c4765080636ed5a6882b5185550d523b25e17940afd.jpg}
+
+(where it is easily checked that \((f^{\#})_{\#} = \overline{f} = (f_{\#})^{\#}\)). Using the same reasoning as in 2.18 (2), as \(X^{@}T\) preserves E, the E-M image
+
+\[
+I X^{@} T \xrightarrow{r^{\#}} \bar {Q} \xrightarrow{\sigma} Y X_{@}
+\]
+
+of \(\overline{f}\) lifts uniquely to \(\lambda\)-algebra homomorphisms. The remaining details follow the proof of 2.18.
+
+For the remainder of the section we fix \(\mathcal{H} = \text{Set}\). Example 3.31 below will clarify why the previous proposition is at best a first step towards a minimal realization theory for fuzzy systems.
+
+\textbf{3.24 Isolated Elements.}\enspace Let \((\overline{Q}, \xi)\) be a T-algebra. Recall from 1.4.31 that, if A is a subset of Q, then \(\langle A \rangle = \operatorname{Im}(iT.\xi)\) is the subalgebra of \((\overline{Q}, \xi)\) generated by A. Say that q in \(\overline{Q}\) is an isolated element of \((\overline{Q}, \xi)\) if q cannot be generated by applying the T-operations to the other elements, that is, if \(q \notin \langle Q - \{q\} \rangle\). When T is the theory whose algebras are semilattices (1.5.15), i.e., QT is the set of finite subsets of Q qua subtheory of the theory of 1.3.5, isolated elements are more commonly called join-irreducibles. In the semilattice shown below (i.e., \(a \vee b = c\), \(e \leqslant g\), etc.), the circled elements are the join-irreducibles. Now let \(\mathbf{T}\) be the stochastic matrix theory of \(3.1 +\). Each convex subset \(Q\) of a real linear space may be viewed as a \(\mathbf{T}\)-algebra. In this context, isolated elements are called extreme points. For example, the extreme points of a plane convex polygon are its vertices. In both of these examples we may speculate upon the observation that the isolated elements form a minimal set of generators. We always have:
+
+\SourceDiagram{0.584}{images/6c41e2b24e5b4dfac48b7c7178c246a430b81e6f9374c88c9e82088239fbfba6.jpg}
+
+% Source PDF p. 336
+
+\textbf{3.25 Proposition.}\enspace Let Q be the subset of isolated elements of the T-algebra \((\overline{Q}, \xi)\) and let \(R \subset \overline{Q}\) generate \((\overline{Q}, \xi)\), i.e., \(\langle R \rangle = \overline{Q}\). Then \(Q \subset R\).
+
+\textit{Proof.}\enspace For \(q \in Q\), since \(q \in \langle R \rangle\) it is false that \(R\) is a subset of \(Q - \{q\}\).
+
+\textbf{3.26 Extremal-State Algebra.}\enspace A large part of the theory of finite-dimensional vector spaces concerns “change of coordinates.” At the other extreme we have: The T-algebra \((\overline{Q}, \xi)\) is extremal state if the subset Q of isolated elements of \((\overline{Q}, \xi)\) generates \((\overline{Q}, \xi)\). In this case, elements of Q are called the states of \((\overline{Q}, \xi)\). By 3.25, such Q is the unique minimal set of generators of \((\overline{Q}, \xi)\). A nonzero vector space is not extremal state. Every free monoid is extremal state, the states being the words of length one. Since the three-element group is the submonoid generated by either of its nonunit elements, it is false that a quotient of an extremal-state algebra need be extremal state. A subalgebra of an extremal-state algebra may fail to be extremal state (e.g. the interior of a convex polygon has no extreme points). Moreover, an extremal-state algebra can sometimes be embedded in an extremal state algebra with fewer states (e.g. any plane convex polygon can be embedded as a convex subset of the interior of a triangle).
+
+The theory \(\mathbf{T}\) is extremal state if every finitely-generated \(\mathbf{T}\)-algebra is extremal state.
+
+We are now ready for:
+
+\textbf{3.27 Definition.}\enspace Let \((Y, \theta)\) be a T-algebra and let \(f: IX^{@} \longrightarrow Y\) be a response. A finite-state minimal realization of f is an implicit \(\lambda\)-automaton \(\overline{M} = (\overline{Q}, \overline{\delta}, \xi, \overline{\tau}, \overline{\beta})\) satisfying
+
+1. \(f\) is the response of \(\bar{M}\);
+
+2. \((\overline{Q},\xi)\) is extremal state and the set \(Q\) of states is finite; and
+
+3. No implicit \(\lambda\)-automaton satisfying (1), (2) has fewer states than the number of elements of \(Q\).
+
+Some observations about finite-state minimal \(\bar{M}\):
+
+(3.28) As Q generates \(\overline{Q}, i^{\#}:(QT, Qm) \longrightarrow (\overline{Q}, \xi)\) is onto (where \(i:Q \longrightarrow \overline{Q}\) is inclusion) and so there exist scoops \((Q, i, c)\) giving rise to a class of \(\lambda\)-automata with state set Q and response f. If a \(\lambda\)-automata realization of f had state set R strictly smaller than Q then—assuming the free T-algebra on a finite set of generators is extremal state (which is true for the classical examples of fuzzy automata theory, as discussed below)—we would contradict the minimality of Q. Thus 3.27 captures the flavor of “realizing f with fewest states.”
+
+% Source PDF p. 337
+
+(3.29) If \(\mathbf{T}\) is the identity theory then every \(\mathbf{T}\)-algebra has form \((Q, \mathrm{id}_Q)\) and is extremal state with state set \(Q\) and the concept of a \(\lambda\)-algebra is just the concept of an \(X\)-dynamics. Given a finite-state minimal realization, \(\bar{M}\), of \(f\) as in 3.27, \(\bar{M}\) is reachable (else the image of \(r\) becomes the state-set of a smaller realization), and \(\bar{M}\) is observable (else the image of \(\sigma\) becomes the state-set of a smaller realization). It follows from the proof of 2.18 that \(\bar{M}\) is isomorphic to \(M_f\). This shows that 3.27 generalizes the deterministic minimal realization.
+
+We will see shortly that even if the realization of 3.23 is extremal state with finitely many states, it need not be minimal; and that, moreover, the minimal realization need not have surjective reachability map. The explanation is not difficult: as pointed out in 3.26, an extremal state \(\lambda\)-algebra may well be a \(\lambda\)-subalgebra of an extremal state \(\lambda\)-algebra with even fewer states. We first pause to prove:
+\par
+% Source PDF p. 337
+
+\textbf{3.30 Proposition.}\enspace Let T be the subset theory of 1.3.5 (the algebras are complete semilattices, 1.5.15) or either of the subtheories “finite subsets,” “finite nonempty subsets” (whose algebras are, respectively, finitely complete semilattices and semilattices). Then T is extremal state.
+
+\textit{Proof.}\enspace The proof is essentially the same in all cases. A finitely-generated T-algebra \((\overline{Q}, \xi)\) is necessarily finite and we may define subsets \(S_{n}, Q_{n}\) according to the following inductive scheme:
+
+\[
+S_{0} = \langle \emptyset \rangle
+\]
+
+\(Q_{n}\) is the set of minimal elements of \(\overline{Q} - S_{n}\) if \(S_{n} \neq \overline{Q}\), and need not be defined if \(S_{n} = \overline{Q}\)
+
+\[
+S_{n + 1} = \langle Q_{0} \cup \dots \cup Q_{n} \rangle
+\]
+
+By finiteness we reach \(S_{N} = \bar{Q}\). Clearly \(\bar{Q}\) is generated by \(Q_{0} \cup \cdots \cup Q_{N-1}\) so that it suffices to show that if q is in \(Q_{n}\) with 0 < n < N, then q is join irreducible. Suppose that \(q = a_{1} \vee \cdots \vee a_{m}\) with no \(a_{i} = q\). If m = 0, then (depending on whether or not the empty supremum is a T-operation) either \(q \in \langle \emptyset \rangle\) contradicts that q is in \(Q_{n}\) or else \(Q_{0} = \{q\}\) and q is not in \(\langle Q - \{q\} \rangle\). Otherwise m > 0 and each \(a_{i} < q\). It follows that no \(a_{i}\) is in \(\bar{Q} - S_{n}\) so that q is in \(\langle S_{n} \rangle = S_{n}\), the desired contradiction. \(\square\)
+
+Notice that the above proof gives a simple algorithm to find join-irreducibles in a finite semilattice! Notice, too, that the semilattice of infinite subsets of an infinite set has no join-irreducibles.
+
+\textbf{3.31 Example.}\enspace Let us return to the response \(f: X^{*} \longrightarrow Y\) of 3.4. We will show that the realization of 3.23 has six states, whereas the five-state realization given in 3.4 turns out to be minimal. Here, we are dealing with “multiple-branching” realizations and we take T to be the “nonempty finite subsets” theory and \(\lambda\) as in 3.5; \((Y, \theta)\) is the inclusion semilattice of subsets of \(\{a, b, c, d\}\). By 3.13, a \(\lambda\)-algebra is a semilattice \((Q, \xi)\) with dynamical structure \(\delta: Q \times X \longrightarrow Q\) in such a way that \(\delta: Q \longrightarrow Q\) preserves nonempty finite suprema (recall that X has only one element here). It is easy to check that the T-algebra \((Y^{X^{*}}, \theta_{\#})\) of 3.18 is just the product T-algebra \((Y, \theta)^{X^{*}}\) (see exercise 3).
+
+% Source PDF p. 338
+
+Let us compute the realization \(\bar{M}\) of 3.23. Here, \(\bar{Q}\) is the image of \(\bar{f}\): \(X^{*}T \longrightarrow Y^{X^{*}}\) which, thinking of \(\bar{f}\) as \((f^{\#})_{\#}\), is just the closure under nonempty unions of the \(X^{*}\)-closure of \(f \in Y^{X^{*}}\). Recalling from 2.3 that the \(X\)-dynamical structure on \(Y^{X^{*}}\) is \(g, x \longmapsto L_{x} \cdot g\) (where \(X = \{x\}\)), the \(X^{*}\)-closure of \(f\) is routinely computed:
+
+\[
+f = a / b / c / d / / a b / a c / a d
+\]
+
+\[
+f x = b / c / d / / a b / a c / a d
+\]
+
+\[
+f x^{2} = c / d / / a b / a c / a d
+\]
+
+\[
+f x^{3} = d / / a b / a c / a d
+\]
+
+\[
+f x^{4 + 3 k} = / / a b / a c / a d
+\]
+
+\[
+f x^{5 + 3 k} = / / a c / a d / a b
+\]
+
+\[
+f x^{6 + 3 k} = / / a d / a b / a c
+\]
+
+The inclusion relationships among \(f, \ldots, fx^{6}\) are as shown below:
+
+\SourceDiagram{0.861}{images/924821a7a921a65fa53ab4c7b65133bf9c11cb641f077c13ce0cfcbc1dda580d.jpg}
+
+It is clear from 3.25 that the join-irreducibles of \(\bar{Q}\) are those elements of \(f, \ldots, fx^6\) which cannot be written as the supremum of a subset of the remaining six. Checking that \(fx^6 = f \cup fx^3\) (as remarked above, the semi-lattice structure in \(Y^{X^*}\) is elementwise union), the join-irreducibles are then \(Q = \{f, \ldots, fx^5\}\) as circled above.
+
+A scoop \(c:\overline{Q}\longrightarrow QT\), is just a function which assigns to each element
+
+\SourceDiagram{0.726}{images/307ffc711c3a744dedb753519c7311a3eedec97e5f95c4d42eb312cc108ac912.jpg}
+% Source PDF p. 339
+of \(\bar{Q}\) a choice of representation as a supremum of elements of Q. To compute the corresponding \(\lambda\)-automaton with state set Q as in 3.22 it is not necessary to know the value of c on all elements of \(\bar{Q}\) (which is fortunate since it requires considerable combinatorics to compute \(\bar{Q}\)). Thus, to define \(\delta:Q \times X \longrightarrow QT\) we need only know the values of c on elements of form \(L_{x}.q\), that is, on the set \(\{fx, \ldots, fx^{6}\}\). Recalling the proof of 3.23 (specifically, we refer to the formulas “\(\tau_{f} = I\eta.r_{f}, \beta_{f} = \sigma_{f}.YA\)” of 2.18), \(\bar{M}\) has \(f \in \bar{Q}\) as initial state and has output map \(g \longmapsto (\Lambda)g\); thus to define the initial state of the corresponding \(\lambda\)-automaton we need only the value of c on f, and c is not needed at all to define the output map. Of course, \(qc = \{q\}\) (for q in Q) is the only reasonable choice in view of the definition of “isolated element.” Moreover, \((fx^{6})c = \{f, fx^{3}\}\) is forced since, as it happens, there is no other way to write \(fx^{6}\) as a supremum of elements of Q. Hence there is only one \(\lambda\)-automaton which can be obtained as in 3.22 by scooping \(\bar{M}\) (even though c possibly extends in more than one way to \(\bar{Q}\)); it is given by:
+
+\SourceDiagram{1.000}{images/32fac3d35a855d92fefa2cabace9f6364a09da575f20ce97c92674f677d0786b.jpg}
+
+It is already clear from 3.4 that \(\bar{M}\) is not minimal in the sense of 3.27. Indeed, we can discover this five-state realization as follows. Let \(\tilde{a}\) in \(Y^{X^*}\) be constantly \(\{a\}\). Then \(\{f,\ldots ,fx^6,\tilde{a}\}\) is \(X^{*}\)-closed. Since \(L_{x}(-):Y^{X^*}\longrightarrow Y^{X^*}\) preserves nonempty suprema, the union-closure \(\bar{R}\) of \(\{f,\ldots ,fx^6,\tilde{a}\}\) is a \(\lambda\)-subalgebra of \((Y^{X^*},YL,\theta_\#)\) (see exercise 4). The inclusion relations on \(\{f,\ldots ,fx^6,\tilde{a}\}\) are:
+
+\SourceDiagram{0.958}{images/30827ee2fb5092135a4b7a40ca18b533992ba5d7e480b7d130eea5e8f89f244c.jpg}
+
+where indeed, \(fx^{4} = fx \cup \tilde{a}\) and \(fx^{5} = fx^{6} \cup \tilde{a}\). Thus \(R = \{f, fx, fx^{2}, fx^{3}, \tilde{a}\}\) are the states of \(\bar{R}\). The values of a scoop \(c: \bar{R} \longrightarrow RT\) restricted to \(\{f\} \cup L_{x}R = \{f, fx, fx^{2}, fx^{3}, fx^{4}, \tilde{a}\}\) are clearly forced to be \(rc = \{r\}\) (for r in R), \((fx^{4})c = \{fx, \tilde{a}\}\). (Notice that c can take either of two values on \(fx^{6}\).) The
+% Source PDF p. 340
+corresponding \(\lambda\)-automaton is then
+
+\SourceDiagram{0.976}{images/7a776b6cfa336d5b3cdb6dea75063d4d9846614bd201c9ff50d1636018e6410a.jpg}
+
+which is precisely the system of 3.4. The implicit \(\lambda\)-automaton \(\bar{R}\) is not reachable as \(\tilde{a}\) is not in \(\bar{Q}\). The implicit \(\lambda\)-automaton \(R^{\bullet}\) which runs \(R\) (3.20) is not reachable either since, e.g., \(\{f, \tilde{a}\}\) cannot be reached. Nonetheless, \(R\) is minimal (we leave to the reader the ad hoc argument that \(f\) cannot be realized with only four states).
+\par
+

@@ -1,0 +1,167 @@
+\section*{5.6 The Extended Gröbner Basis Algorithm}\addcontentsline{toc}{section}{5.6 The Extended Gröbner Basis Algorithm}
+% Source PDF p. 253
+
+Let us once more compare the algorithm GRÖBNER to the Euclidean algorithm. If we use the latter to compute the gcd d of univariate polynomials f and g (or of more than two by an iterated application), then we have found the reduced Gröbner basis of $\operatorname{Id}(f,g)$. But we can do more than that: if we use the extended Euclidean algorithm, then we also obtain a representation of d as a sum of multiples of f and g. This raises the question if, in the multivariate case, we can effectively express each element of the (reduced) Gröbner basis that we have computed as a sum of multiples of the input polynomials. In this section, we show how this can be achieved. An important application will be discussed in Section 6.1.
+
+Let $K[\underline{X}]$, T, and $\leq$ be as in the previous section. Suppose F is a finite subset of $K[\underline{X}]$ and $G = \text{GRÖBNER}(F)$. We wish to extend the algorithm GRÖBNER in such a way that it provides a family
+
+\[
+\fitformula[4em]{\left\{\left\{q _ {g f} \right\} _ {f \in F} \right\} _ {g \in G}}\tag{*}
+\]
+
+of families $\{q_{gf}\}_{f\in F}$ of polynomials $q_{gf}$ such that
+
+\[
+\fitformula{g = \sum_ {f \in F} q _ {g f} f}
+\]
+
+% Source PDF p. 254
+
+for all $g \in G$. This is quite easily achieved. The algorithm GRÖBNER starts out with G = F, and it is clear that then the polynomials $q_{gf} = \delta_{gf}$ have the required property, where
+
+\[
+\fitformula{\delta_ {g f} = \left\{ \begin{array}{l l} 1 & \text { if } \quad f = g \\ 0 & \text { otherwise } \end{array} \right.}
+\]
+
+is the Kronecker symbol. Now suppose that we are about to enter a run through the while-loop, and the family (*) has been computed for the current value of G. If nothing is being added to G during that run, then there is nothing that needs to be done. Otherwise, the newly added polynomial h is a normal form modulo G of an S-polynomial of a pair of elements of G. This means that $g \xrightarrow{*} g$ where
+
+\[
+\fitformula{g = m _ {1} g _ {1} - m _ {2} g _ {2} = \operatorname{spol} (g _ {1}, g _ {2})}
+\]
+
+for a pair of elements $g_{1}, g_{2} \in G$ and certain monomials $m_{1}$ and $m_{2}$. The algorithm has determined what the monomials $m_{1}$ and $m_{2}$ are, and it has performed the reduction of g to h by means of the algorithm REDPOL. It may therefore provide itself with a family $\{q_{f}\}_{f \in F}$ of polynomials such that
+
+\[
+\fitformula{h - g = \sum_ {p \in G} q _ {p} p.}
+\]
+
+We then have
+
+\[
+\fitformula{\begin{array}{r c l} h & = & g + \sum_ {p \in G} q _ {p} p \\ & = & m _ {1} g _ {1} - m _ {2} g _ {2} + \sum_ {p \in G} q _ {p} p \\ & = & \sum_ {f \in F} m _ {1} q _ {g _ {1} f} f - \sum_ {f \in F} m _ {2} q _ {g _ {2} f} f + \sum_ {p \in G} q _ {p} \sum_ {f \in F} q _ {p f} f \\ & = & \sum_ {f \in F} \left(m _ {1} q _ {g _ {1} f} - m _ {2} q _ {g _ {2} f} + \sum_ {p \in G} q _ {p} q _ {p f}\right) f. \end{array}}
+\]
+
+If we now set
+
+\[
+\fitformula{q _ {h f} = m _ {1} q _ {g _ {1} f} - m _ {2} q _ {g _ {2} f} + \sum_ {p \in G} q _ {p} q _ {p f},}
+\]
+
+then we see that $\{q_{hf}\}_{f\in F}$ is the family by which the family (*) must be enlarged to achieve our purpose. (Note that $h$, being a normal form modulo $G$, is necessarily different from each element of $G$, and so there is no conflict with existing elements of the family (*).)
+
+In connection with representations of elements of G as sums of multiples of elements of F, one often needs the reverse transformation too, i.e., representations of elements of F as sums of multiples of elements of G.
+
+% Source PDF p. 255
+
+This is even easier to achieve: since G is a Gröbner basis of $\operatorname{Id}(F)$, we have $f \xrightarrow{*} G \to 0$ for all $f \in F$, and so the desired representations can be obtained immediately by running the algorithm REDPOL on $(f, G)$. Moreover, they even come out as standard representations.
+
+We have actually proved the correctness of the algorithm EXTGRÖBNER of the theorem below. Termination is trivial because the mechanism of the while-loop is the same as in the algorithm GRÖBNER. Before we state the algorithm, a remark on the assignments involving families is in order. If A is a set, then formally, a family $F = \{a_i\}_{i \in I}$ of elements of A is a function from the index set I to A, which in turn is a set of ordered pairs, namely,
+
+\[
+\fitformula{\mathcal {F} = \{a _ {i} \} _ {i \in I} = \{(i, a _ {i}) | i \in I \}.}
+\]
+
+So if we enlarge the index set I by a new element j, and we wish to enlarge the family F accordingly by an element $a_{j}$, then this is achieved by the assignment $\mathcal{F} \leftarrow \mathcal{F} \cup \{(j, a_{j})\}$.
+\par
+% Source PDF p. 255
+
+\noindent\textbf{Theorem 5.75} Let F be a finite subset of $K[\underline{X}]$. Suppose the ground field is computable, and the term order on T is decidable. Then the algorithm EXTGRÖBNER of Table 5.9 computes a Gröbner basis G in $K[\underline{X}]$ such that $F \subseteq G$ and $\operatorname{Id}(G) = \operatorname{Id}(F)$, and families
+
+\[
+\fitformula{\mathcal {G} = \left\{\left\{q _ {g f} \right\} _ {f \in F} \right\} _ {g \in G} \quad \text { and } \quad \mathcal {F} = \left\{\left\{p _ {f g} \right\} _ {g \in G} \right\} _ {f \in F}}
+\]
+
+such that
+
+\[
+\fitformula{g = \sum_ {f \in F} q _ {g f} f \quad \text { and } \quad f = \sum_ {g \in G} p _ {f g} g}
+\]
+
+for all $g \in G$ and $f \in F$, and the representations of $f \in F$ are in fact standard representations. $□$
+
+There is no need to state a general theorem for arbitrary field K and term order $\leq$ here, because the mere existence of the families G and F is trivial: F and G are bases of the same ideal I, and moreover, G is a Gröbner basis of I, and so every $f \in I$ even has a standard representation w.r.t. G. It is clear that the algorithm GRÖBNERNEW1 can be extended in the exact same way as above, because it differs from GRÖBNER only insofar as it skips certain critical pairs. Extending the second version GRÖBNERNEW2, by contrast, is a slightly more tedious affair because here, polynomials that are employed in the reduction of an S-polynomial may later be removed from the set G.
+\par
+% Source PDF p. 255
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 5.76} Discuss an extended version of GRÖBNERNEW2.
+
+\end{exercise}
+
+Now assume that we wish to find the reduced Gröbner basis $G'$ of $\operatorname{Id}(F)$ and families $\mathcal{G}'$ and $\mathcal{F}'$ as in the theorem above. We know that $G'$ can be found by applying REDGRÖBNER to GRÖBNER(F). The family $\mathcal{F}'$ poses no problem: we just perform the for all-loop of EXTGRÖBNER at
+\par
+
+\section*{TABLE 5.9. Algorithm EXTGRÖBNER}\addcontentsline{toc}{section}{TABLE 5.9. Algorithm EXTGRÖBNER}
+% Source PDF p. 256
+
+\begingroup\small\singlespacing\parindent=0pt\relax
+\textbf{Specification:}  $(G, \mathcal{G}, \mathcal{F}) \leftarrow \text{EXTGRÖBNER}(F)$\par
+Construction of a Gröbner basis G of  $\text{Id}(F)$  and back-and-forth transformations between F and G\par
+\textbf{Given:} F = a finite subset of  $K[\underline{X}]$\par
+\textbf{Find:} G = a finite subset of  $K[\underline{X}]$  such that G is a Gröbner basis in  $K[\underline{X}]$  with  $F \subseteq G$  and  $\text{Id}(G) = \text{Id}(F)$, and families G and F as described in Theorem 5.75\par
+\textbf{begin}\par
+$G \leftarrow F$\par
+$G \leftarrow \{\{\delta_{gf}\}_{f \in F}\}_{g \in G}$\par
+$B \leftarrow \{\{g_1, g_2\} | g_1, g_2 \in G \text{ with } g_1 \neq g_2\}$\par
+\textbf{while}  $B \neq \emptyset$  do\par
+select  $\{g_1, g_2\}$  from B\par
+$B \leftarrow B \setminus \{\{g_1, g_2\}\}$\par
+$g \leftarrow m_1 g_1 - m_2 g_2$, where  $m_1 g_1 - m_2 g_2 = \text{spol}(g_1, g_2)$\par
+$(\{q_p\}_{p \in G}, h) \leftarrow \text{REDPOL}(g, G)$\par
+\textbf{if}  $h \neq 0$  then\par
+$B \leftarrow B \cup \{\{p, h\} | p \in G\}$\par
+$G \leftarrow G \cup \{(h, \{q_{hf}\}_{f \in F})\}$,\par
+where  $q_{hf} = m_1 q_{g_1 f} - m_2 q_{g_2 f} + \sum_{p \in G} q_p q_{pf}$\par
+$G \leftarrow G \cup \{h\}$\par
+\textbf{end}\par
+\textbf{end}\par
+$F \leftarrow \emptyset$\par
+for all  $f \in F$  do\par
+$F \leftarrow F \cup \{(f, \{p_{fg}\}_{g \in G})\}$, where  $(\{p_{fg}\}_{g \in G}, 0) = \text{REDPOL}(f, G)$\par
+\textbf{end}\par
+return  $(G, G, F)$\par
+\textbf{end} EXTGRÖBNER\par
+\endgroup
+
+the end of the entire computation. As for $\mathcal{G}'$, we first use EXTGRÖBNER to find a Gröbner basis $G$ of $\operatorname{Id}(F)$ and a family $\mathcal{G}$ as described in the theorem above. Then we apply an algorithm EXTREDGRÖBNER which acts just like REDGRÖBNER with the following extension. During the while-loop, REDGRÖBNER tries to delete polynomials from $G$. Everytime that this happens, we simply remove the corresponding element $\{q_{gf}\}_{f \in F}$ from $\mathcal{G}$. REDGRÖBNER then applies REDUCTION, which tries to select $g$ from $G$ and replace it by the result $h$ of a complete reduction modulo $G \setminus \{g\}$. (The normal form $h$ will never be zero here because no top reductions are possible.) Every time this happens, we may let the algorithm REDPOL
+
+% Source PDF p. 257
+
+provide a family $\{q_p\}_{p\in G\setminus \{g\}}$ with
+
+\[
+\fitformula{h - g = \sum_ {p \in G \backslash \{g \}} q _ {p} p.}
+\]
+
+We then have
+
+\[
+\fitformula{\begin{array}{r c l} h & = & g + \sum_ {p \in G \setminus \{g \}} q _ {p} p \\ & = & \sum_ {f \in F} q _ {g f} f + \sum_ {p \in G \setminus \{g \}} q _ {p} \sum_ {f \in F} q _ {p f} f \\ & = & \sum_ {f \in F} \biggl (q _ {g f} + \sum_ {p \in G \setminus \{g \}} q _ {p} q _ {p f} \biggr) f. \end{array}}
+\]
+
+All we have to do to adjust the family $\mathcal{G}$ to the modified set $G$ is thus to remove the pair $(g, \{q_{gf}\}_{f \in F})$ and replace it by $(h, \{q_{hf}\}_{f \in F})$, where
+
+\[
+\fitformula{q _ {h f} = q _ {g f} + \sum_ {p \in G \backslash \{g \}} q _ {p} q _ {p f}}
+\]
+
+for all $f \in F$.
+\par
+% Source PDF p. 257
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 5.77} Write the algorithm EXTREDGRÖBNER as described above.
+
+\end{exercise}
+\par
+% Source PDF p. 257
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 5.78} Use the result of Exercise 5.31 and the ideas of this section to write an algorithm that computes the gcd of a finite set of univariate polynomials and a representation of this gcd as a sum of multiples of the input polynomials.
+
+\end{exercise}
+\par
+

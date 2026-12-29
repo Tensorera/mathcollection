@@ -1,0 +1,168 @@
+\section*{Factoring over \(\mathbb{Z}_p\) : Berlekamp's Algorithm}\addcontentsline{toc}{section}{Factoring over \texorpdfstring{\(\mathbb{Z}_p\)}{ℤₚ} : Berlekamp's Algorithm}
+% Source PDF p. 232
+
+Berlekamp's algorithm is an algorithm for factoring polynomials over $Z_{p}$. Suppose that $f(x)$ is a polynomial over $Z_{p}$ of degree d. Let us first show that we can reduce the problem of factoring $f(x)$ to one of factoring a polynomial with no repeated factors.
+
+We know that $f(x)$ has a repeated factor if and only if $f(x)$ and $f'(x)$ have a common factor. Write
+
+\[
+\fitformula{
+f (x) = \operatorname * {g c d} (f (x), f ^ {\prime} (x)) \cdot \frac {f (x)}{\operatorname* {g c d} (f (x) , f ^ {\prime} (x))}
+}
+\]
+
+Let $d(x) = \gcd(f(x), f'(x))$. If $d(x) = 1$ then $f(x)$ has no repeated factors. If $d(x) = f(x)$ then $f'(x) = 0$ and so
+
+\[
+f (x) = h \left(x ^ {p}\right) = \left(h (x)\right) ^ {p}
+\]
+
+and we can factor $h(x)$ (or repeat the process). Otherwise, $d(x)$ is a nonconstant polynomial with degree less than that of $f(x)$ and $f(x)/d(x)$ has no repeated factors. Thus, we can consider the polynomials $d(x)$ and $f(x)/d(x)$ separately. For the former polynomial, we can repeat the above argument until the factoring problem reduces to one of factoring polynomials with no repeated factors.
+
+% Source PDF p. 233
+
+So let us suppose that $f(x)$ is the product of distinct irreducible factors. (Actually, the factoring algorithm that we are about to describe does not require this restriction on $f(x)$, but the formula for the number of irreducible factors that we will present does.)
+
+Suppose that we can find a nonconstant polynomial $g(x)$ of degree less than $d$ for which
+
+\[
+f (x) \mid g (x) ^ {p} - g (x)
+\]
+
+Since $\mathbb{Z}_p = \{0,1,\dots ,p - 1\}$ is the set of roots of $x^{p} - x$, we have
+
+\[
+x ^ {p} - x = x (x - 1) \dots (x - p + 1)
+\]
+
+and so
+
+\[
+g (x) ^ {p} - g (x) = g (x) (g (x) - 1) \dots (g (x) - p + 1)
+\]
+
+Also, if in general, $a \mid b_{1} \cdots b_{k}$, where $b_{1}, \ldots, b_{k}$ are pairwise relatively prime, then
+
+\[
+a = \operatorname * {g c d} (a, b _ {1}) \dots \operatorname * {g c d} (a, b _ {k})
+\]
+
+Hence, since the polynomials $g(x) - k$ are pairwise relatively prime for $k = 0, \ldots, p - 1$, we have
+
+\[
+\fitformula{
+f = \operatorname * {g c d} (f, g) \operatorname * {g c d} (f, g - 1) \dots \operatorname * {g c d} (f, g - p + 1)
+}
+\]
+
+Note that the degree of each of these factors is at most $\deg(g) < d$ and so this factorization of $f(x)$ is nontrivial. Note also that the Euclidean algorithm can be used to find the gcd of the pairs of polynomials in the previous factorization and so if we can find such a polynomial $g(x)$, then we will have an algorithm for finding a nontrivial factorization of $f(x)$.
+
+A polynomial $g(x)$ for which $f(x) \mid g(x)^{p} - g(x)$ is called an f-reducing polynomial. We are interested in nonconstant f-reducing polynomials with degree less than the degree of $f(x)$, since these polynomials provide factorizations of $f(x)$.
+
+To find such an f-reducing polynomial $g(x)$, write
+
+\[
+g (x) = g _ {0} + g _ {1} x + \dots + g _ {d - 1} x ^ {d - 1}
+\]
+
+Then since we are working over a field of characteristic p, and since $g_{k}^{p} = g_{k}$ modulo p, it follows that $g(x)^{p} = g(x^{p})$ and so
+
+\[
+\fitformula{
+g (x) ^ {p} - g (x) = g (x ^ {p}) - g (x) = \sum_ {i = 0} ^ {d - 1} g _ {i} (x ^ {i p} - x ^ {i})
+}
+\]
+
+% Source PDF p. 234
+
+Now suppose that $x^{ip} = a_i(x)f(x) + r_i(x)$, where $\deg(r_i) < d$. Then $g(x)^p - g(x)$ is divisible by $f(x)$ if and only if
+
+\[
+f (x) \left| \sum_ {i = 0} ^ {d - 1} g _ {i} (r _ {i} (x) - x ^ {i}) \right.
+\]
+
+but since the right hand sum has degree less that that of $f(x)$, this is equivalent to
+
+\[
+\sum_ {i = 0} ^ {d - 1} g _ {i} (r _ {i} (x) - x ^ {i}) = 0
+\]
+
+and this is equivalent to a system of linear equations. To express this system in matrix form, suppose that $r_{i}(x)=r_{i,0}+r_{i,1}x+\cdots+r_{i,d-1}x^{d-1}$. Then the previous equation is equivalent to the system
+
+\[
+\sum_ {i = 0} ^ {d - 1} g _ {i} (r _ {i, j} - \delta_ {i, j}) = 0
+\]
+
+for $j = 0, \ldots, d - 1$. In matrix terms, if $M = (r_{i,j})$, $I_d = (\delta_{i,j})$ and
+
+\[
+G = \left[ \begin{array}{c c c} g _ {0} & \dots & g _ {d - 1} \end{array} \right]
+\]
+
+is the row matrix of coefficients of $g(x)$, then this system is
+
+\[
+G (M - I _ {d}) = 0
+\]
+\par
+% Source PDF p. 234
+
+\noindent\textbf{Example 10.1.1} Consider the polynomial
+
+\[
+f (x) = 1 + x + x ^ {2} + x ^ {3} + x ^ {4} + x ^ {5} + x ^ {6}
+\]
+
+over $Z_{2}$. First, we find the polynomials $r_{i}(x)$ by dividing $x^{2i}$ by $f(x)$, to get
+
+\[
+\fitformula{
+\begin{array}{l} r _ {0} (x) = 1 \\ r _ {1} (x) = x ^ {2} \\ r _ {2} (x) = x ^ {4} \\ r _ {3} (x) = 1 + x + x ^ {2} + x ^ {3} + x ^ {4} + x ^ {5} \\ r _ {4} (x) = x \\ r _ {5} (x) = x ^ {3} \end{array}
+}
+\]
+
+% Source PDF p. 235
+
+Hence,
+
+\[
+\fitformula{
+M - I _ {6} = \left[ \begin{array}{c c c c c c} 0 & 0 & 0 & 0 & 0 & 0 \\ 0 & 1 & 1 & 0 & 0 & 0 \\ 0 & 0 & 1 & 0 & 1 & 0 \\ 1 & 1 & 1 & 0 & 1 & 1 \\ 0 & 1 & 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 & 0 & 1 \end{array} \right]
+}
+\]
+
+and our system is
+
+\[
+\fitformula{
+\begin{array}{c} g _ {3} = 0 \\ g _ {1} + g _ {3} + g _ {4} = 0 \\ g _ {1} + g _ {2} + g _ {3} = 0 \\ g _ {5} = 0 \\ g _ {2} + g _ {3} + g _ {4} = 0 \\ g _ {3} + g _ {5} = 0 \end{array}
+}
+\]
+
+whose solution is
+
+\[
+g _ {0} \text {   arbitrary;   } g _ {1} = g _ {2} = g _ {4};   g _ {3} = g _ {5} = 0
+\]
+
+The only nonconstant solution is
+
+\[
+g (x) = g _ {0} + x + x ^ {2} + x ^ {4}
+\]
+
+where $g_0 = 0,1$. It follows that
+
+\[
+g (x) ^ {2} - g (x) = x ^ {8} + x = \left(x ^ {2} + x\right) f (x)
+\]
+
+and so, using Euclid's algorithm for the gcd, we get the factorization
+
+\[
+\fitformula{
+\begin{array}{r l} f (x) & = \operatorname * {g c d} (f (x), g (x)) \operatorname * {g c d} (f (x), g (x) - 1) \\ & = \operatorname * {g c d} (f (x), x + x ^ {2} + x ^ {4}) \operatorname * {g c d} (f (x), 1 + x + x ^ {2} + x ^ {4}) \\ & = (1 + x + x ^ {3}) (1 + x ^ {2} + x ^ {3}) \end{array}
+}
+\]
+\par
+

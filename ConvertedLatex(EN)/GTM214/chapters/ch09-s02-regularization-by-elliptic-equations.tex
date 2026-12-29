@@ -1,0 +1,113 @@
+\section*{9.2 Regularization by Elliptic Equations}\addcontentsline{toc}{section}{9.2 Regularization by Elliptic Equations}
+% Source PDF p. 220
+
+As already emphasized repeatedly, a crucial issue in the theory of PDEs is regularity of solutions. We have to break the circulus vitiosus that in order to qualify as a solution of some PDE, a function should be sufficiently differentiable, but a PDE can force any putative solution to have some singularities, and the spaces in which we may naturally seek solutions and the schemes by which we try to obtain them typically also contain nonsmooth functions. We have already seen the basic idea how to overcome this problem, namely, to relax the requirement for a function to count as a solution. More precisely, we seek some criterion that, for a differentiable function, is necessary and sufficient to be a solution of the PDE in question, but that as such does not depend on the differentiability of that function. A function that then satisfies this requirement, without necessary being differentiable, is called a weak solution of that PDE. The existence problem for solutions of PDEs is thereby broken up into two subproblems. The first one concerns the existence of a weak solution, and the second one consists in the investigation of the regularity properties of weak solutions. For certain classes of PDEs, in particular, elliptic ones, as we shall see in subsequent chapters, one can show that any weak solution is sufficiently differentiable. In that case, the scheme then succeeds in finding a classical solution. In other cases, weak solutions may inevitably have some singularities. One then tries to understand the nature of these singularities and what constraints weak solutions have to obey.
+
+% Source PDF p. 221
+
+There exist two important methods for defining weak solutions. One, which we shall explore in Sects. 10.1 and 11.2, simply multiplies the differential equation in question by any smooth functions, so-called test functions, and integrates by parts to shift the derivatives from the unknown, and perhaps singular, solution to the test functions. When the resulting identity is satisfied for all test functions, we have a weak solution. The second method is based on the observation that solutions of many PDEs have to satisfy some maximum principle and, conversely, can be characterized by that maximum principle. Again, the maximum principle by itself does not stipulate any differentiability, and therefore, one can try to develop a concept of weak solution on the basis of the maximum principle. In fact, as we shall explain, the maximum principle can even achieve more than that. It can yield a selection principle among possible weak solutions, or expressed differently, it can enforce uniqueness of weak solutions by selecting that weak solution that is best possible in the sense of regularity properties.
+
+Let us describe the idea first before we implement it in an existence scheme.
+
+We recall from Chap. 2 that a twice differentiable function $g$ is called harmonic in the domain $\Omega \subset \mathbb{R}^d$ if
+
+\[
+\pdefit{\dimexpr\linewidth-5.8em\relax}{\Delta g (x) = 0 \text{ for all } x \in \Omega .}\tag{9.2.1}
+\]
+
+Likewise, such a function $\gamma$ is called subharmonic in $\Omega$ if
+
+\[
+\pdefit{\dimexpr\linewidth-5.8em\relax}{\Delta \gamma (x) \geq 0 \text{ for all } x \in \Omega .}\tag{9.2.2}
+\]
+
+It turns out that these two concepts, harmonic and subharmonic, can be defined in terms of each other, so as to dispense with the smoothness requirements. The property required in the following definition is equivalent to $(9.2.2)$ when $\gamma$ is twice differentiable.
+\par
+% Source PDF p. 221
+
+\par\medskip\noindent\textbf{Definition 9.2.1.} Let $\gamma : \Omega \to [-\infty, \infty)$ be upper semicontinuous (i.e., whenever $(x_n) \subset \Omega$ converges to $x \in \Omega$, then $\gamma(x) \geq \limsup_{n \to \infty} \gamma(x_n)$), with $\gamma \neq -\infty$. Then $\gamma$ is called subharmonic in $\Omega$ if whenever $g$ is harmonic in $\Omega' \Subset \Omega$ and $\gamma \leq g$ on $\partial \Omega'$, then also
+
+\[
+\pdefit{\dimexpr\linewidth-5.8em\relax}{\gamma \leq g \text{ in } \Omega^{\prime}.}\tag{9.2.3}
+\]
+
+Thus, a not necessarily smooth subharmonic function can be characterized in terms of harmonic functions. A subharmonic function has to lie below any harmonic function with the same boundary values on some subdomain of $\Omega$. Conversely, we would like to characterize a harmonic function by always lying above subharmonic functions with the same boundary values. This is not yet sufficient, however, because this property also holds for any superharmonic function (superharmonic functions are defined in the same as subharmonic ones, simply by reversing inequalities; for instance, in the smooth case, a subharmonic $\gamma$ has to satisfy $\Delta\gamma \geq 0$). Of course, we could then characterize a harmonic function by lying above all subharmonic and below all superharmonic ones. It is often more convenient, however, to use only subharmonic function and obtain a harmonic function as the smallest function that lies above all subharmonic ones. That is the idea of the Perron method that we have developed in Sect. 4.2. We recall Theorem 4.2.1.
+\par
+% Source PDF p. 222
+
+\par\medskip\noindent\textbf{Theorem 9.2.1.} Let $\phi$ be a bounded function on $\partial\Omega$. Then
+
+\[
+\pdefit{\dimexpr\linewidth-5.8em\relax}{g (x) := \sup_{\gamma \leq \phi \text{ on } \partial \Omega , \gamma \text{ subharmonic in } \Omega} \gamma (x)}\tag{9.2.4}
+\]
+is a harmonic function on $\Omega$. g is smooth in $\Omega$. Under suitable regularity conditions on $\Omega$ and $\phi$ (not specified here), it satisfies the Dirichlet condition $g(y) = \phi(y)$ for $y \in \partial\Omega$.
+
+This, however, in the present context is only an interlude, meant to motivate a solution concept for certain first-order equations where, according to our considerations above, we need to reckon with singularities as well as with issues of non-uniqueness. We consider problems of the form
+
+\[
+\pdefit{\dimexpr\linewidth-5.8em\relax}{\begin{array}{c} \frac{\partial h (x , t)}{\partial t} + J \left(\frac{\partial h (x , t)}{\partial x}, x\right) = 0 \text{ for } x \in \mathbb {R}^{d}, t > 0 \\ h (x, 0) = h_{0} (x) \text{ for } x \in \mathbb {R}^{d}. \end{array}}\tag{9.2.5}
+\]
+
+Here, J is assumed to be bounded and continuous. Equation $(9.2.5)$ can be seen as a generalization of $(7.2.14)$, and therefore, in particular, we have to reckon with all the phenomena discussed in Sect. 7.2. As argued there, in general, we cannot expect to find a differentiable solution of $(9.2.5)$, and on the other hand, when we give up the smoothness requirement, there could be several functions that may count as a solution. Thus, we wish to find among those a best one. Of course, we need to qualify what “best” means here. For instance, it could select a solution that is most regular or, put differently, has the mildest possible singularity.
+
+The idea of viscosity solutions that has been developed in $[6]$ and that we are going to present now consists in approximating $(9.2.5)$ by another equation with better solution properties. We then take the solutions of the approximating equations and hope that they tend to a good solution of the original equation $(9.2.5)$ when the approximation parameter goes to 0. This works as follows:
+
+\[
+\pdefit{\dimexpr\linewidth-5.8em\relax}{\begin{array}{c} \frac{\partial h^{\epsilon} (x , t)}{\partial t} + J \left(\frac{\partial h^{\epsilon} (x , t)}{\partial x}, x\right) = \epsilon \mitDelta h^{\epsilon} \text{ for } x \in \mathbb {R}^{d}, t > 0 \\ h^{\epsilon} (x, 0) = h_{0} (x) \text{ for } x \in \mathbb {R}^{d}. \end{array}}\tag{9.2.6}
+\]
+
+% Source PDF p. 223
+
+$\epsilon > 0$ is the approximation parameter that we want to let to tend to 0. The term $\epsilon \Delta h^{\epsilon}$, while being of higher order than the terms in the original equation (9.2.5), ensures the regularity of solutions. (9.2.6) is a parabolic equation, and its solutions $h^{\epsilon}$ satisfy some maximum principle as we shall explain and utilize below. The idea then is to obtain or define a solution of (9.2.5) as $h = \lim_{\epsilon \to 0} h^{\epsilon}$ (perhaps, we might have to take a subsequence, but this is not important for the principal idea). $h$ need not be smooth or even continuous, even though the $h^{\epsilon}$ are, because the regularity properties of the latter may become worse and worse as $\epsilon \to 0$. Nevertheless, certain properties of the $h^{\epsilon}$ should persist in the limit. In fact, it turns out that $h$ can be characterized and distinguished from other solutions of (9.2.5) by some maximum principle property which we shall now explain. The key point is that this is a property of the approximation solutions that does not depend on the value of $\epsilon > 0$.
+
+Suppose that
+
+\[
+\pdefit{\dimexpr\linewidth-5.8em\relax}{h^{\epsilon} - \eta \text{ has a maximum at } (x_{0}, t_{0}) \in \mathbb {R}^{d} \times (0, \infty)}\tag{9.2.7}
+\]
+for some smooth function $\eta$. Then
+
+\[
+\pdefit{\dimexpr\linewidth-5.8em\relax}{\frac{\partial h^{\epsilon} (x_{0} , t_{0})}{\partial t} = \frac{\partial \eta (x_{0} , t_{0})}{\partial t}, \frac{\partial h^{\epsilon} (x_{0} , t_{0})}{\partial x} = \frac{\partial \eta (x_{0} , t_{0})}{\partial x}}\tag{9.2.8}
+\]
+and
+
+\[
+\pdefit{\dimexpr\linewidth-5.8em\relax}{\Delta h^{\epsilon} (x_{0}, t_{0}) \leq \Delta \eta (x_{0}, t_{0}).}\tag{9.2.9}
+\]
+
+Therefore, from (9.2.6), we can deduce that
+
+\[
+\pdefit{\dimexpr\linewidth-5.8em\relax}{\frac{\partial \eta (x_{0} , t_{0})}{\partial t} + J \left(\frac{\partial \eta (x_{0} , t_{0})}{\partial x}, x\right) \leq \epsilon \Delta \eta (x_{0}, t_{0}).}\tag{9.2.10}
+\]
+
+A key point here is, of course, that Eq. (9.2.5) involves only first derivatives of $h$, but not $h$ itself.
+
+Similarly, when $h^{\epsilon} - \tilde{\eta}$ has a minimum at $(x_{0}, t_{0})$, we have
+
+\[
+\pdefit{\dimexpr\linewidth-5.8em\relax}{\frac{\partial \tilde {\eta} (x_{0} , t_{0})}{\partial t} + J \left(\frac{\partial \tilde {\eta} (x_{0} , t_{0})}{\partial x}, x\right) \geq \epsilon \Delta \tilde {\eta} (x_{0}, t_{0}).}\tag{9.2.11}
+\]
+
+Conversely, when these inequalities hold for any such $\eta$ or $\tilde{\eta}$, resp., then $h^{\epsilon}$ is a solution of (9.2.6). The expectation that this property passes to the limit $\epsilon \rightarrow 0$ now motivates
+\par
+% Source PDF p. 223
+
+\par\medskip\noindent\textbf{Definition 9.2.2.} A function $h$ that is bounded and uniformly continuous on $\mathbb{R}^d \times [0, \infty)$ is called a viscosity solution of (9.2.5) if $h(x, 0) = h_0(x)$ for all $x \in \mathbb{R}^d$ (where $h_0$ is also assumed to be bounded and uniformly continuous) if whenever for a smooth function $\eta, h - \eta$ has a local maximum (minimum) at $(x_0, t_0) \in \mathbb{R}^d \times (0, \infty)$, then
+
+% Source PDF p. 224
+
+\[
+\pdefit{\dimexpr\linewidth-5.8em\relax}{\frac{\partial \eta (x_{0} , t_{0})}{\partial t} + J \left(\frac{\partial \eta (x_{0} , t_{0})}{\partial x}, \quad x\right) \leq (\geq) 0.}\tag{9.2.12}
+\]
+
+In particular, the solution concept of this definition does not require any differentiability of h. For the test functions $\eta$, we can actually require that $h - \eta \leq (\geq)0$ and $h(x_{0}, t_{0}) - \eta(x_{0}, t_{0}) = 0$. Derivatives then are only evaluated for test functions that touch h at the point in question, but not for h itself.
+
+First of all, this solution concept is consistent in the sense that when a viscosity h is smooth, it is a classical solution of $(9.2.5)$. This is trivial; as in that case, we may use the test function $\eta = h$ so that $h - \eta \equiv 0$ has both a local maximum and minimum at any point, and the two inequalities in $(9.2.12)$ then yield $(9.2.5)$. With a little more work, one shows that when a viscosity h is only known to be of class $C^{1}$ then it already is a classical solution of $(9.2.5)$. Also, when J satisfies a Lipschitz condition, then viscosity solutions are unique. We refer to [7] for details.
+
+The existence question is more subtle. One can use the general theory of parabolic equations to obtain the existence of a solution of $(9.2.6)$ for any $\epsilon > 0$, as well as suitable uniform estimates that are independent of $\epsilon$ and that can be used to obtain the uniform convergence of some subsequence of $h^{\epsilon}$ to some function h for $\epsilon \to 0$. As we have explained, the viscosity inequalities pertain to the limit, and h therefore is a viscosity solution in the sense of the definition.
+
+The fundamental points in the scheme are that the higher order term $\epsilon\Delta$ has a regularizing effect and that the qualitative control of the solutions gained from the maximum principle is independent of $\epsilon > 0$ and can therefore pass on to the limit for $\epsilon \rightarrow 0$.
+\par
+

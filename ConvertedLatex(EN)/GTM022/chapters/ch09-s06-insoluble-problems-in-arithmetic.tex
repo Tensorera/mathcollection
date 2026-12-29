@@ -1,0 +1,104 @@
+\section*{§6 Insoluble Problems in Arithmetic}\addcontentsline{toc}{section}{§6 Insoluble Problems in Arithmetic}
+% Source PDF p. 105
+
+In §5 we gave an example of a family of objects in informal mathematics for which a decision problem is recursively insoluble. We now wish to convert this example into an example within formal arithmetic. We do this in a way which will allow us to apply some of our ideas and results to other interesting systems. For that reason, we shall be concerned with theories which formalise some aspects of the theory of N (which is our underlying object of study) and it is convenient to set down first some notational conventions and some definitions. Throughout this section, $\theta$, s, a, m respectively denote the property of being 0, the successor relation, the addition relation and the multiplication relation. Whenever N is given as a model of a theory T, it is understood that any of $\theta$, s, a, m which are relation symbols of T have their standard interpretations. Axioms which we will use in our constructions are
+
+1) the Peano axioms $P_{1}, P_{2}, P_{3}, P_{4}, P_{5}$ of the first-order theory $\mathcal{P}$ of §4 of Chapter VI. (Recall that the scope of the axiom scheme of induction $(P_{5})$ depends on the theory under consideration.)
+
+2) the addition axioms
+
+\[
+\begin{array}{l} \text { add } _ {1} = (\forall x) (\forall y) (\exists ! z) a (x, y, z), \\ \text { add } _ {2} = (\forall x) (\forall y) (\theta (y) \Rightarrow a (x, y, x)), \\ \text { add } _ {3} = (\forall x) (\forall y) (\forall z) (\forall t) (\forall u) (s (z, y) \land a (x, z, t) \\ \quad \land a (x, y, u) \Rightarrow s (t, u)). \end{array}
+\]
+
+3) the multiplication axioms
+
+\[
+\begin{array}{r l} \mathrm{mult} _ {1} & = (\forall x) (\forall y) (\exists ! z) m (x, y, z), \\ \mathrm{mult} _ {2} & = (\forall x) (\forall y) (\theta (y) \Rightarrow m (x, y, y)) \\ \mathrm{mult} _ {3} & = (\forall x) (\forall y) (\forall z) (\forall t) (\forall u) (s (z, y) \wedge m (x, z, t) \\ & \quad \wedge m (x, y, u) \Rightarrow a (u, x, t)). \end{array}
+\]
+
+4) for theories with N contained in the set of constants, the identification axioms
+
+\[
+\begin{array}{c} e _ {n} = (\exists x _ {0}) (\exists x _ {1}) \dots (\exists x _ {n - 1}) \bigl (\theta (x _ {0}) \wedge s (x _ {1}, x _ {0}) \wedge \dots \wedge \\ s (x _ {n - 1}, x _ {n - 2}) \wedge s (n, x _ {n - 1}) \bigr). \end{array}
+\]
+
+We shall deal mainly with the theory $\mathcal{N}$ with relation symbols $\mathcal{R}(\mathcal{N}) = \{=, \theta, s, a, m\}$, constants $\mathbf{N}$, and axioms $A(\mathcal{N})$ being all those listed above.
+
+% Source PDF p. 106
+
+We call N recursive arithmetic. To assist us, we shall also use the theory $N_{0}$, which differs from N only in that the axiom scheme of induction is excluded from the axioms. Both N and $N_{0}$ are effectively axiomatised. As we need to compare theories, we make the following definitions.
+\par
+% Source PDF p. 106
+
+\textbf{Definition 6.1.} Let $\mathcal{T} = (\mathcal{R}, A, C)$ and $\mathcal{T}' = (\mathcal{R}', A', C')$ be first-order theories. We say $\mathcal{T}'$ extends $\mathcal{T}$, and write $\mathcal{T}' \supseteq \mathcal{T}$, if $\mathcal{R}' \supseteq \mathcal{R}$, $A' \supseteq A$ and $C' \supseteq C$.
+
+\- Definition 6.2. Let $\mathcal{T}' \supseteq \mathcal{T}$, and let $M = (M, v, \psi)$ be a model of $\mathcal{T}$. We say that $M$ extends to a model of $\mathcal{T}'$ if there exist $v': C' \to M$ and $\psi': \mathcal{R}' \to \text{rel}(M)$, extending $v, \psi$ respectively, such that $(M, v', \psi')$ is a model of $\mathcal{T}'$.
+\par
+% Source PDF p. 106
+
+\textbf{Definition 6.3.} Let $\mathcal{T} = (\mathcal{R}, A, C) \supseteq \mathcal{N}_0$ and have $\mathbf{N}$ as model. Let $f: U \to \mathbf{N}$ be a function defined on some subset $U$ of $\mathbf{N}$. We say that $f$ is strongly definable in $\mathcal{T}$ if there is an element $p(x, y) \in P(V, \mathcal{R})$ such that, for all $m, n \in \mathbf{N}$, $\mathcal{T} \vdash p(m, n)$ if and only if $m \in U$ and $f(m) = n$. The definition is extended in the obvious way for functions of several variables.
+
+The key result we intend to prove is that if $T \supseteq N_{0}$ and has N as model, then every partial recursive function is strongly definable in T. The proof is tedious, although the idea is simple—we build up descriptions of the state of a given Turing machine as a function of the input and the number of steps performed.
+\par
+% Source PDF p. 106
+
+\textbf{Definition 6.4.} The state function corresponding to the state $[s_{\beta_{\ell}} \cdots s_{\beta_1} q_i s_{\alpha_1} \cdots s_{\alpha_k}]$ is the function $f: \mathbf{N} \to \mathbf{N}$ given by
+
+\[
+\begin{array}{c} f (0) = G (q _ {i}), \\ f (2 i + 1) = G (s _ {\alpha_ {i + 1}}), 0 \leqslant i \leqslant k - 1, \\ f (2 i + 1) = G (s _ {0}), i \geqslant k, \\ f (2 i + 2) = G (s _ {\beta_ {i + 1}}), 0 \leqslant i \leqslant \ell - 1, \\ f (2 i + 2) = G (s _ {0}), i \geqslant \ell . \end{array}
+\]
+
+State functions are always strongly definable, as they take the value $G(s_{0})$ except on a finite set. For a given Turing machine, it is easy to construct a description of the state function $f_{1}$ produced from an initial state f after one step of the computation. Continuing, one can produce, for any n, a description of the state function $f_{n}$ after n steps. The difficulty in this approach is that the complexity of the description so obtained increases with n, whereas we need a single description of $f_{x}(y)$ as a function of the two variables x, y. Fortunately, there is a trick which allows us to give bounded definitions of arbitrary finite sequences.
+\par
+% Source PDF p. 106
+
+\textbf{Lemma 6.5.} (The Sequence Number Lemma). There exists a strongly definable function $\operatorname{seq} \colon \mathbf{N}^{+} \times \mathbf{N} \to \mathbf{N}$ such that, for any $n$ and $a_{0}, a_{1}, \ldots, a_{n} \in \mathbf{N}$, there exists $b \in \mathbf{N}^{+}$ with the property that $\operatorname{seq}(b, r) = a_{r}$ for $r = 0, \ldots, n$.
+
+% Source PDF p. 107
+
+\textit{Proof.} Let $T(n)$ denote the $n$ th triangular number:
+
+\[
+T (n) = 1 + 2 + \dots + n = \frac {1}{2} n (n + 1).
+\]
+
+For each $z > 0$, there is a unique $n$ such that
+
+\[
+T (n) <   z \leqslant T (n + 1) = T (n) + n + 1.
+\]
+
+Thus z is uniquely expressible as $z = T(n) + y$ with $0 < y \leqslant n + 1$. (We choose this range for y because later we shall need $y \neq 0$.) Put $x = n + 2 - y$. Then x, y are uniquely determined functions of z, which we denote by $L(z)$, $R(z)$ respectively. Put $P(x, y) = T(x + y - 2)$. P, L, R are strongly definable functions, for we may regard $z = P(x, y)$ as an abbreviation for
+
+\[
+(x > 0) \wedge (y > 0) \wedge (2 z = (x + y - 2) (x + y - 1) + 2 y),
+\]
+
+$x = L(z)$ as one for
+
+\[
+(x > 0) \wedge (z > 0) \wedge (\exists y) ((y > 0) \wedge (2 z = (x + y - 2) (x + y - 1) + 2 y)),
+\]
+
+and $y = R(z)$ as one for
+
+\[
+(y > 0) \wedge (z > 0) \wedge (\exists x) ((x > 0) \wedge (2 z = (x + y - 2) (x + y - 1) + 2 y)).
+\]
+
+The function $\text{seq}(b, r)$ is defined to be the remainder on division of $L(b)$ by $1 + (r + 1)R(b)$. This is strongly definable, the relation $z = \text{seq}(x, y)$ being given by
+
+\[
+(x > 0) \wedge (z <   1 + (y + 1) R (x)) \wedge (\exists t) (L (x) = t (1 + (y + 1) R (x)) + z).
+\]
+
+Finally, given $a_0, a_1, \ldots, a_n \in \mathbf{N}$, we have to find $b \in \mathbf{N}^+$ such that $\text{seq}(b, r) = a_r$ for $0 \leqslant r \leqslant n$. Pick $c \in \mathbf{N}$ such that $c > a_r$ for $0 \leqslant r \leqslant n$ and such that $c$ is divisible by each of $1, 2, \ldots, n$. Put $m_r = 1 + (r + 1)c, r = 0, \ldots, n$. $m_r$ and $m_s$ are relatively prime for every pair $r, s$ such that $0 \leqslant r < s \leqslant n$, for if $d$ is a common divisor of $m_r$ and $m_s$, $d$ also divides $(s + 1)m_r - (r + 1)m_s = s - r$. Hence $d$ divides $c$, and the definition of $m_r$ shows now that $d = 1$. We may therefore apply the Chinese Remainder Theorem (see [10], p 135) to the system of congruences
+
+\[
+x \equiv a _ {r} \bmod m _ {r} (r = 0, \dots , n).
+\]
+
+Let $e$ be a positive solution to this system, and put $b = P(e, c)$. Then $e = L(b)$, $c = R(b)$, $L(b) \equiv a_r \bmod(1 + (r + 1)R(b))$, and $a_r < c < 1 + (r + 1)R(b)$, showing that $a_r = \text{seq}(b, r)$ for $r = 0, \ldots, n$.
+\par
+

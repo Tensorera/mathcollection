@@ -1,0 +1,426 @@
+\section*{§3 Computing Syzygies}\addcontentsline{toc}{section}{§3 Computing Syzygies}
+% Source PDF p. 233
+
+In this section, we begin the study of syzygies on a set of elements of a module, and we shall show how to solve Problem (2.1) b of the last section. Once again R will stand for a polynomial ring $k[x_{1},\ldots,x_{n}]$. Solving this problem will allow us to find a matrix presenting any submodule of $R^{m}$ for which we know a set of generators.
+
+Gröbner bases play a central role here because of the following key observation. In computing a Gröbner basis $G = \{g_{1}, \ldots, g_{s}\}$ for an ideal $I \subset R$ with respect to some fixed monomial ordering using Buchberger's algorithm, a slight modification of the algorithm would actually compute a set of generators for the module of syzygies $\operatorname{Syz}(g_{1}, \ldots, g_{s})$ as well as the $g_{i}$ themselves. The main idea is that Buchberger's S-polynomial criterion for ideal Gröbner bases is precisely the statement that a set of generators is a Gröbner basis if and only if every homogeneous syzygy on the leading terms of the generators “lifts” to a syzygy on the generators, in the sense described in the following theorem. The “lifting” is accomplished by the division algorithm.
+
+To prepare for the theorem, let $S(g_i, g_j)$ be the $S$-polynomial of $g_i$ and $g_j$:
+
+\[
+S (g _ {i}, g _ {j}) = \frac {x ^ {\gamma_ {i j}}}{\mathrm{LT} (g _ {i})} \cdot g _ {i} - \frac {x ^ {\gamma_ {i j}}}{\mathrm{LT} (g _ {j})} \cdot g _ {j},
+\]
+
+where $x^{\gamma_{ij}}$ is the least common multiple of $\mathrm{LM}(g_{i})$ and $\mathrm{LM}(g_{j})$ (see (2.2) of Chapter 1 of this book). Since G is a Gröbner basis, by Buchberger's Criterion from §3 of Chapter 1, the remainder of $S(g_{i}, g_{j})$ upon division by G is 0, and the division algorithm gives an expression
+
+\[
+S (g _ {i}, g _ {j}) = \sum_ {k = 1} ^ {s} a _ {i j k} g _ {k},
+\]
+
+where $a_{ijk} \in R$, and $\mathrm{LT}(a_{ijk}g_k) \leq \mathrm{LT}(S(g_i, g_j))$ for all $i, j, k$.
+
+Let $\mathbf{a}_{ij} \in R^s$ denote the column vector
+
+\[
+\mathbf {a} _ {i j} = a _ {i j 1} \mathbf {e} _ {1} + a _ {i j 2} \mathbf {e} _ {2} + \dots + a _ {i j s} \mathbf {e} _ {s} = \left( \begin{array}{c} a _ {i j 1} \\ a _ {i j 2} \\ \vdots \\ a _ {i j s} \end{array} \right) \in R ^ {s}
+\]
+
+% Source PDF p. 234
+
+and define $\mathbf{s}_{ij} \in R^s$ by setting
+
+\[
+\mathbf {s} _ {i j} = \frac {x ^ {\gamma_ {i j}}}{\mathrm{LT} (g _ {i})} \mathbf {e} _ {i} - \frac {x ^ {\gamma_ {i j}}}{\mathrm{LT} (g _ {j})} \mathbf {e} _ {j} - \mathbf {a} _ {i j}\tag{3.1}
+\]
+
+in $R^s$. Then we have the following theorem of Schreyer from [Schre1].
+
+\textbf{(3.2) Theorem.} Let $G = \{g_{1}, \ldots, g_{s}\}$ be a Gröbner basis of an ideal I in R with respect to some fixed monomial order, and let $M = \operatorname{Syz}(g_{1}, \ldots, g_{s})$. The collection $\{s_{ij}, 1 \leq i, j \leq s\}$ from (3.1) generates M as an R-module.
+
+Part of this statement is easy to verify from the definition of the $\mathbf{s}_{ij}$.
+\par
+% Source PDF p. 234
+
+\begin{exercise}
+\textbf{Exercise 1.} Prove that $\mathbf{s}_{ij}$ is an element of the syzygy module $M$ for all $i,j$.
+
+\end{exercise}
+The first two terms
+
+\[
+\frac {x ^ {\gamma_ {i j}}}{\mathrm{LT} (g _ {i})} \mathbf {e} _ {i} - \frac {x ^ {\gamma_ {i j}}}{\mathrm{LT} (g _ {j})} \mathbf {e} _ {j}
+\]
+
+in expression (3.1) for $s_{ij}$ form a column vector which is a syzygy on the leading terms of the $g_{i}$ (that is, an element of $\operatorname{Syz}(\operatorname{LT}(g_{1}),\ldots,\operatorname{LT}(g_{s}))$). The “lifting” referred to above consists of adding the additional terms $-a_{ij}$ in (3.1) to produce a syzygy on the $g_{i}$ themselves (that is, an element of $\operatorname{Syz}(g_{1},\ldots,g_{s})$).
+
+A direct proof of this theorem can be obtained by a careful reconsideration of the proof of Buchberger's Criterion (see Theorem 6 of [CLO], Chapter 2, §6). Schreyer's proof, which is actually significantly simpler, comes as a byproduct of the theory of Gröbner bases for modules, and it establishes quite a bit more in the process. So we will present it here.
+
+First, let us note that we can parallel in the module case the observations made above. Let $G = \{g_{1}, \ldots, g_{s}\}$ be a Gröbner basis for any submodule $M \subset R^{m}$ with respect to some fixed monomial order >. Since G is a Gröbner basis, by Theorem (2.9) now, the remainder of $S(\mathbf{g}_{i}, \mathbf{g}_{j})$ on division by G is 0, and the division algorithm gives an expression
+
+\[
+S (\mathbf {g} _ {i}, \mathbf {g} _ {j}) = \sum_ {k = 1} ^ {s} a _ {i j k} \mathbf {g} _ {k},
+\]
+
+where $a_{ijk} \in R$, and $\mathrm{LT}(a_{ijk}\mathbf{g}_k) \leq \mathrm{LT}(S(\mathbf{g}_i, \mathbf{g}_j))$ for all $i, j, k$.
+
+Write $\epsilon_1, \ldots, \epsilon_s$ for the standard basis vectors in $R^s$. Let $\mathbf{m}_{ij} = \mathrm{LCM}(\mathrm{LT}(\mathbf{g}_i), \mathrm{LT}(\mathbf{g}_j))$, and let $\mathbf{a}_{ij} \in R^s$ denote the column vector
+
+\[
+\mathbf {a} _ {i j} = a _ {i j 1} \epsilon_ {1} + a _ {i j 2} \epsilon_ {2} + \dots + a _ {i j s} \epsilon_ {s} \in R ^ {s}.
+\]
+
+% Source PDF p. 235
+
+For the pairs $(i,j)$ such that $m_{ij} \neq 0$, define $s_{ij} \in R^{s}$ by setting
+
+\[
+\mathbf {s} _ {i j} = \frac {\mathbf {m} _ {i j}}{\mathrm{LT} (\mathbf {g} _ {i})} \symbfit{\epsilon} _ {i} - \frac {\mathbf {m} _ {i j}}{\mathrm{LT} (\mathbf {g} _ {j})} \symbfit{\epsilon} _ {j} - \mathbf {a} _ {i j}
+\]
+
+in $R^{s}$, and let $s_{ij}$ be zero otherwise. Since a Gröbner basis for a module generates the module by Proposition (2.7), the following theorem includes Theorem (3.2) as a special case. Hence, by proving this more general result we will establish Theorem (3.2) as well.
+
+\textbf{(3.3) Theorem} (Schreyer's Theorem). Let $\mathcal{G} \subset R^m$ be a Gröbner basis with respect to any monomial order $>on\,R^m$. The $\mathbf{s}_{ij}$ form a Gröbner basis for the syzygy module $M = \mathrm{Syz}(\mathbf{g}_1, \ldots, \mathbf{g}_s)$ with respect to a monomial order $>_{\mathcal{G}}$ on $R^s$ defined as follows: $x^\alpha \epsilon_i >_{\mathcal{G}} x^\beta \epsilon_j$ if $\mathrm{LT}_>(x^\alpha \mathbf{g}_i) >_{\mathrm{LT}_>(x^\beta \mathbf{g}_j)}$ in $R^m$, or if $\mathrm{LT}_>(x^\alpha \mathbf{g}_i) = \mathrm{LT}_>(x^\beta \mathbf{g}_j)$ and $i < j$.
+
+\textbf{PROOF.} We leave it to the reader as Exercise 1 below to show that $>_{\mathcal{G}}$ is a monomial order on $R^s$. Since $S(\mathbf{g}_i, \mathbf{g}_j)$ and $S(\mathbf{g}_j, \mathbf{g}_i)$ differ only by a sign, it suffices to consider the $\mathbf{s}_{ij}$ for $i < j$ only. We claim first that if $i < j$, then
+
+\[
+\mathrm{LT} _ {> \mathcal {G}} (\mathbf {s} _ {i j}) = \frac {\mathbf {m} _ {i j}}{\mathrm{LT} (\mathbf {g} _ {i})} \epsilon_ {i}.\tag{3.4}
+\]
+
+Since we take $i < j$, this term is larger than $(\mathbf{m}_{ij} / \mathrm{LT}(\mathbf{g}_j))\epsilon_j$ in the $>\mathcal{G}$ order. It is also larger than any of the terms in $\mathbf{a}_{ij}$, for the following reason. The $a_{ijk}$ are obtained via the division algorithm, dividing $\mathbf{S} = S(\mathbf{g}_i, \mathbf{g}_j)$ with respect to $\mathcal{G}$. Hence $\mathrm{LT}_{>}(\mathbf{S}) \geq \mathrm{LT}_{>} (a_{ij\ell}\mathbf{g}_{\ell})$ for all $\ell = 1, \ldots, s$ (in $R^m$). However, by the definition of the $S$-vector,
+
+\[
+\mathrm{LT} _ {>} \left(\frac {\mathbf {m} _ {i j}}{\mathrm{LT} (\mathbf {g} _ {i})} \mathbf {g} _ {i}\right) > \mathrm{LT} _ {>} (\mathbf {S}),
+\]
+
+since the S-vector is guaranteed to produce a cancellation of leading terms. Putting these two inequalities together establishes (3.4).
+
+Now let $\mathbf{f} = \sum_{i=1}^{s} f_i \epsilon_i$ be any element of the syzygy module $M$, let $\mathrm{LT}_{>g}(f_i \epsilon_i) = m_i \epsilon_i$ for some term $m_i$ appearing in $f_i$. Further, let $\mathrm{LT}_{>g}(\mathbf{f}) = m_v \epsilon_v$ for some $v$. With this $v$ fixed, we set
+
+\[
+\mathbf {s} = \sum_ {u \in S} m _ {u} \epsilon_ {u},
+\]
+
+where $S = \{u : m_u\mathrm{LT}_>(\mathbf{g}_u) = m_v\mathrm{LT}_>(\mathbf{g}_v)\}$.
+
+One can show without difficulty that $\mathbf{s}$ is an element of $\mathrm{Syz}(\{\mathrm{LT}_{>}(\mathbf{g}_{u}):u\in S\})$. By part c of Proposition (2.3) of this chapter, it follows that $\mathbf{s}$ is an element of the submodule of $R^{s}$ generated by the
+
+\[
+\sigma_ {u w} = \frac {\mathbf {m} _ {u w}}{\mathrm{LT} _ {>} (\mathbf {g} _ {u})} \epsilon_ {u} - \frac {\mathbf {m} _ {u w}}{\mathrm{LT} _ {>} (\mathbf {g} _ {w})} \epsilon_ {w},
+\]
+
+% Source PDF p. 236
+
+where u < w are elements of S. Then (3.4) implies that $\mathrm{LT}_{\mathcal{G}}(\mathbf{s})$ is divisible by $\mathrm{LT}_{\mathcal{G}}(\mathbf{s}_{ij})$ for some i < j. So by definition the $s_{ij}$ form a Gröbner basis for M with respect to the $>_{G}$ order. \ensuremath{\square}
+\par
+% Source PDF p. 236
+
+\begin{exercise}
+\textbf{Exercise 2.} Verify that the order $>_{G}$ introduced in the statement of the theorem is a monomial order on $R^{m}$.
+
+\end{exercise}
+Theorem (3.3) gives the outline for an algorithm for computing $\operatorname{Syz}(\mathbf{g}_{1},\ldots,\mathbf{g}_{s})$ for any Gröbner basis $G=\{\mathbf{g}_{1},\ldots,\mathbf{g}_{s}\}$ using the division algorithm. Hence we have a solution of Problem (2.1) b in the special case of computing syzygies for Gröbner bases. Using this, we will see how to compute the module of syzygies on any set of generators $\{f_{1},\ldots,f_{t}\}$ for a submodule of $R^{m}$.
+
+So suppose that we are given $f_{1},\ldots,f_{t}\in R^{m}$, and that we compute a Gröbner basis $G=\{g_{1},\ldots,g_{s}\}$ for $M=\langle f_{1},\ldots,f_{t}\rangle=\langle G\rangle$. Let $F=(f_{1},\ldots,f_{t})$ and $G=(g_{1},\ldots,g_{s})$ be the $m\times t$ and $m\times s$ matrices in which the $f_{i}$ 's and $g_{i}$ 's are columns, respectively. Since the columns of F and G generate the same module, there are a $t\times s$ matrix A and an $s\times t$ matrix B, both with entries in R, such that G=FA and F=GB. The matrix B can be computed by applying the division algorithm with respect to G, expressing each $f_{i}$ in terms of the $g_{j}$. The matrix A can be generated as a byproduct of the computation of G. This is because each S-vector remainder that is added to G in the basic Buchberger algorithm, Theorem (2.11), comes with an expression in terms of the $f_{i}$, computed by division and substitution. However, the matrix A can also be computed in an ad hoc way as in simple examples such as the following.
+
+Suppose, for example, that $m = 1$, so that $M$ is an ideal, say $M = \langle f_1, f_2 \rangle$ in $R = k[x, y]$, where
+
+\[
+f _ {1} = x y + x, \qquad f _ {2} = y ^ {2} + 1.
+\]
+
+Using the lex monomial order with x > y, the reduced Gröbner basis for M consists of
+
+\[
+g _ {1} = x, \qquad g _ {2} = y ^ {2} + 1.
+\]
+
+Then it is easy to check that
+
+\[
+\begin{array}{l} f _ {1} = (y + 1) g _ {1} \\ g _ {1} = - (1 / 2) (y - 1) f _ {1} + (1 / 2) x f _ {2}, \end{array}
+\]
+
+so that
+
+\[
+G = (g _ {1}, g _ {2}) = (f _ {1}, f _ {2}) \left( \begin{array}{c c} - (y - 1) / 2 & 0 \\ x / 2 & 1 \end{array} \right) = F A\tag{3.5}
+\]
+
+% Source PDF p. 237
+
+and
+
+\[
+F = (f _ {1}, f _ {2}) = (g _ {1}, g _ {2}) \left( \begin{array}{c c} y + 1 & 0 \\ 0 & 1 \end{array} \right) = G B.\tag{3.6}
+\]
+
+If we express G in terms of F using the equation G = FA then substitute F = GB on the right, we obtain an equation G = GBA. Similarly, F = FAB. What we have done here is analogous to changing from one basis to another in a vector space, then changing back to the first basis. However, in the general R-module case, it is not necessarily true that AB and BA equal identity matrices of the appropriate sizes. This is another manifestation of the fact that a module need not have a basis over R. For instance, in the example from (3.5) and (3.6) above, we have
+
+\[
+A B = \left( \begin{array}{c c} - (y ^ {2} - 1) / 2 & 0 \\ (x y + x) / 2 & 1 \end{array} \right),
+\]
+
+and
+
+\[
+B A = \left( \begin{array}{c c} - (y ^ {2} - 1) / 2 & 0 \\ x / 2 & 1 \end{array} \right).
+\]
+
+In addition to connecting $F$ with $G$, the matrices $A$ and $B$ also connect the syzygies on $F$ and $G$ in the following ways.
+
+\textbf{(3.7) Lemma.}
+
+a. Let $\mathbf{s} \in R^s$ (a column vector) be an element of $\operatorname{Syz}(\mathbf{g}_1, \ldots, \mathbf{g}_s)$, then the matrix product As is an element of $\operatorname{Syz}(\mathbf{f}_1, \ldots, \mathbf{f}_t)$.
+
+b. Similarly, if $\mathbf{t} \in R^t$ (also a column vector) is an element of $\operatorname{Syz}(\mathbf{f}_1, \ldots, \mathbf{f}_t)$, then $B\mathbf{t} \in R^s$ is an element of $\operatorname{Syz}(\mathbf{g}_1, \ldots, \mathbf{g}_s)$.
+
+c. Each column of the matrix $I_{t} - AB$ also defines an element of $\operatorname{Syz}(\mathbf{f}_1, \ldots, \mathbf{f}_t)$.
+
+\textbf{PROOF.} Take the matrix equation G = FA and multiply on the right by the column vector $\mathbf{s} \in \operatorname{Syz}(\mathbf{g}_{1}, \ldots, \mathbf{g}_{s})$. Since matrix multiplication is associative, we get the equation
+
+\[
+\mathbf {0} = G \mathbf {s} = F A \mathbf {s} = F (A \mathbf {s}).
+\]
+
+Hence As is an element of $\operatorname{Syz}(\mathbf{f}_{1},\ldots,\mathbf{f}_{t})$. Part b is proved similarly, starting from the equation F = GB. Finally, F = FAB implies
+
+\[
+F (I _ {t} - A B) = F - F A B = F - F = 0,
+\]
+
+and part c follows immediately.
+
+Our next result gives the promised solution to the problem of computing syzygies for a general ordered t-tuple $F = (\mathbf{f}_{1}, \ldots, \mathbf{f}_{t})$ of elements of $R^{m}$ (not necessarily a Gröbner basis).
+
+% Source PDF p. 238
+
+\textbf{(3.8) Proposition.} Let $F = (\mathbf{f}_{1}, \ldots, \mathbf{f}_{t})$ be an ordered t-tuple of elements of $R^{m}$, and let $G = (\mathbf{g}_{1}, \ldots, \mathbf{g}_{s})$ be an ordered Gröbner basis for $M = \langle F \rangle$ with respect to any monomial order in $R^{m}$. Let A and B be the matrices introduced above, and let $s_{ij}, 1 \leq i, j, \leq s$ be the basis for $\operatorname{Syz}(\mathbf{g}_{1}, \ldots, \mathbf{g}_{s})$ given by Theorem (3.3) or (3.2). Finally, let $S_{1}, \ldots, S_{t}$ be the columns of the $t \times t$ matrix $I_{t} - AB$. Then
+
+\[
+\operatorname{Syz} \left(\mathbf {f} _ {1}, \dots , \mathbf {f} _ {t}\right) = \langle A \mathbf {s} _ {i j}, \mathbf {S} _ {1}, \dots , \mathbf {S} _ {t} \rangle .
+\]
+
+\textbf{PROOF.} $\langle As_{ij}, S_{1}, \ldots, S_{t} \rangle$ is a submodule of $\operatorname{Syz}(\mathbf{f}_{1}, \ldots, \mathbf{f}_{t})$, so to prove the proposition, we must show that every syzygy on F can be expressed as an R-linear combination of the $As_{ij}$ and the $S_{k}$. To see this, let t be any element of $\operatorname{Syz}(\mathbf{f}_{1}, \ldots, \mathbf{f}_{t})$. By part b of Lemma (3.7), Bt is an element of $\operatorname{Syz}(\mathbf{g}_{1}, \ldots, \mathbf{g}_{s})$. Since the $s_{ij}$ are a Gröbner basis for that module, and hence a generating set for $\operatorname{Syz}(\mathbf{g}_{1}, \ldots, \mathbf{g}_{s})$, there are $a_{ij} \in R$ such that
+
+\[
+B \mathbf {t} = \sum_ {i j} a _ {i j} \mathbf {s} _ {i j}.
+\]
+
+But multiplying both sides by A on the left, this implies
+
+\[
+A B \mathbf {t} = \sum_ {i j} a _ {i j} A \mathbf {s} _ {i j},
+\]
+
+so that
+
+\[
+\begin{array}{l} \mathbf {t} = ((I _ {t} - A B) + A B) \mathbf {t} \\ = (I _ {t} - A B) \mathbf {t} + \sum_ {i j} a _ {i j} A \mathbf {s} _ {i j}. \end{array}
+\]
+
+The first term on the right in the last equation is an R-linear combination of the columns $S_{1},\ldots,S_{t}$ of $(I_{t}-AB)$, hence $t\in\langle A s_{ij},S_{1},\ldots,S_{t}\rangle$. Since this is true for all t, the proposition is proved. \ensuremath{\square}
+
+Note that the hypothesis in Proposition (3.8) above that G is a Gröbner basis is needed only to ensure that the $g_{i}$ generate and that the $s_{ij}$ are a basis for the module of syzygies. More generally, if we have any set of generators for a module M, and a set of generators for the module of syzygies of that set of generators, then we can find a generating set of syzygies on any other generating set of M.
+
+\textbf{(3.9) Corollary.} Let the notation be as above, but assume only that $G = (\mathbf{g}_{1}, \ldots, \mathbf{g}_{s})$ is a set of generators for M and that D is a matrix presenting M, so the columns of D generate $\text{Syz}(\mathbf{g}_{1}, \ldots, \mathbf{g}_{s})$. Then the block matrix
+
+\[
+\left( \begin{array}{c c} A G & I _ {t} - A B \end{array} \right)
+\]
+
+presents M with respect to the generating set $f_{1},\ldots,f_{t}$.
+
+% Source PDF p. 239
+
+\textbf{PROOF.} This follows immediately from the proof of Proposition (3.8) above. We have also seen this result in part c of Exercise 31 in §1. \ensuremath{\square}
+
+As an example of Proposition (3.8), we use the $F, G, A, B$ from (3.5) and (3.6) and proceed as follows. Since
+
+\[
+S (g _ {1}, g _ {2}) = y ^ {2} g _ {1} - x g _ {2} = - x = - g _ {1},
+\]
+
+by Theorem (3.3) we have that
+
+\[
+\mathbf {s} _ {1 2} = \binom{y ^ {2} + 1}{- x}
+\]
+
+generates $\mathrm{Syz}(g_1,g_2)$. Multiplying by $A$ we get
+
+\[
+\begin{array}{c} A \mathbf {s} _ {1 2} = \left( \begin{array}{c c} - (y - 1) / 2 & 0 \\ x / 2 & 1 \end{array} \right) \binom{y ^ {2} + 1}{- x} \\ = \binom{- (y ^ {3} - y ^ {2} + y - 1) / 2}{(x y ^ {2} - x) / 2}. \end{array}
+\]
+\par
+% Source PDF p. 239
+
+\begin{exercise}
+\textbf{Exercise 3.} Verify directly that $As_{12}$ gives a syzygy on $(f_1, f_2)$.
+
+\end{exercise}
+Continuing the example, the columns of $I_{2} - AB$ are
+
+\[
+\mathbf {S} _ {1} = \binom{(y ^ {2} + 1) / 2}{- (x y + x) / 2}, \qquad \mathbf {S} _ {2} = \binom{0}{0}.
+\]
+
+So by the proposition
+
+\[
+\operatorname{Syz} (f _ {1}, f _ {2}) = \langle A \mathbf {s} _ {1 2}, \mathbf {S} _ {1} \rangle .
+\]
+
+This example has another instructive feature as shown in the following exercise.
+\par
+% Source PDF p. 239
+
+\begin{exercise}
+\textbf{Exercise 4.} Show that $As_{12}$ above is actually a multiple of $S_{1}$ by a non-constant element of R. Deduce that $S_{1}$ alone generates $\operatorname{Syz}(f_{1}, f_{2})$, yet $As_{12}$ does not. Compare to Exercise 12.
+
+\end{exercise}
+Hence, the $As_{ij}$ are alone not sufficient to generate the syzygies on F in some cases.
+
+Let us now return to the situation where $M$ is a submodule of $R^m$ and $\mathbf{f}_1, \ldots, \mathbf{f}_t$ and $\mathbf{g}_1, \ldots, \mathbf{g}_s$ are different sets of generators of $M$. At first glance, Corollary (3.9) seems a little asymmetric in that it privileges the $\mathbf{g}$ 's over the $\mathbf{f}$ 's (in Proposition (3.8), this issue does not arise, because it seems sensible to privilege a Gröbner basis over the set of generators from which it was computed). Given presentations for $\text{Syz}(\mathbf{f}_1, \ldots, \mathbf{f}_t)$ and $\text{Syz}(\mathbf{g}_1, \ldots, \mathbf{g}_s)$, Exercise 31 of §1 provides a block matrix which presents
+
+% Source PDF p. 240
+
+M with respect the combined set of generators $f_{1},\ldots,f_{t},g_{1},\ldots,g_{s}$ (and which reduces to the matrices F and G separately). It is worth pausing, and phrasing a result that links the set of syzygies on any two generating sets of the same module M.
+
+\textbf{(3.10) Proposition.} Suppose that $f_{1},\ldots,f_{t}$ and $g_{1},\ldots,g_{s}$ are ordered sets of elements of $R^{m}$ which generate the same module M. Then, there are free R-modules L and $L'$ such that
+
+\[
+\operatorname{Syz} \left(\mathbf {f} _ {1}, \dots , \mathbf {f} _ {t}\right) \oplus L \cong \operatorname{Syz} \left(\mathbf {g} _ {1}, \dots , \mathbf {g} _ {s}\right) \oplus L ^ {\prime}.
+\]
+
+\textbf{PROOF.} We claim that $N = \text{Syz}(\mathbf{f}_{1}, \ldots, \mathbf{f}_{t}, \mathbf{g}_{1}, \ldots, \mathbf{g}_{s})$ is a direct sum of a module isomorphic to $\text{Syz}(\mathbf{f}_{1}, \ldots, \mathbf{f}_{t})$ and a free module. In fact, N is the set of vectors $(c_{1}, \ldots, c_{t}, d_{1}, \ldots, d_{s})^{T} \in R^{t+s}$ such that
+
+\[
+c _ {1} \mathbf {f} _ {1} + \dots + c _ {t} \mathbf {f} _ {t} + d _ {1} \mathbf {g} _ {1} + \dots + d _ {s} \mathbf {g} _ {s} = \mathbf {0}.
+\]
+
+Now consider the submodule $K \subset N$ obtained by taking those elements with all $d_{i} = 0$. Note that K is clearly isomorphic to $\operatorname{Syz}(\mathbf{f}_{1}, \ldots, \mathbf{f}_{t})$. Moreover, since the $f_{j}$ generate M, we can write $g_{i} = \sum a_{ij} f_{j}$. Then, each of the t vectors $\mathbf{n}_{k} = (a_{k1}, \ldots, a_{kt}, 0, \ldots, 0, -1, 0, \ldots, 0)^{T}$, with all terms in the $(t + j)$ th place, $0 < j \leq s$, equal to 0 except the $(t + k)$ th term which is -1, belongs to N. Moreover, the $n_{k}$, $1 \leq k \leq t$, are clearly linearly independent, so they generate a free submodule of N, which we will call L. Clearly $K \cap L = \emptyset$. To see that $N = K + L$, suppose that we have an element $(c_{1}, \ldots, c_{t}, d_{1}, \ldots, d_{s})^{T} \in N$. Then
+
+\[
+\begin{array}{l} \mathbf {0} = c _ {1} \mathbf {f} _ {1} + \dots + c _ {t} \mathbf {f} _ {t} + d _ {1} \mathbf {g} _ {1} + \dots + d _ {s} \mathbf {g} _ {s} \\ \quad = c _ {1} \mathbf {f} _ {1} + \dots + c _ {t} \mathbf {f} _ {t} + d _ {1} \sum a _ {i j} \mathbf {f} _ {j} + \dots + d _ {s} \sum a _ {s j} \mathbf {f} _ {j} \\ \quad = \sum_ {i} (c _ {i} + \sum_ {j} d _ {j} a _ {j i}) \mathbf {f} _ {i}, \end{array}
+\]
+
+so that
+
+\[
+\begin{array}{l} (c _ {1}, \ldots , c _ {t}, d _ {1}, \ldots , d _ {s}) ^ {T} + \sum d _ {j} \mathbf {n} _ {j} \\ = (c _ {1} + \sum_ {j} d _ {j} a _ {j 1}, \ldots , c _ {t} + \sum_ {j} d _ {j} a _ {j t}, 0, \ldots , 0) ^ {T}, \end{array}
+\]
+
+which belongs to $K$. This proves the claim. Similarly, we show that $N$ is a direct sum of $\operatorname{Syz}(\mathbf{g}_1, \ldots, \mathbf{g}_s)$ and the result follows.
+
+Modules which become isomorphic after addition of free modules are often called equivalent. The proposition shows that any two modules of syzygies on any different sets of generators of the same module are equivalent. We leave it as an exercise to show that any modules of syzygies on equivalent modules are equivalent.
+
+% Source PDF p. 241
+
+As an application, we will develop a syzygy-based algorithm for computing ideal and submodule intersections. For ideals, this method is more efficient than the elimination-based algorithm given in Chapter 1, §3, Exercise 11. We start with the ideal case. The following statement gives a connection between the intersection $I \cap J$ and syzygies on a certain collection of elements of $R^2$.
+
+\textbf{(3.11) Proposition.} Let $I = \langle f_{1}, \ldots, f_{t} \rangle$ and $J = \langle g_{1}, \ldots, g_{s} \rangle$ be ideals in R. A polynomial $h_{0} \in R$ is an element of $I \cap J$ if and only if $h_{0}$ appears as the first component in a syzygy
+
+\[
+(h _ {0}, h _ {1}, \ldots , h _ {t}, h _ {t + 1}, \ldots , h _ {t + s}) ^ {T} \in R ^ {s + t + 1}
+\]
+
+in the module
+
+\[
+S = \operatorname{Syz} (\mathbf {v} _ {0}, \mathbf {v} _ {1}, \dots , \mathbf {v} _ {t}, \mathbf {v} _ {t + 1}, \dots , \mathbf {v} _ {s + t})
+\]
+
+where
+
+\[
+\mathbf {v} _ {0} = \binom{1}{1}, \mathbf {v} _ {1} = \binom{f _ {1}}{0}, \ldots , \mathbf {v} _ {t} = \binom{f _ {t}}{0},
+\]
+
+\[
+\mathbf {v} _ {t + 1} = \binom{0}{g _ {1}}, \ldots , \mathbf {v} _ {s + t} = \binom{0}{g _ {s}}
+\]
+
+in $R^2$.
+
+\textbf{PROOF.} Suppose that
+
+\[
+\mathbf {0} = h _ {0} \mathbf {v} _ {0} + h _ {1} \mathbf {v} _ {1} + \dots + h _ {t} \mathbf {v} _ {t} + h _ {t + 1} \mathbf {v} _ {t + 1} + \dots + h _ {s + t} \mathbf {v} _ {s + t}.
+\]
+
+From the first components, we obtain an equation
+
+\[
+0 = h _ {0} + h _ {1} f _ {1} + \dots + h _ {t} f _ {t} + 0 + \dots + 0,
+\]
+
+so $h_0 \in \langle f_1, \ldots, f_t \rangle = I$. Similarly from the second components, $h_0 \in \langle g_1, \ldots, g_s \rangle = J$. Hence $h_0 \in I \cap J$.
+
+On the other hand, in Exercise 7 below, you will show that every $h_0 \in I \cap J$ appears as the first component in some syzygy on the $\mathbf{v}_0, \ldots, \mathbf{v}_{s+t}$.
+\par
+% Source PDF p. 241
+
+\begin{exercise}
+\textbf{Exercise 5.} Show that Proposition (3.11) extends to submodules $M, N \subset R^m$ in the following way. Say $M = \langle \mathbf{f}_1, \ldots, \mathbf{f}_t \rangle$, $N = \langle \mathbf{g}_1, \ldots, \mathbf{g}_s \rangle$ where now the $\mathbf{f}_i, \mathbf{g}_j \in R^m$. In $R^{2m}$, consider the vectors $\mathbf{v}_{01}, \ldots, \mathbf{v}_{0m}$, where $\mathbf{v}_{0i}$ is formed by concatenating two copies of the standard basis vector $\mathbf{e}_i \in R^m$ to make a vector in $R^{2m}$. Then take $\mathbf{v}_1, \ldots, \mathbf{v}_t$, where $\mathbf{v}_i$ is formed by appending $m$ zeros after the components of $\mathbf{f}_i$, and $\mathbf{v}_{t+1}, \ldots, \mathbf{v}_{t+s}$, where $\mathbf{v}_{t+j}$ is formed by appending $m$ zeroes before the components of $\mathbf{g}_j$. Show that the statement of Proposition (3.11) goes over to this setting in the following way: $(\mathbf{h}_{01}, \ldots, \mathbf{h}_{0m})^T \in M \cap N$ if and only if the $\mathbf{h}_{01}, \ldots, \mathbf{h}_{0m}$ appear as the first $m$ components in a syzygy in the module
+
+% Source PDF p. 242
+
+\[
+\mathrm{Syz} (\mathbf {v} _ {0 1}, \dots , \mathbf {v} _ {0 m}, \mathbf {v} _ {1}, \dots , \mathbf {v} _ {t}, \mathbf {v} _ {t + 1}, \dots , \mathbf {v} _ {s + t})
+\]
+
+in $R^{n+t+s}$.
+\end{exercise}
+\par
+% Source PDF p. 242
+
+\begin{exercise}
+\textbf{Exercise 6.}
+
+a. Using Propositions (3.8) and (3.11) and the previous exercise, develop an algorithm for computing a set of generators for $M \cap N$.
+
+b. In the ideal case $(m = 1)$, show that if a POT extension of a monomial order > on R is used and G is a Gröbner basis for the syzygy module S from Proposition (3.11), then the first components of the vectors in G give a Gröbner basis for $I \cap J$ with respect to >.
+
+\end{exercise}
+Macaulay 2 has a built-in command syz for computing the module of syzygies on the columns of a matrix using the method developed here. For instance, with the matrix
+
+\[
+M = \left( \begin{array}{c c c} a ^ {2} + b ^ {2} & a ^ {3} - 2 b c d & a - b \\ c ^ {2} - d ^ {2} & b ^ {3} + a c d & c + d \end{array} \right),
+\]
+
+from the examples in §2, we could use: syz M to compute syzygies. Note: this produces a set of generators for the syzygies on the columns of the original matrix M, not the Gröbner basis for the module they generate. Try it! Your output should be:
+
+\begin{Verbatim}[fontsize=\small,breaklines,breakanywhere]
+i7 : syz M
+\end{Verbatim}
+
+\begin{Verbatim}[fontsize=\small,breaklines,breakanywhere]
+o7 = {2} | -ab3+b4+a3c+a3d-a2cd+abcd-2bc2d-2bcd2
+{3} | -a2c-b2c+ac2-bc2-a2d-b2d-ad2+bd2
+{1} | a2b3+b5-a3c2+a3cd+ab2cd+2bc3d+a3d2-2bcd3
+\end{Verbatim}
+
+\begin{Verbatim}[fontsize=\small,breaklines,breakanywhere]
+3 1
+o7 : Matrix R <--- R
+\end{Verbatim}
+
+One can also use Singular (or CoCoA or CALI) to compute modules of syzygies. To do this in Singular define R and M as in Exercise 9 of §2, we enter $\mathbf{syz}(\mathbb{M})$; at the prompt >. Depending on how wide your screen size is set, your output will be:
+
+\begin{Verbatim}[fontsize=\small,breaklines,breakanywhere]
+> syz(M);
+_[1]=a2b3*gen(3)+b5*gen(3)+a3c2*gen(3)+a3cd*gen(3)+ab2cd*gen(3)+2bc3d*gen(3)+a3d2*gen(3)-2bcd3*gen(3)-ab3*gen(1)+b4*gen(1)+a3c*gen(1)+a3d*gen(1)-a2cd*gen(1)+abcd*gen(1)-2bc2d*gen(1)-2bcd2*gen(1)-a2c*gen(2)-b2c*gen(2)+ac2*gen(2)-bc2*gen(2)-a2d*gen(2)-b2d*gen(2)-ad2*gen(2)+bd2*gen(2)
+\end{Verbatim}
+
+Note that Singular uses the notation $\text{gen}(1)$, $\text{gen}(2)$, ... to refer to the module elements $e_{1}$, $e_{2}$, ... There are a range of options for formatting output. To get output in a format closer to that given by Macaulay 2 above, change the ordering on the module to POT, upward. That is, define the ring $R$ using the command
+
+% Source PDF p. 243
+
+\[
+\text { ring   } R = 0, (a, b, c, d), (c, d p);
+\]
+
+Try it.
+\par
+

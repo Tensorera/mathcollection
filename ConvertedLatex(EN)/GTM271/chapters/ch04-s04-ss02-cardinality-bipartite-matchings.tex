@@ -1,0 +1,30 @@
+\subsection*{4.4.2 Cardinality Bipartite Matchings}\addcontentsline{toc}{subsection}{4.4.2 Cardinality Bipartite Matchings}
+% Source PDF p. 160
+
+We now describe an algorithm for finding a maximum cardinality matching in a bipartite graph $G = (V, E)$. Let the two sides of the bipartition be the sets U and W. Let M be a matching in G. We construct the following
+
+% Source PDF p. 161
+
+auxiliary digraph (with respect to M). Let $D_{M} = (V, A_{M})$ be the digraph with the same nodeset as G, where the arcs in $A_{M}$ are obtained by orienting the edges in E from U to W if they do not belong to M, and from W to U otherwise. That is, $A_{M} := \overrightarrow{A}_{M} \cup \overleftarrow{A}_{M}$, where
+
+\[
+\overrightarrow {A} _ {M} := \{u v: u \in U, v \in W, u v \in E \setminus M \}, \quad \overleftarrow {A} _ {M} := \{v u: u \in U, v \in W, u v \in M \}.\tag{4.15}
+\]
+
+To simplify notation, we identify any arc in $A_{M}$ with the corresponding edge in E.
+
+Let S denote the set of nodes of U that are not covered by M, and let T be the set of nodes of W not covered by M. Observe that, if P is an M-augmenting path in G, then P has odd length, thus one endnode of P is in S and the other in T. Also, since the edges of P alternate between edges in M and edges in $E \setminus M$, it follows from the construction of $D_{M}$ that P is a directed path in $D_{M}$ from a node in S to a node in T. Conversely, if P is a directed path in $D_{M}$ from a node in S to a node in T, it follows similarly that P is an M-augmenting path. Thus, the problem of finding an M-augmenting path in G amounts to determining if there exists a directed path in $D_{M}$ from a node in S to a node in T, which can be achieved by any algorithm to explore a digraph (such as, for example, breadth-first search or depth-first search).
+
+\par\noindent\makebox[\linewidth]{\includegraphics[width=.65\linewidth,height=.32\textheight,keepaspectratio]{images/bb8362dcad319333b1ea3082a57b62f4d697c96b074c7cfb07d00011f6bc9d49.jpg}}\par\nobreak
+
+\textbf{Figure 4.4:} Transformation of bipartite matching into maximum flow
+
+One can also solve the maximum cardinality matching problem in a bipartite graph by transforming it into a maximum flow problem (Fig. 4.4). Let $G = (V, E)$ be a bipartite graph and let $U$ and $W$ be the two sides of the bipartition. Define the digraph $D = (V', A)$ as follows:
+
+\[
+V ^ {\prime} := V \cup \{s, t \}, \quad A := \{s u: u \in U \} \cup \{u w: u \in U, w \in W, u w \in E \} \cup \{w t: w \in W \}.
+\]
+
+For $e \in A$, define capacity $c_e = 1$ if $s$ or $t$ belongs to $e$ and $c_e = \infty$ otherwise. Since $\delta^{-}(u) = \{su\}$ for every $u \in U$, $\delta^{+}(w) = \{wt\}$ for every $w \in W$ and $c_{e} = 1$ if $s$ or $t$ belongs to $e$, it follows that an integral $s, t$ -flow $x$ is a 0,1 vector, the set $M := \{e \in E : x_{e} = 1\}$ is a matching of $G$, and $\text{val}(x) = |M|$.
+\par
+

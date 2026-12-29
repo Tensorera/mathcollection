@@ -1,0 +1,94 @@
+\section*{10.1 The Continued Fraction Method}\addcontentsline{toc}{section}{10.1 The Continued Fraction Method}
+% Source PDF p. 489
+
+We will start this survey of modern factoring methods by the continued fraction factoring algorithm (CFRAC). Although superseded by better methods, it is important for two reasons. First, because it was historically the first algorithm which is asymptotically of sub-exponential running time (although this is only a heuristic estimate and was only realized later), and also because in the late 60's and 70's it was the main factoring method in use. The second reason is that it shares a number of properties with more recent factoring methods: it finds a large number of congruences modulo N, and the last step consists in Gaussian elimination over the field Z/2Z. Since the ideas underlying it are fairly simple, it is also a natural beginning.
+
+The main idea of CFRAC, as well as the quadratic sieve algorithm (Section 10.4) or the number field sieve (Section 10.5), is to find integers x and y such that
+
+\[
+\fitformula{x ^ {2} \equiv y ^ {2} \pmod {N}, \quad x \not \equiv \pm y \pmod {N}.}
+\]
+
+Since $x^{2} - y^{2} = (x - y)(x + y)$, it is clear that the $\gcd(N, x + y)$ will be a non-trivial factor of $N$.
+
+Now finding randomly such integers x and y is a hopeless task. The trick, common to the three factoring methods mentioned above, is to find instead congruences of the form
+
+\[
+\fitformula{x _ {k} ^ {2} \equiv (- 1) ^ {e _ {0 k}} p _ {1} ^ {e _ {1 k}} p _ {2} ^ {e _ {2 k}} \dots p _ {m} ^ {e _ {m k}} \pmod {N}}
+\]
+
+% Source PDF p. 490
+
+where the $p_{i}$ are “small” prime numbers. If we find sufficiently many such congruences, by Gaussian elimination over Z/2Z we may hope to find a relation of the form
+
+\[
+\fitformula{\sum_ {1 \leq k \leq n} \epsilon_ {k} (e _ {0 k}, \dots , e _ {m k}) \equiv (0, \dots , 0) \pmod {2}}
+\]
+
+where $\epsilon = 0$ or 1, and then if
+
+\[
+\fitformula{x = \prod_ {1 \leq k \leq n} x _ {k} ^ {\epsilon_ {k}}, \quad y = (- 1) ^ {v _ {0}} p _ {1} ^ {v _ {1}} \dots p _ {m} ^ {v _ {m}}}
+\]
+
+where $\sum_{k}\epsilon_{k}(e_{0k},\cdots,e_{mk})=2(v_{0},\cdots,v_{m})$, it is clear that we have $x^{2}\equiv y^{2}$ (mod N). This splits N if, in addition $x\not\equiv\pm y$ (mod N), condition which will usually be satisfied.
+
+The set of primes $p_{i}$ (for $1 \leq i \leq m$) which are chosen to find the congruences is called the factor base. We will see in each of the factoring methods how to choose it in an optimal manner. These methods differ mainly in the way they generate the congruences.
+
+The CFRAC method, stemming from ideas of Legendre, Kraitchik, Lehmer and Powers, and developed for computer use by Brillhart and Morrison ([BriMor]), consists in trying to find small values of t such that $x^{2} \equiv t \pmod{N}$ has a solution. In that case, since t is small, it has a reasonably good chance of being a product of the primes of our factor base, thus giving one of the sought for congruences.
+
+Now if t is small and $x^{2} \equiv t \pmod{N}$, we can write $x^{2} = t + kd^{2}N$ for some k and d, hence $(x/d)^{2} - kN = t/d^{2}$ will be small. In other words, the rational number x/d is a good approximation to the quadratic number $\sqrt{kN}$. Now it is well known (and easy, see [H-W]) that continued fraction expansions of real numbers give good (and in a certain sense the best) rational approximations. This is the basic idea behind CFRAC. We compute the continued fraction expansion of kN for a number of values of k. This gives us good rational approximations P/Q, say, and we then try to factor the corresponding integer $t = P^{2} - Q^{2}kN$ (which will be not too large) on our factor base. If we succeed, we will have a new congruence.
+
+Now from Section 5.7, we know that it is easy to compute the continued fraction expansion of a quadratic number, using no real approximations, but only rather simple integer arithmetic. Note that although we know that the expansion will be ultimately periodic (in fact periodic after one term in the case of $\sqrt{kN}$), this is completely irrelevant for us since, except for very special numbers, we will never compute the expansion on a whole period or even a half period. The main point which I stress again is that the expansion can be computed simply, in contrast with more general numbers.
+
+The formulas of Sections 5.6 and 5.7, adapted to our situation, are as follows. Let $\tau = (-U + \sqrt{D}) / 2V$ be a quadratic number in the interval $[0,1]$ with $4V|U^2 - D$ and $V > 0$ (hence $|U| < \sqrt{D}$). We have
+
+% Source PDF p. 491
+
+\[
+\fitformula{1 / \tau = \frac {2 V (U + \sqrt {D})}{D - U ^ {2}} = \frac {U + \sqrt {D}}{2 V ^ {\prime}}}
+\]
+
+where $V' = (D - U^2) / (4V)$ is a positive integer. Hence, if we set
+
+\[
+\fitformula{a = \left\lfloor \frac {1}{\tau} \right\rfloor = \left\lfloor \frac {U + \sqrt {D}}{2 V ^ {\prime}} \right\rfloor ,}
+\]
+
+then
+
+\[
+\fitformula{\frac {- U + \sqrt {D}}{2 V} = \frac {1}{a + \frac {- U ^ {\prime} + \sqrt {D}}{2 V ^ {\prime}}} = \frac {1}{a + \tau^ {\prime}}}
+\]
+
+with $U' = U - 2aV'$. Clearly $\tau' \in [0, 1[$, and since $4VV' = D - U^2 \equiv D - U'^2 \pmod{4V'}$ the conditions on $(U, V)$ are also satisfied for $(U', V')$ hence the process can continue. Thus we obtain the continued fraction expansion of our initial $\tau$.
+
+Note we have simply repeated the proof of Proposition 5.6.6 (2) that if a quadratic form $f = (V, U, (U^2 - D) / (4V)$ is reduced, then $\rho(f)$ is also reduced. In addition, Proposition 5.6.3 tells us that we will always have $U$ and $V$ less than $\sqrt{D}$ if we start with a reduced form. This will be the case for the form corresponding to the quadratic number $\tau = \sqrt{D} - \lfloor \sqrt{D} \rfloor$. If we denote by $a_n$ (resp $U_n, V_n, \tau_n$), the different quantities $a, U, V$ and $\tau$ occurring in the above process, we have, with the usual notation of continued fractions
+
+\[
+\fitformula{\sqrt {D} = [ a _ {0}, a _ {1}, a _ {2}, \dots , a _ {n} + \tau_ {n} ]}
+\]
+
+where we have set $a_0 = \lfloor \sqrt{D} \rfloor$. Hence, if we set
+
+\[
+\fitformula{[ a _ {0}, a _ {1}, \dots , a _ {n} ] = \frac {P _ {n}}{Q _ {n}},}
+\]
+
+we have the usual recursions
+
+\[
+\fitformula{(P _ {n + 1}, Q _ {n + 1}) = a _ {n + 1} (P _ {n}, Q _ {n}) + (P _ {n - 1}, Q _ {n - 1})}
+\]
+
+with $(P_{-1}, Q_{-1}) = (1, 0)$, $(P_0, Q_0) = (a_0, 1)$.
+
+Returning to our factoring process, we apply this continued fraction algorithm to D = kN for squarefree values of k such that $kN \equiv 0$ or 1 (mod 4). Then $P_{n}/Q_{n}$ will be a good rational approximation to $\sqrt{kN}$, hence $t = P_{n}^{2} - Q_{n}^{2}kN$ will not be too large (more precisely $|t| < 2\sqrt{kN}$, see Proposition 5.7.3), and we can try to factor it on our factor base. For every success, we obtain a congruence
+
+\[
+\fitformula{x ^ {2} \equiv (- 1) ^ {e _ {0}} p _ {1} ^ {e _ {1}} p _ {2} ^ {e _ {2}} \dots p _ {m} ^ {e _ {m}} \pmod {N}}
+\]
+
+as above, and as already explained, once we have obtained at least $m + 2$ such congruences then by Gaussian elimination over Z/2Z we can obtain a congruence $x^{2} \equiv y^{2} \pmod{N}$, and hence (usually) a non-trivial splitting of $N$.
+\par
+

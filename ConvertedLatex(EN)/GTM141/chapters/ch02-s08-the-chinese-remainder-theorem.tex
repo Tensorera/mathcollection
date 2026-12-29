@@ -1,0 +1,76 @@
+\section*{2.8 The Chinese Remainder Theorem}\addcontentsline{toc}{section}{2.8 The Chinese Remainder Theorem}
+% Source PDF p. 132
+
+One of the stepping stones towards improved versions of many polynomial algorithms is the Chinese remainder theorem (CRT). Although we will not pursue these improvements here, we give the CRT here because it is a classic of number theory and algebra. Furthermore, we will later use Gröbner bases to obtain a Chinese remainder theorem in multivariate polynomial rings (Proposition 6.23). Since the CRT is classically a result on integer division with remainder, we use the congruence notation explained at the end of Section 1.5. Applied to the integers, the CRT states that one can always find an integer that leaves prescribed remainders upon division by each one out of a set of prescribed, pairwise relatively prime integers.
+\par
+% Source PDF p. 133
+
+\noindent\textbf{Theorem 2.105} (CHINESE REMAINDER THEOREM) Let $R$ be a PID. Assume that $m_1, \ldots, m_k \in R$ are pairwise relatively prime and $r_1, \ldots, r_k \in R$. Then the system
+
+\[
+\fitformula{x \equiv r _ {i} \bmod m _ {i} \quad (1 \leq i \leq k)}
+\]
+
+of congruences has a solution $a \in R$. The set of all solutions equals the residue class $a + mR$, where $m = m_{1} \cdot \cdots \cdot m_{k}$. If R is a computable Euclidean domain, then the solution can be effectively computed.
+
+\noindent\textit{Proof} We set, for $1 \leq i \leq k$,
+
+\[
+\fitformula{n_{i} = \prod_{\substack{1\leq j\leq k\\ j\neq i}}m_{j}.}
+\]
+
+We have $\gcd(n_i, m_i) = 1$ by Lemma 1.88, and thus there must exist $s_i$, $t_i \in R$ with $1 = s_i n_i + t_i m_i$ for $1 \leq i \leq k$. We set
+
+\[
+\fitformula{a = \sum_ {j = 1} ^ {k} n _ {j} s _ {j} r _ {j}.}
+\]
+
+It is easy to see from the definitions of $n_{i}$ and $s_{i}$ that $n_{j} \equiv 0 \mod m_{i}$ and $n_{i}s_{i} \equiv 1 \mod m_{i}$ for $1 \leq j, i \leq k$ with $j \neq i$. We thus obtain
+
+\[
+\fitformula{a \equiv \sum_ {j = 1} ^ {k} n _ {j} s _ {j} r _ {j} \equiv n _ {i} s _ {i} r _ {i} \equiv r _ {i} \mod m _ {i}}
+\]
+
+for $1 \leq i \leq k$ as desired. If $b \in a + mR$, then obviously $b \in a + m_iR$ and thus
+
+\[
+\fitformula{b \equiv a \equiv r _ {i} \mod m _ {i} \quad \text { for } \quad 1 \leq i \leq k.}
+\]
+
+Conversely, assume that $b \in R$ satisfies $b \equiv r_i \mod m_i$ for $1 \leq i \leq k$. Then
+
+\[
+\fitformula{b - a \in \bigcap_ {i = 1} ^ {k} m _ {i} R,}
+\]
+
+and the latter ideal equals mR by Proposition 1.89, so $b \in a + mR$. Inspection of the above proof shows that if R is a computable Euclidean ring, then a can be effectively computed. $□$
+\par
+% Source PDF p. 134
+
+\noindent\textbf{Corollary 2.106} Let R be a PID, assume that $m_{1}, \ldots, m_{k} \in R$ are pairwise relatively prime, and set $m = m_{1} \cdot \cdots \cdot m_{k}$. Then the map
+
+\[
+\fitformula{\begin{array}{r r c l} \varphi : & R / \mathrm{Id} (m) & \longrightarrow & R / \mathrm{Id} (m _ {1}) \times \dots \times R / \mathrm{Id} (m _ {k}) \\ & a + \mathrm{Id} (m) & \longmapsto & (a + \mathrm{Id} (m _ {1}), \ldots , a + \mathrm{Id} (m _ {k})) \end{array}}
+\]
+
+is well-defined, and it is an isomorphism of rings.
+
+\noindent\textit{Proof} If we apply the homomorphism theorem to the homomorphism of Lemma 1.116 and observe that
+
+\[
+\fitformula{\bigcap_ {i = 1} ^ {k} m _ {i} R = m R,}
+\]
+
+then we see that $\varphi$ is a well-defined embedding of rings. Surjectivity of $\varphi$ is precisely the statement of the Chinese remainder theorem. $□$
+\par
+% Source PDF p. 134
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 2.107} Show that the Lagrange interpolation method of the proof of Proposition 2.98 is actually an application of the CRT in K[X]. (Hint: Take $r_{i} = b_{i}$ and $m_{i} = (X - a_{i})$.)
+
+\end{exercise}
+
+Very roughly speaking, the CRT is applied in practice as follows. One wishes to do some computation with polynomials with coefficients in Z. Moreover, it is known that for the particular input in question, all integer coefficients that occur in the output have absolute value less than some bound $B \in N$. (Obtaining such bounds is mathematically hard, but it is often possible.) One then performs the entire algorithm modulo p for a couple of different primes p whose product m exceeds 2B. The Chinese remainder theorem provides a way to combine these solutions modulo the primes p to a solution modulo m. Now if one chooses representatives of residue classes to be between -m/2 and m/2, then one may conclude from m > 2B that these are the actual coefficients in Z of the output. A similar technique may be applied with Z replaced by Q[X] and the prime numbers p replaced by linear polynomials X - q with pairwise different $q \in Q$.
+\par
+

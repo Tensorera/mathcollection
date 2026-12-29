@@ -1,0 +1,238 @@
+\chapter*{Chapter 3 Formal Proofs}\addcontentsline{toc}{chapter}{Chapter 3 Formal Proofs}\markboth{Chapter 3 Formal Proofs}{Chapter 3 Formal Proofs}
+% Source PDF p. 57
+
+A priori, to show $\Gamma \models \phi$ we must examine all structures $\mathcal{M}$ and all assignments $\sigma : V \to M$ where $\mathcal{M} \models_{\sigma} \Gamma$ and show that $\mathcal{M} \models_{\sigma} \phi$. This is in general an impossible task. If our language is countable, then the Downward Löwenheim–Skolem Theorem 2.19 tell us it would be enough to check all countable models, but this is still implausible.
+
+In mathematical practice, when we show, say, that $\phi$ is a logical consequence of the axioms for groups, we give a proof of $\phi$ using only the group axioms. But what exactly constitutes a proof and does the notion of proof completely capture the notion of logical consequence? We will address these question in this chapter and the next.
+
+We begin by giving one example of a formal proof system. $^{1}$ We will write $\Gamma \vdash \phi$ if there is a formal proof of $\phi$ from $\Gamma$. Provability will be a purely syntactic notion. We will give rules for manipulating formal expressions which we will hope capture the semantic notion of logical consequence.
+
+There are a number of properties that would be desirable in a proof system.
+
+\noindent\textbullet\enspace Soundness: If $\Gamma \vdash \phi$, then $\Gamma \models \phi$.
+
+Anything that is provable is a logical consequence. We only want our proof system to prove things that are necessarily true.
+
+\noindent\textbullet\enspace Completeness: If $\Gamma \models \phi$, then $\Gamma \vdash \phi$. Every logical consequence is provable.
+
+\noindent\textbullet\enspace Finiteness: Proofs should be finite objects.
+
+\noindent\textbullet\enspace Checkability: It should be easy to check that a purported proof is a proof. For example, it should be possible to program a computer to check that a proof is correct.
+
+\footnotetext[1]{There are many possible choices for a proof system. The system we have chosen is one where it is fairly easy to write proofs and not too difficult to analyze them.}
+
+% Source PDF p. 58
+
+While it might not be easy to find a proof, if an alleged proof is handed to us, it should be routine to tell that this is an acceptable proof.
+
+It will be easy to show that our system is sound and that proofs are finite and checkable. Gödel's Completeness Theorem, which we will prove in the next chapter, is the remarkable fact that our system is complete and the syntactic notion of formal proof completely captures the semantic notion of logical consequence.
+\par
+% Source PDF p. 58
+
+\noindent\textbf{Definition 3.1} A proof will be a finite sequence of assertions of the form
+
+\[
+\begin{array}{l l} 1. & \Gamma_ {1} \vdash \phi_ {1} \\ 2. & \Gamma_ {2} \vdash \phi_ {2} \\ \vdots & \vdots \\ n. & \Gamma_ {n} \vdash \phi_ {n} \end{array}
+\]
+
+where each $\Gamma_{i}$ is a finite set of formulas (possibly empty), $\phi_{i}$ is a formula and each assertion $\Gamma_{i} \vdash \phi_{i}$ can be derived from the assertions $\Gamma_{1} \vdash \phi_{1}, \ldots, \Gamma_{i-1} \vdash \phi_{i-1}$ by one of the inference rules that we will shortly describe.
+
+We think of “$\Gamma\vdash\phi$ ” as the assertion that “$\phi$ is derivable from $\Gamma$ ”. We will write $\Gamma,\psi\vdash\phi$ to abbreviate $\Gamma\cup\{\psi\}\vdash\phi$.
+
+Our inference rules will have the form
+
+\[
+\frac {\Gamma_ {1} \vdash \phi_ {1} \ldots \Gamma_ {n} \vdash \phi_ {n}}{\Delta \vdash \psi .}
+\]
+
+This means that if, at earlier stages, we have established
+
+\[
+\Gamma_ {1} \vdash \phi_ {1}, \Gamma_ {2} \vdash \phi_ {2}, \dots \text { and } \Gamma_ {n} \vdash \phi_ {n},
+\]
+
+then we can conclude that $\Delta \vdash \psi$.
+
+We begin to give the rules of our proof calculus. We will assume that all formulas are built using only the connectives $\neg$ and $\vee$ and the existential quantifier $\exists$.
+
+Structural Rules
+
+S1. (Assumption) If $\phi \in \Gamma$, then
+
+\[
+\Gamma \vdash \phi
+\]
+
+S2. (Monotonicity) If $\Gamma \subseteq \Delta$, then
+
+\[
+\frac {\Gamma \vdash \phi}{\Delta \vdash \phi}
+\]
+
+% Source PDF p. 59
+
+S3. (Proof by Cases)
+
+\[
+\frac {\Gamma , \psi \vdash \phi \quad \Gamma , \neg \psi \vdash \phi}{\Gamma \vdash \phi}
+\]
+
+Connective Rules
+
+C1. (Contradiction Rule)
+
+\[
+\frac {\Gamma , \neg \phi \vdash \psi \quad \Gamma , \neg \phi \vdash \neg \psi}{\Gamma \vdash \phi}
+\]
+
+C2. (Left $\vee$-rule)
+
+\[
+\frac {\Gamma , \phi \vdash \theta \quad \Gamma , \psi \vdash \theta}{\Gamma , (\phi \vee \psi) \vdash \theta}
+\]
+
+C3. (Right V-rules)
+
+\[
+\frac {\Gamma \vdash \phi}{\Gamma \vdash (\phi \lor \psi)} \qquad \frac {\Gamma \vdash \phi}{\Gamma \vdash (\psi \lor \phi)}
+\]
+
+Before giving the inference rules for quantifiers and equality we give some sample derivations and prove some useful inference rules which are consequences of the rules above.
+\par
+% Source PDF p. 59
+
+\noindent\textbf{Example 3.2} $\vdash (\phi \lor \neg \phi)$
+
+1. $\phi \vdash \phi$ S1
+
+2. $\phi \vdash (\phi \lor \neg \phi)$ C3
+
+3. $\neg \phi \vdash \neg \phi$ S1
+
+4. $\neg\phi\vdash(\phi\lor\neg\phi)$ C3
+
+5. $\vdash (\phi \lor \neg \phi)$ S3
+\par
+% Source PDF p. 59
+
+\noindent\textbf{Example 3.3} $\neg\neg\phi\vdash\phi$
+
+1. $\neg\neg\phi,\neg\phi\vdash\neg\neg\phi$ S1
+
+2. $\neg\neg\phi,\neg\phi\vdash\neg\phi$ S1
+
+3. $\neg\neg\phi\vdash\phi$ C1
+\par
+% Source PDF p. 60
+
+\noindent\textbf{Lemma 3.4} (Second Contradiction Rule)
+
+\[
+\frac {\Gamma \vdash \psi \quad \Gamma \vdash \neg \psi}{\Gamma \vdash \phi}
+\]
+
+\noindent\textit{Proof}
+
+1. $\Gamma \vdash \psi$
+
+Premise
+
+2. $\Gamma, \neg \phi \vdash \psi$
+
+3. $\Gamma \vdash \neg \psi$
+
+Premise
+
+4. $\Gamma, \neg \phi \vdash \neg \psi$ S2
+
+5. $\Gamma \vdash \phi$ C1
+\par
+% Source PDF p. 60
+
+\noindent\textbf{Lemma 3.5} (Chain Rule)
+
+\[
+\frac {\Gamma \vdash \phi \quad \Gamma , \phi \vdash \psi}{\Gamma \vdash \psi}
+\]
+
+\noindent\textit{Proof}
+
+1. $\Gamma \vdash \phi$ Premise
+
+2. $\Gamma, \neg \phi \vdash \phi$ S2
+
+3. $\Gamma, \neg \phi \vdash \neg \phi$ S1
+
+4. $\Gamma, \neg \phi \vdash \psi$ Apply Lemma 3.4 to 2,3
+
+5. $\Gamma, \phi \vdash \psi$ Premise
+
+6. $\Gamma \vdash \psi$ Apply S3 to 4,5
+
+Having proved the Second Contradiction Rule, we are now free to use it as if it was an inference rule. Of course, any proof that we write using the Second Contradiction Rule, we could rewrite using just the basic rules of our system
+\par
+% Source PDF p. 60
+
+\noindent\textbf{Lemma 3.6} (Contraposition)
+
+\[
+\frac {\Gamma , \phi \vdash \psi}{\Gamma , \neg \psi \vdash \neg \phi}
+\]
+
+% Source PDF p. 61
+
+\noindent\textit{Proof}
+
+1. $\Gamma, \phi \vdash \psi$ Premise
+
+2. $\Gamma, \neg \psi, \phi \vdash \psi$ S2
+
+3. $\Gamma, \neg \psi, \phi \vdash \neg \psi$ S1
+
+4. $\Gamma, \neg \psi, \phi \vdash \neg \phi$ Apply Lemma 3.4 to 2,3
+
+5. $\Gamma, \neg \psi, \neg \phi \vdash \neg \phi$ S1
+
+6. $\Gamma, \neg \psi \vdash \neg \phi$ Apply S3 to 4,5
+\par
+% Source PDF p. 61
+
+\begin{exercise}
+
+\noindent\textbf{Exercise 3.7} We can similarly prove the following versions of the contraposition law.
+
+\[
+\frac {\Gamma , \neg \phi \vdash \neg \psi}{\Gamma , \psi \vdash \phi} \qquad \frac {\Gamma , \neg \phi \vdash \psi}{\Gamma , \neg \psi \vdash \phi} \qquad \frac {\Gamma , \phi \vdash \neg \psi}{\Gamma , \psi \vdash \neg \phi}
+\]
+
+\end{exercise}
+\par
+% Source PDF p. 61
+
+\noindent\textbf{Lemma 3.8} (Modus Ponens)
+
+\[
+\frac {\Gamma \vdash (\phi \to \psi) \quad \Gamma \vdash \phi}{\Gamma \vdash \psi}
+\]
+
+\noindent\textit{Proof} Recall that $(\phi \to \psi)$ is an abbreviation for $(\neg \phi \lor \psi)$.
+
+1. $\Gamma \vdash \phi$ Premise
+
+2. $\Gamma, \neg \phi \vdash \phi$ S2
+
+3. $\Gamma, \neg \phi \vdash \neg \phi$ S1
+
+4. $\Gamma, \neg \phi \vdash \psi$ Lemma 3.4 applied to 2,3
+
+5. $\Gamma, \psi \vdash \psi$ S1
+
+6. $\Gamma, (\neg \phi \vee \psi) \vdash \psi$ C2
+
+7. $\Gamma \vdash (\neg \phi \lor \psi)$ Premise
+
+8. $\Gamma \vdash \psi$ Lemma 3.5 applied to 6,7
+
+We now give the special rules for dealing with equality.
+\par
+
