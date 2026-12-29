@@ -12,7 +12,7 @@
 | Astra (local) | 37 / 304 | 12.2% | 1 | 0 | 266 | 0 | 0 | 0 |
 | Proofreading on main | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
-| Solutions | 7 / 304 | 2.3% | 0 | 1 | 296 | 0 | 0 | 0 |
+| Solutions | 8 / 304 | 2.6% | 0 | 1 | 295 | 0 | 0 | 0 |
 | Chinese translation | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 
 ## Volumes
@@ -95,7 +95,7 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM068](ConvertedLatex%28EN%29/GTM068/) | Linear Operators in Hilbert Spaces | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM069](ConvertedLatex%28EN%29/GTM069/) | Cyclotomic Fields II | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM070](ConvertedLatex%28EN%29/GTM070/) | Singular Homology Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM071](ConvertedLatex%28EN%29/GTM071/) | Riemann Surfaces | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM071](ConvertedLatex%28EN%29/GTM071/) | Riemann Surfaces | ✅ | ⬜ | ⬜ | 🟡 | ✅ | ⬜ | — |
 | [GTM072](ConvertedLatex%28EN%29/GTM072/) | Classical Topology and Combinatorial Group Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM073](ConvertedLatex%28EN%29/GTM073/) | Algebra | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM074](ConvertedLatex%28EN%29/GTM074/) | Multiplicative Number Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
