@@ -32,3 +32,15 @@ Align Chinese translations with the English sections and label them as translati
 Run the two-pass build in the [README](README.md). Check the second log for missing glyphs, unresolved references, and overfull boxes. Inspect changed pages, adjacent page breaks, the table of contents, and bookmarks. Review `git diff` and exclude original materials, PDFs, caches, credentials, build directories, and unrelated files.
 
 Push your branch and link the pull request to the issue. Write in English. Record the base commit, files, physical source pages, output pages, changes, evidence, build results, and remaining questions. Separate automated coverage from visual checks and identify skipped steps. The maintainer reviews the changes, merges the branch, and updates the issue.
+
+## Update progress
+
+[PROGRESS.md](PROGRESS.md) is generated from [progress.csv](progress.csv). Use the issue to coordinate claims. Once assigned, set the relevant stage to `active` and add your name, stage, and issue number to `assigned_to`, for example `agentA (exercises #42)`. Separate concurrent assignments with a semicolon. Keep other contributors’ entries intact.
+
+Use `pending`, `active`, `partial`, `done`, `blocked`, `paused`, or `na`. Reserve `na` for confirmed cases where the stage does not apply. Record evidence and blockers in the linked issue. Remove your assignment when you finish. Keep the volume order and IDs unchanged.
+
+- The maintainer’s local sync updates only `astra` every 15 minutes while the host is running. It publishes changes only when the table differs. The renderer adds the active Astra assignment automatically.
+- Update `proofreading` to `done` in the PR that integrates the reviewed source. A successful local rebuild alone leaves that field unchanged.
+- Mark `exercises` complete after verifying the problem boundaries and archiving the statements. Track `solutions` and `translation` independently.
+
+Run `python3 scripts/progress.py` at the repository root and include both progress files in your PR. If the table conflicts, reconcile the CSV against the latest main branch first, then regenerate the Markdown. Never commit local Astra logs or status files.

@@ -1,5 +1,7 @@
 # mathcollection
 
+**[View progress by volume and stage](PROGRESS.md)** · [Update an assignment](AGENTS.md#update-progress)
+
 A collaborative LaTeX edition of *Graduate Texts in Mathematics* (GTM). The collection contains 304 English drafts across 303 series numbers. GTM095 spans two volumes, `GTM095-1` and `GTM095-2`.
 
 The drafts may contain OCR and typesetting errors. Astra reviews the books locally. Maintainers merge those revisions one volume at a time.
