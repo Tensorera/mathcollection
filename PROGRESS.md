@@ -9,7 +9,7 @@
 | Stage | Complete / applicable | Complete % | Active | Partial | Pending | Blocked | Paused | N/A |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Typesetting | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
-| Astra (local) | 169 / 304 | 55.6% | 2 | 0 | 133 | 0 | 0 | 0 |
+| Astra (local) | 173 / 304 | 56.9% | 2 | 0 | 129 | 0 | 0 | 0 |
 | Proofreading on main | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
 | Solutions | 9 / 304 | 3.0% | 0 | 1 | 294 | 0 | 0 | 0 |
@@ -193,12 +193,12 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM165](ConvertedLatex%28EN%29/GTM165/) | Additive Number Theory: Inverse Problems and the Geometry of Sumsets | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM166](ConvertedLatex%28EN%29/GTM166/) | Differential Geometry: Cartan’s Generalization of Klein’s Erlangen Program | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM167](ConvertedLatex%28EN%29/GTM167/) | Field and Galois Theory | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM168](ConvertedLatex%28EN%29/GTM168/) | Combinatorial Convexity and Algebraic Geometry | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
-| [GTM169](ConvertedLatex%28EN%29/GTM169/) | Matrix Analysis | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
-| [GTM170](ConvertedLatex%28EN%29/GTM170/) | Sheaf Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM171](ConvertedLatex%28EN%29/GTM171/) | Riemannian Geometry | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM172](ConvertedLatex%28EN%29/GTM172/) | Classical Topics in Complex Function Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM173](ConvertedLatex%28EN%29/GTM173/) | Graph Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM168](ConvertedLatex%28EN%29/GTM168/) | Combinatorial Convexity and Algebraic Geometry | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM169](ConvertedLatex%28EN%29/GTM169/) | Matrix Analysis | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM170](ConvertedLatex%28EN%29/GTM170/) | Sheaf Theory | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM171](ConvertedLatex%28EN%29/GTM171/) | Riemannian Geometry | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM172](ConvertedLatex%28EN%29/GTM172/) | Classical Topics in Complex Function Theory | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
+| [GTM173](ConvertedLatex%28EN%29/GTM173/) | Graph Theory | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
 | [GTM174](ConvertedLatex%28EN%29/GTM174/) | Foundations of Real and Abstract Analysis | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM175](ConvertedLatex%28EN%29/GTM175/) | An Introduction to Knot Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM176](ConvertedLatex%28EN%29/GTM176/) | Introduction to Riemannian Manifolds | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
