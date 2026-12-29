@@ -9,7 +9,7 @@
 | Stage | Complete / applicable | Complete % | Active | Partial | Pending | Blocked | Paused | N/A |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Typesetting | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
-| Astra (local) | 253 / 304 | 83.2% | 2 | 0 | 49 | 0 | 0 | 0 |
+| Astra (local) | 260 / 304 | 85.5% | 2 | 0 | 42 | 0 | 0 | 0 |
 | Proofreading on main | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
 | Solutions | 9 / 304 | 3.0% | 0 | 1 | 294 | 0 | 0 | 0 |
@@ -278,15 +278,15 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM250](ConvertedLatex%28EN%29/GTM250/) | Modern Fourier Analysis | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM251](ConvertedLatex%28EN%29/GTM251/) | The Finite Simple Groups | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM252](ConvertedLatex%28EN%29/GTM252/) | Distributions and Operators | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM253](ConvertedLatex%28EN%29/GTM253/) | Elementary Functional Analysis | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
-| [GTM254](ConvertedLatex%28EN%29/GTM254/) | Algebraic Function Fields and Codes | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
-| [GTM255](ConvertedLatex%28EN%29/GTM255/) | Symmetry, Representations, and Invariants | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM256](ConvertedLatex%28EN%29/GTM256/) | A Course in Commutative Algebra | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM257](ConvertedLatex%28EN%29/GTM257/) | Deformation Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM258](ConvertedLatex%28EN%29/GTM258/) | Foundations of Optimization | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM259](ConvertedLatex%28EN%29/GTM259/) | Ergodic Theory: With a View Towards Number Theory | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM260](ConvertedLatex%28EN%29/GTM260/) | Monomial Ideals | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM261](ConvertedLatex%28EN%29/GTM261/) | Probability and Stochastics | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM253](ConvertedLatex%28EN%29/GTM253/) | Elementary Functional Analysis | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM254](ConvertedLatex%28EN%29/GTM254/) | Algebraic Function Fields and Codes | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM255](ConvertedLatex%28EN%29/GTM255/) | Symmetry, Representations, and Invariants | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM256](ConvertedLatex%28EN%29/GTM256/) | A Course in Commutative Algebra | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM257](ConvertedLatex%28EN%29/GTM257/) | Deformation Theory | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM258](ConvertedLatex%28EN%29/GTM258/) | Foundations of Optimization | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM259](ConvertedLatex%28EN%29/GTM259/) | Ergodic Theory: With a View Towards Number Theory | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM260](ConvertedLatex%28EN%29/GTM260/) | Monomial Ideals | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
+| [GTM261](ConvertedLatex%28EN%29/GTM261/) | Probability and Stochastics | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
 | [GTM262](ConvertedLatex%28EN%29/GTM262/) | Essentials of Integration Theory for Analysis | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM263](ConvertedLatex%28EN%29/GTM263/) | Analysis on Fock Spaces | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM264](ConvertedLatex%28EN%29/GTM264/) | Functional Analysis, Calculus of Variations and Optimal Control | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
