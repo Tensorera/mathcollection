@@ -9,7 +9,7 @@
 | Stage | Complete / applicable | Complete % | Active | Partial | Pending | Blocked | Paused | N/A |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Typesetting | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
-| Astra (local) | 46 / 304 | 15.1% | 1 | 0 | 257 | 0 | 0 | 0 |
+| Astra (local) | 49 / 304 | 16.1% | 1 | 0 | 254 | 0 | 0 | 0 |
 | Proofreading on main | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
 | Solutions | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
@@ -68,10 +68,10 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM041](ConvertedLatex%28EN%29/GTM041/) | Modular Functions and Dirichlet Series in Number Theory | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM042](ConvertedLatex%28EN%29/GTM042/) | Linear Representations of Finite Groups | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM043](ConvertedLatex%28EN%29/GTM043/) | Rings of Continuous Functions | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM044](ConvertedLatex%28EN%29/GTM044/) | Elementary Algebraic Geometry | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
-| [GTM045](ConvertedLatex%28EN%29/GTM045/) | Probability Theory I | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM046](ConvertedLatex%28EN%29/GTM046/) | Probability Theory II | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
-| [GTM047](ConvertedLatex%28EN%29/GTM047/) | Geometric Topology in Dimensions 2 and 3 | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM044](ConvertedLatex%28EN%29/GTM044/) | Elementary Algebraic Geometry | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM045](ConvertedLatex%28EN%29/GTM045/) | Probability Theory I | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM046](ConvertedLatex%28EN%29/GTM046/) | Probability Theory II | ✅ | ✅ | ⬜ | 🟡 | ⬜ | ⬜ | — |
+| [GTM047](ConvertedLatex%28EN%29/GTM047/) | Geometric Topology in Dimensions 2 and 3 | ✅ | 🔵 | ⬜ | 🟡 | ⬜ | ⬜ | Astra (review) |
 | [GTM048](ConvertedLatex%28EN%29/GTM048/) | General Relativity for Mathematicians | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM049](ConvertedLatex%28EN%29/GTM049/) | Linear Geometry | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
 | [GTM050](ConvertedLatex%28EN%29/GTM050/) | Fermat’s Last Theorem | ✅ | ⬜ | ⬜ | 🟡 | ⬜ | ⬜ | — |
