@@ -1,0 +1,31 @@
+# GTM203 · 2.7
+
+- **Statement:** [ch02-s11-ex01-exercises.tex](../../../../ConvertedLatex%28EN%29/GTM203/chapters/ch02-s11-ex01-exercises.tex)
+- **Status:** Solved
+- **Statement issue:** The implication in (a) needs tabloids of the same shape, which is assumed in the solution
+
+Tabloids are of one fixed shape with $n$ squares. Write $\lbrace t\rbrace$ as a word $w=w_1w_2\dots w_n$, where $w_k$ is the number of the row containing $k$; all words are rearrangements of one multiset. Let $T(i,r)=\sharp \lbrace k\le i:w_k\le r\rbrace$. Then $\lbrace s\rbrace \trianglelefteq\lbrace t\rbrace$ iff $S(i,r)\le T(i,r)$ for all $i,r$. The composition in the exercise is $(w_n,w_{n-1},\dots,w_1)$.
+
+**(a)** Let $\lbrace s\rbrace \triangleleft\lbrace t\rbrace$ with words $v$ and $w$, and let $k$ be the largest index with $v_k\neq w_k$. The two tabloids have the same shape and agree in the rows of $k+1,\dots,n$, so $S(k,r)=T(k,r)$ for all $r$. Hence
+
+```math
+S(k-1,r)=S(k,r)-[v_k\le r]\le T(k-1,r)=T(k,r)-[w_k\le r]
+```
+
+gives $[v_k\le r]\ge[w_k\le r]$ for all $r$, so $v_k\le w_k$ and thus $v_k\lt w_k$. So $\lbrace s\rbrace \lt \lbrace t\rbrace$ in last letter order. (Without equal shapes this fails: for $n=2$, the tabloid of shape $(1,1)$ with rows $1$ and $2$ is dominated by the one with the single row $1\thinspace 2$, but its composition $(2,1)$ is larger than $(1,1)$.)
+
+**(b) Last letter order.** This is a total order. Let $u=u_1u_2\dots u_n=w_n\dots w_1$ be the composition of $\lbrace s\rbrace$. If $u$ is weakly decreasing, $\lbrace s\rbrace$ is the maximum. Otherwise let $i$ be the largest index with $u_i\lt u_{i+1}$. Then $\lbrace t\rbrace$ covers $\lbrace s\rbrace$ iff its composition $u'$ is obtained as follows: $u'_ j=u_j$ for $j\lt i$; $u'_ i$ is the smallest letter among $u_{i+1},\dots,u_n$ that is greater than $u_i$; the remaining letters follow in weakly increasing order.
+
+*Proof.* Clearly $u'\gt u$. Let $x\gt u$ be a rearrangement of the same letters and $j$ the first index with $x_j\gt u_j$. The letter $x_j$ is among $u_{j+1},\dots,u_n$, so these are not all $\le u_j$; since $u_{i+1}\ge\dots\ge u_n$, this means $j\le i$. If $j\lt i$, then $x\gt u'$. If $j=i$, then $x_i\ge u'_ i$ by the choice of $u'_ i$, and if $x_i=u_i'$ the rest of $x$ is at least the increasing arrangement. So $x\ge u'$.
+
+**Dominance.** Claim: $\lbrace s\rbrace$ is covered by $\lbrace t\rbrace$ iff $\lbrace t\rbrace =(k,l)\lbrace s\rbrace$ with $k\lt l$, $k$ lies in a lower row $b$ than $l$ (row $a\lt b$) in $\lbrace s\rbrace$, and no $m$ with $k\lt m\lt l$ lies in one of the rows $a,a+1,\dots,b$ of $\lbrace s\rbrace$.
+
+*Step 1.* Let $\lbrace s\rbrace \triangleleft\lbrace t\rbrace$ with words $v,w$. There is an exchange of the described kind giving $\lbrace s'\rbrace$ with $\lbrace s\rbrace \triangleleft\lbrace s'\rbrace \trianglelefteq\lbrace t\rbrace$. Let $k$ be the first index with $v_k\ne w_k$. Since $S(k,r)\le T(k,r)$ and the counts agree before $k$, we have $c:=w_k\lt v_k=:b$. The letter $c$ occurs equally often in $v$ and $w$, so it occurs in $v$ after position $k$. Let $l\gt k$ be the smallest index with $c\le v_l\lt b$, and $a=v_l$. Let $k'$ be the largest index $\lt l$ with $v_{k'}=b$; then $k'\ge k$. For $k'\lt m\lt l$ the letter $v_m$ is not in $[c,b)$ by the choice of $l$ and not $b$ by the choice of $k'$. So exchanging $k'$ and $l$ is of the described kind. By the Dominance Lemma 2.5.5, $\lbrace s\rbrace \triangleleft\lbrace s'\rbrace$. The numbers $S'(i,r)$ equal $S(i,r)+1$ for $k'\le i\lt l$, $a\le r\lt b$, and $S(i,r)$ otherwise. So we need $S(i,r)\lt T(i,r)$ for $k\le i\lt l$, $c\le r\lt b$. In positions $k,\dots,i$ the word $v$ has only letters $\lt c$ or $\ge b$. With $E(r)$ the common count of letters $\le r$ before position $k$,
+
+```math
+S(i,r)=E(r)-E(c-1)+S(i,c-1)\le E(r)-E(c-1)+T(i,c-1)\le T(i,r)-1,
+```
+
+the last step because $w$ has the letter $c$, which lies in $[c,r]$, in position $k$.
+
+*Step 2.* So every cover is of this kind. Conversely, let $\mathop{\mathrm{inv}}$ of a word be the number of pairs $i\lt j$ with $v_i\gt v_j$. An exchange of the described kind lowers $\mathop{\mathrm{inv}}$ by exactly $1$: the pair $(k,l)$ is lost, and a letter between them smaller than $a$ or larger than $b$ contributes the same before and after. By Step 1, $\lbrace s\rbrace \triangleleft\lbrace t\rbrace$ is always a chain of such exchanges, so $\mathop{\mathrm{inv}}$ strictly decreases along $\triangleleft$. If $\lbrace t\rbrace$ is obtained by one exchange, there is no room for a tabloid strictly between, so $\lbrace t\rbrace$ covers $\lbrace s\rbrace$. $\blacksquare$

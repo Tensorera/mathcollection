@@ -1,0 +1,35 @@
+# GTM203 · 3.18
+
+- **Statement:** [ch03-s11-ex01-exercises.tex](../../../../ConvertedLatex%28EN%29/GTM203/chapters/ch03-s11-ex01-exercises.tex)
+- **Status:** Solved
+- **Statement issue:** (a) is false for rooted trees: for n=3 the sum is 1+4=5. A true replacement: the sum of f over all binary trees with n nodes is n!
+
+**(a) The formula is false.** For $n=3$ there are two rooted trees: the chain, with one natural labeling, and the tree with two maximal elements above the root, with two. So $\sum_\tau(f^\tau)^2=1+4=5\ne3!$. (For $n=4$ the four trees have $f^\tau=1,2,3,6$, and $\sum(f^\tau)^2=50$.) If the trees are counted as binary trees (each node has a left and a right place for a child), the sum of squares for $n=3$ is $4\cdot1+4=8$, again not $6$.
+
+A true statement of this kind is: *$\sum_\tau f^\tau=n!$, where $\tau$ runs over all binary trees with $n$ nodes.* Proof: we give a bijection from sequences $\pi$ of $n$ distinct numbers to binary trees with an increasing labeling by these numbers. Write $\pi=\sigma\thinspace m\thinspace \sigma'$, where $m$ is the smallest number. Let $m$ be the label of the root, and let the left and right subtrees be the trees of $\sigma$ and $\sigma'$, defined recursively (the empty sequence gives the empty tree). The inverse reads the left subtree, the root, and the right subtree. For $\pi\in\mathcal S_n$ the labeled trees are the pairs of a binary tree $\tau$ and a natural labeling of $\tau$.
+
+**(b)** *Inductively.* The root $r$ is the minimum and has the label $1$, with $h_r=n$. Removing it leaves trees $\tau_1,\dots,\tau_k$ with $n_1,\dots,n_k$ nodes, $\sum n_i=n-1$, and a natural labeling of $\tau$ is given by the distribution of the labels $2,\dots,n$ to these trees and a natural labeling of each. So
+
+```math
+f^\tau=\frac{(n-1)!}{n_1!\cdots n_k!}\prod_if^{\tau_i}=\frac{(n-1)!}{n_1!\cdots n_k!}\prod_i\frac{n_i!}{\prod_{v\in\tau_i}h_v}=\frac{(n-1)!}{\prod_{v\ne r}h_v}=\frac{n!}{\prod_vh_v}.
+```
+
+*Probabilistically.* As in Exercise 17: choose a node $v$ with probability $1/n$; while $v$ is not maximal, replace $v$ by a node of $H_v\setminus\lbrace v\rbrace$, each with probability $1/(h_v-1)$. When a maximal node $w$ is reached, give it the label $n$, remove it, and continue with $n-1$. This produces a natural labeling. The nodes below $w$ form a chain, and the trial ends at $w$ iff it runs only through nodes $\le w$. For a set $I$ of nodes $\lt w$, the probability that the trial visits exactly the nodes $I\cup\lbrace w\rbrace$ is $\frac1n\prod_{v\in I}\frac1{h_v-1}$. So
+
+```math
+\mathop{\mathrm{prob}}(w)=\frac1n\prod_{v<w}\Bigl(1+\frac1{h_v-1}\Bigr)=\frac1n\prod_{v<w}\frac{h_v}{h_v-1}.
+```
+
+Removing $w$ lowers $h_v$ by $1$ exactly for $v\lt w$, and $h_w=1$. The tree $\tau\setminus w$ is again a rooted tree (for $n\gt 1$). By induction every natural labeling is produced with probability
+
+```math
+\frac1n\prod_{v<w}\frac{h_v}{h_v-1}\cdot\frac{\prod_{v\in\tau\setminus w}h'_v}{(n-1)!}=\frac{\prod_vh_v}{n!}.
+```
+
+The probabilities add up to $1$, so $f^\tau=n!/\prod h_v$.
+
+*By jeu de taquin.* We give a bijection between all $n!$ labelings $T$ of the nodes with $1,\dots,n$ and pairs $(P,J)$, where $P$ is a natural labeling and $J$ assigns to each $v$ an element $J(v)\in H_v$. There are $f^\tau\prod_vh_v$ such pairs.
+
+List the nodes $v_1,\dots,v_n$ so that every node comes after all nodes above it. Start with $T_0=T$. In step $k$, all labels on $H_{v_k}\setminus\lbrace v_k\rbrace$ increase upwards. Let $x$ be the label of $c=v_k$. As long as $x$ is larger than the smallest label of a node covering $c$, exchange $x$ with this label and let $c$ be that node. When this stops, put $J(v_k)=c$. After this the labels on $H_{v_k}$ increase upwards. After $n$ steps we have a natural labeling $P$.
+
+The steps can be inverted. Given the labeling after step $k$ and $w=J(v_k)\in H_{v_k}$, let $v_k=w_0\lt w_1\lt \dots\lt w_s=w$ be the unique path. Move the label $x$ of $w$ to $w_0$ and the label of $w_{i-1}$ to $w_i$ for $i=1,\dots,s$. In the result the labels on $H_{v_k}\setminus\lbrace v_k\rbrace$ still increase upwards: $w_i$ gets a smaller label than it had, and larger than the new label of $w_{i-1}$ for $i\geq 2$. The forward step brings back the original: at $w_{i-1}$ the smallest label among the covering nodes is that of $w_i$, which is the old label of $w_{i-1}$ and smaller than the old labels of all nodes above $w_{i-1}$, and it is smaller than $x$. At $w_s$ all labels above are larger than $x$, so the slide stops. Conversely it is clear that the inverse undoes a forward step. So $n!=f^\tau\prod_vh_v$. $\blacksquare$

@@ -1,0 +1,27 @@
+# GTM203 · 5.2
+
+- **Statement:** [ch05-s05-ex01-exercises.tex](../../../../ConvertedLatex%28EN%29/GTM203/chapters/ch05-s05-ex01-exercises.tex)
+- **Status:** Solved
+- **Statement issue:** The covering relation is printed in the wrong direction: Z1 and Z2 lower the sum by one, so w is covered by u if w is obtained from u by Z1 or Z2 (with "w" and "u" exchanged in Z2)
+
+**The relation.** Rules Z1 and Z2 lower the sum of the sequence by $1$, so the sequence obtained must be the smaller one: $w\prec u$ if $w$ is obtained from $u$ by deleting the first $1$ of $u$, or by changing to $1$ some $2$ of $u$ that is preceded only by $2$'s. Let $\mathop{\mathrm{rk}}w$ be the sum of the entries.
+
+For $w\in Z$ let $C^-(w)$ be the set of elements covered by $w$ and $C^+(w)$ the set of elements covering $w$. From the rules
+
+```math
+C^-(1v)=\{v\},\qquad C^-(2v)=\{1v\}\cup\{2v':v'\in C^-(v)\},\qquad C^-(\emptyset)=\emptyset.\tag{1}
+```
+
+(In $2v$ the first $2$ may be changed, or one of the two operations is applied inside $v$.)
+
+*Claim:* $C^+(v)=\lbrace 1v\rbrace \cup\lbrace 2v':v'\in C^-(v)\rbrace$, that is, $C^+(v)=C^-(2v)$. We use induction on $\mathop{\mathrm{rk}}v$. Let $u$ cover $v$. If $u=1v_1$, then $v=v_1$ by (1), so $u=1v$, and this does cover $v$. If $u=2v'$, then by (1) either $v=1v'$, or $v=2v''$ with $v''\prec v'$. In the first case $v'\in C^-(1v')=C^-(v)$. In the second case, by induction for $v''$, $v'\in C^+(v'')=C^-(2v'')=C^-(v)$. Conversely let $v'\in C^-(v)$. If $v=1v'$, then $v\in C^-(2v')$. If $v=2v''$, then $v'\in C^-(2v'')=C^+(v'')$ by induction, so $v''\prec v'$ and $v=2v''\in C^-(2v')$. $\square$
+
+**(a)** DP1: every nonempty sequence covers something of rank one less, so $\emptyset$ is the only minimal element and the minimum, and all saturated $\emptyset$–$w$ chains have length $\mathop{\mathrm{rk}}w$.
+
+DP2: by the claim $|C^+(v)|=1+|C^-(v)|$.
+
+DP3: let $a\ne b$. If $u$ covers both, then $u\ne1a$ or $u\neq1b$; if $u=1a$, then $C^-(u)=\lbrace a\rbrace$, impossible. So $u=2v'$ with $v'\in C^-(a)\cap C^-(b)$, and conversely each such $v'$ gives a common upper cover. So the number of elements covering both equals the number of elements covered by both.
+
+Hence $Z$ is differential.
+
+**(b)** The elements of rank $n$ are the sequences of $1$'s and $2$'s with sum $n$. For $n\ge2$ those beginning with $1$ correspond to the ones with sum $n-1$ and those beginning with $2$ to the ones with sum $n-2$. For $n=0,1$ there is one. So the number is $F_n$. $\blacksquare$

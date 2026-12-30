@@ -1,0 +1,66 @@
+# GTM203 · 4.5
+
+- **Statement:** [ch04-s10-ex01-exercises.tex](../../../../ConvertedLatex%28EN%29/GTM203/chapters/ch04-s10-ex01-exercises.tex)
+- **Status:** Solved
+
+**(a)** A reverse $\tau$-partition is an order-preserving map $\alpha:\tau\to\lbrace 0,1,2,\dots\rbrace$. For a node $v$ let $v^-$ be the node it covers, and put $\beta(v)=\alpha(v)-\alpha(v^-)$, and $\beta(r)=\alpha(r)$ for the root. Then $\alpha\leftrightarrow\beta$ is a bijection between the reverse $\tau$-partitions and all maps $\beta:\tau\to\lbrace 0,1,\dots\rbrace$, and $\alpha(w)=\sum_{v\le w}\beta(v)$, since $\lbrace v:v\le w\rbrace$ is a chain. So
+
+```math
+\sum_w\alpha(w)=\sum_v\beta(v)\,\#\{w\ge v\}=\sum_vh_v\beta(v),
+```
+
+and the generating function is $\prod_v\sum_{b\ge0}x^{h_vb}=\prod_v\frac1{1-x^{h_v}}$.
+
+By Theorem 4.2.6 it is also $P(x)\big/\bigl((1-x)\cdots(1-x^n)\bigr)$ with $P(1)=f^\tau$. So
+
+```math
+f^\tau=\lim_{x\to1}\prod_{i=1}^n(1-x^i)\prod_v\frac1{1-x^{h_v}}=\lim_{x\to1}\prod_{i=1}^n\frac{1-x^i}{1-x}\prod_v\frac{1-x}{1-x^{h_v}}=\frac{n!}{\prod_vh_v}.
+```
+
+**(b)** *A bijection for ordinary shapes.* For a partition $\mu$ we construct a bijection between fillings $m=(m_{ij})_ {(i,j)\in\mu}$ with nonnegative integers and reverse plane partitions $\rho$ of shape $\mu$, by adding cells. Let $(a,b)$ be an inner corner of $\mu$, let $\rho^\circ$ be the reverse plane partition of $\mu\setminus(a,b)$ that belongs to the filling without $m_{ab}$. Define $\rho$ to be equal to $\rho^\circ$ off the diagonal through $(a,b)$, and, with the convention that entries outside the quadrant are $0$,
+
+```math
+\rho_{a,b}=\max(\rho^\circ_{a-1,b},\rho^\circ_{a,b-1})+m_{ab},
+```
+
+```math
+\rho_{i,j}=\max(\rho^\circ_{i-1,j},\rho^\circ_{i,j-1})+\min(\rho^\circ_{i+1,j},\rho^\circ_{i,j+1})-\rho^\circ_{i,j}\quad\text{for }(i,j)=(a-k,b-k),\ k\ge1.
+```
+
+Since $\max(\cdot)\le\rho^\circ_{i,j}\le\min(\cdot)$, the new value is again between the max and the min of its neighbours, which are not changed. So $\rho$ is a reverse plane partition. The step is invertible: $m_{ab}$ is found from $\rho_{a,b}$, and the other formula is an involution. Two different corners lie on diagonals whose contents differ by at least $2$, so the operations for them do not influence each other. Hence the result does not depend on the order in which the cells are added, since any two orders (standard tableaux) are connected by exchanges of consecutive cells that are both corners. The construction commutes with transposition.
+
+*Diagonal sums.* Let $D_c(\rho)=\sum_{j-i=c}\rho_{i,j}$ and let $(A_c,B_c)$ be the last cell of $\mu$ on the diagonal of content $c$. *Claim:*
+
+```math
+D_c(\rho)=\sum_{i\le A_c,\ j\le B_c}m_{ij}.
+```
+
+When $(a,b)$, $c=b-a$, is added, only $D_c$ changes. In the sum of the new values the minimum for $(a-k,b-k)$, of the entries in $(a-k+1,b-k)$ and $(a-k,b-k+1)$, and the maximum for $(a-k+1,b-k+1)$, of the same two entries, add up to the sum of these two entries. So
+
+```math
+D_c(\rho)=D_{c-1}(\rho^\circ)+D_{c+1}(\rho^\circ)-D_c(\rho^\circ)+m_{ab}.
+```
+
+(At the end of the diagonal at the border of the quadrant the maximum is the only neighbour inside, or $0$.) The last cells of the diagonals $c-1,c+1$ are $(a,b-1)$ and $(a-1,b)$, and that of the diagonal $c$ in $\mu\setminus(a,b)$ is $(a-1,b-1)$. By induction the right side is the sum of $m$ over the rectangles $a\times(b-1)$ and $(a-1)\times b$, minus that over $(a-1)\times(b-1)$, plus $m_{ab}$. This is the sum over the rectangle $a\times b$. $\square$
+
+So $m_{ij}$ contributes to $D_c$ iff $i\le A_c$ and $j\le B_c$, that is, iff $j-\mu_j'\le c\le\mu_i-i$. (These are the contents of the diagonals met by the hook of $(i,j)$; summing over all $c$ gives Theorem 4.2.2 again.)
+
+*Shifted shapes.* Let $\lambda=(\lambda_1\gt \dots\gt \lambda_l\gt 0)$. Glue $\lambda^\ast$ and its transpose along the diagonal: $\mu=\lbrace (i,j):(i,j)\in\lambda^\ast \text{ or }(j,i)\in\lambda^\ast \rbrace$, a symmetric partition with $\mu_i=\lambda_i+i-1$ for $i\le l$. Reverse $\lambda^\ast$-partitions correspond to symmetric reverse plane partitions of shape $\mu$, and since the bijection commutes with transposition, these correspond to the symmetric fillings $m_{ij}=m_{ji}$, that is, to arbitrary nonnegative integers $m_{ij}$, $(i,j)\in\lambda^\ast$. The size of the reverse $\lambda^\ast$-partition is $\sum_{c\ge0}D_c(\rho)$. So $m_{ij}$, $(i,j)\in\lambda^\ast$, contributes $w_{ij}m_{ij}$ with
+
+```math
+w_{ii}=\#\{c\ge0:c\le\mu_i-i\}=\mu_i-i+1=\lambda_i,
+```
+
+```math
+w_{ij}=\#\{c\ge0:j-\mu_j\le c\le\mu_i-i\}+\#\{c\ge0:i-\mu_i\le c\le\mu_j-j\}\quad(i<j),
+```
+
+where the two terms come from $(i,j)$ and $(j,i)$. If $j\le l$, then $\mu_j\ge j$, and $w_{ij}=(\mu_i-i+1)+(\mu_j-j+1)=\lambda_i+\lambda_j$. If $j\gt l$, then $\mu_j\lt j$, the second term is $0$, and $w_{ij}=\mu_i-i-j+\mu_j+1$, the hooklength of $(i,j)$ in $\mu$. The cells $(i,j)$ with $i\le l\lt j$ form the diagram $\nu$ with $\nu_i=\mu_i-l=\lambda_i-1+i-l$, so by the lemma in Exercise 21 of Chapter 3 (with $l_i=\lambda_i-1$) the hooklengths in its row $i$ are the elements of $\lbrace 1,\dots,\lambda_i-1\rbrace \setminus\lbrace \lambda_i-\lambda_j:j\gt i\rbrace$. Together with $w_{ii}=\lambda_i$, the weights $w_{ij}$ in row $i$ are
+
+```math
+\{\lambda_i+\lambda_j:j>i\}\uplus\bigl(\{1,\dots,\lambda_i\}\setminus\{\lambda_i-\lambda_j:j>i\}\bigr).
+```
+
+By Exercise 21(b) of Chapter 3 these are exactly the shifted hooklengths in row $i$ of $\lambda^\ast$. So the generating function is $\prod_{(i,j)\in\lambda^\ast }\frac1{1-x^{w_{ij}}}=\prod_{(i,j)\in\lambda^\ast }\frac1{1-x^{h^\ast _{i,j}}}$.
+
+*Hook formula.* Theorem 4.2.6 and the limit $x\to1$ as in (a) give $f^{\lambda^\ast }=n!\big/\prod h^\ast _{i,j}$. $\blacksquare$

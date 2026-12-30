@@ -12,7 +12,7 @@
 | Astra (local) | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Proofreading on main | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
-| Solutions | 17 / 304 | 5.6% | 0 | 9 | 278 | 0 | 0 | 0 |
+| Solutions | 18 / 304 | 5.9% | 0 | 9 | 277 | 0 | 0 | 0 |
 | Chinese translation | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 
 ## Volumes
@@ -228,7 +228,7 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM200](ConvertedLatex%28EN%29/GTM200/) | An Introduction to Riemann-Finsler Geometry | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM201](ConvertedLatex%28EN%29/GTM201/) | Diophantine Geometry | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM202](ConvertedLatex%28EN%29/GTM202/) | Introduction to Topological Manifolds | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
-| [GTM203](ConvertedLatex%28EN%29/GTM203/) | The Symmetric Group | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
+| [GTM203](ConvertedLatex%28EN%29/GTM203/) | The Symmetric Group | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM204](ConvertedLatex%28EN%29/GTM204/) | Galois Theory | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM205](ConvertedLatex%28EN%29/GTM205/) | Rational Homotopy Theory | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM206](ConvertedLatex%28EN%29/GTM206/) | Problems in Analytic Number Theory | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |

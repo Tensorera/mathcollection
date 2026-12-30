@@ -1,0 +1,48 @@
+# GTM203 · 3.17
+
+- **Statement:** [ch03-s11-ex01-exercises.tex](../../../../ConvertedLatex%28EN%29/GTM203/chapters/ch03-s11-ex01-exercises.tex)
+- **Status:** Solved
+
+**(a)** In a trial the node $v$ is replaced by another node of its hook, which is strictly further to the right or further down. So a trial stops after finitely many steps, at an inner corner. Removing an inner corner leaves the diagram of a partition of $n-1$, so the outer loop runs exactly $n$ times. The labels $n,n-1,\dots,1$ are put into corners of successively smaller diagrams. So when a cell is labelled, all cells to its right and below it have been labelled before with larger numbers. The result is a standard tableau.
+
+**(b)** Let $\lambda^-=\lambda\setminus\lbrace (\alpha,\beta)\rbrace$ with hooklengths $h'_ v$. Given that the first trial ends at $(\alpha,\beta)$, the rest of the algorithm is the algorithm for $\lambda^-$. By induction
+
+```math
+\mathop{\mathrm{prob}}(P)=\mathop{\mathrm{prob}}(\alpha,\beta)\cdot\frac{\prod_{v\in\lambda^-}h'_v}{(n-1)!}.
+```
+
+Here $h'_ v=h_v-1$ for $v=(i,\beta)$, $i\lt \alpha$, and for $v=(\alpha,j)$, $j\lt \beta$; otherwise $h'_ v=h_v$, and $h_{\alpha,\beta}=1$. By (3.22) and $1+\frac1{h-1}=\frac h{h-1}$,
+
+```math
+\mathop{\mathrm{prob}}(\alpha,\beta)=\frac1n\prod_{i<\alpha}\frac{h_{i,\beta}}{h'_{i,\beta}}\prod_{j<\beta}\frac{h_{\alpha,j}}{h'_{\alpha,j}}=\frac1n\,\frac{\prod_{v\in\lambda}h_v}{\prod_{v\in\lambda^-}h'_v}.
+```
+
+Multiplying gives $\mathop{\mathrm{prob}}(P)=\prod_vh_v/n!$, which is (3.21).
+
+**(c)** Put $A_i=\frac1{h_{i,\beta}-1}$ and $B_j=\frac1{h_{\alpha,j}-1}$. For a trial ending at $(\alpha,\beta)$ with horizontal projection $I$ and vertical projection $J$, the row indices increase weakly along the trial. So the first node is $(a,b)$ with $a=\min(I\cup\lbrace \alpha\rbrace )$, $b=\min(J\cup\lbrace \beta\rbrace )$. It is chosen with probability $1/n$. Let $p(I,J)$ be the probability that a trial starting at this $(a,b)$ ends at $(\alpha,\beta)$ with projections $I,J$. We claim
+
+```math
+p(I,J)=\prod_{i\in I}A_i\prod_{j\in J}B_j ,
+```
+
+by induction on $|I\cup J|$ (that is, $|I|+|J|$). If $I=J=\emptyset$, the trial is the single node $(\alpha,\beta)$ and $p=1$.
+
+If $J=\emptyset$, $I\neq\emptyset$, the trial runs in column $\beta$. The next node after $(a,\beta)$ is one with row $\min((I\setminus a)\cup\lbrace \alpha\rbrace )$ in the same column, so $p(I,\emptyset)=\frac1{h_{a,\beta}-1}p(I\setminus a,\emptyset)$, and the claim follows. The case $I=\emptyset$ is the same.
+
+If both are nonempty, the second node is either in the same column $b$, in the next row of $I\cup\lbrace \alpha\rbrace$, and then the rest is a trial with projections $I\setminus a,J$; or in the same row $a$, and the rest has projections $I,J\setminus b$. So
+
+```math
+p(I,J)=\frac1{h_{a,b}-1}\bigl(p(I\setminus a,J)+p(I,J\setminus b)\bigr)=\frac1{h_{a,b}-1}\Bigl(\frac1{A_a}+\frac1{B_b}\Bigr)\prod_{i\in I}A_i\prod_{j\in J}B_j .
+```
+
+Now $\frac1{A_a}+\frac1{B_b}=(h_{a,\beta}-1)+(h_{\alpha,b}-1)$. Because $(\alpha,\beta)$ is an inner corner, $\lambda_\alpha=\beta$ and $\lambda'_ \beta=\alpha$, so $h_{a,\beta}-1=(\lambda_a-\beta)+(\alpha-a)$ and $h_{\alpha,b}-1=(\beta-b)+(\lambda'_ b-\alpha)$. The sum is $\lambda_a-b+\lambda'_ b-a=h_{a,b}-1$. So the claim holds, and $\mathop{\mathrm{prob}}_ {I,J}(\alpha,\beta)=\frac1np(I,J)$.
+
+Summing over all $I\subseteq\lbrace 1,\dots,\alpha-1\rbrace$ and $J\subseteq\lbrace 1,\dots,\beta-1\rbrace$ gives
+
+```math
+\mathop{\mathrm{prob}}(\alpha,\beta)=\frac1n\sum_{I,J}\prod_{i\in I}A_i\prod_{j\in J}B_j=\frac1n\prod_{i<\alpha}(1+A_i)\prod_{j<\beta}(1+B_j),
+```
+
+which is (3.22).
+
+**(d)** By (a) the algorithm always produces a standard $\lambda$-tableau, so the probabilities add up to $1$. By (3.21) each of the $f^\lambda$ standard tableaux has the probability $\prod_vh_v/n!$. Hence $f^\lambda\prod_vh_v/n!=1$, that is, $f^\lambda=n!/\prod_vh_v$. $\blacksquare$

@@ -30,7 +30,8 @@ Worked solutions to exercises of the volumes in this repository. They are origin
 | [GTM041](GTM041/README.md) | Modular Functions and Dirichlet Series in Number Theory | 104 | 104 | 0 | 0 | 0 | — |
 | [GTM099](GTM099/README.md) | Finite Reflection Groups | 106 | 106 | 0 | 0 | 0 | — |
 | [GTM042](GTM042/README.md) | Linear Representations of Finite Groups | 130 | 130 | 0 | 0 | 0 | — |
-| **Total** | | 2351 | 2294 | 40 | 0 | 17 | 159 |
+| [GTM203](GTM203/README.md) | The Symmetric Group | 100 | 100 | 0 | 0 | 0 | — |
+| **Total** | | 2451 | 2394 | 40 | 0 | 17 | 159 |
 
 ## Layout
 

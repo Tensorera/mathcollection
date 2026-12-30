@@ -1,0 +1,29 @@
+# GTM203 · 5.14
+
+- **Statement:** [ch05-s05-ex01-exercises.tex](../../../../ConvertedLatex%28EN%29/GTM203/chapters/ch05-s05-ex01-exercises.tex)
+- **Status:** Solved
+
+Let $C:\hat0=c_0\prec\dots\prec c_n$ and $D:\hat0=d_0\prec\dots\prec d_n$ with $c_n=d_n$ be given, and set $g(n,j)=c_j$, $g(i,n)=d_i$.
+
+**RLD1–3 give a well-defined growth.** We define $g(i-1,j-1)=a$ from the other three corners by decreasing induction on $i+j$, assuming $b,c\preceq d$, and show $a\preceq b,c$.
+
+RLD1, $b\ne c$: not both are equal to $d$. If $d=b\succ c$, then $a=c$, so $a\preceq c$ and $a=c\prec b$. The case $d=c\succ b$ is symmetric. If $d\succ b,c$, then $b$ and $c$ are both covered by at least one element. By DP3 the numbers of elements covered by both and covering both are equal, by Lemma 5.1.11 they are $\le1$, so they are $1$. The unique element $a$ satisfies $a\prec b,c$.
+RLD2, $d\succ b=c$: $a=\Phi_b(d)\preceq b=c$, as $\Phi_b$ maps $\lbrace y:y\succ b\rbrace$ to $\lbrace x:x\preceq b\rbrace$.
+RLD3: $a=b=c=d$.
+
+So $g$ is a growth. It has the right boundary values: $g(i,0)\le g(n,0)=\hat0$ and $g(0,j)\le g(0,n)=\hat0$, so they are $\hat0$.
+
+**The marked squares form a permutation.** Put an X into the squares with $a=b=c\prec d$. With $\epsilon(s)=\mathop{\mathrm{rk}}d-\mathop{\mathrm{rk}}b-\mathop{\mathrm{rk}}c+\mathop{\mathrm{rk}}a$ we find: RLD1: $0$ in all three cases (as in Exercise 13). RLD2: $0$ if $a\prec b$, and $1$ if $a=b$, which is exactly the case of an X. RLD3: $0$. So $\epsilon$ is the indicator function of the X's. Summing over the squares $(i,1),\dots,(i,n)$,
+
+```math
+\#\{\text{X's in }(i,\cdot)\}=\bigl(\mathop{\mathrm{rk}}g(i,n)-\mathop{\mathrm{rk}}g(i-1,n)\bigr)-\bigl(\mathop{\mathrm{rk}}g(i,0)-\mathop{\mathrm{rk}}g(i-1,0)\bigr)=1-0=1,
+```
+
+and in the same way there is exactly one X among the squares $(1,j),\dots,(n,j)$. So the X's are those of a permutation $\pi$.
+
+**The two procedures are inverse.** For one square consider the data $(a,b,c,\text{X or not})$ with $a\preceq b,c$ and X only if $a=b=c$, and the data $(b,c,d)$ with $b,c\preceq d$. The DLR rules map the first to the second, and the RLD rules (with the marking) the second to the first. They are inverse to each other:
+- $b\ne c$, one of them equal to $a$: $d$ is the larger, and then RLD1 gives the smaller, which is $a$. Conversely in the same way.
+- $b\ne c$, $a\prec b,c$: $d$ is the unique upper cover of both, and the unique element covered by both is $a$. Conversely in the same way.
+- $a\prec b=c$: $d=\Psi_b(a)$, and $\Phi_b(d)=a\ne b$, no X. $a=b=c$ with X: $d=\Psi_b(b)$, and $\Phi_b(d)=b$, an X. $a=b=c$ without X: $d=a$, and RLD3 gives $a$ without X. The converse directions are the same statements, since $\Phi_b=\Psi_b^{-1}$.
+
+So starting with $\pi$, constructing $g_\pi$, and applying RLD to its northern and eastern boundary, we recover by induction, square by square, all values of $g_\pi$ and all X's, hence $\pi$. Starting with $(C,D)$, constructing $g$ and $\pi$, the growth $g$ has the boundary values $\hat0$ and satisfies DLR1–3 with the X's of $\pi$, so $g=g_\pi$, and $(C_\pi,D_\pi)=(C,D)$. Therefore $\pi\mapsto(C_\pi,D_\pi)$ is a bijection. $\blacksquare$

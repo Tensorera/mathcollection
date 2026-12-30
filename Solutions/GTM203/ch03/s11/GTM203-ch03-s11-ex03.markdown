@@ -1,0 +1,18 @@
+# GTM203 · 3.3
+
+- **Statement:** [ch03-s11-ex01-exercises.tex](../../../../ConvertedLatex%28EN%29/GTM203/chapters/ch03-s11-ex01-exercises.tex)
+- **Status:** Solved
+
+**(a)** The length wanted is the length of the first row of $P(\pi)$ (Theorem 3.3.2). The first row after each insertion depends only on the first row before it, so the lower rows can be ignored. Inserting $x_k$ means finding the smallest element larger than $x_k$ in an increasing row with at most $k-1$ elements, and replacing it (or adding $x_k$ at the end). By binary search this needs at most $\lceil\log_2k\rceil$ comparisons and one replacement. The total is at most $\sum_{k\le n}\lceil\log_2k\rceil+n=O(n\log n)$ in the worst case. For $\pi=1\thinspace 2\cdots n$ the row has length $k-1$ at step $k$, and binary search takes about $\log_2k$ steps, so for this method the worst case is of order $n\log n$. (Scanning the row from left to right would need up to $n(n-1)/2$ comparisons, order $n^2$.)
+
+**(b)** During the algorithm record for each $x_k$ the column $c(x_k)$ in which it enters the first row. By Lemma 3.3.3, $c(x_k)$ is the length of the longest increasing subsequence ending in $x_k$. Let $m=\max c$. Claim: the increasing subsequences of length $m$ are exactly the sequences
+
+```math
+x_{i_1}<x_{i_2}<\dots<x_{i_m},\quad i_1<\dots<i_m,\quad c(x_{i_j})=j .
+```
+
+Such a sequence is increasing of length $m$ by its form. Conversely, let $x_{i_1}\lt \dots\lt x_{i_m}$ be increasing. Then $c(x_{i_j})\ge j$. If $c(x_{i_j})\gt j$, take an increasing sequence of length $c(x_{i_j})$ ending in $x_{i_j}$ and append $x_{i_{j+1}},\dots,x_{i_m}$: length $\gt m$, impossible.
+
+So all of them are found by going backwards. Choose $x_{i_m}$ with $c=m$. Given $x_{i_j}$ with $j\gt 1$, choose any $x_i$ with $i\lt i_j$, $x_i\lt x_{i_j}$ and $c(x_i)=j-1$. Such an element always exists (the element before the last in a longest sequence ending in $x_{i_j}$), so no choice leads to a dead end, and every sequence is produced once.
+
+**(c)** By Lemma 3.6.2, $x_k$ enters the first row in column $j$ iff its box $(k,x_k)$ lies on the shadow line $L_j$: the vertical line $x=k$ meets $L_1,\dots,L_i$, and the box that is added is the lowest point on its line at that moment. So by (b) the longest increasing subsequences are found by taking a box on the last line $L_m$, then a box on $L_{m-1}$ to the left of it and below it, then a box on $L_{m-2}$ to the left of and below that one, and so on down to $L_1$, in all possible ways. Geometrically, a box on $L_j$ with $j\gt 1$ lies in the shadow of some box of $L_{j-1}$, so the choice is always possible. $\blacksquare$
