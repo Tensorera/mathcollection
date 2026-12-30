@@ -12,7 +12,7 @@
 | Astra (local) | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Proofreading on main | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
-| Solutions | 22 / 304 | 7.2% | 0 | 10 | 272 | 0 | 0 | 0 |
+| Solutions | 23 / 304 | 7.6% | 0 | 10 | 271 | 0 | 0 | 0 |
 | Chinese translation | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 
 ## Volumes
@@ -157,7 +157,7 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM129](ConvertedLatex%28EN%29/GTM129/) | Representation Theory | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM130](ConvertedLatex%28EN%29/GTM130/) | Tensor Geometry | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM131](ConvertedLatex%28EN%29/GTM131/) | A First Course in Noncommutative Rings | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
-| [GTM132](ConvertedLatex%28EN%29/GTM132/) | Iteration of Rational Functions | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
+| [GTM132](ConvertedLatex%28EN%29/GTM132/) | Iteration of Rational Functions | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM133](ConvertedLatex%28EN%29/GTM133/) | Algebraic Geometry | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM134](ConvertedLatex%28EN%29/GTM134/) | Coding and Information Theory | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM135](ConvertedLatex%28EN%29/GTM135/) | Advanced Linear Algebra | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
