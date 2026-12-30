@@ -1,0 +1,66 @@
+# GTM034 · Chapter IV, Problem 8
+
+- **Statement:** [ch04-s20-ex01-problems.tex](../../../../ConvertedLatex%28EN%29/GTM034/chapters/ch04-s20-ex01-problems.tex), Problem 8
+- **Status:** Solved
+
+Let $a_k=\mathbf P[\mathbf S_k\gt0]$, $b_k=1-a_k$, $\mathbf L_n=n-\mathbf N_n$, so $g_n^{(r)}=\mathbf E[\mathbf L_n^r]$, with $0^0=1$ and $g_n^{(0)}=1$.
+
+## The recurrence relation
+
+By T20.1, for $0\le s\le1$, $0\le t\lt1$,
+
+```math
+\sum_{n=0}^\infty t^n\mathbf E[s^{\mathbf N_n}]=\sum_jt^j\mathbf P[\mathbf N_j=0]\cdot\sum_j(st)^j\mathbf P[\mathbf N_j=j]=\exp\Bigl\{\sum_{k=1}^\infty\frac{t^k}k(b_k+s^ka_k)\Bigr\}.
+```
+
+Both sides are power series in $t$ whose coefficients are polynomials in $s$. In the same way, exchanging the roles,
+
+```math
+H(u,t)=\sum_{n=0}^\infty t^n\mathbf E[u^{\mathbf L_n}]=\sum_j(ut)^j\mathbf P[\mathbf N_j=0]\cdot\sum_jt^j\mathbf P[\mathbf N_j=j]=\exp\Bigl\{\sum_{k=1}^\infty\frac{t^k}k(u^kb_k+a_k)\Bigr\}.
+```
+
+As formal power series in $t$ with polynomials in $u$ as coefficients,
+
+```math
+u\frac{\partial H}{\partial u}=H\sum_{k=1}^\infty t^ku^kb_k,\qquad t\frac{\partial H}{\partial t}=H\sum_{k=1}^\infty t^k(u^kb_k+a_k).
+```
+
+Therefore $u\frac{\partial H}{\partial u}=t\frac{\partial H}{\partial t}-H\sum_{k\ge1}a_kt^k$. The coefficient of $t^n$ is
+
+```math
+\mathbf E[\mathbf L_nu^{\mathbf L_n}]=n\mathbf E[u^{\mathbf L_n}]-\sum_{m=0}^{n-1}a_{n-m}\mathbf E[u^{\mathbf L_m}].
+```
+
+Apply the operator $u\frac d{du}$ $r$ times and set $u=1$. Since $(u\frac d{du})^ru^l=l^ru^l$, this gives
+
+```math
+g_n^{(r+1)}=n\,g_n^{(r)}-\sum_{m=0}^{n-1}a_{n-m}\,g_m^{(r)},\qquad n\ge1,\ r\ge0. \tag{1}
+```
+
+## The limits
+
+Let $A_n=a_1+\dots+a_n$ and $c_r=(1-\alpha)(1-\frac\alpha2)\cdots(1-\frac\alpha r)$, $c_0=1$.
+
+**Necessity.** By (1) with $r=0$, $g_n^{(1)}=n-A_n$. If $n^{-1}g_n^{(1)}\to1-\alpha$, then $A_n/n\to\alpha$. So the limit relation for $r=1$ alone is sufficient for this.
+
+**Sufficiency.** Let $A_n/n\to\alpha$. By the above, $n^{-1}g_n^{(1)}\to1-\alpha=c_1$. Let $r\ge1$ and suppose $n^{-r}g_n^{(r)}\to c_r$. We show
+
+```math
+\sum_{m=0}^{n-1}a_{n-m}g_m^{(r)}=\frac{\alpha c_r}{r+1}n^{r+1}+o(n^{r+1}). \tag{2}
+```
+
+First, $g_m^{(r)}=c_rm^r+\epsilon_mm^r$ with $\epsilon_m\to0$ (for $m\geq1$). As $0\le a_k\le1$, $\sum_{m\lt n}a_{n-m}|\epsilon_m|m^r\le\sum_{m\lt n}|\epsilon_m|m^r=o(n^{r+1})$. So we may replace $g_m^{(r)}$ by $c_rm^r$. Secondly, by partial summation, with $A_0=0$,
+
+```math
+\sum_{m=0}^{n-1}a_{n-m}m^r=\sum_{j=1}^na_j(n-j)^r=\sum_{j=1}^{n-1}A_j\bigl[(n-j)^r-(n-j-1)^r\bigr].
+```
+
+Here $A_j=\alpha j+\eta_j$, where $\max_{j\le n}|\eta_j|=o(n)$. The brackets are nonnegative with the sum $(n-1)^r$. So the contribution of the $\eta_j$ is $o(n)\cdot n^r$. The contribution of $\alpha j$ is, by the same partial summation with $1$ instead of $a_j$, $\alpha\sum_{j=1}^n(n-j)^r=\alpha\frac{n^{r+1}}{r+1}+o(n^{r+1})$. This proves (2).
+
+From (1), (2) and the induction hypothesis
+
+```math
+n^{-(r+1)}g_n^{(r+1)}\to c_r-\frac{\alpha c_r}{r+1}=c_{r+1}.
+```
+
+So $n^{-r}g_n^{(r)}\to c_r$ for all $r\ge1$. $\square$

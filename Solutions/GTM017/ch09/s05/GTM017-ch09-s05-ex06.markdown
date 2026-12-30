@@ -1,0 +1,53 @@
+# GTM017 · Chapter IX, Section e, Problem 6
+
+- **Statement:** [ch09-s05-e-problems.tex](../../../../ConvertedLatex%28EN%29/GTM017/chapters/ch09-s05-e-problems.tex), Problem 6
+- **Status:** Solved
+
+Let $A_T=\int_0^T(\eta_t-\lambda)\,dt$. We take the sample functions of $\xi_t$ to be nondecreasing step functions, as usual for the Poisson process.
+
+**Answer.** With the normalization $\frac1T$ printed in the problem, $\frac1TA_T\to 0$ in mean square. The limiting distribution is concentrated at $0$. The normalization that gives a nontrivial limit is $\frac1{\sqrt T}$: *$T^{-1/2}A_T$ is asymptotically normal with mean $0$ and variance $\lambda$.*
+
+**An exact formula.** For $T\ge 1$, by a shift of the variable in one integral,
+
+```math
+\int_0^T\eta_t\,dt=\int_0^T\xi_t\,dt-\int_{-1}^{T-1}\xi_t\,dt=\int_{T-1}^T\xi_t\,dt-\int_{-1}^0\xi_t\,dt=(\xi_T-\xi_0)-R_T+R_0, \tag{1}
+```
+
+where $R_a=\int_{a-1}^a(\xi_a-\xi_t)\,dt$. Since $\xi$ is nondecreasing, $0\le R_a\le\xi_a-\xi_{a-1}$, and the last variable has a Poisson distribution with mean $\lambda$. So $ER_a^2\le\lambda+\lambda^2$ for every $a$.
+
+**Normal limit.** $\xi_T-\xi_0$ is Poisson distributed with mean $\lambda T$. So the characteristic function of $(\xi_T-\xi_0-\lambda T)/\sqrt T$ is
+
+```math
+\exp\Bigl\{\lambda T\Bigl(e^{iu/\sqrt T}-1-\frac{iu}{\sqrt T}\Bigr)\Bigr\}\longrightarrow e^{-\lambda u^2/2}\qquad(T\to\infty),
+```
+
+because $e^{iy}-1-iy=-\frac12y^2+O(|y|^3)$. By (1),
+
+```math
+\frac{A_T}{\sqrt T}=\frac{\xi_T-\xi_0-\lambda T}{\sqrt T}+\frac{R_0-R_T}{\sqrt T},
+```
+
+and the last term tends to $0$ in mean square. Hence $T^{-1/2}A_T$ converges in distribution to the normal distribution with mean $0$ and variance $\lambda$.
+
+**The printed normalization.** By (1) and Minkowski's inequality, $(EA_T^2)^{1/2}\le(\lambda T)^{1/2}+2(\lambda+\lambda^2)^{1/2}$. So $E(\frac1TA_T)^2=O(\frac1T)\to 0$. The limiting distribution of $\frac1TA_T$ has the distribution function $0$ for $x\lt 0$ and $1$ for $x\geq 0$. This is a law of large numbers: $\frac1T\int_0^T\eta_tdt\to\lambda$.
+
+**Comparison with the theorem of section d.** Let $X_t=\eta_t-\lambda$ and $w_T(t)\equiv1$.
+
+- *Mixing.* $\eta_t$ depends only on the increments of $\xi$ in $[t-1,t]$. By the argument of Problem 5 with $L=1$, $X_t$ is uniformly mixing.
+- *Moments.* $X_t$ is strictly stationary with all moments finite. The increments of $\xi$ over the unit intervals ending at $t$ and $t+u$ have in common only the increment over the overlap, which has length $\max(1-|u|,0)$. So
+
+```math
+r(u)=EX_tX_{t+u}=\lambda\max(1-|u|,0).
+```
+
+  All cumulants of a Poisson variable equal its mean. So the fourth-order cumulant function $Q(u_1,u_2,u_3)$ is $\lambda$ times the length of the common part of the four unit intervals. It is bounded and vanishes if some $|u_i|\ge 1$. So $r$ and $Q$ are absolutely integrable. Continuity in the mean of fourth order holds, since $X_t-X_\tau$ is the difference of two independent Poisson variables with mean $\lambda|t-\tau|$ when $|t-\tau|\lt 1$.
+- *Weights.* $W(T)=T\to\infty$, conditions (d.9) and (d.10) are clear, and $\rho(h)=\lim\frac{T-|h|}T=1$. So $M(\lambda')$ has a single jump of size $1$ at frequency $0$.
+- *Spectral density.* At the frequency $\nu$,
+
+```math
+f(\nu)=\frac1{2\pi}\int_{-\infty}^\infty r(u)e^{-i\nu u}du=\frac\lambda{2\pi}\Bigl(\frac{\sin(\nu/2)}{\nu/2}\Bigr)^2 .
+```
+
+The theorem predicts asymptotic normality of $W(T)^{-1/2}\int_0^TX_tdt=T^{-1/2}A_T$ with variance $2\pi\int f\,dM=2\pi f(0)=\lambda$. This agrees with the direct computation.
+
+One hypothesis of section d is not satisfied literally: $f$ vanishes at $\nu=\pm2\pi,\pm4\pi,\dots$, whereas it was assumed positive everywhere. In the proof this assumption is used only to ensure that the limiting variance (d.14) is positive. Here that variance is $\lambda\gt 0$ because $f(0)\gt 0$, so the conclusion still holds. In any case the direct proof above does not depend on the theorem. $\square$

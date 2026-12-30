@@ -1,0 +1,47 @@
+# GTM034 · Chapter III, Problem 15
+
+- **Statement:** [ch03-s16-ex01-problems.tex](../../../../ConvertedLatex%28EN%29/GTM034/chapters/ch03-s16-ex01-problems.tex), Problem 15
+- **Status:** Solved ($\mathbf E_z$ in the statement is a misprint for $\mathbf E_x$)
+
+## Finite $A$, simple random walk
+
+Let $M(n)=\max_{x\in A}\mathbf P_x[\mathbf T\gt n]$.
+
+**$\mathbf T\lt\infty$ with probability one.** Simple random walk is recurrent and aperiodic, so it visits every point, in particular points outside of $A$. If $\mathbf x_0\in A$, the first point outside of $A$ is a neighbor of a point of $A$, so it lies in $\partial A$. Hence $\mathbf P_x[\mathbf T\lt\infty]=1$ for $x\in A\cup\partial A$. As $A$ is finite, $M(n)\to0$. Before the time $\mathbf T$ the random walk is in $A$.
+
+**$f(x)=\mathbf E_x[\varphi(\mathbf x_{\mathbf T})]$ is a solution.** $\partial A$ is finite, so $\varphi$ is bounded. For $x\in\partial A$, $\mathbf T=0$ and $f(x)=\varphi(x)$. For $x\in A$, $\mathbf T\ge1$, and all four neighbors of $x$ are in $A\cup\partial A$. By the Markov property at time $1$, $f(x)=\sum_yP(x,y)f(y)=Pf(x)$.
+
+**Uniqueness.** Let $d$ be the difference of two solutions. Then $d=0$ on $\partial A$ and $Pd=d$ on $A$. By induction on $n$
+
+```math
+d(x)=\mathbf E_x[d(\mathbf x_n);\mathbf T\gt n]+\mathbf E_x[d(\mathbf x_{\mathbf T});\mathbf T\le n]=\mathbf E_x[d(\mathbf x_n);\mathbf T\gt n],\qquad x\in A .
+```
+
+So $|d(x)|\le\max_A|d|\cdot M(n)\to0$, and $d\equiv0$. $\square$
+
+## $|A|=\infty$, simple random walk
+
+The result does not remain valid without changes.
+
+- *If $A=R$*, then $\partial A$ is empty and $\mathbf T=\infty$. The formula makes no sense, and there are many solutions, e.g. all constants.
+- *If $A\ne R$*, then $\partial A\ne\emptyset$ and still $\mathbf T\lt\infty$ with probability one. **If $\varphi$ is bounded, $f(x)=\mathbf E_x[\varphi(\mathbf x_{\mathbf T})]$ is the unique bounded solution.** It is a solution as above. For the difference $d$ of two bounded solutions $|d(x)|\le\sup|d|\cdot\mathbf P_x[\mathbf T\gt n]\to0$.
+- *Uniqueness fails among unbounded functions.* Let $A=R-\{0\}$, $\partial A=\{0\}$, $\varphi(0)=0$. Then $f\equiv0$ and $f(x)=a(x)$ are solutions, by P13.3, and $a(x)\gt0$ for $x\ne0$.
+- If $\varphi$ is unbounded, $\mathbf E_x[|\varphi(\mathbf x_{\mathbf T})|]$ may be infinite. Then the formula is not defined.
+
+## Arbitrary aperiodic random walk, $\partial A=R-A$
+
+Let $R\neq\{0\}$, $A\ne R$, and $\mathbf T=\min[k\mid k\ge0,\mathbf x_k\in R-A]$. We seek $f$ on $R$ with $f=\varphi$ on $R-A$ and $Pf=f$ on $A$.
+
+**Finite $A$.** *The result can be generalized. If $\sum_yP(x,y)|\varphi(y)|\lt\infty$ for $x\in A$ (summed over $y\in R-A$; e.g. if $\varphi$ is bounded), then $f(x)=\mathbf E_x[\varphi(\mathbf x_{\mathbf T})]$ is the unique solution.*
+
+First, $\mathbf T\lt\infty$ with probability one. If the random walk is recurrent, it visits every point of $R$. If it is transient, it visits the finite set $A$ only finitely often. Secondly, let $g_{R-A}(x,t)$ be the expected number of visits to $t\in A$ before $\mathbf T$, which is finite by P10.1(b). By P10.1(c)
+
+```math
+\mathbf E_x[|\varphi(\mathbf x_{\mathbf T})|]=\sum_{t\in A}g_{R-A}(x,t)\sum_{y\in R-A}P(t,y)|\varphi(y)|\lt\infty,\qquad x\in A .
+```
+
+So $f$ is well defined, and it is a solution by the Markov property. The difference of two solutions vanishes off the finite set $A$, so it is bounded, and the uniqueness proof above applies.
+
+**Infinite $A$, recurrent random walk.** For bounded $\varphi$ there is exactly one bounded solution. This is P13.2, with $B=R-A$.
+
+**Infinite $A$, transient random walk.** If $\varphi$ is bounded, $f(x)=\mathbf E_x[\varphi(\mathbf x_{\mathbf T});\mathbf T\lt\infty]$ is a bounded solution. But it need not be the only one: $e(x)=\mathbf P_x[\mathbf T=\infty]$ satisfies $Pe=e$ on $A$, $e=0$ on $R-A$, and $0\le e\le1$, and $f+ce$ is a solution for every $c$. For example, for simple random walk in three-space and $A=R-\{0\}$, $e(x)=1-F(x,0)$ for $x\ne0$. This is not identically $0$, since $\sum_xP(0,x)e(x)=1-F\gt0$. So in the transient case there is uniqueness (among bounded functions) if and only if $\mathbf T\lt\infty$ with probability one for every starting point. $\square$

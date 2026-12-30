@@ -1,0 +1,127 @@
+# GTM034 · Chapter VI, Problem 10
+
+- **Statement:** [ch06-s27-ex01-problems.tex](../../../../ConvertedLatex%28EN%29/GTM034/chapters/ch06-s27-ex01-problems.tex), Problem 10
+- **Status:** Solved (in the first formula the arguments of $G$ are read in the order of the second formula, $\frac{G(y,x)}{G(0,x)}\to1$; as printed it is false, see the end)
+
+We use the hypotheses and the notation of [Problem 9](GTM034-ch06-s00-ex09.markdown): $\psi$, $K$, $A$, $a(p)$. $A$ is compact. For $x\ne0$ let $a(x)=a(x/|x|)$. The letters $c,C$ denote positive constants which do not depend on $a\in A$, $n$, or the points in $R$.
+
+## 1. The transformed random walks
+
+For $a\in A$ let $P^a(x,y)=P(x,y)e^{a\cdot(y-x)}$. As $\psi(a)=1$, this is the transition function of a random walk, and
+
+```math
+P_n^a(x,y)=P_n(x,y)e^{a\cdot(y-x)},\qquad G^a(x,y)=G(x,y)e^{a\cdot(y-x)}. \tag{1}
+```
+
+Its mean vector is $m(a)=\nabla\psi(a)\ne0$. By definition of $a(p)$ it is a positive multiple of $p$ if $a=a(p)$. As $A$ is compact, $c\le|m(a)|\le C$, all moments of $P^a$ are bounded uniformly in $a\in A$, and the covariance matrices $\Sigma_a$ satisfy $c|\theta|^2\le\theta\cdot\Sigma_a\theta\le C|\theta|^2$. ($\Sigma_a$ is continuous in $a$, and positive definite because the walk is strongly aperiodic with the same support for all $a$.)
+
+**Lemma 1 (uniform local limit theorem).** *Uniformly in $a\in A$ and $z\in R$*
+
+```math
+n^{d/2}P^a_n(0,z)-(2\pi)^{-d/2}|\Sigma_a|^{-1/2}\exp\Bigl[-\frac1{2n}(z-nm(a))\cdot\Sigma_a^{-1}(z-nm(a))\Bigr]\to0,\qquad n\to\infty .
+```
+
+*Proof.* This is P7.9 for the centered variables; we have to check the uniformity. Let $\phi_a(\theta)=\sum_xP^a(0,x)e^{i(x-m(a))\cdot\theta}$. Uniformly in $a$, $\phi_a(\theta)=1-\frac12\theta\cdot\Sigma_a\theta+O(|\theta|^3)$. By strong aperiodicity $|\phi_a(\theta)|\lt1$ for $\theta\ne0$ in the cube $[-\pi,\pi]^d$ (P7.8), and $|\phi_a(\theta)|$ is continuous in $(a,\theta)$. So $|\phi_a(\theta)|\le e^{-c|\theta|^2}$ in the cube, for all $a\in A$. By Fourier inversion the absolute value of the difference in the Lemma is at most
+
+```math
+(2\pi)^{-d}\int_{|\theta_i|\le\pi\sqrt n}\bigl|\phi_a(\theta/\sqrt n)^n-e^{-\frac12\theta\cdot\Sigma_a\theta}\bigr|d\theta+(2\pi)^{-d}\int_{\max|\theta_i|\gt\pi\sqrt n}e^{-\frac12\theta\cdot\Sigma_a\theta}d\theta .
+```
+
+The integrands are at most $2e^{-c|\theta|^2}$. For bounded $\theta$ the first tends to $0$ uniformly in $a$. So the sum tends to $0$ uniformly. $\square$
+
+**Lemma 2.** *For every $r\gt0$ there is a $C_r$ with*
+
+```math
+P^a_n(0,z)\le C_rn^{-d/2}\Bigl(\frac{\sqrt n}{|z-nm(a)|}\Bigr)^r,\qquad n\ge1,\ a\in A,\ z\ne nm(a).
+```
+
+*Proof.* By Lemma 1 $P^a_n(0,z)\le Cn^{-d/2}$. We may take $r$ to be an even integer. (For the other $r$ use a larger even integer if $|z-nm(a)|\ge\sqrt n$, and the bound $Cn^{-d/2}$ otherwise.) Expanding the $r$th power of the sums of independent centered coordinates gives $\mathbf E^a_0|\mathbf x_n-nm(a)|^r\le Cn^{r/2}$. If $\mathbf x_n=z$, then for one of the two halves of the path, of $n'=[n/2]$ and $n''=n-n'$ steps, the displacement differs from its mean by at least $\frac12|z-nm(a)|$. As in (2) of [Problem 6](GTM034-ch06-s00-ex06.markdown), for $n\ge2$ the probability of this together with $\mathbf x_n=z$ is at most $Cn^{-d/2}\cdot C(\sqrt n/|z-nm(a)|)^r$. For $n=1$ the assertion follows from the bounded moments. $\square$
+
+## 2. The theorem of Ney and Spitzer
+
+**Theorem 1.** *For every $y\in R$*
+
+```math
+\lim_{|x|\to\infty}\Bigl|\frac{G(y,x)}{G(0,x)}-e^{a(x)\cdot y}\Bigr|=0 .
+```
+
+*Proof.* Let $a=a(x)$, $m=m(a)$. Then $x=n_0m$ with $n_0=|x|/|m|$, which is between two positive multiples of $|x|$. By (1) with this $a$
+
+```math
+\frac{G(y,x)}{G(0,x)}=\frac{G^a(y,x)e^{-a\cdot(x-y)}}{G^a(0,x)e^{-a\cdot x}}=e^{a\cdot y}\,\frac{G^a(0,x-y)}{G^a(0,x)} .
+```
+
+As $A$ is bounded, it suffices to show that the last quotient tends to $1$.
+
+Let $z=x$ or $z=x-y$. Then $z-nm=(n_0-n)m-(0\text{ or }y)$. Let $L\ge1$ and split $G^a(0,z)=\sum_nP^a_n(0,z)$ into four parts. We assume that $|x|$ is sufficiently large, depending on $L$ and $y$.
+
+- *$L\sqrt{n_0}\lt|n-n_0|\le\frac12n_0$.* Here $|z-nm|\ge c|n-n_0|$. By Lemma 2 with $r=2$ the sum is at most $Cn_0^{-d/2}n_0\sum(n-n_0)^{-2}\le\frac CLn_0^{(1-d)/2}$.
+- *$1\le n\lt\frac12n_0$.* Here $|z-nm|\ge cn_0$. By Lemma 2 with $r\gt d$ the sum is at most $Cn_0^{-r}\sum_{n\le n_0}n^{(r-d)/2}\le Cn_0^{1-\frac{r+d}2}=o(n_0^{(1-d)/2})$. The term $n=0$ vanishes.
+- *$n\gt\frac32n_0$.* Here $|z-nm|\ge cn$. The sum is at most $C\sum_{n\gt n_0}n^{-(r+d)/2}=o(n_0^{(1-d)/2})$.
+- *$|n-n_0|\le L\sqrt{n_0}$.* By Lemma 1 the sum is
+
+```math
+\sum_{|n-n_0|\le L\sqrt{n_0}}(2\pi n)^{-d/2}|\Sigma_a|^{-1/2}e^{-\frac1{2n}(z-nm)\cdot\Sigma_a^{-1}(z-nm)}+o(1)L\,n_0^{(1-d)/2}.
+```
+
+For $z=x$ and $z=x-y$ the exponents differ by $O\bigl(\frac{L\sqrt{n_0}}{n_0}\bigr)\to0$. So the two main sums have the ratio $1+o(1)$. The terms with $|n-n_0|\le\sqrt{n_0}$ show that the main sum is at least $cn_0^{(1-d)/2}$, with $c$ independent of $L$.
+
+So $n_0^{(d-1)/2}G^a(0,x)\ge c-o(1)$, and
+
+```math
+\limsup_{|x|\to\infty}\Bigl|\frac{G^a(0,x-y)}{G^a(0,x)}-1\Bigr|\le\frac CL .
+```
+
+As $L$ is arbitrary, the theorem follows. $\square$
+
+**The direction of the mean vector.** If $x\to\infty$ in the direction of $\mu$, then $a(x)=a(\mu)=0$, since $\nabla\psi(0)=\mu$. So Theorem 1 gives
+
+```math
+\lim_{x\to\infty}\frac{G(y,x)}{G(0,x)}=1,\qquad y\in R .
+```
+
+## 3. The representation of the regular functions
+
+**Theorem 2.** *The regular functions are exactly the functions $f(x)=\int_Ae^{a\cdot x}d\nu(a)$, $x\in R$, with a finite measure $\nu$ on the Borel sets of $A$.*
+
+*Proof.* For $a\in A$, $\sum_yP(x,y)e^{a\cdot y}=e^{a\cdot x}\psi(a)=e^{a\cdot x}$. By Fubini's theorem the functions of the given form are regular.
+
+Conversely, let $h\not\equiv0$ be regular. By assumption $G(x,y)\gt0$ for all $x,y$. So $h\gt0$ on $R$, as in the proof of P27.3. Let $P^h(x,y)=\frac{P(x,y)h(y)}{h(x)}$ and $g^h(x,y)=\frac{G(x,y)h(y)}{h(x)}$ (D27.4, P27.2). As in the proof of P27.3, the functions $\min[1,ng^h(x,0)]$ are $P^h$-potentials which tend to $1$ as $n\to\infty$. We write them as
+
+```math
+\min[1,ng^h(x,0)]=\sum_{y\in R}\frac{g^h(x,y)}{g^h(0,y)}\gamma_n(y),\qquad\gamma_n\ge0,\ \sum_y\gamma_n(y)\le1 .
+```
+
+By the diagonal process we may choose a subsequence of the $n$ for which $\gamma_n(y)\to\gamma(y)$ for all $y$, and such that for every $M=1,2,\dots$ the measures
+
+```math
+\nu_{n,M}(D)=\sum_{|y|\gt M,\ a(y)\in D}\gamma_n(y),\qquad D\subset A,
+```
+
+converge weakly to a measure $\nu_M$ on the compact set $A$. We have
+
+```math
+\frac{g^h(x,y)}{g^h(0,y)}=\frac{h(0)}{h(x)}\frac{G(x,y)}{G(0,y)},
+```
+
+and by Theorem 1 (with $x$ and $y$ interchanged) $\bigl|\frac{G(x,y)}{G(0,y)}-e^{a(y)\cdot x}\bigr|\le\epsilon_M(x)$ for $|y|\gt M$, with $\epsilon_M(x)\to0$ as $M\to\infty$. Hence, letting $n\to\infty$ in the subsequence,
+
+```math
+1=\sum_{|y|\le M}\frac{g^h(x,y)}{g^h(0,y)}\gamma(y)+\frac{h(0)}{h(x)}\int_Ae^{a\cdot x}d\nu_M(a)+R_M(x),\qquad|R_M(x)|\le\frac{h(0)}{h(x)}\epsilon_M(x).
+```
+
+As $M\to\infty$ in a subsequence, $\nu_M$ converges weakly to a measure $\nu$ with $\nu(A)\le1$, and we get
+
+```math
+1=v(x)+\frac{h(0)}{h(x)}\int_Ae^{a\cdot x}d\nu(a),\qquad v(x)=\sum_{y\in R}\frac{g^h(x,y)}{g^h(0,y)}\gamma(y),\qquad x\in R .
+```
+
+$v$ is a $P^h$-potential. The function $1$ is $P^h$-regular, and so is $\frac1{h(x)}\int e^{a\cdot x}d\nu(a)$, because $\int e^{a\cdot x}d\nu(a)$ is $P$-regular. By the uniqueness of the Riesz decomposition (T27.1) $v\equiv0$. Hence
+
+```math
+h(x)=h(0)\int_Ae^{a\cdot x}d\nu(a),\qquad x\in R.\qquad\square
+```
+
+## 4. The first formula as printed
+
+Let $x\to\infty$ in the direction of $\mu$. We have $G(x,y)=G(0,y-x)=G(-y,-x)$. By Theorem 1 $\frac{G(x,y)}{G(x,0)}=\frac{G(-y,-x)}{G(0,-x)}$ tends to $e^{-a(-\mu)\cdot y}$. Here $a(-\mu)\ne0=a(\mu)$, since the normals at the two points are different. So the limit is not $1$ for all $y$. An example is the one-dimensional random walk with $P(0,1)=p$, $P(0,-1)=q$, $P(0,0)=1-p-q\gt0$, $p\gt q\gt0$: for $x\gt\max(y,0)$ the probability of ever going from $x$ to $y$ is $(q/p)^{x-y}$, so $\frac{G(x,y)}{G(x,0)}=(p/q)^y$. The arguments must therefore be interchanged, in agreement with the second formula of the problem. This is also the order needed in P27.3.

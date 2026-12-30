@@ -1,0 +1,58 @@
+# GTM034 · Chapter V, Problem 10
+
+- **Statement:** [ch05-s23-ex01-problems.tex](../../../../ConvertedLatex%28EN%29/GTM034/chapters/ch05-s23-ex01-problems.tex), Problem 10
+- **Status:** Solved (in the exponent of $F(x)$, $n^2/8$ is a misprint for $\pi^2/8$, and $z$ stands for $x$; compare T23.2)
+
+Let $b_n=\frac{\pi^2}8(2n+1)^2$, so that $1-F(x)=\frac4\pi\sum_{n\ge0}\frac{(-1)^n}{2n+1}e^{-b_nx}$ for $x\ge0$. In particular $F(0)=0$.
+
+**The Laplace transform.** Let $s\gt0$. The series for $1-F(x)$ is alternating with decreasing terms, so its partial sums lie between $0$ and $\frac4\pi$. By dominated convergence it can be integrated term by term:
+
+```math
+\int_0^\infty e^{-sx}[1-F(x)]dx=\frac4\pi\sum_{n=0}^\infty\frac{(-1)^n}{(2n+1)(s+b_n)} .
+```
+
+By partial integration, and with $\frac4\pi\sum\frac{(-1)^n}{2n+1}=1$,
+
+```math
+\int_0^\infty e^{-sx}dF(x)=1-s\int_0^\infty e^{-sx}[1-F(x)]dx=\frac4\pi\sum_{n=0}^\infty\frac{(-1)^n}{2n+1}\cdot\frac{b_n}{s+b_n}=\frac\pi2\sum_{n=0}^\infty(-1)^n\frac{2n+1}{s+\frac{\pi^2}8(2n+1)^2}. \tag{1}
+```
+
+**Partial fractions.** The function $\frac1{\cosh w}$ has simple poles at $w=\pm i\pi(n+\frac12)$, $n\ge0$, with the residues $\frac1{\sinh w}=\mp i(-1)^n$, and it is bounded on the circles $|w|=\pi N$, $N=1,2,\dots$. The expansion in partial fractions is
+
+```math
+\frac1{\cosh w}=\frac1{\cosh0}+\sum_\rho\operatorname{res}_\rho\Bigl(\frac1{w-\rho}+\frac1\rho\Bigr)=\sum_{n=0}^\infty(-1)^n\frac{(2n+1)\pi}{w^2+(n+\frac12)^2\pi^2} .
+```
+
+(The poles $\pm i\pi(n+\frac12)$ together contribute $(-1)^n\bigl[\frac{(2n+1)\pi}{w^2+(n+\frac12)^2\pi^2}-\frac4{\pi(2n+1)}\bigr]$, and $\frac4\pi\sum\frac{(-1)^n}{2n+1}=1$.) With $w=\sqrt{2s}$ the $n$th term is $(-1)^n\frac{(2n+1)\pi}{2(s+b_n)}$. So by (1)
+
+```math
+\int_0^\infty e^{-sx}dF(x)=\frac1{\cosh\sqrt{2s}} .
+```
+
+**Geometric series.** For $s\gt0$
+
+```math
+\frac1{\cosh\sqrt{2s}}=\frac{2e^{-\sqrt{2s}}}{1+e^{-2\sqrt{2s}}}=2e^{-\sqrt{2s}}\sum_{k=0}^\infty(-1)^ke^{-2k\sqrt{2s}} .
+```
+
+**Inversion.** For $a\gt0$ we have the well-known formula
+
+```math
+\int_0^\infty e^{-sx}\frac a{\sqrt{2\pi}}x^{-3/2}e^{-a^2/2x}dx=e^{-a\sqrt{2s}} .
+```
+
+Let
+
+```math
+f(x)=2\sum_{k=0}^\infty(-1)^k\frac{2k+1}{\sqrt{2\pi}}x^{-3/2}e^{-\frac{(2k+1)^2}{2x}}=\sqrt{\frac2\pi}\sum_{k=0}^\infty(-1)^k\frac{2k+1}{x^{3/2}}e^{-\frac{(2k+1)^2}{2x}},\qquad x\gt0 .
+```
+
+The Laplace transforms of the absolute values of the terms have the sum $2\sum_ke^{-(2k+1)\sqrt{2s}}\lt\infty$ for every $s\gt0$. So by Fubini's theorem $\int_0^\infty e^{-sx}f(x)dx=2\sum_k(-1)^ke^{-(2k+1)\sqrt{2s}}=\int_0^\infty e^{-sx}dF(x)$ for $s\gt0$. By the uniqueness theorem for Laplace transforms $dF(x)=f(x)dx$, i.e. $f$ is a density of $F$. The series converges uniformly on compact subsets of $(0,\infty)$, so $f$ is continuous there, and $\frac{dF}{dx}=f(x)$ for $x\gt0$.
+
+**The second representation.** For $x\ge\delta\gt0$ the series for $F(x)$ can be differentiated term by term, because the differentiated series converges uniformly:
+
+```math
+f(x)=\frac4\pi\sum_{n=0}^\infty\frac{(-1)^n}{2n+1}b_ne^{-b_nx}=\frac\pi2\sum_{n=0}^\infty(-1)^n(2n+1)e^{-\frac{\pi^2}8(2n+1)^2x},\qquad x\gt0 .
+```
+
+The equality of the two series for all $x\gt0$ is the transformation formula mentioned in the problem. The first converges rapidly for small $x$, the second for large $x$. $\square$

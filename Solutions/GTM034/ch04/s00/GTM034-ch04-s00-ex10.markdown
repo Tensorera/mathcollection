@@ -1,0 +1,86 @@
+# GTM034 · Chapter IV, Problem 10
+
+- **Statement:** [ch04-s20-ex01-problems.tex](../../../../ConvertedLatex%28EN%29/GTM034/chapters/ch04-s20-ex01-problems.tex), Problem 10; P8 is P18.8 in [Section 18](../../../../ConvertedLatex%28EN%29/GTM034/chapters/ch04-s18-random-walk-with-finite-mean.tex)
+- **Status:** Partial. The formula is proved. The strict inequality "$0\lt$" is false for random walks with $P(0,x)=0$ for $|x|\ge2$ (e.g. simple random walk), for which the sum is $0$. It is proved in all other cases.
+
+The random walk is symmetric and aperiodic, and $m_3\lt\infty$. Let
+
+```math
+\rho(\theta)=\ln\Bigl[\frac{1-\cos\theta}{1-\phi(\theta)}\sigma^2\Bigr],\quad0\lt|\theta|\le\pi,\qquad L=\frac1{4\pi}\int_{-\pi}^\pi\frac{\rho(\theta)}{1-\cos\theta}d\theta .
+```
+
+By E18.3 $u_n=v_n$, so the two sums are equal.
+
+## Step 1: $\rho\ge0$, and $L\lt\infty$
+
+By the calculation in Problem 2 of Chapter II
+
+```math
+d(\theta)=\sigma^2(1-\cos\theta)-[1-\phi(\theta)]=\sum_xP(0,x)[x^2(1-\cos\theta)-(1-\cos x\theta)]\ge0,
+```
+
+each term being nonnegative, and $\int_{-\pi}^\pi\frac{d(\theta)}{(1-\cos\theta)^2}d\theta\lt\infty$, since $m_3\lt\infty$. Therefore $\rho(\theta)=\ln\bigl[1+\frac{d(\theta)}{1-\phi(\theta)}\bigr]$ satisfies
+
+```math
+0\le\rho(\theta)\le\frac{d(\theta)}{1-\phi(\theta)} .
+```
+
+By P7.5 $1-\phi(\theta)\ge\lambda\theta^2\ge2\lambda(1-\cos\theta)$ with $\lambda\gt0$. So $\frac{\rho(\theta)}{1-\cos\theta}\le\frac{d(\theta)}{2\lambda(1-\cos\theta)^2}$, and $0\le L\lt\infty$.
+
+## Step 2: the Abel sum is $L$
+
+Let $0\lt r\lt1$ and $p_r(\theta)=\frac{1-r^2}{1+r^2-2r\cos\theta}$, so that $\frac1{2\pi}\int_{-\pi}^\pi p_r(\theta)d\theta=1$. By P18.7(a) and Problem 2 (with $\sqrt c=\exp\{\frac1{4\pi}\int\ln[1-\phi]\}$)
+
+```math
+U(r)=V(r)=\frac1{\sqrt c\,(1-\mathbf E[r^{\mathbf Z}])}=\exp\Bigl\{-\frac1{4\pi}\int_{-\pi}^\pi p_r(\theta)\ln[1-\phi(\theta)]d\theta\Bigr\} .
+```
+
+For simple random walk, where $\phi(\theta)=\cos\theta$, $U(r)=\frac{\sqrt2}{1-r}$ by E18.3. Taking the quotient, and using $\frac1{4\pi}\int p_r\ln\sigma^2d\theta=\ln\sigma$, we get
+
+```math
+\frac\sigma{\sqrt2}(1-r)U(r)=\exp\Bigl\{\frac1{4\pi}\int_{-\pi}^\pi p_r(\theta)\rho(\theta)d\theta\Bigr\} .
+```
+
+Since $1+r^2-2r\cos\theta=(1-r)^2+2r(1-\cos\theta)$,
+
+```math
+\frac1{1-r}\cdot\frac1{4\pi}\int_{-\pi}^\pi p_r\rho\,d\theta=\frac1{4\pi}\int_{-\pi}^\pi\frac{(1+r)\rho(\theta)}{(1-r)^2+2r(1-\cos\theta)}d\theta .
+```
+
+The integrand is at most $\frac{1+r}{2r}\cdot\frac{\rho(\theta)}{1-\cos\theta}$. So by dominated convergence this tends to $L$ as $r\nearrow1$. In particular the exponent tends to $0$, and
+
+```math
+\sum_{n=0}^\infty\Bigl[\frac\sigma{\sqrt2}u_n-1\Bigr]r^n=\frac1{1-r}\Bigl\{\frac\sigma{\sqrt2}(1-r)U(r)-1\Bigr\}\to L,\qquad r\nearrow1. \tag{1}
+```
+
+## Step 3: the series converges absolutely
+
+By Problem 6 with $n=2$, $\mathbf E[\mathbf Z^2]\lt\infty$. Let $\zeta(z)=\mathbf E[z^{\mathbf Z}]$ and
+
+```math
+Q(z)=\frac{1-\zeta(z)}{1-z}=\sum_{j=0}^\infty\mathbf P[\mathbf Z\gt j]z^j,\qquad|z|\le1 .
+```
+
+Here $\sum_jj\,\mathbf P[\mathbf Z\gt j]\lt\infty$. So $Q$ and $Q'$ belong to the algebra $W$ of the power series with absolutely convergent coefficient sums. $Q$ has no zeros in $|z|\le1$: $Q(1)=\mathbf E[\mathbf Z]\gt0$. For $z\ne1$, $\zeta(z)=1$ is impossible, because $\mathbf P[\mathbf Z=1]\gt0$ by the proof of P18.8, and so $|\zeta(z)|\leq1$ with equality to $1$ only if $z=1$. By Wiener's theorem $1/Q\in W$, and therefore $(1/Q)'=-Q'/Q^2\in W$. With
+
+```math
+\frac1{Q(z)}=\sum_{k=0}^\infty w_kz^k\qquad\text{we have}\qquad\sum_kk|w_k|\lt\infty .
+```
+
+By P18.7(a) $\sqrt c\,(1-z)V(z)=\frac1{Q(z)}$. So $\sqrt c\,v_n=w_0+\dots+w_n$, which tends to $\sum_kw_k$. Thus $v=\lim v_n$ exists ($=\frac{\sqrt2}\sigma$, by P18.8 and E18.3), and
+
+```math
+\sum_{n=0}^\infty\sqrt c\,|v_n-v|\le\sum_{n=0}^\infty\sum_{k\gt n}|w_k|=\sum_kk|w_k|\lt\infty .
+```
+
+So $\sum_n[\frac\sigma{\sqrt2}v_n-1]$ converges absolutely. By Abel's theorem and (1) its sum is $L$:
+
+```math
+\sum_{n=0}^\infty\Bigl[\frac\sigma{\sqrt2}u_n-1\Bigr]=\sum_{n=0}^\infty\Bigl[\frac\sigma{\sqrt2}v_n-1\Bigr]=\frac1{4\pi}\int_{-\pi}^\pi\ln\Bigl[\frac{1-\cos\theta}{1-\phi(\theta)}\sigma^2\Bigr]\frac{d\theta}{1-\cos\theta}\lt\infty .
+```
+
+## Step 4: when is the sum positive?
+
+For $|x|\ge2$, $x^2(1-\cos\theta)-(1-\cos x\theta)\gt0$ for $0\lt|\theta|\le\pi$, since $|1-e^{ix\theta}|=|1-e^{i\theta}||1+e^{i\theta}+\dots+e^{i(|x|-1)\theta}|\lt|x||1-e^{i\theta}|$. For $|x|\le1$ the expression is $0$.
+
+So if $P(0,x)\gt0$ for some $x$ with $|x|\ge2$, then $d(\theta)\gt0$ and $\rho(\theta)\gt0$ for $\theta\ne0$, and $L\gt0$. If $P(0,x)=0$ for $|x|\ge2$, then $\rho\equiv0$ and $L=0$. *In this case the printed inequality $0\lt\sum$ is false.* For simple random walk $u_n=\sqrt2=\frac{\sqrt2}\sigma$ for all $n$ (E18.3), and all terms of the sum vanish. $\square$

@@ -1,0 +1,40 @@
+# GTM034 · Chapter II, Problem 12
+
+- **Statement:** [ch02-s09-ex01-problems.tex](../../../../ConvertedLatex%28EN%29/GTM034/chapters/ch02-s09-ex01-problems.tex), Problem 12; the light bulb problem is E8.4 in [Section 8](../../../../ConvertedLatex%28EN%29/GTM034/chapters/ch02-s08-recurrence-criteria-and-examples.tex)
+- **Status:** Solved
+
+At each time $1,2,\dots,n$ bulb $k$ is selected with probability $p_k$, independently. Let $\mathbf J_k=\mathbf J_k(n)$ be the number of times bulb $k$ is selected up to time $n$. Bulb $k$ is burning at time $n$ if and only if $\mathbf J_k$ is odd.
+
+**First formula.** Let $M\ge1$ and let $A_{n,M}$ be the event that only bulbs $1,\dots,M$ are selected up to time $n$. By the multinomial distribution
+
+```math
+\frac{s^n}{n!}\mathbf E[t^{\mathbf N_n};A_{n,M}]=\sum_{j_1+\dots+j_M=n}\ \prod_{k=1}^M\frac{(sp_k)^{j_k}}{j_k!}t^{\epsilon(j_k)},\qquad\epsilon(j)=\begin{cases}1&j\text{ odd},\\0&j\text{ even}.\end{cases}
+```
+
+Sum over $n\ge0$. The terms are nonnegative, and the sum over all $(j_1,\dots,j_M)$ is a product (with $0^0=1$):
+
+```math
+\sum_{n=0}^\infty\frac{s^n}{n!}\mathbf E[t^{\mathbf N_n};A_{n,M}]=\prod_{k=1}^M\sum_{j=0}^\infty\frac{(sp_k)^j}{j!}t^{\epsilon(j)}=\prod_{k=1}^M[\cosh(sp_k)+t\sinh(sp_k)]. \tag{1}
+```
+
+Now let $M\to\infty$. For fixed $n$, the events $A_{n,M}$ increase to an event of probability $1$, because $\sum p_k=1$. So $\mathbf E[t^{\mathbf N_n};A_{n,M}]$ increases to $\mathbf E[t^{\mathbf N_n}]$. By monotone convergence the left side of (1) tends to $\sum_n\frac{s^n}{n!}\mathbf E[t^{\mathbf N_n}]\le e^s$. Hence the infinite product converges, and
+
+```math
+\sum_{n=0}^\infty\frac{s^n}{n!}\mathbf E[t^{\mathbf N_n}]=\prod_{k=1}^\infty[\cosh(sp_k)+t\sinh(sp_k)].
+```
+
+(This holds for all $s\ge0$ and $0\le t\le1$. The product converges in the proper sense, as its factors are at least $1$.)
+
+**Second formula.** $\mathbf J_k$ has the binomial distribution with parameters $n,p_k$. So
+
+```math
+\mathbf P[\mathbf J_k\text{ even}]-\mathbf P[\mathbf J_k\text{ odd}]=\sum_j\binom nj(-p_k)^j(1-p_k)^{n-j}=(1-2p_k)^n,\qquad\mathbf P[\mathbf J_k\text{ odd}]=\tfrac12[1-(1-2p_k)^n].
+```
+
+$\mathbf N_n$ is the sum over $k$ of the indicators of the events $[\mathbf J_k\text{ odd}]$. So $\mathbf E[\mathbf N_n]=\frac12\sum_k[1-(1-2p_k)^n]$, with nonnegative terms. Interchanging the sums over $n$ and $k$,
+
+```math
+e^{-s}\sum_{n=0}^\infty\frac{s^n}{n!}\mathbf E[\mathbf N_n]=\frac12\sum_{k=1}^\infty e^{-s}\bigl[e^s-e^{s(1-2p_k)}\bigr]=\frac12\sum_{k=1}^\infty[1-e^{-2sp_k}].\qquad\square
+```
+
+*Interpretation.* If the bulbs are selected at the times of a Poisson process and $s$ is the elapsed time, then bulb $k$ is selected at the times of a Poisson process with rate $p_k$, and these processes are independent. The first formula, multiplied by $e^{-s}$, expresses this independence.

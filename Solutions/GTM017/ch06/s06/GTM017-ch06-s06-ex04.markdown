@@ -1,0 +1,58 @@
+# GTM017 · Chapter VI, Section f, Problem 4
+
+- **Statement:** [front02-s39-f-problems.tex](../../../../ConvertedLatex%28EN%29/GTM017/chapters/front02-s39-f-problems.tex), Problem 4
+- **Status:** Solved
+
+We use the usual assumptions behind the problem: $\lambda,\mu\gt 0$, different conversations end independently of each other and of the arrival of calls, and the mechanism has no memory. Write $p_n(t)=p_{0,n}(t)$ and $p_{-1}(t)=0$. At time $0$ no line is busy.
+
+**Forward equations.** When $n$ lines are busy, during $(t,t+h)$
+
+- one new call arrives with probability $\lambda h+o(h)$,
+- one of the $n$ conversations ends with probability $n\mu h+o(h)$,
+- nothing changes with probability $1-(\lambda+n\mu)h+o(h)$.
+
+If there are $k\ge n+2$ busy lines at time $t$, then reaching $n$ at time $t+h$ requires at least two conversations to end. This has probability at most $\binom k2(\mu h)^2$. Now $\sum_kk^2p_k(t)\lt\infty$, since the number of busy lines is at most the number of calls that have arrived, which is Poisson distributed with mean $\lambda t$. So these transitions contribute $O(h^2)$ altogether. Therefore, for $n=0,1,2,\dots$,
+
+```math
+p_n'(t)=\lambda p_{n-1}(t)-(\lambda+n\mu)p_n(t)+(n+1)\mu p_{n+1}(t),\qquad p_n(0)=\delta_{0,n}. \tag{1}
+```
+
+**The equation for $P$.** Let $|s|\lt 1$. Since $0\le p_n\le 1$ and $|p_n'|\le2\lambda+(2n+1)\mu$, the series $\sum p_n(t)s^n$, $\sum np_n(t)s^{n-1}$ and $\sum p_n'(t)s^n$ converge uniformly in $t$. So we may differentiate term by term. Multiply (1) by $s^n$ and sum:
+
+```math
+\frac{\partial P}{\partial t}=\lambda sP-\lambda P-\mu s\frac{\partial P}{\partial s}+\mu\frac{\partial P}{\partial s}=(1-s)\Bigl\{-\lambda P+\mu\frac{\partial P}{\partial s}\Bigr\}. \tag{2}
+```
+
+**Solution.** The initial condition is $P(s,0)=1$. Fix $t\gt 0$ and $0\le s\lt 1$. For $0\le\tau\le t$ let
+
+```math
+1-\sigma(\tau)=(1-s)e^{-\mu(t-\tau)} .
+```
+
+Then $s\le\sigma(\tau)\lt 1$, $\sigma(t)=s$, and $\sigma'(\tau)=-\mu(1-\sigma(\tau))$. By (2), along this curve
+
+```math
+\frac{d}{d\tau}P(\sigma(\tau),\tau)=\frac{\partial P}{\partial t}-\mu(1-\sigma)\frac{\partial P}{\partial s}=-\lambda(1-\sigma(\tau))P(\sigma(\tau),\tau).
+```
+
+With $P(\sigma(0),0)=1$, integration gives
+
+```math
+P(s,t)=\exp\Bigl\{-\lambda(1-s)\int_0^te^{-\mu(t-\tau)}d\tau\Bigr\}=\exp\Bigl\{-\frac\lambda\mu\bigl(1-e^{-\mu t}\bigr)(1-s)\Bigr\}.
+```
+
+This is the only solution with the given initial value. Direct substitution confirms (2): with $a(t)=\frac\lambda\mu(1-e^{-\mu t})$, $P_t=-(1-s)\lambda e^{-\mu t}P$, $P_s=aP$, and $-\lambda+\mu a=-\lambda e^{-\mu t}$.
+
+**The probabilities.** $P(s,t)$ is the generating function of a Poisson distribution, and a generating function determines the distribution. So
+
+```math
+p_{0,n}(t)=\frac{a(t)^n}{n!}e^{-a(t)},\qquad a(t)=\frac\lambda\mu\bigl(1-e^{-\mu t}\bigr).
+```
+
+**Limit behavior.** As $t\to\infty$, $a(t)\to\lambda/\mu$, and so
+
+```math
+\lim_{t\to\infty}p_{0,n}(t)=\frac{(\lambda/\mu)^n}{n!}e^{-\lambda/\mu},\qquad n=0,1,2,\dots .
+```
+
+In the limit the number of busy lines has a Poisson distribution with mean $\lambda/\mu$. $\square$

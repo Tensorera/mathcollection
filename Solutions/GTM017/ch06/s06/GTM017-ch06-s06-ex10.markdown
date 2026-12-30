@@ -1,0 +1,43 @@
+# GTM017 · Chapter VI, Section f, Problem 10
+
+- **Statement:** [front02-s39-f-problems.tex](../../../../ConvertedLatex%28EN%29/GTM017/chapters/front02-s39-f-problems.tex), Problem 10
+- **Status:** Solved
+
+We use the notation of section e: $b_n\gt 0$ for $n\ge0$, and $p^{(0)}_{i,j}(t)$ solves the forward equations (e.2) with $p^{(0)}_{i,j}(0)=\delta_{i,j}$.
+
+**Monotonicity.** Solving (e.2) successively gives $p^{(0)}_{i,j}=0$ for $j\lt i$, $p^{(0)}_{i,i}(t)=e^{-b_it}$, and
+
+```math
+p^{(0)}_{i,j}(t)=b_{j-1}\int_0^te^{-b_j(t-u)}p^{(0)}_{i,j-1}(u)\,du\ge 0\qquad(j\gt i).
+```
+
+Let $S_{i,N}(t)=\sum_{j=i}^Np^{(0)}_{i,j}(t)$ for $N\ge i$. Adding the forward equations, the sum telescopes: $S_{i,N}'(t)=-b_Np^{(0)}_{i,N}(t)\le 0$. As $S_{i,N}(0)=1$, $S_{i,N}$ is nonincreasing with values in $[0,1]$. So $\sum_jp^{(0)}_{i,j}(t)=\lim_NS_{i,N}(t)=1-h_i(t)$, where $0\le h_i\le 1$ and $h_i$ is nondecreasing.
+
+**Laplace transform.** For $s\gt 0$, (e.7) can be written as
+
+```math
+\bar p^{(0)}_{i,j}(s)=\frac1s\Bigl(\prod_{k=i}^{j-1}\frac{b_k}{s+b_k}\Bigr)\Bigl(1-\frac{b_j}{s+b_j}\Bigr)
+=\frac1s\Bigl(\prod_{k=i}^{j-1}\frac{b_k}{s+b_k}-\prod_{k=i}^{j}\frac{b_k}{s+b_k}\Bigr),\qquad j\ge i,
+```
+
+since $1-\frac{b_j}{s+b_j}=\frac s{s+b_j}$. The sum over $j$ telescopes. By monotone convergence the transform of the sum is the sum of the transforms, so
+
+```math
+\frac1s-\bar h_i(s)=\sum_j\bar p^{(0)}_{i,j}(s)=\frac1s\Bigl(1-\prod_{k=i}^\infty\frac{b_k}{s+b_k}\Bigr),\qquad\text{that is,}\qquad
+s\bar h_i(s)=\prod_{k=i}^\infty\Bigl(1+\frac s{b_k}\Bigr)^{-1}. \tag{1}
+```
+
+**The criterion.** For $s\gt 0$ and $N\ge i$,
+
+```math
+1+s\sum_{k=i}^N\frac1{b_k}\le\prod_{k=i}^N\Bigl(1+\frac s{b_k}\Bigr)\le\exp\Bigl(s\sum_{k=i}^N\frac1{b_k}\Bigr).
+```
+
+So the infinite product in (1) is $0$ if $\sum1/b_n=\infty$, and positive if $\sum1/b_n\lt\infty$. This does not depend on $i$.
+
+- If $\sum1/b_n=\infty$, then $\int_0^\infty e^{-st}h_i(t)dt=0$ with $h_i\ge 0$. So $h_i=0$ almost everywhere. Since $h_i$ is nondecreasing, $h_i(t)=0$ for all $t$. Hence $\sum_jp^{(0)}_{i,j}(t)\equiv 1$ for every $i$.
+- If $\sum1/b_n\lt\infty$, then $\bar h_i(s)\gt 0$, so $h_i$ is not identically zero. Hence $\sum_jp^{(0)}_{i,j}(t)\lt 1$ for some $t$, for every $i$.
+
+Therefore $\sum_jp^{(0)}_{i,j}(t)\equiv 1$ if and only if $\sum1/b_n=\infty$. $\square$
+
+**Remark.** The time spent in state $n$ is exponentially distributed with mean $1/b_n$. So $\sum_{n\ge i}1/b_n$ is the expected time needed to run through all the states from $i$ on, and (1) is the Laplace–Stieltjes transform of the distribution function $h_i$ of this time.

@@ -1,0 +1,51 @@
+# GTM017 · Chapter III, Section e, Problem 13
+
+- **Statement:** [front02-s16-e-problems.tex](../../../../ConvertedLatex%28EN%29/GTM017/chapters/front02-s16-e-problems.tex), Problem 13
+- **Status:** Solved
+
+The states are $0,1,2,\dots$. From $i$ the chain goes to $0$ with probability $q_i$ and to $i+1$ with probability $1-q_i$. For $i=0$, "going to $0$" means staying there.
+
+**Irreducibility.** *The chain is irreducible if and only if $q_i\lt 1$ for all $i$ and $q_i\gt 0$ for infinitely many $i$.*
+
+- If $q_i=1$ for some $i$, then no state above $i$ can be reached from $0$. If $q_i=0$ for all $i\ge k$, then $0$ cannot be reached from $k$. In both cases the chain is reducible.
+- Conversely, let both conditions hold. From $0$ every state $j\ge 1$ is reached by moving up $j$ steps, with probability $\prod_{i\lt j}(1-q_i)\gt 0$. From any $i$ we can move up to some $k\ge i$ with $q_k\gt 0$ and then go to $0$. So any state can be reached from any other.
+
+From now on the chain is irreducible. Put
+
+```math
+\rho_0=1,\qquad\rho_n=\prod_{i=0}^{n-1}(1-q_i)\gt 0 .
+```
+
+**Transience.** Start at $0$ and let $T$ be the time of first return to $0$. Then $T\gt n$ exactly when the first $n$ steps are all upward, so $P(T\gt n)=\rho_n$. Hence state $0$ is transient if and only if $\lim\rho_n=P(T=\infty)\gt 0$. Since $0\le q_i\lt 1$, the infinite product $\prod(1-q_i)$ is positive if and only if $\sum q_i\lt\infty$:
+
+- if $\sum q_i=\infty$, then $\rho_n\le\exp(-\sum_{i\lt n}q_i)\to 0$;
+- if $\sum q_i\lt\infty$, choose $m$ with $\sum_{i\ge m}q_i\le\frac12$. Then $\prod_{i=m}^{n-1}(1-q_i)\ge1-\sum_{i=m}^{n-1}q_i\ge\frac12$, so $\rho_n\ge\frac12\rho_m\gt 0$ for all $n\ge m$.
+
+The states of an irreducible chain are all transient or all recurrent. So the states are transient if and only if $\sum q_j\lt\infty$.
+
+**Null states and persistent states.** Suppose $\sum q_j=\infty$. The mean recurrence time of $0$ is
+
+```math
+\mu_0=\sum_{n=0}^\infty P(T\gt n)=\sum_{n=0}^\infty\rho_n .
+```
+
+Nullity is shared by all states of an irreducible recurrent chain. Indeed, by Problem 14 and (c.17), a recurrent state $j$ is null if and only if $p^{(n)}_{j,j}\to 0$, and by (c.16) this holds for all states or for none. Therefore:
+
+- the states are **null** if and only if $\sum q_j=\infty$ and $\sum_n\rho_n=\infty$;
+- the states are recurrent with finite mean recurrence time if and only if $\sum_n\rho_n\lt\infty$. (This forces $\rho_n\to 0$, hence $\sum q_j=\infty$.)
+
+A persistent state must also be nonperiodic. The first return to $0$ takes $n=i+1$ steps with probability $\rho_iq_i$. So the greatest common divisor of the possible return times to $0$ is
+
+```math
+t=\gcd\{i+1:\ q_i\gt 0\},
+```
+
+and all states have this same period. Hence the states are **persistent** if and only if
+
+```math
+\sum_{n=1}^\infty\prod_{i=0}^{n-1}(1-q_i)\lt\infty\qquad\text{and}\qquad\gcd\{i+1:q_i\gt 0\}=1 .
+```
+
+The second condition holds automatically if, for example, $q_0\gt 0$.
+
+**Examples.** If $q_i=q$ is constant, $0\lt q\lt 1$, then $\sum\rho_n=1/q$ and the states are persistent. If $q_i=1/(i+2)$, then $\rho_n=1/(n+1)$, so $\sum q_i=\infty$ and $\sum\rho_n=\infty$, and the states are null. $\square$

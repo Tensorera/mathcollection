@@ -1,0 +1,72 @@
+# GTM034 · Chapter IV, Problem 11
+
+- **Statement:** [ch04-s20-ex01-problems.tex](../../../../ConvertedLatex%28EN%29/GTM034/chapters/ch04-s20-ex01-problems.tex), Problem 11
+- **Status:** Solved
+
+## $\mathbf Z_n$ and $\mathbf M_n$
+
+By induction on $n$,
+
+```math
+\mathbf Z_n=\max[0,\ \mathbf X_n,\ \mathbf X_n+\mathbf X_{n-1},\ \dots,\ \mathbf X_n+\mathbf X_{n-1}+\dots+\mathbf X_1]. \tag{1}
+```
+
+This is clear for $n=0$. If (1) holds for $n$, then $\mathbf Z_n+\mathbf X_{n+1}$ is the maximum of $\mathbf X_{n+1},\mathbf X_{n+1}+\mathbf X_n,\dots,\mathbf X_{n+1}+\dots+\mathbf X_1$, and $\mathbf Z_{n+1}$ is the maximum of $0$ and this number.
+
+$(\mathbf X_n,\dots,\mathbf X_1)$ has the same distribution as $(\mathbf X_1,\dots,\mathbf X_n)$. So $\mathbf Z_n$ has the same distribution as $\max[0,\mathbf X_1,\mathbf X_1+\mathbf X_2,\dots,\mathbf X_1+\dots+\mathbf X_n]=\mathbf M_n$.
+
+## $\mathbf W_n$ and $\mathbf M_n$
+
+We use the notation of the proof of T20.1. Let $w$ be a complex number with $|w|=1$, $0\le t\lt1$, $z=e^{i\theta}$, $\phi[z]=\phi(\theta)=\mathbf E[z^{\mathbf X_1}]$, and
+
+```math
+\chi_n(z)=\mathbf E[z^{\mathbf S_n}w^{\mathbf W_n}],\qquad\psi(z)=\sum_{n=0}^\infty t^n\chi_n(z).
+```
+
+The coefficient of $z^j$ in $\psi$ is at most $\sum_nt^n\mathbf P[\mathbf S_n=j]$ in absolute value. So $\psi$ is an absolutely convergent Fourier series.
+
+**A recurrence.** Let $n\ge0$. If $\mathbf S_{n+1}\gt0$, then $\mathbf W_{n+1}=\mathbf W_n+\mathbf X_{n+1}$. If $\mathbf S_{n+1}\le0$, then $\mathbf W_{n+1}=\mathbf W_n$. As $\mathbf X_{n+1}$ is independent of $(\mathbf S_n,\mathbf W_n)$,
+
+```math
+\phi[zw]\chi_n(z)=\mathbf E[z^{\mathbf S_{n+1}}w^{\mathbf W_n+\mathbf X_{n+1}}],\qquad\phi[z]\chi_n(z)=\mathbf E[z^{\mathbf S_{n+1}}w^{\mathbf W_n}].
+```
+
+The operators $+$ and $-$ select the terms with $\mathbf S_{n+1}\gt0$ and $\mathbf S_{n+1}\le0$. So
+
+```math
+\chi_{n+1}(z)=\bigl(\phi[zw]\chi_n(z)\bigr)^++\bigl(\phi[z]\chi_n(z)\bigr)^- .
+```
+
+Multiply by $t^{n+1}$ and sum over $n\ge0$, and take the $+$ and $-$ parts. As $\chi_0=1$,
+
+```math
+\bigl\{\psi(z)(1-t\phi[zw])\bigr\}^+=0,\qquad\bigl\{\psi(z)(1-t\phi[z])-1\bigr\}^-=0 .
+```
+
+So $\psi(z)(1-t\phi[zw])=g_e(z)$ extends to an outer function, and $\psi(z)(1-t\phi[z])=g_i(z)$ to an inner function with $g_i(0)=1$.
+
+**Solution.** By P17.4, applied at $z$ and at $zw$ (both of absolute value $1$),
+
+```math
+g_e(z)=g_i(z)\frac{1-t\phi[zw]}{1-t\phi[z]}=g_i(z)\frac{f_i(t;zw)f_e(t;zw)}{f_i(t;z)f_e(t;z)},\qquad|z|=1 .
+```
+
+Hence
+
+```math
+g_i(z)\frac{f_i(t;zw)}{f_i(t;z)}=g_e(z)\frac{f_e(t;z)}{f_e(t;zw)},\qquad|z|=1 .
+```
+
+As $|w|=1$, $f_i(t;zw)$ is an inner and $f_e(t;zw)$ an outer function of $z$, and none of the functions $f_i,f_e$ has zeros. So by P17.3 both sides are constant. The value at $z=0$ is $g_i(0)=1$, since $f_i(t;0)=1$. Therefore $g_i(z)=f_i(t;z)/f_i(t;zw)$ and
+
+```math
+\psi(z)=\frac{g_i(z)}{1-t\phi[z]}=\frac1{c(t)f_i(t;zw)f_e(t;z)}. \tag{2}
+```
+
+**Conclusion.** Let $z=1$ in (2), and compare with P19.1 (with $z$ replaced by $w$, and $w$ by $1$):
+
+```math
+\sum_{n=0}^\infty t^n\mathbf E[w^{\mathbf W_n}]=\frac1{c(t)f_i(t;w)f_e(t;1)}=\sum_{n=0}^\infty t^n\mathbf E[w^{\mathbf M_n}],\qquad|w|=1,\ 0\le t\lt1 .
+```
+
+So $\mathbf E[w^{\mathbf W_n}]=\mathbf E[w^{\mathbf M_n}]$ for all $n\ge0$ and $|w|=1$. By the uniqueness of the Fourier coefficients (P6.1) $\mathbf P[\mathbf W_n=x]=\mathbf P[\mathbf M_n=x]$ for all integers $x$. $\square$

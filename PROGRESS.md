@@ -12,7 +12,7 @@
 | Astra (local) | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Proofreading on main | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
-| Solutions | 9 / 304 | 3.0% | 0 | 1 | 294 | 0 | 0 | 0 |
+| Solutions | 9 / 304 | 3.0% | 0 | 8 | 287 | 0 | 0 | 0 |
 | Chinese translation | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 
 ## Volumes
@@ -38,13 +38,13 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM011](ConvertedLatex%28EN%29/GTM011/) | Functions of One Complex Variable I | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM012](ConvertedLatex%28EN%29/GTM012/) | Advanced Mathematical Analysis | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM013](ConvertedLatex%28EN%29/GTM013/) | Rings and Categories of Modules | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
-| [GTM014](ConvertedLatex%28EN%29/GTM014/) | Stable Mappings and Their Singularities | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
+| [GTM014](ConvertedLatex%28EN%29/GTM014/) | Stable Mappings and Their Singularities | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
 | [GTM015](ConvertedLatex%28EN%29/GTM015/) | Lectures in Functional Analysis and Operator Theory | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM016](ConvertedLatex%28EN%29/GTM016/) | The Structure of Fields | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
-| [GTM017](ConvertedLatex%28EN%29/GTM017/) | Random Processes | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
+| [GTM017](ConvertedLatex%28EN%29/GTM017/) | Random Processes | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
 | [GTM018](ConvertedLatex%28EN%29/GTM018/) | Measure Theory | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM019](ConvertedLatex%28EN%29/GTM019/) | A Hilbert Space Problem Book | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
-| [GTM020](ConvertedLatex%28EN%29/GTM020/) | Fibre Bundles | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
+| [GTM020](ConvertedLatex%28EN%29/GTM020/) | Fibre Bundles | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
 | [GTM021](ConvertedLatex%28EN%29/GTM021/) | Linear Algebraic Groups | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM022](ConvertedLatex%28EN%29/GTM022/) | An Algebraic Introduction to Mathematical Logic | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM023](ConvertedLatex%28EN%29/GTM023/) | Linear Algebra | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
@@ -58,7 +58,7 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM031](ConvertedLatex%28EN%29/GTM031/) | Lectures in Abstract Algebra II. Linear Algebra | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM032](ConvertedLatex%28EN%29/GTM032/) | Lectures in Abstract Algebra III. Theory of Fields and Galois Theory | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM033](ConvertedLatex%28EN%29/GTM033/) | Differential Topology | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
-| [GTM034](ConvertedLatex%28EN%29/GTM034/) | Principles of Random Walk | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
+| [GTM034](ConvertedLatex%28EN%29/GTM034/) | Principles of Random Walk | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
 | [GTM035](ConvertedLatex%28EN%29/GTM035/) | Several Complex Variables and Banach Algebras | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM036](ConvertedLatex%28EN%29/GTM036/) | Linear Topological Spaces | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM037](ConvertedLatex%28EN%29/GTM037/) | Mathematical Logic | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
@@ -81,7 +81,7 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM054](ConvertedLatex%28EN%29/GTM054/) | Combinatorics with Emphasis on the Theory of Graphs | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM055](ConvertedLatex%28EN%29/GTM055/) | Introduction to Operator Theory I | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM056](ConvertedLatex%28EN%29/GTM056/) | Algebraic Topology: An Introduction | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
-| [GTM057](ConvertedLatex%28EN%29/GTM057/) | Introduction to Knot Theory | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
+| [GTM057](ConvertedLatex%28EN%29/GTM057/) | Introduction to Knot Theory | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
 | [GTM058](ConvertedLatex%28EN%29/GTM058/) | p-adic Numbers, p-adic Analysis, and Zeta-Functions | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM059](ConvertedLatex%28EN%29/GTM059/) | Cyclotomic Fields | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | — |
 | [GTM060](ConvertedLatex%28EN%29/GTM060/) | Mathematical Methods of Classical Mechanics | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
@@ -116,7 +116,7 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM089](ConvertedLatex%28EN%29/GTM089/) | Introduction to Algebraic and Abelian Functions | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM090](ConvertedLatex%28EN%29/GTM090/) | An Introduction to Convex Polytopes | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM091](ConvertedLatex%28EN%29/GTM091/) | The Geometry of Discrete Groups | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
-| [GTM092](ConvertedLatex%28EN%29/GTM092/) | Sequences and Series in Banach Spaces | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
+| [GTM092](ConvertedLatex%28EN%29/GTM092/) | Sequences and Series in Banach Spaces | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
 | [GTM093](ConvertedLatex%28EN%29/GTM093/) | Modern Geometry — Methods and Applications I | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM094](ConvertedLatex%28EN%29/GTM094/) | Foundations of Differentiable Manifolds and Lie Groups | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM095-1](ConvertedLatex%28EN%29/GTM095-1/) | Probability I | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
@@ -197,7 +197,7 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM169](ConvertedLatex%28EN%29/GTM169/) | Matrix Analysis | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM170](ConvertedLatex%28EN%29/GTM170/) | Sheaf Theory | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM171](ConvertedLatex%28EN%29/GTM171/) | Riemannian Geometry | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
-| [GTM172](ConvertedLatex%28EN%29/GTM172/) | Classical Topics in Complex Function Theory | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
+| [GTM172](ConvertedLatex%28EN%29/GTM172/) | Classical Topics in Complex Function Theory | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
 | [GTM173](ConvertedLatex%28EN%29/GTM173/) | Graph Theory | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM174](ConvertedLatex%28EN%29/GTM174/) | Foundations of Real and Abstract Analysis | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM175](ConvertedLatex%28EN%29/GTM175/) | An Introduction to Knot Theory | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |

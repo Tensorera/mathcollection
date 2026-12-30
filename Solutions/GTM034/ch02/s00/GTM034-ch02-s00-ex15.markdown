@@ -1,0 +1,88 @@
+# GTM034 · Chapter II, Problem 15
+
+- **Statement:** [ch02-s09-ex01-problems.tex](../../../../ConvertedLatex%28EN%29/GTM034/chapters/ch02-s09-ex01-problems.tex), Problem 15
+- **Status:** Solved
+
+We identify the complex plane with $\mathbf R^2$, and use the following standard facts on Bessel functions: $J_0'=-J_1$, $(uJ_1(u))'=uJ_0(u)$, $J_0(0)=1$, $|J_0|\le1$, $J_1(0)=0$, and as $u\to+\infty$
+
+```math
+J_0(u)=\sqrt{\tfrac2{\pi u}}\cos(u-\tfrac\pi4)+O(u^{-3/2}),\qquad J_1(u)=\sqrt{\tfrac2{\pi u}}\cos(u-\tfrac{3\pi}4)+O(u^{-3/2}). \tag{1}
+```
+
+**Step 1: characteristic functions.** For $\lambda\in\mathbf R^2$, $|\lambda|=t$, the average of $e^{i\lambda\cdot x}$ over a circle $|x|=s$ is
+
+```math
+\frac1{2\pi}\int_{-\pi}^\pi e^{ist\sin\theta}d\theta=J_0(st). \tag{2}
+```
+
+So $\mathbf E[e^{i\lambda\cdot\mathbf X_k}]=J_0(t)$ and, by independence, $\mathbf E[e^{i\lambda\cdot\mathbf x_n}]=J_0(t)^n$. The distribution of $\mathbf x_n$ is invariant under rotations. So averaging over the directions of $\lambda$ gives
+
+```math
+\mathbf E[J_0(t|\mathbf x_n|)]=J_0(t)^n,\qquad t\ge0. \tag{3}
+```
+
+**Step 2: the Poisson kernel.** Let $\epsilon\gt0$, $\rho\ge0$. By (2)
+
+```math
+\int_0^\infty e^{-\epsilon t}J_0(\rho t)dt=\frac1{2\pi}\int_{-\pi}^\pi\frac{d\theta}{\epsilon-i\rho\sin\theta}=\frac1{2\pi}\int_{-\pi}^\pi\frac{\epsilon\,d\theta}{\epsilon^2+\rho^2\sin^2\theta}=\frac1{\sqrt{\epsilon^2+\rho^2}} .
+```
+
+Differentiating with respect to $\epsilon$, $\int_0^\infty e^{-\epsilon t}tJ_0(\rho t)dt=\epsilon(\epsilon^2+\rho^2)^{-3/2}$. In polar coordinates and with (2),
+
+```math
+p_\epsilon(x)=\frac1{(2\pi)^2}\int_{\mathbf R^2}e^{-\epsilon|\lambda|}e^{-i\lambda\cdot x}d\lambda=\frac1{2\pi}\int_0^\infty e^{-\epsilon t}tJ_0(|x|t)dt=\frac\epsilon{2\pi(\epsilon^2+|x|^2)^{3/2}} .
+```
+
+So $p_\epsilon\gt0$, $\int p_\epsilon(x)dx=\int_0^\infty\epsilon\rho(\epsilon^2+\rho^2)^{-3/2}d\rho=1$, and $p_\epsilon(x)=\epsilon^{-2}p_1(x/\epsilon)$.
+
+**Step 3: the disc.** Let $r\gt0$, $B=\{y:|y|\lt r\}$ and
+
+```math
+q_\epsilon(x)=\int_Bp_\epsilon(x-y)dy\in[0,1].
+```
+
+By (2), $\int_Be^{i\lambda\cdot y}dy=2\pi\int_0^rsJ_0(st)ds=\frac{2\pi r}tJ_1(rt)$ for $t=|\lambda|\gt0$. By Fubini's theorem
+
+```math
+q_\epsilon(x)=\frac1{(2\pi)^2}\int_{\mathbf R^2}e^{-\epsilon|\lambda|}e^{-i\lambda\cdot x}\frac{2\pi r}{|\lambda|}J_1(r|\lambda|)d\lambda=r\int_0^\infty e^{-\epsilon t}J_1(rt)J_0(|x|t)dt. \tag{4}
+```
+
+As $\epsilon\to0$,
+
+```math
+q_\epsilon(x)=\int_{(x-B)/\epsilon}p_1(z)dz\to\begin{cases}1&|x|\lt r,\\\frac12&|x|=r,\\0&|x|\gt r.\end{cases} \tag{5}
+```
+
+This is clear for $|x|\ne r$. For $|x|=r$ the discs $(x-B)/\epsilon$ have the radius $r/\epsilon$ and $0$ on the boundary. They increase to an open half plane with $0$ on its boundary, over which the integral of the rotation invariant function $p_1$ is $\frac12$.
+
+**Step 4: the formula with a convergence factor.** Take the expectation of (4) for $x=\mathbf x_n$ and use (3). The interchange is allowed, because $e^{-\epsilon t}$ is integrable and the Bessel functions are bounded:
+
+```math
+\mathbf E[q_\epsilon(\mathbf x_n)]=r\int_0^\infty e^{-\epsilon t}J_1(rt)J_0(t)^ndt .
+```
+
+Let $\epsilon\to0$. By (5) and bounded convergence the left side tends to
+
+```math
+\mathbf P[|\mathbf x_n|\lt r]+\tfrac12\mathbf P[|\mathbf x_n|=r]=\tfrac12\mathbf P[|\mathbf x_n|\lt r]+\tfrac12\mathbf P[|\mathbf x_n|\le r].
+```
+
+**Step 5: removal of the convergence factor.** The integral $\int_0^\infty J_1(rt)J_0(t)^ndt$ converges. For $n\ge2$ it converges absolutely, because the integrand is $O(t^{-3/2})$ by (1). For $n=1$, by (1) the integrand is
+
+```math
+\frac2{\pi t\sqrt r}\cos(rt-\tfrac{3\pi}4)\cos(t-\tfrac\pi4)+O(t^{-2})=\frac1{\pi t\sqrt r}\bigl[\cos((r+1)t-\pi)+\cos((r-1)t-\tfrac\pi2)\bigr]+O(t^{-2}).
+```
+
+The integrals of $\cos(\beta t+\gamma)/t$ over $[1,\infty)$ converge for $\beta\ne0$. For $r=1$ the second cosine is $\cos(-\frac\pi2)=0$. So the integral converges for all $r\gt0$. If $\int_0^\infty g(t)dt$ converges, then $\int_0^\infty e^{-\epsilon t}g(t)dt\to\int_0^\infty g(t)dt$ as $\epsilon\to0$ (Abel's theorem). Hence
+
+```math
+\tfrac12\mathbf P[|\mathbf x_n|\lt r]+\tfrac12\mathbf P[|\mathbf x_n|\le r]=r\int_0^\infty J_1(rt)J_0(t)^ndt,\qquad n\ge1,\ r\gt0. \tag{6}
+```
+
+**Step 6: continuity for $n\ge2$.** For $r$ in a compact subinterval of $(0,\infty)$ the integrand in (6) is dominated by $C\min(1,t^{-3/2})$. So the right side is a continuous function of $r$. Let $H(r)=\mathbf P[|\mathbf x_n|\le r]$. The left side is $\frac12(H(r-)+H(r))$. Its limits from the left and from the right at $r$ are $H(r-)$ and $H(r)$. By continuity they are equal, so $\mathbf P[|\mathbf x_n|=r]=0$ for all $r\gt0$. Then (6) gives for $r=1$, with $J_0'=-J_1$, $J_0(0)=1$ and $J_0(\infty)=0$,
+
+```math
+\mathbf P[|\mathbf x_n|\lt1]=\mathbf P[|\mathbf x_n|\le1]=\int_0^\infty J_1(t)J_0(t)^ndt=\Bigl[-\frac{J_0(t)^{n+1}}{n+1}\Bigr]_0^\infty=\frac1{n+1},\qquad n\ge2.\qquad\square
+```
+
+(For $n=1$, $|\mathbf x_1|=1$, and (6) gives $\frac12\cdot0+\frac12\cdot1=\frac12$, in agreement with the value of the integral.)

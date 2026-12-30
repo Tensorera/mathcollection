@@ -1,0 +1,56 @@
+# GTM034 · Chapter III, Problem 13
+
+- **Statement:** [ch03-s16-ex01-problems.tex](../../../../ConvertedLatex%28EN%29/GTM034/chapters/ch03-s16-ex01-problems.tex), Problem 13
+- **Status:** Solved (in the line "where $\mathbf T=\min[k\mid k\ge0,\mathbf x_k=x]$" the symbol $\mathbf T$ is a misprint for $\mathbf T_x$)
+
+$\mathbf T=\min[k\mid k\ge1;\mathbf x_k\in\{\mathbf x_0,\dots,\mathbf x_{k-1}\}]$, as in section 10, and $\mathbf T_x=\min[k\mid k\ge0,\mathbf x_k=x]$.
+
+**$\mathbf T$ has finite expectation.** At each time $k\ge1$ the random walk returns with probability $\frac14$ to $\mathbf x_{k-1}$ in the next step. So $\mathbf P_0[\mathbf T\gt n]\le(\frac34)^{n-1}$ for $n\ge1$, and $\mathbf E_0[\mathbf T]\lt\infty$. Since $|\mathbf x_{\mathbf T}|\le\mathbf T$, also $\mathbf E_0[|\mathbf x_{\mathbf T}|]=\sum_x|x|f(x)\lt\infty$.
+
+**First equation.** The points $\mathbf x_0,\dots,\mathbf x_{\mathbf T-1}$ are distinct. So the number of $k\lt\mathbf T$ with $\mathbf x_k=x$ is $1$ if $\mathbf T_x\lt\mathbf T$, and $0$ otherwise. Hence
+
+```math
+h(x)=\sum_{k=0}^\infty\mathbf P_0[\mathbf x_k=x;\mathbf T\gt k],\qquad\sum_{x\in R}h(x)=\sum_{k=0}^\infty\mathbf P_0[\mathbf T\gt k]=\mathbf E_0[\mathbf T]\lt\infty. \tag{1}
+```
+
+The event $[\mathbf T\gt k]$ depends only on $\mathbf x_0,\dots,\mathbf x_k$. So
+
+```math
+\sum_yh(y)P(y,x)=\sum_{k=0}^\infty\mathbf P_0[\mathbf x_{k+1}=x;\mathbf T\gt k]=\sum_{k=1}^\infty\mathbf P_0[\mathbf x_k=x;\mathbf T\ge k].
+```
+
+Split $[\mathbf T\ge k]$ into $[\mathbf T\gt k]$ and $[\mathbf T=k]$. The first part gives $h(x)$ without the term for $k=0$, that is, $h(x)-\delta(x,0)$, and the second gives $\mathbf P_0[\mathbf x_{\mathbf T}=x]=f(x)$. So
+
+```math
+h(x)-\sum_yh(y)P(y,x)=\delta(x,0)-f(x). \tag{2}
+```
+
+**Second equation.** Let $\hat h(\theta)=\sum_xh(x)e^{ix\cdot\theta}$ and $\hat f(\theta)=\sum_xf(x)e^{ix\cdot\theta}$. Both series converge absolutely. By (2) $\hat h(\theta)[1-\phi(\theta)]=1-\hat f(\theta)$. Hence, almost everywhere on $C$,
+
+```math
+\hat h(\theta)=\frac{1-\hat f(\theta)}{1-\phi(\theta)},\qquad h(x)=(2\pi)^{-2}\int e^{-ix\cdot\theta}\frac{1-\hat f(\theta)}{1-\phi(\theta)}d\theta. \tag{3}
+```
+
+On the other hand, $a(z)=a(-z)=(2\pi)^{-2}\int\frac{1-e^{-iz\cdot\theta}}{1-\phi(\theta)}d\theta$. The integrand is bounded in absolute value by $|z||\theta|/(1-\phi(\theta))$, where $|\theta|/(1-\phi(\theta))$ is integrable (section 12). As $\sum_yf(y)|x-y|\lt\infty$, Fubini's theorem gives
+
+```math
+\sum_ya(x-y)f(y)-a(x)=(2\pi)^{-2}\int\frac{\sum_yf(y)[1-e^{-i(x-y)\cdot\theta}]-[1-e^{-ix\cdot\theta}]}{1-\phi(\theta)}d\theta .
+```
+
+As $\sum f(y)=1$, the numerator is $e^{-ix\cdot\theta}[1-\hat f(\theta)]$. By (3) the integral is $h(x)$. This proves
+
+```math
+h(x)=\sum_ya(x-y)f(y)-a(x). \tag{4}
+```
+
+**The last two formulas.** For $x=0$, $\mathbf T_0=0\lt\mathbf T$, so $h(0)=1$. By (4) with $x=0$, and $a(0)=0$, $a(-y)=a(y)$,
+
+```math
+1=\sum_ya(y)f(y)=\mathbf E_0[a(\mathbf x_{\mathbf T})].
+```
+
+Let $\mathbf X_k$ be the steps, $\mathbf E[\mathbf X_k]=0$, and $\sigma^2=\mathbf E_0[|\mathbf x_1|^2]$ ($=1$). Let $\mathbf Y_k=\mathbf X_k$ if $\mathbf T\ge k$, and $\mathbf Y_k=0$ otherwise. The event $[\mathbf T\ge k]$ depends only on $\mathbf X_1,\dots,\mathbf X_{k-1}$. So $\mathbf E[\mathbf Y_j\cdot\mathbf Y_k]=0$ for $j\lt k$ and $\mathbf E[|\mathbf Y_k|^2]=\sigma^2\mathbf P_0[\mathbf T\ge k]$. The series $\sum\mathbf Y_k$ of orthogonal terms has $\sum\mathbf E[|\mathbf Y_k|^2]=\sigma^2\mathbf E_0[\mathbf T]\lt\infty$, so it converges in mean square. With probability one it is a finite sum with the value $\mathbf x_{\mathbf T}$. Hence
+
+```math
+\mathbf E_0[|\mathbf x_{\mathbf T}|^2]=\sum_{k=1}^\infty\mathbf E[|\mathbf Y_k|^2]=\mathbf E_0[\mathbf T]\,\mathbf E_0[|\mathbf x_1|^2].\qquad\square
+```

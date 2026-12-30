@@ -1,0 +1,22 @@
+# GTM017 · Chapter IV, Section e, Problem 14
+
+- **Statement:** [front02-s24-e-problems.tex](../../../../ConvertedLatex%28EN%29/GTM017/chapters/front02-s24-e-problems.tex), Problem 14
+- **Status:** Solved
+
+Use the notation of Problem 13: $T_n=\frac1n\sum_{i\le n}f(X^{(i)})$ and $I=\int_Cf(u)\,du$, where $C=[0,1]^k$.
+
+**$T_n$ as an estimate of $I$.** Choose $n$ independent, uniformly distributed points in $C$. In practice the $nk$ coordinates are taken from a table of random numbers. Evaluate $f$ at these points and average. By Problem 13, $ET_n=I$, so the estimate is unbiased, and its variance is at most $1/(4n)$. By Chebyshev's inequality,
+
+```math
+P(|T_n-I|\ge\varepsilon)\le\frac1{4n\varepsilon^2}\to 0\qquad(n\to\infty).
+```
+
+The central limit theorem gives a sharper picture. If $\sigma^2=\int_C(f-I)^2du\gt 0$, then $\sqrt n(T_n-I)/\sigma$ is asymptotically normal with mean $0$ and variance $1$. So the error is typically of order $\sigma/\sqrt n$, with $\sigma\le\frac12$. The unknown $\sigma^2$ can be estimated from the sample by $\frac1n\sum_i(f(X^{(i)})-T_n)^2$.
+
+**The advantage when $k$ is not small.** The bound $\frac1{2\sqrt n}$ for the standard deviation of the error does not depend on $k$, and it requires no smoothness of $f$. For a method using a regular grid with $m$ values in each coordinate, $n=m^k$ evaluations are needed, so the mesh is $1/m=n^{-1/k}$. This decreases very slowly in $n$ when $k$ is large. For $k=10$, even $m=10$ requires $10^{10}$ evaluations.
+
+This is not only a defect of grids. *For every deterministic rule that uses the values of $f$ at $n$ fixed points of $C$, there is a function $f$ on $C$, with $0\le f\le 1$ and $|f(u)-f(v)|\le\max_i|u_i-v_i|$, for which the error is at least $\frac18(2n)^{-1/k}$.*
+
+*Proof.* Let $A\subset C$ be the set of the $n$ points, and let $f(u)$ be the distance from $u$ to $A$ in the norm $\|u\|=\max_i|u_i|$. Then $0\le f\le 1$, $|f(u)-f(v)|\le\|u-v\|$, and $f=0$ on $A$. Put $r=\frac12(2n)^{-1/k}$. The set where $f\lt r$ is covered by $n$ cubes of side $2r$, so its volume is at most $n(2r)^k=\frac12$. Hence $\int_Cf\ge\frac12r$. The rule sees only the values $0$ at the points of $A$. So it gives the same answer for this $f$ as for the function that is identically zero, whose integral is $0$. For one of these two functions the error is at least $\frac12\cdot\frac r2=\frac18(2n)^{-1/k}$. $\square$
+
+So for functions of this class and large $k$, the guaranteed accuracy of any fixed rule is only of order $n^{-1/k}$, whereas the Monte Carlo estimate has mean square error of order $1/n$ for each $f$ and every $k$. For $k\ge 3$ the Monte Carlo rate $n^{-1/2}$ is the better one. The price is that the Monte Carlo bound is a statement about probable error, not a certain bound. For small $k$ and smooth $f$, deterministic rules are usually preferable.

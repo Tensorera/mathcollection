@@ -11,6 +11,7 @@ The drafts may contain OCR and typesetting errors. The first round of sampled pr
 | [ConvertedLatex(EN)](ConvertedLatex%28EN%29/) | English sources, title-only opening pages, chapters, figures, and source-page mappings |
 | [ConvertedLatex(CN)](ConvertedLatex%28CN%29/) | Reserved for Chinese translations. Work has yet to begin. |
 | [Exercise](Exercise/) | Extraction statistics by volume. The standalone Markdown archive is pending. |
+| [Solutions](Solutions/) | Worked solutions, partial answers, and author notes by volume. |
 
 ## Find a section
 

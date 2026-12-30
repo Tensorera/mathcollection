@@ -14,7 +14,14 @@ Worked solutions to exercises of the volumes in this repository. They are origin
 | [GTM214](GTM214/README.md) | Partial Differential Equations | 67 | 66 | 1 | 0 | 0 | [15](GTM214/CORRECTIONS.md) |
 | [GTM270](GTM270/README.md) | Fundamentals of Algebraic Topology | 86 | 86 | 0 | 0 | 0 | [14](GTM270/CORRECTIONS.md) |
 | [GTM284](GTM284/README.md) | Spectral Theory | 72 | 72 | 0 | 0 | 0 | [17](GTM284/CORRECTIONS.md) |
-| **Total** | | 784 | 767 | 1 | 0 | 16 | 159 |
+| [GTM014](GTM014/README.md) | Stable Mappings and Their Singularities | 79 | 72 | 7 | 0 | 0 | — |
+| [GTM017](GTM017/README.md) | Random Processes | 94 | 91 | 3 | 0 | 0 | — |
+| [GTM020](GTM020/README.md) | Fibre Bundles | 67 | 62 | 4 | 0 | 1 | — |
+| [GTM034](GTM034/README.md) | Principles of Random Walk | 98 | 90 | 8 | 0 | 0 | — |
+| [GTM057](GTM057/README.md) | Introduction to Knot Theory | 88 | 83 | 5 | 0 | 0 | — |
+| [GTM092](GTM092/README.md) | Sequences and Series in Banach Spaces | 89 | 82 | 7 | 0 | 0 | — |
+| [GTM172](GTM172/README.md) | Classical Topics in Complex Function Theory | 32 | 29 | 3 | 0 | 0 | — |
+| **Total** | | 1331 | 1276 | 38 | 0 | 17 | 159 |
 
 ## Layout
 
@@ -29,8 +36,8 @@ Files follow the pattern of the exercise archive, `Solutions/GTM051/ch01/s06/GTM
 | Not solved | No complete argument was found. The file says how far the attempt got. |
 | No problem posed | The item is a remark, a survey or a reference to the literature. Claims in it are proved where that was short. |
 
-Every solution was read a second time against its statement, looking for gaps and testing special cases. The same author did both passes. A line **Check** names any further test, such as a computation.
+Statuses are author assessments. The latest 547 drafts include a partial submission for GTM172. Some arguments depend on an explicit reading of an ambiguous statement. Independent verification remains open. A line **Check** names any further test, such as a computation.
 
 ## Corrected statements
 
-Some statements were wrong or garbled in the source and were changed to the most likely intended version. No original book was consulted, so each change is a judgment. `CORRECTIONS.md` in each volume lists the text before and after with the reason, and marks the entries that change the mathematics with **Look first**.
+The first ten contributions included proposed statement changes. Their `CORRECTIONS.md` files record the original proposals, including **Look first** flags. Later proofreading can change the typesetting or symbols. The newer drafts describe qualifications inside individual solutions and leave source statements untouched.

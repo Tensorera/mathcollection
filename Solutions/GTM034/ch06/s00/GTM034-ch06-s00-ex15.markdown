@@ -1,0 +1,92 @@
+# GTM034 · Chapter VI, Problem 15
+
+- **Statement:** [ch06-s27-ex01-problems.tex](../../../../ConvertedLatex%28EN%29/GTM034/chapters/ch06-s27-ex01-problems.tex), Problem 15
+- **Status:** Solved
+
+Let $A$ be finite and nonempty, $\mathbf T=\mathbf T_A=\min[k\ge1\mid\mathbf x_k\in A]$, and $\kappa=\frac2{(2\pi\sigma^2)^{3/2}}$. For $x\notin A$ it does not matter whether the time $0$ is admitted in the definition of $\mathbf T_A$. For $x\in A$, (2) requires the definition with $k\ge1$. If $\mathbf P_x[\mathbf T=\infty]=0$, then (1) is understood as $o(n^{-1/2})$.
+
+## A lemma
+
+Let $g_n(x,t)=\sum_{k=n}^\infty P_k(x,t)$.
+
+**Lemma.** *For fixed $x,t\in R$, $g_n(x,t)\sim\kappa n^{-1/2}$ as $n\to\infty$. Moreover $P_k(x,t)\le Ck^{-3/2}$ for all $k\ge1$ and $x,t\in R$.*
+
+*Proof.* Let $\mathcal E$ be the set of all $\theta$ modulo $2\pi$ with $|\phi(\theta)|=1$. If $\theta_0\in\mathcal E$, then $e^{ix\cdot\theta_0}=\phi(\theta_0)$ for all $x$ with $P(0,x)\gt0$, and so
+
+```math
+\phi(\theta_0+\theta)=\phi(\theta_0)\phi(\theta)\qquad\text{for all }\theta. \tag{3}
+```
+
+By (3) $\mathcal E$ is a group. As $|\phi(\theta)|\lt1$ for small $\theta\ne0$ (P7.5), it is discrete, hence finite, $\mathcal E=\{\theta_0=0,\theta_1,\dots,\theta_s\}$. By aperiodicity and T7.1 $\phi(\theta_j)\ne1$ for $j\ne0$. Let $U$ be a small ball about $0$. Outside the sets $\theta_j+U$, $|\phi|\le\rho\lt1$. So by (3)
+
+```math
+P_k(0,z)=\Bigl[\sum_{j=0}^se^{-iz\cdot\theta_j}\phi(\theta_j)^k\Bigr]I_k(z)+O(\rho^k),\qquad I_k(z)=(2\pi)^{-3}\int_Ue^{-iz\cdot\theta}\phi^k(\theta)d\theta .
+```
+
+As in the proof of P7.9, with $\theta=\alpha/\sqrt k$, $|\phi(\theta)|\le e^{-c|\theta|^2}$ in $U$ and $\phi(\alpha/\sqrt k)^k\to e^{-\sigma^2|\alpha|^2/2}$, we get $|I_k(z)|\le Ck^{-3/2}$ for all $z$, and for fixed $z$
+
+```math
+I_k(z)=(2\pi\sigma^2k)^{-3/2}+o(k^{-3/2}).
+```
+
+This proves the second assertion. For the first we sum over $k\ge n$. The errors contribute $o(n^{-1/2})$. For $j\ne0$, $\sum_{k\ge n}\phi(\theta_j)^kk^{-3/2}=O(n^{-3/2})$ by partial summation, because the partial sums of $\sum\phi(\theta_j)^k$ are bounded. The term $j=0$ gives
+
+```math
+(2\pi\sigma^2)^{-3/2}\sum_{k\ge n}k^{-3/2}\sim2(2\pi\sigma^2)^{-3/2}n^{-1/2}.\qquad\square
+```
+
+## Proof of (1)
+
+For $n\ge1$, by the Markov property at time $n$ and T25.1 (at time $n$ the walk is not in $A$ if $\mathbf T\gt n$),
+
+```math
+\mathbf P_x[n\lt\mathbf T\lt\infty]=\sum_z\mathbf P_x[\mathbf T\gt n;\mathbf x_n=z]H_A(z),\qquad H_A(z)=\sum_{t\in A}G(z,t)E_A(t).
+```
+
+Further
+
+```math
+\mathbf P_x[\mathbf T\gt n;\mathbf x_n=z]=P_n(x,z)-\sum_{k=1}^n\sum_{s\in A}\mathbf P_x[\mathbf T=k;\mathbf x_k=s]P_{n-k}(s,z),
+```
+
+and $\sum_zP_m(x,z)G(z,t)=g_m(x,t)$. So
+
+```math
+\mathbf P_x[n\lt\mathbf T\lt\infty]=\sum_{t\in A}E_A(t)\Bigl\{g_n(x,t)-\sum_{k=1}^n\sum_{s\in A}\mathbf P_x[\mathbf T=k;\mathbf x_k=s]g_{n-k}(s,t)\Bigr\}. \tag{4}
+```
+
+Multiply by $\sqrt n$ and let $n\to\infty$. By the Lemma $\sqrt n\,g_n(x,t)\to\kappa$. In the sum over $k\le n/2$, $\sqrt n\,g_{n-k}(s,t)$ is bounded, and tends to $\kappa$ for every fixed $k$. By dominated convergence this part tends to $\kappa\sum_{k\ge1}\sum_s\mathbf P_x[\mathbf T=k;\mathbf x_k=s]=\kappa\mathbf P_x[\mathbf T\lt\infty]$. For $n/2\lt k\le n$, $\mathbf P_x[\mathbf T=k;\mathbf x_k=s]\le P_k(x,s)\le Cn^{-3/2}$ and $\sum_{m\le n/2}g_m(s,t)\le C\sqrt n$. So this part of the sum is $O(n^{-1})$. Hence
+
+```math
+\sqrt n\,\mathbf P_x[n\lt\mathbf T\lt\infty]\to\sum_{t\in A}E_A(t)\,\kappa\,(1-\mathbf P_x[\mathbf T\lt\infty])=\kappa\,C(A)\,\mathbf P_x[\mathbf T=\infty].\qquad\square
+```
+
+This holds for all $x\in R$, also for $x\in A$.
+
+## Proof of (2)
+
+Let $\mathbf P^*$ refer to the reversed random walk. Reversing the paths, for $n\ge1$,
+
+```math
+\sum_{x\in R-A}\mathbf P_x[\mathbf T=n]=\sum_{y\in A}\sum_{x\in R-A}\mathbf P^*_y[\mathbf x_1,\dots,\mathbf x_{n-1}\notin A;\mathbf x_n=x]=\sum_{y\in A}\mathbf P^*_y[\mathbf T\gt n].
+```
+
+Similarly $\sum_{y\in A}\mathbf P^*_y[\mathbf T=k]=\sum_{y\in A}\mathbf P_y[\mathbf T=k]$ for every $k$. So
+
+```math
+\sum_{x\in R-A}\mathbf P_x[\mathbf T=n]=\sum_{y\in A}\mathbf P_y^*[\mathbf T=\infty]+\sum_{y\in A}\mathbf P_y^*[n\lt\mathbf T\lt\infty]=C(A)+\sum_{y\in A}\mathbf P_y[n\lt\mathbf T\lt\infty],
+```
+
+because $\sum_{y\in A}E_A^*(y)=C^*(A)=C(A)$. By (1) the last sum is asymptotically
+
+```math
+\kappa\,C(A)n^{-1/2}\sum_{y\in A}\mathbf P_y[\mathbf T=\infty]=\kappa\,C(A)n^{-1/2}\sum_{y\in A}E_A(y)=\kappa\,[C(A)]^2n^{-1/2}.\qquad\square
+```
+
+## Proof of (3)
+
+As $A$ is transient, the last visit is at a finite time if there is any visit. $n\lt\mathbf L_A\lt\infty$ means that there is a visit at some time $\ge n+1$. So for every $x\in R$, by T25.1 and the Lemma,
+
+```math
+\mathbf P_x[n\lt\mathbf L_A\lt\infty]=\sum_zP_{n+1}(x,z)H_A(z)=\sum_{t\in A}E_A(t)g_{n+1}(x,t)\sim\kappa\,C(A)n^{-1/2}.\qquad\square
+```

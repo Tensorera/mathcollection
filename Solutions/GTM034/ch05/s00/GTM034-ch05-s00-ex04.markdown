@@ -1,0 +1,59 @@
+# GTM034 · Chapter V, Problem 4
+
+- **Statement:** [ch05-s23-ex01-problems.tex](../../../../ConvertedLatex%28EN%29/GTM034/chapters/ch05-s23-ex01-problems.tex), Problem 4
+- **Status:** Solved
+
+Let $0\lt p\lt1$, $q=1-p$, $P(0,0)=p$, $P(0,x)=\frac12pq^{|x|}$ for $x\ne0$.
+
+**Answer.**
+
+```math
+p_n(z)=c_n\Bigl\{\sum_{k=0}^{n-1}(1+kp)z^k+\frac{2+(n-1)p}p\,z^n\Bigr\},\qquad c_n=p\,\sqrt{\frac2{q(2-p)\,(2+(n-1)p)\,(2+np)}} .
+```
+
+**How it is found.** By P22.3(d) $p_{n,k}p_{n,n}=g_n(k,n)=h(k)g_n(n,n)$, where $h(k)$ is the probability that the random walk starting at $k$ visits $n$ before leaving $[0,n]$. By the lack of memory of the geometric distribution, the walk starting at $k\lt n$ enters $[n,\infty)$ exactly at $n$ with probability $p$, and the mean overshoots over $n$ and below $-1$ are $\frac qp$. The martingale property gives $h(k)=p\,\frac{k+1+q/p}{n+1+2q/p}=\frac{p(1+kp)}{2+(n-1)p}$ for $k\lt n$. We now verify the result directly.
+
+**Two sums.** For $j\ge0$
+
+```math
+\sum_{k=0}^{j-1}(1+kp)q^{j-k}=qj, \tag{1}
+```
+
+since for $F_k=k\,q^{j-k+1}$ we have $F_{k+1}-F_k=q^{j-k}[(k+1)-kq]=(1+kp)q^{j-k}$ and $F_j-F_0=jq$. For $0\le j\lt n$
+
+```math
+\sum_{k=j+1}^{n-1}(1+kp)q^{k-j}=\Bigl(j+\frac2p\Bigr)q-\Bigl(n-1+\frac2p\Bigr)q^{n-j}, \tag{2}
+```
+
+since for $G_k=-(k-1+\frac2p)q^{k-j}$ we have
+
+```math
+G_{k+1}-G_k=q^{k-j}\Bigl[-kq-\frac{2q}p+k-1+\frac2p\Bigr]=q^{k-j}[kp-1+2]=(1+kp)q^{k-j} .
+```
+
+**Orthogonality.** Let $0\le j\lt n$. With $(z^k,z^j)=\delta(k,j)-P(k,j)$, and by (1) and (2),
+
+```math
+\begin{aligned}
+\frac1{c_n}\sum_{k=0}^np_{n,k}P(k,j)&=p(1+jp)+\frac p2qj+\frac p2\Bigl[\Bigl(j+\frac2p\Bigr)q-\Bigl(n-1+\frac2p\Bigr)q^{n-j}\Bigr]+\frac{2+(n-1)p}p\cdot\frac p2q^{n-j}\\
+&=p+jp^2+jpq+q=1+jp=\frac{p_{n,j}}{c_n}.
+\end{aligned}
+```
+
+So $(p_n,z^j)=0$ for $0\le j\lt n$.
+
+**Normalization.** By (1) with $j=n$
+
+```math
+(p_n,z^n)=p_{n,n}(1-p)-c_n\frac p2\,qn=c_nq\Bigl[\frac{2+(n-1)p}p-\frac{np}2\Bigr]=c_nq\,\frac{4-2p+2np-np^2}{2p}=c_nq\,\frac{(2-p)(2+np)}{2p}.
+```
+
+Hence
+
+```math
+(p_n,p_n)=p_{n,n}(p_n,z^n)=c_n^2\,\frac{(2+(n-1)p)\,q\,(2-p)(2+np)}{2p^2}=1 .
+```
+
+Since also $p_{n,n}\gt0$, these are the polynomials of P22.3, by uniqueness. $\square$
+
+*Checks.* $p_0=c_0\frac{2-p}p=q^{-1/2}=[1-P(0,0)]^{-1/2}$. For $k\ge1$ fixed and $n\to\infty$, $c_n\sim\frac1n\sqrt{\frac2{q(2-p)}}$, so $p_{n,n-k}\to p\sqrt{\frac2{q(2-p)}}$. The variance is $\sigma^2=p\sum_{x\ge1}x^2q^x=\frac{q(1+q)}{p^2}=\frac{q(2-p)}{p^2}$. So the limit is $\frac{\sqrt2}\sigma$, in agreement with P18.8.

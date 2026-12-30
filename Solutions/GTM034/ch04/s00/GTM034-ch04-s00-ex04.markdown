@@ -1,0 +1,88 @@
+# GTM034 · Chapter IV, Problem 4
+
+- **Statement:** [ch04-s20-ex01-problems.tex](../../../../ConvertedLatex%28EN%29/GTM034/chapters/ch04-s20-ex01-problems.tex), Problem 4
+- **Status:** Solved (including the limit theorem which the text only quotes)
+
+$\mu=0$ and $0\lt\sigma^2\lt\infty$.
+
+## The expectation of $\mathbf M_n$
+
+By P19.1 with $w=1$, i.e. equation (1) in section 19, for $0\le t\lt1$, $0\le z\lt1$
+
+```math
+\sum_{n=0}^\infty t^n\mathbf E[z^{\mathbf M_n}]=\frac1{1-t}\exp\Bigl\{-\sum_{k=1}^\infty\frac{t^k}k\mathbf E[1-z^{\mathbf S_k};\mathbf S_k\gt0]\Bigr\}. \tag{1}
+```
+
+Subtract this from $\sum t^n=\frac1{1-t}$, divide by $1-z$ and let $z\nearrow1$. For an integer $m\ge0$, $\frac{1-z^m}{1-z}=1+z+\dots+z^{m-1}$ increases to $m$. By monotone convergence the left side tends to $\sum t^n\mathbf E[\mathbf M_n]$. The sum in the exponent, divided by $1-z$, increases to $D(t)=\sum_k\frac{t^k}k\mathbf E[\mathbf S_k;\mathbf S_k\gt0]$, which is finite because $\mathbf E|\mathbf S_k|\le\sigma\sqrt k$. So
+
+```math
+\sum_{n=0}^\infty t^n\mathbf E[\mathbf M_n]=\frac1{1-t}\sum_{k=1}^\infty\frac{t^k}k\mathbf E[\mathbf S_k;\mathbf S_k\gt0].
+```
+
+Comparing the coefficients of $t^n$ gives $\mathbf E[\mathbf M_n]=\sum_{k=1}^n\frac1k\mathbf E[\mathbf S_k;\mathbf S_k\gt0]$.
+
+Since $\mathbf E[\mathbf S_k]=0$, $\mathbf E[\mathbf S_k;\mathbf S_k\gt0]=\frac12\mathbf E|\mathbf S_k|$. So the second sum is even equal to the first. By P18.3 $\mathbf E[\mathbf S_k;\mathbf S_k\gt0]\sim\sigma\sqrt{k/2\pi}$. As $\sum_{k=1}^nk^{-1/2}\sim2\sqrt n\to\infty$,
+
+```math
+\mathbf E[\mathbf M_n]\sim\frac\sigma{\sqrt{2\pi}}\cdot2\sqrt n=\sqrt{\frac{2n}\pi}\,\sigma .\qquad\square
+```
+
+## The limit theorem
+
+Let $\mathbf Y$ be normally distributed with mean $0$ and variance $1$. *We show*
+
+```math
+\lim_{n\to\infty}\mathbf P[\mathbf M_n\gt y\sigma\sqrt n]=\mathbf P[|\mathbf Y|\gt y],\qquad y\gt0. \tag{2}
+```
+
+This implies the assertion. The limit distribution is continuous and $\mathbf E[\mathbf M_n]\sim\sqrt{2/\pi}\,\sigma\sqrt n$, so
+
+```math
+\mathbf P[\mathbf M_n\le x\mathbf E[\mathbf M_n]]\to\mathbf P\Bigl[|\mathbf Y|\le x\sqrt{\tfrac2\pi}\Bigr]=\frac2{\sqrt{2\pi}}\int_0^{x\sqrt{2/\pi}}e^{-s^2/2}ds=\frac2{\sqrt\pi}\int_0^{x/\sqrt\pi}e^{-t^2}dt .
+```
+
+**Step 1.** Let $s\gt0$, $\lambda\gt0$, $h\gt0$, and put $t=e^{-sh}$, $z=e^{-\lambda\sqrt h}$ in (1), multiplied by $1-t$. As $h\to0$ the exponent satisfies
+
+```math
+\sum_{k=1}^\infty\frac{e^{-shk}}k\mathbf E[1-e^{-\lambda\sqrt h\,\mathbf S_k};\mathbf S_k\gt0]\to I(s)=\int_0^\infty\frac{e^{-sv}}v\mathbf E[1-e^{-\lambda\sigma\sqrt v\,\mathbf Y};\mathbf Y\gt0]dv .
+```
+
+To see this, write the sum as an integral over $v$, with $k$ the integer such that $(k-1)h\lt v\le kh$, and integrand $\frac{e^{-shk}}{kh}\mathbf E[\cdots]$. By the central limit theorem $\sqrt h\,\mathbf S_k\approx\sqrt{hk}\,\mathbf S_k/\sqrt k$ converges in distribution to $\sigma\sqrt v\,\mathbf Y$ for fixed $v$, so the integrand converges for each $v\gt0$. (The function $(1-e^{-\lambda x})$ for $x\gt0$, $0$ for $x\le0$, is bounded and continuous.) The expectation is at most $\lambda\sqrt h\,\mathbf E|\mathbf S_k|\le\lambda\sigma\sqrt{hk}$. So the integrand is at most $\lambda\sigma e^{-sv}(hk)^{-1/2}\le\lambda\sigma e^{-sv}v^{-1/2}$, which is integrable, and dominated convergence applies.
+
+**Step 2.** *$I(s)=\ln\bigl(1+\frac{\lambda\sigma}{\sqrt{2s}}\bigr)$.* Let $a=\sqrt{2s}$, $b=\lambda\sigma$. With the known integral $\int_0^\infty e^{-sv}\frac{e^{-x^2/2v}}{\sqrt{2\pi v}}dv=\frac{e^{-ax}}a$, $x\gt0$,
+
+```math
+-I'(s)=\int_0^\infty e^{-sv}\mathbf E[1-e^{-b\sqrt v\,\mathbf Y};\mathbf Y\gt0]dv=\frac1{2s}-\int_0^\infty e^{-bx}\frac{e^{-ax}}adx=\frac1{a^2}-\frac1{a(a+b)}=\frac b{a^2(a+b)} .
+```
+
+As $a'(s)=1/a$, $\frac d{ds}\ln(1+\frac ba)=\frac1a\bigl(\frac1{a+b}-\frac1a\bigr)=-\frac b{a^2(a+b)}$. Both functions tend to $0$ for $s\to\infty$, so they are equal.
+
+**Step 3.** By steps 1 and 2
+
+```math
+\sum_{n=0}^\infty(1-e^{-sh})e^{-shn}\,\mathbf E[e^{-\lambda\sqrt h\,\mathbf M_n}]\to\frac1{1+\lambda\sigma/\sqrt{2s}},\qquad h\to0,\ \lambda\gt0 .
+```
+
+The left side is the Laplace transform of the probability distribution of $\sqrt h\,\mathbf M_{\nu}$, where $\nu$ is independent of the random walk and geometrically distributed. The limit is the Laplace transform of the exponential distribution with parameter $\sqrt{2s}/\sigma$. By the continuity theorem for Laplace transforms
+
+```math
+\sum_{n=0}^\infty(1-e^{-sh})e^{-shn}\,\mathbf P[\sqrt h\,\mathbf M_n\gt1]\to e^{-\sqrt{2s}/\sigma} .
+```
+
+Let $F_h(u)=\mathbf P[\sqrt h\,\mathbf M_{[u/h]}\gt1]$, $u\geq0$. Since $\int_{nh}^{(n+1)h}se^{-su}du=(1-e^{-sh})e^{-shn}$, this says
+
+```math
+\int_0^\infty se^{-su}F_h(u)du\to e^{-\sqrt{2s}/\sigma},\qquad s\gt0. \tag{3}
+```
+
+**Step 4.** $F_h(u)$ is nondecreasing in $u$ with values in $[0,1]$, and $F_h(0)=0$. So $F_h$ is the distribution function of a (possibly defective) measure on $(0,\infty)$, and the left side of (3) is its Laplace transform. The function $F(u)=\mathbf P[|\mathbf Y|\gt\frac1{\sigma\sqrt u}]=\mathbf P[\frac1{\sigma^2\mathbf Y^2}\lt u]$ is a continuous distribution function with the Laplace transform $\mathbf E[e^{-s/\sigma^2\mathbf Y^2}]=e^{-\sqrt{2s}/\sigma}$. By the continuity theorem $F_h(u)\to F(u)$ for every $u\gt0$, as $h\to0$.
+
+Given $y\gt0$, take $h=\frac1{y^2\sigma^2n}$ and $u=\frac1{y^2\sigma^2}$, so that $u/h=n$. (To avoid any trouble with rounding, note that $F_h(u)=\mathbf P[\mathbf M_n\gt y\sigma\sqrt n]$ for all $u$ with $n\le u/h\lt n+1$, and $F$ is continuous.) Then
+
+```math
+\mathbf P[\mathbf M_n\gt y\sigma\sqrt n]\to F\Bigl(\frac1{y^2\sigma^2}\Bigr)=\mathbf P[|\mathbf Y|\gt y],
+```
+
+which is (2). $\square$
+
+(The formula $\mathbf E[e^{-a/\mathbf Y^2}]=e^{-\sqrt{2a}}$, $a\ge0$, is standard: $\int_0^\infty e^{-y^2/2-a/y^2}dy=\sqrt{\pi/2}\,e^{-\sqrt{2a}}$.)

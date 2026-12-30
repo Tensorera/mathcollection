@@ -1,0 +1,80 @@
+# GTM017 · Chapter VIII, Section d, Problem 8
+
+- **Statement:** [front02-s53-d-problems.tex](../../../../ConvertedLatex%28EN%29/GTM017/chapters/front02-s53-d-problems.tex), Problem 8
+- **Status:** Solved (with two misprints in the hypotheses corrected as explained)
+
+**On the statement.** (1) The second condition is printed as $V_n^2\to\sigma^2$. It must read $s_n^{-2}V_n^2\to\sigma^2$. As printed, the hypotheses are contradictory. $V_n^2$ is nondecreasing in $n$, so convergence in probability to a constant $\sigma^2$ implies $V_n^2\le\sigma^2$ with probability one for all $n$. Then $s_n^2=EV_n^2\le\sigma^2$, against $s_n^2\uparrow\infty$. (2) In the third condition the conditional expectations are taken given $\mathcal B_{j-1}$, as in (c.9), instead of the printed $\mathcal B_{n-1}$.
+
+We therefore assume that $s_n^2\uparrow\infty$ and that, in probability as $n\to\infty$,
+
+```math
+b_n:=s_n^{-2}\max_{j\le n}\sigma_j^2\to 0,\qquad s_n^{-2}V_n^2\to\sigma^2,\qquad L_n(\varepsilon):=s_n^{-2}\sum_{j=1}^nE\bigl(X_j^2I(|X_j|\ge\varepsilon s_n)|\mathcal B_{j-1}\bigr)\to 0\quad\text{for each }\varepsilon\gt 0 .
+```
+
+Only $s_n^2\gt 0$ will be used, not $s_n^2\uparrow\infty$. We prove $E\exp(itS_n/s_n)\to e^{-t^2\sigma^2/2}$ for every real $t$.
+
+**Truncation.** Let $C=\sigma^2+1$. For $1\le k\le n$ put
+
+```math
+Y_{k}=\frac{X_k}{s_n}I(s_n^{-2}V_k^2\le C),\qquad\tau_k^2=E(Y_k^2|\mathcal B_{k-1})=\frac{\sigma_k^2}{s_n^2}I(s_n^{-2}V_k^2\le C).
+```
+
+(The dependence on $n$ is not shown.) $V_k^2$ is measurable with respect to $\mathcal B_{k-1}$. So $E(Y_k|\mathcal B_{k-1})=0$. Since $V_k^2$ is nondecreasing in $k$,
+
+```math
+\sum_{k=1}^n\tau_k^2\le C. \tag{1}
+```
+
+On the event $\{s_n^{-2}V_n^2\le C\}$, whose probability tends to $1$, we have $Y_k=X_k/s_n$ for all $k\le n$. Let $T_k=Y_1+\cdots+Y_k$. Then $P(T_n\ne S_n/s_n)\to 0$, so it is enough to show $Ee^{itT_n}\to e^{-t^2\sigma^2/2}$. For the same reason $\sum_k\tau_k^2\to\sigma^2$ in probability. Moreover $\max_k\tau_k^2\le b_n\to 0$ in probability.
+
+**The conditional characteristic functions.** Fix $t$ and let
+
+```math
+g_k=E\bigl(e^{itY_k}-1-itY_k\,|\,\mathcal B_{k-1}\bigr)=E(e^{itY_k}|\mathcal B_{k-1})-1 .
+```
+
+From $|e^{iy}-1-iy|\le\frac12y^2$ and (1),
+
+```math
+|g_k|\le\tfrac12t^2\tau_k^2,\qquad\sum_{k=1}^n|g_k|\le\tfrac12t^2C=:K. \tag{2}
+```
+
+Next, $|e^{iy}-1-iy+\frac12y^2|\le\min(\frac16|y|^3,y^2)$. Using the first bound where $|X_k|\lt\varepsilon s_n$ and the second elsewhere,
+
+```math
+\Bigl|\sum_{k=1}^ng_k+\frac{t^2}2\sum_{k=1}^n\tau_k^2\Bigr|\le\frac{|t|^3\varepsilon}6\sum_{k=1}^n\tau_k^2+t^2L_n(\varepsilon)\le\frac{|t|^3\varepsilon C}6+t^2L_n(\varepsilon).
+```
+
+Since $\varepsilon\gt0$ is arbitrary and $L_n(\varepsilon)\to 0$ in probability,
+
+```math
+G_n:=\sum_{k=1}^ng_k\longrightarrow-\tfrac12t^2\sigma^2\quad\text{in probability.} \tag{3}
+```
+
+**An almost-martingale.** Let $M_0=1$ and $M_k=\exp\bigl(itT_k-\sum_{j\le k}g_j\bigr)$. By (2), $|M_k|\le e^K$. Since $g_k$ is measurable with respect to $\mathcal B_{k-1}$ and $E(e^{itY_k}|\mathcal B_{k-1})=1+g_k$,
+
+```math
+E(M_k-M_{k-1}|\mathcal B_{k-1})=M_{k-1}\bigl(e^{-g_k}(1+g_k)-1\bigr)=-M_{k-1}e^{-g_k}\bigl(e^{g_k}-1-g_k\bigr).
+```
+
+As $|e^z-1-z|\le\frac12|z|^2e^{|z|}$ and $|g_k|\le K$, the absolute value of this is at most $\frac12e^{3K}|g_k|^2$. By (2) and (1),
+
+```math
+|EM_n-1|\le\tfrac12e^{3K}E\sum_{k=1}^n|g_k|^2\le\tfrac18e^{3K}t^4\,E\Bigl(\max_{k\le n}\tau_k^2\sum_{k=1}^n\tau_k^2\Bigr)\le\tfrac18e^{3K}t^4C\,E\bigl(\max_{k\le n}\tau_k^2\bigr).
+```
+
+The variables $\max_k\tau_k^2$ are bounded by $C$ and tend to $0$ in probability, so their expectations tend to $0$. Hence $EM_n\to 1$.
+
+**Conclusion.** Since $e^{itT_n}=M_ne^{G_n}$,
+
+```math
+\bigl|Ee^{itT_n}-e^{-t^2\sigma^2/2}EM_n\bigr|=\bigl|EM_n\bigl(e^{G_n}-e^{-t^2\sigma^2/2}\bigr)\bigr|\le e^K\,E\bigl|e^{G_n}-e^{-t^2\sigma^2/2}\bigr| .
+```
+
+By (3) the last integrand tends to $0$ in probability, and it is bounded because $|G_n|\le K$. So its expectation tends to $0$. With $EM_n\to 1$ this gives $Ee^{itT_n}\to e^{-t^2\sigma^2/2}$, and therefore
+
+```math
+E\exp(itS_n/s_n)\to e^{-t^2\sigma^2/2}\qquad\text{for every real }t .
+```
+
+By the continuity theorem for characteristic functions, $S_n/s_n$ converges in distribution to the normal distribution with mean $0$ and variance $\sigma^2$ (to the constant $0$ if $\sigma^2=0$). $\square$

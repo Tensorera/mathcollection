@@ -1,0 +1,76 @@
+# GTM034 · Chapter I, Problem 15
+
+- **Statement:** [ch01-s05-ex01-problems.tex](../../../../ConvertedLatex%28EN%29/GTM034/chapters/ch01-s05-ex01-problems.tex), Problem 15
+- **Status:** Solved (by characteristic functions, conditionally on the path, instead of the moments suggested in the hint)
+
+Let the random walk be transient, $0\lt\alpha\lt1$, $\sigma^2=\alpha(1-\alpha)$, and $G=G(0,0)=1/(1-F)\lt\infty$. So $\frac{1+F}{1-F}=2G-1$. We use the notation of Problem 14: the walk $\mathbf x_n$ and the independent variables $\eta_x=\varphi_A(x)$, $x\in R$, are independent of each other.
+
+**Idea.** For a fixed path, $\mathbf N_n(\alpha)$ is a sum of *independent* variables with weights. Let $\mathbf L_n(x)$ be the number of $k$ with $0\le k\le n$ and $\mathbf x_k=x$. Then
+
+```math
+\mathbf N_n(\alpha)-(n+1)\alpha=\sum_{x\in R}\mathbf L_n(x)(\eta_x-\alpha). \tag{1}
+```
+
+Let $\mathbf V_n=\sum_x\mathbf L_n(x)^2$ and $\mathbf W_n=\sum_x\mathbf L_n(x)^3$.
+
+**Step 1.** $\mathbf E[\mathbf W_n]\le6(n+1)G^2$. In fact $\mathbf W_n$ is the number of triples $(i,j,k)$ in $\{0,\dots,n\}^3$ with $\mathbf x_i=\mathbf x_j=\mathbf x_k$. Each triple can be ordered, so
+
+```math
+\mathbf E[\mathbf W_n]\le6\sum_{0\le i\le j\le k\le n}P_{j-i}(0,0)P_{k-j}(0,0)\le6(n+1)G^2 .
+```
+
+**Step 2.** $\mathbf V_n/n\to2G-1$ in measure. We have
+
+```math
+\mathbf V_n=\sum_{j,k=0}^n\delta(\mathbf x_j,\mathbf x_k)=(n+1)+2\mathbf U_n,\qquad\mathbf U_n=\sum_{0\le j\lt k\le n}\delta(\mathbf x_j,\mathbf x_k),
+```
+
+so we must show $\mathbf U_n/n\to G-1$ in measure. For a positive integer $M$ let
+
+```math
+\mathbf Z_j=\sum_{k=j+1}^{j+M}\delta(\mathbf x_j,\mathbf x_k),\qquad\mathbf U_{n,M}=\sum_{j=0}^n\mathbf Z_j .
+```
+
+$\mathbf Z_j$ is a function of $\mathbf X_{j+1},\dots,\mathbf X_{j+M}$, the same function for all $j$. So the $\mathbf Z_j$ have the same distribution with mean $G_M-1$, $0\le\mathbf Z_j\le M$, and $\mathbf Z_i$, $\mathbf Z_j$ are independent if $|i-j|\ge M$. Hence the variance of $\mathbf U_{n,M}$ is at most $(n+1)(2M)M^2$, and by Chebychev's inequality $\mathbf U_{n,M}/n\to G_M-1$ in measure, for fixed $M$ and $n\to\infty$.
+
+The difference $\mathbf U_n-\mathbf U_{n,M}$ consists of the pairs $j\lt k\le n$ with $k-j\gt M$, counted positively, and the pairs $j\le n\lt k\le j+M$, counted negatively. The number of the latter is at most $M^2$. So
+
+```math
+\mathbf E|\mathbf U_n-\mathbf U_{n,M}|\le(n+1)\sum_{k\gt M}P_k(0,0)+M^2=(n+1)(G-G_M)+M^2 .
+```
+
+Given $\epsilon\gt0$ choose $M$ with $G-G_M\lt\epsilon^2$. Then for large $n$ the last expression is less than $2n\epsilon^2$, so $\mathbf P[|\mathbf U_n-\mathbf U_{n,M}|\gt\epsilon n]\lt2\epsilon$ by Markov's inequality. Together with the convergence of $\mathbf U_{n,M}/n$ to $G_M-1$, which differs from $G-1$ by less than $\epsilon^2$, this proves $\mathbf U_n/n\to G-1$ in measure.
+
+**Step 3: an estimate.** Let $\psi(u)=\mathbf E[e^{iu(\eta_x-\alpha)}]$. *For all real $u$, $|\psi(u)-e^{-\sigma^2u^2/2}|\le2|u|^3$.*
+
+For $|u|\ge1$ the left side is at most $2$. Let $|u|\le1$. By Taylor's formula $|e^{iv}-1-iv+v^2/2|\le|v|^3/6$. As $\eta_x-\alpha$ has mean $0$, variance $\sigma^2$ and $|\eta_x-\alpha|\le1$, $|\psi(u)-1+\sigma^2u^2/2|\le|u|^3/6$. Also $|e^{-w}-1+w|\le w^2/2$ for $w\ge0$ gives $|e^{-\sigma^2u^2/2}-1+\sigma^2u^2/2|\le\sigma^4u^4/8\le|u|^3/8$.
+
+**Step 4: the characteristic function.** Let $\theta$ be real and
+
+```math
+\mathbf Y_n=\frac{\mathbf N_n(\alpha)-(n+1)\alpha}{\sqrt n}.
+```
+
+By (1) and the independence of the $\eta_x$, the expectation of $e^{i\theta\mathbf Y_n}$ over the colorings for a fixed path is
+
+```math
+\Psi_n=\prod_x\psi\Bigl(\frac{\theta\mathbf L_n(x)}{\sqrt n}\Bigr),
+```
+
+a finite product, as $\psi(0)=1$. If $|a_i|\le1$ and $|b_i|\le1$, then $|\prod a_i-\prod b_i|\le\sum|a_i-b_i|$. So by Step 3
+
+```math
+\Bigl|\Psi_n-\exp\Bigl(-\frac{\sigma^2\theta^2\mathbf V_n}{2n}\Bigr)\Bigr|\le\frac{2|\theta|^3\mathbf W_n}{n^{3/2}} .
+```
+
+By Step 1 the expectation of the right side is at most $12|\theta|^3G^2(n+1)n^{-3/2}\to0$. By Step 2 the bounded variables $\exp(-\sigma^2\theta^2\mathbf V_n/2n)$ converge in measure to the constant $\exp(-\sigma^2\theta^2(2G-1)/2)$, so their expectations converge too. Hence
+
+```math
+\lim_{n\to\infty}\mathbf E[e^{i\theta\mathbf Y_n}]=\lim_{n\to\infty}\mathbf E[\Psi_n]=\exp\Bigl(-\frac{\theta^2}2\alpha(1-\alpha)\frac{1+F}{1-F}\Bigr).
+```
+
+**Conclusion.** By the continuity theorem for characteristic functions, $\mathbf Y_n$ converges in distribution to the normal distribution with mean $0$ and variance $s^2=\alpha(1-\alpha)(1+F)/(1-F)\gt0$. The variables $(\mathbf N_n(\alpha)-n\alpha)/\sqrt n=\mathbf Y_n+\alpha/\sqrt n$ have the same limit distribution. As the normal distribution function is continuous,
+
+```math
+\lim_{n\to\infty}\mathbf P\Bigl[\mathbf N_n(\alpha)-n\alpha\le x\Bigl\{n\alpha(1-\alpha)\frac{1+F}{1-F}\Bigr\}^{1/2}\Bigr]=\frac1{\sqrt{2\pi}}\int_{-\infty}^xe^{-t^2/2}dt,\qquad-\infty\lt x\lt\infty.\qquad\square
+```
