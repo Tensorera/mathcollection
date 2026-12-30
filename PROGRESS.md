@@ -12,7 +12,7 @@
 | Astra (local) | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Proofreading on main | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
-| Solutions | 20 / 304 | 6.6% | 0 | 9 | 275 | 0 | 0 | 0 |
+| Solutions | 21 / 304 | 6.9% | 0 | 9 | 274 | 0 | 0 | 0 |
 | Chinese translation | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 
 ## Volumes
@@ -84,7 +84,7 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM057](ConvertedLatex%28EN%29/GTM057/) | Introduction to Knot Theory | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
 | [GTM058](ConvertedLatex%28EN%29/GTM058/) | p-adic Numbers, p-adic Analysis, and Zeta-Functions | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM059](ConvertedLatex%28EN%29/GTM059/) | Cyclotomic Fields | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | — |
-| [GTM060](ConvertedLatex%28EN%29/GTM060/) | Mathematical Methods of Classical Mechanics | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
+| [GTM060](ConvertedLatex%28EN%29/GTM060/) | Mathematical Methods of Classical Mechanics | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM061](ConvertedLatex%28EN%29/GTM061/) | Elements of Homotopy Theory | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM062](ConvertedLatex%28EN%29/GTM062/) | Fundamentals of the Theory of Groups | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM063](ConvertedLatex%28EN%29/GTM063/) | Graph Theory | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
