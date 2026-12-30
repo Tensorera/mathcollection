@@ -1,0 +1,10 @@
+# GTM176 · Problem 4-8
+
+- **Statement:** [ch04-s11-ex01-problems.tex](../../../../ConvertedLatex%28EN%29/GTM176/chapters/ch04-s11-ex01-problems.tex)
+- **Status:** Solved
+
+**(a)** Since $\gamma'(t_0)\neq0$, $\gamma$ is an immersion near $t_0$; if $t_0$ is an endpoint of $I$, extend $\gamma$ to a smooth curve on a slightly larger interval first. So there are a connected neighborhood $J_1$ of $t_0$ and coordinates $(x^1,\dots,x^n)$ on a neighborhood $U$ of $\gamma(t_0)$ with $\gamma(t)=(t,0,\dots,0)$ for $t\in J_1$ (rank theorem). We may take $U$ to correspond to $J_1\times(-\varepsilon,\varepsilon)^{n-1}$, with $J_1$ open. Let $J=J_1\cap I$, and let $V(t)=V^i(t)\partial_i$ be a smooth vector field along $\gamma|_ J$. If $J$ is open in $J_1$, i.e. $J=J_1$, put $\widetilde V=V^i(x^1)\partial_i$ on $U$. If $J$ contains an endpoint of $I$, the smooth functions $V^i$ on $J$ extend smoothly to $J_1$ (for instance by the theorem of Borel on Taylor coefficients at the endpoint), and we use the extended functions. So $V$ is extendible.
+
+**(b)** *$I$ open.* $C=\gamma(I)$ is an embedded submanifold of $M$ and $\gamma:I\to C$ is a diffeomorphism. $V\circ\gamma^{-1}$ is a smooth section of the restricted bundle $TM|_ C$. By Exercise A.35 it extends to a smooth vector field on a neighborhood of $C$.
+
+*$I=[a,b]$ compact.* Extend $\gamma$ to a smooth curve on $(a-\delta,b+\delta)$ (in charts near the endpoints). For small $\delta$ the extension is still an embedding: it is an immersion near $[a,b]$, and it is injective on $[a-\delta',b+\delta']$ for small $\delta'$, because otherwise there would be $s_j\neq t_j$ with $\gamma(s_j)=\gamma(t_j)$ and $s_j\to s$, $t_j\to t$ in $[a,b]$; then $\gamma(s)=\gamma(t)$, so $s=t$, which contradicts local injectivity near $s$. An injective immersion of a compact interval is an embedding; so is its restriction to the open interval. Extend $V$ to a smooth vector field along the longer curve (extend the components in charts near the endpoints), and apply the first case. $\blacksquare$

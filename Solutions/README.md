@@ -34,7 +34,8 @@ Worked solutions to exercises of the volumes in this repository. They are origin
 | [GTM039](GTM039/README.md) | An Invitation to C∗-Algebras | 38 | 38 | 0 | 0 | 0 | — |
 | [GTM115](GTM115/README.md) | Differential Geometry: Manifolds, Curves, and Surfaces | 154 | 154 | 0 | 0 | 0 | — |
 | [GTM060](GTM060/README.md) | Mathematical Methods of Classical Mechanics | 319 | 319 | 0 | 0 | 0 | — |
-| **Total** | | 2962 | 2905 | 40 | 0 | 17 | 159 |
+| [GTM176](GTM176/README.md) | Introduction to Riemannian Manifolds | 308 | 307 | 1 | 0 | 0 | — |
+| **Total** | | 3270 | 3212 | 41 | 0 | 17 | 159 |
 
 ## Layout
 

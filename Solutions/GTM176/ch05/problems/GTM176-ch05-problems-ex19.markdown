@@ -1,0 +1,14 @@
+# GTM176 · Problem 5-19
+
+- **Statement:** [ch05-s17-ex01-problems.tex](../../../../ConvertedLatex%28EN%29/GTM176/chapters/ch05-s17-ex01-problems.tex)
+- **Status:** Solved
+
+**Interpretation.** A *point* is an element of $\mathbb H^2$; a *line* is the image of a nonconstant maximal geodesic of $\breve g$; a point *lies on* a line if it is an element of it; $B$ is *between* $A$ and $C$ if the three points are distinct and $B$ is on the geodesic segment joining $A$ and $C$; two sets $S,S'$ are *congruent* if there is an isometry $\varphi$ of $\mathbb H^2$ with $\varphi(S)=S'$.
+
+All these notions are invariant under isometries, so we may use any model. In the Beltrami–Klein model $\mathbb K^2$ (radius 1) the lines are the open chords of the unit disk, i.e. the nonempty intersections of the disk with Euclidean lines (Proposition 5.28(b)), and geodesic segments are Euclidean segments.
+
+**Incidence postulates.** (a) Two distinct points of the disk lie on exactly one Euclidean line, hence on exactly one chord. (b) A chord contains infinitely many points, and there are three noncollinear points in the disk.
+
+**Congruence postulate (e).** Let the triangles satisfy $\overline{AB}\cong\overline{A'B'}$, $\overline{AC}\cong\overline{A'C'}$, $\angle BAC\cong\angle B'A'C'$. Isometries preserve lengths of geodesic segments and Riemannian angles. So $|AB|=|A'B'|$, $|AC|=|A'C'|$ (hyperbolic lengths). An isometry taking $\angle BAC=\overrightarrow{AB}\cup\overrightarrow{AC}$ to $\overrightarrow{A'B'}\cup\overrightarrow{A'C'}$ takes $A$, the only point where the union is not locally a smooth curve, to $A'$, so the angle $\theta$ between the initial velocities of the rays is the same at $A$ and at $A'$. Let $u,w$ be the unit initial velocities of $\overrightarrow{AB},\overrightarrow{AC}$, and $u',w'$ those of $\overrightarrow{A'B'},\overrightarrow{A'C'}$; $\langle u,w\rangle=\cos\theta=\langle u',w'\rangle$. So there is a linear isometry $T_A\mathbb H^2\to T_{A'}\mathbb H^2$ taking $u\mapsto u'$, $w\mapsto w'$. Since $\mathbb H^2$ is frame-homogeneous, there is an isometry $\varphi$ with this differential at $A$ and $\varphi(A)=A'$. It takes the ray $\overrightarrow{AB}$ to $\overrightarrow{A'B'}$, preserving distances from $A$, so $\varphi(B)=B'$, and similarly $\varphi(C)=C'$. So $\varphi(\angle ABC)=\angle A'B'C'$ and $\varphi(\angle ACB)=\angle A'C'B'$.
+
+**Hyperbolic parallel postulate.** Let $l$ be a line and $A\notin l$. In $\mathbb K^2$, $l$ is an open chord with endpoints $P\neq Q$ on the unit circle. The Euclidean lines $AP$ and $AQ$ are different, because $A$ is not on the line $PQ$. They determine two distinct chords through $A$. The Euclidean line $AP$ meets the line $PQ$ only at $P$, which is not in the open disk. So the chord on $AP$ has no common point with $l$; the same for $AQ$. So there are at least two distinct lines containing $A$ and parallel to $l$. $\blacksquare$

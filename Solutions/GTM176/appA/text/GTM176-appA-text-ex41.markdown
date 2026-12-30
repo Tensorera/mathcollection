@@ -1,0 +1,8 @@
+# GTM176 · Exercise A.41
+
+- **Statement:** [ch12-s14-the-tangent-bundle-and-vector-fields.tex](../../../../ConvertedLatex%28EN%29/GTM176/chapters/ch12-s14-the-tangent-bundle-and-vector-fields.tex)
+- **Status:** Solved
+
+**Tangent $\Rightarrow$ condition.** Let $X_p\in T_pM$ for $p\in M$ and $f|_ M=0$. With the inclusion $\iota$, $X_p=d\iota_p(v)$ for some $v\in T_pM$, and $X_pf=v(f\circ\iota)=v(0)=0$.
+
+**Condition $\Rightarrow$ tangent.** Suppose $X_p\notin T_pM$ for some $p\in M$. We construct $f\in C^\infty(\widetilde M)$ vanishing on $M$ with $X_pf\neq0$. A coordinate chart identifies a neighborhood $\widetilde U$ of $p$ in $\widetilde M$ with a (relatively) open subset of the half-space $\mathbb H^m\subseteq\mathbb R^m$, or of $\mathbb R^m$. $M\cap\widetilde U$ is an embedded submanifold, with or without boundary, of $\mathbb R^m$, since the inclusion $\widetilde U\hookrightarrow\mathbb R^m$ is an embedding. By Proposition A.22 there are smooth coordinates $(x^1,\dots,x^m)$ on a neighborhood $W$ of $p$ in $\mathbb R^m$ such that $M\cap W$ is $\lbrace x^{n+1}=\dots=x^m=0\rbrace$ or $\lbrace x^{n+1}=\dots=x^m=0,\ x^n\ge0\rbrace$, and we may choose $W$ with $W\cap\mathbb H^m\subseteq\widetilde U$. $T_pM$ is spanned by $\partial_1,\dots,\partial_n$. As $X_p\notin T_pM$, $X_px^j\neq0$ for some $j\gt n$. Let $\psi$ be a smooth bump function with compact support in $W$, $\psi=1$ near $p$. $f=\psi x^j$ on $W\cap\widetilde U$, $f=0$ elsewhere, is a smooth function on $\widetilde M$; it vanishes on $M$, as $x^j=0$ on $M\cap W$. $X_pf=X_px^j\neq0$, so $(Xf)|_ M\ne0$. $\blacksquare$
