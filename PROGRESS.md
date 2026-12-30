@@ -12,7 +12,7 @@
 | Astra (local) | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Proofreading on main | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
-| Solutions | 23 / 304 | 7.6% | 0 | 10 | 271 | 0 | 0 | 0 |
+| Solutions | 23 / 304 | 7.6% | 0 | 11 | 270 | 0 | 0 | 0 |
 | Chinese translation | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 
 ## Volumes
@@ -196,7 +196,7 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM168](ConvertedLatex%28EN%29/GTM168/) | Combinatorial Convexity and Algebraic Geometry | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM169](ConvertedLatex%28EN%29/GTM169/) | Matrix Analysis | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM170](ConvertedLatex%28EN%29/GTM170/) | Sheaf Theory | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
-| [GTM171](ConvertedLatex%28EN%29/GTM171/) | Riemannian Geometry | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
+| [GTM171](ConvertedLatex%28EN%29/GTM171/) | Riemannian Geometry | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
 | [GTM172](ConvertedLatex%28EN%29/GTM172/) | Classical Topics in Complex Function Theory | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
 | [GTM173](ConvertedLatex%28EN%29/GTM173/) | Graph Theory | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM174](ConvertedLatex%28EN%29/GTM174/) | Foundations of Real and Abstract Analysis | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
