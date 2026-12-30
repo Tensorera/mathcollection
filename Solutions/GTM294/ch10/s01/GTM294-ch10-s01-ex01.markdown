@@ -1,0 +1,53 @@
+# GTM294 · 10.1
+
+- **Statement:** [ch10-s01-ex01-exercises.tex](../../../../ConvertedLatex%28EN%29/GTM294/chapters/ch10-s01-ex01-exercises.tex)
+- **Status:** Partial
+- **Check:** the solution formulas were checked with SymPy; the Maple code was not run, because Maple is not available here
+
+**Status.** For each linear equation of Table 2.1 and for the nonlinear ones with a simple closed solution, we choose data for which a formula exists, state the formula, and give a Maple command. The formulas are verified; the scripts themselves have not been executed. The compressible Navier–Stokes equations are not treated.
+
+**Data and solutions.**
+
+1. Transport, $u_t+cu_x=f$ with constant $f$: $u(0,x)=u_0(x)$, $u=u_0(x-ct)+ft$.
+2. Burgers, $u_t+uu_x=0$, $u(0,x)=x$: $u=\frac x{1+t}$.
+3. Viscous Burgers, traveling wave: $u=1-\tanh\bigl(\frac{x-t}{2\varepsilon}\bigr)$ for $u(0,x)=1-\tanh\frac x{2\varepsilon}$.
+4. Heat, $u_t=u_{xx}$ on $(0,\pi)$, zero boundary values, $u(0,x)=\sin x$: $u=e^{-t}\sin x$.
+5. Wave, $u_{tt}=u_{xx}$, $u(0,x)=e^{-x^2}$, $u_t(0,x)=0$: $u=\frac12\bigl(e^{-(x+t)^2}+e^{-(x-t)^2}\bigr)$.
+6. Laplace on the unit square, $u(x,0)=\sin\pi x$, other sides zero: $u=\sin(\pi x)\frac{\sinh(\pi(1-y))}{\sinh\pi}$.
+7. KdV, $u_t-6uu_x+u_{xxx}=0$: the soliton $u=-\frac c2\mathop{\mathrm{sech}}^2\bigl(\frac{\sqrt c}2(x-ct)\bigr)$.
+8. Black–Scholes with $\delta=0$ and the terminal value $V(T,S)=S-K$ (a forward contract): $V=S-Ke^{-r(T-t)}$.
+9. Monge–Ampère, $\det H(u)=1$ in $\mathbb R^2$: $u=\frac12(x^2+y^2)$.
+10. Minimal surface: Scherk's surface $u=\log\frac{\cos x}{\cos y}$ on $|x|,|y|\lt \frac\pi2$.
+11. Plate, $\Delta^2u=1$ in the unit disk, clamped: $u=\frac{(1-x^2-y^2)^2}{64}$.
+12. Navier–Stokes, incompressible, without convection effects: plane Poiseuille flow $\mathbf u=(\frac{G}{2\mu}(1-y^2),0)$, $p=-Gx$ in $|y|\lt 1$, no-slip walls.
+13. Maxwell without sources: $\boldsymbol E=(0,\cos(x-t),0)$, $\boldsymbol B=(0,0,\cos(x-t))$.
+14. Schrödinger, free particle with $V=0$: $\psi=e^{i(kx-\hbar k^2t/2m)}$.
+
+**Maple.**
+
+```maple
+with(PDEtools):
+pde1 := diff(u(t,x),t) + c*diff(u(t,x),x) = f:
+pdsolve([pde1, u(0,x) = u0(x)]);
+pde2 := diff(u(t,x),t) + u(t,x)*diff(u(t,x),x) = 0:
+pdsolve([pde2, u(0,x) = x]);
+pde4 := diff(u(t,x),t) = diff(u(t,x),x,x):
+pdsolve([pde4, u(t,0) = 0, u(t,Pi) = 0, u(0,x) = sin(x)], u(t,x));
+pde5 := diff(u(t,x),t,t) = diff(u(t,x),x,x):
+pdsolve([pde5, u(0,x) = exp(-x^2), D[1](u)(0,x) = 0]);
+pde6 := diff(u(x,y),x,x) + diff(u(x,y),y,y) = 0:
+pdsolve([pde6, u(x,0) = sin(Pi*x), u(x,1) = 0, u(0,y) = 0, u(1,y) = 0], u(x,y));
+# For the remaining equations insert the formula and test it:
+burg := u(t,x) = 1 - tanh((x-t)/(2*e)):
+pdetest(burg, diff(u(t,x),t) + u(t,x)*diff(u(t,x),x) = e*diff(u(t,x),x,x));
+kdv := u(t,x) = -c/2*sech(sqrt(c)/2*(x-c*t))^2:
+pdetest(kdv, diff(u(t,x),t) - 6*u(t,x)*diff(u(t,x),x) + diff(u(t,x),x,x,x) = 0);
+bs := V(t,S) = S - K*exp(-r*(T-t)):
+pdetest(bs, diff(V(t,S),t) + s^2*S^2/2*diff(V(t,S),S,S) + r*S*diff(V(t,S),S) - r*V(t,S) = 0);
+scherk := u(x,y) = log(cos(x)/cos(y)):
+pdetest(scherk, (1+diff(u(x,y),y)^2)*diff(u(x,y),x,x)
+  - 2*diff(u(x,y),x)*diff(u(x,y),y)*diff(u(x,y),x,y)
+  + (1+diff(u(x,y),x)^2)*diff(u(x,y),y,y) = 0);
+plate := (1-x^2-y^2)^2/64:
+simplify(diff(plate,x$4) + 2\ast diff(plate,x$2,y$2) + diff(plate,y$4));  # 1
+```

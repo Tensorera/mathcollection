@@ -1,0 +1,57 @@
+# GTM294 · 9.17
+
+- **Statement:** [ch09-s09-ex01-exercises.tex](../../../../ConvertedLatex%28EN%29/GTM294/chapters/ch09-s09-ex01-exercises.tex)
+- **Status:** Solved
+- **Statement issue:** In the last integral of Theorem 9.60 the first term must be the third derivative $\dddot u$ (the regularity $u\in H^3((0,T),L_2)$ is assumed for this); with $\ddot u$ the dimensions do not match.
+
+**Setting.** $\Omega$ is bounded and convex, $a(u,v)=\int_\Omega\nabla u\nabla v$, $V_h\subset H_0^1(\Omega)$ the linear finite elements, $\tau=\Delta t$, $t^k=k\tau$. The solution satisfies $(\dot u,\chi)+a(u,\chi)=(f,\chi)$, and the scheme is
+
+```math
+(D^-U^k,\chi)+a\bigl(\tfrac12(U^k+U^{k-1}),\chi\bigr)=(f(t^{k-1/2}),\chi)\quad(\chi\in V_h),\qquad D^-U^k=\tfrac1\tau(U^k-U^{k-1}),\quad U^0=u_{0,h} .
+```
+
+We write $\Vert \cdot\Vert$ for the norm of $L_2(\Omega)$, $u^k=u(t^k)$, and prove
+
+```math
+\|U^k-u^k\|\le ch^2\Bigl\{\|u_0\|_{H^2}+\int_0^{t^k}\|\dot u\|_{H^2}ds\Bigr\}+c\tau^2\int_0^{t^k}\bigl(\|\dddot u(s)\|+\|\Delta\ddot u(s)\|\bigr)ds .
+```
+
+**Splitting.** Let $R_h\colon H_0^1(\Omega)\to V_h$ be the Ritz projection, $a(R_hv-v,\chi)=0$ for $\chi\in V_h$. By the $L_2$-estimate of Aubin–Nitsche (Theorem 9.32), $\Vert v-R_hv\Vert \le ch^2\Vert v\Vert _{H^2}$ for $v\in H^2\cap H_0^1$. Write $U^k-u^k=\theta^k+\varrho^k$ with $\theta^k=U^k-R_hu^k\in V_h$ and $\varrho^k=R_hu^k-u^k$. Then
+
+```math
+\|\varrho^k\|\le ch^2\|u^k\|_{H^2}\le ch^2\Bigl(\|u_0\|_{H^2}+\int_0^{t^k}\|\dot u\|_{H^2}ds\Bigr) .
+```
+
+**Equation for $\theta$.** Using the scheme, the definition of $R_h$, and the equation for $u$ at $t^{k-1/2}$, for $\chi\in V_h$
+
+```math
+(D^-\theta^k,\chi)+a\bigl(\tfrac12(\theta^k+\theta^{k-1}),\chi\bigr)=(\dot u(t^{k-1/2})-R_hD^-u^k,\chi)+a\bigl(u(t^{k-1/2})-\tfrac12(u^k+u^{k-1}),\chi\bigr)=(\omega^k,\chi),
+```
+
+where, since $a(v,\chi)=(-\Delta v,\chi)$ for $v\in H^2\cap H_0^1$, $\omega^k=\omega^k_1+\omega_2^k+\omega_3^k$ with
+
+```math
+\omega_1^k=(I-R_h)D^-u^k,\qquad\omega_2^k=\dot u(t^{k-1/2})-D^-u^k,\qquad\omega_3^k=-\Delta\bigl(u(t^{k-1/2})-\tfrac12(u^k+u^{k-1})\bigr) .
+```
+
+**Stability.** Take $\chi=\frac12(\theta^k+\theta^{k-1})$. Since $a(\chi,\chi)\ge0$, $\frac1{2\tau}(\Vert \theta^k\Vert ^2-\Vert \theta^{k-1}\Vert ^2)\le\frac12\Vert \omega^k\Vert (\Vert \theta^k\Vert +\Vert \theta^{k-1}\Vert )$. Dividing, $\Vert \theta^k\Vert \le\Vert \theta^{k-1}\Vert +\tau\Vert \omega^k\Vert$, and
+
+```math
+\|\theta^k\|\le\|\theta^0\|+\tau\sum_{j=1}^k\|\omega^j\| .
+```
+
+**The terms.** *Start.* $\Vert \theta^0\Vert \le\Vert u_{0,h}-u_0\Vert +\Vert u_0-R_hu_0\Vert \le ch^2\Vert u_0\Vert _{H^2}$ by (9.64).
+
+*$\omega_1$.* $\tau\Vert \omega_1^j\Vert =\bigl\Vert (I-R_h)\int_{t^{j-1}}^{t^j}\dot u\thinspace ds\bigr\Vert \le ch^2\int_{t^{j-1}}^{t^j}\Vert \dot u\Vert _{H^2}ds$.
+
+*$\omega_2$.* By Taylor's formula with integral remainder about $m=t^{j-1/2}$ (Exercise 9.19, $n=2$),
+
+```math
+u^j-u^{j-1}=\tau\dot u(m)+\tfrac12\int_m^{t^j}(t^j-s)^2\dddot u(s)ds+\tfrac12\int_{t^{j-1}}^m(s-t^{j-1})^2\dddot u(s)ds,
+```
+
+since the terms with $\ddot u(m)$ cancel. The weights are at most $\frac{\tau^2}4$, so $\tau\Vert \omega_2^j\Vert \le\frac{\tau^2}8\int_{t^{j-1}}^{t^j}\Vert \dddot u\Vert ds$.
+
+*$\omega_3$.* In the same way with $n=1$, $\frac12(u^j+u^{j-1})-u(m)=\frac12\int_m^{t^j}(t^j-s)\ddot u(s)ds+\frac12\int_{t^{j-1}}^m(s-t^{j-1})\ddot u(s)ds$. Apply $\Delta$: $\tau\Vert \omega_3^j\Vert \le\frac{\tau^2}4\int_{t^{j-1}}^{t^j}\Vert \Delta\ddot u\Vert ds$.
+
+Summing over $j\le k$ bounds $\Vert \theta^k\Vert$ by the right side of the claim, and $\Vert U^k-u^k\Vert \le\Vert \theta^k\Vert +\Vert \varrho^k\Vert$. $\square$

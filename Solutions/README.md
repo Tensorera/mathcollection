@@ -22,7 +22,8 @@ Worked solutions to exercises of the volumes in this repository. They are origin
 | [GTM092](GTM092/README.md) | Sequences and Series in Banach Spaces | 89 | 82 | 7 | 0 | 0 | — |
 | [GTM172](GTM172/README.md) | Classical Topics in Complex Function Theory | 32 | 29 | 3 | 0 | 0 | — |
 | [GTM275](GTM275/README.md) | Differential Geometry: Connections, Curvature, and Characteristic Classes | 146 | 146 | 0 | 0 | 0 | — |
-| **Total** | | 1477 | 1422 | 38 | 0 | 17 | 159 |
+| [GTM294](GTM294/README.md) | Partial Differential Equations | 131 | 129 | 2 | 0 | 0 | — |
+| **Total** | | 1608 | 1551 | 40 | 0 | 17 | 159 |
 
 ## Layout
 

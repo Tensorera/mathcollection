@@ -1,0 +1,62 @@
+# GTM294 · 10.2
+
+- **Statement:** [ch10-s01-ex01-exercises.tex](../../../../ConvertedLatex%28EN%29/GTM294/chapters/ch10-s01-ex01-exercises.tex)
+- **Status:** Partial
+- **Check:** the program below was run; its output is quoted. Worksheet 10.5 needs Maple and was not run, so the comparison with it is missing
+
+We solve $u_t-u_{xx}=f$ on $(0,1)$, $0\lt t\le1$, with $u(t,0)=u(t,1)=0$ and $u(0,x)=u_0(x)$. As a test take $u(t,x)=\cos(t)\sin(\pi x)$, so $f=(-\sin t+\pi^2\cos t)\sin\pi x$.
+
+**Schemes.** On the grid $x_i=ih$, $h=\frac1{N+1}$, with time step $\tau$ and the Crank–Nicolson method:
+
+- *Finite differences:* $\bigl(I+\frac\tau2A_h\bigr)U^k=\bigl(I-\frac\tau2A_h\bigr)U^{k-1}+\tau f(t^{k-1/2},x_i)$ with $A_h=\frac1{h^2}\mathop{\mathrm{tridiag}}(-1,2,-1)$.
+- *Linear finite elements:* $\bigl(M+\frac\tau2S\bigr)U^k=\bigl(M-\frac\tau2S\bigr)U^{k-1}+\tau F^{k-1/2}$ with the mass matrix $M=\frac h6\mathop{\mathrm{tridiag}}(1,4,1)$, the stiffness matrix $S=\frac1h\mathop{\mathrm{tridiag}}(-1,2,-1)$, and $F=M\thinspace f(t^{k-1/2},x_i)$, that is, $f$ replaced by its interpolant.
+
+Both lead to a tridiagonal system in each step, which costs $O(N)$ operations.
+
+```python
+import numpy as np, time
+from scipy.linalg import solve_banded
+
+def tri(l, d, n):
+    b = np.zeros((3, n)); b[0, 1:] = l; b[1] = d; b[2, :-1] = l
+    return b
+
+def mul(l, d, u):
+    r = d * u; r[1:] += l * u[:-1]; r[:-1] += l * u[1:]
+    return r
+
+def run(N, K, fem):
+    h, tau = 1 / (N + 1), 1 / K
+    x = h * np.arange(1, N + 1)
+    ml, md = (h / 6, 4 * h / 6) if fem else (0.0, h)   # mass (lumped for FD)
+    sl, sd = -1 / h, 2 / h                             # stiffness
+    B = tri(ml + tau / 2 * sl, md + tau / 2 * sd, N)
+    u = np.sin(np.pi * x)
+    for k in range(1, K + 1):
+        t = (k - 0.5) * tau
+        f = (-np.sin(t) + np.pi**2 * np.cos(t)) * np.sin(np.pi * x)
+        rhs = mul(ml - tau / 2 * sl, md - tau / 2 * sd, u) + tau * mul(ml, md, f)
+        u = solve_banded((1, 1), B, rhs)
+    return np.sqrt(h * np.sum((u - np.cos(1) * np.sin(np.pi * x))**2))
+
+for N in (19, 39, 79, 159, 319):
+    out = []
+    for fem in (False, True):
+        s = time.perf_counter(); e = run(N, N + 1, fem)
+        out += [e, 1000 * (time.perf_counter() - s)]
+    print("%4d  FD %.2e %6.1f ms   FE %.2e %6.1f ms" % (N, *out))
+```
+
+(With the lumped mass $h$ in place of $M$, the finite element system is the finite difference system multiplied by $h$, compare Exercise 9.3. So one program serves for both.)
+
+**Output.**
+
+```text
+  19  FD 1.03e-03    5.6 ms   FE 7.68e-04    1.4 ms
+  39  FD 2.58e-04    1.0 ms   FE 1.92e-04    1.1 ms
+  79  FD 6.45e-05    2.1 ms   FE 4.81e-05    2.0 ms
+ 159  FD 1.61e-05    4.3 ms   FE 1.20e-05    4.2 ms
+ 319  FD 4.03e-06    9.6 ms   FE 3.00e-06    9.7 ms
+```
+
+Both errors fall by the factor $4$ when $h$ and $\tau$ are halved, as expected for a method of second order in space and time. The runtimes of the two methods are practically the same, because the systems have the same structure; the finite element method only needs one more multiplication by a tridiagonal matrix.

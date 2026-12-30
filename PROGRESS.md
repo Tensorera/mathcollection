@@ -12,7 +12,7 @@
 | Astra (local) | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Proofreading on main | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
-| Solutions | 10 / 304 | 3.3% | 0 | 8 | 286 | 0 | 0 | 0 |
+| Solutions | 10 / 304 | 3.3% | 0 | 9 | 285 | 0 | 0 | 0 |
 | Chinese translation | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 
 ## Volumes
@@ -319,7 +319,7 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM291](ConvertedLatex%28EN%29/GTM291/) | Mathematical Logic | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM292](ConvertedLatex%28EN%29/GTM292/) | Random Walk, Brownian Motion, and Martingales | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM293](ConvertedLatex%28EN%29/GTM293/) | Stationary Processes and Discrete Parameter Markov Processes | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
-| [GTM294](ConvertedLatex%28EN%29/GTM294/) | Partial Differential Equations | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
+| [GTM294](ConvertedLatex%28EN%29/GTM294/) | Partial Differential Equations | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
 | [GTM295](ConvertedLatex%28EN%29/GTM295/) | Measure Theory, Probability, and Stochastic Processes | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM296](ConvertedLatex%28EN%29/GTM296/) | Drinfeld Modules | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM297](ConvertedLatex%28EN%29/GTM297/) | Random Walks on Infinite Groups | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
