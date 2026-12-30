@@ -52,3 +52,17 @@ Use `pending`, `active`, `partial`, `done`, `blocked`, `paused`, or `na`. Reserv
 - Mark `exercises` complete after verifying the problem boundaries and archiving the statements. Track `solutions` and `translation` independently.
 
 Run `python3 scripts/progress.py` at the repository root and include both progress files in your PR. If the table conflicts, reconcile the CSV against the latest main branch first, then regenerate the Markdown. Never commit local Astra logs or status files.
+
+## Keep only referenced graphics
+
+After replacing a diagram with editable LaTeX, check the entire volume for remaining references. Keep graphics shared by other sections. Do not use the OCR manifest as a list of assets to publish.
+
+Run the inventory at the repository root. The second command moves unused files into an external archive. Choose a fresh archive directory for each batch.
+
+```bash
+python3 scripts/prune_images.py 'ConvertedLatex(EN)/GTM211'
+python3 scripts/prune_images.py 'ConvertedLatex(EN)/GTM211' --archive ../archive-GTM211
+bash build.sh GTM211
+```
+
+Check the build and the rendered diagrams. Include unused image deletions with the source changes. Apply the cleanup to the merged sources even if a working draft has already been pruned. Keep raw scans and OCR caches outside this repository.
