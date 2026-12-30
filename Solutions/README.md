@@ -32,7 +32,8 @@ Worked solutions to exercises of the volumes in this repository. They are origin
 | [GTM042](GTM042/README.md) | Linear Representations of Finite Groups | 130 | 130 | 0 | 0 | 0 | — |
 | [GTM203](GTM203/README.md) | The Symmetric Group | 100 | 100 | 0 | 0 | 0 | — |
 | [GTM039](GTM039/README.md) | An Invitation to C∗-Algebras | 38 | 38 | 0 | 0 | 0 | — |
-| **Total** | | 2489 | 2432 | 40 | 0 | 17 | 159 |
+| [GTM115](GTM115/README.md) | Differential Geometry: Manifolds, Curves, and Surfaces | 154 | 154 | 0 | 0 | 0 | — |
+| **Total** | | 2643 | 2586 | 40 | 0 | 17 | 159 |
 
 ## Layout
 

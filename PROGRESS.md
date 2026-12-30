@@ -12,7 +12,7 @@
 | Astra (local) | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Proofreading on main | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
-| Solutions | 19 / 304 | 6.2% | 0 | 9 | 276 | 0 | 0 | 0 |
+| Solutions | 20 / 304 | 6.6% | 0 | 9 | 275 | 0 | 0 | 0 |
 | Chinese translation | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 
 ## Volumes
@@ -140,7 +140,7 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM112](ConvertedLatex%28EN%29/GTM112/) | Elliptic Functions | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM113](ConvertedLatex%28EN%29/GTM113/) | Brownian Motion and Stochastic Calculus | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM114](ConvertedLatex%28EN%29/GTM114/) | A Course in Number Theory and Cryptography | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
-| [GTM115](ConvertedLatex%28EN%29/GTM115/) | Differential Geometry: Manifolds, Curves, and Surfaces | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
+| [GTM115](ConvertedLatex%28EN%29/GTM115/) | Differential Geometry: Manifolds, Curves, and Surfaces | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM116](ConvertedLatex%28EN%29/GTM116/) | Measure and Integral | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | — |
 | [GTM117](ConvertedLatex%28EN%29/GTM117/) | Algebraic Groups and Class Fields | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | — |
 | [GTM118](ConvertedLatex%28EN%29/GTM118/) | Analysis Now | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
