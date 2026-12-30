@@ -40,7 +40,8 @@ Worked solutions to exercises of the volumes in this repository. They are origin
 | [GTM171](GTM171/README.md) | Riemannian Geometry | 306 | 305 | 1 | 0 | 0 | — |
 | [GTM081](GTM081/README.md) | Lectures on Riemann Surfaces | 105 | 105 | 0 | 0 | 0 | — |
 | [GTM177](GTM177/README.md) | Analytic Number Theory | 28 | 28 | 0 | 0 | 0 | — |
-| **Total** | | 4070 | 4011 | 42 | 0 | 17 | 159 |
+| [GTM209](GTM209/README.md) | A Short Course on Spectral Theory | 169 | 169 | 0 | 0 | 0 | — |
+| **Total** | | 4239 | 4180 | 42 | 0 | 17 | 159 |
 
 ## Layout
 

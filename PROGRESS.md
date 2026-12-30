@@ -12,7 +12,7 @@
 | Astra (local) | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Proofreading on main | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
-| Solutions | 25 / 304 | 8.2% | 0 | 11 | 268 | 0 | 0 | 0 |
+| Solutions | 26 / 304 | 8.6% | 0 | 11 | 267 | 0 | 0 | 0 |
 | Chinese translation | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 
 ## Volumes
@@ -234,7 +234,7 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM206](ConvertedLatex%28EN%29/GTM206/) | Problems in Analytic Number Theory | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM207](ConvertedLatex%28EN%29/GTM207/) | Algebraic Graph Theory | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM208](ConvertedLatex%28EN%29/GTM208/) | Analysis for Applied Mathematics | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
-| [GTM209](ConvertedLatex%28EN%29/GTM209/) | A Short Course on Spectral Theory | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
+| [GTM209](ConvertedLatex%28EN%29/GTM209/) | A Short Course on Spectral Theory | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM210](ConvertedLatex%28EN%29/GTM210/) | Number Theory in Function Fields | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM211](ConvertedLatex%28EN%29/GTM211/) | Algebra | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM212](ConvertedLatex%28EN%29/GTM212/) | Lectures on Discrete Geometry | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
