@@ -1,0 +1,26 @@
+# GTM230 · 5.5.5
+
+- **Statement:** [ch05-s04-ex01-exercises.tex](../../../../ConvertedLatex%28EN%29/GTM230/chapters/ch05-s04-ex01-exercises.tex)
+- **Status:** Solved
+
+Write $\pi=\hat\pi$; $(\pi)_ i\gt 0$ for all $i$, and $R_i=-(\mathbf Q)_ {ii}$. (If $\sharp \mathbb S=1$ everything is trivial, so let all $R_i\gt 0$.)
+
+**(a)** That $\mathbf P(t)^\top$ is a transition probability with $\pi\mathbf P(t)^\top=\pi$ is Exercise 2.4.1(a) for $\mathbf P(t)$. The semigroup property follows from $(\mathbf P(s)^\top\mathbf P(t)^\top)_ {ij}=\frac1{(\pi)_ i}\sum_k(\pi)_ j(\mathbf P(t))_ {jk}(\mathbf P(s))_ {ki}=(\mathbf P(s+t)^\top)_ {ij}$.
+
+*It is the semigroup determined by $\mathbf Q^\top$.* The process with $Q$-matrix $\mathbf Q$ does not explode, and $(\mathbf P(t))_ {ij}=\sum_{n\ge0}p^{(n)}_ t(i,j)$, where $p_t^{(n)}(i,j)$ is the probability to be at $j$ at time $t$ after exactly $n$ jumps:
+
+```math
+p_t^{(n)}(i,j)=\sum_{i=j_0,j_1,\dots,j_n=j\atop j_{m-1}\ne j_m}\int_{\substack{s_0+\dots+s_n=t\\s_m>0}}\prod_{m=1}^n(\mathbf Q)_{j_{m-1}j_m}\exp\Bigl(-\sum_{m=0}^nR_{j_m}s_m\Bigr)ds .
+```
+
+Define $\tilde p^{(n)}_ t$ in the same way with $\mathbf Q^\top$; the diagonal of $\mathbf Q^\top$ is that of $\mathbf Q$. Since $(\pi)_ {j_0}\prod_m(\mathbf Q)_ {j_{m-1}j_m}=(\pi)_ {j_n}\prod_m(\mathbf Q^\top)_ {j_mj_{m-1}}$, reversing the order of the states and holding times gives $(\pi)_ ip_t^{(n)}(i,j)=(\pi)_ j\tilde p_t^{(n)}(j,i)$. Sum over $n$:
+
+```math
+\sum_n\tilde p_t^{(n)}(j,i)=\frac{(\pi)_i(\mathbf P(t))_{ij}}{(\pi)_j}=(\mathbf P(t)^\top)_{ji}.
+```
+
+Let $r_j=\sum_{k\ne j}(\mathbf Q^\top)_ {jk}$. The total mass of $\tilde p_t(j,\cdot)$ is $1$. If $r_j\gt R_j$ or $r_j\lt R_j$ for some $j$, then we would have a contradiction as follows. First, $r_j\le R_j$: by Fatou's lemma, $r_j\le\varliminf_{t\to0}\frac1t\sum_{k\ne j}(\mathbf P(t)^\top)_ {jk}=\lim\frac{1-(\mathbf P(t))_ {jj}}t=R_j$. Then $\tilde p$ describes a jump process which at each jump from $k$ is killed with probability $1-r_k/R_k$. If $r_j\lt R_j$, a process started at $j$ is killed before time $t$ with positive probability, so the total mass would be less than $1$. Hence $r_j=R_j$ for all $j$: $\mathbf Q^\top$ is a $Q$-matrix, the corresponding process does not explode (the mass is $1$), and its semigroup is $\mathbf P(t)^\top$.
+
+**(b)** With $s_m=t_n-t_{n-m}$, the right side is $P(X(s_m)=j_{n-m},0\le m\le n)=(\pi)_ {j_n}\prod_{m=1}^n(\mathbf P(t_m-t_{m-1}))_ {j_mj_{m-1}}$. By the definition of the adjoint, $(\pi)_ {j_m}(\mathbf P(t))_ {j_mj_{m-1}}=(\pi)_ {j_{m-1}}(\mathbf P(t)^\top)_ {j_{m-1}j_m}$. Applying this for $m=n,n-1,\dots,1$ gives $(\pi)_ {j_0}\prod_m(\mathbf P(t_m-t_{m-1})^\top)_ {j_{m-1}j_m}$, which is the left side.
+
+**(c)** $(\mathbf P^\top)_ {ij}\ge0$ and $\sum_j(\mathbf P^\top)_ {ij}=\frac1{R_i}\sum_{j\ne i}(\mathbf Q^\top)_ {ij}=1$ by (a). Moreover $(\mathbf R(\mathbf P^\top-\mathbf I))_ {ij}=(\mathbf Q^\top)_ {ij}$ for $j\ne i$, and it is $-R_i=(\mathbf Q^\top)_ {ii}$ for $j=i$. $\blacksquare$

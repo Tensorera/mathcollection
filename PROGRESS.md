@@ -12,7 +12,7 @@
 | Astra (local) | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Proofreading on main | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
-| Solutions | 12 / 304 | 3.9% | 0 | 9 | 283 | 0 | 0 | 0 |
+| Solutions | 13 / 304 | 4.3% | 0 | 9 | 282 | 0 | 0 | 0 |
 | Chinese translation | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 
 ## Volumes
@@ -255,7 +255,7 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM227](ConvertedLatex%28EN%29/GTM227/) | Combinatorial Commutative Algebra | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM228](ConvertedLatex%28EN%29/GTM228/) | A First Course in Modular Forms | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM229](ConvertedLatex%28EN%29/GTM229/) | The Geometry of Syzygies | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
-| [GTM230](ConvertedLatex%28EN%29/GTM230/) | An Introduction to Markov Processes | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
+| [GTM230](ConvertedLatex%28EN%29/GTM230/) | An Introduction to Markov Processes | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM231](ConvertedLatex%28EN%29/GTM231/) | Combinatorics of Coxeter Groups | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM232](ConvertedLatex%28EN%29/GTM232/) | An Introduction to Number Theory | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM233](ConvertedLatex%28EN%29/GTM233/) | Topics in Banach Space Theory | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
