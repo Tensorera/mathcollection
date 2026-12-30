@@ -12,7 +12,7 @@
 | Astra (local) | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Proofreading on main | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
-| Solutions | 13 / 304 | 4.3% | 0 | 9 | 282 | 0 | 0 | 0 |
+| Solutions | 14 / 304 | 4.6% | 0 | 9 | 281 | 0 | 0 | 0 |
 | Chinese translation | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 
 ## Volumes
@@ -262,7 +262,7 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM234](ConvertedLatex%28EN%29/GTM234/) | Analysis and Probability Wavelets, Signals, Fractals | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM235](ConvertedLatex%28EN%29/GTM235/) | Compact Lie Groups | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM236](ConvertedLatex%28EN%29/GTM236/) | Bounded Analytic Functions | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
-| [GTM237](ConvertedLatex%28EN%29/GTM237/) | An Introduction to Operators on the Hardy-Hilbert Space | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
+| [GTM237](ConvertedLatex%28EN%29/GTM237/) | An Introduction to Operators on the Hardy-Hilbert Space | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM238](ConvertedLatex%28EN%29/GTM238/) | A Course in Enumeration | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM239](ConvertedLatex%28EN%29/GTM239/) | Number Theory I | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM240](ConvertedLatex%28EN%29/GTM240/) | Number Theory II | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
