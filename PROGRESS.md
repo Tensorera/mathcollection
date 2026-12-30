@@ -12,7 +12,7 @@
 | Astra (local) | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Proofreading on main | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
-| Solutions | 24 / 304 | 7.9% | 0 | 11 | 269 | 0 | 0 | 0 |
+| Solutions | 25 / 304 | 8.2% | 0 | 11 | 268 | 0 | 0 | 0 |
 | Chinese translation | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 
 ## Volumes
@@ -202,7 +202,7 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM174](ConvertedLatex%28EN%29/GTM174/) | Foundations of Real and Abstract Analysis | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM175](ConvertedLatex%28EN%29/GTM175/) | An Introduction to Knot Theory | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM176](ConvertedLatex%28EN%29/GTM176/) | Introduction to Riemannian Manifolds | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
-| [GTM177](ConvertedLatex%28EN%29/GTM177/) | Analytic Number Theory | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
+| [GTM177](ConvertedLatex%28EN%29/GTM177/) | Analytic Number Theory | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM178](ConvertedLatex%28EN%29/GTM178/) | Nonsmooth Analysis and Control Theory | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM179](ConvertedLatex%28EN%29/GTM179/) | Banach Algebra Techniques in Operator Theory | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM180](ConvertedLatex%28EN%29/GTM180/) | A Course on Borel Sets | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |

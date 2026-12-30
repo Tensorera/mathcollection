@@ -1,0 +1,41 @@
+# GTM177 · Exercise III.4
+
+- **Statement:** [ch03-ex01-problems-for-chapter-iii.tex](../../../ConvertedLatex%28EN%29/GTM177/chapters/ch03-ex01-problems-for-chapter-iii.tex)
+- **Status:** Solved
+- **Statement issue:** δ has to be bounded: for δ≥720000, √δ/1200≥√2/2 and every point of the plane is that near to a lattice point. For δ≤16 the construction gives √δ/16.
+
+**Idea.** The curve is a polygon with rounded corners, whose sides are halfway between lattice lines.
+
+**Directions.** For $v,v'\in\mathbb Z^2$ let $[v,v']$ denote the determinant. We start with the cyclic sequence $(1,0),(0,1),(-1,0),(0,-1)$ of vectors, whose neighbors satisfy $[v,v']=1$. We say that a pair $(v,v')$ of neighbors is *good* if
+
+```math
+|v|\,|v'|\max(|v|,|v'|)\geq\frac4\delta .
+```
+
+If $(v,v')$ is not good, we insert $v+v'$ between $v$ and $v'$; $[v,v+v']=[v+v',v']=1$. As the angles between neighbors are at most $\frac\pi2$, $|v+v'|^2\geq|v|^2+|v'|^2$, so the lengths grow, and after finitely many steps all pairs are good. We do this in the same way in all four quadrants, so that the final sequence $v_1,\ldots,v_M$ (cyclic, in counterclockwise order) is invariant under $v\mapsto-v$.
+
+*Bound.* If $(v,v')$ is not good and $a=\max(|v|,|v'|)$, then $a^2\lt \frac4\delta$ (the other length is $\geq1$), and $|v+v'|\leq2a\lt \frac4{\sqrt\delta}$. Let $\delta\leq16$. Then all $|v_i|\leq L:=\frac4{\sqrt\delta}$.
+
+**The polygon.** We look for corners $c_1,\ldots,c_M$, $c_i$ between the sides with the directions $v_i$ and $v_{i+1}$, with
+
+```math
+c_i\in\tfrac12(v_i+v_{i+1})+\mathbb Z^2,\qquad c_i-c_{i-1}=n_iv_i,\ n_i>0 .
+```
+
+$[v_{i-1},v_i]=[v_i,v_{i+1}]=1$ implies $[v_i,v_{i-1}+v_{i+1}]=0$, so $v_{i-1}+v_{i+1}=k_iv_i$ with $k_i\in\mathbb Z$. So $\frac12(v_{i+1}-v_{i-1})=\frac{k_i}2v_i-v_{i-1}\in\frac{k_i}2v_i+\mathbb Z^2$. So if $c_{i-1}$ satisfies the condition, then $c_i=c_{i-1}+n_iv_i$ satisfies it for every $n_i\in\frac{k_i}2+\mathbb Z$. We choose these $n_i$ positive and large, and equal for opposite vectors $v_i$ and $-v_i$ (which have the same $k_i$). Then $\sum n_iv_i=0$, and the polygon closes. It is convex, as the directions of its sides turn once around.
+
+**Rounding.** At the corner $c$ between $v=v_i$ and $v'=v_{i+1}$ with the angle $\varphi$, $0\lt \varphi\leq\frac\pi2$, $\sin\varphi=\frac1{|v||v'|}$, we replace the corner by the arc of radius $\frac1\delta$ which is tangent to both sides. The points of contact have the distance
+
+```math
+T=\frac1\delta\tan\frac\varphi2\leq\frac{\sin\varphi}\delta=\frac1{\delta|v||v'|}
+```
+
+from $c$. The sides are longer than $2T$ if the $n_i$ are large. The result is a closed convex curve consisting of segments and arcs with curvature $\delta$. (If one wants a curve of class $C^2$, use slightly larger radii and smooth the curvature function; this changes the curve as little as we like.)
+
+**Distance from the lattice.** The lines parallel to $v$ through lattice points have the distance $\frac1{|v|}$ from one another, as $v$ is primitive. A side with the direction $v_i$ is on the line through $c_i$, halfway between two such lines, so its distance from the lattice is at least $\frac1{2|v_i|}\geq\frac1{2L}$.
+
+The arc at the corner $c$ is contained in the triangle with the vertices $c-Tv/|v|$, $c$, $c+Tv'/|v'|$. We use the basis $v,v'$ of $\mathbb Z^2$, with the coordinates $(\xi,\eta)$, and assume $c=(\frac12,\frac12)$. Suppose that $|v'|\geq|v|$; the other case is symmetric. As the pair is good, $\frac T{|v'|}\leq\frac1{\delta|v||v'|^2}\leq\frac14$. So on the triangle $\frac12\leq\eta\leq\frac34$. So its points have at least the distance $\frac14\cdot\frac1{|v|}\geq\frac1{4L}$ from all lattice lines $\eta\in\mathbb Z$, which contain all lattice points.
+
+So for $\delta\leq16$ all points of the curve have at least the distance $\frac1{4L}=\frac{\sqrt\delta}{16}\gt \frac{\sqrt\delta}{1200}$ from all lattice points.
+
+**$16\lt \delta\leq700000$.** The circle with center $(\frac12,\frac12)$ and radius $\frac1\delta$ has the distance $\frac{\sqrt2}2-\frac1\delta$ from the lattice. For $\delta\leq400000$ this is more than $0.64\gt 0.53\gt \frac{\sqrt\delta}{1200}$, and for $400000\lt \delta\leq700000$ it is more than $0.7071\gt 0.698\gt \frac{\sqrt\delta}{1200}$. $\blacksquare$
