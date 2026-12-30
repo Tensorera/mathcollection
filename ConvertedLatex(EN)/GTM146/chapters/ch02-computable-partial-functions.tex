@@ -1,0 +1,82 @@
+\chapter{Computable Partial Functions}
+% Source PDF p. 29
+
+As you may have discovered while doing the exercises at the end of Chapter 1, designing Turing machines to perform particular tasks can be quite an addictive activity. However, that activity is not the object of this book, which is to investigate the theory, rather than the practice, of computation. That investigation is based upon the notion of a partial function computed by a Turing machine, to which we now turn our attention.
+
+Let $\mathcal{M} \equiv (\mathcal{Q}, \delta, q_0, q_F)$ be a Turing machine with tape alphabet $Y$ and input alphabet $X$, and let $S$ be a subset of $X^*$. We define as follows the partial function $\varphi: S \to X^*$ computed by $\mathcal{M}$: if $\mathcal{M}$ completes a computation on the input $s \in S$, then $\varphi(s)$ is the output of that computation; otherwise, $\varphi(s)$ is undefined.
+
+For example, consider the computation of the addition function
+
+\[
+\mathbf{plus}: \mathbf{N} ^{2} \rightarrow \mathbf{N},
+\]
+
+defined by
+
+\[
+\mathbf{plus} (m, n) \equiv m + n.
+\]
+
+We first identify the natural number n with its unary representation $\lceil n\rceil$ —a string of $n+1$ terms each equal to 1.\footnote[1]{Normally we shall not distinguish between a natural number n and its unary representation $\lceil n \rceil$. However, there are situations, such as the proof of Theorem (2.8), where we make that distinction in order to avoid confusion.} We then identify the pair $(m,n)$ of natural numbers with the string $\lceil m\rceil0\lceil n\rceil$ in $1\{1\}^{*}01\{1\}^{*}$. Thus
+
+\[
+\mathbf{N} \text{ is identified with } 1 \{1 \} ^{*},
+\]
+
+\[
+\mathbf{N} ^{2} \text{ is identified with } 1 \{1 \} ^{*} 01 \{1 \} ^{*}.
+\]
+
+The computation of plus will be carried out using a binary Turing machine M—that is, a Turing machine with input alphabet $\{0,1\}$ and tape alphabet $\{0,1,B\}$; plus will be the total partial function from $1\{1\}^{*}01\{1\}^{*}$ to $\{0,1\}^{*}$ computed by M, and will have values in $1\{1\}^{*}$.
+
+Here is a high-level description of the behaviour of $\mathcal{M}$ when the initial configuration is $(\Lambda, q_0, \lceil m \rceil 0 \lceil n \rceil)$, with $q_0$ the start state and $m, n \in \mathbf{N}$. To
+% Source PDF p. 30
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.92\linewidth,height=.67\textheight,keepaspectratio]{images/71a0d1f2f3bece7eacbd7eeb88022b5a591c6acb14b3a065b2a0183c0114f8fe.jpg}\par\smallskip
+{\small \textsc{FIGURE 8.} A binary Turing machine that computes plus.\par}
+\end{figure}
+begin with, $\mathcal{M}$
+
+\begin{quote}\ttfamily\raggedright
+writes B in the leftmost cell;\par
+moves right, reading and rewriting 1's, until it reads 0;\par
+replaces 0 by 1; and\par
+continues moving right, reading and rewriting 1's, until it reads B;\par
+\end{quote}
+\par
+
+It then
+% Source PDF p. 30
+
+\begin{quote}\ttfamily\raggedright
+moves left and deletes 1;\par
+moves left again and deletes 1;\par
+continues moving left, reading and rewriting 1's, until it reads B;\par
+writes 1; and\par
+halts.\par
+\end{quote}
+
+$\mathcal{M}$ has then completed a computation, and has $\lceil (m + n)\rceil$ —a string of $(m + n + 1)$ terms each equal to 1—in the leftmost cells of the tape, all other tape cells being blank.
+
+Here is the state transition table for $\mathcal{M}$:
+
+\begin{center}
+\small
+\begin{tabular}{cccc}
+\toprule
+ & $\mathbf{0}$ & $\mathbf{1}$ & $\mathbf{B}$ \\
+\midrule
+$q_0$ & undefined & $(q_1, \mathbf{B}, R)$ & undefined \\
+$q_1$ & $(q_1, 1, R)$ & $(q_1, 1, R)$ & $(q_2, \mathbf{B}, L)$ \\
+$q_2$ & undefined & $(q_3, \mathbf{B}, L)$ & undefined \\
+$q_3$ & undefined & $(q_4, \mathbf{B}, L)$ & undefined \\
+$q_4$ & undefined & $(q_4, 1, L)$ & $(q_F, 1, \Lambda)$ \\
+$q_F$ & undefined & undefined & undefined \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the state diagram of $\mathcal{M}$ see Figure 8.
+\par
+

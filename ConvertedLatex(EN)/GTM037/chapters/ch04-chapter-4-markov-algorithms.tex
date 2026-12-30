@@ -1,0 +1,335 @@
+\chapter*{Chapter 4*: Markov Algorithms}\addcontentsline{toc}{chapter}{Chapter 4*: Markov Algorithms}\markboth{Chapter 4*: Markov Algorithms}{Chapter 4*: Markov Algorithms}
+
+The present chapter is optional; it is devoted to another important and widely used version of effectiveness, Markov algorithms.
+
+The theory of Markov algorithms is described carefully and in detail in Markov [3]. Here we shall only give enough of its development to prove equivalence with Turing computability and recursiveness. The equivalence was first proved in Detlovs [2]. For a brief outline of the theory see Curry [1].
+\par
+% Source PDF p. 76
+
+\noindent\textbf{Definition 4.1.}\enspace{}Throughout this chapter, by a word we shall understand a finite sequence of 0's, 1's, and 2's. The empty word is admitted. A Markov algorithm is a matrix $A$ of the form
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{c c c} a_{0} & b_{0} & c_{0} \\
+  a_{1} & b_{1} & c_{1} \\
+  \vdots & \vdots & \vdots \\
+  a_{m} & b_{m} & c_{m} \end{array}}
+\]
+
+such that $a_{0},\ldots,a_{m},b_{0},\ldots,b_{m}$ are words and $c_{0},\ldots,c_{m}\in\{0,1\}$. A word a occurs in a word b if there are words c and d such that b=cad. Of course a may occur in b several times. An occurrence of a in b is a triple $(c,a,d)$ such that b=cad. It is called the first occurrence of a in b if c has shortest length among all occurrences of a in b.
+
+An algorithmic step under A is a pair $(d, e)$ of words with the following properties:
+
+(i) there is an $i \leq m$ such that $a_{i}$ occurs in $d$;
+
+(ii) if $i \leq m$ is minimum such that $a_i$ occurs in $d$, and if $(f, a_i, g)$ is the first occurrence of $a_i$ in $d$, then $e = fb_i g$.
+
+Such an algorithmic step is said to be nonterminating, if with i as in (ii), $c_{i} = 0$; otherwise (i.e., with $c_{i} = 1$), it is called terminating. A computation under A is a finite sequence $\langle d_{0},\ldots,d_{m}\rangle$ of words such that for each i < m - 1, $(d_{i},d_{i+1})$ is a nonterminating algorithmic step, while $(d_{m-1},d_{m})$ is a terminating algorithmic step.
+
+% Source PDF p. 77
+
+Now an m-ary function f is algorithmic if there is a Markov algorithm A as above such that for any $x_{0}, \ldots, x_{m-1} \in \omega$ there is a computation $\langle d_{0}, \ldots, d_{n} \rangle$ under A such that the following conditions hold:
+
+(iii) $d_0 = 01^{(x0 + 1)}0\dots 01^{(x(m - 1) + 1)}02;$
+
+(iv) $\langle 2\rangle$ occurs only once in $d_{n}$;
+
+(v) 0 $1^{(f(x0,\dots,x(m-1))+1)}$ 0 2 occurs in $d_{n}$.
+
+We then say that $A$ computes $f$.
+
+A row $a_{i}$ $b_{i}$ 0 in a Markov algorithm will be indicated $a_{i} \rightarrow b_{i}$, while a row $a_{i}$ $b_{i}$ 1 will be indicated $a_{i} \rightarrow \cdot b_{i}$. A Markov algorithm lists out finitely many substitutions of one word for another, and an algorithmic computation consists in just mechanically applying these substitutions until reaching a substitution of the form $a_{i} \rightarrow \cdot b_{i}$. Clearly, then, an algorithmic function is effective in the intuitive sense. Markov algorithms are related to Post systems and to formal grammars. Now we shall give some examples of algorithms, which we shall not numerate since they are not needed later. The algorithm $A_{0}$:
+
+\[
+\BookDisplay{\linewidth}{\langle 0 \rangle \rightarrow \cdot \langle 0 \rangle}
+\]
+
+works as follows: any computation under A is of length 2 and simply repeats the word: $\langle a, a \rangle$, where $\langle 0 \rangle$ occurs in a. Consider the algorithm $A_{1}$:
+
+\[
+\BookDisplay{\linewidth}{\langle 0 \rangle \rightarrow \cdot \langle 0 1 \rangle .}
+\]
+
+Some examples of computations under $A_{1}$ are:
+
+(1) $\langle \langle 0\rangle ,\langle 01\rangle \rangle$
+
+(2) $\langle\langle00\rangle,\langle010\rangle\rangle$
+
+(3) $\langle\langle11010\rangle,\langle110110\rangle\rangle.$
+
+Let $A_{2}$ be the following algorithm:
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{l} \langle 0 \rangle \to \langle 1 \rangle \\
+  \langle 1 \rangle \to \cdot \langle 1 \rangle . \end{array}}
+\]
+
+The algorithm $A_{2}$ takes any word and replaces all 0's by 1's, then stops. Let $A_{3}$ be
+
+\[
+\BookDisplay{\linewidth}{\langle 1 \rangle \rightarrow \langle 1 1 \rangle .}
+\]
+
+Clearly no computation under $A_{3}$ exists. Starting with a word in which $\langle1\rangle$ occurs, $A_{3}$ manufactures more and more one's.
+\par
+% Source PDF p. 77
+
+\noindent\textbf{Lemma 4.2.}\enspace{}Every Turing computable function is algorithmic.
+\par
+
+% Source PDF p. 78
+
+\noindent\textsc{Proof}.\enspace{}Let $f(n\text{-ary})$ be computed by a Turing machine $M$, with notation as in 1.1 and 3.9. With each row $ti = (c_{j(i)}, \varepsilon i, vi, di)$ of $M$ ($1 \leq i \leq 2m$) we shall associate one or more rows $t'(i, 0), \ldots, t'(i, pi)$ of a Markov algorithm, depending on $vi$.
+
+Case 1. $vi = 0$ or 1. We associate the row
+
+\[
+\BookDisplay{\linewidth}{\langle \varepsilon_{i} 2 1^{(c f i + 1)} 2 \rangle \rightarrow \langle v_{i} 2 1^{(d t + 1)} 2 \rangle .}
+\]
+
+Case 2. $vi = 2$. We associate the rows (in order)
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{c c c c c c c c c} \langle 0 & \varepsilon_{i} & 2 & 1^{(c f i + 1)} & 2 \rangle \to \langle 0 & 2 & 1^{(d i + 1)} & 2 & \varepsilon_{i} \rangle \\
+  \langle 1 & \varepsilon_{i} & 2 & 1^{(c f i + 1)} & 2 \rangle \to \langle 1 & 2 & 1^{(d i + 1)} & 2 & \varepsilon_{i} \rangle \\
+  & \langle \varepsilon_{i} & 2 & 1^{(c f i + 1)} & 2 \rangle \to \langle 0 & 2 & 1^{(d i + 1)} & 2 & \varepsilon_{i} \rangle \end{array}}
+\]
+
+Case 3. $vi = 3$. We associate the rows (in order)
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{c c c c c c c c c} \langle \varepsilon_{i} & 2 & 1^{(c f i + 1)} & 2 & 0 \rangle \to \langle \varepsilon_{i} & 0 & 2 & 1^{(d i + 1)} & 2 \rangle \\
+  \langle \varepsilon_{i} & 2 & 1^{(c f i + 1)} & 2 & 1 \rangle \to \langle \varepsilon_{i} & 1 & 2 & 1^{(d i + 1)} & 2 \rangle \\
+  \langle \varepsilon_{i} & 2 & 1^{(c f i + 1)} & 2 \rangle \to \langle \varepsilon_{i} & 0 & 2 & 1^{(d i + 1)} & 2 \rangle . \end{array}}
+\]
+
+Case 4. $vi = 4$. We associate the row
+
+\[
+\BookDisplay{\linewidth}{\langle \varepsilon_{i} 2 1^{(c j i + 1)} 2 \rangle \rightarrow \cdot \langle \varepsilon_{i} 2 \rangle .}
+\]
+
+Now let $A$ be the following Markov algorithm:
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{c} t^{\prime} (1, 0) \\
+  \vdots \\
+  t^{\prime} (1, p 1) \\
+  t^{\prime} (2, 0) \\
+  \vdots \\
+  t^{\prime} (2 m, p (2 m)) \\
+  \langle 2 \rangle \to \langle 2 \quad 1^{(c 1 + 1)} \quad 2 \rangle . \end{array}}
+\]
+
+We claim that $A$ computes $f$. To see this, let $x_0, \ldots, x_{n-1} \in \omega$. Since $M$ computes $f$, by 3.9 there is a computation $\langle (F, c_1, 0), (G_1, a_1, b_1), \ldots, (G_{q-1}, a_{q-1}, b_{q-1}) \rangle$ of $M$ with the following properties:
+
+(1) $0 \ 1^{(x_0 + 1)} \ 0 \ \cdots \ 0 \ 1^{(x(m - 1) + 1)}$ lies on $F$ ending at $-1$, and $F$ is $0$ elsewhere;
+
+(2) $1^{(x(m - 1) + 1)}01^{(f(x0,\dots,x(m - 1) + 1)}0$ lies on $G_{q - 1}$ ending at $b_{q - 1}$.
+
+Now let $G_0 = F$, $a_0 = c_1$, $b_0 = 0$. Let $Q_{-1}$ be the word
+
+\[
+\BookDisplay{\linewidth}{0 \quad 1^{(x 0 + 1)} \quad 0 \quad \dots \quad 0 \quad 1^{(x (m - 1) + 1)} \quad 0 \quad 2.}
+\]
+
+Now we define $N_i, P_i, Q_i$ for $i < q$ by induction. Let $N_0$ be $0\ 1^{(x0 + 1)} \ 0\ \dots\ 0\allowbreak\ 1^{(x(m - 1) + 1)} 0$, $P_0 = 0$ (the empty sequence), and
+\[
+Q_0 = 0\ 1^{(x0 + 1)} \ 0\ \dots\ 0\allowbreak\ 1^{(x(m - 1) + 1)} 0\ 2\ 1^{(c1 + 1)} 2.
+\]
+Suppose now that $i + 1 < q$ and that $N_i, P_i, Q_i$ have been defined so that the following conditions hold:
+
+(3) $N_{i} \neq 0$;
+
+(4) $N_{i}$ lies on $G_{i}$ ending at $b_{i}$;
+
+(5) $P_{i}$ lies on $G_{i}$ beginning at $b_{i} + 1$;
+
+% Source PDF p. 79
+
+(6) $G_{i}$ is 0 except for $N_{i}P_{i}$;
+
+(7) exactly two 2's occur in $Q_{i}$;
+
+(8) $N_{i} 2 1^{(ai + 1)} 2 P_{i} = Q_{i}$;
+
+(9) if $i \neq 0$, then $(Q_{i-1}, Q_i)$ is a nonterminating algorithmic step under $A$.
+
+Clearly (3)-(9) hold for $i = 0$. We now define $N_{i+1}, P_{i+1}, Q_{i+1}$. Let the row of $M$ beginning with $a_i G_b b_i$ be
+
+\[
+\BookDisplay{\linewidth}{\begin{array}{c c c c} a_{i} & G_{i} b_{i} & v & w. \end{array}}
+\]
+
+We now distinguish cases depending on $v$. Note that, since $i < q - 1$, $v \neq 4$. In each case we define $N_{i+1}$, $P_{i+1}$, $Q_{i+1}$, and it will then be evident that (3)-(9) hold for $i + 1$ in that case. In each case, let $Q_{i+1}$ be defined by (8) for $i + 1$.
+
+Case 1. $v = 0$. Let $N_{i+1}$ be $N_i$ with its last entry replaced by 0, and let $P_{i+1} = P_i$.
+
+Case 2. $v = 1$. Similarly.
+
+Case 3. $v = 2$. Here we take two subcases:
+
+Subcase 1. $N_{i}$ has length at least 2. Write $N_{i} = N_{i + 1}\varepsilon$, where $\varepsilon = 0$ or 1, and set $P_{i + 1} = \varepsilon P_i$.
+
+Subcase 2. $N_{i}$ has length 1. Let $N_{i + 1} = \langle 0\rangle ,P_{i + 1} = N_iP_i$
+
+Case 4. $v = 3$. Again we take two subcases:
+
+Subcase 1. $P_{i} \neq 0$. Write $P_{i} = \varepsilon P_{i+1}$ with $\varepsilon = 0$ or 1, and set $N_{i+1} = N_{i}\varepsilon$. Subcase 2. $P_{i} = 0$. Let $P_{i+1} = 0$, $N_{i+1} = N_{i}0$.
+
+This completes the definition of $N_i, P_i, Q_i$ for all $i < q$, so that (3)-(9) hold. Let $Q_q$ be the word $N_{q-1}$ 2. Then by (9) it follows that $\langle Q_{-1}, Q_0, \ldots, Q_q \rangle$ is a computation under $A$. Now by (2), (6), and (4), we can write
+
+\[
+\BookDisplay{\linewidth}{N_{q - 1} = N_{q - 1}^{\prime} \quad 0 \quad 1^{(f (x 0, \dots , x (m - 1) + 1)} \quad 0;}
+\]
+
+hence 0 $1^{(f(x0,\dots,x(m-1)+1)}$ 0 2 occurs in $Q_{q}$ and 2 occurs only once in $Q_{q}$. It follows that $A$ computes $f$.
+
+We now turn to the problem of showing that every algorithmic function is recursive. This is done by the now familiar device of Gödel numbering.
+\par
+% Source PDF p. 79
+
+\noindent\textbf{Definition 4.3.}\enspace{}If $a = \langle a_0, \ldots, a_{m-1} \rangle$ is a word, its Gödel number, ga, is
+
+\[
+\BookDisplay{\linewidth}{\prod_{i <   m} p_{i}^{a i + 1}.}
+\]
+
+Thus the empty word has Gödel number 1.
+\par
+% Source PDF p. 79
+
+\noindent\textbf{Lemma 4.4.}\enspace{}The set of Gödel numbers of words is elementary.
+
+\noindent\textsc{Proof}.\enspace$m$ is the Gödel number of a word iff $m = 1$ or $m > 1$ and $\forall i \leqslant lm [(m)_i \leq 3 \text{ and } 1 \leq (m)_i]$.
+\par
+% Source PDF p. 80
+
+\noindent\textbf{Definition 4.5.}\enspace{}If $A$ is a Markov algorithm as in 4.1, its Gödel number, $gA$, is the number
+
+\[
+\BookDisplay{\linewidth}{\prod_{i <   m} p_{i}^{t i},}
+\]
+
+where $ti = 2^{gai} \cdot 3^{gbi} \cdot 5^{ci}$ for each $i \leq m$.
+\par
+% Source PDF p. 80
+
+\noindent\textbf{Lemma 4.6.}\enspace{}The set of Gödel numbers of Markov algorithms is elementary.
+
+\noindent\textsc{Proof}.\enspace$n$ is the Gödel number of a Markov algorithm iff $n \geq 2$ and $\forall i \leq \ln [(n)_i)_0$ and $((n)_i)_1$ are Gödel numbers of words, $((n)_i)_2 \leq 1$, and $\mathrm{l}((n)_i) \leq 2]$.
+\par
+% Source PDF p. 80
+
+\noindent\textbf{Definition 4.7.}\enspace{}Let $R_0 = \{(m, n) : m$ and $n$ are Gödel numbers of words $a$ and $b$ respectively, and $a$ occurs in $b\}$.
+\par
+% Source PDF p. 80
+
+\noindent\textbf{Lemma 4.8.}\enspace$R_0$ is elementary.
+
+\noindent\textsc{Proof}\enspace{}$(m, n) \in R_{0}$ iff m is the Gödel number of a word, n is the Gödel number of a word, and $\exists x \leq n \exists y \leq n[Cat(Cat(x, m), y) = n]$. (Recall from 3.30 the definition of Cat.)
+\par
+% Source PDF p. 80
+
+\noindent\textbf{Definition 4.9.}\enspace$R_{1} = \{(m, n, p, q): m, n, p, q$ are Gödel numbers of words $a, b, c, d$ respectively, and $(a, b, c)$ is the first occurrence of $b$ in $d\}$.
+\par
+% Source PDF p. 80
+
+\noindent\textbf{Lemma 4.10.}\enspace$R_{1}$ is elementary.
+
+\noindent\textsc{Proof}.\enspace$(m, n, p, q) \in R_{1}$ if m, n, p, q are Gödel numbers of words and Cat (Cat $(m, n)$, p) = q and $\forall x \leq q \forall y \leq q[lx < lm \& x$ and y are Gödel numbers of words $\Rightarrow$ Cat (Cat $(x, n)$, y) $\neq q]$. $\square$
+\par
+% Source PDF p. 80
+
+\noindent\textbf{Definition 4.11.}\enspace$R_{2} = \{(p, m, n) : p$ is the Gödel number of a Markov algorithm $A, m, n$ are Gödel numbers of words $a, b$ respectively, and $(a, b)$ is a nonterminating computation step under $A\}$.
+\par
+% Source PDF p. 80
+
+\noindent\textbf{Lemma 4.12.}\enspace$R_{2}$ is elementary.
+
+\noindent\textsc{Proof}.\enspace$(p, m, n) \in R_{2}$ iff p is the Gödel number of a Markov algorithm, m and n are Gödel numbers of words, $\exists i \leq lp$ such that $(((p)_{i})_{0}, m) \in R_{0}$, and $\forall i \leq lp \forall x \leq m \forall y \leq m[(((p)_{i})_{0}, m) \in R_{0} \& \forall j < i[(((p)_{j})_{0}, m) \notin R_{0}] \& (x, ((p)_{i})_{0}, y, m) \in R_{1} \Rightarrow \text{Cat} (\text{Cat}(x, ((p)_{i})_{1}, y) = n \& ((p)_{i})_{2} = 0]$. $\square$
+\par
+% Source PDF p. 80
+
+\noindent\textbf{Definition 4.13.}\enspace$R_{3}$ is like $R_{2}$ except with “terminating” instead of “non-terminating”.
+\par
+% Source PDF p. 80
+
+\noindent\textbf{Lemma 4.14.}\enspace$R_{3}$ is elementary.
+\par
+% Source PDF p. 81
+
+\noindent\textbf{Definition 4.15.}\enspace{}If $\langle d_0, \ldots, d_m \rangle$ is a finite sequence of words, its Gödel number is
+
+\[
+\BookDisplay{\linewidth}{\prod_{i <   m} p_{i}^{\mathcal{I}_{d i}}.}
+\]
+
+Also let $R_4 = \{(m, n) : m$ is the Gödel number of a Markov algorithm $A,$ and $n$ is the Gödel number of a computation under $A\}$.
+\par
+% Source PDF p. 81
+
+\noindent\textbf{Lemma 4.16.}\enspace$R_{4}$ is elementary.
+
+\noindent\textsc{Proof}.\enspace$(m, n) \in R_4$ iff $m$ is a Gödel number of a Markov algorithm, $\ln \geq 1$, and $\forall i < \ln \dotminus 1[(m, (n)_i, (n)_{i+1}) \in R_2]$ and $(m, (n)_{\ln \dotminus 1}, (n)_{\ln}) \in R_3$.
+\par
+% Source PDF p. 81
+
+\noindent\textbf{Definition 4.17.}\enspace$f_{1}x = \prod_{i\leq x}p_{i}^{2}$
+\par
+% Source PDF p. 81
+
+\noindent\textbf{Lemma 4.18.}\enspace$f_{1}$ is elementary.
+\par
+% Source PDF p. 81
+
+\noindent\textbf{Definition 4.19.}\enspace$f_2^1 x = \operatorname{Cat}(2, f_1 x) \cdot f_2^{m+1} (x_0, \ldots, x_m) = \operatorname{Cat}(f_2^m (x_0, \ldots, x_{m-1},)$ $f_2^1 x_m$.
+\par
+% Source PDF p. 81
+
+\noindent\textbf{Lemma 4.20.}\enspace$f_{2}^{m}$ is elementary, for each $m \in \omega \sim \{0\}$.
+\par
+% Source PDF p. 81
+
+\noindent\textbf{Lemma 4.21.}\enspace$f_{2}^{m}(x_{0},\ldots ,x_{m - 1})$ is the Gödel number of
+
+\[
+\BookDisplay{\linewidth}{0 \quad 1^{(x 0 + 1)} \quad 0 \quad \dots \quad 0 \quad 1^{(x (m - 1) + 1)}.}
+\]
+
+The notations $R_{1}$, $R_{2}$, $R_{3}$, $R_{4}$, $f_{1}$, $f_{2}^{m}$ will not be used beyond the present section.
+\par
+% Source PDF p. 81
+
+\noindent\textbf{Definition 4.22.}\enspace$T_{m}^{\prime} = \{(e, x_{0}, \ldots, x_{m-1}, c): e$ is the Gödel number of a Markov algorithm $A,$ and $c$ is the Gödel number of a computation $\langle d_{0}, \ldots, d_{n} \rangle$ under $A, (c)_{0} = \operatorname{Cat}(f_{2}^{m}(x_{0}, \ldots, x_{m-1}), 2 \cdot 3^{3}),$ and $2$ occurs only once in $d_{n}\}$.
+\par
+% Source PDF p. 81
+
+\noindent\textbf{Lemma 4.23.}\enspace$T_{m}^{\prime}$ is elementary.
+\par
+% Source PDF p. 81
+
+\noindent\textbf{Definition 4.24.}\enspace$V^{\prime}y = \mu x\leq y[(\operatorname{Cat}(f_{2}^{1}x,2\cdot 3^{3}),(y)_{1y})\in R_{0}].$
+\par
+% Source PDF p. 81
+
+\noindent\textbf{Lemma 4.25.}\enspace$V'$ is elementary.
+\par
+% Source PDF p. 81
+
+\noindent\textbf{Lemma 4.26.}\enspace{}Every algorithmic function is recursive.
+
+\noindent\textsc{Proof}.\enspace{}Say f is m-ary and is computed by a Markov algorithm A. Let e be the Gödel number of A. Then for any $x_{0}, \ldots, x_{m-1} \in \omega$ we have
+
+\[
+\BookDisplay{\linewidth}{f (x_{0}, \dots , x_{m - 1}) = V^{\prime} \mu z (\langle e, x_{0}, \dots , x_{m - 1}, z \rangle \in T_{m}^{\prime}).}
+\]
+
+Thus $f$ is recursive, as desired.
+\par
+% Source PDF p. 81
+
+\noindent\textbf{Theorem 4.27.}\enspace{}Turing computable = recursive = algorithmic.
+
+% Source PDF p. 82
+

@@ -1,4 +1,32 @@
 \chapter*{Chapter 3: Recursive Functions; Turing Computability}\addcontentsline{toc}{chapter}{Chapter 3: Recursive Functions; Turing Computability}\markboth{Chapter 3: Recursive Functions; Turing Computability}{Chapter 3: Recursive Functions; Turing Computability}
+
+In this chapter we shall give three versions of the notion of effectively calculable function: recursive functions (defined explicitly by means of closure conditions), an analogous but less redundant version due to Julia Robinson, and the notion of Turing computable function, based upon Turing machines. These three notions will be shown to be equivalent; here the results of Chapters 1 and 2 serve as essential lemmas. In the exercises, three further equivalent notions are outlined: a variant of our official definition of recursiveness, the Gödel–Herbrand–Kleene calculus, and a generalized computer version which is even closer to actual computers than Turing machines. As stated in the introduction to this part, none of these different versions stands out as overwhelmingly superior to the others in any reasonable way. The versions involving closure conditions are mathematically the simplest. The ones using generalized machines seem the most intuitively appealing. The Kleene calculus and the Markov algorithms of the next section are closest to the kinds of symbol manipulations and algorithmic procedures that one works out on paper or within natural languages. Take your pick.
+\par
+% Source PDF p. 52
+
+\noindent\textbf{Definition 3.1.}\enspace{}Let $m > 1$. An $m$-ary number-theoretic function $f$ is called special if for all $x_0, \ldots, x_{m-2} \in \omega$ there is a $y$ such that $f(x_0, \ldots, x_{m-2}, y) = 0$. If $f$ is a special function, we let
+
+$k(x_{0},\ldots,x_{m-2})=\text{the least } y \text{ such that } f(x_{0},\ldots,x_{m-2},y)=0.$
+
+We write “$\mu y(f(x_{0},\ldots,x_{m-2},y)=0)$” for “$k(x_{0},\ldots,x_{m-2})$”. The operation of passing from f to k is called the operation of (unbounded) minimalization.
+
+The class of general recursive functions is the intersection of all classes A of functions such that $\mathscr{s}, \mathbf{U}_{i}^{n} \in A$ for all $n > 0$ and $i < n$, and such that A is closed under composition, primitive recursion, and minimalization (applied to special functions). A relation $R$ is general recursive iff $\chi_R$ is general recursive. Frequently, both for functions and relations, we shall say merely recursive instead of general recursive. A class $A$ of number-theoretic functions is said to be closed under general recursive operations provided that $A$ contains all the functions $\mathscr{s}$, $\mathbf{U}_i^n$ and is closed under composition, primitive recursion, and minimalization (applied to special functions).
+
+% Source PDF p. 53
+
+Several comments on Definition 3.1 should be made before we proceed. First, the minimalization operator used in 3.1 is somewhat different from the one in 2.16, and the difference in their notations reflects this. We shall see later that this difference is essential (see, e.g., 3.6). To see that all general recursive functions are effectively calculable it suffices to assume that $f$ is an $m$-ary special effectively calculable function with $m > 1$ and that $k$ is obtained from $f$ by minimalization and argue that $k$ is effectively calculable. In fact, given $x_0, \ldots, x_{m-2} \in \omega$, start computing $f(x_0, \ldots, x_{m-2}, 0)$, $f(x_0, \ldots, x_{m-2}, 1), \ldots$. Since $f$ is special, 0 eventually appears in this sequence. The first $y$ for which $f(x_0, \ldots, x_{m-2}, y) = 0$ is the desired value of $k$ at $\langle x_0, \ldots, x_{m-2} \rangle$, and the calculation can then terminate. Thus the assumption that $f$ is special is very crucial. Otherwise, for some arguments this procedure would continue forever without yielding an output.
+
+We can argue as follows, intuitively, that every effectively calculable function is general recursive. Let $f, m$-ary, be effectively calculable. We then have a finitary procedure $P$ to calculate it. Given an argument $\langle x_0, \ldots, x_{m-1} \rangle$, from $P$ we make a calculation $c$; the last step of the calculation has the value $f(x_0, \ldots, x_{m-1})$ coded in it. Let $T$ consist of all sequences $\langle P, x_0, \ldots, x_{m-1}, c \rangle$ of this sort. Presumably $T$ itself is effectively calculable and probably more easily calculable than $f$. By a coding device we may assume that $P \in \omega$ and $c \in \omega$. Let $V$ be the function that finds the output $f(x_0, \ldots, x_{m-1})$ within $c$. Now it is reasonable to suppose that both $T$ and $V$ are simple enough that they are recursive, for no matter how complicated $f$ is, $T$ and $V$ must be very routinely calculable. Also, it is reasonable to assume that $c$ is uniquely determined by $P$ and $x_0, \ldots, x_{m-1}$. Hence
+
+\[
+\BookDisplay{\linewidth}{f (x_{0}, \dots , x_{m - 1}) = V \mu c (\overline {{\mathrm{sg}}} \chi_{T} (P, x_{0}, \dots , x_{m - 1}, c) = 0),}
+\]
+
+so f is recursive. We shall see that this intuitive argument is very close to the rigorous argument that every Turing computable function is recursive.
+
+Church's thesis is the philosophical principle that every effectively calculable function is recursive. This principle is important in supplying motivation for our notion of recursiveness. We shall not use it, however, in our formal development. Later, especially in Part III, we shall use what we will call the weak Church's thesis, which is just that certain definite arguments and constructions which we shall make are to be seen to be recursive (or even elementary) without a detailed proof. The weak Church's thesis rests on the same foot as the common feeling that most mathematics can be formalized within set theory. Of course we can take extensive practice with checking the weak Church's thesis as strong evidence for Church's thesis itself.
+\par
+
 % Source PDF p. 54
 
 \noindent\textbf{Theorem 3.2.}\enspace{}If A is closed under recursive operations, then A is closed under primitive recursive operations. In particular, every primitive recursive function is recursive.
@@ -74,7 +102,7 @@ so $\mathscr{J} \in \Gamma$. Next, suppose $i < n$. Then for any $y_0, \ldots, y
 \BookDisplay{\linewidth}{h (2^{n} \cdot 3^{i + 1}, p_{0}^{y 0} \cdot \dots \cdot p_{n - 1}^{y (n - 1)}) = y_{i},}
 \]
 
-so $U_{i}^{n} \in \Gamma$. To show that $\Gamma$ is closed under composition, suppose that $f \in \Gamma$, $g_{0}, \ldots, g_{m-1} \in \Gamma$, f m-ary, and $g_{0}, \ldots, g_{m-1}$ each n-ary. Choose $u \in \omega$ for f and $v_{0}, \ldots, v_{m-1} \in \omega$ for $g_{0}, \ldots, g_{m-1}$ respectively so that (1) holds for f, $u; g_{0}, v_{0}; \ldots; g_{m-1}, v_{m-1}$. Let $x = 2^{n} \cdot 5^{m} \cdot p_{3}^{u} \cdot p_{4}^{v_{0}} \cdot \ldots \cdot p_{m+3}^{v(m-1)}$. Then for any $y_{0}, \ldots, y_{n-1} \in \omega$ we have, with $z = p_{0}^{y_{0}} \cdot \ldots \cdot p_{n-1}^{y(n-1)}$, $g_{i}(y_{0}, \ldots, y_{n-1}) = t_{i}$ for each i < m,
+so $U_{i}^{n} \in \Gamma$. To show that $\Gamma$ is closed under composition, suppose that $f \in \Gamma$, $g_{0},\allowbreak \ldots,\allowbreak g_{m-1} \in \Gamma$, f m-ary, and $g_{0},\allowbreak \ldots,\allowbreak g_{m-1}$ each n-ary. Choose $u \in \omega$ for f and $v_{0},\allowbreak \ldots,\allowbreak v_{m-1} \in \omega$ for $g_{0},\allowbreak \ldots,\allowbreak g_{m-1}$ respectively so that (1) holds for f, $u;\allowbreak g_{0},\allowbreak v_{0};\allowbreak \ldots;\allowbreak g_{m-1},\allowbreak v_{m-1}$. Let $x = 2^{n} \cdot 5^{m} \cdot p_{3}^{u} \cdot p_{4}^{v_{0}} \cdot \ldots \cdot p_{m+3}^{v(m-1)}$. Then for any $y_{0},\allowbreak \ldots,\allowbreak y_{n-1} \in \omega$ we have, with $z = p_{0}^{y_{0}} \cdot \ldots \cdot p_{n-1}^{y(n-1)}$, $g_{i}(y_{0},\allowbreak \ldots,\allowbreak y_{n-1}) = t_{i}$ for each i < m,
 
 \[
 \BookDisplay{\linewidth}{\begin{array}{l} h (x, z) = h (u, \mathsf {p}_{0}^{h (v 0, z)} \cdot \ldots \cdot \mathsf {p}_{m - 1}^{h (v (m - 1), z)}) \\
@@ -356,10 +384,10 @@ For any $x \in \omega$, let
 \par
 % Source PDF p. 61
 
-\noindent\textbf{Definition 3.26.}\enspace{}A complete computation is a sequence $\mathfrak{M} = \langle (M, F_0, d_0, e_0), \ldots, (M, F_m, d_m, e_m) \rangle$ such that $\langle (F_0, d_0, e_0), \ldots, (F_m, d_m, e_m) \rangle$ is a computation in $M$. The Gödel number of such a complete computation is the number
+\noindent\textbf{Definition 3.26.}\enspace{}A complete computation is a sequence $\mathfrak{M} = \langle (M,\allowbreak F_0,\allowbreak d_0,\allowbreak e_0),\allowbreak \ldots,\allowbreak (M,\allowbreak F_m,\allowbreak d_m,\allowbreak e_m) \rangle$ such that $\langle (F_0,\allowbreak d_0,\allowbreak e_0),\allowbreak \ldots,\allowbreak (F_m,\allowbreak d_m,\allowbreak e_m) \rangle$ is a computation in $M$. The Gödel number of such a complete computation is the number
 
 \[
-\BookDisplay{\linewidth}{\prod_{i <   m} \mathrm{p}_{i}^{\mathcal{g} (M, F_{i}, d_{i} e_{i})}.}
+\BookDisplay{\linewidth}{\prod_{i <   m} \mathrm{p}_{i}^{\mathscr{g} (M, F_{i}, d_{i} e_{i})}.}
 \]
 
 Let $R_{2}$ be the set of all Gödel numbers of complete computations.
@@ -406,7 +434,11 @@ For any $x \in \omega$, let $f_{2}x = \prod_{i \leq x} p_{i}^{2}$.
 \par
 % Source PDF p. 62
 
-\noindent\textbf{Lemma 3.33.}\enspace$f_3^m$ is elementary for each $m$, and $f_3^m(x_0, \ldots, x_{m-1}) = g(0 \ 1^{(x_0+1)} \ 0 \ldots 0 \ 1^{(x(m-1)+1)})$.
+\noindent\textbf{Lemma 3.33.}\enspace$f_3^m$ is elementary for each $m$, and 
+\[
+f_3^m(x_0, \ldots, x_{m-1}) = \mathscr{g}(0 \ 1^{(x_0+1)} \ 0 \ldots 0 \ 1^{(x(m-1)+1)}).
+\]
+
 \par
 % Source PDF p. 62
 
@@ -418,17 +450,17 @@ The notations $f_{0}, f_{1}, f_{2}, f_{3}^{m}, R_{0}, R_{1}, R_{2}, R_{3}$ will 
 \par
 % Source PDF p. 62
 
-\noindent\textbf{Definition 3.35.}\enspace{}For m > 0 let $T_{m} = \{(e, x_{0}, \ldots, x_{m-1}, u): e$ is the Gödel number of a Turing machine M, and $u$ is the Gödel number of a complete computation $\langle (M, F_{0}, d_{0}, v_{0}), \ldots, (M, F_{n}, d_{n}, v_{n}) \rangle$ such that $01^{(x_{0}+1)} 0 \cdots 01^{(x(m-1)+1)}$ lies on $F_{0}$ ending at $-1, F_{0}$ is zero otherwise, $v_{0} = 0,$ and $F_{n}1 = 1.\}$
+\noindent\textbf{Definition 3.35.}\enspace{}For $m > 0$ let $\mathbf{T}_{m} = \{(e, x_{0}, \ldots, x_{m-1}, u): e$ is the Gödel number of a Turing machine M, and $u$ is the Gödel number of a complete computation $\langle (M, F_{0}, d_{0}, v_{0}), \ldots, (M, F_{n}, d_{n}, v_{n}) \rangle$ such that $01^{(x_{0}+1)} 0 \cdots 01^{(x(m-1)+1)}$ lies on $F_{0}$ ending at $-1, F_{0}$ is zero otherwise, $v_{0} = 0,$ and $F_{n}1 = 1.\}$
 
 % Source PDF p. 63
 
-Note that for any $e, x_0, \ldots, x_{m-1} \in \omega$ there is at most one $u$ such that $(e, x_0, \ldots, x_{m-1}, u) \in \mathbf{T}_m$.
+Note that for any $e,\allowbreak x_0,\allowbreak \ldots,\allowbreak x_{m-1} \in \omega$ there is at most one $u$ such that $(e,\allowbreak x_0,\allowbreak \ldots,\allowbreak x_{m-1},\allowbreak u) \in \mathbf{T}_m$.
 \par
 % Source PDF p. 63
 
-\noindent\textbf{Lemma 3.36.}\enspace$\mathrm{T}_m$ is elementary.
+\noindent\textbf{Lemma 3.36.}\enspace$\mathbf{T}_m$ is elementary.
 
-\noindent\textsc{Proof}.\enspace{}For any $e, x_0, \ldots, x_{m-1}, u, (e, x_0, \ldots, x_{m-1}, u) \in \mathbb{T}_m$ iff $e \in \mathcal{G}^*\mathbb{T}$, $u \in R_2, ((u)_0)_0 = e, (((u)_0)_1, f_3^m(x_0, \ldots, x_{m-1}), s, 1) \in R_3$ and $\forall t \leq ((u)_0)_1$ ($t$ odd and $t > s \Rightarrow (((u)_0)_1)_t = 0$) and $\forall t \leq ((u)_0)_1$ ($t$ even $\Rightarrow (((u)_0)_1)_t = 0$) for some $s \leq ((u)_0)_1, ((u)_0)_3 = 0$, and $(((u)_{\mathrm{lu}})_1)_2 = 1$.
+\noindent\textsc{Proof}.\enspace{}For any $e,\allowbreak x_0,\allowbreak \ldots,\allowbreak x_{m-1},\allowbreak u,\allowbreak (e,\allowbreak x_0,\allowbreak \ldots,\allowbreak x_{m-1},\allowbreak u) \in \mathbf{T}_m$ iff $e \in \mathscr{g}^*\mathbb{T}$, $u \in R_2,\allowbreak ((u)_0)_0 = e,\allowbreak (((u)_0)_1,\allowbreak f_3^m(x_0,\allowbreak \ldots,\allowbreak x_{m-1}),\allowbreak s,\allowbreak 1) \in R_3$ and $\forall t \leq ((u)_0)_1$ ($t$ odd and $t > s \Rightarrow (((u)_0)_1)_t = 0$) and $\forall t \leq ((u)_0)_1$ ($t$ even $\Rightarrow (((u)_0)_1)_t = 0$) for some $s \leq ((u)_0)_1,\allowbreak ((u)_0)_3 = 0$, and $(((u)_{\mathrm{lu}})_1)_2 = 1$.\hfill$\square$
 \par
 % Source PDF p. 63
 
@@ -866,13 +898,18 @@ Hence by (20),
 
 Now we can take care of primitive recursion.
 
-Suppose g is obtained from f and h by primitive recursion, f m-ary and h $(m + 2)$-ary, m > 0. Then for any $x_{0}, \ldots, x_{m-1}, y \in \omega$,
+Suppose $g$ is obtained from $f$ and $h$ by primitive recursion, $f$ $m$-ary and $h$ $(m + 2)$-ary, $m > 0$. Then for any $x_{0}, \ldots, x_{m-1}, y \in \omega$,
 
-(31) $g(x_0, \ldots, x_{m-1}, y) = \beta(\mu z[\beta(z, 0) = f(x_0, \ldots, x_{m-1}) \text{ and } \mu w(\beta(z, w) \neq h(x_0, \ldots, x_{m-1}, w, \beta(z, w)) \text{ or } w = y) = y], y);$ such $z$ and $w$ always exist, for any $x_0, \ldots, x_{m-1}, y \in \omega$.
+\[
+\begin{aligned}
+&g(x_0, \ldots, x_{m-1}, y) = \beta(\mu z[\beta(z, 0) = f(x_0, \ldots, x_{m-1}) \text{ and } \\&\quad\mu w(\beta(z, \mathscr{s}w) \neq h(x_0, \ldots, x_{m-1}, w, \beta(z, w)) \text{ or } w = y) = y], y);
+\end{aligned}\tag{31}
+\]
+such $z$ and $w$ always exist, for any $x_0, \ldots, x_{m-1}, y \in \omega$.
 
 % Source PDF p. 70
 
-To prove (31), let $x_0, \ldots, x_{m-1}, y \in \omega$ be given. By Theorem 3.46 choose $z$ such that $\beta(z, i) = g(x_0, \ldots, x_{m-1}, i)$ for each $i \leq y$. Thus if $sw \leq y$ we have
+To prove (31), let $x_0, \ldots, x_{m-1}, y \in \omega$ be given. By Theorem 3.46 choose $z$ such that $\beta(z, i) = g(x_0, \ldots, x_{m-1}, i)$ for each $i \leq y$. Thus if $\mathscr{s}w \leq y$ we have
 
 \[
 \BookDisplay{\linewidth}{\begin{array}{r l} \beta (z, \mathscr{s} w) & = g (x_{0}, \ldots , x_{m - 1}, \mathscr{s} w) \\
@@ -903,7 +940,7 @@ for all $x_0, \ldots, x_{m-1}, y, z, w \in \omega$. Then $k' \in A$ by (9), (24)
   \mu w (k^{\prime} (x_{0}, \dots , x_{m - 1}, y, z, w) = 0) = y ], y) \end{array}}
 \]
 
-Let $k''(x_0, \ldots, x_{m-1}, y, z) = \mu w(k'(x_0, \ldots, x_{m-1}, y, z, w) = 0)$ for all $x_0, \ldots, x_{m-1}, y, z \in \omega$. Then $k'' \in A$ by (27). Let $k'''(x_0, \ldots, x_{m-1}, y, z) = \operatorname{sg}(|\beta(z, 0) - f(x_0, \ldots, x_{m-1})|) + \operatorname{sg}(|k''(x_0, \ldots, x_{m-1}, y, z) - y|)$. Then $k''' \in A$, and by (31) $k'''$ is special; moreover,
+Let $k''(x_0,\allowbreak \ldots,\allowbreak x_{m-1},\allowbreak y,\allowbreak z) = \mu w(k'(x_0,\allowbreak \ldots,\allowbreak x_{m-1},\allowbreak y,\allowbreak z,\allowbreak w) = 0)$ for all $x_0,\allowbreak \ldots,\allowbreak x_{m-1},\allowbreak y,\allowbreak z \in \omega$. Then $k'' \in A$ by (27). Let $k'''(x_0,\allowbreak \ldots,\allowbreak x_{m-1},\allowbreak y,\allowbreak z) = \operatorname{sg}(|\beta(z,\allowbreak 0) - f(x_0,\allowbreak \ldots,\allowbreak x_{m-1})|) + \operatorname{sg}(|k''(x_0,\allowbreak \ldots,\allowbreak x_{m-1},\allowbreak y,\allowbreak z) - y|)$. Then $k''' \in A$, and by (31) $k'''$ is special; moreover,
 
 \[
 \BookDisplay{\linewidth}{g (x_{0}, \dots , x_{m - 1}, y) = \beta (\mu z (k^{m} (x_{0}, \dots , x_{m - 1}, y, z) = 0), y).}

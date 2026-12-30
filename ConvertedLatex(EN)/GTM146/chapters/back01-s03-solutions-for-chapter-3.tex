@@ -1,0 +1,261 @@
+\section*{Solutions for Chapter 3}\addcontentsline{toc}{section}{Solutions for Chapter 3}
+% Source PDF p. 136
+
+\begin{exercise}
+\textbf{(3.1)} Let S, T be recursively enumerable subsets of N. If either S or T is empty, then it is immediate that both $S \cup T$ and $S \cap T$ are recursively enumerable; so we may assume that both S and T are nonempty. Thus there exist total computable functions s, t from N onto S and T, respectively. Define a total computable function f on N as follows: for each n, $f(2n) \equiv s(n)$ and $f(2n + 1) \equiv t(n)$. Then f maps N onto $S \cup T$, which is therefore recursively enumerable. An effective listing of the elements of $S \cup T$ is
+
+\[
+f (0), f (1), f (2), f (3), \ldots ;
+\]
+
+that is,
+
+\[
+s (0), t (0), s (1), t (1), \dots .
+\]
+
+% Source PDF p. 137
+
+To construct an effective listing of the elements of $S \cap T$, follow the arrows through the diagram below, deleting all pairs $(s(i), t(j))$ with unequal components and listing the first components of the remaining pairs.
+
+\[
+\begin{array}{c c c c c c c c}
+(s (0), t (0)) & \to & (s (1), t (0)) & & (s (2), t (0)) & \to & (s (3), t (0)) & \dots \\
+& \swarrow & & \nearrow & & \swarrow & & \\
+(s (0), t (1)) & & (s (1), t (1)) & & (s (2), t (1)) & \dots & & \\
+\downarrow & \nearrow & & \swarrow & & \\
+(s (0), t (2)) & & (s (1), t (2)) & \dots & & \\
+& \swarrow & & \\
+(s (0), t (3)) & \dots & & \\
+\downarrow & & & \\
+\vdots & & &
+\end{array}
+\]
+\end{exercise}
+
+\begin{exercise}
+\textbf{(3.4.1)} To compute $h(i,j)$, we run the Turing machine M on the input i and check whether it halts in at most j steps. If it does, we set $h(i,j) \equiv i$; if it does not, we set $h(i,j) \equiv a$. Intuitively, this procedure gives an algorithm for computing h. It follows from the Church-Markov-Turing thesis that h is computable.
+\end{exercise}
+
+\begin{exercise}
+\textbf{(3.4.2)} By the definition of recursively enumerable, the empty subset of $\mathbf{N}$, which is the range of the empty partial function\footnote[1]{Recall from Exercise (2.1.1) that the empty partial function from N to N is computable.} on $\mathbf{N}$, is recursively enumerable, and each nonempty recursively enumerable subset of $\mathbf{N}$ is the range of a total computable function on $\mathbf{N}$. Conversely, suppose $S \subset \mathbf{N}$ is the range of a computable partial function $\varphi$ from $\mathbf{N}$ to $\mathbf{N}$; we may assume that $\varphi$ is not the empty partial function. By Theorem (3.3), there exists a total computable function $f: \mathbf{N} \to \mathbf{N}$ that maps $\mathbf{N}$ onto domain $(\varphi)$. Since $\varphi \circ f$ is a total computable function mapping $\mathbf{N}$ onto $S$, it follows that $S$ is recursively enumerable.
+\end{exercise}
+
+\begin{exercise}
+\textbf{(3.5.1)} Let $S$ be an infinite recursive subset of $\mathbf{N}$. Define a total function $f: \mathbf{N} \to \mathbf{N}$ inductively, as follows:
+
+\[
+f (0) \equiv \text{ the least } n \text{ such that } n \in S,
+\]
+
+and for each $k \in  \mathbf{N}$,
+
+\[
+f (k + 1) \equiv \text{ the least } n \text{ such that } n > f (k) \text{ and } n \in S.
+\]
+
+% Source PDF p. 138
+
+Since S is recursive, f is computable, by the Church-Markov-Turing thesis. Also, f is strictly increasing and therefore one-one. It is clear that if $s \in S$, then $s = f(k)$ for some $k \leq s$; so f maps N onto S. Moreover, $\varphi$ is informally computable: to compute $\varphi(n)$, we first check whether or not n belongs to S; if it does, then, by examining the values $f(0), \ldots, f(n)$, we can find $f^{-1}(n)$. By the Church-Markov-Turing thesis, $\varphi$ is computable.
+\end{exercise}
+
+\begin{exercise}
+\textbf{(3.5.2)} Let S be a recursive set. If $S = \emptyset$, then it is certainly recursively enumerable. If $S \neq \emptyset$, choose an element a of S and define a total computable function f from N onto S by
+
+\[
+\begin{array}{r c l}
+f (n) & = & n \quad \text{ if } n \in S, \\
+& = & a \quad \text{ if } n \notin S.
+\end{array}
+\]
+
+Then $f$ is a recursive enumeration of $S$, which is therefore recursively enumerable.
+\end{exercise}
+
+\begin{exercise}
+\textbf{(3.5.3)} Since the empty subset of N is recursively enumerable and since it is both the domain and the range of the (computable) empty partial function on N, we may restrict our attention to a nonempty subset S of N. Suppose there exists a computable partial function $\varphi: \mathbf{N} \to  \mathbf{N}$ whose domain is a recursive subset of N and whose range is S. Fixing $a \in S$, define
+
+\[
+\begin{array}{r c l l}
+f (n) & = & \varphi (n) & \text{ if } n \in \operatorname{domain} (\varphi), \\
+& = & a & \text{ if } n \notin \operatorname{domain} (\varphi).
+\end{array}
+\]
+
+Then f is a total computable function from N onto S, which is therefore recursively enumerable. The converse is a trivial consequence of the definition of recursively enumerable.
+\end{exercise}
+\par
+
+
+\begin{exercise}
+% Source PDF p. 138
+
+\begin{center}
+\small
+\begin{tabular}{cccc}
+\toprule
+ & $\mathbf{0}$ & $\mathbf{1}$ & $\mathbf{B}$ \\
+\midrule
+$\mathbf{0}$ & $(1,0,R)$ & undefined & undefined \\
+$\mathbf{1}$ & $(3,1,R)$ & $(1,0,L)$ & $(2,0,R)$ \\
+$\mathbf{2}$ & undefined & undefined & $(2,0,R)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+(Note that we do not need a row corresponding to the halt state 3.) Next form the string
+
+\[
+\sigma \equiv 3 / (1, 0, R) / \perp / \perp / (3, 1, R) / (1, 0, L) / (2, 0, R) / \perp / \perp / (2, 0, R).
+\]
+
+Then encode $\sigma$:
+
+% Source PDF p. 139
+
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{cccccccc}
+$10011$ & $11111$ & $10001$ & $11111$ & $10000$ & $11111$ & $11101$ & $11111$ \\
+$3$ & $/$ & $1$ & $/$ & $0$ & $/$ & $R$ & $/$ \\[3pt]
+$11011$ & $11111$ & $11011$ & $11111$ & $10011$ & $11111$ & $10001$ & $11111$ \\
+$\bot$ & $/$ & $\bot$ & $/$ & $3$ & $/$ & $1$ & $/$ \\[3pt]
+$11101$ & $11111$ & $10001$ & $11111$ & $10000$ & $11111$ & $11100$ & $11111$ \\
+$R$ & $/$ & $1$ & $/$ & $0$ & $/$ & $L$ & $/$ \\[3pt]
+$10010$ & $11111$ & $10000$ & $11111$ & $11101$ & $11111$ & $11011$ & $11111$ \\
+$2$ & $/$ & $0$ & $/$ & $R$ & $/$ & $\bot$ & $/$ \\[3pt]
+$11011$ & $11111$ & $10010$ & $11111$ & $10000$ & $11111$ & $11101$ &  \\
+$\bot$ & $/$ & $2$ & $/$ & $0$ & $/$ & $R$ &  \\[3pt]
+\end{tabular}
+\end{center}
+\end{exercise}
+
+\begin{exercise}
+\textbf{(3.7.2)} (i)
+
+\[
+\begin{array}{c c c c c c}
+10011 & 11111 & 10001 & 11111 & 10001 & 11111 \\
+3 & / & 1 & / & 1 & / \\
+11101 & 11111 & 11011 & 11111 & 10001 \\
+R & / & \bot & / & 1
+\end{array}
+\]
+
+The string is not in range($\gamma$), as the last symbol, 1, of its decoded form is part of an uncompleted triple.
+
+\textbf{(3.7.2)} (ii)
+
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{cccccccc}
+$10011$ & $11111$ & $10001$ & $11111$ & $11010$ & $11111$ & $11101$ & $11111$ \\
+$3$ & $/$ & $1$ & $/$ & $\mathbf{B}$ & $/$ & $R$ & $/$ \\[3pt]
+$10010$ & $11111$ & $10001$ & $11111$ & $11101$ & $11111$ & $11011$ & $11111$ \\
+$2$ & $/$ & $1$ & $/$ & $R$ & $/$ & $\bot$ & $/$ \\[3pt]
+$10011$ & $11111$ & $11010$ & $11111$ & $11100$ & $11111$ & $11011$ & $11111$ \\
+$3$ & $/$ & $\mathbf{B}$ & $/$ & $L$ & $/$ & $\bot$ & $/$ \\[3pt]
+$11011$ & $11111$ & $10010$ & $11111$ & $10000$ & $11111$ & $11101$ & $11111$ \\
+$\bot$ & $/$ & $2$ & $/$ & $0$ & $/$ & $R$ & $/$ \\[3pt]
+$10011$ & $11111$ & $11010$ & $11111$ & $11100$ & $11111$ & $11011$ &  \\
+$3$ & $/$ & $\mathbf{B}$ & $/$ & $L$ & $/$ & $\bot$ &  \\[3pt]
+\end{tabular}
+\end{center}
+
+% Source PDF p. 140
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.92\linewidth,height=.67\textheight,keepaspectratio]{images/2608116221c927a370f7986afbc709d61301d5716ee716372b7ac914c429df22.jpg}\par\smallskip
+{\small \textsc{FIGURE 27.} The Turing machine decoded in solution (3.7.2)(ii).\par}
+\end{figure}
+
+\begin{center}
+\small
+\begin{tabular}{cccc}
+\toprule
+ & $0$ & $1$ & $\mathbf{B}$ \\
+\midrule
+$0$ & $(1, \mathbf{B}, R)$ & $(2, 1, R)$ & undefined \\
+$1$ & $(3, \mathbf{B}, L)$ & undefined & undefined \\
+2 & $(2, 0, R)$ & $(3, \mathbf{B}, L)$ & undefined \\
+3 & undefined & undefined & undefined \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+If this string is the encoded form of a normalised binary Turing machine M, then M has states 0, 1, 2, 3, with start state 0 and halt state 3. Starting from the third symbol, 1, of the decoding, we form the state transition table below. (Of course, the row corresponding to the halt state 3 does not appear in the string encoding M.)
+
+We now see that our string represents the normalised binary Turing machine described in Figure 27.
+
+\textbf{(3.7.2)} (iii)
+
+\begin{center}
+\small
+\begin{tabular}{cccccccc}
+$10011$ & $11111$ & $10001$ & $11111$ & $10000$ & $11111$ & $11101$ & $11111$ \\
+3 & / & $1$ & / & $0$ & / & R & / \\
+$11011$ & $11111$ & $10000$ & $11111$ & $10001$ & $11111$ & $11100$ &  \\
+$\perp$ & / & $0$ & / & $1$ & / & L &  \\
+\end{tabular}
+\end{center}
+
+This number is not in \(\operatorname{range}(\gamma)\), as there is not sufficient information to encode a 4-by-3 transition table (corresponding to 4 states).
+
+% Source PDF p. 141
+\end{exercise}
+
+\begin{exercise}
+\textbf{(3.7.3)} By Proposition (3.2), the partial function $\theta : \mathbf{N} \to \mathbf{N}$ defined by
+
+\[
+\begin{array}{r c l l}
+\theta (n) & = & 1 & \text{ if } n \in S, \\
+& = & \text{ undefined } & \text{ if } n \notin S
+\end{array}
+\]
+
+is computable. Hence the product $\theta \varphi_{i}$ is computable. But
+
+\[
+\begin{array}{r c l l}
+\theta (n) \varphi_{i} (n) & = & \varphi_{i} (n) & \text{ if } n \in S, \\
+& = & \text{ undefined } & \text{ if } n \notin S.
+\end{array}
+\]
+\end{exercise}
+
+\begin{exercise}
+\textbf{(3.10.1)} Define a partial function $\Psi : \mathbf{N}^3 \to \mathbf{N}$ by
+
+\[
+\Psi (n, i, j) \equiv (\varphi_{i} \circ \varphi_{j}) (n)
+\]
+
+whenever the right side exists. Then $\Psi$ is computable: to compute $\Psi(n, i, j)$, first run $\mathcal{M}_j$ on the input $n$; if this computation halts, run $\mathcal{M}_i$ on the input $\varphi_j(n)$. Now choose $\nu \in \mathbf{N}$ such that $\Psi = \varphi_\nu^{(3)}$. By the $s$-$m$-$n$ theorem, there exists a total computable function $s: \mathbf{N}^3 \to \mathbf{N}$ such that
+
+\[
+\varphi_{s (k, i, j)} = \varphi_{k} ^{(3)} (\cdot , i, j).
+\]
+
+Defining a total computable function $g: \mathbf{N}^2 \to \mathbf{N}$ by $g(i,j) \equiv s(\nu, i,j)$, for all $i$ and $j$ we have
+
+\[
+\varphi_{g (i, j)} = \varphi_{s (\nu , i, j)} = \varphi_{\nu} ^{(3)} (\cdot , i, j) = \Psi (\cdot , i, j) = \varphi_{i} \circ \varphi_{j}.
+\]
+\end{exercise}
+
+\begin{exercise}
+\textbf{(3.11.1)} Since $\psi_0, \psi_1, \ldots$ has the universal property, the partial function $\Psi: \mathbf{N}^2 \to \mathbf{N}$ defined by $\Psi(n, k) \equiv \psi_n(k)$ is computable. Using the $s$-$m$-$n$ property of $\psi_0', \psi_1', \ldots$, we now see that there exists a total computable function $f: \mathbf{N} \to \mathbf{N}$ such that
+
+\[
+\psi_{f (n)} ^{\prime} = \Psi (n, \cdot) = \psi_{n}
+\]
+
+for each n.
+\end{exercise}
+
+\begin{exercise}
+\textbf{(3.11.2)} The necessity of the stated condition follows from Exercise (3.11.1). To prove its sufficiency, let $\psi_{0},\psi_{1},\ldots$ be an enumeration of the set of all computable partial functions from N to N, and suppose that there exist total computable functions $f:\mathbf{N}\to  \mathbf{N}$ and $g:\mathbf{N}\to  \mathbf{N}$ such that $\psi_{n}=\varphi_{f(n)}$ and $\varphi_{n}=\psi_{g(n)}$ for each n. Since the partial function $(n,k)\mapsto\varphi_{f(n)}(k)$ on $\mathbf{N}^{2}$ is computable (why?), $\psi_{0},\psi_{1},\ldots$ has the universal property. On the other hand, if $\Phi:\mathbf{N}^{2}\to  \mathbf{N}$ is a computable partial function, then, by Corollary (3.9), there exists a total computable function $s:\mathbf{N}\to  \mathbf{N}$ such that $\varphi_{s(n)}=\Phi(n,\cdot)$ for each n. Setting $t\equiv g\circ s$, we see that t is a total computable function on N such that $\psi_{t(n)}=\Phi(n,\cdot)$ for each n; hence $\psi_{0},\psi_{1},\ldots$ has the s-m-n property.
+\end{exercise}
+\par
+
