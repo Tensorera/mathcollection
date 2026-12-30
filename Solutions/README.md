@@ -27,7 +27,8 @@ Worked solutions to exercises of the volumes in this repository. They are origin
 | [GTM274](GTM274/README.md) | Brownian Motion, Martingales, and Stochastic Calculus | 62 | 62 | 0 | 0 | 0 | — |
 | [GTM230](GTM230/README.md) | An Introduction to Markov Processes | 58 | 58 | 0 | 0 | 0 | — |
 | [GTM237](GTM237/README.md) | An Introduction to Operators on the Hardy-Hilbert Space | 99 | 99 | 0 | 0 | 0 | — |
-| **Total** | | 2011 | 1954 | 40 | 0 | 17 | 159 |
+| [GTM041](GTM041/README.md) | Modular Functions and Dirichlet Series in Number Theory | 104 | 104 | 0 | 0 | 0 | — |
+| **Total** | | 2115 | 2058 | 40 | 0 | 17 | 159 |
 
 ## Layout
 

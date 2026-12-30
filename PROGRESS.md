@@ -12,7 +12,7 @@
 | Astra (local) | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Proofreading on main | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
-| Solutions | 14 / 304 | 4.6% | 0 | 9 | 281 | 0 | 0 | 0 |
+| Solutions | 15 / 304 | 4.9% | 0 | 9 | 280 | 0 | 0 | 0 |
 | Chinese translation | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 
 ## Volumes
@@ -65,7 +65,7 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM038](ConvertedLatex%28EN%29/GTM038/) | Several Complex Variables | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | — |
 | [GTM039](ConvertedLatex%28EN%29/GTM039/) | An Invitation to C∗-Algebras | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM040](ConvertedLatex%28EN%29/GTM040/) | Denumerable Markov Chains | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
-| [GTM041](ConvertedLatex%28EN%29/GTM041/) | Modular Functions and Dirichlet Series in Number Theory | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
+| [GTM041](ConvertedLatex%28EN%29/GTM041/) | Modular Functions and Dirichlet Series in Number Theory | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM042](ConvertedLatex%28EN%29/GTM042/) | Linear Representations of Finite Groups | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM043](ConvertedLatex%28EN%29/GTM043/) | Rings of Continuous Functions | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM044](ConvertedLatex%28EN%29/GTM044/) | Elementary Algebraic Geometry | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
