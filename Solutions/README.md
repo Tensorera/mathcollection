@@ -21,7 +21,8 @@ Worked solutions to exercises of the volumes in this repository. They are origin
 | [GTM057](GTM057/README.md) | Introduction to Knot Theory | 88 | 83 | 5 | 0 | 0 | — |
 | [GTM092](GTM092/README.md) | Sequences and Series in Banach Spaces | 89 | 82 | 7 | 0 | 0 | — |
 | [GTM172](GTM172/README.md) | Classical Topics in Complex Function Theory | 32 | 29 | 3 | 0 | 0 | — |
-| **Total** | | 1331 | 1276 | 38 | 0 | 17 | 159 |
+| [GTM275](GTM275/README.md) | Differential Geometry: Connections, Curvature, and Characteristic Classes | 146 | 146 | 0 | 0 | 0 | — |
+| **Total** | | 1477 | 1422 | 38 | 0 | 17 | 159 |
 
 ## Layout
 
