@@ -41,7 +41,8 @@ Worked solutions to exercises of the volumes in this repository. They are origin
 | [GTM081](GTM081/README.md) | Lectures on Riemann Surfaces | 105 | 105 | 0 | 0 | 0 | — |
 | [GTM177](GTM177/README.md) | Analytic Number Theory | 28 | 28 | 0 | 0 | 0 | — |
 | [GTM209](GTM209/README.md) | A Short Course on Spectral Theory | 169 | 169 | 0 | 0 | 0 | — |
-| **Total** | | 4239 | 4180 | 42 | 0 | 17 | 159 |
+| [GTM145](GTM145/README.md) | Homology Theory | 83 | 83 | 0 | 0 | 0 | — |
+| **Total** | | 4322 | 4263 | 42 | 0 | 17 | 159 |
 
 ## Layout
 

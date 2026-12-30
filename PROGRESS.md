@@ -12,7 +12,7 @@
 | Astra (local) | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Proofreading on main | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
-| Solutions | 26 / 304 | 8.6% | 0 | 11 | 267 | 0 | 0 | 0 |
+| Solutions | 27 / 304 | 8.9% | 0 | 11 | 266 | 0 | 0 | 0 |
 | Chinese translation | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 
 ## Volumes
@@ -170,7 +170,7 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM142](ConvertedLatex%28EN%29/GTM142/) | Real and Functional Analysis | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM143](ConvertedLatex%28EN%29/GTM143/) | Measure Theory | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | — |
 | [GTM144](ConvertedLatex%28EN%29/GTM144/) | Noncommutative Algebra | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
-| [GTM145](ConvertedLatex%28EN%29/GTM145/) | Homology Theory | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
+| [GTM145](ConvertedLatex%28EN%29/GTM145/) | Homology Theory | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM146](ConvertedLatex%28EN%29/GTM146/) | Computability | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM147](ConvertedLatex%28EN%29/GTM147/) | Algebraic K-Theory and Its Applications | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM148](ConvertedLatex%28EN%29/GTM148/) | An Introduction to the Theory of Groups | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
