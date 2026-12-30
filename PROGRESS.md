@@ -12,7 +12,7 @@
 | Astra (local) | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Proofreading on main | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
-| Solutions | 11 / 304 | 3.6% | 0 | 9 | 284 | 0 | 0 | 0 |
+| Solutions | 12 / 304 | 3.9% | 0 | 9 | 283 | 0 | 0 | 0 |
 | Chinese translation | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 
 ## Volumes
@@ -299,7 +299,7 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM271](ConvertedLatex%28EN%29/GTM271/) | Integer Programming | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM272](ConvertedLatex%28EN%29/GTM272/) | Operator Theoretic Aspects of Ergodic Theory | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM273](ConvertedLatex%28EN%29/GTM273/) | Homotopical Topology | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
-| [GTM274](ConvertedLatex%28EN%29/GTM274/) | Brownian Motion, Martingales, and Stochastic Calculus | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
+| [GTM274](ConvertedLatex%28EN%29/GTM274/) | Brownian Motion, Martingales, and Stochastic Calculus | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM275](ConvertedLatex%28EN%29/GTM275/) | Differential Geometry: Connections, Curvature, and Characteristic Classes | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM276](ConvertedLatex%28EN%29/GTM276/) | Functional Analysis, Spectral Theory, and Applications | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM277](ConvertedLatex%28EN%29/GTM277/) | The Moment Problem | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
