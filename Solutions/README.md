@@ -29,7 +29,8 @@ Worked solutions to exercises of the volumes in this repository. They are origin
 | [GTM237](GTM237/README.md) | An Introduction to Operators on the Hardy-Hilbert Space | 99 | 99 | 0 | 0 | 0 | — |
 | [GTM041](GTM041/README.md) | Modular Functions and Dirichlet Series in Number Theory | 104 | 104 | 0 | 0 | 0 | — |
 | [GTM099](GTM099/README.md) | Finite Reflection Groups | 106 | 106 | 0 | 0 | 0 | — |
-| **Total** | | 2221 | 2164 | 40 | 0 | 17 | 159 |
+| [GTM042](GTM042/README.md) | Linear Representations of Finite Groups | 130 | 130 | 0 | 0 | 0 | — |
+| **Total** | | 2351 | 2294 | 40 | 0 | 17 | 159 |
 
 ## Layout
 
