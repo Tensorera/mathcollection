@@ -31,7 +31,8 @@ Worked solutions to exercises of the volumes in this repository. They are origin
 | [GTM099](GTM099/README.md) | Finite Reflection Groups | 106 | 106 | 0 | 0 | 0 | — |
 | [GTM042](GTM042/README.md) | Linear Representations of Finite Groups | 130 | 130 | 0 | 0 | 0 | — |
 | [GTM203](GTM203/README.md) | The Symmetric Group | 100 | 100 | 0 | 0 | 0 | — |
-| **Total** | | 2451 | 2394 | 40 | 0 | 17 | 159 |
+| [GTM039](GTM039/README.md) | An Invitation to C∗-Algebras | 38 | 38 | 0 | 0 | 0 | — |
+| **Total** | | 2489 | 2432 | 40 | 0 | 17 | 159 |
 
 ## Layout
 
