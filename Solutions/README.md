@@ -38,7 +38,8 @@ Worked solutions to exercises of the volumes in this repository. They are origin
 | [GTM091](GTM091/README.md) | The Geometry of Discrete Groups | 178 | 178 | 0 | 0 | 0 | — |
 | [GTM132](GTM132/README.md) | Iteration of Rational Functions | 183 | 183 | 0 | 0 | 0 | — |
 | [GTM171](GTM171/README.md) | Riemannian Geometry | 306 | 305 | 1 | 0 | 0 | — |
-| **Total** | | 3937 | 3878 | 42 | 0 | 17 | 159 |
+| [GTM081](GTM081/README.md) | Lectures on Riemann Surfaces | 105 | 105 | 0 | 0 | 0 | — |
+| **Total** | | 4042 | 3983 | 42 | 0 | 17 | 159 |
 
 ## Layout
 
