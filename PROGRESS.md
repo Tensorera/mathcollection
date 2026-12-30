@@ -12,7 +12,7 @@
 | Astra (local) | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Proofreading on main | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
-| Solutions | 10 / 304 | 3.3% | 0 | 9 | 285 | 0 | 0 | 0 |
+| Solutions | 11 / 304 | 3.6% | 0 | 9 | 284 | 0 | 0 | 0 |
 | Chinese translation | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 
 ## Volumes
@@ -153,7 +153,7 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM125](ConvertedLatex%28EN%29/GTM125/) | Complex Variables | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM126](ConvertedLatex%28EN%29/GTM126/) | Linear Algebraic Groups | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | — |
 | [GTM127](ConvertedLatex%28EN%29/GTM127/) | A Basic Course in Algebraic Topology | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
-| [GTM128](ConvertedLatex%28EN%29/GTM128/) | Partial Differential Equations | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
+| [GTM128](ConvertedLatex%28EN%29/GTM128/) | Partial Differential Equations | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM129](ConvertedLatex%28EN%29/GTM129/) | Representation Theory | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM130](ConvertedLatex%28EN%29/GTM130/) | Tensor Geometry | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM131](ConvertedLatex%28EN%29/GTM131/) | A First Course in Noncommutative Rings | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
