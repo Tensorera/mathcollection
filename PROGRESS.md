@@ -12,7 +12,7 @@
 | Astra (local) | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Proofreading on main | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
-| Solutions | 21 / 304 | 6.9% | 0 | 10 | 273 | 0 | 0 | 0 |
+| Solutions | 22 / 304 | 7.2% | 0 | 10 | 272 | 0 | 0 | 0 |
 | Chinese translation | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 
 ## Volumes
@@ -115,7 +115,7 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM088](ConvertedLatex%28EN%29/GTM088/) | Associative Algebras | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM089](ConvertedLatex%28EN%29/GTM089/) | Introduction to Algebraic and Abelian Functions | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM090](ConvertedLatex%28EN%29/GTM090/) | An Introduction to Convex Polytopes | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
-| [GTM091](ConvertedLatex%28EN%29/GTM091/) | The Geometry of Discrete Groups | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
+| [GTM091](ConvertedLatex%28EN%29/GTM091/) | The Geometry of Discrete Groups | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM092](ConvertedLatex%28EN%29/GTM092/) | Sequences and Series in Banach Spaces | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
 | [GTM093](ConvertedLatex%28EN%29/GTM093/) | Modern Geometry — Methods and Applications I | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM094](ConvertedLatex%28EN%29/GTM094/) | Foundations of Differentiable Manifolds and Lie Groups | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |

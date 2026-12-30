@@ -35,7 +35,8 @@ Worked solutions to exercises of the volumes in this repository. They are origin
 | [GTM115](GTM115/README.md) | Differential Geometry: Manifolds, Curves, and Surfaces | 154 | 154 | 0 | 0 | 0 | — |
 | [GTM060](GTM060/README.md) | Mathematical Methods of Classical Mechanics | 319 | 319 | 0 | 0 | 0 | — |
 | [GTM176](GTM176/README.md) | Introduction to Riemannian Manifolds | 308 | 307 | 1 | 0 | 0 | — |
-| **Total** | | 3270 | 3212 | 41 | 0 | 17 | 159 |
+| [GTM091](GTM091/README.md) | The Geometry of Discrete Groups | 178 | 178 | 0 | 0 | 0 | — |
+| **Total** | | 3448 | 3390 | 41 | 0 | 17 | 159 |
 
 ## Layout
 
