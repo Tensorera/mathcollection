@@ -12,7 +12,7 @@
 | Astra (local) | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Proofreading on main | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
-| Solutions | 15 / 304 | 4.9% | 0 | 9 | 280 | 0 | 0 | 0 |
+| Solutions | 16 / 304 | 5.3% | 0 | 9 | 279 | 0 | 0 | 0 |
 | Chinese translation | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 
 ## Volumes
@@ -124,7 +124,7 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM096](ConvertedLatex%28EN%29/GTM096/) | A Course in Functional Analysis | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM097](ConvertedLatex%28EN%29/GTM097/) | Introduction to Elliptic Curves and Modular Forms | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM098](ConvertedLatex%28EN%29/GTM098/) | Representations of Compact Lie Groups | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
-| [GTM099](ConvertedLatex%28EN%29/GTM099/) | Finite Reflection Groups | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
+| [GTM099](ConvertedLatex%28EN%29/GTM099/) | Finite Reflection Groups | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM100](ConvertedLatex%28EN%29/GTM100/) | Harmonic Analysis on Semigroups | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM101](ConvertedLatex%28EN%29/GTM101/) | Galois Theory | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM102](ConvertedLatex%28EN%29/GTM102/) | Lie Groups, Lie Algebras, and Their Representations | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |

@@ -28,7 +28,8 @@ Worked solutions to exercises of the volumes in this repository. They are origin
 | [GTM230](GTM230/README.md) | An Introduction to Markov Processes | 58 | 58 | 0 | 0 | 0 | — |
 | [GTM237](GTM237/README.md) | An Introduction to Operators on the Hardy-Hilbert Space | 99 | 99 | 0 | 0 | 0 | — |
 | [GTM041](GTM041/README.md) | Modular Functions and Dirichlet Series in Number Theory | 104 | 104 | 0 | 0 | 0 | — |
-| **Total** | | 2115 | 2058 | 40 | 0 | 17 | 159 |
+| [GTM099](GTM099/README.md) | Finite Reflection Groups | 106 | 106 | 0 | 0 | 0 | — |
+| **Total** | | 2221 | 2164 | 40 | 0 | 17 | 159 |
 
 ## Layout
 
