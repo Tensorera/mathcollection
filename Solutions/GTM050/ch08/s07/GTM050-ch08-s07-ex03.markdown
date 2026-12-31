@@ -1,0 +1,153 @@
+# 8.7 — Exercise 3.
+
+**Label:** 3.
+
+[Source](../../../../ConvertedLatex%28EN%29/GTM050/chapters/ch08-s07-ex01-exercises.tex#L17)
+
+**Status:** Solved
+
+Here is a Python 3 program using the standard library. The result is a finite list of functions. Each function takes integer parameters `j,k` and returns a solution, except that a rejected isolated candidate returns `None`. Constant functions encode isolated points, and a two-parameter function covers the identically zero equation. Repetitions are harmless. The computation uses exact integers throughout.
+
+```python
+from math import gcd, isqrt
+
+def roots(n):
+    if n < 0:
+        return []
+    r = isqrt(n)
+    return list({r, -r}) if r*r == n else []
+
+def bezout(a, b):
+    r, s = abs(a), abs(b)
+    x, y, u, v = 1, 0, 0, 1
+    while s:
+        q = r // s
+        r, s = s, r-q*s
+        x, u = u, x-q*u
+        y, v = v, y-q*v
+    return r, x if a >= 0 else -x, y if b >= 0 else -y
+
+def linear(a, b, c):
+    if a == b == 0:
+        return [lambda j=0,k=0: (j,k)] if c == 0 else []
+    g, u, v = bezout(a,b)
+    if c % g:
+        return []
+    return [lambda j=0,k=0: (-c//g*u+b//g*j,
+                              -c//g*v-a//g*j)]
+
+def mul(z,w,D):
+    x,y = z
+    u,v = w
+    return x*u+D*y*v, x*v+y*u
+
+def power(z,n,D):
+    if n < 0:
+        z,n = (z[0],-z[1]),-n
+    r = (1,0)
+    while n:
+        if n & 1:
+            r = mul(r,z,D)
+        z = mul(z,z,D)
+        n //= 2
+    return r
+
+def solve(a,b,c,d,e,f):
+    if a == b == c == 0:
+        return linear(d,e,f)
+    if a == 0:
+        if c:
+            fs = solve(c,b,a,e,d,f)
+            def swap(F):
+                def fun(j=0,k=0):
+                    z = F(j,k)
+                    return None if z is None else z[::-1]
+                return fun
+            return [swap(F) for F in fs]
+        fs = solve(b,b,0,d+e,e,f)
+        def shear(F):
+            def fun(j=0,k=0):
+                z = F(j,k)
+                return None if z is None else (z[0],z[0]+z[1])
+            return fun
+        return [shear(F) for F in fs]
+    D = b*b-4*a*c
+    B = b*d-2*a*e
+    C = d*d-4*a*f
+    out = []
+    if D == 0:
+        if B == 0:
+            for t in roots(C):
+                out.extend(linear(2*a,b,d-t))
+            return out
+        L = abs(4*a*B)
+        def parabola(t):
+            if (t*t-C) % (2*B):
+                return None
+            y = (t*t-C)//(2*B)
+            if (t-b*y-d) % (2*a):
+                return None
+            return ((t-b*y-d)//(2*a),y)
+        for t in range(L):
+            if parabola(t) is not None:
+                out.append(lambda j=0,k=0,t=t: parabola(t+L*j))
+        return out
+    M = B*B-D*C
+    L = abs(2*a*D)
+    def back(u,t):
+        if (u-B) % D:
+            return None
+        y = (u-B)//D
+        if (t-b*y-d) % (2*a):
+            return None
+        return ((t-b*y-d)//(2*a),y)
+    def point(u,t):
+        z = back(u,t)
+        if z is not None:
+            out.append(lambda j=0,k=0,z=z: z)
+    if D < 0:
+        if M >= 0:
+            h = isqrt(M//(-D))
+            for t in range(-h,h+1):
+                for u in roots(M+D*t*t):
+                    point(u,t)
+        return out
+    r = isqrt(D)
+    if r*r == D:
+        if M == 0:
+            for sign in (-1,1):
+                for t in range(L):
+                    if back(sign*r*t,t) is not None:
+                        out.append(lambda j=0,k=0,t=t,sign=sign:
+                                   back(sign*r*(t+L*j),t+L*j))
+        else:
+            for q in range(1,isqrt(abs(M))+1):
+                if M % q:
+                    continue
+                for v in {q,-q,M//q,-M//q}:
+                    w = M//v
+                    if (v+w)%2 == 0 and (w-v)%(2*r) == 0:
+                        point((v+w)//2,(w-v)//(2*r))
+        return out
+    if M == 0:
+        point(0,0)
+        return out
+    h = 1
+    while not roots(1+D*h*h):
+        h += 1
+    U = (isqrt(1+D*h*h),h)
+    V = U
+    while (V[0]-1)%L or V[1]%L:
+        V = mul(V,U,D)
+    bound = (V[0]+D*V[1]+1)*(abs(M)+1)
+    for t in range(-bound,bound+1):
+        for u in roots(M+D*t*t):
+            if back(u,t) is not None:
+                out.append(lambda j=0,k=0,z=(u,t):
+                           back(*mul(z,power(V,j,D),D)))
+    return out
+```
+
+The reduction is $u=Dy+B$, $t=2ax+by+d$, with $u^2-Dt^2=M$. The inverse integrality tests are exactly `back`. The definite, square and parabolic branches follow by bounding squares, factoring $(u-rt)(u+rt)$, and testing residue classes respectively.
+
+For the nonsquare positive case Pell's theorem guarantees termination of the search for $U$. Its norm is 1, so some positive power $V$ is 1 modulo $L$ in the finite unit group. Multiplication by $V$ in either direction preserves `back`. Every nonzero solution can be scaled by a power of $V$ to satisfy $\sqrt{|M|}\le|u+t\sqrt D|<V\sqrt{|M|}$. Its conjugate has absolute value at most $\sqrt{|M|}$, giving $2|t|\sqrt D\le(V+1)\sqrt{|M|}$. The integral `bound` exceeds this bound on $|t|$. Thus every orbit meets the finite enumeration, and each generated point solves the original equation. The method favors completeness over speed and can be expensive for a large Pell unit. The program is supplied as a construction and was not executed.
