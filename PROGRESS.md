@@ -12,7 +12,7 @@
 | Sampled review | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Proofreading on main | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
-| Solutions | 45 / 304 | 14.8% | 0 | 16 | 243 | 0 | 0 | 0 |
+| Solutions | 45 / 304 | 14.8% | 0 | 17 | 242 | 0 | 0 | 0 |
 | Chinese translation | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 
 ## Volumes
@@ -103,7 +103,7 @@ Check existing work, contributor assignments and open PRs before claiming a task
 | [GTM076](ConvertedLatex%28EN%29/GTM076/) | Algebraic Geometry | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM077](ConvertedLatex%28EN%29/GTM077/) | Lectures on the Theory of Algebraic Numbers | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | — |
 | [GTM078](ConvertedLatex%28EN%29/GTM078/) | A Course in Universal Algebra | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
-| [GTM079](ConvertedLatex%28EN%29/GTM079/) | An Introduction to Ergodic Theory | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | — |
+| [GTM079](ConvertedLatex%28EN%29/GTM079/) | An Introduction to Ergodic Theory | ✅ | ✅ | ✅ | ⬜ | 🟡 | ⬜ | — |
 | [GTM080](ConvertedLatex%28EN%29/GTM080/) | A Course in the Theory of Groups | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM081](ConvertedLatex%28EN%29/GTM081/) | Lectures on Riemann Surfaces | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM082](ConvertedLatex%28EN%29/GTM082/) | Differential Forms in Algebraic Topology | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
