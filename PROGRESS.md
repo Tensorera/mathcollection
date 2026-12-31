@@ -12,7 +12,7 @@
 | Astra (local) | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Proofreading on main | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
-| Solutions | 28 / 304 | 9.2% | 0 | 11 | 265 | 0 | 0 | 0 |
+| Solutions | 29 / 304 | 9.5% | 0 | 11 | 264 | 0 | 0 | 0 |
 | Chinese translation | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 
 ## Volumes
@@ -189,7 +189,7 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM161](ConvertedLatex%28EN%29/GTM161/) | Polynomials and Polynomial Inequalities | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM162](ConvertedLatex%28EN%29/GTM162/) | Groups and Representations | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM163](ConvertedLatex%28EN%29/GTM163/) | Permutation Groups | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
-| [GTM164](ConvertedLatex%28EN%29/GTM164/) | Additive Number Theory | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
+| [GTM164](ConvertedLatex%28EN%29/GTM164/) | Additive Number Theory | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM165](ConvertedLatex%28EN%29/GTM165/) | Additive Number Theory: Inverse Problems and the Geometry of Sumsets | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM166](ConvertedLatex%28EN%29/GTM166/) | Differential Geometry: Cartan’s Generalization of Klein’s Erlangen Program | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM167](ConvertedLatex%28EN%29/GTM167/) | Field and Galois Theory | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
