@@ -1,0 +1,15 @@
+# 23.5 Normal, Poisson, and degenerate convergence. — specialization of 23.4C
+
+**Label:** 23.5 Normal, Poisson, and degenerate convergence. — specialization of 23.4C
+
+[Reader prompt](../../../../ConvertedLatex%28EN%29/GTM045/chapters/ch06-s23-23-solution-of-the-central-limit-problem.tex#L1005) · [Extrema criterion](../../../../ConvertedLatex%28EN%29/GTM045/chapters/ch06-s23-23-solution-of-the-central-limit-problem.tex#L839)
+
+**Status:** Solved
+
+Let the row variables be independent and uniformly asymptotically negligible. Write $L_n=\min_kX_{nk}$, $M_n=\max_kX_{nk}$, $T_{nk}(t)=X_{nk}1_{\{|X_{nk}|<t\}}$, $V_n(t)=\sum_k\operatorname{Var}T_{nk}(t)$ and $A_n(t)=\sum_k ET_{nk}(t)$. The extrema criterion concerns sums after a suitable deterministic centering. To specify the uncentered location one must also impose the drift condition.
+
+**Normal.** For $N(\alpha,\sigma^2)$ the canonical measure is $\sigma^2\delta_0$, so there are no off-zero jumps. Both extrema converge in probability to zero, equivalently $\max_k|X_{nk}|\to0$ in probability. The small-jump variance must tend to $\sigma^2$. Under the extrema condition this means $V_n(t)\to\sigma^2$ for any one fixed $t>0$. Indeed independence yields $1-e^{-\sum p_{nk}}\le P(\max_k|X_{nk}|\ge s)\le\sum p_{nk}$ for $p_{nk}=P(|X_{nk}|\ge s)$, so all these tail sums tend to zero. Changing between two fixed cutoffs affects the variance sum by at most three times the larger squared cutoff times the tail sum at the smaller one. For uncentered convergence require $A_n(t)\to\alpha$. Otherwise subtract $A_n(t)-\alpha$.
+
+**Poisson.** For a Poisson law of rate $\lambda>0$, $d\Psi=(\lambda/2)\delta_1$, so the off-zero jump measure is $\lambda\delta_1$ and the Gaussian mass is zero. Substitution in 23.4C gives $L_n\to0$ in probability and $M_n\Rightarrow B$ with $P(B=0)=e^{-\lambda}$, $P(B=1)=1-e^{-\lambda}$. Indeed for $0<x<1$ the limiting probability $P(M_n<x)$ is $e^{-\lambda}$, and for $x>1$ it is one. At negative continuity points it is zero. The variance condition is $V_n(t)\to0$ for any fixed $0<t<1$. To see equivalence with the small-cutoff formulation, the extrema product formulas and uniform negligibility give $\sum_kP(X_{nk}\ge x)\to\lambda$ for $0<x<1$ and zero for $x>1$, while the negative tail sums tend to zero for every fixed negative threshold. Thus the mass between any two positive radii strictly below one tends to zero, and the same cutoff comparison applies. For the unshifted Poisson law also require $A_n(t)\to0$. Otherwise subtract $A_n(t)$. For a translated Poisson law change this drift to the translation.
+
+**Degenerate.** A point mass at $a$ has zero canonical measure. Both extrema converge in probability to zero and $V_n(t)\to0$ for one fixed $t>0$. For the uncentered sum require $A_n(t)\to a$, otherwise subtract $A_n(t)-a$. These assertions are precisely the normal case with $\sigma^2=0$. The Poisson criteria likewise reduce to this case at rate zero. The drift qualifications follow directly from condition (iii) of 23.4A, or by applying it to the deterministic shift of each row sum.
