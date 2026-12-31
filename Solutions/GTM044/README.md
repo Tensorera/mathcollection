@@ -1,0 +1,226 @@
+# GTM044 — Elementary Algebraic Geometry
+
+220 recorded items; 220 Solved, 0 Partial, 0 Not solved, 0 No problem posed. Statuses are author assessments.
+
+All identified exercises attempted.
+
+- [Chapter I, (1.2.5) — Union of varieties](ch01/s01/GTM044-ch01-s01-check01.markdown) — Solved
+- [Chapter I, §2 — Density in the projective completion](ch01/s02/GTM044-ch01-s02-check01.markdown) — Solved
+- [Chapter I, Example 2.6 — Identifying two points of a sphere](ch01/s02/GTM044-ch01-s02-check02.markdown) — Solved
+- [Chapter I, Exercise 2.1](ch01/s02/GTM044-ch01-s02-ex01.markdown) — Solved
+- [Chapter I, Exercise 2.2](ch01/s02/GTM044-ch01-s02-ex02.markdown) — Solved
+- [Chapter I, Exercise 2.3](ch01/s02/GTM044-ch01-s02-ex03.markdown) — Solved
+- [Chapter I, Example 3.3 — Completing a polynomial graph](ch01/s03/GTM044-ch01-s03-check01.markdown) — Solved
+- [Chapter I, Exercise 3.1](ch01/s03/GTM044-ch01-s03-ex01.markdown) — Solved
+- [Chapter I, Exercise 3.2](ch01/s03/GTM044-ch01-s03-ex02.markdown) — Solved
+- [Chapter I, Exercise 3.3](ch01/s03/GTM044-ch01-s03-ex03.markdown) — Solved
+- [Chapter I, Exercise 4.1](ch01/s04/GTM044-ch01-s04-ex01.markdown) — Solved
+- [Chapter I, Exercise 4.2](ch01/s04/GTM044-ch01-s04-ex02.markdown) — Solved
+- [Chapter I, Exercise 4.3](ch01/s04/GTM044-ch01-s04-ex03.markdown) — Solved
+- [Chapter II, §1 — Agreement of the projective topologies](ch02/s01/GTM044-ch02-s01-check01.markdown) — Solved
+- [Chapter II, Exercise 1.1](ch02/s01/GTM044-ch02-s01-ex01.markdown) — Solved
+- [Chapter II, Exercise 1.2](ch02/s01/GTM044-ch02-s01-ex02.markdown) — Solved
+- [Chapter II, Exercise 1.3](ch02/s01/GTM044-ch02-s01-ex03.markdown) — Solved
+- [Chapter II, Lemma 2.17, (4)](ch02/s02/GTM044-ch02-s02-check01.markdown) — Solved
+- [Chapter II, Example 2.22 — The homogeneous surface](ch02/s02/GTM044-ch02-s02-check02.markdown) — Solved
+- [Chapter II, Example 2.22 — Irreducibility after homogenization](ch02/s02/GTM044-ch02-s02-check03.markdown) — Solved
+- [Chapter II, Exercise 2.1](ch02/s02/GTM044-ch02-s02-ex01.markdown) — Solved
+- [Chapter II, Exercise 2.2](ch02/s02/GTM044-ch02-s02-ex02.markdown) — Solved
+- [Chapter II, Exercise 2.3](ch02/s02/GTM044-ch02-s02-ex03.markdown) — Solved
+- [Chapter II, Exercise 3.1](ch02/s03/GTM044-ch02-s03-ex01.markdown) — Solved
+- [Chapter II, Exercise 3.2](ch02/s03/GTM044-ch02-s03-ex02.markdown) — Solved
+- [Chapter II, Exercise 3.3](ch02/s03/GTM044-ch02-s03-ex03.markdown) — Solved
+- [Chapter II, Exercise 3.4](ch02/s03/GTM044-ch02-s03-ex04.markdown) — Solved
+- [Chapter II, Exercise 3.5](ch02/s03/GTM044-ch02-s03-ex05.markdown) — Solved
+- [Chapter II, Exercise 4.1](ch02/s04/GTM044-ch02-s04-ex01.markdown) — Solved
+- [Chapter II, Exercise 4.2](ch02/s04/GTM044-ch02-s04-ex02.markdown) — Solved
+- [Chapter II, Exercise 4.3](ch02/s04/GTM044-ch02-s04-ex03.markdown) — Solved
+- [Chapter II, Exercise 4.4](ch02/s04/GTM044-ch02-s04-ex04.markdown) — Solved
+- [Chapter II, Exercise 5.1 — Lemma 5.11](ch02/s05/GTM044-ch02-s05-ex01.markdown) — Solved
+- [Chapter II, Exercise 5.2](ch02/s05/GTM044-ch02-s05-ex02.markdown) — Solved
+- [Chapter II, Exercise 5.3](ch02/s05/GTM044-ch02-s05-ex03.markdown) — Solved
+- [Chapter II, Exercise 5.4](ch02/s05/GTM044-ch02-s05-ex04.markdown) — Solved
+- [Chapter II, Exercise 5.5](ch02/s05/GTM044-ch02-s05-ex05.markdown) — Solved
+- [Chapter II, Exercise 5.6](ch02/s05/GTM044-ch02-s05-ex06.markdown) — Solved
+- [Chapter II, Exercise 6.1](ch02/s06/GTM044-ch02-s06-ex01.markdown) — Solved
+- [Chapter II, Exercise 6.2](ch02/s06/GTM044-ch02-s06-ex02.markdown) — Solved
+- [Chapter II, Exercise 6.3](ch02/s06/GTM044-ch02-s06-ex03.markdown) — Solved
+- [Chapter II, Exercise 6.4](ch02/s06/GTM044-ch02-s06-ex04.markdown) — Solved
+- [Chapter II, Proof of (7.6) — Verification of (26)](ch02/s07/GTM044-ch02-s07-check01.markdown) — Solved
+- [Chapter II, Remark 7.10](ch02/s07/GTM044-ch02-s07-check02.markdown) — Solved
+- [Chapter II, Exercise 7.1](ch02/s07/GTM044-ch02-s07-ex01.markdown) — Solved
+- [Chapter II, Exercise 7.2](ch02/s07/GTM044-ch02-s07-ex02.markdown) — Solved
+- [Chapter II, Exercise 7.3](ch02/s07/GTM044-ch02-s07-ex03.markdown) — Solved
+- [Chapter II, Exercise 7.4](ch02/s07/GTM044-ch02-s07-ex04.markdown) — Solved
+- [Chapter II, Exercise 7.5](ch02/s07/GTM044-ch02-s07-ex05.markdown) — Solved
+- [Chapter II, Exercise 8.1 — Lemma 8.13](ch02/s08/GTM044-ch02-s08-ex01.markdown) — Solved
+- [Chapter II, Exercise 8.2](ch02/s08/GTM044-ch02-s08-ex02.markdown) — Solved
+- [Chapter II, Lemma 10.2 — Subdivision and Euler characteristic](ch02/s10/GTM044-ch02-s10-check01.markdown) — Solved
+- [Chapter III, §1 — Codimension of a hypersurface](ch03/s01/GTM044-ch03-s01-check01.markdown) — Solved
+- [Chapter III, §1 — Product of ideals](ch03/s01/GTM044-ch03-s01-check02.markdown) — Solved
+- [Chapter III, §1 — Radical of an ideal](ch03/s01/GTM044-ch03-s01-check03.markdown) — Solved
+- [Chapter III, §2 — Independence of the chain conditions](ch03/s02/GTM044-ch03-s02-check01.markdown) — Solved
+- [Chapter III, §2 — Maximal and minimal conditions](ch03/s02/GTM044-ch03-s02-check02.markdown) — Solved
+- [Chapter III, Remark 2.4](ch03/s02/GTM044-ch03-s02-check03.markdown) — Solved
+- [Chapter III, Lemma 2.13](ch03/s02/GTM044-ch03-s02-check04.markdown) — Solved
+- [Chapter III, Example 2.17 — The sum of two closed ideals](ch03/s02/GTM044-ch03-s02-check05.markdown) — Solved
+- [Chapter III, Exercise 2.1](ch03/s02/GTM044-ch03-s02-ex01.markdown) — Solved
+- [Chapter III, Exercise 2.2](ch03/s02/GTM044-ch03-s02-ex02.markdown) — Solved
+- [Chapter III, Exercise 2.3](ch03/s02/GTM044-ch03-s02-ex03.markdown) — Solved
+- [Chapter III, Exercise 2.4](ch03/s02/GTM044-ch03-s02-ex04.markdown) — Solved
+- [Chapter III, Exercise 2.5](ch03/s02/GTM044-ch03-s02-ex05.markdown) — Solved
+- [Chapter III, Exercise 2.6](ch03/s02/GTM044-ch03-s02-ex06.markdown) — Solved
+- [Chapter III, Exercise 2.7](ch03/s02/GTM044-ch03-s02-ex07.markdown) — Solved
+- [Chapter III, Exercise 3.1](ch03/s03/GTM044-ch03-s03-ex01.markdown) — Solved
+- [Chapter III, Exercise 3.2](ch03/s03/GTM044-ch03-s03-ex02.markdown) — Solved
+- [Chapter III, Exercise 4.1](ch03/s04/GTM044-ch03-s04-ex01.markdown) — Solved
+- [Chapter III, Exercise 4.2](ch03/s04/GTM044-ch03-s04-ex02.markdown) — Solved
+- [Chapter III, Exercise 4.3](ch03/s04/GTM044-ch03-s04-ex03.markdown) — Solved
+- [Chapter III, Exercise 4.4](ch03/s04/GTM044-ch03-s04-ex04.markdown) — Solved
+- [Chapter III, Exercise 4.5](ch03/s04/GTM044-ch03-s04-ex05.markdown) — Solved
+- [Chapter III, Exercise 4.6](ch03/s04/GTM044-ch03-s04-ex06.markdown) — Solved
+- [Chapter III, Exercise 4.7](ch03/s04/GTM044-ch03-s04-ex07.markdown) — Solved
+- [Chapter III, Exercise 4.8](ch03/s04/GTM044-ch03-s04-ex08.markdown) — Solved
+- [Chapter III, Exercise 5.1](ch03/s05/GTM044-ch03-s05-ex01.markdown) — Solved
+- [Chapter III, Exercise 5.2](ch03/s05/GTM044-ch03-s05-ex02.markdown) — Solved
+- [Chapter III, Exercise 5.3](ch03/s05/GTM044-ch03-s05-ex03.markdown) — Solved
+- [Chapter III, Exercise 5.4](ch03/s05/GTM044-ch03-s05-ex04.markdown) — Solved
+- [Chapter III, Exercise 5.5](ch03/s05/GTM044-ch03-s05-ex05.markdown) — Solved
+- [Chapter III, Exercise 6.1](ch03/s06/GTM044-ch03-s06-ex01.markdown) — Solved
+- [Chapter III, Exercise 6.2](ch03/s06/GTM044-ch03-s06-ex02.markdown) — Solved
+- [Chapter III, Lemmas 7.7 and 7.8 — General quotient embeddings](ch03/s07/GTM044-ch03-s07-check01.markdown) — Solved
+- [Chapter III, Exercise 7.1](ch03/s07/GTM044-ch03-s07-ex01.markdown) — Solved
+- [Chapter III, Exercise 7.2](ch03/s07/GTM044-ch03-s07-ex02.markdown) — Solved
+- [Chapter III, Exercise 7.3](ch03/s07/GTM044-ch03-s07-ex03.markdown) — Solved
+- [Chapter III, Example 8.5 — Tangent to the graph of the cusp parametrization](ch03/s08/GTM044-ch03-s08-check01.markdown) — Solved
+- [Chapter III, §8 — Independence of the concrete model](ch03/s08/GTM044-ch03-s08-check02.markdown) — Solved
+- [Chapter III, Exercise 8.1](ch03/s08/GTM044-ch03-s08-ex01.markdown) — Solved
+- [Chapter III, Exercise 8.2](ch03/s08/GTM044-ch03-s08-ex02.markdown) — Solved
+- [Chapter III, Exercise 8.3](ch03/s08/GTM044-ch03-s08-ex03.markdown) — Solved
+- [Chapter III, Exercise 8.4](ch03/s08/GTM044-ch03-s08-ex04.markdown) — Solved
+- [Chapter III, Exercise 8.5](ch03/s08/GTM044-ch03-s08-ex05.markdown) — Solved
+- [Chapter III, Example 9.3 — Two circles and their projection](ch03/s09/GTM044-ch03-s09-check01.markdown) — Solved
+- [Chapter III, Exercise 9.1](ch03/s09/GTM044-ch03-s09-ex01.markdown) — Solved
+- [Chapter III, Exercise 9.2](ch03/s09/GTM044-ch03-s09-ex02.markdown) — Solved
+- [Chapter III, Exercise 10.1](ch03/s10/GTM044-ch03-s10-ex01.markdown) — Solved
+- [Chapter III, Exercise 11.1](ch03/s11/GTM044-ch03-s11-ex01.markdown) — Solved
+- [Chapter III, Exercise 11.2](ch03/s11/GTM044-ch03-s11-ex02.markdown) — Solved
+- [Chapter III, Exercise 11.3](ch03/s11/GTM044-ch03-s11-ex03.markdown) — Solved
+- [Chapter IV, (2.5) and Lemma 2.6 — Dimension of the cone](ch04/s02/GTM044-ch04-s02-check01.markdown) — Solved
+- [Chapter IV, Theorem 2.15 — Algebraicity after specialization](ch04/s02/GTM044-ch04-s02-check02.markdown) — Solved
+- [Chapter IV, §2 — Multiprojective lattices and decompositions](ch04/s02/GTM044-ch04-s02-check03.markdown) — Solved
+- [Chapter IV, Exercise 2.1](ch04/s02/GTM044-ch04-s02-ex01.markdown) — Solved
+- [Chapter IV, Exercise 2.2](ch04/s02/GTM044-ch04-s02-ex02.markdown) — Solved
+- [Chapter IV, Exercise 2.3](ch04/s02/GTM044-ch04-s02-ex03.markdown) — Solved
+- [Chapter IV, Exercise 2.4](ch04/s02/GTM044-ch04-s02-ex04.markdown) — Solved
+- [Chapter IV, Exercise 2.5](ch04/s02/GTM044-ch04-s02-ex05.markdown) — Solved
+- [Chapter IV, Exercise 2.6 — Chapter III, Lemma 10.9](ch04/s02/GTM044-ch04-s02-ex06.markdown) — Solved
+- [Chapter IV, Exercise 2.7](ch04/s02/GTM044-ch04-s02-ex07.markdown) — Solved
+- [Chapter IV, Exercise 2.8](ch04/s02/GTM044-ch04-s02-ex08.markdown) — Solved
+- [Chapter IV, Exercise 3.1](ch04/s03/GTM044-ch04-s03-ex01.markdown) — Solved
+- [Chapter IV, Exercise 3.2](ch04/s03/GTM044-ch04-s03-ex02.markdown) — Solved
+- [Chapter IV, Exercise 3.3](ch04/s03/GTM044-ch04-s03-ex03.markdown) — Solved
+- [Chapter IV, Exercise 3.4](ch04/s03/GTM044-ch04-s03-ex04.markdown) — Solved
+- [Chapter IV, Exercise 3.5](ch04/s03/GTM044-ch04-s03-ex05.markdown) — Solved
+- [Chapter IV, Exercise 3.6 — Lemma 3.7](ch04/s03/GTM044-ch04-s03-ex06.markdown) — Solved
+- [Chapter IV, Exercise 3.7](ch04/s03/GTM044-ch04-s03-ex07.markdown) — Solved
+- [Chapter IV, Theorem 4.1 — Complex linearity of the tangent space](ch04/s04/GTM044-ch04-s04-check01.markdown) — Solved
+- [Chapter IV, Theorem 4.1 — The graph contradiction](ch04/s04/GTM044-ch04-s04-check02.markdown) — Solved
+- [Chapter IV, Exercise 4.1](ch04/s04/GTM044-ch04-s04-ex01.markdown) — Solved
+- [Chapter IV, Exercise 4.2](ch04/s04/GTM044-ch04-s04-ex02.markdown) — Solved
+- [Chapter IV, Exercise 4.3](ch04/s04/GTM044-ch04-s04-ex03.markdown) — Solved
+- [Chapter IV, Exercise 4.4](ch04/s04/GTM044-ch04-s04-ex04.markdown) — Solved
+- [Chapter IV, Exercise 4.5](ch04/s04/GTM044-ch04-s04-ex05.markdown) — Solved
+- [Chapter IV, Exercise 4.6](ch04/s04/GTM044-ch04-s04-ex06.markdown) — Solved
+- [Chapter IV, §6 — Verification of (13)](ch04/s06/GTM044-ch04-s06-check01.markdown) — Solved
+- [Chapter IV, Example 6.1 — Degeneration of quadratic hypersurfaces](ch04/s06/GTM044-ch04-s06-check02.markdown) — Solved
+- [Chapter IV, Definition 6.4 — Independence of parametrization](ch04/s06/GTM044-ch04-s06-check03.markdown) — Solved
+- [Chapter IV, Definition 6.4 — Projective order and dehomogenization](ch04/s06/GTM044-ch04-s06-check04.markdown) — Solved
+- [Chapter IV, Exercise 6.1](ch04/s06/GTM044-ch04-s06-ex01.markdown) — Solved
+- [Chapter IV, Exercise 6.2 — Theorem 6.12](ch04/s06/GTM044-ch04-s06-ex02.markdown) — Solved
+- [Chapter IV, Exercise 6.3](ch04/s06/GTM044-ch04-s06-ex03.markdown) — Solved
+- [Chapter IV, Exercise 6.4](ch04/s06/GTM044-ch04-s06-ex04.markdown) — Solved
+- [Chapter IV, Exercise 6.5](ch04/s06/GTM044-ch04-s06-ex05.markdown) — Solved
+- [Chapter IV, Exercise 6.6](ch04/s06/GTM044-ch04-s06-ex06.markdown) — Solved
+- [Chapter IV, Exercise 6.7](ch04/s06/GTM044-ch04-s06-ex07.markdown) — Solved
+- [Chapter IV, Exercise 6.8](ch04/s06/GTM044-ch04-s06-ex08.markdown) — Solved
+- [Chapter IV, Exercise 6.9](ch04/s06/GTM044-ch04-s06-ex09.markdown) — Solved
+- [Chapter IV, Lemma 7.6 — Avoiding the singular locus](ch04/s07/GTM044-ch04-s07-check01.markdown) — Solved
+- [Chapter IV, Exercise 7.1](ch04/s07/GTM044-ch04-s07-ex01.markdown) — Solved
+- [Chapter IV, Exercise 7.2](ch04/s07/GTM044-ch04-s07-ex02.markdown) — Solved
+- [Chapter IV, Exercise 7.3 — Pascal's theorem](ch04/s07/GTM044-ch04-s07-ex03.markdown) — Solved
+- [Chapter IV, Exercise 7.4](ch04/s07/GTM044-ch04-s07-ex04.markdown) — Solved
+- [Chapter IV, Exercise 7.5](ch04/s07/GTM044-ch04-s07-ex05.markdown) — Solved
+- [Chapter IV, Exercise 7.6 — Genus with ordinary singularities](ch04/s07/GTM044-ch04-s07-ex06.markdown) — Solved
+- [Chapter IV, Exercise 7.7](ch04/s07/GTM044-ch04-s07-ex07.markdown) — Solved
+- [Chapter IV, Exercise 7.8](ch04/s07/GTM044-ch04-s07-ex08.markdown) — Solved
+- [Chapter V, Definition 2.9 — Operations on germs](ch05/s02/GTM044-ch05-s02-check01.markdown) — Solved
+- [Chapter V, Remark 2.17 — Uniqueness of the normalized valuation](ch05/s02/GTM044-ch05-s02-check02.markdown) — Solved
+- [Chapter V, §2 — Continuity in the valuation topology](ch05/s02/GTM044-ch05-s02-check03.markdown) — Solved
+- [Chapter V, §2 — Arithmetic of valuation expansions](ch05/s02/GTM044-ch05-s02-check04.markdown) — Solved
+- [Chapter V, Theorem 2.26 — Substitution of the formal expansion](ch05/s02/GTM044-ch05-s02-check05.markdown) — Solved
+- [Chapter V, Theorem 2.33 — Extracting an analytic root](ch05/s02/GTM044-ch05-s02-check06.markdown) — Solved
+- [Chapter V, §2 — Equal-degree fractions and affine representatives](ch05/s02/GTM044-ch05-s02-check07.markdown) — Solved
+- [Chapter V, §2 — The center of a valuation on a projective curve](ch05/s02/GTM044-ch05-s02-check08.markdown) — Solved
+- [Chapter V, Example 2.36 — Residue field of total order](ch05/s02/GTM044-ch05-s02-check09.markdown) — Solved
+- [Chapter V, Exercise 2.1](ch05/s02/GTM044-ch05-s02-ex01.markdown) — Solved
+- [Chapter V, Exercise 2.2 — Lemma 2.18](ch05/s02/GTM044-ch05-s02-ex02.markdown) — Solved
+- [Chapter V, Exercise 2.3](ch05/s02/GTM044-ch05-s02-ex03.markdown) — Solved
+- [Chapter V, Exercise 2.4](ch05/s02/GTM044-ch05-s02-ex04.markdown) — Solved
+- [Chapter V, Exercise 2.5](ch05/s02/GTM044-ch05-s02-ex05.markdown) — Solved
+- [Chapter V, Definition 3.3 — Operations on germs](ch05/s03/GTM044-ch05-s03-check01.markdown) — Solved
+- [Chapter V, Section 3 — The lattice of germs](ch05/s03/GTM044-ch05-s03-check02.markdown) — Solved
+- [Chapter V, Section 3 — Horizontal maps on ideals](ch05/s03/GTM044-ch05-s03-check03.markdown) — Solved
+- [Chapter V, Definition 3.15 — The inverse maps on germs](ch05/s03/GTM044-ch05-s03-check04.markdown) — Solved
+- [Chapter V, Exercise 3.1](ch05/s03/GTM044-ch05-s03-ex01.markdown) — Solved
+- [Chapter V, Exercise 3.2](ch05/s03/GTM044-ch05-s03-ex02.markdown) — Solved
+- [Chapter V, Exercise 3.3](ch05/s03/GTM044-ch05-s03-ex03.markdown) — Solved
+- [Chapter V, Exercise 3.4](ch05/s03/GTM044-ch05-s03-ex04.markdown) — Solved
+- [Chapter V, Exercise 3.5](ch05/s03/GTM044-ch05-s03-ex05.markdown) — Solved
+- [Chapter V, Exercise 3.6](ch05/s03/GTM044-ch05-s03-ex06.markdown) — Solved
+- [Chapter V, Exercise 3.7](ch05/s03/GTM044-ch05-s03-ex07.markdown) — Solved
+- [Chapter V, Exercise 3.8](ch05/s03/GTM044-ch05-s03-ex08.markdown) — Solved
+- [Chapter V, Exercise 3.9](ch05/s03/GTM044-ch05-s03-ex09.markdown) — Solved
+- [Chapter V, Exercise 3.10](ch05/s03/GTM044-ch05-s03-ex10.markdown) — Solved
+- [Chapter V, Lemma 4.6 — Choosing the next hypersurface](ch05/s04/GTM044-ch05-s04-check01.markdown) — Solved
+- [Chapter V, Lemma 4.12 — The cotangent space](ch05/s04/GTM044-ch05-s04-check02.markdown) — Solved
+- [Chapter V, Remark 4.14 — Orders and local expansions](ch05/s04/GTM044-ch05-s04-check03.markdown) — Solved
+- [Chapter V, Exercise 4.1](ch05/s04/GTM044-ch05-s04-ex01.markdown) — Solved
+- [Chapter V, Exercise 4.2](ch05/s04/GTM044-ch05-s04-ex02.markdown) — Solved
+- [Chapter V, Exercise 4.3](ch05/s04/GTM044-ch05-s04-ex03.markdown) — Solved
+- [Chapter V, Remark 5.4 — Clearing denominators](ch05/s05/GTM044-ch05-s05-check01.markdown) — Solved
+- [Chapter V, Section 5 — Operations on fractional ideals](ch05/s05/GTM044-ch05-s05-check02.markdown) — Solved
+- [Chapter V, Theorem 5.16 — The local graph under perturbation](ch05/s05/GTM044-ch05-s05-check03.markdown) — Solved
+- [Chapter V, Exercise 5.1](ch05/s05/GTM044-ch05-s05-ex01.markdown) — Solved
+- [Chapter V, Exercise 5.2](ch05/s05/GTM044-ch05-s05-ex02.markdown) — Solved
+- [Chapter V, Exercise 5.3](ch05/s05/GTM044-ch05-s05-ex03.markdown) — Solved
+- [Chapter V, Remark 6.12 — Formal differentiation](ch05/s06/GTM044-ch05-s06-check01.markdown) — Solved
+- [Chapter V, Theorem 6.13 — Well-definedness of the differential functional](ch05/s06/GTM044-ch05-s06-check02.markdown) — Solved
+- [Chapter V, Exercise 6.1](ch05/s06/GTM044-ch05-s06-ex01.markdown) — Solved
+- [Chapter V, Exercise 6.2](ch05/s06/GTM044-ch05-s06-ex02.markdown) — Solved
+- [Chapter V, Exercise 6.3](ch05/s06/GTM044-ch05-s06-ex03.markdown) — Solved
+- [Chapter V, Exercise 6.4](ch05/s06/GTM044-ch05-s06-ex04.markdown) — Solved
+- [Chapter V, Exercise 6.5](ch05/s06/GTM044-ch05-s06-ex05.markdown) — Solved
+- [Chapter V, Exercise 6.6](ch05/s06/GTM044-ch05-s06-ex06.markdown) — Solved
+- [Chapter V, Exercise 6.7](ch05/s06/GTM044-ch05-s06-ex07.markdown) — Solved
+- [Chapter V, Exercise 6.8](ch05/s06/GTM044-ch05-s06-ex08.markdown) — Solved
+- [Chapter V, Exercise 6.9](ch05/s06/GTM044-ch05-s06-ex09.markdown) — Solved
+- [Chapter V, Exercise 6.10](ch05/s06/GTM044-ch05-s06-ex10.markdown) — Solved
+- [Chapter V, Exercise 6.11](ch05/s06/GTM044-ch05-s06-ex11.markdown) — Solved
+- [Chapter V, Exercise 6.12](ch05/s06/GTM044-ch05-s06-ex12.markdown) — Solved
+- [Chapter V, Exercise 6.13](ch05/s06/GTM044-ch05-s06-ex13.markdown) — Solved
+- [Chapter V, Exercise 6.14](ch05/s06/GTM044-ch05-s06-ex14.markdown) — Solved
+- [Chapter V, Exercise 6.15](ch05/s06/GTM044-ch05-s06-ex15.markdown) — Solved
+- [Chapter V, Exercise 6.16](ch05/s06/GTM044-ch05-s06-ex16.markdown) — Solved
+- [Chapter V, Exercise 6.17](ch05/s06/GTM044-ch05-s06-ex17.markdown) — Solved
+- [Chapter V, Lemma 7.5 — Moving the support of a divisor](ch05/s07/GTM044-ch05-s07-check01.markdown) — Solved
+- [Chapter V, Section 7 — The uniform dimension bound](ch05/s07/GTM044-ch05-s07-check02.markdown) — Solved
+- [Chapter V, Section 7 — Clearing poles and counting independent functions](ch05/s07/GTM044-ch05-s07-check03.markdown) — Solved
+- [Chapter V, Theorem 7.11 — Coordinates for the projection](ch05/s07/GTM044-ch05-s07-check04.markdown) — Solved
+- [Chapter V, Exercise 7.1](ch05/s07/GTM044-ch05-s07-ex01.markdown) — Solved
+- [Chapter V, Exercise 7.2](ch05/s07/GTM044-ch05-s07-ex02.markdown) — Solved
+- [Chapter V, Exercise 7.3](ch05/s07/GTM044-ch05-s07-ex03.markdown) — Solved
+- [Chapter V, Exercise 7.4](ch05/s07/GTM044-ch05-s07-ex04.markdown) — Solved
+- [Chapter V, Exercise 7.5](ch05/s07/GTM044-ch05-s07-ex05.markdown) — Solved
+- [Chapter V, Exercise 7.6](ch05/s07/GTM044-ch05-s07-ex06.markdown) — Solved
+- [Chapter V, Exercise 7.7](ch05/s07/GTM044-ch05-s07-ex07.markdown) — Solved
