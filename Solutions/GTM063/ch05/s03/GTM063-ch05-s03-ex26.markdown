@@ -1,0 +1,40 @@
+# GTM063 · 5.3 · 26.⁻
+
+- **Label:** 26.⁻
+- **Statement:** [Exercise 26 and Figure V.8](../../../../ConvertedLatex%28EN%29/GTM063/chapters/ch05-s03-ex01-exercises.tex#L175), [Exercise 24](../../../../ConvertedLatex%28EN%29/GTM063/chapters/ch05-s03-ex01-exercises.tex#L163) and [Exercise 25](../../../../ConvertedLatex%28EN%29/GTM063/chapters/ch05-s03-ex01-exercises.tex#L169)
+- **Status:** Solved
+
+(i) The triangulation $T$ in Exercise 25 has at least four vertices and is 3-connected. Its neighbors around any vertex form a cycle, so after deleting another vertex one can still bypass the first along that cycle. The standard polyhedral duality theorem states that the plane dual of a simple 3-connected plane graph is again simple and 3-connected. Hence $H=T^*$ is 3-connected and cubic. Tait's conjecture would give a Hamilton cycle in $H$, and Exercise 24 would four-colour its countries. Exercise 25 transfers this to the original map.
+
+(ii) The following gives an explicit finite verification of the graph in Figure V.8. In its upper left fragment label the outer boundary successively $A,D,E,C,F,G,H,B,I$, beginning at the top and proceeding down the right edge. The inner pentagon is $J,K,L,M,N$ in cyclic order, beginning at the vertex attached to $I$. The remaining vertex is $O$. The edge list, with letters denoting endpoints, is
+
+```text
+AD DE EC CF FG GH HB BI IA
+JK KL LM MN NJ IJ DK EO FO GM HN LO
+```
+
+Take three copies indexed modulo three, a central vertex $X$, and edges $XC_i$ and $B_iA_{i+1}$ for each $i$. This is the indicated plane drawing up to reversing the order of the copies. The fragments have degree three internally except at $A,B,C$, which have degree two. The new edges give a cubic graph with 46 vertices and 69 edges.
+
+For reproducibility the following recurrences check the two finite claims needed from the diagram. With $N(v)$ computed from the supplied edge lists, the fragment path count is
+
+```text
+P(v,t,S):
+    if v=t: return 1 if |S|=15 else 0
+    return sum(P(w,t,S union {w}) for w in N(v) minus S)
+```
+
+Starting at $v$ with $S=\{v\}$ gives counts $P(A,B)=0$, $P(A,C)=4$, $P(B,C)=2$. This counts each spanning path once by its successive vertices. Connectivity after a pair deletion can be checked on the full edge list as follows.
+
+```text
+count = 0
+for each unordered pair {u,v} of distinct vertices:
+    S = all vertices except u,v
+    R = a singleton chosen from S
+    repeat R = R union (S intersect union of N(w) for w in R)
+        until R stops changing
+    if R=S: count = count+1
+```
+
+The count is 1035, equal to $\binom{46}{2}$. The iteration computes exactly the reachable component, so the graph is 3-connected.
+
+A Hamilton cycle would cross the three-edge boundary of each fragment a positive even number of times, hence exactly twice. Inside it must give a spanning path between the corresponding two ports. The zero count for $A,B$ forces use of port $C$ in every fragment. This would require all three edges at $X$ in the cycle, impossible. Thus the graph disproves Tait's conjecture.
