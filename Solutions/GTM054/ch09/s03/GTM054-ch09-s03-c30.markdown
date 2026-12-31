@@ -1,0 +1,28 @@
+# C30
+
+**Label:** C30
+
+[Source](../../../../ConvertedLatex%28EN%29/GTM054/chapters/ch09-s03-ixc-t-designs.tex#L375-L402)
+
+**Status:** Solved
+
+There is an existence equivalence and a bijection with normalized matrices having distinguished first row and column, modulo permutations fixing those distinguished lines. The assertion for unrestricted Hadamard equivalence classes is too strong.
+
+For a symmetric design put $N=2M-J$. Its line sums are $-1$, and C31 gives $NN^{\mathsf T}=4qI-J$. Bordering $N$ by a positive first row and column gives a normalized Hadamard matrix. Conversely the core of a normalized Hadamard matrix has these sums and Gram matrix by orthogonality. The matrix $(N+J)/2$ then has line sums $2q-1$ and row Gram matrix $qI+(q-1)J$, giving the required symmetric design by C21 applied to the transpose. These operations are inverse and respect permutations of the nondistinguished lines.
+
+For an explicit failure of unrestricted injectivity, index rows and columns by five-bit vectors represented by $0,\ldots,31$. Let $U=\{0,1,2,3\}$ and define
+$$H_{xy}=(-1)^{x\cdot y+[x\in U][y\in U^\perp]},$$
+where the dot product is binary and $U^\perp$ consists of the multiples of four. This is Hadamard. For two rows both inside or both outside $U$, their product is the ordinary nonconstant character of their difference. For one inside and one outside, the character sum over $U^\perp$ vanishes because the difference is outside $U$, so changing signs there preserves orthogonality.
+
+Normalize using distinguished column 0 and distinguished row $a$, for $a=0$ and $a=4$. Both normalizations are equivalent to $H$. Their cores are $N^{(a)}_{xy}=H_{xy}H_{ay}H_{x0}H_{a0}$ for $x\ne a,y\ne0$. An invariant of the resulting incidence design is the number of unordered triples of core rows whose coordinatewise product is the all-positive row. The counts are 43 and 107 respectively. The following explicit finite sum reproduces them.
+
+```text
+for a in [0,4]:
+    count = 0
+    for x < y < z in {0,...,31} minus {a}:
+        if all(N[a,x,j]*N[a,y,j]*N[a,z,j] == 1 for j in 1..31):
+            count += 1
+    output count
+```
+
+Here `N[a,x,j]` denotes the displayed formula for $N^{(a)}_{xj}$. Row or column permutations preserve this count, so the designs are nonisomorphic despite equivalent Hadamard matrices. The source's final argument overlooks changes of the distinguished lines during normalization.

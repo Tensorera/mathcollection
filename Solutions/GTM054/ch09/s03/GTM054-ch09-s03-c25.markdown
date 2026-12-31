@@ -1,0 +1,26 @@
+# C25
+
+**Label:** C25
+
+[Source](../../../../ConvertedLatex%28EN%29/GTM054/chapters/ch09-s03-ixc-t-designs.tex#L276-L298)
+
+**Status:** Solved
+
+The intended design is **not isomorphic to its transpose**. The final source row is malformed, ending with a nonbinary $i$ and lacking a fifteenth entry. Completing the last two entries by $1,0$ is forced by the column sums seven of the intended symmetric design. With this correction all row and column sums are seven and the row Gram matrix is $4I+3J$.
+
+For a family of supports $R_1,\ldots,R_{15}$ define $d_i$ to be the number of unordered pairs $j,l$ distinct from $i$ and each other for which $|R_i\cap R_j\cap R_l|=3$. The multiset of $d_i$ is invariant under independent permutations of rows and columns. For the row supports its sorted values are fourteen copies of 1 and one copy of 7. For the column supports they are eight copies of 0 and seven copies of 3.
+
+Here is reproducible pseudocode for the finite count, applied once to the corrected matrix and once to its transpose.
+
+```text
+for i in 1..15:
+    d[i] = 0
+    for j in 1..14:
+        for l in j+1..15:
+            if i != j and i != l:
+                h = sum(A[i,c]*A[j,c]*A[l,c] for c in 1..15)
+                if h == 3: d[i] += 1
+return sorted(d)
+```
+
+The different multisets preclude an isomorphism. Literally the damaged displayed array is not an incidence matrix, so the conclusion uses the explicitly stated completion.

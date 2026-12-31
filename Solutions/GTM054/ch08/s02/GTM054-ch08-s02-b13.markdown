@@ -1,0 +1,30 @@
+# B13
+
+**Label:** B13
+
+[Source](../../../../ConvertedLatex%28EN%29/GTM054/chapters/ch08-s02-viiib-ramsey-s-theorem.tex#L134-L139)
+
+**Status:** Solved
+
+Use the book's convention that $S(m)$ is the first order forcing a monochromatic sum, with equal summands allowed. The partition threshold is understood for orders admitting $m$ nonempty cells, or equivalently using at most $m$ colors, to avoid vacuity at orders below $m$.
+
+**(a)** One color avoids a sum on $\{1\}$ but not on $\{1,2\}$ since $1+1=2$. Thus $S(1)=2$. Two colors avoid a sum on four points with cells $\{1,4\}$ and $\{2,3\}$. In an avoiding coloring through five, give 1 color A. Then 2 must be B and 4 must be A. Since $1+3=4$, 3 must be B. Now $1+4=5$ forbids A for 5 while $2+3=5$ forbids B. Thus $S(2)=5$.
+
+**(b)** On $1,\ldots,2^m-1$ use the exponent of two dividing each number as its color, from 0 through $m-1$. If two numbers have the same exponent $j$, their sum is divisible by $2^{j+1}$ and cannot have exponent $j$. Therefore this partition avoids all monochromatic sums and $S(m)\ge2^m$.
+
+**(c)** The answer is $S(3)=14$. A sum-free partition through 13 is $\{1,4,10,13\}$, $\{2,3,11,12\}$ and $\{5,6,7,8,9\}$. Direct addition within each cell shows that no sum lies in that cell.
+
+For a finite exhaustive upper-bound proof, represent an avoiding coloring of $1,\ldots,t$ by its word $w$ in order of first appearance of its colors. When appending color $c$ at $t+1$, the only newly possible forbidden equations have right side $t+1$. Thus reject exactly when $w_i=w_{t+1-i}=c$ for some $1\le i\le t$. This includes equal summands. The following pseudocode enumerates each normalized avoiding word exactly once.
+
+```
+L = {empty word}
+for t = 0 through 13:
+    M = empty set
+    for w in L:
+        for c = 1 through min(3, 1 + max({0} union colors(w))):
+            if no i in 1..t has w[i] = w[t+1-i] = c:
+                insert concatenate(w,c) into M
+    L = M
+```
+
+The list sizes for lengths 0 through 14 are $1,1,1,3,5,11,20,43,48,91,50,31,19,3,0$. The recursion is exhaustive because any avoiding word restricts to an avoiding prefix, and at most one previously unused color needs to be considered up to relabeling. The zero at length 14 proves the upper bound.
