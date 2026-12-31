@@ -1,0 +1,251 @@
+# GTM030 — Lectures in Abstract Algebra I Basic Concepts
+
+245 recorded items; 245 Solved, 0 Partial, 0 Not solved, 0 No problem posed. Statuses are author assessments.
+
+All identified exercises attempted.
+
+- [Chapter I §2 — Exercise 1.](ch01/s02/GTM030-ch01-s02-ex01.markdown) — Solved
+- [Chapter I §2 — Exercise 2.](ch01/s02/GTM030-ch01-s02-ex02.markdown) — Solved
+- [Chapter I §6 — Exercise 1. Idempotents](ch01/s06/GTM030-ch01-s06-ex01-idempotent.markdown) — Solved
+- [Chapter I §6 — Exercise 1. Pairs of real numbers](ch01/s06/GTM030-ch01-s06-ex01-pairs.markdown) — Solved
+- [Chapter I §6 — Exercise 2.](ch01/s06/GTM030-ch01-s06-ex02.markdown) — Solved
+- [Chapter I §6 — Exercise 3.](ch01/s06/GTM030-ch01-s06-ex03.markdown) — Solved
+- [Chapter I §6 — Exercise 4.](ch01/s06/GTM030-ch01-s06-ex04.markdown) — Solved
+- [Chapter I §7 — Exercise 1.](ch01/s07/GTM030-ch01-s07-ex01.markdown) — Solved
+- [Chapter I §7 — Exercise 2.](ch01/s07/GTM030-ch01-s07-ex02.markdown) — Solved
+- [Chapter I §7 — Exercise 3.](ch01/s07/GTM030-ch01-s07-ex03.markdown) — Solved
+- [Chapter I §7 — Exercise 4.](ch01/s07/GTM030-ch01-s07-ex04.markdown) — Solved
+- [Chapter I §7 — Exercise 5.](ch01/s07/GTM030-ch01-s07-ex05.markdown) — Solved
+- [Chapter I §8 — Exercise 1.](ch01/s08/GTM030-ch01-s08-ex01.markdown) — Solved
+- [Chapter I §8 — Exercise 2.](ch01/s08/GTM030-ch01-s08-ex02.markdown) — Solved
+- [Chapter I §9 — Exercise 1.](ch01/s09/GTM030-ch01-s09-ex01.markdown) — Solved
+- [Chapter I §9 — Exercise 2.](ch01/s09/GTM030-ch01-s09-ex02.markdown) — Solved
+- [Chapter I §9 — Exercise 3.](ch01/s09/GTM030-ch01-s09-ex03.markdown) — Solved
+- [Chapter I §9 — Exercise 4.](ch01/s09/GTM030-ch01-s09-ex04.markdown) — Solved
+- [Chapter I §9 — Exercise 5.](ch01/s09/GTM030-ch01-s09-ex05.markdown) — Solved
+- [Chapter I §9 — Exercise 6.](ch01/s09/GTM030-ch01-s09-ex06.markdown) — Solved
+- [Chapter I §10 — Exercise 1.](ch01/s10/GTM030-ch01-s10-ex01.markdown) — Solved
+- [Chapter I §11 — Exercise 1.](ch01/s11/GTM030-ch01-s11-ex01.markdown) — Solved
+- [Chapter I §11 — Exercise 2.](ch01/s11/GTM030-ch01-s11-ex02.markdown) — Solved
+- [Chapter I §11 — Exercise 3.](ch01/s11/GTM030-ch01-s11-ex03.markdown) — Solved
+- [Chapter I §11 — Exercise 4.](ch01/s11/GTM030-ch01-s11-ex04.markdown) — Solved
+- [Chapter I §12 — Exercise 1.](ch01/s12/GTM030-ch01-s12-ex01.markdown) — Solved
+- [Chapter I §12 — Exercise 2.](ch01/s12/GTM030-ch01-s12-ex02.markdown) — Solved
+- [Chapter I §13 — Exercise 1.](ch01/s13/GTM030-ch01-s13-ex01.markdown) — Solved
+- [Chapter I §13 — Exercise 2.](ch01/s13/GTM030-ch01-s13-ex02.markdown) — Solved
+- [Chapter I §13 — Exercise 3.](ch01/s13/GTM030-ch01-s13-ex03.markdown) — Solved
+- [Chapter I §13 — Exercise 4.](ch01/s13/GTM030-ch01-s13-ex04.markdown) — Solved
+- [Chapter I §14 — Exercise 1.](ch01/s14/GTM030-ch01-s14-ex01.markdown) — Solved
+- [Chapter I §14 — Exercise 2.](ch01/s14/GTM030-ch01-s14-ex02.markdown) — Solved
+- [Chapter I §14 — Exercise 3.](ch01/s14/GTM030-ch01-s14-ex03.markdown) — Solved
+- [Chapter I §15 — Exercise 1.](ch01/s15/GTM030-ch01-s15-ex01.markdown) — Solved
+- [Chapter I §15 — Exercise 2.](ch01/s15/GTM030-ch01-s15-ex02.markdown) — Solved
+- [Chapter I §15 — Exercise 3.](ch01/s15/GTM030-ch01-s15-ex03.markdown) — Solved
+- [Chapter I §15 — Exercise 4.](ch01/s15/GTM030-ch01-s15-ex04.markdown) — Solved
+- [Chapter I §15 — Exercise 5.](ch01/s15/GTM030-ch01-s15-ex05.markdown) — Solved
+- [Chapter I §16 — Exercise 1.](ch01/s16/GTM030-ch01-s16-ex01.markdown) — Solved
+- [Chapter I §16 — Exercise 2.](ch01/s16/GTM030-ch01-s16-ex02.markdown) — Solved
+- [Chapter I §17 — Exercise 1.](ch01/s17/GTM030-ch01-s17-ex01.markdown) — Solved
+- [Chapter I §17 — Exercise 2.](ch01/s17/GTM030-ch01-s17-ex02.markdown) — Solved
+- [Chapter I §17 — Exercise 3.](ch01/s17/GTM030-ch01-s17-ex03.markdown) — Solved
+- [Chapter I §17 — Exercise 4.](ch01/s17/GTM030-ch01-s17-ex04.markdown) — Solved
+- [Chapter I §17 — Exercise 5.](ch01/s17/GTM030-ch01-s17-ex05.markdown) — Solved
+- [Chapter I §18 — Exercise 1.](ch01/s18/GTM030-ch01-s18-ex01.markdown) — Solved
+- [Chapter I §18 — Exercise 2.](ch01/s18/GTM030-ch01-s18-ex02.markdown) — Solved
+- [Chapter I §18 — Exercise 3.](ch01/s18/GTM030-ch01-s18-ex03.markdown) — Solved
+- [Chapter II §1 — Exercise 1. Real-valued functions](ch02/s01/GTM030-ch02-s01-ex01-functions.markdown) — Solved
+- [Chapter II §1 — Exercise 1. Distributivity over subtraction](ch02/s01/GTM030-ch02-s01-ex01-subtraction.markdown) — Solved
+- [Chapter II §1 — Exercise 2. Integer multiples](ch02/s01/GTM030-ch02-s01-ex02-integer-multiples.markdown) — Solved
+- [Chapter II §1 — Exercise 2. Three-element ring](ch02/s01/GTM030-ch02-s01-ex02-tables.markdown) — Solved
+- [Chapter II §1 — Exercise 3.](ch02/s01/GTM030-ch02-s01-ex03.markdown) — Solved
+- [Chapter II §2 — Exercise 1.](ch02/s02/GTM030-ch02-s02-ex01.markdown) — Solved
+- [Chapter II §2 — Exercise 2.](ch02/s02/GTM030-ch02-s02-ex02.markdown) — Solved
+- [Chapter II §2 — Exercise 3.](ch02/s02/GTM030-ch02-s02-ex03.markdown) — Solved
+- [Chapter II §2 — Exercise 4.](ch02/s02/GTM030-ch02-s02-ex04.markdown) — Solved
+- [Chapter II §2 — Exercise 5.](ch02/s02/GTM030-ch02-s02-ex05.markdown) — Solved
+- [Chapter II §2 — Exercise 6.](ch02/s02/GTM030-ch02-s02-ex06.markdown) — Solved
+- [Chapter II §2 — Exercise 7.](ch02/s02/GTM030-ch02-s02-ex07.markdown) — Solved
+- [Chapter II §2 — Exercise 8. (Kaplansky.)](ch02/s02/GTM030-ch02-s02-ex08.markdown) — Solved
+- [Chapter II §*3 — Exercise 1.](ch02/s03/GTM030-ch02-s03-ex01.markdown) — Solved
+- [Chapter II §*3 — Exercise 2.](ch02/s03/GTM030-ch02-s03-ex02.markdown) — Solved
+- [Chapter II §*3 — Exercise 3. (Kaplansky.)](ch02/s03/GTM030-ch02-s03-ex03.markdown) — Solved
+- [Chapter II §4 — Exercise 1. Adjoint](ch02/s04/GTM030-ch02-s04-ex01-adjoint.markdown) — Solved
+- [Chapter II §4 — Exercise 1. Matrix product](ch02/s04/GTM030-ch02-s04-ex01-product.markdown) — Solved
+- [Chapter II §4 — Exercise 2. Integer matrices](ch02/s04/GTM030-ch02-s04-ex02-integer-matrices.markdown) — Solved
+- [Chapter II §4 — Exercise 2. Integral inverse](ch02/s04/GTM030-ch02-s04-ex02-inverse.markdown) — Solved
+- [Chapter II §4 — Exercise 3. Matrices over an arbitrary ring](ch02/s04/GTM030-ch02-s04-ex03-general-matrices.markdown) — Solved
+- [Chapter II §4 — Exercise 3. One-sided matrix inverses](ch02/s04/GTM030-ch02-s04-ex03-one-sided-inverse.markdown) — Solved
+- [Chapter II §5 — Exercise 1.](ch02/s05/GTM030-ch02-s05-ex01.markdown) — Solved
+- [Chapter II §5 — Exercise 2.](ch02/s05/GTM030-ch02-s05-ex02.markdown) — Solved
+- [Chapter II §5 — Exercise 3.](ch02/s05/GTM030-ch02-s05-ex03.markdown) — Solved
+- [Chapter II §5 — Exercise 4.](ch02/s05/GTM030-ch02-s05-ex04.markdown) — Solved
+- [Chapter II §5 — Exercise 5.](ch02/s05/GTM030-ch02-s05-ex05.markdown) — Solved
+- [Chapter II §6 — Exercise 1.](ch02/s06/GTM030-ch02-s06-ex01.markdown) — Solved
+- [Chapter II §6 — Exercise 2.](ch02/s06/GTM030-ch02-s06-ex02.markdown) — Solved
+- [Chapter II §6 — Exercise 3.](ch02/s06/GTM030-ch02-s06-ex03.markdown) — Solved
+- [Chapter II §6 — Exercise 4.](ch02/s06/GTM030-ch02-s06-ex04.markdown) — Solved
+- [Chapter II §7 — Exercise 1.](ch02/s07/GTM030-ch02-s07-ex01.markdown) — Solved
+- [Chapter II §7 — Exercise 2.](ch02/s07/GTM030-ch02-s07-ex02.markdown) — Solved
+- [Chapter II §8 — Exercise 1.](ch02/s08/GTM030-ch02-s08-ex01.markdown) — Solved
+- [Chapter II §9 — Exercise 1. Complex matrices](ch02/s09/GTM030-ch02-s09-ex01-complex-matrices.markdown) — Solved
+- [Chapter II §9 — Exercise 1. Successive quotients](ch02/s09/GTM030-ch02-s09-ex01-quotients.markdown) — Solved
+- [Chapter II §9 — Exercise 2. Complex conjugation](ch02/s09/GTM030-ch02-s09-ex02-conjugation.markdown) — Solved
+- [Chapter II §9 — Exercise 2. Ideals of the triangular integer ring](ch02/s09/GTM030-ch02-s09-ex02-triangular-ideals.markdown) — Solved
+- [Chapter II §9 — Exercise 3. Diagonal projection](ch02/s09/GTM030-ch02-s09-ex03-diagonal-projection.markdown) — Solved
+- [Chapter II §9 — Exercise 3. Entrywise homomorphism](ch02/s09/GTM030-ch02-s09-ex03-entrywise-map.markdown) — Solved
+- [Chapter II §9 — Exercise 4. Fixed elements](ch02/s09/GTM030-ch02-s09-ex04-fixed-elements.markdown) — Solved
+- [Chapter II §9 — Exercise 4. Quaternion matrices](ch02/s09/GTM030-ch02-s09-ex04-quaternions.markdown) — Solved
+- [Chapter II §9 — Exercise 5. Endomorphisms of the integers and rationals](ch02/s09/GTM030-ch02-s09-ex05-endomorphisms.markdown) — Solved
+- [Chapter II §9 — Exercise 6. Transport of ring operations](ch02/s09/GTM030-ch02-s09-ex06-transport.markdown) — Solved
+- [Chapter II §10 — Exercise 1.](ch02/s10/GTM030-ch02-s10-ex01.markdown) — Solved
+- [Chapter II §10 — Exercise 2.](ch02/s10/GTM030-ch02-s10-ex02.markdown) — Solved
+- [Chapter II §10 — Exercise 3.](ch02/s10/GTM030-ch02-s10-ex03.markdown) — Solved
+- [Chapter II §10 — Exercise 4.](ch02/s10/GTM030-ch02-s10-ex04.markdown) — Solved
+- [Chapter II §10 — Exercise 5.](ch02/s10/GTM030-ch02-s10-ex05.markdown) — Solved
+- [Chapter II §10 — Exercise 6. (Hua)](ch02/s10/GTM030-ch02-s10-ex06.markdown) — Solved
+- [Chapter II §11 — Exercise 1.](ch02/s11/GTM030-ch02-s11-ex01.markdown) — Solved
+- [Chapter II §12 — Exercise 1.](ch02/s12/GTM030-ch02-s12-ex01.markdown) — Solved
+- [Chapter II §12 — Exercise 2.](ch02/s12/GTM030-ch02-s12-ex02.markdown) — Solved
+- [Chapter II §13 — Exercise 1.](ch02/s13/GTM030-ch02-s13-ex01.markdown) — Solved
+- [Chapter II §13 — Exercise 2.](ch02/s13/GTM030-ch02-s13-ex02.markdown) — Solved
+- [Chapter III §1 — Exercise 1.](ch03/s01/GTM030-ch03-s01-ex01.markdown) — Solved
+- [Chapter III §1 — Exercise 2.](ch03/s01/GTM030-ch03-s01-ex02.markdown) — Solved
+- [Chapter III §1 — Exercise 3.](ch03/s01/GTM030-ch03-s01-ex03.markdown) — Solved
+- [Chapter III §1 — Exercise 4.](ch03/s01/GTM030-ch03-s01-ex04.markdown) — Solved
+- [Chapter III §2 — Exercise 1.](ch03/s02/GTM030-ch03-s02-ex01.markdown) — Solved
+- [Chapter III §2 — Exercise 2.](ch03/s02/GTM030-ch03-s02-ex02.markdown) — Solved
+- [Chapter III §2 — Verification of the fraction ring laws](ch03/s02/GTM030-ch03-s02-fraction-ring.markdown) — Solved
+- [Chapter III §4 — Exercise 1.](ch03/s04/GTM030-ch03-s04-ex01.markdown) — Solved
+- [Chapter III §4 — Exercise 2.](ch03/s04/GTM030-ch03-s04-ex02.markdown) — Solved
+- [Chapter III §4 — Exercise 3.](ch03/s04/GTM030-ch03-s04-ex03.markdown) — Solved
+- [Chapter III §6 — Exercise 1.](ch03/s06/GTM030-ch03-s06-ex01.markdown) — Solved
+- [Chapter III §6 — Exercise 2.](ch03/s06/GTM030-ch03-s06-ex02.markdown) — Solved
+- [Chapter III §7 — Exercise 1.](ch03/s07/GTM030-ch03-s07-ex01.markdown) — Solved
+- [Chapter III §7 — Exercise 2.](ch03/s07/GTM030-ch03-s07-ex02.markdown) — Solved
+- [Chapter III §9 — Exercise 1.](ch03/s09/GTM030-ch03-s09-ex01.markdown) — Solved
+- [Chapter III §9 — Exercise 2.](ch03/s09/GTM030-ch03-s09-ex02.markdown) — Solved
+- [Chapter III §9 — Exercise 3. Wilson's theorem](ch03/s09/GTM030-ch03-s09-ex03.markdown) — Solved
+- [Chapter III §9 — Exercise 4.](ch03/s09/GTM030-ch03-s09-ex04.markdown) — Solved
+- [Chapter III §9 — Exercise 5.](ch03/s09/GTM030-ch03-s09-ex05.markdown) — Solved
+- [Chapter III §10 — Exercise 1.](ch03/s10/GTM030-ch03-s10-ex01.markdown) — Solved
+- [Chapter III §10 — Theorem 8. Details of the inductive argument](ch03/s10/GTM030-ch03-s10-theorem08.markdown) — Solved
+- [Chapter III §*11 — Exercise 1.](ch03/s11/GTM030-ch03-s11-ex01.markdown) — Solved
+- [Chapter III §*11 — Exercise 2.](ch03/s11/GTM030-ch03-s11-ex02.markdown) — Solved
+- [Chapter III §*11 — Exercise 3.](ch03/s11/GTM030-ch03-s11-ex03.markdown) — Solved
+- [Chapter III §*11 — Exercise 4.](ch03/s11/GTM030-ch03-s11-ex04.markdown) — Solved
+- [Chapter III §12 — Exercise 1.](ch03/s12/GTM030-ch03-s12-ex01.markdown) — Solved
+- [Chapter III §12 — Exercise 2.](ch03/s12/GTM030-ch03-s12-ex02.markdown) — Solved
+- [Chapter III §12 — Exercise 3.](ch03/s12/GTM030-ch03-s12-ex03.markdown) — Solved
+- [Chapter III §12 — Exercise 4.](ch03/s12/GTM030-ch03-s12-ex04.markdown) — Solved
+- [Chapter III §12 — Exercise 5.](ch03/s12/GTM030-ch03-s12-ex05.markdown) — Solved
+- [Chapter III §12 — Exercise 6.](ch03/s12/GTM030-ch03-s12-ex06.markdown) — Solved
+- [Chapter III §12 — Exercise 7.](ch03/s12/GTM030-ch03-s12-ex07.markdown) — Solved
+- [Chapter III §12 — Exercise 8. (Artin-Chevalley.)](ch03/s12/GTM030-ch03-s12-ex08.markdown) — Solved
+- [Chapter IV §2 — Exercise 1.](ch04/s02/GTM030-ch04-s02-ex01.markdown) — Solved
+- [Chapter IV §2 — Exercise 2.](ch04/s02/GTM030-ch04-s02-ex02.markdown) — Solved
+- [Chapter IV §2 — Exercise 3.](ch04/s02/GTM030-ch04-s02-ex03.markdown) — Solved
+- [Chapter IV §3 — Exercise 1.](ch04/s03/GTM030-ch04-s03-ex01.markdown) — Solved
+- [Chapter IV §3 — Exercise 2.](ch04/s03/GTM030-ch04-s03-ex02.markdown) — Solved
+- [Chapter IV §3 — Exercise 3.](ch04/s03/GTM030-ch04-s03-ex03.markdown) — Solved
+- [Chapter IV §3 — Exercise 4.](ch04/s03/GTM030-ch04-s03-ex04.markdown) — Solved
+- [Chapter IV §3 — Exercise 5.](ch04/s03/GTM030-ch04-s03-ex05.markdown) — Solved
+- [Chapter IV §3 — Exercise 6.](ch04/s03/GTM030-ch04-s03-ex06.markdown) — Solved
+- [Chapter IV §4 — Exercise 1.](ch04/s04/GTM030-ch04-s04-ex01.markdown) — Solved
+- [Chapter IV §4 — Exercise 2.](ch04/s04/GTM030-ch04-s04-ex02.markdown) — Solved
+- [Chapter IV §4 — Exercise 3.](ch04/s04/GTM030-ch04-s04-ex03.markdown) — Solved
+- [Chapter IV §4 — Exercise 4.](ch04/s04/GTM030-ch04-s04-ex04.markdown) — Solved
+- [Chapter IV §4 — Exercise 5.](ch04/s04/GTM030-ch04-s04-ex05.markdown) — Solved
+- [Chapter IV §5 — Exercise 1.](ch04/s05/GTM030-ch04-s05-ex01.markdown) — Solved
+- [Chapter IV §5 — Exercise 2.](ch04/s05/GTM030-ch04-s05-ex02.markdown) — Solved
+- [Chapter IV §5 — Exercise 3.](ch04/s05/GTM030-ch04-s05-ex03.markdown) — Solved
+- [Chapter IV §5 — Exercise 4.](ch04/s05/GTM030-ch04-s05-ex04.markdown) — Solved
+- [Chapter IV §6 — Exercise 1.](ch04/s06/GTM030-ch04-s06-ex01.markdown) — Solved
+- [Chapter IV §6 — Exercise 2. Eisenstein's criterion](ch04/s06/GTM030-ch04-s06-ex02.markdown) — Solved
+- [Chapter IV §6 — Exercise 3.](ch04/s06/GTM030-ch04-s06-ex03.markdown) — Solved
+- [Chapter V §2 — Exercise 1.](ch05/s02/GTM030-ch05-s02-ex01.markdown) — Solved
+- [Chapter V §2 — Exercise 2.](ch05/s02/GTM030-ch05-s02-ex02.markdown) — Solved
+- [Chapter V §2 — Exercise 3.](ch05/s02/GTM030-ch05-s02-ex03.markdown) — Solved
+- [Chapter V §2 — Exercise 4.](ch05/s02/GTM030-ch05-s02-ex04.markdown) — Solved
+- [Chapter V §4 — Exercise 1.](ch05/s04/GTM030-ch05-s04-ex01.markdown) — Solved
+- [Chapter V §4 — Exercise 2.](ch05/s04/GTM030-ch05-s04-ex02.markdown) — Solved
+- [Chapter V §5 — Exercise 1.](ch05/s05/GTM030-ch05-s05-ex01.markdown) — Solved
+- [Chapter V §5 — Exercise 2.](ch05/s05/GTM030-ch05-s05-ex02.markdown) — Solved
+- [Chapter V §5 — Exercise 3.](ch05/s05/GTM030-ch05-s05-ex03.markdown) — Solved
+- [Chapter V §6 — Exercise 1.](ch05/s06/GTM030-ch05-s06-ex01.markdown) — Solved
+- [Chapter V §6 — Exercise 2.](ch05/s06/GTM030-ch05-s06-ex02.markdown) — Solved
+- [Chapter V §6 — Exercise 3.](ch05/s06/GTM030-ch05-s06-ex03.markdown) — Solved
+- [Chapter V §6 — Exercise 4.](ch05/s06/GTM030-ch05-s06-ex04.markdown) — Solved
+- [Chapter V §7 — Exercise 1.](ch05/s07/GTM030-ch05-s07-ex01.markdown) — Solved
+- [Chapter V §7 — Exercise 2.](ch05/s07/GTM030-ch05-s07-ex02.markdown) — Solved
+- [Chapter V §7 — Exercise 3.](ch05/s07/GTM030-ch05-s07-ex03.markdown) — Solved
+- [Chapter V §8 — Exercise 1.](ch05/s08/GTM030-ch05-s08-ex01.markdown) — Solved
+- [Chapter V §8 — Exercise 2.](ch05/s08/GTM030-ch05-s08-ex02.markdown) — Solved
+- [Chapter V §8 — Exercise 3.](ch05/s08/GTM030-ch05-s08-ex03.markdown) — Solved
+- [Chapter V §8 — Exercise 4.](ch05/s08/GTM030-ch05-s08-ex04.markdown) — Solved
+- [Chapter V §10 — Exercise 1.](ch05/s10/GTM030-ch05-s10-ex01.markdown) — Solved
+- [Chapter V §10 — Exercise 2.](ch05/s10/GTM030-ch05-s10-ex02.markdown) — Solved
+- [Chapter V §10 — Exercise 3.](ch05/s10/GTM030-ch05-s10-ex03.markdown) — Solved
+- [Chapter V §11 — Exercise 1.](ch05/s11/GTM030-ch05-s11-ex01.markdown) — Solved
+- [Chapter V §11 — Exercise 2.](ch05/s11/GTM030-ch05-s11-ex02.markdown) — Solved
+- [Chapter V §11 — Exercise 3.](ch05/s11/GTM030-ch05-s11-ex03.markdown) — Solved
+- [Chapter V §13 — Exercise 1. Stabilization indices](ch05/s13/GTM030-ch05-s13-ex01-stabilization.markdown) — Solved
+- [Chapter V §13 — Exercise 1. Uniqueness of indecomposable decompositions](ch05/s13/GTM030-ch05-s13-ex01-uniqueness.markdown) — Solved
+- [Chapter V §13 — Exercise 2.](ch05/s13/GTM030-ch05-s13-ex02.markdown) — Solved
+- [Chapter V §14 — Exercise 1.](ch05/s14/GTM030-ch05-s14-ex01.markdown) — Solved
+- [Chapter V §14 — Exercise 2.](ch05/s14/GTM030-ch05-s14-ex02.markdown) — Solved
+- [Chapter V §14 — Exercise 3.](ch05/s14/GTM030-ch05-s14-ex03.markdown) — Solved
+- [Chapter VI §2 — Exercise 1.](ch06/s02/GTM030-ch06-s02-ex01.markdown) — Solved
+- [Chapter VI §2 — Exercise 2.](ch06/s02/GTM030-ch06-s02-ex02.markdown) — Solved
+- [Chapter VI §2 — Exercise 3.](ch06/s02/GTM030-ch06-s02-ex03.markdown) — Solved
+- [Chapter VI §2 — Exercise 4.](ch06/s02/GTM030-ch06-s02-ex04.markdown) — Solved
+- [Chapter VI §2 — Exercise 5.](ch06/s02/GTM030-ch06-s02-ex05.markdown) — Solved
+- [Chapter VI §2 — Exercise 6.](ch06/s02/GTM030-ch06-s02-ex06.markdown) — Solved
+- [Chapter VI §2 — Exercise 7.](ch06/s02/GTM030-ch06-s02-ex07.markdown) — Solved
+- [Chapter VI §3 — Exercise 1.](ch06/s03/GTM030-ch06-s03-ex01.markdown) — Solved
+- [Chapter VI §3 — Exercise 2.](ch06/s03/GTM030-ch06-s03-ex02.markdown) — Solved
+- [Chapter VI §3 — Exercise 3.](ch06/s03/GTM030-ch06-s03-ex03.markdown) — Solved
+- [Chapter VI §5 — Exercise 1.](ch06/s05/GTM030-ch06-s05-ex01.markdown) — Solved
+- [Chapter VI §5 — Exercise 2.](ch06/s05/GTM030-ch06-s05-ex02.markdown) — Solved
+- [Chapter VI §5 — Exercise 3.](ch06/s05/GTM030-ch06-s05-ex03.markdown) — Solved
+- [Chapter VI §6 — Exercise 1.](ch06/s06/GTM030-ch06-s06-ex01.markdown) — Solved
+- [Chapter VI §6 — Exercise 2.](ch06/s06/GTM030-ch06-s06-ex02.markdown) — Solved
+- [Chapter VI §6 — Exercise 3.](ch06/s06/GTM030-ch06-s06-ex03.markdown) — Solved
+- [Chapter VI §6 — Exercise 4.](ch06/s06/GTM030-ch06-s06-ex04.markdown) — Solved
+- [Chapter VI §6 — Verification that $(x^2,y^3)$ is primary](ch06/s06/GTM030-ch06-s06-primary-example.markdown) — Solved
+- [Chapter VI §7 — Exercise 1.](ch06/s07/GTM030-ch06-s07-ex01.markdown) — Solved
+- [Chapter VI §7 — Exercise 2.](ch06/s07/GTM030-ch06-s07-ex02.markdown) — Solved
+- [Chapter VI §7 — Exercise 3. (Fitting.)](ch06/s07/GTM030-ch06-s07-ex03.markdown) — Solved
+- [Chapter VI §7 — Exercise 4. (Fitting.)](ch06/s07/GTM030-ch06-s07-ex04.markdown) — Solved
+- [Chapter VI §8 — Exercise 1.](ch06/s08/GTM030-ch06-s08-ex01.markdown) — Solved
+- [Chapter VI §8 — Exercise 2.](ch06/s08/GTM030-ch06-s08-ex02.markdown) — Solved
+- [Chapter VI §8 — Exercise 3.](ch06/s08/GTM030-ch06-s08-ex03.markdown) — Solved
+- [Chapter VI §8 — Exercise 4.](ch06/s08/GTM030-ch06-s08-ex04.markdown) — Solved
+- [Chapter VI §10 — Exercise 1.](ch06/s10/GTM030-ch06-s10-ex01.markdown) — Solved
+- [Chapter VI §10 — Exercise 2.](ch06/s10/GTM030-ch06-s10-ex02.markdown) — Solved
+- [Chapter VII §1 — Exercise 1.](ch07/s01/GTM030-ch07-s01-ex01.markdown) — Solved
+- [Chapter VII §1 — Exercise 2.](ch07/s01/GTM030-ch07-s01-ex02.markdown) — Solved
+- [Chapter VII §1 — Exercise 3.](ch07/s01/GTM030-ch07-s01-ex03.markdown) — Solved
+- [Chapter VII §2 — Exercise 1.](ch07/s02/GTM030-ch07-s02-ex01.markdown) — Solved
+- [Chapter VII §2 — Exercise 2.](ch07/s02/GTM030-ch07-s02-ex02.markdown) — Solved
+- [Chapter VII §2 — Exercise 3.](ch07/s02/GTM030-ch07-s02-ex03.markdown) — Solved
+- [Chapter VII §2 — Exercise 4.](ch07/s02/GTM030-ch07-s02-ex04.markdown) — Solved
+- [Chapter VII §3 — Exercise 1.](ch07/s03/GTM030-ch07-s03-ex01.markdown) — Solved
+- [Chapter VII §3 — Exercise 2.](ch07/s03/GTM030-ch07-s03-ex02.markdown) — Solved
+- [Chapter VII §3 — Exercise 3.](ch07/s03/GTM030-ch07-s03-ex03.markdown) — Solved
+- [Chapter VII §3 — Exercise 4.](ch07/s03/GTM030-ch07-s03-ex04.markdown) — Solved
+- [Chapter VII §4 — Exercise 1.](ch07/s04/GTM030-ch07-s04-ex01.markdown) — Solved
+- [Chapter VII §6 — Exercise 1.](ch07/s06/GTM030-ch07-s06-ex01.markdown) — Solved
+- [Chapter VII §6 — Exercise 2.](ch07/s06/GTM030-ch07-s06-ex02.markdown) — Solved
+- [Chapter VII §6 — Exercise 3.](ch07/s06/GTM030-ch07-s06-ex03.markdown) — Solved
+- [Chapter VII §6 — Exercise 4.](ch07/s06/GTM030-ch07-s06-ex04.markdown) — Solved
+- [Chapter VII §7 — Exercise 1.](ch07/s07/GTM030-ch07-s07-ex01.markdown) — Solved
+- [Chapter VII §8 — Exercise 1.](ch07/s08/GTM030-ch07-s08-ex01.markdown) — Solved
+- [Chapter VII §8 — Exercise 2.](ch07/s08/GTM030-ch07-s08-ex02.markdown) — Solved
+- [Chapter VII §8 — Exercise 3.](ch07/s08/GTM030-ch07-s08-ex03.markdown) — Solved
+- [Introduction §4 — Exercise 1. Strict inequalities](ch08/s04/GTM030-ch08-s04-ex01-inequalities.markdown) — Solved
+- [Introduction §4 — Exercise 1.](ch08/s04/GTM030-ch08-s04-ex01-successor.markdown) — Solved
+- [Introduction §5 — Exercise 1. Bounded sets of integers](ch08/s05/GTM030-ch08-s05-ex01-bounds.markdown) — Solved
+- [Introduction §5 — Exercise 1. Negation](ch08/s05/GTM030-ch08-s05-ex01-negation.markdown) — Solved
+- [Introduction §5 — Exercise 2.](ch08/s05/GTM030-ch08-s05-ex02.markdown) — Solved
+- [Introduction §5 — Correspondence with positive integers](ch08/s05/GTM030-ch08-s05-positive-integers.markdown) — Solved
+- [Introduction §6 — Exercise 1.](ch08/s06/GTM030-ch08-s06-ex01.markdown) — Solved
