@@ -12,7 +12,7 @@
 | Sampled review | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Proofreading on main | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
-| Solutions | 45 / 304 | 14.8% | 0 | 16 | 243 | 0 | 0 | 0 |
+| Solutions | 45 / 304 | 14.8% | 0 | 17 | 242 | 0 | 0 | 0 |
 | Chinese translation | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 
 ## Volumes
@@ -25,7 +25,7 @@ Check existing work, contributor assignments and open PRs before claiming a task
 
 | ID | Title | Typesetting | Astra | Proofreading | Exercises | Solutions | Translation | Assigned to |
 | --- | --- | :---: | :---: | :---: | :---: | :---: | :---: | --- |
-| [GTM001](ConvertedLatex%28EN%29/GTM001/) | Introduction to Axiomatic Set Theory | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
+| [GTM001](ConvertedLatex%28EN%29/GTM001/) | Introduction to Axiomatic Set Theory | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
 | [GTM002](ConvertedLatex%28EN%29/GTM002/) | Measure and Category | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM003](ConvertedLatex%28EN%29/GTM003/) | Topological Vector Spaces | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM004](ConvertedLatex%28EN%29/GTM004/) | A Course in Homological Algebra | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
