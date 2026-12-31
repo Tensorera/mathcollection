@@ -1,0 +1,89 @@
+# GTM075 — Basic Theory of Algebraic Groups and Lie Algebras
+
+83 recorded items; 83 Solved, 0 Partial, 0 Not solved, 0 No problem posed. Statuses are author assessments.
+
+All identified exercises attempted.
+
+- [I.1, convolution verification](ch01/s01/GTM075-ch01-s01-convolution.markdown) — Solved
+- [I. Notes 1.](ch01/s01/GTM075-ch01-s01-ex01.markdown) — Solved
+- [I. Notes 2.](ch01/s01/GTM075-ch01-s01-ex02.markdown) — Solved
+- [I. Notes 3.](ch01/s01/GTM075-ch01-s01-ex03.markdown) — Solved
+- [I.1, antipode verification](ch01/s01/GTM075-ch01-s01-inversion.markdown) — Solved
+- [I.2, dual comodule](ch01/s02/GTM075-ch01-s02-dual-comodule.markdown) — Solved
+- [I.2, orbit coefficient verification](ch01/s02/GTM075-ch01-s02-orbit-coefficients.markdown) — Solved
+- [I.2, right dual action](ch01/s02/GTM075-ch01-s02-right-action.markdown) — Solved
+- [I.2, tensor product comodule](ch01/s02/GTM075-ch01-s02-tensor-comodule.markdown) — Solved
+- [I.3, units of a finite-dimensional algebra](ch01/s03/GTM075-ch01-s03-units.markdown) — Solved
+- [II. Notes 1.](ch02/s01/GTM075-ch02-s01-note01.markdown) — Solved
+- [II. Notes 2.](ch02/s01/GTM075-ch02-s01-note02.markdown) — Solved
+- [III. Notes 1.](ch03/s01/GTM075-ch03-s01-ex01.markdown) — Solved
+- [III. Notes 3.](ch03/s01/GTM075-ch03-s01-ex03.markdown) — Solved
+- [III. Notes 2.](ch03/s01/GTM075-ch03-s01-note02.markdown) — Solved
+- [III.3, expansion of a derivation](ch03/s03/GTM075-ch03-s03-derivation-expansion.markdown) — Solved
+- [III.3, Lie bracket of differentiations](ch03/s03/GTM075-ch03-s03-differentiations.markdown) — Solved
+- [III.3, differentiation and derivation](ch03/s03/GTM075-ch03-s03-invariant-derivation.markdown) — Solved
+- [III.3, translated derivations](ch03/s03/GTM075-ch03-s03-translated-derivation.markdown) — Solved
+- [IV. Notes 2.](ch04/s01/GTM075-ch04-s01-note02.markdown) — Solved
+- [IV. Notes 3.](ch04/s01/GTM075-ch04-s01-note03.markdown) — Solved
+- [IV. Notes 4.](ch04/s01/GTM075-ch04-s01-note04.markdown) — Solved
+- [IV.3, matrix coefficient verification](ch04/s03/GTM075-ch04-s03-matrix-coefficient.markdown) — Solved
+- [V. Notes 1.](ch05/s01/GTM075-ch05-s01-ex01.markdown) — Solved
+- [V. Notes 2.](ch05/s01/GTM075-ch05-s01-ex02.markdown) — Solved
+- [V.1, fixed field verification](ch05/s01/GTM075-ch05-s01-fixed-field.markdown) — Solved
+- [V. Notes 4.](ch05/s01/GTM075-ch05-s01-note04.markdown) — Solved
+- [V. Notes 5.](ch05/s01/GTM075-ch05-s01-note05.markdown) — Solved
+- [VI. Notes 1.](ch06/s01/GTM075-ch06-s01-note01.markdown) — Solved
+- [VI. Notes 2.](ch06/s01/GTM075-ch06-s01-note02.markdown) — Solved
+- [VI.2, exponential and logarithm verification](ch06/s02/GTM075-ch06-s02-exponential-logarithm.markdown) — Solved
+- [VII. Notes 1.](ch07/s01/GTM075-ch07-s01-note01.markdown) — Solved
+- [VII.1, scalar action on successive quotients](ch07/s01/GTM075-ch07-s01-weight-induction.markdown) — Solved
+- [VII.2, invariance of the trace form](ch07/s02/GTM075-ch07-s02-trace-form.markdown) — Solved
+- [VIII.1, verification of the polynomial section](ch08/s01/GTM075-ch08-s01-exponential-section.markdown) — Solved
+- [VIII. Notes 1.](ch08/s01/GTM075-ch08-s01-note01.markdown) — Solved
+- [VIII. Notes 2.](ch08/s01/GTM075-ch08-s01-note02.markdown) — Solved
+- [VIII. Notes 3.](ch08/s01/GTM075-ch08-s01-note03.markdown) — Solved
+- [VIII. Notes 4.](ch08/s01/GTM075-ch08-s01-note04.markdown) — Solved
+- [IX.1, sheaf condition (2) for affine varieties](ch09/s01/GTM075-ch09-s01-affine-sheaf.markdown) — Solved
+- [IX. Notes 1.](ch09/s01/GTM075-ch09-s01-note01.markdown) — Solved
+- [IX.2, sheaf on the product](ch09/s02/GTM075-ch09-s02-product-sheaf.markdown) — Solved
+- [IX.2, categorical product verification](ch09/s02/GTM075-ch09-s02-product-universal-property.markdown) — Solved
+- [IX.3, sheaf condition (2) for projective varieties](ch09/s03/GTM075-ch09-s03-projective-sheaf.markdown) — Solved
+- [X. Notes 3.](ch10/s01/GTM075-ch10-s01-note03.markdown) — Solved
+- [X.3, localization of a normal domain](ch10/s03/GTM075-ch10-s03-normal-localization.markdown) — Solved
+- [XI. Notes 2.](ch11/s01/GTM075-ch11-s01-note02.markdown) — Solved
+- [XI.5, tangent space and the cotangent dual](ch11/s05/GTM075-ch11-s05-cotangent-dual.markdown) — Solved
+- [XII. Notes 1.](ch12/s01/GTM075-ch12-s01-note01.markdown) — Solved
+- [XII. Notes 2.](ch12/s01/GTM075-ch12-s01-note02.markdown) — Solved
+- [XII. Notes 3.](ch12/s01/GTM075-ch12-s01-note03.markdown) — Solved
+- [XII. Notes 4.](ch12/s01/GTM075-ch12-s01-note04.markdown) — Solved
+- [XII.2, Theorem 2.2 (4)](ch12/s02/GTM075-ch12-s02-coset-descent.markdown) — Solved
+- [XIII. Notes 1.](ch13/s01/GTM075-ch13-s01-ex01.markdown) — Solved
+- [XIII. Notes 3.](ch13/s01/GTM075-ch13-s01-ex03.markdown) — Solved
+- [XIII. Notes 2.](ch13/s01/GTM075-ch13-s01-note02.markdown) — Solved
+- [XIII.4, polynomial cocycle for a fixed coset](ch13/s04/GTM075-ch13-s04-fixed-coset-cocycle.markdown) — Solved
+- [XIV.1, Lemma 1.3, additive cocycle](ch14/s01/GTM075-ch14-s01-additive-cocycle.markdown) — Solved
+- [XIV. Notes 3.](ch14/s01/GTM075-ch14-s01-ex03.markdown) — Solved
+- [XIV.1, Lemma 1.3, multiplicative cocycle](ch14/s01/GTM075-ch14-s01-multiplicative-cocycle.markdown) — Solved
+- [XV. Notes 1.](ch15/s01/GTM075-ch15-s01-note01.markdown) — Solved
+- [XV. Notes 2.](ch15/s01/GTM075-ch15-s01-note02.markdown) — Solved
+- [XV.1, stability under translations](ch15/s01/GTM075-ch15-s01-translation-stability.markdown) — Solved
+- [XV.2, Proposition 2.3, differential coefficients](ch15/s02/GTM075-ch15-s02-differential-coefficients.markdown) — Solved
+- [XVI.1, Hopf structure of the universal enveloping algebra](ch16/s01/GTM075-ch16-s01-enveloping-hopf.markdown) — Solved
+- [XVI. Notes 2.](ch16/s01/GTM075-ch16-s01-ex02.markdown) — Solved
+- [XVI. Notes 1.](ch16/s01/GTM075-ch16-s01-note01.markdown) — Solved
+- [XVI.2, Proposition 2.2, extension of the adjoint action](ch16/s02/GTM075-ch16-s02-adjoint-extension.markdown) — Solved
+- [XVI.2, Proposition 2.2, degree induction](ch16/s02/GTM075-ch16-s02-dynkin-projection.markdown) — Solved
+- [XVI.3, coalgebra on continuous Hom](ch16/s03/GTM075-ch16-s03-continuous-hom-coalgebra.markdown) — Solved
+- [XVI.3, tensor products of continuous linear maps](ch16/s03/GTM075-ch16-s03-continuous-tensor-map.markdown) — Solved
+- [XVI.3, Hopf structure of the finite dual](ch16/s03/GTM075-ch16-s03-finite-dual-hopf.markdown) — Solved
+- [XVI.3, dual PBW monomials and absence of zero divisors](ch16/s03/GTM075-ch16-s03-pbw-dual-monomials.markdown) — Solved
+- [XVI.3, transpose of the enveloping algebra morphism](ch16/s03/GTM075-ch16-s03-transpose-hopf-map.markdown) — Solved
+- [XVI.4, Lemma 4.1, weight induction](ch16/s04/GTM075-ch16-s04-pbw-weight.markdown) — Solved
+- [XVII. Notes 1.](ch17/s01/GTM075-ch17-s01-ex01.markdown) — Solved
+- [XVII. Notes 3.](ch17/s01/GTM075-ch17-s01-note03.markdown) — Solved
+- [XVII.2, Theorem 2.1, induction on the exponent](ch17/s02/GTM075-ch17-s02-generalized-weight-stability.markdown) — Solved
+- [XVIII. Notes 1.](ch18/s01/GTM075-ch18-s01-note01.markdown) — Solved
+- [XVIII. Notes 2.](ch18/s01/GTM075-ch18-s01-note02.markdown) — Solved
+- [XVIII.2, exceptional Lie algebra automorphisms](ch18/s02/GTM075-ch18-s02-exceptional-automorphisms.markdown) — Solved
+- [XVIII.4, locally finite restrictions and their extensions](ch18/s04/GTM075-ch18-s04-restriction-extension.markdown) — Solved
+- [XVIII.4, action on the finite dual of the ideal](ch18/s04/GTM075-ch18-s04-semidir-dual-action.markdown) — Solved
