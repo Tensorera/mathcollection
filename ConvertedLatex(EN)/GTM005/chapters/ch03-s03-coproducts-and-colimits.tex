@@ -14,7 +14,10 @@ a \xrightarrow{i} a \amalg b \xleftarrow{j} b;
 the arrows \(i\) and \(j\) are called the \emph{injections} of the coproduct \(a\amalg b\) (though they are not required to be injective as functions). The universality of this diagram states that any diagram of the following form can be filled in uniquely (at \(h\)) so as to be commutative:
 
 \[
-\text{\includegraphics[width=.8\linewidth,height=.45\textheight,keepaspectratio]{images/2214954859afb3a9ceec32d5397c1362a3bb6eec370011d74340f950f15b07a2.jpg}}
+\begin{tikzcd}[ampersand replacement=\&,column sep=2.6em,row sep=2.3em]
+a \arrow[r,"{i}"] \arrow[dr,"{f}"'] \& a\amalg b \arrow[d,dashed,"{h}"] \& b \arrow[l,"{j}"'] \arrow[dl,"{g}"'] \\
+ \& d
+\end{tikzcd}
 \tag{1}
 \]
 
@@ -130,14 +133,26 @@ Coequalizers of any set of maps from \(a\) to \(b\) are defined in the same way.
 the left below
 
 \[
-\text{\includegraphics[width=.8\linewidth,height=.45\textheight,keepaspectratio]{images/afe42b78deb637606a6f48e0b380d3abea10fdc9015f6a3a81d97e31cd60ba78.jpg}}
+\begin{tikzcd}[ampersand replacement=\&,column sep=2.6em,row sep=2.3em]
+a \arrow[r,"{f}"] \arrow[d,"{g}"] \& b \arrow[d,"{u}"] \\
+c \arrow[r,"{v}"] \& r,
+\end{tikzcd}\qquad \begin{tikzcd}[ampersand replacement=\&,column sep=2.6em,row sep=2.3em]
+a \arrow[r,"{f}"] \arrow[d,"{g}"] \& b \arrow[d,"{h}"] \\
+c \arrow[r,"{k}"] \& s,
+\end{tikzcd}
 \tag{7}
 \]
 
 such that to every other commutative square (right above) built on \(f,g\) there is a unique \(t:r\to s\) with \(tu=h\) and \(tv=k\). In other words, the pushout is the universal way of filling out a commutative square on the sides \(f,g\). It may be interpreted as a universal arrow. Let \(\cdot\leftarrow\cdot\rightarrow\cdot\) denote the category which looks just like that. An object in the functor category \(C^{\cdot\leftarrow\cdot\rightarrow\cdot}\) is then a pair of arrows \(\langle f,g\rangle\) in \(C\) with a common domain, while \(\Delta(c)=\langle 1_c,1_c\rangle\) is the object function of an evident ``diagonal'' functor \(\Delta:C\to C^{\cdot\leftarrow\cdot\rightarrow\cdot}\). A commutative square \(hf=kg\) as on the right above can then be read as an arrow
 
 \begin{center}
-\includegraphics[width=.8\linewidth,height=.45\textheight,keepaspectratio]{images/cfac78d55a516020a542ff861ab937968bf06cbc395f4b740afba163275d87f1.jpg}
+\(\begin{tikzcd}[ampersand replacement=\&,column sep=2.6em,row sep=2.3em]
+\langle f,g\rangle \arrow[d] \\
+\Delta(s)
+\end{tikzcd}\qquad \begin{tikzcd}[ampersand replacement=\&,column sep=2.6em,row sep=2.3em]
+b \arrow[d,"{h}"'] \& a \arrow[l,"{f}"'] \arrow[r,"{g}"] \arrow[d,"{hf=kg}"] \& c \arrow[d,"{k}"] \\
+s \& s \arrow[l,"{1}"] \arrow[r,"{1}"'] \& s
+\end{tikzcd}\)
 \end{center}
 
 in \(C^{\cdot\leftarrow\cdot\rightarrow\cdot}\) from \(\langle f,g\rangle\) to \(\Delta s\). The pushout is a universal such arrow. Its vertex \(r\), which is uniquely determined up to (a unique) isomorphism, is often written as a coproduct ``over \(a\)''
@@ -151,7 +166,10 @@ and called a ``fibered sum'' or (the vertex of) a ``cocartesian square''. In \(\
 \paragraph*{Cokernel Pair.} Given an arrow \(f:a\to b\) in \(C\), the pushout of \(f\) with \(f\) is called the \emph{cokernel pair} of \(f\). Thus the cokernel pair of \(f\) consists of an object \(r\) and a parallel pair of arrows \(u,v:b\to r\), with domain \(b\), such that \(uf=vf\) and such that to any parallel pair \(h,k:b\to s\) with \(hf=kf\) there is a unique \(t:r\to s\) with \(tu=h\) and \(tv=k\):
 
 \begin{center}
-\includegraphics[width=.8\linewidth,height=.45\textheight,keepaspectratio]{images/481dabf90c4754181e2626a183feaab1a4342e54017b51b5cbb9827c2ac9a2ab.jpg}
+\(\begin{tikzcd}[ampersand replacement=\&,column sep=2.6em,row sep=2.3em]
+a \arrow[r,"{f}"] \& b \arrow[r,shift left,"{u}"] \arrow[r,shift right,"{v}"'] \arrow[dr,shift left,"{k}"] \arrow[dr,shift right,"{h}"'] \& r, \arrow[d,dashed,"{t}"] \& uf=vf, \\
+ \&  \& s, \& hf=kf.
+\end{tikzcd}\)
 \end{center}
 
 % Source PDF p. 81
@@ -165,13 +183,19 @@ and called a ``fibered sum'' or (the vertex of) a ``cocartesian square''. In \(\
 sends each object \(c\) to the constant functor \(\Delta c\) -- the functor which has the value \(c\) at each object \(i\in J\) and the value \(1_c\) at each arrow of \(J\). If \(f:c\to c'\) is an arrow of \(C\), \(\Delta f\) is the natural transformation \(\Delta f:\Delta c\to\Delta c'\) which has the same value \(f\) at each object \(i\) of \(J\). Each functor \(F:J\to C\) is an object of \(C^{J}\). A universal arrow \(\langle r,u\rangle\) from \(F\) to \(\Delta\) is called a \emph{colimit} (a ``direct limit'' or ``inductive limit'') diagram for the functor \(F\). It consists of an object \(r\) of \(C\), usually written \(r=\varinjlim F\) or \(r=\operatorname{Colim}F\), together with a natural transformation \(u:F\to\Delta r\) which is universal among natural transformations \(\tau:F\to\Delta c\). Since \(\Delta c\) is the constant functor, the natural transformation \(\tau\) consists of arrows \(\tau_i:F_i\to c\) of \(C\), one for each object \(i\) of \(J\), with \(\tau_j\circ Fu=\tau_i\) for each arrow \(u:i\to j\) of \(J\). Pictorially, all the squares in the following schematic diagram (for a special choice of \(J\)).
 
 \begin{center}
-\includegraphics[width=.8\linewidth,height=.45\textheight,keepaspectratio]{images/386c65781e9fbef687b71cf4ba7a6de424f1c3e85b2ca1a6dfeffa4ef71dbc6c.jpg}
+\(\begin{tikzcd}[ampersand replacement=\&,column sep=1.1em,row sep=2.3em]
+F_1 \arrow[d,"{\tau_1}"] \&  \& F_2 \arrow[ll] \arrow[rr] \arrow[d,"{\tau_2}"] \&  \& F_3 \arrow[rr,shift left] \arrow[rr,shift right] \arrow[d,"{\tau_3}"] \&  \& F_4 \arrow[d,"{\tau_4}"] \&  \& F_5 \arrow[ll] \arrow[d,"{\tau_5}"] \\
+c \& = \& c \& = \& c \& = \& c \& = \& c
+\end{tikzcd}\)
 \end{center}
 
 must commute. It is convenient to visualize these diagrams with all the ``bottom'' objects identified. For this reason, a natural transformation \(\tau:F\to\Delta c\), often written as \(\tau:F\to c\), omitting \(\Delta\), is called a \emph{cone} from the base \(F\) to the vertex \(c\), as in the figure
 
 \begin{center}
-\includegraphics[width=.8\linewidth,height=.45\textheight,keepaspectratio]{images/fd5029e8343671eedb69c53ac222767b0b39792e0d91e3cebdb76f1c10820d56.jpg}
+\(\begin{tikzcd}[ampersand replacement=\&,column sep=2.6em,row sep=2.3em]
+F_i \arrow[r,"{Fu}"] \arrow[dr,"{\tau_i}"'] \& F_j \arrow[r,"{Fv}"] \arrow[d,"{\tau_j}"'] \& F_k \arrow[dl,"{\tau_k}"] \\
+ \& c
+\end{tikzcd}\)
 \end{center}
 
 (all triangles commutative). In this language, a colimit of \(F:J\to C\) consists of an object \(\varinjlim F\in C\) and a cone \(\mu:F\to\varDelta(\varinjlim F)\) from the base \(F\) to the vertex \(\varinjlim F\) which is universal: For any cone \(\tau:F\to\varDelta c\) from the base \(F\) there is a unique arrow \(t':\varinjlim F\to c\) with \(\tau_i=t'\mu_i\) for every index \(i\in J\). We call \(\mu\) the \emph{limiting cone} or the \emph{universal cone} (from \(F\)).
