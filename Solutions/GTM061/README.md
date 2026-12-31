@@ -1,0 +1,245 @@
+# GTM061 — Elements of Homotopy Theory
+
+239 recorded items; 232 Solved, 7 Partial, 0 Not solved, 0 No problem posed. Statuses are author assessments.
+
+All identified exercises attempted.
+
+- [Appendix A, §3, (3.15)](back01/s03/GTM061-back01-s03-ex-3-15.markdown) — Solved
+- [Appendix A, §3, (3.6)](back01/s03/GTM061-back01-s03-ex-3-6.markdown) — Solved
+- [Appendix A, §5, (5.9), remaining multiplication cases](back01/s05/GTM061-back01-s05-ex-5-9.markdown) — Solved
+- [Appendix A, §6, (6.11), the trace-two idempotent](back01/s06/GTM061-back01-s06-ex-6-11.markdown) — Solved
+- [Appendix A, §7, (7.33)](back01/s07/GTM061-back01-s07-ex-7-33.markdown) — Solved
+- [Appendix A, §7, (7.34)](back01/s07/GTM061-back01-s07-ex-7-34.markdown) — Solved
+- [Appendix A, Exercise 1](back01/s10/GTM061-back01-s10-ex01.markdown) — Solved
+- [Appendix A, Exercise 2](back01/s10/GTM061-back01-s10-ex02.markdown) — Solved
+- [Appendix A, Exercise 3](back01/s10/GTM061-back01-s10-ex03.markdown) — Solved
+- [Appendix A, Exercise 4](back01/s10/GTM061-back01-s10-ex04.markdown) — Solved
+- [Appendix B, §1, the formula for ∇ᵣ](back02/s01/GTM061-back02-s01-ex-nabla-r.markdown) — Solved
+- [Appendix B, §2, correspondence with homomorphisms into quotient groups](back02/s02/GTM061-back02-s02-ex-relation-homomorphism.markdown) — Solved
+- [Appendix B, §2, correspondence with isomorphisms of subquotients](back02/s02/GTM061-back02-s02-ex-subquotient-isomorphism.markdown) — Solved
+- [Appendix B, Exercise 1](back02/s02/GTM061-back02-s02-ex01.markdown) — Solved
+- [Appendix B, Exercise 2](back02/s02/GTM061-back02-s02-ex02.markdown) — Solved
+- [Appendix B, Exercise 3](back02/s02/GTM061-back02-s02-ex03.markdown) — Solved
+- [Appendix B, Exercise 4](back02/s02/GTM061-back02-s02-ex04.markdown) — Solved
+- [Appendix B, Exercise 5](back02/s02/GTM061-back02-s02-ex05.markdown) — Solved
+- [Appendix B, Exercise 6](back02/s02/GTM061-back02-s02-ex06.markdown) — Solved
+- [Appendix B, Exercise 7](back02/s02/GTM061-back02-s02-ex07.markdown) — Solved
+- [Appendix B, Exercise 8](back02/s02/GTM061-back02-s02-ex08.markdown) — Solved
+- [Appendix B, Exercise 9](back02/s02/GTM061-back02-s02-ex09.markdown) — Solved
+- [Appendix B, Exercise 10](back02/s02/GTM061-back02-s02-ex10.markdown) — Solved
+- [Appendix B, Exercise 11](back02/s02/GTM061-back02-s02-ex11.markdown) — Solved
+- [Appendix B, Exercise 12](back02/s02/GTM061-back02-s02-ex12.markdown) — Solved
+- [Chapter I, §1, embedded exercise on the retract](ch01/s01/GTM061-ch01-s01-ex-retract.markdown) — Solved
+- [Chapter I, §7, (7.11) Theorem](ch01/s07/GTM061-ch01-s07-ex-7-11.markdown) — Solved
+- [Chapter I, §7, (7.26), verification of g and K](ch01/s07/GTM061-ch01-s07-ex-7-26.markdown) — Solved
+- [Chapter I, Exercise 1](ch01/s07/GTM061-ch01-s07-ex01.markdown) — Solved
+- [Chapter I, Exercise 2](ch01/s07/GTM061-ch01-s07-ex02.markdown) — Solved
+- [Chapter I, Exercise 3](ch01/s07/GTM061-ch01-s07-ex03.markdown) — Solved
+- [Chapter I, Exercise 4](ch01/s07/GTM061-ch01-s07-ex04.markdown) — Solved
+- [Chapter I, Exercise 5](ch01/s07/GTM061-ch01-s07-ex05.markdown) — Solved
+- [Chapter I, Exercise 6](ch01/s07/GTM061-ch01-s07-ex06.markdown) — Solved
+- [Chapter I, Exercise 7](ch01/s07/GTM061-ch01-s07-ex07.markdown) — Solved
+- [Chapter I, Exercise 8](ch01/s07/GTM061-ch01-s07-ex08.markdown) — Solved
+- [Chapter I, Exercise 9](ch01/s07/GTM061-ch01-s07-ex09.markdown) — Solved
+- [Chapter II, §1, (1.5) Lemma](ch02/s01/GTM061-ch02-s01-ex-1-5.markdown) — Solved
+- [Chapter II, §1, (1.7) Lemma, weak topology](ch02/s01/GTM061-ch02-s01-ex-1-7.markdown) — Solved
+- [Chapter II, §6, (6.7) Theorem, Property (2)](ch02/s06/GTM061-ch02-s06-ex-6-7.markdown) — Solved
+- [Chapter II, §6, (6.9), one-cell case](ch02/s06/GTM061-ch02-s06-ex-6-9.markdown) — Solved
+- [Chapter II, Exercise 1](ch02/s07/GTM061-ch02-s07-ex01.markdown) — Solved
+- [Chapter II, Exercise 2](ch02/s07/GTM061-ch02-s07-ex02.markdown) — Solved
+- [Chapter II, Exercise 3](ch02/s07/GTM061-ch02-s07-ex03.markdown) — Solved
+- [Chapter II, Exercise 4](ch02/s07/GTM061-ch02-s07-ex04.markdown) — Solved
+- [Chapter II, Exercise 5](ch02/s07/GTM061-ch02-s07-ex05.markdown) — Solved
+- [Chapter II, Exercise 6](ch02/s07/GTM061-ch02-s07-ex06.markdown) — Solved
+- [Chapter II, Exercise 7](ch02/s07/GTM061-ch02-s07-ex07.markdown) — Solved
+- [Chapter II, Exercise 8](ch02/s07/GTM061-ch02-s07-ex08.markdown) — Solved
+- [Chapter II, Exercise 9](ch02/s07/GTM061-ch02-s07-ex09.markdown) — Partial
+- [Chapter III, §1, extension to maps of more complicated configurations](ch03/s01/GTM061-ch03-s01-ex-configurations.markdown) — Solved
+- [Chapter III, §2, (2.1)](ch03/s02/GTM061-ch03-s02-ex-2-1.markdown) — Solved
+- [Chapter III, §2, (2.13), based paths and loops](ch03/s02/GTM061-ch03-s02-ex-2-13.markdown) — Solved
+- [Chapter III, §2, (2.15), consistency of the radial projections](ch03/s02/GTM061-ch03-s02-ex-2-15.markdown) — Solved
+- [Chapter III, §2, (2.18), continuity of H](ch03/s02/GTM061-ch03-s02-ex-2-18.markdown) — Solved
+- [Chapter III, §2, (2.2)](ch03/s02/GTM061-ch03-s02-ex-2-2.markdown) — Solved
+- [Chapter III, §2, (2.3)](ch03/s02/GTM061-ch03-s02-ex-2-3.markdown) — Solved
+- [Chapter III, §2, (2.4)](ch03/s02/GTM061-ch03-s02-ex-2-4.markdown) — Solved
+- [Chapter III, §2, (2.5)](ch03/s02/GTM061-ch03-s02-ex-2-5.markdown) — Solved
+- [Chapter III, §2, verification of the sphere and cone identifications](ch03/s02/GTM061-ch03-s02-ex-spheres.markdown) — Solved
+- [Chapter III, §5, (5.13)](ch03/s05/GTM061-ch03-s05-ex-5-13.markdown) — Solved
+- [Chapter III, §5, (5.19), verification of the inverse](ch03/s05/GTM061-ch03-s05-ex-5-19.markdown) — Solved
+- [Chapter III, §5, (5.20) Theorem](ch03/s05/GTM061-ch03-s05-ex-5-20.markdown) — Solved
+- [Chapter III, §6, (6.20*)](ch03/s06/GTM061-ch03-s06-ex-6-20-star.markdown) — Solved
+- [Chapter III, §6, (6.20)](ch03/s06/GTM061-ch03-s06-ex-6-20.markdown) — Solved
+- [Chapter III, §7, verification following (7.13)](ch03/s07/GTM061-ch03-s07-ex-7-13.markdown) — Solved
+- [Chapter III, §7, (7.15*) Theorem](ch03/s07/GTM061-ch03-s07-ex-7-15-star.markdown) — Solved
+- [Chapter III, §7, (7.4*)](ch03/s07/GTM061-ch03-s07-ex-7-4-star.markdown) — Solved
+- [Chapter III, §7, (7.5*)](ch03/s07/GTM061-ch03-s07-ex-7-5-star.markdown) — Solved
+- [Chapter III, Exercise 1](ch03/s08/GTM061-ch03-s08-ex01.markdown) — Solved
+- [Chapter III, Exercise 2](ch03/s08/GTM061-ch03-s08-ex02.markdown) — Solved
+- [Chapter III, Exercise 3](ch03/s08/GTM061-ch03-s08-ex03.markdown) — Solved
+- [Chapter III, Exercise 4](ch03/s08/GTM061-ch03-s08-ex04.markdown) — Solved
+- [Chapter III, Exercise 5](ch03/s08/GTM061-ch03-s08-ex05.markdown) — Solved
+- [Chapter III, Exercise 6](ch03/s08/GTM061-ch03-s08-ex06.markdown) — Solved
+- [Chapter III, Exercise 7](ch03/s08/GTM061-ch03-s08-ex07.markdown) — Solved
+- [Chapter III, Exercise 8](ch03/s08/GTM061-ch03-s08-ex08.markdown) — Solved
+- [Chapter III, Exercise 9](ch03/s08/GTM061-ch03-s08-ex09.markdown) — Solved
+- [Chapter III, Exercise 10](ch03/s08/GTM061-ch03-s08-ex10.markdown) — Solved
+- [Chapter III, Exercise 11](ch03/s08/GTM061-ch03-s08-ex11.markdown) — Solved
+- [Chapter IV, §3, (3.1) Theorem](ch04/s03/GTM061-ch04-s03-ex-3-1.markdown) — Solved
+- [Chapter IV, §5, (5.1) Theorem, verification of conditions (1)–(5)](ch04/s05/GTM061-ch04-s05-ex-5-1.markdown) — Solved
+- [Chapter IV, §5, (5.11) Lemma](ch04/s05/GTM061-ch04-s05-ex-5-11.markdown) — Solved
+- [Chapter IV, §5, (5.9) Lemma](ch04/s05/GTM061-ch04-s05-ex-5-9.markdown) — Solved
+- [Chapter IV, §6, (6.5), case n ≥ 4](ch04/s06/GTM061-ch04-s06-ex-6-5.markdown) — Solved
+- [Chapter IV, §8, (8.15) Lemma](ch04/s08/GTM061-ch04-s08-ex-8-15.markdown) — Solved
+- [Chapter IV, §8, (8.21) Theorem, general base point](ch04/s08/GTM061-ch04-s08-ex-8-21.markdown) — Solved
+- [Chapter IV, §8, (8.8) Corollary, low-dimensional cases](ch04/s08/GTM061-ch04-s08-ex-8-8.markdown) — Solved
+- [Chapter IV, §10, complex case, verification of the unitary matrix](ch04/s10/GTM061-ch04-s10-ex-unitary.markdown) — Solved
+- [Chapter IV, Exercise 1](ch04/s10/GTM061-ch04-s10-ex01.markdown) — Solved
+- [Chapter IV, Exercise 2](ch04/s10/GTM061-ch04-s10-ex02.markdown) — Solved
+- [Chapter IV, Exercise 3](ch04/s10/GTM061-ch04-s10-ex03.markdown) — Solved
+- [Chapter IV, Exercise 4](ch04/s10/GTM061-ch04-s10-ex04.markdown) — Solved
+- [Chapter IV, Exercise 5](ch04/s10/GTM061-ch04-s10-ex05.markdown) — Solved
+- [Chapter IV, Exercise 6](ch04/s10/GTM061-ch04-s10-ex06.markdown) — Solved
+- [Chapter IV, Exercise 7](ch04/s10/GTM061-ch04-s10-ex07.markdown) — Solved
+- [Chapter V, §1, verification following (1.4)](ch05/s01/GTM061-ch05-s01-ex-1-4.markdown) — Solved
+- [Chapter V, §3, (3.3)](ch05/s03/GTM061-ch05-s03-ex-3-3.markdown) — Solved
+- [Chapter V, §3, finite-complex test question](ch05/s03/GTM061-ch05-s03-ex-finite-complexes.markdown) — Solved
+- [Chapter V, §5, (5.15) Theorem](ch05/s05/GTM061-ch05-s05-ex-5-15.markdown) — Solved
+- [Chapter V, §5, verification of the global obstruction cochain](ch05/s05/GTM061-ch05-s05-ex-obstruction.markdown) — Solved
+- [Chapter V, §6, (6.11) Theorem, properties (5) and (6)](ch05/s06/GTM061-ch05-s06-ex-6-11.markdown) — Solved
+- [Chapter V, Exercise 1](ch05/s08/GTM061-ch05-s08-ex01.markdown) — Solved
+- [Chapter V, Exercise 2](ch05/s08/GTM061-ch05-s08-ex02.markdown) — Solved
+- [Chapter V, Exercise 3](ch05/s08/GTM061-ch05-s08-ex03.markdown) — Solved
+- [Chapter V, Exercise 4](ch05/s08/GTM061-ch05-s08-ex04.markdown) — Solved
+- [Chapter V, Exercise 5](ch05/s08/GTM061-ch05-s08-ex05.markdown) — Solved
+- [Chapter V, Exercise 6](ch05/s08/GTM061-ch05-s08-ex06.markdown) — Solved
+- [Chapter V, Exercise 7](ch05/s08/GTM061-ch05-s08-ex07.markdown) — Solved
+- [Chapter V, Exercise 8](ch05/s08/GTM061-ch05-s08-ex08.markdown) — Solved
+- [Chapter VI, §2, (2.2*)](ch06/s02/GTM061-ch06-s02-ex-2-2-star.markdown) — Solved
+- [Chapter VI, §2, (2.2)](ch06/s02/GTM061-ch06-s02-ex-2-2.markdown) — Solved
+- [Chapter VI, §2, (2.3*)](ch06/s02/GTM061-ch06-s02-ex-2-3-star.markdown) — Solved
+- [Chapter VI, §2, (2.3)](ch06/s02/GTM061-ch06-s02-ex-2-3.markdown) — Solved
+- [Chapter VI, §2, (2.5*) Exactness](ch06/s02/GTM061-ch06-s02-ex-2-5-star.markdown) — Solved
+- [Chapter VI, §2, (2.5) Exactness](ch06/s02/GTM061-ch06-s02-ex-2-5.markdown) — Solved
+- [Chapter VI, §2, (2.6*) Homotopy](ch06/s02/GTM061-ch06-s02-ex-2-6-star.markdown) — Solved
+- [Chapter VI, §2, (2.6) Homotopy](ch06/s02/GTM061-ch06-s02-ex-2-6.markdown) — Solved
+- [Chapter VI, §2, (2.7*) Excision](ch06/s02/GTM061-ch06-s02-ex-2-7-star.markdown) — Solved
+- [Chapter VI, §2, (2.7) Excision](ch06/s02/GTM061-ch06-s02-ex-2-7.markdown) — Solved
+- [Chapter VI, §2, (2.8*) Dimension](ch06/s02/GTM061-ch06-s02-ex-2-8-star.markdown) — Solved
+- [Chapter VI, §2, (2.8) Dimension](ch06/s02/GTM061-ch06-s02-ex-2-8.markdown) — Solved
+- [Chapter VI, §2, (2.9*) Additivity](ch06/s02/GTM061-ch06-s02-ex-2-9-star.markdown) — Solved
+- [Chapter VI, §2, (2.9) Additivity](ch06/s02/GTM061-ch06-s02-ex-2-9.markdown) — Solved
+- [Chapter VI, §3, (3.2) Theorem](ch06/s03/GTM061-ch06-s03-ex-3-2.markdown) — Solved
+- [Chapter VI, §3, (3.3), verification of the crossed homomorphism](ch06/s03/GTM061-ch06-s03-ex-3-3-crossed.markdown) — Solved
+- [Chapter VI, §3, (3.3), verification of w and its faces](ch06/s03/GTM061-ch06-s03-ex-3-3-triangle.markdown) — Solved
+- [Chapter VI, §3, (3.4*) Theorem](ch06/s03/GTM061-ch06-s03-ex-3-4-star.markdown) — Solved
+- [Chapter VI, §3, (3.4), verification of the chain isomorphism](ch06/s03/GTM061-ch06-s03-ex-3-4.markdown) — Solved
+- [Chapter VI, §3, (3.5*) Theorem](ch06/s03/GTM061-ch06-s03-ex-3-5-star.markdown) — Solved
+- [Chapter VI, §3, crossed homomorphisms form a subgroup](ch06/s03/GTM061-ch06-s03-ex-crossed-subgroup.markdown) — Solved
+- [Chapter VI, §4, verification of the image of p*](ch06/s04/GTM061-ch06-s04-ex-equivariant-cochains.markdown) — Solved
+- [Chapter VI, §5, (5.6) Theorem](ch06/s05/GTM061-ch06-s05-ex-5-6.markdown) — Solved
+- [Chapter VI, §6, well-definedness following (6.6)](ch06/s06/GTM061-ch06-s06-ex-6-6.markdown) — Solved
+- [Chapter VI, §6, independence of the primary difference class](ch06/s06/GTM061-ch06-s06-ex-difference-approximation.markdown) — Solved
+- [Chapter VI, §7, (7.12)](ch06/s07/GTM061-ch06-s07-ex-7-12.markdown) — Solved
+- [Chapter VI, §7, (7.16) Theorem, cases k = −1 and k = 0](ch06/s07/GTM061-ch06-s07-ex-7-16.markdown) — Solved
+- [Chapter VI, §7, (7.4) Theorem, cases k = 0, 1](ch06/s07/GTM061-ch06-s07-ex-7-4.markdown) — Solved
+- [Chapter VI, §7, verification of the crossed homomorphism defining W₁](ch06/s07/GTM061-ch06-s07-ex-w1-crossed.markdown) — Solved
+- [Chapter VI, Exercise 1](ch06/s07/GTM061-ch06-s07-ex01.markdown) — Solved
+- [Chapter VI, Exercise 2](ch06/s07/GTM061-ch06-s07-ex02.markdown) — Solved
+- [Chapter VI, Exercise 3](ch06/s07/GTM061-ch06-s07-ex03.markdown) — Solved
+- [Chapter VI, Exercise 4](ch06/s07/GTM061-ch06-s07-ex04.markdown) — Solved
+- [Chapter VI, Exercise 5](ch06/s07/GTM061-ch06-s07-ex05.markdown) — Solved
+- [Chapter VI, Exercise 6](ch06/s07/GTM061-ch06-s07-ex06.markdown) — Partial
+- [Chapter VI, Exercise 7](ch06/s07/GTM061-ch06-s07-ex07.markdown) — Partial
+- [Chapter VI, Exercise 8](ch06/s07/GTM061-ch06-s07-ex08.markdown) — Solved
+- [Chapter VII, §1, (1.20) Lemma](ch07/s01/GTM061-ch07-s01-ex-1-20.markdown) — Solved
+- [Chapter VII, §2, (2.1), disjointness of Q and Q′](ch07/s02/GTM061-ch07-s02-ex-2-1.markdown) — Solved
+- [Chapter VII, §2, combinatorial extension and insertion of the unit](ch07/s02/GTM061-ch07-s02-ex-combinatorial-extension.markdown) — Solved
+- [Chapter VII, §2, continuity of λ and comparison with λ₀](ch07/s02/GTM061-ch07-s02-ex-lambda.markdown) — Solved
+- [Chapter VII, §2, Product topology verifications](ch07/s02/GTM061-ch07-s02-ex-product-topology.markdown) — Solved
+- [Chapter VII, §3, (3.10) Theorem](ch07/s03/GTM061-ch07-s03-ex-3-10.markdown) — Solved
+- [Chapter VII, §5, the formula γ*(x) = w ∪ x](ch07/s05/GTM061-ch07-s05-ex-gysin-cup.markdown) — Solved
+- [Chapter VII, §6, projection for the trivial fibration](ch07/s06/GTM061-ch07-s06-ex-trivial-fibration.markdown) — Solved
+- [Chapter VII, Exercise 1](ch07/s07/GTM061-ch07-s07-ex01.markdown) — Solved
+- [Chapter VII, Exercise 2](ch07/s07/GTM061-ch07-s07-ex02.markdown) — Solved
+- [Chapter VII, Exercise 3](ch07/s07/GTM061-ch07-s07-ex03.markdown) — Solved
+- [Chapter VII, Exercise 4](ch07/s07/GTM061-ch07-s07-ex04.markdown) — Solved
+- [Chapter VII, Exercise 5](ch07/s07/GTM061-ch07-s07-ex05.markdown) — Solved
+- [Chapter VII, Exercise 6](ch07/s07/GTM061-ch07-s07-ex06.markdown) — Solved
+- [Chapter VIII, §4, (4.10) Theorem](ch08/s04/GTM061-ch08-s04-ex-4-10.markdown) — Solved
+- [Chapter VIII, §6, (6.7)](ch08/s06/GTM061-ch08-s06-ex-6-7.markdown) — Solved
+- [Chapter VIII, §8, verification of the binomial congruence](ch08/s08/GTM061-ch08-s08-ex-binomial-parity.markdown) — Solved
+- [Chapter VIII, Exercise 1](ch08/s09/GTM061-ch08-s09-ex01.markdown) — Solved
+- [Chapter VIII, Exercise 2](ch08/s09/GTM061-ch08-s09-ex02.markdown) — Solved
+- [Chapter VIII, Exercise 3](ch08/s09/GTM061-ch08-s09-ex03.markdown) — Solved
+- [Chapter VIII, Exercise 4](ch08/s09/GTM061-ch08-s09-ex04.markdown) — Solved
+- [Chapter VIII, Exercise 5](ch08/s09/GTM061-ch08-s09-ex05.markdown) — Solved
+- [Chapter VIII, Exercise 6](ch08/s09/GTM061-ch08-s09-ex06.markdown) — Partial
+- [Chapter VIII, Exercise 7](ch08/s09/GTM061-ch08-s09-ex07.markdown) — Solved
+- [Chapter VIII, Exercise 8](ch08/s09/GTM061-ch08-s09-ex08.markdown) — Solved
+- [Chapter VIII, Exercise 9](ch08/s09/GTM061-ch08-s09-ex09.markdown) — Solved
+- [Chapter VIII, Exercise 10](ch08/s09/GTM061-ch08-s09-ex10.markdown) — Solved
+- [Chapter VIII, Exercise 11](ch08/s09/GTM061-ch08-s09-ex11.markdown) — Solved
+- [Chapter IX, §2, (2.7) Theorem](ch09/s02/GTM061-ch09-s02-ex-2-7.markdown) — Solved
+- [Chapter IX, §4, (4.6)](ch09/s04/GTM061-ch09-s04-ex-4-6.markdown) — Solved
+- [Chapter IX, §4, (4.7)](ch09/s04/GTM061-ch09-s04-ex-4-7.markdown) — Solved
+- [Chapter IX, §6, (6.1) Theorem](ch09/s06/GTM061-ch09-s06-ex-6-1.markdown) — Solved
+- [Chapter IX, §6, (6.10) Theorem](ch09/s06/GTM061-ch09-s06-ex-6-10.markdown) — Solved
+- [Chapter IX, §6, (6.12) Theorem](ch09/s06/GTM061-ch09-s06-ex-6-12.markdown) — Partial
+- [Chapter IX, §6, (6.2) Theorem](ch09/s06/GTM061-ch09-s06-ex-6-2.markdown) — Solved
+- [Chapter IX, §6, (6.3) Theorem](ch09/s06/GTM061-ch09-s06-ex-6-3.markdown) — Solved
+- [Chapter IX, §6, (6.4) Theorem](ch09/s06/GTM061-ch09-s06-ex-6-4.markdown) — Solved
+- [Chapter IX, §6, (6.5) Theorem](ch09/s06/GTM061-ch09-s06-ex-6-5.markdown) — Solved
+- [Chapter IX, §6, (6.7)](ch09/s06/GTM061-ch09-s06-ex-6-7.markdown) — Solved
+- [Chapter IX, Exercise 1](ch09/s07/GTM061-ch09-s07-ex01.markdown) — Solved
+- [Chapter IX, Exercise 2](ch09/s07/GTM061-ch09-s07-ex02.markdown) — Solved
+- [Chapter IX, Exercise 3](ch09/s07/GTM061-ch09-s07-ex03.markdown) — Solved
+- [Chapter IX, Exercise 4](ch09/s07/GTM061-ch09-s07-ex04.markdown) — Solved
+- [Chapter IX, Exercise 5](ch09/s07/GTM061-ch09-s07-ex05.markdown) — Solved
+- [Chapter IX, Exercise 6](ch09/s07/GTM061-ch09-s07-ex06.markdown) — Solved
+- [Chapter X, §8, (8.7) Theorem](ch10/s08/GTM061-ch10-s08-ex-8-7.markdown) — Solved
+- [Chapter X, Exercise 1](ch10/s08/GTM061-ch10-s08-ex01.markdown) — Solved
+- [Chapter X, Exercise 2](ch10/s08/GTM061-ch10-s08-ex02.markdown) — Solved
+- [Chapter X, Exercise 3](ch10/s08/GTM061-ch10-s08-ex03.markdown) — Solved
+- [Chapter X, Exercise 4](ch10/s08/GTM061-ch10-s08-ex04.markdown) — Solved
+- [Chapter X, Exercise 5](ch10/s08/GTM061-ch10-s08-ex05.markdown) — Solved
+- [Chapter X, Exercise 6](ch10/s08/GTM061-ch10-s08-ex06.markdown) — Solved
+- [Chapter X, Exercise 7](ch10/s08/GTM061-ch10-s08-ex07.markdown) — Solved
+- [Chapter X, Exercise 8](ch10/s08/GTM061-ch10-s08-ex08.markdown) — Solved
+- [Chapter X, Exercise 9](ch10/s08/GTM061-ch10-s08-ex09.markdown) — Solved
+- [Chapter XI, §1, extension of homotopy operations from CW-complexes](ch11/s01/GTM061-ch11-s01-ex-cw-extension.markdown) — Solved
+- [Chapter XI, §1, the case m = 1 < n](ch11/s01/GTM061-ch11-s01-ex-m-one.markdown) — Solved
+- [Chapter XI, §4, (4.3), equality in (3.2) and (3.4)](ch11/s04/GTM061-ch11-s04-ex-4-3-indeterminacy.markdown) — Solved
+- [Chapter XI, §5, independence of the linking number](ch11/s05/GTM061-ch11-s05-ex-linking-number.markdown) — Solved
+- [Chapter XI, §7, (7.4)](ch11/s07/GTM061-ch11-s07-ex-7-4.markdown) — Solved
+- [Chapter XI, §7, homology equivalence of g](ch11/s07/GTM061-ch11-s07-ex-half-smash.markdown) — Solved
+- [Chapter XI, §8, continuation of the higher-weight relations](ch11/s08/GTM061-ch11-s08-ex-higher-weight-relations.markdown) — Partial
+- [Chapter XI, Exercise 1](ch11/s08/GTM061-ch11-s08-ex01.markdown) — Solved
+- [Chapter XI, Exercise 2](ch11/s08/GTM061-ch11-s08-ex02.markdown) — Solved
+- [Chapter XI, Exercise 3](ch11/s08/GTM061-ch11-s08-ex03.markdown) — Solved
+- [Chapter XI, Exercise 4](ch11/s08/GTM061-ch11-s08-ex04.markdown) — Solved
+- [Chapter XI, Exercise 5](ch11/s08/GTM061-ch11-s08-ex05.markdown) — Solved
+- [Chapter XI, Exercise 6](ch11/s08/GTM061-ch11-s08-ex06.markdown) — Solved
+- [Chapter XII, §1, (1.5)](ch12/s01/GTM061-ch12-s01-ex-1-5.markdown) — Solved
+- [Chapter XII, §3, (3.18) Lemma](ch12/s03/GTM061-ch12-s03-ex-3-18.markdown) — Solved
+- [Chapter XII, §3, factorization of β through the Hurewicz map](ch12/s03/GTM061-ch12-s03-ex-beta-factorization.markdown) — Solved
+- [Chapter XII, §4, (4.5), left-hand square](ch12/s04/GTM061-ch12-s04-ex-4-5.markdown) — Solved
+- [Chapter XII, §6, (6.12), the case n = 1](ch12/s06/GTM061-ch12-s06-ex-6-12-dimension-one.markdown) — Solved
+- [Chapter XII, §6, consistency with (6.18)](ch12/s06/GTM061-ch12-s06-ex-6-18-consistency.markdown) — Solved
+- [Chapter XII, Exercise 1](ch12/s07/GTM061-ch12-s07-ex01.markdown) — Solved
+- [Chapter XII, Exercise 2](ch12/s07/GTM061-ch12-s07-ex02.markdown) — Solved
+- [Chapter XII, Exercise 3](ch12/s07/GTM061-ch12-s07-ex03.markdown) — Solved
+- [Chapter XII, Exercise 4](ch12/s07/GTM061-ch12-s07-ex04.markdown) — Solved
+- [Chapter XII, Exercise 5](ch12/s07/GTM061-ch12-s07-ex05.markdown) — Solved
+- [Chapter XII, Exercise 6](ch12/s07/GTM061-ch12-s07-ex06.markdown) — Solved
+- [Chapter XIII, §2, maps of derived exact couples](ch13/s02/GTM061-ch13-s02-ex-derived-map.markdown) — Solved
+- [Chapter XIII, §4, the transitive system of CW-approximations](ch13/s04/GTM061-ch13-s04-ex-cw-approximations.markdown) — Partial
+- [Chapter XIII, §5, diagram (5.2*)](ch13/s05/GTM061-ch13-s05-ex-5-2-dual.markdown) — Solved
+- [Chapter XIII, §7, (7.11), implication (1) and (3) to (2)](ch13/s07/GTM061-ch13-s07-ex-7-11.markdown) — Solved
+- [Chapter XIII, §8, verification that μ₁ is a chain map](ch13/s08/GTM061-ch13-s08-ex-mu-one.markdown) — Solved
+- [Chapter XIII, §8, naturality of the products of (8.3)](ch13/s08/GTM061-ch13-s08-ex-product-naturality.markdown) — Solved
+- [Chapter XIII, §8, extension of products to relative fibrations](ch13/s08/GTM061-ch13-s08-ex-relative-products.markdown) — Solved
+- [Chapter XIII, Exercise 1](ch13/s09/GTM061-ch13-s09-ex01.markdown) — Solved
+- [Chapter XIII, Exercise 2](ch13/s09/GTM061-ch13-s09-ex02.markdown) — Solved
+- [Chapter XIII, Exercise 3](ch13/s09/GTM061-ch13-s09-ex03.markdown) — Solved
+- [Chapter XIII, Exercise 4](ch13/s09/GTM061-ch13-s09-ex04.markdown) — Solved
+- [Chapter XIII, Exercise 5](ch13/s09/GTM061-ch13-s09-ex05.markdown) — Solved
