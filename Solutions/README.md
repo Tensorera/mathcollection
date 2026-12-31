@@ -23,7 +23,7 @@ Worked solutions to exercises of the volumes in this repository. They are origin
 | [GTM035](GTM035/README.md) | Several Complex Variables and Banach Algebras | 134 | 133 | 0 | 0 | 1 | — |
 | [GTM036](GTM036/README.md) | Linear Topological Spaces | 228 | 228 | 0 | 0 | 0 | — |
 | [GTM039](GTM039/README.md) | An Invitation to C∗-Algebras | 38 | 38 | 0 | 0 | 0 | — |
-| [GTM040](GTM040/README.md) | Denumerable Markov Chains | 122 | 122 | 0 | 0 | 0 | — |
+| [GTM040](GTM040/README.md) | Denumerable Markov Chains | 249 | 249 | 0 | 0 | 0 | — |
 | [GTM041](GTM041/README.md) | Modular Functions and Dirichlet Series in Number Theory | 104 | 104 | 0 | 0 | 0 | — |
 | [GTM042](GTM042/README.md) | Linear Representations of Finite Groups | 130 | 130 | 0 | 0 | 0 | — |
 | [GTM051](GTM051/README.md) | A Course in Differential Geometry | 43 | 33 | 0 | 0 | 10 | [21](GTM051/CORRECTIONS.md) |
@@ -65,7 +65,7 @@ Worked solutions to exercises of the volumes in this repository. They are origin
 | [GTM284](GTM284/README.md) | Spectral Theory | 72 | 72 | 0 | 0 | 0 | [17](GTM284/CORRECTIONS.md) |
 | [GTM294](GTM294/README.md) | Partial Differential Equations | 131 | 129 | 2 | 0 | 0 | — |
 | [GTM295](GTM295/README.md) | Measure Theory, Probability, and Stochastic Processes | 166 | 166 | 0 | 0 | 0 | — |
-| **Total** | | 8593 | 8524 | 49 | 0 | 20 | 159 |
+| **Total** | | 8720 | 8651 | 49 | 0 | 20 | 159 |
 
 [Alternative solutions](../SolutionVariants/) are listed separately and excluded from these totals.
 
@@ -82,7 +82,7 @@ Files follow the pattern of the exercise archive, `Solutions/GTM051/ch01/s06/GTM
 | Not solved | No complete argument was found. The file says how far the attempt got. |
 | No problem posed | The item is a remark, a survey or a reference to the literature. Claims in it are proved where that was short. |
 
-Statuses are author assessments. GTM033 and GTM040 were interrupted. See [the handoff](../HANDOFF.md) for the next exercise in each. Some arguments depend on an explicit reading of an ambiguous statement. Independent verification remains open. A line **Check** names any further test, such as a computation.
+Statuses are author assessments. See [the handoff](../HANDOFF.md) for GTM033 and the [volume index](GTM040/README.md) for current GTM040 progress. Some arguments depend on an explicit reading of an ambiguous statement. Independent verification remains open. A line **Check** names any further test, such as a computation.
 
 ## Corrected statements
 
