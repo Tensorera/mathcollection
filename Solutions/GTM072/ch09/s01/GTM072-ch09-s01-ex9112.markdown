@@ -1,0 +1,15 @@
+# 9.1.1 Turing Machines
+
+**Label:** Exercise 9.1.1.2
+
+**Status:** Solved
+
+[Source](../../../../ConvertedLatex%28EN%29/GTM072/chapters/ch09-s01-ss01-turing-machines.tex#L94)
+
+Introduce two fresh end symbols $[$ and $]$ and a marked copy of each tape letter, including blank. Use the marked copy to record the simulated head during housekeeping scans. Encode a configuration by enclosing the finite interval from the first to the last nonblank cell in brackets. For the all-blank case use an empty pair of brackets. During a transition one may temporarily enclose the head position and intervening blanks as well.
+
+Here is a convenient implementation that retains exact outer markers at completed simulation stages. Keep the simulated head as a mark on an auxiliary track, independent of the raw tape symbols. Also maintain two auxiliary boundary marks enclosing all tape cells so far visited, the initial input, the simulated head and the two displayed brackets. The product of these finite tracks is a finite alphabet. A displayed bracket occupying a blank cell is interpreted as an ordinary blank by the simulated program.
+
+For each quintuple, locate the head mark, read its underlying letter, perform the indicated write, and move the mark one square in the specified direction. Enlarge the auxiliary interval if necessary by moving its boundary marks outward. Keep the next simulated state in the finite control. Erase the two old displayed brackets, sweep the finite interval to locate the first and last underlying nonblank symbols, and put the brackets immediately outside them, extending the interval if needed. If none occur, put adjacent brackets at the head and its next cell. Return to the head mark and enter the next simulated state. At a simulated halt remove the auxiliary marks, retaining the displayed brackets.
+
+Initially the finite input is enclosed by scanning from its left end to the first blank, under the usual block input convention. Each housekeeping scan is finite and every operation uses finitely many extra symbols and states. Induction on the simulated steps proves that deleting the bracket and bookkeeping information recovers exactly the original tape expression and head position. The extra boundary marks are useful because a machine may erase an extreme symbol or wander arbitrarily far into blank tape.

@@ -1,0 +1,23 @@
+# 9.1.6 The Halting Problem for $\mathsf{Z}^{2}$-Machines
+
+**Label:** Exercise 9.1.6.1
+
+**Status:** Solved
+
+[Source](../../../../ConvertedLatex%28EN%29/GTM072/chapters/ch09-s01-ss06-the-halting-problem-for-symbfsfupz-2-machines.tex#L11-L37)
+
+Start with an arbitrary machine $M$ and input $I$. No fixed interpreter is needed. Effectively modify the finite transition table so that it simulates $M$, and upon an ordinary halt erases the finite tape interval used by the simulation and enters a fresh state $q_0$ on a blank tape. End markers and an erasing sweep implement this cleanup. No other transition enters $q_0$. The modified machine reaches this state exactly when $M$ halts on $I$.
+
+Choose a base $b$ large enough for the finitely many state and tape digits, assigning nonzero digits to the states and zero to blank. For each instruction and possible neighboring tape symbol form its finite family of left or right transformations by the digit rules in 9.1.5. Compute the initial complete-state pair $(X_I,Y_I)$ directly from $I$ and the initial state. On complete-state pairs these transformations simulate exactly the machine's deterministic transitions. In particular, until cleanup finishes the least significant digit of the first coordinate is a nonzero state digit different from $q_0$.
+
+Adjoin the left transformation
+
+$$(b^2U+q_0,bV)\longmapsto(bU,b^2V),$$
+
+which is the blank-neighbor instance of the section's extra rule. It is applicable to $(q_0,0)$ and sends it to $(0,0)$. Its input residue requires state $q_0$, so it cannot interfere with any earlier complete configuration. There are no ordinary instructions for $q_0$, and the origin cannot be an ordinary complete-state pair. Thus the set $S_M$ so constructed satisfies
+
+$$M\text{ halts on }I\quad\Longleftrightarrow\quad (X_I,Y_I)\text{ reaches }(0,0)\text{ under }S_M.$$
+
+If conversion is interpreted as allowing inverse steps as well, use the deterministic forward graph. For a partial function, the two ends of every edge have intersecting forward orbits. Having intersecting forward orbits is transitive, since any two tails of the same forward orbit meet. A vertex connected by an undirected path to a terminal origin therefore has a forward orbit reaching that origin. The digit rules have disjoint input residues for distinct state-symbol-neighbor cases and the extra rule uses a fresh state, so they give a partial function and the origin is terminal.
+
+A decision algorithm accepting both $S$ and the pair as input would now decide ordinary halting for arbitrary $M,I$, contradicting Exercise 9.1.3.1. The transformation set varies effectively with $M$, so the argument uses no universal machine.

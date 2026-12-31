@@ -1,0 +1,20 @@
+# 9.1.4 Universal Turing machines
+
+**Label:** Exercise 9.1.4.1
+
+**Status:** Solved
+
+[Source](../../../../ConvertedLatex%28EN%29/GTM072/chapters/ch09-s01-ss04-universal-turing-machines.tex#L3-L21)
+
+Construct a fixed interpreter. Use the section's encoded quintuples, parsing each into five delimited fields for current state, scanned symbol, replacement, direction and next state. For definiteness the interpreter can internally store every state and symbol index in unary, using index zero for blank and a distinct termination flag. Conversion from the standard description is a finite sequence of delimiter scans and copying operations. The following gives a finite tape program using a fixed alphabet independently of the machine being interpreted.
+
+Maintain three work regions separated by special delimiters. Region $P$ contains the list of rules. Region $Q$ contains the current state index, initially 1. Region $D$ contains a list of symbol-index blocks for the simulated tape, initially the encoded input, with exactly one block carrying a head flag. Include at least one block, using a blank block for empty input. Cells outside this finite list are understood to be blank.
+
+1. Return to the first rule of $P$. Compare its first two fields with $Q$ and the flagged block in $D$. Advance to the next rule on mismatch. On reaching the end without a match, apply the stipulated default halting instruction.
+2. For a match, copy the replacement field to the flagged block, replacing its former contents. Copy the next-state field to $Q$ and retain the direction in the finite control.
+3. Remove the flag and place it on the neighboring block in that direction. If that neighboring block does not exist, insert a blank block at the corresponding end first. If the next-state field indicates halt, proceed to the output routine. Otherwise repeat step 1.
+4. For ordinary simulation erase $P,Q$ and all work marks, leaving the encoded simulated output with unneeded exterior blank blocks removed. For the special blank-tape interpreter of the section, first test whether every block in $D$ has index zero. If so erase all regions and halt. Otherwise leave a nonblank output and halt.
+
+These macros admit a direct finite-state implementation. To compare two unary fields, repeatedly mark one unused stroke in each by shuttling between their distinguished delimiters. Equality holds exactly when both run out together. Restore all strokes afterward. Copying uses the same shuttle with an append operation instead of matching a stroke. To insert a square, move to the right end marker and shift the finite suffix one cell right, carrying one symbol in the control. Deletion uses the reverse sweep. Searching for fields, flags and region separators uses a finite number of scan states. Each macro has finitely many return locations, so duplicating its states for those locations gives a finite machine. The three regions may equally be maintained as tracks of one tape by this shifting procedure. All comparisons and edits terminate on valid finite descriptions.
+
+At the beginning of each interpreter cycle $Q,D$ encode exactly one complete configuration of the described machine. Determinacy makes the selected rule unique, and steps 2–3 perform precisely its transition. Induction proves faithful simulation for every finite number of steps and hence universal behavior, including the required equivalence for blank-tape halting.
