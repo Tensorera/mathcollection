@@ -12,7 +12,7 @@
 | Sampled review | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Proofreading on main | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
-| Solutions | 45 / 304 | 14.8% | 0 | 16 | 243 | 0 | 0 | 0 |
+| Solutions | 46 / 304 | 15.1% | 0 | 16 | 242 | 0 | 0 | 0 |
 | Chinese translation | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 
 ## Volumes
@@ -45,7 +45,7 @@ Check existing work, contributor assignments and open PRs before claiming a task
 | [GTM018](ConvertedLatex%28EN%29/GTM018/) | Measure Theory | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM019](ConvertedLatex%28EN%29/GTM019/) | A Hilbert Space Problem Book | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM020](ConvertedLatex%28EN%29/GTM020/) | Fibre Bundles | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
-| [GTM021](ConvertedLatex%28EN%29/GTM021/) | Linear Algebraic Groups | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
+| [GTM021](ConvertedLatex%28EN%29/GTM021/) | Linear Algebraic Groups | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM022](ConvertedLatex%28EN%29/GTM022/) | An Algebraic Introduction to Mathematical Logic | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM023](ConvertedLatex%28EN%29/GTM023/) | Linear Algebra | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM024](ConvertedLatex%28EN%29/GTM024/) | Geometric Functional Analysis and its Applications | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
