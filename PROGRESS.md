@@ -12,7 +12,7 @@
 | Sampled review | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Proofreading on main | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
-| Solutions | 45 / 304 | 14.8% | 0 | 16 | 243 | 0 | 0 | 0 |
+| Solutions | 46 / 304 | 15.1% | 0 | 16 | 242 | 0 | 0 | 0 |
 | Chinese translation | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 
 ## Volumes
@@ -82,7 +82,7 @@ Check existing work, contributor assignments and open PRs before claiming a task
 | [GTM055](ConvertedLatex%28EN%29/GTM055/) | Introduction to Operator Theory I | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM056](ConvertedLatex%28EN%29/GTM056/) | Algebraic Topology: An Introduction | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM057](ConvertedLatex%28EN%29/GTM057/) | Introduction to Knot Theory | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
-| [GTM058](ConvertedLatex%28EN%29/GTM058/) | p-adic Numbers, p-adic Analysis, and Zeta-Functions | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
+| [GTM058](ConvertedLatex%28EN%29/GTM058/) | p-adic Numbers, p-adic Analysis, and Zeta-Functions | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM059](ConvertedLatex%28EN%29/GTM059/) | Cyclotomic Fields | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | — |
 | [GTM060](ConvertedLatex%28EN%29/GTM060/) | Mathematical Methods of Classical Mechanics | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM061](ConvertedLatex%28EN%29/GTM061/) | Elements of Homotopy Theory | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |

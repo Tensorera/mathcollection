@@ -1,0 +1,233 @@
+# GTM058 — p-adic Numbers, p-adic Analysis, and Zeta-Functions
+
+227 recorded items; 227 Solved, 0 Partial, 0 Not solved, 0 No problem posed. Statuses are author assessments.
+
+All identified exercises attempted.
+
+- [Chapter I, §1, embedded exercise on the induced metric](ch01/s01/GTM058-ch01-s01-induced-metric.markdown) — Solved
+- [Chapter I, §2, Exercise 1](ch01/s02/GTM058-ch01-s02-ex01.markdown) — Solved
+- [Chapter I, §2, Exercise 2](ch01/s02/GTM058-ch01-s02-ex02.markdown) — Solved
+- [Chapter I, §2, Exercise 3](ch01/s02/GTM058-ch01-s02-ex03.markdown) — Solved
+- [Chapter I, §2, Exercise 4](ch01/s02/GTM058-ch01-s02-ex04.markdown) — Solved
+- [Chapter I, §2, Exercise 5](ch01/s02/GTM058-ch01-s02-ex05.markdown) — Solved
+- [Chapter I, §2, Exercise 6](ch01/s02/GTM058-ch01-s02-ex06.markdown) — Solved
+- [Chapter I, §2, Exercise 7](ch01/s02/GTM058-ch01-s02-ex07.markdown) — Solved
+- [Chapter I, §2, Exercise 8](ch01/s02/GTM058-ch01-s02-ex08.markdown) — Solved
+- [Chapter I, §2, Exercise 9](ch01/s02/GTM058-ch01-s02-ex09.markdown) — Solved
+- [Chapter I, §2, Exercise 10](ch01/s02/GTM058-ch01-s02-ex10.markdown) — Solved
+- [Chapter I, §2, Exercise 11](ch01/s02/GTM058-ch01-s02-ex11.markdown) — Solved
+- [Chapter I, §2, Exercise 12](ch01/s02/GTM058-ch01-s02-ex12.markdown) — Solved
+- [Chapter I, §2, Exercise 13](ch01/s02/GTM058-ch01-s02-ex13.markdown) — Solved
+- [Chapter I, §2, Exercise 14](ch01/s02/GTM058-ch01-s02-ex14.markdown) — Solved
+- [Chapter I, §2, Exercise 15](ch01/s02/GTM058-ch01-s02-ex15.markdown) — Solved
+- [Chapter I, §2, Exercise 16](ch01/s02/GTM058-ch01-s02-ex16.markdown) — Solved
+- [Chapter I, §2, Exercise 17](ch01/s02/GTM058-ch01-s02-ex17.markdown) — Solved
+- [Chapter I, §2, Exercise 18](ch01/s02/GTM058-ch01-s02-ex18.markdown) — Solved
+- [Chapter I, §2, Exercise 19](ch01/s02/GTM058-ch01-s02-ex19.markdown) — Solved
+- [Chapter I, §2, Exercise 20](ch01/s02/GTM058-ch01-s02-ex20.markdown) — Solved
+- [Chapter I, §2, embedded exercise on Properties (1) and (2)](ch01/s02/GTM058-ch01-s02-norm-properties.markdown) — Solved
+- [Chapter I, §4, embedded exercise on completeness](ch01/s04/GTM058-ch01-s04-completeness.markdown) — Solved
+- [Chapter I, §4, embedded verification of multiplicative inverses](ch01/s04/GTM058-ch01-s04-inverses.markdown) — Solved
+- [Chapter I, §5, Exercise 1](ch01/s05/GTM058-ch01-s05-ex01.markdown) — Solved
+- [Chapter I, §5, Exercise 2](ch01/s05/GTM058-ch01-s05-ex02.markdown) — Solved
+- [Chapter I, §5, Exercise 3](ch01/s05/GTM058-ch01-s05-ex03.markdown) — Solved
+- [Chapter I, §5, Exercise 4](ch01/s05/GTM058-ch01-s05-ex04.markdown) — Solved
+- [Chapter I, §5, Exercise 5](ch01/s05/GTM058-ch01-s05-ex05.markdown) — Solved
+- [Chapter I, §5, Exercise 6](ch01/s05/GTM058-ch01-s05-ex06.markdown) — Solved
+- [Chapter I, §5, Exercise 7](ch01/s05/GTM058-ch01-s05-ex07.markdown) — Solved
+- [Chapter I, §5, Exercise 8](ch01/s05/GTM058-ch01-s05-ex08.markdown) — Solved
+- [Chapter I, §5, Exercise 9](ch01/s05/GTM058-ch01-s05-ex09.markdown) — Solved
+- [Chapter I, §5, Exercise 10](ch01/s05/GTM058-ch01-s05-ex10.markdown) — Solved
+- [Chapter I, §5, Exercise 11](ch01/s05/GTM058-ch01-s05-ex11.markdown) — Solved
+- [Chapter I, §5, Exercise 12](ch01/s05/GTM058-ch01-s05-ex12.markdown) — Solved
+- [Chapter I, §5, Exercise 13](ch01/s05/GTM058-ch01-s05-ex13.markdown) — Solved
+- [Chapter I, §5, Exercise 14](ch01/s05/GTM058-ch01-s05-ex14.markdown) — Solved
+- [Chapter I, §5, Exercise 15](ch01/s05/GTM058-ch01-s05-ex15.markdown) — Solved
+- [Chapter I, §5, Exercise 16](ch01/s05/GTM058-ch01-s05-ex16.markdown) — Solved
+- [Chapter I, §5, Exercise 17](ch01/s05/GTM058-ch01-s05-ex17.markdown) — Solved
+- [Chapter I, §5, Exercise 18](ch01/s05/GTM058-ch01-s05-ex18.markdown) — Solved
+- [Chapter I, §5, Exercise 19](ch01/s05/GTM058-ch01-s05-ex19.markdown) — Solved
+- [Chapter I, §5, Exercise 20](ch01/s05/GTM058-ch01-s05-ex20.markdown) — Solved
+- [Chapter I, §5, Exercise 21](ch01/s05/GTM058-ch01-s05-ex21.markdown) — Solved
+- [Chapter II, §1, embedded exercise on the cosine polynomial](ch02/s01/GTM058-ch02-s01-cosine-polynomial.markdown) — Solved
+- [Chapter II, §2, Exercise 1](ch02/s02/GTM058-ch02-s02-ex01.markdown) — Solved
+- [Chapter II, §2, Exercise 2](ch02/s02/GTM058-ch02-s02-ex02.markdown) — Solved
+- [Chapter II, §2, Exercise 3](ch02/s02/GTM058-ch02-s02-ex03.markdown) — Solved
+- [Chapter II, §2, Exercise 4](ch02/s02/GTM058-ch02-s02-ex04.markdown) — Solved
+- [Chapter II, §2, Exercise 5](ch02/s02/GTM058-ch02-s02-ex05.markdown) — Solved
+- [Chapter II, §2, Exercise 6](ch02/s02/GTM058-ch02-s02-ex06.markdown) — Solved
+- [Chapter II, §2, Exercise 7](ch02/s02/GTM058-ch02-s02-ex07.markdown) — Solved
+- [Chapter II, §2, Exercise 8](ch02/s02/GTM058-ch02-s02-ex08.markdown) — Solved
+- [Chapter II, §2, Exercise 9](ch02/s02/GTM058-ch02-s02-ex09.markdown) — Solved
+- [Chapter II, §2, Exercise 10](ch02/s02/GTM058-ch02-s02-ex10.markdown) — Solved
+- [Chapter II, §3, embedded verification of Dirac additivity](ch02/s03/GTM058-ch02-s03-dirac-additivity.markdown) — Solved
+- [Chapter II, §3, Exercise 1](ch02/s03/GTM058-ch02-s03-ex01.markdown) — Solved
+- [Chapter II, §3, Exercise 2](ch02/s03/GTM058-ch02-s03-ex02.markdown) — Solved
+- [Chapter II, §3, Exercise 3](ch02/s03/GTM058-ch02-s03-ex03.markdown) — Solved
+- [Chapter II, §3, Exercise 4](ch02/s03/GTM058-ch02-s03-ex04.markdown) — Solved
+- [Chapter II, §3, Exercise 5](ch02/s03/GTM058-ch02-s03-ex05.markdown) — Solved
+- [Chapter II, §3, Exercise 6](ch02/s03/GTM058-ch02-s03-ex06.markdown) — Solved
+- [Chapter II, §3, Exercise 7](ch02/s03/GTM058-ch02-s03-ex07.markdown) — Solved
+- [Chapter II, §3, Exercise 8](ch02/s03/GTM058-ch02-s03-ex08.markdown) — Solved
+- [Chapter II, §3, embedded verification of uniqueness of the Haar distribution](ch02/s03/GTM058-ch02-s03-haar-uniqueness.markdown) — Solved
+- [Chapter II, §3, embedded verification of sequential compactness of intervals](ch02/s03/GTM058-ch02-s03-sequential-compactness.markdown) — Solved
+- [Chapter II, §4, embedded uniqueness claim for Bernoulli polynomials](ch02/s04/GTM058-ch02-s04-polynomial-uniqueness.markdown) — Solved
+- [Chapter II, §5, embedded verification of operations on distributions and measures](ch02/s05/GTM058-ch02-s05-distribution-operations.markdown) — Solved
+- [Chapter II, §5, Exercise 1](ch02/s05/GTM058-ch02-s05-ex01.markdown) — Solved
+- [Chapter II, §5, Exercise 2](ch02/s05/GTM058-ch02-s05-ex02.markdown) — Solved
+- [Chapter II, §5, Exercise 3](ch02/s05/GTM058-ch02-s05-ex03.markdown) — Solved
+- [Chapter II, §5, Exercise 4](ch02/s05/GTM058-ch02-s05-ex04.markdown) — Solved
+- [Chapter II, §5, Exercise 5](ch02/s05/GTM058-ch02-s05-ex05.markdown) — Solved
+- [Chapter II, §5, Exercise 6](ch02/s05/GTM058-ch02-s05-ex06.markdown) — Solved
+- [Chapter II, §5, Exercise 7](ch02/s05/GTM058-ch02-s05-ex07.markdown) — Solved
+- [Chapter II, §5, Exercise 8](ch02/s05/GTM058-ch02-s05-ex08.markdown) — Solved
+- [Chapter II, §5, Exercise 9](ch02/s05/GTM058-ch02-s05-ex09.markdown) — Solved
+- [Chapter II, §5, Exercise 10](ch02/s05/GTM058-ch02-s05-ex10.markdown) — Solved
+- [Chapter II, §5, embedded verification of the integral estimates](ch02/s05/GTM058-ch02-s05-integral-estimates.markdown) — Solved
+- [Chapter II, §7, Exercise 1](ch02/s07/GTM058-ch02-s07-ex01.markdown) — Solved
+- [Chapter II, §7, Exercise 2](ch02/s07/GTM058-ch02-s07-ex02.markdown) — Solved
+- [Chapter II, §7, Exercise 3](ch02/s07/GTM058-ch02-s07-ex03.markdown) — Solved
+- [Chapter II, §7, Exercise 4](ch02/s07/GTM058-ch02-s07-ex04.markdown) — Solved
+- [Chapter II, §7, Exercise 5](ch02/s07/GTM058-ch02-s07-ex05.markdown) — Solved
+- [Chapter II, §7, Exercise 6](ch02/s07/GTM058-ch02-s07-ex06.markdown) — Solved
+- [Chapter III, §1, Exercise 1](ch03/s01/GTM058-ch03-s01-ex01.markdown) — Solved
+- [Chapter III, §1, Exercise 2](ch03/s01/GTM058-ch03-s01-ex02.markdown) — Solved
+- [Chapter III, §1, Exercise 3](ch03/s01/GTM058-ch03-s01-ex03.markdown) — Solved
+- [Chapter III, §1, Exercise 4](ch03/s01/GTM058-ch03-s01-ex04.markdown) — Solved
+- [Chapter III, §1, Exercise 5](ch03/s01/GTM058-ch03-s01-ex05.markdown) — Solved
+- [Chapter III, §1, Exercise 6](ch03/s01/GTM058-ch03-s01-ex06.markdown) — Solved
+- [Chapter III, §1, Exercise 7](ch03/s01/GTM058-ch03-s01-ex07.markdown) — Solved
+- [Chapter III, §1, Exercise 8](ch03/s01/GTM058-ch03-s01-ex08.markdown) — Solved
+- [Chapter III, §1, Exercise 9](ch03/s01/GTM058-ch03-s01-ex09.markdown) — Solved
+- [Chapter III, §1, Exercise 10](ch03/s01/GTM058-ch03-s01-ex10.markdown) — Solved
+- [Chapter III, §1, embedded verification of fixed fields and automorphisms](ch03/s01/GTM058-ch03-s01-fixed-fields.markdown) — Solved
+- [Chapter III, §1, embedded verification of the count of elements of order d](ch03/s01/GTM058-ch03-s01-orders-in-cyclic-groups.markdown) — Solved
+- [Chapter III, §1, embedded verification that the residue classes form a field](ch03/s01/GTM058-ch03-s01-prime-field.markdown) — Solved
+- [Chapter III, §1, embedded verification of divisibility of subgroup orders](ch03/s01/GTM058-ch03-s01-subgroup-order.markdown) — Solved
+- [Chapter III, §1, embedded verification of the tower degree formula](ch03/s01/GTM058-ch03-s01-tower-degree.markdown) — Solved
+- [Chapter III, §2, Exercise 1](ch03/s02/GTM058-ch03-s02-ex01.markdown) — Solved
+- [Chapter III, §2, Exercise 2](ch03/s02/GTM058-ch03-s02-ex02.markdown) — Solved
+- [Chapter III, §2, Exercise 3](ch03/s02/GTM058-ch03-s02-ex03.markdown) — Solved
+- [Chapter III, §2, Exercise 4](ch03/s02/GTM058-ch03-s02-ex04.markdown) — Solved
+- [Chapter III, §2, Exercise 5](ch03/s02/GTM058-ch03-s02-ex05.markdown) — Solved
+- [Chapter III, §2, Exercise 6](ch03/s02/GTM058-ch03-s02-ex06.markdown) — Solved
+- [Chapter III, §2, Exercise 7](ch03/s02/GTM058-ch03-s02-ex07.markdown) — Solved
+- [Chapter III, §2, Exercise 8](ch03/s02/GTM058-ch03-s02-ex08.markdown) — Solved
+- [Chapter III, §2, embedded verification of Properties (1)–(3) in Theorem 11](ch03/s02/GTM058-ch03-s02-extension-properties.markdown) — Solved
+- [Chapter III, §2, embedded verification of the finite Galois extension containing the conjugates](ch03/s02/GTM058-ch03-s02-galois-closure.markdown) — Solved
+- [Chapter III, §2, embedded verification of the product of two ideals](ch03/s02/GTM058-ch03-s02-ideal-products.markdown) — Solved
+- [Chapter III, §2, embedded verification of integrality of the minimal polynomial](ch03/s02/GTM058-ch03-s02-integral-minimal-polynomial.markdown) — Solved
+- [Chapter III, §2, embedded exercise on prime and maximal ideals](ch03/s02/GTM058-ch03-s02-prime-maximal-quotients.markdown) — Solved
+- [Chapter III, §2, embedded verification of the quotient ring construction](ch03/s02/GTM058-ch03-s02-quotient-ring.markdown) — Solved
+- [Chapter III, §2, embedded verification that A is a ring and M is an ideal](ch03/s02/GTM058-ch03-s02-valuation-ring.markdown) — Solved
+- [Chapter III, §3, embedded generalization of Krasner's Lemma](ch03/s03/GTM058-ch03-s03-krasner-generalization.markdown) — Solved
+- [Chapter III, §3, embedded proof of the corollary on Teichmüller expansions](ch03/s03/GTM058-ch03-s03-teichmuller-expansion.markdown) — Solved
+- [Chapter III, §3, embedded verification of the maximal unramified residue field](ch03/s03/GTM058-ch03-s03-unramified-residue-field.markdown) — Solved
+- [Chapter III, §3, embedded verification of the valuation group and uniformizer decomposition](ch03/s03/GTM058-ch03-s03-valuation-group.markdown) — Solved
+- [Chapter III, §4, embedded verification of the norm on the completion](ch03/s04/GTM058-ch03-s04-completed-norm.markdown) — Solved
+- [Chapter III, §4, Exercise 1](ch03/s04/GTM058-ch03-s04-ex01.markdown) — Solved
+- [Chapter III, §4, Exercise 2](ch03/s04/GTM058-ch03-s04-ex02.markdown) — Solved
+- [Chapter III, §4, Exercise 3](ch03/s04/GTM058-ch03-s04-ex03.markdown) — Solved
+- [Chapter III, §4, Exercise 4](ch03/s04/GTM058-ch03-s04-ex04.markdown) — Solved
+- [Chapter III, §4, Exercise 5](ch03/s04/GTM058-ch03-s04-ex05.markdown) — Solved
+- [Chapter III, §4, Exercise 6](ch03/s04/GTM058-ch03-s04-ex06.markdown) — Solved
+- [Chapter III, §4, Exercise 7](ch03/s04/GTM058-ch03-s04-ex07.markdown) — Solved
+- [Chapter III, §4, Exercise 8](ch03/s04/GTM058-ch03-s04-ex08.markdown) — Solved
+- [Chapter III, §4, Exercise 9](ch03/s04/GTM058-ch03-s04-ex09.markdown) — Solved
+- [Chapter III, §4, Exercise 10](ch03/s04/GTM058-ch03-s04-ex10.markdown) — Solved
+- [Chapter III, §4, Exercise 11](ch03/s04/GTM058-ch03-s04-ex11.markdown) — Solved
+- [Chapter III, §4, Exercise 12](ch03/s04/GTM058-ch03-s04-ex12.markdown) — Solved
+- [Chapter III, §4, Exercise 13](ch03/s04/GTM058-ch03-s04-ex13.markdown) — Solved
+- [Chapter III, §4, Exercise 14](ch03/s04/GTM058-ch03-s04-ex14.markdown) — Solved
+- [Chapter III, §4, Exercise 15](ch03/s04/GTM058-ch03-s04-ex15.markdown) — Solved
+- [Chapter III, §4, Exercise 16](ch03/s04/GTM058-ch03-s04-ex16.markdown) — Solved
+- [Chapter IV, §1, embedded verification of continuity at zero in Lemma 2](ch04/s01/GTM058-ch04-s01-continuity-at-zero.markdown) — Solved
+- [Chapter IV, §1, Exercise 1](ch04/s01/GTM058-ch04-s01-ex01.markdown) — Solved
+- [Chapter IV, §1, Exercise 2](ch04/s01/GTM058-ch04-s01-ex02.markdown) — Solved
+- [Chapter IV, §1, Exercise 3](ch04/s01/GTM058-ch04-s01-ex03.markdown) — Solved
+- [Chapter IV, §1, Exercise 4](ch04/s01/GTM058-ch04-s01-ex04.markdown) — Solved
+- [Chapter IV, §1, Exercise 5](ch04/s01/GTM058-ch04-s01-ex05.markdown) — Solved
+- [Chapter IV, §1, Exercise 6](ch04/s01/GTM058-ch04-s01-ex06.markdown) — Solved
+- [Chapter IV, §1, Exercise 7](ch04/s01/GTM058-ch04-s01-ex07.markdown) — Solved
+- [Chapter IV, §1, Exercise 8](ch04/s01/GTM058-ch04-s01-ex08.markdown) — Solved
+- [Chapter IV, §1, Exercise 9](ch04/s01/GTM058-ch04-s01-ex09.markdown) — Solved
+- [Chapter IV, §1, Exercise 10](ch04/s01/GTM058-ch04-s01-ex10.markdown) — Solved
+- [Chapter IV, §1, Exercise 11](ch04/s01/GTM058-ch04-s01-ex11.markdown) — Solved
+- [Chapter IV, §1, Exercise 12](ch04/s01/GTM058-ch04-s01-ex12.markdown) — Solved
+- [Chapter IV, §1, Exercise 13](ch04/s01/GTM058-ch04-s01-ex13.markdown) — Solved
+- [Chapter IV, §1, Exercise 14](ch04/s01/GTM058-ch04-s01-ex14.markdown) — Solved
+- [Chapter IV, §1, Exercise 15](ch04/s01/GTM058-ch04-s01-ex15.markdown) — Solved
+- [Chapter IV, §1, Exercise 16](ch04/s01/GTM058-ch04-s01-ex16.markdown) — Solved
+- [Chapter IV, §1, Exercise 17](ch04/s01/GTM058-ch04-s01-ex17.markdown) — Solved
+- [Chapter IV, §1, Exercise 18](ch04/s01/GTM058-ch04-s01-ex18.markdown) — Solved
+- [Chapter IV, §1, Exercise 19](ch04/s01/GTM058-ch04-s01-ex19.markdown) — Solved
+- [Chapter IV, §1, Exercise 20](ch04/s01/GTM058-ch04-s01-ex20.markdown) — Solved
+- [Chapter IV, §1, Exercise 21](ch04/s01/GTM058-ch04-s01-ex21.markdown) — Solved
+- [Chapter IV, §1, embedded verification of the largest disc of logarithmic injectivity](ch04/s01/GTM058-ch04-s01-logarithm-injectivity.markdown) — Solved
+- [Chapter IV, §1, embedded verification of the radius-of-convergence cases](ch04/s01/GTM058-ch04-s01-radius-cases.markdown) — Solved
+- [Chapter IV, §1, embedded verification of rearrangement of convergent series](ch04/s01/GTM058-ch04-s01-rearrangement.markdown) — Solved
+- [Chapter IV, §2, Exercise 1](ch04/s02/GTM058-ch04-s02-ex01.markdown) — Solved
+- [Chapter IV, §2, Exercise 2](ch04/s02/GTM058-ch04-s02-ex02.markdown) — Solved
+- [Chapter IV, §2, Exercise 3](ch04/s02/GTM058-ch04-s02-ex03.markdown) — Solved
+- [Chapter IV, §2, Exercise 4](ch04/s02/GTM058-ch04-s02-ex04.markdown) — Solved
+- [Chapter IV, §2, Exercise 5](ch04/s02/GTM058-ch04-s02-ex05.markdown) — Solved
+- [Chapter IV, §2, Exercise 6](ch04/s02/GTM058-ch04-s02-ex06.markdown) — Solved
+- [Chapter IV, §2, Exercise 7](ch04/s02/GTM058-ch04-s02-ex07.markdown) — Solved
+- [Chapter IV, §2, Exercise 8](ch04/s02/GTM058-ch04-s02-ex08.markdown) — Solved
+- [Chapter IV, §2, Exercise 9](ch04/s02/GTM058-ch04-s02-ex09.markdown) — Solved
+- [Chapter IV, §2, Exercise 10](ch04/s02/GTM058-ch04-s02-ex10.markdown) — Solved
+- [Chapter IV, §2, Exercise 11](ch04/s02/GTM058-ch04-s02-ex11.markdown) — Solved
+- [Chapter IV, §2, Exercise 12](ch04/s02/GTM058-ch04-s02-ex12.markdown) — Solved
+- [Chapter IV, §2, Exercise 13](ch04/s02/GTM058-ch04-s02-ex13.markdown) — Solved
+- [Chapter IV, §2, Exercise 14](ch04/s02/GTM058-ch04-s02-ex14.markdown) — Solved
+- [Chapter IV, §2, Exercise 15](ch04/s02/GTM058-ch04-s02-ex15.markdown) — Solved
+- [Chapter IV, §2, Exercise 16](ch04/s02/GTM058-ch04-s02-ex16.markdown) — Solved
+- [Chapter IV, §2, Exercise 17](ch04/s02/GTM058-ch04-s02-ex17.markdown) — Solved
+- [Chapter IV, §2, Exercise 18](ch04/s02/GTM058-ch04-s02-ex18.markdown) — Solved
+- [Chapter IV, §3, embedded proof of the equal-slope segment in Lemma 4](ch04/s03/GTM058-ch04-s03-equal-slope-block.markdown) — Solved
+- [Chapter IV, §4, embedded verification of convergence on the circumference](ch04/s04/GTM058-ch04-s04-boundary-convergence.markdown) — Solved
+- [Chapter IV, §4, Exercise 1](ch04/s04/GTM058-ch04-s04-ex01.markdown) — Solved
+- [Chapter IV, §4, Exercise 2](ch04/s04/GTM058-ch04-s04-ex02.markdown) — Solved
+- [Chapter IV, §4, Exercise 3](ch04/s04/GTM058-ch04-s04-ex03.markdown) — Solved
+- [Chapter IV, §4, Exercise 4](ch04/s04/GTM058-ch04-s04-ex04.markdown) — Solved
+- [Chapter IV, §4, Exercise 5](ch04/s04/GTM058-ch04-s04-ex05.markdown) — Solved
+- [Chapter IV, §4, Exercise 6](ch04/s04/GTM058-ch04-s04-ex06.markdown) — Solved
+- [Chapter IV, §4, Exercise 7](ch04/s04/GTM058-ch04-s04-ex07.markdown) — Solved
+- [Chapter IV, §4, Exercise 8](ch04/s04/GTM058-ch04-s04-ex08.markdown) — Solved
+- [Chapter IV, §4, Exercise 9](ch04/s04/GTM058-ch04-s04-ex09.markdown) — Solved
+- [Chapter IV, §4, Exercise 10](ch04/s04/GTM058-ch04-s04-ex10.markdown) — Solved
+- [Chapter IV, §4, Exercise 11](ch04/s04/GTM058-ch04-s04-ex11.markdown) — Solved
+- [Chapter IV, §4, Exercise 12](ch04/s04/GTM058-ch04-s04-ex12.markdown) — Solved
+- [Chapter IV, §4, Exercise 13](ch04/s04/GTM058-ch04-s04-ex13.markdown) — Solved
+- [Chapter IV, §4, embedded verification of the first-slope obstruction in Theorem 14](ch04/s04/GTM058-ch04-s04-first-slope-obstruction.markdown) — Solved
+- [Chapter IV, §4, embedded question on the zeros of the normalized logarithm](ch04/s04/GTM058-ch04-s04-logarithm-zeros.markdown) — Solved
+- [Chapter V, §1, embedded verification of the affine circle counts](ch05/s01/GTM058-ch05-s01-circle-at-infinity.markdown) — Solved
+- [Chapter V, §1, Exercise 1](ch05/s01/GTM058-ch05-s01-ex01.markdown) — Solved
+- [Chapter V, §1, Exercise 2](ch05/s01/GTM058-ch05-s01-ex02.markdown) — Solved
+- [Chapter V, §1, Exercise 3](ch05/s01/GTM058-ch05-s01-ex03.markdown) — Solved
+- [Chapter V, §1, Exercise 4](ch05/s01/GTM058-ch05-s01-ex04.markdown) — Solved
+- [Chapter V, §1, Exercise 5](ch05/s01/GTM058-ch05-s01-ex05.markdown) — Solved
+- [Chapter V, §1, Exercise 6](ch05/s01/GTM058-ch05-s01-ex06.markdown) — Solved
+- [Chapter V, §1, Exercise 7](ch05/s01/GTM058-ch05-s01-ex07.markdown) — Solved
+- [Chapter V, §1, Exercise 8](ch05/s01/GTM058-ch05-s01-ex08.markdown) — Solved
+- [Chapter V, §1, Exercise 9](ch05/s01/GTM058-ch05-s01-ex09.markdown) — Solved
+- [Chapter V, §1, Exercise 10](ch05/s01/GTM058-ch05-s01-ex10.markdown) — Solved
+- [Chapter V, §1, Exercise 11](ch05/s01/GTM058-ch05-s01-ex11.markdown) — Solved
+- [Chapter V, §1, Exercise 12](ch05/s01/GTM058-ch05-s01-ex12.markdown) — Solved
+- [Chapter V, §1, Exercise 13](ch05/s01/GTM058-ch05-s01-ex13.markdown) — Solved
+- [Chapter V, §1, Exercise 14](ch05/s01/GTM058-ch05-s01-ex14.markdown) — Solved
+- [Chapter V, §1, Exercise 15](ch05/s01/GTM058-ch05-s01-ex15.markdown) — Solved
+- [Chapter V, §1, embedded verification of the projective circle parametrization](ch05/s01/GTM058-ch05-s01-projective-circle.markdown) — Solved
+- [Chapter V, §2, embedded verification of the formal character product](ch05/s02/GTM058-ch05-s02-character-product.markdown) — Solved
+- [Chapter V, §2, embedded verification of the trace properties](ch05/s02/GTM058-ch05-s02-trace-properties.markdown) — Solved
+- [Chapter V, §3, embedded verification of closure and convergence of R₀](ch05/s03/GTM058-ch05-s03-closure-of-r0.markdown) — Solved
+- [Chapter V, §4, embedded verification of the coordinate-hyperplane correction](ch05/s04/GTM058-ch05-s04-coordinate-hyperplanes.markdown) — Solved
+- [Chapter V, §4, Exercise 1](ch05/s04/GTM058-ch05-s04-ex01.markdown) — Solved
+- [Chapter V, §4, Exercise 2](ch05/s04/GTM058-ch05-s04-ex02.markdown) — Solved
+- [Chapter V, §4, Exercise 3](ch05/s04/GTM058-ch05-s04-ex03.markdown) — Solved
+- [Chapter V, §4, Exercise 4](ch05/s04/GTM058-ch05-s04-ex04.markdown) — Solved
+- [Chapter V, §4, Exercise 5](ch05/s04/GTM058-ch05-s04-ex05.markdown) — Solved
+- [Chapter V, §4, Exercise 6](ch05/s04/GTM058-ch05-s04-ex06.markdown) — Solved
+- [Chapter V, §4, Exercise 7](ch05/s04/GTM058-ch05-s04-ex07.markdown) — Solved
+- [Chapter V, §4, Exercise 8](ch05/s04/GTM058-ch05-s04-ex08.markdown) — Solved
+- [Chapter V, §4, Exercise 9](ch05/s04/GTM058-ch05-s04-ex09.markdown) — Solved
