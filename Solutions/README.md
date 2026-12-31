@@ -18,7 +18,7 @@ Worked solutions to exercises of the volumes in this repository. They are origin
 | [GTM024](GTM024/README.md) | Geometric Functional Analysis and its Applications | 221 | 221 | 0 | 0 | 0 | — |
 | [GTM025](GTM025/README.md) | Real and Abstract Analysis | 387 | 386 | 1 | 0 | 0 | — |
 | [GTM027](GTM027/README.md) | General Topology | 158 | 158 | 0 | 0 | 0 | — |
-| [GTM033](GTM033/README.md) | Differential Topology | 198 | 195 | 3 | 0 | 0 | — |
+| [GTM033](GTM033/README.md) | Differential Topology | 300 | 294 | 6 | 0 | 0 | — |
 | [GTM034](GTM034/README.md) | Principles of Random Walk | 98 | 90 | 8 | 0 | 0 | — |
 | [GTM035](GTM035/README.md) | Several Complex Variables and Banach Algebras | 134 | 133 | 0 | 0 | 1 | — |
 | [GTM036](GTM036/README.md) | Linear Topological Spaces | 228 | 228 | 0 | 0 | 0 | — |
@@ -65,7 +65,7 @@ Worked solutions to exercises of the volumes in this repository. They are origin
 | [GTM284](GTM284/README.md) | Spectral Theory | 72 | 72 | 0 | 0 | 0 | [17](GTM284/CORRECTIONS.md) |
 | [GTM294](GTM294/README.md) | Partial Differential Equations | 131 | 129 | 2 | 0 | 0 | — |
 | [GTM295](GTM295/README.md) | Measure Theory, Probability, and Stochastic Processes | 166 | 166 | 0 | 0 | 0 | — |
-| **Total** | | 8593 | 8524 | 49 | 0 | 20 | 159 |
+| **Total** | | 8695 | 8623 | 52 | 0 | 20 | 159 |
 
 [Alternative solutions](../SolutionVariants/) are listed separately and excluded from these totals.
 
@@ -82,7 +82,7 @@ Files follow the pattern of the exercise archive, `Solutions/GTM051/ch01/s06/GTM
 | Not solved | No complete argument was found. The file says how far the attempt got. |
 | No problem posed | The item is a remark, a survey or a reference to the literature. Claims in it are proved where that was short. |
 
-Statuses are author assessments. GTM033 and GTM040 were interrupted. See [the handoff](../HANDOFF.md) for the next exercise in each. Some arguments depend on an explicit reading of an ambiguous statement. Independent verification remains open. A line **Check** names any further test, such as a computation.
+Statuses are author assessments. See the [GTM033 index](GTM033/README.md) for its checkpoint and [the handoff](../HANDOFF.md) for GTM040. Some arguments depend on an explicit reading of an ambiguous statement. Independent verification remains open. A line **Check** names any further test, such as a computation.
 
 ## Corrected statements
 
