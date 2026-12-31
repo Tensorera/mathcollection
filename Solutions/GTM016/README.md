@@ -1,0 +1,285 @@
+# GTM016 — The Structure of Fields
+
+279 recorded items; 279 Solved, 0 Partial, 0 Not solved, 0 No problem posed. Statuses are author assessments.
+
+All identified exercises attempted.
+
+- [E.0.1 (Identity)](ch00/s05/GTM016-ch00-s05-ex01.markdown) — Solved
+- [E.0.2 (Inverses)](ch00/s05/GTM016-ch00-s05-ex02.markdown) — Solved
+- [E.0.3 (Inverses)](ch00/s05/GTM016-ch00-s05-ex03.markdown) — Solved
+- [E.0.4 (Powers)](ch00/s05/GTM016-ch00-s05-ex04.markdown) — Solved
+- [E.0.5](ch00/s05/GTM016-ch00-s05-ex05.markdown) — Solved
+- [E.0.6](ch00/s05/GTM016-ch00-s05-ex06.markdown) — Solved
+- [E.0.7](ch00/s05/GTM016-ch00-s05-ex07.markdown) — Solved
+- [E.0.8 (Imbeddings)](ch00/s05/GTM016-ch00-s05-ex08.markdown) — Solved
+- [E.0.9 (Imbeddings)](ch00/s05/GTM016-ch00-s05-ex09.markdown) — Solved
+- [E.0.10 (Field of Quotients)](ch00/s05/GTM016-ch00-s05-ex10.markdown) — Solved
+- [E.0.11 (Field of Quotients)](ch00/s05/GTM016-ch00-s05-ex11.markdown) — Solved
+- [E.0.12](ch00/s05/GTM016-ch00-s05-ex12.markdown) — Solved
+- [E.0.13](ch00/s05/GTM016-ch00-s05-ex13.markdown) — Solved
+- [E.0.14](ch00/s05/GTM016-ch00-s05-ex14.markdown) — Solved
+- [E.0.15](ch00/s05/GTM016-ch00-s05-ex15.markdown) — Solved
+- [E.0.16](ch00/s05/GTM016-ch00-s05-ex16.markdown) — Solved
+- [E.0.17](ch00/s05/GTM016-ch00-s05-ex17.markdown) — Solved
+- [E.0.18](ch00/s05/GTM016-ch00-s05-ex18.markdown) — Solved
+- [E.0.19 (First Homomorphism Theorem)](ch00/s05/GTM016-ch00-s05-ex19.markdown) — Solved
+- [E.0.20 (Second Homomorphism Theorem)](ch00/s05/GTM016-ch00-s05-ex20.markdown) — Solved
+- [E.0.21](ch00/s05/GTM016-ch00-s05-ex21.markdown) — Solved
+- [E.0.22](ch00/s05/GTM016-ch00-s05-ex22.markdown) — Solved
+- [E.0.23](ch00/s05/GTM016-ch00-s05-ex23.markdown) — Solved
+- [E.0.24](ch00/s05/GTM016-ch00-s05-ex24.markdown) — Solved
+- [E.0.25](ch00/s05/GTM016-ch00-s05-ex25.markdown) — Solved
+- [E.0.26](ch00/s05/GTM016-ch00-s05-ex26.markdown) — Solved
+- [E.0.27 (Ring of Integers)](ch00/s05/GTM016-ch00-s05-ex27.markdown) — Solved
+- [E.0.28 (Ring of Integers)](ch00/s05/GTM016-ch00-s05-ex28.markdown) — Solved
+- [E.0.29 (Euclidean Algorithm)](ch00/s05/GTM016-ch00-s05-ex29.markdown) — Solved
+- [E.0.30 (Ring of Integers)](ch00/s05/GTM016-ch00-s05-ex30.markdown) — Solved
+- [E.0.31 (Ring of Integers)](ch00/s05/GTM016-ch00-s05-ex31.markdown) — Solved
+- [E.0.32 (Ring of Integers)](ch00/s05/GTM016-ch00-s05-ex32.markdown) — Solved
+- [E.0.33 (Ring of Integers)](ch00/s05/GTM016-ch00-s05-ex33.markdown) — Solved
+- [E.0.34 (Field of Rational Numbers)](ch00/s05/GTM016-ch00-s05-ex34.markdown) — Solved
+- [E.0.35 (Field of Real Numbers)](ch00/s05/GTM016-ch00-s05-ex35.markdown) — Solved
+- [E.0.36 (Field of Real Numbers)](ch00/s05/GTM016-ch00-s05-ex36.markdown) — Solved
+- [E.0.37 (Field of Complex Numbers)](ch00/s05/GTM016-ch00-s05-ex37.markdown) — Solved
+- [E.0.38 (Ring of Integers Modulo $a$)](ch00/s05/GTM016-ch00-s05-ex38.markdown) — Solved
+- [E.0.39 (Unique Factorization Domains)](ch00/s05/GTM016-ch00-s05-ex39.markdown) — Solved
+- [E.0.40 (Unique Factorization Domains)](ch00/s05/GTM016-ch00-s05-ex40.markdown) — Solved
+- [E.0.41 (Unique Factorization Domains)](ch00/s05/GTM016-ch00-s05-ex41.markdown) — Solved
+- [E.0.42 (Direct Product)](ch00/s05/GTM016-ch00-s05-ex42.markdown) — Solved
+- [E.0.43 (Direct Limit)](ch00/s05/GTM016-ch00-s05-ex43.markdown) — Solved
+- [E.0.44 (Chinese Remainder Theorem)](ch00/s05/GTM016-ch00-s05-ex44.markdown) — Solved
+- [E.0.45 (Rings of Integers Modulo $a$)](ch00/s05/GTM016-ch00-s05-ex45.markdown) — Solved
+- [E.0.46 (Simultaneous Congruences)](ch00/s05/GTM016-ch00-s05-ex46.markdown) — Solved
+- [E.0.47 (Euler Phi Function)](ch00/s05/GTM016-ch00-s05-ex47.markdown) — Solved
+- [E.0.48 (Ideal Structure of $\mathbb Z_a$)](ch00/s05/GTM016-ch00-s05-ex48.markdown) — Solved
+- [E.0.49 (Unique Factorization in $A[X]$)](ch00/s05/GTM016-ch00-s05-ex49.markdown) — Solved
+- [E.0.50 (Eisenstein's Criteria)](ch00/s05/GTM016-ch00-s05-ex50.markdown) — Solved
+- [E.0.51](ch00/s05/GTM016-ch00-s05-ex51.markdown) — Solved
+- [E.0.52](ch00/s05/GTM016-ch00-s05-ex52.markdown) — Solved
+- [E.0.53](ch00/s05/GTM016-ch00-s05-ex53.markdown) — Solved
+- [E.0.54](ch00/s05/GTM016-ch00-s05-ex54.markdown) — Solved
+- [E.0.55 (Free Abelian Monoids)](ch00/s05/GTM016-ch00-s05-ex55.markdown) — Solved
+- [E.0.56 (Polynomial Rings)](ch00/s05/GTM016-ch00-s05-ex56.markdown) — Solved
+- [E.0.57 (Polynomial Rings)](ch00/s05/GTM016-ch00-s05-ex57.markdown) — Solved
+- [E.0.58 (Group Rings)](ch00/s05/GTM016-ch00-s05-ex58.markdown) — Solved
+- [E.0.59 (Polynomial Rings)](ch00/s05/GTM016-ch00-s05-ex59.markdown) — Solved
+- [E.0.60 (Group Rings)](ch00/s05/GTM016-ch00-s05-ex60.markdown) — Solved
+- [E.0.61](ch00/s05/GTM016-ch00-s05-ex61.markdown) — Solved
+- [E.0.62](ch00/s05/GTM016-ch00-s05-ex62.markdown) — Solved
+- [E.0.63](ch00/s05/GTM016-ch00-s05-ex63.markdown) — Solved
+- [E.0.64](ch00/s05/GTM016-ch00-s05-ex64.markdown) — Solved
+- [E.0.65](ch00/s05/GTM016-ch00-s05-ex65.markdown) — Solved
+- [E.0.66](ch00/s05/GTM016-ch00-s05-ex66.markdown) — Solved
+- [E.0.67](ch00/s05/GTM016-ch00-s05-ex67.markdown) — Solved
+- [E.0.68](ch00/s05/GTM016-ch00-s05-ex68.markdown) — Solved
+- [E.0.69](ch00/s05/GTM016-ch00-s05-ex69.markdown) — Solved
+- [E.0.70](ch00/s05/GTM016-ch00-s05-ex70.markdown) — Solved
+- [E.0.71 (Second Homomorphism Theorem)](ch00/s05/GTM016-ch00-s05-ex71.markdown) — Solved
+- [E.0.72 (Semidirect Products)](ch00/s05/GTM016-ch00-s05-ex72.markdown) — Solved
+- [E.0.73](ch00/s05/GTM016-ch00-s05-ex73.markdown) — Solved
+- [E.0.74 (Solvable Groups)](ch00/s05/GTM016-ch00-s05-ex74.markdown) — Solved
+- [E.0.75 (Commutator Subgroups)](ch00/s05/GTM016-ch00-s05-ex75.markdown) — Solved
+- [E.0.76 (Solvable Groups)](ch00/s05/GTM016-ch00-s05-ex76.markdown) — Solved
+- [E.0.77](ch00/s05/GTM016-ch00-s05-ex77.markdown) — Solved
+- [E.0.78 (Nilpotent Groups)](ch00/s05/GTM016-ch00-s05-ex78.markdown) — Solved
+- [E.0.79 (Nilpotent Groups)](ch00/s05/GTM016-ch00-s05-ex79.markdown) — Solved
+- [E.0.80 (p-Groups)](ch00/s05/GTM016-ch00-s05-ex80.markdown) — Solved
+- [E.0.81](ch00/s05/GTM016-ch00-s05-ex81.markdown) — Solved
+- [E.0.82](ch00/s05/GTM016-ch00-s05-ex82.markdown) — Solved
+- [E.0.83](ch00/s05/GTM016-ch00-s05-ex83.markdown) — Solved
+- [E.0.84](ch00/s05/GTM016-ch00-s05-ex84.markdown) — Solved
+- [E.0.85 (Topologies)](ch00/s05/GTM016-ch00-s05-ex85.markdown) — Solved
+- [E.0.86 (Topological Spaces)](ch00/s05/GTM016-ch00-s05-ex86.markdown) — Solved
+- [E.0.87 (Krull Topology)](ch00/s05/GTM016-ch00-s05-ex87.markdown) — Solved
+- [E.0.88 (Cayley's Theorem)](ch00/s05/GTM016-ch00-s05-ex88.markdown) — Solved
+- [E.0.89](ch00/s05/GTM016-ch00-s05-ex89.markdown) — Solved
+- [E.1.1](ch01/s07/GTM016-ch01-s07-ex01.markdown) — Solved
+- [E.1.2 (Frobenius Homomorphism)](ch01/s07/GTM016-ch01-s07-ex02.markdown) — Solved
+- [E.1.3](ch01/s07/GTM016-ch01-s07-ex03.markdown) — Solved
+- [E.1.4 (Euclidean Algorithm)](ch01/s07/GTM016-ch01-s07-ex04.markdown) — Solved
+- [E.1.5 (Roots)](ch01/s07/GTM016-ch01-s07-ex05.markdown) — Solved
+- [E.1.6 (Partial Fraction Decomposition)](ch01/s07/GTM016-ch01-s07-ex06.markdown) — Solved
+- [E.1.7 (Differentiation)](ch01/s07/GTM016-ch01-s07-ex07.markdown) — Solved
+- [E.1.8 (Multiple Roots)](ch01/s07/GTM016-ch01-s07-ex08.markdown) — Solved
+- [E.1.9 (Automorphisms of $\mathbb R$)](ch01/s07/GTM016-ch01-s07-ex09.markdown) — Solved
+- [E.1.10 (Quadratic Extensions)](ch01/s07/GTM016-ch01-s07-ex10.markdown) — Solved
+- [E.1.11](ch01/s07/GTM016-ch01-s07-ex11.markdown) — Solved
+- [E.1.12](ch01/s07/GTM016-ch01-s07-ex12.markdown) — Solved
+- [E.1.13](ch01/s07/GTM016-ch01-s07-ex13.markdown) — Solved
+- [E.1.14](ch01/s07/GTM016-ch01-s07-ex14.markdown) — Solved
+- [E.1.15](ch01/s07/GTM016-ch01-s07-ex15.markdown) — Solved
+- [E.1.16](ch01/s07/GTM016-ch01-s07-ex16.markdown) — Solved
+- [E.1.17](ch01/s07/GTM016-ch01-s07-ex17.markdown) — Solved
+- [E.1.18](ch01/s07/GTM016-ch01-s07-ex18.markdown) — Solved
+- [E.1.19 (Transcendency Degree)](ch01/s07/GTM016-ch01-s07-ex19.markdown) — Solved
+- [E.1.20 (Abstract Dependence Relations)](ch01/s07/GTM016-ch01-s07-ex20.markdown) — Solved
+- [E.1.21 (Lüroth Polynomial)](ch01/s07/GTM016-ch01-s07-ex21.markdown) — Solved
+- [E.1.22 (Resultant)](ch01/s07/GTM016-ch01-s07-ex22.markdown) — Solved
+- [E.1.23](ch01/s07/GTM016-ch01-s07-ex23.markdown) — Solved
+- [E.1.24 (Symmetric Polynomials)](ch01/s07/GTM016-ch01-s07-ex24.markdown) — Solved
+- [E.1.25](ch01/s07/GTM016-ch01-s07-ex25.markdown) — Solved
+- [E.1.26 (Generic Discriminant)](ch01/s07/GTM016-ch01-s07-ex26.markdown) — Solved
+- [E.1.27 (Discriminant)](ch01/s07/GTM016-ch01-s07-ex27.markdown) — Solved
+- [E.1.28 (Generic Resultant)](ch01/s07/GTM016-ch01-s07-ex28.markdown) — Solved
+- [E.1.29 (Resultant and Discriminant)](ch01/s07/GTM016-ch01-s07-ex29.markdown) — Solved
+- [E.1.30 (Interpolation)](ch01/s07/GTM016-ch01-s07-ex30.markdown) — Solved
+- [E.1.31](ch01/s07/GTM016-ch01-s07-ex31.markdown) — Solved
+- [E.1.32](ch01/s07/GTM016-ch01-s07-ex32.markdown) — Solved
+- [E.1.33](ch01/s07/GTM016-ch01-s07-ex33.markdown) — Solved
+- [E.1.34](ch01/s07/GTM016-ch01-s07-ex34.markdown) — Solved
+- [E.1.35](ch01/s07/GTM016-ch01-s07-ex35.markdown) — Solved
+- [E.1.36](ch01/s07/GTM016-ch01-s07-ex36.markdown) — Solved
+- [E.1.37 (Kaplanski)](ch01/s07/GTM016-ch01-s07-ex37.markdown) — Solved
+- [E.1.38](ch01/s07/GTM016-ch01-s07-ex38.markdown) — Solved
+- [E.1.39](ch01/s07/GTM016-ch01-s07-ex39.markdown) — Solved
+- [E.1.40](ch01/s07/GTM016-ch01-s07-ex40.markdown) — Solved
+- [E.1.41](ch01/s07/GTM016-ch01-s07-ex41.markdown) — Solved
+- [E.1.42](ch01/s07/GTM016-ch01-s07-ex42.markdown) — Solved
+- [E.1.43](ch01/s07/GTM016-ch01-s07-ex43.markdown) — Solved
+- [E.1.44](ch01/s07/GTM016-ch01-s07-ex44.markdown) — Solved
+- [E.1.45](ch01/s07/GTM016-ch01-s07-ex45.markdown) — Solved
+- [E.1.46](ch01/s07/GTM016-ch01-s07-ex46.markdown) — Solved
+- [E.2.1 (Fundamental Theorem of Algebra)](ch02/s05/GTM016-ch02-s05-ex01.markdown) — Solved
+- [E.2.2 (Fundamental Theorem of Algebra)](ch02/s05/GTM016-ch02-s05-ex02.markdown) — Solved
+- [E.2.3 (Fundamental Theorem of Algebra)](ch02/s05/GTM016-ch02-s05-ex03.markdown) — Solved
+- [E.2.4](ch02/s05/GTM016-ch02-s05-ex04.markdown) — Solved
+- [E.2.5](ch02/s05/GTM016-ch02-s05-ex05.markdown) — Solved
+- [E.2.6](ch02/s05/GTM016-ch02-s05-ex06.markdown) — Solved
+- [E.2.7](ch02/s05/GTM016-ch02-s05-ex07.markdown) — Solved
+- [E.2.8](ch02/s05/GTM016-ch02-s05-ex08.markdown) — Solved
+- [E.2.9](ch02/s05/GTM016-ch02-s05-ex09.markdown) — Solved
+- [E.2.10](ch02/s05/GTM016-ch02-s05-ex10.markdown) — Solved
+- [E.2.11](ch02/s05/GTM016-ch02-s05-ex11.markdown) — Solved
+- [E.2.12 (Artin)](ch02/s05/GTM016-ch02-s05-ex12.markdown) — Solved
+- [E.2.13](ch02/s05/GTM016-ch02-s05-ex13.markdown) — Solved
+- [E.2.14](ch02/s05/GTM016-ch02-s05-ex14.markdown) — Solved
+- [E.2.15](ch02/s05/GTM016-ch02-s05-ex15.markdown) — Solved
+- [E.2.16](ch02/s05/GTM016-ch02-s05-ex16.markdown) — Solved
+- [E.2.17](ch02/s05/GTM016-ch02-s05-ex17.markdown) — Solved
+- [E.2.18 (Kaplanski)](ch02/s05/GTM016-ch02-s05-ex18.markdown) — Solved
+- [E.2.19](ch02/s05/GTM016-ch02-s05-ex19.markdown) — Solved
+- [E.2.20](ch02/s05/GTM016-ch02-s05-ex20.markdown) — Solved
+- [E.2.21](ch02/s05/GTM016-ch02-s05-ex21.markdown) — Solved
+- [E.2.22 (Perfect fields)](ch02/s05/GTM016-ch02-s05-ex22.markdown) — Solved
+- [E.2.23](ch02/s05/GTM016-ch02-s05-ex23.markdown) — Solved
+- [E.2.24](ch02/s05/GTM016-ch02-s05-ex24.markdown) — Solved
+- [E.2.25](ch02/s05/GTM016-ch02-s05-ex25.markdown) — Solved
+- [E.2.26](ch02/s05/GTM016-ch02-s05-ex26.markdown) — Solved
+- [E.2.27](ch02/s05/GTM016-ch02-s05-ex27.markdown) — Solved
+- [E.2.28](ch02/s05/GTM016-ch02-s05-ex28.markdown) — Solved
+- [E.2.29](ch02/s05/GTM016-ch02-s05-ex29.markdown) — Solved
+- [E.2.30](ch02/s05/GTM016-ch02-s05-ex30.markdown) — Solved
+- [E.2.31](ch02/s05/GTM016-ch02-s05-ex31.markdown) — Solved
+- [E.2.32](ch02/s05/GTM016-ch02-s05-ex32.markdown) — Solved
+- [E.2.33](ch02/s05/GTM016-ch02-s05-ex33.markdown) — Solved
+- [E.2.34](ch02/s05/GTM016-ch02-s05-ex34.markdown) — Solved
+- [E.2.35](ch02/s05/GTM016-ch02-s05-ex35.markdown) — Solved
+- [E.2.36](ch02/s05/GTM016-ch02-s05-ex36.markdown) — Solved
+- [E.2.37](ch02/s05/GTM016-ch02-s05-ex37.markdown) — Solved
+- [E.3.1](ch03/s13/GTM016-ch03-s13-ex01.markdown) — Solved
+- [E.3.2](ch03/s13/GTM016-ch03-s13-ex02.markdown) — Solved
+- [E.3.3](ch03/s13/GTM016-ch03-s13-ex03.markdown) — Solved
+- [E.3.4 (Symmetric Functions)](ch03/s13/GTM016-ch03-s13-ex04.markdown) — Solved
+- [E.3.5 (Kronecker)](ch03/s13/GTM016-ch03-s13-ex05.markdown) — Solved
+- [E.3.6](ch03/s13/GTM016-ch03-s13-ex06.markdown) — Solved
+- [E.3.7](ch03/s13/GTM016-ch03-s13-ex07.markdown) — Solved
+- [E.3.8](ch03/s13/GTM016-ch03-s13-ex08.markdown) — Solved
+- [E.3.9](ch03/s13/GTM016-ch03-s13-ex09.markdown) — Solved
+- [E.3.10](ch03/s13/GTM016-ch03-s13-ex10.markdown) — Solved
+- [E.3.11 (Regular Representation)](ch03/s13/GTM016-ch03-s13-ex11.markdown) — Solved
+- [E.3.12 (Trace Form)](ch03/s13/GTM016-ch03-s13-ex12.markdown) — Solved
+- [E.3.13 (Different and Discriminant)](ch03/s13/GTM016-ch03-s13-ex13.markdown) — Solved
+- [E.3.14 (Cyclotomic Polynomials)](ch03/s13/GTM016-ch03-s13-ex14.markdown) — Solved
+- [E.3.15 (Cyclotomic Polynomials)](ch03/s13/GTM016-ch03-s13-ex15.markdown) — Solved
+- [E.3.16 (Cyclotomic Polynomials)](ch03/s13/GTM016-ch03-s13-ex16.markdown) — Solved
+- [E.3.17 (Cyclotomic Polynomials)](ch03/s13/GTM016-ch03-s13-ex17.markdown) — Solved
+- [E.3.18 (Cyclotomic Polynomials)](ch03/s13/GTM016-ch03-s13-ex18.markdown) — Solved
+- [E.3.19 (Structure of $\mathbb Z_n^*$)](ch03/s13/GTM016-ch03-s13-ex19.markdown) — Solved
+- [E.3.20 (Duality for Abelian Groups)](ch03/s13/GTM016-ch03-s13-ex20.markdown) — Solved
+- [E.3.21](ch03/s13/GTM016-ch03-s13-ex21.markdown) — Solved
+- [E.3.22](ch03/s13/GTM016-ch03-s13-ex22.markdown) — Solved
+- [E.3.23](ch03/s13/GTM016-ch03-s13-ex23.markdown) — Solved
+- [E.3.24](ch03/s13/GTM016-ch03-s13-ex24.markdown) — Solved
+- [E.3.25](ch03/s13/GTM016-ch03-s13-ex25.markdown) — Solved
+- [E.3.26](ch03/s13/GTM016-ch03-s13-ex26.markdown) — Solved
+- [E.3.27](ch03/s13/GTM016-ch03-s13-ex27.markdown) — Solved
+- [E.3.28](ch03/s13/GTM016-ch03-s13-ex28.markdown) — Solved
+- [E.3.29](ch03/s13/GTM016-ch03-s13-ex29.markdown) — Solved
+- [E.3.30](ch03/s13/GTM016-ch03-s13-ex30.markdown) — Solved
+- [E.3.31](ch03/s13/GTM016-ch03-s13-ex31.markdown) — Solved
+- [E.3.32](ch03/s13/GTM016-ch03-s13-ex32.markdown) — Solved
+- [E.3.33](ch03/s13/GTM016-ch03-s13-ex33.markdown) — Solved
+- [E.3.34](ch03/s13/GTM016-ch03-s13-ex34.markdown) — Solved
+- [E.3.35](ch03/s13/GTM016-ch03-s13-ex35.markdown) — Solved
+- [E.3.36](ch03/s13/GTM016-ch03-s13-ex36.markdown) — Solved
+- [E.3.37](ch03/s13/GTM016-ch03-s13-ex37.markdown) — Solved
+- [E.3.38](ch03/s13/GTM016-ch03-s13-ex38.markdown) — Solved
+- [E.3.39](ch03/s13/GTM016-ch03-s13-ex39.markdown) — Solved
+- [E.3.40](ch03/s13/GTM016-ch03-s13-ex40.markdown) — Solved
+- [E.3.41](ch03/s13/GTM016-ch03-s13-ex41.markdown) — Solved
+- [E.3.42](ch03/s13/GTM016-ch03-s13-ex42.markdown) — Solved
+- [E.3.43 (Cartier)](ch03/s13/GTM016-ch03-s13-ex43.markdown) — Solved
+- [§4.3 — Unnumbered exercise on partial differentiation](ch04/s03/GTM016-ch04-s03-embedded01.markdown) — Solved
+- [E.4.1 (Hilbert Nullstellensatz)](ch04/s04/GTM016-ch04-s04-ex01.markdown) — Solved
+- [E.4.2 (Irreducible Components)](ch04/s04/GTM016-ch04-s04-ex02.markdown) — Solved
+- [E.4.3 (Density)](ch04/s04/GTM016-ch04-s04-ex03.markdown) — Solved
+- [E.4.4 (Birational Equivalence)](ch04/s04/GTM016-ch04-s04-ex04.markdown) — Solved
+- [E.4.5 (Tangent Space)](ch04/s04/GTM016-ch04-s04-ex05.markdown) — Solved
+- [E.4.6](ch04/s04/GTM016-ch04-s04-ex06.markdown) — Solved
+- [E.4.7 (p-Dependence)](ch04/s04/GTM016-ch04-s04-ex07.markdown) — Solved
+- [E.4.8 (Leibniz's Rule)](ch04/s04/GTM016-ch04-s04-ex08.markdown) — Solved
+- [E.4.9](ch04/s04/GTM016-ch04-s04-ex09.markdown) — Solved
+- [E.4.10](ch04/s04/GTM016-ch04-s04-ex10.markdown) — Solved
+- [E.4.11](ch04/s04/GTM016-ch04-s04-ex11.markdown) — Solved
+- [E.4.12](ch04/s04/GTM016-ch04-s04-ex12.markdown) — Solved
+- [E.4.13](ch04/s04/GTM016-ch04-s04-ex13.markdown) — Solved
+- [E.5.1](ch05/s04/GTM016-ch05-s04-ex01.markdown) — Solved
+- [E.5.2](ch05/s04/GTM016-ch05-s04-ex02.markdown) — Solved
+- [E.5.3](ch05/s04/GTM016-ch05-s04-ex03.markdown) — Solved
+- [E.5.4](ch05/s04/GTM016-ch05-s04-ex04.markdown) — Solved
+- [E.5.5](ch05/s04/GTM016-ch05-s04-ex05.markdown) — Solved
+- [E.5.6](ch05/s04/GTM016-ch05-s04-ex06.markdown) — Solved
+- [E.5.7](ch05/s04/GTM016-ch05-s04-ex07.markdown) — Solved
+- [E.5.8 (Gerstenhaber)](ch05/s04/GTM016-ch05-s04-ex08.markdown) — Solved
+- [E.5.9 (Gerstenhaber and Zaromp)](ch05/s04/GTM016-ch05-s04-ex09.markdown) — Solved
+- [E.5.10 (Hochschild)](ch05/s04/GTM016-ch05-s04-ex10.markdown) — Solved
+- [E.5.11](ch05/s04/GTM016-ch05-s04-ex11.markdown) — Solved
+- [E.6.1](ch06/s05/GTM016-ch06-s05-ex01.markdown) — Solved
+- [E.6.2](ch06/s05/GTM016-ch06-s05-ex02.markdown) — Solved
+- [E.6.3](ch06/s05/GTM016-ch06-s05-ex03.markdown) — Solved
+- [E.6.4](ch06/s05/GTM016-ch06-s05-ex04.markdown) — Solved
+- [E.6.5](ch06/s05/GTM016-ch06-s05-ex05.markdown) — Solved
+- [E.6.6](ch06/s05/GTM016-ch06-s05-ex06.markdown) — Solved
+- [E.6.7](ch06/s05/GTM016-ch06-s05-ex07.markdown) — Solved
+- [E.6.8](ch06/s05/GTM016-ch06-s05-ex08.markdown) — Solved
+- [E.6.9](ch06/s05/GTM016-ch06-s05-ex09.markdown) — Solved
+- [E.6.10](ch06/s05/GTM016-ch06-s05-ex10.markdown) — Solved
+- [E.6.11](ch06/s05/GTM016-ch06-s05-ex11.markdown) — Solved
+- [E.6.12 (Sequence of Divided Powers)](ch06/s05/GTM016-ch06-s05-ex12.markdown) — Solved
+- [E.6.13](ch06/s05/GTM016-ch06-s05-ex13.markdown) — Solved
+- [E.6.14 (Sweedler)](ch06/s05/GTM016-ch06-s05-ex14.markdown) — Solved
+- [E.6.15 (Dual of Measuring Representation)](ch06/s05/GTM016-ch06-s05-ex15.markdown) — Solved
+- [E.6.16 (Dual Measuring Representation)](ch06/s05/GTM016-ch06-s05-ex16.markdown) — Solved
+- [E.6.17 (Sweedler)](ch06/s05/GTM016-ch06-s05-ex17.markdown) — Solved
+- [E.6.18](ch06/s05/GTM016-ch06-s05-ex18.markdown) — Solved
+- [E.6.19 (Sweedler)](ch06/s05/GTM016-ch06-s05-ex19.markdown) — Solved
+- [E.6.20 (Sweedler)](ch06/s05/GTM016-ch06-s05-ex20.markdown) — Solved
+- [E.6.21 (Sweedler)](ch06/s05/GTM016-ch06-s05-ex21.markdown) — Solved
+- [E.6.22 (Sweedler)](ch06/s05/GTM016-ch06-s05-ex22.markdown) — Solved
+- [E.6.23](ch06/s05/GTM016-ch06-s05-ex23.markdown) — Solved
+- [E.6.24 (Pickert)](ch06/s05/GTM016-ch06-s05-ex24.markdown) — Solved
+- [E.6.25 (Mordeson and Vinograd)](ch06/s05/GTM016-ch06-s05-ex25.markdown) — Solved
+- [E.6.26 (Haddix, Mordeson, Sweedler, Vinograd)](ch06/s05/GTM016-ch06-s05-ex26.markdown) — Solved
+- [E.6.27](ch06/s05/GTM016-ch06-s05-ex27.markdown) — Solved
+- [E.6.28](ch06/s05/GTM016-ch06-s05-ex28.markdown) — Solved
+- [E.6.29 (Weisfeld)](ch06/s05/GTM016-ch06-s05-ex29.markdown) — Solved
+- [E.6.30](ch06/s05/GTM016-ch06-s05-ex30.markdown) — Solved
+- [E.6.31](ch06/s05/GTM016-ch06-s05-ex31.markdown) — Solved
+- [E.6.32](ch06/s05/GTM016-ch06-s05-ex32.markdown) — Solved
+- [E.6.33](ch06/s05/GTM016-ch06-s05-ex33.markdown) — Solved
+- [E.6.34](ch06/s05/GTM016-ch06-s05-ex34.markdown) — Solved
+- [E.6.35](ch06/s05/GTM016-ch06-s05-ex35.markdown) — Solved
+- [E.6.36](ch06/s05/GTM016-ch06-s05-ex36.markdown) — Solved
+- [E.6.37](ch06/s05/GTM016-ch06-s05-ex37.markdown) — Solved
+- [E.6.38](ch06/s05/GTM016-ch06-s05-ex38.markdown) — Solved
+- [E.6.39 (Toral Descent)](ch06/s05/GTM016-ch06-s05-ex39.markdown) — Solved
