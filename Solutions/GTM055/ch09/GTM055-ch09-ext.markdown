@@ -1,0 +1,19 @@
+# Chapter 9 · T.
+
+**Label:** T.
+
+[Source](../../../ConvertedLatex%28EN%29/GTM055/chapters/part01-ex09-problems.tex#L323-L327)
+
+**Status:** Solved
+
+(i) Call a measurable $N$ good if $\nu(F)\ge\mu(F)$ for all measurable $F\subset N$. Subsets and countable unions of good sets are good, by disjointizing a union before adding. Let $B$ be their supremum modulo $\mu$ and $A=X\setminus B$. If some $E\subset A$ satisfies $\nu(E)>\mu(E)$, then $\mu(E)<\infty$. A Hahn decomposition of $\nu|E-\mu|E$ gives a positive set $N$ with strictly positive signed mass. This is good and $\mu(N)>0$ by absolute continuity, contradicting the supremum property.
+
+If $E\subset B$ has finite $\mu$ measure, maximize the $\mu$ measures of good subsets of $E$ by taking a sequence approaching their supremum and uniting it. The resulting good $H\subset E$ attains the supremum. If $E\setminus H$ were positive, it would meet some good set in positive measure, since otherwise $B\setminus(E\setminus H)$ would be another upper bound. Adjoining that intersection contradicts maximality. Thus $\mu(E\setminus H)=0$ and $\nu(E)\ge\nu(H)\ge\mu(E)$. For arbitrary $E\subset B$ take the supremum over its finite-$\mu$ subsets and use local finiteness. This proves the partition assertion.
+
+(ii) For each positive rational $r$ apply (i) with $r\mu$ as base, obtaining $A_r$ on which $\nu\le r\mu$ on all subsets and the reverse inequality on the complement. Put $B_t=\bigcup_{0<r<t}A_r$ using rational $r$. Disjointization shows $\nu\le t\mu$ on subsets of $B_t$. On subsets of its complement let $r\uparrow t$ to get $\nu\ge t\mu$. Define $f(x)=\inf\{t>0:x\in B_t\}$ with empty infimum infinity. Since $B_t=\bigcup_{s<t}B_s$, its strict sublevel sets are $B_t$, so $f$ is measurable.
+
+Fix $E$ of finite $\mu$ measure. For a partition $0=t_0<\cdots<t_n=T$ use the pieces $E\cap(B_{t_i}\setminus B_{t_{i-1}})$, taking $B_0=\varnothing$. On each piece both $\nu$ and the integral of $f$ are between $t_{i-1}$ and $t_i$ times its $\mu$ measure. Thus their discrepancy on $E\cap B_T$ is at most the mesh times $\mu(E)$, giving equality as the mesh tends to zero. Let $T\uparrow\infty$. On $E\cap\{f=\infty\}$ both values are infinite if its $\mu$ measure is positive, by the lower bounds for every $T$, and both are zero otherwise by absolute continuity. This proves equality on $E$. For arbitrary sets take suprema over finite-$\mu$ subsets, using accessibility of $\nu$ and Problem P for the indefinite integral.
+
+If $f,g$ both work and $\{f>g\}$ is positive, some $\{f\ge g+1/n,\ g\le n\}$ contains a positive finite-$\mu$ subset by local finiteness. Integrating over it contradicts equality, since the integral of $g$ there is finite. Reverse the roles for uniqueness. The integral formula follows from indicators by linearity and monotone convergence for nonnegative functions, then by applying that result to the absolute value and the four real nonnegative parts for integrable functions.
+
+For the extensions mentioned in the introduction, the same argument applies to accessible Jordan components, with the sign or phase conversion of L and M for signed or complex base measures. The chain rule follows by applying the integral formula twice whenever the indicated derivatives exist and are unique, using $0\cdot\infty=0$. For a Lebesgue decomposition with accessible $\nu$ relative to a locally finite localizable $\mu$, one also needs a suitable singular support. For example if $\nu$ is finite, maximize $\nu(N)$ over $\mu$-null sets by a countable union of an approximating sequence. Restriction to this union is singular and restriction to its complement is absolutely continuous by maximality. A countable finite-$\nu$ exhaustion gives the sigma-finite version, with uniqueness by uniting the two candidate singular supports.

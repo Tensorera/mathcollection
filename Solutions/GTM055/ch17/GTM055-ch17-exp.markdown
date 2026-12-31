@@ -1,0 +1,15 @@
+# Chapter 17 · P.
+
+**Label:** P.
+
+[Source](../../../ConvertedLatex%28EN%29/GTM055/chapters/part02-ex07-problems.tex#L194-L214)
+
+**Status:** Solved
+
+(i) If the sums converge to $r$, choose a mesh bound giving error less than $\varepsilon/2$ for each sum. The triangle inequality gives the Cauchy criterion. Conversely take tagged sums $s_n$ with meshes tending to zero. The criterion makes them Cauchy, hence convergent to some $r$ by completeness. Given the criterion's $\varepsilon,\delta$, compare any sum $s$ of mesh below $\delta$ with the sufficiently late $s_n$. Passing to the limit gives $\|s-r\|\le\varepsilon$. Applying this with half any prescribed tolerance proves integrability and also the requested non-strict bound.
+
+(ii) For bounded linear $T$, sums for $T\circ\Phi$ are exactly $Ts$. Their pairwise differences are bounded by $\|T\|$ times those of the original sums, so the criterion applies. Taking limits gives $\int T\circ\Phi\,d\alpha=T\int\Phi\,d\alpha$, proving Proposition 17.16. For a closed subinterval, append identical fine tagged partitions on the complementary pieces to any two fine sums there. Their difference is unchanged, so the full criterion implies the restricted criterion. Conversely, if both piece integrals exist at a splitting point $c$, sums for partitions containing $c$ approach their sum. If an interval $[u,v]$ crosses $c$, inserting $c$ changes its contribution by at most $2M(|\alpha(c)-\alpha(u)|+|\alpha(v)-\alpha(c)|)$, where $M=\sup\|\Phi\|$. Continuity of $\alpha$ at $c$ makes this uniformly small with the mesh. All sums therefore converge to the sum of the piece integrals. Degenerate intervals contribute zero. This proves Proposition 17.17.
+
+(iii) Refine both partitions by their union and choose the same tags on the refinement for evaluating $\Phi$. Telescoping each original increment expresses the difference between its $\Phi$ sum and the refined $\Phi$ sum as a sum of refined increments multiplied by differences of values at points less than $\delta$ apart. Its norm is at most $L\varepsilon$, strictly less if $L>0$. For the second sum the tag differences are bounded by $\eta+\varepsilon$, giving the bound $L(\eta+\varepsilon)$. Adding proves $\|\Sigma-\Sigma'\|<L(2\varepsilon+\eta)$ when $L>0$. With $\eta=0$ this gives the stated two-sum estimate. If $L=0$, every sum is zero, so the printed strict inequalities must be replaced by non-strict ones in that case.
+
+Uniform continuity of a continuous $\Phi$ allows $\varepsilon$ arbitrarily small, proving existence by (i). If $V(t)$ denotes variation on $[a,t]$, each sum satisfies $\|\Sigma\|\le\sum_i\|\Phi(\tau_i)\|\Delta V_i\le L\max\|\Phi\|$. The scalar middle sums converge by the same criterion for the continuous function $\|\Phi\|$ and increasing integrator $V$. Passing to the limit gives both inequalities of Proposition 17.18. Finally compare the given fixed fine sum with a sequence of $\Phi$ sums of mesh tending to zero. The two-sum estimates and convergence give respectively the bounds $2L\varepsilon$ and $L(2\varepsilon+\eta)$ against the integral.
