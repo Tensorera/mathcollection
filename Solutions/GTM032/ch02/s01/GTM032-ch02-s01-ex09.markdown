@@ -1,0 +1,39 @@
+# Chapter II, §1, Exercise 9
+
+**Label:** Chapter II, §1, Exercise 9
+
+[Source](../../../../ConvertedLatex%28EN%29/GTM032/chapters/ch01-ex01-exercises.tex#L67) · [Quartic introduction](../../../../ConvertedLatex%28EN%29/GTM032/chapters/ch01-ex01-exercises.tex#L13)
+
+**Status:** Solved
+
+The printed polynomial is $F=3X^8+X^4-3X-2$, of degree eight despite the introductory quartic convention. The following solves the polynomial as printed. Its Galois group is $S_8$.
+
+Modulo $23$, dividing by the leading coefficient gives $h=X^8+8X^4-X+7$. This is irreducible. A reproducible finite-field check uses $u_0=X$ and $u_{j+1}=u_j^{23}\bmod h$. The Euclidean algorithm gives $\gcd(h,u_j-X)=1$ for $j=1,2,3,4$. For clarity, the same calculation for all four tests can be performed by the following exact pseudocode in $\mathbb F_{23}[X]$.
+
+```
+u = X
+for j in 1,2,3,4:
+    v = 1
+    repeat 23 times:
+        v = remainder(v*u, h)
+    u = v
+    a = h
+    b = u-X
+    while b != 0:
+        a,b = b,remainder(a,b)
+    output a/leading_coefficient(a)
+```
+
+The outputs are $1,1,1,1$, with final $u=7X^7-4X^6+X^5+5X^4+10X^3+X^2+10X+11$. These tests rule out every irreducible factor of degree at most four because a degree-$j$ irreducible divides $X^{23^j}-X$. Any reducible octic has such a factor. Thus reduction proves irreducibility over $\mathbb Q$ by Gauss's lemma, and the group acts transitively.
+
+Modulo $5$ the factorization is
+
+```math
+F=3(X+1)(X^2+X+1)(X^5-2X^4+2X^3-X^2+2X+1).
+```
+
+The quadratic has nonsquare discriminant $2$ modulo $5$. For the quintic $k$, reduction gives $X^{25}\equiv-2X^4+2X^2-2X-2\pmod k$ and the Euclidean algorithm gives $\gcd(k,X^{25}-X)=1$. This excludes degrees one and two, so the quintic is irreducible. All factors are distinct. By the Frobenius cycle-type theorem for square-free reductions at primes not dividing the leading coefficient, the Galois group contains an element of type $(1,2,5)$. Its fifth power is a transposition and its square a five-cycle.
+
+A transitive subgroup of $S_8$ containing a five-cycle is primitive. Indeed any nontrivial block system would have either two blocks of four or four blocks of two. The five-cycle must act trivially on the set of blocks, since neither $S_2$ nor $S_4$ has an element of order five. It would then have to preserve each block, impossible for an orbit of size five.
+
+Finally form a graph on the eight letters whose edges are the transpositions conjugate in the group to the one just obtained. The group permutes the connected components, so primitivity and the existence of an edge force the graph to be connected. Edge transpositions of a connected graph generate the full symmetric group, since successive conjugations along a path produce the transposition of its endpoints. Hence the Galois group is $S_8$.
