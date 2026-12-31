@@ -1,17 +1,15 @@
 ## Scope
 
-Linked issue, volume, stage, and base commit
+Volume, stage, issue if applicable, and base commit
 
-## Coverage
+## Source and changes
 
-- Automated checks and scope
-- Physical source pages inspected visually
+| English LaTeX path | Section or problem label | Change | Result or unresolved issue |
+| --- | --- | --- | --- |
 
-| Source page | Output page | File | Before → After | Evidence from original | Status (fixed / open / printed) |
-| --- | --- | --- | --- | --- | --- |
+## Verification and handoff
 
-## Verification
-
-- Two-pass build and second-pass warnings
-- Changed pages, table of contents, and bookmarks
-- Skipped checks, open questions, and handoff
+- Solution links, numbering, subparts, indexes and totals
+- For TeX changes only, two-pass build, warnings, bookmarks and rendered pages checked
+- Progress CSV and regenerated Markdown
+- Remaining questions, skipped checks and next exercise

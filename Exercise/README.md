@@ -2,7 +2,7 @@
 
 English exercise statements are in the chapter sources. The volume directories here are placeholders for the future Markdown archive.
 
-The first extraction produced **76,464 nonempty TeX fragments across 290 volumes**. Another 14 volumes yielded no fragments. Check the originals before concluding that those books contain no exercises.
+The first extraction produced **76,464 nonempty TeX fragments across 290 volumes**. Another 14 volumes yielded no fragments. Check the current LaTeX chapters before concluding that those books contain no exercises.
 
 ## Read the [coverage report](coverage.csv)
 
@@ -23,6 +23,6 @@ Fragment counts alone cannot establish the number of distinct problems.
 
 - **GTM009** — Problem 5 spans physical pages 43–44 and files `ch03-ex037` and `ch03-ex038`. Keep parts (a) through (d) together.
 - **GTM019** — The 253 fragments include 250 numbered problems and three examples. Reviewers matched each numbered problem to its hint and solution.
-- **GTM146** — The versions of `ch06-s031` differ. Check the original page before archiving.
+- **GTM146** — The versions of `ch06-s031` differ. Check the current LaTeX file before archiving.
 
-Follow the [contributor guide](../AGENTS.md) for assignments and file paths. Join fragments by original problem number, separate examples from exercises, and never supply missing answers.
+Follow the [contributor guide](../AGENTS.md) for assignments and file paths. Join fragments by LaTeX problem number, separate examples from exercises, and never supply missing answers.

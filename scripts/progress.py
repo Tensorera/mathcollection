@@ -7,7 +7,7 @@ from collections import Counter
 
 ICONS = {"pending": "⬜", "active": "🔵", "partial": "🟡", "done": "✅",
          "blocked": "🔴", "na": "➖", "paused": "⏸️"}
-STAGES = {"typesetting": "Typesetting", "astra": "Astra (local)",
+STAGES = {"typesetting": "Typesetting", "astra": "Sampled review",
           "proofreading": "Proofreading on main", "exercises": "Exercise extraction",
           "solutions": "Solutions", "translation": "Chinese translation"}
 STATES = {"compiled": "done", "waiting": "pending", "reviewing": "active",
@@ -29,9 +29,9 @@ def render(rows):
         detail = " | ".join(str(counts[k]) for k in ("active","partial","pending","blocked","paused","na"))
         lines.append(f"| {label} | {counts['done']} / {n} | {pct} | {detail} |")
     lines += ["", "## Volumes", "",
-              "**Astra** tracks the local review pass and rebuild. It includes targeted visual sampling. **Proofreading** tracks revisions merged into this repository. A local check mark alone does not mean the public files have changed.",
-              "", "**Exercises** starts at partial where local fragments exist. A zero extraction count stays pending until someone checks the original. **Solutions** tracks separate solution work. The presence of printed answers alone does not complete this stage.",
-              "", "The owner column shows active Astra work alongside contributor assignments. Check the issue before claiming a task. Blank assignments do not automatically make a volume available.",
+              "**Astra** records the historical sampled review. **Proofreading** tracks integration. Use [the cloud handoff](HANDOFF.md) and the current English LaTeX to continue.",
+              "", "**Exercises** starts at partial where local fragments exist. A zero extraction count stays pending until someone checks the LaTeX chapters. **Solutions** tracks separate solution work. The presence of printed answers alone does not complete this stage.",
+              "", "Check existing work, contributor assignments and open PRs before claiming a task.",
               "", "| ID | Title | Typesetting | Astra | Proofreading | Exercises | Solutions | Translation | Assigned to |",
               "| --- | --- | :---: | :---: | :---: | :---: | :---: | :---: | --- |"]
     for row in rows:
