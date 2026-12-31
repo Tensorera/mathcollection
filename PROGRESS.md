@@ -12,7 +12,7 @@
 | Astra (local) | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Proofreading on main | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
-| Solutions | 29 / 304 | 9.5% | 0 | 11 | 264 | 0 | 0 | 0 |
+| Solutions | 30 / 304 | 9.9% | 0 | 11 | 263 | 0 | 0 | 0 |
 | Chinese translation | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 
 ## Volumes
@@ -34,7 +34,7 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM007](ConvertedLatex%28EN%29/GTM007/) | A course in arithmetic | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | — |
 | [GTM008](ConvertedLatex%28EN%29/GTM008/) | Axiomatic Set Theory | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM009](ConvertedLatex%28EN%29/GTM009/) | Introduction to Lie Algebras and Representation Theory | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
-| [GTM010](ConvertedLatex%28EN%29/GTM010/) | A Course in Simple-Homotopy Theory | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
+| [GTM010](ConvertedLatex%28EN%29/GTM010/) | A Course in Simple-Homotopy Theory | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM011](ConvertedLatex%28EN%29/GTM011/) | Functions of One Complex Variable I | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM012](ConvertedLatex%28EN%29/GTM012/) | Advanced Mathematical Analysis | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM013](ConvertedLatex%28EN%29/GTM013/) | Rings and Categories of Modules | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |

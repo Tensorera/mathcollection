@@ -44,7 +44,8 @@ Worked solutions to exercises of the volumes in this repository. They are origin
 | [GTM145](GTM145/README.md) | Homology Theory | 83 | 83 | 0 | 0 | 0 | — |
 | [GTM215](GTM215/README.md) | Algebraic Functions and Projective Curves | 51 | 51 | 0 | 0 | 0 | — |
 | [GTM164](GTM164/README.md) | Additive Number Theory | 96 | 96 | 0 | 0 | 0 | — |
-| **Total** | | 4469 | 4410 | 42 | 0 | 17 | 159 |
+| [GTM010](GTM010/README.md) | A Course in Simple-Homotopy Theory | 27 | 27 | 0 | 0 | 0 | — |
+| **Total** | | 4496 | 4437 | 42 | 0 | 17 | 159 |
 
 ## Layout
 
