@@ -1,38 +1,91 @@
-# GTM172 · Classical Topics in Complex Function Theory
+# GTM172
 
-Partial submission covering the first 32 items. Each file links to the source. Author-reported statuses await independent review.
+84 solved, 3 partial.
 
-| Item | Status |
-| --- | --- |
-| [GTM172-ch01-s01-ex01](ch01/s01/GTM172-ch01-s01-ex01.markdown) | Solved |
-| [GTM172-ch01-s02-ex01](ch01/s02/GTM172-ch01-s02-ex01.markdown) | Solved |
-| [GTM172-ch01-s02-ex02](ch01/s02/GTM172-ch01-s02-ex02.markdown) | Solved |
-| [GTM172-ch01-s02-ex03](ch01/s02/GTM172-ch01-s02-ex03.markdown) | Solved |
-| [GTM172-ch01-s03-ex01](ch01/s03/GTM172-ch01-s03-ex01.markdown) | Solved |
-| [GTM172-ch01-s03-ex02](ch01/s03/GTM172-ch01-s03-ex02.markdown) | Solved |
-| [GTM172-ch01-s03-ex03](ch01/s03/GTM172-ch01-s03-ex03.markdown) | Solved |
-| [GTM172-ch01-s03-ex04](ch01/s03/GTM172-ch01-s03-ex04.markdown) | Solved |
-| [GTM172-ch01-s04-ex01](ch01/s04/GTM172-ch01-s04-ex01.markdown) | Partial |
-| [GTM172-ch02-s01-ex01](ch02/s01/GTM172-ch02-s01-ex01.markdown) | Solved |
-| [GTM172-ch02-s01-ex02](ch02/s01/GTM172-ch02-s01-ex02.markdown) | Solved |
-| [GTM172-ch02-s02-ex01](ch02/s02/GTM172-ch02-s02-ex01.markdown) | Solved |
-| [GTM172-ch02-s02-ex02](ch02/s02/GTM172-ch02-s02-ex02.markdown) | Solved |
-| [GTM172-ch02-s02-ex03](ch02/s02/GTM172-ch02-s02-ex03.markdown) | Solved |
-| [GTM172-ch02-s02-ex04](ch02/s02/GTM172-ch02-s02-ex04.markdown) | Solved |
-| [GTM172-ch02-s02-ex05](ch02/s02/GTM172-ch02-s02-ex05.markdown) | Solved |
-| [GTM172-ch02-s02-ex06](ch02/s02/GTM172-ch02-s02-ex06.markdown) | Partial |
-| [GTM172-ch02-s03-ex01](ch02/s03/GTM172-ch02-s03-ex01.markdown) | Solved |
-| [GTM172-ch02-s03-ex02](ch02/s03/GTM172-ch02-s03-ex02.markdown) | Partial |
-| [GTM172-ch02-s05-ex01](ch02/s05/GTM172-ch02-s05-ex01.markdown) | Solved |
-| [GTM172-ch02-s05-ex02](ch02/s05/GTM172-ch02-s05-ex02.markdown) | Solved |
-| [GTM172-ch03-s02-ex01](ch03/s02/GTM172-ch03-s02-ex01.markdown) | Solved |
-| [GTM172-ch04-s02-ex01](ch04/s02/GTM172-ch04-s02-ex01.markdown) | Solved |
-| [GTM172-ch04-s02-ex02](ch04/s02/GTM172-ch04-s02-ex02.markdown) | Solved |
-| [GTM172-ch05-s02-ex01](ch05/s02/GTM172-ch05-s02-ex01.markdown) | Solved |
-| [GTM172-ch05-s02-ex02](ch05/s02/GTM172-ch05-s02-ex02.markdown) | Solved |
-| [GTM172-ch05-s02-ex03](ch05/s02/GTM172-ch05-s02-ex03.markdown) | Solved |
-| [GTM172-ch06-s02-ex01](ch06/s02/GTM172-ch06-s02-ex01.markdown) | Solved |
-| [GTM172-ch06-s03-ex01](ch06/s03/GTM172-ch06-s03-ex01.markdown) | Solved |
-| [GTM172-ch06-s03-ex02](ch06/s03/GTM172-ch06-s03-ex02.markdown) | Solved |
-| [GTM172-ch06-s03-ex03](ch06/s03/GTM172-ch06-s03-ex03.markdown) | Solved |
-| [GTM172-ch06-s03-ex04](ch06/s03/GTM172-ch06-s03-ex04.markdown) | Solved |
+- [Chapter 1, §1.1, Exercises a), b)](ch01/s01/GTM172-ch01-s01-ex01.markdown) — Solved
+- [Chapter 1, §2.1, Exercise 1)](ch01/s02/GTM172-ch01-s02-ex01.markdown) — Solved
+- [Chapter 1, §2.1, Exercise 2)](ch01/s02/GTM172-ch01-s02-ex02.markdown) — Solved
+- [Chapter 1, §2.2, Exercise](ch01/s02/GTM172-ch01-s02-ex03.markdown) — Solved
+- [Chapter 1, §2.3, Exercise (compact convergence)](ch01/s02/GTM172-ch01-s02-ex04.markdown) — Solved
+- [Chapter 1, §3.1, Exercise 1)](ch01/s03/GTM172-ch01-s03-ex01.markdown) — Solved
+- [Chapter 1, §3.1, Exercise 2)](ch01/s03/GTM172-ch01-s03-ex02.markdown) — Solved
+- [Chapter 1, §3.1, Exercise 3)](ch01/s03/GTM172-ch01-s03-ex03.markdown) — Solved
+- [Chapter 1, §3.1, Exercise 4)](ch01/s03/GTM172-ch01-s03-ex04.markdown) — Solved
+- [Chapter 1, §4.3, Exercises a), b)](ch01/s04/GTM172-ch01-s04-ex01.markdown) — Partial
+- [Chapter 1, §5.2, Exercise (3′)](ch01/s05/GTM172-ch01-s05-ex01.markdown) — Solved
+- [Chapter 1, §5.2, Exercise (5)](ch01/s05/GTM172-ch01-s05-ex02.markdown) — Solved
+- [Chapter 2, §1.1, Exercise (Pringsheim 1915)](ch02/s01/GTM172-ch02-s01-ex01.markdown) — Solved
+- [Chapter 2, §1.2, Exercise (Weierstrass, 1876)](ch02/s01/GTM172-ch02-s01-ex02.markdown) — Solved
+- [Chapter 2, §2.1, Exercise 1)](ch02/s02/GTM172-ch02-s02-ex01.markdown) — Solved
+- [Chapter 2, §2.1, Exercise 2)](ch02/s02/GTM172-ch02-s02-ex02.markdown) — Solved
+- [Chapter 2, §2.3, Exercise](ch02/s02/GTM172-ch02-s02-ex03.markdown) — Solved
+- [Chapter 2, §2.5, Exercise 1)](ch02/s02/GTM172-ch02-s02-ex04.markdown) — Solved
+- [Chapter 2, §2.5, Exercise 2)](ch02/s02/GTM172-ch02-s02-ex05.markdown) — Solved
+- [Chapter 2, §2.5, Exercise 3)](ch02/s02/GTM172-ch02-s02-ex06.markdown) — Partial
+- [Chapter 2, §2.4, Exercise (functional equation question)](ch02/s02/GTM172-ch02-s02-ex07.markdown) — Solved
+- [Chapter 2, §3.3*, Exercise 1)](ch02/s03/GTM172-ch02-s03-ex01.markdown) — Solved
+- [Chapter 2, §3.3*, Exercise 2)](ch02/s03/GTM172-ch02-s03-ex02.markdown) — Partial
+- [Chapter 2, §5.2, Exercise 1)](ch02/s05/GTM172-ch02-s05-ex01.markdown) — Solved
+- [Chapter 2, §5.2, Exercise 2)](ch02/s05/GTM172-ch02-s05-ex02.markdown) — Solved
+- [Chapter 3, §1.1, Exercise (principal divisors and prescribed zeros)](ch03/s01/GTM172-ch03-s01-ex01.markdown) — Solved
+- [Chapter 3, §2.2, Exercises a), b)](ch03/s02/GTM172-ch03-s02-ex01.markdown) — Solved
+- [Chapter 3, §2.1, Exercise (logarithmic subsequence)](ch03/s02/GTM172-ch03-s02-ex02.markdown) — Solved
+- [Chapter 4, §2.1, Exercise 1)](ch04/s02/GTM172-ch04-s02-ex01.markdown) — Solved
+- [Chapter 4, §2.1, Exercise 2)](ch04/s02/GTM172-ch04-s02-ex02.markdown) — Solved
+- [Chapter 4, §3.4, Exercise (Blaschke products)](ch04/s03/GTM172-ch04-s03-ex01.markdown) — Solved
+- [Chapter 5, §2.2, Exercises a), b), c)](ch05/s02/GTM172-ch05-s02-ex01.markdown) — Solved
+- [Chapter 5, §2.3, Exercise](ch05/s02/GTM172-ch05-s02-ex02.markdown) — Solved
+- [Chapter 5, §2.4, Exercise](ch05/s02/GTM172-ch05-s02-ex03.markdown) — Solved
+- [Chapter 5, §2.1, Exercise (maximal disk)](ch05/s02/GTM172-ch05-s02-ex04.markdown) — Solved
+- [Chapter 5, §2.4, Exercise (meromorphy)](ch05/s02/GTM172-ch05-s02-ex05.markdown) — Solved
+- [Chapter 6, §1.1, Exercise (prescribed principal parts)](ch06/s01/GTM172-ch06-s01-ex01.markdown) — Solved
+- [Chapter 6, §2.3, Exercise](ch06/s02/GTM172-ch06-s02-ex01.markdown) — Solved
+- [Chapter 6, §2.2, Exercise (inversion argument)](ch06/s02/GTM172-ch06-s02-ex02.markdown) — Solved
+- [Chapter 6, §3.1, Exercise](ch06/s03/GTM172-ch06-s03-ex01.markdown) — Solved
+- [Chapter 6, §3.2, Exercise](ch06/s03/GTM172-ch06-s03-ex02.markdown) — Solved
+- [Chapter 6, §3.3, Exercise](ch06/s03/GTM172-ch06-s03-ex03.markdown) — Solved
+- [Chapter 6, §3.4, Exercise](ch06/s03/GTM172-ch06-s03-ex04.markdown) — Solved
+- [Chapter 6, §3.5, Exercise (corollary)](ch06/s03/GTM172-ch06-s03-ex05.markdown) — Solved
+- [Chapter 7, §2.4*, Exercise 1.](ch07/s02/GTM172-ch07-s02-ex01.markdown) — Solved
+- [Chapter 7, §2.4*, Exercise 2)](ch07/s02/GTM172-ch07-s02-ex02.markdown) — Solved
+- [Chapter 7, §3.2, Exercise (derivative series)](ch07/s03/GTM172-ch07-s03-ex01.markdown) — Solved
+- [Chapter 7, §5, Exercise (remark on (1))](ch07/s05/GTM172-ch07-s05-ex01.markdown) — Solved
+- [Chapter 8, §2.3, Exercise (3)](ch08/s02/GTM172-ch08-s02-ex01.markdown) — Solved
+- [Chapter 8 Appendix, §3.2, Exercise ((1))](ch08/s03/GTM172-ch08-s03-ex01.markdown) — Solved
+- [Chapter 8 Appendix, §3.2, Exercise (Carathéodory formula)](ch08/s03/GTM172-ch08-s03-ex02.markdown) — Solved
+- [Chapter 8 Appendix, §3.2, Exercise (Cartan normalization)](ch08/s03/GTM172-ch08-s03-ex03.markdown) — Solved
+- [Chapter 8, §4.3*, Exercise 1)](ch08/s04/GTM172-ch08-s04-ex01.markdown) — Solved
+- [Chapter 8, §4.3*, Exercise 2)](ch08/s04/GTM172-ch08-s04-ex02.markdown) — Solved
+- [Chapter 8, §4.3*, Exercise 3)](ch08/s04/GTM172-ch08-s04-ex03.markdown) — Solved
+- [Chapter 8, §4.2, Exercise (same direction)](ch08/s04/GTM172-ch08-s04-ex04.markdown) — Solved
+- [Chapter 9, §1.2, Exercise (degenerate case)](ch09/s01/GTM172-ch09-s01-ex01.markdown) — Solved
+- [Chapter 9, §2.1, Exercise (iteration example)](ch09/s02/GTM172-ch09-s02-ex01.markdown) — Solved
+- [Chapter 9, §2.2, Exercise 1)](ch09/s02/GTM172-ch09-s02-ex02.markdown) — Solved
+- [Chapter 9, §2.2, Exercise 2)](ch09/s02/GTM172-ch09-s02-ex03.markdown) — Solved
+- [Chapter 9, §3, Exercise (finite entire maps)](ch09/s03/GTM172-ch09-s03-ex01.markdown) — Solved
+- [Chapter 9, §3.4, Exercise (punctured disk)](ch09/s03/GTM172-ch09-s03-ex02.markdown) — Solved
+- [Chapter 9, §3.4, Exercise (exterior and punctured plane)](ch09/s03/GTM172-ch09-s03-ex03.markdown) — Solved
+- [Chapter 9, §3.5, Exercise (finite outer radii)](ch09/s03/GTM172-ch09-s03-ex04.markdown) — Solved
+- [Chapter 9, §3.5, Exercise (remaining cases)](ch09/s03/GTM172-ch09-s03-ex05.markdown) — Solved
+- [Chapter 9, §4.4, Exercise (mapping degree)](ch09/s04/GTM172-ch09-s04-ex01.markdown) — Solved
+- [Chapter 10, §1.1, Exercise (image radius)](ch10/s01/GTM172-ch10-s01-ex01.markdown) — Solved
+- [Chapter 10, §1.3*, Exercise (Extremal problem)](ch10/s01/GTM172-ch10-s01-ex02.markdown) — Solved
+- [Chapter 10, §2.2, Exercise 1)](ch10/s02/GTM172-ch10-s02-ex01.markdown) — Solved
+- [Chapter 10, §2.2, Exercise 2)](ch10/s02/GTM172-ch10-s02-ex02.markdown) — Solved
+- [Chapter 10, §2.2, Exercise (equivalence in the remark)](ch10/s02/GTM172-ch10-s02-ex03.markdown) — Solved
+- [Chapter 10, §2.3, Exercise (fixed point)](ch10/s02/GTM172-ch10-s02-ex04.markdown) — Solved
+- [Chapter 10, §3.3, Exercise 1)](ch10/s03/GTM172-ch10-s03-ex01.markdown) — Solved
+- [Chapter 10, §3.3, Exercise 2)](ch10/s03/GTM172-ch10-s03-ex02.markdown) — Solved
+- [Chapter 10, §4.1, Exercise (sharpened theorem)](ch10/s04/GTM172-ch10-s04-ex01.markdown) — Solved
+- [Chapter 11, Introduction, Exercise (introductory questions)](ch11/s00/GTM172-ch11-s00-ex01.markdown) — Solved
+- [Chapter 11, §1.2, Exercise (footnote 1)](ch11/s01/GTM172-ch11-s01-ex01.markdown) — Solved
+- [Chapter 11, §2.7, Exercise (Fabry series)](ch11/s02/GTM172-ch11-s02-ex01.markdown) — Solved
+- [Chapter 12, Introduction, Exercise (introductory footnote 1)](ch12/s00/GTM172-ch12-s00-ex01.markdown) — Solved
+- [Chapter 12, Introduction, Exercise (approximation question)](ch12/s00/GTM172-ch12-s00-ex02.markdown) — Solved
+- [Chapter 12, §1.3, Exercise (footnote 4)](ch12/s01/GTM172-ch12-s01-ex01.markdown) — Solved
+- [Chapter 12, §2, Exercise (algebra property)](ch12/s02/GTM172-ch12-s02-ex01.markdown) — Solved
+- [Chapter 12, §2.3, Exercise (necessary condition)](ch12/s02/GTM172-ch12-s02-ex02.markdown) — Solved
+- [Chapter 12, §3.1, Exercise (pointwise approximation)](ch12/s03/GTM172-ch12-s03-ex01.markdown) — Solved
+- [Chapter 13, §1, Exercise (compact exhaustion)](ch13/s01/GTM172-ch13-s01-ex01.markdown) — Solved
+- [Chapter 13, §1, Exercise (Cantor examples)](ch13/s01/GTM172-ch13-s01-ex02.markdown) — Solved
+- [Chapter 13, §2.4, Exercise (unbounded examples)](ch13/s02/GTM172-ch13-s02-ex01.markdown) — Solved

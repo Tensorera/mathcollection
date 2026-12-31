@@ -1,0 +1,12 @@
+# GTM027 · Chapter 6 · R
+
+- **Statement:** [ch06-ex01-problems.tex, R](../../../../ConvertedLatex%28EN%29/GTM027/chapters/ch06-ex01-problems.tex)
+- **Status:** Solved
+
+(a) In $H\times G$ use the closed subgroup relation $R$ given by the transposed graph of $f$ or the graph of $g$. In both cases the hypothesis is that $\overline{R[V]}$ is an identity neighborhood for every identity neighborhood $V$ in $H$ (the starred line must index by neighborhoods in $H$).
+
+Choose a compatible right-invariant metric on $H$ by group metrization, complete by the right uniformity hypothesis. Given $V$, choose open identity balls $V_n$ with radii summing to less than a ball radius inside $V$. For $x\in\overline{R[V_1]}$ we show $x\in R[V]$. The target $G$ need not be first countable, so retain closure at every step. Starting with $(h_0,y_0)=(e,e)$, suppose $xy_{n-1}^{-1}\in\overline{R[V_n]}$. Choose $(v,z)\in R$ with $v\in V_n$ and $xy_{n-1}^{-1}z^{-1}\in\overline{R[V_{n+1}]}$, possible by the neighborhood hypothesis and continuity. Put $(h_n,y_n)=(vh_{n-1},zy_{n-1})$. Then $h_n$ converges to $h\in V$ by the summable right-invariant distance bounds. Although $y_n$ need not converge, $(h,x)$ is in the graph closure. Indeed given a rectangle about it, take $n$ so late that $V_{n+1}h_n$ lies in the first side. Since $x\in\overline{R[V_{n+1}]y_n}$, some related pair obtained by left multiplication meets the rectangle. Closedness finishes. Thus $R[V]$ is a neighborhood, giving continuity or openness by translation.
+
+(b) Choose open $W$ at identity with $W^{-1}W\subseteq V$. Lindelöf metrizable $H$ is second countable (countable subcovers by balls of radii $1/n$), so $f[G]$ is Lindelöf and covered by countably many translates of $W$ centered there. Pulling back covers $G$ by translates of $f^{-1}[W]$. For surjective $g$ cover $H$ similarly and map forward. In either case $G$ is covered by translates of $R[W]$, so nonmeagerness forces its closure to have interior. The inverse-product of this closure with itself is an identity neighborhood contained by continuity in $\overline{R[V]}$. In the linear case use $H=\bigcup_{n\ge1}nW$ by scalar continuity, giving a cover by homeomorphic dilates of $R[W]$ instead, with the same conclusion.
+
+(c) Choose a compact neighborhood $K\subseteq V$ by local compactness and regularity. Then $R[K]$ is closed by 6.A and hence already a neighborhood by hypothesis. Translate as above.

@@ -1,0 +1,200 @@
+# GTM003
+
+Solved 191, Partial 0, Not solved 0, No problem posed 0
+
+## Chapter exercises
+
+- [Chapter 1, Exercise 1](ch01/s00/GTM003-ch01-s00-ex01.markdown) — Solved
+- [Chapter 1, Exercise 2](ch01/s00/GTM003-ch01-s00-ex02.markdown) — Solved
+- [Chapter 1, Exercise 3](ch01/s00/GTM003-ch01-s00-ex03.markdown) — Solved
+- [Chapter 1, Exercise 4](ch01/s00/GTM003-ch01-s00-ex04.markdown) — Solved
+- [Chapter 1, Exercise 5](ch01/s00/GTM003-ch01-s00-ex05.markdown) — Solved
+- [Chapter 1, Exercise 6](ch01/s00/GTM003-ch01-s00-ex06.markdown) — Solved
+- [Chapter 1, Exercise 7](ch01/s00/GTM003-ch01-s00-ex07.markdown) — Solved
+- [Chapter 1, Exercise 8](ch01/s00/GTM003-ch01-s00-ex08.markdown) — Solved
+- [Chapter 1, Exercise 9](ch01/s00/GTM003-ch01-s00-ex09.markdown) — Solved
+- [Chapter 1, Exercise 10](ch01/s00/GTM003-ch01-s00-ex10.markdown) — Solved
+- [Chapter 1, Exercise 11](ch01/s00/GTM003-ch01-s00-ex11.markdown) — Solved
+- [Chapter 1, Exercise 12](ch01/s00/GTM003-ch01-s00-ex12.markdown) — Solved
+- [Chapter 1, Exercise 13](ch01/s00/GTM003-ch01-s00-ex13.markdown) — Solved
+- [Chapter 1, Exercise 14](ch01/s00/GTM003-ch01-s00-ex14.markdown) — Solved
+- [Chapter 1, Exercise 15](ch01/s00/GTM003-ch01-s00-ex15.markdown) — Solved
+- [Chapter 1, Exercise 16](ch01/s00/GTM003-ch01-s00-ex16.markdown) — Solved
+- [Chapter 1, Exercise 17](ch01/s00/GTM003-ch01-s00-ex17.markdown) — Solved
+- [Chapter 1, Exercise 18](ch01/s00/GTM003-ch01-s00-ex18.markdown) — Solved
+- [Chapter 2, Exercise 1](ch02/s00/GTM003-ch02-s00-ex01.markdown) — Solved
+- [Chapter 2, Exercise 2](ch02/s00/GTM003-ch02-s00-ex02.markdown) — Solved
+- [Chapter 2, Exercise 3](ch02/s00/GTM003-ch02-s00-ex03.markdown) — Solved
+- [Chapter 2, Exercise 4](ch02/s00/GTM003-ch02-s00-ex04.markdown) — Solved
+- [Chapter 2, Exercise 5](ch02/s00/GTM003-ch02-s00-ex05.markdown) — Solved
+- [Chapter 2, Exercise 6](ch02/s00/GTM003-ch02-s00-ex06.markdown) — Solved
+- [Chapter 2, Exercise 7](ch02/s00/GTM003-ch02-s00-ex07.markdown) — Solved
+- [Chapter 2, Exercise 8](ch02/s00/GTM003-ch02-s00-ex08.markdown) — Solved
+- [Chapter 2, Exercise 9](ch02/s00/GTM003-ch02-s00-ex09.markdown) — Solved
+- [Chapter 2, Exercise 10](ch02/s00/GTM003-ch02-s00-ex10.markdown) — Solved
+- [Chapter 2, Exercise 11](ch02/s00/GTM003-ch02-s00-ex11.markdown) — Solved
+- [Chapter 2, Exercise 12](ch02/s00/GTM003-ch02-s00-ex12.markdown) — Solved
+- [Chapter 2, Exercise 13](ch02/s00/GTM003-ch02-s00-ex13.markdown) — Solved
+- [Chapter 2, Exercise 14](ch02/s00/GTM003-ch02-s00-ex14.markdown) — Solved
+- [Chapter 2, Exercise 15](ch02/s00/GTM003-ch02-s00-ex15.markdown) — Solved
+- [Chapter 2, Exercise 16](ch02/s00/GTM003-ch02-s00-ex16.markdown) — Solved
+- [Chapter 2, Exercise 17](ch02/s00/GTM003-ch02-s00-ex17.markdown) — Solved
+- [Chapter 2, Exercise 18](ch02/s00/GTM003-ch02-s00-ex18.markdown) — Solved
+- [Chapter 2, Exercise 19](ch02/s00/GTM003-ch02-s00-ex19.markdown) — Solved
+- [Chapter 2, Exercise 20](ch02/s00/GTM003-ch02-s00-ex20.markdown) — Solved
+- [Chapter 2, Exercise 21](ch02/s00/GTM003-ch02-s00-ex21.markdown) — Solved
+- [Chapter 2, Exercise 22](ch02/s00/GTM003-ch02-s00-ex22.markdown) — Solved
+- [Chapter 2, Exercise 23](ch02/s00/GTM003-ch02-s00-ex23.markdown) — Solved
+- [Chapter 2, Exercise 24](ch02/s00/GTM003-ch02-s00-ex24.markdown) — Solved
+- [Chapter 2, Exercise 25](ch02/s00/GTM003-ch02-s00-ex25.markdown) — Solved
+- [Chapter 2, Exercise 26](ch02/s00/GTM003-ch02-s00-ex26.markdown) — Solved
+- [Chapter 2, Exercise 27](ch02/s00/GTM003-ch02-s00-ex27.markdown) — Solved
+- [Chapter 2, Exercise 28](ch02/s00/GTM003-ch02-s00-ex28.markdown) — Solved
+- [Chapter 2, Exercise 29](ch02/s00/GTM003-ch02-s00-ex29.markdown) — Solved
+- [Chapter 2, Exercise 30](ch02/s00/GTM003-ch02-s00-ex30.markdown) — Solved
+- [Chapter 3, Exercise 1](ch03/s00/GTM003-ch03-s00-ex01.markdown) — Solved
+- [Chapter 3, Exercise 2](ch03/s00/GTM003-ch03-s00-ex02.markdown) — Solved
+- [Chapter 3, Exercise 3](ch03/s00/GTM003-ch03-s00-ex03.markdown) — Solved
+- [Chapter 3, Exercise 4](ch03/s00/GTM003-ch03-s00-ex04.markdown) — Solved
+- [Chapter 3, Exercise 5](ch03/s00/GTM003-ch03-s00-ex05.markdown) — Solved
+- [Chapter 3, Exercise 6](ch03/s00/GTM003-ch03-s00-ex06.markdown) — Solved
+- [Chapter 3, Exercise 7](ch03/s00/GTM003-ch03-s00-ex07.markdown) — Solved
+- [Chapter 3, Exercise 8](ch03/s00/GTM003-ch03-s00-ex08.markdown) — Solved
+- [Chapter 3, Exercise 9](ch03/s00/GTM003-ch03-s00-ex09.markdown) — Solved
+- [Chapter 3, Exercise 10](ch03/s00/GTM003-ch03-s00-ex10.markdown) — Solved
+- [Chapter 3, Exercise 11](ch03/s00/GTM003-ch03-s00-ex11.markdown) — Solved
+- [Chapter 3, Exercise 12](ch03/s00/GTM003-ch03-s00-ex12.markdown) — Solved
+- [Chapter 3, Exercise 13](ch03/s00/GTM003-ch03-s00-ex13.markdown) — Solved
+- [Chapter 3, Exercise 14](ch03/s00/GTM003-ch03-s00-ex14.markdown) — Solved
+- [Chapter 3, Exercise 15](ch03/s00/GTM003-ch03-s00-ex15.markdown) — Solved
+- [Chapter 3, Exercise 16](ch03/s00/GTM003-ch03-s00-ex16.markdown) — Solved
+- [Chapter 3, Exercise 17](ch03/s00/GTM003-ch03-s00-ex17.markdown) — Solved
+- [Chapter 3, Exercise 18](ch03/s00/GTM003-ch03-s00-ex18.markdown) — Solved
+- [Chapter 3, Exercise 19](ch03/s00/GTM003-ch03-s00-ex19.markdown) — Solved
+- [Chapter 3, Exercise 20](ch03/s00/GTM003-ch03-s00-ex20.markdown) — Solved
+- [Chapter 3, Exercise 21](ch03/s00/GTM003-ch03-s00-ex21.markdown) — Solved
+- [Chapter 3, Exercise 22](ch03/s00/GTM003-ch03-s00-ex22.markdown) — Solved
+- [Chapter 3, Exercise 23](ch03/s00/GTM003-ch03-s00-ex23.markdown) — Solved
+- [Chapter 3, Exercise 24](ch03/s00/GTM003-ch03-s00-ex24.markdown) — Solved
+- [Chapter 3, Exercise 25](ch03/s00/GTM003-ch03-s00-ex25.markdown) — Solved
+- [Chapter 3, Exercise 26](ch03/s00/GTM003-ch03-s00-ex26.markdown) — Solved
+- [Chapter 3, Exercise 27](ch03/s00/GTM003-ch03-s00-ex27.markdown) — Solved
+- [Chapter 4, Exercise 1](ch04/s00/GTM003-ch04-s00-ex01.markdown) — Solved
+- [Chapter 4, Exercise 2](ch04/s00/GTM003-ch04-s00-ex02.markdown) — Solved
+- [Chapter 4, Exercise 3](ch04/s00/GTM003-ch04-s00-ex03.markdown) — Solved
+- [Chapter 4, Exercise 4](ch04/s00/GTM003-ch04-s00-ex04.markdown) — Solved
+- [Chapter 4, Exercise 5](ch04/s00/GTM003-ch04-s00-ex05.markdown) — Solved
+- [Chapter 4, Exercise 6](ch04/s00/GTM003-ch04-s00-ex06.markdown) — Solved
+- [Chapter 4, Exercise 7](ch04/s00/GTM003-ch04-s00-ex07.markdown) — Solved
+- [Chapter 4, Exercise 8](ch04/s00/GTM003-ch04-s00-ex08.markdown) — Solved
+- [Chapter 4, Exercise 9](ch04/s00/GTM003-ch04-s00-ex09.markdown) — Solved
+- [Chapter 4, Exercise 10](ch04/s00/GTM003-ch04-s00-ex10.markdown) — Solved
+- [Chapter 4, Exercise 11](ch04/s00/GTM003-ch04-s00-ex11.markdown) — Solved
+- [Chapter 4, Exercise 12](ch04/s00/GTM003-ch04-s00-ex12.markdown) — Solved
+- [Chapter 4, Exercise 13](ch04/s00/GTM003-ch04-s00-ex13.markdown) — Solved
+- [Chapter 4, Exercise 14](ch04/s00/GTM003-ch04-s00-ex14.markdown) — Solved
+- [Chapter 4, Exercise 15](ch04/s00/GTM003-ch04-s00-ex15.markdown) — Solved
+- [Chapter 4, Exercise 16](ch04/s00/GTM003-ch04-s00-ex16.markdown) — Solved
+- [Chapter 4, Exercise 17](ch04/s00/GTM003-ch04-s00-ex17.markdown) — Solved
+- [Chapter 4, Exercise 18](ch04/s00/GTM003-ch04-s00-ex18.markdown) — Solved
+- [Chapter 4, Exercise 19](ch04/s00/GTM003-ch04-s00-ex19.markdown) — Solved
+- [Chapter 4, Exercise 20](ch04/s00/GTM003-ch04-s00-ex20.markdown) — Solved
+- [Chapter 4, Exercise 21](ch04/s00/GTM003-ch04-s00-ex21.markdown) — Solved
+- [Chapter 4, Exercise 22](ch04/s00/GTM003-ch04-s00-ex22.markdown) — Solved
+- [Chapter 4, Exercise 23](ch04/s00/GTM003-ch04-s00-ex23.markdown) — Solved
+- [Chapter 4, Exercise 24](ch04/s00/GTM003-ch04-s00-ex24.markdown) — Solved
+- [Chapter 4, Exercise 25](ch04/s00/GTM003-ch04-s00-ex25.markdown) — Solved
+- [Chapter 4, Exercise 26](ch04/s00/GTM003-ch04-s00-ex26.markdown) — Solved
+- [Chapter 4, Exercise 27](ch04/s00/GTM003-ch04-s00-ex27.markdown) — Solved
+- [Chapter 4, Exercise 28](ch04/s00/GTM003-ch04-s00-ex28.markdown) — Solved
+- [Chapter 4, Exercise 29](ch04/s00/GTM003-ch04-s00-ex29.markdown) — Solved
+- [Chapter 4, Exercise 30](ch04/s00/GTM003-ch04-s00-ex30.markdown) — Solved
+- [Chapter 4, Exercise 31](ch04/s00/GTM003-ch04-s00-ex31.markdown) — Solved
+- [Chapter 4, Exercise 32](ch04/s00/GTM003-ch04-s00-ex32.markdown) — Solved
+- [Chapter 4, Exercise 33](ch04/s00/GTM003-ch04-s00-ex33.markdown) — Solved
+- [Chapter 4, Exercise 34](ch04/s00/GTM003-ch04-s00-ex34.markdown) — Solved
+- [Chapter 4, Exercise 35](ch04/s00/GTM003-ch04-s00-ex35.markdown) — Solved
+- [Chapter 4, Exercise 36](ch04/s00/GTM003-ch04-s00-ex36.markdown) — Solved
+- [Chapter 4, Exercise 37](ch04/s00/GTM003-ch04-s00-ex37.markdown) — Solved
+- [Chapter 4, Exercise 38](ch04/s00/GTM003-ch04-s00-ex38.markdown) — Solved
+- [Chapter 4, Exercise 39](ch04/s00/GTM003-ch04-s00-ex39.markdown) — Solved
+- [Chapter 4, Exercise 40](ch04/s00/GTM003-ch04-s00-ex40.markdown) — Solved
+- [Chapter 5, Exercise 1](ch05/s00/GTM003-ch05-s00-ex01.markdown) — Solved
+- [Chapter 5, Exercise 2](ch05/s00/GTM003-ch05-s00-ex02.markdown) — Solved
+- [Chapter 5, Exercise 3](ch05/s00/GTM003-ch05-s00-ex03.markdown) — Solved
+- [Chapter 5, Exercise 4](ch05/s00/GTM003-ch05-s00-ex04.markdown) — Solved
+- [Chapter 5, Exercise 5](ch05/s00/GTM003-ch05-s00-ex05.markdown) — Solved
+- [Chapter 5, Exercise 6](ch05/s00/GTM003-ch05-s00-ex06.markdown) — Solved
+- [Chapter 5, Exercise 7](ch05/s00/GTM003-ch05-s00-ex07.markdown) — Solved
+- [Chapter 5, Exercise 8](ch05/s00/GTM003-ch05-s00-ex08.markdown) — Solved
+- [Chapter 5, Exercise 9](ch05/s00/GTM003-ch05-s00-ex09.markdown) — Solved
+- [Chapter 5, Exercise 10](ch05/s00/GTM003-ch05-s00-ex10.markdown) — Solved
+- [Chapter 5, Exercise 11](ch05/s00/GTM003-ch05-s00-ex11.markdown) — Solved
+- [Chapter 5, Exercise 12](ch05/s00/GTM003-ch05-s00-ex12.markdown) — Solved
+- [Chapter 5, Exercise 13](ch05/s00/GTM003-ch05-s00-ex13.markdown) — Solved
+- [Chapter 5, Exercise 14](ch05/s00/GTM003-ch05-s00-ex14.markdown) — Solved
+- [Chapter 5, Exercise 15](ch05/s00/GTM003-ch05-s00-ex15.markdown) — Solved
+- [Chapter 5, Exercise 16](ch05/s00/GTM003-ch05-s00-ex16.markdown) — Solved
+- [Chapter 5, Exercise 17](ch05/s00/GTM003-ch05-s00-ex17.markdown) — Solved
+- [Chapter 5, Exercise 18](ch05/s00/GTM003-ch05-s00-ex18.markdown) — Solved
+- [Chapter 5, Exercise 19](ch05/s00/GTM003-ch05-s00-ex19.markdown) — Solved
+- [Chapter 5, Exercise 20](ch05/s00/GTM003-ch05-s00-ex20.markdown) — Solved
+- [Chapter 5, Exercise 21](ch05/s00/GTM003-ch05-s00-ex21.markdown) — Solved
+- [Chapter 5, Exercise 22](ch05/s00/GTM003-ch05-s00-ex22.markdown) — Solved
+- [Chapter 5, Exercise 23](ch05/s00/GTM003-ch05-s00-ex23.markdown) — Solved
+- [Chapter 5, Exercise 24](ch05/s00/GTM003-ch05-s00-ex24.markdown) — Solved
+- [Chapter 5, Exercise 25](ch05/s00/GTM003-ch05-s00-ex25.markdown) — Solved
+- [Chapter 5, Exercise 26](ch05/s00/GTM003-ch05-s00-ex26.markdown) — Solved
+- [Chapter 5, Exercise 27](ch05/s00/GTM003-ch05-s00-ex27.markdown) — Solved
+- [Chapter 6, Exercise 1](ch06/s00/GTM003-ch06-s00-ex01.markdown) — Solved
+- [Chapter 6, Exercise 2](ch06/s00/GTM003-ch06-s00-ex02.markdown) — Solved
+- [Chapter 6, Exercise 3](ch06/s00/GTM003-ch06-s00-ex03.markdown) — Solved
+- [Chapter 6, Exercise 4](ch06/s00/GTM003-ch06-s00-ex04.markdown) — Solved
+- [Chapter 6, Exercise 5](ch06/s00/GTM003-ch06-s00-ex05.markdown) — Solved
+- [Chapter 6, Exercise 6](ch06/s00/GTM003-ch06-s00-ex06.markdown) — Solved
+- [Chapter 6, Exercise 7](ch06/s00/GTM003-ch06-s00-ex07.markdown) — Solved
+- [Chapter 6, Exercise 8](ch06/s00/GTM003-ch06-s00-ex08.markdown) — Solved
+- [Chapter 6, Exercise 9](ch06/s00/GTM003-ch06-s00-ex09.markdown) — Solved
+- [Chapter 6, Exercise 10](ch06/s00/GTM003-ch06-s00-ex10.markdown) — Solved
+- [Chapter 6, Exercise 11](ch06/s00/GTM003-ch06-s00-ex11.markdown) — Solved
+- [Chapter 6, Exercise 12](ch06/s00/GTM003-ch06-s00-ex12.markdown) — Solved
+- [Chapter 6, Exercise 13](ch06/s00/GTM003-ch06-s00-ex13.markdown) — Solved
+- [Chapter 6, Exercise 14](ch06/s00/GTM003-ch06-s00-ex14.markdown) — Solved
+- [Chapter 6, Exercise 15](ch06/s00/GTM003-ch06-s00-ex15.markdown) — Solved
+- [Chapter 6, Exercise 16](ch06/s00/GTM003-ch06-s00-ex16.markdown) — Solved
+- [Chapter 6, Exercise 17](ch06/s00/GTM003-ch06-s00-ex17.markdown) — Solved
+- [Chapter 6, Exercise 18](ch06/s00/GTM003-ch06-s00-ex18.markdown) — Solved
+- [Chapter 6, Exercise 19](ch06/s00/GTM003-ch06-s00-ex19.markdown) — Solved
+- [Chapter 6, Exercise 20](ch06/s00/GTM003-ch06-s00-ex20.markdown) — Solved
+- [Chapter 6, Exercise 21](ch06/s00/GTM003-ch06-s00-ex21.markdown) — Solved
+- [Chapter 6, Exercise 22](ch06/s00/GTM003-ch06-s00-ex22.markdown) — Solved
+- [Chapter 6, Exercise 23](ch06/s00/GTM003-ch06-s00-ex23.markdown) — Solved
+- [Chapter 6, Exercise 24](ch06/s00/GTM003-ch06-s00-ex24.markdown) — Solved
+- [Chapter 6, Exercise 25](ch06/s00/GTM003-ch06-s00-ex25.markdown) — Solved
+- [Chapter 6, Exercise 26](ch06/s00/GTM003-ch06-s00-ex26.markdown) — Solved
+- [Chapter 6, Exercise 27](ch06/s00/GTM003-ch06-s00-ex27.markdown) — Solved
+
+## Embedded exercises
+
+- [Chapter 1, Section 2 product verification](ch01/s02/GTM003-ch01-s02-ex01.markdown) — Solved
+- [Chapter 1, Section 6 product pseudo-norm](ch01/s06/GTM003-ch01-s06-ex01.markdown) — Solved
+- [Chapter 1, Section 7 formula (2)](ch01/s07/GTM003-ch01-s07-ex01.markdown) — Solved
+- [Chapter 2, 1.2 sums and scalar multiples](ch02/s01/GTM003-ch02-s01-ex01.markdown) — Solved
+- [Chapter 2, Section 4 minimum generating cardinality](ch02/s04/GTM003-ch02-s04-ex01.markdown) — Solved
+- [Chapter 2, Section 6 nonseparated inductive topology](ch02/s06/GTM003-ch02-s06-ex01.markdown) — Solved
+- [Chapter 3, Section 1 canonical factorization](ch03/s01/GTM003-ch03-s01-ex01.markdown) — Solved
+- [Chapter 3, Section 5 Hausdorffness of uniform convergence](ch03/s05/GTM003-ch03-s05-ex01.markdown) — Solved
+- [Chapter 4, Polar facts 1.](ch04/s01/GTM003-ch04-s01-ex01.markdown) — Solved
+- [Chapter 4, Polar facts 2.](ch04/s01/GTM003-ch04-s01-ex02.markdown) — Solved
+- [Chapter 4, Polar facts 3.](ch04/s01/GTM003-ch04-s01-ex03.markdown) — Solved
+- [Chapter 4, Polar facts 4.](ch04/s01/GTM003-ch04-s01-ex04.markdown) — Solved
+- [Chapter 4, Polar facts 5.](ch04/s01/GTM003-ch04-s01-ex05.markdown) — Solved
+- [Chapter 4, 1.4](ch04/s01/GTM003-ch04-s01-ex06.markdown) — Solved
+- [Chapter 4, Section 10 completeness before the corollaries](ch04/s10/GTM003-ch04-s10-ex01.markdown) — Solved
+- [Chapter 5, 1.2](ch05/s01/GTM003-ch05-s01-ex01.markdown) — Solved
+- [Chapter 6, 4.1 Corollary 2](ch06/s04/GTM003-ch06-s04-ex01.markdown) — Solved
+- [Chapter 6, Corollary after 6.3](ch06/s06/GTM003-ch06-s06-ex01.markdown) — Solved
+- [Chapter 6, 7.1 Corollary 3](ch06/s07/GTM003-ch06-s07-ex01.markdown) — Solved
+- [Chapter 6, Lemma 1 before 7.2](ch06/s07/GTM003-ch06-s07-ex02.markdown) — Solved
+- [Chapter 6, 8.3](ch06/s08/GTM003-ch06-s08-ex01.markdown) — Solved
+- [Chapter 6, Section 5 commutative illustration](ch06/s05/GTM003-ch06-s05-ex01.markdown) — Solved

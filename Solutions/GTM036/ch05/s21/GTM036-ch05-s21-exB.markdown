@@ -1,0 +1,16 @@
+# GTM036 · 21B
+
+- **Statement:** [ch05-ex06-problems.tex · 21B](../../../../ConvertedLatex%28EN%29/GTM036/chapters/ch05-ex06-problems.tex)
+- **Status:** Solved
+
+Use the Hausdorff convention in 21A. The argument works for circled $U$ without convexity.
+
+(a) If $F\subset G+U$, the entire quotient $F/G$ is represented by $F\cap U$. On the quotient $\lambda x$ and $Tx$ agree for $x\in F$ since $S(F)\subset G$. The quotient would be bounded because $T(F\cap U)$ is bounded in $F$, impossible for a nonzero Hausdorff vector space. Start outside $G+U$ and halve until first entering it. Twice this entering vector differs from a member of $2U\cap F$ by an element of $G$, giving the desired witness.
+
+(b,c) Write $K_r=\ker S^r,R_r=S^r E$. Kernels increase and ranges decrease. Equality propagates by inverse image or image respectively. Each power for $r>0$ is a nonzero scalar identity plus a polynomial in $T$ without constant term, completely continuous for the latter part since it factors through $T$ followed by a continuous map. Thus 21A gives closed ranges and finite dimensional kernels. If every kernel inclusion were strict, take witnesses $x_r$ from (a) for $K_r\subset K_{r+1}$. For $s<r$, $Tx_s,Sx_r\in K_r$ by commutation, so $Tx_r-Tx_s\notin\lambda U$. This contradicts total boundedness of $T(2U)$ by covering with finitely many translates whose differences lie in $\lambda U$. For strict range inclusions use $R_{r+1}\subset R_r$ instead and take $s>r$ so $Tx_s,Sx_r\in R_{r+1}$. This proves both stabilizations.
+
+(d–f) For $k=\max(m,n)$, $K_k\cap R_k=0$ since $K_{2k}=K_k$, and every $x$ satisfies $S^kx=S^{2k}y$ for some $y$ by range stability. Thus $x=(x-S^ky)+S^ky$ gives the sum. Both components are invariant. On $M=R_k$ the operator is bijective and open by 21A applied to the restriction (relative compact containment holds by closedness). On $N=K_k$ it is nilpotent. Finite dimensional rank-nullity on $N$ therefore gives $\dim K_r=\dim E/R_r$ for every $r$, so the first stabilization indices coincide. The quotient by closed $M$ identifies topologically with finite dimensional $N$ by 7E. Thus projection onto $N$ is continuous, giving the product isomorphism and continuity of every functional killing $M$, a space of dimension $\dim N$. In particular a nonzero eigenkernel supplies nonzero continuous functionals. At $r=1$ the dimension identity equates injectivity with surjectivity and 21A gives the continuous inverse.
+
+(g) Distinct eigenvalues give independent eigenvectors by applying successive factors $T-\lambda_i I$ to a dependence. For infinitely many with moduli at least $\epsilon$, use (a) on successive finite spans with the corresponding $\lambda_r$. The new factor maps the current span into the previous one. Earlier $T$ images lie there too, so distinct witness images differ outside $\lambda_r U\supset\epsilon U$, impossible by total boundedness. Thus only finitely many occur above each positive threshold, giving the claimed enumeration.
+
+If the Hausdorff convention from 21A is dropped, the stabilization claims need not hold. Give the algebraic space of finite sequences the indiscrete topology and take $S$ to be the left shift. Every subset is compact, so $T=I-S$ is completely continuous, yet $\ker S^r$ consists of the first $r$ coordinate directions and never stabilizes.

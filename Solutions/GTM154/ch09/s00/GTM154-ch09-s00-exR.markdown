@@ -1,0 +1,10 @@
+# GTM154 · Chapter 9 · R.
+
+- **Statement:** [ch09-ex01-problems.tex · R.](../../../../ConvertedLatex%28EN%29/GTM154/chapters/ch09-ex01-problems.tex)
+- **Status:** Solved
+
+(i) Compact metric spaces have countable dense sets by combining finite $1/n$ nets, hence countable bases by rational balls. A compact Hausdorff space is normal, so a countable base gives the countable cube embedding of Q. That cube is metrizable by Q and its subspaces inherit a metric.
+
+(ii) By O a totally disconnected compact Hausdorff space has a clopen base. Take a finite clopen cover refining balls of radius $\epsilon/3$, then subtract preceding members from each and discard empty differences. These clopen pieces have diameter below $\epsilon$. Conversely given such partitions at scales $1/n$, enumerate their countably many pieces and record membership bits, padding with zeros if finite. These continuous coordinates separate distinct points by small diameter. Reading the bits as ternary digits zero and two gives a continuous injection into the Cantor set by uniform tail bounds and uniqueness of these digit strings. Compactness makes it an embedding. Subsets of the Cantor set are totally disconnected since clopen cylinders separate points.
+
+(iii) The Cantor set is perfect by 6O and totally disconnected by (ii). Conversely assume $X$ nonempty. Each nonempty clopen piece contains two points by perfection and splits into two nonempty clopen pieces by (ii). Starting at $X$, refine each current piece into finitely many nonempty clopen sets of diameter below $1/n$ by (ii). By repeated splitting give every parent exactly $2^r$ children for a common positive $r$ at that stage. Label them by binary words of length $r$. Every infinite bit string specifies nested compact pieces shrinking to one point, and each point determines exactly one string. Agreement on a sufficiently long prefix forces small distance, giving a continuous bijection from the Cantor set and hence a homeomorphism by compactness. If allowed, the empty space is a counterexample to the unqualified converse.

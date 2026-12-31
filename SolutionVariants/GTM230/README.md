@@ -1,0 +1,64 @@
+# GTM230
+
+60 solved (58 numbered exercises and 2 unnumbered exercises), 0 partial, 0 not solved, 0 without a problem. Disproofs of false claims are counted as solved.
+
+- [Exercise 1.3.1](ch01/s03/GTM230-ch01-s03-ex01.markdown) — Solved
+- [Exercise 1.3.2](ch01/s03/GTM230-ch01-s03-ex02.markdown) — Solved
+- [Exercise 1.3.4](ch01/s03/GTM230-ch01-s03-ex04.markdown) — Solved
+- [Exercise 1.3.5](ch01/s03/GTM230-ch01-s03-ex05.markdown) — Solved
+- [Exercise 1.3.7](ch01/s03/GTM230-ch01-s03-ex07.markdown) — Solved
+- [Exercise 1.3.8](ch01/s03/GTM230-ch01-s03-ex08.markdown) — Solved
+- [Exercise 1.3.9](ch01/s03/GTM230-ch01-s03-ex09.markdown) — Solved
+- [Exercise 1.3.11](ch01/s03/GTM230-ch01-s03-ex11.markdown) — Solved
+- [Exercise 1.3.12](ch01/s03/GTM230-ch01-s03-ex12.markdown) — Solved
+- [Exercise 2.4.1](ch02/s04/GTM230-ch02-s04-ex01.markdown) — Solved
+- [Exercise 2.4.2](ch02/s04/GTM230-ch02-s04-ex02.markdown) — Solved
+- [Exercise 2.4.3](ch02/s04/GTM230-ch02-s04-ex03.markdown) — Solved
+- [Exercise 2.4.4](ch02/s04/GTM230-ch02-s04-ex04.markdown) — Solved
+- [Exercise 2.4.5](ch02/s04/GTM230-ch02-s04-ex05.markdown) — Solved
+- [Exercise 2.4.6](ch02/s04/GTM230-ch02-s04-ex06.markdown) — Solved
+- [Exercise 2.4.7](ch02/s04/GTM230-ch02-s04-ex07.markdown) — Solved
+- [Exercise 2.4.8](ch02/s04/GTM230-ch02-s04-ex08.markdown) — Solved
+- [Exercise 2.4.9](ch02/s04/GTM230-ch02-s04-ex09.markdown) — Solved
+- [Exercise 2.4.10](ch02/s04/GTM230-ch02-s04-ex10.markdown) — Solved
+- [Exercise 3.4.1](ch03/s04/GTM230-ch03-s04-ex01.markdown) — Solved
+- [Exercise 3.4.2](ch03/s04/GTM230-ch03-s04-ex02.markdown) — Solved
+- [Exercise 3.4.3](ch03/s04/GTM230-ch03-s04-ex03.markdown) — Solved
+- [Exercise 3.4.4](ch03/s04/GTM230-ch03-s04-ex04.markdown) — Solved
+- [Lemma 4.1.17 · Unnumbered exercise](ch04/s01/GTM230-ch04-s01-ex-lemma-4-1-17.markdown) — Solved
+- [Exercise 4.2.1](ch04/s02/GTM230-ch04-s02-ex01.markdown) — Solved
+- [Exercise 4.2.2](ch04/s02/GTM230-ch04-s02-ex02.markdown) — Solved
+- [Exercise 4.2.3](ch04/s02/GTM230-ch04-s02-ex03.markdown) — Solved
+- [Exercise 4.2.4](ch04/s02/GTM230-ch04-s02-ex04.markdown) — Solved
+- [Exercise 4.2.5](ch04/s02/GTM230-ch04-s02-ex05.markdown) — Solved
+- [Exercise 4.2.6](ch04/s02/GTM230-ch04-s02-ex06.markdown) — Solved
+- [Exercise 4.2.7](ch04/s02/GTM230-ch04-s02-ex07.markdown) — Solved
+- [Exercise 4.2.8](ch04/s02/GTM230-ch04-s02-ex08.markdown) — Solved
+- [Exercise 4.2.9](ch04/s02/GTM230-ch04-s02-ex09.markdown) — Solved
+- [Exercise 4.2.10](ch04/s02/GTM230-ch04-s02-ex10.markdown) — Solved
+- [Exercise 4.2.12](ch04/s02/GTM230-ch04-s02-ex12.markdown) — Solved
+- [Exercise 5.5.1](ch05/s05/GTM230-ch05-s05-ex01.markdown) — Solved
+- [Exercise 5.5.2](ch05/s05/GTM230-ch05-s05-ex02.markdown) — Solved
+- [Exercise 5.5.3](ch05/s05/GTM230-ch05-s05-ex03.markdown) — Solved
+- [Exercise 5.5.4](ch05/s05/GTM230-ch05-s05-ex04.markdown) — Solved
+- [Exercise 5.5.5](ch05/s05/GTM230-ch05-s05-ex05.markdown) — Solved
+- [Exercise 5.5.6](ch05/s05/GTM230-ch05-s05-ex06.markdown) — Solved
+- [Exercise 5.5.7](ch05/s05/GTM230-ch05-s05-ex07.markdown) — Solved
+- [Exercise 5.5.8](ch05/s05/GTM230-ch05-s05-ex08.markdown) — Solved
+- [Exercise 5.5.9](ch05/s05/GTM230-ch05-s05-ex09.markdown) — Solved
+- [Exercise 5.5.10](ch05/s05/GTM230-ch05-s05-ex10.markdown) — Solved
+- [Exercise 5.5.11](ch05/s05/GTM230-ch05-s05-ex11.markdown) — Solved
+- [Exercise 5.5.12](ch05/s05/GTM230-ch05-s05-ex12.markdown) — Solved
+- [§6.2.3 · Unnumbered exercise](ch06/s02/GTM230-ch06-s02-ex-telescoping.markdown) — Solved
+- [Exercise 6.6.1](ch06/s06/GTM230-ch06-s06-ex01.markdown) — Solved
+- [Exercise 6.6.2](ch06/s06/GTM230-ch06-s06-ex02.markdown) — Solved
+- [Exercise 6.6.4](ch06/s06/GTM230-ch06-s06-ex04.markdown) — Solved
+- [Exercise 6.6.5](ch06/s06/GTM230-ch06-s06-ex05.markdown) — Solved
+- [Exercise 6.6.6](ch06/s06/GTM230-ch06-s06-ex06.markdown) — Solved
+- [Exercise 6.6.7](ch06/s06/GTM230-ch06-s06-ex07.markdown) — Solved
+- [Exercise 6.6.8](ch06/s06/GTM230-ch06-s06-ex08.markdown) — Solved
+- [Exercise 6.6.9](ch06/s06/GTM230-ch06-s06-ex09.markdown) — Solved
+- [Exercise 6.6.12](ch06/s06/GTM230-ch06-s06-ex12.markdown) — Solved
+- [Exercise 6.6.13](ch06/s06/GTM230-ch06-s06-ex13.markdown) — Solved
+- [Exercise 6.6.14](ch06/s06/GTM230-ch06-s06-ex14.markdown) — Solved
+- [Exercise 6.6.15](ch06/s06/GTM230-ch06-s06-ex15.markdown) — Solved

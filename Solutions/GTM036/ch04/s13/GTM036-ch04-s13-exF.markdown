@@ -1,0 +1,14 @@
+# GTM036 · 13F
+
+- **Statement:** [ch04-ex01-problems.tex · 13F](../../../../ConvertedLatex%28EN%29/GTM036/chapters/ch04-ex01-problems.tex)
+- **Status:** Solved
+
+The relations contain the diagonal, are symmetric, refine pairwise by shrinking neighborhoods, and composing a relation with itself costs $U+U$ by substitution. Thus they generate a uniformity. For invariant metric balls the relation at radius $r$ lies between strict and closed Hausdorff bounds of radius $r$, giving the same uniformity. Mutual approximation at every scale means equality of closures by the neighborhood test. This explains separation on closed sets (on all sets it fails whenever nonclosed sets exist).
+
+Hausdorff limits of closed disks are disks. Approximate any two limit points simultaneously by points of late sets, form combinations with absolute coefficient sum at most one and approximate back into the limit set. The total error lies in $2U$ for arbitrarily small circled convex $U$, so closedness gives membership. This proves the metrizable assertion by 4D.
+
+For completeness of the underlying space take a Cauchy net $x_i$ with limit $x$ in its Hausdorff completion. The compact disks of scalar multiples of $x_i$ by the closed unit disk are Hausdorff Cauchy by circled neighborhoods. They converge in the completion to the analogous disk of $x$. Hypercompleteness supplies a closed disk limit in the original space. Its closure in the completion must equal the disk of $x$ by uniqueness (the same approximations hold after closure with a slightly enlarged tolerance). If $x\ne0$, density in this disk gives a nonzero multiple of $x$ in the original space, hence $x$ itself belongs.
+
+For the decreasing criterion take closed convex hulls $C_i$ of tail unions, still circled. Given a convex circled neighborhood $U$, late tail unions lie in $A_i+U$ by Cauchyness. Thus $A_i\subset C_i\subset A_i+2U$ by convexity and the closure test. Arbitrary shrinking and composition show that $C_i$ is Cauchy with the same limits. Any limit of decreasing closed sets equals their intersection since it is approximated within each fixed earlier set and every common point is approximated by the limit.
+
+For an open continuous linear surjection onto a Hausdorff target, lift a decreasing Cauchy net of closed disks by inverse images. It remains Cauchy because target errors in the image of $U$ lift to errors in $U$ with kernel absorbed by the inverse images. Its limit is the intersection, saturated by the kernel. This projects to a closed disk by the quotient topology and convergence descends by continuity. This includes closed-subspace quotients. Finally a net of disks in a closed subspace is also such a net in the ambient space and any limit lies in that subspace by closedness. Relative neighborhoods give the same uniformity there.

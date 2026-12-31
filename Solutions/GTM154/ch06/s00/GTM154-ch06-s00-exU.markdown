@@ -1,0 +1,14 @@
+# GTM154 · Chapter 6 · U.
+
+- **Statement:** [ch04-s05-ex02-problems.tex · U.](../../../../ConvertedLatex%28EN%29/GTM154/chapters/ch04-s05-ex02-problems.tex)
+- **Status:** Solved
+
+(i) Derived sets are closed since a ball missing all but possibly its center from a set contains no accumulation point of it. A closed set contains its derived set, and $\bar A$ and $A$ have identical accumulation points since punctured open balls meeting the closure meet $A$. Limit intersections therefore keep the stages closed and decreasing. Recursion agrees on overlaps by induction since earlier stages determine the next. Choose an infinite initial ordinal larger in cardinality than the weight. Without adjacent equality the open complements would strictly increase throughout it, contradicting T. Take the least equality stage. The successor rule and limit intersections then preserve this stage forever by induction, independently of the chosen bound.
+
+(ii) Before stabilization the complements strictly increase, so the order is finite or at most countable by T and R.
+
+(iii) Prove by induction the stronger closed countable version in every $[a,b)$. At zero take $\{a\}$. Otherwise take disjoint closed nondegenerate intervals inside $(a,b)$ tending down to $a$, for instance the middle thirds between successive $s_n$ in the hint. For successor $\eta=\delta+1$ set all $\delta_n=\delta$, and for limit $\eta$ choose increasing cofinal $\delta_n<\eta$ by enumerating its predecessors and successively exceeding the finite maxima. In each interval place a closed countable example $F_n$ of rank specified by $F_n^{(\delta_n)}$ being its left endpoint singleton, using the induction hypothesis on its half-open interior including that endpoint.
+
+Set $F=\{a\}\cup\bigcup_n F_n$. This is countable and closed since away from $a$ the family is locally finite. More generally in the hinted half-open strips accumulation away from $a$ comes from finitely many neighboring pieces locally, hence from one piece, while nonempty pieces force accumulation at $a$. In our separated intervals each derivative restricts to the corresponding derivative of the piece by locality at successors and intersection at limits. Each piece disappears at $\delta_n+1$. At every $\xi<\eta$ infinitely many pieces still survive, so $a$ persists to the next stage and through limit intersections. At $\eta$ only $a$ remains.
+
+(iv) For zero take the empty set. For a successor use (iii) for its predecessor, so extinction first occurs at the requested stage. For a countable nonzero limit take examples from (iii) for cofinal earlier orders in intervals $[2n,2n+1)$. Their union is closed by local finiteness and derivatives act separately there. It survives every earlier stage and vanishes at the limit. Earlier stabilization is impossible by (i).

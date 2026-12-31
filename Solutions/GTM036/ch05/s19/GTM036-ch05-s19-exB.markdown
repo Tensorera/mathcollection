@@ -1,0 +1,10 @@
+# GTM036 · 19B
+
+- **Statement:** [ch05-ex04-problems.tex · 19B](../../../../ConvertedLatex%28EN%29/GTM036/chapters/ch05-ex04-problems.tex)
+- **Status:** Solved
+
+(a) Pull the graph back to each domain stage by 16C(h). For a non-Hausdorff stage the map kills the closure of zero by closedness of the graph and Hausdorff target. Pass to the Hausdorff quotient, retaining graph closedness by the open product quotient map and second category since inverse images of nowhere dense sets under open continuous surjections are nowhere dense. Thus assume a Hausdorff second-category domain.
+
+Some $H=T^{-1}(F_n)$ is nonmeagre by the countable cover. Its closure is a subspace with interior, hence the whole domain. Density implies $H$ is nonmeagre in itself since relative nowhere dense sets there are ambient nowhere dense. The graph into $F_n$ is closed by continuous inclusion. For any target neighborhood $V$ choose $W-W\subset V$. Integer multiples of the inverse image of $W$ cover $H$, so its closure has interior and differences give 18J(ii). Hence the restriction is continuous by full completeness. The stage is complete by 17.7 and the hyperplane test. Uniform continuity therefore extends the restriction from dense $H$ to the domain with values in $F_n$. After inclusion its graph lies in the original closed graph by approximation, so it equals $T$. Banach stages qualify by Baire and 19A gives the sequentially complete Hausdorff bound case (otherwise pass to the separated quotient or use the complete seminorm stages).
+
+(b) The kernel $N$ is closed by taking the zero slice. The quotient is the inductive limit of the images of $F_n$ with their stage quotient topologies by $N\cap F_n$ since continuity of maps out is tested by composing with all stages and the quotient map. These stages are fully complete by 18I. The induced bijection has closed graph since the product quotient map is open and the original graph is saturated. Apply (a) to its inverse and compose the resulting open bijection with the open quotient map.

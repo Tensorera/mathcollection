@@ -1,0 +1,8 @@
+# GTM027 · Chapter 5 · L
+
+- **Statement:** [ch05-ex01-problems.tex, L](../../../../ConvertedLatex%28EN%29/GTM027/chapters/ch05-ex01-problems.tex)
+- **Status:** Solved
+
+Identify $A$ with an ordinal $\lambda$. Zero gives the empty space. Otherwise the space is Hausdorff by rays, with a minimum and no maximum, and no jumps since one can increase a height within its block. Every nonempty bounded set has a supremum. Take the supremum of block indices, using height zero if unattained. If attained use the supremum of heights there, carrying height one to zero of the next block, which exists by boundedness. Each smaller candidate is exceeded by the defining supremum properties. Thus 1.I gives connectedness and 5.C makes closed bounded intervals compact. Compact initial intervals reaching beyond a point give local compactness. Strict initial rays cover without finite subcover.
+
+Each point has countable approaches from above within its block and from below at positive height. At height zero in a successor block approach through the preceding block. At a limit index a countable left approach exists exactly for countable cofinality, necessary since left cutoffs of any local base must be cofinal. Thus first countability holds exactly for $\lambda\le\omega_1$. Separability and second countability hold exactly for countable $\lambda$ by disjoint open block interiors and the countable dense rational heights then giving ray endpoints for a base. In this case regularity by local compactness and Hausdorffness gives metrizability by Urysohn. At $\lambda=\omega_1$ every sequence lies in a compact initial interval so sequential compactness follows by 5.E, precluding metrizability by noncompactness. Larger ordinals already fail first countability.

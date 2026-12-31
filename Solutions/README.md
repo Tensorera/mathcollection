@@ -4,48 +4,70 @@ Worked solutions to exercises of the volumes in this repository. They are origin
 
 | Volume | Title | Items | Solved | Partial | Not solved | No problem posed | Statement corrections |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [GTM002](GTM002/README.md) | Measure and Category | 1 | 1 | 0 | 0 | 0 | — |
+| [GTM003](GTM003/README.md) | Topological Vector Spaces | 191 | 191 | 0 | 0 | 0 | — |
+| [GTM010](GTM010/README.md) | A Course in Simple-Homotopy Theory | 27 | 27 | 0 | 0 | 0 | — |
+| [GTM011](GTM011/README.md) | Functions of One Complex Variable I | 494 | 493 | 1 | 0 | 0 | — |
+| [GTM012](GTM012/README.md) | Advanced Mathematical Analysis | 285 | 285 | 0 | 0 | 0 | — |
+| [GTM014](GTM014/README.md) | Stable Mappings and Their Singularities | 79 | 72 | 7 | 0 | 0 | — |
+| [GTM015](GTM015/README.md) | Lectures in Functional Analysis and Operator Theory | 285 | 284 | 0 | 0 | 1 | — |
+| [GTM017](GTM017/README.md) | Random Processes | 94 | 91 | 3 | 0 | 0 | — |
+| [GTM018](GTM018/README.md) | Measure Theory | 51 | 51 | 0 | 0 | 0 | — |
+| [GTM019](GTM019/README.md) | A Hilbert Space Problem Book | 250 | 250 | 0 | 0 | 0 | — |
+| [GTM020](GTM020/README.md) | Fibre Bundles | 67 | 62 | 4 | 0 | 1 | — |
+| [GTM024](GTM024/README.md) | Geometric Functional Analysis and its Applications | 221 | 221 | 0 | 0 | 0 | — |
+| [GTM025](GTM025/README.md) | Real and Abstract Analysis | 387 | 386 | 1 | 0 | 0 | — |
+| [GTM027](GTM027/README.md) | General Topology | 158 | 158 | 0 | 0 | 0 | — |
+| [GTM033](GTM033/README.md) | Differential Topology | 198 | 195 | 3 | 0 | 0 | — |
+| [GTM034](GTM034/README.md) | Principles of Random Walk | 98 | 90 | 8 | 0 | 0 | — |
+| [GTM035](GTM035/README.md) | Several Complex Variables and Banach Algebras | 134 | 133 | 0 | 0 | 1 | — |
+| [GTM036](GTM036/README.md) | Linear Topological Spaces | 228 | 228 | 0 | 0 | 0 | — |
+| [GTM039](GTM039/README.md) | An Invitation to C∗-Algebras | 38 | 38 | 0 | 0 | 0 | — |
+| [GTM040](GTM040/README.md) | Denumerable Markov Chains | 122 | 122 | 0 | 0 | 0 | — |
+| [GTM041](GTM041/README.md) | Modular Functions and Dirichlet Series in Number Theory | 104 | 104 | 0 | 0 | 0 | — |
+| [GTM042](GTM042/README.md) | Linear Representations of Finite Groups | 130 | 130 | 0 | 0 | 0 | — |
 | [GTM051](GTM051/README.md) | A Course in Differential Geometry | 43 | 33 | 0 | 0 | 10 | [21](GTM051/CORRECTIONS.md) |
+| [GTM057](GTM057/README.md) | Introduction to Knot Theory | 88 | 83 | 5 | 0 | 0 | — |
+| [GTM060](GTM060/README.md) | Mathematical Methods of Classical Mechanics | 319 | 319 | 0 | 0 | 0 | — |
 | [GTM071](GTM071/README.md) | Riemann Surfaces | 34 | 34 | 0 | 0 | 0 | [4](GTM071/CORRECTIONS.md) |
+| [GTM081](GTM081/README.md) | Lectures on Riemann Surfaces | 105 | 105 | 0 | 0 | 0 | — |
 | [GTM082](GTM082/README.md) | Differential Forms in Algebraic Topology | 87 | 87 | 0 | 0 | 0 | [3](GTM082/CORRECTIONS.md) |
 | [GTM090](GTM090/README.md) | An Introduction to Convex Polytopes | 72 | 72 | 0 | 0 | 0 | [5](GTM090/CORRECTIONS.md) |
-| [GTM094](GTM094/README.md) | Foundations of Differentiable Manifolds and Lie Groups | 130 | 130 | 0 | 0 | 0 | [11](GTM094/CORRECTIONS.md) |
-| [GTM120](GTM120/README.md) | Weakly Differentiable Functions | 74 | 74 | 0 | 0 | 0 | [49](GTM120/CORRECTIONS.md) |
-| [GTM182](GTM182/README.md) | Ordinary Differential Equations | 119 | 113 | 0 | 0 | 6 | [20](GTM182/CORRECTIONS.md) |
-| [GTM214](GTM214/README.md) | Partial Differential Equations | 67 | 66 | 1 | 0 | 0 | [15](GTM214/CORRECTIONS.md) |
-| [GTM270](GTM270/README.md) | Fundamentals of Algebraic Topology | 86 | 86 | 0 | 0 | 0 | [14](GTM270/CORRECTIONS.md) |
-| [GTM284](GTM284/README.md) | Spectral Theory | 72 | 72 | 0 | 0 | 0 | [17](GTM284/CORRECTIONS.md) |
-| [GTM014](GTM014/README.md) | Stable Mappings and Their Singularities | 79 | 72 | 7 | 0 | 0 | — |
-| [GTM017](GTM017/README.md) | Random Processes | 94 | 91 | 3 | 0 | 0 | — |
-| [GTM020](GTM020/README.md) | Fibre Bundles | 67 | 62 | 4 | 0 | 1 | — |
-| [GTM034](GTM034/README.md) | Principles of Random Walk | 98 | 90 | 8 | 0 | 0 | — |
-| [GTM057](GTM057/README.md) | Introduction to Knot Theory | 88 | 83 | 5 | 0 | 0 | — |
+| [GTM091](GTM091/README.md) | The Geometry of Discrete Groups | 178 | 178 | 0 | 0 | 0 | — |
 | [GTM092](GTM092/README.md) | Sequences and Series in Banach Spaces | 89 | 82 | 7 | 0 | 0 | — |
-| [GTM172](GTM172/README.md) | Classical Topics in Complex Function Theory | 32 | 29 | 3 | 0 | 0 | — |
-| [GTM275](GTM275/README.md) | Differential Geometry: Connections, Curvature, and Characteristic Classes | 146 | 146 | 0 | 0 | 0 | — |
-| [GTM294](GTM294/README.md) | Partial Differential Equations | 131 | 129 | 2 | 0 | 0 | — |
+| [GTM094](GTM094/README.md) | Foundations of Differentiable Manifolds and Lie Groups | 130 | 130 | 0 | 0 | 0 | [11](GTM094/CORRECTIONS.md) |
+| [GTM099](GTM099/README.md) | Finite Reflection Groups | 106 | 106 | 0 | 0 | 0 | — |
+| [GTM115](GTM115/README.md) | Differential Geometry: Manifolds, Curves, and Surfaces | 154 | 154 | 0 | 0 | 0 | — |
+| [GTM120](GTM120/README.md) | Weakly Differentiable Functions | 74 | 74 | 0 | 0 | 0 | [49](GTM120/CORRECTIONS.md) |
 | [GTM128](GTM128/README.md) | Partial Differential Equations | 184 | 184 | 0 | 0 | 0 | — |
-| [GTM274](GTM274/README.md) | Brownian Motion, Martingales, and Stochastic Calculus | 62 | 62 | 0 | 0 | 0 | — |
+| [GTM132](GTM132/README.md) | Iteration of Rational Functions | 183 | 183 | 0 | 0 | 0 | — |
+| [GTM145](GTM145/README.md) | Homology Theory | 83 | 83 | 0 | 0 | 0 | — |
+| [GTM154](GTM154/README.md) | An Introduction to Analysis | 213 | 213 | 0 | 0 | 0 | — |
+| [GTM164](GTM164/README.md) | Additive Number Theory | 96 | 96 | 0 | 0 | 0 | — |
+| [GTM171](GTM171/README.md) | Riemannian Geometry | 306 | 305 | 1 | 0 | 0 | — |
+| [GTM172](GTM172/README.md) | Classical Topics in Complex Function Theory | 87 | 84 | 3 | 0 | 0 | — |
+| [GTM176](GTM176/README.md) | Introduction to Riemannian Manifolds | 308 | 307 | 1 | 0 | 0 | — |
+| [GTM177](GTM177/README.md) | Analytic Number Theory | 28 | 28 | 0 | 0 | 0 | — |
+| [GTM182](GTM182/README.md) | Ordinary Differential Equations | 119 | 113 | 0 | 0 | 6 | [20](GTM182/CORRECTIONS.md) |
+| [GTM203](GTM203/README.md) | The Symmetric Group | 100 | 100 | 0 | 0 | 0 | — |
+| [GTM209](GTM209/README.md) | A Short Course on Spectral Theory | 169 | 169 | 0 | 0 | 0 | — |
+| [GTM214](GTM214/README.md) | Partial Differential Equations | 67 | 66 | 1 | 0 | 0 | [15](GTM214/CORRECTIONS.md) |
+| [GTM215](GTM215/README.md) | Algebraic Functions and Projective Curves | 51 | 51 | 0 | 0 | 0 | — |
 | [GTM230](GTM230/README.md) | An Introduction to Markov Processes | 58 | 58 | 0 | 0 | 0 | — |
 | [GTM237](GTM237/README.md) | An Introduction to Operators on the Hardy-Hilbert Space | 99 | 99 | 0 | 0 | 0 | — |
-| [GTM041](GTM041/README.md) | Modular Functions and Dirichlet Series in Number Theory | 104 | 104 | 0 | 0 | 0 | — |
-| [GTM099](GTM099/README.md) | Finite Reflection Groups | 106 | 106 | 0 | 0 | 0 | — |
-| [GTM042](GTM042/README.md) | Linear Representations of Finite Groups | 130 | 130 | 0 | 0 | 0 | — |
-| [GTM203](GTM203/README.md) | The Symmetric Group | 100 | 100 | 0 | 0 | 0 | — |
-| [GTM039](GTM039/README.md) | An Invitation to C∗-Algebras | 38 | 38 | 0 | 0 | 0 | — |
-| [GTM115](GTM115/README.md) | Differential Geometry: Manifolds, Curves, and Surfaces | 154 | 154 | 0 | 0 | 0 | — |
-| [GTM060](GTM060/README.md) | Mathematical Methods of Classical Mechanics | 319 | 319 | 0 | 0 | 0 | — |
-| [GTM176](GTM176/README.md) | Introduction to Riemannian Manifolds | 308 | 307 | 1 | 0 | 0 | — |
-| [GTM091](GTM091/README.md) | The Geometry of Discrete Groups | 178 | 178 | 0 | 0 | 0 | — |
-| [GTM132](GTM132/README.md) | Iteration of Rational Functions | 183 | 183 | 0 | 0 | 0 | — |
-| [GTM171](GTM171/README.md) | Riemannian Geometry | 306 | 305 | 1 | 0 | 0 | — |
-| [GTM081](GTM081/README.md) | Lectures on Riemann Surfaces | 105 | 105 | 0 | 0 | 0 | — |
-| [GTM177](GTM177/README.md) | Analytic Number Theory | 28 | 28 | 0 | 0 | 0 | — |
-| [GTM209](GTM209/README.md) | A Short Course on Spectral Theory | 169 | 169 | 0 | 0 | 0 | — |
-| [GTM145](GTM145/README.md) | Homology Theory | 83 | 83 | 0 | 0 | 0 | — |
-| [GTM215](GTM215/README.md) | Algebraic Functions and Projective Curves | 51 | 51 | 0 | 0 | 0 | — |
-| [GTM164](GTM164/README.md) | Additive Number Theory | 96 | 96 | 0 | 0 | 0 | — |
-| [GTM010](GTM010/README.md) | A Course in Simple-Homotopy Theory | 27 | 27 | 0 | 0 | 0 | — |
-| **Total** | | 4496 | 4437 | 42 | 0 | 17 | 159 |
+| [GTM245](GTM245/README.md) | Complex Analysis | 187 | 187 | 0 | 0 | 0 | — |
+| [GTM253](GTM253/README.md) | Elementary Functional Analysis | 218 | 218 | 0 | 0 | 0 | — |
+| [GTM262](GTM262/README.md) | Essentials of Integration Theory for Analysis | 135 | 135 | 0 | 0 | 0 | — |
+| [GTM268](GTM268/README.md) | Geometric Analysis of the Bergman Kernel and Metric | 118 | 115 | 2 | 0 | 1 | — |
+| [GTM270](GTM270/README.md) | Fundamentals of Algebraic Topology | 86 | 86 | 0 | 0 | 0 | [14](GTM270/CORRECTIONS.md) |
+| [GTM274](GTM274/README.md) | Brownian Motion, Martingales, and Stochastic Calculus | 62 | 62 | 0 | 0 | 0 | — |
+| [GTM275](GTM275/README.md) | Differential Geometry: Connections, Curvature, and Characteristic Classes | 146 | 146 | 0 | 0 | 0 | — |
+| [GTM284](GTM284/README.md) | Spectral Theory | 72 | 72 | 0 | 0 | 0 | [17](GTM284/CORRECTIONS.md) |
+| [GTM294](GTM294/README.md) | Partial Differential Equations | 131 | 129 | 2 | 0 | 0 | — |
+| [GTM295](GTM295/README.md) | Measure Theory, Probability, and Stochastic Processes | 166 | 166 | 0 | 0 | 0 | — |
+| **Total** | | 8593 | 8524 | 49 | 0 | 20 | 159 |
+
+[Alternative solutions](../SolutionVariants/) are listed separately and excluded from these totals.
 
 ## Layout
 
@@ -60,7 +82,7 @@ Files follow the pattern of the exercise archive, `Solutions/GTM051/ch01/s06/GTM
 | Not solved | No complete argument was found. The file says how far the attempt got. |
 | No problem posed | The item is a remark, a survey or a reference to the literature. Claims in it are proved where that was short. |
 
-Statuses are author assessments. The latest 547 drafts include a partial submission for GTM172. Some arguments depend on an explicit reading of an ambiguous statement. Independent verification remains open. A line **Check** names any further test, such as a computation.
+Statuses are author assessments. GTM033 and GTM040 were interrupted. See [the handoff](../HANDOFF.md) for the next exercise in each. Some arguments depend on an explicit reading of an ambiguous statement. Independent verification remains open. A line **Check** names any further test, such as a computation.
 
 ## Corrected statements
 

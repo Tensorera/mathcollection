@@ -1,0 +1,47 @@
+# GTM010
+
+43 Solved
+
+- [GTM010 · §3 · Cube boundary](ch01/s03/GTM010-ch01-s03-ex01.markdown) — Solved
+- [GTM010 · §3 · Counterexample after (3.14)](ch01/s03/GTM010-ch01-s03-ex02.markdown) — Solved
+- [GTM010 · 4.A](ch02/s04/GTM010-ch02-s04-ex01.markdown) — Solved
+- [GTM010 · 4.B](ch02/s04/GTM010-ch02-s04-ex02.markdown) — Solved
+- [GTM010 · 4.C](ch02/s04/GTM010-ch02-s04-ex03.markdown) — Solved
+- [GTM010 · 4.D](ch02/s04/GTM010-ch02-s04-ex04.markdown) — Solved
+- [GTM010 · §6 · Fact 1](ch02/s06/GTM010-ch02-s06-ex01.markdown) — Solved
+- [GTM010 · §6 · Fact 2](ch02/s06/GTM010-ch02-s06-ex02.markdown) — Solved
+- [GTM010 · (6.2) · Induced homomorphisms](ch02/s06/GTM010-ch02-s06-ex03.markdown) — Solved
+- [GTM010 · §8 · The single 3-cell](ch02/s08/GTM010-ch02-s08-ex01.markdown) — Solved
+- [GTM010 · §9 · Finiteness of bases](ch03/s09/GTM010-ch03-s09-ex01.markdown) — Solved
+- [GTM010 · (10.4)](ch03/s10/GTM010-ch03-s10-ex01.markdown) — Solved
+- [GTM010 · (10.6)](ch03/s10/GTM010-ch03-s10-ex02.markdown) — Solved
+- [GTM010 · §10 · Independence of $SK_1(R)$](ch03/s10/GTM010-ch03-s10-ex03.markdown) — Solved
+- [GTM010 · §11 · Choice of prime $j$](ch03/s11/GTM010-ch03-s11-ex01.markdown) — Solved
+- [GTM010 · §12 · Preferred bases](ch03/s12/GTM010-ch03-s12-ex01.markdown) — Solved
+- [GTM010 · (14.1) · Chain map check](ch03/s14/GTM010-ch03-s14-ex01.markdown) — Solved
+- [GTM010 · (17.1) · Even $n$](ch03/s17/GTM010-ch03-s17-ex01.markdown) — Solved
+- [GTM010 · (17.4) · The map $\tau_0$](ch03/s17/GTM010-ch03-s17-ex02.markdown) — Solved
+- [GTM010 · §18 · Torsion of $C_h$](ch03/s18/GTM010-ch03-s18-ex01.markdown) — Solved
+- [GTM010 · §18 · Tensor algebra 1](ch03/s18/GTM010-ch03-s18-ex02.markdown) — Solved
+- [GTM010 · §18 · Tensor algebra 2](ch03/s18/GTM010-ch03-s18-ex03.markdown) — Solved
+- [GTM010 · §18 · Tensor algebra 3](ch03/s18/GTM010-ch03-s18-ex04.markdown) — Solved
+- [GTM010 · §18 · Tensor algebra 4](ch03/s18/GTM010-ch03-s18-ex05.markdown) — Solved
+- [GTM010 · §18 · Tensor algebra 5](ch03/s18/GTM010-ch03-s18-ex06.markdown) — Solved
+- [GTM010 · §18 · Tensor algebra 6](ch03/s18/GTM010-ch03-s18-ex07.markdown) — Solved
+- [GTM010 · §18 · Tensor algebra 7](ch03/s18/GTM010-ch03-s18-ex08.markdown) — Solved
+- [GTM010 · §18 · Tensor algebra 8](ch03/s18/GTM010-ch03-s18-ex09.markdown) — Solved
+- [GTM010 · (19.4)](ch04/s19/GTM010-ch04-s19-ex01.markdown) — Solved
+- [GTM010 · (20.2) · Inclusion diagram](ch04/s20/GTM010-ch04-s20-ex01.markdown) — Solved
+- [GTM010 · (22.8) · Cylinder deck transformations](ch04/s22/GTM010-ch04-s22-ex01.markdown) — Solved
+- [GTM010 · (23.2) · Product deformation](ch04/s23/GTM010-ch04-s23-ex01.markdown) — Solved
+- [GTM010 · §24 · [COCKROFT-MOSS]](ch04/s24/GTM010-ch04-s24-ex01.markdown) — Solved
+- [GTM010 · (24.4)(3) · The wedge verification](ch04/s24/GTM010-ch04-s24-ex02.markdown) — Solved
+- [GTM010 · (26.1) (a)–(c)](ch05/s26/GTM010-ch05-s26-ex01.markdown) — Solved
+- [GTM010 · §29 · Uniqueness of $h$](ch05/s29/GTM010-ch05-s29-ex01.markdown) — Solved
+- [GTM010 · (29.3) · Boundary degrees](ch05/s29/GTM010-ch05-s29-ex02.markdown) — Solved
+- [GTM010 · (29.4) · Equivariance and local degrees](ch05/s29/GTM010-ch05-s29-ex03.markdown) — Solved
+- [GTM010 · §29 · (I)](ch05/s29/GTM010-ch05-s29-ex04.markdown) — Solved
+- [GTM010 · §29 · (II)](ch05/s29/GTM010-ch05-s29-ex05.markdown) — Solved
+- [GTM010 · §29 · (III)](ch05/s29/GTM010-ch05-s29-ex06.markdown) — Solved
+- [GTM010 · §30 · $L_{7,2}$ and $L_{7,1}$](ch05/s30/GTM010-ch05-s30-ex01.markdown) — Solved
+- [GTM010 · §31 · Degree $+1$](ch05/s31/GTM010-ch05-s31-ex01.markdown) — Solved

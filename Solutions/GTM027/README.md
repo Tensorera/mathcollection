@@ -1,0 +1,164 @@
+# GTM027
+
+158 solved, 0 partial, 0 not solved, 0 with no problem posed.
+
+Chapter 0 includes the appendix theorems recommended in its section on subsets and the enumeration left to the reader in Theorem 17. The lettered sets in Chapters 1–7 use s00. Solutions address false assertions by counterexample and identify any corrected hypotheses.
+
+- [GTM027 · Chapter 0 · Elementary algebra of classes · Appendix 4](ch00/s02/GTM027-ch00-s02-ex04.markdown) — Solved
+- [GTM027 · Chapter 0 · Elementary algebra of classes · Appendix 5](ch00/s02/GTM027-ch00-s02-ex05.markdown) — Solved
+- [GTM027 · Chapter 0 · Elementary algebra of classes · Appendix 6](ch00/s02/GTM027-ch00-s02-ex06.markdown) — Solved
+- [GTM027 · Chapter 0 · Elementary algebra of classes · Appendix 7](ch00/s02/GTM027-ch00-s02-ex07.markdown) — Solved
+- [GTM027 · Chapter 0 · Elementary algebra of classes · Appendix 8](ch00/s02/GTM027-ch00-s02-ex08.markdown) — Solved
+- [GTM027 · Chapter 0 · Elementary algebra of classes · Appendix 11](ch00/s02/GTM027-ch00-s02-ex11.markdown) — Solved
+- [GTM027 · Chapter 0 · Elementary algebra of classes · Appendix 12](ch00/s02/GTM027-ch00-s02-ex12.markdown) — Solved
+- [GTM027 · Chapter 0 · Elementary algebra of classes · Appendix 14](ch00/s02/GTM027-ch00-s02-ex14.markdown) — Solved
+- [GTM027 · Chapter 0 · Elementary algebra of classes · Appendix 16](ch00/s02/GTM027-ch00-s02-ex16.markdown) — Solved
+- [GTM027 · Chapter 0 · Elementary algebra of classes · Appendix 17](ch00/s02/GTM027-ch00-s02-ex17.markdown) — Solved
+- [GTM027 · Chapter 0 · Elementary algebra of classes · Appendix 19](ch00/s02/GTM027-ch00-s02-ex19.markdown) — Solved
+- [GTM027 · Chapter 0 · Elementary algebra of classes · Appendix 20](ch00/s02/GTM027-ch00-s02-ex20.markdown) — Solved
+- [GTM027 · Chapter 0 · Elementary algebra of classes · Appendix 21](ch00/s02/GTM027-ch00-s02-ex21.markdown) — Solved
+- [GTM027 · Chapter 0 · Elementary algebra of classes · Appendix 24](ch00/s02/GTM027-ch00-s02-ex24.markdown) — Solved
+- [GTM027 · Chapter 0 · Elementary algebra of classes · Appendix 26](ch00/s02/GTM027-ch00-s02-ex26.markdown) — Solved
+- [GTM027 · Chapter 0 · Elementary algebra of classes · Appendix 27](ch00/s02/GTM027-ch00-s02-ex27.markdown) — Solved
+- [GTM027 · Chapter 0 · Elementary algebra of classes · Appendix 28](ch00/s02/GTM027-ch00-s02-ex28.markdown) — Solved
+- [GTM027 · Chapter 0 · Elementary algebra of classes · Appendix 29](ch00/s02/GTM027-ch00-s02-ex29.markdown) — Solved
+- [GTM027 · Chapter 0 · Elementary algebra of classes · Appendix 30](ch00/s02/GTM027-ch00-s02-ex30.markdown) — Solved
+- [GTM027 · Chapter 0 · Elementary algebra of classes · Appendix 31](ch00/s02/GTM027-ch00-s02-ex31.markdown) — Solved
+- [GTM027 · Chapter 0 · Elementary algebra of classes · Appendix 32](ch00/s02/GTM027-ch00-s02-ex32.markdown) — Solved
+- [GTM027 · Chapter 0 · 17 (construction left to the reader)](ch00/s08/GTM027-ch00-s08-ex17.markdown) — Solved
+- [GTM027 · Chapter 1 · A](ch01/s00/GTM027-ch01-s00-exA.markdown) — Solved
+- [GTM027 · Chapter 1 · B](ch01/s00/GTM027-ch01-s00-exB.markdown) — Solved
+- [GTM027 · Chapter 1 · C](ch01/s00/GTM027-ch01-s00-exC.markdown) — Solved
+- [GTM027 · Chapter 1 · D](ch01/s00/GTM027-ch01-s00-exD.markdown) — Solved
+- [GTM027 · Chapter 1 · E](ch01/s00/GTM027-ch01-s00-exE.markdown) — Solved
+- [GTM027 · Chapter 1 · F](ch01/s00/GTM027-ch01-s00-exF.markdown) — Solved
+- [GTM027 · Chapter 1 · G](ch01/s00/GTM027-ch01-s00-exG.markdown) — Solved
+- [GTM027 · Chapter 1 · H](ch01/s00/GTM027-ch01-s00-exH.markdown) — Solved
+- [GTM027 · Chapter 1 · I](ch01/s00/GTM027-ch01-s00-exI.markdown) — Solved
+- [GTM027 · Chapter 1 · J](ch01/s00/GTM027-ch01-s00-exJ.markdown) — Solved
+- [GTM027 · Chapter 1 · K](ch01/s00/GTM027-ch01-s00-exK.markdown) — Solved
+- [GTM027 · Chapter 1 · L](ch01/s00/GTM027-ch01-s00-exL.markdown) — Solved
+- [GTM027 · Chapter 1 · M](ch01/s00/GTM027-ch01-s00-exM.markdown) — Solved
+- [GTM027 · Chapter 1 · N](ch01/s00/GTM027-ch01-s00-exN.markdown) — Solved
+- [GTM027 · Chapter 1 · O](ch01/s00/GTM027-ch01-s00-exO.markdown) — Solved
+- [GTM027 · Chapter 1 · P](ch01/s00/GTM027-ch01-s00-exP.markdown) — Solved
+- [GTM027 · Chapter 1 · Q](ch01/s00/GTM027-ch01-s00-exQ.markdown) — Solved
+- [GTM027 · Chapter 1 · R](ch01/s00/GTM027-ch01-s00-exR.markdown) — Solved
+- [GTM027 · Chapter 1 · S](ch01/s00/GTM027-ch01-s00-exS.markdown) — Solved
+- [GTM027 · Chapter 1 · T](ch01/s00/GTM027-ch01-s00-exT.markdown) — Solved
+- [GTM027 · Chapter 2 · A](ch02/s00/GTM027-ch02-s00-exA.markdown) — Solved
+- [GTM027 · Chapter 2 · B](ch02/s00/GTM027-ch02-s00-exB.markdown) — Solved
+- [GTM027 · Chapter 2 · C](ch02/s00/GTM027-ch02-s00-exC.markdown) — Solved
+- [GTM027 · Chapter 2 · D](ch02/s00/GTM027-ch02-s00-exD.markdown) — Solved
+- [GTM027 · Chapter 2 · E](ch02/s00/GTM027-ch02-s00-exE.markdown) — Solved
+- [GTM027 · Chapter 2 · F](ch02/s00/GTM027-ch02-s00-exF.markdown) — Solved
+- [GTM027 · Chapter 2 · G](ch02/s00/GTM027-ch02-s00-exG.markdown) — Solved
+- [GTM027 · Chapter 2 · H](ch02/s00/GTM027-ch02-s00-exH.markdown) — Solved
+- [GTM027 · Chapter 2 · I](ch02/s00/GTM027-ch02-s00-exI.markdown) — Solved
+- [GTM027 · Chapter 2 · J](ch02/s00/GTM027-ch02-s00-exJ.markdown) — Solved
+- [GTM027 · Chapter 2 · K](ch02/s00/GTM027-ch02-s00-exK.markdown) — Solved
+- [GTM027 · Chapter 2 · L](ch02/s00/GTM027-ch02-s00-exL.markdown) — Solved
+- [GTM027 · Chapter 3 · A](ch03/s00/GTM027-ch03-s00-exA.markdown) — Solved
+- [GTM027 · Chapter 3 · B](ch03/s00/GTM027-ch03-s00-exB.markdown) — Solved
+- [GTM027 · Chapter 3 · C](ch03/s00/GTM027-ch03-s00-exC.markdown) — Solved
+- [GTM027 · Chapter 3 · D](ch03/s00/GTM027-ch03-s00-exD.markdown) — Solved
+- [GTM027 · Chapter 3 · E](ch03/s00/GTM027-ch03-s00-exE.markdown) — Solved
+- [GTM027 · Chapter 3 · F](ch03/s00/GTM027-ch03-s00-exF.markdown) — Solved
+- [GTM027 · Chapter 3 · G](ch03/s00/GTM027-ch03-s00-exG.markdown) — Solved
+- [GTM027 · Chapter 3 · H](ch03/s00/GTM027-ch03-s00-exH.markdown) — Solved
+- [GTM027 · Chapter 3 · I](ch03/s00/GTM027-ch03-s00-exI.markdown) — Solved
+- [GTM027 · Chapter 3 · J](ch03/s00/GTM027-ch03-s00-exJ.markdown) — Solved
+- [GTM027 · Chapter 3 · K](ch03/s00/GTM027-ch03-s00-exK.markdown) — Solved
+- [GTM027 · Chapter 3 · L](ch03/s00/GTM027-ch03-s00-exL.markdown) — Solved
+- [GTM027 · Chapter 3 · M](ch03/s00/GTM027-ch03-s00-exM.markdown) — Solved
+- [GTM027 · Chapter 3 · N](ch03/s00/GTM027-ch03-s00-exN.markdown) — Solved
+- [GTM027 · Chapter 3 · O](ch03/s00/GTM027-ch03-s00-exO.markdown) — Solved
+- [GTM027 · Chapter 3 · P](ch03/s00/GTM027-ch03-s00-exP.markdown) — Solved
+- [GTM027 · Chapter 3 · Q](ch03/s00/GTM027-ch03-s00-exQ.markdown) — Solved
+- [GTM027 · Chapter 3 · R](ch03/s00/GTM027-ch03-s00-exR.markdown) — Solved
+- [GTM027 · Chapter 3 · S](ch03/s00/GTM027-ch03-s00-exS.markdown) — Solved
+- [GTM027 · Chapter 3 · T](ch03/s00/GTM027-ch03-s00-exT.markdown) — Solved
+- [GTM027 · Chapter 3 · U](ch03/s00/GTM027-ch03-s00-exU.markdown) — Solved
+- [GTM027 · Chapter 3 · V](ch03/s00/GTM027-ch03-s00-exV.markdown) — Solved
+- [GTM027 · Chapter 3 · W](ch03/s00/GTM027-ch03-s00-exW.markdown) — Solved
+- [GTM027 · Chapter 3 · X](ch03/s00/GTM027-ch03-s00-exX.markdown) — Solved
+- [GTM027 · Chapter 4 · A](ch04/s00/GTM027-ch04-s00-exA.markdown) — Solved
+- [GTM027 · Chapter 4 · B](ch04/s00/GTM027-ch04-s00-exB.markdown) — Solved
+- [GTM027 · Chapter 4 · C](ch04/s00/GTM027-ch04-s00-exC.markdown) — Solved
+- [GTM027 · Chapter 4 · D](ch04/s00/GTM027-ch04-s00-exD.markdown) — Solved
+- [GTM027 · Chapter 4 · E](ch04/s00/GTM027-ch04-s00-exE.markdown) — Solved
+- [GTM027 · Chapter 4 · F](ch04/s00/GTM027-ch04-s00-exF.markdown) — Solved
+- [GTM027 · Chapter 4 · G](ch04/s00/GTM027-ch04-s00-exG.markdown) — Solved
+- [GTM027 · Chapter 4 · H](ch04/s00/GTM027-ch04-s00-exH.markdown) — Solved
+- [GTM027 · Chapter 4 · I](ch04/s00/GTM027-ch04-s00-exI.markdown) — Solved
+- [GTM027 · Chapter 4 · J](ch04/s00/GTM027-ch04-s00-exJ.markdown) — Solved
+- [GTM027 · Chapter 4 · K](ch04/s00/GTM027-ch04-s00-exK.markdown) — Solved
+- [GTM027 · Chapter 4 · L](ch04/s00/GTM027-ch04-s00-exL.markdown) — Solved
+- [GTM027 · Chapter 4 · M](ch04/s00/GTM027-ch04-s00-exM.markdown) — Solved
+- [GTM027 · Chapter 5 · A](ch05/s00/GTM027-ch05-s00-exA.markdown) — Solved
+- [GTM027 · Chapter 5 · B](ch05/s00/GTM027-ch05-s00-exB.markdown) — Solved
+- [GTM027 · Chapter 5 · C](ch05/s00/GTM027-ch05-s00-exC.markdown) — Solved
+- [GTM027 · Chapter 5 · D](ch05/s00/GTM027-ch05-s00-exD.markdown) — Solved
+- [GTM027 · Chapter 5 · E](ch05/s00/GTM027-ch05-s00-exE.markdown) — Solved
+- [GTM027 · Chapter 5 · F](ch05/s00/GTM027-ch05-s00-exF.markdown) — Solved
+- [GTM027 · Chapter 5 · G](ch05/s00/GTM027-ch05-s00-exG.markdown) — Solved
+- [GTM027 · Chapter 5 · H](ch05/s00/GTM027-ch05-s00-exH.markdown) — Solved
+- [GTM027 · Chapter 5 · I](ch05/s00/GTM027-ch05-s00-exI.markdown) — Solved
+- [GTM027 · Chapter 5 · J](ch05/s00/GTM027-ch05-s00-exJ.markdown) — Solved
+- [GTM027 · Chapter 5 · K](ch05/s00/GTM027-ch05-s00-exK.markdown) — Solved
+- [GTM027 · Chapter 5 · L](ch05/s00/GTM027-ch05-s00-exL.markdown) — Solved
+- [GTM027 · Chapter 5 · M](ch05/s00/GTM027-ch05-s00-exM.markdown) — Solved
+- [GTM027 · Chapter 5 · N](ch05/s00/GTM027-ch05-s00-exN.markdown) — Solved
+- [GTM027 · Chapter 5 · O](ch05/s00/GTM027-ch05-s00-exO.markdown) — Solved
+- [GTM027 · Chapter 5 · P](ch05/s00/GTM027-ch05-s00-exP.markdown) — Solved
+- [GTM027 · Chapter 5 · Q](ch05/s00/GTM027-ch05-s00-exQ.markdown) — Solved
+- [GTM027 · Chapter 5 · R](ch05/s00/GTM027-ch05-s00-exR.markdown) — Solved
+- [GTM027 · Chapter 5 · S](ch05/s00/GTM027-ch05-s00-exS.markdown) — Solved
+- [GTM027 · Chapter 5 · T](ch05/s00/GTM027-ch05-s00-exT.markdown) — Solved
+- [GTM027 · Chapter 5 · U](ch05/s00/GTM027-ch05-s00-exU.markdown) — Solved
+- [GTM027 · Chapter 5 · V](ch05/s00/GTM027-ch05-s00-exV.markdown) — Solved
+- [GTM027 · Chapter 5 · W](ch05/s00/GTM027-ch05-s00-exW.markdown) — Solved
+- [GTM027 · Chapter 5 · X](ch05/s00/GTM027-ch05-s00-exX.markdown) — Solved
+- [GTM027 · Chapter 5 · Y](ch05/s00/GTM027-ch05-s00-exY.markdown) — Solved
+- [GTM027 · Chapter 6 · A](ch06/s00/GTM027-ch06-s00-exA.markdown) — Solved
+- [GTM027 · Chapter 6 · B](ch06/s00/GTM027-ch06-s00-exB.markdown) — Solved
+- [GTM027 · Chapter 6 · C](ch06/s00/GTM027-ch06-s00-exC.markdown) — Solved
+- [GTM027 · Chapter 6 · D](ch06/s00/GTM027-ch06-s00-exD.markdown) — Solved
+- [GTM027 · Chapter 6 · E](ch06/s00/GTM027-ch06-s00-exE.markdown) — Solved
+- [GTM027 · Chapter 6 · F](ch06/s00/GTM027-ch06-s00-exF.markdown) — Solved
+- [GTM027 · Chapter 6 · G](ch06/s00/GTM027-ch06-s00-exG.markdown) — Solved
+- [GTM027 · Chapter 6 · H](ch06/s00/GTM027-ch06-s00-exH.markdown) — Solved
+- [GTM027 · Chapter 6 · I](ch06/s00/GTM027-ch06-s00-exI.markdown) — Solved
+- [GTM027 · Chapter 6 · J](ch06/s00/GTM027-ch06-s00-exJ.markdown) — Solved
+- [GTM027 · Chapter 6 · K](ch06/s00/GTM027-ch06-s00-exK.markdown) — Solved
+- [GTM027 · Chapter 6 · L](ch06/s00/GTM027-ch06-s00-exL.markdown) — Solved
+- [GTM027 · Chapter 6 · M](ch06/s00/GTM027-ch06-s00-exM.markdown) — Solved
+- [GTM027 · Chapter 6 · N](ch06/s00/GTM027-ch06-s00-exN.markdown) — Solved
+- [GTM027 · Chapter 6 · O](ch06/s00/GTM027-ch06-s00-exO.markdown) — Solved
+- [GTM027 · Chapter 6 · P](ch06/s00/GTM027-ch06-s00-exP.markdown) — Solved
+- [GTM027 · Chapter 6 · Q](ch06/s00/GTM027-ch06-s00-exQ.markdown) — Solved
+- [GTM027 · Chapter 6 · R](ch06/s00/GTM027-ch06-s00-exR.markdown) — Solved
+- [GTM027 · Chapter 6 · S](ch06/s00/GTM027-ch06-s00-exS.markdown) — Solved
+- [GTM027 · Chapter 6 · T](ch06/s00/GTM027-ch06-s00-exT.markdown) — Solved
+- [GTM027 · Chapter 6 · U](ch06/s00/GTM027-ch06-s00-exU.markdown) — Solved
+- [GTM027 · Chapter 6 · V](ch06/s00/GTM027-ch06-s00-exV.markdown) — Solved
+- [GTM027 · Chapter 7 · A](ch07/s00/GTM027-ch07-s00-exA.markdown) — Solved
+- [GTM027 · Chapter 7 · B](ch07/s00/GTM027-ch07-s00-exB.markdown) — Solved
+- [GTM027 · Chapter 7 · C](ch07/s00/GTM027-ch07-s00-exC.markdown) — Solved
+- [GTM027 · Chapter 7 · D](ch07/s00/GTM027-ch07-s00-exD.markdown) — Solved
+- [GTM027 · Chapter 7 · E](ch07/s00/GTM027-ch07-s00-exE.markdown) — Solved
+- [GTM027 · Chapter 7 · F](ch07/s00/GTM027-ch07-s00-exF.markdown) — Solved
+- [GTM027 · Chapter 7 · G](ch07/s00/GTM027-ch07-s00-exG.markdown) — Solved
+- [GTM027 · Chapter 7 · H](ch07/s00/GTM027-ch07-s00-exH.markdown) — Solved
+- [GTM027 · Chapter 7 · I](ch07/s00/GTM027-ch07-s00-exI.markdown) — Solved
+- [GTM027 · Chapter 7 · J](ch07/s00/GTM027-ch07-s00-exJ.markdown) — Solved
+- [GTM027 · Chapter 7 · K](ch07/s00/GTM027-ch07-s00-exK.markdown) — Solved
+- [GTM027 · Chapter 7 · L](ch07/s00/GTM027-ch07-s00-exL.markdown) — Solved
+- [GTM027 · Chapter 7 · M](ch07/s00/GTM027-ch07-s00-exM.markdown) — Solved
+- [GTM027 · Chapter 7 · N](ch07/s00/GTM027-ch07-s00-exN.markdown) — Solved
+- [GTM027 · Chapter 7 · O](ch07/s00/GTM027-ch07-s00-exO.markdown) — Solved
+- [GTM027 · Chapter 7 · P](ch07/s00/GTM027-ch07-s00-exP.markdown) — Solved
+- [GTM027 · Chapter 7 · Q](ch07/s00/GTM027-ch07-s00-exQ.markdown) — Solved
+- [GTM027 · Chapter 7 · R](ch07/s00/GTM027-ch07-s00-exR.markdown) — Solved
+- [GTM027 · Chapter 7 · S](ch07/s00/GTM027-ch07-s00-exS.markdown) — Solved
+- [GTM027 · Chapter 7 · T](ch07/s00/GTM027-ch07-s00-exT.markdown) — Solved

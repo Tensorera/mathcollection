@@ -1,0 +1,8 @@
+# GTM036 · 16G
+
+- **Statement:** [ch05-ex01-problems.tex · 16G](../../../../ConvertedLatex%28EN%29/GTM036/chapters/ch05-ex01-problems.tex)
+- **Status:** Solved
+
+Write $w_G,w_E$ for the indicated topologies. Uniform approximation of every $x\in E$ by elements of $G$ on a given disk makes its evaluation $w_G$-continuous there by uniform limits. Thus (i) implies (ii). Assume (ii). For a fixed member $A$, every evaluation $x$ is continuous at zero on $A$ for $w_G$. Given $\epsilon>0$ choose finitely many $g_i$ so that $\vert x(y)\vert\le\epsilon$ on $A\cap\bigcap\ker g_i$. On the span of $A$ the restriction to the common kernel is therefore bounded by $\epsilon$ times the gauge of $A$ by scaling. Extend this restriction by Hahn–Banach with that bound. The difference from $x$ vanishes on the kernel and thus is a linear combination of the $g_i$ on the span by finite dimensional factorization. Hence $G$ approximates $x$ uniformly on $A$, giving (i) by directedness.
+
+From (i), separate a point outside the closed convex subset by a $w_E$-continuous real functional, the real part of an evaluation by finite coordinate factorization. Approximate its evaluation uniformly on both the subset and the point using (i), since the point and the disk lie in a multiple of one member by spanning and directedness. Error below one third of the separation gap proves (iv). This implies (iii) by open separating half-spaces. Finally (iii) gives (ii) by testing real and imaginary closed half-space traces on each member. These are closed convex subsets of the member and their complements generate the relative topology.
