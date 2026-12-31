@@ -12,7 +12,7 @@
 | Astra (local) | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Proofreading on main | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
-| Solutions | 27 / 304 | 8.9% | 0 | 11 | 266 | 0 | 0 | 0 |
+| Solutions | 28 / 304 | 9.2% | 0 | 11 | 265 | 0 | 0 | 0 |
 | Chinese translation | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 
 ## Volumes
@@ -240,7 +240,7 @@ The owner column shows active Astra work alongside contributor assignments. Chec
 | [GTM212](ConvertedLatex%28EN%29/GTM212/) | Lectures on Discrete Geometry | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM213](ConvertedLatex%28EN%29/GTM213/) | From Holomorphic Functions to Complex Manifolds | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM214](ConvertedLatex%28EN%29/GTM214/) | Partial Differential Equations | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
-| [GTM215](ConvertedLatex%28EN%29/GTM215/) | Algebraic Functions and Projective Curves | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
+| [GTM215](ConvertedLatex%28EN%29/GTM215/) | Algebraic Functions and Projective Curves | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM216](ConvertedLatex%28EN%29/GTM216/) | Matrices | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM217](ConvertedLatex%28EN%29/GTM217/) | Model Theory | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM218](ConvertedLatex%28EN%29/GTM218/) | Introduction to Smooth Manifolds | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |

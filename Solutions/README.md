@@ -42,7 +42,8 @@ Worked solutions to exercises of the volumes in this repository. They are origin
 | [GTM177](GTM177/README.md) | Analytic Number Theory | 28 | 28 | 0 | 0 | 0 | — |
 | [GTM209](GTM209/README.md) | A Short Course on Spectral Theory | 169 | 169 | 0 | 0 | 0 | — |
 | [GTM145](GTM145/README.md) | Homology Theory | 83 | 83 | 0 | 0 | 0 | — |
-| **Total** | | 4322 | 4263 | 42 | 0 | 17 | 159 |
+| [GTM215](GTM215/README.md) | Algebraic Functions and Projective Curves | 51 | 51 | 0 | 0 | 0 | — |
+| **Total** | | 4373 | 4314 | 42 | 0 | 17 | 159 |
 
 ## Layout
 
