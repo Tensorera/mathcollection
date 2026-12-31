@@ -1,0 +1,168 @@
+# Exercise 3.7.
+
+[Source, line 35](../../../../ConvertedLatex%28EN%29/GTM022/chapters/ch09-s03-ex01-exercises.tex#L35)
+
+**Status:** Solved
+
+The following Fortran program uses sequential scratch files as magnetic tapes. Each input integer is supplied as a sign record (`+` or `-`), followed by its decimal digits in ordinary most-significant-first order, **one digit per record**, followed by a record containing `#`. Supply the two integers consecutively in this format. Output is the nonnegative gcd in ordinary decimal order, one digit per record. The program adopts $\gcd(0,0)=0$. No variable holds an operand, an operand length or a tape position.
+
+```fortran
+program tape_gcd
+  implicit none
+  integer :: a,b,c,tmp,cmp
+  logical :: za,zb
+  open(newunit=a,status='scratch',form='formatted',access='sequential')
+  open(newunit=b,status='scratch',form='formatted',access='sequential')
+  open(newunit=c,status='scratch',form='formatted',access='sequential')
+  call input_number(a,c)
+  call input_number(b,c)
+  do
+     call compare_numbers(a,b,cmp,za,zb)
+     if (za) then
+        call output_number(b,c)
+        exit
+     else if (zb .or. cmp == 0) then
+        call output_number(a,c)
+        exit
+     else if (cmp > 0) then
+        call subtract_numbers(a,b,c)
+        tmp=a
+        a=c
+        c=tmp
+     else
+        call subtract_numbers(b,a,c)
+        tmp=b
+        b=c
+        c=tmp
+     end if
+  end do
+  close(a)
+  close(b)
+  close(c)
+contains
+  subroutine input_number(u,w)
+    integer,intent(in) :: u,w
+    character :: ch
+    logical :: any_digit
+    read(*,'(A1)') ch
+    if (ch /= '+' .and. ch /= '-') error stop 'missing sign'
+    rewind(w)
+    write(w,'(A1)') '#'
+    any_digit=.false.
+    do
+       read(*,'(A1)') ch
+       if (ch == '#') exit
+       if (index('0123456789',ch) == 0) error stop 'bad digit'
+       any_digit=.true.
+       write(w,'(A1)') ch
+    end do
+    if (.not. any_digit) error stop 'missing digits'
+    rewind(u)
+    do
+       backspace(w)
+       read(w,'(A1)') ch
+       if (ch == '#') exit
+       write(u,'(A1)') ch
+       backspace(w)
+    end do
+    write(u,'(A1)') '#'
+    rewind(u)
+  end subroutine
+
+  subroutine digit(u,done,d)
+    integer,intent(in) :: u
+    logical,intent(inout) :: done
+    integer,intent(out) :: d
+    character :: ch
+    d=0
+    if (done) return
+    read(u,'(A1)') ch
+    if (ch == '#') then
+       done=.true.
+    else
+       d=index('0123456789',ch)-1
+    end if
+  end subroutine
+
+  subroutine compare_numbers(u,v,order,zu,zv)
+    integer,intent(in) :: u,v
+    integer,intent(out) :: order
+    logical,intent(out) :: zu,zv
+    integer :: x,y
+    logical :: du,dv
+    rewind(u)
+    rewind(v)
+    du=.false.
+    dv=.false.
+    zu=.true.
+    zv=.true.
+    order=0
+    do
+       call digit(u,du,x)
+       call digit(v,dv,y)
+       if (du .and. dv) exit
+       if (x /= 0) zu=.false.
+       if (y /= 0) zv=.false.
+       if (x > y) order=1
+       if (x < y) order=-1
+    end do
+  end subroutine
+
+  subroutine subtract_numbers(u,v,w)
+    integer,intent(in) :: u,v,w
+    integer :: x,y,d,borrow
+    logical :: du,dv
+    rewind(u)
+    rewind(v)
+    rewind(w)
+    du=.false.
+    dv=.false.
+    borrow=0
+    do
+       call digit(u,du,x)
+       call digit(v,dv,y)
+       if (du .and. dv) exit
+       d=x-y-borrow
+       borrow=0
+       if (d < 0) then
+          d=d+10
+          borrow=1
+       end if
+       write(w,'(I1)') d
+    end do
+    if (borrow /= 0) error stop 'negative difference'
+    write(w,'(A1)') '#'
+    rewind(w)
+  end subroutine
+
+  subroutine output_number(u,w)
+    integer,intent(in) :: u,w
+    character :: ch
+    logical :: started
+    rewind(u)
+    rewind(w)
+    write(w,'(A1)') '#'
+    do
+       read(u,'(A1)') ch
+       if (ch == '#') exit
+       write(w,'(A1)') ch
+    end do
+    started=.false.
+    do
+       backspace(w)
+       read(w,'(A1)') ch
+       if (ch == '#') exit
+       if (ch /= '0') started=.true.
+       if (started) write(*,'(A1)') ch
+       backspace(w)
+    end do
+    if (.not. started) write(*,'(A1)') '0'
+  end subroutine
+end program tape_gcd
+```
+
+The sign is discarded because gcd depends only on magnitudes. Reversal uses a sentinel at the start of a scratch tape. After reading a record in the backward sweep, one backspace returns to its start and the next iteration's backspace reaches the preceding record. The operand tapes therefore store digits least significant first followed by `#`. Once a sentinel is reached, `digit` supplies zeros without further reads.
+
+The comparison retains the last unequal digit comparison, which is the most significant unequal pair. Subtraction scans from low to high, maintaining a borrow of zero or one. At each digit it emits the required residue modulo ten and passes the correct borrow to the next position. The larger operand is always first, so the final borrow vanishes. Leading zero digits need not be removed during computation.
+
+For positive unequal operands, replacing the larger by its difference from the smaller preserves all common divisors and strictly decreases the sum of the magnitudes. Thus the loop terminates at equality or a zero operand, where the reported nonnegative value is the gcd. The final reversal omits leading zeros. The program uses fixed-size local storage and a fixed number of sequential tapes under the exercise's unlimited-storage idealization. It favors simplicity over speed. The source has not been compiled or executed here.

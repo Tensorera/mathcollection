@@ -1,0 +1,17 @@
+# Exercise 1.5.
+
+[Source, lines 79–85](../../../../ConvertedLatex%28EN%29/GTM022/chapters/ch04-s01-algebras-of-predicates.tex#L79-L85) · [Definition 1.4](../../../../ConvertedLatex%28EN%29/GTM022/chapters/ch04-s01-algebras-of-predicates.tex#L62-L74)
+
+**Status:** Solved
+
+A permutation of variable names acts throughout a raw term, including binder labels. A preliminary induction on depth, with an inner induction on tree size for implications of unchanged depth, shows that $u\approx v$ implies $\pi u\approx\pi v$ for every permutation $\pi$. At a clause (c)(ii) node use $\pi c$ as witness. Permutations preserve absence of names and commute with the indicated simultaneous renamings after permuting their names. The other clauses follow immediately by induction. Depth zero is literal equality.
+
+(i) Suppose $z$ occurs in neither quantified endpoint. At a clause (c)(ii) step with witness $c$, choose $t$ absent from both endpoints and $c$, possible because $V$ is infinite and the terms finite. Apply the preceding depth induction to the two body comparisons with $\pi=(z\ t)$. This fixes both endpoints and the binder names $x,y$. The new witness $\pi c$ contains no $z$ and still contains no $y$. This proves the required choice at each positive depth, with no quantified case at depth zero.
+
+(ii) Use the permutation induction with $\pi=(x\ y)$ when $x\ne y$. Since $y$ is absent from both endpoints, this permutation acts on them exactly as replacing $x$ throughout by $y$. If $x=y$ there is nothing to change.
+
+(iii) To make the transitivity argument independent of any prior equivalence assumption, encode a term as a tree retaining each quantifier node but erasing its name. At an atomic argument write the distance to the nearest enclosing binder of that name, counted in binder levels starting at zero, or write its free name when no such binder exists. Use separate tags for distances and names. Denote the resulting tree by $E(w)$.
+
+We prove $u\approx v$ if and only if $E(u)=E(v)$ by induction on quantifier depth and then size. Equality of codes forces equal depth and shape. At depth zero the encoding is literal syntax. For implications apply the induction hypothesis to both children. For a binder $\forall x$, the code is obtained by putting a binder above the body code and replacing each free $x$ below $k$ internal binders by distance $k$. This operation on body codes is injective for fixed $x$, since exactly those distances $k$ can be changed back to the free name $x$. This proves the same-binder case. For distinct binders, a witness in (c)(ii) gives equal codes by the induction hypothesis on the bodies, since globally exchanging $x$ with an absent $y$ changes no binding pattern after the outer binder is added.
+
+Conversely suppose $E((\forall x)a)=E((\forall y)b)$ with $x\ne y$. There is no free $y$ in $a$, as such a name would survive on the left but cannot survive on the right. Realize $E(a)$ as a raw body $c$ by giving every internal binder a distinct fresh name outside $\{x,y\}$ and all free names, using the recorded distances to fill its bound occurrences. Then $y\notin V(c)$, $E(c)=E(a)$, and changing $x$ throughout $c$ to $y$ yields a body whose code equals $E(b)$ by the fixed-binder injectivity just proved. The induction hypothesis gives $c\approx a$ and $c(y)\approx b$, as required by (c)(ii). This proves the characterization, and equality of codes is transitive.

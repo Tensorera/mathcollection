@@ -1,0 +1,54 @@
+# Exercise 3.12.
+
+[Source, line 41](../../../../ConvertedLatex%28EN%29/GTM022/chapters/ch03-s03-ex01-exercises.tex#L41)
+
+**Status:** Solved
+
+Here is a Fortran program using postfix input. Supply the number of tokens on the first line and then one token per line. The tokens `1`, `2`, `3` mean the variables, `F` means falsehood, and `>` means implication with the left operand written first. Expand derived connectives before input. For example, the tokens `1 1 >` on separate lines after a count of `3` represent $x_1\Rightarrow x_1$.
+
+```fortran
+program validity
+  implicit none
+  integer :: n,i,j,k,ios
+  character(len=1), allocatable :: token(:)
+  logical, allocatable :: stack(:)
+  logical :: valid
+  read(*,*,iostat=ios) n
+  if (ios /= 0) error stop 'bad count'
+  if (n < 1) error stop 'empty expression'
+  allocate(token(n),stack(n))
+  do i=1,n
+     read(*,'(A1)',iostat=ios) token(i)
+     if (ios /= 0) error stop 'missing token'
+  end do
+  valid=.true.
+  do j=0,7
+     k=0
+     do i=1,n
+        select case(token(i))
+        case('1','2','3')
+           k=k+1
+           stack(k)=btest(j,iachar(token(i))-iachar('1'))
+        case('F')
+           k=k+1
+           stack(k)=.false.
+        case('>')
+           if (k < 2) error stop 'missing operand'
+           stack(k-1)=(.not. stack(k-1)) .or. stack(k)
+           k=k-1
+        case default
+           error stop 'bad token'
+        end select
+     end do
+     if (k /= 1) error stop 'extra operands'
+     valid=valid .and. stack(1)
+  end do
+  if (valid) then
+     print *, 'VALID'
+  else
+     print *, 'NOT VALID'
+  end if
+end program validity
+```
+
+For a fixed $j$, the three low bits encode one assignment. A leaf pushes its truth value. Reading an implication replaces the two completed operand values $a,b$ in that order by $\neg a\lor b$. Induction on the expression tree proves that processing a complete postfix expression adds just its value to the stack. The checks rule out missing and surplus operands. The eight values of $j$ exhaust the assignments, so the accumulated conjunction is true exactly for a valid input formula. The loops are finite and the stack never needs more than $n$ positions.

@@ -1,0 +1,13 @@
+# Exercise 4.7.
+
+[Source, lines 61–65](../../../../ConvertedLatex%28EN%29/GTM022/chapters/ch09-s04-ex01-exercises.tex#L61-L65) · [Machine coding](../../../../ConvertedLatex%28EN%29/GTM022/chapters/ch09-s04-godel-numbers.tex#L4-L30) · [Transition rules](../../../../ConvertedLatex%28EN%29/GTM022/chapters/ch09-s02-turing-machines.tex#L48-L63)
+
+**Status:** Solved
+
+The universal machine first reads the two unary input blocks, factors their numbers and decodes the finite instruction list and the shortest initial description. Use a fixed finite alphabet for the simulator, storing symbol and state indices as finite numeral strings with separators. Thus arbitrarily large indices do not require infinitely many simulator symbols. Handle the empty instruction list by its chosen special code. Invalid inputs may be sent to a loop, since the exercise specifies behavior only on valid ones.
+
+Maintain the simulated state index and two finite lists of symbol indices. The left list records the squares to the left of the head, nearest first. The right list starts with the scanned square. Unstored positions at either far end are blank. Initially these data come from $d$. At every step search the decoded finite instruction list for a row with the current state and scanned symbol, taking the latter to be $s_0$ for an empty right list.
+
+For a write, replace the first right entry, supplying a blank first if necessary. For a right move, remove the first right entry, using a blank if absent, and prepend it to the left list. For a left move, remove the first left entry with the same blank convention and prepend it to the right list. Update the internal state to the row's final entry. Remove redundant far-end blanks. Each list operation is an effective finite scan, insertion or deletion on encoded finite strings. These routines and the finite-list search are implementable by a fixed machine using the tape simulations of §2.
+
+Induction on simulated steps proves that the lists encode exactly the current configuration. (i) If $M$ never stops, each simulated step finishes and another begins. Thus $U$ fails to halt. (ii) If no instruction applies, reverse the left list to tape order, insert the state symbol and append the right list. Its exterior blanks have been removed, giving precisely the shortest terminal description $d_t$. Compute its Gödel number by the successive-prime algorithm and return that number in unary. The final computation is finite and gives the required output.

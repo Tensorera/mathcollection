@@ -1,0 +1,13 @@
+# Exercise 2.11.
+
+[Source, line 17](../../../../ConvertedLatex%28EN%29/GTM022/chapters/ch09-s02-ex01-exercises.tex#L17) · [Ordinary machine definition](../../../../ConvertedLatex%28EN%29/GTM022/chapters/ch09-s02-turing-machines.tex#L29)
+
+**Status:** Solved
+
+First construct a one-tape simulator with a finite auxiliary alphabet. Encode a finite interval of columns, each recording one symbol of each tape and two independent Boolean flags indicating the locations of the two simulated heads. Use distinct boundary marks. The interval contains both simulated heads and every nonblank, and all omitted columns are blank. Positions on the two tapes can be numbered independently before aligning their origins in the initial encoding.
+
+A scan from the left boundary to the right collects both scanned symbols in the finite control. Together with the simulated internal state they determine the unique next instruction. If there is no instruction, halt in the corresponding encoded terminal configuration. Otherwise make a sweep applying the prescribed writes and moving each head flag one column as prescribed. The two flags are independent, so they may occupy the same column. Each can be moved in a separate sweep by finding it, deleting it, stepping to its new column and setting it there. If necessary insert a blank column by moving an endpoint outward one square. Return to the starting boundary with the new simulated state. Every sweep is finite. Induction on steps gives exact agreement of both decoded tapes, both head positions and the internal state.
+
+It remains to obtain exactly the alphabet $S\times S$. If $|S|\ge2$, put $B=S\times S$ with blank $(s_0,s_0)$. Choose a fixed block length $k$ with $|B|^k$ at least the size of the auxiliary alphabet, and inject the auxiliary letters into $B^k$, coding the unmarked blank by the all-blank block. Replace each simulated square by its block. A finite control can read one whole block, remember its code, rewrite it and move to the start of an adjacent block by counting at most a fixed number of steps. At each macro-step the head is at a block boundary. The infinite blank tails need no explicit encoding. Thus the block simulator uses precisely the required tape alphabet and has the claimed initial and terminal correspondences.
+
+If $|S|=1$, both tapes are entirely blank in every configuration. Under the source's translation-invariant state convention head positions then carry no information. The computation is determined by the finite control alone, and can be reproduced with the single-letter product alphabet.
