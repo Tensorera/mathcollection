@@ -1,0 +1,23 @@
+# Exercise 4.33.
+
+**Label:** 4.33.
+
+[Source](../../../../ConvertedLatex%28EN%29/GTM037/chapters/ch04-ex01-exercises.tex#L49) · [Definition 4.1](../../../../ConvertedLatex%28EN%29/GTM037/chapters/ch04-chapter-4-markov-algorithms.tex#L9)
+
+**Status:** Solved
+
+Here is a finite rule scheme using only the permitted alphabet. Use seven distinct marker words $P,D,E,A_0,A_1,C_0,C_1$, assigning them respectively the codes $2220^j1$ for $j=1,\ldots,7$. These names stand for their literal ternary words. In a concatenation of markers and binary letters the only occurrences of $222$ are marker starts, and the first following one determines the marker uniquely. Thus the following token notation introduces no accidental matches.
+
+Use the groups in this priority order, with $b,c\in\{0,1\}$ throughout.
+
+1. $C_bA_c\to A_cC_b$, $C_bE\to EC_b$, and $C_bc\to cC_b$.
+2. $C_b\to b$.
+3. $Db\to A_bD$.
+4. $D\to E$.
+5. $PA_b\to bPC_b$.
+6. $PE\to\cdot\epsilon$.
+7. $\epsilon\to PD$.
+
+On binary input $b_1\cdots b_n$ only the last rule applies initially. Groups 3 and 4 then produce $PA_{b_1}\cdots A_{b_n}E$. At the start of pass $j$ the word has the form $b_1\cdots b_jP A_{b_{j+1}}\cdots A_{b_n}E b_1\cdots b_j$. If $j<n$, group 5 writes the next original letter before $P$ and creates its courier $C_{b_{j+1}}$. Group 1 moves this courier past every remaining encoded letter, the delimiter and the accumulated copy. Only at the end does group 2 turn it into its binary letter. This proves the invariant for $j+1$.
+
+When $j=n$, group 6 removes the adjacent markers and terminates with the two copies. For $n=0$ it removes $PE$ immediately after initialization. All replacement words use only $0,1,2$.

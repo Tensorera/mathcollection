@@ -12,7 +12,7 @@
 | Sampled review | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Proofreading on main | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
-| Solutions | 45 / 304 | 14.8% | 0 | 16 | 243 | 0 | 0 | 0 |
+| Solutions | 45 / 304 | 14.8% | 0 | 17 | 242 | 0 | 0 | 0 |
 | Chinese translation | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 
 ## Volumes
@@ -61,7 +61,7 @@ Check existing work, contributor assignments and open PRs before claiming a task
 | [GTM034](ConvertedLatex%28EN%29/GTM034/) | Principles of Random Walk | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
 | [GTM035](ConvertedLatex%28EN%29/GTM035/) | Several Complex Variables and Banach Algebras | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM036](ConvertedLatex%28EN%29/GTM036/) | Linear Topological Spaces | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
-| [GTM037](ConvertedLatex%28EN%29/GTM037/) | Mathematical Logic | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
+| [GTM037](ConvertedLatex%28EN%29/GTM037/) | Mathematical Logic | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
 | [GTM038](ConvertedLatex%28EN%29/GTM038/) | Several Complex Variables | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | — |
 | [GTM039](ConvertedLatex%28EN%29/GTM039/) | An Invitation to C∗-Algebras | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM040](ConvertedLatex%28EN%29/GTM040/) | Denumerable Markov Chains | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |

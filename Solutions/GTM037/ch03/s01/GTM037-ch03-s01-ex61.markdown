@@ -1,0 +1,35 @@
+# Exercise 3.61*.
+
+**Label:** 3.61*.
+
+[Source](../../../../ConvertedLatex%28EN%29/GTM037/chapters/ch03-s01-ex01-exercises.tex#L130) · [Pairing functions](../../../../ConvertedLatex%28EN%29/GTM037/chapters/ch03-recursive-functions-turing-computability.tex#L519)
+
+**Status:** Solved
+
+Read the generator printed $\mathfrak a$ as successor, consistently with the notation for successor in the surrounding chapter. Write $E(t)=\operatorname{Exc}(t)=t-\lfloor\sqrt t\rfloor^2$ and $Z(t)=[t=0]$. Let $A$ satisfy the stated hypotheses. We construct its required members without assuming primitive recursion in $A$.
+
+**(1)** Iterating the identity from zero gives the constant zero. Successor and projections give constants of all positive arities. Iterating the constant one gives $\operatorname{sg}$. Iterating $E\circ s$ gives the sequence $0,0,0,\ldots$, so for the complementary sign we instead use $Z(x)=E(\operatorname{sg}(x)+3)$, since $E(3)=2$ and $E(4)=0$, followed by $\operatorname{sg}$. More explicitly $Z(x)=\operatorname{sg}(E(\operatorname{sg}(x)+3))$.
+
+**(2)–(3)** The function $F(t)=t+2Z(E(t+4))+1$ belongs to $A$ by composition and addition. Its iteration is $G(n)=n+2\lfloor\sqrt n\rfloor$. Indeed write $n=r^2+d$, $0\le d\le2r$. Then $G(n)+4=(r+1)^2+d+3$, which is a square exactly when $d=2r$, when it equals $(r+2)^2$. Thus $F$ increases $G(n)$ by three exactly at the transition to the next square and by one otherwise, as required. Also $G(0)=0$.
+
+**(4)** Iterating $t\mapsto G(t)+1$ gives $n^2$, since $G(n^2)+1=(n+1)^2$.
+
+**(5)** Define $D(x,y)=E((x+y)^2+3x+y+1)$. This belongs to $A$. Put $s=x+y$. The argument is below $(s+2)^2$ and its difference from $(s+1)^2$ is $x-y$. Hence $D(x,y)=x-y$ if $x\ge y$, and $D(x,y)=3x+y+1$ otherwise. In particular $D(x,y)=0$ exactly when $x=y$. Every subtraction below with known nonnegative difference can now be implemented by $D$.
+
+**(6)–(7)** The given $\alpha(x)=Z(x)+2Z(D(x,1))$ takes values $1,2,0$ at $0,1,2$ respectively and is zero thereafter. Its iteration $\beta$ cycles through $0,1,2$, so $\beta(x)$ is the residue modulo three. The function $\gamma(t)=t+1+\beta(t)$ sends $3q$ to $3q+1$ and $3q+1$ to $3q+3$. Consequently its iteration satisfies $\varepsilon(2q)=3q$ and $\varepsilon(2q+1)=3q+1$. Thus $k(x)=D(\varepsilon(x),x)=\lfloor x/2\rfloor$ belongs to $A$.
+
+**(8)** The square root function is $i(x)=k(D(G(x),x))$, since $G(x)-x=2\lfloor\sqrt x\rfloor$.
+
+**(9)** Multiplication is $xy=k(D((x+y)^2,x^2+y^2))$. Hence $J(a,b)=((a+b)^2+b)^2+a$ and $L(t)=E(i(t))$ are available. For $u=(a+b)^2+b$ we have $u^2\le J(a,b)<(u+1)^2$ and $(a+b)^2\le u<(a+b+1)^2$. Thus $E(J(a,b))=a$ and $L(J(a,b))=b$. Products now allow conditional selection by $pU+(1-p)V$ for indicators $p$.
+
+**(10)** For the recurrence $k_0=0$, $k_{n+1}=j(n,k_n)$, iterate $t\mapsto J(E(t)+1,j(E(t),L(t)))$. The initial code is $J(0,0)=0$. Induction gives the code $J(n,k_n)$ at step $n$. Decoding by $L$ proves the claim.
+
+**(11)** Define $l(0)=0$. At step $n$, let $d=E(n)$. Set $l(n+1)=L(n)$ if $d=0$ and $l(n+1)=f_1(d-1,l(n))$ otherwise. Use $D(d,1)$ in the second branch, whose value at zero is immaterial. Part (10) applies. We claim $l(n+1)=f_2(L(n),E(n))$. At a square this is precisely the initial condition. Away from a square, $E(n-1)=E(n)-1$ and $L(n-1)=L(n)$ since the integer square root is unchanged. The induction hypothesis and the step equation establish the claim. Therefore $f_2(a,t)=l(J(t,a)+1)$.
+
+**(12)** Apply (11) to the step function $f_2$ in the question, obtaining $H(b,0)=b$ and $H(b,n+1)=f_2(n,H(b,n))$. Then $f_3(a,n)=H(f_1(a),n)$ by induction. This proves the assertion directly.
+
+**(13)** Use (12) with initial function $a\mapsto J(a,f_4(a))$ and step $(n,u)\mapsto J(E(u),f_5(E(u),n,L(u)))$. Its value at $(a,n)$ is $J(a,f_6(a,n))$ by induction. Apply $L$.
+
+**(14)** Encode any nonempty fixed tuple of parameters by repeated $J$, with coordinate projections obtained by repeated $E,L$. Compose the prescribed initial and step functions with the decoders. Part (13) implements recursion on the counter with this single coded parameter. Composing with the tuple encoder restores the original arguments. Without parameters use a dummy parameter and a constant initial function. Thus $A$ is closed under both forms of primitive recursion and contains every primitive recursive function.
+
+Conversely all the generators are primitive recursive, including $E$ by bounded square-root search. Iteration is primitive recursion with initial zero and a step ignoring its counter. The primitive recursive functions therefore constitute an admissible class, proving equality with the intersection.
