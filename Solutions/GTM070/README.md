@@ -1,0 +1,493 @@
+# GTM070 — Singular Homology Theory
+
+487 recorded items; 485 Solved, 2 Partial, 0 Not solved, 0 No problem posed. Statuses are author assessments.
+
+All identified exercises attempted.
+
+- [§2 (g). Compact pairs and differentiable homology](back02/s02/GTM070-back02-s02-compact-pairs.markdown) — Solved
+- [§2 (c). Differentiable contraction of a convex open set](back02/s02/GTM070-back02-s02-convex-contraction.markdown) — Solved
+- [Corollary 2.2](back02/s02/GTM070-back02-s02-corollary22.markdown) — Solved
+- [§2 (e). Range and boundary values of η₁′](back02/s02/GTM070-back02-s02-eta-prime.markdown) — Solved
+- [§2 (e). Modified identities (f.1)–(f.4) and subdivision homotopy](back02/s02/GTM070-back02-s02-modified-homotopy.markdown) — Solved
+- [§2 (d). Exact sequences of a differentiable pair](back02/s02/GTM070-back02-s02-relative-sequences.markdown) — Solved
+- [§2 (e). Small differentiable chains and excision](back02/s02/GTM070-back02-s02-small-chains-excision.markdown) — Solved
+- [§2. Differentiable singular cubes and their faces](back02/s02/GTM070-back02-s02-smooth-faces.markdown) — Solved
+- [§2 (a). Induced chain maps](back02/s02/GTM070-back02-s02-smooth-functoriality.markdown) — Solved
+- [§2 (f). Mayer–Vietoris for differentiable chains](back02/s02/GTM070-back02-s02-smooth-mayer-vietoris.markdown) — Solved
+- [§2 (b). Differentiable homotopy invariance](back02/s02/GTM070-back02-s02-smooth-prism.markdown) — Solved
+- [§2 (e). Subdivision preserves differentiable chains](back02/s02/GTM070-back02-s02-smooth-subdivision.markdown) — Solved
+- [Theorem 2.1, Cases 1 and 2](back02/s02/GTM070-back02-s02-theorem21-convex.markdown) — Solved
+- [Theorem 2.1, Case 5](back02/s02/GTM070-back02-s02-theorem21-euclidean.markdown) — Solved
+- [Theorem 2.1, Case 6](back02/s02/GTM070-back02-s02-theorem21-general.markdown) — Solved
+- [Theorem 2.1, Case 4](back02/s02/GTM070-back02-s02-theorem21-nested.markdown) — Solved
+- [Theorem 2.1, Case 3](back02/s02/GTM070-back02-s02-theorem21-union.markdown) — Solved
+- [Theorem 3.1, Case 3. Inverse limits of differentiable cochains](back02/s03/GTM070-back02-s03-cochains-limit.markdown) — Solved
+- [§3, Extension (b). De Rham's theorem with compact supports](back02/s03/GTM070-back02-s03-compact-isomorphism.markdown) — Solved
+- [§3, Extension (b). Compactly supported forms and cochains](back02/s03/GTM070-back02-s03-compact-subcomplex.markdown) — Solved
+- [§3. Generalized Stokes's theorem for singular cubes](back02/s03/GTM070-back02-s03-cubical-stokes.markdown) — Solved
+- [§3 (c). Integration over degenerate chains](back02/s03/GTM070-back02-s03-degenerate-integral.markdown) — Solved
+- [Theorem 3.1, Case 3. Inverse limits and the Mittag-Leffler condition for forms](back02/s03/GTM070-back02-s03-forms-limit.markdown) — Solved
+- [§3 (a). Bilinearity of integration](back02/s03/GTM070-back02-s03-integral-bilinearity.markdown) — Solved
+- [§3. Well-defined integration over a differentiable cube](back02/s03/GTM070-back02-s03-integral-definition.markdown) — Solved
+- [§3 (b). Naturality of integration](back02/s03/GTM070-back02-s03-integral-naturality.markdown) — Solved
+- [§3. Integration as a natural cochain map](back02/s03/GTM070-back02-s03-integration-map.markdown) — Solved
+- [§3, Extension (a). Integration and products](back02/s03/GTM070-back02-s03-integration-products.markdown) — Solved
+- [Theorem 3.1, Case 3. Sequences (3.3) and (3.4)](back02/s03/GTM070-back02-s03-milnor-sequences.markdown) — Solved
+- [§3. Pullback on the De Rham complex](back02/s03/GTM070-back02-s03-pullback.markdown) — Solved
+- [Theorem 3.1, Case 2. Exactness of (3.1)](back02/s03/GTM070-back02-s03-sequence31.markdown) — Solved
+- [Theorem 3.1, Case 2. Sequence (3.2) and the comparison diagram](back02/s03/GTM070-back02-s03-sequence32.markdown) — Solved
+- [Theorem 3.1, Case 6](back02/s03/GTM070-back02-s03-theorem31-components.markdown) — Solved
+- [Theorem 3.1, Case 5](back02/s03/GTM070-back02-s03-theorem31-connected.markdown) — Solved
+- [Theorem 3.1, Case 1](back02/s03/GTM070-back02-s03-theorem31-convex.markdown) — Solved
+- [Theorem 3.1, Case 4](back02/s03/GTM070-back02-s03-theorem31-euclidean.markdown) — Solved
+- [§3, Extension (a). The product on De Rham cohomology](back02/s03/GTM070-back02-s03-wedge-product.markdown) — Solved
+- [§3. Integral (1) on the punctured plane](ch01/s03/GTM070-ch01-s03-angular-periods.markdown) — Solved
+- [§3. Integral (2), (a)](ch01/s03/GTM070-ch01-s03-axis-complement.markdown) — Solved
+- [§3. Flux through closed surfaces](ch01/s03/GTM070-ch01-s03-flux.markdown) — Solved
+- [§3. Integral (1) on a general planar domain](ch01/s03/GTM070-ch01-s03-general-planar-periods.markdown) — Solved
+- [§3. Integral (2), (c)](ch01/s03/GTM070-ch01-s03-other-complements.markdown) — Solved
+- [§3. Planar potential problem](ch01/s03/GTM070-ch01-s03-planar-potential.markdown) — Solved
+- [§3. Integral (2), (b)](ch01/s03/GTM070-ch01-s03-punctured-space.markdown) — Solved
+- [§3. Integral (2) on a spatial domain](ch01/s03/GTM070-ch01-s03-spatial-periods.markdown) — Solved
+- [Definition 2.3. Oriented boundaries for n = 1, 2, 3](ch02/s02/GTM070-ch02-s02-oriented-boundary.markdown) — Solved
+- [§3. Commutativity of the two degree-zero diagrams](ch02/s03/GTM070-ch02-s03-augmentation-diagrams.markdown) — Solved
+- [(3.5)](ch02/s03/GTM070-ch02-s03-composition.markdown) — Solved
+- [3.1.](ch02/s03/GTM070-ch02-s03-ex31.markdown) — Solved
+- [3.2.](ch02/s03/GTM070-ch02-s03-ex32.markdown) — Solved
+- [3.3.](ch02/s03/GTM070-ch02-s03-ex33.markdown) — Solved
+- [(3.4)](ch02/s03/GTM070-ch02-s03-identity.markdown) — Solved
+- [2.1.](ch02/s04/GTM070-ch02-s04-ex21.markdown) — Solved
+- [Definition 4.1. Homotopy as an equivalence relation](ch02/s04/GTM070-ch02-s04-homotopy-relation.markdown) — Solved
+- [Theorem 4.1. Reduced degree-zero case](ch02/s04/GTM070-ch02-s04-reduced-homotopy.markdown) — Solved
+- [Definition 4.3. Convex subsets](ch02/s05/GTM070-ch02-s05-convex-contraction.markdown) — Solved
+- [Definition 4.4. Deformation retracts](ch02/s05/GTM070-ch02-s05-deformation-retract.markdown) — Solved
+- [Theorem 4.2.](ch02/s05/GTM070-ch02-s05-theorem42.markdown) — Solved
+- [§5. Well-definedness and additivity of the boundary homomorphism](ch02/s06/GTM070-ch02-s06-connecting-map.markdown) — Solved
+- [Diagram (6.1)](ch02/s06/GTM070-ch02-s06-diagram61.markdown) — Solved
+- [5.1. Relative chain basis](ch02/s06/GTM070-ch02-s06-ex51-basis.markdown) — Solved
+- [5.1. Isomorphisms in the exact sequence](ch02/s06/GTM070-ch02-s06-ex51-exactness.markdown) — Solved
+- [5.2.](ch02/s06/GTM070-ch02-s06-ex52.markdown) — Solved
+- [5.3.](ch02/s06/GTM070-ch02-s06-ex53.markdown) — Solved
+- [5.4.](ch02/s06/GTM070-ch02-s06-ex54.markdown) — Solved
+- [5.5.](ch02/s06/GTM070-ch02-s06-ex55.markdown) — Solved
+- [5.6.](ch02/s06/GTM070-ch02-s06-ex56.markdown) — Solved
+- [6.1.](ch02/s06/GTM070-ch02-s06-ex61.markdown) — Solved
+- [6.2.](ch02/s06/GTM070-ch02-s06-ex62.markdown) — Solved
+- [§6. Analogs of (3.4) and (3.5) for maps of pairs](ch02/s06/GTM070-ch02-s06-pair-functoriality.markdown) — Solved
+- [§6. The map j induced by the identity](ch02/s06/GTM070-ch02-s06-quotient-map.markdown) — Solved
+- [Theorem 5.1.](ch02/s06/GTM070-ch02-s06-theorem51.markdown) — Solved
+- [Theorem 6.1.](ch02/s06/GTM070-ch02-s06-theorem61.markdown) — Solved
+- [§7. Footnote 1 (Lebesgue number)](ch02/s07/GTM070-ch02-s07-lebesgue-number.markdown) — Solved
+- [Lemma 7.1.](ch02/s07/GTM070-ch02-s07-lemma71.markdown) — Solved
+- [§7. Property (b) of subdivision](ch02/s07/GTM070-ch02-s07-subdivision-boundary.markdown) — Solved
+- [§7. Formulas (7.4) and (7.3)](ch02/s07/GTM070-ch02-s07-subdivision-homotopy.markdown) — Solved
+- [Proposition 2.5. Continuity of v](ch03/s02/GTM070-ch03-s02-brouwer-continuity.markdown) — Solved
+- [Degree (c)](ch03/s02/GTM070-ch03-s02-degree-c.markdown) — Solved
+- [Degree (d)](ch03/s02/GTM070-ch03-s02-degree-d.markdown) — Solved
+- [Degree (e)](ch03/s02/GTM070-ch03-s02-degree-e.markdown) — Solved
+- [Degree (f)](ch03/s02/GTM070-ch03-s02-degree-f.markdown) — Solved
+- [Degree (g)](ch03/s02/GTM070-ch03-s02-degree-g.markdown) — Solved
+- [Degree (h)](ch03/s02/GTM070-ch03-s02-degree-h.markdown) — Solved
+- [Degree (i)](ch03/s02/GTM070-ch03-s02-degree-i.markdown) — Solved
+- [2.1.](ch03/s02/GTM070-ch03-s02-ex21.markdown) — Solved
+- [2.2.](ch03/s02/GTM070-ch03-s02-ex22.markdown) — Solved
+- [2.3.](ch03/s02/GTM070-ch03-s02-ex23.markdown) — Solved
+- [2.4.](ch03/s02/GTM070-ch03-s02-ex24.markdown) — Solved
+- [2.5.](ch03/s02/GTM070-ch03-s02-ex25.markdown) — Solved
+- [2.6.](ch03/s02/GTM070-ch03-s02-ex26.markdown) — Solved
+- [2.7.](ch03/s02/GTM070-ch03-s02-ex27.markdown) — Solved
+- [2.8.](ch03/s02/GTM070-ch03-s02-ex28.markdown) — Solved
+- [2.9.](ch03/s02/GTM070-ch03-s02-ex29.markdown) — Solved
+- [Example 2.1.](ch03/s02/GTM070-ch03-s02-example21.markdown) — Solved
+- [Theorem 2.1. Hemisphere picture for n = 1](ch03/s02/GTM070-ch03-s02-hemispheres.markdown) — Solved
+- [Proposition 2.3.](ch03/s02/GTM070-ch03-s02-proposition23.markdown) — Solved
+- [Proposition 2.4.](ch03/s02/GTM070-ch03-s02-proposition24.markdown) — Solved
+- [§3. Effect of f₁ on an oriented edge](ch03/s03/GTM070-ch03-s03-edge-orientations.markdown) — Solved
+- [3.1.](ch03/s03/GTM070-ch03-s03-ex31.markdown) — Solved
+- [3.2.](ch03/s03/GTM070-ch03-s03-ex32.markdown) — Solved
+- [3.3.](ch03/s03/GTM070-ch03-s03-ex33.markdown) — Solved
+- [3.4](ch03/s03/GTM070-ch03-s03-ex34.markdown) — Solved
+- [3.5.](ch03/s03/GTM070-ch03-s03-ex35.markdown) — Solved
+- [3.6.](ch03/s03/GTM070-ch03-s03-ex36.markdown) — Solved
+- [3.7.](ch03/s03/GTM070-ch03-s03-ex37.markdown) — Solved
+- [Example 3.1. The four cycles and the integral basis](ch03/s03/GTM070-ch03-s03-example31-basis.markdown) — Solved
+- [Example 3.1. Further graph diagrams and cycle bases](ch03/s03/GTM070-ch03-s03-example31-graphs.markdown) — Solved
+- [Example 3.3.](ch03/s03/GTM070-ch03-s03-example33.markdown) — Solved
+- [Theorem 3.2.](ch03/s03/GTM070-ch03-s03-theorem32.markdown) — Solved
+- [4.1.](ch03/s04/GTM070-ch03-s04-ex41.markdown) — Solved
+- [4.2.](ch03/s04/GTM070-ch03-s04-ex42.markdown) — Solved
+- [Example 4.1. The torus](ch03/s04/GTM070-ch03-s04-example41.markdown) — Solved
+- [Example 4.2. The connected sum of n tori](ch03/s04/GTM070-ch03-s04-example42.markdown) — Solved
+- [Example 4.3. The projective plane](ch03/s04/GTM070-ch03-s04-example43.markdown) — Solved
+- [Example 4.4. The Klein bottle](ch03/s04/GTM070-ch03-s04-example44.markdown) — Solved
+- [Example 4.5. An arbitrary nonorientable compact surface](ch03/s04/GTM070-ch03-s04-example45.markdown) — Solved
+- [Theorem 5.1. Chain diagram (1) and (2)](ch03/s05/GTM070-ch03-s05-chain-diagram.markdown) — Solved
+- [Theorem 5.1. Construction and exactness of Δ](ch03/s05/GTM070-ch03-s05-connecting-map.markdown) — Solved
+- [5.1.](ch03/s05/GTM070-ch03-s05-ex51.markdown) — Solved
+- [5.2.](ch03/s05/GTM070-ch03-s05-ex52.markdown) — Solved
+- [5.3.](ch03/s05/GTM070-ch03-s05-ex53.markdown) — Solved
+- [5.4.](ch03/s05/GTM070-ch03-s05-ex54.markdown) — Solved
+- [Theorem 5.1. Naturality of Δ](ch03/s05/GTM070-ch03-s05-naturality.markdown) — Solved
+- [Theorem 5.1. Reduced homology in dimension zero](ch03/s05/GTM070-ch03-s05-reduced-sequence.markdown) — Solved
+- [6.1.](ch03/s06/GTM070-ch03-s06-ex61.markdown) — Solved
+- [6.10.](ch03/s06/GTM070-ch03-s06-ex610.markdown) — Solved
+- [6.11.](ch03/s06/GTM070-ch03-s06-ex611.markdown) — Solved
+- [6.12.](ch03/s06/GTM070-ch03-s06-ex612.markdown) — Solved
+- [6.13.](ch03/s06/GTM070-ch03-s06-ex613.markdown) — Solved
+- [6.14.](ch03/s06/GTM070-ch03-s06-ex614.markdown) — Solved
+- [6.2.](ch03/s06/GTM070-ch03-s06-ex62.markdown) — Solved
+- [6.3.](ch03/s06/GTM070-ch03-s06-ex63.markdown) — Solved
+- [6.4.](ch03/s06/GTM070-ch03-s06-ex64.markdown) — Solved
+- [6.5.](ch03/s06/GTM070-ch03-s06-ex65.markdown) — Solved
+- [6.6.](ch03/s06/GTM070-ch03-s06-ex66.markdown) — Solved
+- [6.7.](ch03/s06/GTM070-ch03-s06-ex67.markdown) — Solved
+- [6.8.](ch03/s06/GTM070-ch03-s06-ex68.markdown) — Solved
+- [6.9.](ch03/s06/GTM070-ch03-s06-ex69.markdown) — Solved
+- [§6. The Alexander horned sphere](ch03/s06/GTM070-ch03-s06-horned-sphere.markdown) — Solved
+- [Proposition 6.1.](ch03/s06/GTM070-ch03-s06-proposition61.markdown) — Solved
+- [Proposition 6.5. The endpoint argument](ch03/s06/GTM070-ch03-s06-proposition65-endpoints.markdown) — Solved
+- [§6. Embedded arcs with nontrivial complement fundamental group](ch03/s06/GTM070-ch03-s06-wild-arcs.markdown) — Solved
+- [§7. The square T and the homomorphism property](ch03/s07/GTM070-ch03-s07-concatenation.markdown) — Solved
+- [7.1.](ch03/s07/GTM070-ch03-s07-ex71.markdown) — Solved
+- [7.2.](ch03/s07/GTM070-ch03-s07-ex72.markdown) — Solved
+- [§7. Well-definedness of h_X](ch03/s07/GTM070-ch03-s07-hurewicz-well-defined.markdown) — Solved
+- [Inclusion (7.4)](ch03/s07/GTM070-ch03-s07-inclusion74.markdown) — Solved
+- [Lemma 7.2. Completion in all dimensions](ch03/s07/GTM070-ch03-s07-lemma72-all-degrees.markdown) — Solved
+- [Lemma 7.2. Boundary formula for φ_n](ch03/s07/GTM070-ch03-s07-lemma72-boundary.markdown) — Solved
+- [Lemma 7.2. Inductive definition of φ_n](ch03/s07/GTM070-ch03-s07-lemma72-induction.markdown) — Solved
+- [§7. Naturality of h](ch03/s07/GTM070-ch03-s07-naturality.markdown) — Solved
+- [§2. Examples of adjoining cells to a space](ch04/s02/GTM070-ch04-s02-adjoining-examples.markdown) — Solved
+- [Example 3.6. Case 2: Complex projective space](ch04/s03/GTM070-ch04-s03-example36-complex.markdown) — Solved
+- [Example 3.6. Case 3: Quaternionic projective space](ch04/s03/GTM070-ch04-s03-example36-quaternionic.markdown) — Solved
+- [Example 3.6. Case 1: Real projective space](ch04/s03/GTM070-ch04-s03-example36-real.markdown) — Solved
+- [§4. Verification that d_{n-1}d_n = 0](ch04/s04/GTM070-ch04-s04-cellular-boundary.markdown) — Solved
+- [§4. The infinite-dimensional skeleton isomorphism](ch04/s04/GTM070-ch04-s04-infinite-skeleton.markdown) — Solved
+- [Lemma 4.3.](ch04/s04/GTM070-ch04-s04-lemma43.markdown) — Solved
+- [§4. Rank property (a)](ch04/s04/GTM070-ch04-s04-rank-a.markdown) — Solved
+- [§4. Rank property (b)](ch04/s04/GTM070-ch04-s04-rank-b.markdown) — Solved
+- [§4. Equivalence of the two definitions of rank](ch04/s04/GTM070-ch04-s04-rank-definitions.markdown) — Solved
+- [7.1.](ch04/s07/GTM070-ch04-s07-ex71.markdown) — Solved
+- [7.2.](ch04/s07/GTM070-ch04-s07-ex72.markdown) — Solved
+- [7.3.](ch04/s07/GTM070-ch04-s07-ex73.markdown) — Solved
+- [Theorem 8.1.](ch04/s08/GTM070-ch04-s08-theorem81.markdown) — Solved
+- [Theorem 8.2. Elimination of the selected face coefficients](ch04/s08/GTM070-ch04-s08-theorem82-elimination.markdown) — Solved
+- [Theorem 8.2. Enumeration of the top-dimensional cells](ch04/s08/GTM070-ch04-s08-theorem82-enumeration.markdown) — Solved
+- [Definition 2.5. Identification of d_* with f_*](ch05/s02/GTM070-ch05-s02-cone-connecting.markdown) — Solved
+- [Definition 2.5. The mapping-cone differential](ch05/s02/GTM070-ch05-s02-cone-differential.markdown) — Solved
+- [Definition 2.5. The maps i and j and the cone exact sequence](ch05/s02/GTM070-ch05-s02-cone-sequence.markdown) — Solved
+- [Definition 2.4. Naturality of the connecting homomorphism](ch05/s02/GTM070-ch05-s02-connecting-naturality.markdown) — Solved
+- [2.1.](ch05/s02/GTM070-ch05-s02-ex21.markdown) — Solved
+- [2.2.](ch05/s02/GTM070-ch05-s02-ex22.markdown) — Solved
+- [2.3.](ch05/s02/GTM070-ch05-s02-ex23.markdown) — Solved
+- [2.4.](ch05/s02/GTM070-ch05-s02-ex24.markdown) — Solved
+- [2.5.](ch05/s02/GTM070-ch05-s02-ex25.markdown) — Solved
+- [2.6.](ch05/s02/GTM070-ch05-s02-ex26.markdown) — Solved
+- [2.7.](ch05/s02/GTM070-ch05-s02-ex27.markdown) — Solved
+- [2.8.](ch05/s02/GTM070-ch05-s02-ex28.markdown) — Solved
+- [2.9.](ch05/s02/GTM070-ch05-s02-ex29.markdown) — Solved
+- [Lemma 2.4. Verification of the contraction identity](ch05/s02/GTM070-ch05-s02-lemma24.markdown) — Solved
+- [Proposition 2.1.](ch05/s02/GTM070-ch05-s02-proposition21.markdown) — Solved
+- [Proposition 2.2.](ch05/s02/GTM070-ch05-s02-proposition22.markdown) — Solved
+- [Definition 2.4. Connecting homomorphism and exactness](ch05/s02/GTM070-ch05-s02-short-exact-homology.markdown) — Solved
+- [Theorem 2.3. Equations (2.2)–(2.5)](ch05/s02/GTM070-ch05-s02-theorem23-blocks.markdown) — Solved
+- [Theorem 2.3. The only-if implication](ch05/s02/GTM070-ch05-s02-theorem23-necessity.markdown) — Solved
+- [§3. Extension of the properties of §§II.2–II.5 to coefficients in G](ch05/s03/GTM070-ch05-s03-basic-properties.markdown) — Solved
+- [§3. Excision with arbitrary coefficients](ch05/s03/GTM070-ch05-s03-excision.markdown) — Solved
+- [Lemma 3.1.](ch05/s03/GTM070-ch05-s03-lemma31.markdown) — Solved
+- [Lemma 3.2.](ch05/s03/GTM070-ch05-s03-lemma32.markdown) — Solved
+- [§3. Mayer–Vietoris with arbitrary coefficients](ch05/s03/GTM070-ch05-s03-mayer-vietoris.markdown) — Solved
+- [§3. Homology of a point with coefficients in G](ch05/s03/GTM070-ch05-s03-point.markdown) — Solved
+- [§3. Reduced homology and the split augmentation sequence](ch05/s03/GTM070-ch05-s03-reduced-homology.markdown) — Solved
+- [§3. The small-chain theorem with arbitrary coefficients](ch05/s03/GTM070-ch05-s03-small-chains.markdown) — Solved
+- [§3. Exactness after tensoring and the splitting criterion](ch05/s03/GTM070-ch05-s03-tensor-exactness.markdown) — Solved
+- [Definition 3.1. Tensoring complexes, chain maps and chain homotopies](ch05/s03/GTM070-ch05-s03-tensor-verification.markdown) — Solved
+- [§5. Naturality of the Bockstein operator](ch05/s05/GTM070-ch05-s05-bockstein-naturality.markdown) — Solved
+- [§5. Naturality properties (a) and (b) of h_#](ch05/s05/GTM070-ch05-s05-coefficient-naturality.markdown) — Solved
+- [§5. Exactness of the coefficient chain sequence](ch05/s05/GTM070-ch05-s05-coefficient-sequence.markdown) — Solved
+- [5.1.](ch05/s05/GTM070-ch05-s05-ex51.markdown) — Solved
+- [§5. The left R-module structure on homology](ch05/s05/GTM070-ch05-s05-module-structure.markdown) — Solved
+- [§6. Well-definedness and additivity of α](ch05/s06/GTM070-ch05-s06-alpha-definition.markdown) — Solved
+- [§6. Naturality of α, (a)–(c)](ch05/s06/GTM070-ch05-s06-alpha-naturality.markdown) — Solved
+- [Theorem 6.2. Naturality of β](ch05/s06/GTM070-ch05-s06-beta-naturality.markdown) — Solved
+- [6.1.](ch05/s06/GTM070-ch05-s06-ex61.markdown) — Solved
+- [6.2.](ch05/s06/GTM070-ch05-s06-ex62.markdown) — Solved
+- [6.3.](ch05/s06/GTM070-ch05-s06-ex63.markdown) — Solved
+- [6.4.](ch05/s06/GTM070-ch05-s06-ex64.markdown) — Solved
+- [6.5.](ch05/s06/GTM070-ch05-s06-ex65.markdown) — Solved
+- [§6. The free quotient complex in the alternative proof of excision](ch05/s06/GTM070-ch05-s06-excision-quotient.markdown) — Solved
+- [§6. Alternative proof of the small-chain isomorphism](ch05/s06/GTM070-ch05-s06-small-chain-quotient.markdown) — Solved
+- [Theorem 6.2. Construction of the chain map to H(K)](ch05/s06/GTM070-ch05-s06-uct-projection.markdown) — Solved
+- [Theorem 6.2. Splitting and naturality in the coefficient group](ch05/s06/GTM070-ch05-s06-uct-splitting.markdown) — Solved
+- [§7. Cellular chains and their boundary with coefficients in G](ch05/s07/GTM070-ch05-s07-cellular-coefficients.markdown) — Solved
+- [§7. Proposition III.6.1 with arbitrary coefficients](ch05/s07/GTM070-ch05-s07-compact-support.markdown) — Solved
+- [§7. Mod 2 homology of a nonorientable pseudomanifold](ch05/s07/GTM070-ch05-s07-mod-two-pseudomanifold.markdown) — Solved
+- [2.1.](ch06/s02/GTM070-ch06-s02-ex21.markdown) — Solved
+- [2.2.](ch06/s02/GTM070-ch06-s02-ex22.markdown) — Solved
+- [Definition 2.1. Verification that the tensor-product boundary squares to zero](ch06/s02/GTM070-ch06-s02-tensor-boundary.markdown) — Solved
+- [Theorem 2.1.](ch06/s02/GTM070-ch06-s02-theorem21.markdown) — Solved
+- [§3. Verification that ζ is a chain map](ch06/s03/GTM070-ch06-s03-zeta-chain-map.markdown) — Solved
+- [§3. Naturality of ζ](ch06/s03/GTM070-ch06-s03-zeta-naturality.markdown) — Solved
+- [§4. Well-definedness of α](ch06/s04/GTM070-ch06-s04-alpha-definition.markdown) — Solved
+- [§4. Naturality of α, (a) and (b)](ch06/s04/GTM070-ch06-s04-alpha-naturality.markdown) — Solved
+- [§4. Naturality of α, (c)](ch06/s04/GTM070-ch06-s04-alpha-second-boundary.markdown) — Solved
+- [§4. Is tensor-product homology determined by the homology of the factors?](ch06/s04/GTM070-ch06-s04-tensor-homology.markdown) — Solved
+- [Lemma 5.4. Naturality of the degree-one homotopy construction](ch06/s05/GTM070-ch06-s05-dbar-naturality.markdown) — Solved
+- [Lemma 5.2. Face and degeneracy identities](ch06/s05/GTM070-ch06-s05-degeneracy-identities.markdown) — Solved
+- [§5. Verification of η, (a)](ch06/s05/GTM070-ch06-s05-eta-a.markdown) — Solved
+- [§5. Verification of η, (b)](ch06/s05/GTM070-ch06-s05-eta-b.markdown) — Solved
+- [§5. Verification of η, (c)](ch06/s05/GTM070-ch06-s05-eta-c.markdown) — Solved
+- [§5. Verification of η, (d)](ch06/s05/GTM070-ch06-s05-eta-d.markdown) — Solved
+- [5.1.](ch06/s05/GTM070-ch06-s05-ex51.markdown) — Solved
+- [5.2.](ch06/s05/GTM070-ch06-s05-ex52.markdown) — Solved
+- [5.3.](ch06/s05/GTM070-ch06-s05-ex53.markdown) — Solved
+- [5.4.](ch06/s05/GTM070-ch06-s05-ex54.markdown) — Solved
+- [Lemma 5.5.](ch06/s05/GTM070-ch06-s05-lemma55.markdown) — Solved
+- [Lemma 5.2. Construction of the natural section ν_n](ch06/s05/GTM070-ch06-s05-natural-section.markdown) — Solved
+- [Proposition 5.1.](ch06/s05/GTM070-ch06-s05-proposition51.markdown) — Solved
+- [§5. Augmentation of a tensor product](ch06/s05/GTM070-ch06-s05-tensor-augmentation.markdown) — Solved
+- [Lemma 5.3. Verification of ξ₁](ch06/s05/GTM070-ch06-s05-xi-one.markdown) — Solved
+- [Lemma 5.3. Naturality and augmentation of ξ₀](ch06/s05/GTM070-ch06-s05-xi-zero.markdown) — Solved
+- [6.1.](ch06/s06/GTM070-ch06-s06-ex61.markdown) — Solved
+- [6.2.](ch06/s06/GTM070-ch06-s06-ex62.markdown) — Solved
+- [6.3.](ch06/s06/GTM070-ch06-s06-ex63.markdown) — Solved
+- [6.4.](ch06/s06/GTM070-ch06-s06-ex64.markdown) — Solved
+- [6.5.](ch06/s06/GTM070-ch06-s06-ex65.markdown) — Solved
+- [6.6.](ch06/s06/GTM070-ch06-s06-ex66.markdown) — Solved
+- [6.7.](ch06/s06/GTM070-ch06-s06-ex67.markdown) — Solved
+- [6.8.](ch06/s06/GTM070-ch06-s06-ex68.markdown) — Solved
+- [Example 6.1.](ch06/s06/GTM070-ch06-s06-example61.markdown) — Solved
+- [Definition 6.1. Sufficient conditions (a) and (b) for an excisive couple](ch06/s06/GTM070-ch06-s06-excisive-criteria.markdown) — Solved
+- [§6. Natural isomorphism of relative tensor complexes](ch06/s06/GTM070-ch06-s06-relative-tensor.markdown) — Solved
+- [§2. Induced cochain map and cochain homotopy, (a) and (b)](ch07/s02/GTM070-ch07-s02-induced-cochains.markdown) — Solved
+- [§2. Reduced cohomology of a point](ch07/s02/GTM070-ch07-s02-reduced-point.markdown) — Solved
+- [§3. Exactness and naturality of the cohomology Bockstein](ch07/s03/GTM070-ch07-s03-bockstein.markdown) — Solved
+- [§3. Naturality of coefficient homomorphisms, (a) and (b)](ch07/s03/GTM070-ch07-s03-coefficient-naturality.markdown) — Solved
+- [§3. The left R-module structure on cohomology](ch07/s03/GTM070-ch07-s03-module-structure.markdown) — Solved
+- [Example 4.1. Quotients and direct sums of divisible groups](ch07/s04/GTM070-ch07-s04-divisible-operations.markdown) — Solved
+- [§4. Naturality of α for spaces, (a), (b), and (c)](ch07/s04/GTM070-ch07-s04-evaluation-naturality.markdown) — Solved
+- [4.1.](ch07/s04/GTM070-ch07-s04-ex41.markdown) — Solved
+- [4.10.](ch07/s04/GTM070-ch07-s04-ex410.markdown) — Solved
+- [4.11.](ch07/s04/GTM070-ch07-s04-ex411.markdown) — Solved
+- [4.2.](ch07/s04/GTM070-ch07-s04-ex42.markdown) — Solved
+- [4.3.](ch07/s04/GTM070-ch07-s04-ex43.markdown) — Solved
+- [4.4.](ch07/s04/GTM070-ch07-s04-ex44.markdown) — Solved
+- [4.5.](ch07/s04/GTM070-ch07-s04-ex45.markdown) — Solved
+- [4.6.](ch07/s04/GTM070-ch07-s04-ex46.markdown) — Solved
+- [4.7.](ch07/s04/GTM070-ch07-s04-ex47.markdown) — Solved
+- [4.8.](ch07/s04/GTM070-ch07-s04-ex48.markdown) — Solved
+- [4.9.](ch07/s04/GTM070-ch07-s04-ex49.markdown) — Solved
+- [§4. Properties (1), (2), and (3) of Ext](ch07/s04/GTM070-ch07-s04-ext-computations.markdown) — Solved
+- [§4. Exact sequences (4.1) and (4.2)](ch07/s04/GTM070-ch07-s04-ext-exact-sequences.markdown) — Solved
+- [§4. Definition of Ext(f,g)](ch07/s04/GTM070-ch07-s04-ext-functoriality.markdown) — Solved
+- [§4. Independence and equivalence of the two definitions of Ext](ch07/s04/GTM070-ch07-s04-ext-resolutions.markdown) — Solved
+- [§4. Projectivity of free abelian groups](ch07/s04/GTM070-ch07-s04-free-projective.markdown) — Solved
+- [§4. An injective abelian group is divisible](ch07/s04/GTM070-ch07-s04-injective-divisible.markdown) — Solved
+- [§4. Well-definedness and additivity of the inner product](ch07/s04/GTM070-ch07-s04-inner-product.markdown) — Solved
+- [Lemma 4.4.](ch07/s04/GTM070-ch07-s04-lemma44.markdown) — Solved
+- [Theorem 4.3. Universal coefficient sequence and its splitting](ch07/s04/GTM070-ch07-s04-theorem43.markdown) — Solved
+- [§5. Cellular cochain supports, conditions (b), (c), and (d)](ch07/s05/GTM070-ch07-s05-cellular-support.markdown) — Solved
+- [§5. Support of singular cochains and locally zero cochains](ch07/s05/GTM070-ch07-s05-singular-support.markdown) — Solved
+- [§6. Counterexample to the compact-pair inverse-limit conjecture](ch07/s06/GTM070-ch07-s06-compact-inverse-limit.markdown) — Solved
+- [6.1.](ch07/s06/GTM070-ch07-s06-ex61.markdown) — Solved
+- [6.2.](ch07/s06/GTM070-ch07-s06-ex62.markdown) — Solved
+- [§6. Verification of Hom(Φ,1) and Hom(Ψ,1)](ch07/s06/GTM070-ch07-s06-mayer-vietoris-maps.markdown) — Solved
+- [§2. Properties of the generalized inner product](ch08/s02/GTM070-ch08-s02-generalized-inner-product.markdown) — Solved
+- [§3. Naturality and bilinearity of cap products](ch08/s03/GTM070-ch08-s03-cap-naturality.markdown) — Solved
+- [§3. Passage of the cross product to cohomology, (1)–(3)](ch08/s03/GTM070-ch08-s03-cross-classes.markdown) — Solved
+- [§3. Verification of the coboundary formula for the cochain cross product](ch08/s03/GTM070-ch08-s03-cross-coboundary.markdown) — Solved
+- [§3. Correspondence between cross products and cup products](ch08/s03/GTM070-ch08-s03-cross-cup-correspondence.markdown) — Solved
+- [§3. Bilinearity and naturality of cross products](ch08/s03/GTM070-ch08-s03-cross-naturality.markdown) — Solved
+- [§3. Bilinearity and naturality of cup products](ch08/s03/GTM070-ch08-s03-cup-naturality.markdown) — Solved
+- [§3. Correspondence between slant products and cap products](ch08/s03/GTM070-ch08-s03-slant-cap-correspondence.markdown) — Solved
+- [§3. Slant product on singular chains and homology classes](ch08/s03/GTM070-ch08-s03-slant-classes.markdown) — Solved
+- [§3. Verification of the tensor slant boundary formula](ch08/s03/GTM070-ch08-s03-slant-differential.markdown) — Solved
+- [§3. Naturality of the slant product and its adjoint formulation](ch08/s03/GTM070-ch08-s03-slant-naturality.markdown) — Solved
+- [§4. Relative cross product and naturality](ch08/s04/GTM070-ch08-s04-relative-cross.markdown) — Solved
+- [§4. Relative cup and cap products from the diagonal](ch08/s04/GTM070-ch08-s04-relative-diagonal.markdown) — Solved
+- [§4. Relative slant product and naturality](ch08/s04/GTM070-ch08-s04-relative-slant.markdown) — Solved
+- [§5. Homotopy commutativity of the augmentation diagrams](ch08/s05/GTM070-ch08-s05-augmentation-homotopies.markdown) — Solved
+- [§5. Associative law for cap products](ch08/s05/GTM070-ch08-s05-cap-associativity.markdown) — Partial
+- [§5. Associative law for cross products](ch08/s05/GTM070-ch08-s05-cross-associativity.markdown) — Solved
+- [§5. Commutative law for cross products](ch08/s05/GTM070-ch08-s05-cross-commutativity.markdown) — Solved
+- [§5. Existence of units for cross and cup products](ch08/s05/GTM070-ch08-s05-cross-cup-units.markdown) — Solved
+- [§5. Associative law for cup products](ch08/s05/GTM070-ch08-s05-cup-associativity.markdown) — Solved
+- [§5. Commutative law for cup products](ch08/s05/GTM070-ch08-s05-cup-commutativity.markdown) — Solved
+- [5.1.](ch08/s05/GTM070-ch08-s05-ex51.markdown) — Solved
+- [5.2.](ch08/s05/GTM070-ch08-s05-ex52.markdown) — Solved
+- [5.3](ch08/s05/GTM070-ch08-s05-ex53.markdown) — Solved
+- [§5. The signed interchange T is a chain map](ch08/s05/GTM070-ch08-s05-signed-switch.markdown) — Solved
+- [§5. Associative law for slant products](ch08/s05/GTM070-ch08-s05-slant-associativity.markdown) — Solved
+- [§5. Existence of units for slant and cap products](ch08/s05/GTM070-ch08-s05-slant-cap-units.markdown) — Solved
+- [§5. Associativity of ξ up to natural chain homotopy](ch08/s05/GTM070-ch08-s05-xi-associativity.markdown) — Solved
+- [§5. Homotopy commutativity of the Eilenberg–Zilber map](ch08/s05/GTM070-ch08-s05-xi-switch.markdown) — Solved
+- [§6. Exactness of the relative Mayer–Vietoris chain sequence](ch08/s06/GTM070-ch08-s06-relative-mayer-vietoris.markdown) — Solved
+- [§7. (d) Cap products](ch08/s07/GTM070-ch08-s07-cap-connecting.markdown) — Solved
+- [§7. (a) Cross products](ch08/s07/GTM070-ch08-s07-cross-connecting.markdown) — Solved
+- [§7. (b) Cup products](ch08/s07/GTM070-ch08-s07-cup-connecting.markdown) — Solved
+- [7.1.](ch08/s07/GTM070-ch08-s07-ex71.markdown) — Solved
+- [7.2.](ch08/s07/GTM070-ch08-s07-ex72.markdown) — Solved
+- [7.3.](ch08/s07/GTM070-ch08-s07-ex73.markdown) — Solved
+- [§7. (c) Slant products](ch08/s07/GTM070-ch08-s07-slant-connecting.markdown) — Solved
+- [§8. Evaluation of the cap product by augmentation](ch08/s08/GTM070-ch08-s08-augmentation.markdown) — Solved
+- [§8. (c) Inner product and cap product](ch08/s08/GTM070-ch08-s08-inner-cap.markdown) — Solved
+- [§8. (a) Inner product and homology cross product](ch08/s08/GTM070-ch08-s08-inner-cross.markdown) — Solved
+- [§8. (b) Inner product and slant product](ch08/s08/GTM070-ch08-s08-inner-slant.markdown) — Solved
+- [§8. Mutual determination of products over a field](ch08/s08/GTM070-ch08-s08-product-duality.markdown) — Solved
+- [§9. Extension of α to arbitrary coefficients](ch08/s09/GTM070-ch08-s09-alpha-coefficients.markdown) — Solved
+- [§9. Equation (9.1)](ch08/s09/GTM070-ch08-s09-equation91.markdown) — Solved
+- [§9. Equation (9.2)](ch08/s09/GTM070-ch08-s09-equation92.markdown) — Solved
+- [§10. The graded cohomology ring](ch08/s10/GTM070-ch08-s10-cohomology-ring.markdown) — Solved
+- [Example 10.1.](ch08/s10/GTM070-ch08-s10-example101.markdown) — Solved
+- [Example 10.2.](ch08/s10/GTM070-ch08-s10-example102.markdown) — Solved
+- [Corollary 11.3.](ch08/s11/GTM070-ch08-s11-corollary113.markdown) — Solved
+- [Corollary 11.5.](ch08/s11/GTM070-ch08-s11-corollary115.markdown) — Solved
+- [§11. Extension of the cross product to the direct sum](ch08/s11/GTM070-ch08-s11-cross-direct-sum.markdown) — Solved
+- [§11. Infinite discrete spaces and the finiteness hypothesis](ch08/s11/GTM070-ch08-s11-discrete-counterexample.markdown) — Solved
+- [11.1.](ch08/s11/GTM070-ch08-s11-ex111.markdown) — Solved
+- [11.2.](ch08/s11/GTM070-ch08-s11-ex112.markdown) — Solved
+- [11.3.](ch08/s11/GTM070-ch08-s11-ex113.markdown) — Solved
+- [Example 11.1.](ch08/s11/GTM070-ch08-s11-example111.markdown) — Solved
+- [§11. Tensor and Hom identifications over a field](ch08/s11/GTM070-ch08-s11-field-identifications.markdown) — Solved
+- [Definition 11.1. Graded tensor product of rings](ch08/s11/GTM070-ch08-s11-graded-tensor-ring.markdown) — Solved
+- [§11. The Hom–tensor isomorphism for complexes](ch08/s11/GTM070-ch08-s11-hom-tensor-complexes.markdown) — Solved
+- [§11. The finite-free Hom–tensor isomorphism](ch08/s11/GTM070-ch08-s11-hom-tensor.markdown) — Solved
+- [Lemma 11.1. Verification of the chain homotopy equivalence](ch08/s11/GTM070-ch08-s11-lemma111-chain-map.markdown) — Solved
+- [Lemma 11.1. Construction of φ, ψ, and θ](ch08/s11/GTM070-ch08-s11-lemma111-lifts.markdown) — Solved
+- [Theorem 11.2.](ch08/s11/GTM070-ch08-s11-theorem112.markdown) — Solved
+- [Theorem 11.4.](ch08/s11/GTM070-ch08-s11-theorem114.markdown) — Solved
+- [2.1.](ch09/s02/GTM070-ch09-s02-ex21.markdown) — Solved
+- [2.2.](ch09/s02/GTM070-ch09-s02-ex22.markdown) — Solved
+- [2.3.](ch09/s02/GTM070-ch09-s02-ex23.markdown) — Solved
+- [2.4.](ch09/s02/GTM070-ch09-s02-ex24.markdown) — Solved
+- [2.5.](ch09/s02/GTM070-ch09-s02-ex25.markdown) — Solved
+- [Example 2.1. (a), (b), and (c)](ch09/s02/GTM070-ch09-s02-example21abc.markdown) — Solved
+- [Example 2.1. (d)](ch09/s02/GTM070-ch09-s02-example21d.markdown) — Solved
+- [Lemma 2.2. Case 1](ch09/s02/GTM070-ch09-s02-lemma22-case1.markdown) — Solved
+- [Lemma 2.2. Case 2, (a) and (b)](ch09/s02/GTM070-ch09-s02-lemma22-case2.markdown) — Solved
+- [Lemma 2.2. Case 3](ch09/s02/GTM070-ch09-s02-lemma22-case3.markdown) — Solved
+- [Lemma 2.2. Case 4](ch09/s02/GTM070-ch09-s02-lemma22-case4.markdown) — Solved
+- [Lemma 2.2. Cases 5 and 6](ch09/s02/GTM070-ch09-s02-lemma22-general.markdown) — Solved
+- [§2. Canonical identification of local homology groups in Euclidean space](ch09/s02/GTM070-ch09-s02-local-transport.markdown) — Solved
+- [§2. Continuity of the mod 2 orientation](ch09/s02/GTM070-ch09-s02-mod-two-orientation.markdown) — Solved
+- [§2. Failure of a global orientation class on a noncompact manifold](ch09/s02/GTM070-ch09-s02-noncompact-global.markdown) — Solved
+- [Theorem 2.1. Verification of the glued orientation class](ch09/s02/GTM070-ch09-s02-theorem21-gluing.markdown) — Solved
+- [Theorem 2.3.](ch09/s02/GTM070-ch09-s02-theorem23.markdown) — Solved
+- [§3. Compact spaces and invariance under proper homotopy](ch09/s03/GTM070-ch09-s03-compact-invariance.markdown) — Solved
+- [§3. Compactly supported cochains form a subcomplex](ch09/s03/GTM070-ch09-s03-compact-subcomplex.markdown) — Solved
+- [§3. Direct-limit description of compactly supported cohomology](ch09/s03/GTM070-ch09-s03-direct-limit.markdown) — Solved
+- [3.1.](ch09/s03/GTM070-ch09-s03-ex31.markdown) — Solved
+- [3.2.](ch09/s03/GTM070-ch09-s03-ex32.markdown) — Solved
+- [3.3.](ch09/s03/GTM070-ch09-s03-ex33.markdown) — Solved
+- [Theorem 4.1. Case 2, the compact-support Mayer–Vietoris sequence](ch09/s04/GTM070-ch09-s04-compact-mayer-vietoris.markdown) — Solved
+- [§4. Compatibility of cap products with enlargement of compact supports](ch09/s04/GTM070-ch09-s04-duality-compatibility.markdown) — Solved
+- [Theorem 4.1. Case 1, the Euclidean duality map](ch09/s04/GTM070-ch09-s04-euclidean-duality.markdown) — Solved
+- [4.1.](ch09/s04/GTM070-ch09-s04-ex41.markdown) — Solved
+- [4.2.](ch09/s04/GTM070-ch09-s04-ex42.markdown) — Solved
+- [4.3.](ch09/s04/GTM070-ch09-s04-ex43.markdown) — Solved
+- [4.4.](ch09/s04/GTM070-ch09-s04-ex44.markdown) — Solved
+- [4.5.](ch09/s04/GTM070-ch09-s04-ex45.markdown) — Solved
+- [4.6.](ch09/s04/GTM070-ch09-s04-ex46.markdown) — Solved
+- [4.7.](ch09/s04/GTM070-ch09-s04-ex47.markdown) — Solved
+- [4.8.](ch09/s04/GTM070-ch09-s04-ex48.markdown) — Solved
+- [4.9.](ch09/s04/GTM070-ch09-s04-ex49.markdown) — Solved
+- [Theorem 4.1. Case 2, application of the five-lemma](ch09/s04/GTM070-ch09-s04-five-lemma.markdown) — Solved
+- [Theorem 4.1. Case 5, arbitrary oriented manifolds](ch09/s04/GTM070-ch09-s04-general-manifolds.markdown) — Solved
+- [Theorem 4.1. Case 3, nested unions](ch09/s04/GTM070-ch09-s04-nested-unions.markdown) — Solved
+- [§4. Commutativity of the open-inclusion duality diagram](ch09/s04/GTM070-ch09-s04-open-duality.markdown) — Solved
+- [Theorem 4.1. Case 4, open subsets of Euclidean space](ch09/s04/GTM070-ch09-s04-open-euclidean.markdown) — Solved
+- [§4. The open-inclusion homomorphism τ, properties (a) and (b)](ch09/s04/GTM070-ch09-s04-open-extension.markdown) — Solved
+- [Theorem 4.2.](ch09/s04/GTM070-ch09-s04-theorem42.markdown) — Solved
+- [§5. Immediate consequences of compact-manifold duality](ch09/s05/GTM070-ch09-s05-basic-consequences.markdown) — Solved
+- [Theorem 5.1. Nonorientable manifolds in characteristic two](ch09/s05/GTM070-ch09-s05-characteristic-two.markdown) — Solved
+- [5.1.](ch09/s05/GTM070-ch09-s05-ex51.markdown) — Solved
+- [5.2.](ch09/s05/GTM070-ch09-s05-ex52.markdown) — Solved
+- [5.3.](ch09/s05/GTM070-ch09-s05-ex53.markdown) — Solved
+- [5.4.](ch09/s05/GTM070-ch09-s05-ex54.markdown) — Solved
+- [5.5.](ch09/s05/GTM070-ch09-s05-ex55.markdown) — Solved
+- [5.6.](ch09/s05/GTM070-ch09-s05-ex56.markdown) — Solved
+- [5.7.](ch09/s05/GTM070-ch09-s05-ex57.markdown) — Solved
+- [5.8.](ch09/s05/GTM070-ch09-s05-ex58.markdown) — Solved
+- [§5. Evaluation on the torsion-free quotients](ch09/s05/GTM070-ch09-s05-free-evaluation.markdown) — Solved
+- [Proposition 5.4. Even dimension of the middle cohomology](ch09/s05/GTM070-ch09-s05-proposition54.markdown) — Solved
+- [Theorem 5.3.](ch09/s05/GTM070-ch09-s05-theorem53.markdown) — Solved
+- [§6. Passage to the direct limit in Diagram (6.1)](ch09/s06/GTM070-ch09-s06-diagram61.markdown) — Solved
+- [6.1.](ch09/s06/GTM070-ch09-s06-ex61.markdown) — Solved
+- [6.2.](ch09/s06/GTM070-ch09-s06-ex62.markdown) — Solved
+- [6.3.](ch09/s06/GTM070-ch09-s06-ex63.markdown) — Solved
+- [6.4.](ch09/s06/GTM070-ch09-s06-ex64.markdown) — Solved
+- [6.5.](ch09/s06/GTM070-ch09-s06-ex65.markdown) — Solved
+- [6.6.](ch09/s06/GTM070-ch09-s06-ex66.markdown) — Solved
+- [Example 6.1.](ch09/s06/GTM070-ch09-s06-example61.markdown) — Solved
+- [§6. Identification of h* with restriction](ch09/s06/GTM070-ch09-s06-inclusion-map.markdown) — Solved
+- [§6. Compatibility of the neighborhood-restriction homomorphisms](ch09/s06/GTM070-ch09-s06-neighborhood-restrictions.markdown) — Solved
+- [§6. The origin is not taut in A](ch09/s06/GTM070-ch09-s06-origin-not-taut.markdown) — Solved
+- [§6. The compactified oscillating graph in S²](ch09/s06/GTM070-ch09-s06-oscillating-graph.markdown) — Solved
+- [Proposition 6.2.](ch09/s06/GTM070-ch09-s06-proposition62.markdown) — Solved
+- [Proposition 6.3.](ch09/s06/GTM070-ch09-s06-proposition63.markdown) — Solved
+- [Proposition 6.4.](ch09/s06/GTM070-ch09-s06-proposition64.markdown) — Solved
+- [Proposition 6.5.](ch09/s06/GTM070-ch09-s06-proposition65.markdown) — Solved
+- [Theorem 6.6. Alexander duality theorem](ch09/s06/GTM070-ch09-s06-theorem66.markdown) — Solved
+- [Theorem 6.6, continued. (a)](ch09/s06/GTM070-ch09-s06-theorem66a.markdown) — Solved
+- [Theorem 6.6, continued. (b)](ch09/s06/GTM070-ch09-s06-theorem66b.markdown) — Solved
+- [Corollary 7.2.](ch09/s07/GTM070-ch09-s07-corollary72.markdown) — Solved
+- [Corollary 7.3.](ch09/s07/GTM070-ch09-s07-corollary73.markdown) — Solved
+- [Corollary 7.4.](ch09/s07/GTM070-ch09-s07-corollary74.markdown) — Solved
+- [7.1.](ch09/s07/GTM070-ch09-s07-ex71.markdown) — Solved
+- [7.2.](ch09/s07/GTM070-ch09-s07-ex72.markdown) — Solved
+- [7.3.](ch09/s07/GTM070-ch09-s07-ex73.markdown) — Solved
+- [7.4.](ch09/s07/GTM070-ch09-s07-ex74.markdown) — Solved
+- [7.5.](ch09/s07/GTM070-ch09-s07-ex75.markdown) — Solved
+- [7.6.](ch09/s07/GTM070-ch09-s07-ex76.markdown) — Solved
+- [7.7.](ch09/s07/GTM070-ch09-s07-ex77.markdown) — Solved
+- [§7. Existence and uniqueness of the relative fundamental class](ch09/s07/GTM070-ch09-s07-relative-fundamental-class.markdown) — Solved
+- [Theorem 7.5. Verification of the cap-product diagram](ch09/s07/GTM070-ch09-s07-theorem75.markdown) — Solved
+- [Theorem 7.6. Verification that ∂₂ and arrows 1–6 are isomorphisms](ch09/s07/GTM070-ch09-s07-theorem76-local-maps.markdown) — Solved
+- [Theorem 7.7. Lefschetz–Poincaré duality and Diagram (D)](ch09/s07/GTM070-ch09-s07-theorem77.markdown) — Solved
+- [§8. Natural long exact sequence of an almost exact sequence](ch09/s08/GTM070-ch09-s08-almost-exact-connecting.markdown) — Solved
+- [§8. Verification of the degree-one homomorphism for Diagram (8.5)](ch09/s08/GTM070-ch09-s08-almost-exact-defect.markdown) — Solved
+- [§8. Equivalence of the two homology-isomorphism conditions for an almost exact sequence](ch09/s08/GTM070-ch09-s08-almost-exact-equivalence.markdown) — Solved
+- [§8. Formula (8.1), naturality, and relative cap products](ch09/s08/GTM070-ch09-s08-cap-chain-identities.markdown) — Solved
+- [Lemma 8.3. Verification that α′, β′, and γ′ are chain maps](ch09/s08/GTM070-ch09-s08-cap-comparison-chain-maps.markdown) — Solved
+- [Lemma 8.3. Verification of the homotopies D and E](ch09/s08/GTM070-ch09-s08-cap-homotopies.markdown) — Solved
+- [§8. Equation (8.4)](ch09/s08/GTM070-ch09-s08-equation84.markdown) — Solved
+- [§8. Equation (8.6)](ch09/s08/GTM070-ch09-s08-equation86.markdown) — Solved
+- [Example 8.1.](ch09/s08/GTM070-ch09-s08-example81.markdown) — Solved
+- [Lemma 8.3. Choice of the chains aα and bα](ch09/s08/GTM070-ch09-s08-filling-chains.markdown) — Solved
+- [§8. Commutativity of squares 1 and 2 preceding Lemma 8.3](ch09/s08/GTM070-ch09-s08-first-two-squares.markdown) — Solved
+- [§8. Verification that Ei + lD anticommutes with the differential](ch09/s08/GTM070-ch09-s08-homotopy-defect.markdown) — Solved
+- [§8. Indeterminacy of the homology class y](ch09/s08/GTM070-ch09-s08-indeterminacy.markdown) — Solved
+- [§8. Deduction of Lemma 8.2 from Lemma 8.3](ch09/s08/GTM070-ch09-s08-lemma82-specialization.markdown) — Solved
+- [Lemma 8.3. Sign in the connecting-square obstruction](ch09/s08/GTM070-ch09-s08-lemma83-sign.markdown) — Partial
+- [Lemma 8.3. Computation of Eφ + ψ′D](ch09/s08/GTM070-ch09-s08-obstruction-chain.markdown) — Solved
+- [Lemma 8.3. Verification that y′ is a cycle](ch09/s08/GTM070-ch09-s08-obstruction-cycle.markdown) — Solved
+- [Lemma 8.1. Relative cycles obtained from a decomposition of z](ch09/s08/GTM070-ch09-s08-relative-cycle-pieces.markdown) — Solved
+- [Theorem 2.4. The induced homomorphism on fundamental groups](ch10/s02/GTM070-ch10-s02-antipodal-fundamental-group.markdown) — Solved
+- [§2. Quotient topology and coordinate charts of CPⁿ](ch10/s02/GTM070-ch10-s02-complex-charts.markdown) — Solved
+- [2.1.](ch10/s02/GTM070-ch10-s02-ex21.markdown) — Solved
+- [2.2.](ch10/s02/GTM070-ch10-s02-ex22.markdown) — Solved
+- [2.3.](ch10/s02/GTM070-ch10-s02-ex23.markdown) — Solved
+- [§2. Orientability and additive cohomology of CPⁿ and QPⁿ](ch10/s02/GTM070-ch10-s02-orientation-cohomology.markdown) — Solved
+- [§2. Quaternionic projective space as a compact connected manifold](ch10/s02/GTM070-ch10-s02-quaternionic-charts.markdown) — Solved
+- [§2. Real projective space as a compact connected manifold](ch10/s02/GTM070-ch10-s02-real-manifold.markdown) — Solved
+- [Theorem 2.2.](ch10/s02/GTM070-ch10-s02-theorem22.markdown) — Solved
+- [Theorem 2.3. Completion of the inductive step](ch10/s02/GTM070-ch10-s02-theorem23.markdown) — Solved
+- [Theorem 2.4. The cases n ≤ 2](ch10/s02/GTM070-ch10-s02-theorem24-small-dimensions.markdown) — Solved
+- [§2. Truncated polynomial descriptions of the projective cohomology rings](ch10/s02/GTM070-ch10-s02-truncated-rings.markdown) — Solved
+- [§3. Deformation retraction of the mapping cylinder](ch10/s03/GTM070-ch10-s03-cylinder-retraction.markdown) — Solved
+- [3.1.](ch10/s03/GTM070-ch10-s03-ex31.markdown) — Solved
+- [Example 3.1.](ch10/s03/GTM070-ch10-s03-example31.markdown) — Solved
+- [Example 3.2.](ch10/s03/GTM070-ch10-s03-example32.markdown) — Solved
+- [§3. Homotopy invariance of the cohomology sequence](ch10/s03/GTM070-ch10-s03-homotopy-sequences.markdown) — Solved
+- [Lemma 3.1. Verification of the quotient-pair isomorphism](ch10/s03/GTM070-ch10-s03-lemma31.markdown) — Solved
+- [§3. Commutativity and exactness of the cohomology sequence of a map](ch10/s03/GTM070-ch10-s03-map-cohomology-sequence.markdown) — Solved
+- [§3. Naturality of mapping cylinders and mapping cones](ch10/s03/GTM070-ch10-s03-quotient-naturality.markdown) — Solved
+- [§3. Naturality of the cohomology sequence of a map](ch10/s03/GTM070-ch10-s03-sequence-naturality.markdown) — Solved
+- [§4. Assertion (1)](ch10/s04/GTM070-ch10-s04-assertion1.markdown) — Solved
+- [§4. Assertion (2)](ch10/s04/GTM070-ch10-s04-assertion2.markdown) — Solved
+- [§4. Assertion (4)](ch10/s04/GTM070-ch10-s04-assertion4.markdown) — Solved
+- [§4. Assertion (5)](ch10/s04/GTM070-ch10-s04-assertion5.markdown) — Solved
+- [§4. Realization of every even Hopf invariant](ch10/s04/GTM070-ch10-s04-even-invariants.markdown) — Solved
+- [4.1.](ch10/s04/GTM070-ch10-s04-ex41.markdown) — Solved
+- [§4. Assertion (3), Hopf invariant of the folded attaching map](ch10/s04/GTM070-ch10-s04-folding-hopf.markdown) — Solved
+- [§4. Assertion (3), calculation of h′*(b′)](ch10/s04/GTM070-ch10-s04-folding-pullback.markdown) — Solved
+- [§4. Well-definedness and homotopy invariance of the Hopf invariant](ch10/s04/GTM070-ch10-s04-hopf-definition.markdown) — Solved
