@@ -12,7 +12,7 @@
 | Sampled review | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Proofreading on main | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
-| Solutions | 45 / 304 | 14.8% | 0 | 16 | 243 | 0 | 0 | 0 |
+| Solutions | 45 / 304 | 14.8% | 0 | 17 | 242 | 0 | 0 | 0 |
 | Chinese translation | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 
 ## Volumes
@@ -37,7 +37,7 @@ Check existing work, contributor assignments and open PRs before claiming a task
 | [GTM010](ConvertedLatex%28EN%29/GTM010/) | A Course in Simple-Homotopy Theory | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM011](ConvertedLatex%28EN%29/GTM011/) | Functions of One Complex Variable I | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
 | [GTM012](ConvertedLatex%28EN%29/GTM012/) | Advanced Mathematical Analysis | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
-| [GTM013](ConvertedLatex%28EN%29/GTM013/) | Rings and Categories of Modules | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
+| [GTM013](ConvertedLatex%28EN%29/GTM013/) | Rings and Categories of Modules | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
 | [GTM014](ConvertedLatex%28EN%29/GTM014/) | Stable Mappings and Their Singularities | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
 | [GTM015](ConvertedLatex%28EN%29/GTM015/) | Lectures in Functional Analysis and Operator Theory | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM016](ConvertedLatex%28EN%29/GTM016/) | The Structure of Fields | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
