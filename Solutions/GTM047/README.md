@@ -1,0 +1,405 @@
+# GTM047 — Geometric Topology in Dimensions 2 and 3
+
+399 recorded items; 399 Solved, 0 Partial, 0 Not solved, 0 No problem posed. Statuses are author assessments.
+
+All identified exercises attempted.
+
+- [Problem 0.1](ch00/s00/GTM047-ch00-s00-ex01.markdown) — Solved
+- [Problem 0.2](ch00/s00/GTM047-ch00-s00-ex02.markdown) — Solved
+- [Problem 0.3](ch00/s00/GTM047-ch00-s00-ex03.markdown) — Solved
+- [Problem 0.4](ch00/s00/GTM047-ch00-s00-ex04.markdown) — Solved
+- [Problem 0.5](ch00/s00/GTM047-ch00-s00-ex05.markdown) — Solved
+- [Problem 0.6](ch00/s00/GTM047-ch00-s00-ex06.markdown) — Solved
+- [Problem 0.7](ch00/s00/GTM047-ch00-s00-ex07.markdown) — Solved
+- [Problem 0.8](ch00/s00/GTM047-ch00-s00-ex08.markdown) — Solved
+- [Problem 0.9](ch00/s00/GTM047-ch00-s00-ex09.markdown) — Solved
+- [Problem 0.10](ch00/s00/GTM047-ch00-s00-ex10.markdown) — Solved
+- [Problem 0.11](ch00/s00/GTM047-ch00-s00-ex11.markdown) — Solved
+- [Problem 0.12](ch00/s00/GTM047-ch00-s00-ex12.markdown) — Solved
+- [Problem 0.13](ch00/s00/GTM047-ch00-s00-ex13.markdown) — Solved
+- [Problem 0.14](ch00/s00/GTM047-ch00-s00-ex14.markdown) — Solved
+- [Problem 0.15](ch00/s00/GTM047-ch00-s00-ex15.markdown) — Solved
+- [Problem 0.16](ch00/s00/GTM047-ch00-s00-ex16.markdown) — Solved
+- [Problem 0.17](ch00/s00/GTM047-ch00-s00-ex17.markdown) — Solved
+- [Problem 0.18](ch00/s00/GTM047-ch00-s00-ex18.markdown) — Solved
+- [Problem 0.19](ch00/s00/GTM047-ch00-s00-ex19.markdown) — Solved
+- [Problem 0.20](ch00/s00/GTM047-ch00-s00-ex20.markdown) — Solved
+- [Problem 0.21](ch00/s00/GTM047-ch00-s00-ex21.markdown) — Solved
+- [Problem 0.22](ch00/s00/GTM047-ch00-s00-ex22.markdown) — Solved
+- [Problem 0.23](ch00/s00/GTM047-ch00-s00-ex23.markdown) — Solved
+- [Problem 0.24](ch00/s00/GTM047-ch00-s00-ex24.markdown) — Solved
+- [Problem 0.25](ch00/s00/GTM047-ch00-s00-ex25.markdown) — Solved
+- [Problem 0.26](ch00/s00/GTM047-ch00-s00-ex26.markdown) — Solved
+- [Problem 0.27](ch00/s00/GTM047-ch00-s00-ex27.markdown) — Solved
+- [Problem 0.28](ch00/s00/GTM047-ch00-s00-ex28.markdown) — Solved
+- [Problem 0.29](ch00/s00/GTM047-ch00-s00-ex29.markdown) — Solved
+- [Problem 0.30](ch00/s00/GTM047-ch00-s00-ex30.markdown) — Solved
+- [Problem 0.31](ch00/s00/GTM047-ch00-s00-ex31.markdown) — Solved
+- [Problem 0.32](ch00/s00/GTM047-ch00-s00-ex32.markdown) — Solved
+- [Problem 0.33](ch00/s00/GTM047-ch00-s00-ex33.markdown) — Solved
+- [Problem 0.34](ch00/s00/GTM047-ch00-s00-ex34.markdown) — Solved
+- [Problem 1.1](ch00/s01/GTM047-ch00-s01-ex01.markdown) — Solved
+- [Problem 1.2](ch00/s01/GTM047-ch00-s01-ex02.markdown) — Solved
+- [Problem 1.3](ch00/s01/GTM047-ch00-s01-ex03.markdown) — Solved
+- [Problem 1.4](ch00/s01/GTM047-ch00-s01-ex04.markdown) — Solved
+- [Problem 1.5](ch00/s01/GTM047-ch00-s01-ex05.markdown) — Solved
+- [Problem 1.6](ch00/s01/GTM047-ch00-s01-ex06.markdown) — Solved
+- [Problem 1.7](ch00/s01/GTM047-ch00-s01-ex07.markdown) — Solved
+- [Problem 1.8](ch00/s01/GTM047-ch00-s01-ex08.markdown) — Solved
+- [Problem 1.9](ch00/s01/GTM047-ch00-s01-ex09.markdown) — Solved
+- [Problem 1.10](ch00/s01/GTM047-ch00-s01-ex10.markdown) — Solved
+- [Problem 1.11](ch00/s01/GTM047-ch00-s01-ex11.markdown) — Solved
+- [Problem 1.12](ch00/s01/GTM047-ch00-s01-ex12.markdown) — Solved
+- [Problem 1.13](ch00/s01/GTM047-ch00-s01-ex13.markdown) — Solved
+- [Problem 1.14](ch00/s01/GTM047-ch00-s01-ex14.markdown) — Solved
+- [Problem 1.15](ch00/s01/GTM047-ch00-s01-ex15.markdown) — Solved
+- [Problem 1.16](ch00/s01/GTM047-ch00-s01-ex16.markdown) — Solved
+- [Problem 1.17](ch00/s01/GTM047-ch00-s01-ex17.markdown) — Solved
+- [Problem 1.18](ch00/s01/GTM047-ch00-s01-ex18.markdown) — Solved
+- [Problem 1.19](ch00/s01/GTM047-ch00-s01-ex19.markdown) — Solved
+- [Problem 1.20](ch00/s01/GTM047-ch00-s01-ex20.markdown) — Solved
+- [Problem 1.21](ch00/s01/GTM047-ch00-s01-ex21.markdown) — Solved
+- [Problem 1.22](ch00/s01/GTM047-ch00-s01-ex22.markdown) — Solved
+- [Problem 1.23](ch00/s01/GTM047-ch00-s01-ex23.markdown) — Solved
+- [Problem 1.24](ch00/s01/GTM047-ch00-s01-ex24.markdown) — Solved
+- [Problem 1.25](ch00/s01/GTM047-ch00-s01-ex25.markdown) — Solved
+- [Problem 1.26](ch00/s01/GTM047-ch00-s01-ex26.markdown) — Solved
+- [Problem 2.1](ch00/s02/GTM047-ch00-s02-ex01.markdown) — Solved
+- [Problem 2.2](ch00/s02/GTM047-ch00-s02-ex02.markdown) — Solved
+- [Problem 2.3](ch00/s02/GTM047-ch00-s02-ex03.markdown) — Solved
+- [Problem 2.4](ch00/s02/GTM047-ch00-s02-ex04.markdown) — Solved
+- [Problem 2.5](ch00/s02/GTM047-ch00-s02-ex05.markdown) — Solved
+- [Problem 2.6](ch00/s02/GTM047-ch00-s02-ex06.markdown) — Solved
+- [Problem 2.7](ch00/s02/GTM047-ch00-s02-ex07.markdown) — Solved
+- [Problem 2.8](ch00/s02/GTM047-ch00-s02-ex08.markdown) — Solved
+- [Problem 2.9](ch00/s02/GTM047-ch00-s02-ex09.markdown) — Solved
+- [Problem 2.10](ch00/s02/GTM047-ch00-s02-ex10.markdown) — Solved
+- [Problem 2.11](ch00/s02/GTM047-ch00-s02-ex11.markdown) — Solved
+- [Problem 2.12](ch00/s02/GTM047-ch00-s02-ex12.markdown) — Solved
+- [Problem 2.13](ch00/s02/GTM047-ch00-s02-ex13.markdown) — Solved
+- [Problem 2.14](ch00/s02/GTM047-ch00-s02-ex14.markdown) — Solved
+- [Problem 2.15](ch00/s02/GTM047-ch00-s02-ex15.markdown) — Solved
+- [Problem 2.16](ch00/s02/GTM047-ch00-s02-ex16.markdown) — Solved
+- [Problem 2.17](ch00/s02/GTM047-ch00-s02-ex17.markdown) — Solved
+- [Problem 2.18](ch00/s02/GTM047-ch00-s02-ex18.markdown) — Solved
+- [Problem 2.19](ch00/s02/GTM047-ch00-s02-ex19.markdown) — Solved
+- [Problem 2.20](ch00/s02/GTM047-ch00-s02-ex20.markdown) — Solved
+- [Problem 2.21](ch00/s02/GTM047-ch00-s02-ex21.markdown) — Solved
+- [Problem 2.22](ch00/s02/GTM047-ch00-s02-ex22.markdown) — Solved
+- [Problem 2.23](ch00/s02/GTM047-ch00-s02-ex23.markdown) — Solved
+- [Problem 2.24](ch00/s02/GTM047-ch00-s02-ex24.markdown) — Solved
+- [Problem 2.25](ch00/s02/GTM047-ch00-s02-ex25.markdown) — Solved
+- [Problem 2.26](ch00/s02/GTM047-ch00-s02-ex26.markdown) — Solved
+- [Problem 2.27](ch00/s02/GTM047-ch00-s02-ex27.markdown) — Solved
+- [Problem 2.28](ch00/s02/GTM047-ch00-s02-ex28.markdown) — Solved
+- [Problem 2.29](ch00/s02/GTM047-ch00-s02-ex29.markdown) — Solved
+- [Problem 2.30](ch00/s02/GTM047-ch00-s02-ex30.markdown) — Solved
+- [Problem 2.31](ch00/s02/GTM047-ch00-s02-ex31.markdown) — Solved
+- [Problem 2.32](ch00/s02/GTM047-ch00-s02-ex32.markdown) — Solved
+- [Problem 2.33](ch00/s02/GTM047-ch00-s02-ex33.markdown) — Solved
+- [Problem 3.1](ch00/s03/GTM047-ch00-s03-ex01.markdown) — Solved
+- [Problem 3.2](ch00/s03/GTM047-ch00-s03-ex02.markdown) — Solved
+- [Problem 3.3](ch00/s03/GTM047-ch00-s03-ex03.markdown) — Solved
+- [Problem 3.4](ch00/s03/GTM047-ch00-s03-ex04.markdown) — Solved
+- [Problem 3.5](ch00/s03/GTM047-ch00-s03-ex05.markdown) — Solved
+- [Problem 3.6](ch00/s03/GTM047-ch00-s03-ex06.markdown) — Solved
+- [Problem 3.7](ch00/s03/GTM047-ch00-s03-ex07.markdown) — Solved
+- [Problem 3.8](ch00/s03/GTM047-ch00-s03-ex08.markdown) — Solved
+- [Problem 3.9](ch00/s03/GTM047-ch00-s03-ex09.markdown) — Solved
+- [Problem 3.10](ch00/s03/GTM047-ch00-s03-ex10.markdown) — Solved
+- [Problem 3.11](ch00/s03/GTM047-ch00-s03-ex11.markdown) — Solved
+- [Problem 3.12](ch00/s03/GTM047-ch00-s03-ex12.markdown) — Solved
+- [Problem 3.13](ch00/s03/GTM047-ch00-s03-ex13.markdown) — Solved
+- [Problem 3.14](ch00/s03/GTM047-ch00-s03-ex14.markdown) — Solved
+- [Problem 3.15](ch00/s03/GTM047-ch00-s03-ex15.markdown) — Solved
+- [Problem 3.16](ch00/s03/GTM047-ch00-s03-ex16.markdown) — Solved
+- [Problem 3.17](ch00/s03/GTM047-ch00-s03-ex17.markdown) — Solved
+- [Problem 3.18](ch00/s03/GTM047-ch00-s03-ex18.markdown) — Solved
+- [Problem 4.1](ch00/s04/GTM047-ch00-s04-ex01.markdown) — Solved
+- [Problem 4.2](ch00/s04/GTM047-ch00-s04-ex02.markdown) — Solved
+- [Problem 4.3](ch00/s04/GTM047-ch00-s04-ex03.markdown) — Solved
+- [Problem 4.4](ch00/s04/GTM047-ch00-s04-ex04.markdown) — Solved
+- [Problem 4.5](ch00/s04/GTM047-ch00-s04-ex05.markdown) — Solved
+- [Problem 4.6](ch00/s04/GTM047-ch00-s04-ex06.markdown) — Solved
+- [Problem 4.7](ch00/s04/GTM047-ch00-s04-ex07.markdown) — Solved
+- [Problem 4.8](ch00/s04/GTM047-ch00-s04-ex08.markdown) — Solved
+- [Problem 4.9](ch00/s04/GTM047-ch00-s04-ex09.markdown) — Solved
+- [Problem 4.10](ch00/s04/GTM047-ch00-s04-ex10.markdown) — Solved
+- [Problem 4.11](ch00/s04/GTM047-ch00-s04-ex11.markdown) — Solved
+- [Problem 4.12](ch00/s04/GTM047-ch00-s04-ex12.markdown) — Solved
+- [Problem 4.13](ch00/s04/GTM047-ch00-s04-ex13.markdown) — Solved
+- [Problem 4.14](ch00/s04/GTM047-ch00-s04-ex14.markdown) — Solved
+- [Problem 4.15](ch00/s04/GTM047-ch00-s04-ex15.markdown) — Solved
+- [Problem 4.16](ch00/s04/GTM047-ch00-s04-ex16.markdown) — Solved
+- [Problem 4.17](ch00/s04/GTM047-ch00-s04-ex17.markdown) — Solved
+- [Problem 4.18](ch00/s04/GTM047-ch00-s04-ex18.markdown) — Solved
+- [Problem 4.19](ch00/s04/GTM047-ch00-s04-ex19.markdown) — Solved
+- [Problem 4.20](ch00/s04/GTM047-ch00-s04-ex20.markdown) — Solved
+- [Problem 4.21](ch00/s04/GTM047-ch00-s04-ex21.markdown) — Solved
+- [Problem 4.22](ch00/s04/GTM047-ch00-s04-ex22.markdown) — Solved
+- [Problem 4.23](ch00/s04/GTM047-ch00-s04-ex23.markdown) — Solved
+- [Problem 4.24](ch00/s04/GTM047-ch00-s04-ex24.markdown) — Solved
+- [Problem 4.25](ch00/s04/GTM047-ch00-s04-ex25.markdown) — Solved
+- [Problem 4.26](ch00/s04/GTM047-ch00-s04-ex26.markdown) — Solved
+- [Problem 4.27](ch00/s04/GTM047-ch00-s04-ex27.markdown) — Solved
+- [Problem 4.28](ch00/s04/GTM047-ch00-s04-ex28.markdown) — Solved
+- [Problem 5.1](ch00/s05/GTM047-ch00-s05-ex01.markdown) — Solved
+- [Problem 5.2](ch00/s05/GTM047-ch00-s05-ex02.markdown) — Solved
+- [Problem 5.3](ch00/s05/GTM047-ch00-s05-ex03.markdown) — Solved
+- [Problem 5.4](ch00/s05/GTM047-ch00-s05-ex04.markdown) — Solved
+- [Problem 5.5](ch00/s05/GTM047-ch00-s05-ex05.markdown) — Solved
+- [Problem 5.6](ch00/s05/GTM047-ch00-s05-ex06.markdown) — Solved
+- [Problem 5.7](ch00/s05/GTM047-ch00-s05-ex07.markdown) — Solved
+- [Problem 5.8](ch00/s05/GTM047-ch00-s05-ex08.markdown) — Solved
+- [Problem 5.9](ch00/s05/GTM047-ch00-s05-ex09.markdown) — Solved
+- [Problem 5.10](ch00/s05/GTM047-ch00-s05-ex10.markdown) — Solved
+- [Problem 5.11](ch00/s05/GTM047-ch00-s05-ex11.markdown) — Solved
+- [Problem 5.12](ch00/s05/GTM047-ch00-s05-ex12.markdown) — Solved
+- [Problem 5.13](ch00/s05/GTM047-ch00-s05-ex13.markdown) — Solved
+- [Problem 6.1](ch00/s06/GTM047-ch00-s06-ex01.markdown) — Solved
+- [Problem 6.2](ch00/s06/GTM047-ch00-s06-ex02.markdown) — Solved
+- [Problem 6.3](ch00/s06/GTM047-ch00-s06-ex03.markdown) — Solved
+- [Problem 7.1](ch00/s07/GTM047-ch00-s07-ex01.markdown) — Solved
+- [Problem 7.2](ch00/s07/GTM047-ch00-s07-ex02.markdown) — Solved
+- [Problem 7.3](ch00/s07/GTM047-ch00-s07-ex03.markdown) — Solved
+- [Problem 7.4](ch00/s07/GTM047-ch00-s07-ex04.markdown) — Solved
+- [Problem 7.5](ch00/s07/GTM047-ch00-s07-ex05.markdown) — Solved
+- [Problem 7.6](ch00/s07/GTM047-ch00-s07-ex06.markdown) — Solved
+- [Problem 9.1](ch00/s09/GTM047-ch00-s09-ex01.markdown) — Solved
+- [Problem 9.2](ch00/s09/GTM047-ch00-s09-ex02.markdown) — Solved
+- [Problem 9.3](ch00/s09/GTM047-ch00-s09-ex03.markdown) — Solved
+- [Problem 9.4](ch00/s09/GTM047-ch00-s09-ex04.markdown) — Solved
+- [Problem 9.5](ch00/s09/GTM047-ch00-s09-ex05.markdown) — Solved
+- [Problem 9.6](ch00/s09/GTM047-ch00-s09-ex06.markdown) — Solved
+- [Problem 9.7](ch00/s09/GTM047-ch00-s09-ex07.markdown) — Solved
+- [Problem 9.8](ch00/s09/GTM047-ch00-s09-ex08.markdown) — Solved
+- [Problem 9.9](ch00/s09/GTM047-ch00-s09-ex09.markdown) — Solved
+- [Problem 9.10](ch00/s09/GTM047-ch00-s09-ex10.markdown) — Solved
+- [Problem 9.11](ch00/s09/GTM047-ch00-s09-ex11.markdown) — Solved
+- [Problem 9.12](ch00/s09/GTM047-ch00-s09-ex12.markdown) — Solved
+- [Problem 10.1](ch00/s10/GTM047-ch00-s10-ex01.markdown) — Solved
+- [Problem 10.2](ch00/s10/GTM047-ch00-s10-ex02.markdown) — Solved
+- [Problem 10.3](ch00/s10/GTM047-ch00-s10-ex03.markdown) — Solved
+- [Problem 10.4](ch00/s10/GTM047-ch00-s10-ex04.markdown) — Solved
+- [Problem 10.5](ch00/s10/GTM047-ch00-s10-ex05.markdown) — Solved
+- [Problem 10.6](ch00/s10/GTM047-ch00-s10-ex06.markdown) — Solved
+- [Problem 10.7](ch00/s10/GTM047-ch00-s10-ex07.markdown) — Solved
+- [Problem 10.8](ch00/s10/GTM047-ch00-s10-ex08.markdown) — Solved
+- [Problem 10.9](ch00/s10/GTM047-ch00-s10-ex09.markdown) — Solved
+- [Problem 10.10](ch00/s10/GTM047-ch00-s10-ex10.markdown) — Solved
+- [Problem 10.11](ch00/s10/GTM047-ch00-s10-ex11.markdown) — Solved
+- [Problem 10.12](ch00/s10/GTM047-ch00-s10-ex12.markdown) — Solved
+- [Problem 10.13](ch00/s10/GTM047-ch00-s10-ex13.markdown) — Solved
+- [Problem 10.14](ch00/s10/GTM047-ch00-s10-ex14.markdown) — Solved
+- [Problem 10.15](ch00/s10/GTM047-ch00-s10-ex15.markdown) — Solved
+- [Problem 10.16](ch00/s10/GTM047-ch00-s10-ex16.markdown) — Solved
+- [Problem 10.17](ch00/s10/GTM047-ch00-s10-ex17.markdown) — Solved
+- [Problem 10.18](ch00/s10/GTM047-ch00-s10-ex18.markdown) — Solved
+- [Problem 10.19](ch00/s10/GTM047-ch00-s10-ex19.markdown) — Solved
+- [Problem 10.20](ch00/s10/GTM047-ch00-s10-ex20.markdown) — Solved
+- [Problem 10.21](ch00/s10/GTM047-ch00-s10-ex21.markdown) — Solved
+- [Problem 10.22](ch00/s10/GTM047-ch00-s10-ex22.markdown) — Solved
+- [Problem 12.1](ch00/s12/GTM047-ch00-s12-ex01.markdown) — Solved
+- [Problem 12.2](ch00/s12/GTM047-ch00-s12-ex02.markdown) — Solved
+- [Problem 12.3](ch00/s12/GTM047-ch00-s12-ex03.markdown) — Solved
+- [Problem 12.4](ch00/s12/GTM047-ch00-s12-ex04.markdown) — Solved
+- [Problem 12.5](ch00/s12/GTM047-ch00-s12-ex05.markdown) — Solved
+- [Problem 12.6](ch00/s12/GTM047-ch00-s12-ex06.markdown) — Solved
+- [Problem 12.7](ch00/s12/GTM047-ch00-s12-ex07.markdown) — Solved
+- [Problem 12.8](ch00/s12/GTM047-ch00-s12-ex08.markdown) — Solved
+- [Problem 12.9](ch00/s12/GTM047-ch00-s12-ex09.markdown) — Solved
+- [Problem 12.10](ch00/s12/GTM047-ch00-s12-ex10.markdown) — Solved
+- [Problem 12.11](ch00/s12/GTM047-ch00-s12-ex11.markdown) — Solved
+- [Problem 12.12](ch00/s12/GTM047-ch00-s12-ex12.markdown) — Solved
+- [Problem 12.13](ch00/s12/GTM047-ch00-s12-ex13.markdown) — Solved
+- [Problem 12.14](ch00/s12/GTM047-ch00-s12-ex14.markdown) — Solved
+- [Problem 12.15](ch00/s12/GTM047-ch00-s12-ex15.markdown) — Solved
+- [Problem 12.16](ch00/s12/GTM047-ch00-s12-ex16.markdown) — Solved
+- [Problem 12.17](ch00/s12/GTM047-ch00-s12-ex17.markdown) — Solved
+- [Problem 12.18](ch00/s12/GTM047-ch00-s12-ex18.markdown) — Solved
+- [Theorem 12.5 — verification](ch00/s12/GTM047-ch00-s12-theorem05-verification.markdown) — Solved
+- [Problem 13.1](ch00/s13/GTM047-ch00-s13-ex01.markdown) — Solved
+- [Problem 13.2](ch00/s13/GTM047-ch00-s13-ex02.markdown) — Solved
+- [Problem 13.3](ch00/s13/GTM047-ch00-s13-ex03.markdown) — Solved
+- [Problem 13.4](ch00/s13/GTM047-ch00-s13-ex04.markdown) — Solved
+- [Problem 13.5](ch00/s13/GTM047-ch00-s13-ex05.markdown) — Solved
+- [Problem 13.6](ch00/s13/GTM047-ch00-s13-ex06.markdown) — Solved
+- [Problem 13.7](ch00/s13/GTM047-ch00-s13-ex07.markdown) — Solved
+- [Problem 13.8](ch00/s13/GTM047-ch00-s13-ex08.markdown) — Solved
+- [Section 14 — based and unrestricted homotopy](ch00/s14/GTM047-ch00-s14-based-homotopy-verification.markdown) — Solved
+- [Section 14 — edge cycles and the canonical homomorphism (2)](ch00/s14/GTM047-ch00-s14-edge-cycle-verification.markdown) — Solved
+- [Problem 14.1](ch00/s14/GTM047-ch00-s14-ex01.markdown) — Solved
+- [Problem 14.2](ch00/s14/GTM047-ch00-s14-ex02.markdown) — Solved
+- [Problem 14.3](ch00/s14/GTM047-ch00-s14-ex03.markdown) — Solved
+- [Problem 14.4](ch00/s14/GTM047-ch00-s14-ex04.markdown) — Solved
+- [Problem 14.5](ch00/s14/GTM047-ch00-s14-ex05.markdown) — Solved
+- [Problem 14.6](ch00/s14/GTM047-ch00-s14-ex06.markdown) — Solved
+- [Problem 14.7](ch00/s14/GTM047-ch00-s14-ex07.markdown) — Solved
+- [Problem 14.8](ch00/s14/GTM047-ch00-s14-ex08.markdown) — Solved
+- [Problem 14.9](ch00/s14/GTM047-ch00-s14-ex09.markdown) — Solved
+- [Problem 14.10](ch00/s14/GTM047-ch00-s14-ex10.markdown) — Solved
+- [Problem 14.11](ch00/s14/GTM047-ch00-s14-ex11.markdown) — Solved
+- [Problem 14.12](ch00/s14/GTM047-ch00-s14-ex12.markdown) — Solved
+- [Problem 14.13](ch00/s14/GTM047-ch00-s14-ex13.markdown) — Solved
+- [Section 14 — inclusion homomorphism examples](ch00/s14/GTM047-ch00-s14-inclusion-examples.markdown) — Solved
+- [Section 14 — path multiplication verification](ch00/s14/GTM047-ch00-s14-path-product-verification.markdown) — Solved
+- [Section 14 — simplicial representatives (1)](ch00/s14/GTM047-ch00-s14-simplicial-representatives.markdown) — Solved
+- [Theorem 14.1 — verification](ch00/s14/GTM047-ch00-s14-theorem01-verification.markdown) — Solved
+- [Theorem 14.2 — verification](ch00/s14/GTM047-ch00-s14-theorem02-verification.markdown) — Solved
+- [Theorem 14.3 — verification](ch00/s14/GTM047-ch00-s14-theorem03-verification.markdown) — Solved
+- [Theorem 14.4 — verification](ch00/s14/GTM047-ch00-s14-theorem04-verification.markdown) — Solved
+- [Theorem 14.5 — verification](ch00/s14/GTM047-ch00-s14-theorem05-verification.markdown) — Solved
+- [Theorem 14.6 — verification](ch00/s14/GTM047-ch00-s14-theorem06-verification.markdown) — Solved
+- [Theorem 14.7 — verification](ch00/s14/GTM047-ch00-s14-theorem07-verification.markdown) — Solved
+- [Theorem 14.8 — verification](ch00/s14/GTM047-ch00-s14-theorem08-verification.markdown) — Solved
+- [Problem 15.1](ch00/s15/GTM047-ch00-s15-ex01.markdown) — Solved
+- [Problem 15.2](ch00/s15/GTM047-ch00-s15-ex02.markdown) — Solved
+- [Problem 15.3](ch00/s15/GTM047-ch00-s15-ex03.markdown) — Solved
+- [Problem 15.4](ch00/s15/GTM047-ch00-s15-ex04.markdown) — Solved
+- [Section 15 — free-group verification](ch00/s15/GTM047-ch00-s15-free-group-verification.markdown) — Solved
+- [Problem 16.1](ch00/s16/GTM047-ch00-s16-ex01.markdown) — Solved
+- [Problem 16.2](ch00/s16/GTM047-ch00-s16-ex02.markdown) — Solved
+- [Problem 16.3](ch00/s16/GTM047-ch00-s16-ex03.markdown) — Solved
+- [Problem 16.4](ch00/s16/GTM047-ch00-s16-ex04.markdown) — Solved
+- [Theorem 16.2 — verification](ch00/s16/GTM047-ch00-s16-theorem02-verification.markdown) — Solved
+- [Problem 17.1](ch00/s17/GTM047-ch00-s17-ex01.markdown) — Solved
+- [Problem 17.2](ch00/s17/GTM047-ch00-s17-ex02.markdown) — Solved
+- [Problem 17.3](ch00/s17/GTM047-ch00-s17-ex03.markdown) — Solved
+- [Problem 17.4](ch00/s17/GTM047-ch00-s17-ex04.markdown) — Solved
+- [Problem 17.5](ch00/s17/GTM047-ch00-s17-ex05.markdown) — Solved
+- [Problem 17.6](ch00/s17/GTM047-ch00-s17-ex06.markdown) — Solved
+- [Section 17 — free 3-simplex claim](ch00/s17/GTM047-ch00-s17-free-simplex-claim.markdown) — Solved
+- [Theorem 17.4 — verification](ch00/s17/GTM047-ch00-s17-theorem04-verification.markdown) — Solved
+- [Theorem 17.7 — verification](ch00/s17/GTM047-ch00-s17-theorem07-verification.markdown) — Solved
+- [Theorem 17.10 — verification](ch00/s17/GTM047-ch00-s17-theorem10-verification.markdown) — Solved
+- [Problem 18.1](ch00/s18/GTM047-ch00-s18-ex01.markdown) — Solved
+- [Problem 18.2](ch00/s18/GTM047-ch00-s18-ex02.markdown) — Solved
+- [Problem 18.3](ch00/s18/GTM047-ch00-s18-ex03.markdown) — Solved
+- [Theorem 18.1 — verification](ch00/s18/GTM047-ch00-s18-theorem01-verification.markdown) — Solved
+- [Problem 19.1](ch00/s19/GTM047-ch00-s19-ex01.markdown) — Solved
+- [Theorem 19.5 — verification](ch00/s19/GTM047-ch00-s19-theorem05-verification.markdown) — Solved
+- [Problem 20.1](ch20/s00/GTM047-ch20-s00-ex01.markdown) — Solved
+- [Problem 20.2](ch20/s00/GTM047-ch20-s00-ex02.markdown) — Solved
+- [Problem 20.3](ch20/s00/GTM047-ch20-s00-ex03.markdown) — Solved
+- [Problem 20.4](ch20/s00/GTM047-ch20-s00-ex04.markdown) — Solved
+- [Problem 20.5](ch20/s00/GTM047-ch20-s00-ex05.markdown) — Solved
+- [Problem 20.6](ch20/s00/GTM047-ch20-s00-ex06.markdown) — Solved
+- [Problem 20.7](ch20/s00/GTM047-ch20-s00-ex07.markdown) — Solved
+- [Section 20 — permutation verification](ch20/s00/GTM047-ch20-s00-permutation-verification.markdown) — Solved
+- [Section 20 — redundancy of relations (4ᵢ)](ch20/s00/GTM047-ch20-s00-redundant-relations.markdown) — Solved
+- [Theorem 20.1 — verification](ch20/s00/GTM047-ch20-s00-theorem01-verification.markdown) — Solved
+- [Theorem 20.2 — verification](ch20/s00/GTM047-ch20-s00-theorem02-verification.markdown) — Solved
+- [Theorem 20.3 — verification](ch20/s00/GTM047-ch20-s00-theorem03-verification.markdown) — Solved
+- [Problem 21.1](ch20/s21/GTM047-ch20-s21-ex01.markdown) — Solved
+- [Problem 21.2](ch20/s21/GTM047-ch20-s21-ex02.markdown) — Solved
+- [Problem 21.3](ch20/s21/GTM047-ch20-s21-ex03.markdown) — Solved
+- [Problem 21.4](ch20/s21/GTM047-ch20-s21-ex04.markdown) — Solved
+- [Problem 21.5](ch20/s21/GTM047-ch20-s21-ex05.markdown) — Solved
+- [Problem 21.6](ch20/s21/GTM047-ch20-s21-ex06.markdown) — Solved
+- [Problem 21.7](ch20/s21/GTM047-ch20-s21-ex07.markdown) — Solved
+- [Problem 21.8](ch20/s21/GTM047-ch20-s21-ex08.markdown) — Solved
+- [Problem 21.9](ch20/s21/GTM047-ch20-s21-ex09.markdown) — Solved
+- [Section 22 — complementary disk verification](ch20/s22/GTM047-ch20-s22-complementary-disk-verification.markdown) — Solved
+- [Problem 22.1](ch20/s22/GTM047-ch20-s22-ex01.markdown) — Solved
+- [Problem 22.2](ch20/s22/GTM047-ch20-s22-ex02.markdown) — Solved
+- [Problem 22.3](ch20/s22/GTM047-ch20-s22-ex03.markdown) — Solved
+- [Problem 22.4](ch20/s22/GTM047-ch20-s22-ex04.markdown) — Solved
+- [Problem 22.5](ch20/s22/GTM047-ch20-s22-ex05.markdown) — Solved
+- [Problem 22.6](ch20/s22/GTM047-ch20-s22-ex06.markdown) — Solved
+- [Problem 22.7](ch20/s22/GTM047-ch20-s22-ex07.markdown) — Solved
+- [Problem 22.8](ch20/s22/GTM047-ch20-s22-ex08.markdown) — Solved
+- [Problem 22.9](ch20/s22/GTM047-ch20-s22-ex09.markdown) — Solved
+- [Problem 22.10](ch20/s22/GTM047-ch20-s22-ex10.markdown) — Solved
+- [Problem 22.11](ch20/s22/GTM047-ch20-s22-ex11.markdown) — Solved
+- [Problem 22.12](ch20/s22/GTM047-ch20-s22-ex12.markdown) — Solved
+- [Section 22 — spanning-tree verification](ch20/s22/GTM047-ch20-s22-spanning-tree-verification.markdown) — Solved
+- [Theorem 22.1 — open face verification](ch20/s22/GTM047-ch20-s22-theorem01-verification.markdown) — Solved
+- [Problem 23.1](ch20/s23/GTM047-ch20-s23-ex01.markdown) — Solved
+- [Problem 23.2](ch20/s23/GTM047-ch20-s23-ex02.markdown) — Solved
+- [Theorem 23.3 — verification](ch20/s23/GTM047-ch20-s23-theorem03-verification.markdown) — Solved
+- [Theorem 23.4 — verification](ch20/s23/GTM047-ch20-s23-theorem04-verification.markdown) — Solved
+- [Theorem 23.6 — barycentric star verification](ch20/s23/GTM047-ch20-s23-theorem06-verification.markdown) — Solved
+- [Theorem 23.7 — verification](ch20/s23/GTM047-ch20-s23-theorem07-verification.markdown) — Solved
+- [Theorem 23.14 — verification](ch20/s23/GTM047-ch20-s23-theorem14-verification.markdown) — Solved
+- [Theorem 23.15 — verification](ch20/s23/GTM047-ch20-s23-theorem15-verification.markdown) — Solved
+- [Theorem 23.17 — verification](ch20/s23/GTM047-ch20-s23-theorem17-verification.markdown) — Solved
+- [Section 24 — covering-space construction verification](ch20/s24/GTM047-ch20-s24-covering-construction-verification.markdown) — Solved
+- [Problem 24.1](ch20/s24/GTM047-ch20-s24-ex01.markdown) — Solved
+- [Problem 24.2](ch20/s24/GTM047-ch20-s24-ex02.markdown) — Solved
+- [Problem 24.3](ch20/s24/GTM047-ch20-s24-ex03.markdown) — Solved
+- [Problem 24.4](ch20/s24/GTM047-ch20-s24-ex04.markdown) — Solved
+- [Problem 24.5](ch20/s24/GTM047-ch20-s24-ex05.markdown) — Solved
+- [Problem 24.6](ch20/s24/GTM047-ch20-s24-ex06.markdown) — Solved
+- [Problem 24.7](ch20/s24/GTM047-ch20-s24-ex07.markdown) — Solved
+- [Problem 24.8](ch20/s24/GTM047-ch20-s24-ex08.markdown) — Solved
+- [Problem 24.9](ch20/s24/GTM047-ch20-s24-ex09.markdown) — Solved
+- [Problem 24.10](ch20/s24/GTM047-ch20-s24-ex10.markdown) — Solved
+- [Problem 24.11](ch20/s24/GTM047-ch20-s24-ex11.markdown) — Solved
+- [Section 24 — fiber cardinality verification](ch20/s24/GTM047-ch20-s24-fiber-cardinality-verification.markdown) — Solved
+- [Section 24 — induced homomorphism verification](ch20/s24/GTM047-ch20-s24-induced-homomorphism-verification.markdown) — Solved
+- [Theorem 24.1 — path-lifting verification](ch20/s24/GTM047-ch20-s24-theorem01-path-lifting.markdown) — Solved
+- [Theorem 24.2 — verification](ch20/s24/GTM047-ch20-s24-theorem02-verification.markdown) — Solved
+- [Theorem 24.3 — verification](ch20/s24/GTM047-ch20-s24-theorem03-verification.markdown) — Solved
+- [Theorem 24.4 — missing lifting step](ch20/s24/GTM047-ch20-s24-theorem04-missing-word.markdown) — Solved
+- [Theorem 24.5 — verification](ch20/s24/GTM047-ch20-s24-theorem05-verification.markdown) — Solved
+- [Theorem 24.9 — converse](ch20/s24/GTM047-ch20-s24-theorem09-converse.markdown) — Solved
+- [Theorem 24.10 — verification](ch20/s24/GTM047-ch20-s24-theorem10-verification.markdown) — Solved
+- [Section 25 — Case 3 cancellation verification](ch25/s00/GTM047-ch25-s00-case03-cancellation.markdown) — Solved
+- [Section 25 — Case 4 cancellation verification](ch25/s00/GTM047-ch25-s00-case04-cancellation.markdown) — Solved
+- [Problem 26.1](ch25/s01/GTM047-ch25-s01-ex01.markdown) — Solved
+- [Problem 26.2](ch25/s01/GTM047-ch25-s01-ex02.markdown) — Solved
+- [Problem 26.3](ch25/s01/GTM047-ch25-s01-ex03.markdown) — Solved
+- [Theorem 26.2 — collar extension verification](ch25/s01/GTM047-ch25-s01-theorem02-collar-extension.markdown) — Solved
+- [Theorem 26.3 — two-component verification](ch25/s01/GTM047-ch25-s01-theorem03-verification.markdown) — Solved
+- [Theorem 26.8 — orientability verification](ch25/s01/GTM047-ch25-s01-theorem08-verification.markdown) — Solved
+- [Problem 27.1](ch25/s27/GTM047-ch25-s27-ex01.markdown) — Solved
+- [Problem 27.2](ch25/s27/GTM047-ch25-s27-ex02.markdown) — Solved
+- [Problem 27.3](ch25/s27/GTM047-ch25-s27-ex03.markdown) — Solved
+- [Problem 27.4](ch25/s27/GTM047-ch25-s27-ex04.markdown) — Solved
+- [Problem 27.5](ch25/s27/GTM047-ch25-s27-ex05.markdown) — Solved
+- [Problem 27.6](ch25/s27/GTM047-ch25-s27-ex06.markdown) — Solved
+- [Problem 27.7](ch25/s27/GTM047-ch25-s27-ex07.markdown) — Solved
+- [Theorem 27.1 — extension verification](ch25/s27/GTM047-ch25-s27-theorem01-verification.markdown) — Solved
+- [Theorem 27.2 — two cellular moves verification](ch25/s27/GTM047-ch25-s27-theorem02-verification.markdown) — Solved
+- [Theorem 27.3 — verification](ch25/s27/GTM047-ch25-s27-theorem03-verification.markdown) — Solved
+- [Problem 28.1](ch25/s28/GTM047-ch25-s28-ex01.markdown) — Solved
+- [Problem 28.2](ch25/s28/GTM047-ch25-s28-ex02.markdown) — Solved
+- [Problem 28.3](ch25/s28/GTM047-ch25-s28-ex03.markdown) — Solved
+- [Problem 28.4](ch25/s28/GTM047-ch25-s28-ex04.markdown) — Solved
+- [Problem 28.5](ch25/s28/GTM047-ch25-s28-ex05.markdown) — Solved
+- [Theorem 28.7 — verification](ch25/s28/GTM047-ch25-s28-theorem07-verification.markdown) — Solved
+- [Section 28 — limits of Theorem 12](ch25/s28/GTM047-ch25-s28-theorem12-limits.markdown) — Solved
+- [Theorem 28.18 — neighborhood verification](ch25/s28/GTM047-ch25-s28-theorem18-neighborhood-verification.markdown) — Solved
+- [Theorem 28.19 — verification](ch25/s28/GTM047-ch25-s28-theorem19-verification.markdown) — Solved
+- [Problem 29.1](ch25/s29/GTM047-ch25-s29-ex01.markdown) — Solved
+- [Problem 29.2](ch25/s29/GTM047-ch25-s29-ex02.markdown) — Solved
+- [Problem 29.3](ch25/s29/GTM047-ch25-s29-ex03.markdown) — Solved
+- [Problem 29.4](ch25/s29/GTM047-ch25-s29-ex04.markdown) — Solved
+- [Section 29 — lens-space verification](ch25/s29/GTM047-ch25-s29-lens-space-verification.markdown) — Solved
+- [Section 29 — Stallings surface verification](ch25/s29/GTM047-ch25-s29-stallings-surface-verification.markdown) — Solved
+- [Problem 30.1](ch30/s00/GTM047-ch30-s00-ex01.markdown) — Solved
+- [Problem 30.2](ch30/s00/GTM047-ch30-s00-ex02.markdown) — Solved
+- [Problem 30.3](ch30/s00/GTM047-ch30-s00-ex03.markdown) — Solved
+- [Problem 30.4](ch30/s00/GTM047-ch30-s00-ex04.markdown) — Solved
+- [Problem 30.5](ch30/s00/GTM047-ch30-s00-ex05.markdown) — Solved
+- [Problem 30.6](ch30/s00/GTM047-ch30-s00-ex06.markdown) — Solved
+- [Problem 30.7](ch30/s00/GTM047-ch30-s00-ex07.markdown) — Solved
+- [Problem 30.8](ch30/s00/GTM047-ch30-s00-ex08.markdown) — Solved
+- [Theorem 30.1 — disk separation verification](ch30/s00/GTM047-ch30-s00-theorem01-disk-verification.markdown) — Solved
+- [Theorem 30.2 — verification](ch30/s00/GTM047-ch30-s00-theorem02-verification.markdown) — Solved
+- [Theorem 30.6 — cross-cap torsion verification](ch30/s00/GTM047-ch30-s00-theorem06-torsion-verification.markdown) — Solved
+- [Theorem 31.1 — verification](ch31/s00/GTM047-ch31-s00-theorem01-verification.markdown) — Solved
+- [Theorem 31.2 — verification](ch31/s00/GTM047-ch31-s00-theorem02-verification.markdown) — Solved
+- [Section 32 — pseudo-cell closure verification](ch31/s01/GTM047-ch31-s01-pseudo-cell-closure.markdown) — Solved
+- [Section 32 — Type 3 verification](ch31/s01/GTM047-ch31-s01-type03-verification.markdown) — Solved
+- [Lemma 33.10 — product verification](ch31/s33/GTM047-ch31-s33-lemma10-product-verification.markdown) — Solved
+- [Section 34 — extension query](ch31/s34/GTM047-ch31-s34-extension-query.markdown) — Solved
+- [Lemma 34.5 — strengthened conditions verification](ch31/s34/GTM047-ch31-s34-lemma05-verification.markdown) — Solved
+- [Lemma 34.7 — Operation 2 verification](ch31/s34/GTM047-ch31-s34-lemma07-verification.markdown) — Solved
+- [Theorem 35.3 — triangulation verification](ch31/s35/GTM047-ch31-s35-theorem03-verification.markdown) — Solved
+- [Problem 36.1](ch31/s36/GTM047-ch31-s36-ex01.markdown) — Solved
+- [Problem 36.2](ch31/s36/GTM047-ch31-s36-ex02.markdown) — Solved
+- [Problem 36.3](ch31/s36/GTM047-ch31-s36-ex03.markdown) — Solved
+- [Problem 36.4](ch31/s36/GTM047-ch31-s36-ex04.markdown) — Solved
+- [Problem 36.5](ch31/s36/GTM047-ch31-s36-ex05.markdown) — Solved
+- [Theorem 36.1 — approximation verification](ch31/s36/GTM047-ch31-s36-theorem01-verification.markdown) — Solved
