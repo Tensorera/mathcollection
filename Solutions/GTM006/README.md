@@ -1,0 +1,280 @@
+# GTM006 — Projective Planes
+
+274 recorded items; 273 Solved, 1 Partial, 0 Not solved, 0 No problem posed. Statuses are author assessments.
+
+All identified exercises attempted.
+
+- [Chapter I §2 — Unnumbered exercise on squares](ch01/s02/GTM006-ch01-s02-ex01.markdown) — Solved
+- [Chapter I §2 — Quaternion conjugation](ch01/s02/GTM006-ch01-s02-ex02.markdown) — Solved
+- [Chapter I §2 — Norms of conjugation](ch01/s02/GTM006-ch01-s02-ex03.markdown) — Solved
+- [Chapter I §3 — The affine permutation group](ch01/s03/GTM006-ch01-s03-ex01.markdown) — Solved
+- [Chapter I §4 — Left and right multiplication](ch01/s04/GTM006-ch01-s04-ex01.markdown) — Solved
+- [Chapter I §4 — Prescribed determinant](ch01/s04/GTM006-ch01-s04-ex02.markdown) — Solved
+- [Exercise 2.1.](ch02/s02/GTM006-ch02-s02-ex01.markdown) — Solved
+- [Exercise 2.2.](ch02/s02/GTM006-ch02-s02-ex02.markdown) — Solved
+- [Exercise 2.3.](ch02/s02/GTM006-ch02-s02-ex03.markdown) — Solved
+- [Exercise 2.4.](ch02/s02/GTM006-ch02-s02-ex04.markdown) — Solved
+- [Exercise 2.5.](ch02/s02/GTM006-ch02-s02-ex05.markdown) — Solved
+- [Theorem 2.2 (iii) — Completion of the proof](ch02/s02/GTM006-ch02-s02-proof-2-2.markdown) — Solved
+- [Exercise 2.6.](ch02/s03/GTM006-ch02-s03-ex06.markdown) — Solved
+- [Exercise 2.7.](ch02/s03/GTM006-ch02-s03-ex07.markdown) — Solved
+- [Exercise 2.8.](ch02/s03/GTM006-ch02-s03-ex08.markdown) — Solved
+- [Exercise 2.9.](ch02/s03/GTM006-ch02-s03-ex09.markdown) — Solved
+- [Exercise 2.10.](ch02/s03/GTM006-ch02-s03-ex10.markdown) — Solved
+- [Exercise 2.11.](ch02/s03/GTM006-ch02-s03-ex11.markdown) — Solved
+- [Exercise 2.12.](ch02/s03/GTM006-ch02-s03-ex12.markdown) — Solved
+- [Unnumbered verification, Chapter II §3, line 28](ch02/s03/GTM006-ch02-s03-incidence.markdown) — Solved
+- [Unnumbered exercise, Chapter II §3, line 13](ch02/s03/GTM006-ch02-s03-polarity.markdown) — Solved
+- [Theorem 2.6, unnumbered verification, line 85](ch02/s03/GTM006-ch02-s03-proof-2-6.markdown) — Solved
+- [Unnumbered verification, Chapter II §4, line 79](ch02/s04/GTM006-ch02-s04-automorphisms.markdown) — Solved
+- [Exercise 2.13.](ch02/s04/GTM006-ch02-s04-ex13.markdown) — Solved
+- [Exercise 2.14.](ch02/s04/GTM006-ch02-s04-ex14.markdown) — Solved
+- [Exercise 2.15.](ch02/s04/GTM006-ch02-s04-ex15.markdown) — Solved
+- [Exercise 2.16.](ch02/s04/GTM006-ch02-s04-ex16.markdown) — Solved
+- [Exercise 2.17.](ch02/s04/GTM006-ch02-s04-ex17.markdown) — Solved
+- [Exercise 2.18.](ch02/s04/GTM006-ch02-s04-ex18.markdown) — Solved
+- [Exercise 2.19.](ch02/s04/GTM006-ch02-s04-ex19.markdown) — Solved
+- [Exercise 2.20.](ch02/s04/GTM006-ch02-s04-ex20.markdown) — Solved
+- [Exercise 2.21.](ch02/s04/GTM006-ch02-s04-ex21.markdown) — Solved
+- [Unnumbered extension, Chapter II §4, line 54](ch02/s04/GTM006-ch02-s04-higher-dimension.markdown) — Solved
+- [Lemma 2.13, unnumbered verification, line 128](ch02/s04/GTM006-ch02-s04-lemma-2-13.markdown) — Solved
+- [Theorem 2.8, unnumbered exercise, line 25](ch02/s04/GTM006-ch02-s04-proof-2-8.markdown) — Solved
+- [Unnumbered diagram, Chapter II §5, line 254](ch02/s05/GTM006-ch02-s05-char-two-diagram.markdown) — Solved
+- [Exercise 2.22.](ch02/s05/GTM006-ch02-s05-ex22.markdown) — Solved
+- [*Exercise 2.23.](ch02/s05/GTM006-ch02-s05-ex23.markdown) — Solved
+- [*Exercise 2.24.](ch02/s05/GTM006-ch02-s05-ex24.markdown) — Solved
+- [Exercise 2.25.](ch02/s05/GTM006-ch02-s05-ex25.markdown) — Solved
+- [Exercise 2.26.](ch02/s05/GTM006-ch02-s05-ex26.markdown) — Solved
+- [Exercise 2.27.](ch02/s05/GTM006-ch02-s05-ex27.markdown) — Solved
+- [Exercise 2.28.](ch02/s05/GTM006-ch02-s05-ex28.markdown) — Solved
+- [Exercise 2.29.](ch02/s05/GTM006-ch02-s05-ex29.markdown) — Solved
+- [Exercise 2.30.](ch02/s05/GTM006-ch02-s05-ex30.markdown) — Solved
+- [Exercise 2.31.](ch02/s05/GTM006-ch02-s05-ex31.markdown) — Solved
+- [Unnumbered exercise, Chapter II §5, line 135](ch02/s05/GTM006-ch02-s05-two-perspectivities.markdown) — Solved
+- [Lemma 2.30, unnumbered exercise, line 100](ch02/s06/GTM006-ch02-s06-lemma-2-30.markdown) — Solved
+- [Lemma 2.32, unnumbered exercise, line 138](ch02/s06/GTM006-ch02-s06-lemma-2-32.markdown) — Solved
+- [Unnumbered calculation, Chapter II §7, line 145](ch02/s07/GTM006-ch02-s07-determinant.markdown) — Solved
+- [Exercise 2.32.](ch02/s07/GTM006-ch02-s07-ex32.markdown) — Solved
+- [*Exercise 2.33.](ch02/s07/GTM006-ch02-s07-ex33.markdown) — Solved
+- [Exercise 2.34.](ch02/s07/GTM006-ch02-s07-ex34.markdown) — Solved
+- [Exercise 2.35.](ch02/s07/GTM006-ch02-s07-ex35.markdown) — Solved
+- [Exercise 2.36.](ch02/s07/GTM006-ch02-s07-ex36.markdown) — Solved
+- [Exercise 2.37.](ch02/s07/GTM006-ch02-s07-ex37.markdown) — Solved
+- [Exercise 2.38.](ch02/s07/GTM006-ch02-s07-ex38.markdown) — Solved
+- [Exercise 2.39.](ch02/s08/GTM006-ch02-s08-ex39.markdown) — Solved
+- [*Exercise 2.40.](ch02/s08/GTM006-ch02-s08-ex40.markdown) — Solved
+- [Exercise 2.41.](ch02/s08/GTM006-ch02-s08-ex41.markdown) — Solved
+- [Exercise 2.42.](ch02/s08/GTM006-ch02-s08-ex42.markdown) — Solved
+- [Lemma 2.45, unnumbered exercise, line 78](ch02/s08/GTM006-ch02-s08-lemma-2-45.markdown) — Solved
+- [Lemma 2.46, unnumbered exercise, line 96](ch02/s08/GTM006-ch02-s08-lemma-2-46.markdown) — Solved
+- [Unnumbered verification, Chapter II §8, line 26](ch02/s08/GTM006-ch02-s08-norms.markdown) — Solved
+- [Exercise 2.43.](ch02/s09/GTM006-ch02-s09-ex43.markdown) — Solved
+- [Exercise 2.44.](ch02/s09/GTM006-ch02-s09-ex44.markdown) — Solved
+- [Exercise 2.45.](ch02/s09/GTM006-ch02-s09-ex45.markdown) — Solved
+- [Exercise 2.46.](ch02/s09/GTM006-ch02-s09-ex46.markdown) — Solved
+- [Exercise 2.47.](ch02/s09/GTM006-ch02-s09-ex47.markdown) — Solved
+- [Exercise 2.48.](ch02/s09/GTM006-ch02-s09-ex48.markdown) — Solved
+- [Exercise 2.49.](ch02/s09/GTM006-ch02-s09-ex49.markdown) — Solved
+- [Exercise 2.50.](ch02/s09/GTM006-ch02-s09-ex50.markdown) — Solved
+- [Lemma 2.56, unnumbered exercise, line 139](ch02/s09/GTM006-ch02-s09-lemma-2-56.markdown) — Solved
+- [*Exercise 2.51.](ch02/s10/GTM006-ch02-s10-ex51.markdown) — Solved
+- [*Exercise 2.52.](ch02/s10/GTM006-ch02-s10-ex52.markdown) — Solved
+- [Unnumbered extension, Chapter II §10, line 4](ch02/s10/GTM006-ch02-s10-higher-dimension.markdown) — Solved
+- [Exercise 3.1.](ch03/s02/GTM006-ch03-s02-ex01.markdown) — Solved
+- [Exercise 3.2.](ch03/s02/GTM006-ch03-s02-ex02.markdown) — Solved
+- [Exercise 3.3.](ch03/s02/GTM006-ch03-s02-ex03.markdown) — Solved
+- [Exercise 3.4.](ch03/s02/GTM006-ch03-s02-ex04.markdown) — Solved
+- [Exercise 3.5.](ch03/s02/GTM006-ch03-s02-ex05.markdown) — Solved
+- [Exercise 3.6.](ch03/s03/GTM006-ch03-s03-ex06.markdown) — Solved
+- [Exercise 3.7.](ch03/s04/GTM006-ch03-s04-ex07.markdown) — Solved
+- [Exercise 3.8.](ch03/s04/GTM006-ch03-s04-ex08.markdown) — Solved
+- [Theorem 3.12, unnumbered exercise, line 107](ch03/s04/GTM006-ch03-s04-theorem-3-12.markdown) — Solved
+- [Exercise 3.9.](ch03/s05/GTM006-ch03-s05-ex09.markdown) — Solved
+- [Exercise 3.10.](ch03/s05/GTM006-ch03-s05-ex10.markdown) — Solved
+- [Exercise 3.11.](ch03/s05/GTM006-ch03-s05-ex11.markdown) — Solved
+- [Exercise 3.12.](ch03/s05/GTM006-ch03-s05-ex12.markdown) — Solved
+- [*Exercise 3.13.](ch03/s05/GTM006-ch03-s05-ex13.markdown) — Solved
+- [Exercise 3.14.](ch03/s05/GTM006-ch03-s05-ex14.markdown) — Solved
+- [Exercise 3.15.](ch03/s05/GTM006-ch03-s05-ex15.markdown) — Solved
+- [Exercise 3.16.](ch03/s05/GTM006-ch03-s05-ex16.markdown) — Solved
+- [*Exercise 3.17.](ch03/s05/GTM006-ch03-s05-ex17.markdown) — Solved
+- [Exercise 4.1.](ch04/s02/GTM006-ch04-s02-ex01.markdown) — Solved
+- [Exercise 4.2.](ch04/s03/GTM006-ch04-s03-ex02.markdown) — Solved
+- [Exercise 4.3.](ch04/s03/GTM006-ch04-s03-ex03.markdown) — Solved
+- [Exercise 4.4.](ch04/s03/GTM006-ch04-s03-ex04.markdown) — Solved
+- [Exercise 4.5.](ch04/s03/GTM006-ch04-s03-ex05.markdown) — Solved
+- [Exercise 4.6.](ch04/s04/GTM006-ch04-s04-ex06.markdown) — Solved
+- [Exercise 4.7.](ch04/s04/GTM006-ch04-s04-ex07.markdown) — Solved
+- [Exercise 4.8.](ch04/s04/GTM006-ch04-s04-ex08.markdown) — Solved
+- [Exercise 4.9.](ch04/s04/GTM006-ch04-s04-ex09.markdown) — Solved
+- [Exercise 4.10.](ch04/s04/GTM006-ch04-s04-ex10.markdown) — Solved
+- [Exercise 4.11.](ch04/s04/GTM006-ch04-s04-ex11.markdown) — Solved
+- [Exercise 4.12.](ch04/s04/GTM006-ch04-s04-ex12.markdown) — Solved
+- [Exercise 4.13.](ch04/s04/GTM006-ch04-s04-ex13.markdown) — Solved
+- [Exercise 4.14.](ch04/s04/GTM006-ch04-s04-ex14.markdown) — Solved
+- [Exercise 4.15.](ch04/s04/GTM006-ch04-s04-ex15.markdown) — Solved
+- [Theorem 4.20 (b), unnumbered exercise, line 295](ch04/s04/GTM006-ch04-s04-theorem-4-20-b.markdown) — Solved
+- [*Exercise 4.16.](ch04/s06/GTM006-ch04-s06-ex16.markdown) — Solved
+- [Exercise 4.17.](ch04/s06/GTM006-ch04-s06-ex17.markdown) — Solved
+- [*Exercise 4.18.](ch04/s06/GTM006-ch04-s06-ex18.markdown) — Partial
+- [*Exercise 4.19.](ch04/s06/GTM006-ch04-s06-ex19.markdown) — Solved
+- [Exercise 4.20.](ch04/s06/GTM006-ch04-s06-ex20.markdown) — Solved
+- [Exercise 4.21.](ch04/s06/GTM006-ch04-s06-ex21.markdown) — Solved
+- [Exercise 4.22.](ch04/s06/GTM006-ch04-s06-ex22.markdown) — Solved
+- [Exercise 4.23.](ch04/s06/GTM006-ch04-s06-ex23.markdown) — Solved
+- [Corollary 1 to Theorem 4.25](ch04/s06/GTM006-ch04-s06-theorem-4-25-cor01.markdown) — Solved
+- [Corollary 2 to Theorem 4.25](ch04/s06/GTM006-ch04-s06-theorem-4-25-cor02.markdown) — Solved
+- [Corollary 1 (Gleason) to Theorem 4.26](ch04/s06/GTM006-ch04-s06-theorem-4-26-cor01.markdown) — Solved
+- [Corollary 2 to Theorem 4.26](ch04/s06/GTM006-ch04-s06-theorem-4-26-cor02.markdown) — Solved
+- [Unnumbered diagram, Chapter IV §7, line 6](ch04/s07/GTM006-ch04-s07-diagram-01.markdown) — Solved
+- [Unnumbered diagram, Chapter IV §7, line 48](ch04/s07/GTM006-ch04-s07-diagram-02.markdown) — Solved
+- [Exercise 4.24.](ch04/s07/GTM006-ch04-s07-ex24.markdown) — Solved
+- [Exercise 4.25.](ch04/s07/GTM006-ch04-s07-ex25.markdown) — Solved
+- [Exercise 4.26.](ch04/s07/GTM006-ch04-s07-ex26.markdown) — Solved
+- [*Exercise 4.27.](ch04/s07/GTM006-ch04-s07-ex27.markdown) — Solved
+- [*Exercise 4.28.](ch04/s07/GTM006-ch04-s07-ex28.markdown) — Solved
+- [Exercise 4.29.](ch04/s07/GTM006-ch04-s07-ex29.markdown) — Solved
+- [Exercise 5.1.](ch05/s03/GTM006-ch05-s03-ex01.markdown) — Solved
+- [Exercise 5.2.](ch05/s03/GTM006-ch05-s03-ex02.markdown) — Solved
+- [Exercise 5.3.](ch05/s04/GTM006-ch05-s04-ex03.markdown) — Solved
+- [Exercise 5.4.](ch05/s04/GTM006-ch05-s04-ex04.markdown) — Solved
+- [Exercise 5.5.](ch05/s05/GTM006-ch05-s05-ex05.markdown) — Solved
+- [Exercise 5.6.](ch05/s05/GTM006-ch05-s05-ex06.markdown) — Solved
+- [Exercise 5.7.](ch05/s05/GTM006-ch05-s05-ex07.markdown) — Solved
+- [Exercise 5.8.](ch05/s05/GTM006-ch05-s05-ex08.markdown) — Solved
+- [Exercise 5.9.](ch05/s05/GTM006-ch05-s05-ex09.markdown) — Solved
+- [Exercise 5.10.](ch05/s05/GTM006-ch05-s05-ex10.markdown) — Solved
+- [Exercise 5.11.](ch05/s07/GTM006-ch05-s07-ex11.markdown) — Solved
+- [Exercise 5.12.](ch05/s07/GTM006-ch05-s07-ex12.markdown) — Solved
+- [Unnumbered exercise, Chapter V §7, line 44](ch05/s07/GTM006-ch05-s07-pickert.markdown) — Solved
+- [Exercise 6.1.](ch06/s04/GTM006-ch06-s04-ex01.markdown) — Solved
+- [Exercise 6.2.](ch06/s05/GTM006-ch06-s05-ex02.markdown) — Solved
+- [Exercise 6.3.](ch06/s05/GTM006-ch06-s05-ex03.markdown) — Solved
+- [Theorem 6.11, unnumbered exercise, line 96](ch06/s06/GTM006-ch06-s06-theorem-6-11.markdown) — Solved
+- [Exercise 6.4.](ch06/s07/GTM006-ch06-s07-ex04.markdown) — Solved
+- [Identity (16), unnumbered exercise, line 300](ch06/s07/GTM006-ch06-s07-identity-16.markdown) — Solved
+- [Exercise 6.4.](ch06/s08/GTM006-ch06-s08-ex04.markdown) — Solved
+- [*Exercise 6.5.](ch06/s10/GTM006-ch06-s10-ex05.markdown) — Solved
+- [*Exercise 6.6.](ch06/s10/GTM006-ch06-s10-ex06.markdown) — Solved
+- [Exercise 7.1.](ch07/s02/GTM006-ch07-s02-ex01.markdown) — Solved
+- [**Exercise 7.2.](ch07/s02/GTM006-ch07-s02-ex02.markdown) — Solved
+- [Exercise 7.3.](ch07/s02/GTM006-ch07-s02-ex03.markdown) — Solved
+- [Exercise 7.4.](ch07/s02/GTM006-ch07-s02-ex04.markdown) — Solved
+- [Exercise 7.5.](ch07/s03/GTM006-ch07-s03-ex05.markdown) — Solved
+- [Exercise 7.6.](ch07/s03/GTM006-ch07-s03-ex06.markdown) — Solved
+- [Exercise 7.7.](ch07/s05/GTM006-ch07-s05-ex07.markdown) — Solved
+- [Exercise 7.8.](ch07/s05/GTM006-ch07-s05-ex08.markdown) — Solved
+- [Exercise 7.9.](ch07/s05/GTM006-ch07-s05-ex09.markdown) — Solved
+- [Exercise 7.10.](ch07/s05/GTM006-ch07-s05-ex10.markdown) — Solved
+- [Exercise 7.11.](ch07/s05/GTM006-ch07-s05-ex11.markdown) — Solved
+- [Exercise 7.12.](ch07/s05/GTM006-ch07-s05-ex12.markdown) — Solved
+- [Exercise 7.13.](ch07/s05/GTM006-ch07-s05-ex13.markdown) — Solved
+- [Exercise 7.14.](ch07/s05/GTM006-ch07-s05-ex14.markdown) — Solved
+- [Unnumbered investigation, Chapter VII §5, line 20](ch07/s05/GTM006-ch07-s05-spread-multiplication.markdown) — Solved
+- [Exercise 8.1.](ch08/s02/GTM006-ch08-s02-ex01.markdown) — Solved
+- [Exercise 8.2.](ch08/s02/GTM006-ch08-s02-ex02.markdown) — Solved
+- [Exercise 8.3.](ch08/s02/GTM006-ch08-s02-ex03.markdown) — Solved
+- [Exercise 8.4.](ch08/s02/GTM006-ch08-s02-ex04.markdown) — Solved
+- [Exercise 8.5.](ch08/s02/GTM006-ch08-s02-ex05.markdown) — Solved
+- [Theorem 8.2 (c), unnumbered proof prompt, line 83](ch08/s02/GTM006-ch08-s02-theorem-8-2-c.markdown) — Solved
+- [Exercise 8.6.](ch08/s03/GTM006-ch08-s03-ex06.markdown) — Solved
+- [Exercise 8.7.](ch08/s04/GTM006-ch08-s04-ex07.markdown) — Solved
+- [Exercise 8.8.](ch08/s04/GTM006-ch08-s04-ex08.markdown) — Solved
+- [Exercise 8.9.](ch08/s05/GTM006-ch08-s05-ex09.markdown) — Solved
+- [*Exercise 8.10.](ch08/s06/GTM006-ch08-s06-ex10.markdown) — Solved
+- [Exercise 8.11.](ch08/s06/GTM006-ch08-s06-ex11.markdown) — Solved
+- [Lemma 8.12 (ii) and (iii), unnumbered exercise, line 22](ch08/s06/GTM006-ch08-s06-lemma-8-12.markdown) — Solved
+- [Lemma 8.13, unnumbered exercise, line 46](ch08/s06/GTM006-ch08-s06-lemma-8-13.markdown) — Solved
+- [Lemma 8.15, unnumbered exercise, line 70](ch08/s06/GTM006-ch08-s06-lemma-8-15.markdown) — Solved
+- [Exercise 9.1.](ch09/s02/GTM006-ch09-s02-ex01.markdown) — Solved
+- [Exercise 9.2.](ch09/s02/GTM006-ch09-s02-ex02.markdown) — Solved
+- [*Exercise 9.3.](ch09/s02/GTM006-ch09-s02-ex03.markdown) — Solved
+- [Exercise 9.4.](ch09/s03/GTM006-ch09-s03-ex04.markdown) — Solved
+- [Exercise 9.5.](ch09/s03/GTM006-ch09-s03-ex05.markdown) — Solved
+- [Exercise 9.6.](ch09/s03/GTM006-ch09-s03-ex06.markdown) — Solved
+- [Exercise 9.7.](ch09/s03/GTM006-ch09-s03-ex07.markdown) — Solved
+- [Exercise 9.8.](ch09/s04/GTM006-ch09-s04-ex08.markdown) — Solved
+- [Exercise 9.9.](ch09/s04/GTM006-ch09-s04-ex09.markdown) — Solved
+- [Exercise 9.10.](ch09/s04/GTM006-ch09-s04-ex10.markdown) — Solved
+- [*Exercise 9.11.](ch09/s04/GTM006-ch09-s04-ex11.markdown) — Solved
+- [Exercise 9.12.](ch09/s04/GTM006-ch09-s04-ex12.markdown) — Solved
+- [*Exercise 9.13.](ch09/s04/GTM006-ch09-s04-ex13.markdown) — Solved
+- [*Exercise 9.14.](ch09/s04/GTM006-ch09-s04-ex14.markdown) — Solved
+- [Exercise 9.15.](ch09/s05/GTM006-ch09-s05-ex15.markdown) — Solved
+- [Exercise 9.16.](ch09/s06/GTM006-ch09-s06-ex16.markdown) — Solved
+- [Exercise 10.1.](ch10/s02/GTM006-ch10-s02-ex01.markdown) — Solved
+- [Theorem 10.5.](ch10/s02/GTM006-ch10-s02-thm10-5.markdown) — Solved
+- [Exercise 10.2.](ch10/s03/GTM006-ch10-s03-ex02.markdown) — Solved
+- [Exercise 10.3.](ch10/s03/GTM006-ch10-s03-ex03.markdown) — Solved
+- [Exercise 10.4.](ch10/s03/GTM006-ch10-s03-ex04.markdown) — Solved
+- [Theorem 10.12.](ch10/s03/GTM006-ch10-s03-thm10-12.markdown) — Solved
+- [Exercise 10.5.](ch10/s04/GTM006-ch10-s04-ex05.markdown) — Solved
+- [Exercise 10.6.](ch10/s04/GTM006-ch10-s04-ex06.markdown) — Solved
+- [Exercise 10.7.](ch10/s04/GTM006-ch10-s04-ex07.markdown) — Solved
+- [Exercise 10.8.](ch10/s04/GTM006-ch10-s04-ex08.markdown) — Solved
+- [Exercise 10.9.](ch10/s04/GTM006-ch10-s04-ex09.markdown) — Solved
+- [Exercise 10.10.](ch10/s04/GTM006-ch10-s04-ex10.markdown) — Solved
+- [Theorem 10.14.](ch10/s04/GTM006-ch10-s04-thm10-14.markdown) — Solved
+- [Exercise 10.11.](ch10/s05/GTM006-ch10-s05-ex11.markdown) — Solved
+- [Derivation as partial-spread replacement](ch10/s06/GTM006-ch10-s06-derivation.markdown) — Solved
+- [Exercise 10.12.](ch10/s06/GTM006-ch10-s06-ex12.markdown) — Solved
+- [Exercise 11.1.](ch11/s02/GTM006-ch11-s02-ex01.markdown) — Solved
+- [Exercise 11.2.](ch11/s02/GTM006-ch11-s02-ex02.markdown) — Solved
+- [Exercise 11.3.](ch11/s03/GTM006-ch11-s03-ex03.markdown) — Solved
+- [Exercise 11.4.](ch11/s03/GTM006-ch11-s03-ex04.markdown) — Solved
+- [Exercise 11.5.](ch11/s03/GTM006-ch11-s03-ex05.markdown) — Solved
+- [Exercise 11.6.](ch11/s03/GTM006-ch11-s03-ex06.markdown) — Solved
+- [*Exercise 11.7.](ch11/s03/GTM006-ch11-s03-ex07.markdown) — Solved
+- [Exercise 11.8.](ch11/s03/GTM006-ch11-s03-ex08.markdown) — Solved
+- [Exercise 11.9.](ch11/s03/GTM006-ch11-s03-ex09.markdown) — Solved
+- [Exercise 11.10.](ch11/s03/GTM006-ch11-s03-ex10.markdown) — Solved
+- [Exercise 11.11.](ch11/s04/GTM006-ch11-s04-ex11.markdown) — Solved
+- [Exercise 11.12.](ch11/s05/GTM006-ch11-s05-ex12.markdown) — Solved
+- [Exercise 11.13.](ch11/s05/GTM006-ch11-s05-ex13.markdown) — Solved
+- [Exercise 11.14.](ch11/s05/GTM006-ch11-s05-ex14.markdown) — Solved
+- [Exercise 11.15.](ch11/s05/GTM006-ch11-s05-ex15.markdown) — Solved
+- [Exercise 11.16.](ch11/s05/GTM006-ch11-s05-ex16.markdown) — Solved
+- [Exercise 11.17.](ch11/s05/GTM006-ch11-s05-ex17.markdown) — Solved
+- [Theorem 11.22. (i)](ch11/s05/GTM006-ch11-s05-thm11-22-i.markdown) — Solved
+- [Exercise 12.1.](ch12/s03/GTM006-ch12-s03-ex01.markdown) — Solved
+- [Exercise 12.2.](ch12/s03/GTM006-ch12-s03-ex02.markdown) — Solved
+- [Exercise 12.3.](ch12/s03/GTM006-ch12-s03-ex03.markdown) — Solved
+- [Exercise 12.4.](ch12/s03/GTM006-ch12-s03-ex04.markdown) — Solved
+- [Exercise 12.5.](ch12/s03/GTM006-ch12-s03-ex05.markdown) — Solved
+- [Exercise 12.6.](ch12/s03/GTM006-ch12-s03-ex06.markdown) — Solved
+- [Exercise 12.7.](ch12/s04/GTM006-ch12-s04-ex07.markdown) — Solved
+- [Exercise 12.8.](ch12/s04/GTM006-ch12-s04-ex08.markdown) — Solved
+- [Exercise 12.9.](ch12/s05/GTM006-ch12-s05-ex09.markdown) — Solved
+- [Exercise 12.10.](ch12/s05/GTM006-ch12-s05-ex10.markdown) — Solved
+- [Exercise 12.11.](ch12/s05/GTM006-ch12-s05-ex11.markdown) — Solved
+- [Exercise 12.12.](ch12/s05/GTM006-ch12-s05-ex12.markdown) — Solved
+- [Exercise 12.13.](ch12/s05/GTM006-ch12-s05-ex13.markdown) — Solved
+- [Exercise 12.14.](ch12/s05/GTM006-ch12-s05-ex14.markdown) — Solved
+- [Exercise 12.15.](ch12/s05/GTM006-ch12-s05-ex15.markdown) — Solved
+- [*Exercise 12.16.](ch12/s05/GTM006-ch12-s05-ex16.markdown) — Solved
+- [*Exercise 12.17.](ch12/s05/GTM006-ch12-s05-ex17.markdown) — Solved
+- [Exercise 12.18.](ch12/s06/GTM006-ch12-s06-ex18.markdown) — Solved
+- [Exercise 13.1.](ch13/s02/GTM006-ch13-s02-ex01.markdown) — Solved
+- [Exercise 13.2.](ch13/s02/GTM006-ch13-s02-ex02.markdown) — Solved
+- [Exercise 13.3.](ch13/s02/GTM006-ch13-s02-ex03.markdown) — Solved
+- [Exercise 13.4.](ch13/s02/GTM006-ch13-s02-ex04.markdown) — Solved
+- [Exercise 13.5.](ch13/s02/GTM006-ch13-s02-ex05.markdown) — Solved
+- [Exercise 13.6.](ch13/s02/GTM006-ch13-s02-ex06.markdown) — Solved
+- [Exercise 13.7.](ch13/s02/GTM006-ch13-s02-ex07.markdown) — Solved
+- [*Exercise 13.8.](ch13/s04/GTM006-ch13-s04-ex08.markdown) — Solved
+- [*Exercise 13.9.](ch13/s04/GTM006-ch13-s04-ex09.markdown) — Solved
+- [**Exercise 13.10.](ch13/s04/GTM006-ch13-s04-ex10.markdown) — Solved
+- [Exercise 13.11.](ch13/s04/GTM006-ch13-s04-ex11.markdown) — Solved
+- [Exercise 13.12.](ch13/s05/GTM006-ch13-s05-ex12.markdown) — Solved
+- [Exercise 13.13.](ch13/s05/GTM006-ch13-s05-ex13.markdown) — Solved
+- [Exercise 13.14.](ch13/s05/GTM006-ch13-s05-ex14.markdown) — Solved
+- [Exercise 13.15.](ch13/s05/GTM006-ch13-s05-ex15.markdown) — Solved
+- [*Exercise 13.16.](ch13/s05/GTM006-ch13-s05-ex16.markdown) — Solved
+- [Exercise 13.17.](ch13/s05/GTM006-ch13-s05-ex17.markdown) — Solved
+- [Exercise 13.18.](ch13/s05/GTM006-ch13-s05-ex18.markdown) — Solved
+- [Exercise 13.19.](ch13/s05/GTM006-ch13-s05-ex19.markdown) — Solved
+- [*Exercise 13.20.](ch13/s05/GTM006-ch13-s05-ex20.markdown) — Solved
+- [Theorem 13.13.](ch13/s05/GTM006-ch13-s05-thm13-13.markdown) — Solved
+- [Exercise 13.21.](ch13/s06/GTM006-ch13-s06-ex21.markdown) — Solved
+- [Exercise 14.1.](ch14/s06/GTM006-ch14-s06-ex01.markdown) — Solved
+- [**Exercise 14.2.](ch14/s06/GTM006-ch14-s06-ex02.markdown) — Solved

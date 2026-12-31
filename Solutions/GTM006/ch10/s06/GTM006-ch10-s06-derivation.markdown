@@ -1,0 +1,13 @@
+# Derivation as partial-spread replacement
+
+[Source](../../../../ConvertedLatex%28EN%29/GTM006/chapters/ch10-s06-partial-spreads.tex#L19)
+
+**Source label:** The reader should convince himself that derivation is a particular instance of this construction with $d = 2$.
+
+**Status:** Solved
+
+Let the translation plane have order $q^2$ and let $V$ be its additive translation group, with an origin chosen. By [Exercise 10.1](../../../../ConvertedLatex%28EN%29/GTM006/chapters/ch10-s02-the-basic-results-and-definitions.tex#L100) the same sharply transitive group acts by translations after derivation. Thus lines through zero in both planes are additive subgroups, since translating such a line by one of its points stabilizes it. Write $W_i$ for the $q+1$ removed components and $U_j$ for the $q+1$ inserted ones. Each family has pairwise trivial intersections, and the unions agree because exactly the same nonzero vectors lie outside the retained components. Each $U_j$ meets each $W_i$ in $q$ points, the affine section of its Baer subplane in that direction. In particular no inserted component equals a removed one.
+
+Here is why these two partial spreads admit the indicated dimension-two description. Take two removed components as axes $X,Y$, so $V=X\oplus Y$. Each $U_j$ is $(U_j\cap X)\oplus(U_j\cap Y)$ by the intersection sizes. A third removed component is the graph of an additive isomorphism $X\to Y$. Identify the axes by this map. Its intersection of size $q$ with each $U_j$ then gives $U_j=A_j\oplus A_j$ where $A_j=U_j\cap X$. The $A_j$ partition $X\setminus\{0\}$ apart from their common zero. Every nonvertical removed component is the graph of an additive map preserving every $A_j$, by the same intersection count.
+
+Let $E$ be the ring of additive endomorphisms of $X$ preserving each $A_j$. A member killing $0\ne x\in A_i$ kills every $y\notin A_i$, since the image of $y$ equals that of $x+y$ and these belong to different components. Such $y$ generate $X$ additively, so the member is zero. Consequently every nonzero member is invertible and its inverse preserves the finite $A_j$. Evaluation at $x$ embeds $E$ into $A_i$ as a set, while the $q$ nonvertical graphs give $q$ distinct members. Hence $E$ is a finite division ring of size $q$, thus $GF(q)$. Now $X$ has dimension two over $E$, the $A_j$ have dimension one, and all the removed graphs and inserted products are two-dimensional over $E$ in $E^4$. This is the asserted replacement with $d=2$ on the affected components. The argument does not require every retained component to be linear over this larger scalar field.
