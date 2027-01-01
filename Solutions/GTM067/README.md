@@ -1,0 +1,149 @@
+# GTM067 — Local Fields
+
+143 recorded items; 141 Solved, 2 Partial, 0 Not solved, 0 No problem posed. Statuses are author assessments.
+
+All identified exercises attempted.
+
+- [Chapter I, §1, Verification a)–b)](ch01/s01/GTM067-ch01-s01-ver01.markdown) — Solved
+- [Chapter I, §2, Proposition 2, verification](ch01/s02/GTM067-ch01-s02-ver01.markdown) — Solved
+- [Chapter I, §4, maximal subring verification](ch01/s04/GTM067-ch01-s04-ver01.markdown) — Solved
+- [Chapter I, §6, Exercise](ch01/s06/GTM067-ch01-s06-ex01.markdown) — Solved
+- [Chapter II, §1, completion verification](ch02/s01/GTM067-ch02-s01-ver01.markdown) — Solved
+- [Chapter II, §1, product formula verification](ch02/s01/GTM067-ch02-s01-ver02.markdown) — Solved
+- [Chapter II, §2, Exercise 1 (Krasner's lemma)](ch02/s02/GTM067-ch02-s02-ex01.markdown) — Solved
+- [Chapter II, §2, Exercise 2](ch02/s02/GTM067-ch02-s02-ex02.markdown) — Solved
+- [Chapter II, §2, Exercise 3](ch02/s02/GTM067-ch02-s02-ex03.markdown) — Solved
+- [Chapter II, §2, Exercise 4](ch02/s02/GTM067-ch02-s02-ex04.markdown) — Solved
+- [Chapter II, §3, Exercise 1](ch02/s03/GTM067-ch02-s03-ex01.markdown) — Solved
+- [Chapter II, §3, Exercise 2](ch02/s03/GTM067-ch02-s03-ex02.markdown) — Solved
+- [Chapter II, §4, Exercise](ch02/s04/GTM067-ch02-s04-ex01.markdown) — Solved
+- [Chapter III, §4 (iii), Exercise](ch03/s04/GTM067-ch03-s04-ex01.markdown) — Solved
+- [Chapter III, §6, Exercise 1](ch03/s06/GTM067-ch03-s06-ex01.markdown) — Solved
+- [Chapter III, §6, Exercise 2](ch03/s06/GTM067-ch03-s06-ex02.markdown) — Solved
+- [Chapter III, §6, Exercise 3](ch03/s06/GTM067-ch03-s06-ex03.markdown) — Solved
+- [Chapter III, §7, Exercise 1](ch03/s07/GTM067-ch03-s07-ex01.markdown) — Solved
+- [Chapter III, §7, Exercise 2](ch03/s07/GTM067-ch03-s07-ex02.markdown) — Solved
+- [Chapter III, §7, Exercise 3](ch03/s07/GTM067-ch03-s07-ex03.markdown) — Solved
+- [Chapter III, §7, Proposition 14, base change verification](ch03/s07/GTM067-ch03-s07-ver01.markdown) — Solved
+- [Chapter IV, §1, Exercise](ch04/s01/GTM067-ch04-s01-ex01.markdown) — Solved
+- [Chapter IV, §1, Remark 2, globalisation](ch04/s01/GTM067-ch04-s01-ver01.markdown) — Solved
+- [Chapter IV, §2, Exercise 1](ch04/s02/GTM067-ch04-s02-ex01.markdown) — Solved
+- [Chapter IV, §2, Exercise 2](ch04/s02/GTM067-ch04-s02-ex02.markdown) — Solved
+- [Chapter IV, §2, Exercise 3](ch04/s02/GTM067-ch04-s02-ex03.markdown) — Solved
+- [Chapter IV, §2, Exercise 4](ch04/s02/GTM067-ch04-s02-ex04.markdown) — Solved
+- [Chapter IV, §2, Exercise 5](ch04/s02/GTM067-ch04-s02-ex05.markdown) — Solved
+- [Chapter IV, §2, Exercise 6](ch04/s02/GTM067-ch04-s02-ex06.markdown) — Solved
+- [Chapter IV, §2, Exercise 7](ch04/s02/GTM067-ch04-s02-ex07.markdown) — Solved
+- [Chapter IV, §2, Exercise 8](ch04/s02/GTM067-ch04-s02-ex08.markdown) — Solved
+- [Chapter IV, §3, Exercise 1](ch04/s03/GTM067-ch04-s03-ex01.markdown) — Solved
+- [Chapter IV, §3, Exercise 2](ch04/s03/GTM067-ch04-s03-ex02.markdown) — Solved
+- [Chapter IV, §3, Exercise 3](ch04/s03/GTM067-ch04-s03-ex03.markdown) — Solved
+- [Chapter IV, §3, Proposition 12, verification](ch04/s03/GTM067-ch04-s03-ver01.markdown) — Solved
+- [Chapter V, §2, Exercise](ch05/s02/GTM067-ch05-s02-ex01.markdown) — Solved
+- [Chapter V, §3, verification of the norm at level zero](ch05/s03/GTM067-ch05-s03-ver01.markdown) — Solved
+- [Chapter V, §4, Exercise](ch05/s04/GTM067-ch05-s04-ex01.markdown) — Solved
+- [Chapter V, §5, additive polynomial verification](ch05/s05/GTM067-ch05-s05-ver01.markdown) — Solved
+- [Chapter V, §6, Exercise](ch05/s06/GTM067-ch05-s06-ex01.markdown) — Partial
+- [Chapter V, §7, Exercise](ch05/s07/GTM067-ch05-s07-ex01.markdown) — Solved
+- [Chapter VI, §2, Exercise 1](ch06/s02/GTM067-ch06-s02-ex01.markdown) — Solved
+- [Chapter VI, §2, Exercise 2](ch06/s02/GTM067-ch06-s02-ex02.markdown) — Solved
+- [Chapter VI, §3, induction verification](ch06/s03/GTM067-ch06-s03-ver01.markdown) — Solved
+- [Chapter VI, §4, graph intersection verification](ch06/s04/GTM067-ch06-s04-ver01.markdown) — Solved
+- [Chapter VI, §4, induced Artin character verification](ch06/s04/GTM067-ch06-s04-ver02.markdown) — Solved
+- [Chapter VII, §1, Exercise](ch07/s01/GTM067-ch07-s01-ex01.markdown) — Solved
+- [Chapter VII, §1, diagonal action verification](ch07/s01/GTM067-ch07-s01-ver01.markdown) — Solved
+- [Chapter VII, §3, Exercise](ch07/s03/GTM067-ch07-s03-ex01.markdown) — Solved
+- [Chapter VII, §3, homogeneous coboundary](ch07/s03/GTM067-ch07-s03-ver01.markdown) — Solved
+- [Chapter VII, §4, augmentation ideal verification](ch07/s04/GTM067-ch07-s04-ver01.markdown) — Solved
+- [Chapter VII, §5, Exercise (Shapiro's lemma)](ch07/s05/GTM067-ch07-s05-ex01.markdown) — Solved
+- [Chapter VII, §5, standard cochain formula](ch07/s05/GTM067-ch07-s05-ver01.markdown) — Solved
+- [Chapter VII, §5, inner automorphism compatibility](ch07/s05/GTM067-ch07-s05-ver02.markdown) — Solved
+- [Chapter VII, §7, Exercise 1](ch07/s07/GTM067-ch07-s07-ex01.markdown) — Solved
+- [Chapter VII, §7, Exercise 2](ch07/s07/GTM067-ch07-s07-ex02.markdown) — Solved
+- [Chapter VII, §7, Exercise 3](ch07/s07/GTM067-ch07-s07-ex03.markdown) — Solved
+- [Chapter VII, §7, norm invariance verification](ch07/s07/GTM067-ch07-s07-ver01.markdown) — Solved
+- [Chapter VII, §8, Exercise](ch07/s08/GTM067-ch07-s08-ex01.markdown) — Solved
+- [Chapter VII, Appendix, 2-cocycle verification](ch07/s09/GTM067-ch07-s09-ver01.markdown) — Solved
+- [Chapter VII, Appendix, exactness checks 1–6](ch07/s09/GTM067-ch07-s09-ver02.markdown) — Solved
+- [Chapter VIII, §1, independence of the connecting map](ch08/s01/GTM067-ch08-s01-ver01.markdown) — Solved
+- [Chapter VIII, §2, restriction in degree −1](ch08/s02/GTM067-ch08-s02-ver01.markdown) — Solved
+- [Chapter VIII, §2, Proposition 2, commutativity verification](ch08/s02/GTM067-ch08-s02-ver02.markdown) — Solved
+- [Chapter VIII, §2, Proposition 3, corestriction verification](ch08/s02/GTM067-ch08-s02-ver03.markdown) — Solved
+- [Chapter VIII, §2, corestriction after restriction](ch08/s02/GTM067-ch08-s02-ver04.markdown) — Solved
+- [Chapter VIII, §4, Exercise](ch08/s04/GTM067-ch08-s04-ex01.markdown) — Solved
+- [Chapter VIII, §5, Exercise 1](ch08/s05/GTM067-ch08-s05-ex01.markdown) — Solved
+- [Chapter VIII, §5, Exercise 2](ch08/s05/GTM067-ch08-s05-ex02.markdown) — Solved
+- [Chapter VIII, §5 (b), Pontryagin duality verification](ch08/s05/GTM067-ch08-s05-ver01.markdown) — Solved
+- [Chapter IX, §2, Exercise 1](ch09/s02/GTM067-ch09-s02-ex01.markdown) — Solved
+- [Chapter IX, §2, Exercise 2](ch09/s02/GTM067-ch09-s02-ex02.markdown) — Solved
+- [Chapter IX, §5, Exercise 1](ch09/s05/GTM067-ch09-s05-ex01.markdown) — Solved
+- [Chapter IX, §5, Exercise 2](ch09/s05/GTM067-ch09-s05-ex02.markdown) — Solved
+- [Chapter IX, §5, Exercise 3](ch09/s05/GTM067-ch09-s05-ex03.markdown) — Solved
+- [Chapter IX, §7, Exercise](ch09/s07/GTM067-ch09-s07-ex01.markdown) — Solved
+- [Chapter IX, §8, degree-zero cup product verification](ch09/s08/GTM067-ch09-s08-ver01.markdown) — Solved
+- [Chapter X, §1, Exercise 1](ch10/s01/GTM067-ch10-s01-ex01.markdown) — Solved
+- [Chapter X, §1, Exercise 2](ch10/s01/GTM067-ch10-s01-ex02.markdown) — Solved
+- [Chapter X, §1, Proposition 3, Poincaré series verification](ch10/s01/GTM067-ch10-s01-ver01.markdown) — Solved
+- [Chapter X, §4, Exercise 1](ch10/s04/GTM067-ch10-s04-ex01.markdown) — Solved
+- [Chapter X, §4, Exercise 2](ch10/s04/GTM067-ch10-s04-ex02.markdown) — Solved
+- [Chapter X, §5, Exercise 1](ch10/s05/GTM067-ch10-s05-ex01.markdown) — Solved
+- [Chapter X, §5, Exercise 2](ch10/s05/GTM067-ch10-s05-ex02.markdown) — Solved
+- [Chapter X, §5, Exercise 3](ch10/s05/GTM067-ch10-s05-ex03.markdown) — Solved
+- [Chapter X, §5, factor set verification](ch10/s05/GTM067-ch10-s05-ver01.markdown) — Solved
+- [Chapter X, §5, scalar extension compatibility](ch10/s05/GTM067-ch10-s05-ver02.markdown) — Solved
+- [Chapter X, §6, Exercise 1 (Châtelet)](ch10/s06/GTM067-ch10-s06-ex01.markdown) — Solved
+- [Chapter X, §6, Exercise 2 (Amitsur)](ch10/s06/GTM067-ch10-s06-ex02.markdown) — Solved
+- [Chapter X, §6, Example 2, positive divisors](ch10/s06/GTM067-ch10-s06-ver01.markdown) — Solved
+- [Chapter X, §7, reduction to cyclic extensions of prime degree](ch10/s07/GTM067-ch10-s07-ver01.markdown) — Solved
+- [Chapter XI, §3, Exercise](ch11/s03/GTM067-ch11-s03-ex01.markdown) — Solved
+- [Chapter XI, §3, compatibility with restriction and corestriction](ch11/s03/GTM067-ch11-s03-ver01.markdown) — Solved
+- [Chapter XI, §3, inflation formula](ch11/s03/GTM067-ch11-s03-ver02.markdown) — Solved
+- [Chapter XI, §4, norm verification](ch11/s04/GTM067-ch11-s04-ver01.markdown) — Solved
+- [Chapter XII, §1, Exercise 1](ch12/s01/GTM067-ch12-s01-ex01.markdown) — Solved
+- [Chapter XII, §1, Exercise 2](ch12/s01/GTM067-ch12-s01-ex02.markdown) — Solved
+- [Chapter XII, §1, Brauer groups and directed unions](ch12/s01/GTM067-ch12-s01-ver01.markdown) — Solved
+- [Chapter XII, §2, Exercise 1](ch12/s02/GTM067-ch12-s02-ex01.markdown) — Solved
+- [Chapter XII, §2, Exercise 2](ch12/s02/GTM067-ch12-s02-ex02.markdown) — Solved
+- [Chapter XII, §2, Exercise 3](ch12/s02/GTM067-ch12-s02-ex03.markdown) — Solved
+- [Chapter XII, §2, Exercise 4](ch12/s02/GTM067-ch12-s02-ex04.markdown) — Solved
+- [Chapter XII, §3, Exercise 1](ch12/s03/GTM067-ch12-s03-ex01.markdown) — Solved
+- [Chapter XII, §3, Exercise 2](ch12/s03/GTM067-ch12-s03-ex02.markdown) — Solved
+- [Chapter XII, §3, Exercise 3](ch12/s03/GTM067-ch12-s03-ex03.markdown) — Solved
+- [Chapter XIII, §1, Exercise 1](ch13/s01/GTM067-ch13-s01-ex01.markdown) — Solved
+- [Chapter XIII, §1, Exercise 2](ch13/s01/GTM067-ch13-s01-ex02.markdown) — Solved
+- [Chapter XIII, §1, degree-two transition verification](ch13/s01/GTM067-ch13-s01-ver01.markdown) — Solved
+- [Chapter XIII, §2, Exercise 1](ch13/s02/GTM067-ch13-s02-ex01.markdown) — Solved
+- [Chapter XIII, §2, Exercise 2](ch13/s02/GTM067-ch13-s02-ex02.markdown) — Solved
+- [Chapter XIII, §2, Exercise 3](ch13/s02/GTM067-ch13-s02-ex03.markdown) — Solved
+- [Chapter XIII, §3, Exercise 1](ch13/s03/GTM067-ch13-s03-ex01.markdown) — Solved
+- [Chapter XIII, §3, Exercise 2](ch13/s03/GTM067-ch13-s03-ex02.markdown) — Solved
+- [Chapter XIII, §4, Exercise](ch13/s04/GTM067-ch13-s04-ex01.markdown) — Solved
+- [Chapter XIII, §4, Theorem 1, class formation axioms](ch13/s04/GTM067-ch13-s04-ver01.markdown) — Solved
+- [Chapter XIII, §4, Proposition 13, Frobenius verification](ch13/s04/GTM067-ch13-s04-ver02.markdown) — Solved
+- [Chapter XIII, §5, Exercise 1](ch13/s05/GTM067-ch13-s05-ex01.markdown) — Solved
+- [Chapter XIII, §5, Exercise 2](ch13/s05/GTM067-ch13-s05-ex02.markdown) — Partial
+- [Chapter XIV, §1, Exercise](ch14/s01/GTM067-ch14-s01-ex01.markdown) — Solved
+- [Chapter XIV, §2, Exercise 1](ch14/s02/GTM067-ch14-s02-ex01.markdown) — Solved
+- [Chapter XIV, §2, Exercise 2](ch14/s02/GTM067-ch14-s02-ex02.markdown) — Solved
+- [Chapter XIV, §2, Exercise 3](ch14/s02/GTM067-ch14-s02-ex03.markdown) — Solved
+- [Chapter XIV, §2, Exercise 4](ch14/s02/GTM067-ch14-s02-ex04.markdown) — Solved
+- [Chapter XIV, §2, Exercise 5](ch14/s02/GTM067-ch14-s02-ex05.markdown) — Solved
+- [Chapter XIV, §3, Exercise](ch14/s03/GTM067-ch14-s03-ex01.markdown) — Solved
+- [Chapter XIV, §4, Exercise 1](ch14/s04/GTM067-ch14-s04-ex01.markdown) — Solved
+- [Chapter XIV, §4, Exercise 2](ch14/s04/GTM067-ch14-s04-ex02.markdown) — Solved
+- [Chapter XIV, §4, Exercise 3](ch14/s04/GTM067-ch14-s04-ex03.markdown) — Solved
+- [Chapter XIV, §4, verification of ω and ε](ch14/s04/GTM067-ch14-s04-ver01.markdown) — Solved
+- [Chapter XIV, §5, Exercise 1](ch14/s05/GTM067-ch14-s05-ex01.markdown) — Solved
+- [Chapter XIV, §5, Exercise 2](ch14/s05/GTM067-ch14-s05-ex02.markdown) — Solved
+- [Chapter XIV, §5, Case ii), negative monomials](ch14/s05/GTM067-ch14-s05-ver01.markdown) — Solved
+- [Chapter XIV, §5, Case iii), positive series](ch14/s05/GTM067-ch14-s05-ver02.markdown) — Solved
+- [Chapter XIV, §6, Exercise 1](ch14/s06/GTM067-ch14-s06-ex01.markdown) — Solved
+- [Chapter XIV, §6, Exercise 2](ch14/s06/GTM067-ch14-s06-ex02.markdown) — Solved
+- [Chapter XIV, §6, Theorem 1, existence axioms](ch14/s06/GTM067-ch14-s06-ver01.markdown) — Solved
+- [Chapter XIV, §7, Exercise](ch14/s07/GTM067-ch14-s07-ex01.markdown) — Solved
+- [Chapter XV, §1, Exercise 1](ch15/s01/GTM067-ch15-s01-ex01.markdown) — Solved
+- [Chapter XV, §1, Exercise 2](ch15/s01/GTM067-ch15-s01-ex02.markdown) — Solved
+- [Chapter XV, §3, Exercise 1](ch15/s03/GTM067-ch15-s03-ex01.markdown) — Solved
+- [Chapter XV, §3, Exercise 2](ch15/s03/GTM067-ch15-s03-ex02.markdown) — Solved
+- [Chapter XV, §3, Exercise 3](ch15/s03/GTM067-ch15-s03-ex03.markdown) — Solved
+- [Chapter XV, §3, Proposition 4, characteristic-zero residue case](ch15/s03/GTM067-ch15-s03-ver01.markdown) — Solved
