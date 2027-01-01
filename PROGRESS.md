@@ -12,7 +12,7 @@
 | Sampled review | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Proofreading on main | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
-| Solutions | 49 / 304 | 16.1% | 0 | 18 | 237 | 0 | 0 | 0 |
+| Solutions | 50 / 304 | 16.4% | 0 | 18 | 236 | 0 | 0 | 0 |
 | Chinese translation | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 
 ## Volumes
@@ -33,7 +33,7 @@ Check existing work, contributor assignments and open PRs before claiming a task
 | [GTM006](ConvertedLatex%28EN%29/GTM006/) | Projective Planes | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
 | [GTM007](ConvertedLatex%28EN%29/GTM007/) | A course in arithmetic | ✅ | ✅ | ✅ | ⬜ | ✅ | ⬜ | — |
 | [GTM008](ConvertedLatex%28EN%29/GTM008/) | Axiomatic Set Theory | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
-| [GTM009](ConvertedLatex%28EN%29/GTM009/) | Introduction to Lie Algebras and Representation Theory | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
+| [GTM009](ConvertedLatex%28EN%29/GTM009/) | Introduction to Lie Algebras and Representation Theory | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM010](ConvertedLatex%28EN%29/GTM010/) | A Course in Simple-Homotopy Theory | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM011](ConvertedLatex%28EN%29/GTM011/) | Functions of One Complex Variable I | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
 | [GTM012](ConvertedLatex%28EN%29/GTM012/) | Advanced Mathematical Analysis | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
