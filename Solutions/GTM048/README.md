@@ -1,0 +1,267 @@
+# GTM048 — General Relativity for Mathematicians
+
+261 recorded items; 261 Solved, 0 Partial, 0 Not solved, 0 No problem posed. Statuses are author assessments.
+
+All identified exercises attempted.
+
+- [Exercise 0.0.10](ch00/s00/GTM048-ch00-s00-ex10.markdown) — Solved
+- [Exercise 0.0.11](ch00/s00/GTM048-ch00-s00-ex11.markdown) — Solved
+- [Exercise 0.0.12](ch00/s00/GTM048-ch00-s00-ex12.markdown) — Solved
+- [Exercise 0.0.13](ch00/s00/GTM048-ch00-s00-ex13.markdown) — Solved
+- [Exercise 0.0.14](ch00/s00/GTM048-ch00-s00-ex14.markdown) — Solved
+- [Exercise 0.0.15](ch00/s00/GTM048-ch00-s00-ex15.markdown) — Solved
+- [Exercise 0.0.16](ch00/s00/GTM048-ch00-s00-ex16.markdown) — Solved
+- [Exercise 0.2.4](ch00/s02/GTM048-ch00-s02-ex04.markdown) — Solved
+- [Exercise 0.2.5](ch00/s02/GTM048-ch00-s02-ex05.markdown) — Solved
+- [Exercise 0.2.6](ch00/s02/GTM048-ch00-s02-ex06.markdown) — Solved
+- [Exercise 0.2.7](ch00/s02/GTM048-ch00-s02-ex07.markdown) — Solved
+- [Exercise 0.2.8](ch00/s02/GTM048-ch00-s02-ex08.markdown) — Solved
+- [Section 0.2, geodesic verification](ch00/s02/GTM048-ch00-s02-geodesic-check.markdown) — Solved
+- [Proposition 0.2.2](ch00/s02/GTM048-ch00-s02-prop02.markdown) — Solved
+- [Exercise 1.0.4](ch01/s00/GTM048-ch01-s00-ex04.markdown) — Solved
+- [Exercise 1.0.5](ch01/s00/GTM048-ch01-s00-ex05.markdown) — Solved
+- [Exercise 1.0.6](ch01/s00/GTM048-ch01-s00-ex06.markdown) — Solved
+- [Exercise 1.1.9](ch01/s01/GTM048-ch01-s01-ex09.markdown) — Solved
+- [Exercise 1.1.10](ch01/s01/GTM048-ch01-s01-ex10.markdown) — Solved
+- [Exercise 1.1.11](ch01/s01/GTM048-ch01-s01-ex11.markdown) — Solved
+- [Exercise 1.1.12](ch01/s01/GTM048-ch01-s01-ex12.markdown) — Solved
+- [Exercise 1.1.13](ch01/s01/GTM048-ch01-s01-ex13.markdown) — Solved
+- [Exercise 1.1.14](ch01/s01/GTM048-ch01-s01-ex14.markdown) — Solved
+- [Exercise 1.2.4](ch01/s02/GTM048-ch01-s02-ex04.markdown) — Solved
+- [Exercise 1.2.5](ch01/s02/GTM048-ch01-s02-ex05.markdown) — Solved
+- [Exercise 1.2.6](ch01/s02/GTM048-ch01-s02-ex06.markdown) — Solved
+- [Exercise 1.2.7](ch01/s02/GTM048-ch01-s02-ex07.markdown) — Solved
+- [Proposition 1.2.1, parallel translation proof](ch01/s02/GTM048-ch01-s02-parallel-transport.markdown) — Solved
+- [Exercise 1.3.3](ch01/s03/GTM048-ch01-s03-ex03.markdown) — Solved
+- [Exercise 1.3.4](ch01/s03/GTM048-ch01-s03-ex04.markdown) — Solved
+- [Section 1.4, Einstein–de Sitter maximality](ch01/s04/GTM048-ch01-s04-eds-maximality.markdown) — Solved
+- [Exercise 1.4.7](ch01/s04/GTM048-ch01-s04-ex07.markdown) — Solved
+- [Exercise 1.4.8](ch01/s04/GTM048-ch01-s04-ex08.markdown) — Solved
+- [Exercise 1.4.9](ch01/s04/GTM048-ch01-s04-ex09.markdown) — Solved
+- [Exercise 1.4.10](ch01/s04/GTM048-ch01-s04-ex10.markdown) — Solved
+- [Exercise 2.0.4](ch02/s00/GTM048-ch02-s00-ex04.markdown) — Solved
+- [Exercise 2.0.5](ch02/s00/GTM048-ch02-s00-ex05.markdown) — Solved
+- [Exercise 2.0.6](ch02/s00/GTM048-ch02-s00-ex06.markdown) — Solved
+- [Exercise 2.1.8 (TIME DILATION)](ch02/s01/GTM048-ch02-s01-ex08.markdown) — Solved
+- [Exercise 2.1.9](ch02/s01/GTM048-ch02-s01-ex09.markdown) — Solved
+- [Exercise 2.1.10 (LORENTZ CONTRACTION)](ch02/s01/GTM048-ch02-s01-ex10.markdown) — Solved
+- [Exercise 2.1.11](ch02/s01/GTM048-ch02-s01-ex11.markdown) — Solved
+- [Exercise 2.1.12](ch02/s01/GTM048-ch02-s01-ex12.markdown) — Solved
+- [Exercise 2.1.13](ch02/s01/GTM048-ch02-s01-ex13.markdown) — Solved
+- [Exercise 2.1.14](ch02/s01/GTM048-ch02-s01-ex14.markdown) — Solved
+- [Section 2.1.3, Newtonian speed verification](ch02/s01/GTM048-ch02-s01-speed-check.markdown) — Solved
+- [Exercise 2.2.3](ch02/s02/GTM048-ch02-s02-ex03.markdown) — Solved
+- [Proposition 2.2.2](ch02/s02/GTM048-ch02-s02-prop02.markdown) — Solved
+- [Exercise 2.3.8](ch02/s03/GTM048-ch02-s03-ex08.markdown) — Solved
+- [Exercise 2.3.9](ch02/s03/GTM048-ch02-s03-ex09.markdown) — Solved
+- [Exercise 2.3.10](ch02/s03/GTM048-ch02-s03-ex10.markdown) — Solved
+- [Exercise 2.3.11](ch02/s03/GTM048-ch02-s03-ex11.markdown) — Solved
+- [Exercise 2.3.12](ch02/s03/GTM048-ch02-s03-ex12.markdown) — Solved
+- [Exercise 2.3.13](ch02/s03/GTM048-ch02-s03-ex13.markdown) — Solved
+- [Exercise 2.3.14](ch02/s03/GTM048-ch02-s03-ex14.markdown) — Solved
+- [Exercise 2.3.15](ch02/s03/GTM048-ch02-s03-ex15.markdown) — Solved
+- [Exercise 3.0.4](ch03/s00/GTM048-ch03-s00-ex04.markdown) — Solved
+- [Exercise 3.0.5](ch03/s00/GTM048-ch03-s00-ex05.markdown) — Solved
+- [Exercise 3.0.6](ch03/s00/GTM048-ch03-s00-ex06.markdown) — Solved
+- [Section 3.1.2, energy and momentum verification](ch03/s01/GTM048-ch03-s01-energy-check.markdown) — Solved
+- [Exercise 3.1.5](ch03/s01/GTM048-ch03-s01-ex05.markdown) — Solved
+- [Exercise 3.1.6](ch03/s01/GTM048-ch03-s01-ex06.markdown) — Solved
+- [Exercise 3.1.7](ch03/s01/GTM048-ch03-s01-ex07.markdown) — Solved
+- [Exercise 3.2.5](ch03/s02/GTM048-ch03-s02-ex05.markdown) — Solved
+- [Proposition 3.2.3, omitted existence argument](ch03/s02/GTM048-ch03-s02-flow-existence.markdown) — Solved
+- [Exercise 3.3.7](ch03/s03/GTM048-ch03-s03-ex07.markdown) — Solved
+- [Exercise 3.3.8](ch03/s03/GTM048-ch03-s03-ex08.markdown) — Solved
+- [Exercise 3.3.9](ch03/s03/GTM048-ch03-s03-ex09.markdown) — Solved
+- [Exercise 3.3.10](ch03/s03/GTM048-ch03-s03-ex10.markdown) — Solved
+- [Exercise 3.4.4](ch03/s04/GTM048-ch03-s04-ex04.markdown) — Solved
+- [Exercise 3.4.5](ch03/s04/GTM048-ch03-s04-ex05.markdown) — Solved
+- [Exercise 3.5.3](ch03/s05/GTM048-ch03-s05-ex03.markdown) — Solved
+- [Section 3.6.2, divergence identity for skew tensors](ch03/s06/GTM048-ch03-s06-divergence-identity.markdown) — Solved
+- [Exercise 3.6.4](ch03/s06/GTM048-ch03-s06-ex04.markdown) — Solved
+- [Exercise 3.6.5](ch03/s06/GTM048-ch03-s06-ex05.markdown) — Solved
+- [Exercise 3.6.6](ch03/s06/GTM048-ch03-s06-ex06.markdown) — Solved
+- [Exercise 3.6.7](ch03/s06/GTM048-ch03-s06-ex07.markdown) — Solved
+- [Exercise 3.6.8](ch03/s06/GTM048-ch03-s06-ex08.markdown) — Solved
+- [Exercise 3.6.9](ch03/s06/GTM048-ch03-s06-ex09.markdown) — Solved
+- [Section 3.7, measured electromagnetic energy density](ch03/s07/GTM048-ch03-s07-energy-density-check.markdown) — Solved
+- [Exercise 3.7.6](ch03/s07/GTM048-ch03-s07-ex06.markdown) — Solved
+- [Exercise 3.7.7](ch03/s07/GTM048-ch03-s07-ex07.markdown) — Solved
+- [Exercise 3.7.8](ch03/s07/GTM048-ch03-s07-ex08.markdown) — Solved
+- [Exercise 3.7.9](ch03/s07/GTM048-ch03-s07-ex09.markdown) — Solved
+- [Proposition 3.7.4(a)](ch03/s07/GTM048-ch03-s07-prop04a.markdown) — Solved
+- [Example 3.7.3, parallel reference frame verification](ch03/s07/GTM048-ch03-s07-wave-frame-check.markdown) — Solved
+- [Exercise 3.8.7](ch03/s08/GTM048-ch03-s08-ex07.markdown) — Solved
+- [Exercise 3.8.8](ch03/s08/GTM048-ch03-s08-ex08.markdown) — Solved
+- [Exercise 3.8.9](ch03/s08/GTM048-ch03-s08-ex09.markdown) — Solved
+- [Exercise 3.9.3](ch03/s09/GTM048-ch03-s09-ex03.markdown) — Solved
+- [Exercise 3.10.4](ch03/s10/GTM048-ch03-s10-ex04.markdown) — Solved
+- [Section 3.10.2, total energy verification](ch03/s10/GTM048-ch03-s10-total-energy-check.markdown) — Solved
+- [Theorem 3.11.1, Newtonian constraint verification](ch03/s11/GTM048-ch03-s11-maxwell-constraints.markdown) — Solved
+- [Theorem 3.11.2](ch03/s11/GTM048-ch03-s11-thm02.markdown) — Solved
+- [Exercise 3.12.2](ch03/s12/GTM048-ch03-s12-ex02.markdown) — Solved
+- [Exercise 3.13.5.](ch03/s13/GTM048-ch03-s13-ex05.markdown) — Solved
+- [Exercise 3.14.3](ch03/s14/GTM048-ch03-s14-ex03.markdown) — Solved
+- [Exercise 3.14.4](ch03/s14/GTM048-ch03-s14-ex04.markdown) — Solved
+- [Exercise 3.14.5](ch03/s14/GTM048-ch03-s14-ex05.markdown) — Solved
+- [Exercise 3.15.4](ch03/s15/GTM048-ch03-s15-ex04.markdown) — Solved
+- [Exercise 3.15.5](ch03/s15/GTM048-ch03-s15-ex05.markdown) — Solved
+- [Exercise 3.15.6](ch03/s15/GTM048-ch03-s15-ex06.markdown) — Solved
+- [Exercise 3.15.7](ch03/s15/GTM048-ch03-s15-ex07.markdown) — Solved
+- [Exercise 3.15.8](ch03/s15/GTM048-ch03-s15-ex08.markdown) — Solved
+- [Exercise 3.15.9](ch03/s15/GTM048-ch03-s15-ex09.markdown) — Solved
+- [Exercise 4.1.2](ch04/s01/GTM048-ch04-s01-ex02.markdown) — Solved
+- [Exercise 4.1.3](ch04/s01/GTM048-ch04-s01-ex03.markdown) — Solved
+- [Exercise 4.1.4](ch04/s01/GTM048-ch04-s01-ex04.markdown) — Solved
+- [Exercise 4.1.5](ch04/s01/GTM048-ch04-s01-ex05.markdown) — Solved
+- [Exercise 4.2.5](ch04/s02/GTM048-ch04-s02-ex05.markdown) — Solved
+- [Exercise 4.2.6](ch04/s02/GTM048-ch04-s02-ex06.markdown) — Solved
+- [Exercise 4.3.5](ch04/s03/GTM048-ch04-s03-ex05.markdown) — Solved
+- [Exercise 4.3.6](ch04/s03/GTM048-ch04-s03-ex06.markdown) — Solved
+- [Exercise 4.3.7](ch04/s03/GTM048-ch04-s03-ex07.markdown) — Solved
+- [Theorem 4.3.4, focal point argument](ch04/s03/GTM048-ch04-s03-focal-point-proof.markdown) — Solved
+- [Exercise 5.0.7](ch05/s00/GTM048-ch05-s00-ex07.markdown) — Solved
+- [Exercise 5.0.8. GEODESICS AND REFLECTIONS](ch05/s00/GTM048-ch05-s00-ex08.markdown) — Solved
+- [Exercise 5.0.9. GEODESICS AND CONSTANTS OF THE MOTION](ch05/s00/GTM048-ch05-s00-ex09.markdown) — Solved
+- [Exercise 5.0.10](ch05/s00/GTM048-ch05-s00-ex10.markdown) — Solved
+- [Section 5.0.5, Gauss lemma verification](ch05/s00/GTM048-ch05-s00-gauss-lemma-check.markdown) — Solved
+- [Section 5.0.5, Minkowski geometric energy verification](ch05/s00/GTM048-ch05-s00-minkowski-energy-check.markdown) — Solved
+- [Exercise 5.1.4](ch05/s01/GTM048-ch05-s01-ex04.markdown) — Solved
+- [Exercise 5.1.5](ch05/s01/GTM048-ch05-s01-ex05.markdown) — Solved
+- [Exercise 5.1.6](ch05/s01/GTM048-ch05-s01-ex06.markdown) — Solved
+- [Exercise 5.1.7](ch05/s01/GTM048-ch05-s01-ex07.markdown) — Solved
+- [Exercise 5.2.5](ch05/s02/GTM048-ch05-s02-ex05.markdown) — Solved
+- [Exercise 5.2.6 ORTHOGONALITY AND RADAR](ch05/s02/GTM048-ch05-s02-ex06.markdown) — Solved
+- [Exercise 5.2.7](ch05/s02/GTM048-ch05-s02-ex07.markdown) — Solved
+- [Example 5.2.4, radar verification](ch05/s02/GTM048-ch05-s02-radar-check.markdown) — Solved
+- [Exercise 5.3.1](ch05/s03/GTM048-ch05-s03-ex01.markdown) — Solved
+- [Exercise 5.3.2](ch05/s03/GTM048-ch05-s03-ex02.markdown) — Solved
+- [Exercise 5.4.4](ch05/s04/GTM048-ch05-s04-ex04.markdown) — Solved
+- [Exercise 5.4.5](ch05/s04/GTM048-ch05-s04-ex05.markdown) — Solved
+- [Section 5.4, frequency ratio verification](ch05/s04/GTM048-ch05-s04-frequency-ratio-check.markdown) — Solved
+- [Exercise 5.5.6](ch05/s05/GTM048-ch05-s05-ex06.markdown) — Solved
+- [Exercise 5.5.7](ch05/s05/GTM048-ch05-s05-ex07.markdown) — Solved
+- [Exercise 5.6.6. FUNCTIONS OF RAPID DECAY](ch05/s06/GTM048-ch05-s06-ex06.markdown) — Solved
+- [Exercise 5.6.7. FUNCTIONS OF RAPID VERTICAL DECAY](ch05/s06/GTM048-ch05-s06-ex07.markdown) — Solved
+- [Exercise 5.7.7. NUMBER DENSITY](ch05/s07/GTM048-ch05-s07-ex07.markdown) — Solved
+- [Exercise 5.7.8](ch05/s07/GTM048-ch05-s07-ex08.markdown) — Solved
+- [Exercise 5.7.9](ch05/s07/GTM048-ch05-s07-ex09.markdown) — Solved
+- [Section 5.7, Planck isotropy verification](ch05/s07/GTM048-ch05-s07-planck-isotropy-check.markdown) — Solved
+- [Exercise 6.0.14. CHARACTERIZATIONS](ch06/s00/GTM048-ch06-s00-ex14.markdown) — Solved
+- [Exercise 6.0.15. CHRONOLOGY AND CAUSALITY](ch06/s00/GTM048-ch06-s00-ex15.markdown) — Solved
+- [Exercise 6.0.16](ch06/s00/GTM048-ch06-s00-ex16.markdown) — Solved
+- [Exercise 6.0.17](ch06/s00/GTM048-ch06-s00-ex17.markdown) — Solved
+- [Exercise 6.0.18](ch06/s00/GTM048-ch06-s00-ex18.markdown) — Solved
+- [Exercise 6.1.12. SPATIAL HOMOGENEITY](ch06/s01/GTM048-ch06-s01-ex12.markdown) — Solved
+- [Exercise 6.1.13. SPATIAL ISOTROPY AND PREFERRED INSTANTANEOUS OBSERVERS](ch06/s01/GTM048-ch06-s01-ex13.markdown) — Solved
+- [Exercise 6.1.14](ch06/s01/GTM048-ch06-s01-ex14.markdown) — Solved
+- [Exercise 6.1.15](ch06/s01/GTM048-ch06-s01-ex15.markdown) — Solved
+- [Section 6.2.9, Einstein–de Sitter model verification](ch06/s02/GTM048-ch06-s02-eds-model-check.markdown) — Solved
+- [Exercise 6.2.11. THE PURE RADIATION UNIVERSE](ch06/s02/GTM048-ch06-s02-ex11.markdown) — Solved
+- [Exercise 6.2.12](ch06/s02/GTM048-ch06-s02-ex12.markdown) — Solved
+- [Exercise 6.2.13](ch06/s02/GTM048-ch06-s02-ex13.markdown) — Solved
+- [Exercise 6.2.14. ROBERTSON-WALKER SPACETIMES](ch06/s02/GTM048-ch06-s02-ex14.markdown) — Solved
+- [Lemma 6.2.6(b)](ch06/s02/GTM048-ch06-s02-lemma06b.markdown) — Solved
+- [Exercise 6.3.17](ch06/s03/GTM048-ch06-s03-ex17.markdown) — Solved
+- [Exercise 6.3.18](ch06/s03/GTM048-ch06-s03-ex18.markdown) — Solved
+- [Exercise 6.3.19](ch06/s03/GTM048-ch06-s03-ex19.markdown) — Solved
+- [Exercise 6.4.7. THE BIG BANG](ch06/s04/GTM048-ch06-s04-ex07.markdown) — Solved
+- [Exercise 6.4.8. PHOTONS](ch06/s04/GTM048-ch06-s04-ex08.markdown) — Solved
+- [Exercise 6.4.9. MAXIMALITY](ch06/s04/GTM048-ch06-s04-ex09.markdown) — Solved
+- [Exercise 6.4.10. EXISTENCE](ch06/s04/GTM048-ch06-s04-ex10.markdown) — Solved
+- [Exercise 6.4.11](ch06/s04/GTM048-ch06-s04-ex11.markdown) — Solved
+- [Exercise 6.4.12](ch06/s04/GTM048-ch06-s04-ex12.markdown) — Solved
+- [Exercise 6.5.3](ch06/s05/GTM048-ch06-s05-ex03.markdown) — Solved
+- [Exercise 6.7.6](ch06/s07/GTM048-ch06-s07-ex06.markdown) — Solved
+- [Exercise 6.7.7](ch06/s07/GTM048-ch06-s07-ex07.markdown) — Solved
+- [Exercise 7.0.1](ch07/s00/GTM048-ch07-s00-ex01.markdown) — Solved
+- [Exercise 7.0.2](ch07/s00/GTM048-ch07-s00-ex02.markdown) — Solved
+- [Exercise 7.2.2](ch07/s02/GTM048-ch07-s02-ex02.markdown) — Solved
+- [Exercise 7.2.3](ch07/s02/GTM048-ch07-s02-ex03.markdown) — Solved
+- [Exercise 7.2.4](ch07/s02/GTM048-ch07-s02-ex04.markdown) — Solved
+- [Section 7.3, area-radius verification](ch07/s03/GTM048-ch07-s03-area-radius-check.markdown) — Solved
+- [Exercise 7.3.10](ch07/s03/GTM048-ch07-s03-ex10.markdown) — Solved
+- [Exercise 7.3.11](ch07/s03/GTM048-ch07-s03-ex11.markdown) — Solved
+- [Exercise 7.3.12](ch07/s03/GTM048-ch07-s03-ex12.markdown) — Solved
+- [Exercise 7.3.13](ch07/s03/GTM048-ch07-s03-ex13.markdown) — Solved
+- [Exercise 7.3.14](ch07/s03/GTM048-ch07-s03-ex14.markdown) — Solved
+- [Exercise 7.4.7](ch07/s04/GTM048-ch07-s04-ex07.markdown) — Solved
+- [Exercise 7.5.7](ch07/s05/GTM048-ch07-s05-ex07.markdown) — Solved
+- [Exercise 7.5.8](ch07/s05/GTM048-ch07-s05-ex08.markdown) — Solved
+- [Exercise 7.5.9](ch07/s05/GTM048-ch07-s05-ex09.markdown) — Solved
+- [Section 7.6, electromagnetic plane-wave verification](ch07/s06/GTM048-ch07-s06-em-wave-check.markdown) — Solved
+- [Exercise 7.6.5](ch07/s06/GTM048-ch07-s06-ex05.markdown) — Solved
+- [Exercise 7.6.6](ch07/s06/GTM048-ch07-s06-ex06.markdown) — Solved
+- [Exercise 7.6.7](ch07/s06/GTM048-ch07-s06-ex07.markdown) — Solved
+- [Exercise 7.6.8](ch07/s06/GTM048-ch07-s06-ex08.markdown) — Solved
+- [Exercise 7.6.9](ch07/s06/GTM048-ch07-s06-ex09.markdown) — Solved
+- [8.1.2 INNER PRODUCTS](ch08/s01/GTM048-ch08-s01-ex02.markdown) — Solved
+- [8.1.3 TOPOLOGY](ch08/s01/GTM048-ch08-s01-ex03.markdown) — Solved
+- [8.1.4 SELF-ADJOINT LINEAR TRANSFORMATIONS](ch08/s01/GTM048-ch08-s01-ex04.markdown) — Solved
+- [8.1.5 NORMAL FORMS](ch08/s01/GTM048-ch08-s01-ex05.markdown) — Solved
+- [8.1.6 STRESS-ENERGY TENSORS](ch08/s01/GTM048-ch08-s01-ex06.markdown) — Solved
+- [8.1.7 CONDITIONS ON STRESS-ENERGY TENSORS](ch08/s01/GTM048-ch08-s01-ex07.markdown) — Solved
+- [8.1.8 ELECTROMAGNETIC STRESS ENERGY TENSORS](ch08/s01/GTM048-ch08-s01-ex08.markdown) — Solved
+- [8.1.9 DECOMPOSITIONS OF (2, 0) TENSORS](ch08/s01/GTM048-ch08-s01-ex09.markdown) — Solved
+- [8.1.10 ACCELERATION, EXPANSION, ROTATION AND SHEAR OF A REFERENCE FRAME](ch08/s01/GTM048-ch08-s01-ex10.markdown) — Solved
+- [8.1.11 AVERAGES OVER DIRECTIONS](ch08/s01/GTM048-ch08-s01-ex11.markdown) — Solved
+- [8.1.12 LIGHTLIKE GEODESICS](ch08/s01/GTM048-ch08-s01-ex12.markdown) — Solved
+- [8.1.13 CURVATURE TENSORS](ch08/s01/GTM048-ch08-s01-ex13.markdown) — Solved
+- [8.2.1 PARACOMPACTNESS](ch08/s02/GTM048-ch08-s02-ex01.markdown) — Solved
+- [8.2.2 LORENTZIAN MANIFOLDS](ch08/s02/GTM048-ch08-s02-ex02.markdown) — Solved
+- [8.2.3 TIME ORIENTABILITY](ch08/s02/GTM048-ch08-s02-ex03.markdown) — Solved
+- [8.2.4 SOME COUNTEREXAMPLES](ch08/s02/GTM048-ch08-s02-ex04.markdown) — Solved
+- [8.2.5 SPACETIMES](ch08/s02/GTM048-ch08-s02-ex05.markdown) — Solved
+- [8.2.6 MORE COUNTEREXAMPLES](ch08/s02/GTM048-ch08-s02-ex06.markdown) — Solved
+- [8.2.7 SECOND FUNDAMENTAL FORMS](ch08/s02/GTM048-ch08-s02-ex07.markdown) — Solved
+- [8.3.1 BASIC PROPERTIES](ch08/s03/GTM048-ch08-s03-ex01.markdown) — Solved
+- [8.3.2 CHRONOLOGY, CAUSALITY AND TOPOLOGY](ch08/s03/GTM048-ch08-s03-ex02.markdown) — Solved
+- [8.3.3 PERTURBED METRICS](ch08/s03/GTM048-ch08-s03-ex03.markdown) — Solved
+- [8.3.4 STABLE CAUSALITY](ch08/s03/GTM048-ch08-s03-ex04.markdown) — Solved
+- [8.3.5 $C^0$ GLOBAL TIME FUNCTIONS](ch08/s03/GTM048-ch08-s03-ex05.markdown) — Solved
+- [8.3.6 CAUSAL CONTINUITY](ch08/s03/GTM048-ch08-s03-ex06.markdown) — Solved
+- [8.3.7 GLOBAL HYPERBOLICITY](ch08/s03/GTM048-ch08-s03-ex07.markdown) — Solved
+- [8.3.8 EXAMPLES](ch08/s03/GTM048-ch08-s03-ex08.markdown) — Solved
+- [8.3.9 PROPER TIME](ch08/s03/GTM048-ch08-s03-ex09.markdown) — Solved
+- [8.3.10 EXISTENCE OF GEODESICS](ch08/s03/GTM048-ch08-s03-ex10.markdown) — Solved
+- [8.3.11 COLLAPSE THEOREMS](ch08/s03/GTM048-ch08-s03-ex11.markdown) — Solved
+- [8.4.1 MINKOWSKI SPACE](ch08/s04/GTM048-ch08-s04-ex01.markdown) — Solved
+- [8.4.2 THE POINCARÉ GROUP](ch08/s04/GTM048-ch08-s04-ex02.markdown) — Solved
+- [8.4.4 THE SIMPLEST EXAMPLE](ch08/s04/GTM048-ch08-s04-ex04.markdown) — Solved
+- [8.4.5 SIMPLE COSMOLOGICAL SPACETIMES](ch08/s04/GTM048-ch08-s04-ex05.markdown) — Solved
+- [8.4.6 SPHERICAL SYMMETRY](ch08/s04/GTM048-ch08-s04-ex06.markdown) — Solved
+- [8.4.7 SCHWARZSCHILD AND KRUSKAL SPACETIMES](ch08/s04/GTM048-ch08-s04-ex07.markdown) — Solved
+- [8.4.8 PLANE WAVES](ch08/s04/GTM048-ch08-s04-ex08.markdown) — Solved
+- [8.4.9 STATIONARY AND STATIC SPACETIMES](ch08/s04/GTM048-ch08-s04-ex09.markdown) — Solved
+- [8.5.1 THE CONSTRAINT EQUATIONS](ch08/s05/GTM048-ch08-s05-ex01.markdown) — Solved
+- [8.5.2 THE INITIAL VALUE PROBLEM](ch08/s05/GTM048-ch08-s05-ex02.markdown) — Solved
+- [8.5.3 LINEARIZED EQUATIONS](ch08/s05/GTM048-ch08-s05-ex03.markdown) — Solved
+- [8.5.4 GAUGE TRANSFORMATIONS](ch08/s05/GTM048-ch08-s05-ex04.markdown) — Solved
+- [8.5.5 VARIATIONAL PRINCIPLE](ch08/s05/GTM048-ch08-s05-ex05.markdown) — Solved
+- [8.5.6](ch08/s05/GTM048-ch08-s05-ex06.markdown) — Solved
+- [8.6.1 HORIZONTAL VECTOR FIELDS](ch08/s06/GTM048-ch08-s06-ex01.markdown) — Solved
+- [8.6.2 LOCAL UNIFORM BOUNDEDNESS](ch08/s06/GTM048-ch08-s06-ex02.markdown) — Solved
+- [8.6.3 CONSERVED PHOTON GASES](ch08/s06/GTM048-ch08-s06-ex03.markdown) — Solved
+- [8.6.4 GASES WITH NONZERO REST-MASS](ch08/s06/GTM048-ch08-s06-ex04.markdown) — Solved
+- [9.0.4 GALILEAN INVARIANCE](ch09/s00/GTM048-ch09-s00-ex04.markdown) — Solved
+- [9.1.1 THE CONSERVATION CONDITION](ch09/s01/GTM048-ch09-s01-ex01.markdown) — Solved
+- [9.1.2 EQUATIONS FOR $\vec{B}$](ch09/s01/GTM048-ch09-s01-ex02.markdown) — Solved
+- [9.1.3 EQUATIONS FOR $\vec{E}$](ch09/s01/GTM048-ch09-s01-ex03.markdown) — Solved
+- [9.1.4 CHARGE CONSERVATION](ch09/s01/GTM048-ch09-s01-ex04.markdown) — Solved
+- [9.1.5 INTEGRATION REGIONS](ch09/s01/GTM048-ch09-s01-ex05.markdown) — Solved
+- [9.1.6 MAXWELL'S EQUATIONS IN INTEGRAL FORM](ch09/s01/GTM048-ch09-s01-ex06.markdown) — Solved
+- [9.1.7 A GENERALIZATION](ch09/s01/GTM048-ch09-s01-ex07.markdown) — Solved
+- [9.1.8 PLANE WAVES](ch09/s01/GTM048-ch09-s01-ex08.markdown) — Solved
+- [9.1.9 STRESS-ENERGY](ch09/s01/GTM048-ch09-s01-ex09.markdown) — Solved
+- [9.1.10 CONSERVATION LAWS](ch09/s01/GTM048-ch09-s01-ex10.markdown) — Solved
+- [9.1.11 INITIAL VALUE THEOREM](ch09/s01/GTM048-ch09-s01-ex11.markdown) — Solved
+- [9.1.12 FIELDS OF A POINT CHARGE](ch09/s01/GTM048-ch09-s01-ex12.markdown) — Solved
+- [9.2.1 NEWTONIAN PARTICLES](ch09/s02/GTM048-ch09-s02-ex01.markdown) — Solved
+- [9.2.2 CONSERVATION LAWS](ch09/s02/GTM048-ch09-s02-ex02.markdown) — Solved
+- [9.2.3 ENERGY AND 3-MOMENTUM](ch09/s02/GTM048-ch09-s02-ex03-energy-and-3-momentum.markdown) — Solved
+- [9.2.3 LORENTZ WORLD-FORCE LAW](ch09/s02/GTM048-ch09-s02-ex03-lorentz-world-force-law.markdown) — Solved
+- [9.2.5 ENERGY CONSERVATION](ch09/s02/GTM048-ch09-s02-ex05.markdown) — Solved
+- [9.2.6 SPIRALLING](ch09/s02/GTM048-ch09-s02-ex06.markdown) — Solved
+- [9.2.7 COLLISIONS](ch09/s02/GTM048-ch09-s02-ex07.markdown) — Solved
+- [9.3.1 TIME INDEPENDENCE](ch09/s03/GTM048-ch09-s03-ex01.markdown) — Solved
+- [9.3.2 CURVATURE AND TIDES](ch09/s03/GTM048-ch09-s03-ex02.markdown) — Solved
+- [9.3.3 CONSERVATION OF ENERGY](ch09/s03/GTM048-ch09-s03-ex03.markdown) — Solved
