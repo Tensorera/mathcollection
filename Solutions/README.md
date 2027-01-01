@@ -9,6 +9,7 @@ Worked solutions to exercises of the volumes in this repository. They are origin
 | [GTM003](GTM003/README.md) | Topological Vector Spaces | 191 | 191 | 0 | 0 | 0 | — |
 | [GTM004](GTM004/README.md) | A Course in Homological Algebra | 488 | 488 | 0 | 0 | 0 | — |
 | [GTM007](GTM007/README.md) | A Course in Arithmetic | 2 | 2 | 0 | 0 | 0 | — |
+| [GTM008](GTM008/README.md) | Axiomatic Set Theory | 115 | 113 | 2 | 0 | 0 | — |
 | [GTM010](GTM010/README.md) | A Course in Simple-Homotopy Theory | 27 | 27 | 0 | 0 | 0 | — |
 | [GTM011](GTM011/README.md) | Functions of One Complex Variable I | 494 | 493 | 1 | 0 | 0 | — |
 | [GTM012](GTM012/README.md) | Advanced Mathematical Analysis | 285 | 285 | 0 | 0 | 0 | — |
@@ -68,7 +69,7 @@ Worked solutions to exercises of the volumes in this repository. They are origin
 | [GTM284](GTM284/README.md) | Spectral Theory | 72 | 72 | 0 | 0 | 0 | [17](GTM284/CORRECTIONS.md) |
 | [GTM294](GTM294/README.md) | Partial Differential Equations | 131 | 129 | 2 | 0 | 0 | — |
 | [GTM295](GTM295/README.md) | Measure Theory, Probability, and Stochastic Processes | 166 | 166 | 0 | 0 | 0 | — |
-| **Total** | | 9698 | 9620 | 58 | 0 | 20 | 159 |
+| **Total** | | 9813 | 9733 | 60 | 0 | 20 | 159 |
 
 [Alternative solutions](../SolutionVariants/) are listed separately and excluded from these totals.
 

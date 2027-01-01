@@ -1,0 +1,13 @@
+# Problem.
+
+[Strong and weak products](../../../ConvertedLatex%28EN%29/GTM008/chapters/ch12-the-independence-of-the-ac.tex#L53)
+
+**Status:** Solved
+
+Yes, up to complete Boolean isomorphism, for both products in the usual ambient setting with choice. Write $B_i=\operatorname{RO}(P_i)$ and $B_i^+=B_i\setminus\{0\}$. For the strong product take $Q=\prod_i B_i^+$ with coordinatewise order. For the weak product take the suborder of tuples equal to $1$ off a finite set. The answer in each case is $\operatorname{RO}(Q)$.
+
+Here are details justifying this construction even for orders that are not fine. Put $e_i(p)=\operatorname{int}\overline{[p]}$. This is nonempty and order preserving. If two conditions have a common extension then their images intersect. Conversely if $x$ belongs to both images, extend $x$ first into the first cone and then into the second, using density of each cone below $x$. The result extends both conditions. Also every nonempty regular open $U$ contains some $e_i(p)$, by choosing $p\in U$ and regularizing $[p]\subseteq U$. A greatest point maps to $1$.
+
+Consequently the coordinate map $e:P\to Q$ is order preserving, reflects and preserves compatibility, and has dense image in the sense that every $q$ has some $e(p)\le q$. In the strong case make the coordinate choices simultaneously. In the weak case do so only on the finite support, using the greatest points elsewhere. The same support argument supplies common extensions for compatible coordinates. Moreover if $q\le e(p)$, choose $e(r)\le q$ and take a common extension $s$ of $p,r$. Then $s\le p$ and $e(s)\le q$.
+
+For clarity, the resulting map on regular opens is inverse image. For any open down-set $U$ of $Q$, the last lifting property implies that $U$ is dense below $e(p)$ exactly when $e^{-1}U$ is dense below $p$. In the reverse direction first lift an arbitrary $q\le e(p)$ and then enter $e^{-1}U$. In the forward direction start at $r\le p$, choose $q\le e(r)$ in $U$ and lift it. Thus inverse image commutes with regularization. It reflects inclusion of regular opens because if $U\not\subseteq W$ one can refine some $q\in U\setminus W$ to a cone disjoint from $W$ and then enter the dense image. For surjectivity take a regular open $A$ of $P$ and let $U$ be the downward closure of $e[A]$. We have $A\subseteq e^{-1}U$. If $p\in e^{-1}U$, then $e(p)\le e(a)$ for some $a\in A$. Every extension of $p$ is compatible with $a$, so $A$ is dense below $p$ and $p\in A$. Regularizing $U$ therefore gives a regular open with inverse image $A$. This order isomorphism preserves the complete Boolean operations.

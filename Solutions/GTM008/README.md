@@ -1,0 +1,121 @@
+# GTM008 — Axiomatic Set Theory
+
+115 recorded items; 113 Solved, 2 Partial, 0 Not solved, 0 No problem posed. Statuses are author assessments.
+
+All identified exercises attempted.
+
+- [1.](back02/s01/GTM008-back02-s01-ex01.markdown) — Solved
+- [2.](back02/s01/GTM008-back02-s01-ex02.markdown) — Solved
+- [3.](back02/s01/GTM008-back02-s01-ex03.markdown) — Solved
+- [4.](back02/s01/GTM008-back02-s01-ex04.markdown) — Solved
+- [5.](back02/s01/GTM008-back02-s01-ex05.markdown) — Solved
+- [6.](back02/s02/GTM008-back02-s02-ex06.markdown) — Solved
+- [7.](back02/s02/GTM008-back02-s02-ex07.markdown) — Solved
+- [8.](back02/s02/GTM008-back02-s02-ex08.markdown) — Solved
+- [9.](back02/s02/GTM008-back02-s02-ex09.markdown) — Solved
+- [10.](back02/s02/GTM008-back02-s02-ex10.markdown) — Solved
+- [11.](back02/s04/GTM008-back02-s04-ex11.markdown) — Solved
+- [12.](back02/s05/GTM008-back02-s05-ex12.markdown) — Solved
+- [13.](back02/s07/GTM008-back02-s07-ex13.markdown) — Solved
+- [14.](back02/s07/GTM008-back02-s07-ex14.markdown) — Solved
+- [15.](back02/s07/GTM008-back02-s07-ex15.markdown) — Solved
+- [16.](back02/s08/GTM008-back02-s08-ex16.markdown) — Solved
+- [17.](back02/s09/GTM008-back02-s09-ex17.markdown) — Solved
+- [18.](back02/s10/GTM008-back02-s10-ex18.markdown) — Solved
+- [19.](back02/s11/GTM008-back02-s11-ex19.markdown) — Solved
+- [20.](back02/s11/GTM008-back02-s11-ex20.markdown) — Solved
+- [21.](back02/s11/GTM008-back02-s11-ex21.markdown) — Solved
+- [22.](back02/s11/GTM008-back02-s11-ex22.markdown) — Solved
+- [23.](back02/s12/GTM008-back02-s12-ex23.markdown) — Solved
+- [24.](back02/s12/GTM008-back02-s12-ex24.markdown) — Solved
+- [25.](back02/s13/GTM008-back02-s13-ex25.markdown) — Solved
+- [26.](back02/s13/GTM008-back02-s13-ex26.markdown) — Solved
+- [27.](back02/s13/GTM008-back02-s13-ex27.markdown) — Solved
+- [28.](back02/s17/GTM008-back02-s17-ex28.markdown) — Solved
+- [29.](back02/s17/GTM008-back02-s17-ex29.markdown) — Solved
+- [30.](back02/s18/GTM008-back02-s18-ex30.markdown) — Solved
+- [31.](back02/s18/GTM008-back02-s18-ex31.markdown) — Solved
+- [32.](back02/s18/GTM008-back02-s18-ex32.markdown) — Solved
+- [33.](back02/s20/GTM008-back02-s20-ex33.markdown) — Solved
+- [34.](back02/s20/GTM008-back02-s20-ex34.markdown) — Solved
+- [35.](back02/s22/GTM008-back02-s22-ex35.markdown) — Solved
+- [1.](ch01/GTM008-ch01-ex01.markdown) — Solved
+- [2.](ch01/GTM008-ch01-ex02.markdown) — Solved
+- [1.](ch01/GTM008-ch01-ex03.markdown) — Solved
+- [2.](ch01/GTM008-ch01-ex04.markdown) — Solved
+- [3.](ch01/GTM008-ch01-ex05.markdown) — Solved
+- [4.](ch01/GTM008-ch01-ex06.markdown) — Solved
+- [5.](ch01/GTM008-ch01-ex07.markdown) — Solved
+- [1.](ch01/GTM008-ch01-ex08.markdown) — Solved
+- [1.](ch01/GTM008-ch01-ex09.markdown) — Solved
+- [2.](ch01/GTM008-ch01-ex10.markdown) — Solved
+- [3.](ch01/GTM008-ch01-ex11.markdown) — Solved
+- [4.](ch01/GTM008-ch01-ex12.markdown) — Solved
+- [1.](ch01/GTM008-ch01-ex13.markdown) — Solved
+- [Theorem 1.2.](ch01/GTM008-ch01-thm01-02.markdown) — Solved
+- [Theorem 1.3.](ch01/GTM008-ch01-thm01-03.markdown) — Solved
+- [Theorem 1.4. 3.](ch01/GTM008-ch01-thm01-04-3.markdown) — Solved
+- [Theorem 1.11. 2.](ch01/GTM008-ch01-thm01-11-2.markdown) — Solved
+- [Theorem 1.14.](ch01/GTM008-ch01-thm01-14.markdown) — Solved
+- [Theorem 1.21.](ch01/GTM008-ch01-thm01-21.markdown) — Solved
+- [Theorem 1.23. 3.](ch01/GTM008-ch01-thm01-23-3.markdown) — Solved
+- [Theorem 1.26.](ch01/GTM008-ch01-thm01-26.markdown) — Solved
+- [Theorem 1.27. 2.](ch01/GTM008-ch01-thm01-27-2.markdown) — Solved
+- [Theorem 1.33. 6.](ch01/GTM008-ch01-thm01-33-6.markdown) — Solved
+- [Theorem 1.39.](ch01/GTM008-ch01-thm01-39.markdown) — Solved
+- [Theorem 1.42.](ch01/GTM008-ch01-thm01-42.markdown) — Solved
+- [Theorem 1.48.](ch01/GTM008-ch01-thm01-48.markdown) — Solved
+- [Theorem 1.49.](ch01/GTM008-ch01-thm01-49.markdown) — Solved
+- [Theorem 1.58.](ch01/GTM008-ch01-thm01-58.markdown) — Solved
+- [Theorem 1.60.](ch01/GTM008-ch01-thm01-60.markdown) — Solved
+- [Theorem 2.9.](ch02/GTM008-ch02-thm02-09.markdown) — Solved
+- [Theorem 2.10.](ch02/GTM008-ch02-thm02-10.markdown) — Solved
+- [Theorem 2.11.](ch02/GTM008-ch02-thm02-11.markdown) — Solved
+- [Theorem 2.12.](ch02/GTM008-ch02-thm02-12.markdown) — Solved
+- [Theorem 2.13.](ch02/GTM008-ch02-thm02-13.markdown) — Solved
+- [Theorem 3.3.](ch03/GTM008-ch03-thm03-03.markdown) — Solved
+- [Theorem 3.9.](ch03/GTM008-ch03-thm03-09.markdown) — Solved
+- [Theorem 3.18.](ch03/GTM008-ch03-thm03-18.markdown) — Solved
+- [Theorem 3.20.](ch03/GTM008-ch03-thm03-20.markdown) — Solved
+- [Theorem 3.32.](ch03/GTM008-ch03-thm03-32.markdown) — Solved
+- [Theorem 5.11.](ch05/GTM008-ch05-thm05-11.markdown) — Solved
+- [Theorem 5.16.](ch05/GTM008-ch05-thm05-16.markdown) — Solved
+- [1.](ch06/GTM008-ch06-ex01.markdown) — Solved
+- [2.](ch06/GTM008-ch06-ex02.markdown) — Solved
+- [Exercise.](ch07/GTM008-ch07-ex01.markdown) — Solved
+- [Exercise.](ch07/GTM008-ch07-ex02.markdown) — Solved
+- [1.](ch07/GTM008-ch07-ex03.markdown) — Solved
+- [2.](ch07/GTM008-ch07-ex04.markdown) — Solved
+- [Theorem 7.40.](ch07/GTM008-ch07-thm07-40.markdown) — Solved
+- [Theorem 7.41. 2.](ch07/GTM008-ch07-thm07-41-2.markdown) — Solved
+- [Theorem 9.11.](ch09/GTM008-ch09-thm09-11.markdown) — Solved
+- [Theorem 9.18.](ch09/GTM008-ch09-thm09-18.markdown) — Solved
+- [Theorem 10.4. 4-10.](ch10/GTM008-ch10-thm10-04.markdown) — Solved
+- [Exercise.](ch11/GTM008-ch11-ex01.markdown) — Solved
+- [1.](ch11/GTM008-ch11-ex02.markdown) — Solved
+- [2.](ch11/GTM008-ch11-ex03.markdown) — Solved
+- [Exercise.](ch11/GTM008-ch11-ex04.markdown) — Solved
+- [Problem.](ch12/GTM008-ch12-problem01.markdown) — Solved
+- [1.](ch13/GTM008-ch13-ex01.markdown) — Solved
+- [2.](ch13/GTM008-ch13-ex02.markdown) — Solved
+- [3.](ch13/GTM008-ch13-ex03.markdown) — Solved
+- [Theorem 13.17. 1 and 2](ch13/GTM008-ch13-thm13-17.markdown) — Solved
+- [Exercise.](ch14/GTM008-ch14-ex01.markdown) — Solved
+- [Problem.](ch14/GTM008-ch14-problem01.markdown) — Solved
+- [Problem.](ch15/GTM008-ch15-problem01.markdown) — Partial
+- [Exercise.](ch16/GTM008-ch16-ex01.markdown) — Solved
+- [1.](ch16/GTM008-ch16-ex02.markdown) — Solved
+- [2.](ch16/GTM008-ch16-ex03.markdown) — Solved
+- [3.](ch16/GTM008-ch16-ex04.markdown) — Solved
+- [Exercise.](ch18/GTM008-ch18-ex01.markdown) — Solved
+- [Exercise.](ch19/GTM008-ch19-ex01.markdown) — Solved
+- [Exercise.](ch19/GTM008-ch19-ex02.markdown) — Solved
+- [Theorem 22.19.](ch22/GTM008-ch22-thm22-19.markdown) — Solved
+- [Exercise.](ch23/GTM008-ch23-ex01.markdown) — Solved
+- [Exercise.](ch23/GTM008-ch23-ex02.markdown) — Partial
+- [1.](ch23/GTM008-ch23-ex03.markdown) — Solved
+- [2.](ch23/GTM008-ch23-ex04.markdown) — Solved
+- [3.](ch23/GTM008-ch23-ex05.markdown) — Solved
+- [4.](ch23/GTM008-ch23-ex06.markdown) — Solved
+- [5.](ch23/GTM008-ch23-ex07.markdown) — Solved
+- [Exercise.](ch23/GTM008-ch23-ex08.markdown) — Solved
