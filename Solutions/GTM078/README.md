@@ -1,0 +1,391 @@
+# GTM078 — A Course in Universal Algebra
+
+385 recorded items; 375 Solved, 9 Partial, 1 Not solved, 0 No problem posed. Statuses are author assessments.
+
+All identified exercises attempted.
+
+- [Recent Developments and Open Problems §1 Problem 1](back01/s01/GTM078-back01-s01-problem01.markdown) — Partial
+- [Recent Developments and Open Problems §1 Problem 2](back01/s01/GTM078-back01-s01-problem02.markdown) — Solved
+- [Recent Developments and Open Problems §3 Problem 3](back01/s03/GTM078-back01-s03-problem03.markdown) — Partial
+- [Recent Developments and Open Problems §3 Problem 4](back01/s03/GTM078-back01-s03-problem04.markdown) — Partial
+- [Recent Developments and Open Problems §3 Problem 5](back01/s03/GTM078-back01-s03-problem05.markdown) — Partial
+- [Recent Developments and Open Problems §3 Problem 6](back01/s03/GTM078-back01-s03-problem06.markdown) — Partial
+- [Recent Developments and Open Problems §3 Problem 7](back01/s03/GTM078-back01-s03-problem07.markdown) — Partial
+- [Recent Developments and Open Problems §3 Problem 8](back01/s03/GTM078-back01-s03-problem08.markdown) — Partial
+- [Recent Developments and Open Problems §3 Problem 9](back01/s03/GTM078-back01-s03-problem09.markdown) — Not solved
+- [Recent Developments and Open Problems §3 Problem 10 (Tarski)](back01/s03/GTM078-back01-s03-problem10.markdown) — Solved
+- [Recent Developments and Open Problems §5 Problem 11](back01/s05/GTM078-back01-s05-problem11.markdown) — Partial
+- [Recent Developments and Open Problems §5 Problem 12 (Krauss and Clark)](back01/s05/GTM078-back01-s05-problem12.markdown) — Solved
+- [Recent Developments and Open Problems §5 Problem 13](back01/s05/GTM078-back01-s05-problem13.markdown) — Solved
+- [Recent Developments and Open Problems §7 Problem 14](back01/s07/GTM078-back01-s07-problem14.markdown) — Solved
+- [Recent Developments and Open Problems §7 Problem 15](back01/s07/GTM078-back01-s07-problem15.markdown) — Solved
+- [Recent Developments and Open Problems §8 Problem 16](back01/s08/GTM078-back01-s08-problem16.markdown) — Solved
+- [Recent Developments and Open Problems §9 Problem 17 (Quackenbush)](back01/s09/GTM078-back01-s09-problem17.markdown) — Partial
+- [I§1 Definition 1.4, construction (B) verification](ch01/s01/GTM078-ch01-s01-construction-b.markdown) — Solved
+- [I§1 Exercise 1](ch01/s01/GTM078-ch01-s01-ex01.markdown) — Solved
+- [I§1 Exercise 2](ch01/s01/GTM078-ch01-s01-ex02.markdown) — Solved
+- [I§1 Exercise 3](ch01/s01/GTM078-ch01-s01-ex03.markdown) — Solved
+- [I§1 Exercise 4](ch01/s01/GTM078-ch01-s01-ex04.markdown) — Solved
+- [I§1 Exercise 5](ch01/s01/GTM078-ch01-s01-ex05.markdown) — Solved
+- [I§1 Exercise 6](ch01/s01/GTM078-ch01-s01-ex06.markdown) — Solved
+- [I§1 Exercise 7](ch01/s01/GTM078-ch01-s01-ex07.markdown) — Solved
+- [I§1 Exercise 8](ch01/s01/GTM078-ch01-s01-ex08.markdown) — Solved
+- [I§1 Exercise 9](ch01/s01/GTM078-ch01-s01-ex09.markdown) — Solved
+- [I§1 Exercise 10](ch01/s01/GTM078-ch01-s01-ex10.markdown) — Solved
+- [I§1 Figure 1 verification](ch01/s01/GTM078-ch01-s01-figure1.markdown) — Solved
+- [I§1 Example after Definition 1.1 (natural numbers)](ch01/s01/GTM078-ch01-s01-gcd-lcm.markdown) — Solved
+- [I§1 Constructions (A) and (B) are inverses](ch01/s01/GTM078-ch01-s01-inverse-constructions.markdown) — Solved
+- [I§2 Exercise 1](ch01/s02/GTM078-ch01-s02-ex01.markdown) — Solved
+- [I§2 Exercise 2](ch01/s02/GTM078-ch01-s02-ex02.markdown) — Solved
+- [I§2 Exercise 3](ch01/s02/GTM078-ch01-s02-ex03.markdown) — Solved
+- [I§2 Exercise 4](ch01/s02/GTM078-ch01-s02-ex04.markdown) — Solved
+- [I§2 Exercise 5](ch01/s02/GTM078-ch01-s02-ex05.markdown) — Solved
+- [I§2 Exercise 6](ch01/s02/GTM078-ch01-s02-ex06.markdown) — Solved
+- [I§3 Exercise 1](ch01/s03/GTM078-ch01-s03-ex01.markdown) — Solved
+- [I§3 Exercise 2](ch01/s03/GTM078-ch01-s03-ex02.markdown) — Solved
+- [I§3 Exercise 3](ch01/s03/GTM078-ch01-s03-ex03.markdown) — Solved
+- [I§3 Exercise 4](ch01/s03/GTM078-ch01-s03-ex04.markdown) — Solved
+- [I§3 Exercise 5](ch01/s03/GTM078-ch01-s03-ex05.markdown) — Solved
+- [I§3 Exercise 6](ch01/s03/GTM078-ch01-s03-ex06.markdown) — Solved
+- [I§3 Exercise 7](ch01/s03/GTM078-ch01-s03-ex07.markdown) — Solved
+- [I§3 Theorem 3.5, Figure 6 verification](ch01/s03/GTM078-ch01-s03-figure6.markdown) — Solved
+- [I§3 Theorem 3.6, Figure 7 remaining verifications](ch01/s03/GTM078-ch01-s03-figure7.markdown) — Solved
+- [I§3 Figure 5 modularity verification](ch01/s03/GTM078-ch01-s03-m5-modularity.markdown) — Solved
+- [I§4 Definition 4.13, comparison with topological compactness](ch01/s04/GTM078-ch01-s04-compactness-analogy.markdown) — Solved
+- [I§4 Arbitrary meets in Eq(A)](ch01/s04/GTM078-ch01-s04-equivalence-meets.markdown) — Solved
+- [I§4 Exercise 1](ch01/s04/GTM078-ch01-s04-ex01.markdown) — Solved
+- [I§4 Exercise 2](ch01/s04/GTM078-ch01-s04-ex02.markdown) — Solved
+- [I§4 Exercise 3](ch01/s04/GTM078-ch01-s04-ex03.markdown) — Solved
+- [I§4 Exercise 4](ch01/s04/GTM078-ch01-s04-ex04.markdown) — Solved
+- [I§4 Exercise 5](ch01/s04/GTM078-ch01-s04-ex05.markdown) — Solved
+- [I§4 Exercise 6](ch01/s04/GTM078-ch01-s04-ex06.markdown) — Solved
+- [I§4 Exercise 7](ch01/s04/GTM078-ch01-s04-ex07.markdown) — Solved
+- [I§4 Exercise 8](ch01/s04/GTM078-ch01-s04-ex08.markdown) — Solved
+- [I§4 Exercise 9](ch01/s04/GTM078-ch01-s04-ex09.markdown) — Solved
+- [I§4 Theorem 4.11, partition lattice verification](ch01/s04/GTM078-ch01-s04-theorem411.markdown) — Solved
+- [I§4 Theorem 4.2, verification of completeness](ch01/s04/GTM078-ch01-s04-theorem42.markdown) — Solved
+- [I§4 Theorem 4.6, relational product verification](ch01/s04/GTM078-ch01-s04-theorem46.markdown) — Solved
+- [I§4 Theorem 4.7, arbitrary joins in Eq(A)](ch01/s04/GTM078-ch01-s04-theorem47.markdown) — Solved
+- [I§4 Theorem 4.9 (Exercise)](ch01/s04/GTM078-ch01-s04-theorem49.markdown) — Solved
+- [I§5 Definition 5.4, C1, C2, C4 imply C3](ch01/s05/GTM078-ch01-s05-c4-isotonicity.markdown) — Solved
+- [I§5 Exercise 1](ch01/s05/GTM078-ch01-s05-ex01.markdown) — Solved
+- [I§5 Exercise 2](ch01/s05/GTM078-ch01-s05-ex02.markdown) — Solved
+- [I§5 Exercise 3](ch01/s05/GTM078-ch01-s05-ex03.markdown) — Solved
+- [I§5 Exercise 4](ch01/s05/GTM078-ch01-s05-ex04.markdown) — Solved
+- [I§5 Exercise 5](ch01/s05/GTM078-ch01-s05-ex05.markdown) — Solved
+- [I§5 Exercise 6 (Schmidt)](ch01/s05/GTM078-ch01-s05-ex06.markdown) — Solved
+- [I§5 Exercise 7](ch01/s05/GTM078-ch01-s05-ex07.markdown) — Solved
+- [I§5 Exercise 8](ch01/s05/GTM078-ch01-s05-ex08.markdown) — Solved
+- [I§5 Theorem 5.2, meet and join formulas](ch01/s05/GTM078-ch01-s05-theorem52.markdown) — Solved
+- [I§5 Theorem 5.5, noncompactness verification](ch01/s05/GTM078-ch01-s05-theorem55.markdown) — Solved
+- [II§1 Exercise 1](ch02/s01/GTM078-ch02-s01-ex01.markdown) — Solved
+- [II§1 Exercise 2](ch02/s01/GTM078-ch02-s01-ex02.markdown) — Solved
+- [II§1 Exercise 3](ch02/s01/GTM078-ch02-s01-ex03.markdown) — Solved
+- [II§1 Exercise 4](ch02/s01/GTM078-ch02-s01-ex04.markdown) — Solved
+- [II§1 Exercise 5](ch02/s01/GTM078-ch02-s01-ex05.markdown) — Solved
+- [II§1 Exercise 6](ch02/s01/GTM078-ch02-s01-ex06.markdown) — Solved
+- [II§3 Exercise 1](ch02/s03/GTM078-ch02-s03-ex01.markdown) — Solved
+- [II§4 Exercise 1](ch02/s04/GTM078-ch02-s04-ex01.markdown) — Solved
+- [II§4 Exercise 2](ch02/s04/GTM078-ch02-s04-ex02.markdown) — Solved
+- [II§4 Exercise 3](ch02/s04/GTM078-ch02-s04-ex03.markdown) — Solved
+- [II§4 Exercise 4](ch02/s04/GTM078-ch02-s04-ex04.markdown) — Solved
+- [II§5 Exercise 1](ch02/s05/GTM078-ch02-s05-ex01.markdown) — Solved
+- [II§5 Exercise 2](ch02/s05/GTM078-ch02-s05-ex02.markdown) — Solved
+- [II§5 Exercise 3](ch02/s05/GTM078-ch02-s05-ex03.markdown) — Solved
+- [II§5 Exercise 4](ch02/s05/GTM078-ch02-s05-ex04.markdown) — Solved
+- [II§5 Exercise 5](ch02/s05/GTM078-ch02-s05-ex05.markdown) — Solved
+- [II§5 Exercise 6](ch02/s05/GTM078-ch02-s05-ex06.markdown) — Solved
+- [II§5 Exercise 7](ch02/s05/GTM078-ch02-s05-ex07.markdown) — Solved
+- [II§5 Exercise 8](ch02/s05/GTM078-ch02-s05-ex08.markdown) — Solved
+- [II§5 Exercise 9](ch02/s05/GTM078-ch02-s05-ex09.markdown) — Solved
+- [II§5 Exercise 10](ch02/s05/GTM078-ch02-s05-ex10.markdown) — Solved
+- [II§5 Exercise 11](ch02/s05/GTM078-ch02-s05-ex11.markdown) — Solved
+- [II§5 Exercise 12 (Jónsson)](ch02/s05/GTM078-ch02-s05-ex12.markdown) — Solved
+- [II§5 Theorem 5.3, arbitrary join verification](ch02/s05/GTM078-ch02-s05-theorem53-joins.markdown) — Solved
+- [II§5 Theorem 5.3, arbitrary intersection verification](ch02/s05/GTM078-ch02-s05-theorem53-meets.markdown) — Solved
+- [II§5 Theorem 5.5, subuniverse verification](ch02/s05/GTM078-ch02-s05-theorem55.markdown) — Solved
+- [II§5 Theorem 5.9, relational inverse verification](ch02/s05/GTM078-ch02-s05-theorem59-inverse.markdown) — Solved
+- [II§6 Exercise 1](ch02/s06/GTM078-ch02-s06-ex01.markdown) — Solved
+- [II§6 Exercise 2](ch02/s06/GTM078-ch02-s06-ex02.markdown) — Solved
+- [II§6 Exercise 3](ch02/s06/GTM078-ch02-s06-ex03.markdown) — Solved
+- [II§6 Exercise 4](ch02/s06/GTM078-ch02-s06-ex04.markdown) — Solved
+- [II§6 Exercise 5](ch02/s06/GTM078-ch02-s06-ex05.markdown) — Solved
+- [II§6 Exercise 6](ch02/s06/GTM078-ch02-s06-ex06.markdown) — Solved
+- [II§6 Homomorphism Theorem, verification that β is a bijection](ch02/s06/GTM078-ch02-s06-homomorphism-bijection.markdown) — Solved
+- [II§6 Lemma 6.17(b), restriction of a congruence](ch02/s06/GTM078-ch02-s06-lemma617b.markdown) — Solved
+- [II§6 Theorem 6.18 (Third Isomorphism Theorem)](ch02/s06/GTM078-ch02-s06-theorem618.markdown) — Solved
+- [II§7 Exercise 1](ch02/s07/GTM078-ch02-s07-ex01.markdown) — Solved
+- [II§7 Exercise 2](ch02/s07/GTM078-ch02-s07-ex02.markdown) — Solved
+- [II§7 Exercise 3](ch02/s07/GTM078-ch02-s07-ex03.markdown) — Solved
+- [II§7 Exercise 4](ch02/s07/GTM078-ch02-s07-ex04.markdown) — Solved
+- [II§7 Exercise 5](ch02/s07/GTM078-ch02-s07-ex05.markdown) — Solved
+- [II§7 Theorem 7.9 (Exercise)](ch02/s07/GTM078-ch02-s07-theorem79.markdown) — Solved
+- [II§8 Exercise 1](ch02/s08/GTM078-ch02-s08-ex01.markdown) — Solved
+- [II§8 Exercise 2](ch02/s08/GTM078-ch02-s08-ex02.markdown) — Solved
+- [II§8 Exercise 3 (Wenzel)](ch02/s08/GTM078-ch02-s08-ex03.markdown) — Solved
+- [II§8 Exercise 4 (Taylor)](ch02/s08/GTM078-ch02-s08-ex04.markdown) — Solved
+- [II§8 Exercise 5 (Taylor)](ch02/s08/GTM078-ch02-s08-ex05.markdown) — Solved
+- [II§8 Exercise 6](ch02/s08/GTM078-ch02-s08-ex06.markdown) — Solved
+- [II§8 Exercise 7](ch02/s08/GTM078-ch02-s08-ex07.markdown) — Solved
+- [II§8 Exercise 8](ch02/s08/GTM078-ch02-s08-ex08.markdown) — Solved
+- [II§8 Exercise 9](ch02/s08/GTM078-ch02-s08-ex09.markdown) — Solved
+- [II§8 Exercise 10](ch02/s08/GTM078-ch02-s08-ex10.markdown) — Solved
+- [II§8 Exercise 11](ch02/s08/GTM078-ch02-s08-ex11.markdown) — Solved
+- [II§9 Exercise 1](ch02/s09/GTM078-ch02-s09-ex01.markdown) — Solved
+- [II§9 Exercise 2](ch02/s09/GTM078-ch02-s09-ex02.markdown) — Solved
+- [II§9 Exercise 3](ch02/s09/GTM078-ch02-s09-ex03.markdown) — Solved
+- [II§9 Exercise 4 (Pigozzi)](ch02/s09/GTM078-ch02-s09-ex04.markdown) — Solved
+- [II§9 Exercise 5](ch02/s09/GTM078-ch02-s09-ex05.markdown) — Solved
+- [II§9 Lemma 9.2, idempotence verification](ch02/s09/GTM078-ch02-s09-lemma92-idempotence.markdown) — Solved
+- [II§9 Lemma 9.2, verification that the product map is an epimorphism](ch02/s09/GTM078-ch02-s09-lemma92-product.markdown) — Solved
+- [II§10 Exercise 1](ch02/s10/GTM078-ch02-s10-ex01.markdown) — Solved
+- [II§10 Exercise 2](ch02/s10/GTM078-ch02-s10-ex02.markdown) — Solved
+- [II§10 Exercise 3](ch02/s10/GTM078-ch02-s10-ex03.markdown) — Solved
+- [II§10 Exercise 4](ch02/s10/GTM078-ch02-s10-ex04.markdown) — Solved
+- [II§10 Exercise 5](ch02/s10/GTM078-ch02-s10-ex05.markdown) — Solved
+- [II§10 Exercise 6](ch02/s10/GTM078-ch02-s10-ex06.markdown) — Solved
+- [II§10 Exercise 7](ch02/s10/GTM078-ch02-s10-ex07.markdown) — Solved
+- [II§10 Example (2), universal mapping property of the free monoid](ch02/s10/GTM078-ch02-s10-free-monoid.markdown) — Solved
+- [II§10 Theorem 10.16, local finiteness verification](ch02/s10/GTM078-ch02-s10-theorem1016.markdown) — Solved
+- [II§11 Exercise 1](ch02/s11/GTM078-ch02-s11-ex01.markdown) — Solved
+- [II§11 Exercise 2](ch02/s11/GTM078-ch02-s11-ex02.markdown) — Solved
+- [II§11 Exercise 3](ch02/s11/GTM078-ch02-s11-ex03.markdown) — Solved
+- [II§11 Exercise 4](ch02/s11/GTM078-ch02-s11-ex04.markdown) — Solved
+- [II§11 Exercise 5](ch02/s11/GTM078-ch02-s11-ex05.markdown) — Solved
+- [II§12 Exercise 1](ch02/s12/GTM078-ch02-s12-ex01.markdown) — Solved
+- [II§12 Exercise 2](ch02/s12/GTM078-ch02-s12-ex02.markdown) — Solved
+- [II§12 Exercise 3](ch02/s12/GTM078-ch02-s12-ex03.markdown) — Solved
+- [II§12 Exercise 4](ch02/s12/GTM078-ch02-s12-ex04.markdown) — Solved
+- [II§12 Theorem 12.7, three-generator verification](ch02/s12/GTM078-ch02-s12-theorem127.markdown) — Solved
+- [II§13 Exercise 1](ch02/s13/GTM078-ch02-s13-ex01.markdown) — Solved
+- [II§13 Exercise 2](ch02/s13/GTM078-ch02-s13-ex02.markdown) — Solved
+- [II§13 Exercise 3](ch02/s13/GTM078-ch02-s13-ex03.markdown) — Solved
+- [II§13 Exercise 4](ch02/s13/GTM078-ch02-s13-ex04.markdown) — Solved
+- [II§13 Exercise 5](ch02/s13/GTM078-ch02-s13-ex05.markdown) — Solved
+- [II§13 Exercise 6 (Freese and McKenzie)](ch02/s13/GTM078-ch02-s13-ex06.markdown) — Solved
+- [II§14 Exercise 1](ch02/s14/GTM078-ch02-s14-ex01.markdown) — Solved
+- [II§14 Exercise 2](ch02/s14/GTM078-ch02-s14-ex02.markdown) — Solved
+- [II§14 Exercise 3](ch02/s14/GTM078-ch02-s14-ex03.markdown) — Solved
+- [II§14 Exercise 4](ch02/s14/GTM078-ch02-s14-ex04.markdown) — Solved
+- [II§14 Exercise 5](ch02/s14/GTM078-ch02-s14-ex05.markdown) — Solved
+- [II§14 Exercise 6](ch02/s14/GTM078-ch02-s14-ex06.markdown) — Solved
+- [II§14 Exercise 7](ch02/s14/GTM078-ch02-s14-ex07.markdown) — Solved
+- [II§14 Exercise 8](ch02/s14/GTM078-ch02-s14-ex08.markdown) — Solved
+- [II§14 Exercise 9](ch02/s14/GTM078-ch02-s14-ex09.markdown) — Solved
+- [II§14 Exercise 10 (The compactness theorem for equational logic)](ch02/s14/GTM078-ch02-s14-ex10.markdown) — Solved
+- [II§14 Exercise 11](ch02/s14/GTM078-ch02-s14-ex11.markdown) — Solved
+- [II§14 Exercise 12](ch02/s14/GTM078-ch02-s14-ex12.markdown) — Solved
+- [II§14 Example (2) after Theorem 14.19, cases n = 2, 3](ch02/s14/GTM078-ch02-s14-jacobson-special-cases.markdown) — Solved
+- [II§14 Lemma 14.2 (Exercise)](ch02/s14/GTM078-ch02-s14-lemma142.markdown) — Solved
+- [II§14 Lemma 14.4, subuniverse verification](ch02/s14/GTM078-ch02-s14-lemma144.markdown) — Solved
+- [II§14 Lemma 14.6, compatibility verification](ch02/s14/GTM078-ch02-s14-lemma146-operations.markdown) — Solved
+- [II§14 Lemma 14.6, full invariance verification](ch02/s14/GTM078-ch02-s14-lemma146-substitution.markdown) — Solved
+- [III§1 Figure 20, uniqueness of the Steiner triple system of order 7](ch03/s01/GTM078-ch03-s01-figure20.markdown) — Solved
+- [III§2 Verification of the four quasigroup equations](ch03/s02/GTM078-ch03-s02-quasigroup-equations.markdown) — Solved
+- [III§3 Lemma 3.10, idempotent orthogonal Latin squares](ch03/s03/GTM078-ch03-s03-lemma310.markdown) — Solved
+- [III§3 Projective plane incidence and counting verification](ch03/s03/GTM078-ch03-s03-projective-plane.markdown) — Solved
+- [III§4 Lemma 4.14 (Exercise)](ch03/s04/GTM078-ch03-s04-lemma414.markdown) — Solved
+- [III§4 Lemma 4.16, remaining verification](ch03/s04/GTM078-ch03-s04-lemma416.markdown) — Solved
+- [III§4 Lemma 4.20, equivalence relation verification](ch03/s04/GTM078-ch03-s04-lemma420.markdown) — Solved
+- [IV§1 Exercise 1](ch04/s01/GTM078-ch04-s01-ex01.markdown) — Solved
+- [IV§1 Exercise 2](ch04/s01/GTM078-ch04-s01-ex02.markdown) — Solved
+- [IV§1 Exercise 3](ch04/s01/GTM078-ch04-s01-ex03.markdown) — Solved
+- [IV§1 Exercise 4](ch04/s01/GTM078-ch04-s01-ex04.markdown) — Solved
+- [IV§1 Exercise 5](ch04/s01/GTM078-ch04-s01-ex05.markdown) — Solved
+- [IV§1 Exercise 6](ch04/s01/GTM078-ch04-s01-ex06.markdown) — Solved
+- [IV§1 Exercise 7](ch04/s01/GTM078-ch04-s01-ex07.markdown) — Solved
+- [IV§1 Exercise 8](ch04/s01/GTM078-ch04-s01-ex08.markdown) — Solved
+- [IV§1 Exercise 9](ch04/s01/GTM078-ch04-s01-ex09.markdown) — Solved
+- [IV§1 Exercise 10](ch04/s01/GTM078-ch04-s01-ex10.markdown) — Solved
+- [IV§1 Exercise 11](ch04/s01/GTM078-ch04-s01-ex11.markdown) — Solved
+- [IV§1 Exercise 12](ch04/s01/GTM078-ch04-s01-ex12.markdown) — Solved
+- [IV§1 Exercise 13](ch04/s01/GTM078-ch04-s01-ex13.markdown) — Solved
+- [IV§1 Exercise 14](ch04/s01/GTM078-ch04-s01-ex14.markdown) — Solved
+- [IV§1 Exercise 15](ch04/s01/GTM078-ch04-s01-ex15.markdown) — Solved
+- [IV§1 Verification of the one- and two-element power set algebras](ch04/s01/GTM078-ch04-s01-small-power-sets.markdown) — Solved
+- [IV§1 Theorem 1.8, homomorphism verification](ch04/s01/GTM078-ch04-s01-theorem18.markdown) — Solved
+- [IV§2 Exercise 1](ch04/s02/GTM078-ch04-s02-ex01.markdown) — Solved
+- [IV§2 Exercise 2](ch04/s02/GTM078-ch04-s02-ex02.markdown) — Solved
+- [IV§2 Exercise 3](ch04/s02/GTM078-ch04-s02-ex03.markdown) — Solved
+- [IV§2 Exercise 4](ch04/s02/GTM078-ch04-s02-ex04.markdown) — Solved
+- [IV§2 Exercise 5](ch04/s02/GTM078-ch04-s02-ex05.markdown) — Solved
+- [IV§2 Exercise 6](ch04/s02/GTM078-ch04-s02-ex06.markdown) — Solved
+- [IV§2 Exercise 7](ch04/s02/GTM078-ch04-s02-ex07.markdown) — Solved
+- [IV§2 Verification of the behavior of ⊗ under H, S, and P](ch04/s02/GTM078-ch04-s02-tensor-hsp.markdown) — Solved
+- [IV§3 Exercise 1](ch04/s03/GTM078-ch04-s03-ex01.markdown) — Solved
+- [IV§3 Exercise 2](ch04/s03/GTM078-ch04-s03-ex02.markdown) — Solved
+- [IV§3 Exercise 3](ch04/s03/GTM078-ch04-s03-ex03.markdown) — Solved
+- [IV§3 Exercise 4](ch04/s03/GTM078-ch04-s03-ex04.markdown) — Solved
+- [IV§3 Exercise 5](ch04/s03/GTM078-ch04-s03-ex05.markdown) — Solved
+- [IV§3 Exercise 6](ch04/s03/GTM078-ch04-s03-ex06.markdown) — Solved
+- [IV§3 Exercise 7](ch04/s03/GTM078-ch04-s03-ex07.markdown) — Solved
+- [IV§3 Lemma 3.10, direct distributivity verification](ch04/s03/GTM078-ch04-s03-lemma310.markdown) — Solved
+- [IV§3 Lemma 3.7 (Exercise)](ch04/s03/GTM078-ch04-s03-lemma37.markdown) — Solved
+- [IV§4 Exercise 1](ch04/s04/GTM078-ch04-s04-ex01.markdown) — Solved
+- [IV§4 Exercise 2](ch04/s04/GTM078-ch04-s04-ex02.markdown) — Solved
+- [IV§4 Exercise 3](ch04/s04/GTM078-ch04-s04-ex03.markdown) — Solved
+- [IV§4 Exercise 4](ch04/s04/GTM078-ch04-s04-ex04.markdown) — Solved
+- [IV§4 Exercise 5](ch04/s04/GTM078-ch04-s04-ex05.markdown) — Solved
+- [IV§4 Exercise 6](ch04/s04/GTM078-ch04-s04-ex06.markdown) — Solved
+- [IV§4 Exercise 7](ch04/s04/GTM078-ch04-s04-ex07.markdown) — Solved
+- [IV§4 Exercise 8](ch04/s04/GTM078-ch04-s04-ex08.markdown) — Solved
+- [IV§4 Exercise 9](ch04/s04/GTM078-ch04-s04-ex09.markdown) — Solved
+- [IV§4 Exercise 10](ch04/s04/GTM078-ch04-s04-ex10.markdown) — Solved
+- [IV§4 Exercise 11](ch04/s04/GTM078-ch04-s04-ex11.markdown) — Solved
+- [IV§4 Exercise 12](ch04/s04/GTM078-ch04-s04-ex12.markdown) — Solved
+- [IV§4 Exercise 13](ch04/s04/GTM078-ch04-s04-ex13.markdown) — Solved
+- [IV§4 Exercise 14](ch04/s04/GTM078-ch04-s04-ex14.markdown) — Solved
+- [IV§4 Lemma 4.4 (Exercise)](ch04/s04/GTM078-ch04-s04-lemma44.markdown) — Solved
+- [IV§4 Lemma 4.8, verification of the map β](ch04/s04/GTM078-ch04-s04-lemma48-bijection.markdown) — Solved
+- [IV§4 Lemma 4.8, projected ultrafilter verification](ch04/s04/GTM078-ch04-s04-lemma48-projections.markdown) — Solved
+- [IV§4 Theorem 4.6(b), point ultrafilter verification](ch04/s04/GTM078-ch04-s04-theorem46-point.markdown) — Solved
+- [IV§5 Exercise 1](ch04/s05/GTM078-ch04-s05-ex01.markdown) — Solved
+- [IV§5 Exercise 2](ch04/s05/GTM078-ch04-s05-ex02.markdown) — Solved
+- [IV§5 Exercise 3](ch04/s05/GTM078-ch04-s05-ex03.markdown) — Solved
+- [IV§5 Exercise 4 (Bergman)](ch04/s05/GTM078-ch04-s05-ex04.markdown) — Solved
+- [IV§5 Theorem 5.4(d), restriction bijection verification](ch04/s05/GTM078-ch04-s05-theorem54d.markdown) — Solved
+- [IV§6 Exercise 1](ch04/s06/GTM078-ch04-s06-ex01.markdown) — Solved
+- [IV§6 Exercise 2](ch04/s06/GTM078-ch04-s06-ex02.markdown) — Solved
+- [IV§6 Exercise 3](ch04/s06/GTM078-ch04-s06-ex03.markdown) — Solved
+- [IV§6 Exercise 4](ch04/s06/GTM078-ch04-s06-ex04.markdown) — Solved
+- [IV§6 Exercise 5 (Jónsson)](ch04/s06/GTM078-ch04-s06-ex05.markdown) — Solved
+- [IV§6 Exercise 6](ch04/s06/GTM078-ch04-s06-ex06.markdown) — Solved
+- [IV§6 Exercise 7](ch04/s06/GTM078-ch04-s06-ex07.markdown) — Solved
+- [IV§6 Theorem 6.8, verification that θ_J is a congruence](ch04/s06/GTM078-ch04-s06-theorem68-theta-j.markdown) — Solved
+- [IV§7 Exercise 1](ch04/s07/GTM078-ch04-s07-ex01.markdown) — Solved
+- [IV§7 Exercise 2](ch04/s07/GTM078-ch04-s07-ex02.markdown) — Solved
+- [IV§7 Exercise 3](ch04/s07/GTM078-ch04-s07-ex03.markdown) — Solved
+- [IV§7 Exercise 4](ch04/s07/GTM078-ch04-s07-ex04.markdown) — Solved
+- [IV§7 Exercise 5](ch04/s07/GTM078-ch04-s07-ex05.markdown) — Solved
+- [IV§7 Exercise 6](ch04/s07/GTM078-ch04-s07-ex06.markdown) — Solved
+- [IV§7 Exercise 7](ch04/s07/GTM078-ch04-s07-ex07.markdown) — Solved
+- [IV§7 Exercise 8 (Sierpiński)](ch04/s07/GTM078-ch04-s07-ex08.markdown) — Solved
+- [IV§7 Theorem 7.4, Claim iii, uniqueness of the selected fiber](ch04/s07/GTM078-ch04-s07-theorem74-claim3.markdown) — Solved
+- [IV§8 Corollary 8.14, distinct ideals have distinct unions](ch04/s08/GTM078-ch04-s08-corollary814-injectivity.markdown) — Solved
+- [IV§8 Corollary 8.14, recovery of an ideal from a spectral congruence](ch04/s08/GTM078-ch04-s08-corollary814-surjectivity.markdown) — Solved
+- [IV§8 Dauns–Hofmann example, distributivity and relative complements](ch04/s08/GTM078-ch04-s08-dauns-hofmann-distributivity.markdown) — Solved
+- [IV§8 Dauns–Hofmann example, joins and meets of central idempotent ideals](ch04/s08/GTM078-ch04-s08-dauns-hofmann-ideal-operations.markdown) — Solved
+- [IV§8 Definition 8.1, patchwork property diagram](ch04/s08/GTM078-ch04-s08-definition81-patchwork.markdown) — Solved
+- [IV§8 Exercise 1](ch04/s08/GTM078-ch04-s08-ex01.markdown) — Solved
+- [IV§8 Exercise 2 (Birkhoff)](ch04/s08/GTM078-ch04-s08-ex02.markdown) — Solved
+- [IV§8 Exercise 3](ch04/s08/GTM078-ch04-s08-ex03.markdown) — Solved
+- [IV§8 Exercise 4](ch04/s08/GTM078-ch04-s08-ex04.markdown) — Solved
+- [IV§8 Exercise 5](ch04/s08/GTM078-ch04-s08-ex05.markdown) — Solved
+- [IV§8 Lemma 8.7, verification that the complement is a filter](ch04/s08/GTM078-ch04-s08-lemma87-filter.markdown) — Solved
+- [IV§8 Theorem 8.12, Claim i(g)](ch04/s08/GTM078-ch04-s08-theorem812-claimg.markdown) — Solved
+- [IV§8 Theorem 8.12, Claim i(h)](ch04/s08/GTM078-ch04-s08-theorem812-claimh.markdown) — Solved
+- [IV§9 Exercise 1](ch04/s09/GTM078-ch04-s09-ex01.markdown) — Solved
+- [IV§9 Exercise 2](ch04/s09/GTM078-ch04-s09-ex02.markdown) — Solved
+- [IV§9 Exercise 3](ch04/s09/GTM078-ch04-s09-ex03.markdown) — Solved
+- [IV§9 Exercise 4 (Grätzer)](ch04/s09/GTM078-ch04-s09-ex04.markdown) — Solved
+- [IV§9 Exercise 5 (Werner)](ch04/s09/GTM078-ch04-s09-ex05.markdown) — Solved
+- [IV§9 Theorem 9.4, verification of the equalizer congruence](ch04/s09/GTM078-ch04-s09-theorem94-equalizer-congruence.markdown) — Solved
+- [IV§9 Theorem 9.4, verification of both discriminator equalizers](ch04/s09/GTM078-ch04-s09-theorem94-equalizers.markdown) — Solved
+- [IV§9 Theorem 9.4, verification of the nested switching identity](ch04/s09/GTM078-ch04-s09-theorem94-switching.markdown) — Solved
+- [IV§10 Exercise 1](ch04/s10/GTM078-ch04-s10-ex01.markdown) — Solved
+- [IV§10 Exercise 2](ch04/s10/GTM078-ch04-s10-ex02.markdown) — Solved
+- [IV§10 Exercise 3](ch04/s10/GTM078-ch04-s10-ex03.markdown) — Solved
+- [IV§10 Exercise 4 (Pixley)](ch04/s10/GTM078-ch04-s10-ex04.markdown) — Solved
+- [IV§10 Exercise 5 (Quackenbush)](ch04/s10/GTM078-ch04-s10-ex05.markdown) — Solved
+- [IV§10 Exercise 6 (Foster-Pixley)](ch04/s10/GTM078-ch04-s10-ex06.markdown) — Solved
+- [IV§11 Definition 11.4, verification of the product congruence](ch04/s11/GTM078-ch04-s11-definition114-product-congruence.markdown) — Solved
+- [IV§11 Exercise 1](ch04/s11/GTM078-ch04-s11-ex01.markdown) — Solved
+- [IV§11 Exercise 2](ch04/s11/GTM078-ch04-s11-ex02.markdown) — Solved
+- [IV§11 Exercise 3](ch04/s11/GTM078-ch04-s11-ex03.markdown) — Solved
+- [IV§11 Exercise 4](ch04/s11/GTM078-ch04-s11-ex04.markdown) — Solved
+- [IV§11 Exercise 5](ch04/s11/GTM078-ch04-s11-ex05.markdown) — Solved
+- [IV§11 Exercise 6](ch04/s11/GTM078-ch04-s11-ex06.markdown) — Solved
+- [IV§11 Exercise 7](ch04/s11/GTM078-ch04-s11-ex07.markdown) — Solved
+- [IV§11 Exercise 8 (Day)](ch04/s11/GTM078-ch04-s11-ex08.markdown) — Solved
+- [IV§12 Exercise 1](ch04/s12/GTM078-ch04-s12-ex01.markdown) — Solved
+- [IV§12 Exercise 2](ch04/s12/GTM078-ch04-s12-ex02.markdown) — Solved
+- [IV§12 Exercise 3](ch04/s12/GTM078-ch04-s12-ex03.markdown) — Solved
+- [IV§12 Exercise 4](ch04/s12/GTM078-ch04-s12-ex04.markdown) — Solved
+- [IV§13 Exercise 1](ch04/s13/GTM078-ch04-s13-ex01.markdown) — Solved
+- [IV§13 Exercise 2](ch04/s13/GTM078-ch04-s13-ex02.markdown) — Solved
+- [IV§13 Exercise 3](ch04/s13/GTM078-ch04-s13-ex03.markdown) — Solved
+- [IV§13 Exercise 4](ch04/s13/GTM078-ch04-s13-ex04.markdown) — Solved
+- [V§1 Exercise 1](ch05/s01/GTM078-ch05-s01-ex01.markdown) — Solved
+- [V§1 Exercise 2](ch05/s01/GTM078-ch05-s01-ex02.markdown) — Solved
+- [V§1 Exercise 3](ch05/s01/GTM078-ch05-s01-ex03.markdown) — Solved
+- [V§1 Exercise 4](ch05/s01/GTM078-ch05-s01-ex04.markdown) — Solved
+- [V§1 Exercise 5](ch05/s01/GTM078-ch05-s01-ex05.markdown) — Solved
+- [V§1 Exercise 6](ch05/s01/GTM078-ch05-s01-ex06.markdown) — Solved
+- [V§1 Exercise 7](ch05/s01/GTM078-ch05-s01-ex07.markdown) — Solved
+- [V§1 Exercise 8](ch05/s01/GTM078-ch05-s01-ex08.markdown) — Solved
+- [V§1 Exercise 9](ch05/s01/GTM078-ch05-s01-ex09.markdown) — Solved
+- [V§1 Exercise 10](ch05/s01/GTM078-ch05-s01-ex10.markdown) — Solved
+- [V§1 Exercise 11](ch05/s01/GTM078-ch05-s01-ex11.markdown) — Solved
+- [V§1 Exercise 12](ch05/s01/GTM078-ch05-s01-ex12.markdown) — Solved
+- [V§1 Exercise 13](ch05/s01/GTM078-ch05-s01-ex13.markdown) — Solved
+- [V§1 Exercise 14](ch05/s01/GTM078-ch05-s01-ex14.markdown) — Solved
+- [V§1 Exercise 15](ch05/s01/GTM078-ch05-s01-ex15.markdown) — Solved
+- [V§1 Exercise 16](ch05/s01/GTM078-ch05-s01-ex16.markdown) — Solved
+- [V§1 Exercise 17](ch05/s01/GTM078-ch05-s01-ex17.markdown) — Solved
+- [V§1 Exercise 18](ch05/s01/GTM078-ch05-s01-ex18.markdown) — Solved
+- [V§1 Exercise 19](ch05/s01/GTM078-ch05-s01-ex19.markdown) — Solved
+- [V§1 Exercise 20](ch05/s01/GTM078-ch05-s01-ex20.markdown) — Solved
+- [V§1 Exercise 21](ch05/s01/GTM078-ch05-s01-ex21.markdown) — Solved
+- [V§1 Exercise 22](ch05/s01/GTM078-ch05-s01-ex22.markdown) — Solved
+- [V§1 Exercise 23](ch05/s01/GTM078-ch05-s01-ex23.markdown) — Solved
+- [V§1 Exercise 24](ch05/s01/GTM078-ch05-s01-ex24.markdown) — Solved
+- [V§1 Exercise 25](ch05/s01/GTM078-ch05-s01-ex25.markdown) — Solved
+- [V§1 Exercise 26](ch05/s01/GTM078-ch05-s01-ex26.markdown) — Solved
+- [V§1 Exercise 27](ch05/s01/GTM078-ch05-s01-ex27.markdown) — Solved
+- [V§1 Exercise 28](ch05/s01/GTM078-ch05-s01-ex28.markdown) — Solved
+- [V§1 Exercise 29](ch05/s01/GTM078-ch05-s01-ex29.markdown) — Solved
+- [V§1 Exercise 30](ch05/s01/GTM078-ch05-s01-ex30.markdown) — Solved
+- [V§1 Exercise 31](ch05/s01/GTM078-ch05-s01-ex31.markdown) — Solved
+- [V§1 Exercise 32](ch05/s01/GTM078-ch05-s01-ex32.markdown) — Solved
+- [V§1 Exercise 33](ch05/s01/GTM078-ch05-s01-ex33.markdown) — Solved
+- [V§1 Exercise 34](ch05/s01/GTM078-ch05-s01-ex34.markdown) — Solved
+- [V§1 Exercise 35](ch05/s01/GTM078-ch05-s01-ex35.markdown) — Solved
+- [V§1 Exercise 36 (McKenzie)](ch05/s01/GTM078-ch05-s01-ex36.markdown) — Solved
+- [V§1 Figure 30 example, verification of (ii), (iii), and (iv)](ch05/s01/GTM078-ch05-s01-figure30-verification.markdown) — Solved
+- [V§1 Lemma 1.12 (Exercise)](ch05/s01/GTM078-ch05-s01-lemma112.markdown) — Solved
+- [V§1 Lemma 1.13, verification of the quantifier equivalences](ch05/s01/GTM078-ch05-s01-lemma113.markdown) — Solved
+- [V§1 Lemma 1.15, remaining connective and existential cases](ch05/s01/GTM078-ch05-s01-lemma115-remaining-cases.markdown) — Solved
+- [V§1 Theorem 1.20, induction for disjunctive and conjunctive forms](ch05/s01/GTM078-ch05-s01-theorem120.markdown) — Solved
+- [V§2 Exercise 1](ch05/s02/GTM078-ch05-s02-ex01.markdown) — Solved
+- [V§2 Exercise 2](ch05/s02/GTM078-ch05-s02-ex02.markdown) — Solved
+- [V§2 Exercise 3](ch05/s02/GTM078-ch05-s02-ex03.markdown) — Solved
+- [V§2 Exercise 4](ch05/s02/GTM078-ch05-s02-ex04.markdown) — Solved
+- [V§2 Exercise 5](ch05/s02/GTM078-ch05-s02-ex05.markdown) — Solved
+- [V§2 Exercise 6](ch05/s02/GTM078-ch05-s02-ex06.markdown) — Solved
+- [V§2 Exercise 7](ch05/s02/GTM078-ch05-s02-ex07.markdown) — Solved
+- [V§2 Exercise 8](ch05/s02/GTM078-ch05-s02-ex08.markdown) — Solved
+- [V§2 Exercise 9](ch05/s02/GTM078-ch05-s02-ex09.markdown) — Solved
+- [V§2 Exercise 10](ch05/s02/GTM078-ch05-s02-ex10.markdown) — Solved
+- [V§2 Exercise 11](ch05/s02/GTM078-ch05-s02-ex11.markdown) — Solved
+- [V§2 Exercise 12](ch05/s02/GTM078-ch05-s02-ex12.markdown) — Solved
+- [V§2 Lemma 2.10 (Exercise)](ch05/s02/GTM078-ch05-s02-lemma210.markdown) — Solved
+- [V§2 Lemma 2.22(b), verification that the combined filter is a filter](ch05/s02/GTM078-ch05-s02-lemma222-filter.markdown) — Solved
+- [V§2 Lemma 2.22(b), verification that γ preserves fundamental relations](ch05/s02/GTM078-ch05-s02-lemma222b-relations.markdown) — Solved
+- [V§2 Lemma 2.22(c), intersection of the extending ultrafilters](ch05/s02/GTM078-ch05-s02-lemma222c-filter-intersection.markdown) — Solved
+- [V§2 Lemma 2.22(c), verification of the fundamental relations for α](ch05/s02/GTM078-ch05-s02-lemma222c-relations.markdown) — Solved
+- [V§2 Lemma 2.6, verification of the maximal property](ch05/s02/GTM078-ch05-s02-lemma26-maximal-property.markdown) — Solved
+- [V§2 Theorem 2.14, verification that α is an embedding](ch05/s02/GTM078-ch05-s02-theorem214-embedding.markdown) — Solved
+- [V§2 Theorem 2.20, verification of the universal-class characterization](ch05/s02/GTM078-ch05-s02-theorem220.markdown) — Solved
+- [V§2 Theorem 2.23, verification of the forward closure implications](ch05/s02/GTM078-ch05-s02-theorem223-implications.markdown) — Solved
+- [V§2 Theorem 2.25, verification of the closure implications](ch05/s02/GTM078-ch05-s02-theorem225-implications.markdown) — Solved
+- [V§2 Theorem 2.25, reduction to single universal Horn clauses](ch05/s02/GTM078-ch05-s02-theorem225-single-clause.markdown) — Solved
+- [V§3 Exercise 1](ch05/s03/GTM078-ch05-s03-ex01.markdown) — Solved
+- [V§3 Exercise 2](ch05/s03/GTM078-ch05-s03-ex02.markdown) — Solved
+- [V§3 Exercise 3](ch05/s03/GTM078-ch05-s03-ex03.markdown) — Solved
+- [V§3 Exercise 4](ch05/s03/GTM078-ch05-s03-ex04.markdown) — Solved
+- [V§3 Exercise 5](ch05/s03/GTM078-ch05-s03-ex05.markdown) — Solved
+- [V§3 Exercise 6](ch05/s03/GTM078-ch05-s03-ex06.markdown) — Solved
+- [V§3 Exercise 7](ch05/s03/GTM078-ch05-s03-ex07.markdown) — Solved
+- [V§3 Exercise 8 (Baldwin and Berman)](ch05/s03/GTM078-ch05-s03-ex08.markdown) — Solved
+- [V§3 Theorem 3.5, verification of the block-coordinate isomorphism](ch05/s03/GTM078-ch05-s03-theorem35-block-isomorphism.markdown) — Solved
+- [V§4 Exercise 1](ch05/s04/GTM078-ch05-s04-ex01.markdown) — Solved
+- [V§4 Exercise 2](ch05/s04/GTM078-ch05-s04-ex02.markdown) — Solved
+- [V§4 Exercise 3 (Baker)](ch05/s04/GTM078-ch05-s04-ex03.markdown) — Solved
+- [V§4 Lemma 4.12(b)](ch05/s04/GTM078-ch05-s04-lemma412b.markdown) — Solved
+- [V§4 Lemma 4.14, lifting the coordinate witnesses](ch05/s04/GTM078-ch05-s04-lemma414-lifting.markdown) — Solved
+- [V§4 Lemma 4.4, verification from the Jónsson identities](ch05/s04/GTM078-ch05-s04-lemma44.markdown) — Solved
+- [V§5 Lemma 5.11, verification of the permutation and commutation calculation](ch05/s05/GTM078-ch05-s05-lemma511-commutation.markdown) — Solved
+- [V§5 Lemma 5.21 (Exercise)](ch05/s05/GTM078-ch05-s05-lemma521.markdown) — Solved
+- [V§5 Lemma 5.3 (Exercise)](ch05/s05/GTM078-ch05-s05-lemma53.markdown) — Solved
+- [V§5 Lemma 5.7, verification of the semantic embedding of N in Z](ch05/s05/GTM078-ch05-s05-lemma57.markdown) — Solved
+- [V§5 Theorem 5.22, verification of claims (a)–(e)](ch05/s05/GTM078-ch05-s05-theorem522-claims.markdown) — Solved

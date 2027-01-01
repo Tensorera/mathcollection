@@ -80,6 +80,7 @@ Worked solutions to exercises of the volumes in this repository. They are origin
 | [GTM075](GTM075/README.md) | Basic Theory of Algebraic Groups and Lie Algebras | 83 | 83 | 0 | 0 | 0 | — |
 | [GTM076](GTM076/README.md) | Algebraic Geometry | 183 | 179 | 4 | 0 | 0 | — |
 | [GTM077](GTM077/README.md) | Lectures on the Theory of Algebraic Numbers | 16 | 16 | 0 | 0 | 0 | — |
+| [GTM078](GTM078/README.md) | A Course in Universal Algebra | 385 | 375 | 9 | 1 | 0 | — |
 | [GTM081](GTM081/README.md) | Lectures on Riemann Surfaces | 105 | 105 | 0 | 0 | 0 | — |
 | [GTM082](GTM082/README.md) | Differential Forms in Algebraic Topology | 87 | 87 | 0 | 0 | 0 | [3](GTM082/CORRECTIONS.md) |
 | [GTM090](GTM090/README.md) | An Introduction to Convex Polytopes | 72 | 72 | 0 | 0 | 0 | [5](GTM090/CORRECTIONS.md) |
@@ -115,7 +116,7 @@ Worked solutions to exercises of the volumes in this repository. They are origin
 | [GTM284](GTM284/README.md) | Spectral Theory | 72 | 72 | 0 | 0 | 0 | [17](GTM284/CORRECTIONS.md) |
 | [GTM294](GTM294/README.md) | Partial Differential Equations | 131 | 129 | 2 | 0 | 0 | — |
 | [GTM295](GTM295/README.md) | Measure Theory, Probability, and Stochastic Processes | 166 | 166 | 0 | 0 | 0 | — |
-| **Total** | | 23649 | 23488 | 140 | 1 | 20 | 159 |
+| **Total** | | 24034 | 23863 | 149 | 2 | 20 | 159 |
 
 [Alternative solutions](../SolutionVariants/) are listed separately and excluded from these totals.
 
