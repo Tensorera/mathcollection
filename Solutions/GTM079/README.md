@@ -1,0 +1,597 @@
+# GTM079 — An Introduction to Ergodic Theory
+
+591 recorded items; 528 Solved, 63 Partial, 0 Not solved, 0 No problem posed. Statuses are author assessments.
+
+All identified exercises attempted.
+
+- [§0.7 (9)](ch00/s07/GTM079-ch00-s07-characters-basis.markdown) — Solved
+- [§0.7 (10)](ch00/s07/GTM079-ch00-s07-dual-endomorphism.markdown) — Partial
+- [§0.8 — dual matrix](ch00/s08/GTM079-ch00-s08-dual-matrix.markdown) — Solved
+- [§1.1 Examples (5)](ch01/s01/GTM079-ch01-s01-affine.markdown) — Solved
+- [§1.1 Examples (2)](ch01/s01/GTM079-ch01-s01-circle-rotation.markdown) — Solved
+- [§1.1 Remarks (4)](ch01/s01/GTM079-ch01-s01-completions.markdown) — Solved
+- [§1.1 Remarks (2)](ch01/s01/GTM079-ch01-s01-composition.markdown) — Solved
+- [Definition 1.2 — direct products](ch01/s01/GTM079-ch01-s01-direct-products.markdown) — Solved
+- [§1.1 Examples (3)](ch01/s01/GTM079-ch01-s01-group-rotation.markdown) — Solved
+- [§1.1 Examples (1)](ch01/s01/GTM079-ch01-s01-identity.markdown) — Solved
+- [§1.1 Examples (9)](ch01/s01/GTM079-ch01-s01-invariant-probability.markdown) — Solved
+- [Theorem 1.1 — monotone class verification](ch01/s01/GTM079-ch01-s01-monotone-class.markdown) — Solved
+- [§1.1 Examples (7)](ch01/s01/GTM079-ch01-s01-one-sided-bernoulli.markdown) — Solved
+- [§1.1 Examples (8)](ch01/s01/GTM079-ch01-s01-stationary-blocks.markdown) — Partial
+- [§1.1 Examples (4)](ch01/s01/GTM079-ch01-s01-surjective-endomorphisms.markdown) — Solved
+- [§1.1 Examples (10)](ch01/s01/GTM079-ch01-s01-transport-measures.markdown) — Solved
+- [§1.1 Examples (6)](ch01/s01/GTM079-ch01-s01-two-sided-bernoulli.markdown) — Solved
+- [§1.2 — applications and continued fractions](ch01/s02/GTM079-ch01-s02-continued-fractions.markdown) — Solved
+- [Definition 1.3 — induced operator](ch01/s03/GTM079-ch01-s03-pullback-properties.markdown) — Solved
+- [§1.3 — unitarity and composition](ch01/s03/GTM079-ch01-s03-unitarity-composition.markdown) — Solved
+- [§1.4 Remarks 1](ch01/s04/GTM079-ch01-s04-incompressible-recurrence.markdown) — Solved
+- [§1.4 Remarks 2](ch01/s04/GTM079-ch01-s04-infinite-recurrence.markdown) — Solved
+- [§1.5 (5) — torus case of Theorem 1.11](ch01/s05/GTM079-ch01-s05-affine-torus.markdown) — Solved
+- [§1.5 Remarks (1) after Theorem 1.6](ch01/s05/GTM079-ch01-s05-lp-ergodicity.markdown) — Solved
+- [§1.5 (7)](ch01/s05/GTM079-ch01-s05-one-sided-ergodicity.markdown) — Solved
+- [§1.6 (ii)](ch01/s06/GTM079-ch01-s06-time-phase-means.markdown) — Solved
+- [§1.6 (i)](ch01/s06/GTM079-ch01-s06-visit-frequency.markdown) — Solved
+- [§1.7 Examples (5), Theorem 1.29](ch01/s07/GTM079-ch01-s07-affine-mixing.markdown) — Solved
+- [Theorem 1.25 — atomlessness assertion](ch01/s07/GTM079-ch01-s07-atomless-spectral-measure.markdown) — Solved
+- [Theorem 1.17 (i) — averaged estimate](ch01/s07/GTM079-ch01-s07-averaged-rectangle-estimate.markdown) — Solved
+- [Remark after Theorem 1.31](ch01/s07/GTM079-ch01-s07-blum-hanson.markdown) — Solved
+- [§1.7 Examples (2)](ch01/s07/GTM079-ch01-s07-circle-not-weak-mixing.markdown) — Solved
+- [§1.7 Examples (4), Theorem 1.28](ch01/s07/GTM079-ch01-s07-compact-endomorphism.markdown) — Solved
+- [§1.7 Examples (3), Theorem 1.27](ch01/s07/GTM079-ch01-s07-compact-rotation.markdown) — Partial
+- [Remark after Theorem 1.23](ch01/s07/GTM079-ch01-s07-density-zero-correlations.markdown) — Solved
+- [Remarks (i)–(ii) after Definition 1.7](ch01/s07/GTM079-ch01-s07-eigenvalue-remarks.markdown) — Solved
+- [Theorem 1.23 (i)–(ii)](ch01/s07/GTM079-ch01-s07-functional-criteria.markdown) — Solved
+- [§1.7 Examples (1)](ch01/s07/GTM079-ch01-s07-identity-mixing.markdown) — Solved
+- [§1.7 Examples (8), Theorem 1.31](ch01/s07/GTM079-ch01-s07-markov-mixing.markdown) — Solved
+- [§1.7 Examples (7)](ch01/s07/GTM079-ch01-s07-one-sided-shift-mixing.markdown) — Solved
+- [Remark after Theorem 1.24](ch01/s07/GTM079-ch01-s07-strong-mixing-square.markdown) — Solved
+- [§1.7 Examples (6), Theorem 1.30](ch01/s07/GTM079-ch01-s07-two-sided-shift-mixing.markdown) — Solved
+- [Remark after Theorem 2.1](ch02/s01/GTM079-ch02-s01-atomic-decomposition.markdown) — Solved
+- [Definition 2.2 — conjugacy versus isomorphism](ch02/s01/GTM079-ch02-s01-conjugacy-example.markdown) — Solved
+- [Theorem 2.3 (a)–(c)](ch02/s01/GTM079-ch02-s01-induced-unitary.markdown) — Solved
+- [§2.1 — measure algebra construction](ch02/s01/GTM079-ch02-s01-measure-algebra.markdown) — Solved
+- [Remark after Theorem 2.3](ch02/s01/GTM079-ch02-s01-nonsurjective-homomorphism.markdown) — Solved
+- [Remark after Theorem 2.2 — homomorphisms](ch02/s01/GTM079-ch02-s01-point-map-homomorphism.markdown) — Solved
+- [Theorem 2.4](ch02/s01/GTM079-ch02-s01-recover-measure-algebra.markdown) — Solved
+- [§2.1 — separability and unitary equivalence](ch02/s01/GTM079-ch02-s01-separable-hilbert-spaces.markdown) — Partial
+- [§2.2 (2)](ch02/s02/GTM079-ch02-s02-binary-expansion.markdown) — Solved
+- [§2.2 (1)](ch02/s02/GTM079-ch02-s02-circle-doubling.markdown) — Solved
+- [§2.2 — equality modulo zero](ch02/s02/GTM079-ch02-s02-equality-mod-zero.markdown) — Solved
+- [§2.2 Remarks (1)](ch02/s02/GTM079-ch02-s02-equivalence-relation.markdown) — Solved
+- [§2.2 Remarks (4)](ch02/s02/GTM079-ch02-s02-identity-isomorphism.markdown) — Solved
+- [§2.2 Remarks (3)](ch02/s02/GTM079-ch02-s02-invariant-domains.markdown) — Solved
+- [§2.2 — invertibility modulo zero](ch02/s02/GTM079-ch02-s02-invertible-mod-zero.markdown) — Solved
+- [§2.2 Remarks (2)](ch02/s02/GTM079-ch02-s02-powers.markdown) — Solved
+- [Definition 2.5 — conjugacy is an equivalence relation](ch02/s03/GTM079-ch02-s03-conjugacy-equivalence.markdown) — Solved
+- [Remark after Theorem 2.5](ch02/s03/GTM079-ch02-s03-converse-counterexample.markdown) — Solved
+- [Definition 2.7 — factors and semi-conjugate images](ch02/s03/GTM079-ch02-s03-factor-semiconjugacy.markdown) — Solved
+- [§2.3 — induced measure-algebra homomorphism](ch02/s03/GTM079-ch02-s03-inverse-image-homomorphism.markdown) — Solved
+- [Theorem 2.7](ch02/s03/GTM079-ch02-s03-invertibility-criterion.markdown) — Solved
+- [Theorem 2.5](ch02/s03/GTM079-ch02-s03-isomorphism-implies-conjugacy.markdown) — Solved
+- [Definition 2.6 — product factor example](ch02/s03/GTM079-ch02-s03-product-factor.markdown) — Solved
+- [§2.3 — invariant sub-sigma-algebras and quotient factors](ch02/s03/GTM079-ch02-s03-quotient-factor.markdown) — Partial
+- [Theorem 2.6](ch02/s03/GTM079-ch02-s03-realize-conjugacy.markdown) — Solved
+- [§2.3 — partition associated with a sub-sigma-algebra](ch02/s03/GTM079-ch02-s03-subalgebra-partition.markdown) — Solved
+- [§2.4 — the isomorphism problem](ch02/s04/GTM079-ch02-s04-isomorphism-invariants.markdown) — Partial
+- [§2.5 — ergodic automorphisms of compact abelian metric groups](ch02/s05/GTM079-ch02-s05-automorphism-spectrum.markdown) — Partial
+- [Remark after Theorem 2.11](ch02/s05/GTM079-ch02-s05-bernoulli-comparison.markdown) — Solved
+- [Theorem 2.9](ch02/s05/GTM079-ch02-s05-conjugacy-spectral.markdown) — Solved
+- [Definition 2.9 — two-sided (1/2, 1/2)-shift](ch02/s05/GTM079-ch02-s05-fair-binary-spectrum.markdown) — Solved
+- [§2.5 — two-sided (p₀, …, pₖ₋₁)-shift](ch02/s05/GTM079-ch02-s05-general-bernoulli-spectrum.markdown) — Solved
+- [Theorem 2.11](ch02/s05/GTM079-ch02-s05-lebesgue-spectral-isomorphism.markdown) — Solved
+- [Theorem 2.12](ch02/s05/GTM079-ch02-s05-lebesgue-strong-mixing.markdown) — Solved
+- [Theorem 2.10](ch02/s05/GTM079-ch02-s05-multiplicative-intertwiner.markdown) — Solved
+- [Definition 2.8 (i)–(iii)](ch02/s05/GTM079-ch02-s05-spectral-equivalence.markdown) — Solved
+- [Theorem 2.8](ch02/s05/GTM079-ch02-s05-surjective-koopman.markdown) — Solved
+- [Remark after Definition 2.10](ch02/s06/GTM079-ch02-s06-invariant-hierarchy.markdown) — Solved
+- [Theorem 2.13 (1)–(3)](ch02/s06/GTM079-ch02-s06-spectral-invariants.markdown) — Solved
+- [Examples after Theorem 2.13](ch02/s06/GTM079-ch02-s06-spectral-separation-examples.markdown) — Solved
+- [Observation after Theorem 3.1](ch03/s01/GTM079-ch03-s01-countability.markdown) — Solved
+- [Theorem 3.1 (i)–(iv)](ch03/s01/GTM079-ch03-s01-eigenfunction-properties.markdown) — Solved
+- [Remark after Theorem 3.1](ch03/s01/GTM079-ch03-s01-spectral-eigenvalues.markdown) — Solved
+- [Lemma 3.2](ch03/s02/GTM079-ch03-s02-bounded-multipliers.markdown) — Solved
+- [Theorem 3.4 (Discrete Spectrum Theorem)](ch03/s02/GTM079-ch03-s02-discrete-spectrum-theorem.markdown) — Solved
+- [Remark after Definition 3.2](ch03/s02/GTM079-ch03-s02-discrete-surjectivity.markdown) — Solved
+- [Lemma 3.3](ch03/s02/GTM079-ch03-s02-divisible-retract.markdown) — Solved
+- [Corollary 3.4.1](ch03/s02/GTM079-ch03-s02-inverse-conjugacy.markdown) — Solved
+- [Remark after Corollary 3.4.1](ch03/s02/GTM079-ch03-s02-standard-space-classification.markdown) — Solved
+- [§3.3 — classification by subgroups of K](ch03/s03/GTM079-ch03-s03-classification.markdown) — Solved
+- [Theorem 3.7 (Existence Theorem)](ch03/s03/GTM079-ch03-s03-existence-theorem.markdown) — Solved
+- [§3.3 — irrational circle rotation](ch03/s03/GTM079-ch03-s03-irrational-circle-rotation.markdown) — Solved
+- [§3.3 — metrizability and the character group](ch03/s03/GTM079-ch03-s03-metrizability-dual.markdown) — Solved
+- [Theorem 3.6 (Representation Theorem)](ch03/s03/GTM079-ch03-s03-representation-theorem.markdown) — Solved
+- [Theorem 3.5](ch03/s03/GTM079-ch03-s03-rotation-eigenfunctions.markdown) — Solved
+- [Chapter 4 introduction — binary and ternary shifts](ch04/s01/GTM079-ch04-s01-bernoulli-entropy-comparison.markdown) — Solved
+- [Definition 4.3](ch04/s01/GTM079-ch04-s01-joins.markdown) — Solved
+- [Definition 4.5 — equality modulo zero and atom matching](ch04/s01/GTM079-ch04-s01-mod-zero-atoms.markdown) — Solved
+- [Definition 4.1 — finite partitions and finite subalgebras](ch04/s01/GTM079-ch04-s01-partition-algebra-correspondence.markdown) — Solved
+- [Definition 4.4 — inverse-image identities](ch04/s01/GTM079-ch04-s01-pullback-identities.markdown) — Solved
+- [Definition 4.2](ch04/s01/GTM079-ch04-s01-refinement.markdown) — Solved
+- [Remarks after Definition 4.6 (1)](ch04/s02/GTM079-ch04-s02-certain-experiment.markdown) — Solved
+- [Theorem 4.1](ch04/s02/GTM079-ch04-s02-entropy-characterization.markdown) — Partial
+- [Corollary 4.2.1](ch04/s02/GTM079-ch04-s02-entropy-maximum.markdown) — Solved
+- [Remarks after Definition 4.6 (4)](ch04/s02/GTM079-ch04-s02-entropy-mod-zero.markdown) — Solved
+- [Remarks after Definition 4.6 (5)](ch04/s02/GTM079-ch04-s02-entropy-pullback.markdown) — Solved
+- [Remarks after Definition 4.6 (2)](ch04/s02/GTM079-ch04-s02-equiprobable-entropy.markdown) — Solved
+- [Remarks after Definition 4.6 (3)](ch04/s02/GTM079-ch04-s02-nonnegative-entropy.markdown) — Solved
+- [Theorem 4.2](ch04/s02/GTM079-ch04-s02-strict-convexity.markdown) — Partial
+- [§4.2 — uncertainty and conditional uncertainty (*)](ch04/s02/GTM079-ch04-s02-uncertainty-and-conditioning.markdown) — Solved
+- [Theorem 4.3 (i)–(x)](ch04/s03/GTM079-ch04-s03-conditional-entropy-properties.markdown) — Solved
+- [§4.3 — conditional expectation formula](ch04/s03/GTM079-ch04-s03-conditional-expectation-formula.markdown) — Solved
+- [Remarks after Definition 4.7 (1)](ch04/s03/GTM079-ch04-s03-conditional-nonnegativity.markdown) — Solved
+- [Remarks after Theorem 4.7 (1)](ch04/s03/GTM079-ch04-s03-decreasing-conditional-entropy.markdown) — Solved
+- [Remarks after Lemma 4.6 (1)](ch04/s03/GTM079-ch04-s03-decreasing-conditional-expectations.markdown) — Solved
+- [Theorem 4.5](ch04/s03/GTM079-ch04-s03-entropy-metric.markdown) — Solved
+- [Theorem 4.4 (i)–(ii)](ch04/s03/GTM079-ch04-s03-extreme-conditional-entropy.markdown) — Solved
+- [Remarks after Theorem 4.7 (2)](ch04/s03/GTM079-ch04-s03-finite-conditioning-approximation.markdown) — Solved
+- [Definition 4.7](ch04/s03/GTM079-ch04-s03-finite-conditioning.markdown) — Solved
+- [Remarks after Definition 4.7 (2)](ch04/s03/GTM079-ch04-s03-first-argument-mod-zero.markdown) — Solved
+- [Remark after Definition 4.8](ch04/s03/GTM079-ch04-s03-general-conditional-bound.markdown) — Solved
+- [§4.3 — extension of Theorem 4.3 to general conditioning](ch04/s03/GTM079-ch04-s03-general-conditional-properties.markdown) — Solved
+- [Theorem 4.8 (i)–(ii)](ch04/s03/GTM079-ch04-s03-general-entropy-extremes.markdown) — Solved
+- [Theorem 4.7](ch04/s03/GTM079-ch04-s03-increasing-conditional-entropy.markdown) — Solved
+- [Lemma 4.6](ch04/s03/GTM079-ch04-s03-increasing-conditional-expectations.markdown) — Solved
+- [Remarks after Lemma 4.6 (2)](ch04/s03/GTM079-ch04-s03-martingale-convergence.markdown) — Solved
+- [Remarks after Definition 4.7 (3)](ch04/s03/GTM079-ch04-s03-second-argument-mod-zero.markdown) — Solved
+- [§4.4 — atoms of the iterated join](ch04/s04/GTM079-ch04-s04-block-partition.markdown) — Solved
+- [Theorem 4.11](ch04/s04/GTM079-ch04-s04-conjugacy-invariance.markdown) — Solved
+- [Theorem 4.10](ch04/s04/GTM079-ch04-s04-decreasing-normalized-entropy.markdown) — Solved
+- [Corollary 4.9.1](ch04/s04/GTM079-ch04-s04-existence-of-rate.markdown) — Solved
+- [Observation after Theorem 4.11](ch04/s04/GTM079-ch04-s04-factor-entropy.markdown) — Solved
+- [Remarks after Definition 4.10 (2)](ch04/s04/GTM079-ch04-s04-identity-zero-entropy.markdown) — Solved
+- [Remarks after Definition 4.10 (1)](ch04/s04/GTM079-ch04-s04-infinite-entropy.markdown) — Solved
+- [Remarks after Definition 4.10 (3)](ch04/s04/GTM079-ch04-s04-logarithm-base.markdown) — Solved
+- [Definition 4.10 — equivalent suprema](ch04/s04/GTM079-ch04-s04-partition-supremum.markdown) — Solved
+- [Definition 4.9 and following Remark](ch04/s04/GTM079-ch04-s04-relative-entropy-rate.markdown) — Solved
+- [Theorem 4.9](ch04/s04/GTM079-ch04-s04-subadditive-sequences.markdown) — Solved
+- [Theorem 4.14](ch04/s05/GTM079-ch04-s05-future-conditional-entropy.markdown) — Partial
+- [Theorem 4.13 (i)–(ii)](ch04/s05/GTM079-ch04-s05-powers-entropy.markdown) — Solved
+- [Corollary 4.12.1](ch04/s05/GTM079-ch04-s05-rate-continuity.markdown) — Solved
+- [Theorem 4.12 (i)–(vii)](ch04/s05/GTM079-ch04-s05-relative-entropy-properties.markdown) — Partial
+- [Remark after Corollary 4.14.4 — Shannon–McMillan–Breiman theorem](ch04/s05/GTM079-ch04-s05-shannon-mcmillan-breiman.markdown) — Solved
+- [Corollary 4.14.2](ch04/s05/GTM079-ch04-s05-zero-entropy-criterion.markdown) — Solved
+- [Corollary 4.14.3](ch04/s05/GTM079-ch04-s05-zero-entropy-invertibility.markdown) — Solved
+- [Corollary 4.14.4](ch04/s05/GTM079-ch04-s05-zero-entropy-subalgebras.markdown) — Solved
+- [Corollary 4.14.1](ch04/s05/GTM079-ch04-s05-zero-rate-criterion.markdown) — Solved
+- [Lemma 4.15](ch04/s06/GTM079-ch04-s06-close-partitions.markdown) — Solved
+- [Remarks after Corollary 4.18.1 (1) — countable partitions and finite-entropy generators](ch04/s06/GTM079-ch04-s06-countable-partitions.markdown) — Solved
+- [§4.6 — ergodicity and aperiodicity](ch04/s06/GTM079-ch04-s06-ergodic-aperiodicity.markdown) — Solved
+- [Observation after Theorem 4.19](ch04/s06/GTM079-ch04-s06-ergodic-finite-entropy-generator.markdown) — Solved
+- [Theorem 4.16](ch04/s06/GTM079-ch04-s06-finite-algebra-approximation.markdown) — Solved
+- [Remark after Theorem 4.23](ch04/s06/GTM079-ch04-s06-finite-product-entropy.markdown) — Solved
+- [Theorem 4.22](ch04/s06/GTM079-ch04-s06-increasing-algebra-rates.markdown) — Solved
+- [§4.6 — union and join of increasing sigma-algebras](ch04/s06/GTM079-ch04-s06-increasing-union-algebra.markdown) — Solved
+- [Corollary 4.18.1](ch04/s06/GTM079-ch04-s06-invertible-forward-generator.markdown) — Solved
+- [Theorem 4.17 (Kolmogorov–Sinai Theorem)](ch04/s06/GTM079-ch04-s06-kolmogorov-sinai.markdown) — Solved
+- [Theorem 4.20](ch04/s06/GTM079-ch04-s06-krieger-generator.markdown) — Solved
+- [§4.6 — one-sided symbolic coding](ch04/s06/GTM079-ch04-s06-one-sided-coding.markdown) — Solved
+- [Theorem 4.18](ch04/s06/GTM079-ch04-s06-one-sided-generator.markdown) — Solved
+- [Remark after Lemma 4.15](ch04/s06/GTM079-ch04-s06-ordered-partition-metric.markdown) — Solved
+- [Theorem 4.23](ch04/s06/GTM079-ch04-s06-product-entropy.markdown) — Solved
+- [Theorem 4.21](ch04/s06/GTM079-ch04-s06-restricted-supremum.markdown) — Solved
+- [Theorem 4.19](ch04/s06/GTM079-ch04-s06-rohlin-generator.markdown) — Partial
+- [Remarks after Corollary 4.18.1 (2) — two-sided symbolic coding](ch04/s06/GTM079-ch04-s06-symbolic-coding.markdown) — Partial
+- [Corollary 4.16.1](ch04/s06/GTM079-ch04-s06-vanishing-conditional-entropy.markdown) — Solved
+- [§4.7 (5) Affine Transformations](ch04/s07/GTM079-ch04-s07-affine-torus-entropy.markdown) — Solved
+- [Remark after Theorem 4.26](ch04/s07/GTM079-ch04-s07-binary-ternary-distinction.markdown) — Solved
+- [§4.7 (2), Theorem 4.24](ch04/s07/GTM079-ch04-s07-circle-rotation-entropy.markdown) — Solved
+- [§4.7 (3), Theorem 4.25](ch04/s07/GTM079-ch04-s07-compact-rotation-entropy.markdown) — Solved
+- [§4.7 (8)](ch04/s07/GTM079-ch04-s07-continuous-alphabet-entropy.markdown) — Solved
+- [Corollary 4.25.1](ch04/s07/GTM079-ch04-s07-discrete-spectrum-entropy.markdown) — Solved
+- [§4.7 (7)](ch04/s07/GTM079-ch04-s07-one-sided-bernoulli-entropy.markdown) — Solved
+- [Observation after Theorem 4.27](ch04/s07/GTM079-ch04-s07-one-sided-markov-entropy.markdown) — Solved
+- [§4.7 (1)](ch04/s07/GTM079-ch04-s07-periodic-transformations.markdown) — Solved
+- [§4.7 (4) Endomorphisms of Compact Groups](ch04/s07/GTM079-ch04-s07-torus-endomorphism-entropy.markdown) — Solved
+- [§4.7 (6), Theorem 4.26](ch04/s07/GTM079-ch04-s07-two-sided-bernoulli-entropy.markdown) — Solved
+- [§4.7 (9), Theorem 4.27](ch04/s07/GTM079-ch04-s07-two-sided-markov-entropy.markdown) — Solved
+- [§4.8 — Anzai example](ch04/s08/GTM079-ch04-s08-anzai-transformations.markdown) — Solved
+- [§4.8 — circle rotations with equal entropy](ch04/s08/GTM079-ch04-s08-rotation-counterexample.markdown) — Solved
+- [Definition 4.12 — classification of Bernoulli automorphisms](ch04/s09/GTM079-ch04-s09-bernoulli-automorphism-classification.markdown) — Solved
+- [Theorem 4.29 (i)–(iii)](ch04/s09/GTM079-ch04-s09-bernoulli-closure.markdown) — Partial
+- [Theorem 4.30](ch04/s09/GTM079-ch04-s09-bernoulli-is-k.markdown) — Solved
+- [Examples of Bernoulli Shifts (4)](ch04/s09/GTM079-ch04-s09-bernoulli-product.markdown) — Solved
+- [Corollary 4.28.1 (i)–(iii)](ch04/s09/GTM079-ch04-s09-bernoulli-roots-products-inverse.markdown) — Solved
+- [Definition 4.11](ch04/s09/GTM079-ch04-s09-bernoulli-shift-definition.markdown) — Solved
+- [Examples of Bernoulli Shifts (3)](ch04/s09/GTM079-ch04-s09-bernoulli-square.markdown) — Solved
+- [Remark after Examples of Bernoulli Shifts — finite entropy criterion](ch04/s09/GTM079-ch04-s09-bernoulli-state-entropy.markdown) — Solved
+- [Remarks after Theorem 4.34 (1)](ch04/s09/GTM079-ch04-s09-complete-positivity-definition.markdown) — Solved
+- [Examples of Bernoulli Shifts (i)](ch04/s09/GTM079-ch04-s09-finite-state-example.markdown) — Solved
+- [§4.9 Examples (1) Group Automorphisms](ch04/s09/GTM079-ch04-s09-group-automorphism-examples.markdown) — Solved
+- [Examples of Bernoulli Shifts (2)](ch04/s09/GTM079-ch04-s09-interval-state-example.markdown) — Solved
+- [Definition 4.13 (i)–(iii) — strict inclusion](ch04/s09/GTM079-ch04-s09-k-algebra-strict-inclusion.markdown) — Solved
+- [Theorem 4.34 (Rohlin and Sinai)](ch04/s09/GTM079-ch04-s09-k-completely-positive.markdown) — Solved
+- [Theorem 4.32 (i)–(v)](ch04/s09/GTM079-ch04-s09-k-counterexamples.markdown) — Partial
+- [Corollary 4.31.1](ch04/s09/GTM079-ch04-s09-k-entropy-incomplete.markdown) — Solved
+- [Remarks after Theorem 4.34 (4)](ch04/s09/GTM079-ch04-s09-k-inverse.markdown) — Solved
+- [Theorem 4.33 (Rohlin)](ch04/s09/GTM079-ch04-s09-k-lebesgue-spectrum.markdown) — Solved
+- [Remarks after Theorem 4.34 (3)](ch04/s09/GTM079-ch04-s09-k-positive-entropy.markdown) — Solved
+- [Corollary 4.33.1](ch04/s09/GTM079-ch04-s09-k-strong-mixing.markdown) — Solved
+- [§4.9 Examples (4) — Kalikow's transformation](ch04/s09/GTM079-ch04-s09-kalikow-skew-product.markdown) — Solved
+- [Theorem 4.35](ch04/s09/GTM079-ch04-s09-markov-k-criterion.markdown) — Solved
+- [Remarks after Theorem 4.32 (2)](ch04/s09/GTM079-ch04-s09-natural-k-examples.markdown) — Solved
+- [§4.9 Examples (3) — nilmanifold automorphisms](ch04/s09/GTM079-ch04-s09-nilmanifold-example.markdown) — Partial
+- [Theorem 4.31 (Ornstein)](ch04/s09/GTM079-ch04-s09-nonbernoulli-k-example.markdown) — Solved
+- [Theorem 4.28 (Ornstein)](ch04/s09/GTM079-ch04-s09-ornstein-classification.markdown) — Solved
+- [§4.9 Examples (2) Markov Shifts — ergodic decomposition into a Bernoulli shift and a finite rotation](ch04/s09/GTM079-ch04-s09-periodic-markov-decomposition.markdown) — Solved
+- [Remark after Theorem 4.28](ch04/s09/GTM079-ch04-s09-prescribed-bernoulli-entropy.markdown) — Partial
+- [Remarks after Theorem 4.32 (1)](ch04/s09/GTM079-ch04-s09-pure-point-inverse.markdown) — Solved
+- [Remarks after Theorem 4.32 (3)](ch04/s09/GTM079-ch04-s09-sinai-factor.markdown) — Solved
+- [Remarks after Theorem 4.34 (5)](ch04/s09/GTM079-ch04-s09-tail-criteria.markdown) — Partial
+- [Observation after Theorem 4.28 — two-point and countably infinite state spaces](ch04/s09/GTM079-ch04-s09-two-versus-countable-states.markdown) — Solved
+- [Remarks after Theorem 4.34 (6)](ch04/s09/GTM079-ch04-s09-uniform-mixing-criterion.markdown) — Solved
+- [Remarks after Theorem 4.34 (2)](ch04/s09/GTM079-ch04-s09-zero-vs-complete-entropy.markdown) — Solved
+- [§4.10 — The Pinsker σ-algebra](ch04/s10/GTM079-ch04-s10-pinsker-algebra.markdown) — Partial
+- [§4.10 — Pinsker’s conjecture](ch04/s10/GTM079-ch04-s10-pinsker-conjecture.markdown) — Solved
+- [Theorem 4.36 (Rohlin)](ch04/s10/GTM079-ch04-s10-theorem-4-36.markdown) — Solved
+- [Theorem 4.37](ch04/s10/GTM079-ch04-s10-theorem-4-37.markdown) — Solved
+- [§4.11 — Conjugacy invariance of sequence entropy](ch04/s11/GTM079-ch04-s11-conjugacy-invariance.markdown) — Solved
+- [§4.11 — Newton’s formula and the horocycle example](ch04/s11/GTM079-ch04-s11-newton-formula.markdown) — Partial
+- [§4.11 — The supremum of sequence entropies](ch04/s11/GTM079-ch04-s11-supremum.markdown) — Partial
+- [Theorem 4.38 (Kushnirenko [1])](ch04/s11/GTM079-ch04-s11-theorem-4-38.markdown) — Solved
+- [Theorem 4.39 (i)–(ii)](ch04/s11/GTM079-ch04-s11-theorem-4-39.markdown) — Solved
+- [§4.12 — Conjugacy of one-sided Bernoulli shifts](ch04/s12/GTM079-ch04-s12-bernoulli-classification.markdown) — Solved
+- [Definition 4.14 — Exact endomorphisms](ch04/s12/GTM079-ch04-s12-exact-endomorphisms.markdown) — Partial
+- [§4.12 — An exact one-sided Markov chain that is not Bernoulli](ch04/s12/GTM079-ch04-s12-exact-markov.markdown) — Solved
+- [§4.12 — Incompleteness of entropy, Jacobian and the decreasing sequence of σ-algebras](ch04/s12/GTM079-ch04-s12-incomplete-invariants.markdown) — Solved
+- [§4.12 — One-sided countable Lebesgue spectrum](ch04/s12/GTM079-ch04-s12-one-sided-spectrum.markdown) — Partial
+- [§4.12 — Inclusion of the Pinsker algebra in the tail](ch04/s12/GTM079-ch04-s12-pinsker-tail.markdown) — Solved
+- [§4.12 — Product of an exact and an invertible transformation](ch04/s12/GTM079-ch04-s12-product-conjecture.markdown) — Solved
+- [§4.12 — The maximal invertible factor](ch04/s12/GTM079-ch04-s12-tail-factor.markdown) — Solved
+- [§4.13 — Is a weak mixing group extension of a Bernoulli automorphism a Bernoulli automorphism?](ch04/s13/GTM079-ch04-s13-bernoulli-extensions.markdown) — Partial
+- [§4.13 — Generic weak mixing and zero entropy](ch04/s13/GTM079-ch04-s13-generic-transformations.markdown) — Partial
+- [§4.13 — If h(T) = 0 what kind of spectrum can U_T have?](ch04/s13/GTM079-ch04-s13-zero-entropy-spectrum.markdown) — Partial
+- [§5.1 Examples (1)](ch05/s01/GTM079-ch05-s01-example-1.markdown) — Solved
+- [§5.1 Examples (2)](ch05/s01/GTM079-ch05-s01-example-2.markdown) — Solved
+- [§5.1 Examples (3)](ch05/s01/GTM079-ch05-s01-example-3.markdown) — Solved
+- [§5.1 Examples (4)](ch05/s01/GTM079-ch05-s01-example-4.markdown) — Solved
+- [§5.1 Examples (5)](ch05/s01/GTM079-ch05-s01-example-5.markdown) — Solved
+- [§5.1 Examples (6)](ch05/s01/GTM079-ch05-s01-example-6.markdown) — Solved
+- [§5.1 Examples (7)](ch05/s01/GTM079-ch05-s01-example-7.markdown) — Solved
+- [§5.1 Examples (8)](ch05/s01/GTM079-ch05-s01-example-8.markdown) — Solved
+- [Chapter 5 — The induced map on C(X)](ch05/s01/GTM079-ch05-s01-induced-operator.markdown) — Solved
+- [§5.1 — Subsystems](ch05/s01/GTM079-ch05-s01-subsystems.markdown) — Solved
+- [§5.2 (1) — The identity map](ch05/s02/GTM079-ch05-s02-example-1.markdown) — Solved
+- [§5.2 (3) — Group automorphisms](ch05/s02/GTM079-ch05-s02-example-3.markdown) — Solved
+- [§5.2 (4) — Affine transformations of connected compact abelian groups](ch05/s02/GTM079-ch05-s02-example-4.markdown) — Partial
+- [§5.2 (5) — The shift on k symbols](ch05/s02/GTM079-ch05-s02-example-5.markdown) — Partial
+- [§5.2 (6) — The north–south map](ch05/s02/GTM079-ch05-s02-example-6.markdown) — Solved
+- [Remark after Theorem 5.3](ch05/s02/GTM079-ch05-s02-invariant-functions-converse.markdown) — Solved
+- [Remark after Theorem 5.2](ch05/s02/GTM079-ch05-s02-minimal-decomposition.markdown) — Solved
+- [Definition 5.3 — Periodic points and minimality](ch05/s02/GTM079-ch05-s02-periodic-points.markdown) — Solved
+- [Theorem 5.1](ch05/s02/GTM079-ch05-s02-theorem-5-1.markdown) — Solved
+- [Theorem 5.2](ch05/s02/GTM079-ch05-s02-theorem-5-2.markdown) — Solved
+- [Theorem 5.3](ch05/s02/GTM079-ch05-s02-theorem-5-3.markdown) — Solved
+- [Theorem 5.4](ch05/s02/GTM079-ch05-s02-theorem-5-4.markdown) — Solved
+- [§5.3 — The centre of T](ch05/s03/GTM079-ch05-s03-centre.markdown) — Solved
+- [Definition 5.5 — The non-wandering set](ch05/s03/GTM079-ch05-s03-definition-5-5.markdown) — Solved
+- [§5.3 — The closed unit disc example](ch05/s03/GTM079-ch05-s03-disc-example.markdown) — Partial
+- [§5.3 — Full support and affine transformations](ch05/s03/GTM079-ch05-s03-full-support.markdown) — Solved
+- [§5.3 — The non-wandering set of a topological Markov chain](ch05/s03/GTM079-ch05-s03-markov-nonwandering.markdown) — Solved
+- [Remark after Theorem 5.6](ch05/s03/GTM079-ch05-s03-minimal-nonwandering.markdown) — Solved
+- [Remarks after Definition 5.5 (1)](ch05/s03/GTM079-ch05-s03-nonwandering-remark-1.markdown) — Solved
+- [Remarks after Definition 5.5 (2)](ch05/s03/GTM079-ch05-s03-nonwandering-remark-2.markdown) — Solved
+- [§5.3 — The north–south map and its invariant probabilities](ch05/s03/GTM079-ch05-s03-north-south.markdown) — Solved
+- [Remarks after Theorem 5.5 (1)](ch05/s03/GTM079-ch05-s03-omega-remark-1.markdown) — Solved
+- [Remarks after Theorem 5.5 (2)](ch05/s03/GTM079-ch05-s03-omega-remark-2.markdown) — Solved
+- [Remarks after Theorem 5.5 (3)](ch05/s03/GTM079-ch05-s03-omega-remark-3.markdown) — Solved
+- [§5.3 — Recurrence for rotations and the north–south map](ch05/s03/GTM079-ch05-s03-recurrence.markdown) — Solved
+- [Theorem 5.5](ch05/s03/GTM079-ch05-s03-theorem-5-5.markdown) — Solved
+- [Theorem 5.6](ch05/s03/GTM079-ch05-s03-theorem-5-6.markdown) — Solved
+- [Theorem 5.7](ch05/s03/GTM079-ch05-s03-theorem-5-7.markdown) — Solved
+- [§5.4 — Haar measure and dense forward orbits for shifts](ch05/s04/GTM079-ch05-s04-full-shift-transitivity.markdown) — Solved
+- [§5.4 — Transitivity of the identity, affine transformations and rotations](ch05/s04/GTM079-ch05-s04-identity-affine-rotations.markdown) — Solved
+- [Remark after Theorem 5.14](ch05/s04/GTM079-ch05-s04-joined-tori.markdown) — Solved
+- [§5.4 — Transitivity of two-sided topological Markov chains](ch05/s04/GTM079-ch05-s04-markov-transitivity.markdown) — Partial
+- [§5.4 — The nonsurjective example after Theorem 5.9](ch05/s04/GTM079-ch05-s04-nonsurjective-example.markdown) — Solved
+- [§5.4 — Transitivity of the north–south map](ch05/s04/GTM079-ch05-s04-north-south-transitivity.markdown) — Solved
+- [Theorem 5.10](ch05/s04/GTM079-ch05-s04-theorem-5-10.markdown) — Solved
+- [Theorem 5.11](ch05/s04/GTM079-ch05-s04-theorem-5-11.markdown) — Solved
+- [Theorem 5.12](ch05/s04/GTM079-ch05-s04-theorem-5-12.markdown) — Solved
+- [Theorem 5.13](ch05/s04/GTM079-ch05-s04-theorem-5-13.markdown) — Solved
+- [Theorem 5.14](ch05/s04/GTM079-ch05-s04-theorem-5-14.markdown) — Solved
+- [Theorem 5.15](ch05/s04/GTM079-ch05-s04-theorem-5-15.markdown) — Solved
+- [Theorem 5.16](ch05/s04/GTM079-ch05-s04-theorem-5-16.markdown) — Solved
+- [Theorem 5.8](ch05/s04/GTM079-ch05-s04-theorem-5-8.markdown) — Solved
+- [Theorem 5.9](ch05/s04/GTM079-ch05-s04-theorem-5-9.markdown) — Solved
+- [§5.4 — Decomposition into topologically transitive pieces](ch05/s04/GTM079-ch05-s04-transitive-decomposition.markdown) — Partial
+- [§5.4 Remarks (1)](ch05/s04/GTM079-ch05-s04-transitivity-remark-1.markdown) — Solved
+- [§5.4 Remarks (2)](ch05/s04/GTM079-ch05-s04-transitivity-remark-2.markdown) — Solved
+- [Remark after Theorem 5.17](ch05/s05/GTM079-ch05-s05-conjugacy-eigenvalues.markdown) — Solved
+- [Remarks after Definition 5.7 (1)](ch05/s05/GTM079-ch05-s05-conjugacy-remark-1.markdown) — Solved
+- [Remarks after Definition 5.7 (2)](ch05/s05/GTM079-ch05-s05-conjugacy-remark-2.markdown) — Solved
+- [Definition 5.9 — A countable spanning family of eigenfunctions](ch05/s05/GTM079-ch05-s05-discrete-spectrum-family.markdown) — Solved
+- [Remarks after Theorem 5.19 (1)](ch05/s05/GTM079-ch05-s05-discrete-spectrum-remark-1.markdown) — Solved
+- [Remarks after Theorem 5.19 (2)](ch05/s05/GTM079-ch05-s05-discrete-spectrum-remark-2.markdown) — Partial
+- [Remarks after Theorem 5.19 (3)](ch05/s05/GTM079-ch05-s05-discrete-spectrum-remark-3.markdown) — Solved
+- [Remark after Theorem 5.18](ch05/s05/GTM079-ch05-s05-rotation-eigenfunctions.markdown) — Solved
+- [Theorem 5.17](ch05/s05/GTM079-ch05-s05-theorem-5-17.markdown) — Solved
+- [Theorem 5.18 (Halmos and von Neumann)](ch05/s05/GTM079-ch05-s05-theorem-5-18.markdown) — Solved
+- [Theorem 5.19 (Topogical Discrete Spectrum Theorem)](ch05/s05/GTM079-ch05-s05-theorem-5-19.markdown) — Solved
+- [§5.6 — Expansive minimal homeomorphisms without periodic points](ch05/s06/GTM079-ch05-s06-aperiodic-minimal-subsystem.markdown) — Solved
+- [Corollary 5.22.1](ch05/s06/GTM079-ch05-s06-corollary-5-22-1.markdown) — Solved
+- [Remark after Definition 5.11](ch05/s06/GTM079-ch05-s06-diagonal-characterization.markdown) — Solved
+- [§5.6 Example 1](ch05/s06/GTM079-ch05-s06-example-1.markdown) — Solved
+- [§5.6 Example 2](ch05/s06/GTM079-ch05-s06-example-2.markdown) — Solved
+- [Remarks after Corollary 5.22.1 (1)](ch05/s06/GTM079-ch05-s06-expansiveness-remark-1.markdown) — Solved
+- [Remarks after Corollary 5.22.1 (2)](ch05/s06/GTM079-ch05-s06-expansiveness-remark-2.markdown) — Solved
+- [Remarks after Corollary 5.22.1 (3)](ch05/s06/GTM079-ch05-s06-expansiveness-remark-3.markdown) — Solved
+- [§5.6 Examples (1) — Isometries](ch05/s06/GTM079-ch05-s06-isometries.markdown) — Solved
+- [§5.6 — Mañé’s dimension assertions](ch05/s06/GTM079-ch05-s06-mane-dimension.markdown) — Partial
+- [Remark after Theorem 5.27 — Positive expansiveness](ch05/s06/GTM079-ch05-s06-positive-expansiveness.markdown) — Solved
+- [§5.6 Examples (3) — The two-sided shift](ch05/s06/GTM079-ch05-s06-symbolic-shifts.markdown) — Partial
+- [Theorem 5.20](ch05/s06/GTM079-ch05-s06-theorem-5-20.markdown) — Solved
+- [Theorem 5.21](ch05/s06/GTM079-ch05-s06-theorem-5-21.markdown) — Solved
+- [Theorem 5.22](ch05/s06/GTM079-ch05-s06-theorem-5-22.markdown) — Solved
+- [Theorem 5.23](ch05/s06/GTM079-ch05-s06-theorem-5-23.markdown) — Partial
+- [Theorem 5.24](ch05/s06/GTM079-ch05-s06-theorem-5-24.markdown) — Solved
+- [Theorem 5.25](ch05/s06/GTM079-ch05-s06-theorem-5-25.markdown) — Solved
+- [Theorem 5.26](ch05/s06/GTM079-ch05-s06-theorem-5-26.markdown) — Solved
+- [Theorem 5.27](ch05/s06/GTM079-ch05-s06-theorem-5-27.markdown) — Solved
+- [§5.6 Examples (2) — Automorphisms of the n-torus](ch05/s06/GTM079-ch05-s06-toral-automorphisms.markdown) — Solved
+- [§5.6 — Expansiveness, transitivity and the non-wandering set](ch05/s06/GTM079-ch05-s06-transitivity-nonwandering.markdown) — Solved
+- [§6.1 — The affine identification of M(X) with positive functionals](ch06/s01/GTM079-ch06-s01-affine-identification.markdown) — Solved
+- [Chapter 6 — Borel probabilities, point masses and convexity](ch06/s01/GTM079-ch06-s01-borel-probabilities.markdown) — Solved
+- [Corollary 6.1.1](ch06/s01/GTM079-ch06-s01-corollary-6-1-1.markdown) — Solved
+- [Definition 6.1 — The weak* topology on M(X)](ch06/s01/GTM079-ch06-s01-definition-6-1.markdown) — Solved
+- [Remarks after Theorem 6.4 (2)](ch06/s01/GTM079-ch06-s01-dirac-embedding.markdown) — Solved
+- [Remarks after Theorem 6.4 (3)](ch06/s01/GTM079-ch06-s01-portmanteau.markdown) — Solved
+- [Theorem 6.1](ch06/s01/GTM079-ch06-s01-theorem-6-1.markdown) — Solved
+- [Theorem 6.2](ch06/s01/GTM079-ch06-s01-theorem-6-2.markdown) — Solved
+- [Theorem 6.3 (Riesz Representation Theorem)](ch06/s01/GTM079-ch06-s01-theorem-6-3.markdown) — Solved
+- [Theorem 6.4](ch06/s01/GTM079-ch06-s01-theorem-6-4.markdown) — Partial
+- [Theorem 6.5](ch06/s01/GTM079-ch06-s01-theorem-6-5.markdown) — Solved
+- [Remarks after Theorem 6.4 (1)](ch06/s01/GTM079-ch06-s01-weak-star-convergence.markdown) — Solved
+- [Remarks after Theorem 6.10 (1)](ch06/s02/GTM079-ch06-s02-absolute-continuity.markdown) — Solved
+- [Corollary 6.9.1 (Krylov and Bogolioubov)](ch06/s02/GTM079-ch06-s02-corollary-6-9-1.markdown) — Solved
+- [Remarks after Theorem 6.10 (2)](ch06/s02/GTM079-ch06-s02-ergodic-decomposition.markdown) — Solved
+- [Lemma 6.6](ch06/s02/GTM079-ch06-s02-lemma-6-6.markdown) — Solved
+- [§6.2 — Measurability and the induced map on M(X)](ch06/s02/GTM079-ch06-s02-pushforward.markdown) — Solved
+- [Theorem 6.10](ch06/s02/GTM079-ch06-s02-theorem-6-10.markdown) — Solved
+- [Theorem 6.7](ch06/s02/GTM079-ch06-s02-theorem-6-7.markdown) — Solved
+- [Theorem 6.8](ch06/s02/GTM079-ch06-s02-theorem-6-8.markdown) — Solved
+- [Theorem 6.9](ch06/s02/GTM079-ch06-s02-theorem-6-9.markdown) — Solved
+- [Lemma 6.11](ch06/s03/GTM079-ch06-s03-lemma-6-11.markdown) — Solved
+- [Lemma 6.13](ch06/s03/GTM079-ch06-s03-lemma-6-13.markdown) — Solved
+- [Theorem 6.12](ch06/s03/GTM079-ch06-s03-theorem-6-12.markdown) — Solved
+- [Theorem 6.14](ch06/s03/GTM079-ch06-s03-theorem-6-14.markdown) — Solved
+- [Corollary 6.15.1](ch06/s04/GTM079-ch06-s04-corollary-6-15-1.markdown) — Solved
+- [§6.4 — Full-support ergodic measures and transitivity](ch06/s04/GTM079-ch06-s04-full-support-transitivity.markdown) — Solved
+- [§6.4 — Invariant measures for the north–south map and affine transformations](ch06/s04/GTM079-ch06-s04-north-south-affine.markdown) — Solved
+- [Remark after Corollary 6.15.1 — Recurrent points](ch06/s04/GTM079-ch06-s04-recurrent-points.markdown) — Solved
+- [Theorem 6.15](ch06/s04/GTM079-ch06-s04-theorem-6-15.markdown) — Solved
+- [Theorem 6.16](ch06/s04/GTM079-ch06-s04-theorem-6-16.markdown) — Solved
+- [§6.4 — Atomic invariant measures for toral automorphisms and shifts](ch06/s04/GTM079-ch06-s04-toral-symbolic-atomic-measures.markdown) — Solved
+- [§6.5 — A uniquely ergodic homeomorphism which is not minimal](ch06/s05/GTM079-ch06-s05-circle-square-example.markdown) — Solved
+- [Definition 6.2 — Unique ergodicity](ch06/s05/GTM079-ch06-s05-definition-6-2.markdown) — Solved
+- [§6.5 — Furstenberg’s minimal torus example](ch06/s05/GTM079-ch06-s05-furstenberg-example.markdown) — Solved
+- [§6.5 — Minimal uniquely ergodic models with prescribed entropy](ch06/s05/GTM079-ch06-s05-prescribed-entropy.markdown) — Solved
+- [Theorem 6.17](ch06/s05/GTM079-ch06-s05-theorem-6-17.markdown) — Solved
+- [Theorem 6.18](ch06/s05/GTM079-ch06-s05-theorem-6-18.markdown) — Solved
+- [Theorem 6.19](ch06/s05/GTM079-ch06-s05-theorem-6-19.markdown) — Solved
+- [§6.6 Examples (1)](ch06/s06/GTM079-ch06-s06-example-1.markdown) — Solved
+- [§6.6 Examples (3)](ch06/s06/GTM079-ch06-s06-example-3.markdown) — Solved
+- [§6.6 Examples (4)](ch06/s06/GTM079-ch06-s06-example-4.markdown) — Solved
+- [§6.6 Examples (5)](ch06/s06/GTM079-ch06-s06-example-5.markdown) — Solved
+- [§6.6 Examples (6)](ch06/s06/GTM079-ch06-s06-example-6.markdown) — Solved
+- [§6.6 Examples (7)](ch06/s06/GTM079-ch06-s06-example-7.markdown) — Solved
+- [Theorem 6.20](ch06/s06/GTM079-ch06-s06-theorem-6-20.markdown) — Solved
+- [§6.6 — Selecting invariant measures by a variational principle](ch06/s06/GTM079-ch06-s06-variational-principle.markdown) — Solved
+- [Remarks after Definition 7.4 (1)](ch07/s01/GTM079-ch07-s01-cover-remark-1.markdown) — Solved
+- [Remarks after Definition 7.4 (2)](ch07/s01/GTM079-ch07-s01-cover-remark-2.markdown) — Solved
+- [Remarks after Definition 7.4 (3)](ch07/s01/GTM079-ch07-s01-cover-remark-3.markdown) — Solved
+- [Remarks after Definition 7.4 (4)](ch07/s01/GTM079-ch07-s01-cover-remark-4.markdown) — Solved
+- [Remarks after Definition 7.4 (5)](ch07/s01/GTM079-ch07-s01-cover-remark-5.markdown) — Solved
+- [Definition 7.3 — Pullback of open covers](ch07/s01/GTM079-ch07-s01-definition-7-3.markdown) — Solved
+- [Remarks after Definition 7.6 (10)](ch07/s01/GTM079-ch07-s01-entropy-remark-10.markdown) — Solved
+- [Remarks after Definition 7.6 (11)](ch07/s01/GTM079-ch07-s01-entropy-remark-11.markdown) — Solved
+- [Remarks after Definition 7.6 (12)](ch07/s01/GTM079-ch07-s01-entropy-remark-12.markdown) — Solved
+- [Remarks after Definition 7.6 (9)](ch07/s01/GTM079-ch07-s01-entropy-remark-9.markdown) — Solved
+- [Definitions 7.1–7.2 — Joins and refinements of open covers](ch07/s01/GTM079-ch07-s01-join-refinement.markdown) — Solved
+- [Remarks after Definition 7.5 (6)](ch07/s01/GTM079-ch07-s01-relative-remark-6.markdown) — Solved
+- [Remarks after Definition 7.5 (7)](ch07/s01/GTM079-ch07-s01-relative-remark-7.markdown) — Solved
+- [Remarks after Definition 7.5 (8)](ch07/s01/GTM079-ch07-s01-relative-remark-8.markdown) — Solved
+- [Theorem 7.1](ch07/s01/GTM079-ch07-s01-theorem-7-1.markdown) — Solved
+- [Theorem 7.2](ch07/s01/GTM079-ch07-s01-theorem-7-2.markdown) — Solved
+- [Theorem 7.3](ch07/s01/GTM079-ch07-s01-theorem-7-3.markdown) — Solved
+- [§7.2 — Metric independence on compact spaces](ch07/s02/GTM079-ch07-s02-compact-metric-independence.markdown) — Solved
+- [Corollary 7.5.1](ch07/s02/GTM079-ch07-s02-corollary-7-5-1.markdown) — Solved
+- [Corollary 7.5.2](ch07/s02/GTM079-ch07-s02-corollary-7-5-2.markdown) — Solved
+- [Corollary 7.6.1](ch07/s02/GTM079-ch07-s02-corollary-7-6-1.markdown) — Solved
+- [Corollary 7.7.1](ch07/s02/GTM079-ch07-s02-corollary-7-7-1.markdown) — Solved
+- [Definition 7.10 — Entropy on compact subsets](ch07/s02/GTM079-ch07-s02-definition-7-10.markdown) — Solved
+- [Definition 7.11 — Separated sets](ch07/s02/GTM079-ch07-s02-definition-7-11.markdown) — Solved
+- [Definition 7.14 — Uniformly equivalent metrics](ch07/s02/GTM079-ch07-s02-definition-7-14.markdown) — Solved
+- [Definition 7.7 — Spanning sets](ch07/s02/GTM079-ch07-s02-definition-7-7.markdown) — Solved
+- [§7.2 — Counting orbit segments up to observational error](ch07/s02/GTM079-ch07-s02-orbit-count-interpretation.markdown) — Solved
+- [§7.2 — The orbit metric d_n and its open balls](ch07/s02/GTM079-ch07-s02-orbit-metric.markdown) — Solved
+- [§7.2 Remarks (1)](ch07/s02/GTM079-ch07-s02-remark-1.markdown) — Solved
+- [§7.2 Remarks (10)](ch07/s02/GTM079-ch07-s02-remark-10.markdown) — Solved
+- [§7.2 Remarks (11)](ch07/s02/GTM079-ch07-s02-remark-11.markdown) — Solved
+- [§7.2 Remarks (12)](ch07/s02/GTM079-ch07-s02-remark-12.markdown) — Solved
+- [§7.2 Remarks (13)](ch07/s02/GTM079-ch07-s02-remark-13.markdown) — Partial
+- [§7.2 Remarks (14)](ch07/s02/GTM079-ch07-s02-remark-14.markdown) — Partial
+- [§7.2 Remarks (15)](ch07/s02/GTM079-ch07-s02-remark-15.markdown) — Solved
+- [§7.2 Remark (16)](ch07/s02/GTM079-ch07-s02-remark-16.markdown) — Solved
+- [§7.2 Remarks (2)](ch07/s02/GTM079-ch07-s02-remark-2.markdown) — Solved
+- [§7.2 Remarks (3)](ch07/s02/GTM079-ch07-s02-remark-3.markdown) — Solved
+- [§7.2 Remarks (4)](ch07/s02/GTM079-ch07-s02-remark-4.markdown) — Solved
+- [§7.2 Remarks (5)](ch07/s02/GTM079-ch07-s02-remark-5.markdown) — Solved
+- [§7.2 Remarks (6)](ch07/s02/GTM079-ch07-s02-remark-6.markdown) — Solved
+- [§7.2 Remarks (7)](ch07/s02/GTM079-ch07-s02-remark-7.markdown) — Solved
+- [§7.2 Remarks (8)](ch07/s02/GTM079-ch07-s02-remark-8.markdown) — Solved
+- [§7.2 Remarks (9)](ch07/s02/GTM079-ch07-s02-remark-9.markdown) — Solved
+- [§7.2 — Strict product inequality on noncompact spaces (P. Hulse’s example)](ch07/s02/GTM079-ch07-s02-strict-product-inequality.markdown) — Solved
+- [Theorem 7.10](ch07/s02/GTM079-ch07-s02-theorem-7-10.markdown) — Solved
+- [Theorem 7.4](ch07/s02/GTM079-ch07-s02-theorem-7-4.markdown) — Solved
+- [Theorem 7.5](ch07/s02/GTM079-ch07-s02-theorem-7-5.markdown) — Solved
+- [Theorem 7.6](ch07/s02/GTM079-ch07-s02-theorem-7-6.markdown) — Solved
+- [Theorem 7.7](ch07/s02/GTM079-ch07-s02-theorem-7-7.markdown) — Solved
+- [Theorem 7.8](ch07/s02/GTM079-ch07-s02-theorem-7-8.markdown) — Solved
+- [Theorem 7.9](ch07/s02/GTM079-ch07-s02-theorem-7-9.markdown) — Solved
+- [Remark after Theorem 7.8](ch07/s02/GTM079-ch07-s02-uniform-space-entropy.markdown) — Solved
+- [§7.3 — The greedy expansion of 1 in base β](ch07/s03/GTM079-ch07-s03-beta-expansion.markdown) — Solved
+- [§7.3 — Renewal theorem and entropy of the one-sided β-shift](ch07/s03/GTM079-ch07-s03-beta-renewal.markdown) — Solved
+- [§7.3 — Closedness and invariance of X_β](ch07/s03/GTM079-ch07-s03-beta-shift-closure.markdown) — Solved
+- [§7.3 — Admissible β-blocks and the recurrence for θ_n](ch07/s03/GTM079-ch07-s03-beta-word-recurrence.markdown) — Solved
+- [Corollary 7.11.1](ch07/s03/GTM079-ch07-s03-corollary-7-11-1.markdown) — Solved
+- [Corollary 7.14.1](ch07/s03/GTM079-ch07-s03-corollary-7-14-1.markdown) — Solved
+- [§7.3 — Spectral-radius estimate for a linear transformation](ch07/s03/GTM079-ch07-s03-linear-spectral-radius-bound.markdown) — Partial
+- [§7.3 — Entropy of the one-sided shift](ch07/s03/GTM079-ch07-s03-one-sided-shift.markdown) — Solved
+- [§7.3 — One-sided versions and reducible Markov chains](ch07/s03/GTM079-ch07-s03-reducible-markov-shifts.markdown) — Solved
+- [§7.3 — Rotations and the north–south map](ch07/s03/GTM079-ch07-s03-rotations-north-south.markdown) — Solved
+- [Theorem 7.11](ch07/s03/GTM079-ch07-s03-theorem-7-11.markdown) — Solved
+- [Theorem 7.12](ch07/s03/GTM079-ch07-s03-theorem-7-12.markdown) — Solved
+- [Theorem 7.13](ch07/s03/GTM079-ch07-s03-theorem-7-13.markdown) — Solved
+- [Theorem 7.14](ch07/s03/GTM079-ch07-s03-theorem-7-14.markdown) — Solved
+- [Theorem 7.15](ch07/s03/GTM079-ch07-s03-theorem-7-15.markdown) — Solved
+- [§7.3 — The two-sided β-shift and prescribed topological entropy](ch07/s03/GTM079-ch07-s03-two-sided-beta-shift.markdown) — Solved
+- [§8.1 — Integrating an upper semicontinuous affine function over the ergodic decomposition](ch08/s01/GTM079-ch08-s01-affine-barycenter.markdown) — Solved
+- [§8.1 — Failure of upper semicontinuity of the entropy map](ch08/s01/GTM079-ch08-s01-failure-upper-semicontinuity.markdown) — Solved
+- [Remark after Theorem 8.1](ch08/s01/GTM079-ch08-s01-finite-mixtures.markdown) — Solved
+- [§8.1 — Attainment of the entropy supremum for expansive homeomorphisms](ch08/s01/GTM079-ch08-s01-maximizing-measure.markdown) — Solved
+- [§8.1 — Discontinuity of the entropy map for the two-sided shift](ch08/s01/GTM079-ch08-s01-shift-discontinuity.markdown) — Solved
+- [Theorem 8.1](ch08/s01/GTM079-ch08-s01-theorem-8-1.markdown) — Solved
+- [Theorem 8.2](ch08/s01/GTM079-ch08-s01-theorem-8-2.markdown) — Solved
+- [Theorem 8.3](ch08/s01/GTM079-ch08-s01-theorem-8-3.markdown) — Solved
+- [Theorem 8.4 (Jacobs)](ch08/s01/GTM079-ch08-s01-theorem-8-4.markdown) — Solved
+- [§8.1 — Discontinuity of the entropy map for toral automorphisms](ch08/s01/GTM079-ch08-s01-torus-discontinuity.markdown) — Solved
+- [Corollary 8.6.1](ch08/s02/GTM079-ch08-s02-corollary-8-6-1.markdown) — Solved
+- [Lemma 8.5](ch08/s02/GTM079-ch08-s02-lemma-8-5.markdown) — Solved
+- [§8.2 Remarks (2)](ch08/s02/GTM079-ch08-s02-remark-block-decomposition.markdown) — Solved
+- [§8.2 Remarks (1)](ch08/s02/GTM079-ch08-s02-remark-mixture-entropy.markdown) — Solved
+- [§8.2 Remarks (3)](ch08/s02/GTM079-ch08-s02-remark-null-boundaries.markdown) — Solved
+- [Theorem 8.6](ch08/s02/GTM079-ch08-s02-theorem-8-6.markdown) — Solved
+- [§8.3 Haar measure and uniqueness for affine transformations](ch08/s03/GTM079-ch08-s03-affine-haar-uniqueness.markdown) — Partial
+- [§8.3 Example of a homeomorphism without a measure of maximal entropy](ch08/s03/GTM079-ch08-s03-beta-shift-compactification.markdown) — Solved
+- [§8.3 Denker’s criterion](ch08/s03/GTM079-ch08-s03-denker-cover-criterion.markdown) — Partial
+- [Remarks after Definition 8.3 (4)](ch08/s03/GTM079-ch08-s03-failure-intrinsic-ergodicity.markdown) — Solved
+- [Remarks after Definition 8.3 (2)](ch08/s03/GTM079-ch08-s03-infinite-intrinsic-ergodicity.markdown) — Solved
+- [§8.3 Further examples and the zero-entropy case](ch08/s03/GTM079-ch08-s03-nonattainment-and-zero-entropy.markdown) — Partial
+- [§8.3 The Parry measure](ch08/s03/GTM079-ch08-s03-parry-measure.markdown) — Solved
+- [Remarks after Theorem 8.7 (2)](ch08/s03/GTM079-ch08-s03-remark-expansive-maximizer.markdown) — Solved
+- [Remarks after Theorem 8.7 (1)](ch08/s03/GTM079-ch08-s03-remark-infinite-minimal.markdown) — Partial
+- [Remark after Theorem 8.10](ch08/s03/GTM079-ch08-s03-remark-variational-characterization.markdown) — Solved
+- [Theorem 8.10](ch08/s03/GTM079-ch08-s03-theorem-8-10.markdown) — Solved
+- [Theorem 8.7](ch08/s03/GTM079-ch08-s03-theorem-8-7.markdown) — Solved
+- [Theorem 8.8](ch08/s03/GTM079-ch08-s03-theorem-8-8.markdown) — Solved
+- [Theorem 8.9](ch08/s03/GTM079-ch08-s03-theorem-8-9.markdown) — Solved
+- [Remarks after Definition 8.3 (1)](ch08/s03/GTM079-ch08-s03-unique-ergodicity-maximal.markdown) — Solved
+- [Remarks after Definition 8.3 (3)](ch08/s03/GTM079-ch08-s03-unique-maximizer-ergodic.markdown) — Solved
+- [Corollary 8.12.1](ch08/s04/GTM079-ch08-s04-corollary-8-12-1.markdown) — Solved
+- [§8.4 Expansion and Haar volumes](ch08/s04/GTM079-ch08-s04-expansion-and-orbit-balls.markdown) — Solved
+- [Lemma 8.13](ch08/s04/GTM079-ch08-s04-lemma-8-13.markdown) — Solved
+- [Theorem 8.11](ch08/s04/GTM079-ch08-s04-theorem-8-11.markdown) — Solved
+- [Theorem 8.12](ch08/s04/GTM079-ch08-s04-theorem-8-12.markdown) — Solved
+- [Theorem 8.14](ch08/s04/GTM079-ch08-s04-theorem-8-14.markdown) — Solved
+- [Theorem 8.15](ch08/s04/GTM079-ch08-s04-theorem-8-15.markdown) — Solved
+- [§8.4 The linear lift of a torus endomorphism](ch08/s04/GTM079-ch08-s04-torus-linear-lift.markdown) — Solved
+- [§8.4 The quotient metric on the torus](ch08/s04/GTM079-ch08-s04-torus-quotient-metric.markdown) — Solved
+- [§8.5 Periodic points of the two-sided shift](ch08/s05/GTM079-ch08-s05-full-shift-periodic-distribution.markdown) — Solved
+- [Definition 8.4](ch08/s05/GTM079-ch08-s05-periodic-point-probabilities.markdown) — Partial
+- [Theorem 8.16](ch08/s05/GTM079-ch08-s05-theorem-8-16.markdown) — Solved
+- [Theorem 8.17](ch08/s05/GTM079-ch08-s05-theorem-8-17.markdown) — Partial
+- [Theorem 8.18](ch08/s05/GTM079-ch08-s05-theorem-8-18.markdown) — Solved
+- [§8.5 Kernel cardinality of a surjective torus endomorphism](ch08/s05/GTM079-ch08-s05-torus-kernel-cardinality.markdown) — Solved
+- [§8.6 Orbit-ball formula for topological entropy](ch08/s06/GTM079-ch08-s06-orbit-covering-entropy.markdown) — Solved
+- [Theorem 8.19](ch08/s06/GTM079-ch08-s06-theorem-8-19.markdown) — Partial
+- [Definition 9.7 — comparison of cover weights](ch09/s01/GTM079-ch09-s01-cover-weight-comparison.markdown) — Solved
+- [Lemma 9.3](ch09/s01/GTM079-ch09-s01-lemma-9-3.markdown) — Solved
+- [Lemma 9.5](ch09/s01/GTM079-ch09-s01-lemma-9-5.markdown) — Solved
+- [§9.1 Remarks (1)](ch09/s01/GTM079-ch09-s01-remark-1.markdown) — Solved
+- [§9.1 Remarks (10)](ch09/s01/GTM079-ch09-s01-remark-10.markdown) — Solved
+- [§9.1 Remarks (11)](ch09/s01/GTM079-ch09-s01-remark-11.markdown) — Solved
+- [§9.1 Remarks (12)](ch09/s01/GTM079-ch09-s01-remark-12.markdown) — Partial
+- [§9.1 Remarks (13)](ch09/s01/GTM079-ch09-s01-remark-13.markdown) — Solved
+- [§9.1 Remarks (14)](ch09/s01/GTM079-ch09-s01-remark-14.markdown) — Partial
+- [§9.1 Remarks (15)](ch09/s01/GTM079-ch09-s01-remark-15.markdown) — Solved
+- [§9.1 Remarks (16)](ch09/s01/GTM079-ch09-s01-remark-16.markdown) — Solved
+- [§9.1 Remarks (17)](ch09/s01/GTM079-ch09-s01-remark-17.markdown) — Partial
+- [§9.1 Remarks (18)](ch09/s01/GTM079-ch09-s01-remark-18.markdown) — Solved
+- [§9.1 Remarks (19)](ch09/s01/GTM079-ch09-s01-remark-19.markdown) — Solved
+- [§9.1 Remarks (2)](ch09/s01/GTM079-ch09-s01-remark-2.markdown) — Solved
+- [§9.1 Remarks (3)](ch09/s01/GTM079-ch09-s01-remark-3.markdown) — Solved
+- [§9.1 Remarks (4)](ch09/s01/GTM079-ch09-s01-remark-4.markdown) — Solved
+- [§9.1 Remarks (5)](ch09/s01/GTM079-ch09-s01-remark-5.markdown) — Solved
+- [§9.1 Remarks (6)](ch09/s01/GTM079-ch09-s01-remark-6.markdown) — Solved
+- [§9.1 Remarks (7)](ch09/s01/GTM079-ch09-s01-remark-7.markdown) — Solved
+- [§9.1 Remarks (8)](ch09/s01/GTM079-ch09-s01-remark-8.markdown) — Solved
+- [§9.1 Remarks (9)](ch09/s01/GTM079-ch09-s01-remark-9.markdown) — Solved
+- [§9.1 Pressure of a one-coordinate potential on the two-sided shift](ch09/s01/GTM079-ch09-s01-shift-coordinate-pressure.markdown) — Solved
+- [Theorem 9.1](ch09/s01/GTM079-ch09-s01-theorem-9-1.markdown) — Solved
+- [Theorem 9.2](ch09/s01/GTM079-ch09-s01-theorem-9-2.markdown) — Solved
+- [Theorem 9.4](ch09/s01/GTM079-ch09-s01-theorem-9-4.markdown) — Partial
+- [Theorem 9.6](ch09/s01/GTM079-ch09-s01-theorem-9-6.markdown) — Solved
+- [§9.1 Pressure at zero potential](ch09/s01/GTM079-ch09-s01-zero-potential.markdown) — Solved
+- [§9.2 Supremum inequality in the proof of Theorem 9.7](ch09/s02/GTM079-ch09-s02-supremum-ratio.markdown) — Solved
+- [Theorem 9.7](ch09/s02/GTM079-ch09-s02-theorem-9-7.markdown) — Solved
+- [Theorem 9.8](ch09/s02/GTM079-ch09-s02-theorem-9-8.markdown) — Solved
+- [Corollary 9.10.1](ch09/s03/GTM079-ch09-s03-corollary-9-10-1.markdown) — Solved
+- [Corollary 9.10.2](ch09/s03/GTM079-ch09-s03-corollary-9-10-2.markdown) — Solved
+- [§9.3 Pressure of an ergodic compact-group rotation](ch09/s03/GTM079-ch09-s03-dense-rotation-pressure.markdown) — Solved
+- [§9.3 Pressure of the identity map](ch09/s03/GTM079-ch09-s03-identity-pressure.markdown) — Solved
+- [Lemma 9.9](ch09/s03/GTM079-ch09-s03-lemma-9-9.markdown) — Solved
+- [Theorem 9.10](ch09/s03/GTM079-ch09-s03-theorem-9-10.markdown) — Solved
+- [§9.4 Remarks (1)](ch09/s04/GTM079-ch09-s04-remark-entropy-envelope.markdown) — Solved
+- [§9.4 Remarks (3)](ch09/s04/GTM079-ch09-s04-remark-frechet-differentiability.markdown) — Solved
+- [§9.4 Remarks (2)](ch09/s04/GTM079-ch09-s04-remark-pressure-information.markdown) — Solved
+- [§9.4 Separation of closed convex sets](ch09/s04/GTM079-ch09-s04-separation-argument.markdown) — Solved
+- [Theorem 9.11](ch09/s04/GTM079-ch09-s04-theorem-9-11.markdown) — Solved
+- [Theorem 9.12](ch09/s04/GTM079-ch09-s04-theorem-9-12.markdown) — Solved
+- [Corollary 9.15.1](ch09/s05/GTM079-ch09-s05-corollary-9-15-1.markdown) — Partial
+- [§9.5 Equilibrium states for expansive homeomorphisms](ch09/s05/GTM079-ch09-s05-expansive-equilibrium-construction.markdown) — Solved
+- [§9.5 Equilibrium states for exponentially decreasing variations](ch09/s05/GTM079-ch09-s05-exponential-variation-equilibrium.markdown) — Solved
+- [Remark after Theorem 9.15](ch09/s05/GTM079-ch09-s05-remark-approximate-equilibria.markdown) — Solved
+- [Remarks after Theorem 9.16 (3)](ch09/s05/GTM079-ch09-s05-remark-common-equilibrium.markdown) — Solved
+- [Remarks after Definition 9.8 (2)](ch09/s05/GTM079-ch09-s05-remark-empty-equilibrium.markdown) — Solved
+- [Remarks after Definition 9.8 (3)](ch09/s05/GTM079-ch09-s05-remark-infinite-equilibrium.markdown) — Solved
+- [Remarks after Theorem 9.16 (1)](ch09/s05/GTM079-ch09-s05-remark-multiple-equilibria.markdown) — Solved
+- [Remarks after Theorem 9.16 (2)](ch09/s05/GTM079-ch09-s05-remark-norm-density.markdown) — Solved
+- [Remarks after Theorem 9.16 (4)](ch09/s05/GTM079-ch09-s05-remark-statistical-mechanics.markdown) — Solved
+- [Remarks after Definition 9.8 (1)](ch09/s05/GTM079-ch09-s05-remark-zero-equilibrium.markdown) — Solved
+- [§9.5 Variations of a continuous potential on the two-sided shift](ch09/s05/GTM079-ch09-s05-shift-variations.markdown) — Solved
+- [Remarks after Definition 9.9 (1)](ch09/s05/GTM079-ch09-s05-tangent-dual-representation.markdown) — Solved
+- [Remarks after Definition 9.9 (2)](ch09/s05/GTM079-ch09-s05-tangent-existence.markdown) — Solved
+- [Theorem 9.13](ch09/s05/GTM079-ch09-s05-theorem-9-13.markdown) — Solved
+- [Theorem 9.14](ch09/s05/GTM079-ch09-s05-theorem-9-14.markdown) — Solved
+- [Theorem 9.15](ch09/s05/GTM079-ch09-s05-theorem-9-15.markdown) — Solved
+- [Theorem 9.16](ch09/s05/GTM079-ch09-s05-theorem-9-16.markdown) — Solved
+- [§10.1 Axiom A diffeomorphisms (i)–(ii)](ch10/s01/GTM079-ch10-s01-axiom-a-physical-measures.markdown) — Partial
+- [§10.1 Empirical measures and observables](ch10/s01/GTM079-ch10-s01-empirical-measures.markdown) — Solved
+- [§10.1 Smooth measure zero in coordinate charts](ch10/s01/GTM079-ch10-s01-smooth-measure-zero.markdown) — Solved
+- [Corollary 10.1.1](ch10/s02/GTM079-ch10-s02-corollary-10-1-1.markdown) — Partial
+- [Corollary 10.1.2](ch10/s02/GTM079-ch10-s02-corollary-10-1-2.markdown) — Solved
+- [§10.2 Subadditivity of logarithmic derivative norms](ch10/s02/GTM079-ch10-s02-derivative-subadditivity.markdown) — Solved
+- [§10.2 Nonlinear stable manifolds](ch10/s02/GTM079-ch10-s02-nonlinear-stable-manifolds.markdown) — Partial
+- [§10.2 North–south diffeomorphism of the circle](ch10/s02/GTM079-ch10-s02-north-south-example.markdown) — Solved
+- [Remarks after Theorem 10.1 (3)](ch10/s02/GTM079-ch10-s02-remark-birkhoff.markdown) — Solved
+- [Remarks after Theorem 10.2 (4)](ch10/s02/GTM079-ch10-s02-remark-ergodic-exponents.markdown) — Solved
+- [Remarks after Theorem 10.4 (4)](ch10/s02/GTM079-ch10-s02-remark-exponential-rates.markdown) — Solved
+- [Remarks after Theorem 10.1 (2)](ch10/s02/GTM079-ch10-s02-remark-integral-limit.markdown) — Solved
+- [Remarks after Theorem 10.3 (1)](ch10/s02/GTM079-ch10-s02-remark-invertible-matrix.markdown) — Solved
+- [Remarks after Theorem 10.4 (1)](ch10/s02/GTM079-ch10-s02-remark-irregular-points.markdown) — Solved
+- [Remarks after Theorem 10.2 (6)](ch10/s02/GTM079-ch10-s02-remark-largest-exponent.markdown) — Solved
+- [Remarks after Theorem 10.2 (5)](ch10/s02/GTM079-ch10-s02-remark-multiplicities.markdown) — Solved
+- [Remarks after Theorem 10.1 (1)](ch10/s02/GTM079-ch10-s02-remark-positive-parts.markdown) — Solved
+- [Remarks after Theorem 10.2 (3)](ch10/s02/GTM079-ch10-s02-remark-scalar-cocycle.markdown) — Solved
+- [Remarks after Theorem 10.2 (2)](ch10/s02/GTM079-ch10-s02-remark-single-matrix.markdown) — Solved
+- [Remarks after Theorem 10.1 (4)](ch10/s02/GTM079-ch10-s02-remark-truncation-reduction.markdown) — Partial
+- [Remarks after Theorem 10.4 (3)](ch10/s02/GTM079-ch10-s02-remark-two-sided-regularity.markdown) — Solved
+- [Remarks after Theorem 10.4 (2)](ch10/s02/GTM079-ch10-s02-remark-vector-bundle.markdown) — Solved
+- [Remarks after Theorem 10.2 (1)](ch10/s02/GTM079-ch10-s02-remark-vector-growth.markdown) — Solved
+- [§10.2 Stable, central and unstable subspaces](ch10/s02/GTM079-ch10-s02-stable-central-unstable.markdown) — Solved
+- [§10.2 Tangent maps and equivalence of Riemannian metrics](ch10/s02/GTM079-ch10-s02-tangent-bundle-metrics.markdown) — Solved
+- [Theorem 10.1 (Subadditive Ergodic Theorem)](ch10/s02/GTM079-ch10-s02-theorem-10-1.markdown) — Solved
+- [Theorem 10.2 (Multiplicative Ergodic Theorem)](ch10/s02/GTM079-ch10-s02-theorem-10-2.markdown) — Partial
+- [Theorem 10.3](ch10/s02/GTM079-ch10-s02-theorem-10-3.markdown) — Partial
+- [Theorem 10.4](ch10/s02/GTM079-ch10-s02-theorem-10-4.markdown) — Solved
+- [§10.2 Lyapunov exponents of a torus automorphism](ch10/s02/GTM079-ch10-s02-torus-exponents.markdown) — Solved
+- [§10.3 Dye’s and Krieger’s orbit-equivalence results](ch10/s03/GTM079-ch10-s03-dye-krieger.markdown) — Partial
+- [§10.3 Existence of equivalent invariant measures](ch10/s03/GTM079-ch10-s03-equivalent-invariant-measures.markdown) — Solved
+- [§10.3 Countable group actions, equivalence relations and foliations](ch10/s03/GTM079-ch10-s03-group-actions-foliations.markdown) — Partial
+- [§10.3 Actions of the integers and nonsingular actions](ch10/s03/GTM079-ch10-s03-integer-actions.markdown) — Solved
+- [§10.3 Classes I, II₁, II∞ and III](ch10/s03/GTM079-ch10-s03-nonsingular-classification.markdown) — Partial
+- [§10.3 Quasi-invariance and differentiable maps](ch10/s03/GTM079-ch10-s03-nonsingular-maps.markdown) — Partial
+- [§10.3 Orbit equivalence](ch10/s03/GTM079-ch10-s03-orbit-equivalence.markdown) — Solved
+- [§10.4 Keane–Smorodinsky and Adler–Marcus classification results](ch10/s04/GTM079-ch10-s04-finitary-classification.markdown) — Partial
+- [§10.4 Finitary isomorphisms of shifts](ch10/s04/GTM079-ch10-s04-finitary-isomorphism.markdown) — Solved
+- [§10.5 Transformations of intervals and the family Tₐ](ch10/s05/GTM079-ch10-s05-logistic-family.markdown) — Partial
