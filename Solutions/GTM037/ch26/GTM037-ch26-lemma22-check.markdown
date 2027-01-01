@@ -1,0 +1,15 @@
+# Lemma 26.22. — Coding arbitrarily long finite back-and-forth sequences
+
+**Label:** Lemma 26.22.
+
+[Source](../../../ConvertedLatex%28EN%29/GTM037/chapters/ch26-elementary-classes-and-elementary-equivalence.tex#L584)
+
+**Status:** Solved
+
+Choose an $L$-elementary class $M$ with no first-order sentence agreeing on infinite structures. No first-order sentence agrees even on denumerable structures. Otherwise the symmetric difference, definable in $L$ by Boolean closure, would have an infinite member and hence a denumerable member by downward Löwenheim–Skolem, a contradiction. Thus 26.21 gives denumerable structures on opposite sides of $M$ with sequences of every positive finite length.
+
+Here is an explicit alternative finite relational coding. On the same universe use disjoint renamed copies of the signature for structures $B,C$. Require $B\in M$ and $C\notin M$. Require an injective nonsurjective self-map coded by a binary graph, forcing the universe infinite. Give the nonempty predicate $P$ a linear order with greatest and least elements in which each nonleast point has an immediate predecessor. Use a binary relation $D(p,t)$ for codes $t$ at level $p$ and a ternary relation $E(t,x,y)$ for their partial maps. Require a code at the greatest level. Every used code must represent an injective partial function preserving and reflecting each basic relation between its domain and range. These are finitely many first-order conditions since the signature is finite. For each adjacent pair $q<p$ require that every code at $p$ has, for each prescribed source element and separately for each prescribed target element, an extending code at $q$ containing that element in its domain or range respectively. Extension means inclusion of the coded graphs. All these requirements are first-order except the two membership requirements, which are available by renaming, expansion and Boolean closure in 26.19. Hence the class of expansions is $L$-elementary and its reduct to $P$ is $L$-projective.
+
+For $|P|=n>0$ take the opposite denumerable structures with an $n$-sequence, identifying both universes with $\omega$. At level $n-1-k$ code the maps from related length-$k$ tuples. These are partial isomorphisms by extension to terminal tuples. There are only countably many codes needed, so they may be assigned distinct natural numbers. The sequence supplies all extensions and a shift supplies the nonsurjective injection. This verifies (i), (iii) and (iv).
+
+If some expansion had infinite $P$, add a binary graph coding an injection of $P$ into a proper subset of itself. The resulting $L$-elementary class has a denumerable model by hypothesis. Its $P$ remains infinite. Starting at its greatest point and taking immediate predecessors can never reach the least in finitely many steps, since then the whole order would be finite. Along this infinite descent extend a top code alternately to include successive elements of the two enumerated universes. The union is an isomorphism by the finite-tuple argument of 26.20. This contradicts $B\in M$, $C\notin M$ and isomorphism invariance. Thus (ii) holds.

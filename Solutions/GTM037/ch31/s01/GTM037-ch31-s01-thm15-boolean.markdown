@@ -1,0 +1,13 @@
+# Theorem 31.15 — Boolean algebras and extension of filters
+
+**Label:** Theorem 31.15. — (ii) ⇒ (iii) ⇒ (iv)
+
+[Source](../../../../ConvertedLatex%28EN%29/GTM037/chapters/ch31-s01-languages-l-mn-lmn.tex#L303)
+
+**Status:** Solved
+
+Here is a justification including the cardinal restriction needed by the quotient argument. Assume (ii), with Boolean algebras understood to be nontrivial. First it implies that $m$ is regular and strong limit. For $m=\aleph_0$ this is immediate. For uncountable $m$ put $k=m$ if regular and $k=m^+$ otherwise. Consider the regular-open completion of the tree $2^{<k}$ ordered by extending initial segments, equivalently the regular-open algebra of $2^k$ with basic sets specified by initial segments of length $<k$. It is complete and $m$-distributive. Indeed below any nonempty basic open set contained in a meet of $<m$ joins, successively refine to a basic set inside one summand of each join. At limits take the union of the initial segments, whose length stays below regular $k$. The resulting basic set lies below the selected meet, proving density and the distributive identity.
+
+By (ii) take an $m$-complete ultrafilter on this algebra. Its coordinate decisions determine a binary branch $b$. The basic cylinders of first disagreement with $b$, indexed by $\alpha<k$, form a maximal disjoint family with join one, since their union is dense. No cylinder belongs to the ultrafilter. Taking joins of subfamilies embeds $\mathcal P(k)$ as a complete Boolean subalgebra, giving a nonprincipal $m$-complete ultrafilter on $k$. If $m$ is singular, $m$-completeness implies $m^+$-completeness by splitting an $m$-indexed intersection into $\operatorname{cf}(m)$ blocks of size $<m$. This would make $m^+$ measurable, contradicting 31.14. Thus $m$ is regular and the construction with $k=m$ makes it measurable. By 31.14 it is a strong limit.
+
+Now let $F$ be a proper $m$-complete filter on an $m$-complete field of sets $A$. Identify $a,b$ when their agreement set belongs to $F$. The quotient map preserves unions and intersections of fewer than $m$ sets, since the intersection of their agreement sets is large. The quotient is nontrivial. For $n,p<m$, the ordinary pointwise distributive identity for sets has at most $p^n<m$ summands on the right, by the strong-limit property. Hence this identity passes to the quotient, making it $m$-distributive. Apply (ii) and take the inverse image of the resulting complete ultrafilter. It is an $m$-complete ultrafilter and contains $F$ because members of $F$ have class one. This gives (iii), and taking $A=\mathcal P(X)$ gives (iv). The extra argument avoids assuming that the quotient preserves arbitrary large joins.

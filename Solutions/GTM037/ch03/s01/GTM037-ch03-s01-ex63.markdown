@@ -1,0 +1,21 @@
+# Exercise 3.63* (HERBRAND-GÖDEL-KLEENE CALCULUS)
+
+**Label:** 3.63*
+
+[Source](../../../../ConvertedLatex%28EN%29/GTM037/chapters/ch03-s01-ex01-exercises.tex#L238) · [Formation rule (3)](../../../../ConvertedLatex%28EN%29/GTM037/chapters/ch03-s01-ex01-exercises.tex#L258) · [Inference rule (8)](../../../../ConvertedLatex%28EN%29/GTM037/chapters/ch03-s01-ex01-exercises.tex#L282)
+
+**Status:** Partial
+
+The printed syntax does not specify the intended calculus consistently. Rule (3) has $\varnothing\sigma$ although the listed unary symbol is successor. Rule (8) says that $\psi_k$ is obtained from itself, gives inconsistent argument letters, and replaces a call with $\mathbf x$ despite its displayed value being $\mathbf y$. In particular it does not state the intended conclusion about $\psi_i$. The following proves the equivalence under the natural correction. Form successor terms with the listed successor symbol. In rule (8) obtain $\psi_i$ from $\psi_k$ by replacing one occurrence on its right side of the ground call evaluated by $\psi_j$ with the numeral for its value.
+
+**From equations to recursion.** Give symbols numerical tags, including arity and index, and encode strings and finite lists by length and prime-power codes. Syntax is primitive recursively checkable by a bounded scan of the prefix notation, recording the number of argument positions still open. For each derivation line one can test equality to an axiom or search the finitely many earlier lines for a permitted instantiation or evaluation. In instantiation the replaced variable can be chosen among those occurring, and any numeral actually inserted has length at most the resulting string length. An instantiation changing nothing can be checked by equality. Evaluation can be checked by enumerating positions in the right-hand string. Thus the predicate that a code is an $E$-derivation ending in the requested ground equation with some numeral on the right is primitive recursive. The numeral's value can also be extracted primitive recursively.
+
+For a system representing a total function, at least one such derivation exists on every input. Minimize its code and extract the final numeral. The defining equivalence ensures that this result equals the function, and the search is special. This proves general recursiveness.
+
+**From recursion to equations.** Maintain a finite system with a numerical interpretation of its symbols making every equation true on every assignment and with derivations of all required ground evaluations. Rename auxiliary symbols apart before combining systems, using the infinitely many $g_{mn}$ symbols of each arity. Truth survives both inference rules, so incorrect numerical answers cannot be derived.
+
+Projections and successor are represented by $P_i(\mathbf v)=v_i$ and $S(v)=sv$. For composition append $F(\mathbf v)=H(G_0(\mathbf v),\ldots,G_{r-1}(\mathbf v))$. Instantiate the variables, then evaluate the inner calls one occurrence at a time and finally the outer call. For primitive recursion append $F(\mathbf v,0)=G(\mathbf v)$ and $F(\mathbf v,st)=H(\mathbf v,t,F(\mathbf v,t))$. With no parameters use the numeral for the initial value. Induction on the counter supplies each ground derivation, and the intended recursion supplies a true interpretation.
+
+For minimization of a special $G(\mathbf v,t)$ introduce $R(\mathbf v,t)$ and $B(\mathbf v,t,u)$, and append the four equations $F(\mathbf v)=R(\mathbf v,0)$, $R(\mathbf v,t)=B(\mathbf v,t,G(\mathbf v,t))$, $B(\mathbf v,t,0)=t$, and $B(\mathbf v,t,su)=R(\mathbf v,st)$. Interpret $R$ as the least zero at or beyond $t$, with value zero if none exists. Interpret $B$ by its two defining cases. These equations are true even when no later zero exists. Given an input with first zero $b$, derive the ground value of $R$ at $b$, then work backwards through $b-1,\ldots,0$ using the nonzero values of $G$. This yields the required derivation of $F$.
+
+Finally rename the designated output symbol to $f_m$. The construction covers the generators and all closure operations of Definition 3.1, so proves the converse under the stated correction. What remains unresolved is the intended literal wording of the defective rules.

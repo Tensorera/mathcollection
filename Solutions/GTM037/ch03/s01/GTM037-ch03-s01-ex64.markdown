@@ -1,0 +1,19 @@
+# Exercise 3.64* (INFINITE DIGITAL COMPUTER)
+
+**Label:** 3.64*
+
+[Source](../../../../ConvertedLatex%28EN%29/GTM037/chapters/ch03-s01-ex01-exercises.tex#L294) · [Formal instructions](../../../../ConvertedLatex%28EN%29/GTM037/chapters/ch03-s01-ex01-exercises.tex#L334)
+
+**Status:** Solved
+
+Use the verbal convention that decrement at zero leaves zero. In the formal display at line 336 this requires truncated subtraction. At line 340 the counter update lacks its superscript $0$, which is supplied by the preceding description of instruction execution.
+
+**Digital computation implies recursion.** Encode a storage description by $c(F)=\prod_i p_i^{F(i)}$. The empty product is one. Every positive integer describes exactly one finitely supported storage array. The contents at address $i$ are the exponent $E(c,i)$ of $p_i$ in $c$, obtainable by bounded search. Changing address $i$ to $v$ replaces $c$ by $(c/p_i^{E(c,i)})p_i^v$, a primitive recursive operation.
+
+The instruction word is $E(c,E(c,0))$. Its type and operand can be checked by factor extraction and exact reconstruction. Each of the five nonhalting updates is a composition of the indicated storage changes and primitive recursive case distinctions, with reads taken from the old description as in the question. Define a total primitive recursive transition by leaving stopped or invalid descriptions fixed. The zero instruction is precisely the stopping test. For a fixed program the input initialization is a finite list of updates. Primitive recursion on time gives the description after $t$ steps. If the program computes a total function, the stopping test succeeds at some time for each input. Minimize that time and read storage 1. This is a general recursive definition.
+
+**Recursion implies digital computation.** Reserve disjoint addresses for inputs, working registers, a permanent zero, and a finite block of instructions. Place the entry address in box 0. A load followed by a store copies a register. Loading the permanent zero initializes a register. Loading, incrementing or decrementing, and storing changes a register by one. A load followed by instruction (5) branches on zero, and loading the permanent zero before (5) gives an unconditional jump. These macros use only the stated instruction codes and can be placed at fixed consecutive addresses with their targets filled in afterwards.
+
+Compile functions as finite routines with preserved input registers and a designated result register. Scratch registers are initialized on entry and can be chosen disjoint for finitely many subroutines. Projections use copying and successor uses copying and increment. For composition compute and save the inner results, then run the outer routine on them. For primitive recursion initialize the result from the base routine or constant, initialize a counter to zero and copy the final argument into a remaining-count register. Until that register reaches zero, run the step routine on the parameters, counter and old result, replace the result, increment the counter and decrement the remaining count. After $j$ iterations the counter is $j$ and the result is the prescribed value at $j$, proving correctness.
+
+For minimization start the trial register at zero, run the test function, exit with the trial value when its result is zero, and otherwise increment and repeat. Specialness ensures termination. All subroutine exits can be linked to fixed continuation addresses by using separate program copies at the finitely many call sites. The final routine loads its answer into box 1 and reaches a zero instruction. Only finitely many boxes are initialized nontrivially. Thus the construction respects the required program and input conventions and implements every general recursive function.

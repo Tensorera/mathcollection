@@ -1,0 +1,911 @@
+# GTM037 — Mathematical Logic
+
+905 recorded items; 899 Solved, 6 Partial, 0 Not solved, 0 No problem posed. Statuses are author assessments.
+
+All identified exercises attempted.
+
+- [Exercise 1.25.](ch01/s01/GTM037-ch01-s01-ex25.markdown) — Solved
+- [Exercise 1.26.](ch01/s01/GTM037-ch01-s01-ex26.markdown) — Solved
+- [Exercise 1.27'.](ch01/s01/GTM037-ch01-s01-ex27.markdown) — Solved
+- [Exercise 1.28'.](ch01/s01/GTM037-ch01-s01-ex28.markdown) — Solved
+- [Exercise 1.29'.](ch01/s01/GTM037-ch01-s01-ex29.markdown) — Solved
+- [Exercise 1.30'.](ch01/s01/GTM037-ch01-s01-ex30.markdown) — Partial
+- [Exercise 1.31'.](ch01/s01/GTM037-ch01-s01-ex31.markdown) — Solved
+- [Exercise 1.32.](ch01/s01/GTM037-ch01-s01-ex32.markdown) — Solved
+- [Exercise 1.33.](ch01/s01/GTM037-ch01-s01-ex33.markdown) — Solved
+- [Exercise 1.34.](ch01/s01/GTM037-ch01-s01-ex34.markdown) — Solved
+- [Exercise 2.46.](ch02/s01/GTM037-ch02-s01-ex46.markdown) — Solved
+- [Exercise 2.47.](ch02/s01/GTM037-ch02-s01-ex47.markdown) — Partial
+- [Exercise 2.48.](ch02/s01/GTM037-ch02-s01-ex48.markdown) — Solved
+- [Exercise 2.49.](ch02/s01/GTM037-ch02-s01-ex49.markdown) — Solved
+- [Exercise 2.50 (EXPLICIT DEFINITION)](ch02/s01/GTM037-ch02-s01-ex50.markdown) — Solved
+- [Exercise 2.51 (COMPLEX EXPLICIT DEFINITION)](ch02/s01/GTM037-ch02-s01-ex51.markdown) — Solved
+- [Exercise 2.52.](ch02/s01/GTM037-ch02-s01-ex52.markdown) — Solved
+- [Exercise 2.53.](ch02/s01/GTM037-ch02-s01-ex53.markdown) — Solved
+- [Exercise 2.54.](ch02/s01/GTM037-ch02-s01-ex54.markdown) — Solved
+- [Exercise 3.51.](ch03/s01/GTM037-ch03-s01-ex51.markdown) — Solved
+- [Exercise 3.52*.](ch03/s01/GTM037-ch03-s01-ex52.markdown) — Solved
+- [Exercise 3.53*.](ch03/s01/GTM037-ch03-s01-ex53.markdown) — Solved
+- [Exercise 3.54.](ch03/s01/GTM037-ch03-s01-ex54.markdown) — Solved
+- [Exercise 3.55.](ch03/s01/GTM037-ch03-s01-ex55.markdown) — Solved
+- [Exercise 3.56.](ch03/s01/GTM037-ch03-s01-ex56.markdown) — Solved
+- [Exercise 3.57'.](ch03/s01/GTM037-ch03-s01-ex57.markdown) — Solved
+- [Exercise 3.58.](ch03/s01/GTM037-ch03-s01-ex58.markdown) — Solved
+- [Exercise 3.59.](ch03/s01/GTM037-ch03-s01-ex59.markdown) — Solved
+- [Exercise 3.60.](ch03/s01/GTM037-ch03-s01-ex60.markdown) — Solved
+- [Exercise 3.61*.](ch03/s01/GTM037-ch03-s01-ex61.markdown) — Solved
+- [Exercise 3.62.](ch03/s01/GTM037-ch03-s01-ex62.markdown) — Solved
+- [Exercise 3.63* (HERBRAND-GÖDEL-KLEENE CALCULUS)](ch03/s01/GTM037-ch03-s01-ex63.markdown) — Partial
+- [Exercise 3.64* (INFINITE DIGITAL COMPUTER)](ch03/s01/GTM037-ch03-s01-ex64.markdown) — Solved
+- [Exercise 4.28.](ch04/s01/GTM037-ch04-s01-ex28.markdown) — Solved
+- [Exercise 4.29.](ch04/s01/GTM037-ch04-s01-ex29.markdown) — Solved
+- [Exercise 4.30.](ch04/s01/GTM037-ch04-s01-ex30.markdown) — Solved
+- [Exercise 4.31.](ch04/s01/GTM037-ch04-s01-ex31.markdown) — Solved
+- [Exercise 4.32.](ch04/s01/GTM037-ch04-s01-ex32.markdown) — Solved
+- [Exercise 4.33.](ch04/s01/GTM037-ch04-s01-ex33.markdown) — Solved
+- [Exercise 4.34*.](ch04/s01/GTM037-ch04-s01-ex34.markdown) — Solved
+- [Exercise 5.37.](ch05/s01/GTM037-ch05-s01-ex37.markdown) — Solved
+- [Exercise 5.38.](ch05/s01/GTM037-ch05-s01-ex38.markdown) — Solved
+- [Exercise 5.39.](ch05/s01/GTM037-ch05-s01-ex39.markdown) — Solved
+- [Exercise 5.40'.](ch05/s01/GTM037-ch05-s01-ex40.markdown) — Solved
+- [Exercise 5.41.](ch05/s01/GTM037-ch05-s01-ex41.markdown) — Solved
+- [Exercise 5.42.](ch05/s01/GTM037-ch05-s01-ex42.markdown) — Solved
+- [Exercise 5.43.](ch05/s01/GTM037-ch05-s01-ex43.markdown) — Solved
+- [Exercise 5.44.](ch05/s01/GTM037-ch05-s01-ex44.markdown) — Solved
+- [Exercise 5.45.](ch05/s01/GTM037-ch05-s01-ex45.markdown) — Solved
+- [Exercise 5.46.](ch05/s01/GTM037-ch05-s01-ex46.markdown) — Solved
+- [Exercise 5.47.](ch05/s01/GTM037-ch05-s01-ex47.markdown) — Solved
+- [Exercise 5.48.](ch05/s01/GTM037-ch05-s01-ex48.markdown) — Solved
+- [Exercise 5.49.](ch05/s01/GTM037-ch05-s01-ex49.markdown) — Solved
+- [Exercise 5.50.](ch05/s01/GTM037-ch05-s01-ex50.markdown) — Solved
+- [Exercise 5.51.](ch05/s01/GTM037-ch05-s01-ex51.markdown) — Solved
+- [Exercise 5.52.](ch05/s01/GTM037-ch05-s01-ex52.markdown) — Solved
+- [Exercise 5.53.](ch05/s01/GTM037-ch05-s01-ex53.markdown) — Solved
+- [Theorem 5.5. (proof verification)](ch05/s01/GTM037-ch05-s01-thm05-check.markdown) — Solved
+- [Theorem 5.15 (verification following the proof)](ch05/s01/GTM037-ch05-s01-thm15-check.markdown) — Solved
+- [Exercise 6.29.](ch06/s01/GTM037-ch06-s01-ex29.markdown) — Solved
+- [Exercise 6.30.](ch06/s01/GTM037-ch06-s01-ex30.markdown) — Solved
+- [Exercise 6.31.](ch06/s01/GTM037-ch06-s01-ex31.markdown) — Solved
+- [Exercise 6.32.](ch06/s01/GTM037-ch06-s01-ex32.markdown) — Solved
+- [Exercise 6.33.](ch06/s01/GTM037-ch06-s01-ex33.markdown) — Solved
+- [Exercise 6.34.](ch06/s01/GTM037-ch06-s01-ex34.markdown) — Partial
+- [Exercise 6.35.](ch06/s01/GTM037-ch06-s01-ex35.markdown) — Solved
+- [Exercise 6.36.](ch06/s01/GTM037-ch06-s01-ex36.markdown) — Solved
+- [Exercise 6.37.](ch06/s01/GTM037-ch06-s01-ex37.markdown) — Solved
+- [Exercise 6.38.](ch06/s01/GTM037-ch06-s01-ex38.markdown) — Solved
+- [Exercise 6.39.](ch06/s01/GTM037-ch06-s01-ex39.markdown) — Solved
+- [Exercise 6.40.](ch06/s01/GTM037-ch06-s01-ex40.markdown) — Solved
+- [Exercise 6.41.](ch06/s01/GTM037-ch06-s01-ex41.markdown) — Solved
+- [Exercise 6.42.](ch06/s01/GTM037-ch06-s01-ex42.markdown) — Solved
+- [Exercise 6.43.](ch06/s01/GTM037-ch06-s01-ex43.markdown) — Solved
+- [Exercise 6.44.](ch06/s01/GTM037-ch06-s01-ex44.markdown) — Solved
+- [Exercise 6.45.](ch06/s01/GTM037-ch06-s01-ex45.markdown) — Solved
+- [Exercise 6.46.](ch06/s01/GTM037-ch06-s01-ex46.markdown) — Solved
+- [Exercise 6.47.](ch06/s01/GTM037-ch06-s01-ex47.markdown) — Solved
+- [Exercise 6.48.](ch06/s01/GTM037-ch06-s01-ex48.markdown) — Solved
+- [Analytical hierarchy (quantifier collapsing)](ch07/s01/GTM037-ch07-s01-analytical-prefix-check.markdown) — Solved
+- [Theorem 7.23.](ch07/s03/GTM037-ch07-s03-thm23-check.markdown) — Solved
+- [Theorem 7.24.](ch07/s03/GTM037-ch07-s03-thm24-check.markdown) — Solved
+- [Exercise 8.46.](ch08/s01/GTM037-ch08-s01-ex46.markdown) — Solved
+- [Exercise 8.47.](ch08/s01/GTM037-ch08-s01-ex47.markdown) — Solved
+- [Exercise 8.48.](ch08/s01/GTM037-ch08-s01-ex48.markdown) — Solved
+- [Exercise 8.49.](ch08/s01/GTM037-ch08-s01-ex49.markdown) — Solved
+- [Exercise 8.50.](ch08/s01/GTM037-ch08-s01-ex50.markdown) — Solved
+- [Exercise 8.51.](ch08/s01/GTM037-ch08-s01-ex51.markdown) — Solved
+- [Exercise 8.52.](ch08/s01/GTM037-ch08-s01-ex52.markdown) — Solved
+- [Exercise 8.53.](ch08/s01/GTM037-ch08-s01-ex53.markdown) — Solved
+- [Exercise 8.54.](ch08/s01/GTM037-ch08-s01-ex54.markdown) — Solved
+- [Exercise 8.55.](ch08/s01/GTM037-ch08-s01-ex55.markdown) — Solved
+- [Exercise 8.56 (Three-valued logic)](ch08/s01/GTM037-ch08-s01-ex56.markdown) — Solved
+- [Exercise 8.57 (Intuitionistic logic)](ch08/s01/GTM037-ch08-s01-ex57.markdown) — Solved
+- [Exercise 8.58 (Modal logic)](ch08/s01/GTM037-ch08-s01-ex58.markdown) — Solved
+- [Exercise 8.59.](ch08/s01/GTM037-ch08-s01-ex59.markdown) — Solved
+- [Lemma 8.23. (truth-table verification)](ch08/s01/GTM037-ch08-s01-lem23-check.markdown) — Solved
+- [Lemma 8.42. (1)–(2)](ch08/s01/GTM037-ch08-s01-lem42-check.markdown) — Solved
+- [Proposition 8.33 (i)–(ii)](ch08/s01/GTM037-ch08-s01-prop33-check.markdown) — Solved
+- [Proposition 8.35.](ch08/s01/GTM037-ch08-s01-prop35-check.markdown) — Solved
+- [Theorem 8.5 (i), (ii), (iv)](ch08/s01/GTM037-ch08-s01-thm05-check.markdown) — Solved
+- [Theorem 8.36. (tautology verification)](ch08/s01/GTM037-ch08-s01-thm36-check.markdown) — Solved
+- [Theorem 8.41. (model-set verification)](ch08/s01/GTM037-ch08-s01-thm41-check.markdown) — Solved
+- [Theorem 8.44.](ch08/s01/GTM037-ch08-s01-thm44-check.markdown) — Solved
+- [Theorem 8.45.](ch08/s01/GTM037-ch08-s01-thm45-check.markdown) — Partial
+- [Corollary 9.4.](ch09/s01/GTM037-ch09-s01-cor04-check.markdown) — Solved
+- [Definition 9.24 (two-element algebra and ultrafilters)](ch09/s01/GTM037-ch09-s01-def24-check.markdown) — Solved
+- [Exercise 9.61.](ch09/s01/GTM037-ch09-s01-ex61.markdown) — Solved
+- [Exercise 9.62.](ch09/s01/GTM037-ch09-s01-ex62.markdown) — Solved
+- [Exercise 9.63.](ch09/s01/GTM037-ch09-s01-ex63.markdown) — Solved
+- [Exercise 9.64.](ch09/s01/GTM037-ch09-s01-ex64.markdown) — Solved
+- [Exercise 9.65.](ch09/s01/GTM037-ch09-s01-ex65.markdown) — Solved
+- [Exercise 9.66.](ch09/s01/GTM037-ch09-s01-ex66.markdown) — Solved
+- [Exercise 9.67.](ch09/s01/GTM037-ch09-s01-ex67.markdown) — Solved
+- [Exercise 9.68.](ch09/s01/GTM037-ch09-s01-ex68.markdown) — Solved
+- [Exercise 9.69.](ch09/s01/GTM037-ch09-s01-ex69.markdown) — Solved
+- [Exercise 9.70.](ch09/s01/GTM037-ch09-s01-ex70.markdown) — Solved
+- [Exercise 9.71.](ch09/s01/GTM037-ch09-s01-ex71.markdown) — Solved
+- [Exercise 9.72.](ch09/s01/GTM037-ch09-s01-ex72.markdown) — Solved
+- [Exercise 9.73.](ch09/s01/GTM037-ch09-s01-ex73.markdown) — Solved
+- [Exercise 9.74.](ch09/s01/GTM037-ch09-s01-ex74.markdown) — Solved
+- [Exercise 9.75 (Tarski)](ch09/s01/GTM037-ch09-s01-ex75.markdown) — Solved
+- [Lemma 9.47 (4)–(5)](ch09/s01/GTM037-ch09-s01-lem47-check.markdown) — Solved
+- [Lemma 9.51.](ch09/s01/GTM037-ch09-s01-lem51-check.markdown) — Solved
+- [Lemma 9.52.](ch09/s01/GTM037-ch09-s01-lem52-check.markdown) — Solved
+- [Proposition 9.18.](ch09/s01/GTM037-ch09-s01-prop18-check.markdown) — Solved
+- [Proposition 9.20.](ch09/s01/GTM037-ch09-s01-prop20-check.markdown) — Solved
+- [Proposition 9.40.](ch09/s01/GTM037-ch09-s01-prop40-check.markdown) — Solved
+- [Proposition 9.43.](ch09/s01/GTM037-ch09-s01-prop43-check.markdown) — Solved
+- [Proposition 9.44.](ch09/s01/GTM037-ch09-s01-prop44-check.markdown) — Solved
+- [Proposition 9.55.](ch09/s01/GTM037-ch09-s01-prop55-check.markdown) — Solved
+- [Proposition 9.57.](ch09/s01/GTM037-ch09-s01-prop57-check.markdown) — Solved
+- [Proposition 9.59. (quotient verification)](ch09/s01/GTM037-ch09-s01-prop59-check.markdown) — Solved
+- [Theorem 9.11 (generalized distributive law)](ch09/s01/GTM037-ch09-s01-thm11-distributivity.markdown) — Solved
+- [Theorem 9.48.](ch09/s01/GTM037-ch09-s01-thm48-check.markdown) — Solved
+- [Theorem 9.58. (proof verification)](ch09/s01/GTM037-ch09-s01-thm58-check.markdown) — Solved
+- [Corollary 10.88. — Finite discharge of premises](ch10/s01/GTM037-ch10-s01-cor88-check.markdown) — Solved
+- [Definition 10.51. — Well-formedness of free substitution](ch10/s01/GTM037-ch10-s01-def51-check.markdown) — Solved
+- [Definition 10.56. — Well-formedness of bound substitution](ch10/s01/GTM037-ch10-s01-def56-check.markdown) — Solved
+- [Exercise 10.100.](ch10/s01/GTM037-ch10-s01-ex100.markdown) — Solved
+- [Exercise 10.101.](ch10/s01/GTM037-ch10-s01-ex101.markdown) — Solved
+- [Exercise 10.102.](ch10/s01/GTM037-ch10-s01-ex102.markdown) — Solved
+- [Exercise 10.103.](ch10/s01/GTM037-ch10-s01-ex103.markdown) — Solved
+- [Exercise 10.104.](ch10/s01/GTM037-ch10-s01-ex104.markdown) — Solved
+- [Exercise 10.105.](ch10/s01/GTM037-ch10-s01-ex105.markdown) — Solved
+- [Exercise 10.106.](ch10/s01/GTM037-ch10-s01-ex106.markdown) — Solved
+- [Exercise 10.107.](ch10/s01/GTM037-ch10-s01-ex107.markdown) — Solved
+- [Exercise 10.108.](ch10/s01/GTM037-ch10-s01-ex108.markdown) — Solved
+- [Exercise 10.96.](ch10/s01/GTM037-ch10-s01-ex96.markdown) — Solved
+- [Exercise 10.97.](ch10/s01/GTM037-ch10-s01-ex97.markdown) — Solved
+- [Exercise 10.98.](ch10/s01/GTM037-ch10-s01-ex98.markdown) — Solved
+- [Exercise 10.99.](ch10/s01/GTM037-ch10-s01-ex99.markdown) — Solved
+- [Lemma 10.20. — Extension of a finite truth assignment](ch10/s01/GTM037-ch10-s01-lemma20-check.markdown) — Solved
+- [Proposition 10.9. — Construction of terms](ch10/s01/GTM037-ch10-s01-prop09-check.markdown) — Solved
+- [Proposition 10.10. — Verification of term coding](ch10/s01/GTM037-ch10-s01-prop10-check.markdown) — Solved
+- [Proposition 10.12 — Unique readability of terms](ch10/s01/GTM037-ch10-s01-prop12-check.markdown) — Solved
+- [Proposition 10.15. — Verification of formula coding](ch10/s01/GTM037-ch10-s01-prop15-check.markdown) — Solved
+- [Proposition 10.17 — Unique readability of formulas](ch10/s01/GTM037-ch10-s01-prop17-check.markdown) — Solved
+- [Proposition 10.18 — Recursion on formulas](ch10/s01/GTM037-ch10-s01-prop18-check.markdown) — Solved
+- [Proposition 10.22. — Bounded tautology test](ch10/s01/GTM037-ch10-s01-prop22-check.markdown) — Solved
+- [Proposition 10.40. — Scope endpoints](ch10/s01/GTM037-ch10-s01-prop40-check.markdown) — Solved
+- [Proposition 10.66 — Quantifier dualities](ch10/s01/GTM037-ch10-s01-prop66-check.markdown) — Solved
+- [Proposition 10.95 — Universal closure](ch10/s01/GTM037-ch10-s01-prop95-check.markdown) — Solved
+- [Theorem 10.29 — Verification of the enumeration procedure](ch10/s01/GTM037-ch10-s01-thm29-check.markdown) — Solved
+- [Theorem 10.71 — Well-formedness after replacement](ch10/s01/GTM037-ch10-s01-thm71-check.markdown) — Solved
+- [Theorem 10.86 — Closure under detachment](ch10/s01/GTM037-ch10-s01-thm86-check.markdown) — Solved
+- [Theorem 10.86 — Counterexample for an open premise](ch10/s01/GTM037-ch10-s01-thm86-counterexample.markdown) — Solved
+- [Definition 11.5 — Truth rules for defined connectives](ch11/s01/GTM037-ch11-s01-def05-check.markdown) — Solved
+- [Exercise 11.47.](ch11/s01/GTM037-ch11-s01-ex47.markdown) — Solved
+- [Exercise 11.48.](ch11/s01/GTM037-ch11-s01-ex48.markdown) — Solved
+- [Exercise 11.49.](ch11/s01/GTM037-ch11-s01-ex49.markdown) — Solved
+- [Exercise 11.50.](ch11/s01/GTM037-ch11-s01-ex50.markdown) — Solved
+- [Exercise 11.51.](ch11/s01/GTM037-ch11-s01-ex51.markdown) — Solved
+- [Exercise 11.52.](ch11/s01/GTM037-ch11-s01-ex52.markdown) — Solved
+- [Exercise 11.53.](ch11/s01/GTM037-ch11-s01-ex53.markdown) — Solved
+- [Exercise 11.54.](ch11/s01/GTM037-ch11-s01-ex54.markdown) — Solved
+- [Exercise 11.55.](ch11/s01/GTM037-ch11-s01-ex55.markdown) — Solved
+- [Exercise 11.56.](ch11/s01/GTM037-ch11-s01-ex56.markdown) — Solved
+- [Exercise 11.57.](ch11/s01/GTM037-ch11-s01-ex57.markdown) — Solved
+- [Exercise 11.58.](ch11/s01/GTM037-ch11-s01-ex58.markdown) — Solved
+- [Exercise 11.59.](ch11/s01/GTM037-ch11-s01-ex59.markdown) — Solved
+- [Exercise 11.60.](ch11/s01/GTM037-ch11-s01-ex60.markdown) — Solved
+- [Application of Herbrand's theorem — Quantifier interchange](ch11/s01/GTM037-ch11-s01-herbrand-application.markdown) — Solved
+- [Lemma 11.36. — Verifying the Skolem witness assignment](ch11/s01/GTM037-ch11-s01-lemma36-check.markdown) — Solved
+- [Proposition 11.3. — Dependence of term values on variables](ch11/s01/GTM037-ch11-s01-prop03-check.markdown) — Solved
+- [Proposition 11.6. — Dependence on free variables](ch11/s01/GTM037-ch11-s01-prop06-check.markdown) — Solved
+- [Proposition 11.10. — Eliminating quantifiers over a rich set](ch11/s01/GTM037-ch11-s01-prop10-check.markdown) — Solved
+- [Proposition 11.15. — Expansions and reducts](ch11/s01/GTM037-ch11-s01-prop15-check.markdown) — Solved
+- [Proposition 11.16 — Verification of translated proof lines](ch11/s01/GTM037-ch11-s01-prop16-proof-check.markdown) — Solved
+- [Proposition 11.16 — Translation of a replaced term (2)](ch11/s01/GTM037-ch11-s01-prop16-term-check.markdown) — Solved
+- [Proposition 11.27. — Effectiveness of relational translation](ch11/s01/GTM037-ch11-s01-prop27-check.markdown) — Solved
+- [Proposition 11.34. — Existence of a Skolem expansion](ch11/s01/GTM037-ch11-s01-prop34-check.markdown) — Solved
+- [Proposition 11.35. — Cardinality of the expanded language](ch11/s01/GTM037-ch11-s01-prop35-check.markdown) — Solved
+- [Proposition 11.44. — Effective syntactical interpretations](ch11/s01/GTM037-ch11-s01-prop44-check.markdown) — Solved
+- [Proposition 11.45. — Satisfaction under interpretations](ch11/s01/GTM037-ch11-s01-prop45-check.markdown) — Solved
+- [Theorem 11.8 — Soundness induction on proofs](ch11/s01/GTM037-ch11-s01-thm08-proof-check.markdown) — Solved
+- [Theorem 11.8 — Replacement lemma (5')](ch11/s01/GTM037-ch11-s01-thm08-replacement.markdown) — Solved
+- [Theorem 11.12 — Substitution in formulas (3)](ch11/s01/GTM037-ch11-s01-thm12-formula-substitution.markdown) — Solved
+- [Theorem 11.12 — Values of closed terms (1)](ch11/s01/GTM037-ch11-s01-thm12-ground-terms.markdown) — Solved
+- [Theorem 11.12 — Substitution in terms (2)](ch11/s01/GTM037-ch11-s01-thm12-term-substitution.markdown) — Solved
+- [Theorem 11.12 — Truth lemma (4)](ch11/s01/GTM037-ch11-s01-thm12-truth-lemma.markdown) — Solved
+- [Theorem 11.28. — Properties of the relational translation](ch11/s01/GTM037-ch11-s01-thm28-check.markdown) — Solved
+- [Theorem 11.30. — Elimination of defined symbols](ch11/s01/GTM037-ch11-s01-thm30-check.markdown) — Solved
+- [Theorem 11.38 — Skolem normal form induction](ch11/s01/GTM037-ch11-s01-thm38-check.markdown) — Solved
+- [Theorem 11.40. — Herbrand form and duality](ch11/s01/GTM037-ch11-s01-thm40-check.markdown) — Solved
+- [Theorem 11.41. — Truth in the term structure](ch11/s01/GTM037-ch11-s01-thm41-check.markdown) — Solved
+- [Theorem 11.42 — Ground-term substructure](ch11/s01/GTM037-ch11-s01-thm42-check.markdown) — Solved
+- [Corollary 12.3. — Cylindric set algebra axioms](ch12/s01/GTM037-ch12-s01-cor03-check.markdown) — Solved
+- [Exercise 12.31.](ch12/s01/GTM037-ch12-s01-ex31.markdown) — Solved
+- [Exercise 12.32.](ch12/s01/GTM037-ch12-s01-ex32.markdown) — Solved
+- [Exercise 12.33.*](ch12/s01/GTM037-ch12-s01-ex33.markdown) — Solved
+- [Exercise 12.34.](ch12/s01/GTM037-ch12-s01-ex34.markdown) — Solved
+- [Exercise 12.35.](ch12/s01/GTM037-ch12-s01-ex35.markdown) — Solved
+- [Exercise 12.36.](ch12/s01/GTM037-ch12-s01-ex36.markdown) — Solved
+- [Exercise 12.37.](ch12/s01/GTM037-ch12-s01-ex37.markdown) — Solved
+- [Exercise 12.38.](ch12/s01/GTM037-ch12-s01-ex38.markdown) — Solved
+- [Proposition 12.4 — Completing part (xiii)](ch12/s01/GTM037-ch12-s01-prop04-xiii.markdown) — Solved
+- [Proposition 12.6 — Substitution identities](ch12/s01/GTM037-ch12-s01-prop06-check.markdown) — Solved
+- [Proposition 12.8 — Dimension sets](ch12/s01/GTM037-ch12-s01-prop08-check.markdown) — Solved
+- [Proposition 12.10. — Intersections of subuniverses](ch12/s01/GTM037-ch12-s01-prop10-check.markdown) — Solved
+- [Proposition 12.13. — Dimension sets under homomorphisms](ch12/s01/GTM037-ch12-s01-prop13-check.markdown) — Solved
+- [Proposition 12.17. — Quotient cylindric algebra](ch12/s01/GTM037-ch12-s01-prop17-check.markdown) — Solved
+- [Proposition 12.18. — Homomorphism theorem](ch12/s01/GTM037-ch12-s01-prop18-check.markdown) — Solved
+- [Proposition 12.19. — Intersections of ideals](ch12/s01/GTM037-ch12-s01-prop19-check.markdown) — Solved
+- [Proposition 12.21. — Generated ideals](ch12/s01/GTM037-ch12-s01-prop21-check.markdown) — Solved
+- [Proposition 12.23. — The formula algebra](ch12/s01/GTM037-ch12-s01-prop23-check.markdown) — Solved
+- [Proposition 12.24. — Satisfaction-set homomorphism](ch12/s01/GTM037-ch12-s01-prop24-check.markdown) — Solved
+- [Proposition 12.25. — Ideals and additional sentence axioms](ch12/s01/GTM037-ch12-s01-prop25-check.markdown) — Solved
+- [Proposition 12.27. — Local finite dimensionality](ch12/s01/GTM037-ch12-s01-prop27-check.markdown) — Solved
+- [Proposition 12.28 — Changing one auxiliary coordinate (3)](ch12/s01/GTM037-ch12-s01-prop28-fresh-index.markdown) — Solved
+- [Proposition 12.28 — Independence of auxiliary lists (4)–(5)](ch12/s01/GTM037-ch12-s01-prop28-fresh-lists.markdown) — Solved
+- [Proposition 12.28 — Descent to the formula algebra](ch12/s01/GTM037-ch12-s01-prop28-homomorphism.markdown) — Solved
+- [Proposition 12.28 — Dimension bound (2)](ch12/s01/GTM037-ch12-s01-prop28-support.markdown) — Solved
+- [Theorem 12.29. — Logical representation](ch12/s01/GTM037-ch12-s01-thm29-check.markdown) — Solved
+- [Theorem 12.30. — A set-algebra image](ch12/s01/GTM037-ch12-s01-thm30-check.markdown) — Solved
+- [Corollary 13.7. — Unary definability in successor structures](ch13/s14/GTM037-ch13-s14-cor07-check.markdown) — Solved
+- [Elementary decision methods following Corollary 13.6](ch13/s14/GTM037-ch13-s14-elementary-check.markdown) — Solved
+- [Lemma 13.4. — Effective elimination of successor quantifiers](ch13/s14/GTM037-ch13-s14-lemma04-check.markdown) — Solved
+- [Theorem 13.3 — Disjunctive normal form](ch13/s14/GTM037-ch13-s14-thm03-check.markdown) — Solved
+- [Theorem 13.5 and Corollary 13.6 — Successor decision procedures](ch13/s14/GTM037-ch13-s14-thm05-check.markdown) — Solved
+- [Lemma 13.8. — Integer quantifier elimination](ch13/s15/GTM037-ch13-s15-lemma08-check.markdown) — Solved
+- [Theorems 13.9 and 13.10 — Integer addition decision procedures](ch13/s15/GTM037-ch13-s15-thm09-check.markdown) — Solved
+- [Exercise 13.15.](ch13/s17/GTM037-ch13-s17-ex15.markdown) — Solved
+- [Exercise 13.16.](ch13/s17/GTM037-ch13-s17-ex16.markdown) — Solved
+- [Exercise 13.17.](ch13/s17/GTM037-ch13-s17-ex17.markdown) — Solved
+- [Exercise 13.18.](ch13/s17/GTM037-ch13-s17-ex18.markdown) — Solved
+- [Exercise 13.19.](ch13/s17/GTM037-ch13-s17-ex19.markdown) — Solved
+- [Corollary 14.12. — Recursive functions and R](ch14/s01/GTM037-ch14-s01-cor12-check.markdown) — Solved
+- [Corollary 14.13. — Recursively enumerable relations and R](ch14/s01/GTM037-ch14-s01-cor13-check.markdown) — Solved
+- [Corollary 14.15. — Definability in standard arithmetic](ch14/s01/GTM037-ch14-s01-cor15-check.markdown) — Solved
+- [Corollary 14.16. — The arithmetical hierarchy](ch14/s01/GTM037-ch14-s01-cor16-check.markdown) — Solved
+- [Corollary 14.20. — Function definitions in R, Q and P](ch14/s01/GTM037-ch14-s01-cor20-check.markdown) — Solved
+- [Corollary 14.21. — Weak definitions in R, Q and P](ch14/s01/GTM037-ch14-s01-cor21-check.markdown) — Solved
+- [Corollary 14.26. — Spectral characterization of recursion](ch14/s01/GTM037-ch14-s01-cor26-check.markdown) — Solved
+- [Exercise 14.27.](ch14/s01/GTM037-ch14-s01-ex27.markdown) — Solved
+- [Exercise 14.28.](ch14/s01/GTM037-ch14-s01-ex28.markdown) — Solved
+- [Exercise 14.29.](ch14/s01/GTM037-ch14-s01-ex29.markdown) — Solved
+- [Exercise 14.30.](ch14/s01/GTM037-ch14-s01-ex30.markdown) — Solved
+- [Exercise 14.31.](ch14/s01/GTM037-ch14-s01-ex31.markdown) — Solved
+- [Exercise 14.32.](ch14/s01/GTM037-ch14-s01-ex32.markdown) — Solved
+- [Exercise 14.33.](ch14/s01/GTM037-ch14-s01-ex33.markdown) — Solved
+- [Exercise 14.34.](ch14/s01/GTM037-ch14-s01-ex34.markdown) — Solved
+- [Lemma 14.14 — The relation case](ch14/s01/GTM037-ch14-s01-lemma14-relations.markdown) — Solved
+- [Lemma 14.23. — Computing a spectrally represented function](ch14/s01/GTM037-ch14-s01-lemma23-check.markdown) — Solved
+- [Lemma 14.24 — Fiber sizes and finite witnesses](ch14/s01/GTM037-ch14-s01-lemma24-fibers.markdown) — Solved
+- [Lemma 14.24 — Satisfaction in a coded fiber (7)](ch14/s01/GTM037-ch14-s01-lemma24-translation.markdown) — Solved
+- [Proposition 14.3. — Strong and weak numeralwise definitions](ch14/s01/GTM037-ch14-s01-prop03-check.markdown) — Solved
+- [Proposition 14.8. — Weak definitions of recursively enumerable sets](ch14/s01/GTM037-ch14-s01-prop08-check.markdown) — Solved
+- [Proposition 14.10 — Axiomatizability and omega-consistency of R](ch14/s01/GTM037-ch14-s01-prop10-check.markdown) — Solved
+- [Proposition 14.18 — Axiomatizations and omega-consistency](ch14/s01/GTM037-ch14-s01-prop18-check.markdown) — Solved
+- [Theorem 14.5 — Recursive decidability of defined relations](ch14/s01/GTM037-ch14-s01-thm05-relations.markdown) — Solved
+- [Theorem 14.11 — Initial functions (I)–(III)](ch14/s01/GTM037-ch14-s01-thm11-base.markdown) — Solved
+- [Theorem 14.11 — Closure under composition (V)](ch14/s01/GTM037-ch14-s01-thm11-composition.markdown) — Solved
+- [Theorem 14.11 — The excess function (IV)](ch14/s01/GTM037-ch14-s01-thm11-exc.markdown) — Solved
+- [Theorem 14.11 — Closure under least inversion (VI)](ch14/s01/GTM037-ch14-s01-thm11-inversion.markdown) — Solved
+- [Theorem 14.19. — Inclusion of the number theories](ch14/s01/GTM037-ch14-s01-thm19-check.markdown) — Solved
+- [Theorem 14.25 — Spectral representations of initial functions](ch14/s01/GTM037-ch14-s01-thm25-base.markdown) — Solved
+- [Theorem 14.25 — Finite witnesses for composition](ch14/s01/GTM037-ch14-s01-thm25-composition.markdown) — Solved
+- [Theorem 14.25 — Spectral representation of excess](ch14/s01/GTM037-ch14-s01-thm25-exc.markdown) — Solved
+- [Theorem 14.25 — Spectral representation of least inversion](ch14/s01/GTM037-ch14-s01-thm25-inversion.markdown) — Solved
+- [Corollary 15.3. — Incompleteness from undecidability](ch15/s01/GTM037-ch15-s01-cor03-check.markdown) — Solved
+- [Corollary 15.4. — Complete undecidable theories](ch15/s01/GTM037-ch15-s01-cor04-check.markdown) — Solved
+- [Definition 15.7 — Effective finite-model obstruction (†)](ch15/s01/GTM037-ch15-s01-def07-dagger.markdown) — Solved
+- [Definition 15.7 — Enumerating finite countermodels (*)](ch15/s01/GTM037-ch15-s01-def07-finite-check.markdown) — Solved
+- [Application following Theorem 15.20 — Incompleteness of P](ch15/s01/GTM037-ch15-s01-peano-incompleteness.markdown) — Solved
+- [Proposition 15.9. — Consequences of inseparability](ch15/s01/GTM037-ch15-s01-prop09-check.markdown) — Solved
+- [Proposition 15.10 — Effective language expansions](ch15/s01/GTM037-ch15-s01-prop10-check.markdown) — Solved
+- [Proposition 15.11. — Finite inseparability passes to subtheories](ch15/s01/GTM037-ch15-s01-prop11-check.markdown) — Solved
+- [Proposition 15.13. — Finite extensions and decidability](ch15/s01/GTM037-ch15-s01-prop13-check.markdown) — Solved
+- [Proposition 15.14. — Combining compatible theories](ch15/s01/GTM037-ch15-s01-prop14-check.markdown) — Solved
+- [Proposition 15.15. — Effective definitional expansions](ch15/s01/GTM037-ch15-s01-prop15-check.markdown) — Solved
+- [Proposition 15.16. — Effective interpretations](ch15/s01/GTM037-ch15-s01-prop16-check.markdown) — Solved
+- [Proposition 15.17. — Finite interpretation guards](ch15/s01/GTM037-ch15-s01-prop17-check.markdown) — Solved
+- [Theorem 15.1 — Craig's axiomatization theorem](ch15/s01/GTM037-ch15-s01-thm01-check.markdown) — Solved
+- [Theorem 15.2. — Deciding a complete recursively axiomatizable theory](ch15/s01/GTM037-ch15-s01-thm02-check.markdown) — Solved
+- [Theorem 15.5. — Effective completion](ch15/s01/GTM037-ch15-s01-thm05-check.markdown) — Solved
+- [Theorem 15.6 — Ershov's characterization](ch15/s01/GTM037-ch15-s01-thm06-check.markdown) — Solved
+- [Theorem 15.8. — Uniform independent sentences](ch15/s01/GTM037-ch15-s01-thm08-check.markdown) — Solved
+- [Theorem 15.18. — Diagonal obstruction to decidability](ch15/s01/GTM037-ch15-s01-thm18-check.markdown) — Solved
+- [Theorem 15.19. — Inseparability of consistent extensions of R](ch15/s01/GTM037-ch15-s01-thm19-check.markdown) — Solved
+- [Theorem 15.20. — Diagonal fixed point](ch15/s01/GTM037-ch15-s01-thm20-check.markdown) — Solved
+- [Theorem 15.21. — Tarski's undefinability theorem](ch15/s01/GTM037-ch15-s01-thm21-check.markdown) — Solved
+- [Exercise 15.22.](ch15/s02/GTM037-ch15-s02-ex22.markdown) — Solved
+- [Exercise 15.23.](ch15/s02/GTM037-ch15-s02-ex23.markdown) — Solved
+- [Exercise 15.24.](ch15/s02/GTM037-ch15-s02-ex24.markdown) — Solved
+- [Exercise 15.25.](ch15/s02/GTM037-ch15-s02-ex25.markdown) — Solved
+- [Exercise 15.26.](ch15/s02/GTM037-ch15-s02-ex26.markdown) — Solved
+- [Exercise 15.27.](ch15/s02/GTM037-ch15-s02-ex27.markdown) — Solved
+- [Exercise 15.28'.](ch15/s02/GTM037-ch15-s02-ex28-prime.markdown) — Solved
+- [Exercise 15.29.](ch15/s02/GTM037-ch15-s02-ex29.markdown) — Solved
+- [Exercise 15.30.](ch15/s02/GTM037-ch15-s02-ex30.markdown) — Solved
+- [Exercise 15.31.](ch15/s02/GTM037-ch15-s02-ex31.markdown) — Solved
+- [Exercise 15.32'.](ch15/s02/GTM037-ch15-s02-ex32-prime.markdown) — Solved
+- [Corollary 16.15. — Adjunction preserves B](ch16/s16/GTM037-ch16-s16-cor15-check.markdown) — Solved
+- [Definition 16.9. — Justification of the first definitional expansion](ch16/s16/GTM037-ch16-s16-def09-check.markdown) — Solved
+- [Definition 16.12. — Difference and Boolean operations](ch16/s16/GTM037-ch16-s16-def12-check.markdown) — Solved
+- [Definition 16.36. — Total addition](ch16/s16/GTM037-ch16-s16-def36-check.markdown) — Solved
+- [Definition 16.45 and Lemma 16.46 — Total multiplication and its zero law](ch16/s16/GTM037-ch16-s16-def45-check.markdown) — Solved
+- [Remark following Theorem 16.2 — Failure of finite inseparability](ch16/s16/GTM037-ch16-s16-finite-inseparability-remark.markdown) — Solved
+- [Lemma 16.3. — Four-square multiplication identity](ch16/s16/GTM037-ch16-s16-lemma03-check.markdown) — Solved
+- [Lemma 16.4. — A small multiple of an odd prime](ch16/s16/GTM037-ch16-s16-lemma04-check.markdown) — Solved
+- [Lemma 16.5. — Four squares for every prime](ch16/s16/GTM037-ch16-s16-lemma05-check.markdown) — Solved
+- [Lemma 16.10. — Downward preservation of J](ch16/s16/GTM037-ch16-s16-lemma10-check.markdown) — Solved
+- [Lemma 16.11. — Adjunction preserves J](ch16/s16/GTM037-ch16-s16-lemma11-check.markdown) — Solved
+- [Lemma 16.13. — Downward preservation of B](ch16/s16/GTM037-ch16-s16-lemma13-check.markdown) — Solved
+- [Lemma 16.14. — Adjunction preserves C](ch16/s16/GTM037-ch16-s16-lemma14-check.markdown) — Solved
+- [Lemma 16.17. — Zero satisfies Ω](ch16/s16/GTM037-ch16-s16-lemma17-check.markdown) — Solved
+- [Lemma 16.18. — Downward preservation of W](ch16/s16/GTM037-ch16-s16-lemma18-check.markdown) — Solved
+- [Lemma 16.19. — Adjoining a greatest element preserves W](ch16/s16/GTM037-ch16-s16-lemma19-check.markdown) — Solved
+- [Lemma 16.20. — Successor and Ω](ch16/s16/GTM037-ch16-s16-lemma20-check.markdown) — Solved
+- [Lemma 16.21. — Injectivity of U under the stated hypotheses](ch16/s16/GTM037-ch16-s16-lemma21-check.markdown) — Solved
+- [Lemma 16.22. — Members of Ω-objects](ch16/s16/GTM037-ch16-s16-lemma22-check.markdown) — Solved
+- [Lemma 16.23. — Existence of a predecessor](ch16/s16/GTM037-ch16-s16-lemma23-check.markdown) — Solved
+- [Lemma 16.29. — Equality of coded ordered pairs](ch16/s16/GTM037-ch16-s16-lemma29-check.markdown) — Solved
+- [Lemma 16.30. — Boolean operations and domains under adjunction](ch16/s16/GTM037-ch16-s16-lemma30-check.markdown) — Solved
+- [Lemma 16.32. — The initial addition graph](ch16/s16/GTM037-ch16-s16-lemma32-check.markdown) — Solved
+- [Lemma 16.33. — Uniqueness of addition values](ch16/s16/GTM037-ch16-s16-lemma33-check.markdown) — Solved
+- [Lemma 16.34. — Extending the addition graph](ch16/s16/GTM037-ch16-s16-lemma34-check.markdown) — Solved
+- [Lemma 16.35. — Restricting the addition graph](ch16/s16/GTM037-ch16-s16-lemma35-check.markdown) — Solved
+- [Lemma 16.37. — The default value lies outside Ω](ch16/s16/GTM037-ch16-s16-lemma37-check.markdown) — Solved
+- [Lemma 16.38. — Addition of zero](ch16/s16/GTM037-ch16-s16-lemma38-check.markdown) — Solved
+- [Lemma 16.39. — Successor recursion for addition](ch16/s16/GTM037-ch16-s16-lemma39-check.markdown) — Solved
+- [Lemma 16.41. — The initial multiplication graph](ch16/s16/GTM037-ch16-s16-lemma41-check.markdown) — Solved
+- [Lemma 16.42. — Uniqueness of multiplication values](ch16/s16/GTM037-ch16-s16-lemma42-check.markdown) — Solved
+- [Lemma 16.43. — Extending the multiplication graph](ch16/s16/GTM037-ch16-s16-lemma43-check.markdown) — Solved
+- [Lemma 16.44. — Restricting the multiplication graph](ch16/s16/GTM037-ch16-s16-lemma44-check.markdown) — Solved
+- [Lemma 16.47. — Successor recursion for multiplication](ch16/s16/GTM037-ch16-s16-lemma47-check.markdown) — Solved
+- [Lemma 16.49. — Finite inseparability](ch16/s16/GTM037-ch16-s16-lemma49-check.markdown) — Solved
+- [Lemma 16.50. — A fixed finite vocabulary](ch16/s16/GTM037-ch16-s16-lemma50-check.markdown) — Solved
+- [Definition 16.24 and Lemmas 16.25–16.27 — Total successor](ch16/s16/GTM037-ch16-s16-successor-check.markdown) — Solved
+- [Theorem 16.1. — Inseparability of the number theories](ch16/s16/GTM037-ch16-s16-thm01-check.markdown) — Solved
+- [Theorem 16.2. — Incompleteness of recursively axiomatizable extensions](ch16/s16/GTM037-ch16-s16-thm02-check.markdown) — Solved
+- [Theorem 16.6 — Lagrange's four-square theorem](ch16/s16/GTM037-ch16-s16-thm06-check.markdown) — Solved
+- [Theorem 16.7. — Inseparability of integer arithmetic](ch16/s16/GTM037-ch16-s16-thm07-check.markdown) — Solved
+- [Theorem 16.48. — Inseparability of the weak set theory S](ch16/s16/GTM037-ch16-s16-thm48-check.markdown) — Solved
+- [Theorem 16.51. — Coding a finite vocabulary in a digraph](ch16/s16/GTM037-ch16-s16-thm51-check.markdown) — Solved
+- [Theorem 16.52. — Higher-arity relations](ch16/s16/GTM037-ch16-s16-thm52-check.markdown) — Solved
+- [Theorem 16.53. — A binary operation](ch16/s16/GTM037-ch16-s16-thm53-check.markdown) — Solved
+- [Theorem 16.54. — Higher-arity operations](ch16/s16/GTM037-ch16-s16-thm54-check.markdown) — Solved
+- [Theorem 16.55. — Symmetric relations](ch16/s16/GTM037-ch16-s16-thm55-check.markdown) — Solved
+- [Theorem 16.56. — Two equivalences](ch16/s16/GTM037-ch16-s16-thm56-check.markdown) — Solved
+- [Theorem 16.57. — Two total unary functions](ch16/s16/GTM037-ch16-s16-thm57-check.markdown) — Solved
+- [Theorem 16.58. — Expanding a two-function language](ch16/s16/GTM037-ch16-s16-thm58-check.markdown) — Solved
+- [Exercise 16.59.](ch16/s17/GTM037-ch16-s17-ex59.markdown) — Solved
+- [Exercise 16.60.](ch16/s17/GTM037-ch16-s17-ex60.markdown) — Solved
+- [Exercise 16.61.](ch16/s17/GTM037-ch16-s17-ex61.markdown) — Partial
+- [Exercise 16.62.](ch16/s17/GTM037-ch16-s17-ex62.markdown) — Solved
+- [Exercise 16.63.](ch16/s17/GTM037-ch16-s17-ex63.markdown) — Solved
+- [Exercise 16.64.](ch16/s17/GTM037-ch16-s17-ex64.markdown) — Solved
+- [Exercise 16.65.](ch16/s17/GTM037-ch16-s17-ex65.markdown) — Solved
+- [Exercise 16.66.](ch16/s17/GTM037-ch16-s17-ex66.markdown) — Solved
+- [Equation (6) — Bounded universal quantification](ch17/s01/GTM037-ch17-s01-bounded-universal-check.markdown) — Solved
+- [Corollary 17.3. — Consistency](ch17/s01/GTM037-ch17-s01-cor03-check.markdown) — Solved
+- [Equation (5) — Symbols for elementary constructions](ch17/s01/GTM037-ch17-s01-elementary-symbols-check.markdown) — Solved
+- [Exercise 17.12.](ch17/s01/GTM037-ch17-s01-ex12.markdown) — Solved
+- [Exercise 17.13.](ch17/s01/GTM037-ch17-s01-ex13.markdown) — Solved
+- [Exercise 17.14.](ch17/s01/GTM037-ch17-s01-ex14.markdown) — Solved
+- [Exercise 17.15.](ch17/s01/GTM037-ch17-s01-ex15.markdown) — Solved
+- [Exercise 17.16.](ch17/s01/GTM037-ch17-s01-ex16.markdown) — Solved
+- [Lemma 17.6. — Evaluation at numerals](ch17/s01/GTM037-ch17-s01-lemma06-check.markdown) — Solved
+- [Lemma 17.7. — Deciding ground relations](ch17/s01/GTM037-ch17-s01-lemma07-check.markdown) — Solved
+- [Lemma 17.8. — Internalizing a theorem](ch17/s01/GTM037-ch17-s01-lemma08-check.markdown) — Solved
+- [Lemma 17.9. — Combining proof codes](ch17/s01/GTM037-ch17-s01-lemma09-check.markdown) — Solved
+- [Lemma 17.10. — Provable evaluation of coded terms](ch17/s01/GTM037-ch17-s01-lemma10-check.markdown) — Solved
+- [Lemma 17.11. — Positive introspection](ch17/s01/GTM037-ch17-s01-lemma11-check.markdown) — Solved
+- [Equation (12) — Coding numerals](ch17/s01/GTM037-ch17-s01-numeral-check.markdown) — Solved
+- [Proposition 17.5. — Definitional expansion and formal sequence coding](ch17/s01/GTM037-ch17-s01-prop05-check.markdown) — Solved
+- [Theorem 17.2 — Löb's theorem](ch17/s01/GTM037-ch17-s01-thm02-check.markdown) — Solved
+- [Corollary 18.10. — The model size bound](ch18/s01/GTM037-ch18-s01-cor10-check.markdown) — Solved
+- [Corollary 18.11. — The countable construction](ch18/s01/GTM037-ch18-s01-cor11-check.markdown) — Solved
+- [Corollary 18.12. — Removing downward closure](ch18/s01/GTM037-ch18-s01-cor12-check.markdown) — Solved
+- [Corollary 18.30. — Sentences in an ultraproduct](ch18/s01/GTM037-ch18-s01-cor30-check.markdown) — Solved
+- [Corollary 18.31. — Common consequences](ch18/s01/GTM037-ch18-s01-cor31-check.markdown) — Solved
+- [Corollary 18.38. — Arbitrarily large ultrapowers](ch18/s01/GTM037-ch18-s01-cor38-check.markdown) — Solved
+- [Exercise 18.39.](ch18/s01/GTM037-ch18-s01-ex39.markdown) — Solved
+- [Exercise 18.40.](ch18/s01/GTM037-ch18-s01-ex40.markdown) — Solved
+- [Exercise 18.41.](ch18/s01/GTM037-ch18-s01-ex41.markdown) — Solved
+- [Exercise 18.42.](ch18/s01/GTM037-ch18-s01-ex42.markdown) — Solved
+- [Exercise 18.43.](ch18/s01/GTM037-ch18-s01-ex43.markdown) — Solved
+- [Exercise 18.44.](ch18/s01/GTM037-ch18-s01-ex44.markdown) — Solved
+- [Exercise 18.45.](ch18/s01/GTM037-ch18-s01-ex45.markdown) — Solved
+- [Exercise 18.46.](ch18/s01/GTM037-ch18-s01-ex46.markdown) — Solved
+- [Exercise 18.47.](ch18/s01/GTM037-ch18-s01-ex47.markdown) — Solved
+- [Lemma 18.7. — Downward closure](ch18/s01/GTM037-ch18-s01-lemma07-check.markdown) — Solved
+- [Definition 18.24. — The principal ultrafilter check](ch18/s01/GTM037-ch18-s01-principal-check.markdown) — Solved
+- [Proposition 18.2. — Moving negation inward](ch18/s01/GTM037-ch18-s01-prop02-check.markdown) — Solved
+- [Proposition 18.5. — Formal consistency as a consistency family](ch18/s01/GTM037-ch18-s01-prop05-check.markdown) — Solved
+- [Proposition 18.6. — Models whose elements have names](ch18/s01/GTM037-ch18-s01-prop06-check.markdown) — Solved
+- [Proposition 18.14. — Evaluation in products](ch18/s01/GTM037-ch18-s01-prop14-check.markdown) — Solved
+- [Proposition 18.16. — Elementary filter properties](ch18/s01/GTM037-ch18-s01-prop16-check.markdown) — Solved
+- [Proposition 18.17. — Characterizations of ultrafilters](ch18/s01/GTM037-ch18-s01-prop17-check.markdown) — Solved
+- [Proposition 18.18. — Extending a family to an ultrafilter](ch18/s01/GTM037-ch18-s01-prop18-check.markdown) — Solved
+- [Proposition 18.20. — Compatibility with the ultrafilter quotient](ch18/s01/GTM037-ch18-s01-prop20-check.markdown) — Solved
+- [Proposition 18.23. — Invariance under isomorphism](ch18/s01/GTM037-ch18-s01-prop23-check.markdown) — Solved
+- [Proposition 18.25. — Ultrafilters on finite sets](ch18/s01/GTM037-ch18-s01-prop25-check.markdown) — Solved
+- [Proposition 18.26. — Free ultrafilters](ch18/s01/GTM037-ch18-s01-prop26-check.markdown) — Solved
+- [Proposition 18.27. — A principal ultraproduct](ch18/s01/GTM037-ch18-s01-prop27-check.markdown) — Solved
+- [Proposition 18.28. — Reducts commute with ultraproducts](ch18/s01/GTM037-ch18-s01-prop28-check.markdown) — Solved
+- [Proposition 18.32. — Fixed finite cardinality](ch18/s01/GTM037-ch18-s01-prop32-check.markdown) — Solved
+- [Proposition 18.33. — Finite ultraproducts](ch18/s01/GTM037-ch18-s01-prop33-check.markdown) — Solved
+- [Proposition 18.35. — The number of finite subsets](ch18/s01/GTM037-ch18-s01-prop35-check.markdown) — Solved
+- [Proposition 18.36. — Existence of regular ultrafilters](ch18/s01/GTM037-ch18-s01-prop36-check.markdown) — Solved
+- [Theorem 18.9. — Model existence and the omitted closure checks](ch18/s01/GTM037-ch18-s01-thm09-check.markdown) — Solved
+- [Theorem 18.29. — Truth in an ultraproduct](ch18/s01/GTM037-ch18-s01-thm29-check.markdown) — Solved
+- [Theorem 18.37. — Large regular ultrapowers](ch18/s01/GTM037-ch18-s01-thm37-check.markdown) — Solved
+- [Corollary 19.15. — Elementary substructures are substructures](ch19/s01/GTM037-ch19-s01-cor15-check.markdown) — Solved
+- [Corollary 19.18. — A small model](ch19/s01/GTM037-ch19-s01-cor18-check.markdown) — Solved
+- [Corollary 19.19. — Countable countermodels](ch19/s01/GTM037-ch19-s01-cor19-check.markdown) — Solved
+- [Corollary 19.25. — Models in prescribed large cardinalities](ch19/s01/GTM037-ch19-s01-cor25-check.markdown) — Solved
+- [Corollary 19.26. — Infinite models of one sentence](ch19/s01/GTM037-ch19-s01-cor26-check.markdown) — Solved
+- [Corollary 19.30. — The first-order Hanf number](ch19/s01/GTM037-ch19-s01-cor30-check.markdown) — Solved
+- [Theorem 19.13 — Direct construction of a discrete extension](ch19/s01/GTM037-ch19-s01-discrete-order-check.markdown) — Solved
+- [Exercise 19.37.](ch19/s01/GTM037-ch19-s01-ex37.markdown) — Solved
+- [Exercise 19.38.*](ch19/s01/GTM037-ch19-s01-ex38.markdown) — Solved
+- [Exercise 19.39.](ch19/s01/GTM037-ch19-s01-ex39.markdown) — Solved
+- [Exercise 19.40.*](ch19/s01/GTM037-ch19-s01-ex40.markdown) — Solved
+- [Exercise 19.41.](ch19/s01/GTM037-ch19-s01-ex41.markdown) — Solved
+- [Exercise 19.42.](ch19/s01/GTM037-ch19-s01-ex42.markdown) — Solved
+- [Exercise 19.43.](ch19/s01/GTM037-ch19-s01-ex43.markdown) — Solved
+- [Exercise 19.44.](ch19/s01/GTM037-ch19-s01-ex44.markdown) — Solved
+- [Exercise 19.45.](ch19/s01/GTM037-ch19-s01-ex45.markdown) — Solved
+- [Exercise 19.46.](ch19/s01/GTM037-ch19-s01-ex46.markdown) — Solved
+- [Exercise 19.47.](ch19/s01/GTM037-ch19-s01-ex47.markdown) — Solved
+- [Exercise 19.48.](ch19/s01/GTM037-ch19-s01-ex48.markdown) — Solved
+- [Exercise 19.49.](ch19/s01/GTM037-ch19-s01-ex49.markdown) — Solved
+- [Exercise 19.50.](ch19/s01/GTM037-ch19-s01-ex50.markdown) — Solved
+- [Proposition 19.2. — Completeness and elementary equivalence](ch19/s01/GTM037-ch19-s01-prop02-check.markdown) — Solved
+- [Proposition 19.3. — Elementary equivalence of ultraproducts](ch19/s01/GTM037-ch19-s01-prop03-check.markdown) — Solved
+- [Proposition 19.5. — Terms in a substructure](ch19/s01/GTM037-ch19-s01-prop05-check.markdown) — Solved
+- [Proposition 19.6. — Images of embeddings](ch19/s01/GTM037-ch19-s01-prop06-check.markdown) — Solved
+- [Proposition 19.7. — Replacing an embedding by inclusion](ch19/s01/GTM037-ch19-s01-prop07-check.markdown) — Solved
+- [Proposition 19.9. — An embedding realizes the diagram](ch19/s01/GTM037-ch19-s01-prop09-check.markdown) — Solved
+- [Proposition 19.10. — Recovering an embedding from the diagram](ch19/s01/GTM037-ch19-s01-prop10-check.markdown) — Solved
+- [Proposition 19.12. — Size of a generated substructure](ch19/s01/GTM037-ch19-s01-prop12-check.markdown) — Solved
+- [Proposition 19.16. — The existential witness criterion](ch19/s01/GTM037-ch19-s01-prop16-check.markdown) — Solved
+- [Proposition 19.20. — Substructures closed under Skolem functions](ch19/s01/GTM037-ch19-s01-prop20-check.markdown) — Solved
+- [Proposition 19.22. — Replacing an elementary embedding by inclusion](ch19/s01/GTM037-ch19-s01-prop22-check.markdown) — Solved
+- [Proposition 19.23. — The diagonal elementary embedding](ch19/s01/GTM037-ch19-s01-prop23-check.markdown) — Solved
+- [Proposition 19.32. — Elementary extensions realize the elementary diagram](ch19/s01/GTM037-ch19-s01-prop32-check.markdown) — Solved
+- [Proposition 19.33. — Elementary embeddings from elementary diagrams](ch19/s01/GTM037-ch19-s01-prop33-check.markdown) — Solved
+- [Proposition 19.35. — Directed unions of structures](ch19/s01/GTM037-ch19-s01-prop35-check.markdown) — Solved
+- [Theorem 19.13 — Henkin's embedding theorem](ch19/s01/GTM037-ch19-s01-thm13-check.markdown) — Solved
+- [Theorem 19.17 — Downward Löwenheim–Skolem](ch19/s01/GTM037-ch19-s01-thm17-check.markdown) — Solved
+- [Theorem 19.24 — Upward Löwenheim–Skolem](ch19/s01/GTM037-ch19-s01-thm24-check.markdown) — Solved
+- [Theorem 19.28. — Existence of a Hanf bound](ch19/s01/GTM037-ch19-s01-thm28-check.markdown) — Solved
+- [Theorem 19.36 — Tarski's elementary union theorem](ch19/s01/GTM037-ch19-s01-thm36-check.markdown) — Solved
+- [Corollary 20.6. — Limits of sums and products](ch20/s01/GTM037-ch20-s01-cor06-check.markdown) — Solved
+- [Exercise 20.13.](ch20/s01/GTM037-ch20-s01-ex13.markdown) — Solved
+- [Exercise 20.14.](ch20/s01/GTM037-ch20-s01-ex14.markdown) — Solved
+- [Exercise 20.15.](ch20/s01/GTM037-ch20-s01-ex15.markdown) — Solved
+- [Exercise 20.16.*](ch20/s01/GTM037-ch20-s01-ex16.markdown) — Solved
+- [Exercise 20.17.](ch20/s01/GTM037-ch20-s01-ex17.markdown) — Solved
+- [Exercise 20.18.](ch20/s01/GTM037-ch20-s01-ex18.markdown) — Solved
+- [Exercise 20.19.](ch20/s01/GTM037-ch20-s01-ex19.markdown) — Solved
+- [Exercise 20.20.](ch20/s01/GTM037-ch20-s01-ex20.markdown) — Solved
+- [Finite hyperreals and infinitesimal differences](ch20/s01/GTM037-ch20-s01-finite-ring-check.markdown) — Solved
+- [Lemma 20.11. — Boundedness on a closed interval](ch20/s01/GTM037-ch20-s01-lemma11-check.markdown) — Solved
+- [The ordering S' — Verification of the construction](ch20/s01/GTM037-ch20-s01-order-check.markdown) — Solved
+- [Properties of primes in the hypernaturals](ch20/s01/GTM037-ch20-s01-primes-check.markdown) — Solved
+- [Proposition 20.1. — An infinite hypernatural](ch20/s01/GTM037-ch20-s01-prop01-check.markdown) — Solved
+- [Proposition 20.2. — The order of the hypernaturals](ch20/s01/GTM037-ch20-s01-prop02-check.markdown) — Solved
+- [Proposition 20.3. — Twin primes and infinite primes](ch20/s01/GTM037-ch20-s01-prop03-check.markdown) — Solved
+- [Proposition 20.4. — Existence and uniqueness of the standard part](ch20/s01/GTM037-ch20-s01-prop04-check.markdown) — Solved
+- [Proposition 20.5. — Convergence at infinite indices](ch20/s01/GTM037-ch20-s01-prop05-check.markdown) — Solved
+- [Proposition 20.7 — Bolzano–Weierstrass](ch20/s01/GTM037-ch20-s01-prop07-check.markdown) — Solved
+- [Proposition 20.8. — Bounded sequences](ch20/s01/GTM037-ch20-s01-prop08-check.markdown) — Solved
+- [Proposition 20.9. — Continuity and infinitesimal closeness](ch20/s01/GTM037-ch20-s01-prop09-check.markdown) — Solved
+- [Proposition 20.10. — The intermediate value theorem](ch20/s01/GTM037-ch20-s01-prop10-check.markdown) — Solved
+- [Proposition 20.12. — Attainment of a maximum](ch20/s01/GTM037-ch20-s01-prop12-check.markdown) — Solved
+- [Reciprocals of infinite hyperreals](ch20/s01/GTM037-ch20-s01-reciprocal-check.markdown) — Solved
+- [The two nonstandard interpretations of a sequence](ch20/s01/GTM037-ch20-s01-sequence-check.markdown) — Solved
+- [Corollary 21.2. — Categoricity implies completeness](ch21/s01/GTM037-ch21-s01-cor02-check.markdown) — Solved
+- [Corollary 21.6. — Dense linear orders without endpoints](ch21/s01/GTM037-ch21-s01-cor06-check.markdown) — Solved
+- [Corollary 21.13. — The finite-parameter automorphism criterion](ch21/s01/GTM037-ch21-s01-cor13-check.markdown) — Solved
+- [Definition 21.33 — Atomic Boolean algebras and the atom predicate](ch21/s01/GTM037-ch21-s01-def33-check.markdown) — Solved
+- [Exercise 21.37.](ch21/s01/GTM037-ch21-s01-ex37.markdown) — Solved
+- [Exercise 21.38.](ch21/s01/GTM037-ch21-s01-ex38.markdown) — Solved
+- [Exercise 21.39.](ch21/s01/GTM037-ch21-s01-ex39.markdown) — Solved
+- [Exercise 21.40.](ch21/s01/GTM037-ch21-s01-ex40.markdown) — Solved
+- [Exercise 21.41.](ch21/s01/GTM037-ch21-s01-ex41.markdown) — Solved
+- [Exercise 21.42.](ch21/s01/GTM037-ch21-s01-ex42.markdown) — Solved
+- [Exercise 21.43.](ch21/s01/GTM037-ch21-s01-ex43.markdown) — Solved
+- [Exercise 21.44.](ch21/s01/GTM037-ch21-s01-ex44.markdown) — Solved
+- [Exercise 21.45.](ch21/s01/GTM037-ch21-s01-ex45.markdown) — Solved
+- [Exercise 21.46.](ch21/s01/GTM037-ch21-s01-ex46.markdown) — Solved
+- [Exercise 21.47.](ch21/s01/GTM037-ch21-s01-ex47.markdown) — Solved
+- [Exercise 21.48.](ch21/s01/GTM037-ch21-s01-ex48.markdown) — Solved
+- [Lemma 21.15 — Counting basic equivalence structures](ch21/s01/GTM037-ch21-s01-lemma15-check.markdown) — Solved
+- [Lemma 21.16. — Truncating individual equivalence classes](ch21/s01/GTM037-ch21-s01-lemma16-check.markdown) — Solved
+- [Lemma 21.17. — Truncating the number of equivalence classes](ch21/s01/GTM037-ch21-s01-lemma17-check.markdown) — Solved
+- [Lemma 21.18. — Reduction to a basic model](ch21/s01/GTM037-ch21-s01-lemma18-check.markdown) — Solved
+- [Lemma 21.24. — Extracting a finite existential condition](ch21/s01/GTM037-ch21-s01-lemma24-check.markdown) — Solved
+- [Lemma 21.25. — Adjoining constants preserves model completeness](ch21/s01/GTM037-ch21-s01-lemma25-check.markdown) — Solved
+- [Lemma 21.35. — A transcendental element's cut determines the order](ch21/s01/GTM037-ch21-s01-lemma35-check.markdown) — Solved
+- [Proposition 21.12. — Automorphisms and bounded-variable elementarity](ch21/s01/GTM037-ch21-s01-prop12-check.markdown) — Solved
+- [Proposition 21.21. — Universal normal form](ch21/s01/GTM037-ch21-s01-prop21-check.markdown) — Solved
+- [Proposition 21.22. — Existential normal form](ch21/s01/GTM037-ch21-s01-prop22-check.markdown) — Solved
+- [Proposition 21.23. — Preservation under substructures and extensions](ch21/s01/GTM037-ch21-s01-prop23-check.markdown) — Solved
+- [Proposition 21.29. — A prime model and completeness](ch21/s01/GTM037-ch21-s01-prop29-check.markdown) — Solved
+- [Proposition 21.31. — Joint extensions and completeness](ch21/s01/GTM037-ch21-s01-prop31-check.markdown) — Solved
+- [Theorem 21.3. — Unrestricted categoricity](ch21/s01/GTM037-ch21-s01-thm03-check.markdown) — Solved
+- [Theorem 21.4 — The Łoś–Vaught test](ch21/s01/GTM037-ch21-s01-thm04-check.markdown) — Solved
+- [Theorem 21.5 — Cantor's theorem on countable dense orders](ch21/s01/GTM037-ch21-s01-thm05-check.markdown) — Solved
+- [Theorem 21.7. — Nontrivial atomless Boolean algebras](ch21/s01/GTM037-ch21-s01-thm07-check.markdown) — Solved
+- [Theorem 21.8. — Divisible torsion-free Abelian groups](ch21/s01/GTM037-ch21-s01-thm08-check.markdown) — Solved
+- [Theorem 21.9. — Algebraically closed fields of fixed characteristic](ch21/s01/GTM037-ch21-s01-thm09-check.markdown) — Solved
+- [Theorem 21.10. — Infinite vector spaces over a fixed field](ch21/s01/GTM037-ch21-s01-thm10-check.markdown) — Solved
+- [Theorem 21.19. — Deciding the theory of one equivalence relation](ch21/s01/GTM037-ch21-s01-thm19-check.markdown) — Solved
+- [Theorem 21.27. — Equivalent forms of model completeness](ch21/s01/GTM037-ch21-s01-thm27-check.markdown) — Solved
+- [Theorem 21.32. — An embedding criterion for completeness](ch21/s01/GTM037-ch21-s01-thm32-check.markdown) — Solved
+- [Theorem 21.34. — Infinite atomic Boolean algebras](ch21/s01/GTM037-ch21-s01-thm34-check.markdown) — Solved
+- [Theorem 21.36. — Real-closed ordered fields](ch21/s01/GTM037-ch21-s01-thm36-check.markdown) — Solved
+- [Exercise 22.10.](ch22/s01/GTM037-ch22-s01-ex10.markdown) — Solved
+- [Exercise 22.11.](ch22/s01/GTM037-ch22-s01-ex11.markdown) — Solved
+- [Exercise 22.12.](ch22/s01/GTM037-ch22-s01-ex12.markdown) — Solved
+- [Exercise 22.13.](ch22/s01/GTM037-ch22-s01-ex13.markdown) — Solved
+- [Exercise 22.14.](ch22/s01/GTM037-ch22-s01-ex14.markdown) — Solved
+- [Exercise 22.15.](ch22/s01/GTM037-ch22-s01-ex15.markdown) — Solved
+- [Exercise 22.16.](ch22/s01/GTM037-ch22-s01-ex16.markdown) — Solved
+- [Exercise 22.17.](ch22/s01/GTM037-ch22-s01-ex17.markdown) — Solved
+- [Exercise 22.18.](ch22/s01/GTM037-ch22-s01-ex18.markdown) — Solved
+- [Exercise 22.19.](ch22/s01/GTM037-ch22-s01-ex19.markdown) — Solved
+- [Lemma 22.6. — Independent axioms in a countable language](ch22/s01/GTM037-ch22-s01-lemma06-check.markdown) — Solved
+- [Lemma 22.7. — Combining axioms with independent members](ch22/s01/GTM037-ch22-s01-lemma07-check.markdown) — Solved
+- [Lemma 22.8. — Independent axioms from a symbol condition](ch22/s01/GTM037-ch22-s01-lemma08-check.markdown) — Solved
+- [Equation (1) — Deriving Craig interpolation from Robinson consistency](ch22/s01/GTM037-ch22-s01-robinson-interpolation-check.markdown) — Solved
+- [Theorem 22.1 — Craig interpolation and the consistency-family checks](ch22/s01/GTM037-ch22-s01-thm01-check.markdown) — Solved
+- [Theorem 22.2 — Robinson's consistency theorem](ch22/s01/GTM037-ch22-s01-thm02-check.markdown) — Solved
+- [Theorem 22.3 — Padoa's method](ch22/s01/GTM037-ch22-s01-thm03-check.markdown) — Solved
+- [Theorem 22.4 — Beth's definability theorem](ch22/s01/GTM037-ch22-s01-thm04-check.markdown) — Solved
+- [Theorem 22.9. — Reznikoff's independent axiomatization theorem](ch22/s01/GTM037-ch22-s01-thm09-check.markdown) — Solved
+- [Corollary 23.7. — Closure under arbitrary products](ch23/s01/GTM037-ch23-s01-cor07-check.markdown) — Solved
+- [Corollary 23.10. — A maximal atomless part and infinitely many atoms](ch23/s01/GTM037-ch23-s01-cor10-check.markdown) — Solved
+- [Corollary 23.11. — Testing all powers by finite powers](ch23/s01/GTM037-ch23-s01-cor11-check.markdown) — Solved
+- [Definition 23.1. — Direct products as generalized products](ch23/s01/GTM037-ch23-s01-def01-check.markdown) — Solved
+- [Exercise 23.12.](ch23/s01/GTM037-ch23-s01-ex12.markdown) — Solved
+- [Exercise 23.13.](ch23/s01/GTM037-ch23-s01-ex13.markdown) — Solved
+- [Exercise 23.14.](ch23/s01/GTM037-ch23-s01-ex14.markdown) — Solved
+- [Exercise 23.15.](ch23/s01/GTM037-ch23-s01-ex15.markdown) — Solved
+- [Exercise 23.16 — Skolem's multiplicative arithmetic](ch23/s01/GTM037-ch23-s01-ex16.markdown) — Solved
+- [Exercise 23.17.](ch23/s01/GTM037-ch23-s01-ex17.markdown) — Solved
+- [Exercise 23.18.](ch23/s01/GTM037-ch23-s01-ex18.markdown) — Solved
+- [Exercise 23.19.](ch23/s01/GTM037-ch23-s01-ex19.markdown) — Solved
+- [Lemma 23.2. — Partitioning factor formulas](ch23/s01/GTM037-ch23-s01-lemma02-check.markdown) — Solved
+- [Theorem 23.3 — Feferman–Vaught reduction](ch23/s01/GTM037-ch23-s01-thm03-check.markdown) — Solved
+- [Theorem 23.4. — Elementary equivalence of direct products](ch23/s01/GTM037-ch23-s01-thm04-check.markdown) — Solved
+- [Theorem 23.5. — Powers over different index sets](ch23/s01/GTM037-ch23-s01-thm05-check.markdown) — Solved
+- [Theorem 23.6 — Vaught's finite-product criterion](ch23/s01/GTM037-ch23-s01-thm06-check.markdown) — Solved
+- [Theorem 23.8. — Decidability of a direct power](ch23/s01/GTM037-ch23-s01-thm08-check.markdown) — Solved
+- [Theorem 23.9. — Deciding the theory of a product class](ch23/s01/GTM037-ch23-s01-thm09-check.markdown) — Solved
+- [Definition 24.3. — Injective homomorphisms in relational languages](ch24/s01/GTM037-ch24-s01-def03-check.markdown) — Solved
+- [Exercise 24.24.* — The eighteen operator sequences](ch24/s01/GTM037-ch24-s01-ex24.markdown) — Solved
+- [Exercise 24.25. — SH and HS](ch24/s01/GTM037-ch24-s01-ex25.markdown) — Solved
+- [Exercise 24.26. — PS and SP](ch24/s01/GTM037-ch24-s01-ex26.markdown) — Solved
+- [Exercise 24.27. — PH and HP](ch24/s01/GTM037-ch24-s01-ex27.markdown) — Solved
+- [Exercise 24.28. — Absolutely valid equations](ch24/s01/GTM037-ch24-s01-ex28.markdown) — Solved
+- [Exercise 24.29. — A single generating algebra](ch24/s01/GTM037-ch24-s01-ex29.markdown) — Solved
+- [Exercise 24.30. — Necessity of all three operators](ch24/s01/GTM037-ch24-s01-ex30.markdown) — Solved
+- [Exercise 24.31. — Subdirect products](ch24/s01/GTM037-ch24-s01-ex31.markdown) — Solved
+- [Exercise 24.32. — Replacing arbitrary products](ch24/s01/GTM037-ch24-s01-ex32.markdown) — Solved
+- [Exercise 24.33. — Relative equational preservation](ch24/s01/GTM037-ch24-s01-ex33.markdown) — Solved
+- [Lemma 24.2. — Subalgebras and products of a variety](ch24/s01/GTM037-ch24-s01-lemma02-check.markdown) — Solved
+- [Lemma 24.18. — Derived rules for equations](ch24/s01/GTM037-ch24-s01-lemma18-check.markdown) — Solved
+- [Lemma 24.20. — Separating free algebra elements](ch24/s01/GTM037-ch24-s01-lemma20-check.markdown) — Solved
+- [Lemma 24.21. — From finitely generated substructures to the whole structure](ch24/s01/GTM037-ch24-s01-lemma21-check.markdown) — Solved
+- [Proposition 24.4. — Homomorphisms commute with term evaluation](ch24/s01/GTM037-ch24-s01-prop04-check.markdown) — Solved
+- [Proposition 24.5. — Product projections](ch24/s01/GTM037-ch24-s01-prop05-check.markdown) — Solved
+- [Proposition 24.7. — Congruences, kernels and quotient algebras](ch24/s01/GTM037-ch24-s01-prop07-check.markdown) — Solved
+- [Proposition 24.9. — Homomorphic images of varieties](ch24/s01/GTM037-ch24-s01-prop09-check.markdown) — Solved
+- [Proposition 24.10 — Interchanging closure operators](ch24/s01/GTM037-ch24-s01-prop10-check.markdown) — Solved
+- [Proposition 24.11. — Closure under HSP](ch24/s01/GTM037-ch24-s01-prop11-check.markdown) — Solved
+- [Proposition 24.13. — Evaluation is a homomorphism](ch24/s01/GTM037-ch24-s01-prop13-check.markdown) — Solved
+- [Proposition 24.15. — The semantic congruence](ch24/s01/GTM037-ch24-s01-prop15-check.markdown) — Solved
+- [Proposition 24.16. — Uniqueness of evaluation](ch24/s01/GTM037-ch24-s01-prop16-check.markdown) — Solved
+- [Theorem 24.19 — Equational completeness](ch24/s01/GTM037-ch24-s01-thm19-check.markdown) — Solved
+- [Theorem 24.22 — Birkhoff's theorem](ch24/s01/GTM037-ch24-s01-thm22-check.markdown) — Solved
+- [Theorem 24.23. — A finite conjunction of identities](ch24/s01/GTM037-ch24-s01-thm23-check.markdown) — Solved
+- [Corollary 25.5, application 1. — Semigroups embeddable in groups](ch25/s01/GTM037-ch25-s01-cor05-app01.markdown) — Solved
+- [Corollary 25.5, application 2. — Orderable rings](ch25/s01/GTM037-ch25-s01-cor05-app02.markdown) — Solved
+- [Corollary 25.5, application 3. — Rings embeddable in fields](ch25/s01/GTM037-ch25-s01-cor05-app03.markdown) — Solved
+- [Corollary 25.5, application 4. — Embeddings into linear orders](ch25/s01/GTM037-ch25-s01-cor05-app04.markdown) — Solved
+- [Corollary 25.5. — Substructures of reducts](ch25/s01/GTM037-ch25-s01-cor05-check.markdown) — Solved
+- [Application of 25.8 — Relation systems](ch25/s01/GTM037-ch25-s01-cor08-app01.markdown) — Solved
+- [Corollary 25.8. — Universal classes from relativized reducts](ch25/s01/GTM037-ch25-s01-cor08-check.markdown) — Solved
+- [Corollary 25.9. — Elementary classes closed under substructures](ch25/s01/GTM037-ch25-s01-cor09-check.markdown) — Solved
+- [Corollary 25.10. — Relative preservation under substructures](ch25/s01/GTM037-ch25-s01-cor10-check.markdown) — Solved
+- [Definition 25.12. — Horn clauses and varieties](ch25/s01/GTM037-ch25-s01-def12-check.markdown) — Solved
+- [Proposition 25.3. — Ultraproducts of substructures](ch25/s01/GTM037-ch25-s01-prop03-check.markdown) — Solved
+- [Proposition 25.7. — Relativization commutes with ultraproducts](ch25/s01/GTM037-ch25-s01-prop07-check.markdown) — Solved
+- [Theorem 25.2 — Universal classes](ch25/s01/GTM037-ch25-s01-thm02-check.markdown) — Solved
+- [Theorem 25.11 — Tarski's finite-substructure criterion](ch25/s01/GTM037-ch25-s01-thm11-check.markdown) — Solved
+- [Theorem 25.13. — Characterization of quasivarieties](ch25/s01/GTM037-ch25-s01-thm13-check.markdown) — Solved
+- [Theorem 25.14. — Relative universal Horn preservation](ch25/s01/GTM037-ch25-s01-thm14-check.markdown) — Solved
+- [Corollary 25.17. — Relative directed-union preservation](ch25/s02/GTM037-ch25-s02-cor17-check.markdown) — Solved
+- [Theorem 25.16 — Directed unions and universal-existential axioms](ch25/s02/GTM037-ch25-s02-thm16-check.markdown) — Solved
+- [Theorem 25.16, step (7) — The next extension](ch25/s02/GTM037-ch25-s02-thm16-step07.markdown) — Solved
+- [Corollary 25.23. — Relative positive preservation](ch25/s03/GTM037-ch25-s03-cor23-check.markdown) — Solved
+- [Lemma 25.19. — Extending the target of a positive map](ch25/s03/GTM037-ch25-s03-lemma19-check.markdown) — Solved
+- [Lemma 25.20. — Extending the source of a positive map](ch25/s03/GTM037-ch25-s03-lemma20-check.markdown) — Solved
+- [Lemma 25.21. — Realizing the required positive theory](ch25/s03/GTM037-ch25-s03-lemma21-check.markdown) — Solved
+- [Theorem 25.22 — Positive axioms and surjective homomorphisms](ch25/s03/GTM037-ch25-s03-thm22-check.markdown) — Solved
+- [Theorem 25.22, assertion (1) — Positive formulas with assignments](ch25/s03/GTM037-ch25-s03-thm22-step01.markdown) — Solved
+- [Exercise 25.24. — Universal closure of a class](ch25/s04/GTM037-ch25-s04-ex24.markdown) — Solved
+- [Exercise 25.25. — One universal axiom](ch25/s04/GTM037-ch25-s04-ex25.markdown) — Solved
+- [Exercise 25.26. — Composition of partial injections](ch25/s04/GTM037-ch25-s04-ex26.markdown) — Solved
+- [Exercise 25.27. — Strictly increasing successor orbits](ch25/s04/GTM037-ch25-s04-ex27.markdown) — Solved
+- [Exercise 25.28. — Embedding into a reduct](ch25/s04/GTM037-ch25-s04-ex28.markdown) — Solved
+- [Exercise 25.29. — Torsion abelian groups and finite substructures](ch25/s04/GTM037-ch25-s04-ex29.markdown) — Solved
+- [Exercise 25.30. — Products of an elementary class](ch25/s04/GTM037-ch25-s04-ex30.markdown) — Solved
+- [Exercise 25.31. — Rings without nonzero idempotents](ch25/s04/GTM037-ch25-s04-ex31.markdown) — Solved
+- [Exercise 25.32. — A universal class outside the quasivarieties](ch25/s04/GTM037-ch25-s04-ex32.markdown) — Solved
+- [Exercise 25.33. — An increasing chain of equivalent structures](ch25/s04/GTM037-ch25-s04-ex33.markdown) — Solved
+- [Exercise 25.34. — Universal-existential Horn axioms](ch25/s04/GTM037-ch25-s04-ex34.markdown) — Solved
+- [Exercise 25.35. — Interpolation with signs](ch25/s04/GTM037-ch25-s04-ex35.markdown) — Solved
+- [Exercise 25.36. — Axiomatization by a disjunction-closed fragment](ch25/s04/GTM037-ch25-s04-ex36.markdown) — Solved
+- [Corollary 26.3. — Characterizing elementary classes](ch26/GTM037-ch26-cor03-check.markdown) — Solved
+- [Definition 26.6 — Finite tests and the initial sequence](ch26/GTM037-ch26-def06-check.markdown) — Solved
+- [Definition 26.16. — Comparing ordinal gaps](ch26/GTM037-ch26-def16-check.markdown) — Solved
+- [Definition 26.19 — First-order logic as a general logic](ch26/GTM037-ch26-def19-check.markdown) — Solved
+- [Definition 26.25(iii) — Effective first-order syntax](ch26/GTM037-ch26-def25-check.markdown) — Solved
+- [Definition 26.25(ii) — Effective disjunction](ch26/GTM037-ch26-def25-union-check.markdown) — Solved
+- [Definition 26.32. — The first exponent increasing a cardinal](ch26/GTM037-ch26-def32-check.markdown) — Solved
+- [Definition 26.33. — Positive sets and proper filters](ch26/GTM037-ch26-def33-check.markdown) — Solved
+- [Exercise 26.44. — Elementary-equivalence closure of a compact class](ch26/GTM037-ch26-ex44.markdown) — Solved
+- [Exercise 26.45. — Elementary substructures of ultraproducts](ch26/GTM037-ch26-ex45.markdown) — Solved
+- [Exercise 26.46. — Elementary embeddings into ultrapowers](ch26/GTM037-ch26-ex46.markdown) — Solved
+- [Exercise 26.47. — Failure of the converse to finite equivalence](ch26/GTM037-ch26-ex47.markdown) — Solved
+- [Exercise 26.48. — Two discrete orders with the same theory](ch26/GTM037-ch26-ex48.markdown) — Solved
+- [Exercise 26.49. — Independence of the general-logic axioms](ch26/GTM037-ch26-ex49.markdown) — Solved
+- [Exercise 26.50. — A common ultraproduct](ch26/GTM037-ch26-ex50.markdown) — Solved
+- [Exercise 26.51. — Elementary closure and both sides of a partition](ch26/GTM037-ch26-ex51.markdown) — Solved
+- [Exercise 26.52. — Finite axiomatizability and ultraproducts](ch26/GTM037-ch26-ex52.markdown) — Solved
+- [Exercise 26.53. — General logics preserving ultraproducts](ch26/GTM037-ch26-ex53.markdown) — Solved
+- [Exercise 26.54. — First-order separation](ch26/GTM037-ch26-ex54.markdown) — Solved
+- [Exercise 26.55. — Craig interpolation by separation](ch26/GTM037-ch26-ex55.markdown) — Solved
+- [Lemma 26.5. — Quantifier prefixes and finite equivalence](ch26/GTM037-ch26-lemma05-check.markdown) — Solved
+- [Lemma 26.7. — Building a finite back-and-forth sequence](ch26/GTM037-ch26-lemma07-check.markdown) — Solved
+- [Lemma 26.8. — From sequences to finite equivalence](ch26/GTM037-ch26-lemma08-check.markdown) — Solved
+- [Lemma 26.10. — Partial isomorphisms from tuple pairs](ch26/GTM037-ch26-lemma10-check.markdown) — Solved
+- [Lemma 26.12. — A strategy from a system of partial isomorphisms](ch26/GTM037-ch26-lemma12-check.markdown) — Solved
+- [Lemma 26.13. — A winning game transfers prenex sentences](ch26/GTM037-ch26-lemma13-check.markdown) — Solved
+- [Lemma 26.15. — What first-order order theory detects about ordinals](ch26/GTM037-ch26-lemma15-check.markdown) — Solved
+- [Lemma 26.15 — Exact ordinal distances](ch26/GTM037-ch26-lemma15-distance-check.markdown) — Solved
+- [Lemma 26.15, assertion (4) — Defining divisibility of intervals](ch26/GTM037-ch26-lemma15-step04.markdown) — Solved
+- [Lemma 26.17. — Splitting corresponding ordinal intervals](ch26/GTM037-ch26-lemma17-check.markdown) — Solved
+- [Lemma 26.20. — Countable back-and-forth](ch26/GTM037-ch26-lemma20-check.markdown) — Solved
+- [Lemma 26.21. — Finite tests cannot separate the classes](ch26/GTM037-ch26-lemma21-check.markdown) — Solved
+- [Lemma 26.22. — Coding arbitrarily long finite back-and-forth sequences](ch26/GTM037-ch26-lemma22-check.markdown) — Solved
+- [Lemma 26.23. — The finite discrepancy case](ch26/GTM037-ch26-lemma23-check.markdown) — Solved
+- [Lemma 26.34. — A large independent family](ch26/GTM037-ch26-lemma34-check.markdown) — Solved
+- [Lemma 26.35. — Monotonicity of consistency](ch26/GTM037-ch26-lemma35-check.markdown) — Solved
+- [Lemma 26.36. — Limit stages of the construction](ch26/GTM037-ch26-lemma36-check.markdown) — Solved
+- [Lemma 26.37. — Adjoining finitely many bounded functions](ch26/GTM037-ch26-lemma37-check.markdown) — Solved
+- [Lemma 26.38. — Adjoining a bounded family](ch26/GTM037-ch26-lemma38-check.markdown) — Solved
+- [Lemma 26.39. — Deciding one subset](ch26/GTM037-ch26-lemma39-check.markdown) — Solved
+- [Lemma 26.40. — Deciding a family of subsets](ch26/GTM037-ch26-lemma40-check.markdown) — Solved
+- [Lemma 26.41. — Simultaneous witnesses in an extended filter](ch26/GTM037-ch26-lemma41-check.markdown) — Solved
+- [Proposition 26.27. — Intersections of filters](ch26/GTM037-ch26-prop27-check.markdown) — Solved
+- [Proposition 26.28. — The least generated filter](ch26/GTM037-ch26-prop28-check.markdown) — Solved
+- [Proposition 26.29. — Finite intersections generate a filter](ch26/GTM037-ch26-prop29-check.markdown) — Solved
+- [Proposition 26.30. — Adjoining one set](ch26/GTM037-ch26-prop30-check.markdown) — Solved
+- [Proposition 26.31. — Properness and finite intersections](ch26/GTM037-ch26-prop31-check.markdown) — Solved
+- [Theorem 26.2. — Elementary, projective and compact classes](ch26/GTM037-ch26-thm02-check.markdown) — Solved
+- [Application of 26.14 — Elementary classes via games](ch26/GTM037-ch26-thm14-app01.markdown) — Solved
+- [Theorem 26.14 — Fraïssé–Ehrenfeucht equivalences](ch26/GTM037-ch26-thm14-check.markdown) — Solved
+- [Theorem 26.18. — Elementary equivalence of ordinals](ch26/GTM037-ch26-thm18-check.markdown) — Solved
+- [Theorem 26.24 — Lindström's compactness characterization](ch26/GTM037-ch26-thm24-check.markdown) — Solved
+- [Theorem 26.26 — Effective Lindström theorem and the coding convention](ch26/GTM037-ch26-thm26-check.markdown) — Solved
+- [Theorem 26.42 — Isomorphic ultrapowers](ch26/GTM037-ch26-thm42-check.markdown) — Solved
+- [Theorem 26.42 — Initial application of the witness lemma](ch26/GTM037-ch26-thm42-initial-check.markdown) — Solved
+- [Theorem 26.43 — Ultraproducts and ultraroots](ch26/GTM037-ch26-thm43-check.markdown) — Solved
+- [Corollary 27.3. — Realizability of a partial type](ch27/GTM037-ch27-cor03-check.markdown) — Solved
+- [Corollary 27.19 — Models with many automorphisms](ch27/GTM037-ch27-cor19-check.markdown) — Solved
+- [Definition 27.1. — Realization, consistency and omission](ch27/GTM037-ch27-def01-check.markdown) — Solved
+- [Definition 27.5. — Atoms of the formula algebra](ch27/GTM037-ch27-def05-check.markdown) — Solved
+- [Definition 27.5. — Arithmetic examples](ch27/GTM037-ch27-def05-examples.markdown) — Solved
+- [Definition 27.8. — Elementary primeness and completeness](ch27/GTM037-ch27-def08-check.markdown) — Solved
+- [Definition 27.15 — The complex-field example](ch27/GTM037-ch27-def15-check.markdown) — Solved
+- [Exercise 27.20. — Infinitely many distinct constants](ch27/GTM037-ch27-ex20.markdown) — Solved
+- [Exercise 27.21. — The elementarily prime model](ch27/GTM037-ch27-ex21.markdown) — Solved
+- [Exercise 27.22. — Prime without elementary primeness](ch27/GTM037-ch27-ex22.markdown) — Solved
+- [Exercise 27.23. — One isolated unary type](ch27/GTM037-ch27-ex23.markdown) — Solved
+- [Exercise 27.24. — A definable well-order yields elementary primeness](ch27/GTM037-ch27-ex24.markdown) — Solved
+- [Exercise 27.25. — Atomic tuples in every model](ch27/GTM037-ch27-ex25.markdown) — Solved
+- [Exercise 27.26. — Boolean atoms as indiscernibles](ch27/GTM037-ch27-ex26.markdown) — Solved
+- [Exercise 27.27. — The successor structure](ch27/GTM037-ch27-ex27.markdown) — Solved
+- [Exercise 27.28. — An elementarily equivalent torsion group](ch27/GTM037-ch27-ex28.markdown) — Solved
+- [Proposition 27.2. — Maximal consistent sets and complete types](ch27/GTM037-ch27-prop02-check.markdown) — Solved
+- [Proposition 27.16. — Testing indiscernibility on increasing tuples](ch27/GTM037-ch27-prop16-check.markdown) — Solved
+- [Theorem 27.4 — Omitting types](ch27/GTM037-ch27-thm04-check.markdown) — Solved
+- [Application of 27.6 — Omitting arithmetic types](ch27/GTM037-ch27-thm06-app01.markdown) — Solved
+- [Theorem 27.6 — Omitting nonisolated complete types](ch27/GTM037-ch27-thm06-check.markdown) — Solved
+- [Theorem 27.7 — A model with atomic or atomless witnesses](ch27/GTM037-ch27-thm07-check.markdown) — Solved
+- [Theorem 27.9 — Countable atomic models and elementary primeness](ch27/GTM037-ch27-thm09-check.markdown) — Solved
+- [Theorem 27.10 — Existence of an elementarily prime model](ch27/GTM037-ch27-thm10-check.markdown) — Solved
+- [Theorem 27.11 — Uniqueness of an elementarily prime model](ch27/GTM037-ch27-thm11-check.markdown) — Solved
+- [Theorem 27.12 — Countable categoricity and finite formula algebras](ch27/GTM037-ch27-thm12-check.markdown) — Solved
+- [Theorem 27.12, assertion (2) — A finite atomic cover](ch27/GTM037-ch27-thm12-step02.markdown) — Solved
+- [Theorem 27.14 — Infinite Ramsey theorem](ch27/GTM037-ch27-thm14-check.markdown) — Solved
+- [Theorem 27.17 — Ehrenfeucht–Mostowski construction](ch27/GTM037-ch27-thm17-check.markdown) — Solved
+- [Theorem 27.18 — Verification of the four block maps](ch27/GTM037-ch27-thm18-blocks-check.markdown) — Solved
+- [Theorem 27.18. — An order with maximally many automorphisms](ch27/GTM037-ch27-thm18-check.markdown) — Solved
+- [Corollary 28.8. — Saturation of the unique countable model](ch28/GTM037-ch28-cor08-check.markdown) — Solved
+- [Application of 28.9 — Algebraically closed fields of characteristic zero](ch28/GTM037-ch28-cor09-app01.markdown) — Solved
+- [Corollary 28.9. — Few countable models suffice](ch28/GTM037-ch28-cor09-check.markdown) — Solved
+- [Corollary 28.12 — Iterating the one-step extension](ch28/GTM037-ch28-cor12-chain-check.markdown) — Solved
+- [Corollary 28.12. — A successor-saturated elementary extension](ch28/GTM037-ch28-cor12-check.markdown) — Solved
+- [Corollary 28.13 — The omitted chain construction for a small starting model](ch28/GTM037-ch28-cor13-chain-check.markdown) — Solved
+- [Corollary 28.13. — Saturation at a strongly inaccessible cardinal](ch28/GTM037-ch28-cor13-check.markdown) — Solved
+- [Corollary 28.14 — Saturated models at regular cardinals under GCH](ch28/GTM037-ch28-cor14-check.markdown) — Solved
+- [Lemma (*) following Corollary 28.14 — Realizing types over the original structure](ch28/GTM037-ch28-cor14-star.markdown) — Solved
+- [Corollary 28.24 — Transferring a proper self-embedding to a prescribed size](ch28/GTM037-ch28-cor24-check.markdown) — Solved
+- [Exercise 28.34. — Parameter-free saturation is weaker](ch28/GTM037-ch28-ex34.markdown) — Solved
+- [Exercise 28.35. — Large parameter-free saturated models](ch28/GTM037-ch28-ex35.markdown) — Solved
+- [Exercise 28.36. — Types with finitely many new constants](ch28/GTM037-ch28-ex36.markdown) — Solved
+- [Exercise 28.37. — A model both saturated and elementarily prime](ch28/GTM037-ch28-ex37.markdown) — Solved
+- [Exercise 28.38. — Vaught's two-model theorem](ch28/GTM037-ch28-ex38.markdown) — Solved
+- [Exercise 28.39. — The one-step extension by ultraproducts](ch28/GTM037-ch28-ex39.markdown) — Solved
+- [Exercise 28.40. — Saturation at the continuum threshold](ch28/GTM037-ch28-ex40.markdown) — Solved
+- [Exercise 28.41. — The necessary cofinality bound](ch28/GTM037-ch28-ex41.markdown) — Solved
+- [Exercise 28.42. — Saturation with infinitely many named points](ch28/GTM037-ch28-ex42.markdown) — Solved
+- [Lemma 28.17. — Saturation gives homogeneity](ch28/GTM037-ch28-lemma17-check.markdown) — Solved
+- [Lemma 28.18. — Matching a long sequence](ch28/GTM037-ch28-lemma18-check.markdown) — Solved
+- [Lemma 28.19. — Saturation gives successor universality](ch28/GTM037-ch28-lemma19-check.markdown) — Solved
+- [Lemma 28.20. — Universality and homogeneity give saturation](ch28/GTM037-ch28-lemma20-check.markdown) — Solved
+- [Lemma 28.31. — Universality of uncountable special models](ch28/GTM037-ch28-lemma31-check.markdown) — Solved
+- [Proposition 28.2. — Simultaneous realization in countably many variables](ch28/GTM037-ch28-prop02-check.markdown) — Solved
+- [Proposition 28.3. — A lower bound on the size of a saturated structure](ch28/GTM037-ch28-prop03-check.markdown) — Solved
+- [Proposition 28.4. — Saturation at every cardinal](ch28/GTM037-ch28-prop04-check.markdown) — Solved
+- [Proposition 28.5 — Changing parameter bounds](ch28/GTM037-ch28-prop05-check.markdown) — Solved
+- [Proposition 28.16. — Sequences of parameters](ch28/GTM037-ch28-prop16-check.markdown) — Solved
+- [Proposition 28.25. — Saturation passes to reducts](ch28/GTM037-ch28-prop25-check.markdown) — Solved
+- [Proposition 28.26. — Saturation of a definable substructure](ch28/GTM037-ch28-prop26-check.markdown) — Solved
+- [Proposition 28.32. — Specialness passes to reducts](ch28/GTM037-ch28-prop32-check.markdown) — Solved
+- [Proposition 28.33. — Specialness on an infinite definable substructure](ch28/GTM037-ch28-prop33-check.markdown) — Solved
+- [Theorem 28.6. — A bounded construction of saturated reducts](ch28/GTM037-ch28-thm06-check.markdown) — Solved
+- [Theorem 28.6, assertion (1) — Adding a fresh witness](ch28/GTM037-ch28-thm06-step01.markdown) — Solved
+- [Theorem 28.7 — Countable saturated models and type counts](ch28/GTM037-ch28-thm07-check.markdown) — Solved
+- [Theorem 28.7 — Replacing finitely many names by variables](ch28/GTM037-ch28-thm07-types-check.markdown) — Solved
+- [Theorem 28.10. — Countable saturation implies existence of a prime model](ch28/GTM037-ch28-thm10-check.markdown) — Solved
+- [Theorem 28.10 — Comparing prime and saturated models](ch28/GTM037-ch28-thm10-examples.markdown) — Solved
+- [Theorem 28.11. — Bounding the number of parameter types](ch28/GTM037-ch28-thm11-check.markdown) — Solved
+- [Theorem 28.21. — The universal-homogeneous criterion](ch28/GTM037-ch28-thm21-check.markdown) — Solved
+- [Theorem 28.22. — Uniqueness of saturated structures](ch28/GTM037-ch28-thm22-check.markdown) — Solved
+- [Theorem 28.23. — A proper elementary self-embedding](ch28/GTM037-ch28-thm23-check.markdown) — Solved
+- [Theorem 28.27 — Specker's isomorphism construction](ch28/GTM037-ch28-thm27-check.markdown) — Solved
+- [Theorem 28.27 without GCH — Special models in place of saturated models](ch28/GTM037-ch28-thm27-zfc-check.markdown) — Solved
+- [Application of 28.29 — Special elementary extensions without GCH](ch28/GTM037-ch28-thm29-app01.markdown) — Solved
+- [Theorem 28.29. — Existence of special elementary extensions](ch28/GTM037-ch28-thm29-check.markdown) — Solved
+- [Theorem 28.30. — Uniqueness of uncountable special models](ch28/GTM037-ch28-thm30-check.markdown) — Solved
+- [Exercise 29.31. — Equality-free ultraproducts](ch29/GTM037-ch29-ex31.markdown) — Solved
+- [Exercise 29.32. — Forcing infinity without equality](ch29/GTM037-ch29-ex32.markdown) — Solved
+- [Exercise 29.33. — The quotient projection](ch29/GTM037-ch29-ex33.markdown) — Solved
+- [Exercise 29.34. — The greatest congruence](ch29/GTM037-ch29-ex34.markdown) — Solved
+- [Exercise 29.35. — A one-class quotient](ch29/GTM037-ch29-ex35.markdown) — Solved
+- [Exercise 29.36. — Elementary equivalence to a singleton](ch29/GTM037-ch29-ex36.markdown) — Solved
+- [Exercise 29.37. — A finite bound on distinguishable elements](ch29/GTM037-ch29-ex37.markdown) — Solved
+- [Exercise 29.38. — Simultaneous formation of terms and formulas](ch29/GTM037-ch29-ex38.markdown) — Solved
+- [Exercise 29.39. — The printed description calculus collapses](ch29/GTM037-ch29-ex39.markdown) — Solved
+- [Exercise 29.40. — Capture by a description](ch29/GTM037-ch29-ex40.markdown) — Solved
+- [Exercise 29.41. — An unnamed fallback value](ch29/GTM037-ch29-ex41.markdown) — Solved
+- [Exercise 29.42. — Many-sorted compactness](ch29/GTM037-ch29-ex42.markdown) — Solved
+- [Exercise 29.43. — Many-sorted ultraproducts](ch29/GTM037-ch29-ex43.markdown) — Solved
+- [Exercise 29.44. — Downward Löwenheim–Skolem with sorts](ch29/GTM037-ch29-ex44.markdown) — Solved
+- [Exercise 29.45. — Upward Löwenheim–Skolem with sorts](ch29/GTM037-ch29-ex45.markdown) — Solved
+- [Exercise 29.46. — Vector spaces over algebraically closed fields](ch29/GTM037-ch29-ex46.markdown) — Solved
+- [Corollary 29.4. — Equality-free consequence](ch29/s01/GTM037-ch29-s01-cor04-check.markdown) — Solved
+- [Corollary 29.5. — Equality-free validity](ch29/s01/GTM037-ch29-s01-cor05-check.markdown) — Solved
+- [Lemma 29.11. — Two binary relations without equality](ch29/s01/GTM037-ch29-s01-lemma11-check.markdown) — Solved
+- [Lemma 29.12. — Encoding two relations by one](ch29/s01/GTM037-ch29-s01-lemma12-check.markdown) — Solved
+- [Proposition 29.8. — Two-way homomorphisms preserve formulas](ch29/s01/GTM037-ch29-s01-prop08-check.markdown) — Solved
+- [Proposition 29.9. — Interpreting the equality symbol as identity](ch29/s01/GTM037-ch29-s01-prop09-check.markdown) — Solved
+- [Proposition 29.10. — Simulating equality by a congruence](ch29/s01/GTM037-ch29-s01-prop10-check.markdown) — Solved
+- [Theorem 29.2. — Model existence without equality](ch29/s01/GTM037-ch29-s01-thm02-check.markdown) — Solved
+- [Theorem 29.2, assertion (7) — Truth of the constructed sentences](ch29/s01/GTM037-ch29-s01-thm02-step07.markdown) — Solved
+- [Theorem 29.3. — Completeness construction without equality](ch29/s01/GTM037-ch29-s01-thm03-check.markdown) — Solved
+- [Theorem 29.13. — Undecidability at every arity at least two](ch29/s01/GTM037-ch29-s01-thm13-check.markdown) — Solved
+- [Theorem 29.14. — Compactness with an exact model size](ch29/s01/GTM037-ch29-s01-thm14-check.markdown) — Solved
+- [Theorem 29.15. — Downward Löwenheim–Skolem without equality](ch29/s01/GTM037-ch29-s01-thm15-check.markdown) — Solved
+- [Theorem 29.16. — Elementary extensions on arbitrary larger sets](ch29/s01/GTM037-ch29-s01-thm16-check.markdown) — Solved
+- [Theorem 29.17. — Equality-free Craig interpolation](ch29/s01/GTM037-ch29-s01-thm17-check.markdown) — Solved
+- [Theorem 29.20. — Eliminating definite descriptions](ch29/s01/GTM037-ch29-s01-thm20-check.markdown) — Solved
+- [Theorem 29.21. — Enumerating valid sentences with descriptions](ch29/s01/GTM037-ch29-s01-thm21-check.markdown) — Solved
+- [Definition 29.22. — Why choice terms cannot be eliminated uniformly](ch29/s02/GTM037-ch29-s02-def22-check.markdown) — Solved
+- [Definition 29.23. — Well-defined Skolem translation of choice terms](ch29/s02/GTM037-ch29-s02-def23-check.markdown) — Solved
+- [Proposition 29.24. — Correctness of the choice translation](ch29/s02/GTM037-ch29-s02-prop24-check.markdown) — Solved
+- [Theorem 29.25. — Enumerability of validity with Hilbert choice](ch29/s02/GTM037-ch29-s02-thm25-check.markdown) — Solved
+- [Corollary 29.29. — Validity in the sorted translation](ch29/s03/GTM037-ch29-s03-cor29-check.markdown) — Solved
+- [Corollary 29.30. — Enumerating many-sorted validities](ch29/s03/GTM037-ch29-s03-cor30-check.markdown) — Solved
+- [Proposition 29.28. — Correctness of the many-sorted translation](ch29/s03/GTM037-ch29-s03-prop28-check.markdown) — Solved
+- [Cardinality quantifiers — Bounds for the product threshold](ch30/GTM037-ch30-cardinal-product.markdown) — Solved
+- [Cardinality quantifiers — Finite sets of summands](ch30/GTM037-ch30-cardinality-arithmetic.markdown) — Solved
+- [Cardinality quantifiers — Consequences and sharpness of the bound](ch30/GTM037-ch30-cardinality-best-bound.markdown) — Solved
+- [Cardinality quantifiers — Failure of unrestricted compactness](ch30/GTM037-ch30-cardinality-compactness.markdown) — Solved
+- [Cardinality quantifiers — Failure of compactness at infinity](ch30/GTM037-ch30-cardinality-finite.markdown) — Solved
+- [Cardinality quantifiers — Nonenumerability at the infinite interpretation](ch30/GTM037-ch30-cardinality-validity.markdown) — Solved
+- [Corollary 30.14 — Compactness below the product threshold](ch30/GTM037-ch30-cor14-check.markdown) — Solved
+- [Exercise 30.15. — Countable categoricity implies completeness](ch30/GTM037-ch30-ex15.markdown) — Solved
+- [Exercise 30.16. — Characterizing the order ω + ω](ch30/GTM037-ch30-ex16.markdown) — Solved
+- [Exercise 30.17. — Finite-tuple back-and-forth](ch30/GTM037-ch30-ex17.markdown) — Solved
+- [Exercise 30.18. — A well-order and a non-well-order with the same weak theory](ch30/GTM037-ch30-ex18.markdown) — Solved
+- [Exercise 30.19. — Reversing the individual quantifier blocks](ch30/GTM037-ch30-ex19.markdown) — Solved
+- [Exercise 30.20. — Universal first-order axiomatizability](ch30/GTM037-ch30-ex20.markdown) — Solved
+- [Exercise 30.21. — Omega-projectivity of the infinity quantifier](ch30/GTM037-ch30-ex21.markdown) — Solved
+- [Exercise 30.22. — Noncompactness of omega logic](ch30/GTM037-ch30-ex22.markdown) — Solved
+- [Exercise 30.23. — Downward Löwenheim–Skolem for a cardinality quantifier](ch30/GTM037-ch30-ex23.markdown) — Solved
+- [Theorem 30.13 — Ultraproducts with a cardinality quantifier](ch30/GTM037-ch30-thm13-check.markdown) — Solved
+- [Lemma 30.2. — Weak second-order witnesses](ch30/s01/GTM037-ch30-s01-lem02-check.markdown) — Solved
+- [Monadic arithmetic — Categoricity](ch30/s01/GTM037-ch30-s01-monadic-arithmetic.markdown) — Solved
+- [Monadic logic — Two failures of first-order model theory](ch30/s01/GTM037-ch30-s01-monadic-compactness.markdown) — Solved
+- [Monadic second-order validities — Nonenumerability](ch30/s01/GTM037-ch30-s01-monadic-validity.markdown) — Solved
+- [Theorem 30.1. — Undefinability of weak arithmetic consequence](ch30/s01/GTM037-ch30-s01-thm01-check.markdown) — Solved
+- [Theorem 30.3 — Downward Löwenheim–Skolem in weak second-order logic](ch30/s01/GTM037-ch30-s01-thm03-check.markdown) — Solved
+- [Theorem 30.4. — Monadic truth is undefinable internally](ch30/s01/GTM037-ch30-s01-thm04-check.markdown) — Solved
+- [Theorem 30.5. — Defining first-order arithmetic truth monadically](ch30/s01/GTM037-ch30-s01-thm05-check.markdown) — Solved
+- [Theorem 30.5 — Checking the seven coding relations](ch30/s01/GTM037-ch30-s01-truth-coding.markdown) — Solved
+- [Theorem 30.5 — Uniqueness of the compositional truth set](ch30/s01/GTM037-ch30-s01-truth-uniqueness.markdown) — Solved
+- [Weak arithmetic — The predecessor-chain argument](ch30/s01/GTM037-ch30-s01-weak-arithmetic.markdown) — Solved
+- [Weak second-order logic — Failure of compactness](ch30/s01/GTM037-ch30-s01-weak-compactness.markdown) — Solved
+- [Weak second-order validities — Nonenumerability](ch30/s01/GTM037-ch30-s01-weak-validity.markdown) — Solved
+- [Second-order logic — Eliminating operation variables](ch30/s02/GTM037-ch30-s02-operation-graphs.markdown) — Solved
+- [Theorem 30.6. — A restricted second-order prenex form](ch30/s02/GTM037-ch30-s02-thm06-check.markdown) — Solved
+- [Theorem 30.6 — Interchanging relation and individual quantifiers](ch30/s02/GTM037-ch30-s02-thm06-interchange.markdown) — Solved
+- [Theorem 30.6 — Moving an existential individual past a universal](ch30/s02/GTM037-ch30-s02-thm06-witness.markdown) — Solved
+- [Theory of Types — Identifying the lower-order fragments](ch30/s04/GTM037-ch30-s04-fragments.markdown) — Solved
+- [Theorem 30.9 — Decoding a frame from membership relations](ch30/s04/GTM037-ch30-s04-frame-decoding.markdown) — Solved
+- [Theorem 30.9 — Enumerating frame validities](ch30/s04/GTM037-ch30-s04-frame-enumerability.markdown) — Solved
+- [Theory of Types — Full and proper frames](ch30/s04/GTM037-ch30-s04-frame-existence.markdown) — Solved
+- [Theory of Types — Satisfaction in a frame](ch30/s04/GTM037-ch30-s04-frame-satisfaction.markdown) — Solved
+- [Theory of Types — Interpretation of terms and satisfaction](ch30/s04/GTM037-ch30-s04-interpretation.markdown) — Solved
+- [Lemma 30.7 — Satisfaction under the first-order translation](ch30/s04/GTM037-ch30-s04-lem07-check.markdown) — Solved
+- [Lemma 30.8 — The axioms of the associated structure](ch30/s04/GTM037-ch30-s04-lem08-check.markdown) — Solved
+- [Theorem 30.11 — Checking the proposed expansion](ch30/s04/GTM037-ch30-s04-omega-coding.markdown) — Solved
+- [Theorem 30.11 — Recovering the weak second-order reduct](ch30/s04/GTM037-ch30-s04-omega-converse.markdown) — Solved
+- [Theory of Types — Characterizing the natural-number order](ch30/s04/GTM037-ch30-s04-omega-order.markdown) — Solved
+- [Omega logic — Named elements and the omitted type](ch30/s04/GTM037-ch30-s04-omega-structures.markdown) — Solved
+- [Theorem 30.11 — Satisfaction for coded finite sets](ch30/s04/GTM037-ch30-s04-omega-transfer.markdown) — Solved
+- [Theory of Types — Coding operation symbols in the frame reduction](ch30/s04/GTM037-ch30-s04-operation-reduction.markdown) — Solved
+- [Theorem 30.9 — Reduction of frame validity](ch30/s04/GTM037-ch30-s04-thm09-check.markdown) — Solved
+- [Theorem 30.10 — Omega completeness and the countability hypothesis](ch30/s04/GTM037-ch30-s04-thm10-check.markdown) — Solved
+- [Theorem 30.11 — Coding weak second-order models in omega logic](ch30/s04/GTM037-ch30-s04-thm11-check.markdown) — Solved
+- [Theorem 30.9 — Assignment transfer (23)](ch30/s04/GTM037-ch30-s04-transfer23.markdown) — Solved
+- [Theory of Types — Uncountable well-orders](ch30/s04/GTM037-ch30-s04-uncountable-well-order.markdown) — Solved
+- [Archimedean ordered fields](ch31/GTM037-ch31-archimedean.markdown) — Solved
+- [Failure of compactness and the witness in the example](ch31/GTM037-ch31-compactness.markdown) — Solved
+- [Theorem 31.3 — Countability of the closure and witness schedule](ch31/GTM037-ch31-countable-closure.markdown) — Solved
+- [Exercise 31.18. — Countable and uncountable infinitarily equivalent structures](ch31/GTM037-ch31-ex18.markdown) — Solved
+- [Exercise 31.19. — Countable models of countable infinitary theories](ch31/GTM037-ch31-ex19.markdown) — Solved
+- [Exercise 31.20. — Defining a set in every transitive domain](ch31/GTM037-ch31-ex20.markdown) — Solved
+- [Exercise 31.21. — Measurability implies weak inaccessibility](ch31/GTM037-ch31-ex21.markdown) — Solved
+- [Exercise 31.22. — An isomorphism sentence below the language bound](ch31/GTM037-ch31-ex22.markdown) — Solved
+- [Exercise 31.23. — Failure of the monotone-suborder property at ℵ₁](ch31/GTM037-ch31-ex23.markdown) — Solved
+- [Infinitary negation and De Morgan’s laws](ch31/GTM037-ch31-infinitary-negation.markdown) — Solved
+- [Infinitary satisfaction and the natural numbers](ch31/GTM037-ch31-infinitary-satisfaction.markdown) — Solved
+- [Lemma 31.2 — Downward closure of a consistency family](ch31/GTM037-ch31-lem02-check.markdown) — Solved
+- [Scott formulas — Completing the back-and-forth construction](ch31/GTM037-ch31-scott-back-and-forth.markdown) — Solved
+- [Scott formulas — Realization and monotonicity](ch31/GTM037-ch31-scott-induction.markdown) — Solved
+- [Scott formulas — A common stabilization stage](ch31/GTM037-ch31-scott-stabilization.markdown) — Solved
+- [Theorem 31.1 — Scott’s isomorphism sentence](ch31/GTM037-ch31-thm01-check.markdown) — Solved
+- [Theorem 31.3 — Infinitary model existence](ch31/GTM037-ch31-thm03-check.markdown) — Solved
+- [Theorem 31.4 — Infinitary Craig interpolation](ch31/GTM037-ch31-thm04-check.markdown) — Solved
+- [Definition 31.5 — The elementary compactness implications](ch31/s01/GTM037-ch31-s01-def05-check.markdown) — Solved
+- [Infinitary connectives and quantifier blocks](ch31/s01/GTM037-ch31-s01-infinitary-blocks.markdown) — Solved
+- [Lemma 31.6 — Strong compactness implies the strong-limit property](ch31/s01/GTM037-ch31-s01-lem06-check.markdown) — Solved
+- [Lemma 31.7 — Weak compactness implies regularity](ch31/s01/GTM037-ch31-s01-lem07-check.markdown) — Solved
+- [Recognizing ordinal positions](ch31/s01/GTM037-ch31-s01-ordinal-formulas.markdown) — Solved
+- [Theorem 31.8 — Strong inaccessibility](ch31/s01/GTM037-ch31-s01-thm08-check.markdown) — Solved
+- [Theorem 31.9 — Reflection below the first uncountable strongly inaccessible cardinal](ch31/s01/GTM037-ch31-s01-thm09-check.markdown) — Solved
+- [Theorem 31.10 — A power of two cannot be weakly compact](ch31/s01/GTM037-ch31-s01-thm10-check.markdown) — Solved
+- [Theorem 31.11 — Weak inaccessibility](ch31/s01/GTM037-ch31-s01-thm11-check.markdown) — Solved
+- [Theorem 31.12 — A smaller weakly inaccessible cardinal that is not a power of two](ch31/s01/GTM037-ch31-s01-thm12-check.markdown) — Solved
+- [Theorem 31.14 — Ulam’s inaccessibility argument](ch31/s01/GTM037-ch31-s01-thm14-check.markdown) — Solved
+- [Theorem 31.15 — Boolean algebras and extension of filters](ch31/s01/GTM037-ch31-s01-thm15-boolean.markdown) — Solved
+- [Theorem 31.15 — Coherent Boolean decisions](ch31/s01/GTM037-ch31-s01-thm15-coherence.markdown) — Solved
+- [Theorem 31.15 — Extracting a measure from product compactness](ch31/s01/GTM037-ch31-s01-thm15-measure.markdown) — Solved
+- [Theorem 31.15 — Compactness of products](ch31/s01/GTM037-ch31-s01-thm15-product.markdown) — Solved
+- [Theorem 31.15 — Compactness and complete ultrafilter extension](ch31/s01/GTM037-ch31-s01-thm15-ultraproduct.markdown) — Solved
+- [Theorem 31.16 — Strong compactness implies measurability](ch31/s01/GTM037-ch31-s01-thm16-check.markdown) — Solved
+- [Theorem 31.17 — From branches to complete ultrafilters](ch31/s01/GTM037-ch31-s01-thm17-algebra.markdown) — Solved
+- [Theorem 31.17 — Building the witness expansion](ch31/s01/GTM037-ch31-s01-thm17-henkin.markdown) — Solved
+- [Theorem 31.17 — The lexicographic order on a tree](ch31/s01/GTM037-ch31-s01-thm17-lexicographic.markdown) — Solved
+- [Theorem 31.17 — Homogeneous sets and monotone well-orders](ch31/s01/GTM037-ch31-s01-thm17-partition.markdown) — Solved
+- [Theorem 31.17 — Obtaining a cofinal branch by compactness](ch31/s01/GTM037-ch31-s01-thm17-tree.markdown) — Solved
+- [Theorem 31.17 — The omitted branch-model argument](ch31/s01/GTM037-ch31-s01-thm17-truth-lemma.markdown) — Solved
+- [Defining well-ordering by exclusion of descending sequences](ch31/s01/GTM037-ch31-s01-well-order.markdown) — Solved

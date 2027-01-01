@@ -1,0 +1,27 @@
+# Exercise 3.53*.
+
+**Label:** 3.53*.
+
+[Source](../../../../ConvertedLatex%28EN%29/GTM037/chapters/ch03-s01-ex01-exercises.tex#L13) · [Recurrences](../../../../ConvertedLatex%28EN%29/GTM037/chapters/ch03-s01-ex01-exercises.tex#L9) · [Primitive recursive construction](../../../../ConvertedLatex%28EN%29/GTM037/chapters/ch02-elementary-recursive-and-primitive-recursive-functions.tex#L471)
+
+**Status:** Solved
+
+Write $F_i(t)=f(i,t)$. Thus $F_0(t)=t+1$, $F_{i+1}(0)=F_i(1)$ and $F_{i+1}(t+1)=F_i(F_{i+1}(t))$.
+
+**(1)–(2)** Row zero is strictly increasing and exceeds its argument. If $F_i(u)>u$ for every $u$, then $F_{i+1}(0)>1$ and $F_{i+1}(t+1)>F_{i+1}(t)$. Induction gives $F_{i+1}(t)\ge t+2$, proving both claims for all rows.
+
+**(3)–(4)** At $t=0$ we have $F_i(1)=F_{i+1}(0)$. For $t>0$, $F_{i+1}(t-1)\ge t+1$, so $F_{i+1}(t)=F_i(F_{i+1}(t-1))\ge F_i(t+1)$. Strict increase in $t$ now gives $F_{i+1}(t)>F_i(t)$.
+
+**(5)–(6)** Row one starts at $2$ and adds one at every step. Row two starts at $3$ and adds two. Thus $F_1(t)=t+2$ and $F_2(t)=2t+3$.
+
+**(7)** For two rows put $k=\max(c_1,c_2)+2$. Then $F_{c_1}(t)+F_{c_2}(t)\le2F_k(t)<F_k(F_k(t))\le F_k(F_{k+1}(t))=F_{k+1}(t+1)\le F_{k+2}(t)$. The strict inequality uses $F_k(u)\ge2u+3$. This gives the suggested index. Iterate the two-term result for any finite sum, with the empty sum bounded by row zero.
+
+We will also use $F_a(F_b(t))\le F_{k+2}(t)$ for $k=\max(a,b)$, by the same last two comparisons and monotonicity.
+
+**(8)** Induct on construction, writing $S$ for the sum of all arguments. Projections are bounded strictly by $F_0(S)$ and successor by $F_1(S)$. Any fixed constant $a$ is strictly below $F_a(S)$ by (4) and $F_0(0)=1$. In a composition the sum of inner values is at most a single $F_b(S)$ by (7). If row $a$ strictly bounds the outer function in terms of the sum of its arguments, the preceding composition inequality gives the desired strict bound.
+
+For primitive recursion write $U$ for the sum of the parameters and $G_j$ for the value at counter $j$. Choose a common row $a\ge2$ for the base and step bounds, allowing a constant base in recursion without parameters. Thus $G_0<F_a(U)$ and $G_{j+1}<F_a(U+j+G_j)$. Put $W_j=U+j+G_j+1$. Then $W_{j+1}\le W_j+1+F_a(W_j)\le2F_a(W_j)\le F_{a+2}(W_j)$, using the two-row estimate with $k=a$. Also $W_0\le U+F_a(U)\le2F_a(U)\le F_{a+2}(U)$. For $b=a+2$ it follows that $W_j\le F_b^{j+1}(U)$, where the superscript denotes iteration.
+
+By the recurrence $F_{b+1}(t)=F_b^{t+1}(1)$. Since $F_b$ increases its argument by at least one, $F_b^U(1)\ge U$. Consequently $G_j<W_j\le F_b^{U+j+1}(1)=F_{b+1}(U+j)$. This is a single uniform row, as required.
+
+**(9)** If $f$ itself were primitive recursive, (8) would supply $c$ with $F_x(y)<F_c(x+y)$ for all $x,y$. Iterating (3) gives $F_c(x+y)\le F_{c+x}(y)$, which alone does not contradict the bound. Instead apply (8) to the primitive recursive diagonal $g(t)=f(t,t)$ obtained by composition. Then $F_t(t)<F_c(t)$ for some fixed $c$ and every $t$. Setting $t=c$ is impossible.

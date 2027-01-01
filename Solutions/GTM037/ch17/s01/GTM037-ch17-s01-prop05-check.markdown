@@ -1,0 +1,15 @@
+# Proposition 17.5. — Definitional expansion and formal sequence coding
+
+**Label:** Proposition 17.5.
+
+[Source](../../../../ConvertedLatex%28EN%29/GTM037/chapters/ch17-unprovability-of-consistency.tex#L217)
+
+**Status:** Solved
+
+Adjoin symbols in dependency order. Absolute difference is uniquely determined by comparison and additive cancellation. Division has value zero at divisor zero, and otherwise the greatest $q\le x$ with $qy\le x$ exists by bounded induction and uniquely satisfies the displayed inequalities. Projections, compositions and predicates have explicit definitions. An outer operation of arity $m$ requires exactly $m$ inner operations, correcting the inconsistent final index in (x).
+
+For the reader verification at line 284 one needs a uniform coding argument inside arithmetic. Fixed-length instances alone do not justify induction with a variable bound. Write $\beta((a,b),i)$ for the remainder of $a$ modulo $1+(i+1)b$, using the definable pairing and remainder of the text. Arithmetic proves that a code for entries through $n$ can be extended by any value $w$. Indeed choose $b'$ larger than $a,w$ and divisible by every positive integer through $n+2$. Existence of such a multiple follows by induction, multiplying the previous positive common multiple by the next integer and then by a sufficiently large factor. The moduli $1+(i+1)b'$ for $i\le n+1$ are pairwise coprime. A common divisor is prime to $b'$ and divides $(j-i)b'$, hence divides $j-i$, which divides $b'$.
+
+For a uniform Chinese remainder proof induct on the number of congruences already met, keeping a solution $u$ and a positive common multiple $M$ of the processed moduli coprime to all remaining ones. Initially use $0,1$. For the next modulus $d$ solve $u+kM\equiv r\pmod d$ by the Euclidean algorithm, whose Bézout identity follows by strong induction on the smaller positive argument with signed coefficients encoded by differences. Replace $u,M$ by $u+kM,Md$, choosing $0\le k<d$. The prescribed residues are the old remainders and finally $w$, each below its new modulus. This is an induction on an arithmetic formula with the old code and bounds as parameters. It proves the extension assertion, and repeated extension gives the finite coding instances with conjunction indexed by $i<n$ in line 296.
+
+Now induct on the bound $n$ to obtain a code starting at zero and obeying $a_{i+1}=a_i+O(\vec x,i)$ for $i<n$, using extension at each step. Induction also makes any two such codes agree through $n$. Thus the last entry defines a total unique value already in the preceding theory. Restriction and extension give the two recursion equations. Conversely those equations force the coded entries to equal the recursively specified values by induction. In (8) the last argument of $f$ must be the running index. The product proof uses initial value one and multiplication. Eliminate each new symbol from formulas by its unique graph definition. Every expanded induction instance then follows from induction for the eliminated formula, and every formula uses only finitely many stages. This proves the definitional expansion.

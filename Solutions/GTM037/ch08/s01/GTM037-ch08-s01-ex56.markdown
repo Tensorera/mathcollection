@@ -1,0 +1,32 @@
+# Exercise 8.56 (Three-valued logic)
+
+**Label:** 8.56
+
+[Source](../../../../ConvertedLatex%28EN%29/GTM037/chapters/ch08-s01-ex01-exercises.tex#L492) · [Completeness hint](../../../../ConvertedLatex%28EN%29/GTM037/chapters/ch08-s01-ex01-exercises.tex#L604)
+
+**Status:** Solved
+
+For calculations identify the printed values $0,2,1$ with $0,1/2,1$ respectively. Then $\neg a=1-a$ and $a\to b=\min(1,1-a+b)$. Only value one is designated. Use $\vdash$ for syntactic derivability, correcting the duplicate semantic symbol following A8.
+
+**(a)** A conditional is zero only when its antecedent is one and consequent zero. For the displayed formula to be zero, the inner right implication would force $a\to b=1$ and $a\to c=0$. Thus $a=1,c=0,b=1$, making the left antecedent zero. This is impossible. Taking $a=b=1/2,c=0$ gives value $1/2$, so the schema is not always true.
+
+**(b)** Write $D_a(b)=a\to(a\to b)$. It equals $b$ when $a=1$ and equals one otherwise. A1 follows from $b\to a\ge a$. For A2, $1-(a\to c)=(a-c)^+\le(a-b)^++(b-c)^+$, which gives the required inequality between antecedent and consequent. In A3 the two component implications have equal truth values. For A4 substitute $a=0,1/2,1$ into $(a\to\neg a)\to a$, obtaining respectively $0,1/2,1$. A5 is immediate from the description of $D_a$, since either all three occurrences are one or the formula reduces to $(b\to c)\to(b\to c)$. In A6, $D_a(\neg a)$ is zero exactly when $a=1$ and $D_{\neg b}(b)$ is zero exactly when $b=0$. When both are one, $a\le1/2\le b$, so $a\to b=1$. A7 follows from $a+(a\to b)\le1+b$. For A8 put $u=D_a(\neg a)$, which is one for $a<1$ and zero for $a=1$. Then $u\to\neg u$ is zero for $a<1$ and one for $a=1$, hence at most $a$. Detachment preserves designation since $1\to b=b$. Induction on proofs proves soundness.
+
+**(c)** A2 permits composition of theorem implications, also inside any fixed theory when both premises are available.
+
+1. Compose $\neg A\to(\neg B\to\neg A)$ from A1 with $(\neg B\to\neg A)\to(A\to B)$ from A3.
+2. Compose $B\to(A\to B)$ with $(A\to B)\to[A\to(A\to B)]$, both A1.
+3. By (1), $\neg\neg A\to[\neg A\to\neg(A\to\neg A)]$. Compose with A3 in the form $[\neg A\to\neg(A\to\neg A)]\to[(A\to\neg A)\to A]$ and then with A4. The result is $\neg\neg A\to A$.
+4. Apply (3) to $\neg A$ and detach from A3 instantiated as $(\neg\neg\neg A\to\neg A)\to(A\to\neg\neg A)$.
+5. More generally, a derived $U\to V$ gives $\neg V\to\neg U$. Compose $\neg\neg U\to U$, $U\to V$ and $V\to\neg\neg V$, then detach from A3 with arguments $\neg U,\neg V$ in the appropriate order. Apply this to $B\to(A\to B)$ to get $\neg(A\to B)\to\neg B$.
+6. The preceding transformation uses only theorem instances and detachment, hence works in $\Delta$. Apply it to $A\to B$ and detach $\neg B$.
+
+**(d)** The identity $A\to A$ follows by composing A1 in the form $A\to[(A\to\neg A)\to A]$ with A4. For any theory $T$, induction on a proof proves the doubled deduction rule $T,A\vdash B\Rightarrow T\vdash A\to(A\to B)$. For an axiom or premise of $T$ use (c2), for $A$ use A1 with both variables $A$, and for detachment use A5.
+
+Extend a consistent theory to a maximal consistent $\Delta$ by Zorn's lemma. A union of a chain is consistent because inconsistency is witnessed by a finite derivation of a fixed contradiction, and (c1) makes any contradiction explosive. Maximality implies deductive closure. If $A\notin\Delta$, adjoining it yields inconsistency, so doubled deduction gives $D_A(\neg A)\in\Delta$. If $\neg A\notin\Delta$, adjoining it similarly gives $D_{\neg A}(A)\in\Delta$.
+
+Assign each atom value one if it belongs to $\Delta$, zero if its negation belongs, and $1/2$ otherwise. Consistency excludes overlap. Prove by induction that these three alternatives characterize each sentence. The negation step follows from (c3) and (c4). For $A\to B$, if $A$ has value zero use (c1), and if $B$ has value one use A1. When both have value $1/2$, use A6 and the two doubled implications just established. These are exactly the cases of value one. If $A$ has value one and $B$ zero, A7 and $A\in\Delta$ yield $(A\to B)\to B$, so (c6) gives $\neg(A\to B)$. For the remaining cases $(1,1/2)$ and $(1/2,0)$ the implication cannot belong to $\Delta$, respectively by detachment and by (c6). Its negation cannot belong either. In the first case (c5) would give $\neg B$. In the second case (c1) gives $\neg A\to(A\to B)$, so (c6) would give $\neg\neg A$ and hence $A$. This completes the truth induction and supplies a model for every consistent theory.
+
+For consequence completeness, line 604 needs $\Gamma\nvdash A$ in place of $\Gamma\vdash A$. Put $U=D_A(\neg A)$. If $\Gamma,U$ were inconsistent, doubled deduction would give $\Gamma\vdash U\to(U\to\neg U)$. Apply A8 to obtain the theorem $(U\to\neg U)\to A$. Composing yields $\Gamma\vdash U\to A$. A1 gives $(A\to\neg A)\to U$, so composition and A4 give $\Gamma\vdash A$. Therefore when $A$ is not derivable, $\Gamma,U$ is consistent. Its model satisfies $U$, forcing the value of $A$ to be below one. This proves completeness together with soundness.
+
+**(e)** Functional completeness would require representation of every map from the set of valuations of any finite nonempty variable set into the three truth values. On inputs restricted to zero and one, both given connectives remain two-valued. Every formula shares this property by induction, so even the constant indeterminate function cannot be represented.
