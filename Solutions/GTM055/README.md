@@ -1,0 +1,785 @@
+# GTM055 — Introduction to Operator Theory I
+
+779 recorded items; 779 Solved, 0 Partial, 0 Not solved, 0 No problem posed. Statuses are author assessments.
+
+All identified exercises attempted.
+
+- [Chapter 1 · A.](ch01/GTM055-ch01-exa.markdown) — Solved
+- [Chapter 1 · B.](ch01/GTM055-ch01-exb.markdown) — Solved
+- [Chapter 1 · C.](ch01/GTM055-ch01-exc.markdown) — Solved
+- [Chapter 1 · D.](ch01/GTM055-ch01-exd.markdown) — Solved
+- [Chapter 1 · E.](ch01/GTM055-ch01-exe.markdown) — Solved
+- [Chapter 1 · F.](ch01/GTM055-ch01-exf.markdown) — Solved
+- [Chapter 1 · G.](ch01/GTM055-ch01-exg.markdown) — Solved
+- [Chapter 1 · H.](ch01/GTM055-ch01-exh.markdown) — Solved
+- [Chapter 1 · I.](ch01/GTM055-ch01-exi.markdown) — Solved
+- [Chapter 1 · J.](ch01/GTM055-ch01-exj.markdown) — Solved
+- [Chapter 1 · K.](ch01/GTM055-ch01-exk.markdown) — Solved
+- [Chapter 1 · L.](ch01/GTM055-ch01-exl.markdown) — Solved
+- [Chapter 1 · M.](ch01/GTM055-ch01-exm.markdown) — Solved
+- [Chapter 1 · N.](ch01/GTM055-ch01-exn.markdown) — Solved
+- [Chapter 1 · O.](ch01/GTM055-ch01-exo.markdown) — Solved
+- [Chapter 1 · P.](ch01/GTM055-ch01-exp.markdown) — Solved
+- [Chapter 1 · Q.](ch01/GTM055-ch01-exq.markdown) — Solved
+- [Chapter 1 · R. (Cantor–Bernstein Theorem)](ch01/GTM055-ch01-exr.markdown) — Solved
+- [Chapter 1 · S.](ch01/GTM055-ch01-exs.markdown) — Solved
+- [Chapter 1 · T.](ch01/GTM055-ch01-ext.markdown) — Solved
+- [Chapter 1 · U. (Principle of Transfinite Induction)](ch01/GTM055-ch01-exu.markdown) — Solved
+- [Chapter 1 · V. (Principle of Transfinite Definition)](ch01/GTM055-ch01-exv.markdown) — Solved
+- [Chapter 1 · W.](ch01/GTM055-ch01-exw.markdown) — Solved
+- [Chapter 2 · A.](ch02/GTM055-ch02-exa.markdown) — Solved
+- [Chapter 2 · Example F.](ch02/GTM055-ch02-example-f.markdown) — Solved
+- [Chapter 2 · Example O.](ch02/GTM055-ch02-example-o.markdown) — Solved
+- [Chapter 2 · B.](ch02/GTM055-ch02-exb.markdown) — Solved
+- [Chapter 2 · C.](ch02/GTM055-ch02-exc.markdown) — Solved
+- [Chapter 2 · D.](ch02/GTM055-ch02-exd.markdown) — Solved
+- [Chapter 2 · E.](ch02/GTM055-ch02-exe.markdown) — Solved
+- [Chapter 2 · F.](ch02/GTM055-ch02-exf.markdown) — Solved
+- [Chapter 2 · G.](ch02/GTM055-ch02-exg.markdown) — Solved
+- [Chapter 2 · H.](ch02/GTM055-ch02-exh.markdown) — Solved
+- [Chapter 2 · I.](ch02/GTM055-ch02-exi.markdown) — Solved
+- [Chapter 2 · J.](ch02/GTM055-ch02-exj.markdown) — Solved
+- [Chapter 2 · K.](ch02/GTM055-ch02-exk.markdown) — Solved
+- [Chapter 2 · L.](ch02/GTM055-ch02-exl.markdown) — Solved
+- [Chapter 2 · M.](ch02/GTM055-ch02-exm.markdown) — Solved
+- [Chapter 2 · N.](ch02/GTM055-ch02-exn.markdown) — Solved
+- [Chapter 2 · O.](ch02/GTM055-ch02-exo.markdown) — Solved
+- [Chapter 2 · P.](ch02/GTM055-ch02-exp.markdown) — Solved
+- [Chapter 2 · Q.](ch02/GTM055-ch02-exq.markdown) — Solved
+- [Chapter 2 · R.](ch02/GTM055-ch02-exr.markdown) — Solved
+- [Chapter 2 · S.](ch02/GTM055-ch02-exs.markdown) — Solved
+- [Chapter 2 · T.](ch02/GTM055-ch02-ext.markdown) — Solved
+- [Chapter 2 · U.](ch02/GTM055-ch02-exu.markdown) — Solved
+- [Chapter 2 · Algebraic tensor products of several spaces](ch02/GTM055-ch02-tensor-products.markdown) — Solved
+- [Chapter 2 · Verification of the trace identities](ch02/GTM055-ch02-trace.markdown) — Solved
+- [Chapter 3 · A.](ch03/GTM055-ch03-exa.markdown) — Solved
+- [Chapter 3 · Example G.](ch03/GTM055-ch03-example-g.markdown) — Solved
+- [Chapter 3 · Example Q.](ch03/GTM055-ch03-example-q.markdown) — Solved
+- [Chapter 3 · B.](ch03/GTM055-ch03-exb.markdown) — Solved
+- [Chapter 3 · C.](ch03/GTM055-ch03-exc.markdown) — Solved
+- [Chapter 3 · D.](ch03/GTM055-ch03-exd.markdown) — Solved
+- [Chapter 3 · E.](ch03/GTM055-ch03-exe.markdown) — Solved
+- [Chapter 3 · F.](ch03/GTM055-ch03-exf.markdown) — Solved
+- [Chapter 3 · G.](ch03/GTM055-ch03-exg.markdown) — Solved
+- [Chapter 3 · H.](ch03/GTM055-ch03-exh.markdown) — Solved
+- [Chapter 3 · I.](ch03/GTM055-ch03-exi.markdown) — Solved
+- [Chapter 3 · J.](ch03/GTM055-ch03-exj.markdown) — Solved
+- [Chapter 3 · K.](ch03/GTM055-ch03-exk.markdown) — Solved
+- [Chapter 3 · L.](ch03/GTM055-ch03-exl.markdown) — Solved
+- [Chapter 3 · M.](ch03/GTM055-ch03-exm.markdown) — Solved
+- [Chapter 3 · N.](ch03/GTM055-ch03-exn.markdown) — Solved
+- [Chapter 3 · O.](ch03/GTM055-ch03-exo.markdown) — Solved
+- [Chapter 3 · P.](ch03/GTM055-ch03-exp.markdown) — Solved
+- [Chapter 3 · Q.](ch03/GTM055-ch03-exq.markdown) — Solved
+- [Chapter 3 · R.](ch03/GTM055-ch03-exr.markdown) — Solved
+- [Chapter 3 · S.](ch03/GTM055-ch03-exs.markdown) — Solved
+- [Chapter 3 · T.](ch03/GTM055-ch03-ext.markdown) — Solved
+- [Chapter 3 · U.](ch03/GTM055-ch03-exu.markdown) — Solved
+- [Chapter 3 · V.](ch03/GTM055-ch03-exv.markdown) — Solved
+- [Chapter 3 · W.](ch03/GTM055-ch03-exw.markdown) — Solved
+- [Chapter 3 · Proposition 3.1.](ch03/GTM055-ch03-proposition-3-1.markdown) — Solved
+- [Chapter 4 · A.](ch04/GTM055-ch04-exa.markdown) — Solved
+- [Chapter 4 · Example A.](ch04/GTM055-ch04-example-a.markdown) — Solved
+- [Chapter 4 · B.](ch04/GTM055-ch04-exb.markdown) — Solved
+- [Chapter 4 · C.](ch04/GTM055-ch04-exc.markdown) — Solved
+- [Chapter 4 · D.](ch04/GTM055-ch04-exd.markdown) — Solved
+- [Chapter 4 · E.](ch04/GTM055-ch04-exe.markdown) — Solved
+- [Chapter 4 · F.](ch04/GTM055-ch04-exf.markdown) — Solved
+- [Chapter 4 · G.](ch04/GTM055-ch04-exg.markdown) — Solved
+- [Chapter 4 · H.](ch04/GTM055-ch04-exh.markdown) — Solved
+- [Chapter 4 · I.](ch04/GTM055-ch04-exi.markdown) — Solved
+- [Chapter 4 · J.](ch04/GTM055-ch04-exj.markdown) — Solved
+- [Chapter 4 · K.](ch04/GTM055-ch04-exk.markdown) — Solved
+- [Chapter 4 · L.](ch04/GTM055-ch04-exl.markdown) — Solved
+- [Chapter 4 · M.](ch04/GTM055-ch04-exm.markdown) — Solved
+- [Chapter 4 · N.](ch04/GTM055-ch04-exn.markdown) — Solved
+- [Chapter 4 · O.](ch04/GTM055-ch04-exo.markdown) — Solved
+- [Chapter 4 · P.](ch04/GTM055-ch04-exp.markdown) — Solved
+- [Chapter 4 · Q.](ch04/GTM055-ch04-exq.markdown) — Solved
+- [Chapter 4 · R. (Ascoli's Theorem)](ch04/GTM055-ch04-exr.markdown) — Solved
+- [Chapter 4 · S.](ch04/GTM055-ch04-exs.markdown) — Solved
+- [Chapter 4 · T.](ch04/GTM055-ch04-ext.markdown) — Solved
+- [Chapter 4 · U.](ch04/GTM055-ch04-exu.markdown) — Solved
+- [Chapter 4 · V.](ch04/GTM055-ch04-exv.markdown) — Solved
+- [Chapter 4 · W.](ch04/GTM055-ch04-exw.markdown) — Solved
+- [Chapter 4 · X.](ch04/GTM055-ch04-exx.markdown) — Solved
+- [Chapter 5 · A. (Abel's Theorem)](ch05/GTM055-ch05-exa.markdown) — Solved
+- [Chapter 5 · Example B.](ch05/GTM055-ch05-example-b.markdown) — Solved
+- [Chapter 5 · B.](ch05/GTM055-ch05-exb.markdown) — Solved
+- [Chapter 5 · C.](ch05/GTM055-ch05-exc.markdown) — Solved
+- [Chapter 5 · D.](ch05/GTM055-ch05-exd.markdown) — Solved
+- [Chapter 5 · E.](ch05/GTM055-ch05-exe.markdown) — Solved
+- [Chapter 5 · F.](ch05/GTM055-ch05-exf.markdown) — Solved
+- [Chapter 5 · G.](ch05/GTM055-ch05-exg.markdown) — Solved
+- [Chapter 5 · H.](ch05/GTM055-ch05-exh.markdown) — Solved
+- [Chapter 5 · I.](ch05/GTM055-ch05-exi.markdown) — Solved
+- [Chapter 5 · J.](ch05/GTM055-ch05-exj.markdown) — Solved
+- [Chapter 5 · K.](ch05/GTM055-ch05-exk.markdown) — Solved
+- [Chapter 5 · L.](ch05/GTM055-ch05-exl.markdown) — Solved
+- [Chapter 5 · M.](ch05/GTM055-ch05-exm.markdown) — Solved
+- [Chapter 5 · N. (Dixon [19])](ch05/GTM055-ch05-exn.markdown) — Solved
+- [Chapter 5 · O. (The Cauchy-Goursat Theorem and Cauchy Integral Formula: The General Case)](ch05/GTM055-ch05-exo.markdown) — Solved
+- [Chapter 5 · P.](ch05/GTM055-ch05-exp.markdown) — Solved
+- [Chapter 5 · Q.](ch05/GTM055-ch05-exq.markdown) — Solved
+- [Chapter 5 · R.](ch05/GTM055-ch05-exr.markdown) — Solved
+- [Chapter 5 · S.](ch05/GTM055-ch05-exs.markdown) — Solved
+- [Chapter 5 · T.](ch05/GTM055-ch05-ext.markdown) — Solved
+- [Chapter 5 · U. (Monodromy Principles)](ch05/GTM055-ch05-exu.markdown) — Solved
+- [Chapter 5 · V.](ch05/GTM055-ch05-exv.markdown) — Solved
+- [Chapter 5 · W.](ch05/GTM055-ch05-exw.markdown) — Solved
+- [Chapter 5 · X.](ch05/GTM055-ch05-exx.markdown) — Solved
+- [Chapter 5 · Line integral functional and inequality (7)](ch05/GTM055-ch05-line-integral-bound.markdown) — Solved
+- [Chapter 5 · Translation of the parameter interval](ch05/GTM055-ch05-parameter-translation.markdown) — Solved
+- [Chapter 6 · A.](ch06/GTM055-ch06-exa.markdown) — Solved
+- [Chapter 6 · Example B.](ch06/GTM055-ch06-example-b.markdown) — Solved
+- [Chapter 6 · B.](ch06/GTM055-ch06-exb.markdown) — Solved
+- [Chapter 6 · C.](ch06/GTM055-ch06-exc.markdown) — Solved
+- [Chapter 6 · D.](ch06/GTM055-ch06-exd.markdown) — Solved
+- [Chapter 6 · E.](ch06/GTM055-ch06-exe.markdown) — Solved
+- [Chapter 6 · F.](ch06/GTM055-ch06-exf.markdown) — Solved
+- [Chapter 6 · G.](ch06/GTM055-ch06-exg.markdown) — Solved
+- [Chapter 6 · H.](ch06/GTM055-ch06-exh.markdown) — Solved
+- [Chapter 6 · I.](ch06/GTM055-ch06-exi.markdown) — Solved
+- [Chapter 6 · J.](ch06/GTM055-ch06-exj.markdown) — Solved
+- [Chapter 6 · K.](ch06/GTM055-ch06-exk.markdown) — Solved
+- [Chapter 6 · L.](ch06/GTM055-ch06-exl.markdown) — Solved
+- [Chapter 6 · M.](ch06/GTM055-ch06-exm.markdown) — Solved
+- [Chapter 6 · N.](ch06/GTM055-ch06-exn.markdown) — Solved
+- [Chapter 6 · O.](ch06/GTM055-ch06-exo.markdown) — Solved
+- [Chapter 6 · P.](ch06/GTM055-ch06-exp.markdown) — Solved
+- [Chapter 6 · Q.](ch06/GTM055-ch06-exq.markdown) — Solved
+- [Chapter 6 · R.](ch06/GTM055-ch06-exr.markdown) — Solved
+- [Chapter 6 · S.](ch06/GTM055-ch06-exs.markdown) — Solved
+- [Chapter 6 · T.](ch06/GTM055-ch06-ext.markdown) — Solved
+- [Chapter 6 · U.](ch06/GTM055-ch06-exu.markdown) — Solved
+- [Chapter 6 · Operations on measurable functions](ch06/GTM055-ch06-measurable-functions.markdown) — Solved
+- [Chapter 6 · Proposition 6.1.](ch06/GTM055-ch06-proposition-6-1.markdown) — Solved
+- [Chapter 7 · A.](ch07/GTM055-ch07-exa.markdown) — Solved
+- [Chapter 7 · Example L.](ch07/GTM055-ch07-example-l.markdown) — Solved
+- [Chapter 7 · B.](ch07/GTM055-ch07-exb.markdown) — Solved
+- [Chapter 7 · C.](ch07/GTM055-ch07-exc.markdown) — Solved
+- [Chapter 7 · D.](ch07/GTM055-ch07-exd.markdown) — Solved
+- [Chapter 7 · E.](ch07/GTM055-ch07-exe.markdown) — Solved
+- [Chapter 7 · F.](ch07/GTM055-ch07-exf.markdown) — Solved
+- [Chapter 7 · G.](ch07/GTM055-ch07-exg.markdown) — Solved
+- [Chapter 7 · H.](ch07/GTM055-ch07-exh.markdown) — Solved
+- [Chapter 7 · I.](ch07/GTM055-ch07-exi.markdown) — Solved
+- [Chapter 7 · J.](ch07/GTM055-ch07-exj.markdown) — Solved
+- [Chapter 7 · K.](ch07/GTM055-ch07-exk.markdown) — Solved
+- [Chapter 7 · L.](ch07/GTM055-ch07-exl.markdown) — Solved
+- [Chapter 7 · M.](ch07/GTM055-ch07-exm.markdown) — Solved
+- [Chapter 7 · N.](ch07/GTM055-ch07-exn.markdown) — Solved
+- [Chapter 7 · O.](ch07/GTM055-ch07-exo.markdown) — Solved
+- [Chapter 7 · P.](ch07/GTM055-ch07-exp.markdown) — Solved
+- [Chapter 7 · Q.](ch07/GTM055-ch07-exq.markdown) — Solved
+- [Chapter 7 · R.](ch07/GTM055-ch07-exr.markdown) — Solved
+- [Chapter 7 · S.](ch07/GTM055-ch07-exs.markdown) — Solved
+- [Chapter 7 · T.](ch07/GTM055-ch07-ext.markdown) — Solved
+- [Chapter 7 · U.](ch07/GTM055-ch07-exu.markdown) — Solved
+- [Chapter 7 · V.](ch07/GTM055-ch07-exv.markdown) — Solved
+- [Chapter 7 · W.](ch07/GTM055-ch07-exw.markdown) — Solved
+- [Chapter 7 · X.](ch07/GTM055-ch07-exx.markdown) — Solved
+- [Chapter 7 · Proposition 7.1.](ch07/GTM055-ch07-proposition-7-1.markdown) — Solved
+- [Chapter 7 · Proposition 7.3.](ch07/GTM055-ch07-proposition-7-3.markdown) — Solved
+- [Chapter 7 · Proposition 7.4.](ch07/GTM055-ch07-proposition-7-4.markdown) — Solved
+- [Chapter 7 · Theorem 7.6. Construction of the integral](ch07/GTM055-ch07-theorem-7-6-existence.markdown) — Solved
+- [Chapter 8 · A.](ch08/GTM055-ch08-exa.markdown) — Solved
+- [Chapter 8 · Example E.](ch08/GTM055-ch08-example-e.markdown) — Solved
+- [Chapter 8 · Example J.](ch08/GTM055-ch08-example-j.markdown) — Solved
+- [Chapter 8 · B.](ch08/GTM055-ch08-exb.markdown) — Solved
+- [Chapter 8 · C.](ch08/GTM055-ch08-exc.markdown) — Solved
+- [Chapter 8 · D.](ch08/GTM055-ch08-exd.markdown) — Solved
+- [Chapter 8 · E.](ch08/GTM055-ch08-exe.markdown) — Solved
+- [Chapter 8 · F.](ch08/GTM055-ch08-exf.markdown) — Solved
+- [Chapter 8 · G.](ch08/GTM055-ch08-exg.markdown) — Solved
+- [Chapter 8 · H.](ch08/GTM055-ch08-exh.markdown) — Solved
+- [Chapter 8 · I.](ch08/GTM055-ch08-exi.markdown) — Solved
+- [Chapter 8 · J.](ch08/GTM055-ch08-exj.markdown) — Solved
+- [Chapter 8 · K.](ch08/GTM055-ch08-exk.markdown) — Solved
+- [Chapter 8 · L.](ch08/GTM055-ch08-exl.markdown) — Solved
+- [Chapter 8 · M.](ch08/GTM055-ch08-exm.markdown) — Solved
+- [Chapter 8 · N.](ch08/GTM055-ch08-exn.markdown) — Solved
+- [Chapter 8 · O.](ch08/GTM055-ch08-exo.markdown) — Solved
+- [Chapter 8 · P.](ch08/GTM055-ch08-exp.markdown) — Solved
+- [Chapter 8 · Q.](ch08/GTM055-ch08-exq.markdown) — Solved
+- [Chapter 8 · R.](ch08/GTM055-ch08-exr.markdown) — Solved
+- [Chapter 8 · S.](ch08/GTM055-ch08-exs.markdown) — Solved
+- [Chapter 8 · T.](ch08/GTM055-ch08-ext.markdown) — Solved
+- [Chapter 8 · U.](ch08/GTM055-ch08-exu.markdown) — Solved
+- [Chapter 8 · V.](ch08/GTM055-ch08-exv.markdown) — Solved
+- [Chapter 8 · W.](ch08/GTM055-ch08-exw.markdown) — Solved
+- [Chapter 8 · X.](ch08/GTM055-ch08-exx.markdown) — Solved
+- [Chapter 8 · Y.](ch08/GTM055-ch08-exy.markdown) — Solved
+- [Chapter 8 · Induced integral](ch08/GTM055-ch08-induced-integral.markdown) — Solved
+- [Chapter 8 · Theorem 8.13 (Lebesgue).](ch08/GTM055-ch08-theorem-8-13.markdown) — Solved
+- [Chapter 9 · A.](ch09/GTM055-ch09-exa.markdown) — Solved
+- [Chapter 9 · Example D.](ch09/GTM055-ch09-example-d.markdown) — Solved
+- [Chapter 9 · Example K.](ch09/GTM055-ch09-example-k.markdown) — Solved
+- [Chapter 9 · B.](ch09/GTM055-ch09-exb.markdown) — Solved
+- [Chapter 9 · C.](ch09/GTM055-ch09-exc.markdown) — Solved
+- [Chapter 9 · D.](ch09/GTM055-ch09-exd.markdown) — Solved
+- [Chapter 9 · E.](ch09/GTM055-ch09-exe.markdown) — Solved
+- [Chapter 9 · F.](ch09/GTM055-ch09-exf.markdown) — Solved
+- [Chapter 9 · G.](ch09/GTM055-ch09-exg.markdown) — Solved
+- [Chapter 9 · H.](ch09/GTM055-ch09-exh.markdown) — Solved
+- [Chapter 9 · I.](ch09/GTM055-ch09-exi.markdown) — Solved
+- [Chapter 9 · J.](ch09/GTM055-ch09-exj.markdown) — Solved
+- [Chapter 9 · K.](ch09/GTM055-ch09-exk.markdown) — Solved
+- [Chapter 9 · L.](ch09/GTM055-ch09-exl.markdown) — Solved
+- [Chapter 9 · M.](ch09/GTM055-ch09-exm.markdown) — Solved
+- [Chapter 9 · N.](ch09/GTM055-ch09-exn.markdown) — Solved
+- [Chapter 9 · O.](ch09/GTM055-ch09-exo.markdown) — Solved
+- [Chapter 9 · P.](ch09/GTM055-ch09-exp.markdown) — Solved
+- [Chapter 9 · Q.](ch09/GTM055-ch09-exq.markdown) — Solved
+- [Chapter 9 · R.](ch09/GTM055-ch09-exr.markdown) — Solved
+- [Chapter 9 · S.](ch09/GTM055-ch09-exs.markdown) — Solved
+- [Chapter 9 · T.](ch09/GTM055-ch09-ext.markdown) — Solved
+- [Chapter 9 · U.](ch09/GTM055-ch09-exu.markdown) — Solved
+- [Chapter 9 · V.](ch09/GTM055-ch09-exv.markdown) — Solved
+- [Chapter 9 · W.](ch09/GTM055-ch09-exw.markdown) — Solved
+- [Chapter 9 · X.](ch09/GTM055-ch09-exx.markdown) — Solved
+- [Chapter 9 · Y.](ch09/GTM055-ch09-exy.markdown) — Solved
+- [Chapter 9 · Proposition 9.9.](ch09/GTM055-ch09-proposition-9-9.markdown) — Solved
+- [Chapter 9 · Theorem 9.10.](ch09/GTM055-ch09-theorem-9-10.markdown) — Solved
+- [Chapter 9 · Theorem 9.11.](ch09/GTM055-ch09-theorem-9-11.markdown) — Solved
+- [Chapter 9 · Theorem 9.6 (Radon–Nikodym Theorem).](ch09/GTM055-ch09-theorem-9-6.markdown) — Solved
+- [Chapter 9 · Weak measure ring isomorphisms](ch09/GTM055-ch09-weak-isomorphism.markdown) — Solved
+- [Chapter 9 · Weighted integral](ch09/GTM055-ch09-weighted-integral.markdown) — Solved
+- [Chapter 10 · A.](ch10/GTM055-ch10-exa.markdown) — Solved
+- [Chapter 10 · B.](ch10/GTM055-ch10-exb.markdown) — Solved
+- [Chapter 10 · C.](ch10/GTM055-ch10-exc.markdown) — Solved
+- [Chapter 10 · D.](ch10/GTM055-ch10-exd.markdown) — Solved
+- [Chapter 10 · E.](ch10/GTM055-ch10-exe.markdown) — Solved
+- [Chapter 10 · F.](ch10/GTM055-ch10-exf.markdown) — Solved
+- [Chapter 10 · G.](ch10/GTM055-ch10-exg.markdown) — Solved
+- [Chapter 10 · H.](ch10/GTM055-ch10-exh.markdown) — Solved
+- [Chapter 10 · I.](ch10/GTM055-ch10-exi.markdown) — Solved
+- [Chapter 10 · J.](ch10/GTM055-ch10-exj.markdown) — Solved
+- [Chapter 10 · K.](ch10/GTM055-ch10-exk.markdown) — Solved
+- [Chapter 10 · L.](ch10/GTM055-ch10-exl.markdown) — Solved
+- [Chapter 10 · M.](ch10/GTM055-ch10-exm.markdown) — Solved
+- [Chapter 10 · N.](ch10/GTM055-ch10-exn.markdown) — Solved
+- [Chapter 10 · O.](ch10/GTM055-ch10-exo.markdown) — Solved
+- [Chapter 10 · P.](ch10/GTM055-ch10-exp.markdown) — Solved
+- [Chapter 10 · Q.](ch10/GTM055-ch10-exq.markdown) — Solved
+- [Chapter 10 · R.](ch10/GTM055-ch10-exr.markdown) — Solved
+- [Chapter 10 · S.](ch10/GTM055-ch10-exs.markdown) — Solved
+- [Chapter 10 · T.](ch10/GTM055-ch10-ext.markdown) — Solved
+- [Chapter 10 · U.](ch10/GTM055-ch10-exu.markdown) — Solved
+- [Chapter 10 · V.](ch10/GTM055-ch10-exv.markdown) — Solved
+- [Chapter 10 · W.](ch10/GTM055-ch10-exw.markdown) — Solved
+- [Chapter 10 · X.](ch10/GTM055-ch10-exx.markdown) — Solved
+- [Chapter 10 · Lemma 10.12.](ch10/GTM055-ch10-lemma-10-12.markdown) — Solved
+- [Chapter 10 · Proposition 10.15.](ch10/GTM055-ch10-proposition-10-15.markdown) — Solved
+- [Chapter 10 · Theorem 10.9.](ch10/GTM055-ch10-theorem-10-9.markdown) — Solved
+- [Chapter 11 · Direct sum norm](ch11/GTM055-ch11-direct-sum-norm.markdown) — Solved
+- [Chapter 11 · A.](ch11/GTM055-ch11-exa.markdown) — Solved
+- [Chapter 11 · Example B.](ch11/GTM055-ch11-example-b.markdown) — Solved
+- [Chapter 11 · Example D.](ch11/GTM055-ch11-example-d.markdown) — Solved
+- [Chapter 11 · Example E.](ch11/GTM055-ch11-example-e.markdown) — Solved
+- [Chapter 11 · Example F.](ch11/GTM055-ch11-example-f.markdown) — Solved
+- [Chapter 11 · Example I.](ch11/GTM055-ch11-example-i.markdown) — Solved
+- [Chapter 11 · Example J.](ch11/GTM055-ch11-example-j.markdown) — Solved
+- [Chapter 11 · Example K.](ch11/GTM055-ch11-example-k.markdown) — Solved
+- [Chapter 11 · Example M.](ch11/GTM055-ch11-example-m.markdown) — Solved
+- [Chapter 11 · Example O.](ch11/GTM055-ch11-example-o.markdown) — Solved
+- [Chapter 11 · B.](ch11/GTM055-ch11-exb.markdown) — Solved
+- [Chapter 11 · C.](ch11/GTM055-ch11-exc.markdown) — Solved
+- [Chapter 11 · D.](ch11/GTM055-ch11-exd.markdown) — Solved
+- [Chapter 11 · E.](ch11/GTM055-ch11-exe.markdown) — Solved
+- [Chapter 11 · F.](ch11/GTM055-ch11-exf.markdown) — Solved
+- [Chapter 11 · G.](ch11/GTM055-ch11-exg.markdown) — Solved
+- [Chapter 11 · H.](ch11/GTM055-ch11-exh.markdown) — Solved
+- [Chapter 11 · I.](ch11/GTM055-ch11-exi.markdown) — Solved
+- [Chapter 11 · J.](ch11/GTM055-ch11-exj.markdown) — Solved
+- [Chapter 11 · K.](ch11/GTM055-ch11-exk.markdown) — Solved
+- [Chapter 11 · L.](ch11/GTM055-ch11-exl.markdown) — Solved
+- [Chapter 11 · M.](ch11/GTM055-ch11-exm.markdown) — Solved
+- [Chapter 11 · N.](ch11/GTM055-ch11-exn.markdown) — Solved
+- [Chapter 11 · O.](ch11/GTM055-ch11-exo.markdown) — Solved
+- [Chapter 11 · P.](ch11/GTM055-ch11-exp.markdown) — Solved
+- [Chapter 11 · Q.](ch11/GTM055-ch11-exq.markdown) — Solved
+- [Chapter 11 · R.](ch11/GTM055-ch11-exr.markdown) — Solved
+- [Chapter 11 · S.](ch11/GTM055-ch11-exs.markdown) — Solved
+- [Chapter 11 · T.](ch11/GTM055-ch11-ext.markdown) — Solved
+- [Chapter 11 · U.](ch11/GTM055-ch11-exu.markdown) — Solved
+- [Chapter 11 · V.](ch11/GTM055-ch11-exv.markdown) — Solved
+- [Chapter 11 · W.](ch11/GTM055-ch11-exw.markdown) — Solved
+- [Chapter 11 · X.](ch11/GTM055-ch11-exx.markdown) — Solved
+- [Chapter 11 · Y.](ch11/GTM055-ch11-exy.markdown) — Solved
+- [Chapter 11 · Proposition 11.12.](ch11/GTM055-ch11-proposition-11-12.markdown) — Solved
+- [Chapter 11 · Proposition 11.17.](ch11/GTM055-ch11-proposition-11-17.markdown) — Solved
+- [Chapter 11 · Proposition 11.2.](ch11/GTM055-ch11-proposition-11-2.markdown) — Solved
+- [Chapter 11 · Proposition 11.30.](ch11/GTM055-ch11-proposition-11-30.markdown) — Solved
+- [Chapter 11 · Proposition 11.31.](ch11/GTM055-ch11-proposition-11-31.markdown) — Solved
+- [Chapter 11 · Proposition 11.5.](ch11/GTM055-ch11-proposition-11-5.markdown) — Solved
+- [Chapter 11 · Topology induced by a pseudonorm](ch11/GTM055-ch11-pseudonorm-topology.markdown) — Solved
+- [Chapter 11 · Quotient norm](ch11/GTM055-ch11-quotient-norm.markdown) — Solved
+- [Chapter 11 · Theorem 11.16.](ch11/GTM055-ch11-theorem-11-16.markdown) — Solved
+- [Chapter 12 · A.](ch12/GTM055-ch12-exa.markdown) — Solved
+- [Chapter 12 · Example C.](ch12/GTM055-ch12-example-c.markdown) — Solved
+- [Chapter 12 · Example E.](ch12/GTM055-ch12-example-e.markdown) — Solved
+- [Chapter 12 · Example K.](ch12/GTM055-ch12-example-k.markdown) — Solved
+- [Chapter 12 · Example M.](ch12/GTM055-ch12-example-m.markdown) — Solved
+- [Chapter 12 · Example T.](ch12/GTM055-ch12-example-t.markdown) — Solved
+- [Chapter 12 · Example U (G. Lumer).](ch12/GTM055-ch12-example-u.markdown) — Solved
+- [Chapter 12 · B.](ch12/GTM055-ch12-exb.markdown) — Solved
+- [Chapter 12 · C.](ch12/GTM055-ch12-exc.markdown) — Solved
+- [Chapter 12 · D.](ch12/GTM055-ch12-exd.markdown) — Solved
+- [Chapter 12 · E.](ch12/GTM055-ch12-exe.markdown) — Solved
+- [Chapter 12 · F.](ch12/GTM055-ch12-exf.markdown) — Solved
+- [Chapter 12 · G.](ch12/GTM055-ch12-exg.markdown) — Solved
+- [Chapter 12 · H.](ch12/GTM055-ch12-exh.markdown) — Solved
+- [Chapter 12 · I.](ch12/GTM055-ch12-exi.markdown) — Solved
+- [Chapter 12 · J.](ch12/GTM055-ch12-exj.markdown) — Solved
+- [Chapter 12 · K.](ch12/GTM055-ch12-exk.markdown) — Solved
+- [Chapter 12 · L.](ch12/GTM055-ch12-exl.markdown) — Solved
+- [Chapter 12 · M.](ch12/GTM055-ch12-exm.markdown) — Solved
+- [Chapter 12 · N.](ch12/GTM055-ch12-exn.markdown) — Solved
+- [Chapter 12 · O.](ch12/GTM055-ch12-exo.markdown) — Solved
+- [Chapter 12 · P.](ch12/GTM055-ch12-exp.markdown) — Solved
+- [Chapter 12 · Q.](ch12/GTM055-ch12-exq.markdown) — Solved
+- [Chapter 12 · R.](ch12/GTM055-ch12-exr.markdown) — Solved
+- [Chapter 12 · S.](ch12/GTM055-ch12-exs.markdown) — Solved
+- [Chapter 12 · T.](ch12/GTM055-ch12-ext.markdown) — Solved
+- [Chapter 12 · U.](ch12/GTM055-ch12-exu.markdown) — Solved
+- [Chapter 12 · V.](ch12/GTM055-ch12-exv.markdown) — Solved
+- [Chapter 12 · W.](ch12/GTM055-ch12-exw.markdown) — Solved
+- [Chapter 12 · X.](ch12/GTM055-ch12-exx.markdown) — Solved
+- [Chapter 12 · Y.](ch12/GTM055-ch12-exy.markdown) — Solved
+- [Chapter 12 · Left and right inverses](ch12/GTM055-ch12-left-right-inverse.markdown) — Solved
+- [Chapter 12 · Lemma 12.8.](ch12/GTM055-ch12-lemma-12-8.markdown) — Solved
+- [Chapter 12 · Linear isometries](ch12/GTM055-ch12-linear-isometries.markdown) — Solved
+- [Chapter 12 · Operator norm formulas](ch12/GTM055-ch12-operator-norm-formulas.markdown) — Solved
+- [Chapter 12 · Completeness of the operator space](ch12/GTM055-ch12-operator-space.markdown) — Solved
+- [Chapter 13 · A.](ch13/GTM055-ch13-exa.markdown) — Solved
+- [Chapter 13 · Example A.](ch13/GTM055-ch13-example-a.markdown) — Solved
+- [Chapter 13 · Example B.](ch13/GTM055-ch13-example-b.markdown) — Solved
+- [Chapter 13 · Example C.](ch13/GTM055-ch13-example-c.markdown) — Solved
+- [Chapter 13 · Example D ([1; Ch. III, Lemme 1]).](ch13/GTM055-ch13-example-d.markdown) — Solved
+- [Chapter 13 · Example E.](ch13/GTM055-ch13-example-e.markdown) — Solved
+- [Chapter 13 · Example F.](ch13/GTM055-ch13-example-f.markdown) — Solved
+- [Chapter 13 · B.](ch13/GTM055-ch13-exb.markdown) — Solved
+- [Chapter 13 · C.](ch13/GTM055-ch13-exc.markdown) — Solved
+- [Chapter 13 · D.](ch13/GTM055-ch13-exd.markdown) — Solved
+- [Chapter 13 · E.](ch13/GTM055-ch13-exe.markdown) — Solved
+- [Chapter 13 · F.](ch13/GTM055-ch13-exf.markdown) — Solved
+- [Chapter 13 · G.](ch13/GTM055-ch13-exg.markdown) — Solved
+- [Chapter 13 · H.](ch13/GTM055-ch13-exh.markdown) — Solved
+- [Chapter 13 · I.](ch13/GTM055-ch13-exi.markdown) — Solved
+- [Chapter 13 · J.](ch13/GTM055-ch13-exj.markdown) — Solved
+- [Chapter 13 · K.](ch13/GTM055-ch13-exk.markdown) — Solved
+- [Chapter 13 · L.](ch13/GTM055-ch13-exl.markdown) — Solved
+- [Chapter 13 · M.](ch13/GTM055-ch13-exm.markdown) — Solved
+- [Chapter 13 · N.](ch13/GTM055-ch13-exn.markdown) — Solved
+- [Chapter 13 · O.](ch13/GTM055-ch13-exo.markdown) — Solved
+- [Chapter 13 · P.](ch13/GTM055-ch13-exp.markdown) — Solved
+- [Chapter 13 · Q.](ch13/GTM055-ch13-exq.markdown) — Solved
+- [Chapter 13 · R.](ch13/GTM055-ch13-exr.markdown) — Solved
+- [Chapter 13 · S.](ch13/GTM055-ch13-exs.markdown) — Solved
+- [Chapter 13 · T.](ch13/GTM055-ch13-ext.markdown) — Solved
+- [Chapter 13 · Lemma 13.1.](ch13/GTM055-ch13-lemma-13-1.markdown) — Solved
+- [Chapter 13 · Lemma 13.2.](ch13/GTM055-ch13-lemma-13-2.markdown) — Solved
+- [Chapter 13 · When is the graph of T closed in E ⊕₁ F?](ch13/GTM055-ch13-linear-graph.markdown) — Solved
+- [Chapter 13 · Proposition 13.7.](ch13/GTM055-ch13-proposition-13-7.markdown) — Solved
+- [Chapter 13 · Theorem 13.4 (Closed Graph Theorem).](ch13/GTM055-ch13-theorem-13-4.markdown) — Solved
+- [Chapter 14 · If C is also balanced](ch14/GTM055-ch14-balanced-gauge.markdown) — Solved
+- [Chapter 14 · Corollary 14.11.](ch14/GTM055-ch14-corollary-14-11.markdown) — Solved
+- [Chapter 14 · Definition.](ch14/GTM055-ch14-definition-hyperplane.markdown) — Solved
+- [Chapter 14 · A.](ch14/GTM055-ch14-exa.markdown) — Solved
+- [Chapter 14 · Example A.](ch14/GTM055-ch14-example-a.markdown) — Solved
+- [Chapter 14 · Example B.](ch14/GTM055-ch14-example-b.markdown) — Solved
+- [Chapter 14 · Example C.](ch14/GTM055-ch14-example-c.markdown) — Solved
+- [Chapter 14 · Example D.](ch14/GTM055-ch14-example-d.markdown) — Solved
+- [Chapter 14 · Example E.](ch14/GTM055-ch14-example-e.markdown) — Solved
+- [Chapter 14 · Example F.](ch14/GTM055-ch14-example-f.markdown) — Solved
+- [Chapter 14 · Example G.](ch14/GTM055-ch14-example-g.markdown) — Solved
+- [Chapter 14 · Example H.](ch14/GTM055-ch14-example-h.markdown) — Solved
+- [Chapter 14 · Example I.](ch14/GTM055-ch14-example-i.markdown) — Solved
+- [Chapter 14 · Example J.](ch14/GTM055-ch14-example-j.markdown) — Solved
+- [Chapter 14 · Example K.](ch14/GTM055-ch14-example-k.markdown) — Solved
+- [Chapter 14 · Example L.](ch14/GTM055-ch14-example-l.markdown) — Solved
+- [Chapter 14 · Example M.](ch14/GTM055-ch14-example-m.markdown) — Solved
+- [Chapter 14 · Example N.](ch14/GTM055-ch14-example-n.markdown) — Solved
+- [Chapter 14 · B.](ch14/GTM055-ch14-exb.markdown) — Solved
+- [Chapter 14 · C.](ch14/GTM055-ch14-exc.markdown) — Solved
+- [Chapter 14 · D.](ch14/GTM055-ch14-exd.markdown) — Solved
+- [Chapter 14 · E.](ch14/GTM055-ch14-exe.markdown) — Solved
+- [Chapter 14 · F.](ch14/GTM055-ch14-exf.markdown) — Solved
+- [Chapter 14 · G.](ch14/GTM055-ch14-exg.markdown) — Solved
+- [Chapter 14 · H.](ch14/GTM055-ch14-exh.markdown) — Solved
+- [Chapter 14 · I.](ch14/GTM055-ch14-exi.markdown) — Solved
+- [Chapter 14 · J.](ch14/GTM055-ch14-exj.markdown) — Solved
+- [Chapter 14 · K.](ch14/GTM055-ch14-exk.markdown) — Solved
+- [Chapter 14 · L.](ch14/GTM055-ch14-exl.markdown) — Solved
+- [Chapter 14 · M.](ch14/GTM055-ch14-exm.markdown) — Solved
+- [Chapter 14 · N.](ch14/GTM055-ch14-exn.markdown) — Solved
+- [Chapter 14 · O.](ch14/GTM055-ch14-exo.markdown) — Solved
+- [Chapter 14 · P.](ch14/GTM055-ch14-exp.markdown) — Solved
+- [Chapter 14 · Q.](ch14/GTM055-ch14-exq.markdown) — Solved
+- [Chapter 14 · R.](ch14/GTM055-ch14-exr.markdown) — Solved
+- [Chapter 14 · S.](ch14/GTM055-ch14-exs.markdown) — Solved
+- [Chapter 14 · T.](ch14/GTM055-ch14-ext.markdown) — Solved
+- [Chapter 14 · U.](ch14/GTM055-ch14-exu.markdown) — Solved
+- [Chapter 14 · V.](ch14/GTM055-ch14-exv.markdown) — Solved
+- [Chapter 14 · W.](ch14/GTM055-ch14-exw.markdown) — Solved
+- [Chapter 14 · Note.](ch14/GTM055-ch14-note-neighborhood-bases.markdown) — Solved
+- [Chapter 14 · Proposition 14.10.](ch14/GTM055-ch14-proposition-14-10.markdown) — Solved
+- [Chapter 14 · Proposition 14.12.](ch14/GTM055-ch14-proposition-14-12.markdown) — Solved
+- [Chapter 14 · Proposition 14.13.](ch14/GTM055-ch14-proposition-14-13.markdown) — Solved
+- [Chapter 14 · Proposition 14.14.](ch14/GTM055-ch14-proposition-14-14.markdown) — Solved
+- [Chapter 14 · Proposition 14.15.](ch14/GTM055-ch14-proposition-14-15.markdown) — Solved
+- [Chapter 14 · Proposition 14.4.](ch14/GTM055-ch14-proposition-14-4.markdown) — Solved
+- [Chapter 14 · Proposition 14.5.](ch14/GTM055-ch14-proposition-14-5.markdown) — Solved
+- [Chapter 14 · Proposition 14.6.](ch14/GTM055-ch14-proposition-14-6.markdown) — Solved
+- [Chapter 14 · Proposition 14.7.](ch14/GTM055-ch14-proposition-14-7.markdown) — Solved
+- [Chapter 14 · Proposition 14.8.](ch14/GTM055-ch14-proposition-14-8.markdown) — Solved
+- [Chapter 14 · Proposition 14.9.](ch14/GTM055-ch14-proposition-14-9.markdown) — Solved
+- [Chapter 14 · That a smallest M does indeed exist whenever f is bounded with respect to σ](ch14/GTM055-ch14-pseudonorm-bound.markdown) — Solved
+- [Chapter 14 · Theorem 14.3 (Hahn–Banach Theorem).](ch14/GTM055-ch14-theorem-14-3.markdown) — Solved
+- [Chapter 15 · Corollary 15.5.](ch15/GTM055-ch15-corollary-15-5.markdown) — Solved
+- [Chapter 15 · Definition.](ch15/GTM055-ch15-definition-inductive-limit.markdown) — Solved
+- [Chapter 15 · Let {xₙ} be a sequence in the unit ball (ℓₚ)₁](ch15/GTM055-ch15-diagonal-process.markdown) — Solved
+- [Chapter 15 · A.](ch15/GTM055-ch15-exa.markdown) — Solved
+- [Chapter 15 · Example A.](ch15/GTM055-ch15-example-a.markdown) — Solved
+- [Chapter 15 · Example B.](ch15/GTM055-ch15-example-b.markdown) — Solved
+- [Chapter 15 · Example C.](ch15/GTM055-ch15-example-c.markdown) — Solved
+- [Chapter 15 · Example D.](ch15/GTM055-ch15-example-d.markdown) — Solved
+- [Chapter 15 · Example E.](ch15/GTM055-ch15-example-e.markdown) — Solved
+- [Chapter 15 · Example F.](ch15/GTM055-ch15-example-f.markdown) — Solved
+- [Chapter 15 · Example G.](ch15/GTM055-ch15-example-g.markdown) — Solved
+- [Chapter 15 · Example H.](ch15/GTM055-ch15-example-h.markdown) — Solved
+- [Chapter 15 · Example I.](ch15/GTM055-ch15-example-i.markdown) — Solved
+- [Chapter 15 · Example J.](ch15/GTM055-ch15-example-j.markdown) — Solved
+- [Chapter 15 · Example K.](ch15/GTM055-ch15-example-k.markdown) — Solved
+- [Chapter 15 · Example L.](ch15/GTM055-ch15-example-l.markdown) — Solved
+- [Chapter 15 · Example M.](ch15/GTM055-ch15-example-m.markdown) — Solved
+- [Chapter 15 · Example N.](ch15/GTM055-ch15-example-n.markdown) — Solved
+- [Chapter 15 · Example O.](ch15/GTM055-ch15-example-o.markdown) — Solved
+- [Chapter 15 · Example P.](ch15/GTM055-ch15-example-p.markdown) — Solved
+- [Chapter 15 · Example Q.](ch15/GTM055-ch15-example-q.markdown) — Solved
+- [Chapter 15 · B.](ch15/GTM055-ch15-exb.markdown) — Solved
+- [Chapter 15 · C.](ch15/GTM055-ch15-exc.markdown) — Solved
+- [Chapter 15 · D.](ch15/GTM055-ch15-exd.markdown) — Solved
+- [Chapter 15 · E.](ch15/GTM055-ch15-exe.markdown) — Solved
+- [Chapter 15 · F.](ch15/GTM055-ch15-exf.markdown) — Solved
+- [Chapter 15 · G.](ch15/GTM055-ch15-exg.markdown) — Solved
+- [Chapter 15 · H.](ch15/GTM055-ch15-exh.markdown) — Solved
+- [Chapter 15 · I.](ch15/GTM055-ch15-exi.markdown) — Solved
+- [Chapter 15 · J.](ch15/GTM055-ch15-exj.markdown) — Solved
+- [Chapter 15 · K.](ch15/GTM055-ch15-exk.markdown) — Solved
+- [Chapter 15 · L.](ch15/GTM055-ch15-exl.markdown) — Solved
+- [Chapter 15 · M.](ch15/GTM055-ch15-exm.markdown) — Solved
+- [Chapter 15 · N.](ch15/GTM055-ch15-exn.markdown) — Solved
+- [Chapter 15 · O.](ch15/GTM055-ch15-exo.markdown) — Solved
+- [Chapter 15 · P.](ch15/GTM055-ch15-exp.markdown) — Solved
+- [Chapter 15 · Q.](ch15/GTM055-ch15-exq.markdown) — Solved
+- [Chapter 15 · R.](ch15/GTM055-ch15-exr.markdown) — Solved
+- [Chapter 15 · S.](ch15/GTM055-ch15-exs.markdown) — Solved
+- [Chapter 15 · T.](ch15/GTM055-ch15-ext.markdown) — Solved
+- [Chapter 15 · U.](ch15/GTM055-ch15-exu.markdown) — Solved
+- [Chapter 15 · V.](ch15/GTM055-ch15-exv.markdown) — Solved
+- [Chapter 15 · W.](ch15/GTM055-ch15-exw.markdown) — Solved
+- [Chapter 15 · X.](ch15/GTM055-ch15-exx.markdown) — Solved
+- [Chapter 15 · There is no loss of generality in assuming M to be a linear manifold](ch15/GTM055-ch15-induced-linear-span.markdown) — Solved
+- [Chapter 15 · Lemma 15.1.](ch15/GTM055-ch15-lemma-15-1.markdown) — Solved
+- [Chapter 15 · Proposition 15.10.](ch15/GTM055-ch15-proposition-15-10.markdown) — Solved
+- [Chapter 15 · Proposition 15.12.](ch15/GTM055-ch15-proposition-15-12.markdown) — Solved
+- [Chapter 15 · Proposition 15.13.](ch15/GTM055-ch15-proposition-15-13.markdown) — Solved
+- [Chapter 15 · Proposition 15.2.](ch15/GTM055-ch15-proposition-15-2.markdown) — Solved
+- [Chapter 15 · Proposition 15.3.](ch15/GTM055-ch15-proposition-15-3.markdown) — Solved
+- [Chapter 15 · Proposition 15.4.](ch15/GTM055-ch15-proposition-15-4.markdown) — Solved
+- [Chapter 15 · Proposition 15.6.](ch15/GTM055-ch15-proposition-15-6.markdown) — Solved
+- [Chapter 15 · Proposition 15.7.](ch15/GTM055-ch15-proposition-15-7.markdown) — Solved
+- [Chapter 15 · Proposition 15.8.](ch15/GTM055-ch15-proposition-15-8.markdown) — Solved
+- [Chapter 15 · Proposition 15.9.](ch15/GTM055-ch15-proposition-15-9.markdown) — Solved
+- [Chapter 15 · Theorem 15.11 (Alaoglu's Theorem).](ch15/GTM055-ch15-theorem-15-11.markdown) — Solved
+- [Chapter 16 · If ⟨E, F⟩ is a dual pair and C is an arbitrary nonempty collection of weakly bounded subsets of E](ch16/GTM055-ch16-admissible-polar-criterion.markdown) — Solved
+- [Chapter 16 · Converse of Problem J](ch16/GTM055-ch16-closed-range-converse.markdown) — Solved
+- [Chapter 16 · Corollary 16.10.](ch16/GTM055-ch16-corollary-16-10.markdown) — Solved
+- [Chapter 16 · Corollary 16.11.](ch16/GTM055-ch16-corollary-16-11.markdown) — Solved
+- [Chapter 16 · Corollary 16.16.](ch16/GTM055-ch16-corollary-16-16.markdown) — Solved
+- [Chapter 16 · Corollary 16.18.](ch16/GTM055-ch16-corollary-16-18.markdown) — Solved
+- [Chapter 16 · Corollary 16.3.](ch16/GTM055-ch16-corollary-16-3.markdown) — Solved
+- [Chapter 16 · Corollary 16.5.](ch16/GTM055-ch16-corollary-16-5.markdown) — Solved
+- [Chapter 16 · Definition.](ch16/GTM055-ch16-definition-absorption.markdown) — Solved
+- [Chapter 16 · Definition.](ch16/GTM055-ch16-definition-adjoint.markdown) — Solved
+- [Chapter 16 · Definition.](ch16/GTM055-ch16-definition-dual-pair.markdown) — Solved
+- [Chapter 16 · Definition.](ch16/GTM055-ch16-definition-polar.markdown) — Solved
+- [Chapter 16 · Definition.](ch16/GTM055-ch16-definition-reflexive.markdown) — Solved
+- [Chapter 16 · Definition.](ch16/GTM055-ch16-definition-topology-dual-pair.markdown) — Solved
+- [Chapter 16 · Definition.](ch16/GTM055-ch16-definition-uniform-convergence.markdown) — Solved
+- [Chapter 16 · Definition.](ch16/GTM055-ch16-definition-weak-star.markdown) — Solved
+- [Chapter 16 · A.](ch16/GTM055-ch16-exa.markdown) — Solved
+- [Chapter 16 · Example A.](ch16/GTM055-ch16-example-a.markdown) — Solved
+- [Chapter 16 · Example B.](ch16/GTM055-ch16-example-b.markdown) — Solved
+- [Chapter 16 · Example C.](ch16/GTM055-ch16-example-c.markdown) — Solved
+- [Chapter 16 · Example D.](ch16/GTM055-ch16-example-d.markdown) — Solved
+- [Chapter 16 · Example E.](ch16/GTM055-ch16-example-e.markdown) — Solved
+- [Chapter 16 · Example F.](ch16/GTM055-ch16-example-f.markdown) — Solved
+- [Chapter 16 · Example G.](ch16/GTM055-ch16-example-g.markdown) — Solved
+- [Chapter 16 · Example H.](ch16/GTM055-ch16-example-h.markdown) — Solved
+- [Chapter 16 · Example I.](ch16/GTM055-ch16-example-i.markdown) — Solved
+- [Chapter 16 · Example J.](ch16/GTM055-ch16-example-j.markdown) — Solved
+- [Chapter 16 · Example K.](ch16/GTM055-ch16-example-k.markdown) — Solved
+- [Chapter 16 · Example L.](ch16/GTM055-ch16-example-l.markdown) — Solved
+- [Chapter 16 · Example M.](ch16/GTM055-ch16-example-m.markdown) — Solved
+- [Chapter 16 · Example N.](ch16/GTM055-ch16-example-n.markdown) — Solved
+- [Chapter 16 · Example O.](ch16/GTM055-ch16-example-o.markdown) — Solved
+- [Chapter 16 · Example P.](ch16/GTM055-ch16-example-p.markdown) — Solved
+- [Chapter 16 · Example Q.](ch16/GTM055-ch16-example-q.markdown) — Solved
+- [Chapter 16 · Example R.](ch16/GTM055-ch16-example-r.markdown) — Solved
+- [Chapter 16 · Example S.](ch16/GTM055-ch16-example-s.markdown) — Solved
+- [Chapter 16 · Example T.](ch16/GTM055-ch16-example-t.markdown) — Solved
+- [Chapter 16 · Example U.](ch16/GTM055-ch16-example-u.markdown) — Solved
+- [Chapter 16 · Example V.](ch16/GTM055-ch16-example-v.markdown) — Solved
+- [Chapter 16 · Example W.](ch16/GTM055-ch16-example-w.markdown) — Solved
+- [Chapter 16 · B.](ch16/GTM055-ch16-exb.markdown) — Solved
+- [Chapter 16 · C.](ch16/GTM055-ch16-exc.markdown) — Solved
+- [Chapter 16 · D.](ch16/GTM055-ch16-exd.markdown) — Solved
+- [Chapter 16 · E.](ch16/GTM055-ch16-exe.markdown) — Solved
+- [Chapter 16 · F.](ch16/GTM055-ch16-exf.markdown) — Solved
+- [Chapter 16 · G.](ch16/GTM055-ch16-exg.markdown) — Solved
+- [Chapter 16 · H.](ch16/GTM055-ch16-exh.markdown) — Solved
+- [Chapter 16 · I.](ch16/GTM055-ch16-exi.markdown) — Solved
+- [Chapter 16 · J.](ch16/GTM055-ch16-exj.markdown) — Solved
+- [Chapter 16 · K.](ch16/GTM055-ch16-exk.markdown) — Solved
+- [Chapter 16 · L.](ch16/GTM055-ch16-exl.markdown) — Solved
+- [Chapter 16 · M.](ch16/GTM055-ch16-exm.markdown) — Solved
+- [Chapter 16 · N.](ch16/GTM055-ch16-exn.markdown) — Solved
+- [Chapter 16 · O.](ch16/GTM055-ch16-exo.markdown) — Solved
+- [Chapter 16 · P.](ch16/GTM055-ch16-exp.markdown) — Solved
+- [Chapter 16 · Q.](ch16/GTM055-ch16-exq.markdown) — Solved
+- [Chapter 16 · R.](ch16/GTM055-ch16-exr.markdown) — Solved
+- [Chapter 16 · S.](ch16/GTM055-ch16-exs.markdown) — Solved
+- [Chapter 16 · T.](ch16/GTM055-ch16-ext.markdown) — Solved
+- [Chapter 16 · U.](ch16/GTM055-ch16-exu.markdown) — Solved
+- [Chapter 16 · V.](ch16/GTM055-ch16-exv.markdown) — Solved
+- [Chapter 16 · W.](ch16/GTM055-ch16-exw.markdown) — Solved
+- [Chapter 16 · X.](ch16/GTM055-ch16-exx.markdown) — Solved
+- [Chapter 16 · Lemma 16.15.](ch16/GTM055-ch16-lemma-16-15.markdown) — Solved
+- [Chapter 16 · Lemma 16.21.](ch16/GTM055-ch16-lemma-16-21.markdown) — Solved
+- [Chapter 16 · Proposition 16.1.](ch16/GTM055-ch16-proposition-16-1.markdown) — Solved
+- [Chapter 16 · Proposition 16.12.](ch16/GTM055-ch16-proposition-16-12.markdown) — Solved
+- [Chapter 16 · Proposition 16.13.](ch16/GTM055-ch16-proposition-16-13.markdown) — Solved
+- [Chapter 16 · Proposition 16.14.](ch16/GTM055-ch16-proposition-16-14.markdown) — Solved
+- [Chapter 16 · Proposition 16.17.](ch16/GTM055-ch16-proposition-16-17.markdown) — Solved
+- [Chapter 16 · Proposition 16.19.](ch16/GTM055-ch16-proposition-16-19.markdown) — Solved
+- [Chapter 16 · Proposition 16.2.](ch16/GTM055-ch16-proposition-16-2.markdown) — Solved
+- [Chapter 16 · Proposition 16.20.](ch16/GTM055-ch16-proposition-16-20.markdown) — Solved
+- [Chapter 16 · Proposition 16.4.](ch16/GTM055-ch16-proposition-16-4.markdown) — Solved
+- [Chapter 16 · Proposition 16.6.](ch16/GTM055-ch16-proposition-16-6.markdown) — Solved
+- [Chapter 16 · Proposition 16.7.](ch16/GTM055-ch16-proposition-16-7.markdown) — Solved
+- [Chapter 16 · Proposition 16.8.](ch16/GTM055-ch16-proposition-16-8.markdown) — Solved
+- [Chapter 16 · Proposition 16.9.](ch16/GTM055-ch16-proposition-16-9.markdown) — Solved
+- [Chapter 16 · Suppose now, once again, that E is a separated locally convex space](ch16/GTM055-ch16-quotient-factorization.markdown) — Solved
+- [Chapter 16 · It is only when E is a reflexive Banach space](ch16/GTM055-ch16-reflexive-subspaces.markdown) — Solved
+- [Chapter 16 · Reflexivity is clearly an important property for a Banach space to have](ch16/GTM055-ch16-reflexivity-weak-topologies.markdown) — Solved
+- [Chapter 16 · If ⟨E, F⟩ is a dual pair, then, according to Proposition 16.19](ch16/GTM055-ch16-strong-topology.markdown) — Solved
+- [Chapter 16 · Theorem 16.22 (Mackey–Arens Theorem).](ch16/GTM055-ch16-theorem-16-22.markdown) — Solved
+- [Chapter 16 · Theorem 16.23 (Alaoglu–Bourbaki Theorem).](ch16/GTM055-ch16-theorem-16-23.markdown) — Solved
+- [Chapter 16 · Theorem 16.24 (Šmul'yan Criterion).](ch16/GTM055-ch16-theorem-16-24.markdown) — Solved
+- [Chapter 17 · Multiplication and Banach algebra line integrals](ch17/GTM055-ch17-banach-algebra-multiplication-integrals.markdown) — Solved
+- [Chapter 17 · Definition.](ch17/GTM055-ch17-definition-line-integral.markdown) — Solved
+- [Chapter 17 · Definition.](ch17/GTM055-ch17-definition-riemann-stieltjes.markdown) — Solved
+- [Chapter 17 · Definition.](ch17/GTM055-ch17-definition-riesz-dunford-calculus.markdown) — Solved
+- [Chapter 17 · A.](ch17/GTM055-ch17-exa.markdown) — Solved
+- [Chapter 17 · Example A.](ch17/GTM055-ch17-example-a.markdown) — Solved
+- [Chapter 17 · Example B.](ch17/GTM055-ch17-example-b.markdown) — Solved
+- [Chapter 17 · Example C.](ch17/GTM055-ch17-example-c.markdown) — Solved
+- [Chapter 17 · Example D.](ch17/GTM055-ch17-example-d.markdown) — Solved
+- [Chapter 17 · Example E.](ch17/GTM055-ch17-example-e.markdown) — Solved
+- [Chapter 17 · Example F.](ch17/GTM055-ch17-example-f.markdown) — Solved
+- [Chapter 17 · Example G.](ch17/GTM055-ch17-example-g.markdown) — Solved
+- [Chapter 17 · Example H.](ch17/GTM055-ch17-example-h.markdown) — Solved
+- [Chapter 17 · Example I.](ch17/GTM055-ch17-example-i.markdown) — Solved
+- [Chapter 17 · Example J.](ch17/GTM055-ch17-example-j.markdown) — Solved
+- [Chapter 17 · Example K.](ch17/GTM055-ch17-example-k.markdown) — Solved
+- [Chapter 17 · Example L.](ch17/GTM055-ch17-example-l.markdown) — Solved
+- [Chapter 17 · Example M.](ch17/GTM055-ch17-example-m.markdown) — Solved
+- [Chapter 17 · Example N.](ch17/GTM055-ch17-example-n.markdown) — Solved
+- [Chapter 17 · Example O.](ch17/GTM055-ch17-example-o.markdown) — Solved
+- [Chapter 17 · Example P.](ch17/GTM055-ch17-example-p.markdown) — Solved
+- [Chapter 17 · Example Q.](ch17/GTM055-ch17-example-q.markdown) — Solved
+- [Chapter 17 · Example R.](ch17/GTM055-ch17-example-r.markdown) — Solved
+- [Chapter 17 · B.](ch17/GTM055-ch17-exb.markdown) — Solved
+- [Chapter 17 · C.](ch17/GTM055-ch17-exc.markdown) — Solved
+- [Chapter 17 · D.](ch17/GTM055-ch17-exd.markdown) — Solved
+- [Chapter 17 · E.](ch17/GTM055-ch17-exe.markdown) — Solved
+- [Chapter 17 · F.](ch17/GTM055-ch17-exf.markdown) — Solved
+- [Chapter 17 · G.](ch17/GTM055-ch17-exg.markdown) — Solved
+- [Chapter 17 · H.](ch17/GTM055-ch17-exh.markdown) — Solved
+- [Chapter 17 · I.](ch17/GTM055-ch17-exi.markdown) — Solved
+- [Chapter 17 · J.](ch17/GTM055-ch17-exj.markdown) — Solved
+- [Chapter 17 · K.](ch17/GTM055-ch17-exk.markdown) — Solved
+- [Chapter 17 · L.](ch17/GTM055-ch17-exl.markdown) — Solved
+- [Chapter 17 · M.](ch17/GTM055-ch17-exm.markdown) — Solved
+- [Chapter 17 · N.](ch17/GTM055-ch17-exn.markdown) — Solved
+- [Chapter 17 · O.](ch17/GTM055-ch17-exo.markdown) — Solved
+- [Chapter 17 · P.](ch17/GTM055-ch17-exp.markdown) — Solved
+- [Chapter 17 · Q.](ch17/GTM055-ch17-exq.markdown) — Solved
+- [Chapter 17 · R.](ch17/GTM055-ch17-exr.markdown) — Solved
+- [Chapter 17 · S.](ch17/GTM055-ch17-exs.markdown) — Solved
+- [Chapter 17 · T.](ch17/GTM055-ch17-ext.markdown) — Solved
+- [Chapter 17 · U.](ch17/GTM055-ch17-exu.markdown) — Solved
+- [Chapter 17 · V.](ch17/GTM055-ch17-exv.markdown) — Solved
+- [Chapter 17 · W.](ch17/GTM055-ch17-exw.markdown) — Solved
+- [Chapter 17 · X.](ch17/GTM055-ch17-exx.markdown) — Solved
+- [Chapter 17 · Y.](ch17/GTM055-ch17-exy.markdown) — Solved
+- [Chapter 17 · Finite-measure duality at p = 1](ch17/GTM055-ch17-finite-measure-l1-duality.markdown) — Solved
+- [Chapter 17 · The general invariant subspace problem](ch17/GTM055-ch17-general-invariant-subspace-problem.markdown) — Solved
+- [Chapter 17 · The hyperinvariant subspace problem](ch17/GTM055-ch17-hyperinvariant-subspace-problem.markdown) — Solved
+- [Chapter 17 · Integrated rotation operator](ch17/GTM055-ch17-integrated-rotation-operator.markdown) — Solved
+- [Chapter 17 · Lemma 17.12.](ch17/GTM055-ch17-lemma-17-12.markdown) — Solved
+- [Chapter 17 · Lemma 17.3.](ch17/GTM055-ch17-lemma-17-3.markdown) — Solved
+- [Chapter 17 · Lemma 17.8.](ch17/GTM055-ch17-lemma-17-8.markdown) — Solved
+- [Chapter 17 · Separability of L-infinity](ch17/GTM055-ch17-linfty-separability.markdown) — Solved
+- [Chapter 17 · Local densities on finite-measure sets](ch17/GTM055-ch17-local-l1-densities.markdown) — Solved
+- [Chapter 17 · Locally finite extension of Problem G](ch17/GTM055-ch17-locally-finite-multiplier-extension.markdown) — Solved
+- [Chapter 17 · Note.](ch17/GTM055-ch17-note-counting-measure.markdown) — Solved
+- [Chapter 17 · Note.](ch17/GTM055-ch17-note-independence-of-envelope.markdown) — Solved
+- [Chapter 17 · Null space and almost-everywhere classes](ch17/GTM055-ch17-null-space-ae-classes.markdown) — Solved
+- [Chapter 17 · Proposition 17.1.](ch17/GTM055-ch17-proposition-17-1.markdown) — Solved
+- [Chapter 17 · Proposition 17.10.](ch17/GTM055-ch17-proposition-17-10.markdown) — Solved
+- [Chapter 17 · Proposition 17.13.](ch17/GTM055-ch17-proposition-17-13.markdown) — Solved
+- [Chapter 17 · Proposition 17.15.](ch17/GTM055-ch17-proposition-17-15.markdown) — Solved
+- [Chapter 17 · Proposition 17.16.](ch17/GTM055-ch17-proposition-17-16.markdown) — Solved
+- [Chapter 17 · Proposition 17.17.](ch17/GTM055-ch17-proposition-17-17.markdown) — Solved
+- [Chapter 17 · Proposition 17.18.](ch17/GTM055-ch17-proposition-17-18.markdown) — Solved
+- [Chapter 17 · Proposition 17.19.](ch17/GTM055-ch17-proposition-17-19.markdown) — Solved
+- [Chapter 17 · Proposition 17.2.](ch17/GTM055-ch17-proposition-17-2.markdown) — Solved
+- [Chapter 17 · Proposition 17.20.](ch17/GTM055-ch17-proposition-17-20.markdown) — Solved
+- [Chapter 17 · Proposition 17.22.](ch17/GTM055-ch17-proposition-17-22.markdown) — Solved
+- [Chapter 17 · Proposition 17.23.](ch17/GTM055-ch17-proposition-17-23.markdown) — Solved
+- [Chapter 17 · Proposition 17.26.](ch17/GTM055-ch17-proposition-17-26.markdown) — Solved
+- [Chapter 17 · Proposition 17.27.](ch17/GTM055-ch17-proposition-17-27.markdown) — Solved
+- [Chapter 17 · Proposition 17.28.](ch17/GTM055-ch17-proposition-17-28.markdown) — Solved
+- [Chapter 17 · Proposition 17.9.](ch17/GTM055-ch17-proposition-17-9.markdown) — Solved
+- [Chapter 17 · Scalar functional calculus](ch17/GTM055-ch17-scalar-functional-calculus.markdown) — Solved
+- [Chapter 17 · Integrable simple mappings](ch17/GTM055-ch17-simple-integrable-mappings.markdown) — Solved
+- [Chapter 17 · Theorem 17.11.](ch17/GTM055-ch17-theorem-17-11.markdown) — Solved
+- [Chapter 17 · Theorem 17.14.](ch17/GTM055-ch17-theorem-17-14.markdown) — Solved
+- [Chapter 17 · Theorem 17.21.](ch17/GTM055-ch17-theorem-17-21.markdown) — Solved
+- [Chapter 17 · Theorem 17.24.](ch17/GTM055-ch17-theorem-17-24.markdown) — Solved
+- [Chapter 17 · Theorem 17.25.](ch17/GTM055-ch17-theorem-17-25.markdown) — Solved
+- [Chapter 17 · Theorem 17.4.](ch17/GTM055-ch17-theorem-17-4.markdown) — Solved
+- [Chapter 17 · Theorem 17.5.](ch17/GTM055-ch17-theorem-17-5.markdown) — Solved
+- [Chapter 17 · Theorem 17.6.](ch17/GTM055-ch17-theorem-17-6.markdown) — Solved
+- [Chapter 17 · Theorem 17.7.](ch17/GTM055-ch17-theorem-17-7.markdown) — Solved
+- [Chapter 17 · Vector-valued null space](ch17/GTM055-ch17-vector-valued-null-space.markdown) — Solved
+- [Chapter 18 · Universality of the Cantor set and interval](ch18/GTM055-ch18-cantor-interval-universality.markdown) — Solved
+- [Chapter 18 · Closure of a self-conjugate subalgebra](ch18/GTM055-ch18-closure-self-conjugate-subalgebra.markdown) — Solved
+- [Chapter 18 · Corollary 18.10.](ch18/GTM055-ch18-corollary-18-10.markdown) — Solved
+- [Chapter 18 · Corollary 18.12.](ch18/GTM055-ch18-corollary-18-12.markdown) — Solved
+- [Chapter 18 · Corollary 18.15.](ch18/GTM055-ch18-corollary-18-15.markdown) — Solved
+- [Chapter 18 · Definition.](ch18/GTM055-ch18-definition-complex-borel-measures.markdown) — Solved
+- [Chapter 18 · Definition.](ch18/GTM055-ch18-definition-outer-boundary.markdown) — Solved
+- [Chapter 18 · Definition.](ch18/GTM055-ch18-definition-polynomial-and-analytic-algebras.markdown) — Solved
+- [Chapter 18 · Definition.](ch18/GTM055-ch18-definition-rational-algebra.markdown) — Solved
+- [Chapter 18 · A.](ch18/GTM055-ch18-exa.markdown) — Solved
+- [Chapter 18 · Example A.](ch18/GTM055-ch18-example-a.markdown) — Solved
+- [Chapter 18 · Example B.](ch18/GTM055-ch18-example-b.markdown) — Solved
+- [Chapter 18 · Example C.](ch18/GTM055-ch18-example-c.markdown) — Solved
+- [Chapter 18 · Example D.](ch18/GTM055-ch18-example-d.markdown) — Solved
+- [Chapter 18 · Example E.](ch18/GTM055-ch18-example-e.markdown) — Solved
+- [Chapter 18 · Example F (The disc algebra).](ch18/GTM055-ch18-example-f.markdown) — Solved
+- [Chapter 18 · Example G.](ch18/GTM055-ch18-example-g.markdown) — Solved
+- [Chapter 18 · Example H.](ch18/GTM055-ch18-example-h.markdown) — Solved
+- [Chapter 18 · Example I.](ch18/GTM055-ch18-example-i.markdown) — Solved
+- [Chapter 18 · Example J.](ch18/GTM055-ch18-example-j.markdown) — Solved
+- [Chapter 18 · Example K.](ch18/GTM055-ch18-example-k.markdown) — Solved
+- [Chapter 18 · B.](ch18/GTM055-ch18-exb.markdown) — Solved
+- [Chapter 18 · C.](ch18/GTM055-ch18-exc.markdown) — Solved
+- [Chapter 18 · D.](ch18/GTM055-ch18-exd.markdown) — Solved
+- [Chapter 18 · E.](ch18/GTM055-ch18-exe.markdown) — Solved
+- [Chapter 18 · F.](ch18/GTM055-ch18-exf.markdown) — Solved
+- [Chapter 18 · G.](ch18/GTM055-ch18-exg.markdown) — Solved
+- [Chapter 18 · H.](ch18/GTM055-ch18-exh.markdown) — Solved
+- [Chapter 18 · I.](ch18/GTM055-ch18-exi.markdown) — Solved
+- [Chapter 18 · J.](ch18/GTM055-ch18-exj.markdown) — Solved
+- [Chapter 18 · K.](ch18/GTM055-ch18-exk.markdown) — Solved
+- [Chapter 18 · L.](ch18/GTM055-ch18-exl.markdown) — Solved
+- [Chapter 18 · M.](ch18/GTM055-ch18-exm.markdown) — Solved
+- [Chapter 18 · N.](ch18/GTM055-ch18-exn.markdown) — Solved
+- [Chapter 18 · O.](ch18/GTM055-ch18-exo.markdown) — Solved
+- [Chapter 18 · P.](ch18/GTM055-ch18-exp.markdown) — Solved
+- [Chapter 18 · Q.](ch18/GTM055-ch18-exq.markdown) — Solved
+- [Chapter 18 · R.](ch18/GTM055-ch18-exr.markdown) — Solved
+- [Chapter 18 · S.](ch18/GTM055-ch18-exs.markdown) — Solved
+- [Chapter 18 · T.](ch18/GTM055-ch18-ext.markdown) — Solved
+- [Chapter 18 · U.](ch18/GTM055-ch18-exu.markdown) — Solved
+- [Chapter 18 · V.](ch18/GTM055-ch18-exv.markdown) — Solved
+- [Chapter 18 · W.](ch18/GTM055-ch18-exw.markdown) — Solved
+- [Chapter 18 · Lavrentiev's polynomial density criterion](ch18/GTM055-ch18-lavrentiev-criterion.markdown) — Solved
+- [Chapter 18 · Lemma 18.6.](ch18/GTM055-ch18-lemma-18-6.markdown) — Solved
+- [Chapter 18 · Lemma 18.7.](ch18/GTM055-ch18-lemma-18-7.markdown) — Solved
+- [Chapter 18 · Lemma 18.9.](ch18/GTM055-ch18-lemma-18-9.markdown) — Solved
+- [Chapter 18 · Obstructions to polynomial density](ch18/GTM055-ch18-obstructions-polynomial-density.markdown) — Solved
+- [Chapter 18 · Polynomials without conjugates](ch18/GTM055-ch18-polynomials-without-conjugates.markdown) — Solved
+- [Chapter 18 · Proposition 18.1.](ch18/GTM055-ch18-proposition-18-1.markdown) — Solved
+- [Chapter 18 · Proposition 18.11.](ch18/GTM055-ch18-proposition-18-11.markdown) — Solved
+- [Chapter 18 · Proposition 18.13.](ch18/GTM055-ch18-proposition-18-13.markdown) — Solved
+- [Chapter 18 · Proposition 18.14.](ch18/GTM055-ch18-proposition-18-14.markdown) — Solved
+- [Chapter 18 · Proposition 18.16 (Runge's Theorem).](ch18/GTM055-ch18-proposition-18-16.markdown) — Solved
+- [Chapter 18 · Proposition 18.2.](ch18/GTM055-ch18-proposition-18-2.markdown) — Solved
+- [Chapter 18 · Proposition 18.8 (Kakutani).](ch18/GTM055-ch18-proposition-18-8.markdown) — Solved
+- [Chapter 18 · Rational and polynomial approximation criteria](ch18/GTM055-ch18-rational-and-polynomial-approximation-criteria.markdown) — Solved
+- [Chapter 18 · Theorem 18.3 (Riesz Representation Theorem).](ch18/GTM055-ch18-theorem-18-3.markdown) — Solved
+- [Chapter 18 · Theorem 18.4.](ch18/GTM055-ch18-theorem-18-4.markdown) — Solved
+- [Chapter 18 · Theorem 18.5 (Stone–Weierstrass Theorem).](ch18/GTM055-ch18-theorem-18-5.markdown) — Solved
+- [Chapter 19 · Linear independence of a basis](ch19/GTM055-ch19-basis-linear-independence.markdown) — Solved
+- [Chapter 19 · Is it the case that every separable Banach space possesses a basis?](ch19/GTM055-ch19-basis-problem.markdown) — Solved
+- [Chapter 19 · Coordinate biorthogonality](ch19/GTM055-ch19-coordinate-biorthogonality.markdown) — Solved
+- [Chapter 19 · Corollary 19.11.](ch19/GTM055-ch19-corollary-19-11.markdown) — Solved
+- [Chapter 19 · Corollary 19.5.](ch19/GTM055-ch19-corollary-19-5.markdown) — Solved
+- [Chapter 19 · Corollary 19.6.](ch19/GTM055-ch19-corollary-19-6.markdown) — Solved
+- [Chapter 19 · Definition.](ch19/GTM055-ch19-definition-biorthogonal-system.markdown) — Solved
+- [Chapter 19 · Definition.](ch19/GTM055-ch19-definition-expansion-operator.markdown) — Solved
+- [Chapter 19 · Definition.](ch19/GTM055-ch19-definition-schauder-basis.markdown) — Solved
+- [Chapter 19 · Definition.](ch19/GTM055-ch19-definition-summable-family.markdown) — Solved
+- [Chapter 19 · A.](ch19/GTM055-ch19-exa.markdown) — Solved
+- [Chapter 19 · Example A.](ch19/GTM055-ch19-example-a.markdown) — Solved
+- [Chapter 19 · Example B.](ch19/GTM055-ch19-example-b.markdown) — Solved
+- [Chapter 19 · Example C.](ch19/GTM055-ch19-example-c.markdown) — Solved
+- [Chapter 19 · Example D.](ch19/GTM055-ch19-example-d.markdown) — Solved
+- [Chapter 19 · Example E.](ch19/GTM055-ch19-example-e.markdown) — Solved
+- [Chapter 19 · Example F.](ch19/GTM055-ch19-example-f.markdown) — Solved
+- [Chapter 19 · Example G.](ch19/GTM055-ch19-example-g.markdown) — Solved
+- [Chapter 19 · Example H.](ch19/GTM055-ch19-example-h.markdown) — Solved
+- [Chapter 19 · B.](ch19/GTM055-ch19-exb.markdown) — Solved
+- [Chapter 19 · C.](ch19/GTM055-ch19-exc.markdown) — Solved
+- [Chapter 19 · D.](ch19/GTM055-ch19-exd.markdown) — Solved
+- [Chapter 19 · E.](ch19/GTM055-ch19-exe.markdown) — Solved
+- [Chapter 19 · F.](ch19/GTM055-ch19-exf.markdown) — Solved
+- [Chapter 19 · G.](ch19/GTM055-ch19-exg.markdown) — Solved
+- [Chapter 19 · H.](ch19/GTM055-ch19-exh.markdown) — Solved
+- [Chapter 19 · I.](ch19/GTM055-ch19-exi.markdown) — Solved
+- [Chapter 19 · J.](ch19/GTM055-ch19-exj.markdown) — Solved
+- [Chapter 19 · K.](ch19/GTM055-ch19-exk.markdown) — Solved
+- [Chapter 19 · L.](ch19/GTM055-ch19-exl.markdown) — Solved
+- [Chapter 19 · M.](ch19/GTM055-ch19-exm.markdown) — Solved
+- [Chapter 19 · N.](ch19/GTM055-ch19-exn.markdown) — Solved
+- [Chapter 19 · O.](ch19/GTM055-ch19-exo.markdown) — Solved
+- [Chapter 19 · P.](ch19/GTM055-ch19-exp.markdown) — Solved
+- [Chapter 19 · Q.](ch19/GTM055-ch19-exq.markdown) — Solved
+- [Chapter 19 · R.](ch19/GTM055-ch19-exr.markdown) — Solved
+- [Chapter 19 · S.](ch19/GTM055-ch19-exs.markdown) — Solved
+- [Chapter 19 · T.](ch19/GTM055-ch19-ext.markdown) — Solved
+- [Chapter 19 · U.](ch19/GTM055-ch19-exu.markdown) — Solved
+- [Chapter 19 · V.](ch19/GTM055-ch19-exv.markdown) — Solved
+- [Chapter 19 · Fourier norm convergence](ch19/GTM055-ch19-fourier-norm-convergence.markdown) — Solved
+- [Chapter 19 · Lemma 19.9.](ch19/GTM055-ch19-lemma-19-9.markdown) — Solved
+- [Chapter 19 · Absence of an unconditional basis in C([0,1])](ch19/GTM055-ch19-no-unconditional-basis-c01.markdown) — Solved
+- [Chapter 19 · Note.](ch19/GTM055-ch19-note-bilateral-criterion.markdown) — Solved
+- [Chapter 19 · Note.](ch19/GTM055-ch19-note-family-versus-series.markdown) — Solved
+- [Chapter 19 · Note.](ch19/GTM055-ch19-note-inner-product.markdown) — Solved
+- [Chapter 19 · Proposition 19.1.](ch19/GTM055-ch19-proposition-19-1.markdown) — Solved
+- [Chapter 19 · Proposition 19.10.](ch19/GTM055-ch19-proposition-19-10.markdown) — Solved
+- [Chapter 19 · Proposition 19.2 (Cauchy Criterion for Infinite Series).](ch19/GTM055-ch19-proposition-19-2.markdown) — Solved
+- [Chapter 19 · Proposition 19.3.](ch19/GTM055-ch19-proposition-19-3.markdown) — Solved
+- [Chapter 19 · Proposition 19.4 (Cauchy Criterion).](ch19/GTM055-ch19-proposition-19-4.markdown) — Solved
+- [Chapter 19 · Proposition 19.7.](ch19/GTM055-ch19-proposition-19-7.markdown) — Solved
+- [Chapter 19 · Theorem 19.8.](ch19/GTM055-ch19-theorem-19-8.markdown) — Solved
+- [Chapter 19 · Two-way series convergence](ch19/GTM055-ch19-two-way-series-convergence.markdown) — Solved
+- [Chapter 19 · Unit vector expansion](ch19/GTM055-ch19-unit-vector-expansion.markdown) — Solved
+- [Chapter 19 · Weak summability and copies of c₀](ch19/GTM055-ch19-weak-summability-and-c0.markdown) — Solved

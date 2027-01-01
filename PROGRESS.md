@@ -12,7 +12,7 @@
 | Sampled review | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Proofreading on main | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
-| Solutions | 67 / 304 | 22.0% | 0 | 28 | 209 | 0 | 0 | 0 |
+| Solutions | 68 / 304 | 22.4% | 0 | 28 | 208 | 0 | 0 | 0 |
 | Chinese translation | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 
 ## Volumes
@@ -79,7 +79,7 @@ Check existing work, contributor assignments and open PRs before claiming a task
 | [GTM052](ConvertedLatex%28EN%29/GTM052/) | Algebraic geometry | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
 | [GTM053](ConvertedLatex%28EN%29/GTM053/) | A Course in Mathematical Logic for Mathematicians | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
 | [GTM054](ConvertedLatex%28EN%29/GTM054/) | Combinatorics with Emphasis on the Theory of Graphs | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
-| [GTM055](ConvertedLatex%28EN%29/GTM055/) | Introduction to Operator Theory I | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
+| [GTM055](ConvertedLatex%28EN%29/GTM055/) | Introduction to Operator Theory I | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM056](ConvertedLatex%28EN%29/GTM056/) | Algebraic Topology: An Introduction | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM057](ConvertedLatex%28EN%29/GTM057/) | Introduction to Knot Theory | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
 | [GTM058](ConvertedLatex%28EN%29/GTM058/) | p-adic Numbers, p-adic Analysis, and Zeta-Functions | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |

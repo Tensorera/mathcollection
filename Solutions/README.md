@@ -58,6 +58,7 @@ Worked solutions to exercises of the volumes in this repository. They are origin
 | [GTM052](GTM052/README.md) | Algebraic geometry | 525 | 522 | 3 | 0 | 0 | — |
 | [GTM053](GTM053/README.md) | A Course in Mathematical Logic for Mathematicians | 54 | 52 | 2 | 0 | 0 | — |
 | [GTM054](GTM054/README.md) | Combinatorics with Emphasis on the Theory of Graphs | 1027 | 1026 | 1 | 0 | 0 | — |
+| [GTM055](GTM055/README.md) | Introduction to Operator Theory I | 779 | 779 | 0 | 0 | 0 | — |
 | [GTM056](GTM056/README.md) | Algebraic Topology: An Introduction | 286 | 286 | 0 | 0 | 0 | — |
 | [GTM057](GTM057/README.md) | Introduction to Knot Theory | 88 | 83 | 5 | 0 | 0 | — |
 | [GTM058](GTM058/README.md) | p-adic Numbers, p-adic Analysis, and Zeta-Functions | 227 | 227 | 0 | 0 | 0 | — |
@@ -99,7 +100,7 @@ Worked solutions to exercises of the volumes in this repository. They are origin
 | [GTM284](GTM284/README.md) | Spectral Theory | 72 | 72 | 0 | 0 | 0 | [17](GTM284/CORRECTIONS.md) |
 | [GTM294](GTM294/README.md) | Partial Differential Equations | 131 | 129 | 2 | 0 | 0 | — |
 | [GTM295](GTM295/README.md) | Measure Theory, Probability, and Stochastic Processes | 166 | 166 | 0 | 0 | 0 | — |
-| **Total** | | 19258 | 19142 | 95 | 1 | 20 | 159 |
+| **Total** | | 20037 | 19921 | 95 | 1 | 20 | 159 |
 
 [Alternative solutions](../SolutionVariants/) are listed separately and excluded from these totals.
 
