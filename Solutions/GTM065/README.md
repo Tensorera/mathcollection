@@ -1,0 +1,558 @@
+# GTM065 — Differential Analysis on Complex Manifolds
+
+552 recorded items; 539 Solved, 13 Partial, 0 Not solved, 0 No problem posed. Statuses are author assessments.
+
+All identified exercises attempted.
+
+- [Appendix, §1 — dimension of the moduli space of Riemann surfaces](back01/s01/GTM065-back01-s01-riemann-surface-moduli.markdown) — Solved
+- [Appendix, §2.1 — affine structure and linearization of the integrability equation](back01/s02/GTM065-back01-s02-affine-integrability.markdown) — Solved
+- [Appendix, §2.2 — associated vector bundles, frame bundles and induced connections](back01/s02/GTM065-back01-s02-associated-bundles.markdown) — Solved
+- [Appendix, Equation (2.1) — flatness, volume normalization and the slope constant](back01/s02/GTM065-back01-s02-central-curvature.markdown) — Solved
+- [Appendix, Equation (2.10) — Hermitian connections and Dolbeault operators](back01/s02/GTM065-back01-s02-chern-bijection.markdown) — Solved
+- [Appendix, Equation (2.5) — block form of the canonical connection](back01/s02/GTM065-back01-s02-connection-blocks.markdown) — Solved
+- [Appendix, Corollary 2.4 — coprime rank and degree](back01/s02/GTM065-back01-s02-corollary-2-4.markdown) — Solved
+- [Appendix, Equation (2.6) — curvature of the orthogonally split connection](back01/s02/GTM065-back01-s02-curvature-blocks.markdown) — Solved
+- [Appendix, §2.1 — Dolbeault operators and holomorphic bundle structures](back01/s02/GTM065-back01-s02-dolbeault-structures.markdown) — Solved
+- [Appendix, Equations (2.3)–(2.4) — extensions and Dolbeault cohomology](back01/s02/GTM065-back01-s02-extension-class.markdown) — Solved
+- [Appendix, Equations (2.7)–(2.9) — gauge invariance of the central curvature equation](back01/s02/GTM065-back01-s02-gauge-invariance.markdown) — Solved
+- [Appendix, §2.1 — infinitesimal complex gauge action and the deformation quotient](back01/s02/GTM065-back01-s02-gauge-tangent.markdown) — Solved
+- [Appendix, §2.1 — indecomposable bundles in genus one](back01/s02/GTM065-back01-s02-genus-one.markdown) — Solved
+- [Appendix, §2.1 — classification of holomorphic bundles in genus zero](back01/s02/GTM065-back01-s02-genus-zero.markdown) — Solved
+- [Appendix, §2.1 — uniqueness of the graded bundle and S-equivalence](back01/s02/GTM065-back01-s02-graded-equivalence.markdown) — Solved
+- [Appendix, §2.2 — irreducibility, parallel splittings and stability](back01/s02/GTM065-back01-s02-irreducibility.markdown) — Solved
+- [Appendix, §2.1 — construction of the Jordan–Hölder filtration](back01/s02/GTM065-back01-s02-jordan-holder.markdown) — Solved
+- [Appendix, §2.2 — varying the Hermitian metric versus varying the holomorphic structure](back01/s02/GTM065-back01-s02-metrics-gauge.markdown) — Solved
+- [Appendix, §2.1 — non-Hausdorffness of the unrestricted orbit space](back01/s02/GTM065-back01-s02-non-hausdorff.markdown) — Solved
+- [Appendix, §2.1 — the Picard group, degree components and Jacobian](back01/s02/GTM065-back01-s02-picard-jacobian.markdown) — Solved
+- [Appendix, §2.1 — polystability implies semistability](back01/s02/GTM065-back01-s02-polystable-semistable.markdown) — Solved
+- [Appendix, Equation (2.2) — principal connections as invariant splittings](back01/s02/GTM065-back01-s02-principal-connection.markdown) — Solved
+- [Appendix, §2.2 — projective flatness and the normalization of central curvature](back01/s02/GTM065-back01-s02-projective-flatness.markdown) — Solved
+- [Appendix, Proposition 2.1 — complex gauge orbits and holomorphic isomorphism classes](back01/s02/GTM065-back01-s02-proposition-2-1.markdown) — Solved
+- [Appendix, Proposition 2.5 — constant central curvature implies polystability](back01/s02/GTM065-back01-s02-proposition-2-5.markdown) — Solved
+- [Remark after Appendix Proposition 2.5 — the quotient characterization of semistability](back01/s02/GTM065-back01-s02-quotient-slope.markdown) — Solved
+- [Appendix, §2.1 — stability and moduli in rank one](back01/s02/GTM065-back01-s02-rank-one.markdown) — Solved
+- [Appendix, §2.1 — classification of smooth complex bundles on a surface](back01/s02/GTM065-back01-s02-smooth-classification.markdown) — Solved
+- [Appendix, §2.2 — Sobolev connections, curvature and gauge transformations](back01/s02/GTM065-back01-s02-sobolev-gauge.markdown) — Solved
+- [Proof discussion after Appendix Theorem 2.7 — reduction to stable bundles and the line-bundle case](back01/s02/GTM065-back01-s02-stable-reduction.markdown) — Solved
+- [Appendix, §2.1 — every stable bundle is simple](back01/s02/GTM065-back01-s02-stable-simple.markdown) — Solved
+- [Appendix, §2.1 — degree of a tensor product and the endomorphism bundle](back01/s02/GTM065-back01-s02-tensor-degree.markdown) — Solved
+- [Appendix, Theorem 2.2 — smoothness and dimension of the stable bundle moduli space](back01/s02/GTM065-back01-s02-theorem-2-2.markdown) — Solved
+- [Appendix, Theorem 2.3 — projective moduli of semistable bundles](back01/s02/GTM065-back01-s02-theorem-2-3.markdown) — Solved
+- [Appendix, Theorem 2.6 — dimension of the irreducible central-curvature moduli space](back01/s02/GTM065-back01-s02-theorem-2-6.markdown) — Solved
+- [Appendix, Theorem 2.7 — the Narasimhan–Seshadri correspondence](back01/s02/GTM065-back01-s02-theorem-2-7.markdown) — Solved
+- [Appendix, §3.1 — the complex gauge action on Higgs pairs](back01/s03/GTM065-back01-s03-complex-gauge.markdown) — Solved
+- [Appendix, §3.1 — coprime rank and degree for Higgs bundles](back01/s03/GTM065-back01-s03-coprime-higgs.markdown) — Solved
+- [Appendix, §3.1 — the cotangent bundle inside Higgs moduli](back01/s03/GTM065-back01-s03-cotangent-locus.markdown) — Solved
+- [Appendix, §3.1 — self-duality and smoothness of stable Higgs deformations](back01/s03/GTM065-back01-s03-deformation-duality.markdown) — Solved
+- [Appendix, Equations (3.2)–(3.5) — linearization of the Higgs deformation maps](back01/s03/GTM065-back01-s03-deformation-linearization.markdown) — Solved
+- [Appendix, Equation (3.3) — ellipticity of the Higgs deformation complex](back01/s03/GTM065-back01-s03-ellipticity.markdown) — Solved
+- [Appendix, Equation (3.6) — Euler characteristic of the Higgs deformation complex](back01/s03/GTM065-back01-s03-euler-characteristic.markdown) — Solved
+- [Appendix, Equation (3.8) — invariant splitting and the Higgs slope inequality](back01/s03/GTM065-back01-s03-higgs-block-inequality.markdown) — Solved
+- [Appendix, §3.1 — Higgs fields as twisted endomorphisms](back01/s03/GTM065-back01-s03-higgs-fields.markdown) — Solved
+- [Appendix, §3.1 — Higgs Jordan–Hölder filtrations and S-equivalence](back01/s03/GTM065-back01-s03-higgs-jordan-holder.markdown) — Solved
+- [Appendix, §3.1 — simplicity of a stable Higgs bundle](back01/s03/GTM065-back01-s03-higgs-simplicity.markdown) — Solved
+- [Proof discussion after Appendix Theorem 3.5 — Sobolev bounds for a minimizing sequence](back01/s03/GTM065-back01-s03-higgs-sobolev-bounds.markdown) — Solved
+- [Appendix, §3.1 — stability and invariant subbundles of Higgs bundles](back01/s03/GTM065-back01-s03-higgs-stability.markdown) — Solved
+- [Appendix, Equation (3.9) — unitary gauge invariance of Hitchin's equations](back01/s03/GTM065-back01-s03-hitchin-gauge.markdown) — Solved
+- [Appendix, Equation (3.7) — the Higgs commutator and the curvature constant](back01/s03/GTM065-back01-s03-hitchin-trace.markdown) — Solved
+- [Appendix, Equation (3.1) — holomorphic Higgs pairs as a closed zero locus](back01/s03/GTM065-back01-s03-holomorphic-pairs.markdown) — Solved
+- [Appendix, §3.2 — irreducible Hitchin solutions and stable Higgs pairs](back01/s03/GTM065-back01-s03-irreducible-higgs.markdown) — Solved
+- [Appendix, Proposition 3.2 — endomorphisms, infinitesimal deformations and the long exact sequence](back01/s03/GTM065-back01-s03-proposition-3-2.markdown) — Solved
+- [Appendix, Theorem 3.1 — quasi-projectivity and dimension of Higgs bundle moduli](back01/s03/GTM065-back01-s03-theorem-3-1.markdown) — Solved
+- [Appendix, Theorem 3.3 — Higgs stability and existence of a solution metric](back01/s03/GTM065-back01-s03-theorem-3-3.markdown) — Solved
+- [Appendix, Theorem 3.4 — smoothness and real dimension of irreducible Hitchin moduli](back01/s03/GTM065-back01-s03-theorem-3-4.markdown) — Solved
+- [Appendix, Theorem 3.5 — gauge and holomorphic descriptions of Higgs moduli](back01/s03/GTM065-back01-s03-theorem-3-5.markdown) — Solved
+- [Appendix, §4.1 — conjugation of representations and invariance of degree](back01/s04/GTM065-back01-s04-conjugation.markdown) — Solved
+- [Appendix, Equation (4.4) — degree and the prescribed central character](back01/s04/GTM065-back01-s04-degree-central-character.markdown) — Solved
+- [Appendix, §4.1 — constructing the flat bundle of a representation](back01/s04/GTM065-back01-s04-flat-bundle.markdown) — Solved
+- [Appendix, §4.1 — flatness and homotopy invariance of parallel transport](back01/s04/GTM065-back01-s04-flat-homotopy.markdown) — Solved
+- [Appendix, Equation (4.2) — the holonomy group and change of base point](back01/s04/GTM065-back01-s04-holonomy-group.markdown) — Solved
+- [Appendix, Equation (4.1) — existence and uniqueness of parallel displacement](back01/s04/GTM065-back01-s04-parallel-transport.markdown) — Solved
+- [Appendix, Equation (4.3) — lifting projective representations to the central extension](back01/s04/GTM065-back01-s04-projective-lift.markdown) — Solved
+- [Appendix, §4.1 — projective monodromy for central curvature](back01/s04/GTM065-back01-s04-projective-monodromy.markdown) — Solved
+- [Appendix, Proposition 4.1 — central-curvature connections and complex representations](back01/s04/GTM065-back01-s04-proposition-4-1.markdown) — Solved
+- [Appendix, Proposition 4.2 — unitary representations and irreducible connections](back01/s04/GTM065-back01-s04-proposition-4-2.markdown) — Solved
+- [Appendix, §4.1 — the surface group presentation and its central extension](back01/s04/GTM065-back01-s04-surface-presentation.markdown) — Solved
+- [Appendix, Theorem 4.3 — Narasimhan–Seshadri in representation form](back01/s04/GTM065-back01-s04-theorem-4-3.markdown) — Solved
+- [Appendix, §4.2 — Hermitian compatibility and unitary holonomy](back01/s04/GTM065-back01-s04-unitary-holonomy.markdown) — Solved
+- [Appendix §5.2 — the abelian Hodge correspondence](back01/s05/GTM065-back01-s05-abelian-hodge.markdown) — Solved
+- [Appendix, Equation (5.7) — conformal invariance of harmonicity](back01/s05/GTM065-back01-s05-conformal-harmonicity.markdown) — Solved
+- [Appendix, Equation (5.2) — conjugation and the non-Hausdorff quotient](back01/s05/GTM065-back01-s05-conjugation-quotient.markdown) — Solved
+- [Appendix, Equation (5.6) — unique unitary and self-adjoint decomposition](back01/s05/GTM065-back01-s05-connection-decomposition.markdown) — Solved
+- [Appendix, Equation (5.8) — splitting the central-curvature equation](back01/s05/GTM065-back01-s05-curvature-system.markdown) — Solved
+- [Appendix, Equation (5.5) — degree-zero representations](back01/s05/GTM065-back01-s05-degree-zero-factorization.markdown) — Solved
+- [Appendix §5.1 — differential, Levi-Civita connection and energy of the equivariant map](back01/s05/GTM065-back01-s05-energy-equation.markdown) — Solved
+- [Appendix §5.1 — metrics as equivariant maps](back01/s05/GTM065-back01-s05-equivariant-metric.markdown) — Solved
+- [Appendix §5.1 — the fixed-metric parametrization of connections](back01/s05/GTM065-back01-s05-fixed-metric-bijection.markdown) — Solved
+- [Appendix §5.2 — recovering the Higgs field from a self-adjoint one-form](back01/s05/GTM065-back01-s05-higgs-real-form.markdown) — Solved
+- [Appendix §5.2 — non-abelian cohomology and flat bundles](back01/s05/GTM065-back01-s05-nonabelian-cohomology.markdown) — Solved
+- [Appendix, Proposition 5.1 — holonomy on reductive and irreducible loci](back01/s05/GTM065-back01-s05-proposition-5-1.markdown) — Solved
+- [Appendix, Proposition 5.4 — equivalence of the harmonic and Hitchin equations](back01/s05/GTM065-back01-s05-proposition-5-4.markdown) — Solved
+- [Appendix §5.1 — reductivity and invariant complements](back01/s05/GTM065-back01-s05-reductive-complements.markdown) — Solved
+- [Appendix, Equations (5.3)–(5.4) — reductive and irreducible moduli](back01/s05/GTM065-back01-s05-reductive-quotient.markdown) — Solved
+- [Appendix, Equation (5.1) — embedding the representation space by generator evaluations](back01/s05/GTM065-back01-s05-representation-embedding.markdown) — Solved
+- [Appendix, Theorem 5.2 — existence of a harmonic metric](back01/s05/GTM065-back01-s05-theorem-5-2.markdown) — Solved
+- [Appendix, Theorem 5.3 — harmonic reductions and the gauge quotient](back01/s05/GTM065-back01-s05-theorem-5-3.markdown) — Solved
+- [Appendix, Theorem 5.5 — representations and polystable Higgs bundles](back01/s05/GTM065-back01-s05-theorem-5-5.markdown) — Solved
+- [Appendix §6.1 — Cartan decomposition of the signature Lie algebra](back01/s06/GTM065-back01-s06-cartan-decomposition.markdown) — Solved
+- [Appendix §6.1 — maximal compact subgroup and existence of a reduction](back01/s06/GTM065-back01-s06-compact-reduction.markdown) — Solved
+- [Appendix §6.1 — independence and additivity of the degree pair](back01/s06/GTM065-back01-s06-degree-pair.markdown) — Solved
+- [Appendix, Equation (6.1) — compatibility, central curvature and gauge invariance](back01/s06/GTM065-back01-s06-equation-6-1.markdown) — Solved
+- [Appendix, Equation (6.2) — off-diagonal Higgs fields and invariant subbundles](back01/s06/GTM065-back01-s06-equation-6-2.markdown) — Solved
+- [Appendix, Equation (6.3) — block form of the Hitchin equations](back01/s06/GTM065-back01-s06-equation-6-3.markdown) — Solved
+- [Appendix §6.1 — harmonicity of the reduction map](back01/s06/GTM065-back01-s06-harmonic-reduction.markdown) — Solved
+- [Appendix §6.2 — the Milnor–Wood inequality from Higgs semistability](back01/s06/GTM065-back01-s06-milnor-wood.markdown) — Solved
+- [Appendix, Proposition 6.1 — holonomy for signature bundles](back01/s06/GTM065-back01-s06-proposition-6-1.markdown) — Solved
+- [Appendix §6.1 — topological invariants of representations and descent to the surface group](back01/s06/GTM065-back01-s06-representation-invariants.markdown) — Solved
+- [Appendix §6.1 — matrix description of U(p,q)](back01/s06/GTM065-back01-s06-signature-matrix.markdown) — Solved
+- [Appendix, Theorem 6.2 — existence of a harmonic compact reduction](back01/s06/GTM065-back01-s06-theorem-6-2.markdown) — Solved
+- [Appendix, Theorem 6.3 — the U(p,q) non-abelian Hodge correspondence](back01/s06/GTM065-back01-s06-theorem-6-3.markdown) — Partial
+- [Appendix, Theorem 6.4 — polystability and existence of block metrics](back01/s06/GTM065-back01-s06-theorem-6-4.markdown) — Solved
+- [Appendix, Theorem 6.5 — stable moduli and the maximal Toledo boundary](back01/s06/GTM065-back01-s06-theorem-6-5.markdown) — Partial
+- [Appendix §6.2 — Toledo invariant and the two slopes](back01/s06/GTM065-back01-s06-toledo-invariant.markdown) — Solved
+- [Appendix §7.3 — the hypercomplex affine identification of the two configuration spaces](back01/s07/GTM065-back01-s07-affine-identification.markdown) — Solved
+- [Appendix §7.2 — the central-curvature quotient and its finite dimension](back01/s07/GTM065-back01-s07-central-curvature-quotient.markdown) — Solved
+- [Appendix §7.1 — reduction at a central value and a coadjoint orbit](back01/s07/GTM065-back01-s07-central-orbit-reduction.markdown) — Solved
+- [Appendix §7.1 — the scalar circle action and its moment map](back01/s07/GTM065-back01-s07-circle-moment.markdown) — Solved
+- [Appendix §7.3 — complex structures on the affine space of complex connections](back01/s07/GTM065-back01-s07-complex-connections.markdown) — Solved
+- [Appendix §7.3 — verification that J₂ corresponds to I₁](back01/s07/GTM065-back01-s07-complex-intertwining.markdown) — Solved
+- [Appendix §7.3 — the hyperkähler metric on complex connections](back01/s07/GTM065-back01-s07-connection-hyperkahler.markdown) — Solved
+- [Appendix §7.2 — Kähler compatibility and gauge invariance on the connection space](back01/s07/GTM065-back01-s07-connection-kahler-sign.markdown) — Solved
+- [Appendix §7.2 — the affine space of unitary connections and its symplectic form](back01/s07/GTM065-back01-s07-connection-symplectic.markdown) — Solved
+- [Appendix §7.1 — equivariance and the remaining ambiguity of a moment map](back01/s07/GTM065-back01-s07-equivariant-ambiguity.markdown) — Solved
+- [Appendix §7.1 — the induced Fubini–Study structure](back01/s07/GTM065-back01-s07-fubini-study.markdown) — Solved
+- [Appendix §7.2 — the gauge Lie algebra and its smooth dual](back01/s07/GTM065-back01-s07-gauge-dual.markdown) — Solved
+- [Appendix §7.1 — the invariant ring, stable locus and algebraic quotient](back01/s07/GTM065-back01-s07-git-quotient.markdown) — Solved
+- [Appendix §7.1 — existence and ambiguity of Hamiltonian functions](back01/s07/GTM065-back01-s07-hamiltonian-existence.markdown) — Solved
+- [Appendix §7.3 — harmonicity and curvature as moment maps on complex connections](back01/s07/GTM065-back01-s07-harmonic-moment.markdown) — Solved
+- [Appendix §7.3 — the harmonic central-curvature quotient](back01/s07/GTM065-back01-s07-harmonic-quotient.markdown) — Solved
+- [Appendix §7.3 — the three moment maps for Higgs configurations](back01/s07/GTM065-back01-s07-higgs-complex-moment.markdown) — Solved
+- [Appendix §7.3 — the flat hyperkähler metric and unitary gauge invariance](back01/s07/GTM065-back01-s07-higgs-flat-metric.markdown) — Solved
+- [Appendix, Equation (7.1) — the Higgs-field and product moment maps](back01/s07/GTM065-back01-s07-higgs-moment.markdown) — Solved
+- [Appendix §7.3 — quaternion relations on the Higgs configuration space](back01/s07/GTM065-back01-s07-higgs-quaternion-relations.markdown) — Solved
+- [Appendix §7.2 — the symplectic structure on the Higgs-field space](back01/s07/GTM065-back01-s07-higgs-symplectic.markdown) — Solved
+- [Appendix §7.3 — the Hitchin equations as a hyperkähler quotient](back01/s07/GTM065-back01-s07-hitchin-hyperkahler.markdown) — Solved
+- [Appendix §7.2 — holomorphic structures and the induced complex structure on connections](back01/s07/GTM065-back01-s07-holomorphic-affine.markdown) — Solved
+- [Appendix, Equation (7.2) — the holomorphic Higgs locus and restricted moment map](back01/s07/GTM065-back01-s07-holomorphic-higgs-locus.markdown) — Solved
+- [Appendix §7.3 — the holomorphic symplectic form and complex gauge action](back01/s07/GTM065-back01-s07-holomorphic-symplectic.markdown) — Solved
+- [Appendix §7.3 — the hyperkähler quotient](back01/s07/GTM065-back01-s07-hyperkahler-reduction.markdown) — Solved
+- [Appendix §7.3 — quaternion relations and hyperkähler structure](back01/s07/GTM065-back01-s07-hyperkahler-structure.markdown) — Solved
+- [Appendix §7.1 — infinitesimal symplectic actions and closed contractions](back01/s07/GTM065-back01-s07-infinitesimal-action.markdown) — Solved
+- [Appendix §7.1 — the Kähler form is symplectic](back01/s07/GTM065-back01-s07-kahler-form-symplectic.markdown) — Solved
+- [Appendix §7.1 — Kähler reduction at a central level](back01/s07/GTM065-back01-s07-kahler-reduction.markdown) — Solved
+- [Appendix §7.1 — recovery of the Kähler triple from any two entries](back01/s07/GTM065-back01-s07-kahler-triple.markdown) — Solved
+- [Appendix §7.1 — assembling Hamiltonians into a dual-valued map](back01/s07/GTM065-back01-s07-linear-hamiltonians.markdown) — Solved
+- [Appendix §7.1 — differential of a moment map and regularity of a free level](back01/s07/GTM065-back01-s07-moment-differential.markdown) — Solved
+- [Appendix §7.1 — the projective unitary moment map](back01/s07/GTM065-back01-s07-projective-moment.markdown) — Solved
+- [Appendix §7.1 — the sphere quotient and complex projective space](back01/s07/GTM065-back01-s07-projective-quotient.markdown) — Solved
+- [Appendix, Proposition 7.2 — curvature as the gauge moment map](back01/s07/GTM065-back01-s07-proposition-7-2.markdown) — Solved
+- [Appendix §7.3 — the two complex descriptions in rank one](back01/s07/GTM065-back01-s07-rank-one-moduli.markdown) — Solved
+- [Appendix §7.1 — invariant polynomials and the orbit-closure criterion](back01/s07/GTM065-back01-s07-semistability-criterion.markdown) — Solved
+- [Appendix §7.2 — the U(p,q)-Hitchin quotient and its moduli interpretation](back01/s07/GTM065-back01-s07-signature-hitchin-quotient.markdown) — Solved
+- [Appendix §7.2 — the U(p,q) configuration space as a Kähler submanifold](back01/s07/GTM065-back01-s07-signature-kahler-subspace.markdown) — Solved
+- [Appendix §7.2 — projection of the moment map to the two unitary gauge factors](back01/s07/GTM065-back01-s07-signature-moment.markdown) — Solved
+- [Appendix §7.1 — restricting a moment map to a subgroup and invariant submanifold](back01/s07/GTM065-back01-s07-subgroup-moment.markdown) — Solved
+- [Appendix §7.1 — Marsden–Weinstein reduction and its dimension](back01/s07/GTM065-back01-s07-symplectic-reduction.markdown) — Solved
+- [Appendix, Theorem 7.1 — the symplectic quotient and the GIT quotient](back01/s07/GTM065-back01-s07-theorem-7-1.markdown) — Solved
+- [Appendix §7.3 — the combined moment map and its central level](back01/s07/GTM065-back01-s07-triple-moment-level.markdown) — Solved
+- [Appendix §7.3 — polystable and reductive descriptions of the hyperkähler quotient](back01/s07/GTM065-back01-s07-two-quotient-descriptions.markdown) — Solved
+- [Appendix §8.1 — Hermitian–Einstein curvature and anti-self-duality on a Kähler surface](back01/s08/GTM065-back01-s08-anti-self-duality.markdown) — Solved
+- [Appendix §8.1 — the locally free coherent sheaf of sections](back01/s08/GTM065-back01-s08-coherent-sections.markdown) — Solved
+- [Appendix §8.1 — degree, determinant and rank of a coherent sheaf](back01/s08/GTM065-back01-s08-degree-slope.markdown) — Solved
+- [Appendix, Equation (8.1) — normalization of the Hermitian–Einstein equation](back01/s08/GTM065-back01-s08-equation-8-1.markdown) — Solved
+- [Appendix, Equation (8.2) — integrability and Hermitian–Einstein connections](back01/s08/GTM065-back01-s08-equation-8-2.markdown) — Solved
+- [Appendix, Equation (8.4) — the degree and second Chern-character conditions](back01/s08/GTM065-back01-s08-equation-8-4.markdown) — Solved
+- [Appendix, Equation (8.5) — vanishing of the full Higgs curvature under the Chern conditions](back01/s08/GTM065-back01-s08-equation-8-5.markdown) — Solved
+- [Appendix §8.2 — the induced action on endomorphisms of the fibre functor](back01/s08/GTM065-back01-s08-fibre-functor-action.markdown) — Solved
+- [Appendix §8.2 — flatness of the associated connection and harmonicity of its metric](back01/s08/GTM065-back01-s08-flat-harmonic.markdown) — Solved
+- [Appendix §8.2 — the higher-dimensional Higgs integrability condition](back01/s08/GTM065-back01-s08-higgs-integrability.markdown) — Solved
+- [Appendix §8.2 — scaling the Higgs field by a nonzero complex number](back01/s08/GTM065-back01-s08-higgs-scaling.markdown) — Solved
+- [Appendix §8.2 — tensor products and duals of Higgs bundles](back01/s08/GTM065-back01-s08-higgs-tensor-product.markdown) — Solved
+- [Appendix §8.2 — stability and saturation of Higgs-invariant subsheaves](back01/s08/GTM065-back01-s08-invariant-subsheaves.markdown) — Solved
+- [Appendix §8.1 — dependence of slope stability on the Kähler class](back01/s08/GTM065-back01-s08-polarization-dependence.markdown) — Solved
+- [Appendix §8.2 — the pro-reductive completion and its universal property](back01/s08/GTM065-back01-s08-pro-reductive-completion.markdown) — Solved
+- [Appendix §8.2 — projective limits of endomorphism algebras and tensor automorphisms](back01/s08/GTM065-back01-s08-projective-limits.markdown) — Solved
+- [Appendix, Proposition 8.7 — the neutral Tannakian category of polystable Higgs bundles](back01/s08/GTM065-back01-s08-proposition-8-7.markdown) — Solved
+- [Appendix §8.2 — recovering an affine group from its fibre functor](back01/s08/GTM065-back01-s08-recover-affine-group.markdown) — Solved
+- [Appendix §8.2 — the neutral Tannakian category of representations](back01/s08/GTM065-back01-s08-representation-category.markdown) — Solved
+- [Appendix §8.2 — the Tannakian equivalence and the Higgs Tannaka group](back01/s08/GTM065-back01-s08-tannakian-equivalence.markdown) — Solved
+- [Appendix §8.2 — invertibility of tensor endomorphisms from duality](back01/s08/GTM065-back01-s08-tensor-automorphisms.markdown) — Solved
+- [Appendix, Theorem 8.1 — Hermitian–Einstein metrics and polystability](back01/s08/GTM065-back01-s08-theorem-8-1.markdown) — Solved
+- [Appendix, Theorem 8.2 — the Hitchin–Kobayashi correspondence for vector bundles](back01/s08/GTM065-back01-s08-theorem-8-2.markdown) — Solved
+- [Appendix, Theorem 8.3 and Equation (8.3) — the Hermitian–Einstein equation for Higgs bundles](back01/s08/GTM065-back01-s08-theorem-8-3.markdown) — Solved
+- [Appendix, Theorem 8.4 — harmonic metrics on flat bundles in higher dimensions](back01/s08/GTM065-back01-s08-theorem-8-4.markdown) — Solved
+- [Appendix, Theorem 8.5 — the non-abelian Hodge correspondence for compact Kähler manifolds](back01/s08/GTM065-back01-s08-theorem-8-5.markdown) — Solved
+- [Appendix, Theorem 8.6 — reconstruction of a neutral Tannakian category](back01/s08/GTM065-back01-s08-theorem-8-6.markdown) — Solved
+- [Appendix, Theorem 8.8 — Simpson’s action on the pro-reductive completion](back01/s08/GTM065-back01-s08-theorem-8-8.markdown) — Solved
+- [Chapter I, §1 — category of S-manifolds](ch01/s01/GTM065-ch01-s01-category.markdown) — Solved
+- [Definition 1.2 — coordinate characterization](ch01/s01/GTM065-ch01-s01-coordinate-morphisms.markdown) — Solved
+- [Example 1.7 (Matrices of fixed rank) — homeomorphism](ch01/s01/GTM065-ch01-s01-fixed-rank.markdown) — Solved
+- [Example 1.8 (Grassmannian manifolds) — differentiable structure](ch01/s01/GTM065-ch01-s01-grassmannian-charts.markdown) — Solved
+- [Example 1.9 (Algebraic submanifolds) — projective hyperplane](ch01/s01/GTM065-ch01-s01-hyperplane.markdown) — Solved
+- [Proposition 1.14 — embedding of the Grassmannian](ch01/s01/GTM065-ch01-s01-plucker-embedding.markdown) — Solved
+- [Example 1.6 (Projective space) — charts](ch01/s01/GTM065-ch01-s01-projective-charts.markdown) — Solved
+- [Definition 1.3 — induced structure and regular equations](ch01/s01/GTM065-ch01-s01-submanifolds.markdown) — Solved
+- [Equations (2.2a) and (2.2b)](ch01/s02/GTM065-ch01-s02-cocycle.markdown) — Solved
+- [Example 2.4 (Tangent bundle) — derivations (a) and (b)](ch01/s02/GTM065-ch01-s02-derivations.markdown) — Solved
+- [Chapter I, §2 — algebraically derived bundles (a)–(f)](ch01/s02/GTM065-ch01-s02-derived-bundles.markdown) — Solved
+- [Example 2.4 (Tangent bundle) — algebra of germs](ch01/s02/GTM065-ch01-s02-germs.markdown) — Solved
+- [Proposition 2.10](ch01/s02/GTM065-ch01-s02-proposition-2-10.markdown) — Solved
+- [Proposition 2.15 — pullback trivialization](ch01/s02/GTM065-ch01-s02-pullback-charts.markdown) — Solved
+- [Example 2.4 (Tangent bundle) — smoothness of coefficients](ch01/s02/GTM065-ch01-s02-tangent-coefficients.markdown) — Partial
+- [Example 2.4 (Tangent bundle) — transition functions](ch01/s02/GTM065-ch01-s02-tangent-transitions.markdown) — Solved
+- [Example 2.4 (Tangent bundle) — fibre coordinates](ch01/s02/GTM065-ch01-s02-tangent-trivialization.markdown) — Solved
+- [Chapter I, §3 — complex scalar multiplication](ch01/s03/GTM065-ch01-s03-complex-scalars.markdown) — Solved
+- [Example 3.2 — coordinate independence](ch01/s03/GTM065-ch01-s03-coordinate-independence.markdown) — Solved
+- [Chapter I, §3 — identification of V_J with V^{1,0}](ch01/s03/GTM065-ch01-s03-eigenspaces.markdown) — Solved
+- [Proposition 3.4 — smooth dependence](ch01/s03/GTM065-ch01-s03-proposition-3-4.markdown) — Solved
+- [Proposition 3.6](ch01/s03/GTM065-ch01-s03-proposition-3-6.markdown) — Solved
+- [Example 1.3 — Axioms S₁ and S₂](ch02/s01/GTM065-ch02-s01-example-1-3.markdown) — Solved
+- [Theorem 1.13 — preservation of isomorphism classes](ch02/s01/GTM065-ch02-s01-isomorphism-classes.markdown) — Solved
+- [Remark after Theorem 1.13 — Koszul complex](ch02/s01/GTM065-ch02-s01-koszul.markdown) — Solved
+- [Theorem 1.13 — local freeness](ch02/s01/GTM065-ch02-s01-local-freeness.markdown) — Solved
+- [Definition 2.1 — projection of the space of germs](ch02/s02/GTM065-ch02-s02-etale-projection.markdown) — Solved
+- [Example 2.13 — holomorphic de Rham resolution](ch02/s02/GTM065-ch02-s02-example-2-13.markdown) — Solved
+- [Equations (3.8)–(3.10) and Theorem 3.20](ch02/s03/GTM065-ch02-s03-bundle-dolbeault.markdown) — Solved
+- [Equation (3.4) — canonical soft resolution](ch02/s03/GTM065-ch02-s03-canonical-resolution.markdown) — Solved
+- [Theorem 3.15 (de Rham)](ch02/s03/GTM065-ch02-s03-de-rham.markdown) — Solved
+- [Chapter II, §3 — sheaf of discontinuous sections](ch02/s03/GTM065-ch02-s03-discontinuous-sections.markdown) — Solved
+- [Theorem 3.17 (Dolbeault)](ch02/s03/GTM065-ch02-s03-dolbeault.markdown) — Solved
+- [Example 3.6](ch02/s03/GTM065-ch02-s03-example-3-6.markdown) — Solved
+- [Example 3.7](ch02/s03/GTM065-ch02-s03-example-3-7.markdown) — Partial
+- [Remark after (3.4) — flabby and soft sheaves](ch02/s03/GTM065-ch02-s03-flabby-soft.markdown) — Solved
+- [Equations (3.1)–(3.2)](ch02/s03/GTM065-ch02-s03-global-sections.markdown) — Solved
+- [Lemma 3.16](ch02/s03/GTM065-ch02-s03-lemma-3-16.markdown) — Solved
+- [Lemma 3.19](ch02/s03/GTM065-ch02-s03-lemma-3-19.markdown) — Solved
+- [Theorem 3.13 — naturality of the comparison map](ch02/s03/GTM065-ch02-s03-resolution-naturality.markdown) — Solved
+- [Remark after Definition 3.18 — failure of Axiom S₂](ch02/s03/GTM065-ch02-s03-tensor-presheaf.markdown) — Solved
+- [Definition 3.18 — stalk of the tensor product](ch02/s03/GTM065-ch02-s03-tensor-stalks.markdown) — Solved
+- [Theorem 3.11(a)(1)–(2)](ch02/s03/GTM065-ch02-s03-theorem-3-11-a.markdown) — Solved
+- [Theorem 3.11(b)(1)–(3)](ch02/s03/GTM065-ch02-s03-theorem-3-11-b.markdown) — Solved
+- [Theorem 3.11(c)(1)–(2) — connecting homomorphism](ch02/s03/GTM065-ch02-s03-theorem-3-11-c.markdown) — Solved
+- [Theorem 3.2 — upper bounds for chains](ch02/s03/GTM065-ch02-s03-theorem-3-2-chain.markdown) — Partial
+- [Chapter II, §4 — Čech coboundary](ch02/s04/GTM065-ch02-s04-cech-coboundary.markdown) — Solved
+- [Remark after Proposition 1.11 — nonuniqueness](ch03/s01/GTM065-ch03-s01-compatible-nonuniqueness.markdown) — Solved
+- [Equation (1.12) — action of an endomorphism-valued form](ch03/s01/GTM065-ch03-s01-endomorphism-action.markdown) — Solved
+- [Equation (1.13) — similarity transformation and converse](ch03/s01/GTM065-ch03-s01-endomorphism-change.markdown) — Solved
+- [Definition 1.8 — well-defined extension of D](ch03/s01/GTM065-ch03-s01-exterior-connection.markdown) — Solved
+- [Corollary 1.4 and equation (1.8) — form coefficients](ch03/s01/GTM065-ch03-s01-form-coefficients.markdown) — Solved
+- [Equation (1.19) — bracket and Jacobi identity](ch03/s01/GTM065-ch03-s01-graded-bracket.markdown) — Solved
+- [Lemma 1.3](ch03/s01/GTM065-ch03-s01-lemma-1-3.markdown) — Solved
+- [Lemma 1.6(a)–(b)](ch03/s01/GTM065-ch03-s01-lemma-1-6.markdown) — Solved
+- [Lemma 1.7](ch03/s01/GTM065-ch03-s01-lemma-1-7.markdown) — Solved
+- [Equation (1.7) — change of Hermitian matrix](ch03/s01/GTM065-ch03-s01-metric-change.markdown) — Solved
+- [Equation (1.22) — necessity and sufficiency](ch03/s01/GTM065-ch03-s01-metric-compatibility.markdown) — Solved
+- [Proposition 1.10](ch03/s01/GTM065-ch03-s01-proposition-1-10.markdown) — Solved
+- [Proposition 1.11](ch03/s01/GTM065-ch03-s01-proposition-1-11.markdown) — Solved
+- [Proposition 1.9](ch03/s01/GTM065-ch03-s01-proposition-1-9.markdown) — Solved
+- [Theorem 1.2 — verification of the Hermitian metric](ch03/s01/GTM065-ch03-s01-theorem-1-2.markdown) — Solved
+- [Example 2.4 — equation (2.11)](ch03/s02/GTM065-ch03-s02-grassmannian-curvature.markdown) — Solved
+- [Lemma 2.3(a)–(b)](ch03/s02/GTM065-ch03-s02-lemma-2-3.markdown) — Solved
+- [Example 2.4 — equations (2.9)–(2.10)](ch03/s02/GTM065-ch03-s02-projective-curvature.markdown) — Solved
+- [Proposition 2.2(a)–(c)](ch03/s02/GTM065-ch03-s02-proposition-2-2.markdown) — Solved
+- [Theorem 2.1 — type condition for the canonical connection](ch03/s02/GTM065-ch03-s02-theorem-2-1.markdown) — Solved
+- [Example 2.4 — universal metric and equation (2.8)](ch03/s02/GTM065-ch03-s02-universal-metric.markdown) — Solved
+- [Theorem 3.2(a) — equation (3.3) and closedness](ch03/s03/GTM065-ch03-s03-closed-invariant-forms.markdown) — Solved
+- [Chapter III, §3 — product in de Rham cohomology](ch03/s03/GTM065-ch03-s03-cohomology-product.markdown) — Solved
+- [Theorem 3.2(b) — independence of the connection](ch03/s03/GTM065-ch03-s03-connection-independence.markdown) — Solved
+- [Chapter III, §3 — the derivative of a family of connections](ch03/s03/GTM065-ch03-s03-connection-variation.markdown) — Solved
+- [Theorem 3.6(b) — global direct-sum connection](ch03/s03/GTM065-ch03-s03-direct-sum-connection.markdown) — Solved
+- [Theorem 3.6(d) — equations (3.8)–(3.9)](ch03/s03/GTM065-ch03-s03-dual-connection.markdown) — Solved
+- [Remark after Theorem 3.6 — dual Hermitian metric](ch03/s03/GTM065-ch03-s03-dual-metric.markdown) — Solved
+- [Example 3.1](ch03/s03/GTM065-ch03-s03-example-3-1.markdown) — Solved
+- [Example 3.8](ch03/s03/GTM065-ch03-s03-example-3-8.markdown) — Solved
+- [Example 3.9](ch03/s03/GTM065-ch03-s03-example-3-9.markdown) — Solved
+- [Chapter III, §3 — frame independence of invariant forms](ch03/s03/GTM065-ch03-s03-frame-independence.markdown) — Solved
+- [Theorem 3.2 — equation (3.2)](ch03/s03/GTM065-ch03-s03-graded-invariance.markdown) — Solved
+- [Theorem 3.2 — equations (3.1) and (3.4)](ch03/s03/GTM065-ch03-s03-infinitesimal-invariance.markdown) — Solved
+- [Lemma 3.3 — transgression formula (3.6)](ch03/s03/GTM065-ch03-s03-lemma-3-3.markdown) — Solved
+- [Chapter III, §3 — differentiation and integration of families of forms](ch03/s03/GTM065-ch03-s03-parameter-forms.markdown) — Solved
+- [Chapter III, §3 — polarization of invariant polynomials](ch03/s03/GTM065-ch03-s03-polarization.markdown) — Solved
+- [Proposition 3.5 — reality of the Chern forms](ch03/s03/GTM065-ch03-s03-proposition-3-5.markdown) — Solved
+- [Theorem 3.6(a) — pullback connection matrices](ch03/s03/GTM065-ch03-s03-pullback-connection.markdown) — Solved
+- [Theorem 3.6(a)–(d)](ch03/s03/GTM065-ch03-s03-theorem-3-6.markdown) — Solved
+- [Theorem 3.7(a)–(c)](ch03/s03/GTM065-ch03-s03-theorem-3-7.markdown) — Solved
+- [Theorem 4.5 — construction of the Čech–de Rham map](ch03/s04/GTM065-ch03-s04-cech-descent.markdown) — Solved
+- [Equations (4.8)–(4.10) — divisors and linear equivalence](ch03/s04/GTM065-ch03-s04-divisor-cocycle.markdown) — Solved
+- [Equation (4.6) — independence of choices and isomorphism](ch03/s04/GTM065-ch03-s04-equation-4-6.markdown) — Solved
+- [Chapter III, §4 — exponential sequence and Bockstein cocycle](ch03/s04/GTM065-ch03-s04-exponential-sequence.markdown) — Solved
+- [Remark after (4.10) — divisor of a nonsingular hypersurface](ch03/s04/GTM065-ch03-s04-hypersurface-divisor.markdown) — Solved
+- [Lemma 4.4 — classification of holomorphic line bundles](ch03/s04/GTM065-ch03-s04-lemma-4-4.markdown) — Solved
+- [Proposition 4.3 — projective-space cells and integral periods](ch03/s04/GTM065-ch03-s04-projective-cell-cohomology.markdown) — Solved
+- [Proposition 4.1](ch03/s04/GTM065-ch03-s04-proposition-4-1.markdown) — Solved
+- [Proposition 4.2 — equations (4.1)–(4.2)](ch03/s04/GTM065-ch03-s04-proposition-4-2.markdown) — Solved
+- [Proposition 4.3 — integrality of the first Chern class](ch03/s04/GTM065-ch03-s04-proposition-4-3.markdown) — Solved
+- [Proposition 4.6](ch03/s04/GTM065-ch03-s04-proposition-4-6.markdown) — Solved
+- [Remark after Theorem 4.5 — differentiable line bundles](ch03/s04/GTM065-ch03-s04-smooth-classification.markdown) — Solved
+- [Theorem 4.5](ch03/s04/GTM065-ch03-s04-theorem-4-5.markdown) — Solved
+- [Definition 1.5 — uniqueness of the adjoint](ch04/s01/GTM065-ch04-s01-adjoint-uniqueness.markdown) — Solved
+- [Proposition 1.4 — inequality (1.2)](ch04/s01/GTM065-ch04-s01-equation-1-2.markdown) — Solved
+- [Proposition 1.4 — equation (1.3) and compact convergence](ch04/s01/GTM065-ch04-s01-fourier-compactness.markdown) — Solved
+- [Equation (1.1) — Fourier transform and derivative norms](ch04/s01/GTM065-ch04-s01-fourier-derivatives.markdown) — Partial
+- [Chapter IV, §1 — independence of Sobolev norms](ch04/s01/GTM065-ch04-s01-norm-independence.markdown) — Solved
+- [Proposition 1.1 (Sobolev)](ch04/s01/GTM065-ch04-s01-proposition-1-1.markdown) — Solved
+- [Proposition 1.2 (Rellich)](ch04/s01/GTM065-ch04-s01-proposition-1-2.markdown) — Solved
+- [Proposition 1.3 (Sobolev)](ch04/s01/GTM065-ch04-s01-proposition-1-3.markdown) — Solved
+- [Proposition 1.4 (Rellich)](ch04/s01/GTM065-ch04-s01-proposition-1-4.markdown) — Solved
+- [Chapter IV, §1 — antidual of a Sobolev space](ch04/s01/GTM065-ch04-s01-sobolev-antidual.markdown) — Solved
+- [Chapter IV, §1 — Sobolev inclusions](ch04/s01/GTM065-ch04-s01-sobolev-inclusions.markdown) — Solved
+- [Chapter IV, §1 — vector-valued Sobolev norm](ch04/s01/GTM065-ch04-s01-vector-sobolev-norm.markdown) — Partial
+- [Chapter IV, §1 — existence and transformation of a positive density](ch04/s01/GTM065-ch04-s01-volume-density.markdown) — Solved
+- [Proposition 2.8 — equation (2.6) and the adjoint symbol](ch04/s02/GTM065-ch04-s02-adjoint-symbol.markdown) — Solved
+- [Example 2.4 — symbol on trivial bundles](ch04/s02/GTM065-ch04-s02-example-2-4.markdown) — Solved
+- [Example 2.5 — de Rham symbol sequence (2.5)](ch04/s02/GTM065-ch04-s02-example-2-5.markdown) — Solved
+- [Example 2.6 — Dolbeault symbol sequence](ch04/s02/GTM065-ch04-s02-example-2-6.markdown) — Solved
+- [Example 2.7 — Dolbeault symbols with bundle coefficients](ch04/s02/GTM065-ch04-s02-example-2-7.markdown) — Solved
+- [Proposition 2.1](ch04/s02/GTM065-ch04-s02-proposition-2-1.markdown) — Solved
+- [Proposition 2.2](ch04/s02/GTM065-ch04-s02-proposition-2-2.markdown) — Solved
+- [Proposition 2.3 — exact sequence (2.2)](ch04/s02/GTM065-ch04-s02-proposition-2-3.markdown) — Solved
+- [Proposition 2.8 — existence of the formal adjoint](ch04/s02/GTM065-ch04-s02-proposition-2-8.markdown) — Solved
+- [Equation (2.4) — symbol of a composition](ch04/s02/GTM065-ch04-s02-symbol-composition.markdown) — Solved
+- [Equation (2.1) — independence of the symbol construction](ch04/s02/GTM065-ch04-s02-symbol-independence.markdown) — Solved
+- [Proposition 3.10 — amplitude reduction and equation (3.11)](ch04/s03/GTM065-ch04-s03-amplitude-reduction.markdown) — Solved
+- [Proposition 3.10 — remainder (3.13) and principal symbol](ch04/s03/GTM065-ch04-s03-amplitude-remainder.markdown) — Solved
+- [Theorem 3.9 — verification of (3.9) for the transformed amplitude](ch04/s03/GTM065-ch04-s03-coordinate-amplitude.markdown) — Solved
+- [Chapter IV, §3 — principal differential symbol under coordinate changes](ch04/s03/GTM065-ch04-s03-coordinate-chain-rule.markdown) — Solved
+- [Theorem 3.9 — linearization of the coordinate change](ch04/s03/GTM065-ch04-s03-coordinate-linearization.markdown) — Solved
+- [Theorem 3.9 — smoothing remainder and zero principal symbol](ch04/s03/GTM065-ch04-s03-coordinate-smoothing.markdown) — Solved
+- [Definition 3.8 — independence of the local principal symbol](ch04/s03/GTM065-ch04-s03-cutoff-independence.markdown) — Solved
+- [Equation (3.8) — oscillatory integral representation](ch04/s03/GTM065-ch04-s03-equation-3-8.markdown) — Solved
+- [Equation (3.1) — Fourier representation of a differential operator](ch04/s03/GTM065-ch04-s03-fourier-representation.markdown) — Solved
+- [Lemma 3.2](ch04/s03/GTM065-ch04-s03-lemma-3-2.markdown) — Solved
+- [Lemma 3.3](ch04/s03/GTM065-ch04-s03-lemma-3-3.markdown) — Solved
+- [Theorem 3.17 — omitted vector-valued calculations](ch04/s03/GTM065-ch04-s03-matrix-calculus.markdown) — Solved
+- [Remark after Definition 3.7 — failure of locality](ch04/s03/GTM065-ch04-s03-nonlocality.markdown) — Solved
+- [Remark after Proposition 3.13 — inclusion of symbol orders](ch04/s03/GTM065-ch04-s03-order-filtration.markdown) — Solved
+- [Definition 3.1(a)–(c) — polynomial symbols](ch04/s03/GTM065-ch04-s03-polynomial-symbols.markdown) — Solved
+- [Proposition 3.11](ch04/s03/GTM065-ch04-s03-proposition-3-11.markdown) — Solved
+- [Proposition 3.13](ch04/s03/GTM065-ch04-s03-proposition-3-13.markdown) — Partial
+- [Proposition 3.14 — canonical scalar symbol](ch04/s03/GTM065-ch04-s03-proposition-3-14.markdown) — Solved
+- [Proposition 3.15 — canonical symbol for vector bundles](ch04/s03/GTM065-ch04-s03-proposition-3-15.markdown) — Solved
+- [Example after Definition 3.1 — rapid decay of a smooth kernel symbol](ch04/s03/GTM065-ch04-s03-smooth-kernel.markdown) — Solved
+- [Example after Definition 3.1 — smoothing action on Sobolev spaces](ch04/s03/GTM065-ch04-s03-smoothing-action.markdown) — Solved
+- [Theorem 3.4 — equations (3.6)–(3.7)](ch04/s03/GTM065-ch04-s03-symbol-fourier-estimate.markdown) — Solved
+- [Theorem 3.16 — exact symbol sequence (3.15)](ch04/s03/GTM065-ch04-s03-theorem-3-16.markdown) — Solved
+- [Theorem 3.17(a)–(b)](ch04/s03/GTM065-ch04-s03-theorem-3-17.markdown) — Solved
+- [Theorem 3.4 — Sobolev estimate (3.5)](ch04/s03/GTM065-ch04-s03-theorem-3-4.markdown) — Solved
+- [Theorem 3.9 — change of coordinates](ch04/s03/GTM065-ch04-s03-theorem-3-9.markdown) — Partial
+- [Definitions 4.1–4.2 — rank and order of an elliptic operator](ch04/s04/GTM065-ch04-s04-elliptic-order.markdown) — Solved
+- [Theorem 4.13 — uniform estimate (4.4)](ch04/s04/GTM065-ch04-s04-equation-4-4.markdown) — Partial
+- [Chapter IV, §4 — index of an elliptic operator](ch04/s04/GTM065-ch04-s04-index.markdown) — Solved
+- [Lemma 4.14](ch04/s04/GTM065-ch04-s04-lemma-4-14.markdown) — Solved
+- [Chapter IV, §4 — closedness of the orthogonal complement](ch04/s04/GTM065-ch04-s04-orthogonal-complement.markdown) — Solved
+- [Proposition 4.10](ch04/s04/GTM065-ch04-s04-proposition-4-10.markdown) — Solved
+- [Proposition 4.5](ch04/s04/GTM065-ch04-s04-proposition-4-5.markdown) — Solved
+- [Proposition 4.6(a)–(b)](ch04/s04/GTM065-ch04-s04-proposition-4-6.markdown) — Solved
+- [Theorem 4.11 — existence and uniqueness of an orthogonal solution](ch04/s04/GTM065-ch04-s04-theorem-4-11.markdown) — Solved
+- [Theorem 4.12(a)–(d)](ch04/s04/GTM065-ch04-s04-theorem-4-12.markdown) — Solved
+- [Theorem 4.13 — upper semicontinuity of kernel dimension](ch04/s04/GTM065-ch04-s04-theorem-4-13.markdown) — Solved
+- [Theorem 4.4 — existence of a parametrix](ch04/s04/GTM065-ch04-s04-theorem-4-4.markdown) — Solved
+- [Theorem 4.7](ch04/s04/GTM065-ch04-s04-theorem-4-7.markdown) — Solved
+- [Theorem 4.8(a)–(b)](ch04/s04/GTM065-ch04-s04-theorem-4-8.markdown) — Solved
+- [Theorem 4.9 — elliptic regularity](ch04/s04/GTM065-ch04-s04-theorem-4-9.markdown) — Solved
+- [Definition 5.1 — examples of elliptic complexes](ch04/s05/GTM065-ch04-s05-definition-5-1.markdown) — Solved
+- [Chapter IV, §5 — exactness and the positive symbol](ch04/s05/GTM065-ch04-s05-exact-linear-algebra.markdown) — Solved
+- [Example 5.4 — harmonic de Rham representatives](ch04/s05/GTM065-ch04-s05-example-5-4.markdown) — Solved
+- [Example 5.5 — harmonic Dolbeault representatives](ch04/s05/GTM065-ch04-s05-example-5-5.markdown) — Solved
+- [Example 5.7 — harmonic representation with holomorphic bundle coefficients](ch04/s05/GTM065-ch04-s05-example-5-7.markdown) — Partial
+- [Chapter IV, §5 — formal factorization of the total Chern class](ch04/s05/GTM065-ch04-s05-formal-chern-roots.markdown) — Solved
+- [Chapter IV, §5 — evaluation on the fundamental class](ch04/s05/GTM065-ch04-s05-fundamental-class.markdown) — Solved
+- [Theorem 5.2(b)(4) — commutation with the Green operator](ch04/s05/GTM065-ch04-s05-green-commutation.markdown) — Solved
+- [Chapter IV, §5 — ellipticity and self-adjointness of the Laplacians](ch04/s05/GTM065-ch04-s05-laplacian-ellipticity.markdown) — Solved
+- [Proposition 5.3](ch04/s05/GTM065-ch04-s05-proposition-5-3.markdown) — Solved
+- [Theorem 5.2(a)–(c)](ch04/s05/GTM065-ch04-s05-theorem-5-2.markdown) — Solved
+- [Theorem 5.6 — Euler characteristic and Hodge numbers](ch04/s05/GTM065-ch04-s05-theorem-5-6.markdown) — Solved
+- [Theorem 5.8 (Riemann-Roch-Hirzebruch) — index and consequences](ch04/s05/GTM065-ch04-s05-theorem-5-8.markdown) — Solved
+- [Chapter IV, §5 — Todd class and Chern character](ch04/s05/GTM065-ch04-s05-todd-character.markdown) — Solved
+- [Remark after Theorem 5.2 — elliptic complexes of different positive orders](ch04/s05/GTM065-ch04-s05-variable-orders.markdown) — Solved
+- [Chapter V, §1 — real forms, bigrading and conjugation](ch05/s01/GTM065-ch05-s01-bigrading.markdown) — Solved
+- [Equation (1.3) — complex extension of the Hodge identity](ch05/s01/GTM065-ch05-s01-complex-star.markdown) — Solved
+- [Chapter V, §1 — exterior extension of J and J² = w](ch05/s01/GTM065-ch05-s01-complex-structure.markdown) — Solved
+- [Equations (1.5)–(1.6) — real and imaginary parts of the Hermitian metric](ch05/s01/GTM065-ch05-s01-fundamental-form.markdown) — Partial
+- [Equations (1.1)–(1.2) — Hodge pairing](ch05/s01/GTM065-ch05-s01-hodge-pairing.markdown) — Solved
+- [Equation (1.13) — adjoint of exterior multiplication by Ω](ch05/s01/GTM065-ch05-s01-lefschetz-adjoint.markdown) — Solved
+- [Proof of Proposition 1.1 — actions of L and Λ](ch05/s01/GTM065-ch05-s01-lefschetz-basis-action.markdown) — Solved
+- [Lemma 1.2 — permutation sign and parity verification](ch05/s01/GTM065-ch05-s01-lemma-1-2-sign.markdown) — Solved
+- [Lemma 1.2](ch05/s01/GTM065-ch05-s01-lemma-1-2.markdown) — Solved
+- [Chapter V, §1 — disjoint multi-index expansion](ch05/s01/GTM065-ch05-s01-monomial-basis.markdown) — Solved
+- [Lemma 1.2 — expansion into real basis covectors](ch05/s01/GTM065-ch05-s01-multi-index-expansion.markdown) — Solved
+- [Proposition 1.1(a)–(c)](ch05/s01/GTM065-ch05-s01-proposition-1-1.markdown) — Solved
+- [Chapter V, §1 — independence of the orthonormal basis](ch05/s01/GTM065-ch05-s01-star-independence.markdown) — Solved
+- [Equation (1.4) — square of the Hodge star](ch05/s01/GTM065-ch05-s01-star-square.markdown) — Solved
+- [Equations (1.7)–(1.12) — unitary coordinates and volume](ch05/s01/GTM065-ch05-s01-unitary-volume.markdown) — Solved
+- [Equation (2.2) — intrinsic exterior pairing and orthogonality](ch05/s02/GTM065-ch05-s02-bundle-pairing.markdown) — Solved
+- [Equation (2.2) — conjugate-linear bundle Hodge operator](ch05/s02/GTM065-ch05-s02-bundle-star.markdown) — Solved
+- [Chapter V, §2 — coordinate formula for the Hodge star](ch05/s02/GTM065-ch05-s02-coordinate-star.markdown) — Solved
+- [Corollary 2.6](ch05/s02/GTM065-ch05-s02-corollary-2-6.markdown) — Solved
+- [Corollary 2.8(a)–(b)](ch05/s02/GTM065-ch05-s02-corollary-2-8.markdown) — Solved
+- [Chapter V, §2 — independence of the integral of a top form](ch05/s02/GTM065-ch05-s02-integration-independence.markdown) — Solved
+- [Proposition 2.1](ch05/s02/GTM065-ch05-s02-proposition-2-1.markdown) — Solved
+- [Proposition 2.2](ch05/s02/GTM065-ch05-s02-proposition-2-2.markdown) — Solved
+- [Proposition 2.3(a)–(b)](ch05/s02/GTM065-ch05-s02-proposition-2-3.markdown) — Solved
+- [Proposition 2.4(a)–(b)](ch05/s02/GTM065-ch05-s02-proposition-2-4.markdown) — Solved
+- [Chapter V, §2 — the volume element *1](ch05/s02/GTM065-ch05-s02-riemannian-volume.markdown) — Solved
+- [Theorem 2.5 (Poincaré duality)](ch05/s02/GTM065-ch05-s02-theorem-2-5.markdown) — Solved
+- [Theorem 2.7 (Serre duality)](ch05/s02/GTM065-ch05-s02-theorem-2-7.markdown) — Solved
+- [Remark after Theorem 3.7 — canonical matrices](ch05/s03/GTM065-ch05-s03-canonical-matrices.markdown) — Solved
+- [Equations (3.22)–(3.23) — complex wedge commutators and J](ch05/s03/GTM065-ch05-s03-complex-wedge-commutators.markdown) — Solved
+- [Corollary 3.13 — characterization of primitive forms by powers of L](ch05/s03/GTM065-ch05-s03-corollary-3-13.markdown) — Solved
+- [Corollary 3.3 — complete reducibility of sl(2,C) representations](ch05/s03/GTM065-ch05-s03-corollary-3-3.markdown) — Solved
+- [Corollary 3.9 — recovery of a primitive vector from a weight vector](ch05/s03/GTM065-ch05-s03-corollary-3-9.markdown) — Solved
+- [Diagram (3.7) — differentiation of representations](ch05/s03/GTM065-ch05-s03-derived-representation.markdown) — Solved
+- [Chapter V, §3 — direct sums and equivalence of representations](ch05/s03/GTM065-ch05-s03-direct-sum.markdown) — Solved
+- [Equation (3.2) — exponential product and group commutator](ch05/s03/GTM065-ch05-s03-exponential-expansions.markdown) — Solved
+- [Equation (3.1) — exponential and the Lie algebra of SL(2,C)](ch05/s03/GTM065-ch05-s03-exponential.markdown) — Solved
+- [Equations (3.4)–(3.5) — generators and commutation relations](ch05/s03/GTM065-ch05-s03-generators.markdown) — Solved
+- [Chapter V, §3 — exterior algebra representation by Λ, L and B](ch05/s03/GTM065-ch05-s03-lefschetz-representation.markdown) — Solved
+- [Lemma 3.14 — Weyl conjugation of exterior multiplication](ch05/s03/GTM065-ch05-s03-lemma-3-14.markdown) — Solved
+- [Lemma 3.15 — Hodge star and the Weyl operator](ch05/s03/GTM065-ch05-s03-lemma-3-15.markdown) — Solved
+- [Lemma 3.5 — directness of weight spaces and weight shifts](ch05/s03/GTM065-ch05-s03-lemma-3-5.markdown) — Solved
+- [Lemma 3.6 — existence of a primitive vector](ch05/s03/GTM065-ch05-s03-lemma-3-6.markdown) — Solved
+- [Chapter V, §3 — matrix commutator and Jacobi identity](ch05/s03/GTM065-ch05-s03-matrix-commutator.markdown) — Solved
+- [Remark after Definition 3.10 — primitive submodules, real forms and unitarity](ch05/s03/GTM065-ch05-s03-primitive-submodule.markdown) — Solved
+- [Proposition 3.1 — correspondence of group and Lie algebra representations](ch05/s03/GTM065-ch05-s03-proposition-3-1.markdown) — Solved
+- [Chapter V, §3 — real form and generators of su(2)](ch05/s03/GTM065-ch05-s03-real-form.markdown) — Solved
+- [Equations (3.19)–(3.21) — real wedge and contraction commutators](ch05/s03/GTM065-ch05-s03-real-wedge-commutators.markdown) — Solved
+- [Chapter V, §3 — symmetric powers of the standard representation](ch05/s03/GTM065-ch05-s03-symmetric-powers.markdown) — Solved
+- [Theorem 3.11 — degree bounds and vanishing for primitive forms](ch05/s03/GTM065-ch05-s03-theorem-3-11.markdown) — Solved
+- [Theorem 3.12 — Lefschetz decomposition of the Hermitian exterior algebra](ch05/s03/GTM065-ch05-s03-theorem-3-12.markdown) — Solved
+- [Theorem 3.16 — Hodge star on powers of L applied to primitive forms](ch05/s03/GTM065-ch05-s03-theorem-3-16.markdown) — Solved
+- [Theorem 3.2 — unitarity and complete reducibility for compact groups](ch05/s03/GTM065-ch05-s03-theorem-3-2.markdown) — Solved
+- [Theorem 3.7 — canonical basis of an irreducible representation](ch05/s03/GTM065-ch05-s03-theorem-3-7.markdown) — Solved
+- [Theorem 3.8 — existence and uniqueness in each dimension](ch05/s03/GTM065-ch05-s03-theorem-3-8.markdown) — Solved
+- [Diagram (3.3) — Lie algebra of SU(2) and exponential compatibility](ch05/s03/GTM065-ch05-s03-unitary-lie-algebra.markdown) — Solved
+- [Equations (3.17)–(3.18) — adjoint of exterior multiplication](ch05/s03/GTM065-ch05-s03-wedge-adjoint.markdown) — Solved
+- [Equation (3.11) — Weyl action on a primitive string](ch05/s03/GTM065-ch05-s03-weyl-action.markdown) — Solved
+- [Equation (3.6) — one-parameter subgroup and Weyl reflection](ch05/s03/GTM065-ch05-s03-weyl-element.markdown) — Solved
+- [Chapter V, §4 — conjugation of the complex Laplacians](ch05/s04/GTM065-ch05-s04-conjugate-laplacians.markdown) — Solved
+- [Corollary 4.10 — complex Kähler identities and mixed products](ch05/s04/GTM065-ch05-s04-corollary-4-10.markdown) — Solved
+- [Corollary 4.11 — operators commuting with the Kähler Laplacian](ch05/s04/GTM065-ch05-s04-corollary-4-11.markdown) — Solved
+- [Corollary 4.12 — Lefschetz decomposition of harmonic forms](ch05/s04/GTM065-ch05-s04-corollary-4-12.markdown) — Solved
+- [Corollary 4.13 — strong Lefschetz isomorphism](ch05/s04/GTM065-ch05-s04-corollary-4-13.markdown) — Solved
+- [Corollary 4.9 — commutators with the twisted differential](ch05/s04/GTM065-ch05-s04-corollary-4-9.markdown) — Solved
+- [Chapter V, §4 — elementary Lefschetz decomposition without representation theory](ch05/s04/GTM065-ch05-s04-elementary-lefschetz.markdown) — Solved
+- [Example 4.3 — the standard Kähler metric on complex Euclidean space](ch05/s04/GTM065-ch05-s04-example-4-3.markdown) — Solved
+- [Example 4.4 — complex tori and descent of the flat metric](ch05/s04/GTM065-ch05-s04-example-4-4.markdown) — Solved
+- [Example 4.5 — the Fubini–Study metric on projective space](ch05/s04/GTM065-ch05-s04-example-4-5.markdown) — Solved
+- [Chapter V, §4 — quadratic construction of geodesic holomorphic coordinates](ch05/s04/GTM065-ch05-s04-geodesic-coordinates.markdown) — Solved
+- [Chapter V, §4 — local expression for the fundamental form](ch05/s04/GTM065-ch05-s04-local-fundamental-form.markdown) — Solved
+- [Equation (4.7) — differential equations for the Kähler metric coefficients](ch05/s04/GTM065-ch05-s04-metric-derivatives.markdown) — Solved
+- [Remark after Corollary 4.13 — Poincaré duality in the Kähler setting](ch05/s04/GTM065-ch05-s04-poincare-duality.markdown) — Solved
+- [Chapter V, §4 — primitive differential forms and the formal adjoint of L](ch05/s04/GTM065-ch05-s04-primitive-differential-forms.markdown) — Solved
+- [Proposition 4.6 — Kähler metrics on complex submanifolds](ch05/s04/GTM065-ch05-s04-proposition-4-6.markdown) — Solved
+- [Theorem 4.7 — equality of the Kähler Laplacians](ch05/s04/GTM065-ch05-s04-theorem-4-7.markdown) — Solved
+- [Theorem 4.8 — fundamental Kähler commutators](ch05/s04/GTM065-ch05-s04-theorem-4-8.markdown) — Solved
+- [Equation (4.1) — the twisted differential and its adjoint](ch05/s04/GTM065-ch05-s04-twisted-differential.markdown) — Solved
+- [Proof of Theorem 4.7 — the twisted Laplacian and the metric dependence of Δ](ch05/s04/GTM065-ch05-s04-twisted-laplacian.markdown) — Solved
+- [Equations (4.2)–(4.4) — Weyl conjugation of the exterior derivative](ch05/s04/GTM065-ch05-s04-weyl-differential.markdown) — Solved
+- [Corollary 5.2 — Betti numbers and Hodge numbers](ch05/s05/GTM065-ch05-s05-corollary-5-2.markdown) — Solved
+- [Remark after Proposition 5.3 — fixed points and quotient singularities](ch05/s05/GTM065-ch05-s05-fixed-points.markdown) — Solved
+- [Remark after Theorem 5.1 — degeneration of the Frölicher spectral sequence](ch05/s05/GTM065-ch05-s05-frolicher-degeneration.markdown) — Solved
+- [Chapter V, §5 — genus of a compact Riemann surface](ch05/s05/GTM065-ch05-s05-genus.markdown) — Solved
+- [Chapter V, §5 — Betti numbers and the non-Kähler Hopf surface](ch05/s05/GTM065-ch05-s05-hopf-betti-numbers.markdown) — Solved
+- [Chapter V, §5 — construction of a Hopf surface](ch05/s05/GTM065-ch05-s05-hopf-surface.markdown) — Solved
+- [Theorem 5.1, footnote 1 — independence of the Hodge decomposition from the Kähler metric](ch05/s05/GTM065-ch05-s05-metric-independence.markdown) — Solved
+- [Proposition 5.3 — complex structure on a free properly discontinuous quotient](ch05/s05/GTM065-ch05-s05-proposition-5-3.markdown) — Solved
+- [Examples after Proposition 5.3 — elliptic curves, complex tori and disc quotients](ch05/s05/GTM065-ch05-s05-quotient-examples.markdown) — Solved
+- [Theorem 5.1 — Hodge decomposition and conjugation symmetry](ch05/s05/GTM065-ch05-s05-theorem-5-1.markdown) — Solved
+- [Theorem 5.4 — every Riemann surface is of Kähler type](ch05/s05/GTM065-ch05-s05-theorem-5-4.markdown) — Solved
+- [Equations (6.8)–(6.9) — bilinear conditions on Hodge flags](ch05/s06/GTM065-ch05-s06-bilinear-flag-conditions.markdown) — Solved
+- [Equation (6.2) — construction of the real bilinear form Q](ch05/s06/GTM065-ch05-s06-bilinear-form.markdown) — Solved
+- [Equations (6.3)–(6.4) — canonical matrices and signature of Q](ch05/s06/GTM065-ch05-s06-canonical-forms.markdown) — Solved
+- [Chapter V, §6 — well-definedness and graded commutativity of the cohomology product](ch05/s06/GTM065-ch05-s06-cohomology-product.markdown) — Solved
+- [Corollary 6.6 — constancy of Hodge numbers in Kähler families](ch05/s06/GTM065-ch05-s06-corollary-6-6.markdown) — Solved
+- [Chapter V, §6 — primitive decomposition in degrees zero, one and two](ch05/s06/GTM065-ch05-s06-degree-two.markdown) — Solved
+- [Example 6.8 — weight-one period domains and Siegel upper half-space](ch05/s06/GTM065-ch05-s06-example-6-8.markdown) — Solved
+- [Example 6.9 — weight-two period domains and their compact fibres](ch05/s06/GTM065-ch05-s06-example-6-9.markdown) — Solved
+- [Chapter V, §6 — compact complex fibres of a complex-analytic family](ch05/s06/GTM065-ch05-s06-family-fibres.markdown) — Solved
+- [Remark after Theorem 6.3 — the pairing on nonprimitive Hodge classes](ch05/s06/GTM065-ch05-s06-full-hodge-pairing.markdown) — Solved
+- [Chapter V, §6 — the Grassmannian interpretation of periods](ch05/s06/GTM065-ch05-s06-grassmannian-periods.markdown) — Solved
+- [Chapter V, §6 — compact dual and open Griffiths domain](ch05/s06/GTM065-ch05-s06-griffiths-domain.markdown) — Solved
+- [Chapter V, §6 — Hodge filtration and construction of the flag manifold](ch05/s06/GTM065-ch05-s06-hodge-filtration.markdown) — Solved
+- [Proof of Proposition 6.4 — horizontal lifts and invertibility of the differential](ch05/s06/GTM065-ch05-s06-horizontal-lifts.markdown) — Solved
+- [Equation (6.1) — Lefschetz decomposition of cohomology](ch05/s06/GTM065-ch05-s06-lefschetz-cohomology.markdown) — Solved
+- [Chapter V, §6 — projective linear sections and their cohomology classes](ch05/s06/GTM065-ch05-s06-linear-sections.markdown) — Solved
+- [Chapter V, §6 — matrix form of the Hodge–Riemann relations](ch05/s06/GTM065-ch05-s06-matrix-relations.markdown) — Solved
+- [Equation (6.7) — construction and global meaning of the period map](ch05/s06/GTM065-ch05-s06-period-map.markdown) — Solved
+- [Chapter V, §6 — period coordinates and maximal rank](ch05/s06/GTM065-ch05-s06-period-matrix.markdown) — Solved
+- [Proposition 6.2, footnote 1 — primitive Hodge numbers](ch05/s06/GTM065-ch05-s06-primitive-hodge-numbers.markdown) — Solved
+- [Chapter V, §6 — cohomology and primitive classes of projective space](ch05/s06/GTM065-ch05-s06-projective-cohomology.markdown) — Solved
+- [Proposition 6.2 — dimensions of primitive cohomology groups](ch05/s06/GTM065-ch05-s06-proposition-6-2.markdown) — Solved
+- [Proposition 6.4 — local differentiable triviality of a proper submersion](ch05/s06/GTM065-ch05-s06-proposition-6-4.markdown) — Solved
+- [Proposition 6.5 — upper semicontinuity of Hodge numbers](ch05/s06/GTM065-ch05-s06-proposition-6-5.markdown) — Solved
+- [Chapter V, §6 — signature in terms of Hodge numbers](ch05/s06/GTM065-ch05-s06-signature.markdown) — Solved
+- [Chapter V, §6 — the intersection pairing on a compact Riemann surface](ch05/s06/GTM065-ch05-s06-surface-intersection.markdown) — Solved
+- [Theorem 6.1 — symmetry, invariance and positivity of Q](ch05/s06/GTM065-ch05-s06-theorem-6-1.markdown) — Solved
+- [Theorem 6.3 — Hodge–Riemann bilinear relations](ch05/s06/GTM065-ch05-s06-theorem-6-3.markdown) — Solved
+- [Theorem 6.7 (Griffiths) — holomorphicity of the period mapping](ch05/s06/GTM065-ch05-s06-theorem-6-7.markdown) — Solved
+- [Chapter V, §6 — dependence of L and primitive cohomology on the Kähler class](ch05/s06/GTM065-ch05-s06-topological-lefschetz.markdown) — Solved
+- [Chapter V, §6 — infinitesimal period relation and compact fibres](ch05/s06/GTM065-ch05-s06-transversality.markdown) — Solved
+- [Chapter V, §6 — the operator J on cohomology](ch05/s06/GTM065-ch05-s06-weil-operator.markdown) — Solved
+- [Example 1.5 — coordinate changes and the canonical bundle metric](ch06/s01/GTM065-ch06-s01-bergman-canonical-metric.markdown) — Solved
+- [Equation (1.1) — positivity of the Bergman kernel and its logarithmic Levi form](ch06/s01/GTM065-ch06-s01-bergman-positivity.markdown) — Solved
+- [Equation (1.2) — transformation of the Bergman kernel](ch06/s01/GTM065-ch06-s01-bergman-transformation.markdown) — Solved
+- [Equations (1.3)–(1.4) — nonsingularity of the big period matrix](ch06/s01/GTM065-ch06-s01-big-period-matrix.markdown) — Solved
+- [Chapter VI, §1 — canonical bundle and sheaf of holomorphic top forms](ch06/s01/GTM065-ch06-s01-canonical-sheaf.markdown) — Solved
+- [Example 1.2 — projective manifolds and complex submanifolds of Hodge manifolds](ch06/s01/GTM065-ch06-s01-example-1-2.markdown) — Solved
+- [Example 1.3 — unramified coverings and holomorphic immersions](ch06/s01/GTM065-ch06-s01-example-1-3.markdown) — Solved
+- [Example 1.4 — integral Kähler forms on compact Riemann surfaces](ch06/s01/GTM065-ch06-s01-example-1-4.markdown) — Solved
+- [Example 1.5 — compact quotients of bounded domains are Hodge](ch06/s01/GTM065-ch06-s01-example-1-5.markdown) — Solved
+- [Example 1.6 — Hodge complex tori and Riemann matrices](ch06/s01/GTM065-ch06-s01-example-1-6.markdown) — Solved
+- [Remark after Example 1.5 — the Hopf surface and bounded domains](ch06/s01/GTM065-ch06-s01-hopf-bounded-domain.markdown) — Solved
+- [Chapter VI, §1 — integral differential forms and the coefficient map](ch06/s01/GTM065-ch06-s01-integral-differential-forms.markdown) — Solved
+- [Chapter VI, §1 — tensor powers, dual powers and their transition functions](ch06/s01/GTM065-ch06-s01-line-bundle-powers.markdown) — Solved
+- [Example 1.6 — absence of nonconstant meromorphic functions on the torus (1.7)](ch06/s01/GTM065-ch06-s01-meromorphic-functions.markdown) — Solved
+- [Equations (1.7)–(1.8) — a complex torus failing Riemann's condition](ch06/s01/GTM065-ch06-s01-nonprojective-torus.markdown) — Solved
+- [Example 1.4 — the case of a one-dimensional Hodge space H^{1,1}](ch06/s01/GTM065-ch06-s01-one-dimensional-hodge-space.markdown) — Partial
+- [Equation (1.5) — inversion of the Riemann relations and the converse](ch06/s01/GTM065-ch06-s01-riemann-inversion.markdown) — Solved
+- [Equation (1.6) — averaging a Hodge form over a complex torus](ch06/s01/GTM065-ch06-s01-torus-averaging.markdown) — Solved
+- [Example 1.6 — integral two-cycles and the parallelogram period calculation](ch06/s01/GTM065-ch06-s01-torus-periods.markdown) — Solved
+- [Example 2.3(c) — Jacobian calculation for the canonical bundle of projective space](ch06/s02/GTM065-ch06-s02-canonical-jacobian.markdown) — Solved
+- [Chapter VI, §2 — the Chern connection and its type decomposition](ch06/s02/GTM065-ch06-s02-chern-connection.markdown) — Solved
+- [Chapter VI, §2 — obstruction to unrestricted cohomology vanishing on compact manifolds](ch06/s02/GTM065-ch06-s02-compact-obstruction.markdown) — Solved
+- [Example 2.3 — the hyperplane, universal and canonical bundles on projective space](ch06/s02/GTM065-ch06-s02-example-2-3.markdown) — Solved
+- [Equations (2.1)–(2.2) — formal adjoints of the Chern connection components](ch06/s02/GTM065-ch06-s02-formal-adjoints.markdown) — Solved
+- [Proof of Proposition 2.2 — construction of a global potential by the Green operator](ch06/s02/GTM065-ch06-s02-green-potential.markdown) — Solved
+- [Equation (2.3) — the bundle-valued Kähler identity](ch06/s02/GTM065-ch06-s02-kahler-identity.markdown) — Solved
+- [Definition 2.1 — coordinate invariance of positivity and dual line bundles](ch06/s02/GTM065-ch06-s02-positive-forms.markdown) — Solved
+- [Remark after Example 2.3 — cohomology of holomorphic forms on projective space](ch06/s02/GTM065-ch06-s02-projective-hodge-groups.markdown) — Solved
+- [Remark after Example 2.3 — classification of holomorphic line bundles on projective space](ch06/s02/GTM065-ch06-s02-projective-picard-group.markdown) — Solved
+- [Proposition 2.2 — positive line bundles and positive curvature metrics](ch06/s02/GTM065-ch06-s02-proposition-2-2.markdown) — Solved
+- [Proposition 2.5 — Nakano's curvature inequalities](ch06/s02/GTM065-ch06-s02-proposition-2-5.markdown) — Solved
+- [Theorem 2.4 — Kodaira and Nakano vanishing](ch06/s02/GTM065-ch06-s02-theorem-2-4.markdown) — Solved
+- [Chapter VI, §2 — extending the Hodge star and Lefschetz operators to bundle-valued forms](ch06/s02/GTM065-ch06-s02-vector-valued-lefschetz.markdown) — Solved
+- [Equations (3.3)–(3.4) — canonical frames and their transition functions](ch06/s03/GTM065-ch06-s03-canonical-transitions.markdown) — Solved
+- [Chapter VI, §3 — independence of the blow-up from the coordinate system](ch06/s03/GTM065-ch06-s03-coordinate-independence.markdown) — Solved
+- [Proof of Proposition 3.3 — tensor products, powers and pullbacks of curvature](ch06/s03/GTM065-ch06-s03-curvature-calculus.markdown) — Solved
+- [Equation (3.5) — positivity near and away from the exceptional divisor](ch06/s03/GTM065-ch06-s03-equation-3-5.markdown) — Solved
+- [Equation (3.6) — curvature of the canonical twist and the one-point estimate](ch06/s03/GTM065-ch06-s03-equation-3-6.markdown) — Solved
+- [Chapter VI, §3 — the exceptional hypersurface and its divisor bundle](ch06/s03/GTM065-ch06-s03-exceptional-divisor.markdown) — Solved
+- [Proof of Proposition 3.3 — constructing a metric on the dual exceptional bundle](ch06/s03/GTM065-ch06-s03-exceptional-metric.markdown) — Solved
+- [Chapter VI, §3 — gluing the global quadratic transform](ch06/s03/GTM065-ch06-s03-global-blowup.markdown) — Solved
+- [Lemma 3.2 — canonical bundle of the quadratic transform](ch06/s03/GTM065-ch06-s03-lemma-3-2.markdown) — Solved
+- [Equations (3.1)–(3.2) — local quadratic transform and exceptional fibre](ch06/s03/GTM065-ch06-s03-local-quadratic-transform.markdown) — Solved
+- [Proposition 3.1 — restriction of the exceptional divisor bundle](ch06/s03/GTM065-ch06-s03-proposition-3-1.markdown) — Solved
+- [Proposition 3.3 — uniform positivity on one-point and two-point blow-ups](ch06/s03/GTM065-ch06-s03-proposition-3-3.markdown) — Solved
+- [Chapter VI, §3 — commuting quadratic transformations at distinct points](ch06/s03/GTM065-ch06-s03-two-centres.markdown) — Solved
+- [Proposition 3.3(b)–(c) — the omitted uniform estimates for powers and two centres](ch06/s03/GTM065-ch06-s03-two-point-uniformity.markdown) — Solved
+- [Proof of Proposition 3.3 — uniformity as the blow-up centre varies](ch06/s03/GTM065-ch06-s03-uniform-centre.markdown) — Solved
+- [Remark after Lemma 4.4 — coherence of the jet and two-point ideal sheaves](ch06/s04/GTM065-ch06-s04-coherent-ideals.markdown) — Solved
+- [Equation (4.11) — exceptional ideal sheaf and vanishing for first jets](ch06/s04/GTM065-ch06-s04-exceptional-ideal.markdown) — Solved
+- [Diagram (4.10) — identification of the first infinitesimal neighbourhood of the exceptional divisor](ch06/s04/GTM065-ch06-s04-exceptional-jets.markdown) — Solved
+- [Equations (4.4)–(4.5) — first jets and local coordinates from global sections](ch06/s04/GTM065-ch06-s04-first-jets.markdown) — Solved
+- [Remark after Lemma 4.4 — Grauert vanishing and the alternative embedding argument](ch06/s04/GTM065-ch06-s04-grauert-vanishing.markdown) — Solved
+- [Equations (4.1)–(4.3) — ideal sheaves and the quotient sequence](ch06/s04/GTM065-ch06-s04-ideal-sequence.markdown) — Solved
+- [Proof of Theorem 4.1 — constructing the positive bundle and its finite section space](ch06/s04/GTM065-ch06-s04-integral-class-bundle.markdown) — Solved
+- [Lemma 4.2 — the local ring modulo the square of the maximal ideal](ch06/s04/GTM065-ch06-s04-lemma-4-2.markdown) — Solved
+- [Lemma 4.3 — the embedding criterion for a complete linear system](ch06/s04/GTM065-ch06-s04-lemma-4-3.markdown) — Solved
+- [Lemma 4.4 — simultaneous surjectivity of the jet and two-point maps](ch06/s04/GTM065-ch06-s04-lemma-4-4.markdown) — Solved
+- [Equations (4.6)–(4.7) — separation of distinct points by sections](ch06/s04/GTM065-ch06-s04-point-separation.markdown) — Solved
+- [Remark after Theorem 4.1(b) — projectivity and positive line bundles](ch06/s04/GTM065-ch06-s04-positive-line-bundle.markdown) — Solved
+- [Proof of Lemma 4.3 — frame changes and projective basis changes](ch06/s04/GTM065-ch06-s04-projective-invariance.markdown) — Solved
+- [Proof of Lemma 4.3 — maximal rank of the projective coordinate map](ch06/s04/GTM065-ch06-s04-projective-jacobian.markdown) — Solved
+- [Chapter VI, §4 — deducing coherent-sheaf vanishing after projective embedding](ch06/s04/GTM065-ch06-s04-projective-resolution.markdown) — Solved
+- [Remark after Theorem 4.1(a) — projectivity of Hodge examples and abelian varieties](ch06/s04/GTM065-ch06-s04-projectivity-consequences.markdown) — Solved
+- [Equations (4.8)–(4.10) — pullback of the first-jet restriction sequence](ch06/s04/GTM065-ch06-s04-pullback-diagram.markdown) — Solved
+- [Proof of Lemma 4.4 — descent of sections and the isomorphisms α and β](ch06/s04/GTM065-ch06-s04-section-descent.markdown) — Solved
+- [Theorem 4.1 — Kodaira's embedding theorem](ch06/s04/GTM065-ch06-s04-theorem-4-1.markdown) — Solved
+- [Equations (4.12)–(4.13) — the two-point restriction diagram and vanishing](ch06/s04/GTM065-ch06-s04-two-point-diagram.markdown) — Solved

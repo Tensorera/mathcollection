@@ -1,0 +1,11 @@
+# Theorem 3.9 — change of coordinates
+
+**Label:** Theorem 3.9 — change of coordinates
+
+**Status:** Partial
+
+[Source](../../../../ConvertedLatex%28EN%29/GTM065/chapters/ch04-s03-pseudodifferential-operators.tex#L210) · [Cutoff choice](../../../../ConvertedLatex%28EN%29/GTM065/chapters/ch04-s03-pseudodifferential-operators.tex#L341)
+
+For the intended localization $U'\Subset U$, choose a compactly supported cutoff in the $w$ coordinates equal to one near $\overline{U'}\cup F^{-1}(\operatorname{supp}_x p)$. Substituting $z=F(w)$ in (3.8) gives phase $(F(y)-F(w))\cdot\xi$ and amplitude $p(F(y),\xi)|\det DF(w)|$ times the cutoff. Split into a neighborhood of the diagonal and its complement. Near the diagonal use $H(y,w)=\int_0^1DF(w+t(y-w))dt$ and substitute $\eta=H^t\xi$. The transformed amplitude is $p(F(y),H^{-t}\eta)|\det DF(w)|/|\det H|$ times the cutoffs. Chain-rule estimates give (3.9), since each frequency-linear factor introduced by a base derivative accompanies a frequency derivative lowering the order. On the diagonal the determinant ratio is one. Proposition 3.10 gives a canonical symbol with principal part $\sigma_m(p)(F(y),DF(y)^{-t}\eta)$. The complement has a smooth compactly supported kernel by Proposition 3.11, hence has symbol of order $-\infty$. Adding the symbols proves the conclusion in this localized setting.
+
+The printed hypothesis at line 210 only says $U'\subset U$, while the proof requires a compactly supported cutoff equal to one on the input region. This distinction can affect the conclusion. Take $U=(0,1)$, $F(w)=\sqrt w$, and $p(x,\xi)=a(x)b(\xi)$ with a nonzero compactly supported smooth $a$ and a Schwartz $b$ whose inverse Fourier transform is everywhere positive. Take $U'=(0,1/4)$. At a fixed output $y$ away from $\overline{U'}$ with $a(F(y))\ne0$, the transformed kernel is a nonvanishing smooth factor times $1/(2\sqrt w)$ as $w\downarrow0$. A canonical $q\in S_0^m(U)$ would have kernel at this fixed $y$ of the form $K_q(y,y-w)$, smooth and bounded as $w\downarrow0$ by Proposition 3.11 because the difference tends to $y\ne0$. Equality on all test inputs in $U'$ is impossible. Thus the unqualified statement needs the intended relative compactness or equivalent control.

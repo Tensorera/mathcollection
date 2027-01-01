@@ -68,6 +68,7 @@ Worked solutions to exercises of the volumes in this repository. They are origin
 | [GTM062](GTM062/README.md) | Fundamentals of the Theory of Groups | 672 | 671 | 1 | 0 | 0 | — |
 | [GTM063](GTM063/README.md) | Graph Theory | 269 | 264 | 5 | 0 | 0 | — |
 | [GTM064](GTM064/README.md) | Fourier Series A Modern Introduction Volume 1 | 196 | 195 | 1 | 0 | 0 | — |
+| [GTM065](GTM065/README.md) | Differential Analysis on Complex Manifolds | 552 | 539 | 13 | 0 | 0 | — |
 | [GTM066](GTM066/README.md) | Introduction to Aﬀine Group Schemes | 212 | 212 | 0 | 0 | 0 | — |
 | [GTM067](GTM067/README.md) | Local Fields | 143 | 141 | 2 | 0 | 0 | — |
 | [GTM069](GTM069/README.md) | Cyclotomic Fields II | 23 | 22 | 1 | 0 | 0 | — |
@@ -107,7 +108,7 @@ Worked solutions to exercises of the volumes in this repository. They are origin
 | [GTM284](GTM284/README.md) | Spectral Theory | 72 | 72 | 0 | 0 | 0 | [17](GTM284/CORRECTIONS.md) |
 | [GTM294](GTM294/README.md) | Partial Differential Equations | 131 | 129 | 2 | 0 | 0 | — |
 | [GTM295](GTM295/README.md) | Measure Theory, Probability, and Stochastic Processes | 166 | 166 | 0 | 0 | 0 | — |
-| **Total** | | 21791 | 21658 | 112 | 1 | 20 | 159 |
+| **Total** | | 22343 | 22197 | 125 | 1 | 20 | 159 |
 
 [Alternative solutions](../SolutionVariants/) are listed separately and excluded from these totals.
 
