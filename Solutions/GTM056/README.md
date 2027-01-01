@@ -1,0 +1,292 @@
+# GTM056 — Algebraic Topology: An Introduction
+
+286 recorded items; 286 Solved, 0 Partial, 0 Not solved, 0 No problem posed. Statuses are author assessments.
+
+All identified exercises attempted.
+
+- [Continuous surjections and the quotient topology](back01/s01/GTM056-back01-s01-continuous-surjection.markdown) — Solved
+- [Example 1.1](back01/s01/GTM056-back01-s01-example-01.markdown) — Solved
+- [Example 1.2](back01/s01/GTM056-back01-s01-example-02.markdown) — Solved
+- [Example 1.5](back01/s01/GTM056-back01-s01-example-05.markdown) — Solved
+- [Footnote 1, four possibilities for continuous maps](back01/s01/GTM056-back01-s01-footnote-01.markdown) — Solved
+- [Open and closed orbit maps](back01/s01/GTM056-back01-s01-orbit-map.markdown) — Solved
+- [Definition of the quotient topology, verification and properties (a)–(b)](back01/s01/GTM056-back01-s01-quotient-topology.markdown) — Solved
+- [Equivalent conditions (a) and (b) for closed and open quotient maps](back01/s01/GTM056-back01-s01-saturation.markdown) — Solved
+- [Dual of Corollary 2.2](back01/s02/GTM056-back01-s02-dual-corollary-02.markdown) — Solved
+- [Dual of Corollary 2.3](back01/s02/GTM056-back01-s02-dual-corollary-03.markdown) — Solved
+- [Dual of Lemma 2.4 and its applications (a), (b), and (c)](back01/s02/GTM056-back01-s02-dual-lemma-04.markdown) — Solved
+- [Lemma 2.1](back01/s02/GTM056-back01-s02-lemma-01.markdown) — Solved
+- [Applications (a), (b), and (c) of Lemma 2.4](back01/s02/GTM056-back01-s02-lemma-04-applications.markdown) — Solved
+- [Lemma 2.4](back01/s02/GTM056-back01-s02-lemma-04.markdown) — Solved
+- [Quotient spaces and product spaces, comparison of the two topologies](back01/s03/GTM056-back01-s03-products-of-quotients.markdown) — Solved
+- [Subspace of a quotient space vs. quotient space of a subspace](back01/s04/GTM056-back01-s04-subspace-quotients.markdown) — Solved
+- [Continuous maps from compact spaces to Hausdorff spaces are closed](back01/s05/GTM056-back01-s05-compact-closed-map.markdown) — Solved
+- [5.1](back01/s05/GTM056-back01-s05-ex01.markdown) — Solved
+- [Theorem 5.4, verification of the separating neighborhoods](back01/s05/GTM056-back01-s05-theorem-04-neighborhoods.markdown) — Solved
+- [Isomorphisms of left G-spaces and nonisomorphic actions](back02/s01/GTM056-back02-s01-equivariant-isomorphisms.markdown) — Solved
+- [1.1](back02/s01/GTM056-back02-s01-ex01.markdown) — Solved
+- [Automorphisms and equality of isotropy subgroups](back02/s02/GTM056-back02-s02-automorphisms-isotropy.markdown) — Solved
+- [Example 2.1](back02/s02/GTM056-back02-s02-example-01.markdown) — Solved
+- [Isotropy subgroup and the coset representation of a homogeneous left G-space](back02/s02/GTM056-back02-s02-isotropy.markdown) — Solved
+- [Theorem 2.2, effect of changing the base point](back02/s02/GTM056-back02-s02-theorem-02-basepoint.markdown) — Solved
+- [§2, Non-Hausdorff examples](ch01/s02/GTM056-ch01-s02-non-hausdorff.markdown) — Solved
+- [§2, Examples of surfaces in Euclidean 3-space](ch01/s02/GTM056-ch01-s02-surfaces.markdown) — Solved
+- [§3, Orientation along the center circle](ch01/s03/GTM056-ch01-s03-mobius-circle.markdown) — Solved
+- [§3, Orientation-reversing circle in the 3-manifold](ch01/s03/GTM056-ch01-s03-three-dimensional-circle.markdown) — Solved
+- [§4, Comparison of Figures 1.2 and 1.3](ch01/s04/GTM056-ch01-s04-projective-square.markdown) — Solved
+- [§4, Torus descriptions (a), (b), and (c)](ch01/s04/GTM056-ch01-s04-torus.markdown) — Solved
+- [5.1](ch01/s05/GTM056-ch01-s05-ex01.markdown) — Solved
+- [§5, Polygon scheme for the sum of n projective planes](ch01/s05/GTM056-ch01-s05-projective-scheme.markdown) — Solved
+- [§5, Polygon scheme for the sum of n tori](ch01/s05/GTM056-ch01-s05-torus-scheme.markdown) — Solved
+- [§7, First step (a)](ch01/s07/GTM056-ch01-s07-disc-gluing.markdown) — Solved
+- [7.1](ch01/s07/GTM056-ch01-s07-ex01.markdown) — Solved
+- [7.2](ch01/s07/GTM056-ch01-s07-ex02.markdown) — Solved
+- [7.3](ch01/s07/GTM056-ch01-s07-ex03.markdown) — Solved
+- [7.4](ch01/s07/GTM056-ch01-s07-ex04.markdown) — Solved
+- [7.5](ch01/s07/GTM056-ch01-s07-ex05.markdown) — Solved
+- [7.6](ch01/s07/GTM056-ch01-s07-ex06.markdown) — Solved
+- [§7, Third step, Figure 1.16](ch01/s07/GTM056-ch01-s07-figure-1-16.markdown) — Solved
+- [§8, Finite-intersection subdivision argument](ch01/s08/GTM056-ch01-s08-common-subdivision.markdown) — Solved
+- [8.1](ch01/s08/GTM056-ch01-s08-ex01.markdown) — Solved
+- [8.2](ch01/s08/GTM056-ch01-s08-ex02.markdown) — Solved
+- [8.3](ch01/s08/GTM056-ch01-s08-ex03.markdown) — Solved
+- [8.4](ch01/s08/GTM056-ch01-s08-ex04.markdown) — Solved
+- [8.5](ch01/s08/GTM056-ch01-s08-ex05.markdown) — Solved
+- [8.6](ch01/s08/GTM056-ch01-s08-ex06.markdown) — Solved
+- [8.7](ch01/s08/GTM056-ch01-s08-ex07.markdown) — Solved
+- [8.8](ch01/s08/GTM056-ch01-s08-ex08.markdown) — Solved
+- [8.9](ch01/s08/GTM056-ch01-s08-ex09.markdown) — Solved
+- [Example 8.1](ch01/s08/GTM056-ch01-s08-example-01.markdown) — Solved
+- [9.1](ch01/s09/GTM056-ch01-s09-ex01.markdown) — Solved
+- [9.2](ch01/s09/GTM056-ch01-s09-ex02.markdown) — Solved
+- [§10, Normal form (c)](ch01/s10/GTM056-ch01-s10-normal-form-c.markdown) — Solved
+- [11.1](ch01/s11/GTM056-ch01-s11-ex01.markdown) — Solved
+- [11.2](ch01/s11/GTM056-ch01-s11-ex02.markdown) — Solved
+- [11.3](ch01/s11/GTM056-ch01-s11-ex03.markdown) — Solved
+- [12.1](ch01/s12/GTM056-ch01-s12-ex01.markdown) — Solved
+- [12.2](ch01/s12/GTM056-ch01-s12-ex02.markdown) — Solved
+- [12.3](ch01/s12/GTM056-ch01-s12-ex03.markdown) — Solved
+- [12.4](ch01/s12/GTM056-ch01-s12-ex04.markdown) — Solved
+- [§12, Euler characteristic after attaching a strip](ch01/s12/GTM056-ch01-s12-strip-attachment.markdown) — Solved
+- [2.1](ch02/s02/GTM056-ch02-s02-ex01.markdown) — Solved
+- [§2, Equivalence of paths](ch02/s02/GTM056-ch02-s02-path-equivalence.markdown) — Solved
+- [§3, Change of base point before Theorem 3.5](ch02/s03/GTM056-ch02-s03-base-point-isomorphism.markdown) — Solved
+- [§3, Closed-set pasting lemma](ch02/s03/GTM056-ch02-s03-closed-pasting.markdown) — Solved
+- [3.1](ch02/s03/GTM056-ch02-s03-ex01.markdown) — Solved
+- [3.2](ch02/s03/GTM056-ch02-s03-ex02.markdown) — Solved
+- [3.3](ch02/s03/GTM056-ch02-s03-ex03.markdown) — Solved
+- [Lemma 3.1](ch02/s03/GTM056-ch02-s03-lemma-01.markdown) — Solved
+- [Lemma 3.3, right identity](ch02/s03/GTM056-ch02-s03-lemma-03.markdown) — Solved
+- [Lemma 3.4, reverse product](ch02/s03/GTM056-ch02-s03-lemma-04.markdown) — Solved
+- [4.1](ch02/s04/GTM056-ch02-s04-ex01.markdown) — Solved
+- [4.2](ch02/s04/GTM056-ch02-s04-ex02.markdown) — Solved
+- [4.3](ch02/s04/GTM056-ch02-s04-ex03.markdown) — Solved
+- [4.4](ch02/s04/GTM056-ch02-s04-ex04.markdown) — Solved
+- [4.5](ch02/s04/GTM056-ch02-s04-ex05.markdown) — Solved
+- [4.6](ch02/s04/GTM056-ch02-s04-ex06.markdown) — Solved
+- [4.7](ch02/s04/GTM056-ch02-s04-ex07.markdown) — Solved
+- [4.8](ch02/s04/GTM056-ch02-s04-ex08.markdown) — Solved
+- [4.9](ch02/s04/GTM056-ch02-s04-ex09.markdown) — Solved
+- [4.10](ch02/s04/GTM056-ch02-s04-ex10.markdown) — Solved
+- [4.11](ch02/s04/GTM056-ch02-s04-ex11.markdown) — Solved
+- [Example 4.2, radial deformation picture](ch02/s04/GTM056-ch02-s04-example-02.markdown) — Solved
+- [§4, Homotopy as an equivalence relation](ch02/s04/GTM056-ch02-s04-homotopy-equivalence-relation.markdown) — Solved
+- [§4, Properties (a)–(e) of the induced homomorphism](ch02/s04/GTM056-ch02-s04-induced-properties.markdown) — Solved
+- [§5, Degree of the loop h_m](ch02/s05/GTM056-ch02-s05-degree-hm.markdown) — Solved
+- [5.1](ch02/s05/GTM056-ch02-s05-ex01.markdown) — Solved
+- [5.2](ch02/s05/GTM056-ch02-s05-ex02.markdown) — Solved
+- [5.3](ch02/s05/GTM056-ch02-s05-ex03.markdown) — Solved
+- [5.4](ch02/s05/GTM056-ch02-s05-ex04.markdown) — Solved
+- [5.5](ch02/s05/GTM056-ch02-s05-ex05.markdown) — Solved
+- [5.6](ch02/s05/GTM056-ch02-s05-ex06.markdown) — Solved
+- [§5, Footnote 3, Lebesgue number lemma](ch02/s05/GTM056-ch02-s05-lebesgue-number.markdown) — Solved
+- [§6, Retraction formula in the proof of Theorem 6.1](ch02/s06/GTM056-ch02-s06-retraction-formula.markdown) — Solved
+- [7.1](ch02/s07/GTM056-ch02-s07-ex01.markdown) — Solved
+- [7.2](ch02/s07/GTM056-ch02-s07-ex02.markdown) — Solved
+- [7.3](ch02/s07/GTM056-ch02-s07-ex03.markdown) — Solved
+- [7.4](ch02/s07/GTM056-ch02-s07-ex04.markdown) — Solved
+- [7.5](ch02/s07/GTM056-ch02-s07-ex05.markdown) — Solved
+- [7.6](ch02/s07/GTM056-ch02-s07-ex06.markdown) — Solved
+- [§7, Path correspondence (a) and (b)](ch02/s07/GTM056-ch02-s07-path-properties.markdown) — Solved
+- [§8, Disc property (a), continuity of the radial correspondence](ch02/s08/GTM056-ch02-s08-disc-property-a.markdown) — Solved
+- [§8, Disc property (b)](ch02/s08/GTM056-ch02-s08-disc-property-b.markdown) — Solved
+- [8.1](ch02/s08/GTM056-ch02-s08-ex01.markdown) — Solved
+- [8.2](ch02/s08/GTM056-ch02-s08-ex02.markdown) — Solved
+- [§2, Verification of the product group axioms](ch03/s02/GTM056-ch03-s02-product-group.markdown) — Solved
+- [3.1](ch03/s03/GTM056-ch03-s03-ex01.markdown) — Solved
+- [3.2](ch03/s03/GTM056-ch03-s03-ex02.markdown) — Solved
+- [3.3](ch03/s03/GTM056-ch03-s03-ex03.markdown) — Solved
+- [3.4](ch03/s03/GTM056-ch03-s03-ex04.markdown) — Solved
+- [3.5](ch03/s03/GTM056-ch03-s03-ex05.markdown) — Solved
+- [Lemma 3.4](ch03/s03/GTM056-ch03-s03-lemma-04.markdown) — Solved
+- [Proposition 3.1](ch03/s03/GTM056-ch03-s03-proposition-01.markdown) — Solved
+- [4.1](ch03/s04/GTM056-ch03-s04-ex01.markdown) — Solved
+- [4.2](ch03/s04/GTM056-ch03-s04-ex02.markdown) — Solved
+- [4.3](ch03/s04/GTM056-ch03-s04-ex03.markdown) — Solved
+- [4.4](ch03/s04/GTM056-ch03-s04-ex04.markdown) — Solved
+- [4.5](ch03/s04/GTM056-ch03-s04-ex05.markdown) — Solved
+- [4.6](ch03/s04/GTM056-ch03-s04-ex06.markdown) — Solved
+- [4.7](ch03/s04/GTM056-ch03-s04-ex07.markdown) — Solved
+- [4.8](ch03/s04/GTM056-ch03-s04-ex08.markdown) — Solved
+- [4.9](ch03/s04/GTM056-ch03-s04-ex09.markdown) — Solved
+- [4.10](ch03/s04/GTM056-ch03-s04-ex10.markdown) — Solved
+- [Theorem 4.2, verification of the left operations on W](ch03/s04/GTM056-ch03-s04-left-operations.markdown) — Solved
+- [Proposition 4.1](ch03/s04/GTM056-ch03-s04-proposition-01.markdown) — Solved
+- [Theorem 4.2, verification of the free-product universal property](ch03/s04/GTM056-ch03-s04-universal-property.markdown) — Solved
+- [§5, Commutator subgroup verification](ch03/s05/GTM056-ch03-s05-commutator-subgroup.markdown) — Solved
+- [5.1](ch03/s05/GTM056-ch03-s05-ex01.markdown) — Solved
+- [5.2](ch03/s05/GTM056-ch03-s05-ex02.markdown) — Solved
+- [5.3](ch03/s05/GTM056-ch03-s05-ex03.markdown) — Solved
+- [5.4](ch03/s05/GTM056-ch03-s05-ex04.markdown) — Solved
+- [§5, Invariance of infinite rank](ch03/s05/GTM056-ch03-s05-infinite-rank.markdown) — Solved
+- [Proposition 5.1](ch03/s05/GTM056-ch03-s05-proposition-01.markdown) — Solved
+- [Proposition 5.2](ch03/s05/GTM056-ch03-s05-proposition-02.markdown) — Solved
+- [Proposition 5.3](ch03/s05/GTM056-ch03-s05-proposition-03.markdown) — Solved
+- [6.1](ch03/s06/GTM056-ch03-s06-ex01.markdown) — Solved
+- [Example 6.2, verification of the Klein bottle substitutions](ch03/s06/GTM056-ch03-s06-example-02.markdown) — Solved
+- [Example 6.3](ch03/s06/GTM056-ch03-s06-example-03.markdown) — Solved
+- [Proposition 6.1](ch03/s06/GTM056-ch03-s06-proposition-01.markdown) — Solved
+- [§7, Uniqueness in a universal mapping problem](ch03/s07/GTM056-ch03-s07-universal-uniqueness.markdown) — Solved
+- [Theorem 2.1, characterization up to isomorphism](ch04/s02/GTM056-ch04-s02-theorem-01-uniqueness.markdown) — Solved
+- [Theorem 2.2, uniqueness of the universal group](ch04/s02/GTM056-ch04-s02-theorem-02-uniqueness.markdown) — Solved
+- [3.1](ch04/s03/GTM056-ch04-s03-ex01.markdown) — Solved
+- [3.2](ch04/s03/GTM056-ch04-s03-ex02.markdown) — Solved
+- [3.3](ch04/s03/GTM056-ch04-s03-ex03.markdown) — Solved
+- [3.4](ch04/s03/GTM056-ch04-s03-ex04.markdown) — Solved
+- [3.5](ch04/s03/GTM056-ch04-s03-ex05.markdown) — Solved
+- [3.6](ch04/s03/GTM056-ch04-s03-ex06.markdown) — Solved
+- [3.7](ch04/s03/GTM056-ch04-s03-ex07.markdown) — Solved
+- [Example 3.5, physical model](ch04/s03/GTM056-ch04-s03-example-05.markdown) — Solved
+- [§3, Special cases of Lemma 3.2](ch04/s03/GTM056-ch04-s03-lemma-02-special-cases.markdown) — Solved
+- [Lemma 3.2](ch04/s03/GTM056-ch04-s03-lemma-02.markdown) — Solved
+- [4.1](ch04/s04/GTM056-ch04-s04-ex01.markdown) — Solved
+- [5.1](ch04/s05/GTM056-ch04-s05-ex01.markdown) — Solved
+- [5.2](ch04/s05/GTM056-ch04-s05-ex02.markdown) — Solved
+- [5.3](ch04/s05/GTM056-ch04-s05-ex03.markdown) — Solved
+- [5.4](ch04/s05/GTM056-ch04-s05-ex04.markdown) — Solved
+- [5.5](ch04/s05/GTM056-ch04-s05-ex05.markdown) — Solved
+- [5.6](ch04/s05/GTM056-ch04-s05-ex06.markdown) — Solved
+- [5.7](ch04/s05/GTM056-ch04-s05-ex07.markdown) — Solved
+- [Example 5.4, rank and torsion coefficients by matrix reduction](ch04/s05/GTM056-ch04-s05-example-04-abelianization.markdown) — Solved
+- [§6, Free product description of G/N](ch04/s06/GTM056-ch04-s06-central-quotient.markdown) — Solved
+- [6.1](ch04/s06/GTM056-ch04-s06-ex01.markdown) — Solved
+- [§6, Degrees of the two inclusion homomorphisms](ch04/s06/GTM056-ch04-s06-inclusion-degrees.markdown) — Solved
+- [§6, Homeomorphisms of the two solid tori](ch04/s06/GTM056-ch04-s06-solid-tori.markdown) — Solved
+- [§6, Stereographic image of the common torus](ch04/s06/GTM056-ch04-s06-stereographic-torus.markdown) — Solved
+- [§6, Simple closed curve of slope m/n](ch04/s06/GTM056-ch04-s06-torus-knot-parametrization.markdown) — Solved
+- [Notes, Fundamental group after surgery on a circle](ch04/s07/GTM056-ch04-s07-four-manifold-surgery.markdown) — Solved
+- [Notes, Seifert–van Kampen for subcomplexes](ch04/s07/GTM056-ch04-s07-simplicial-van-kampen.markdown) — Solved
+- [§2, Principal problems (a) and (b)](ch05/s02/GTM056-ch05-s02-covering-classification.markdown) — Solved
+- [2.1](ch05/s02/GTM056-ch05-s02-ex01.markdown) — Solved
+- [2.2](ch05/s02/GTM056-ch05-s02-ex02.markdown) — Solved
+- [2.3](ch05/s02/GTM056-ch05-s02-ex03.markdown) — Solved
+- [2.4](ch05/s02/GTM056-ch05-s02-ex04.markdown) — Solved
+- [Example 2.1](ch05/s02/GTM056-ch05-s02-example-01.markdown) — Solved
+- [Example 2.2](ch05/s02/GTM056-ch05-s02-example-02.markdown) — Solved
+- [Example 2.4, product covering](ch05/s02/GTM056-ch05-s02-example-04.markdown) — Solved
+- [Example 2.5](ch05/s02/GTM056-ch05-s02-example-05.markdown) — Solved
+- [Example 2.6](ch05/s02/GTM056-ch05-s02-example-06.markdown) — Solved
+- [Example 2.7, verification of the two graph coverings](ch05/s02/GTM056-ch05-s02-example-07.markdown) — Solved
+- [Example 2.8, logarithm branches](ch05/s02/GTM056-ch05-s02-example-08.markdown) — Solved
+- [Example 2.9, power coverings](ch05/s02/GTM056-ch05-s02-example-09.markdown) — Solved
+- [Lemma 2.1](ch05/s02/GTM056-ch05-s02-lemma-01.markdown) — Solved
+- [§2, Elementary properties of local homeomorphisms](ch05/s02/GTM056-ch05-s02-local-homeomorphisms.markdown) — Solved
+- [Example 2.4, covering spaces of the torus](ch05/s02/GTM056-ch05-s02-torus-coverings.markdown) — Solved
+- [§2, Elementary neighborhoods for the map from (0, 10)](ch05/s02/GTM056-ch05-s02-truncated-circle-cover.markdown) — Solved
+- [4.1](ch05/s04/GTM056-ch05-s04-ex01.markdown) — Solved
+- [5.1](ch05/s05/GTM056-ch05-s05-ex01.markdown) — Solved
+- [5.2](ch05/s05/GTM056-ch05-s05-ex02.markdown) — Solved
+- [5.3](ch05/s05/GTM056-ch05-s05-ex03.markdown) — Solved
+- [5.4](ch05/s05/GTM056-ch05-s05-ex04.markdown) — Solved
+- [Theorem 5.1, continuity of the constructed lifting](ch05/s05/GTM056-ch05-s05-lift-continuity.markdown) — Solved
+- [6.1](ch05/s06/GTM056-ch05-s06-ex01.markdown) — Solved
+- [6.2](ch05/s06/GTM056-ch05-s06-ex02.markdown) — Solved
+- [6.3](ch05/s06/GTM056-ch05-s06-ex03.markdown) — Solved
+- [6.4](ch05/s06/GTM056-ch05-s06-ex04.markdown) — Solved
+- [6.5](ch05/s06/GTM056-ch05-s06-ex05.markdown) — Solved
+- [§7, Formulas (5.7-1) and (5.7-2)](ch05/s07/GTM056-ch05-s07-action-identities.markdown) — Solved
+- [7.1](ch05/s07/GTM056-ch05-s07-ex01.markdown) — Solved
+- [7.2](ch05/s07/GTM056-ch05-s07-ex02.markdown) — Solved
+- [8.1](ch05/s08/GTM056-ch05-s08-ex01.markdown) — Solved
+- [8.2](ch05/s08/GTM056-ch05-s08-ex02.markdown) — Solved
+- [8.3](ch05/s08/GTM056-ch05-s08-ex03.markdown) — Solved
+- [8.4](ch05/s08/GTM056-ch05-s08-ex04.markdown) — Solved
+- [8.5](ch05/s08/GTM056-ch05-s08-ex05.markdown) — Solved
+- [Example 8.3, integral curves and the non-Hausdorff quotient](ch05/s08/GTM056-ch05-s08-example-03.markdown) — Solved
+- [Example 8.4, action on the open Möbius strip](ch05/s08/GTM056-ch05-s08-example-04.markdown) — Solved
+- [9.1](ch05/s09/GTM056-ch05-s09-ex01.markdown) — Solved
+- [9.2](ch05/s09/GTM056-ch05-s09-ex02.markdown) — Solved
+- [9.3](ch05/s09/GTM056-ch05-s09-ex03.markdown) — Solved
+- [10.1](ch05/s10/GTM056-ch05-s10-ex01.markdown) — Solved
+- [Theorem 10.2, observations (a) and (b)](ch05/s10/GTM056-ch05-s10-path-class-neighborhoods.markdown) — Solved
+- [Example 11.6, modifications (a) and (b)](ch05/s11/GTM056-ch05-s11-example-06.markdown) — Solved
+- [Example 11.7](ch05/s11/GTM056-ch05-s11-example-07.markdown) — Solved
+- [§11, Subgroup and connectedness of an induced covering](ch05/s11/GTM056-ch05-s11-induced-cover-criteria.markdown) — Solved
+- [12.1](ch05/s12/GTM056-ch05-s12-ex01.markdown) — Solved
+- [12.2](ch05/s12/GTM056-ch05-s12-ex02.markdown) — Solved
+- [12.3](ch05/s12/GTM056-ch05-s12-ex03.markdown) — Solved
+- [12.4](ch05/s12/GTM056-ch05-s12-ex04.markdown) — Solved
+- [2.1](ch06/s02/GTM056-ch06-s02-ex01.markdown) — Solved
+- [2.2](ch06/s02/GTM056-ch06-s02-ex02.markdown) — Solved
+- [2.3](ch06/s02/GTM056-ch06-s02-ex03.markdown) — Solved
+- [Example 2.1](ch06/s02/GTM056-ch06-s02-example-01.markdown) — Solved
+- [Example 2.2](ch06/s02/GTM056-ch06-s02-example-02.markdown) — Solved
+- [Example 2.3](ch06/s02/GTM056-ch06-s02-example-03.markdown) — Solved
+- [Example 2.4](ch06/s02/GTM056-ch06-s02-example-04.markdown) — Solved
+- [§2, Examples of finite graphs](ch06/s02/GTM056-ch06-s02-finite-graphs.markdown) — Solved
+- [§2, Hausdorffness of the modified Examples 2.1 and 2.2](ch06/s02/GTM056-ch06-s02-weak-topology-hausdorff.markdown) — Solved
+- [§3, Compactness and local finiteness of graphs](ch06/s03/GTM056-ch06-s03-compactness.markdown) — Solved
+- [3.1](ch06/s03/GTM056-ch06-s03-ex01.markdown) — Solved
+- [3.2](ch06/s03/GTM056-ch06-s03-ex02.markdown) — Solved
+- [3.3](ch06/s03/GTM056-ch06-s03-ex03.markdown) — Solved
+- [3.4](ch06/s03/GTM056-ch06-s03-ex04.markdown) — Solved
+- [§3, The two orientations of an edge](ch06/s03/GTM056-ch06-s03-orientations.markdown) — Solved
+- [§3, Characterization and closedness of subgraphs](ch06/s03/GTM056-ch06-s03-subgraph-criterion.markdown) — Solved
+- [Theorem 4.2, union of a chain of trees](ch06/s04/GTM056-ch06-s04-chain-union.markdown) — Solved
+- [§4, Property (a) of trees](ch06/s04/GTM056-ch06-s04-tree-property-a.markdown) — Solved
+- [§4, Property (b) of trees](ch06/s04/GTM056-ch06-s04-tree-property-b.markdown) — Solved
+- [5.1](ch06/s05/GTM056-ch06-s05-ex01.markdown) — Solved
+- [5.2](ch06/s05/GTM056-ch06-s05-ex02.markdown) — Solved
+- [5.3](ch06/s05/GTM056-ch06-s05-ex03.markdown) — Solved
+- [5.4](ch06/s05/GTM056-ch06-s05-ex04.markdown) — Solved
+- [5.5](ch06/s05/GTM056-ch06-s05-ex05.markdown) — Solved
+- [5.6](ch06/s05/GTM056-ch06-s05-ex06.markdown) — Solved
+- [5.7](ch06/s05/GTM056-ch06-s05-ex07.markdown) — Solved
+- [Theorem 5.2, verification of the generator in the one-edge case](ch06/s05/GTM056-ch06-s05-theorem-02-single-edge.markdown) — Solved
+- [Proposition 6.1](ch06/s06/GTM056-ch06-s06-proposition-01.markdown) — Solved
+- [Invariance of the Euler characteristic under subdivision](ch06/s06/GTM056-ch06-s06-subdivision.markdown) — Solved
+- [Example 7.1](ch06/s07/GTM056-ch06-s07-example-01.markdown) — Solved
+- [Example 7.2](ch06/s07/GTM056-ch06-s07-example-02.markdown) — Solved
+- [Theorem 7.1, condition (c)](ch06/s07/GTM056-ch06-s07-theorem-01-condition-c.markdown) — Solved
+- [8.1](ch06/s08/GTM056-ch06-s08-ex01.markdown) — Solved
+- [8.2](ch06/s08/GTM056-ch06-s08-ex02.markdown) — Solved
+- [8.3](ch06/s08/GTM056-ch06-s08-ex03.markdown) — Solved
+- [8.4](ch06/s08/GTM056-ch06-s08-ex04.markdown) — Solved
+- [8.5](ch06/s08/GTM056-ch06-s08-ex05.markdown) — Solved
+- [8.6](ch06/s08/GTM056-ch06-s08-ex06.markdown) — Solved
+- [Example 8.1](ch06/s08/GTM056-ch06-s08-example-01.markdown) — Solved
+- [Formula (6.8-2), verification of the two alternatives](ch06/s08/GTM056-ch06-s08-formula-6-8-2.markdown) — Solved
+- [Tree obtained from a Schreier system](ch06/s08/GTM056-ch06-s08-schreier-system-tree.markdown) — Solved
+- [Schreier system obtained from a maximal tree](ch06/s08/GTM056-ch06-s08-tree-schreier-system.markdown) — Solved
+- [Kuratowski's theorem on the imbedding of graphs in the plane, examples (a) and (b)](ch06/s10/GTM056-ch06-s10-kuratowski-graphs.markdown) — Solved
+- [Theorem 2.1, Case 1](ch07/s02/GTM056-ch07-s02-theorem-01-case-01.markdown) — Solved
+- [Theorem 2.1, Case 3](ch07/s02/GTM056-ch07-s02-theorem-01-case-03.markdown) — Solved
+- [Theorem 3.1](ch07/s03/GTM056-ch07-s03-theorem-01.markdown) — Solved
+- [Example 4.1](ch07/s04/GTM056-ch07-s04-example-01.markdown) — Solved
+- [Lemma 4.2, general case](ch07/s04/GTM056-ch07-s04-lemma-02-general-case.markdown) — Solved
+- [5.1](ch07/s05/GTM056-ch07-s05-ex01.markdown) — Solved
+- [5.2](ch07/s05/GTM056-ch07-s05-ex02.markdown) — Solved
+- [5.3](ch07/s05/GTM056-ch07-s05-ex03.markdown) — Solved
+- [5.4](ch07/s05/GTM056-ch07-s05-ex04.markdown) — Solved
+- [5.5](ch07/s05/GTM056-ch07-s05-ex05.markdown) — Solved
+- [5.6](ch07/s05/GTM056-ch07-s05-ex06.markdown) — Solved
+- [5.7](ch07/s05/GTM056-ch07-s05-ex07.markdown) — Solved
+- [Verification that φ is an epimorphism](ch07/s06/GTM056-ch07-s06-epimorphism.markdown) — Solved
+- [6.1](ch07/s06/GTM056-ch07-s06-ex01.markdown) — Solved
+- [6.2](ch07/s06/GTM056-ch07-s06-ex02.markdown) — Solved
+- [6.3](ch07/s06/GTM056-ch07-s06-ex03.markdown) — Solved
+- [6.4](ch07/s06/GTM056-ch07-s06-ex04.markdown) — Solved
+- [Figure 7.3, verification of the construction of X′](ch07/s06/GTM056-ch07-s06-figure-7-3.markdown) — Solved
+- [(b) Extension of continuous maps](ch08/s00/GTM056-ch08-s00-extension.markdown) — Solved
+- [(a) Homotopy classification of maps](ch08/s00/GTM056-ch08-s00-homotopy-classification.markdown) — Solved
+- [(c) Homotopy type of spaces](ch08/s00/GTM056-ch08-s00-homotopy-type.markdown) — Solved
