@@ -1,0 +1,46 @@
+# *Exercise 11.7.
+
+[Source](../../../../ConvertedLatex%28EN%29/GTM006/chapters/ch11-s03-generation.tex#L79)
+
+**Status:** Solved
+
+There are five types up to point and line relabeling. Each string below lists the points of a line.
+
+```text
+025 037 046 136 148 157 247 268 358
+026 037 048 138 146 157 247 258 356
+036 047 058 137 148 156 238 246 257
+5678 025 145 036 246 047 137 128 348
+5678 0125 345 036 146 137 247 238 048
+```
+
+Each displayed representative so specified has minimum degree three and no repeated pair.
+
+First, nine points consume at least $27$ pairs of lines, so at least eight lines are needed. With eight lines, a point of degree four would raise the bound to $30>28$, so all point degrees would be three. The graph on the eight lines recording intersecting pairs would be $K_8$ minus one edge, but every vertex must have even degree since each point on its line contributes two neighbors. This is impossible.
+
+With nine lines, a line of size $s$ requires at least $2s$ other lines to meet it, by confinement and uniqueness. Thus $s\le4$. If one line has size four, call it $5678$. Each of its points occurs on exactly two further lines, exhausting the other eight. Removing their labels $5,6,7,8$ leaves eight subsets of $\{0,1,2,3,4\}$ of size at least two, paired into disjoint subsets with the same removed label. They consume at most ten pairs, so either all are edges or one is a triple and the others edges.
+
+In the all-edge case minimum degree three makes the two missing edges disjoint. Call them $01,23$. Pairing the remaining edges into disjoint pairs gives only the following two lists, obtained by trying the partners of $02$ and successively the least unused edge.
+
+```text
+02/14 03/24 04/13 12/34
+02/34 03/14 04/12 13/24
+```
+
+Swapping $2,3$ interchanges the lists up to reordering. This gives row four. For a triple $012$ its partner must be $34$, and the remaining edges form $K_{3,2}$. Each pair uses one edge at $3$ and one at $4$, so the pairing is a derangement of three symbols. The two three-cycles are conjugate. This gives the corrected fifth row.
+
+If every line is a triple, all point degrees are three by counting incidences. Each point has two nonneighbors, so the graph of unused pairs is a union of cycles of lengths $9$, $6+3$, $5+4$ or $3+3+3$. The complement must split into triangles. Here is a reproducible exhaustive enumeration. Number consecutive cycles in order from zero. For each edge set $E$ of the complement use the following recursion, where pairs are sorted.
+
+```text
+split(E):
+    if E is empty: return the list containing the empty decomposition
+    (a,b) = least edge of E in lexicographic order
+    result = empty list
+    for c from b+1 through 8:
+        if (a,c) and (b,c) belong to E:
+            for T in split(E minus {(a,b),(a,c),(b,c)}):
+                append T together with abc to result
+    return result
+```
+
+The least edge has to lie in one triangle, and a smaller third vertex would contradict minimality. Thus each decomposition occurs once. For the four cycle lists in the given order the counts are $2,6,0,12$. To check the isomorphism count, for each decomposition take the least sorted list of sorted triples over all independent rotations and reversals of the cycles and all permutations of cycles of the same size. These are exactly the permutations preserving the unused graph. The distinct minima are respectively row one, row two, none and row three. The unused graphs distinguish those rows, and the number of four-point lines distinguishes the other two.

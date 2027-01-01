@@ -12,7 +12,7 @@
 | Sampled review | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Proofreading on main | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
-| Solutions | 49 / 304 | 16.1% | 0 | 17 | 238 | 0 | 0 | 0 |
+| Solutions | 49 / 304 | 16.1% | 0 | 18 | 237 | 0 | 0 | 0 |
 | Chinese translation | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 
 ## Volumes
@@ -30,7 +30,7 @@ Check existing work, contributor assignments and open PRs before claiming a task
 | [GTM003](ConvertedLatex%28EN%29/GTM003/) | Topological Vector Spaces | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM004](ConvertedLatex%28EN%29/GTM004/) | A Course in Homological Algebra | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM005](ConvertedLatex%28EN%29/GTM005/) | Categories for the Working Mathematician | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
-| [GTM006](ConvertedLatex%28EN%29/GTM006/) | Projective Planes | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
+| [GTM006](ConvertedLatex%28EN%29/GTM006/) | Projective Planes | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
 | [GTM007](ConvertedLatex%28EN%29/GTM007/) | A course in arithmetic | ✅ | ✅ | ✅ | ⬜ | ✅ | ⬜ | — |
 | [GTM008](ConvertedLatex%28EN%29/GTM008/) | Axiomatic Set Theory | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
 | [GTM009](ConvertedLatex%28EN%29/GTM009/) | Introduction to Lie Algebras and Representation Theory | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
