@@ -60,6 +60,7 @@ Worked solutions to exercises of the volumes in this repository. They are origin
 | [GTM054](GTM054/README.md) | Combinatorics with Emphasis on the Theory of Graphs | 1027 | 1026 | 1 | 0 | 0 | — |
 | [GTM056](GTM056/README.md) | Algebraic Topology: An Introduction | 286 | 286 | 0 | 0 | 0 | — |
 | [GTM057](GTM057/README.md) | Introduction to Knot Theory | 88 | 83 | 5 | 0 | 0 | — |
+| [GTM059](GTM059/README.md) | Cyclotomic Fields | 12 | 12 | 0 | 0 | 0 | — |
 | [GTM060](GTM060/README.md) | Mathematical Methods of Classical Mechanics | 319 | 319 | 0 | 0 | 0 | — |
 | [GTM071](GTM071/README.md) | Riemann Surfaces | 34 | 34 | 0 | 0 | 0 | [4](GTM071/CORRECTIONS.md) |
 | [GTM081](GTM081/README.md) | Lectures on Riemann Surfaces | 105 | 105 | 0 | 0 | 0 | — |
@@ -97,7 +98,7 @@ Worked solutions to exercises of the volumes in this repository. They are origin
 | [GTM284](GTM284/README.md) | Spectral Theory | 72 | 72 | 0 | 0 | 0 | [17](GTM284/CORRECTIONS.md) |
 | [GTM294](GTM294/README.md) | Partial Differential Equations | 131 | 129 | 2 | 0 | 0 | — |
 | [GTM295](GTM295/README.md) | Measure Theory, Probability, and Stochastic Processes | 166 | 166 | 0 | 0 | 0 | — |
-| **Total** | | 19019 | 18903 | 95 | 1 | 20 | 159 |
+| **Total** | | 19031 | 18915 | 95 | 1 | 20 | 159 |
 
 [Alternative solutions](../SolutionVariants/) are listed separately and excluded from these totals.
 
