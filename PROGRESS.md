@@ -12,7 +12,7 @@
 | Sampled review | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Proofreading on main | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
-| Solutions | 68 / 304 | 22.4% | 0 | 28 | 208 | 0 | 0 | 0 |
+| Solutions | 68 / 304 | 22.4% | 0 | 29 | 207 | 0 | 0 | 0 |
 | Chinese translation | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 
 ## Volumes
@@ -85,7 +85,7 @@ Check existing work, contributor assignments and open PRs before claiming a task
 | [GTM058](ConvertedLatex%28EN%29/GTM058/) | p-adic Numbers, p-adic Analysis, and Zeta-Functions | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM059](ConvertedLatex%28EN%29/GTM059/) | Cyclotomic Fields | ✅ | ✅ | ✅ | ⬜ | ✅ | ⬜ | — |
 | [GTM060](ConvertedLatex%28EN%29/GTM060/) | Mathematical Methods of Classical Mechanics | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
-| [GTM061](ConvertedLatex%28EN%29/GTM061/) | Elements of Homotopy Theory | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
+| [GTM061](ConvertedLatex%28EN%29/GTM061/) | Elements of Homotopy Theory | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
 | [GTM062](ConvertedLatex%28EN%29/GTM062/) | Fundamentals of the Theory of Groups | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM063](ConvertedLatex%28EN%29/GTM063/) | Graph Theory | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM064](ConvertedLatex%28EN%29/GTM064/) | Fourier Series A Modern Introduction Volume 1 | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
