@@ -1,0 +1,267 @@
+# GTM031 — Lectures in Abstract Algebra II. Linear Algebra
+
+261 recorded items; 261 Solved, 0 Partial, 0 Not solved, 0 No problem posed. Statuses are author assessments.
+
+All identified exercises attempted.
+
+- [Chapter I, §1, Exercise 1](ch01/s01/GTM031-ch01-s01-ex01.markdown) — Solved
+- [Chapter I, §1, verification of A1, A2, S1–S4](ch01/s01/GTM031-ch01-s01-verify01.markdown) — Solved
+- [Chapter I, §2, verification of the other rules](ch01/s02/GTM031-ch01-s02-verify01.markdown) — Solved
+- [Chapter I, §3, Exercise 1](ch01/s03/GTM031-ch01-s03-ex01.markdown) — Solved
+- [Chapter I, §3, Exercise 2](ch01/s03/GTM031-ch01-s03-ex02.markdown) — Solved
+- [Chapter I, §3, Exercise 3](ch01/s03/GTM031-ch01-s03-ex03.markdown) — Solved
+- [Chapter I, §4, Exercise 1](ch01/s04/GTM031-ch01-s04-ex01.markdown) — Solved
+- [Chapter I, §4, Exercise 2](ch01/s04/GTM031-ch01-s04-ex02.markdown) — Solved
+- [Chapter I, §4, Exercise 3](ch01/s04/GTM031-ch01-s04-ex03.markdown) — Solved
+- [Chapter I, §5, Exercise 1](ch01/s05/GTM031-ch01-s05-ex01.markdown) — Solved
+- [Chapter I, §5, Exercise 2](ch01/s05/GTM031-ch01-s05-ex02.markdown) — Solved
+- [Chapter I, §5, Exercise 3](ch01/s05/GTM031-ch01-s05-ex03.markdown) — Solved
+- [Chapter I, §6, Exercise 1](ch01/s06/GTM031-ch01-s06-ex01.markdown) — Solved
+- [Chapter I, §6, Exercise 2](ch01/s06/GTM031-ch01-s06-ex02.markdown) — Solved
+- [Chapter I, §6, verification that the units form a group](ch01/s06/GTM031-ch01-s06-verify01.markdown) — Solved
+- [Chapter I, §7, Exercise 1](ch01/s07/GTM031-ch01-s07-ex01.markdown) — Solved
+- [Chapter I, §7, Exercise 2](ch01/s07/GTM031-ch01-s07-ex02.markdown) — Solved
+- [Chapter I, §7, Exercise 3](ch01/s07/GTM031-ch01-s07-ex03.markdown) — Solved
+- [Chapter I, §7, Theorem 7, left zero divisor case](ch01/s07/GTM031-ch01-s07-verify01.markdown) — Solved
+- [Chapter I, §8, Exercise 1](ch01/s08/GTM031-ch01-s08-ex01.markdown) — Solved
+- [Chapter I, §8, Exercise 2](ch01/s08/GTM031-ch01-s08-ex02.markdown) — Solved
+- [Chapter I, §8, Exercise 3](ch01/s08/GTM031-ch01-s08-ex03.markdown) — Solved
+- [Chapter I, §8, Exercise 4](ch01/s08/GTM031-ch01-s08-ex04.markdown) — Solved
+- [Chapter I, §9, verification of the factor space axioms](ch01/s09/GTM031-ch01-s09-verify01.markdown) — Solved
+- [Chapter I, §10, Exercise 1](ch01/s10/GTM031-ch01-s10-ex01.markdown) — Solved
+- [Chapter I, §10, Exercise 2](ch01/s10/GTM031-ch01-s10-ex02.markdown) — Solved
+- [Chapter I, §10, Exercise 3](ch01/s10/GTM031-ch01-s10-ex03.markdown) — Solved
+- [Chapter I, §10, Exercise 4](ch01/s10/GTM031-ch01-s10-ex04.markdown) — Solved
+- [Chapter I, §11, Exercise 1](ch01/s11/GTM031-ch01-s11-ex01.markdown) — Solved
+- [Chapter I, §11, Exercise 2](ch01/s11/GTM031-ch01-s11-ex02.markdown) — Solved
+- [Chapter II, §1, Exercise 1](ch02/s01/GTM031-ch02-s01-ex01.markdown) — Solved
+- [Chapter II, §1, Exercise 2](ch02/s01/GTM031-ch02-s01-ex02.markdown) — Solved
+- [Chapter II, §2, Exercise 1](ch02/s02/GTM031-ch02-s02-ex01.markdown) — Solved
+- [Chapter II, §2, Exercise 2](ch02/s02/GTM031-ch02-s02-ex02.markdown) — Solved
+- [Chapter II, §2, Exercise 3](ch02/s02/GTM031-ch02-s02-ex03.markdown) — Solved
+- [Chapter II, §2, verification that −A is linear](ch02/s02/GTM031-ch02-s02-verify01.markdown) — Solved
+- [Chapter II, §2, verification of the scalar multiplication rules over Φ](ch02/s02/GTM031-ch02-s02-verify02.markdown) — Solved
+- [Chapter II, §3, Exercise 1](ch02/s03/GTM031-ch02-s03-ex01.markdown) — Solved
+- [Chapter II, §3, Exercise 2](ch02/s03/GTM031-ch02-s03-ex02.markdown) — Solved
+- [Chapter II, §3, Exercise 3](ch02/s03/GTM031-ch02-s03-ex03.markdown) — Solved
+- [Chapter II, §3, Exercise 4](ch02/s03/GTM031-ch02-s03-ex04.markdown) — Solved
+- [Chapter II, §4, Exercise 1](ch02/s04/GTM031-ch02-s04-ex01.markdown) — Solved
+- [Chapter II, §4, verification of the additive group of matrices](ch02/s04/GTM031-ch02-s04-verify01.markdown) — Solved
+- [Chapter II, §4, verification of α(β + γ) = αβ + αγ](ch02/s04/GTM031-ch02-s04-verify02.markdown) — Solved
+- [Chapter II, §5, Exercise 1](ch02/s05/GTM031-ch02-s05-ex01.markdown) — Solved
+- [Chapter II, §5, Exercise 2](ch02/s05/GTM031-ch02-s05-ex02.markdown) — Solved
+- [Chapter II, §6, Exercise 1](ch02/s06/GTM031-ch02-s06-ex01.markdown) — Solved
+- [Chapter II, §6, Exercise 2](ch02/s06/GTM031-ch02-s06-ex02.markdown) — Solved
+- [Chapter II, §6, Exercise 3](ch02/s06/GTM031-ch02-s06-ex03.markdown) — Solved
+- [Chapter II, §6, Exercise 4](ch02/s06/GTM031-ch02-s06-ex04.markdown) — Solved
+- [Chapter II, §6, Exercise 5 (Fitting)](ch02/s06/GTM031-ch02-s06-ex05.markdown) — Solved
+- [Chapter II, §6, Exercise 6](ch02/s06/GTM031-ch02-s06-ex06.markdown) — Solved
+- [Chapter II, §6, verification that the null space is a subspace](ch02/s06/GTM031-ch02-s06-verify01.markdown) — Solved
+- [Chapter II, §6, verification that the inverse of an equivalence is an equivalence](ch02/s06/GTM031-ch02-s06-verify02.markdown) — Solved
+- [Chapter II, §7, Exercise (unnumbered)](ch02/s07/GTM031-ch02-s07-ex01.markdown) — Solved
+- [Chapter II, §8, Exercise 1](ch02/s08/GTM031-ch02-s08-ex01.markdown) — Solved
+- [Chapter II, §9, Exercise 1](ch02/s09/GTM031-ch02-s09-ex01.markdown) — Solved
+- [Chapter II, §9, direct verification of the right vector space of linear functions](ch02/s09/GTM031-ch02-s09-verify01.markdown) — Solved
+- [Chapter II, §10, Exercise 1](ch02/s10/GTM031-ch02-s10-ex01.markdown) — Solved
+- [Chapter II, §10, Exercise 2](ch02/s10/GTM031-ch02-s10-ex02.markdown) — Solved
+- [Chapter II, §10, Exercise 3](ch02/s10/GTM031-ch02-s10-ex03.markdown) — Solved
+- [Chapter II, §11, direct verification of linearity of A**](ch02/s11/GTM031-ch02-s11-verify01.markdown) — Solved
+- [Chapter II, §12, direct verification of the transpose anti-isomorphism](ch02/s12/GTM031-ch02-s12-verify01.markdown) — Solved
+- [Chapter II, §13, Exercise 1](ch02/s13/GTM031-ch02-s13-ex01.markdown) — Solved
+- [Chapter II, §13, Exercise 2](ch02/s13/GTM031-ch02-s13-ex02.markdown) — Solved
+- [Chapter II, §13, Exercise 3](ch02/s13/GTM031-ch02-s13-ex03.markdown) — Solved
+- [Chapter II, §13, Exercise 4](ch02/s13/GTM031-ch02-s13-ex04.markdown) — Solved
+- [Chapter II, §13, Exercise 5](ch02/s13/GTM031-ch02-s13-ex05.markdown) — Solved
+- [Chapter III, §1, Exercise 1](ch03/s01/GTM031-ch03-s01-ex01.markdown) — Solved
+- [Chapter III, §1, Exercise 2](ch03/s01/GTM031-ch03-s01-ex02.markdown) — Solved
+- [Chapter III, §1, Exercise 3](ch03/s01/GTM031-ch03-s01-ex03.markdown) — Solved
+- [Chapter III, §3, Exercise 1](ch03/s03/GTM031-ch03-s03-ex01.markdown) — Solved
+- [Chapter III, §4, Exercise 1](ch03/s04/GTM031-ch03-s04-ex01.markdown) — Solved
+- [Chapter III, §4, Exercise 2](ch03/s04/GTM031-ch03-s04-ex02.markdown) — Solved
+- [Chapter III, §4, Exercise 3](ch03/s04/GTM031-ch03-s04-ex03.markdown) — Solved
+- [Chapter III, §4, Exercise 4](ch03/s04/GTM031-ch03-s04-ex04.markdown) — Solved
+- [Chapter III, §4, Exercise 5](ch03/s04/GTM031-ch03-s04-ex05.markdown) — Solved
+- [Chapter III, §4, Exercise 6](ch03/s04/GTM031-ch03-s04-ex06.markdown) — Solved
+- [Chapter III, §4, matrix of A relative to (f₁, …, fₖq)](ch03/s04/GTM031-ch03-s04-verify01.markdown) — Solved
+- [Chapter III, §7, matrix of the new generators relative to the new basis](ch03/s07/GTM031-ch03-s07-verify01.markdown) — Solved
+- [Chapter III, §8, Exercise 1](ch03/s08/GTM031-ch03-s08-ex01.markdown) — Solved
+- [Chapter III, §8, Exercise 2](ch03/s08/GTM031-ch03-s08-ex02.markdown) — Solved
+- [Chapter III, §8, Exercise 3](ch03/s08/GTM031-ch03-s08-ex03.markdown) — Solved
+- [Chapter III, §8, Exercise 4](ch03/s08/GTM031-ch03-s08-ex04.markdown) — Solved
+- [Chapter III, §8, Exercise 5](ch03/s08/GTM031-ch03-s08-ex05.markdown) — Solved
+- [Chapter III, §8, Exercise 6](ch03/s08/GTM031-ch03-s08-ex06.markdown) — Solved
+- [Chapter III, §8, verification of elementary transformations I–III](ch03/s08/GTM031-ch03-s08-verify01.markdown) — Solved
+- [Chapter III, §10, verification of the module structure over the difference ring](ch03/s10/GTM031-ch03-s10-verify01.markdown) — Solved
+- [Chapter III, §11, Exercise 1](ch03/s11/GTM031-ch03-s11-ex01.markdown) — Solved
+- [Chapter III, §11, Exercise 2](ch03/s11/GTM031-ch03-s11-ex02.markdown) — Solved
+- [Chapter III, §11, Exercise 3](ch03/s11/GTM031-ch03-s11-ex03.markdown) — Solved
+- [Chapter III, §11, Exercise 4](ch03/s11/GTM031-ch03-s11-ex04.markdown) — Solved
+- [Chapter III, §11, Exercise 5](ch03/s11/GTM031-ch03-s11-ex05.markdown) — Solved
+- [Chapter III, §11, Exercise 6](ch03/s11/GTM031-ch03-s11-ex06.markdown) — Solved
+- [Chapter III, §11, verification of the displayed Jordan matrix](ch03/s11/GTM031-ch03-s11-verify01.markdown) — Solved
+- [Chapter III, §12, Exercise 1](ch03/s12/GTM031-ch03-s12-ex01.markdown) — Solved
+- [Chapter III, §12, Exercise 2](ch03/s12/GTM031-ch03-s12-ex02.markdown) — Solved
+- [Chapter III, §12, Exercise 3](ch03/s12/GTM031-ch03-s12-ex03.markdown) — Solved
+- [Chapter III, §12, Exercise 4](ch03/s12/GTM031-ch03-s12-ex04.markdown) — Solved
+- [Chapter III, §12, Exercise 5](ch03/s12/GTM031-ch03-s12-ex05.markdown) — Solved
+- [Chapter III, §12, Exercise 6](ch03/s12/GTM031-ch03-s12-ex06.markdown) — Solved
+- [Chapter III, §13, Exercise 1](ch03/s13/GTM031-ch03-s13-ex01.markdown) — Solved
+- [Chapter III, §14, Exercise 1 (Flanders)](ch03/s14/GTM031-ch03-s14-ex01.markdown) — Solved
+- [Chapter III, §14, verification of (43)](ch03/s14/GTM031-ch03-s14-verify01.markdown) — Solved
+- [Chapter III, §14, direct verification of the characteristic polynomial identity](ch03/s14/GTM031-ch03-s14-verify02.markdown) — Solved
+- [Chapter III, §15, Exercise 1](ch03/s15/GTM031-ch03-s15-ex01.markdown) — Solved
+- [Chapter III, §16, verification that B is an o-endomorphism](ch03/s16/GTM031-ch03-s16-verify01.markdown) — Solved
+- [Chapter III, §16, verification of the matrix homomorphism](ch03/s16/GTM031-ch03-s16-verify02.markdown) — Solved
+- [Chapter III, §17, Exercise 1](ch03/s17/GTM031-ch03-s17-ex01.markdown) — Solved
+- [Chapter III, §17, Exercise 2](ch03/s17/GTM031-ch03-s17-ex02.markdown) — Solved
+- [Chapter III, §17, Exercise 3](ch03/s17/GTM031-ch03-s17-ex03.markdown) — Solved
+- [Chapter III, §18, Exercise 1](ch03/s18/GTM031-ch03-s18-ex01.markdown) — Solved
+- [Chapter III, §18, Exercise 2](ch03/s18/GTM031-ch03-s18-ex02.markdown) — Solved
+- [Chapter III, §18, Exercise 3](ch03/s18/GTM031-ch03-s18-ex03.markdown) — Solved
+- [Chapter IV, §1, Exercise 1](ch04/s01/GTM031-ch04-s01-ex01.markdown) — Solved
+- [Chapter IV, §1, Exercise 2](ch04/s01/GTM031-ch04-s01-ex02.markdown) — Solved
+- [Chapter IV, §2, Exercise 1](ch04/s02/GTM031-ch04-s02-ex01.markdown) — Solved
+- [Chapter IV, §2, Exercise 2](ch04/s02/GTM031-ch04-s02-ex02.markdown) — Solved
+- [Chapter IV, §2, direct verification of linearity of A_E](ch04/s02/GTM031-ch04-s02-verify01.markdown) — Solved
+- [Chapter IV, §4, Exercise 1](ch04/s04/GTM031-ch04-s04-ex01.markdown) — Solved
+- [Chapter IV, §5, Exercise 1](ch04/s05/GTM031-ch04-s05-ex01.markdown) — Solved
+- [Chapter IV, §5, Exercise 2](ch04/s05/GTM031-ch04-s05-ex02.markdown) — Solved
+- [Chapter IV, §5, Exercise 3](ch04/s05/GTM031-ch04-s05-ex03.markdown) — Solved
+- [Chapter IV, §5, Exercise 4](ch04/s05/GTM031-ch04-s05-ex04.markdown) — Solved
+- [Chapter IV, §5, Exercise 5](ch04/s05/GTM031-ch04-s05-ex05.markdown) — Solved
+- [Chapter IV, §6, verification of the matrices under an Ω-isomorphism](ch04/s06/GTM031-ch04-s06-verify01.markdown) — Solved
+- [Chapter IV, §7, Exercise 1](ch04/s07/GTM031-ch04-s07-ex01.markdown) — Solved
+- [Chapter IV, §7, Exercise 2](ch04/s07/GTM031-ch04-s07-ex02.markdown) — Solved
+- [Chapter IV, §7, Exercise 3](ch04/s07/GTM031-ch04-s07-ex03.markdown) — Solved
+- [Chapter IV, §8, Exercise 1](ch04/s08/GTM031-ch04-s08-ex01.markdown) — Solved
+- [Chapter IV, §9, Exercise 1](ch04/s09/GTM031-ch04-s09-ex01.markdown) — Solved
+- [Chapter IV, §9, Exercise 2 (Ingraham)](ch04/s09/GTM031-ch04-s09-ex02.markdown) — Solved
+- [Chapter IV, §9, Exercise 3 (Schur)](ch04/s09/GTM031-ch04-s09-ex03.markdown) — Solved
+- [Chapter V, §1, Exercise 1](ch05/s01/GTM031-ch05-s01-ex01.markdown) — Solved
+- [Chapter V, §1, verification of bilinearity from a linear transformation into the conjugate space](ch05/s01/GTM031-ch05-s01-verify01.markdown) — Solved
+- [Chapter V, §2, verification of bilinearity of the form defined by a matrix](ch05/s02/GTM031-ch05-s02-verify01.markdown) — Solved
+- [Chapter V, §3, Exercise 1](ch05/s03/GTM031-ch05-s03-ex01.markdown) — Solved
+- [Chapter V, §3, exercise to the reader on incident subspaces](ch05/s03/GTM031-ch05-s03-verify01.markdown) — Solved
+- [Chapter V, §4, Exercise 1](ch05/s04/GTM031-ch05-s04-ex01.markdown) — Solved
+- [Chapter V, §4, verification of (16)](ch05/s04/GTM031-ch05-s04-verify01.markdown) — Solved
+- [Chapter V, §6, verification of right multiplication by scalars](ch05/s06/GTM031-ch05-s06-verify01.markdown) — Solved
+- [Chapter V, §7, Exercise 1](ch05/s07/GTM031-ch05-s07-ex01.markdown) — Solved
+- [Chapter V, §7, Exercise 2](ch05/s07/GTM031-ch05-s07-ex02.markdown) — Solved
+- [Chapter V, §7, Exercise 3](ch05/s07/GTM031-ch05-s07-ex03.markdown) — Solved
+- [Chapter V, §7, Exercise 4](ch05/s07/GTM031-ch05-s07-ex04.markdown) — Solved
+- [Chapter V, §8, Exercise 1](ch05/s08/GTM031-ch05-s08-ex01.markdown) — Solved
+- [Chapter V, §8, Exercise 2](ch05/s08/GTM031-ch05-s08-ex02.markdown) — Solved
+- [Chapter V, §8, Exercise 3](ch05/s08/GTM031-ch05-s08-ex03.markdown) — Solved
+- [Chapter V, §9, Exercise 1](ch05/s09/GTM031-ch05-s09-ex01.markdown) — Solved
+- [Chapter V, §9, Exercise 2](ch05/s09/GTM031-ch05-s09-ex02.markdown) — Solved
+- [Chapter V, §9, Exercise 3](ch05/s09/GTM031-ch05-s09-ex03.markdown) — Solved
+- [Chapter V, §9, Exercise 4](ch05/s09/GTM031-ch05-s09-ex04.markdown) — Solved
+- [Chapter V, §10, Exercise 1](ch05/s10/GTM031-ch05-s10-ex01.markdown) — Solved
+- [Chapter V, §10, verification of the projection identities for E_k](ch05/s10/GTM031-ch05-s10-verify01.markdown) — Solved
+- [Chapter V, §11, Exercise 1](ch05/s11/GTM031-ch05-s11-ex01.markdown) — Solved
+- [Chapter V, §11, Exercise 2](ch05/s11/GTM031-ch05-s11-ex02.markdown) — Solved
+- [Chapter V, §11, direct verification that U is g-unitary](ch05/s11/GTM031-ch05-s11-verify01.markdown) — Solved
+- [Chapter VI, §1, Exercise 1](ch06/s01/GTM031-ch06-s01-ex01.markdown) — Solved
+- [Chapter VI, §1, Exercise 2](ch06/s01/GTM031-ch06-s01-ex02.markdown) — Solved
+- [Chapter VI, §1, Exercise 3](ch06/s01/GTM031-ch06-s01-ex03.markdown) — Solved
+- [Chapter VI, §1, Exercise 4](ch06/s01/GTM031-ch06-s01-ex04.markdown) — Solved
+- [Chapter VI, §1, Exercise 5](ch06/s01/GTM031-ch06-s01-ex05.markdown) — Solved
+- [Chapter VI, §1, verification of the orthogonal group and its proper subgroup](ch06/s01/GTM031-ch06-s01-verify01.markdown) — Solved
+- [Chapter VI, §5, Exercise 1](ch06/s05/GTM031-ch06-s05-ex01.markdown) — Solved
+- [Chapter VI, §5, Exercise 2](ch06/s05/GTM031-ch06-s05-ex02.markdown) — Solved
+- [Chapter VI, §5, Exercise 3](ch06/s05/GTM031-ch06-s05-ex03.markdown) — Solved
+- [Chapter VI, §6, Exercise 1](ch06/s06/GTM031-ch06-s06-ex01.markdown) — Solved
+- [Chapter VI, §6, Exercise 2](ch06/s06/GTM031-ch06-s06-ex02.markdown) — Solved
+- [Chapter VI, §7, Exercise 1](ch06/s07/GTM031-ch06-s07-ex01.markdown) — Solved
+- [Chapter VI, §7, Exercise 2](ch06/s07/GTM031-ch06-s07-ex02.markdown) — Solved
+- [Chapter VI, §7, Exercise 3](ch06/s07/GTM031-ch06-s07-ex03.markdown) — Solved
+- [Chapter VI, §7, Exercise 4](ch06/s07/GTM031-ch06-s07-ex04.markdown) — Solved
+- [Chapter VI, §8, Exercise 1](ch06/s08/GTM031-ch06-s08-ex01.markdown) — Solved
+- [Chapter VI, §8, Exercise 2](ch06/s08/GTM031-ch06-s08-ex02.markdown) — Solved
+- [Chapter VI, §9, Exercise 1](ch06/s09/GTM031-ch06-s09-ex01.markdown) — Solved
+- [Chapter VI, §9, Exercise 2](ch06/s09/GTM031-ch06-s09-ex02.markdown) — Solved
+- [Chapter VI, §10, Exercise 1](ch06/s10/GTM031-ch06-s10-ex01.markdown) — Solved
+- [Chapter VI, §10, Exercise 2](ch06/s10/GTM031-ch06-s10-ex02.markdown) — Solved
+- [Chapter VI, §10, Exercise 3](ch06/s10/GTM031-ch06-s10-ex03.markdown) — Solved
+- [Chapter VI, §11, Exercise 1](ch06/s11/GTM031-ch06-s11-ex01.markdown) — Solved
+- [Chapter VI, §11, Exercise 2](ch06/s11/GTM031-ch06-s11-ex02.markdown) — Solved
+- [Chapter VI, §11, Exercise 3](ch06/s11/GTM031-ch06-s11-ex03.markdown) — Solved
+- [Chapter VI, §11, Exercise 4](ch06/s11/GTM031-ch06-s11-ex04.markdown) — Solved
+- [Chapter VII, §1, Exercise 1](ch07/s01/GTM031-ch07-s01-ex01.markdown) — Solved
+- [Chapter VII, §1, Exercise 2](ch07/s01/GTM031-ch07-s01-ex02.markdown) — Solved
+- [Chapter VII, §1, verification of the homomorphism onto P₁](ch07/s01/GTM031-ch07-s01-verify01.markdown) — Solved
+- [Chapter VII, §2, Exercise 1](ch07/s02/GTM031-ch07-s02-ex01.markdown) — Solved
+- [Chapter VII, §2, Exercise 2](ch07/s02/GTM031-ch07-s02-ex02.markdown) — Solved
+- [Chapter VII, §2, Exercise 3](ch07/s02/GTM031-ch07-s02-ex03.markdown) — Solved
+- [Chapter VII, §3, verification of the left vector space structure on P](ch07/s03/GTM031-ch07-s03-verify01.markdown) — Solved
+- [Chapter VII, §4, Exercise 1](ch07/s04/GTM031-ch07-s04-ex01.markdown) — Solved
+- [Chapter VII, §4, Exercise 2](ch07/s04/GTM031-ch07-s04-ex02.markdown) — Solved
+- [Chapter VII, §4, Exercise 3](ch07/s04/GTM031-ch07-s04-ex03.markdown) — Solved
+- [Chapter VII, §4, Exercise 4](ch07/s04/GTM031-ch07-s04-ex04.markdown) — Solved
+- [Chapter VII, §4, Exercise 5](ch07/s04/GTM031-ch07-s04-ex05.markdown) — Solved
+- [Chapter VII, §4, verification of the equivalence under permutations of factors](ch07/s04/GTM031-ch07-s04-verify01.markdown) — Solved
+- [Chapter VII, §4, verification that F is an associative algebra](ch07/s04/GTM031-ch07-s04-verify02.markdown) — Solved
+- [Chapter VII, §5, Exercise 1](ch07/s05/GTM031-ch07-s05-ex01.markdown) — Solved
+- [Chapter VII, §5, Exercise 2](ch07/s05/GTM031-ch07-s05-ex02.markdown) — Solved
+- [Chapter VII, §5, Exercise 3](ch07/s05/GTM031-ch07-s05-ex03.markdown) — Solved
+- [Chapter VII, §5, Exercise 4](ch07/s05/GTM031-ch07-s05-ex04.markdown) — Solved
+- [Chapter VII, §5, verification of (13)](ch07/s05/GTM031-ch07-s05-verify01.markdown) — Solved
+- [Chapter VII, §7, Exercise 1](ch07/s07/GTM031-ch07-s07-ex01.markdown) — Solved
+- [Chapter VII, §7, Exercise 2](ch07/s07/GTM031-ch07-s07-ex02.markdown) — Solved
+- [Chapter VII, §7, Exercise 3](ch07/s07/GTM031-ch07-s07-ex03.markdown) — Solved
+- [Chapter VII, §8, verification of the scalar multiplication axioms](ch07/s08/GTM031-ch07-s08-verify01.markdown) — Solved
+- [Chapter VII, §8, verification of the equivalence x → x̄](ch07/s08/GTM031-ch07-s08-verify02.markdown) — Solved
+- [Chapter VII, §9, Exercise 1](ch07/s09/GTM031-ch07-s09-ex01.markdown) — Solved
+- [Chapter VII, §10, Exercise 1](ch07/s10/GTM031-ch07-s10-ex01.markdown) — Solved
+- [Chapter VII, §10, Exercise 2](ch07/s10/GTM031-ch07-s10-ex02.markdown) — Solved
+- [Chapter VII, §10, Exercise 3](ch07/s10/GTM031-ch07-s10-ex03.markdown) — Solved
+- [Chapter VII, §10, Exercise 4](ch07/s10/GTM031-ch07-s10-ex04.markdown) — Solved
+- [Chapter VIII, §1, Exercise 1](ch08/s01/GTM031-ch08-s01-ex01.markdown) — Solved
+- [Chapter VIII, §1, verification of (2)](ch08/s01/GTM031-ch08-s01-verify01.markdown) — Solved
+- [Chapter VIII, §1, verification of (4) and (5)](ch08/s01/GTM031-ch08-s01-verify02.markdown) — Solved
+- [Chapter VIII, §3, Exercise 1](ch08/s03/GTM031-ch08-s03-ex01.markdown) — Solved
+- [Chapter VIII, §3, Exercise 2](ch08/s03/GTM031-ch08-s03-ex02.markdown) — Solved
+- [Chapter VIII, §3, Exercise 3](ch08/s03/GTM031-ch08-s03-ex03.markdown) — Solved
+- [Chapter VIII, §3, Exercise 4](ch08/s03/GTM031-ch08-s03-ex04.markdown) — Solved
+- [Chapter VIII, §4, Exercise 1](ch08/s04/GTM031-ch08-s04-ex01.markdown) — Solved
+- [Chapter VIII, §4, Exercise 2](ch08/s04/GTM031-ch08-s04-ex02.markdown) — Solved
+- [Chapter VIII, §4, Exercise 3](ch08/s04/GTM031-ch08-s04-ex03.markdown) — Solved
+- [Chapter VIII, §5, Exercise 1](ch08/s05/GTM031-ch08-s05-ex01.markdown) — Solved
+- [Chapter VIII, §5, Exercise 2](ch08/s05/GTM031-ch08-s05-ex02.markdown) — Solved
+- [Chapter VIII, §5, Exercise 3](ch08/s05/GTM031-ch08-s05-ex03.markdown) — Solved
+- [Chapter VIII, §5, Exercise 4](ch08/s05/GTM031-ch08-s05-ex04.markdown) — Solved
+- [Chapter VIII, §5, Exercise 5](ch08/s05/GTM031-ch08-s05-ex05.markdown) — Solved
+- [Chapter IX, §4, verification of the linear extension of a mapping on a basis](ch09/s04/GTM031-ch09-s04-verify01.markdown) — Solved
+- [Chapter IX, §4, verification of the correspondence with row finite matrices](ch09/s04/GTM031-ch09-s04-verify02.markdown) — Solved
+- [Chapter IX, §4, verification of the change of basis formula](ch09/s04/GTM031-ch09-s04-verify03.markdown) — Solved
+- [Chapter IX, §5, Exercise 1 (Mackey)](ch09/s05/GTM031-ch09-s05-ex01.markdown) — Solved
+- [Chapter IX, §6, Exercise 1](ch09/s06/GTM031-ch09-s06-ex01.markdown) — Solved
+- [Chapter IX, §6, Exercise 2](ch09/s06/GTM031-ch09-s06-ex02.markdown) — Solved
+- [Chapter IX, §6, Exercise 3](ch09/s06/GTM031-ch09-s06-ex03.markdown) — Solved
+- [Chapter IX, §7, Exercise 1](ch09/s07/GTM031-ch09-s07-ex01.markdown) — Solved
+- [Chapter IX, §7, Exercise 2 (Mackey)](ch09/s07/GTM031-ch09-s07-ex02.markdown) — Solved
+- [Chapter IX, §7, Exercise 3](ch09/s07/GTM031-ch09-s07-ex03.markdown) — Solved
+- [Chapter IX, §7, verification of the complementary functionals](ch09/s07/GTM031-ch09-s07-verify01.markdown) — Solved
+- [Chapter IX, §8, Exercise 1](ch09/s08/GTM031-ch09-s08-ex01.markdown) — Solved
+- [Chapter IX, §8, Exercise 2](ch09/s08/GTM031-ch09-s08-ex02.markdown) — Solved
+- [Chapter IX, §8, Exercise 3](ch09/s08/GTM031-ch09-s08-ex03.markdown) — Solved
+- [Chapter IX, §8, Exercise 4](ch09/s08/GTM031-ch09-s08-ex04.markdown) — Solved
+- [Chapter IX, §8, verification of the induced bilinear form](ch09/s08/GTM031-ch09-s08-verify01.markdown) — Solved
+- [Chapter IX, §8, verification of the direct product group](ch09/s08/GTM031-ch09-s08-verify02.markdown) — Solved
+- [Chapter IX, §10, Exercise 1](ch09/s10/GTM031-ch09-s10-ex01.markdown) — Solved
+- [Chapter IX, §10, Exercise 2](ch09/s10/GTM031-ch09-s10-ex02.markdown) — Solved
+- [Chapter IX, §10, Exercise 3](ch09/s10/GTM031-ch09-s10-ex03.markdown) — Solved
+- [Chapter IX, §10, Exercise 4](ch09/s10/GTM031-ch09-s10-ex04.markdown) — Solved
+- [Chapter IX, §10, Exercise 5 (Litoff)](ch09/s10/GTM031-ch09-s10-ex05.markdown) — Solved
+- [Chapter IX, §10, Exercise 6](ch09/s10/GTM031-ch09-s10-ex06.markdown) — Solved
+- [Chapter IX, §10, Exercise 7](ch09/s10/GTM031-ch09-s10-ex07.markdown) — Solved
+- [Chapter IX, §10, Exercise 8](ch09/s10/GTM031-ch09-s10-ex08.markdown) — Solved
+- [Chapter IX, §10, verification of the finite rank description and recovery of the total subspace](ch09/s10/GTM031-ch09-s10-verify01.markdown) — Solved
+- [Chapter IX, §11, Exercise 1](ch09/s11/GTM031-ch09-s11-ex01.markdown) — Solved
+- [Chapter IX, §11, verification of the semilinear transpose](ch09/s11/GTM031-ch09-s11-verify01.markdown) — Solved
+- [Chapter IX, §11, verification that the transpose maps the total subspaces onto one another](ch09/s11/GTM031-ch09-s11-verify02.markdown) — Solved
+- [Chapter IX, §12, Exercise 1](ch09/s12/GTM031-ch09-s12-ex01.markdown) — Solved
+- [Chapter IX, §12, Exercise 2 (Rickart)](ch09/s12/GTM031-ch09-s12-ex02.markdown) — Solved
+- [Chapter IX, §12, verification of the normalization identity for τ](ch09/s12/GTM031-ch09-s12-verify01.markdown) — Solved
+- [Chapter IX, §12, verification of the normalized scalar product](ch09/s12/GTM031-ch09-s12-verify02.markdown) — Solved
+- [Chapter IX, §13, verification that the kernel is an invariant subgroup](ch09/s13/GTM031-ch09-s13-verify01.markdown) — Solved
