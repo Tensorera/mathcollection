@@ -1,0 +1,15 @@
+# 15.7.9
+
+**Label:** 15.7.9
+
+**Status:** Solved
+
+[Source](../../../../ConvertedLatex%28EN%29/GTM085/chapters/ch15-s07-dual-aspects-helson-sets.tex#L101-L103)
+
+If $\operatorname{supp}\mu\subset E$ and $\widehat\mu\in c_0$, then (15.7.2) gives $\|\mu\|\leq B\limsup_{|n|\to\infty}|\widehat\mu(n)|=0$. The measure criterion in 12.12.8 consequently gives uniqueness in the wide sense for closed $E$. The support relation printed as membership is an inclusion.
+
+**Source defect concerning capacity.** The further claim that all the stated inner capacities vanish does not follow and is false with the energy capacity in 12.12.3. A construction of a Kronecker set with positive capacity follows. Work on an arc identified with a real interval. Fix $0<\alpha<d<1$. Start with a closed interval of length $l_0$. At stage $j$ the existing intervals have common length $l_{j-1}$ and equal mass $m_{j-1}$, initially one. Choose $\delta_j>0$ tending to zero, always below $1/10$. In each parent prescribe a unit phase $z$. For an integer $N_j$ sufficiently large, keep an equal number $b_j$ of disjoint closed intervals centered at solutions of $e^{iN_jx}=z$ within each parent, each of length $l_j=\delta_j/N_j$. Use centers at distance at least $2/N_j$ from parent boundaries. Their spacing within a parent is $2\pi/N_j$, so one may take $b_j\geq c l_{j-1}N_j$ for a fixed $c>0$, uniformly over the phases. Put equal mass $m_j=m_{j-1}/b_j$ on each child. Increase $N_j$ so that $l_j<l_{j-1}/2$ and $m_j\leq l_j^d$, possible because $d<1$. Require $N_j$ increasing. The limiting compact set $K$ carries the resulting probability $\nu$ by the consistent cylinder masses.
+
+Choose the prescriptions by enumerating, for every already constructed finite partition, all assignments of phases from a countable dense subset of the circle to its intervals. Schedule each such assignment at arbitrarily late stages, using the assigned phase for all current descendants of each of those intervals. This is possible by dovetailing the countably many lists as they become available. On the retained children the character $e_{N_j}$ has phase error at most $\delta_j$. Every continuous unimodular function on $K$ is uniformly approximable by assignments on sufficiently fine earlier partitions. The schedule therefore makes $K$ Kronecker and hence Helson.
+
+For clarity, the mass estimate is uniform at intermediate scales. For $l_j\leq r<l_{j-1}$ an interval of length $r$ intersects at most two parents, since the gaps between distinct level-$(j-1)$ intervals exceed $l_{j-1}$. It intersects at most $C(1+rN_j)$ children per parent by center spacing. Thus its mass is at most $C(m_j+rN_jm_j)\leq C'(r^d+r m_{j-1}/l_{j-1})\leq C''r^d$, enlarging the constant for the initial level. Dyadic distance annuli now give $\int\int|x-y|^{-\alpha}d\nu(x)d\nu(y)\leq C\sum_{k\geq0}2^{-k(d-\alpha)}+C<\infty$. By the energy characterization of capacity in 12.12.7 this gives $c_\alpha(K)>0$. Since $K$ is closed, its inner capacity equals its capacity. This disproves the asserted universal capacity conclusion while preserving the measure-decay and uniqueness statements.
