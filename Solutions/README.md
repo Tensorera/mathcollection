@@ -76,6 +76,7 @@ Worked solutions to exercises of the volumes in this repository. They are origin
 | [GTM070](GTM070/README.md) | Singular Homology Theory | 487 | 485 | 2 | 0 | 0 | — |
 | [GTM071](GTM071/README.md) | Riemann Surfaces | 34 | 34 | 0 | 0 | 0 | [4](GTM071/CORRECTIONS.md) |
 | [GTM072](GTM072/README.md) | Classical Topology and Combinatorial Group Theory | 237 | 229 | 8 | 0 | 0 | — |
+| [GTM073](GTM073/README.md) | Algebra | 1293 | 1292 | 1 | 0 | 0 | — |
 | [GTM074](GTM074/README.md) | Multiplicative Number Theory | 36 | 36 | 0 | 0 | 0 | — |
 | [GTM075](GTM075/README.md) | Basic Theory of Algebraic Groups and Lie Algebras | 83 | 83 | 0 | 0 | 0 | — |
 | [GTM076](GTM076/README.md) | Algebraic Geometry | 183 | 179 | 4 | 0 | 0 | — |
@@ -117,7 +118,7 @@ Worked solutions to exercises of the volumes in this repository. They are origin
 | [GTM284](GTM284/README.md) | Spectral Theory | 72 | 72 | 0 | 0 | 0 | [17](GTM284/CORRECTIONS.md) |
 | [GTM294](GTM294/README.md) | Partial Differential Equations | 131 | 129 | 2 | 0 | 0 | — |
 | [GTM295](GTM295/README.md) | Measure Theory, Probability, and Stochastic Processes | 166 | 166 | 0 | 0 | 0 | — |
-| **Total** | | 24625 | 24391 | 212 | 2 | 20 | 159 |
+| **Total** | | 25918 | 25683 | 213 | 2 | 20 | 159 |
 
 [Alternative solutions](../SolutionVariants/) are listed separately and excluded from these totals.
 
