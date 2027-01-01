@@ -1,0 +1,131 @@
+# GTM083 — Introduction to Cyclotomic Fields
+
+125 recorded items; 125 Solved, 0 Partial, 0 Not solved, 0 No problem posed. Statuses are author assessments.
+
+All identified exercises attempted.
+
+- [Appendix §2, residue fields and inertia groups](back01/s02/GTM083-back01-s02-infinite-inertia-groups.markdown) — Solved
+- [Appendix, Global Class Field Theory (first form), omission of infinity](back01/s04/GTM083-back01-s04-ray-class-real-subfield.markdown) — Solved
+- [Appendix, Global Class Field Theory (second form), norms of principal idèles](back01/s06/GTM083-back01-s06-principal-idele-norm.markdown) — Solved
+- [1.1](ch01/s01/GTM083-ch01-s01-01-prime-power-integers.markdown) — Solved
+- [1.2](ch01/s01/GTM083-ch01-s01-02-cube-roots.markdown) — Solved
+- [1.3](ch01/s01/GTM083-ch01-s01-03-cubic-obstruction.markdown) — Solved
+- [1.4](ch01/s01/GTM083-ch01-s01-04-prime-over-two.markdown) — Solved
+- [1.5](ch01/s01/GTM083-ch01-s01-05-class-number-divisibility.markdown) — Solved
+- [Chapter 2, embedded exercise at line 95](ch02/s00/GTM083-ch02-s00-galois-embedding.markdown) — Solved
+- [2.1](ch02/s01/GTM083-ch02-s01-01-quadratic-subfield.markdown) — Solved
+- [2.2](ch02/s01/GTM083-ch02-s01-02-eighth-roots.markdown) — Solved
+- [2.3](ch02/s01/GTM083-ch02-s01-03-roots-of-unity.markdown) — Solved
+- [2.4](ch02/s01/GTM083-ch02-s01-04-splitting-of-two.markdown) — Solved
+- [2.5](ch02/s01/GTM083-ch02-s01-05-twentieth-roots.markdown) — Solved
+- [2.6](ch02/s01/GTM083-ch02-s01-06-quadratic-reciprocity.markdown) — Solved
+- [2.7](ch02/s01/GTM083-ch02-s01-07-supplement-at-two.markdown) — Solved
+- [2.8](ch02/s01/GTM083-ch02-s01-08-cyclotomic-different.markdown) — Solved
+- [3.1](ch03/s01/GTM083-ch03-s01-01-coprime-conductors.markdown) — Solved
+- [3.2](ch03/s01/GTM083-ch03-s01-02-character-field-correspondence.markdown) — Solved
+- [3.3](ch03/s01/GTM083-ch03-s01-03-maximal-unramified-extension.markdown) — Solved
+- [3.4](ch03/s01/GTM083-ch03-s01-04-quadratic-genus-field.markdown) — Solved
+- [3.5](ch03/s01/GTM083-ch03-s01-05-quadratic-conductors.markdown) — Solved
+- [3.6](ch03/s01/GTM083-ch03-s01-06-character-orthogonality.markdown) — Solved
+- [3.7](ch03/s01/GTM083-ch03-s01-07-local-character-products.markdown) — Solved
+- [4.1](ch04/s01/GTM083-ch04-s01-01-power-sums.markdown) — Solved
+- [4.2](ch04/s01/GTM083-ch04-s01-02-generalized-bernoulli-moments.markdown) — Solved
+- [4.3](ch04/s01/GTM083-ch04-s01-03-bernoulli-growth.markdown) — Solved
+- [4.4](ch04/s01/GTM083-ch04-s01-04-cyclotomic-class-numbers.markdown) — Solved
+- [4.5](ch04/s01/GTM083-ch04-s01-05-quadratic-excess.markdown) — Solved
+- [4.6](ch04/s01/GTM083-ch04-s01-06-real-quadratic-sine-product.markdown) — Solved
+- [Proposition 5.22, details left to the reader](ch05/s04/GTM083-ch05-s04-proposition-5-22-termwise-limit.markdown) — Solved
+- [5.1](ch05/s07/GTM083-ch05-s07-01-bounded-logarithm.markdown) — Solved
+- [5.2](ch05/s07/GTM083-ch05-s07-02-logarithm-surjectivity.markdown) — Solved
+- [5.3](ch05/s07/GTM083-ch05-s07-03-s-unit-rank.markdown) — Solved
+- [5.4](ch05/s07/GTM083-ch05-s07-04-value-at-one.markdown) — Solved
+- [5.5](ch05/s07/GTM083-ch05-s07-05-dedekind-zeta-interpolation.markdown) — Solved
+- [5.6](ch05/s07/GTM083-ch05-s07-06-bernoulli-valuation.markdown) — Solved
+- [5.7](ch05/s07/GTM083-ch05-s07-07-deep-unit-congruence.markdown) — Solved
+- [5.8](ch05/s07/GTM083-ch05-s07-08-quadratic-class-congruence.markdown) — Solved
+- [5.9](ch05/s07/GTM083-ch05-s07-09-imaginary-class-asymptotics.markdown) — Solved
+- [5.10](ch05/s07/GTM083-ch05-s07-10-adams-divisibility.markdown) — Solved
+- [5.11](ch05/s07/GTM083-ch05-s07-11-laurent-coefficients.markdown) — Solved
+- [5.12](ch05/s07/GTM083-ch05-s07-12-cubic-regulator-ratios.markdown) — Solved
+- [5.13](ch05/s07/GTM083-ch05-s07-13-cm-regulator.markdown) — Solved
+- [5.14](ch05/s07/GTM083-ch05-s07-14-leading-logarithm-term.markdown) — Solved
+- [5.15](ch05/s07/GTM083-ch05-s07-15-logarithmic-divisibility.markdown) — Solved
+- [5.16](ch05/s07/GTM083-ch05-s07-16-functional-equation-obstruction.markdown) — Solved
+- [5.17](ch05/s07/GTM083-ch05-s07-17-incompleteness-of-algebraic-closure.markdown) — Solved
+- [Corollary 6.3, remaining cases](ch06/s01/GTM083-ch06-s01-corollary-6-3-exceptional-cases.markdown) — Solved
+- [Section 6.3, orthogonal idempotents (a)–(d)](ch06/s03/GTM083-ch06-s03-orthogonal-idempotents.markdown) — Solved
+- [6.1](ch06/s06/GTM083-ch06-s06-01-additive-characters.markdown) — Solved
+- [6.2](ch06/s06/GTM083-ch06-s06-02-gauss-product-descent.markdown) — Solved
+- [6.3](ch06/s06/GTM083-ch06-s06-03-quadratic-excess-annihilator.markdown) — Solved
+- [6.4](ch06/s06/GTM083-ch06-s06-04-davenport-hasse.markdown) — Solved
+- [6.5](ch06/s06/GTM083-ch06-s06-05-local-fermat-solutions.markdown) — Solved
+- [6.6](ch06/s06/GTM083-ch06-s06-06-index-of-irregularity.markdown) — Solved
+- [7.1](ch07/s06/GTM083-ch07-s06-01-power-series-units.markdown) — Solved
+- [7.2](ch07/s06/GTM083-ch07-s06-02-unique-cyclotomic-extension.markdown) — Solved
+- [7.3](ch07/s06/GTM083-ch07-s06-03-abelian-class-number-growth.markdown) — Solved
+- [7.4](ch07/s06/GTM083-ch07-s06-04-constant-terms-and-lambda.markdown) — Solved
+- [7.5](ch07/s06/GTM083-ch07-s06-05-generalized-kummer-congruences.markdown) — Solved
+- [7.6](ch07/s06/GTM083-ch07-s06-06-von-staudt-clausen.markdown) — Solved
+- [7.7](ch07/s06/GTM083-ch07-s06-07-second-kind-denominators.markdown) — Solved
+- [7.8](ch07/s06/GTM083-ch07-s06-08-fermat-prime-independence.markdown) — Solved
+- [7.9](ch07/s06/GTM083-ch07-s06-09-joint-normality.markdown) — Solved
+- [7.10](ch07/s06/GTM083-ch07-s06-10-function-field-boundedness.markdown) — Solved
+- [8.1](ch08/s05/GTM083-ch08-s05-01-properly-irregular-units.markdown) — Solved
+- [8.2](ch08/s05/GTM083-ch08-s05-02-real-cyclotomic-unit.markdown) — Solved
+- [8.3](ch08/s05/GTM083-ch08-s05-03-norm-minus-one.markdown) — Solved
+- [8.4](ch08/s05/GTM083-ch08-s05-04-norm-coherence.markdown) — Solved
+- [8.5](ch08/s05/GTM083-ch08-s05-05-real-unit-index.markdown) — Solved
+- [8.6](ch08/s05/GTM083-ch08-s05-06-roots-among-generators.markdown) — Solved
+- [8.7](ch08/s05/GTM083-ch08-s05-07-dependence-at-thirty-nine.markdown) — Solved
+- [8.8](ch08/s05/GTM083-ch08-s05-08-rank-of-naive-units.markdown) — Solved
+- [8.9](ch08/s05/GTM083-ch08-s05-09-unramified-kummer-extension.markdown) — Solved
+- [8.10](ch08/s05/GTM083-ch08-s05-10-products-of-unit-expansions.markdown) — Solved
+- [8.11](ch08/s05/GTM083-ch08-s05-11-regular-leading-exponent.markdown) — Solved
+- [8.12](ch08/s05/GTM083-ch08-s05-12-gauss-sum-valuations.markdown) — Solved
+- [9.1](ch09/s03/GTM083-ch09-s03-01-ramification-of-radicals.markdown) — Solved
+- [9.2](ch09/s03/GTM083-ch09-s03-02-inert-prime-obstruction.markdown) — Solved
+- [9.3](ch09/s03/GTM083-ch09-s03-03-primary-radicals.markdown) — Solved
+- [9.4](ch09/s03/GTM083-ch09-s03-04-uniformizer-congruence.markdown) — Solved
+- [9.5](ch09/s03/GTM083-ch09-s03-05-cubic-fermat-descent.markdown) — Solved
+- [9.6](ch09/s03/GTM083-ch09-s03-06-reciprocal-series-doubling.markdown) — Solved
+- [10.1](ch10/s04/GTM083-ch10-s04-01-class-number-divisibility.markdown) — Solved
+- [10.2](ch10/s04/GTM083-ch10-s04-02-odd-degree-class-parity.markdown) — Solved
+- [10.3](ch10/s04/GTM083-ch10-s04-03-real-cyclotomic-parity.markdown) — Solved
+- [10.4](ch10/s04/GTM083-ch10-s04-04-two-prime-real-subfield.markdown) — Solved
+- [10.5](ch10/s04/GTM083-ch10-s04-05-even-eigenspaces.markdown) — Solved
+- [10.6](ch10/s04/GTM083-ch10-s04-06-quadratic-two-ranks.markdown) — Solved
+- [10.7](ch10/s04/GTM083-ch10-s04-07-cm-capitulation.markdown) — Solved
+- [10.8](ch10/s04/GTM083-ch10-s04-08-kummer-duality.markdown) — Solved
+- [11.1](ch11/s06/GTM083-ch11-s06-01-minkowski-discriminant-bound.markdown) — Solved
+- [11.2](ch11/s06/GTM083-ch11-s06-02-unramified-extensions.markdown) — Solved
+- [11.3](ch11/s06/GTM083-ch11-s06-03-real-conductor-twenty-nine.markdown) — Solved
+- [11.4](ch11/s06/GTM083-ch11-s06-04-class-field-tower.markdown) — Solved
+- [11.5](ch11/s06/GTM083-ch11-s06-05-minus-norm-surjectivity.markdown) — Solved
+- [11.6](ch11/s06/GTM083-ch11-s06-06-biquadratic-hilbert-class-field.markdown) — Solved
+- [Section 12.2, deduce g(T) from Theorem 12.2](ch12/s02/GTM083-ch12-s02-recover-bernoulli-series.markdown) — Solved
+- [Section 12.2, modifications for p = 2](ch12/s02/GTM083-ch12-s02-two-adic-measure-modifications.markdown) — Solved
+- [12.1](ch12/s03/GTM083-ch12-s03-01-character-spanning.markdown) — Solved
+- [12.2](ch12/s03/GTM083-ch12-s03-02-polynomial-measure-components.markdown) — Solved
+- [12.3](ch12/s03/GTM083-ch12-s03-03-closure-of-iwasawa-functions.markdown) — Solved
+- [12.4](ch12/s03/GTM083-ch12-s03-04-universal-distribution-torsion.markdown) — Solved
+- [12.5](ch12/s03/GTM083-ch12-s03-05-ennola-relations.markdown) — Solved
+- [Section 13.3, compatibility of the action on X](ch13/s03/GTM083-ch13-s03-inverse-limit-galois-action.markdown) — Solved
+- [Section 13.3, exactness left to the reader](ch13/s03/GTM083-ch13-s03-snake-lemma-exactness.markdown) — Solved
+- [Section 13.5, details left to the reader](ch13/s05/GTM083-ch13-s05-kummer-theory-details.markdown) — Solved
+- [Lemma 13.48, verification of the power series action](ch13/s07/GTM083-ch13-s07-coleman-series-action.markdown) — Solved
+- [13.1](ch13/s09/GTM083-ch13-s09-01-cm-cyclotomic-tower.markdown) — Solved
+- [13.2](ch13/s09/GTM083-ch13-s09-02-decomposition-in-towers.markdown) — Solved
+- [13.3](ch13/s09/GTM083-ch13-s09-03-unramified-first-two-layer.markdown) — Solved
+- [13.4](ch13/s09/GTM083-ch13-s09-04-cubic-capitulation.markdown) — Solved
+- [13.5](ch13/s09/GTM083-ch13-s09-05-compact-module-topology.markdown) — Solved
+- [13.6](ch13/s09/GTM083-ch13-s09-06-maximal-field-avoiding-alpha.markdown) — Solved
+- [13.7](ch13/s09/GTM083-ch13-s09-07-cyclic-extensions-outside-towers.markdown) — Solved
+- [13.8](ch13/s09/GTM083-ch13-s09-08-principal-cyclotomic-units.markdown) — Solved
+- [13.9](ch13/s09/GTM083-ch13-s09-09-kummer-logarithmic-derivatives.markdown) — Solved
+- [13.10](ch13/s09/GTM083-ch13-s09-10-regular-prime-local-quotient.markdown) — Solved
+- [13.11](ch13/s09/GTM083-ch13-s09-11-unramified-descent.markdown) — Solved
+- [13.12](ch13/s09/GTM083-ch13-s09-12-herbrand-quotient.markdown) — Solved
+- [Chapter 14, squares of principal units at 2](ch14/s00/GTM083-ch14-s00-two-adic-unit-squares.markdown) — Solved
+- [Section 15.2, verification of the homomorphism φλ](ch15/s02/GTM083-ch15-s02-residue-homomorphism.markdown) — Solved
+- [Lemma 15.26, verification of the double-dual isomorphism](ch15/s05/GTM083-ch15-s05-double-dual-isomorphism.markdown) — Solved
+- [Section 15.5, independence of lifts in the residue pairing](ch15/s05/GTM083-ch15-s05-residue-pairing-lifts.markdown) — Solved
