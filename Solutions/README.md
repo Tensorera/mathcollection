@@ -30,6 +30,7 @@ Worked solutions to exercises of the volumes in this repository. They are origin
 | [GTM025](GTM025/README.md) | Real and Abstract Analysis | 387 | 386 | 1 | 0 | 0 | — |
 | [GTM027](GTM027/README.md) | General Topology | 158 | 158 | 0 | 0 | 0 | — |
 | [GTM028](GTM028/README.md) | Commutative Algebra Volume I | 20 | 20 | 0 | 0 | 0 | — |
+| [GTM029](GTM029/README.md) | Commutative Algebra Volume II | 9 | 9 | 0 | 0 | 0 | — |
 | [GTM033](GTM033/README.md) | Differential Topology | 300 | 294 | 6 | 0 | 0 | — |
 | [GTM034](GTM034/README.md) | Principles of Random Walk | 98 | 90 | 8 | 0 | 0 | — |
 | [GTM035](GTM035/README.md) | Several Complex Variables and Banach Algebras | 134 | 133 | 0 | 0 | 1 | — |
@@ -77,7 +78,7 @@ Worked solutions to exercises of the volumes in this repository. They are origin
 | [GTM284](GTM284/README.md) | Spectral Theory | 72 | 72 | 0 | 0 | 0 | [17](GTM284/CORRECTIONS.md) |
 | [GTM294](GTM294/README.md) | Partial Differential Equations | 131 | 129 | 2 | 0 | 0 | — |
 | [GTM295](GTM295/README.md) | Measure Theory, Probability, and Stochastic Processes | 166 | 166 | 0 | 0 | 0 | — |
-| **Total** | | 11853 | 11769 | 64 | 0 | 20 | 159 |
+| **Total** | | 11862 | 11778 | 64 | 0 | 20 | 159 |
 
 [Alternative solutions](../SolutionVariants/) are listed separately and excluded from these totals.
 
