@@ -12,7 +12,7 @@
 | Sampled review | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Proofreading on main | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
-| Solutions | 56 / 304 | 18.4% | 0 | 20 | 228 | 0 | 0 | 0 |
+| Solutions | 56 / 304 | 18.4% | 0 | 21 | 227 | 0 | 0 | 0 |
 | Chinese translation | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 
 ## Volumes
@@ -50,7 +50,7 @@ Check existing work, contributor assignments and open PRs before claiming a task
 | [GTM023](ConvertedLatex%28EN%29/GTM023/) | Linear Algebra | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
 | [GTM024](ConvertedLatex%28EN%29/GTM024/) | Geometric Functional Analysis and its Applications | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM025](ConvertedLatex%28EN%29/GTM025/) | Real and Abstract Analysis | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
-| [GTM026](ConvertedLatex%28EN%29/GTM026/) | Algebraic Theories | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
+| [GTM026](ConvertedLatex%28EN%29/GTM026/) | Algebraic Theories | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
 | [GTM027](ConvertedLatex%28EN%29/GTM027/) | General Topology | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM028](ConvertedLatex%28EN%29/GTM028/) | Commutative Algebra Volume I | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM029](ConvertedLatex%28EN%29/GTM029/) | Commutative Algebra Volume II | ✅ | ✅ | ✅ | ⬜ | ✅ | ⬜ | — |

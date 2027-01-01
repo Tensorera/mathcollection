@@ -1,0 +1,336 @@
+# GTM026 — Algebraic Theories
+
+330 recorded items; 325 Solved, 5 Partial, 0 Not solved, 0 No problem posed. Statuses are author assessments.
+
+All identified exercises attempted.
+
+- [Chapter 1, Section 1, Exercise 1.](ch01/s01/GTM026-ch01-s01-ex01.markdown) — Solved
+- [Chapter 1, Section 1, Exercise 2.](ch01/s01/GTM026-ch01-s01-ex02.markdown) — Solved
+- [Chapter 1, Section 1, Exercise 3.](ch01/s01/GTM026-ch01-s01-ex03.markdown) — Solved
+- [Chapter 1, Section 1, Exercise 4.](ch01/s01/GTM026-ch01-s01-ex04.markdown) — Solved
+- [Chapter 1, Section 1, Exercise 5.](ch01/s01/GTM026-ch01-s01-ex05.markdown) — Solved
+- [Chapter 1, Section 1, Exercise 6.](ch01/s01/GTM026-ch01-s01-ex06.markdown) — Solved
+- [Chapter 1, Section 1, Exercise 7.](ch01/s01/GTM026-ch01-s01-ex07.markdown) — Solved
+- [Chapter 1, Section 1, Exercise 8.](ch01/s01/GTM026-ch01-s01-ex08.markdown) — Solved
+- [Chapter 1, Section 1, Exercise 9.](ch01/s01/GTM026-ch01-s01-ex09.markdown) — Solved
+- [Chapter 1, Section 2, (2.6) and uniqueness in 2.5](ch01/s02/GTM026-ch01-s02-embedded-2-06.markdown) — Solved
+- [Chapter 1, Section 2, Exercise 1.](ch01/s02/GTM026-ch01-s02-ex01.markdown) — Solved
+- [Chapter 1, Section 2, Exercise 2.](ch01/s02/GTM026-ch01-s02-ex02.markdown) — Solved
+- [Chapter 1, Section 2, Exercise 3.](ch01/s02/GTM026-ch01-s02-ex03.markdown) — Solved
+- [Chapter 1, Section 2, Exercise 4.](ch01/s02/GTM026-ch01-s02-ex04.markdown) — Solved
+- [Chapter 1, Section 2, Exercise 5.](ch01/s02/GTM026-ch01-s02-ex05.markdown) — Solved
+- [Chapter 1, Section 2, Exercise 6.](ch01/s02/GTM026-ch01-s02-ex06.markdown) — Solved
+- [Chapter 1, Section 2, Exercise 7.](ch01/s02/GTM026-ch01-s02-ex07.markdown) — Solved
+- [Chapter 1, Section 2, Exercise 8.](ch01/s02/GTM026-ch01-s02-ex08.markdown) — Solved
+- [Chapter 1, Section 2, Exercise 9.](ch01/s02/GTM026-ch01-s02-ex09.markdown) — Solved
+- [Chapter 1, Section 2, Exercise 10.](ch01/s02/GTM026-ch01-s02-ex10.markdown) — Solved
+- [Chapter 1, Section 2, Exercise 11.](ch01/s02/GTM026-ch01-s02-ex11.markdown) — Solved
+- [Chapter 1, Section 2, Exercise 12.](ch01/s02/GTM026-ch01-s02-ex12.markdown) — Solved
+- [Chapter 1, Section 2, Exercise 13.](ch01/s02/GTM026-ch01-s02-ex13.markdown) — Solved
+- [Chapter 1, Section 2, Exercise 14.](ch01/s02/GTM026-ch01-s02-ex14.markdown) — Solved
+- [Chapter 1, Section 2, Exercise 15.](ch01/s02/GTM026-ch01-s02-ex15.markdown) — Solved
+- [Chapter 1, Section 3, 3.5 Example.](ch01/s03/GTM026-ch01-s03-embedded-3-05.markdown) — Solved
+- [Chapter 1, Section 3, 3.6 Example.](ch01/s03/GTM026-ch01-s03-embedded-3-06.markdown) — Solved
+- [Chapter 1, Section 3, Examples 3.5, 3.6, and 3.7](ch01/s03/GTM026-ch01-s03-embedded-3-07-algebras.markdown) — Solved
+- [Chapter 1, Section 3, 3.7 Example.](ch01/s03/GTM026-ch01-s03-embedded-3-07.markdown) — Solved
+- [Chapter 1, Section 3, 3.13, Examples 3.7 and 3.5](ch01/s03/GTM026-ch01-s03-embedded-3-13.markdown) — Solved
+- [Chapter 1, Section 3, 3.19 Example.](ch01/s03/GTM026-ch01-s03-embedded-3-19.markdown) — Solved
+- [Chapter 1, Section 3, Exercise 1.](ch01/s03/GTM026-ch01-s03-ex01.markdown) — Solved
+- [Chapter 1, Section 3, Exercise 2.](ch01/s03/GTM026-ch01-s03-ex02.markdown) — Solved
+- [Chapter 1, Section 3, Exercise 3.](ch01/s03/GTM026-ch01-s03-ex03.markdown) — Solved
+- [Chapter 1, Section 3, Exercise 4.](ch01/s03/GTM026-ch01-s03-ex04.markdown) — Solved
+- [Chapter 1, Section 3, Exercise 5.](ch01/s03/GTM026-ch01-s03-ex05.markdown) — Solved
+- [Chapter 1, Section 3, Exercise 6.](ch01/s03/GTM026-ch01-s03-ex06.markdown) — Solved
+- [Chapter 1, Section 3, Exercise 7.](ch01/s03/GTM026-ch01-s03-ex07.markdown) — Solved
+- [Chapter 1, Section 3, Exercise 8.](ch01/s03/GTM026-ch01-s03-ex08.markdown) — Solved
+- [Chapter 1, Section 3, Exercise 9.](ch01/s03/GTM026-ch01-s03-ex09.markdown) — Solved
+- [Chapter 1, Section 3, Exercise 10.](ch01/s03/GTM026-ch01-s03-ex10.markdown) — Solved
+- [Chapter 1, Section 3, Exercise 11.](ch01/s03/GTM026-ch01-s03-ex11.markdown) — Solved
+- [Chapter 1, Section 3, Exercise 12.](ch01/s03/GTM026-ch01-s03-ex12.markdown) — Solved
+- [Chapter 1, Section 4, (4.24)](ch01/s04/GTM026-ch01-s04-embedded-4-24.markdown) — Solved
+- [Chapter 1, Section 4, Exercise 1.](ch01/s04/GTM026-ch01-s04-ex01.markdown) — Solved
+- [Chapter 1, Section 4, Exercise 2.](ch01/s04/GTM026-ch01-s04-ex02.markdown) — Solved
+- [Chapter 1, Section 4, Exercise 3.](ch01/s04/GTM026-ch01-s04-ex03.markdown) — Solved
+- [Chapter 1, Section 4, Exercise 4.](ch01/s04/GTM026-ch01-s04-ex04.markdown) — Solved
+- [Chapter 1, Section 4, Exercise 5.](ch01/s04/GTM026-ch01-s04-ex05.markdown) — Solved
+- [Chapter 1, Section 4, Exercise 6.](ch01/s04/GTM026-ch01-s04-ex06.markdown) — Solved
+- [Chapter 1, Section 4, Exercise 7.](ch01/s04/GTM026-ch01-s04-ex07.markdown) — Solved
+- [Chapter 1, Section 4, Exercise 8.](ch01/s04/GTM026-ch01-s04-ex08.markdown) — Solved
+- [Chapter 1, Section 4, Exercise 9.](ch01/s04/GTM026-ch01-s04-ex09.markdown) — Solved
+- [Chapter 1, Section 4, Exercise 10.](ch01/s04/GTM026-ch01-s04-ex10.markdown) — Solved
+- [Chapter 1, Section 4, Exercise 11.](ch01/s04/GTM026-ch01-s04-ex11.markdown) — Solved
+- [Chapter 1, Section 4, Exercise 12.](ch01/s04/GTM026-ch01-s04-ex12.markdown) — Solved
+- [Chapter 1, Section 4, Exercise 13.](ch01/s04/GTM026-ch01-s04-ex13.markdown) — Solved
+- [Chapter 1, Section 4, Exercise 14.](ch01/s04/GTM026-ch01-s04-ex14.markdown) — Solved
+- [Chapter 1, Section 5, 5.1 Lemma.](ch01/s05/GTM026-ch01-s05-embedded-5-01.markdown) — Solved
+- [Chapter 1, Section 5, 5.15 Example. (semilattice correspondence)](ch01/s05/GTM026-ch01-s05-embedded-5-15-order.markdown) — Solved
+- [Chapter 1, Section 5, 5.15 Example. (finite subsets)](ch01/s05/GTM026-ch01-s05-embedded-5-15-terms.markdown) — Solved
+- [Chapter 1, Section 5, (5.16)](ch01/s05/GTM026-ch01-s05-embedded-5-16.markdown) — Solved
+- [Chapter 1, Section 5, 5.17 Example. (Boolean rings)](ch01/s05/GTM026-ch01-s05-embedded-5-17.markdown) — Solved
+- [Chapter 1, Section 5, (5.22) and (5.23)](ch01/s05/GTM026-ch01-s05-embedded-5-22.markdown) — Solved
+- [Chapter 1, Section 5, 5.36 Lemma. (natural transformation check)](ch01/s05/GTM026-ch01-s05-embedded-5-36.markdown) — Solved
+- [Chapter 1, Section 5, 5.46 (binary operations)](ch01/s05/GTM026-ch01-s05-embedded-5-46.markdown) — Solved
+- [Chapter 1, Section 5, 5.48 (equational presentation)](ch01/s05/GTM026-ch01-s05-embedded-5-48.markdown) — Solved
+- [Chapter 1, Section 5, Exercise 1.](ch01/s05/GTM026-ch01-s05-ex01.markdown) — Solved
+- [Chapter 1, Section 5, Exercise 2.](ch01/s05/GTM026-ch01-s05-ex02.markdown) — Solved
+- [Chapter 1, Section 5, Exercise 3.](ch01/s05/GTM026-ch01-s05-ex03.markdown) — Solved
+- [Chapter 1, Section 5, Exercise 4.](ch01/s05/GTM026-ch01-s05-ex04.markdown) — Solved
+- [Chapter 1, Section 5, Exercise 5.](ch01/s05/GTM026-ch01-s05-ex05.markdown) — Solved
+- [Chapter 1, Section 5, Exercise 6.](ch01/s05/GTM026-ch01-s05-ex06.markdown) — Solved
+- [Chapter 1, Section 5, Exercise 7.](ch01/s05/GTM026-ch01-s05-ex07.markdown) — Solved
+- [Chapter 1, Section 5, Exercise 8.](ch01/s05/GTM026-ch01-s05-ex08.markdown) — Solved
+- [Chapter 1, Section 5, Exercise 9.](ch01/s05/GTM026-ch01-s05-ex09.markdown) — Solved
+- [Chapter 1, Section 5, Exercise 10.](ch01/s05/GTM026-ch01-s05-ex10.markdown) — Solved
+- [Chapter 1, Section 5, Exercise 11.](ch01/s05/GTM026-ch01-s05-ex11.markdown) — Solved
+- [Chapter 1, Section 5, Exercise 12.](ch01/s05/GTM026-ch01-s05-ex12.markdown) — Solved
+- [Chapter 1, Section 5, Exercise 13.](ch01/s05/GTM026-ch01-s05-ex13.markdown) — Solved
+- [Chapter 1, Section 5, Exercise 14.](ch01/s05/GTM026-ch01-s05-ex14.markdown) — Solved
+- [Chapter 1, Section 5, Exercise 15.](ch01/s05/GTM026-ch01-s05-ex15.markdown) — Solved
+- [Chapter 1, Section 5, Exercise 16.](ch01/s05/GTM026-ch01-s05-ex16.markdown) — Solved
+- [Chapter 1, Section 5, Exercise 17.](ch01/s05/GTM026-ch01-s05-ex17.markdown) — Solved
+- [Chapter 1, Section 5, Exercise 18.](ch01/s05/GTM026-ch01-s05-ex18.markdown) — Solved
+- [Chapter 1, Section 5, Exercise 19.](ch01/s05/GTM026-ch01-s05-ex19.markdown) — Solved
+- [Chapter 1, Section 5, Exercise 20.](ch01/s05/GTM026-ch01-s05-ex20.markdown) — Solved
+- [Chapter 1, Section 5, Exercise 21.](ch01/s05/GTM026-ch01-s05-ex21.markdown) — Solved
+- [Chapter 1, Section 5, Exercise 22.](ch01/s05/GTM026-ch01-s05-ex22.markdown) — Solved
+- [Chapter 1, Section 5, Exercise 23.](ch01/s05/GTM026-ch01-s05-ex23.markdown) — Solved
+- [Chapter 1, Section 5, Exercise 24.](ch01/s05/GTM026-ch01-s05-ex24.markdown) — Solved
+- [Chapter 1, Primer on Set Theory, Exercise A.](ch01/s06/GTM026-ch01-s06-exa.markdown) — Solved
+- [Chapter 1, Primer on Set Theory, Exercise B.](ch01/s06/GTM026-ch01-s06-exb.markdown) — Solved
+- [Chapter 1, Primer on Set Theory, Exercise C.](ch01/s06/GTM026-ch01-s06-exc.markdown) — Solved
+- [Chapter 1, Primer on Set Theory, Exercise D.](ch01/s06/GTM026-ch01-s06-exd.markdown) — Solved
+- [Chapter 1, Primer on Set Theory, Exercise E.](ch01/s06/GTM026-ch01-s06-exe.markdown) — Solved
+- [Chapter 1, Primer on Set Theory, Exercise F.](ch01/s06/GTM026-ch01-s06-exf.markdown) — Solved
+- [Chapter 2, Section 1, (1.38)](ch02/s01/GTM026-ch02-s01-embedded-1-38.markdown) — Solved
+- [Chapter 2, Section 1, (1.51)](ch02/s01/GTM026-ch02-s01-embedded-1-51.markdown) — Solved
+- [Chapter 2, Section 1, 1.60 Proposition.](ch02/s01/GTM026-ch02-s01-embedded-1-60.markdown) — Solved
+- [Chapter 2, Section 1, 1.68 Inverse Images.](ch02/s01/GTM026-ch02-s01-embedded-1-68.markdown) — Solved
+- [Chapter 2, Section 1, Exercise 1.](ch02/s01/GTM026-ch02-s01-ex01.markdown) — Solved
+- [Chapter 2, Section 1, Exercise 2.](ch02/s01/GTM026-ch02-s01-ex02.markdown) — Solved
+- [Chapter 2, Section 1, Exercise 3.](ch02/s01/GTM026-ch02-s01-ex03.markdown) — Solved
+- [Chapter 2, Section 1, Exercise 4.](ch02/s01/GTM026-ch02-s01-ex04.markdown) — Solved
+- [Chapter 2, Section 1, Exercise 5.](ch02/s01/GTM026-ch02-s01-ex05.markdown) — Solved
+- [Chapter 2, Section 1, Exercise 6.](ch02/s01/GTM026-ch02-s01-ex06.markdown) — Solved
+- [Chapter 2, Section 1, Exercise 7.](ch02/s01/GTM026-ch02-s01-ex07.markdown) — Solved
+- [Chapter 2, Section 1, Exercise 8.](ch02/s01/GTM026-ch02-s01-ex08.markdown) — Solved
+- [Chapter 2, Section 1, Exercise 9.](ch02/s01/GTM026-ch02-s01-ex09.markdown) — Solved
+- [Chapter 2, Section 1, Exercise 10.](ch02/s01/GTM026-ch02-s01-ex10.markdown) — Solved
+- [Chapter 2, Section 1, Exercise 11.](ch02/s01/GTM026-ch02-s01-ex11.markdown) — Solved
+- [Chapter 2, Section 1, Exercise 12.](ch02/s01/GTM026-ch02-s01-ex12.markdown) — Solved
+- [Chapter 2, Section 1, Exercise 13.](ch02/s01/GTM026-ch02-s01-ex13.markdown) — Solved
+- [Chapter 2, Section 1, Exercise 14.](ch02/s01/GTM026-ch02-s01-ex14.markdown) — Solved
+- [Chapter 2, Section 1, Exercise 15.](ch02/s01/GTM026-ch02-s01-ex15.markdown) — Solved
+- [Chapter 2, Section 1, Exercise 16.](ch02/s01/GTM026-ch02-s01-ex16.markdown) — Solved
+- [Chapter 2, Section 1, Exercise 17.](ch02/s01/GTM026-ch02-s01-ex17.markdown) — Solved
+- [Chapter 2, Section 1, Exercise 18.](ch02/s01/GTM026-ch02-s01-ex18.markdown) — Solved
+- [Chapter 2, Section 1, Exercise 19.](ch02/s01/GTM026-ch02-s01-ex19.markdown) — Partial
+- [Chapter 2, Section 1, Exercise 20.](ch02/s01/GTM026-ch02-s01-ex20.markdown) — Solved
+- [Chapter 2, Section 1, Exercise 21.](ch02/s01/GTM026-ch02-s01-ex21.markdown) — Solved
+- [Chapter 2, Section 1, Exercise 22.](ch02/s01/GTM026-ch02-s01-ex22.markdown) — Solved
+- [Chapter 2, Section 1, Exercise 23.](ch02/s01/GTM026-ch02-s01-ex23.markdown) — Solved
+- [Chapter 2, Section 1, Exercise 24.](ch02/s01/GTM026-ch02-s01-ex24.markdown) — Solved
+- [Chapter 2, Section 1, Exercise 25.](ch02/s01/GTM026-ch02-s01-ex25.markdown) — Solved
+- [Chapter 2, Section 1, Exercise 26.](ch02/s01/GTM026-ch02-s01-ex26.markdown) — Solved
+- [Chapter 2, Section 1, Exercise 27.](ch02/s01/GTM026-ch02-s01-ex27.markdown) — Solved
+- [Chapter 2, Section 2, 2.2 and 1.4.14](ch02/s02/GTM026-ch02-s02-embedded-2-02.markdown) — Solved
+- [Chapter 2, Section 2, 2.28 Example (J. R. Isbell).](ch02/s02/GTM026-ch02-s02-embedded-2-28.markdown) — Solved
+- [Chapter 2, Section 2, 2.31 The Godement Calculus.](ch02/s02/GTM026-ch02-s02-embedded-2-31.markdown) — Solved
+- [Chapter 2, Section 2, Exercise 1.](ch02/s02/GTM026-ch02-s02-ex01.markdown) — Solved
+- [Chapter 2, Section 2, Exercise 2.](ch02/s02/GTM026-ch02-s02-ex02.markdown) — Solved
+- [Chapter 2, Section 2, Exercise 3.](ch02/s02/GTM026-ch02-s02-ex03.markdown) — Solved
+- [Chapter 2, Section 2, Exercise 4.](ch02/s02/GTM026-ch02-s02-ex04.markdown) — Solved
+- [Chapter 2, Section 2, Exercise 5.](ch02/s02/GTM026-ch02-s02-ex05.markdown) — Solved
+- [Chapter 2, Section 2, Exercise 6.](ch02/s02/GTM026-ch02-s02-ex06.markdown) — Solved
+- [Chapter 2, Section 2, Exercise 7.](ch02/s02/GTM026-ch02-s02-ex07.markdown) — Solved
+- [Chapter 2, Section 2, Exercise 8.](ch02/s02/GTM026-ch02-s02-ex08.markdown) — Solved
+- [Chapter 2, Section 2, Exercise 9.](ch02/s02/GTM026-ch02-s02-ex09.markdown) — Solved
+- [Chapter 2, Section 2, Exercise 10.](ch02/s02/GTM026-ch02-s02-ex10.markdown) — Solved
+- [Chapter 2, Section 2, Exercise 11.](ch02/s02/GTM026-ch02-s02-ex11.markdown) — Solved
+- [Chapter 2, Section 2, Exercise 12.](ch02/s02/GTM026-ch02-s02-ex12.markdown) — Solved
+- [Chapter 2, Section 2, Exercise 13.](ch02/s02/GTM026-ch02-s02-ex13.markdown) — Solved
+- [Chapter 2, Section 2, Exercise 14.](ch02/s02/GTM026-ch02-s02-ex14.markdown) — Solved
+- [Chapter 2, Section 2, Exercise 15.](ch02/s02/GTM026-ch02-s02-ex15.markdown) — Solved
+- [Chapter 2, Section 2, Exercise 16.](ch02/s02/GTM026-ch02-s02-ex16.markdown) — Solved
+- [Chapter 2, Section 2, Exercise 17.](ch02/s02/GTM026-ch02-s02-ex17.markdown) — Solved
+- [Chapter 2, Section 2, Exercise 18.](ch02/s02/GTM026-ch02-s02-ex18.markdown) — Solved
+- [Chapter 2, Section 2, Exercise 19.](ch02/s02/GTM026-ch02-s02-ex19.markdown) — Solved
+- [Chapter 2, Section 2, Exercise 20.](ch02/s02/GTM026-ch02-s02-ex20.markdown) — Solved
+- [Chapter 2, Section 2, Exercise 21.](ch02/s02/GTM026-ch02-s02-ex21.markdown) — Solved
+- [Chapter 2, Section 2, Exercise 22.](ch02/s02/GTM026-ch02-s02-ex22.markdown) — Solved
+- [Chapter 2, Section 2, Exercise 23.](ch02/s02/GTM026-ch02-s02-ex23.markdown) — Solved
+- [Chapter 2, Section 3, 3.4 Antisymmetrization Theorem.](ch02/s03/GTM026-ch02-s03-embedded-3-04.markdown) — Solved
+- [Chapter 2, Section 3, 3.5 Structural Reflection Theorem. (construction)](ch02/s03/GTM026-ch02-s03-embedded-3-05-construction.markdown) — Solved
+- [Chapter 2, Section 3, 3.5 Structural Reflection Theorem. (2)](ch02/s03/GTM026-ch02-s03-embedded-3-05-factorization.markdown) — Solved
+- [Chapter 2, Section 3, 3.7 Constructions in Struct(K).](ch02/s03/GTM026-ch02-s03-embedded-3-07.markdown) — Solved
+- [Chapter 2, Section 3, Exercise 1.](ch02/s03/GTM026-ch02-s03-ex01.markdown) — Solved
+- [Chapter 2, Section 3, Exercise 2.](ch02/s03/GTM026-ch02-s03-ex02.markdown) — Solved
+- [Chapter 2, Section 3, Exercise 3.](ch02/s03/GTM026-ch02-s03-ex03.markdown) — Solved
+- [Chapter 2, Section 3, Exercise 4.](ch02/s03/GTM026-ch02-s03-ex04.markdown) — Solved
+- [Chapter 2, Section 3, Exercise 5.](ch02/s03/GTM026-ch02-s03-ex05.markdown) — Solved
+- [Chapter 2, Section 3, Exercise 6.](ch02/s03/GTM026-ch02-s03-ex06.markdown) — Solved
+- [Chapter 2, Section 3, Exercise 7.](ch02/s03/GTM026-ch02-s03-ex07.markdown) — Solved
+- [Chapter 2, Section 3, Exercise 8.](ch02/s03/GTM026-ch02-s03-ex08.markdown) — Solved
+- [Chapter 2, Section 3, Exercise 9.](ch02/s03/GTM026-ch02-s03-ex09.markdown) — Solved
+- [Chapter 2, Section 3, Exercise 10.](ch02/s03/GTM026-ch02-s03-ex10.markdown) — Solved
+- [Chapter 2, Section 3, Exercise 11.](ch02/s03/GTM026-ch02-s03-ex11.markdown) — Solved
+- [Chapter 2, Section 3, Exercise 12.](ch02/s03/GTM026-ch02-s03-ex12.markdown) — Solved
+- [Chapter 2, Section 3, Exercise 13.](ch02/s03/GTM026-ch02-s03-ex13.markdown) — Solved
+- [Chapter 2, Section 3, Exercise 14.](ch02/s03/GTM026-ch02-s03-ex14.markdown) — Solved
+- [Chapter 2, Section 3, Exercise 15.](ch02/s03/GTM026-ch02-s03-ex15.markdown) — Solved
+- [Chapter 3, Section 1, 1.10 Lemma.](ch03/s01/GTM026-ch03-s01-embedded-1-10.markdown) — Solved
+- [Chapter 3, Section 1, 1.18 Proposition.](ch03/s01/GTM026-ch03-s01-embedded-1-18.markdown) — Solved
+- [Chapter 3, Section 1, 1.23 Compact Abelian Groups.](ch03/s01/GTM026-ch03-s01-embedded-1-23.markdown) — Solved
+- [Chapter 3, Section 1, 1.27 Theorem. The finitary case](ch03/s01/GTM026-ch03-s01-embedded-1-27.markdown) — Solved
+- [Chapter 3, Section 1, 1.37 Countable Algebras.](ch03/s01/GTM026-ch03-s01-embedded-1-37.markdown) — Solved
+- [Chapter 3, Section 1, Semigroup examples before 1.11](ch03/s01/GTM026-ch03-s01-embedded-semigroups.markdown) — Solved
+- [Chapter 3, Section 1, Exercise 1.](ch03/s01/GTM026-ch03-s01-ex01.markdown) — Solved
+- [Chapter 3, Section 1, Exercise 2.](ch03/s01/GTM026-ch03-s01-ex02.markdown) — Solved
+- [Chapter 3, Section 1, Exercise 3.](ch03/s01/GTM026-ch03-s01-ex03.markdown) — Solved
+- [Chapter 3, Section 1, Exercise 4.](ch03/s01/GTM026-ch03-s01-ex04.markdown) — Solved
+- [Chapter 3, Section 1, Exercise 5.](ch03/s01/GTM026-ch03-s01-ex05.markdown) — Solved
+- [Chapter 3, Section 1, Exercise 6.](ch03/s01/GTM026-ch03-s01-ex06.markdown) — Solved
+- [Chapter 3, Section 1, Exercise 7.](ch03/s01/GTM026-ch03-s01-ex07.markdown) — Solved
+- [Chapter 3, Section 1, Exercise 8.](ch03/s01/GTM026-ch03-s01-ex08.markdown) — Solved
+- [Chapter 3, Section 1, Exercise 9.](ch03/s01/GTM026-ch03-s01-ex09.markdown) — Solved
+- [Chapter 3, Section 1, Exercise 10.](ch03/s01/GTM026-ch03-s01-ex10.markdown) — Partial
+- [Chapter 3, Section 1, Exercise 11.](ch03/s01/GTM026-ch03-s01-ex11.markdown) — Solved
+- [Chapter 3, Section 1, Exercise 12.](ch03/s01/GTM026-ch03-s01-ex12.markdown) — Solved
+- [Chapter 3, Section 1, Exercise 13.](ch03/s01/GTM026-ch03-s01-ex13.markdown) — Solved
+- [Chapter 3, Section 1, Exercise 14.](ch03/s01/GTM026-ch03-s01-ex14.markdown) — Solved
+- [Chapter 3, Section 1, Exercise 15.](ch03/s01/GTM026-ch03-s01-ex15.markdown) — Solved
+- [Chapter 3, Section 1, Exercise 16.](ch03/s01/GTM026-ch03-s01-ex16.markdown) — Solved
+- [Chapter 3, Section 1, Exercise 17.](ch03/s01/GTM026-ch03-s01-ex17.markdown) — Solved
+- [Chapter 3, Section 1, Exercise 18.](ch03/s01/GTM026-ch03-s01-ex18.markdown) — Solved
+- [Chapter 3, Section 1, Exercise 19.](ch03/s01/GTM026-ch03-s01-ex19.markdown) — Solved
+- [Chapter 3, Section 1, Exercise 20.](ch03/s01/GTM026-ch03-s01-ex20.markdown) — Solved
+- [Chapter 3, Section 1, Exercise 21.](ch03/s01/GTM026-ch03-s01-ex21.markdown) — Solved
+- [Chapter 3, Section 1, Exercise 22.](ch03/s01/GTM026-ch03-s01-ex22.markdown) — Solved
+- [Chapter 3, Section 1, Exercise 23.](ch03/s01/GTM026-ch03-s01-ex23.markdown) — Solved
+- [Chapter 3, Section 1, Exercise 24.](ch03/s01/GTM026-ch03-s01-ex24.markdown) — Solved
+- [Chapter 3, Section 2, (2.2) Cartesian monoidal axioms](ch03/s02/GTM026-ch03-s02-embedded-2-2.markdown) — Solved
+- [Chapter 3, Section 2, 2.6 Theories as Monoids.](ch03/s02/GTM026-ch03-s02-embedded-2-6.markdown) — Solved
+- [Chapter 3, Section 2, Associativity isomorphism](ch03/s02/GTM026-ch03-s02-embedded-associativity.markdown) — Solved
+- [Chapter 3, Section 2, Exercise 1.](ch03/s02/GTM026-ch03-s02-ex01.markdown) — Solved
+- [Chapter 3, Section 2, Exercise 2.](ch03/s02/GTM026-ch03-s02-ex02.markdown) — Solved
+- [Chapter 3, Section 2, Exercise 3.](ch03/s02/GTM026-ch03-s02-ex03.markdown) — Solved
+- [Chapter 3, Section 2, Exercise 4.](ch03/s02/GTM026-ch03-s02-ex04.markdown) — Solved
+- [Chapter 3, Section 2, Exercise 5.](ch03/s02/GTM026-ch03-s02-ex05.markdown) — Solved
+- [Chapter 3, Section 2, Exercise 6.](ch03/s02/GTM026-ch03-s02-ex06.markdown) — Solved
+- [Chapter 3, Section 2, Exercise 7.](ch03/s02/GTM026-ch03-s02-ex07.markdown) — Solved
+- [Chapter 3, Section 2, Exercise 8.](ch03/s02/GTM026-ch03-s02-ex08.markdown) — Solved
+- [Chapter 3, Section 2, Exercise 9.](ch03/s02/GTM026-ch03-s02-ex09.markdown) — Solved
+- [Chapter 3, Section 2, Exercise 10.](ch03/s02/GTM026-ch03-s02-ex10.markdown) — Solved
+- [Chapter 3, Section 2, Exercise 11.](ch03/s02/GTM026-ch03-s02-ex11.markdown) — Solved
+- [Chapter 3, Section 2, Exercise 12.](ch03/s02/GTM026-ch03-s02-ex12.markdown) — Solved
+- [Chapter 3, Section 2, Exercise 13.](ch03/s02/GTM026-ch03-s02-ex13.markdown) — Solved
+- [Chapter 3, Section 2, Exercise 14.](ch03/s02/GTM026-ch03-s02-ex14.markdown) — Solved
+- [Chapter 3, Section 2, Exercise 15.](ch03/s02/GTM026-ch03-s02-ex15.markdown) — Solved
+- [Chapter 3, Section 2, Exercise 16.](ch03/s02/GTM026-ch03-s02-ex16.markdown) — Solved
+- [Chapter 3, Section 2, Exercise 17.](ch03/s02/GTM026-ch03-s02-ex17.markdown) — Solved
+- [Chapter 3, Section 2, Exercise 18.](ch03/s02/GTM026-ch03-s02-ex18.markdown) — Solved
+- [Chapter 3, Section 2, Exercise 19.](ch03/s02/GTM026-ch03-s02-ex19.markdown) — Solved
+- [Chapter 3, Section 2, Exercise 20.](ch03/s02/GTM026-ch03-s02-ex20.markdown) — Solved
+- [Chapter 3, Section 3, Exercise 1.](ch03/s03/GTM026-ch03-s03-ex01.markdown) — Solved
+- [Chapter 3, Section 3, Exercise 2.](ch03/s03/GTM026-ch03-s03-ex02.markdown) — Solved
+- [Chapter 3, Section 3, Exercise 3.](ch03/s03/GTM026-ch03-s03-ex03.markdown) — Solved
+- [Chapter 3, Section 3, Exercise 4.](ch03/s03/GTM026-ch03-s03-ex04.markdown) — Solved
+- [Chapter 3, Section 3, Exercise 5.](ch03/s03/GTM026-ch03-s03-ex05.markdown) — Solved
+- [Chapter 3, Section 3, Exercise 6.](ch03/s03/GTM026-ch03-s03-ex06.markdown) — Solved
+- [Chapter 3, Section 3, Exercise 7.](ch03/s03/GTM026-ch03-s03-ex07.markdown) — Partial
+- [Chapter 3, Section 3, Exercise 8.](ch03/s03/GTM026-ch03-s03-ex08.markdown) — Solved
+- [Chapter 3, Section 4, 4.16 Proposition.](ch03/s04/GTM026-ch03-s04-embedded-4-16.markdown) — Solved
+- [Chapter 3, Section 4, 4.25 Theorem. Comparison with 1.4.22](ch03/s04/GTM026-ch03-s04-embedded-4-25.markdown) — Solved
+- [Chapter 3, Section 4, 4.8 Hausdorff Spaces.](ch03/s04/GTM026-ch03-s04-embedded-4-8.markdown) — Solved
+- [Chapter 3, Section 4, Exercise 1.](ch03/s04/GTM026-ch03-s04-ex01.markdown) — Solved
+- [Chapter 3, Section 4, Exercise 2.](ch03/s04/GTM026-ch03-s04-ex02.markdown) — Solved
+- [Chapter 3, Section 4, Exercise 3.](ch03/s04/GTM026-ch03-s04-ex03.markdown) — Partial
+- [Chapter 3, Section 4, Exercise 4.](ch03/s04/GTM026-ch03-s04-ex04.markdown) — Solved
+- [Chapter 3, Section 4, Exercise 5.](ch03/s04/GTM026-ch03-s04-ex05.markdown) — Solved
+- [Chapter 3, Section 4, Exercise 6.](ch03/s04/GTM026-ch03-s04-ex06.markdown) — Solved
+- [Chapter 3, Section 4, Exercise 7.](ch03/s04/GTM026-ch03-s04-ex07.markdown) — Solved
+- [Chapter 3, Section 4, Exercise 8.](ch03/s04/GTM026-ch03-s04-ex08.markdown) — Solved
+- [Chapter 3, Section 5, Exercise 1.](ch03/s05/GTM026-ch03-s05-ex01.markdown) — Solved
+- [Chapter 3, Section 5, Exercise 2.](ch03/s05/GTM026-ch03-s05-ex02.markdown) — Solved
+- [Chapter 3, Section 5, Exercise 3.](ch03/s05/GTM026-ch03-s05-ex03.markdown) — Solved
+- [Chapter 3, Section 5, Exercise 4.](ch03/s05/GTM026-ch03-s05-ex04.markdown) — Solved
+- [Chapter 3, Section 5, Exercise 5.](ch03/s05/GTM026-ch03-s05-ex05.markdown) — Solved
+- [Chapter 3, Section 5, Exercise 6.](ch03/s05/GTM026-ch03-s05-ex06.markdown) — Solved
+- [Chapter 3, Section 5, Exercise 7.](ch03/s05/GTM026-ch03-s05-ex07.markdown) — Solved
+- [Chapter 3, Section 5, Exercise 8.](ch03/s05/GTM026-ch03-s05-ex08.markdown) — Solved
+- [Chapter 3, Section 5, Exercise 9.](ch03/s05/GTM026-ch03-s05-ex09.markdown) — Solved
+- [Chapter 3, Section 5, Exercise 10.](ch03/s05/GTM026-ch03-s05-ex10.markdown) — Solved
+- [Chapter 3, Section 5, Exercise 11.](ch03/s05/GTM026-ch03-s05-ex11.markdown) — Solved
+- [Chapter 3, Section 6, 6.24 Proposition.](ch03/s06/GTM026-ch03-s06-embedded-6-24.markdown) — Solved
+- [Chapter 3, Section 6, 6.25 Lack of Completely Commutative Lattices.](ch03/s06/GTM026-ch03-s06-embedded-6-25.markdown) — Solved
+- [Chapter 3, Section 6, 6.3 Bimodules.](ch03/s06/GTM026-ch03-s06-embedded-6-3.markdown) — Solved
+- [Chapter 3, Section 6, 6.6 Compact Compact Spaces, 1.](ch03/s06/GTM026-ch03-s06-embedded-6-6-1.markdown) — Solved
+- [Chapter 3, Section 6, 6.6 Compact Compact Spaces, 2.](ch03/s06/GTM026-ch03-s06-embedded-6-6-2.markdown) — Solved
+- [Chapter 3, Section 6, Exercise 1.](ch03/s06/GTM026-ch03-s06-ex01.markdown) — Solved
+- [Chapter 3, Section 6, Exercise 2.](ch03/s06/GTM026-ch03-s06-ex02.markdown) — Solved
+- [Chapter 3, Section 6, Exercise 3.](ch03/s06/GTM026-ch03-s06-ex03.markdown) — Solved
+- [Chapter 3, Section 6, Exercise 4.](ch03/s06/GTM026-ch03-s06-ex04.markdown) — Solved
+- [Chapter 3, Section 6, Exercise 5.](ch03/s06/GTM026-ch03-s06-ex05.markdown) — Solved
+- [Chapter 3, Section 6, Exercise 6.](ch03/s06/GTM026-ch03-s06-ex06.markdown) — Solved
+- [Chapter 3, Section 6, Exercise 7.](ch03/s06/GTM026-ch03-s06-ex07.markdown) — Solved
+- [Chapter 3, Section 6, Exercise 8.](ch03/s06/GTM026-ch03-s06-ex08.markdown) — Solved
+- [Chapter 3, Section 6, Exercise 9.](ch03/s06/GTM026-ch03-s06-ex09.markdown) — Solved
+- [Chapter 3, Section 6, Exercise 10.](ch03/s06/GTM026-ch03-s06-ex10.markdown) — Solved
+- [Chapter 3, Section 6, Exercise 11.](ch03/s06/GTM026-ch03-s06-ex11.markdown) — Solved
+- [Chapter 3, Section 6, Exercise 12.](ch03/s06/GTM026-ch03-s06-ex12.markdown) — Solved
+- [Chapter 3, Section 6, Exercise 13.](ch03/s06/GTM026-ch03-s06-ex13.markdown) — Solved
+- [Chapter 3, Section 6, Exercise 14.](ch03/s06/GTM026-ch03-s06-ex14.markdown) — Solved
+- [Chapter 3, Section 7, Notes on Theorem 7.7](ch03/s07/GTM026-ch03-s07-embedded-notes-7-7.markdown) — Solved
+- [Chapter 3, Section 7, Exercise 1.](ch03/s07/GTM026-ch03-s07-ex01.markdown) — Solved
+- [Chapter 3, Section 7, Exercise 2.](ch03/s07/GTM026-ch03-s07-ex02.markdown) — Solved
+- [Chapter 3, Section 7, Exercise 3.](ch03/s07/GTM026-ch03-s07-ex03.markdown) — Solved
+- [Chapter 3, Section 7, Exercise 4.](ch03/s07/GTM026-ch03-s07-ex04.markdown) — Solved
+- [Chapter 3, Section 7, Exercise 5.](ch03/s07/GTM026-ch03-s07-ex05.markdown) — Solved
+- [Chapter 3, Section 7, Exercise 6.](ch03/s07/GTM026-ch03-s07-ex06.markdown) — Solved
+- [Chapter 3, Section 7, Exercise 7.](ch03/s07/GTM026-ch03-s07-ex07.markdown) — Solved
+- [Chapter 3, Section 7, Exercise 8.](ch03/s07/GTM026-ch03-s07-ex08.markdown) — Solved
+- [Chapter 3, Section 7, Exercise 9.](ch03/s07/GTM026-ch03-s07-ex09.markdown) — Solved
+- [Chapter 3, Section 7, Exercise 10.](ch03/s07/GTM026-ch03-s07-ex10.markdown) — Solved
+- [Chapter 3, Section 7, Exercise 11.](ch03/s07/GTM026-ch03-s07-ex11.markdown) — Solved
+- [Chapter 4, Section 1, 1.19 Distal Transformation Groups.](ch04/s01/GTM026-ch04-s01-embedded-1-19.markdown) — Solved
+- [Chapter 4, Section 1, Exercise 1.](ch04/s01/GTM026-ch04-s01-ex01.markdown) — Solved
+- [Chapter 4, Section 1, Exercise 2.](ch04/s01/GTM026-ch04-s01-ex02.markdown) — Solved
+- [Chapter 4, Section 1, Exercise 3.](ch04/s01/GTM026-ch04-s01-ex03.markdown) — Solved
+- [Chapter 4, Section 1, Exercise 4.](ch04/s01/GTM026-ch04-s01-ex04.markdown) — Solved
+- [Chapter 4, Section 1, Exercise 5.](ch04/s01/GTM026-ch04-s01-ex05.markdown) — Solved
+- [Chapter 4, Section 1, Exercise 6.](ch04/s01/GTM026-ch04-s01-ex06.markdown) — Solved
+- [Chapter 4, Section 1, Exercise 7.](ch04/s01/GTM026-ch04-s01-ex07.markdown) — Solved
+- [Chapter 4, Section 1, Exercise 8.](ch04/s01/GTM026-ch04-s01-ex08.markdown) — Solved
+- [Chapter 4, Section 1, Exercise 9.](ch04/s01/GTM026-ch04-s01-ex09.markdown) — Solved
+- [Chapter 4, Section 1, Exercise 10.](ch04/s01/GTM026-ch04-s01-ex10.markdown) — Solved
+- [Chapter 4, Section 2, 2.18 Minimal Realization Theorem.](ch04/s02/GTM026-ch04-s02-embedded-2-18.markdown) — Solved
+- [Chapter 4, Section 2, 2.3 Input Processes and Output Processes.](ch04/s02/GTM026-ch04-s02-embedded-2-3.markdown) — Solved
+- [Chapter 4, Section 2, Exercise 1.](ch04/s02/GTM026-ch04-s02-ex01.markdown) — Solved
+- [Chapter 4, Section 2, Exercise 2.](ch04/s02/GTM026-ch04-s02-ex02.markdown) — Solved
+- [Chapter 4, Section 2, Exercise 3.](ch04/s02/GTM026-ch04-s02-ex03.markdown) — Solved
+- [Chapter 4, Section 2, Exercise 4.](ch04/s02/GTM026-ch04-s02-ex04.markdown) — Solved
+- [Chapter 4, Section 2, Exercise 5.](ch04/s02/GTM026-ch04-s02-ex05.markdown) — Solved
+- [Chapter 4, Section 2, Exercise 6.](ch04/s02/GTM026-ch04-s02-ex06.markdown) — Solved
+- [Chapter 4, Section 2, Exercise 7.](ch04/s02/GTM026-ch04-s02-ex07.markdown) — Solved
+- [Chapter 4, Section 2, Exercise 8.](ch04/s02/GTM026-ch04-s02-ex08.markdown) — Solved
+- [Chapter 4, Section 2, Exercise 9.](ch04/s02/GTM026-ch04-s02-ex09.markdown) — Solved
+- [Chapter 4, Section 2, Exercise 10.](ch04/s02/GTM026-ch04-s02-ex10.markdown) — Solved
+- [Chapter 4, Section 2, Exercise 11.](ch04/s02/GTM026-ch04-s02-ex11.markdown) — Solved
+- [Chapter 4, Section 3, 3.10 A Probabilistic System.](ch04/s03/GTM026-ch04-s03-embedded-3-10.markdown) — Solved
+- [Chapter 4, Section 3, 3.23 Proposition.](ch04/s03/GTM026-ch04-s03-embedded-3-23.markdown) — Solved
+- [Chapter 4, Section 3, 3.31 Example. Minimality](ch04/s03/GTM026-ch04-s03-embedded-3-31-minimal.markdown) — Solved
+- [Chapter 4, Section 3, 3.31 Example. Union calculation](ch04/s03/GTM026-ch04-s03-embedded-3-31-union.markdown) — Solved
+- [Chapter 4, Section 3, (3.5)](ch04/s03/GTM026-ch04-s03-embedded-3-5.markdown) — Solved
+- [Chapter 4, Section 3, 3.8 Example.](ch04/s03/GTM026-ch04-s03-embedded-3-8.markdown) — Solved
+- [Chapter 4, Section 3, 3.9 Fuzzy Systems.](ch04/s03/GTM026-ch04-s03-embedded-3-9.markdown) — Solved
+- [Chapter 4, Section 3, Exercise 1.](ch04/s03/GTM026-ch04-s03-ex01.markdown) — Solved
+- [Chapter 4, Section 3, Exercise 2.](ch04/s03/GTM026-ch04-s03-ex02.markdown) — Solved
+- [Chapter 4, Section 3, Exercise 3.](ch04/s03/GTM026-ch04-s03-ex03.markdown) — Solved
+- [Chapter 4, Section 3, Exercise 4.](ch04/s03/GTM026-ch04-s03-ex04.markdown) — Solved
+- [Chapter 4, Section 3, Exercise 5.](ch04/s03/GTM026-ch04-s03-ex05.markdown) — Solved
+- [Chapter 4, Section 3, Exercise 6.](ch04/s03/GTM026-ch04-s03-ex06.markdown) — Partial
+- [Chapter 4, Section 3, Exercise 7.](ch04/s03/GTM026-ch04-s03-ex07.markdown) — Solved
+- [Chapter 4, Section 3, Exercise 8.](ch04/s03/GTM026-ch04-s03-ex08.markdown) — Solved
+- [Chapter 4, Section 3, Exercise 9.](ch04/s03/GTM026-ch04-s03-ex09.markdown) — Solved
+- [Chapter 4, Section 3, Exercise 10.](ch04/s03/GTM026-ch04-s03-ex10.markdown) — Solved
+- [Chapter 4, Section 3, Exercise 11.](ch04/s03/GTM026-ch04-s03-ex11.markdown) — Solved
+- [Chapter 4, Section 3, Exercise 12.](ch04/s03/GTM026-ch04-s03-ex12.markdown) — Solved

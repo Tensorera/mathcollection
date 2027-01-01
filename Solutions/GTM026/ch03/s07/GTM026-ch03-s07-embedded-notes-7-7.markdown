@@ -1,0 +1,11 @@
+# Chapter 3, Section 7, Notes on Theorem 7.7
+
+**Label:** Theorem 7.7
+
+[Source, line 4](../../../../ConvertedLatex%28EN%29/GTM026/chapters/ch03-s08-notes-for-section-7.tex#L4)
+
+**Status:** Solved
+
+The proof of [7.7](../../../../ConvertedLatex%28EN%29/GTM026/chapters/ch03-s07-colimits.tex#L62) does not need quasi-colimits of **every** diagram of the specified shape in the base when constructing the colimit of a particular $D$. In fact it suffices to have a quasi-colimit of $UD$. Let its legs be $t_i:UD_i\to K$. For an arbitrary structured cocone $p_i:D_i\to A$, choose $v:K\to UA$ factoring all its underlying legs. Extend $v$ freely to $v^\#:FK\to A$, and factor the underlying arrow as $me$ with $e\in E,m\in M$. Lift $m$ initially as in hypothesis 3. The maps $e\eta_Kt_i$ are admissible by initiality since their composites with $m$ are $Up_i$, and form a cocone by monicity of $m$. Thus the earlier step factoring the individual $p_i$ and forming a diagram of their images can be omitted. Even a weak coproduct of the underlying family supplies the required quasi-colimit.
+
+One size qualification is important for the printed theorem. The claim that the resulting structured image ranges over a set follows from co-well-poweredness of the base if the relevant fibres are small, or if the structure of each such quotient is uniquely determined by its underlying quotient. It does not follow merely from initiality of a varying $m$. Without any such size control the literal theorem fails. Take the terminal base with its unique image system. Use as structured category the ordered class consisting of a bottom, two incomparable elements $a,b$ above it, and all ordinals ordered in reverse above both, with ordinal zero as top. Every small meet exists: for a nonempty set of ordinals use their ordinal supremum, and the inclusion of $a,b$ reduces the meet to the corresponding lower element or bottom. The empty meet is top. The forgetful functor has a left adjoint selecting bottom and the optimal lift of an identity into any specified object is that object itself. The base has all colimits, but $a,b$ have no join because the ordinals have no largest ordinal. Thus the simplified proof above requires the same size qualification at its solution-set step, consistent with the distinction between arbitrary and small fibres in Chapter 2.
