@@ -26,6 +26,7 @@ Worked solutions to exercises of the volumes in this repository. They are origin
 | [GTM020](GTM020/README.md) | Fibre Bundles | 67 | 62 | 4 | 0 | 1 | — |
 | [GTM021](GTM021/README.md) | Linear Algebraic Groups | 262 | 262 | 0 | 0 | 0 | — |
 | [GTM022](GTM022/README.md) | An Algebraic Introduction to Mathematical Logic | 181 | 181 | 0 | 0 | 0 | — |
+| [GTM023](GTM023/README.md) | Linear Algebra | 488 | 487 | 0 | 1 | 0 | — |
 | [GTM024](GTM024/README.md) | Geometric Functional Analysis and its Applications | 221 | 221 | 0 | 0 | 0 | — |
 | [GTM025](GTM025/README.md) | Real and Abstract Analysis | 387 | 386 | 1 | 0 | 0 | — |
 | [GTM027](GTM027/README.md) | General Topology | 158 | 158 | 0 | 0 | 0 | — |
@@ -79,7 +80,7 @@ Worked solutions to exercises of the volumes in this repository. They are origin
 | [GTM284](GTM284/README.md) | Spectral Theory | 72 | 72 | 0 | 0 | 0 | [17](GTM284/CORRECTIONS.md) |
 | [GTM294](GTM294/README.md) | Partial Differential Equations | 131 | 129 | 2 | 0 | 0 | — |
 | [GTM295](GTM295/README.md) | Measure Theory, Probability, and Stochastic Processes | 166 | 166 | 0 | 0 | 0 | — |
-| **Total** | | 12107 | 12023 | 64 | 0 | 20 | 159 |
+| **Total** | | 12595 | 12510 | 64 | 1 | 20 | 159 |
 
 [Alternative solutions](../SolutionVariants/) are listed separately and excluded from these totals.
 
