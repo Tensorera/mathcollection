@@ -83,6 +83,7 @@ Worked solutions to exercises of the volumes in this repository. They are origin
 | [GTM077](GTM077/README.md) | Lectures on the Theory of Algebraic Numbers | 16 | 16 | 0 | 0 | 0 | — |
 | [GTM078](GTM078/README.md) | A Course in Universal Algebra | 385 | 375 | 9 | 1 | 0 | — |
 | [GTM079](GTM079/README.md) | An Introduction to Ergodic Theory | 591 | 528 | 63 | 0 | 0 | — |
+| [GTM080](GTM080/README.md) | A Course in the Theory of Groups | 906 | 901 | 5 | 0 | 0 | — |
 | [GTM081](GTM081/README.md) | Lectures on Riemann Surfaces | 105 | 105 | 0 | 0 | 0 | — |
 | [GTM082](GTM082/README.md) | Differential Forms in Algebraic Topology | 87 | 87 | 0 | 0 | 0 | [3](GTM082/CORRECTIONS.md) |
 | [GTM083](GTM083/README.md) | Introduction to Cyclotomic Fields | 125 | 125 | 0 | 0 | 0 | — |
@@ -119,7 +120,7 @@ Worked solutions to exercises of the volumes in this repository. They are origin
 | [GTM284](GTM284/README.md) | Spectral Theory | 72 | 72 | 0 | 0 | 0 | [17](GTM284/CORRECTIONS.md) |
 | [GTM294](GTM294/README.md) | Partial Differential Equations | 131 | 129 | 2 | 0 | 0 | — |
 | [GTM295](GTM295/README.md) | Measure Theory, Probability, and Stochastic Processes | 166 | 166 | 0 | 0 | 0 | — |
-| **Total** | | 26043 | 25808 | 213 | 2 | 20 | 159 |
+| **Total** | | 26949 | 26709 | 218 | 2 | 20 | 159 |
 
 [Alternative solutions](../SolutionVariants/) are listed separately and excluded from these totals.
 

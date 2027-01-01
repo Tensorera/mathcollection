@@ -1,0 +1,912 @@
+# GTM080 — A Course in the Theory of Groups
+
+906 recorded items; 901 Solved, 5 Partial, 0 Not solved, 0 No problem posed. Statuses are author assessments.
+
+All identified exercises attempted.
+
+- [Exercise 1.1.1](ch01/s01/GTM080-ch01-s01-ex01.markdown) — Solved
+- [Exercise 1.1.2](ch01/s01/GTM080-ch01-s01-ex02.markdown) — Solved
+- [Exercise 1.1.3](ch01/s01/GTM080-ch01-s01-ex03.markdown) — Solved
+- [Exercise 1.1.4](ch01/s01/GTM080-ch01-s01-ex04.markdown) — Solved
+- [Exercise 1.1.5](ch01/s01/GTM080-ch01-s01-ex05.markdown) — Solved
+- [Isomorphism](ch01/s01/GTM080-ch01-s01-isomorphism.markdown) — Solved
+- [Exercise 1.2.1](ch01/s02/GTM080-ch01-s02-ex01.markdown) — Solved
+- [Exercise 1.2.2](ch01/s02/GTM080-ch01-s02-ex02.markdown) — Solved
+- [Exercise 1.2.3](ch01/s02/GTM080-ch01-s02-ex03.markdown) — Solved
+- [Exercise 1.2.4](ch01/s02/GTM080-ch01-s02-ex04.markdown) — Solved
+- [Exercise 1.2.5](ch01/s02/GTM080-ch01-s02-ex05.markdown) — Solved
+- [Exercise 1.2.6](ch01/s02/GTM080-ch01-s02-ex06.markdown) — Solved
+- [Exercise 1.2.7](ch01/s02/GTM080-ch01-s02-ex07.markdown) — Solved
+- [Exercise 1.2.8](ch01/s02/GTM080-ch01-s02-ex08.markdown) — Solved
+- [Exercise 1.2.9](ch01/s02/GTM080-ch01-s02-ex09.markdown) — Solved
+- [Exercise 1.2.10](ch01/s02/GTM080-ch01-s02-ex10.markdown) — Solved
+- [Exercise 1.2.11](ch01/s02/GTM080-ch01-s02-ex11.markdown) — Solved
+- [(iv) Groups of Isometries](ch01/s02/GTM080-ch01-s02-isometrygroup.markdown) — Solved
+- [(v) Isometries of $E^2$](ch01/s02/GTM080-ch01-s02-planeisometries.markdown) — Solved
+- [(vi) Groups of Permutations](ch01/s02/GTM080-ch01-s02-signature.markdown) — Solved
+- [Normal Closure and Core — core](ch01/s03/GTM080-ch01-s03-core.markdown) — Solved
+- [Double Cosets](ch01/s03/GTM080-ch01-s03-doublecosets.markdown) — Solved
+- [Exercise 1.3.1](ch01/s03/GTM080-ch01-s03-ex01.markdown) — Solved
+- [Exercise 1.3.2](ch01/s03/GTM080-ch01-s03-ex02.markdown) — Solved
+- [Exercise 1.3.3](ch01/s03/GTM080-ch01-s03-ex03.markdown) — Solved
+- [Exercise 1.3.4*](ch01/s03/GTM080-ch01-s03-ex04.markdown) — Solved
+- [Exercise 1.3.5](ch01/s03/GTM080-ch01-s03-ex05.markdown) — Solved
+- [Exercise 1.3.6*](ch01/s03/GTM080-ch01-s03-ex06.markdown) — Solved
+- [Exercise 1.3.7](ch01/s03/GTM080-ch01-s03-ex07.markdown) — Solved
+- [Exercise 1.3.8*](ch01/s03/GTM080-ch01-s03-ex08.markdown) — Solved
+- [Exercise 1.3.9](ch01/s03/GTM080-ch01-s03-ex09.markdown) — Solved
+- [Exercise 1.3.10](ch01/s03/GTM080-ch01-s03-ex10.markdown) — Solved
+- [Exercise 1.3.11](ch01/s03/GTM080-ch01-s03-ex11.markdown) — Solved
+- [Exercise 1.3.12](ch01/s03/GTM080-ch01-s03-ex12.markdown) — Solved
+- [Exercise 1.3.13](ch01/s03/GTM080-ch01-s03-ex13.markdown) — Solved
+- [Exercise 1.3.14](ch01/s03/GTM080-ch01-s03-ex14.markdown) — Solved
+- [Exercise 1.3.15*](ch01/s03/GTM080-ch01-s03-ex15.markdown) — Solved
+- [Exercise 1.3.16*](ch01/s03/GTM080-ch01-s03-ex16.markdown) — Solved
+- [Exercise 1.3.17*](ch01/s03/GTM080-ch01-s03-ex17.markdown) — Solved
+- [Exercise 1.3.18*](ch01/s03/GTM080-ch01-s03-ex18.markdown) — Solved
+- [Exercise 1.3.19](ch01/s03/GTM080-ch01-s03-ex19.markdown) — Solved
+- [Left and Right Cosets](ch01/s03/GTM080-ch01-s03-leftcosets.markdown) — Solved
+- [Normal Closure and Core — normal closure](ch01/s03/GTM080-ch01-s03-normalclosure.markdown) — Solved
+- [Direct Products](ch01/s04/GTM080-ch01-s04-directproducts.markdown) — Solved
+- [Exercise 1.4.1](ch01/s04/GTM080-ch01-s04-ex01.markdown) — Solved
+- [Exercise 1.4.2](ch01/s04/GTM080-ch01-s04-ex02.markdown) — Solved
+- [Exercise 1.4.3*](ch01/s04/GTM080-ch01-s04-ex03.markdown) — Solved
+- [Exercise 1.4.4](ch01/s04/GTM080-ch01-s04-ex04.markdown) — Solved
+- [Exercise 1.4.5](ch01/s04/GTM080-ch01-s04-ex05.markdown) — Solved
+- [Exercise 1.4.6](ch01/s04/GTM080-ch01-s04-ex06.markdown) — Solved
+- [Exercise 1.4.7](ch01/s04/GTM080-ch01-s04-ex07.markdown) — Solved
+- [Exercise 1.4.8](ch01/s04/GTM080-ch01-s04-ex08.markdown) — Solved
+- [Exercise 1.4.9*](ch01/s04/GTM080-ch01-s04-ex09.markdown) — Solved
+- [Exercise 1.4.10*](ch01/s04/GTM080-ch01-s04-ex10.markdown) — Solved
+- [Exercise 1.4.11](ch01/s04/GTM080-ch01-s04-ex11.markdown) — Solved
+- [Exercise 1.4.12](ch01/s04/GTM080-ch01-s04-ex12.markdown) — Solved
+- [Internal Direct Products — component multiplication](ch01/s04/GTM080-ch01-s04-internalproduct.markdown) — Solved
+- [Direct Limits — equivalence relation](ch01/s04/GTM080-ch01-s04-limitequivalence.markdown) — Solved
+- [Direct Limits — group axioms](ch01/s04/GTM080-ch01-s04-limitgroup.markdown) — Solved
+- [1.4.8](ch01/s04/GTM080-ch01-s04-uniqueexpression.markdown) — Solved
+- [1.5. Endomorphisms and Automorphisms — distributive laws](ch01/s05/GTM080-ch01-s05-distributivity.markdown) — Solved
+- [Exercise 1.5.1](ch01/s05/GTM080-ch01-s05-ex01.markdown) — Solved
+- [Exercise 1.5.2](ch01/s05/GTM080-ch01-s05-ex02.markdown) — Solved
+- [Exercise 1.5.3*](ch01/s05/GTM080-ch01-s05-ex03.markdown) — Solved
+- [Exercise 1.5.4](ch01/s05/GTM080-ch01-s05-ex04.markdown) — Solved
+- [Exercise 1.5.5](ch01/s05/GTM080-ch01-s05-ex05.markdown) — Solved
+- [Exercise 1.5.6](ch01/s05/GTM080-ch01-s05-ex06.markdown) — Solved
+- [Exercise 1.5.7](ch01/s05/GTM080-ch01-s05-ex07.markdown) — Solved
+- [Exercise 1.5.8*](ch01/s05/GTM080-ch01-s05-ex08.markdown) — Solved
+- [Exercise 1.5.9](ch01/s05/GTM080-ch01-s05-ex09.markdown) — Solved
+- [Exercise 1.5.10](ch01/s05/GTM080-ch01-s05-ex10.markdown) — Solved
+- [Exercise 1.5.11*](ch01/s05/GTM080-ch01-s05-ex11.markdown) — Solved
+- [Exercise 1.5.12](ch01/s05/GTM080-ch01-s05-ex12.markdown) — Solved
+- [Exercise 1.5.13*](ch01/s05/GTM080-ch01-s05-ex13.markdown) — Solved
+- [Exercise 1.5.14](ch01/s05/GTM080-ch01-s05-ex14.markdown) — Solved
+- [Exercise 1.5.15](ch01/s05/GTM080-ch01-s05-ex15.markdown) — Solved
+- [Exercise 1.5.16*](ch01/s05/GTM080-ch01-s05-ex16.markdown) — Solved
+- [Exercise 1.5.17](ch01/s05/GTM080-ch01-s05-ex17.markdown) — Solved
+- [Exercise 1.5.18](ch01/s05/GTM080-ch01-s05-ex18.markdown) — Solved
+- [Operator Groups — generated Ω-subgroup](ch01/s05/GTM080-ch01-s05-operatorgeneration.markdown) — Solved
+- [Operator Groups — theorems about Ω-groups](ch01/s05/GTM080-ch01-s05-operatortheorems.markdown) — Solved
+- [Semidirect Products — associative law](ch01/s05/GTM080-ch01-s05-semidirect.markdown) — Solved
+- [Exercise 1.6.1](ch01/s06/GTM080-ch01-s06-ex01.markdown) — Solved
+- [Exercise 1.6.2*](ch01/s06/GTM080-ch01-s06-ex02.markdown) — Solved
+- [Exercise 1.6.3](ch01/s06/GTM080-ch01-s06-ex03.markdown) — Solved
+- [Exercise 1.6.4*](ch01/s06/GTM080-ch01-s06-ex04.markdown) — Solved
+- [Exercise 1.6.5](ch01/s06/GTM080-ch01-s06-ex05.markdown) — Solved
+- [Exercise 1.6.6](ch01/s06/GTM080-ch01-s06-ex06.markdown) — Solved
+- [Exercise 1.6.7](ch01/s06/GTM080-ch01-s06-ex07.markdown) — Solved
+- [Exercise 1.6.8](ch01/s06/GTM080-ch01-s06-ex08.markdown) — Solved
+- [Exercise 1.6.9](ch01/s06/GTM080-ch01-s06-ex09.markdown) — Solved
+- [Exercise 1.6.10](ch01/s06/GTM080-ch01-s06-ex10.markdown) — Solved
+- [Exercise 1.6.11](ch01/s06/GTM080-ch01-s06-ex11.markdown) — Solved
+- [Exercise 1.6.12*](ch01/s06/GTM080-ch01-s06-ex12.markdown) — Solved
+- [Exercise 1.6.13*](ch01/s06/GTM080-ch01-s06-ex13.markdown) — Solved
+- [Exercise 1.6.14*](ch01/s06/GTM080-ch01-s06-ex14.markdown) — Solved
+- [Exercise 1.6.15](ch01/s06/GTM080-ch01-s06-ex15.markdown) — Solved
+- [Exercise 1.6.16*](ch01/s06/GTM080-ch01-s06-ex16.markdown) — Solved
+- [Exercise 1.6.17](ch01/s06/GTM080-ch01-s06-ex17.markdown) — Solved
+- [Exercise 1.6.18*](ch01/s06/GTM080-ch01-s06-ex18.markdown) — Solved
+- [Exercise 1.6.19](ch01/s06/GTM080-ch01-s06-ex19.markdown) — Solved
+- [Exercise 1.6.20](ch01/s06/GTM080-ch01-s06-ex20.markdown) — Solved
+- [Permutation Groups and Group Actions — G-equivalence](ch01/s06/GTM080-ch01-s06-gequivalence.markdown) — Solved
+- [Equivalent Permutation Representations — regular representations](ch01/s06/GTM080-ch01-s06-regularity.markdown) — Solved
+- [Similar Permutation Groups — why not?](ch01/s06/GTM080-ch01-s06-similarity.markdown) — Solved
+- [1.6.19 — computation of m₁](ch01/s06/GTM080-ch01-s06-sylowexponent.markdown) — Solved
+- [The Wreath Product of Permutation Groups — inverses and embeddings](ch01/s06/GTM080-ch01-s06-wreathembeddings.markdown) — Solved
+- [Exercise 2.1.1](ch02/s01/GTM080-ch02-s01-ex01.markdown) — Solved
+- [Exercise 2.1.2](ch02/s01/GTM080-ch02-s01-ex02.markdown) — Solved
+- [Exercise 2.1.3](ch02/s01/GTM080-ch02-s01-ex03.markdown) — Solved
+- [Exercise 2.1.4](ch02/s01/GTM080-ch02-s01-ex04.markdown) — Solved
+- [Exercise 2.1.5*](ch02/s01/GTM080-ch02-s01-ex05.markdown) — Solved
+- [Exercise 2.1.6](ch02/s01/GTM080-ch02-s01-ex06.markdown) — Solved
+- [Exercise 2.1.7](ch02/s01/GTM080-ch02-s01-ex07.markdown) — Solved
+- [Exercise 2.1.8](ch02/s01/GTM080-ch02-s01-ex08.markdown) — Solved
+- [Exercise 2.1.9](ch02/s01/GTM080-ch02-s01-ex09.markdown) — Solved
+- [Exercise 2.1.10](ch02/s01/GTM080-ch02-s01-ex10.markdown) — Solved
+- [Two Examples of Free Groups (ii) — linear fractional transformations](ch02/s01/GTM080-ch02-s01-fractionalaction.markdown) — Solved
+- [Two Examples of Free Groups (i) — reduced words](ch02/s01/GTM080-ch02-s01-pingpong.markdown) — Solved
+- [Constructing Free Groups — equivalence relation](ch02/s01/GTM080-ch02-s01-wordequivalence.markdown) — Solved
+- [2.2.2 — adjacent transpositions](ch02/s02/GTM080-ch02-s02-adjacent.markdown) — Solved
+- [Exercise 2.2.1](ch02/s02/GTM080-ch02-s02-ex01.markdown) — Solved
+- [Exercise 2.2.2](ch02/s02/GTM080-ch02-s02-ex02.markdown) — Solved
+- [Exercise 2.2.3](ch02/s02/GTM080-ch02-s02-ex03.markdown) — Solved
+- [Exercise 2.2.4](ch02/s02/GTM080-ch02-s02-ex04.markdown) — Solved
+- [Exercise 2.2.5](ch02/s02/GTM080-ch02-s02-ex05.markdown) — Solved
+- [Exercise 2.2.6](ch02/s02/GTM080-ch02-s02-ex06.markdown) — Solved
+- [Exercise 2.2.7](ch02/s02/GTM080-ch02-s02-ex07.markdown) — Solved
+- [Exercise 2.2.8](ch02/s02/GTM080-ch02-s02-ex08.markdown) — Solved
+- [Exercise 2.2.9*](ch02/s02/GTM080-ch02-s02-ex09.markdown) — Solved
+- [Exercise 2.2.10](ch02/s02/GTM080-ch02-s02-ex10.markdown) — Solved
+- [Exercise 2.3.1](ch02/s03/GTM080-ch02-s03-ex01.markdown) — Solved
+- [Exercise 2.3.2](ch02/s03/GTM080-ch02-s03-ex02.markdown) — Solved
+- [Exercise 2.3.3](ch02/s03/GTM080-ch02-s03-ex03.markdown) — Solved
+- [Exercise 2.3.4](ch02/s03/GTM080-ch02-s03-ex04.markdown) — Solved
+- [Exercise 2.3.5](ch02/s03/GTM080-ch02-s03-ex05.markdown) — Solved
+- [Exercise 2.3.6](ch02/s03/GTM080-ch02-s03-ex06.markdown) — Solved
+- [Exercise 2.3.7](ch02/s03/GTM080-ch02-s03-ex07.markdown) — Solved
+- [Exercise 2.3.8](ch02/s03/GTM080-ch02-s03-ex08.markdown) — Solved
+- [Exercise 2.3.9](ch02/s03/GTM080-ch02-s03-ex09.markdown) — Solved
+- [Exercise 2.3.10](ch02/s03/GTM080-ch02-s03-ex10.markdown) — Solved
+- [Residual Classes and Subcartesian Products — canonical embedding](ch02/s03/GTM080-ch02-s03-residualembedding.markdown) — Solved
+- [Exercise 3.1.1](ch03/s01/GTM080-ch03-s01-ex01.markdown) — Solved
+- [Exercise 3.1.2](ch03/s01/GTM080-ch03-s01-ex02.markdown) — Solved
+- [Exercise 3.1.3](ch03/s01/GTM080-ch03-s01-ex03.markdown) — Solved
+- [Exercise 3.1.4](ch03/s01/GTM080-ch03-s01-ex04.markdown) — Solved
+- [Exercise 3.1.5*](ch03/s01/GTM080-ch03-s01-ex05.markdown) — Solved
+- [Exercise 3.1.6](ch03/s01/GTM080-ch03-s01-ex06.markdown) — Solved
+- [Exercise 3.1.7*](ch03/s01/GTM080-ch03-s01-ex07.markdown) — Solved
+- [Exercise 3.1.8*](ch03/s01/GTM080-ch03-s01-ex08.markdown) — Solved
+- [Exercise 3.1.9*](ch03/s01/GTM080-ch03-s01-ex09.markdown) — Solved
+- [Exercise 3.1.10*](ch03/s01/GTM080-ch03-s01-ex10.markdown) — Solved
+- [Exercise 3.1.11](ch03/s01/GTM080-ch03-s01-ex11.markdown) — Solved
+- [Chain Conditions and Composition Series — minimal condition](ch03/s01/GTM080-ch03-s01-minimalcondition.markdown) — Solved
+- [Exercise 3.2.1](ch03/s02/GTM080-ch03-s02-ex01.markdown) — Solved
+- [Exercise 3.2.2](ch03/s02/GTM080-ch03-s02-ex02.markdown) — Solved
+- [Exercise 3.2.3](ch03/s02/GTM080-ch03-s02-ex03.markdown) — Solved
+- [Exercise 3.2.4](ch03/s02/GTM080-ch03-s02-ex04.markdown) — Solved
+- [Exercise 3.2.5](ch03/s02/GTM080-ch03-s02-ex05.markdown) — Solved
+- [Exercise 3.2.6](ch03/s02/GTM080-ch03-s02-ex06.markdown) — Solved
+- [Exercise 3.2.7](ch03/s02/GTM080-ch03-s02-ex07.markdown) — Solved
+- [Exercise 3.2.8](ch03/s02/GTM080-ch03-s02-ex08.markdown) — Solved
+- [Exercise 3.2.9](ch03/s02/GTM080-ch03-s02-ex09.markdown) — Solved
+- [Exercise 3.2.10](ch03/s02/GTM080-ch03-s02-ex10.markdown) — Solved
+- [The Simplicity of the Projective Special Linear Groups — projective action](ch03/s02/GTM080-ch03-s02-projectiveaction.markdown) — Solved
+- [Discussion of Results — PSL(2, 2) and PSL(2, 3)](ch03/s02/GTM080-ch03-s02-smallpsl.markdown) — Solved
+- [Exercise 3.3.1](ch03/s03/GTM080-ch03-s03-ex01.markdown) — Solved
+- [Exercise 3.3.2](ch03/s03/GTM080-ch03-s03-ex02.markdown) — Solved
+- [Exercise 3.3.3](ch03/s03/GTM080-ch03-s03-ex03.markdown) — Solved
+- [Exercise 3.3.4](ch03/s03/GTM080-ch03-s03-ex04.markdown) — Solved
+- [Exercise 3.3.5](ch03/s03/GTM080-ch03-s03-ex05.markdown) — Solved
+- [Exercise 3.3.6](ch03/s03/GTM080-ch03-s03-ex06.markdown) — Solved
+- [Exercise 3.3.7](ch03/s03/GTM080-ch03-s03-ex07.markdown) — Solved
+- [Exercise 3.3.8](ch03/s03/GTM080-ch03-s03-ex08.markdown) — Solved
+- [Exercise 3.3.9](ch03/s03/GTM080-ch03-s03-ex09.markdown) — Solved
+- [Exercise 3.3.10](ch03/s03/GTM080-ch03-s03-ex10.markdown) — Solved
+- [Exercise 3.3.11](ch03/s03/GTM080-ch03-s03-ex11.markdown) — Solved
+- [Exercise 3.3.12](ch03/s03/GTM080-ch03-s03-ex12.markdown) — Solved
+- [Exercise 3.3.13](ch03/s03/GTM080-ch03-s03-ex13.markdown) — Solved
+- [3.3.9 — replacement of a direct factor](ch03/s03/GTM080-ch03-s03-graphfactor.markdown) — Solved
+- [Exercise 4.1.1*](ch04/s01/GTM080-ch04-s01-ex01.markdown) — Solved
+- [Exercise 4.1.2](ch04/s01/GTM080-ch04-s01-ex02.markdown) — Solved
+- [Exercise 4.1.3](ch04/s01/GTM080-ch04-s01-ex03.markdown) — Solved
+- [Exercise 4.1.4](ch04/s01/GTM080-ch04-s01-ex04.markdown) — Solved
+- [Exercise 4.1.5](ch04/s01/GTM080-ch04-s01-ex05.markdown) — Solved
+- [Exercise 4.1.6](ch04/s01/GTM080-ch04-s01-ex06.markdown) — Solved
+- [The Injective Property of Divisible Abelian Groups — verification of β₁](ch04/s01/GTM080-ch04-s01-extensionhomomorphism.markdown) — Solved
+- [4.1. Torsion Groups and Divisible Groups — primary component intersection](ch04/s01/GTM080-ch04-s01-primaryintersection.markdown) — Solved
+- [The Structure of Divisible Abelian Groups — rational module structure](ch04/s01/GTM080-ch04-s01-rationalmodule.markdown) — Solved
+- [Exercise 4.2.1](ch04/s02/GTM080-ch04-s02-ex01.markdown) — Solved
+- [Exercise 4.2.2](ch04/s02/GTM080-ch04-s02-ex02.markdown) — Solved
+- [Exercise 4.2.3*](ch04/s02/GTM080-ch04-s02-ex03.markdown) — Solved
+- [Exercise 4.2.4*](ch04/s02/GTM080-ch04-s02-ex04.markdown) — Solved
+- [Exercise 4.2.5](ch04/s02/GTM080-ch04-s02-ex05.markdown) — Solved
+- [Exercise 4.2.6](ch04/s02/GTM080-ch04-s02-ex06.markdown) — Solved
+- [Exercise 4.2.7*](ch04/s02/GTM080-ch04-s02-ex07.markdown) — Solved
+- [Exercise 4.2.8*](ch04/s02/GTM080-ch04-s02-ex08.markdown) — Solved
+- [Exercise 4.2.9*](ch04/s02/GTM080-ch04-s02-ex09.markdown) — Solved
+- [Exercise 4.2.10](ch04/s02/GTM080-ch04-s02-ex10.markdown) — Solved
+- [Exercise 4.2.11](ch04/s02/GTM080-ch04-s02-ex11.markdown) — Solved
+- [Exercise 4.2.12](ch04/s02/GTM080-ch04-s02-ex12.markdown) — Solved
+- [Exercise 4.2.13](ch04/s02/GTM080-ch04-s02-ex13.markdown) — Solved
+- [Exercise 4.2.14](ch04/s02/GTM080-ch04-s02-ex14.markdown) — Solved
+- [Exercise 4.2.15*](ch04/s02/GTM080-ch04-s02-ex15.markdown) — Solved
+- [4.2.10 — verification that H is a subgroup](ch04/s02/GTM080-ch04-s02-isolator.markdown) — Solved
+- [4.2.2 — why not Krull–Remak–Schmidt?](ch04/s02/GTM080-ch04-s02-krscomparison.markdown) — Solved
+- [4.3.4 — basic subgroups of primary components](ch04/s03/GTM080-ch04-s03-basicprimary.markdown) — Solved
+- [Exercise 4.3.1](ch04/s03/GTM080-ch04-s03-ex01.markdown) — Solved
+- [Exercise 4.3.2](ch04/s03/GTM080-ch04-s03-ex02.markdown) — Solved
+- [Exercise 4.3.3](ch04/s03/GTM080-ch04-s03-ex03.markdown) — Solved
+- [Exercise 4.3.4](ch04/s03/GTM080-ch04-s03-ex04.markdown) — Solved
+- [Exercise 4.3.5*](ch04/s03/GTM080-ch04-s03-ex05.markdown) — Solved
+- [Exercise 4.3.6](ch04/s03/GTM080-ch04-s03-ex06.markdown) — Solved
+- [Exercise 4.3.7](ch04/s03/GTM080-ch04-s03-ex07.markdown) — Solved
+- [Exercise 4.3.8](ch04/s03/GTM080-ch04-s03-ex08.markdown) — Solved
+- [Exercise 4.3.9*](ch04/s03/GTM080-ch04-s03-ex09.markdown) — Solved
+- [Exercise 4.3.10](ch04/s03/GTM080-ch04-s03-ex10.markdown) — Solved
+- [Exercise 4.3.11](ch04/s03/GTM080-ch04-s03-ex11.markdown) — Solved
+- [Exercise 4.3.12](ch04/s03/GTM080-ch04-s03-ex12.markdown) — Solved
+- [Exercise 4.3.13](ch04/s03/GTM080-ch04-s03-ex13.markdown) — Solved
+- [Exercise 4.3.14](ch04/s03/GTM080-ch04-s03-ex14.markdown) — Solved
+- [Exercise 4.3.15](ch04/s03/GTM080-ch04-s03-ex15.markdown) — Solved
+- [Exercise 4.3.16](ch04/s03/GTM080-ch04-s03-ex16.markdown) — Solved
+- [4.3.14 — application of Zorn's Lemma](ch04/s03/GTM080-ch04-s03-kulikovzorn.markdown) — Solved
+- [4.3. Pure Subgroups and p-Groups — purity criterion](ch04/s03/GTM080-ch04-s03-puritycriterion.markdown) — Solved
+- [4.3.9](ch04/s03/GTM080-ch04-s03-torsionsplitting.markdown) — Solved
+- [4.4.1 — the rank-one isomorphism](ch04/s04/GTM080-ch04-s04-baermap.markdown) — Solved
+- [Indecomposable Torsion-Free Abelian Groups — countable ranks](ch04/s04/GTM080-ch04-s04-countableranks.markdown) — Solved
+- [Exercise 4.4.1*](ch04/s04/GTM080-ch04-s04-ex01.markdown) — Solved
+- [Exercise 4.4.2](ch04/s04/GTM080-ch04-s04-ex02.markdown) — Solved
+- [Exercise 4.4.3](ch04/s04/GTM080-ch04-s04-ex03.markdown) — Solved
+- [Exercise 4.4.4](ch04/s04/GTM080-ch04-s04-ex04.markdown) — Solved
+- [Exercise 4.4.5](ch04/s04/GTM080-ch04-s04-ex05.markdown) — Solved
+- [Exercise 4.4.6](ch04/s04/GTM080-ch04-s04-ex06.markdown) — Solved
+- [Exercise 4.4.7*](ch04/s04/GTM080-ch04-s04-ex07.markdown) — Solved
+- [Exercise 4.4.8](ch04/s04/GTM080-ch04-s04-ex08.markdown) — Solved
+- [Exercise 4.4.9](ch04/s04/GTM080-ch04-s04-ex09.markdown) — Solved
+- [Height and Type — equivalence relation](ch04/s04/GTM080-ch04-s04-heightequivalence.markdown) — Solved
+- [Height and Type — partial order](ch04/s04/GTM080-ch04-s04-typeorder.markdown) — Solved
+- [5.1.4](ch05/s01/GTM080-ch05-s01-closure.markdown) — Solved
+- [5.1.5(i)](ch05/s01/GTM080-ch05-s01-commutatorinverse.markdown) — Solved
+- [5.1.5(ii)](ch05/s01/GTM080-ch05-s01-commutatorproducts.markdown) — Solved
+- [Exercise 5.1.1](ch05/s01/GTM080-ch05-s01-ex01.markdown) — Solved
+- [Exercise 5.1.2](ch05/s01/GTM080-ch05-s01-ex02.markdown) — Solved
+- [Exercise 5.1.3](ch05/s01/GTM080-ch05-s01-ex03.markdown) — Solved
+- [Exercise 5.1.4*](ch05/s01/GTM080-ch05-s01-ex04.markdown) — Solved
+- [Exercise 5.1.5](ch05/s01/GTM080-ch05-s01-ex05.markdown) — Solved
+- [Exercise 5.1.6](ch05/s01/GTM080-ch05-s01-ex06.markdown) — Solved
+- [Exercise 5.1.7*](ch05/s01/GTM080-ch05-s01-ex07.markdown) — Solved
+- [Exercise 5.1.8](ch05/s01/GTM080-ch05-s01-ex08.markdown) — Solved
+- [Exercise 5.1.9](ch05/s01/GTM080-ch05-s01-ex09.markdown) — Solved
+- [Exercise 5.1.10](ch05/s01/GTM080-ch05-s01-ex10.markdown) — Solved
+- [Exercise 5.1.11*](ch05/s01/GTM080-ch05-s01-ex11.markdown) — Solved
+- [Exercise 5.1.12](ch05/s01/GTM080-ch05-s01-ex12.markdown) — Solved
+- [Exercise 5.1.13*](ch05/s01/GTM080-ch05-s01-ex13.markdown) — Solved
+- [Exercise 5.1.14*](ch05/s01/GTM080-ch05-s01-ex14.markdown) — Solved
+- [Exercise 5.1.15](ch05/s01/GTM080-ch05-s01-ex15.markdown) — Solved
+- [Exercise 5.1.16](ch05/s01/GTM080-ch05-s01-ex16.markdown) — Solved
+- [5.1.5(iii)](ch05/s01/GTM080-ch05-s01-inversearguments.markdown) — Solved
+- [Triangular and Unitriangular Groups — central factors](ch05/s01/GTM080-ch05-s01-superdiagonals.markdown) — Solved
+- [5.1.9(ii)](ch05/s01/GTM080-ch05-s01-upperbound.markdown) — Solved
+- [Exercise 5.2.1](ch05/s02/GTM080-ch05-s02-ex01.markdown) — Solved
+- [Exercise 5.2.2*](ch05/s02/GTM080-ch05-s02-ex02.markdown) — Solved
+- [Exercise 5.2.3](ch05/s02/GTM080-ch05-s02-ex03.markdown) — Solved
+- [Exercise 5.2.4](ch05/s02/GTM080-ch05-s02-ex04.markdown) — Solved
+- [Exercise 5.2.5](ch05/s02/GTM080-ch05-s02-ex05.markdown) — Solved
+- [Exercise 5.2.6](ch05/s02/GTM080-ch05-s02-ex06.markdown) — Solved
+- [Exercise 5.2.7](ch05/s02/GTM080-ch05-s02-ex07.markdown) — Solved
+- [Exercise 5.2.8](ch05/s02/GTM080-ch05-s02-ex08.markdown) — Solved
+- [Exercise 5.2.9](ch05/s02/GTM080-ch05-s02-ex09.markdown) — Solved
+- [Exercise 5.2.10](ch05/s02/GTM080-ch05-s02-ex10.markdown) — Solved
+- [Exercise 5.2.11*](ch05/s02/GTM080-ch05-s02-ex11.markdown) — Solved
+- [Exercise 5.2.12*](ch05/s02/GTM080-ch05-s02-ex12.markdown) — Solved
+- [Exercise 5.2.13](ch05/s02/GTM080-ch05-s02-ex13.markdown) — Solved
+- [Exercise 5.2.14](ch05/s02/GTM080-ch05-s02-ex14.markdown) — Solved
+- [Exercise 5.3.1](ch05/s03/GTM080-ch05-s03-ex01.markdown) — Solved
+- [Exercise 5.3.2](ch05/s03/GTM080-ch05-s03-ex02.markdown) — Solved
+- [Exercise 5.3.3](ch05/s03/GTM080-ch05-s03-ex03.markdown) — Solved
+- [Exercise 5.3.4](ch05/s03/GTM080-ch05-s03-ex04.markdown) — Solved
+- [Exercise 5.3.5*](ch05/s03/GTM080-ch05-s03-ex05.markdown) — Solved
+- [Exercise 5.3.6](ch05/s03/GTM080-ch05-s03-ex06.markdown) — Solved
+- [Exercise 5.3.7](ch05/s03/GTM080-ch05-s03-ex07.markdown) — Solved
+- [Exercise 5.3.8](ch05/s03/GTM080-ch05-s03-ex08.markdown) — Solved
+- [Exercise 5.3.9](ch05/s03/GTM080-ch05-s03-ex09.markdown) — Solved
+- [Exercise 5.3.10](ch05/s03/GTM080-ch05-s03-ex10.markdown) — Solved
+- [Exercise 5.3.11](ch05/s03/GTM080-ch05-s03-ex11.markdown) — Solved
+- [Quaternion Groups — trivial intersection](ch05/s03/GTM080-ch05-s03-quaternionintersection.markdown) — Solved
+- [Exercise 5.4.1](ch05/s04/GTM080-ch05-s04-ex01.markdown) — Solved
+- [Exercise 5.4.2](ch05/s04/GTM080-ch05-s04-ex02.markdown) — Solved
+- [Exercise 5.4.3](ch05/s04/GTM080-ch05-s04-ex03.markdown) — Solved
+- [Exercise 5.4.4](ch05/s04/GTM080-ch05-s04-ex04.markdown) — Solved
+- [Exercise 5.4.5](ch05/s04/GTM080-ch05-s04-ex05.markdown) — Solved
+- [Exercise 5.4.6*](ch05/s04/GTM080-ch05-s04-ex06.markdown) — Solved
+- [Exercise 5.4.7](ch05/s04/GTM080-ch05-s04-ex07.markdown) — Solved
+- [Exercise 5.4.8](ch05/s04/GTM080-ch05-s04-ex08.markdown) — Solved
+- [Exercise 5.4.9](ch05/s04/GTM080-ch05-s04-ex09.markdown) — Solved
+- [Exercise 5.4.10](ch05/s04/GTM080-ch05-s04-ex10.markdown) — Solved
+- [Exercise 5.4.11](ch05/s04/GTM080-ch05-s04-ex11.markdown) — Solved
+- [Exercise 5.4.12](ch05/s04/GTM080-ch05-s04-ex12.markdown) — Solved
+- [Exercise 5.4.13](ch05/s04/GTM080-ch05-s04-ex13.markdown) — Solved
+- [Exercise 5.4.14](ch05/s04/GTM080-ch05-s04-ex14.markdown) — Solved
+- [Exercise 5.4.15](ch05/s04/GTM080-ch05-s04-ex15.markdown) — Solved
+- [Exercise 5.4.16](ch05/s04/GTM080-ch05-s04-ex16.markdown) — Solved
+- [Exercise 5.4.17](ch05/s04/GTM080-ch05-s04-ex17.markdown) — Solved
+- [Exercise 5.4.18](ch05/s04/GTM080-ch05-s04-ex18.markdown) — Solved
+- [Exercise 5.4.19](ch05/s04/GTM080-ch05-s04-ex19.markdown) — Solved
+- [Exercise 5.4.20](ch05/s04/GTM080-ch05-s04-ex20.markdown) — Solved
+- [Exercise 5.4.21](ch05/s04/GTM080-ch05-s04-ex21.markdown) — Solved
+- [5.4.7 — maximal subgroups](ch05/s04/GTM080-ch05-s04-maximalindex.markdown) — Solved
+- [5.4.14](ch05/s04/GTM080-ch05-s04-polycyclicseries.markdown) — Solved
+- [5.4.1 — groups of order pqr](ch05/s04/GTM080-ch05-s04-pqr.markdown) — Solved
+- [Supersoluble Groups — closure under subgroups, images, and finite direct products](ch05/s04/GTM080-ch05-s04-supersolubleclosure.markdown) — Solved
+- [Exercise 6.1.1](ch06/s01/GTM080-ch06-s01-ex01.markdown) — Solved
+- [Exercise 6.1.2](ch06/s01/GTM080-ch06-s01-ex02.markdown) — Solved
+- [Exercise 6.1.3](ch06/s01/GTM080-ch06-s01-ex03.markdown) — Solved
+- [Exercise 6.1.4](ch06/s01/GTM080-ch06-s01-ex04.markdown) — Solved
+- [Exercise 6.1.5](ch06/s01/GTM080-ch06-s01-ex05.markdown) — Solved
+- [Exercise 6.1.6](ch06/s01/GTM080-ch06-s01-ex06.markdown) — Solved
+- [Exercise 6.1.7](ch06/s01/GTM080-ch06-s01-ex07.markdown) — Solved
+- [Exercise 6.1.8](ch06/s01/GTM080-ch06-s01-ex08.markdown) — Solved
+- [Exercise 6.1.9](ch06/s01/GTM080-ch06-s01-ex09.markdown) — Solved
+- [Exercise 6.1.10](ch06/s01/GTM080-ch06-s01-ex10.markdown) — Solved
+- [Exercise 6.1.11](ch06/s01/GTM080-ch06-s01-ex11.markdown) — Solved
+- [Exercise 6.1.12](ch06/s01/GTM080-ch06-s01-ex12.markdown) — Solved
+- [Exercise 6.1.13](ch06/s01/GTM080-ch06-s01-ex13.markdown) — Solved
+- [Exercise 6.1.14*](ch06/s01/GTM080-ch06-s01-ex14.markdown) — Solved
+- [Exercise 6.1.15](ch06/s01/GTM080-ch06-s01-ex15.markdown) — Solved
+- [Exercise 6.1.16](ch06/s01/GTM080-ch06-s01-ex16.markdown) — Solved
+- [Exercise 6.2.1](ch06/s02/GTM080-ch06-s02-ex01.markdown) — Solved
+- [Exercise 6.2.2](ch06/s02/GTM080-ch06-s02-ex02.markdown) — Solved
+- [Exercise 6.2.3](ch06/s02/GTM080-ch06-s02-ex03.markdown) — Solved
+- [Exercise 6.2.4](ch06/s02/GTM080-ch06-s02-ex04.markdown) — Solved
+- [Exercise 6.2.5*](ch06/s02/GTM080-ch06-s02-ex05.markdown) — Solved
+- [Exercise 6.2.6](ch06/s02/GTM080-ch06-s02-ex06.markdown) — Solved
+- [Exercise 6.2.7](ch06/s02/GTM080-ch06-s02-ex07.markdown) — Solved
+- [Exercise 6.2.8](ch06/s02/GTM080-ch06-s02-ex08.markdown) — Solved
+- [Exercise 6.2.9](ch06/s02/GTM080-ch06-s02-ex09.markdown) — Solved
+- [Exercise 6.2.10](ch06/s02/GTM080-ch06-s02-ex10.markdown) — Solved
+- [Exercise 6.2.11](ch06/s02/GTM080-ch06-s02-ex11.markdown) — Solved
+- [Exercise 6.2.12](ch06/s02/GTM080-ch06-s02-ex12.markdown) — Solved
+- [Exercise 6.2.13](ch06/s02/GTM080-ch06-s02-ex13.markdown) — Solved
+- [Construction of the Free Product — group axioms](ch06/s02/GTM080-ch06-s02-groupaxioms.markdown) — Solved
+- [6.2.4](ch06/s02/GTM080-ch06-s02-normalformcriterion.markdown) — Solved
+- [6.2.1 — uniqueness of free products](ch06/s02/GTM080-ch06-s02-uniqueness.markdown) — Solved
+- [Construction of the Free Product — equivalence and compatibility](ch06/s02/GTM080-ch06-s02-wordequivalence.markdown) — Solved
+- [6.3.2(ii)](ch06/s03/GTM080-ch06-s03-cosetinverse.markdown) — Solved
+- [Exercise 6.3.1](ch06/s03/GTM080-ch06-s03-ex01.markdown) — Solved
+- [Exercise 6.3.2](ch06/s03/GTM080-ch06-s03-ex02.markdown) — Solved
+- [Exercise 6.3.3](ch06/s03/GTM080-ch06-s03-ex03.markdown) — Solved
+- [Exercise 6.3.4](ch06/s03/GTM080-ch06-s03-ex04.markdown) — Solved
+- [Exercise 6.3.5](ch06/s03/GTM080-ch06-s03-ex05.markdown) — Solved
+- [Exercise 6.3.6](ch06/s03/GTM080-ch06-s03-ex06.markdown) — Solved
+- [Exercise 6.3.7](ch06/s03/GTM080-ch06-s03-ex07.markdown) — Solved
+- [Exercise 6.3.8](ch06/s03/GTM080-ch06-s03-ex08.markdown) — Solved
+- [Exercise 6.3.9](ch06/s03/GTM080-ch06-s03-ex09.markdown) — Solved
+- [Exercise 6.3.10](ch06/s03/GTM080-ch06-s03-ex10.markdown) — Solved
+- [Exercise 6.3.11](ch06/s03/GTM080-ch06-s03-ex11.markdown) — Solved
+- [Exercise 6.3.12](ch06/s03/GTM080-ch06-s03-ex12.markdown) — Solved
+- [Exercise 6.3.13](ch06/s03/GTM080-ch06-s03-ex13.markdown) — Solved
+- [6.3.3(ii)](ch06/s03/GTM080-ch06-s03-singlefactor.markdown) — Solved
+- [6.3.7 — the z-relator](ch06/s03/GTM080-ch06-s03-zrelator.markdown) — Solved
+- [Exercise 6.4.1](ch06/s04/GTM080-ch06-s04-ex01.markdown) — Solved
+- [Exercise 6.4.2](ch06/s04/GTM080-ch06-s04-ex02.markdown) — Solved
+- [Exercise 6.4.3](ch06/s04/GTM080-ch06-s04-ex03.markdown) — Solved
+- [Exercise 6.4.4](ch06/s04/GTM080-ch06-s04-ex04.markdown) — Solved
+- [Exercise 6.4.5](ch06/s04/GTM080-ch06-s04-ex05.markdown) — Solved
+- [Exercise 6.4.6](ch06/s04/GTM080-ch06-s04-ex06.markdown) — Solved
+- [Exercise 6.4.7](ch06/s04/GTM080-ch06-s04-ex07.markdown) — Solved
+- [Exercise 6.4.8](ch06/s04/GTM080-ch06-s04-ex08.markdown) — Solved
+- [Exercise 6.4.9](ch06/s04/GTM080-ch06-s04-ex09.markdown) — Solved
+- [Exercise 6.4.10](ch06/s04/GTM080-ch06-s04-ex10.markdown) — Solved
+- [Exercise 6.4.11](ch06/s04/GTM080-ch06-s04-ex11.markdown) — Solved
+- [Exercise 6.4.12](ch06/s04/GTM080-ch06-s04-ex12.markdown) — Solved
+- [Exercise 6.4.13](ch06/s04/GTM080-ch06-s04-ex13.markdown) — Solved
+- [Exercise 6.4.14](ch06/s04/GTM080-ch06-s04-ex14.markdown) — Solved
+- [Exercise 6.4.15](ch06/s04/GTM080-ch06-s04-ex15.markdown) — Solved
+- [6.4.7 — free generators of A and B](ch06/s04/GTM080-ch06-s04-freeembeddingbases.markdown) — Solved
+- [6.4.1 — uniqueness of normal form, case λ_n = λ](ch06/s04/GTM080-ch06-s04-normalformcase.markdown) — Solved
+- [Examples of Sharply 2- and 3-Transitive Permutation Groups — regularity of H(q)](ch07/s01/GTM080-ch07-s01-affineregularity.markdown) — Solved
+- [Exercise 7.1.1](ch07/s01/GTM080-ch07-s01-ex01.markdown) — Solved
+- [Exercise 7.1.2](ch07/s01/GTM080-ch07-s01-ex02.markdown) — Solved
+- [Exercise 7.1.3](ch07/s01/GTM080-ch07-s01-ex03.markdown) — Solved
+- [Exercise 7.1.4](ch07/s01/GTM080-ch07-s01-ex04.markdown) — Solved
+- [Exercise 7.1.5](ch07/s01/GTM080-ch07-s01-ex05.markdown) — Solved
+- [Exercise 7.1.6](ch07/s01/GTM080-ch07-s01-ex06.markdown) — Solved
+- [Exercise 7.1.7](ch07/s01/GTM080-ch07-s01-ex07.markdown) — Solved
+- [Exercise 7.1.8](ch07/s01/GTM080-ch07-s01-ex08.markdown) — Solved
+- [Examples of Sharply 2- and 3-Transitive Permutation Groups — L(q) and its stabilizer](ch07/s01/GTM080-ch07-s01-linearfractional.markdown) — Solved
+- [Examples of Sharply 2- and 3-Transitive Permutation Groups — nonisomorphism of L(q) and M(q)](ch07/s01/GTM080-ch07-s01-projectivenonisomorphism.markdown) — Solved
+- [Examples of Sharply 2- and 3-Transitive Permutation Groups — M(q) and its stabilizer](ch07/s01/GTM080-ch07-s01-twistedprojective.markdown) — Solved
+- [7.2.7 — affine isomorphism and similarity](ch07/s02/GTM080-ch07-s02-affinesimilarity.markdown) — Solved
+- [7.2.8 — realization of the degrees of transitivity](ch07/s02/GTM080-ch07-s02-automorphismconverse.markdown) — Solved
+- [Exercise 7.2.1](ch07/s02/GTM080-ch07-s02-ex01.markdown) — Solved
+- [Exercise 7.2.2](ch07/s02/GTM080-ch07-s02-ex02.markdown) — Solved
+- [Exercise 7.2.3](ch07/s02/GTM080-ch07-s02-ex03.markdown) — Solved
+- [Exercise 7.2.4](ch07/s02/GTM080-ch07-s02-ex04.markdown) — Solved
+- [Exercise 7.2.5](ch07/s02/GTM080-ch07-s02-ex05.markdown) — Solved
+- [Exercise 7.2.6](ch07/s02/GTM080-ch07-s02-ex06.markdown) — Solved
+- [Exercise 7.2.7](ch07/s02/GTM080-ch07-s02-ex07.markdown) — Solved
+- [Exercise 7.2.8](ch07/s02/GTM080-ch07-s02-ex08.markdown) — Solved
+- [Exercise 7.2.9](ch07/s02/GTM080-ch07-s02-ex09.markdown) — Solved
+- [Exercise 7.2.10](ch07/s02/GTM080-ch07-s02-ex10.markdown) — Solved
+- [Exercise 7.2.11](ch07/s02/GTM080-ch07-s02-ex11.markdown) — Solved
+- [Exercise 7.2.12](ch07/s02/GTM080-ch07-s02-ex12.markdown) — Solved
+- [Exercise 7.2.13](ch07/s02/GTM080-ch07-s02-ex13.markdown) — Solved
+- [Exercise 7.2.14](ch07/s02/GTM080-ch07-s02-ex14.markdown) — Solved
+- [Exercise 7.2.15](ch07/s02/GTM080-ch07-s02-ex15.markdown) — Solved
+- [Exercise 7.2.16](ch07/s02/GTM080-ch07-s02-ex16.markdown) — Solved
+- [Primitive Permutation Groups — primitivity of S_n](ch07/s02/GTM080-ch07-s02-symmetricprimitive.markdown) — Solved
+- [Exercise 7.3.1](ch07/s03/GTM080-ch07-s03-ex01.markdown) — Solved
+- [Exercise 7.3.2](ch07/s03/GTM080-ch07-s03-ex02.markdown) — Solved
+- [Exercise 7.3.3](ch07/s03/GTM080-ch07-s03-ex03.markdown) — Solved
+- [Exercise 7.3.4](ch07/s03/GTM080-ch07-s03-ex04.markdown) — Solved
+- [Exercise 7.3.5](ch07/s03/GTM080-ch07-s03-ex05.markdown) — Solved
+- [7.4.4(i) — direct proof without Burnside's theorem](ch07/s04/GTM080-ch07-s04-directsimplicity.markdown) — Solved
+- [Exercise 7.4.1](ch07/s04/GTM080-ch07-s04-ex01.markdown) — Solved
+- [Exercise 7.4.2](ch07/s04/GTM080-ch07-s04-ex02.markdown) — Solved
+- [Exercise 7.4.3](ch07/s04/GTM080-ch07-s04-ex03.markdown) — Solved
+- [Exercise 7.4.4](ch07/s04/GTM080-ch07-s04-ex04.markdown) — Solved
+- [7.4.3 — the subgroups E and Q](ch07/s04/GTM080-ch07-s04-mathieuaffine.markdown) — Solved
+- [7.4.3 — verification of the hypotheses of 7.4.2](ch07/s04/GTM080-ch07-s04-mathieurelations.markdown) — Solved
+- [7.4.3 — transitivity of Q](ch07/s04/GTM080-ch07-s04-quaternionorbit.markdown) — Solved
+- [Exercise 8.1.1](ch08/s01/GTM080-ch08-s01-ex01.markdown) — Solved
+- [Exercise 8.1.2*](ch08/s01/GTM080-ch08-s01-ex02.markdown) — Solved
+- [Exercise 8.1.3](ch08/s01/GTM080-ch08-s01-ex03.markdown) — Solved
+- [Exercise 8.1.4*](ch08/s01/GTM080-ch08-s01-ex04.markdown) — Solved
+- [Exercise 8.1.5](ch08/s01/GTM080-ch08-s01-ex05.markdown) — Solved
+- [Exercise 8.1.6](ch08/s01/GTM080-ch08-s01-ex06.markdown) — Solved
+- [Exercise 8.1.7](ch08/s01/GTM080-ch08-s01-ex07.markdown) — Solved
+- [Exercise 8.1.8](ch08/s01/GTM080-ch08-s01-ex08.markdown) — Solved
+- [Exercise 8.1.9](ch08/s01/GTM080-ch08-s01-ex09.markdown) — Solved
+- [Exercise 8.1.10](ch08/s01/GTM080-ch08-s01-ex10.markdown) — Solved
+- [Exercise 8.1.11](ch08/s01/GTM080-ch08-s01-ex11.markdown) — Solved
+- [Exercise 8.1.12](ch08/s01/GTM080-ch08-s01-ex12.markdown) — Solved
+- [Exercise 8.1.13](ch08/s01/GTM080-ch08-s01-ex13.markdown) — Solved
+- [Group Rings and Group Algebras — ring axioms](ch08/s01/GTM080-ch08-s01-groupringaxioms.markdown) — Solved
+- [Group Rings and Group Algebras — module axioms](ch08/s01/GTM080-ch08-s01-moduleaxioms.markdown) — Solved
+- [Representations and Modules — linear representation from a permutation action](ch08/s01/GTM080-ch08-s01-permutationlinear.markdown) — Solved
+- [Group Rings and Group Algebras — correspondence between representations and modules](ch08/s01/GTM080-ch08-s01-representationmodule.markdown) — Solved
+- [A Theorem of Burnside — characteristic roots of unipotent matrices](ch08/s01/GTM080-ch08-s01-unipotentroots.markdown) — Solved
+- [Structure of the Group Algebra — endomorphism matrices](ch08/s02/GTM080-ch08-s02-endomorphismblocks.markdown) — Solved
+- [Exercise 8.2.1](ch08/s02/GTM080-ch08-s02-ex01.markdown) — Solved
+- [Exercise 8.2.2](ch08/s02/GTM080-ch08-s02-ex02.markdown) — Solved
+- [Exercise 8.2.3](ch08/s02/GTM080-ch08-s02-ex03.markdown) — Solved
+- [Exercise 8.2.4](ch08/s02/GTM080-ch08-s02-ex04.markdown) — Solved
+- [Exercise 8.2.5](ch08/s02/GTM080-ch08-s02-ex05.markdown) — Solved
+- [Exercise 8.2.6](ch08/s02/GTM080-ch08-s02-ex06.markdown) — Solved
+- [8.2.2 — anti-homomorphism identities](ch08/s02/GTM080-ch08-s02-regularantiisomorphism.markdown) — Solved
+- [Structure of the Group Algebra — irreducible representations of S_3](ch08/s02/GTM080-ch08-s02-symmetricthree.markdown) — Solved
+- [Orthogonality Relations — dimension of the space of class functions](ch08/s03/GTM080-ch08-s03-classfunctions.markdown) — Solved
+- [Exercise 8.3.1](ch08/s03/GTM080-ch08-s03-ex01.markdown) — Solved
+- [Exercise 8.3.2](ch08/s03/GTM080-ch08-s03-ex02.markdown) — Solved
+- [Exercise 8.3.3](ch08/s03/GTM080-ch08-s03-ex03.markdown) — Solved
+- [Exercise 8.3.4](ch08/s03/GTM080-ch08-s03-ex04.markdown) — Solved
+- [Exercise 8.3.5](ch08/s03/GTM080-ch08-s03-ex05.markdown) — Solved
+- [Exercise 8.3.6](ch08/s03/GTM080-ch08-s03-ex06.markdown) — Solved
+- [Exercise 8.3.7](ch08/s03/GTM080-ch08-s03-ex07.markdown) — Solved
+- [Exercise 8.3.8](ch08/s03/GTM080-ch08-s03-ex08.markdown) — Solved
+- [Exercise 8.3.9](ch08/s03/GTM080-ch08-s03-ex09.markdown) — Solved
+- [Exercise 8.3.10](ch08/s03/GTM080-ch08-s03-ex10.markdown) — Solved
+- [Exercise 8.3.11](ch08/s03/GTM080-ch08-s03-ex11.markdown) — Solved
+- [Exercise 8.3.12*](ch08/s03/GTM080-ch08-s03-ex12.markdown) — Solved
+- [Algebraic Integers — finite generation criterion](ch08/s03/GTM080-ch08-s03-integralitycriterion.markdown) — Solved
+- [8.4.7 — the induced-module isomorphism](ch08/s04/GTM080-ch08-s04-blichfeldtmap.markdown) — Solved
+- [Exercise 8.4.1](ch08/s04/GTM080-ch08-s04-ex01.markdown) — Solved
+- [Exercise 8.4.2](ch08/s04/GTM080-ch08-s04-ex02.markdown) — Solved
+- [Exercise 8.4.3](ch08/s04/GTM080-ch08-s04-ex03.markdown) — Solved
+- [Exercise 8.4.4](ch08/s04/GTM080-ch08-s04-ex04.markdown) — Solved
+- [Exercise 8.4.5](ch08/s04/GTM080-ch08-s04-ex05.markdown) — Solved
+- [Exercise 8.4.6](ch08/s04/GTM080-ch08-s04-ex06.markdown) — Solved
+- [Exercise 8.4.7](ch08/s04/GTM080-ch08-s04-ex07.markdown) — Solved
+- [Exercise 8.4.8](ch08/s04/GTM080-ch08-s04-ex08.markdown) — Solved
+- [Exercise 8.4.9](ch08/s04/GTM080-ch08-s04-ex09.markdown) — Solved
+- [8.4.8 — inflation and induction through a quotient](ch08/s04/GTM080-ch08-s04-inflationinduction.markdown) — Solved
+- [8.4.10 — quotients of M-groups](ch08/s04/GTM080-ch08-s04-mgroupquotients.markdown) — Solved
+- [Exercise 8.5.1](ch08/s05/GTM080-ch08-s05-ex01.markdown) — Solved
+- [Exercise 8.5.2](ch08/s05/GTM080-ch08-s05-ex02.markdown) — Solved
+- [Exercise 8.5.3](ch08/s05/GTM080-ch08-s05-ex03.markdown) — Solved
+- [Exercise 8.5.4](ch08/s05/GTM080-ch08-s05-ex04.markdown) — Solved
+- [Exercise 8.5.5](ch08/s05/GTM080-ch08-s05-ex05.markdown) — Solved
+- [Exercise 8.5.6](ch08/s05/GTM080-ch08-s05-ex06.markdown) — Solved
+- [Exercise 8.5.7](ch08/s05/GTM080-ch08-s05-ex07.markdown) — Solved
+- [9.1.5 — implication (iii) to (i)](ch09/s01/GTM080-ch09-s01-composition.markdown) — Solved
+- [Exercise 9.1.1](ch09/s01/GTM080-ch09-s01-ex01.markdown) — Solved
+- [Exercise 9.1.2*](ch09/s01/GTM080-ch09-s01-ex02.markdown) — Solved
+- [Exercise 9.1.3](ch09/s01/GTM080-ch09-s01-ex03.markdown) — Solved
+- [Exercise 9.1.4](ch09/s01/GTM080-ch09-s01-ex04.markdown) — Solved
+- [Exercise 9.1.5](ch09/s01/GTM080-ch09-s01-ex05.markdown) — Solved
+- [Exercise 9.1.6](ch09/s01/GTM080-ch09-s01-ex06.markdown) — Solved
+- [Exercise 9.1.7](ch09/s01/GTM080-ch09-s01-ex07.markdown) — Solved
+- [Exercise 9.1.8](ch09/s01/GTM080-ch09-s01-ex08.markdown) — Solved
+- [Exercise 9.1.9](ch09/s01/GTM080-ch09-s01-ex09.markdown) — Solved
+- [Exercise 9.1.10](ch09/s01/GTM080-ch09-s01-ex10.markdown) — Solved
+- [Exercise 9.1.11](ch09/s01/GTM080-ch09-s01-ex11.markdown) — Solved
+- [Exercise 9.1.12](ch09/s01/GTM080-ch09-s01-ex12.markdown) — Solved
+- [Exercise 9.1.13](ch09/s01/GTM080-ch09-s01-ex13.markdown) — Solved
+- [Exercise 9.1.14*](ch09/s01/GTM080-ch09-s01-ex14.markdown) — Solved
+- [Hall π-Subgroups — nonexistence of a Hall {3,5}-subgroup of A5](ch09/s01/GTM080-ch09-s01-hallsubgroup.markdown) — Solved
+- [π-Separable Groups — closure under subgroups and images](ch09/s01/GTM080-ch09-s01-separability.markdown) — Solved
+- [Exercise 9.2.1](ch09/s02/GTM080-ch09-s02-ex01.markdown) — Solved
+- [Exercise 9.2.2](ch09/s02/GTM080-ch09-s02-ex02.markdown) — Solved
+- [Exercise 9.2.3](ch09/s02/GTM080-ch09-s02-ex03.markdown) — Solved
+- [Exercise 9.2.4](ch09/s02/GTM080-ch09-s02-ex04.markdown) — Solved
+- [Exercise 9.2.5](ch09/s02/GTM080-ch09-s02-ex05.markdown) — Solved
+- [Exercise 9.2.6](ch09/s02/GTM080-ch09-s02-ex06.markdown) — Solved
+- [Exercise 9.2.7](ch09/s02/GTM080-ch09-s02-ex07.markdown) — Solved
+- [Exercise 9.2.8](ch09/s02/GTM080-ch09-s02-ex08.markdown) — Solved
+- [Exercise 9.2.9](ch09/s02/GTM080-ch09-s02-ex09.markdown) — Solved
+- [9.2.2 — inverse mappings between Sylow systems and Sylow bases](ch09/s02/GTM080-ch09-s02-inversemaps.markdown) — Solved
+- [Abnormal Subgroups — overgroups of an abnormal subgroup](ch09/s02/GTM080-ch09-s02-overgroups.markdown) — Solved
+- [p-Nilpotent Groups — p-nilpotence for every prime implies nilpotence](ch09/s03/GTM080-ch09-s03-allprimes.markdown) — Solved
+- [p-Soluble Groups — composition-factor characterization of π-solubility](ch09/s03/GTM080-ch09-s03-composition.markdown) — Solved
+- [Exercise 9.3.1](ch09/s03/GTM080-ch09-s03-ex01.markdown) — Solved
+- [Exercise 9.3.2](ch09/s03/GTM080-ch09-s03-ex02.markdown) — Solved
+- [Exercise 9.3.3](ch09/s03/GTM080-ch09-s03-ex03.markdown) — Solved
+- [Exercise 9.3.4](ch09/s03/GTM080-ch09-s03-ex04.markdown) — Solved
+- [Exercise 9.3.5](ch09/s03/GTM080-ch09-s03-ex05.markdown) — Solved
+- [Exercise 9.3.6](ch09/s03/GTM080-ch09-s03-ex06.markdown) — Solved
+- [Exercise 9.3.7](ch09/s03/GTM080-ch09-s03-ex07.markdown) — Solved
+- [Exercise 9.4.1](ch09/s04/GTM080-ch09-s04-ex01.markdown) — Solved
+- [Exercise 9.4.2](ch09/s04/GTM080-ch09-s04-ex02.markdown) — Solved
+- [Exercise 9.4.3](ch09/s04/GTM080-ch09-s04-ex03.markdown) — Solved
+- [Exercise 9.4.4](ch09/s04/GTM080-ch09-s04-ex04.markdown) — Solved
+- [Exercise 9.5.1](ch09/s05/GTM080-ch09-s05-ex01.markdown) — Solved
+- [Exercise 9.5.2](ch09/s05/GTM080-ch09-s05-ex02.markdown) — Solved
+- [Exercise 9.5.3](ch09/s05/GTM080-ch09-s05-ex03.markdown) — Solved
+- [Exercise 9.5.4](ch09/s05/GTM080-ch09-s05-ex04.markdown) — Solved
+- [Exercise 9.5.5](ch09/s05/GTM080-ch09-s05-ex05.markdown) — Solved
+- [Exercise 9.5.6](ch09/s05/GTM080-ch09-s05-ex06.markdown) — Solved
+- [Exercise 9.5.7](ch09/s05/GTM080-ch09-s05-ex07.markdown) — Solved
+- [Exercise 9.5.8](ch09/s05/GTM080-ch09-s05-ex08.markdown) — Solved
+- [Exercise 9.5.9](ch09/s05/GTM080-ch09-s05-ex09.markdown) — Solved
+- [Exercise 9.5.10](ch09/s05/GTM080-ch09-s05-ex10.markdown) — Solved
+- [Exercise 9.5.11](ch09/s05/GTM080-ch09-s05-ex11.markdown) — Solved
+- [9.5.6(ii) — images of formation projectors](ch09/s05/GTM080-ch09-s05-projectorimage.markdown) — Solved
+- [Exercise 10.1.1](ch10/s01/GTM080-ch10-s01-ex01.markdown) — Solved
+- [Exercise 10.1.2](ch10/s01/GTM080-ch10-s01-ex02.markdown) — Solved
+- [Exercise 10.1.3*](ch10/s01/GTM080-ch10-s01-ex03.markdown) — Solved
+- [Exercise 10.1.4](ch10/s01/GTM080-ch10-s01-ex04.markdown) — Solved
+- [Exercise 10.1.5](ch10/s01/GTM080-ch10-s01-ex05.markdown) — Solved
+- [Exercise 10.1.6](ch10/s01/GTM080-ch10-s01-ex06.markdown) — Solved
+- [Exercise 10.1.7](ch10/s01/GTM080-ch10-s01-ex07.markdown) — Solved
+- [Exercise 10.1.8](ch10/s01/GTM080-ch10-s01-ex08.markdown) — Solved
+- [Exercise 10.1.9](ch10/s01/GTM080-ch10-s01-ex09.markdown) — Solved
+- [Exercise 10.1.10](ch10/s01/GTM080-ch10-s01-ex10.markdown) — Solved
+- [Exercise 10.1.11](ch10/s01/GTM080-ch10-s01-ex11.markdown) — Solved
+- [Exercise 10.1.12](ch10/s01/GTM080-ch10-s01-ex12.markdown) — Solved
+- [Exercise 10.1.13](ch10/s01/GTM080-ch10-s01-ex13.markdown) — Solved
+- [Exercise 10.1.14](ch10/s01/GTM080-ch10-s01-ex14.markdown) — Solved
+- [Exercise 10.1.15](ch10/s01/GTM080-ch10-s01-ex15.markdown) — Solved
+- [Exercise 10.2.1](ch10/s02/GTM080-ch10-s02-ex01.markdown) — Solved
+- [Exercise 10.2.2](ch10/s02/GTM080-ch10-s02-ex02.markdown) — Solved
+- [Exercise 10.2.3](ch10/s02/GTM080-ch10-s02-ex03.markdown) — Solved
+- [Exercise 10.2.4](ch10/s02/GTM080-ch10-s02-ex04.markdown) — Solved
+- [Exercise 10.3.1](ch10/s03/GTM080-ch10-s03-ex01.markdown) — Solved
+- [Exercise 10.3.2](ch10/s03/GTM080-ch10-s03-ex02.markdown) — Solved
+- [Exercise 10.3.3](ch10/s03/GTM080-ch10-s03-ex03.markdown) — Solved
+- [Exercise 10.3.4](ch10/s03/GTM080-ch10-s03-ex04.markdown) — Solved
+- [Exercise 10.3.5](ch10/s03/GTM080-ch10-s03-ex05.markdown) — Solved
+- [Exercise 10.3.6](ch10/s03/GTM080-ch10-s03-ex06.markdown) — Solved
+- [Exercise 10.3.7](ch10/s03/GTM080-ch10-s03-ex07.markdown) — Solved
+- [Exercise 10.3.8](ch10/s03/GTM080-ch10-s03-ex08.markdown) — Solved
+- [Exercise 10.3.9](ch10/s03/GTM080-ch10-s03-ex09.markdown) — Solved
+- [Exercise 10.3.10](ch10/s03/GTM080-ch10-s03-ex10.markdown) — Solved
+- [10.3.2 — inheritance of Frobenius's condition by L/C](ch10/s03/GTM080-ch10-s03-quotientcriterion.markdown) — Solved
+- [Exercise 10.4.1](ch10/s04/GTM080-ch10-s04-ex01.markdown) — Solved
+- [Exercise 10.4.2](ch10/s04/GTM080-ch10-s04-ex02.markdown) — Solved
+- [Exercise 10.4.3](ch10/s04/GTM080-ch10-s04-ex03.markdown) — Solved
+- [Exercise 10.4.4](ch10/s04/GTM080-ch10-s04-ex04.markdown) — Solved
+- [Exercise 10.4.5](ch10/s04/GTM080-ch10-s04-ex05.markdown) — Solved
+- [Exercise 10.5.1](ch10/s05/GTM080-ch10-s05-ex01.markdown) — Solved
+- [Exercise 10.5.2](ch10/s05/GTM080-ch10-s05-ex02.markdown) — Solved
+- [Exercise 10.5.3](ch10/s05/GTM080-ch10-s05-ex03.markdown) — Solved
+- [Exercise 10.5.4](ch10/s05/GTM080-ch10-s05-ex04.markdown) — Solved
+- [Exercise 10.5.5](ch10/s05/GTM080-ch10-s05-ex05.markdown) — Solved
+- [Exercise 10.5.6](ch10/s05/GTM080-ch10-s05-ex06.markdown) — Solved
+- [Exercise 10.5.7](ch10/s05/GTM080-ch10-s05-ex07.markdown) — Solved
+- [Exercise 10.5.8](ch10/s05/GTM080-ch10-s05-ex08.markdown) — Solved
+- [Exercise 10.5.9](ch10/s05/GTM080-ch10-s05-ex09.markdown) — Solved
+- [Exercise 10.5.10](ch10/s05/GTM080-ch10-s05-ex10.markdown) — Solved
+- [Fixed-Point-Free Automorphisms — automorphism of order four](ch10/s05/GTM080-ch10-s05-orderfour.markdown) — Solved
+- [Factor Sets and Extensions with Abelian Kernel — subgroup of 2-coboundaries](ch11/s01/GTM080-ch11-s01-coboundaries.markdown) — Solved
+- [Couplings — dependence on the transversal function](ch11/s01/GTM080-ch11-s01-couplingchoice.markdown) — Solved
+- [Theory of Covering Groups — the automorphism induced by φ](ch11/s01/GTM080-ch11-s01-coveringautomorphism.markdown) — Solved
+- [Inner Derivations — addition of derivations](ch11/s01/GTM080-ch11-s01-derivationaddition.markdown) — Solved
+- [Complements and Derivations — subgroup associated to a derivation](ch11/s01/GTM080-ch11-s01-derivationgraph.markdown) — Solved
+- [Equivalence Classes in M(U,V,N,ξ) — equivalence induced by a derivation](ch11/s01/GTM080-ch11-s01-derivedequivalence.markdown) — Solved
+- [Equivalence — homomorphism and compatibility with the kernel](ch11/s01/GTM080-ch11-s01-equivalencemap.markdown) — Solved
+- [Exercise 11.1.1](ch11/s01/GTM080-ch11-s01-ex01.markdown) — Solved
+- [Exercise 11.1.2](ch11/s01/GTM080-ch11-s01-ex02.markdown) — Solved
+- [Exercise 11.1.3](ch11/s01/GTM080-ch11-s01-ex03.markdown) — Solved
+- [Exercise 11.1.4](ch11/s01/GTM080-ch11-s01-ex04.markdown) — Solved
+- [Exercise 11.1.5](ch11/s01/GTM080-ch11-s01-ex05.markdown) — Solved
+- [Exercise 11.1.6](ch11/s01/GTM080-ch11-s01-ex06.markdown) — Solved
+- [Exercise 11.1.7](ch11/s01/GTM080-ch11-s01-ex07.markdown) — Solved
+- [Exercise 11.1.8](ch11/s01/GTM080-ch11-s01-ex08.markdown) — Solved
+- [Exercise 11.1.9](ch11/s01/GTM080-ch11-s01-ex09.markdown) — Solved
+- [Exercise 11.1.10](ch11/s01/GTM080-ch11-s01-ex10.markdown) — Solved
+- [Exercise 11.1.11](ch11/s01/GTM080-ch11-s01-ex11.markdown) — Solved
+- [Exercise 11.1.12](ch11/s01/GTM080-ch11-s01-ex12.markdown) — Solved
+- [Constructing Extension from Factor Sets — induced action and transversal](ch11/s01/GTM080-ch11-s01-factoraction.markdown) — Solved
+- [Constructing Extension from Factor Sets — associativity](ch11/s01/GTM080-ch11-s01-factorassociativity.markdown) — Solved
+- [Constructing Extension from Factor Sets — identity element](ch11/s01/GTM080-ch11-s01-factoridentity.markdown) — Solved
+- [Constructing Extension from Factor Sets — inverse element](ch11/s01/GTM080-ch11-s01-factorinverse.markdown) — Solved
+- [Complements and Derivations — inverse mappings](ch11/s01/GTM080-ch11-s01-inversecorrespondence.markdown) — Solved
+- [Morphisms of Extensions — isomorphism of the middle groups](ch11/s01/GTM080-ch11-s01-middleisomorphism.markdown) — Solved
+- [Equivalence Classes in M(U,V,N,ξ) — restriction of derivations](ch11/s01/GTM080-ch11-s01-restriction.markdown) — Solved
+- [Exercise 11.2.1*](ch11/s02/GTM080-ch11-s02-ex01.markdown) — Solved
+- [Exercise 11.2.2*](ch11/s02/GTM080-ch11-s02-ex02.markdown) — Solved
+- [Exercise 11.2.3*](ch11/s02/GTM080-ch11-s02-ex03.markdown) — Solved
+- [Exercise 11.2.4](ch11/s02/GTM080-ch11-s02-ex04.markdown) — Solved
+- [Exercise 11.2.5](ch11/s02/GTM080-ch11-s02-ex05.markdown) — Solved
+- [Exercise 11.2.6](ch11/s02/GTM080-ch11-s02-ex06.markdown) — Solved
+- [Exercise 11.2.7](ch11/s02/GTM080-ch11-s02-ex07.markdown) — Solved
+- [Exercise 11.2.8](ch11/s02/GTM080-ch11-s02-ex08.markdown) — Solved
+- [Exercise 11.2.9](ch11/s02/GTM080-ch11-s02-ex09.markdown) — Solved
+- [Exercise 11.2.10](ch11/s02/GTM080-ch11-s02-ex10.markdown) — Solved
+- [Exercise 11.2.11](ch11/s02/GTM080-ch11-s02-ex11.markdown) — Solved
+- [Exercise 11.2.12](ch11/s02/GTM080-ch11-s02-ex12.markdown) — Solved
+- [Homotopy — equivalence relation](ch11/s02/GTM080-ch11-s02-homotopyequivalence.markdown) — Solved
+- [Homotopy — the two middle triangles](ch11/s02/GTM080-ch11-s02-homotopytriangles.markdown) — Solved
+- [Augmentation Ideals — augmentation is a ring homomorphism](ch11/s03/GTM080-ch11-s03-augmentation.markdown) — Solved
+- [Augmentation Ideals — free abelian basis of the augmentation ideal](ch11/s03/GTM080-ch11-s03-augmentationbasis.markdown) — Solved
+- [Cocycles and Coboundaries — the induced cochain differential](ch11/s03/GTM080-ch11-s03-cochaindifferential.markdown) — Solved
+- [Exercise 11.3.1*](ch11/s03/GTM080-ch11-s03-ex01.markdown) — Solved
+- [Exercise 11.3.2](ch11/s03/GTM080-ch11-s03-ex02.markdown) — Solved
+- [Exercise 11.3.3](ch11/s03/GTM080-ch11-s03-ex03.markdown) — Solved
+- [Exercise 11.3.4](ch11/s03/GTM080-ch11-s03-ex04.markdown) — Solved
+- [Exercise 11.3.5](ch11/s03/GTM080-ch11-s03-ex05.markdown) — Solved
+- [Exercise 11.3.6](ch11/s03/GTM080-ch11-s03-ex06.markdown) — Solved
+- [Exercise 11.3.7](ch11/s03/GTM080-ch11-s03-ex07.markdown) — Solved
+- [Exercise 11.3.8](ch11/s03/GTM080-ch11-s03-ex08.markdown) — Solved
+- [Exercise 11.3.9](ch11/s03/GTM080-ch11-s03-ex09.markdown) — Solved
+- [Exercise 11.3.10](ch11/s03/GTM080-ch11-s03-ex10.markdown) — Solved
+- [11.3.5 — exactness of the Gruenberg resolution](ch11/s03/GTM080-ch11-s03-gruenbergexactness.markdown) — Solved
+- [Relative Augmentation Ideals — quotient group-ring homomorphism](ch11/s03/GTM080-ch11-s03-quotientring.markdown) — Solved
+- [Exercise 11.4.1](ch11/s04/GTM080-ch11-s04-ex01.markdown) — Solved
+- [Exercise 11.4.2](ch11/s04/GTM080-ch11-s04-ex02.markdown) — Solved
+- [Exercise 11.4.3](ch11/s04/GTM080-ch11-s04-ex03.markdown) — Partial
+- [Exercise 11.4.4](ch11/s04/GTM080-ch11-s04-ex04.markdown) — Solved
+- [Exercise 11.4.5](ch11/s04/GTM080-ch11-s04-ex05.markdown) — Solved
+- [Exercise 11.4.6](ch11/s04/GTM080-ch11-s04-ex06.markdown) — Solved
+- [Exercise 11.4.7](ch11/s04/GTM080-ch11-s04-ex07.markdown) — Solved
+- [Exercise 11.4.8*](ch11/s04/GTM080-ch11-s04-ex08.markdown) — Solved
+- [Exercise 11.4.9](ch11/s04/GTM080-ch11-s04-ex09.markdown) — Solved
+- [Exercise 11.4.10](ch11/s04/GTM080-ch11-s04-ex10.markdown) — Solved
+- [Exercise 11.4.11](ch11/s04/GTM080-ch11-s04-ex11.markdown) — Solved
+- [Exercise 11.4.12](ch11/s04/GTM080-ch11-s04-ex12.markdown) — Solved
+- [Exercise 11.4.13](ch11/s04/GTM080-ch11-s04-ex13.markdown) — Solved
+- [Exercise 11.4.14](ch11/s04/GTM080-ch11-s04-ex14.markdown) — Solved
+- [Exercise 11.4.15](ch11/s04/GTM080-ch11-s04-ex15.markdown) — Solved
+- [Exercise 11.4.16*](ch11/s04/GTM080-ch11-s04-ex16.markdown) — Solved
+- [Exercise 11.4.17](ch11/s04/GTM080-ch11-s04-ex17.markdown) — Solved
+- [11.4.17 — exactness at the two abelianizations](ch11/s04/GTM080-ch11-s04-fivetermend.markdown) — Solved
+- [The Third Cohomology Group and Obstructions — formula (26)](ch11/s04/GTM080-ch11-s04-obstructioncomposition.markdown) — Solved
+- [The Third Cohomology Group and Obstructions — the F-operator homomorphism defining M](ch11/s04/GTM080-ch11-s04-obstructionkernel.markdown) — Solved
+- [The Third Cohomology Group and Obstructions — formula (25)](ch11/s04/GTM080-ch11-s04-obstructionproduct.markdown) — Solved
+- [11.4.8 — equivariance of the relation-module map](ch11/s04/GTM080-ch11-s04-relationmodule.markdown) — Solved
+- [Products of Normal Locally Nilpotent Subgroups — union of a chain](ch12/s01/GTM080-ch12-s01-chainunion.markdown) — Solved
+- [Exercise 12.1.1](ch12/s01/GTM080-ch12-s01-ex01.markdown) — Solved
+- [Exercise 12.1.2](ch12/s01/GTM080-ch12-s01-ex02.markdown) — Solved
+- [Exercise 12.1.3](ch12/s01/GTM080-ch12-s01-ex03.markdown) — Solved
+- [Exercise 12.1.4](ch12/s01/GTM080-ch12-s01-ex04.markdown) — Solved
+- [Exercise 12.1.5*](ch12/s01/GTM080-ch12-s01-ex05.markdown) — Solved
+- [Exercise 12.1.6](ch12/s01/GTM080-ch12-s01-ex06.markdown) — Solved
+- [Exercise 12.1.7](ch12/s01/GTM080-ch12-s01-ex07.markdown) — Solved
+- [Exercise 12.1.8](ch12/s01/GTM080-ch12-s01-ex08.markdown) — Solved
+- [Exercise 12.1.9](ch12/s01/GTM080-ch12-s01-ex09.markdown) — Solved
+- [Exercise 12.1.10](ch12/s01/GTM080-ch12-s01-ex10.markdown) — Solved
+- [Exercise 12.1.11](ch12/s01/GTM080-ch12-s01-ex11.markdown) — Solved
+- [Products of Normal Locally Nilpotent Subgroups — Fitting subgroup and Hirsch–Plotkin radical](ch12/s01/GTM080-ch12-s01-fittingradical.markdown) — Solved
+- [Locally Nilpotent Groups — closure under subgroups and images](ch12/s01/GTM080-ch12-s01-localclosure.markdown) — Solved
+- [12.1.8 — converse for finite products of Černikov p-groups](ch12/s01/GTM080-ch12-s01-minimalconverse.markdown) — Solved
+- [12.1.4 — ascending series of normal closures](ch12/s01/GTM080-ch12-s01-normalclosures.markdown) — Solved
+- [Exercise 12.2.1](ch12/s02/GTM080-ch12-s02-ex01.markdown) — Solved
+- [Exercise 12.2.2](ch12/s02/GTM080-ch12-s02-ex02.markdown) — Solved
+- [Exercise 12.2.3](ch12/s02/GTM080-ch12-s02-ex03.markdown) — Solved
+- [Exercise 12.2.4](ch12/s02/GTM080-ch12-s02-ex04.markdown) — Solved
+- [Exercise 12.2.5](ch12/s02/GTM080-ch12-s02-ex05.markdown) — Solved
+- [Exercise 12.2.6](ch12/s02/GTM080-ch12-s02-ex06.markdown) — Solved
+- [Exercise 12.2.7](ch12/s02/GTM080-ch12-s02-ex07.markdown) — Solved
+- [Exercise 12.2.8](ch12/s02/GTM080-ch12-s02-ex08.markdown) — Solved
+- [Exercise 12.2.9](ch12/s02/GTM080-ch12-s02-ex09.markdown) — Solved
+- [Exercise 12.2.10](ch12/s02/GTM080-ch12-s02-ex10.markdown) — Solved
+- [Exercise 12.2.11](ch12/s02/GTM080-ch12-s02-ex11.markdown) — Solved
+- [Exercise 12.2.12*](ch12/s02/GTM080-ch12-s02-ex12.markdown) — Solved
+- [Exercise 12.2.13](ch12/s02/GTM080-ch12-s02-ex13.markdown) — Solved
+- [Exercise 12.2.14](ch12/s02/GTM080-ch12-s02-ex14.markdown) — Solved
+- [Exercise 12.2.15](ch12/s02/GTM080-ch12-s02-ex15.markdown) — Solved
+- [Exercise 12.2.16*](ch12/s02/GTM080-ch12-s02-ex16.markdown) — Solved
+- [12.2.3 — characterization by the hypercenter](ch12/s02/GTM080-ch12-s02-hypercenter.markdown) — Solved
+- [Engel Elements — inclusions between the four sets](ch12/s03/GTM080-ch12-s03-engelinclusions.markdown) — Solved
+- [Exercise 12.3.1](ch12/s03/GTM080-ch12-s03-ex01.markdown) — Solved
+- [Exercise 12.3.2](ch12/s03/GTM080-ch12-s03-ex02.markdown) — Solved
+- [Exercise 12.3.3](ch12/s03/GTM080-ch12-s03-ex03.markdown) — Solved
+- [Exercise 12.3.4](ch12/s03/GTM080-ch12-s03-ex04.markdown) — Solved
+- [Exercise 12.3.5](ch12/s03/GTM080-ch12-s03-ex05.markdown) — Solved
+- [Exercise 12.3.6](ch12/s03/GTM080-ch12-s03-ex06.markdown) — Solved
+- [Exercise 12.3.7](ch12/s03/GTM080-ch12-s03-ex07.markdown) — Partial
+- [Engel Structure in Groups with the Maximal Condition — Engel groups with max](ch12/s03/GTM080-ch12-s03-maxengel.markdown) — Solved
+- [12.4.5 — completion of the proof of Černikov's theorem](ch12/s04/GTM080-ch12-s04-cernikovcompletion.markdown) — Solved
+- [Exercise 12.4.1](ch12/s04/GTM080-ch12-s04-ex01.markdown) — Solved
+- [Exercise 12.4.2](ch12/s04/GTM080-ch12-s04-ex02.markdown) — Solved
+- [Exercise 12.4.3](ch12/s04/GTM080-ch12-s04-ex03.markdown) — Solved
+- [Exercise 12.4.4](ch12/s04/GTM080-ch12-s04-ex04.markdown) — Solved
+- [Exercise 12.4.5](ch12/s04/GTM080-ch12-s04-ex05.markdown) — Solved
+- [Exercise 12.4.6](ch12/s04/GTM080-ch12-s04-ex06.markdown) — Solved
+- [Exercise 12.4.7](ch12/s04/GTM080-ch12-s04-ex07.markdown) — Solved
+- [Exercise 12.4.8](ch12/s04/GTM080-ch12-s04-ex08.markdown) — Solved
+- [Exercise 12.4.9](ch12/s04/GTM080-ch12-s04-ex09.markdown) — Solved
+- [Exercise 12.4.10](ch12/s04/GTM080-ch12-s04-ex10.markdown) — Solved
+- [Exercise 12.4.11](ch12/s04/GTM080-ch12-s04-ex11.markdown) — Solved
+- [Exercise 12.4.12*](ch12/s04/GTM080-ch12-s04-ex12.markdown) — Solved
+- [Exercise 12.4.13](ch12/s04/GTM080-ch12-s04-ex13.markdown) — Partial
+- [Exercise 12.4.14](ch12/s04/GTM080-ch12-s04-ex14.markdown) — Solved
+- [Exercise 12.4.15](ch12/s04/GTM080-ch12-s04-ex15.markdown) — Partial
+- [Exercise 12.4.16](ch12/s04/GTM080-ch12-s04-ex16.markdown) — Solved
+- [Composition Series — failure of Jordan–Hölder for general series](ch12/s04/GTM080-ch12-s04-jordanholder.markdown) — Solved
+- [Classes of Groups Defined by General Series — completeness of the series](ch12/s04/GTM080-ch12-s04-seriescompleteness.markdown) — Solved
+- [Exercise 12.5.1](ch12/s05/GTM080-ch12-s05-ex01.markdown) — Solved
+- [Exercise 12.5.2](ch12/s05/GTM080-ch12-s05-ex02.markdown) — Solved
+- [Exercise 12.5.3](ch12/s05/GTM080-ch12-s05-ex03.markdown) — Solved
+- [Exercise 12.5.4](ch12/s05/GTM080-ch12-s05-ex04.markdown) — Solved
+- [Exercise 12.5.5](ch12/s05/GTM080-ch12-s05-ex05.markdown) — Solved
+- [Exercise 12.5.6](ch12/s05/GTM080-ch12-s05-ex06.markdown) — Solved
+- [Exercise 12.5.7](ch12/s05/GTM080-ch12-s05-ex07.markdown) — Solved
+- [An Example of a Group Without the Subnormal Join Property — commutativity and involutions](ch13/s01/GTM080-ch13-s01-elementary-abelian.markdown) — Solved
+- [Exercise 13.1.1](ch13/s01/GTM080-ch13-s01-ex01.markdown) — Solved
+- [Exercise 13.1.2](ch13/s01/GTM080-ch13-s01-ex02.markdown) — Solved
+- [Exercise 13.1.3](ch13/s01/GTM080-ch13-s01-ex03.markdown) — Solved
+- [Exercise 13.1.4](ch13/s01/GTM080-ch13-s01-ex04.markdown) — Solved
+- [Exercise 13.1.5](ch13/s01/GTM080-ch13-s01-ex05.markdown) — Solved
+- [Exercise 13.1.6](ch13/s01/GTM080-ch13-s01-ex06.markdown) — Solved
+- [Exercise 13.1.7](ch13/s01/GTM080-ch13-s01-ex07.markdown) — Solved
+- [Exercise 13.1.8](ch13/s01/GTM080-ch13-s01-ex08.markdown) — Solved
+- [Exercise 13.1.9](ch13/s01/GTM080-ch13-s01-ex09.markdown) — Solved
+- [Exercise 13.1.10](ch13/s01/GTM080-ch13-s01-ex10.markdown) — Solved
+- [Exercise 13.1.11](ch13/s01/GTM080-ch13-s01-ex11.markdown) — Solved
+- [Exercise 13.1.12](ch13/s01/GTM080-ch13-s01-ex12.markdown) — Solved
+- [Intersections of Subnormal Subgroups — finite intersections](ch13/s01/GTM080-ch13-s01-finite-intersections.markdown) — Solved
+- [An Example of a Group Without the Subnormal Join Property — the automorphisms u_n and v_n](ch13/s01/GTM080-ch13-s01-shear-automorphisms.markdown) — Solved
+- [Joins and Intersections of Subnormal Subgroups — transfinite extension of successive normal closures](ch13/s01/GTM080-ch13-s01-transfinite.markdown) — Solved
+- [Exercise 13.2.1](ch13/s02/GTM080-ch13-s02-ex01.markdown) — Solved
+- [Exercise 13.2.2](ch13/s02/GTM080-ch13-s02-ex02.markdown) — Solved
+- [Exercise 13.2.3](ch13/s02/GTM080-ch13-s02-ex03.markdown) — Solved
+- [Exercise 13.2.4](ch13/s02/GTM080-ch13-s02-ex04.markdown) — Solved
+- [Exercise 13.2.5](ch13/s02/GTM080-ch13-s02-ex05.markdown) — Solved
+- [Exercise 13.2.6](ch13/s02/GTM080-ch13-s02-ex06.markdown) — Solved
+- [Exercise 13.2.7](ch13/s02/GTM080-ch13-s02-ex07.markdown) — Solved
+- [Exercise 13.2.8](ch13/s02/GTM080-ch13-s02-ex08.markdown) — Solved
+- [Exercise 13.2.9](ch13/s02/GTM080-ch13-s02-ex09.markdown) — Solved
+- [Exercise 13.2.10](ch13/s02/GTM080-ch13-s02-ex10.markdown) — Solved
+- [Exercise 13.3.1](ch13/s03/GTM080-ch13-s03-ex01.markdown) — Solved
+- [Exercise 13.3.2](ch13/s03/GTM080-ch13-s03-ex02.markdown) — Solved
+- [Exercise 13.3.3](ch13/s03/GTM080-ch13-s03-ex03.markdown) — Solved
+- [Exercise 13.3.4](ch13/s03/GTM080-ch13-s03-ex04.markdown) — Solved
+- [Exercise 13.3.5](ch13/s03/GTM080-ch13-s03-ex05.markdown) — Solved
+- [Exercise 13.3.6](ch13/s03/GTM080-ch13-s03-ex06.markdown) — Solved
+- [Exercise 13.3.7](ch13/s03/GTM080-ch13-s03-ex07.markdown) — Solved
+- [Exercise 13.3.8](ch13/s03/GTM080-ch13-s03-ex08.markdown) — Solved
+- [Exercise 13.3.9](ch13/s03/GTM080-ch13-s03-ex09.markdown) — Solved
+- [Exercise 13.3.10](ch13/s03/GTM080-ch13-s03-ex10.markdown) — Solved
+- [Exercise 13.4.1](ch13/s04/GTM080-ch13-s04-ex01.markdown) — Solved
+- [Exercise 13.4.2](ch13/s04/GTM080-ch13-s04-ex02.markdown) — Solved
+- [Exercise 13.4.3](ch13/s04/GTM080-ch13-s04-ex03.markdown) — Solved
+- [Exercise 13.4.4](ch13/s04/GTM080-ch13-s04-ex04.markdown) — Solved
+- [Exercise 13.4.5](ch13/s04/GTM080-ch13-s04-ex05.markdown) — Solved
+- [Exercise 13.4.6](ch13/s04/GTM080-ch13-s04-ex06.markdown) — Solved
+- [Exercise 13.4.7](ch13/s04/GTM080-ch13-s04-ex07.markdown) — Solved
+- [Exercise 13.4.8](ch13/s04/GTM080-ch13-s04-ex08.markdown) — Solved
+- [Exercise 13.4.9](ch13/s04/GTM080-ch13-s04-ex09.markdown) — Solved
+- [Exercise 13.4.10](ch13/s04/GTM080-ch13-s04-ex10.markdown) — Solved
+- [Exercise 13.4.11](ch13/s04/GTM080-ch13-s04-ex11.markdown) — Solved
+- [Exercise 13.4.12](ch13/s04/GTM080-ch13-s04-ex12.markdown) — Solved
+- [Power Automorphisms — subgroup property](ch13/s04/GTM080-ch13-s04-power-automorphisms.markdown) — Solved
+- [Constructing Finite Soluble T-Groups — finiteness and solubility](ch13/s04/GTM080-ch13-s04-semidir-soluble.markdown) — Solved
+- [Finite Insoluble T-Groups and the Schreier Conjecture — existence of the soluble radical](ch13/s04/GTM080-ch13-s04-soluble-radical.markdown) — Solved
+- [Exercise 13.5.1](ch13/s05/GTM080-ch13-s05-ex01.markdown) — Solved
+- [Exercise 13.5.2](ch13/s05/GTM080-ch13-s05-ex02.markdown) — Solved
+- [Exercise 13.5.3](ch13/s05/GTM080-ch13-s05-ex03.markdown) — Solved
+- [Exercise 13.5.4](ch13/s05/GTM080-ch13-s05-ex04.markdown) — Solved
+- [Exercise 13.5.5](ch13/s05/GTM080-ch13-s05-ex05.markdown) — Solved
+- [Exercise 13.5.6](ch13/s05/GTM080-ch13-s05-ex06.markdown) — Solved
+- [Exercise 13.5.7](ch13/s05/GTM080-ch13-s05-ex07.markdown) — Solved
+- [Exercise 13.5.8](ch13/s05/GTM080-ch13-s05-ex08.markdown) — Solved
+- [Exercise 13.5.9](ch13/s05/GTM080-ch13-s05-ex09.markdown) — Solved
+- [Exercise 13.5.10](ch13/s05/GTM080-ch13-s05-ex10.markdown) — Solved
+- [14.1.1 — torsion-freeness and the basis of X′](ch14/s01/GTM080-ch14-s01-commutator-basis.markdown) — Solved
+- [14.1.1 — continuum many kernels and isomorphism classes](ch14/s01/GTM080-ch14-s01-continuum-kernels.markdown) — Solved
+- [14.1.2 — countability of finite presentations](ch14/s01/GTM080-ch14-s01-countable-presentations.markdown) — Solved
+- [Exercise 14.1.1](ch14/s01/GTM080-ch14-s01-ex01.markdown) — Solved
+- [Exercise 14.1.2](ch14/s01/GTM080-ch14-s01-ex02.markdown) — Solved
+- [Exercise 14.1.3](ch14/s01/GTM080-ch14-s01-ex03.markdown) — Solved
+- [Exercise 14.1.4](ch14/s01/GTM080-ch14-s01-ex04.markdown) — Solved
+- [Exercise 14.1.5](ch14/s01/GTM080-ch14-s01-ex05.markdown) — Solved
+- [Exercise 14.1.6](ch14/s01/GTM080-ch14-s01-ex06.markdown) — Solved
+- [Exercise 14.1.7](ch14/s01/GTM080-ch14-s01-ex07.markdown) — Solved
+- [Exercise 14.1.8](ch14/s01/GTM080-ch14-s01-ex08.markdown) — Solved
+- [Exercise 14.1.9](ch14/s01/GTM080-ch14-s01-ex09.markdown) — Solved
+- [Exercise 14.1.10](ch14/s01/GTM080-ch14-s01-ex10.markdown) — Solved
+- [14.1.1 — infinite order of the shift](ch14/s01/GTM080-ch14-s01-infinite-shift.markdown) — Solved
+- [Construction — ascending sequence of kernels](ch14/s02/GTM080-ch14-s02-ascending-kernels.markdown) — Solved
+- [14.2.1 — the images of the iterated commutators](ch14/s02/GTM080-ch14-s02-commutator-induction.markdown) — Solved
+- [Exercise 14.2.1](ch14/s02/GTM080-ch14-s02-ex01.markdown) — Solved
+- [Exercise 14.2.2](ch14/s02/GTM080-ch14-s02-ex02.markdown) — Solved
+- [Exercise 14.2.3](ch14/s02/GTM080-ch14-s02-ex03.markdown) — Solved
+- [Exercise 14.2.4](ch14/s02/GTM080-ch14-s02-ex04.markdown) — Solved
+- [Exercise 14.2.5](ch14/s02/GTM080-ch14-s02-ex05.markdown) — Solved
+- [Exercise 14.2.6](ch14/s02/GTM080-ch14-s02-ex06.markdown) — Solved
+- [Exercise 14.2.7](ch14/s02/GTM080-ch14-s02-ex07.markdown) — Solved
+- [Construction — normal form for A](ch14/s02/GTM080-ch14-s02-free-product-normal-form.markdown) — Solved
+- [14.3.7 — the subgroup generated by the centralizers of nonidentity elements of P](ch14/s03/GTM080-ch14-s03-centralizers.markdown) — Solved
+- [Locally Finite Groups — closure under subgroups and images](ch14/s03/GTM080-ch14-s03-closure.markdown) — Solved
+- [Exercise 14.3.1](ch14/s03/GTM080-ch14-s03-ex01.markdown) — Solved
+- [Exercise 14.3.2](ch14/s03/GTM080-ch14-s03-ex02.markdown) — Solved
+- [Exercise 14.3.3](ch14/s03/GTM080-ch14-s03-ex03.markdown) — Solved
+- [Exercise 14.3.4](ch14/s03/GTM080-ch14-s03-ex04.markdown) — Solved
+- [Exercise 14.3.5](ch14/s03/GTM080-ch14-s03-ex05.markdown) — Solved
+- [Exercise 14.3.6](ch14/s03/GTM080-ch14-s03-ex06.markdown) — Solved
+- [Exercise 14.3.7](ch14/s03/GTM080-ch14-s03-ex07.markdown) — Solved
+- [Exercise 14.3.8*](ch14/s03/GTM080-ch14-s03-ex08.markdown) — Solved
+- [Sylow Subgroups in Locally Finite Groups — existence of Sylow subgroups](ch14/s03/GTM080-ch14-s03-sylow-existence.markdown) — Solved
+- [Sylow Subgroups in Locally Finite Groups — the restricted product of copies of S₃](ch14/s03/GTM080-ch14-s03-symmetric-example.markdown) — Solved
+- [Exercise 14.4.1](ch14/s04/GTM080-ch14-s04-ex01.markdown) — Solved
+- [Exercise 14.4.2](ch14/s04/GTM080-ch14-s04-ex02.markdown) — Solved
+- [Exercise 14.4.3](ch14/s04/GTM080-ch14-s04-ex03.markdown) — Solved
+- [Exercise 14.4.4](ch14/s04/GTM080-ch14-s04-ex04.markdown) — Solved
+- [14.5.14 — the central divisible p-subgroup and the quotient Sylow subgroup](ch14/s05/GTM080-ch14-s05-central-divisible.markdown) — Solved
+- [14.5.4 — induction for iterated commutators of normal subgroups](ch14/s05/GTM080-ch14-s05-commutator-induction.markdown) — Solved
+- [14.5.14 — trivial intersection and finite support of the diagonal image](ch14/s05/GTM080-ch14-s05-diagonal-embedding.markdown) — Solved
+- [Exercise 14.5.1](ch14/s05/GTM080-ch14-s05-ex01.markdown) — Solved
+- [Exercise 14.5.2](ch14/s05/GTM080-ch14-s05-ex02.markdown) — Solved
+- [Exercise 14.5.3](ch14/s05/GTM080-ch14-s05-ex03.markdown) — Solved
+- [Exercise 14.5.4](ch14/s05/GTM080-ch14-s05-ex04.markdown) — Solved
+- [Exercise 14.5.5](ch14/s05/GTM080-ch14-s05-ex05.markdown) — Solved
+- [Exercise 14.5.6](ch14/s05/GTM080-ch14-s05-ex06.markdown) — Solved
+- [Exercise 14.5.7](ch14/s05/GTM080-ch14-s05-ex07.markdown) — Solved
+- [Exercise 14.5.8](ch14/s05/GTM080-ch14-s05-ex08.markdown) — Solved
+- [Exercise 14.5.9](ch14/s05/GTM080-ch14-s05-ex09.markdown) — Solved
+- [Exercise 14.5.10](ch14/s05/GTM080-ch14-s05-ex10.markdown) — Solved
+- [Exercise 14.5.11](ch14/s05/GTM080-ch14-s05-ex11.markdown) — Solved
+- [Groups with Finite Conjugacy Classes — closure under subgroups, images and direct products](ch14/s05/GTM080-ch14-s05-fc-closure.markdown) — Solved
+- [14.5.14 — kernel of the commutator homomorphism](ch14/s05/GTM080-ch14-s05-kernel-centralizer.markdown) — Solved
+- [14.5.15 — lifting p-elements from a quotient](ch14/s05/GTM080-ch14-s05-lift-p-elements.markdown) — Solved
+- [14.5.14 — the subgroup generated by subgroups with no proper finite-index subgroups](ch14/s05/GTM080-ch14-s05-no-finite-index.markdown) — Solved
+- [Exercise 15.1.1](ch15/s01/GTM080-ch15-s01-ex01.markdown) — Solved
+- [Exercise 15.1.2](ch15/s01/GTM080-ch15-s01-ex02.markdown) — Solved
+- [Exercise 15.1.3](ch15/s01/GTM080-ch15-s01-ex03.markdown) — Solved
+- [Exercise 15.1.4](ch15/s01/GTM080-ch15-s01-ex04.markdown) — Solved
+- [Exercise 15.1.5](ch15/s01/GTM080-ch15-s01-ex05.markdown) — Solved
+- [Exercise 15.1.6](ch15/s01/GTM080-ch15-s01-ex06.markdown) — Solved
+- [Exercise 15.1.7](ch15/s01/GTM080-ch15-s01-ex07.markdown) — Solved
+- [Exercise 15.1.8](ch15/s01/GTM080-ch15-s01-ex08.markdown) — Solved
+- [Soluble Linear Groups — linearity of finite groups](ch15/s01/GTM080-ch15-s01-finite-linear.markdown) — Solved
+- [Soluble Linear Groups — rational representation on a torsion-free abelian normal subgroup](ch15/s01/GTM080-ch15-s01-rational-action.markdown) — Solved
+- [15.1.1 — triangularizability of the intersection and its index](ch15/s01/GTM080-ch15-s01-triangular-intersection.markdown) — Solved
+- [Exercise 15.2.1](ch15/s02/GTM080-ch15-s02-ex01.markdown) — Solved
+- [Exercise 15.2.2](ch15/s02/GTM080-ch15-s02-ex02.markdown) — Solved
+- [Exercise 15.2.3](ch15/s02/GTM080-ch15-s02-ex03.markdown) — Solved
+- [Exercise 15.2.4](ch15/s02/GTM080-ch15-s02-ex04.markdown) — Solved
+- [Exercise 15.2.5](ch15/s02/GTM080-ch15-s02-ex05.markdown) — Solved
+- [Exercise 15.2.6](ch15/s02/GTM080-ch15-s02-ex06.markdown) — Solved
+- [Exercise 15.2.7](ch15/s02/GTM080-ch15-s02-ex07.markdown) — Solved
+- [Exercise 15.2.8](ch15/s02/GTM080-ch15-s02-ex08.markdown) — Solved
+- [Exercise 15.2.9](ch15/s02/GTM080-ch15-s02-ex09.markdown) — Partial
+- [Soluble Groups with Finiteness Conditions on Abelian Subgroups — finiteness from abelian subgroups](ch15/s02/GTM080-ch15-s02-finite-abelian-subgroups.markdown) — Solved
+- [Minimax Groups — finite rank of abelian minimax groups](ch15/s02/GTM080-ch15-s02-minimax-rank.markdown) — Solved
+- [15.2.9 — reduction to torsion and torsion-free kernels](ch15/s02/GTM080-ch15-s02-torsion-reduction.markdown) — Solved
+- [Zero Divisors in Group Rings — infinite cyclic images of poly-infinite cyclic groups](ch15/s03/GTM080-ch15-s03-cyclic-image.markdown) — Solved
+- [Exercise 15.3.1](ch15/s03/GTM080-ch15-s03-ex01.markdown) — Solved
+- [Exercise 15.3.2](ch15/s03/GTM080-ch15-s03-ex02.markdown) — Solved
+- [Exercise 15.3.3](ch15/s03/GTM080-ch15-s03-ex03.markdown) — Solved
+- [Exercise 15.3.4](ch15/s03/GTM080-ch15-s03-ex04.markdown) — Solved
+- [Exercise 15.3.5](ch15/s03/GTM080-ch15-s03-ex05.markdown) — Solved
+- [Exercise 15.3.6](ch15/s03/GTM080-ch15-s03-ex06.markdown) — Solved
+- [Exercise 15.3.7](ch15/s03/GTM080-ch15-s03-ex07.markdown) — Solved
+- [Exercise 15.3.8](ch15/s03/GTM080-ch15-s03-ex08.markdown) — Solved
+- [15.3.4 — finite sums of polycentral ideals](ch15/s03/GTM080-ch15-s03-polycentral-sums.markdown) — Solved
+- [15.3.6 — stabilization of the upper central series](ch15/s03/GTM080-ch15-s03-upper-stabilization.markdown) — Solved
+- [15.4.2(iii) — the free submodule and the π-torsion quotient](ch15/s04/GTM080-ch15-s04-ascending-series.markdown) — Solved
+- [15.4.1 — centrality of M and finiteness of its centralizer](ch15/s04/GTM080-ch15-s04-centralizer-finiteness.markdown) — Solved
+- [Exercise 15.4.1](ch15/s04/GTM080-ch15-s04-ex01.markdown) — Solved
+- [Exercise 15.4.2](ch15/s04/GTM080-ch15-s04-ex02.markdown) — Solved
+- [Exercise 15.4.3](ch15/s04/GTM080-ch15-s04-ex03.markdown) — Solved
+- [Exercise 15.4.4](ch15/s04/GTM080-ch15-s04-ex04.markdown) — Solved
+- [Exercise 15.4.5*](ch15/s04/GTM080-ch15-s04-ex05.markdown) — Solved
+- [Exercise 15.4.6](ch15/s04/GTM080-ch15-s04-ex06.markdown) — Solved
+- [15.4.4 — embedding the fraction field in the simple module](ch15/s04/GTM080-ch15-s04-field-embedding.markdown) — Solved
+- [15.4.2(ii) — the field of fractions](ch15/s04/GTM080-ch15-s04-fraction-field.markdown) — Solved
+- [15.4.1 — the smallest nontrivial normal subgroup after quotienting](ch15/s04/GTM080-ch15-s04-monolith.markdown) — Solved
+- [15.4.4 — characteristic of the center of the endomorphism division ring](ch15/s04/GTM080-ch15-s04-schur-center.markdown) — Solved
+- [15.4.3 — the shift filtration and its successive factors](ch15/s04/GTM080-ch15-s04-shift-filtration.markdown) — Solved
+- [15.4.2(i) — submodules of modules in M(J,π)](ch15/s04/GTM080-ch15-s04-submodules.markdown) — Solved
+- [Exercise 15.5.1](ch15/s05/GTM080-ch15-s05-ex01.markdown) — Solved
+- [Exercise 15.5.2](ch15/s05/GTM080-ch15-s05-ex02.markdown) — Solved
+- [Exercise 15.5.3](ch15/s05/GTM080-ch15-s05-ex03.markdown) — Solved
+- [Exercise 15.5.4](ch15/s05/GTM080-ch15-s05-ex04.markdown) — Solved
+- [Exercise 15.5.5](ch15/s05/GTM080-ch15-s05-ex05.markdown) — Solved
+- [Exercise 15.5.6](ch15/s05/GTM080-ch15-s05-ex06.markdown) — Solved
+- [Exercise 15.5.7](ch15/s05/GTM080-ch15-s05-ex07.markdown) — Solved
+- [Exercise 15.5.8](ch15/s05/GTM080-ch15-s05-ex08.markdown) — Solved
+- [Exercise 15.5.9](ch15/s05/GTM080-ch15-s05-ex09.markdown) — Solved
+- [15.5.2 — multiplication by z on the direct limit](ch15/s05/GTM080-ch15-s05-exhaustion-automorphism.markdown) — Solved
+- [15.5.1 — the Fitting and Frattini subgroups under quotient maps](ch15/s05/GTM080-ch15-s05-frattini-images.markdown) — Solved
+- [15.5.2 — finite generation over the enlarged group ring](ch15/s05/GTM080-ch15-s05-limit-generators.markdown) — Solved
+- [15.5.1 — centralization of a minimal normal subgroup by the Hirsch–Plotkin radical](ch15/s05/GTM080-ch15-s05-radical-centralization.markdown) — Solved
