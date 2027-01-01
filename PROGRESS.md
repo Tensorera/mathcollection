@@ -12,7 +12,7 @@
 | Sampled review | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Proofreading on main | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
-| Solutions | 72 / 304 | 23.7% | 0 | 42 | 190 | 0 | 0 | 0 |
+| Solutions | 73 / 304 | 24.0% | 0 | 42 | 189 | 0 | 0 | 0 |
 | Chinese translation | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 
 ## Volumes
@@ -107,7 +107,7 @@ Check existing work, contributor assignments and open PRs before claiming a task
 | [GTM080](ConvertedLatex%28EN%29/GTM080/) | A Course in the Theory of Groups | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM081](ConvertedLatex%28EN%29/GTM081/) | Lectures on Riemann Surfaces | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM082](ConvertedLatex%28EN%29/GTM082/) | Differential Forms in Algebraic Topology | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
-| [GTM083](ConvertedLatex%28EN%29/GTM083/) | Introduction to Cyclotomic Fields | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
+| [GTM083](ConvertedLatex%28EN%29/GTM083/) | Introduction to Cyclotomic Fields | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM084](ConvertedLatex%28EN%29/GTM084/) | A Classical Introduction to Modern Number Theory | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM085](ConvertedLatex%28EN%29/GTM085/) | Fourier Series A Modern Introduction Volume 2 | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM086](ConvertedLatex%28EN%29/GTM086/) | Introduction to Coding Theory | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
