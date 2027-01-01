@@ -12,7 +12,7 @@
 | Sampled review | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Proofreading on main | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
-| Solutions | 50 / 304 | 16.4% | 0 | 18 | 236 | 0 | 0 | 0 |
+| Solutions | 51 / 304 | 16.8% | 0 | 18 | 235 | 0 | 0 | 0 |
 | Chinese translation | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 
 ## Volumes
@@ -40,7 +40,7 @@ Check existing work, contributor assignments and open PRs before claiming a task
 | [GTM013](ConvertedLatex%28EN%29/GTM013/) | Rings and Categories of Modules | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM014](ConvertedLatex%28EN%29/GTM014/) | Stable Mappings and Their Singularities | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
 | [GTM015](ConvertedLatex%28EN%29/GTM015/) | Lectures in Functional Analysis and Operator Theory | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
-| [GTM016](ConvertedLatex%28EN%29/GTM016/) | The Structure of Fields | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
+| [GTM016](ConvertedLatex%28EN%29/GTM016/) | The Structure of Fields | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM017](ConvertedLatex%28EN%29/GTM017/) | Random Processes | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
 | [GTM018](ConvertedLatex%28EN%29/GTM018/) | Measure Theory | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM019](ConvertedLatex%28EN%29/GTM019/) | A Hilbert Space Problem Book | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |

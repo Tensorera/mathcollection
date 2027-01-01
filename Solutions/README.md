@@ -18,6 +18,7 @@ Worked solutions to exercises of the volumes in this repository. They are origin
 | [GTM012](GTM012/README.md) | Advanced Mathematical Analysis | 285 | 285 | 0 | 0 | 0 | — |
 | [GTM014](GTM014/README.md) | Stable Mappings and Their Singularities | 79 | 72 | 7 | 0 | 0 | — |
 | [GTM015](GTM015/README.md) | Lectures in Functional Analysis and Operator Theory | 285 | 284 | 0 | 0 | 1 | — |
+| [GTM016](GTM016/README.md) | The Structure of Fields | 279 | 279 | 0 | 0 | 0 | — |
 | [GTM017](GTM017/README.md) | Random Processes | 94 | 91 | 3 | 0 | 0 | — |
 | [GTM018](GTM018/README.md) | Measure Theory | 51 | 51 | 0 | 0 | 0 | — |
 | [GTM019](GTM019/README.md) | A Hilbert Space Problem Book | 250 | 250 | 0 | 0 | 0 | — |
@@ -72,7 +73,7 @@ Worked solutions to exercises of the volumes in this repository. They are origin
 | [GTM284](GTM284/README.md) | Spectral Theory | 72 | 72 | 0 | 0 | 0 | [17](GTM284/CORRECTIONS.md) |
 | [GTM294](GTM294/README.md) | Partial Differential Equations | 131 | 129 | 2 | 0 | 0 | — |
 | [GTM295](GTM295/README.md) | Measure Theory, Probability, and Stochastic Processes | 166 | 166 | 0 | 0 | 0 | — |
-| **Total** | | 10637 | 10556 | 61 | 0 | 20 | 159 |
+| **Total** | | 10916 | 10835 | 61 | 0 | 20 | 159 |
 
 [Alternative solutions](../SolutionVariants/) are listed separately and excluded from these totals.
 
