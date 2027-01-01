@@ -1,0 +1,189 @@
+# GTM076 — Algebraic Geometry
+
+183 recorded items; 179 Solved, 4 Partial, 0 Not solved, 0 No problem posed. Statuses are author assessments.
+
+All identified exercises attempted.
+
+- [§1.1.b (i)–(v)](ch01/s01/GTM076-ch01-s01-closedsets.markdown) — Solved
+- [Example 1.1 (v)](ch01/s01/GTM076-ch01-s01-example11v.markdown) — Solved
+- [Proposition 1.1](ch01/s01/GTM076-ch01-s01-prop11.markdown) — Solved
+- [§1.2, closed sets in the affine plane](ch01/s02/GTM076-ch01-s02-planeclosedsets.markdown) — Solved
+- [Proposition 1.2 (iv)](ch01/s03/GTM076-ch01-s03-prop12iv.markdown) — Solved
+- [§1.4.a, equivalence relation](ch01/s04/GTM076-ch01-s04-fractionrelation.markdown) — Solved
+- [Lemma 1.2 (ii), (iii)](ch01/s04/GTM076-ch01-s04-lemma12.markdown) — Solved
+- [Lemma 1.4, finite decomposition step](ch01/s06/GTM076-ch01-s06-lemma14.markdown) — Solved
+- [Proposition 1.6](ch01/s06/GTM076-ch01-s06-prop16.markdown) — Solved
+- [Proposition 1.9 (i) ⇒ (ii)](ch01/s07/GTM076-ch01-s07-prop19.markdown) — Solved
+- [Lemma 1.18](ch01/s10/GTM076-ch01-s10-lemma118.markdown) — Solved
+- [§1.10, homomorphism on stalks](ch01/s10/GTM076-ch01-s10-stalkmap.markdown) — Solved
+- [§1.10, stalk of a tensor product](ch01/s10/GTM076-ch01-s10-tensorstalk.markdown) — Solved
+- [§1.11.a, equal principal opens](ch01/s11/GTM076-ch01-s11-equalopens.markdown) — Solved
+- [§1.11.f, restriction to D(f)](ch01/s11/GTM076-ch01-s11-restriction.markdown) — Solved
+- [§1.11.f, tensor products](ch01/s11/GTM076-ch01-s11-tensor.markdown) — Solved
+- [§1.12.a, finite direct sums](ch01/s12/GTM076-ch01-s12-finitesum.markdown) — Solved
+- [Lemma 1.27, condition (2)](ch01/s12/GTM076-ch01-s12-lemma127.markdown) — Solved
+- [Proposition 1.22 (ii), (iii)](ch01/s12/GTM076-ch01-s12-prop122.markdown) — Solved
+- [§1.14, direct image sheaf](ch01/s14/GTM076-ch01-s14-directimage.markdown) — Solved
+- [Corollary to Theorem 1.15 (ii)](ch01/s15/GTM076-ch01-s15-cor115ii.markdown) — Solved
+- [Proposition 1.29](ch01/s17/GTM076-ch01-s17-prop129.markdown) — Solved
+- [§1.18, closed points of projective space](ch01/s18/GTM076-ch01-s18-closedpoints.markdown) — Solved
+- [§1.18.a, projective gluing conditions (i)–(iii)](ch01/s18/GTM076-ch01-s18-gluing.markdown) — Solved
+- [§1.20, gluing products over an affine base](ch01/s20/GTM076-ch01-s20-affinebase.markdown) — Solved
+- [§1.20, gluing products over a general base](ch01/s20/GTM076-ch01-s20-generalbase.markdown) — Solved
+- [Proposition 1.32](ch01/s20/GTM076-ch01-s20-prop132.markdown) — Solved
+- [Proposition 1.33 (i), (ii)](ch01/s20/GTM076-ch01-s20-prop133.markdown) — Solved
+- [Lemma 1.38](ch01/s23/GTM076-ch01-s23-lemma138.markdown) — Solved
+- [Lemma 1.39](ch01/s23/GTM076-ch01-s23-lemma139.markdown) — Solved
+- [Lemma 1.42](ch01/s24/GTM076-ch01-s24-lemma142.markdown) — Solved
+- [Proposition 1.51, condition (c.ii)](ch01/s27/GTM076-ch01-s27-prop151.markdown) — Solved
+- [Proposition 1.53](ch01/s27/GTM076-ch01-s27-prop153.markdown) — Solved
+- [Theorem 1.20 (ii), (iii)](ch01/s27/GTM076-ch01-s27-thm120.markdown) — Solved
+- [Theorem 1.22 (iv)](ch01/s28/GTM076-ch01-s28-thm122iv.markdown) — Solved
+- [1.1.](ch01/s29/GTM076-ch01-s29-ex01.markdown) — Solved
+- [1.2.](ch01/s29/GTM076-ch01-s29-ex02.markdown) — Solved
+- [1.3.](ch01/s29/GTM076-ch01-s29-ex03.markdown) — Solved
+- [1.4.](ch01/s29/GTM076-ch01-s29-ex04.markdown) — Solved
+- [1.5.](ch01/s29/GTM076-ch01-s29-ex05.markdown) — Solved
+- [1.6.](ch01/s29/GTM076-ch01-s29-ex06.markdown) — Solved
+- [1.7.](ch01/s29/GTM076-ch01-s29-ex07.markdown) — Solved
+- [1.8.](ch01/s29/GTM076-ch01-s29-ex08.markdown) — Solved
+- [1.9.](ch01/s29/GTM076-ch01-s29-ex09.markdown) — Solved
+- [1.10.](ch01/s29/GTM076-ch01-s29-ex10.markdown) — Solved
+- [Theorem 2.1, proof (3)](ch02/s02/GTM076-ch02-s02-thm21iii.markdown) — Solved
+- [Proposition 2.7](ch02/s03/GTM076-ch02-s03-prop27.markdown) — Solved
+- [§2.4, Remark on localization of primary decompositions](ch02/s04/GTM076-ch02-s04-localprimary.markdown) — Solved
+- [Lemma 2.9](ch02/s05/GTM076-ch02-s05-lemma29.markdown) — Solved
+- [Example 2.10, parameter verification](ch02/s06/GTM076-ch02-s06-example210.markdown) — Solved
+- [Theorem 2.9, Hilbert-function verification](ch02/s06/GTM076-ch02-s06-thm29hilbert.markdown) — Solved
+- [§2.9.d, base locus](ch02/s09/GTM076-ch02-s09-baselocus.markdown) — Solved
+- [Lemma 2.18](ch02/s09/GTM076-ch02-s09-lemma218.markdown) — Solved
+- [Proposition 2.14](ch02/s10/GTM076-ch02-s10-prop214.markdown) — Solved
+- [Example 2.15](ch02/s11/GTM076-ch02-s11-example215.markdown) — Solved
+- [Lemma 2.23, closed fiber product verification](ch02/s12/GTM076-ch02-s12-lemma223.markdown) — Solved
+- [Lemma 2.24](ch02/s12/GTM076-ch02-s12-lemma224.markdown) — Solved
+- [Proposition 2.17](ch02/s12/GTM076-ch02-s12-prop217.markdown) — Solved
+- [Theorem 2.22, neighborhood verification](ch02/s13/GTM076-ch02-s13-thm222.markdown) — Solved
+- [§2.14.a, sheaf conditions (4), (5)](ch02/s14/GTM076-ch02-s14-integralclosuresheaf.markdown) — Solved
+- [§2.14.b, gluing the normalization](ch02/s14/GTM076-ch02-s14-normalizationgluing.markdown) — Solved
+- [§2.16.a, étale space of the inverse image](ch02/s16/GTM076-ch02-s16-etalespace.markdown) — Solved
+- [Lemma 2.27](ch02/s16/GTM076-ch02-s16-lemma227.markdown) — Solved
+- [§2.16.b, inverse-image module adjunction](ch02/s16/GTM076-ch02-s16-moduleadjunction.markdown) — Solved
+- [§2.19.c, independence of the Cartier sheaf](ch02/s19/GTM076-ch02-s19-cartiersheaf.markdown) — Solved
+- [2.1.](ch02/s20/GTM076-ch02-s20-ex01.markdown) — Solved
+- [2.2.](ch02/s20/GTM076-ch02-s20-ex02.markdown) — Solved
+- [2.3.](ch02/s20/GTM076-ch02-s20-ex03.markdown) — Solved
+- [2.4.](ch02/s20/GTM076-ch02-s20-ex04.markdown) — Solved
+- [2.5.](ch02/s20/GTM076-ch02-s20-ex05.markdown) — Solved
+- [2.6.](ch02/s20/GTM076-ch02-s20-ex06.markdown) — Solved
+- [2.7.](ch02/s20/GTM076-ch02-s20-ex07.markdown) — Solved
+- [2.8.](ch02/s20/GTM076-ch02-s20-ex08.markdown) — Partial
+- [2.9.](ch02/s20/GTM076-ch02-s20-ex09.markdown) — Solved
+- [2.10.](ch02/s20/GTM076-ch02-s20-ex10.markdown) — Solved
+- [2.11.](ch02/s20/GTM076-ch02-s20-ex11.markdown) — Solved
+- [2.12.](ch02/s20/GTM076-ch02-s20-ex12.markdown) — Solved
+- [2.13.](ch02/s20/GTM076-ch02-s20-ex13.markdown) — Solved
+- [Example 3.3](ch03/s02/GTM076-ch03-s02-example33.markdown) — Solved
+- [Lemma 3.1, proof (3)](ch03/s03/GTM076-ch03-s03-lemma31.markdown) — Solved
+- [Proposition 3.3](ch03/s03/GTM076-ch03-s03-prop33.markdown) — Solved
+- [Lemma 3.2](ch03/s04/GTM076-ch03-s04-lemma32.markdown) — Solved
+- [Proposition 3.4 (ii)](ch03/s05/GTM076-ch03-s05-prop34ii.markdown) — Solved
+- [Proposition 3.7, Segre product chart verification](ch03/s05/GTM076-ch03-s05-prop37.markdown) — Solved
+- [§3.6.b, direct sums of schemes](ch03/s06/GTM076-ch03-s06-directsum.markdown) — Solved
+- [3.1.](ch03/s06/GTM076-ch03-s06-ex01.markdown) — Solved
+- [3.2.](ch03/s06/GTM076-ch03-s06-ex02.markdown) — Solved
+- [3.3.](ch03/s06/GTM076-ch03-s06-ex03.markdown) — Solved
+- [Proposition 4.1, bijectivity of F](ch04/s01/GTM076-ch04-s01-prop41bijection.markdown) — Solved
+- [Proposition 4.1, construction of the module sheaf](ch04/s01/GTM076-ch04-s01-prop41sheaf.markdown) — Solved
+- [Lemma 4.2, inductive ordering](ch04/s03/GTM076-ch04-s03-lemma42.markdown) — Solved
+- [Lemma 4.4, localization and coherence verification](ch04/s05/GTM076-ch04-s05-lemma44.markdown) — Solved
+- [4.1.](ch04/s08/GTM076-ch04-s08-ex01.markdown) — Solved
+- [Lemma 5.3, inverse construction](ch05/s02/GTM076-ch05-s02-lemma53.markdown) — Solved
+- [§5.3.a, restriction of regular forms to an affine open](ch05/s03/GTM076-ch05-s03-affinerestriction.markdown) — Solved
+- [Lemma 5.7](ch05/s06/GTM076-ch05-s06-lemma57.markdown) — Solved
+- [Example 5.8](ch05/s07/GTM076-ch05-s07-example58.markdown) — Solved
+- [5.1.](ch05/s08/GTM076-ch05-s08-ex01.markdown) — Solved
+- [5.2.](ch05/s08/GTM076-ch05-s08-ex02.markdown) — Solved
+- [Corollary to Theorem 6.2 (ii)](ch06/s01/GTM076-ch06-s01-cor62ii.markdown) — Solved
+- [Example 6.2, basis of regular differentials](ch06/s06/GTM076-ch06-s06-example62.markdown) — Solved
+- [§6.7.a, coordinate independence of the Wronski form](ch06/s07/GTM076-ch06-s07-coordinate.markdown) — Solved
+- [Proposition 6.7 (iii)](ch06/s07/GTM076-ch06-s07-prop67iii.markdown) — Solved
+- [Proposition 6.7 (v)](ch06/s07/GTM076-ch06-s07-prop67v.markdown) — Solved
+- [§6.7.b, gluing the local Wronski forms](ch06/s07/GTM076-ch06-s07-wronskigluing.markdown) — Solved
+- [6.1.](ch06/s08/GTM076-ch06-s08-ex01.markdown) — Solved
+- [6.2.](ch06/s08/GTM076-ch06-s08-ex02.markdown) — Solved
+- [6.3.](ch06/s08/GTM076-ch06-s08-ex03.markdown) — Solved
+- [6.4.](ch06/s08/GTM076-ch06-s08-ex04.markdown) — Solved
+- [Proposition 7.1](ch07/s01/GTM076-ch07-s01-prop71.markdown) — Solved
+- [§7.1.c, compatibility of grading shifts and twists](ch07/s01/GTM076-ch07-s01-twist.markdown) — Solved
+- [Lemma 7.2 (ii)](ch07/s02/GTM076-ch07-s02-lemma72ii.markdown) — Solved
+- [Theorem 7.2 (i) (δ)](ch07/s03/GTM076-ch07-s03-thm72delta.markdown) — Solved
+- [Proposition 7.7](ch07/s04/GTM076-ch07-s04-prop77.markdown) — Solved
+- [Corollary to Theorem 7.11, relative ampleness verification](ch07/s05/GTM076-ch07-s05-cor711.markdown) — Solved
+- [Lemma 7.9](ch07/s05/GTM076-ch07-s05-lemma79.markdown) — Solved
+- [Proposition 7.10, general coherent-sheaf case](ch07/s06/GTM076-ch07-s06-prop710.markdown) — Solved
+- [Theorem 7.14, verification of conditions (1)–(4)](ch07/s06/GTM076-ch07-s06-thm714.markdown) — Solved
+- [Theorem 7.15, polynomiality and support bound](ch07/s06/GTM076-ch07-s06-thm715.markdown) — Solved
+- [Theorem 7.15*](ch07/s06/GTM076-ch07-s06-thm715star.markdown) — Solved
+- [Lemma 7.17 (i)](ch07/s09/GTM076-ch07-s09-lemma717i.markdown) — Solved
+- [§7.10, gluing monoidal transformations](ch07/s10/GTM076-ch07-s10-blowupgluing.markdown) — Solved
+- [7.1.](ch07/s10/GTM076-ch07-s10-ex01.markdown) — Solved
+- [7.2.](ch07/s10/GTM076-ch07-s10-ex02.markdown) — Solved
+- [7.3.](ch07/s10/GTM076-ch07-s10-ex03.markdown) — Solved
+- [7.4.](ch07/s10/GTM076-ch07-s10-ex04.markdown) — Solved
+- [7.5.](ch07/s10/GTM076-ch07-s10-ex05.markdown) — Solved
+- [Proposition 7.16](ch07/s10/GTM076-ch07-s10-prop716.markdown) — Solved
+- [§8.1, Corollary (iii)](ch08/s01/GTM076-ch08-s01-intersectioncoriii.markdown) — Solved
+- [Proposition 8.4](ch08/s02/GTM076-ch08-s02-prop84.markdown) — Solved
+- [Theorem 8.7, conditions (1), (2), (4)](ch08/s04/GTM076-ch08-s04-thm87.markdown) — Solved
+- [8.1.](ch08/s05/GTM076-ch08-s05-ex01.markdown) — Solved
+- [8.2.](ch08/s05/GTM076-ch08-s05-ex02.markdown) — Solved
+- [8.3.](ch08/s05/GTM076-ch08-s05-ex03.markdown) — Solved
+- [8.4.](ch08/s05/GTM076-ch08-s05-ex04.markdown) — Solved
+- [Theorem 8.8, reduction to a normal variety](ch08/s05/GTM076-ch08-s05-thm88reduction.markdown) — Solved
+- [Proposition 9.3](ch09/s02/GTM076-ch09-s02-prop93.markdown) — Solved
+- [§9.4.c, dual pencil and general polar count](ch09/s04/GTM076-ch09-s04-dualpencil.markdown) — Solved
+- [9.1.](ch09/s05/GTM076-ch09-s05-ex01.markdown) — Solved
+- [9.2.](ch09/s05/GTM076-ch09-s05-ex02.markdown) — Solved
+- [9.3.](ch09/s05/GTM076-ch09-s05-ex03.markdown) — Solved
+- [9.4.](ch09/s05/GTM076-ch09-s05-ex04.markdown) — Solved
+- [9.5.](ch09/s05/GTM076-ch09-s05-ex05.markdown) — Solved
+- [Lemma 10.1](ch10/s01/GTM076-ch10-s01-lemma101.markdown) — Solved
+- [Proposition 10.5](ch10/s04/GTM076-ch10-s04-prop105.markdown) — Solved
+- [Proposition 10.6](ch10/s04/GTM076-ch10-s04-prop106.markdown) — Solved
+- [Proposition 10.9](ch10/s05/GTM076-ch10-s05-prop109.markdown) — Solved
+- [10.1.](ch10/s07/GTM076-ch10-s07-ex01.markdown) — Solved
+- [10.2.](ch10/s07/GTM076-ch10-s07-ex02.markdown) — Solved
+- [10.3.](ch10/s07/GTM076-ch10-s07-ex03.markdown) — Solved
+- [10.4.](ch10/s07/GTM076-ch10-s07-ex04.markdown) — Solved
+- [10.5.](ch10/s07/GTM076-ch10-s07-ex05.markdown) — Solved
+- [10.6.](ch10/s07/GTM076-ch10-s07-ex06.markdown) — Solved
+- [10.7.](ch10/s07/GTM076-ch10-s07-ex07.markdown) — Solved
+- [10.8.](ch10/s07/GTM076-ch10-s07-ex08.markdown) — Solved
+- [10.9.](ch10/s07/GTM076-ch10-s07-ex09.markdown) — Solved
+- [Lemma 11.1, converse](ch11/s01/GTM076-ch11-s01-lemma111-converse.markdown) — Solved
+- [§11.1, pullback of logarithmic forms](ch11/s01/GTM076-ch11-s01-logarithmic-pullback.markdown) — Solved
+- [Example 11.4](ch11/s02/GTM076-ch11-s02-example114.markdown) — Solved
+- [Lemma 11.3](ch11/s03/GTM076-ch11-s03-lemma113.markdown) — Solved
+- [Lemma 11.5](ch11/s03/GTM076-ch11-s03-lemma115.markdown) — Solved
+- [Theorem 11.11](ch11/s06/GTM076-ch11-s06-theorem1111.markdown) — Solved
+- [Theorem 11.9](ch11/s06/GTM076-ch11-s06-theorem119.markdown) — Solved
+- [Lemma 11.10](ch11/s07/GTM076-ch11-s07-lemma1110.markdown) — Solved
+- [Lemma 11.11](ch11/s07/GTM076-ch11-s07-lemma1111.markdown) — Solved
+- [Corollary to Theorem 11.14](ch11/s08/GTM076-ch11-s08-corollary1114.markdown) — Solved
+- [11.1.](ch11/s08/GTM076-ch11-s08-ex01.markdown) — Solved
+- [11.2.](ch11/s08/GTM076-ch11-s08-ex02.markdown) — Solved
+- [11.3.](ch11/s08/GTM076-ch11-s08-ex03.markdown) — Solved
+- [11.4.](ch11/s08/GTM076-ch11-s08-ex04.markdown) — Solved
+- [11.5.](ch11/s08/GTM076-ch11-s08-ex05.markdown) — Solved
+- [11.6.](ch11/s08/GTM076-ch11-s08-ex06.markdown) — Solved
+- [11.7](ch11/s08/GTM076-ch11-s08-ex07.markdown) — Solved
+- [11.8.](ch11/s08/GTM076-ch11-s08-ex08.markdown) — Solved
+- [11.9.](ch11/s08/GTM076-ch11-s08-ex09.markdown) — Solved
+- [11.10.](ch11/s08/GTM076-ch11-s08-ex10.markdown) — Solved
+- [11.11.](ch11/s08/GTM076-ch11-s08-ex11.markdown) — Partial
+- [11.12.](ch11/s08/GTM076-ch11-s08-ex12.markdown) — Partial
+- [11.13.](ch11/s08/GTM076-ch11-s08-ex13.markdown) — Partial
+- [11.14.](ch11/s08/GTM076-ch11-s08-ex14.markdown) — Solved
+- [11.15.](ch11/s08/GTM076-ch11-s08-ex15.markdown) — Solved
+- [11.16.](ch11/s08/GTM076-ch11-s08-ex16.markdown) — Solved
+- [§11.8.b, general fiber when the logarithmic Kodaira dimension is zero](ch11/s08/GTM076-ch11-s08-general-fiber-zero.markdown) — Solved
