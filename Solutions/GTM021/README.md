@@ -1,0 +1,268 @@
+# GTM021 — Linear Algebraic Groups
+
+262 recorded items; 262 Solved, 0 Partial, 0 Not solved, 0 No problem posed. Statuses are author assessments.
+
+All identified exercises attempted.
+
+- [1.5 — Polynomial functions (unnumbered reader check)](ch01/s05/GTM021-ch01-s05-reader01.markdown) — Solved
+- [1.6 Proposition — Projective Nullstellensatz](ch01/s06/GTM021-ch01-s06-reader01.markdown) — Solved
+- [§1 Exercise 1.](ch01/s08/GTM021-ch01-s08-ex01.markdown) — Solved
+- [§1 Exercise 2.](ch01/s08/GTM021-ch01-s08-ex02.markdown) — Solved
+- [§1 Exercise 3.](ch01/s08/GTM021-ch01-s08-ex03.markdown) — Solved
+- [§1 Exercise 4.](ch01/s08/GTM021-ch01-s08-ex04.markdown) — Solved
+- [§1 Exercise 5.](ch01/s08/GTM021-ch01-s08-ex05.markdown) — Solved
+- [§1 Exercise 6.](ch01/s08/GTM021-ch01-s08-ex06.markdown) — Solved
+- [§1 Exercise 7.](ch01/s08/GTM021-ch01-s08-ex07.markdown) — Solved
+- [§1 Exercise 8.](ch01/s08/GTM021-ch01-s08-ex08.markdown) — Solved
+- [§1 Exercise 9.](ch01/s08/GTM021-ch01-s08-ex09.markdown) — Solved
+- [§1 Exercise 10.](ch01/s08/GTM021-ch01-s08-ex10.markdown) — Solved
+- [§1 Exercise 11.](ch01/s08/GTM021-ch01-s08-ex11.markdown) — Solved
+- [§1 Exercise 12.](ch01/s08/GTM021-ch01-s08-ex12.markdown) — Solved
+- [2.4 — Products of projective varieties (unnumbered reader check)](ch02/s04/GTM021-ch02-s04-reader01.markdown) — Solved
+- [§2 Exercise 1.](ch02/s05/GTM021-ch02-s05-ex01.markdown) — Solved
+- [§2 Exercise 2.](ch02/s05/GTM021-ch02-s05-ex02.markdown) — Solved
+- [§2 Exercise 3.](ch02/s05/GTM021-ch02-s05-ex03.markdown) — Solved
+- [§2 Exercise 4.](ch02/s05/GTM021-ch02-s05-ex04.markdown) — Solved
+- [§2 Exercise 5.](ch02/s05/GTM021-ch02-s05-ex05.markdown) — Solved
+- [§2 Exercise 6.](ch02/s05/GTM021-ch02-s05-ex06.markdown) — Solved
+- [§2 Exercise 7.](ch02/s05/GTM021-ch02-s05-ex07.markdown) — Solved
+- [§2 Exercise 8.](ch02/s05/GTM021-ch02-s05-ex08.markdown) — Solved
+- [§2 Exercise 9.](ch02/s05/GTM021-ch02-s05-ex09.markdown) — Solved
+- [§3 Exercise 1.](ch03/s04/GTM021-ch03-s04-ex01.markdown) — Solved
+- [§3 Exercise 2.](ch03/s04/GTM021-ch03-s04-ex02.markdown) — Solved
+- [§3 Exercise 3.](ch03/s04/GTM021-ch03-s04-ex03.markdown) — Solved
+- [§3 Exercise 4.](ch03/s04/GTM021-ch03-s04-ex04.markdown) — Solved
+- [§3 Exercise 5.](ch03/s04/GTM021-ch03-s04-ex05.markdown) — Solved
+- [§3 Exercise 6.](ch03/s04/GTM021-ch03-s04-ex06.markdown) — Solved
+- [§4 Exercise 1.](ch04/s07/GTM021-ch04-s07-ex01.markdown) — Solved
+- [§4 Exercise 2.](ch04/s07/GTM021-ch04-s07-ex02.markdown) — Solved
+- [§4 Exercise 3.](ch04/s07/GTM021-ch04-s07-ex03.markdown) — Solved
+- [§4 Exercise 4.](ch04/s07/GTM021-ch04-s07-ex04.markdown) — Solved
+- [§4 Exercise 5.](ch04/s07/GTM021-ch04-s07-ex05.markdown) — Solved
+- [§5 Exercise 1.](ch05/s05/GTM021-ch05-s05-ex01.markdown) — Solved
+- [§5 Exercise 2.](ch05/s05/GTM021-ch05-s05-ex02.markdown) — Solved
+- [§5 Exercise 3.](ch05/s05/GTM021-ch05-s05-ex03.markdown) — Solved
+- [§5 Exercise 4.](ch05/s05/GTM021-ch05-s05-ex04.markdown) — Solved
+- [§6 Exercise 1.](ch06/s04/GTM021-ch06-s04-ex01.markdown) — Solved
+- [§6 Exercise 2.](ch06/s04/GTM021-ch06-s04-ex02.markdown) — Solved
+- [§6 Exercise 3.](ch06/s04/GTM021-ch06-s04-ex03.markdown) — Solved
+- [7.2 — Closedness of the orthogonal group (unnumbered check)](ch07/s02/GTM021-ch07-s02-reader01.markdown) — Solved
+- [7.5 — Generation by elementary subgroups](ch07/s05/GTM021-ch07-s05-reader01.markdown) — Solved
+- [§7 Exercise 1.](ch07/s06/GTM021-ch07-s06-ex01.markdown) — Solved
+- [§7 Exercise 2.](ch07/s06/GTM021-ch07-s06-ex02.markdown) — Solved
+- [§7 Exercise 3.](ch07/s06/GTM021-ch07-s06-ex03.markdown) — Solved
+- [§7 Exercise 4.](ch07/s06/GTM021-ch07-s06-ex04.markdown) — Solved
+- [§7 Exercise 5.](ch07/s06/GTM021-ch07-s06-ex05.markdown) — Solved
+- [§7 Exercise 6.](ch07/s06/GTM021-ch07-s06-ex06.markdown) — Solved
+- [§7 Exercise 7.](ch07/s06/GTM021-ch07-s06-ex07.markdown) — Solved
+- [§7 Exercise 8.](ch07/s06/GTM021-ch07-s06-ex08.markdown) — Solved
+- [§7 Exercise 9.](ch07/s06/GTM021-ch07-s06-ex09.markdown) — Solved
+- [§7 Exercise 10.](ch07/s06/GTM021-ch07-s06-ex10.markdown) — Solved
+- [§7 Exercise 11.](ch07/s06/GTM021-ch07-s06-ex11.markdown) — Solved
+- [§7 Exercise 12.](ch07/s06/GTM021-ch07-s06-ex12.markdown) — Solved
+- [7.6 — Hopf algebra formulas (unnumbered reader check)](ch07/s06/GTM021-ch07-s06-reader01.markdown) — Solved
+- [8.1 — Stabilizers and conjugacy (unnumbered check)](ch08/s01/GTM021-ch08-s01-reader01.markdown) — Solved
+- [8.2 — Fixed endomorphisms (unnumbered reader check)](ch08/s02/GTM021-ch08-s02-reader01.markdown) — Solved
+- [8.4 — Recognition of a semidirect product (unnumbered check)](ch08/s04/GTM021-ch08-s04-reader01.markdown) — Solved
+- [§8 Exercise 1.](ch08/s06/GTM021-ch08-s06-ex01.markdown) — Solved
+- [§8 Exercise 2.](ch08/s06/GTM021-ch08-s06-ex02.markdown) — Solved
+- [§8 Exercise 3.](ch08/s06/GTM021-ch08-s06-ex03.markdown) — Solved
+- [§8 Exercise 4.](ch08/s06/GTM021-ch08-s06-ex04.markdown) — Solved
+- [§8 Exercise 5.](ch08/s06/GTM021-ch08-s06-ex05.markdown) — Solved
+- [§8 Exercise 6.](ch08/s06/GTM021-ch08-s06-ex06.markdown) — Solved
+- [§8 Exercise 7.](ch08/s06/GTM021-ch08-s06-ex07.markdown) — Solved
+- [§8 Exercise 8.](ch08/s06/GTM021-ch08-s06-ex08.markdown) — Solved
+- [9.1 — Brackets of derivations (unnumbered check)](ch09/s01/GTM021-ch09-s01-reader01.markdown) — Solved
+- [9.3 — Tensor product of tangent functionals (unnumbered check)](ch09/s03/GTM021-ch09-s03-reader01.markdown) — Solved
+- [§9 Exercise 1.](ch09/s05/GTM021-ch09-s05-ex01.markdown) — Solved
+- [§9 Exercise 2.](ch09/s05/GTM021-ch09-s05-ex02.markdown) — Solved
+- [§9 Exercise 3.](ch09/s05/GTM021-ch09-s05-ex03.markdown) — Solved
+- [§10 Exercise 1.](ch10/s07/GTM021-ch10-s07-ex01.markdown) — Solved
+- [§10 Exercise 2.](ch10/s07/GTM021-ch10-s07-ex02.markdown) — Solved
+- [§10 Exercise 3.](ch10/s07/GTM021-ch10-s07-ex03.markdown) — Solved
+- [§10 Exercise 4.](ch10/s07/GTM021-ch10-s07-ex04.markdown) — Solved
+- [§10 Exercise 5.](ch10/s07/GTM021-ch10-s07-ex05.markdown) — Solved
+- [§10 Exercise 6.](ch10/s07/GTM021-ch10-s07-ex06.markdown) — Solved
+- [§10 Exercise 7.](ch10/s07/GTM021-ch10-s07-ex07.markdown) — Solved
+- [§11 Exercise 1.](ch11/s05/GTM021-ch11-s05-ex01.markdown) — Solved
+- [§11 Exercise 2.](ch11/s05/GTM021-ch11-s05-ex02.markdown) — Solved
+- [§12 Exercise 1.](ch12/s05/GTM021-ch12-s05-ex01.markdown) — Solved
+- [§12 Exercise 2.](ch12/s05/GTM021-ch12-s05-ex02.markdown) — Solved
+- [§12 Exercise 3.](ch12/s05/GTM021-ch12-s05-ex03.markdown) — Solved
+- [§12 Exercise 4.](ch12/s05/GTM021-ch12-s05-ex04.markdown) — Solved
+- [§13 Exercise 1.](ch13/s05/GTM021-ch13-s05-ex01.markdown) — Solved
+- [§13 Exercise 2.](ch13/s05/GTM021-ch13-s05-ex02.markdown) — Solved
+- [§13 Exercise 3.](ch13/s05/GTM021-ch13-s05-ex03.markdown) — Solved
+- [14.2 — Subgroups corresponding to Cartan and Borel subalgebras](ch14/s02/GTM021-ch14-s02-reader01.markdown) — Solved
+- [§14 Exercise 1.](ch14/s03/GTM021-ch14-s03-ex01.markdown) — Solved
+- [§14 Exercise 2.](ch14/s03/GTM021-ch14-s03-ex02.markdown) — Solved
+- [§15 Exercise 1.](ch15/s05/GTM021-ch15-s05-ex01.markdown) — Solved
+- [§15 Exercise 2.](ch15/s05/GTM021-ch15-s05-ex02.markdown) — Solved
+- [§15 Exercise 3.](ch15/s05/GTM021-ch15-s05-ex03.markdown) — Solved
+- [§15 Exercise 4.](ch15/s05/GTM021-ch15-s05-ex04.markdown) — Solved
+- [§15 Exercise 5.](ch15/s05/GTM021-ch15-s05-ex05.markdown) — Solved
+- [§15 Exercise 6.](ch15/s05/GTM021-ch15-s05-ex06.markdown) — Solved
+- [§15 Exercise 7.](ch15/s05/GTM021-ch15-s05-ex07.markdown) — Solved
+- [§15 Exercise 8.](ch15/s05/GTM021-ch15-s05-ex08.markdown) — Solved
+- [§15 Exercise 9.](ch15/s05/GTM021-ch15-s05-ex09.markdown) — Solved
+- [§15 Exercise 10.](ch15/s05/GTM021-ch15-s05-ex10.markdown) — Solved
+- [§15 Exercise 11.](ch15/s05/GTM021-ch15-s05-ex11.markdown) — Solved
+- [§16 Exercise 1.](ch16/s04/GTM021-ch16-s04-ex01.markdown) — Solved
+- [§16 Exercise 2.](ch16/s04/GTM021-ch16-s04-ex02.markdown) — Solved
+- [§16 Exercise 3.](ch16/s04/GTM021-ch16-s04-ex03.markdown) — Solved
+- [§16 Exercise 4.](ch16/s04/GTM021-ch16-s04-ex04.markdown) — Solved
+- [§16 Exercise 5.](ch16/s04/GTM021-ch16-s04-ex05.markdown) — Solved
+- [§16 Exercise 6.](ch16/s04/GTM021-ch16-s04-ex06.markdown) — Solved
+- [§16 Exercise 7.](ch16/s04/GTM021-ch16-s04-ex07.markdown) — Solved
+- [§16 Exercise 8.](ch16/s04/GTM021-ch16-s04-ex08.markdown) — Solved
+- [§16 Exercise 9.](ch16/s04/GTM021-ch16-s04-ex09.markdown) — Solved
+- [§16 Exercise 10.](ch16/s04/GTM021-ch16-s04-ex10.markdown) — Solved
+- [§16 Exercise 11.](ch16/s04/GTM021-ch16-s04-ex11.markdown) — Solved
+- [§16 Exercise 12.](ch16/s04/GTM021-ch16-s04-ex12.markdown) — Solved
+- [§16 Exercise 13.](ch16/s04/GTM021-ch16-s04-ex13.markdown) — Solved
+- [§17 Exercise 1.](ch17/s06/GTM021-ch17-s06-ex01.markdown) — Solved
+- [§17 Exercise 2.](ch17/s06/GTM021-ch17-s06-ex02.markdown) — Solved
+- [§17 Exercise 3.](ch17/s06/GTM021-ch17-s06-ex03.markdown) — Solved
+- [§17 Exercise 4.](ch17/s06/GTM021-ch17-s06-ex04.markdown) — Solved
+- [§17 Exercise 5.](ch17/s06/GTM021-ch17-s06-ex05.markdown) — Solved
+- [§17 Exercise 6.](ch17/s06/GTM021-ch17-s06-ex06.markdown) — Solved
+- [§17 Exercise 7.](ch17/s06/GTM021-ch17-s06-ex07.markdown) — Solved
+- [§17 Exercise 8.](ch17/s06/GTM021-ch17-s06-ex08.markdown) — Solved
+- [§18 Exercise 1.](ch18/s04/GTM021-ch18-s04-ex01.markdown) — Solved
+- [§18 Exercise 2.](ch18/s04/GTM021-ch18-s04-ex02.markdown) — Solved
+- [§18 Exercise 3.](ch18/s04/GTM021-ch18-s04-ex03.markdown) — Solved
+- [§18 Exercise 4.](ch18/s04/GTM021-ch18-s04-ex04.markdown) — Solved
+- [§18 Exercise 5.](ch18/s04/GTM021-ch18-s04-ex05.markdown) — Solved
+- [§18 Exercise 6.](ch18/s04/GTM021-ch18-s04-ex06.markdown) — Solved
+- [§18 Exercise 7.](ch18/s04/GTM021-ch18-s04-ex07.markdown) — Solved
+- [§18 Exercise 8.](ch18/s04/GTM021-ch18-s04-ex08.markdown) — Solved
+- [§18 Exercise 9.](ch18/s04/GTM021-ch18-s04-ex09.markdown) — Solved
+- [§18 Exercise 10.](ch18/s04/GTM021-ch18-s04-ex10.markdown) — Solved
+- [§19 Exercise 1.](ch19/s05/GTM021-ch19-s05-ex01.markdown) — Solved
+- [§19 Exercise 2.](ch19/s05/GTM021-ch19-s05-ex02.markdown) — Solved
+- [§19 Exercise 3.](ch19/s05/GTM021-ch19-s05-ex03.markdown) — Solved
+- [§19 Exercise 4.](ch19/s05/GTM021-ch19-s05-ex04.markdown) — Solved
+- [§19 Exercise 5.](ch19/s05/GTM021-ch19-s05-ex05.markdown) — Solved
+- [§19 Exercise 6.](ch19/s05/GTM021-ch19-s05-ex06.markdown) — Solved
+- [§19 Exercise 7.](ch19/s05/GTM021-ch19-s05-ex07.markdown) — Solved
+- [19.5 — Center and derived group of a reductive group](ch19/s05/GTM021-ch19-s05-reader01.markdown) — Solved
+- [20.3 — Vanishing formal partial derivatives](ch20/s03/GTM021-ch20-s03-reader01.markdown) — Solved
+- [§20 Exercise 1.](ch20/s05/GTM021-ch20-s05-ex01.markdown) — Solved
+- [§20 Exercise 2.](ch20/s05/GTM021-ch20-s05-ex02.markdown) — Solved
+- [§20 Exercise 3.](ch20/s05/GTM021-ch20-s05-ex03.markdown) — Solved
+- [§20 Exercise 4.](ch20/s05/GTM021-ch20-s05-ex04.markdown) — Solved
+- [§20 Exercise 5.](ch20/s05/GTM021-ch20-s05-ex05.markdown) — Solved
+- [§20 Exercise 6.](ch20/s05/GTM021-ch20-s05-ex06.markdown) — Solved
+- [§20 Exercise 7.](ch20/s05/GTM021-ch20-s05-ex07.markdown) — Solved
+- [21.1 — Integrality after a tensor product](ch21/s01/GTM021-ch21-s01-reader01.markdown) — Solved
+- [§21 Exercise 1.](ch21/s04/GTM021-ch21-s04-ex01.markdown) — Solved
+- [§21 Exercise 2.](ch21/s04/GTM021-ch21-s04-ex02.markdown) — Solved
+- [§21 Exercise 3.](ch21/s04/GTM021-ch21-s04-ex03.markdown) — Solved
+- [§21 Exercise 4.](ch21/s04/GTM021-ch21-s04-ex04.markdown) — Solved
+- [§21 Exercise 5.](ch21/s04/GTM021-ch21-s04-ex05.markdown) — Solved
+- [§21 Exercise 6.](ch21/s04/GTM021-ch21-s04-ex06.markdown) — Solved
+- [§21 Exercise 7.](ch21/s04/GTM021-ch21-s04-ex07.markdown) — Solved
+- [§21 Exercise 8.](ch21/s04/GTM021-ch21-s04-ex08.markdown) — Solved
+- [§21 Exercise 9.](ch21/s04/GTM021-ch21-s04-ex09.markdown) — Solved
+- [§21 Exercise 10.](ch21/s04/GTM021-ch21-s04-ex10.markdown) — Solved
+- [§21 Exercise 11.](ch21/s04/GTM021-ch21-s04-ex11.markdown) — Solved
+- [§21 Exercise 12.](ch21/s04/GTM021-ch21-s04-ex12.markdown) — Solved
+- [§22 Exercise 1.](ch22/s05/GTM021-ch22-s05-ex01.markdown) — Solved
+- [§22 Exercise 2.](ch22/s05/GTM021-ch22-s05-ex02.markdown) — Solved
+- [§22 Exercise 3.](ch22/s05/GTM021-ch22-s05-ex03.markdown) — Solved
+- [§22 Exercise 4.](ch22/s05/GTM021-ch22-s05-ex04.markdown) — Solved
+- [§22 Exercise 5.](ch22/s05/GTM021-ch22-s05-ex05.markdown) — Solved
+- [§22 Exercise 6.](ch22/s05/GTM021-ch22-s05-ex06.markdown) — Solved
+- [§22 Exercise 7.](ch22/s05/GTM021-ch22-s05-ex07.markdown) — Solved
+- [§22 Exercise 8.](ch22/s05/GTM021-ch22-s05-ex08.markdown) — Solved
+- [§22 Exercise 9.](ch22/s05/GTM021-ch22-s05-ex09.markdown) — Solved
+- [§22 Exercise 10.](ch22/s05/GTM021-ch22-s05-ex10.markdown) — Solved
+- [§23 Exercise 1.](ch23/s04/GTM021-ch23-s04-ex01.markdown) — Solved
+- [§23 Exercise 2.](ch23/s04/GTM021-ch23-s04-ex02.markdown) — Solved
+- [§23 Exercise 3.](ch23/s04/GTM021-ch23-s04-ex03.markdown) — Solved
+- [§23 Exercise 4.](ch23/s04/GTM021-ch23-s04-ex04.markdown) — Solved
+- [§23 Exercise 5.](ch23/s04/GTM021-ch23-s04-ex05.markdown) — Solved
+- [§23 Exercise 6.](ch23/s04/GTM021-ch23-s04-ex06.markdown) — Solved
+- [§23 Exercise 7.](ch23/s04/GTM021-ch23-s04-ex07.markdown) — Solved
+- [§23 Exercise 8.](ch23/s04/GTM021-ch23-s04-ex08.markdown) — Solved
+- [§24 Exercise 1.](ch24/s04/GTM021-ch24-s04-ex01.markdown) — Solved
+- [§24 Exercise 2.](ch24/s04/GTM021-ch24-s04-ex02.markdown) — Solved
+- [§24 Exercise 3.](ch24/s04/GTM021-ch24-s04-ex03.markdown) — Solved
+- [§24 Exercise 4.](ch24/s04/GTM021-ch24-s04-ex04.markdown) — Solved
+- [§24 Exercise 5.](ch24/s04/GTM021-ch24-s04-ex05.markdown) — Solved
+- [§24 Exercise 6.](ch24/s04/GTM021-ch24-s04-ex06.markdown) — Solved
+- [§24 Exercise 7.](ch24/s04/GTM021-ch24-s04-ex07.markdown) — Solved
+- [§24 Exercise 8.](ch24/s04/GTM021-ch24-s04-ex08.markdown) — Solved
+- [§25 Exercise 1.](ch25/s04/GTM021-ch25-s04-ex01.markdown) — Solved
+- [§25 Exercise 2.](ch25/s04/GTM021-ch25-s04-ex02.markdown) — Solved
+- [§25 Exercise 3.](ch25/s04/GTM021-ch25-s04-ex03.markdown) — Solved
+- [§25 Exercise 4.](ch25/s04/GTM021-ch25-s04-ex04.markdown) — Solved
+- [§25 Exercise 5.](ch25/s04/GTM021-ch25-s04-ex05.markdown) — Solved
+- [26.1 Lemma — Algebraic separation of two roots](ch26/s01/GTM021-ch26-s01-reader01.markdown) — Solved
+- [§26 Exercise 1.](ch26/s03/GTM021-ch26-s03-ex01.markdown) — Solved
+- [§26 Exercise 2.](ch26/s03/GTM021-ch26-s03-ex02.markdown) — Solved
+- [§26 Exercise 3.](ch26/s03/GTM021-ch26-s03-ex03.markdown) — Solved
+- [§26 Exercise 4.](ch26/s03/GTM021-ch26-s03-ex04.markdown) — Solved
+- [§26 Exercise 5.](ch26/s03/GTM021-ch26-s03-ex05.markdown) — Solved
+- [§26 Exercise 6.](ch26/s03/GTM021-ch26-s03-ex06.markdown) — Solved
+- [§26 Exercise 7.](ch26/s03/GTM021-ch26-s03-ex07.markdown) — Solved
+- [§26 Exercise 8.](ch26/s03/GTM021-ch26-s03-ex08.markdown) — Solved
+- [§26 Exercise 9.](ch26/s03/GTM021-ch26-s03-ex09.markdown) — Solved
+- [§26 Exercise 10.](ch26/s03/GTM021-ch26-s03-ex10.markdown) — Solved
+- [§26 Exercise 11.](ch26/s03/GTM021-ch26-s03-ex11.markdown) — Solved
+- [§26 Exercise 12.](ch26/s03/GTM021-ch26-s03-ex12.markdown) — Solved
+- [§27 Exercise 1.](ch27/s05/GTM021-ch27-s05-ex01.markdown) — Solved
+- [§27 Exercise 2.](ch27/s05/GTM021-ch27-s05-ex02.markdown) — Solved
+- [§27 Exercise 3.](ch27/s05/GTM021-ch27-s05-ex03.markdown) — Solved
+- [§27 Exercise 4.](ch27/s05/GTM021-ch27-s05-ex04.markdown) — Solved
+- [§27 Exercise 5.](ch27/s05/GTM021-ch27-s05-ex05.markdown) — Solved
+- [§27 Exercise 6.](ch27/s05/GTM021-ch27-s05-ex06.markdown) — Solved
+- [§27 Exercise 7.](ch27/s05/GTM021-ch27-s05-ex07.markdown) — Solved
+- [§28 Exercise 1.](ch28/s05/GTM021-ch28-s05-ex01.markdown) — Solved
+- [§28 Exercise 2.](ch28/s05/GTM021-ch28-s05-ex02.markdown) — Solved
+- [§28 Exercise 3.](ch28/s05/GTM021-ch28-s05-ex03.markdown) — Solved
+- [§28 Exercise 4.](ch28/s05/GTM021-ch28-s05-ex04.markdown) — Solved
+- [§28 Exercise 5.](ch28/s05/GTM021-ch28-s05-ex05.markdown) — Solved
+- [§28 Exercise 6.](ch28/s05/GTM021-ch28-s05-ex06.markdown) — Solved
+- [§28 Exercise 7.](ch28/s05/GTM021-ch28-s05-ex07.markdown) — Solved
+- [§28 Exercise 8.](ch28/s05/GTM021-ch28-s05-ex08.markdown) — Solved
+- [§28 Exercise 9.](ch28/s05/GTM021-ch28-s05-ex09.markdown) — Solved
+- [§28 Exercise 10.](ch28/s05/GTM021-ch28-s05-ex10.markdown) — Solved
+- [§28 Exercise 11.](ch28/s05/GTM021-ch28-s05-ex11.markdown) — Solved
+- [§28.5 Big-cell criterion](ch28/s05/GTM021-ch28-s05-reader01.markdown) — Solved
+- [§29 Exercise 1.](ch29/s05/GTM021-ch29-s05-ex01.markdown) — Solved
+- [§29 Exercise 2.](ch29/s05/GTM021-ch29-s05-ex02.markdown) — Solved
+- [§29 Exercise 3.](ch29/s05/GTM021-ch29-s05-ex03.markdown) — Solved
+- [§29 Exercise 4.](ch29/s05/GTM021-ch29-s05-ex04.markdown) — Solved
+- [§29 Exercise 5.](ch29/s05/GTM021-ch29-s05-ex05.markdown) — Solved
+- [§29 Exercise 6.](ch29/s05/GTM021-ch29-s05-ex06.markdown) — Solved
+- [§29 Exercise 7.](ch29/s05/GTM021-ch29-s05-ex07.markdown) — Solved
+- [§29 Exercise 8.](ch29/s05/GTM021-ch29-s05-ex08.markdown) — Solved
+- [§29 Exercise 9.](ch29/s05/GTM021-ch29-s05-ex09.markdown) — Solved
+- [§29 Exercise 10.](ch29/s05/GTM021-ch29-s05-ex10.markdown) — Solved
+- [§29.5 Simplicity criterion in the concluding remark](ch29/s05/GTM021-ch29-s05-reader01.markdown) — Solved
+- [§30 Exercise 1.](ch30/s04/GTM021-ch30-s04-ex01.markdown) — Solved
+- [§30 Exercise 2.](ch30/s04/GTM021-ch30-s04-ex02.markdown) — Solved
+- [§30 Exercise 3.](ch30/s04/GTM021-ch30-s04-ex03.markdown) — Solved
+- [§30 Exercise 4.](ch30/s04/GTM021-ch30-s04-ex04.markdown) — Solved
+- [§31.5 Minimal dominant weights](ch31/s05/GTM021-ch31-s05-reader01.markdown) — Solved
+- [§31 Exercise 1.](ch31/s06/GTM021-ch31-s06-ex01.markdown) — Solved
+- [§31 Exercise 2.](ch31/s06/GTM021-ch31-s06-ex02.markdown) — Solved
+- [§31 Exercise 3.](ch31/s06/GTM021-ch31-s06-ex03.markdown) — Solved
+- [§31 Exercise 4.](ch31/s06/GTM021-ch31-s06-ex04.markdown) — Solved
+- [§31 Exercise 5.](ch31/s06/GTM021-ch31-s06-ex05.markdown) — Solved
+- [§32 Introduction — The rank-two centralizer](ch31/s32/GTM021-ch31-s32-reader01.markdown) — Solved
+- [§32 Exercise 1.](ch32/s06/GTM021-ch32-s06-ex01.markdown) — Solved
+- [§32 Exercise 2.](ch32/s06/GTM021-ch32-s06-ex02.markdown) — Solved
+- [§32 Exercise 3.](ch32/s06/GTM021-ch32-s06-ex03.markdown) — Solved
+- [§32 Exercise 4.](ch32/s06/GTM021-ch32-s06-ex04.markdown) — Solved
+- [§32 Exercise 5.](ch32/s06/GTM021-ch32-s06-ex05.markdown) — Solved
+- [§32 Exercise 6.](ch32/s06/GTM021-ch32-s06-ex06.markdown) — Solved
+- [§33 Exercise 1.](ch33/s06/GTM021-ch33-s06-ex01.markdown) — Solved
+- [§33 Exercise 2.](ch33/s06/GTM021-ch33-s06-ex02.markdown) — Solved
+- [§33.6 Types A and C](ch33/s06/GTM021-ch33-s06-reader01.markdown) — Solved
+- [§33.6 Types B and D](ch33/s06/GTM021-ch33-s06-reader02.markdown) — Solved
+- [§34.1 The Zariski $k$-topology](ch34/s01/GTM021-ch34-s01-reader01.markdown) — Solved
+- [§35.3 Anisotropic real tori](ch35/s03/GTM021-ch35-s03-reader01.markdown) — Solved
+- [§35.4 The infinite dihedral Weyl group](ch35/s04/GTM021-ch35-s04-reader01.markdown) — Solved
+- [§35.4 Torsion-free discrete subgroups](ch35/s04/GTM021-ch35-s04-reader02.markdown) — Solved
