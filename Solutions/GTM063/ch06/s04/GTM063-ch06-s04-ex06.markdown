@@ -1,0 +1,62 @@
+# GTM063 · 6.4 · 6.
+
+- **Label:** 6.
+- **Statement:** [Exercise 6](../../../../ConvertedLatex%28EN%29/GTM063/chapters/ch06-s04-ex01-exercises.tex#L47)
+- **Status:** Solved
+
+Write $D=K^4-e$. A red graph avoids both a red $D$ and a blue $K^4$ exactly when every four vertices span between one and four red edges. For the lower bound take red vertices $0,\ldots,9$ and edges
+
+```text
+07 08 09 12 13 14 17 23 25 28 36 39 45 46 47 56 58 69
+```
+
+Here is a finite exhaustive proof of the upper bound, including a reproducible test of the lower example. First, a red neighborhood has induced maximum degree at most one, since two incident edges there give a diamond with the central vertex. Thus a neighborhood of size seven would contain an independent four-set. Every red degree is at most six. Also every red nonneighborhood excluding its center has independence number at most two. A diamond-free graph with independence number at most two has at most six vertices. Indeed on seven vertices it has a triangle by $R(3,3)=6$. Each outside vertex sees at most one triangle vertex to avoid a diamond. Two nonadjacent outside vertices would then miss a common triangle vertex and give an independent triple. Hence the four outside vertices are a clique, again impossible. Consequently at order eleven every red degree is at least four.
+
+Choose a minimum-degree vertex zero, of degree $d$. Relabel its neighbors as the last $d$ vertices. Their induced graph is a matching of size $m$, so $d-m\le3$ and $m\le\lfloor d/2\rfloor$. By permuting them the matching consists of the first $m$ consecutive disjoint pairs in this final interval. The only cases are $(d,m)=(4,1),(4,2),(5,2),(6,3)$.
+
+For completeness the following deterministic finite search uses one variable per unordered pair, with one for red, zero for blue and $-1$ for undecided. It finds no completion in each of the four cases. The same four-set test on the displayed example accepts it. This is executable Python using only its standard library.
+
+```python
+from itertools import combinations
+
+def feasible(n, d, m):
+    E = list(combinations(range(n), 2))
+    C = [([E.index(e) for e in combinations(q, 2)], 1, 4)
+         for q in combinations(range(n), 4)]
+    C += [([j for j, e in enumerate(E) if v in e], d, 6)
+          for v in range(n)]
+    L = [[i for i, (S, lo, hi) in enumerate(C) if j in S]
+         for j in range(len(E))]
+    def search(z, pending):
+        while pending:
+            S, lo, hi = C[pending.pop()]
+            a = sum(z[j] == 1 for j in S)
+            b = [j for j in S if z[j] == -1]
+            if a > hi or a + len(b) < lo:
+                return False
+            if b and (a == hi or a + len(b) == lo):
+                for j in b:
+                    z[j] = int(a != hi)
+                    pending.update(L[j])
+        if -1 not in z:
+            return True
+        j = z.index(-1)
+        for value in (1, 0):
+            y = z.copy()
+            y[j] = value
+            if search(y, set(L[j])):
+                return True
+        return False
+    z = [int(y >= n-d) if x == 0 else
+         int((x-n+d) % 2 == 0 and y == x+1 and y < n-d+2*m)
+         if x >= n-d else -1 for x, y in E]
+    return search(z, set(range(len(C))))
+
+assert [feasible(11, d, m) for d, m in
+        [(4, 1), (4, 2), (5, 2), (6, 3)]] == [False]*4
+R = set('07 08 09 12 13 14 17 23 25 28 36 39 45 46 47 56 58 69'.split())
+assert all(1 <= sum(str(i)+str(j) in R for i, j in combinations(q, 2)) <= 4
+           for q in combinations(range(10), 4))
+```
+
+Each constraint requires a sum between its two bounds. If the known ones already attain the upper bound all undecided entries are forced zero. If all undecided entries are needed for the lower bound they are forced one. Every changed constraint is rechecked. Otherwise both values of the first undecided entry are tried, exhausting all possibilities. Thus the finite computation excludes every graph of order eleven and the explicit example establishes $r(D,K^4)=11$.

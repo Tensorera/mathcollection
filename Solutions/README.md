@@ -65,6 +65,7 @@ Worked solutions to exercises of the volumes in this repository. They are origin
 | [GTM059](GTM059/README.md) | Cyclotomic Fields | 12 | 12 | 0 | 0 | 0 | — |
 | [GTM060](GTM060/README.md) | Mathematical Methods of Classical Mechanics | 319 | 319 | 0 | 0 | 0 | — |
 | [GTM061](GTM061/README.md) | Elements of Homotopy Theory | 239 | 232 | 7 | 0 | 0 | — |
+| [GTM063](GTM063/README.md) | Graph Theory | 269 | 264 | 5 | 0 | 0 | — |
 | [GTM064](GTM064/README.md) | Fourier Series A Modern Introduction Volume 1 | 196 | 195 | 1 | 0 | 0 | — |
 | [GTM071](GTM071/README.md) | Riemann Surfaces | 34 | 34 | 0 | 0 | 0 | [4](GTM071/CORRECTIONS.md) |
 | [GTM081](GTM081/README.md) | Lectures on Riemann Surfaces | 105 | 105 | 0 | 0 | 0 | — |
@@ -102,7 +103,7 @@ Worked solutions to exercises of the volumes in this repository. They are origin
 | [GTM284](GTM284/README.md) | Spectral Theory | 72 | 72 | 0 | 0 | 0 | [17](GTM284/CORRECTIONS.md) |
 | [GTM294](GTM294/README.md) | Partial Differential Equations | 131 | 129 | 2 | 0 | 0 | — |
 | [GTM295](GTM295/README.md) | Measure Theory, Probability, and Stochastic Processes | 166 | 166 | 0 | 0 | 0 | — |
-| **Total** | | 20472 | 20348 | 103 | 1 | 20 | 159 |
+| **Total** | | 20741 | 20612 | 108 | 1 | 20 | 159 |
 
 [Alternative solutions](../SolutionVariants/) are listed separately and excluded from these totals.
 

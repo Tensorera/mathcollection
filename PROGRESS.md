@@ -12,7 +12,7 @@
 | Sampled review | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Proofreading on main | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
-| Solutions | 68 / 304 | 22.4% | 0 | 30 | 206 | 0 | 0 | 0 |
+| Solutions | 68 / 304 | 22.4% | 0 | 31 | 205 | 0 | 0 | 0 |
 | Chinese translation | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 
 ## Volumes
@@ -87,7 +87,7 @@ Check existing work, contributor assignments and open PRs before claiming a task
 | [GTM060](ConvertedLatex%28EN%29/GTM060/) | Mathematical Methods of Classical Mechanics | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM061](ConvertedLatex%28EN%29/GTM061/) | Elements of Homotopy Theory | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
 | [GTM062](ConvertedLatex%28EN%29/GTM062/) | Fundamentals of the Theory of Groups | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
-| [GTM063](ConvertedLatex%28EN%29/GTM063/) | Graph Theory | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
+| [GTM063](ConvertedLatex%28EN%29/GTM063/) | Graph Theory | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
 | [GTM064](ConvertedLatex%28EN%29/GTM064/) | Fourier Series A Modern Introduction Volume 1 | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
 | [GTM065](ConvertedLatex%28EN%29/GTM065/) | Differential Analysis on Complex Manifolds | ✅ | ✅ | ✅ | ⬜ | ⬜ | ⬜ | — |
 | [GTM066](ConvertedLatex%28EN%29/GTM066/) | Introduction to Aﬀine Group Schemes | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
