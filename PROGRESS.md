@@ -12,7 +12,7 @@
 | Sampled review | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Proofreading on main | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
-| Solutions | 60 / 304 | 19.7% | 0 | 22 | 222 | 0 | 0 | 0 |
+| Solutions | 61 / 304 | 20.1% | 0 | 22 | 221 | 0 | 0 | 0 |
 | Chinese translation | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 
 ## Volumes
@@ -67,7 +67,7 @@ Check existing work, contributor assignments and open PRs before claiming a task
 | [GTM040](ConvertedLatex%28EN%29/GTM040/) | Denumerable Markov Chains | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM041](ConvertedLatex%28EN%29/GTM041/) | Modular Functions and Dirichlet Series in Number Theory | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM042](ConvertedLatex%28EN%29/GTM042/) | Linear Representations of Finite Groups | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
-| [GTM043](ConvertedLatex%28EN%29/GTM043/) | Rings of Continuous Functions | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
+| [GTM043](ConvertedLatex%28EN%29/GTM043/) | Rings of Continuous Functions | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM044](ConvertedLatex%28EN%29/GTM044/) | Elementary Algebraic Geometry | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM045](ConvertedLatex%28EN%29/GTM045/) | Probability Theory I | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM046](ConvertedLatex%28EN%29/GTM046/) | Probability Theory II | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |

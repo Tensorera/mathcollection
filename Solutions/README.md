@@ -45,6 +45,7 @@ Worked solutions to exercises of the volumes in this repository. They are origin
 | [GTM040](GTM040/README.md) | Denumerable Markov Chains | 249 | 249 | 0 | 0 | 0 | — |
 | [GTM041](GTM041/README.md) | Modular Functions and Dirichlet Series in Number Theory | 104 | 104 | 0 | 0 | 0 | — |
 | [GTM042](GTM042/README.md) | Linear Representations of Finite Groups | 130 | 130 | 0 | 0 | 0 | — |
+| [GTM043](GTM043/README.md) | Rings of Continuous Functions | 855 | 855 | 0 | 0 | 0 | — |
 | [GTM044](GTM044/README.md) | Elementary Algebraic Geometry | 220 | 220 | 0 | 0 | 0 | — |
 | [GTM045](GTM045/README.md) | Probability Theory I | 172 | 172 | 0 | 0 | 0 | — |
 | [GTM051](GTM051/README.md) | A Course in Differential Geometry | 43 | 33 | 0 | 0 | 10 | [21](GTM051/CORRECTIONS.md) |
@@ -86,7 +87,7 @@ Worked solutions to exercises of the volumes in this repository. They are origin
 | [GTM284](GTM284/README.md) | Spectral Theory | 72 | 72 | 0 | 0 | 0 | [17](GTM284/CORRECTIONS.md) |
 | [GTM294](GTM294/README.md) | Partial Differential Equations | 131 | 129 | 2 | 0 | 0 | — |
 | [GTM295](GTM295/README.md) | Measure Theory, Probability, and Stochastic Processes | 166 | 166 | 0 | 0 | 0 | — |
-| **Total** | | 13923 | 13832 | 70 | 1 | 20 | 159 |
+| **Total** | | 14778 | 14687 | 70 | 1 | 20 | 159 |
 
 [Alternative solutions](../SolutionVariants/) are listed separately and excluded from these totals.
 
