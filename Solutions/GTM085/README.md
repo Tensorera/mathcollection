@@ -1,0 +1,621 @@
+# GTM085 — Fourier Series A Modern Introduction Volume 2
+
+615 recorded items; 611 Solved, 3 Partial, 1 Not solved, 0 No problem posed. Statuses are author assessments.
+
+All identified exercises attempted.
+
+- [11.2.2 (verification of (11.2.6))](ch11/s02/GTM085-ch11-s02-fourier-functional.markdown) — Solved
+- [11.3.2 (continuous case of (11.3.1))](ch11/s03/GTM085-ch11-s03-continuous-radius.markdown) — Solved
+- [11.3.1 (minimal idempotents)](ch11/s03/GTM085-ch11-s03-minimal-idempotents.markdown) — Solved
+- [11.3.4, Problem 1](ch11/s03/GTM085-ch11-s03-problem01.markdown) — Solved
+- [11.3.4, Problem 2](ch11/s03/GTM085-ch11-s03-problem02.markdown) — Partial
+- [11.3.4, Problem 3](ch11/s03/GTM085-ch11-s03-problem03.markdown) — Partial
+- [11.4.14 (verification of (11.4.25))](ch11/s04/GTM085-ch11-s04-cauchy-bound.markdown) — Solved
+- [11.4.9 (isometry and maximal kernels)](ch11/s04/GTM085-ch11-s04-characters.markdown) — Solved
+- [11.4.15 (verification of (11.4.29))](ch11/s04/GTM085-ch11-s04-contour-integral.markdown) — Solved
+- [11.4.5 (directed union of ideals)](ch11/s04/GTM085-ch11-s04-directed-union.markdown) — Solved
+- [11.4.11](ch11/s04/GTM085-ch11-s04-evaluation.markdown) — Solved
+- [11.1](ch11/s04/GTM085-ch11-s04-ex01.markdown) — Solved
+- [11.2](ch11/s04/GTM085-ch11-s04-ex02.markdown) — Solved
+- [11.3](ch11/s04/GTM085-ch11-s04-ex03.markdown) — Solved
+- [11.4](ch11/s04/GTM085-ch11-s04-ex04.markdown) — Solved
+- [11.5](ch11/s04/GTM085-ch11-s04-ex05.markdown) — Solved
+- [11.6](ch11/s04/GTM085-ch11-s04-ex06.markdown) — Solved
+- [11.7](ch11/s04/GTM085-ch11-s04-ex07.markdown) — Solved
+- [11.8](ch11/s04/GTM085-ch11-s04-ex08.markdown) — Solved
+- [11.9](ch11/s04/GTM085-ch11-s04-ex09.markdown) — Solved
+- [11.10](ch11/s04/GTM085-ch11-s04-ex10.markdown) — Solved
+- [11.11](ch11/s04/GTM085-ch11-s04-ex11.markdown) — Solved
+- [11.12](ch11/s04/GTM085-ch11-s04-ex12.markdown) — Solved
+- [11.13](ch11/s04/GTM085-ch11-s04-ex13.markdown) — Solved
+- [11.14](ch11/s04/GTM085-ch11-s04-ex14.markdown) — Solved
+- [11.15](ch11/s04/GTM085-ch11-s04-ex15.markdown) — Solved
+- [11.16](ch11/s04/GTM085-ch11-s04-ex16.markdown) — Solved
+- [11.17](ch11/s04/GTM085-ch11-s04-ex17.markdown) — Solved
+- [11.18](ch11/s04/GTM085-ch11-s04-ex18.markdown) — Solved
+- [11.19](ch11/s04/GTM085-ch11-s04-ex19.markdown) — Solved
+- [11.20](ch11/s04/GTM085-ch11-s04-ex20.markdown) — Solved
+- [11.21](ch11/s04/GTM085-ch11-s04-ex21.markdown) — Solved
+- [11.22](ch11/s04/GTM085-ch11-s04-ex22.markdown) — Solved
+- [11.23](ch11/s04/GTM085-ch11-s04-ex23.markdown) — Solved
+- [11.24](ch11/s04/GTM085-ch11-s04-ex24.markdown) — Solved
+- [11.25](ch11/s04/GTM085-ch11-s04-ex25.markdown) — Solved
+- [11.26](ch11/s04/GTM085-ch11-s04-ex26.markdown) — Solved
+- [11.27](ch11/s04/GTM085-ch11-s04-ex27.markdown) — Solved
+- [11.4.18 (factorization verification)](ch11/s04/GTM085-ch11-s04-factorization.markdown) — Partial
+- [11.4.7 (quotient algebra verification)](ch11/s04/GTM085-ch11-s04-quotient.markdown) — Solved
+- [11.4.14 (dual seminorm)](ch11/s04/GTM085-ch11-s04-seminorm.markdown) — Solved
+- [11.4.1(1)](ch11/s04/GTM085-ch11-s04-unitization.markdown) — Solved
+- [12.1 (equivalence of (12.1.1)–(12.1.3))](ch12/s01/GTM085-ch12-s01-convergence-criteria.markdown) — Solved
+- [12.1.2](ch12/s01/GTM085-ch12-s01-linear-operations.markdown) — Solved
+- [12.2.3 (Dirac measure)](ch12/s02/GTM085-ch12-s02-dirac-measure.markdown) — Solved
+- [12.3.3](ch12/s03/GTM085-ch12-s03-linear-limits.markdown) — Solved
+- [12.3.8 (verification of (12.3.6))](ch12/s03/GTM085-ch12-s03-measure-norm.markdown) — Solved
+- [12.3.2(1)](ch12/s03/GTM085-ch12-s03-translation-continuity.markdown) — Solved
+- [12.4.6](ch12/s04/GTM085-ch12-s04-derivative-order.markdown) — Solved
+- [12.4.3(2)](ch12/s04/GTM085-ch12-s04-periodic-primitive.markdown) — Solved
+- [12.4.3(1)](ch12/s04/GTM085-ch12-s04-translation-derivative.markdown) — Solved
+- [12.5.10 (converse of (12.5.16))](ch12/s05/GTM085-ch12-s05-bv-derivative.markdown) — Solved
+- [12.5.4(1)](ch12/s05/GTM085-ch12-s05-parseval.markdown) — Solved
+- [12.5.10 (verification of (12.5.12))](ch12/s05/GTM085-ch12-s05-stieltjes-measure.markdown) — Solved
+- [12.5.4(2)](ch12/s05/GTM085-ch12-s05-tempered-inversion.markdown) — Solved
+- [12.5.3 (unconditional convergence)](ch12/s05/GTM085-ch12-s05-unconditional-series.markdown) — Solved
+- [12.6.7(3)](ch12/s06/GTM085-ch12-s06-convolution-equation.markdown) — Solved
+- [12.6.5 (verification of (12.6.5) and (12.6.6))](ch12/s06/GTM085-ch12-s06-convolution-identities.markdown) — Solved
+- [12.6.7(4)](ch12/s06/GTM085-ch12-s06-convolution-inverse.markdown) — Solved
+- [12.6.8](ch12/s06/GTM085-ch12-s06-involutions.markdown) — Solved
+- [12.7.6](ch12/s07/GTM085-ch12-s07-fejer-criterion.markdown) — Solved
+- [12.8.2(1)](ch12/s08/GTM085-ch12-s08-conjugate-coefficients.markdown) — Solved
+- [12.8 (conjugacy of (C) and (S))](ch12/s08/GTM085-ch12-s08-cosine-sine.markdown) — Solved
+- [12.8.1 (verification of (12.8.6))](ch12/s08/GTM085-ch12-s08-logarithmic-derivative.markdown) — Solved
+- [12.8.2(2)](ch12/s08/GTM085-ch12-s08-truncated-hilbert.markdown) — Solved
+- [12.9.7 (verification of (12.9.4))](ch12/s09/GTM085-ch12-s09-analytic-polynomial.markdown) — Solved
+- [12.9.9(2) (bounded case)](ch12/s09/GTM085-ch12-s09-bounded-extension.markdown) — Solved
+- [12.9.8(3)](ch12/s09/GTM085-ch12-s09-polynomial-average.markdown) — Solved
+- [12.11.4 (spectral synthesis equivalence)](ch12/s11/GTM085-ch12-s11-synthesis-equivalence.markdown) — Solved
+- [12.12.7(4)](ch12/s12/GTM085-ch12-s12-capacity-subadditivity.markdown) — Solved
+- [12.12.2](ch12/s12/GTM085-ch12-s12-energy-criterion.markdown) — Solved
+- [12.12.7(5) (verification of (12.12.13))](ch12/s12/GTM085-ch12-s12-energy-integral.markdown) — Solved
+- [12.12.1 (verification of (12.12.2) and (12.12.3))](ch12/s12/GTM085-ch12-s12-kernel-coefficients.markdown) — Solved
+- [12.13.3 (measures on Z)](ch12/s13/GTM085-ch12-s13-discrete-measures.markdown) — Solved
+- [12.1](ch12/s13/GTM085-ch12-s13-ex01.markdown) — Solved
+- [12.2](ch12/s13/GTM085-ch12-s13-ex02.markdown) — Solved
+- [12.3](ch12/s13/GTM085-ch12-s13-ex03.markdown) — Solved
+- [12.4](ch12/s13/GTM085-ch12-s13-ex04.markdown) — Solved
+- [12.5](ch12/s13/GTM085-ch12-s13-ex05.markdown) — Solved
+- [12.6](ch12/s13/GTM085-ch12-s13-ex06.markdown) — Solved
+- [12.7](ch12/s13/GTM085-ch12-s13-ex07.markdown) — Solved
+- [12.8](ch12/s13/GTM085-ch12-s13-ex08.markdown) — Solved
+- [12.9](ch12/s13/GTM085-ch12-s13-ex09.markdown) — Solved
+- [12.10](ch12/s13/GTM085-ch12-s13-ex10.markdown) — Solved
+- [12.11](ch12/s13/GTM085-ch12-s13-ex11.markdown) — Solved
+- [12.12](ch12/s13/GTM085-ch12-s13-ex12.markdown) — Solved
+- [12.13](ch12/s13/GTM085-ch12-s13-ex13.markdown) — Solved
+- [12.14](ch12/s13/GTM085-ch12-s13-ex14.markdown) — Solved
+- [12.15](ch12/s13/GTM085-ch12-s13-ex15.markdown) — Solved
+- [12.16](ch12/s13/GTM085-ch12-s13-ex16.markdown) — Solved
+- [12.17](ch12/s13/GTM085-ch12-s13-ex17.markdown) — Solved
+- [12.18](ch12/s13/GTM085-ch12-s13-ex18.markdown) — Solved
+- [12.19](ch12/s13/GTM085-ch12-s13-ex19.markdown) — Solved
+- [12.20](ch12/s13/GTM085-ch12-s13-ex20.markdown) — Solved
+- [12.21](ch12/s13/GTM085-ch12-s13-ex21.markdown) — Solved
+- [12.22](ch12/s13/GTM085-ch12-s13-ex22.markdown) — Solved
+- [12.23](ch12/s13/GTM085-ch12-s13-ex23.markdown) — Solved
+- [12.24](ch12/s13/GTM085-ch12-s13-ex24.markdown) — Not solved
+- [12.25](ch12/s13/GTM085-ch12-s13-ex25.markdown) — Solved
+- [12.26](ch12/s13/GTM085-ch12-s13-ex26.markdown) — Solved
+- [12.27](ch12/s13/GTM085-ch12-s13-ex27.markdown) — Solved
+- [12.28](ch12/s13/GTM085-ch12-s13-ex28.markdown) — Solved
+- [12.29](ch12/s13/GTM085-ch12-s13-ex29.markdown) — Solved
+- [12.30](ch12/s13/GTM085-ch12-s13-ex30.markdown) — Solved
+- [12.31](ch12/s13/GTM085-ch12-s13-ex31.markdown) — Solved
+- [12.32](ch12/s13/GTM085-ch12-s13-ex32.markdown) — Solved
+- [12.33](ch12/s13/GTM085-ch12-s13-ex33.markdown) — Solved
+- [12.34](ch12/s13/GTM085-ch12-s13-ex34.markdown) — Solved
+- [12.35](ch12/s13/GTM085-ch12-s13-ex35.markdown) — Solved
+- [12.36](ch12/s13/GTM085-ch12-s13-ex36.markdown) — Solved
+- [12.37](ch12/s13/GTM085-ch12-s13-ex37.markdown) — Solved
+- [12.38](ch12/s13/GTM085-ch12-s13-ex38.markdown) — Solved
+- [12.39](ch12/s13/GTM085-ch12-s13-ex39.markdown) — Solved
+- [12.40](ch12/s13/GTM085-ch12-s13-ex40.markdown) — Solved
+- [12.41](ch12/s13/GTM085-ch12-s13-ex41.markdown) — Solved
+- [12.42](ch12/s13/GTM085-ch12-s13-ex42.markdown) — Solved
+- [12.43](ch12/s13/GTM085-ch12-s13-ex43.markdown) — Solved
+- [12.44](ch12/s13/GTM085-ch12-s13-ex44.markdown) — Solved
+- [12.45](ch12/s13/GTM085-ch12-s13-ex45.markdown) — Solved
+- [12.46](ch12/s13/GTM085-ch12-s13-ex46.markdown) — Solved
+- [12.47](ch12/s13/GTM085-ch12-s13-ex47.markdown) — Solved
+- [12.48](ch12/s13/GTM085-ch12-s13-ex48.markdown) — Solved
+- [12.49](ch12/s13/GTM085-ch12-s13-ex49.markdown) — Solved
+- [12.50](ch12/s13/GTM085-ch12-s13-ex50.markdown) — Solved
+- [12.51](ch12/s13/GTM085-ch12-s13-ex51.markdown) — Solved
+- [12.52](ch12/s13/GTM085-ch12-s13-ex52.markdown) — Solved
+- [12.53](ch12/s13/GTM085-ch12-s13-ex53.markdown) — Solved
+- [12.54](ch12/s13/GTM085-ch12-s13-ex54.markdown) — Solved
+- [12.13.6](ch12/s13/GTM085-ch12-s13-unitary-resolution.markdown) — Solved
+- [13.1.3 (counting measure and sigma-finiteness)](ch13/s01/GTM085-ch13-s01-counting-measure.markdown) — Solved
+- [13.1.4 (disjoint representation)](ch13/s01/GTM085-ch13-s01-simple-functions.markdown) — Solved
+- [13.2.3(5) (verification following (13.2.9))](ch13/s02/GTM085-ch13-s02-integral-operators.markdown) — Solved
+- [13.5.3 (power singularity example)](ch13/s05/GTM085-ch13-s05-power-example.markdown) — Solved
+- [13.5.5 (support of S_j and (13.5.6))](ch13/s05/GTM085-ch13-s05-support-estimate.markdown) — Solved
+- [13.5.5 (kernel estimates and (13.5.5))](ch13/s05/GTM085-ch13-s05-triangular-kernels.markdown) — Solved
+- [13.7.2 (distribution functions)](ch13/s07/GTM085-ch13-s07-distribution-functions.markdown) — Solved
+- [13.7.4 (quasilinearity of the majorant operators)](ch13/s07/GTM085-ch13-s07-maximal-operators.markdown) — Solved
+- [13.7.2 (verification of (13.7.2))](ch13/s07/GTM085-ch13-s07-truncation-identities.markdown) — Solved
+- [13.8.1(2)](ch13/s08/GTM085-ch13-s08-case02.markdown) — Solved
+- [13.8.1(3)](ch13/s08/GTM085-ch13-s08-case03.markdown) — Solved
+- [13.8.1(5)](ch13/s08/GTM085-ch13-s08-case05.markdown) — Solved
+- [13.8.2(3)](ch13/s08/GTM085-ch13-s08-interpolation-constant.markdown) — Solved
+- [13.8.3 (verification of (13.8.25))](ch13/s08/GTM085-ch13-s08-log-integral.markdown) — Solved
+- [13.8.2(1)](ch13/s08/GTM085-ch13-s08-restrictions.markdown) — Solved
+- [13.8.1(1) (the subcase q₀ > q₁)](ch13/s08/GTM085-ch13-s08-reversed-exponents.markdown) — Solved
+- [13.8.3 (verification following (13.8.28))](ch13/s08/GTM085-ch13-s08-small-exponents.markdown) — Solved
+- [13.8.1 (monotonicity and measurability of truncation norms)](ch13/s08/GTM085-ch13-s08-truncation-norms.markdown) — Solved
+- [13.9.1(5) (existence of h_(j))](ch13/s09/GTM085-ch13-s09-component-limits.markdown) — Solved
+- [13.9.1(5) (choice of enlarged intervals)](ch13/s09/GTM085-ch13-s09-enlarged-intervals.markdown) — Solved
+- [13.9.2(2) (convergence of (13.9.29))](ch13/s09/GTM085-ch13-s09-exponential-integrability.markdown) — Solved
+- [13.9.2(4) (growth of the conjugate-function norm)](ch13/s09/GTM085-ch13-s09-norm-growth.markdown) — Solved
+- [13.9.1 (reduction to normalized nonnegative functions)](ch13/s09/GTM085-ch13-s09-positive-reduction.markdown) — Solved
+- [13.9.1(4) (endpoint and mass identities)](ch13/s09/GTM085-ch13-s09-rising-sun.markdown) — Solved
+- [13.9.1(1) (the remainder in (13.9.5))](ch13/s09/GTM085-ch13-s09-truncated-kernel.markdown) — Solved
+- [13.11.1(2) (identification of the limiting coefficients)](ch13/s11/GTM085-ch13-s11-coefficient-limit.markdown) — Solved
+- [13.1](ch13/s11/GTM085-ch13-s11-ex01.markdown) — Solved
+- [13.2](ch13/s11/GTM085-ch13-s11-ex02.markdown) — Solved
+- [13.3](ch13/s11/GTM085-ch13-s11-ex03.markdown) — Solved
+- [13.4](ch13/s11/GTM085-ch13-s11-ex04.markdown) — Solved
+- [13.5](ch13/s11/GTM085-ch13-s11-ex05.markdown) — Solved
+- [13.6](ch13/s11/GTM085-ch13-s11-ex06.markdown) — Solved
+- [13.7](ch13/s11/GTM085-ch13-s11-ex07.markdown) — Solved
+- [13.8](ch13/s11/GTM085-ch13-s11-ex08.markdown) — Solved
+- [13.9](ch13/s11/GTM085-ch13-s11-ex09.markdown) — Solved
+- [13.10](ch13/s11/GTM085-ch13-s11-ex10.markdown) — Solved
+- [13.11](ch13/s11/GTM085-ch13-s11-ex11.markdown) — Solved
+- [13.12](ch13/s11/GTM085-ch13-s11-ex12.markdown) — Solved
+- [13.13](ch13/s11/GTM085-ch13-s11-ex13.markdown) — Solved
+- [13.14](ch13/s11/GTM085-ch13-s11-ex14.markdown) — Solved
+- [13.15](ch13/s11/GTM085-ch13-s11-ex15.markdown) — Solved
+- [13.16](ch13/s11/GTM085-ch13-s11-ex16.markdown) — Solved
+- [13.17](ch13/s11/GTM085-ch13-s11-ex17.markdown) — Solved
+- [13.18](ch13/s11/GTM085-ch13-s11-ex18.markdown) — Solved
+- [13.19](ch13/s11/GTM085-ch13-s11-ex19.markdown) — Solved
+- [13.20](ch13/s11/GTM085-ch13-s11-ex20.markdown) — Solved
+- [13.21](ch13/s11/GTM085-ch13-s11-ex21.markdown) — Solved
+- [13.22](ch13/s11/GTM085-ch13-s11-ex22.markdown) — Solved
+- [13.23](ch13/s11/GTM085-ch13-s11-ex23.markdown) — Solved
+- [13.24](ch13/s11/GTM085-ch13-s11-ex24.markdown) — Solved
+- [13.25](ch13/s11/GTM085-ch13-s11-ex25.markdown) — Solved
+- [13.26](ch13/s11/GTM085-ch13-s11-ex26.markdown) — Solved
+- [13.27](ch13/s11/GTM085-ch13-s11-ex27.markdown) — Solved
+- [13.11.4(1) (extension to arbitrary ℓᵖ sequences)](ch13/s11/GTM085-ch13-s11-weighted-extension.markdown) — Solved
+- [13.11.3 (integration against the weighted measure)](ch13/s11/GTM085-ch13-s11-weighted-integration.markdown) — Solved
+- [14.1.4 (annihilator identifications)](ch14/s01/GTM085-ch14-s01-annihilators.markdown) — Solved
+- [14.1.1 (compactness and Hausdorff property)](ch14/s01/GTM085-ch14-s01-compactness.markdown) — Solved
+- [14.1.2](ch14/s01/GTM085-ch14-s01-cosets.markdown) — Solved
+- [14.1.3(1)](ch14/s01/GTM085-ch14-s01-finite-characters.markdown) — Solved
+- [14.1.17](ch14/s01/GTM085-ch14-s01-holder.markdown) — Solved
+- [14.1.6 (properties of the invariant integral)](ch14/s01/GTM085-ch14-s01-invariant-integral.markdown) — Solved
+- [14.1.7](ch14/s01/GTM085-ch14-s01-orthogonality.markdown) — Solved
+- [14.1.15(1)–(3)](ch14/s01/GTM085-ch14-s01-partial-convergence.markdown) — Solved
+- [14.1.14 (partial sums as convolutions)](ch14/s01/GTM085-ch14-s01-partial-convolution.markdown) — Solved
+- [14.1.16](ch14/s01/GTM085-ch14-s01-plancherel.markdown) — Solved
+- [14.1.9 (stability of trigonometric polynomials)](ch14/s01/GTM085-ch14-s01-polynomial-stability.markdown) — Solved
+- [14.1.5 (shift identity)](ch14/s01/GTM085-ch14-s01-shift.markdown) — Solved
+- [14.1.8(1)](ch14/s01/GTM085-ch14-s01-transform-basic.markdown) — Solved
+- [14.1.8(3)](ch14/s01/GTM085-ch14-s01-transform-character.markdown) — Solved
+- [14.1.8(2)](ch14/s01/GTM085-ch14-s01-transform-translation.markdown) — Solved
+- [14.2.1 (removing the polynomial restriction)](ch14/s02/GTM085-ch14-s02-polynomial-limit.markdown) — Solved
+- [14.3.6 (finiteness and completeness of the almost sure norm)](ch14/s03/GTM085-ch14-s03-almost-sure-norm.markdown) — Solved
+- [14.3.6 (logarithmic sufficient condition)](ch14/s03/GTM085-ch14-s03-logarithmic-tail.markdown) — Solved
+- [14.3.4(2)](ch14/s03/GTM085-ch14-s03-uniform-moments.markdown) — Solved
+- [14.1](ch14/s05/GTM085-ch14-s05-ex01.markdown) — Solved
+- [14.2](ch14/s05/GTM085-ch14-s05-ex02.markdown) — Solved
+- [14.3](ch14/s05/GTM085-ch14-s05-ex03.markdown) — Solved
+- [14.4](ch14/s05/GTM085-ch14-s05-ex04.markdown) — Solved
+- [14.5](ch14/s05/GTM085-ch14-s05-ex05.markdown) — Solved
+- [14.6](ch14/s05/GTM085-ch14-s05-ex06.markdown) — Solved
+- [14.7](ch14/s05/GTM085-ch14-s05-ex07.markdown) — Solved
+- [14.8](ch14/s05/GTM085-ch14-s05-ex08.markdown) — Solved
+- [14.9](ch14/s05/GTM085-ch14-s05-ex09.markdown) — Solved
+- [14.10](ch14/s05/GTM085-ch14-s05-ex10.markdown) — Solved
+- [14.11](ch14/s05/GTM085-ch14-s05-ex11.markdown) — Solved
+- [14.12](ch14/s05/GTM085-ch14-s05-ex12.markdown) — Solved
+- [14.13](ch14/s05/GTM085-ch14-s05-ex13.markdown) — Solved
+- [14.14](ch14/s05/GTM085-ch14-s05-ex14.markdown) — Solved
+- [14.15](ch14/s05/GTM085-ch14-s05-ex15.markdown) — Solved
+- [14.16](ch14/s05/GTM085-ch14-s05-ex16.markdown) — Solved
+- [14.17](ch14/s05/GTM085-ch14-s05-ex17.markdown) — Solved
+- [14.18](ch14/s05/GTM085-ch14-s05-ex18.markdown) — Solved
+- [14.19](ch14/s05/GTM085-ch14-s05-ex19.markdown) — Solved
+- [14.20](ch14/s05/GTM085-ch14-s05-ex20.markdown) — Solved
+- [14.21](ch14/s05/GTM085-ch14-s05-ex21.markdown) — Solved
+- [14.22](ch14/s05/GTM085-ch14-s05-ex22.markdown) — Solved
+- [14.23](ch14/s05/GTM085-ch14-s05-ex23.markdown) — Solved
+- [14.24](ch14/s05/GTM085-ch14-s05-ex24.markdown) — Solved
+- [14.25](ch14/s05/GTM085-ch14-s05-ex25.markdown) — Solved
+- [15.1.4, Remark (5)](ch15/s01/GTM085-ch15-s01-adjoint-criterion.markdown) — Solved
+- [15.1.4, Remark (8)](ch15/s01/GTM085-ch15-s01-continuous-representatives.markdown) — Solved
+- [15.1.7](ch15/s01/GTM085-ch15-s01-elementary-permanence.markdown) — Solved
+- [15.1.4(a) ⇒ (b) (Fejér limit)](ch15/s01/GTM085-ch15-s01-fejer-limit.markdown) — Solved
+- [15.1.2](ch15/s01/GTM085-ch15-s01-finite-interpolation.markdown) — Solved
+- [15.1.4, Remark (11)](ch15/s01/GTM085-ch15-s01-no-linear-section.markdown) — Solved
+- [15.1.4(d) ⇒ (e) (open mapping estimate)](ch15/s01/GTM085-ch15-s01-open-mapping.markdown) — Solved
+- [15.1.4, Remark (6)](ch15/s01/GTM085-ch15-s01-optimal-constants.markdown) — Solved
+- [15.1.6](ch15/s01/GTM085-ch15-s01-parity.markdown) — Solved
+- [15.1.5 (real-part reduction and coefficient bound)](ch15/s01/GTM085-ch15-s01-real-transform.markdown) — Solved
+- [15.1.4, Remark (10)](ch15/s01/GTM085-ch15-s01-reflected-union.markdown) — Solved
+- [15.1.4, Remark (4)](ch15/s01/GTM085-ch15-s01-restriction-algebras.markdown) — Solved
+- [15.1.4, Remark (9)](ch15/s01/GTM085-ch15-s01-symmetric-tests.markdown) — Solved
+- [15.1.4, Remark (1)](ch15/s01/GTM085-ch15-s01-uniform-boundedness.markdown) — Solved
+- [15.1.1 (extension by zero)](ch15/s01/GTM085-ch15-s01-zero-extension.markdown) — Solved
+- [15.2.3](ch15/s02/GTM085-ch15-s02-asymmetric-criterion.markdown) — Solved
+- [15.2.2 (reduction to disjoint symmetric pieces)](ch15/s02/GTM085-ch15-s02-disjoint-pieces.markdown) — Solved
+- [15.2.7](ch15/s02/GTM085-ch15-s02-finite-unions.markdown) — Solved
+- [15.2.4 (partition and uniqueness of representations)](ch15/s02/GTM085-ch15-s02-hadamard-partition.markdown) — Solved
+- [15.2.5 (verification of the inductive construction)](ch15/s02/GTM085-ch15-s02-infinite-subset.markdown) — Solved
+- [15.2.8 (exclusion of sums of two infinite sets)](ch15/s02/GTM085-ch15-s02-infinite-sumsets.markdown) — Solved
+- [15.2.2 (injectivity of θ)](ch15/s02/GTM085-ch15-s02-injective-count.markdown) — Solved
+- [15.2.2 (odd sign data)](ch15/s02/GTM085-ch15-s02-odd-data.markdown) — Solved
+- [15.2.6 (one-sided bounds and positive measures)](ch15/s02/GTM085-ch15-s02-one-sided-bounds.markdown) — Solved
+- [15.2.2 (Riesz product expansion)](ch15/s02/GTM085-ch15-s02-product-expansion.markdown) — Solved
+- [15.2.8 (arithmetic progression bound and examples)](ch15/s02/GTM085-ch15-s02-progression-count.markdown) — Solved
+- [15.2.8 (Rademacher characters as a Sidon set)](ch15/s02/GTM085-ch15-s02-rademacher-sidon.markdown) — Solved
+- [15.2.2 (remainder estimate and limiting measures)](ch15/s02/GTM085-ch15-s02-remainder-bound.markdown) — Solved
+- [15.2.1 (symmetrization of Stechkin sets)](ch15/s02/GTM085-ch15-s02-symmetrization.markdown) — Solved
+- [15.2.3, Remark (2)](ch15/s02/GTM085-ch15-s02-zero-sum-criterion.markdown) — Solved
+- [15.3.2(1)](ch15/s03/GTM085-ch15-s03-bounded-interpolation.markdown) — Solved
+- [15.3.2(2)](ch15/s03/GTM085-ch15-s03-continuous-interpolation.markdown) — Solved
+- [15.3.3, Remark (2)](ch15/s03/GTM085-ch15-s03-endpoint-obstruction.markdown) — Solved
+- [15.3.1, Remark (1)](ch15/s03/GTM085-ch15-s03-exponential-square.markdown) — Solved
+- [15.3.6 (definition of the convolution homomorphism)](ch15/s03/GTM085-ch15-s03-homomorphism-definition.markdown) — Solved
+- [15.3.1, Remark (3)](ch15/s03/GTM085-ch15-s03-lambda-condition.markdown) — Solved
+- [15.3.3, Remark (1)](ch15/s03/GTM085-ch15-s03-large-exponents.markdown) — Solved
+- [15.3.1 (passage from polynomials to measures)](ch15/s03/GTM085-ch15-s03-measure-limit.markdown) — Solved
+- [15.3.6 (modifying α on E)](ch15/s03/GTM085-ch15-s03-modified-map.markdown) — Solved
+- [15.3.1, Remark (2)](ch15/s03/GTM085-ch15-s03-moment-lower-bound.markdown) — Solved
+- [15.3.6, Remark (a)](ch15/s03/GTM085-ch15-s03-permutation-remark.markdown) — Solved
+- [15.3.4 (factorization obstructions)](ch15/s03/GTM085-ch15-s03-prime-elements.markdown) — Solved
+- [15.3.1 (Rademacher estimates)](ch15/s03/GTM085-ch15-s03-rademacher-bounds.markdown) — Solved
+- [15.3.1 (randomization and convolution identities)](ch15/s03/GTM085-ch15-s03-randomization.markdown) — Solved
+- [15.3.3 (finite coefficient test)](ch15/s03/GTM085-ch15-s03-restriction-duality.markdown) — Solved
+- [15.3.5](ch15/s03/GTM085-ch15-s03-unbounded-functions.markdown) — Solved
+- [15.3.6, Remark (b)](ch15/s03/GTM085-ch15-s03-zero-map-remark.markdown) — Solved
+- [15.4.1 (the inclusion in c₀)](ch15/s04/GTM085-ch15-s04-czero-counterexample.markdown) — Solved
+- [15.4.2 (failure of forward Hausdorff–Young)](ch15/s04/GTM085-ch15-s04-forward-failure.markdown) — Solved
+- [15.4.2 (failure of inverse Hausdorff–Young)](ch15/s04/GTM085-ch15-s04-inverse-failure.markdown) — Solved
+- [15.4.1 (properness and meagreness)](ch15/s04/GTM085-ch15-s04-proper-range.markdown) — Solved
+- [15.5.4, Remark (2)](ch15/s05/GTM085-ch15-s05-absolute-coefficients.markdown) — Solved
+- [15.5.4, Remark (1)](ch15/s05/GTM085-ch15-s05-alternative-duality.markdown) — Solved
+- [15.5.1 (density and extension of the inequality)](ch15/s05/GTM085-ch15-s05-density.markdown) — Solved
+- [15.5.1 (open mapping criterion)](ch15/s05/GTM085-ch15-s05-equality-criterion.markdown) — Solved
+- [15.5.1 (nested exponents)](ch15/s05/GTM085-ch15-s05-exponent-nesting.markdown) — Solved
+- [15.5.2 (Hölder interpolation)](ch15/s05/GTM085-ch15-s05-holder-interpolation.markdown) — Solved
+- [15.5.4 (criterion for sets of type Λ(p))](ch15/s05/GTM085-ch15-s05-lambda-criterion.markdown) — Solved
+- [15.5.3 (Sidon sets and inclusions of Λ classes)](ch15/s05/GTM085-ch15-s05-lambda-inclusions.markdown) — Solved
+- [15.5.5 (kth powers for p > 2k)](ch15/s05/GTM085-ch15-s05-perfect-powers.markdown) — Solved
+- [15.5.4(6) (closed graph of the quotient map)](ch15/s05/GTM085-ch15-s05-quotient-graph.markdown) — Solved
+- [15.5.5(a)](ch15/s05/GTM085-ch15-s05-representation-necessity.markdown) — Solved
+- [15.5.5(b)](ch15/s05/GTM085-ch15-s05-representation-sufficiency.markdown) — Solved
+- [15.5.5 (perfect squares and (15.5.7))](ch15/s05/GTM085-ch15-s05-squares.markdown) — Solved
+- [15.5.1 (Sidon example and inheritance)](ch15/s05/GTM085-ch15-s05-type-permanence.markdown) — Solved
+- [15.6 (absolute and uniform convergence on Sidon spectra)](ch15/s06/GTM085-ch15-s06-absolute-convergence.markdown) — Solved
+- [15.6 (square-summable Hadamard-gap series)](ch15/s06/GTM085-ch15-s06-hadamard-convergence.markdown) — Solved
+- [15.7.3 (M(E) = P⁰(E))](ch15/s07/GTM085-ch15-s07-annihilator-equality.markdown) — Solved
+- [15.7.12 (Bohr inequality for primes)](ch15/s07/GTM085-ch15-s07-bohr-primes.markdown) — Solved
+- [15.7.11 (Carleson sets are Helson)](ch15/s07/GTM085-ch15-s07-carleson-inclusion.markdown) — Solved
+- [15.7.7](ch15/s07/GTM085-ch15-s07-convolution-approximation.markdown) — Solved
+- [15.7.6](ch15/s07/GTM085-ch15-s07-inclusions.markdown) — Solved
+- [15.7.5 (countable independent sets and examples)](ch15/s07/GTM085-ch15-s07-independent-examples.markdown) — Solved
+- [15.7.4 (finite sets and Kronecker sets)](ch15/s07/GTM085-ch15-s07-kronecker-helson.markdown) — Solved
+- [15.7.5 (independence and infinite order)](ch15/s07/GTM085-ch15-s07-kronecker-independence.markdown) — Solved
+- [15.7.3 (closedness of M(E) in P)](ch15/s07/GTM085-ch15-s07-measure-closedness.markdown) — Solved
+- [15.7.8](ch15/s07/GTM085-ch15-s07-perfect-sets.markdown) — Solved
+- [15.7.3 (continuous interpolation criterion)](ch15/s07/GTM085-ch15-s07-restriction-criterion.markdown) — Solved
+- [15.7.1](ch15/s07/GTM085-ch15-s07-sidon-restatement.markdown) — Solved
+- [15.7.9](ch15/s07/GTM085-ch15-s07-supported-measures.markdown) — Solved
+- [15.8.7 (association with T)](ch15/s08/GTM085-ch15-s08-associated.markdown) — Solved
+- [15.1](ch15/s08/GTM085-ch15-s08-ex01.markdown) — Solved
+- [15.2](ch15/s08/GTM085-ch15-s08-ex02.markdown) — Solved
+- [15.3](ch15/s08/GTM085-ch15-s08-ex03.markdown) — Solved
+- [15.4](ch15/s08/GTM085-ch15-s08-ex04.markdown) — Solved
+- [15.5](ch15/s08/GTM085-ch15-s08-ex05.markdown) — Solved
+- [15.6](ch15/s08/GTM085-ch15-s08-ex06.markdown) — Solved
+- [15.7](ch15/s08/GTM085-ch15-s08-ex07.markdown) — Solved
+- [15.8](ch15/s08/GTM085-ch15-s08-ex08.markdown) — Solved
+- [15.9](ch15/s08/GTM085-ch15-s08-ex09.markdown) — Solved
+- [15.10](ch15/s08/GTM085-ch15-s08-ex10.markdown) — Solved
+- [15.11](ch15/s08/GTM085-ch15-s08-ex11.markdown) — Solved
+- [15.12](ch15/s08/GTM085-ch15-s08-ex12.markdown) — Solved
+- [15.13](ch15/s08/GTM085-ch15-s08-ex13.markdown) — Solved
+- [15.14](ch15/s08/GTM085-ch15-s08-ex14.markdown) — Solved
+- [15.15](ch15/s08/GTM085-ch15-s08-ex15.markdown) — Solved
+- [15.16](ch15/s08/GTM085-ch15-s08-ex16.markdown) — Solved
+- [15.17](ch15/s08/GTM085-ch15-s08-ex17.markdown) — Solved
+- [15.18](ch15/s08/GTM085-ch15-s08-ex18.markdown) — Solved
+- [15.19](ch15/s08/GTM085-ch15-s08-ex19.markdown) — Solved
+- [15.20](ch15/s08/GTM085-ch15-s08-ex20.markdown) — Solved
+- [15.21](ch15/s08/GTM085-ch15-s08-ex21.markdown) — Solved
+- [15.22](ch15/s08/GTM085-ch15-s08-ex22.markdown) — Solved
+- [15.23](ch15/s08/GTM085-ch15-s08-ex23.markdown) — Solved
+- [15.24](ch15/s08/GTM085-ch15-s08-ex24.markdown) — Solved
+- [15.8.6 (Fatou–Zygmund sets are Sidon)](ch15/s08/GTM085-ch15-s08-fatou-zygmund.markdown) — Solved
+- [15.8.4 (interpolation sets are Sidon)](ch15/s08/GTM085-ch15-s08-interpolation.markdown) — Solved
+- [15.8.1 (endpoint cases)](ch15/s08/GTM085-ch15-s08-p-sidon-endpoints.markdown) — Solved
+- [15.8.5 (Sidon sets are Riesz)](ch15/s08/GTM085-ch15-s08-riesz.markdown) — Solved
+- [15.8.3 (Sidon sets are Rosenthal)](ch15/s08/GTM085-ch15-s08-rosenthal.markdown) — Solved
+- [15.8.2 (square-summable weights)](ch15/s08/GTM085-ch15-s08-weighted-sidon.markdown) — Solved
+- [16.1.2(3)](ch16/s01/GTM085-ch16-s01-convex-symbols.markdown) — Solved
+- [16.1.2(5) (endpoint equalities)](ch16/s01/GTM085-ch16-s01-endpoint-measures.markdown) — Solved
+- [16.1.2(4)](ch16/s01/GTM085-ch16-s01-hilbert-space-symbols.markdown) — Solved
+- [16.1.2(1)](ch16/s01/GTM085-ch16-s01-inclusion-monotonicity.markdown) — Solved
+- [16.1.2(5) (strict inclusion for interior exponents)](ch16/s01/GTM085-ch16-s01-interior-strictness.markdown) — Solved
+- [16.1.2(5) (measure multipliers)](ch16/s01/GTM085-ch16-s01-measure-inclusions.markdown) — Solved
+- [16.1.1 (existence and uniqueness of the multiplier operator)](ch16/s01/GTM085-ch16-s01-multiplier-definition.markdown) — Solved
+- [16.1.3 (convolution representation and continuity)](ch16/s01/GTM085-ch16-s01-smooth-convolution.markdown) — Solved
+- [16.1.2(2)](ch16/s01/GTM085-ch16-s01-summable-symbols.markdown) — Solved
+- [16.1.3 (characterization by tempered sequences)](ch16/s01/GTM085-ch16-s01-tempered-characterization.markdown) — Solved
+- [16.1.1 (multipliers of ℓ² and doubly infinite Toeplitz matrices)](ch16/s01/GTM085-ch16-s01-toeplitz.markdown) — Solved
+- [16.1.4(1)–(2)](ch16/s01/GTM085-ch16-s01-universal-restriction.markdown) — Solved
+- [16.2.1(4)](ch16/s02/GTM085-ch16-s02-closed-graph.markdown) — Solved
+- [16.2.6](ch16/s02/GTM085-ch16-s02-commutation-equivalence.markdown) — Solved
+- [16.2.3(1)](ch16/s02/GTM085-ch16-s02-convolution-converse.markdown) — Solved
+- [16.2.1(3)](ch16/s02/GTM085-ch16-s02-convolution-identity.markdown) — Solved
+- [16.2.4(1)–(2)](ch16/s02/GTM085-ch16-s02-dense-converse.markdown) — Solved
+- [16.2.7 (exercise on dense polynomial domains)](ch16/s02/GTM085-ch16-s02-dense-domain-exercise.markdown) — Solved
+- [16.2.7 (differential operators, summability and translations)](ch16/s02/GTM085-ch16-s02-differential-summability.markdown) — Solved
+- [16.2.7 (convolution with a distribution)](ch16/s02/GTM085-ch16-s02-distribution-convolutions.markdown) — Solved
+- [16.2.1 Remark](ch16/s02/GTM085-ch16-s02-distribution-target.markdown) — Solved
+- [16.2.1(1)](ch16/s02/GTM085-ch16-s02-linearity.markdown) — Solved
+- [16.2.7 (characterization of m-operators)](ch16/s02/GTM085-ch16-s02-m-operator-characterization.markdown) — Solved
+- [16.2.5 (failure of norm density)](ch16/s02/GTM085-ch16-s02-nondense-endpoints.markdown) — Solved
+- [16.2.3(2)](ch16/s02/GTM085-ch16-s02-translation-eigenvectors.markdown) — Solved
+- [16.2.1(2)](ch16/s02/GTM085-ch16-s02-translations.markdown) — Solved
+- [16.2.5 (extension by weak convergence)](ch16/s02/GTM085-ch16-s02-weak-extension.markdown) — Solved
+- [16.2.5 (weak convergence of Fejér means)](ch16/s02/GTM085-ch16-s02-weak-fejer.markdown) — Solved
+- [16.2.2](ch16/s02/GTM085-ch16-s02-wiener-pseudomeasures.markdown) — Solved
+- [16.3.12 (continuity of the map from g to A_g)](ch16/s03/GTM085-ch16-s03-bilinear-kernel-map.markdown) — Solved
+- [16.3.12(2)](ch16/s03/GTM085-ch16-s03-bilinear-positivity.markdown) — Solved
+- [16.3.12 Remark](ch16/s03/GTM085-ch16-s03-bilinear-pseudomeasure.markdown) — Solved
+- [16.3.12(1)](ch16/s03/GTM085-ch16-s03-bilinear-representation.markdown) — Solved
+- [16.3.12(3)](ch16/s03/GTM085-ch16-s03-bilinear-support.markdown) — Solved
+- [16.3.5 Remark (2)](ch16/s03/GTM085-ch16-s03-bounded-output.markdown) — Solved
+- [16.3.7 (bounded partial sums multiplier problem)](ch16/s03/GTM085-ch16-s03-bounded-series-question.markdown) — Solved
+- [16.3.7 (Banach space of bounded partial sums)](ch16/s03/GTM085-ch16-s03-bounded-sums-banach.markdown) — Solved
+- [16.3.8(1)](ch16/s03/GTM085-ch16-s03-bounded-sums-representation.markdown) — Solved
+- [16.3.8(2)](ch16/s03/GTM085-ch16-s03-bounded-sums-symbol.markdown) — Solved
+- [16.3.2 Remark (2)](ch16/s03/GTM085-ch16-s03-continuous-bounded-range.markdown) — Solved
+- [16.3.1 Remark (2)](ch16/s03/GTM085-ch16-s03-dense-kernel-criterion.markdown) — Solved
+- [16.3.4 Remarks (direct proof without 16.3.1)](ch16/s03/GTM085-ch16-s03-direct-weak-limit.markdown) — Solved
+- [16.3.2 Remark (1)](ch16/s03/GTM085-ch16-s03-evaluation-proof.markdown) — Solved
+- [16.3.8 Remark (2) (the first-difference criterion)](ch16/s03/GTM085-ch16-s03-even-variation-condition.markdown) — Solved
+- [16.3.10 (local integrability and the endpoint estimates)](ch16/s03/GTM085-ch16-s03-general-group-endpoints.markdown) — Solved
+- [16.3.10 (the general group kernel question)](ch16/s03/GTM085-ch16-s03-general-group-kernels.markdown) — Solved
+- [16.3.1(4)](ch16/s03/GTM085-ch16-s03-general-representation.markdown) — Solved
+- [16.3.5 Remark (1)](ch16/s03/GTM085-ch16-s03-holder-converse.markdown) — Solved
+- [16.3.10 (failure of arbitrary measures to improve integrability)](ch16/s03/GTM085-ch16-s03-improving-exponents.markdown) — Solved
+- [16.3.5 (where the finite-exponent proof breaks down)](ch16/s03/GTM085-ch16-s03-infinity-duality.markdown) — Solved
+- [16.3.8 Remark (1)](ch16/s03/GTM085-ch16-s03-integrability-conditions.markdown) — Solved
+- [16.3.3](ch16/s03/GTM085-ch16-s03-integrable-multipliers.markdown) — Solved
+- [16.3.4](ch16/s03/GTM085-ch16-s03-integrable-to-lp.markdown) — Solved
+- [16.3.11 (converse for invariant-subspace preserving endomorphisms)](ch16/s03/GTM085-ch16-s03-invariance-converse.markdown) — Solved
+- [16.3.11 (invariance and approximation by translates)](ch16/s03/GTM085-ch16-s03-invariant-subspaces.markdown) — Solved
+- [16.3.8(1) (identifying the distribution as a measure)](ch16/s03/GTM085-ch16-s03-kernel-measure-limit.markdown) — Solved
+- [16.3.8(1) (the kernel norm estimate)](ch16/s03/GTM085-ch16-s03-kernel-norm.markdown) — Solved
+- [16.3.10 (nonnegative nonintegrable kernels on SL₂(R))](ch16/s03/GTM085-ch16-s03-kunze-stein-example.markdown) — Solved
+- [16.3.9 (necessity of the kernel condition)](ch16/s03/GTM085-ch16-s03-lipschitz-necessity.markdown) — Solved
+- [16.3.9 Remarks (the primitive and second differences)](ch16/s03/GTM085-ch16-s03-lipschitz-primitive.markdown) — Solved
+- [16.3.9 (the Lipschitz space and its norm)](ch16/s03/GTM085-ch16-s03-lipschitz-space.markdown) — Solved
+- [16.3.9 (sufficiency and multiplier symbols)](ch16/s03/GTM085-ch16-s03-lipschitz-sufficiency.markdown) — Solved
+- [16.3.5](ch16/s03/GTM085-ch16-s03-lp-continuous.markdown) — Solved
+- [16.3.8(4)](ch16/s03/GTM085-ch16-s03-lp-series-convergence.markdown) — Solved
+- [16.3.6 (extension from integrable densities to measures)](ch16/s03/GTM085-ch16-s03-measure-extension.markdown) — Solved
+- [16.3.2 (identification of the weak measure limit)](ch16/s03/GTM085-ch16-s03-measure-limit.markdown) — Solved
+- [16.3.2](ch16/s03/GTM085-ch16-s03-measure-representation.markdown) — Solved
+- [16.3.6](ch16/s03/GTM085-ch16-s03-measures-continuous.markdown) — Solved
+- [16.3.3 Remarks](ch16/s03/GTM085-ch16-s03-other-measure-classes.markdown) — Solved
+- [16.3.12 (automatic continuity of a positive bilinear map)](ch16/s03/GTM085-ch16-s03-positive-bilinear-continuity.markdown) — Solved
+- [16.3.10 (distributional positivity)](ch16/s03/GTM085-ch16-s03-positive-distributions.markdown) — Solved
+- [16.3.10 (representation without distributions)](ch16/s03/GTM085-ch16-s03-positive-elementary-proof.markdown) — Solved
+- [16.3.10 (measure convolution on C, Lᵖ and M)](ch16/s03/GTM085-ch16-s03-positive-endomorphisms.markdown) — Solved
+- [16.3.10 (representation of positive m-operators)](ch16/s03/GTM085-ch16-s03-positive-kernel.markdown) — Solved
+- [16.3.8 Remark (2) (partial summation test)](ch16/s03/GTM085-ch16-s03-second-difference-test.markdown) — Solved
+- [16.3.1(1) (factorization of smooth functions)](ch16/s03/GTM085-ch16-s03-smooth-factorization.markdown) — Solved
+- [16.3.1(1) (convergence in (16.3.4))](ch16/s03/GTM085-ch16-s03-smooth-limit.markdown) — Solved
+- [16.3.1(1)](ch16/s03/GTM085-ch16-s03-smooth-representation.markdown) — Solved
+- [16.3.1(2)](ch16/s03/GTM085-ch16-s03-smooth-target.markdown) — Solved
+- [16.3.7 (temperedness and boundedness of the output)](ch16/s03/GTM085-ch16-s03-tempered-bounded-sums.markdown) — Solved
+- [16.3.1(3)](ch16/s03/GTM085-ch16-s03-tempered-symbols.markdown) — Solved
+- [16.3.8(3)](ch16/s03/GTM085-ch16-s03-uniform-convergence.markdown) — Solved
+- [16.4.7(1)(a) (decay estimate (16.4.14))](ch16/s04/GTM085-ch16-s04-approximant-decay.markdown) — Solved
+- [16.4.3 Remark (1)](ch16/s04/GTM085-ch16-s04-bounded-fibre-signs.markdown) — Solved
+- [16.4.3 Remark (2)](ch16/s04/GTM085-ch16-s04-cross-exponent-classification.markdown) — Solved
+- [16.4.5(2)](ch16/s04/GTM085-ch16-s04-crossing-two.markdown) — Solved
+- [16.4.2 Remark](ch16/s04/GTM085-ch16-s04-diagonal-interval.markdown) — Solved
+- [16.4.7(1)(c) (decomposition and estimates (16.4.16)–(16.4.18))](ch16/s04/GTM085-ch16-s04-difference-decomposition.markdown) — Solved
+- [16.4.1 (duality for multiplier functions)](ch16/s04/GTM085-ch16-s04-dual-symbols.markdown) — Solved
+- [16.4.1(1)](ch16/s04/GTM085-ch16-s04-duality-finite-domain.markdown) — Solved
+- [16.4.1(1) (identification in (16.4.5))](ch16/s04/GTM085-ch16-s04-duality-identification.markdown) — Solved
+- [16.4.1(2)](ch16/s04/GTM085-ch16-s04-duality-infinite-domain.markdown) — Solved
+- [16.4.1 (equality of the dual norms)](ch16/s04/GTM085-ch16-s04-duality-isometry.markdown) — Solved
+- [16.4.1(3)](ch16/s04/GTM085-ch16-s04-duality-self-pair.markdown) — Solved
+- [16.4 (monotonicity (16.4.4))](ch16/s04/GTM085-ch16-s04-exponent-monotonicity.markdown) — Solved
+- [16.4.9(3) (derivation of (16.4.26))](ch16/s04/GTM085-ch16-s04-hahn-dual-bound.markdown) — Solved
+- [16.4.9(3) (extension to arbitrary sequences and intermediate exponents)](ch16/s04/GTM085-ch16-s04-hahn-extension.markdown) — Solved
+- [16.4.9(3) (estimate (16.4.24))](ch16/s04/GTM085-ch16-s04-hahn-first-endpoint.markdown) — Solved
+- [16.4.9(3) (Hahn’s inclusion (16.4.23))](ch16/s04/GTM085-ch16-s04-hahn-inclusion.markdown) — Solved
+- [16.4.9(3) (quadrilinear interpolation)](ch16/s04/GTM085-ch16-s04-hahn-interpolation.markdown) — Solved
+- [16.4.9(3) (estimate (16.4.25))](ch16/s04/GTM085-ch16-s04-hahn-second-endpoint.markdown) — Solved
+- [16.4.6(2)](ch16/s04/GTM085-ch16-s04-hausdorff-young-sufficiency.markdown) — Solved
+- [16.4.8 (convolution with the Hilbert distribution)](ch16/s04/GTM085-ch16-s04-hilbert-composition.markdown) — Solved
+- [16.4.8 (meagerness of measure-valued outputs)](ch16/s04/GTM085-ch16-s04-hilbert-meager.markdown) — Solved
+- [16.4.7(1)](ch16/s04/GTM085-ch16-s04-hirschman-decay.markdown) — Solved
+- [16.4.7(2)](ch16/s04/GTM085-ch16-s04-hirschman-power.markdown) — Solved
+- [16.4.7(1) (initial reductions)](ch16/s04/GTM085-ch16-s04-hirschman-reductions.markdown) — Solved
+- [16.4.7(1)(c) (derivation of (16.4.19))](ch16/s04/GTM085-ch16-s04-integrable-kernel-bound.markdown) — Solved
+- [16.4.7(1)(c) (interpolation and (16.4.22))](ch16/s04/GTM085-ch16-s04-interpolation-summability.markdown) — Solved
+- [16.4.2 (convexity for kernels)](ch16/s04/GTM085-ch16-s04-interpolation.markdown) — Solved
+- [16.4 (the distributional kernel correspondence)](ch16/s04/GTM085-ch16-s04-kernel-correspondence.markdown) — Solved
+- [16.4.7(1)(b) (variation of the linear interpolant)](ch16/s04/GTM085-ch16-s04-linear-interpolation-variation.markdown) — Solved
+- [16.4.5(3) (logarithmic refinements)](ch16/s04/GTM085-ch16-s04-logarithmic-refinement.markdown) — Solved
+- [16.4 (inclusions (16.4.3))](ch16/s04/GTM085-ch16-s04-measure-pseudomeasure-inclusions.markdown) — Solved
+- [16.4.5(3) (realization of monotone Fourier coefficients)](ch16/s04/GTM085-ch16-s04-monotone-coefficient-realization.markdown) — Solved
+- [16.4.7(1)(d)](ch16/s04/GTM085-ch16-s04-multiplier-limit.markdown) — Solved
+- [16.4.5(1)](ch16/s04/GTM085-ch16-s04-necessary-endpoints.markdown) — Solved
+- [16.4.4(2)](ch16/s04/GTM085-ch16-s04-necessary-high-domain.markdown) — Solved
+- [16.4.4(1)](ch16/s04/GTM085-ch16-s04-necessary-low-target.markdown) — Solved
+- [16.4.3(1) (alternative for q ≤ p)](ch16/s04/GTM085-ch16-s04-nonmeasure-alternative.markdown) — Solved
+- [16.4.3(1)](ch16/s04/GTM085-ch16-s04-nonmeasure-multipliers.markdown) — Solved
+- [16.4.7(1)(c) (estimate (16.4.20))](ch16/s04/GTM085-ch16-s04-plancherel-bound.markdown) — Solved
+- [16.4.3(2)](ch16/s04/GTM085-ch16-s04-proper-pseudomeasure-inclusion.markdown) — Solved
+- [16.4.7(1) (the case 1 ≤ β < 2)](ch16/s04/GTM085-ch16-s04-small-variation.markdown) — Solved
+- [16.4 (extension of (16.4.2) from smooth inputs)](ch16/s04/GTM085-ch16-s04-smooth-extension.markdown) — Solved
+- [16.4.7(1)(a) (termination of the stopping construction)](ch16/s04/GTM085-ch16-s04-stopping-points.markdown) — Solved
+- [16.4 (kernel, operator and symbol norms)](ch16/s04/GTM085-ch16-s04-symbol-identification.markdown) — Solved
+- [16.4.2 (analogous statement for multiplier functions)](ch16/s04/GTM085-ch16-s04-symbol-interpolation.markdown) — Solved
+- [16.4.7(1)(a) (uniform approximation (16.4.13))](ch16/s04/GTM085-ch16-s04-uniform-approximation.markdown) — Solved
+- [16.4.7(1)(b)](ch16/s04/GTM085-ch16-s04-variation-estimate.markdown) — Solved
+- [16.4.6(3)](ch16/s04/GTM085-ch16-s04-weighted-sufficiency.markdown) — Solved
+- [16.4.6(1)](ch16/s04/GTM085-ch16-s04-young-sufficiency.markdown) — Solved
+- [16.5.3(2) (absolute continuity and (16.5.6))](ch16/s05/GTM085-ch16-s05-absolutely-continuous-inputs.markdown) — Solved
+- [16.5.1 (characterization of V∞)](ch16/s05/GTM085-ch16-s05-bounded-variation.markdown) — Solved
+- [16.5.3(2) (the m-operator into BV)](ch16/s05/GTM085-ch16-s05-bv-operator.markdown) — Solved
+- [16.5.3(1) (the converse Hölder step)](ch16/s05/GTM085-ch16-s05-converse-holder.markdown) — Solved
+- [16.5.3(2) (difference quotients as m-operators)](ch16/s05/GTM085-ch16-s05-difference-quotient-operators.markdown) — Solved
+- [16.5.3(1) (the estimate (16.5.5))](ch16/s05/GTM085-ch16-s05-increment-estimate.markdown) — Solved
+- [16.5.1 (choice of the interval in (16.5.1))](ch16/s05/GTM085-ch16-s05-interval-invariance.markdown) — Solved
+- [16.5.3 (Kaczmarz’s stronger equivalence)](ch16/s05/GTM085-ch16-s05-kaczmarz-equivalence.markdown) — Solved
+- [16.5.3(1)](ch16/s05/GTM085-ch16-s05-kaczmarz-necessity.markdown) — Solved
+- [16.5.3(2)](ch16/s05/GTM085-ch16-s05-kaczmarz-sufficiency.markdown) — Solved
+- [16.5.1 (linearity and nesting of Vₚ)](ch16/s05/GTM085-ch16-s05-linear-inclusions.markdown) — Solved
+- [16.5.3(2) (interpolation and duality)](ch16/s05/GTM085-ch16-s05-marcinkiewicz-duality.markdown) — Solved
+- [16.5.3(2) (almost everywhere differentiability)](ch16/s05/GTM085-ch16-s05-pointwise-derivative.markdown) — Solved
+- [16.5.3(1) (Fourier and convolution formulas for increments)](ch16/s05/GTM085-ch16-s05-primitive-increments.markdown) — Solved
+- [16.5.2 (convergence of (16.5.2))](ch16/s05/GTM085-ch16-s05-primitive-series.markdown) — Solved
+- [16.5.2 (the function β and the kernel formula (16.5.4))](ch16/s05/GTM085-ch16-s05-sawtooth-kernel.markdown) — Solved
+- [16.5.3(2) (application of Stein’s theorem)](ch16/s05/GTM085-ch16-s05-stein-weak-type.markdown) — Solved
+- [16.5.3(2) (bounded variation of ψ)](ch16/s05/GTM085-ch16-s05-variation-of-convolution.markdown) — Solved
+- [16.5.3(2) (extension of (16.5.6) to L²)](ch16/s05/GTM085-ch16-s05-weak-extension.markdown) — Solved
+- [16.5.3 (reduction to φ(0) = 0)](ch16/s05/GTM085-ch16-s05-zero-frequency-reduction.markdown) — Solved
+- [16.6.1](ch16/s06/GTM085-ch16-s06-analytic-functions.markdown) — Solved
+- [16.6 (the Banach algebra of multipliers)](ch16/s06/GTM085-ch16-s06-banach-algebra.markdown) — Solved
+- [16.6 (characters of mₚ)](ch16/s06/GTM085-ch16-s06-closure-characters.markdown) — Solved
+- [16.6.3 (the question (16.6.7) at p = 1, 2 and ∞)](ch16/s06/GTM085-ch16-s06-closure-endpoints.markdown) — Solved
+- [16.6.3 (the question (16.6.7) for interior exponents)](ch16/s06/GTM085-ch16-s06-closure-interior.markdown) — Solved
+- [16.6.2 (reduction using duality)](ch16/s06/GTM085-ch16-s06-exponent-reduction.markdown) — Solved
+- [16.6.2 (Fejér truncations and (16.6.5))](ch16/s06/GTM085-ch16-s06-fejer-truncations.markdown) — Solved
+- [16.6.2 (uniform convergence (16.6.6))](ch16/s06/GTM085-ch16-s06-fejer-uniform-limit.markdown) — Solved
+- [16.6 (the induced algebra norm on L¹)](ch16/s06/GTM085-ch16-s06-induced-norm.markdown) — Solved
+- [16.6.2](ch16/s06/GTM085-ch16-s06-interior-closure.markdown) — Solved
+- [16.6 (homomorphisms other than evaluations)](ch16/s06/GTM085-ch16-s06-nonevaluation-characters.markdown) — Solved
+- [16.6 (inclusions and estimates (16.6.1)–(16.6.3))](ch16/s06/GTM085-ch16-s06-norm-inclusions.markdown) — Solved
+- [16.6 (adjoining an identity and determining the spectrum)](ch16/s06/GTM085-ch16-s06-unitization-spectrum.markdown) — Solved
+- [16.6 (the algebra mₚ and absence of an identity)](ch16/s06/GTM085-ch16-s06-vanishing-ideal.markdown) — Solved
+- [16.7.5(2) (existence and uniqueness in (16.7.2))](ch16/s07/GTM085-ch16-s07-adjoint-definition.markdown) — Solved
+- [16.7.5(2) (the adjoint is a quotient multiplier)](ch16/s07/GTM085-ch16-s07-adjoint-multiplier.markdown) — Solved
+- [16.7.5(2) (the annihilator ideal J)](ch16/s07/GTM085-ch16-s07-annihilator-ideal.markdown) — Solved
+- [16.7.1(2)](ch16/s07/GTM085-ch16-s07-automorphism-bipositivity.markdown) — Solved
+- [16.7.1(1)](ch16/s07/GTM085-ch16-s07-automorphism-isometry.markdown) — Solved
+- [16.7.1 (classification of bipositive multipliers)](ch16/s07/GTM085-ch16-s07-bipositive-multipliers.markdown) — Solved
+- [16.7.2 (compact multipliers and approximation by polynomial kernels)](ch16/s07/GTM085-ch16-s07-compact-approximation.markdown) — Solved
+- [16.7.2 (compactness and vanishing Fourier coefficients)](ch16/s07/GTM085-ch16-s07-compact-vanishing.markdown) — Solved
+- [16.7.1 (conjugation of translations and recovery of ζ)](ch16/s07/GTM085-ch16-s07-conjugated-translation.markdown) — Solved
+- [16.7.1 (multipliers associated with general automorphisms)](ch16/s07/GTM085-ch16-s07-conjugation-multiplier.markdown) — Solved
+- [16.7.1 (the convolution algebra automorphism)](ch16/s07/GTM085-ch16-s07-convolution-automorphism.markdown) — Solved
+- [16.7.6 (effect of translation commutation)](ch16/s07/GTM085-ch16-s07-diagonal-matrices.markdown) — Solved
+- [16.7.6 (necessity of the Fourier matrix representation)](ch16/s07/GTM085-ch16-s07-fourier-matrix-necessity.markdown) — Solved
+- [16.7.6 (sufficiency of (16.7.4) and uniqueness)](ch16/s07/GTM085-ch16-s07-fourier-matrix-sufficiency.markdown) — Solved
+- [16.7.4 (generalized multipliers and convolution)](ch16/s07/GTM085-ch16-s07-generalized-centralizers.markdown) — Solved
+- [16.7.1 (classification of isometric multipliers and the L² exception)](ch16/s07/GTM085-ch16-s07-isometric-multipliers.markdown) — Solved
+- [16.7.5(1) (extensions for L¹ to M and L¹ to Lᵖ)](ch16/s07/GTM085-ch16-s07-lone-other-targets.markdown) — Solved
+- [16.7.5(1) (the L¹ to L¹ extension theorem)](ch16/s07/GTM085-ch16-s07-lone-quotient.markdown) — Solved
+- [16.7.5(1) (the L² extension theorem)](ch16/s07/GTM085-ch16-s07-ltwo-quotient.markdown) — Solved
+- [16.7.3 (a space of continuous functions dual to the multiplier algebra)](ch16/s07/GTM085-ch16-s07-multiplier-predual.markdown) — Solved
+- [16.7.5(1) (criterion for quotient multipliers)](ch16/s07/GTM085-ch16-s07-quotient-criterion.markdown) — Solved
+- [16.7.5(1) (the operator into G/I)](ch16/s07/GTM085-ch16-s07-quotient-operator.markdown) — Solved
+- [16.7.5(2) (recovery of U from U′)](ch16/s07/GTM085-ch16-s07-recover-original-operator.markdown) — Solved
+- [16.7.5(1) (restriction of ordinary multipliers)](ch16/s07/GTM085-ch16-s07-restriction-principle.markdown) — Solved
+- [16.7.5(2) (reverse passage from quotient spaces to invariant subspaces)](ch16/s07/GTM085-ch16-s07-reverse-duality.markdown) — Solved
+- [16.7.3 (approximation by measure multipliers)](ch16/s07/GTM085-ch16-s07-strong-approximation.markdown) — Solved
+- [16.7.2 (weakly compact L¹ multipliers)](ch16/s07/GTM085-ch16-s07-weak-compactness.markdown) — Solved
+- [16.8.3(c)](ch16/s08/GTM085-ch16-s08-component-projections.markdown) — Solved
+- [16.8.1 (uniqueness of the components)](ch16/s08/GTM085-ch16-s08-component-uniqueness.markdown) — Solved
+- [16.8.3(2)](ch16/s08/GTM085-ch16-s08-decomposition-components.markdown) — Solved
+- [16.8.3 (converse of the decomposition theorem)](ch16/s08/GTM085-ch16-s08-decomposition-converse.markdown) — Solved
+- [16.8.3(1)](ch16/s08/GTM085-ch16-s08-decomposition-direct.markdown) — Solved
+- [16.8.3(g)](ch16/s08/GTM085-ch16-s08-equicontinuity-extension.markdown) — Solved
+- [16.8.4(1) (Fejér interpretation of the components)](ch16/s08/GTM085-ch16-s08-fejer-components.markdown) — Solved
+- [16.8.4(2) (finite decompositions with infinite frequency sets)](ch16/s08/GTM085-ch16-s08-finite-residue-decomposition.markdown) — Solved
+- [16.8.4(2) (the form of the grouped measures λᵣ)](ch16/s08/GTM085-ch16-s08-grouped-periodic-measures.markdown) — Solved
+- [16.8.1 (grouping and unconditional convergence)](ch16/s08/GTM085-ch16-s08-grouping-convergence.markdown) — Solved
+- [16.8.4(3) (arbitrary bracketings in L²)](ch16/s08/GTM085-ch16-s08-hilbert-decompositions.markdown) — Solved
+- [16.8.3(e)](ch16/s08/GTM085-ch16-s08-idempotent-kernel.markdown) — Solved
+- [16.8.2 (idempotence and characteristic functions)](ch16/s08/GTM085-ch16-s08-idempotent-symbols.markdown) — Solved
+- [16.8.4(2) (impossibility of exclusively finite-dimensional summands)](ch16/s08/GTM085-ch16-s08-no-finite-dimensional-decomposition.markdown) — Solved
+- [16.8.2 (interpretation of (16.8.3) and the multiplier norms)](ch16/s08/GTM085-ch16-s08-orthogonality-norms.markdown) — Solved
+- [16.8.4(3) (decompositions from idempotent measures)](ch16/s08/GTM085-ch16-s08-periodic-lp-decompositions.markdown) — Solved
+- [16.8.4(2) (the measure representation (16.8.14))](ch16/s08/GTM085-ch16-s08-periodic-measures.markdown) — Solved
+- [16.8.3(d)](ch16/s08/GTM085-ch16-s08-projection-continuity.markdown) — Solved
+- [16.8.3(f) (bounded pointwise convergence of transforms)](ch16/s08/GTM085-ch16-s08-pseudomeasure-convergence.markdown) — Solved
+- [16.8.3(a)](ch16/s08/GTM085-ch16-s08-spectral-partition.markdown) — Solved
+- [16.8.4(3) (symmetric frequencies and finite bracketing)](ch16/s08/GTM085-ch16-s08-symmetric-blocks.markdown) — Solved
+- [16.8.3(f)](ch16/s08/GTM085-ch16-s08-uniform-boundedness.markdown) — Solved
+- [16.8.4(1) (omission of summation factors and bracketing)](ch16/s08/GTM085-ch16-s08-unweighted-components.markdown) — Solved
+- [16.8.2 (the meaning and strengthening of (16.8.5))](ch16/s08/GTM085-ch16-s08-weak-strong-convergence.markdown) — Solved
+- [16.8.3(b)](ch16/s08/GTM085-ch16-s08-zero-expansion.markdown) — Solved
+- [16.9.2(iii)](ch16/s09/GTM085-ch16-s09-absolute-analytic.markdown) — Solved
+- [16.9.2(ii)](ch16/s09/GTM085-ch16-s09-absolute-continuous.markdown) — Solved
+- [16.9.1 (equivalent formulations of absolute multipliers)](ch16/s09/GTM085-ch16-s09-absolute-definition.markdown) — Solved
+- [16.9.2(i)](ch16/s09/GTM085-ch16-s09-absolute-lone.markdown) — Solved
+- [16.9.3 (the analytic projection estimate (16.9.1))](ch16/s09/GTM085-ch16-s09-analytic-projection.markdown) — Solved
+- [16.9.4(1)](ch16/s09/GTM085-ch16-s09-general-spectral-paley.markdown) — Solved
+- [16.9.3 (averaging and the choice of x₀ in (16.9.9))](ch16/s09/GTM085-ch16-s09-paley-averaging.markdown) — Solved
+- [16.9.3 (the uniform bound (16.9.2))](ch16/s09/GTM085-ch16-s09-paley-closed-graph.markdown) — Solved
+- [16.9.3 (identification of the prescribed Fourier coefficients)](ch16/s09/GTM085-ch16-s09-paley-coefficients.markdown) — Solved
+- [16.9.3 (construction of the polynomial in (16.9.3)–(16.9.4))](ch16/s09/GTM085-ch16-s09-paley-cutoff.markdown) — Solved
+- [16.9.3 (the bound (16.9.8))](ch16/s09/GTM085-ch16-s09-paley-half-bound.markdown) — Solved
+- [16.9.3 (Khintchine’s inequality and (16.9.12))](ch16/s09/GTM085-ch16-s09-paley-khintchine.markdown) — Solved
+- [16.9.3 (Hahn–Banach construction in (16.9.6)–(16.9.7))](ch16/s09/GTM085-ch16-s09-paley-measures.markdown) — Solved
+- [16.9.3 (sufficiency in Paley’s theorem)](ch16/s09/GTM085-ch16-s09-paley-sufficiency.markdown) — Solved
+- [16.10.3 (the analytic projection at p = 1)](ch16/s10/GTM085-ch16-s10-analytic-weak-endpoint.markdown) — Solved
+- [16.10.1 (an equivalent Banach norm)](ch16/s10/GTM085-ch16-s10-equivalent-banach-norm.markdown) — Solved
+- [16.1](ch16/s10/GTM085-ch16-s10-ex01.markdown) — Solved
+- [16.2](ch16/s10/GTM085-ch16-s10-ex02.markdown) — Solved
+- [16.3](ch16/s10/GTM085-ch16-s10-ex03.markdown) — Solved
+- [16.4](ch16/s10/GTM085-ch16-s10-ex04.markdown) — Solved
+- [16.5](ch16/s10/GTM085-ch16-s10-ex05.markdown) — Solved
+- [16.6](ch16/s10/GTM085-ch16-s10-ex06.markdown) — Solved
+- [16.7](ch16/s10/GTM085-ch16-s10-ex07.markdown) — Solved
+- [16.8](ch16/s10/GTM085-ch16-s10-ex08.markdown) — Solved
+- [16.9](ch16/s10/GTM085-ch16-s10-ex09.markdown) — Solved
+- [16.10](ch16/s10/GTM085-ch16-s10-ex10.markdown) — Solved
+- [16.11](ch16/s10/GTM085-ch16-s10-ex11.markdown) — Solved
+- [16.12](ch16/s10/GTM085-ch16-s10-ex12.markdown) — Solved
+- [16.13](ch16/s10/GTM085-ch16-s10-ex13.markdown) — Solved
+- [16.14](ch16/s10/GTM085-ch16-s10-ex14.markdown) — Solved
+- [16.15](ch16/s10/GTM085-ch16-s10-ex15.markdown) — Solved
+- [16.16](ch16/s10/GTM085-ch16-s10-ex16.markdown) — Solved
+- [16.17](ch16/s10/GTM085-ch16-s10-ex17.markdown) — Solved
+- [16.18](ch16/s10/GTM085-ch16-s10-ex18.markdown) — Solved
+- [16.19](ch16/s10/GTM085-ch16-s10-ex19.markdown) — Solved
+- [16.20](ch16/s10/GTM085-ch16-s10-ex20.markdown) — Solved
+- [16.21](ch16/s10/GTM085-ch16-s10-ex21.markdown) — Solved
+- [16.22](ch16/s10/GTM085-ch16-s10-ex22.markdown) — Solved
+- [16.23](ch16/s10/GTM085-ch16-s10-ex23.markdown) — Solved
+- [16.24](ch16/s10/GTM085-ch16-s10-ex24.markdown) — Solved
+- [16.25](ch16/s10/GTM085-ch16-s10-ex25.markdown) — Solved
+- [16.26](ch16/s10/GTM085-ch16-s10-ex26.markdown) — Solved
+- [16.27](ch16/s10/GTM085-ch16-s10-ex27.markdown) — Solved
+- [16.28](ch16/s10/GTM085-ch16-s10-ex28.markdown) — Solved
+- [16.29](ch16/s10/GTM085-ch16-s10-ex29.markdown) — Solved
+- [16.30](ch16/s10/GTM085-ch16-s10-ex30.markdown) — Solved
+- [16.31](ch16/s10/GTM085-ch16-s10-ex31.markdown) — Solved
+- [16.32](ch16/s10/GTM085-ch16-s10-ex32.markdown) — Solved
+- [16.10.2 (extension from trigonometric polynomials)](ch16/s10/GTM085-ch16-s10-polynomial-extension.markdown) — Solved
+- [16.10.1 (failure of subadditivity)](ch16/s10/GTM085-ch16-s10-quasinorm-failure.markdown) — Solved
+- [16.10 (automatic continuity of strong multipliers)](ch16/s10/GTM085-ch16-s10-strong-continuity.markdown) — Solved
+- [16.10.2 (strong type implies weak type)](ch16/s10/GTM085-ch16-s10-strong-implies-weak.markdown) — Solved
+- [16.10.1 (embeddings of weak Lᵖ)](ch16/s10/GTM085-ch16-s10-weak-embeddings.markdown) — Solved
+- [16.10.2 (persistence of (16.10.2) under approximation)](ch16/s10/GTM085-ch16-s10-weak-limit-bound.markdown) — Solved
+- [16.10.3 (strong estimates below the weak exponent)](ch16/s10/GTM085-ch16-s10-weak-lower-exponents.markdown) — Solved
+- [16.10.2 (the weak multiplier criterion)](ch16/s10/GTM085-ch16-s10-weak-multiplier-criterion.markdown) — Solved
+- [16.10.1 (linearity and translation invariance of weak Lᵖ)](ch16/s10/GTM085-ch16-s10-weak-space-linearity.markdown) — Solved
+- [16.10.3 (weak type (2, 2) implies strong type (2, 2))](ch16/s10/GTM085-ch16-s10-weak-two.markdown) — Solved
