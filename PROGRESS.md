@@ -12,7 +12,7 @@
 | Sampled review | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Proofreading on main | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
-| Solutions | 65 / 304 | 21.4% | 0 | 27 | 212 | 0 | 0 | 0 |
+| Solutions | 65 / 304 | 21.4% | 0 | 28 | 211 | 0 | 0 | 0 |
 | Chinese translation | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 
 ## Volumes
@@ -78,7 +78,7 @@ Check existing work, contributor assignments and open PRs before claiming a task
 | [GTM051](ConvertedLatex%28EN%29/GTM051/) | A Course in Differential Geometry | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM052](ConvertedLatex%28EN%29/GTM052/) | Algebraic geometry | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
 | [GTM053](ConvertedLatex%28EN%29/GTM053/) | A Course in Mathematical Logic for Mathematicians | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
-| [GTM054](ConvertedLatex%28EN%29/GTM054/) | Combinatorics with Emphasis on the Theory of Graphs | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
+| [GTM054](ConvertedLatex%28EN%29/GTM054/) | Combinatorics with Emphasis on the Theory of Graphs | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
 | [GTM055](ConvertedLatex%28EN%29/GTM055/) | Introduction to Operator Theory I | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM056](ConvertedLatex%28EN%29/GTM056/) | Algebraic Topology: An Introduction | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM057](ConvertedLatex%28EN%29/GTM057/) | Introduction to Knot Theory | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
