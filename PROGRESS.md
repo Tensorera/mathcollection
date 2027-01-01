@@ -12,7 +12,7 @@
 | Sampled review | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Proofreading on main | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
-| Solutions | 61 / 304 | 20.1% | 0 | 22 | 221 | 0 | 0 | 0 |
+| Solutions | 61 / 304 | 20.1% | 0 | 23 | 220 | 0 | 0 | 0 |
 | Chinese translation | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 
 ## Volumes
@@ -70,7 +70,7 @@ Check existing work, contributor assignments and open PRs before claiming a task
 | [GTM043](ConvertedLatex%28EN%29/GTM043/) | Rings of Continuous Functions | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM044](ConvertedLatex%28EN%29/GTM044/) | Elementary Algebraic Geometry | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM045](ConvertedLatex%28EN%29/GTM045/) | Probability Theory I | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
-| [GTM046](ConvertedLatex%28EN%29/GTM046/) | Probability Theory II | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
+| [GTM046](ConvertedLatex%28EN%29/GTM046/) | Probability Theory II | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
 | [GTM047](ConvertedLatex%28EN%29/GTM047/) | Geometric Topology in Dimensions 2 and 3 | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM048](ConvertedLatex%28EN%29/GTM048/) | General Relativity for Mathematicians | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM049](ConvertedLatex%28EN%29/GTM049/) | Linear Geometry | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
