@@ -1,0 +1,321 @@
+# GTM049 — Linear Geometry
+
+315 recorded items; 315 Solved, 0 Partial, 0 Not solved, 0 No problem posed. Statuses are author assessments.
+
+All identified exercises attempted.
+
+- [1.](ch01/s01/GTM049-ch01-s01-ex01.markdown) — Solved
+- [2.](ch01/s01/GTM049-ch01-s01-ex02.markdown) — Solved
+- [3.](ch01/s01/GTM049-ch01-s01-ex03.markdown) — Solved
+- [1.](ch01/s02/GTM049-ch01-s02-ex01.markdown) — Solved
+- [2.](ch01/s02/GTM049-ch01-s02-ex02.markdown) — Solved
+- [3.](ch01/s02/GTM049-ch01-s02-ex03.markdown) — Solved
+- [4.](ch01/s02/GTM049-ch01-s02-ex04.markdown) — Solved
+- [5.](ch01/s02/GTM049-ch01-s02-ex05.markdown) — Solved
+- [6.](ch01/s02/GTM049-ch01-s02-ex06.markdown) — Solved
+- [7.](ch01/s02/GTM049-ch01-s02-ex07.markdown) — Solved
+- [1.](ch01/s03/GTM049-ch01-s03-ex01.markdown) — Solved
+- [2.](ch01/s03/GTM049-ch01-s03-ex02.markdown) — Solved
+- [3.](ch01/s03/GTM049-ch01-s03-ex03.markdown) — Solved
+- [4.](ch01/s03/GTM049-ch01-s03-ex04.markdown) — Solved
+- [5.](ch01/s03/GTM049-ch01-s03-ex05.markdown) — Solved
+- [6.](ch01/s03/GTM049-ch01-s03-ex06.markdown) — Solved
+- [7.](ch01/s03/GTM049-ch01-s03-ex07.markdown) — Solved
+- [8.](ch01/s03/GTM049-ch01-s03-ex08.markdown) — Solved
+- [9.](ch01/s03/GTM049-ch01-s03-ex09.markdown) — Solved
+- [1.](ch01/s04/GTM049-ch01-s04-ex01.markdown) — Solved
+- [2.](ch01/s04/GTM049-ch01-s04-ex02.markdown) — Solved
+- [3.](ch01/s04/GTM049-ch01-s04-ex03.markdown) — Solved
+- [4.](ch01/s04/GTM049-ch01-s04-ex04.markdown) — Solved
+- [5.](ch01/s04/GTM049-ch01-s04-ex05.markdown) — Solved
+- [6.](ch01/s04/GTM049-ch01-s04-ex06.markdown) — Solved
+- [7.](ch01/s04/GTM049-ch01-s04-ex07.markdown) — Solved
+- [8.](ch01/s04/GTM049-ch01-s04-ex08.markdown) — Solved
+- [9.](ch01/s04/GTM049-ch01-s04-ex09.markdown) — Solved
+- [10.](ch01/s04/GTM049-ch01-s04-ex10.markdown) — Solved
+- [11.](ch01/s04/GTM049-ch01-s04-ex11.markdown) — Solved
+- [12.](ch01/s04/GTM049-ch01-s04-ex12.markdown) — Solved
+- [13.](ch01/s04/GTM049-ch01-s04-ex13.markdown) — Solved
+- [The reader will immediately verify that $U_{(\mathbf{C})}$ is in fact a vector space of dimension $n$ over $\mathbf{C}$.](ch01/s05/GTM049-ch01-s05-complexification.markdown) — Solved
+- [1.](ch01/s05/GTM049-ch01-s05-ex01.markdown) — Solved
+- [2.](ch01/s05/GTM049-ch01-s05-ex02.markdown) — Solved
+- [3.](ch01/s05/GTM049-ch01-s05-ex03.markdown) — Solved
+- [1.](ch02/s01/GTM049-ch02-s01-ex01.markdown) — Solved
+- [2.](ch02/s01/GTM049-ch02-s01-ex02.markdown) — Solved
+- [3.](ch02/s01/GTM049-ch02-s01-ex03.markdown) — Solved
+- [4.](ch02/s01/GTM049-ch02-s01-ex04.markdown) — Solved
+- [5.](ch02/s01/GTM049-ch02-s01-ex05.markdown) — Solved
+- [6.](ch02/s01/GTM049-ch02-s01-ex06.markdown) — Solved
+- [1.](ch02/s02/GTM049-ch02-s02-ex01.markdown) — Solved
+- [2.](ch02/s02/GTM049-ch02-s02-ex02.markdown) — Solved
+- [3.](ch02/s02/GTM049-ch02-s02-ex03.markdown) — Solved
+- [4.](ch02/s02/GTM049-ch02-s02-ex04.markdown) — Solved
+- [2.1](ch02/s02/GTM049-ch02-s02-incidence-2-1.markdown) — Solved
+- [3.1](ch02/s02/GTM049-ch02-s02-incidence-3-1.markdown) — Solved
+- [3.2](ch02/s02/GTM049-ch02-s02-incidence-3-2.markdown) — Solved
+- [3.3](ch02/s02/GTM049-ch02-s02-incidence-3-3.markdown) — Solved
+- [3.4](ch02/s02/GTM049-ch02-s02-incidence-3-4.markdown) — Solved
+- [3.6](ch02/s02/GTM049-ch02-s02-incidence-3-6.markdown) — Solved
+- [3.7](ch02/s02/GTM049-ch02-s02-incidence-3-7.markdown) — Solved
+- [1.](ch02/s04/GTM049-ch02-s04-ex01.markdown) — Solved
+- [2.](ch02/s04/GTM049-ch02-s04-ex02.markdown) — Solved
+- [3.](ch02/s04/GTM049-ch02-s04-ex03.markdown) — Solved
+- [4.](ch02/s04/GTM049-ch02-s04-ex04.markdown) — Solved
+- [5.](ch02/s04/GTM049-ch02-s04-ex05.markdown) — Solved
+- [But the reader will find it trivial to check that the theorem is also true without this restriction.](ch02/s04/GTM049-ch02-s04-pappus-coincidences.markdown) — Solved
+- [1.](ch02/s05/GTM049-ch02-s05-ex01.markdown) — Solved
+- [2.](ch02/s05/GTM049-ch02-s05-ex02.markdown) — Solved
+- [3.](ch02/s05/GTM049-ch02-s05-ex03.markdown) — Solved
+- [4.](ch02/s05/GTM049-ch02-s05-ex04.markdown) — Solved
+- [5.](ch02/s05/GTM049-ch02-s05-ex05.markdown) — Solved
+- [6.](ch02/s05/GTM049-ch02-s05-ex06.markdown) — Solved
+- [For example, the reader may easily deduce the propositions of incidence in $\mathsf{A}$ or $\mathcal{A}(c+H)$ from those in $\mathcal{P}(V)$.](ch02/s06/GTM049-ch02-s06-affine-incidence.markdown) — Solved
+- [1.](ch02/s06/GTM049-ch02-s06-ex01.markdown) — Solved
+- [2.](ch02/s06/GTM049-ch02-s06-ex02.markdown) — Solved
+- [3.](ch02/s06/GTM049-ch02-s06-ex03.markdown) — Solved
+- [What is the affine picture we get by letting $LMN$ be the line at infinity?](ch02/s07/GTM049-ch02-s07-axis-at-infinity.markdown) — Solved
+- [1.](ch02/s07/GTM049-ch02-s07-ex01.markdown) — Solved
+- [2.](ch02/s07/GTM049-ch02-s07-ex02.markdown) — Solved
+- [3.](ch02/s07/GTM049-ch02-s07-ex03.markdown) — Solved
+- [4.](ch02/s07/GTM049-ch02-s07-ex04.markdown) — Solved
+- [5.](ch02/s07/GTM049-ch02-s07-ex05.markdown) — Solved
+- [6.](ch02/s07/GTM049-ch02-s07-ex06.markdown) — Solved
+- [7.](ch02/s07/GTM049-ch02-s07-ex07.markdown) — Solved
+- [8.](ch02/s07/GTM049-ch02-s07-ex08.markdown) — Solved
+- [9.](ch02/s07/GTM049-ch02-s07-ex09.markdown) — Solved
+- [10.](ch02/s07/GTM049-ch02-s07-ex10.markdown) — Solved
+- [1.](ch03/s01/GTM049-ch03-s01-ex01.markdown) — Solved
+- [2.](ch03/s01/GTM049-ch03-s01-ex02.markdown) — Solved
+- [3.](ch03/s01/GTM049-ch03-s01-ex03.markdown) — Solved
+- [1.](ch03/s02/GTM049-ch03-s02-ex01.markdown) — Solved
+- [2.](ch03/s02/GTM049-ch03-s02-ex02.markdown) — Solved
+- [3.](ch03/s02/GTM049-ch03-s02-ex03.markdown) — Solved
+- [4.](ch03/s02/GTM049-ch03-s02-ex04.markdown) — Solved
+- [5.](ch03/s02/GTM049-ch03-s02-ex05.markdown) — Solved
+- [6.](ch03/s02/GTM049-ch03-s02-ex06.markdown) — Solved
+- [7.](ch03/s02/GTM049-ch03-s02-ex07.markdown) — Solved
+- [8.](ch03/s02/GTM049-ch03-s02-ex08.markdown) — Solved
+- [9.](ch03/s02/GTM049-ch03-s02-ex09.markdown) — Solved
+- [10.](ch03/s02/GTM049-ch03-s02-ex10.markdown) — Solved
+- [11.](ch03/s02/GTM049-ch03-s02-ex11.markdown) — Solved
+- [1.](ch03/s03/GTM049-ch03-s03-ex01.markdown) — Solved
+- [2.](ch03/s03/GTM049-ch03-s03-ex02.markdown) — Solved
+- [3.](ch03/s03/GTM049-ch03-s03-ex03.markdown) — Solved
+- [4.](ch03/s03/GTM049-ch03-s03-ex04.markdown) — Solved
+- [5.](ch03/s03/GTM049-ch03-s03-ex05.markdown) — Solved
+- [6.](ch03/s03/GTM049-ch03-s03-ex06.markdown) — Solved
+- [7.](ch03/s03/GTM049-ch03-s03-ex07.markdown) — Solved
+- [1.](ch03/s04/GTM049-ch03-s04-ex01.markdown) — Solved
+- [1.](ch03/s05/GTM049-ch03-s05-ex01.markdown) — Solved
+- [2.](ch03/s05/GTM049-ch03-s05-ex02.markdown) — Solved
+- [3.](ch03/s05/GTM049-ch03-s05-ex03.markdown) — Solved
+- [4.](ch03/s05/GTM049-ch03-s05-ex04.markdown) — Solved
+- [5.](ch03/s05/GTM049-ch03-s05-ex05.markdown) — Solved
+- [$g = z'f$](ch03/s05/GTM049-ch03-s05-semilinear-scalar.markdown) — Solved
+- [1.](ch03/s06/GTM049-ch03-s06-ex01.markdown) — Solved
+- [2.](ch03/s06/GTM049-ch03-s06-ex02.markdown) — Solved
+- [3.](ch03/s06/GTM049-ch03-s06-ex03.markdown) — Solved
+- [4.](ch03/s06/GTM049-ch03-s06-ex04.markdown) — Solved
+- [Proposition 4.](ch03/s06/GTM049-ch03-s06-proposition-4.markdown) — Solved
+- [Proposition 6.](ch03/s06/GTM049-ch03-s06-proposition-6.markdown) — Solved
+- [Conversely, it is quite easy to show that if two distinct hyperplanes $M$, $M'$ in $V$ are given, together with a point A not on $M$ or $M'$ and a hyperplane $H$ through $M \cap M'$ but distinct from $M$ and $M'$, then there is a unique central collineation $\pi$ with center A, hyperplane $H$ and such that $M\pi = M'$.](ch03/s07/GTM049-ch03-s07-perspectivity-converse.markdown) — Solved
+- [The reader may prefer to verify that the mapping $\varphi\alpha\varphi^{-1}$ of $\mathcal{A}(c+H)$ onto itself is indeed a translation.](ch03/s07/GTM049-ch03-s07-translation.markdown) — Solved
+- [A.1–A.4](ch04/s01/GTM049-ch04-s01-algebra-rules.markdown) — Solved
+- [1.](ch04/s01/GTM049-ch04-s01-ex01.markdown) — Solved
+- [2.](ch04/s01/GTM049-ch04-s01-ex02.markdown) — Solved
+- [3.](ch04/s01/GTM049-ch04-s01-ex03.markdown) — Solved
+- [4.](ch04/s01/GTM049-ch04-s01-ex04.markdown) — Solved
+- [5.](ch04/s01/GTM049-ch04-s01-ex05.markdown) — Solved
+- [6.](ch04/s01/GTM049-ch04-s01-ex06.markdown) — Solved
+- [7.](ch04/s01/GTM049-ch04-s01-ex07.markdown) — Solved
+- [8.](ch04/s01/GTM049-ch04-s01-ex08.markdown) — Solved
+- [9.](ch04/s01/GTM049-ch04-s01-ex09.markdown) — Solved
+- [10.](ch04/s01/GTM049-ch04-s01-ex10.markdown) — Solved
+- [11.](ch04/s01/GTM049-ch04-s01-ex11.markdown) — Solved
+- [We leave the reader to prove that $Vf$ is a subspace of $V'$ and $\operatorname{Ker} f$ is a subspace of $V$.](ch04/s01/GTM049-ch04-s01-image-kernel.markdown) — Solved
+- [We leave, as an exercise, the verification that $f + g$ and $xf$ are themselves linear mappings (of $V$ into $V'$) and that, relative to these definitions of addition and scalar multiplication, $\mathcal{L}(V, V')$ is a vector space over $F$.](ch04/s01/GTM049-ch04-s01-linear-map-space.markdown) — Solved
+- [If $V / K$ denotes the set of all cosets of $K$, it is a simple matter to check that these definitions of addition and scalar multiplication make $V / K$ into a vector space over $F$.](ch04/s01/GTM049-ch04-s01-quotient-space.markdown) — Solved
+- [1.](ch04/s02/GTM049-ch04-s02-ex01.markdown) — Solved
+- [2.](ch04/s02/GTM049-ch04-s02-ex02.markdown) — Solved
+- [3.](ch04/s02/GTM049-ch04-s02-ex03.markdown) — Solved
+- [4.](ch04/s02/GTM049-ch04-s02-ex04.markdown) — Solved
+- [1.](ch04/s03/GTM049-ch04-s03-ex01.markdown) — Solved
+- [2.](ch04/s03/GTM049-ch04-s03-ex02.markdown) — Solved
+- [3.](ch04/s03/GTM049-ch04-s03-ex03.markdown) — Solved
+- [4.](ch04/s03/GTM049-ch04-s03-ex04.markdown) — Solved
+- [5.](ch04/s03/GTM049-ch04-s03-ex05.markdown) — Solved
+- [6.](ch04/s03/GTM049-ch04-s03-ex06.markdown) — Solved
+- [7.](ch04/s03/GTM049-ch04-s03-ex07.markdown) — Solved
+- [8.](ch04/s03/GTM049-ch04-s03-ex08.markdown) — Solved
+- [9.](ch04/s03/GTM049-ch04-s03-ex09.markdown) — Solved
+- [10.](ch04/s03/GTM049-ch04-s03-ex10.markdown) — Solved
+- [11.](ch04/s03/GTM049-ch04-s03-ex11.markdown) — Solved
+- [Proposition 3.](ch04/s03/GTM049-ch04-s03-proposition-3.markdown) — Solved
+- [1.](ch04/s04/GTM049-ch04-s04-ex01.markdown) — Solved
+- [2.](ch04/s04/GTM049-ch04-s04-ex02.markdown) — Solved
+- [3.](ch04/s04/GTM049-ch04-s04-ex03.markdown) — Solved
+- [4.](ch04/s04/GTM049-ch04-s04-ex04.markdown) — Solved
+- [5.](ch04/s04/GTM049-ch04-s04-ex05.markdown) — Solved
+- [Proposition 5.](ch04/s04/GTM049-ch04-s04-proposition-5.markdown) — Solved
+- [The reader may check that similarity is an equivalence relation on $F^{n \times n}$.](ch04/s04/GTM049-ch04-s04-similarity.markdown) — Solved
+- [1.](ch04/s06/GTM049-ch04-s06-ex01.markdown) — Solved
+- [2.](ch04/s06/GTM049-ch04-s06-ex02.markdown) — Solved
+- [3.](ch04/s06/GTM049-ch04-s06-ex03.markdown) — Solved
+- [4.](ch04/s06/GTM049-ch04-s06-ex04.markdown) — Solved
+- [5.](ch04/s06/GTM049-ch04-s06-ex05.markdown) — Solved
+- [6.](ch04/s06/GTM049-ch04-s06-ex06.markdown) — Solved
+- [7.](ch04/s06/GTM049-ch04-s06-ex07.markdown) — Solved
+- [8.](ch04/s06/GTM049-ch04-s06-ex08.markdown) — Solved
+- [9.](ch04/s06/GTM049-ch04-s06-ex09.markdown) — Solved
+- [10.](ch04/s06/GTM049-ch04-s06-ex10.markdown) — Solved
+- [It is simple to check that congruence is an equivalence relation on $F^{n \times n}$.](ch04/s07/GTM049-ch04-s07-congruence.markdown) — Solved
+- [1.](ch04/s07/GTM049-ch04-s07-ex01.markdown) — Solved
+- [2.](ch04/s07/GTM049-ch04-s07-ex02.markdown) — Solved
+- [3.](ch04/s07/GTM049-ch04-s07-ex03.markdown) — Solved
+- [1.](ch04/s08/GTM049-ch04-s08-ex01.markdown) — Solved
+- [2.](ch04/s08/GTM049-ch04-s08-ex02.markdown) — Solved
+- [3.](ch04/s08/GTM049-ch04-s08-ex03.markdown) — Solved
+- [4.](ch04/s08/GTM049-ch04-s08-ex04.markdown) — Solved
+- [5.](ch04/s08/GTM049-ch04-s08-ex05.markdown) — Solved
+- [The reader will easily verify that congruence is an equivalence relation on the set $\mathcal{B}(V)$ of all bilinear forms on $V$.](ch05/s01/GTM049-ch05-s01-congruence.markdown) — Solved
+- [1.](ch05/s01/GTM049-ch05-s01-ex01.markdown) — Solved
+- [2.](ch05/s01/GTM049-ch05-s01-ex02.markdown) — Solved
+- [3.](ch05/s01/GTM049-ch05-s01-ex03.markdown) — Solved
+- [4.](ch05/s01/GTM049-ch05-s01-ex04.markdown) — Solved
+- [1.](ch05/s02/GTM049-ch05-s02-ex01.markdown) — Solved
+- [2.](ch05/s02/GTM049-ch05-s02-ex02.markdown) — Solved
+- [3.](ch05/s02/GTM049-ch05-s02-ex03.markdown) — Solved
+- [4.](ch05/s02/GTM049-ch05-s02-ex04.markdown) — Solved
+- [5.](ch05/s02/GTM049-ch05-s02-ex05.markdown) — Solved
+- [6.](ch05/s02/GTM049-ch05-s02-ex06.markdown) — Solved
+- [1.](ch05/s03/GTM049-ch05-s03-ex01.markdown) — Solved
+- [2.](ch05/s03/GTM049-ch05-s03-ex02.markdown) — Solved
+- [3.](ch05/s03/GTM049-ch05-s03-ex03.markdown) — Solved
+- [4.](ch05/s03/GTM049-ch05-s03-ex04.markdown) — Solved
+- [5.](ch05/s03/GTM049-ch05-s03-ex05.markdown) — Solved
+- [6.](ch05/s03/GTM049-ch05-s03-ex06.markdown) — Solved
+- [7.](ch05/s03/GTM049-ch05-s03-ex07.markdown) — Solved
+- [8.](ch05/s03/GTM049-ch05-s03-ex08.markdown) — Solved
+- [9.](ch05/s03/GTM049-ch05-s03-ex09.markdown) — Solved
+- [1.](ch05/s04/GTM049-ch05-s04-ex01.markdown) — Solved
+- [2.](ch05/s04/GTM049-ch05-s04-ex02.markdown) — Solved
+- [3.](ch05/s04/GTM049-ch05-s04-ex03.markdown) — Solved
+- [4.](ch05/s04/GTM049-ch05-s04-ex04.markdown) — Solved
+- [5.](ch05/s04/GTM049-ch05-s04-ex05.markdown) — Solved
+- [6.](ch05/s04/GTM049-ch05-s04-ex06.markdown) — Solved
+- [7.](ch05/s04/GTM049-ch05-s04-ex07.markdown) — Solved
+- [8.](ch05/s04/GTM049-ch05-s04-ex08.markdown) — Solved
+- [9.](ch05/s04/GTM049-ch05-s04-ex09.markdown) — Solved
+- [10.](ch05/s04/GTM049-ch05-s04-ex10.markdown) — Solved
+- [11.](ch05/s04/GTM049-ch05-s04-ex11.markdown) — Solved
+- [1.](ch05/s05/GTM049-ch05-s05-ex01.markdown) — Solved
+- [2.](ch05/s05/GTM049-ch05-s05-ex02.markdown) — Solved
+- [3.](ch05/s05/GTM049-ch05-s05-ex03.markdown) — Solved
+- [4.](ch05/s05/GTM049-ch05-s05-ex04.markdown) — Solved
+- [5.](ch05/s05/GTM049-ch05-s05-ex05.markdown) — Solved
+- [6.](ch05/s05/GTM049-ch05-s05-ex06.markdown) — Solved
+- [1.](ch05/s06/GTM049-ch05-s06-ex01.markdown) — Solved
+- [2.](ch05/s06/GTM049-ch05-s06-ex02.markdown) — Solved
+- [3.](ch05/s06/GTM049-ch05-s06-ex03.markdown) — Solved
+- [4.](ch05/s06/GTM049-ch05-s06-ex04.markdown) — Solved
+- [5.](ch05/s06/GTM049-ch05-s06-ex05.markdown) — Solved
+- [6.](ch05/s06/GTM049-ch05-s06-ex06.markdown) — Solved
+- [7.](ch05/s06/GTM049-ch05-s06-ex07.markdown) — Solved
+- [8.](ch05/s06/GTM049-ch05-s06-ex08.markdown) — Solved
+- [9.](ch05/s06/GTM049-ch05-s06-ex09.markdown) — Solved
+- [10.](ch05/s06/GTM049-ch05-s06-ex10.markdown) — Solved
+- [11.](ch05/s06/GTM049-ch05-s06-ex11.markdown) — Solved
+- [12.](ch05/s06/GTM049-ch05-s06-ex12.markdown) — Solved
+- [13.](ch05/s06/GTM049-ch05-s06-ex13.markdown) — Solved
+- [14.](ch05/s06/GTM049-ch05-s06-ex14.markdown) — Solved
+- [15.](ch05/s06/GTM049-ch05-s06-ex15.markdown) — Solved
+- [16.](ch05/s06/GTM049-ch05-s06-ex16.markdown) — Solved
+- [17.](ch05/s06/GTM049-ch05-s06-ex17.markdown) — Solved
+- [1.](ch05/s07/GTM049-ch05-s07-ex01.markdown) — Solved
+- [2.](ch05/s07/GTM049-ch05-s07-ex02.markdown) — Solved
+- [3.](ch05/s07/GTM049-ch05-s07-ex03.markdown) — Solved
+- [4.](ch05/s07/GTM049-ch05-s07-ex04.markdown) — Solved
+- [5.](ch05/s07/GTM049-ch05-s07-ex05.markdown) — Solved
+- [6.](ch05/s07/GTM049-ch05-s07-ex06.markdown) — Solved
+- [7.](ch05/s07/GTM049-ch05-s07-ex07.markdown) — Solved
+- [8.](ch05/s07/GTM049-ch05-s07-ex08.markdown) — Solved
+- [and check that $\sigma$ is a semi-linear mapping with respect to $\zeta$ of $V$ into $V^{*}$.](ch05/s08/GTM049-ch05-s08-associated-maps.markdown) — Solved
+- [The reader should compare the extension $\sigma_{(\mathbf{C})}$ with the extension $\sigma'$ used in § 5.6 (p. 113).](ch05/s08/GTM049-ch05-s08-compare-extensions.markdown) — Solved
+- [The reader may check that $\sigma_{(\mathbf{C})}$ is a sesquilinear form on $V_{(\mathbf{C})}$ (with respect to complex conjugation).](ch05/s08/GTM049-ch05-s08-complexification.markdown) — Solved
+- [1.](ch05/s08/GTM049-ch05-s08-ex01.markdown) — Solved
+- [2.](ch05/s08/GTM049-ch05-s08-ex02.markdown) — Solved
+- [3.](ch05/s08/GTM049-ch05-s08-ex03.markdown) — Solved
+- [4.](ch05/s08/GTM049-ch05-s08-ex04.markdown) — Solved
+- [Under what circumstances can we choose the basis so that in addition $\sigma (a_i,a_i) = 1$ for all $i?$](ch05/s08/GTM049-ch05-s08-orthonormal-basis.markdown) — Solved
+- [1.](ch06/s01/GTM049-ch06-s01-ex01.markdown) — Solved
+- [2.](ch06/s01/GTM049-ch06-s01-ex02.markdown) — Solved
+- [3.](ch06/s01/GTM049-ch06-s01-ex03.markdown) — Solved
+- [4.](ch06/s01/GTM049-ch06-s01-ex04.markdown) — Solved
+- [5.](ch06/s01/GTM049-ch06-s01-ex05.markdown) — Solved
+- [6.](ch06/s01/GTM049-ch06-s01-ex06.markdown) — Solved
+- [7.](ch06/s01/GTM049-ch06-s01-ex07.markdown) — Solved
+- [$\sigma (a, b) = \sigma^{\prime} (a f, b f)$](ch06/s01/GTM049-ch06-s01-isometry-criterion.markdown) — Solved
+- [D.6.](ch06/s01/GTM049-ch06-s01-parallelogram-law.markdown) — Solved
+- [$d'=rd$ if, and only if, $\sigma'=r^{2}\sigma$.](ch06/s02/GTM049-ch06-s02-distance-class.markdown) — Solved
+- [1.](ch06/s02/GTM049-ch06-s02-ex01.markdown) — Solved
+- [2.](ch06/s02/GTM049-ch06-s02-ex02.markdown) — Solved
+- [3.](ch06/s02/GTM049-ch06-s02-ex03.markdown) — Solved
+- [4.](ch06/s02/GTM049-ch06-s02-ex04.markdown) — Solved
+- [5.](ch06/s02/GTM049-ch06-s02-ex05.markdown) — Solved
+- [6.](ch06/s02/GTM049-ch06-s02-ex06.markdown) — Solved
+- [7.](ch06/s02/GTM049-ch06-s02-ex07.markdown) — Solved
+- [1.](ch06/s03/GTM049-ch06-s03-ex01.markdown) — Solved
+- [2.](ch06/s03/GTM049-ch06-s03-ex02.markdown) — Solved
+- [3.](ch06/s03/GTM049-ch06-s03-ex03.markdown) — Solved
+- [4.](ch06/s03/GTM049-ch06-s03-ex04.markdown) — Solved
+- [Theorem 2(ii).](ch06/s03/GTM049-ch06-s03-theorem-2-ii.markdown) — Solved
+- [The extended f is an automorphism.](ch06/s04/GTM049-ch06-s04-complex-extension.markdown) — Solved
+- [1.](ch06/s04/GTM049-ch06-s04-ex01.markdown) — Solved
+- [2.](ch06/s04/GTM049-ch06-s04-ex02.markdown) — Solved
+- [3.](ch06/s04/GTM049-ch06-s04-ex03.markdown) — Solved
+- [4.](ch06/s04/GTM049-ch06-s04-ex04.markdown) — Solved
+- [1.](ch06/s05/GTM049-ch06-s05-ex01.markdown) — Solved
+- [2.](ch06/s05/GTM049-ch06-s05-ex02.markdown) — Solved
+- [3.](ch06/s05/GTM049-ch06-s05-ex03.markdown) — Solved
+- [4.](ch06/s05/GTM049-ch06-s05-ex04.markdown) — Solved
+- [5.](ch06/s05/GTM049-ch06-s05-ex05.markdown) — Solved
+- [6.](ch06/s05/GTM049-ch06-s05-ex06.markdown) — Solved
+- [1.](ch07/s01/GTM049-ch07-s01-ex01.markdown) — Solved
+- [2.](ch07/s01/GTM049-ch07-s01-ex02.markdown) — Solved
+- [3.](ch07/s01/GTM049-ch07-s01-ex03.markdown) — Solved
+- [4.](ch07/s01/GTM049-ch07-s01-ex04.markdown) — Solved
+- [1.](ch07/s02/GTM049-ch07-s02-ex01.markdown) — Solved
+- [2.](ch07/s02/GTM049-ch07-s02-ex02.markdown) — Solved
+- [3.](ch07/s02/GTM049-ch07-s02-ex03.markdown) — Solved
+- [Proposition 3.](ch07/s02/GTM049-ch07-s02-proposition-3-deduction.markdown) — Solved
+- [Similarity of mappings and matrices.](ch07/s02/GTM049-ch07-s02-similarity-observation.markdown) — Solved
+- [1.](ch07/s03/GTM049-ch07-s03-ex01.markdown) — Solved
+- [2.](ch07/s03/GTM049-ch07-s03-ex02.markdown) — Solved
+- [3.](ch07/s03/GTM049-ch07-s03-ex03.markdown) — Solved
+- [4.](ch07/s03/GTM049-ch07-s03-ex04.markdown) — Solved
+- [5.](ch07/s03/GTM049-ch07-s03-ex05.markdown) — Solved
+- [6.](ch07/s03/GTM049-ch07-s03-ex06.markdown) — Solved
+- [7.](ch07/s03/GTM049-ch07-s03-ex07.markdown) — Solved
+- [8.](ch07/s03/GTM049-ch07-s03-ex08.markdown) — Solved
+- [9.](ch07/s03/GTM049-ch07-s03-ex09.markdown) — Solved
+- [10.](ch07/s03/GTM049-ch07-s03-ex10.markdown) — Solved
+- [11.](ch07/s03/GTM049-ch07-s03-ex11.markdown) — Solved
+- [12.](ch07/s03/GTM049-ch07-s03-ex12.markdown) — Solved
+- [13.](ch07/s03/GTM049-ch07-s03-ex13.markdown) — Solved
+- [14.](ch07/s03/GTM049-ch07-s03-ex14.markdown) — Solved
+- [1.](ch07/s04/GTM049-ch07-s04-ex01.markdown) — Solved
+- [2.](ch07/s04/GTM049-ch07-s04-ex02.markdown) — Solved
+- [3.](ch07/s04/GTM049-ch07-s04-ex03.markdown) — Solved
+- [4.](ch07/s04/GTM049-ch07-s04-ex04.markdown) — Solved
+- [1.](ch07/s05/GTM049-ch07-s05-ex01.markdown) — Solved
+- [2.](ch07/s05/GTM049-ch07-s05-ex02.markdown) — Solved
+- [3.](ch07/s05/GTM049-ch07-s05-ex03.markdown) — Solved
+- [4.](ch07/s05/GTM049-ch07-s05-ex04.markdown) — Solved
+- [5.](ch07/s05/GTM049-ch07-s05-ex05.markdown) — Solved
+- [Case (iii).](ch07/s06/GTM049-ch07-s06-case-iii.markdown) — Solved
+- [1.](ch07/s06/GTM049-ch07-s06-ex01.markdown) — Solved
+- [2.](ch07/s06/GTM049-ch07-s06-ex02.markdown) — Solved
+- [3.](ch07/s06/GTM049-ch07-s06-ex03.markdown) — Solved
+- [4.](ch07/s06/GTM049-ch07-s06-ex04.markdown) — Solved
+- [5.](ch07/s06/GTM049-ch07-s06-ex05.markdown) — Solved
+- [Choice of a simplex of reference.](ch07/s06/GTM049-ch07-s06-reference-simplex.markdown) — Solved
