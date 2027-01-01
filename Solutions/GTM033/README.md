@@ -1,6 +1,6 @@
 # GTM033
 
-195 solved, 3 partial. Paused before Chapter 6, Section 1, Exercise 1.
+294 solved, 6 partial. All numbered exercises attempted through 9.3.17, followed by the reader proofs through Appendix A.9. No unattempted label remains. Review the partial items beginning at 1.3.12 (first new partial at 6.2.15).
 
 - [GTM033 · 1.1 · 1.](ch01/s01/GTM033-ch01-s01-ex01.markdown) — Solved
 - [GTM033 · 1.1 · 2.](ch01/s01/GTM033-ch01-s01-ex02.markdown) — Solved
@@ -200,3 +200,105 @@
 - [GTM033 · 5.2 · 18.](ch05/s02/GTM033-ch05-s02-ex18.markdown) — Solved
 - [GTM033 · 5.2 · 19.](ch05/s02/GTM033-ch05-s02-ex19.markdown) — Solved
 - [GTM033 · 5.2 · 20.](ch05/s02/GTM033-ch05-s02-ex20.markdown) — Solved
+- [GTM033 · 6.1 · 1.](ch06/s01/GTM033-ch06-s01-ex01.markdown) — Solved
+- [GTM033 · 6.1 · 2.](ch06/s01/GTM033-ch06-s01-ex02.markdown) — Solved
+- [GTM033 · 6.1 · 3.](ch06/s01/GTM033-ch06-s01-ex03.markdown) — Solved
+- [GTM033 · 6.1 · 4.](ch06/s01/GTM033-ch06-s01-ex04.markdown) — Solved
+- [GTM033 · 6.1 · 5.](ch06/s01/GTM033-ch06-s01-ex05.markdown) — Solved
+- [GTM033 · 6.1 · 6.](ch06/s01/GTM033-ch06-s01-ex06.markdown) — Solved
+- [GTM033 · 6.1 · 7.](ch06/s01/GTM033-ch06-s01-ex07.markdown) — Solved
+- [GTM033 · 6.2 · 1.](ch06/s02/GTM033-ch06-s02-ex01.markdown) — Solved
+- [GTM033 · 6.2 · 2.](ch06/s02/GTM033-ch06-s02-ex02.markdown) — Solved
+- [GTM033 · 6.2 · 3.](ch06/s02/GTM033-ch06-s02-ex03.markdown) — Solved
+- [GTM033 · 6.2 · 4.](ch06/s02/GTM033-ch06-s02-ex04.markdown) — Solved
+- [GTM033 · 6.2 · 5.](ch06/s02/GTM033-ch06-s02-ex05.markdown) — Solved
+- [GTM033 · 6.2 · 6.](ch06/s02/GTM033-ch06-s02-ex06.markdown) — Solved
+- [GTM033 · 6.2 · 7.](ch06/s02/GTM033-ch06-s02-ex07.markdown) — Solved
+- [GTM033 · 6.2 · 8.](ch06/s02/GTM033-ch06-s02-ex08.markdown) — Solved
+- [GTM033 · 6.2 · 9.](ch06/s02/GTM033-ch06-s02-ex09.markdown) — Solved
+- [GTM033 · 6.2 · 10.](ch06/s02/GTM033-ch06-s02-ex10.markdown) — Solved
+- [GTM033 · 6.2 · 11.](ch06/s02/GTM033-ch06-s02-ex11.markdown) — Solved
+- [GTM033 · 6.2 · 12.](ch06/s02/GTM033-ch06-s02-ex12.markdown) — Solved
+- [GTM033 · 6.2 · 13.](ch06/s02/GTM033-ch06-s02-ex13.markdown) — Solved
+- [GTM033 · 6.2 · 14.](ch06/s02/GTM033-ch06-s02-ex14.markdown) — Solved
+- [GTM033 · 6.2 · 15.](ch06/s02/GTM033-ch06-s02-ex15.markdown) — Partial
+- [GTM033 · 6.3 · 1.](ch06/s03/GTM033-ch06-s03-ex01.markdown) — Solved
+- [GTM033 · 6.3 · 2.](ch06/s03/GTM033-ch06-s03-ex02.markdown) — Solved
+- [GTM033 · 6.3 · 3.](ch06/s03/GTM033-ch06-s03-ex03.markdown) — Solved
+- [GTM033 · 6.3 · 4.](ch06/s03/GTM033-ch06-s03-ex04.markdown) — Solved
+- [GTM033 · 6.3 · 5.](ch06/s03/GTM033-ch06-s03-ex05.markdown) — Solved
+- [GTM033 · 6.3 · 6.](ch06/s03/GTM033-ch06-s03-ex06.markdown) — Solved
+- [GTM033 · 6.3 · 7.](ch06/s03/GTM033-ch06-s03-ex07.markdown) — Solved
+- [GTM033 · 6.3 · 8.](ch06/s03/GTM033-ch06-s03-ex08.markdown) — Solved
+- [GTM033 · 6.3 · 9.](ch06/s03/GTM033-ch06-s03-ex09.markdown) — Solved
+- [GTM033 · 6.3 · 10.](ch06/s03/GTM033-ch06-s03-ex10.markdown) — Solved
+- [GTM033 · 6.4 · 1.](ch06/s04/GTM033-ch06-s04-ex01.markdown) — Solved
+- [GTM033 · 6.4 · 2.](ch06/s04/GTM033-ch06-s04-ex02.markdown) — Solved
+- [GTM033 · 7.1 · 1.](ch07/s01/GTM033-ch07-s01-ex01.markdown) — Solved
+- [GTM033 · 7.1 · 2.](ch07/s01/GTM033-ch07-s01-ex02.markdown) — Solved
+- [GTM033 · 7.1 · 3.](ch07/s01/GTM033-ch07-s01-ex03.markdown) — Solved
+- [GTM033 · 7.1 · 4.](ch07/s01/GTM033-ch07-s01-ex04.markdown) — Solved
+- [GTM033 · 7.1 · 5.](ch07/s01/GTM033-ch07-s01-ex05.markdown) — Solved
+- [GTM033 · 7.2 · 1.](ch07/s02/GTM033-ch07-s02-ex01.markdown) — Solved
+- [GTM033 · 7.2 · 2.](ch07/s02/GTM033-ch07-s02-ex02.markdown) — Solved
+- [GTM033 · 7.2 · 3.](ch07/s02/GTM033-ch07-s02-ex03.markdown) — Solved
+- [GTM033 · 7.2 · 4.](ch07/s02/GTM033-ch07-s02-ex04.markdown) — Solved
+- [GTM033 · 7.2 · 5.](ch07/s02/GTM033-ch07-s02-ex05.markdown) — Solved
+- [GTM033 · 7.2 · 6.](ch07/s02/GTM033-ch07-s02-ex06.markdown) — Solved
+- [GTM033 · 7.2 · 7.](ch07/s02/GTM033-ch07-s02-ex07.markdown) — Solved
+- [GTM033 · 7.2 · 8.](ch07/s02/GTM033-ch07-s02-ex08.markdown) — Solved
+- [GTM033 · 8.1 · 1.](ch08/s01/GTM033-ch08-s01-ex01.markdown) — Solved
+- [GTM033 · 8.1 · 2.](ch08/s01/GTM033-ch08-s01-ex02.markdown) — Solved
+- [GTM033 · 8.1 · 3.](ch08/s01/GTM033-ch08-s01-ex03.markdown) — Partial
+- [GTM033 · 8.1 · 4.](ch08/s01/GTM033-ch08-s01-ex04.markdown) — Partial
+- [GTM033 · 8.1 · 5.](ch08/s01/GTM033-ch08-s01-ex05.markdown) — Solved
+- [GTM033 · 8.1 · 6.](ch08/s01/GTM033-ch08-s01-ex06.markdown) — Solved
+- [GTM033 · 8.1 · 7.](ch08/s01/GTM033-ch08-s01-ex07.markdown) — Solved
+- [GTM033 · 8.1 · 8.](ch08/s01/GTM033-ch08-s01-ex08.markdown) — Solved
+- [GTM033 · 8.1 · 9.](ch08/s01/GTM033-ch08-s01-ex09.markdown) — Solved
+- [GTM033 · 8.1 · 10.](ch08/s01/GTM033-ch08-s01-ex10.markdown) — Solved
+- [GTM033 · 8.1 · 11.](ch08/s01/GTM033-ch08-s01-ex11.markdown) — Solved
+- [GTM033 · 8.1 · 12.](ch08/s01/GTM033-ch08-s01-ex12.markdown) — Solved
+- [GTM033 · 8.1 · 13.](ch08/s01/GTM033-ch08-s01-ex13.markdown) — Solved
+- [GTM033 · 8.1 · 14.](ch08/s01/GTM033-ch08-s01-ex14.markdown) — Solved
+- [GTM033 · 8.1 · 15.](ch08/s01/GTM033-ch08-s01-ex15.markdown) — Solved
+- [GTM033 · 8.1 · 16.](ch08/s01/GTM033-ch08-s01-ex16.markdown) — Solved
+- [GTM033 · 8.1 · 17.](ch08/s01/GTM033-ch08-s01-ex17.markdown) — Solved
+- [GTM033 · 8.3 · 1.](ch08/s03/GTM033-ch08-s03-ex01.markdown) — Solved
+- [GTM033 · 8.3 · 2.](ch08/s03/GTM033-ch08-s03-ex02.markdown) — Solved
+- [GTM033 · 8.3 · 3.](ch08/s03/GTM033-ch08-s03-ex03.markdown) — Solved
+- [GTM033 · 9.1 · 1.](ch09/s01/GTM033-ch09-s01-ex01.markdown) — Solved
+- [GTM033 · 9.1 · 2.](ch09/s01/GTM033-ch09-s01-ex02.markdown) — Solved
+- [GTM033 · 9.1 · 3.](ch09/s01/GTM033-ch09-s01-ex03.markdown) — Solved
+- [GTM033 · 9.1 · 4.](ch09/s01/GTM033-ch09-s01-ex04.markdown) — Solved
+- [GTM033 · 9.1 · 5.](ch09/s01/GTM033-ch09-s01-ex05.markdown) — Solved
+- [GTM033 · 9.1 · 6.](ch09/s01/GTM033-ch09-s01-ex06.markdown) — Solved
+- [GTM033 · 9.1 · 7.](ch09/s01/GTM033-ch09-s01-ex07.markdown) — Solved
+- [GTM033 · 9.1 · 8.](ch09/s01/GTM033-ch09-s01-ex08.markdown) — Solved
+- [GTM033 · 9.2 · 1.](ch09/s02/GTM033-ch09-s02-ex01.markdown) — Solved
+- [GTM033 · 9.2 · 2.](ch09/s02/GTM033-ch09-s02-ex02.markdown) — Solved
+- [GTM033 · 9.2 · 3.](ch09/s02/GTM033-ch09-s02-ex03.markdown) — Solved
+- [GTM033 · 9.2 · 4.](ch09/s02/GTM033-ch09-s02-ex04.markdown) — Solved
+- [GTM033 · 9.2 · 5.](ch09/s02/GTM033-ch09-s02-ex05.markdown) — Solved
+- [GTM033 · 9.3 · 1.](ch09/s03/GTM033-ch09-s03-ex01.markdown) — Solved
+- [GTM033 · 9.3 · 2.](ch09/s03/GTM033-ch09-s03-ex02.markdown) — Solved
+- [GTM033 · 9.3 · 3.](ch09/s03/GTM033-ch09-s03-ex03.markdown) — Solved
+- [GTM033 · 9.3 · 4.](ch09/s03/GTM033-ch09-s03-ex04.markdown) — Solved
+- [GTM033 · 9.3 · 5.](ch09/s03/GTM033-ch09-s03-ex05.markdown) — Solved
+- [GTM033 · 9.3 · 6.](ch09/s03/GTM033-ch09-s03-ex06.markdown) — Solved
+- [GTM033 · 9.3 · 7.](ch09/s03/GTM033-ch09-s03-ex07.markdown) — Solved
+- [GTM033 · 9.3 · 8.](ch09/s03/GTM033-ch09-s03-ex08.markdown) — Solved
+- [GTM033 · 9.3 · 9.](ch09/s03/GTM033-ch09-s03-ex09.markdown) — Solved
+- [GTM033 · 9.3 · 10.](ch09/s03/GTM033-ch09-s03-ex10.markdown) — Solved
+- [GTM033 · 9.3 · 11.](ch09/s03/GTM033-ch09-s03-ex11.markdown) — Solved
+- [GTM033 · 9.3 · 12.](ch09/s03/GTM033-ch09-s03-ex12.markdown) — Solved
+- [GTM033 · 9.3 · 13.](ch09/s03/GTM033-ch09-s03-ex13.markdown) — Solved
+- [GTM033 · 9.3 · 14.](ch09/s03/GTM033-ch09-s03-ex14.markdown) — Solved
+- [GTM033 · 9.3 · 15.](ch09/s03/GTM033-ch09-s03-ex15.markdown) — Solved
+- [GTM033 · 9.3 · 16.](ch09/s03/GTM033-ch09-s03-ex16.markdown) — Solved
+- [GTM033 · 9.3 · 17.](ch09/s03/GTM033-ch09-s03-ex17.markdown) — Solved
+- [GTM033 · 6.4 · Theorem 4.2](ch06/s04/GTM033-ch06-s04-thm02.markdown) — Solved
+- [GTM033 · 8.1 · Theorem 1.6](ch08/s01/GTM033-ch08-s01-thm06.markdown) — Solved
+- [GTM033 · 8.1 · Theorem 1.7](ch08/s01/GTM033-ch08-s01-thm07.markdown) — Solved
+- [GTM033 · 9.1 · Theorem 1.6](ch09/s01/GTM033-ch09-s01-thm06.markdown) — Solved
+- [GTM033 · Appendix · Theorem A.9](back01/s03/GTM033-A09.markdown) — Solved
