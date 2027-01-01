@@ -71,6 +71,7 @@ Worked solutions to exercises of the volumes in this repository. They are origin
 | [GTM065](GTM065/README.md) | Differential Analysis on Complex Manifolds | 552 | 539 | 13 | 0 | 0 | — |
 | [GTM066](GTM066/README.md) | Introduction to Aﬀine Group Schemes | 212 | 212 | 0 | 0 | 0 | — |
 | [GTM067](GTM067/README.md) | Local Fields | 143 | 141 | 2 | 0 | 0 | — |
+| [GTM068](GTM068/README.md) | Linear Operators in Hilbert Spaces | 264 | 263 | 1 | 0 | 0 | — |
 | [GTM069](GTM069/README.md) | Cyclotomic Fields II | 23 | 22 | 1 | 0 | 0 | — |
 | [GTM071](GTM071/README.md) | Riemann Surfaces | 34 | 34 | 0 | 0 | 0 | [4](GTM071/CORRECTIONS.md) |
 | [GTM081](GTM081/README.md) | Lectures on Riemann Surfaces | 105 | 105 | 0 | 0 | 0 | — |
@@ -108,7 +109,7 @@ Worked solutions to exercises of the volumes in this repository. They are origin
 | [GTM284](GTM284/README.md) | Spectral Theory | 72 | 72 | 0 | 0 | 0 | [17](GTM284/CORRECTIONS.md) |
 | [GTM294](GTM294/README.md) | Partial Differential Equations | 131 | 129 | 2 | 0 | 0 | — |
 | [GTM295](GTM295/README.md) | Measure Theory, Probability, and Stochastic Processes | 166 | 166 | 0 | 0 | 0 | — |
-| **Total** | | 22343 | 22197 | 125 | 1 | 20 | 159 |
+| **Total** | | 22607 | 22460 | 126 | 1 | 20 | 159 |
 
 [Alternative solutions](../SolutionVariants/) are listed separately and excluded from these totals.
 

@@ -1,0 +1,270 @@
+# GTM068 — Linear Operators in Hilbert Spaces
+
+264 recorded items; 263 Solved, 1 Partial, 0 Not solved, 0 No problem posed. Statuses are author assessments.
+
+All identified exercises attempted.
+
+- [Appendix A.1, Theorem A5(c) lattice verification](back01/s02/GTM068-back01-s02-lattice-closure.markdown) — Solved
+- [Appendix A.1, equivalence of (A4) and (A5)](back01/s02/GTM068-back01-s02-regularity.markdown) — Solved
+- [Appendix A.3, Theorem A11(b) positive integrable function](back01/s04/GTM068-back01-s04-positive-integrable-function.markdown) — Solved
+- [Appendix A.3, Theorem A12 proof](back01/s04/GTM068-back01-s04-theorem-a12.markdown) — Solved
+- [1.1](ch01/s01/GTM068-ch01-s01-ex01.markdown) — Solved
+- [1.2](ch01/s01/GTM068-ch01-s01-ex02.markdown) — Solved
+- [1.3](ch01/s01/GTM068-ch01-s01-ex03.markdown) — Solved
+- [1.4](ch01/s01/GTM068-ch01-s01-ex04.markdown) — Solved
+- [1.5](ch01/s01/GTM068-ch01-s01-ex05.markdown) — Solved
+- [Theorem 1.4, converses](ch01/s01/GTM068-ch01-s01-thm14-converses.markdown) — Solved
+- [1.6](ch01/s02/GTM068-ch01-s02-ex06.markdown) — Solved
+- [1.7](ch01/s02/GTM068-ch01-s02-ex07.markdown) — Solved
+- [1.8](ch01/s02/GTM068-ch01-s02-ex08.markdown) — Solved
+- [1.9](ch01/s02/GTM068-ch01-s02-ex09.markdown) — Solved
+- [1.10](ch01/s02/GTM068-ch01-s02-ex10.markdown) — Solved
+- [1.11](ch01/s02/GTM068-ch01-s02-ex11.markdown) — Solved
+- [Section 1.2, Example 5](ch01/s02/GTM068-ch01-s02-example05.markdown) — Solved
+- [2.1](ch02/s01/GTM068-ch02-s01-ex01.markdown) — Solved
+- [2.2](ch02/s01/GTM068-ch02-s01-ex02.markdown) — Solved
+- [2.3](ch02/s01/GTM068-ch02-s01-ex03.markdown) — Solved
+- [Section 2.1, Example 6](ch02/s01/GTM068-ch02-s01-example06.markdown) — Solved
+- [2.4](ch02/s02/GTM068-ch02-s02-ex04.markdown) — Solved
+- [2.5](ch02/s02/GTM068-ch02-s02-ex05.markdown) — Solved
+- [2.6](ch02/s02/GTM068-ch02-s02-ex06.markdown) — Solved
+- [2.7](ch02/s02/GTM068-ch02-s02-ex07.markdown) — Solved
+- [2.8](ch02/s02/GTM068-ch02-s02-ex08.markdown) — Solved
+- [2.9](ch02/s02/GTM068-ch02-s02-ex09.markdown) — Solved
+- [2.10](ch02/s02/GTM068-ch02-s02-ex10.markdown) — Solved
+- [Section 2.2, Example 8](ch02/s02/GTM068-ch02-s02-example08.markdown) — Solved
+- [Section 2.2, Example 13](ch02/s02/GTM068-ch02-s02-example13.markdown) — Solved
+- [3.1](ch03/s01/GTM068-ch03-s01-ex01.markdown) — Solved
+- [3.2](ch03/s01/GTM068-ch03-s01-ex02.markdown) — Solved
+- [3.3](ch03/s01/GTM068-ch03-s01-ex03.markdown) — Solved
+- [3.4](ch03/s01/GTM068-ch03-s01-ex04.markdown) — Solved
+- [3.5](ch03/s01/GTM068-ch03-s01-ex05.markdown) — Solved
+- [3.6](ch03/s02/GTM068-ch03-s02-ex06.markdown) — Solved
+- [3.7](ch03/s02/GTM068-ch03-s02-ex07.markdown) — Solved
+- [Section 3.2, Example 4](ch03/s02/GTM068-ch03-s02-example04.markdown) — Solved
+- [3.8](ch03/s03/GTM068-ch03-s03-ex08.markdown) — Solved
+- [3.9](ch03/s03/GTM068-ch03-s03-ex09.markdown) — Solved
+- [3.10](ch03/s03/GTM068-ch03-s03-ex10.markdown) — Solved
+- [3.11](ch03/s04/GTM068-ch03-s04-ex11.markdown) — Solved
+- [3.12](ch03/s04/GTM068-ch03-s04-ex12.markdown) — Solved
+- [Section 3.4, verification after (3.3)](ch03/s04/GTM068-ch03-s04-tensor-form.markdown) — Solved
+- [4.1](ch04/s01/GTM068-ch04-s01-ex01.markdown) — Solved
+- [4.2](ch04/s01/GTM068-ch04-s01-ex02.markdown) — Solved
+- [4.3](ch04/s02/GTM068-ch04-s02-ex03.markdown) — Solved
+- [4.4](ch04/s02/GTM068-ch04-s02-ex04.markdown) — Solved
+- [4.5](ch04/s02/GTM068-ch04-s02-ex05.markdown) — Solved
+- [4.6](ch04/s02/GTM068-ch04-s02-ex06.markdown) — Solved
+- [4.7](ch04/s02/GTM068-ch04-s02-ex07.markdown) — Solved
+- [4.8](ch04/s02/GTM068-ch04-s02-ex08.markdown) — Solved
+- [4.9](ch04/s02/GTM068-ch04-s02-ex09.markdown) — Solved
+- [4.10](ch04/s03/GTM068-ch04-s03-ex10.markdown) — Solved
+- [4.11](ch04/s03/GTM068-ch04-s03-ex11.markdown) — Solved
+- [4.12](ch04/s03/GTM068-ch04-s03-ex12.markdown) — Solved
+- [4.13](ch04/s03/GTM068-ch04-s03-ex13.markdown) — Solved
+- [4.14](ch04/s03/GTM068-ch04-s03-ex14.markdown) — Solved
+- [4.15](ch04/s03/GTM068-ch04-s03-ex15.markdown) — Solved
+- [4.16](ch04/s03/GTM068-ch04-s03-ex16.markdown) — Solved
+- [4.17](ch04/s03/GTM068-ch04-s03-ex17.markdown) — Solved
+- [Theorem 4.10, coefficient isomorphism](ch04/s03/GTM068-ch04-s03-thm410.markdown) — Solved
+- [4.18](ch04/s04/GTM068-ch04-s04-ex18.markdown) — Solved
+- [4.19](ch04/s04/GTM068-ch04-s04-ex19.markdown) — Solved
+- [Section 4.4, Example 3](ch04/s04/GTM068-ch04-s04-example03.markdown) — Solved
+- [4.20](ch04/s05/GTM068-ch04-s05-ex20.markdown) — Solved
+- [4.21](ch04/s05/GTM068-ch04-s05-ex21.markdown) — Solved
+- [4.22](ch04/s05/GTM068-ch04-s05-ex22.markdown) — Solved
+- [4.23](ch04/s05/GTM068-ch04-s05-ex23.markdown) — Solved
+- [4.24](ch04/s05/GTM068-ch04-s05-ex24.markdown) — Solved
+- [4.25](ch04/s05/GTM068-ch04-s05-ex25.markdown) — Solved
+- [4.26](ch04/s05/GTM068-ch04-s05-ex26.markdown) — Solved
+- [4.27](ch04/s05/GTM068-ch04-s05-ex27.markdown) — Solved
+- [4.28](ch04/s05/GTM068-ch04-s05-ex28.markdown) — Solved
+- [Theorem 4.24, details](ch04/s05/GTM068-ch04-s05-thm424.markdown) — Solved
+- [4.29](ch04/s06/GTM068-ch04-s06-ex29.markdown) — Solved
+- [4.30](ch04/s06/GTM068-ch04-s06-ex30.markdown) — Solved
+- [4.31](ch04/s06/GTM068-ch04-s06-ex31.markdown) — Solved
+- [4.32](ch04/s06/GTM068-ch04-s06-ex32.markdown) — Solved
+- [5.1](ch05/s01/GTM068-ch05-s01-ex01.markdown) — Solved
+- [5.2](ch05/s01/GTM068-ch05-s01-ex02.markdown) — Solved
+- [5.3](ch05/s01/GTM068-ch05-s01-ex03.markdown) — Solved
+- [5.4](ch05/s01/GTM068-ch05-s01-ex04.markdown) — Solved
+- [5.5](ch05/s01/GTM068-ch05-s01-ex05.markdown) — Solved
+- [5.6](ch05/s01/GTM068-ch05-s01-ex06.markdown) — Solved
+- [5.7](ch05/s01/GTM068-ch05-s01-ex07.markdown) — Solved
+- [5.8](ch05/s01/GTM068-ch05-s01-ex08.markdown) — Solved
+- [5.9](ch05/s01/GTM068-ch05-s01-ex09.markdown) — Solved
+- [5.10](ch05/s01/GTM068-ch05-s01-ex10.markdown) — Solved
+- [5.11](ch05/s01/GTM068-ch05-s01-ex11.markdown) — Solved
+- [5.12](ch05/s01/GTM068-ch05-s01-ex12.markdown) — Solved
+- [5.13](ch05/s01/GTM068-ch05-s01-ex13.markdown) — Solved
+- [5.14](ch05/s02/GTM068-ch05-s02-ex14.markdown) — Solved
+- [5.15](ch05/s02/GTM068-ch05-s02-ex15.markdown) — Solved
+- [5.16](ch05/s02/GTM068-ch05-s02-ex16.markdown) — Solved
+- [5.17](ch05/s02/GTM068-ch05-s02-ex17.markdown) — Solved
+- [5.18](ch05/s02/GTM068-ch05-s02-ex18.markdown) — Solved
+- [5.19](ch05/s02/GTM068-ch05-s02-ex19.markdown) — Solved
+- [5.20](ch05/s02/GTM068-ch05-s02-ex20.markdown) — Solved
+- [5.21](ch05/s02/GTM068-ch05-s02-ex21.markdown) — Solved
+- [5.22](ch05/s02/GTM068-ch05-s02-ex22.markdown) — Solved
+- [5.23](ch05/s02/GTM068-ch05-s02-ex23.markdown) — Solved
+- [5.24](ch05/s02/GTM068-ch05-s02-ex24.markdown) — Solved
+- [5.25](ch05/s02/GTM068-ch05-s02-ex25.markdown) — Solved
+- [5.26](ch05/s02/GTM068-ch05-s02-ex26.markdown) — Solved
+- [5.27](ch05/s02/GTM068-ch05-s02-ex27.markdown) — Solved
+- [5.28](ch05/s02/GTM068-ch05-s02-ex28.markdown) — Solved
+- [5.29](ch05/s02/GTM068-ch05-s02-ex29.markdown) — Solved
+- [5.30](ch05/s02/GTM068-ch05-s02-ex30.markdown) — Solved
+- [Section 5.2, Neumann series verification](ch05/s02/GTM068-ch05-s02-neumann-series.markdown) — Solved
+- [5.31](ch05/s03/GTM068-ch05-s03-ex31.markdown) — Solved
+- [5.32](ch05/s03/GTM068-ch05-s03-ex32.markdown) — Solved
+- [5.33](ch05/s03/GTM068-ch05-s03-ex33.markdown) — Solved
+- [5.34](ch05/s03/GTM068-ch05-s03-ex34.markdown) — Solved
+- [5.35](ch05/s03/GTM068-ch05-s03-ex35.markdown) — Solved
+- [5.36](ch05/s04/GTM068-ch05-s04-ex36.markdown) — Solved
+- [5.37](ch05/s05/GTM068-ch05-s05-ex37.markdown) — Solved
+- [5.38](ch05/s06/GTM068-ch05-s06-ex38.markdown) — Solved
+- [5.39](ch05/s06/GTM068-ch05-s06-ex39.markdown) — Solved
+- [5.40](ch05/s06/GTM068-ch05-s06-ex40.markdown) — Solved
+- [5.41](ch05/s06/GTM068-ch05-s06-ex41.markdown) — Solved
+- [5.42](ch05/s06/GTM068-ch05-s06-ex42.markdown) — Solved
+- [5.43](ch05/s06/GTM068-ch05-s06-ex43.markdown) — Solved
+- [5.44](ch05/s06/GTM068-ch05-s06-ex44.markdown) — Solved
+- [6.1](ch06/s01/GTM068-ch06-s01-ex01.markdown) — Solved
+- [6.2](ch06/s01/GTM068-ch06-s01-ex02.markdown) — Solved
+- [6.3](ch06/s01/GTM068-ch06-s01-ex03.markdown) — Solved
+- [6.4](ch06/s01/GTM068-ch06-s01-ex04.markdown) — Solved
+- [6.5](ch06/s01/GTM068-ch06-s01-ex05.markdown) — Solved
+- [6.6](ch06/s01/GTM068-ch06-s01-ex06a.markdown) — Solved
+- [6.6](ch06/s01/GTM068-ch06-s01-ex06b.markdown) — Solved
+- [6.7](ch06/s02/GTM068-ch06-s02-ex07.markdown) — Solved
+- [6.8](ch06/s02/GTM068-ch06-s02-ex08.markdown) — Solved
+- [6.9](ch06/s02/GTM068-ch06-s02-ex09.markdown) — Solved
+- [6.10](ch06/s02/GTM068-ch06-s02-ex10.markdown) — Solved
+- [6.11](ch06/s02/GTM068-ch06-s02-ex11.markdown) — Solved
+- [6.12](ch06/s02/GTM068-ch06-s02-ex12.markdown) — Solved
+- [Section 6.3, formal matrix adjoints](ch06/s03/GTM068-ch06-s03-matrix-adjoint.markdown) — Solved
+- [6.13](ch06/s04/GTM068-ch06-s04-ex13.markdown) — Solved
+- [Theorem 6.26, lower derivative induction](ch06/s04/GTM068-ch06-s04-thm626-induction.markdown) — Solved
+- [Theorem 6.31, formal adjoints](ch06/s04/GTM068-ch06-s04-thm631-adjoints.markdown) — Solved
+- [7.1](ch07/s01/GTM068-ch07-s01-ex01.markdown) — Solved
+- [7.2](ch07/s01/GTM068-ch07-s01-ex02.markdown) — Solved
+- [7.3](ch07/s01/GTM068-ch07-s01-ex03.markdown) — Solved
+- [7.4](ch07/s01/GTM068-ch07-s01-ex04.markdown) — Solved
+- [7.5](ch07/s01/GTM068-ch07-s01-ex05.markdown) — Solved
+- [7.6](ch07/s01/GTM068-ch07-s01-ex06.markdown) — Solved
+- [7.7](ch07/s01/GTM068-ch07-s01-ex07.markdown) — Solved
+- [7.8](ch07/s01/GTM068-ch07-s01-ex08.markdown) — Solved
+- [7.9](ch07/s01/GTM068-ch07-s01-ex09.markdown) — Solved
+- [7.10](ch07/s01/GTM068-ch07-s01-ex10.markdown) — Solved
+- [7.11](ch07/s01/GTM068-ch07-s01-ex11.markdown) — Solved
+- [7.12](ch07/s01/GTM068-ch07-s01-ex12.markdown) — Solved
+- [7.13](ch07/s01/GTM068-ch07-s01-ex13.markdown) — Solved
+- [7.14](ch07/s01/GTM068-ch07-s01-ex14.markdown) — Solved
+- [7.15](ch07/s01/GTM068-ch07-s01-ex15.markdown) — Solved
+- [Theorem 7.1(b), normality verification](ch07/s01/GTM068-ch07-s01-thm71-normality.markdown) — Solved
+- [Theorem 7.2, remaining proof](ch07/s01/GTM068-ch07-s01-thm72-converse.markdown) — Solved
+- [Section 7.2, cyclic subspace isometry](ch07/s02/GTM068-ch07-s02-cyclic-isometry.markdown) — Solved
+- [7.16](ch07/s02/GTM068-ch07-s02-ex16.markdown) — Solved
+- [7.17](ch07/s02/GTM068-ch07-s02-ex17.markdown) — Solved
+- [7.18](ch07/s02/GTM068-ch07-s02-ex18.markdown) — Solved
+- [Section 7.2, Example 3, spectral integral](ch07/s02/GTM068-ch07-s02-example03-integral.markdown) — Solved
+- [Section 7.2, Example 3, spectral family properties](ch07/s02/GTM068-ch07-s02-example03-properties.markdown) — Solved
+- [7.19](ch07/s03/GTM068-ch07-s03-ex19.markdown) — Solved
+- [7.20](ch07/s03/GTM068-ch07-s03-ex20.markdown) — Solved
+- [7.21](ch07/s03/GTM068-ch07-s03-ex21.markdown) — Solved
+- [7.22](ch07/s03/GTM068-ch07-s03-ex22.markdown) — Solved
+- [7.23](ch07/s03/GTM068-ch07-s03-ex23.markdown) — Solved
+- [7.24](ch07/s03/GTM068-ch07-s03-ex24.markdown) — Solved
+- [7.25](ch07/s03/GTM068-ch07-s03-ex25.markdown) — Solved
+- [7.26](ch07/s03/GTM068-ch07-s03-ex26.markdown) — Solved
+- [7.27](ch07/s03/GTM068-ch07-s03-ex27.markdown) — Partial
+- [7.28](ch07/s03/GTM068-ch07-s03-ex28.markdown) — Solved
+- [7.29](ch07/s03/GTM068-ch07-s03-ex29.markdown) — Solved
+- [7.30′](ch07/s03/GTM068-ch07-s03-ex30-prime.markdown) — Solved
+- [7.30](ch07/s03/GTM068-ch07-s03-ex30.markdown) — Solved
+- [Section 7.3, real spectral theorem verification](ch07/s03/GTM068-ch07-s03-real-spectral-theorem.markdown) — Solved
+- [7.31](ch07/s04/GTM068-ch07-s04-ex31.markdown) — Solved
+- [7.32](ch07/s04/GTM068-ch07-s04-ex32.markdown) — Solved
+- [7.33](ch07/s04/GTM068-ch07-s04-ex33.markdown) — Solved
+- [7.34](ch07/s04/GTM068-ch07-s04-ex34.markdown) — Solved
+- [7.35](ch07/s04/GTM068-ch07-s04-ex35.markdown) — Solved
+- [7.36](ch07/s04/GTM068-ch07-s04-ex36.markdown) — Solved
+- [7.37](ch07/s04/GTM068-ch07-s04-ex37.markdown) — Solved
+- [7.38](ch07/s04/GTM068-ch07-s04-ex38.markdown) — Solved
+- [7.39](ch07/s04/GTM068-ch07-s04-ex39.markdown) — Solved
+- [Section 7.4, Example 1](ch07/s04/GTM068-ch07-s04-example01.markdown) — Solved
+- [7.40](ch07/s05/GTM068-ch07-s05-ex40.markdown) — Solved
+- [7.41](ch07/s05/GTM068-ch07-s05-ex41.markdown) — Solved
+- [7.42](ch07/s05/GTM068-ch07-s05-ex42.markdown) — Solved
+- [7.43](ch07/s05/GTM068-ch07-s05-ex43.markdown) — Solved
+- [7.44](ch07/s05/GTM068-ch07-s05-ex44.markdown) — Solved
+- [7.45](ch07/s05/GTM068-ch07-s05-ex45.markdown) — Solved
+- [7.46](ch07/s05/GTM068-ch07-s05-ex46.markdown) — Solved
+- [7.47](ch07/s05/GTM068-ch07-s05-ex47.markdown) — Solved
+- [7.48](ch07/s05/GTM068-ch07-s05-ex48.markdown) — Solved
+- [7.49](ch07/s05/GTM068-ch07-s05-ex49.markdown) — Solved
+- [Theorem 7.30(f), open interval approximation](ch07/s05/GTM068-ch07-s05-thm730-intervals.markdown) — Solved
+- [Theorem 7.32, direct sum spectral families](ch07/s05/GTM068-ch07-s05-thm732-direct-sum.markdown) — Solved
+- [Theorem 7.36, unitary spectral integral verification](ch07/s05/GTM068-ch07-s05-thm736-integral.markdown) — Solved
+- [7.50](ch07/s06/GTM068-ch07-s06-ex50.markdown) — Solved
+- [7.51](ch07/s06/GTM068-ch07-s06-ex51.markdown) — Solved
+- [7.52](ch07/s06/GTM068-ch07-s06-ex52.markdown) — Solved
+- [Section 7.6, Example 2 generator verification](ch07/s06/GTM068-ch07-s06-multiplication-generator.markdown) — Solved
+- [Section 7.6, Theorem 7.41 proof](ch07/s06/GTM068-ch07-s06-theorem-7-41.markdown) — Solved
+- [8.1](ch08/s01/GTM068-ch08-s01-ex01.markdown) — Solved
+- [8.2](ch08/s01/GTM068-ch08-s01-ex02.markdown) — Solved
+- [8.3](ch08/s02/GTM068-ch08-s02-ex03.markdown) — Solved
+- [8.4](ch08/s02/GTM068-ch08-s02-ex04.markdown) — Solved
+- [8.5](ch08/s02/GTM068-ch08-s02-ex05.markdown) — Solved
+- [8.6](ch08/s02/GTM068-ch08-s02-ex06.markdown) — Solved
+- [8.7](ch08/s02/GTM068-ch08-s02-ex07.markdown) — Solved
+- [8.8](ch08/s03/GTM068-ch08-s03-ex08.markdown) — Solved
+- [8.9](ch08/s04/GTM068-ch08-s04-ex09.markdown) — Solved
+- [8.10](ch08/s04/GTM068-ch08-s04-ex10.markdown) — Solved
+- [8.11](ch08/s04/GTM068-ch08-s04-ex11.markdown) — Solved
+- [8.12](ch08/s04/GTM068-ch08-s04-ex12.markdown) — Solved
+- [8.13](ch08/s04/GTM068-ch08-s04-ex13.markdown) — Solved
+- [8.14](ch08/s04/GTM068-ch08-s04-ex14.markdown) — Solved
+- [8.15](ch08/s04/GTM068-ch08-s04-ex15.markdown) — Solved
+- [Section 8.4, Theorem 8.26(a) symmetry verification](ch08/s04/GTM068-ch08-s04-separated-symmetry.markdown) — Solved
+- [Section 8.4, Wronskian verification](ch08/s04/GTM068-ch08-s04-wronskian.markdown) — Solved
+- [8.16](ch08/s05/GTM068-ch08-s05-ex16.markdown) — Solved
+- [8.17](ch08/s05/GTM068-ch08-s05-ex17.markdown) — Solved
+- [8.18](ch08/s05/GTM068-ch08-s05-ex18.markdown) — Solved
+- [8.19](ch08/s05/GTM068-ch08-s05-ex19.markdown) — Solved
+- [8.20](ch08/s05/GTM068-ch08-s05-ex20.markdown) — Solved
+- [8.21](ch08/s05/GTM068-ch08-s05-ex21.markdown) — Solved
+- [8.22](ch08/s05/GTM068-ch08-s05-ex22.markdown) — Solved
+- [Section 8.5, Theorem 8.32(c) formal adjoint verification](ch08/s05/GTM068-ch08-s05-formal-adjoints.markdown) — Solved
+- [Section 8.5, Theorem 8.33(b) closure verification](ch08/s05/GTM068-ch08-s05-tensor-closures.markdown) — Solved
+- [Section 8.5, Theorem 8.35 evolution verification](ch08/s05/GTM068-ch08-s05-tensor-evolution.markdown) — Solved
+- [9.1](ch09/s01/GTM068-ch09-s01-ex01.markdown) — Solved
+- [9.2](ch09/s01/GTM068-ch09-s01-ex02.markdown) — Solved
+- [9.3](ch09/s02/GTM068-ch09-s02-ex03.markdown) — Solved
+- [9.4](ch09/s02/GTM068-ch09-s02-ex04.markdown) — Solved
+- [9.5](ch09/s02/GTM068-ch09-s02-ex05.markdown) — Solved
+- [9.6](ch09/s02/GTM068-ch09-s02-ex06.markdown) — Solved
+- [9.7](ch09/s02/GTM068-ch09-s02-ex07.markdown) — Solved
+- [9.8](ch09/s03/GTM068-ch09-s03-ex08.markdown) — Solved
+- [10.1](ch10/s01/GTM068-ch10-s01-ex01.markdown) — Solved
+- [10.2](ch10/s01/GTM068-ch10-s01-ex02.markdown) — Solved
+- [10.3](ch10/s01/GTM068-ch10-s01-ex03.markdown) — Solved
+- [10.4](ch10/s01/GTM068-ch10-s01-ex04.markdown) — Solved
+- [Section 10.1, Fourier differentiation verification](ch10/s01/GTM068-ch10-s01-fourier-differentiation.markdown) — Solved
+- [Section 10.1, integrable Fourier transform continuity verification](ch10/s01/GTM068-ch10-s01-fourier-l1-continuity.markdown) — Solved
+- [Section 10.1, Theorem 10.2 Gaussian verification](ch10/s01/GTM068-ch10-s01-gaussian-schwartz.markdown) — Solved
+- [10.5](ch10/s02/GTM068-ch10-s02-ex05.markdown) — Solved
+- [10.6](ch10/s02/GTM068-ch10-s02-ex06.markdown) — Solved
+- [10.7](ch10/s02/GTM068-ch10-s02-ex07.markdown) — Solved
+- [Section 10.2, Theorem 10.11(b) polynomial level sets](ch10/s02/GTM068-ch10-s02-polynomial-level-sets.markdown) — Solved
+- [Section 10.2, polynomial range verification](ch10/s02/GTM068-ch10-s02-polynomial-range.markdown) — Solved
+- [10.8](ch10/s03/GTM068-ch10-s03-ex08.markdown) — Solved
+- [10.9](ch10/s03/GTM068-ch10-s03-ex09.markdown) — Solved
+- [10.10](ch10/s03/GTM068-ch10-s03-ex10.markdown) — Solved
+- [Section 10.3, continuity of the local square norm](ch10/s03/GTM068-ch10-s03-local-square-norm-continuity.markdown) — Solved
+- [10.11](ch10/s04/GTM068-ch10-s04-ex11.markdown) — Solved
+- [10.12](ch10/s05/GTM068-ch10-s05-ex12.markdown) — Solved
+- [Section 10.6, free Dirac matrix eigensystem verification](ch10/s06/GTM068-ch10-s06-dirac-eigensystem.markdown) — Solved
+- [10.13](ch10/s06/GTM068-ch10-s06-ex13.markdown) — Solved
+- [Section 11.2, spectral density null-set verification](ch11/s02/GTM068-ch11-s02-spectral-density-null-sets.markdown) — Solved
+- [11.1](ch11/s03/GTM068-ch11-s03-ex01.markdown) — Solved
+- [11.2](ch11/s03/GTM068-ch11-s03-ex02.markdown) — Solved

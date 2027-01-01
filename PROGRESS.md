@@ -12,7 +12,7 @@
 | Sampled review | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Proofreading on main | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
-| Solutions | 69 / 304 | 22.7% | 0 | 35 | 200 | 0 | 0 | 0 |
+| Solutions | 69 / 304 | 22.7% | 0 | 36 | 199 | 0 | 0 | 0 |
 | Chinese translation | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 
 ## Volumes
@@ -92,7 +92,7 @@ Check existing work, contributor assignments and open PRs before claiming a task
 | [GTM065](ConvertedLatex%28EN%29/GTM065/) | Differential Analysis on Complex Manifolds | ✅ | ✅ | ✅ | ⬜ | 🟡 | ⬜ | — |
 | [GTM066](ConvertedLatex%28EN%29/GTM066/) | Introduction to Aﬀine Group Schemes | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM067](ConvertedLatex%28EN%29/GTM067/) | Local Fields | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
-| [GTM068](ConvertedLatex%28EN%29/GTM068/) | Linear Operators in Hilbert Spaces | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
+| [GTM068](ConvertedLatex%28EN%29/GTM068/) | Linear Operators in Hilbert Spaces | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
 | [GTM069](ConvertedLatex%28EN%29/GTM069/) | Cyclotomic Fields II | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
 | [GTM070](ConvertedLatex%28EN%29/GTM070/) | Singular Homology Theory | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM071](ConvertedLatex%28EN%29/GTM071/) | Riemann Surfaces | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
