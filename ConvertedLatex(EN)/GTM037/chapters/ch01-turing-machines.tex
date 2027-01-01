@@ -449,18 +449,37 @@ This machine will be used at the end of computations to erase scratchwork.
 \noindent\textbf{Definition 1.23.}\enspace$T_{\mathrm{copy}}$ is the following machine:
 
 \begin{center}
-\includegraphics[width=1.000\linewidth,height=.45\textheight,keepaspectratio]{images/f6939552b75e693cd391e99cc6ee552cc1ce4a82058c714c7753cab48f8b9577.jpg}
+\begin{tikzpicture}[x=.96cm,y=1cm,>=stealth,every node/.style={inner sep=1.4pt,font=\small}]
+  \node (start) at (0,0) {Start};
+  \node (init) at (1.75,0) {$T_{l\,\mathrm{seek}\,0}$};
+  \node (advance) at (3.72,0) {$T_{\mathrm{left}}$};
+  \node (erase) at (5.55,0) {$T_0$};
+  \node (r1) at (7.1,0) {$T_{r\,\mathrm{seek}\,0}$};
+  \node (r2) at (9.12,0) {$T_{r\,\mathrm{seek}\,0}$};
+  \node (write) at (10.64,0) {$T_1$};
+  \node (l1) at (12.12,0) {$T_{l\,\mathrm{seek}\,0}$};
+  \node (l2) at (14.14,0) {$T_{l\,\mathrm{seek}\,0}$};
+  \node (restore) at (15.65,0) {$T_1$};
+  \node (done) at (3.72,-1.18) {$T_{r\,\mathrm{seek}\,0}$};
+  \foreach \u/\v in {start/init,init/advance,erase/r1,r1/r2,r2/write,write/l1,l1/l2,l2/restore}
+    \draw[->] (\u) -- (\v);
+  \draw[->] (advance) -- node[above]{if 1} (erase);
+  \draw[->] (advance) -- node[right]{if 0} (done);
+  \draw[->] (restore.north) -- (15.65,.8) -| (advance.north);
+\end{tikzpicture}
 \end{center}
-\end{minipage}\par\smallskip
 
 
+
+{\small\itshape Editorial correction (p.~24). The return node printed as $T$ is read as $T_1$. It restores the erased source symbol, as in Definition~1.24 with $n=1$.\par}
+\smallskip
 $T_{\mathrm{copy}}$ acts as follows:
 
 \begin{center}
 \includegraphics[width=.48\linewidth]{images/gtm037-123.png}
 \end{center}
 
-The tape is otherwise unchanged.
+The tape is otherwise unchanged.\end{minipage}\par\smallskip
 
 A machine M repeated m > 0 times will be indicated by $M^{m}$ in our diagrams.
 \par
