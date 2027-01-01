@@ -1,0 +1,13 @@
+# Exercise 4.10.
+
+[Source, line 11](../../../../ConvertedLatex%28EN%29/GTM022/chapters/ch09-s04-ex02-exercises.tex#L11) · [Logical Gödel numbers](../../../../ConvertedLatex%28EN%29/GTM022/chapters/ch09-s04-ex01-exercises.tex#L70-L88) · [Bound-variable equivalence](../../../../ConvertedLatex%28EN%29/GTM022/chapters/ch04-s01-algebras-of-predicates.tex#L62-L74)
+
+**Status:** Solved
+
+Decode each candidate as a raw formula string. Reject zero, a missing prime position, or an exponent not equal to a permitted logical symbol code. The given prime-power patterns for $F$, implication, relation names, constants, variables and quantifiers are decidable by finite division. Parse the resulting prefix string by the deterministic procedure of Exercise 4.8 and require complete consumption. If either input fails, return $2$. If using the tagged modification of 4.9, first check and remove its raw-formula tag.
+
+For each successful tree traverse it with a stack of enclosing binder names. Erase the name written at a quantifier node. At every individual argument record either its unchanged free name or the distance to its nearest enclosing binder with the same name, counting from zero at the innermost binder. Give distances and free names different tags. Retain the other constructors and argument positions. Push a name on entering its binder and pop it on leaving.
+
+These finite annotated trees are invariant under permissible dummy renamings because each bound occurrence keeps its binding position and each free name remains free. Conversely, if two annotated trees agree, choose a common list of fresh distinct variables avoiding all free names of both trees. Assign these successively to the corresponding binder nodes and replace each bound argument by the name at its recorded binder position. Both expressions then have the same representative. The renaming can be carried out from innermost binders outward using names absent from both original trees, which is permitted by Definition 1.4. Hence equality of the annotated trees is exactly equality of the reduced formulas.
+
+Compare the two finite trees and return $1$ for equality and $0$ otherwise. Factorization, parsing, stack traversal and comparison are all terminating effective operations, so the specified three-valued function is recursive.
