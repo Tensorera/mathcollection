@@ -1,0 +1,678 @@
+# GTM062 — Fundamentals of the Theory of Groups
+
+672 recorded items; 671 Solved, 1 Partial, 0 Not solved, 0 No problem posed. Statuses are author assessments.
+
+All identified exercises attempted.
+
+- [1.1.3. Exercise.](ch01/s01/GTM062-ch01-s01-ex1-1-3.markdown) — Solved
+- [1.2.1. Exercise.](ch01/s01/GTM062-ch01-s01-ex1-2-1.markdown) — Solved
+- [1.2.10. Exercise.](ch01/s01/GTM062-ch01-s01-ex1-2-10.markdown) — Solved
+- [1.2.11. Exercise.](ch01/s01/GTM062-ch01-s01-ex1-2-11.markdown) — Solved
+- [1.2.2. Exercise.](ch01/s01/GTM062-ch01-s01-ex1-2-2.markdown) — Solved
+- [1.2.3. Exercise.](ch01/s01/GTM062-ch01-s01-ex1-2-3.markdown) — Solved
+- [1.2.4. Exercise.](ch01/s01/GTM062-ch01-s01-ex1-2-4.markdown) — Solved
+- [1.2.6. Exercise.](ch01/s01/GTM062-ch01-s01-ex1-2-6.markdown) — Solved
+- [1.2.7. Exercise.](ch01/s01/GTM062-ch01-s01-ex1-2-7.markdown) — Solved
+- [1.2.8. Exercise.](ch01/s01/GTM062-ch01-s01-ex1-2-8.markdown) — Solved
+- [1.2.9. Exercise.](ch01/s01/GTM062-ch01-s01-ex1-2-9.markdown) — Solved
+- [1.2. Arbitrary Cartesian product](ch01/s01/GTM062-ch01-s01-verify-1-2-cartesian-product.markdown) — Solved
+- [1.2. Finite Cartesian product](ch01/s01/GTM062-ch01-s01-verify-1-2-finite-product.markdown) — Solved
+- [1.2. Negative powers](ch01/s01/GTM062-ch01-s01-verify-1-2-powers.markdown) — Solved
+- [2.1.1. Exercise.](ch01/s02/GTM062-ch01-s02-ex2-1-1.markdown) — Solved
+- [2.1.2. Exercise.](ch01/s02/GTM062-ch01-s02-ex2-1-2.markdown) — Solved
+- [2.1.3. Exercise.](ch01/s02/GTM062-ch01-s02-ex2-1-3.markdown) — Solved
+- [2.2.3. Exercise.](ch01/s02/GTM062-ch01-s02-ex2-2-3.markdown) — Solved
+- [2.2.4. Exercise.](ch01/s02/GTM062-ch01-s02-ex2-2-4.markdown) — Solved
+- [2.2.5. Exercise.](ch01/s02/GTM062-ch01-s02-ex2-2-5.markdown) — Solved
+- [2.3.3. Exercise.](ch01/s02/GTM062-ch01-s02-ex2-3-3.markdown) — Solved
+- [2.4.1. Exercise.](ch01/s02/GTM062-ch01-s02-ex2-4-1.markdown) — Solved
+- [2.4.10. Exercise.](ch01/s02/GTM062-ch01-s02-ex2-4-10.markdown) — Solved
+- [2.4.2. Exercise.](ch01/s02/GTM062-ch01-s02-ex2-4-2.markdown) — Solved
+- [2.4.3. Exercise.](ch01/s02/GTM062-ch01-s02-ex2-4-3.markdown) — Solved
+- [2.4.4. Exercise.](ch01/s02/GTM062-ch01-s02-ex2-4-4.markdown) — Solved
+- [2.4.6. Exercise.](ch01/s02/GTM062-ch01-s02-ex2-4-6.markdown) — Solved
+- [2.4.7. Exercise.](ch01/s02/GTM062-ch01-s02-ex2-4-7.markdown) — Solved
+- [2.4.8. Exercise.](ch01/s02/GTM062-ch01-s02-ex2-4-8.markdown) — Solved
+- [2.4.9. Exercise.](ch01/s02/GTM062-ch01-s02-ex2-4-9.markdown) — Solved
+- [2.5.10. Exercise.](ch01/s02/GTM062-ch01-s02-ex2-5-10.markdown) — Solved
+- [2.5.11. Exercise.](ch01/s02/GTM062-ch01-s02-ex2-5-11.markdown) — Solved
+- [2.5.12. Exercise.](ch01/s02/GTM062-ch01-s02-ex2-5-12.markdown) — Solved
+- [2.5.13. Exercise.](ch01/s02/GTM062-ch01-s02-ex2-5-13.markdown) — Solved
+- [2.5.2. Exercise.](ch01/s02/GTM062-ch01-s02-ex2-5-2.markdown) — Solved
+- [2.5.3. Exercise.](ch01/s02/GTM062-ch01-s02-ex2-5-3.markdown) — Solved
+- [2.5.4. Exercise.](ch01/s02/GTM062-ch01-s02-ex2-5-4.markdown) — Solved
+- [2.5.5. Exercise.](ch01/s02/GTM062-ch01-s02-ex2-5-5.markdown) — Solved
+- [2.5.8. Exercise.](ch01/s02/GTM062-ch01-s02-ex2-5-8.markdown) — Solved
+- [2.5.9. Exercise.](ch01/s02/GTM062-ch01-s02-ex2-5-9.markdown) — Solved
+- [2.2.2. Examples. (IV). Division-ring factorization](ch01/s02/GTM062-ch01-s02-verify-2-2-2-iv-division-ring.markdown) — Solved
+- [2.2.2. Examples. (IV). (3), (4)](ch01/s02/GTM062-ch01-s02-verify-2-2-2-iv-triangular.markdown) — Solved
+- [2.2.7. Examples. (I).](ch01/s02/GTM062-ch01-s02-verify-2-2-7-i.markdown) — Solved
+- [2.2.7. Examples. (II).](ch01/s02/GTM062-ch01-s02-verify-2-2-7-ii.markdown) — Solved
+- [2.2.7. Examples. (III).](ch01/s02/GTM062-ch01-s02-verify-2-2-7-iii.markdown) — Solved
+- [2.2.7. Examples. (IV).](ch01/s02/GTM062-ch01-s02-verify-2-2-7-iv.markdown) — Solved
+- [2.2. Intersections of subgroups](ch01/s02/GTM062-ch01-s02-verify-2-2-intersections.markdown) — Solved
+- [2.4. Left and right congruence](ch01/s02/GTM062-ch01-s02-verify-2-4-congruences.markdown) — Solved
+- [2.4. (5), (6)](ch01/s02/GTM062-ch01-s02-verify-2-4-cosets.markdown) — Solved
+- [2.5.1. Examples. (IV).](ch01/s02/GTM062-ch01-s02-verify-2-5-1-iv.markdown) — Solved
+- [2.5.7. Examples. (III). Conjugacy in A_n](ch01/s02/GTM062-ch01-s02-verify-2-5-7-iii-alternating.markdown) — Solved
+- [2.5.7. Examples. (III). Conjugacy in S(M)](ch01/s02/GTM062-ch01-s02-verify-2-5-7-iii-cycles.markdown) — Solved
+- [2.5. (11)](ch01/s02/GTM062-ch01-s02-verify-2-5-conjugation.markdown) — Solved
+- [2.5. Conjugacy as an equivalence relation](ch01/s02/GTM062-ch01-s02-verify-2-5-equivalence.markdown) — Solved
+- [2.5. The normalizer of a subset](ch01/s02/GTM062-ch01-s02-verify-2-5-normalizer.markdown) — Solved
+- [3.1.2. Exercise.](ch01/s03/GTM062-ch01-s03-ex3-1-2.markdown) — Solved
+- [3.1.3. Exercise.](ch01/s03/GTM062-ch01-s03-ex3-1-3.markdown) — Solved
+- [3.1.4. Exercise.](ch01/s03/GTM062-ch01-s03-ex3-1-4.markdown) — Solved
+- [3.1.5. Exercise.](ch01/s03/GTM062-ch01-s03-ex3-1-5.markdown) — Solved
+- [3.1.6. Exercise.](ch01/s03/GTM062-ch01-s03-ex3-1-6.markdown) — Solved
+- [3.1.7. Exercise.](ch01/s03/GTM062-ch01-s03-ex3-1-7.markdown) — Solved
+- [3.2.11. Exercise.](ch01/s03/GTM062-ch01-s03-ex3-2-11.markdown) — Solved
+- [3.2.2. Exercise.](ch01/s03/GTM062-ch01-s03-ex3-2-2.markdown) — Solved
+- [3.2.3. Exercise.](ch01/s03/GTM062-ch01-s03-ex3-2-3.markdown) — Solved
+- [3.2.4. Exercise.](ch01/s03/GTM062-ch01-s03-ex3-2-4.markdown) — Solved
+- [3.2.5. Exercise.](ch01/s03/GTM062-ch01-s03-ex3-2-5.markdown) — Solved
+- [3.2.7. Exercise.](ch01/s03/GTM062-ch01-s03-ex3-2-7.markdown) — Solved
+- [3.2.8. Exercise.](ch01/s03/GTM062-ch01-s03-ex3-2-8.markdown) — Solved
+- [3.1.1. Examples. (III).](ch01/s03/GTM062-ch01-s03-verify-3-1-1-iii.markdown) — Solved
+- [3.1.1. Examples. (IV). (1)](ch01/s03/GTM062-ch01-s03-verify-3-1-1-iv-matrix-units.markdown) — Solved
+- [3.1.1. Examples. (IV). Scalar matrices](ch01/s03/GTM062-ch01-s03-verify-3-1-1-iv-scalars.markdown) — Solved
+- [3.1.1. Examples. (IV). Center of the triangular group](ch01/s03/GTM062-ch01-s03-verify-3-1-1-iv-triangular.markdown) — Solved
+- [3.1.1. Examples. (IV). (2)](ch01/s03/GTM062-ch01-s03-verify-3-1-1-iv-unitriangular.markdown) — Solved
+- [3.1. The centralizer of a subset](ch01/s03/GTM062-ch01-s03-verify-3-1-centralizer.markdown) — Solved
+- [3.2.1. Examples. (III). (4)](ch01/s03/GTM062-ch01-s03-verify-3-2-1-iii-klein.markdown) — Solved
+- [3.2.1. Examples. (III). (5), (6)](ch01/s03/GTM062-ch01-s03-verify-3-2-1-iii-permutations.markdown) — Solved
+- [3.2.1. Examples. (IV). Exceptions to (7), (8)](ch01/s03/GTM062-ch01-s03-verify-3-2-1-iv-exceptions.markdown) — Solved
+- [3.2.1. Examples. (IV). (9), (10)](ch01/s03/GTM062-ch01-s03-verify-3-2-1-iv-transvections.markdown) — Solved
+- [3.2.1. Examples. (IV). (11)](ch01/s03/GTM062-ch01-s03-verify-3-2-1-iv-triangular.markdown) — Solved
+- [3.2.1. Examples. (IV). (12)](ch01/s03/GTM062-ch01-s03-verify-3-2-1-iv-unitriangular.markdown) — Solved
+- [3.2.10. Lemma. (17)](ch01/s03/GTM062-ch01-s03-verify-3-2-10-witt.markdown) — Solved
+- [3.2.6. Example. (13)](ch01/s03/GTM062-ch01-s03-verify-3-2-6-matrices.markdown) — Solved
+- [3.2.6. Example. Associativity of S](ch01/s03/GTM062-ch01-s03-verify-3-2-6-semigroup.markdown) — Solved
+- [3.2. (3)](ch01/s03/GTM062-ch01-s03-verify-3-2-identities.markdown) — Solved
+- [4.1.2. Exercise.](ch02/s04/GTM062-ch02-s04-ex4-1-2.markdown) — Solved
+- [4.1.3. Exercise.](ch02/s04/GTM062-ch02-s04-ex4-1-3.markdown) — Solved
+- [4.1.4. Exercise.](ch02/s04/GTM062-ch02-s04-ex4-1-4.markdown) — Solved
+- [4.1.5. Exercise.](ch02/s04/GTM062-ch02-s04-ex4-1-5.markdown) — Solved
+- [4.1.6. Exercise.](ch02/s04/GTM062-ch02-s04-ex4-1-6.markdown) — Solved
+- [4.2.5. Exercise.](ch02/s04/GTM062-ch02-s04-ex4-2-5.markdown) — Solved
+- [4.2.6. Exercise.](ch02/s04/GTM062-ch02-s04-ex4-2-6.markdown) — Solved
+- [4.2.7. Exercise.](ch02/s04/GTM062-ch02-s04-ex4-2-7.markdown) — Solved
+- [4.3.11. Exercise.](ch02/s04/GTM062-ch02-s04-ex4-3-11.markdown) — Solved
+- [4.3.2. Exercise.](ch02/s04/GTM062-ch02-s04-ex4-3-2.markdown) — Solved
+- [4.3.3. Exercise.](ch02/s04/GTM062-ch02-s04-ex4-3-3.markdown) — Solved
+- [4.3.4. Exercise.](ch02/s04/GTM062-ch02-s04-ex4-3-4.markdown) — Solved
+- [4.3.5. Exercise.](ch02/s04/GTM062-ch02-s04-ex4-3-5.markdown) — Solved
+- [4.3.6. Exercise.](ch02/s04/GTM062-ch02-s04-ex4-3-6.markdown) — Solved
+- [4.3.7. Exercise.](ch02/s04/GTM062-ch02-s04-ex4-3-7.markdown) — Solved
+- [4.3.8. Exercise.](ch02/s04/GTM062-ch02-s04-ex4-3-8.markdown) — Solved
+- [4.4.3. Exercise.](ch02/s04/GTM062-ch02-s04-ex4-4-3.markdown) — Solved
+- [4.4.5. Exercise.](ch02/s04/GTM062-ch02-s04-ex4-4-5.markdown) — Solved
+- [4.1. Trivial kernel and monomorphisms](ch02/s04/GTM062-ch02-s04-verify-4-1-kernel.markdown) — Solved
+- [4.1. Multiplication of cosets and the natural homomorphism](ch02/s04/GTM062-ch02-s04-verify-4-1-quotient.markdown) — Solved
+- [4.2. The congruence problem for matrix groups](ch02/s04/GTM062-ch02-s04-verify-4-2-congruence-problem.markdown) — Solved
+- [4.3.9. Theorem (Remak). The diagonal map](ch02/s04/GTM062-ch02-s04-verify-4-3-9-remak.markdown) — Solved
+- [4.3. Coordinate factors and (8)](ch02/s04/GTM062-ch02-s04-verify-4-3-coordinate-factors.markdown) — Solved
+- [4.3. Subdirect products of finite groups and local normality](ch02/s04/GTM062-ch02-s04-verify-4-3-locally-normal.markdown) — Solved
+- [4.4.2. Theorem. Induced series](ch02/s04/GTM062-ch02-s04-verify-4-4-2-induced-series.markdown) — Solved
+- [4.4. Infinite ascending subnormal series](ch02/s04/GTM062-ch02-s04-verify-4-4-infinite-series.markdown) — Solved
+- [4.4. Residuality and subcartesian products](ch02/s04/GTM062-ch02-s04-verify-4-4-residuality.markdown) — Solved
+- [5.1.2. Exercise.](ch02/s05/GTM062-ch02-s05-ex5-1-2.markdown) — Solved
+- [5.1.3. Exercise.](ch02/s05/GTM062-ch02-s05-ex5-1-3.markdown) — Solved
+- [5.1.4. Exercise.](ch02/s05/GTM062-ch02-s05-ex5-1-4.markdown) — Solved
+- [5.1.5. Exercise.](ch02/s05/GTM062-ch02-s05-ex5-1-5.markdown) — Solved
+- [5.2.1. Exercise.](ch02/s05/GTM062-ch02-s05-ex5-2-1.markdown) — Solved
+- [5.2.2. Exercise.](ch02/s05/GTM062-ch02-s05-ex5-2-2.markdown) — Solved
+- [5.2.3. Exercise.](ch02/s05/GTM062-ch02-s05-ex5-2-3.markdown) — Solved
+- [5.2.5. Exercise.](ch02/s05/GTM062-ch02-s05-ex5-2-5.markdown) — Solved
+- [5.2.6. Exercise.](ch02/s05/GTM062-ch02-s05-ex5-2-6.markdown) — Solved
+- [5.2.7. Exercise.](ch02/s05/GTM062-ch02-s05-ex5-2-7.markdown) — Solved
+- [5.3.2. Exercise.](ch02/s05/GTM062-ch02-s05-ex5-3-2.markdown) — Solved
+- [5.1.1. Examples. (I). (5)](ch02/s05/GTM062-ch02-s05-verify-5-1-1-i-integers.markdown) — Solved
+- [5.1.1. Examples. (I). (7)](ch02/s05/GTM062-ch02-s05-verify-5-1-1-i-rationals.markdown) — Solved
+- [5.1.1. Examples. (I). (6)](ch02/s05/GTM062-ch02-s05-verify-5-1-1-i-residues.markdown) — Solved
+- [5.1.1. Examples. (II). Digits and arithmetic of p-adic integers](ch02/s05/GTM062-ch02-s05-verify-5-1-1-ii-digits.markdown) — Solved
+- [5.1.1. Examples. (II). Long division of p-adic numbers](ch02/s05/GTM062-ch02-s05-verify-5-1-1-ii-division.markdown) — Solved
+- [5.1.1. Examples. (II). Endomorphisms of the quasicyclic group](ch02/s05/GTM062-ch02-s05-verify-5-1-1-ii-inverse-limit.markdown) — Solved
+- [5.1.1. Examples. (II). Units of the p-adic integers](ch02/s05/GTM062-ch02-s05-verify-5-1-1-ii-units.markdown) — Solved
+- [5.1. Composition of endomorphisms and automorphisms](ch02/s05/GTM062-ch02-s05-verify-5-1-composition.markdown) — Solved
+- [5.1. The endomorphism ring](ch02/s05/GTM062-ch02-s05-verify-5-1-endomorphism-ring.markdown) — Solved
+- [5.1. Inner automorphisms (1)–(4)](ch02/s05/GTM062-ch02-s05-verify-5-1-inner.markdown) — Solved
+- [5.1. Units of End G](ch02/s05/GTM062-ch02-s05-verify-5-1-units.markdown) — Solved
+- [5.2.4. Examples. (IV).](ch02/s05/GTM062-ch02-s05-verify-5-2-4-iv.markdown) — Solved
+- [5.2. Invariance and Φ-conjugacy](ch02/s05/GTM062-ch02-s05-verify-5-2-conjugacy.markdown) — Solved
+- [5.2. Fully invariant subgroups and the center](ch02/s05/GTM062-ch02-s05-verify-5-2-fully-invariant.markdown) — Solved
+- [5.3.1. Theorem (Hölder). The factorial inequality](ch02/s05/GTM062-ch02-s05-verify-5-3-1-induction.markdown) — Solved
+- [5.3.1. Theorem (Hölder). Equation (12) for k = 2, 3](ch02/s05/GTM062-ch02-s05-verify-5-3-1-small-cases.markdown) — Solved
+- [6.1.2. Exercise.](ch02/s06/GTM062-ch02-s06-ex6-1-2.markdown) — Solved
+- [6.1.3. Exercise.](ch02/s06/GTM062-ch02-s06-ex6-1-3.markdown) — Solved
+- [6.1.4. Exercise.](ch02/s06/GTM062-ch02-s06-ex6-1-4.markdown) — Solved
+- [6.1.5. Exercise.](ch02/s06/GTM062-ch02-s06-ex6-1-5.markdown) — Solved
+- [6.2.1. Exercise.](ch02/s06/GTM062-ch02-s06-ex6-2-1.markdown) — Solved
+- [6.2.10. Exercise.](ch02/s06/GTM062-ch02-s06-ex6-2-10.markdown) — Solved
+- [6.2.11. Exercise.](ch02/s06/GTM062-ch02-s06-ex6-2-11.markdown) — Solved
+- [6.2.2. Exercise.](ch02/s06/GTM062-ch02-s06-ex6-2-2.markdown) — Solved
+- [6.2.3. Exercise.](ch02/s06/GTM062-ch02-s06-ex6-2-3.markdown) — Solved
+- [6.2.4. Exercise.](ch02/s06/GTM062-ch02-s06-ex6-2-4.markdown) — Solved
+- [6.2.5. Exercise.](ch02/s06/GTM062-ch02-s06-ex6-2-5.markdown) — Solved
+- [6.2.6. Exercise.](ch02/s06/GTM062-ch02-s06-ex6-2-6.markdown) — Solved
+- [6.2.7. Exercise.](ch02/s06/GTM062-ch02-s06-ex6-2-7.markdown) — Solved
+- [6.2.9. Exercise.](ch02/s06/GTM062-ch02-s06-ex6-2-9.markdown) — Solved
+- [6.1.1. Examples. (I).](ch02/s06/GTM062-ch02-s06-verify-6-1-1-i.markdown) — Solved
+- [6.1.1. Examples. (II).](ch02/s06/GTM062-ch02-s06-verify-6-1-1-ii.markdown) — Solved
+- [6.1.1. Examples. (III).](ch02/s06/GTM062-ch02-s06-verify-6-1-1-iii.markdown) — Solved
+- [6.1. The holomorph (1)–(4)](ch02/s06/GTM062-ch02-s06-verify-6-1-holomorph.markdown) — Solved
+- [6.1. Extensions by groups of operators](ch02/s06/GTM062-ch02-s06-verify-6-1-operators.markdown) — Solved
+- [6.2.8. Theorem (Kalužnin–Krasner). The embedding](ch02/s06/GTM062-ch02-s06-verify-6-2-8-embedding.markdown) — Solved
+- [6.2. The first coordinate subgroup and its conjugates](ch02/s06/GTM062-ch02-s06-verify-6-2-coordinate-subgroups.markdown) — Solved
+- [6.2. Shift automorphisms (5)–(8)](ch02/s06/GTM062-ch02-s06-verify-6-2-shifts.markdown) — Solved
+- [7.1.5. Exercise.](ch03/s07/GTM062-ch03-s07-ex7-1-5.markdown) — Solved
+- [7.2.2. Exercise.](ch03/s07/GTM062-ch03-s07-ex7-2-2.markdown) — Solved
+- [7.1.2. Theorem. Extension from a basis](ch03/s07/GTM062-ch03-s07-verify-7-1-2-extension.markdown) — Solved
+- [7.1. Ascending series (1)–(3) and the subgroup theorem](ch03/s07/GTM062-ch03-s07-verify-7-1-intersection-series.markdown) — Solved
+- [7.1. A class containing no free group](ch03/s07/GTM062-ch03-s07-verify-7-1-no-free-group.markdown) — Solved
+- [7.1. Invariance of the number of cyclic summands](ch03/s07/GTM062-ch03-s07-verify-7-1-rank.markdown) — Solved
+- [7.2. Maximal linearly independent subsets](ch03/s07/GTM062-ch03-s07-verify-7-2-maximal-independence.markdown) — Solved
+- [7.2. Is every torsion-free abelian group a direct sum of rank 1 groups?](ch03/s07/GTM062-ch03-s07-verify-7-2-rank-one-decomposition.markdown) — Solved
+- [8.1.3. Exercise.](ch03/s08/GTM062-ch03-s08-ex8-1-3.markdown) — Solved
+- [8.1.4. Exercise.](ch03/s08/GTM062-ch03-s08-ex8-1-4.markdown) — Solved
+- [8.1.5. Exercise.](ch03/s08/GTM062-ch03-s08-ex8-1-5.markdown) — Solved
+- [8.1.6. Exercise.](ch03/s08/GTM062-ch03-s08-ex8-1-6.markdown) — Solved
+- [8.1.7. Exercise.](ch03/s08/GTM062-ch03-s08-ex8-1-7.markdown) — Solved
+- [9.1.10. Exercise.](ch03/s09/GTM062-ch03-s09-ex9-1-10.markdown) — Solved
+- [9.1.11. Exercise.](ch03/s09/GTM062-ch03-s09-ex9-1-11.markdown) — Solved
+- [9.1.2. Exercise.](ch03/s09/GTM062-ch03-s09-ex9-1-2.markdown) — Solved
+- [9.1.5. Exercise.](ch03/s09/GTM062-ch03-s09-ex9-1-5.markdown) — Solved
+- [9.1.7. Exercise.](ch03/s09/GTM062-ch03-s09-ex9-1-7.markdown) — Solved
+- [9.1.8. Exercise.](ch03/s09/GTM062-ch03-s09-ex9-1-8.markdown) — Solved
+- [9.1.9. Exercise.](ch03/s09/GTM062-ch03-s09-ex9-1-9.markdown) — Solved
+- [9.1.6. Theorem. Root chains (i), (ii)](ch03/s09/GTM062-ch03-s09-verify-9-1-6-root-chains.markdown) — Solved
+- [10.1.10. Exercise.](ch03/s10/GTM062-ch03-s10-ex10-1-10.markdown) — Solved
+- [10.1.11. Exercise.](ch03/s10/GTM062-ch03-s10-ex10-1-11.markdown) — Solved
+- [10.1.2. Exercise.](ch03/s10/GTM062-ch03-s10-ex10-1-2.markdown) — Solved
+- [10.1.4. Exercise.](ch03/s10/GTM062-ch03-s10-ex10-1-4.markdown) — Solved
+- [10.1.6. Exercise.](ch03/s10/GTM062-ch03-s10-ex10-1-6.markdown) — Solved
+- [10.1.7. Exercise.](ch03/s10/GTM062-ch03-s10-ex10-1-7.markdown) — Solved
+- [10.1.8. Exercise.](ch03/s10/GTM062-ch03-s10-ex10-1-8.markdown) — Solved
+- [10.1.9. Exercise.](ch03/s10/GTM062-ch03-s10-ex10-1-9.markdown) — Solved
+- [10.1.1. Example. The torsion subgroup of the Cartesian product](ch03/s10/GTM062-ch03-s10-verify-10-1-1-torsion.markdown) — Solved
+- [10.1.14. Theorem (Prüfer's Second Theorem). Purity of the cyclic lift](ch03/s10/GTM062-ch03-s10-verify-10-1-14-height.markdown) — Solved
+- [10.1.15. Example. The torsion subgroup of the Cartesian product](ch03/s10/GTM062-ch03-s10-verify-10-1-15-uncountable.markdown) — Solved
+- [10.1.3. Example. A reduced p-group without a cyclic decomposition](ch03/s10/GTM062-ch03-s10-verify-10-1-3-reduced.markdown) — Solved
+- [10.1.5. Theorem (Prüfer's First Theorem). Independence of the lifts](ch03/s10/GTM062-ch03-s10-verify-10-1-5-lifts.markdown) — Solved
+- [11.1.2. Exercise.](ch04/s11/GTM062-ch04-s11-ex11-1-2.markdown) — Solved
+- [11.1.3. Exercise.](ch04/s11/GTM062-ch04-s11-ex11-1-3.markdown) — Solved
+- [11.1.4. Exercise.](ch04/s11/GTM062-ch04-s11-ex11-1-4.markdown) — Solved
+- [11.2.1. Exercise.](ch04/s11/GTM062-ch04-s11-ex11-2-1.markdown) — Solved
+- [11.2.2. Exercise.](ch04/s11/GTM062-ch04-s11-ex11-2-2.markdown) — Solved
+- [11.3.2. Exercise.](ch04/s11/GTM062-ch04-s11-ex11-3-2.markdown) — Solved
+- [11.3.3. Exercise.](ch04/s11/GTM062-ch04-s11-ex11-3-3.markdown) — Solved
+- [11.3.4. Exercise.](ch04/s11/GTM062-ch04-s11-ex11-3-4.markdown) — Solved
+- [11.3.5. Exercise.](ch04/s11/GTM062-ch04-s11-ex11-3-5.markdown) — Solved
+- [11.3.6. Exercise.](ch04/s11/GTM062-ch04-s11-ex11-3-6.markdown) — Solved
+- [11.1.1. Theorem (Sylow). The binomial coefficient](ch04/s11/GTM062-ch04-s11-verify-11-1-1-binomial.markdown) — Solved
+- [11.1.1. Theorem (Sylow). Singleton orbits](ch04/s11/GTM062-ch04-s11-verify-11-1-1-singletons.markdown) — Solved
+- [11.1.1. Theorem (Sylow). Stabilizer and right cosets](ch04/s11/GTM062-ch04-s11-verify-11-1-1-stabilizer.markdown) — Solved
+- [11.1. Group actions and orbits](ch04/s11/GTM062-ch04-s11-verify-11-1-orbits.markdown) — Solved
+- [11.2. Groups of order pq and (1)](ch04/s11/GTM062-ch04-s11-verify-11-2-order-pq.markdown) — Solved
+- [11.3.1. Examples. (I)](ch04/s11/GTM062-ch04-s11-verify-11-3-1-i.markdown) — Solved
+- [11.3.1. Examples. (II).](ch04/s11/GTM062-ch04-s11-verify-11-3-1-ii.markdown) — Solved
+- [11.3.1. Examples. (III). (2), (3)](ch04/s11/GTM062-ch04-s11-verify-11-3-1-iii-factorial.markdown) — Solved
+- [11.3.1. Examples. (III). The block permutation and wreath product](ch04/s11/GTM062-ch04-s11-verify-11-3-1-iii-wreath.markdown) — Solved
+- [11.3.1. Examples. (IV). (4)](ch04/s11/GTM062-ch04-s11-verify-11-3-1-iv.markdown) — Solved
+- [12.1.2. Exercise.](ch04/s12/GTM062-ch04-s12-ex12-1-2.markdown) — Solved
+- [12.2.1. Exercise.](ch04/s12/GTM062-ch04-s12-ex12-2-1.markdown) — Solved
+- [12.2.2. Exercise.](ch04/s12/GTM062-ch04-s12-ex12-2-2.markdown) — Solved
+- [12.2.5. Exercise.](ch04/s12/GTM062-ch04-s12-ex12-2-5.markdown) — Solved
+- [12.2.6. Exercise.](ch04/s12/GTM062-ch04-s12-ex12-2-6.markdown) — Solved
+- [12.1.1. Theorem (Galois). Conjugacy classes of A₅](ch04/s12/GTM062-ch04-s12-verify-12-1-1-a5.markdown) — Solved
+- [12.1.1. Theorem (Galois). (v)](ch04/s12/GTM062-ch04-s12-verify-12-1-1-a6.markdown) — Solved
+- [12.1.1. Theorem (Galois). The case n ≥ 7](ch04/s12/GTM062-ch04-s12-verify-12-1-1-large-degree.markdown) — Solved
+- [12.2.4. Theorem (Jordan-Dickson). (iv)](ch04/s12/GTM062-ch04-s12-verify-12-2-4-iv.markdown) — Solved
+- [12.2.4. Theorem (Jordan-Dickson). (v)](ch04/s12/GTM062-ch04-s12-verify-12-2-4-v.markdown) — Solved
+- [12.2.4. Theorem (Jordan-Dickson). (vi)](ch04/s12/GTM062-ch04-s12-verify-12-2-4-vi.markdown) — Solved
+- [12.2.4. Theorem (Jordan-Dickson). (vii)](ch04/s12/GTM062-ch04-s12-verify-12-2-4-vii.markdown) — Solved
+- [12.2.4. Theorem (Jordan-Dickson). (viii)](ch04/s12/GTM062-ch04-s12-verify-12-2-4-viii.markdown) — Solved
+- [12.2.7. Example.](ch04/s12/GTM062-ch04-s12-verify-12-2-7.markdown) — Solved
+- [13.1.2. Exercise.](ch04/s13/GTM062-ch04-s13-ex13-1-2.markdown) — Solved
+- [13.2.3. Exercise.](ch04/s13/GTM062-ch04-s13-ex13-2-3.markdown) — Solved
+- [13.2.4. Exercise.](ch04/s13/GTM062-ch04-s13-ex13-2-4.markdown) — Solved
+- [13.3.1. Exercise.](ch04/s13/GTM062-ch04-s13-ex13-3-1.markdown) — Solved
+- [13.3.2. Exercise.](ch04/s13/GTM062-ch04-s13-ex13-3-2.markdown) — Solved
+- [13.3.3. Exercise.](ch04/s13/GTM062-ch04-s13-ex13-3-3.markdown) — Solved
+- [13.3.4. Exercise.](ch04/s13/GTM062-ch04-s13-ex13-3-4.markdown) — Solved
+- [13.3.6. Exercise.](ch04/s13/GTM062-ch04-s13-ex13-3-6.markdown) — Solved
+- [13.3.9. Exercise.](ch04/s13/GTM062-ch04-s13-ex13-3-9.markdown) — Solved
+- [13.1.3. Generalization of Cayley's Theorem.](ch04/s13/GTM062-ch04-s13-verify-13-1-3.markdown) — Solved
+- [13.1.4. Example. Embedding theorems. Additional property.](ch04/s13/GTM062-ch04-s13-verify-13-1-4-additional-property.markdown) — Solved
+- [13.1.4. Example. Embedding theorems. (i)](ch04/s13/GTM062-ch04-s13-verify-13-1-4-i.markdown) — Solved
+- [13.1.4. Example. Embedding theorems. (ii)](ch04/s13/GTM062-ch04-s13-verify-13-1-4-ii.markdown) — Solved
+- [13.1.4. Example. Embedding theorems. (iii)](ch04/s13/GTM062-ch04-s13-verify-13-1-4-iii.markdown) — Solved
+- [13.1.4. Example. Embedding theorems. Simultaneous properties.](ch04/s13/GTM062-ch04-s13-verify-13-1-4-simultaneous.markdown) — Solved
+- [13.2.1. Theorem.](ch04/s13/GTM062-ch04-s13-verify-13-2-1.markdown) — Solved
+- [13.2.2. Theorem (Poincaré).](ch04/s13/GTM062-ch04-s13-verify-13-2-2.markdown) — Solved
+- [13.3.5. Theorem. Stabilizer and cosets.](ch04/s13/GTM062-ch04-s13-verify-13-3-5-cosets.markdown) — Solved
+- [13.3.5. Theorem. Similarity of representations.](ch04/s13/GTM062-ch04-s13-verify-13-3-5-similarity.markdown) — Solved
+- [13.3.7. Theorem. (i)](ch04/s13/GTM062-ch04-s13-verify-13-3-7-i.markdown) — Solved
+- [13.3.7. Theorem. (ii)](ch04/s13/GTM062-ch04-s13-verify-13-3-7-ii.markdown) — Solved
+- [13.3.8. Theorem.](ch04/s13/GTM062-ch04-s13-verify-13-3-8.markdown) — Solved
+- [Transitivity of the coset representation.](ch04/s13/GTM062-ch04-s13-verify-coset-transitivity.markdown) — Solved
+- [Monomial representation over a subgroup.](ch04/s13/GTM062-ch04-s13-verify-monomial-representation.markdown) — Solved
+- [Permutational wreath product.](ch04/s13/GTM062-ch04-s13-verify-permutational-wreath-product.markdown) — Solved
+- [Transitivity and orbits.](ch04/s13/GTM062-ch04-s13-verify-transitivity-definition.markdown) — Solved
+- [14.1.10. Exercise.](ch05/s14/GTM062-ch05-s14-ex14-1-10.markdown) — Solved
+- [14.1.11. Exercise.](ch05/s14/GTM062-ch05-s14-ex14-1-11.markdown) — Solved
+- [14.1.2. Exercise.](ch05/s14/GTM062-ch05-s14-ex14-1-2.markdown) — Solved
+- [14.1.3. Exercise.](ch05/s14/GTM062-ch05-s14-ex14-1-3.markdown) — Solved
+- [14.1.4. Exercise.](ch05/s14/GTM062-ch05-s14-ex14-1-4.markdown) — Solved
+- [14.1.6. Exercise.](ch05/s14/GTM062-ch05-s14-ex14-1-6.markdown) — Solved
+- [14.1.7. Exercise.](ch05/s14/GTM062-ch05-s14-ex14-1-7.markdown) — Solved
+- [14.1.8. Exercise.](ch05/s14/GTM062-ch05-s14-ex14-1-8.markdown) — Solved
+- [14.1.9. Exercise.](ch05/s14/GTM062-ch05-s14-ex14-1-9.markdown) — Solved
+- [14.2.3. Exercise.](ch05/s14/GTM062-ch05-s14-ex14-2-3.markdown) — Solved
+- [14.3.2. Exercise.](ch05/s14/GTM062-ch05-s14-ex14-3-2.markdown) — Solved
+- [14.3.3. Exercise.](ch05/s14/GTM062-ch05-s14-ex14-3-3.markdown) — Solved
+- [14.3.4. Exercise.](ch05/s14/GTM062-ch05-s14-ex14-3-4.markdown) — Solved
+- [14.3.6. Exercise.](ch05/s14/GTM062-ch05-s14-ex14-3-6.markdown) — Solved
+- [14.3.8. Exercise.](ch05/s14/GTM062-ch05-s14-ex14-3-8.markdown) — Solved
+- [14.3.9. Exercise.](ch05/s14/GTM062-ch05-s14-ex14-3-9.markdown) — Solved
+- [14.4.1. Exercise.](ch05/s14/GTM062-ch05-s14-ex14-4-1.markdown) — Solved
+- [14.4.2. Exercise.](ch05/s14/GTM062-ch05-s14-ex14-4-2.markdown) — Solved
+- [14.4.3. Exercise.](ch05/s14/GTM062-ch05-s14-ex14-4-3.markdown) — Solved
+- [14.4.5. Exercise.](ch05/s14/GTM062-ch05-s14-ex14-4-5.markdown) — Solved
+- [14.4.6. Exercise.](ch05/s14/GTM062-ch05-s14-ex14-4-6.markdown) — Solved
+- [14.1.1. Theorem. (ii)](ch05/s14/GTM062-ch05-s14-verify-14-1-1-group.markdown) — Solved
+- [14.1.1. Theorem. Reduction properties (1)–(6).](ch05/s14/GTM062-ch05-s14-verify-14-1-1-reduction.markdown) — Solved
+- [14.1.5. Theorem.](ch05/s14/GTM062-ch05-s14-verify-14-1-5.markdown) — Solved
+- [14.2.1. Theorem.](ch05/s14/GTM062-ch05-s14-verify-14-2-1.markdown) — Solved
+- [14.2.2. Theorem.](ch05/s14/GTM062-ch05-s14-verify-14-2-2.markdown) — Solved
+- [14.3.1. Theorem.](ch05/s14/GTM062-ch05-s14-verify-14-3-1.markdown) — Solved
+- [14.3.5. Theorem (Nielsen–Schreier). (i)](ch05/s14/GTM062-ch05-s14-verify-14-3-5-i.markdown) — Solved
+- [14.3.5. Theorem (Nielsen–Schreier). (ii)](ch05/s14/GTM062-ch05-s14-verify-14-3-5-ii.markdown) — Solved
+- [14.3.7. Theorem.](ch05/s14/GTM062-ch05-s14-verify-14-3-7.markdown) — Solved
+- [14.4.4. Theorem (Magnus). (i)](ch05/s14/GTM062-ch05-s14-verify-14-4-4-i.markdown) — Solved
+- [14.4.4. Theorem (Magnus). (ii)](ch05/s14/GTM062-ch05-s14-verify-14-4-4-ii.markdown) — Solved
+- [Right coset representative function.](ch05/s14/GTM062-ch05-s14-verify-coset-choice.markdown) — Solved
+- [Embedding countable free groups in a free group of rank two.](ch05/s14/GTM062-ch05-s14-verify-countable-free-embedding.markdown) — Solved
+- [The factors of the derived series of a free group are free abelian.](ch05/s14/GTM062-ch05-s14-verify-derived-factors.markdown) — Solved
+- [Trivial intersection of the derived series of a free group.](ch05/s14/GTM062-ch05-s14-verify-derived-intersection.markdown) — Solved
+- [Exponent sums and the derived subgroup of a free group.](ch05/s14/GTM062-ch05-s14-verify-exponent-sums.markdown) — Solved
+- [The subgroup G_n and its transvections.](ch05/s14/GTM062-ch05-s14-verify-gn-subgroup.markdown) — Solved
+- [15.1.1. Exercise.](ch05/s15/GTM062-ch05-s15-ex15-1-1.markdown) — Solved
+- [15.1.2. Exercise.](ch05/s15/GTM062-ch05-s15-ex15-1-2.markdown) — Solved
+- [15.1.3. Exercise.](ch05/s15/GTM062-ch05-s15-ex15-1-3.markdown) — Solved
+- [15.1.5. Exercise.](ch05/s15/GTM062-ch05-s15-ex15-1-5.markdown) — Solved
+- [15.1.6. Exercise.](ch05/s15/GTM062-ch05-s15-ex15-1-6.markdown) — Solved
+- [15.1.8. Exercise.](ch05/s15/GTM062-ch05-s15-ex15-1-8.markdown) — Solved
+- [15.1.9. Exercise.](ch05/s15/GTM062-ch05-s15-ex15-1-9.markdown) — Solved
+- [15.2.2. Exercise.](ch05/s15/GTM062-ch05-s15-ex15-2-2.markdown) — Solved
+- [15.2.3. Exercise.](ch05/s15/GTM062-ch05-s15-ex15-2-3.markdown) — Solved
+- [15.2.4. Exercise.](ch05/s15/GTM062-ch05-s15-ex15-2-4.markdown) — Solved
+- [15.1.10. Theorem (B. H. Neumann).](ch05/s15/GTM062-ch05-s15-verify-15-1-10.markdown) — Solved
+- [15.1.4. Theorem. (i)](ch05/s15/GTM062-ch05-s15-verify-15-1-4-i.markdown) — Solved
+- [15.1.4. Theorem. (ii)](ch05/s15/GTM062-ch05-s15-verify-15-1-4-ii.markdown) — Solved
+- [15.1.7. Theorem.](ch05/s15/GTM062-ch05-s15-verify-15-1-7.markdown) — Solved
+- [15.2.1. Theorem (Birkhoff).](ch05/s15/GTM062-ch05-s15-verify-15-2-1.markdown) — Solved
+- [Different sets of laws defining the same variety.](ch05/s15/GTM062-ch05-s15-verify-equivalent-law-sets.markdown) — Solved
+- [The smallest variety containing a class of groups.](ch05/s15/GTM062-ch05-s15-verify-qsc.markdown) — Solved
+- [Closure of varieties under subgroups, homomorphic images and Cartesian products.](ch05/s15/GTM062-ch05-s15-verify-variety-closures.markdown) — Solved
+- [Correspondence between varieties and verbal subgroups of F_infinity.](ch05/s15/GTM062-ch05-s15-verify-variety-correspondence.markdown) — Solved
+- [Examples of verbal subgroups.](ch05/s15/GTM062-ch05-s15-verify-verbal-examples.markdown) — Solved
+- [Word values under homomorphisms.](ch05/s15/GTM062-ch05-s15-verify-word-homomorphisms.markdown) — Solved
+- [16.1.1. Exercise.](ch06/s16/GTM062-ch06-s16-ex16-1-1.markdown) — Solved
+- [16.1.3. Exercise.](ch06/s16/GTM062-ch06-s16-ex16-1-3.markdown) — Solved
+- [16.1.4. Exercise.](ch06/s16/GTM062-ch06-s16-ex16-1-4.markdown) — Solved
+- [16.1.5. Exercise.](ch06/s16/GTM062-ch06-s16-ex16-1-5.markdown) — Solved
+- [16.1.6. Exercise.](ch06/s16/GTM062-ch06-s16-ex16-1-6.markdown) — Solved
+- [16.2.10. Exercise.](ch06/s16/GTM062-ch06-s16-ex16-2-10.markdown) — Solved
+- [16.2.11. Exercise.](ch06/s16/GTM062-ch06-s16-ex16-2-11.markdown) — Solved
+- [16.2.13. Exercise.](ch06/s16/GTM062-ch06-s16-ex16-2-13.markdown) — Solved
+- [16.2.4. Exercise.](ch06/s16/GTM062-ch06-s16-ex16-2-4.markdown) — Solved
+- [16.2.9. Exercise.](ch06/s16/GTM062-ch06-s16-ex16-2-9.markdown) — Solved
+- [16.1.2. Example. Nilpotency class from the shifted carpet.](ch06/s16/GTM062-ch06-s16-verify-16-1-2-carpet-class.markdown) — Solved
+- [16.1.2. Example. Congruence subgroup modulo a carpet of ideals.](ch06/s16/GTM062-ch06-s16-verify-16-1-2-carpet.markdown) — Solved
+- [16.1.2. Example. Central series of the unitriangular group.](ch06/s16/GTM062-ch06-s16-verify-16-1-2-unitriangular.markdown) — Solved
+- [16.2.1. Lemma.](ch06/s16/GTM062-ch06-s16-verify-16-2-1.markdown) — Solved
+- [16.2.12. Theorem (Fitting). Formula (9).](ch06/s16/GTM062-ch06-s16-verify-16-2-12-bound.markdown) — Solved
+- [16.2.12. Theorem (Fitting). Formula (8).](ch06/s16/GTM062-ch06-s16-verify-16-2-12-expansion.markdown) — Solved
+- [16.2.2. Theorem.](ch06/s16/GTM062-ch06-s16-verify-16-2-2.markdown) — Solved
+- [16.2.3. Theorem.](ch06/s16/GTM062-ch06-s16-verify-16-2-3.markdown) — Solved
+- [16.2.5. Theorem.](ch06/s16/GTM062-ch06-s16-verify-16-2-5.markdown) — Solved
+- [16.2.6. Theorem.](ch06/s16/GTM062-ch06-s16-verify-16-2-6.markdown) — Solved
+- [16.2.7. Theorem.](ch06/s16/GTM062-ch06-s16-verify-16-2-7.markdown) — Solved
+- [16.2.8. Theorem.](ch06/s16/GTM062-ch06-s16-verify-16-2-8.markdown) — Solved
+- [16.3.1. Theorem (Kalužnin). (ii) Central kernel of the conjugation action.](ch06/s16/GTM062-ch06-s16-verify-16-3-1-central-kernel.markdown) — Solved
+- [16.3.1. Theorem (Kalužnin). The subgroups Φ_j.](ch06/s16/GTM062-ch06-s16-verify-16-3-1-filtration.markdown) — Solved
+- [16.3.1. Theorem (Kalužnin). Three-commutator inclusions.](ch06/s16/GTM062-ch06-s16-verify-16-3-1-three-commutators.markdown) — Solved
+- [16.3.1. Theorem (Kalužnin).](ch06/s16/GTM062-ch06-s16-verify-16-3-1.markdown) — Solved
+- [16.3.2. Theorem (P. Hall). Formula (12) and the class bound.](ch06/s16/GTM062-ch06-s16-verify-16-3-2-formula-12.markdown) — Solved
+- [16.3.2. Theorem (P. Hall). The induction on Ψ_i.](ch06/s16/GTM062-ch06-s16-verify-16-3-2-induction.markdown) — Solved
+- [16.3.2. Theorem (P. Hall). Restriction to G_1.](ch06/s16/GTM062-ch06-s16-verify-16-3-2-restriction.markdown) — Solved
+- [Stabilizer of an arbitrary series of subgroups.](ch06/s16/GTM062-ch06-s16-verify-arbitrary-series-stabilizer.markdown) — Solved
+- [Central series conditions (2) and (3).](ch06/s16/GTM062-ch06-s16-verify-central-series-conditions.markdown) — Solved
+- [Central series inclusions (4).](ch06/s16/GTM062-ch06-s16-verify-central-series-inclusions.markdown) — Solved
+- [Lengths of the upper and lower central series.](ch06/s16/GTM062-ch06-s16-verify-central-series-lengths.markdown) — Solved
+- [Termination of the upper or lower central series.](ch06/s16/GTM062-ch06-s16-verify-central-series-termination.markdown) — Solved
+- [Abelian, nilpotent and soluble groups.](ch06/s16/GTM062-ch06-s16-verify-nilpotent-class-inclusions.markdown) — Solved
+- [Nilpotent groups of bounded class form a variety.](ch06/s16/GTM062-ch06-s16-verify-nilpotent-variety.markdown) — Solved
+- [Nilpotency of the ring of strictly upper triangular matrices.](ch06/s16/GTM062-ch06-s16-verify-strictly-upper-triangular-ring.markdown) — Solved
+- [Higher centers and lower central terms for ordinal indices.](ch06/s16/GTM062-ch06-s16-verify-transfinite-central-series.markdown) — Solved
+- [Unitriangular matrices as automorphisms stabilizing a flag.](ch06/s16/GTM062-ch06-s16-verify-unitriangular-flag.markdown) — Solved
+- [The Frattini subgroup of UT_n(Z).](ch06/s16/GTM062-ch06-s16-verify-unitriangular-frattini.markdown) — Solved
+- [17.1.2. Exercise.](ch06/s17/GTM062-ch06-s17-ex17-1-2.markdown) — Solved
+- [17.1.3. Exercise.](ch06/s17/GTM062-ch06-s17-ex17-1-3.markdown) — Solved
+- [17.1.5. Exercise.](ch06/s17/GTM062-ch06-s17-ex17-1-5.markdown) — Solved
+- [17.1.6. Exercise.](ch06/s17/GTM062-ch06-s17-ex17-1-6.markdown) — Solved
+- [17.1.9. Exercise.](ch06/s17/GTM062-ch06-s17-ex17-1-9.markdown) — Solved
+- [17.2.10. Exercise.](ch06/s17/GTM062-ch06-s17-ex17-2-10.markdown) — Solved
+- [17.2.3. Exercise.](ch06/s17/GTM062-ch06-s17-ex17-2-3.markdown) — Solved
+- [17.2.4. Exercise.](ch06/s17/GTM062-ch06-s17-ex17-2-4.markdown) — Solved
+- [17.2.6. Exercise.](ch06/s17/GTM062-ch06-s17-ex17-2-6.markdown) — Solved
+- [17.2.7. Exercise.](ch06/s17/GTM062-ch06-s17-ex17-2-7.markdown) — Solved
+- [17.2.8. Exercise.](ch06/s17/GTM062-ch06-s17-ex17-2-8.markdown) — Solved
+- [17.2.9. Exercise.](ch06/s17/GTM062-ch06-s17-ex17-2-9.markdown) — Solved
+- [17.1.1. Example.](ch06/s17/GTM062-ch06-s17-verify-17-1-1.markdown) — Solved
+- [17.1.4. Theorem (Burnside–Wielandt). (i) ⇒ (ii).](ch06/s17/GTM062-ch06-s17-verify-17-1-4-i-ii.markdown) — Solved
+- [17.1.4. Theorem (Burnside–Wielandt). (i) ⇒ (iv).](ch06/s17/GTM062-ch06-s17-verify-17-1-4-i-iv.markdown) — Solved
+- [17.1.4. Theorem (Burnside–Wielandt). (ii) ⇒ (iii).](ch06/s17/GTM062-ch06-s17-verify-17-1-4-ii-iii.markdown) — Solved
+- [17.1.4. Theorem (Burnside–Wielandt). (iii) ⇒ (i).](ch06/s17/GTM062-ch06-s17-verify-17-1-4-iii-i.markdown) — Solved
+- [17.1.4. Theorem (Burnside–Wielandt). (iv) ⇒ (iii).](ch06/s17/GTM062-ch06-s17-verify-17-1-4-iv-iii.markdown) — Solved
+- [17.1.7. Theorem (Frattini).](ch06/s17/GTM062-ch06-s17-verify-17-1-7.markdown) — Solved
+- [17.1.8. The Frattini Lemma.](ch06/s17/GTM062-ch06-s17-verify-17-1-8.markdown) — Solved
+- [17.2.1. Lemma.](ch06/s17/GTM062-ch06-s17-verify-17-2-1.markdown) — Solved
+- [17.2.2. Theorem. (i) Central series with cyclic factors.](ch06/s17/GTM062-ch06-s17-verify-17-2-2-cyclic-factors.markdown) — Solved
+- [17.2.2. Theorem. (ii)](ch06/s17/GTM062-ch06-s17-verify-17-2-2-ii.markdown) — Solved
+- [17.2.2. Theorem. (i) A torsion-free subgroup of finite index.](ch06/s17/GTM062-ch06-s17-verify-17-2-2-torsion-free-index.markdown) — Solved
+- [17.2.5. Theorem. (i) Formula (3).](ch06/s17/GTM062-ch06-s17-verify-17-2-5-binomial.markdown) — Solved
+- [17.2.5. Theorem. (iii) Collecting the product.](ch06/s17/GTM062-ch06-s17-verify-17-2-5-collection.markdown) — Solved
+- [17.2.5. Theorem. (ii) Common fixed vectors and the invariant flag.](ch06/s17/GTM062-ch06-s17-verify-17-2-5-common-fixed-vector.markdown) — Solved
+- [17.2.5. Theorem. (iii) Polynomial coordinates of the commutators.](ch06/s17/GTM062-ch06-s17-verify-17-2-5-commutator-coordinates.markdown) — Solved
+- [17.2.5. Theorem. (ii) Clearing the denominators.](ch06/s17/GTM062-ch06-s17-verify-17-2-5-denominators.markdown) — Solved
+- [17.2.5. Theorem. (iv) The finitely generated additive subgroup H.](ch06/s17/GTM062-ch06-s17-verify-17-2-5-lattice.markdown) — Solved
+- [17.2.5. Theorem. (iv) Formula (5) and lesser monomials.](ch06/s17/GTM062-ch06-s17-verify-17-2-5-monomials.markdown) — Solved
+- [17.2.5. Theorem. (iv) Formulas (7) and (8).](ch06/s17/GTM062-ch06-s17-verify-17-2-5-polynomial-matrix.markdown) — Solved
+- [17.2.5. Theorem. (iv) Formula (6), faithfulness and the inverse map.](ch06/s17/GTM062-ch06-s17-verify-17-2-5-representation.markdown) — Solved
+- [17.2.5. Theorem. (iv) Translation of polynomial functions.](ch06/s17/GTM062-ch06-s17-verify-17-2-5-translation.markdown) — Solved
+- [17.2.5. Theorem. (i) Formulas (1) and (2).](ch06/s17/GTM062-ch06-s17-verify-17-2-5-triangular-formulas.markdown) — Solved
+- [17.2.5. Theorem. (ii) Reduction to unipotent matrices.](ch06/s17/GTM062-ch06-s17-verify-17-2-5-unipotent-reduction.markdown) — Solved
+- [17.2.5. Theorem.](ch06/s17/GTM062-ch06-s17-verify-17-2-5.markdown) — Solved
+- [17.3.1. Theorem. Minimality and divisibility of the radical closure.](ch06/s17/GTM062-ch06-s17-verify-17-3-1-divisible-closure.markdown) — Solved
+- [17.3.1. Theorem. (i) Exponent bounds for BA_i/BA_{i+1}.](ch06/s17/GTM062-ch06-s17-verify-17-3-1-exponents.markdown) — Solved
+- [17.3.1. Theorem. (ii) Higher centers of the radical closure.](ch06/s17/GTM062-ch06-s17-verify-17-3-1-higher-centers.markdown) — Solved
+- [17.3.1. Theorem. (i) Radical closure and the finite-index criterion.](ch06/s17/GTM062-ch06-s17-verify-17-3-1-radical.markdown) — Solved
+- [17.3.1. Theorem. (i) The series BA_i and its abelian factors.](ch06/s17/GTM062-ch06-s17-verify-17-3-1-subnormal-series.markdown) — Solved
+- [17.3.2. Theorem (A. I. Mal'cev). (ii) Finitely generated case.](ch06/s17/GTM062-ch06-s17-verify-17-3-2-finite-existence.markdown) — Solved
+- [17.3.2. Theorem (A. I. Mal'cev). Formula (10).](ch06/s17/GTM062-ch06-s17-verify-17-3-2-formula-10.markdown) — Solved
+- [17.3.2. Theorem (A. I. Mal'cev). Formula (9).](ch06/s17/GTM062-ch06-s17-verify-17-3-2-formula-9.markdown) — Solved
+- [17.3.2. Theorem (A. I. Mal'cev). (ii) Arbitrary rank.](ch06/s17/GTM062-ch06-s17-verify-17-3-2-general-existence.markdown) — Solved
+- [17.3.2. Theorem (A. I. Mal'cev). (i) Uniqueness.](ch06/s17/GTM062-ch06-s17-verify-17-3-2-uniqueness.markdown) — Solved
+- [Torsion elements of a divisible nilpotent group are central.](ch06/s17/GTM062-ch06-s17-verify-divisible-torsion-center.markdown) — Solved
+- [Nilpotency of wreath products of finite p-groups and q-groups.](ch06/s17/GTM062-ch06-s17-verify-finite-wreath-nilpotency.markdown) — Solved
+- [Faithfulness of the induced block representation.](ch06/s17/GTM062-ch06-s17-verify-induced-block-representation.markdown) — Solved
+- [17.1.2. Exercise. Infinite p-group with trivial center.](ch06/s17/GTM062-ch06-s17-verify-infinite-p-wreath.markdown) — Solved
+- [Embedding finitely generated nilpotent groups in SL_n(Z).](ch06/s17/GTM062-ch06-s17-verify-integral-special-linear-embedding.markdown) — Solved
+- [Integral unitriangular groups as finitely generated torsion-free nilpotent groups.](ch06/s17/GTM062-ch06-s17-verify-integral-unitriangular-examples.markdown) — Solved
+- [Existence and uniqueness of Mal'cev coordinates.](ch06/s17/GTM062-ch06-s17-verify-malcev-coordinates.markdown) — Solved
+- [Powers in UT_n(K) over a field of characteristic zero.](ch06/s17/GTM062-ch06-s17-verify-unitriangular-field-powers.markdown) — Solved
+- [18.1.1. Exercise.](ch06/s18/GTM062-ch06-s18-ex18-1-1.markdown) — Solved
+- [18.2.3. Exercise.](ch06/s18/GTM062-ch06-s18-ex18-2-3.markdown) — Solved
+- [18.1.2. Theorem. (i) Finite generation of [A,B].](ch06/s18/GTM062-ch06-s18-verify-18-1-2-commutator.markdown) — Solved
+- [18.1.2. Theorem. (ii) (B. I. Plotkin)](ch06/s18/GTM062-ch06-s18-verify-18-1-2-ii.markdown) — Solved
+- [18.1.2. Theorem. (i) Products of normal polycyclic subgroups.](ch06/s18/GTM062-ch06-s18-verify-18-1-2-polycyclic-product.markdown) — Solved
+- [18.1.3. Theorem (D. H. McLain). Series (1).](ch06/s18/GTM062-ch06-s18-verify-18-1-3-series.markdown) — Solved
+- [18.1.3. Theorem (D. H. McLain).](ch06/s18/GTM062-ch06-s18-verify-18-1-3.markdown) — Solved
+- [18.2.1. Theorem (B. I. Plotkin). The normalizer argument.](ch06/s18/GTM062-ch06-s18-verify-18-2-1-normalizer.markdown) — Solved
+- [18.2.1. Theorem (B. I. Plotkin). Maximal locally nilpotent subgroups.](ch06/s18/GTM062-ch06-s18-verify-18-2-1-zorn.markdown) — Solved
+- [18.2.2. Example (M. I. Kargapolov). The first uncountable ordinal.](ch06/s18/GTM062-ch06-s18-verify-18-2-2-countability.markdown) — Solved
+- [18.2.2. Example (M. I. Kargapolov). Local finiteness and cardinality.](ch06/s18/GTM062-ch06-s18-verify-18-2-2-local-finiteness.markdown) — Solved
+- [18.2.2. Example (M. I. Kargapolov). Construction of the chain H_μ.](ch06/s18/GTM062-ch06-s18-verify-18-2-2-normalizer-chain.markdown) — Solved
+- [18.2.2. Example (M. I. Kargapolov). The finite-support contradiction.](ch06/s18/GTM062-ch06-s18-verify-18-2-2-support.markdown) — Solved
+- [18.3.1. Example (K. Weston). The automorphisms φ_p.](ch06/s18/GTM062-ch06-s18-verify-18-3-1-automorphisms.markdown) — Solved
+- [18.3.1. Example (K. Weston). The commutator subgroup.](ch06/s18/GTM062-ch06-s18-verify-18-3-1-derived.markdown) — Solved
+- [18.3.1. Example (K. Weston). The Engel law and exponent four.](ch06/s18/GTM062-ch06-s18-verify-18-3-1-engel.markdown) — Solved
+- [18.3.2. Example (E. S. Golod). The group 1+A.](ch06/s18/GTM062-ch06-s18-verify-18-3-2-algebra-group.markdown) — Solved
+- [18.3.2. Example (E. S. Golod). Non-nilpotence and the Engel counterexample.](ch06/s18/GTM062-ch06-s18-verify-18-3-2-non-nilpotence.markdown) — Solved
+- [18.3.2. Example (E. S. Golod). Nilpotence of the smaller generated subgroups.](ch06/s18/GTM062-ch06-s18-verify-18-3-2-subgroups.markdown) — Solved
+- [Nilpotency and the bounded Engel condition.](ch06/s18/GTM062-ch06-s18-verify-bounded-engel-inclusion.markdown) — Solved
+- [Every locally nilpotent group is an Engel group.](ch06/s18/GTM062-ch06-s18-verify-local-engel.markdown) — Solved
+- [Locally nilpotent groups that are not nilpotent.](ch06/s18/GTM062-ch06-s18-verify-local-nilpotence-examples.markdown) — Solved
+- [Subnormality and the normalizer condition.](ch06/s18/GTM062-ch06-s18-verify-normalizer-condition.markdown) — Solved
+- [19.1.2. Exercise.](ch07/s19/GTM062-ch07-s19-ex19-1-2.markdown) — Solved
+- [19.1.3. Exercise.](ch07/s19/GTM062-ch07-s19-ex19-1-3.markdown) — Solved
+- [19.1.4. Exercise.](ch07/s19/GTM062-ch07-s19-ex19-1-4.markdown) — Solved
+- [19.1.5. Exercise.](ch07/s19/GTM062-ch07-s19-ex19-1-5.markdown) — Solved
+- [19.1.6. Exercise.](ch07/s19/GTM062-ch07-s19-ex19-1-6.markdown) — Solved
+- [19.1.7. Exercise.](ch07/s19/GTM062-ch07-s19-ex19-1-7.markdown) — Solved
+- [19.2.1. Exercise.](ch07/s19/GTM062-ch07-s19-ex19-2-1.markdown) — Solved
+- [19.2.2. Exercise.](ch07/s19/GTM062-ch07-s19-ex19-2-2.markdown) — Solved
+- [19.2.4. Exercise.](ch07/s19/GTM062-ch07-s19-ex19-2-4.markdown) — Solved
+- [19.3.1. Exercise.](ch07/s19/GTM062-ch07-s19-ex19-3-1.markdown) — Solved
+- [19.3.3. Exercise.](ch07/s19/GTM062-ch07-s19-ex19-3-3.markdown) — Solved
+- [19.3.4. Exercise.](ch07/s19/GTM062-ch07-s19-ex19-3-4.markdown) — Solved
+- [19.1.1. Theorem. (iii) ⇒ (ii) ⇒ (i).](ch07/s19/GTM062-ch07-s19-verify-19-1-1-series.markdown) — Solved
+- [19.1.1. Theorem.](ch07/s19/GTM062-ch07-s19-verify-19-1-1.markdown) — Solved
+- [19.2.3. Theorem.](ch07/s19/GTM062-ch07-s19-verify-19-2-3.markdown) — Solved
+- [19.2.5. Theorem. Centralizers of the cyclic factors.](ch07/s19/GTM062-ch07-s19-verify-19-2-5-centralizers.markdown) — Solved
+- [19.2.5. Theorem.](ch07/s19/GTM062-ch07-s19-verify-19-2-5.markdown) — Solved
+- [19.2.6. Theorem. The normal subgroup of order p in the quotient.](ch07/s19/GTM062-ch07-s19-verify-19-2-6-prime-subgroup.markdown) — Solved
+- [19.2.6. Theorem.](ch07/s19/GTM062-ch07-s19-verify-19-2-6.markdown) — Solved
+- [19.3.2. Theorem (S. N. Černikov). The abelian case.](ch07/s19/GTM062-ch07-s19-verify-19-3-2-abelian.markdown) — Solved
+- [19.3.2. Theorem (S. N. Černikov). Centrality of the last derived subgroup.](ch07/s19/GTM062-ch07-s19-verify-19-3-2-centrality.markdown) — Solved
+- [19.3.2. Theorem (S. N. Černikov). The conclusion that H is abelian.](ch07/s19/GTM062-ch07-s19-verify-19-3-2-conclusion.markdown) — Solved
+- [19.3.2. Theorem (S. N. Černikov). The characteristic subgroup of finite index.](ch07/s19/GTM062-ch07-s19-verify-19-3-2-finite-index.markdown) — Solved
+- [19.3.2. Theorem (S. N. Černikov). Nilpotence of H.](ch07/s19/GTM062-ch07-s19-verify-19-3-2-nilpotence.markdown) — Solved
+- [Finitely generated nilpotent groups are supersoluble.](ch07/s19/GTM062-ch07-s19-verify-finitely-generated-nilpotent-supersoluble.markdown) — Solved
+- [Baer's maximal problem.](ch07/s19/GTM062-ch07-s19-verify-maximal-problem.markdown) — Solved
+- [The minimal condition implies periodicity.](ch07/s19/GTM062-ch07-s19-verify-minimal-periodic.markdown) — Solved
+- [Černikov's minimal problem.](ch07/s19/GTM062-ch07-s19-verify-minimal-problem.markdown) — Solved
+- [Solubility and finite generation properties of polycyclic groups.](ch07/s19/GTM062-ch07-s19-verify-polycyclic-subgroups.markdown) — Solved
+- [Automorphisms of a finite direct product of quasicyclic p-groups.](ch07/s19/GTM062-ch07-s19-verify-quasicyclic-automorphisms.markdown) — Solved
+- [Soluble groups of bounded length form a variety.](ch07/s19/GTM062-ch07-s19-verify-soluble-variety.markdown) — Solved
+- [20.1.2. Exercise.](ch07/s20/GTM062-ch07-s20-ex20-1-2.markdown) — Solved
+- [20.1.3. Exercise.](ch07/s20/GTM062-ch07-s20-ex20-1-3.markdown) — Solved
+- [20.2.4. Exercise (part-generalization of Maschke's theorem).](ch07/s20/GTM062-ch07-s20-ex20-2-4.markdown) — Solved
+- [20.2.5. Exercise.](ch07/s20/GTM062-ch07-s20-ex20-2-5.markdown) — Solved
+- [20.2.8. Exercise.](ch07/s20/GTM062-ch07-s20-ex20-2-8.markdown) — Solved
+- [20.3.2. Exercise.](ch07/s20/GTM062-ch07-s20-ex20-3-2.markdown) — Solved
+- [20.1.1. Theorem (P. Hall). (iii) The intersection calculation.](ch07/s20/GTM062-ch07-s20-verify-20-1-1-containment.markdown) — Solved
+- [20.1.1. Theorem (P. Hall). The case p divides k.](ch07/s20/GTM062-ch07-s20-verify-20-1-1-normal-p.markdown) — Solved
+- [20.1.1. Theorem (P. Hall). The normalizer reduction.](ch07/s20/GTM062-ch07-s20-verify-20-1-1-normalizer.markdown) — Solved
+- [20.1.1. Theorem (P. Hall).](ch07/s20/GTM062-ch07-s20-verify-20-1-1.markdown) — Solved
+- [20.1.4. Theorem (Carter). Conjugacy.](ch07/s20/GTM062-ch07-s20-verify-20-1-4-conjugacy.markdown) — Solved
+- [20.1.4. Theorem (Carter). The structure of the normalizer of Q.](ch07/s20/GTM062-ch07-s20-verify-20-1-4-direct-product.markdown) — Solved
+- [20.1.4. Theorem (Carter). Existence.](ch07/s20/GTM062-ch07-s20-verify-20-1-4-existence.markdown) — Solved
+- [20.1.4. Theorem (Carter). Carter subgroups in the quotient.](ch07/s20/GTM062-ch07-s20-verify-20-1-4-quotient.markdown) — Solved
+- [20.2.1. Example. The conjugation representation.](ch07/s20/GTM062-ch07-s20-verify-20-2-1-conjugation.markdown) — Solved
+- [20.2.1. Example. The vector space structure on A.](ch07/s20/GTM062-ch07-s20-verify-20-2-1-vector-space.markdown) — Solved
+- [20.2.2. Theorem (Maschke). Linearity and equivariance of the average.](ch07/s20/GTM062-ch07-s20-verify-20-2-2-averaging.markdown) — Solved
+- [20.2.2. Theorem (Maschke). The invariant complement.](ch07/s20/GTM062-ch07-s20-verify-20-2-2-complement.markdown) — Solved
+- [20.2.3. Example.](ch07/s20/GTM062-ch07-s20-verify-20-2-3.markdown) — Solved
+- [20.2.6. Theorem (Schur). (i) Elementary abelian kernel.](ch07/s20/GTM062-ch07-s20-verify-20-2-6-elementary.markdown) — Solved
+- [20.2.6. Theorem (Schur). (ii) General case.](ch07/s20/GTM062-ch07-s20-verify-20-2-6-general.markdown) — Solved
+- [20.2.6. Theorem (Schur). The isomorphism W/C → G.](ch07/s20/GTM062-ch07-s20-verify-20-2-6-quotient.markdown) — Solved
+- [20.2.7. Lemma. Constructing a complement from irreducible summands.](ch07/s20/GTM062-ch07-s20-verify-20-2-7-complement.markdown) — Solved
+- [20.2.7. Lemma. Existence of an irreducible invariant subspace.](ch07/s20/GTM062-ch07-s20-verify-20-2-7-irreducibles.markdown) — Solved
+- [20.2.9. Lemma.](ch07/s20/GTM062-ch07-s20-verify-20-2-9.markdown) — Solved
+- [20.3.1. Theorem (Huppert). (i)](ch07/s20/GTM062-ch07-s20-verify-20-3-1-case-i.markdown) — Solved
+- [20.3.1. Theorem (Huppert). (ii)](ch07/s20/GTM062-ch07-s20-verify-20-3-1-case-ii.markdown) — Solved
+- [20.3.1. Theorem (Huppert). Central case.](ch07/s20/GTM062-ch07-s20-verify-20-3-1-central.markdown) — Solved
+- [20.3.1. Theorem (Huppert). Noncentral case.](ch07/s20/GTM062-ch07-s20-verify-20-3-1-commutators.markdown) — Solved
+- [20.3.1. Theorem (Huppert). Minimal normal subgroup.](ch07/s20/GTM062-ch07-s20-verify-20-3-1-elementary-abelian.markdown) — Solved
+- [20.3.1. Theorem (Huppert). The subgroup B.](ch07/s20/GTM062-ch07-s20-verify-20-3-1-exponent.markdown) — Solved
+- [20.3.1. Theorem (Huppert). Necessity.](ch07/s20/GTM062-ch07-s20-verify-20-3-1-necessity.markdown) — Solved
+- [20.3.1. Theorem (Huppert). Sufficiency.](ch07/s20/GTM062-ch07-s20-verify-20-3-1-solubility.markdown) — Solved
+- [20.3.1. Theorem (Huppert).](ch07/s20/GTM062-ch07-s20-verify-20-3-1.markdown) — Solved
+- [Linear representations and change of basis.](ch07/s20/GTM062-ch07-s20-verify-matrix-representation-basis.markdown) — Solved
+- [Conjugacy of complements of a normal Hall subgroup.](ch07/s20/GTM062-ch07-s20-verify-schur-complement-conjugacy.markdown) — Solved
+- [Sylow bases of finite soluble groups. Conjugacy.](ch07/s20/GTM062-ch07-s20-verify-sylow-basis-conjugacy.markdown) — Solved
+- [Equivalence of the two Sylow basis conditions for finite groups.](ch07/s20/GTM062-ch07-s20-verify-sylow-basis-equivalence.markdown) — Solved
+- [Sylow bases of finite soluble groups. Existence and extension.](ch07/s20/GTM062-ch07-s20-verify-sylow-basis-existence.markdown) — Solved
+- [21.1.6. Exercise.](ch07/s21/GTM062-ch07-s21-ex21-1-6.markdown) — Solved
+- [21.1.7. Exercise.](ch07/s21/GTM062-ch07-s21-ex21-1-7.markdown) — Solved
+- [21.3.3. Exercise.](ch07/s21/GTM062-ch07-s21-ex21-3-3.markdown) — Solved
+- [21.3.4. Exercise.](ch07/s21/GTM062-ch07-s21-ex21-3-4.markdown) — Solved
+- [21.3.5. Question ([25]).](ch07/s21/GTM062-ch07-s21-question-21-3-5.markdown) — Partial
+- [21.1.1. Theorem (Clifford).](ch07/s21/GTM062-ch07-s21-verify-21-1-1.markdown) — Solved
+- [21.1.2. Lemma.](ch07/s21/GTM062-ch07-s21-verify-21-1-2.markdown) — Solved
+- [21.1.3. Lemma.](ch07/s21/GTM062-ch07-s21-verify-21-1-3.markdown) — Solved
+- [21.1.4. Lemma.](ch07/s21/GTM062-ch07-s21-verify-21-1-4.markdown) — Solved
+- [21.1.5. Theorem (Kolchin–Mal'cev). Centralizers of (1).](ch07/s21/GTM062-ch07-s21-verify-21-1-5-centralizers.markdown) — Solved
+- [21.1.5. Theorem (Kolchin–Mal'cev). (i)](ch07/s21/GTM062-ch07-s21-verify-21-1-5-i.markdown) — Solved
+- [21.1.5. Theorem (Kolchin–Mal'cev). (ii)](ch07/s21/GTM062-ch07-s21-verify-21-1-5-ii.markdown) — Solved
+- [21.1.5. Theorem (Kolchin–Mal'cev). (iii)](ch07/s21/GTM062-ch07-s21-verify-21-1-5-iii.markdown) — Solved
+- [21.1.5. Theorem (Kolchin–Mal'cev). Equality R = Z.](ch07/s21/GTM062-ch07-s21-verify-21-1-5-r-equals-z.markdown) — Solved
+- [21.1.5. Theorem (Kolchin–Mal'cev).](ch07/s21/GTM062-ch07-s21-verify-21-1-5.markdown) — Solved
+- [21.2.1. Theorem (Mal'cev). Algebraic integers and diagonal entries.](ch07/s21/GTM062-ch07-s21-verify-21-2-1-denominators.markdown) — Solved
+- [21.2.1. Theorem (Mal'cev). The factors of C.](ch07/s21/GTM062-ch07-s21-verify-21-2-1-superdiagonals.markdown) — Solved
+- [21.2.1. Theorem (Mal'cev).](ch07/s21/GTM062-ch07-s21-verify-21-2-1.markdown) — Solved
+- [21.2.2. Theorem.](ch07/s21/GTM062-ch07-s21-verify-21-2-2.markdown) — Solved
+- [21.2.3. Theorem.](ch07/s21/GTM062-ch07-s21-verify-21-2-3.markdown) — Solved
+- [21.3.1. Lemma. Finite generation and torsion.](ch07/s21/GTM062-ch07-s21-verify-21-3-1-finite-rank.markdown) — Solved
+- [21.3.1. Lemma. The ideal powers.](ch07/s21/GTM062-ch07-s21-verify-21-3-1-ideal.markdown) — Solved
+- [21.3.1. Lemma. Invariance and faithfulness.](ch07/s21/GTM062-ch07-s21-verify-21-3-1-invariance.markdown) — Solved
+- [21.3.1. Lemma. Unitriangular action of N.](ch07/s21/GTM062-ch07-s21-verify-21-3-1-unitriangular.markdown) — Solved
+- [21.3.1. Lemma.](ch07/s21/GTM062-ch07-s21-verify-21-3-1.markdown) — Solved
+- [21.3.2. Theorem (Ju. I. Merzljakov). (iv) Equations (5) and (6).](ch07/s21/GTM062-ch07-s21-verify-21-3-2-action-6.markdown) — Solved
+- [21.3.2. Theorem (Ju. I. Merzljakov). (i) The subgroups M and N.](ch07/s21/GTM062-ch07-s21-verify-21-3-2-characteristic.markdown) — Solved
+- [21.3.2. Theorem (Ju. I. Merzljakov). (i) Nilpotency of T′.](ch07/s21/GTM062-ch07-s21-verify-21-3-2-derived-nilpotent.markdown) — Solved
+- [21.3.2. Theorem (Ju. I. Merzljakov). (iii) Equation (4).](ch07/s21/GTM062-ch07-s21-verify-21-3-2-equation-4.markdown) — Solved
+- [21.3.2. Theorem (Ju. I. Merzljakov). (iii) Finite index.](ch07/s21/GTM062-ch07-s21-verify-21-3-2-finite-index.markdown) — Solved
+- [21.3.2. Theorem (Ju. I. Merzljakov). (i) Existence and uniqueness.](ch07/s21/GTM062-ch07-s21-verify-21-3-2-fitting.markdown) — Solved
+- [21.3.2. Theorem (Ju. I. Merzljakov). (iv) The monomorphism of Γ.](ch07/s21/GTM062-ch07-s21-verify-21-3-2-gamma.markdown) — Solved
+- [21.3.2. Theorem (Ju. I. Merzljakov). (ii)](ch07/s21/GTM062-ch07-s21-verify-21-3-2-ii.markdown) — Solved
+- [21.3.2. Theorem (Ju. I. Merzljakov). (iii) Periodicity.](ch07/s21/GTM062-ch07-s21-verify-21-3-2-periodic.markdown) — Solved
+- [21.3.2. Theorem (Ju. I. Merzljakov). (ii) Representation of ΦM.](ch07/s21/GTM062-ch07-s21-verify-21-3-2-phi.markdown) — Solved
+- [21.3.2. Theorem (Ju. I. Merzljakov). (iv) Reduction to automorphisms.](ch07/s21/GTM062-ch07-s21-verify-21-3-2-reduction.markdown) — Solved
+- [21.3.2. Theorem (Ju. I. Merzljakov). (i) The normal series.](ch07/s21/GTM062-ch07-s21-verify-21-3-2-series.markdown) — Solved
+- [21.3.2. Theorem (Ju. I. Merzljakov). (i) The subgroup T.](ch07/s21/GTM062-ch07-s21-verify-21-3-2-triangular.markdown) — Solved
+- [21.3.2. Theorem (Ju. I. Merzljakov). (iv) The wreath product in (6).](ch07/s21/GTM062-ch07-s21-verify-21-3-2-wreath.markdown) — Solved
+- [21.3.2. Theorem (Ju. I. Merzljakov).](ch07/s21/GTM062-ch07-s21-verify-21-3-2.markdown) — Solved
+- [21.3. Equation (3).](ch07/s21/GTM062-ch07-s21-verify-holomorph-action-3.markdown) — Solved
+- [21.1. Exercise 24.3.2 applied directly.](ch07/s21/GTM062-ch07-s21-verify-local-abelian-subgroups.markdown) — Solved
+- [§21. Soluble Matrix Groups. Permutation matrices.](ch07/s21/GTM062-ch07-s21-verify-permutation-matrices.markdown) — Solved
+- [21.3. Zariski-closed groups and automorphisms.](ch07/s21/GTM062-ch07-s21-verify-zariski-normalizer.markdown) — Solved
+- [22.1.1. Exercise.](ch07/s22/GTM062-ch07-s22-ex22-1-1.markdown) — Solved
+- [22.1.2. Exercise.](ch07/s22/GTM062-ch07-s22-ex22-1-2.markdown) — Solved
+- [22.1.3. Exercise.](ch07/s22/GTM062-ch07-s22-ex22-1-3.markdown) — Solved
+- [22.1.4. Exercise.](ch07/s22/GTM062-ch07-s22-ex22-1-4.markdown) — Solved
+- [22.3.3. Exercise.](ch07/s22/GTM062-ch07-s22-ex22-3-3.markdown) — Solved
+- [22.2.1. Example. Properties (i)–(iii).](ch07/s22/GTM062-ch07-s22-verify-22-2-1-chain.markdown) — Solved
+- [22.2.1. Example. Property (iv) and the factors.](ch07/s22/GTM062-ch07-s22-verify-22-2-1-jumps.markdown) — Solved
+- [22.2.1. Example.](ch07/s22/GTM062-ch07-s22-verify-22-2-1.markdown) — Solved
+- [22.2.2. Example. Central H.](ch07/s22/GTM062-ch07-s22-verify-22-2-2-central-quotient.markdown) — Solved
+- [22.2.2. Example. The groups Gₙ.](ch07/s22/GTM062-ch07-s22-verify-22-2-2-congruence-groups.markdown) — Solved
+- [22.2.2. Example. The congruence problem for SL₂(k).](ch07/s22/GTM062-ch07-s22-verify-22-2-2-congruence-problem.markdown) — Solved
+- [22.2.2. Example. Equation (2′).](ch07/s22/GTM062-ch07-s22-verify-22-2-2-equation-2-prime.markdown) — Solved
+- [22.2.2. Example. Free subgroups.](ch07/s22/GTM062-ch07-s22-verify-22-2-2-free.markdown) — Solved
+- [22.2.2. Example. (i)](ch07/s22/GTM062-ch07-s22-verify-22-2-2-i.markdown) — Solved
+- [22.2.2. Example. (ii)](ch07/s22/GTM062-ch07-s22-verify-22-2-2-ii.markdown) — Solved
+- [22.2.2. Example. (iii)](ch07/s22/GTM062-ch07-s22-verify-22-2-2-iii.markdown) — Solved
+- [22.2.2. Example. Failure of subgroup inheritance.](ch07/s22/GTM062-ch07-s22-verify-22-2-2-inheritance.markdown) — Solved
+- [22.2.2. Example. (iv) Equation (2).](ch07/s22/GTM062-ch07-s22-verify-22-2-2-iv.markdown) — Solved
+- [22.2.2. Example. Congruence subgroups over Qπ.](ch07/s22/GTM062-ch07-s22-verify-22-2-2-localization.markdown) — Solved
+- [22.2.2. Example. Consequence of (1).](ch07/s22/GTM062-ch07-s22-verify-22-2-2-remak.markdown) — Solved
+- [22.2.2. Example.](ch07/s22/GTM062-ch07-s22-verify-22-2-2.markdown) — Solved
+- [22.3.1. Theorem (O. Ju. Šmidt). Coset products.](ch07/s22/GTM062-ch07-s22-verify-22-3-1-products.markdown) — Solved
+- [22.3.1. Theorem (O. Ju. Šmidt).](ch07/s22/GTM062-ch07-s22-verify-22-3-1.markdown) — Solved
+- [22.3.2. Theorem (A. I. Mal'cev). Axioms (1)–(6).](ch07/s22/GTM062-ch07-s22-verify-22-3-2-axioms.markdown) — Solved
+- [22.3.2. Theorem (A. I. Mal'cev). Converse construction.](ch07/s22/GTM062-ch07-s22-verify-22-3-2-converse.markdown) — Solved
+- [22.3.2. Theorem (A. I. Mal'cev). Mutual inversion.](ch07/s22/GTM062-ch07-s22-verify-22-3-2-inverse.markdown) — Solved
+- [22.3.2. Theorem (A. I. Mal'cev). Recovery of Aᵧ.](ch07/s22/GTM062-ch07-s22-verify-22-3-2-recovery.markdown) — Solved
+- [22.3.2. Theorem (A. I. Mal'cev). Refinement formulae.](ch07/s22/GTM062-ch07-s22-verify-22-3-2-refinements.markdown) — Solved
+- [22.3.2. Theorem (A. I. Mal'cev). The formulae for SN, SI and Z.](ch07/s22/GTM062-ch07-s22-verify-22-3-2-sn-formula.markdown) — Solved
+- [22.3.2. Theorem (A. I. Mal'cev). Formula (10).](ch07/s22/GTM062-ch07-s22-verify-22-3-2-three-member.markdown) — Solved
+- [22.3.2. Theorem (A. I. Mal'cev). Formulae (7)–(9).](ch07/s22/GTM062-ch07-s22-verify-22-3-2-translations.markdown) — Solved
+- [22.3.2. Theorem (A. I. Mal'cev).](ch07/s22/GTM062-ch07-s22-verify-22-3-2.markdown) — Solved
+- [22.3.4. Theorem (S. N. Černikov).](ch07/s22/GTM062-ch07-s22-verify-22-3-4.markdown) — Solved
+- [22.1. Central systems.](ch07/s22/GTM062-ch07-s22-verify-central-system.markdown) — Solved
+- [22.1. Free groups in Z.](ch07/s22/GTM062-ch07-s22-verify-free-groups.markdown) — Solved
+- [22.3. Local coverings.](ch07/s22/GTM062-ch07-s22-verify-local-coverings.markdown) — Solved
+- [22.3. The local theorem for abelianness and finiteness.](ch07/s22/GTM062-ch07-s22-verify-local-examples.markdown) — Solved
+- [22.3. Failure of the local theorem for SN*, SI*, ZA, ZD and N.](ch07/s22/GTM062-ch07-s22-verify-local-failures.markdown) — Solved
+- [22.3. Locally finite and periodic groups.](ch07/s22/GTM062-ch07-s22-verify-periodic.markdown) — Solved
+- [22.3. Subgroup inheritance of SN, SI and Z.](ch07/s22/GTM062-ch07-s22-verify-subgroup-inheritance.markdown) — Solved
+- [22.1. Subnormal systems. Condition (iv).](ch07/s22/GTM062-ch07-s22-verify-subnormal-system.markdown) — Solved
+- [22.1. Well-ordered upwards and downwards.](ch07/s22/GTM062-ch07-s22-verify-well-ordering.markdown) — Solved
+- [23.1.1. Exercise.](ch08/s23/GTM062-ch08-s23-ex23-1-1.markdown) — Solved
+- [23.1.2. Exercise.](ch08/s23/GTM062-ch08-s23-ex23-1-2.markdown) — Solved
+- [23.2.1. Exercise.](ch08/s23/GTM062-ch08-s23-ex23-2-1.markdown) — Solved
+- [23.1.3. Theorem. The nilpotency bound.](ch08/s23/GTM062-ch08-s23-verify-23-1-3-bound.markdown) — Solved
+- [23.1.3. Theorem. Ordering and inversion reduction.](ch08/s23/GTM062-ch08-s23-verify-23-1-3-inversions.markdown) — Solved
+- [23.1.3. Theorem. Generating commutators and weights.](ch08/s23/GTM062-ch08-s23-verify-23-1-3-weights.markdown) — Solved
+- [23.1.3. Theorem.](ch08/s23/GTM062-ch08-s23-verify-23-1-3.markdown) — Solved
+- [23.1.4. Theorem. (i)](ch08/s23/GTM062-ch08-s23-verify-23-1-4-i.markdown) — Solved
+- [23.1.4. Theorem. (ii)](ch08/s23/GTM062-ch08-s23-verify-23-1-4-ii.markdown) — Solved
+- [23.1.4. Theorem.](ch08/s23/GTM062-ch08-s23-verify-23-1-4.markdown) — Solved
+- [23.2.2. Theorem (E. S. Golod-I. R. Šafarevič). (i)](ch08/s23/GTM062-ch08-s23-verify-23-2-2-i.markdown) — Solved
+- [23.2.2. Theorem (E. S. Golod-I. R. Šafarevič). (ii)](ch08/s23/GTM062-ch08-s23-verify-23-2-2-ii.markdown) — Solved
+- [23.2.2. Theorem (E. S. Golod-I. R. Šafarevič). (iii)](ch08/s23/GTM062-ch08-s23-verify-23-2-2-iii.markdown) — Solved
+- [23.2.2. Theorem (E. S. Golod-I. R. Šafarevič). Inclusion (3).](ch08/s23/GTM062-ch08-s23-verify-23-2-2-inclusion-3.markdown) — Solved
+- [23.2.2. Theorem (E. S. Golod-I. R. Šafarevič).](ch08/s23/GTM062-ch08-s23-verify-23-2-2.markdown) — Solved
+- [23.2.3. Example.](ch08/s23/GTM062-ch08-s23-verify-23-2-3.markdown) — Solved
+- [23.2.4. Example.](ch08/s23/GTM062-ch08-s23-verify-23-2-4.markdown) — Solved
+- [23.2.5. Example.](ch08/s23/GTM062-ch08-s23-verify-23-2-5.markdown) — Solved
+- [23.1. The Lie algebra associated with A.](ch08/s23/GTM062-ch08-s23-verify-associated-lie-algebra.markdown) — Solved
+- [23.1. Bimodules and annihilators.](ch08/s23/GTM062-ch08-s23-verify-bimodule-annihilator.markdown) — Solved
+- [23.1. Triangular matrices with constant diagonal.](ch08/s23/GTM062-ch08-s23-verify-constant-diagonal.markdown) — Solved
+- [23.1. The enveloping algebra of L.](ch08/s23/GTM062-ch08-s23-verify-envelope.markdown) — Solved
+- [23.2. Finite-dimensional nilalgebras.](ch08/s23/GTM062-ch08-s23-verify-finite-dimensional-nil.markdown) — Solved
+- [23.2. The inverse series σ⁻¹.](ch08/s23/GTM062-ch08-s23-verify-formal-inverse.markdown) — Solved
+- [23.2. The homogeneous decomposition of F.](ch08/s23/GTM062-ch08-s23-verify-free-algebra-grading.markdown) — Solved
+- [23.1. Lie algebra identities.](ch08/s23/GTM062-ch08-s23-verify-lie-identities.markdown) — Solved
+- [23.1. Passage from an associative algebra to its Lie algebra.](ch08/s23/GTM062-ch08-s23-verify-nilpotency-transfer.markdown) — Solved
+- [23.2. The homogeneous decomposition of F/I.](ch08/s23/GTM062-ch08-s23-verify-quotient-grading.markdown) — Solved
+- [23.1. Nilpotency of strictly upper triangular matrices.](ch08/s23/GTM062-ch08-s23-verify-strictly-triangular.markdown) — Solved
+- [23.1. Direct sum of monogenic nilpotent algebras.](ch08/s23/GTM062-ch08-s23-verify-unbounded-direct-sum.markdown) — Solved
+- [24.2.1. Exercise.](ch08/s24/GTM062-ch08-s24-ex24-2-1.markdown) — Solved
+- [24.3.2. Exercise.](ch08/s24/GTM062-ch08-s24-ex24-3-2.markdown) — Solved
+- [24.3.1. Theorem. The atomic cases of (1′).](ch08/s24/GTM062-ch08-s24-verify-24-3-1-atoms.markdown) — Solved
+- [24.3.1. Theorem. The connective cases of (1′).](ch08/s24/GTM062-ch08-s24-verify-24-3-1-connectives.markdown) — Solved
+- [24.3.1. Theorem. Third case of (2).](ch08/s24/GTM062-ch08-s24-verify-24-3-1-existential-predicate.markdown) — Solved
+- [24.3.1. Theorem. (i)](ch08/s24/GTM062-ch08-s24-verify-24-3-1-i.markdown) — Solved
+- [24.3.1. Theorem. (ii) Reduction to (1).](ch08/s24/GTM062-ch08-s24-verify-24-3-1-transfer.markdown) — Solved
+- [24.3.1. Theorem. First case of (2).](ch08/s24/GTM062-ch08-s24-verify-24-3-1-universal-object.markdown) — Solved
+- [24.3.1. Theorem. Second case of (2).](ch08/s24/GTM062-ch08-s24-verify-24-3-1-universal-predicate.markdown) — Solved
+- [24.3.1. Theorem.](ch08/s24/GTM062-ch08-s24-verify-24-3-1.markdown) — Solved
+- [24.3.3. Theorem (A. I. Mal'cev). The three cases of (4).](ch08/s24/GTM062-ch08-s24-verify-24-3-3-cases.markdown) — Solved
+- [24.3.3. Theorem (A. I. Mal'cev). Boolean normal form.](ch08/s24/GTM062-ch08-s24-verify-24-3-3-normal-form.markdown) — Solved
+- [24.3.3. Theorem (A. I. Mal'cev).](ch08/s24/GTM062-ch08-s24-verify-24-3-3.markdown) — Solved
+- [24.1. The ultrafilter of a local covering.](ch08/s24/GTM062-ch08-s24-verify-covering-ultrafilter.markdown) — Solved
+- [24.1. Extension to a filter.](ch08/s24/GTM062-ch08-s24-verify-filter-generation.markdown) — Solved
+- [24.1. Limits of predicates.](ch08/s24/GTM062-ch08-s24-verify-limit-predicate.markdown) — Solved
+- [24.3. Local theorems for O*-groups and simple groups.](ch08/s24/GTM062-ch08-s24-verify-local-o-star-simple.markdown) — Solved
+- [24.3. The local theorem for orderable groups.](ch08/s24/GTM062-ch08-s24-verify-local-orderability.markdown) — Solved
+- [24.2. Formula (12).](ch08/s24/GTM062-ch08-s24-verify-o-star-12.markdown) — Solved
+- [24.2. Formula (11).](ch08/s24/GTM062-ch08-s24-verify-orderability-11.markdown) — Solved
+- [24.2. Prenex and quasi-universal forms.](ch08/s24/GTM062-ch08-s24-verify-prenex.markdown) — Solved
+- [24.2. Formulae (6)–(10).](ch08/s24/GTM062-ch08-s24-verify-preserved-orders.markdown) — Solved
+- [24.1. Restriction and recovery of predicates.](ch08/s24/GTM062-ch08-s24-verify-restriction-limit.markdown) — Solved
+- [24.2. Formulae (1)–(5).](ch08/s24/GTM062-ch08-s24-verify-torsion-free-formulae.markdown) — Solved
+- [24.1. Characterization of ultrafilters.](ch08/s24/GTM062-ch08-s24-verify-ultrafilter-characterization.markdown) — Solved
+- [24.1. Extension to an ultrafilter.](ch08/s24/GTM062-ch08-s24-verify-ultrafilter-existence.markdown) — Solved
+- [25.1.1. Exercise.](ch08/s25/GTM062-ch08-s25-ex25-1-1.markdown) — Solved
+- [25.1.11. Exercise.](ch08/s25/GTM062-ch08-s25-ex25-1-11.markdown) — Solved
+- [25.1.2. Exercise.](ch08/s25/GTM062-ch08-s25-ex25-1-2.markdown) — Solved
+- [25.1.8. Exercise.](ch08/s25/GTM062-ch08-s25-ex25-1-8.markdown) — Solved
+- [25.1.9. Exercise.](ch08/s25/GTM062-ch08-s25-ex25-1-9.markdown) — Solved
+- [25.1.10. Lemma. Bounds for the two embeddings.](ch08/s25/GTM062-ch08-s25-verify-25-1-10-balls.markdown) — Solved
+- [25.1.10. Lemma. Rank, real basis and bi-orthogonal coordinates.](ch08/s25/GTM062-ch08-s25-verify-25-1-10-basis.markdown) — Solved
+- [25.1.10. Lemma.](ch08/s25/GTM062-ch08-s25-verify-25-1-10.markdown) — Solved
+- [25.1.12. Theorem. The decomposition and finite-index argument.](ch08/s25/GTM062-ch08-s25-verify-25-1-12-index.markdown) — Solved
+- [25.1.12. Theorem.](ch08/s25/GTM062-ch08-s25-verify-25-1-12.markdown) — Solved
+- [25.1.3. Lemma. The characteristic polynomial argument.](ch08/s25/GTM062-ch08-s25-verify-25-1-3-characteristic-root.markdown) — Solved
+- [25.1.3. Lemma. The finitely generated subring A.](ch08/s25/GTM062-ch08-s25-verify-25-1-3-finite-span.markdown) — Solved
+- [25.1.3. Lemma.](ch08/s25/GTM062-ch08-s25-verify-25-1-3.markdown) — Solved
+- [25.1.4. Lemma. The regular representation of k.](ch08/s25/GTM062-ch08-s25-verify-25-1-4-monomorphism.markdown) — Solved
+- [25.1.4. Lemma.](ch08/s25/GTM062-ch08-s25-verify-25-1-4.markdown) — Solved
+- [25.1.5. Lemma. (i)](ch08/s25/GTM062-ch08-s25-verify-25-1-5-i.markdown) — Solved
+- [25.1.5. Lemma. (ii)](ch08/s25/GTM062-ch08-s25-verify-25-1-5-ii.markdown) — Solved
+- [25.1.5. Lemma.](ch08/s25/GTM062-ch08-s25-verify-25-1-5.markdown) — Solved
+- [25.1.6. Theorem. Integral coordinate bounds.](ch08/s25/GTM062-ch08-s25-verify-25-1-6-coordinates.markdown) — Solved
+- [25.1.6. Theorem.](ch08/s25/GTM062-ch08-s25-verify-25-1-6.markdown) — Solved
+- [25.1.7. Lemma. The block-diagonal trace calculation.](ch08/s25/GTM062-ch08-s25-verify-25-1-7-blocks.markdown) — Solved
+- [25.1.7. Lemma. (i)](ch08/s25/GTM062-ch08-s25-verify-25-1-7-i.markdown) — Solved
+- [25.1.7. Lemma. (ii) Equation (1).](ch08/s25/GTM062-ch08-s25-verify-25-1-7-ii.markdown) — Solved
+- [25.1.7. Lemma. (iii) Equation (2).](ch08/s25/GTM062-ch08-s25-verify-25-1-7-iii.markdown) — Solved
+- [25.1.7. Lemma.](ch08/s25/GTM062-ch08-s25-verify-25-1-7.markdown) — Solved
+- [25. On Algebraic Integers. Characterization of algebraic numbers.](ch08/s25/GTM062-ch08-s25-verify-algebraic-numbers.markdown) — Solved
+- [25.1. Real and complex monomorphisms.](ch08/s25/GTM062-ch08-s25-verify-conjugate-embeddings.markdown) — Solved
+- [25.1.12. Theorem. Rank and Dirichlet's theorem.](ch08/s25/GTM062-ch08-s25-verify-dirichlet-rank.markdown) — Solved
+- [25.1. Multiplication maps and field traces.](ch08/s25/GTM062-ch08-s25-verify-multiplication-trace.markdown) — Solved
