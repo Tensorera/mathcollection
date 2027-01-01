@@ -53,6 +53,7 @@ Worked solutions to exercises of the volumes in this repository. They are origin
 | [GTM047](GTM047/README.md) | Geometric Topology in Dimensions 2 and 3 | 399 | 399 | 0 | 0 | 0 | — |
 | [GTM048](GTM048/README.md) | General Relativity for Mathematicians | 261 | 261 | 0 | 0 | 0 | — |
 | [GTM049](GTM049/README.md) | Linear Geometry | 315 | 315 | 0 | 0 | 0 | — |
+| [GTM050](GTM050/README.md) | Fermat’s Last Theorem | 400 | 394 | 6 | 0 | 0 | — |
 | [GTM051](GTM051/README.md) | A Course in Differential Geometry | 43 | 33 | 0 | 0 | 10 | [21](GTM051/CORRECTIONS.md) |
 | [GTM053](GTM053/README.md) | A Course in Mathematical Logic for Mathematicians | 54 | 52 | 2 | 0 | 0 | — |
 | [GTM057](GTM057/README.md) | Introduction to Knot Theory | 88 | 83 | 5 | 0 | 0 | — |
@@ -93,7 +94,7 @@ Worked solutions to exercises of the volumes in this repository. They are origin
 | [GTM284](GTM284/README.md) | Spectral Theory | 72 | 72 | 0 | 0 | 0 | [17](GTM284/CORRECTIONS.md) |
 | [GTM294](GTM294/README.md) | Partial Differential Equations | 131 | 129 | 2 | 0 | 0 | — |
 | [GTM295](GTM295/README.md) | Measure Theory, Probability, and Stochastic Processes | 166 | 166 | 0 | 0 | 0 | — |
-| **Total** | | 16781 | 16675 | 85 | 1 | 20 | 159 |
+| **Total** | | 17181 | 17069 | 91 | 1 | 20 | 159 |
 
 [Alternative solutions](../SolutionVariants/) are listed separately and excluded from these totals.
 
