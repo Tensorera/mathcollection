@@ -2,9 +2,9 @@
 
 [Reading order](../../ConvertedLatex%28EN%29/GTM001/main.tex) at base 728b5a4. Folder numbers distinguish successive groups, including restarts of printed numbering. Statuses are self-assessed.
 
-Attempted through Problem List (20). Next to revisit is Chapter 8, addition (3).
+Attempted through Problem List (20).
 
-386 items, 380 solved, 6 partial.
+386 items. 386 solved, 0 partial, 0 not solved, 0 with no problem posed. Statuses are author assessments.
 
 | Source label | Status |
 | --- | --- |
@@ -178,7 +178,7 @@ Attempted through Problem List (20). Next to revisit is Chapter 8, addition (3).
 | [Chapter 7 · Order types · Proposition 7.58 (1)](ch07/s10/GTM001-ch07-s10-ex03.markdown) | Solved |
 | [Chapter 8 · Addition · (1)](ch08/s01/GTM001-ch08-s01-ex01.markdown) | Solved |
 | [Chapter 8 · Addition · (2)](ch08/s01/GTM001-ch08-s01-ex02.markdown) | Solved |
-| [Chapter 8 · Addition · (3)](ch08/s01/GTM001-ch08-s01-ex03.markdown) | Partial |
+| [Chapter 8 · Addition · (3)](ch08/s01/GTM001-ch08-s01-ex03.markdown) | Solved |
 | [Chapter 8 · Addition · (4)](ch08/s01/GTM001-ch08-s01-ex04.markdown) | Solved |
 | [Chapter 8 · Addition · (5)](ch08/s01/GTM001-ch08-s01-ex05.markdown) | Solved |
 | [Chapter 8 · Addition · (6)](ch08/s01/GTM001-ch08-s01-ex06.markdown) | Solved |
@@ -266,8 +266,8 @@ Attempted through Problem List (20). Next to revisit is Chapter 8, addition (3).
 | [Chapter 13 · Predicates · (22)](ch13/s02/GTM001-ch13-s02-ex22.markdown) | Solved |
 | [Chapter 13 · Predicates · (23)](ch13/s02/GTM001-ch13-s02-ex23.markdown) | Solved |
 | [Chapter 13 · Predicates · (24)](ch13/s02/GTM001-ch13-s02-ex24.markdown) | Solved |
-| [Chapter 13 · Predicates · (25)](ch13/s02/GTM001-ch13-s02-ex25.markdown) | Partial |
-| [Chapter 13 · Predicates · (26)](ch13/s02/GTM001-ch13-s02-ex26.markdown) | Partial |
+| [Chapter 13 · Predicates · (25)](ch13/s02/GTM001-ch13-s02-ex25.markdown) | Solved |
+| [Chapter 13 · Predicates · (26)](ch13/s02/GTM001-ch13-s02-ex26.markdown) | Solved |
 | [Chapter 13 · Predicates · (27)](ch13/s02/GTM001-ch13-s02-ex27.markdown) | Solved |
 | [Chapter 13 · Predicates · (28)](ch13/s02/GTM001-ch13-s02-ex28.markdown) | Solved |
 | [Chapter 13 · Predicates · (29)](ch13/s02/GTM001-ch13-s02-ex29.markdown) | Solved |
@@ -313,7 +313,7 @@ Attempted through Problem List (20). Next to revisit is Chapter 8, addition (3).
 | [Chapter 13 · Rank models · (12)](ch13/s05/GTM001-ch13-s05-ex12.markdown) | Solved |
 | [Chapter 13 · Rank models · (13)](ch13/s05/GTM001-ch13-s05-ex13.markdown) | Solved |
 | [Chapter 13 · Rank models · (14)](ch13/s05/GTM001-ch13-s05-ex14.markdown) | Solved |
-| [Chapter 13 · Rank models · (15)](ch13/s05/GTM001-ch13-s05-ex15.markdown) | Partial |
+| [Chapter 13 · Rank models · (15)](ch13/s05/GTM001-ch13-s05-ex15.markdown) | Solved |
 | [Chapter 14 · Fundamental operations · Proposition 14.7 (6)](ch14/s01/GTM001-ch14-s01-ex01.markdown) | Solved |
 | [Chapter 14 · Fundamental operations · Proposition 14.13](ch14/s01/GTM001-ch14-s01-ex02.markdown) | Solved |
 | [Chapter 14 · Fundamental operations · Proposition 14.14](ch14/s01/GTM001-ch14-s01-ex03.markdown) | Solved |
@@ -390,7 +390,7 @@ Attempted through Problem List (20). Next to revisit is Chapter 8, addition (3).
 | [Problem List · (14)](back02/s01/GTM001-back02-s01-ex14.markdown) | Solved |
 | [Problem List · (15)](back02/s01/GTM001-back02-s01-ex15.markdown) | Solved |
 | [Problem List · (16)](back02/s01/GTM001-back02-s01-ex16.markdown) | Solved |
-| [Problem List · (17)](back02/s01/GTM001-back02-s01-ex17.markdown) | Partial |
+| [Problem List · (17)](back02/s01/GTM001-back02-s01-ex17.markdown) | Solved |
 | [Problem List · (18)](back02/s01/GTM001-back02-s01-ex18.markdown) | Solved |
-| [Problem List · (19)](back02/s01/GTM001-back02-s01-ex19.markdown) | Partial |
+| [Problem List · (19)](back02/s01/GTM001-back02-s01-ex19.markdown) | Solved |
 | [Problem List · (20)](back02/s01/GTM001-back02-s01-ex20.markdown) | Solved |

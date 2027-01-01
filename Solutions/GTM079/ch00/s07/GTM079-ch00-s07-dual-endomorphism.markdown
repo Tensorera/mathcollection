@@ -2,7 +2,7 @@
 
 **Label:** §0.7 (10)
 
-**Status:** Partial
+**Status:** Solved
 
 [Source](../../../../ConvertedLatex%28EN%29/GTM079/chapters/ch00-s07-character-theory.tex#L4-L6) · [Claim](../../../../ConvertedLatex%28EN%29/GTM079/chapters/ch00-s07-character-theory.tex#L56)
 
@@ -10,4 +10,10 @@ For compact abelian $G$, suppose $A$ is injective. Then $A$ is a homeomorphism o
 
 Surjectivity of $A$ implies injectivity of pullback. Conversely, if $A(G)$ is proper, the nontrivial compact quotient $G/A(G)$ has a nontrivial character. Its pullback belongs to $\ker\widehat A$. This proves the second equivalence and consequently the automorphism assertion in the compact setting.
 
-**Source defect.** Line 6 allows general locally compact abelian groups. In that generality injectivity of $\widehat A$ only forces density of $A(G)$. For example take $G=\mathbb R\times\mathbb T$, with $\mathbb T=\mathbb R/\mathbb Z$, and $A(x,z)=(0,x\bmod1)$ would have closed image, so instead use $G=\mathbb R\times\mathbb T^{\mathbb N}$ and $A(x,(z_j))=(x,z_1,z_2,\ldots)$ with the following explicit modification. A simpler counterexample is the discrete group $G=\bigoplus_{n\ge1}\mathbb Z$ replaced by the locally compact group $G=\mathbb Z^{(\mathbb N)}\times\mathbb T^{\mathbb N}$. Define $A((n_1,n_2,\ldots),(z_1,z_2,\ldots))=((n_2,n_3,\ldots),(\alpha n_1\bmod1,z_1,z_2,\ldots))$ for irrational $\alpha$. This continuous injective map has dense proper image, so its dual is injective. Its dual is not onto either, since on the first integer coordinate every pulled-back character has frequency in $\alpha\mathbb Z\bmod1$. Both equivalences fail without an additional hypothesis. The unrestricted claims therefore cannot be proved.
+**General locally compact abelian groups.** Pullback is a homomorphism continuous for the compact-open topology, since the condition $\widehat A\gamma(C)\subset U$ for compact $C$ and open $U$ amounts to $\gamma(A(C))\subset U$. The kernel argument above still gives injectivity of $A$ when $\widehat A$ is onto. Also $\widehat A$ is injective exactly when $A(G)$ is dense, by continuity of characters and the same quotient argument with $\overline{A(G)}$.
+
+Let $G=\mathbb Z^{(\mathbb N)}\times\mathbb T^{\mathbb N}$ with discrete direct sum and compact product, where $\mathbb T=\mathbb R/\mathbb Z$. Define $A((n_1,n_2,\ldots),(z_1,z_2,\ldots))=((n_2,n_3,\ldots),(\alpha n_1\bmod1,z_1,z_2,\ldots))$ for irrational $\alpha$. Each coordinate is continuous, including the discrete tail map. Irrationality makes $n_1$ recoverable from $\alpha n_1\bmod1$, and the other inputs are copied. The first circle output ranges over a countable dense subgroup (an infinite subgroup of the circle has arbitrarily small positive representatives), independently of all other outputs. Thus $A$ is injective with dense proper image. Its dual is injective but misses the character $(-1)^{n_1}$, since restricting any pullback to the first integer summand gives $e^{2\pi i k\alpha n_1}$ for some integer $k$ by the circle character formula. This disproves both equivalences as stated.
+
+**Automorphisms.** The final equivalence holds in full for topological automorphisms. If $A$ is one, pullback by $A^{-1}$ continuously inverts $\widehat A$. Conversely if $\widehat A$ is one, so is its dual by the same argument. Under the evaluation isomorphism $J$ of §0.7 (3),
+$\widehat{\widehat A}(Jx)(\gamma)=Jx(\gamma\circ A)=J(Ax)(\gamma)$,
+so $A$ is a topological automorphism.

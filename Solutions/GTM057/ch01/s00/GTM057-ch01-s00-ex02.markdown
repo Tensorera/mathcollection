@@ -1,7 +1,7 @@
 # GTM057 · Chapter I, Exercise 2
 
 - **Statement:** [ch01-ex01-exercises.tex](../../../../ConvertedLatex%28EN%29/GTM057/chapters/ch01-ex01-exercises.tex), Exercise 2
-- **Status:** Partial. Proved: quadrilaterals and pentagons are trivial; hexagons represent the trivial and the clover-leaf type; septagons represent in addition the figure-eight type. Missing: a proof that hexagons and septagons represent no other types.
+- **Status:** Solved.
 
 Lemmas A (triangle move) and B (moving a vertex) are those of the solution of Exercise 1. By Lemma B, applied to the vertices one after another, every polygonal knot is equivalent to one with the same number of vertices, no four of which are coplanar (the positions of a vertex that lie on a plane through three other given points form a nowhere dense set). So we assume this *general position*.
 
@@ -71,6 +71,88 @@ Going around from $P$, we meet the crossings in the order
 
 So this is an alternating projection with four crossings. Its regions are two two-sided ones (with corners $2,3$ and $1,4$) and four three-sided ones (one of them unbounded). This is the usual projection of the figure-eight knot (Figure 4).
 
-## What is not proved
+## Exhaustion by a finite sign calculation
 
-It is known that hexagons represent only the trivial and the clover-leaf types and that septagons represent only these and the figure-eight type, so that the examples above are complete. We have no short proof of the converse from the material at hand, and leave it open here. (That the types listed are distinct is shown in Chapters VI and VIII.) $\square$
+Number the vertices from $0$ to $n-1$ cyclically, $n=6,7$. If any consecutive triangle is free, Lemma A reduces the number of sides. Otherwise each triangle starting at $i$ is pierced by some edge starting at $i+j$, $3\le j\le n-2$. Write $D(a,b,c,d)$ for the sign of the determinant with columns $(1,v_x)$ in the indicated order. For five indices $F$ the signed cofactors (delete entry $h$, multiply by $(-1)^h$, starting at zero) give the signs of the unique affine dependence by expansion of determinants. They cannot all agree since the coefficients sum to zero. For a triangle followed in the list by the endpoints of an edge, piercing is equivalent to agreement after negating the last two signs, by normalizing the two sides of the dependence to convex combinations.
+
+There is a second necessary test. For fixed $i,j$ write $[ab]$ for the actual determinant on $i,j,a,b$. Then
+
+```math
+[ab][cd]-[ac][bd]+[ad][bc]=0
+```
+
+by taking the first two columns as the start of a basis and expanding the remaining two-dimensional determinants. Hence the three signed terms cannot agree in sign.
+
+**Counting crossings.** Look radially onto a sphere from $v_o+\epsilon(v_o-v_{o+1})$ for small positive $\epsilon$. The edge from $o$ to $o+1$ collapses to one direction. The other vertices give a cyclic polygon of shorter great-circle arcs in the order $o+1,\ldots,o-1$, closed back to $o+1$. Indeed each segment projects to the directions of positive combinations of its endpoint vectors, and the direction to $o$ equals that to $o+1$. Triple determinants of the direction vectors have signs $D(o,a,b,c)$ by continuity. Thus nonadjacent arcs $ab,cd$ cross exactly when
+
+```math
+D(o,b,c,d),\quad -D(o,a,c,d),\quad -D(o,a,b,d),\quad D(o,a,b,c)
+```
+
+agree, by the same cofactor argument for four vectors in three dimensions (positive combinations on the two sides must coincide).
+
+To obtain a regular diagram, displace the eye slightly off the line. The tiny restored edge is in a disk meeting only the two incident strands. Its displacement direction in the tangent plane can be chosen freely by transverse motion of the eye (the two distances are different). Choose it so the two strands diverge, for example separating their endpoints along the difference of their outward unit tangents, which are independent by general position. This creates no local crossing. All counted transverse pairs persist and all disjoint nonincident pairs stay disjoint. Avoid triple crossings by a generic displacement (the transversals of three skew supporting lines lie on a quadric, as in Chapter I, §3). Spherical diagrams work just like plane diagrams. In the one-point compactification the radial coordinates give a thickened sphere with its ends capped by balls. We can take any empty patch as the outside face. Equivalently one may move infinity in the complement along a path by homeomorphisms supported in small balls disjoint from the knot, so this choice does not affect equivalence in $R^3$.
+
+**Reproducible enumeration (Python 3).** Assign signs to increasing quadruples, fixing the first by reflection. Zero denotes an undecided sign, so `same` tests whether agreement is still possible. Test the determinant identity when its last sign becomes known, and discard a branch if any triangle has lost all possible piercing edges. At a leaf test the affine dependences and tabulate the minimum crossing count over the $n$ eyes. These necessary tests can safely retain unrealizable patterns.
+
+```python
+from itertools import combinations as C
+from collections import Counter
+
+def count(n):
+    V = range(n)
+    Q = list(C(V,4))
+    signs = {}
+    totals = Counter()
+    def D(*a):
+        return (-1)**sum(x>y for x,y in C(a,2))*signs.get(tuple(sorted(a)),0)
+    def same(L):
+        return min(L)>=0 or max(L)<=0
+    def circuit(F):
+        return [(-1)**i*D(*(F[:i]+F[i+1:])) for i in range(len(F))]
+    def ear(i,j):
+        L = circuit([(i+k)%n for k in (0,1,2,j,j+1)])
+        return same(L[:3]+[-x for x in L[3:]])
+    tests = [[] for q in Q]
+    for i,j in C(V,2):
+        for a,b,c,d in C([x for x in V if x not in (i,j)],4):
+            pairs = [(a,b),(c,d),(a,c),(b,d),(a,d),(b,c)]
+            T = [(i,j,x,y) for x,y in pairs]
+            tests[max(Q.index(tuple(sorted(u))) for u in T)].append(T)
+    def crossings(o):
+        W = [(o+i)%n for i in range(1,n)]
+        A = list(zip(W,W[1:]+W[:1]))
+        return sum(same([D(o,b,c,d),-D(o,a,c,d),-D(o,a,b,d),D(o,a,b,c)])
+                   for (a,b),(c,d) in C(A,2) if b!=c and a!=d)
+    def visit(h):
+        if h==len(Q):
+            if all(not same(circuit(F)) for F in C(V,5)):
+                totals[min(map(crossings,V))]+=1
+            return
+        for s in ([1] if h==0 else [1,-1]):
+            signs[Q[h]]=s
+            for T in tests[h]:
+                a,b,c,d,e,f = map(lambda u:D(*u),T)
+                if same([a*b,-c*d,e*f]): break
+            else:
+                if all(any(ear(i,j) for j in range(3,n-1)) for i in V):
+                    visit(h+1)
+            del signs[Q[h]]
+    visit(0)
+    return totals
+print(count(6),count(7))
+```
+
+The counts for six sides are $2$ at three crossings. For seven sides they are $2947$ at three and $196$ at four. Thus the respective upper bounds are three and four.
+
+## Diagrams with at most four crossings
+
+Record the cyclic word of crossing visits. Equal consecutive letters give a removable curl on the sphere, since the rest of the curve lies on one side of the loop. Between two visits to any letter there are evenly many visits. Indeed smoothing there into two closed curves gives an even number of mutual intersections on the sphere, and self-intersections contribute twice. Thus without curls one or two crossings are impossible. With three, mates must be opposite, giving $123123$. With four they must be three steps apart in one direction. The possible pairs form an eight-cycle (step three modulo eight), whose two perfect matchings differ by rotation. This gives $12314324$ as above.
+
+For three crossings the graph is a triangle with doubled sides. For four it is a tetrahedron with edges $14,23$ doubled. Each doubled pair bounds an empty bigon on one side since the remaining vertices are connected after deleting its endpoints and there are no further edges between those endpoints. Shrinking the bigons to single edges leaves a unique spherical drawing up to reflection (for the tetrahedron put the fourth vertex inside a triangle and join it to its corners). Thus the alternating choices give precisely the examples above, allowing reflection as in Chapter I, §1.
+
+If a bigon has the same strand over at both ends, pull it clear to cancel two crossings. Otherwise the visits along each bigon side alternate, which already forces alternation in the three-crossing case. For four crossings, up to switching all heights the only remaining nonalternating word is
+$1^+2^+3^-1^-4^+3^+2^-4^-$.
+The edges at positions $1$–$2$, $3$–$4$, $6$–$7$ bound the triangular face $123$ (the other side of the doubled $23$ borders $234$). The first strand is above both others and the second below both. Slide the top strand across their crossing, reversing all three pairs of visits. The word becomes $21134234$, with a removable curl. These local slides and cancellations are ambient moves in a ball, separating the strands by height before moving them.
+
+Consequently hexagons represent exactly the trivial and clover-leaf types, and septagons add exactly the figure-eight. Their normalized Alexander polynomials $1,t^2-t+1,t^2-3t+1$ distinguish them by Chapter VIII, §4. $\square$

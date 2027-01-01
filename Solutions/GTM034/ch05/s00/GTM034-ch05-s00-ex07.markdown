@@ -1,9 +1,9 @@
 # GTM034 · Chapter V, Problem 7
 
 - **Statement:** [ch05-s23-ex01-problems.tex](../../../../ConvertedLatex%28EN%29/GTM034/chapters/ch05-s23-ex01-problems.tex), Problem 7
-- **Status:** Partial. The first iterated limit is $\ln2$ (for aperiodic random walk), as stated. The second iterated limit is $0$, not $\ln2$. The double limit does not exist.
+- **Status:** Solved.
 
-As in Problem 10 of Chapter I, each integer is red with probability $\alpha$, $0\lt\alpha\lt1$, independently of the other integers and of the random walk. The random walk has mean $0$ and variance $0\lt\sigma^2\lt\infty$, and we assume that it is aperiodic (otherwise $\ln2$ has to be replaced by $\frac1d\ln2$, see Problem 6). Let $\mathbf D_N$ be the number of distinct points visited before leaving $[-N,N]$. Then
+As in Problem 10 of Chapter I, each integer is red with probability $\alpha$, $0\lt\alpha\lt1$, independently of the other integers and of the random walk. The random walk has mean $0$ and variance $0\lt\sigma^2\lt\infty$. Start at $0$ as in Problem 6 and count time zero as in Chapter I. Let $d$ be the positive gcd of the nonzero possible steps. The walk divided by $d$ is aperiodic in the sense of D2.2, with mean zero and variance $\sigma^2/d^2$. Let $\mathbf D_N$ be the number of distinct points visited before leaving $[-N,N]$. Then
 
 ```math
 E_{N,\alpha}=(2N+1)\alpha,\qquad P_{N,\alpha}=1-\mathbf E_0[(1-\alpha)^{\mathbf D_N}],
@@ -17,7 +17,22 @@ since given the random walk, the visited points are all green with probability $
 \lim_{\alpha\to0}\frac{P_{N,\alpha}}{E_{N,\alpha}}=\frac{\mathbf E_0[\mathbf D_N]}{2N+1},
 ```
 
-and by Problem 6 this tends to $\ln2$ as $N\to\infty$.
+and this tends to $(\ln 2)/d$. To verify the range calculation of Problem 6, put $m=\lfloor N/d\rfloor$. The scaled walk exits $[-m,m]$ at exactly the original exit time and visits the same number of distinct sites. Translate it to $[0,2m]$ and write $g$ for its interval Green function. By the strong Markov property at the first visit to $j$, the probability of visiting $j$ before exit is $g(m,j)/g(j,j)$. The denominator is at least one, and both expectations are finite since repeated identical nonzero steps force exit with positive probability in a fixed block.
+
+By T23.1, uniformly for $t=j/(2m)$ in compact subintervals of $(0,1)$, these probabilities approach
+
+```math
+\frac{\min(1/2,t)-t/2}{t(1-t)}=\frac1{2\max(t,1-t)},
+```
+
+since the scaled denominator tends uniformly to $t(1-t)$ there. Summing gives the expected range. The omitted strips of width $\epsilon$ at both ends contribute at most $2\epsilon+o(1)$ to the average, since each probability is at most one. Thus by Riemann sums and then $\epsilon\downarrow0$,
+
+```math
+\frac{\mathbf E_0[\mathbf D_N]}{2m+1}\to
+\int_0^1\frac{dt}{2\max(t,1-t)}=\ln2.
+```
+
+Now $(2m+1)/(2N+1)\to1/d$. In particular the first printed value holds precisely for $d=1$ when all integers are colored.
 
 **The second iterated limit.** Let $\alpha\gt0$ be fixed. Then $0\le P_{N,\alpha}\le1$, while $E_{N,\alpha}=(2N+1)\alpha\to\infty$ as $N\to\infty$. So
 
@@ -29,7 +44,7 @@ So the second equation in the problem is false.
 
 **The double limit** for $N\to\infty$, $\alpha\to0$ does not exist, since the two iterated limits exist and are different, and the inner limits exist. The behavior depends on the size of $\alpha N$:
 
-- *If $\alpha N\to0$, then $P_{N,\alpha}/E_{N,\alpha}\to\ln2$.* From $\alpha k-\frac12\alpha^2k^2\le1-(1-\alpha)^k\le\alpha k$ for integers $k\ge0$, and $\mathbf D_N\le2N+1$,
+- *If $\alpha N\to0$, then $P_{N,\alpha}/E_{N,\alpha}\to(\ln2)/d$.* From $\alpha k-\frac12\alpha^2k^2\le1-(1-\alpha)^k\le\alpha k$ for integers $k\ge0$, and $\mathbf D_N\le2N+1$,
 
 ```math
 \frac{\mathbf E_0[\mathbf D_N]}{2N+1}\Bigl(1-\frac{\alpha(2N+1)}2\Bigr)\le\frac{P_{N,\alpha}}{E_{N,\alpha}}\le\frac{\mathbf E_0[\mathbf D_N]}{2N+1}.
@@ -37,4 +52,4 @@ So the second equation in the problem is false.
 
 - *If $\alpha N\to\infty$, then $P_{N,\alpha}/E_{N,\alpha}\le\frac1{(2N+1)\alpha}\to0$.*
 
-So the relation $P_{N,\alpha}\sim E_{N,\alpha}\ln2$ is correct when the expected number of red points in the interval is small. $\square$
+So the relation $P_{N,\alpha}\sim E_{N,\alpha}(\ln2)/d$ is correct when the expected number of red points in the interval is small. $\square$

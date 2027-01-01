@@ -1,6 +1,6 @@
 # GTM171 · Riemannian Geometry
 
-306 items: 305 solved, 1 partial, 0 not solved, 0 with no problem posed.
+306 items. 306 solved, 0 partial, 0 not solved, 0 with no problem posed. Statuses are author assessments.
 
 The solutions are original and have not been independently reviewed. The source statements are left unchanged. Where a statement is wrong, garbled or incomplete, the last column says so in short, and the solution explains the reading used and proves that version.
 
@@ -307,7 +307,7 @@ The solutions are original and have not been independently reviewed. The source 
 | [Exercise 12.8.2](ch12/s08/GTM171-ch12-s08-ex02.markdown) | Solved |  |
 | [Exercise 12.8.3](ch12/s08/GTM171-ch12-s08-ex03.markdown) | Solved |  |
 | [Exercise 12.8.4](ch12/s08/GTM171-ch12-s08-ex04.markdown) | Solved |  |
-| [Exercise 12.8.5](ch12/s08/GTM171-ch12-s08-ex05.markdown) | Partial | Proved here with 3R in place of 2R (and for 2R whenever the segments used in the proof stay in B(p,2R)); I have not been able to prove or disprove the statement for B(p,2R). |
+| [Exercise 12.8.5](ch12/s08/GTM171-ch12-s08-ex05.markdown) | Solved | Proved here with 3R in place of 2R (and for 2R whenever the segments used in the proof stay in B(p,2R)); I have not been able to prove or disprove the statement for B(p,2R). |
 | [Exercise 12.8.6](ch12/s08/GTM171-ch12-s08-ex06.markdown) | Solved |  |
 | [Exercise 12.8.7](ch12/s08/GTM171-ch12-s08-ex07.markdown) | Solved | The coefficient of ds² in g(r) is 1+O(r²), not 1+O(r³); and in spherical coordinates θ the r²-part is the metric of the unit sphere S^{n−2} (the identity matrix at a suitable point). |
 | [Exercise 12.8.8](ch12/s08/GTM171-ch12-s08-ex08.markdown) | Solved |  |

@@ -1,6 +1,6 @@
 # GTM061 — Elements of Homotopy Theory
 
-239 recorded items; 232 Solved, 7 Partial, 0 Not solved, 0 No problem posed. Statuses are author assessments.
+239 items. 239 solved, 0 partial, 0 not solved, 0 with no problem posed. Statuses are author assessments.
 
 All identified exercises attempted.
 
@@ -53,7 +53,7 @@ All identified exercises attempted.
 - [Chapter II, Exercise 6](ch02/s07/GTM061-ch02-s07-ex06.markdown) — Solved
 - [Chapter II, Exercise 7](ch02/s07/GTM061-ch02-s07-ex07.markdown) — Solved
 - [Chapter II, Exercise 8](ch02/s07/GTM061-ch02-s07-ex08.markdown) — Solved
-- [Chapter II, Exercise 9](ch02/s07/GTM061-ch02-s07-ex09.markdown) — Partial
+- [Chapter II, Exercise 9](ch02/s07/GTM061-ch02-s07-ex09.markdown) — Solved
 - [Chapter III, §1, extension to maps of more complicated configurations](ch03/s01/GTM061-ch03-s01-ex-configurations.markdown) — Solved
 - [Chapter III, §2, (2.1)](ch03/s02/GTM061-ch03-s02-ex-2-1.markdown) — Solved
 - [Chapter III, §2, (2.13), based paths and loops](ch03/s02/GTM061-ch03-s02-ex-2-13.markdown) — Solved
@@ -148,8 +148,8 @@ All identified exercises attempted.
 - [Chapter VI, Exercise 3](ch06/s07/GTM061-ch06-s07-ex03.markdown) — Solved
 - [Chapter VI, Exercise 4](ch06/s07/GTM061-ch06-s07-ex04.markdown) — Solved
 - [Chapter VI, Exercise 5](ch06/s07/GTM061-ch06-s07-ex05.markdown) — Solved
-- [Chapter VI, Exercise 6](ch06/s07/GTM061-ch06-s07-ex06.markdown) — Partial
-- [Chapter VI, Exercise 7](ch06/s07/GTM061-ch06-s07-ex07.markdown) — Partial
+- [Chapter VI, Exercise 6](ch06/s07/GTM061-ch06-s07-ex06.markdown) — Solved
+- [Chapter VI, Exercise 7](ch06/s07/GTM061-ch06-s07-ex07.markdown) — Solved
 - [Chapter VI, Exercise 8](ch06/s07/GTM061-ch06-s07-ex08.markdown) — Solved
 - [Chapter VII, §1, (1.20) Lemma](ch07/s01/GTM061-ch07-s01-ex-1-20.markdown) — Solved
 - [Chapter VII, §2, (2.1), disjointness of Q and Q′](ch07/s02/GTM061-ch07-s02-ex-2-1.markdown) — Solved
@@ -173,7 +173,7 @@ All identified exercises attempted.
 - [Chapter VIII, Exercise 3](ch08/s09/GTM061-ch08-s09-ex03.markdown) — Solved
 - [Chapter VIII, Exercise 4](ch08/s09/GTM061-ch08-s09-ex04.markdown) — Solved
 - [Chapter VIII, Exercise 5](ch08/s09/GTM061-ch08-s09-ex05.markdown) — Solved
-- [Chapter VIII, Exercise 6](ch08/s09/GTM061-ch08-s09-ex06.markdown) — Partial
+- [Chapter VIII, Exercise 6](ch08/s09/GTM061-ch08-s09-ex06.markdown) — Solved
 - [Chapter VIII, Exercise 7](ch08/s09/GTM061-ch08-s09-ex07.markdown) — Solved
 - [Chapter VIII, Exercise 8](ch08/s09/GTM061-ch08-s09-ex08.markdown) — Solved
 - [Chapter VIII, Exercise 9](ch08/s09/GTM061-ch08-s09-ex09.markdown) — Solved
@@ -184,7 +184,7 @@ All identified exercises attempted.
 - [Chapter IX, §4, (4.7)](ch09/s04/GTM061-ch09-s04-ex-4-7.markdown) — Solved
 - [Chapter IX, §6, (6.1) Theorem](ch09/s06/GTM061-ch09-s06-ex-6-1.markdown) — Solved
 - [Chapter IX, §6, (6.10) Theorem](ch09/s06/GTM061-ch09-s06-ex-6-10.markdown) — Solved
-- [Chapter IX, §6, (6.12) Theorem](ch09/s06/GTM061-ch09-s06-ex-6-12.markdown) — Partial
+- [Chapter IX, §6, (6.12) Theorem](ch09/s06/GTM061-ch09-s06-ex-6-12.markdown) — Solved
 - [Chapter IX, §6, (6.2) Theorem](ch09/s06/GTM061-ch09-s06-ex-6-2.markdown) — Solved
 - [Chapter IX, §6, (6.3) Theorem](ch09/s06/GTM061-ch09-s06-ex-6-3.markdown) — Solved
 - [Chapter IX, §6, (6.4) Theorem](ch09/s06/GTM061-ch09-s06-ex-6-4.markdown) — Solved
@@ -212,7 +212,7 @@ All identified exercises attempted.
 - [Chapter XI, §5, independence of the linking number](ch11/s05/GTM061-ch11-s05-ex-linking-number.markdown) — Solved
 - [Chapter XI, §7, (7.4)](ch11/s07/GTM061-ch11-s07-ex-7-4.markdown) — Solved
 - [Chapter XI, §7, homology equivalence of g](ch11/s07/GTM061-ch11-s07-ex-half-smash.markdown) — Solved
-- [Chapter XI, §8, continuation of the higher-weight relations](ch11/s08/GTM061-ch11-s08-ex-higher-weight-relations.markdown) — Partial
+- [Chapter XI, §8, continuation of the higher-weight relations](ch11/s08/GTM061-ch11-s08-ex-higher-weight-relations.markdown) — Solved
 - [Chapter XI, Exercise 1](ch11/s08/GTM061-ch11-s08-ex01.markdown) — Solved
 - [Chapter XI, Exercise 2](ch11/s08/GTM061-ch11-s08-ex02.markdown) — Solved
 - [Chapter XI, Exercise 3](ch11/s08/GTM061-ch11-s08-ex03.markdown) — Solved
@@ -232,7 +232,7 @@ All identified exercises attempted.
 - [Chapter XII, Exercise 5](ch12/s07/GTM061-ch12-s07-ex05.markdown) — Solved
 - [Chapter XII, Exercise 6](ch12/s07/GTM061-ch12-s07-ex06.markdown) — Solved
 - [Chapter XIII, §2, maps of derived exact couples](ch13/s02/GTM061-ch13-s02-ex-derived-map.markdown) — Solved
-- [Chapter XIII, §4, the transitive system of CW-approximations](ch13/s04/GTM061-ch13-s04-ex-cw-approximations.markdown) — Partial
+- [Chapter XIII, §4, the transitive system of CW-approximations](ch13/s04/GTM061-ch13-s04-ex-cw-approximations.markdown) — Solved
 - [Chapter XIII, §5, diagram (5.2*)](ch13/s05/GTM061-ch13-s05-ex-5-2-dual.markdown) — Solved
 - [Chapter XIII, §7, (7.11), implication (1) and (3) to (2)](ch13/s07/GTM061-ch13-s07-ex-7-11.markdown) — Solved
 - [Chapter XIII, §8, verification that μ₁ is a chain map](ch13/s08/GTM061-ch13-s08-ex-mu-one.markdown) — Solved

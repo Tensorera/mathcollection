@@ -6,7 +6,7 @@ Use this checkout alone. **The English LaTeX in `ConvertedLatex(EN)/` is authori
 
 The cloud continuations of [GTM033](Solutions/GTM033/README.md) and [GTM040](Solutions/GTM040/README.md) have been merged. Their old checkpoints are obsolete.
 
-Local Codex workers are revisiting the 221 individual primary answers marked Partial at commit e561c53a28. Leave those files to the local workers. For new cloud assignments, select unclaimed work using the current progress table and open pull requests. The English LaTeX is authoritative.
+The two reviews of incomplete answers are finished. [Remaining items](Solutions/REMAINING.md) lists 13 unresolved attempts and 11 deferred questions. Do not work on the deferred questions without a separate assignment. For new assignments, use the progress table and open pull requests.
 
 ## Task for a cloud worker
 

@@ -1,6 +1,6 @@
 # GTM065 — Differential Analysis on Complex Manifolds
 
-552 recorded items; 539 Solved, 13 Partial, 0 Not solved, 0 No problem posed. Statuses are author assessments.
+552 items. 551 solved, 1 partial, 0 not solved, 0 with no problem posed. Statuses are author assessments.
 
 All identified exercises attempted.
 
@@ -106,9 +106,9 @@ All identified exercises attempted.
 - [Appendix §6.1 — topological invariants of representations and descent to the surface group](back01/s06/GTM065-back01-s06-representation-invariants.markdown) — Solved
 - [Appendix §6.1 — matrix description of U(p,q)](back01/s06/GTM065-back01-s06-signature-matrix.markdown) — Solved
 - [Appendix, Theorem 6.2 — existence of a harmonic compact reduction](back01/s06/GTM065-back01-s06-theorem-6-2.markdown) — Solved
-- [Appendix, Theorem 6.3 — the U(p,q) non-abelian Hodge correspondence](back01/s06/GTM065-back01-s06-theorem-6-3.markdown) — Partial
+- [Appendix, Theorem 6.3 — the U(p,q) non-abelian Hodge correspondence](back01/s06/GTM065-back01-s06-theorem-6-3.markdown) — Solved
 - [Appendix, Theorem 6.4 — polystability and existence of block metrics](back01/s06/GTM065-back01-s06-theorem-6-4.markdown) — Solved
-- [Appendix, Theorem 6.5 — stable moduli and the maximal Toledo boundary](back01/s06/GTM065-back01-s06-theorem-6-5.markdown) — Partial
+- [Appendix, Theorem 6.5 — stable moduli and the maximal Toledo boundary](back01/s06/GTM065-back01-s06-theorem-6-5.markdown) — Solved
 - [Appendix §6.2 — Toledo invariant and the two slopes](back01/s06/GTM065-back01-s06-toledo-invariant.markdown) — Solved
 - [Appendix §7.3 — the hypercomplex affine identification of the two configuration spaces](back01/s07/GTM065-back01-s07-affine-identification.markdown) — Solved
 - [Appendix §7.2 — the central-curvature quotient and its finite dimension](back01/s07/GTM065-back01-s07-central-curvature-quotient.markdown) — Solved
@@ -198,7 +198,7 @@ All identified exercises attempted.
 - [Example 2.4 (Tangent bundle) — algebra of germs](ch01/s02/GTM065-ch01-s02-germs.markdown) — Solved
 - [Proposition 2.10](ch01/s02/GTM065-ch01-s02-proposition-2-10.markdown) — Solved
 - [Proposition 2.15 — pullback trivialization](ch01/s02/GTM065-ch01-s02-pullback-charts.markdown) — Solved
-- [Example 2.4 (Tangent bundle) — smoothness of coefficients](ch01/s02/GTM065-ch01-s02-tangent-coefficients.markdown) — Partial
+- [Example 2.4 (Tangent bundle) — smoothness of coefficients](ch01/s02/GTM065-ch01-s02-tangent-coefficients.markdown) — Solved
 - [Example 2.4 (Tangent bundle) — transition functions](ch01/s02/GTM065-ch01-s02-tangent-transitions.markdown) — Solved
 - [Example 2.4 (Tangent bundle) — fibre coordinates](ch01/s02/GTM065-ch01-s02-tangent-trivialization.markdown) — Solved
 - [Chapter I, §3 — complex scalar multiplication](ch01/s03/GTM065-ch01-s03-complex-scalars.markdown) — Solved
@@ -218,7 +218,7 @@ All identified exercises attempted.
 - [Chapter II, §3 — sheaf of discontinuous sections](ch02/s03/GTM065-ch02-s03-discontinuous-sections.markdown) — Solved
 - [Theorem 3.17 (Dolbeault)](ch02/s03/GTM065-ch02-s03-dolbeault.markdown) — Solved
 - [Example 3.6](ch02/s03/GTM065-ch02-s03-example-3-6.markdown) — Solved
-- [Example 3.7](ch02/s03/GTM065-ch02-s03-example-3-7.markdown) — Partial
+- [Example 3.7](ch02/s03/GTM065-ch02-s03-example-3-7.markdown) — Solved
 - [Remark after (3.4) — flabby and soft sheaves](ch02/s03/GTM065-ch02-s03-flabby-soft.markdown) — Solved
 - [Equations (3.1)–(3.2)](ch02/s03/GTM065-ch02-s03-global-sections.markdown) — Solved
 - [Lemma 3.16](ch02/s03/GTM065-ch02-s03-lemma-3-16.markdown) — Solved
@@ -229,7 +229,7 @@ All identified exercises attempted.
 - [Theorem 3.11(a)(1)–(2)](ch02/s03/GTM065-ch02-s03-theorem-3-11-a.markdown) — Solved
 - [Theorem 3.11(b)(1)–(3)](ch02/s03/GTM065-ch02-s03-theorem-3-11-b.markdown) — Solved
 - [Theorem 3.11(c)(1)–(2) — connecting homomorphism](ch02/s03/GTM065-ch02-s03-theorem-3-11-c.markdown) — Solved
-- [Theorem 3.2 — upper bounds for chains](ch02/s03/GTM065-ch02-s03-theorem-3-2-chain.markdown) — Partial
+- [Theorem 3.2 — upper bounds for chains](ch02/s03/GTM065-ch02-s03-theorem-3-2-chain.markdown) — Solved
 - [Chapter II, §4 — Čech coboundary](ch02/s04/GTM065-ch02-s04-cech-coboundary.markdown) — Solved
 - [Remark after Proposition 1.11 — nonuniqueness](ch03/s01/GTM065-ch03-s01-compatible-nonuniqueness.markdown) — Solved
 - [Equation (1.12) — action of an endomorphism-valued form](ch03/s01/GTM065-ch03-s01-endomorphism-action.markdown) — Solved
@@ -288,7 +288,7 @@ All identified exercises attempted.
 - [Definition 1.5 — uniqueness of the adjoint](ch04/s01/GTM065-ch04-s01-adjoint-uniqueness.markdown) — Solved
 - [Proposition 1.4 — inequality (1.2)](ch04/s01/GTM065-ch04-s01-equation-1-2.markdown) — Solved
 - [Proposition 1.4 — equation (1.3) and compact convergence](ch04/s01/GTM065-ch04-s01-fourier-compactness.markdown) — Solved
-- [Equation (1.1) — Fourier transform and derivative norms](ch04/s01/GTM065-ch04-s01-fourier-derivatives.markdown) — Partial
+- [Equation (1.1) — Fourier transform and derivative norms](ch04/s01/GTM065-ch04-s01-fourier-derivatives.markdown) — Solved
 - [Chapter IV, §1 — independence of Sobolev norms](ch04/s01/GTM065-ch04-s01-norm-independence.markdown) — Solved
 - [Proposition 1.1 (Sobolev)](ch04/s01/GTM065-ch04-s01-proposition-1-1.markdown) — Solved
 - [Proposition 1.2 (Rellich)](ch04/s01/GTM065-ch04-s01-proposition-1-2.markdown) — Solved
@@ -296,7 +296,7 @@ All identified exercises attempted.
 - [Proposition 1.4 (Rellich)](ch04/s01/GTM065-ch04-s01-proposition-1-4.markdown) — Solved
 - [Chapter IV, §1 — antidual of a Sobolev space](ch04/s01/GTM065-ch04-s01-sobolev-antidual.markdown) — Solved
 - [Chapter IV, §1 — Sobolev inclusions](ch04/s01/GTM065-ch04-s01-sobolev-inclusions.markdown) — Solved
-- [Chapter IV, §1 — vector-valued Sobolev norm](ch04/s01/GTM065-ch04-s01-vector-sobolev-norm.markdown) — Partial
+- [Chapter IV, §1 — vector-valued Sobolev norm](ch04/s01/GTM065-ch04-s01-vector-sobolev-norm.markdown) — Solved
 - [Chapter IV, §1 — existence and transformation of a positive density](ch04/s01/GTM065-ch04-s01-volume-density.markdown) — Solved
 - [Proposition 2.8 — equation (2.6) and the adjoint symbol](ch04/s02/GTM065-ch04-s02-adjoint-symbol.markdown) — Solved
 - [Example 2.4 — symbol on trivial bundles](ch04/s02/GTM065-ch04-s02-example-2-4.markdown) — Solved
@@ -325,7 +325,7 @@ All identified exercises attempted.
 - [Remark after Proposition 3.13 — inclusion of symbol orders](ch04/s03/GTM065-ch04-s03-order-filtration.markdown) — Solved
 - [Definition 3.1(a)–(c) — polynomial symbols](ch04/s03/GTM065-ch04-s03-polynomial-symbols.markdown) — Solved
 - [Proposition 3.11](ch04/s03/GTM065-ch04-s03-proposition-3-11.markdown) — Solved
-- [Proposition 3.13](ch04/s03/GTM065-ch04-s03-proposition-3-13.markdown) — Partial
+- [Proposition 3.13](ch04/s03/GTM065-ch04-s03-proposition-3-13.markdown) — Solved
 - [Proposition 3.14 — canonical scalar symbol](ch04/s03/GTM065-ch04-s03-proposition-3-14.markdown) — Solved
 - [Proposition 3.15 — canonical symbol for vector bundles](ch04/s03/GTM065-ch04-s03-proposition-3-15.markdown) — Solved
 - [Example after Definition 3.1 — rapid decay of a smooth kernel symbol](ch04/s03/GTM065-ch04-s03-smooth-kernel.markdown) — Solved
@@ -334,9 +334,9 @@ All identified exercises attempted.
 - [Theorem 3.16 — exact symbol sequence (3.15)](ch04/s03/GTM065-ch04-s03-theorem-3-16.markdown) — Solved
 - [Theorem 3.17(a)–(b)](ch04/s03/GTM065-ch04-s03-theorem-3-17.markdown) — Solved
 - [Theorem 3.4 — Sobolev estimate (3.5)](ch04/s03/GTM065-ch04-s03-theorem-3-4.markdown) — Solved
-- [Theorem 3.9 — change of coordinates](ch04/s03/GTM065-ch04-s03-theorem-3-9.markdown) — Partial
+- [Theorem 3.9 — change of coordinates](ch04/s03/GTM065-ch04-s03-theorem-3-9.markdown) — Solved
 - [Definitions 4.1–4.2 — rank and order of an elliptic operator](ch04/s04/GTM065-ch04-s04-elliptic-order.markdown) — Solved
-- [Theorem 4.13 — uniform estimate (4.4)](ch04/s04/GTM065-ch04-s04-equation-4-4.markdown) — Partial
+- [Theorem 4.13 — uniform estimate (4.4)](ch04/s04/GTM065-ch04-s04-equation-4-4.markdown) — Solved
 - [Chapter IV, §4 — index of an elliptic operator](ch04/s04/GTM065-ch04-s04-index.markdown) — Solved
 - [Lemma 4.14](ch04/s04/GTM065-ch04-s04-lemma-4-14.markdown) — Solved
 - [Chapter IV, §4 — closedness of the orthogonal complement](ch04/s04/GTM065-ch04-s04-orthogonal-complement.markdown) — Solved
@@ -354,7 +354,7 @@ All identified exercises attempted.
 - [Chapter IV, §5 — exactness and the positive symbol](ch04/s05/GTM065-ch04-s05-exact-linear-algebra.markdown) — Solved
 - [Example 5.4 — harmonic de Rham representatives](ch04/s05/GTM065-ch04-s05-example-5-4.markdown) — Solved
 - [Example 5.5 — harmonic Dolbeault representatives](ch04/s05/GTM065-ch04-s05-example-5-5.markdown) — Solved
-- [Example 5.7 — harmonic representation with holomorphic bundle coefficients](ch04/s05/GTM065-ch04-s05-example-5-7.markdown) — Partial
+- [Example 5.7 — harmonic representation with holomorphic bundle coefficients](ch04/s05/GTM065-ch04-s05-example-5-7.markdown) — Solved
 - [Chapter IV, §5 — formal factorization of the total Chern class](ch04/s05/GTM065-ch04-s05-formal-chern-roots.markdown) — Solved
 - [Chapter IV, §5 — evaluation on the fundamental class](ch04/s05/GTM065-ch04-s05-fundamental-class.markdown) — Solved
 - [Theorem 5.2(b)(4) — commutation with the Green operator](ch04/s05/GTM065-ch04-s05-green-commutation.markdown) — Solved
@@ -368,7 +368,7 @@ All identified exercises attempted.
 - [Chapter V, §1 — real forms, bigrading and conjugation](ch05/s01/GTM065-ch05-s01-bigrading.markdown) — Solved
 - [Equation (1.3) — complex extension of the Hodge identity](ch05/s01/GTM065-ch05-s01-complex-star.markdown) — Solved
 - [Chapter V, §1 — exterior extension of J and J² = w](ch05/s01/GTM065-ch05-s01-complex-structure.markdown) — Solved
-- [Equations (1.5)–(1.6) — real and imaginary parts of the Hermitian metric](ch05/s01/GTM065-ch05-s01-fundamental-form.markdown) — Partial
+- [Equations (1.5)–(1.6) — real and imaginary parts of the Hermitian metric](ch05/s01/GTM065-ch05-s01-fundamental-form.markdown) — Solved
 - [Equations (1.1)–(1.2) — Hodge pairing](ch05/s01/GTM065-ch05-s01-hodge-pairing.markdown) — Solved
 - [Equation (1.13) — adjoint of exterior multiplication by Ω](ch05/s01/GTM065-ch05-s01-lefschetz-adjoint.markdown) — Solved
 - [Proof of Proposition 1.1 — actions of L and Λ](ch05/s01/GTM065-ch05-s01-lefschetz-basis-action.markdown) — Solved

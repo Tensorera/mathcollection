@@ -1,6 +1,6 @@
 # GTM052 — Algebraic geometry
 
-525 recorded items; 522 Solved, 3 Partial, 0 Not solved, 0 No problem posed. Statuses are author assessments.
+525 items. 524 solved, 1 partial, 0 not solved, 0 with no problem posed. Statuses are author assessments.
 
 All identified exercises attempted.
 
@@ -32,7 +32,7 @@ All identified exercises attempted.
 - [2.14.](ch01/s02/GTM052-ch01-s02-ex14.markdown) — Solved
 - [2.15.](ch01/s02/GTM052-ch01-s02-ex15.markdown) — Solved
 - [2.16.](ch01/s02/GTM052-ch01-s02-ex16.markdown) — Solved
-- [2.17.](ch01/s02/GTM052-ch01-s02-ex17.markdown) — Partial
+- [2.17.](ch01/s02/GTM052-ch01-s02-ex17.markdown) — Solved
 - [Proposition 2.1.](ch01/s02/GTM052-ch01-s02-prop01.markdown) — Solved
 - [Definition.](ch01/s03/GTM052-ch01-s03-def-germs.markdown) — Solved
 - [3.1.](ch01/s03/GTM052-ch01-s03-ex01.markdown) — Solved
@@ -53,7 +53,7 @@ All identified exercises attempted.
 - [3.16.](ch01/s03/GTM052-ch01-s03-ex16.markdown) — Solved
 - [3.17.](ch01/s03/GTM052-ch01-s03-ex17.markdown) — Solved
 - [3.18.](ch01/s03/GTM052-ch01-s03-ex18.markdown) — Solved
-- [3.19.](ch01/s03/GTM052-ch01-s03-ex19.markdown) — Partial
+- [3.19.](ch01/s03/GTM052-ch01-s03-ex19.markdown) — Solved
 - [3.20.](ch01/s03/GTM052-ch01-s03-ex20.markdown) — Solved
 - [3.21.](ch01/s03/GTM052-ch01-s03-ex21.markdown) — Solved
 - [Proposition 3.3.](ch01/s03/GTM052-ch01-s03-prop03.markdown) — Solved

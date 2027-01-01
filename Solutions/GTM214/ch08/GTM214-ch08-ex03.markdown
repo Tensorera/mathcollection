@@ -1,11 +1,23 @@
 # GTM214 · 8.3
 
 - **Statement:** [ch08-s04-ex01-exercises.tex](../../../ConvertedLatex%28EN%29/GTM214/chapters/ch08-s04-ex01-exercises.tex)
-- **Status:** Partial
+- **Status:** Solved
 
-The statement leaves open what has to be assumed about $F$ besides smoothness. Something is needed: for $F=F(x)$ growing like $e^{|x|^4}$ the equation has no solution with moderate growth. We prove two results. What is **not** covered is initial data that are only continuous together with an arbitrary nonlinear dependence of $F$ on $Du$.
+**Smoothness alone is insufficient.** Exercise 8.3 asks for an application of 8.1 and 8.2 without specifying a solution class. The suggested local existence and uniqueness conclusion is false even for classical solutions with no growth restriction at infinity. Take $f=0$ and
+$F(t,x,u,p)=u^2+|x|^2$.
 
-Let $C_b^0$ be the bounded uniformly continuous functions on $\mathbb R^d$, and $C_b^1$ those with first derivatives in $C_b^0$. Let $P_t$ be the heat semigroup. A solution means a solution of
+Suppose a real classical solution exists on $\mathbb R^d\times(0,T)$. Choose a nonzero real $\eta\in C_c^\infty(B(0,1))$, normalized so that $\phi=\eta^4$ has integral one. Since $\Delta\phi=\eta^2 g$ with $g=12|D\eta|^2+4\eta\Delta\eta$, put $C=\frac12\int g^2$. Translate these functions by $a$ using $\phi_a(x)=\phi(x-a)$ and similarly for $\eta,g$. For $|a|>1$ let $m(t)=\int u(x,t)\phi_a(x)\,dx$. Integration by parts, $u\eta_a^2g_a\ge-\frac12u^2\phi_a-\frac12g_a^2$, and Jensen's inequality give
+
+```math
+m'=\int (u\Delta\phi_a+u^2\phi_a+|x|^2\phi_a)
+\ge \tfrac12 m^2+(|a|-1)^2-C .
+```
+
+Choose $|a|$ large and set $k=\sqrt{2((|a|-1)^2-C)}$. Then $(\arctan(m/k))'\ge k/2$. On any fixed $[b,c]\subset(0,T)$ with $b<c$ this implies $k(c-b)/2<\pi$, impossible as $|a|\to\infty$. The same test works for continuous distributional solutions, since the distributional derivative of $m$ above has a continuous right-hand side. Even directly in the bounded semigroup setting, $F(t,\cdot,0,0)$ is unbounded. For the alternative smooth forcing $F=e^{|x|^4}$, (5.2.3) gives $P_r F(x)=+\infty$ for every $r>0$, so the integral formula itself fails.
+
+**Scope of the application.** Here are two valid applications under additional hypotheses. A treats locally Lipschitz dependence with differentiable data. B handles the requested continuous data with a uniform Lipschitz bound. The distinction matters because $Du(0)$ need not exist and the estimate $|Du(s)|=O(s^{-1/2})$ alone gives no integrable majorant for arbitrary smooth dependence on $Du$.
+
+Let $C_b^0$ be the bounded uniformly continuous functions on $\mathbb R^d$, and $C_b^1$ the functions in $C_b^0$ with first derivatives in $C_b^0$. Let $P_t$ be the heat semigroup. A mild solution means a solution of
 
 ```math
 u(t)=P_tf+\int_0^tP_{t-s}\,F(s,\cdot,u(s),Du(s))\,ds.\tag{1}
@@ -15,17 +27,27 @@ By 8.1, $\Vert P_t\varphi\Vert _{C^1_b}\le c\thinspace t^{-1/2}\Vert \varphi\Ver
 
 **Theorem A.** Suppose that for each $\varrho$ the function $F$ and its first derivatives are bounded on $\lbrace 0\le t\le1,\ x\in\mathbb R^d,\ |u|+|p|\le\varrho\rbrace$. Then for every $f\in C_b^1$ (in particular for $f\in C^1$ with compact support) there is $T\gt 0$ such that (1) has a unique solution $u\in C^0([0,T],C_b^1)$.
 
-*Proof.* $\Phi(t,v)(x)=F(t,x,v(x),Dv(x))$ maps $[0,1]\times B$ into $B_1$. It is continuous in $t$, and Lipschitz in $v$ on bounded sets of $B$. Let $M=\sup_{t\le1}\Vert P_t\Vert _{B\to B}=1$ and $\varrho=\Vert f\Vert _B+1$. On the closed set of $v\in C^0([0,T],B)$ with $\Vert v\Vert \le\varrho$ the operator $S$ of 8.2 satisfies $\Vert Sv\Vert \le\Vert f\Vert _B+c'T^{1/2}\sup\Vert \Phi\Vert$ and $\Vert Sv-Sw\Vert \le c'L_\varrho T^{1/2}\Vert v-w\Vert$. For small $T$ it is a contraction of this set into itself. Uniqueness in the whole space follows by applying the argument on short intervals, on which any solution stays in the ball. $\square$
+*Proof.* $\Phi(t,v)(x)=F(t,x,v(x),Dv(x))$ maps $[0,1]\times B$ into $B_1$. It is continuous in $t$, and Lipschitz in $v$ on bounded sets of $B$. Let $M=\sup_{t\le1}\Vert P_t\Vert _{B\to B}=1$ and $\varrho=\Vert f\Vert _B+1$. On the closed set of $v\in C^0([0,T],B)$ with $\Vert v\Vert \le\varrho$ the operator $S$ of 8.2 satisfies $\Vert Sv\Vert \le\Vert f\Vert _B+c'T^{1/2}\sup\Vert \Phi\Vert$ and $\Vert Sv-Sw\Vert \le c'L_\varrho T^{1/2}\Vert v-w\Vert$. For small $T$ it is a contraction of this set into itself. Uniqueness in the whole space follows by applying the argument on short intervals, using a common ball containing both solution paths and restarting (1) by the semigroup law. $\square$
 
-**Theorem B.** Suppose $F(t,x,0,0)$ is bounded, $\partial_xF$ is bounded on sets where $|u|+|p|$ is bounded, and $|F(t,x,u,p)-F(t,x,u',p')|\le L(|u-u'|+|p-p'|)$. Then for every $f\in C_b^0$, in particular for continuous $f$ with compact support, (1) has a unique solution $u\in C^0([0,T],C_b^0)$ with $\sup_{0\lt t\le T}t^{1/2}\Vert Du(t)\Vert _{C^0}\lt \infty$, for some $T\gt 0$ that does not depend on $f$.
+**Theorem B.** Suppose $F(t,x,0,0)$ is bounded, $\partial_xF$ is bounded on sets where $|u|+|p|$ is bounded, and $|F(t,x,u,p)-F(t,x,u',p')|\le L(|u-u'|+|p-p'|)$. Then for every $f\in C_b^0$, in particular for continuous $f$ with compact support, (1) has a unique solution $u\in C^0([0,T],C_b^0)$ with $Du\in C^0((0,T],C_b^0)$ and $\sup_{0\lt t\le T}t^{1/2}\Vert Du(t)\Vert _{C^0}\lt \infty$, for some $T\gt 0$ that does not depend on $f$.
 
-*Proof.* Use the Banach space $Y_T$ of $v\in C^0([0,T],C_b^0)$ with $Dv\in C^0((0,T],C_b^0)$ and norm $\Vert v\Vert _Y=\sup_t\Vert v(t)\Vert _{C^0}+\sup_tt^{1/2}\Vert Dv(t)\Vert _{C^0}\lt \infty$. By 8.1, $t\mapsto P_tf$ is in $Y_T$. For $v,w\in Y_T$ and $\Psi(s)=F(s,\cdot,v,Dv)-F(s,\cdot,w,Dw)$ we have $\Vert \Psi(s)\Vert _{C^0}\le L(1+s^{-1/2})\Vert v-w\Vert _Y$. So, for $t\le T\le1$,
+*Proof.* Use the Banach space $Y_T$ of $v\in C^0([0,T],C_b^0)$ with $Dv\in C^0((0,T],C_b^0)$ and norm $\Vert v\Vert _Y=\sup_t\Vert v(t)\Vert _{C^0}+\sup_tt^{1/2}\Vert Dv(t)\Vert _{C^0}\lt \infty$. Completeness follows by uniform convergence of Cauchy sequences of functions and their gradients on every strip $[\delta,T]$, $\delta>0$, and uniform convergence of the functions down to zero. By 8.1, $t\mapsto P_tf$ is in $Y_T$. For $v,w\in Y_T$ and $\Psi(s)=F(s,\cdot,v,Dv)-F(s,\cdot,w,Dw)$ we have $\Vert \Psi(s)\Vert _{C^0}\le L(1+s^{-1/2})\Vert v-w\Vert _Y$. So, for $t\le T\le1$,
 
 ```math
 \Bigl\|\int_0^tP_{t-s}\Psi(s)ds\Bigr\|_{C^0}\le CL\,t^{1/2}\|v-w\|_Y,\qquad
 t^{1/2}\Bigl\|D\!\int_0^tP_{t-s}\Psi(s)ds\Bigr\|_{C^0}\le CL\,t^{1/2}\int_0^t\frac{ds}{\sqrt{t-s}\sqrt s}\,\|v-w\|_Y=\pi CL\,t^{1/2}\|v-w\|_Y .
 ```
 
-The same estimates with $w=0$, together with the bound for $F(s,x,0,0)$, show that $S$ maps $Y_T$ into itself (continuity in $t$ is shown as in 8.2). For small $T$, $S$ is a contraction. $\square$
+The same estimates with $w=0$, together with the bound for $F(s,x,0,0)$, show that the integral term tends uniformly to zero at zero and has finite weighted gradient norm. For clarity, no uniform continuity in time of $F$ over all $x$ is needed. The source $h(s,x)=F(s,x,v(s,x),Dv(s,x))$ is jointly continuous for $s>0$, belongs to $C_b^0$ in space by the derivative and Lipschitz bounds, and satisfies $\|h(s)\|_\infty\le C_v s^{-1/2}$. Interpret the integrals pointwise using the Gaussian kernel $K_r$. Differentiation in space is justified by $\|DK_r\|_1\le C r^{-1/2}$ and integrability of the resulting bound. At any $t_0>0$, truncate to $s\le t_0-\epsilon$. Both convolutions are continuous in $t$ near $t_0$ in supremum norm by $L^1$ continuity of $K_r,DK_r$ for $r>0$. The omitted tails for $|t-t_0|<\epsilon/2$ are $O_{t_0,v}(\sqrt\epsilon)$ for small $\epsilon$. Spatial uniform continuity follows likewise from translation continuity of the kernels in $L^1$. Thus $S$ maps $Y_T$ into itself and is a contraction for small $T$ depending only on $L$ and the heat estimates. $\square$
 
-**Regularity.** For $t\gt 0$ the solutions are classical: $u(t)$ and $Du(t)$ are bounded on $[\delta,T]$, so $\Phi$ is bounded there, and (1) with 8.1 gives Hölder continuity of $u$ and $Du$ in $x$ and $t$ on $[\delta',T]$. Then the source term in (1) is Hölder continuous, and the volume potential of a Hölder continuous function has continuous derivatives $u_t$, $D^2u$ and satisfies $u_t=\Delta u+F$.
+**Regularity.** In either case restart (1) at $a>0$. The source $h$ evaluated at the solution is bounded on $[a,T]$. On $[2a,T]$ the initial term $P_{t-a}u(a)$ is smooth with bounded derivatives. For the integral term, Gaussian scaling gives $\|D^j K_r\|_1\le C_j r^{-j/2}$. Hence for $0<\beta<1$,
+
+```math
+\|DK_r(\cdot+z)-DK_r\|_1
+\le C\min(r^{-1/2},|z|r^{-1})
+\le C|z|^\beta r^{-(1+\beta)/2}.
+```
+
+Integration gives uniform spatial $\beta$-Hölder continuity of $Du$, and $u$ is spatially Lipschitz. Restarting at $t\ge 2a$ gives time increments over $q>0$ for both functions bounded by $C(q^{\beta/2}+\sqrt q)$, using $\|P_q w-w\|_\infty\le C[w]_{C^\beta}q^{\beta/2}$ from the Gaussian moment and integrating the kernel bounds over the new interval. Thus smoothness of $F$ gives local parabolic Hölder continuity of $h$.
+
+For detail, restart at $2a$ and truncate the integral at $t-\epsilon$. In its second spatial derivatives subtract $h(s,x)$ from $h(s,y)$ under the kernel since $\int D^2K_r=0$. On compact spatial sets the resulting integrand after spatial integration is $O(r^{-1+\beta/2})$ for $r=t-s$ small, by Gaussian scaling on $|y-x|\le1$ and exponential tail decay elsewhere. Thus the second derivatives converge locally uniformly for $t>2a$. The time derivative of the truncated potential equals its Laplacian plus $P_\epsilon h(t-\epsilon)$, whose last term converges locally uniformly to $h(t)$ by continuity and boundedness. Passing to the limit gives continuous $D^2u,u_t$ and $u_t=\Delta u+h$. Since $a$ is arbitrary this holds at all positive interior times.

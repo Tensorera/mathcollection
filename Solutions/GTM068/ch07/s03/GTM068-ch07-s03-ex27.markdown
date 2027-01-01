@@ -2,7 +2,7 @@
 
 **Label:** 7.27
 
-**Status:** Partial
+**Status:** Solved
 
 [Exercise](../../../../ConvertedLatex%28EN%29/GTM068/chapters/ch07-s03-ex01-exercises.tex#L96) · [Rellich–Kato](../../../../ConvertedLatex%28EN%29/GTM068/chapters/ch05-s03-symmetric-and-self-adjoint-operators.tex#L216) · [Polar decomposition](../../../../ConvertedLatex%28EN%29/GTM068/chapters/ch07-s03-the-spectral-theorem-for-self-adjoint-operators.tex#L274)
 
@@ -14,4 +14,31 @@ For real $|\lambda|>1$, suppose $A_\lambda$ were self-adjoint. To justify that s
 
 For the real endpoints $\lambda_0=\pm1$, suppose $A_{\lambda_0}$ were closed. Its graph space is Banach, and $S$ is a closed map from that graph space into $H$ since $S$ is closed on $H$. The closed graph theorem gives $\|Sf\|\le C(\|A_{\lambda_0}f\|+\|f\|)$. For $|t-\lambda_0|C<1/2$ absorb the difference $(t-\lambda_0)Sf$ to get $\|Sf\|\le2C(\|A_tf\|+\|f\|)$. Choose real $t$ inside $(-1,1)$ and real $u$ outside $[-1,1]$ both sufficiently close to $\lambda_0$ so that $2C|u-t|<1$. Then $A_t$ is self-adjoint and $(u-t)S$ has relative bound less than one with respect to $A_t$. Rellich–Kato would make $A_u$ self-adjoint, contradicting the outer-region proof. Thus both real endpoints are nonclosed.
 
-The source starts with the real interval $(-1,1)$ but does not explicitly declare the parameter real in the subsequent modulus statements. The real-parameter result is proved completely. The preceding endpoint argument uses symmetric perturbations and does not settle the additional interpretation involving nonreal $\lambda$ with $|\lambda|=1$.
+The interval $(-1,1)$ suggests a real parameter, but the source does not explicitly restrict the subsequent modulus statements to real scalars. **For complex parameters the unit-circle assertion is false.** Take $H=L^2(0,\infty;\mathbb C)$ and
+$$
+Sf=i f',\qquad D(S)=H^1_0(0,\infty),
+$$
+where the domain is the closure of $C_c^\infty(0,\infty)$ in the first Sobolev norm. This is a densely defined closed operator since that norm is its graph norm. Integration by parts on test functions and passage to the graph closure give symmetry. The same calculation puts $e^{-x}$ in $D(S^*)$, but its trace at zero is $1$, whereas every domain element has zero trace (use $|f(0)|^2\le 2\|f\|\|f'\|$ by integration of $(|f|^2)'$).
+
+Let $F$ and $C$ be the Fourier sine and cosine transforms, with kernels $\sqrt{2/\pi}\sin(xy)$ and $\sqrt{2/\pi}\cos(xy)$ respectively. Both are unitary involutions by Fourier inversion and Plancherel on odd and even extensions. With $M$ multiplication by the frequency $y$ on its maximal domain, we have
+$$
+T=FMF,\qquad f'=C M Ff=CF Tf\quad(f\in D(S)).
+$$
+Indeed, $Ff\in D(M)$ precisely when the odd extension of $f$ belongs to $H^1(\mathbb R)$, by the Fourier characterization of the weak derivative. This condition is equivalent to $f\in H^1_0(0,\infty)$. One direction follows by extending approximating test functions. Conversely, approximate the odd extension in $H^1$ by smooth compactly supported functions and take their odd parts. Each such odd function restricts to a function approximable by test functions on the half-line, since cutting it off on $[0,\varepsilon]$ with a transition on $[\varepsilon,2\varepsilon]$ of derivative $O(1/\varepsilon)$ costs $O(\sqrt\varepsilon)$ in $H^1$ by its $O(x)$ vanishing at zero. Integration by parts gives $Cf'=MFf$ first on test functions and then by closure. Hence $S=(iCF)(FMF)$ with a unitary first factor and a positive self-adjoint second factor of dense range, proving the formulas by uniqueness of polar decomposition.
+
+For $g\in C_c^\infty(0,\infty)$, insert the multiplier $e^{-\varepsilon y}$ between $C$ and $F$. Taking the real part symmetrizes the kernel, so the sine addition formula gives
+$$
+\begin{aligned}
+\operatorname{Re}\langle g,CFg\rangle
+&=\lim_{\varepsilon\downarrow0}\frac1\pi
+\iint_{(0,\infty)^2}\overline{g(x)}g(z)
+\frac{x+z}{\varepsilon^2+(x+z)^2}\,dx\,dz\\
+&=\frac1\pi\int_0^\infty
+\left|\int_0^\infty e^{-tx}g(x)\,dx\right|^2dt\ge0.
+\end{aligned}
+$$
+Indeed the multipliers converge strongly to the identity, and the damped kernel uses $\int_0^\infty e^{-\varepsilon y}\sin((x+z)y)\,dy$. Compact support away from zero justifies dominated convergence and Fubini with $1/(x+z)=\int_0^\infty e^{-t(x+z)}dt$. The inequality extends to all $g\in H$ by density. Thus at $\lambda=-i$,
+$$
+\|A_{-i}f\|^2=\|(I+CF)Tf\|^2\ge 2\|Tf\|^2.
+$$
+Graph convergence therefore forces convergence of the $T$ images, and closedness of $T$ and boundedness of $I+CF$ give closedness of $A_{-i}$. This disproves the unrestricted claim while leaving both real endpoints as proved above.

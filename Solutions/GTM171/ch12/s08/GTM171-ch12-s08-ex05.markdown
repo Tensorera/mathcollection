@@ -1,23 +1,46 @@
 # GTM171 · Exercise 12.8.5
 
 - **Statement:** [ch12-s07-ex01-exercises.tex](../../../../ConvertedLatex%28EN%29/GTM171/chapters/ch12-s07-ex01-exercises.tex)
-- **Status:** Partial
-- **Statement issue:** Proved here with 3R in place of 2R (and for 2R whenever the segments used in the proof stay in B(p,2R)); I have not been able to prove or disprove the statement for B(p,2R).
+- **Status:** Solved
 
-**What the proof of Toponogov's theorem uses.** Let $q,x,y$ be the vertices of a hinge or triangle and $c$ the segment between $x$ and $y$ along which the comparison is made. The proof of Theorem 12.2.2 compares the function $t\mapsto|q\thinspace c(t)|$ with the corresponding function in $S_k^2$, by means of the Hessian estimate of Lemma 12.2.4 for $|q\thinspace \cdot|$ in the support sense at the points $c(t)$, and by one-dimensional comparison arguments along $c$. The Hessian estimate at a point $z=c(t)$ is proved with the help of a segment $\sigma$ from $q$ to $z$ and uses the lower bound $\sec\geq k$ only along $\sigma$ (it is the index form comparison along $\sigma$, Exercise 6.7.25, together with support functions obtained by moving $q$ along $\sigma$). For $k\gt 0$ one also needs that the comparison triangle exists, which follows from the same estimate as in Lemma 12.2.1. *So the theorem holds for a hinge or triangle if $\sec\geq k$ along all segments from $q$ to points of the opposite side* (for all choices of the vertex $q$ which are used).
+**Which points lie in the ball?** In §12.2 a hinge consists of two segments and a triangle consists of three. Thus for a hinge or triangle in $B(p,R)$ every point of each of its specified segments belongs to the ball. We use ambient distances throughout.
 
-**Position of these segments.** Let $q,x,y\in B(p,R)$.
-
-*(a) The sides are in $B(p,2R)$.* If $z$ is on a segment from $x$ to $y$, then $\min(|zx|,|zy|)\leq\frac12|xy|\lt R$, so $|pz|\lt 2R$.
-
-*(b) The segments from $q$ to points $z$ of the side $xy$ are in $B(p,3R)$.* Let $w$ be on a segment $qz$. Then
+If $u,v\in B(p,R)$ and $w$ lies on any minimizing segment $uv$ (which exists by completeness), then
 
 ```math
-|pw|\leq|pq|+|qw|,\qquad|pw|\leq|px|+|xz|+|zw|,\qquad|pw|\leq|py|+|yz|+|zw|.
+|pw|\leq\max\{|pu|,|pv|\}+\min\{|uw|,|vw|\}
+\leq\max\{|pu|,|pv|\}+\tfrac12|uv|\lt 2R.
 ```
 
-Taking the sum of twice the first and the two others, $4|pw|\lt 4R+2|qz|+|xy|$. As $|qz|\leq\frac12(|qx|+|qy|+|xy|)\lt 3R$ and $|xy|\lt 2R$, $4|pw|\lt 4R+6R+2R$, so $|pw|\lt 3R$.
+In particular, for a hinge $qx,xy$ at $x$, let $c:[0,L]\to M$ parametrize $xy$ by arc length starting at $x$. Apply the estimate with $u=q$ and $v=c(t)$ for **every** $t$. This places all the minimizing segments needed for Hessian comparison inside $B(p,2R)$.
 
-**Theorem.** If $\sec\geq k$ on $B(p,3R)$, then Toponogov's theorem holds for hinges and triangles in $B(p,R)$. *Proof.* This follows from (b) and the remark above. By (a) and the estimate in (b), the same is true if $\sec\geq k$ on $B(p,2R)$ and the hinge or triangle has vertices in $B(p,\frac{2R}3)$, or if $|qw|\lt R$ for all the points $w$ in question, for example if the perimeter of the triangle is less than $2R$ ($|qz|\leq\frac12$ perimeter $\lt R$).
+**Positive curvature.** If $k\gt0$, put $D=\pi/\sqrt{k}$. If $2R\gt D$, the whole component of $p$ lies in $B(p,2R)$. Indeed, a minimizing segment from $p$ reaching distance $2R$ would have a minimizing initial portion of length strictly between $D$ and $2R$, contrary to the index form argument of Corollary 6.3.2 (use a parallel unit normal times a half sine wave on that portion). Thus Theorem 12.2.2 applies globally in this case. Otherwise all distances between points of $B(p,R)$ are strictly less than $2R\leq D$, so the comparison hinge exists and all radial distances used above are below $D$.
 
-*What is missing.* For triangles in $B(p,R)$ of perimeter between $2R$ and $6R$ the segments from $q$ to the opposite side could leave $B(p,2R)$, where there is no assumption on the curvature. For such triangles a subdivision argument would be needed.
+**Hinge comparison.** Take the model hinge with the same leg lengths and included angle $\alpha$, and denote its corresponding objects by bars. Write $r=|q\thinspace\cdot|$ and use the modified distance $f_k$ of §12.2, normalized by $f_k(0)=f_k'(0)=0$, $f_k''=1-kf_k$. Set $\rho=f_k\circ r\circ c$ and define $\bar\rho$ analogously. As in the proof of Theorem 12.2.2,
+
+```math
+\rho''+k\rho\leq 1\quad\text{in the support sense},\qquad
+\bar\rho''+k\bar\rho=1.
+```
+
+Indeed, the smooth Hessian estimate of Theorem 6.4.3 uses the curvature bound only along the minimizing radial segment. At a cut point $z=c(t)\ne q$, move $q$ a distance $\varepsilon$ along such a segment to $q_\varepsilon$. The upper support $\varepsilon+|q_\varepsilon\thinspace\cdot|$ is smooth near $z$ since the reversed shortened segment extends minimizing past $q_\varepsilon$. Applying the estimate on the shortened segment and letting $\varepsilon\downarrow0$ gives Lemma 12.2.4 there. Composition with $f_k$ gives the displayed inequality since $f_k'\gt0$ at the positive distances involved and the radial Hessian bound in transverse directions is $f_k''/f_k'$. At $q$ the modified distance is smooth with Hessian $g$.
+
+The initial values agree, and first variation using the specified leg $xq$ gives
+
+```math
+\rho'_+(0)\leq -f_k'(|qx|)\cos\alpha=\bar\rho'(0).
+```
+
+Indeed the same upper support constructed on that leg has exactly this derivative after composition. A zero leg gives equality of endpoint distances directly. The one-dimensional comparison in the proof of Theorem 12.2.2 now gives $\rho\leq\bar\rho$ on $[0,L]$ (for $k\gt0$, $L\lt D$). Since $f_k$ is strictly increasing on the model distance range, this proves $|qy|\leq|\bar q\bar y|$.
+
+**Triangles.** At each vertex the two incident sides form such a hinge. For $k\gt0$ and incident lengths $a,b\lt D$, the largest possible model endpoint distance is $\min(a+b,2D-a-b)$ by the spherical cosine law. Hinge comparison therefore gives the required perimeter bound $a+b+|qy|\leq2D$ at $x$. In every case the actual opposite length is at least $|a-b|$ by the triangle inequality. Hence it occurs for a model angle in $[0,\alpha]$, by continuity and strict monotonicity for positive legs (Proposition 12.2.3). This gives a comparison triangle and proves the angle inequality at each vertex, including the limiting collinear cases.
+
+**Scope.** Requiring only the vertices to lie in $B(p,R)$ would be a stronger formulation. The first estimate then puts the sides in $B(p,2R)$, and for $z\in xy$ and $w\in qz$ one only obtains by the same elementary argument
+
+```math
+2|pw|\leq |pq|+|pz|+|qz|\leq 2(|pq|+|pz|)\lt 6R.
+```
+
+This explains the $3R$ estimate for that formulation. The exercise concerns hinges and triangles in the ball, so the first estimate applies directly to $q,z$.
+
+**Dimension convention.** As in the sectional curvature and model angle comparisons of §12.2, the proof uses dimension at least two. If the curvature hypothesis is interpreted as vacuously true in dimension one, the unrestricted assertion with comparison existence is false. Take the complete real line, $p=0$, $k=1$, $R=5$, and the hinge with successive vertices $-4,0,1$. Its leg of length $4$ cannot be a segment in the unit spherical model, whose diameter is $\pi$.

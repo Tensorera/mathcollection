@@ -1,6 +1,6 @@
 # GTM013 — Rings and Categories of Modules
 
-474 recorded items; 471 Solved, 3 Partial, 0 Not solved, 0 No problem posed. Statuses are author assessments.
+474 items. 474 solved, 0 partial, 0 not solved, 0 with no problem posed. Statuses are author assessments.
 
 All identified exercises attempted.
 
@@ -135,7 +135,7 @@ All identified exercises attempted.
 - [Exercise 7.13](ch02/s07/GTM013-ch02-s07-ex13.markdown) — Solved
 - [Exercise 7.14](ch02/s07/GTM013-ch02-s07-ex14.markdown) — Solved
 - [Exercise 7.15](ch02/s07/GTM013-ch02-s07-ex15.markdown) — Solved
-- [Exercise 7.16](ch02/s07/GTM013-ch02-s07-ex16.markdown) — Partial
+- [Exercise 7.16](ch02/s07/GTM013-ch02-s07-ex16.markdown) — Solved
 - [Exercise 7.17](ch02/s07/GTM013-ch02-s07-ex17.markdown) — Solved
 - [Exercise 7.18](ch02/s07/GTM013-ch02-s07-ex18.markdown) — Solved
 - [Exercise 8.1](ch02/s08/GTM013-ch02-s08-ex01.markdown) — Solved
@@ -180,7 +180,7 @@ All identified exercises attempted.
 - [Exercise 10.10](ch03/s10/GTM013-ch03-s10-ex10.markdown) — Solved
 - [Exercise 10.11](ch03/s10/GTM013-ch03-s10-ex11.markdown) — Solved
 - [Exercise 10.12](ch03/s10/GTM013-ch03-s10-ex12.markdown) — Solved
-- [Unnumbered exercise between 10.12 and 10.14](ch03/s10/GTM013-ch03-s10-ex13.markdown) — Partial
+- [Unnumbered exercise between 10.12 and 10.14](ch03/s10/GTM013-ch03-s10-ex13.markdown) — Solved
 - [Exercise 10.14](ch03/s10/GTM013-ch03-s10-ex14.markdown) — Solved
 - [Exercise 10.15](ch03/s10/GTM013-ch03-s10-ex15.markdown) — Solved
 - [Exercise 10.16](ch03/s10/GTM013-ch03-s10-ex16.markdown) — Solved
@@ -315,7 +315,7 @@ All identified exercises attempted.
 - [Exercise 18.27](ch05/s18/GTM013-ch05-s18-ex27.markdown) — Solved
 - [Exercise 18.28](ch05/s18/GTM013-ch05-s18-ex28.markdown) — Solved
 - [Exercise 18.29](ch05/s18/GTM013-ch05-s18-ex29.markdown) — Solved
-- [Exercise 18.30](ch05/s18/GTM013-ch05-s18-ex30.markdown) — Partial
+- [Exercise 18.30](ch05/s18/GTM013-ch05-s18-ex30.markdown) — Solved
 - [Exercise 18.31](ch05/s18/GTM013-ch05-s18-ex31.markdown) — Solved
 - [Exercise 18.32](ch05/s18/GTM013-ch05-s18-ex32.markdown) — Solved
 - [Exercise 19.1](ch05/s19/GTM013-ch05-s19-ex01.markdown) — Solved

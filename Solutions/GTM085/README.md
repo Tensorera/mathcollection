@@ -1,6 +1,6 @@
 # GTM085 — Fourier Series A Modern Introduction Volume 2
 
-615 recorded items; 611 Solved, 3 Partial, 1 Not solved, 0 No problem posed. Statuses are author assessments.
+615 items. 615 solved, 0 partial, 0 not solved, 0 with no problem posed. Statuses are author assessments.
 
 All identified exercises attempted.
 
@@ -8,8 +8,8 @@ All identified exercises attempted.
 - [11.3.2 (continuous case of (11.3.1))](ch11/s03/GTM085-ch11-s03-continuous-radius.markdown) — Solved
 - [11.3.1 (minimal idempotents)](ch11/s03/GTM085-ch11-s03-minimal-idempotents.markdown) — Solved
 - [11.3.4, Problem 1](ch11/s03/GTM085-ch11-s03-problem01.markdown) — Solved
-- [11.3.4, Problem 2](ch11/s03/GTM085-ch11-s03-problem02.markdown) — Partial
-- [11.3.4, Problem 3](ch11/s03/GTM085-ch11-s03-problem03.markdown) — Partial
+- [11.3.4, Problem 2](ch11/s03/GTM085-ch11-s03-problem02.markdown) — Solved
+- [11.3.4, Problem 3](ch11/s03/GTM085-ch11-s03-problem03.markdown) — Solved
 - [11.4.14 (verification of (11.4.25))](ch11/s04/GTM085-ch11-s04-cauchy-bound.markdown) — Solved
 - [11.4.9 (isometry and maximal kernels)](ch11/s04/GTM085-ch11-s04-characters.markdown) — Solved
 - [11.4.15 (verification of (11.4.29))](ch11/s04/GTM085-ch11-s04-contour-integral.markdown) — Solved
@@ -42,7 +42,7 @@ All identified exercises attempted.
 - [11.25](ch11/s04/GTM085-ch11-s04-ex25.markdown) — Solved
 - [11.26](ch11/s04/GTM085-ch11-s04-ex26.markdown) — Solved
 - [11.27](ch11/s04/GTM085-ch11-s04-ex27.markdown) — Solved
-- [11.4.18 (factorization verification)](ch11/s04/GTM085-ch11-s04-factorization.markdown) — Partial
+- [11.4.18 (factorization verification)](ch11/s04/GTM085-ch11-s04-factorization.markdown) — Solved
 - [11.4.7 (quotient algebra verification)](ch11/s04/GTM085-ch11-s04-quotient.markdown) — Solved
 - [11.4.14 (dual seminorm)](ch11/s04/GTM085-ch11-s04-seminorm.markdown) — Solved
 - [11.4.1(1)](ch11/s04/GTM085-ch11-s04-unitization.markdown) — Solved
@@ -101,7 +101,7 @@ All identified exercises attempted.
 - [12.21](ch12/s13/GTM085-ch12-s13-ex21.markdown) — Solved
 - [12.22](ch12/s13/GTM085-ch12-s13-ex22.markdown) — Solved
 - [12.23](ch12/s13/GTM085-ch12-s13-ex23.markdown) — Solved
-- [12.24](ch12/s13/GTM085-ch12-s13-ex24.markdown) — Not solved
+- [12.24](ch12/s13/GTM085-ch12-s13-ex24.markdown) — Solved
 - [12.25](ch12/s13/GTM085-ch12-s13-ex25.markdown) — Solved
 - [12.26](ch12/s13/GTM085-ch12-s13-ex26.markdown) — Solved
 - [12.27](ch12/s13/GTM085-ch12-s13-ex27.markdown) — Solved

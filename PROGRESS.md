@@ -12,7 +12,7 @@
 | Sampled review | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Proofreading on main | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
-| Solutions | 73 / 304 | 24.0% | 0 | 44 | 187 | 0 | 0 | 0 |
+| Solutions | 105 / 304 | 34.5% | 0 | 12 | 187 | 0 | 0 | 0 |
 | Chinese translation | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 
 ## Volumes
@@ -25,40 +25,40 @@ Check existing work, contributor assignments and open PRs before claiming a task
 
 | ID | Title | Typesetting | Astra | Proofreading | Exercises | Solutions | Translation | Assigned to |
 | --- | --- | :---: | :---: | :---: | :---: | :---: | :---: | --- |
-| [GTM001](ConvertedLatex%28EN%29/GTM001/) | Introduction to Axiomatic Set Theory | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
+| [GTM001](ConvertedLatex%28EN%29/GTM001/) | Introduction to Axiomatic Set Theory | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM002](ConvertedLatex%28EN%29/GTM002/) | Measure and Category | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM003](ConvertedLatex%28EN%29/GTM003/) | Topological Vector Spaces | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM004](ConvertedLatex%28EN%29/GTM004/) | A Course in Homological Algebra | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM005](ConvertedLatex%28EN%29/GTM005/) | Categories for the Working Mathematician | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
-| [GTM006](ConvertedLatex%28EN%29/GTM006/) | Projective Planes | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
+| [GTM006](ConvertedLatex%28EN%29/GTM006/) | Projective Planes | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM007](ConvertedLatex%28EN%29/GTM007/) | A course in arithmetic | ✅ | ✅ | ✅ | ⬜ | ✅ | ⬜ | — |
-| [GTM008](ConvertedLatex%28EN%29/GTM008/) | Axiomatic Set Theory | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
+| [GTM008](ConvertedLatex%28EN%29/GTM008/) | Axiomatic Set Theory | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM009](ConvertedLatex%28EN%29/GTM009/) | Introduction to Lie Algebras and Representation Theory | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM010](ConvertedLatex%28EN%29/GTM010/) | A Course in Simple-Homotopy Theory | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
-| [GTM011](ConvertedLatex%28EN%29/GTM011/) | Functions of One Complex Variable I | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
+| [GTM011](ConvertedLatex%28EN%29/GTM011/) | Functions of One Complex Variable I | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM012](ConvertedLatex%28EN%29/GTM012/) | Advanced Mathematical Analysis | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
-| [GTM013](ConvertedLatex%28EN%29/GTM013/) | Rings and Categories of Modules | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
-| [GTM014](ConvertedLatex%28EN%29/GTM014/) | Stable Mappings and Their Singularities | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
+| [GTM013](ConvertedLatex%28EN%29/GTM013/) | Rings and Categories of Modules | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
+| [GTM014](ConvertedLatex%28EN%29/GTM014/) | Stable Mappings and Their Singularities | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM015](ConvertedLatex%28EN%29/GTM015/) | Lectures in Functional Analysis and Operator Theory | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM016](ConvertedLatex%28EN%29/GTM016/) | The Structure of Fields | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
-| [GTM017](ConvertedLatex%28EN%29/GTM017/) | Random Processes | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
+| [GTM017](ConvertedLatex%28EN%29/GTM017/) | Random Processes | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM018](ConvertedLatex%28EN%29/GTM018/) | Measure Theory | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM019](ConvertedLatex%28EN%29/GTM019/) | A Hilbert Space Problem Book | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
-| [GTM020](ConvertedLatex%28EN%29/GTM020/) | Fibre Bundles | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
+| [GTM020](ConvertedLatex%28EN%29/GTM020/) | Fibre Bundles | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM021](ConvertedLatex%28EN%29/GTM021/) | Linear Algebraic Groups | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM022](ConvertedLatex%28EN%29/GTM022/) | An Algebraic Introduction to Mathematical Logic | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
-| [GTM023](ConvertedLatex%28EN%29/GTM023/) | Linear Algebra | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
+| [GTM023](ConvertedLatex%28EN%29/GTM023/) | Linear Algebra | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM024](ConvertedLatex%28EN%29/GTM024/) | Geometric Functional Analysis and its Applications | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
-| [GTM025](ConvertedLatex%28EN%29/GTM025/) | Real and Abstract Analysis | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
-| [GTM026](ConvertedLatex%28EN%29/GTM026/) | Algebraic Theories | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
+| [GTM025](ConvertedLatex%28EN%29/GTM025/) | Real and Abstract Analysis | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
+| [GTM026](ConvertedLatex%28EN%29/GTM026/) | Algebraic Theories | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM027](ConvertedLatex%28EN%29/GTM027/) | General Topology | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM028](ConvertedLatex%28EN%29/GTM028/) | Commutative Algebra Volume I | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM029](ConvertedLatex%28EN%29/GTM029/) | Commutative Algebra Volume II | ✅ | ✅ | ✅ | ⬜ | ✅ | ⬜ | — |
 | [GTM030](ConvertedLatex%28EN%29/GTM030/) | Lectures in Abstract Algebra I Basic Concepts | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM031](ConvertedLatex%28EN%29/GTM031/) | Lectures in Abstract Algebra II. Linear Algebra | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
-| [GTM032](ConvertedLatex%28EN%29/GTM032/) | Lectures in Abstract Algebra III. Theory of Fields and Galois Theory | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
+| [GTM032](ConvertedLatex%28EN%29/GTM032/) | Lectures in Abstract Algebra III. Theory of Fields and Galois Theory | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM033](ConvertedLatex%28EN%29/GTM033/) | Differential Topology | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
-| [GTM034](ConvertedLatex%28EN%29/GTM034/) | Principles of Random Walk | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
+| [GTM034](ConvertedLatex%28EN%29/GTM034/) | Principles of Random Walk | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM035](ConvertedLatex%28EN%29/GTM035/) | Several Complex Variables and Banach Algebras | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM036](ConvertedLatex%28EN%29/GTM036/) | Linear Topological Spaces | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM037](ConvertedLatex%28EN%29/GTM037/) | Mathematical Logic | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
@@ -70,7 +70,7 @@ Check existing work, contributor assignments and open PRs before claiming a task
 | [GTM043](ConvertedLatex%28EN%29/GTM043/) | Rings of Continuous Functions | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM044](ConvertedLatex%28EN%29/GTM044/) | Elementary Algebraic Geometry | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM045](ConvertedLatex%28EN%29/GTM045/) | Probability Theory I | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
-| [GTM046](ConvertedLatex%28EN%29/GTM046/) | Probability Theory II | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
+| [GTM046](ConvertedLatex%28EN%29/GTM046/) | Probability Theory II | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM047](ConvertedLatex%28EN%29/GTM047/) | Geometric Topology in Dimensions 2 and 3 | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM048](ConvertedLatex%28EN%29/GTM048/) | General Relativity for Mathematicians | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM049](ConvertedLatex%28EN%29/GTM049/) | Linear Geometry | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
@@ -78,45 +78,45 @@ Check existing work, contributor assignments and open PRs before claiming a task
 | [GTM051](ConvertedLatex%28EN%29/GTM051/) | A Course in Differential Geometry | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM052](ConvertedLatex%28EN%29/GTM052/) | Algebraic geometry | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
 | [GTM053](ConvertedLatex%28EN%29/GTM053/) | A Course in Mathematical Logic for Mathematicians | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
-| [GTM054](ConvertedLatex%28EN%29/GTM054/) | Combinatorics with Emphasis on the Theory of Graphs | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
+| [GTM054](ConvertedLatex%28EN%29/GTM054/) | Combinatorics with Emphasis on the Theory of Graphs | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM055](ConvertedLatex%28EN%29/GTM055/) | Introduction to Operator Theory I | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM056](ConvertedLatex%28EN%29/GTM056/) | Algebraic Topology: An Introduction | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
-| [GTM057](ConvertedLatex%28EN%29/GTM057/) | Introduction to Knot Theory | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
+| [GTM057](ConvertedLatex%28EN%29/GTM057/) | Introduction to Knot Theory | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM058](ConvertedLatex%28EN%29/GTM058/) | p-adic Numbers, p-adic Analysis, and Zeta-Functions | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM059](ConvertedLatex%28EN%29/GTM059/) | Cyclotomic Fields | ✅ | ✅ | ✅ | ⬜ | ✅ | ⬜ | — |
 | [GTM060](ConvertedLatex%28EN%29/GTM060/) | Mathematical Methods of Classical Mechanics | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
-| [GTM061](ConvertedLatex%28EN%29/GTM061/) | Elements of Homotopy Theory | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
+| [GTM061](ConvertedLatex%28EN%29/GTM061/) | Elements of Homotopy Theory | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM062](ConvertedLatex%28EN%29/GTM062/) | Fundamentals of the Theory of Groups | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
 | [GTM063](ConvertedLatex%28EN%29/GTM063/) | Graph Theory | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
 | [GTM064](ConvertedLatex%28EN%29/GTM064/) | Fourier Series A Modern Introduction Volume 1 | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
 | [GTM065](ConvertedLatex%28EN%29/GTM065/) | Differential Analysis on Complex Manifolds | ✅ | ✅ | ✅ | ⬜ | 🟡 | ⬜ | — |
 | [GTM066](ConvertedLatex%28EN%29/GTM066/) | Introduction to Aﬀine Group Schemes | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
-| [GTM067](ConvertedLatex%28EN%29/GTM067/) | Local Fields | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
-| [GTM068](ConvertedLatex%28EN%29/GTM068/) | Linear Operators in Hilbert Spaces | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
-| [GTM069](ConvertedLatex%28EN%29/GTM069/) | Cyclotomic Fields II | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
-| [GTM070](ConvertedLatex%28EN%29/GTM070/) | Singular Homology Theory | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
+| [GTM067](ConvertedLatex%28EN%29/GTM067/) | Local Fields | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
+| [GTM068](ConvertedLatex%28EN%29/GTM068/) | Linear Operators in Hilbert Spaces | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
+| [GTM069](ConvertedLatex%28EN%29/GTM069/) | Cyclotomic Fields II | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
+| [GTM070](ConvertedLatex%28EN%29/GTM070/) | Singular Homology Theory | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM071](ConvertedLatex%28EN%29/GTM071/) | Riemann Surfaces | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
-| [GTM072](ConvertedLatex%28EN%29/GTM072/) | Classical Topology and Combinatorial Group Theory | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
-| [GTM073](ConvertedLatex%28EN%29/GTM073/) | Algebra | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
+| [GTM072](ConvertedLatex%28EN%29/GTM072/) | Classical Topology and Combinatorial Group Theory | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
+| [GTM073](ConvertedLatex%28EN%29/GTM073/) | Algebra | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM074](ConvertedLatex%28EN%29/GTM074/) | Multiplicative Number Theory | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM075](ConvertedLatex%28EN%29/GTM075/) | Basic Theory of Algebraic Groups and Lie Algebras | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
-| [GTM076](ConvertedLatex%28EN%29/GTM076/) | Algebraic Geometry | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
+| [GTM076](ConvertedLatex%28EN%29/GTM076/) | Algebraic Geometry | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM077](ConvertedLatex%28EN%29/GTM077/) | Lectures on the Theory of Algebraic Numbers | ✅ | ✅ | ✅ | ⬜ | ✅ | ⬜ | — |
 | [GTM078](ConvertedLatex%28EN%29/GTM078/) | A Course in Universal Algebra | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
 | [GTM079](ConvertedLatex%28EN%29/GTM079/) | An Introduction to Ergodic Theory | ✅ | ✅ | ✅ | ⬜ | 🟡 | ⬜ | — |
-| [GTM080](ConvertedLatex%28EN%29/GTM080/) | A Course in the Theory of Groups | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
+| [GTM080](ConvertedLatex%28EN%29/GTM080/) | A Course in the Theory of Groups | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM081](ConvertedLatex%28EN%29/GTM081/) | Lectures on Riemann Surfaces | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM082](ConvertedLatex%28EN%29/GTM082/) | Differential Forms in Algebraic Topology | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM083](ConvertedLatex%28EN%29/GTM083/) | Introduction to Cyclotomic Fields | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM084](ConvertedLatex%28EN%29/GTM084/) | A Classical Introduction to Modern Number Theory | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
-| [GTM085](ConvertedLatex%28EN%29/GTM085/) | Fourier Series A Modern Introduction Volume 2 | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
+| [GTM085](ConvertedLatex%28EN%29/GTM085/) | Fourier Series A Modern Introduction Volume 2 | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM086](ConvertedLatex%28EN%29/GTM086/) | Introduction to Coding Theory | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM087](ConvertedLatex%28EN%29/GTM087/) | Cohomology of Groups | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM088](ConvertedLatex%28EN%29/GTM088/) | Associative Algebras | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM089](ConvertedLatex%28EN%29/GTM089/) | Introduction to Algebraic and Abelian Functions | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM090](ConvertedLatex%28EN%29/GTM090/) | An Introduction to Convex Polytopes | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM091](ConvertedLatex%28EN%29/GTM091/) | The Geometry of Discrete Groups | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
-| [GTM092](ConvertedLatex%28EN%29/GTM092/) | Sequences and Series in Banach Spaces | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
+| [GTM092](ConvertedLatex%28EN%29/GTM092/) | Sequences and Series in Banach Spaces | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM093](ConvertedLatex%28EN%29/GTM093/) | Modern Geometry — Methods and Applications I | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM094](ConvertedLatex%28EN%29/GTM094/) | Foundations of Differentiable Manifolds and Lie Groups | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM095-1](ConvertedLatex%28EN%29/GTM095-1/) | Probability I | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
@@ -196,12 +196,12 @@ Check existing work, contributor assignments and open PRs before claiming a task
 | [GTM168](ConvertedLatex%28EN%29/GTM168/) | Combinatorial Convexity and Algebraic Geometry | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM169](ConvertedLatex%28EN%29/GTM169/) | Matrix Analysis | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM170](ConvertedLatex%28EN%29/GTM170/) | Sheaf Theory | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
-| [GTM171](ConvertedLatex%28EN%29/GTM171/) | Riemannian Geometry | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
-| [GTM172](ConvertedLatex%28EN%29/GTM172/) | Classical Topics in Complex Function Theory | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
+| [GTM171](ConvertedLatex%28EN%29/GTM171/) | Riemannian Geometry | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
+| [GTM172](ConvertedLatex%28EN%29/GTM172/) | Classical Topics in Complex Function Theory | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM173](ConvertedLatex%28EN%29/GTM173/) | Graph Theory | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM174](ConvertedLatex%28EN%29/GTM174/) | Foundations of Real and Abstract Analysis | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM175](ConvertedLatex%28EN%29/GTM175/) | An Introduction to Knot Theory | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
-| [GTM176](ConvertedLatex%28EN%29/GTM176/) | Introduction to Riemannian Manifolds | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
+| [GTM176](ConvertedLatex%28EN%29/GTM176/) | Introduction to Riemannian Manifolds | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM177](ConvertedLatex%28EN%29/GTM177/) | Analytic Number Theory | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM178](ConvertedLatex%28EN%29/GTM178/) | Nonsmooth Analysis and Control Theory | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM179](ConvertedLatex%28EN%29/GTM179/) | Banach Algebra Techniques in Operator Theory | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
@@ -239,7 +239,7 @@ Check existing work, contributor assignments and open PRs before claiming a task
 | [GTM211](ConvertedLatex%28EN%29/GTM211/) | Algebra | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM212](ConvertedLatex%28EN%29/GTM212/) | Lectures on Discrete Geometry | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM213](ConvertedLatex%28EN%29/GTM213/) | From Holomorphic Functions to Complex Manifolds | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
-| [GTM214](ConvertedLatex%28EN%29/GTM214/) | Partial Differential Equations | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
+| [GTM214](ConvertedLatex%28EN%29/GTM214/) | Partial Differential Equations | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM215](ConvertedLatex%28EN%29/GTM215/) | Algebraic Functions and Projective Curves | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM216](ConvertedLatex%28EN%29/GTM216/) | Matrices | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM217](ConvertedLatex%28EN%29/GTM217/) | Model Theory | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
@@ -293,7 +293,7 @@ Check existing work, contributor assignments and open PRs before claiming a task
 | [GTM265](ConvertedLatex%28EN%29/GTM265/) | Unbounded Self-adjoint Operators on Hilbert Space | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM266](ConvertedLatex%28EN%29/GTM266/) | Calculus Without Derivatives | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM267](ConvertedLatex%28EN%29/GTM267/) | Quantum Theory for Mathematicians | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
-| [GTM268](ConvertedLatex%28EN%29/GTM268/) | Geometric Analysis of the Bergman Kernel and Metric | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
+| [GTM268](ConvertedLatex%28EN%29/GTM268/) | Geometric Analysis of the Bergman Kernel and Metric | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM269](ConvertedLatex%28EN%29/GTM269/) | Locally Convex Spaces | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM270](ConvertedLatex%28EN%29/GTM270/) | Fundamentals of Algebraic Topology | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM271](ConvertedLatex%28EN%29/GTM271/) | Integer Programming | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |

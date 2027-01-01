@@ -1,6 +1,6 @@
 # GTM063 — Graph Theory
 
-269 recorded items; 264 Solved, 5 Partial, 0 Not solved, 0 No problem posed. Statuses are author assessments.
+269 items. 267 solved, 2 partial, 0 not solved, 0 with no problem posed. Statuses are author assessments.
 
 All identified exercises attempted.
 
@@ -47,12 +47,12 @@ All identified exercises attempted.
 - [5.](ch02/s03/GTM063-ch02-s03-ex05.markdown) — Solved
 - [6.](ch02/s03/GTM063-ch02-s03-ex06.markdown) — Solved
 - [7.](ch02/s03/GTM063-ch02-s03-ex07.markdown) — Solved
-- [8.](ch02/s03/GTM063-ch02-s03-ex08.markdown) — Partial
+- [8.](ch02/s03/GTM063-ch02-s03-ex08.markdown) — Solved
 - [9.](ch02/s03/GTM063-ch02-s03-ex09.markdown) — Solved
 - [10.⁻](ch02/s03/GTM063-ch02-s03-ex10.markdown) — Solved
 - [11.](ch02/s03/GTM063-ch02-s03-ex11.markdown) — Solved
-- [12.](ch02/s03/GTM063-ch02-s03-ex12.markdown) — Partial
-- [13.](ch02/s03/GTM063-ch02-s03-ex13.markdown) — Partial
+- [12.](ch02/s03/GTM063-ch02-s03-ex12.markdown) — Solved
+- [13.](ch02/s03/GTM063-ch02-s03-ex13.markdown) — Solved
 - [14.⁻](ch02/s03/GTM063-ch02-s03-ex14.markdown) — Solved
 - [15.](ch02/s03/GTM063-ch02-s03-ex15.markdown) — Solved
 - [16.](ch02/s03/GTM063-ch02-s03-ex16.markdown) — Solved

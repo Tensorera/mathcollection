@@ -2,7 +2,7 @@
 
 **Label:** Remark after Theorem 4.28
 
-**Status:** Partial
+**Status:** Solved
 
 [Source](../../../../ConvertedLatex%28EN%29/GTM079/chapters/ch04-s09-bernoulli-automorphisms-and-kolmogorov-automorphisms.tex#L26)
 
@@ -17,3 +17,5 @@ connects a vertex to the uniform distribution. Continuity and the intermediate v
 Given $x>0$, choose an integer $n\ge e^x$. Some vector on this path has entropy $x$, and its two-sided Bernoulli shift has entropy $x$ by the independent-coordinate calculation. The value zero is realized by a one-state shift, and infinite entropy by a nonatomic base.
 
 **Source defect.** The domain on line 26 explicitly permits $p_i=0$. Its claimed image $(0,\log n]$ omits the value zero achieved at a vertex. The exact image of the printed domain is $[0,\log n]$, including the singleton case $n=1$. The positive-entropy existence conclusion remains valid.
+
+Indeed the join of $k$ consecutive translates of the coordinate partition has entropy $kH(p)$ by independence, and all integer translates generate the product algebra, so the finite generator theorem gives equality with system entropy. For a nonatomic base the same lower bound applied to equiprobable partitions of arbitrarily large size suffices.

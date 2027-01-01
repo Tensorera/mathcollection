@@ -1,8 +1,8 @@
 # GTM011 worked solutions
 
-Of 452 numbered exercises, 451 are solved and one is partial. All 42 additional prose items are solved. In total, 493 items are solved and one is partial.
+494 items. 494 solved, 0 partial, 0 not solved, 0 with no problem posed. Statuses are author assessments.
 
-[III.2.15](ch03/s02/GTM011-ch03-s02-ex15.markdown) ends at “determine the” in the supplied source. The solution computes the image, closure and boundary conditionally.
+[III.2.15](ch03/s02/GTM011-ch03-s02-ex15.markdown) now uses the restored exercise statement.
 
 ## Chapter I
 
@@ -40,7 +40,7 @@ Of 452 numbered exercises, 451 are solved and one is partial. All 42 additional 
 
 **§1**  [1](ch03/s01/GTM011-ch03-s01-ex01.markdown) · [2](ch03/s01/GTM011-ch03-s01-ex02.markdown) · [3](ch03/s01/GTM011-ch03-s01-ex03.markdown) · [4](ch03/s01/GTM011-ch03-s01-ex04.markdown) · [5](ch03/s01/GTM011-ch03-s01-ex05.markdown) · [6](ch03/s01/GTM011-ch03-s01-ex06.markdown) · [7](ch03/s01/GTM011-ch03-s01-ex07.markdown)
 
-**§2**  [1](ch03/s02/GTM011-ch03-s02-ex01.markdown) · [2](ch03/s02/GTM011-ch03-s02-ex02.markdown) · [3](ch03/s02/GTM011-ch03-s02-ex03.markdown) · [4](ch03/s02/GTM011-ch03-s02-ex04.markdown) · [5](ch03/s02/GTM011-ch03-s02-ex05.markdown) · [6](ch03/s02/GTM011-ch03-s02-ex06.markdown) · [7](ch03/s02/GTM011-ch03-s02-ex07.markdown) · [8](ch03/s02/GTM011-ch03-s02-ex08.markdown) · [9](ch03/s02/GTM011-ch03-s02-ex09.markdown) · [10](ch03/s02/GTM011-ch03-s02-ex10.markdown) · [11](ch03/s02/GTM011-ch03-s02-ex11.markdown) · [12](ch03/s02/GTM011-ch03-s02-ex12.markdown) · [13](ch03/s02/GTM011-ch03-s02-ex13.markdown) · [14](ch03/s02/GTM011-ch03-s02-ex14.markdown) · [15 (Partial)](ch03/s02/GTM011-ch03-s02-ex15.markdown) · [16](ch03/s02/GTM011-ch03-s02-ex16.markdown) · [17](ch03/s02/GTM011-ch03-s02-ex17.markdown) · [18](ch03/s02/GTM011-ch03-s02-ex18.markdown) · [19](ch03/s02/GTM011-ch03-s02-ex19.markdown) · [20](ch03/s02/GTM011-ch03-s02-ex20.markdown) · [21](ch03/s02/GTM011-ch03-s02-ex21.markdown)
+**§2**  [1](ch03/s02/GTM011-ch03-s02-ex01.markdown) · [2](ch03/s02/GTM011-ch03-s02-ex02.markdown) · [3](ch03/s02/GTM011-ch03-s02-ex03.markdown) · [4](ch03/s02/GTM011-ch03-s02-ex04.markdown) · [5](ch03/s02/GTM011-ch03-s02-ex05.markdown) · [6](ch03/s02/GTM011-ch03-s02-ex06.markdown) · [7](ch03/s02/GTM011-ch03-s02-ex07.markdown) · [8](ch03/s02/GTM011-ch03-s02-ex08.markdown) · [9](ch03/s02/GTM011-ch03-s02-ex09.markdown) · [10](ch03/s02/GTM011-ch03-s02-ex10.markdown) · [11](ch03/s02/GTM011-ch03-s02-ex11.markdown) · [12](ch03/s02/GTM011-ch03-s02-ex12.markdown) · [13](ch03/s02/GTM011-ch03-s02-ex13.markdown) · [14](ch03/s02/GTM011-ch03-s02-ex14.markdown) · [15](ch03/s02/GTM011-ch03-s02-ex15.markdown) · [16](ch03/s02/GTM011-ch03-s02-ex16.markdown) · [17](ch03/s02/GTM011-ch03-s02-ex17.markdown) · [18](ch03/s02/GTM011-ch03-s02-ex18.markdown) · [19](ch03/s02/GTM011-ch03-s02-ex19.markdown) · [20](ch03/s02/GTM011-ch03-s02-ex20.markdown) · [21](ch03/s02/GTM011-ch03-s02-ex21.markdown)
 
 **§2 prose**  [Harmonic conjugates](ch03/s02/GTM011-ch03-s02-ex00-harmonic-conjugates.markdown)
 

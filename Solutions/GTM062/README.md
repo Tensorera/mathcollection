@@ -1,6 +1,6 @@
 # GTM062 — Fundamentals of the Theory of Groups
 
-672 recorded items; 671 Solved, 1 Partial, 0 Not solved, 0 No problem posed. Statuses are author assessments.
+672 items. 671 solved, 1 partial, 0 not solved, 0 with no problem posed. Statuses are author assessments.
 
 All identified exercises attempted.
 

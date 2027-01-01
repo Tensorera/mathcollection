@@ -1,6 +1,6 @@
 # GTM050 — Fermat’s Last Theorem
 
-400 recorded items; 394 Solved, 6 Partial, 0 Not solved, 0 No problem posed. Statuses are author assessments.
+400 items. 399 solved, 1 partial, 0 not solved, 0 with no problem posed. Statuses are author assessments.
 
 All identified exercises attempted.
 
@@ -13,7 +13,7 @@ All identified exercises attempted.
 - [A.1 — Exercise 7.](back01/s01/GTM050-back01-s01-ex07.markdown) — Solved
 - [A.2 — Exercise 1.](back01/s02/GTM050-back01-s02-ex01.markdown) — Solved
 - [A.2 — Exercise 2.](back01/s02/GTM050-back01-s02-ex02.markdown) — Solved
-- [A.2 — Exercise 3.](back01/s02/GTM050-back01-s02-ex03.markdown) — Partial
+- [A.2 — Exercise 3.](back01/s02/GTM050-back01-s02-ex03.markdown) — Solved
 - [1.2 — You might find it interesting to carry out the arithmetic needed to verify that this is indeed a Pythagorean triple.](ch01/s02/GTM050-ch01-s02-verify01.markdown) — Solved
 - [1.3 — Exercise 1.](ch01/s03/GTM050-ch01-s03-ex01.markdown) — Solved
 - [1.3 — Exercise 2.](ch01/s03/GTM050-ch01-s03-ex02.markdown) — Solved
@@ -44,7 +44,7 @@ All identified exercises attempted.
 - [1.9 — Exercise 12.](ch01/s09/GTM050-ch01-s09-ex12.markdown) — Solved
 - [1.9 — Exercise 13.](ch01/s09/GTM050-ch01-s09-ex13.markdown) — Solved
 - [1.10 — given a number which is a sum of two cubes, write it in another way as a sum of two cubes.](ch01/s10/GTM050-ch01-s10-cubes01.markdown) — Solved
-- [1.10 — Exercise 1.](ch01/s10/GTM050-ch01-s10-ex01.markdown) — Partial
+- [1.10 — Exercise 1.](ch01/s10/GTM050-ch01-s10-ex01.markdown) — Solved
 - [1.10 — (1)](ch01/s10/GTM050-ch01-s10-problem01.markdown) — Solved
 - [1.10 — (2)](ch01/s10/GTM050-ch01-s10-problem02.markdown) — Solved
 - [2.3 — Exercise 1.](ch02/s03/GTM050-ch02-s03-ex01.markdown) — Solved
@@ -68,7 +68,7 @@ All identified exercises attempted.
 - [2.6 — Exercise 1.](ch02/s06/GTM050-ch02-s06-ex01.markdown) — Solved
 - [2.6 — Exercise 2.](ch02/s06/GTM050-ch02-s06-ex02.markdown) — Solved
 - [2.6 — Exercise 3.](ch02/s06/GTM050-ch02-s06-ex03.markdown) — Solved
-- [2.6 — Exercise 4.](ch02/s06/GTM050-ch02-s06-ex04.markdown) — Partial
+- [2.6 — Exercise 4.](ch02/s06/GTM050-ch02-s06-ex04.markdown) — Solved
 - [3.2 — Exercise 1.](ch03/s02/GTM050-ch03-s02-ex01.markdown) — Solved
 - [3.2 — Exercise 2.](ch03/s02/GTM050-ch03-s02-ex02.markdown) — Solved
 - [3.2 — Exercise 3.](ch03/s02/GTM050-ch03-s02-ex03.markdown) — Solved
@@ -360,8 +360,8 @@ All identified exercises attempted.
 - [8.5 — Exercise 6.](ch08/s05/GTM050-ch08-s05-ex06.markdown) — Solved
 - [8.5 — Exercise 7.](ch08/s05/GTM050-ch08-s05-ex07.markdown) — Solved
 - [8.5 — Exercise 8.](ch08/s05/GTM050-ch08-s05-ex08.markdown) — Solved
-- [8.5 — Exercise 9.](ch08/s05/GTM050-ch08-s05-ex09.markdown) — Partial
-- [8.5 — Exercise 10.](ch08/s05/GTM050-ch08-s05-ex10.markdown) — Partial
+- [8.5 — Exercise 9.](ch08/s05/GTM050-ch08-s05-ex09.markdown) — Solved
+- [8.5 — Exercise 10.](ch08/s05/GTM050-ch08-s05-ex10.markdown) — Solved
 - [8.5 — Exercise 11.](ch08/s05/GTM050-ch08-s05-ex11.markdown) — Solved
 - [8.5 — Exercise 12.](ch08/s05/GTM050-ch08-s05-ex12.markdown) — Solved
 - [8.6 — Exercise 1.](ch08/s06/GTM050-ch08-s06-ex01.markdown) — Solved

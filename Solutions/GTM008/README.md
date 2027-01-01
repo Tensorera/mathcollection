@@ -1,6 +1,6 @@
 # GTM008 — Axiomatic Set Theory
 
-115 recorded items; 113 Solved, 2 Partial, 0 Not solved, 0 No problem posed. Statuses are author assessments.
+115 items. 115 solved, 0 partial, 0 not solved, 0 with no problem posed. Statuses are author assessments.
 
 All identified exercises attempted.
 
@@ -102,7 +102,7 @@ All identified exercises attempted.
 - [Theorem 13.17. 1 and 2](ch13/GTM008-ch13-thm13-17.markdown) — Solved
 - [Exercise.](ch14/GTM008-ch14-ex01.markdown) — Solved
 - [Problem.](ch14/GTM008-ch14-problem01.markdown) — Solved
-- [Problem.](ch15/GTM008-ch15-problem01.markdown) — Partial
+- [Problem.](ch15/GTM008-ch15-problem01.markdown) — Solved
 - [Exercise.](ch16/GTM008-ch16-ex01.markdown) — Solved
 - [1.](ch16/GTM008-ch16-ex02.markdown) — Solved
 - [2.](ch16/GTM008-ch16-ex03.markdown) — Solved
@@ -112,7 +112,7 @@ All identified exercises attempted.
 - [Exercise.](ch19/GTM008-ch19-ex02.markdown) — Solved
 - [Theorem 22.19.](ch22/GTM008-ch22-thm22-19.markdown) — Solved
 - [Exercise.](ch23/GTM008-ch23-ex01.markdown) — Solved
-- [Exercise.](ch23/GTM008-ch23-ex02.markdown) — Partial
+- [Exercise.](ch23/GTM008-ch23-ex02.markdown) — Solved
 - [1.](ch23/GTM008-ch23-ex03.markdown) — Solved
 - [2.](ch23/GTM008-ch23-ex04.markdown) — Solved
 - [3.](ch23/GTM008-ch23-ex05.markdown) — Solved

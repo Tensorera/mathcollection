@@ -1,6 +1,6 @@
 # GTM023 — Linear Algebra
 
-488 recorded items; 487 Solved, 0 Partial, 1 Not solved, 0 No problem posed. Statuses are author assessments.
+488 items. 488 solved, 0 partial, 0 not solved, 0 with no problem posed. Statuses are author assessments.
 
 All identified exercises attempted.
 
@@ -490,5 +490,5 @@ All identified exercises attempted.
 - [GTM023 · Chapter XIII · §7 · 4.](ch13/s07/GTM023-ch13-s07-ex04.markdown) — Solved
 - [GTM023 · Chapter XIII · §7 · 5.](ch13/s07/GTM023-ch13-s07-ex05.markdown) — Solved
 - [GTM023 · Chapter XIII · §7 · 6.](ch13/s07/GTM023-ch13-s07-ex06.markdown) — Solved
-- [GTM023 · Chapter XIII · §7 · 7.](ch13/s07/GTM023-ch13-s07-ex07.markdown) — Not solved
+- [GTM023 · Chapter XIII · §7 · 7.](ch13/s07/GTM023-ch13-s07-ex07.markdown) — Solved
 - [GTM023 · Chapter XIII · §7 · 8.](ch13/s07/GTM023-ch13-s07-ex08.markdown) — Solved

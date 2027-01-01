@@ -4,10 +4,10 @@
 
 [Source](../../../../ConvertedLatex%28EN%29/GTM037/chapters/ch08-chapter-8-sentential-logic.tex#L872) · [Lemma 8.42](../../../../ConvertedLatex%28EN%29/GTM037/chapters/ch08-chapter-8-sentential-logic.tex#L811)
 
-**Status:** Partial
+**Status:** Solved
 
-The statement assigns $fs=1$ but supplies values of $g_s$ on pairs and writes formulas with two operands. For the stated arity the displayed binary truth table is not a truth function of that arity. The concluding reference to “Lemma 8.43” also appears to intend Lemma 8.42.
+**As written, the hypotheses are inconsistent.** By the definition of general sentential logic, $fs=1$ requires $g_s$ to have domain ${}^{1}2$. Every displayed argument has domain $2$, so none belongs to ${}^{1}2$. In particular the required graph entry $(\langle1,1\rangle,0)$ is impossible. Thus no such logic exists. As a universal implication the theorem is vacuously true, and the printed proof uses expressions that are not sentences of the stipulated unary language.
 
-Under the correction $fs=2$, write $p\mid q$ for the connective with the displayed table. It has value $\neg(p\wedge q)$. Consequently $p\mid p$ has value $\neg p$, and $p\mid(q\mid q)$ has value $\neg(p\wedge\neg q)$, which is $p\to q$. These formulas meet the hypotheses of Lemma 8.42 and prove functional completeness for the corrected binary connective.
+Keeping only the unary arity and allowing any unary table would give a false completeness claim. Take $P$ with two distinct atoms and $s$ outside $P$. Every sentence depends on at most one atom by induction, whereas conjunction depends on both.
 
-If the arity one is retained and a genuine unary truth function is substituted, every formula depends on at most one atom by structural induction, so functional completeness already fails on two atoms. The literal statement cannot be established without resolving the arity inconsistency.
+**Binary reading.** If $fs=2$, write $p\mid q$ for the displayed connective. Its value is $\neg(p\wedge q)$. Thus $p\mid p$ expresses $\neg p$, and $p\mid(q\mid q)$ expresses $\neg(p\wedge\neg q)$, equivalently $p\to q$. When $s\notin 2$ these formulas on atoms 0 and 1 supply the hypotheses of Lemma 8.42 (the text cites “Lemma 8.43”). In general $s$ need only be outside $P$. Apply Theorem 8.41 on the same finite nonempty $P$ with fresh negation and implication symbols. Translate each atom to itself and each compound recursively by the two formulas above applied to the translated operands. Induction gives equal values under every assignment, so every truth function on $P$ is represented even if $s$ is 0 or 1.

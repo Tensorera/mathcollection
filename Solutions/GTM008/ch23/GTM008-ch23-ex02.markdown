@@ -2,18 +2,125 @@
 
 [Converse to Theorem 23.22 and hint](../../../ConvertedLatex%28EN%29/GTM008/chapters/ch23-boolean-algebras-that-are-not-sets.tex#L686) · [Name domains](../../../ConvertedLatex%28EN%29/GTM008/chapters/ch23-boolean-algebras-that-are-not-sets.tex#L75) · [Uniform convergence law](../../../ConvertedLatex%28EN%29/GTM008/chapters/ch23-boolean-algebras-that-are-not-sets.tex#L277)
 
-**Status:** Partial
+**Status:** Solved
+
+**Scope.** With the [completion hypothesis of Theorem 23.22](../../../ConvertedLatex%28EN%29/GTM008/chapters/ch23-boolean-algebras-that-are-not-sets.tex#L626), the converse holds, even for Replacement in the pure membership language. We prove this first. The exercise does not repeat that hypothesis. For an arbitrary complete $\tilde B$ as in the [opening conventions](../../../ConvertedLatex%28EN%29/GTM008/chapters/ch23-boolean-algebras-that-are-not-sets.tex#L35), there is a genuine distinction. We give a relative independence result for this broader assertion in a precise full-class interpretation below.
 
 Complementing the decreasing columns reduces the UCL to the increasing formulation of the hint. Suppose $b_{\alpha i}$ increases with $\alpha$ and $\bigvee_\alpha b_{\alpha i}=1$ for every $i\in I$. The target is $\bigvee_\alpha\bigwedge_i b_{\alpha i}=1$.
 
 The formula for $u$ in the hint has a product over $i$. For two distinct indices a single ordered pair cannot have both first coordinates, so that product vanishes. The intended relation would instead assign the pair $\langle\check i,\check\alpha\rangle$ value $b_{\alpha i}$, using a join over both indices. There is a further difficulty. This prescription ranges over a proper class of ordinals, whereas Definition 23.2 requires a set-sized domain of bounded name rank. Even the constant family $b_{\alpha i}=1$ for a singleton $I$ would ask a set name to contain pairs of unbounded rank. Thus this relation cannot in general be introduced as the set parameter $u$ of the hint.
 
-Here is the argument if Replacement is available for a predicate $R$ representing this class relation, with the prescribed values on checked arguments and restricted to ordinal second coordinates. For every $i$ the value of $\exists\rho\,R(\check i,\rho)$ is one by the column join. Internally take the least witnessing ordinal for each $i$. A nonempty class of ordinals has a least element by restricting below any one witness and using Separation. Replacement for this predicate collects the least witnesses in a set. The union of their successors gives a bound, so
+For precision, put $r(u)=\sup_{t\in\mathcal D(u)}(r(t)+1)$, a set ordinal by Definition 23.2. By induction, $[u=\check x]=0$ if $\operatorname{rank}(x)>r(u)$. Indeed some $z\in x$ has rank at least $r(u)$, so $[t=\check z]=0$ for every domain element $t$, making $[\check z\in u]=0$. In particular $[\check\beta\in u]=0$ for every ordinal $\beta\ge r(u)$.
+
+## The converse for a completion
+
+**What Replacement rules out.** Assume $\mathbf V^{(\tilde B)}$ satisfies Replacement. This first step uses only completeness of the algebra. For any set $J$ and $c>0$ in $\tilde B$, there cannot be values $a_{\xi j}\le c$ for $\xi\in\mathrm{On}$ and $j\in J$ with
+
+$$
+a_{\xi j}\wedge a_{\eta j}=0\quad(\xi\ne\eta),
+\qquad \bigvee_{j\in J}a_{\xi j}=c\quad(\text{every }\xi).
+\tag{1}
+$$
+
+Think of $a_{\xi j}$ as saying that $j$ has label $\xi$. Encode just the comparison of labels in a name $E$ on the checks of pairs in $J\times J$, with coefficients
+
+$$
+E(\check{\langle k,j\rangle})=
+\bigvee_{\xi<\eta}(a_{\xi k}\wedge a_{\eta j}).
+$$
+
+Completeness gives each coefficient. The domain has set size and bounded rank. Internally let $D_j=\{k\in\check J:k\,E\,j\}$. Use the formula $\varphi(j,y)$ saying there is a function $h$ with domain $D_j$, range $y$, and
+
+$$
+h(k)=\{h(l):l\in D_j,\ l\,E\,k\}\qquad(k\in D_j).
+$$
+
+This is a first-order condition on a graph, with parameters $E,\check J$. Two such functions $h,g$ agree. Otherwise by Separation and Foundation choose an $\in$-minimal member of $\{h(k):k\in D_j,\ h(k)\ne g(k)\}$, a subset of the range of $h$. At the corresponding $k$ all predecessors have equal images, forcing $h(k)=g(k)$ by Extensionality. These axioms hold by [Theorems 23.5–23.9](../../../ConvertedLatex%28EN%29/GTM008/chapters/ch23-boolean-algebras-that-are-not-sets.tex#L179). In particular $y$ is unique whenever it exists.
+
+For every $\beta,j$ we have
+
+$$
+a_{\beta j}\le [\varphi(\check j,\check\beta)].
+\tag{2}
+$$
+
+Use the graph name on the checks of pairs $(k,\xi)\in J\times\beta$ with coefficients $a_{\xi k}$. On $a_{\beta j}$, the value of $k\,E\,j$ is the restriction of $\bigvee_{\xi<\beta}a_{\xi k}$, by disjointness in (1). Thus the domain is exactly $D_j$, and (1) makes this a function onto $\check\beta$. On the further piece $a_{\xi k}$ with $\xi<\beta$, the predecessors of $k$ in $D_j$ are exactly those with labels below $\xi$, and every $\nu<\xi$ occurs since $\bigvee_l a_{\nu l}=c$. Their images therefore form $\check\xi$. These computations use the bounded quantifier rule of Theorem 23.7 and distribution of a fixed meet over joins. They include $\beta=0$, with the empty graph.
+
+By the [collection form of Replacement](../../../ConvertedLatex%28EN%29/GTM008/chapters/ch09-boolean-valued-relative-constructibility.tex#L517), the join over names $v$ of
+
+$$
+d_v=[\forall j\in\check J\ ((\exists y\,\varphi(j,y))\to
+                 \exists y\in v\ \varphi(j,y))]
+$$
+
+is one. For each $v$ choose $\beta=r(v)$. By (2) and uniqueness,
+$d_v\wedge a_{\beta j}\le [\check\beta\in v]=0$ for all $j$. Joining over $j$ gives $d_v\wedge c=0$, a contradiction. This proves the claim without assuming a single name attains the existential join.
+
+**From failure of UCL to (1).** Now let $B$ be dense in $\tilde B$ and a class of sets, as for the completion in Theorem 23.22. Suppose
+
+$$
+c=\neg\bigvee_\alpha\bigwedge_{i\in I}b_{\alpha i}>0.
+$$
+
+We will use successive disjoint increments in each column. Index stages by $(\gamma,\beta)$ with $\beta\le\gamma$, ordered first by $\gamma$, then by $\beta$. At a stage take $\lambda$ to be the supremum of the earlier right endpoints (initially zero). Choose the least $\mu>\lambda$ such that
+
+$$
+\forall p\in B\cap V_\gamma\quad
+0<p\le c\ \Longrightarrow\
+\exists i\in I\quad p\wedge b_{\mu i}\wedge\neg b_{\lambda i}>0,
+$$
+
+where $V_\gamma$ is the ground rank segment. Indeed, each such $p$ fails to lie below some $b_{\lambda i}$, since $p\le c$. That column joins to one, so some later increment meets $p$. The least successful ordinals for the individual $p$ form a set, and a common upper bound above $\lambda$ works by monotonicity. Here we use ground class replacement for ordinal-valued functions on sets, as in [Theorem 23.21](../../../ConvertedLatex%28EN%29/GTM008/chapters/ch23-boolean-algebras-that-are-not-sets.tex#L601). The test on $(p,\lambda,\mu)$ is a ground class of triples of sets. Recursion on each set-sized initial segment with this predicate gives compatible endpoints by uniqueness, requiring no global choice.
+
+Assign $c\wedge b_{\mu i}\wedge\neg b_{\lambda i}$ to label $\beta$ in column $i$ at this stage, with right endpoint $\mu$. Let $a_{\beta i}$ be the join of all assignments to that label in that column. Distinct stages use disjoint increments in each column. For each fixed $\beta$ and every $0<p\le c$ in $B$, some $\gamma\ge\beta$ has $p\in V_\gamma$. Stage $(\gamma,\beta)$ makes $p$ meet $\bigvee_i a_{\beta i}$. Density gives $\bigvee_i a_{\beta i}=c$. This is (1) with $J=I$, proving the converse by contradiction.
+
+## If only completeness is assumed
+
+The [convention at line 151](../../../ConvertedLatex%28EN%29/GTM008/chapters/ch23-boolean-algebras-that-are-not-sets.tex#L151) specifies completion when considering only $\mathbf V^{(B)}$. To assess the standalone implication for $\mathbf V^{(\tilde B)}$, fix the following interpretation of the higher types allowed by Definition 23.2. In ambient ZFC with a strongly inaccessible $\kappa$, take the sets to be $V_\kappa$, classes to be all its subsets, and higher collections externally. Thus $\mathrm{On}=\kappa$ and name domains have size $<\kappa$. By inaccessibility $|V_\xi|<\kappa$ for $\xi<\kappa$ (induct using strong limit and regularity), and fewer than $\kappa$ ground sets have bounded ranks below $\kappa$. Hence $V_\kappa$ satisfies ZFC including Collection with fixed ground class predicates. The whole name hierarchy and the complete algebra are sets in the ambient theory.
+
+**Relative counterexample.** Suppose additionally that $\kappa$ carries a normal nonprincipal $\kappa$-complete ultrafilter $U$. This is the large-cardinal hypothesis for the negative direction only.
+
+Use the Prikry order of pairs $(s,A)$ with $s$ a finite increasing sequence below $\kappa$ and $A\in U$ above its entries. Extensions append entries from $A$ and shrink the tail, always keeping it above the stem. Final segments belong to $U$ by completeness and nonprincipality. Let $\tilde B$ be the ambient complete regular open algebra for the downward open topology. It is a collection of classes as required. Indeed code each regular open by the set of stems occurring in it. If $p\in O\setminus O'$ for regular opens, some extension of $p$ has no extension in $O'$ by regular openness. Its stem distinguishes the codes since conditions with equal stems are compatible by intersecting tails. Write $e(p)$ for the interior of the closure of the cone below $p$. These values are nonzero and dense, preserve extension and are disjoint for incompatible conditions by the cone topology.
+
+For the [auxiliary predicates](../../../ConvertedLatex%28EN%29/GTM008/chapters/ch23-boolean-algebras-that-are-not-sets.tex#L126) use the two-element subalgebra $B$ with ordinary set labels, giving the bottom and top these labels in the coding. The sums there range over $B$, so on checks the carrier and operations are ground predicates and $F$ selects just the top label. This choice is for the standalone reading only. In fact the argument below and the completion proof show that this $\tilde B$ cannot have any dense class of set labels.
+
+For $n<\omega$ take $b_{\alpha n}$ to be the join of $e(s,A)$ for stems of length greater than $n$ with $s(n)<\alpha$, numbering from zero. Each column increases to one by density of long stems. For fixed $\alpha$ every condition extends by appending an entry at least $\alpha$. At its index $n$ this extension is incompatible with every contributor to $b_{\alpha n}$. Thus $\bigwedge_n b_{\alpha n}=0$ for every $\alpha$, violating UCL.
+
+**Why Replacement holds.** Any $d\in\tilde B$ can be decided below $(s,A)$ by shrinking the tail alone, meaning the resulting value lies below $d$ or its complement. We prove this directly.
+
+First every finite coloring of increasing $m$-tuples from $A$ is homogeneous on some member of $U$ contained in $A$. For $m=0$ this is trivial. Inductively for each first entry $\xi$ choose a homogeneous tail $H_\xi\in U$ for the remaining entries. Make the resulting color constant on a member of $U$ contained in $A$ and intersect it with $\{\eta:\forall\xi<\eta\ (\eta\in H_\xi)\}$, in $U$ by normality (use $\kappa$ for irrelevant indices).
+
+Color finite tuples $t$ from $A$ according as some extension with stem $s^\frown t$ decides positively, negatively, or neither decision is possible at that stem. Equal stems are compatible. By countable completeness choose $H\subseteq A$ in $U$ homogeneous separately for every length. Some extension of $(s,H)$ decides $d$ by regular openness, so some length $m$ has a deciding color. For each $m$-tuple $t$ from $H$ fix a deciding tail $A_t$. If $m=0$ we are done. Otherwise shrink $H$ by intersecting it with the diagonal intersection of $K_\xi=\bigcap_{\max t=\xi} A_t$ (empty intersection $\kappa$). Each intersection has fewer than $\kappa$ factors. Now any extension with at least $m$ new entries has all entries after the first $m$ new ones $t$ in $A_t$. Intersecting its tail with $A_t$ gives a further extension deciding in the fixed direction. Such extensions are dense below the shrunk condition, so it decides as claimed.
+
+Intersecting deciding tails thus decides fewer than $\kappa$ values simultaneously at unchanged stem. The tree of subnames of any name has fewer than $\kappa$ coefficients by Definition 23.2 and regularity at each finite depth and across all depths. Below any condition decide them all. Recursively replace each node by the set of replacements of its positively decided children. These sets belong to $V_\kappa$ by the rank bounds above. Both inclusions in Boolean equality show inductively that the deciding condition forces each node equal to the check of its replacement. By density $\bigvee_{x\in V_\kappa}[u=\check x]=1$ for every name $u$.
+
+Truth on checked parameters therefore agrees with ground truth by formula induction. This holds for atoms by definition (also $M$ is everywhere true), and substitution of equals reduces every existential join to the join over checks. Thus even the universal closures of all instances of [the collection form of Replacement](../../../ConvertedLatex%28EN%29/GTM008/chapters/ch09-boolean-valued-relative-constructibility.tex#L517) have value one.
+
+**Why the large-cardinal qualification matters.** In the same full-class interpretation, suppose instead that the ambient universe satisfies $V=L$. We show that the standalone implication holds for every such complete algebra. Since $\tilde B$ is a complete Boolean algebra in the ambient ZFC universe, we can use the set forcing theorem there with unrestricted forcing names. The Replacement hypothesis concerns only the small names of Definition 23.2.
+
+If Replacement holds for the small names, the proof excluding (1) shows that forcing preserves $\kappa$ as a cardinal. Otherwise some nonzero $p$ forces an ambient name $\dot f$ to be a surjection from a fixed $\lambda<\kappa$ onto $\kappa$ (strengthen to decide the smaller ordinal). Then $a_{\xi j}=p\wedge\|\dot f(\check j)=\check\xi\|$ satisfies (1) with $c=p$ and $J=\lambda\in V_\kappa$. Only these Boolean values enter the small names in that proof.
+
+If UCL fails, take $c>0$ as in the completion proof. In an ambient generic extension with $c$ in the generic filter $G$, set $f(i)=\min\{\alpha<\kappa:b_{\alpha i}\in G\}$. Each minimum exists because the column joins to one. For each $\alpha<\kappa$, $c\le\bigvee_i\neg b_{\alpha i}$, so some $f(i)>\alpha$. Here genericity meets every ground family whose join belongs to $G$, by refining to a maximal antichain below the join. Thus $\kappa$ is a singular cardinal there, since $I$ had size $<\kappa$ in the ground universe.
+
+This contradicts **Jensen's covering lemma for $L$**. In a ZFC universe without $0^\sharp$, every uncountable set of ordinals is contained in a constructible set of ordinals of the same cardinality, measured in that universe. The hypothesis holds in this extension. By the Silver indiscernibles theorem, if $0^\sharp$ exists, every uncountable cardinal is inaccessible in $L$. But set forcing preserves all ground cardinals above the size of the forcing by the chain condition, including arbitrarily large successor cardinals of the ground $L$, and leaves $L$ unchanged. Now cover $\operatorname{ran}(f)\cup\omega_1$ (using the extension's $\omega_1$), an uncountable set of size $<\kappa$ since $\kappa$ is singular. Its constructible cover $X$ has size $<\kappa$ even in $L$, since an injection $\kappa\to X$ in $L$ would persist. Hence $X\cap\kappa$ is bounded by regularity in $L$, contrary to cofinality of the range.
+
+Consequently, relative to consistency of ZFC with a strongly inaccessible cardinal carrying the stated measure, the standalone assertion at a specified inaccessible $\kappa$ is independent of ambient ZFC with that inaccessible. The measured universe gives failure, and its constructible universe gives validity with the same $\kappa$ (regularity and the strong limit property persist down to $L$). Each universe uses its own full classes. This qualification concerns only the version omitting density.
+
+## The hint with an expanded scheme
+
+If Replacement is granted for arbitrary additional Boolean-valued class predicates, there is a shorter proof even without density. Define an equality-respecting predicate by
 
 ```math
-[\exists\alpha\in\mathrm{On}\ \forall i\in\check I\ \exists\rho<\alpha\ R(i,\rho)]=1.
+[R(x,y)]=\bigvee_{i\in I,\ \rho\in\mathrm{On}}
+    ([x=\check i]\wedge[y=\check\rho]\wedge b_{\rho i}).
 ```
 
-Expanding the ordinal quantifier into checked ordinals and the bounded quantifiers into their ground domains gives $1=\bigvee_\alpha\bigwedge_i\bigvee_{\rho<\alpha}b_{\rho i}\le\bigvee_\alpha\bigwedge_i b_{\alpha i}$, as required. For empty $I$ the result is immediate.
+Substitution follows from transitivity of Boolean equality. For each $i\in I$, $[\exists y\ R(\check i,y)]=1$ by the column join. Collection for $R$ gives $\bigvee_v[\forall i\in\check I\ \exists y\in v\ R(i,y)]=1$. For every name $v$, substitution and the rank bound give
 
-The unresolved step is deriving availability of that class predicate in the Replacement scheme from the stated assumption for the given structure alone. The calculation proves the implication with the indicated expanded scheme, without treating a proper-class relation as a set name.
+$$
+[\exists y\in v\ R(\check i,y)]
+=\bigvee_\rho ([\check\rho\in v]\wedge b_{\rho i})
+\le \bigvee_{\rho<r(v)} b_{\rho i}\le b_{r(v),i}.
+$$
+
+Taking the meet over $i$ and then the join over $v$ proves $1\le\bigvee_\alpha\bigwedge_i b_{\alpha i}$. For empty $I$ the result is immediate. This use of Collection requires the instance for $R$, which the fixed language alone does not supply.

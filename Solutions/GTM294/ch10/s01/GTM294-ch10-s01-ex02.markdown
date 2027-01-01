@@ -2,16 +2,32 @@
 
 - **Statement:** [ch10-s01-ex01-exercises.tex](../../../../ConvertedLatex%28EN%29/GTM294/chapters/ch10-s01-ex01-exercises.tex)
 - **Status:** Partial
-- **Check:** the program below was run; its output is quoted. Worksheet 10.5 needs Maple and was not run, so the comparison with it is missing
+- **Check:** Measured Python comparison below, including a Worksheet 10.5 proxy. Worksheet 10.5 reports no elapsed time and Maple is unavailable here.
 
-We solve $u_t-u_{xx}=f$ on $(0,1)$, $0\lt t\le1$, with $u(t,0)=u(t,1)=0$ and $u(0,x)=u_0(x)$. As a test take $u(t,x)=\cos(t)\sin(\pi x)$, so $f=(-\sin t+\pi^2\cos t)\sin\pi x$.
+Worksheet 10.5 uses $u_t-u_{xx}=-(t^2+x)e^{-tx}$ on the unit space-time square with $u(0,x)=u(t,0)=1$, $u(t,1)=e^{-t}$. Indeed $u=e^{-tx}$ gives $u_t=-xu$ and $u_{xx}=t^2u$. Subtract $L=1-x+xe^{-t}$ and solve for $v=u-L$ with zero initial and boundary values. Since $L_{xx}=0$, the new forcing is
+$$
+f(t,x)=-(t^2+x)e^{-tx}+xe^{-t}.
+$$
+Its endpoint values are $-t^2$ and $-t^2e^{-t}$.
 
 **Schemes.** On the grid $x_i=ih$, $h=\frac1{N+1}$, with time step $\tau$ and the Crank–Nicolson method:
 
 - *Finite differences:* $\bigl(I+\frac\tau2A_h\bigr)U^k=\bigl(I-\frac\tau2A_h\bigr)U^{k-1}+\tau f(t^{k-1/2},x_i)$ with $A_h=\frac1{h^2}\mathop{\mathrm{tridiag}}(-1,2,-1)$.
-- *Linear finite elements:* $\bigl(M+\frac\tau2S\bigr)U^k=\bigl(M-\frac\tau2S\bigr)U^{k-1}+\tau F^{k-1/2}$ with the mass matrix $M=\frac h6\mathop{\mathrm{tridiag}}(1,4,1)$, the stiffness matrix $S=\frac1h\mathop{\mathrm{tridiag}}(-1,2,-1)$, and $F=M\thinspace f(t^{k-1/2},x_i)$, that is, $f$ replaced by its interpolant.
+- *Linear finite elements:* $\bigl(M+\frac\tau2S\bigr)U^k=\bigl(M-\frac\tau2S\bigr)U^{k-1}+\tau F^{k-1/2}$ with the mass matrix $M=\frac h6\mathop{\mathrm{tridiag}}(1,4,1)$, the stiffness matrix $S=\frac1h\mathop{\mathrm{tridiag}}(-1,2,-1)$, and $F=M(f(t^{k-1/2},x_i))_{i=1}^N+\frac h6 (f(t^{k-1/2},0)e_1+f(t^{k-1/2},1)e_N)$, that is, $f$ replaced by its full nodal interpolant in (9.67a). Each endpoint hat overlaps its neighboring interior hat with integral $h/6$ of their product.
 
-Both lead to a tridiagonal system in each step, which costs $O(N)$ operations.
+Here $U^0=0$, $\tau=1/K$ and $t^{k-1/2}=(k-1/2)\tau$. Both left matrices are positive definite since the mass matrices are positive definite and the stiffness form integrates the squared derivative. Both lead to a tridiagonal system in each step, which costs $O(N)$ operations.
+
+The FD stencil follows from the centered second difference with zero exterior boundary data at the two endpoints. For FE, test $v_t-v_{xx}=f$ against each interior hat and integrate the second derivative by parts (the test function vanishes at both ends). On one interval the hats are $1-s,s$ in the local coordinate $s\in[0,1]$. Integrating their products and derivative products gives local matrices
+$$
+\frac h6\begin{pmatrix}2&1\\1&2\end{pmatrix},
+\qquad
+\frac1h\begin{pmatrix}1&-1\\-1&1\end{pmatrix}.
+$$
+Assembly gives the displayed FE matrices. In both systems use the time difference quotient and the average of consecutive states for the spatial term. Lumping the full mass matrix by row sums before restricting to interior rows gives $hI$ there and load $hf_i$, hence exactly the FD system multiplied by $h$ (compare Exercise 9.3).
+
+**Worksheet workload.** [Worksheet 10.5](../../../../ConvertedLatex%28EN%29/GTM294/chapters/ch10-s01-ss05-calculating-function-values.tex) requests a numerical solution with the original data and a gray surface over the unit square with 2000 requested points. [Section 10.1.4](../../../../ConvertedLatex%28EN%29/GTM294/chapters/ch10-s01-ss04-it-can-also-be-done-numerically.tex) explicitly says the internal method is unknown. The following proxy reproduces the problem and output tasks only. It uses SciPy's adaptive BDF integrator on the **unlifted** centered spatial discretization. The missing left and right neighbors contribute $1/h^2$ and $e^{-t}/h^2$ respectively, and the remaining linear term has constant Jacobian $A=-A_h$.
+
+I chose 50 spatial nodes including boundaries and 40 output times including both ends, giving 2000 surface samples. The two fixed-step methods take 39 steps. For BDF these are output intervals only. Maple's plot request specifies neither a solver mesh nor an exact sampling pattern. The Matplotlib view uses the two angles as elevation and azimuth with default 3D axes. Its rendering conventions can differ from Maple's.
 
 ```python
 import numpy as np, time
@@ -25,38 +41,110 @@ def mul(l, d, u):
     r = d * u; r[1:] += l * u[:-1]; r[:-1] += l * u[1:]
     return r
 
-def run(N, K, fem):
+def run(N, K, fem, history=False):
     h, tau = 1 / (N + 1), 1 / K
     x = h * np.arange(1, N + 1)
-    ml, md = (h / 6, 4 * h / 6) if fem else (0.0, h)   # mass (lumped for FD)
-    sl, sd = -1 / h, 2 / h                             # stiffness
+    ml, md = (h / 6, 4 * h / 6) if fem else (0.0, h)
+    sl, sd = -1 / h, 2 / h
     B = tri(ml + tau / 2 * sl, md + tau / 2 * sd, N)
-    u = np.sin(np.pi * x)
+    u = np.zeros(N)
+    if history:
+        z = np.ones((K+1, N))
     for k in range(1, K + 1):
         t = (k - 0.5) * tau
-        f = (-np.sin(t) + np.pi**2 * np.cos(t)) * np.sin(np.pi * x)
+        f = -(t*t+x)*np.exp(-t*x) + x*np.exp(-t)
         rhs = mul(ml - tau / 2 * sl, md - tau / 2 * sd, u) + tau * mul(ml, md, f)
+        rhs[0] -= tau * ml * t*t
+        rhs[-1] -= tau * ml * t*t * np.exp(-t)
         u = solve_banded((1, 1), B, rhs)
-    return np.sqrt(h * np.sum((u - np.cos(1) * np.sin(np.pi * x))**2))
+        if history:
+            z[k] = u + 1 - x + x*np.exp(-k*tau)
+    return z if history else u + 1 - x + x*np.exp(-1)
+
+from scipy.integrate import solve_ivp
+from scipy.sparse import diags
+from matplotlib.figure import Figure
+
+def worksheet_proxy(N, K):
+    h = 1 / (N + 1)
+    x = np.arange(1, N + 1)*h
+    A = diags([1., -2., 1.], [-1, 0, 1], shape=(N, N), format="csc")/h**2
+    def rate(t, y):
+        r = A @ y - (t*t+x)*np.exp(-t*x)
+        r[0] += 1/h**2
+        r[-1] += np.exp(-t)/h**2
+        return r
+    sol = solve_ivp(rate, (0., 1.), np.ones(N), method="BDF", jac=A,
+                    rtol=1e-8, atol=1e-10, t_eval=np.linspace(0, 1, K+1))
+    assert sol.success and sol.t[-1] == 1
+    return sol.y.T
+
+def surface(solve, N, K):
+    z = solve(N, K)
+    t = np.linspace(0, 1, K+1)
+    X, T = np.meshgrid(np.linspace(0, 1, N+2), t)
+    Z = np.column_stack((np.ones_like(t), z, np.exp(-t)))
+    fig = Figure()
+    ax = fig.add_subplot(projection="3d")
+    ax.view_init(elev=40, azim=50)
+    ax.plot_surface(T, X, Z, color="gray", rstride=1, cstride=1)
+    return fig
+
+def benchmark(jobs):
+    for job in jobs:
+        job()
+    times = np.empty((9, len(jobs)))
+    for j in range(9):
+        for i in np.roll(np.arange(len(jobs)), j):
+            start = time.perf_counter()
+            job()
+            times[j, i] = time.perf_counter() - start
+    return 1000*np.median(times, axis=0)
+
+def error(y, N):
+    x = np.arange(1, N+1)/(N+1)
+    return np.linalg.norm(y - np.exp(-x))/np.sqrt(N+1)
 
 for N in (19, 39, 79, 159, 319):
-    out = []
-    for fem in (False, True):
-        s = time.perf_counter(); e = run(N, N + 1, fem)
-        out += [e, 1000 * (time.perf_counter() - s)]
-    print("%4d  FD %.2e %6.1f ms   FE %.2e %6.1f ms" % (N, *out))
+    jobs = [lambda b=b: run(N, N+1, b) for b in (False, True)]
+    ms = benchmark(jobs)
+    print(N, *["%.2e %.3f" % (error(job(), N), m) for job, m in zip(jobs, ms)])
+
+N, K = 48, 39
+methods = [lambda n,k: run(n,k,False,True), lambda n,k: run(n,k,True,True),
+           worksheet_proxy]
+jobs = [lambda s=s: s(N,K) for s in methods]
+plain = benchmark(jobs)
+plots = benchmark([lambda s=s: surface(s,N,K) for s in methods])
+for job, a, b in zip(jobs, plain, plots):
+    z = job()
+    assert z.shape == (K+1,N) and np.allclose(z[0], 1)
+    print("%.3e %.3f %.3f" % (error(z[-1], N), a, b))
 ```
 
-(With the lumped mass $h$ in place of $M$, the finite element system is the finite difference system multiplied by $h$, compare Exercise 9.3. So one program serves for both.)
+**Measurements in Python only.** Python 3.14.8, NumPy 2.5.4, SciPy 1.18.1, Matplotlib 3.11.2. Each time is the median wall time in milliseconds of nine calls after one warm-up, rotating the order. Imports and error checks are excluded. The final error is $\sqrt{h\sum_{i=1}^N|u_i^K-e^{-x_i}|^2}$.
 
-**Output.**
+First, setup and integration with final output only, $K=N+1$:
 
 ```text
-  19  FD 1.03e-03    5.6 ms   FE 7.68e-04    1.4 ms
-  39  FD 2.58e-04    1.0 ms   FE 1.92e-04    1.1 ms
-  79  FD 6.45e-05    2.1 ms   FE 4.81e-05    2.0 ms
- 159  FD 1.61e-05    4.3 ms   FE 1.20e-05    4.2 ms
- 319  FD 4.03e-06    9.6 ms   FE 3.00e-06    9.7 ms
+  N   FD error   FD ms    FE error   FE ms
+ 19   1.87e-05   0.328    3.41e-06   0.334
+ 39   4.68e-06   0.643    8.51e-07   0.643
+ 79   1.17e-06   1.325    2.13e-07   1.317
+159   2.93e-07   2.891    5.32e-08   2.899
+319   7.32e-08   6.482    1.33e-08   6.491
 ```
 
-Both errors fall by the factor $4$ when $h$ and $\tau$ are halved, as expected for a method of second order in space and time. The runtimes of the two methods are practically the same, because the systems have the same structure; the finite element method only needs one more multiplication by a tridiagonal matrix.
+Both errors decrease about fourfold when $h=\tau$ halves. Both programs cost $O(NK)$ and use $O(N)$ storage for final output. They share the band solver and perform the load multiplication even for diagonal mass.
+
+For the common surface grid, the history column includes setup and all interior outputs ($O(NK)$ output storage). The last column independently repeats the solve and adds the exact boundary columns and surface construction, excluding screen display and rasterization.
+
+| Python implementation | Final error | History (ms) | Solve and surface (ms) |
+|---|---:|---:|---:|
+| FD | 4.119e-06 | 2.833 | 7.132 |
+| Linear FE | 1.450e-06 | 2.843 | 7.075 |
+| Worksheet workload proxy | 1.418e-06 | 2.839 | 7.193 |
+
+All three surface times were within 2% of one another here. These are equal-output comparisons with different errors. They establish no speed ranking for Maple.
+
+**Actual Maple comparison pending.** Run [worksheet10_5.mpl](worksheet10_5.mpl) in a fresh Maple session on the same machine. It reports the version, nine samples and median milliseconds for each of module creation, creation through final-profile evaluation (to include deferred work), and fresh creation through plot construction. The last is the closest comparison to the surface column. The worksheet prints both `axes=box` and `axes=framed`. The script chooses the latter explicitly. Check the settings and final profile against $e^{-x}$ on the reported grid before interpreting timings. The worksheet supplies no time and no Maple executable was available to test the script or measure those runtimes.

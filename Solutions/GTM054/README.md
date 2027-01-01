@@ -1,6 +1,6 @@
 # GTM054 — Combinatorics with Emphasis on the Theory of Graphs
 
-1027 recorded items; 1026 Solved, 1 Partial, 0 Not solved, 0 No problem posed. Statuses are author assessments.
+1027 items. 1027 solved, 0 partial, 0 not solved, 0 with no problem posed. Statuses are author assessments.
 
 All identified exercises attempted.
 
@@ -652,7 +652,7 @@ All identified exercises attempted.
 - [C16](ch08/s03/GTM054-ch08-s03-c16.markdown) — Solved
 - [C17](ch08/s03/GTM054-ch08-s03-c17.markdown) — Solved
 - [C18](ch08/s03/GTM054-ch08-s03-c18.markdown) — Solved
-- [C19](ch08/s03/GTM054-ch08-s03-c19.markdown) — Partial
+- [C19](ch08/s03/GTM054-ch08-s03-c19.markdown) — Solved
 - [C2](ch08/s03/GTM054-ch08-s03-c2.markdown) — Solved
 - [C20](ch08/s03/GTM054-ch08-s03-c20.markdown) — Solved
 - [C21](ch08/s03/GTM054-ch08-s03-c21.markdown) — Solved

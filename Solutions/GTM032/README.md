@@ -1,6 +1,6 @@
 # GTM032 — Lectures in Abstract Algebra III. Theory of Fields and Galois Theory
 
-314 recorded items; 313 Solved, 1 Partial, 0 Not solved, 0 No problem posed. Statuses are author assessments.
+314 items. 314 solved, 0 partial, 0 not solved, 0 with no problem posed. Statuses are author assessments.
 
 All identified exercises attempted.
 
@@ -89,7 +89,7 @@ All identified exercises attempted.
 - [Chapter I, §16 — Spanning formula for a composite](ch01/s16/GTM032-ch01-s16-verify01.markdown) — Solved
 - [Chapter I, §16, Theorem 21 — Equivalence of composites](ch01/s16/GTM032-ch01-s16-verify02.markdown) — Solved
 - [Chapter I, §16 — Simultaneous quotient homomorphism](ch01/s16/GTM032-ch01-s16-verify03.markdown) — Solved
-- [Chapter II, §1, Exercise 1](ch02/s01/GTM032-ch02-s01-ex01.markdown) — Partial
+- [Chapter II, §1, Exercise 1](ch02/s01/GTM032-ch02-s01-ex01.markdown) — Solved
 - [Chapter II, §1, Exercise 2](ch02/s01/GTM032-ch02-s01-ex02.markdown) — Solved
 - [Chapter II, §1, Exercise 3](ch02/s01/GTM032-ch02-s01-ex03.markdown) — Solved
 - [Chapter II, §1, Exercise 4](ch02/s01/GTM032-ch02-s01-ex04.markdown) — Solved

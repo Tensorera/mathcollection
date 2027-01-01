@@ -1,6 +1,6 @@
 # GTM070 — Singular Homology Theory
 
-487 recorded items; 485 Solved, 2 Partial, 0 Not solved, 0 No problem posed. Statuses are author assessments.
+487 items. 487 solved, 0 partial, 0 not solved, 0 with no problem posed. Statuses are author assessments.
 
 All identified exercises attempted.
 
@@ -306,7 +306,7 @@ All identified exercises attempted.
 - [§4. Relative cup and cap products from the diagonal](ch08/s04/GTM070-ch08-s04-relative-diagonal.markdown) — Solved
 - [§4. Relative slant product and naturality](ch08/s04/GTM070-ch08-s04-relative-slant.markdown) — Solved
 - [§5. Homotopy commutativity of the augmentation diagrams](ch08/s05/GTM070-ch08-s05-augmentation-homotopies.markdown) — Solved
-- [§5. Associative law for cap products](ch08/s05/GTM070-ch08-s05-cap-associativity.markdown) — Partial
+- [§5. Associative law for cap products](ch08/s05/GTM070-ch08-s05-cap-associativity.markdown) — Solved
 - [§5. Associative law for cross products](ch08/s05/GTM070-ch08-s05-cross-associativity.markdown) — Solved
 - [§5. Commutative law for cross products](ch08/s05/GTM070-ch08-s05-cross-commutativity.markdown) — Solved
 - [§5. Existence of units for cross and cup products](ch08/s05/GTM070-ch08-s05-cross-cup-units.markdown) — Solved
@@ -457,7 +457,7 @@ All identified exercises attempted.
 - [§8. Verification that Ei + lD anticommutes with the differential](ch09/s08/GTM070-ch09-s08-homotopy-defect.markdown) — Solved
 - [§8. Indeterminacy of the homology class y](ch09/s08/GTM070-ch09-s08-indeterminacy.markdown) — Solved
 - [§8. Deduction of Lemma 8.2 from Lemma 8.3](ch09/s08/GTM070-ch09-s08-lemma82-specialization.markdown) — Solved
-- [Lemma 8.3. Sign in the connecting-square obstruction](ch09/s08/GTM070-ch09-s08-lemma83-sign.markdown) — Partial
+- [Lemma 8.3. Sign in the connecting-square obstruction](ch09/s08/GTM070-ch09-s08-lemma83-sign.markdown) — Solved
 - [Lemma 8.3. Computation of Eφ + ψ′D](ch09/s08/GTM070-ch09-s08-obstruction-chain.markdown) — Solved
 - [Lemma 8.3. Verification that y′ is a cycle](ch09/s08/GTM070-ch09-s08-obstruction-cycle.markdown) — Solved
 - [Lemma 8.1. Relative cycles obtained from a decomposition of z](ch09/s08/GTM070-ch09-s08-relative-cycle-pieces.markdown) — Solved

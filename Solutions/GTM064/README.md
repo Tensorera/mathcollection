@@ -1,6 +1,6 @@
 # GTM064 — Fourier Series A Modern Introduction Volume 1
 
-196 recorded items; 195 Solved, 1 Partial, 0 Not solved, 0 No problem posed. Statuses are author assessments.
+196 items. 195 solved, 1 partial, 0 not solved, 0 with no problem posed. Statuses are author assessments.
 
 All identified exercises attempted.
 

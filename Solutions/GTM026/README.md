@@ -1,6 +1,6 @@
 # GTM026 — Algebraic Theories
 
-330 recorded items; 325 Solved, 5 Partial, 0 Not solved, 0 No problem posed. Statuses are author assessments.
+330 items. 330 solved, 0 partial, 0 not solved, 0 with no problem posed. Statuses are author assessments.
 
 All identified exercises attempted.
 
@@ -123,7 +123,7 @@ All identified exercises attempted.
 - [Chapter 2, Section 1, Exercise 16.](ch02/s01/GTM026-ch02-s01-ex16.markdown) — Solved
 - [Chapter 2, Section 1, Exercise 17.](ch02/s01/GTM026-ch02-s01-ex17.markdown) — Solved
 - [Chapter 2, Section 1, Exercise 18.](ch02/s01/GTM026-ch02-s01-ex18.markdown) — Solved
-- [Chapter 2, Section 1, Exercise 19.](ch02/s01/GTM026-ch02-s01-ex19.markdown) — Partial
+- [Chapter 2, Section 1, Exercise 19.](ch02/s01/GTM026-ch02-s01-ex19.markdown) — Solved
 - [Chapter 2, Section 1, Exercise 20.](ch02/s01/GTM026-ch02-s01-ex20.markdown) — Solved
 - [Chapter 2, Section 1, Exercise 21.](ch02/s01/GTM026-ch02-s01-ex21.markdown) — Solved
 - [Chapter 2, Section 1, Exercise 22.](ch02/s01/GTM026-ch02-s01-ex22.markdown) — Solved
@@ -192,7 +192,7 @@ All identified exercises attempted.
 - [Chapter 3, Section 1, Exercise 7.](ch03/s01/GTM026-ch03-s01-ex07.markdown) — Solved
 - [Chapter 3, Section 1, Exercise 8.](ch03/s01/GTM026-ch03-s01-ex08.markdown) — Solved
 - [Chapter 3, Section 1, Exercise 9.](ch03/s01/GTM026-ch03-s01-ex09.markdown) — Solved
-- [Chapter 3, Section 1, Exercise 10.](ch03/s01/GTM026-ch03-s01-ex10.markdown) — Partial
+- [Chapter 3, Section 1, Exercise 10.](ch03/s01/GTM026-ch03-s01-ex10.markdown) — Solved
 - [Chapter 3, Section 1, Exercise 11.](ch03/s01/GTM026-ch03-s01-ex11.markdown) — Solved
 - [Chapter 3, Section 1, Exercise 12.](ch03/s01/GTM026-ch03-s01-ex12.markdown) — Solved
 - [Chapter 3, Section 1, Exercise 13.](ch03/s01/GTM026-ch03-s01-ex13.markdown) — Solved
@@ -236,14 +236,14 @@ All identified exercises attempted.
 - [Chapter 3, Section 3, Exercise 4.](ch03/s03/GTM026-ch03-s03-ex04.markdown) — Solved
 - [Chapter 3, Section 3, Exercise 5.](ch03/s03/GTM026-ch03-s03-ex05.markdown) — Solved
 - [Chapter 3, Section 3, Exercise 6.](ch03/s03/GTM026-ch03-s03-ex06.markdown) — Solved
-- [Chapter 3, Section 3, Exercise 7.](ch03/s03/GTM026-ch03-s03-ex07.markdown) — Partial
+- [Chapter 3, Section 3, Exercise 7.](ch03/s03/GTM026-ch03-s03-ex07.markdown) — Solved
 - [Chapter 3, Section 3, Exercise 8.](ch03/s03/GTM026-ch03-s03-ex08.markdown) — Solved
 - [Chapter 3, Section 4, 4.16 Proposition.](ch03/s04/GTM026-ch03-s04-embedded-4-16.markdown) — Solved
 - [Chapter 3, Section 4, 4.25 Theorem. Comparison with 1.4.22](ch03/s04/GTM026-ch03-s04-embedded-4-25.markdown) — Solved
 - [Chapter 3, Section 4, 4.8 Hausdorff Spaces.](ch03/s04/GTM026-ch03-s04-embedded-4-8.markdown) — Solved
 - [Chapter 3, Section 4, Exercise 1.](ch03/s04/GTM026-ch03-s04-ex01.markdown) — Solved
 - [Chapter 3, Section 4, Exercise 2.](ch03/s04/GTM026-ch03-s04-ex02.markdown) — Solved
-- [Chapter 3, Section 4, Exercise 3.](ch03/s04/GTM026-ch03-s04-ex03.markdown) — Partial
+- [Chapter 3, Section 4, Exercise 3.](ch03/s04/GTM026-ch03-s04-ex03.markdown) — Solved
 - [Chapter 3, Section 4, Exercise 4.](ch03/s04/GTM026-ch03-s04-ex04.markdown) — Solved
 - [Chapter 3, Section 4, Exercise 5.](ch03/s04/GTM026-ch03-s04-ex05.markdown) — Solved
 - [Chapter 3, Section 4, Exercise 6.](ch03/s04/GTM026-ch03-s04-ex06.markdown) — Solved
@@ -327,7 +327,7 @@ All identified exercises attempted.
 - [Chapter 4, Section 3, Exercise 3.](ch04/s03/GTM026-ch04-s03-ex03.markdown) — Solved
 - [Chapter 4, Section 3, Exercise 4.](ch04/s03/GTM026-ch04-s03-ex04.markdown) — Solved
 - [Chapter 4, Section 3, Exercise 5.](ch04/s03/GTM026-ch04-s03-ex05.markdown) — Solved
-- [Chapter 4, Section 3, Exercise 6.](ch04/s03/GTM026-ch04-s03-ex06.markdown) — Partial
+- [Chapter 4, Section 3, Exercise 6.](ch04/s03/GTM026-ch04-s03-ex06.markdown) — Solved
 - [Chapter 4, Section 3, Exercise 7.](ch04/s03/GTM026-ch04-s03-ex07.markdown) — Solved
 - [Chapter 4, Section 3, Exercise 8.](ch04/s03/GTM026-ch04-s03-ex08.markdown) — Solved
 - [Chapter 4, Section 3, Exercise 9.](ch04/s03/GTM026-ch04-s03-ex09.markdown) — Solved

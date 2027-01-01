@@ -1,6 +1,6 @@
 # GTM076 — Algebraic Geometry
 
-183 recorded items; 179 Solved, 4 Partial, 0 Not solved, 0 No problem posed. Statuses are author assessments.
+183 items. 183 solved, 0 partial, 0 not solved, 0 with no problem posed. Statuses are author assessments.
 
 All identified exercises attempted.
 
@@ -76,7 +76,7 @@ All identified exercises attempted.
 - [2.5.](ch02/s20/GTM076-ch02-s20-ex05.markdown) — Solved
 - [2.6.](ch02/s20/GTM076-ch02-s20-ex06.markdown) — Solved
 - [2.7.](ch02/s20/GTM076-ch02-s20-ex07.markdown) — Solved
-- [2.8.](ch02/s20/GTM076-ch02-s20-ex08.markdown) — Partial
+- [2.8.](ch02/s20/GTM076-ch02-s20-ex08.markdown) — Solved
 - [2.9.](ch02/s20/GTM076-ch02-s20-ex09.markdown) — Solved
 - [2.10.](ch02/s20/GTM076-ch02-s20-ex10.markdown) — Solved
 - [2.11.](ch02/s20/GTM076-ch02-s20-ex11.markdown) — Solved
@@ -180,9 +180,9 @@ All identified exercises attempted.
 - [11.8.](ch11/s08/GTM076-ch11-s08-ex08.markdown) — Solved
 - [11.9.](ch11/s08/GTM076-ch11-s08-ex09.markdown) — Solved
 - [11.10.](ch11/s08/GTM076-ch11-s08-ex10.markdown) — Solved
-- [11.11.](ch11/s08/GTM076-ch11-s08-ex11.markdown) — Partial
-- [11.12.](ch11/s08/GTM076-ch11-s08-ex12.markdown) — Partial
-- [11.13.](ch11/s08/GTM076-ch11-s08-ex13.markdown) — Partial
+- [11.11.](ch11/s08/GTM076-ch11-s08-ex11.markdown) — Solved
+- [11.12.](ch11/s08/GTM076-ch11-s08-ex12.markdown) — Solved
+- [11.13.](ch11/s08/GTM076-ch11-s08-ex13.markdown) — Solved
 - [11.14.](ch11/s08/GTM076-ch11-s08-ex14.markdown) — Solved
 - [11.15.](ch11/s08/GTM076-ch11-s08-ex15.markdown) — Solved
 - [11.16.](ch11/s08/GTM076-ch11-s08-ex16.markdown) — Solved

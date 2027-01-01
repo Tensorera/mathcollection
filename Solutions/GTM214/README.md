@@ -1,6 +1,6 @@
 # GTM214 · Partial Differential Equations
 
-67 items: 66 solved, 1 partial, 0 not solved, 0 with no problem posed. 15 statement corrections, listed in [CORRECTIONS.md](CORRECTIONS.md).
+67 items. 67 solved, 0 partial, 0 not solved, 0 with no problem posed. Statuses are author assessments. See [statement corrections](CORRECTIONS.md).
 
 | Item | Status | Corrected |
 | --- | --- | --- |
@@ -40,7 +40,7 @@
 | [7.1](ch07/GTM214-ch07-ex01.markdown) | Solved |  |
 | [8.1](ch08/GTM214-ch08-ex01.markdown) | Solved |  |
 | [8.2](ch08/GTM214-ch08-ex02.markdown) | Solved |  |
-| [8.3](ch08/GTM214-ch08-ex03.markdown) | Partial |  |
+| [8.3](ch08/GTM214-ch08-ex03.markdown) | Solved |  |
 | [8.4](ch08/GTM214-ch08-ex04.markdown) | Solved |  |
 | [11.1](ch11/GTM214-ch11-ex01.markdown) | Solved | yes |
 | [11.2](ch11/GTM214-ch11-ex02.markdown) | Solved |  |

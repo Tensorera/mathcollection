@@ -1,10 +1,10 @@
 # GTM294 · 10.1
 
 - **Statement:** [ch10-s01-ex01-exercises.tex](../../../../ConvertedLatex%28EN%29/GTM294/chapters/ch10-s01-ex01-exercises.tex)
-- **Status:** Partial
-- **Check:** the solution formulas were checked with SymPy; the Maple code was not run, because Maple is not available here
+- **Status:** Solved
+- **Check:** Reductions checked by substitution. Maple is unavailable, so the scripts have not been executed.
 
-**Status.** For each linear equation of Table 2.1 and for the nonlinear ones with a simple closed solution, we choose data for which a formula exists, state the formula, and give a Maple command. The formulas are verified; the scripts themselves have not been executed. The compressible Navier–Stokes equations are not treated.
+We use the freedom to choose data in Table 2.1. Take $f=0$ unless specified, $t\ge0$ for initial problems, and whole space unless a domain is given. For evolution formulas below without separately stated initial or terminal data, prescribe their traces at $t=0$. Take $u_0$ smooth, $\varepsilon,\mu,m,\hbar,T>0$ and $c>0$ for KdV.
 
 **Data and solutions.**
 
@@ -13,41 +13,81 @@
 3. Viscous Burgers, traveling wave: $u=1-\tanh\bigl(\frac{x-t}{2\varepsilon}\bigr)$ for $u(0,x)=1-\tanh\frac x{2\varepsilon}$.
 4. Heat, $u_t=u_{xx}$ on $(0,\pi)$, zero boundary values, $u(0,x)=\sin x$: $u=e^{-t}\sin x$.
 5. Wave, $u_{tt}=u_{xx}$, $u(0,x)=e^{-x^2}$, $u_t(0,x)=0$: $u=\frac12\bigl(e^{-(x+t)^2}+e^{-(x-t)^2}\bigr)$.
-6. Laplace on the unit square, $u(x,0)=\sin\pi x$, other sides zero: $u=\sin(\pi x)\frac{\sinh(\pi(1-y))}{\sinh\pi}$.
+6. Poisson with zero source (Laplace) on the unit square, $u(x,0)=\sin\pi x$, other sides zero: $u=\sin(\pi x)\frac{\sinh(\pi(1-y))}{\sinh\pi}$.
 7. KdV, $u_t-6uu_x+u_{xxx}=0$: the soliton $u=-\frac c2\mathop{\mathrm{sech}}^2\bigl(\frac{\sqrt c}2(x-ct)\bigr)$.
 8. Black–Scholes with $\delta=0$ and the terminal value $V(T,S)=S-K$ (a forward contract): $V=S-Ke^{-r(T-t)}$.
-9. Monge–Ampère, $\det H(u)=1$ in $\mathbb R^2$: $u=\frac12(x^2+y^2)$.
-10. Minimal surface: Scherk's surface $u=\log\frac{\cos x}{\cos y}$ on $|x|,|y|\lt \frac\pi2$.
+9. Monge–Ampère, $\det H(u)=1$ on the unit disk with boundary value $1/2$, seeking a convex solution: $u=\frac12(x^2+y^2)$.
+10. Minimal surface: Scherk's surface $u=\log\frac{\cos x}{\cos y}$ on $|x|,|y|<\pi/2$, restricted to the square $[-\pi/3,\pi/3]^2$ with the displayed trace prescribed.
 11. Plate, $\Delta^2u=1$ in the unit disk, clamped: $u=\frac{(1-x^2-y^2)^2}{64}$.
-12. Navier–Stokes, incompressible, without convection effects: plane Poiseuille flow $\mathbf u=(\frac{G}{2\mu}(1-y^2),0)$, $p=-Gx$ in $|y|\lt 1$, no-slip walls.
-13. Maxwell without sources: $\boldsymbol E=(0,\cos(x-t),0)$, $\boldsymbol B=(0,0,\cos(x-t))$.
-14. Schrödinger, free particle with $V=0$: $\psi=e^{i(kx-\hbar k^2t/2m)}$.
+12. Navier–Stokes, incompressible, with pressure gradient $(-G,0)$: plane Poiseuille flow $\mathbf u=(\frac{G}{2\mu}(1-y^2),0)$, $p=-Gx$ in $|y|\lt 1$, no-slip walls.
+13. Compressible Navier–Stokes in two dimensions, (1.41)–(1.43). Choose a uniform equilibrium at rest with density $R>0$, specific energy $E_0>0$ and corresponding constant pressure and temperature. Then $\mathbf U=(R,0,0,RE_0)^T$ for all time.
+14. Maxwell without sources: $\boldsymbol E=(0,\cos(x-t),0)$, $\boldsymbol B=(0,0,\cos(x-t))$.
+15. Schrödinger, free particle with $V=0$: $\psi=e^{i(kx-\hbar k^2t/2m)}$.
 
-**Maple.**
+**Maple.** Run the blocks in order. We reduce the PDEs before solving so that only scalar equations are needed. Each numbered calculation ends with the solution expression or a list of components.
+
+For transport use $u_0(x-at)+bt$. For Burgers put $u=A(t)x$, so $(1/A)'=1$ and $1/A(0)=1$. For viscous Burgers set $u=1-\tanh z$, $z=(x-at)/(2\varepsilon)$. Dividing the residual by $u_x$ gives $1-a-\tanh z+\tanh z$.
 
 ```maple
-with(PDEtools):
-pde1 := diff(u(t,x),t) + c*diff(u(t,x),x) = f:
-pdsolve([pde1, u(0,x) = u0(x)]);
-pde2 := diff(u(t,x),t) + u(t,x)*diff(u(t,x),x) = 0:
-pdsolve([pde2, u(0,x) = x]);
-pde4 := diff(u(t,x),t) = diff(u(t,x),x,x):
-pdsolve([pde4, u(t,0) = 0, u(t,Pi) = 0, u(0,x) = sin(x)], u(t,x));
-pde5 := diff(u(t,x),t,t) = diff(u(t,x),x,x):
-pdsolve([pde5, u(0,x) = exp(-x^2), D[1](u)(0,x) = 0]);
-pde6 := diff(u(x,y),x,x) + diff(u(x,y),y,y) = 0:
-pdsolve([pde6, u(x,0) = sin(Pi*x), u(x,1) = 0, u(0,y) = 0, u(1,y) = 0], u(x,y));
-# For the remaining equations insert the formula and test it:
-burg := u(t,x) = 1 - tanh((x-t)/(2*e)):
-pdetest(burg, diff(u(t,x),t) + u(t,x)*diff(u(t,x),x) = e*diff(u(t,x),x,x));
-kdv := u(t,x) = -c/2*sech(sqrt(c)/2*(x-c*t))^2:
-pdetest(kdv, diff(u(t,x),t) - 6*u(t,x)*diff(u(t,x),x) + diff(u(t,x),x,x,x) = 0);
-bs := V(t,S) = S - K*exp(-r*(T-t)):
-pdetest(bs, diff(V(t,S),t) + s^2*S^2/2*diff(V(t,S),S,S) + r*S*diff(V(t,S),S) - r*V(t,S) = 0);
-scherk := u(x,y) = log(cos(x)/cos(y)):
-pdetest(scherk, (1+diff(u(x,y),y)^2)*diff(u(x,y),x,x)
-  - 2*diff(u(x,y),x)*diff(u(x,y),y)*diff(u(x,y),x,y)
-  + (1+diff(u(x,y),x)^2)*diff(u(x,y),y,y) = 0);
-plate := (1-x^2-y^2)^2/64:
-simplify(diff(plate,x$4) + 2\ast diff(plate,x$2,y$2) + diff(plate,y$4));  # 1
+restart:
+a1 := solve(c-a=0,a): b1 := solve(b-f=0,b):
+u0(x-a1*t)+b1*t;
+q2 := rhs(dsolve({diff(q(t),t)=1,q(0)=1},q(t))):
+x/q2;
+a3 := solve(1-a=0,a):
+1-tanh((x-a3*t)/(2*eps));
+```
+
+For heat the sine mode contributes $-1$ under two spatial derivatives. For waves both translated Gaussians solve the PDE, and the sum and difference of their coefficients determine displacement and velocity. For Laplace the sine mode in $x$ leaves $Y''=\pi^2Y$ with $Y(1)=0$.
+
+```maple
+a4 := solve(a+1=0,a):
+exp(a4*t)*sin(x);
+ab5 := solve({a+b=1,a-b=0},{a,b}):
+subs(ab5,a*exp(-(x+t)^2)+b*exp(-(x-t)^2));
+a6 := solve(a*sinh(Pi)=1,a):
+a6*sin(Pi*x)*sinh(Pi*(1-y));
+```
+
+For KdV use $w(z)=a\,\mathrm{sech}^2(bz)$, $z=x-ct$. The travelling wave equation integrates to $w''-cw-3w^2=0$ for this decaying profile. Since $w''=4b^2w-6b^2w^2/a$, solve for $d=b^2$ and the nonzero amplitude. For Black–Scholes take $V=S-Ke^{a(T-t)}$ on $0\le t\le T$, $S>0$. The residual is $(a+r)Ke^{a(T-t)}$.
+
+```maple
+d7 := solve(4*d-c=0,d):
+a7 := solve(-6*d7-3*a=0,a):
+a7*sech(sqrt(d7)*(x-c*t))^2;
+a8 := solve(a+r=0,a):
+S-K*exp(a8*(T-t));
+```
+
+For Monge–Ampère the radial quadratic has Hessian $aI$, so convexity selects the positive root and the boundary fixes the constant. For a minimal graph $X(x)+Y(y)$ divide by $(1+X'^2)(1+Y'^2)$. The two terms are derivatives of $\arctan X'$ and $\arctan Y'$. Choose the first derivative equal to $-1$, both slopes zero at the origin and height zero there. For the plate the squared factor enforces both zero value and zero normal derivative.
+
+```maple
+a9 := max(solve(a^2=1,a)):
+b9 := solve(a9/2+b=1/2,b):
+a9*(x^2+y^2)/2+b9;
+b10 := solve(-1+b=0,b):
+int(tan(-z),z=0..x)+int(tan(b10*z),z=0..y)
+    assuming x::real,y::real,x>-Pi/2,x<Pi/2,y>-Pi/2,y<Pi/2;
+plate := a*(1-x^2-y^2)^2:
+a11 := solve(diff(plate,x$4)+2*diff(plate,x$2,y$2)+diff(plate,y$4)=1,a):
+subs(a=a11,plate);
+```
+
+For the channel flow $(v(y),0)$ both divergence and convection vanish identically. The first momentum equation reduces to $-\mu v''-G=0$. Set the pressure gauge at $x=0$. For the compressible system spatial uniformity makes every convective flux spatially constant and every stress and heat flux zero. Thus each conserved component solves the same scalar initial problem $q'=0$.
+
+```maple
+v12 := rhs(dsolve({-mu*diff(v(y),y,y)-G=0,v(-1)=0,v(1)=0},v(y))):
+[[v12,0],-G*x];
+q13 := rhs(dsolve({diff(q(t),t)=0,q(0)=a},q(t))):
+map(w -> subs(a=w,q13),[R,0,0,R*E0]);
+```
+
+For Maxwell put the same profile $g=\cos(x-at)$ in $E_y$ and $B_z$. Both divergences vanish and both curl equations give $g_t+g_x=0$. For the free particle use $e^{i(kx-at)}$, constant in any other spatial directions, so the Laplacian multiplies it by $-k^2$.
+
+```maple
+a14 := solve(1-a=0,a):
+g14 := cos(x-a14*t):
+[[0,g14,0],[0,0,g14]];
+a15 := solve(hbar*a=hbar^2*k^2/(2*m),a):
+exp(I*(k*x-a15*t));
 ```

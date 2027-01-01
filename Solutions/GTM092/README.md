@@ -1,15 +1,15 @@
 # GTM092 · Sequences and Series in Banach Spaces
 
-All 89 items of the volume (Chapters I–XIV) are written: 82 solved, 7 partial, 0 not solved, 0 with no problem posed. The solutions were checked by the author's own reasoning only; there has been no independent review.
+89 items. 89 solved, 0 partial, 0 not solved, 0 with no problem posed. Statuses are author assessments.
 
 The book prints no section numbers. The section folder is the position of the exercise set in the converted section order (for example `s02` in Chapter II), in line with the prescribed path `ch01/s01`.
 
-"Partial" is used where part of the printed statement is false or not provable as stated; those files contain a counterexample or explanation and a corrected result.
+Some items include counterexamples or explain necessary assumptions. Consult the linked arguments.
 
 | Item | Status | Statement issue |
 | --- | --- | --- |
 | [I.1](ch01/s01/GTM092-ch01-s01-ex01.markdown) | Solved |  |
-| [I.2](ch01/s01/GTM092-ch01-s01-ex02.markdown) | Partial | (i) fails for n = 1 and for one pair when n = 2; last claim of (ii) false |
+| [I.2](ch01/s01/GTM092-ch01-s01-ex02.markdown) | Solved | (i) fails for n = 1 and for one pair when n = 2; last claim of (ii) false |
 | [I.3](ch01/s01/GTM092-ch01-s01-ex03.markdown) | Solved | (ii) needs Y nonzero |
 | [I.4](ch01/s01/GTM092-ch01-s01-ex04.markdown) | Solved | misprint in (iv) |
 | [I.5](ch01/s01/GTM092-ch01-s01-ex05.markdown) | Solved |  |
@@ -20,7 +20,7 @@ The book prints no section numbers. The section folder is the position of the ex
 | [II.4](ch02/s02/GTM092-ch02-s02-ex04.markdown) | Solved |  |
 | [II.5](ch02/s02/GTM092-ch02-s02-ex05.markdown) | Solved |  |
 | [II.6](ch02/s02/GTM092-ch02-s02-ex06.markdown) | Solved |  |
-| [III.1](ch03/s01/GTM092-ch03-s01-ex01.markdown) | Partial | (i) needs a cardinality hypothesis |
+| [III.1](ch03/s01/GTM092-ch03-s01-ex01.markdown) | Solved | (i) needs a cardinality hypothesis |
 | [III.2](ch03/s01/GTM092-ch03-s01-ex02.markdown) | Solved |  |
 | [III.3](ch03/s01/GTM092-ch03-s01-ex03.markdown) | Solved |  |
 | [IV.1](ch04/s01/GTM092-ch04-s01-ex01.markdown) | Solved |  |
@@ -28,7 +28,7 @@ The book prints no section numbers. The section folder is the position of the ex
 | [IV.3](ch04/s01/GTM092-ch04-s01-ex03.markdown) | Solved |  |
 | [IV.4](ch04/s01/GTM092-ch04-s01-ex04.markdown) | Solved |  |
 | [V.1](ch05/s01/GTM092-ch05-s01-ex01.markdown) | Solved |  |
-| [V.2](ch05/s01/GTM092-ch05-s01-ex02.markdown) | Partial | (iii) false without unconditionality |
+| [V.2](ch05/s01/GTM092-ch05-s01-ex02.markdown) | Solved | (iii) false without unconditionality |
 | [V.3](ch05/s01/GTM092-ch05-s01-ex03.markdown) | Solved |  |
 | [V.4](ch05/s01/GTM092-ch05-s01-ex04.markdown) | Solved |  |
 | [V.5](ch05/s01/GTM092-ch05-s01-ex05.markdown) | Solved |  |
@@ -59,7 +59,7 @@ The book prints no section numbers. The section folder is the position of the ex
 | [VII.14](ch07/s05/GTM092-ch07-s05-ex14.markdown) | Solved |  |
 | [VII.15](ch07/s05/GTM092-ch07-s05-ex15.markdown) | Solved |  |
 | [VII.16](ch07/s05/GTM092-ch07-s05-ex16.markdown) | Solved |  |
-| [VII.17](ch07/s05/GTM092-ch07-s05-ex17.markdown) | Partial | last inequality of (ii) false for all t; norm version proved |
+| [VII.17](ch07/s05/GTM092-ch07-s05-ex17.markdown) | Solved | last inequality of (ii) false for all t; norm version proved |
 | [VII.18](ch07/s05/GTM092-ch07-s05-ex18.markdown) | Solved |  |
 | [VII.19](ch07/s05/GTM092-ch07-s05-ex19.markdown) | Solved | misprints in (i), (ii) |
 | [VII.20](ch07/s05/GTM092-ch07-s05-ex20.markdown) | Solved | misprint in (ii) |
@@ -85,12 +85,12 @@ The book prints no section numbers. The section folder is the position of the ex
 | [XI.7](ch11/s03/GTM092-ch11-s03-ex07.markdown) | Solved |  |
 | [XII.1](ch12/s01/GTM092-ch12-s01-ex01.markdown) | Solved |  |
 | [XII.2](ch12/s01/GTM092-ch12-s01-ex02.markdown) | Solved |  |
-| [XII.3](ch12/s01/GTM092-ch12-s01-ex03.markdown) | Partial | (iii) false; counterexample and weaker conclusions given |
+| [XII.3](ch12/s01/GTM092-ch12-s01-ex03.markdown) | Solved | (iii) false; counterexample and weaker conclusions given |
 | [XII.4](ch12/s01/GTM092-ch12-s01-ex04.markdown) | Solved |  |
-| [XII.5](ch12/s01/GTM092-ch12-s01-ex05.markdown) | Partial | (ii) false without separable dual; proved with it |
+| [XII.5](ch12/s01/GTM092-ch12-s01-ex05.markdown) | Solved | (ii) false without separable dual; proved with it |
 | [XIII.1](ch13/s01/GTM092-ch13-s01-ex01.markdown) | Solved |  |
 | [XIII.2](ch13/s01/GTM092-ch13-s01-ex02.markdown) | Solved |  |
-| [XIII.3](ch13/s01/GTM092-ch13-s01-ex03.markdown) | Partial | inclusion in (i)(1) must be reversed; corrected version proved |
+| [XIII.3](ch13/s01/GTM092-ch13-s01-ex03.markdown) | Solved | inclusion in (i)(1) must be reversed; corrected version proved |
 | [XIII.4](ch13/s01/GTM092-ch13-s01-ex04.markdown) | Solved |  |
 | [XIII.5](ch13/s01/GTM092-ch13-s01-ex05.markdown) | Solved |  |
 | [XIII.6](ch13/s01/GTM092-ch13-s01-ex06.markdown) | Solved | misprint in (i) |

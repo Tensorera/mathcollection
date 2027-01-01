@@ -1,9 +1,9 @@
 # GTM034 · Chapter V, Problem 5
 
 - **Statement:** [ch05-s23-ex01-problems.tex](../../../../ConvertedLatex%28EN%29/GTM034/chapters/ch05-s23-ex01-problems.tex), Problem 5
-- **Status:** Partial. The hint is not correct as printed. The conditions $x_j\lt n$ and $x_j\le n$ must be replaced by $0\le x_j\lt n$ and $0\le x_j\le n$, and with the formulas of the hint the orthogonality relation holds with $q$ and $r$ interchanged. The existence and uniqueness of the biorthogonal system, and the corrected formulas, are proved.
+- **Status:** Solved.
 
-Let the random walk be nondegenerate. Then it leaves $[0,N]$ with probability one, and $g_N=(I_N-Q_N)^{-1}$ exists. For polynomials with real coefficients let
+Let the random walk be nondegenerate. A block of $N+1$ identical nonzero steps of positive probability forces exit from any starting point in the interval. Independent blocks thus give a geometric tail bound. Hence it leaves $[0,N]$ with probability one, and $g_N=(I_N-Q_N)^{-1}$ exists. For polynomials with complex coefficients let
 
 ```math
 \langle f,h\rangle=\frac1{2\pi}\int_{-\pi}^\pi f(e^{i\theta})\overline{h(e^{i\theta})}[1-\phi(\theta)]d\theta .
@@ -49,7 +49,7 @@ As $N$ is arbitrary, the theorem is proved. $\square$
 \frac1{2\pi}\int_{-\pi}^\pi\tilde q_n(e^{i\theta})\overline{\tilde r_m(e^{i\theta})}[1-\phi(\theta)]d\theta=\delta_{m,n},\qquad m,n\ge0. \tag{3}
 ```
 
-*They are given by Theorem A for the reversed random walk, that is, for $k\lt n$*
+*They are given by Theorem A for the reversed random walk, that is, for $0\le k\le n$ with the first formula restricted to $k\lt n$*
 
 ```math
 \tilde q_{nk}=\sum_{\nu\ge1}\mathbf P_n[\mathbf x_\nu=k;\ 0\le\mathbf x_j\lt n,\ 1\le j\le\nu],\qquad\tilde r_{nk}=\sum_{\nu\ge0}\mathbf P_k[\mathbf x_\nu=n;\ 0\le\mathbf x_j\le n,\ 0\le j\le\nu],
@@ -59,9 +59,26 @@ As $N$ is arbitrary, the theorem is proved. $\square$
 
 *Proof.* Existence: the reversed random walk has the characteristic function $\overline{\phi(\theta)}$. Theorem A gives $\frac1{2\pi}\int\tilde r_m\overline{\tilde q_n}[1-\bar\phi]d\theta=\delta_{m,n}$. Taking complex conjugates we get (3). Reading the paths backwards transforms the formulas of Theorem A into the stated ones, and $g_N^*(j,i)=g_N(i,j)$.
 
-Uniqueness: in matrix form, for $0\le m,n\le N$, (3) says $\tilde{\mathbf q}(I_N-Q_N)\tilde{\mathbf r}^t=I_N$, where $\tilde{\mathbf q}$ and $\tilde{\mathbf r}$ are lower triangular and $\tilde{\mathbf q}$ has ones in the diagonal. So $I_N-Q_N=\tilde{\mathbf q}^{-1}\cdot(\tilde{\mathbf r}^t)^{-1}$ is a factorization into a lower triangular matrix with ones in the diagonal and an upper triangular matrix. If $LU=L'U'$ are two such factorizations of an invertible matrix, then $L'^{-1}L=U'U^{-1}$ is both lower triangular with diagonal $1$ and upper triangular, hence $I$. So $\tilde{\mathbf q}$ and $\tilde{\mathbf r}$ are uniquely determined. $\square$
+Uniqueness: in matrix form, for $0\le m,n\le N$, (3) says $\tilde{\mathbf q}(I_N-Q_N)\tilde{\mathbf r}^*=I_N$, where $*$ denotes conjugate transpose and $\tilde{\mathbf q}$ and $\tilde{\mathbf r}$ are lower triangular and $\tilde{\mathbf q}$ has ones in the diagonal. So $I_N-Q_N=\tilde{\mathbf q}^{-1}\cdot(\tilde{\mathbf r}^*)^{-1}$ is a factorization into a lower triangular matrix with ones in the diagonal and an upper triangular matrix. If $LU=L'U'$ are two such factorizations of an invertible matrix, then $L'^{-1}L=U'U^{-1}$ is both lower triangular with diagonal $1$ and upper triangular, hence $I$. So $\tilde{\mathbf q}$ and $\tilde{\mathbf r}$ are uniquely determined. $\square$
 
-**Relation to P22.3.** For symmetric random walk the two theorems coincide. By P22.3 and the uniqueness, $q_n=p_n/p_{n,n}$ and $r_n=p_{n,n}p_n$. So this is the proper analogue of P22.3, and (2) is the analogue of P22.3(d).
+The monic normalization in the hint is essential. Without it, multiplying each pair by $a_n$ and $1/\overline{a_n}$ respectively for arbitrary $a_n\ne0$ preserves (3).
+
+**The remaining analogues of P22.3.** All coefficients are nonnegative by the path formulas. Reflecting the interval and reversing each path preserves its weight, so $g_N(i,j)=g_N(N-j,N-i)$. Thus for $0\le i,j\le N$ the second expansion is
+
+```math
+g_N(i,j)=\sum_{l=0}^{\min(i,j)}\tilde r_{N-l,N-j}\tilde q_{N-l,N-i}.
+```
+
+For fixed $k\ge0$, $g_N(k,0)$ and $g_N(0,k)$ increase to the corresponding half-line Green functions by monotone convergence over finite paths. By P19.3 and D18.2, writing $h=u(0)=v(0)=1/\sqrt c$, we obtain
+
+```math
+\tilde r_{NN}\tilde q_{N,N-k}=g_N(k,0)\to h u(k),\qquad
+\tilde r_{N,N-k}=g_N(0,k)\to h v(k).
+```
+
+Hence $\tilde r_{NN}\to h^2$ and $\tilde q_{N,N-k}\to u(k)/h$. With equal leading coefficients, obtained by multiplying $\tilde q_N$ and dividing $\tilde r_N$ by $\sqrt{\tilde r_{NN}}$, the limits are exactly $u(k)$ and $v(k)$.
+
+For symmetric random walk the two theorems coincide. By P22.3 and the uniqueness, $q_n=p_n/p_{n,n}$ and $r_n=p_{n,n}p_n$. So this is the proper analogue of P22.3, and (2) is the analogue of P22.3(d).
 
 **The hint as printed is false.** Consider $m=0$, $n=1$. By (1)
 
@@ -70,3 +87,5 @@ Uniqueness: in matrix form, for $0\le m,n\le N$, (3) says $\tilde{\mathbf q}(I_N
 ```
 
 This vanishes only if $q_{10}=\frac{P(0,-1)}{1-P(0,0)}$. But for the hint, $q_{10}\ge\frac{P(0,1)}{1-P(0,0)}$, the contribution of the paths that stay at $0$ before going to $1$. So the printed relation fails for every random walk with $P(0,1)\gt P(0,-1)$. Even for simple random walk the condition $0\le\mathbf x_j$ is necessary: without it $q_{10}=\mathbf P_0[\mathbf x_\nu=1\text{ for some }\nu]=1$, instead of $\frac12$.
+
+The printed Green formula also fails independently at $N=i=j=0$. For steps $+1,-1$ of probabilities $2/3,1/3$, $g_0(0,0)=1$, whereas the printed $r_{00}$ counts both the initial visit and the path $0,-1,0$, giving at least $1+2/9$. Even with both barriers restored, using the monic pair of (3) in the printed order gives $g_N(j,i)$ by Theorem B. For this walk $g_1(0,1)=6/7$ and $g_1(1,0)=3/7$ by direct inversion.

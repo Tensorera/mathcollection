@@ -1,6 +1,6 @@
 # GTM294 · Partial Differential Equations
 
-131 items: 129 solved, 2 partial, 0 not solved, 0 with no problem posed.
+131 items. 130 solved, 1 partial, 0 not solved, 0 with no problem posed. Statuses are author assessments.
 
 The solutions are original and have not been independently reviewed. The source statements are left unchanged. Where a statement is wrong, garbled or incomplete, the last column says so in short, and the solution explains the reading used and proves that version.
 
@@ -137,5 +137,5 @@ The solutions are original and have not been independently reviewed. The source 
 | [9.17](ch09/s09/GTM294-ch09-s09-ex17.markdown) | Solved | In the last integral of Theorem 9.60 the first term must be the third derivative $\dddot u$ (the regularity $u\in H^3((0,T),L_2)$ is assumed for this); with $\ddot u$ the dimensions do not match. |
 | [9.18](ch09/s09/GTM294-ch09-s09-ex18.markdown) | Solved | The formula must be $\boldsymbol u(t)=e^{-tA}\boldsymbol u_0+\int_0^te^{-(t-s)A}\boldsymbol g(s)ds$; the factor $e^{-tA}$ is missing. |
 | [9.19](ch09/s09/GTM294-ch09-s09-ex19.markdown) | Solved |  |
-| [10.1](ch10/s01/GTM294-ch10-s01-ex01.markdown) | Partial |  |
+| [10.1](ch10/s01/GTM294-ch10-s01-ex01.markdown) | Solved |  |
 | [10.2](ch10/s01/GTM294-ch10-s01-ex02.markdown) | Partial |  |

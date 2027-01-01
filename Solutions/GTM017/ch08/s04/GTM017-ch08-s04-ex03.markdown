@@ -1,23 +1,23 @@
 # GTM017 · Chapter VIII, Section d, Problem 3
 
 - **Statement:** [front02-s53-d-problems.tex](../../../../ConvertedLatex%28EN%29/GTM017/chapters/front02-s53-d-problems.tex), Problem 3
-- **Status:** Partial. The statement is false for arbitrary stopping times $N_1\lt N_2\lt\cdots$; a counterexample is given. It is proved under the additional condition that each waiting time $N_{k+1}-N_k$ is determined by the chain from time $N_k$ on.
+- **Status:** Solved. The statement is false for arbitrary stopping times $N_1\lt N_2\lt\cdots$; a counterexample is given. It is proved under the additional condition that each waiting time $N_{k+1}-N_k$ is determined by the chain from time $N_k$ on.
 
-The chain $X_1,X_2,\dots$ has stationary transition probabilities $P=(p_{i,j})$. Stopping times are taken relative to $\mathcal B_n=\mathcal B(X_1,\dots,X_n)$ and are finite with probability one.
+It suffices to consider the homogeneous case. The chain $X_1,X_2,\dots$ has stationary transition probabilities $P=(p_{i,j})$. Stopping times are taken relative to $\mathcal B_n=\mathcal B(X_1,\dots,X_n)$ and are finite with probability one.
 
 **Counterexample.** Let the $X_n$ be independent with $P(X_n=0)=P(X_n=1)=\frac12$. This is a Markov chain. Let $N_1=1$, $N_2=2$, and
 
 ```math
-N_3=\begin{cases}3&\text{if }X_1=0,\\\min\{n\ge 3:X_n=1\}&\text{if }X_1=1,\end{cases}\qquad N_{k}=N_3+(k-3)\quad(k\gt3).
+N_3=\begin{cases}3&\text{if }X_1=0,\\3&\text{if }X_1=1,\ X_3=1,\\4&\text{otherwise},\end{cases}\qquad N_{k}=N_3+(k-3)\quad(k\gt3).
 ```
 
-These are finite stopping times with $N_1\lt N_2\lt N_3\lt\cdots$. For $x=0,1$,
+Since $\{N_3=3\}=\{X_1=0\}\cup\{X_3=1\}\in\mathcal B_3$ and $N_3\in\{3,4\}$, $N_3$ and its deterministic nonnegative shifts are stopping times. Thus these are bounded stopping times with $N_1\lt N_2\lt N_3\lt\cdots$. For $x=0,1$,
 
 ```math
-P[X_{N_3}=1\mid X_{N_2}=x,X_{N_1}=0]=\tfrac12,\qquad P[X_{N_3}=1\mid X_{N_2}=x,X_{N_1}=1]=1 .
+P[X_{N_3}=1\mid X_{N_2}=x,X_{N_1}=0]=\tfrac12,\qquad P[X_{N_3}=1\mid X_{N_2}=x,X_{N_1}=1]=\tfrac12+\tfrac12\cdot\tfrac12=\tfrac34 .
 ```
 
-The conditional distribution of $X_{N_3}$ depends on $X_{N_1}$ and not only on $X_{N_2}$. So $X_{N_1},X_{N_2},\dots$ is not a Markov chain, not even one with nonstationary transition probabilities. The reason is that the rule for choosing $N_3$ uses information from before time $N_2$.
+Each conditioning event has probability $1/4$. In the second case success occurs if $X_3=1$ or if $X_3=0$ and $X_4=1$, independently of the first two tosses. The conditional distribution of $X_{N_3}$ depends on $X_{N_1}$ and not only on $X_{N_2}$. So $X_{N_1},X_{N_2},\dots$ is not a Markov chain, not even one with nonstationary transition probabilities. The reason is that the rule for choosing $N_3$ uses information from before time $N_2$.
 
 **The strong Markov property.** *Let $N$ be a finite stopping time, and let $C$ be an event with $C\cap\{N=n\}\in\mathcal B_n$ for all $n$. Then for each state $i$ and all states $j_1,\dots,j_r$,*
 
@@ -44,10 +44,10 @@ N_{k+1}=N_k+\tau_k(X_{N_k},X_{N_k+1},X_{N_k+2},\dots),
 *where $\tau_k\ge 1$ is a stopping rule: whether $\tau_k(x_0,x_1,\dots)=m$ depends only on $x_0,\dots,x_m$. Then $X_{N_1},X_{N_2},\dots$ is a Markov chain, with transition probabilities*
 
 ```math
-q^{(k)}_{i,j}=\sum_{m=1}^\infty P\bigl[\tau_k(X_n,X_{n+1},\dots)=m,\ X_{n+m}=j\mid X_n=i\bigr].
+q^{(k)}_{i,j}=P_i(\tau_k<\infty,\ Y_{\tau_k}=j).
 ```
 
-*They do not depend on $k$ if all the $\tau_k$ are the same function.*
+Here $P_i$ is the law of a chain $Y_0,Y_1,\dots$ starting at $i$ with matrix $P$, and $\tau_k$ acts on this path. By (1), summing over finite paths on which the rule stops, the row sums to one whenever $P(X_{N_k}=i)>0$, since $N_{k+1}$ is almost surely finite. Replace any deficient row by a point mass at $i$. The matrices are identical if all rules coincide.
 
 *Proof.* Let $C=\{X_{N_1}=i_1,\dots,X_{N_{k-1}}=i_{k-1}\}$. For $l\lt k$ we have $N_l\lt N_k$. So on $\{N_k=n\}$ the values $N_l$ and $X_{N_l}$ are determined by $X_1,\dots,X_n$, and $C\cap\{N_k=n\}\in\mathcal B_n$. The event $\{\tau_k(X_{N_k},X_{N_k+1},\dots)=m,X_{N_k+m}=j\}$ is a union of events that fix $X_{N_k},\dots,X_{N_k+m}$. Applying (1) with $N=N_k$ and summing over these paths and over $m$,
 
@@ -55,6 +55,6 @@ q^{(k)}_{i,j}=\sum_{m=1}^\infty P\bigl[\tau_k(X_n,X_{n+1},\dots)=m,\ X_{n+m}=j\m
 P(X_{N_1}=i_1,\dots,X_{N_k}=i_k,X_{N_{k+1}}=j)=P(X_{N_1}=i_1,\dots,X_{N_k}=i_k)\,q^{(k)}_{i_k,j}.
 ```
 
-Hence $P[X_{N_{k+1}}=j|X_{N_k}=i_k,\dots,X_{N_1}=i_1]=q_{i_k,j}^{(k)}$ depends only on $i_k$ and $j$. $\square$
+Hence for histories of positive probability, $P[X_{N_{k+1}}=j|X_{N_k}=i_k,\dots,X_{N_1}=i_1]=q_{i_k,j}^{(k)}$ depends only on $i_k$ and $j$. $\square$
 
-The condition holds for the successive visits to a set $A$ (Problem 1) and for constant waiting times $N_{k+1}-N_k$. For completely general stopping times, (1) shows that what remains true is the Markov property of the chain *after* each single time $N_k$.
+The condition holds for the successive visits to a set $A$ (Problem 1, provided the first visit occurs almost surely) and for constant waiting times $N_{k+1}-N_k$. For completely general stopping times, (1) shows that what remains true is the Markov property of the chain *after* each single time $N_k$.

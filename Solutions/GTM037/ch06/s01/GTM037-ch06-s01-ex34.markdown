@@ -8,10 +8,27 @@
 
 **(1)** The set of lengths for which at least that many consecutive sevens occur is downward closed. It is therefore either all of $\omega$ or a finite initial segment, with an inconsequential convention at zero. Both alternatives are recursive. This existence proof requires no decision about whether the lengths are unbounded in $\pi$. Both the set and its complement are r.e.
 
-**(2)** Interpret an exact run as a maximal consecutive string of sevens. The decimal digits of $\pi$ are computable. For example, compute rational enclosing intervals of arbitrarily small width from a convergent series with a certified remainder. For any fixed number of digits eventually the scaled endpoints have the same integer part because $\pi$ is irrational. Scan the digits and enumerate the length of every completed maximal run, recognizing its beginning and following nonseven digit. This proves the set is r.e. The convention about a zero-length run changes at most one membership value.
+**(2)** Let $A$ be the set of positive lengths of maximal consecutive strings of sevens. Write $d_0=3$ and let $d_i$ for $i\ge 1$ be the $i$th digit after the decimal point of $\pi$. These digits are computable. Consecutive partial sums of the Gregory–Leibniz series $4\sum_{j\ge0}(-1)^j/(2j+1)=\pi$ enclose $\pi$ by the alternating series estimate, since the term magnitudes decrease to zero. For fixed $i$, refine the rational bounds $L,U$ until $\lfloor 10^i L\rfloor=\lfloor 10^i U\rfloor$. This terminates because the interval widths tend to zero and $10^i\pi$ is irrational. The common floor modulo $10$ is $d_i$.
 
-A proof that this particular set is recursive or that its complement is r.e. is not supplied here. The enumeration alone does not settle either property, which are equivalent for an r.e. set. Under the alternative reading allowing a block of length $x$ inside a longer run, the set is exactly that of (1).
+For $x>0$ we have
 
-**(3)** Let $K=\{e:\varphi_e^1(e)\downarrow\}$ and $T=\{e:\varphi_e^1\text{ is total}\}$. The complement of $K$ is not r.e. by Theorems 6.5–6.6. Uniformly in $e$, construct a program on $x$ that returns zero if the diagonal computation has not halted within $x$ steps and otherwise diverges. It is total exactly when $e\notin K$. Thus $T$ is not r.e. A second program waits for the diagonal computation to halt and then returns zero on every input. It is nontotal exactly when $e\notin K$, proving that the complement of $T$ is not r.e. Both index maps are recursive by the iteration theorem. In particular $T$ is not recursive.
+$$
+x\in A \iff \exists i\ge 1\ \bigl(
+d_{i-1}\ne 7 \land
+(\forall j<x\;\;d_{i+j}=7) \land
+d_{i+x}\ne 7\bigr).
+$$
+
+The two boundary digits certify maximality, including at $i=1$. The predicate in parentheses is recursive since it tests finitely many computable digits. Search through $i=1,2,\ldots$ and halt on the first witness, diverging on input zero. This partial recursive procedure has domain $A$, so $A$ is **r.e.** by [Theorem 6.2(v)](../../../../ConvertedLatex%28EN%29/GTM037/chapters/ch06-recursively-enumerable-sets.tex#L15). Any other convention at zero can be handled by a separate test for zero. Allowing a block inside a longer run would instead give (1).
+
+By Theorem 6.6, since $A$ is r.e., its complement is r.e. if and only if $A$ is recursive. A longer maximal run need not witness any shorter maximal length, so the initial-segment argument in (1) does not apply. **Whether $A$ is recursive remains unresolved here.**
+
+For positive lengths the complement is defined by a universal test over prefix lengths (no completed such run appears in the prefix). If the length set is bounded or cofinite it is recursive. Unboundedness alone would not suffice as a general criterion. For instance, at stage $t$ output a decimal digit 1 and then, for each $e\le t$ whose diagonal computation halts within $t$ steps, output $e+1$ sevens followed by a 1. This digit stream is computable since each stage is finite and contributes at least one digit. Its positive maximal lengths are exactly $\{e+1:e\in K\}$ with $K$ as in (3), an unbounded nonrecursive set. This example concerns a different real. For $\pi$ the missing step is a test that eventually certifies every absent length, or a proof that no such test exists.
+
+**(3)** Let $K=\{e:\varphi_e^1(e)\downarrow\}$ and $T=\{e:\varphi_e^1\text{ is total}\}$. The complement of $K$ is not r.e. by Theorems 6.5–6.6. Since recursive preimages of r.e. sets are r.e. (compute the image and wait for its enumeration), a recursive reduction from $\overline K$ rules out recursive enumerability of its target.
+
+For each program in (3) and (4), the simulations describe a binary partial recursive function of $(x,e)$ with some fixed index $p$. The [iteration theorem 5.13](../../../../ConvertedLatex%28EN%29/GTM037/chapters/ch05-recursion-theory.tex#L222) with $m=n=1$ gives a total recursive index map $e\mapsto s_1^1(p,e)$ satisfying $\varphi^1_{s_1^1(p,e)}(x)\simeq\varphi_p^2(x,e)$, including agreement on divergence.
+
+Uniformly in $e$, construct a program on $x$ that returns zero if the diagonal computation has not halted within $x$ steps and otherwise diverges. It is total exactly when $e\notin K$. Thus $T$ is not r.e. A second program waits for the diagonal computation to halt and then returns zero on every input. It is nontotal exactly when $e\notin K$, proving that the complement of $T$ is not r.e. In particular $T$ is not recursive.
 
 **(4)** Write $R=\{e:W_e\text{ is recursive}\}$, where $W_e=\operatorname{Dmn}\varphi_e^1$. Uniformly in $e$, first construct a program on $x$ which waits for $e\in K$ and then waits for $x\in K$ before returning zero. Its domain is empty for $e\notin K$ and $K$ otherwise. Thus $\overline K$ reduces to $R$, so $R$ is not r.e. Next construct a program returning zero as soon as either $e\in K$ or $x\in K$ is witnessed, by interleaving the two simulations. Its domain is $K$ for $e\notin K$ and $\omega$ otherwise. Hence $\overline K$ reduces to $\overline R$, so the latter is not r.e. either. These index constructions again use the iteration theorem. Therefore $R$ is not recursive.

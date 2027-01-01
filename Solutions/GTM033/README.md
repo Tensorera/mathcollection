@@ -1,6 +1,6 @@
 # GTM033
 
-294 solved, 6 partial. All numbered exercises attempted through 9.3.17, followed by the reader proofs through Appendix A.9. No unattempted label remains. Review the partial items beginning at 1.3.12 (first new partial at 6.2.15).
+300 items. 298 solved, 2 partial, 0 not solved, 0 with no problem posed. Statuses are author assessments.
 
 - [GTM033 · 1.1 · 1.](ch01/s01/GTM033-ch01-s01-ex01.markdown) — Solved
 - [GTM033 · 1.1 · 2.](ch01/s01/GTM033-ch01-s01-ex02.markdown) — Solved
@@ -41,7 +41,7 @@
 - [GTM033 · 1.3 · 9.](ch01/s03/GTM033-ch01-s03-ex09.markdown) — Solved
 - [GTM033 · 1.3 · *10.](ch01/s03/GTM033-ch01-s03-ex10.markdown) — Solved
 - [GTM033 · 1.3 · 11.](ch01/s03/GTM033-ch01-s03-ex11.markdown) — Solved
-- [GTM033 · 1.3 · 12.](ch01/s03/GTM033-ch01-s03-ex12.markdown) — Partial
+- [GTM033 · 1.3 · 12.](ch01/s03/GTM033-ch01-s03-ex12.markdown) — Solved
 - [GTM033 · 1.3 · *13.](ch01/s03/GTM033-ch01-s03-ex13.markdown) — Solved
 - [GTM033 · 1.3 · *14.](ch01/s03/GTM033-ch01-s03-ex14.markdown) — Solved
 - [GTM033 · 1.3 · *15.](ch01/s03/GTM033-ch01-s03-ex15.markdown) — Solved
@@ -82,7 +82,7 @@
 - [GTM033 · 2.3 · 1.](ch02/s03/GTM033-ch02-s03-ex01.markdown) — Solved
 - [GTM033 · 2.3 · 2.](ch02/s03/GTM033-ch02-s03-ex02.markdown) — Solved
 - [GTM033 · 2.3 · 3.](ch02/s03/GTM033-ch02-s03-ex03.markdown) — Solved
-- [GTM033 · 2.3 · 4.](ch02/s03/GTM033-ch02-s03-ex04.markdown) — Partial
+- [GTM033 · 2.3 · 4.](ch02/s03/GTM033-ch02-s03-ex04.markdown) — Solved
 - [GTM033 · 2.4 · 1.](ch02/s04/GTM033-ch02-s04-ex01.markdown) — Solved
 - [GTM033 · 2.4 · 2.](ch02/s04/GTM033-ch02-s04-ex02.markdown) — Solved
 - [GTM033 · 2.4 · 3.](ch02/s04/GTM033-ch02-s04-ex03.markdown) — Solved
@@ -249,8 +249,8 @@
 - [GTM033 · 7.2 · 8.](ch07/s02/GTM033-ch07-s02-ex08.markdown) — Solved
 - [GTM033 · 8.1 · 1.](ch08/s01/GTM033-ch08-s01-ex01.markdown) — Solved
 - [GTM033 · 8.1 · 2.](ch08/s01/GTM033-ch08-s01-ex02.markdown) — Solved
-- [GTM033 · 8.1 · 3.](ch08/s01/GTM033-ch08-s01-ex03.markdown) — Partial
-- [GTM033 · 8.1 · 4.](ch08/s01/GTM033-ch08-s01-ex04.markdown) — Partial
+- [GTM033 · 8.1 · 3.](ch08/s01/GTM033-ch08-s01-ex03.markdown) — Solved
+- [GTM033 · 8.1 · 4.](ch08/s01/GTM033-ch08-s01-ex04.markdown) — Solved
 - [GTM033 · 8.1 · 5.](ch08/s01/GTM033-ch08-s01-ex05.markdown) — Solved
 - [GTM033 · 8.1 · 6.](ch08/s01/GTM033-ch08-s01-ex06.markdown) — Solved
 - [GTM033 · 8.1 · 7.](ch08/s01/GTM033-ch08-s01-ex07.markdown) — Solved

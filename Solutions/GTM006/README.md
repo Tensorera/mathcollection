@@ -1,6 +1,6 @@
 # GTM006 — Projective Planes
 
-274 recorded items; 273 Solved, 1 Partial, 0 Not solved, 0 No problem posed. Statuses are author assessments.
+274 items. 274 solved, 0 partial, 0 not solved, 0 with no problem posed. Statuses are author assessments.
 
 All identified exercises attempted.
 
@@ -116,7 +116,7 @@ All identified exercises attempted.
 - [Theorem 4.20 (b), unnumbered exercise, line 295](ch04/s04/GTM006-ch04-s04-theorem-4-20-b.markdown) — Solved
 - [*Exercise 4.16.](ch04/s06/GTM006-ch04-s06-ex16.markdown) — Solved
 - [Exercise 4.17.](ch04/s06/GTM006-ch04-s06-ex17.markdown) — Solved
-- [*Exercise 4.18.](ch04/s06/GTM006-ch04-s06-ex18.markdown) — Partial
+- [*Exercise 4.18.](ch04/s06/GTM006-ch04-s06-ex18.markdown) — Solved
 - [*Exercise 4.19.](ch04/s06/GTM006-ch04-s06-ex19.markdown) — Solved
 - [Exercise 4.20.](ch04/s06/GTM006-ch04-s06-ex20.markdown) — Solved
 - [Exercise 4.21.](ch04/s06/GTM006-ch04-s06-ex21.markdown) — Solved

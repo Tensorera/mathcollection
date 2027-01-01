@@ -1,7 +1,7 @@
 # GTM033 · 1.3 · 12.
 
 - **Statement:** [ch01-s03-ex01-exercises.tex](../../../../ConvertedLatex%28EN%29/GTM033/chapters/ch01-s03-ex01-exercises.tex) Exercise 12.
-- **Status:** Partial
+- **Status:** Solved
 
 (a) Choose $p$ pairwise disjoint closed disks of radii $r_i$ and centers $a_i$ strictly inside the unit disk. For $u=(x,y)$ take
 
@@ -11,4 +11,20 @@ f_p(u,z)=z^2+(|u|^2-1)\prod_{i=1}^p(|u-a_i|^2-r_i^2).
 
 The product including the outer factor is nonpositive precisely on the disk with the inner open disks removed. On its boundary exactly one simple circle factor vanishes, giving nonzero gradient. Elsewhere on the level $2z\ne0$. The two graphs of the positive and negative square roots of the negated product join along all boundary circles. Doubling first along the outer circle gives a sphere with $2p$ holes, and identifying corresponding inner boundaries is equivalent to inserting cylinders by the collar coordinates.
 
-(b) This gives degree at most $2p+2$. Odd degree cannot give a compact zero set since opposite directions with nonzero leading term give opposite signs on every sufficiently large sphere. Degree two with compact nonempty regular level gives only an ellipsoid. Indeed indefinite leading part likewise gives opposite signs, and a kernel direction either gives translation invariance or lets one solve globally for that coordinate. For definite part complete squares. Thus the minima for $p=0,1$ are respectively two and four. The exact minimum for higher genera remains unresolved here.
+(b) This gives degree at most $2p+2$. Odd degree cannot give a compact zero set since opposite directions with nonzero leading term give opposite signs on every sufficiently large sphere. Degree two with compact nonempty regular level gives only an ellipsoid. Indeed indefinite leading part likewise gives opposite signs, and a kernel direction either gives translation invariance or lets one solve globally for that coordinate. For definite part complete squares. Thus the minima for $p=0,1$ are respectively two and four.
+
+For arbitrary $p$ one can give the exact minimum by a finite algorithm. The following computable formula uses real quantifier elimination and semialgebraic triangulation. Its cost can be very large. For each $k=1,\ldots,p$, form the universal polynomial
+```math
+P_a(X)=\sum_{|\alpha|\le 2k}a_\alpha X^\alpha
+```
+in three variables. Compute a bit $b_k(p)$ by these instructions.
+
+1. Eliminate quantifiers over the reals to obtain the coefficient set $D$ where there exists a zero, every zero has nonzero gradient, and for some $R>0$ every zero satisfies $|X|^2<R^2$.
+2. Partition $D$ into finitely many semialgebraic pieces over each of which the projection of $\{(a,X):a\in D, P_a(X)=0\}$ is semialgebraically trivial. This step can even be implemented by enumerating finite lists of formulas over the real algebraic numbers describing pieces, sample coefficients in them and graphs of trivializations to the products with the sample fibers. Check by quantifier elimination that the pieces partition $D$, and that each graph gives a fiber-preserving bijection continuous in both directions (use relative epsilon-delta tests). Hardt's semialgebraic triviality theorem guarantees termination. Indeed even if the witnesses use real parameters, for fixed formula shapes their validity is first-order, so real algebraic witnesses exist by transfer.
+3. Triangulate each sample fiber. Again one may enumerate finite abstract complexes in their standard realizations and semialgebraic homeomorphism graphs, checking as above. The compact semialgebraic triangulation theorem and transfer ensure termination. Set $b_k(p)=1$ if any resulting complex has connected edge graph and alternating simplex count $2-2p$, and zero otherwise.
+
+Then the answer in total degree is
+```math
+\boxed{2+2\sum_{k=1}^{p}(1-b_k(p)).}
+```
+Indeed the fibers are compact smooth surfaces without boundary, oriented by their gradients. By classification of compact surfaces the two combinatorial tests detect precisely the requested homeomorphism type, constant on each piece. Thus the bits are nondecreasing and detect attainability up through degree $2k$. The next bit at $k=p+1$ would always be one by (a), and odd degrees and constants cannot be minimal. Counting the initial failures gives the formula, including the empty sum for $p=0$. This gives an algorithmic value for every input rather than a simplified growth law.

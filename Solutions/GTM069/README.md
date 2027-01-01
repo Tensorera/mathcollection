@@ -1,11 +1,11 @@
 # GTM069 — Cyclotomic Fields II
 
-23 recorded items; 22 Solved, 1 Partial, 0 Not solved, 0 No problem posed. Statuses are author assessments.
+23 items. 23 solved, 0 partial, 0 not solved, 0 with no problem posed. Statuses are author assessments.
 
 All identified exercises attempted.
 
 - [Lemma 1](ch10/s03/GTM069-ch10-s03-lemma1.markdown) — Solved
-- [Theorem 3.3](ch10/s03/GTM069-ch10-s03-theorem3-3.markdown) — Partial
+- [Theorem 3.3](ch10/s03/GTM069-ch10-s03-theorem3-3.markdown) — Solved
 - [Principal part criterion](ch11/s02/GTM069-ch11-s02-principal-part.markdown) — Solved
 - [Norm-preserving bijection](ch12/s01/GTM069-ch12-s01-measures.markdown) — Solved
 - [R 6](ch12/s02/GTM069-ch12-s02-r6.markdown) — Solved

@@ -1,6 +1,6 @@
 # GTM080 — A Course in the Theory of Groups
 
-906 recorded items; 901 Solved, 5 Partial, 0 Not solved, 0 No problem posed. Statuses are author assessments.
+906 items. 906 solved, 0 partial, 0 not solved, 0 with no problem posed. Statuses are author assessments.
 
 All identified exercises attempted.
 
@@ -642,7 +642,7 @@ All identified exercises attempted.
 - [Relative Augmentation Ideals — quotient group-ring homomorphism](ch11/s03/GTM080-ch11-s03-quotientring.markdown) — Solved
 - [Exercise 11.4.1](ch11/s04/GTM080-ch11-s04-ex01.markdown) — Solved
 - [Exercise 11.4.2](ch11/s04/GTM080-ch11-s04-ex02.markdown) — Solved
-- [Exercise 11.4.3](ch11/s04/GTM080-ch11-s04-ex03.markdown) — Partial
+- [Exercise 11.4.3](ch11/s04/GTM080-ch11-s04-ex03.markdown) — Solved
 - [Exercise 11.4.4](ch11/s04/GTM080-ch11-s04-ex04.markdown) — Solved
 - [Exercise 11.4.5](ch11/s04/GTM080-ch11-s04-ex05.markdown) — Solved
 - [Exercise 11.4.6](ch11/s04/GTM080-ch11-s04-ex06.markdown) — Solved
@@ -702,7 +702,7 @@ All identified exercises attempted.
 - [Exercise 12.3.4](ch12/s03/GTM080-ch12-s03-ex04.markdown) — Solved
 - [Exercise 12.3.5](ch12/s03/GTM080-ch12-s03-ex05.markdown) — Solved
 - [Exercise 12.3.6](ch12/s03/GTM080-ch12-s03-ex06.markdown) — Solved
-- [Exercise 12.3.7](ch12/s03/GTM080-ch12-s03-ex07.markdown) — Partial
+- [Exercise 12.3.7](ch12/s03/GTM080-ch12-s03-ex07.markdown) — Solved
 - [Engel Structure in Groups with the Maximal Condition — Engel groups with max](ch12/s03/GTM080-ch12-s03-maxengel.markdown) — Solved
 - [12.4.5 — completion of the proof of Černikov's theorem](ch12/s04/GTM080-ch12-s04-cernikovcompletion.markdown) — Solved
 - [Exercise 12.4.1](ch12/s04/GTM080-ch12-s04-ex01.markdown) — Solved
@@ -717,9 +717,9 @@ All identified exercises attempted.
 - [Exercise 12.4.10](ch12/s04/GTM080-ch12-s04-ex10.markdown) — Solved
 - [Exercise 12.4.11](ch12/s04/GTM080-ch12-s04-ex11.markdown) — Solved
 - [Exercise 12.4.12*](ch12/s04/GTM080-ch12-s04-ex12.markdown) — Solved
-- [Exercise 12.4.13](ch12/s04/GTM080-ch12-s04-ex13.markdown) — Partial
+- [Exercise 12.4.13](ch12/s04/GTM080-ch12-s04-ex13.markdown) — Solved
 - [Exercise 12.4.14](ch12/s04/GTM080-ch12-s04-ex14.markdown) — Solved
-- [Exercise 12.4.15](ch12/s04/GTM080-ch12-s04-ex15.markdown) — Partial
+- [Exercise 12.4.15](ch12/s04/GTM080-ch12-s04-ex15.markdown) — Solved
 - [Exercise 12.4.16](ch12/s04/GTM080-ch12-s04-ex16.markdown) — Solved
 - [Composition Series — failure of Jordan–Hölder for general series](ch12/s04/GTM080-ch12-s04-jordanholder.markdown) — Solved
 - [Classes of Groups Defined by General Series — completeness of the series](ch12/s04/GTM080-ch12-s04-seriescompleteness.markdown) — Solved
@@ -868,7 +868,7 @@ All identified exercises attempted.
 - [Exercise 15.2.6](ch15/s02/GTM080-ch15-s02-ex06.markdown) — Solved
 - [Exercise 15.2.7](ch15/s02/GTM080-ch15-s02-ex07.markdown) — Solved
 - [Exercise 15.2.8](ch15/s02/GTM080-ch15-s02-ex08.markdown) — Solved
-- [Exercise 15.2.9](ch15/s02/GTM080-ch15-s02-ex09.markdown) — Partial
+- [Exercise 15.2.9](ch15/s02/GTM080-ch15-s02-ex09.markdown) — Solved
 - [Soluble Groups with Finiteness Conditions on Abelian Subgroups — finiteness from abelian subgroups](ch15/s02/GTM080-ch15-s02-finite-abelian-subgroups.markdown) — Solved
 - [Minimax Groups — finite rank of abelian minimax groups](ch15/s02/GTM080-ch15-s02-minimax-rank.markdown) — Solved
 - [15.2.9 — reduction to torsion and torsion-free kernels](ch15/s02/GTM080-ch15-s02-torsion-reduction.markdown) — Solved

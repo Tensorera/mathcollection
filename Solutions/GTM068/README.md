@@ -1,6 +1,6 @@
 # GTM068 — Linear Operators in Hilbert Spaces
 
-264 recorded items; 263 Solved, 1 Partial, 0 Not solved, 0 No problem posed. Statuses are author assessments.
+264 items. 264 solved, 0 partial, 0 not solved, 0 with no problem posed. Statuses are author assessments.
 
 All identified exercises attempted.
 
@@ -176,7 +176,7 @@ All identified exercises attempted.
 - [7.24](ch07/s03/GTM068-ch07-s03-ex24.markdown) — Solved
 - [7.25](ch07/s03/GTM068-ch07-s03-ex25.markdown) — Solved
 - [7.26](ch07/s03/GTM068-ch07-s03-ex26.markdown) — Solved
-- [7.27](ch07/s03/GTM068-ch07-s03-ex27.markdown) — Partial
+- [7.27](ch07/s03/GTM068-ch07-s03-ex27.markdown) — Solved
 - [7.28](ch07/s03/GTM068-ch07-s03-ex28.markdown) — Solved
 - [7.29](ch07/s03/GTM068-ch07-s03-ex29.markdown) — Solved
 - [7.30′](ch07/s03/GTM068-ch07-s03-ex30-prime.markdown) — Solved

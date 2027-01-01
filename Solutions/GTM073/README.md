@@ -1,6 +1,6 @@
 # GTM073 — Algebra
 
-1293 recorded items; 1292 Solved, 1 Partial, 0 Not solved, 0 No problem posed. Statuses are author assessments.
+1293 items. 1293 solved, 0 partial, 0 not solved, 0 with no problem posed. Statuses are author assessments.
 
 All identified exercises attempted.
 
@@ -1024,7 +1024,7 @@ All identified exercises attempted.
 - [9.](ch07/s05/GTM073-ch07-s05-ex09.markdown) — Solved
 - [10.](ch07/s05/GTM073-ch07-s05-ex10.markdown) — Solved
 - [Lemma 5.1.](ch07/s05/GTM073-ch07-s05-lem51.markdown) — Solved
-- [Theorem 5.2.](ch07/s05/GTM073-ch07-s05-thm52.markdown) — Partial
+- [Theorem 5.2.](ch07/s05/GTM073-ch07-s05-thm52.markdown) — Solved
 - [Theorem 5.4.](ch07/s05/GTM073-ch07-s05-thm54.markdown) — Solved
 - [(i), (ii), (iii)](ch07/s05/GTM073-ch07-s05-trace-properties.markdown) — Solved
 - [Composition series and refinements](ch08/s01/GTM073-ch08-s01-composition-refinements.markdown) — Solved

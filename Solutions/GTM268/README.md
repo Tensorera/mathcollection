@@ -1,6 +1,6 @@
 # GTM268
 
-115 solved, 2 partial, 1 no problem posed.
+118 items. 117 solved, 0 partial, 0 not solved, 1 with no problem posed. Statuses are author assessments.
 
 82 numbered items and 36 reader exercises. Chapter-end sets use s00. A solution identifying a false assertion includes a disproof.
 
@@ -11,7 +11,7 @@
 - [§1.1 · Proof · Proposition 1.1.28](ch01/s01/GTM268-ch01-s01-ex03.markdown) — Solved
 - [§1.1 · Exercise for the Reader · Polydisc metric](ch01/s01/GTM268-ch01-s01-ex04.markdown) — Solved
 - [§1.1 · Prose exercise · Product domains](ch01/s01/GTM268-ch01-s01-ex05.markdown) — Solved
-- [§1.1 · Exercise for the Reader · Hausdorff closure](ch01/s01/GTM268-ch01-s01-ex06.markdown) — Partial
+- [§1.1 · Exercise for the Reader · Hausdorff closure](ch01/s01/GTM268-ch01-s01-ex06.markdown) — Solved
 - [§1.1 · Proposition 1.1.26 · Computation](ch01/s01/GTM268-ch01-s01-ex07.markdown) — Solved
 - [§1.1 · §1.1.2 · Shortest curve](ch01/s01/GTM268-ch01-s01-ex08.markdown) — Solved
 - [§1.1 · Reader invitation · (1.1.29.2)](ch01/s01/GTM268-ch01-s01-ex09.markdown) — Solved
@@ -83,7 +83,7 @@
 - [Exercise 3](ch04/s00/GTM268-ch04-s00-ex03.markdown) — Solved
 - [Exercise 4](ch04/s00/GTM268-ch04-s00-ex04.markdown) — Solved
 - [Exercise 5](ch04/s00/GTM268-ch04-s00-ex05.markdown) — Solved
-- [Exercise 6](ch04/s00/GTM268-ch04-s00-ex06.markdown) — Partial
+- [Exercise 6](ch04/s00/GTM268-ch04-s00-ex06.markdown) — Solved
 - [Exercise 7](ch04/s00/GTM268-ch04-s00-ex07.markdown) — Solved
 - [Exercise 8](ch04/s00/GTM268-ch04-s00-ex08.markdown) — Solved
 - [Exercise 9](ch04/s00/GTM268-ch04-s00-ex09.markdown) — Solved

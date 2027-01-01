@@ -1,6 +1,6 @@
 # GTM037 — Mathematical Logic
 
-905 recorded items; 899 Solved, 6 Partial, 0 Not solved, 0 No problem posed. Statuses are author assessments.
+905 items. 904 solved, 1 partial, 0 not solved, 0 with no problem posed. Statuses are author assessments.
 
 All identified exercises attempted.
 
@@ -9,13 +9,13 @@ All identified exercises attempted.
 - [Exercise 1.27'.](ch01/s01/GTM037-ch01-s01-ex27.markdown) — Solved
 - [Exercise 1.28'.](ch01/s01/GTM037-ch01-s01-ex28.markdown) — Solved
 - [Exercise 1.29'.](ch01/s01/GTM037-ch01-s01-ex29.markdown) — Solved
-- [Exercise 1.30'.](ch01/s01/GTM037-ch01-s01-ex30.markdown) — Partial
+- [Exercise 1.30'.](ch01/s01/GTM037-ch01-s01-ex30.markdown) — Solved
 - [Exercise 1.31'.](ch01/s01/GTM037-ch01-s01-ex31.markdown) — Solved
 - [Exercise 1.32.](ch01/s01/GTM037-ch01-s01-ex32.markdown) — Solved
 - [Exercise 1.33.](ch01/s01/GTM037-ch01-s01-ex33.markdown) — Solved
 - [Exercise 1.34.](ch01/s01/GTM037-ch01-s01-ex34.markdown) — Solved
 - [Exercise 2.46.](ch02/s01/GTM037-ch02-s01-ex46.markdown) — Solved
-- [Exercise 2.47.](ch02/s01/GTM037-ch02-s01-ex47.markdown) — Partial
+- [Exercise 2.47.](ch02/s01/GTM037-ch02-s01-ex47.markdown) — Solved
 - [Exercise 2.48.](ch02/s01/GTM037-ch02-s01-ex48.markdown) — Solved
 - [Exercise 2.49.](ch02/s01/GTM037-ch02-s01-ex49.markdown) — Solved
 - [Exercise 2.50 (EXPLICIT DEFINITION)](ch02/s01/GTM037-ch02-s01-ex50.markdown) — Solved
@@ -35,7 +35,7 @@ All identified exercises attempted.
 - [Exercise 3.60.](ch03/s01/GTM037-ch03-s01-ex60.markdown) — Solved
 - [Exercise 3.61*.](ch03/s01/GTM037-ch03-s01-ex61.markdown) — Solved
 - [Exercise 3.62.](ch03/s01/GTM037-ch03-s01-ex62.markdown) — Solved
-- [Exercise 3.63* (HERBRAND-GÖDEL-KLEENE CALCULUS)](ch03/s01/GTM037-ch03-s01-ex63.markdown) — Partial
+- [Exercise 3.63* (HERBRAND-GÖDEL-KLEENE CALCULUS)](ch03/s01/GTM037-ch03-s01-ex63.markdown) — Solved
 - [Exercise 3.64* (INFINITE DIGITAL COMPUTER)](ch03/s01/GTM037-ch03-s01-ex64.markdown) — Solved
 - [Exercise 4.28.](ch04/s01/GTM037-ch04-s01-ex28.markdown) — Solved
 - [Exercise 4.29.](ch04/s01/GTM037-ch04-s01-ex29.markdown) — Solved
@@ -108,7 +108,7 @@ All identified exercises attempted.
 - [Theorem 8.36. (tautology verification)](ch08/s01/GTM037-ch08-s01-thm36-check.markdown) — Solved
 - [Theorem 8.41. (model-set verification)](ch08/s01/GTM037-ch08-s01-thm41-check.markdown) — Solved
 - [Theorem 8.44.](ch08/s01/GTM037-ch08-s01-thm44-check.markdown) — Solved
-- [Theorem 8.45.](ch08/s01/GTM037-ch08-s01-thm45-check.markdown) — Partial
+- [Theorem 8.45.](ch08/s01/GTM037-ch08-s01-thm45-check.markdown) — Solved
 - [Corollary 9.4.](ch09/s01/GTM037-ch09-s01-cor04-check.markdown) — Solved
 - [Definition 9.24 (two-element algebra and ultrafilters)](ch09/s01/GTM037-ch09-s01-def24-check.markdown) — Solved
 - [Exercise 9.61.](ch09/s01/GTM037-ch09-s01-ex61.markdown) — Solved
@@ -369,7 +369,7 @@ All identified exercises attempted.
 - [Theorem 16.58. — Expanding a two-function language](ch16/s16/GTM037-ch16-s16-thm58-check.markdown) — Solved
 - [Exercise 16.59.](ch16/s17/GTM037-ch16-s17-ex59.markdown) — Solved
 - [Exercise 16.60.](ch16/s17/GTM037-ch16-s17-ex60.markdown) — Solved
-- [Exercise 16.61.](ch16/s17/GTM037-ch16-s17-ex61.markdown) — Partial
+- [Exercise 16.61.](ch16/s17/GTM037-ch16-s17-ex61.markdown) — Solved
 - [Exercise 16.62.](ch16/s17/GTM037-ch16-s17-ex62.markdown) — Solved
 - [Exercise 16.63.](ch16/s17/GTM037-ch16-s17-ex63.markdown) — Solved
 - [Exercise 16.64.](ch16/s17/GTM037-ch16-s17-ex64.markdown) — Solved

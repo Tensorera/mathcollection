@@ -2,9 +2,11 @@
 
 **Label:** Theorem 6.4
 
-**Status:** Partial
+**Status:** Solved
 
 [Source](../../../../ConvertedLatex%28EN%29/GTM079/chapters/ch06-s01-measures-on-metric-spaces.tex#L78-L102)
+
+If $X$ is empty there are no probability measures, so the empty metric suffices. Otherwise $C(X)$ has no isolated points (add arbitrarily small nonzero constants), so deleting zero from a dense family preserves density.
 
 The formula in line 81 requires $f_n\ne0$ for every $n$. A dense sequence may contain the zero function, in which case the printed expression contains $0/0$. Delete zero terms and reindex, or choose a countable dense family of nonzero functions from the outset. Such a family exists by separability of $C(X)$ for compact metric $X$.
 

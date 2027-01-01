@@ -1,6 +1,6 @@
 # GTM067 — Local Fields
 
-143 recorded items; 141 Solved, 2 Partial, 0 Not solved, 0 No problem posed. Statuses are author assessments.
+143 items. 143 solved, 0 partial, 0 not solved, 0 with no problem posed. Statuses are author assessments.
 
 All identified exercises attempted.
 
@@ -43,7 +43,7 @@ All identified exercises attempted.
 - [Chapter V, §3, verification of the norm at level zero](ch05/s03/GTM067-ch05-s03-ver01.markdown) — Solved
 - [Chapter V, §4, Exercise](ch05/s04/GTM067-ch05-s04-ex01.markdown) — Solved
 - [Chapter V, §5, additive polynomial verification](ch05/s05/GTM067-ch05-s05-ver01.markdown) — Solved
-- [Chapter V, §6, Exercise](ch05/s06/GTM067-ch05-s06-ex01.markdown) — Partial
+- [Chapter V, §6, Exercise](ch05/s06/GTM067-ch05-s06-ex01.markdown) — Solved
 - [Chapter V, §7, Exercise](ch05/s07/GTM067-ch05-s07-ex01.markdown) — Solved
 - [Chapter VI, §2, Exercise 1](ch06/s02/GTM067-ch06-s02-ex01.markdown) — Solved
 - [Chapter VI, §2, Exercise 2](ch06/s02/GTM067-ch06-s02-ex02.markdown) — Solved
@@ -121,7 +121,7 @@ All identified exercises attempted.
 - [Chapter XIII, §4, Theorem 1, class formation axioms](ch13/s04/GTM067-ch13-s04-ver01.markdown) — Solved
 - [Chapter XIII, §4, Proposition 13, Frobenius verification](ch13/s04/GTM067-ch13-s04-ver02.markdown) — Solved
 - [Chapter XIII, §5, Exercise 1](ch13/s05/GTM067-ch13-s05-ex01.markdown) — Solved
-- [Chapter XIII, §5, Exercise 2](ch13/s05/GTM067-ch13-s05-ex02.markdown) — Partial
+- [Chapter XIII, §5, Exercise 2](ch13/s05/GTM067-ch13-s05-ex02.markdown) — Solved
 - [Chapter XIV, §1, Exercise](ch14/s01/GTM067-ch14-s01-ex01.markdown) — Solved
 - [Chapter XIV, §2, Exercise 1](ch14/s02/GTM067-ch14-s02-ex01.markdown) — Solved
 - [Chapter XIV, §2, Exercise 2](ch14/s02/GTM067-ch14-s02-ex02.markdown) — Solved

@@ -1,8 +1,8 @@
 # GTM025
 
-386 solved · 1 partial · 0 marked not solved · 0 no problem posed.
+387 items. 387 solved, 0 partial, 0 not solved, 0 with no problem posed. Statuses are author assessments.
 
-The index includes numbered exercises and requests embedded in the text. (19.77) remains partial. The solution to (21.26) explains the set-theoretic assumptions behind part (b).
+The index includes numbered exercises and requests embedded in the text. The solution to (21.26) explains the set-theoretic assumptions behind part (b).
 
 - [(1.5)](ch01/s01/GTM025-ch01-s01-ex05.markdown) — Solved
 - [(1.9)](ch01/s01/GTM025-ch01-s01-ex09.markdown) — Solved
@@ -319,7 +319,7 @@ The index includes numbered exercises and requests embedded in the text. (19.77)
 - [(19.74)](ch05/s19/GTM025-ch05-s19-ex74.markdown) — Solved
 - [(19.75)](ch05/s19/GTM025-ch05-s19-ex75.markdown) — Solved
 - [(19.76)](ch05/s19/GTM025-ch05-s19-ex76.markdown) — Solved
-- [(19.77)](ch05/s19/GTM025-ch05-s19-ex77.markdown) — Partial
+- [(19.77)](ch05/s19/GTM025-ch05-s19-ex77.markdown) — Solved
 - [(20.6)](ch05/s20/GTM025-ch05-s20-ex06.markdown) — Solved
 - [(20.7)](ch05/s20/GTM025-ch05-s20-ex07.markdown) — Solved
 - [(20.8)](ch05/s20/GTM025-ch05-s20-ex08.markdown) — Solved

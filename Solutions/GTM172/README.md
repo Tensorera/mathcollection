@@ -1,6 +1,6 @@
 # GTM172
 
-84 solved, 3 partial.
+87 items. 87 solved, 0 partial, 0 not solved, 0 with no problem posed. Statuses are author assessments.
 
 - [Chapter 1, §1.1, Exercises a), b)](ch01/s01/GTM172-ch01-s01-ex01.markdown) — Solved
 - [Chapter 1, §2.1, Exercise 1)](ch01/s02/GTM172-ch01-s02-ex01.markdown) — Solved
@@ -11,7 +11,7 @@
 - [Chapter 1, §3.1, Exercise 2)](ch01/s03/GTM172-ch01-s03-ex02.markdown) — Solved
 - [Chapter 1, §3.1, Exercise 3)](ch01/s03/GTM172-ch01-s03-ex03.markdown) — Solved
 - [Chapter 1, §3.1, Exercise 4)](ch01/s03/GTM172-ch01-s03-ex04.markdown) — Solved
-- [Chapter 1, §4.3, Exercises a), b)](ch01/s04/GTM172-ch01-s04-ex01.markdown) — Partial
+- [Chapter 1, §4.3, Exercises a), b)](ch01/s04/GTM172-ch01-s04-ex01.markdown) — Solved
 - [Chapter 1, §5.2, Exercise (3′)](ch01/s05/GTM172-ch01-s05-ex01.markdown) — Solved
 - [Chapter 1, §5.2, Exercise (5)](ch01/s05/GTM172-ch01-s05-ex02.markdown) — Solved
 - [Chapter 2, §1.1, Exercise (Pringsheim 1915)](ch02/s01/GTM172-ch02-s01-ex01.markdown) — Solved
@@ -21,10 +21,10 @@
 - [Chapter 2, §2.3, Exercise](ch02/s02/GTM172-ch02-s02-ex03.markdown) — Solved
 - [Chapter 2, §2.5, Exercise 1)](ch02/s02/GTM172-ch02-s02-ex04.markdown) — Solved
 - [Chapter 2, §2.5, Exercise 2)](ch02/s02/GTM172-ch02-s02-ex05.markdown) — Solved
-- [Chapter 2, §2.5, Exercise 3)](ch02/s02/GTM172-ch02-s02-ex06.markdown) — Partial
+- [Chapter 2, §2.5, Exercise 3)](ch02/s02/GTM172-ch02-s02-ex06.markdown) — Solved
 - [Chapter 2, §2.4, Exercise (functional equation question)](ch02/s02/GTM172-ch02-s02-ex07.markdown) — Solved
 - [Chapter 2, §3.3*, Exercise 1)](ch02/s03/GTM172-ch02-s03-ex01.markdown) — Solved
-- [Chapter 2, §3.3*, Exercise 2)](ch02/s03/GTM172-ch02-s03-ex02.markdown) — Partial
+- [Chapter 2, §3.3*, Exercise 2)](ch02/s03/GTM172-ch02-s03-ex02.markdown) — Solved
 - [Chapter 2, §5.2, Exercise 1)](ch02/s05/GTM172-ch02-s05-ex01.markdown) — Solved
 - [Chapter 2, §5.2, Exercise 2)](ch02/s05/GTM172-ch02-s05-ex02.markdown) — Solved
 - [Chapter 3, §1.1, Exercise (principal divisors and prescribed zeros)](ch03/s01/GTM172-ch03-s01-ex01.markdown) — Solved

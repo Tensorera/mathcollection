@@ -4,8 +4,195 @@
 
 [Source](../../../../ConvertedLatex%28EN%29/GTM054/chapters/ch08-s03-viiic-the-ramsey-theorem-for-graphs.tex#L180-L207)
 
-**Status:** Partial
+**Status:** Solved
 
-The first row is one because a singleton is monochromatic vacuously. The second row is $q_2$ because avoiding even one edge of the first color forces every edge into the other color. Symmetry fills the lower triangle. C8, C10, C16, C20 and C18 establish respectively $6,9,14,18$ in row three through column six and $18$ in position $(4,4)$.
+C19 is a table of reported results, followed by an attributed estimate. We verify the numerical entries, including both ends of each reported interval, and specify the range of the logarithmic estimate.
 
-The remaining historical numerical estimates refer to external results. The elementary recurrence alone gives $n(3,7)\le25$, $n(3,8)\le33$, $n(3,9)\le42$ and $n(4,5)\le32$. These do not establish the sharper entries of the table. I have not derived those external bounds or the subsequent asymptotic estimate here. The latter must also be interpreted for sufficiently large $q_2$, since its logarithmic factor is undefined or nonpositive at small arguments.
+The first row is one because a singleton is monochromatic vacuously. The second row is $q_2$ because avoiding even one edge of the first color forces every edge into the other color. Symmetry fills the lower triangle. For C8, the 5-cycle has neither a triangle nor an independent triple, while C3 gives $n(3,3)\le3+3$, so $n(3,3)=6$. Propositions C10, C16 and C18 give $n(3,4)=9$, $n(3,5)=14$ and $n(4,4)=18$.
+
+**Lower bounds.** Here are $(3,k)$-graphs of orders $17,22,26,35$ for $k=6,7,8,9$, respectively. Number vertices from zero.
+
+* For 17 vertices the following hexadecimal integers encode successive neighborhoods, with bit $j$ of weight $2^j$ denoting vertex $j$.
+
+```
+5208 6c00 14640 8c81 9a80 3c0 9824 6038 1c420
+2035 110e 1005a 10451 18282 187 2158 3904
+```
+
+* For 22 vertices use two copies of $\mathbb Z_{11}$ with differences $\pm1,\pm3$ in the first and $\pm1,\pm4$ in the second. Join $i$ in the first to $i,i+5$ in the second.
+* On $\mathbb Z_{26}$ use differences $\pm1,\pm3,\pm8,13$. On $\mathbb Z_{35}$ use $\pm1,\pm7,\pm11,\pm16$.
+
+Here is reproducible pseudocode for the finite checks. Each independent set is counted once by choosing its least element first.
+
+```
+count(P,r):
+    if r == 0: return 1
+    return sum(count({j in P : j > i and j not in N(i)},r-1) for i in P)
+
+for i in V:
+    assert i not in N(i)
+    for j in N(i):
+        assert i in N(j) and N(i) intersect N(j) is empty
+print(count(V,k-1), count(V,k))
+```
+
+The pairs are $(82,0),(187,0),(130,0),(3360,0)$. The neighborhood checks exclude triangles.
+
+**Edge bounds for row three.** Write $m$ for the order, $e$ for the edge count and $d_x$ for the degree of $x$ in a $(3,k)$-graph. By C9, $d_x\le k-1$ and the nonneighbors $T_x$ other than $x$ induce a $(3,k-1)$-graph. Since $N(x)$ is independent, deleting it and $x$ removes exactly $\sum_{y\in N(x)}d_y$ edges. Thus if $F_{k-1}(s)$ is a lower bound on the edge count at order $s$, summing over $x$ gives
+$$
+me\ge\sum_x h(d_x),\qquad h(d)=d^2+F_{k-1}(m-1-d).
+$$
+
+Starting with $F_2=(0,0,1)$ (complete graphs), the following rows give lower bounds indexed from order zero. The cutoffs for $k=3,4,5$ use C8, C10 and C16. We first prove $n(3,6)=18$ using rows through 5, then $n(3,7)=23$ by a separate finite check. Only then do we use the cutoffs 17 and 22 in rows 6 and 7.
+
+```
+3  0 0 0 1 2 5
+4  0 0 0 0 1 2 3 6 10
+5  0 0 0 0 0 1 2 3 4 7 10 15 20 26
+6  0 0 0 0 0 0 1 2 3 4 5 8 11 15 19 25 31 38
+7  0 0 0 0 0 0 0 1 2 3 4 5 6 9 12 15 20 24 29 35 42 49 57
+8  0 0 0 0 0 0 0 0 1 2 3 4 5 6 7 10 13 16 20 24 29 34 40 45 52 60 68 77 86 97
+```
+
+For clarity, the arithmetic rule generating each row is given below. By inspection the second differences of each displayed row are at least $-1$. Adding the second difference $2$ of $d^2$ shows that $h$ has increasing successive differences on the interval of allowable degrees. Replacing two degrees differing by at least two by two one step closer together cannot increase the sum. Thus the most favorable sum for a given $e$ uses degrees as equal as possible.
+
+```
+F[k][0] = 0
+for m from 1 through the last order:
+    D = {d : 0 <= d <= min(m-1,k-1), m-1-d is an index of F[k-1]}
+    for e from 0 through floor(m*(k-1)/2):
+        a,r = quotient and remainder of 2*e divided by m
+        if a not in D or (r > 0 and a+1 not in D): continue
+        b = 0 if r == 0 else r*h(a+1)
+        if (m-r)*h(a) + b <= m*e:
+            F[k][m] = e
+            break
+```
+
+At $k=6,m=18$ only degrees 4 and 5 are possible, with $h(4)=42,h(5)=45$. If $u$ vertices have degree 4 then $e=45-u/2$ and $18e\ge810-3u$, forcing $u=0$. Now each $T_x$ has 12 vertices and 20 edges. Its internal degrees are 3 or 4 by C10 and C9, hence eight are 3 and four are 4. Within $T_x$, the neighbor degree sum of a vertex of degree 3 is at most $20-F_4(8)=10$, and for degree 4 at most $20-F_4(7)=14$. Thus each degree-3 vertex has at most one degree-4 neighbor and each degree-4 vertex has at least two degree-3 neighbors. Both bounds must be tight. The edge counts by endpoint degrees $33,34,44$ are therefore $8,8,4$.
+
+Every 5-circuit through $x$ uses one edge of $T_x$ and conversely either endpoint of such an edge of internal degree $d$ has $5-d$ choices of neighbor in $N(x)$. The two choice sets are disjoint by triangle-freeness. Hence there are $8\cdot4+8\cdot2+4=52$ circuits through each vertex, impossible since $5\nmid18\cdot52$. This proves $n(3,6)=18$.
+
+**The upper bound $n(3,7)\le23$.** At $k=7,m=23$ the numerical test alone allows $e=66$. We use two finite checks, proved by exhaustive generation below.
+
+1. Every $(3,6)$-graph on 17 vertices has at least 40 edges.
+2. No $(3,6)$-graph on 16 vertices with 33 edges can be $T_x$ in a 6-regular $(3,7)$-graph on 23 vertices.
+
+Indeed, in a hypothetical $(3,7)$-graph on 23 vertices, degrees are 5 or 6 by $n(3,6)=18$ and C9. If $u$ vertices have degree 5, then $e=69-u/2$. For any such vertex $x$, let $a_x$ count its neighbors of degree 5. The 17 vertices of $T_x$ span
+$$
+e-(30-a_x)=39-u/2+a_x
+$$
+edges. By check 1, $a_x\ge 1+u/2$. If $u>0$, two adjacent degree-5 vertices therefore exist and their neighborhoods among these $u$ vertices are disjoint by triangle-freeness, although their sizes sum to more than $u$. Hence the graph is 6-regular. Now every $T_x$ has 16 vertices and $69-36=33$ edges, contradicting check 2.
+
+**Verification of the two checks.** To generate $(3,k)$-graphs on $n$ vertices with at most `cap` edges, choose a vertex $x$ of minimum degree $d$. Then $0\le d\le\min(k-1,n-1)$, $nd\le2\,\mathrm{cap}$ and $H=T_x$ is a $(3,k-1)$-graph of order $m=n-1-d$. The array `R` gives the previously proved maximum orders $n(3,j)-1$ at indices $j=1,\ldots,6$. Thus $m\le R[k-1]$, and $H$ has at most $\lfloor m(k-2)/2\rfloor$ edges. The recursion starts with the empty graph or, for $k=2$, the complete graph on at most two vertices.
+
+Given $H$, add $d$ mutually nonadjacent neighbors of $x$, with neighborhoods $A_1,\ldots,A_d$ in $H$. These must be independent in $H$ and have sizes from $d-1$ to $k-2$. These conditions ensure triangle-freeness and the degree bounds for the new neighbors. We may order the sets by their indices in a list sorted by size, allowing repetitions, since the new neighbors may be permuted. An independent set containing $x$ has size at most $k-1$. An independent $k$-set omitting $x$ and using precisely the new neighbors indexed by $J$ is excluded if and only if
+$$
+H-\bigcup_{j\in J} A_j \quad\text{has no independent set of size } k-|J|.
+$$
+For $|J|\le1$ this is automatic. The list `tests` stores the union and required size for each subset of the neighbors chosen so far. Appending a neighbor requires testing just the subsets containing it. At each step we also reject degrees in $H$ already too high or unable to reach $d$ even with all remaining neighbors. The budget counts edges still available between the new neighbors and $H$. All remaining sets must be at least as large as the next set tried.
+
+Here is the full check in Python 3.10 or later. Rows are neighborhood masks as above. `I[r]` lists the independent $r$-sets in $H$ by adding vertices in increasing order, updating sizes downwards so a vertex is used at most once. At completion the vertices are ordered as $H$, the $d$ neighbors, then $x$. The only duplicates discarded by `iso` have a degree-preserving bijection preserving every pair's adjacency, built by matching successive vertices to unused ones. Relabeling $H$ transports all choices of the $A_j$, so one representative suffices.
+
+```python
+from functools import cache
+from collections import Counter
+
+def iso(G, H, p=()):
+    i = len(p)
+    if i == len(G):
+        return True
+    for j in range(len(H)):
+        if j in p or G[i].bit_count() != H[j].bit_count():
+            continue
+        if all((G[i] >> a & 1) == (H[j] >> b & 1) for a,b in enumerate(p)):
+            if iso(G,H,p+(j,)):
+                return True
+    return False
+
+def edges(G):
+    return sum(a.bit_count() for a in G)//2
+
+def extend(H,k,d,cap):
+    m = len(H)
+    I = [[] for _ in range(k-1)]
+    I[0] = [0]
+    for i,row in enumerate(H):
+        for r in range(k-2,0,-1):
+            I[r].extend(s | (1<<i) for s in I[r-1] if (s & row) == 0)
+    A = [s for r in range(max(0,d-1),k-1) for s in I[r]]
+
+    @cache
+    def forbidden(s,r):
+        return r < k-1 and any((t & s) == 0 for t in I[r])
+
+    def visit(B,start,tests,budget):
+        left = d-len(B)
+        deg = [row.bit_count()+sum(a>>i & 1 for a in B)
+               for i,row in enumerate(H)]
+        if any(x >= k or x+left < d for x in deg):
+            return
+        if left == 0:
+            G = list(H)
+            for j,a in enumerate(B):
+                G.append(a | (1<<(m+d)))
+                for i in range(m):
+                    if (a>>i) & 1:
+                        G[i] |= 1<<(m+j)
+            G.append(((1<<d)-1)<<m)
+            yield tuple(G)
+            return
+        for j in range(start,len(A)):
+            a = A[j]
+            if left*a.bit_count() > budget:
+                break
+            new = [(s|a,r-1) for s,r in tests]
+            if not any(forbidden(s,r) for s,r in new):
+                yield from visit(B+[a],j,tests+new,budget-a.bit_count())
+
+    budget = cap-edges(H)-d
+    if budget >= 0:
+        yield from visit([],0,[(0,k)],budget)
+
+R = [0,1,2,5,8,13,17]
+@cache
+def graphs(k,n,cap):
+    if n == 0:
+        return [()]
+    if k == 2:
+        return [tuple(((1<<n)-1) ^ (1<<i) for i in range(n))]
+    out = []
+    for d in range(max(0,n-1-R[k-1]), min(k,n)):
+        if n*d > 2*cap:
+            break
+        m = n-1-d
+        for H in graphs(k-1,m,m*(k-2)//2):
+            for G in extend(H,k,d,cap):
+                if not any(iso(G,F) for F in out):
+                    out.append(G)
+    return out
+
+print([len(graphs(5,m,2*m)) for m in (11,12,13)])
+print(len(graphs(6,17,39)))
+L = graphs(6,16,33)
+print(Counter(edges(G) for G in L))
+print(sum(1 for G in L if edges(G)==33 for J in extend(G,7,6,69)))
+```
+
+The numbers of representatives for $k=5$ at orders $11,12,13$ are $105,12,1$. The next line prints $0$, proving check 1. At order 16 with at most 33 edges the counts are 5 with 32 edges and 39 with 33 edges. For check 2, `extend` uses $d=6$, $k=7$ and budget limit 69 edges for the whole graph, forcing all degrees to be 6. The last line prints $0$. This proves $n(3,7)=23$ with the construction above.
+
+**The remaining row-three bounds.** At $k=8,m=30$ every degree must be 7, giving $e=105<h(7)=49+57$. Thus $n(3,8)\le30$. At $k=9,m=37$ degrees are 7 or 8, with $h(7)=146,h(8)=150$. If $u$ degrees are 7, then $37(148-u/2)\ge37\cdot150-4u$, impossible. This gives $n(3,9)\le37$.
+
+**The entry $(4,5)$.** In a hypothetical $(4,5)$-graph on 30 vertices color edges red and nonedges blue. C16 and C18 force red degrees $d=12$ or $13$. By C9 the red neighborhood induces a $(3,5)$-graph in red, of maximum degree at most 4. The blue neighborhood induces a $(4,4)$-graph in blue, of maximum degree at most 8 by C9 and C10. Thus at most $2d+4(29-d)\le92$ monochromatic triangles contain each vertex. Yet each mixed triangle is counted twice by pairs of differently colored edges meeting at a vertex. Since $d(29-d)\le13\cdot16$ for the two possible red degrees, the number of monochromatic triangles is at least
+$$
+\binom{30}{3}-30\cdot13\cdot16/2=940>30\cdot92/3.
+$$
+Hence $n(4,5)\le30$.
+
+**The estimate after the table.** Use natural logarithms. A literal assertion for every positive $t=q_2$ is undefined at 1 and fails at 2 for positive $C$. For all integers $s=q_1\ge3$ and $t\ge3$ we prove a bound of order $t^{s-1}/\log t$ with an absolute constant.
+
+In a nonempty $(3,t)$-graph of order $m$, choose an independent set $I$ uniformly among all independent sets. For a fixed vertex $x$, condition on $I$ outside $N(x)\cup\{x\}$. If $z$ neighbors remain available, there are $2^z$ extensions omitting $x$ and one containing it. The conditional probability of including $x$ is $1/(1+2^z)$ and the conditional expected number of selected neighbors is $z2^{z-1}/(1+2^z)\ge z/4$. If $z\ge(\log_2 t)/2$ the latter is at least $(\log_2 t)/8$. Otherwise $t$ times the former exceeds $t/(1+\sqrt t)\ge\sqrt t/2\ge(\log_2 t)/8$, since $\log t=2\log\sqrt t\le 2\sqrt t$ and $\log 2\ge1/2$. Averaging and summing over vertices gives
+$$
+m(\log_2 t)/8\le t\,\mathbb E|I|+\mathbb E\sum_{y\in I}d_y\le 2t^2.
+$$
+By C1, $n(3,t)\le1+16t^2/\log_2 t\le17t^2/\log_2 t$. For $s>3$, every neighborhood of an $(s,t)$-graph has fewer than $n(s-1,t)$ vertices. Greedily selecting vertices and deleting their closed neighborhoods covers the graph in at most $t-1$ steps since the selected vertices are independent. Thus $n(s,t)\le(t-1)n(s-1,t)+1\le t n(s-1,t)$. Iteration gives $n(s,t)\le17(\log 2)t^{s-1}/\log t$. Since $\log\log t\ge\log\log 3>0$, the source's estimate holds with $C=17(\log 2)/\log\log 3$.

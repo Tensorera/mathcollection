@@ -1,6 +1,6 @@
 # GTM176 · Introduction to Riemannian Manifolds
 
-308 items: 307 solved, 1 partial, 0 not solved, 0 with no problem posed.
+308 items. 308 solved, 0 partial, 0 not solved, 0 with no problem posed. Statuses are author assessments.
 
 The solutions are original and have not been independently reviewed. The source statements are left unchanged. Where a statement is wrong, garbled or incomplete, the last column says so in short, and the solution explains the reading used and proves that version.
 
@@ -152,7 +152,7 @@ The solutions are original and have not been independently reviewed. The source 
 | [Problem 6-3](ch06/problems/GTM176-ch06-problems-ex03.markdown) | Solved |  |
 | [Problem 6-4](ch06/problems/GTM176-ch06-problems-ex04.markdown) | Solved |  |
 | [Problem 6-5](ch06/problems/GTM176-ch06-problems-ex05.markdown) | Solved |  |
-| [Problem 6-6](ch06/problems/GTM176-ch06-problems-ex06.markdown) | Partial | with the definition as printed (only one convex ball of radius $\varepsilon$ centered at $x$ is required) the usual proof does not work, because a geodesically convex ball may contain smaller geodesic balls that are not convex. We prove the statement for the usual definition: $\mathop{\mathrm{conv}}(x)$ is the supremum of all $\varepsilon$ such that $B_\varepsilon(x)$ is a geodesic ball and every metric ball $B_\delta(y)\subseteq B_\varepsilon(x)$ with $d_g(x,y)+\delta\le\varepsilon$ is a geodesically convex geodesic ball |
+| [Problem 6-6](ch06/problems/GTM176-ch06-problems-ex06.markdown) | Solved | with the definition as printed (only one convex ball of radius $\varepsilon$ centered at $x$ is required) the usual proof does not work, because a geodesically convex ball may contain smaller geodesic balls that are not convex. We prove the statement for the usual definition: $\mathop{\mathrm{conv}}(x)$ is the supremum of all $\varepsilon$ such that $B_\varepsilon(x)$ is a geodesic ball and every metric ball $B_\delta(y)\subseteq B_\varepsilon(x)$ with $d_g(x,y)+\delta\le\varepsilon$ is a geodesically convex geodesic ball |
 | [Problem 6-7](ch06/problems/GTM176-ch06-problems-ex07.markdown) | Solved | in (a) the limit is for $t\searrow0$ |
 | [Problem 6-8](ch06/problems/GTM176-ch06-problems-ex08.markdown) | Solved |  |
 | [Problem 6-9](ch06/problems/GTM176-ch06-problems-ex09.markdown) | Solved |  |

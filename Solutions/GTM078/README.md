@@ -1,6 +1,6 @@
 # GTM078 — A Course in Universal Algebra
 
-385 recorded items; 375 Solved, 9 Partial, 1 Not solved, 0 No problem posed. Statuses are author assessments.
+385 items. 378 solved, 6 partial, 1 not solved, 0 with no problem posed. Statuses are author assessments.
 
 All identified exercises attempted.
 
@@ -8,13 +8,13 @@ All identified exercises attempted.
 - [Recent Developments and Open Problems §1 Problem 2](back01/s01/GTM078-back01-s01-problem02.markdown) — Solved
 - [Recent Developments and Open Problems §3 Problem 3](back01/s03/GTM078-back01-s03-problem03.markdown) — Partial
 - [Recent Developments and Open Problems §3 Problem 4](back01/s03/GTM078-back01-s03-problem04.markdown) — Partial
-- [Recent Developments and Open Problems §3 Problem 5](back01/s03/GTM078-back01-s03-problem05.markdown) — Partial
-- [Recent Developments and Open Problems §3 Problem 6](back01/s03/GTM078-back01-s03-problem06.markdown) — Partial
+- [Recent Developments and Open Problems §3 Problem 5](back01/s03/GTM078-back01-s03-problem05.markdown) — Solved
+- [Recent Developments and Open Problems §3 Problem 6](back01/s03/GTM078-back01-s03-problem06.markdown) — Solved
 - [Recent Developments and Open Problems §3 Problem 7](back01/s03/GTM078-back01-s03-problem07.markdown) — Partial
 - [Recent Developments and Open Problems §3 Problem 8](back01/s03/GTM078-back01-s03-problem08.markdown) — Partial
 - [Recent Developments and Open Problems §3 Problem 9](back01/s03/GTM078-back01-s03-problem09.markdown) — Not solved
 - [Recent Developments and Open Problems §3 Problem 10 (Tarski)](back01/s03/GTM078-back01-s03-problem10.markdown) — Solved
-- [Recent Developments and Open Problems §5 Problem 11](back01/s05/GTM078-back01-s05-problem11.markdown) — Partial
+- [Recent Developments and Open Problems §5 Problem 11](back01/s05/GTM078-back01-s05-problem11.markdown) — Solved
 - [Recent Developments and Open Problems §5 Problem 12 (Krauss and Clark)](back01/s05/GTM078-back01-s05-problem12.markdown) — Solved
 - [Recent Developments and Open Problems §5 Problem 13](back01/s05/GTM078-back01-s05-problem13.markdown) — Solved
 - [Recent Developments and Open Problems §7 Problem 14](back01/s07/GTM078-back01-s07-problem14.markdown) — Solved

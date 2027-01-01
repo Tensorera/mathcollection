@@ -1,6 +1,6 @@
 # GTM053 — A Course in Mathematical Logic for Mathematicians
 
-54 recorded items; 52 Solved, 2 Partial, 0 Not solved, 0 No problem posed. Statuses are author assessments.
+54 items. 53 solved, 1 partial, 0 not solved, 0 with no problem posed. Statuses are author assessments.
 
 All identified exercises attempted.
 
@@ -15,7 +15,7 @@ All identified exercises attempted.
 - [4.6. Proposition. (b)](ch02/s04/GTM053-ch02-s04-ex01.markdown) — Solved
 - [4.7. Proposition.](ch02/s04/GTM053-ch02-s04-ex02.markdown) — Solved
 - [EXERCISES: (a)](ch02/s05/GTM053-ch02-s05-ex01a.markdown) — Partial
-- [EXERCISES: (b)](ch02/s05/GTM053-ch02-s05-ex01b.markdown) — Partial
+- [EXERCISES: (b)](ch02/s05/GTM053-ch02-s05-ex01b.markdown) — Solved
 - [10.3.](ch02/s10/GTM053-ch02-s10-ex01.markdown) — Solved
 - [1.2. Theorem (Cantor, Schröder, Bernstein, Zermelo) (a)](ch03/s01/GTM053-ch03-s01-ex01.markdown) — Solved
 - [4.4. (b)](ch03/s04/GTM053-ch03-s04-ex01.markdown) — Solved

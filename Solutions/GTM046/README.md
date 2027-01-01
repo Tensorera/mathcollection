@@ -1,16 +1,16 @@
 # GTM046 — Probability Theory II
 
-69 recorded items; 62 Solved, 7 Partial, 0 Not solved, 0 No problem posed. Statuses are author assessments.
+69 items. 69 solved, 0 partial, 0 not solved, 0 with no problem posed. Statuses are author assessments.
 
 All identified exercises attempted.
 
 - [1.](ch08/s30/GTM046-ch08-s30-ex01.markdown) — Solved
 - [Remark. The proof is left to the reader.](ch09/s31/GTM046-ch09-s31-compactness-remark.markdown) — Solved
 - [The reader may proceed in a similar fashion and obtain or extend other results of the case of independence.](ch09/s31/GTM046-ch09-s31-comparison-extensions.markdown) — Solved
-- [32.1. Centerings.](ch09/s32/GTM046-ch09-s32-centerings-transcription.markdown) — Partial
+- [32.1. Centerings.](ch09/s32/GTM046-ch09-s32-centerings-transcription.markdown) — Solved
 - [Decomposition of submartingales.](ch09/s32/GTM046-ch09-s32-decomposition-extended-expectations.markdown) — Solved
 - [1.](ch09/s32/GTM046-ch09-s32-ex01.markdown) — Solved
-- [2.](ch09/s32/GTM046-ch09-s32-ex02.markdown) — Partial
+- [2.](ch09/s32/GTM046-ch09-s32-ex02.markdown) — Solved
 - [3.](ch09/s32/GTM046-ch09-s32-ex03.markdown) — Solved
 - [4.](ch09/s32/GTM046-ch09-s32-ex04.markdown) — Solved
 - [5.](ch09/s32/GTM046-ch09-s32-ex05.markdown) — Solved
@@ -38,30 +38,30 @@ All identified exercises attempted.
 - [8.](ch11/s37/GTM046-ch11-s37-ex08.markdown) — Solved
 - [The reader is invited to compare the last assertion with the second part of the stationarity theorem (with r = 2).](ch11/s37/GTM046-ch11-s37-stationarity-comparison.markdown) — Solved
 - [37.1. Covariances. Specialization to stationary covariances.](ch11/s37/GTM046-ch11-s37-stationary-closure.markdown) — Solved
-- [The reader is invited to rewrite the results for any compact T and examine their validity for noncompact T.](ch12/s38/GTM046-ch12-s38-compact-domains.markdown) — Partial
+- [The reader is invited to rewrite the results for any compact T and examine their validity for noncompact T.](ch12/s38/GTM046-ch12-s38-compact-domains.markdown) — Solved
 - [The reader is invited to restate the preceding propositions in the discrete case and compare with 32.2 and 32.3.](ch12/s39/GTM046-ch12-s39-discrete-limits.markdown) — Solved
 - [1.](ch12/s40/GTM046-ch12-s40-ex01.markdown) — Solved
 - [2.](ch12/s40/GTM046-ch12-s40-ex02.markdown) — Solved
 - [3.](ch12/s40/GTM046-ch12-s40-ex03.markdown) — Solved
 - [4.](ch12/s40/GTM046-ch12-s40-ex04.markdown) — Solved
 - [5.](ch12/s40/GTM046-ch12-s40-ex05.markdown) — Solved
-- [6.](ch12/s40/GTM046-ch12-s40-ex06.markdown) — Partial
+- [6.](ch12/s40/GTM046-ch12-s40-ex06.markdown) — Solved
 - [7.](ch12/s40/GTM046-ch12-s40-ex07.markdown) — Solved
 - [8.](ch12/s40/GTM046-ch12-s40-ex08.markdown) — Solved
 - [9.](ch12/s40/GTM046-ch12-s40-ex09.markdown) — Solved
 - [10.](ch12/s40/GTM046-ch12-s40-ex10.markdown) — Solved
 - [11.](ch12/s40/GTM046-ch12-s40-ex11.markdown) — Solved
 - [12.](ch12/s40/GTM046-ch12-s40-ex12.markdown) — Solved
-- [13.](ch12/s40/GTM046-ch12-s40-ex13.markdown) — Partial
+- [13.](ch12/s40/GTM046-ch12-s40-ex13.markdown) — Solved
 - [14.](ch12/s40/GTM046-ch12-s40-ex14.markdown) — Solved
 - [1. Some transformations.](ch13/s42/GTM046-ch13-s42-ex01.markdown) — Solved
-- [2. Brownian second-order properties.](ch13/s42/GTM046-ch13-s42-ex02.markdown) — Partial
+- [2. Brownian second-order properties.](ch13/s42/GTM046-ch13-s42-ex02.markdown) — Solved
 - [3. Martingales.](ch13/s42/GTM046-ch13-s42-ex03.markdown) — Solved
 - [4. Cogburn and Tucker quadratic variation.](ch13/s42/GTM046-ch13-s42-ex04.markdown) — Solved
 - [5. $\mathfrak{L}(m(t), M(t), W(t))$.](ch13/s42/GTM046-ch13-s42-ex05.markdown) — Solved
 - [6. Passage times.](ch13/s42/GTM046-ch13-s42-ex06.markdown) — Solved
 - [7. Zeros.](ch13/s42/GTM046-ch13-s42-ex07.markdown) — Solved
-- [But the reader is invited to transpose what follows to more general state spaces.](ch14/s43/GTM046-ch14-s43-general-state-spaces.markdown) — Partial
+- [But the reader is invited to transpose what follows to more general state spaces.](ch14/s43/GTM046-ch14-s43-general-state-spaces.markdown) — Solved
 - [We leave the search for corresponding extensions of properties in 44.2 to the reader.](ch14/s44/GTM046-ch14-s44-sample-extensions.markdown) — Solved
 - [Using these properties, it suffices to go over the foregoing formal argument to verify that it is valid for $g \in C''_{0}$.](ch14/s45/GTM046-ch14-s45-ito-neveu-verification.markdown) — Solved
 - [1.](ch14/s46/GTM046-ch14-s46-ex01.markdown) — Solved
