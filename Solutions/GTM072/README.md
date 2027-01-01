@@ -1,0 +1,243 @@
+# GTM072 — Classical Topology and Combinatorial Group Theory
+
+237 recorded items; 229 Solved, 8 Partial, 0 Not solved, 0 No problem posed. Statuses are author assessments.
+
+All identified exercises attempted.
+
+- [Exercise 0.1.1.1](ch00/s01/GTM072-ch00-s01-ex0111.markdown) — Solved
+- [Exercise 0.1.1.2](ch00/s01/GTM072-ch00-s01-ex0112.markdown) — Solved
+- [Exercise 0.1.2.1](ch00/s01/GTM072-ch00-s01-ex0121.markdown) — Solved
+- [Exercise 0.1.2.2](ch00/s01/GTM072-ch00-s01-ex0122.markdown) — Solved
+- [Exercise 0.1.2.3](ch00/s01/GTM072-ch00-s01-ex0123.markdown) — Solved
+- [Exercise 0.1.2.4](ch00/s01/GTM072-ch00-s01-ex0124.markdown) — Solved
+- [Exercise 0.1.2.5](ch00/s01/GTM072-ch00-s01-ex0125.markdown) — Solved
+- [Exercise 0.1.2.6](ch00/s01/GTM072-ch00-s01-ex0126.markdown) — Solved
+- [Exercise 0.1.2.7 (intermediate-value theorem)](ch00/s01/GTM072-ch00-s01-ex0127.markdown) — Solved
+- [Exercise 0.1.4.1](ch00/s01/GTM072-ch00-s01-ex0141.markdown) — Solved
+- [Exercise 0.1.5.1](ch00/s01/GTM072-ch00-s01-ex0151.markdown) — Solved
+- [Exercise 0.1.6.1](ch00/s01/GTM072-ch00-s01-ex0161.markdown) — Solved
+- [Exercise 0.1.6.2](ch00/s01/GTM072-ch00-s01-ex0162.markdown) — Solved
+- [Exercise 0.1.6.3](ch00/s01/GTM072-ch00-s01-ex0163.markdown) — Solved
+- [Exercise 0.1.8.1](ch00/s01/GTM072-ch00-s01-ex0181.markdown) — Solved
+- [Exercise 0.1.8.2](ch00/s01/GTM072-ch00-s01-ex0182.markdown) — Solved
+- [Exercise 0.1.9.1](ch00/s01/GTM072-ch00-s01-ex0191.markdown) — Solved
+- [0.1.1 — Readers should reassure themselves](ch00/s01/GTM072-ch00-s01-explicit-maps.markdown) — Solved
+- [0.1.5 — try it for n = 2](ch00/s01/GTM072-ch00-s01-two-hemispheres.markdown) — Solved
+- [Exercise 0.2.1.1](ch00/s02/GTM072-ch00-s02-ex0211.markdown) — Solved
+- [Exercise 0.2.1.2](ch00/s02/GTM072-ch00-s02-ex0212.markdown) — Solved
+- [Exercise 0.2.1.3](ch00/s02/GTM072-ch00-s02-ex0213.markdown) — Solved
+- [Exercise 0.2.3.1](ch00/s02/GTM072-ch00-s02-ex0231.markdown) — Solved
+- [Exercise 0.2.4.1](ch00/s02/GTM072-ch00-s02-ex0241.markdown) — Solved
+- [Exercise 0.2.4.2](ch00/s02/GTM072-ch00-s02-ex0242.markdown) — Solved
+- [Exercise 0.2.4.3](ch00/s02/GTM072-ch00-s02-ex0243.markdown) — Solved
+- [Exercise 0.2.4.4](ch00/s02/GTM072-ch00-s02-ex0244.markdown) — Solved
+- [0.2.2 — The reader is invited to triangulate this surface](ch00/s02/GTM072-ch00-s02-mobius-band.markdown) — Solved
+- [Exercise 0.3.1.1](ch00/s03/GTM072-ch00-s03-ex0311.markdown) — Solved
+- [Exercise 0.3.2.1](ch00/s03/GTM072-ch00-s03-ex0321.markdown) — Solved
+- [Exercise 0.3.2.2](ch00/s03/GTM072-ch00-s03-ex0322.markdown) — Solved
+- [Exercise 0.3.2.3](ch00/s03/GTM072-ch00-s03-ex0323.markdown) — Solved
+- [Exercise 0.3.7.1](ch00/s03/GTM072-ch00-s03-ex0371.markdown) — Solved
+- [Exercise 0.3.7.2](ch00/s03/GTM072-ch00-s03-ex0372.markdown) — Solved
+- [Exercise 0.3.7.3](ch00/s03/GTM072-ch00-s03-ex0373.markdown) — Solved
+- [Exercise 0.3.8.1](ch00/s03/GTM072-ch00-s03-ex0381.markdown) — Solved
+- [Exercise 0.5.1.1](ch00/s05/GTM072-ch00-s05-ex0511.markdown) — Solved
+- [Exercise 0.5.3.1](ch00/s05/GTM072-ch00-s05-ex0531.markdown) — Solved
+- [Exercise 0.5.6.1](ch00/s05/GTM072-ch00-s05-ex0561.markdown) — Solved
+- [Exercise 0.5.7.1](ch00/s05/GTM072-ch00-s05-ex0571.markdown) — Solved
+- [Exercise 0.5.7.2](ch00/s05/GTM072-ch00-s05-ex0572.markdown) — Solved
+- [Exercise 0.5.7.3](ch00/s05/GTM072-ch00-s05-ex0573.markdown) — Solved
+- [Exercise 0.5.7.4](ch00/s05/GTM072-ch00-s05-ex0574.markdown) — Solved
+- [Exercise 0.5.7.5](ch00/s05/GTM072-ch00-s05-ex0575.markdown) — Solved
+- [Exercise 0.5.8.1](ch00/s05/GTM072-ch00-s05-ex0581.markdown) — Solved
+- [Exercise 0.5.8.2](ch00/s05/GTM072-ch00-s05-ex0582.markdown) — Solved
+- [Exercise 0.5.8.3](ch00/s05/GTM072-ch00-s05-ex0583.markdown) — Solved
+- [Exercise 0.5.8.4](ch00/s05/GTM072-ch00-s05-ex0584.markdown) — Solved
+- [Exercise 1.1.2.1](ch01/s01/GTM072-ch01-s01-ex1121.markdown) — Solved
+- [Exercise 1.1.2.2](ch01/s01/GTM072-ch01-s01-ex1122.markdown) — Solved
+- [Exercise 1.1.3.1](ch01/s01/GTM072-ch01-s01-ex1131.markdown) — Solved
+- [Exercise 1.2.2.1](ch01/s02/GTM072-ch01-s02-ex1221.markdown) — Solved
+- [Exercise 1.2.3.1 (Hilbert and Cohn–Vossen 1932)](ch01/s02/GTM072-ch01-s02-ex1231.markdown) — Solved
+- [Exercise 1.2.3.2 (Dyck 1888)](ch01/s02/GTM072-ch01-s02-ex1232.markdown) — Partial
+- [Exercise 1.2.3.3](ch01/s02/GTM072-ch01-s02-ex1233.markdown) — Solved
+- [Exercise 1.2.3.4](ch01/s02/GTM072-ch01-s02-ex1234.markdown) — Partial
+- [Exercise 1.3.8.1](ch01/s03/GTM072-ch01-s03-ex1381.markdown) — Solved
+- [Exercise 1.3.8.2](ch01/s03/GTM072-ch01-s03-ex1382.markdown) — Solved
+- [Exercise 1.3.9.1](ch01/s03/GTM072-ch01-s03-ex1391.markdown) — Solved
+- [Exercise 1.3.9.2](ch01/s03/GTM072-ch01-s03-ex1392.markdown) — Solved
+- [Exercise 1.3.9.3](ch01/s03/GTM072-ch01-s03-ex1393.markdown) — Partial
+- [Exercise 1.3.9.4](ch01/s03/GTM072-ch01-s03-ex1394.markdown) — Solved
+- [Exercise 1.4.1.1](ch01/s04/GTM072-ch01-s04-ex1411.markdown) — Solved
+- [Exercise 1.4.2.1](ch01/s04/GTM072-ch01-s04-ex1421.markdown) — Solved
+- [Exercise 1.4.2.2](ch01/s04/GTM072-ch01-s04-ex1422.markdown) — Solved
+- [Exercise 1.4.3.1](ch01/s04/GTM072-ch01-s04-ex1431.markdown) — Solved
+- [Exercise 1.4.3.2](ch01/s04/GTM072-ch01-s04-ex1432.markdown) — Solved
+- [Exercise 1.4.4.1](ch01/s04/GTM072-ch01-s04-ex1441.markdown) — Solved
+- [Exercise 2.1.3.1](ch02/s01/GTM072-ch02-s01-ex2131.markdown) — Solved
+- [Exercise 2.1.3.2](ch02/s01/GTM072-ch02-s01-ex2132.markdown) — Solved
+- [Exercise 2.1.4.1](ch02/s01/GTM072-ch02-s01-ex2141.markdown) — Solved
+- [Exercise 2.1.5.1](ch02/s01/GTM072-ch02-s01-ex2151.markdown) — Solved
+- [Exercise 2.1.5.2](ch02/s01/GTM072-ch02-s01-ex2152.markdown) — Solved
+- [Exercise 2.1.6.1](ch02/s01/GTM072-ch02-s01-ex2161.markdown) — Solved
+- [Exercise 2.1.7.1](ch02/s01/GTM072-ch02-s01-ex2171.markdown) — Solved
+- [Exercise 2.1.9.1](ch02/s01/GTM072-ch02-s01-ex2191.markdown) — Solved
+- [Exercise 2.2.2.1](ch02/s02/GTM072-ch02-s02-ex2221.markdown) — Solved
+- [Exercise 2.2.3.1](ch02/s02/GTM072-ch02-s02-ex2231.markdown) — Solved
+- [Exercise 2.2.4.1](ch02/s02/GTM072-ch02-s02-ex2241.markdown) — Solved
+- [Exercise 2.2.4.2](ch02/s02/GTM072-ch02-s02-ex2242.markdown) — Solved
+- [Exercise 2.2.4.3 (Nielsen 1921)](ch02/s02/GTM072-ch02-s02-ex2243.markdown) — Solved
+- [Exercise 2.2.4.4](ch02/s02/GTM072-ch02-s02-ex2244.markdown) — Solved
+- [Exercise 2.2.4.5 (Nielsen 1921)](ch02/s02/GTM072-ch02-s02-ex2245.markdown) — Solved
+- [Exercise 2.2.5.1](ch02/s02/GTM072-ch02-s02-ex2251.markdown) — Solved
+- [Exercise 2.2.6.1](ch02/s02/GTM072-ch02-s02-ex2261.markdown) — Solved
+- [Exercise 2.2.7.1](ch02/s02/GTM072-ch02-s02-ex2271.markdown) — Solved
+- [Exercise 2.2.7.2](ch02/s02/GTM072-ch02-s02-ex2272.markdown) — Solved
+- [Exercise 2.2.7.3](ch02/s02/GTM072-ch02-s02-ex2273.markdown) — Solved
+- [Exercise 3.1.5.1](ch03/s01/GTM072-ch03-s01-ex3151.markdown) — Solved
+- [Exercise 3.1.5.2](ch03/s01/GTM072-ch03-s01-ex3152.markdown) — Solved
+- [Exercise 3.2.2.1](ch03/s02/GTM072-ch03-s02-ex3221.markdown) — Solved
+- [Exercise 3.2.3.1](ch03/s02/GTM072-ch03-s02-ex3231.markdown) — Solved
+- [Exercise 3.2.4.1](ch03/s02/GTM072-ch03-s02-ex3241.markdown) — Solved
+- [Exercise 3.3.1.1](ch03/s03/GTM072-ch03-s03-ex3311.markdown) — Solved
+- [Exercise 3.3.2.1](ch03/s03/GTM072-ch03-s03-ex3321.markdown) — Solved
+- [Exercise 3.3.2.2](ch03/s03/GTM072-ch03-s03-ex3322.markdown) — Solved
+- [Exercise 3.4.4.1](ch03/s04/GTM072-ch03-s04-ex3441.markdown) — Solved
+- [Exercise 3.4.4.2](ch03/s04/GTM072-ch03-s04-ex3442.markdown) — Solved
+- [Exercise 3.4.5.1](ch03/s04/GTM072-ch03-s04-ex3451.markdown) — Solved
+- [Exercise 3.4.5.2](ch03/s04/GTM072-ch03-s04-ex3452.markdown) — Solved
+- [Exercise 3.5.2.1](ch03/s05/GTM072-ch03-s05-ex3521.markdown) — Solved
+- [4.1.1 — It is easily checked that all eight vertices become identified with 0](ch04/s01/GTM072-ch04-s01-cube-neighbourhoods.markdown) — Solved
+- [Exercise 4.1.1.1](ch04/s01/GTM072-ch04-s01-ex4111.markdown) — Solved
+- [Exercise 4.1.6.1](ch04/s01/GTM072-ch04-s01-ex4161.markdown) — Solved
+- [Exercise 4.2.1.1](ch04/s02/GTM072-ch04-s02-ex4211.markdown) — Solved
+- [Exercise 4.2.2.1](ch04/s02/GTM072-ch04-s02-ex4221.markdown) — Solved
+- [Exercise 4.2.4.1](ch04/s02/GTM072-ch04-s02-ex4241.markdown) — Solved
+- [Exercise 4.2.4.2](ch04/s02/GTM072-ch04-s02-ex4242.markdown) — Solved
+- [Exercise 4.2.5.1](ch04/s02/GTM072-ch04-s02-ex4251.markdown) — Solved
+- [Exercise 4.2.6.1 (Fox 1949)](ch04/s02/GTM072-ch04-s02-ex4261.markdown) — Partial
+- [Exercise 4.2.7.1](ch04/s02/GTM072-ch04-s02-ex4271.markdown) — Solved
+- [Exercise 4.2.7.2](ch04/s02/GTM072-ch04-s02-ex4272.markdown) — Solved
+- [4.2.6 — Verification of the permutation relations (7)](ch04/s02/GTM072-ch04-s02-fox-artin-permutations.markdown) — Solved
+- [4.2.4 — Deformation retraction onto the bouquet of tunnel meridians](ch04/s02/GTM072-ch04-s02-tunnel-meridians.markdown) — Solved
+- [Exercise 4.3.4.1](ch04/s03/GTM072-ch04-s03-ex4341.markdown) — Solved
+- [Exercise 4.3.4.2](ch04/s03/GTM072-ch04-s03-ex4342.markdown) — Solved
+- [Exercise 4.3.4.3](ch04/s03/GTM072-ch04-s03-ex4343.markdown) — Solved
+- [Exercise 4.3.6.1](ch04/s03/GTM072-ch04-s03-ex4361.markdown) — Solved
+- [Exercise 4.3.6.2](ch04/s03/GTM072-ch04-s03-ex4362.markdown) — Solved
+- [Exercise 4.3.6.3](ch04/s03/GTM072-ch04-s03-ex4363.markdown) — Solved
+- [Exercise 4.3.9.1](ch04/s03/GTM072-ch04-s03-ex4391.markdown) — Solved
+- [4.3.9 — Subgroups of the factors yield a subgroup of the free product](ch04/s03/GTM072-ch04-s03-free-product-subgroups.markdown) — Solved
+- [4.3.6 — Observe that a relator always lifts to a closed path](ch04/s03/GTM072-ch04-s03-relator-lifts.markdown) — Solved
+- [4.3.4 — A neighbourhood homeomorphic to an umbrella is itself an umbrella](ch04/s03/GTM072-ch04-s03-umbrella-verification.markdown) — Solved
+- [Exercise 5.1.4.1](ch05/s01/GTM072-ch05-s01-ex5141.markdown) — Solved
+- [Exercise 5.1.4.2](ch05/s01/GTM072-ch05-s01-ex5142.markdown) — Solved
+- [5.1.4 — Factoring the deformation rectangle through a disc](ch05/s01/GTM072-ch05-s01-rectangle-factorization.markdown) — Solved
+- [Exercise 5.2.4.1](ch05/s02/GTM072-ch05-s02-ex5241.markdown) — Solved
+- [Exercise 5.2.5.1](ch05/s02/GTM072-ch05-s02-ex5251.markdown) — Solved
+- [Exercise 5.2.5.2](ch05/s02/GTM072-ch05-s02-ex5252.markdown) — Solved
+- [Exercise 5.2.7.1](ch05/s02/GTM072-ch05-s02-ex5271.markdown) — Solved
+- [Exercise 5.3.1.1](ch05/s03/GTM072-ch05-s03-ex5311.markdown) — Solved
+- [Exercise 5.3.2.1](ch05/s03/GTM072-ch05-s03-ex5321.markdown) — Solved
+- [Exercise 5.3.3.1](ch05/s03/GTM072-ch05-s03-ex5331.markdown) — Solved
+- [Exercise 5.3.3.2](ch05/s03/GTM072-ch05-s03-ex5332.markdown) — Solved
+- [Exercise 5.3.4.1](ch05/s03/GTM072-ch05-s03-ex5341.markdown) — Solved
+- [Exercise 6.1.2.1](ch06/s01/GTM072-ch06-s01-ex6121.markdown) — Solved
+- [Exercise 6.1.2.2](ch06/s01/GTM072-ch06-s01-ex6122.markdown) — Solved
+- [Exercise 6.2.1.1](ch06/s02/GTM072-ch06-s02-ex6211.markdown) — Solved
+- [Exercise 6.2.2.1](ch06/s02/GTM072-ch06-s02-ex6221.markdown) — Solved
+- [Exercise 6.2.2.2](ch06/s02/GTM072-ch06-s02-ex6222.markdown) — Solved
+- [Exercise 6.2.3.1](ch06/s02/GTM072-ch06-s02-ex6231.markdown) — Solved
+- [Exercise 6.2.4.1](ch06/s02/GTM072-ch06-s02-ex6241.markdown) — Solved
+- [Exercise 6.2.4.2](ch06/s02/GTM072-ch06-s02-ex6242.markdown) — Solved
+- [Exercise 6.2.5.1](ch06/s02/GTM072-ch06-s02-ex6251.markdown) — Partial
+- [6.2.1 — Verification of the line and shortest-curve properties](ch06/s02/GTM072-ch06-s02-poincare-lines.markdown) — Solved
+- [Exercise 6.3.1.1](ch06/s03/GTM072-ch06-s03-ex6311.markdown) — Solved
+- [Exercise 6.3.1.2](ch06/s03/GTM072-ch06-s03-ex6312.markdown) — Solved
+- [Exercise 6.3.2.1](ch06/s03/GTM072-ch06-s03-ex6321.markdown) — Solved
+- [Exercise 6.3.3.1](ch06/s03/GTM072-ch06-s03-ex6331.markdown) — Solved
+- [Exercise 6.3.3.2](ch06/s03/GTM072-ch06-s03-ex6332.markdown) — Solved
+- [Exercise 6.3.3.3](ch06/s03/GTM072-ch06-s03-ex6333.markdown) — Partial
+- [Exercise 6.3.5.1](ch06/s03/GTM072-ch06-s03-ex6351.markdown) — Solved
+- [Exercise 6.3.5.2](ch06/s03/GTM072-ch06-s03-ex6352.markdown) — Solved
+- [Exercise 6.3.6.1](ch06/s03/GTM072-ch06-s03-ex6361.markdown) — Solved
+- [Exercise 6.4.1.1](ch06/s04/GTM072-ch06-s04-ex6411.markdown) — Solved
+- [Exercise 6.4.2.1](ch06/s04/GTM072-ch06-s04-ex6421.markdown) — Solved
+- [Exercise 6.4.2.2](ch06/s04/GTM072-ch06-s04-ex6422.markdown) — Solved
+- [Exercise 6.4.3.1](ch06/s04/GTM072-ch06-s04-ex6431.markdown) — Solved
+- [Exercise 6.4.3.2](ch06/s04/GTM072-ch06-s04-ex6432.markdown) — Solved
+- [Exercise 6.4.4.1 (Tietze 1908)](ch06/s04/GTM072-ch06-s04-ex6441.markdown) — Solved
+- [Exercise 6.4.4.2](ch06/s04/GTM072-ch06-s04-ex6442.markdown) — Solved
+- [Exercise 6.4.5.1](ch06/s04/GTM072-ch06-s04-ex6451.markdown) — Solved
+- [Exercise 6.4.5.2](ch06/s04/GTM072-ch06-s04-ex6452.markdown) — Solved
+- [Exercise 6.4.5.3](ch06/s04/GTM072-ch06-s04-ex6453.markdown) — Partial
+- [Exercise 6.4.6.1](ch06/s04/GTM072-ch06-s04-ex6461.markdown) — Solved
+- [Exercise 6.4.6.2](ch06/s04/GTM072-ch06-s04-ex6462.markdown) — Solved
+- [Exercise 6.4.7.1](ch06/s04/GTM072-ch06-s04-ex6471.markdown) — Solved
+- [6.4.4 — Isotopy of twists to linear transformations](ch06/s04/GTM072-ch06-s04-linear-twists.markdown) — Solved
+- [6.4.4 — Verification of the diagonal entries and matrix reduction](ch06/s04/GTM072-ch06-s04-unimodular-reduction.markdown) — Solved
+- [Exercise 7.1.4.1](ch07/s01/GTM072-ch07-s01-ex7141.markdown) — Solved
+- [Exercise 7.1.4.2](ch07/s01/GTM072-ch07-s01-ex7142.markdown) — Solved
+- [Exercise 7.1.5.1](ch07/s01/GTM072-ch07-s01-ex7151.markdown) — Solved
+- [Exercise 7.1.8.1 (Schreier 1924)](ch07/s01/GTM072-ch07-s01-ex7181.markdown) — Solved
+- [Exercise 7.1.9.1](ch07/s01/GTM072-ch07-s01-ex7191.markdown) — Solved
+- [Exercise 7.2.2.1](ch07/s02/GTM072-ch07-s02-ex7221.markdown) — Solved
+- [Exercise 7.2.2.2](ch07/s02/GTM072-ch07-s02-ex7222.markdown) — Solved
+- [Exercise 7.2.4.1](ch07/s02/GTM072-ch07-s02-ex7241.markdown) — Solved
+- [Exercise 7.2.4.2](ch07/s02/GTM072-ch07-s02-ex7242.markdown) — Solved
+- [Exercise 7.2.5.1](ch07/s02/GTM072-ch07-s02-ex7251.markdown) — Solved
+- [Exercise 7.3.1.1](ch07/s03/GTM072-ch07-s03-ex7311.markdown) — Solved
+- [Exercise 7.3.3.1](ch07/s03/GTM072-ch07-s03-ex7331.markdown) — Solved
+- [Exercise 7.3.4.1](ch07/s03/GTM072-ch07-s03-ex7341.markdown) — Solved
+- [Exercise 7.3.4.2](ch07/s03/GTM072-ch07-s03-ex7342.markdown) — Solved
+- [Exercise 7.3.5.1](ch07/s03/GTM072-ch07-s03-ex7351.markdown) — Solved
+- [Exercise 7.3.5.2 (Artin 1926)](ch07/s03/GTM072-ch07-s03-ex7352.markdown) — Solved
+- [Exercise 7.3.5.3](ch07/s03/GTM072-ch07-s03-ex7353.markdown) — Solved
+- [Exercise 8.1.2.1](ch08/s01/GTM072-ch08-s01-ex8121.markdown) — Solved
+- [Exercise 8.1.4.1](ch08/s01/GTM072-ch08-s01-ex8141.markdown) — Solved
+- [Exercise 8.1.5.1](ch08/s01/GTM072-ch08-s01-ex8151.markdown) — Solved
+- [Exercise 8.1.7.1](ch08/s01/GTM072-ch08-s01-ex8171.markdown) — Solved
+- [Exercise 8.1.8.1 (Seifert and Threlfall 1934)](ch08/s01/GTM072-ch08-s01-ex8181.markdown) — Solved
+- [Exercise 8.2.1.1](ch08/s02/GTM072-ch08-s02-ex8211.markdown) — Solved
+- [Exercise 8.2.2.1](ch08/s02/GTM072-ch08-s02-ex8221.markdown) — Solved
+- [Exercise 8.2.3.1](ch08/s02/GTM072-ch08-s02-ex8231.markdown) — Solved
+- [8.3.2 embedded question — Why is the isotopy impossible in ordinary space?](ch08/s03/GTM072-ch08-s03-ambient-linking-obstruction.markdown) — Solved
+- [Exercise 8.3.1.1](ch08/s03/GTM072-ch08-s03-ex8311.markdown) — Solved
+- [Exercise 8.3.2.1](ch08/s03/GTM072-ch08-s03-ex8321.markdown) — Solved
+- [Exercise 8.3.2.2](ch08/s03/GTM072-ch08-s03-ex8322.markdown) — Solved
+- [Exercise 8.3.3.1](ch08/s03/GTM072-ch08-s03-ex8331.markdown) — Solved
+- [Exercise 8.3.3.2](ch08/s03/GTM072-ch08-s03-ex8332.markdown) — Solved
+- [Exercise 8.3.4.1](ch08/s03/GTM072-ch08-s03-ex8341.markdown) — Solved
+- [Exercise 8.3.4.2](ch08/s03/GTM072-ch08-s03-ex8342.markdown) — Solved
+- [Exercise 8.3.4.3 (Hotelling 1925)](ch08/s03/GTM072-ch08-s03-ex8343.markdown) — Solved
+- [Exercise 8.3.5.1](ch08/s03/GTM072-ch08-s03-ex8351.markdown) — Solved
+- [Exercise 8.3.5.2](ch08/s03/GTM072-ch08-s03-ex8352.markdown) — Solved
+- [Exercise 8.3.6.1](ch08/s03/GTM072-ch08-s03-ex8361.markdown) — Solved
+- [Exercise 8.3.8.1](ch08/s03/GTM072-ch08-s03-ex8381.markdown) — Partial
+- [Exercise 8.4.3.1](ch08/s04/GTM072-ch08-s04-ex8431.markdown) — Solved
+- [Exercise 8.4.3.2](ch08/s04/GTM072-ch08-s04-ex8432.markdown) — Solved
+- [Exercise 8.4.4.1 (Rolfsen 1976)](ch08/s04/GTM072-ch08-s04-ex8441.markdown) — Solved
+- [Exercise 8.5.1.1 (Tietze 1908)](ch08/s05/GTM072-ch08-s05-ex8511.markdown) — Solved
+- [Exercise 8.5.3.1](ch08/s05/GTM072-ch08-s05-ex8531.markdown) — Solved
+- [Exercise 8.5.4.1](ch08/s05/GTM072-ch08-s05-ex8541.markdown) — Solved
+- [Exercise 9.1.1.1](ch09/s01/GTM072-ch09-s01-ex9111.markdown) — Solved
+- [Exercise 9.1.1.2](ch09/s01/GTM072-ch09-s01-ex9112.markdown) — Solved
+- [Exercise 9.1.1.3](ch09/s01/GTM072-ch09-s01-ex9113.markdown) — Solved
+- [Exercise 9.1.3.1](ch09/s01/GTM072-ch09-s01-ex9131.markdown) — Solved
+- [Exercise 9.1.4.1](ch09/s01/GTM072-ch09-s01-ex9141.markdown) — Solved
+- [Exercise 9.1.5.1](ch09/s01/GTM072-ch09-s01-ex9151.markdown) — Solved
+- [Exercise 9.1.6.1](ch09/s01/GTM072-ch09-s01-ex9161.markdown) — Solved
+- [Exercise 9.2.1.1](ch09/s02/GTM072-ch09-s02-ex9211.markdown) — Solved
+- [Exercise 9.2.1.2](ch09/s02/GTM072-ch09-s02-ex9212.markdown) — Solved
+- [Exercise 9.2.1.3](ch09/s02/GTM072-ch09-s02-ex9213.markdown) — Solved
+- [Exercise 9.2.2.1](ch09/s02/GTM072-ch09-s02-ex9221.markdown) — Solved
+- [Exercise 9.2.4.1](ch09/s02/GTM072-ch09-s02-ex9241.markdown) — Solved
+- [9.2.3 embedded verification — the relators tt⁻¹ and t⁻¹t](ch09/s02/GTM072-ch09-s02-inverse-normal-form-actions.markdown) — Solved
+- [Exercise 9.3.1.1](ch09/s03/GTM072-ch09-s03-ex9311.markdown) — Solved
+- [Exercise 9.3.5.1](ch09/s03/GTM072-ch09-s03-ex9351.markdown) — Solved
+- [Exercise 9.3.6.1](ch09/s03/GTM072-ch09-s03-ex9361.markdown) — Solved
+- [Exercise 9.3.6.2](ch09/s03/GTM072-ch09-s03-ex9362.markdown) — Solved
+- [Exercise 9.3.6.3](ch09/s03/GTM072-ch09-s03-ex9363.markdown) — Solved
+- [Exercise 9.3.6.4](ch09/s03/GTM072-ch09-s03-ex9364.markdown) — Solved
+- [Exercise 9.3.7.1](ch09/s03/GTM072-ch09-s03-ex9371.markdown) — Solved
+- [Exercise 9.3.7.2](ch09/s03/GTM072-ch09-s03-ex9372.markdown) — Solved
+- [Exercise 9.4.1.1](ch09/s04/GTM072-ch09-s04-ex9411.markdown) — Solved
+- [Exercise 9.4.5.1](ch09/s04/GTM072-ch09-s04-ex9451.markdown) — Solved

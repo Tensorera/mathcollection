@@ -12,7 +12,7 @@
 | Sampled review | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Proofreading on main | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
-| Solutions | 69 / 304 | 22.7% | 0 | 36 | 199 | 0 | 0 | 0 |
+| Solutions | 69 / 304 | 22.7% | 0 | 37 | 198 | 0 | 0 | 0 |
 | Chinese translation | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 
 ## Volumes
@@ -96,7 +96,7 @@ Check existing work, contributor assignments and open PRs before claiming a task
 | [GTM069](ConvertedLatex%28EN%29/GTM069/) | Cyclotomic Fields II | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
 | [GTM070](ConvertedLatex%28EN%29/GTM070/) | Singular Homology Theory | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM071](ConvertedLatex%28EN%29/GTM071/) | Riemann Surfaces | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
-| [GTM072](ConvertedLatex%28EN%29/GTM072/) | Classical Topology and Combinatorial Group Theory | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
+| [GTM072](ConvertedLatex%28EN%29/GTM072/) | Classical Topology and Combinatorial Group Theory | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
 | [GTM073](ConvertedLatex%28EN%29/GTM073/) | Algebra | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM074](ConvertedLatex%28EN%29/GTM074/) | Multiplicative Number Theory | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM075](ConvertedLatex%28EN%29/GTM075/) | Basic Theory of Algebraic Groups and Lie Algebras | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
