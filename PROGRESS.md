@@ -12,7 +12,7 @@
 | Sampled review | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Proofreading on main | 304 / 304 | 100.0% | 0 | 0 | 0 | 0 | 0 | 0 |
 | Exercise extraction | 0 / 304 | 0.0% | 0 | 290 | 14 | 0 | 0 | 0 |
-| Solutions | 62 / 304 | 20.4% | 0 | 24 | 218 | 0 | 0 | 0 |
+| Solutions | 63 / 304 | 20.7% | 0 | 24 | 217 | 0 | 0 | 0 |
 | Chinese translation | 0 / 304 | 0.0% | 0 | 0 | 304 | 0 | 0 | 0 |
 
 ## Volumes
@@ -71,7 +71,7 @@ Check existing work, contributor assignments and open PRs before claiming a task
 | [GTM044](ConvertedLatex%28EN%29/GTM044/) | Elementary Algebraic Geometry | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM045](ConvertedLatex%28EN%29/GTM045/) | Probability Theory I | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM046](ConvertedLatex%28EN%29/GTM046/) | Probability Theory II | ✅ | ✅ | ✅ | 🟡 | 🟡 | ⬜ | — |
-| [GTM047](ConvertedLatex%28EN%29/GTM047/) | Geometric Topology in Dimensions 2 and 3 | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
+| [GTM047](ConvertedLatex%28EN%29/GTM047/) | Geometric Topology in Dimensions 2 and 3 | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM048](ConvertedLatex%28EN%29/GTM048/) | General Relativity for Mathematicians | ✅ | ✅ | ✅ | 🟡 | ✅ | ⬜ | — |
 | [GTM049](ConvertedLatex%28EN%29/GTM049/) | Linear Geometry | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |
 | [GTM050](ConvertedLatex%28EN%29/GTM050/) | Fermat’s Last Theorem | ✅ | ✅ | ✅ | 🟡 | ⬜ | ⬜ | — |

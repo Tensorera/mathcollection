@@ -1,0 +1,13 @@
+# Section 32 — Type 3 verification
+
+**Label:** Section 32 — Type 3 verification
+
+[Source](../../../../ConvertedLatex%28EN%29/GTM047/chapters/ch31-s01-handle-decompositions-of-tubes-32.tex#L146)
+
+**Status:** Solved
+
+Consider two successive surviving connecting annuli $F,G$ from the same odd torus between the adjacent even tori. Their two boundary circles on either even torus are essential and disjoint and hence cobound an annulus there by Theorem 28.6. Joining $F,G$ by the two appropriate boundary annuli gives a closed surface, with corners rounded if necessary. All its pieces lie in the union of the three consecutive original solid tori. This union is a solid torus: in the unprimed model it is the rotation of the union of three disks with successive disk intersections and disjoint end disks, and the homeomorphism $h$ preserves the model. In particular its second homology over $\mathbb Z/2$ vanishes. The closed surface therefore bounds a mod-two 3-chain there. Neither distinguished endpoint vertex lies in the three-torus region, which was chosen about the splitting disk and away from those vertices.
+
+For a transverse path between the distinguished vertices avoiding the even tori, intersection with that closed surface has even parity. The two joining annuli contribute nothing to such a path, so its intersection parities with $F$ and $G$ agree. Equivalently, the region between successive connecting annuli is a region into which a path may enter and leave through the same retained side when the even tori are excluded. A path avoiding the retained annulus and both even tori can have its paired excursions across a deleted annulus removed: replace the segment between successive crossings by a path along the annulus pushed slightly toward the side occupied by the two exterior ends of the segment. The replacement stays off the even tori and the other annuli by taking the connecting arc in the annulus interior and a sufficiently thin collar. In particular deletion cannot create a joining path where none existed before. Repeating leaves any one of the connecting annuli, with its rim circles still in the even tori.
+
+For infinitely many indices the operations are locally finite off the accumulation center and the limiting rim. A compact putative avoiding path in the open two-cell union misses the center and the outer rim, and meets only finitely many affected blocks. The finite argument then contradicts the preceding separation property. Closedness in the open union follows from Lemma 1 by retaining the center and the closed annular pieces at each level. These are the two conclusions of Lemma 3 required for $M_6$.
