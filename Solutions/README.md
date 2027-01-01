@@ -4,6 +4,7 @@ Worked solutions to exercises of the volumes in this repository. They are origin
 
 | Volume | Title | Items | Solved | Partial | Not solved | No problem posed | Statement corrections |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [GTM001](GTM001/README.md) | Introduction to Axiomatic Set Theory | 386 | 380 | 6 | 0 | 0 | — |
 | [GTM002](GTM002/README.md) | Measure and Category | 1 | 1 | 0 | 0 | 0 | — |
 | [GTM003](GTM003/README.md) | Topological Vector Spaces | 191 | 191 | 0 | 0 | 0 | — |
 | [GTM010](GTM010/README.md) | A Course in Simple-Homotopy Theory | 27 | 27 | 0 | 0 | 0 | — |
@@ -65,7 +66,7 @@ Worked solutions to exercises of the volumes in this repository. They are origin
 | [GTM284](GTM284/README.md) | Spectral Theory | 72 | 72 | 0 | 0 | 0 | [17](GTM284/CORRECTIONS.md) |
 | [GTM294](GTM294/README.md) | Partial Differential Equations | 131 | 129 | 2 | 0 | 0 | — |
 | [GTM295](GTM295/README.md) | Measure Theory, Probability, and Stochastic Processes | 166 | 166 | 0 | 0 | 0 | — |
-| **Total** | | 8593 | 8524 | 49 | 0 | 20 | 159 |
+| **Total** | | 8979 | 8904 | 55 | 0 | 20 | 159 |
 
 [Alternative solutions](../SolutionVariants/) are listed separately and excluded from these totals.
 
@@ -82,7 +83,7 @@ Files follow the pattern of the exercise archive, `Solutions/GTM051/ch01/s06/GTM
 | Not solved | No complete argument was found. The file says how far the attempt got. |
 | No problem posed | The item is a remark, a survey or a reference to the literature. Claims in it are proved where that was short. |
 
-Statuses are author assessments. GTM033 and GTM040 were interrupted. See [the handoff](../HANDOFF.md) for the next exercise in each. Some arguments depend on an explicit reading of an ambiguous statement. Independent verification remains open. A line **Check** names any further test, such as a computation.
+Statuses are author assessments. The cloud continuations for [GTM033](GTM033/README.md) and [GTM040](GTM040/README.md) are included. Some arguments depend on an explicit reading of an ambiguous statement. Independent verification remains open. A line **Check** names any further test, such as a computation.
 
 ## Corrected statements
 
