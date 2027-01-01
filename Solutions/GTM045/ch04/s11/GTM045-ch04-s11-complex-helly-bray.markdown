@@ -1,0 +1,13 @@
+# *11.5. Discussion. — complex-valued functions and inverses of Helly-Bray
+
+**Label:** *11.5. Discussion. — complex-valued functions and inverses of Helly-Bray
+
+[Reader prompt](../../../../ConvertedLatex%28EN%29/GTM045/chapters/ch04-s11-distribution-functions.tex#L454) · [Weak convergence criterion](../../../../ConvertedLatex%28EN%29/GTM045/chapters/ch04-s13-characteristic-functions-and-distribution-functions.tex#L194) · [Complete convergence criterion](../../../../ConvertedLatex%28EN%29/GTM045/chapters/ch04-s13-characteristic-functions-and-distribution-functions.tex#L226)
+
+**Status:** Solved
+
+Write $g=u+iv$. Each of $|u|,|v|$ is at most $|g|$, and $|g|\le|u|+|v|$. Thus absolute integrability and uniform spatial-tail integrability of $|g|$ are equivalent to the respective properties for both components. Continuity, local boundedness, vanishing at infinity and continuity almost everywhere pass to both components. Apply the real local, extended, complete and generalized Helly–Bray assertions separately and add the results with coefficient $i$ on the second component. In §11.4 the lower-limit inequality and the equivalence concerning integrals of $|g|$ are already real statements applied to the continuous function $|g|$. Tail bounds for convergence of complex integrals follow from $|\int g\,dF|\le\int|g|\,dF$. Thus the moment arguments apply to complex test functions with modulus bounded at infinity by a controlled power. Line 410 must have $dF$ on the limiting side, as confirmed by line 449.
+
+For the converse of the local lemma, testing the asserted local convergence with $g=1$ gives convergence of masses of every bounded continuity interval, which is weak convergence up to additive constants. For the extended lemma, suppose integrals converge for all continuous complex functions vanishing at infinity. The function $g_t(x)=\int_0^t e^{iux}\,du$ equals $(e^{itx}-1)/(ix)$ for $x\ne0$ and $t$ at zero. It is continuous and vanishes at infinity. Fubini for finite measures gives $\int g_t\,dF_n=\int_0^t f_n(u)\,du$. Convergence of these primitives gives weak convergence by §13.2A. Equivalently continuous compactly supported lower and upper approximations to each continuity interval squeeze its mass.
+
+For the converse of the complete theorem test with $e^{itx}$. The transforms converge to $f(t)$, continuous at zero by dominated convergence, so §13.2B gives complete convergence. Alternatively the vanishing-at-infinity tests give weak convergence and the constant one gives convergence of total masses. These converses require the indicated class of all test functions, not a single chosen integrand.

@@ -1,0 +1,178 @@
+# GTM045 — Probability Theory I
+
+172 recorded items; 172 Solved, 0 Partial, 0 Not solved, 0 No problem posed. Statuses are author assessments.
+
+All identified exercises attempted.
+
+- [2.3 Countability and metric spaces. — completion](ch01/s02/GTM045-ch01-s02-completion.markdown) — Solved
+- [2. Topological spaces. — Euclidean illustrations](ch01/s02/GTM045-ch01-s02-euclidean-illustrations.markdown) — Solved
+- [1.](ch01/s05/GTM045-ch01-s05-ex01.markdown) — Solved
+- [2.](ch01/s05/GTM045-ch01-s05-ex02.markdown) — Solved
+- [3.](ch01/s05/GTM045-ch01-s05-ex03.markdown) — Solved
+- [4. Minimality of the Jordan-Hahn decomposition.](ch01/s05/GTM045-ch01-s05-ex04.markdown) — Solved
+- [5.](ch01/s05/GTM045-ch01-s05-ex05.markdown) — Solved
+- [6.](ch01/s05/GTM045-ch01-s05-ex06.markdown) — Solved
+- [7.](ch01/s05/GTM045-ch01-s05-ex07.markdown) — Solved
+- [8.](ch01/s05/GTM045-ch01-s05-ex08.markdown) — Solved
+- [9.](ch01/s05/GTM045-ch01-s05-ex09.markdown) — Solved
+- [10.](ch01/s05/GTM045-ch01-s05-ex10.markdown) — Solved
+- [11. Decomposition theorem.](ch01/s05/GTM045-ch01-s05-ex11.markdown) — Solved
+- [12.](ch01/s05/GTM045-ch01-s05-ex12.markdown) — Solved
+- [13. Intermediate-value theorem (compare with continuous function on a connected set).](ch01/s05/GTM045-ch01-s05-ex13.markdown) — Solved
+- [14.](ch01/s05/GTM045-ch01-s05-ex14.markdown) — Solved
+- [15.](ch01/s05/GTM045-ch01-s05-ex15.markdown) — Solved
+- [16.](ch01/s05/GTM045-ch01-s05-ex16.markdown) — Solved
+- [17.](ch01/s05/GTM045-ch01-s05-ex17.markdown) — Solved
+- [18.](ch01/s05/GTM045-ch01-s05-ex18.markdown) — Solved
+- [19.](ch01/s05/GTM045-ch01-s05-ex19.markdown) — Solved
+- [1.](ch02/s09/GTM045-ch02-s09-ex01.markdown) — Solved
+- [2.](ch02/s09/GTM045-ch02-s09-ex02.markdown) — Solved
+- [3.](ch02/s09/GTM045-ch02-s09-ex03.markdown) — Solved
+- [4.](ch02/s09/GTM045-ch02-s09-ex04.markdown) — Solved
+- [5. Egoroff's theorem.](ch02/s09/GTM045-ch02-s09-ex05.markdown) — Solved
+- [6. Lusin's theorem.](ch02/s09/GTM045-ch02-s09-ex06.markdown) — Solved
+- [7.](ch02/s09/GTM045-ch02-s09-ex07.markdown) — Solved
+- [8.](ch02/s09/GTM045-ch02-s09-ex08.markdown) — Solved
+- [9.](ch02/s09/GTM045-ch02-s09-ex09.markdown) — Solved
+- [10.](ch02/s09/GTM045-ch02-s09-ex10.markdown) — Solved
+- [11. Examples and counterexamples of mutual implications of types of convergence.](ch02/s09/GTM045-ch02-s09-ex11.markdown) — Solved
+- [12.](ch02/s09/GTM045-ch02-s09-ex12.markdown) — Solved
+- [13.](ch02/s09/GTM045-ch02-s09-ex13.markdown) — Solved
+- [14.](ch02/s09/GTM045-ch02-s09-ex14.markdown) — Solved
+- [15.](ch02/s09/GTM045-ch02-s09-ex15.markdown) — Solved
+- [16.](ch02/s09/GTM045-ch02-s09-ex16.markdown) — Solved
+- [17.](ch02/s09/GTM045-ch02-s09-ex17.markdown) — Solved
+- [18.](ch02/s09/GTM045-ch02-s09-ex18.markdown) — Solved
+- [19.](ch02/s09/GTM045-ch02-s09-ex19.markdown) — Solved
+- [20.](ch02/s09/GTM045-ch02-s09-ex20.markdown) — Solved
+- [21. The differential formalism applies to Radon-Nikodym derivatives:](ch02/s09/GTM045-ch02-s09-ex21.markdown) — Solved
+- [22.](ch02/s09/GTM045-ch02-s09-ex22.markdown) — Solved
+- [23.](ch02/s09/GTM045-ch02-s09-ex23.markdown) — Solved
+- [24.](ch02/s09/GTM045-ch02-s09-ex24.markdown) — Solved
+- [25.](ch02/s09/GTM045-ch02-s09-ex25.markdown) — Solved
+- [26. Descriptive approach.](ch02/s09/GTM045-ch02-s09-ex26.markdown) — Solved
+- [27.](ch02/s09/GTM045-ch02-s09-ex27.markdown) — Solved
+- [28. Lebesgue's approach.](ch02/s09/GTM045-ch02-s09-ex28.markdown) — Solved
+- [29. Darboux-Young approach.](ch02/s09/GTM045-ch02-s09-ex29.markdown) — Solved
+- [30. Completion approach.](ch02/s09/GTM045-ch02-s09-ex30.markdown) — Solved
+- [31. Kolmogorov's approach.](ch02/s09/GTM045-ch02-s09-ex31.markdown) — Solved
+- [32. A structure of the concept of integration.](ch02/s09/GTM045-ch02-s09-ex32.markdown) — Solved
+- [33. Daniell approach.](ch02/s09/GTM045-ch02-s09-ex33.markdown) — Solved
+- [34. Riesz representation.](ch02/s09/GTM045-ch02-s09-ex34.markdown) — Solved
+- [1. Conditional probabilities. — independence criterion](ch03/s01/GTM045-ch03-s01-conditional-independence-test.markdown) — Solved
+- [I. Physical statistics. — Brillouin statistics](ch03/s01/GTM045-ch03-s01-i-brillouin.markdown) — Solved
+- [I. Physical statistics. — Statistical equilibrium.](ch03/s01/GTM045-ch03-s01-i-equilibrium.markdown) — Solved
+- [I. Physical statistics. — The Planck-Bose-Allard method.](ch03/s01/GTM045-ch03-s01-i-planck-bose-allard.markdown) — Solved
+- [I. Physical statistics. — Weights.](ch03/s01/GTM045-ch03-s01-i-weights.markdown) — Solved
+- [II. The method of indicators. 1.](ch03/s01/GTM045-ch03-s01-ii-ex01.markdown) — Solved
+- [II. The method of indicators. 2.](ch03/s01/GTM045-ch03-s01-ii-ex02.markdown) — Solved
+- [II. The method of indicators. 3.](ch03/s01/GTM045-ch03-s01-ii-ex03.markdown) — Solved
+- [II. The method of indicators. 4.](ch03/s01/GTM045-ch03-s01-ii-ex04.markdown) — Solved
+- [II. The method of indicators. 5.](ch03/s01/GTM045-ch03-s01-ii-ex05.markdown) — Solved
+- [II. The method of indicators. 6. The general symbolic method.](ch03/s01/GTM045-ch03-s01-ii-ex06.markdown) — Solved
+- [II. The method of indicators. 7. The classical problem of matching.](ch03/s01/GTM045-ch03-s01-ii-ex07.markdown) — Solved
+- [III. Random walk. 1. Game of "heads or tails" and combinatorial method.](ch03/s01/GTM045-ch03-s01-iii-ex01.markdown) — Solved
+- [III. Random walk. 2. Gambler's ruin.](ch03/s01/GTM045-ch03-s01-iii-ex02.markdown) — Solved
+- [IV. Geometric probabilities. — Application.](ch03/s01/GTM045-ch03-s01-iv-application.markdown) — Solved
+- [IV. Geometric probabilities. — straight lines in a euclidean plane](ch03/s01/GTM045-ch03-s01-iv-lines.markdown) — Solved
+- [IV. Geometric probabilities. — Application to the needle problem.](ch03/s01/GTM045-ch03-s01-iv-needle.markdown) — Solved
+- [IV. Geometric probabilities. — Points on a line.](ch03/s01/GTM045-ch03-s01-iv-points-on-line.markdown) — Solved
+- [IV. Geometric probabilities. — Euclidean points](ch03/s01/GTM045-ch03-s01-iv-points.markdown) — Solved
+- [IV. Geometric probabilities. — Lines in a plane.](ch03/s01/GTM045-ch03-s01-iv-secants.markdown) — Solved
+- [*9.4 Spaces L_r. — boundary spaces L_0 and L_∞](ch03/s09/GTM045-ch03-s09-boundary-spaces.markdown) — Solved
+- [1.](ch03/s11/GTM045-ch03-s11-ex01.markdown) — Solved
+- [2.](ch03/s11/GTM045-ch03-s11-ex02.markdown) — Solved
+- [3. Liapounov's inequality.](ch03/s11/GTM045-ch03-s11-ex03.markdown) — Solved
+- [4.](ch03/s11/GTM045-ch03-s11-ex04.markdown) — Solved
+- [5.](ch03/s11/GTM045-ch03-s11-ex05.markdown) — Solved
+- [6.](ch03/s11/GTM045-ch03-s11-ex06.markdown) — Solved
+- [7.](ch03/s11/GTM045-ch03-s11-ex07.markdown) — Solved
+- [8.](ch03/s11/GTM045-ch03-s11-ex08.markdown) — Solved
+- [9.](ch03/s11/GTM045-ch03-s11-ex09.markdown) — Solved
+- [10.](ch03/s11/GTM045-ch03-s11-ex10.markdown) — Solved
+- [11.](ch03/s11/GTM045-ch03-s11-ex11.markdown) — Solved
+- [12.](ch03/s11/GTM045-ch03-s11-ex12.markdown) — Solved
+- [13.](ch03/s11/GTM045-ch03-s11-ex13.markdown) — Solved
+- [14.](ch03/s11/GTM045-ch03-s11-ex14.markdown) — Solved
+- [15.](ch03/s11/GTM045-ch03-s11-ex15.markdown) — Solved
+- [16.](ch03/s11/GTM045-ch03-s11-ex16.markdown) — Solved
+- [17.](ch03/s11/GTM045-ch03-s11-ex17.markdown) — Solved
+- [18.](ch03/s11/GTM045-ch03-s11-ex18.markdown) — Solved
+- [19.](ch03/s11/GTM045-ch03-s11-ex19.markdown) — Solved
+- [20.](ch03/s11/GTM045-ch03-s11-ex20.markdown) — Solved
+- [21.](ch03/s11/GTM045-ch03-s11-ex21.markdown) — Solved
+- [*11.5. Discussion. — complex-valued functions and inverses of Helly-Bray](ch04/s11/GTM045-ch04-s11-complex-helly-bray.markdown) — Solved
+- [*11.4 Further extension and convergence of moments. — verification of the Helly-Bray extensions](ch04/s11/GTM045-ch04-s11-helly-bray-extensions.markdown) — Solved
+- [14.2 Convergence of types. — REMARK.](ch04/s14/GTM045-ch04-s14-convergence-of-types.markdown) — Solved
+- [1.](ch04/s16/GTM045-ch04-s16-ex01.markdown) — Solved
+- [2.](ch04/s16/GTM045-ch04-s16-ex02.markdown) — Solved
+- [3. P. Lévy's space.](ch04/s16/GTM045-ch04-s16-ex03.markdown) — Solved
+- [4.](ch04/s16/GTM045-ch04-s16-ex04.markdown) — Solved
+- [5.](ch04/s16/GTM045-ch04-s16-ex05.markdown) — Solved
+- [6.](ch04/s16/GTM045-ch04-s16-ex06.markdown) — Solved
+- [7.](ch04/s16/GTM045-ch04-s16-ex07.markdown) — Solved
+- [8.](ch04/s16/GTM045-ch04-s16-ex08.markdown) — Solved
+- [9.](ch04/s16/GTM045-ch04-s16-ex09.markdown) — Solved
+- [11.](ch04/s16/GTM045-ch04-s16-ex11.markdown) — Solved
+- [12.](ch04/s16/GTM045-ch04-s16-ex12.markdown) — Solved
+- [13.](ch04/s16/GTM045-ch04-s16-ex13.markdown) — Solved
+- [14.](ch04/s16/GTM045-ch04-s16-ex14.markdown) — Solved
+- [15.](ch04/s16/GTM045-ch04-s16-ex15.markdown) — Solved
+- [16.](ch04/s16/GTM045-ch04-s16-ex16.markdown) — Solved
+- [17.](ch04/s16/GTM045-ch04-s16-ex17.markdown) — Solved
+- [18. Normal vectors.](ch04/s16/GTM045-ch04-s16-ex18.markdown) — Solved
+- [19.](ch04/s16/GTM045-ch04-s16-ex19.markdown) — Solved
+- [1.](ch05/s21/GTM045-ch05-s21-ex01.markdown) — Solved
+- [2.](ch05/s21/GTM045-ch05-s21-ex02.markdown) — Solved
+- [3. Generalized Kolmogorov inequality.](ch05/s21/GTM045-ch05-s21-ex03.markdown) — Solved
+- [4.](ch05/s21/GTM045-ch05-s21-ex04.markdown) — Solved
+- [5.](ch05/s21/GTM045-ch05-s21-ex05.markdown) — Solved
+- [6.](ch05/s21/GTM045-ch05-s21-ex06.markdown) — Solved
+- [7.](ch05/s21/GTM045-ch05-s21-ex07.markdown) — Solved
+- [8.](ch05/s21/GTM045-ch05-s21-ex08.markdown) — Solved
+- [9.](ch05/s21/GTM045-ch05-s21-ex09.markdown) — Solved
+- [10.](ch05/s21/GTM045-ch05-s21-ex10.markdown) — Solved
+- [11. Smoothing by addition.](ch05/s21/GTM045-ch05-s21-ex11.markdown) — Solved
+- [12.](ch05/s21/GTM045-ch05-s21-ex12.markdown) — Solved
+- [13.](ch05/s21/GTM045-ch05-s21-ex13.markdown) — Solved
+- [14. Random selection.](ch05/s21/GTM045-ch05-s21-ex14.markdown) — Solved
+- [15. Deviations from the median.](ch05/s21/GTM045-ch05-s21-ex15.markdown) — Solved
+- [16. Equidistribution of sums.](ch05/s21/GTM045-ch05-s21-ex16.markdown) — Solved
+- [17. Normal r.v.'s.](ch05/s21/GTM045-ch05-s21-ex17.markdown) — Solved
+- [ELEMENTARY PROBABILITY THEORY — illustrations with coins, dice, cards, darts](ch06/s05/GTM045-ch06-s05-illustrations.markdown) — Solved
+- [20.1 First limit theorems and limit laws. — extensions by convergence of types](ch06/s20/GTM045-ch06-s20-first-limit-types.markdown) — Solved
+- [1° NORMAL CONVERGENCE. — verification of K](ch06/s22/GTM045-ch06-s22-normal-canonical-measure.markdown) — Solved
+- [23.5 Normal, Poisson, and degenerate convergence. — specialization of 23.4C](ch06/s23/GTM045-ch06-s23-extrema-specializations.markdown) — Solved
+- [23.4 Central convergence criterion. — REMARK 2.](ch06/s23/GTM045-ch06-s23-iterated-limits.markdown) — Solved
+- [1.](ch06/s25/GTM045-ch06-s25-ex01.markdown) — Solved
+- [2.](ch06/s25/GTM045-ch06-s25-ex02.markdown) — Solved
+- [3.](ch06/s25/GTM045-ch06-s25-ex03.markdown) — Solved
+- [4.](ch06/s25/GTM045-ch06-s25-ex04.markdown) — Solved
+- [5.](ch06/s25/GTM045-ch06-s25-ex05.markdown) — Solved
+- [6.](ch06/s25/GTM045-ch06-s25-ex06.markdown) — Solved
+- [7.](ch06/s25/GTM045-ch06-s25-ex07.markdown) — Solved
+- [8.](ch06/s25/GTM045-ch06-s25-ex08.markdown) — Solved
+- [9. P. Lévy centering function.](ch06/s25/GTM045-ch06-s25-ex09.markdown) — Solved
+- [10.](ch06/s25/GTM045-ch06-s25-ex10.markdown) — Solved
+- [11.](ch06/s25/GTM045-ch06-s25-ex11.markdown) — Solved
+- [12.](ch06/s25/GTM045-ch06-s25-ex12.markdown) — Solved
+- [13.](ch06/s25/GTM045-ch06-s25-ex13.markdown) — Solved
+- [14.](ch06/s25/GTM045-ch06-s25-ex14.markdown) — Solved
+- [15.](ch06/s25/GTM045-ch06-s25-ex15.markdown) — Solved
+- [16.](ch06/s25/GTM045-ch06-s25-ex16.markdown) — Solved
+- [C. SLOW VARIATION CRITERION.](ch07/s25/GTM045-ch07-s25-slow-variation-criterion.markdown) — Solved
+- [d. APPROXIMATION LEMMA.](ch07/s26/GTM045-ch07-s26-approximation-lemma.markdown) — Solved
+- [1.](ch07/s27/GTM045-ch07-s27-ex01.markdown) — Solved
+- [2. Extrema.](ch07/s27/GTM045-ch07-s27-ex02.markdown) — Solved
+- [3.](ch07/s27/GTM045-ch07-s27-ex03.markdown) — Solved
+- [4.](ch07/s27/GTM045-ch07-s27-ex04.markdown) — Solved
+- [5. Norming.](ch07/s27/GTM045-ch07-s27-ex05.markdown) — Solved
+- [6. Standard domains of attraction.](ch07/s27/GTM045-ch07-s27-ex06.markdown) — Solved
+- [7. Estimates for $E|S_n|$.](ch07/s27/GTM045-ch07-s27-ex07.markdown) — Solved
+- [8. Partial attraction.](ch07/s27/GTM045-ch07-s27-ex08.markdown) — Solved
+- [9.](ch07/s27/GTM045-ch07-s27-ex09.markdown) — Solved
+- [10.](ch07/s27/GTM045-ch07-s27-ex10.markdown) — Solved
+- [11. $ES_{\tau}$.](ch07/s27/GTM045-ch07-s27-ex11.markdown) — Solved
+- [12. Arcsine law.](ch07/s27/GTM045-ch07-s27-ex12.markdown) — Solved
+- [13. Identities and limit distributions.](ch07/s27/GTM045-ch07-s27-ex13.markdown) — Solved
+- [14. Ranked sums (order statistics).](ch07/s27/GTM045-ch07-s27-ex14.markdown) — Solved
